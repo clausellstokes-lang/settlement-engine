@@ -1,3 +1,39 @@
+# SOUTH ASIAN BUILD 3: STATE
+
+- **`git rev-parse HEAD` at seating:** `911bc459f6dc20cf0f9a75a54dc52d10322fdcd4` (SOUTH ASIAN BUILD 2's close, read by
+  name and checked letter for letter at 06:52 UTC on 2026-12-13).
+- **Seat:** SOUTH ASIAN BUILD 3, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
+  THE CULTURES' BUILDER of N-12 point 7 (b). Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-3.txt`
+  on the record at `a1335fbb0a25`, its sha256 `1bac0cdf...e01600` matched; COMMON-NINETEENTH; N-17 points 7 to 9.
+- **Written:** 07:19 UTC on 2026-12-13 (STEP 1; the names' seam).
+
+## STEP 1, THE BASE (06:52 to 06:56 UTC)
+
+| gate, by name through `sh scripts/gate-tail.sh` | figure at the base |
+|---|---|
+| `npm ci` | exit 0 |
+| `npm run typecheck:ratchet` | exit 0; 167, ceiling 167 |
+| `npm run typecheck:domain:strict` | exit 0; 1113, ceiling 1113 |
+| `npm run lint` | exit 0; 0 errors, 40 warnings |
+| both walkers and `tests/security/doorFormsWithheld.test.js`, by name | 3 files, 75 of 75 green (61 and 14) |
+
+## THE NAMES' SEAM (N-17 point 8 (b); built 06:57 to 07:19 UTC)
+
+1. `src/data/houseNamesByCulture.js`: the door's table `HOUSE_NAMES_BY_CULTURE`, moved whole; the door reads it there.
+2. `src/data/houseNameLinesByCulture.js`: `HOUSE_NAME_LINES_BY_CULTURE`, by culture (`plain` for a blend), each a set of
+   the leaf's `PhraseTwin`; empty. `churchLineShown` reads the town's key FIRST, in any culture, then the church's set.
+3. `src/data/houseRoleWordsByCulture.js`: `HOUSE_ROLE_WORDS_BY_CULTURE`, by culture, then the stored title in lower case,
+   each a `TitleCell` or one by sex; empty. `titleShownIn` reads it first, in any culture, else the church's titles.
+4. Those three files are NAMES BUILD 1's from this commit; the leaf (which re-exports the table) stays this lane's.
+
+PROOF. `tests/domain/display/houseNamesSeam.test.js` (new; its rows are planted by a module mock, never real): red at the
+base, 3 of 3; green at the cure, 3 of 3. Plants: the lines' set not read reds (b), 1 of 3; the role words not read reds
+(c), 1 of 3; taken out, the leaf's sha256 `b68f3023...c8a068478` before and after. Green by name: the seam's, the leaf's,
+the guarantee's, the six surfaces' (`groveCircleSixSurfaces`), `institutionLabelSeam.census` and both walkers, 7 files,
+134 of 134. THE FIELD, 120 births by `sab-render.mjs` (the plan of SOUTH ASIAN BUILD 2's point 6), base `911bc459f6`
+against the cure: 317,618 printed lines, 0 move, in 0 towns. Gates: type ratchet 167, strict domain 1113, lint 0 errors
+and 40 warnings.
+
 # SOUTH ASIAN BUILD 2: STATE
 
 - **`git rev-parse HEAD` at seating:** `201d400cd79e080af77614145f8fe5c169a2be60` (SOUTH ASIAN BUILD 1's close, read by

@@ -26,6 +26,13 @@ import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
 import { INCOME_DISPLAY_NAMES } from './incomeDisplayName.js';
 import { institutionHouseLabel } from './institutionDisplayName.js';
+// THE NAMES' SEAM (SOUTH ASIAN BUILD 3; the chair's N-17 point 8 (b)): the door's table, the lines a renamed house needs and
+// a face's role word that follows it, each in a data file of its own, the names' seat's to write; read here.
+import { HOUSE_NAMES_BY_CULTURE } from '../../data/houseNamesByCulture.js';
+import { HOUSE_NAME_LINES_BY_CULTURE } from '../../data/houseNameLinesByCulture.js';
+import { HOUSE_ROLE_WORDS_BY_CULTURE } from '../../data/houseRoleWordsByCulture.js';
+
+export { HOUSE_NAMES_BY_CULTURE };
 
 /**
  * @typedef {Readonly<{ text: string, needs?: ReadonlyArray<string>, twinOf?: string }>} PhraseLine a line of a phrase's
@@ -114,56 +121,71 @@ export const CHURCH_PHRASES_ELSEWHERE = Object.freeze([
   phrase(/\btithes on one side, debts and contracts on the other\. Church land exemptions and the church's rules on lending are a standing grievance with the merchants\./g, 'offerings on one side, debts and contracts on the other. The temples\' land exemptions and their rules on lending are a standing grievance with the merchants.', ['church'], 'offerings on one side, debts and contracts on the other. The faith\'s land exemptions and its rules on lending are a standing grievance with the merchants.'),
 ]);
 
+/** The church's set's pool. */
+const CHURCH_POOL = 'churchLinesElsewhere:CHURCH_PHRASES_ELSEWHERE';
+/** The names' set's pool (`data/houseNameLinesByCulture.js`). */
+const HOUSE_LINES_POOL = 'houseNameLinesByCulture:HOUSE_NAME_LINES_BY_CULTURE';
+/** The names' role words' pool (`data/houseRoleWordsByCulture.js`). */
+const HOUSE_ROLES_POOL = 'houseRoleWordsByCulture:HOUSE_ROLE_WORDS_BY_CULTURE';
+
 /** The phrase's word in this town: its declared set drawn through the door on the record (the culture's line where the
- * record admits it, else its twin). @param {PhraseTwin} entry @param {unknown} record @returns {string} */
-const phraseWordIn = (entry, record) => {
+ * record admits it, else its twin). @param {PhraseTwin} entry @param {unknown} record @param {string} [poolId]
+ * @returns {string} */
+const phraseWordIn = (entry, record, poolId = CHURCH_POOL) => {
   const drawn = resolveDeclared(entry.lines, {
     facts: () => factsOf(/** @type {never} */ (record)),
-    poolId: 'churchLinesElsewhere:CHURCH_PHRASES_ELSEWHERE', surface: 'culture', drawKind: 'H',
+    poolId, surface: 'culture', drawKind: 'H',
   });
   const text = drawn.line == null ? null : lineText(drawn.line);
   return typeof text === 'string' ? text : entry.lines[0].text;
 };
 
+/** The blend's key (`resolveCulture.js`). */
+const BLEND = 'mixed';
+
+/** The names' sets' key for this town: its culture, `plain` in a blend, null where the record names none.
+ * @param {Parameters<typeof resolveSettlementCulture>[0]} record @returns {string | null} */
+const namesKeyOf = (record) => {
+  const culture = resolveSettlementCulture(record);
+  return culture == null ? null : culture === BLEND ? 'plain' : culture;
+};
+
+/** One culture's entry of a names' set, or null. @template V @param {Readonly<Record<string, V>>} set
+ * @param {string | null} key @returns {V | null} */
+const namesCellOf = (set, key) => (key != null && Object.hasOwn(set, key) ? set[key] : null);
+
 /**
- * A stored line as this town prints it: the six, and a record with no culture, as stored; a town of the five with each
- * phrase above in its plain word.
+ * A stored line as this town prints it: first the lines a renamed house needs, for the town's culture where the names'
+ * set has a key (`data/houseNameLinesByCulture.js`, any culture); then the six, and a record with no culture, as that
+ * leaves it; a town of the five with each phrase above in its plain word.
  * @template T
  * @param {T} line the stored line (a non-string passes through)
  * @param {Parameters<typeof churchWordsHeld>[0]} record the record the page reads
  * @returns {T}
  */
 export function churchLineShown(line, record) {
-  if (typeof line !== 'string' || !line || churchWordsHeld(record)) return line;
-  return /** @type {T} */ (/** @type {unknown} */ (phrasesShownIn(CHURCH_PHRASES_ELSEWHERE, line, record)));
+  if (typeof line !== 'string' || !line) return line;
+  const houseLines = namesCellOf(HOUSE_NAME_LINES_BY_CULTURE, namesKeyOf(record));
+  const named = houseLines ? phrasesShownIn(houseLines, line, record, HOUSE_LINES_POOL) : line;
+  if (churchWordsHeld(record)) return /** @type {T} */ (/** @type {unknown} */ (named));
+  return /** @type {T} */ (/** @type {unknown} */ (phrasesShownIn(CHURCH_PHRASES_ELSEWHERE, named, record)));
 }
 
-/** A line read through a table of phrases, in this town of the five. @param {ReadonlyArray<PhraseTwin>} table
- * @param {string} line @param {unknown} record @returns {string} */
-function phrasesShownIn(table, line, record) {
+/** A line read through a table of phrases, in this town. @param {ReadonlyArray<PhraseTwin>} table
+ * @param {string} line @param {unknown} record @param {string} [poolId] @returns {string} */
+function phrasesShownIn(table, line, record, poolId = CHURCH_POOL) {
   let out = line;
   for (const entry of table) {
     entry.re.lastIndex = 0;
     if (!entry.re.test(out)) continue;
     entry.re.lastIndex = 0;
-    out = out.replace(entry.re, phraseWordIn(entry, record));
+    out = out.replace(entry.re, phraseWordIn(entry, record, poolId));
   }
   return out;
 }
 
-/**
- * THE DOOR'S TABLE (the chair's N-8 point 4 (a), N-11 point 2): a house's printed name keyed by its STORED name and the
- * town's culture. A cell prints that name; a culture with no cell prints the seam's label as today. `plain` is the blend's
- * column: a blended town prints the seam's label, save where that label is itself one culture's word. Later rows are data,
- * joined only by the chair's word (N-11 point 3).
- * @type {Readonly<Record<string, Readonly<Record<string, string>>>>}
- */
-export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
-  'Druid Circle': Object.freeze({ plain: 'Grove Circle', arabic: 'Grove Circle', east_asian: 'Grove Circle', mesoamerican: 'Grove Circle', south_asian: 'Grove Circle', steppe: 'Grove Circle' }),
-});
-
-/** The blend's key (`resolveCulture.js`). */
-const BLEND = 'mixed';
+/* THE DOOR'S TABLE (the chair's N-8 point 4 (a), N-11 point 2), a house's printed name keyed by its STORED name and the
+ * town's culture, lives in `data/houseNamesByCulture.js` (the names' seam, N-17 point 8 (b)), imported above. */
 
 /** @param {unknown} instOrName @returns {string} the house's stored name */
 const storedNameOf = (instOrName) => (typeof instOrName === 'string' ? instOrName
@@ -227,17 +249,23 @@ const TITLES_ELSEWHERE = Object.freeze({
 
 /**
  * A card's printed title (the house's title as the card stores it, or the holder's form of it: "the senior abbess") in
- * this town: the six, and a record with no culture, as given; a town of the five with the church's and the druid's
- * titles in their plain words. Matched without regard to case; the first letter's case is kept.
+ * this town: first a face's role word that follows a renamed house, for the town's culture where the names' set has a key
+ * (`data/houseRoleWordsByCulture.js`, any culture); else the six, and a record with no culture, as given; a town of the
+ * five with the church's and the druid's titles in their plain words. Matched without regard to case; the first letter's
+ * case is kept.
  * @param {unknown} title @param {Parameters<typeof churchWordsHeld>[0]} record @param {unknown} [gender] the holder's
  * @returns {unknown}
  */
 export function titleShownIn(title, record, gender) {
-  if (typeof title !== 'string' || !title || churchWordsHeld(record)) return title;
-  const cell = TITLES_ELSEWHERE[title.trim().toLowerCase()];
+  if (typeof title !== 'string' || !title) return title;
+  const stored = title.trim().toLowerCase();
+  const roleWords = namesCellOf(HOUSE_ROLE_WORDS_BY_CULTURE, namesKeyOf(record));
+  const named = roleWords && Object.hasOwn(roleWords, stored) ? roleWords[stored] : null;
+  if (!named && churchWordsHeld(record)) return title;
+  const cell = named ?? TITLES_ELSEWHERE[stored];
   if (!cell) return title;
   const sexed = typeof cell === 'string' || Array.isArray(cell) ? cell
     : String(gender).toLowerCase() === 'female' ? /** @type {{ female: TitleCell }} */ (cell).female : /** @type {{ male: TitleCell }} */ (cell).male;
-  const word = typeof sexed === 'string' ? sexed : phraseWordIn({ re: /$^/, lines: /** @type {ReadonlyArray<PhraseLine>} */ (sexed) }, record);
+  const word = typeof sexed === 'string' ? sexed : phraseWordIn({ re: /$^/, lines: /** @type {ReadonlyArray<PhraseLine>} */ (sexed) }, record, named ? HOUSE_ROLES_POOL : CHURCH_POOL);
   return /^[A-Z]/.test(title.trim()) ? word.charAt(0).toUpperCase() + word.slice(1) : word;
 }

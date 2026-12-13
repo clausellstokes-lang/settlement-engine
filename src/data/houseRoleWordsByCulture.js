@@ -1,0 +1,20 @@
+/** @typedef {import('../domain/display/churchLinesElsewhere.js').TitleCell} TitleCell */
+
+/**
+ * data/houseRoleWordsByCulture.js - A FACE'S ROLE WORD THAT FOLLOWS A RENAMED HOUSE, A HOME OF ITS OWN (SOUTH ASIAN BUILD 3,
+ * the names' seam; the chair's N-17 point 8 (b)). Empty at the seam's commit; from then on this file is the names' seat's to
+ * write.
+ *
+ * Keyed by the town's culture (`plain` is the blend's column, as in the door's table), then by the stored title as the card
+ * holds it, in lower case ("the grandmaster"), each cell in the leaf's own shape
+ * (`domain/display/churchLinesElsewhere.js :: TitleCell`, or one by sex, `{ male, female }`): a plain title, or a declared
+ * set drawn through the door. The leaf's `titleShownIn` reads the cell for the town's culture FIRST, in every culture that
+ * has a key (the church's gate does not hold these back); a title with no cell there prints as the church's titles leave it.
+ * The first letter's case is kept.
+ *
+ * Data only: no randomness, no clock, no write.
+ *
+ * @enforced-by tests/domain/display/houseNamesSeam.test.js
+ * @type {Readonly<Record<string, Readonly<Record<string, TitleCell | Readonly<{ male: TitleCell, female: TitleCell }>>>>>}
+ */
+export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({});
