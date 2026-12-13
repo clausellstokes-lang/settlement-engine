@@ -241,7 +241,7 @@ export function RelationshipsTab({ settlement:r, saveId=null, playerView=false, 
         </div>}
 
         {/* Relationship cards */}
-        {filteredRels.map((rel,i)=><NPCRelCard2 key={`rel_${i}`} rel={rel} style={styleFor(rel.type)} settlement={r}/>)}
+        {filteredRels.map((rel,i)=><NPCRelCard2 key={`rel_${i}`} rel={rel} style={styleFor(rel.type)} settlement={r} reader={playerView||publicDossier}/>)}
       </Section>}
 
       {/* GS-2 (ODQ §934.101): the "Factions" section is CUT. Its groups were tie-components
