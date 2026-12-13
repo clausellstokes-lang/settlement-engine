@@ -1,3 +1,108 @@
+# STAPLE BUILD 4
+
+git rev-parse HEAD at seating: 6befb08410e69a6e6efdd6c3952ed287c592324c
+
+## SEATING
+
+- Seat: STAPLE BUILD 4, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), successor of STAPLE
+  BUILD 3 on this lane, seated by the chair's seating message on 2026-12-13 (its start file written 04:47 UTC).
+- Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-STAPLE-BUILD-4.txt` on the record at `9a9a6196fd`, with
+  `COMMON-NINETEENTH.md`; by pointer, STAPLE BUILD 3's RESUME PLAN below and its start file's steps 4 and 5.
+- The tip read by name at seating: `6befb08410`, equal letter for letter.
+
+## THE BASE (STEP 1, 05:05 UTC)
+
+- Push gates at `6befb08410`, each exit 0: type ratchet 167 (ceiling 167), strict domain 1113 (ceiling 1113), lint 0
+  errors (40 warnings); equal to STAPLE BUILD 3's.
+- THE NAMED TESTS (109 files, STAPLE BUILD 3's list): 100 green; 1478 of 1539 tests (33 skipped). The 28 reds by name,
+  equal to STAPLE BUILD 3's close list: `writerReach.walker` 9, `proseWiringCensus.walker` 9, `tuningRegister.walker` 3,
+  `voiceMechanics` 2, `generatorGoldenMaster` 1, `vendorPdfLazy` 1, `worldFactRederive` A7 1, `bar3Defecon2Lines` 1,
+  `hookTruthAtBirth` 1 (the golden village).
+- Beside them, the files naming the summary's writer, `foodLand`, `stapleOfLand` or `foodRowShown` (11 more): at the
+  base 9 green; `proseNumerics` 3 and `viabilityTruePage` 6 red, inherited, the same tests by name after the cure (and
+  `proseNumerics`' own output identical to the base's).
+- Sent to the chair at 05:05 UTC.
+
+## UNIT 1, THE ONE HOME OF THE FOOD SHARE, CURED (N-11 point 7 (b) and (c)): BUILT, FOR SIGNING
+
+- THE CURE, as ruled:
+  - (i) `foodGenerator.js :: wholePoundsOf`: the writer publishes whole pounds that add up where the place grows less
+    than it needs (need = production + imports + magic + uncovered); the uncovered pounds are the true gap rounded;
+    what rounding leaves over goes into the largest source (production, then imports, then magic, on a tie). The raw
+    deficit published is the need less the production. The record's grown, bought and magic shares are of those pounds.
+  - (ii) The share is made once, by the writer, from those pounds, at least 1 where a whole pound is uncovered. The
+    record stores it (`foodRecord.gapPct`, through `deriveFoodRecord`'s optional `gapPct`), and the writer's published
+    `deficitPct` is the same figure. THE BAND'S READING DOES NOT MOVE: the band, the flags, the prosperity modifier and
+    the famine's stores read the writer's gap (`deficitPct`, unrounded, with the kinds term) as before.
+  - (iii) `economy/foodBalance.js`: the view prints the record's uncovered pounds and share and makes none of its own.
+    `viabilitySummary.js`: the summary prints the share it is handed and divides nothing.
+  - (iv) A record saved before the writer published its split is read by the view's fallback as before.
+  - (v) A share of nothing is no strain: the summary then takes its next true form.
+  - No new stored field and no new stored shape.
+- RED FIRST: `tests/generators/foodShareOneHome.test.js`, the golden port village and one place of each of the six kinds
+  (`r2r-thorp-32`, `r2r-town-1`, the Latin-inspired golden port village, `r2r-hamlet-16`, `r2r-village-5`,
+  `r2s-indebted-thorp-0`), with a case of the whole pounds alone: red 8 of 8 at the base, green 8 of 8.
+- PLANTS, each red, each file restored with sha256 equal: the view's own leftover again (7 red); the summary dividing
+  the pounds again (3 red); the remainder into the uncovered row (1 red); no floor (4 red). (The first test file passed
+  two of these; it was strengthened by the support and self-sufficient forms' case and the whole pounds' case before
+  the plants were run again.) After the plants the summary's comment was cut to two lines, so that the prose numerics
+  baseline's rows of that file keep their lines.
+- THE PROOF (`N11-ONE-HOME-PROOF.md`, every figure and line old beside new by name): the predecessor's tool reads 0
+  disagreements over the 1245 (87 before); in all 919 places that grow less than they need the pounds add up. THE BAND
+  moved in NONE; the prosperity in none. The stored gap moved in 46, each 0 to 1 (the floor). The page's uncovered
+  pounds or share in 189; its other pounds in 210; the record's other shares in 126; its food issues in 14 (the
+  isolated places' "cannot cover ~N lbs" by 1 lb); its hooks in 14; the summary's line in 65, its form in 5.
+- VISIBLE LINES, old beside new, the owner's to strike (by name in the proof):
+  - THE HOOK "The settlement grows less food than it eats, and a merchant has offered to make up the difference for a
+    price that is not paid in coin." is newly stored in 14 places whose record now reads 1% uncovered (it read 0):
+    `r2r-town-1`, `r2r-town-36`, `r2r-town-56`, `r2r-city-5`, `r2r-city-46`, `r2r-metropolis-5`, `r2r-metropolis-12`,
+    `r2r-metropolis-18`, `r2s-occupied-town-2`, `r2s-succession_void-city-3`, `r2s-succession_void-metropolis-3`,
+    `r2s-monster_pressure-town-1`, `r2s-religious_conversion-town-3`, `r2s-slave_revolt-village-0`. No word is new.
+  - THE SUMMARY: the strain form's share now the record's (e.g. `r2r-thorp-32` 6% to 13%; the golden port village
+    stays "1%", now the record's own); 4 places from "VIABLE WITH PROVISIONING SUPPORT ... cover 2 to 6% ..." to
+    "VIABLE: Settlement is economically self-sufficient ..." (`r2r-thorp-42`, `r2r-hamlet-46`, `r2s-indebted-thorp-2`,
+    `r2s-plague_onset-thorp-3`); `r2s-indebted-thorp-0` from support to "4% of daily food need remains uncovered"; the
+    dependency form's hook count where a hook joined.
+- THE HOLDERS THE CURE MOVES, red and standing as written, for the chair's signing (not edited, not pinned again):
+  - `tests/generators/tailDefecon5RecordCures.test.js` (R3), two cases: `r2s-succession_void-metropolis-3` "the view's
+    shortfall is 2035 lb/day (the tab's), not 0": now 2034, the writer's true gap; `r2r-thorp-32` "the view's
+    shortfall is 1 lb/day (the tab's), not 2": now 2, the writer's true gap (2 lb of 16, 13%).
+  - `tests/components/economicsFoodBalanceRowOneHome.test.jsx`, "a pound of rounding is not printed as a shortfall
+    where the record has none (fr4-thorp-calm-1)": its anchor "its rounded parts fall a pound short" reads 16 where it
+    pinned 15: the parts now add up to the need, which is the thing cured.
+- THE NAMED TESTS with the cure (121 files: the 109, the new file and the 11 above): 40 reds = the base's 28 and the 9
+  inherited of the 11, and the 3 of the two holders above. No other moved.
+- FOUND BESIDE IT, named, not cured: the support form still divides its own raw deficit (a different fact) and prints
+  "cover 0% of daily food need" in `r2r-town-21` and `r2s-wartime-village-2`, before and after.
+
+## HOOKTRUTHATBIRTH READ AGAIN (N-10 point 7 (c)): A STOP
+
+- `tests/generators/hookTruthAtBirth.test.js`, "village|germanic|coastal|port: the viability summary states the stored
+  hook count", reds on the cure ONLY because the village's true form carries no count of hooks: its summary is "△ VIABLE
+  WITH PROVISIONING STRAIN: 1% of daily food need remains uncovered." (its record: 2 lb of 428 uncovered, the floor's
+  1%), it stores 0 viability hooks, and the test's `expect(stated).toBe(settlement.economicViability.plotHooks.length)`
+  reads "expected NaN to be +0". Sent to the chair with the unit for signing; not edited.
+
+## FOR THE OWNER'S SIGNING (STAPLE BUILD 4)
+
+- Unit 1's stored figures that move (the chair's to sign under the deferral, shown to the owner): the stored gap 0 to 1
+  in 46; the published pounds and shares in the proof. Its visible lines above.
+- The three holders above, and `hookTruthAtBirth`'s case.
+- No golden taken again.
+
+## RESUME PLAN (STAPLE BUILD 4, written at unit 1's push)
+
+A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-4.txt` on the record (its ORDER), this section, and
+STAPLE BUILD 3's RESUME PLAN below (its points 1, 2 and 5 to 8 stand).
+1. READ THE RECORD for the chair's signing of unit 1 (its figures, its visible lines, the three holders) and its word on
+   `hookTruthAtBirth`. Pin again only what the chair signs, in a tests-only commit apart, each pin with a dated note,
+   old beside new.
+2. Then U5 (the start file's step 2), the need's measure (step 3), U6 (step 4), the walker's keys (step 5).
+3. Proof tools: `tools/n11-share-moves.mjs dump <tree> <out.json>` then `compare <old> <new>` for any later unit that
+   can move a food figure; `tools/n10-food-shares.mjs <tree>` must keep reading 0 disagreements.
+
+---
+
 # STAPLE BUILD 3
 
 git rev-parse HEAD at seating: 51338672964e4756e3199e828818090548390a2e

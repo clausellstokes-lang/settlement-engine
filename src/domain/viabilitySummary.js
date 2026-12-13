@@ -46,9 +46,9 @@ export const buildViabilitySummary = (isViable, issues, dependencies, plotHooks,
   const dailyNeed = Number(foodBalance?.dailyNeed) || 0;
   const uncoveredDeficit = Math.max(0, Number(foodBalance?.deficit) || 0);
   const rawDeficit = Math.max(uncoveredDeficit, Number(foodBalance?.rawDeficit) || 0);
-  const deficitPercent = dailyNeed > 0
-    ? Math.round((uncoveredDeficit / dailyNeed) * 100)
-    : Math.max(0, Math.round(Number(foodBalance?.deficitPercent) || 0));
+  // THE ONE HOME OF THE FOOD SHARE (STAPLE BUILD 4; N-11 point 7 (b) (iii), (v)): the share it is handed, the record's
+  // as the view prints it, divided by nothing here; a share of nothing is no strain, and the next true form speaks.
+  const deficitPercent = Math.max(0, Math.round(Number(foodBalance?.deficitPercent) || 0));
   const rawDeficitPercent = dailyNeed > 0
     ? Math.round((rawDeficit / dailyNeed) * 100)
     : deficitPercent;
@@ -60,7 +60,7 @@ export const buildViabilitySummary = (isViable, issues, dependencies, plotHooks,
   if (implausibleCount > 3) return ` IMPLAUSIBLE: ${implausibleCount} historical inconsistencies break believability.`;
   if (dependencyCount > 0)
     return `✓ VIABLE: Settlement can survive but has ${dependencyCount} operational dependenc${dependencyCount > 1 ? 'ies' : 'y'} that require active management. ${plotHooks.length} plot hooks available.`;
-  if (uncoveredDeficit > 0)
+  if (deficitPercent > 0)
     return `△ VIABLE WITH PROVISIONING STRAIN: ${deficitPercent}% of daily food need remains uncovered.`;
   if (rawDeficit > 0)
     return `✓ VIABLE WITH PROVISIONING SUPPORT: imports, reserves, or extraordinary supply cover ${rawDeficitPercent}% of daily food need.`;

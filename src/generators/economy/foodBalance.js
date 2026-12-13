@@ -93,7 +93,7 @@ export const FAMINE_HELD_STORE_MONTHS = 6;
  * through the field names below — the Defense stores row (`storageMonths`).
  * Pure: a function of its numbers only.
  * @param {{ dailyNeed: number, dailyProduction: number, importCoverage?: number, normalImportPct?: number, magicOffset?: number,
- *   deficitPct: number, surplusPct: number, stressFamine: boolean, storageMonths: number, hasGranary: boolean,
+ *   deficitPct: number, gapPct?: number, surplusPct: number, stressFamine: boolean, storageMonths: number, hasGranary: boolean,
  *   foodSources?: Array<'grain'|'livestock'|'fish'|'mill'|'game'>, failedSource?: 'grain'|'livestock'|'fish'|'mill'|'game'|null,
  *   famineCutPct?: number, foodwaysLine?: string, staple?: import('../stapleOf.js').Staple }} input
  * @returns {FoodRecord}
@@ -108,7 +108,7 @@ export function deriveFoodRecord(input) {
     // caller without it gets the same share of the same pounds.
     normalImportPct: Number.isFinite(input.normalImportPct) ? Number(input.normalImportPct) : pctOfNeed(input.importCoverage),
     magicPct: pctOfNeed(input.magicOffset),
-    gapPct: Math.round(input.deficitPct),
+    gapPct: Number.isFinite(input.gapPct) ? Number(input.gapPct) : Math.round(input.deficitPct), // N-11 point 7 (b) (ii): the writer's one share where it hands it
     surplusPct: Math.round(input.surplusPct),
     band: foodSecurityBandKeyOf(input.stressFamine, input.deficitPct + foodKindsGapOf(input.staple), input.surplusPct), // STAPLE BUILD 2 U4, THE KINDS TERM: the band reads the gap and the staple's shortfall (data/foodKindsTerm.js); gapPct above stays the pounds' share; no staple handed, no term
     storageMonths: input.storageMonths,
@@ -412,17 +412,16 @@ export const deriveFoodBalanceAnalysis = (population, terrain, institutions, con
     const shareOf = (/** @type {number} */ lb) => (needLb > 0 ? Math.round((lb / needLb) * 100) : 0);
     if (Number.isFinite(foodSecurity.importCoverage) && Number.isFinite(foodSecurity.magicOffset)) {
       // ONE FOOD LEDGER (TAIL-DEFECON-5, ruling R3; RECORD-MEASURE-3 c3a). The writer publishes its split (imports,
-      // magic, lb/day), so the view READS it, and its shortfall is what the writer's pounds leave of the need where the
-      // writer has a gap: the Economics tab's own remainder (`foodRowShown.js`). Rebuilt from the rounded `deficitPct`
-      // and split by proportion, the viability's "cannot cover ~N lbs" and the tab's "Short: N" were two figures in 221
-      // of the census's 720 (by up to 2,011 lb on a metropolis). Its per cent is never 0 beside a pound short (the tab's
-      // own floor, within V-FOOD-PCT's one step): no verdict reads "0% of daily food need remains uncovered".
+      // magic, lb/day), so the view READS it. THE ONE HOME OF THE FOOD SHARE (STAPLE BUILD 4; N-11 point 7 (b) (iii)):
+      // the writer's pounds add up and it makes the share once, so the view prints the record's uncovered pounds and
+      // its share and makes none of its own. It made them again, as what its rounded rows left of the need with a floor
+      // of one, and printed 3 lb short of 428 beside a record that read none (87 of 1,245 places disagreed).
       importCoverageFinal = Math.round(cImport);
       magicFoodOffset = Math.round(cMagic);
       magicFoodNote = magicFoodOffset > 0 ? magicFoodNoteFor() : '';
-      deficit = Number(foodSecurity.deficit) > 0
-        ? Math.max(0, Math.round(dailyNeedFinal - dailyProductionFinal - importCoverageFinal - magicFoodOffset)) : 0;
-      deficitPercent = deficit > 0 ? Math.max(1, shareOf(deficit)) : 0;
+      deficit = Math.max(0, Math.round(Number(foodSecurity.deficit) || 0));
+      const recordShare = Number.isFinite(foodSecurity.foodRecord?.gapPct) ? Number(foodSecurity.foodRecord.gapPct) : Number(foodSecurity.deficitPct);
+      deficitPercent = Number.isFinite(recordShare) ? Math.max(0, Math.round(recordShare)) : 0;
     } else {
       // A record persisted before the writer published its split carries only `deficitPct` and the need: the pounds are
       // reconstructed from them, clamped into [0, rawDeficit], and the covered gap is import-carried unless a caster
