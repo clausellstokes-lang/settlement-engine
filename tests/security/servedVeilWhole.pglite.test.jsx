@@ -30,8 +30,8 @@ import { stablePart } from '../../src/domain/worldPulse/stablePart.js';
 import { slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
 import { CARD_KINDS, curateModelFor, galleryPayloadFor, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { withFactionRenamed } from '../../src/components/settlements/helpers.js';
-import { galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
-import { unseenVeilAddresses, veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
+import { foldCase, galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
+import { lowerGaps, unseenVeilAddresses, veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
 import { eventIdFor } from '../../src/domain/dossier/entityLinks.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -617,5 +617,60 @@ describe('C17\'s default rows, part B: a default row the maker leaves standing i
         expect(said(got, HAND).length, 'the chain withholds').toBeLessThan(HAND.length);
       }
     }
+  }, 600_000);
+});
+
+/** C16: the third reader's four pairs, built from their code points; each way. */
+const C16PAIRS = [
+  ['The İron Gate guild seized the ford.', 'The i̇ron Gate guild seized the ford.'],
+  ['The King’s men seized the ford.', 'The king’s men seized the ford.'],
+  ['The Ωmega Hall burned to the ground.', 'The ωmega Hall burned to the ground.'],
+  ['The Åsgard Hall burned to the ground.', 'The åsgard Hall burned to the ground.'],
+];
+/** The fold table's documented lower-casing gaps, as a class (each beside its lower case). */
+const C16GAPS = [0x0130, 0x03F4, ...[0x1F88, 0x1F98, 0x1FA8].flatMap((b) => Array.from({ length: 8 }, (_, i) => b + i)), 0x1FBC, 0x1FCC, 0x1FFC, 0x2126, 0x212A, 0x212B]
+  .map((c) => String.fromCodePoint(c));
+const C16TOWN = (hiddenText, quoted) => ({
+  name: 'Fennick', tier: 'town', thesis: 'Fennick keeps the ford.',
+  pressureSentence: `Rumour has it: ${quoted} Nobody says more.`,
+  powerStructure: { factions: [{ faction: 'Ford Wardens', category: 'civic', power: 50, isGoverning: true, desc: 'The wardens keep the ford.' }] },
+  history: { historicalEvents: [{ name: 'The Seizure', type: 'conflict', yearsAgo: 2, description: hiddenText }] },
+});
+const C16HIDE = (rec) => EYES(rec, (a) => a.startsWith('field:event:') && a.endsWith(':description'));
+
+describe('C16: a composed field that holds a hidden text is withheld wherever the page\'s lower-case rule would withhold it', () => {
+  it('the four pairs, each way: no road serves the composed field, nor either page; the control is served', async () => {
+    for (const [a, b] of C16PAIRS) {
+      for (const [hiddenText, quoted] of [[a, b], [b, a]]) {
+        expect([...hiddenText].map((ch) => ch.codePointAt(0)).every((cp) => cp < 0x80 || [0x130, 0x307, 0x212A, 0x2019, 0x2126, 0x3C9, 0x212B, 0xE5].includes(cp)), 'the code points').toBe(true);
+        const rec = C16TOWN(hiddenText, quoted);
+        const s = await serve(rec, C16HIDE(rec));
+        expect([...allRoads(s), ['the pages', s.pages]].map(([l, v]) => [l, said(v, ['nobody says more'])]).filter(([, w]) => w.length), JSON.stringify(quoted)).toEqual([]);
+      }
+    }
+    const rec = C16TOWN(C16PAIRS[0][0], 'The mill wheel turned all night long.');
+    const c = await serve(rec, C16HIDE(rec));
+    expect(allRoads(c).map(([l, v]) => [l, said(v, ['nobody says more']).length]), 'the control').toEqual(allRoads(c).map(([l]) => [l, 1]));
+  }, 600_000);
+
+  it('the fold table\'s documented gaps as a class, each way: the chain withholds the composed field, and answers as the client; the fold of the page\'s lower case is the fold of the gaps lowered, on every code point', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    for (const g of C16GAPS) {
+      for (const [x, y] of [[g, g.toLowerCase()], [g.toLowerCase(), g]]) {
+        const rec = C16TOWN(`Gap words ${x}zed beyond the hill.`, `Gap words ${y}zed beyond the hill.`);
+        const pub = await sql('select public._gallery_sanitize_public_json($1::jsonb) as r', [JSON.stringify(rec)]);
+        const ov = C16HIDE(rec);
+        const got = await sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(pub), JSON.stringify(rec), JSON.stringify(ov)]);
+        expect(got.pressureSentence, `U+${g.codePointAt(0).toString(16)}`).toBeUndefined();
+        expect(got).toEqual(veilFieldsOf(pub, rec, ov, false));
+      }
+    }
+    const bad = [];
+    for (let cp = 1; cp <= 0x10FFFF; cp += 1) {
+      if (cp >= 0xD800 && cp <= 0xDFFF) continue;
+      const ch = String.fromCodePoint(cp);
+      if (foldCase(ch.toLowerCase()) !== foldCase(lowerGaps(ch))) bad.push(cp);
+    }
+    expect(bad).toEqual([]);
   }, 600_000);
 });

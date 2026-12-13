@@ -2376,3 +2376,21 @@ GATES at the cure: the lane's 32 files and every test that reads a reader of the
 above before their edits, green after: `closeHead214` 12 of 12, `ledgerLeakSql` 8 of 8); the arm file 30 of 30;
 `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed files exit 0.
 FOR THE JOINER: `ledgerLeakSql.pglite.test.js` is outside the lane's usual set.
+
+## C16: CURED (its own commit; written 2026-12-13 00:09 UTC)
+THE GUARANTEE: A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT; a composed field that holds
+its words is withheld wherever the page's own rule would withhold it, never more finely. BUILT: 217 (17) `_gallery_veil_fields`
+withholds a composed field where the lane's fold matches OR where the fold of the texts, with the lower casings the fold's table
+does not reach first lowered, matches (that equals the fold of the page's lower case on every code point, held by its arm). The
+fold's table and every other function that reads it are unchanged; signature, grant, rights and search path unchanged. Client
+twin: `unseenCaptureIds.js :: veilFieldsOf` and its new `lowerGaps`, the same. THE ROW, by label and word: C16 holds.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`), RED FIRST at 46d6c9da0c (2 red), green here; the file 32 of 32:
+- C16: the third reader's case, each way: no road serves the composed field, nor either page; the control is served. RED FIRST.
+- C16: the fold table's documented gaps as a class, each way, the chain against the client; and on every code point the fold of
+  the page's lower case equals the fold of the gaps lowered. RED FIRST.
+PLANTS, each run on C16's arms by name, red, the file restored: C16 SERVER (2 red); C16 TABLE (2); C16 CLIENT (1). Restored:
+217 sha256 0785d2b76789c0d571e15f11ce791152ff6009677eda33e9b599a34bd732830d, `unseenCaptureIds.js`
+c935e9c96d2c4b9a1f1850d8f18af23ac659813907e346e19e6b05788b2d541c, each equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file's imports (`foldCase`, `lowerGaps` added); no case or title changed.
+GATES at the cure: the lane's 32 files, `ledgerLeakSql` and every test that reads the changed function or the twin (a search: 33
+files, 553 of 553); `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed files exit 0. Part B's arms green.

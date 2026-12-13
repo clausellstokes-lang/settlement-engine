@@ -262,6 +262,22 @@ const pruneEdits = (c) => {
   else { delete c._userEdits; delete c._authored; }
 };
 
+const GAPS_FROM = '\u03F4\u1F88\u1F89\u1F8A\u1F8B\u1F8C\u1F8D\u1F8E\u1F8F\u1F98\u1F99\u1F9A\u1F9B\u1F9C\u1F9D\u1F9E\u1F9F\u1FA8\u1FA9\u1FAA\u1FAB\u1FAC\u1FAD\u1FAE\u1FAF\u1FBC\u1FCC\u1FFC\u2126\u212A\u212B';
+const GAPS_TO = '\u03B8\u1F80\u1F81\u1F82\u1F83\u1F84\u1F85\u1F86\u1F87\u1F90\u1F91\u1F92\u1F93\u1F94\u1F95\u1F96\u1F97\u1FA0\u1FA1\u1FA2\u1FA3\u1FA4\u1FA5\u1FA6\u1FA7\u1FB3\u1FC3\u1FF3\u03C9\u006B\u00E5';
+/**
+ * C16: the lower casings publicSafe.js's CASE_FOLD does not reach, lowered first (U+0130 to i and U+0307; U+03F4; the Greek
+ * capitals with prosgegrammeni; U+2126, U+212A, U+212B): `foldCase(lowerGaps(t))` equals `foldCase(t.toLowerCase())` on every
+ * code point (its arm), so a match by it is never finer than the page's lower-case rule. @param {string} t @returns {string}
+ */
+export function lowerGaps(t) {
+  let out = '';
+  for (const ch of t) {
+    const i = GAPS_FROM.indexOf(ch);
+    out += ch === '\u0130' ? 'i\u0307' : i >= 0 ? GAPS_TO[i] : ch;
+  }
+  return out;
+}
+
 /**
  * A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT (217 :: `_gallery_veil_fields`'
  * twin, the same rules in the same order): the share's hides read as the page reads them (readShareVeil, clampVeilDeltas,
@@ -420,14 +436,17 @@ export function veilFieldsOf(served, stored, overrides, frozen = false) {
       }
     }
   }
-  const texts = [...new Set(removed.filter((t) => t.length >= 12).map(foldCase))];
+  const kept = removed.filter((t) => t.length >= 12);
+  const texts = [...new Set(kept.map(foldCase))];
+  // C16: never finer than the page's lower-case rule (217 :: `_gallery_veil_fields`, the same)
+  const texts2 = [...new Set(kept.map((t) => foldCase(lowerGaps(t))))];
   if (texts.length) {
     for (const path of COMPOSED) {
       const segs = path.split('.');
       const lastSeg = /** @type {string} */ (segs.pop());
       const owner = segs.reduce((/** @type {any} */ cur, seg) => (isRec(cur) ? cur[seg] : undefined), out);
       if (!isRec(owner) || !Object.hasOwn(owner, lastSeg)) continue;
-      if (leavesOf(owner[lastSeg]).some((l) => texts.some((t) => foldCase(l).includes(t)))) delete owner[lastSeg];
+      if (leavesOf(owner[lastSeg]).some((l) => texts.some((t) => foldCase(l).includes(t)) || texts2.some((t) => foldCase(lowerGaps(l)).includes(t)))) delete owner[lastSeg];
     }
   }
   return out;

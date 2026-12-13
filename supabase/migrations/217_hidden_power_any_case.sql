@@ -1836,6 +1836,7 @@ declare
   ppl text[] := '{}';
   removed text[] := '{}';
   texts text[];
+  texts2 text[];
 begin
   if jsonb_typeof(served) is distinct from 'object' then
     return served;
@@ -2079,6 +2080,12 @@ begin
   -- what the record ALSO states of what was just hidden (the page's LL-8)
   texts := array(select distinct public._gallery_fold_case(t2.x) from unnest(removed) as t2(x)
                   where char_length(t2.x) + (select count(*) from regexp_split_to_table(t2.x, '') as ch(v) where ascii(ch.v) > 65535) >= 12);
+  -- (SERVER-VEIL 22, C16) never finer than the page's lower-case rule: a composed field is withheld where the fold matches OR
+  -- where the page's toLowerCase would; the latter as the fold of the text with the lower casings the fold's table does not
+  -- reach first lowered (U+0130 to i and U+0307; U+03F4; the Greek capitals with prosgegrammeni; U+2126, U+212A, U+212B),
+  -- which equals the fold of the page's toLowerCase on every code point (its arm)
+  texts2 := array(select distinct public._gallery_fold_case(replace(translate(t2.x, U&'\03F4\1F88\1F89\1F8A\1F8B\1F8C\1F8D\1F8E\1F8F\1F98\1F99\1F9A\1F9B\1F9C\1F9D\1F9E\1F9F\1FA8\1FA9\1FAA\1FAB\1FAC\1FAD\1FAE\1FAF\1FBC\1FCC\1FFC\2126\212A\212B', U&'\03B8\1F80\1F81\1F82\1F83\1F84\1F85\1F86\1F87\1F90\1F91\1F92\1F93\1F94\1F95\1F96\1F97\1FA0\1FA1\1FA2\1FA3\1FA4\1FA5\1FA6\1FA7\1FB3\1FC3\1FF3\03C9\006B\00E5'), U&'\0130', U&'i\0307')) from unnest(removed) as t2(x)
+                   where char_length(t2.x) + (select count(*) from regexp_split_to_table(t2.x, '') as ch(v) where ascii(ch.v) > 65535) >= 12);
   if cardinality(texts) > 0 then
     foreach k in array composed loop
       p := string_to_array(k, '.');
@@ -2093,7 +2100,17 @@ begin
                      select o.value from jsonb_each(case when jsonb_typeof(w.v) = 'object' then w.v else '{}'::jsonb end) as o) as y
                  )
                  select 1 from w cross join unnest(texts) as t2(x)
-                  where jsonb_typeof(w.v) = 'string' and strpos(public._gallery_fold_case(w.v #>> '{}'), t2.x) > 0) then
+                  where jsonb_typeof(w.v) = 'string' and strpos(public._gallery_fold_case(w.v #>> '{}'), t2.x) > 0)
+         or exists (with recursive w(v) as (
+                   select out #> p
+                   union all
+                   select y.v from w cross join lateral (
+                     select a.el as v from jsonb_array_elements(case when jsonb_typeof(w.v) = 'array' then w.v else '[]'::jsonb end) as a(el)
+                     union all
+                     select o.value from jsonb_each(case when jsonb_typeof(w.v) = 'object' then w.v else '{}'::jsonb end) as o) as y
+                 )
+                 select 1 from w cross join unnest(texts2) as t2(x)
+                  where jsonb_typeof(w.v) = 'string' and strpos(public._gallery_fold_case(replace(translate((w.v #>> '{}'), U&'\03F4\1F88\1F89\1F8A\1F8B\1F8C\1F8D\1F8E\1F8F\1F98\1F99\1F9A\1F9B\1F9C\1F9D\1F9E\1F9F\1FA8\1FA9\1FAA\1FAB\1FAC\1FAD\1FAE\1FAF\1FBC\1FCC\1FFC\2126\212A\212B', U&'\03B8\1F80\1F81\1F82\1F83\1F84\1F85\1F86\1F87\1F90\1F91\1F92\1F93\1F94\1F95\1F96\1F97\1FA0\1FA1\1FA2\1FA3\1FA4\1FA5\1FA6\1FA7\1FB3\1FC3\1FF3\03C9\006B\00E5'), U&'\0130', U&'i\0307')), t2.x) > 0) then
         out := out #- p;
       end if;
     end loop;
