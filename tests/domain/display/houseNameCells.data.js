@@ -387,7 +387,6 @@ export const WAITING = Object.freeze({
     'Gladiatorial school': LINES,
     'Colosseum/arena': LINES,
     'Shipyard': 'N-20 point 11 (d): the Canoe yard waits on its lines and prints as today',
-    'Major monasteries (5-10)': 'N-41 point 4 (d) (3): its own cell "Major priests\' schools" names the clergy, and a name never answers for itself, so presumedThings.walker ARM 1 refuses it; it waits, with its face the senior abbot (a STOP sent to the chair, 2026-12-13)',
   }),
   steppe: Object.freeze({
     'Alehouse': LINES,
@@ -512,6 +511,7 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Rookery': /\brook\w*\b/i,
     'Monastery or friary': /\bmonastic herb gardens\b/i,
     'Multiple monasteries': /\b(multiple religious orders|different religious orders|monastic schools|monasteries communicate|each of a different order|more than one monastery, and no two of the same order)\b/i,
+    'Major monasteries (5-10)': /\b(major monastic houses|venerated relics|senior clerics|great monastic houses|major monasteries|held by the monasteries|across multiple scriptoria)\b/i,
     'Black market bazaar': /\bunderground bazaar\b/i,
     'Opera house': /\bopera\b/i,
     'Brothel (red light district)': /\bred[- ]light\b/i,
@@ -581,6 +581,7 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the magistrate': 'the judge',
     'the reeve': 'the tribute collector',
     'the rookery boss': 'the loft boss',
+    'the senior abbot': 'the head priest',
     'the workhouse master': 'the labour-house master',
   }),
   steppe: Object.freeze({

@@ -54,6 +54,7 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the magistrate': 'the judge',
     'the reeve': 'the tribute collector',
     'the rookery boss': 'the loft boss',
+    'the senior abbot': 'the head priest',
     'the workhouse master': 'the labour-house master',
   }),
   steppe: Object.freeze({

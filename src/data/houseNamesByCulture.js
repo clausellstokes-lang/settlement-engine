@@ -71,4 +71,5 @@ export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
   'Democratic assembly': Object.freeze({ steppe: 'Great assembly' }),
   'Monastery or friary': Object.freeze({ mesoamerican: 'Priests\' school' }),
   'Multiple monasteries': Object.freeze({ mesoamerican: 'Priests\' schools' }),
+  'Major monasteries (5-10)': Object.freeze({ mesoamerican: 'Major priests\' schools' }),
 });
