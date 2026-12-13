@@ -6,7 +6,7 @@
   CULTURES' BUILDER, by pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-6.txt` on the
   record at `fbbb84ceef63`, its sha256 `a88cf278...8236b8c` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-5; N-34
   points 5 and 6, N-36 point 3, N-38 point 8, N-39 points 3, 4 and 5, N-40 points 3 and 4, N-41 points 6 and 7.
-- **Written:** 14:53 UTC on 2026-12-13 (STEP 1; the 18 pinned, pushed `a250660b7`, hook exit 0 at 14:56 UTC); 16:30 UTC (the Latin-inspired leaving, pushed `ef8010f82`); 16:34 UTC (its nine pinned, pushed `c3cb315de`); 16:41 UTC (N-45 point 4; the close).
+- **Written:** 14:53 UTC on 2026-12-13 (STEP 1; the 18 pinned, pushed `a250660b7`, hook exit 0 at 14:56 UTC); 16:30 UTC (the Latin-inspired leaving, pushed `ef8010f82`); 16:34 UTC (its nine pinned, pushed `c3cb315de`); 16:41 UTC (N-45 point 4; the close); 16:52 UTC (the four signed holders pinned, `6ccc41056`; the close brought up to the chair's message of 16:46 UTC).
 
 ## STEP 1, THE BASE (13:55 to 14:51 UTC; sent to the chair, asking nothing)
 
@@ -192,7 +192,27 @@ and not edited, FOR THE CHAIR'S SIGNING (N-45 point 4):
 VISIBLE WORDS CHANGED, the owner's to strike: a Mesoamerican-inspired abbot's or abbess's honorific, "Head Monk" to "Head
 Priest", "Head Nun" to "Head Priestess" (World/NPCs and wherever the honorific prints). Gates at the push's hook.
 
-## THE CLOSE (16:41 UTC): SOUTH ASIAN BUILD 6 closes whole before 17:45 UTC (N-45 point 7 (d))
+## THE LATIN-INSPIRED LEAVING'S FOUR HOLDERS, SIGNED AND PINNED (the chair's message of 16:46 UTC, N-53 point 4; pushed `6ccc41056`)
+
+The chair read `d42c4f648` (not vetoed) and signed the four holders of no signed class. Pinned in one commit of their own:
+`faceHonorifics.test.js` (the Latin-inspired abbot's 2 cells; the table's count 79 to 81); `w2FixData14Rows.test.js`
+LV-CATHEDRAL (`r2s-under_siege-city-0`, Latin-inspired: "Temple repairs here depend on stone"); `cultureTrueGrid.shared.mjs`
+(the allowances `church-land` and `parish-priest-rites` out, the ceiling 11 to 9, by that file's own law). The 4 files 72 of
+73: the one red is `faceHonorifics.test.js`'s pinned forms for the Mesoamerican-inspired head priest's 2 cells (N-45 point
+4), which wait for the chair's signing. (That commit's message speaks of this STATE; the STATE's edit failed on a
+duplicated heading and comes in the commit after it, documents alone.) THE CHAIR'S RULINGS ON THE THREE ROWS NAMED: the
+graveyard's own line goes to the words' second reader, NOT BUILT; the spire's sibling prints "The great temple's roof is the
+tallest thing for miles." in the Latin-inspired (a `byCulture` cell, as the tower's); `governanceNarrative.js:491` joins the
+leaf's declared set and takes the culture's ruled word for the house. Both are the successor's, with the Greek-inspired
+leaving (RESUME PLAN).
+
+## FOR THE JOIN
+
+The Mesoamerican-inspired head priest's honorific cells (`faceHonorifics.js`, N-45 point 4) travel with the names' rows'
+lane's role words "the head priest" and "the head priestess", which NAMES ROWS BUILD 5 builds beside this lane: join them
+together.
+
+## THE CLOSE (16:41 UTC; brought up at 16:52 UTC): SOUTH ASIAN BUILD 6 closes whole before 17:45 UTC (N-45 point 7 (d))
 
 Pushed: the 18 signed holder cases pinned `a250660b7`; the Latin-inspired leaving `d42c4f648` with `ef8010f82`; its nine
 holders of the signed class pinned `c3cb315de`; the Mesoamerican-inspired head priest and this STATE (the commit after
@@ -206,10 +226,15 @@ A successor starts here alone:
    binds a successor with its own name in place), this STATE whole, and on the record N-41 points 6 and 7, N-44 point 10, N-45
    (its point 3 (b): one message a unit, one line a commit, a STOP only where the plan or the brief names one) and every entry
    after them that names this seat or lane.
-2. DONE: STEP 1; the 18 pinned; the Latin-inspired leaving with its nine pinned; N-45 point 4. FIRST: READ THE RECORD for the
-   chair's word on the four Latin-inspired holders of no signed class (faceHonorifics' table, LV-CATHEDRAL, the grid's two
-   allowances), on the graveyard's line and the spire's sibling, and on the Mesoamerican-inspired holders named above; pin
-   each signed holder in a commit of its own with a dated note.
+2. DONE: STEP 1; the 18 pinned; the Latin-inspired leaving with its nine pinned and its four signed holders pinned; N-45
+   point 4. FIRST: READ THE RECORD for the chair's word on the Mesoamerican-inspired head priest's two holders (above); pin
+   them, when signed, in a commit of its own with a dated note. THEN, WITH THE GREEK-INSPIRED LEAVING (the chair's message
+   of 16:46 UTC, N-53 point 4): the spire's sibling, "The great cathedral's spire is the tallest thing for miles.", prints
+   "The great temple's roof is the tallest thing for miles." in the Latin-inspired (a `byCulture` cell on its leaf line,
+   as the tower's); the governance conflict of `governanceNarrative.js:491` ("The church wants approval rights over market
+   day activities. ...", its sibling set in `powerSiblings.js`) joins the leaf's declared set and takes the culture's ruled
+   word for the house, as every line of the church's words does. The graveyard's own line is NOT BUILT (the words' second
+   reader's).
 3. THEN, in this order (START-SOUTH-ASIAN-BUILD-6 point 3 onward): THE GREEK-INSPIRED LEAVING, as the Latin-inspired was
    built: the key out of `CHURCH_WORD_CULTURES`, red first; the abbot's two cells "Head Monk" and "Head Nun" in its overlay;
    M4-2's words as a `byCulture` cell for `greek` beside each `latin` cell (the tower in `churchLinesElsewhere.js`, the
