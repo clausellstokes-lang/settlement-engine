@@ -7832,3 +7832,59 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     every walker of its units red at the base by name, as its start file and its seating message word them (the
     park-debt arm 109 against 106; the lighting census's pin held for the one signing). Unit 1 next.
   - 4. THE NEXT PLACE THAT FREES, other than a lane's own successor's, goes to PLAIN MEASURE 1 (N-90 point 4, N-91).
+
+- **N-93 N-87 (b) CORRECTED BY NAME: THE SIXTH CHAIR'S RULING BR21 STANDS; H5b's SECOND AND THIRD KINDS CURED; K10's
+  ONE PART OF A PAGE GOES TO THE PLAIN SURFACE (written 21:50 UTC on 2026-12-13).**
+  - 1. **N-87 (b) IS CORRECTED BY NAME (rule 18). THE SIGNING OF THE ONE HOLDER IS WITHDRAWN.**
+    - (a) THE ERROR, THE CHAIR'S OWN: N-87 (b) signed `bar7EconTab` C39519 moving and ruled that the case strikes the
+      second entry too. The chair had not read the head note of the reader the build touches.
+      `src/domain/facts/houseInputAtHand.js`, above `KEY_IMPORT_WORDS`, carries RULING BR21 (the sixth chair,
+      2026-11-17, vetoable by the owner): RITUAL HERBS ARE NOT AN APOTHECARY'S OR AN ALCHEMIST'S STOCK; "Ritual wood
+      and herbs (ancient grove damaged)" feeds no house of medicine. ENGINE STEP 16 said so at 21:40 UTC, before it
+      built, and it was right to.
+    - (b) RULED: BR21 STANDS. A standing ruling that words a comparison by name is overruled only by name, and the
+      chair does not overrule this one: a grove's ritual herbs are not a medicine shop's stock, and the town reads
+      truer so.
+    - (c) (b) BY THE READING (ii) STAYS SIGNED, EXCEPT FOR THE HERBS OF A HOUSE OF MEDICINE: there THE WORDS DECIDE AS
+      AT THE TIP `5981d8dc8eae` (N-78 point 5's fall-back (iii), for this one comparison), in every path the build
+      touches. The mechanics are the builder's within that bound; a change that touches more than that comparison is
+      shown to the chair before its push.
+    - (d) THE HOLDER IS NOT TOUCHED: C39519 stays as it stands and passes with the build. The start file's "THE HOLDER
+      IN A COMMIT OF ITS OWN" is struck. The arm gains one case, red first: the ritual entry alone brings no herbs to
+      a house of medicine, and "Herbs and forage (local gathering areas exhausted)" does.
+    - (e) MEASURED AGAIN BEFORE THE PUSH: the 720 in the four readers (no row moves); the 37 files at the tip's own
+      figures, 620 passed and 9 failed, NO HOLDER. A figure that differs is a STOP. The same sentence holds in unit
+      3's two readers.
+    - (f) N-87 (b)'s SENTENCE IS NARROWED: THE GOODS' TABLE IS THE ONE READING OF WHAT AN ENTRY BRINGS, EXCEPT WHERE A
+      STANDING RULING WORDS A COMPARISON BY NAME.
+    - (g) FOR THE OWNER, THE CALL SHOWN HIM AT 21:10 UTC IS WITHDRAWN. As the chair said then: a town that imports
+      ritual wood and herbs counts as having herbs, and its alchemist is not marked short. As it was before and as it
+      stays: ritual herbs feed no house of medicine, and the alchemist stays marked short, as the sixth chair ruled.
+      His to strike.
+    - (h) THE CHAIR'S PRACTICE FROM HERE: before a holder's move is signed, the head note of the reader the build
+      touches is read for a standing ruling by name.
+  - 2. **ENGINE STEP 16: ITS BASE ACCEPTED** (its message of 21:40 UTC): the lane by name `5981d8dc8eae` equal to its
+    HEAD; the three gates; the 26 files as its predecessor's list; every figure equal. Point 1 was given to it by
+    message at 21:47 UTC.
+  - 3. **SERVER-VEIL 27: H5b's SECOND AND THIRD KINDS, CURED, PUSHED `beec851fa21a`** (N-84 point 1 (b)): ONE RULE ON
+    THE SERVED SIDE AND ITS TWIN, one new helper granted to nobody. READ BY THE CHAIR: the two product files, the
+    grants' list and the harness line. Its arms ride with it, red first at `309c8eb95076` by its word; three plants
+    red and out. The lane's 174 files: the only reds the base's known three. Next by its word: H3's arm widened, the
+    hash run, the cost arm, the owner's table. CURES CHECK 1 reads the cure within its own lines (row S5) on the
+    chair's message at the builder's close.
+  - 4. **STAPLE BUILD 11: K10 AND K11 READ AND SAID**, pushed `069834058` (documents only). At K8's push the 203
+    files: 2,822 passed, 51 failed, 33 skipped; the 51 are the base's, file by file.
+    - (a) K11 HOLDS: a withheld house's words remain only where earlier rulings place them.
+    - (b) K10 FAILS ON ONE PART OF A PAGE, TABLED AS N-33 RULED: the generation rail
+      (`src/components/PipelineRail.jsx`, in the drawer opened from the Create page's output and from a dossier)
+      prints the first eight lines of each opened step. In 201 of the 324 births (88 of them golden) it prints the
+      draw's line and not the staple's line after it, which says what became of the row.
+    - (c) RULED: THE TABLED PART IS THE PLAIN SURFACE'S (N-90, N-91) AND FALLS UNDER THE BAR'S SECOND KIND (N-77 point
+      1 (b)): a first screen prints a line the record takes back one line later, with a slip of grammar in it. ITS
+      CURE IS RULED WITH THE FIRST SCREENS' PROPOSAL AND IS NOT BUILT IN THE STAPLE'S LANE. PLAIN MEASURE 1 carries it
+      as a named row of its unit 3, three candidates measured: the rail prints no line of a step; the rail prints a
+      step's lines whole; the line reworded. The slip of grammar, NAMED, NOT BUILT until now, rides with that row.
+    - (d) NEXT: the goldens' table, one message for the chair's signing.
+  - 5. **THE HEARTBEAT OF 21:45 UTC**: six run (STAPLE BUILD 11, SERVER-VEIL 27, FIFTH JOIN 3, JOIN CURES 2, ENGINE
+    STEP 16, CURES CHECK 1). No place has freed. The next that frees, other than a lane's own successor's, goes to
+    PLAIN MEASURE 1.
