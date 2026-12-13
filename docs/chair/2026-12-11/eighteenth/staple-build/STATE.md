@@ -98,19 +98,49 @@ git rev-parse HEAD at seating: f30228c5e30443daaa6b00cc604be76c381753c4
 - FINDINGS NAMED, NOT BUILT (optional follow-ups): the viability's mill suggestion where the staple withholds the mill;
   the grain chain's outputs for a place whose stand-in is withheld.
 
+## THE CHAIR'S MESSAGE OF 09:23 UTC (N-25), AND THE CLOSE
+
+- (1) U3 under the rule SIGNED as tabled; the transient key accepted. (4) The Sawmill of `r2s-insurgency-village-1`
+  STANDS; nothing built.
+- (2) `fortuneLawFortune` (d) AMENDED AT ITS RECOMPUTE ALONE, `e1304ae27`, a commit of its own with a dated note: the
+  recompute reads the stored roster with each row the town's own trace names as withheld by the staple (`staple.*`),
+  rebuilt from the catalogue's row for that id. Red 3 of 12 before, green 12 of 12 (the file 16 of 16); the plant (the
+  stored roster alone) reds 3, file restored with sha256 equal.
+- (3) NOT BUILT, the close came first: "A ROW THE STAPLE WITHHOLDS LEAVES ITS TRACE LINE, EVERY ONE; a withheld Bakers
+  row takes the same line the mill's row takes". Two things found for the successor and the chair:
+  (a) THE RICE-FIRST PLACES HAVE NO SUCH SENTENCE. The mill's line is the substitute's sentence or "This <tier> lives on
+  maize, which it grinds at home."; no mill is withheld in a rice-first place, and 40 rice-first births lose the Bakers
+  (`east_asian` 17, `south_asian` 23). The maize sentence would be false there. Asked of the chair: their sentence (a
+  word the owner vetoes), or no line for them.
+  (b) THE CASCADE'S WITHHELD ROWS LEAVE NO TRACE TODAY (4 Bakers rows over the 1,245): cascadePass records its additions
+  only. Every one must leave its line.
+- The third cut (`13998c4a8`) waits on the chair's signing; its holders `foodExports` and `presumedThings.walker` stand red.
+
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 6)
 
 - Asked of the chair, not signed: the third cut under the rule (its moved rows, its 49 golden rows by name, its line, its
   holders `foodExports` and `presumedThings.walker`), as `U5-CUT3-RULE-PROOF.md` tables them.
-- Asked of the chair, not signed: U3 under the rule's moves (the stores in 83, the standing in 63, the printed label in
-  55, as `U3-RULE-PROOF.md` tables them) and its holder `fortuneLawFortune` red 3 of 12. No golden taken again; no
+- SIGNED by the chair (09:23 UTC, N-25): U3 under the rule's moves (the stores in 83, the standing in 63, the printed
+  label in 55); `fortuneLawFortune` amended at its recompute (`e1304ae27`), green 12 of 12. No golden taken again; no
   holder pinned again; no stored key added.
 
-## RESUME PLAN (STAPLE BUILD 6, written at its stop on the measure)
+## RESUME PLAN (STAPLE BUILD 6, written at its close, 09:40 UTC)
 
 A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-6.txt` on the record (its ORDER), this section, and
-STAPLE BUILD 5's RESUME PLAN below (its points 1, 4 and 5 stand). FIRST read the record for the chair's ruling on this
-stop (entries after N-19 that name the staple).
+STAPLE BUILD 5's RESUME PLAN below (its points 1, 4 and 5 stand). FIRST read the record: N-21 point 4, N-25 (the
+chair's message of 09:23 UTC, held above), and every newer entry naming the staple, above all the word on the third
+cut's signing and on (3) (a) above.
+0. NEXT UNIT, in this order: (i) the trace line for every withheld row (N-25 point 3): in
+   `steps/assembleInstitutions.js` the roster step's `if (!mill) continue;` before `recordTrace` goes, so a withheld
+   Bakers row records the same cause (the substitute's or the maize sentence) where the place is maize whole; for a
+   rice-first place the sentence the chair rules ((3) (a) above); the cascade's withheld rows (`onStapleWithheld` in
+   `steps/cascadePass.js`) record the same trace from cascadePass. Red first (a test reading the trace of a maize city
+   whose Bakers were withheld, `r2r-town-36`, and of `r2s-occupied-city-3`, the cascade's); the count of births that
+   gain the line, old beside new, by `u6-food-record.mjs` (add the trace lines to its dump), the owner's to veto; the
+   1,245 `rule` proof again (nothing but the trace may move); `fortuneLawFortune` stays 12 of 12. (ii) The pins the
+   chair signs for the third cut, each in a commit of its own with a dated note. (iii) The fourth cut (the huller):
+   where the huller grinds the place's staple, the food writer reads it as it read the mill and the withdrawn row is no
+   longer handed for that town (N-21 point 4 (c)).
 1. SET UP as STAPLE BUILD 5's point 1; the reds at `f30228c5e3` as THE BASE above.
 2. DONE AND PUSHED: the base; the measure `N19-CUT3-MEASURE.md` with its tool; U3 under the rule (`U3-RULE-PROOF.md`);
    the third cut under the rule (`U5-CUT3-RULE-PROOF.md`), sent FOR SIGNING. FIRST read the chair's word on it. A holder
