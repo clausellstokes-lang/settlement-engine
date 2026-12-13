@@ -7607,3 +7607,17 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     reader's page); then the chair's word; then the plan's change red first and the lines ground by ground. The plan
     is at view time: no birth should move. NOT SEATED: it stands at the head of the seventh part and takes a place
     only when no seat of the first six parts waits for one.
+
+- **N-83 CURES CHECK 1 BRIEFED: ONE READER FOR THE TABS' THREE CURES AND THE VEIL'S ONE (written 20:31 UTC on
+  2026-12-13).**
+  - 1. `prompts/START-CURES-CHECK-1.txt`, by pointer and by guarantee: a reader on a new branch,
+    `lane/cures-check-2026-12-13`, cut at the tabs' lane's tip; rows W8 to W11 (the tabs' units 8 to 11) and S5, S6
+    (the veil's row H5b and its builder's diff). BOUNDED BY THE BAR (N-77 point 2 (b)): the four cures within their
+    own lines, no whole read, no search outside its rows; what an earlier reader left NOT READ stays not read. SEATED
+    ONCE, when TABS BUILD 4 and SERVER-VEIL 27 have both closed, in a place free then; each find's particulars typed
+    after point 10 and written to no file. THE TABS' LANE AND THE VEIL'S JOIN AFTER ITS READ, AND THE MIGRATION GOES
+    TO THE OWNER'S CHECKLIST AFTER IT.
+  - 2. READ, EACH ASKING NOTHING: SIGNIN 18's base (20:23 UTC): its lane equal by name, the three gates equal, its 94
+    browser arms and 65 unit cases green, its units narrowed as N-79 point 2 rules. TABS BUILD 4's unit 8, PUSHED
+    `60bf71a88c24` at 20:27 UTC: its arm red first at the base with the maker's control green, the cure one line in
+    place, its plant red; unit 9 next.
