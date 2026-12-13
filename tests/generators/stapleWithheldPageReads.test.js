@@ -41,6 +41,11 @@
  * count of a chain's supporters reads the roster as drawn for the chain of the place's own substitute staple, and the
  * roster as it stands for every other (the fish beside herds keeps its move, the truer reading). 29 births (livestock 27,
  * fish 2) read their own staple partly worked. Red on `8ae6e6626`.
+ *
+ * K8 (N-41 point 3 (f), its reach ruled by N-73 point 5, STAPLE BUILD 11): THE MILLER'S FLOUR SECRET TAKES A TWIN WHERE
+ * THE ROSTER HOLDS NO HOUSE OF THE BAKERS' TRADE: the secret keeps its slot and prints the twin's stakes, text only, the
+ * draw unmoved. 92 births of the 1,245 printed the bakers where the town holds none: 7 whose staple withheld the Bakers
+ * (`r2r-city-42` among them) and 85 that never drew them (`r2r-village-4` among them). Red on `baa8eed3a`.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
@@ -54,6 +59,8 @@ import { worksStapleOf } from '../../src/data/institutionalCatalog.js';
 import { computeActiveChains } from '../../src/generators/computeActiveChains.js';
 import { foodwaysLineOf, sourcesNamedIn } from '../../src/domain/foodways.js';
 import { goldenCorpus, keyOf } from '../helpers/goldenMasterCorpus.js';
+import { settleTitleLines } from '../../src/generators/people/poolMap.js';
+import { TITLE_SECRETS } from '../../src/data/people/titleSecretsPresentations.js';
 
 const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
 const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
@@ -231,4 +238,31 @@ describe('K6: a place that lives on a substitute reads its own staple worked as 
     expect(stage(s, 'livestock')).toBe('fullyExploited');
     expect(stage(s, 'fish')).toBe('partiallyExploited');
   }, 60_000);
+});
+
+describe('K8: the miller\'s flour secret takes its twin where the roster holds no house of the bakers\' trade', () => {
+  const FLOUR = 'Mixes ground chalk and bean meal into the flour in the lean months to make it go further';
+  const OWN = 'The bakers would turn on the miller at once, and the people who ate the bread would not forgive it';
+  const TWIN = 'The households who buy the flour would turn on the miller at once, and none of them would forgive it';
+  const BAKERS = /\bbak(?:er|ers|ery|eries|ehouse)\b/i;
+  const millerOf = (s) => (s.npcs || []).filter((n) => n.secret?.what === FLOUR);
+  it.each([
+    ['r2r-city-42', 'its staple withheld the Bakers', TWIN],
+    ['r2r-village-4', 'it never drew Bakers', TWIN],
+    ['r2r-town-24', 'its Bakers stand', OWN],
+  ])('%s (%s): the secret keeps its slot; the stakes as the roster reads', (seed, _why, stakes) => {
+    const s = birth(seed);
+    expect((s.institutions || []).some((i) => BAKERS.test(i.name))).toBe(stakes === OWN);
+    const faces = millerOf(s);
+    expect(faces).toHaveLength(1);
+    expect(faces[0].secret).toEqual({ what: FLOUR, stakes });
+  }, 60_000);
+  it('the settle step on a made card: the twin where no bakery stands, its own where one does; the other secrets untouched', () => {
+    const town = (bakery) => ({ facts: /** @type {any} */ ({ hasInstitution: (k) => (k === 'bakery' ? bakery : false) }), boundaries: {}, held: null });
+    expect(settleTitleLines({ secret: { what: FLOUR, stakes: OWN } }, 'the miller', town(false)).secret).toEqual({ what: FLOUR, stakes: TWIN });
+    expect(settleTitleLines({ secret: { what: FLOUR, stakes: OWN } }, 'the miller', town(true)).secret).toEqual({ what: FLOUR, stakes: OWN });
+    for (const row of TITLE_SECRETS['the miller'].filter((r) => r.secret !== FLOUR)) {
+      expect(settleTitleLines({ secret: { what: row.secret, stakes: row.stakes } }, 'the miller', town(false)).secret).toEqual({ what: row.secret, stakes: row.stakes });
+    }
+  });
 });

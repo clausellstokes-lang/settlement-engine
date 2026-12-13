@@ -20,9 +20,9 @@ git rev-parse HEAD at seating: baa8eed3a59528afcb1b4908535268f629577391
   three new cases, red first (they were written before the run reached their file). `U11-PROOF.md`.
 - Sent to the chair at 20:08 UTC; it asked nothing.
 
-## K8: THE MILLER'S TWIN, READING (A) (N-41 point 3 (f), N-73 point 5): A STOP FOR THIS KIND ALONE (20:46 UTC); NOTHING OF IT IN SOURCE (`U11-PROOF.md`)
+## K8: THE MILLER'S TWIN, READING (A) (N-41 point 3 (f), N-73 point 5): A STOP (20:46 UTC), RULED BY OPTION (1) (the chair's message of 20:55 UTC); BUILT (`U11-PROOF.md`)
 
-- THE CURE AS TESTED (`U11-K8-CURE.patch`, not committed to source): `U10-K8-DRAFT.patch` as it stands, one line of its
+- THE CURE AS TESTED (`U11-K8-CURE.patch`, now in source as it holds it): `U10-K8-DRAFT.patch` as it stands, one line of its
   doc comment worded to reading (A), and K8's four cases in `stapleWithheldPageReads.test.js`.
 - RED FIRST at `baa8eed3a`: 3 of 4 (the control `r2r-town-24` green); green 29 of 29; two plants red (3, 4), each file
   restored and its sha256 shown equal.
@@ -35,27 +35,37 @@ git rev-parse HEAD at seating: baa8eed3a59528afcb1b4908535268f629577391
   banked row of its register). `institution: mill` added to the twin's needs moves 0 births and does not answer it.
   Sent to the chair with three ways: a register row for signing; the walker reading the twins; a sentence that names
   no miller.
+- RULED (the chair's message of 20:55 UTC; N-86 to carry it): OPTION (1), NARROWLY. The twin carries its own line's banked
+  debt: one row in `presumedThings.register.json` arm 1, beside the old line's, `mill`, `after-release`, hash
+  `159d6a43f1be872d`; nothing else in the register. Arm 1's rows 743 to 744 (no count or ceiling pins them). The walker
+  without the row: ARM 1 and the base's ARM 2 red; with it: ARM 2 alone. The 203 files' reds: the base's 51 by file.
+- BUILT in one commit (the cure, the arm, the row), for the chair's reading of the pushed diff; the signing is the
+  chair's word, recorded then.
+- NAMED, NOT BUILT (option (2)): the walker does not read the title lines' twins as a declared table: after the release,
+  with the class it belongs to. Option (3) not taken: the twin's sentence stands as shown to the owner.
 
 ## FOR THE OWNER'S SIGNING (STAPLE BUILD 11)
 
-- K8's twin, as STAPLE BUILD 10 lists it, not built: old "The bakers would turn on the miller at once, and the people who
+- K8's twin, as STAPLE BUILD 10 lists it, built: old "The bakers would turn on the miller at once, and the people who
   ate the bread would not forgive it", new "The households who buy the flour would turn on the miller at once, and none
   of them would forgive it", in 92 births (the miller's card, its secret's stakes).
-- No golden taken again; no holder pinned again; no stored key added.
+- K8's register row (arm 1, 743 to 744), for the chair's signing at its reading of the pushed diff.
+- No golden taken again; no other holder pinned again; no stored key added.
 
-## RESUME PLAN (STAPLE BUILD 11, written at K8's STOP, 20:46 UTC)
+## RESUME PLAN (STAPLE BUILD 11, written at K8's build, 21:03 UTC)
 
 A successor starts here alone: COMMON, its own start file, this section, STAPLE BUILD 10's RESUME PLAN below (its points
-2 to 5 stand), and the record's entries newer than N-74 that name the staple (the ruling of K8's STOP first).
-0. DONE AND PUSHED: the base; K8's measure, proof and STOP (docs only). The 203 files are the union of THE NAMED 127 and
-   THE 98 HOST FILES (`grep -rlE "foodGenerator|stapleOf|foodBalance|foodKindsTerm|foodLand|stapleOfLand|foodRowShown|
-   viabilitySummary" tests` kept to `*.test.js(x)`, with the files named in STAPLE BUILD 7's RESUME PLAN point 3 and
-   `stapleWithheldPageReads`, `chainCardNoHouse`; and every test file naming `EconomicsTab` or `EconomicsLedger`).
-1. NEXT, K8 AS THE CHAIR RULES ITS STOP: `git apply docs/chair/2026-12-11/eighteenth/staple-build/U11-K8-CURE.patch`,
-   then what the ruling adds; the 203 files once (their reds the base's 51 by file); the scan
-   (`tools/u11-k8-scan.mjs dump` of the base and the cure, `compare`) shows the 92 again; push alone.
-2. THEN K10 and K11 read and said over the 324 (not built); THEN THE GOLDENS ONCE for the chair's signing (K8's 45 golden
-   births among them, by cause); the engine's lane only at the chair's word; then the huller, a measure first.
+2 to 5 stand), and the record's entries newer than N-74 that name the staple (N-86 first).
+0. DONE AND PUSHED: the base; K8 built as ruled (the cure, its four cases, the register's one row). The 203 files are the
+   union of THE NAMED 127 and THE 98 HOST FILES (`grep -rlE "foodGenerator|stapleOf|foodBalance|foodKindsTerm|foodLand|
+   stapleOfLand|foodRowShown|viabilitySummary" tests` kept to `*.test.js(x)`, with the files named in STAPLE BUILD 7's
+   RESUME PLAN point 3 and `stapleWithheldPageReads`, `chainCardNoHouse`; and every test file naming `EconomicsTab` or
+   `EconomicsLedger`); their reds the base's 51 by file.
+1. NEXT, K10 and K11 read and said over the 324 (N-33 point 2 (j), (k)): not built; a page or a line that fails either
+   is tabled.
+2. THEN THE GOLDENS ONCE for the chair's signing, one table old beside new (the third cut's 49, K2's 12, K4 8 golden
+   births, K5 7, K6 24, K8 45), by cause; `generatorGoldenMaster` is red at the base, so read its row diff, never
+   re-record it. The engine's lane only at the chair's word; then the huller, a measure first.
 
 ---
 

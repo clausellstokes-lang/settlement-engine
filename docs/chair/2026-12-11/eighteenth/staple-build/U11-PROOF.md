@@ -63,3 +63,15 @@ A STOP FOR THIS KIND ALONE, sent to the chair. Nothing of K8 committed to source
 `U11-K8-CURE.patch` (the draft, the one comment line, K8's four cases). The ways the chair may rule: (1) a register row
 for the twin's line beside the old line's (`mill`, `after-release`), a holder for signing; (2) the walker reads the
 twins' declarations (a test's change, not this seat's); (3) a twin sentence that names no miller (the owner's words).
+
+## K8 RULED (the chair's message of 20:55 UTC, N-86 to carry it): OPTION (1), NARROWLY; BUILT
+
+- THE ROW: one row in `tests/lint/presumedThings.register.json`, arm 1, directly after the old line's, same thing, same
+  reason: `["mill", "after-release", "The households who buy the flour would turn on the miller at once, and none of them
+  would forgive it", "159d6a43f1be872d"]` (the hash the walker's `literalHash`, the sha256 of the whole line, 16 hex).
+  Nothing else in the register. ARM 1's ROWS: 743 old, 744 new. The walker pins no count or ceiling of arm 1's rows (its
+  one ceiling is the look-twin rows' four, unmoved).
+- THE ROW'S PROOF, the walker with the cure: WITHOUT the row 2 failed of 44 (ARM 1 on the twin's line; ARM 2, the
+  base's own red); WITH it 1 failed of 44 (ARM 2 alone, as at the base). With `stapleWithheldPageReads`: 72 of 73 green.
+- THE 203 FILES: the cure's run (2821 passed, 52 failed: the 51 and ARM 1) with ARM 1 answered by the row; the register
+  is read by the walker's own files alone, so the reds are THE BASE's 51 by file.

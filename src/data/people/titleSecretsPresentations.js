@@ -2383,9 +2383,18 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
  * no draw (`people/poolMap.js :: settleTitleLines`). The master fishmonger's welcoming row talks of the boats and the catch;
  * where no catch is landed in the town (the fish is bought in, or none comes: `trade at work: fish taken here` false, the
  * fish story's own fact, answered at the settling step from the roster and the grounds), it talks of what fish can be had.
- * @type {Readonly<{ presentation: Readonly<Record<string, Readonly<{ needs?: readonly string[], excludes?: readonly string[], behaviour: string }>>> }>}
+ * STAPLE BUILD 10, K8 (N-41 point 3 (f); the chair's signing, the owner's to strike): the miller's flour secret names the
+ * bakers in its stakes; where the town holds no house of the bakers' trade, whatever the cause (N-73 point 5, reading
+ * (A)), the secret keeps its slot and prints the twin's `stakes` in place of its own, text only, the draw unmoved.
+ * @type {Readonly<{ presentation: Readonly<Record<string, Readonly<{ needs?: readonly string[], excludes?: readonly string[], behaviour: string }>>>, secret: Readonly<Record<string, Readonly<{ needs?: readonly string[], excludes?: readonly string[], stakes: string }>>> }>}
  */
 export const TITLE_LINE_TWINS = Object.freeze({
+  secret: Object.freeze({
+    'Mixes ground chalk and bean meal into the flour in the lean months to make it go further': Object.freeze({
+      needs: Object.freeze(['institution: bakery']),
+      stakes: 'The households who buy the flour would turn on the miller at once, and none of them would forgive it',
+    }),
+  }),
   presentation: Object.freeze({
     'Cheerful in the cold and the stink of the market. Knows every regular by name and by order.': Object.freeze({
       needs: Object.freeze(['trade at work: fish taken here']),

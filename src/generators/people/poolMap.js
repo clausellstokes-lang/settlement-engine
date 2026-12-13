@@ -411,5 +411,7 @@ export function settleTitleLines(card, title, town) {
   const tAt = lines.presentations.findIndex((r) => r.impression === card.presentation?.impression);
   const twin = tAt >= 0 ? TITLE_LINE_TWINS.presentation[lines.presentations[tAt].impression] : undefined;
   if (twin && card.presentation?.behaviour === lines.presentations[tAt].behaviour && !admits(twin)) card.presentation = { ...card.presentation, behaviour: twin.behaviour };
+  const wAt = lines.secrets.findIndex((r) => r.secret === card.secret?.what); const sTwin = wAt >= 0 ? TITLE_LINE_TWINS.secret[lines.secrets[wAt].secret] : undefined; // STAPLE BUILD 10, K8 (N-41 point 3 (f)): a secret's twin, the same way
+  if (sTwin && card.secret?.stakes === lines.secrets[wAt].stakes && !admits(sTwin)) card.secret = { ...card.secret, stakes: sTwin.stakes };
   return card;
 }
