@@ -124,7 +124,8 @@
 --   maskChronicleHiddenNames, publicVeilPass (the same table, the same order, the same phrase), each power's name by
 --   src/domain/factionRefs.js :: factionDisplayNameOf, and each reference to a power by the same (powerRefName).
 --   (10) public._gallery_stable_part(text) (worldPulse/stablePart.js :: stablePart's twin); public._gallery_unseen_capture_id(
---       text, text[]) (one id parsed whole); public._gallery_unseen_capture_ids(jsonb, text[]) (a value's ids, called last in
+--       text, text[]) (one id parsed whole); public._gallery_unseen_minted_id(text, text[]) (H5b: a house's or a power's
+--       minted id parsed whole); public._gallery_unseen_capture_ids(jsonb, text[]) (a value's ids, called last in
 --       (6)'s root and at the end of (5)); public._gallery_unseen_veil_addresses(jsonb, jsonb, jsonb) (a maker's hides: every address
 --       of a card or of a card's field names a card the served page draws, or leaves the served copy whole; SERVER-VEIL 15;
 --       and so whenever the hide was written, before or after its card was renamed or removed: SERVER-VEIL 17),
@@ -187,7 +188,7 @@
 --   function if exists public._gallery_unseen_veil_addresses(jsonb, jsonb, jsonb), public._gallery_veil_cards(jsonb),
 --   public._gallery_veil_card_id(text, jsonb), public._gallery_js_or(jsonb, text[]), public._gallery_js_text(jsonb, text),
 --   public._gallery_unseen_capture_ids(jsonb, text[]), public._gallery_unseen_capture_id(text, text[]),
---   public._gallery_stable_part(text) (after the bodies above that call them).
+--   public._gallery_unseen_minted_id(text, text[]), public._gallery_stable_part(text) (after the bodies above that call them).
 --   (12): re-apply this file's (11) bodies without their calls of public._gallery_unseen_powers, then drop function if
 --   exists public._gallery_unseen_powers(jsonb, jsonb).
 --   (13): re-apply 129's body of _gallery_dm_full_json verbatim, and this file's (3), (6) and (12) bodies without their
@@ -737,6 +738,32 @@ as $$
     ) as f;
 $$;
 
+create or replace function public._gallery_unseen_minted_id(id text, stable_parts text[])
+returns text
+language plpgsql
+immutable
+set search_path = public, pg_temp
+as $$
+declare
+  m text[];
+  words text;
+  part text;
+begin
+  -- (H5b) a house's or a power's id as the maker's screen mints it (institution.<words>, faction.<words>), parsed whole;
+  -- where its words hold a hidden power's stable part, the id with each such part read 'an_unseen_interest' (longest
+  -- first, then by code point); else null
+  m := regexp_match(id, '^(institution\.|faction\.)(.+)$');
+  if m is null then
+    return null;
+  end if;
+  words := m[2];
+  for part in select u.p from unnest(stable_parts) as u(p) order by char_length(u.p) desc, u.p collate "C" loop
+    words := replace(words, part, 'an_unseen_interest');
+  end loop;
+  return case when words = m[2] then null else m[1] || words end;
+end;
+$$;
+
 create or replace function public._gallery_unseen_capture_ids(value jsonb, hidden_names text[])
 returns jsonb
 language plpgsql
@@ -750,11 +777,15 @@ declare
   leaf_path text[];
   leaf_text text;
 begin
-  if value is null or coalesce(array_length(hidden_names, 1), 0) = 0 or strpos(value::text, 'faction_capture') = 0 then
+  if value is null or coalesce(array_length(hidden_names, 1), 0) = 0 then
     return value;
   end if;
   select coalesce(array_agg(public._gallery_stable_part(n)), '{}') into parts from unnest(hidden_names) as u(n);
-  -- the map: each string at a key `campaignEventId` or `id` that is a capture's id of a hidden power, to its new id
+  if strpos(value::text, 'faction_capture') = 0 and not exists (select 1 from unnest(parts) as u(p) where strpos(value::text, u.p) > 0) then
+    return value;
+  end if;
+  -- the map: each string at a key `campaignEventId` or `id` that is a capture's id of a hidden power, and (H5b) each string
+  -- at a key `id` that is a house's or a power's minted id holding a hidden power's stable part, to its new id
   with recursive walk(p, v) as (
     select array[]::text[], value
     union all
@@ -770,7 +801,9 @@ begin
       ) as e
   )
   select coalesce(jsonb_object_agg(x.old, x.new), '{}'::jsonb) into ids
-    from (select distinct v #>> '{}' as old, public._gallery_unseen_capture_id(v #>> '{}', parts) as new
+    from (select distinct v #>> '{}' as old,
+                 coalesce(public._gallery_unseen_capture_id(v #>> '{}', parts),
+                          case when p[cardinality(p)] = 'id' then public._gallery_unseen_minted_id(v #>> '{}', parts) end) as new
             from walk
            where jsonb_typeof(v) = 'string' and p[cardinality(p)] in ('campaignEventId', 'id')) as x
    where x.new is not null;
@@ -1152,6 +1185,7 @@ $$;
 
 revoke execute on function public._gallery_stable_part(text) from public, anon, authenticated;
 revoke execute on function public._gallery_unseen_capture_id(text, text[]) from public, anon, authenticated;
+revoke execute on function public._gallery_unseen_minted_id(text, text[]) from public, anon, authenticated;
 revoke execute on function public._gallery_unseen_capture_ids(jsonb, text[]) from public, anon, authenticated;
 revoke execute on function public._gallery_js_text(jsonb, text) from public, anon, authenticated;
 revoke execute on function public._gallery_js_or(jsonb, text[]) from public, anon, authenticated;

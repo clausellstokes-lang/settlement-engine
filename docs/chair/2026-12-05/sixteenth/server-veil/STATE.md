@@ -3032,5 +3032,40 @@ GATES at the cure: the lane's 35 gate files, 593 of 593 (592 and H5b's 1); every
 `npcs.js` outside the lane's list, 57 files, 855 of 855; `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the
 changed files exit 0. The gate list is now 35 files, the arm file among them.
 
+## H5b, THE HOUSE AND THE POWER: CURED ON THE SERVED SIDE BY ONE RULE (its own commit; written 2026-12-13 21:41 UTC; CONFIRMED)
+THE GUARANTEE (as the first kind's): NO FIELD OF A SERVED RECORD CARRIES A FORM OF A NAME THE PAGE WITHHOLDS.
+THE ROW: the two further kinds of H5b's class, measured here by writer on every road (the table sent to the chair by message
+only), ruled cured on the served side by one rule, chain and twin alike (N-84 point 1 (b)).
+BUILT: 217 (10) `_gallery_unseen_capture_ids`: beside a captured power's minted ids, a house's or a power's id as the maker's
+screen mints it is served with each hidden power's stable part in its words read `an_unseen_interest`, and every string whose
+whole value is that id takes the same new id (the rule (10) already keeps for a capture's ids, so every pointer by the whole id
+still meets its card); its early return now also passes a value that holds a hidden power's stable part. 217 (10)
+`_gallery_unseen_minted_id(text, text[])` NEW: the one id parsed whole (immutable, invoker's rights, search path `public,
+pg_temp`, closed to every client role: the grants' register NOBODY). The one rule reads its served ids through the same
+function, so a hide at a card's true id resolves at its served id. Client twin: `unseenCaptureIds.js` (`unseenMintedId` NEW,
+`unseenCaptureIds`), the same rule in the same order. No sentence a person reads moves.
+THE ROW, by label and word: H5b holds on its three kinds.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'H5b, the house and the power: ...', new), run by name:
+- 'H5b, the house and the power, the class: ...': each writer of the maker's screen, a made town and the product's own town, a
+  power hidden after: the gallery read, the link, the map's member, the import and both pages; a hide at each card's true id;
+  each card served once; the control (the power public). RED FIRST at 309c8eb95 (12 of 12 roads by case); green here.
+- 'H5b, the house and the power, the twin: ...': the chain against the client on four sets of hidden names, a pointer by the
+  whole id meeting its card, a string not the whole id standing. Its pointer leg red at 309c8eb95; green here.
+PLANTS, each run on the H5b arms by name, red, the file restored: H5b SERVER (the chain's helper finds nothing: 2 red); H5b
+GUARD (the chain's early return as before: 2 red); H5b CLIENT (the twin finds nothing: 1 red). Restored: 217 sha256
+e52473f0b33b5aa252498ca8b0bb71e8e23ba72f28e7dcc09bdf8b62cf0ab5c3, `unseenCaptureIds.js`
+a0c7253bc6e2cbd08f8f66cd2aadb6e0326b2c756b2483012948da56df7a2423, each equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end; one import, `unseenCaptureIds`);
+`tests/security/functionGrantClasses.js` (one line: `"_gallery_unseen_minted_id(text,text[])": 'NOBODY',`);
+`tests/security/migrationChainPglite.js` (the sanitizer's helpers by name: `_gallery_unseen_minted_id` beside its sibling, without
+which `gallerySanitizer` could not load the root's helpers: 6 red, then green). No existing case, title or assertion changed.
+GATES at the cure: the lane's 35 gate files and every other test file that reads the twin, the migration, the grants' register or
+the chain's harness, 174 files, 3,213 of 3,223, the 10 red these and no other: `gallerySanitizer` 6 (the harness line above; 36 of
+36 after it, with the harness's other six users, 80 of 80); the known base reds `pdfCureIncomeMixServed` 2, H8's two holders 1
+each. `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed files exit 0.
+FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_unseen_capture_ids` changed (its body alone); `_gallery_unseen_minted_id`
+new.
+THE PROOFS (N-84 point 1 (b)): the hash run, the cost row beside its pin and the owner's table: the sections that follow.
+
 ## H3 (N-78 point 2 (b), N-84 point 1 (c))
 The first kind's cure moves no line of the chain. The second cure moves the chain's file, so H3's arm is widened with it.

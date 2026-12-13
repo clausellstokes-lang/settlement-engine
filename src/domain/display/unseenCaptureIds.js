@@ -25,6 +25,7 @@ export const UNSEEN_STABLE_PART = 'an_unseen_interest';
 
 const HISTORY_ID = /^(campaign\.faction_capture\.)(.+)(\.[^.]+)$/s;
 const NEWS_ID = /^(wizard_news\.[^.]+\.faction_capture\.)(.+)$/s;
+const MINTED_ID = /^(institution\.|faction\.)(.+)$/s;
 
 /**
  * A capture's id, parsed whole; where the part of its faction id after the last colon is exactly one of
@@ -40,6 +41,19 @@ export function unseenCaptureId(id, stableParts) {
   const at = fid.lastIndexOf(':');
   if (!stableParts.includes(fid.slice(at + 1))) return null;
   return `${head}${fid.slice(0, at + 1)}${UNSEEN_STABLE_PART}${h ? h[3] : ''}`;
+}
+
+/**
+ * (H5b) A house's or a power's id as the maker's screen mints it (`institution.<words>`, `faction.<words>`), parsed whole;
+ * where its words hold a hidden power's stable part, the id with each such part read `an_unseen_interest` (longest first,
+ * then by code point); else null.
+ * @param {string} id @param {ReadonlyArray<string>} stableParts @returns {string|null}
+ */
+export function unseenMintedId(id, stableParts) {
+  const m = MINTED_ID.exec(id);
+  if (!m) return null;
+  const words = [...stableParts].sort(longestFirst).reduce((w, p) => w.split(p).join(UNSEEN_STABLE_PART), m[2]);
+  return words === m[2] ? null : `${m[1]}${words}`;
 }
 
 /** @param {unknown} v @param {(key: string, s: string) => void} visit @param {string} key */
@@ -59,17 +73,20 @@ function withIds(v, ids) {
 
 /**
  * The value with each capture id of a hidden power (a string at a key `campaignEventId` or `id`) read as an unseen
- * interest's, and every string whose whole value is such an id likewise. The value itself where none stands.
+ * interest's, and (H5b) each house's or power's minted id (a string at a key `id`) likewise, and every string whose whole
+ * value is such an id likewise. The value itself where none stands.
  * @template T @param {T} value @param {ReadonlyArray<string>} hiddenNames @returns {T}
  */
 export function unseenCaptureIds(value, hiddenNames) {
-  if (!hiddenNames.length || value === null || value === undefined || !JSON.stringify(value).includes('faction_capture')) return value;
+  if (!hiddenNames.length || value === null || value === undefined) return value;
   const parts = hiddenNames.map(stablePart);
+  const text = JSON.stringify(value);
+  if (!text.includes('faction_capture') && !parts.some((p) => text.includes(p))) return value;
   /** @type {Map<string, string>} */
   const ids = new Map();
   eachString(value, (key, s) => {
     if (key !== 'campaignEventId' && key !== 'id') return;
-    const next = unseenCaptureId(s, parts);
+    const next = unseenCaptureId(s, parts) ?? (key === 'id' ? unseenMintedId(s, parts) : null);
     if (next !== null) ids.set(s, next);
   });
   return ids.size ? /** @type {T} */ (withIds(value, ids)) : value;

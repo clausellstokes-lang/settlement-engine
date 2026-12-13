@@ -31,7 +31,7 @@ import { slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
 import { CARD_KINDS, curateModelFor, galleryPayloadFor, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { withFactionRenamed } from '../../src/components/settlements/helpers.js';
 import { foldCase, galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
-import { lowerGaps, unseenVeilAddresses, veilDrawnOf, veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
+import { lowerGaps, unseenCaptureIds, unseenVeilAddresses, veilDrawnOf, veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
 import { eventIdFor } from '../../src/domain/dossier/entityLinks.js';
 
 const PGLITE_BOOT_TIMEOUT_MS = 180_000; // deadlock guard, not a perf budget : never tune to a measured boot (see pgliteHookTimeoutRatchet.test.js)
@@ -1206,5 +1206,57 @@ describe('H5b: no field of a served record carries a form of a name the page wit
     expect(controls, 'the control, the power public: a road that does not serve the name').toEqual([]);
     const plain = await serve(await h5bMade(H5BTOWN(), [['ADD_NPC', 'npc.Tob Lark', { role: 'miller' }]], ['Ashen Lattice']), {});
     expect(allRoads(plain).map(([l, v]) => [l, said(v, h5bForms('Ashen Lattice'))]).filter(([, w]) => w.length), 'the control, a plain name').toEqual([]);
+  }, 600_000);
+});
+
+describe('H5b, the house and the power: no field of a served record carries a form of a name the page withholds', () => {
+  const H5BHP = (power) => [['ADD_INSTITUTION', `institution.${power} Hall`, { category: 'civic' }], ['ADD_FACTION', `faction.${power} Remnant`, {}]];
+  it('H5b, the house and the power, the class: each writer of the maker\'s screen, a power hidden after: no road and neither page serves a form of its name; a hide at the true id resolves; the controls as they stand', async () => {
+    const found = [];
+    const controls = [];
+    for (const [label, base, power] of [['a made town', H5BTOWN(), 'Ashen Lattice'], ['the product\'s town', await h5bProductTown(), 'Elder Council']]) {
+      const lines = H5BHP(power);
+      const rec = await h5bMade(base, lines, [power]);
+      const house = rec.institutions.find((i) => i.name === `${power} Hall`);
+      const remnant = rec.powerStructure.factions.find((f) => f.faction === `${power} Remnant`);
+      // the maker's hides at the true ids the writers minted: each card's description
+      const words = [`${label} kilo forty`, `${label} lima fortyone`].map((w) => w.toLowerCase());
+      house.description = words[0];
+      remnant.description = words[1];
+      const ov = writeShareVeil({}, [{ address: `field:institution:${house.id}:description`, hidden: true }, { address: `field:faction:${remnant.id}:description`, hidden: true }]);
+      const s = await serve(rec, ov);
+      expect(d2Roads(s).map(([l, v]) => [l, v === undefined]), `${label}: every road served`).toEqual(d2Roads(s).map(([l]) => [l, false]));
+      for (const [l, v] of d2Roads(s)) {
+        if (said(v, h5bForms(power)).length) found.push(`${label}: ${l}: a form`);
+        if (said(v, words).length) found.push(`${label}: ${l}: the hidden words`);
+      }
+      // each card is served once, under one id, on every road
+      for (const [l, v] of allRoads(s)) {
+        const d = v?.settlement || v;
+        if ((d?.institutions || []).filter((i) => i.name === 'an unseen interest Hall').length !== 1) found.push(`${label}: ${l}: the house`);
+        if ((d?.powerStructure?.factions || []).filter((f) => f.faction === 'an unseen interest Remnant').length !== 1) found.push(`${label}: ${l}: the power`);
+      }
+      // the control: the power public serves its name, as it may
+      const pub = await serve(await h5bMade(base, lines, []), {});
+      for (const [l, v] of allRoads(pub)) if (!said(v, [power.toLowerCase()]).length) controls.push(`${label}: ${l}`);
+    }
+    expect(found, 'by case and road').toEqual([]);
+    expect(controls, 'the control, the power public: a road that does not serve the name').toEqual([]);
+  }, 600_000);
+
+  it('H5b, the house and the power, the twin: the client answers as the chain, a pointer by the whole id meeting its card', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    const rec = await h5bMade(H5BTOWN(), H5BHP('Ashen Lattice'), ['Ashen Lattice']);
+    const house = rec.institutions.find((i) => i.name === 'Ashen Lattice Hall');
+    const value = { ...rec, pointers: { a: house.id, b: [house.id, `${house.id} `], id: house.id } };
+    for (const hidden of [['Ashen Lattice'], ['Ashen Lattice', 'Hall'], ['Lattice'], []]) {
+      expect(await sql('select public._gallery_unseen_capture_ids($1::jsonb, $2::text[]) as r', [JSON.stringify(value), hidden]), hidden.join('|'))
+        .toEqual(unseenCaptureIds(clone(value), hidden));
+    }
+    const out = unseenCaptureIds(clone(value), ['Ashen Lattice']);
+    const id = out.institutions.find((i) => i.name === 'Ashen Lattice Hall').id;
+    expect(said(id, h5bForms('Ashen Lattice')), 'the house\'s served id').toEqual([]);
+    expect([out.pointers.a, out.pointers.b[0], out.pointers.id], 'each pointer by the whole id meets its card').toEqual([id, id, id]);
+    expect(out.pointers.b[1], 'a string that is not the whole id stands').toBe(`${house.id} `);
   }, 600_000);
 });
