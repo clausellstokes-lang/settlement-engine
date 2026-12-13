@@ -50,9 +50,9 @@ The harness, the case set, the records and the worktrees are scratch, outside th
 | F4 THE TWO SIDES AGREE | SV DOES NOT STAND (a find, by message; NOTHING IS SERVED BY IT, the chain and the page withholding): on one form of record the client twin parts from the chain. RULED OPEN as D8, for the next builder (N-37 point 2 (e)). On every other case served the three helpers are equal; the twin's pins green (among the 35 files), the new twin of D2's cure among them |
 | F5 THE EARLIER CURES STILL STAND | SV STANDS: the 35 gate files by name at the tip, 580 of 580, the arms of SERVER-VEIL 13 to 22 and of the fourth reader's D1, D3, D4 and D9 among them; the further files the lane's STATE names, 9 of 11 green by name; the other 2 (`ruinFilterRoster`, `writerReach`, one case each) are red at 0db0e4abd5 alike, the same cases |
 | F6 (a) | SV STANDS: six files changed from 0db0e4abd5, each named by SERVER-VEIL 24's sections; the three tests it edited read line by line: one import, one option (`raw`) under one comment line, two new blocks; no existing case, title or assertion changed |
-| F6 (b) | THE HASH RUN: RUNNING (below). THE MADE RECORDS: the builders' (the arm file whole, its assertions soft, in both trees) meet SERVER-VEIL 24's figures: 67 records aligned by content, 39 answers moved, every move a withholding, 58 records the same on every road (402 answers here, 469 there: both pages are one answer here). THIS SEAT'S OWN: 84 cases; 42 the same, 41 moved and each a withholding, and ONE MOVE THAT IS NOT A WITHHOLDING, which is F1's find (by message) |
+| F6 (b) | THE HASH RUN: SV STANDS, no difference on any road of either chain, SERVER-VEIL 24's figures met (below). THE BUILDERS' MADE RECORDS (the arm file whole, its assertions soft, in both trees): SV STANDS, SERVER-VEIL 24's figures met: 67 records aligned by content, 39 answers moved, every move a withholding, 58 records the same on every road (402 answers here, 469 there: both pages are one answer here). THIS SEAT'S OWN: SV DOES NOT STAND: 92 cases; 46 the same, 41 moved and each a withholding, and FIVE MOVES THAT ARE NOT A WITHHOLDING, each of F1's find (by message) |
 | F7 THE CATALOGUE AND THE OWNER'S TABLE | SV STANDS: on both chains, base to tip, exactly the table's ten rows move and no other, each hash equal to the lane's STATE table (D2's seven at 6c74e807c, D5's three at the tip); a body alone moves on each changed function; the two new helpers run with the invoker's rights, search path `public, pg_temp`, executable by their owner alone (with `service_role` under the hosted defaults), closed to every client role; 13 failures on each chain in every tree |
-| F8 THE COST ARM | SV STANDS: 4 of 4 green at the tip, no pin moved. THE NOTE: TRUE AS WORDED, this seat's figure below; and a further figure that no pin holds, below, by message for the chair's ruling |
+| F8 THE COST ARM | SV STANDS: 4 of 4 green at the tip, no pin moved. THE NOTE: TRUE AS WORDED, this seat's figure below; and a further figure that no pin holds, below, RULED A ROW FOR THE NEXT BUILDER (N-38 point 7 (a)) |
 | F9 THE RATCHET'S ROW | TRUE AS WORDED: at the tip the check reds on exactly the RATCHET block's identities (`name on institution` among them, its tool line as the block words it) and the four STALE ROW notes; the same at 0db0e4abd5: the cures bring none |
 | F10 THE NAMED LIMIT (D6) | TRUE AS WORDED, NOT BUILT; neither cure moved what it covers: its records served the same at the base and the tip on every road (N-37 point 2 (d)). What it leaves open, by message |
 | F11 FINDS OUTSIDE THE TABLE | a search of every reader that applies the veil (each reads the maker's hides through D2's helper; 217 is the last migration), then four forms by execution: none stands against a guarantee beyond the rows above |
@@ -72,11 +72,33 @@ The cost arm's own method (`tests/security/servedReadCost.pglite.test.js`: the h
 The pins hold the gallery read's figures and the plain record's link mask; no pin holds the link's mask on a record
 that hides a power, nor its names. Whether a pin should hold them is the chair's to rule.
 
-## THE HASH RUN, F6 (b) (started 11:46 UTC; RUNNING)
+## THE HASH RUN, F6 (b) (written 13:34 UTC; CONFIRMED)
 THE LANE'S OWN COMMANDS, end to end: `measure/gen-records.mjs` (the lane's 240 and the reader's 570 records, made fresh
 here), `S=<scratch> sh measure/jobs.sh base tip` (0db0e4abd5 against the tip 612bbe1def, both chains, the trees as
-worktrees in this seat's scratch with node_modules linked), then `measure/compare.py base tip`. The first start made
-the records and ran no job (this seat's scratch lacked the tools' `out` directory); the jobs started again at 11:49 UTC.
+worktrees in this seat's scratch with node_modules linked), 11:49 to 13:33 UTC, 116 of 116 jobs exit 0, then
+`measure/compare.py base tip`. The first start made the records and ran no job (this seat's scratch lacked the tools'
+`out` directory); the jobs started again at 11:49 UTC and ran once, whole.
+| figure, each chain alike | this seat | SERVER-VEIL 24 |
+| --- | --- | --- |
+| keys, none missing | lane 2,522, reader 5,878 | lane 2,522, reader 5,878 |
+| roads with no difference | 11 of 11, on the lane's records and the reader's | 11 of 11 |
+| records that differ | none | none |
+The figures do not differ from SERVER-VEIL 24's anywhere.
+
+## THE CHAIR'S RULINGS ON THESE ROWS (read on the record; this seat finds none of them wrong)
+N-37 point 2: F1 OPEN, for the next builder; F2 STANDS, one arm owed; F3 STANDS; F10 TRUE AS WORDED, unmoved; D8
+(this seat's F4) OPEN, last in its order, nothing served by it; the lane does not join, and its migration stays off the
+owner's checklist, until a reader after this one has read the next builder's cures. N-38 point 7: F8's further figure
+is a row for the next builder, red first by its own pin, and no pin is ordered for the note's own record; F1 is wider
+than first read; the next builder's order is F1, F2's arm, F8's row, D8 last.
+
+## SERVER-VEIL CHECK 5 CLOSES (written 13:34 UTC on 2026-12-13)
+Every row above has its word. The finds went to the chair by message, each under its row's label, with what a builder
+needs; the chair ruled them to the veil's next builder, SERVER-VEIL 25 (N-37, N-38). Nothing of this seat is in `src`,
+`tests`, `supabase` or `scripts`; its scratch (the harness, the case set, the records, the worktrees, the plants)
+stays outside the repository and is not pushed.
+TO RESUME (a successor alone): `npm ci`; fetch this branch and the lane by name; `git fetch --unshallow`; the rows above
+stand as worded; a further read starts from the lane's next tip, after SERVER-VEIL 25's cures.
 
 ## WHAT THIS SEAT DID NOT READ
 - `tests/property/editCorpusRatchet.test.js` (the release line's own).
