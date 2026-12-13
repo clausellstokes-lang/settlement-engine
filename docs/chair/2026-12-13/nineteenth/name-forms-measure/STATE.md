@@ -31,14 +31,24 @@ and equal letter for letter at seating. It changes no source and no test. CLOSED
 Nothing signed. Named for the chair and the owner: the stored parts of a new birth (NF-2), a new stored shape; the
 goldens and pins that move when the forms are built ((1f), (5)).
 
+## FOR THE TWO READERS (NAME FORMS MEASURE 2 and 3; the chair's order of about 06:19 UTC)
+
+THE SAMPLES: remake the births (`nf-cast.mjs <s>/cast.jsonl --banked --fresh=5`), add one FORMS row per culture to
+`tools/nf-samples.mjs` (a function of the card, its birth, its standing and a hash key, returning the new name and the
+form's label; small sample pools inside the row, never a list), then `node tools/nf-samples.mjs <s>/cast.jsonl
+--culture=<key>` prints the table SAMPLES.md carries; standings come from `standingOf` (noble, servant, high, middling,
+country). THE GRADES: a source met only through the web search's own summary is "map", named by its work and author
+where the summary names them; a work known without reading it this session is "RECALLED", by author, title and year;
+"SEARCHED AND NOT FOUND" closes each source list. THE FORM OF A SECTION: the heading; THE RULE, IN PLAIN WORDS, AND ITS
+REASONS (where the game departs and why); THE AGE; THE SOURCES; (2) THE CONVENTIONS; (3) THE TABLE (a forms table: parts,
+what each reads, a woman's form; a weights table by standing; the town's size; the mark of a generation as that world
+made it, or none; the noble pairing as that world marked rank; THE DATA: serve, change pool, leave, author, with counts);
+THE SAMPLES line. In SAMPLES.md each culture opens with its rule in five or six plain sentences and one line on what a
+name tells a reader there.
+
 ## RESUME PLAN
 
-1. Fetch the record (`git fetch --depth 1 origin lane/chair-2026-11-08`) and read the chair's entries after N-15 that
-   name this seat or its successor; N-15 point 5 binds the way each culture is written.
-2. `npm ci`; remake the births (above); read REPORT whole and this STATE.
-3. ARABIC NEXT, then STEPPE (check "Great Khan" there, N-12 point 5 (e)), EAST ASIAN (with its order at print), SOUTH
-   ASIAN, MESOAMERICAN: each researched from nothing in that world's own categories (N-15 point 5), the section opening
-   with its rule and reasons, its table of forms with "none in this world" where it had none, its samples opening with
-   the rule in five or six plain sentences and one line on what a name tells a reader there; a FORMS row added to
-   `nf-samples.mjs`. Push after every one or two, each with one line to the chair.
-4. Then fill (4) and (5) for the five, and close `READ <sha>`.
+1. The six European-inspired cultures and questions (1), (4) and (5) for them are CLOSED. The five are not this seat's.
+2. LEFT UNDONE at the line, for whoever the chair names: the chair's order of 06:01 UTC, the counter-claim asked twice in
+   different words for every form that carries a rule in the six, and the works named in REPORT (4) checked where the
+   web opens.

@@ -17,7 +17,7 @@ Times are from `date -u`.
 | (2) and (3): SLAVIC | Today's commonest Russian surnames and a South Slavic block, all in the man's form for women; a dynasty. Smithson is exactly "Kuznetsov". | "-ov"/"-ova" from the father, his nickname or trade; "-sky" for the noble; the ruler by "-ovich"; one block a town; a block tag on every given name. |
 | (2) and (3): LATIN | Cognomina for everyone, three in ten a famous Roman; the men's "given" list mixes praenomina, nomina and cognomina; every woman a man's form. In this world the freedman bore his patron's family name and the new citizens of 212 the emperor's. | Praenomen and nomen for the citizen, "Aurelius"/"Flavius" for anyone, one name and "son of" for the humble, three names of a great gens for the noble; women's feminine nomen and cognomen. |
 | (2) and (3): GREEK | 86.8% of people bear a great or imperial Byzantine house's name; every woman a man's form. | "son of", "daughter of", "of <city>", a trade byname; today's houses become the noble pool alone, with their feminine forms. |
-| (2) and (3): ARABIC, STEPPE, EAST ASIAN, SOUTH ASIAN, MESOAMERICAN | NOT CLOSED at this seat's line: today's lists are read by kind in (1d); their research and tables are a successor's (STATE's resume plan) | |
+| (2) and (3): ARABIC, STEPPE, EAST ASIAN, SOUTH ASIAN, MESOAMERICAN | ANOTHER READER'S (the chair, about 06:19 UTC): NAME FORMS MEASURE 2 (Arabic, Steppe) and 3 (East Asian, South Asian, Mesoamerican); today's lists are read by kind in (1d) | another reader's |
 | (4) | The forms replace the surname cures; the slur, the given names and the town halves go on as ruled; the East Asian order is due with the stored parts; a title prints before the whole name, a number only after a sovereign's given name; a blended person takes one culture. | See (4). |
 | (5) | Seven units, NF-1 to NF-7, each red first; NF-2's stored parts are the owner's to grant; the goldens that move are named. | See (5). |
 
@@ -704,10 +704,34 @@ THE SAMPLES: `SAMPLES.md`, GREEK.
   showed); the town names' halves. THE ORDER for a builder: the slur; the given names and town halves (point 5 (h)); then
   the forms' mechanism (NF-1 below) with each culture's pools as data in the order the chair rules them; the
   South-Asian- and Mesoamerican-inspired only after their research (N-12 point 6 (e)).
-- **THE EAST-ASIAN-INSPIRED ORDER AT PRINT** (N-8 point 7 (d)): DUE WITH THE FORMS, NOT BEFORE. Every reader of (1b)
+- **THE LISTS' AGE AGAINST EACH CULTURE'S MEDIEVAL FRAME** (the chair's order of about 06:19 UTC; one line a culture,
+  for its ruling; the works a person with a library should check before anything is built in brackets):
+  - GERMANIC: the list is MODERN IN ORDER (today's commonest German surnames, ranked) though its kinds are medieval; the
+    medieval form was a byname of five kinds fixing into a family name in the 13th to 15th centuries, a woman's "-in"
+    (Kohlheim and Kohlheim, "Duden Familiennamen", 2005; Kunze, "dtv-Atlas Namenkunde", 1998).
+  - NORSE: the list is a son's form in MODERN SCANDINAVIAN SPELLING (Eriksson, Andersson, Svensson); the medieval form was
+    the Old Norse genitive with "son" or "dóttir", never hereditary (Lind, "Norsk-isländska personbinamn", 1920 to 1921;
+    Peterson, "Nordiskt runnamnslexikon", 2007).
+  - CELTIC: the list is MODERN, anglicized Irish and Scottish family names; the medieval form was "mac" or "ingen" with
+    the father's name, and the "Ua"/"Mac" kindred names of the 10th to 12th centuries (MacLysaght, "The Surnames of
+    Ireland", 1985; Morgan and Morgan, "Welsh Surnames", 1985).
+  - SLAVIC: the list is MODERN, Russian and Serbian family names; the medieval form was a given name with the father's
+    ("Ivan Petrov syn"), "-ovich" for princes, family names only from the 15th and 16th centuries among the great
+    (Unbegaun, "Russian Surnames", 1972).
+  - LATIN: the list is ROME'S, an older world than the medieval (cognomina); its medieval heir was a given name with the
+    father's ("di Pietro", "-ez"), a place or a trade, Italian town family names from the 12th century; this seat
+    proposes Rome, by the houses N-12 point 4 ruled (Salway, "What's in a Name?", 1994).
+  - GREEK: the list is OF THE MEDIEVAL FRAME (the great families of the medieval Greek empire) for the great, against a
+    profile that evokes the older polis; this seat proposes the polis for the many and the empire's houses for the great
+    (the Lexicon of Greek Personal Names, its introductions).
+  - THE FIVE: another reader's.
+- **THE FOOTING, GRADED** (the chair's order of 06:01 UTC, which reached this seat after its line): every source of the
+  six is a search's summary (a map) or RECALLED; THE COUNTER-CLAIM WAS NOT ASKED TWICE FOR EVERY FORM at this seat; the
+  works named above are the ones to check. THE PLAIN FORM is proposed wherever a table would need a gloss.
+- **THE EAST-ASIAN-INSPIRED ORDER AT PRINT** (N-8 point 7 (d)): ANOTHER READER'S, for its forms; this seat's finding on
+  the mechanism: DUE WITH THE FORMS, NOT BEFORE. Every reader of (1b)
   that takes the last word as the family part would read a family-first name backwards today; once the parts are stored
-  (NF-2) and the readers read them (NF-3), the order is one more column of the table. The culture's research is not done
-  here (STATE): RECALLED only, the family name stands first in Chinese, Korean and Japanese use.
+  (NF-2) and the readers read them (NF-3), the order is one more column of the table.
 - **A TITLE BEFORE A NAME** (`src/data/faceHonorifics.js`, the owner's "Pastor Robert Thomas"): the honorific, then the
   whole name as formed, then the generation's mark: "Master Smith Hans Schmidt the Younger", "Lord Konrad von
   Falkenburg", "Elder Gudrun Thorvaldsdottir", "Priest Symeon son of Basileios". The number is the sovereign's alone and
@@ -768,4 +792,4 @@ THE SAMPLES: `SAMPLES.md`, GREEK.
   CLOSE (its message of 05:55 UTC reached no turn of this seat): the six cultures closed here were begun before it was
   read and are reshaped to it: each opens with its rule and reasons; the owner's English claims are judged for the
   Germanic alone; each table's forms are that world's own, with "none in this world" where it had none.
-- N-12 point 5 (e), "GREAT KHAN" (to be checked in passing): NOT CHECKED; the Steppe-inspired culture is not closed.
+- N-12 point 5 (e), "GREAT KHAN" (to be checked in passing): ANOTHER READER'S (the Steppe-inspired culture).

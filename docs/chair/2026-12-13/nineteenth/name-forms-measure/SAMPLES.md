@@ -5,7 +5,9 @@ For the owner, before anything is built (N-12 point 6 (e)). For each culture, ab
 set), each with its house, its trade (its title as printed today) and its standing as REPORT (2) reads it, TODAY'S NAME
 (as stored; a bracket or "the Younger" today is the collision qualifier of REPORT (1a)) BESIDE THE NEW NAME made by the
 culture's table of forms (REPORT (3)). Made by `tools/nf-samples.mjs --culture=<key>` over the births in scratch; every
-pick is a hash, so a rerun prints the same names. Nothing is built under `src`.
+pick is a hash, so a rerun prints the same names. Nothing is built under `src`. THE FOOTING: every rule below rests on
+a search's summary of a named work (a map) or on a reference work recalled, never on a page read; REPORT names, culture by
+culture, the works to check before anything is built. The five cultures not here are two other readers'.
 
 ## GERMANIC-INSPIRED
 
