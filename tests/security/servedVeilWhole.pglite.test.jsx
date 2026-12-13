@@ -1026,3 +1026,78 @@ describe('D8: the two sides agree', () => {
     }
   }, 600_000);
 });
+
+/** G1: each kind's second card, drawn at the first card's id: by its own id, or by words the mask leaves as they are. */
+const G1W = { npc: 'personality', institution: 'description', faction: 'description', event: 'description', tension: 'description', conflict: 'stakes', relationship: 'description' };
+const G1B = {
+  npc: (id, w) => ({ id, name: 'Wen Pell', role: 'clerk', personality: `Words ${w} here` }),
+  institution: (id, w) => ({ id, name: 'Rope Walk', category: 'economic', description: `Words ${w} here` }),
+  faction: (id, w) => ({ id, category: 'guild', power: 4, desc: 'Others.', description: `Words ${w} here` }),
+  event: (id, w) => ({ id, name: 'The Long Frost', type: 'disaster', yearsAgo: 9, description: `Words ${w} here` }),
+  tension: (id, w) => ({ id, name: 'Net Quarrel', type: 'labor', description: `Words ${w} here` }),
+  conflict: (id, w) => ({ id, parties: ['Net Wardens', 'Vel Orrin'], issue: 'nets', intensity: 'low', stakes: `Words ${w} here` }),
+  relationship: (id, w) => ({ id, from: 'Vel Orrin', to: 'Wen Pell', type: 'ally', description: `Words ${w} here` }),
+};
+const G1LIST = (rec, k) => ({ npc: rec.npcs, institution: rec.institutions, faction: rec.powerStructure.factions, event: rec.history.historicalEvents,
+  tension: rec.history.currentTensions, conflict: rec.conflicts, relationship: rec.relationships })[k];
+/** The town, its power hidden or public; `b`: the second card's form (its own id `id`, or 'words'), or none. */
+const G1TOWN = (hidden, k, b, id) => {
+  const rec = {
+    name: 'Gullhaven', tier: 'town', thesis: 'Gullhaven mends nets.',
+    powerStructure: { factions: [
+      { faction: 'Net Wardens', category: 'civic', power: 50, isGoverning: true, desc: 'The wardens meet at dawn.', goals: ['order'] },
+      { faction: POWER, category: 'guild', power: 20, desc: 'Keeps counsel.', goals: ['reach'], ...(hidden ? { hidden: true } : {}) }] },
+    npcs: [{ id: 'npc_9', name: 'Vel Orrin', role: 'Harbourmaster', personality: 'Personality words golf thirtytwo' }],
+    institutions: [], history: { historicalEvents: [], currentTensions: [] }, conflicts: [], relationships: [],
+  };
+  G1LIST(rec, k).push(F1CARD[k](POWER, 'whiskey fortyseven'));
+  if (b === 'words') G1LIST(rec, k).push(F1CARD[k](POWER.replace(' ', '-'), 'xray fortyeight'));
+  else if (b) G1LIST(rec, k).push(G1B[k](id, 'xray fortyeight'));
+  return rec;
+};
+/** The first card's id, as the maker's screen keyed it while the power was public. */
+const G1ID = (k) => CARD_KINDS[k].idOf(G1LIST(galleryPayloadFor(G1TOWN(false, k), { shareDm: false }), k).at(-1));
+/** The rows, each kind: [label, the town (power hidden or public), the maker's overrides]; live and a frozen copy. */
+const G1ROWS = function* () {
+  for (const k of Object.keys(G1W)) {
+    const id = G1ID(k);
+    const hides = [['a field hide', [{ address: `field:${k}:${id}:${G1W[k]}`, hidden: true }], {}], ['a card hide', [{ address: `card:${k}:${id}`, hidden: true }], {}]];
+    if (k === 'npc') hides.push(['an entry that reveals nothing', [], { [id]: { revealDm: false } }]);
+    for (const b of ['id', 'words']) {
+      for (const [label, deltas, entries] of hides) {
+        for (const mode of ['live', 'a frozen copy']) {
+          const opt = mode === 'live' ? undefined : { mode: 'snapshot', at: AT, snapshot: galleryPayloadFor(G1TOWN(false, k, b, id), { shareDm: false }) };
+          yield [`${k}, ${b}, ${label}, ${mode}`, (hidden) => G1TOWN(hidden, k, b, id), () => writeShareVeil(clone(entries), deltas, opt), opt ? 'frozen' : null];
+        }
+      }
+    }
+  }
+};
+
+describe('G1: a field the maker hid on a card is not served, whatever road the maker took to hide it', () => {
+  it('G1, the class: no road serves the hidden words, nor either page; the control withholds them; the words not hidden are served', async () => {
+    for (const [label, town, ov] of G1ROWS()) {
+      const roads = await f1Serve(town(true), ov());
+      expect(roads.map(([l, v]) => [l, v === undefined]), `${label}: every road served`).toEqual(roads.map(([l]) => [l, false]));
+      expect(roads.map(([l, v]) => [l, said(v, ['whiskey fortyseven', 'xray fortyeight'])]).filter(([, w]) => w.length), `${label}: the hidden words`).toEqual([]);
+      expect(roads.map(([l, v]) => [l, said(v, ['golf thirtytwo']).length]), `${label}: the words not hidden`).toEqual(roads.map(([l]) => [l, 1]));
+      const c = await f1Serve(town(false), ov());
+      expect(c.map(([l, v]) => [l, said(v, ['whiskey fortyseven', 'xray fortyeight', 'golf thirtytwo'])]), `${label}: the control`).toEqual(c.map(([l]) => [l, ['golf thirtytwo']]));
+    }
+  }, 600_000);
+
+  it('G1, the twin: the client answers as the chain', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    for (const [label, town, ov, frozenMode] of G1ROWS()) {
+      for (const rec of [town(true), town(false)]) {
+        const pub = await sql('select public._gallery_sanitize_public_json($1::jsonb) as r', [JSON.stringify(rec)]);
+        const o = ov();
+        const snap = frozenMode ? pub : null;
+        const drawn = await sql('select public._gallery_veil_drawn($1::jsonb, $2::jsonb, $3::jsonb, $4::jsonb) as r', [JSON.stringify(o), JSON.stringify(rec), JSON.stringify(pub), JSON.stringify(snap)]);
+        expect(drawn, `${label}: the hides`).toEqual(veilDrawnOf(clone(o), rec, pub, snap));
+        expect(await sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(pub), JSON.stringify(rec), JSON.stringify(drawn)]), `${label}: the served copy`)
+          .toEqual(veilFieldsOf(pub, rec, veilDrawnOf(clone(o), rec, pub, snap)));
+      }
+    }
+  }, 600_000);
+});

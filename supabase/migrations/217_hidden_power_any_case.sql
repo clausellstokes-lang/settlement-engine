@@ -1085,14 +1085,18 @@ begin
    where c.kind = 'event'
      and not coalesce(jsonb_typeof(c.card -> 'id') = 'string' and (c.card ->> 'id') <> '', false)
      and public._gallery_js_or(c.card, array['name', 'title', 'label']) is null;
+  -- (SERVER-VEIL 26, G1) each card under every id the page can draw it under: its true id where that is drawn, and the id
+  -- its served words mint where that is drawn; a drawn id is listed where it holds more than one true id, or a true id
+  -- that the page also draws as itself
   select coalesce(jsonb_object_agg(z.kx, z.ts), '{}'::jsonb) into shared
     from (select y.k || ':' || y.x as kx, to_jsonb(array_agg(distinct y.t)) as ts
-            from (select c.k, c.t, case when (c.k || ':' || c.t) = any(shown) then c.t
-                                         when c.s is not null and (c.k || ':' || c.s) = any(shown) then c.s end as x
-                    from jsonb_to_recordset(cards) as c(k text, t text, s text)) as y
+            from (select c.k, c.t, u.x
+                    from jsonb_to_recordset(cards) as c(k text, t text, s text)
+                   cross join lateral (select c.t as x where (c.k || ':' || c.t) = any(shown)
+                                       union select c.s where (c.k || ':' || c.s) = any(shown)) as u) as y
            where y.x is not null and not (y.k = 'event' and (('event:' || y.t) = any(legacy) or ('event:' || y.x) = any(legacy)))
            group by y.k, y.x
-          having count(distinct y.t) > 1) as z;
+          having count(distinct y.t) > 1 or bool_or(y.t <> y.x and (y.k || ':' || y.t) = any(shown))) as z;
   select coalesce(jsonb_agg(case when v.s is null then d
                                  when a.m[3] is null then jsonb_set(d, '{address}', to_jsonb('card:' || a.m[1] || ':' || v.s))
                                  else jsonb_set(d, '{address}', to_jsonb('field:' || a.m[1] || ':' || v.s || ':' || a.m[3])) end order by ord)
@@ -1132,7 +1136,7 @@ begin
   if cardinality(gone_keys) > 0 then
     overrides := (overrides - gone_keys) || taken_keys;
   end if;
-  return jsonb_build_object('overrides', overrides, 'at', shared);
+  return jsonb_build_object('overrides', overrides, 'at', shared, 'shown', to_jsonb(shown));
 end;
 $$;
 
@@ -1232,36 +1236,44 @@ begin
   -- card (an entry that reveals nothing, a card hide, a field hide) is read at the id the page draws it under; a take-back
   -- of a card's own address is read at that address alone
   if jsonb_typeof(shared) = 'object' and shared <> '{}'::jsonb then
-    -- each such true id, but the drawn id itself, to the id the page draws
-    select coalesce(jsonb_object_agg(q.kt, q.x), '{}'::jsonb) into src
-      from (select split_part(e.key, ':', 1) || ':' || t.v as kt, min(substr(e.key, strpos(e.key, ':') + 1) collate "C") as x
+    -- each such true id, but the drawn id itself, to every id the page draws it under (SERVER-VEIL 26, G1)
+    select coalesce(jsonb_object_agg(q.kt, q.xs), '{}'::jsonb) into src
+      from (select split_part(e.key, ':', 1) || ':' || t.v as kt,
+                   to_jsonb(array_agg(distinct substr(e.key, strpos(e.key, ':') + 1) collate "C" order by substr(e.key, strpos(e.key, ':') + 1) collate "C")) as xs
               from jsonb_each(shared) as e
              cross join lateral jsonb_array_elements_text(e.value) as t(v)
              where t.v <> substr(e.key, strpos(e.key, ':') + 1)
              group by 1) as q;
     if jsonb_typeof(out #> '{$veil,deltas}') = 'array' then
       out := jsonb_set(out, '{$veil,deltas}', (
-        select coalesce(jsonb_agg(case when v.x is null then o.d
-                                       when (s.d -> 'hidden') = 'true'::jsonb
-                                         then jsonb_set(s.d, '{address}', to_jsonb(case when a.m[3] is null then 'card:' || a.m[1] || ':' || v.x
-                                                                                        else 'field:' || a.m[1] || ':' || v.x || ':' || a.m[3] end))
-                                       when (s.d -> 'hidden') = 'false'::jsonb then s.d
-                                       else o.d end order by s.ord)
+        select coalesce(jsonb_agg(e.d order by s.ord, e.n)
                           filter (where not (v.own and (s.d -> 'hidden') = 'false'::jsonb)), '[]'::jsonb)
           from jsonb_array_elements(overrides #> '{$veil,deltas}') with ordinality as s(d, ord)
           join jsonb_array_elements(out #> '{$veil,deltas}') with ordinality as o(d, ord) on o.ord = s.ord
          cross join lateral (select case when jsonb_typeof(s.d) = 'object' and jsonb_typeof(s.d -> 'address') = 'string'
                                          then coalesce(regexp_match(s.d ->> 'address', '^card:([^:]+):(.+)$'),
                                                        regexp_match(s.d ->> 'address', '^field:([^:]+):(.+):([^:]+)$')) end as m) as a
-         cross join lateral (select src ->> (a.m[1] || ':' || a.m[2]) as x,
-                                    coalesce((shared -> (a.m[1] || ':' || a.m[2])) ? a.m[2], false) as own) as v));
+         cross join lateral (select src -> (a.m[1] || ':' || a.m[2]) as xs,
+                                    coalesce((shared -> (a.m[1] || ':' || a.m[2])) ? a.m[2], false) as own,
+                                    coalesce((core -> 'shown') ? (a.m[1] || ':' || a.m[2]), false) as drawn) as v
+         -- a hide at a true id is read at every id the page draws it under, and stands where the page draws the id itself
+         cross join lateral (select 0::bigint as n, case when v.xs is null then o.d
+                                                         when (s.d -> 'hidden') = 'true'::jsonb then case when v.drawn then o.d end
+                                                         when (s.d -> 'hidden') = 'false'::jsonb then s.d
+                                                         else o.d end as d
+                             union all
+                             select x.n, jsonb_set(s.d, '{address}', to_jsonb(case when a.m[3] is null then 'card:' || a.m[1] || ':' || x.x
+                                                                                   else 'field:' || a.m[1] || ':' || x.x || ':' || a.m[3] end))
+                               from jsonb_array_elements_text(case when (s.d -> 'hidden') = 'true'::jsonb then v.xs else '[]'::jsonb end)
+                                    with ordinality as x(x, n)) as e
+         where e.d is not null));
     end if;
     select out || coalesce(jsonb_object_agg(q.x, case when jsonb_typeof(out -> q.x) = 'object' then (out -> q.x) || '{"revealDm": false}'::jsonb
                                                       else '{"revealDm": false}'::jsonb end), '{}'::jsonb) into out
-      from (select distinct src ->> ('npc:' || e.key) as x
+      from (select distinct x.x
               from jsonb_each(overrides) as e
-             where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') = 'false'::jsonb
-               and src ? ('npc:' || e.key)) as q
+             cross join lateral jsonb_array_elements_text(src -> ('npc:' || e.key)) as x(x)
+             where e.key <> '$veil' and jsonb_typeof(e.value) = 'object' and (e.value -> 'revealDm') = 'false'::jsonb) as q
      where q.x <> '$veil';
   end if;
   return out;

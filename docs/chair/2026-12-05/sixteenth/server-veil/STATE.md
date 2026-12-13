@@ -2862,3 +2862,53 @@ RESUME PLAN, for the reader after this seat, who has none of the seats' messages
    the made records' census (a scratch copy of the arm file, its assertions soft, in 612bbe1def, 0a69ad40d and a1b9d847f) is the one
    proof this seat did not take.
 4. The migration stays off the owner's checklist until a reader has read this seat's cures; it is applied by the owner's hands alone.
+
+# SERVER-VEIL 26 (seat of the nineteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating f17c6feb063eb877f3c59e08ceab9cc8c8ca67d2, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name, no fast-forward needed; opened 2026-12-13, its first measure at 17:14 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee while the sixth reader (SERVER-VEIL CHECK 6) reads
+SERVER-VEIL 25's tip on a lane of its own. This seat's rows, in the chair's order: G1; G6; G2; then the proofs for its cures and the
+owner's table, and the first open step of SERVER-VEIL 25's RESUME PLAN. Every particular goes to the chair by message only (COMMON
+point 7). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## THE BASE (written 2026-12-13 17:26 UTC; CONFIRMED)
+At f17c6feb0, by name: the lane's 35 gate files (SERVER-VEIL 24's RESUME PLAN item 2), 587 of 587 green; the arms of SERVER-VEIL
+21's, 22's, 24's and 25's cures among them; `typecheck:domain:strict` exit 0 (1113, the ceiling). RED, carried by name:
+`node scripts/check-observed-shape-readers.mjs` exit 1, on the RATCHET block's identities and its four STALE ROW notes, as at
+SERVER-VEIL 25's base. Known reds not run again: `foundryWorldModule` (1 of 12), `pdfCureIncomeMixServed` (2 of 5). No new red.
+
+## G1: CURED (its own commit; written 2026-12-13 17:41 UTC; CONFIRMED)
+THE GUARANTEE (F1's, as ruled under D2): A FIELD THE MAKER HID ON A CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT; a
+hide of a card is read at the id the page draws it under.
+THE ROW: the sixth reader's G1, DOES NOT STAND at f17c6feb0; its case made again here on every road with its control and its class
+sent to the chair by message only.
+BUILT: 217 `_gallery_veil_one_rule_at`: the map beside its answer (`at`) takes each card at every id the page can draw it under, and
+the answer carries the ids the page draws beside it (`shown`); the answer's `overrides` unchanged, so `_gallery_veil_one_rule` and
+`_gallery_unseen_veil_addresses` (10) answer as before. `_gallery_veil_drawn` (18): a hide of a card is read at every id the page
+draws a card of its true id under, and stands where the page draws that id itself; an entry that reveals nothing likewise.
+Signatures, grants, rights and search paths unchanged; no helper new or gone. Client twin: `unseenCaptureIds.js` (`oneRuleAt`,
+`veilDrawnOf`), the same rules in the same order.
+THE ROW, by label and word: G1 holds, on every kind, live and as a frozen copy.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'G1: ...', new), each run by name:
+- 'G1, the class: ...': each kind, two forms of the class, each writer of the maker's screen, live and a frozen copy: every road
+  (the gallery read, the link, the map's member, the import and the map's import as a premium reader) and both pages; the words not
+  hidden served; the control. RED FIRST at f17c6feb0; green here.
+- 'G1, the twin: the client answers as the chain': green at both trees (the two sides agreed at the base).
+PLANTS, each run on G1's arms by name, red, the file restored: G1 SERVER (2 red); G1 STAND (2); G1 CLIENT (the twin: 1). Restored:
+217 sha256 f6513b0c53d4c6dad14c6e744b14f931d14d556a3b2f25324f87ebbaa553ba57, `unseenCaptureIds.js`
+6c5e552d8210d2b69733cdcb624cf293c8a97db2d428badaad2873e63495fc18, each equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end). No existing case, title or assertion changed.
+GATES at the cure: the lane's 35 gate files, 589 of 589 (587 and G1's 2; the arms of every earlier cure among them, green by name);
+`typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed files exit 0; the ratchet check's identities as at the
+base.
+FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_veil_one_rule_at`, `_gallery_veil_drawn` changed (each its body alone).
+
+## G6, G2: OPEN (the chair's order, after G1)
+
+RESUME PLAN (for a successor who has none of this seat's messages):
+1. G1 is cured (its section above). Next by the chair's order: G6 (THE TWO SIDES AGREE), then G2 (an arm owed, no change of the
+   product), each red first on its class and its own commit; then the proofs for this seat's cures (the hash run from f17c6feb0 to
+   the tip, the owner's table checked whole, the cost arm beside its pins) and the first open step of SERVER-VEIL 25's RESUME PLAN
+   (the made records' census).
+2. The gate files of the lane, by name: the 35 of SERVER-VEIL 24's RESUME PLAN item 2 (589 of 589 at G1's cure).
+3. The migration stays off the owner's checklist until a seventh reader has read this seat's cures; it is applied by the owner's
+   hands alone.
