@@ -1,3 +1,68 @@
+# STAPLE BUILD 6
+
+git rev-parse HEAD at seating: f30228c5e30443daaa6b00cc604be76c381753c4
+
+## SEATING
+
+- Seat: STAPLE BUILD 6, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), successor of STAPLE
+  BUILD 5 on this lane, seated by pointer on 2026-12-13 (its start file written 07:58 UTC).
+- Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-STAPLE-BUILD-6.txt` on the record at `0d2bfc9ad1`, sha256
+  `60e000b9bc5c6c1ff2c84ced88e64462efb6d7200807ce518bd1a3d71849178c`, matched; with `COMMON-NINETEENTH.md`; N-19
+  points 3 and 4 read word for word.
+- The tip read by name at seating: `f30228c5e3`, equal letter for letter.
+
+## THE BASE (STEP 1, 08:20 UTC)
+
+- `npm ci` exit 0. Push gates at `f30228c5e3`, each exit 0: type ratchet 167 (ceiling 167), strict domain 1113 (ceiling
+  1113), lint 0 errors (40 warnings); equal to STAPLE BUILD 5's.
+- THE NAMED TESTS (the RESUME PLAN's point 1: 111 files and the 11 beside): 122 files, 1678 passed, 36 failed, 33
+  skipped. The reds by name, equal to STAPLE BUILD 5's: `writerReach.walker` 9, `proseWiringCensus.walker` 9,
+  `tuningRegister.walker` 3, `voiceMechanics` 2, `generatorGoldenMaster` 1, `vendorPdfLazy` 1, `worldFactRederive` A7 1,
+  `bar3Defecon2Lines` 1; beside them `proseNumerics` 3 and `viabilityTruePage` 6.
+- The patch `U5-CUT3-MILL-BAKERS.patch`: sha256 `0a2e8fe6...ec18`, matched; applies clean.
+- Sent to the chair at 08:20 UTC.
+
+## THE THIRD CUT'S MEASURE (N-19 point 4 (d) and (e)): MEASURED, A STOP
+
+- `N19-CUT3-MEASURE.md` beside this file; tool `tools/u6-food-record.mjs` (dump about 2 min 30 s a tree; `food`,
+  `rows`, `bakers`). No product change; the product stands at `1758198fd`.
+- (d) THE 97 MAIZE-WHOLE BIRTHS: the food record moves in 62 (73 over the 1,245). By execution, beside the cut with the
+  ruled cure prototyped in a scratch tree (the withdrawn mill rows handed to the food writer's three calls in the
+  economy, never committed): 51 return whole (the mill's stores term in 50; its land term in `r2s-wartime-city-3`, which
+  also holds the need's kind); 20 still move by OTHER ROWS (the cascade's second chance rolls an absent mill or Bakers,
+  so later draws shift; 11 of them hold no maize key and lost only the Bakers); 2 by the stores share alone (the stand-in
+  withdrawn moves the prosperity standing, which the kept record's stores share reads).
+- THE BAND: `r2s-succession_void-town-1` Secure to Pressured; its gap 2% to 5% is the druid's magic, 83 lb to 0, as the
+  Elder Grove Council leaves by the shifted cascade draw. WITH THE ARGUMENT THE BAND STILL MOVES.
+- WHY U3 "MOVED NONE": it moved the stores. At this tip U3 withdraws a mill row in 207 births; their food record moves in
+  83, the stores alone (29 by the Mill's 1.25; 54 by the stores share through the prosperity standing). STEP 1b compared
+  production, the shares, the gap and the band (N-5 point 5's scope), not the stores.
+- (e) THE BAKERS' LOSSES: 71 (maize-whole 38; `east_asian` .2 13; `south_asian` .2 18; `slavic` .8 1; `greek` .8 1).
+- THE STOP: N-19 point 4 (d)'s proof (no band, no need's kind, no food figure moves over the 1,245) cannot hold by an
+  argument to the food writer: 22 births and one band move by causes that are not the withheld house's own terms. Sent
+  to the chair as a STOP with the shapes; the turn ends there. Nothing of the cure is built.
+
+## FOR THE OWNER'S SIGNING (STAPLE BUILD 6)
+
+- Nothing signed, nothing asked to be signed. No golden taken again; no holder pinned again; no stored key added.
+
+## RESUME PLAN (STAPLE BUILD 6, written at its stop on the measure)
+
+A successor starts here alone: COMMON, `prompts/START-STAPLE-BUILD-6.txt` on the record (its ORDER), this section, and
+STAPLE BUILD 5's RESUME PLAN below (its points 1, 4 and 5 stand). FIRST read the record for the chair's ruling on this
+stop (entries after N-19 that name the staple).
+1. SET UP as STAPLE BUILD 5's point 1; the reds at `f30228c5e3` as THE BASE above.
+2. DONE AND PUSHED: the base; the measure `N19-CUT3-MEASURE.md` with its tool.
+3. THE THIRD CUT, AS THE CHAIR RULES THIS STOP. The ruled cure's prototype (scratch, rebuilt in minutes): in
+   `assembleInstitutions.js`, the rows withdrawn for a bread share of nothing collected; `generateEconomy.js ::
+   deriveEconomyState` hands them to `generateEconomicState`, which hands the roster with them to its two
+   `generateFoodSecurity` calls and to `prosperity.js :: standingBaseProsperity`'s food read. A pipeline ctx key is not
+   stored; its name and its `provides`/`reads` lines are the chair's to rule.
+4. THEN as STAPLE BUILD 5's point 4.
+5. PROOF TOOLS: `tools/u6-food-record.mjs dump <tree> <out.json>`, then `food <old> <new> [maize|all]`, `rows`, `bakers`.
+
+---
+
 # STAPLE BUILD 5
 
 git rev-parse HEAD at seating: 2b61153e9f784885134cdd4fbec359fefca8a897
