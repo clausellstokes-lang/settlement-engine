@@ -55,24 +55,57 @@ eslint on the four files: exit 0. `presumedThings.walker` by name: 44 of 44 (04:
 04:07 UTC): the red set against the look's list, EQUAL at 277.
 WORDS A VISITOR WILL READ: none changed by this unit (the colon itself came with unit 1's picks through the kit).
 
+## UNIT 4, THE HOUSES' TWELVE PAGES MINTED AGAIN (CONFIRMED, the commit is this section's own; FOR THE CHAIR'S SIGNING)
+THE MINT (04:11 UTC): the samples' own minting (`UPDATE_ORGANIC_SAMPLES=1`, `tests/design/organicSamples.test.js`) in a scratch
+worktree at `12357018bb`, outside the repository; it moved all 49 look pages, since unit 1's picks changed the kit's sheet. The
+twelve houses pages copied into the tree, each byte-equal to that fresh mint; the registry not re-ordered; no other page touched.
+WHAT MOVED ON EACH OF THE TWELVE, read by a scratch reader (the inlined sheet apart from the body):
+| page | the sheet | label colons, old / new | the body, but the label colons |
+|---|---|---|---|
+| institutions city | K7's one rule | 0 / 144 | 8 "Vulnerable" to "Trade dependent", 1 to "Strained" |
+| institutions thorp | K7's one rule | 0 / 8 | equal |
+| institutions players city | K7's one rule | 0 / 136 | 8 "Vulnerable" to "Trade dependent", 1 to "Strained" |
+| institutions players thorp | K7's one rule | 0 / 7 | equal |
+| services city | K7's one rule | 0 / 0 | 17 "Vulnerable" to "Trade dependent", 2 to "Strained" |
+| services thorp | K7's one rule | 0 / 0 | equal |
+| services players city | K7's one rule | 0 / 0 | 17 "Vulnerable" to "Trade dependent", 2 to "Strained" |
+| services players thorp | K7's one rule | 0 / 0 | equal |
+| power city | K7's one rule | 0 / 6 | equal |
+| power thorp | K7's one rule | 0 / 4 | equal |
+| power players city | K7's one rule | 0 / 5 | equal |
+| power players thorp | K7's one rule | 0 / 4 | equal |
+The label colons are those ending a kit label (`.lk-entry__label`, `.lk-fields__label`); every other colon of each page's body is
+unchanged (the body's whole ":" count, the inlined sheet apart, moves by exactly those). The sheet's change is the same on all twelve: K7's rule (a verb
+in a line of words does not make the line taller, `organicDevices.css`, unit 1's pick). "Trade dependent" and "Strained" are
+the owner's W2 words, which the live tab prints after unit 1 and the twins print by unit 2.
+PROOFS (04:12 to 04:16 UTC): `presumedThings.walker` 44 of 44; the signing check, EQUAL at 277 against the look's list; THE
+SAMPLES' DRIFT GUARD by name, red 1 of 6 on `look-overview-city`, a look page: 37 look pages stay stale on this lane since unit
+1 (their sheet), the look's own to mint (a family mints its own pages); of those 37, minted here, 23 equal the look's lane's
+copies at `9d2ea580ea` and 14 differ by the look's own work this lane does not hold (its Economics twin and the like).
+WORDS A VISITOR WILL READ (the owner's veto), old beside new, on the houses' sample pages only: a kit label ("Backs", "Services",
+"Stability", "Public legitimacy", "The seat" and the rest) now ends in one colon; a service's or a house's "Vulnerable" now reads
+"Trade dependent" or "Strained" by its needs. No other word moves.
+
 ## FOR THE OWNER (LOOK HOUSES 11)
-- Nothing yet: no houses page is minted again.
+- The houses' twelve sample pages minted again (unit 4): the owner's colon on the kit labels, his W2 words, K7's rule.
 
 ## FOR THE OWNER'S SIGNING (LOOK HOUSES 11)
 - The two guards' moved pins of unit 3 (above), as E-156 point 3 rules them: pins moved with the ruled change.
+- UNIT 4'S TWELVE PAGES, old beside new as its table gives them, FOR THE CHAIR'S SIGNING on the commit's diff.
 
 ## FOR THE JOINER (LOOK HOUSES 11)
 - The houses' signing list is stale at 202 since unit 1; the look's list at `9d2ea580ea` holds at this lane's tip (EQUAL at 277);
   the joiner takes the look's list and adds what this lane's units moved, as signed (N-4 point 3).
 - `supplyLineWordSurfaces` is red here on the Economics twin, which this lane keeps as it held it; green on the look's lane.
+- The samples' drift guard is red here on 37 look pages (stale since unit 1's sheet); the joiner takes the look's own minted pages.
 
 ## RESUME PLAN (LOOK HOUSES 11; a successor can start here alone)
 1. Fetch this branch by name and stand at its tip; `npm ci`; the signing check as N-4 rules it (the tool's red set against the
    look's list at `9d2ea580ea`, EQUAL at 277; feed the tool a raw vitest log of its two tests with a scratch copy of the look's
    list beside a copy of the tool). Read this section and the chair's entries newer than this commit that name the houses.
-2. DONE: units 1, 2 (accepted, N-1 point 4) and 3 (this commit, not yet read by the chair).
-3. NEXT: UNIT 4, the houses' twelve pages minted again, pushed alone, FOR THE CHAIR'S SIGNING: the message gives the count of
-   colons by page and says whether every page's body is otherwise equal to its old body; that message ends the turn.
+2. DONE: units 1, 2 (accepted, N-1 point 4), 3 (`12357018bb`, not yet read by the chair) and 4 (this commit, sent FOR THE
+   CHAIR'S SIGNING; its message ended the turn).
+3. NEXT: read the chair's ruling of unit 4 on the record (and of unit 3); a ruling against unit 4 is built before unit 5.
 4. THEN UNIT 5, the pictures, as the start file orders, pushed alone for the chair to look at and send.
 
 # LOOK HOUSES 10 (the eighteenth chair; `git rev-parse HEAD` at seating: ff035b0a2260454dbfb07842972ca29dfd6d9f77, read equal to `lane/dossier-look-houses-2026-12-11` by name at 01:15 UTC on 2026-12-13; the record at de2560305; the look's lane at 9d2ea580ea)
