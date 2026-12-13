@@ -1,3 +1,50 @@
+# ENGINE STEP 14
+
+`git rev-parse HEAD` at seating: `18c2557a95c5a89ceb62adc0354e11b8a5736825`, equal to the expected tip letter for letter (the checkout stood on the lane, clean, shallow: deepened first).
+
+A builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the engine step's fourteenth sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-14.txt` on the record (its sha256 `5ad3dc74...238956` equal to the seating message's; its first paragraph ends "written 16:22 UTC on 2026-12-13)"), read with `COMMON-NINETEENTH.md`, `prompts/START-ENGINE-STEP-13.txt`, N-51, N-48 point 1, N-43 point 5 and N-7 point 4, the record at `c2c18ce72401` (N-51 its last entry). ENGINE STEP 13's section read whole; ENGINE STEP 12's RESUME PLAN; ENGINE STEP 5's start file item 2 ((b) and (c)). The seating message is held. Every time below is from `date -u`, on 2026-12-13.
+
+## THE BASE (sent to the chair at 16:52 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `18c2557a95c5`, clean; `npm ci` exit 0 |
+| The 26 files | 1,135 passed, 9 failed: writerReach 4, observedShapeReaders 5 (the walker run again alone with writerReach: in the 26 files' run its worker was cut off at the pool's timeout and its 47 cases read pending) |
+| Failure titles by md5 (THE FORM) | writerReach `b0c6d910b5f3c591708668fe2a9e8ff5`; observedShapeReaders `926ae756b1955b015bf3a44609ffb922`: both equal |
+| writerReach by the report door | exit 0; judged 12,858, LIT 710, LIT-NAME 10,729, DARK 1,419 (reviewable 393), pending surface none: equal |
+| The arm; `labelJoins` and the boundary ratchet | 41 of 41; 7 of 7 |
+| The 50 holder test files (of the 58 naming `supplyKernel`, `computeActiveChains` or `entryMakingHouses`) | 972 passed, 8 failed: exactly the holders' 8 by title |
+| Ratchet; strict; lint | 167 (167); 1113 (1113); 0 errors (40 warnings) |
+
+## UNIT 2: (a4) THE PRINTED PRICE LIST (N-7 point 4 (1) (a4); N-51 point 2 (e), SIGNED IN ADVANCE WITHIN BOUNDS): MEASURED; A BOUND FAILS; HELD, NOT COMMITTED
+
+THE DRAFT (`data/u11-a4-draft.patch.txt`, on the tip; nothing of it committed): `priceListNames.js :: priceListGoods`: an entry that names goods (the door's own reading, `listEntryGoods.js :: goodsOfEntryName`, made an export: one word) prints one row for each good it names that is not a service, by the good's catalogue id (the catalogue's name) or by its own key (`supply.<key>`, the good's printed name); the entry's label is never matched; an entry the reviewed table marks NO-ROW prints none, as before; an entry that names no good reads as before. `marketPrices.js`: `resolveGoods` (every row of an entry) beside `resolveGood` (its first), the list reading every row. A keyed own good reads its band by its own id, the id the keyed world pulse writes (no band at a birth).
+
+THE MEASURE (`tools/u11-price-list.mjs`, the tip beside the draft, the 720 with no world; `data/u11-price-list.md`; kinds by `tools/u11-kinds.mjs`):
+
+| Item | Read |
+|---|---|
+| Towns whose price list moves | 658 of 720 (the highlight: 0, every band adequate at a birth) |
+| Printed rows, after the page's dedupe | 7,911 to 9,139 |
+| Entries read; entries whose rows move | 10,092; 4,400 (105 distinct moves, every one in the table old beside new with its count) |
+| BOUND: a row that names a good the town does not trade | 0 (every new row is a good its entry names by the goods' table) |
+| Kinds, distinct; entries | ID ONLY, the printed text equal (`custom.` to `supply.`): 30; 1,147. ONE ROW BECOMES SEVERAL ("Incense and votive candles" to Incense and Candles): 24; 1,556. THE GOOD'S OWN PRINTED NAME ("Wild honey" to Honey): 22; 551. A CATALOGUE NAME BY THE COLUMN ("Rare spices and exotic dyes" to Luxury goods; "Mineral salts", reviewed REPOINT Salt, to its own Mineral salts): 16; 417. A NEW ROW where none ("Medicinal herbs" to Herbs; "Scholarly services (research access, rare texts)" to Rare texts): 7; 526. A ROW GONE, the goods table reading a service ("News and information", "Meals and drink"): 6; 203 |
+| BOUND: THE HOLDERS' REDS (`tests/domain/display/priceListNames.test.js` and `tests/domain/marketPrices.test.js`, the tip beside the draft) | THE TIP 32 of 32; THE DRAFT 27 of 32: `priceListNames.test.js` red 5 (arm (a) 14 of 33 cases, (c) 295 of 600, (d) 510 of 600, (e) 517 of 600, (f) one: `supply.paper_materials` where `custom.paper_materials`). THE BOUND FAILS |
+
+WHY IT FAILS, read from the holder: the holder pins the PRICE-NAMES reading (the fifteenth chair's RULING N) arm by arm against `normalizeGood` and the reviewed table: a row is the catalogue's exact hit, or a guess named KEEP, REPOINT, NO-ROW or OWN (the custom id, the label's own words). A keyed read reads the goods' table in place of the catalogue for every entry that names a good, so the holder's expected row is the old one wherever the two differ. No keyed form leaves the holder green: the holder is the old reading's pin. HELD: nothing committed, no push of the product; the rows sent to the chair. Not run on the draft (held): the field proof, the other 99 files that read the Economics page.
+
+## FOR THE JOIN
+
+This seat has changed no source. `src/generators/computeActiveChains.js` unchanged since ENGINE STEP 13's close: ENGINE STEP 13's FOR THE JOIN stands word for word. The draft, if signed, changes `src/domain/display/priceListNames.js`, `src/domain/display/marketPrices.js` and one word of `src/domain/supply/listEntryGoods.js`.
+
+## RESUME PLAN (ENGINE STEP 14, WAITING ON THE CHAIR'S WORD ON (a4); written 17:06 UTC; a successor starts here alone)
+
+PUSHED BY THIS SEAT: the base and (a4)'s measure, documents and tools only, with this STATE. Nothing of the product changed. The draft is `data/u11-a4-draft.patch.txt` (`git apply` it on the tip).
+
+NEXT: FETCH THE RECORD for the chair's word on (a4). ON A SIGNING (the holder moved, or re-aimed as ruled): apply the draft; a case red first on the tip (the arm, `tests/joins/listEntryGoodsKeyed.test.js`: "Medicinal herbs" prints Herbs, "Wild honey" Honey, "News and information" no row), green, a plant (the reader back on `priceListGood`) red, taken out, sha256 shown equal; the field proof (`tools/field-proof.mjs`, expect 0 towns); `tools/u11-price-list.mjs` equal to `data/u11-price-list.md`; the 101 test files that read the Economics page (by search: `priceListNames|marketPrices|deriveMarketPrices|resolveGood|EconomicsTab|economicsView|marketPricesOf|priceListGood`), the tip beside the build, every move named; the holder moved only as the chair rules, in a commit of its own with a dated note. THEN (a5), the category bridge, a measure first (N-7 point 4 (3)); then (b) and (c) (ENGINE STEP 5's start file item 2), in one message for signing.
+
+EVERY PUSH: as THE BASE above, the holders' 8 by title, the arm 41 of 41, `labelJoins` and the boundary ratchet (4 files, 5 specifiers) green and never widened, ratchet 167, strict 1113, lint 0 errors. `validate:packets` is the join base's red; no equal head is pushed.
+
 # ENGINE STEP 13
 
 `git rev-parse HEAD` at seating: `9c6f505d8c12c103afa21957cc3cfe909989fa00`, equal to the expected tip letter for letter (the checkout stood on the lane, clean; no fast-forward needed).

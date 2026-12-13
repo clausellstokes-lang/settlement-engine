@@ -1,0 +1,103 @@
+diff --git a/src/domain/display/marketPrices.js b/src/domain/display/marketPrices.js
+index b1d19e796..931ab7ae6 100644
+--- a/src/domain/display/marketPrices.js
++++ b/src/domain/display/marketPrices.js
+@@ -56,7 +56,7 @@
+  */
+ 
+ import { getSpatialLedger } from '../spatial/distanceRead.js';
+-import { priceListGood } from './priceListNames.js';
++import { priceListGoods } from './priceListNames.js';
+ import { compareCodepoint } from '../deterministicSort.js';
+ import { drawDeclared, resolveDeclared, lineText } from '../facts/drawDeclared.js';
+ 
+@@ -131,7 +131,17 @@ function asObject(v) {
+  * @returns {ResolvedGood | null}
+  */
+ export function resolveGood(value) {
+-  return priceListGood(value);
++  return resolveGoods(value)[0] ?? null;
++}
++
++/**
++ * Every good a trade entry's price-list rows print (ENGINE STEP 14, (a4)): an entry that names goods, one row a good it
++ * names, read keyed (`priceListNames.js :: priceListGoods`); any other entry, its one row as `resolveGood` reads it.
++ * @param {unknown} value
++ * @returns {ResolvedGood[]}
++ */
++export function resolveGoods(value) {
++  return priceListGoods(value);
+ }
+ 
+ /**
+@@ -327,12 +337,13 @@ export function deriveMarketPrices({ economicState, worldState = null, settlemen
+     const out = [];
+     const seen = new Set();
+     for (const label of list) {
+-      const good = resolveGood(label);
+-      if (!good || seen.has(good.id)) continue;
+-      seen.add(good.id);
+-      // PRICE-NAMES: a row in the label's own words (OWN) reads no band: usual.
+-      const band = (good.banded === false ? null : commodityBandForGood(worldState, sid, good.id)) || 'adequate';
+-      out.push(deriveMarketQuote({ good, settlementId: sid, band, driftBand }));
++      for (const good of resolveGoods(label)) {
++        if (seen.has(good.id)) continue;
++        seen.add(good.id);
++        // PRICE-NAMES: a row in the label's own words (OWN) reads no band: usual.
++        const band = (good.banded === false ? null : commodityBandForGood(worldState, sid, good.id)) || 'adequate';
++        out.push(deriveMarketQuote({ good, settlementId: sid, band, driftBand }));
++      }
+     }
+     return out;
+   };
+diff --git a/src/domain/display/priceListNames.js b/src/domain/display/priceListNames.js
+index 6b39dad78..29fc3b9f2 100644
+--- a/src/domain/display/priceListNames.js
++++ b/src/domain/display/priceListNames.js
+@@ -25,6 +25,7 @@
+  * @enforced-by tests/domain/display/priceListNames.test.js
+  */
+ import { normalizeGood, exactGoodId, slugifyGood } from '../region/goodsCatalog.js';
++import { catalogueGoodsOfEntry, goodsOfEntryName } from '../supply/listEntryGoods.js';
+ 
+ /** @typedef {{ cls: 'keep', id: string } | { cls: 'repoint', id: string } | { cls: 'no-row' } | { cls: 'own' }} PriceListName */
+ 
+@@ -147,6 +148,25 @@ function rowOf(g) {
+   return { id: String(g.id), label: String(g.label), kind: String(g.kind), category: String(g.category || 'other') };
+ }
+ 
++/**
++ * THE ROWS A TRADE-LIST ENTRY PRINTS, READ KEYED (ENGINE STEP 14, (a4); N-7 point 4 (1) (a4)): an entry that names goods
++ * is read through the goods' door (`supply/listEntryGoods.js :: catalogueGoodsOfEntry`), one row for each good it names
++ * that is not a service, by the good's catalogue id (the catalogue's name) or, where the goods' table gives it none, by
++ * its own key (`supply.<key>`, the good's printed name; N-7 point 2: the table's none is final). The entry's label is
++ * never matched. An entry the table marks NO-ROW (not cried at an open market) prints none, as before. An entry that
++ * names no good is read as before (`priceListGood`).
++ * @param {unknown} value the entry as the list was handed it @returns {PriceListGood[]}
++ */
++export function priceListGoods(value) {
++  if (typeof value === 'string' && goodsOfEntryName(value)) {
++    const name = PRICE_LIST_NAMES[priceListKey(value)];
++    if (name && name.cls === 'no-row') return [];
++    return catalogueGoodsOfEntry(value).filter((g) => g.kind === 'good').map(rowOf);
++  }
++  const row = priceListGood(value);
++  return row ? [row] : [];
++}
++
+ /**
+  * The row a trade-list entry prints on the price list, or null for none.
+  *   - an exact catalogue hit, or a custom good: as before;
+diff --git a/src/domain/supply/listEntryGoods.js b/src/domain/supply/listEntryGoods.js
+index a298c5cf8..bd0fd4d16 100644
+--- a/src/domain/supply/listEntryGoods.js
++++ b/src/domain/supply/listEntryGoods.js
+@@ -99,7 +99,7 @@ export function goodWordOfId(id) {
+  * with one mark is. Null where the entry names no good.
+  * @param {string} name @returns {readonly string[] | null}
+  */
+-function goodsOfEntryName(name) {
++export function goodsOfEntryName(name) {
+   let s = name;
+   for (;;) {
+     const goods = goodsOfListName(s);
