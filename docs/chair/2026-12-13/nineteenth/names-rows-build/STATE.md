@@ -736,7 +736,20 @@ FOR THE CHAIR, NAMED, NOT BUILT: a woman heading the monastery prints her stored
 plain title, "the head nun", now beside "Priests' school" (one line in the field: "<name>, the head nun (Priests'
 school)"), with the honorific "Head Nun". No role word of the ruled table covers "the abbess"; a word for it is not mine.
 
+## N-42 POINT 5, MY FIRST STOP RULED (read at 14:36 UTC, record `3cda12c12`): ROAD (a)
+
+`8745aa646`: unit 3's header rule amended, one dated note in `houseNameTwinsOwnHouse.test.js`: a twin's header is a house
+whose ruled cell is BUILT in that culture (the ruled table asked: NEW or RULED, culture built, house not waiting), whether
+the door's table prints it or today's label already does. The test's cases 17 old, 17 new. Plants that still red, each 1
+of 17: a Steppe twin under a waiting house (Coaching inn), under a house that world never had (Peat cutter), under a
+house with no ruled cell (Blacksmith); sha256 equal. The cells test and the door's table untouched.
+
+`06ee84274`: the Steppe-inspired church rungs' two lines print N-36's twins ("records of the houses of worship"; "its own
+house of worship"), proved by execution in a Steppe-inspired town and as stored in a Latin-inspired one. Ten files 451
+of 451. THE FIELD, 192 births: 0 lines move anywhere (neither line is drawn in these births, as the predecessor found).
+
 ## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES ROWS BUILD 4)
 
 The record at `68aaa6265afb` (13:35 UTC) and again before the Steppe unit: nothing newer than N-40. At 14:01 UTC at
-`fbbb84ceef63`: N-41, its point 4 (above) rules this seat's next units.
+`fbbb84ceef63`: N-41, its point 4 (above) rules this seat's next units. At 14:36 UTC at `3cda12c12`: N-42, its
+point 5 rules my first STOP (above); its point 6 (c) and (d) rule Norse-inspired cells for the six's rows.
