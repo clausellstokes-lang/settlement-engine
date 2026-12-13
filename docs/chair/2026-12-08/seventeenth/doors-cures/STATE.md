@@ -903,7 +903,7 @@ doors closed), NO. Paths as DOORS 25 and the reader gave them.
 | 5 | Search results and link previews | "How to use SettlementForge, from a first town to the living world, with a reference and the common questions." / "Browse settlements and realms shared by the SettlementForge community." / "Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running." | R, SH; YES | SEARCH | `src/lib/seo.js:89,91,33` | TO BUILD, unit 2 (j) |
 | 6 | The settlement editor's register (staff only) | "On the map" / "A settlement on the map" | R; NO for any customer | PLAIN | `en.js:2012`; `DecreeRegistryPage.jsx:162` | LEFT: a page only staff reach; it names no closed thing |
 | 7 | Every saved town's page, the five-step band | step 4 "In the Realm", its tip "Living in the Realm." | R; YES | PLAIN | `en.js:1428,1435` via `LifecycleSpine.jsx:113-114` | TO BUILD, unit 2 (e), only if its two measures allow |
-| 8 | Any dossier's Institutions tab, the ? help | "Each house: what it is, who it backs, what it offers. The badge says who put it here: you, the living world, or a dependency." | R; YES | PLAIN | `sectionHelp.js:30` via `InstitutionsTab.jsx:407` | TO BUILD, unit 2 (b) |
+| 8 | Any dossier's Institutions tab, the ? help | "Each house: what it is, who it backs, what it offers. The badge says who put it here: you, the living world, or a dependency." | R; YES | PLAIN | `sectionHelp.js:30` via `InstitutionsTab.jsx:407` | BUILT, unit 2 (b) |
 | 9 | A saved town's "Regional Causality"; the Library folder's summary | "{source} · {goods} · {n}% · matures in {n} tick(s) (advance the realm to apply)"; the spoken name "Delayed: matures in {n} tick(s); advance the realm to apply" | R; YES (measure (a)) | PLAIN | `RegionalImpactInbox.jsx:155,166`, `RegionalGraphSummary.jsx:227` | TO BUILD, unit 2 (f); and one sentence to the chair: that a delayed impact is shown at all while nothing can mature it is what the page does, not its words |
 | 10 | Any dossier's Rumors tab, with no rumor ledger | "What {name} has heard from the rest of the realm, true or not, as the news reaches it." (owner view adds " Beside each telling, what the DM knows to be true."), under the pill "Available at launch" | R; YES (measure (a)) | PLAIN | `RumorsTab.jsx:189` | BUILT, unit 1 (see its section) |
 | 11 | The Compendium's Living World page, its title and description for a search | "The systems that wake once a campaign advances: the causal substrate, pressures, the world pulse, the war layer, and the living pantheon. Opt-in, off by default." | R; YES | SEARCH | `seoCompendium.js:131` | LEFT: it says what its reference page holds |
@@ -1118,3 +1118,38 @@ THE RUNS, by name, 21 files: the arm; every test that reads `HowToUse` by search
 (the words build's parts), the same 32 at 886f4ae20. eslint on the three changed files: clean.
 
 FOR THE JOINER: `src/components/HowToUse.jsx` (the Guide's lane); `tests/helpers/doorSites/guide.js`.
+
+## UNIT 2 (b): BUILT (row 8, the Institutions help)
+
+THE GUARANTEE: WHILE THE REALM IS CLOSED, THE INSTITUTIONS ? HELP SAYS "Each house: what it is, who it backs, what it
+offers. The badge says who put it here: you or a dependency." AND DOES NOT NAME THE LIVING WORLD. Opened by the
+helper: today's sentence.
+
+WHERE THE WORDS ARE MADE: `src/copy/sectionHelp.js`, `SECTION_HELP.institutions`, the one entry every face reads (the
+live Institutions tab, `InstitutionsTab.jsx:407`, `<InfoPill text={SECTION_HELP.institutions} />`; a twin of the
+dossier's new look on another branch reads the same entry). The entry is now a getter on the frozen table that asks
+`doorClosed(DOOR.REALM)` when a face reads it, so every reader gets the same sentence and the door's opening brings
+today's back with no other change. The file's one import is the doors' registry, itself a leaf with no imports (its
+header says so). TABLE ROW: `tests/helpers/doorSites/works.js`, cure `withheld`.
+
+THE ARM: `tests/components/doorsCuresSectionHelp.test.jsx` (new), three rows: the Institutions tab reads that one
+entry (by source); closed, the entry is the ruled sentence, the pill rendered with it carries "you or a dependency",
+and "living world" is absent (anchored); opened, today's sentence. RED FIRST (CONFIRMED): at the arm's commit, 1
+failed (closed), 2 passed. AT THE TIP: 3 of 3. PLANT 31 (CONFIRMED): the door struck in the getter: RED 1 of 3, the
+closed row. Taken out: `sectionHelp.js` equal by sha256 (3d39827b51905a3b).
+
+FOR THE OWNER, old beside new (while the Realm is closed; opened, the old returns):
+
+| where | old | new |
+|---|---|---|
+| any dossier's Institutions tab, the ? help | "Each house: what it is, who it backs, what it offers. The badge says who put it here: you, the living world, or a dependency." | "Each house: what it is, who it backs, what it offers. The badge says who put it here: you or a dependency." |
+
+THE RUNS, by name, 16 files: the arm; every test that reads `sectionHelp` by search (`sectionHelp`,
+`g5FirstSurveyCopy`, `g5FirstSurveyPdfTwins`, `neighbourMirrorLine`, `samenessCensus.walker`,
+`economyReadModelCoverage.walker`, `layerBoundaries`, `tailDisplayCivic4BatchA`); `doorSites.walker`;
+`underDevelopmentDoors`; `presumedThings.walker`; `negativeAssertionAnchor.walker`; `doorMounts.walker`;
+`presumptionClasses.walker`; `proseNumerics`. 233 of 234; THE ONE RED IS THE BASE'S (`proseNumerics`, as unit 1), its
+diff naming no file of this unit. eslint on the three changed files: clean.
+
+FOR THE JOINER: `src/copy/sectionHelp.js` (the shared copy; the dossier's new look reads the same entry);
+`tests/helpers/doorSites/works.js`.
