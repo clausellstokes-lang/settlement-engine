@@ -6791,3 +6791,42 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 3. THE COUNT: seven seats run (SERVER-VEIL CHECK 6, SERVER-VEIL 26, FIFTH JOIN 1, ENGINE STEP 14, STAPLE BUILD 10,
     SIGNIN CHECK 1, DOORS 27) and one helper of the chair's, which reads the records for the lanes no record of this
     chair names and closes before 18:00 UTC. The six of N-56 point 4 stand.
+
+- **N-59 THE SIGN-IN'S READER CLOSED AND THE TABS' BUILDER SEATED IN ITS PLACE; MERGE 2 MADE (written 17:29 UTC on
+  2026-12-13).**
+  - 1. THE SIGN-IN. SIGNIN CHECK 1 CLOSED: READ `21b09b67ea5b` (about 17:24 UTC), on
+    `lane/site-page-signin-check-2026-12-11`; it read the sign-in lane's tip `0cc33a9a90f4` on production builds of
+    the tip and of the lane's base, the lane's 94 arms green, 23 plants. ITS ROWS: G1 HOLDS in the ordinary case and
+    DOES NOT HOLD after G7's leftover flag; G2, G3, G4, G5, G6, G8, G10 HOLD; G7 DOES NOT HOLD, its purpose; G9 HOLDS
+    (N-58 point 2); G11: 17 plants red, and NOT PROVEN by any arm: an address's form first, a field's autocomplete and
+    order, G9, the short pages' rule on the forgot flow's later steps, G7's purpose.
+    - (a) G7's cure is N-51 point 5's, which the reader finds sound, WITH ONE PRECISION TAKEN INTO IT: AN ADDRESS THAT
+      CHANGES UNDER A SHOWING POP-UP COUNTS AS A SHOWING (the guard's move, Back, Forward). G1's row is read again
+      after that cure.
+    - (b) NAMED BY THE READER, NOT THE LANE'S, as at the base: Enter pressed while a sign-in waits sends one request
+      for each press. ORDERED CURED with the lane's next unit: WHILE A SIGN-IN WAITS, A SECOND PRESS SENDS NOTHING;
+      red first.
+    - (c) SIGNIN 18 IS OWED A BRIEF: G7's cure first, on two tabs; then G1 after it; the fault beside G9 and the arm
+      for G9 (N-58 point 2); (b); an arm for each row G11 marks not proven.
+  - 2. THE TABS. TABS BUILD 3 SEATED at 17:28 UTC (`session_01FbPLbcLtNnSLviQZbSTmBh`), on
+    `lane/tabs-build-2026-12-13` at `32c80827f37c`, the reader's two messages for the builder by message alone. N-56
+    point 4 (a) placed it at the first place that frees after 18:00 UTC; the sign-in's reader freed its place at 17:24
+    UTC, and the seat is seated at once.
+    - (a) THE SIX AT 18:00 UTC, AS THEY NOW STAND: SERVER-VEIL CHECK 6; SERVER-VEIL 26; TABS BUILD 3; FIFTH JOIN 1;
+      ENGINE STEP 14; STAPLE BUILD 10. DOORS 27 closes whole by 17:45 UTC.
+    - (b) THE PLACES THAT FREE AFTER, IN THIS ORDER: the engine-cure lane's builder (N-58 point 1 (d)); the sign-in's;
+      the doors'; then the cultures' seats. A reader that a security row waits on comes before all of them.
+  - 3. THE JOIN. FIFTH JOIN 1 pushed MERGE 2 at 17:26 UTC: `0b46e97624` (the merge `b44d969dda`), the look's f2 at
+    `9d2ea580eaf6`; the two lint lists by the joiner's class (c), both sides' rows kept; the gates equal (167; 1,113;
+    no lint error). THREE REDS NO RECORD NAMED, each classed by runs at the lanes' own tips: the supply account's
+    (`factLayers`, its READERS list also names `src/domain/supply/supplyTownInputs.js`), red at its own tip; the
+    trunk's (`negativeAssertionAnchor.walker`, 2 arms, negatives without an anchor in the supply chains', the supply
+    account's and the engine step's tests), red at the trunk and green at f2's tip; f2's own
+    (`tests/foundry/journalMarksCrisisRows.test.js`, 1), red at its tip and green at the base and the trunk. The
+    look's held records: 129 cells outside f2's list of 277 rows, the same cells at both merges.
+    - (a) RULED: each is its own lane's red and no meeting's; NONE HOLDS A MERGE. They stand in the join's table and
+      are cured in one unit, red first, on the joined tree, after the merges of N-54's order, by a builder the chair
+      seats for it.
+  - 4. THE VEIL. SERVER-VEIL 26 at 17:26 UTC: THE BASE EQUAL, no new red (the lane's 35 gate files green, 587 of 587;
+    the reds it carries by name are SERVER-VEIL 25's).
+  - 5. THE METER, read at 17:26 UTC, is under the chair's line for 17:30 UTC.
