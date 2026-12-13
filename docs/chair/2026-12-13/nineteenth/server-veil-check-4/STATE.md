@@ -18,15 +18,15 @@ cure's own parent.
 | `typecheck:domain:strict` | exit 0 (1113, the ceiling) |
 | `tests/foundry/foundryWorldModule.test.js` | RED, 1 of 12 (known) |
 | `tests/components/pdfCureIncomeMixServed.test.jsx` | RED, 2 of 5 (known) |
-| `node scripts/check-observed-shape-readers.mjs` (on the full history) | RED on the lane's RATCHET block's identities AND one identity outside the block, brought by 7bb0afed3; the lane's last three seats carried this check as known and did not run it. Not a security particular; sent by message, a ruling asked |
+| `node scripts/check-observed-shape-readers.mjs` (on the full history) | RED on the lane's RATCHET block's identities AND one identity outside the block, brought by 7bb0afed3; the lane's last three seats carried this check as known and did not run it. Not a security particular. RULED (N-17 point 13; N-18 point 9): not a STOP; it goes to the veil's next builder, classed first |
 | `tests/property/editCorpusRatchet.test.js` | named, not read (the release line's own) |
 
 ## METHOD (written 06:59 UTC)
 THE CASE SET, this seat's own: made towns holding every card kind in every home the page's card table names, each
 depth field carrying words of its own; powers public and hidden, of every category form; persons with and without an
 id of their own; events with and without a name, in both lists; the maker's hides written by the maker's own screen
-(every eye, half the eyes, single kinds), by person entries, by card hides, by class switches with exceptions, before
-and after a power is hidden, before and after a rename by the library's writer; shares unmarked and marked, frozen
+(every eye, half the eyes, single kinds), by person entries, by card hides, by class switches with exceptions, at
+several moments of a town's life; shares unmarked and marked, frozen
 copies (held from before a change, reordered, holding a card the town lacks), Reveal DM, narrated; six generated
 towns of the reader's records. About 140 served cases, each beside its controls (the same town with no hide; the same
 hides with no power hidden). A sweep for each of C16's and C8's rules, each chain against page. THE ROADS: the gallery read,
@@ -52,12 +52,54 @@ worktrees are scratch, outside the repository, never pushed.
 | D8 THE TWO SIDES AGREE | SV DOES NOT STAND (a find, by message; one cause with D5's); on every other row served, equal; the twin's pins green |
 | D9 THE EARLIER CURES STILL STAND | SV STANDS: the 33 files above by name at the tip; the further files the lane's STATE names green by name, but for the known reds (`ruinFilterRoster` and `writerReach`, 1 each, red at the base alike); `playerFilesAtRest` timed out once under the hash run's load and is 9 of 9 alone at the tip |
 | D10 (a) | SV STANDS: nine files changed from ab0e8ee077, each named by a builder's STATE section |
-| D10 (b) | RUNNING (the lane's own commands, ab0e8ee077 against the tip, both chains, started 06:27 UTC) |
+| D10 (b) | SV STANDS ("THE HASH RUN" below: SERVER-VEIL 23's figures met; every difference on a plain record a removal inside part B's letter) |
 | D11 THE CATALOGUE AND THE OWNER'S TABLE | SV STANDS: on both chains, base to tip, exactly the table's nine rows move, each hash equal to it (the intermediate ones read at 7bb0afed3, 4fa4c08d9 and 300c5dc83 too); a body alone moves; the new helpers invoker's rights, closed to every client role, search path pinned |
 | D12 THE COST ARM | SV STANDS: green at the tip by name; the file not edited since a8ed2e4f5; its pins as the table in the lane's STATE |
-| D13 | the search goes on; by message |
+| D13 FINDS OUTSIDE THE TABLE | a search of the readers and their forms, then four candidates by execution (other roads, another writer, the unit of an address's length, an address that carries a line break): none stands against a guarantee's words beyond the rows above |
 
-## WHAT THIS SEAT DID NOT READ (so far)
+THE CHAIR'S RULING ON THE ROWS (N-18 point 9, read on the record): D2, and D5 with D7 and D8 as one cause, are built by
+the veil's next builder, red first on their class; the lane's migration stays off the owner's checklist until a fifth
+reader has read those cures. D6's open part is the chair's to rule.
+
+## THE HASH RUN, D10 (b) (written 07:50 UTC)
+THE LANE'S OWN COMMANDS, end to end: `measure/gen-records.mjs` (the lane's 240 and the reader's 570 records, made fresh
+here), `S=<scratch> sh measure/jobs.sh base tip` (ab0e8ee077 against the tip 0db0e4abd, both chains, the trees as
+worktrees in this seat's scratch with node_modules linked), 06:28 to 07:50 UTC, 116 of 116 jobs exit 0, no restart; then
+`measure/compare.py base tip`. Keys: lane 2,522, reader 5,878, on each chain, none missing.
+| figure, each chain alike | this seat | SERVER-VEIL 23 |
+| --- | --- | --- |
+| roads with no difference | 6 of 11 | 6 of 11 |
+| records that differ | lane 88, reader 187 | lane 88, reader 187 |
+| of them, carrying no hide and no earlier name | lane 68, reader 139 | lane 68, reader 139 |
+THE ACCOUNT, field by field (the 207 records that carry no hide and no earlier name, served again in both trees on each
+chain by a scratch copy of `measure/roads.mjs` that writes each answer whole; the gallery read, the link and the import,
+as anon and as a signed-in reader): on each chain alike, the lane's 68 records differ on 340 answers and the reader's 139
+on 695. EVERY DIFFERENCE IS A REMOVAL, of two kinds, each inside the letter of part B's guarantee as the lane's STATE
+words it ("a default row the maker leaves standing is a hide the maker took"; BUILT: "reads the default set's
+criminal-faction row"): nothing added, no value changed, no other column moved. The kinds and their counts went to the
+chair by message, as SERVER-VEIL 23's did. The map's two roads (18 and 9 answers differ on each set and chain) hold
+members of the same sets; they are counted, not accounted field by field (below).
+THE WORD: D10 (b) SV STANDS.
+THE MADE RECORDS, each answer base against tip, the clock keys, the record's own id and slug and the drawn pseudonym
+zeroed: THE BUILDERS' (the arm file whole, its assertions soft, its served records written in both trees): 54 compared
+(4 more are made only where their case runs whole), aligned by content; 378 answers (seven a record: the six roads and
+the served overrides), 233 the same, 145 moved, every move a withholding, nothing served at the tip that the base
+withheld; 16 records the same on every road, as SERVER-VEIL 23 counts. THIS SEAT'S OWN (73 cases): 445 answers, 139 the
+same, 306 moved, every move a withholding; none the same on every road (each holds a criminal power, which part B
+moves). Where the figures differ from SERVER-VEIL 23's (324 answers, 182 and 142), the count of answers a record has
+differs (seven here, six there); the records and the finding agree.
+
+## WHAT THIS SEAT DID NOT READ
 - `tests/property/editCorpusRatchet.test.js` (the release line's own).
-- A production build of the app (D1's built page): not taken.
+- A production build of the app (D1's built page).
 - One served case this seat's oracle could not form (by message).
+- The map's two roads in the hash run, field by field (counted above); the map's import road of this seat's own cases
+  (its body returns the map's read, which was executed).
+
+## SERVER-VEIL CHECK 4 CLOSES (written 08:16 UTC on 2026-12-13)
+Every row above has its word. The finds went to the chair by message, each under its row's label, with what a builder
+needs, in one message headed FOR THE BUILDER; the chair ruled them to the veil's next builder (N-18 point 9). Nothing of
+this seat is in `src`, `tests`, `supabase` or `scripts`; its scratch (the harness, the case set, the records, the
+worktrees, the plants) stays outside the repository and is not pushed.
+TO RESUME (a successor alone): `npm ci`; fetch this branch and the lane by name; `git fetch --unshallow`; the rows above
+stand as worded; a further read starts from the lane's next tip.
