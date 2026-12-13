@@ -317,6 +317,10 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the priest": [{ male: "Godi", female: "Gydja" }],
     "the elder priest": [{ male: "Godi", female: "Gydja" }],
     "the high priest": [{ male: "Godi", female: "Gydja" }],
+    // SOUTH ASIAN BUILD 5 (N-31 point 2 (e), (g)): the Norse-inspired leaves the church's words; the abbot and the senior
+    // abbot print the head monk and the head nun, as the five do
+    "the abbot": [{ male: "Head Monk", female: "Head Nun" }],
+    "the senior abbot": [{ male: "Head Monk", female: "Head Nun" }],
     // SOUTH ASIAN BUILD 5 (N-31 point 2 (d)): the druid's words are held for the Celtic-inspired alone; the archdruid and the
     // grove elder print the five's words here, by the druid's predicate (domain/display/churchWordCultures.js)
     "the archdruid": ["Grove Keeper"],

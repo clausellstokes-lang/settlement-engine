@@ -6,7 +6,7 @@
   CULTURES' BUILDER, by pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-SOUTH-ASIAN-BUILD-5.txt` on the
   record at `73da481ba894`, its sha256 `a42c630a...db12f36` matched; COMMON-NINETEENTH; START-SOUTH-ASIAN-BUILD-4; N-31
   whole; N-12 point 4, N-19 point 6, N-20 point 5, N-22 points 2 (b), 7, 8, N-29 points 3 (f), 6 (e), 8.
-- **Written:** 11:30 UTC on 2026-12-13 (STEP 1; the two tables, pushed `7b3a96cba`, hook exit 0 at 11:34 UTC); 11:52 UTC (the alias, pushed `2a9700690`, hook exit 0 at 11:55 UTC); 12:45 UTC (the druid's list narrowed).
+- **Written:** 11:30 UTC on 2026-12-13 (STEP 1; the two tables, pushed `7b3a96cba`, hook exit 0 at 11:34 UTC); 11:52 UTC (the alias, pushed `2a9700690`, hook exit 0 at 11:55 UTC); 12:45 UTC (the druid's list narrowed, pushed `a81a3e0bb`, hook exit 0 at 12:46 UTC); 13:24 UTC (the Norse-inspired leaving).
 
 ## STEP 1, THE BASE (11:09 to 11:18 UTC; sent to the chair, asking nothing)
 
@@ -133,22 +133,95 @@ THE RULED NARROWING MOVES, named red and not edited, FOR THE CHAIR'S SIGNING:
 Gates: 167, 1113, lint 0 errors. FOR THE OWNER'S SIGNING: nothing stored moves; no golden; the visible words above are his
 to strike; the 14 holder cases are the chair's to sign before they are pinned again, in a commit of their own.
 
+## THE NORSE-INSPIRED LEAVES THE CHURCH'S WORDS (N-12 point 4 (c), N-31 point 2 (e); CULTURES MEASURE 3's M3-1; built 12:47 to 13:20 UTC)
+
+The first of the four, one culture a commit. `churchWordCultures.js :: CHURCH_WORD_CULTURES` no longer holds the
+Norse-inspired: its towns print the leaf's plain words, as the five do, through every reader of the gate (the leaf, the
+description twins, the chain need, the print's tag, the titles). Its honorific cells go with it: the Norse-inspired overlay
+of `faceHonorifics.js` takes "the abbot" and "the senior abbot" as "Head Monk" and "Head Nun" (N-31 point 2 (g)). The
+leaf's list of every culture (`EVERY_CULTURE`, read by the door's forms) names the eleven and the blend itself, no longer
+read from the church's list, which a culture leaves. No twin of its own is named for the Norse-inspired by its measure
+(M3-1). THE CELTIC-INSPIRED WORDS (N-34 point 5, its one mechanism) are built with the Celtic-inspired leaving, the last,
+reading N-34 point 5 (c) as the one gate mechanism that M3-3 names "with M3-1 as one mechanism": the Norse-inspired needs
+no keyed word. With this commit, the alias test's header sentence "one table" is reworded, as N-36 point 3 (c) asks.
+
+PROOF. `tests/domain/display/norseLeavesChurchWords.test.js` (new): red at `a81a3e0bb` 2 of 3 (the culture held; its lines,
+titles, tag, chain need and honorifics as stored); green 3 of 3; its third case proves the Germanic-, the Latin-, the
+Celtic-, the Slavic- and the Greek-inspired and a record with no culture print as stored. PLANTS: the key put back reds 2
+of 3; the overlay's two cells taken out reds 1 of 3; both taken out, sha256 `c8eea1b1...` (the gate), `381f7bfa...` (the
+honorifics) and `aeac7e36...` (the leaf) before and after.
+
+THE FIELD, the 438 births of this seat's plan, the druid commit `a81a3e0bb` against the cure, one plan file: every culture
+but the Norse-inspired 0 lines move; the Norse-inspired 1,304 lines in one render and not the other, in 64 of 66 towns (by
+position 14,137, since the print's house tag "Church" leaves the Institutions chapter in 64 towns and every line after it
+shifts); no moved line holds a church or druid word. CULTURES MEASURE 3 counted about 1,219 lines in 118 of 124 towns
+over its own births; this field's own figure is the proof. LINES HOLDING A CHURCH WORD (this seat's wider family, with
+clergy, the monastery's words and heresy), Norse-inspired: 1,083 in 65 towns to 670 in 50.
+
+THE FAMILIES MOVED, old beside new, each the owner's to strike (the words the five print; towns of 66):
+
+| family | old | new | towns |
+|---|---|---|---|
+| the print's house tag | Church | (not printed) | 64 |
+| the income row (Economics, the print) | Temple Tithes; Tithes, offerings, and fees for burial and sacramental services collected by resident clergy. | Temple Offerings; Offerings, gifts, and fees for funeral and other rites. | 20 |
+| the abbess's and the abbot's honorific and title (NPCs, the print) | Abbess; the senior abbess; Abbot; the senior abbot | Head Nun; the head nun; Head Monk; the head monk | 13; 11; 8; 8 |
+| the parish service | Every parish served. | Every quarter served. | 11 |
+| the chain need (Economics) | Cathedral repairs here depend on stone brought in. | Temple repairs here depend on stone brought in. | 9 |
+| the crisis stake (Crisis, Tonight) | the church gains while the seat struggles | the temple gains while the seat struggles | 9 |
+| the burial ground's description | The sexton's register of who lies where | The grounds keeper's register of who lies where | 7 |
+| the court's description | Separate courts for trade, for crime, and for the church. | Separate courts for trade, for crime, and for the faith. | 5 |
+| the parish churches of a metropolis | Parishes by the score, ... | Temples by the score, ... | 5 |
+
+EVERY LINE THAT STILL HOLDS A CHURCH WORD IN THE NORSE-INSPIRED AFTER THE LEAVING (670 lines, 50 towns), by the four kinds
+of N-31 point 2 (b):
+- "CLERGY" ALONE, which stands (N-19 point 6 (b)): 159 lines in 46 towns ("Clergy care", "Clergy provide basic wound
+  care", "The clergy have more say", "Clergy are present but operate at the margins", the power "The Clergy Alliance").
+- THE MONASTERY'S FAMILY: 408 lines in 21 towns: the head monk and the head nun, which stand (N-31 point 2 (g)), and the
+  houses' names "Monastery", "Major monasteries", "Multiple monasteries" with their descriptions (the names' lanes').
+- THE HERESY FAMILY, which no ruling names (N-31 point 2 (h)): 70 lines in 16 towns ("The Heresy Trials", the history's
+  accusation of heresy, the plot hook "Heresy Trial").
+- THE REST, 29 lines in 20 towns: SURFACES THAT DO NOT READ THE LEAF (U1c (b)): the market's state prose on Summary/Overview
+  (the cathedral, the monks, the bishop; 12 towns), a holder's constraints on World/NPCs ("The church's roof ...", "Has no
+  say over the church or its clergy"; 3), the history's "a cathedral raised" (2), the conversion summary on Print/Overview
+  (1). A ROW NO RULING NAMES, for the chair: the sexton's service line, "The sexton records who lies where. Consulted in
+  inheritance disputes ..." (`institutionServices.js`, 4 towns; CULTURES MEASURE 3 proposes "the keeper of the grounds");
+  a power's description, "Clergy operate here but the church holds little civic authority; organised crime has crowded
+  out most formal moral influence." (1 town; no phrase of the leaf).
+
+THE HOLDERS: 131 files by name (the druid unit's 89, every test that imports the chain need, the description's twins or
+the print record, and every test naming the Norse-inspired beside a church word), 2,078 of 2,148; of the 70 red cases, 54
+are the druid run's own (its 40 base reds and its 14 moved holders, still red, still waiting), 12 are red at the base
+worktree `a81a3e0bb` too, case for case (`proseWiringCensus.walker` 9, `ruinFilterRoster.walker` 2, `playerFilesAtRest` 1),
+and 4 cases in 3 files are red at the cure alone, EACH A HOLDER THIS LEAVING MOVES, named red and not edited, FOR THE
+CHAIR'S SIGNING:
+
+| holder | old expected | prints now |
+|---|---|---|
+| `tests/domain/display/chainNeedCultureWord.test.js` > "CL-2 ... the six European ones, and no culture, print as stored" | the Norse-inspired: Cathedral repairs | temple repairs |
+| `tests/domain/display/churchLinesU1c.test.js` > "the six and a record with no culture print the stored line" | the Norse-inspired: U1c (a)'s fifteen stored lines | the culture's lines of U1c (a) (TABLE B of N-31) |
+| `tests/domain/display/druidListNarrowed.test.js` (this seat's, at `a81a3e0bb`) > "the list holds the Celtic-inspired alone; the church's list stands at the six" and "the five cultures the list leaves ... keep the church's" | the church's list at six; the Norse-inspired keeps "Tithes are collected." and "the abbot" | the church's list at five; the Norse-inspired prints "Offerings are received." and "the head monk" |
+
+Gates: 167, 1113, lint 0 errors. FOR THE OWNER'S SIGNING: nothing stored moves; no golden; the families above are his to
+strike; the 4 holder cases (and the druid unit's 14) are the chair's to sign before they are pinned again.
+
 ## RESUME PLAN (SOUTH ASIAN BUILD 5, kept current at each push)
 
 A successor starts here alone:
 1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, START-SOUTH-ASIAN-BUILD-5 and -4 (their order
    binds a successor with its own name in place), this STATE whole, and on the record N-31 and every entry after it that
    names this seat or lane (the rulings on the two tables above among them).
-2. DONE: STEP 1; the two tables, both RULED on the record (N-34 points 5 and 6); the alias; the druid's list narrowed (its
-   14 moved holder cases wait for the chair's signing: re-pin them only on its word, in a commit of their own). NEXT, in
-   the start file's order: THE FOUR LEAVE THE CHURCH'S WORDS, one culture a commit: the Norse-inspired first (the key out of
-   `CHURCH_WORD_CULTURES`; the abbot's and the senior abbot's honorific cells "Head Monk" and "Head Nun" in its overlay; the
-   test `tests/domain/display/norseLeavesChurchWords.test.js` is written, untracked until that commit); then the Latin-
-   (with M4-2's twins: the churchyard's two lines, the graveyard's line, the temple's tower; the prose manifest's rows of
-   its births named for signing), the Greek-inspired, and the Celtic-inspired last with table (a)'s words keyed by
-   culture as N-34 point 5 rules them. Then the honorifics a built row needs; U1c (b); the Steppe-inspired cells as N-34
-   point 6 (c) rules them ("Noyan" for the lord; the monarch's face "Khan", "Great Khatun"; the ladder's woman "Great
-   Khatun" from a town; the war-leader keeps "Noyan").
+2. DONE: STEP 1; the two tables, both RULED on the record (N-34 points 5 and 6); the alias (accepted, N-36 point 3); the
+   druid's list narrowed; the Norse-inspired leaving. Their moved holder cases (14 and 4, tabled above) wait for the
+   chair's signing: re-pin them only on its word, in a commit of their own. NEXT, in the start file's order: THE
+   LATIN-INSPIRED LEAVES THE CHURCH'S WORDS (its key out of `CHURCH_WORD_CULTURES`; the abbot's cells "Head Monk" and "Head
+   Nun" in its overlay; M4-2's twins of its own: the churchyard's two lines, the graveyard's line, the temple's tower,
+   keyed for the Latin- and the Greek-inspired, read in CULTURES MEASURE 4's REPORT by `git show` from
+   `lane/cultures-measure-4-2026-12-13`; the dossier prose manifest's rows of its births named for signing); then the
+   Greek-inspired; then the Celtic-inspired last, with table (a)'s words keyed by culture as N-34 point 5 rules them (each
+   line of a phrase's declared set may carry a word of its own by culture; its needs and its twin stand). Then the
+   honorifics a built row needs; U1c (b) (its sites in the Norse-inspired are listed above under the leaving); the
+   Steppe-inspired cells as N-34 point 6 (c) rules them ("Noyan" for the lord; the monarch's face "Khan" and "Great
+   Khatun"; the ladder's woman "Great Khatun" from a town; the war-leader keeps "Noyan").
 3. THE PROOF RENDER: `sab5-plan.mjs` writes the plan of 438 births (scratch; its rows: `sab5-<culture>-<size>-<terrain>`
    for the six and the Steppe-inspired, `sab5s-<culture>-<crisis>-<size>` for the six). Render the base and the tip FROM ONE
    PLAN FILE (a different partition moves a crisis's voice: the finding above). A base worktree outside the repository

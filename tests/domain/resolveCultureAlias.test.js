@@ -6,7 +6,8 @@
  * the Latin-inspired by every reader of `resolveSettlementCulture`: the gate, the leaf and the door. The resolution is the
  * alias table alone, inside that one function: a record with no culture stays no culture, and an unknown token stands as
  * it is (never `resolveCultureProfileKey`'s whole rule, which reads no culture as Germanic and an unknown token as the
- * blend). There is one alias table: the birth's resolver reads the same one.
+ * blend). The birth's resolver (`data/cultureProfiles.js :: resolveCultureProfileKey`) holds its own table of the same
+ * pair; this test holds the two in agreement (one table for both is a named optional follow-up, not built).
  */
 import { describe, expect, it } from 'vitest';
 import { resolveSettlementCulture } from '../../src/domain/resolveCulture.js';
@@ -35,7 +36,7 @@ describe('the legacy alias: one resolution, the alias table alone', () => {
     }
   });
 
-  it('one table: the birth resolves the token as the page does', () => {
+  it('the two tables agree: the birth resolves the token as the page does', () => {
     expect(resolveCultureProfileKey(TOKEN)).toBe(resolveSettlementCulture(byConfig(TOKEN)));
   });
 

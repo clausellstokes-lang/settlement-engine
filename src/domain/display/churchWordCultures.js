@@ -8,8 +8,10 @@
  */
 import { resolveSettlementCulture } from '../resolveCulture.js';
 
-/** The cultures whose own words the church words are. */
-export const CHURCH_WORD_CULTURES = Object.freeze(['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek']);
+/** The cultures whose own words the church words are. THE NORSE-INSPIRED LEAVES THEM (SOUTH ASIAN BUILD 5, the chair's N-12
+ * point 4 (c), N-31 point 2 (e), one culture a commit): its towns print the leaf's plain words, as the five do.
+ * @enforced-by tests/domain/display/norseLeavesChurchWords.test.js */
+export const CHURCH_WORD_CULTURES = Object.freeze(['germanic', 'latin', 'celtic', 'slavic', 'greek']);
 
 /**
  * Does this town keep the church words as stored? True for the six, and for a record that names no culture.

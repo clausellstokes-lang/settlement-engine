@@ -20,7 +20,7 @@
  *
  * @enforced-by tests/domain/display/churchLinesElsewhere.test.js
  */
-import { churchWordsHeld, druidWordsHeld, CHURCH_WORD_CULTURES } from './churchWordCultures.js';
+import { churchWordsHeld, druidWordsHeld } from './churchWordCultures.js';
 import { resolveSettlementCulture } from '../resolveCulture.js';
 import { resolveDeclared, lineText } from '../facts/drawDeclared.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -242,8 +242,9 @@ export function houseNameShownIn(instOrName, record) {
   return typeof cell === 'string' && cell ? cell : label;
 }
 
-/** Every culture key a town can carry: the six, the five, and the blend. */
-const EVERY_CULTURE = Object.freeze([...CHURCH_WORD_CULTURES, 'arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'mixed']);
+/** Every culture key a town can carry: the six European-inspired, the five, and the blend (named here, not read from the
+ * church's list, which a culture leaves: SOUTH ASIAN BUILD 5). */
+const EVERY_CULTURE = Object.freeze(['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek', 'arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'mixed']);
 
 /**
  * THE DOOR'S GUARANTEE: every form the door prints for a house stands where a withheld house's forms are listed; red first
