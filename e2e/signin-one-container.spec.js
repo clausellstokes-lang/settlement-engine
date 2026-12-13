@@ -952,3 +952,122 @@ test.describe('SIGNIN 17 unit 2: on a short page the lines stand in the middle',
     });
   }
 });
+
+// ── SIGNIN 18 UNIT 1 (G7; the chair's N-51 point 5 (b), with N-59 point 1 (a)): THE POP-UP SHOWS ONLY WHEN A PERSON ASKS
+// FOR IT OR A PAGE'S OWN GUARD ASKS FOR IT; AT EACH SHOWING IT READS ITS FORM AND ITS RETURN FROM THE ADDRESS, AND AN
+// ADDRESS THAT CHANGES UNDER A SHOWING POP-UP COUNTS AS A SHOWING (the guard's move, Back, Forward); A SIGN-IN MADE
+// ELSEWHERE CLOSES IT. Two tabs are two pages of one browser context: one storage, the sign-in client's own tab sync
+// between them, the service answered from fixed data for both. Every step of the reader's table "G7: THE LEFTOVER FLAG".
+// An in-site move is made as the site makes it (a history entry and the router's own wake-up), never a reload, so what
+// the tab holds in memory stays.
+async function wireTabs(context) {
+  await context.route('https://mock.supabase.co/**', async (r) => {
+    const req = r.request(); const u = new URL(req.url());
+    if (req.method() === 'OPTIONS') return r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' } });
+    if (u.pathname === '/auth/v1/token') return r.fulfill(json(SESSION));
+    if (u.pathname === '/auth/v1/user') return r.fulfill(json(USER));
+    if (u.pathname === '/auth/v1/logout') return r.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } });
+    if (u.pathname.startsWith('/rest/v1/profiles')) return r.fulfill(json(u.searchParams.get('select') ? [] : {}));
+    return r.fulfill(json(req.method() === 'GET' ? [] : {}));
+  });
+}
+const headerSignIn = (page) => page.locator('button:not([role=dialog] *)', { hasText: /^Sign[\s-]?In$/i }).first();
+const moveInSite = (page, path) => page.evaluate((p) => { window.history.pushState(null, '', p); window.dispatchEvent(new PopStateEvent('popstate')); }, path);
+/** A password sign-in made in the pop-up `d`. */
+async function signInFrom(d) {
+  await d.locator('input[type=email]').fill(EMAIL);
+  await d.locator('input[type=password]').fill('not-a-password');
+  await d.getByRole('button', { name: 'Sign in', exact: true }).click();
+}
+/** Tab B signs in at /signin; tab A hears it (its header's "Sign In" goes). */
+async function signInInOtherTab(a, b) {
+  await b.goto('/signin');
+  const d = b.getByRole('dialog');
+  await expect(d).toBeVisible();
+  await signInFrom(d);
+  await expect.poll(() => pathOf(b), { timeout: 10000 }).toBe('/create');
+  await expect(headerSignIn(a), 'tab A hears the sign-in').toHaveCount(0, { timeout: 10000 });
+}
+/** Tab A opens the pop-up by a button: the header's "Sign In" over Create, or the Guide's "Create a free account". */
+async function openByButton(a, which) {
+  if (which === 'the header\'s') {
+    await a.goto('/create');
+    await headerSignIn(a).click();
+    await expect(a.getByRole('dialog').locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
+  } else {
+    await pressGuideRoad(a);
+    await expect(a.getByRole('dialog').locator('#auth-modal-title')).toHaveText(CREATE.heading);
+  }
+}
+
+test.describe('SIGNIN 18 unit 1: the pop-up shows only when asked, reads its address at each showing, and a sign-in elsewhere closes it', () => {
+  for (const which of ['the header\'s', 'the Guide\'s']) {
+    test(`two tabs, ${which} button: a sign-in in the other tab closes the pop-up, and a sign-out there brings nothing back`, async ({ context }) => {
+      await wireTabs(context);
+      const a = await context.newPage(); const b = await context.newPage();
+      await openByButton(a, which);
+      await signInInOtherTab(a, b);
+      await expect(a.getByRole('dialog'), 'the sign-in made elsewhere closes it').toHaveCount(0);
+      await b.goto('/account');
+      await b.getByRole('button', { name: 'Sign Out', exact: true }).click();
+      await expect(headerSignIn(a), 'tab A hears the sign-out').toBeVisible({ timeout: 10000 });
+      await a.waitForTimeout(800);
+      await expect(a.getByRole('dialog'), 'nobody asked: no pop-up').toHaveCount(0);
+    });
+
+    test(`two tabs, ${which} button: signed out here at the Account page, the sign-in address shows sign in and a sign-in lands on the Account page`, async ({ context }) => {
+      await wireTabs(context);
+      const a = await context.newPage(); const b = await context.newPage();
+      await openByButton(a, which);
+      await signInInOtherTab(a, b);
+      await moveInSite(a, '/account');
+      await a.getByRole('button', { name: 'Sign Out', exact: true }).click();
+      const d = await popUpAt(a, SIGN_IN);
+      expect(new URL(a.url()).search, 'the guard\'s return rides the address').toBe('?next=%2Faccount');
+      await signInFrom(d);
+      await expect.poll(() => pathOf(a), { timeout: 10000 }).toBe('/account');
+    });
+  }
+
+  test('the guard\'s move under a showing pop-up: the Guide\'s pop-up open, a guarded page asked for, the sign-in address shows sign in and returns there', async ({ page }) => {
+    await wireSession(page);
+    await pressGuideRoad(page);
+    await expect(page.getByRole('dialog').locator('#auth-modal-title')).toHaveText(CREATE.heading);
+    await moveInSite(page, '/account');
+    const d = await popUpAt(page, SIGN_IN);
+    expect(new URL(page.url()).search).toBe('?next=%2Faccount');
+    await signInFrom(d);
+    await expect.poll(() => pathOf(page), { timeout: 10000 }).toBe('/account');
+  });
+
+  test('Back under a showing pop-up: the Guide\'s pop-up open, Back to a sign-in address shows sign in and returns where it names', async ({ page }) => {
+    await wireSession(page);
+    await page.goto('/signin?next=%2Ffounders');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await moveInSite(page, GUIDE);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    const road = page.locator('main').getByRole('button', { name: 'Create a free account', exact: true });
+    await road.scrollIntoViewIfNeeded(); await road.click();
+    await expect(page.getByRole('dialog').locator('#auth-modal-title')).toHaveText(CREATE.heading);
+    await page.goBack();
+    const d = await popUpAt(page, SIGN_IN);
+    await signInFrom(d);
+    await expect.poll(() => pathOf(page), { timeout: 10000 }).toBe('/founders');
+  });
+
+  test('Forward under a showing pop-up: the header\'s pop-up open, Forward to a sign-in address returns where it names', async ({ page }) => {
+    await wireSession(page);
+    await page.goto(GUIDE);
+    await moveInSite(page, '/signin?next=%2Ffounders');
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.goBack();
+    await expect.poll(() => pathOf(page)).toBe(GUIDE);
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await headerSignIn(page).click();
+    await expect(page.getByRole('dialog').locator('#auth-modal-title')).toHaveText(SIGN_IN.heading);
+    await page.goForward();
+    const d = await popUpAt(page, SIGN_IN);
+    await signInFrom(d);
+    await expect.poll(() => pathOf(page), { timeout: 10000 }).toBe('/founders');
+  });
+});
