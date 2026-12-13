@@ -27,7 +27,7 @@ const born = (/** @type {string} */ seed) => generateSettlementPipeline(cfgFor(s
 // [seed, the words that must not print]: a wayside shrine and a neighbour's church, and no church of the town's own
 const CURED = [['r2r-thorp-34', 'church guidance'], ['r2s-slave_revolt-hamlet-0', 'church sway'], ['r2r-hamlet-2', 'church sway']];
 // [seed, the words that still print]: a church of the village's own
-const KEPT = [['r2r-village-3', 'church guidance'], ['r2r-village-23', 'church sway']];
+const KEPT = [['r2r-village-3', 'church guidance'], ['r2r-village-23', 'temple sway']]; // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
 const TOWN = new Map();
 beforeAll(async () => {
   await loadGenerationLawPayloads();

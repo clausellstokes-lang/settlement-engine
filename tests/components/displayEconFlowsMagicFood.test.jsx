@@ -62,14 +62,14 @@ const NOT = /** @type {const} */ ([
   ['r2r-town-9', 'economics', 'Economic Flows (15 active · 2 impaired)', 'the count of the cards at work', 'Economic Flows'],
   ['r2r-metropolis-11', 'economics', 'Blessed stores; divine provision fills the gap', 'silent: the food record credits no provision', 'Arcane fabrication provides processed goods from alternative sources'],
   ['r2r-town-9', 'economics', 'Blessed stores; divine provision fills the gap', 'Blessed stores; divine provision eases the shortfall', 'Blessed stores; divine provision eases the shortfall'],
-  ['r2s-famine-city-2', 'economics', 'Druidic cultivation supplements depleted farmland', 'Druidic cultivation supplements the depleted ground', 'Druidic cultivation supplements the depleted ground'],
+  ['r2s-famine-city-2', 'economics', 'Druidic cultivation supplements depleted farmland', 'The grove keepers\' cultivation supplements the depleted ground', 'The grove keepers\' cultivation supplements the depleted ground'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
   // BAR2-LABELS LB1 (2026-11-15): the reliance rested on this very note, which the card does not print (no provision): re-keyed to the reading the page now bears
   ['r2r-village-25', 'magic', 'Blessed stores; divine provision fills the gap', 'silent: the card\'s own note, none', 'Reliance on magic: None'],
 ]);
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([
   ['r2r-town-9', 'economics', 'Blessed stores; divine provision eases the shortfall'],
-  ['r2s-famine-city-2', 'economics', 'Druidic cultivation supplements the depleted ground'],
+  ['r2s-famine-city-2', 'economics', 'The grove keepers\' cultivation supplements the depleted ground'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
 ]);
 /** [seed, tab, the true sibling that must still print] (green before and after) */
 const KEEP = /** @type {const} */ ([

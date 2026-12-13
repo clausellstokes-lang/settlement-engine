@@ -59,7 +59,7 @@ const NOT = /** @type {const} */ ([
   ['r2s-famine-town-3', 'economics', 'Stores: a granary, about three months of grain.', 'Stores: a granary, about three months of grain, and the famine is eating into them.', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
   ['r2r-town-1', 'magic', 'guild_controlled', 'Institutional control: guild controlled', 'guild controlled'],
   ['r2r-city-57', 'magic', 'Timber & Lumber: Druidic forest management accelerates regrowth and sustainable yield', 'Timber & Lumber: Druidic forest management speeds the regrowth of the cleared woodland', 'Druidic forest management speeds the regrowth of the cleared woodland'],
-  ['r2s-under_siege-metropolis-2', 'magic', 'Reed & Marsh Harvest: Druidic forest management accelerates regrowth and sustainable yield', 'Reed & Marsh Harvest: Druidic tending speeds the regrowth of the depleted ground', 'Druidic tending speeds the regrowth of the depleted ground'],
+  ['r2s-under_siege-metropolis-2', 'magic', 'Reed & Marsh Harvest: Druidic forest management accelerates regrowth and sustainable yield', 'Reed & Marsh Harvest: The grove keepers\' tending speeds the regrowth of the depleted ground', 'The grove keepers\' tending speeds the regrowth of the depleted ground'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
 ]);
 /** [seed, tab, the twin true in the state that made the old line false] (new or newly reached lines: red at the base by design) */
 const TWIN = /** @type {const} */ ([
@@ -67,7 +67,7 @@ const TWIN = /** @type {const} */ ([
   ['r2s-famine-town-3', 'economics', 'Stores: a granary, about three months of grain, and the famine is eating into them.'],
   ['r2r-town-1', 'magic', 'guild controlled'],
   ['r2r-city-57', 'magic', 'Druidic forest management speeds the regrowth of the cleared woodland'],
-  ['r2s-under_siege-metropolis-2', 'magic', 'Druidic tending speeds the regrowth of the depleted ground'],
+  ['r2s-under_siege-metropolis-2', 'magic', 'The grove keepers\' tending speeds the regrowth of the depleted ground'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
 ]);
 /** [seed, tab, the true sibling that must still print] (green before and after) */
 const KEEP = /** @type {const} */ ([

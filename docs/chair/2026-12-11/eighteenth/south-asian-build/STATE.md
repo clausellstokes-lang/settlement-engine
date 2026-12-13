@@ -184,7 +184,10 @@ BUILT: N-8 point 4 (d), the table whole beside every culture, waits on CULTURE N
 ## RESUME PLAN (SOUTH ASIAN BUILD 2, written at its close, 06:30 UTC)
 
 The seat closed near its line (350,000 by its own estimate). Pushed: U1b (1) `ed92f2f6f`, (2) `3226c343a`, (3)
-`b81fcc009`; the door's guarantee `54d231543`; the door reshaped, the commit carrying this STATE. A successor starts here
+`b81fcc009`; the door's guarantee `54d231543`; the door reshaped `e0863a107`; and, tests only, U1b (3)'s three holders
+as the chair signed them (N-13 point 2 (b)), each with a dated note: `displayEconFlowsMagicFood` and
+`displayEconStoresFacetTimber` take the grove keepers' line of their town of the five, `tailDisplayCivic2Batch2`'s
+`r2r-village-23` takes "temple sway" (the one red left in those files, the timber KEEP row, is the base's). A successor starts here
 alone:
 1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, both start files, this STATE, and on the
    record N-6, N-8 (points 4, 6, 7, 8), N-10 point 2, N-11 (points 3 to 6) and every entry after this close that names
