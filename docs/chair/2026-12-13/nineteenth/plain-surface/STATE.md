@@ -220,7 +220,7 @@ moved.
 |---|---|---|
 | 1 | the base | DONE, sent 01:49 UTC: tip `dec089fbe2a4` by name, `npm ci` exit 0, `census.mjs` 48,462 rows (equal) |
 | 2 | the printed dossier and the exports (`EXPORTS-READ.md`) | DONE: 12 towns, 156 files by the product's own functions, none failed; the tool `exports-read.mjs` (with `exports-read.measure.jsx`, `exports-read.config.mjs`) writes `exports-read-counts.md` and `exports-read.tsv` |
-| 3 | the reader's faces (`READERS-READ.md`) | RUNNING: `readers-read.mjs` over the twelve, five faces |
+| 3 | the reader's faces (`READERS-READ.md`) | DONE: `readers-read.mjs` (with its measure and config): 60 faces, 121,483 lines; six app rows only a face shows, classed; the twenty sorts in the readers' own lines |
 | 4 | what the rendered check did not reach (`RENDERED-2.md`) | DONE: `render-check-2.mjs`, 145 states (a phone's width, the save flow, the saved page with every tab, the account, the toasts); six rows the census lacks; seven states NOT REACHED, named |
 | 5 | the close | NOT BEGUN |
 
