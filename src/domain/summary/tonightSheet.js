@@ -642,6 +642,19 @@ export function secretLeadOf(p) {
 }
 
 /**
+ * The line under a person's name: their office, then why they are voiced. ONE home for the three renderers
+ * (components/TonightSheet.jsx, pdf/sections/TonightAtTheTable.jsx, foundry/journalPages.js). ONE WORD FOR ONE THING
+ * (the nineteenth chair's N-136 point 2 (a), the first screens' reader's row 23): a cleric's own office already says
+ * what they are ("the senior priest"), so "Senior cleric" prints only where the record gives no office.
+ * @param {{ role?: string, why?: string, castLabel?: string }} p @returns {string}
+ */
+export function personTagOf(p) {
+  const why = { seat: TONIGHT_COPY.seat, secret: TONIGHT_COPY.secret, cleric: TONIGHT_COPY.cleric };
+  const second = p.castLabel || (p.why === 'cleric' && p.role ? '' : /** @type {Record<string, string>} */ (why)[p.why ?? '']);
+  return [p.role, second].filter(Boolean).join(' · ');
+}
+
+/**
  * ONE WANT, ONE HOME (X-50, F2 REPEAT-ONCE): two people on the sheet can carry the same want
  * (two NPCs given one structural goal, npcStructure.js). The first prints it; a later one names
  * the first instead of repeating the sentence. A secret line is never folded.

@@ -174,6 +174,33 @@ FILES: `src/components/generate/nextSteps.js`, `src/components/PostGenCoach.jsx`
 wizardNextSteps.test.js`, `tests/components/postGenCoach.test.jsx`, `tests/components/doorsWorksRows.test.jsx`, this
 STATE.
 
+## UNIT 5, ONE WORD FOR ONE THING ON THE SHEET'S PEOPLE (the reader's row 23; N-136 point 2 (a)) (11:21 to 11:36 UTC)
+
+THE GUARANTEE: the line under a voiced person's name says each thing once. The reader saw "the senior priest · Senior
+cleric": the cleric's office, then the reason the sheet voices them, which the office already says.
+
+OLD BESIDE NEW, on the sheet, the PDF's Tonight section and the Foundry journal alike (the owner's to veto):
+
+| person | old | new |
+|---|---|---|
+| a cleric whose record gives an office | the senior priest · Senior cleric | the senior priest |
+| a cleric whose record gives no office | Senior cleric | Senior cleric |
+| the seat-holder, the secret's keeper, the crisis cast | unchanged | unchanged |
+
+THE CURE: one helper, `personTagOf` in `src/domain/summary/tonightSheet.js` beside `TONIGHT_COPY`, is the line;
+`src/components/TonightSheet.jsx`, `src/pdf/sections/TonightAtTheTable.jsx` and `src/foundry/journalPages.js` each
+print through it and lose their own copy of the join. THE PROOF: `tests/domain/tonightPersonTag.test.js` (new): the
+helper's cases and each of the three printers reading through it. Words, so red first and the plant are released
+(N-96 (c)). The edge guard by name: GREEN, 3 of 3, NO EDGE ADDED (the three printers already import that module).
+The 97 test files that read the sheet, its PDF section or the journal, by name: 16 cases red in 7 files, and the same
+7 files run alone at this lane's unit 4 tip and at the base, in a scratch worktree: THE SAME 16 CASES, THE BODIES
+EQUAL LINE FOR LINE (3,500 lines): THE BASE'S (`voiceMechanics`, `proseNumerics`, `tuningRegister.walker`,
+`journalForceNoProvenance`, `pdfCureChainVenture`, `safetyReaderBytes`, `tonightOwnGoal`). No red of this unit or of
+units 1 to 4 among them.
+
+FILES: `src/domain/summary/tonightSheet.js`, `src/components/TonightSheet.jsx`, `src/pdf/sections/
+TonightAtTheTable.jsx`, `src/foundry/journalPages.js`, `tests/domain/tonightPersonTag.test.js` (new), this STATE.
+
 ## POINT 5: THE READER'S ROWS NO BUILDER HOLDS (the table at `ac6ee44f4f`, read 11:14 UTC)
 
 FALSE or BROKEN rows of the reader's table that no builder named in N-133, N-134 or N-135 holds, each with the file
@@ -229,6 +256,9 @@ Nothing.
 - `e2e/tonight-sheet-pinned.spec.js`: new.
 - `src/components/TableView.jsx`: one import and the header's size line; `tests/components/tableView.test.jsx`: one
   case.
+- `src/domain/summary/tonightSheet.js` (a new helper beside `printsAsWant`), `src/components/TonightSheet.jsx`,
+  `src/pdf/sections/TonightAtTheTable.jsx`, `src/foundry/journalPages.js` (unit 5: each one line and one import name);
+  `tests/domain/tonightPersonTag.test.js`: new.
 - `src/components/generate/nextSteps.js` and `src/components/PostGenCoach.jsx` (unit 4), with
   `tests/components/wizardNextSteps.test.js`, `postGenCoach.test.jsx`, `doorsWorksRows.test.jsx`.
 - `src/components/generate/characterPresets.js`: nine `desc` values and the header note;
@@ -242,9 +272,9 @@ Nothing.
 1. A full clone; `git fetch origin lane/first-screens-cures-2026-12-14`; check out its tip; `npm ci`.
 2. Read COMMON-NINETEENTH.md and the start file on `lane/chair-2026-11-08`, then the chair's entries after N-134 that
    name this seat.
-3. Units 1 to 4 are pushed. Next: unit 5 (N-136 point 2 (a), row 23: the sheet's PEOPLE TO VOICE prints a
-   cleric's role twice, "the senior priest · Senior cleric"; `src/components/TonightSheet.jsx` or
-   `src/domain/summary/tonightSheet.js`), then any unit the chair rules after N-136. Was: unit 3
+3. Units 1 to 5 are pushed. Next: any unit the chair rules after N-138 (by message or on the record). Owed to the
+   chair at the close: the three preset names proposed (Theocracy, Merchant Republic, Safe Province Capital), the
+   refine step's finding (unit 4), the close-out's "Religion-led" signed as standing. Was: unit 3
    (presets' words, `src/data/characterPresets.js` or wherever the preset lines live: measure first, every size, a
    few seeds; rewrite only what does not hold; no birth moves).
 4. A browser case runs through a scratch config (never committed) pointing at `/opt/pw-browsers/chromium`, with
