@@ -3717,3 +3717,34 @@ on a ruling of the chair that names this lane. If the chair names a newer join t
 git's own merge into the lane (a conflict is a stop), `validate:packets`, every file under `tests/security` by name (the join's
 own reds equal at the join's tip, all else green), eslint on the veil's page, the edge guard, the voice guard, one push. A
 red by the meeting is measured and sent to the chair by message only; nothing of it goes into a file.
+
+# SERVER-VEIL 33 (seat of the twentieth chair; branch lane/server-veil-2026-12-06; HEAD at seating 39a0c621369a725ee9ed902523980b000761c1c3, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name; opened 2026-12-14, its first measure at 16:06 UTC)
+Seated on `docs/chair/2026-12-14/twentieth/prompts/START-SERVER-VEIL-33.txt` (sha256 matched) by the twentieth chair. The
+owner's order (N-145 point 4): the veil's named limits are cured before release; FIRST A MEASURE OF EVERY LABEL, BY MESSAGE
+ALONE, and nothing cured before the chair rules the batches (T-1 point 3 (c)). Every particular goes to the chair by message
+only (COMMON point 7). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## ROW (1): THE LANE MEETS THE JOIN'S TIP, AND THE BASE (written 2026-12-14 16:50 UTC; CONFIRMED)
+THE FAST-FORWARD: `lane/fifth-join-2026-12-13` read by name at 16:06 UTC at becc57644ed6e3ec8a98a6e21ae3eac06669c66b (the sha
+the seating message names; merge 45 in it). The lane's tip 39a0c621369a is its ancestor; `git merge --ff-only` to it, nothing
+resolved and nothing written by this seat. HEAD becc57644ed6e3ec8a98a6e21ae3eac06669c66b. `npm ci` exit 0; history deepened.
+THE BASE, every file under `tests/security` by name (233), one run, 16:07 to 16:45 UTC: 229 green, 1 skipped as at the join,
+3 red, 2,890 of 2,894 cases green:
+| file | cases red | word |
+| --- | --- | --- |
+| `houseDescReadCensus.test.js` | 1 (its pinned total) | the join's own (N-144) |
+| `playerFilesAtRest.test.js` | 1 (red on purpose, N-115) | the join's own (N-144) |
+| `printedFiguresOnPlayersPage.test.js` | 1 (a 20 s case timed out under the whole run's load) | ALONE: 25 of 25 green (16:45 to 16:50 UTC) |
+So the base is the join's proof (N-144 point 1 (a)): 2,891 of 2,894, the two reds the join's own, 1 skipped. The arms of every
+cure of the lane are among the 233 files, green by name. NO RED IS THIS LANE'S.
+
+## SERVER-VEIL 33: RESUME PLAN (written 2026-12-14 16:50 UTC)
+| row | word |
+| --- | --- |
+| (1) THE LANE AT THE JOIN'S TIP, THE BASE | DONE (this push) |
+| (2) THE MEASURE OF EVERY LABEL, BY MESSAGE ALONE | NEXT |
+| (3) THE CURES | ONLY AS THE CHAIR RULES THE BATCHES |
+A successor without this seat's messages: read this section whole; then row (2) of the start file: for each label of the
+veil's named limits (this STATE and the chairs' entries, by label), a case run by name on the local chain, never pushed if
+it shows an uncured find; one table to the chair by message alone, which ends the turn. Nothing is cured before the chair
+rules the batches; the chain changes once, on the lane the chair names.
