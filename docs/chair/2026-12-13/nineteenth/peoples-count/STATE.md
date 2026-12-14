@@ -10,7 +10,7 @@ no test and no table of the product, and proposes no new name. Everything it wri
 | unit | what | state | sha |
 |---|---|---|---|
 | 1 | the tables of a culture | DONE: `UNIT-1.md`, `UNIT-1-TABLES.tsv` | `a14357831` |
-| 2 | the peoples, `PEOPLES.tsv` and `PEOPLES-BY-CULTURE.tsv` | IN HAND: sorted whole: germanic (`a14357831`), latin, celtic, arabic. Not begun: norse, slavic, east_asian, mesoamerican, south_asian, steppe, greek | this push |
+| 2 | the peoples, `PEOPLES.tsv` and `PEOPLES-BY-CULTURE.tsv` | IN HAND: sorted whole: germanic (`a14357831`), latin, celtic, arabic (`9c87c2365`), norse, slavic, east_asian, mesoamerican. Not begun: south_asian, steppe, greek | this push |
 | 3 | the bar, measured | NOT BEGUN | |
 | 4 | each people against the bar | NOT BEGUN | |
 | 5 | the pairings that jar | NOT BEGUN | |

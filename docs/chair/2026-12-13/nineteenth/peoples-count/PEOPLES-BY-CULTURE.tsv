@@ -82,3 +82,80 @@ arabic	Persian	titles	3	2
 arabic	Persian	offices	3	3
 arabic	plain	settlementSuffixes	3	0
 arabic	Turkish	settlementSuffixes	1	1
+norse	English	settlementPrefixes	1	0
+norse	English	maleNames	4	0
+norse	German	settlementPrefixes	1	0
+norse	German	femaleNames	2	1
+norse	Irish	maleNames	2	0
+norse	Norse	settlementPrefixes	26	24
+norse	Norse	settlementSuffixes	30	25
+norse	Norse	maleNames	94	82
+norse	Norse	femaleNames	84	74
+norse	Norse	surnames	67	59
+norse	Norse	titles	26	19
+norse	Norse	offices	12	12
+norse	Norse	honorifics	8	8
+norse	plain	settlementPrefixes	2	2
+norse	plain	titles	1	0
+norse	plain	offices	12	12
+slavic	English	settlementPrefixes	1	0
+slavic	English	settlementSuffixes	2	0
+slavic	German	settlementSuffixes	2	0
+slavic	Greek	settlementSuffixes	1	0
+slavic	Greek	maleNames	1	0
+slavic	Italian	maleNames	1	0
+slavic	plain	maleNames	1	1
+slavic	plain	femaleNames	1	0
+slavic	plain	titles	4	2
+slavic	Rus'	settlementPrefixes	21	21
+slavic	Rus'	settlementSuffixes	25	24
+slavic	Rus'	maleNames	59	48
+slavic	Rus'	femaleNames	44	24
+slavic	Rus'	surnames	60	59
+slavic	Rus'	titles	23	13
+slavic	Rus'	offices	34	31
+slavic	Rus'	honorifics	9	9
+slavic	South Slavs	settlementPrefixes	7	7
+slavic	South Slavs	maleNames	30	25
+slavic	South Slavs	femaleNames	35	19
+slavic	South Slavs	surnames	31	0
+slavic	Turks	maleNames	1	0
+slavic	West Slavs	settlementPrefixes	1	1
+slavic	West Slavs	maleNames	17	15
+slavic	West Slavs	femaleNames	9	7
+east_asian	Chinese	settlementPrefixes	28	28
+east_asian	Chinese	settlementSuffixes	30	30
+east_asian	Chinese	maleNames	68	56
+east_asian	Chinese	femaleNames	43	36
+east_asian	Chinese	surnames	45	45
+east_asian	Chinese	titles	27	14
+east_asian	Japanese	settlementPrefixes	2	2
+east_asian	Japanese	maleNames	23	13
+east_asian	Japanese	femaleNames	28	7
+east_asian	Japanese	surnames	19	0
+east_asian	Japanese	offices	22	10
+east_asian	Japanese	honorifics	1	1
+east_asian	Korean	maleNames	19	19
+east_asian	Korean	femaleNames	13	4
+east_asian	Korean	surnames	20	20
+mesoamerican	Maya	settlementPrefixes	24	18
+mesoamerican	Maya	settlementSuffixes	16	16
+mesoamerican	Maya	maleNames	19	19
+mesoamerican	Maya	femaleNames	40	31
+mesoamerican	Maya	surnames	62	50
+mesoamerican	Mixtec	maleNames	1	1
+mesoamerican	Nahua	settlementPrefixes	4	2
+mesoamerican	Nahua	settlementSuffixes	14	13
+mesoamerican	Nahua	maleNames	41	35
+mesoamerican	Nahua	femaleNames	18	14
+mesoamerican	Nahua	surnames	3	1
+mesoamerican	Nahua	titles	27	21
+mesoamerican	Nahua	offices	22	22
+mesoamerican	Nahua	honorifics	3	3
+mesoamerican	plain	settlementPrefixes	1	0
+mesoamerican	plain	maleNames	12	0
+mesoamerican	plain	femaleNames	15	0
+mesoamerican	Spanish	settlementPrefixes	1	0
+mesoamerican	Spanish	maleNames	1	0
+mesoamerican	Spanish	surnames	2	0
+mesoamerican	Zapotec	maleNames	7	4

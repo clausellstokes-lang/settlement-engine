@@ -1608,4 +1608,1517 @@ arabic	src/data/faceHonorifics.js	arabic.the governor	0	Wali	Arab	SURE
 arabic	src/data/faceHonorifics.js	arabic.the royal governor	0	Wali	Arab	SURE		
 arabic	src/data/faceHonorifics.js	arabic.the priest	0	Imam	Arab	SURE	FAITH	a faith's office
 arabic	src/data/faceHonorifics.js	arabic.the elder priest	0	Imam	Arab	SURE	FAITH	a faith's office
-arabic	src/data/faceHonorifics.js	arabic.the garrison commander	0	Qaid	Arab	SURE		
+arabic	src/data/faceHonorifics.js	arabic.the garrison commander	0	Qaid	Arab	SURE
+norse	src/data/namingData.js	norse.settlementPrefixes	0	Nord	Norse	LIKELY	ANOTHER AGE	a modern Scandinavian form
+norse	src/data/namingData.js	norse.settlementPrefixes	1	Sund	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementPrefixes	2	Fjord	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementPrefixes	3	Eis	German	LIKELY	ANOTHER CULTURE'S (germanic)	
+norse	src/data/namingData.js	norse.settlementPrefixes	4	Frost	plain	LIKELY	SHARED	also English
+norse	src/data/namingData.js	norse.settlementPrefixes	5	Storm	plain	LIKELY	SHARED	also English
+norse	src/data/namingData.js	norse.settlementPrefixes	6	Berg	Norse	SURE	SHARED	
+norse	src/data/namingData.js	norse.settlementPrefixes	7	Vik	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementPrefixes	8	Skald	Norse	SURE	INVENTED	a poet, not a place word
+norse	src/data/namingData.js	norse.settlementPrefixes	9	Raven	English	SURE	ANOTHER CULTURE'S (germanic)	the English word
+norse	src/data/namingData.js	norse.settlementPrefixes	10	Orm	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementPrefixes	11	Bjorn	Norse	LIKELY		
+norse	src/data/namingData.js	norse.settlementPrefixes	12	Ulf	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementPrefixes	13	Ás	Norse	SURE	FAITH	the gods' word
+norse	src/data/namingData.js	norse.settlementPrefixes	14	Dag	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementPrefixes	15	Eld	Norse	LIKELY		
+norse	src/data/namingData.js	norse.settlementPrefixes	16	Grím	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementPrefixes	17	Hákon	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementPrefixes	18	Ingi	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementPrefixes	19	Jóms	Norse	LIKELY		of Jomsborg
+norse	src/data/namingData.js	norse.settlementPrefixes	20	Kol	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementPrefixes	21	Lund	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementPrefixes	22	Mork	Norse	LIKELY		
+norse	src/data/namingData.js	norse.settlementPrefixes	23	Nagl	Norse	UNPLACED		
+norse	src/data/namingData.js	norse.settlementPrefixes	24	Orm	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementPrefixes	25	Ráð	Norse	LIKELY		
+norse	src/data/namingData.js	norse.settlementPrefixes	26	Skál	Norse	LIKELY		
+norse	src/data/namingData.js	norse.settlementPrefixes	27	Tyr	Norse	SURE	FAITH	a god
+norse	src/data/namingData.js	norse.settlementPrefixes	28	Ulf	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementPrefixes	29	Vík	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	0	holm	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	1	berg	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	2	vik	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	3	stad	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	4	land	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	5	borg	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	6	fjord	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	7	mark	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	8	garde	Norse	LIKELY	ANOTHER AGE	a modern Danish spelling
+norse	src/data/namingData.js	norse.settlementSuffixes	9	havn	Norse	LIKELY	ANOTHER AGE	a modern Danish spelling
+norse	src/data/namingData.js	norse.settlementSuffixes	10	sund	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	11	nes	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	12	ey	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	13	dal	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	14	by	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	15	thorpe	Norse	LIKELY	SHARED	also English
+norse	src/data/namingData.js	norse.settlementSuffixes	16	foss	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	17	brekka	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	18	kvam	Norse	LIKELY		
+norse	src/data/namingData.js	norse.settlementSuffixes	19	set	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	20	tun	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	21	voll	Norse	LIKELY		
+norse	src/data/namingData.js	norse.settlementSuffixes	22	aker	Norse	LIKELY		
+norse	src/data/namingData.js	norse.settlementSuffixes	23	bø	Norse	LIKELY	ANOTHER AGE	a modern spelling
+norse	src/data/namingData.js	norse.settlementSuffixes	24	li	Norse	LIKELY		
+norse	src/data/namingData.js	norse.settlementSuffixes	25	strand	Norse	SURE		
+norse	src/data/namingData.js	norse.settlementSuffixes	26	hammer	Norse	LIKELY		
+norse	src/data/namingData.js	norse.settlementSuffixes	27	oy	Norse	LIKELY	ANOTHER AGE	a modern spelling
+norse	src/data/namingData.js	norse.settlementSuffixes	28	mo	Norse	LIKELY		
+norse	src/data/namingData.js	norse.settlementSuffixes	29	ås	Norse	LIKELY	ANOTHER AGE	a modern spelling
+norse	src/data/namingData.js	norse.maleNames	0	Bjorn	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	1	Gunnar	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	2	Harald	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	3	Ivar	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	4	Knut	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	5	Leif	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	6	Magnus	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	7	Olaf	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	8	Ragnar	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	9	Sigurd	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	10	Thorvald	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	11	Ulfric	English	LIKELY	ANOTHER CULTURE'S (germanic)	an English form
+norse	src/data/namingData.js	norse.maleNames	12	Vidar	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	13	Sven	Norse	LIKELY	ANOTHER AGE	a later spelling
+norse	src/data/namingData.js	norse.maleNames	14	Rorik	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	15	Hakon	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	16	Asger	Norse	LIKELY	ANOTHER AGE	a later Danish form
+norse	src/data/namingData.js	norse.maleNames	17	Brynjar	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	18	Arne	Norse	LIKELY	ANOTHER AGE	
+norse	src/data/namingData.js	norse.maleNames	19	Birger	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	20	Dag	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	21	Egil	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	22	Finn	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	23	Gorm	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	24	Halfdan	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	25	Ingvar	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	26	Jarl	Norse	SURE	INVENTED	a rank, not a name
+norse	src/data/namingData.js	norse.maleNames	27	Ketil	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	28	Ljot	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	29	Mord	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	30	Njal	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	31	Orm	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	32	Palnatoke	Norse	LIKELY		of the Danish legend
+norse	src/data/namingData.js	norse.maleNames	33	Rognvald	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	34	Sigvald	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	35	Snorri	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	36	Torvald	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	37	Ulf	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	38	Varg	Norse	LIKELY	ANOTHER AGE	a modern given name
+norse	src/data/namingData.js	norse.maleNames	39	Asmund	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	40	Bard	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	41	Eindride	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	42	Floki	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	43	Grettir	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	44	Heidrek	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	45	Hrafn	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	46	Inge	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	47	Jormundr	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	48	Kolbeinn	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	49	Leidolf	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	50	Mimir	Norse	SURE	FAITH	a god of the poems
+norse	src/data/namingData.js	norse.maleNames	51	Nori	Norse	LIKELY		a dwarf of the poems
+norse	src/data/namingData.js	norse.maleNames	52	Randver	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	53	Sigmund	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	54	Styrkar	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	55	Thorir	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	56	Yngvar	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	57	Záleif	Norse	UNPLACED	INVENTED	
+norse	src/data/namingData.js	norse.maleNames	58	Asgaut	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	59	Bodvar	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	60	Conan	Irish	SURE	ANOTHER CULTURE'S (celtic)	
+norse	src/data/namingData.js	norse.maleNames	61	Domaldr	Norse	LIKELY		a king of the legends
+norse	src/data/namingData.js	norse.maleNames	62	Eirik	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	63	Folki	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	64	Gudmund	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	65	Helgi	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	66	Idunn	Norse	SURE	FAITH, INVENTED	a goddess, in the men's list
+norse	src/data/namingData.js	norse.maleNames	67	Jorvik	English	SURE	INVENTED	the city York, not a name
+norse	src/data/namingData.js	norse.maleNames	68	Knud	Norse	LIKELY	ANOTHER AGE	a later Danish form
+norse	src/data/namingData.js	norse.maleNames	69	Lodmund	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	70	Magnr	Norse	UNPLACED	INVENTED	
+norse	src/data/namingData.js	norse.maleNames	71	Nidud	Norse	LIKELY		a king of the legends
+norse	src/data/namingData.js	norse.maleNames	72	Oswald	English	SURE	ANOTHER CULTURE'S (germanic)	
+norse	src/data/namingData.js	norse.maleNames	73	Pall	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	74	Refr	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	75	Skallag	Norse	UNPLACED	INVENTED	a name cut short
+norse	src/data/namingData.js	norse.maleNames	76	Thorkel	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	77	Ubbi	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	78	Vagn	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	79	Wiglaf	English	SURE	ANOTHER CULTURE'S (germanic)	
+norse	src/data/namingData.js	norse.maleNames	80	Amleth	Norse	LIKELY		of the Danish legend
+norse	src/data/namingData.js	norse.maleNames	81	Birkir	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	82	Cormac	Irish	LIKELY	ANOTHER CULTURE'S (celtic), SHARED	borne by a Norse poet
+norse	src/data/namingData.js	norse.maleNames	83	Drengr	Norse	SURE	INVENTED	the word warrior, not a name
+norse	src/data/namingData.js	norse.maleNames	84	Eyjolf	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	85	Frodi	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	86	Gisli	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	87	Hrolf	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	88	Illugi	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	89	Jokull	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	90	Kari	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	91	Lifolf	Norse	UNPLACED	INVENTED	
+norse	src/data/namingData.js	norse.maleNames	92	Myrkjartan	Norse	SURE	SHARED	the Irish Muirchertach in Norse mouths
+norse	src/data/namingData.js	norse.maleNames	93	Ogmund	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	94	Raud	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	95	Sigmundr	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	96	Thorstein	Norse	SURE		
+norse	src/data/namingData.js	norse.maleNames	97	Ulfhéðinn	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	98	Vifil	Norse	LIKELY		
+norse	src/data/namingData.js	norse.maleNames	99	Yngvi	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	0	Astrid	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	1	Brynhild	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	2	Freya	Norse	SURE	FAITH	a goddess
+norse	src/data/namingData.js	norse.femaleNames	3	Gudrun	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	4	Helga	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	5	Ingrid	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	6	Sigrid	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	7	Thyra	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	8	Liv	Norse	LIKELY	ANOTHER AGE	a modern given name
+norse	src/data/namingData.js	norse.femaleNames	9	Ragnhild	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	10	Solveig	Norse	LIKELY	ANOTHER AGE	
+norse	src/data/namingData.js	norse.femaleNames	11	Yrsa	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	12	Asa	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	13	Bodil	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	14	Estrid	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	15	Alfhild	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	16	Bergljot	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	17	Dalla	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	18	Edda	Norse	LIKELY	INVENTED	the books' name
+norse	src/data/namingData.js	norse.femaleNames	19	Geira	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	20	Hild	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	21	Inga	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	22	Jora	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	23	Katla	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	24	Lofn	Norse	SURE	FAITH	a goddess
+norse	src/data/namingData.js	norse.femaleNames	25	Magnhild	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	26	Nanna	Norse	SURE	FAITH	a goddess
+norse	src/data/namingData.js	norse.femaleNames	27	Oddny	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	28	Ranveig	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	29	Sif	Norse	SURE	FAITH	a goddess
+norse	src/data/namingData.js	norse.femaleNames	30	Thordis	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	31	Unn	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	32	Vigdis	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	33	Asdis	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	34	Bera	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	35	Dagny	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	36	Eilif	Norse	LIKELY	INVENTED	a man's name in the women's list
+norse	src/data/namingData.js	norse.femaleNames	37	Frigg	Norse	SURE	FAITH	a goddess
+norse	src/data/namingData.js	norse.femaleNames	38	Hallgerd	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	39	Hildigunn	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	40	Idun	Norse	SURE	FAITH	a goddess
+norse	src/data/namingData.js	norse.femaleNames	41	Jorunn	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	42	Kolfinna	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	43	Ljot	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	44	Nerthus	German	SURE	FAITH	a goddess named by Tacitus
+norse	src/data/namingData.js	norse.femaleNames	45	Olof	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	46	Ragna	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	47	Skuld	Norse	SURE	FAITH	a norn
+norse	src/data/namingData.js	norse.femaleNames	48	Tofa	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	49	Valdis	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	50	Walpurga	German	SURE	ANOTHER CULTURE'S (germanic)	
+norse	src/data/namingData.js	norse.femaleNames	51	Auðr	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	52	Borgny	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	53	Dyrfinna	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	54	Eivor	Norse	LIKELY	ANOTHER AGE	a modern Faroese form
+norse	src/data/namingData.js	norse.femaleNames	55	Grima	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	56	Hervor	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	57	Ísgerðr	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	58	Járnsaxa	Norse	LIKELY		a giantess
+norse	src/data/namingData.js	norse.femaleNames	59	Kjara	Norse	UNPLACED		
+norse	src/data/namingData.js	norse.femaleNames	60	Mist	Norse	LIKELY		a valkyrie
+norse	src/data/namingData.js	norse.femaleNames	61	Þorbjörg	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	62	Unnr	Norse	SURE		
+norse	src/data/namingData.js	norse.femaleNames	63	Víðr	Norse	LIKELY	FAITH, INVENTED	a god's name, a man's
+norse	src/data/namingData.js	norse.femaleNames	64	Röðla	Norse	UNPLACED	INVENTED	a name of the sun in the poems
+norse	src/data/namingData.js	norse.femaleNames	65	Álfdís	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	66	Böðvildr	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	67	Drifa	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	68	Eir	Norse	SURE	FAITH	a goddess
+norse	src/data/namingData.js	norse.femaleNames	69	Göndul	Norse	LIKELY		a valkyrie
+norse	src/data/namingData.js	norse.femaleNames	70	Hlíf	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	71	Iðunn	Norse	SURE	FAITH	a goddess
+norse	src/data/namingData.js	norse.femaleNames	72	Jörunnaek	Norse	UNPLACED	INVENTED	
+norse	src/data/namingData.js	norse.femaleNames	73	Kráka	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	74	Lofthæna	Norse	UNPLACED	INVENTED	
+norse	src/data/namingData.js	norse.femaleNames	75	Mörnir	Norse	LIKELY	INVENTED	giantesses of the poems
+norse	src/data/namingData.js	norse.femaleNames	76	Nott	Norse	SURE	FAITH	night, a goddess
+norse	src/data/namingData.js	norse.femaleNames	77	Þrúðr	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	78	Sigyn	Norse	SURE	FAITH	a goddess
+norse	src/data/namingData.js	norse.femaleNames	79	Geirþrúðr	Norse	LIKELY		
+norse	src/data/namingData.js	norse.femaleNames	80	Hildr	Norse	LIKELY		a valkyrie
+norse	src/data/namingData.js	norse.femaleNames	81	Menja	Norse	LIKELY		a giantess
+norse	src/data/namingData.js	norse.femaleNames	82	Rind	Norse	SURE	FAITH	a goddess
+norse	src/data/namingData.js	norse.femaleNames	83	Skadi	Norse	SURE	FAITH	a goddess
+norse	src/data/namingData.js	norse.femaleNames	84	Verdandi	Norse	SURE	FAITH	a norn
+norse	src/data/namingData.js	norse.femaleNames	85	Gefjon	Norse	SURE	FAITH	a goddess
+norse	src/data/namingData.js	norse.surnames	0	Eriksson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	1	Thorsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	2	Bjornsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	3	Ragnarsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	4	Sigmundsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	5	Haraldsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	6	Gunnarsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	7	Olafsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	8	Svensson	Norse	SURE	ANOTHER AGE	a later Swedish surname
+norse	src/data/namingData.js	norse.surnames	9	Magnusson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	10	Andersson	Norse	SURE	ANOTHER AGE	a later Swedish surname
+norse	src/data/namingData.js	norse.surnames	11	Asgersson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	12	Bjarnarson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	13	Dagsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	14	Egilsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	15	Finsson	Norse	LIKELY		
+norse	src/data/namingData.js	norse.surnames	16	Gormsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	17	Halfdarson	Norse	LIKELY	INVENTED	a garbled Halfdanarson
+norse	src/data/namingData.js	norse.surnames	18	Ingvarsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	19	Ketilsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	20	Ljotsson	Norse	LIKELY		
+norse	src/data/namingData.js	norse.surnames	21	Mordsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	22	Njálsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	23	Ormsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	24	Rognvaldsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	25	Sigvaldsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	26	Snorrason	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	27	Torvaldsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	28	Ulfsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	29	Vargsson	Norse	LIKELY	ANOTHER AGE	
+norse	src/data/namingData.js	norse.surnames	30	Hrafnsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	31	Kolbeinsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	32	Leidolfsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	33	Randversson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	34	Styrkarsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	35	Yngvarsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	36	Asgautsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	37	Bodvarsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	38	Eindriðason	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	39	Flokason	Norse	LIKELY		
+norse	src/data/namingData.js	norse.surnames	40	Grettisson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	41	Helgason	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	42	Hrollasson	Norse	UNPLACED		
+norse	src/data/namingData.js	norse.surnames	43	Illugason	Norse	LIKELY		
+norse	src/data/namingData.js	norse.surnames	44	Jokullsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	45	Karason	Norse	LIKELY		
+norse	src/data/namingData.js	norse.surnames	46	Magnrsson	Norse	UNPLACED	INVENTED	
+norse	src/data/namingData.js	norse.surnames	47	Nidudsson	Norse	LIKELY		
+norse	src/data/namingData.js	norse.surnames	48	Raudsson	Norse	LIKELY		
+norse	src/data/namingData.js	norse.surnames	49	Sigurðarson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	50	Þorkellsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	51	Ubbason	Norse	LIKELY		
+norse	src/data/namingData.js	norse.surnames	52	Vagnsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	53	Amlethsson	Norse	LIKELY		
+norse	src/data/namingData.js	norse.surnames	54	Birkisson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	55	Cormacsson	Norse	LIKELY	SHARED	
+norse	src/data/namingData.js	norse.surnames	56	Drengsson	Norse	UNPLACED	INVENTED	from the word warrior
+norse	src/data/namingData.js	norse.surnames	57	Eyjolfsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	58	Froðason	Norse	LIKELY		
+norse	src/data/namingData.js	norse.surnames	59	Gislason	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	60	Hrolfsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	61	Knarrarsson	Norse	UNPLACED	INVENTED	from the word for a ship
+norse	src/data/namingData.js	norse.surnames	62	Lifolfsson	Norse	UNPLACED	INVENTED	
+norse	src/data/namingData.js	norse.surnames	63	Ogmundsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	64	Þorsteinsson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	65	Ulfheðnarson	Norse	SURE		
+norse	src/data/namingData.js	norse.surnames	66	Vifilsson	Norse	SURE		
+norse	src/data/namingData.js	norse.titles.mayor	0	Jarl	Norse	SURE		
+norse	src/data/namingData.js	norse.titles.guild	0	Guildmeister	plain	UNPLACED	INVENTED	English and German together
+norse	src/data/namingData.js	norse.titles.priest	0	Godi	Norse	SURE	FAITH	the old faith's priest
+norse	src/data/namingData.js	norse.titles.guard	0	Huskarl	Norse	SURE		
+norse	src/data/namingData.js	norse.titles.lord	0	Konungr	Norse	SURE		
+norse	src/data/namingData.js	norse.titles.lady	0	Drottning	Norse	SURE		
+norse	src/data/namingData.js	norse.titles.merchant	0	Kjopmadr	Norse	LIKELY		
+norse	src/data/namingData.js	norse.titles.sage	0	Skald	Norse	SURE		
+norse	src/data/namingData.js	norse.titles.wizard	0	Völva	Norse	SURE	FAITH	a seeress of the old faith
+norse	src/data/namingData.js	norse.titles.inquisitor	0	Griðmaðr	Norse	UNPLACED	INVENTED	
+norse	src/data/namingData.js	norse.titles.master	0	Meistari	Norse	LIKELY		
+norse	src/data/namingData.js	norse.titles.captain	0	Höfuðsmaðr	Norse	LIKELY		
+norse	src/data/namingData.js	norse.titles.archmage	0	Seiðmaðr	Norse	SURE	FAITH	a worker of the old faith's magic
+norse	src/data/namingData.js	norse.titles.templar	0	Hirdmaðr	Norse	SURE		
+norse	src/data/namingData.js	norse.titles.harbor_master	0	Hafnarmaðr	Norse	UNPLACED	INVENTED	
+norse	src/data/namingData.js	norse.titles.overseer	0	Umboðsmaðr	Norse	LIKELY		
+norse	src/data/namingData.js	norse.titles.magistrate	0	Lögmaðr	Norse	SURE		
+norse	src/data/namingData.js	norse.titles.clerk	0	Skrifari	Norse	LIKELY		
+norse	src/data/namingData.js	norse.titles.healer	0	Lækni	Norse	LIKELY	ANOTHER AGE	a later Icelandic word
+norse	src/data/namingData.js	norse.titles.banker	0	Gjaldkeri	Norse	LIKELY		
+norse	src/data/namingData.js	norse.titles.guild_master	0	Gildismeistari	Norse	LIKELY		
+norse	src/data/namingData.js	norse.titles.tax_collector	0	Skattmaðr	Norse	LIKELY		
+norse	src/data/namingData.js	norse.titles.fence	0	Milliliðr	Norse	UNPLACED	INVENTED	
+norse	src/data/namingData.js	norse.titles.smuggler	0	Smyglarl	Norse	UNPLACED	INVENTED	
+norse	src/data/namingData.js	norse.titles.council	0	Ráðgjafi	Norse	LIKELY	ANOTHER AGE	
+norse	src/data/namingData.js	norse.titles.alchemist	0	Gullgerðarmaðr	Norse	UNPLACED	INVENTED	
+norse	src/data/namingData.js	norse.titles.sorcerer	0	Seiðmaðr	Norse	SURE	FAITH	a worker of the old faith's magic
+norse	src/data/cultureOfficeTitles.js	norse.sovereign.village	0	Jarl	Norse	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.sovereign.town	0	Jarl	Norse	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.sovereign.city	male	King	plain	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.sovereign.city	female	Queen	plain	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.sovereign.metropolis	male	High King	plain	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.sovereign.metropolis	female	High Queen	plain	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.appointed.city	0	Jarl	Norse	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.appointed.metropolis	0	Jarl	Norse	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.headman.village	0	Jarl	Norse	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.headman.town	0	Jarl	Norse	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.headman.city	0	Jarl	Norse	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.headman.metropolis	0	Jarl	Norse	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.council.village	0	Lawspeaker	plain	SURE		the English of the Norse word
+norse	src/data/cultureOfficeTitles.js	norse.council.town	0	Lawspeaker	plain	SURE		the English of the Norse word
+norse	src/data/cultureOfficeTitles.js	norse.council.city	0	Lawspeaker	plain	SURE		the English of the Norse word
+norse	src/data/cultureOfficeTitles.js	norse.council.metropolis	0	Lawspeaker	plain	SURE		the English of the Norse word
+norse	src/data/cultureOfficeTitles.js	norse.assembly.village	0	Lawspeaker	plain	SURE		the English of the Norse word
+norse	src/data/cultureOfficeTitles.js	norse.assembly.town	0	Lawspeaker	plain	SURE		the English of the Norse word
+norse	src/data/cultureOfficeTitles.js	norse.assembly.city	0	Lawspeaker	plain	SURE		the English of the Norse word
+norse	src/data/cultureOfficeTitles.js	norse.assembly.metropolis	0	Lawspeaker	plain	SURE		the English of the Norse word
+norse	src/data/cultureOfficeTitles.js	norse.military.village	0	Hersir	Norse	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.military.town	0	Hersir	Norse	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.military.city	0	Stallari	Norse	SURE		
+norse	src/data/cultureOfficeTitles.js	norse.military.metropolis	0	Stallari	Norse	SURE		
+norse	src/data/faceHonorifics.js	norse.the lord	0	Jarl	Norse	SURE		
+norse	src/data/faceHonorifics.js	norse.the headman	0	Jarl	Norse	SURE		
+norse	src/data/faceHonorifics.js	norse.the priest	0.male	Godi	Norse	SURE	FAITH	the old faith's priest
+norse	src/data/faceHonorifics.js	norse.the priest	0.female	Gydja	Norse	SURE	FAITH	the old faith's priestess
+norse	src/data/faceHonorifics.js	norse.the elder priest	0.male	Godi	Norse	SURE	FAITH	the old faith's priest
+norse	src/data/faceHonorifics.js	norse.the elder priest	0.female	Gydja	Norse	SURE	FAITH	the old faith's priestess
+norse	src/data/faceHonorifics.js	norse.the high priest	0.male	Godi	Norse	SURE	FAITH	the old faith's priest
+norse	src/data/faceHonorifics.js	norse.the high priest	0.female	Gydja	Norse	SURE	FAITH	the old faith's priestess
+slavic	src/data/namingData.js	slavic.settlementPrefixes	0	Novo	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	1	Staro	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	2	Belo	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	3	Veliko	South Slavs	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.settlementPrefixes	4	Vysoko	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	5	Gora	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	6	Kamen	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	7	Zlato	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	8	Cherno	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	9	Dobro	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	10	Krasno	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.settlementPrefixes	11	Malo	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	12	Miro	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	13	Pola	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	14	Sveto	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	15	Tiho	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	16	Veli	South Slavs	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementPrefixes	17	Zeleno	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	18	Breg	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.settlementPrefixes	19	Lysso	Rus'	UNPLACED		
+slavic	src/data/namingData.js	slavic.settlementPrefixes	20	Divo	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	21	Kali	South Slavs	UNPLACED		
+slavic	src/data/namingData.js	slavic.settlementPrefixes	22	Lipo	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	23	Milo	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.settlementPrefixes	24	Plavi	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.settlementPrefixes	25	Raven	English	SURE	ANOTHER CULTURE'S (germanic)	the English word
+slavic	src/data/namingData.js	slavic.settlementPrefixes	26	Stred	West Slavs	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementPrefixes	27	Celo	South Slavs	UNPLACED		
+slavic	src/data/namingData.js	slavic.settlementPrefixes	28	Grud	Rus'	UNPLACED		
+slavic	src/data/namingData.js	slavic.settlementPrefixes	29	Hvali	South Slavs	UNPLACED		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	0	grad	Rus'	SURE	SHARED	the South Slavs' form; the Rus' said gorod
+slavic	src/data/namingData.js	slavic.settlementSuffixes	1	gorod	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	2	sk	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	3	ovo	Rus'	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.settlementSuffixes	4	pol	Greek	LIKELY	ANOTHER CULTURE'S (greek)	from polis
+slavic	src/data/namingData.js	slavic.settlementSuffixes	5	mir	Rus'	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.settlementSuffixes	6	dvor	Rus'	SURE	SHARED	
+slavic	src/data/namingData.js	slavic.settlementSuffixes	7	vich	Rus'	LIKELY	INVENTED	a father's name's ending, not a place's
+slavic	src/data/namingData.js	slavic.settlementSuffixes	8	burg	German	SURE	ANOTHER CULTURE'S (germanic)	
+slavic	src/data/namingData.js	slavic.settlementSuffixes	9	ets	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	10	ichi	Rus'	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.settlementSuffixes	11	ino	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	12	ka	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	13	ki	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	14	ko	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	15	nick	English	UNPLACED	INVENTED	an English spelling of -nik
+slavic	src/data/namingData.js	slavic.settlementSuffixes	16	nitsa	Rus'	SURE	SHARED	
+slavic	src/data/namingData.js	slavic.settlementSuffixes	17	no	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	18	tsy	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	19	ya	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	20	burg	German	SURE	ANOTHER CULTURE'S (germanic)	
+slavic	src/data/namingData.js	slavic.settlementSuffixes	21	ev	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	22	in	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	23	ichi	Rus'	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.settlementSuffixes	24	ka	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	25	ki	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	26	ko	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	27	nick	English	UNPLACED	INVENTED	an English spelling of -nik
+slavic	src/data/namingData.js	slavic.settlementSuffixes	28	no	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.settlementSuffixes	29	tsy	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	0	Aleksander	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	1	Boris	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	2	Dimitri	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	3	Fedor	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	4	Grigori	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	5	Ivan	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	6	Konstantin	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	7	Mikhail	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	8	Nikolai	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	9	Oleg	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	10	Pavel	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	11	Sergei	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.maleNames	12	Vasili	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	13	Vladimir	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	14	Yuri	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	15	Anatoly	Rus'	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.maleNames	16	Alexei	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	17	Andrei	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	18	Anton	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	19	Artem	Rus'	LIKELY	ANOTHER AGE	a modern short form
+slavic	src/data/namingData.js	slavic.maleNames	20	Bogdan	Rus'	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.maleNames	21	Bohdan	Rus'	LIKELY	ANOTHER AGE	the modern Ukrainian form
+slavic	src/data/namingData.js	slavic.maleNames	22	Borislav	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.maleNames	23	Branko	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	24	Damir	South Slavs	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.maleNames	25	Danilo	Rus'	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.maleNames	26	Denis	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.maleNames	27	Dmytro	Rus'	LIKELY	ANOTHER AGE	the modern Ukrainian form
+slavic	src/data/namingData.js	slavic.maleNames	28	Dragomir	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	29	Egor	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.maleNames	30	Evgeny	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.maleNames	31	Filip	Rus'	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.maleNames	32	Gavril	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	33	Gleb	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	34	Goran	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	35	Ilya	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	36	Iosif	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	37	Jevgeni	Rus'	LIKELY	ANOTHER AGE	an Estonian spelling
+slavic	src/data/namingData.js	slavic.maleNames	38	Josip	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	39	Kazimir	West Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	40	Lev	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.maleNames	41	Lubomír	West Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	42	Lukas	West Slavs	LIKELY		
+slavic	src/data/namingData.js	slavic.maleNames	43	Marek	West Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	44	Maxim	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.maleNames	45	Mykola	Rus'	LIKELY	ANOTHER AGE	the modern Ukrainian form
+slavic	src/data/namingData.js	slavic.maleNames	46	Ostap	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.maleNames	47	Petro	Rus'	LIKELY	ANOTHER AGE	the modern Ukrainian form
+slavic	src/data/namingData.js	slavic.maleNames	48	Radoslav	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.maleNames	49	Rostislav	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	50	Ruslan	Rus'	LIKELY	ANOTHER AGE	from Pushkin
+slavic	src/data/namingData.js	slavic.maleNames	51	Slavko	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	52	Stanislav	West Slavs	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.maleNames	53	Stepan	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	54	Sviatoslav	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	55	Taras	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.maleNames	56	Timur	Turks	SURE	ANOTHER CULTURE'S (steppe)	
+slavic	src/data/namingData.js	slavic.maleNames	57	Timofei	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	58	Vadim	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.maleNames	59	Valentin	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.maleNames	60	Vasyl	Rus'	LIKELY	ANOTHER AGE	the modern Ukrainian form
+slavic	src/data/namingData.js	slavic.maleNames	61	Viktor	Rus'	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.maleNames	62	Vitali	Rus'	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.maleNames	63	Vladislav	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.maleNames	64	Vsevolod	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	65	Yaroslav	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	66	Zakhar	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.maleNames	67	Zoran	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	68	Bozhidar	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	69	Christo	South Slavs	LIKELY	ANOTHER AGE	a later spelling
+slavic	src/data/namingData.js	slavic.maleNames	70	Dobroslav	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.maleNames	71	Emil	South Slavs	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.maleNames	72	Evtim	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	73	Gancho	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	74	Hristo	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	75	Isidor	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.maleNames	76	Jordanka	South Slavs	SURE	INVENTED	a woman's name in the men's list
+slavic	src/data/namingData.js	slavic.maleNames	77	Kaloyan	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	78	Lyuben	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	79	Milko	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	80	Nedko	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	81	Orlin	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.maleNames	82	Panayot	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	83	Radomir	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.maleNames	84	Stoycho	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	85	Todor	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	86	Uroš	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	87	Velko	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	88	Wenceslas	West Slavs	SURE	ANOTHER AGE	the English form of Vaclav
+slavic	src/data/namingData.js	slavic.maleNames	89	Xeno	Greek	LIKELY	ANOTHER CULTURE'S (greek)	
+slavic	src/data/namingData.js	slavic.maleNames	90	Yordan	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	91	Zdravko	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	92	Miroslav	Rus'	LIKELY	SHARED	common to the Slavs
+slavic	src/data/namingData.js	slavic.maleNames	93	Predrag	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	94	Slobodan	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	95	Tomislav	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	96	Uglješa	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	97	Vaclav	West Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	98	Wojciech	West Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	99	Zdenek	West Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	100	Boleslav	West Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	101	Ctirad	West Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	102	Dalibor	West Slavs	SURE	SHARED	
+slavic	src/data/namingData.js	slavic.maleNames	103	Ezechiel	plain	UNPLACED		
+slavic	src/data/namingData.js	slavic.maleNames	104	Frantisek	West Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	105	Guido	Italian	SURE	ANOTHER CULTURE'S (latin)	
+slavic	src/data/namingData.js	slavic.maleNames	106	Havel	West Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	107	Ivo	West Slavs	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.maleNames	108	Jiri	West Slavs	SURE		
+slavic	src/data/namingData.js	slavic.maleNames	109	Kamil	West Slavs	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.femaleNames	0	Anastasia	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	1	Ekaterina	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	2	Irina	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	3	Natasha	Rus'	SURE	ANOTHER AGE	a pet form
+slavic	src/data/namingData.js	slavic.femaleNames	4	Olga	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	5	Svetlana	Rus'	SURE	ANOTHER AGE	a nineteenth century literary coinage
+slavic	src/data/namingData.js	slavic.femaleNames	6	Tatiana	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	7	Yelena	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	8	Galina	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	9	Ludmila	Rus'	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.femaleNames	10	Marina	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	11	Vera	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	12	Zoya	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	13	Daria	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	14	Alyona	Rus'	LIKELY	ANOTHER AGE	a pet form
+slavic	src/data/namingData.js	slavic.femaleNames	15	Angela	plain	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.femaleNames	16	Anna	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	17	Bozhena	West Slavs	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	18	Darya	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	19	Emilia	West Slavs	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.femaleNames	20	Eva	Rus'	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.femaleNames	21	Inna	Rus'	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.femaleNames	22	Jana	West Slavs	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	23	Karolina	West Slavs	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.femaleNames	24	Kateryna	Rus'	LIKELY	ANOTHER AGE	the modern Ukrainian form
+slavic	src/data/namingData.js	slavic.femaleNames	25	Kseniya	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	26	Larisa	Rus'	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.femaleNames	27	Lesya	Rus'	LIKELY	ANOTHER AGE	a Ukrainian pet form
+slavic	src/data/namingData.js	slavic.femaleNames	28	Liliya	Rus'	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.femaleNames	29	Luba	Rus'	LIKELY	ANOTHER AGE	a pet form
+slavic	src/data/namingData.js	slavic.femaleNames	30	Lyudmyla	Rus'	LIKELY	ANOTHER AGE	the modern Ukrainian form
+slavic	src/data/namingData.js	slavic.femaleNames	31	Marta	West Slavs	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.femaleNames	32	Nataliya	Rus'	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.femaleNames	33	Oksana	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	34	Olena	Rus'	LIKELY	ANOTHER AGE	the modern Ukrainian form
+slavic	src/data/namingData.js	slavic.femaleNames	35	Olia	Rus'	LIKELY	ANOTHER AGE	a pet form
+slavic	src/data/namingData.js	slavic.femaleNames	36	Polina	Rus'	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.femaleNames	37	Raisa	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	38	Sofia	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	39	Sonya	Rus'	LIKELY	ANOTHER AGE	a pet form
+slavic	src/data/namingData.js	slavic.femaleNames	40	Tanya	Rus'	SURE	ANOTHER AGE	a pet form
+slavic	src/data/namingData.js	slavic.femaleNames	41	Uljana	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	42	Valentina	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	43	Varvara	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	44	Viktoriya	Rus'	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.femaleNames	45	Vira	Rus'	LIKELY	ANOTHER AGE	the modern Ukrainian form
+slavic	src/data/namingData.js	slavic.femaleNames	46	Yaroslava	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	47	Zhanna	Rus'	LIKELY	ANOTHER AGE	from the French Jeanne, modern
+slavic	src/data/namingData.js	slavic.femaleNames	48	Zina	Rus'	LIKELY	ANOTHER AGE	a pet form
+slavic	src/data/namingData.js	slavic.femaleNames	49	Zorya	Rus'	LIKELY	FAITH	a goddess of the dawn
+slavic	src/data/namingData.js	slavic.femaleNames	50	Agata	West Slavs	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	51	Bojana	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	52	Cveta	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	53	Dragana	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	54	Elica	South Slavs	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	55	Filomena	West Slavs	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	56	Gordana	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	57	Hristina	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	58	Iskra	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	59	Jagoda	South Slavs	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.femaleNames	60	Klara	West Slavs	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	61	Ljubica	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	62	Milena	South Slavs	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.femaleNames	63	Nataša	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	64	Olivera	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	65	Predojka	South Slavs	UNPLACED		
+slavic	src/data/namingData.js	slavic.femaleNames	66	Radmila	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	67	Slavica	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	68	Tijana	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	69	Vesna	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	70	Zorica	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	71	Aneta	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	72	Biljana	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	73	Danica	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	74	Dubravka	South Slavs	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	75	Gordanka	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	76	Ivana	South Slavs	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.femaleNames	77	Jelena	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	78	Koviljka	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	79	Lidija	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	80	Mirjana	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	81	Nikoleta	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	82	Olivija	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	83	Petra	South Slavs	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.femaleNames	84	Rumena	South Slavs	LIKELY		
+slavic	src/data/namingData.js	slavic.femaleNames	85	Snežana	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.femaleNames	86	Teodora	South Slavs	SURE		
+slavic	src/data/namingData.js	slavic.femaleNames	87	Veronika	West Slavs	LIKELY	SHARED	
+slavic	src/data/namingData.js	slavic.femaleNames	88	Zorana	South Slavs	LIKELY	ANOTHER AGE	a modern given name
+slavic	src/data/namingData.js	slavic.surnames	0	Ivanov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	1	Petrov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	2	Sidorov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	3	Volkov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	4	Sokolov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	5	Popov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	6	Lebedev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	7	Kozlov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	8	Novikov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	9	Morozov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	10	Pavlov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	11	Fedorov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	12	Aleksandrov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	13	Alexeyev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	14	Andreyev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	15	Bogdanov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	16	Borisov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	17	Bykov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	18	Davydov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	19	Denisov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	20	Dmitriev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	21	Egorov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	22	Frolov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	23	Golubev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	24	Gusev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	25	Ilyin	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	26	Karpov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	27	Kiselev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	28	Klimov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	29	Komarov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	30	Korolev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	31	Kovalev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	32	Kovalyov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	33	Krylov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	34	Kudryavtsev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	35	Kuznetsov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	36	Lazarev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	37	Loginov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	38	Makarov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	39	Medvedev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	40	Mikhailov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	41	Nikitin	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	42	Nikolayev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	43	Orlov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	44	Osipov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	45	Romanov	Rus'	SURE		a ruling house's name
+slavic	src/data/namingData.js	slavic.surnames	46	Saveliev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	47	Semyonov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	48	Smirnov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	49	Solovyov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	50	Stepanov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	51	Tarasov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	52	Titov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	53	Tretyakov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	54	Vasilyev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	55	Vinogradov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	56	Vorobev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	57	Zaytsev	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	58	Zhukova	Rus'	SURE	INVENTED	a woman's form among the family names
+slavic	src/data/namingData.js	slavic.surnames	59	Zhukov	Rus'	LIKELY		a later fixed family name, read in Muscovy's age as a father's or a founder's name
+slavic	src/data/namingData.js	slavic.surnames	60	Babić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	61	Cvjetković	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	62	Đorđević	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	63	Filipović	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	64	Grbić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	65	Horvat	South Slavs	SURE	ANOTHER AGE	the word Croat, a later family name
+slavic	src/data/namingData.js	slavic.surnames	66	Ilić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	67	Jovanović	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	68	Kovačević	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	69	Lazić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	70	Marković	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	71	Nikolić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	72	Obradović	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	73	Petrović	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	74	Rakić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	75	Simić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	76	Todorović	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	77	Vasić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	78	Vuković	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	79	Zdravković	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	80	Antonović	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	81	Blagojević	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	82	Čupić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	83	Đurić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	84	Erić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	85	Gavrilović	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	86	Hadžić	South Slavs	SURE	ANOTHER AGE	from the pilgrim's title, a later family name
+slavic	src/data/namingData.js	slavic.surnames	87	Janković	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	88	Kostić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	89	Lukić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.surnames	90	Matić	South Slavs	SURE	ANOTHER AGE	a family name fixed in a later age
+slavic	src/data/namingData.js	slavic.titles.mayor	0	Boyar	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.titles.guild	0	Starosta	Rus'	SURE	SHARED	
+slavic	src/data/namingData.js	slavic.titles.priest	0	Patriarch	plain	SURE	FAITH	a church office
+slavic	src/data/namingData.js	slavic.titles.guard	0	Voivode	Rus'	SURE	SHARED	
+slavic	src/data/namingData.js	slavic.titles.lord	0	Knyaz	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.titles.lady	0	Knyaginya	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.titles.merchant	0	Kupets	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.titles.sage	0	Mudrets	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.titles.wizard	0	Vedmak	Rus'	LIKELY	ANOTHER AGE	Ukrainian, of the tales
+slavic	src/data/namingData.js	slavic.titles.inquisitor	0	Sledovatel	Rus'	SURE	ANOTHER AGE	a modern word
+slavic	src/data/namingData.js	slavic.titles.master	0	Master	plain	SURE		
+slavic	src/data/namingData.js	slavic.titles.captain	0	Kapitan	Rus'	SURE	ANOTHER AGE	a later word
+slavic	src/data/namingData.js	slavic.titles.archmage	0	Arkhimag	Rus'	UNPLACED	INVENTED	
+slavic	src/data/namingData.js	slavic.titles.templar	0	Paladin	plain	SURE	ANOTHER CULTURE'S (latin)	the French romance's word
+slavic	src/data/namingData.js	slavic.titles.harbor_master	0	Nachalnik_Porta	Rus'	SURE	ANOTHER AGE, INVENTED	a modern phrase, with an underscore
+slavic	src/data/namingData.js	slavic.titles.overseer	0	Upravlyayushchiy	Rus'	SURE	ANOTHER AGE	a modern word
+slavic	src/data/namingData.js	slavic.titles.magistrate	0	Sud'ya	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.titles.clerk	0	Pisatel	Rus'	SURE	ANOTHER AGE	a modern word, a writer
+slavic	src/data/namingData.js	slavic.titles.healer	0	Tselitel	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.titles.banker	0	Menyaila	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.titles.guild_master	0	Gildsmaster	plain	UNPLACED	INVENTED	
+slavic	src/data/namingData.js	slavic.titles.tax_collector	0	Sborshchik	Rus'	LIKELY		
+slavic	src/data/namingData.js	slavic.titles.fence	0	Barygha	Rus'	LIKELY	ANOTHER AGE	modern slang
+slavic	src/data/namingData.js	slavic.titles.smuggler	0	Kontrabandist	Rus'	SURE	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.titles.council	0	Voevoda	Rus'	SURE		
+slavic	src/data/namingData.js	slavic.titles.alchemist	0	Alkhimik	Rus'	LIKELY	ANOTHER AGE	
+slavic	src/data/namingData.js	slavic.titles.sorcerer	0	Koldun	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.sovereign.town	male	Knyaz	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.sovereign.town	female	Knyaginya	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.sovereign.city	male	Grand Knyaz	Rus'	SURE		half in English
+slavic	src/data/cultureOfficeTitles.js	slavic.sovereign.city	female	Grand Knyaginya	Rus'	SURE		half in English
+slavic	src/data/cultureOfficeTitles.js	slavic.sovereign.metropolis	male	Tsar	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.sovereign.metropolis	female	Tsaritsa	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.appointed.thorp	0	Tiun	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.appointed.hamlet	0	Tiun	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.appointed.village	0	Tiun	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.appointed.town	0	Namestnik	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.appointed.city	0	Namestnik	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.appointed.metropolis	0	Namestnik	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.headman.thorp	0	Starosta	Rus'	SURE	SHARED	
+slavic	src/data/cultureOfficeTitles.js	slavic.headman.hamlet	0	Starosta	Rus'	SURE	SHARED	
+slavic	src/data/cultureOfficeTitles.js	slavic.headman.village	0	Starosta	Rus'	SURE	SHARED	
+slavic	src/data/cultureOfficeTitles.js	slavic.headman.town	0	Posadnik	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.headman.city	0	Posadnik	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.headman.metropolis	0	Posadnik	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.council.town	0	Golova	Rus'	LIKELY	ANOTHER AGE	a later word
+slavic	src/data/cultureOfficeTitles.js	slavic.council.city	0	Golova	Rus'	LIKELY	ANOTHER AGE	a later word
+slavic	src/data/cultureOfficeTitles.js	slavic.council.metropolis	0	Golova	Rus'	LIKELY	ANOTHER AGE	a later word
+slavic	src/data/cultureOfficeTitles.js	slavic.elders.thorp	0	Starosta	Rus'	SURE	SHARED	
+slavic	src/data/cultureOfficeTitles.js	slavic.elders.hamlet	0	Starosta	Rus'	SURE	SHARED	
+slavic	src/data/cultureOfficeTitles.js	slavic.elders.village	0	Starosta	Rus'	SURE	SHARED	
+slavic	src/data/cultureOfficeTitles.js	slavic.elders.town	0	Starosta	Rus'	SURE	SHARED	
+slavic	src/data/cultureOfficeTitles.js	slavic.elders.city	0	Starosta	Rus'	SURE	SHARED	
+slavic	src/data/cultureOfficeTitles.js	slavic.elders.metropolis	0	Starosta	Rus'	SURE	SHARED	
+slavic	src/data/cultureOfficeTitles.js	slavic.merchant.town	0	Gost	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.merchant.city	0	Gost	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.merchant.metropolis	0	Gost	Rus'	SURE		
+slavic	src/data/cultureOfficeTitles.js	slavic.military.village	0	Voivode	Rus'	SURE	SHARED	
+slavic	src/data/cultureOfficeTitles.js	slavic.military.town	0	Voivode	Rus'	SURE	SHARED	
+slavic	src/data/cultureOfficeTitles.js	slavic.military.city	0	Voivode	Rus'	SURE	SHARED	
+slavic	src/data/cultureOfficeTitles.js	slavic.military.metropolis	0	Voivode	Rus'	SURE	SHARED	
+slavic	src/data/faceHonorifics.js	slavic.the eldest	0	Starosta	Rus'	SURE	SHARED	
+slavic	src/data/faceHonorifics.js	slavic.the village elder	0	Starosta	Rus'	SURE	SHARED	
+slavic	src/data/faceHonorifics.js	slavic.the headman	0	Starosta	Rus'	SURE	SHARED	
+slavic	src/data/faceHonorifics.js	slavic.the lord	0.male	Boyar	Rus'	SURE		
+slavic	src/data/faceHonorifics.js	slavic.the lord	0.female	Boyarina	Rus'	SURE		
+slavic	src/data/faceHonorifics.js	slavic.the war-leader	0	Voivode	Rus'	SURE	SHARED	
+slavic	src/data/faceHonorifics.js	slavic.the commander	0	Voivode	Rus'	SURE	SHARED	
+slavic	src/data/faceHonorifics.js	slavic.the garrison commander	0	Voivode	Rus'	SURE	SHARED	
+slavic	src/data/faceHonorifics.js	slavic.the governor	0	Voivode	Rus'	SURE	SHARED
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	0	Jin	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	1	Long	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	2	Feng	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	3	Bai	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	4	Qing	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	5	Hong	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	6	Da	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	7	Xin	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	8	Bei	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	9	Nan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	10	Dong	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	11	Xi	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	12	Shang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	13	Xia	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	14	Shan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	15	Hu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	16	Hai	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	17	Lin	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	18	Yun	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	19	Tian	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	20	Yu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	21	Hua	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	22	An	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	23	Wei	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	24	Tai	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	25	Zhong	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	26	Ming	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	27	Wu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	28	Kita	Japanese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementPrefixes	29	Nishi	Japanese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	0	zhou	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	1	jin	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	2	cheng	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	3	guan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	4	ling	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	5	feng	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	6	shan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	7	hu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	8	tang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	9	yuan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	10	men	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	11	dao	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	12	an	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	13	xian	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	14	gang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	15	bu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	16	gou	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	17	kou	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	18	wan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	19	ji	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	20	cheng	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	21	zhen	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	22	miao	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	23	qiao	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	24	ba	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	25	po	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	26	jiao	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	27	pu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	28	yuan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.settlementSuffixes	29	tian	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	0	Bao	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	1	Chang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	2	Chen	Chinese	LIKELY		chiefly a family name
+east_asian	src/data/namingData.js	east_asian.maleNames	3	Da	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	4	Fang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	5	Gang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	6	Guo	Chinese	LIKELY		chiefly a family name
+east_asian	src/data/namingData.js	east_asian.maleNames	7	Han	Chinese	LIKELY		chiefly a family name
+east_asian	src/data/namingData.js	east_asian.maleNames	8	Hong	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	9	Jian	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	10	Jin	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	11	Jun	Chinese	LIKELY	SHARED	also Korean
+east_asian	src/data/namingData.js	east_asian.maleNames	12	Kai	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	13	Lang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	14	Lei	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	15	Li	Chinese	LIKELY		chiefly a family name
+east_asian	src/data/namingData.js	east_asian.maleNames	16	Liang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	17	Lin	Chinese	LIKELY		chiefly a family name
+east_asian	src/data/namingData.js	east_asian.maleNames	18	Long	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	19	Ming	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	20	Peng	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	21	Qi	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	22	Qiang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	23	Rui	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	24	Sheng	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	25	Tao	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	26	Wei	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	27	Wen	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	28	Wu	Chinese	LIKELY		chiefly a family name
+east_asian	src/data/namingData.js	east_asian.maleNames	29	Xian	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	30	Xiao	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	31	Xin	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	32	Xu	Chinese	LIKELY		chiefly a family name
+east_asian	src/data/namingData.js	east_asian.maleNames	33	Yang	Chinese	LIKELY		chiefly a family name
+east_asian	src/data/namingData.js	east_asian.maleNames	34	Yi	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	35	Yong	Chinese	LIKELY	SHARED	also Korean
+east_asian	src/data/namingData.js	east_asian.maleNames	36	Yu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	37	Zhen	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	38	Zheng	Chinese	LIKELY		chiefly a family name
+east_asian	src/data/namingData.js	east_asian.maleNames	39	Zhong	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	40	Zhou	Chinese	LIKELY		chiefly a family name
+east_asian	src/data/namingData.js	east_asian.maleNames	41	Zhu	Chinese	LIKELY		chiefly a family name
+east_asian	src/data/namingData.js	east_asian.maleNames	42	Zi	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	43	Zong	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	44	Akira	Japanese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.maleNames	45	Daisuke	Japanese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.maleNames	46	Fujio	Japanese	LIKELY	ANOTHER AGE	
+east_asian	src/data/namingData.js	east_asian.maleNames	47	Genji	Japanese	SURE	INVENTED	a clan's name and a hero of the tales
+east_asian	src/data/namingData.js	east_asian.maleNames	48	Haruto	Japanese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	49	Ichiro	Japanese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	50	Jiro	Japanese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	51	Kenji	Japanese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.maleNames	52	Masao	Japanese	LIKELY	ANOTHER AGE	
+east_asian	src/data/namingData.js	east_asian.maleNames	53	Noboru	Japanese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.maleNames	54	Ren	Japanese	LIKELY	ANOTHER AGE, SHARED	a modern Japanese name, also Chinese
+east_asian	src/data/namingData.js	east_asian.maleNames	55	Saburo	Japanese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	56	Takeshi	Japanese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.maleNames	57	Uto	Japanese	UNPLACED		
+east_asian	src/data/namingData.js	east_asian.maleNames	58	Yuki	Japanese	LIKELY	SHARED	borne by both sexes
+east_asian	src/data/namingData.js	east_asian.maleNames	59	Byung	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	60	Cheol	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	61	Dong	Korean	LIKELY	SHARED	also Chinese
+east_asian	src/data/namingData.js	east_asian.maleNames	62	Eun	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	63	Gwon	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	64	Ho	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	65	Hyun	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	66	Il	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	67	Jae	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	68	Jong	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	69	Jun	Chinese	LIKELY	SHARED	also Korean
+east_asian	src/data/namingData.js	east_asian.maleNames	70	Ki	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	71	Min	Korean	LIKELY	SHARED	also Chinese
+east_asian	src/data/namingData.js	east_asian.maleNames	72	Myung	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	73	Oh	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	74	Sang	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	75	Soo	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	76	Tae	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	77	Won	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.maleNames	78	Yong	Chinese	LIKELY	SHARED	also Korean
+east_asian	src/data/namingData.js	east_asian.maleNames	79	Yun	Korean	LIKELY	SHARED	also Chinese
+east_asian	src/data/namingData.js	east_asian.maleNames	80	Bolin	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	81	Cheng	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.maleNames	82	Dewei	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	83	Enlai	Chinese	SURE	ANOTHER AGE	the modern statesman's name
+east_asian	src/data/namingData.js	east_asian.maleNames	84	Fengyi	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.maleNames	85	Guangwei	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	86	Hao	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.maleNames	87	Jiahao	Chinese	SURE	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	88	Kang	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.maleNames	89	Liangjie	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.maleNames	90	Minghao	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	91	Nianzu	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.maleNames	92	Pengfei	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	93	Qinglong	Chinese	LIKELY		the Azure Dragon of the four symbols
+east_asian	src/data/namingData.js	east_asian.maleNames	94	Ruixiang	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.maleNames	95	Shaohua	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	96	Tianhao	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	97	Wenhao	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	98	Xiangyu	Chinese	LIKELY		a famous general's name
+east_asian	src/data/namingData.js	east_asian.maleNames	99	Yifan	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	100	Zhiwei	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	101	Zuochen	Chinese	UNPLACED		
+east_asian	src/data/namingData.js	east_asian.maleNames	102	Souta	Japanese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	103	Haruki	Japanese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	104	Naoki	Japanese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	105	Isamu	Japanese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.maleNames	106	Hiroshi	Japanese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.maleNames	107	Daichi	Japanese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	108	Ryota	Japanese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.maleNames	109	Satoshi	Japanese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	0	Bing	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	1	Caihong	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	2	Dan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	3	Fang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	4	Hua	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	5	Juan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	6	Lan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	7	Li	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	8	Mei	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	9	Ning	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	10	Qian	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	11	Rong	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	12	Shan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	13	Shu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	14	Tian	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	15	Wen	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	16	Xia	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	17	Xiao	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	18	Yan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	19	Ying	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	20	Yue	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	21	Zhen	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	22	Zhi	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	23	Ai	Japanese	LIKELY	SHARED	also Chinese
+east_asian	src/data/namingData.js	east_asian.femaleNames	24	Akemi	Japanese	LIKELY	ANOTHER AGE	
+east_asian	src/data/namingData.js	east_asian.femaleNames	25	Chiyo	Japanese	SURE		
+east_asian	src/data/namingData.js	east_asian.femaleNames	26	Emiko	Japanese	LIKELY	ANOTHER AGE	the -ko form, common only from the modern age
+east_asian	src/data/namingData.js	east_asian.femaleNames	27	Fumiko	Japanese	LIKELY	ANOTHER AGE	the -ko form, common only from the modern age
+east_asian	src/data/namingData.js	east_asian.femaleNames	28	Hanako	Japanese	LIKELY	ANOTHER AGE	the -ko form, common only from the modern age
+east_asian	src/data/namingData.js	east_asian.femaleNames	29	Isako	Japanese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	30	Jun	Chinese	LIKELY	SHARED	also Japanese
+east_asian	src/data/namingData.js	east_asian.femaleNames	31	Kazuko	Japanese	LIKELY	ANOTHER AGE	the -ko form, common only from the modern age
+east_asian	src/data/namingData.js	east_asian.femaleNames	32	Keiko	Japanese	LIKELY	ANOTHER AGE	the -ko form, common only from the modern age
+east_asian	src/data/namingData.js	east_asian.femaleNames	33	Midori	Japanese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	34	Natsuko	Japanese	LIKELY	ANOTHER AGE	the -ko form, common only from the modern age
+east_asian	src/data/namingData.js	east_asian.femaleNames	35	Noriko	Japanese	LIKELY	ANOTHER AGE	the -ko form, common only from the modern age
+east_asian	src/data/namingData.js	east_asian.femaleNames	36	Reiko	Japanese	LIKELY	ANOTHER AGE	the -ko form, common only from the modern age
+east_asian	src/data/namingData.js	east_asian.femaleNames	37	Sakura	Japanese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	38	Tomoko	Japanese	LIKELY	ANOTHER AGE	the -ko form, common only from the modern age
+east_asian	src/data/namingData.js	east_asian.femaleNames	39	Umeko	Japanese	LIKELY	ANOTHER AGE	the -ko form, common only from the modern age
+east_asian	src/data/namingData.js	east_asian.femaleNames	40	Yoko	Japanese	LIKELY	ANOTHER AGE	the -ko form, common only from the modern age
+east_asian	src/data/namingData.js	east_asian.femaleNames	41	Yoshiko	Japanese	LIKELY	ANOTHER AGE	the -ko form, common only from the modern age
+east_asian	src/data/namingData.js	east_asian.femaleNames	42	Chae	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.femaleNames	43	Dawon	Korean	SURE	ANOTHER AGE	a modern native name
+east_asian	src/data/namingData.js	east_asian.femaleNames	44	Eun	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.femaleNames	45	Hana	Korean	LIKELY	SHARED	also Japanese
+east_asian	src/data/namingData.js	east_asian.femaleNames	46	Hyunji	Korean	SURE	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	47	Ji	Korean	LIKELY		one syllable of a given name of two
+east_asian	src/data/namingData.js	east_asian.femaleNames	48	Jiyeon	Korean	SURE	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	49	Seoyeon	Korean	SURE	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	50	Minjung	Korean	SURE	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	51	Narae	Korean	SURE	ANOTHER AGE	a modern native name
+east_asian	src/data/namingData.js	east_asian.femaleNames	52	Sohee	Korean	SURE	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	53	Sujin	Korean	SURE	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	54	Yuna	Korean	SURE	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	55	Bixia	Chinese	LIKELY	FAITH	a goddess of Mount Tai
+east_asian	src/data/namingData.js	east_asian.femaleNames	56	Chunhua	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	57	Daiyu	Chinese	LIKELY		the heroine of an eighteenth century novel
+east_asian	src/data/namingData.js	east_asian.femaleNames	58	Fenghua	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	59	Guiying	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	60	Huilan	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	61	Jiangli	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	62	Lingling	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	63	Manchu	Chinese	SURE	INVENTED	a people's name, not a given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	64	Nuan	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	65	Peiyun	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	66	Qiong	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	67	Ruihua	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	68	Shufen	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	69	Tianmei	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	70	Wanru	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	71	Xiaoling	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	72	Yafang	Chinese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	73	Zixuan	Chinese	SURE	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	74	Riko	Japanese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	75	Setsuko	Japanese	LIKELY	ANOTHER AGE	the -ko form, common only from the modern age
+east_asian	src/data/namingData.js	east_asian.femaleNames	76	Tama	Japanese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.femaleNames	77	Ukon	Japanese	SURE		a lady of the Heian court
+east_asian	src/data/namingData.js	east_asian.femaleNames	78	Yuki	Japanese	LIKELY	SHARED	borne by both sexes
+east_asian	src/data/namingData.js	east_asian.femaleNames	79	Haruka	Japanese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	80	Natsuki	Japanese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	81	Miho	Japanese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	82	Asuka	Japanese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.femaleNames	83	Koharu	Japanese	LIKELY	ANOTHER AGE	a modern given name
+east_asian	src/data/namingData.js	east_asian.surnames	0	Chen	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	1	Wang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	2	Zhang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	3	Liu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	4	Li	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	5	Yang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	6	Huang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	7	Zhao	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	8	Wu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	9	Zhou	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	10	Sun	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	11	Zhu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	12	Ma	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	13	Guo	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	14	He	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	15	Luo	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	16	Gao	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	17	Lin	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	18	Zheng	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	19	Xiao	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	20	Xu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	21	Tang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	22	Cao	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	23	Hu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	24	Liang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	25	Deng	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	26	Xie	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	27	Wei	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	28	Song	Chinese	SURE	SHARED	also Korean
+east_asian	src/data/namingData.js	east_asian.surnames	29	Dong	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	30	Lu	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	31	Pan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	32	Sato	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	33	Suzuki	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	34	Tanaka	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	35	Watanabe	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	36	Ito	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	37	Yamamoto	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	38	Nakamura	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	39	Kobayashi	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	40	Kato	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	41	Yoshida	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	42	Yamada	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	43	Sasaki	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	44	Yamaguchi	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	45	Matsumoto	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	46	Inoue	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	47	Kimura	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	48	Hayashi	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	49	Shimizu	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	50	Yamazaki	Japanese	LIKELY	ANOTHER AGE	a family name few bore before the modern age
+east_asian	src/data/namingData.js	east_asian.surnames	51	Kim	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	52	Lee	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	53	Park	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	54	Choi	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	55	Jung	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	56	Kang	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	57	Cho	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	58	Yoon	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	59	Lim	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	60	Han	Korean	SURE	SHARED	also Chinese
+east_asian	src/data/namingData.js	east_asian.surnames	61	Oh	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	62	Shin	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	63	Kwon	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	64	Jang	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	65	Im	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	66	Ryu	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	67	An	Korean	SURE	SHARED	also Chinese
+east_asian	src/data/namingData.js	east_asian.surnames	68	Bae	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	69	Song	Chinese	SURE	SHARED	also Korean
+east_asian	src/data/namingData.js	east_asian.surnames	70	Moon	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	71	Gang	Korean	SURE		in a modern spelling
+east_asian	src/data/namingData.js	east_asian.surnames	72	Feng	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	73	Ouyang	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	74	Bai	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	75	Deng	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	76	Mao	Chinese	LIKELY		also the modern chairman's name
+east_asian	src/data/namingData.js	east_asian.surnames	77	Qian	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	78	Ren	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	79	Shen	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	80	Tian	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	81	Xia	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	82	Yin	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.surnames	83	Zhan	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.titles.mayor	0	Zhixian	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.titles.guild	0	Hangzhang	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.titles.priest	0	Fashi	Chinese	SURE	FAITH	a master of a faith
+east_asian	src/data/namingData.js	east_asian.titles.guard	0	Baifu	Chinese	UNPLACED		
+east_asian	src/data/namingData.js	east_asian.titles.lord	0	Zhuhou	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.titles.lady	0	Furen	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.titles.merchant	0	Shangren	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.titles.sage	0	Xueshi	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.titles.wizard	0	Daoshi	Chinese	SURE	FAITH	a Taoist priest
+east_asian	src/data/namingData.js	east_asian.titles.inquisitor	0	Jichaguan	Chinese	SURE	ANOTHER AGE	a modern word
+east_asian	src/data/namingData.js	east_asian.titles.master	0	Shiye	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.titles.captain	0	Duwei	Chinese	SURE		
+east_asian	src/data/namingData.js	east_asian.titles.archmage	0	Da Fashi	Chinese	LIKELY	FAITH	a master of a faith
+east_asian	src/data/namingData.js	east_asian.titles.templar	0	Shenpao Zhanshi	Chinese	UNPLACED	INVENTED	
+east_asian	src/data/namingData.js	east_asian.titles.harbor_master	0	Gangwu Tishidian	Chinese	UNPLACED	INVENTED	
+east_asian	src/data/namingData.js	east_asian.titles.overseer	0	Guanli	Chinese	SURE	ANOTHER AGE	a modern word, to manage
+east_asian	src/data/namingData.js	east_asian.titles.magistrate	0	Pansidian	Chinese	UNPLACED	INVENTED	
+east_asian	src/data/namingData.js	east_asian.titles.clerk	0	Shudi	Chinese	UNPLACED		
+east_asian	src/data/namingData.js	east_asian.titles.healer	0	Yishi	Chinese	SURE	ANOTHER AGE	a modern word
+east_asian	src/data/namingData.js	east_asian.titles.banker	0	Qianzhuang	Chinese	SURE	INVENTED	a money shop, not a person
+east_asian	src/data/namingData.js	east_asian.titles.guild_master	0	Gonghuizhang	Chinese	SURE	ANOTHER AGE	a modern word
+east_asian	src/data/namingData.js	east_asian.titles.tax_collector	0	Shuishou	Chinese	UNPLACED	INVENTED	reads as sailor
+east_asian	src/data/namingData.js	east_asian.titles.fence	0	Zhongjianren	Chinese	SURE	ANOTHER AGE	a modern word
+east_asian	src/data/namingData.js	east_asian.titles.smuggler	0	Zousi Zhe	Chinese	LIKELY	ANOTHER AGE	
+east_asian	src/data/namingData.js	east_asian.titles.council	0	Yuanyi	Chinese	LIKELY		
+east_asian	src/data/namingData.js	east_asian.titles.alchemist	0	Lianjin Shi	Chinese	LIKELY	ANOTHER AGE	a modern word
+east_asian	src/data/namingData.js	east_asian.titles.sorcerer	0	Zhousha Shi	Chinese	UNPLACED	INVENTED	
+east_asian	src/data/cultureOfficeTitles.js	east_asian.sovereign.town	0	Daimyo	Japanese	SURE		
+east_asian	src/data/cultureOfficeTitles.js	east_asian.sovereign.city	0	Daimyo	Japanese	SURE		
+east_asian	src/data/cultureOfficeTitles.js	east_asian.appointed.village	0	Daikan	Japanese	SURE		
+east_asian	src/data/cultureOfficeTitles.js	east_asian.appointed.town	0	Bugyo	Japanese	SURE		
+east_asian	src/data/cultureOfficeTitles.js	east_asian.appointed.city	0	Bugyo	Japanese	SURE		
+east_asian	src/data/cultureOfficeTitles.js	east_asian.appointed.metropolis	0	Bugyo	Japanese	SURE		
+east_asian	src/data/cultureOfficeTitles.js	east_asian.headman.thorp	0	Nanushi	Japanese	SURE	ANOTHER AGE	of the Edo age
+east_asian	src/data/cultureOfficeTitles.js	east_asian.headman.hamlet	0	Nanushi	Japanese	SURE	ANOTHER AGE	of the Edo age
+east_asian	src/data/cultureOfficeTitles.js	east_asian.headman.village	0	Nanushi	Japanese	SURE	ANOTHER AGE	of the Edo age
+east_asian	src/data/cultureOfficeTitles.js	east_asian.headman.town	0	Toshiyori	Japanese	SURE	ANOTHER AGE	of the Edo age
+east_asian	src/data/cultureOfficeTitles.js	east_asian.headman.city	0	Toshiyori	Japanese	SURE	ANOTHER AGE	of the Edo age
+east_asian	src/data/cultureOfficeTitles.js	east_asian.headman.metropolis	0	Toshiyori	Japanese	SURE	ANOTHER AGE	of the Edo age
+east_asian	src/data/cultureOfficeTitles.js	east_asian.council.town	0	Toshiyori	Japanese	SURE	ANOTHER AGE	of the Edo age
+east_asian	src/data/cultureOfficeTitles.js	east_asian.council.city	0	Toshiyori	Japanese	SURE	ANOTHER AGE	of the Edo age
+east_asian	src/data/cultureOfficeTitles.js	east_asian.council.metropolis	0	Tairo	Japanese	SURE	ANOTHER AGE	of the Edo age
+east_asian	src/data/cultureOfficeTitles.js	east_asian.elders.town	0	Toshiyori	Japanese	SURE	ANOTHER AGE	of the Edo age
+east_asian	src/data/cultureOfficeTitles.js	east_asian.elders.city	0	Toshiyori	Japanese	SURE	ANOTHER AGE	of the Edo age
+east_asian	src/data/cultureOfficeTitles.js	east_asian.elders.metropolis	0	Toshiyori	Japanese	SURE	ANOTHER AGE	of the Edo age
+east_asian	src/data/cultureOfficeTitles.js	east_asian.military.village	0	Kumigashira	Japanese	LIKELY		
+east_asian	src/data/cultureOfficeTitles.js	east_asian.military.town	0	Obangashira	Japanese	LIKELY		
+east_asian	src/data/cultureOfficeTitles.js	east_asian.military.city	0	Obangashira	Japanese	LIKELY		
+east_asian	src/data/cultureOfficeTitles.js	east_asian.military.metropolis	0	Obangashira	Japanese	LIKELY		
+east_asian	src/data/faceHonorifics.js	east_asian.the lord	0	Daimyo	Japanese	SURE
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	0	Teoti	Nahua	LIKELY	INVENTED	a real city's name cut short
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	1	Xochi	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	2	Tlal	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	3	Itza	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	4	Chich	Maya	LIKELY	INVENTED	a real city's name cut short
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	5	Teno	Nahua	LIKELY	INVENTED	a real city's name cut short
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	6	Mayan	plain	SURE	INVENTED	the English word
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	7	Coba	Maya	LIKELY		a real city's name
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	8	Palenq	Maya	LIKELY	INVENTED	a real city's name cut short
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	9	Tulum	Maya	LIKELY		a real city's name
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	10	Uxmal	Maya	LIKELY		a real city's name
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	11	Tzul	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	12	Yaxch	Maya	LIKELY	INVENTED	a real city's name cut short
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	13	Chal	Maya	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	14	Kaan	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	15	Muul	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	16	Dzib	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	17	Peten	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	18	Uaym	Maya	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	19	Becan	Maya	LIKELY		a real city's name
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	20	Oxte	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	21	Kulub	Maya	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	22	Kabah	Maya	LIKELY		a real city's name
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	23	Edzna	Maya	LIKELY		a real city's name
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	24	Izam	Maya	LIKELY	INVENTED	a real city's name cut short
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	25	Quirig	Maya	LIKELY	INVENTED	a real city's name cut short
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	26	Copan	Maya	LIKELY		a real city's name
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	27	Tikal	Maya	LIKELY		a real city's name
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	28	Uaxac	Maya	LIKELY	INVENTED	a real city's name cut short
+mesoamerican	src/data/namingData.js	mesoamerican.settlementPrefixes	29	Naranjo	Spanish	SURE	ANOTHER CULTURE'S (latin), ANOTHER AGE	the Spanish name of a Maya city
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	0	titlan	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	1	chihua	Nahua	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	2	calco	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	3	tlan	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	4	huacan	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	5	tepec	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	6	tzin	Nahua	SURE	INVENTED	an honorific ending, not a place's
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	7	co	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	8	pan	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	9	coatl	Nahua	LIKELY		the word snake
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	10	xochitl	Nahua	LIKELY		the word flower
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	11	ac	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	12	ucan	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	13	balam	Maya	LIKELY		the word jaguar
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	14	ha	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	15	kin	Maya	LIKELY		the word sun
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	16	ich	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	17	mal	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	18	ek	Maya	LIKELY		the word star
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	19	tun	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	20	che	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	21	itza	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	22	peten	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	23	coba	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	24	mul	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	25	ahau	Maya	LIKELY		the word lord
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	26	tzal	Maya	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	27	huitz	Nahua	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	28	atl	Nahua	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.settlementSuffixes	29	oatl	Nahua	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	0	Acamapichtli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	1	Ahuitzotl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	2	Axayacatl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	3	Chimalli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	4	Coatl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	5	Cuauhtemoc	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	6	Itzcoatl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	7	Moctezuma	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	8	Nezahualcoyotl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	9	Tlacaelel	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	10	Tezozomoc	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	11	Xolotl	Nahua	SURE	FAITH	a god
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	12	Yaotl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	13	Zuma	Nahua	LIKELY	INVENTED	a name cut short
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	14	Bakab	Maya	SURE	FAITH	gods of the four corners
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	15	Balam	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	16	Chac	Maya	SURE	FAITH	the rain god
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	17	Chan	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	18	Ek	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	19	Hunab	Maya	SURE	FAITH	a god
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	20	Itzam	Maya	SURE	FAITH	a god
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	21	Tepeu	Maya	SURE	FAITH	a creator of the K'iche' book
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	22	Jaguar	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	23	Kan	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	24	Kukulcan	Maya	SURE	FAITH	a god
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	25	Muluc	Maya	LIKELY		a day
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	26	Pakal	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	27	Puma	plain	SURE	INVENTED	a word of the Andes
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	28	Quetzal	Nahua	LIKELY		the Spanish form of quetzalli
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	29	Xib	Maya	LIKELY		the word man
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	30	Yum	Maya	LIKELY		the word lord
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	31	Zac	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	32	Cosij	Zapotec	SURE	FAITH	the rain god
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	33	Daniyya	Zapotec	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	34	Dzaui	Mixtec	SURE	FAITH	the rain god
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	35	Guelagetza	Zapotec	SURE	ANOTHER AGE, INVENTED	a festival of the modern age
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	36	Huijatoo	Zapotec	LIKELY	INVENTED	a high priest's title
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	37	Jaguar Claw	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	38	Kisin	Maya	SURE	FAITH	a god of death
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	39	Luchtan	Maya	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	40	Nakul	Maya	UNPLACED		reads as the Hindi Nakul
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	41	Pitao	Zapotec	SURE	FAITH	a god
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	42	Rain	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	43	Smoke	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	44	Storm	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	45	Tao	plain	UNPLACED	INVENTED	reads as the Chinese word
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	46	Uijah	Maya	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	47	Veloz	Spanish	SURE	ANOTHER CULTURE'S (latin), ANOTHER AGE	the Spanish word fast
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	48	Wind	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	49	Xipe	Nahua	SURE	FAITH	a god
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	50	Yagul	Zapotec	LIKELY	INVENTED	a place's name
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	51	Zaachila	Zapotec	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	52	Acatl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	53	Cipactli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	54	Ehecatl	Nahua	SURE	FAITH	a god, also a day
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	55	Flint	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	56	Maize	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	57	Ollin	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	58	Reed	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	59	Snake	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	60	Tochtli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	61	Xochitl	Nahua	LIKELY		a day sign, borne chiefly by women
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	62	Atl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	63	Calli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	64	Itzcuintli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	65	Mazatl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	66	Ozomatli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	67	Quiahuitl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	68	Tecpatl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	69	Xochitecatl	Nahua	LIKELY	INVENTED	a place's name
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	70	Yohualli	Nahua	LIKELY		night
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	71	Cuauhtli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	72	Huitzil	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	73	Iztli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	74	Metztli	Nahua	LIKELY		the moon
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	75	Nahui	Nahua	LIKELY	INVENTED	the word four
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	76	Ome	Nahua	LIKELY	INVENTED	the word two
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	77	Patli	Nahua	LIKELY	INVENTED	the word medicine
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	78	Quetzalli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	79	Tlazolteotl	Nahua	SURE	FAITH, INVENTED	a goddess, in the men's list
+mesoamerican	src/data/namingData.js	mesoamerican.maleNames	80	Xiuhcoatl	Nahua	LIKELY		the fire serpent
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	0	Atotoztli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	1	Chimalli	Nahua	LIKELY	INVENTED	the word shield, a man's name
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	2	Chimalxochitl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	3	Coatlicue	Nahua	SURE	FAITH	a goddess
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	4	Huitzilxochitl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	5	Itzpapalotl	Nahua	SURE	FAITH	a goddess
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	6	Malinalxochitl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	7	Miyahuaxochitl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	8	Quetzalxochitl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	9	Teyacapan	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	10	Tlacochcalco	Nahua	SURE	INVENTED	a place and an office, the house of darts
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	11	Xochicueitl	Nahua	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	12	Xochiquetzal	Nahua	SURE	FAITH	a goddess
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	13	Yaocihuatl	Nahua	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	14	Acna	Maya	SURE	FAITH	a goddess
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	15	Akna	Maya	SURE	FAITH	a goddess
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	16	Chan	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	17	Ixchel	Maya	SURE	FAITH	a goddess
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	18	Ix Chup	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	19	Kanleox	Maya	SURE	FAITH	a goddess
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	20	Muyal	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	21	Noh Ek	Maya	LIKELY	INVENTED	the planet Venus
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	22	Sak	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	23	Utzil	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	24	Xaman	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	25	Xib	Maya	LIKELY	INVENTED	the word man
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	26	Yaxal	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	27	Zuhuy	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	28	Dzuna	Maya	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	29	Huana	Maya	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	30	Ixquil	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	31	Kaban	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	32	Lamat	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	33	Moon	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	34	Muluc	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	35	Nicte	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	36	Oc	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	37	Pixan	Maya	LIKELY	INVENTED	the word soul
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	38	Quetzal	Nahua	LIKELY		the Spanish form of quetzalli
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	39	Rain	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	40	Star	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	41	Tun	Maya	LIKELY	INVENTED	the word year
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	42	Uinal	Maya	SURE	INVENTED	a calendar's month
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	43	Citlali	Nahua	LIKELY	ANOTHER AGE	a modern given name
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	44	Winal	Maya	SURE	INVENTED	a calendar's month
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	45	Xoc	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	46	Yax	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	47	Zipna	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	48	Ahulane	Maya	SURE	FAITH	a god
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	49	Bolontiku	Maya	SURE	FAITH	the nine lords
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	50	Chac Chel	Maya	SURE	FAITH	a goddess
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	51	Dzizib	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	52	Ek Chuah	Maya	SURE	FAITH	a god of merchants
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	53	Flower	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	54	Metztli	Nahua	SURE	FAITH	the moon goddess
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	55	Hunahpu	Maya	SURE	FAITH, INVENTED	a hero twin of the K'iche' book, a man
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	56	Imix	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	57	Jade	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	58	Kinich	Maya	SURE	FAITH	the sun god
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	59	Lakin	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	60	Morning Star	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	61	Night	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	62	Owl	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	63	Yaretzi	Nahua	SURE	ANOTHER AGE, INVENTED	a modern coinage
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	64	Rain Goddess	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	65	Sky Woman	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	66	Thunder	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	67	Underworld Queen	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	68	Venus Woman	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	69	Water Lily	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	70	Xibalta	Maya	LIKELY	INVENTED	the underworld, misspelled
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	71	Yellow Corn	plain	SURE	INVENTED	an English word
+mesoamerican	src/data/namingData.js	mesoamerican.femaleNames	72	Itzel	Maya	LIKELY	ANOTHER AGE	a modern given name
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	0	Ahau	Maya	SURE	INVENTED	a title, lord
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	1	Balam	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	2	Batab	Maya	SURE	INVENTED	a title, a town's head
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	3	Caan	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	4	Chan	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	5	Chel	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	6	Chi	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	7	Chuc	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	8	Coh	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	9	Cohuoh	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	10	Dzul	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	11	Ek	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	12	Hau	Maya	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	13	Itza	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	14	Ixim	Maya	LIKELY	INVENTED	the word maize
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	15	Kab	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	16	Kanil	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	17	Kin	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	18	Koh	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	19	Ku	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	20	May	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	21	Moo	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	22	Nah	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	23	Nauat	Nahua	LIKELY	INVENTED	the language's own name, cut
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	24	Ox	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	25	Pech	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	26	Puc	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	27	Tec	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	28	Tun	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	29	Tut	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	30	Tzuc	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	31	Ucan	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	32	Uc	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	33	Ul	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	34	Uoc	Maya	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	35	Xib	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	36	Xiu	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	37	Xoc	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	38	Xul	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	39	Yam	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	40	Yax	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	41	Zam	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	42	Zaz	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	43	Zo	Maya	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	44	Zuyua	Maya	LIKELY	INVENTED	a land of the tales
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	45	Acalan	Maya	SURE	INVENTED	a province's name
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	46	Bacab	Maya	SURE	FAITH	gods of the four corners
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	47	Cauac	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	48	Dzunum	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	49	Holpop	Maya	SURE	INVENTED	a title
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	50	Itzam	Maya	SURE	FAITH	a god
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	51	Jalach	Maya	LIKELY	INVENTED	a title cut short
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	52	Kakupacal	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	53	Lahun	Maya	LIKELY	INVENTED	the word ten
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	54	Maceual	Nahua	SURE	INVENTED	the word commoner
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	55	Nacxit	Nahua	LIKELY		a Toltec lord's name
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	56	Oc	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	57	Paxbolon	Maya	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	58	Quej	Maya	LIKELY		K'iche', deer
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	59	Ramillete	Spanish	SURE	ANOTHER CULTURE'S (latin), ANOTHER AGE	the Spanish word bouquet
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	60	Sacapul	Maya	LIKELY	INVENTED	a K'iche' town's name cut
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	61	Tamalte	Maya	UNPLACED		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	62	Uman	Maya	LIKELY	INVENTED	a town's name
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	63	Vukub	Maya	LIKELY	INVENTED	K'iche', seven
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	64	Xaman	Maya	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	65	Yaxche	Maya	LIKELY	INVENTED	the ceiba tree
+mesoamerican	src/data/namingData.js	mesoamerican.surnames	66	Zapote	Spanish	SURE	ANOTHER CULTURE'S (latin), ANOTHER AGE	the Spanish word of a fruit
+mesoamerican	src/data/namingData.js	mesoamerican.titles.mayor	0	Tlatoani	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.guild	0	Pochtecatl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.priest	0	Tlamacazqui	Nahua	SURE	FAITH	a priest of the old faith
+mesoamerican	src/data/namingData.js	mesoamerican.titles.guard	0	Cuachic	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.lord	0	Huey Tlatoani	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.lady	0	Cihuapilli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.merchant	0	Oztomecatl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.sage	0	Toltec	Nahua	SURE	INVENTED	a people's name
+mesoamerican	src/data/namingData.js	mesoamerican.titles.wizard	0	Nahualli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.inquisitor	0	Teohuatzin	Nahua	SURE	FAITH	a priest's title
+mesoamerican	src/data/namingData.js	mesoamerican.titles.master	0	Huehue	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.captain	0	Yaotequihua	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.archmage	0	Tlacatecolotl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.templar	0	Cuauhpilli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.harbor_master	0	Acaltequihua	Nahua	UNPLACED	INVENTED	
+mesoamerican	src/data/namingData.js	mesoamerican.titles.overseer	0	Calpisqui	Nahua	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.magistrate	0	Tecutli	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.clerk	0	Tlacuilo	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.healer	0	Ticitl	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.banker	0	Tlapaltepoztli	Nahua	UNPLACED	INVENTED	
+mesoamerican	src/data/namingData.js	mesoamerican.titles.guild_master	0	Huey Pochtecatl	Nahua	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.tax_collector	0	Calpixqui	Nahua	SURE		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.fence	0	Tecpan	Nahua	SURE	INVENTED	the word palace, not a person
+mesoamerican	src/data/namingData.js	mesoamerican.titles.smuggler	0	Xolotl	Nahua	SURE	FAITH, INVENTED	a god, not a person
+mesoamerican	src/data/namingData.js	mesoamerican.titles.council	0	Tlatocan	Nahua	SURE	INVENTED	the council itself, not a person
+mesoamerican	src/data/namingData.js	mesoamerican.titles.alchemist	0	Texoxqui	Nahua	LIKELY		
+mesoamerican	src/data/namingData.js	mesoamerican.titles.sorcerer	0	Nahualli	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.sovereign.town	0	Tlatoani	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.sovereign.city	0	Tlatoani	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.sovereign.metropolis	0	Huey Tlatoani	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.appointed.village	0	Calpixqui	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.appointed.town	0	Calpixqui	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.appointed.city	0	Calpixqui	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.appointed.metropolis	0	Calpixqui	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.headman.thorp	0	Calpullec	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.headman.hamlet	0	Calpullec	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.headman.village	0	Calpullec	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.headman.town	0	Calpullec	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.elders.thorp	male	Huehue	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.elders.thorp	female	Ilama	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.elders.hamlet	male	Huehue	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.elders.hamlet	female	Ilama	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.elders.village	male	Huehue	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.elders.village	female	Ilama	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.elders.town	male	Huehue	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.elders.town	female	Ilama	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.military.town	0	Tlacateccatl	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.military.city	0	Tlacateccatl	Nahua	SURE		
+mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.military.metropolis	0	Tlacateccatl	Nahua	SURE		
+mesoamerican	src/data/faceHonorifics.js	mesoamerican.the lord	0	Tlatoani	Nahua	SURE		
+mesoamerican	src/data/faceHonorifics.js	mesoamerican.the monarch	0	Huey Tlatoani	Nahua	SURE		
+mesoamerican	src/data/faceHonorifics.js	mesoamerican.the priest	0	Tlamacazqui	Nahua	SURE	FAITH	a priest of the old faith
