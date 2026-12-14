@@ -1041,7 +1041,9 @@ this unit's.
   2. `bar3PeopleTies` KEEP r2r-hamlet-5 ("Panteleimon Akropolites voted against Dionysios Chomatenos ..."): the vote
      line no longer prints in that town. WHAT COULD STAND: the same.
   The file: 2 of 12 red at the base (r2r-hamlet-10, r2r-hamlet-3), 4 of 12 here.
-- `greek.femaleNames`: next.
+- `greek.femaleNames`, 72 of 82 (`879e9ccb5`): 69 swaps and the three spares at 40, 46 and 72; index 17 stands. Thirteen
+  files run (two under `tests/security`, both whole on both trees); three cases moved, each a name, re-aimed
+  (`c6b9a3ab9`). Every other red of the thirteen is the base's own.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -1055,27 +1057,47 @@ this unit's.
 | `noCrossedTieOrGoal` (the nine births, index 581) | "Purigram" | "Purigrama" | the place word at index 29 |
 | `npcCardAllegianceHandler` (rr2s-city-under_siege+famine-rand-1) | "Pavlos Kyriadotes" | "Anytos Kyriadotes" | N-124 point 5: the signed men's name at index 44 |
 | `personRenameHeldForms` (the exemption's witness, dp-city-15) | "Panteleimon Nikerites" (the twins) | "Meletos Nikerites" (the twins stand) | the men's name at index 43 |
+| `styledTitleOnRows` (r2r-town-15; r2r-city-3) | "Kyriake Limniotes"; "Komnenou Kamytzes" | "Phano Limniotes"; "Kleonike Kamytzes" | N-124 point 5: the signed women's names at 37 and 80 |
+| `tailTies3Batch1` (r2r-town-35) | "Roxane Angelos" | "Nikesipolis Angelos" | the women's name at 55 |
 | `tests/data/namingSignedSwaps.test.js` (new, this seat's own) | | the cells after, a case a list | N-124 point 5 (a): one pin of the cells after |
+
+## THE CLOSE (NAME FORMS BUILD 7)
+
+CLOSED AT ITS LINE at about 08:55 UTC, by its own estimate of about 280,000 against its line of 300,000, after N-124 point
+5's three lists: the Norse-inspired row whole (its forms, the "-ar" table, some fifty authored bynames searched one by one,
+its guarantee's cases red first, the proofs over births) would cross it. Pushed: step 1 (by message), unit 3 (`84da75311`),
+the three lists (`583159f33`, `68cf7b441`, `879e9ccb5`) with their re-pins (`e9b012e5a`, `e1c63e552`, `c6b9a3ab9`), and this
+STATE. The record read at `b0f61920c` before the close (N-126 the newest): N-125 point 7 records unit 3; N-126 point 4 (c)
+gives this lane the first research lane's peoples, after the three lists; no entry yet rules the two rows above.
 
 ## RESUME PLAN (NAME FORMS BUILD 7's, current: a successor starts here alone)
 
 The lane holds the join at merge 24 (`2aeec9fa90fa`). Read COMMON, your start file, this STATE whole, N-122 point 4, N-123
-and every newer entry naming this lane. Scratch is lost: remake a clean base worktree outside the repository and, for
-births, a probe run through a scratch vitest config (`mergeConfig` of the tree's `vite.config.js`, imported by its path;
-`test.include` the probe's own path; vite imported from `node_modules/vite/dist/node/index.js`). THE NAMED FILES are the 46
-and `doorFormsWithheld`; at this tip 13 red (NAME FORMS BUILD 6's 16 less the three files above, now whole). THE EDGE GUARD
-(N-120 point 2 (b)) before a push that changes an import under `src`.
-1. UNITS 2 AND 3 ARE BUILT. The three rows of N-57 point 4 (a): (1) waits for the join's one signing; (2) and (3) built.
-1a. N-124 POINT 5: `south_asian.settlementSuffixes` and `greek.maleNames` built; `greek.femaleNames` next if not marked built
-   above (72 cells: 69 swaps and the three spares at 40, 46, 72; index 17 stands), the same way: a clean worktree at the
-   last pushed tip beside the tree, the test files that name the old names run by name on both, the new reds alone
-   re-aimed or named. THE CHAIR'S WORD ON THE TWO ROWS ABOVE first, if given. The guard's rows (N-124 point 5 (b)) ride
-   with the Greek-inspired row of the name forms.
-2. THE ROWS, ONE CULTURE A COMMIT: the Norse-, then the Latin-inspired, then the Celtic-, the Slavic- and the Greek-inspired,
-   as start file 6's unit 5 words them, each with its guarantee's cases red first, the family's reader
+to N-126 and every newer entry naming this lane. Scratch is lost: remake a clean base worktree outside the repository at the
+lane's tip (`git worktree add --detach`, `node_modules` linked) and, for births, a probe run through a scratch vitest config
+(`mergeConfig` of the tree's `vite.config.js`, imported by path, vite from `node_modules/vite/dist/node/index.js`;
+`test.include` the probe's own path; the probe imports the tree by `PROBE_ROOT`; write results to a file, since the
+console is silenced). THE NAMED FILES are the 46 and `doorFormsWithheld`; at this tip 13 files red by reckoning (NAME FORMS BUILD
+6's 16, less the three of unit 3, now whole; `bar3PeopleTies` among the 13, now 4 of 12 by rows 1 and 2 above). THIS SEAT
+DID NOT RUN THE 46 WHOLE: it ran by name only the files each unit touched, base beside tree (N-96 (d)). THE EDGE GUARD (N-120 point 2 (b))
+before a push that changes an import under `src`. HOW A LIST'S MOVES ARE FOUND: grep the tests for the old names, run each
+file found by name on the clean worktree and on the tree; the new reds alone are the unit's; a red under `tests/security` is
+a STOP.
+1. THE CHAIR'S WORD ON THE TWO ROWS of `bar3PeopleTies` above (r2r-hamlet-12's slot; KEEP r2r-hamlet-5), each a commit of
+   its own within its ruling.
+2. THE ROWS, ONE CULTURE A COMMIT: the Norse-, then the Latin-inspired, then the Celtic-, the Slavic- and the
+   Greek-inspired, as start file 6's unit 5 words them, each with its guarantee's cases red first and the family's reader
    (`familyNameOfForms`) among the readers proven; drawn only from the entries `PEOPLES.tsv` (on
    `lane/peoples-count-2026-12-14`) marks as that people's own; ten people a tier old beside new. THE NORSE-INSPIRED ROW:
    NAME FORMS MEASURE 1's REPORT (on `lane/name-forms-measure-2026-12-13`, its Norse-inspired section) as N-18 point 5,
-   N-25 point 4, N-26 point 6 and N-27 point 4 amend it. A row moves dp-thorp-5200 only if it is Germanic-inspired; the
-   other three births above are of the rows to come.
-3. A PEOPLE'S RESEARCHED ENTRIES ARE BUILT IN ONLY WHERE A NEWER ENTRY SAYS THEY STAND AFTER THE SECOND READING.
+   N-25 point 4 (one name alone one in five at every standing but the countryfolk; the noble's byname one in four; the
+   mother's name one in a hundred; the "-ar" names as data, the whole list's endings printed in one table as its proof;
+   "-u" for a woman's name in "-a"; no "of the Fjords"; "the Poetess" rarely), N-26 point 6 (the ruler a byname, no
+   number; the mark rare) and N-27 point 4 (the endings "-endr", "-fredr", "-gautr", "-vardr", "-vidr" take "-ar") amend
+   it. Every authored byname searched for a modern derogatory sense first (N-25 point 9: at most 200 searches a turn).
+   THE FIRST RESEARCH LANE'S PEOPLES (N-126 point 4 (c)): built from `b046a89f8cded92e046118a820d4244652ea5582` with that
+   entry's (b) fourteen, each with its culture's row, in this order; the Mongols' wait. The Greek-inspired row carries the
+   guard's rows (N-124 point 5 (b): the swaps marked POINT 4 in LISTS CHECK 1's file, and the seven whole names of N-41
+   point 7 (e)). A row moves dp-thorp-5200 only if it is Germanic-inspired; of the other births that hold unit 3's shape,
+   dp-thorp-1163 is Latin-inspired, dp-hamlet-2254 Celtic-inspired, dp-hamlet-3874 Slavic-inspired.
+3. THE SECOND RESEARCH LANE'S PEOPLES only where a newer entry says they stand after the second reading.
