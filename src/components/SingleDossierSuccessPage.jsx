@@ -215,7 +215,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
   // THE TAB SAYS WHAT THE PAGE SAYS (P6, 2026-12-06): it read "Purchase Complete"
   // over "We couldn’t verify this dossier". Each state's own heading is its title.
   const stateTitle = {
-    failed: 'We couldn’t verify this dossier',
+    failed: 'This dossier could not be verified',
     retryable: 'Still confirming your purchase',
     checking: 'Confirming your purchase',
     verified: 'Your dossier is ready',
@@ -251,7 +251,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         <h1 style={{
           margin: `${SP.md}px 0 0`, fontFamily: serif_, fontSize: FS.xxl, color: INK,
         }}>
-          We couldn’t verify this dossier
+          This dossier could not be verified
         </h1>
         <p style={{
           margin: `${SP.sm}px auto 0`, maxWidth: 420,

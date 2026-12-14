@@ -14,7 +14,8 @@ name. NO HELPERS: no agent is started inside this session.
 | 2 | the pricing page's one clause (N-119: the words lose "or deleted"), and the same promise wherever else a person reads it | DONE `5dda4f209` |
 | 3 | the four rows of N-112 point 3 (b) (iii) | DONE `0c7e3394b` |
 | 4 | the Compendium's operations | DONE `bdb9065f8` |
-| 5 | the close | DONE (this commit): `PLAIN REST 3 BUILT`, its tip the commit that carries this line |
+| 5 | the close | DONE `a776e52e8` (`PLAIN REST 3 BUILT a776e52e8`) |
+| 6 | after the close, the chair's message of 07:14 UTC: (1) the lane's own `proseNumerics` row; (2) the heading "We couldn't verify this dossier" | DONE (this commit); the close stands again at this commit |
 
 ## UNIT 2: A FROZEN SAVE IS EXPORTED, NOT DELETED (N-119 point 4 (c))
 
@@ -122,8 +123,8 @@ name. NO HELPERS: no agent is started inside this session.
   - a Delete on a frozen save: N-119 named it to the owner as an optional follow-up;
   - the Privacy page's "You can delete settlements ... at any time": a legal page beyond the ruled clause (N-112
     point 3 (b) (i)), for the owner's lawyer;
-  - the page after a payment: its heading "We couldn't verify this dossier", "Checking the paid Stripe session before
-    preparing the PDF.", "Thanks for backing the work.": not among the four rows;
+  - the page after a payment: "Checking the paid Stripe session before preparing the PDF.", "Thanks for backing the
+    work.": not among the four rows (its heading was built after the close, by the chair's word);
   - the 80 closed doors' operations in the Compendium: ruling (c), listed to the chair;
   - the dead `authBlurb.freeBody` ("Generate any size ..."): dead copy, PLAIN BUILD 4's RESUME PLAN;
   - THE SEVEN SENTENCES ON WHAT A SHARE SHOWS, HIDES OR COPIES: the chair's word did not reach this seat.
@@ -136,12 +137,34 @@ name. NO HELPERS: no agent is started inside this session.
 - READ ON THE RECORD at the close (07:20 UTC, `a91ad4864`): N-121 point 6 reads unit 2: IT STANDS; the Privacy page's
   "delete at any time" goes to the owner with his lawyer's list.
 
+## AFTER THE CLOSE: THE CHAIR'S MESSAGES OF 07:05 AND 07:14 UTC (read at 07:23 UTC, after the close), BUILT
+
+- 07:05 UTC: unit 2 STANDS (the Privacy sentence and the hash's re-aim); the Privacy page's "delete at any time" goes
+  to the owner with his lawyer's list: nothing more of that page is touched. The edge guard is a rule (N-120 point 2
+  (b)). Asked nothing.
+- 07:14 UTC point 1, THE LANE'S OWN `proseNumerics` ROW, CLASSED FIRST: `StructuredCampaignReconciliation.jsx` line
+  402 printed the import's limit as `{Math.round(MAX_IMPORT_BYTES / (1024 * 1024))}` (PLAIN REST 1's unit 5,
+  `48f75e3439`): the guard classes a rounding call as a float interpolation (`proseNumericsWalk.js`,
+  `isNumericFormattingCall`). THE GUARD'S OWN FORM ADMITS a bare named constant: the figure is now a module constant
+  of the same file, `MAX_IMPORT_MEGABYTES`, drawn from `MAX_IMPORT_BYTES`, and the line prints
+  `{MAX_IMPORT_MEGABYTES}`. No import moved; no register row moved; the printed line is the same ("up to 32 MB").
+  RED FIRST: the row present at `a776e52e8` (live 188, floatInterpolation 129); after, the row gone (187, 128). The
+  rest of `proseNumerics`' red (the rows of `Devices.jsx` and `LookPeople.jsx`, the shifted lines, and the committed
+  baseline's 184 against its ceiling 181) is the join's, not this lane's. `campaignImportPanel`, `wordsBuildC.pins`,
+  `proseMoveGrammar.walker` green; the edge guard the base's 2 of 3, no edge added.
+- 07:14 UTC point 2, THE HEADING: "We couldn’t verify this dossier" (the app's "we") to "This dossier could not be
+  verified", in the heading and the tab's title alike (each state's heading is its title); the support card below
+  keeps the remedy. Its pin in `tests/ui/checkoutTitleContract.test.jsx` re-aimed (SIGNED BY THE SEAT). The success
+  page's holders by name: 31 of 31 after the re-aim, `styleLaw.walker` among them.
+
 ## SIGNED BY THE SEAT (N-96), PLAIN REST 3
 
 | file | old | new | cause |
 |---|---|---|---|
 | `tests/components/sellingDoors.test.jsx` | TODAY: "... The rest can be exported or deleted for {retentionMonths} months ..." | "... The rest can be exported for {retentionMonths} months ..." | unit 2: the sentence the chair ruled (N-119 point 4 (c)) |
 | `tests/copy/pins/legal-privacy.txt` | line 28: "... Export or delete them during that window ..." | "... Export them during that window ..." | unit 2: the same cure, the same promise |
+| `tests/ui/checkoutTitleContract.test.jsx` | the heading 'We couldn’t verify this dossier' | 'This dossier could not be verified' | the chair's message of 07:14 UTC point 2 |
+| `src/components/settlements/StructuredCampaignReconciliation.jsx` | the limit printed by `Math.round(...)` (a `proseNumerics` row) | a named constant of the file, the same figure | the chair's message of 07:14 UTC point 1: the guard's own form |
 | `tests/design/legalLinkInk.test.jsx` | Privacy's text hash `bafdeb5d...cc45` (red at the base) | `e341d1c2...ad69`, with a note naming both ruled sentences | a pin of the legal text re-aimed to the two sentences the chair ruled (PLAIN REST 1's of 04:05 UTC; N-119's); no other character moved since the hash was taken |
 
 ## FOR THE JOINER, BY FILE (every file outside docs this seat changed)
@@ -156,6 +179,8 @@ name. NO HELPERS: no agent is started inside this session.
 | `src/components/SingleDossierSuccessPage.jsx` | the support card's remedy; the still confirming card's sentence |
 | `src/store/operationRegistry.js` | 27 operations' words (27 descriptions, one name) |
 | `src/domain/compendium/generated/compendiumData.generated.js` | made again from the registry: the same 27 lines |
+| `src/components/settlements/StructuredCampaignReconciliation.jsx` | the import's limit read from a named constant of the file |
+| `src/components/SingleDossierSuccessPage.jsx` (again), `tests/ui/checkoutTitleContract.test.jsx` | the heading and its pin |
 
 ## RESUME PLAN (PLAIN REST 3; kept current; for a successor on another account, from this file alone)
 

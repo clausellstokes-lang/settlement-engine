@@ -345,3 +345,14 @@ Each card shows an operation's name and one plain sentence of what it does. What
 | Toggle a trade good | Turns one trade good on or off in the generation settings. | Turns one trade good on or off in the forge's settings. |
 | Toggle a service | Turns one service on or off in the generation settings. | Turns one service on or off in the forge's settings. |
 | Reset every toggle | Restores all generation choices to their defaults. | Restores all of the forge's choices to their defaults. |
+
+## THE PAGE AFTER A PAYMENT, ITS HEADING (the chair's message of 07:14 UTC point 2; N-90 (c), the app's "we")
+
+| where | old | new |
+|---|---|---|
+| the dossier could not be verified, the heading and the tab's title | We couldn’t verify this dossier | This dossier could not be verified |
+
+## THE IMPORT'S LIMIT (the chair's message of 07:14 UTC point 1)
+
+No sentence moved: "Structured SettlementForge JSON only, up to 32 MB." prints as before; its figure is now read from
+one named constant.
