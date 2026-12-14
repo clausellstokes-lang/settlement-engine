@@ -56,7 +56,7 @@ import { normalizeSettlement } from '../domain/normalizeSettlement.js';
 import { buildPrintProse } from '../domain/display/stateProse/printProse.js';
 // THE CARDS' QUOTES (S-G1, G1-5), the same: the voices' plan and its lines load with this module (itself reached only by
 // dynamic import, so never on the first paint: tests/build/voicesLinesLazy.test.js), and the worker gets strings.
-import { printedQuotesOf, rootsLineOf, bondLineOf } from '../domain/voices/voicePlan.js'; import { personCardId } from '../domain/voices/cardIds.js'; // PRINTED MEASURE 1: the two lines
+import { printedQuotesOf, rootsLineOf, bondLineOf } from '../domain/voices/voicePlan.js'; import { personCardId } from '../domain/voices/cardIds.js'; import { townRumorWordsOf } from '../domain/rumors/rumorWords.js'; // PRINTED MEASURE 1: the two lines and the rumors
 import { printRecordOf } from '../domain/display/printRecord.js'; // SURVEY S-A-2
 import { governanceStressTypesOf } from '../domain/display/governanceAccount.js';
 import { resolvePrimaryStress } from '../generators/stressPriority.js';
@@ -351,6 +351,16 @@ export async function generateSettlementPDF(settlement, options = {}) {
   } catch {
     cardLines = null;
   }
+  // THE TOWN'S OWN RUMORS (N-145 point 5 (a)): every rumor the maker's tab shows, as it words it, with the tab's fold (its
+  // kind, what is so, the card), as plain strings for the worker. A throw prints no chapter.
+  let townRumors;
+  try {
+    townRumors = townRumorWordsOf(normalizedSettlement).map((w) => ({
+      telling: w.telling, heard: w.heard, kind: w.kind, so: w.so, card: { tab: w.card.tab, name: w.card.name },
+    }));
+  } catch {
+    townRumors = null;
+  }
 
   const props = {
     settlement: normalizedSettlement,
@@ -379,6 +389,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
     primaryStress: resolvePrimaryStress(governanceStressTypesOf(normalizedSettlement)),
     voiceQuotes,
     cardLines,
+    townRumors,
     // THE DM'S RITES FOR THE TRADITIONS CHAPTER (POINT 128 U3 (b)): in an unlit town the chapter prints ONLY these, the
     // same library the quotes plan with above. Plain rows (structured-cloneable for the worker); null when none.
     customTraditions: customRitesForPrint(customTraditions),

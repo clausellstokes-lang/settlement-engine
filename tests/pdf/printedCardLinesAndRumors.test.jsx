@@ -7,8 +7,11 @@
  * the document's element tree is walked as the PDF's own tests walk a chapter (every function component executed).
  *   1. THE TWO LINES: every person card the Canon Dossier prints carries the roots' line and the bond's line the maker's
  *      page prints for that person (`rootsLineOf`, `bondLineOf`), letter for letter, or none.
- *   3. THE VARIANTS: the Timeline Packet and the Campaign State print no such line.
- *   4. THE WORKER CARRIES NO TABLE: the render worker's closure reaches neither line's module.
+ *   2. THE CHAPTER OF RUMORS: every rumor the maker's tab shows (`townRumorWordsOf`) stands in the chapter headed
+ *      "Rumors in <town>", in the tab's order, with its telling, where it is heard, and the tab's fold: "DM truth",
+ *      "<kind>. <what is so>", "<tab>: <card>"; the contents carry the same head; a town with none has no chapter.
+ *   3. THE VARIANTS: the Timeline Packet and the Campaign State print no such line and no rumor.
+ *   4. THE WORKER CARRIES NO TABLE: the render worker's closure reaches neither line's module and nothing of the rumors.
  */
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { dirname, join } from 'node:path';
@@ -26,6 +29,7 @@ vi.mock('@react-pdf/renderer', async (o) => ({
 import { generateSettlementPDF } from '../../src/utils/generateSettlementPDF.js';
 import { rootsLineOf } from '../../src/domain/voices/roots.js';
 import { bondLineOf } from '../../src/domain/voices/bonds.js';
+import { townRumorWordsOf } from '../../src/domain/rumors/rumorWords.js';
 import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
@@ -92,9 +96,35 @@ describe('the printed dossier: the two lines of a person card', () => {
     expect(withBond).toBeGreaterThan(0);
   }, 300_000);
 
-  it('3. the Timeline Packet and the Campaign State print no roots\' line and no bond\'s line', async () => {
+  it('2. the Canon Dossier holds the chapter "Rumors in <town>": every rumor of the maker\'s tab, in its order, with the tab\'s fold', async () => {
+    let rumors = 0;
     for (const { seed, s } of towns) {
-      const every = new Set((s.npcs || []).flatMap((/** @type {any} */ n) => [rootsLineOf(s, n), bondLineOf(s, n)]).filter(Boolean));
+      const words = townRumorWordsOf(s);
+      const doc = await printed(s, 'canon_dossier');
+      const chapters = find(doc, (n) => typeof n.type === 'function' && n.type.name === 'TownRumors');
+      const head = `Rumors in ${s.name}`;
+      if (!words.length) { expect(chapters, `${seed}: no rumor, no chapter`).toEqual([]); continue; }
+      expect(chapters.length, `${seed}: one chapter`).toBe(1);
+      const said = texts(chapters[0]).join('');
+      expect(said.startsWith(head) || said.includes(head), `${seed}: the chapter's head`).toBe(true);
+      expect(texts(doc).filter((t) => t === head).length, `${seed}: the head in the contents and on the chapter`).toBeGreaterThanOrEqual(2);
+      let at = 0;
+      for (const w of words) {
+        for (const part of [w.telling, w.heard, 'DM truth', `${w.kind}. ${w.so}`, `${w.card.tab}: ${w.card.name}`]) {
+          const i = said.indexOf(part, at);
+          expect(i, `${seed}: "${part}" in its place`).toBeGreaterThanOrEqual(0);
+          at = i + part.length;
+        }
+        rumors += 1;
+      }
+    }
+    expect(rumors).toBeGreaterThan(5);
+  }, 300_000);
+
+  it('3. the Timeline Packet and the Campaign State print no roots\' line, no bond\'s line and no rumor', async () => {
+    for (const { seed, s } of towns) {
+      const every = new Set([...(s.npcs || []).flatMap((/** @type {any} */ n) => [rootsLineOf(s, n), bondLineOf(s, n)]),
+        ...townRumorWordsOf(s).flatMap((w) => [w.telling, w.heard])].filter(Boolean));
       for (const variant of ['timeline_packet', 'campaign_state']) {
         const said = texts(await printed(s, variant));
         expect(said.filter((t) => every.has(t)), `${seed} ${variant}`).toEqual([]);
@@ -104,12 +134,13 @@ describe('the printed dossier: the two lines of a person card', () => {
 });
 
 describe('the PDF render worker carries no table of the printed lines', () => {
-  it('4. its closure reaches neither line\'s module', () => {
+  it('4. its closure reaches neither line\'s module and nothing of the rumors', () => {
     const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
     const { seen } = importClosure([join(ROOT, 'src/utils/pdfRender.worker.js')], FOLLOW_ALL);
     expect(seen.has(join(ROOT, 'src/pdf/SettlementPDF.jsx')), 'the walk reaches the document').toBe(true);
     const bad = [...seen].map((f) => f.slice(ROOT.length + 1).replace(/\\/g, '/'))
-      .filter((f) => f === 'src/domain/voices/roots.js' || f === 'src/domain/voices/bonds.js');
+      .filter((f) => f === 'src/domain/voices/roots.js' || f === 'src/domain/voices/bonds.js'
+        || f.startsWith('src/domain/rumors/') || f.startsWith('src/data/rumors/'));
     expect(bad).toEqual([]);
   });
 });

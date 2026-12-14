@@ -13,8 +13,8 @@ STATE LINE: branch `lane/printed-measure-2026-12-14`; the report at `5f71dec6e62
 
 | unit | status |
 |---|---|
-| (i) the two lines on the cards | BUILT (this commit). See below |
-| (ii) the chapter "Rumors in <town>" | NEXT |
+| (i) the two lines on the cards | BUILT, pushed `e48072d97`. See below |
+| (ii) the chapter "Rumors in <town>" | BUILT (this commit). See below |
 | (iii) case 5, the guarantee for readers | after (ii) |
 
 ### UNIT (i), THE TWO LINES (written 17:39 UTC)
@@ -41,6 +41,37 @@ STATE LINE: branch `lane/printed-measure-2026-12-14`; the report at `5f71dec6e62
   `tests/pdf/pdfFieldManifest.walker.test.js` (35 cases).
 - NO GOLDEN, NO CEILING, NO STORED PICTURE MOVED. Nothing passes through the view model.
 
+### UNIT (ii), THE CHAPTER (written 17:54 UTC)
+
+- THE CURE. `src/utils/generateSettlementPDF.js` builds `townRumors` beside `cardLines`: every rumor of
+  `townRumorWordsOf` (the tab's own function), as `{ telling, heard, kind, so, card: { tab, name } }` plain strings; a
+  throw prints no chapter. `src/pdf/variants.js` gains the row `rumors`: Draft Brief and Canon Dossier true, Timeline
+  Packet and Campaign State false. `src/pdf/SettlementPDF.jsx` prints the new section `src/pdf/sections/TownRumors.jsx`
+  after History & Founding, where the row holds and a rumor stands; the contents gain the row with the same words. The
+  section: the band headed "Rumors in <town>" (the tab's label), no headline sentence; one block a rumor, in the tab's
+  order: the telling; where it is heard; "DM truth"; "<kind>." and what is so; "<tab>: <card>".
+- THE CASES: 2. the chapter holds every rumor of the tab in its order with the fold's words, and the head stands in the
+  contents and on the chapter: RED at unit (i)'s tip ("one chapter: expected +0 to be 1"), GREEN with the cure. 3.
+  widened to the rumors' tellings and places: green; PLANT, Campaign State's `rumors` set true: RED; taken out, sha256
+  of `src/pdf/variants.js` `a7e8de74...a108` equal. 4. widened to `src/domain/rumors/` and `src/data/rumors/`: green;
+  PLANT, an import of `rumorWords.js` at the head of the section: RED; taken out, sha256 of `TownRumors.jsx`
+  `7b05294c...bb74` equal.
+- RUN BY NAME (31 files: the PDF suite's files that name the document, its variants or its entry; the export
+  controls' components; the build's PDF and voices guards; the edge guard; the view model's golden): 30 GREEN. ONE
+  RED, NOT THIS SEAT'S: `tests/lint/writerReach.walker.test.js`, 9 of 52 cases, RED THE SAME ON THE JOIN'S BASE
+  `4fca7c8dc6f9` (run in a scratch worktree, 9 failed, 43 passed): its frozen register's counts and digest. Not
+  repaired here (CLAUDE.md: no unrelated gate is repaired); told to the chair.
+- NO GOLDEN MOVED: the view model's golden is green; nothing passes through the view model.
+
+### WORDS A READER WILL SEE, OLD BESIDE NEW (COMMON point 9), the maker's own document alone
+
+| where | old | new |
+|---|---|---|
+| a Notable NPCs card, above its quote | (nothing) | the card's roots' line and bond's line, the page's own words |
+| the contents, after History & Founding | (nothing) | "18 Rumors in <town>" |
+| the contents and the chapters' bands | "18 Faith & War", "19 Timeline", "20 AI Appendix" | "19 Faith & War", "20 Timeline", "21 AI Appendix" |
+| a new chapter after History & Founding | (nothing) | the band "18 Rumors in <town>"; a block a rumor: telling, where heard, "DM truth", "<kind>. <what is so>", "<tab>: <card>" |
+
 ## SIGNED BY THE SEAT (N-96)
 
 - The print twin `CardRoots` stands in `src/pdf/primitives/CardVoice.jsx` beside the quote's twin, as the screen's
@@ -48,6 +79,9 @@ STATE LINE: branch `lane/printed-measure-2026-12-14`; the report at `5f71dec6e62
   new primitive file, and it mirrors the screen.
 - The cases 1, 3 and 4 stand in one new test file under `tests/pdf/`; case 4 there rather than in
   `tests/build/pdfWorkerNoVoices.test.js`, so that no existing test file is edited.
+- The contents' and bands' numbers of the three chapters after the new one move by one (signed in advance by the
+  chair, plan (g)); no test pinned them.
+- The chapter's band carries no `sub` and no headline sentence: the tab's section has none (N-90).
 - From the report: the tool kept in this folder; the field normalized as a save; the chapter's place by the tabs'
   order.
 
@@ -61,7 +95,7 @@ Nothing yet.
    record and read T-7 and every entry naming PRINTED MEASURE. `npm ci`.
 2. Check out `lane/printed-measure-2026-12-14` at its remote tip; run `tests/pdf/printedCardLinesAndRumors.test.jsx`
    by name: green is the base of the next unit.
-3. UNIT (ii), THE CHAPTER: case 2 written red first in the same test file (every rumor the maker's tab shows,
+3. UNIT (ii) IS BUILT; what follows is how it was built, for a reader. THE CHAPTER: case 2 written red first in the same test file (every rumor the maker's tab shows,
    `townRumorWordsOf`, stands in the chapter with its telling, where it is heard, "DM truth", "<kind>. <so>" and
    "<tab>: <name>", in the tab's order; a town with none has no chapter and no contents row); then the cure: the caller
    builds the rumors' words as plain strings beside `cardLines`; a new section `src/pdf/sections/TownRumors.jsx`
