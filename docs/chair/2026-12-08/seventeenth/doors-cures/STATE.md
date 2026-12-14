@@ -1720,6 +1720,49 @@ FOR THE OWNER, old beside new (while the Realm is closed; opened, the old return
 FOR THE JOINER: `src/components/howto/AboutManifesto.jsx`; `tests/components/doorsGuideAboutManifesto.test.jsx`;
 `tests/helpers/doorSites/works.js`.
 
+## (j) ROW 5, ONE LINE MORE: THE SERVER'S GALLERY SENTENCE (the chair's ruling of 00:58 UTC, read at 01:01 UTC): BUILT
+
+THE RULING, by message after this seat's first close was pushed: `api/_metaShell.js`, the sentence the server gives a
+link's preview of the bare Gallery, takes the Gallery's ruled line letter for letter; that one sentence and nothing
+else of the file; the arm of row 5 reads it, red first, one plant; the table gains its row; any other sentence of the
+file that names a closed thing listed, not built.
+
+THE GUARANTEE: WHILE BOTH SHARE DOORS ARE CLOSED THE SERVER'S HEAD FOR THE BARE GALLERY SAYS "Browse settlements shared
+by the SettlementForge community." Either share door opened by the one helper: its own sentence of today, to the
+character.
+
+THE CURE: `api/_metaShell.js:84`, the one sentence, asks the registry on its own line (`buildMetaForKind`, kind
+`gallery-index`); the registry's import at the file's end (a leaf that imports nothing; `api/_galleryMeta.js` already
+imports from `src/`), so no cited line moves. Nothing else of the file moves. NO OTHER SENTENCE OF THE FILE NAMES A
+CLOSED THING: its one other served words are the title "Gallery · SettlementForge"; the unlisted card is built in
+`api/_galleryMeta.js`, not this file. Nothing under `supabase`; no deploy.
+
+THE ARM: `tests/lib/doorsCuresSearchLines.test.js`, the server's sentence read beside the three lines in its three
+line rows (closed: the ruled Gallery line; the Realm opened: still closed; each share door opened alone: today's).
+RED FIRST (CONFIRMED): at the arm's commit 483d46ec6c, before the cure, 2 failed (the closed rows), 4 passed. AT THE
+TIP: 6 of 6. PLANT 48 (CONFIRMED): the sentence asks the shared maps' door alone; RED 1 of 6; `_metaShell.js` equal by
+sha256 after (c15c16b4128a6b30).
+
+THE TABLE'S ROW, A CHOICE OF READING (SIGNED BY THE SEAT, N-96 (b)): the door sites' tables hold files under `src/`
+alone (`doorSites.walker`, its third rule, reds on any row elsewhere), so a row naming `api/_metaShell.js` cannot stand
+without changing a guard. The row is this section and the doors' table in this file (row 5 now names four lines); no
+row of `tests/helpers/doorSites/` is added. The chair may rule otherwise at the close.
+
+THE RUNS, by name: the arm; `doorSites.walker`; `layerBoundaries`; `negativeAssertionAnchor.walker`;
+`presumedThings.walker`; and every test naming `_metaShell`, `meta-shell` or `api/` by search (`metaShell`, `routes`,
+`sitemap`, `prerenderRoutes`, `injectGalleryMeta`, `terrainReadSingleSource`, `postDeployVerify`, `baseStateCapsule`,
+`cspReportSinkCap`, `cspHeaderShape`). 15 files, 227 passed, 6 skipped (the files' own), 3 failed, all the base's
+(`doorSites.walker`, the two DefenseTab and DefenseSecurity files; `presumedThings.walker` ARM 1's two cases). eslint on
+the two changed files: clean.
+
+FOR THE OWNER, old beside new (while both share doors are closed; either opened, the old returns):
+
+| where a person meets it | old | new |
+|---|---|---|
+| a link's preview of the Gallery, as the server gives it | "Browse living settlements and realms shared by the SettlementForge community." | "Browse settlements shared by the SettlementForge community." |
+
+FOR THE JOINER: `api/_metaShell.js`; `tests/lib/doorsCuresSearchLines.test.js`.
+
 ## SIGNED BY THE SEAT (N-96), DOORS 29
 
 | file | old | new | cause |
@@ -1728,7 +1771,8 @@ FOR THE JOINER: `src/components/howto/AboutManifesto.jsx`; `tests/components/doo
 | `tests/helpers/doorSites/works.js` | 20 rows | 21 rows | one row for `src/components/howto/AboutManifesto.jsx`'s Realm mark ((g)); the file's row in `guide.js` stands |
 | `tests/components/doorsGuideAboutManifesto.test.jsx` | the custom content mark is the page's only mark; with custom content opened, no mark on the page | the page's marks are exactly that mark and the Realm's; with custom content opened, exactly the Realm's | a count that moves by exactly the one mark (g) adds |
 | `src/components/howto/AboutManifesto.jsx` (a choice of form) | the mark on the last sentence's line, no comment | the mark on its own line under one comment line, as the page's custom content mark stands; lines after :254 move by two | the page's own precedent; no citation of those lines stands outside history |
-| (j)'s scope (a choice of reading) | the three ruled lines, or those and the server's own Gallery sentence | the three ruled lines only; the server's sentence (`api/_metaShell.js:84`) named and sent to the chair | the start file's "you add no word of your own" |
+| (j)'s scope (a choice of reading) | the three ruled lines, or those and the server's own Gallery sentence | the three ruled lines only; the server's sentence named and sent to the chair | the start file's "you add no word of your own"; SUPERSEDED by the chair's ruling of 00:58 UTC: built (section above) |
+| the server's sentence's table row (a choice of reading) | a row in `tests/helpers/doorSites/` | the row is the section above and the doors' table here; no helper row | the walker holds rows to files under `src/` |
 
 ## FOR THE OWNER'S SIGNING (DOORS 29)
 
@@ -1739,8 +1783,9 @@ FOR THE JOINER: `src/components/howto/AboutManifesto.jsx`; `tests/components/doo
 ## CLOSE (DOORS 29)
 
 DOORS 29 CLOSES WHOLE, its start file's order done: step 1 (the base); (j) row 5, the three search lines (arm
-`b8b13cde7d`, cure `97119ea27006`); (g) U1, the About paragraph's mark (arm `b3c3489247`, cure `2162620f8ec5`); this
-close. Plants 42 to 47 each red, each file equal after. Nothing taken again; no golden, no stored figure, no stored
+`b8b13cde7d`, cure `97119ea27006`); (g) U1, the About paragraph's mark (arm `b3c3489247`, cure `2162620f8ec5`); a
+first close (`557d4cc0852f`); then the chair's ruling of 00:58 UTC, row 5's server sentence (arm `483d46ec6c`, its cure
+in this close's commit); this close, amended. Plants 42 to 48 each red, each file equal after. Nothing taken again; no golden, no stored figure, no stored
 setting, no test skipped or weakened.
 
 THE LANE'S STANDING REDS AT THIS TIP, all the base's, none cured, none added (DOORS 28's eight, taken as named and not
@@ -1754,6 +1799,7 @@ surfaces this seat changed (a page's head, the About page are no town's reader p
 FOR THE JOINER. The join merged this lane at `bda96c8b2d84`. Since then, DOORS 28 and DOORS 29 changed, outside
 `docs/`: `src/pdf/variants.js`; `src/components/gallery/galleryUtils.js`; `src/components/gallery/GallerySidebar.jsx`;
 `src/lib/gallery.js`; `src/lib/pricingMoments.js`; `src/lib/seo.js`; `src/components/howto/AboutManifesto.jsx`;
+`api/_metaShell.js`;
 `tests/helpers/doorSites/works.js` (five rows); `tests/lib/gallery.test.js`;
 `tests/components/doorsGuideAboutManifesto.test.jsx`; and six new arms (`doorsCuresExportPicker`,
 `doorsCuresGalleryFilters`, `doorsCuresPricingMoments`, `doorsCuresSearchLines`, `doorsCuresAboutCausal`, each
@@ -1780,13 +1826,14 @@ door is closed; when the door opens, the old returns.
 | the card after a town is first made canon | "Cartographer adds editing after generation, the living realm, and unlimited export. Everything else works the same on the free tier." | "Cartographer adds editing after generation and unlimited export. Everything else works the same on the free tier." |
 | a search result or link preview for the Guide | "How to use SettlementForge, from a first town to the living world, with a reference and the common questions." | "How to use SettlementForge from a first town on, with a reference and the common questions." |
 | a search result or link preview for the Gallery, as the app sets it | "Browse settlements and realms shared by the SettlementForge community." | "Browse settlements shared by the SettlementForge community." |
+| a link's preview of the Gallery, as the server gives it | "Browse living settlements and realms shared by the SettlementForge community." | "Browse settlements shared by the SettlementForge community." |
 | every page without its own line, and the site's description that search engines read on every page | "Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running." | "Living tabletop-RPG settlements with economies, factions, NPCs and history." |
 | the About page, the paragraph "The causal variables" (ending "That loop is why the war layer ends its own wars.") | no mark | the same words, then "Under development" in gold italic |
 
 RESUME PLAN (for a successor, alone): the start file's order is done. NAMED, NOT BUILT, unless the chair rules
-otherwise: (d) U5, (h) row 4, (e) row 7, (f) row 9 (N-101 point 5: it stays named), the pictures; and the server's own
-Gallery sentence for a scraper (`api/_metaShell.js:84`), sent to the chair, on no table. A successor builds only a unit
-the chair names, from this tip.
+otherwise: (d) U5, (h) row 4, (e) row 7, (f) row 9 (N-101 point 5: it stays named), the pictures. The server's
+Gallery sentence is built (the chair's ruling of 00:58 UTC). A successor builds only a unit the chair names, from this
+tip.
 
-DOORS 29 BUILT, its tip the commit that carries this section; closed by `date -u` 00:57 UTC on 2026-12-14. No pull
+DOORS 29 BUILT, its tip the commit that carries this section; closed by `date -u` 01:06 UTC on 2026-12-14 (a first close at 00:57 UTC, before the chair's ruling of 00:58 reached this seat). No pull
 request.
