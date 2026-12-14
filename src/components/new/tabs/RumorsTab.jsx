@@ -242,11 +242,13 @@ function TownRumorCard({ words }) {
       <p style={{ margin: '5px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
         {words.heard}
       </p>
-      <details style={{ marginTop: 8, border: `1px solid ${BORDER2}`, background: CARD_ALT, overflow: 'hidden' }}>
-        <summary style={{ cursor: 'pointer', padding: '5px 9px', color: GOLD, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 900 }}>
+      {/* the chair's ruling of 04:02 UTC on 2026-12-14: the fold keeps no border and no ground of its own, and its summary
+          and body are set in the size of the line above it */}
+      <details style={{ marginTop: 6 }}>
+        <summary style={{ cursor: 'pointer', color: GOLD, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), fontWeight: 900 }}>
           DM truth
         </summary>
-        <div style={{ padding: '7px 9px', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.5 }}>
+        <div style={{ paddingTop: 4, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
           <div><strong style={{ color: INK }}>{words.kind}.</strong> {words.so}</div>
           <div style={{ color: SECOND }}>{`${words.card.tab}: ${words.card.name}`}</div>
         </div>

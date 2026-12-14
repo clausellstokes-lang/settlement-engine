@@ -92,7 +92,10 @@ READINGS TAKEN (N-96 (b)), each the cheaper honest one:
   `dossierWordsHold`) BUT ONE, which is mine and a kept stop: THE DEVICE CEILING, below. The style walker shows no count of
   mine; my lines were reworded until `presumedThings` ARM 1 named none of them, and until no sentence repeats on a tab.
 
-THE KEPT STOP, SENT TO THE CHAIR BY MESSAGE AT 03:49 UTC (awaiting its ruling): `tests/design/dossierDeviceCeilings.test.jsx` (the dossier's devices only
+THE KEPT STOP, RULED BY THE CHAIR AT 04:02 UTC: (b) in part, then (a). BUILT: the fold keeps no border and no ground of
+its own, and its summary and body are set in the size of the "heard" line; the rumor's own card stays. RE-MEASURED:
+look-city / owner / rumors: boxes 1 to 8, no size rise; look-thorp / owner / rumors: no rise. No size or box beyond the
+ruling's foresight. The remaining rise STANDS FOR THE OWNER'S SIGNING, not re-recorded. As first sent at 03:49 UTC: `tests/design/dossierDeviceCeilings.test.jsx` (the dossier's devices only
 ever fall) rises on the maker's Rumors tab: look-city / owner / rumors: boxes 1 to 16, sizes 2 to 3, new sizes under 12px
 10; look-thorp / owner / rumors: boxes 1 to 2, sizes 2 to 3, new sizes under 12px 10. The cause: the ruled cards, drawn
 as the tab's own card is (a box and a fold each). The readers' faces fall (players stamped at rest / rumors: boxes 1 to 0,
@@ -129,8 +132,8 @@ alone. The chair rules the lifting after the veil stands.
 
 - `RUMORS_TUNING` (new, draft): countByTier thorp 2, hamlet 3, village 4, town 6, city 8, metropolis 10 (default 4);
   kindWeights true 0.4, half 0.3, false 0.3; sourceShare 0.3. Held by `tests/domain/rumors/townRumors.test.js`.
-- `tests/design/dossierDeviceCeilings.test.jsx`, the owner's Rumors rows: city boxes 1 to 16, sizes 2 to 3, new sizes
-  under 12px 10; thorp boxes 1 to 2, sizes 2 to 3, new sizes under 12px 10 (the kept stop above). The readers' rows fall.
+- HELD FIGURES, `tests/design/dossierDeviceCeilings.test.jsx`, as ruled at 04:02 UTC: look-city / owner / rumors boxes
+  1 to 8 (one card a rumor); look-thorp / owner / rumors no rise. The readers' rows fall (boxes 1 to 0, sizes 2 to 1).
 - `tests/ui/dossierWordsHold.test.jsx` (red at the base, 671 rows), its Rumors rows move by this unit: every reader's
   face 20 words to 2 (the sentence cut); the owner's face 30 to the rumors' words (thorp-0 33, hamlet-0 96, village-0
   123, and so on). Not re-recorded.
