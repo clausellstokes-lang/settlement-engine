@@ -10174,3 +10174,92 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     08:08 UTC. The three of point 9 are seated once this entry stands: TEN. The last plain seat takes the next place
     that frees. The first version of what the next account needs was given to the owner at 08:04 UTC (N-113 point 1
     (a)).
+
+- **N-126 THREE SUCCESSORS SEATED; TWO SEATS CLOSED; WHAT THE PLAYERS' PAGE GAINS RULED IN ITS FIRST FIVE PARTS; MERGE
+  31 MADE; THE NEXT CURES' BUILDER BRIEFED (written 08:35 UTC on 2026-12-14).**
+  - 1. SEATED, after N-125's push stood (08:13 UTC) and each predecessor was read idle with nothing unpushed.
+    - (a) NAMES ROWS BUILD 8, 08:22 UTC, `session_01FbPLbfeQR2jLEuDSgmkHnV`, on its lane at
+      `fc133b689f1a33b3de8ea6e7ff24eafa7e8460f1`.
+    - (b) PEOPLE VOICES 6, 08:22 UTC, `session_01FbPLbcjk3Y5fevaP92PD3c`, on its lane at
+      `1205771217d9b00b424c6cf6d9267f1c6f5795a9`. Typed after point 10: the walker's re-key is built on the cures'
+      lane and is not its.
+    - (c) NAMES CHECK 2, 08:23 UTC, `session_01FbPLbg651gnQuMu5L5AY7C`, on a new lane `lane/names-check-b-2026-12-14`
+      made at `abec4726e0a1de3e0a3dfef18c8ff2d93fd37e78`. Typed after point 10, and binding where it differs from its
+      start file: THE ORDER IS CHANGED BY THE CHAIR, the peoples of cultures already live before a people of a culture
+      not yet made: the Nahua; then the Mongols' second research file (at `8fa3caa1aa` in the second research lane's
+      history) read with the first as ONE list, the first reader's verdicts standing; then the Japanese; the Maya
+      last, as its line allows.
+  - 2. CLOSED.
+    - (a) NAMES CHECK 1, at its line: `b046a89f8cded92e046118a820d4244652ea5582`. The first research lane's seven
+      peoples are read whole. The Mongols of the first file are sound: men 24 of 29 stand, women 15 of 18. The entries
+      that stand, people by people, are in `docs/chair/2026-12-13/nineteenth/names-check/FOR-THE-BUILDER.md` at that
+      commit: Norse 23 women; Arab 30 women; Gaels 16 men and 22 women; Indo-Aryan 16 men, 16 women and 7 second
+      parts; Chinese 18 men, 20 women and 20 family names; Rus' 25 men and 22 women; Mongols 24 men and 15 women. The
+      chair's three messages reached it only after its close: N-125 point 4 is NOT in its files; its RESUME PLAN
+      writes its calls out from its notes.
+    - (b) THE RE-MARKING BY N-125 POINT 4, CONFIRMED BY THE CHAIR AS THAT SEAT WROTE IT. Fourteen names STAND (OF A
+      TALE): Aslaug; Suad; Vasavadatta, Ratnavali, Malavika, Kadambari, Mahashveta, Patralekha; Xiaoyu, Yingying, Wa,
+      Yinniang; Bodonchar, Alan-Qo'a. Unchanged: Samyukta (its ballad's earliest copy is later than the window),
+      Hongfu (a byname), the Gaels' saints' names. Where that file says DO NOT BUILD of one of the fourteen, this
+      entry is newer. The shortfalls after it: Norse women none; Arab women none; Gaels women 1; Indo-Aryan women
+      none; Chinese women 13; Rus' women 25; Mongol men 3 and women 34, before the second file is read. NAMES CHECK 2
+      lists the re-marked rows in its own part for the builder at its first push.
+    - (c) FOR THE NAME FORMS' BUILDER (N-124 point 4 (e), N-125 point 4 (c)): THE FIRST LANE'S PEOPLES ARE BUILT FROM
+      `b046a89f8cded92e046118a820d4244652ea5582`, that file's entries with (b)'s fourteen, each row's particulars in
+      the research lane's files at `f2be71d8a5702df8d8abbeccc88bd86e54036575`; after the three signed lists, in its
+      start file's order. The Mongols' lists wait for the second file's reading.
+    - (d) `JOIN CURES 7 BUILT f07326204ed8696c0c93de6c472f1c8f9b5856a0`: units 1 to 5. N-125 point 3's two rulings are
+      built: the rename's held forms by reading (A) at `c335eb88b9` (red at its base, green after; no product line),
+      and the walker's row re-keyed at `66785af891`. LISTED FOR THE ONE SIGNING: the server bar's two figures and one
+      test's names, moved by merge 15's births; one case red at the fifth join's base. Its close is READ BY THE CHAIR:
+      IT STANDS. MERGE 36: `lane/join-cures-5-2026-12-14` at that commit.
+  - 3. WHAT THE PLAYERS' PAGE GAINS (N-121 point 1 (b)), MEASURED IN ITS FIRST FIVE PARTS by PLAYERS GAIN MEASURE 1 on
+    `lane/players-gain-measure-2026-12-14`; its STATE holds every count. Over 528 towns and 15,640 cards: 15,444 bear
+    a roots' line and 4,067 a bond's line, of which 2,360 name a person; sixteen roots' forms and nineteen bond's
+    forms; no roots' form holds a place's, a house's, a power's, an office's or a person's name. RULED BY THE CHAIR,
+    by message at 08:31 UTC; a row's particulars stay in the messages.
+    - (a) THE PLACE. THE TWO LINES RIDE AS ONE SITE MORE OF THE EXISTING STAMP OF COMPOSED WORDS: one entry a person
+      (`id`, `roots`, `bond`, `with`), drawn at every save by the stamp's one composer with the very functions the
+      maker's page prints from. SIGNED BY THE CHAIR as a change of a served record: NO KEY OF A CARD, NO KEY OF THE
+      RECORD, no stored shape but the site. A key of the record's own was weighed and not taken. A share made before
+      the build prints none until its next save.
+    - (b) C1: A BOND'S LINE THAT NAMES A VEILED CARD, AND A VEILED CARD'S BOND'S LINE THAT NAMES ANYONE, NEVER REACH A
+      READER'S RECORD, ON ANY ROAD, IN ANY FORM. The cut stands in the composer, so the stored stamp never holds such
+      a line; a line so cut does not come back with a lift. NAMED, NOT BUILT: the cut at serve time.
+    - (c) C2: A VEILED CARD BEARS ITS ROOTS' LINE, AND A BOND'S LINE THAT NAMES NO ONE. C3 and C7: no build. C4: kept;
+      one line is owed by the measure before its close.
+    - (d) C5: ABOUT ONE CARD IN FIVE BEARS NO ROOTS' LINE ON A READER'S PAGE, BY A KEYED DRAW OVER EVERY CARD ALIKE,
+      THE SAME AT EVERY SAVE. One tuning value, the owner's to change; cut in the composer. NAMED, NOT BUILT: the
+      maker opening a line the draw left silent.
+    - (e) C6: A NAMED LIMIT, NOT BUILT: a roots' line stays where a card's appearance is hidden; its own eye withholds
+      it.
+    - (f) THE MAKER'S HIDING (N-121 point 1 (b) (iv)): each line has its own eye, by two part names more of an address
+      form the stored share already holds. NO NEW STORED SETTING AND NO NEW STORED SHAPE: SIGNED BY THE CHAIR (N-124
+      point 1 (b)'s ground); one case proves a share stored before the build reads as before. Shown by default. A
+      CARD'S BOND'S LINE IS WITHHELD WHERE ITS OWN EYE IS CLOSED OR THE EYE OF ANY CARD IT NAMES IS CLOSED. At serve
+      time, on the chain and on its client twin alike, red first, one plant a side. THE WORDS THE MAKER READS:
+      "Origin" and "Marriage"; the owner sees them old beside new at the build.
+    - (g) THE FACES: the shared page, the players' link, the maker's player view and a search's found card print
+      through one branch; the two exports carry the site. NAMED, NOT BUILT: the printed dossier's entry (N-96 point 2
+      (f)); the search matching the lines' words.
+    - (h) STILL TO COME from that seat: the lifting of a rumor, and the order of the build. The chair's leaning for
+      the first, sent with the rulings and the measure's to refute: NOTHING UNLIFTED IS EVER WRITTEN INTO A RECORD A
+      CHAIN SERVES FROM.
+  - 4. THE JOIN. MERGE 31, `lane/plain-rest-2026-12-14` at `ba53c3f9cb4f9c6b9588f0b71250ad8cecbdec87`: the join stands
+    at `718043719eb1856af684683d796fa27091b73b24` (merge commit `147dccaac940`). No conflict and no shared file; the
+    edge guard green, 3 of 3; 74 files by name, 66 green and 8 red: seven the base's, each classed by an earlier
+    table, and ONE NEW, the lane's own: the presumed-things walker's first arm on nine literals of the Compendium's
+    made file. It is the join's cures' builder's (point 6). Merge 32 is begun.
+  - 5. THE PAIRING. NAMES PAIR 1's unit 3 at `49ee91bec6`: the office's own title stands only where family C grades it
+    searched and right, the reading's plain word beside it, each through a reader of its own; 37 searched latent cells
+    take the plain key word (N-72 point 3). NOTHING PRINTED OR BORN MOVES: 885 of 885 digests equal to unit 2's. Its
+    choices signed by the seat are read at its close. It goes on to unit 4.
+  - 6. BRIEFED: JOIN CURES 8 (`prompts/START-JOIN-CURES-8.txt`, with this entry), the successor on the cures' lane:
+    one merge of the join first; then the nine literals of point 4. THE CHAIR'S READING: all nine are the app's own
+    verb and the app's own shelf of saved settlements, not a town's smith and not a town's library; no word of the
+    product is changed to cure them; they are cured the way the same words pass that walker elsewhere on the tree
+    today, AND THAT WAY IS SIGNED BY THE CHAIR IN ADVANCE FOR THESE NINE AND NO OTHER (a line let off a guard). Then
+    the join's unclaimed reds of merges 29 to the tip it merged, each classed first.
+  - 7. THE PLACES. Eight ran at 08:33 UTC: the veil's builder, the joiner, the pairing's builder, the name forms'
+    builder, the measure of point 3, and the three of point 1. JOIN CURES 8 is seated once this entry stands: NINE.
+    The tenth is the last plain seat, briefed once merge 33 is in the join.
