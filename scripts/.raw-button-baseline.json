@@ -13,7 +13,6 @@
   "src/components/auth/AuthPanel.jsx",
   "src/components/compendium/CompendiumGlobalSearch.jsx",
   "src/components/compendium/CustomContent.jsx",
-  "src/components/dossier/DossierTabStrip.jsx",
   "src/components/gallery/GalleryCard.jsx",
   "src/components/gallery/GalleryMoreByCreator.jsx",
   "src/components/generate/ModeSelector.jsx",

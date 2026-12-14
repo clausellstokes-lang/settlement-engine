@@ -1,0 +1,11 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicChrome.css: THE SETTLEMENT PAGE'S FURNITURE IN THE NEW LOOK (LOOK CHROME 1,
+   2026-12-14), beside the devices' sheet (organicDevices.css): the index of tabs
+   (dossier/DossierTabStrip.jsx). New selectors only, every one under the prefix
+   .lk-chrome-; the five sizes of writing only (--lk-t1..t5). Not eager: the furniture
+   imports it.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* The index of tabs: a page of the kit that spans the dossier's width and keeps the page's side margins; the kit's tabs
+   bring their own room above, and the tab's page below brings its own. */
+.lk-page.lk-chrome-index { max-width: none; margin: 0; padding-top: 0; padding-bottom: 0; }

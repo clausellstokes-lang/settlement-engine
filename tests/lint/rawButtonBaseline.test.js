@@ -102,7 +102,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 // collapsible with it; its header toggle was the file's one raw button, so the file reads
 // zero and its row was a stale grandfather (which would also have kept
 // jsx-hygiene/no-raw-button OFF for the Overview). The unit is locked, not left as headroom.
-const BUTTON_BUDGET = 35;
+// LOOK CHROME 1 (2026-12-14): tightened 35 -> 32 and DossierTabStrip.jsx leaves the baseline. The index of tabs is drawn
+// by the kit's IndexTabs, whose tabs are the house Button: the old strip's three raw buttons (its two scroll arrows and
+// its tab) are gone, and their units are locked here, not left as headroom.
+const BUTTON_BUDGET = 32;
 
 const BUTTON_FILE_RE = /<button[\s/>]/;
 const BUTTON_OCC_RE = /<button[\s/>]/g;
