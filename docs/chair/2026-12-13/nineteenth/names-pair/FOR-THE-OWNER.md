@@ -1,6 +1,6 @@
 # For the owner: the office's two words, as they print
 
-Written by NAMES PAIR 2, kept current at every push. Plain words; old beside new. Yours to strike.
+Written by NAMES PAIR 2 and NAMES PAIR 3, kept current at every push. Plain words; old beside new. Yours to strike.
 
 ## What you ruled, as built
 
@@ -22,12 +22,45 @@ Written by NAMES PAIR 2, kept current at every push. Plain words; old beside new
    before the name: "Burgomaster Luitgard Neumann" (was "Mayor Luitgard Neumann"). A caretaker of an empty seat, named on
    a tie's card: "Acting Duumvir" (was "Acting First Councillor"). Where the culture has no own title, the plain word.
 
+3. ONE OFFICE, ONE WORD ON ONE PAGE. The Power page's "The seat" row (and the same row on the second look of the page)
+   now names the leader's office as the person's card does: "Luitgard Neumann, the senior guild master and Mayor
+   (Burgomaster)" (was "... and Mayor"). Where the seat stands empty, its caretaker sentence names the keeper by the
+   culture's own title, as the house row does: "Acting Duumvir Albina Plancus, the exchange master, keeps the seat
+   meanwhile." (was "Acting First Councillor ..."). Before this, one page could say "Mayor (Burgomaster)" on the card
+   and "Mayor" on the seat row.
+
 Not yet built (each prints today's word until its turn): the powers' view, the lists and tables of people, the sheet for tonight, the
 world book, the campaign book, the quotes and rumors.
 
 Kept as today, by the app's own build rule (these files load with the town's maker and cannot reach the culture's table
-without slowing the first screen): the Power page's seat row and its caretaker sentence, and the person's "known
-locally as" line. A later change can hand them the word from outside.
+without slowing the first screen): the person's "known locally as" line (no page prints it), and the seat's words in the
+written account of how the town is governed and in the crisis cards. A later change can hand them the word from outside,
+as was done for the seat row.
+
+## The Power page's seat row, old beside new (the same born towns; only the towns that change)
+
+| culture (inspired) | size | old | new |
+|---|---|---|---|
+| Germanic | town | Luitgard Neumann, the senior guild master and Mayor | ... and Mayor (Burgomaster) |
+| Germanic | city, metropolis | ... and Lord Mayor | ... and Lord Mayor (Burgomaster) |
+| Latin | city | Celer Scipio, the senior guild master and Lord Mayor | ... and Magistrate (Duumvir) |
+| Latin | metropolis (seat empty) | ... Acting First Councillor Albina Plancus, the exchange master, keeps the seat meanwhile. | ... Acting Duumvir Albina Plancus, ... |
+| Arabic | village | Lina al-Hassan, the camp overseer and Elder | ... and Elder (Sheikha) |
+| Arabic | town | Reem al-Jabbar, the mine captain and Mayor | ... and Mayor (Ra'is) |
+| Arabic | metropolis | Kamil al-Basri, the exchange master and First Magnate | ... and Chief Merchant |
+| Norse | city, metropolis | ... and Lord Mayor | ... and Lord Mayor (Lawspeaker) |
+| Slavic | thorp | Miroslav Morozov, the head shepherd and Household Elder | ... and Household Elder (Starosta) |
+| Slavic | village | Isidor Egorov, the master of the hunt and Elder | ... and Elder (Starosta) |
+| Slavic | town; metropolis | ... and Mayor; ... and Lord Mayor | ... and Elder |
+| East-Asian | town; city | ... and Mayor; ... and Lord Mayor | ... and Councillor |
+| Mesoamerican | town | Morning Star Xul, the mine captain and Mayor | ... and Chief |
+| South-Asian | village | Dev Balan, the boat-headman and Elder | ... and Elder (Mahattara) |
+| South-Asian | metropolis | Bharati Bajaj, the exchange master and Master of the Guilds | ... and Master of the Guilds (Shreshthin) |
+| Steppe | town; metropolis | ... and Mayor; ... and Lord Mayor | ... and Mayor (Ulus Beg); ... and Lord Mayor (Ulus Beg) |
+| Greek | city | Evanthia Oinaios, the senior guild master and Lord Mayor | ... and Lord Mayor (Archon) |
+
+22 of the 66 towns change. Where a leader's house title already holds the office's word ("the boat-headman" beside
+Headman), the row names no office, as before.
 
 ## The leader's power line, old beside new (one born town of each culture at each size; only the towns that change)
 

@@ -387,3 +387,108 @@ scripts are lost with the container (rebuild from the RESUME PLAN).
    culture and size, seeds `np2-<culture>-<size>-<i>`, the dials of the tests above; list each leader with
    `cardOfficeOf`, its held word and its three faces); a base worktree outside the repository at the previous tip, with
    `node_modules` linked, to class reds case for case.
+
+# NAMES PAIR 3
+
+A builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the successor of NAMES PAIR 2 by
+pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-PAIR-3.txt` on the record at `8519bee7dddc`
+(sha256 `9d45c45f...c937dd`, matched at seating). Seated 11:16 UTC on 2026-12-14 at `261771aef5bc` (checked letter for
+letter). This seat's session: session_01FbPLbd2MS4JwCBMTWaGoEM.
+
+## THE UNITS
+
+| unit | what | sha |
+|---|---|---|
+| base | the three gates and the named guards at `261771aef5bc` (below) | no commit |
+| the seam | ONE OFFICE HAS ONE WORD ON ONE PAGE: the Power tab's seat row and its twin's take the office in its face from outside the core | (this commit) |
+
+## THE BASE (at `261771aef5bc`)
+
+- The three gates: the type ratchet 167 (ceiling 167); the strict domain gate 1113 (ceiling 1113); the linter 0 errors, 40
+  warnings. All exit 0.
+- By name: the edge guard, `officePairWithheld`, `doorFormsWithheld`, `officeFace`, `officeFacePowerLine`, `officeFaceOwn`:
+  6 files, 29 of 29 green.
+
+## THE SEAM (N-135 point 5: ONE OFFICE HAS ONE WORD ON ONE PAGE)
+
+- `src/domain/dossier/powerStrata.js` (ENGINE CORE: IT IMPORTS NO DOOR): `rulingChainOf`'s options take `officeOf` (a card's
+  office as the caller's page prints it) and `keeperForm` (the keeper's caretaker form); the holder's hats read
+  `cardHatsOf(card, options.officeOf(card))`, the keeper sentence `seatKeeperLineOf(settlement, options.keeperForm)`.
+  Absent, today's word.
+- `src/domain/people/cardPowers.js` (ENGINE CORE): `cardHatsOf(card, faced)`, an optional office already in its face, used
+  where it printed `officeAsHeld(card, office)`; absent, as today. The rule that a house title carrying the office's own
+  word drops the office ("the boat-headman" beside Headman) is unchanged: it reads the stored office.
+- `src/domain/people/seatKeeperDisplay.js`: `seatRowFacesOf(settlement)` (new): the holder's office THE PAIR, the keeper's
+  form THE OWN TITLE in the caretaker's form (as the house row prints it).
+- The callers OUTSIDE the core hand them in: `components/new/tabs/PowerTab.jsx :: RulingChainBlock` and its twin
+  `components/organic/proving/PowerRegister.jsx :: RulingChain`. Imports folded into existing lines: no cited line moves.
+  `summary/tonightSheet.js:605` reads the holder's name alone: unchanged.
+- LINES OF THE ACCOUNT, THE ENGINE'S CORE (they keep today's word, no page of the two above): `display/governanceAccount.js:320`,
+  `coherence/seatHolderFindings.js:118`, `crisis/crisisCast.js:861`; `generators/power/claimStanding.js:246` is a generator:
+  never.
+- RED FIRST: `tests/domain/people/officeFaceSeatRow.test.jsx` (new), 2 cases, rendering both pages over one born town of
+  every culture at every size (seeds `np2-<culture>-<size>-0`): red 2 of 2 on the base (44 misses: the seat row printed
+  "Mayor" where the card prints "Mayor (Burgomaster)"; the keeper sentence "Acting First Councillor" where the house row
+  prints "Acting Duumvir"), green 2 of 2 on the cure. Where the row names the office at all it names it by the card's
+  pair; a house title that carries the office's word prints no office word, and that holds one word too. ONE PLANT A
+  CALLER (the options dropped), each red 2 of 2, each taken out, sha256 equal: `PowerTab.jsx` `dd80735abde578fe`,
+  `PowerRegister.jsx` `d6a51a861afc12a9` (first 16 hex).
+- THE GUARANTEE GREW WITH THE SEAT ROW (N-133 point 5), in this commit: `tests/security/officePairWithheld.test.jsx` reads
+  `rulingChainOf(record, seatRowFacesOf(record))` on the players' record at rest, as both pages do; its control counts the
+  seat rows that print the pair with the house shown (15 at this tip; floor 12). RED FIRST on the base (the helper
+  absent); green on the cure. THE ONE PLANT (the players' record keeps a veiled card's house: `publicSafe.js ::
+  isNpcKeyPublic` lets the house keys through): red, the seat row named among the surfaces that leak (30 rows); taken
+  out, `publicSafe.js` sha256 `4c48929812be24a0` before and after. Nothing of what a page could show is in this file.
+- THE EDGE GUARD by name on the cure: green, no edge added.
+- NOTHING BORN MOVES: only print sites and their options changed; no generator, no stored field.
+- NAMED FILES: the 87 test files that import `powerStrata.js`, the Power tab, its twin, `seatKeeperDisplay.js`,
+  `seatKeeper.js` or read `cardHatsOf` (among them `seatWordsOnce` and `seatKeeper`, which compare the seat row with the
+  card: green, NOT re-aimed: they pin no word the seam moved): on the cure 1184 passed, 22 red cases; the same 87 run on
+  a base worktree at `261771aef5bc`: the same 22 red, case for case (`dossierDeviceCeilings` 1, `organicHousesTowns` 2,
+  `holderOfSeat` 1, `storedTitleHonorific127` 2, `voicePlan` 1, `seatKeeperContender` 1, `bar2PeoplePowers` 3,
+  `dossierWordsHold` 1, `powerRegisterProves` 10), plus the 3 new cases red first. The base's own; nothing new.
+- WORDS A VISITOR READS, old beside new: `FOR-THE-OWNER.md` point 3 and its table (22 of the 66 born towns change).
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `rulingChainOf`'s options (the seam's shape) | the plan's `seatOffice`, a value | `officeOf`, a function of the card | the holder is chosen inside `rulingChainOf` (the hat-wearer, else the first live candidate), so a caller cannot hand in one card's office before the call; the cheaper of two honest shapes (N-96 point 1 (b)) |
+| `tests/domain/people/officeFaceSeatRow.test.jsx` (the per-town case) | every seat row contains the holder's pair | where the row names the office at all (today's word, the plain or the own), it names it by the pair | a house title that carries the office's word drops the office from the hats (`cardHatsOf`, unchanged), so no office word prints there: one word holds; measured on the Celtic and Greek hamlets |
+
+## LISTED FOR THE JOIN'S ONE SIGNING
+
+- Nothing: no golden row, no stored picture, no pin re-taken.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING
+
+N-137 (seats me; its point 2). No entry newer than N-137 at 11:22 UTC.
+
+## RESUME PLAN (current at every push; a successor on another account starts here alone)
+
+1. Deepen; `git fetch origin lane/names-pair-2026-12-14`, stand on its tip; `npm ci`. Read COMMON-NINETEENTH and
+   START-NAMES-PAIR-3, -2, -1 on the record (`lane/chair-2026-11-08`), this STATE whole (all three sections), and every
+   chair entry newer than N-137 that names this seat or lane. Run by name: the edge guard,
+   `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`,
+   `tests/domain/people/officeFace*.test.*` (all green at this tip). The base figures above are this tree's (N-96 (d)).
+2. THE SEAM: BUILT AND PUSHED (this section).
+3. NEXT: BATCH 3, the powers' view's keeper place, THE PAIR (NAMES PAIR 2's RESUME PLAN point 3, rebuild exactly): in
+   `src/domain/people/patronage.js` the import line `import { keeperFormOf } from './seatKeeper.js';` gains, on the same
+   line, `import { keeperFormInFace } from './seatKeeperDisplay.js'; import { OFFICE_FACES } from './officeFace.js';`
+   with a trailing comment, and the steward's place `{ place: keeperFormOf(s) }` becomes `{ place: keeperFormInFace(s,
+   OFFICE_FACES.PAIR) }`. In `tests/domain/people/officeFacePowerLine.test.jsx` a fourth case: the born Latin
+   metropolis's steward (`dmPowerViewOf(town).rulingThree`, rank 'steward') has place "Acting Magistrate (Duumvir)"; red
+   first ("Acting First Councillor"), the plant PAIR made OWN red. The guarantee's head lists it THE MAKER'S ALONE (the
+   panel mounts only off the public and player views, `PowerTab.jsx:448`; the twin says the owner's page alone; the
+   dossier's chapter only with `dmView`). CHECK FIRST that `patronage.js` is outside the engine core's closure (the edge
+   guard by name after the import).
+4. THEN, in this order, a batch a commit, pushed after each (NAMES PAIR 2's RESUME PLAN point 4 holds the file list):
+   lists and tables (PAIR); exports (an entry of a person PAIR, a sentence OWN); speech and sentences (OWN); the AI's
+   inputs (a face each by what it prints, PLAIN where it cannot be told). Each batch: red first over the born towns, one
+   plant a caller, THE GUARANTEE'S TEST GROWS with every surface that can reach a reader's page (red first), the edge
+   guard by name. The core and its closure keep today's word (save by options handed in from outside, as the seam);
+   generators never. Then units 5, 6, 7, 9, 10.
+5. Scratch to rebuild (never committed): a base worktree outside the repository at the previous tip, `node_modules`
+   linked, to class reds case for case (run the named files with `--reporter=json --outputFile=<file>` and diff the
+   failed case names); a probe test written under `tests/` and deleted after its run, that births the 66 towns (seeds
+   `np2-<culture>-<size>-0`) and writes old beside new of a surface to a scratch file, for FOR-THE-OWNER.md.

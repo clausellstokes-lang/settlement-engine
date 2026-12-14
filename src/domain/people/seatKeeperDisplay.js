@@ -74,3 +74,17 @@ export function keeperFormInFace(settlement, face) {
   if (!cardOfficeOf(keeper)) return keeperHonorificOf(keeper, settlement);
   return String(seatOfficeInFace(keeper, settlement, face, true) || '');
 }
+
+/**
+ * THE SEAT ROW'S WORDS IN THEIR FACES (NAMES PAIR 3, N-135 point 5: ONE OFFICE HAS ONE WORD ON ONE PAGE): the options
+ * `powerStrata.js :: rulingChainOf` takes from a caller outside the engine's core, which imports no door. The holder's
+ * hats name the office as a card does, THE PAIR; the keeper of an empty seat stands before its name in the caretaker's
+ * form of THE OWN TITLE, as the house row prints it (`connectionOf`).
+ * @param {unknown} settlement @returns {{ officeOf: (card: unknown) => string, keeperForm: string }}
+ */
+export function seatRowFacesOf(settlement) {
+  return {
+    officeOf: (card) => String(seatOfficeInFace(card, settlement, OFFICE_FACES.PAIR) || ''),
+    keeperForm: keeperFormInFace(settlement, OFFICE_FACES.OWN),
+  };
+}

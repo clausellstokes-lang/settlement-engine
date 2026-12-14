@@ -10,7 +10,7 @@ import { usePageFocusTarget } from '../../dossier/useEntityFocus.js'; // N-17 po
 import { factionIdFromName } from '../../../lib/entities.js';
 import { hasLadder } from '../../../domain/townMap/ladderRead.js';
 import { PowerStrata } from './power/PowerStrata.jsx'; // X-50: one line, so no cited line moves
-import { rulingChainOf } from '../../../domain/dossier/powerStrata.js';
+import { rulingChainOf } from '../../../domain/dossier/powerStrata.js'; import { seatRowFacesOf } from '../../../domain/people/seatKeeperDisplay.js'; // NAMES PAIR 3: one office, one word
 import { governingModifierWordsOf } from '../../../domain/display/governingModifierWords.js'; import { isVeiledPower } from '../../../domain/people/cardVeil.js'; import { governingFactionOf } from '../../../domain/rulingPower.js'; // AR-4m
 // THE POWER DESK IS REACHED THROUGH ITS ONE CALLER (ARM 2), shared with the public prose
 // composer (SW-B7b): the reader owns the desk, the ladder rung and the governance paragraph.
@@ -90,7 +90,7 @@ function ChainRow({ label, children }) {
  *  rows of one answer ("Who runs this place?"), honest absence at each link. */
 function RulingChainBlock({ settlement, reader = false }) {
   const mobile = useIsMobile();
-  const chain = rulingChainOf(settlement);
+  const chain = rulingChainOf(settlement, seatRowFacesOf(settlement));
   if (!chain.power && !chain.faction) return null;
   const missingSeat = chain.absence?.kind === 'missing_seat';
   // A WORD, and named as one. `chain.power.government` is a finite government

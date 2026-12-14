@@ -49,7 +49,10 @@ import { holderOf } from '../seat/holderOfSeat.js';
 /**
  * THE AUDIENCE OF THESE READS (U7, CS13; SEAT-10's brief U7-PAGE): `'owner'` or `'reader'`. They serve shared and public
  * pages, so a missing or unknown audience is the reader's (`seat/holderOfSeat.js :: holderOf`'s own fail-closed rule).
- * @typedef {{ audience?: unknown }} StrataOptions
+ * NAMES PAIR 3 (N-135 point 5: one office has one word on one page): `officeOf` gives a card's office as the caller's page
+ * prints it, in its face, and `keeperForm` the keeper's caretaker form in its face; this core module imports no door, so
+ * a caller outside the core hands them in (`seatKeeperDisplay.js :: seatRowFacesOf`). Absent, today's word.
+ * @typedef {{ audience?: unknown, officeOf?: (card: unknown) => string, keeperForm?: string }} StrataOptions
  */
 
 /**
@@ -424,7 +427,7 @@ export function rulingChainOf(settlement, options) {
   // (0) U7 (the chair's E77): where the holder stands apart, the record's hat-wearer, and nothing else.
   const wearer = apart ? apart.person : null;
   /** @type {{ name: string, role: string, via: 'ladder' | 'roster' } | null} */
-  let npc = wearer ? { name: String(wearer.name || ''), role: cardHatsOf(wearer), via: 'roster' } : null;
+  let npc = wearer ? { name: String(wearer.name || ''), role: cardHatsOf(wearer, options?.officeOf?.(wearer)), via: 'roster' } : null;
   // (1) The ladder-backed ruler — the governing faction's top rung.
   if (!apart && governing && hasLadder(settlement)) {
     const rungs = ladderRungsOf(settlement, ladderFactionKeyOf(governing));
@@ -441,7 +444,7 @@ export function rulingChainOf(settlement, options) {
     const chosen = liveSeatCandidatesOf(settlement)[0] || null;
     if (chosen) {
       // COHERENCE-POWERS: the dual-hat leader is named by both hats ("the miller and Mayor"); any other holder by its role
-      npc = { name: String(chosen.name || ''), role: cardHatsOf(chosen), via: /** @type {'roster'} */ ('roster') };
+      npc = { name: String(chosen.name || ''), role: cardHatsOf(chosen, options?.officeOf?.(chosen)), via: /** @type {'roster'} */ ('roster') };
     }
   }
 
@@ -464,7 +467,7 @@ export function rulingChainOf(settlement, options) {
         ? 'Stands empty; the succession is unsettled.'
         : `Stands empty; ${claimants.length === 1 ? 'a claimant circles' : `${claimants.length} claimants circle`}: ${claimantWords.join(', ')}.`;
       // COHERENCE-POWERS-3 (F7): who keeps the seat while it stands empty, in the caretaker's form the card prints
-      const keeper = seatKeeperLineOf(settlement);
+      const keeper = seatKeeperLineOf(settlement, options?.keeperForm); // NAMES PAIR 3: the caller's face, else today's
       const line = keeper ? `${empty} ${keeper}` : empty;
       absence = { kind: /** @type {'missing_seat'} */ ('missing_seat'), claimants, line };
     } else if (governing) {

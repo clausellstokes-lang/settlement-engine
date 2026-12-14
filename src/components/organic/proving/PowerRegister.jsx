@@ -7,7 +7,7 @@ import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import { useStore } from '../../../store/index.js';
 import { factionIdFromName } from '../../../lib/entities.js';
 import { hasLadder } from '../../../domain/townMap/ladderRead.js';
-import { derivePowerStrata, groupRelationships, crisisNoteFor, powerDescShownOf, withoutShownSentences, rulingChainOf } from '../../../domain/dossier/powerStrata.js';
+import { derivePowerStrata, groupRelationships, crisisNoteFor, powerDescShownOf, withoutShownSentences, rulingChainOf } from '../../../domain/dossier/powerStrata.js'; import { seatRowFacesOf } from '../../../domain/people/seatKeeperDisplay.js'; // NAMES PAIR 3: one office, one word
 import { deriveFactionSupport } from '../../../domain/dossier/powerSupport.js';
 import { governingModifierWordsOf } from '../../../domain/display/governingModifierWords.js';
 import { isVeiledPower } from '../../../domain/people/cardVeil.js';
@@ -87,7 +87,7 @@ function RegisterLines({ lines, settlementName, tier }) {
 
 /** PowerTab :: RulingChainBlock, the rows a field list. */
 function RulingChain({ settlement, reader }) {
-  const chain = rulingChainOf(settlement);
+  const chain = rulingChainOf(settlement, seatRowFacesOf(settlement));
   if (!chain.power && !chain.faction) return null;
   const governmentWord = chain.power?.government || '';
   const governingModifier = chain.power && !(reader && veiledRulerOf(settlement)) ? governingModifierWordsOf(settlement) : '';

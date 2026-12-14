@@ -130,9 +130,11 @@ export function cardOfficeOf(card) {
  * THE TWO HATS, as one phrase: "the miller and Reeve" for the dual-hat leader, else the card's role
  * (the office's own face, a minted seat, a DM's person). The seat's lines read it (the Power tab's seat
  * row, the governance account).
- * @param {unknown} card @returns {string}
+ * @param {unknown} card @param {string} [faced] NAMES PAIR 3: the office as the caller prints it, in its face
+ * (`officeFace.js :: seatOfficeInFace`, which this core module never imports); absent, the office as held
+ * @returns {string}
  */
-export function cardHatsOf(card) {
+export function cardHatsOf(card, faced = undefined) {
   const c = recordOf(card);
   const office = cardOfficeOf(card);
   const title = String(c.title || '').trim();
@@ -145,7 +147,8 @@ export function cardHatsOf(card) {
   // holder's form leaves unmoved), never by its printed word: a woman priest born "the priestess" beside Elder Priest prints her
   // one form once ("…, the priestess, holds its seat"), and so does a woman boat-headman "the boat-master" beside Headman
   if (office && lastWordOf(cardInstitutionOf(card)?.title || title) === lastWordOf(office)) return held ? '' : title;
-  if (office) return held ? officeAsHeld(card, office) : `${title} and ${officeAsHeld(card, office)}`; // 127-33: printed through the door
+  const word = faced !== undefined ? faced : officeAsHeld(card, office); // NAMES PAIR 3: the caller's face, else as held
+  if (office) return held ? word : `${title} and ${word}`; // 127-33: printed through the door
   const role = String(c.role || '').trim();
   const shown = officeAsHeld(card, role); // 127-33, 127-35: the role as printed (a 127 face's role prints as her title)
   return nameHoldsRole(c.name, shown) || (held && shown === title) ? '' : shown;
