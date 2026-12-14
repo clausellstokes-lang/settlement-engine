@@ -722,3 +722,17 @@ Every file outside docs since `43076bb4665e`: `src/data/houseNamesByCulture.js`,
 T-8 rows `4adebe1d0`) and the South-Asian-inspired (this push). Not begun: the Arabic-, Mesoamerican- and Steppe-inspired
 twins, the goal's site, the plain column (the RESUME PLAN above, points 3 and 4). The gates at each push: exit 0 (167, 1113,
 0 errors, 40 warnings).
+
+## THE CHAIR'S T-12 POINT 2 (its message after 18:37 UTC), NOT BEGUN AT THIS SEAT'S LINE: FOR NAMES ROWS B 4
+
+The East-Asian-inspired rows at `4adebe1d0` are read by the chair and stand. T-12 point 2 of
+`docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md` on the record (at `eb359af2390d` or later) binds whole; read it
+there. By letter, in this order, each whole or not begun, before the RESUME PLAN's point 3:
+(a) THE SIEGE LINES: `houseNameTwinsOwnHouse.test.js` reads a house's siege lines (the under_siege crisis twins of
+`institutionDescVariants.js`) as lines of that house, refined, not weakened; red first; one plant; then the two siege lines
+of T-8 A print as signed in the four cultures that take the Great burial grounds whole (the East-Asian-inspired now, the
+others as they are built).
+(b) THE HOUSE'S IDENTITY LINE (`institutionVocabulary.js`, the popover), signed for those four cultures; measured first
+(the road it takes to print, the cheaper of two honest cures); a cure in another lane's file or the engine's core is a stop.
+(c) THE FORMS OF ADDRESS, BY GUARANTEE (`faceHonorifics.js`, `holderTitleForms.js`): measured first; no form coined.
+(d) The East-Asian-inspired Market ward's line of weekly markets: proposed whole line by whole line.
