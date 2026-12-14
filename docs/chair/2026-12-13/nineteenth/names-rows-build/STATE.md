@@ -1382,29 +1382,72 @@ Pushed at the close: STEP 1; unit 2 (`f52323647`, the merge of the join at `5b3d
 
 The other base figures are BUILD 7's at its close (N-96 (d)).
 
-## UNIT 2, THE CREMATION RUNGS: A STOP (the measure refutes the signed build path for two lines)
+## UNIT 2, THE CREMATION RUNGS (N-125 point 2; the chair's ruling of my STOP at 08:39 UTC)
 
-THE MEASURE. The twins' file is keyed by culture alone: the leaf's `churchLineShown(line, record)` takes no house, so a
-twin reads every line a South-Asian-inspired town prints. `houseNameTwinsOwnHouse.test.js` (N-29 point 3 (c)) reds a twin
-that reads a line another house holds. Two signed lines are such lines:
+MY FIRST STOP (08:27 UTC), RULED BY THE CHAIR AT 08:39 UTC: two signed service names are held by several houses, and a twin
+keyed by the culture alone cannot give one line three words. RULED, SIGNED BY THE CHAIR: "Burial", the one service name the
+five burial houses share, prints "Funeral rites" in the South-Asian-inspired, in all five (rung 4 among them: N-125 point 2
+(b) amended so far and no further; the stored key stays "Burial", and `crisisDependence` and `serviceCategoryTables` are not
+touched); "Grave maintenance" prints "Ground keeping" in both its houses; THE GUARD REFINED, NOT WEAKENED.
 
-| stored line | held by | the signing asks |
+| commit | what |
+|---|---|
+| `76ba34e75` | THE GUARD: `houseNameTwinsOwnHouse.test.js`: NO HOUSE'S LINE PRINTS A TWIN THAT DOES NOT NAME THAT HOUSE. A header may name several houses joined by "; "; a twin may read a line several houses hold only where its header names every holder; such a header is true where one house it names is built and the twin reads a line of every house it names. A new case: a shared twin that leaves one holder out reds, one naming every holder passes. Plants: the old one-house sense back, the new case 1 red; the index's outer keys read as lines again, 1 red; each taken out, sha256 equal (`84c1b5adf7862f2c`) |
+| `8f6a10868` | RUNG 1, Burial ground to "Cremation ground", every line as signed; the two shared twins under their holders' headers. Red first 3 of 454; plant (the "Grave marking" twin out) 1 red, sha256 equal (`12aa1ed943cc5a71`) |
+| `a4a6bf0ee` | RUNG 5, Cemetery network to "Cremation and burial grounds", every line as signed. Red first 3 of 409; plant (the descriptions' twin out) 2 red, sha256 equal (`759714477464f611`) |
+| `e156680e5` | RUNG 3, Parish burial grounds to "Cremation grounds", every line as signed. Red first 3 of 411; plant (the masons' line's twin out) 1 red, sha256 equal (`39f03537191f2058`) |
+
+Every line of the three rungs, as a South-Asian-inspired town prints it through `churchLineShown`, is the signed text letter
+for letter (read by execution, every row of `CREMATION-RUNGS.md`); "Burial" prints "Funeral rites" there and "Burial" in every
+other culture and with no culture. The ten named files after each rung: green but the base's own reds (the scan: `rumorWords.js`;
+presumedThings ARM 1 2 and ARM 2 12, the join's), none of them this lane's.
+
+RUNG 2 (Graveyard to "Cremation ground") IS NOT BUILT: A SECOND STOP, SENT TO THE CHAIR BY MESSAGE. (a) presumedThings ARM 1
+refuses the signed line "Hallowed burning ground beside the house of worship." (the thing religiousHouses: the line brings
+the house of worship anew; the stored line names the church). (b) The door's guarantee case of the rows test reds once the
+Graveyard prints "Cremation ground"; the particulars went to the chair by message alone (COMMON point 7). The rung's other
+lines pass the walkers as twins of their changed words alone.
+
+## SIGNED BY THE SEAT (NAMES ROWS BUILD 8, N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/domain/display/houseNameTwinsOwnHouse.test.js` | `SERVICE_DEPENDENCE_BY_DESC`'s outer keys read as service lines (so "Burial" was held by no house) | its outer keys read as service names, its inner keys as service lines | the table is keyed by a service's name, then by the row's line (its own doc comment); the cheaper of two honest readings, needed for "every holder" to mean the houses |
+| `tests/domain/display/houseNameTwinsOwnHouse.test.js` | a header names one house | a header names one house or several joined by "; " | the chair's ruling at 08:39 UTC, point 3: the cheapest form the table holds. The walkers' binding (`houseNameBinding.shared.mjs`) reads such a header as naming no house it knows, so the twin is read unbound, as any line of no house (the stricter reading); not changed |
+| `src/data/houseNameLinesByCulture.js` (rungs 3 and 5) | a twin of the whole stored line | for three lines, a twin of the changed words alone (rung 5 "Burial has left"; rung 3 "buries its own, and the sexton keeps", "Guilds buy plots...", "who work the burial ground.") | the walkers refuse a twin literal that repeats a stored word its stored line is let off for (walls, the mason, law); the printed line is the signed text either way. The cheaper of two equal forms (N-96 (b)) |
+| `tests/domain/display/houseNameCells.data.js` | rungs 1, 3, 5 in `WAITING` as `CREMATION` | out; `LINE_OLD_WORDS.south_asian` gains each house's burial words | the signing (N-125 point 2) |
+
+## FOR THE OWNER (NAMES ROWS BUILD 8, his to strike)
+
+Houses (South-Asian-inspired): Burial ground to Cremation ground; Parish burial grounds to Cremation grounds; Cemetery network to
+Cremation and burial grounds. Graveyard (rung 2) not yet; Burial grounds and charnel house (rung 4) keeps its name.
+
+THE TWO SHARED LINES, with their holders:
+
+| stored | printed in a South-Asian-inspired town | holders |
 |---|---|---|
-| "Burial" (a service's name; also a key of `crisisDependence.js` and `serviceCategoryTables.js`) | all five burial houses | "Cremation" in rungs 1, 2 and 3; "Cremation and burial" in rung 5; "Burial" in rung 4 (struck, N-125 point 2 (b)) |
-| "Grave maintenance" (a service's name) | Burial ground, Graveyard | "Ground keeping" in rungs 1 and 2 |
+| Burial | Funeral rites | Burial ground, Graveyard, Parish burial grounds, Burial grounds and charnel house, Cemetery network |
+| Grave maintenance | Ground keeping | Burial ground, Graveyard |
 
-Every other line of rungs 1, 2, 3 and 5 is held by its own house alone. EXECUTED: the two twins under `// Burial ground`
-with its cell out of `WAITING`: the test 1 red of 20, "Burial ground: /^Burial$/g reads "Burial" (Graveyard, Parish burial
-grounds, Burial grounds and charnel house, Cemetery network, (no house: crisisDependence.js))" and ".../^Grave
-maintenance$/g reads "Grave maintenance" (Graveyard)". Taken out, sha256 equal (`8e6a7e4b1bcde989`, `8535311ae996cdda`).
+Every other line of rungs 1, 3 and 5: old beside new as `CREMATION-RUNGS.md` in this folder has it (each row marked STANDS
+prints as today); the Graveyard's "Grave maintenance" and "Burial" already print as above, its other lines as today.
 
-No culture-keyed twin can print "Cremation" for rungs 1 to 3, "Cremation and burial" for rung 5 and "Burial" for rung 4
-at once. A row leaves `WAITING` only when every line reads true, so no rung builds. SENT TO THE CHAIR as a STOP; NOTHING
-BUILT. The door is not this lane's file.
+## FOR THE JOINER (NAMES ROWS BUILD 8)
 
-## RESUME PLAN (NAMES ROWS BUILD 8, written at the STOP; a successor on any account starts here alone)
+Every file outside docs changed since `fc133b689f1a`: `src/data/houseNamesByCulture.js`, `src/data/houseNameLinesByCulture.js`,
+`tests/domain/display/houseNameCells.data.js`, `tests/domain/display/houseNameTwinsOwnHouse.test.js`. No import changed.
 
-1. As BUILD 7's RESUME PLAN item 1, reading every chair entry newer than N-125 that names this seat or lane: the ruling
-   on this STOP above all.
-2. THE RUNGS, only as the chair rules the STOP: its tools are `CREMATION-RUNGS.md` (the lines) and the twins' header form.
-3. Then BUILD 7's RESUME PLAN items 2 to 4 (the five remaining of the six, the Greek-inspired first; then units 6 to 8).
+## THE FIELD
+
+NOT YET RUN at this seat (the tools are rebuilt in BUILD 6's RESUME PLAN item 1): owed for rungs 1, 3 and 5, old `fc133b689f1a`
+beside new, lines moving only in South-Asian-inspired towns that hold the house.
+
+## RESUME PLAN (NAMES ROWS BUILD 8; a successor on any account starts here alone)
+
+1. As BUILD 7's RESUME PLAN item 1, reading every chair entry newer than N-125 that names this seat or lane: the ruling of
+   rung 2's STOP above all.
+2. RUNG 2 as the chair rules it: its lines from `CREMATION-RUNGS.md` (rung 2's first line with the chair's change "to lead the
+   rite at the pyre"), each a twin of its changed words where the stored line holds a word the walkers let it off for
+   ("to close it." alone, not the priest).
+3. THE FIELD for the rungs built (see above), then BUILD 7's RESUME PLAN items 2 to 4 (the five remaining of the six, the
+   Greek-inspired first; then units 6 to 8).
