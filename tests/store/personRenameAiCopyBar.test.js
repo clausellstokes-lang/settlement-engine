@@ -117,7 +117,9 @@ describe('K12-S13: THE BAR. On the bracketed people of the born corpora, after e
     // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): the anti-vacuity
     // count alone, 263 -> 245 bracketed people (the Germanic-inspired name forms, N-43 (a), draw no whole name twice in a town, so fewer
     // people need a bracket). The goals figure below is not retaken (named for the join).
-    expect(ROWS.people, 'the 245 (anti-vacuity: both corpora ran)').toBe(245);
+    // RE-PINNED 2026-12-14 (NAME FORMS BUILD 9; the nineteenth chair's N-132 point 2 (a), signed for every row on either lane): the
+    // count alone, 245 -> 190 bracketed people, the Norse-inspired row's name forms drawing no whole name twice in a town.
+    expect(ROWS.people, 'the 190 (anti-vacuity: both corpora ran)').toBe(190);
     expect(ROWS.keyedGoals, 'the goals keyed by id to the renamed person').toBe(163);
     expect(ROWS.keyedGoalsFollowInTheRecord, 'the record').toBe(163);
     expect(ROWS.keyedGoalsFollowInTheCopy, 'the copy, as the record').toBe(163);
@@ -160,7 +162,9 @@ describe('K12-S15 (F2): a copy narrated before the record lost a card: the shiel
   it('plan C', async () => { await lostCard('C'); }, 1_800_000);
   it('plan V', async () => { await lostCard('V'); }, 1_800_000);
   it('every leaf both hold that agreed before an act agrees after it (0 added disagreement)', () => {
-    expect(LOST.people, 'the bracketed people after the lost card (anti-vacuity)').toBeGreaterThan(200);
+    // THE FLOOR FALLS WITH THE COUNT (2026-12-14, NAME FORMS BUILD 9; SIGNED BY THE CHAIR IN ADVANCE WITHIN A BOUND, N-132 point 2 (a):
+    // the round fifty next below the tree's count, never thirty or under): 186 people after the lost card, was more than 200
+    expect(LOST.people, 'the bracketed people after the lost card (anti-vacuity)').toBeGreaterThan(150);
     expect(Object.fromEntries(Object.entries(LOST.added).map(([a, l]) => [a, l.length])), 'added disagreement, by act').toEqual({});
   });
 });
