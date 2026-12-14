@@ -42,11 +42,15 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the workhouse master': 'the labour-house master',
   }),
   arabic: Object.freeze({
+    'the alewife': 'the date-wine seller', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 4)
     'the chief magistrate': 'the chief judge',
+    'the coaching-inn keeper': 'the relay-inn keeper', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 4)
     'the first councillor': 'the head of the notables',
     'the impresario': 'the master of the hall',
+    'the lanista': 'the school\'s master', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 4)
     'the lord\'s appointee': 'the emir\'s appointee',
     'the magistrate': 'the judge',
+    'the mayor': 'the town head', // the proposal's Mayor and council, T-3 point 3 (NAMES ROWS B 4)
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),

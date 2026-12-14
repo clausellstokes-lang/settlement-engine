@@ -770,6 +770,28 @@ them; the two siege lines print in a town of the culture under siege. No other c
 THE 37 FILES: 1269 of 1276, the 7 reds the base's own, the same hits (the callers' scan `rumorWords.js`; presumedThings ARM 1
 `rumorLines.js`, `saidLines.js`, and ARM 2; the edge guard's two cases; `negativeAssertionAnchor`'s two).
 
+## UNIT 3, THE THREE CULTURES' TWINS LEFT
+
+### THE ARABIC-INSPIRED
+
+Built as T-3 point 3 and T-8 sign them, no word of this seat's: Date-wine house (Alehouse, Ale house), Covered markets,
+Relay inn, Great burial grounds (with the siege twins of unit 2), Great prayer hall, Grand prayer hall, Town head and
+notables (the proposal's line and the reader's three), College of music ("Its members"), School of arms ("fighter"), Great
+arena; faces "the date-wine seller", "the relay-inn keeper", "the school's master", "the town head". The twins of the rows
+the cultures built before share are theirs with the culture's words; the four files as B 3's RESUME PLAN names them.
+A STOP FOR ONE LINE (T-3 point 3 (f)), sent to the chair: the Market square's "A broad open square given over to market
+days and fairs." with the signed word reads "A broad open covered market", which says the market is both open and
+covered. The row waits, its reason in `WAITING`; its other line ("public notices read in the covered market") is not built.
+NAMED FOR THE CHAIR'S READ, BUILT: "Different covered markets specialize: livestock here, cloth there, luxury goods
+elsewhere." (beasts are seldom sold under a roof).
+Red first at `5f65fd4a28`'s src data: 4 of 744 red (names, lines, faces, the siege case). Plants: a twin out ("Seat of a
+bishop") 1 red; a door cell out (Covered markets) 1 red; both out, sha256 equal (`65e4fba3fdb71474`, `d26399b422fd424b`).
+THE FIELD, every line of every catalogue house (its siege and crisis siblings among them), every house's name and the five
+faces, through the leaf in each of the eleven cultures and a blend, `5f65fd4a28` against this unit: 70 changes in the
+Arabic-inspired, each a built row's name, line or face; every other culture 0. (B 3's 192-birth render is not rebuilt: a
+stored sentence that names a house through the door is not in this field.) Every changed line, old beside new, is in
+`TWINS-BUILT.md`. THE 37 FILES: 1291 of 1298, the 7 reds the base's own, none naming a file of this unit.
+
 ## FOR THE OWNER (NAMES ROWS B 4, old beside new, his to strike)
 
 The East-Asian-inspired, a town under siege, the Great burial grounds:
@@ -783,6 +805,9 @@ The East-Asian-inspired, a town under siege, the Great burial grounds:
   a family endowed decides who is lifted and who is left." NEW: "The old plots are full, and with the roads cut the newly
   dead are laid wherever room can be found among them. What a family endowed decides who lies in the old ground and who in
   the new."
+
+The Arabic-inspired: every changed line, its names and its faces, old beside new, in `TWINS-BUILT.md` beside this file
+(70 lines).
 
 ## SIGNED BY THE SEAT (NAMES ROWS B 4, N-96)
 
@@ -801,7 +826,9 @@ The East-Asian-inspired, a town under siege, the Great burial grounds:
 
 ## FOR THE ONE WHO MERGES (NAMES ROWS B 4)
 
-Every file outside docs since `75976a4470d6`: `src/data/houseNameLinesByCulture.js` (the East-Asian-inspired siege twins),
+Every file outside docs since `75976a4470d6`: `src/data/houseNameLinesByCulture.js` (the East-Asian-inspired siege twins;
+the Arabic-inspired twins), `src/data/houseNamesByCulture.js` and `src/data/houseRoleWordsByCulture.js` (the
+Arabic-inspired cells and faces), `tests/domain/display/houseNameCells.data.js` (the Arabic-inspired rows built),
 `tests/domain/display/houseNameTwinsOwnHouse.test.js` (the siege lines read; one case),
 `tests/domain/display/houseNameRowsFive.test.js` (one case). No pin moved; no import under `src` changed; no security test
 changed.
@@ -811,8 +838,9 @@ changed.
 1. From the repository root on `lane/names-rows-b-2026-12-14`: deepen; `npm ci`. Read COMMON-TWENTIETH and
    START-NAMES-ROWS-B-4 on the record (`lane/chair-2026-11-08`), T-3 point 3, T-8 point 1, T-12 point 2 and every newer T
    entry naming this seat or lane; this STATE's B 3 and B 4 sections; `TWINS-BUILT.md`. Base figures: this seat's last push.
-2. DONE: T-12 point 2 (a), the siege lines (this push).
-3. NEXT: the Arabic-, Mesoamerican- and Steppe-inspired twins, one culture a commit, as B 3's RESUME PLAN point 3 lists the
+2. DONE: T-12 point 2 (a), the siege lines (`5f65fd4a28`); the Arabic-inspired twins (the Market square waits on the
+   chair's word for one line).
+3. NEXT: the Mesoamerican- and Steppe-inspired twins, one culture a commit, as B 3's RESUME PLAN point 3 lists the
    rows, with T-8 point 1 and the siege twins of the Great burial grounds (copy the East-Asian-inspired block's four siege
    twins; the rows case reds until they stand). The four files: the door's cell (`houseNamesByCulture.js`), the twins
    (`houseNameLinesByCulture.js`), the role words (`houseRoleWordsByCulture.js`), the test's data

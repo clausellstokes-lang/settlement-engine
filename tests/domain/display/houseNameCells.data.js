@@ -401,18 +401,7 @@ export const WAITING = Object.freeze({
     'Burial grounds and charnel house': CREMATION,
   }),
   arabic: Object.freeze({
-    'Alehouse': LINES,
-    'Ale house': LINES,
-    'Market square': LINES,
-    'Multiple market squares': LINES,
-    'Coaching inn': LINES,
-    'Burial grounds and charnel house': LINES,
-    'Cathedral (10,000+ only)': LINES,
-    'Great cathedral': LINES,
-    'Mayor and council': LINES,
-    'Bardic college': LINES,
-    'Gladiatorial school': LINES,
-    'Colosseum/arena': LINES,
+    'Market square': 'T-3 point 3 (f): its line "A broad open square given over to market days and fairs." does not fit its sentence with the signed word ("A broad open covered market"); sent to the chair (NAMES ROWS B 4)',
   }),
   mesoamerican: Object.freeze({
     'Alehouse': LINES,
@@ -578,6 +567,17 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Parish churches (50-100+)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
   }),
   arabic: Object.freeze({
+    'Alehouse': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i, // the five's twins, T-3 point 3 (NAMES ROWS B 4)
+    'Ale house': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
+    'Multiple market squares': /\bsquares?\b/i,
+    'Coaching inn': /\bcoach\w*/i,
+    'Burial grounds and charnel house': /\b(charnel|ossuary|bones?|lift\w*)\b/i,
+    'Cathedral (10,000+ only)': /\b(bishop\w*|cathedral)\b/i,
+    'Great cathedral': /\b(cathedral|prelate|great church)\b/i,
+    'Mayor and council': /\b(mayor\w*|civic council|magistrate)\b/i,
+    'Bardic college': /\b(bard\w*|amphitheat\w*)\b/i,
+    'Gladiatorial school': /\b(gladiat\w*|lanista)\b/i,
+    'Colosseum/arena': /\b(gladiat\w*|colosseum)\b/i,
     'International trade center': /\binternational\b/i,
     'Access to parish church': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
     'Parish church': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
@@ -869,11 +869,15 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the workhouse master': 'the labour-house master',
   }),
   arabic: Object.freeze({
+    'the alewife': 'the date-wine seller', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 4)
     'the chief magistrate': 'the chief judge',
+    'the coaching-inn keeper': 'the relay-inn keeper', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 4)
     'the first councillor': 'the head of the notables',
     'the impresario': 'the master of the hall',
+    'the lanista': 'the school\'s master', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 4)
     'the lord\'s appointee': 'the emir\'s appointee',
     'the magistrate': 'the judge',
+    'the mayor': 'the town head', // the proposal's Mayor and council, T-3 point 3 (NAMES ROWS B 4)
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),
