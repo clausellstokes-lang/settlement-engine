@@ -1,5 +1,104 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 10: STATE (kept current at every push; FIFTH JOIN 9's and earlier sections below are left as they were)
+
+`git rev-parse HEAD` at seating: becc57644ed6e3ec8a98a6e21ae3eac06669c66b, equal letter for letter to the lane read by name.
+Seat: FIFTH JOIN 10, the joiner seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe).
+Session: session_01ACmDYa7tLBF2Hr9wHXQHRb. Seated at 16:00 UTC on 2026-12-14 (T-1 point 4 (4)).
+Start file: `docs/chair/2026-12-14/twentieth/prompts/START-FIFTH-JOIN-10.txt` on the record at `b00f8b576b8a`, sha256
+`bd0a788880b57e72ef885efa3db8fafb5a022c92b5631cc48817dc361fd3ec74`, checked at seating. NAMED AT SEATING (T-1 point 3 (g)):
+merge 46, the second rows lane of the houses' names at `43076bb4665e`; merge 47, THE NEW FRAME'S SWITCH at `6bfa8ecf4393`,
+on the owner's word (N-145 point 9); each tab's own switch stays held. This seat cures nothing.
+
+## STEP 1, THE BASE (16:06 to 16:08 UTC)
+
+The checkout unshallowed whole; `npm ci` exit 0. By COMMON point 16 (d) the base is FIFTH JOIN 9's. Both lanes read by name at
+16:07 UTC, each equal to the sha named; `git merge-tree` against the join's tip: NO CONFLICT for either.
+
+## THE TABLE OF MERGES (FIFTH JOIN 10)
+
+| n | lane | sha merged | merge commit | conflicts | the lane's own tests | the hook's gates |
+|---|---|---|---|---|---|---|
+| 46 | NAMES ROWS B 2's, `lane/names-rows-b-2026-12-14` (STOPPED at the owner's line, read by the chair at its close: it stands, N-143 point 5; named at seating, T-1 point 3 (g)) | `43076bb4665e98f01866b104093dc7cab44731ad` (read by name at 16:07 UTC: equal) | `f4e545c125661de22b5d580dd3ced11d14aa9404` | NONE; merge base `74c59770ab3a`; 25 ahead, 15 files; one file both sides change, `tests/domain/display/houseNameCallers.scan.test.js`, merged by git; the tree equals git's own merge (`15d6fec71215`); the lock file equal. Its RESUME PLAN read (the eleven cultures' house names; the Celtic-inspired rows, the meeting with the first rows lane at `fb9a00235b06`, the Dwellings, the twins re-worded by the chair's orders) | EVERY TEST FILE UNDER `tests/security` BY NAME, before the push (233 files): 230 green, 1 skipped, 2 red, 2,891 of 2,894 cases green: the join's own two (`houseDescReadCensus` 1; `playerFilesAtRest` 1, red on purpose), as at merge 45. NO SECURITY CASE GREEN IN THE JOIN IS RED ON THIS TREE. 17 files by name besides: the edge guard, the app's own voice, the two that read every test file, `presumptionClasses.walker`, `presumedThings.walker`, the two that read the cells' data (`houseNameCellsWhole`, `houseNameTwinsOwnHouse`) and the 9 test files the merge changes: 13 green, 4 red (4 cases of 930). THE EDGE GUARD GREEN: NO EDGE ADDED. THE APP'S OWN VOICE GREEN: IT REFUSES NO LINE. The 4 red run alone at the first parent `becc57644e` in a scratch worktree: the same four cases red there, bodies equal: THE BASE'S (`mutationCoverageManifest` TOTALITY, 8 security files of the veil's lane with no entry; the anchors walker 4 files, `simulationDrawerPresentation` the base's and merge 42's three; `presumptionClasses` 1 row, `ViabilityTab.jsx` "Forge a settlement first."; `houseNameRowsFive` 1, see the next line). A RED OF MERGE 45 THAT ITS RUN DID NOT REACH (a file outside `tests/security`): `houseNameRowsFive` › "the control: the house shown, the line stands at rest", GREEN at merge 44's tip `90da5d3b66` and at this lane's sha, RED at merge 45's tip and here: the players' record at rest no longer carries the control's line. Named to the chair; nothing cured. NO RED OF THE LANE, NONE OF THE MEETING. Births move by the lane's signed units alone (its STATE's field: the Celtic- and Norse-inspired house lines, every other culture 0) | at the push of `4fca7c8dc6f9` |
+| 46, `tests/lint` WHOLE (T-2 point 3 (b), read after the push of merge 46 and run at once on its tip `4fca7c8dc6f9`) | | | | | 241 files: 216 green, 25 red, 57 cases of 3,489 (16 skipped). The 25 red files run alone at the first parent `becc57644e` in a scratch worktree: the same 57 case titles red there, the messages equal: THE JOIN'S, NONE BROUGHT BY MERGE 46. Among them `ledgerCitationIntegrity` fails to load: it reads the local ref `refs/heads/review-fixes-2026-07-08`, which a fresh clone does not hold (the container's). Which earlier lane brought each of the 57 is not bisected here (no joiner ran `tests/lint` whole before this seat) | |
+| 47 | LOOK FRAME 8's, THE NEW FRAME'S SWITCH, `lane/switch-frame-2026-12-14` (named at seating on the owner's word, N-145 point 9, T-1 point 3 (g); EACH TAB'S OWN SWITCH STAYS HELD) | `6bfa8ecf4393036ea74b37f837010f144c658fac` (read by name at 16:07 and 17:04 UTC: equal) | `90d97b4b3223589bf81dd03f6e0bec6e31d92c8b` | NONE; merge base `d8839e87df26`; 7 ahead, 30 files (the two its account omits among them: `src/components/organic/dossierRail.css`, `e2e/frame-ribbon-shut.spec.js`); three files both sides change, each merged by git (`src/components/OutputContainer.jsx`, `tests/lint/.prose-numerics-baseline.json`, `tests/ui/dossierBarLive.test.jsx`); the tree equals git's own merge (`d03a96867cea`); the lock file equal. Its STATE's FOR THE JOINER and FOR THE ONE SIGNING read | 10 files by name: the edge guard, the app's own voice, the lane's four `tests/ui` files (`dossierFrameSwitch` new; `dossierBarLive`, `dossierRailLive`, `dossierNarrativeNavGate` re-aimed by the lane), `sectionListLive`, `brandDerivatives`, `aiMediaProvenance`, `organicSamples`: 9 green, 1 red. THE EDGE GUARD GREEN: NO EDGE ADDED. THE APP'S OWN VOICE GREEN: IT REFUSES NO LINE. The lane's re-aimed files GREEN on the merged tree. eslint on `OutputContainer.jsx` and `SettlementDossierHero.jsx` exit 0. `organicSamples` drift guard RED, red at the first parent too (it stops at the first stale page, `dossier-desk.html`, the base's): measured by a throwaway regeneration in two scratch worktrees outside the repository, discarded at once: 72 pages stale on each tree, 59 equal on both (THE BASE'S) and EXACTLY THE 13 `look-frame-*` PAGES THE LANE LISTED differing (held below). `tests/lint` WHOLE: 241 files, 25 red, 57 cases of 3,489, THE SAME 57 TITLES as merge 46's tip; two messages move: the anchors walker gains one row, `tests/ui/dossierFrameSwitch.test.jsx` 5 lines (97, 101, 108, 109, 110; ceiling 0), red the same at the lane's sha: THE LANE'S OWN, for the frame's successor, no row added; `sovereigntyLightingContract` the estate's file count 4,370 to 4,371 against its pin of 3,996 (red before; the merge adds files; held below). EVERY TEST FILE UNDER `tests/security` BY NAME, before the push (233 files): 230 green, 1 skipped, 2 red, 2,891 of 2,894 cases green: the join's own two (`houseDescReadCensus` 1; `playerFilesAtRest` 1). NO SECURITY CASE GREEN IN THE JOIN IS RED ON THIS TREE. NO RED OF THE MEETING. NO BIRTH MOVES: the frame's mount, no generator touched | at the push of `5c8a82e82daa` |
+| 48 | JOIN CURES 11's, `lane/join-cures-5-2026-12-14` (CLOSED again after unit 4, read by the chair; NAMED AS MERGE 48 in T-5 point 2) | `65b07827f1c36d1ef6cf78d61825ee323e12f4a9` (read by name at 17:55 UTC: equal) | `8c029e6a8c4d1acfaae77cb3967d74d7ea3a704a` | NONE; merge base `becc57644ed6` (merge 45's tip); 6 ahead, 9 files; three files both sides change, each merged by git (`houseNameCallers.scan.test.js`, `houseNameRowsFive.test.js`: merge 46's loop and unit 4's helper both stand, the one meeting T-5 foresaw; `.prose-numerics-baseline.json`); the tree equals git's own merge (`c409b65e52e2`); the lock file equal | THE FIVE FILES OF T-4 POINT 2 (d) BY NAME (`houseNameRowsFive`, `houseNameCallers.scan`, `briefs`, `dmScreenView`, `ruinFilterRoster.walker`): ALL GREEN; THE CONTROL OF MERGE 45 CURED BY THE MERGE. With the edge guard, the app's own voice, `sectionSearch`, `powerRegisterProves`, `mutationCoverageManifest`: 9 green, 1 red (1 case of 824; 2 skipped, `sectionSearch`'s describe kept for an environment variable, as written). THE EDGE GUARD GREEN: NO EDGE ADDED. THE APP'S OWN VOICE GREEN: IT REFUSES NO LINE. CURED BY THE MERGE: `powerRegisterProves` 2 (the whole file green), `sectionSearch` 2, `houseNameRowsFive` the control. LEFT: `mutationCoverageManifest` TOTALITY, the same eight veil files (SERVER-VEIL 33's unit 1b, T-6 point 4 (f), not yet named to the joiner). `tests/lint` WHOLE: 25 files, 57 cases, THE SAME TITLES AND MESSAGES as merge 47's tip. EVERY TEST FILE UNDER `tests/security` BY NAME, before the push (233 files): 2,891 of 2,894 cases green, 1 skipped, the join's own two red alone. NO SECURITY CASE GREEN IN THE JOIN IS RED ON THIS TREE. NO RED OF THE LANE, NONE OF THE MEETING. NO BIRTH MOVES: the roster's and the owners' fronts' order (signed), tests | at the push of this commit |
+
+## THE JOIN'S `tests/lint` REDS, A ROW A FILE (T-9 point 2 (a); made on merge 48's tree `8c029e6a8c4d`, `tests/lint` whole: 241 files, 25 red,
+57 cases and 3 suites that stop, 60 in all; every one red alike at merge 45's tip `becc57644e`, none of merges 46, 47 or 48). FOR THE NEXT
+CURES SEAT. The class is this seat's one word from each red's own message; nothing cured, no pin moved, no row added.
+
+| File (`tests/lint/`) | Red | Class | What it asks |
+|---|---|---|---|
+| `writerReach.walker` | 9 | PIN | the frozen shapes' digest, the write population 1,758 for 1,746, the banked cohort 1,427 for 1,419, eight dark identities unbanked (`animal on kinds` first); the mutants read the same moved counts |
+| `proseWiringCensus.walker` | 9 | STALE | the committed census reads `stale-stamp` against three stamped composers; every count of the eight others follows it (112 for 108, 35 for 33, 110 for 108, 28 for 25, rows by source 125 for 131) |
+| `tuningRegister.walker` | 6 | PIN | the inventory exact both ways; tables with no row; P2 and P3 files over zero; the six ceilings; 26 half-united tables |
+| `observedShapeReaders.walker` | 6 | PIN | the live inventory against the frozen one (reads 2,231 for 2,197; the unreviewed UI cohort 55 files for 49); one frozen row gone from the detector; nine inputs drifted since the mint |
+| `domainAnyCastBaseline` | 4 | WALKER | any-cast debt over its baseline (183 files for 169); undeclared overruns; the test's own words: widening the baseline is not the cure |
+| `proseNumerics` | 3 | WALKER | two rows found and not listed, one stale row (as FIFTH JOIN 9's table measured them); whether a found row is a leak is the cures seat's reading |
+| `proseFamilyContract.walker` | 3 | PIN | the four families' corpus (scalar rows 37,869 for 38,417), the 58 identities' digests, the pulse history's twelve records |
+| `sovereigntyLightingContract.walker` | 2 | PIN | the estate's file count 4,371 for 3,996 (merge 47 adds one); the files parked by `each`/`for` over their ceiling |
+| `proseCorpusBytes` | 2 | PIN | six roster files' raw bytes off their exact figure; four outside the gzip band |
+| `newsHeadlineContract.walker` | 1 | PIN | a suite that stops: the Wizard News introductions 413 for 421 |
+| `newsVoiceContract.walker` | 1 | PIN | the same stop, 413 for 421 |
+| `contractTestAntiVacuity.walker` | 1 | WALKER | rule 2: an exhaustive claim backed by a local literal (literal-union vacuity) |
+| `factLayers.walker` | 1 | PIN | readers' banked lines 112 for 108 |
+| `mutationCoverageManifest` | 1 | WALKER | TOTALITY: eight proof files of the veil's lane with no row (SERVER-VEIL 33's unit 1b, T-2 point 3 (a); its lane not yet named to the joiner) |
+| `negativeAssertionAnchor.walker` | 1 | WALKER | five files: `simulationDrawerPresentation` 2 (ceiling 1); merge 42's three (`postGenCoach` 2, `wizardNextSteps` 4, `tonightPersonTag` 1); merge 47's `dossierFrameSwitch` 5 |
+| `netCurrentExtractorAnchor.walker` | 1 | WALKER | one unanchored create-or-replace extractor |
+| `presumptionClasses.walker` | 1 | WALKER | one line not banked: `ViabilityTab.jsx`, goods, "No coherence data available. Forge a settlement first." |
+| `proseComposed.walker` | 1 | PIN | the shipped corpus reading 2,326 over its 2,103 |
+| `proseDrawnAnchors.walker` | 1 | WALKER | a literal state-prose sentence used as a test's anchor |
+| `samenessHideable.walker` | 1 | WALKER | TOTALITY: pool-shaped tables unregistered or stale |
+| `seedLoopTotality.walker` | 1 | WALKER | eight bare seed loops in the test corpus |
+| `siteCoherenceRatchet` | 1 | PIN | the contradiction inventory moved (by the test's own words, an added row is a regression until proven otherwise) |
+| `styleLaw.walker` | 1 | PIN | one dead allowance in the register, `accountFaq.aiOrSim.a` |
+| `styleShorthandLonghand.walker` | 1 | PIN | the walk's floor: 174 pairs found for at least 186 |
+| `ledgerCitationIntegrity` | 1 | none of the four: THE CONTAINER'S | a suite that cannot load: it reads the local ref `refs/heads/review-fixes-2026-07-08`, which a fresh clone does not hold |
+
+By class: PIN 13 files, 35 reds; WALKER 10 files, 15 reds; STALE 1 file, 9 reds; REAL none read from the messages; the container's 1 file, 1 red (60 in all).
+
+## HELD FOR THE ONE SIGNING (FIFTH JOIN 10), none taken
+
+| File | Old | New | Brought by |
+|---|---|---|---|
+| `docs/samples/organic-craft/look-frame-*.html`, 13 pages (`bar-gallery-city`, `bar-gallery-thorp`, `bar-gallery-titled-city`, `bar-players-city`, `bar-players-shut-city`, `bar-players-thorp`, `rail-edit-city`, `rail-narrated-city`, `rail-ribbon-city`, `rail-ribbon-thorp`, `rail-running-city`, `rail-under-city`, `rail-under-thorp`), held by `organicSamples`' drift guard | the pages as committed | one minting (`UPDATE_ORGANIC_SAMPLES=1`), the rail's sheet as the frame mounts it | merge 47 (its one minting, N-145 point 9) |
+| the same guard, 59 other pages (`dossier-desk.html` first) | as committed | stale at merge 46's tip already | the join before merge 47 (not bisected) |
+| `tests/lint/sovereigntyLightingContract.walker.test.js`, the estate's file count | pin 3,996 (4,370 at merge 46's tip) | 4,371 | merge 47 adds the one file (the pin was red before it) |
+| the frame lane's re-aims (`dossierBarLive` 4 arms, `dossierRailLive`, `dossierNarrativeNavGate`, the `proseNumerics` row) | as its STATE's FOR THE ONE SIGNING | merged as the lane made them, green on the merged tree but `proseNumerics` (red before, its titles unchanged) | merge 47 |
+
+## RESUME PLAN (FIFTH JOIN 10; kept current)
+
+1. A full clone (`git fetch --unshallow origin`), `npm ci`. This tip's figures are the successor's base (COMMON point 16 (d)).
+2. MADE AND PUSHED (merge 48's push carries this line): merge 46 (the second rows lane of the houses' names at `43076bb4665e`); merge 47 (THE NEW FRAME'S
+   SWITCH at `6bfa8ecf4393`, on the owner's word; each tab's own switch stays held); merge 48 (the join's cures at
+   `65b07827f1c3`, T-5 point 2).
+3. NEXT: MERGE 49, PLAIN LAST 4's, `lane/plain-last-2026-12-14` at `24cce430d0aea05de85a473867edf281db9792ec` (T-6 point 5),
+   measured on merge 48's tree: NO CONFLICT (tree `7d75ec0827fa`), no file both sides, the lock file equal. Then what the chair names by sha (T-1 point 3 and the start file's list of what the chair expects to name), each measured
+   by `git merge-tree` against the tree it meets, each pushed alone with one line to the chair. Mint nothing, re-record
+   nothing, re-aim nothing: what a merge would have minted or re-aimed goes under HELD FOR THE ONE SIGNING.
+4. BEFORE THE PUSH OF EVERY MERGE: `tests/lint` WHOLE (T-2 point 3 (b): a red there that is no security case does not
+   stop a merge; it is listed with the lane that brought it and told to the chair), and every test file under `tests/security` by name (233 files, about 26 minutes, in the
+   background with its exit code in its own log, waited in the foreground under ten minutes a wait); the join's own two
+   reds alone are allowed (`houseDescReadCensus` 1, `playerFilesAtRest` 1); a case green in the join and red on the merged
+   tree is a STOP: nothing pushed, the file and its count alone to the chair. FROM MERGE 48 ON (T-4 point 2 (d)): the five files
+   that read the players' record or the feed at rest, by name (`tests/domain/display/houseNameRowsFive.test.js`,
+   `tests/domain/display/houseNameCallers.scan.test.js`, `tests/domain/briefs.test.js`, `tests/domain/dmScreenView.test.js`,
+   `tests/lint/ruinFilterRoster.walker.test.js`): a guarantee's case green in the join and red after is a STOP; a red
+   control stops nothing and is told in the merge's message. AFTER EVERY MERGE: the edge guard
+   (`tests/architecture/engineCoreLazyEdge.test.js`) and the app's own voice (`tests/lint/appVoice.walker.test.js`) by name,
+   the two that read every test file (`mutationCoverageManifest`, `negativeAssertionAnchor.walker`), and the test files the
+   merge changes; reds classed at the first parent in a scratch worktree outside the repository.
+5. THE JOIN'S REDS AT THIS TIP: `tests/lint` whole 25 files, 57 cases (the 57 titles of merge 46's row, equal at
+   `becc57644e`; the anchors walker with merge 47's row `dossierFrameSwitch` 5 lines, the frame lane's own; the estate's count
+   4,371); `organicSamples` (72 pages stale, 13 merge 47's, held); `mutationCoverageManifest` TOTALITY (8 veil files);
+   `tests/security` the join's own two. Cured by merge 48: the control, `powerRegisterProves` 2, `sectionSearch` 2. THE
+   LIST OF T-9 POINT 2 (a) stands above (THE JOIN'S `tests/lint` REDS, A ROW A FILE); kept current at each merge's push.
+6. NOT NAMED until the chair names it by sha: the plain surface's lane again; the join's cures' lane again; the players'
+   gain's lane; the rumors' redesign's lane; the pairing's lane; the name forms' lanes (N-117 point 7 (d)). Each tab's switch.
+7. THE CHAIR MAY STOP EVERY SEAT at the week's line: push what passes the gates, say the tip in one line; a merge half made is
+   abandoned, never pushed. A successor on another account starts from this STATE alone.
+
 # FIFTH JOIN 9: STATE (kept current at every push; FIFTH JOIN 8's and earlier sections below are left as they were)
 
 `git rev-parse HEAD` at seating: a8a9a9eb4e5812d1e02bf61496fc5876c54301c8, equal letter for letter to the lane read by name.
