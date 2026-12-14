@@ -38,3 +38,26 @@ WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT.
 
 SEEN IN THE PICTURES, NOT CHANGED. At 390 the open group's word touches its raised tab's edge (picture 4): the kit's own
 rule for a phone's width (`organicDevices.css`, `.lk-tabs__group` under 40rem), not this lane's to change.
+
+## SURFACE 2: THE SEARCH (`pictures/search-*.png`)
+
+The same town and pages as surface 1, with "Hau" typed into the search (two of the village's people bear the name).
+Taken at 22:55 to 23:08 UTC; the new pair taken again after the cure named at the end of this section.
+
+1. `search-1-maker-1366.png`, the maker's saved town at a desk.
+2. `search-2-maker-390.png`, the same on a phone.
+3. `search-3-reader-1366.png`, the Gallery's page of the town (a visitor) at a desk.
+4. `search-4-reader-390.png`, the same on a phone.
+
+WHAT CHANGES FOR A PERSON. The search field is a ruled line on the page (the look's slip) instead of a white box; what
+is typed into it is set in the page's italic. The "×" that clears it stands bare beside it. In the results, each tab's
+name heads its found things in the page's own large heading, underlined as a link, and a ruled line closes each group.
+On the maker's page the floating list beside the page now lists the groups found ("Plot Hooks", "NPCs", ...), since
+each is a heading of the page. What is found, in what order, the found cards themselves, Enter, Escape, the "×", a
+press on a group's name, "N more on ..." and the line when nothing is found are as before.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT. Nothing. (The found cards are each tab's own card, by the owner's
+standing ruling that a found person is the person's card; they change when their tabs are rebuilt, not here.)
+
+A FAULT FOUND IN THE FIRST NEW PICTURE AND CURED BEFORE THE PUSH: the "×" stood in a grey box (the browser's own button
+border, which the sheet had not undone). The sheet now undoes it, and the guard reads that rule.

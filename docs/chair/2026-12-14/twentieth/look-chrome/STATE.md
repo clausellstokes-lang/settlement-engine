@@ -52,6 +52,44 @@ neither strip nor the kit). Lazy: `OutputContainer` js 86,514 -> 84,678; its css
 there by the build's own split). No pin names these chunks.
 PICTURES: `pictures/index-1..6`, read in `OLD-NEW.md`; each looked at.
 
+## SURFACE 2, THE SEARCH (CONFIRMED, 22:42 to 23:10 UTC)
+THE MEASURE. Blocks: the field (the kit's ruled slip `lk-search`, as `organic/proving/ServicesBill.jsx` keeps its own),
+its clear control (the house Button with its box unset, its mark drawn by the sheet, as the Services twin's), the results
+region (a page of the kit), each found group (a block of the kit, `section.lk-block`, headed by the kit's `SectionHead`
+whose words are a press that opens the tab), "N more on {tab}" (the kit's `Verb` handed an action), the empty line and
+the players' shipped prose (a paragraph of the page). THE FOUND CARDS stay their tabs' own components (X-19b R2: the
+person is the NPC card); every one of them is mounted from a file under `src/components/new/` that the switch's and the
+other look builders hold, so none is changed here (FOR THE JOINER). Faces: as the index. Tests: the 38 files and the 14
+security files, by name.
+THE BUILD. `DossierSearchBar.jsx`: the field on a kit page (`Surface role="search"`, `lk-page lk-chrome-search`), the
+`IconButton` clear replaced by the house Button (`lk-chrome-clear`, named "Clear search", title "Clear search"), its "×"
+drawn by `organicChrome.css`. `DossierSearchResults.jsx`: the region a kit page, each group a kit block with a section
+head (`h2`, id `search-{tab}`; it was an `h3`), the head's press drawn as the head's own words with the page's link
+rule; "N more" a kit verb; the empty line and the shipped prose paragraphs of the page; `theme.js`, `literaryTitle`,
+`useIsMobile` and `proseFontSize` leave the file. The search's derivations (`searchDossier`, `enumerateDossierObjects`,
+`rankDossierObjects`, the renderers and their props) are not touched.
+RED FIRST. `tests/ui/lookChromeSearch.test.jsx` (new), four arms on three faces, 12 cases: AT THE BASE arms 1 to 3 red
+(form), arm 4 green (the functions: a group's head opens its tab, Escape, the empty line). AFTER: 12 of 12. THE PLANT:
+the field's class `lk-search` renamed: arm 1 RED on all three faces; taken out, `DossierSearchBar.jsx` sha256
+`8d0fbe56b2078c31` before and after. Arm 3 also reads that the sheet undoes the clear's border (the fault below).
+AFTER THE BUILD, by name: the 14 security files 129 of 129 (EQUAL); the 38 files with this lane's three: 741 of 746, the
+5 reds the base's, bodies equal. No test re-aimed for this surface.
+A FAULT SEEN IN THE FIRST NEW PICTURE, CURED BEFORE THE PUSH: the clear's "×" stood in the browser's own button border
+(2px outset; the inline border unset, the sheet not undoing the user agent's). The sheet now sets `border: 0`,
+`padding: 0`, `appearance: none`; measured in the browser after: no border. (The rebuilt Services tab's own clear has
+the same rule without `border: 0`; it is not this lane's file: named FOR THE JOINER.)
+SIZES: no first-paint file changed (both search files are lazy, outside the build's eager graph); not built again.
+
+## SURFACE 3, THE FOOT: MEASURED, A STOP (23:10 UTC)
+The live settlement page prints NO FOOT on any face (`OutputContainer.jsx`; the eighteenth chair's look-frame STATE,
+row (1): "THE FOOT: none in OutputContainer"). Its house colophon was taken off the on-screen dossier by THE OWNER'S
+ORDER OF 2026-07-21 (recorded in `OutputContainer.jsx` beside where it stood; it stays on About and the PDF cover). The
+sample's foot (`samples/look/LookOverview.jsx :: LookFrame`) prints two verbs, "Save to Library" (`landing.brief.save`)
+and "Export PDF", which no saved page prints there: the maker's rail already says "Export Dossier" and the page is
+already saved. Building it adds visible words and verbs and stands against an owner's order: a kept stop (a measure
+that refutes the start file). SENT TO THE CHAIR with ONE PROPOSAL: no foot is built; the page keeps no foot, as the
+owner's order left it; surface 3 closes as measured. NOT BUILT until the chair rules.
+
 ## FOR THE OWNER
 See `OLD-NEW.md`. WORDS: no visible word changed, added or cut. The tabs' words are their labels, as before. Gone, as
 named there: the tabs' sixteen pictures; the desk's two "Scroll tabs" arrows (ruled, E-57 point 6 (e)); the phone's
@@ -69,7 +107,17 @@ fading edge arrows; the launch shimmer (ruled, E-57 point 6 (e)); the Guidance t
 | `tests/components/crisisTab.test.jsx` | one line: the crisis mark read by the kit's class |
 | `tests/lint/noClampOnDossierText.walker.test.js` | the strip's `nowrap` row out |
 | `tests/lint/rawButtonBaseline.test.js`, `scripts/.raw-button-baseline.json` | the strip's row out; the budget 35 -> 32 |
-OTHER LANES' FILES MET: none changed. `MobileTabStrip.jsx` (a primitive, still mounted by `AccountNav.jsx`), the kit
+| `src/components/dossier/DossierSearchBar.jsx` | the field the kit's slip on a kit page; the clear the house Button, its mark drawn by the sheet |
+| `src/components/dossier/DossierSearchResults.jsx` | the results a kit page; each group a kit block with a section head; "N more" a kit verb |
+| `tests/ui/lookChromeSearch.test.jsx` | NEW: the guard of the search |
+THE FOUND CARDS the results mount, each its tab's own export, NOT CHANGED HERE: `new/npcComponents.jsx` (NPCInlineCard,
+NPCRelCard2, ConflictCard), `new/neighbourComponents.jsx`, `new/serviceComponents.jsx` (ServiceItem),
+`new/tabs/InstitutionsTab.jsx` (InstitutionCard, institutionsWithServices), `new/tabs/ServicesTab.jsx`
+(serviceChainDepthMap), `new/tabs/power/PowerStrata.jsx` (FactionRow), `new/tabs/RelationshipsTab.jsx`,
+`new/tabs/HistoryTab.jsx`, `new/tabs/TraditionsTab.jsx`, `new/tabs/PlotHooksTab.jsx`, `new/tabs/ResourcesTab.jsx`: the
+switch's and the look's builders keep these exports under their names (LOOK-ALL-COMMON B), and the results draw what
+they become. The rebuilt Services tab's clear (`ServicesBill.jsx`, `.lk-services-clear`) lacks `border: 0` (see
+surface 2's fault). OTHER LANES' FILES MET: none changed. `MobileTabStrip.jsx` (a primitive, still mounted by `AccountNav.jsx`), the kit
 (`Devices.jsx`, `organicDevices.css`, `Manuscript.jsx`) and `scripts/.observed-shape-readers-baseline.json` (it lists
 both strip files by hash; its check is red at the base and not re-frozen here) are read, not changed.
 
@@ -78,6 +126,10 @@ THE INDEX on a reader's page (shared, the players' link, the maker's player view
 the `allTabs` list `OutputContainer.jsx` builds for that page (its gates unchanged: no Notes, Crisis or Versions tab to
 a reader), the visible groups derived from it, and the selection. It reads no field of the record; it prints each
 tab's label and nothing else; it prints no id (the ids `sf-group-*`, `sf-tab-*` are attributes, as before).
+
+THE SEARCH on a reader's page reads only what it read: the same derivations with the same arguments (`publicDossier`,
+`playerView`, the page's record, the tabs list); the drawing alone changed. The group head prints the tab's label, the
+"more" line a count and the label, the empty line the reader's own query. No field and no id printed that was not.
 
 ## SIGNED BY THE SEAT (N-96)
 (a) Mechanical: `tests/lint/noClampOnDossierText.walker.test.js`, the row `DossierTabStrip.jsx nowrap 1` out (the strip
@@ -89,13 +141,14 @@ the desk case: the launch tone on a launch tab, idle and lit, and not on a live 
 and `is-on` (the shimmer leaves by E-57 point 6 (e)).
 (b) Readings: "the launch tones and their note" read as the launch tone's mark on the tab (the old `data-tone`, the
 kit's `is-launch`); the strip prints no other note. The two strips are one device, so one file mounts it and the group
-strip's file leaves, rather than two files each drawing half of one device.
+strip's file leaves, rather than two files each drawing half of one device. "Each found card an entry" read as: each found card is its
+tab's own card (X-19b R2), which the tab's own builder rebuilds; the results' own furniture is rebuilt here.
 
 ## FOR THE ONE SIGNING
 Nothing rises. Moved, each a fall: the raw-button budget 35 -> 32; the first paint 1,307,929 -> 1,307,889 B.
 
 ## NOT BUILT, BY NAME
-Surface 2 (the search) and surface 3 (the foot): next, in that order.
+Surface 3 (the foot): STOPPED, measured above; it waits on the chair's ruling.
 
 ## RESUME PLAN (a successor on another account starts here alone)
 1. Fetch, read COMMON-TWENTIETH, LOOK-ALL-COMMON and the start file on the record, and the chair's entries after T-21
@@ -110,12 +163,12 @@ Surface 2 (the search) and surface 3 (the foot): next, in that order.
    versionsMount, organicIndexTabs, howToUseLivingWorld, supplyLineWordSurfaces, safetyReaderBytes; `lint/`
    noClampOnDossierText.walker, ruinFilterRoster.walker, goalPrintSites.walker, finalLinesPrintGate.walker), plus
    `ui/lookChromeIndexTabs` and `lint/rawButtonBaseline`. Expect the 5 base reds named above and nothing else.
-3. SURFACE 2, THE SEARCH (`DossierSearchBar.jsx`, `DossierSearchResults.jsx`): the field in the kit's ruled slip
+3. (DONE at this lane's second push.) SURFACE 2, THE SEARCH (`DossierSearchBar.jsx`, `DossierSearchResults.jsx`): the field in the kit's ruled slip
    (`<input className="lk-search">`, as `organic/proving/ServicesBill.jsx` keeps its own, the clear word a house Button
    drawn by the sheet); each found group a section head the list reads; each found card an entry WITHOUT changing the
    cards' own files under `src/components/new/` (shared with the six tabs: name them FOR THE JOINER). The search's
    security cases (`liveCardReadsItsPage`, `houseDescEyeClosed`) and the 14 above run before and after, never re-aimed.
-4. SURFACE 3, THE FOOT, as `samples/look/LookOverview.jsx :: LookFrame` draws it (the house's save verb and "Export
+4. (STOPPED: read the chair's ruling first.) SURFACE 3, THE FOOT, as `samples/look/LookOverview.jsx :: LookFrame` draws it (the house's save verb and "Export
    PDF"); the frame's measure (eighteenth chair, look-frame STATE row (7)) found that the live page prints NO foot and
    that the dossier's colophon was removed by the owner's order of 2026-07-21: measure first, and if the foot would add
    words or verbs the live page does not print, STOP to the chair with one proposal.
