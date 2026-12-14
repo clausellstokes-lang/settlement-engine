@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 /**
  * lookSystemsMount.test.jsx: THE SYSTEMS GROUP'S THREE TABS IN THE NEW LOOK, THE MOUNT'S GUARD (LOOK SYSTEMS 1, the
- * twentieth chair, 2026-12-14; LOOK-ALL-COMMON point F). Each tab is rebuilt in place, at its own path and under its own
+ * twentieth chair, 2026-12-14; LOOK-ALL-COMMON point F): the Outlook and Magic. Each tab is rebuilt in place, at its own path and under its own
  * name; on each of its faces the page draws it in the kit's devices: the page is the kit's sheet (`article.lk-page`), every
  * section is a section head the frame's list reads (`h2.lk-sechead__text` with an address), and none of the old surface's
  * own boxes is drawn (no element of the page paints its own ground, edge, corner or shadow inline).
@@ -20,6 +20,7 @@ import { withPublicProse } from '../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../src/components/new/publicProseCompose.js';
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { ViabilityTab } from '../../src/components/new/tabs/ViabilityTab.jsx';
+import MagicTab from '../../src/components/new/tabs/MagicTab.jsx';
 import BIRTHS from '../fixtures/readerValidationOnPage.births.json';
 
 afterEach(cleanup);
@@ -85,6 +86,7 @@ function lookFaults(container) {
 
 const SURFACES = [
   { name: 'the Outlook', mount: (rec, props) => <ViabilityTab settlement={rec} narrativeNote={null} {...props} />, sections: true },
+  { name: 'Magic', mount: (rec, props) => <MagicTab settlement={rec} {...props} />, sections: true },
 ];
 
 describe('the Systems group\'s tabs draw in the kit\'s devices on every face', () => {
@@ -101,6 +103,12 @@ describe('the Systems group\'s tabs draw in the kit\'s devices on every face', (
       }
     }
   }
+
+  test('Magic\'s sections are heads the list reads: a stored birth prints its standing and its roles, each with its address', () => {
+    const { container } = render(<MagicTab settlement={clone(BIRTHS['soak1k-0'])} />);
+    const heads = [...container.querySelectorAll('h2.lk-sechead__text[id]')].map((h) => h.id);
+    expect(heads.slice(0, 2)).toEqual(['magic-standing', 'magic-roles-head']);
+  });
 
   test('the Outlook\'s sections are heads the list reads: the hand-built town prints four, each with its address', () => {
     const { container } = asStaff(true, () => render(<ViabilityTab settlement={clone(HAND_BUILT)} narrativeNote={null} />));

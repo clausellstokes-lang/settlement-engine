@@ -34,3 +34,13 @@ WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT:
   the same). "Issues", "Warnings" and "Generator checks (staff)" are unchanged.
 - A shut section's rows are now in the page while it is shut (hidden, as a fold holds them), where the old one drew them
   only once opened. Nothing more is printed: the old section printed the same rows when opened.
+
+## Magic
+
+NO PICTURES YET: the command that serves the two trees for the pictures was refused by this seat's permission check
+(STATE, NOT BUILT). What changes for a person, measured by the words: the boxes with tinted headers and slate edges
+round Standing, Roles, the dependence block and the deity's coupling are gone; each is a section with a plain head; the
+six facets read as a field list in two columns, each label followed by a colon ("Availability: Limited").
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: the slate edge and the tinted header strips (no colour of the kit's).
+Nothing else: every word, test id and row stays, in its order.

@@ -63,7 +63,7 @@ const PRINT_SITES = Object.freeze({
   // THE PROVING TWIN of EconomicsTab.jsx (F2; the chair's ruling of 2026-12-05 20:57 UTC: the live tab's classification for
   // the same read, no exemption), unrouted until the switch.
   'src/components/organic/proving/EconomicsLedger.jsx': 'the proving twin\'s Economic Flows entry: its name and its "From" source (EconomicsTab.jsx\'s read)',
-  'src/components/new/tabs/MagicTab.jsx': 'the magic-dependent chains, named beside their note',
+  'src/components/new/tabs/magicView.js': 'the magic-dependent chains, named beside their note (the Magic tab\'s view, LOOK SYSTEMS 1)',
   'src/components/new/dailyLifeLogic.js': 'the daily-life context\'s chain names',
   'src/pdf/sections/Services.jsx': 'the PDF\'s Active Supply Chains card: its name and its flow line\'s source',
   'src/pdf/sections/SupplyChainFlow.jsx': 'the PDF\'s Economic Flows node-flow: the source node',
