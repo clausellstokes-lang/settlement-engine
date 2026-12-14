@@ -234,6 +234,15 @@ the rumors' files, merge 21), each a row that would let a file off a guard or a 
 `printedFigures.js` past its end since merge 23 shortened it, one in the veil's own STATE of the fifteenth chair and one in
 the eighteenth chair's engine step data: other seats' files, not edited here; named to the chair.
 
+### UNIT 4, THE CHAIR'S MESSAGE OF 06:37 UTC (N-119 point 2 (a)): ONE MERGE, THEN ROWS G, H AND I
+
+| row | what | state | commit |
+|---|---|---|---|
+| merge | `lane/fifth-join-2026-12-13` at `2aeec9fa90fa002ebbebfd23976e99a8b1d812cf` (merge 24), once. No conflict; no file changed by both sides since `728f4b5e7c18`; the tree is the join's tip plus this lane's own changes, nothing else | BUILT | `b5c296d4d4` |
+| G | `tests/copy/firstDossierNoTeachingCard` 1: the anchor `Overview` left the copy file with the coach's sentences (merge 19). Re-aimed to the copy file's own `errors.dossierSection`, which `OutputContainer.jsx` reads (`t('errors.dossierSection')`); no sentence put back. 2 / 2 | BUILT | `024df168a5` |
+| H | `displayEconStoresFacetTimber` KEEP 1: MEASURED: `r2s-under_siege-metropolis-3`'s record holds no druid note at all (the tab prints what it holds). Green at `53e295e5af`, red at the fifth join's base `c1c205e7c6`; BISECTED (14 steps, scratch worktree) to `729fde6502`, ENGINE STEP 1 unit 2, the deposit withholding (E-115 point 3 (g), ruled (A), its moved set the roster's). The line is not wrong as a person reads it. The pin follows the ruling: re-keyed to `r2s-under_siege-metropolis-25`, the nearest of the family that prints the same line by the test's own predicate (0 to 24 print none). 4 / 4 | BUILT | `3d55683306` |
+| I | `sourceCitationIntegrity` ARM 2: on this tree 2 rows, not 4 (JOIN CURES 4's two were corrected on this lane at `3daf4df768`; the join's tip lacks that commit). `engine-step/data/m2-readers.md:227` re-aimed from lines 101 and 102 of `printedFigures.js` to lines 77 and 78, the same two lines (`withPrintedFigures`'s read of `incomeSources`). THE FOURTH, A STOP SENT TO THE CHAIR: `docs/chair/2026-12-04/fifteenth/veil-guard/STATE.md:99` cites line 91 of `printedFigures.js`, a read of the root `factions` roster (`powersWithShares(record.factions)`), taken by `2fa8e0a811` (2026-12-06, "the players' figures read no retired grouping"); the veil's own file; not edited | 1 BUILT, 1 STOPPED | `b3a4d6789c` |
+
 ## SIGNED BY THE SEAT (N-96), JOIN CURES 6
 
 | file | old | new | cause |
@@ -241,7 +250,17 @@ the eighteenth chair's engine step data: other seats' files, not edited here; na
 | `scripts/mutation-coverage-manifest.json` | no entry for 2 test files | 2 rows (unit 3a) | merges 22 and 23's new files |
 | three test files (unit 3b) | 6 bare negatives | each with its `// anchored:` marker on its own line | merge 21's new files |
 | the choice (COMMON point 16 (b)) | | row F's known kinds are the prefixes the code mints for a thing an event targets, with `inst` and `fac` (a fixture's and the sample town's short forms), so that every target the tests hand it keeps its label | |
+| `tests/copy/firstDossierNoTeachingCard.test.jsx` | anchor `'Overview'` | anchor `errors.dossierSection`'s words | row G, the chair's message |
+| `docs/chair/2026-12-11/eighteenth/engine-step/data/m2-readers.md:227` | lines 101 and 102 of `printedFigures.js` | lines 77 and 78 | row I, a line re-aimed where the line read is unchanged |
 | the choice (COMMON point 16 (b)) | | unit 3b by markers alone, no positive line added: each negative's anchor already stands in the same test | |
+
+## LISTED FOR THE CHAIR'S ONE SIGNING, JOIN CURES 6
+
+### ROWS A BIRTH MOVED, RE-KEYED AS SIGNED IN ADVANCE (beside JOIN CURES 4's and 5's)
+
+| test | old | new | the lane |
+|---|---|---|---|
+| `tests/components/displayEconStoresFacetTimber.test.jsx` (KEEP, the Bowyer's druid line) | `r2s-under_siege-metropolis-3` | `r2s-under_siege-metropolis-25` | the engine step's (`729fde6502`, ENGINE STEP 1 unit 2) |
 
 ## FOR THE OWNER'S SIGNING, JOIN CURES 6
 
@@ -249,7 +268,7 @@ Nothing: no golden, picture, stored figure, size or census of births moved; no s
 
 ## FOR THE JOINER, JOIN CURES 6
 
-This lane holds the join at `728f4b5e7c18` (unit 1). What a merge must keep:
+This lane holds the join at `2aeec9fa90fa` (merge 24; unit 1 took `728f4b5e7c18`, unit 4 the rest). What a merge must keep:
 
 | unit | file | what a merge must keep |
 |---|---|---|
@@ -257,13 +276,18 @@ This lane holds the join at `728f4b5e7c18` (unit 1). What a merge must keep:
 | 2 | `tests/domain/events/pickedNameStoredWhole.test.js` | new; no manifest row owed (outside the enforcer dirs, no invariant token) |
 | 3a | `scripts/mutation-coverage-manifest.json` | the two rows after `stapleWithheldTraceLine`; a merge keeps both sides' rows |
 | 3b | the three test files | each marker ON THE ASSERTION'S OWN LINE |
+| G | `tests/copy/firstDossierNoTeachingCard.test.jsx` | the anchor on `errors.dossierSection`'s words |
+| H | `tests/components/displayEconStoresFacetTimber.test.jsx` | `r2s-under_siege-metropolis-25` in KEEP; a later birth may re-key it by the same scan |
+| I | `docs/chair/2026-12-11/eighteenth/engine-step/data/m2-readers.md` | line 227's citation of lines 77 and 78 |
 
 ## RESUME PLAN (JOIN CURES 6; kept current; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
    it. Read COMMON-NINETEENTH.md and `prompts/START-JOIN-CURES-6.txt` on the record and the paragraphs it points to, the
    chair's entries newer than N-116 naming this seat or lane, then this section. The base figures are step 1's above.
-2. BUILT: unit 1 (the merge, `a829063187`), unit 2 (row F, `b0a4bcb4af`), unit 3 (3a `430117c83e`, 3b). Nothing of
-   them is owed; the lane does not follow the join.
-3. SENT TO THE CHAIR, NOT THIS LANE'S unless it rules so: the reds found red the same on the base (row F's run above).
-4. Then unit 4: only what the chair names by message. Then the close: `JOIN CURES 6 BUILT <sha>`.
+2. BUILT: unit 1 (the merge, `a829063187`), unit 2 (row F, `b0a4bcb4af`), unit 3 (3a `430117c83e`, 3b `61ce41930b`),
+   unit 4 (the merge of merge 24 `b5c296d4d4`; rows G `024df168a5`, H `3d55683306`, I `b3a4d6789c`). Nothing of them is
+   owed. The lane does not follow the join again unless the chair rules it.
+3. WAITING ON THE CHAIR'S WORD: row I's fourth citation (the veil's STATE:99, its thing gone, a STOP sent). SENT, NOT
+   THIS LANE'S unless ruled: the reds found red the same on the base (row F's run above).
+4. Then only what the chair names by message. The close: `JOIN CURES 6 BUILT <sha>` by message, at the chair's word on 3.
