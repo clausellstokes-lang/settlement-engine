@@ -345,12 +345,78 @@ merge 16 `d8839e87df`, merge 18 `f047e10a84`, merge 19 `b2bf5a1fbb`, merge 20 `8
 | unit | what | state | commit |
 |---|---|---|---|
 | 1 | ONE MERGE: `lane/fifth-join-2026-12-13` at `6d23faec95cccbb63b9c56ccea9fe3201bc2b094` (the join after merge 28, the joiner closed), read by name at 07:17 UTC. No conflict. The two files both sides touched keep both: the mutation manifest holds this lane's rows and the join's; the presumed-things register is the join's with this lane's sawmill row out (unit 8). The merge stages the packet manifest: the validator at exit 0; DOM-4's signed member stands on the tip; EM-R4's two are owed by no tree without the name forms' lane, so none is added. The merged tree differs from the join's tip only in this lane's own files | BUILT | `9282e43250` |
+| 2 | ROW J. `components/institutionProvenanceBadges` (merge 19): the case asks the pill's line as the joined tree prints it ("who it backs, what it offers"), PLAIN BUILD 1 having taken the key out of the pill on the owner's word (N-90); its title and one comment say so; every mark assertion and the anchored negative kept. `store/personRenameGuardWide` K12-S32 ONE LIST (merge 15): the premise and the comparison read the edge's two sentences (`description` and `tension`), since the staple's births moved the factor's possessive into his edge's `tension` (Saburo Lin's); the possessive arm keeps its witness. Red at the base, 42 of 42 green after; no line of the product moves, so no plant is owed (N-77 point 2 (a)) | BUILT | `e7b4de70b2` |
+| 3 | THE INVENTORY ROWS OF MERGES 24 TO 28: NONE IS THIS LANE'S. Merge 24's (TOTALITY 2, anchors 10 in 7 files) are the house names' rows' builder's by the start file; merges 25 to 28 add none (the joiner's table: every row equal to merge 24's; merge 28 cured `voicesBonds` 3) | EMPTY | |
+| 4 | THE JOIN'S UNCLAIMED REDS, each classed first (none reddens a gate of the push hook; no walker names them): `personRenameAiCopyServerBar` 2 and `handlerPoolAdmits` 1, pins of births: LISTED FOR THE ONE SIGNING below, nothing taken again; `personRenameHeldForms` K12-S2 "C dp-hamlet-8": THE BASE'S (red at `c1c205e7c6`), held; `personRenameHeldForms` K12-S5 step 1: A STOP SENT TO THE CHAIR (below) | LISTED; ONE STOP | |
+
+### UNIT 4, MEASURED
+
+THE SERVER BAR'S FIGURES, the file's own corpus run whole on this tree (a scratch copy that writes its counts out, 07:47 to
+07:55 UTC): bracketed people 259 (pinned 263); the put-back byte for byte 258 (pinned 262); every other figure as pinned:
+the name references at narration 63, no reference left wrong, the two left by another's name equal to the pinned list, the
+one not put back V dp-city-143's, no old name after a free name, none in a reference, no bracket doubled, the agreed leaves
+over 10,000. THE FOUR WHO LEFT, by a probe of the corpus's births at merge 14 and merge 15 with the test's own seeds and
+pattern: two pairs of twins, each with a master baker (C dp-city-135 Storm Zaz, the master baker and the watch commander;
+V dp-town-148 Anand Bhatt, the keeper of the house and the master baker): the staple's births drew no whole name twice there.
+
+THE STOP, K12-S5 STEP 1 (`tests/store/personRenameHeldForms.test.js:152`, merge 15, red the same at the staple lane's tip).
+On dp-town-2 the factor's stripped possessive ("Masao Deng the warehouse factor's") is born in two leaves of one sentence:
+his edge's `tension` (a keyed home) and the town's `pressureSentence` (no id); at merge 14 it was born in his edge's
+`description` and the pressure sentence named him in full. Through the store (a probe with the test's own helpers), the
+bracket's drop moves the keyed `tension` and leaves the no-id `pressureSentence` as born, as K12-S7 leaves a no-id leaf.
+The case's exemption ("a leaf left as born") is the set of leaves born naming him IN FULL, so the no-id leaf born with the
+possessive alone is outside it and the case reds. The ruling it cites (K12-S5 (a), the fifteenth chair: "the same exemption
+as the full name's, no wider") reads two ways: the exemption is a no-id leaf left as born, whichever form it holds (a re-aim
+of the test's set, the keyed arm held by a count); or it is only a leaf that also names him in full (then the product's drop
+owes this leaf a rewrite). The width of a ruled exemption is the chair's: nothing built.
+
+## LISTED FOR THE CHAIR'S ONE SIGNING, JOIN CURES 7
+
+| test | old | new | the cause |
+|---|---|---|---|
+| `tests/store/personRenameAiCopyServerBar.test.js` (1) and (4) | 263 bracketed people; 262 put back byte for byte | 259; 258 | the staple's births (merge 15): four bracketed people fewer, every guarantee of the file holding |
+| `tests/generators/people/handlerPoolAdmits.test.js` (the re-deals by name, Uaxachuitz) | Zac Chel: Acamapichtli Tut; Iztli Cohuoh: Owl Nauat; Akna Tzuc: Ek Hau; Tecpatl Kakupacal: Owl Nauat; Huana Coh: Acamapichtli Tut; Atl Ox: Oc Ixim | Zac Chel: Acamapichtli Tut; Akna Tzuc: Owl Nauat; Tecpatl Kakupacal: Oc Ixim; Huana Coh: Acamapichtli Tut; Atl Ox: Ek Hau (Iztli Cohuoh deals no more) | the staple's births (merge 15); the guarantee case (no handler crosses, every agent handled) green |
+| `tests/store/personRenameHeldForms.test.js` K12-S2 "C dp-hamlet-8" | | | THE BASE'S (red at the fifth join's base `c1c205e7c6`): its premise sentence is born no more |
+
+NOTE: the name forms' lane re-pins the same holders on its own lane (N-43 point 4 (h): the server bar 263 to 245,
+`handlerPoolAdmits` by name); the one signing takes the figure of the tree it signs.
+
+## SIGNED BY THE SEAT (N-96), JOIN CURES 7
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/institutionProvenanceBadges.test.jsx` | the pill asked for "you or a dependency"; the title "the key lives in the page's ? pill" | "who it backs, what it offers"; the title says the pill's one generic line | row J: the plain surface's cut (N-90), merge 19 |
+| `tests/store/personRenameGuardWide.test.js` | K12-S32 ONE LIST reads each edge's `description` | each edge's `description` and `tension` | row J: merge 15's births moved the possessive into the edge's `tension` |
+| the choice (COMMON point 16 (b)) | | row J's provenance case asks the line's words as printed, not the copy module's entry, as JOIN CURES 4's re-aim did | |
+
+## FOR THE OWNER'S SIGNING, JOIN CURES 7
+
+Nothing: no golden, picture, stored figure, size or census of births moved by this lane; no sentence a person reads changed.
+
+## FOR THE JOINER, JOIN CURES 7
+
+This lane holds the join at `6d23faec95cc` (merge 28). What a merge must keep:
+
+| unit | file | what a merge must keep |
+|---|---|---|
+| 1 | the merge | nothing of its own: the join's tree with this lane's files |
+| 2 | `tests/components/institutionProvenanceBadges.test.jsx` | the case asks "who it backs, what it offers" |
+| 2 | `tests/store/personRenameGuardWide.test.js` | the ONE LIST case reads `said(e)`, the edge's two sentences |
 
 ## RESUME PLAN (JOIN CURES 7; kept current; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
    it. Read COMMON-NINETEENTH.md and `prompts/START-JOIN-CURES-7.txt` on the record and the paragraphs it points to, the
-   chair's entries newer than N-121 naming this seat or lane, then this section. The base figures are step 1's above.
-2. BUILT: unit 1 (the merge of the join after merge 28). This lane holds the join at `6d23faec95cc`; it merges no more.
-3. NEXT: unit 2 (row J), unit 3 (nothing of merges 24 to 28 is this lane's: merge 24's rows are the rows' builder's,
-   merges 25 to 28 add none), unit 4 (the merge 15 rows in the table above), then the close.
+   chair's entries newer than N-121 naming this seat or lane, then this section. The base figures are step 1's above
+   (gates at unit 1's push, 07:46 UTC: ratchet 167 / 167, strict 1,113 / 1,113, lint 0 errors and 40 warnings).
+2. BUILT: unit 1 (the merge of the join after merge 28, `9282e43250`), unit 2 (row J, `e7b4de70b2`). Unit 3 holds nothing
+   of this lane's. Unit 4: two pins LISTED FOR THE ONE SIGNING and one row of the base's, nothing taken again.
+3. WAITING ON THE CHAIR'S WORD: the K12-S5 stop (UNIT 4, MEASURED). On the word: if the exemption is a no-id leaf left as
+   born whichever form it holds, the case's set of born leaves widens to the leaves born holding the possessive, and a
+   count (the possessive's leaves fewer after the drop than at birth) keeps the keyed arm; red at the base, green after,
+   no plant (no line of the product). If the product owes the leaf a rewrite, it is a cure of `src/domain/personRename.js`
+   and a unit of its own, red first and one plant, the golden corpus's births compared.
+4. This lane holds the join at `6d23faec95cc`; it merges no more. The scratch worktrees used for measures stood outside the
+   repository and are not part of the lane.
+
+CLOSE: `JOIN CURES 7 BUILT <sha>`, said to the chair by message, when the stop has its end.
