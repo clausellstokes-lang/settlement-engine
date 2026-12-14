@@ -126,7 +126,10 @@ describe('TAIL-TIES-2 batch 1', () => {
       expect(ties(s).some((t) => t.archetypeKey === 'wary_alliance'), `${seed}: the alliance still stands`).toBe(true);
     });
     expectNoSeedFailures(passed, 'no passed threat is drawn while one stands, and the alliance still stands');
-    expect(ties(town('r2r-thorp-13')).some((t) => tieText(t).includes('joined against a threat that has since passed')), 'r2r-thorp-13').toBe(true);
+    // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS C 3, the Arabic-inspired row): r2r-thorp-13's alliance draws another line of
+    // its pool under the row (the draw is keyed on the whole name); r2r-thorp-73 is the lowest r2r-thorp of 0 to 149 whose alliance
+    // prints the passed threat, a town where none stands (was r2r-thorp-13, Jamila al-Hassan and Noura al-Rahman)
+    expect(ties(town('r2r-thorp-73')).some((t) => tieText(t).includes('joined against a threat that has since passed')), 'r2r-thorp-73').toBe(true);
     const outside = collectSeedFailures(['r2s-under_siege-city-0', 'r2s-under_siege-metropolis-0', 'r2s-plague_onset-city-0', 'r2r-thorp-45'], (seed) => {
       expect(hooks(town(seed)).filter((h) => h.includes('someone from outside the settlement') || h.includes('toward a visitor from outside')), seed).toEqual([]);
     });

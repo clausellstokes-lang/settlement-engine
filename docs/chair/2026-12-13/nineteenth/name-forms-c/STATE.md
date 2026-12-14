@@ -489,3 +489,84 @@ changes an import under `src`: 2 of 3 red, the same output expected.
 moved reds cured on the final names (`edee17f28` and the close's commit), and this STATE. Eight moved reds held with their routes (RESUME PLAN point 1); the Steppe-inspired row not begun: this
 seat's context line could not hold the eight and a whole row (the chair's order (iii): 60,000 clear of the line, by the seat's estimate, do not stand). Nothing unpushed at
 the close.
+
+# NAME FORMS C 3: STATE, CARRIED ON
+
+A builder seat of the twentieth chair (the chair is `session_01ACmDYYYmz4JBoaSY4q4gBe`), session `session_01ACmDYWjB1Bn7xXKFMwPTFJ`, seated 2026-12-14 at
+17:35 UTC on `START-NAME-FORMS-C-3.txt` (the record at `47d1b4a11e0e`, its sha256 `20caef26...7235d71` matched), the successor of NAME FORMS
+C 2 by pointer. Its lane read by name at seating: `ad2026dbfb8704548b9a37b2311010dafc939483`, equal to HEAD letter for letter. Read:
+COMMON-TWENTIETH whole, the start files C-3, C-2 and C-1's named paragraphs, T-1, T-4 point 4, T-5 points 4 and 7, T-7 point 3; N-132
+point 2, N-137 point 3; this STATE's C 2 part.
+
+## STEP 1, THE BASE (by message at 17:41 UTC, asking nothing)
+
+Deepened; `npm ci` exit 0; the three push gates 0, 0, 0. The base figures are NAME FORMS C 2's close (N-96 (d)).
+
+## UNIT 2, T-4 POINT 4 (a) AND (b): THE TIP HOLDS BOTH
+
+Built by NAME FORMS C 2 in `ad2026dbf`; its two cases in `nameRowsArabic.test.js` run by name on the tip: 2 passed. Nothing built again.
+
+## UNIT 3, THE MOVED REDS ON THE FINAL NAMES (the tree beside the base `289380fc2`, each named card matched by id)
+
+THE FIVE HOLDER FILES OF THE RESUME PLAN, run by name: 17 red on the tip, 8 at the base (the base's own); the 9 new cases, the predecessor's
+eight rows (r2r-town-12 holds two), each rest on an Arabic-inspired born name and are cured. After the cure 8 red, the base's own, THEIR
+FAILURE TEXT BYTE FOR BYTE THE BASE'S.
+
+| file | case | what moved (by id) | the cure |
+|---|---|---|---|
+| `personRenameHeldForms` | K12-S2, C dp-town-297 ("two Dalila al-Wahabis") | no namesakes under the row; the same 13 strings at the same places name the same two cards by new names | THE RECORD AS SAVED BEFORE THE ROW (N-137 point 3 (a), signed by the chair): `savedBeforeArabicT297`, five cards' names by id and the eleven lines that name the two, as the birth at `289380fc2` held them; the assertion unchanged letter for letter |
+| `bar3People2Rows` | P7 r2r-town-12 "Ola al-Amin" | npc_mills_2_5, the same flaw and temperament, now "Jamila the Lame" | the name pin re-aimed to the same card (N-96 (a), (b)) |
+| `bar3People2Rows` | KEEP P7 r2r-town-12 "Shahd al-Kindi" | npc_veiled_c6491bd2b633dd93, the same pair, now "Maymuna al-Sulamiyya" | the same |
+| `bar3PeopleTies` | r2r-hamlet-36, the vote's twin | the same tie, kind and variant, the same twin under the new names | the names re-aimed to the same cards (N-96 (a), (b)) |
+| `bar4PeopleKinds` | C18833 bar0-hamlet-calm-rand-23 | the same pair beside the same mentorship; the respect's line re-drawn by name (v2 to v0) | RE-KEYED BY IDENTITY, as the file did for this row before: the same refused words under the new names, the line its place now prints |
+| `bar4PeopleKinds` | C37293 bar0-town-calm-rand-22 | the magistrate's tie with the mine captain draws another line; his tie with the stable master draws the same line, the same twin | RE-PICKED BY THE PREMISE in the same town, the same magistrate (npc_courthouse) |
+| `bar4PeopleKinds` | C2708, C18802 (the Landlady) | the same cards, women, innkeepers | the name pins re-aimed to the same cards (N-96 (a)) |
+| `tailTies2Batch1` | NOT (T3), KEEP r2r-thorp-13 | the alliance's line re-drawn by name (v2 to v1) | RE-PICKED BY THE PREMISE (N-127 point 2 (d)): r2r-thorp-73, the one r2r-thorp of 0 to 149 whose alliance prints the passed threat (Norse-inspired, a built row) |
+
+A FINDING (the predecessor counted moved reds by case, not by assertion): INSIDE CASES RED AT THE BASE, THREE ASSERTIONS MOVED WITH THE
+ROW. Run by name base beside tree (`faceHonorificsHolder`, `seatHolderCard`, `personRenameAiCopyBar`, `personRenameAiCopyServerBar`: 6
+red at both, the base's own), their failure texts differ in three places:
+- `faceHonorificsHolder` MOVE row r2r-town-12 "Shahd al-Kindi": CURED, re-pinned to the same card (npc_veiled_c6491bd2b633dd93, "Maymuna
+  al-Sulamiyya", the same face and line form). The case's failure text is the base's again (4 of 7).
+- `seatHolderCard` N1 r2s-insurgency-town-0 "Ghazi al-Rumi": CURED, re-pinned to the same card (npc_parish_churches_2_5, "Ibrahim
+  al-Sahli", the seat line unchanged). The case's failure text is the base's again (r2s-occupied-city-0 alone).
+- THE RENAME BARS' EXACT COUNTS, HELD, NOT CURED: `personRenameAiCopyBar` and `personRenameAiCopyServerBar` pin 190 bracketed people
+  (and 189 back byte for byte); the base already gives 178 and 177 (a move from before this lane's Arabic-inspired row), the tree 153
+  and 152. One pin cannot cure the row's part alone: re-pinning to the tree's figure would cure a part that rests on no Arabic-inspired
+  name. FOR THE ONE WHO MERGES: N-132 point 2 (a) signs the re-pin to what the joined tree gives, never to thirty or under.
+
+THE CURED PINS OF C 2 CHECKED ON THE FINAL NAMES: `faceHonorificsHolder` KEEP r2r-village-5 and r2r-town-10, `seatHolderCard` N2, the
+bar's floor (100): each holds (their cases green; the files' reds the base's own, above).
+
+## SIGNED BY THE SEAT (N-96) (NAME FORMS C 3)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `bar3People2Rows.test.js` | P7 "Ola al-Amin"; KEEP P7 "Shahd al-Kindi" | "Jamila the Lame"; "Maymuna al-Sulamiyya" | the same cards by id, their draws unchanged; a name re-aim, the cheaper of two honest cures beside the saved record (N-96 (b)) |
+| `bar3PeopleTies.test.js` | r2r-hamlet-36 "Ghalia al-Jabbar ... Ziyad al-Hassan" | "Samira bint Harun ... Harun ibn Hasan" | the same tie, kind and variant; the names alone |
+| `bar4PeopleKinds.test.js` | C18833's two lines; C37293's two lines; C2708 "Khulood al-Misri"; C18802 "Latifa al-Amin" | as the table above; "Umm Marwan Wafa"; "Lubna bint Kamil" | re-keyed by identity (the file's own form for C18833); re-picked by the premise in the same town; names re-aimed to the same cards |
+| `tailTies2Batch1.test.js` | KEEP r2r-thorp-13 | r2r-thorp-73 | re-picked by the premise (N-127 point 2 (d)'s form) |
+| `faceHonorificsHolder.test.js` | MOVE r2r-town-12 "Shahd al-Kindi" | "Maymuna al-Sulamiyya" | the same card by id, inside a case red at the base |
+| `seatHolderCard.test.js` | N1 r2s-insurgency-town-0 "Ghazi al-Rumi" | "Ibrahim al-Sahli" | the same card by id, inside a case red at the base |
+
+## FOR THE ONE WHO MERGES THE LANES (NAME FORMS C 3)
+
+- FILES OUTSIDE DOCS CHANGED BY THIS SEAT (unit 3, tests alone): `tests/store/personRenameHeldForms.test.js` (`savedBeforeArabicT297` and
+  one line), `tests/generators/bar3People2Rows.test.js` (two pins), `tests/generators/bar3PeopleTies.test.js` (one row),
+  `tests/domain/bar4PeopleKinds.test.js` (four rows), `tests/generators/tailTies2Batch1.test.js` (one seed),
+  `tests/data/faceHonorificsHolder.test.js` (one row), `tests/generators/people/seatHolderCard.test.js` (one pin).
+- THE RENAME BARS' EXACT COUNTS (above): held for the joined tree.
+
+## RESUME PLAN (NAME FORMS C 3's, current: a successor on another account starts here alone)
+
+The lane stands at its tip by name. Read COMMON-TWENTIETH, the start file C-3 (and what it takes by pointer), this STATE's C 2 and C 3
+parts whole, and every chair's entry newer than T-7 naming this lane. Scratch is lost: the worktree and probe are made as C 2's RESUME
+PLAN says (a probe config by `mergeConfig` of the tree's `vite.config.js`, `test.dir` the probe's folder, `setupFiles: []`; births
+`r2r-`, `r2s-`, `bar0-`, `dp-` by each test file's own `born`).
+1. UNITS 2 AND 3 ARE DONE (this commit). THE RENAME BARS' EXACT COUNTS ARE HELD for the joined tree.
+2. THE STEPPE-INSPIRED ROW, its second push, NOT BEGUN, as C 2's RESUME PLAN point 2 words it and START-NAME-FORMS-C-3's point 4: the
+   clan form's "of the" declared in the shared reader so that every name of today's lists reads as today, as A PART DECLARED WHOLE AS DATA
+   (the words with each clan of the pool after them, N-141 point 4 (d)) or a smaller form; the second lane's Greek-inspired row reads "of
+   the" only inside a father's form ("Grim of the Fjords" must read as today); write how the two declarations stand together for the one
+   who merges. If no declaration of data alone keeps both readings, that is a STOP.
+3. N-20 POINT 6 (f) is the meeting's (T-4 point 4 (c)).

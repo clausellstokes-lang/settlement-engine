@@ -47,7 +47,7 @@ function lineOf(seed, name) {
 
 /** [seed, name, gender, the face, the old word (must not open the line), the line that prints instead]. */
 const MOVE = Object.freeze([
-  ['r2r-town-12', 'Shahd al-Kindi', 'female', 'the front man', 'Frontman', 'Nominal Owner Shahd al-Kindi'],
+  ['r2r-town-12', 'Maymuna al-Sulamiyya', 'female', 'the front man', 'Frontman', 'Nominal Owner Maymuna al-Sulamiyya'], // RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_veiled_c6491bd2b633dd93; was Shahd al-Kindi
   ['r2r-village-2', 'Cveta Klimov', 'female', 'the ferryman', 'Ferryman', 'Ferry Keeper Cveta Klimov'],
   ['r2r-thorp-3', 'Borchigid Kiyad', 'female', 'the boat-headman', 'Headman', 'Boat-Master Borchigid Kiyad'],
   ['r2r-thorp-35', 'Messalina Maximus', 'female', 'the camp foreman', 'Foreman', 'Overseer Messalina Maximus'],

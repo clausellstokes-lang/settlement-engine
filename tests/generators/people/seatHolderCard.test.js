@@ -94,7 +94,7 @@ describe('COHERENCE-POWERS-5 — the seat-holder\'s card (REVIEW-POWERS-2 N1–N
   it('N1: the review\'s four towns — the holder reads the seat\'s row, office first, house second', () => {
     const cases = {
       'r2r-thorp-0': 'Cosij Chan',
-      'r2s-insurgency-town-0': 'Ghazi al-Rumi',
+      'r2s-insurgency-town-0': 'Ibrahim al-Sahli', // RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_parish_churches_2_5, its seat line as before; was Ghazi al-Rumi
       'r2s-occupied-city-0': 'Guta Hoffmann',
       'r2r-city-0': 'Varvara Vorobev',
     };

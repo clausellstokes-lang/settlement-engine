@@ -23,10 +23,44 @@ const SAVE = 'save-k12-s2';
 const NEW = 'Odalric Venn';
 const V_CONFIG = Object.freeze({ settType: 'village', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
 /** @type {Record<string, any>} */ const born = {};
+/**
+ * K12-S2's C dp-town-297 AS SAVED BEFORE THE ARABIC-INSPIRED ROW (2026-12-14, NAME FORMS C 3; N-137 point 3 (a), SIGNED BY THE
+ * CHAIR: the record's source moves, the assertion is unchanged, as `savedBeforeNorseM98` in personRenameReachesSentences.test.js).
+ * The row draws no whole name twice in a town, so no Arabic-inspired birth holds two namesakes and no bracket stands; a town saved
+ * before the row (the birth at 289380fc2) holds the five cards' names and the eleven lines below that name the two Dalila
+ * al-Wahabis (the same ids, the same lines at the same places; on the tree every one of them names the same cards by their new
+ * names). The goal keyed by id to the tavern keeper is the same intent on the tree.
+ * @param {any} t @returns {any}
+ */
+function savedBeforeArabicT297(t) {
+  const named = { npc_inn_multiple: 'Dalila al-Wahabi (the innkeeper)', npc_taverns_5_20: 'Dalila al-Wahabi (the tavern keeper)', npc_power_the_highborn_circle: 'Hilal al-Andalusi', npc_town_granary: 'Yasmeen ibn Jubayr', npc_wizard_s_tower: 'Ghalia ibn Rushd' };
+  const byId = (/** @type {string} */ id) => t.npcs.find((/** @type {any} */ c) => c.id === id);
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
+  byId('npc_town_granary').goal.short = "Make sure their work and Dalila al-Wahabi's never clash in public this season.";
+  byId('npc_carriers_guild').secret.what = 'Owes Dalila al-Wahabi (the innkeeper) a debt from before either of them held their current position: one that Dalila al-Wahabi (the innkeeper) has never formally called in';
+  /** @param {string} id @param {Record<string, string>} lines */
+  const tie = (id, lines) => Object.assign(t.relationships.find((/** @type {any} */ r) => r.id === id), lines);
+  tie('tie_npc_inn_multiple', {
+    description: "Hilal al-Andalusi still keeps Dalila al-Wahabi the innkeeper's hours and her ledger format. Everyone who deals with Hilal al-Andalusi recognises the teacher.",
+    tension: 'Dalila al-Wahabi (the innkeeper) has asked Hilal al-Andalusi for a loan. It is the first time a debt between teacher and student has run that way.',
+    npc1Name: 'Dalila al-Wahabi (the innkeeper)', npc2Name: 'Hilal al-Andalusi',
+  });
+  tie('tie_npc_town_granary', {
+    description: "Dalila al-Wahabi (the tavern keeper) is Yasmeen ibn Jubayr's half-sibling, raised in the same house and left out of the same will.",
+    tension: 'A family property must be sold, and Yasmeen ibn Jubayr and Dalila al-Wahabi (the tavern keeper) each want the money for a different purpose.',
+    npc1Name: 'Yasmeen ibn Jubayr', npc2Name: 'Dalila al-Wahabi (the tavern keeper)',
+  });
+  tie('tie_npc_taverns_5_20', {
+    description: "Dalila al-Wahabi (the tavern keeper) trusts Ghalia ibn Rushd's word over any written contract. Ghalia ibn Rushd has never given a reason to regret it.",
+    tension: 'Ghalia ibn Rushd has publicly backed a plan that Dalila al-Wahabi (the tavern keeper) thinks will fail. Dalila al-Wahabi (the tavern keeper) has said so once, in private.',
+    npc1Name: 'Dalila al-Wahabi (the tavern keeper)', npc2Name: 'Ghalia ibn Rushd',
+  });
+  return t;
+}
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
-  born.town297 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-297', customContent: {} }); // K12-S2's first case, re-keyed (FAITH-CURE D-4)
+  born.town297 = savedBeforeArabicT297(generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-297', customContent: {} })); // K12-S2's first case, re-keyed (FAITH-CURE D-4), as saved before the Arabic-inspired row
   born.city15 = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-15', customContent: {} }); // K12-S5's exemption's witness (LINE-REDS)
   born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
   born.hamlet118 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-118', customContent: {} });
