@@ -127,7 +127,15 @@ because it changes no source (the cheaper order, N-96 point 1 (b)).
   operator's 116 (102 instructions to the AI model, 14 logs, admin pages or a header). One-word: 10 moved, 23 left.
 - NINETEEN E-MAILS listed; eight kinds are sent today, beside the hosted sign-in's own mails (set outside the
   repository, so not listed).
-- PROMISES THE CODE DOES NOT KEEP, SENT TO THE CHAIR AS A STOP (ruling (e), (m)), NOT BUILT: listed at the file's end.
+- PROMISES THE CODE DOES NOT KEEP, SENT TO THE CHAIR AS A STOP (ruling (e), (m)), NOT BUILT. RULED (N-110 point 5 (d)):
+  NOT A STOP OF THIS WORK. THE OWED PIECE, BUILT after unit 6: the file's end now holds (1) a table, for each hosted
+  promise the code does not keep, of where it is made, where the code breaks it and the smallest change, and whose;
+  (2) a table of the app's own sentences that make the same promises. NONE IS MADE FALSE BY THE APP'S OWN CODE, so no
+  source moved: the account's two deletion sentences ("you can ask Customer Support to stop it before then"; "Write to
+  Customer Support if this was a mistake") and the founder seat panel's figures STAND, their truth hanging on the
+  hosted side; the library's "Frozen until {date}" is true today; the pricing page's Discord bullet and its e-mailed
+  PDF key are PLAIN BUILD 4's. The particulars of how the mail function admits a request went to the chair by message
+  alone (COMMON point 7).
 
 ## THE RULED ROWS AFTER UNIT 4 (`48f75e3439`)
 
