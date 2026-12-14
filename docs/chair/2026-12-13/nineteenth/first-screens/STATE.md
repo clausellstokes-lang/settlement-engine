@@ -4,7 +4,21 @@ Seat: FIRST SCREENS READ 1, a reader by execution of the nineteenth chair. Branc
 made at `efa3ccd37ad7007459cbb81c8206b34dd8088e33` (the joined tree after the last plain lane's merge). Start file
 `docs/chair/2026-12-13/nineteenth/prompts/START-FIRST-SCREENS-READ-1.txt` on the record at `8d16cbe78093`, sha256
 matched. This seat writes only under `docs/chair/2026-12-13/nineteenth/first-screens/` and changes no product file and
-no test.
+no test. Every finding below was seen twice unless its row says otherwise.
+
+## HOW THE WALK WAS MADE
+
+- The built app (`npm run build` at the base) served by `vite preview` on 127.0.0.1:4173, walked by the container's
+  own Playwright chromium. Every request that leaves 127.0.0.1 is aborted and logged: none was made in steps 1 and 2.
+- Two windows: DESK 1440x900 and PHONE 390x844 (touch, mobile).
+- NO ACCOUNT for the person's walk. Where the walk needs a signed-in size (thorpe, city, metropolis, the Basic and
+  Advanced panels), it uses the e2e suite's own local session double (`settlement_mock_auth` in the browser's storage,
+  as `e2e/flow-c-save-journey.spec.js` seeds it; a free tier). It is not a real account and calls nothing hosted. Rows
+  reached that way say "SIGNED-IN DOUBLE". The build carries no hosted key, so the sign-in page prints the local-mode
+  line, which a served release does not.
+- Console errors and page errors were kept per step. In steps 1 and 2 NONE printed in either window. The only failed
+  requests are the browser's own aborts of background video range requests (`net::ERR_ABORTED` on `.mp4` files that
+  exist in `dist/`), which are not a find.
 
 ## UNIT 1: THE BUILD SERVED AND THE SMOKE CASE (09:43 UTC on 2026-12-14)
 
@@ -14,17 +28,54 @@ no test.
 - `node --max-old-space-size=6144 scripts/boot-smoke.mjs --dist dist`, through `scripts/gate-tail.sh`: exit 0. 620
   chunks, 9555 static chunk edges, stage 2 620/620 chunks initialised, stage 3 shell mounted (18552 B under #root).
   "PASS: the built bundle boots."
-- Served by `vite preview` on 127.0.0.1:4173: `/` answers 200; an unknown address answers 200 (the app's own fallback).
-- No key set: the build carries no hosted address or key (no `.env` read for production; only `.env.example` and
-  `.env.e2e` exist). The walk's browser aborts every request that leaves 127.0.0.1 and logs it.
+- Served by `vite preview` on 127.0.0.1:4173: `/` answers 200; an unknown address answers 200 (the app's own notice).
 
-## THE TABLE
+## THE TABLE (steps 1 and 2 of the walk; units 3 and 4 add to it)
 
-(units 2 to 5 fill it)
+Worst first. Kind: FALSE, BROKEN, NOISE. Where: the screen. Acts: how to see it again. Win: the window(s) it was seen in.
+
+| # | Kind | Where | What | Acts | Win | Picture | What the code says |
+|---|------|-------|------|------|-----|---------|--------------------|
+| 1 | FALSE | Landing (first screen), the sample dossier "Cnocby" | "Forge this exact settlement" under the sample "ROAD VILLAGE · MOUNTAIN, Cnocby, Population 82" forges, for a visitor with no account, "Cnocby, TOWN · POP. 348", with none of the sample's people. With the SIGNED-IN DOUBLE it forges the exact sample (VILLAGE · POP. 82). Sent to the chair at once. | /home, scroll to the sample, press "Forge this exact settlement" in a fresh window | desk (twice, fresh windows; the phone does not mount this section) | `08-find-exact-sample-desk.jpg`, `09-find-exact-result-anon-desk.jpg` | `src/components/home/LandingArtifacts.jsx:160-190` replays the fixture's config and says the output "can never disagree with the frozen artifact"; the no-account size rule (`src/config/tierFacts.js:46`, ANON_MAX_TIER town) forces Town |
+| 2 | BROKEN | Tonight's sheet ("Open Tonight" on a dossier) | The sheet is not pinned to the screen. Its fixed layer is captured by an ancestor `.oc-arrival` with `will-change: transform`, so it rides with the page: on desk its panel spans y 366 to 1126 of a 900 window (bottom 226 px off-screen); on phone the page jumps to scrollY 393 and the panel spans 386 to 1146 of 844, its lower part under the pinned bottom nav and the page's "↑" button over its text; scrolling carries the whole sheet away with the page. Content is reachable by scrolling. Sent to the chair at once. | forge any town, press "Open Tonight" | desk (2 towns), phone (3 towns) | `04-tonight-anon-desk.jpg`, `04-tonight-anon-phone.jpg` | `src/components/OutputContainer.jsx:1047` says the overlay "takes over the full viewport" |
+| 3 | FALSE | Page that makes a settlement, Advanced, the "?" of "Regional Threat" | Help reads "Heartland = monsters are rumor. Frontier = active patrols. Plagued = the militia ...". The select offers "Safe Heartland / Active Frontier / Embattled Region": no "Plagued". Sent at once. | SIGNED-IN DOUBLE, /create, Advanced, "?" beside Regional Threat | desk, phone | `06-find-help-threat-desk.jpg` | `src/copy/en.js:857`; options at `src/components/ConfigurationPanel.jsx:461-463` |
+| 4 | FALSE | Same page, the "?" of "Magic in the World?" | Help titled "Magic Level" describes "None / Low / Medium / High"; the control offers only "Yes. Magic exists / No. Historical mode". Sent at once. | as row 3, "?" beside Magic in the World? | desk, phone | `07-find-help-magic-desk.jpg` | `src/copy/en.js:861`; options at `ConfigurationPanel.jsx:476-478` |
+| 5 | FALSE | Same page, Basic, archetype "Theocracy" | The preset (its own words "Church controls civic life"; the summary reads "Religion-led") gives a ruler of the church in 4 of 10 forges: Town 3 of 3 (Temple Council), City 1 of 2, Village 0 of 2 (Elected Reeve, Elder Council), Hamlet 0 of 1, Thorp 0 of 1, Metropolis 0 of 1 (Grand Merchant Oligarchy). With size left Random, a person who picks Theocracy most often gets no theocracy. | SIGNED-IN DOUBLE, /create, Basic, Theocracy, Forge a draft; read "Governed by" | desk (10 forges) | none | `src/components/generate/characterPresets.js:23` sets military 52; the Compendium's own condition for a theocracy is "Religion ≥72, Military ≤45" (`src/domain/compendium/catalogData.js:42`) |
+| 6 | FALSE | Pricing page (Wanderer), the at-cap panel on /create | "Forge any size, from hamlet to metropolis" (twice on Pricing, once on the at-cap panel's Wanderer card). The smallest size is Thorpe; the panel's own line above says "unlock thorpe, hamlet, village, city, and metropolis". | /pricing; or forge three towns with no account, press New Draft | desk, phone (pricing); desk (panel) | none | the size list in `src/components/new/design.js:27` starts at thorp |
+| 7 | FALSE | Landing, "THE VOICE" sample, the "Narrate" button | Beside a sample town the page has just shown, "Narrate" answers "NOTHING TO NARRATE YET. The Narrative Layer reads a town that already exists. Forge a settlement first, and the voice is waiting on its dossier." The control does nothing for the sample it sits under. | /home, scroll to THE VOICE, press Narrate | desk, twice (the phone does not mount this section) | none | `src/copy/en.js:516` |
+| 8 | NOISE (one word for one thing) | Dossier header and tonight's sheet of a thorp | The size reads "Thorp" ("Aberwick Thorp · population 14"; the sheet's "THORP · 14 pop") while Create, the sizes' "?" and the Basic select say "Thorpe". The Size "?" itself says "Thorpe through Metropolis ... a thorp can carry". | SIGNED-IN DOUBLE, forge a Thorpe | desk (2 thorps) | none | `src/components/new/design.js:19`: "thorp READS AS Thorpe ON EVERY READER-FACING SURFACE" |
+| 9 | NOISE | Landing, "THE VOICE", the Raw column | "route: road · Picked from coherence-safe pool: road, road, road, isolated, isolated."; "institution: blacksmith · selected (Base chance 4% lifted by ×2.50 from nearby resources + terrain.)" Raw keys and the machinery's reasons, on the selling page. | /home, THE VOICE | desk | none | `src/components/home/landingFixture.js:103`, from `src/generators/steps/resolveConfig.js:283` |
+| 10 | NOISE | Landing, THE REALM paragraph | "Every one of those is a record the engine wrote" (the machinery's name). | /home | desk | none | `src/copy/landing.js:202` |
+| 11 | NOISE | Page that makes a settlement, the "?" helps | "Cultural tradition": 'A "germanic" town and a "south-asian" town' (raw keys) and "Drives the prose of the place more than the math"; "Age": "More about settlement-age in the Compendium" (a raw key); "Size": "institution count, NPC count, district count, and what kinds of stressors"; "Terrain": "Frontier terrains bias toward militarized institutions" (no terrain is called frontier). | SIGNED-IN DOUBLE, Advanced, each "?" | desk, phone | none | `src/copy/en.js` near 850 to 861 |
+| 12 | NOISE | /create headline, both the no-account and signed-in cards | "The town is simulated, so each piece explains the others." (the machinery, on a working surface) | /create | desk, phone | `02-create-anon-desk.jpg` | `src/copy/en.js:79` |
+| 13 | NOISE | /create, no-account card | "Without an account, settlements are capped at town size. Sign in to push further. Sign in ." The line says "Sign in" twice, and the link stands apart from its full stop. | /create with no account | desk, phone | `02-create-anon-phone.jpg` | |
+| 14 | NOISE | /create, the button that saves on a fresh dossier (signed-in) | A button reads "Save this settlement first" beside "Save to Library": an instruction as a label. | SIGNED-IN DOUBLE, forge, read the dossier's foot and tonight's sheet | desk (2 towns) | none | `src/copy/en.js:1595` |
+| 15 | NOISE | Sign-in dialog | "Running in local mode. No backend configured." Prints only because this build has no hosted key; a served release does not print it. Listed for completeness, not a release find. | /signin | desk, phone | none | `src/copy/en.js:345` |
+
+STEPS 1 AND 2, WHAT STANDS CLEAN (seen in both windows): the landing's first screen; /home and / (which goes to /home);
+the sign-in dialog's states reachable without the hosted side (/signin, /register, /reset-password); /set-new-password;
+/verify-email and /confirm-email (each prints its expired-link line and a way back); /pricing; /terms, /privacy,
+/refunds; an unknown address (prints "NO SUCH PAGE. There is no page at /no-such-place-here ..." over /create);
+/checkout/success with no session (prints that the purchase could not be verified, with a way to support); /account
+(goes to sign-in); /admin (prints that it is for the team). No page scrolls sideways at phone width (measured per
+page). The no-account allowance counts true: "1 free settlement today, plus 2 rerolls", then "Rerolls left today: 1",
+then the at-cap panel after the third forge. Thorpe, Town, Village (Theocracy) and Metropolis forge in 5 to 11 seconds
+on the desk with every step of the progress list ticked and no error.
+
+NOT REACHED IN STEPS 1 AND 2: the hosted side of sign-in, register and reset (no key, by rule); a paid checkout.
+
+## SIGNED BY THE SEAT (N-96)
+
+- (b) Two honest readings of "with no account" against "forge one at the smallest size ... and the largest": the walk
+  is made with no account, and the sizes and panels a no-account visitor cannot reach are reached through the e2e
+  suite's own local session double, each such row so marked. No real account, nothing hosted.
 
 ## RESUME PLAN
 
 A successor on another account starts alone: fetch this branch; `npm ci`; `npm run build`; `npx vite preview --port
 4173 --strictPort --host 127.0.0.1`; walk with Playwright's chromium (require('playwright'), launch with no options),
-every request off 127.0.0.1 aborted. The walk's steps are the start file's 1 to 7. Units done: 1. Next: unit 2 (steps 1
-and 2 of the walk, desk 1440x900 and phone 390x844).
+every request off 127.0.0.1 aborted. The signed-in double: `localStorage.setItem('settlement_mock_auth', ...)` with the
+shape in `e2e/flow-c-save-journey.spec.js` lines 28 to 37, set by an init script before the first load. Units done: 1
+(the build and smoke), 2 (steps 1 and 2: this table). Next: unit 3 (steps 3 and 4: a dossier's every tab, "?" pills, a
+person's card, a house's card, the search, Rumors; tonight's sheet timed from the first screen; the DM Screen at
+/screen, reached from the Guide's "Open the DM Screen"). Then unit 4 (steps 5 to 7), unit 5 (the close).
