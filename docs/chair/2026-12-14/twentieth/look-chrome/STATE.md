@@ -56,7 +56,7 @@ PICTURES: `pictures/index-1..6`, read in `OLD-NEW.md`; each looked at.
 THE MEASURE. Blocks: the field (the kit's ruled slip `lk-search`, as `organic/proving/ServicesBill.jsx` keeps its own),
 its clear control (the house Button with its box unset, its mark drawn by the sheet, as the Services twin's), the results
 region (a page of the kit), each found group (a block of the kit, `section.lk-block`, headed by the kit's `SectionHead`
-whose words are a press that opens the tab), "N more on {tab}" (the kit's `Verb` handed an action), the empty line and
+whose words are the kit's `Verb` handed the press that opens the tab), "N more on {tab}" (the kit's `Verb` handed an action), the empty line and
 the players' shipped prose (a paragraph of the page). THE FOUND CARDS stay their tabs' own components (X-19b R2: the
 person is the NPC card); every one of them is mounted from a file under `src/components/new/` that the switch's and the
 other look builders hold, so none is changed here (FOR THE JOINER). Faces: as the index. Tests: the 38 files and the 14
@@ -64,8 +64,8 @@ security files, by name.
 THE BUILD. `DossierSearchBar.jsx`: the field on a kit page (`Surface role="search"`, `lk-page lk-chrome-search`), the
 `IconButton` clear replaced by the house Button (`lk-chrome-clear`, named "Clear search", title "Clear search"), its "×"
 drawn by `organicChrome.css`. `DossierSearchResults.jsx`: the region a kit page, each group a kit block with a section
-head (`h2`, id `search-{tab}`; it was an `h3`), the head's press drawn as the head's own words with the page's link
-rule; "N more" a kit verb; the empty line and the shipped prose paragraphs of the page; `theme.js`, `literaryTitle`,
+head (`h2`, id `search-{tab}`; it was an `h3`), its words the kit's verb that opens the tab, set in the head's type;
+"N more" a kit verb; the empty line and the shipped prose paragraphs of the page; `theme.js`, `literaryTitle`,
 `useIsMobile` and `proseFontSize` leave the file. The search's derivations (`searchDossier`, `enumerateDossierObjects`,
 `rankDossierObjects`, the renderers and their props) are not touched.
 RED FIRST. `tests/ui/lookChromeSearch.test.jsx` (new), four arms on three faces, 12 cases: AT THE BASE arms 1 to 3 red
@@ -78,6 +78,10 @@ A FAULT SEEN IN THE FIRST NEW PICTURE, CURED BEFORE THE PUSH: the clear's "×" s
 (2px outset; the inline border unset, the sheet not undoing the user agent's). The sheet now sets `border: 0`,
 `padding: 0`, `appearance: none`; measured in the browser after: no border. (The rebuilt Services tab's own clear has
 the same rule without `border: 0`; it is not this lane's file: named FOR THE JOINER.)
+A RISE FOUND BY THE CLOSE'S WHOLE RUN AND CURED BEFORE THE PUSH: the head's press was first a house Button with its own
+style-unsetting constant, whose keys `borderRadius` and `boxShadow` the deep-craft count reads as two new marks (78 -> 79,
+60 -> 61 against ceilings of 77 and 59, already over at the base). The head now takes the kit's `Verb` (its constant is
+the kit's), and the counts stand at the base's 78 and 60. The new pictures were taken again after it.
 SIZES: no first-paint file changed (both search files are lazy, outside the build's eager graph); not built again.
 
 ## SURFACE 3, THE FOOT: MEASURED, A STOP (23:10 UTC)
@@ -89,6 +93,19 @@ and "Export PDF", which no saved page prints there: the maker's rail already say
 already saved. Building it adds visible words and verbs and stands against an owner's order: a kept stop (a measure
 that refutes the start file). SENT TO THE CHAIR with ONE PROPOSAL: no foot is built; the page keeps no foot, as the
 owner's order left it; surface 3 closes as measured. NOT BUILT until the chair rules.
+
+## THE CLOSE'S WHOLE RUNS (CONFIRMED, 23:13 to 23:37 UTC): `tests/lint` and `tests/design`, at the base and here
+AT THE BASE (`374158f6`, a worktree): 286 files, 3,820 green, 65 red in 30 files, 18 skipped. HERE, before the cures
+below: 68 red in 32 files; THE SAME FILES AND BODIES but these, each this lane's and each cured: `lint/lucideTotality`
+(`OutputContainer.jsx` imports no icon now: its row leaves the frozen register), `lint/rawColorLiteral` (1,168 -> 1,163,
+the old strip's colours), `design/deepCraftKillList` rgba arm (156 -> 155, the strip's Guidance wash) and its two
+count arms' rise (cured above); and two of the base's reds whose bodies moved by this lane's lines:
+`lint/proseNumerics` (the row `OutputContainer.jsx` "Regenerating" line 961 committed, 963 at the base, 930 now:
+re-aimed to 930, the line itself unchanged) and `lint/sovereigntyLightingContract.walker`'s file count (4,373 at the base, 4,375 here, by
+the two new test files; red at the base against 3,996, not re-measured here). After the cures, the changed files by
+name: `deepCraftKillList` red only in the base's two arms (78, 60, equal); `proseNumerics` red only in the base's rows;
+`rawColorLiteral`, `lucideTotality`, the search's guard, `dossier.smoke`, `searchCardAudience` and the two security
+files that mount the results (`liveCardReadsItsPage`, `houseDescEyeClosed`) green: 105 of 110, the 5 the base's.
 
 ## FOR THE OWNER
 See `OLD-NEW.md`. WORDS: no visible word changed, added or cut. The tabs' words are their labels, as before. Gone, as
@@ -110,6 +127,10 @@ fading edge arrows; the launch shimmer (ruled, E-57 point 6 (e)); the Guidance t
 | `src/components/dossier/DossierSearchBar.jsx` | the field the kit's slip on a kit page; the clear the house Button, its mark drawn by the sheet |
 | `src/components/dossier/DossierSearchResults.jsx` | the results a kit page; each group a kit block with a section head; "N more" a kit verb |
 | `tests/ui/lookChromeSearch.test.jsx` | NEW: the guard of the search |
+| `tests/lint/lucideTotality.test.js` | the row `OutputContainer.jsx` out of FROZEN_DIRECT_IMPORTERS |
+| `tests/lint/rawColorLiteral.test.js` | BUDGET 1,168 -> 1,163 |
+| `tests/design/deepCraftKillList.test.js` | rgbaLiterals 156 -> 155 |
+| `tests/lint/.prose-numerics-baseline.json` | the `OutputContainer.jsx` "Regenerating" row's line 961 -> 930 (the joiner takes the line the joined file has) |
 THE FOUND CARDS the results mount, each its tab's own export, NOT CHANGED HERE: `new/npcComponents.jsx` (NPCInlineCard,
 NPCRelCard2, ConflictCard), `new/neighbourComponents.jsx`, `new/serviceComponents.jsx` (ServiceItem),
 `new/tabs/InstitutionsTab.jsx` (InstitutionCard, institutionsWithServices), `new/tabs/ServicesTab.jsx`
@@ -139,13 +160,17 @@ drew it; the kit's index draws none). `scripts/.raw-button-baseline.json`, the r
 `data-tone="crisis"` -> the class `is-crisis` (the same fact in the kit's form). `tests/components/dossierTabStripTone.test.jsx`,
 the desk case: the launch tone on a launch tab, idle and lit, and not on a live tab, read by the kit's classes `is-launch`
 and `is-on` (the shimmer leaves by E-57 point 6 (e)).
+Banked falls, each by exactly this lane's rows: `lucideTotality` FROZEN_DIRECT_IMPORTERS less `OutputContainer.jsx`;
+`rawColorLiteral` BUDGET 1,168 -> 1,163 (measured by the walk at the base and here); `deepCraftKillList` rgbaLiterals
+156 -> 155. A line re-aimed: `.prose-numerics-baseline.json`, the "Regenerating" row of `OutputContainer.jsx`, 961 -> 930.
 (b) Readings: "the launch tones and their note" read as the launch tone's mark on the tab (the old `data-tone`, the
 kit's `is-launch`); the strip prints no other note. The two strips are one device, so one file mounts it and the group
 strip's file leaves, rather than two files each drawing half of one device. "Each found card an entry" read as: each found card is its
 tab's own card (X-19b R2), which the tab's own builder rebuilds; the results' own furniture is rebuilt here.
 
 ## FOR THE ONE SIGNING
-Nothing rises. Moved, each a fall: the raw-button budget 35 -> 32; the first paint 1,307,929 -> 1,307,889 B.
+Nothing rises. Moved, each a fall: the raw-button budget 35 -> 32; raw colours 1,168 -> 1,163; rgba washes 156 -> 155;
+the first paint 1,307,929 -> 1,307,889 B.
 
 ## NOT BUILT, BY NAME
 Surface 3 (the foot): STOPPED, measured above; it waits on the chair's ruling.

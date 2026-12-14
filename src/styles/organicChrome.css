@@ -19,14 +19,9 @@
 .lk-chrome-search .lk-chrome-clear::before { content: "\00D7"; font-size: var(--lk-t3); }
 
 /* The search's results (dossier/DossierSearchResults.jsx): a page of the kit in the tab's place; each found group a block
-   of the kit, its head's words a press that opens the tab, drawn as the head's own words with the page's link rule. */
+   of the kit, its head's words the kit's verb that opens the tab, set in the head's own type. */
 .lk-page.lk-chrome-results { max-width: none; margin: 0; }
-.lk-chrome-results .lk-chrome-headlink {
-  margin: 0; padding: 0; border: 0; background: none; appearance: none; font: inherit; color: inherit; cursor: pointer;
-  text-align: inherit; text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.16em;
-  text-decoration-color: var(--_hairline);
-}
-.lk-chrome-results .lk-chrome-headlink.sf-btn:hover:not(:disabled) { background-color: transparent; }
+.lk-chrome-results .lk-sechead__text .lk-verb { font: inherit; color: inherit; min-height: 0; white-space: normal; }
 .lk-chrome-results .lk-chrome-found { display: flex; flex-direction: column; gap: 0.4rem; }
 .lk-chrome-results .lk-chrome-more { margin: 0.6rem 0 0; }
 .lk-chrome-results .lk-chrome-none { color: var(--_ink-secondary); }

@@ -17,7 +17,7 @@
  * pulls stay off first paint until a reader types a query.
  *
  * THE NEW LOOK (LOOK CHROME 1, 2026-12-14): the results are a page of the kit; each group a block of the kit headed by a
- * section head the list reads, its words the tab's name and a press that opens the tab, as before; "N more on {tab}" a
+ * section head the list reads, its words the tab's name, a verb of the kit that opens the tab, as before; "N more on {tab}" a
  * verb of the kit. The found objects stay their tabs' own components (X-19b): each is drawn as its tab draws it.
  */
 import { useMemo, useState } from 'react';
@@ -25,7 +25,6 @@ import '../../styles/organicDevices.css';
 import '../../styles/organicChrome.css';
 import { Surface } from '../organic/Manuscript.jsx';
 import { SectionHead, Verb } from '../organic/Devices.jsx';
-import Button from '../primitives/Button.jsx';
 import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { useDossierEntities } from './DossierEntityContext.jsx';
 import { enumerateDossierObjects, rankDossierObjects, isSearchActive, SEARCH_RESULTS_ID, MATCH } from '../../domain/dossier/dossierSearch.js';
@@ -50,12 +49,6 @@ import { exploitationCardShown } from '../../domain/display/validationOnPage.js'
 
 /** Objects shown per group before the "more on this tab" link (the tab holds the rest). */
 const GROUP_CAP = 12;
-
-/** The group head's press drawn as the head's own words: every inline mark of the house Button's box unset. */
-const AS_HEAD = Object.freeze({ display: undefined, alignItems: undefined, justifyContent: undefined, gap: undefined,
-  minHeight: undefined, padding: undefined, border: undefined, borderRadius: undefined, '--sf-btn-bg': undefined,
-  color: undefined, fontFamily: undefined, fontSize: undefined, fontWeight: undefined, opacity: undefined,
-  boxShadow: undefined, transition: undefined, whiteSpace: undefined });
 
 /**
  * What a tab computes once per page and hands every card: the chain-status sets (Services and
@@ -232,11 +225,7 @@ export default function DossierSearchResults({ settlement, query, tabs, publicDo
         const more = group.objects.length - GROUP_CAP;
         return (
           <section key={group.tab} className="lk-block" data-testid={`search-group-${group.tab}`} aria-label={label}>
-            <SectionHead id={`search-${group.tab}`}>
-              <Button type="button" variant="ghost" className="lk-chrome-headlink" style={AS_HEAD} onClick={() => onOpenTab(group.tab)}>
-                {label}
-              </Button>
-            </SectionHead>
+            <SectionHead id={`search-${group.tab}`}><Verb onAction={() => onOpenTab(group.tab)}>{label}</Verb></SectionHead>
             <div className="lk-chrome-found">
               {group.objects.slice(0, GROUP_CAP).map((object) => (
                 <FoundObject key={object.key} object={object} ctx={ctx} />
