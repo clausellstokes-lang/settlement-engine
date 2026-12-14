@@ -7,8 +7,11 @@
  *
  * WAY (A), N-95 point 2 (h): DRAWN AT VIEW TIME by one keyed function over the whole town, from facts fixed at birth (the
  * town's age, tier and route, each person's stored age band, name and powers). NOTHING IS STORED AND NO BIRTH MOVES. THE
- * SAME PERSON IN THE SAME TOWN ALWAYS HAS THE SAME ROOTS: every draw keys on the town's key (`voicePlan.js :: pickKeyOf`)
- * and a family's name, never on a page or an order.
+ * SAME PERSON IN THE SAME TOWN ALWAYS HAS THE SAME ROOTS: every draw keys on a family's name, never on a page or an order.
+ * THE READERS' RECORD DEALS NO ROOTS OF ITS OWN (PLAYERS GAIN BUILD 4, unit 2b; T-16 point 2 (e)): every draw that decides a
+ * fact (whether a family came, when and why, whether it is an old one) stands on the stored seed through the one door
+ * (`display/seedDraw.js`), which the served record does not carry; A RECORD THAT HOLDS NO SEED DEALS NO ROOTS, ON ANY PAGE.
+ * The draw that only chooses the words of a line (`rootsLineOf`'s form) keys on the town's id, as the app's words are public.
  *
  * THE KINDS: 'old-family' (of an old family), 'born-here', 'came-child' (at twelve or under), 'came-young' (at thirteen to
  * fifteen: no roots quote, since every child's line says so), 'founding' (came with the founding), 'came-grown'
@@ -26,9 +29,10 @@
  * ONE TOWN, ONE PEOPLE (N-76 point 1): one who came is of the town's own people from another place; no place is named.
  *
  * Pure: no randomness, no clock, no write.
- * @enforced-by tests/domain/voices/voicesRoots.test.js
+ * @enforced-by tests/domain/voices/voicesRoots.test.js + tests/security/peopleLinesSite.test.jsx
  */
 import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
+import { seedDrawOf } from '../display/seedDraw.js';
 import { waterAccessKind } from '../tradeRouteSemantics.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 
@@ -62,7 +66,7 @@ const NOBLE_KINDS = new Set(['noble', 'nobility']);
 
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
-/** @param {string} key @returns {number} a draw in [0, 1) */
+/** @param {string} key @returns {number} a draw of WORDS in [0, 1) (decides no fact) */
 const drawOf = (key) => mix32(fnv1a32(key)) / 4294967296;
 
 const DECADE = Object.freeze({ twenties: 20, thirties: 30, forties: 40, fifties: 50, sixties: 60, seventies: 70, eighties: 80 });
@@ -143,8 +147,10 @@ export function rootsOf(settlement) {
 /** @param {Record<string, any>} s @returns {Map<string, Roots>} */
 function composeRoots(s) {
   /** @type {Map<string, Roots>} */ const out = new Map();
+  // THE FACTS' DRAW, through the one door: none where the record holds no seed, and then no roots at all
+  const factOf = (/** @type {string} */ label) => /** @type {number} */ (seedDrawOf(s, `voices.roots::${label}`));
+  if (seedDrawOf(s, 'voices.roots') === null) return out;
   const T = ROOTS_TUNING;
-  const key = str(s.id) || str(s._seed) || str(s.name);
   const config = s.config && typeof s.config === 'object' ? s.config : {};
   const tier = str(s.tier) || str(config.settType);
   const route = str(config.tradeRouteAccess) || 'road';
@@ -171,15 +177,15 @@ function composeRoots(s) {
     const powerKinds = members.map((m) => kinds.get(str(firstRankMembershipOf(m.npc, order)?.power)) || '');
     const noble = powerKinds.some((k) => NOBLE_KINDS.has(k));
     const posts = powerKinds.some((k) => POSTING_KINDS.has(k));
-    const fk = `${key}::voices.roots::${fam}`;
+    const fk = fam;
     // THE FAMILY'S DRAW: came, or stayed (old, or born here)
     const maxYears = townYears === null ? eldest - GROWN_AT : Math.min(townYears, eldest - GROWN_AT);
-    const came = maxYears >= 1 && drawOf(`${fk}::came`) < (noble ? cameShare / 3 : cameShare);
+    const came = maxYears >= 1 && factOf(`${fk}::came`) < (noble ? cameShare / 3 : cameShare);
     if (came) {
-      const years = 1 + Math.floor(drawOf(`${fk}::years`) * maxYears);
+      const years = 1 + Math.floor(factOf(`${fk}::years`) * maxYears);
       const weights = Object.entries(T.why).filter(([w]) => w !== 'posted' || posts);
       const total = weights.reduce((a, [, p]) => a + p, 0);
-      let u = drawOf(`${fk}::why`) * total;
+      let u = factOf(`${fk}::why`) * total;
       let why = weights[weights.length - 1][0];
       for (const [w, p] of weights) { if (u < p) { why = w; break; } u -= p; }
       for (const { npc, lower, upper } of members) {
@@ -192,7 +198,7 @@ function composeRoots(s) {
       continue;
     }
     const old = townYears !== null && townYears >= OLD_FAMILY_MIN_YEARS && eldest < townYears
-      && drawOf(`${fk}::old`) < (noble ? T.oldOfNoble : T.oldOfStayed);
+      && factOf(`${fk}::old`) < (noble ? T.oldOfNoble : T.oldOfStayed);
     for (const { npc, lower } of members) {
       out.set(str(npc.id), townYears !== null && lower >= townYears ? { kind: 'founding', years: townYears, why: null, how: null }
         : { kind: old ? 'old-family' : 'born-here', years: null, why: null, how: null });
@@ -262,6 +268,6 @@ export function rootsLineOf(settlement, npc) {
   const r = rootsOf(settlement).get(str(npc.id));
   if (!r || !Object.hasOwn(ROOTS_WORDINGS, r.kind)) return null;
   const forms = ROOTS_WORDINGS[r.kind];
-  const key = str(settlement.id) || str(settlement._seed) || str(settlement.name);
+  const key = str(settlement.id) || str(settlement.name);
   return forms[Math.floor(drawOf(`${key}::voices.roots.line::${str(npc.id)}`) * forms.length)](r);
 }

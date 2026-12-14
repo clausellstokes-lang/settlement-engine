@@ -15,6 +15,9 @@
  * HELD AS THE ROOTS ARE (N-95): one keyed function over the whole town at view time, from facts fixed at birth (each
  * person's id, name, stored age band, stored gender, stored secret, the stored ties), nothing stored, no birth moved. THE
  * SAME PERSON IN THE SAME TOWN ALWAYS HAS THE SAME BONDS, AND THE OTHER AGREES: a named pair is written to both at once.
+ * THE READERS' RECORD DEALS NO BONDS OF ITS OWN (PLAYERS GAIN BUILD 4, unit 2b; T-16 point 2 (e)): every draw here decides
+ * a fact (who holds a bond, of which kind, and with whom), and every one stands on the stored seed through the one door
+ * (`display/seedDraw.js`), which the served record does not carry; A RECORD THAT HOLDS NO SEED DEALS NO BONDS, ON ANY PAGE.
  * PEPPERED: most people hold none (`BONDS_TUNING`, the owner's to sign). A person holds at most one present bond and at
  * most one past bond, each drawn apart, so one may hold a spouse and a former spouse.
  * A NAMED PAIR'S BOUNDS: both grown (by the stored age band's lower year); no family name in common; no stored family tie
@@ -24,15 +27,13 @@
  * from a secret.
  *
  * Pure: no randomness, no clock, no write.
- * @enforced-by tests/domain/voices/voicesBonds.test.js
+ * @enforced-by tests/domain/voices/voicesBonds.test.js + tests/security/peopleLinesSite.test.jsx
  */
-import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
+import { seedDrawOf } from '../display/seedDraw.js';
 import { GROWN_AT, ageLowerOf, familyNameOf } from './roots.js';
 
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
-/** @param {string} what @returns {number} a draw in [0, 1) */
-const drawOf = (what) => mix32(fnv1a32(what)) / 4294967296;
 
 /**
  * THE BONDS' TUNING, THE OWNER'S TO SIGN (its register row is NAMED, not written).
@@ -92,8 +93,11 @@ export function bondsOf(settlement) {
 
 /** @param {Record<string, any>} s @returns {Map<string, Bonds>} */
 function composeBonds(s) {
+  /** @type {Map<string, Bonds>} */ const out = new Map();
+  // THE FACTS' DRAW, through the one door: none where the record holds no seed, and then no bonds at all
+  const drawOf = (/** @type {string} */ what) => /** @type {number} */ (seedDrawOf(s, `voices.bonds::${what}`));
+  if (seedDrawOf(s, 'voices.bonds') === null) return out;
   const T = BONDS_TUNING;
-  const key = `${str(s.id) || str(s._seed) || str(s.name)}::voices.bonds`;
   /** @type {Array<{ id: string, npc: Record<string, any>, lower: number, family: string, gender: string }>} */ const people = [];
   for (const npc of Array.isArray(s.npcs) ? s.npcs : []) {
     const id = str(npc?.id);
@@ -111,17 +115,17 @@ function composeBonds(s) {
     /** @type {Set<string>} */ (ties.get(k)).add(str(t.type));
   }
   const bandOf = (/** @type {number} */ lower) => T.bands.find((b) => lower <= b.upTo) || T.bands[T.bands.length - 1];
-  /** @type {Map<string, Bonds>} */ const out = new Map();
   const slot = (/** @type {string} */ id) => { if (!out.has(id)) out.set(id, { present: null, past: null }); return /** @type {Bonds} */ (out.get(id)); };
-  // a fixed order of the town's people on its key, so the draws do not hang on the roster's order
-  const order = [...people].sort((a, b) => (drawOf(`${key}::order::${a.id}`) - drawOf(`${key}::order::${b.id}`)) || (a.id < b.id ? -1 : 1));
+  // a fixed order of the town's people on the stored seed, so the draws do not hang on the roster's order
+  const place = new Map(people.map((p) => [p.id, drawOf(`order::${p.id}`)]));
+  const order = [...people].sort((a, b) => (/** @type {number} */ (place.get(a.id)) - /** @type {number} */ (place.get(b.id))) || (a.id < b.id ? -1 : 1));
   /**
    * The partner of a named pair, or null: one of the town's grown people who holds no bond of this time yet, within the
-   * bounds, the gender drawn first, ranked on the key.
+   * bounds, the gender drawn first, ranked on the stored seed.
    * @param {typeof people[number]} p @param {'present' | 'past'} when
    */
   const partnerOf = (p, when) => {
-    const same = drawOf(`${key}::${when}.same::${p.id}`) < T.sameGender;
+    const same = drawOf(`${when}.same::${p.id}`) < T.sameGender;
     const fits = order.filter((q) => q.id !== p.id && !(out.get(q.id)?.[when])
       && !(when === 'past' && out.get(p.id)?.present?.other === q.id) && !(when === 'present' && out.get(p.id)?.past?.other === q.id)
       && !(p.family && p.family === q.family)
@@ -129,24 +133,25 @@ function composeBonds(s) {
       && !(when === 'present' && (ties.get(pairKey(p.id, q.id))?.has('rival') || ties.get(pairKey(p.id, q.id))?.has('enemy')))
       && (p.gender && q.gender ? (same ? p.gender === q.gender : p.gender !== q.gender) : !same));
     if (!fits.length) return null;
-    return fits.reduce((best, q) => (drawOf(`${key}::${when}.with::${p.id}::${q.id}`) > drawOf(`${key}::${when}.with::${p.id}::${best.id}`) ? q : best));
+    const rank = new Map(fits.map((q) => [q.id, drawOf(`${when}.with::${p.id}::${q.id}`)]));
+    return fits.reduce((best, q) => (/** @type {number} */ (rank.get(q.id)) > /** @type {number} */ (rank.get(best.id)) ? q : best));
   };
   // THE PRESENT BONDS, then THE PAST, each drawn apart
   for (const p of order) {
     if (out.get(p.id)?.present) continue;
     const band = bandOf(p.lower);
-    if (drawOf(`${key}::present::${p.id}`) >= band.present) continue;
-    const kind = drawOf(`${key}::present.kind::${p.id}`) < band.courting ? 'courting' : 'wed';
-    const q = drawOf(`${key}::present.named::${p.id}`) < T.named ? partnerOf(p, 'present') : null;
+    if (drawOf(`present::${p.id}`) >= band.present) continue;
+    const kind = drawOf(`present.kind::${p.id}`) < band.courting ? 'courting' : 'wed';
+    const q = drawOf(`present.named::${p.id}`) < T.named ? partnerOf(p, 'present') : null;
     slot(p.id).present = { kind, other: q ? q.id : null };
     if (q) slot(q.id).present = { kind, other: p.id };
   }
   for (const p of order) {
     if (out.get(p.id)?.past) continue;
     const band = bandOf(p.lower);
-    if (drawOf(`${key}::past::${p.id}`) >= band.past) continue;
-    if (drawOf(`${key}::past.kind::${p.id}`) < band.late) { slot(p.id).past = { kind: 'late', other: null }; continue; }
-    const q = drawOf(`${key}::past.named::${p.id}`) < T.named ? partnerOf(p, 'past') : null;
+    if (drawOf(`past::${p.id}`) >= band.past) continue;
+    if (drawOf(`past.kind::${p.id}`) < band.late) { slot(p.id).past = { kind: 'late', other: null }; continue; }
+    const q = drawOf(`past.named::${p.id}`) < T.named ? partnerOf(p, 'past') : null;
     slot(p.id).past = { kind: 'former', other: q ? q.id : null };
     if (q) slot(q.id).past = { kind: 'former', other: p.id };
   }

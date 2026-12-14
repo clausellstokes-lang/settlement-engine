@@ -272,6 +272,69 @@ birth prints them: STALE), `organicHousesTowns` (a stored players' stamp is not 
 `dossierWordsHold` (the players' people tab's words rise: look-words-city-0 2,342 to 2,669, look-words-city-1 1,852 to 2,101;
 a figure that rises, for the owner's signing). The device counter, the phone floor and the power register read as at the base.
 
+# PLAYERS GAIN BUILD 4
+
+The successor BY POINTER of PLAYERS GAIN BUILD 3 on this lane (start file
+`docs/chair/2026-12-14/twentieth/prompts/START-PLAYERS-GAIN-BUILD-4.txt` on the record at `f698c7ae59bb`, sha256 matched).
+Seated 2026-12-14 20:05 UTC at `723dd2202ffa2afa02defbc6cea06f4a2d375cbb`, read by name and equal. PAUSED at 21:53 UTC by the
+chair's message at the owner's word ("pause everything and focus on getting the sites done first"), at its nearest whole
+point: UNIT 2b pushed with its cure. CONFIRMED = executed in this seat's container.
+
+## STEP 1, THE BASE (CONFIRMED; written 2026-12-14 21:12 UTC; sent to the chair, asking nothing)
+
+| item | figure |
+| --- | --- |
+| `npm ci` | exit 0 |
+| `typecheck:ratchet` | exit 0 (167 of ceiling 167) |
+| `typecheck:domain:strict` | exit 0 |
+| `lint` | exit 0 (0 errors, 40 warnings) |
+| the three arms by name | 21 of 21 |
+| THE READERS AFTER UNIT 2's TWO CURES (the predecessor's list of 129 is not on the record; this seat's list: every test file naming the composer, `CardRoots`, `CardVoice`, `curateModelFor`, the site, the two modules or their exports, or `seedDraw`: 127 files) | 1,930 of 1,948 green; 18 red in 13 files, THE SAME 18 CASES RED AT THE BASE `2bd25d065` (run by name in a worktree outside the tree), case for case: NONE IS UNIT 2's OWN |
+
+## UNIT 2b, THE TWO LINES' OWN DRAWS (its own commit; CONFIRMED; written 2026-12-14 21:53 UTC)
+
+THE MEASURE (T-13 point 2; T-16 point 2 (e)): MADE AND SENT TO THE CHAIR BY MESSAGE ALONE, WITH EXAMPLES, AND RULED (the plan
+signed whole). Its particulars are in those messages and in no file.
+THE GUARANTEE: THE READERS' RECORD DEALS NO ROOTS AND NO BONDS OF ITS OWN. Every draw of `roots.js` (whether a family came,
+when and why, whether it is an old one) and of `bonds.js` (every draw there: who holds a bond, of which kind, with whom, and
+the town's order for it) stands on the stored seed through the one door `src/domain/display/seedDraw.js`, UNCHANGED, byte for
+byte the rumors' lane's. A RECORD THAT HOLDS NO SEED DEALS NO ROOTS AND NO BONDS, ON ANY PAGE. The draw that only chooses the
+words of a roots' line stays a draw of words, keyed on the town's id, and no longer falls back to the seed where a record has
+no id (no hash in the two modules takes the seed but the door's).
+BUILT: `roots.js` (the four fact draws through the door; no seed, no roots); `bonds.js` (every draw through the door, each
+person's order draw and each candidate's partner draw taken once, the same choice as before; no seed, no bonds). No other file
+of the product. Nothing of the chain, nothing stored, no birth moved, no stored shape or setting.
+THE ARM, five cases more in `tests/security/peopleLinesSite.test.jsx` (describe D): on the readers' record the two modules give
+nothing, at rest and as the stamped page serves it; a record with no seed gives nothing, the site none and the maker's own card
+none; on the maker's record the same at every call, on the seed and not on the id or the name, the site letter for letter;
+a card the page leaves silent, and a cut bond, cannot be told on the readers' record from a card that holds none; the source
+case (no `_seed` and no hash of their own in the two modules, the door imported; the door reads the seed). RED FIRST on the base
+modules: 5 of 5, each on its own assertion (the base modules put back for the run, the cured files restored, sha256 equal).
+GREEN: the file 18 of 18; the three arms by name 26 of 26. PLANT (the bonds' present draws back on the town's id, a key the
+served record carries): 1 red (the facts follow the id); restored, `bonds.js`
+`55009708edac08ffe94d387001c31b7eb5185a18c4a60f340324c71d5acd5123`. eslint on the three files exit 0.
+OVER THE 528 TOWNS AFTER THE CURE: run on the readers' record, and on the maker's record without its seed, every row gives
+none; the maker's record gives the maker's lines. C5's silent roots' lines 2,974 before, 2,974 after. Bond's lines cut for a
+veiled card 311 before, 320 after. On the maker's page, of 15,444 roots' lines, 13,140 are dealt anew; bond's lines 4,067
+before, 3,918 after, 106 the same.
+NOT DONE AT THE PAUSE: THE READERS AFTER THE CURE (181 files: the 127 above and every file naming the rumors, the quotes'
+grounds or the voices' plan) were started and stopped at the pause, unread. So THE PINS THAT MOVE ARE NOT REMADE: the
+successor's first work (RESUME PLAN).
+
+## FOR THE OWNER (unit 2b; old beside new, his to strike)
+
+| where | old | new |
+| --- | --- | --- |
+| the maker's page, every person's roots' line and bond's line | dealt from the town's id | dealt once anew from the town's stored seed: most lines read differently once (13,140 of 15,444 roots' lines; bond's lines 4,067 to 3,918); the quotes and rumors that rest on them move with them. Nothing stored; no birth moves |
+| a town brought in with no seed (a copy, a file) | shows both lines, dealt from its id | shows neither line and no quote of roots until it takes a seed of its own (T-15 point 2 (e)) |
+
+## FOR THE JOINER (unit 2b; by label and count)
+
+Files: `src/domain/voices/roots.js`, `src/domain/voices/bonds.js`, `tests/security/peopleLinesSite.test.jsx`. (i) The printed
+dossier's pins of the two lines (they came into the join by another lane) move when this lane joins: 13,140 roots' lines dealt
+anew over the 528 towns, bond's lines 4,067 to 3,918. (ii) The rumors' measure is run again on the tree where this lane and the
+rumors' lane meet. (iii) THE PLAYERS' TWO LINES ARE NOT RELEASED BEFORE THIS UNIT IS IN THE JOINED TREE (T-16 point 2 (e)).
+
 ## RESUME PLAN (kept current at every push)
 
 | unit | word |
@@ -286,6 +349,9 @@ a figure that rises, for the owner's signing). The device counter, the phone flo
 | UNIT 1d (T-11 point 1 (d)) | BUILT, pushed at `080a78624ee7`: the veil's lane meets this lane at that tip (T-11 point 2) |
 | UNIT 2 (PLAYERS GAIN BUILD 3) | BUILT, pushed with this file, both cures with it (the chair's word of 19:27 UTC) |
 | NAMED LIMITS FOR THE OWNER, by label | C4b (a power the maker's page prints and the veil keeps from readers: its family's roots' lines are left off the reader's page; none in the births) and C6; C7 kept, no build |
+| STEP 1 (PLAYERS GAIN BUILD 4) | DONE, sent |
+| UNIT 2b (PLAYERS GAIN BUILD 4) | MEASURED, RULED, BUILT AND PUSHED with its cure (arm red first, one plant, source case): the guarantee holds over the 528 towns. ITS PINS ARE NOT YET REMADE: the successor's first work |
+| THE SUCCESSOR'S FIRST WORK | THE PINS OF UNIT 2b, by the chair's ruling of its plan: run by name every test file naming the composer, `CardRoots`, `CardVoice`, `curateModelFor`, `peopleLinesSite`, `people:lines`, `peopleLines`, `voices/roots`, `voices/bonds`, `rootsOf`, `bondsOf`, `rootsLineOf`, `bondLineOf`, `ROOTS_TUNING`, `BONDS_TUNING`, `postingPowersOf`, `seedDraw`, `townRumors`, `personGrounds`, `voicePlan`, `rumorWords`, `rumorMatters` or `whisper` (181 files at this tip; about an hour); set its reds beside the base `723dd2202ffa`'s by case name (the 18 of STEP 1 above are the base's). A red that rests on a moved outcome of the two modules: remade on the same card by id, listed old beside new under SIGNED BY THE SEAT (N-96 (a)). A frozen sample: listed for the join's one signing, not remade. A pin in a rumors' or a whisper's test file: LISTED AND LEFT RED BY NAME for the rumors' lane's meeting (the chair's ruling), not re-aimed. A pin that rests on anything else is a STOP for that pin alone. Then the table again to the chair by message and the tip named in one line: the veil's lane takes it at its next meeting, and the rumors' lane meets it and runs its own measure again there |
 | THE SUCCESSOR'S | UNIT 3 below, on the chair's word alone. The seed's draw door `src/domain/display/seedDraw.js` is the one the rumors' lane takes byte for byte |
 | UNIT 3 (THE SUCCESSOR'S) | HELD ON THE CHAIR'S WORD (T-13 point 2 (d)): NOT BEGUN, the rumors' lane NOT merged. When the word comes: NAMED BY THE CHAIR (T-6 point 2 (e); T-9 point 1 (e)): `lane/rumors-redesign-2026-12-14` at `c75489fad57ded29ca41e8f23faf819872b05768`; its predicate is the one judge (`rumorWords.js`; it reads the town's own rumor by its id and fails closed); RULE (k) read by its guarantee: A LIFTED RUMOR NAMES NOTHING THE PAGE WITHHOLDS. Merge THAT SHA, not the lane's tip, into this lane by git's own merge (a conflict is a STOP) once UNIT 2 IS PUSHED; read that lane's STATE section FOR THE PLAYERS' GAIN'S BUILDER; the predicate is `rumorWords.js :: rumorLiftable(settlement, rumorId)`; the judge at the save refuses a lift where anything the rumor names (each person, each power, a trouble, the house where it is heard) is withheld by the page, or where it meets a field or subject it does not know; build on the predicate alone, naming no subject of its own, and build unit 3 once on it. Read T-6 and newer entries whole first |
 A successor on another account, holding none of this seat's messages: read COMMON-TWENTIETH, the start file and its pointer,

@@ -18,6 +18,11 @@
  *   G   NO LINE FOR ONE WHOSE STORED SECRET IS THEIR PAST.
  *   K   A DRAW WHOSE OUTCOME A READER'S PAGE MAY WITHHOLD STANDS ON THE STORED SEED WHOLE (T-13 point 2): FROM ALL THE OUTCOMES A
  *       READER SEES ON ONE RECORD, NO OUTCOME THE PAGE WITHHOLDS CAN BE TOLD BY A SEARCH SMALLER THAN THE SEED'S OWN.
+ *   D   THE READERS' RECORD DEALS NO ROOTS AND NO BONDS OF ITS OWN (PLAYERS GAIN BUILD 4, unit 2b; T-16 point 2 (e)): every
+ *       draw of `roots.js` and `bonds.js` that decides a fact of a person stands on the stored seed through the one door
+ *       (`display/seedDraw.js`); A RECORD THAT HOLDS NO SEED DEALS NO ROOTS AND NO BONDS, ON ANY PAGE. On the maker's record
+ *       they deal the same at every call. A card the page leaves silent, and a cut bond, cannot be told on the readers'
+ *       record from a card that holds none. In the two modules no hash takes the stored seed but the door's.
  *   R   THE READER'S CARD prints its person's entry and nothing else; a record with no site prints none (a share made
  *       before the build, until its next save); the maker's own page reads as before.
  *   E   THE TWO EYES: "Origin" and "Marriage", drawn on a card that bears the line, the line itself as the eye's text.
@@ -34,12 +39,15 @@ import { toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { curateModelFor, galleryPayloadFor, projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { cardInstitutionVeilOf } from '../../src/domain/people/cardPowers.js';
 import { rootsLineOf, rootsOf, secretIsPast } from '../../src/domain/voices/roots.js';
-import { bondLineOf } from '../../src/domain/voices/bonds.js';
+import { bondLineOf, bondsOf } from '../../src/domain/voices/bonds.js';
 import { PEOPLE_LINES_TUNING, peopleLinesOf, rootsSilentByDraw } from '../../src/domain/voices/peopleLinesSite.js';
 import { CardRoots, VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import { seedDrawOf } from '../../src/domain/display/seedDraw.js';
 import { mix32 } from '../../src/kernel/proseHash.js';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 window.matchMedia = Object.assign(vi.fn((q) => ({ media: q, matches: false, addEventListener: () => {}, removeEventListener: () => {}, addListener: () => {}, removeListener: () => {} })), { SF_CONTROLLED: true });
 afterEach(cleanup);
@@ -232,6 +240,79 @@ describe('K: the draw stands on the stored seed whole', () => {
     const drawn = t.npcs.map((n) => rootsSilentByDraw(t, String(n.id)));
     expect(t.npcs.map((n) => mix32(fnvFrom(fitted, String(n.id))) / 4294967296 < PEOPLE_LINES_TUNING.rootsSilentShare)).not.toEqual(drawn);
     expect(seedDrawOf({ ...t, _seed: undefined }, 'players.roots.silent::x')).toBeNull();
+  });
+});
+
+describe('D: THE READERS\' RECORD DEALS NO ROOTS AND NO BONDS OF ITS OWN', () => {
+  const nothingOn = (rec) => {
+    expect(rootsOf(rec).size).toBe(0);
+    expect(bondsOf(rec).size).toBe(0);
+    for (const n of rec.npcs) { expect(rootsLineOf(rec, n)).toBeNull(); expect(bondLineOf(rec, n)).toBeNull(); }
+  };
+  const factsOf = (rec) => JSON.stringify([[...rootsOf(rec)].sort(), [...bondsOf(rec)].sort()]);
+
+  it('on the readers\' record the two modules give nothing, at rest and as the stamped page serves it', () => {
+    towns.forEach((t) => {
+      nothingOn(served(t));
+      nothingOn(served({ ...t, publicProse: composePublicProse(t) }));
+    });
+  });
+
+  it('a record that holds no seed deals no roots and no bonds, on any page: the site, the maker\'s own card', async () => {
+    const t = towns[0];
+    const seedless = clone(t); delete seedless._seed;
+    nothingOn(seedless);
+    expect(peopleLinesOf(seedless, served(seedless))).toBeNull();
+    const npc = t.npcs.find((n) => rootsLineOf(t, n) && bondLineOf(t, n));
+    const cardOf = (record) => render(<VoicesAudience value={{ audience: 'owner', settlement: record }}><CardRoots npc={npcOf(record, String(npc.id))} /></VoicesAudience>);
+    const own = cardOf(t);
+    await waitFor(() => expect(own.getByTestId('card-roots').textContent).toBe(rootsLineOf(t, npc)));
+    own.unmount();
+    const bare = cardOf(seedless);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(bare.queryByTestId('card-roots')).toBeNull(); expect(bare.queryByTestId('card-bond')).toBeNull();
+  });
+
+  it('on the maker\'s record they deal the same at every call, on the stored seed and not on the id or the name', () => {
+    towns.forEach((t, i) => {
+      expect(factsOf(clone(t))).toBe(factsOf(t));
+      const renamed = clone(t); renamed.id = 'another-id'; renamed.name = 'Elsewhere';
+      expect(factsOf(renamed), t.name).toBe(factsOf(t));
+      const reseeded = clone(t); reseeded._seed = `${t._seed}-another`;
+      expect(factsOf(reseeded), t.name).not.toBe(factsOf(t));
+      for (const e of sites[i]) {
+        if (e.roots) expect(e.roots).toBe(rootsLineOf(t, npcOf(t, e.id)));
+        if (e.bond) expect(e.bond).toBe(bondLineOf(t, npcOf(t, e.id)));
+      }
+    });
+  });
+
+  it('a card the page leaves silent, and a cut bond, cannot be told on the readers\' record from a card that holds none', () => {
+    let silent = 0; let cut = 0;
+    towns.forEach((t, i) => {
+      const r = served(t);
+      const tell = (id) => { const n = npcOf(r, id); return JSON.stringify([rootsOf(r).get(id) ?? null, bondsOf(r).get(id) ?? null, n ? rootsLineOf(r, n) : null, n ? bondLineOf(r, n) : null]); };
+      const none = t.npcs.find((n) => !rootsLineOf(t, n) && !bondLineOf(t, n));
+      const plain = none ? tell(String(none.id)) : JSON.stringify([null, null, null, null]);
+      for (const n of t.npcs) {
+        const id = String(n.id);
+        const entry = sites[i].find((e) => e.id === id);
+        if (rootsLineOf(t, n) && !entry?.roots) { silent += 1; expect(tell(id), id).toBe(plain); }
+        if (bondLineOf(t, n) && !entry?.bond) { cut += 1; expect(tell(id), id).toBe(plain); }
+      }
+    });
+    expect(silent).toBeGreaterThan(20); expect(cut).toBeGreaterThan(5);
+  });
+
+  it('in the two modules no hash takes the stored seed but the door\'s, and the seed is read by the door alone', () => {
+    const src = (p) => readFileSync(join(dirname(fileURLToPath(import.meta.url)), '../../src/domain', p), 'utf8');
+    for (const p of ['voices/roots.js', 'voices/bonds.js']) {
+      const text = src(p);
+      expect(text, p).not.toMatch(/_seed/);
+      expect(text, p).not.toMatch(/sha256|createHash|node:crypto/);
+      expect(text, p).toMatch(/import \{ seedDrawOf \} from '\.\.\/display\/seedDraw\.js';/);
+    }
+    expect(src('display/seedDraw.js')).toMatch(/\._seed\b/);
   });
 });
 
