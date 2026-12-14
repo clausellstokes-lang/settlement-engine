@@ -1,0 +1,40 @@
+# NAMES RESEARCH 1
+
+Seat: a words seat of the nineteenth chair (chair session_01FbPLbd8Yzbwhf42pzargjB). Lane
+`lane/names-research-2026-12-14`, made at `61cb1089202685a2cacb8f2892d67d4ed48fe691` (the close of PEOPLES COUNT 1).
+Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-RESEARCH-1.txt` on the chair's record at
+`a91ad4864329281c80648f0fd77334d226c522d1`, sha256 `6d79c7f1d18005ff85bf1eafcf77e2a3f4b14a33a22a38309e23ee5d3f70b4de`.
+This seat writes only under `docs/chair/2026-12-13/nineteenth/names-research/` and changes no file of the product.
+
+## Peoples done
+
+| row | people | file | entered | lacked | SEEN | KNOWN | commit |
+|---|---|---|---|---|---|---|---|
+| A | Norse, women | `norse.tsv`, `norse.md` | 24 women | 11 (16 read by the name) | 17 | 7 | this push |
+
+## SIGNED BY THE SEAT (N-96)
+
+- Row A, a choice between two honest readings: the shortfall read by the NAME, not by the spelling (Idun and Iðunn,
+  Hild and Hildr, Unn and Unnr each one name; four valkyries and giantesses not counted), so 16 lacked, not 11; the
+  fill is sized to 16. The cheaper reading would have entered 13.
+
+## FOR THE SECOND READER
+
+- `norse.tsv`: KNOWN rows Aslaug, Gyda, Signy, Groa, Thora, Bergthora, Steinunn. Notes asking an eye: Aslaug (legend
+  and a later age's charters), Geirrid (a wise-woman of the saga).
+- `norse.md` row A: Iðunn stands (SEEN); Nanna and Skuld were searched and leave; the eleven other goddesses leave by
+  knowledge, unsearched.
+
+## FOR THE NAMES' BUILDER
+
+- Norse: the plain spelling of the list's majority (no accents, "th" for the thorn, "d" for eth, the ending -r
+  dropped). Row A: thirteen faith entries leave; Iðunn stays, and Idun with it is the same name (keep one).
+
+## RESUME PLAN
+
+A successor (on any account) starts from this file alone. Read COMMON-NINETEENTH and the start file on the chair's
+record, then this STATE. Rows done are in the table above, each whole. Next row in order: B (Arab women, lacking 26),
+then C (Gaels), D (Indo-Aryan), E (Chinese), F (Rus'); then G onward only if no second words seat is seated. For each
+people: `<people>.tsv` (7 columns: name, list, source_kind, source, age, held, note) and `<people>.md`; check no row
+duplicates the list with a duplicate check against `../peoples-count/PEOPLES.tsv` (normalise accents and case); push
+after each people by `git push origin HEAD:refs/heads/lane/names-research-2026-12-14`; one short message to the chair.
