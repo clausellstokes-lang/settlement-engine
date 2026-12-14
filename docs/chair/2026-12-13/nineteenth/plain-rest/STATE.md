@@ -1,3 +1,83 @@
+# PLAIN REST 3: STATE (kept current at every push; PLAIN REST 2's and PLAIN REST 1's STATE below are left as they were)
+
+The seat: PLAIN REST 3, a builder of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the second successor on
+this lane. The brief: `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-REST-3.txt` on the record at
+`493b3662f340` (sha256 `1d58166f...cce24d`, matched), and through it START-PLAIN-REST-2's parts it names; N-119 point 4
+seats it. Seated on 2026-12-14 (the lane read by `date -u` at 06:46 UTC) at `f71b4ea1281345f3cc7d3cbffaf51cd8b9c22149`, equal to the lane read by
+name. NO HELPERS: no agent is started inside this session.
+
+## UNITS
+
+| unit | what | state |
+|---|---|---|
+| 1 | the base | DONE 06:50 UTC: deepened; `npm ci` exit 0; ratchet 167 / 167, strict exit 0, lint 0 errors and 40 warnings |
+| 2 | the pricing page's one clause (N-119: the words lose "or deleted"), and the same promise wherever else a person reads it | DONE (this commit) |
+| 3 | the four rows of N-112 point 3 (b) (iii) | NEXT |
+| 4 | the Compendium's operations | NOT BEGUN |
+| 5 | the close | NOT BEGUN |
+
+## UNIT 2: A FROZEN SAVE IS EXPORTED, NOT DELETED (N-119 point 4 (c))
+
+- MEASURED FIRST, every place in the app's own files that tells a person what becomes of a save when a plan ends: the
+  pricing page's answer ("exported or deleted": CURED); the Privacy page's sentence PLAIN REST 1 made true ("Export or
+  delete them during that window": CURED, the same cure, a cure of truth on a legal page, for the owner's lawyer); the
+  frozen card in the Library ("Frozen until {date}. Reactivate or export.": TRUE, untouched); a frozen campaign's row
+  ("Frozen until {date}": a state, untouched); the account's count ("{n} inactive retained": a state, untouched); the
+  Guide's answer on cancelling (says nothing of a frozen save: untouched); the reactivation errors (true, untouched).
+  UNDER `supabase`, read and not moved: the retention warning mail says "Reactivate or export a retained settlement"
+  (true; its client twin in `src/lib/emailTemplates.js` the same). No hosted line says a frozen save can be deleted:
+  NO STOP.
+- NAMED, NOT BUILT (a legal page beyond the ruled clause, N-112 point 3 (b) (i)): the Privacy page's "Deleting your
+  data" opens "You can delete settlements ... from your account at any time; that removes them immediately." A frozen
+  save has no Delete, so for a frozen save that sentence reads further than the code goes. For the owner's lawyer's
+  reading; sent to the chair in the push line.
+- NO CODE GIVES A FROZEN SAVE A DELETE (N-119): NAMED to the owner as an optional follow-up, NOT BUILT.
+- TESTS BY NAME after the change (17 files: `sellingDoors`, `legalTextPin`, `privacyPolicyParity`,
+  `sellingDoorsPricingPage`, `pricingPageBands`, `pricingPageVariant`, `pricingPageHydrationGate`,
+  `launchLock.pricing`, `copyRawKeyRender`, `voiceMechanics`, `landingClaimsParity`, `certificationClaimsParity`,
+  `legalLinkInk`, `livingWorldClaim`, `founderPurchasePathAbsent`, `entitlementLadder.enforcement`,
+  `copyKeyResolution.walker`): 15 green; `voiceMechanics` 2 red, THE SAME ALONE AT THE BASE `f71b4ea12` in a scratch
+  worktree (the JSX debt 6 over its budget 0: the base's); `legalLinkInk` 1 red, ALSO RED AT THE BASE: its sha256 of
+  the Privacy page's text was taken before PLAIN REST 1's ruled sentence and never moved. The only text that moved
+  since it was taken (by `git log` on the page and its pin) is PLAIN REST 1's ruled sentence and this unit's ruled
+  clause, so it is re-aimed (SIGNED BY THE SEAT below); after: `legalLinkInk`, `legalTextPin`, `sellingDoors` 29 of 29.
+- Words: red first released (N-96 (c)); the sentence and its pins move in one commit.
+
+## SIGNED BY THE SEAT (N-96), PLAIN REST 3
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/sellingDoors.test.jsx` | TODAY: "... The rest can be exported or deleted for {retentionMonths} months ..." | "... The rest can be exported for {retentionMonths} months ..." | unit 2: the sentence the chair ruled (N-119 point 4 (c)) |
+| `tests/copy/pins/legal-privacy.txt` | line 28: "... Export or delete them during that window ..." | "... Export them during that window ..." | unit 2: the same cure, the same promise |
+| `tests/design/legalLinkInk.test.jsx` | Privacy's text hash `bafdeb5d...cc45` (red at the base) | `e341d1c2...ad69`, with a note naming both ruled sentences | a pin of the legal text re-aimed to the two sentences the chair ruled (PLAIN REST 1's of 04:05 UTC; N-119's); no other character moved since the hash was taken |
+
+## FOR THE JOINER, BY FILE (every file outside docs this seat changed)
+
+| file | this lane's hunk |
+|---|---|
+| `src/copy/pricingPage.js` | band5's first answer: "or deleted" out |
+| `src/components/legal/PrivacyPage.jsx` | "Export or delete them" to "Export them" |
+| `tests/components/sellingDoors.test.jsx`, `tests/copy/pins/legal-privacy.txt`, `tests/design/legalLinkInk.test.jsx` | re-aimed (SIGNED BY THE SEAT) |
+
+## RESUME PLAN (PLAIN REST 3; kept current; for a successor on another account, from this file alone)
+
+1. A full clone; `npm ci`; read COMMON (`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the record,
+   `lane/chair-2026-11-08`), `prompts/START-PLAIN-REST-3.txt` there and the parts of START-PLAIN-REST-2 it names, the
+   chair's entries from N-119 on that name this seat or lane, and this file. This lane's tip is the base: the gates'
+   figures above stand for it (COMMON point 16 (d)). Units 1 and 2 are not made again.
+2. UNIT 3: the four rows of N-112 point 3 (b) (iii): the old verb on the free card ("Generate any size from hamlet to
+   metropolis, free", tagline and first line) and in the comparison's head ("World generation"); "flat" on the
+   Surveyor's card beside the task menu's word (the menu's word); two sentences of `SingleDossierSuccessPage.jsx` (the
+   page after a payment, near lines 260 and 299). By N-106 point 4 (d) the one name is "the simulator", a settlement
+   "simulated"; the style law strikes "the simulator" (`the-engine`): word around it, never add an allow-list row.
+3. UNIT 4: the Compendium's operations (152 descriptions by PLAIN REST 1's count, the label "Generate a settlement",
+   ten one-word words). Find where each prints first; an operator's or a developer's is counted, not built; the rule
+   of N-106 point 4 (a); one sitting, old beside new, the rule said once with ten examples. The label's line has a row
+   in `tests/lint/presumedThings.widened.register.json`: moving it re-keys that row.
+4. Then the close as START-PLAIN-REST-2's unit 8. The seven sentences on what a share shows stay the chair's.
+
+---
+
 # PLAIN REST 2: STATE (kept current at every push; PLAIN REST 1's STATE below is left as it was)
 
 The seat: PLAIN REST 2, a builder of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the successor on this

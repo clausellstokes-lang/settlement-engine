@@ -138,7 +138,7 @@ export default function PrivacyPage() {
         </LegalP>
         <LegalP>
           If a paid plan lapses, every save is frozen and you can reactivate up to {FREE_SAVE_LIMIT} of
-          them; the rest enter a three-month retention window. Export or delete them during
+          them; the rest enter a three-month retention window. Export them during
           that window, or resubscribe to keep them; when the window ends they are
           permanently cleared. A settlement whose PDF you bought is kept.
         </LegalP>

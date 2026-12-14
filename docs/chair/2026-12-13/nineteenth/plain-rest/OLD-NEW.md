@@ -280,3 +280,15 @@ The successor's rows, in the same form; PLAIN REST 1's rows above are not change
 
 No sentence moved. "View plans" on the credit error now opens the purchase dialog; it no longer opens the card that says
 "Your first Narrative is on us." That card still shows where the welcome shows it.
+
+
+# PLAIN REST 3: OLD BESIDE NEW
+
+The second successor's rows, in the same form; the rows above are not changed. Each line is the owner's to strike.
+
+## ON A PLAN THAT ENDS: A FROZEN SAVE IS EXPORTED, NOT DELETED (unit 2; the chair's ruling N-119 point 4 (c))
+
+| where | old | new |
+|---|---|---|
+| the pricing page, Questions, "What happens to my worlds if I cancel?" | ... The rest can be exported or deleted for 3 months and are then removed. ... | ... The rest can be exported for 3 months and are then removed. ... |
+| Privacy, on a paid plan that lapses, the second sentence (for the owner's lawyer; a cure of truth) | Export or delete them during that window, or resubscribe to keep them; ... | Export them during that window, or resubscribe to keep them; ... |
