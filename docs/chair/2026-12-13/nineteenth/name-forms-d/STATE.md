@@ -284,6 +284,52 @@ THE PROBE OF BIRTHS (scratch, never committed): a vitest config that `mergeConfi
 (importing `vite` from the tree's `node_modules` by path), `test.dir` the probe's folder, `setupFiles: []`; the probe imports the
 tree (or a base worktree) by a root path from an environment variable and writes the births it is asked for to a file.
 
+## UNIT 3, THE MEASURE, BY MESSAGE (T-2 point 8 (e); sent 17:01 UTC; it asks nothing)
+
+THE RECIPE: 60 Mesoamerican-inspired births, `nfd2-meso-<tier>-<0..9>`, `{ ...DEFAULT_CONFIG, culture: 'mesoamerican', settType }`,
+through the probe of unit 2 with `vi.mock` of the tree's `nameMaker.js` by its absolute path, the mock wrapping `makeName` to
+record each Mesoamerican call's id, sex, tier, title, veil and `standingOf(input)`, the last call of an id winning. Every card of
+every town is made by the maker (no card without a call).
+
+| tier | cards | men: lords and kin / high / middling / country | women: the same | non-lord men (min-max) | non-lord women (min-max) | towns over the pool: men (27) / women (16) |
+|---|---|---|---|---|---|---|
+| thorp | 1.6 | 0 / 0 / 0 / 0.8 | 0 / 0 / 0 / 0.7 | 0-1 | 0-2 | 0 / 0 of 10 |
+| hamlet | 4.0 | 0.1 / 0 / 0 / 2.2 | 0 / 0 / 0 / 1.7 | 1-6 | 0-5 | 0 / 0 |
+| village | 5.1 | 0 / 0 / 1.1 / 1.6 | 0 / 0 / 1.8 / 0.6 | 0-5 | 1-5 | 0 / 0 |
+| town | 21.1 | 0.3 / 0 / 7.8 / 1.8 | 0.1 / 0 / 9.6 / 1.5 | 3-18 | 5-16 | 0 / 0 |
+| city | 53.6 | 0.3 / 1.3 / 21.7 / 3.1 | 0.2 / 1.3 / 21.8 / 3.9 | 16-36 | 13-41 | 5 / 9 |
+| metropolis | 78.4 | 0.5 / 2.3 / 28.8 / 5.6 | 0.3 / 1.6 / 34.8 / 4.5 | 28-49 | 31-49 | 10 / 10 |
+
+The servants' standing is 0 at every tier. So: the women's birth-order share uses up its five names in every town and above; a
+metropolis gives about eight men a town the numbered day name and about twenty-four women namesakes. THE CODE TODAY: the forms'
+re-pick tries 24 keyed picks and, when every one is taken, keeps the first, a whole namesake; the roster and a card then print
+an unveiled namesake with its title in a bracket ("Pradeep Kapur (the militia captain)"), a veiled one with an age epithet ("the
+Elder", "the Younger"; `npcDisplayNames.js`). T-2 point 8 (e) rules each case in advance.
+
+## UNIT 4, THE DATA: THE POOLS SORTED AGAIN AS T-2 POINT 8 (b), (c) AND (f) RULE THEM (no birth moves; nothing reads the pools)
+
+- `src/data/people/nameFormPoolsMesoamerican.js`: `NAHUA_EVERYONE` (27 men: the count's 28 less its nine famous and "Atl", with
+  the census's nine; 16 women: the count's 8 less "Yaocihuatl", with the census's nine), `NAHUA_HIGH_BORN` (26 men, 13 women: the
+  chronicles' lords and ladies, never drawn alone), `NAHUA_BIRTH_ORDER` ("Teyacapan", "Teicuh", "Tlaco", "Xoco", "Tlacoehua", each
+  everyone's), `TZIN` (the ending, the declared forms, "Tlacotzin" as stored), `NAHUA_LEFT` (each that leaves, with its cause).
+  `NAHUA_MEN`, `NAHUA_WOMEN` and `NAHUA_FAMOUS_ALONE` are gone (T-2 point 8 (b): pools, not a guard). The day name stands as built.
+- `tests/generators/people/nameRowsMesoamerican.test.js`: THE GUARD, 9 cases. RED AT THE BASE (`cdd9ab636`): the file fails at
+  load (`NAHUA_EVERYONE` undefined). 9 of 9 after. TWO PLANTS: "Papantzinn" for "Papantzin" reds the "-tzin" case alone; "Tizoc"
+  back among the high-born reds the counts, the no-authored and the leave cases. Taken out, the data file's sha256
+  `05634a00fa4b6352` before and after.
+- "YAOCIHUATL" SEARCHED ONCE (T-2 point 8 (f); web content read as data): the search returns it as a term ("War Woman") for figures
+  of the cosmology and of the "women of discord" in Mexica sources (a Cambridge article, 2018; a Nahuatl mailing list, 2009), and
+  no woman of the age who bore it. IT LEAVES.
+- THE DECLARED "-tzin" FORMS, each the research's own row: Maxixcatl, "Maxixcatzin"; Cacama, "Cacamatzin"; Huanitl, "Huanitzin";
+  Itzcuauh, "Itzquauhtzin"; Xiuhtomiyauh, "Xiuhtomiauhtzin"; Papan, "Papantzin". "Tlacotzin" takes no second ending. Every other
+  name takes the measure's rule: "-tli", "-tl" or "-li" gives way to "-tzin".
+
+| pool | men | women |
+|---|---|---|
+| everyone's (drawn alone, any standing) | 27 | 16 |
+| the high-born's ("-tzin" alone) | 26 | 13 |
+| in all (the bar 70; short, nothing fills it) | 53 | 29 |
+
 ## SIGNED BY THE SEAT (N-96) (NAME FORMS D 2)
 
 | file | old | new | cause |
@@ -294,20 +340,42 @@ tree (or a base worktree) by a root path from an environment variable and writes
 | `personRenameReachesSentences.test.js` | 36 renames | 44 | a count's pin moved by exactly the two people the row adds to the class, each named (N-96 (a)) |
 | `bar2People2Trade.test.js` | KEEP r2r-hamlet-33 | KEEP r2r-hamlet-47 | the line moved with the names; the file's own re-pick rule, the cheaper of two honest readings (N-96 (b)) |
 | `personRenameReachesSentences.test.js` | the measured case on the born V99 | V99 as saved before the row | N-137 point 3 (a)'s form, as the start file rules it; no born carrier found |
+| `nameFormPoolsMesoamerican.js` | (none) | the birth-order list is the research's rows marked "a birth-order name" and the count's "Teyacapan" | the measure's MN3 names "Tiacapan"; the count's spelling is the list's |
+| `nameFormPoolsMesoamerican.js` | (none) | "Itzquauhtzin" declared as the research's row writes it | T-2 point 8 (f): the chronicles' form, whole |
 
 ## FOR THE ONE WHO MERGES (NAME FORMS D 2's additions)
 
+- THIS LANE'S OWN FILES CHANGED: `src/data/people/nameFormPoolsMesoamerican.js` and its guard (unit 4); nothing reads the pools.
 - TESTS OUTSIDE THIS LANE'S OWN FILES, each a hunk of one or a few lines: `tests/data/faceHonorificsHolder.test.js` (one KEEP row),
   `tests/generators/bar2People2Trade.test.js` (one KEEP row), `tests/generators/people/councilSeatsOfTheKind.test.js` (one
   expect), `tests/store/personRenameHeldForms.test.js` (the name in the five V dp-village-99 cases and one comment),
   `tests/domain/personRenameReachesSentences.test.js` (the function `savedBeforeSouthAsianV99` before `beforeAll`, one birth
   line `born.V99S`, the measured case reading it, the count 36 to 44). A lane that moves these births again re-aims these lines.
 
-## RESUME PLAN (NAME FORMS D 2's, current: a successor on another account starts here alone)
+## RESUME PLAN (NAME FORMS D 2's, current at its close: a successor on another account starts here alone)
 
 Read COMMON-TWENTIETH, START-NAME-FORMS-D-2 and what it names, this STATE whole, and every entry of the chair's file newer than
-T-2 that names this seat or lane. Scratch is lost: `npm ci`; tests by name through `sh scripts/gate-tail.sh`; the probe as above.
-1. DONE AND PUSHED: unit 1 (the base) and unit 2 (the ten held reds).
-2. NEXT, START-D-2 point 3: THE MEASURE BY MESSAGE (T-2 point 8 (e)), before any wiring; then go on without waiting.
-3. THEN point 4 (the data sorted again: everyone's, the high-born's, what leaves, "Yaocihuatl" searched once, the declared "-tzin"
-   forms) and point 5 (the row wired), then the close (point 6).
+T-3 that names this seat or lane. Scratch is lost: `npm ci`; tests by name through `sh scripts/gate-tail.sh`; the probe as in
+unit 2 (and unit 3's `vi.mock` wrapper to record the maker's calls).
+1. DONE AND PUSHED: units 1 to 4 (the base; the ten held reds; the measure, by message; the pools sorted again).
+2. NEXT, AND THE ONLY UNIT LEFT: START-D-2 POINT 5, THE ROW WIRED, NOT BEGUN. Its shape, from the code read in this sitting:
+   (a) `nameFormRows.js`: one import line after the South-Asian one; a block `MESOAMERICAN` (forms by kind; the rare day name one
+   man in twenty below the noble, N-34 point 3 (d); the woman's birth-order share 70 of the draw, bending to what is left; "the
+   Younger" as the measure's table gives it, a man of the noble and high about one in ten, elsewhere one in forty);
+   `mesoamerican: MESOAMERICAN` in `NAME_FORM_ROWS`. (b) `nameMaker.js`: one branch line in `makeName` beside the Latin and the
+   South-Asian lines (a mark in the pools, as `devi` and `roman` are) and a function of its own: THE BLOCK by the town's seed
+   (`input.birth`, the record's seed; four in five Nahua-inspired, one in five the day-name block; NOTHING NEW IS STORED; the
+   value a tuning value); the Nahua-inspired name ONE NAME from everyone's pool at any standing, "-tzin" on the lords (standings
+   `sovereign`, `noble`) and a quarter of the high, drawn from the high-born's pool (or everyone's under the ending), never on
+   the countryfolk; no whole name twice while the pool lasts (the re-pick); WHEN THE MEN'S POOL IS USED UP the next man takes the
+   numbered day name; a woman's namesake prints as every culture's does today (the bracket or the epithet, unit 3). THE DAY-NAME
+   BLOCK: every person a number word and a sign ("Six Deer"), no whole name twice (260 in all). (c) `nameForms.js`: a
+   `mesoamerican` block only if a mark is printed ("the Younger"); a day name and one name alone have no particle. (d) THE
+   GUARANTEE red first, the readers proven (`nameParts.js :: readNameParts`, `domain/voices/roots.js :: familyNameOf`): FOR ONE
+   NAME ALONE AND FOR A DAY NAME A LATER MENTION IS THE WHOLE NAME (N-19 point 8 (i)); no family read in either block; the guard's
+   last case ("nothing reads the pools") re-aimed to "the row alone reads them". (e) Births: `nfd1-<culture>-<size>-<0..2>` as
+   D 1 ran them, the other ten cultures' byte for byte; ten people a tier old beside new and ONE METROPOLIS'S ROSTER WHOLE for the
+   owner; the holder files run by name at the tree and at the tip before the wiring, each new red resting on a Mesoamerican-inspired
+   born name cured as N-132 and N-137 point 3 rule (else a STOP); the edge guard (`tests/architecture/engineCoreLazyEdge.test.js`)
+   run by name before the push (2 of 3 red at the base, the same two). (f) STATE: the hunks in the shared files by their lines.
+3. THEN THE CLOSE (START-D-2 point 6).
