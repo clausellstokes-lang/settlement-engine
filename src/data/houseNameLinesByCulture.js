@@ -778,8 +778,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
   ]),
   norse: Object.freeze([
     // International trade center
-    twin(/\bHub for international merchant representatives\b/g, 'Hub for foreign merchants\' representatives'),
-    twin(/\bhub for international merchant representatives\b/g, 'hub for foreign merchants\' representatives'),
+    twin(/\bHub for international merchant representatives\b/g, 'Hub for merchants\' representatives'),
+    twin(/\bhub for international merchant representatives\b/g, 'hub for merchants\' representatives'),
     // Docks/port facilities
     twin(/\bRiver or coastal dock\b/g, 'River or coastal landing'),
     twin(/\briver or coastal dock\b/g, 'river or coastal landing'),
@@ -815,15 +815,15 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bThe sexton records who lies where\b/g, 'The keeper of the graves records who lies where'),
     twin(/\bthe sexton records who lies where\b/g, 'the keeper of the graves records who lies where'),
     // Burial grounds and charnel house
-    twin(/\bTheir bones stacked in the charnel house to make room for the next\b/g, 'Their bones laid in the mounds to make room for the next'),
-    twin(/\btheir bones stacked in the charnel house to make room for the next\b/g, 'their bones laid in the mounds to make room for the next'),
-    twin(/\bTheir bones stacked to make room\b/g, 'Their bones laid in the mounds to make room'),
-    twin(/\btheir bones stacked to make room\b/g, 'their bones laid in the mounds to make room'),
+    twin(/\bTheir bones stacked in the charnel house to make room for the next\b/g, 'Their bones reburied to make room for the next'),
+    twin(/\btheir bones stacked in the charnel house to make room for the next\b/g, 'their bones reburied to make room for the next'),
+    twin(/\bTheir bones stacked to make room\b/g, 'Their bones reburied to make room'),
+    twin(/\btheir bones stacked to make room\b/g, 'their bones reburied to make room'),
     twin(/\bThe charnel house holds what the old plots gave up\b/g, 'The mounds hold what the old plots gave up'),
     twin(/\bthe charnel house holds what the old plots gave up\b/g, 'the mounds hold what the old plots gave up'),
     twin(/^Lifting and ossuary$/g, 'Lifting and mound burial'),
-    twin(/\bOnce the term is up and stacked in the charnel house\b/g, 'Once the term is up and laid in the mounds'),
-    twin(/\bonce the term is up and stacked in the charnel house\b/g, 'once the term is up and laid in the mounds'),
+    twin(/\bOnce the term is up and stacked in the charnel house\b/g, 'Once the term is up and reburied'),
+    twin(/\bonce the term is up and stacked in the charnel house\b/g, 'once the term is up and reburied'),
     // Druid Circle
     twin(/\bA circle of druids tied to the land\b/g, 'A circle of grove keepers tied to the land'),
     twin(/\ba circle of druids tied to the land\b/g, 'a circle of grove keepers tied to the land'),
@@ -834,10 +834,10 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Noble governor
     twin(/\bA royal or ducal appointee\b/g, 'The king\'s appointee'),
     twin(/\ba royal or ducal appointee\b/g, 'the king\'s appointee'),
-    twin(/\bAs a noble fief\b/g, 'As the king\'s land'),
-    twin(/\bas a noble fief\b/g, 'as the king\'s land'),
-    twin(/\bAs a noble's fief\b/g, 'As the king\'s land'),
-    twin(/\bas a noble's fief\b/g, 'as the king\'s land'),
+    twin(/\bAs a noble fief\b/g, 'As the realm\'s land'),
+    twin(/\bas a noble fief\b/g, 'as the realm\'s land'),
+    twin(/\bAs a noble's fief\b/g, 'As the realm\'s land'),
+    twin(/\bas a noble's fief\b/g, 'as the realm\'s land'),
     // Mayor and council
     twin(/^Elected or appointed town leadership\.$/g, 'Town leadership, chosen at the assembly or appointed.'),
     twin(/\bWhether elected or named to office\b/g, 'Whether chosen at the assembly or named to office'),

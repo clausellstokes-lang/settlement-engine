@@ -519,3 +519,16 @@ the meeting (`4869c6f2c5`), the Dwellings, this STATE. Read the remote against t
    the old tip and from the repository, the multiset compare by culture).
 4. NAMED, NOT ORDERED: the rows that wait (each with its reason in `WAITING`); the hosteller's role word keyed by house; the
    presumptionClasses red of the Norse-inspired twins (10 hits, the first lane's own at `fb9a00235b06`).
+
+## THE TEN HITS OF presumptionClasses ON THE NORSE-INSPIRED TWINS, CURED AS WORDS (the chair's order after 13:21 UTC)
+
+Each twin re-worded so that it presumes nothing its row and the record do not hold; no register row added, no guard touched.
+`presumptionClasses` green by name; the 36 files 1216 of 1221, the base's own 5 red with the same hits (ARM 1 2, ARM 2 12).
+
+FOR THE OWNER (the Norse-inspired, old beside new, each in both cases of its first letter, his to strike):
+"Hub for foreign merchants' representatives" to "Hub for merchants' representatives"; "Their bones laid in the mounds to
+make room for the next" to "Their bones reburied to make room for the next"; "Their bones laid in the mounds to make room"
+to "Their bones reburied to make room"; "Once the term is up and laid in the mounds" to "Once the term is up and reburied";
+"As the king's land" to "As the realm's land" (the twins of "as a noble fief" and "as a noble's fief").
+
+The RESUME PLAN above stands; its point 4's presumptionClasses red is cured.
