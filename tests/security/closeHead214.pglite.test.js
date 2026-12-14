@@ -160,6 +160,8 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
     'kept_ids text[];',
     "-- (S5): the record as it stands before the mask, which (10) reads a record's own name in",
     'unmasked jsonb;',
+    "-- (19b): the names as the mask and the ids' decision read them",
+    'mask_names text[];',
     "-- (19; SERVER-VEIL 29) NO READER'S RECORD CARRIES THE POWERS' WANTS: the root keeps `economicState` without them",
     "if is_toplevel and key = 'economicState' and jsonb_typeof(sanitized) = 'object' then",
     "sanitized := sanitized - 'factionWants';",
@@ -186,10 +188,11 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
     "where not coalesce(jsonb_typeof(st) = 'object' and public._gallery_power_name(jsonb_build_object('faction', st -> 'factionId')) = any(hidden_names), false)));",
     "where not coalesce(jsonb_typeof(st) = 'object' and public._gallery_power_name(jsonb_build_object('faction', st -> 'factionId')) = any(hidden_names), false)))",
     'unmasked := out;',
+    'mask_names := public._gallery_door_spelt_names(hidden_names);',
     '-- 217 (SERVER-VEIL): each name in ANY LETTER CASE, by the one text mask (_gallery_mask_text)',
-    'masked := public._gallery_mask_text(leaf_text, hidden_names);',
+    'masked := public._gallery_mask_text(leaf_text, mask_names);',
     "-- (10): last, a captured hidden power's minted ids (parsed whole) read as an unseen interest's",
-    'out := public._gallery_unseen_capture_ids(out, hidden_names, unmasked);',
+    'out := public._gallery_unseen_capture_ids(out, mask_names, unmasked);',
   ]);
   expect(at214.filter((l) => !at217.includes(l)).length, "214's lines 217 does not carry: the changes' old lines").toBe(19);
   expect(kept.length).toBe(at217.length - added.length);

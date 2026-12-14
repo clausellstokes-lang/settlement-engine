@@ -17,7 +17,7 @@
 import { stablePart } from '../worldPulse/stablePart.js';
 import { slugify } from '../../kernel/slugify.js';
 import { deepClone } from '../clone.js';
-import { foldCase, hiddenPowerNamesOf, longestFirst, maskText } from './publicSafe.js';
+import { doorSpeltNames, foldCase, hiddenPowerNamesOf, longestFirst, maskText } from './publicSafe.js';
 import { CARD_KINDS } from './galleryVeil.js';
 import { keptEntityIdsOf, unwrapUnkeptRefs } from './keptEntityRefs.js';
 import { factionDisplayNameOf } from '../factionRefs.js';
@@ -215,8 +215,9 @@ function oneRuleAt(overrides, record, served) {
     neighbourNetwork: recsOf(record.neighbourNetwork).filter((e) => e.covert !== true),
     neighborRelationship: isRec(live) && live.covert !== true ? live : undefined,
   });
+  const forms = doorSpeltNames(hidden); // 217 (19b): the names as the mask and the ids' decision read them
   /** @param {string} s */
-  const words = (s) => maskText(unwrapUnkeptRefs(s, kept), hidden);
+  const words = (s) => maskText(unwrapUnkeptRefs(s, kept), forms);
   /** @type {Array<{ k: string, t: string, s: string|null }>} */
   const cards = [];
   for (const kind of kinds) {
@@ -225,7 +226,7 @@ function oneRuleAt(overrides, record, served) {
       if (t === null) continue;
       const servedWords = unseenCaptureIds(Object.fromEntries(Object.entries(card).map(([k, v]) => [k,
         typeof v === 'string' ? (k === 'id' ? unwrapUnkeptRefs(v, kept) : words(v))
-          : Array.isArray(v) ? v.map((el) => (typeof el === 'string' ? words(el) : el)) : v])), hidden, card);
+          : Array.isArray(v) ? v.map((el) => (typeof el === 'string' ? words(el) : el)) : v])), forms, card);
       cards.push({ k: kind, t, s: veilCardId(kind, servedWords) });
     }
   }

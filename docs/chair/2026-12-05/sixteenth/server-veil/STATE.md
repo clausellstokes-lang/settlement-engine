@@ -3292,14 +3292,49 @@ change; nothing is new and nothing leaves.
 NAMED, NOT BUILT: a town taken from a share lacks the field (already on the record). One line more was sent to the chair by
 message only.
 
-## RESUME PLAN (written 2026-12-14 03:22 UTC)
-1. Row (1) is pushed in this commit; the chair reads it, and its word and the word of the one reading reach this seat by message.
-2. Row (2), the word of the one reading (N-109 point 1, read on the record at 03:22 UTC): S5 DOES NOT STAND: 2 FINDS. Find 1 is
-   of the named limit, NOT BUILT. Find 2 is OPEN, to be cured by this seat before release (the smallest cut, red first, chain and
-   twin together), its particulars and the chair's ruling by message alone (02:32 UTC), not yet in this seat's hands at this
-   push. A successor without them finds the case from S5's guarantee by execution, sends it by message, and waits for the word.
+## S5, THE WORD OF THE ONE READING: FIND 2 CURED BEFORE RELEASE (its own commit; written 2026-12-14 04:47 UTC; CONFIRMED)
+THE READING (N-109 point 1): S5 DOES NOT STAND: 2 FINDS, read at eb6beb168985; its five other points stand.
+FIND 1: OF THE NAMED LIMIT, NOT BUILT.
+FIND 2: CURED.
+THE GUARANTEE (the chair's ruling, by message, 02:32 UTC): THE RECORD'S MASK MEETS A WITHHELD NAME IN THE SPELLING THE DOOR'S
+LABEL WRITES IT.
+BUILT, chain (217 (19b)): `_gallery_door_spelt_names(text[])` NEW (immutable, search path `public, pg_temp`, closed to every
+client role: the grants' register NOBODY): ONE list, made once in each caller and handed there to the mask and the ids'
+decision alike: `_gallery_sanitize_public_json`'s root, `_gallery_dm_full_unseen` and `_gallery_veil_one_rule_at`. A row's
+drop by name, the log's mask and the tile columns read the names as before. Client twin: `publicSafe.js :: doorSpeltNames`
+(NEW), in `publicVeilPass`, `toPublicSafe`'s revealed person and `unseenCaptureIds.js :: oneRuleAt`. No sentence a person
+reads moves.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'THE DOOR'S SPELLING: ...', new), run by name:
+- 'the class: ...': RED FIRST at 75146e594 on 9 roads (both pages and the twin among them); green here.
+- 'S5 holds for the row: ...': red at 75146e594 on 7 roads; green here.
+- 'the list: ...': chain against twin over five lists; red at 75146e594 (no such helper); green here.
+PLANT, run on the block by name: W LIST (the chain's list hands the names as they are): 3 red. Restored: 217 sha256
+56d4b4954e17aea3953d7c4c8772f35507af338647e9c5bd980c1aee08c7af7c, equal before and after.
+THE ARMS OF EVERY EARLIER CURE: S5's three and THE POWERS' WANTS' four green beside the block (10 of 10 by name).
+THE CONTROL (the chair's bound (c)): where no withheld name holds that letter, every served byte equals eb6beb168985's: 259
+generated hides (five tiers, twelve seeds each, each power hidden in turn; no hidden name holds the letter), each served plain
+and with a person revealed and a field hidden, on the gallery read and its overrides, the link and its overrides, the twin and
+the twin's overrides, in a worktree at eb6beb168 and here: 3,108 of 3,108 byte-equal. S5's own arm green here.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end); `tests/security/functionGrantClasses.js`
+(one row, `"_gallery_door_spelt_names(text[])": 'NOBODY',`); `tests/security/migrationChainPglite.js` (the sanitizer's helpers
+by name: `_gallery_door_spelt_names` after its siblings); and the pin below.
+SIGNED BY THE SEAT (N-96):
+| file | old | new | cause |
+| --- | --- | --- | --- |
+| `tests/security/closeHead214.pglite.test.js` (PRESENCE) | the list as (19) left it | three lines added by name (the (19b) comment, `mask_names text[];`, `mask_names := public._gallery_door_spelt_names(hidden_names);`) and two re-aimed to `mask_names` (the mask's call and the ids' call) | this seat's own lines |
+GATES at the cure: the 215 files of the first row: 3,772 of 3,781 green; the 8 red the base reds of THE BASE and no other. The
+cost row by name, 6 of 6; its cases unedited, THE PIN IS NOT MOVED. `typecheck:domain:strict` exit 0 (1113, the ceiling);
+eslint on the changed files exit 0.
+FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_door_spelt_names(text[])` NEW, NOBODY; the bodies of
+`_gallery_sanitize_public_json`, `_gallery_dm_full_unseen` and `_gallery_veil_one_rule_at` change by the list alone.
+MEASURED, NOT BUILT (the chair's bound (d)): two lines sent to the chair by message only.
+## RESUME PLAN (written 2026-12-14 04:47 UTC)
+1. Row (1), THE POWERS' WANTS, THE SERVED SIDE: pushed at 75146e594; READ BY THE CHAIR LINE BY LINE: IT STANDS (N-112 point 2 (a)).
+2. Row (2), the word of the one reading: FIND 1 named, not built; FIND 2 cured in this seat's second commit (its own section
+   above). The chair reads that cure line by line and gives its word by message; with it S5 stands.
 3. Row (3), THE PROOFS WHOLE, last and once, at the lane's last tip: the hash run from 213be6d7a (the tip SERVER-VEIL 28 was
    seated on) to the tip, both chains, the lane's 240 and the reader's 570 (`measure/gen-records.mjs`), by `measure/jobs.sh` and
-   `measure/compare.py` as SERVER-VEIL 27's section THE PROOFS words them; what differs must be exactly S5 (eb6beb168) and (19)
-   (this commit), by cause and count. Then the owner's table by `measure/catalog.mjs <out> hosted|nodefaults` in both trees:
-   S5's rows as SERVER-VEIL 28's section names them, and (19)'s two bodies. Then the cost row and its pin.
+   `measure/compare.py` as SERVER-VEIL 27's section THE PROOFS words them; what differs must be exactly S5 (eb6beb168), (19)
+   (75146e594) and (19b) (this seat's second commit), by cause and count. Then the owner's table by `measure/catalog.mjs <out>
+   hosted|nodefaults` in both trees: S5's rows as SERVER-VEIL 28's section names them, (19)'s two bodies, and (19b)'s new
+   helper and three bodies. Then the cost row and its pin. ONLY ON THE CHAIR'S WORD on the second cure (N-109 point 1 (c)).

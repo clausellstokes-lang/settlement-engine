@@ -178,6 +178,13 @@
 --       `factionWants`: (6)'s root keeps `economicState` without it, and public._gallery_dm_full_json(jsonb) serves it
 --       without it (its grant stands). The stored row and the maker's own read keep it. Client twin: publicSafe.js ::
 --       toPublicSafe, both modes. A town taken from a share lacks the field (a named limit).
+--   (19b) (SERVER-VEIL 29, the chair's ruling on S5's reading) THE RECORD'S MASK MEETS A WITHHELD NAME IN THE SPELLING THE
+--       DOOR'S LABEL WRITES IT: public._gallery_door_spelt_names(text[]) NEW (the names, then each with '_' written as ' '
+--       where that differs; closed to every client role, immutable, search path `public, pg_temp`), made once in each of
+--       (6)'s root, (15) and the one rule (10) and handed there to the mask and the ids' decision alike; a row's drop by
+--       name, the log's mask and the tile columns read the names as before. A town whose withheld names hold no '_' is
+--       served as before. Client twin: publicSafe.js :: doorSpeltNames, in publicVeilPass, toPublicSafe's revealed person
+--       and unseenCaptureIds.js :: oneRuleAt.
 -- NOTHING ELSE: no table, column, policy, row or stored data, no grant but (8) and no revoke but those named; every reader of the sanitizer, of the log's
 --   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
@@ -233,7 +240,7 @@
 --   then hidden; every road, held copies, Reveal DM and the production door; the record that carries no earlier name;
 --   the stored row; the writers; the twin).
 --   tests/security/servedVeilWhole.pglite.test.jsx (SERVER-VEIL 19 and 20: R1, R2 FROZEN, R3 NARRATED, R13, each on every
---   road and the production door beside its control; SERVER-VEIL 29, (19): the block 'THE POWERS' WANTS').
+--   road and the production door beside its control; SERVER-VEIL 29, (19): the block 'THE POWERS' WANTS'; (19b): the block 'THE DOOR'S SPELLING').
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
@@ -513,6 +520,24 @@ revoke execute on function public._gallery_hidden_power_names(jsonb) from public
 
 comment on function public._gallery_hidden_power_names(jsonb) is
   '216: the names of a record''s hidden powers (powerStructure.factions[] rows stamped hidden true; a blank name masks nothing). 217: a row''s name by _gallery_power_name (its faction trimmed, else its name trimmed; a number as its text).';
+
+-- (19b; SERVER-VEIL 29, S5's reading) THE RECORD'S MASK MEETS A WITHHELD NAME IN THE SPELLING THE DOOR'S LABEL WRITES IT: the
+-- names, then each name with '_' written as ' ' (events/mutateHelpers.js :: labelFromTarget's spelling) where that differs and
+-- is no name already, once each, in the names' order. ONE list, handed to the record's mask, the cards' mask and the ids'
+-- decision alike; never to a row's drop by name, never to the log's mask. Client twin: publicSafe.js :: doorSpeltNames.
+create or replace function public._gallery_door_spelt_names(names text[])
+returns text[]
+language sql
+immutable
+set search_path = public, pg_temp
+as $$
+  select coalesce(names, '{}') || coalesce((
+    select array_agg(f.d order by f.o)
+      from (select replace(u.n, '_', ' ') as d, min(u.o) as o from unnest(names) with ordinality as u(n, o) group by 1) as f
+     where not (f.d = any(names))), '{}');
+$$;
+
+revoke execute on function public._gallery_door_spelt_names(text[]) from public, anon, authenticated;
 
 create or replace function public._gallery_mask_strings(value jsonb, forms text[])
 returns jsonb
@@ -1084,6 +1109,7 @@ set search_path = public, pg_temp
 as $$
 declare
   hidden_names text[];
+  forms text[]; -- (19b): the names as the mask and the ids' decision read them
   kept text[];
   shown text[];
   same text[];
@@ -1106,6 +1132,7 @@ begin
   if coalesce(array_length(hidden_names, 1), 0) = 0 then
     return jsonb_build_object('overrides', overrides, 'at', '{}'::jsonb);
   end if;
+  forms := public._gallery_door_spelt_names(hidden_names);
   -- the cards the page draws: each card's id as the page mints it from the served record (and from a served frozen copy)
   select coalesce(array_agg(distinct v.kind || ':' || v.id), '{}') into shown
     from (select c.kind, public._gallery_veil_card_id(c.kind, c.card) as id
@@ -1138,13 +1165,13 @@ begin
    cross join lateral (values (public._gallery_unseen_capture_ids((
      select coalesce(jsonb_object_agg(e.key, case jsonb_typeof(e.value)
               when 'string' then to_jsonb(case when e.key = 'id' then public._gallery_unwrap_unkept_refs(e.value #>> '{}', kept)
-                                               else public._gallery_mask_text(public._gallery_unwrap_unkept_refs(e.value #>> '{}', kept), hidden_names) end)
+                                               else public._gallery_mask_text(public._gallery_unwrap_unkept_refs(e.value #>> '{}', kept), forms) end)
               when 'array' then (select coalesce(jsonb_agg(case when jsonb_typeof(el) = 'string'
-                                                                then to_jsonb(public._gallery_mask_text(public._gallery_unwrap_unkept_refs(el #>> '{}', kept), hidden_names))
+                                                                then to_jsonb(public._gallery_mask_text(public._gallery_unwrap_unkept_refs(el #>> '{}', kept), forms))
                                                                 else el end order by ord), '[]'::jsonb)
                                    from jsonb_array_elements(e.value) with ordinality as a(el, ord))
               else e.value end), '{}'::jsonb)
-       from jsonb_each(c.card) as e), hidden_names, c.card))) as w(card)
+       from jsonb_each(c.card) as e), forms, c.card))) as w(card)
    where t.id is not null;
   select coalesce(array_agg(distinct (x ->> 'k') || ':' || (x ->> 't')), '{}') into same
     from jsonb_array_elements(cards) as x where (x ->> 's') = (x ->> 't');
@@ -1400,6 +1427,8 @@ declare
   kept_ids text[];
   -- (S5): the record as it stands before the mask, which (10) reads a record's own name in
   unmasked jsonb;
+  -- (19b): the names as the mask and the ids' decision read them
+  mask_names text[];
   -- R5 (2026-11-10): the mask's walk — one string leaf at a time
   leaf_path text[];
   leaf_text text;
@@ -1714,6 +1743,7 @@ begin
           end if;
         end loop;
         unmasked := out;
+        mask_names := public._gallery_door_spelt_names(hidden_names);
         -- last: the name anywhere else a public string VALUE carries it, masked. R5 (2026-11-10): the
         -- document is WALKED — every string leaf, at any depth, by its path — and each leaf is masked
         -- as text and set back as a JSON string; a key is never touched, nor the settlement's own
@@ -1742,13 +1772,13 @@ begin
              and p is distinct from array['publicProse', 'v']
         loop
           -- 217 (SERVER-VEIL): each name in ANY LETTER CASE, by the one text mask (_gallery_mask_text)
-          masked := public._gallery_mask_text(leaf_text, hidden_names);
+          masked := public._gallery_mask_text(leaf_text, mask_names);
           if masked is distinct from leaf_text then
             out := jsonb_set(out, leaf_path, to_jsonb(masked));
           end if;
         end loop;
         -- (10): last, a captured hidden power's minted ids (parsed whole) read as an unseen interest's
-        out := public._gallery_unseen_capture_ids(out, hidden_names, unmasked);
+        out := public._gallery_unseen_capture_ids(out, mask_names, unmasked);
       end if;
     end if;
     -- 214: the ROOT ends in the ledger-leak cure (204's, re-laid over the working line's body):
@@ -2457,7 +2487,7 @@ immutable
 set search_path = public, pg_temp
 as $$
   select public._gallery_unseen_capture_ids(public._gallery_mask_strings(d.full, n.names), n.names, d.full)
-    from (select public._gallery_hidden_power_names(j) as names offset 0) as n, -- a fence: the names read once
+    from (select public._gallery_door_spelt_names(public._gallery_hidden_power_names(j)) as names offset 0) as n, -- a fence: the names read once; (19b) as the door spells them too
          (select public._gallery_dm_full_json(j) as full offset 0) as d; -- (S5): the copy before the mask, read once
 $$;
 

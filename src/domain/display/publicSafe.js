@@ -368,6 +368,19 @@ export function hiddenPowerNamesOf(settlement) {
 const powerRefName = (ref) => factionDisplayNameOf({ faction: ref });
 
 /**
+ * THE NAMES AS THE MASK READS THEM (217 (19b) twin: `_gallery_door_spelt_names`; SERVER-VEIL 29): the names, then each name
+ * with '_' written as ' ' (events/mutateHelpers.js :: labelFromTarget's spelling) where that differs and is no name already,
+ * once each, in the names' order. ONE list, handed to the record's mask, the cards' mask and the ids' decision alike; never
+ * to a row's drop by name, never to the log's mask.
+ * @param {string[]} names @returns {string[]}
+ */
+export function doorSpeltNames(names) {
+  const out = [...names];
+  for (const n of names) { const d = n.replaceAll('_', ' '); if (!out.includes(d)) out.push(d); }
+  return out;
+}
+
+/**
  * The ids of the record's veiled faces: a house record stamped true or not stamped.
  * @param {Record<string, unknown>} settlement @returns {string[]}
  */
@@ -543,7 +556,8 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
     if (Array.isArray(pub[key])) pub[key] = pub[key].map(dropStakes);
     else if (isRow(pub[key])) pub[key] = dropStakes(pub[key]);
   }
-  return /** @type {Record<string, unknown>} */ (unseenCaptureIds(maskHiddenNames(pub, hiddenNames, true), hiddenNames, pub)); // 217 (10): last, a captured hidden power's minted ids
+  const forms = doorSpeltNames(hiddenNames); // 217 (19b): the names as the door spells them too, for the mask and the ids alike
+  return /** @type {Record<string, unknown>} */ (unseenCaptureIds(maskHiddenNames(pub, forms, true), forms, pub)); // 217 (10): last, a captured hidden power's minted ids
 }
 
 /**
@@ -790,7 +804,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
     // reveals a person, the source of a revealed person is masked by the record's hidden names, its minted ids read as
     // 217 (10) reads them (217 :: _gallery_dm_full_unseen alike); every other share reads it as before.
     const reveals = !full && Object.values(overrides).some((o) => o && typeof o === 'object' && o.revealDm === true);
-    const hiddenNames = reveals ? hiddenPowerNamesOf(srcObj) : [];
+    const hiddenNames = reveals ? doorSpeltNames(hiddenPowerNamesOf(srcObj)) : []; // 217 (19b): as _gallery_dm_full_unseen reads them
     /** @type {Record<string, unknown>[]} */
     const fullSource = /** @type {Record<string, unknown>[]} */ (hiddenNames.length
       ? unseenCaptureIds(maskHiddenNames(deepClone(srcNpcs), hiddenNames), hiddenNames, srcNpcs) : deepClone(srcNpcs));

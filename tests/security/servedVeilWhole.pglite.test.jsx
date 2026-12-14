@@ -1462,3 +1462,59 @@ describe('THE POWERS\' WANTS: no reader\'s record carries the powers\' wants', (
     expect(found, 'by mode').toEqual([]);
   }, 600_000);
 });
+
+// ── THE DOOR'S SPELLING (SERVER-VEIL 29, S5's reading): THE RECORD'S MASK MEETS A WITHHELD NAME IN THE SPELLING THE DOOR'S LABEL
+// WRITES IT ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+describe('THE DOOR\'S SPELLING: the record\'s mask meets a withheld name in the spelling the door\'s label writes it', () => {
+  const DPOWER = 'Vesper_Cartel';
+  const DFORMS = ['vesper cartel', 'vesper_cartel', 'vesper-cartel'];
+  /** a town that withholds a power whose name holds the letter; a house and a person added by the maker's door; a person's field and a line of prose */
+  const dMade = async (power = DPOWER) => {
+    const town = { ...H5BTOWN(), thesis: `Saltford fears the ${power.replace(/_/g, ' ')}.`,
+      powerStructure: { factions: [{ faction: 'Town Council', category: 'civic', power: 60, isGoverning: true }, { faction: power, category: 'criminal', power: 20 }] } };
+    const rec = await h5bMade(town, [['ADD_INSTITUTION', `institution.${power} Hall`, { category: 'civic' }], ['ADD_NPC', `npc.${power} Envoy`, { role: 'envoy' }]], [power]);
+    rec.npcs = rec.npcs.map((n) => (n.id === 'npc_1' ? { ...n, personality: `Owes the ${power.replace(/_/g, ' ')} a debt.`, goal: `Pay the ${power.replace(/_/g, ' ')}.` } : n));
+    return rec;
+  };
+  const dHouse = (rec) => rec.institutions.find((i) => i.name !== 'Salt Exchange');
+  /** a person revealed and a hide of the house's field, both written by the maker's screen */
+  const dOv = (rec) => writeShareVeil({ npc_1: { revealDm: true } }, [{ address: `field:institution:${dHouse(rec).id}:description`, hidden: true }]);
+  const dRoads = (s) => [...d2Roads(s), ['the gallery read\'s overrides', s.gallery.gallery_member_overrides], ['the link\'s overrides', s.link.gallery_member_overrides]];
+
+  it('the class: a house\'s name, a person\'s field, a line of prose, a revealed person and a hide: no road, no page and no twin serves a form of the withheld name', async () => {
+    const rec = await dMade();
+    expect(dHouse(rec).name, 'the door\'s label respells the name').toBe('Vesper Cartel Hall');
+    const ov = dOv(rec);
+    const s = await serve(rec, ov);
+    const twin = toPublicSafe(clone(rec), { memberOverrides: ov });
+    const roads = [...dRoads(s), ['the twin', twin], ['the twin\'s overrides', unseenVeilAddresses(clone(ov), rec, toPublicSafe(clone(rec))).out]];
+    expect(roads.map(([l, v]) => [l, said(v, DFORMS)]).filter(([, w]) => w.length), 'by road').toEqual([]);
+    expect(s.gallery.data.npcs.find((n) => n.id === 'npc_1')?.goal, 'the person revealed').toBeTruthy();
+  }, 600_000);
+
+  it('S5 holds for the row: the house\'s name is masked exactly where its id is, and the page\'s key of its served name is its served id', async () => {
+    const { idOf } = await import('../../src/lib/entities.js');
+    const rec = await dMade();
+    const s = await serve(rec, {});
+    const found = [];
+    for (const [l, v] of [...d2Roads(s), ['the twin', toPublicSafe(clone(rec))]]) {
+      const d = v?.settlement || v;
+      const c = (d?.institutions || []).find((i) => i?.name !== 'Salt Exchange');
+      if (!c) { found.push(`${l}: the record`); continue; }
+      if (!c.name.includes('an unseen interest') || !c.id.includes('an_unseen_interest')) found.push(`${l}: ${c.name} / ${c.id}`);
+      if (idOf({ name: c.name }, 'institution') !== c.id) found.push(`${l}: the page's key`);
+    }
+    expect(found, 'by road').toEqual([]);
+  }, 600_000);
+
+  it('the list: one on each side, the names and each name as the door writes it, equal chain and twin; a name without the letter hands the names as they are', async () => {
+    const { doorSpeltNames } = await import('../../src/domain/display/publicSafe.js');
+    for (const names of [[], ['Iron Hand'], ['Vesper_Cartel'], ['a_b_c', 'a b c'], ['Vesper_Cartel', 'Iron Hand', '_x_']]) {
+      const chainOut = (await served.q('select public._gallery_door_spelt_names($1::text[]) as r', [names]))[0].r;
+      expect(chainOut, JSON.stringify(names)).toEqual(doorSpeltNames(names));
+      expect(doorSpeltNames(names).slice(0, names.length), 'the names first, as they are').toEqual(names);
+    }
+    expect(doorSpeltNames(['Iron Hand'])).toEqual(['Iron Hand']);
+    expect(doorSpeltNames(['Vesper_Cartel'])).toEqual(['Vesper_Cartel', 'Vesper Cartel']);
+  }, 600_000);
+});

@@ -125,6 +125,7 @@ export const FUNCTION_CLASSES = Object.freeze({
   "_gallery_unseen_capture_ids(jsonb,text[],jsonb)": 'NOBODY',
   "_gallery_unseen_minted_id(text,text[])": 'NOBODY',
   "_gallery_minted_key(text)": 'NOBODY',
+  "_gallery_door_spelt_names(text[])": 'NOBODY',
   "_gallery_js_text(jsonb,text)": 'NOBODY',
   "_gallery_js_or(jsonb,text[])": 'NOBODY',
   "_gallery_veil_card_id(text,jsonb)": 'NOBODY',
