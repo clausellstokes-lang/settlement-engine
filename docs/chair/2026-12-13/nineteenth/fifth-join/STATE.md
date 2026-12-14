@@ -1,5 +1,73 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 9: STATE (kept current at every push; FIFTH JOIN 8's and earlier sections below are left as they were)
+
+`git rev-parse HEAD` at seating: a8a9a9eb4e5812d1e02bf61496fc5876c54301c8, equal letter for letter to the lane read by name.
+Seat: FIFTH JOIN 9, the joiner seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
+Session: session_01FbPLbfqkYR8N9wrUFKXNAH. Seated at 11:56 UTC on 2026-12-14 (N-140 point 2 (c)).
+Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-FIFTH-JOIN-9.txt` on the record at `4d0be2411af8`, sha256
+`7eb0f26beb662fae54bc2a760c7485577c10a6a3ccaf28e3e28a295af49f032f`, checked at seating. THE ORDER, typed by the chair after
+point 10 of the seating message: the veil's lane first, then merges 40, 41 and 42 as FIFTH JOIN 8's RESUME PLAN words them;
+merge 42 moved to `f1ab29696aba` by the chair's message of 12:07 UTC. This seat cures nothing.
+
+## STEP 1, THE BASE (11:58 to 12:00 UTC)
+
+The checkout unshallowed whole; `npm ci` exit 0. By COMMON point 16 (d) the base is FIFTH JOIN 8's.
+
+## THE VEIL'S LANE: MEASURED AND MADE, NOT PUSHED (the chair's ruling of 12:33 UTC)
+
+`lane/server-veil-2026-12-06` read by name at 11:58 UTC: `b5b3c5d5d3eb23ccfb7d59e7d37958fd28284395`, one commit over the sha
+named at seating (`537113bc496d`), changing the lane's STATE alone, so taken (the chair's message of 12:07 UTC confirms it).
+Merged at merge 39's tip `a8a9a9eb4e58`: merge base `b76253a2a572`; NO CONFLICT; five files both sides changed (the veil's
+five); the tree equals git's own merge (`2d193d744103`). The four checks green: eslint on `src/domain/display/galleryVeil.js`
+exit 0 (793 counted lines, ceiling 800); `validate:packets` exit 0 (257 packets, 0 READY); the edge guard 3 of 3, no edge
+added; the app's own voice 4 of 4. EVERY TEST FILE UNDER `tests/security` BY NAME (233 files): 228 green, 1 skipped, 4 red
+(5 cases of 2,894). THE BASE'S, red the same at the first parent: `houseDescReadCensus.test.js` 1, `playerFilesAtRest.test.js`
+1. RED BY THE MEETING, two files of the join, green at the first parent: `doorFormsWithheld.test.js` 1,
+`tieTextNamesNoWithheldTitle.test.jsx` 2. NOT PUSHED by the chair's ruling; the branch was set back to `a8a9a9eb4e58`. A
+veil seat cures the meeting on the veil's lane (that lane takes the join into itself), and the lane is named to the joiner
+again.
+
+## THE TABLE OF MERGES (FIFTH JOIN 9)
+
+| n | lane | sha merged | merge commit | conflicts | the lane's own tests | the hook's gates |
+|---|---|---|---|---|---|---|
+| 40 | FIRST SCREENS WORDS 1's, `lane/first-screens-words-2026-12-14` (CLOSED; named at seating; it supersedes `674ebc195acf`) | `e885f708ca2da5d82ecbc408091fd0ba4715518f` (read by name at 11:58 UTC: equal) | `f736ca4a8e880bfbc0e1a234dc6dcc87c397564e` | NONE; merge base `94a279342d8d`; 7 ahead, 23 files; four files both sides change, each merged in other lines (`src/copy/en.js`, `CompendiumDashboard.jsx`, the look's `LookRail.jsx`, `tests/copy/wordsBuildC.pins.test.js`); the tree equals git's own merge (`445afbc47698`); the lock file equal. Its part FOR THE JOINER read (units 1 to 5; unit 5 adds an import under `src`, `galleryHubs.js` and `SettlementCard.jsx` to `src/components/new/design.js`) | 15 files by name: the edge guard, the app's own voice, the two that read every test file, and the 11 test files the merge changes (`oneDoorOneMark`, `emptyLibraryNoNote`, `smallestSizeOneWord` among them): 13 green, 2 red (2 cases of 372). THE EDGE GUARD GREEN, 3 of 3: NO EDGE ADDED. THE APP'S OWN VOICE GREEN, 4 of 4: IT REFUSES NO LINE. The 2 red run alone at the first parent `a8a9a9eb4e58`: messages equal, THE BASE'S (`mutationCoverageManifest` TOTALITY, merge 38's row; the anchors walker, merges 38's and 39's rows). NO RED OF THE LANE, NONE OF THE MEETING. NO BIRTH MOVES: words, a mark and a whisper row | at the push of this commit |
+
+## RESUME PLAN (FIFTH JOIN 9; kept current)
+
+1. A full clone (`git fetch --unshallow origin`), `npm ci`. This tip's gates are the successor's base.
+2. MADE AND PUSHED: merge 40 (the first screens' words at `e885f708ca2d`).
+3. NEXT, IN THIS ORDER, each at the sha named and never at the lane's tip, each measured by `git merge-tree` against the
+   tree it meets, each pushed as its checks are green:
+   MERGE 41: `lane/join-cures-5-2026-12-14` at `7f8887f1f57bb0e29a3600713d07561f87b3beff` (JOIN CURES 9, closed; the lane's
+   tip `b014bd7fd866` is one STATE commit more and is not named). Measured at merge 40's tip: no conflict; two files both
+   sides change (the lane's STATE and `scripts/lib/style-law-scan.mjs`).
+   MERGE 42: `lane/first-screens-cures-2026-12-14` at `f1ab29696abacb41aafc62ab8e3519739369768e` (FIRST SCREENS CURES 2's
+   close, the chair's message of 12:07 UTC; it holds `47058f7ea16c`). Expect its census files
+   `tests/components/createBasicCensus.expected.json` and `createAdvancedCensus.expected.json` re-aimed for two presets'
+   names; a conflict there is a STOP by the file's name. Measured at merge 40's tip: no conflict; one file both sides
+   change (`tests/lint/presumedThings.widened.register.json`). The register `tests/lint/presumedThings.widened.register.json`
+   only shrinks: keep every lane's removals.
+   After each: the edge guard and the app's own voice by name, the two that read every test file, the test files the merge
+   changes; reds classed as this STATE's rows class them.
+4. THE VEIL'S LANE IS NOT YET MERGED: its merge with the join reddens two files of the join under `tests/security` (above).
+   By the chair's ruling of 12:33 UTC it is merged again only when the chair names it again, after a veil seat on the next
+   account has taken the join into the veil's lane and cured the meeting there. Then: every file under `tests/security` by
+   name, eslint on `galleryVeil.js`, `validate:packets`, the edge guard, the app's own voice; a red in a security file is a
+   STOP, by the file's name and its count alone.
+5. NOT NAMED until the chair says so: the cures' lane beyond `7f8887f1f57b`; the houses' names' rows' lanes; the last plain
+   seat's lane beyond `b478e693a86a`; the pairing's lane; the name forms' lanes; the frame's switch (only by an entry that
+   says the owner gave his word). N-117 point 3 (b) and N-119 point 5 hold the members signed for the packet manifest's
+   three rows.
+6. AFTER EVERY MERGE (N-120 point 2 (b)): `tests/architecture/engineCoreLazyEdge.test.js` by name; where the merge ADDED an
+   edge, a build and `node --max-old-space-size=6144 scripts/boot-smoke.mjs --dist <dir>`. `tests/lint/appVoice.walker.test.js`
+   by name; a red there is the merge's own, listed line by line, no row added, nothing re-worded.
+7. THE PROGRAM MAY GO ON FROM ANOTHER ACCOUNT (N-113 point 1 (a)): a successor there starts from this STATE alone.
+
+SIGNED BY THE SEAT (N-96): the veil's merge carried no number, so merges 40 to 42 keep the numbers the seating message gives.
+
+
 # FIFTH JOIN 8: STATE (kept current at every push; FIFTH JOIN 7's, 6's, 5's, 4's, 3's, 2's and 1's sections below are left as they were)
 
 `git rev-parse HEAD` at seating: 70ef5a9c20969d01295aa7f899184c132b7a87cc, equal letter for letter to the lane read by name.
