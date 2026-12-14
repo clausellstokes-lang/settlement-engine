@@ -1527,3 +1527,116 @@ they are not begun. Built and pushed: STEP 1; the guard; rungs 1, 2, 3 and 5 (ru
    (`crisisMarkStoredName`). The field's tools: `mkplan` (192 births, BUILD 5's item 1), `sab-render.mjs` from a base worktree
    outside the repository and from the repository, a multiset compare of every view by culture.
 3. Then BUILD 7's RESUME PLAN items 3 and 4 (units 6 to 8: the five's twins, the goal's site, the plain column).
+
+# NAMES ROWS BUILD 9: STATE (carried on from NAMES ROWS BUILD 8 above)
+
+- **Seat:** NAMES ROWS BUILD 9, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the
+  one writer of `lane/names-rows-2026-12-13` from `74c59770ab3a`. Start file:
+  `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-BUILD-9.txt` on the record at `db4a7e99c0e3`, its sha256
+  `0f1d7593...8e85` matched. COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-8 (the parts it points to), this STATE (BUILD 5's,
+  6's, 7's and 8's RESUME PLANS), the second lane's STATE at `eca22eb1c242`, N-38 point 3, N-39 point 4, N-40 point 3, N-43
+  point 9, N-77 points 1 and 2, N-131, N-136 read. The seating message's chair's word (N-136 point 5 (c)) orders: the merge of
+  the second lane, the Latin-inspired postmaster, then the Greek-, Norse- and Celtic-inspired.
+
+## STEP 1, THE BASE (11:01 to 11:08 UTC)
+
+| check | figure |
+|---|---|
+| the lane read by name | `74c59770ab3a` letter for letter; the checkout unshallowed |
+| `npm ci` | exit 0 |
+| `typecheck:ratchet`, `typecheck:domain:strict`, `lint` | exit 0: 167, 1113, 0 errors (40 warnings) |
+
+The other base figures are BUILD 8's close (N-96 (d)). The RESUME PLAN left nothing of rung 2 or the crisis mark's cure.
+
+## UNIT 2, THE SECOND LANE MERGED (`1c2ecd0600`, pushed 11:13 UTC)
+
+`lane/names-rows-b-2026-12-14` at `eca22eb1c242` merged by git's own merge, no conflict, in a commit of its own. On the merged
+tree: `NOT_YET_BUILT` held greek, norse, celtic; `GROVE_BUILT_IN_SIX` latin, germanic, slavic; every cell of the door's table
+equal to the side that built it (82 rows, read by value: the Germanic- and Slavic-inspired cells the second lane's, every
+other cell this lane's); the lines', role words', cells' and leaf's files equal each side's own patch. The 33 files, the twins'
+test, the crisis mark's and the edge guard by name: 978 of 983, the 5 reds the base's own (the callers' scan by
+`rumorWords.js`; presumedThings ARM 1 2 hits and ARM 2 12; the edge guard's three edges from the door's leaf).
+
+## UNIT 3, THE LATIN-INSPIRED POSTMASTER (`fff5080256`)
+
+Measured on the merged tree: the Latin-inspired row lacked N-43 point 9 (c)'s face. Built: "the postmaster" prints "the
+relay keeper" in a town of the Latin-inspired (the house keeps its name). Red first: the rows test 1 of 458; green after. The
+field: 12 lines in 2 Latin-inspired towns, all the postmaster's (the relationships, the print's quick reference and notables).
+
+## UNIT 4, THE GREEK-INSPIRED (`ca7980eddd`)
+
+26 rows, 53 line twins, 11 role words; the old words beside new are in the commit's message and in FOR THE OWNER below.
+WAITING (Greek-inspired), each as the Latin-inspired: Access to parish church and Parish churches (10-30) (`LEAF_PINS`); Major
+hospital and Hospital network (`WALKER_TEMPLE`); Coaching inn and Almshouse as before. Red first 7 in 3 files; plants (a twin
+out, a role word out) 1 red each, sha256 equal (`9acd7a9db8bc6aa2`, `11a51f204240e4e1`). The 33 files, `crisisMarkStoredName`
+and `chainNeedCultureWord`: green but the base's own 5 reds, the same hits. No import changed.
+
+THE FIELD, `1c2ecd0600` against `ca7980eddd`, 192 births (BUILD 5's plan, rebuilt), 505,812 lines of the earlier render,
+counted both ways: THE GREEK-INSPIRED 690 lines in 10 of 12 towns (hamlet 44, village 62, town 82, city 130, metropolis 372);
+the Latin-inspired 12 (unit 3); EVERY OTHER CULTURE 0. Every moved line read by its kind: a built house's name (cards, the
+roster, the powers' members), its own line through a twin ("Somebody's back room, a jar of wine, and a bench.", "Armed bouts
+or monster fights. Massive scale.", "Wrestler hire"), a face ("the keeper of the acropolis", "the public physician", "the
+school's master", "the relay keeper") or a sentence naming a built house through the door ("at the wine house in the
+evening").
+
+## SIGNED BY THE SEAT (NAMES ROWS BUILD 9, N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/domain/display/churchLinesElsewhere.test.js` | `GROVE_BUILT_IN_SIX = ['latin', 'germanic', 'slavic']` | `[..., 'greek']` | the constant that gains each built culture |
+| `tests/pdf/houseNamesPrintBatchA.test.jsx` | `['greek', 'Druid Circle', 'Grove Circle']` | `['greek', 'Grove Circle', 'Druid Circle']` | a pin moved by exactly its ruled cell (N-39 point 3 (e)), as the second lane's Germanic-inspired |
+| `src/data/houseRoleWordsByCulture.js` | the Greek-inspired lanista: "the wrestling master" (the measure's face) | "the school's master" | N-39 point 4 (a) and N-40 point 3 (a): one face for the arms school in every culture that prints the house as a school; the later ruling of two honest readings |
+| `src/data/houseRoleWordsByCulture.js` | the Greek-inspired doge as stored | "the first citizen" (the measure's face; its house keeps its name) | the chair's reading in N-136 point 5 (b): a nation's own title never prints outside its own culture, whether or not its house moved |
+| `src/data/houseNameLinesByCulture.js` | N-38 point 3 (b)'s service line "Scheduled armed bouts." | the twin of the changed words alone: "Scheduled armed bouts. Ticket prices vary by seat and event." | "N-25 point 6's twins stand in their plain parts"; the cheaper reading (BUILD 8's form) |
+| `src/data/houseNameLinesByCulture.js` | "Gladiatorial combat" under its house's header | under `// Colosseum/arena; Arena` (the Arena house holds the service too) | BUILD 8's form for a line several houses hold; the Arena then prints "Armed combat" in the Greek-inspired as N-38 point 3 (b) wants of every line |
+| `tests/domain/display/houseNameCells.data.js` | no old word for the Printing house | `/^Books and broadsheets\.$/` (the one line N-43 point 9 (b) rules) | the test's form |
+
+## NAMED FOR THE CHAIR, NOT BUILT (one line each)
+
+1. The Latin-inspired row lacks N-43 point 9 (b)'s face "the printer" to "the bookseller" and its line "Books and broadsheets."
+   to "Books, copied by hand for sale." (the Greek-inspired row has both). Not in the chair's word (ii), so not built.
+2. In the Latin- and the Greek-inspired, the Copying house's other lines still speak of print ("Document printing", "Printed
+   books and broadsheets...", "print runs"); no ruled in-place words exist for them.
+3. The Arena house's line "Gladiatorial school, combat instruction" prints the stored house name in every culture that renames
+   the school (the Greek-inspired among them); it names the house as stored, not through the door.
+4. The honorific "Keeper" of N-43 point 9 (c) (an honorific's cell, not this lane's).
+
+## FOR THE OWNER (NAMES ROWS BUILD 9, his to strike)
+
+The Latin-inspired: the postmaster to "the relay keeper". The Greek-inspired: every name, role word and line in
+`ca7980eddd`'s message, old beside new; the lines shared with the Latin-inspired print as its FOR THE OWNER lists them
+("wine", "kept"; "temple records", "its own temple"; "placed in the tombs", "entombment"; "grove keepers"; "magistrates and a
+council"; "Its members travel"), and beside them: "Books and broadsheets." to "Books, copied by hand for sale."; "Gladiator
+training", "Gladiator hire", "Rent trained gladiators" to "Wrestler training", "Wrestler hire", "Rent trained wrestlers";
+"Gladiatorial games or monster fights" to "Armed bouts or monster fights"; "Gladiators, or beasts set to fight" to "Armed
+fighters, or beasts set to fight"; "Games of the arena, gladiatorial bouts" to "Games of the great arena, armed bouts";
+"Gladiatorial combat" to "Armed combat"; "Scheduled gladiatorial fights" to "Scheduled armed bouts".
+
+## FOR THE JOINER (NAMES ROWS BUILD 9)
+
+Every file outside docs changed since `74c59770ab3a` (merge 37): by the merge of `eca22eb1c242`, the second lane's own list
+(its STATE, FOR THE ONE WHO MERGES); since, `src/data/houseNamesByCulture.js`, `src/data/houseNameLinesByCulture.js`,
+`src/data/houseRoleWordsByCulture.js`, `tests/domain/display/houseNameCells.data.js`,
+`tests/domain/display/churchLinesElsewhere.test.js`, `tests/pdf/houseNamesPrintBatchA.test.jsx`. No import under `src` changed.
+
+## RESUME PLAN (NAMES ROWS BUILD 9; a successor on any account starts here alone)
+
+Pushed: STEP 1; the merge (`1c2ecd0600`); the Latin-inspired postmaster (`fff5080256`); the Greek-inspired (`ca7980eddd`); this
+STATE. Read the remote against the head before anything.
+
+1. From the repository root on this branch: deepen a shallow checkout; `npm ci`. Read COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-8
+   and -9 and your own on the record, this STATE (BUILD 6's RESUME PLAN item 2, BUILD 7's item 2, BUILD 8's item 2, this seat's
+   sections), and every chair entry newer than N-137 that names this seat or lane. Base figures: this close's (N-96 (d)).
+2. THE NORSE-INSPIRED, THEN THE CELTIC-INSPIRED, one culture a commit, a push after each (N-136 point 5 (c) (iii)). The
+   Germanic- and Slavic-inspired are built. For each: the cells (`node` over `HOUSE_NAME_CELLS`, the name against
+   `institutionHouseLabel(stored)`, less `WAITING`); the old words and in-place words of HOUSE NAMES MEASURE 4 at `189d737e49bc`
+   (`tools/hn4-norse.mjs :: NORSE_OLD` and `FACES`, `tools/hn4-celtic.mjs`, `LINES-2.tsv` by culture), as amended by N-38 point 3
+   (c) (the Norse) and N-39 point 4 (a) (the Celtic) and N-43 point 9 (a), (c), (d); the stuck lines through `churchLineShown`;
+   twins under their houses' headers, both cases of the first letter, a shared line under a header naming every holder; the
+   faces the record rules ("the school's master", "the relay keeper"; the Norse "the chieftain" and "the lawspeaker", the Celtic
+   "the hosteller"); `NOT_YET_BUILT` loses the culture; `GROVE_BUILT_IN_SIX` gains the Norse-inspired, NEVER the Celtic-inspired;
+   a batch test's pin of the culture re-aimed by exactly its ruled cell (`houseNamesPrintBatchA` and the like). Red first at the
+   previous data, two plants, the 33 files and the crisis mark's test, the field (`mkplan` 192 births and `sab-render.mjs` from a
+   worktree of the previous tip outside the repository and from the repository; a multiset compare both ways by culture) with
+   0 lines in any other culture.
+3. Then BUILD 7's RESUME PLAN items 3 and 4 (units 6 to 8: the five's twins, the goal's site, the plain column).
