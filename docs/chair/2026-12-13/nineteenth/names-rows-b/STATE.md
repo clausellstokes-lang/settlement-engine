@@ -242,3 +242,32 @@ steps below are kept for such an order and for the one who merges.
    rules; red first, two plants, the 33 files, the field old beside new with 0 lines in any other culture; push; FOR THE ONE
    WHO MERGES current.
 4. THE CLOSE: `NAMES ROWS B 1 BUILT <sha>`, the remote equal to the head.
+
+# NAMES ROWS B 2: STATE (carried on from NAMES ROWS B 1 above)
+
+- **Seat:** NAMES ROWS B 2, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the one
+  writer of `lane/names-rows-b-2026-12-14`, seated on its predecessor's start file
+  (`docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-B-1.txt` on the record at `ac6412a944ea`, its sha256
+  `aa214c1e...bb8d` matched) with the seating message's newer order: unit 1, the lane brought forward to the first rows'
+  lane at `f8511c1264fc`; unit 2, THE CELTIC-INSPIRED rows. The Norse-inspired are the first lane's, not mine. Read:
+  COMMON-NINETEENTH whole; the start file whole and START-NAMES-ROWS-BUILD-8 in the parts it points to; this STATE whole;
+  the first lane's STATE (BUILD 9 whole, its TRAP note); N-77 points 1 and 2, N-129, N-131, N-132, N-136 point 5, N-138
+  point 4.
+
+## STEP 1, THE BASE (11:47 to 11:56 UTC)
+
+| check | figure |
+|---|---|
+| the lane read by name | `eca22eb1c242` letter for letter; the checkout unshallowed |
+| `npm ci` | exit 0 |
+| the base figures | NAMES ROWS B 1's close (N-96 (d)) |
+
+## UNIT 1, THE LANE BROUGHT FORWARD (11:53 to 11:56 UTC)
+
+`lane/names-rows-2026-12-13` at `f8511c1264fc` (read by name; that lane's tip at the time) merged by git's own merge, no
+conflict, in a commit of its own; the merged tree equals `f8511c1264fc` byte for byte (`git diff` empty), since that lane
+held this lane's whole history. The 36 files by name (every `houseName*` test, the leaf's, the six surfaces', both walkers,
+`institutionProfile`, `institutionDescChurchTwins`, the door's guarantee, the crisis mark's, the chain's word, the edge
+guard): 1038 of 1043, the 5 reds the base's own, the hits as BUILD 9 measured them (the callers' scan by `rumorWords.js`;
+presumedThings ARM 1 2 hits and ARM 2 12; the edge guard's three edges from the leaf in two cases). The door's guarantee and
+the twins' test green.
