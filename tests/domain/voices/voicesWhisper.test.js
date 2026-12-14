@@ -32,11 +32,13 @@ beforeAll(async () => {
     }
   }
   // a birth whose page quotes a whisper (measured: one person quote in about a hundred is a whisper; re-aimed from
-  // hxd-town-6 by RUMORS REDESIGN 1, whose dead wrong matters moved: hxd-town-34 quotes one, of a favour bought)
-  born.push({ seed: 'hxd-town-34', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'hxd-town-34', customContent: {} }) });
+  // hxd-town-6 by RUMORS REDESIGN 1, whose dead wrong matters moved, to hxd-town-34; and by RUMORS REDESIGN 3, whose rumors
+  // are dealt on the stored seed: hxd-town-4 is the first of hxd-town-0 on to quote one)
+  born.push({ seed: 'hxd-town-4', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'hxd-town-4', customContent: {} }) });
   // a birth whose page quotes a whisper of a dead wrong debt, whose maker's line opens with the one named (RUMORS REDESIGN
-  // 2: measured, the first of wd-<tier>-0 to -284 to quote one)
-  born.push({ seed: 'wd-town-284', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'wd-town-284', customContent: {} }) });
+  // 2: measured, the first of wd-<tier>-0 to -284 to quote one; RUMORS REDESIGN 3, the rumors dealt on the stored seed:
+  // wd-town-936, the first of wd-town-0 to -1199)
+  born.push({ seed: 'wd-town-936', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'wd-town-936', customContent: {} }) });
 }, 240_000);
 
 const COLD_TIES = ['rival', 'enemy', 'political'];

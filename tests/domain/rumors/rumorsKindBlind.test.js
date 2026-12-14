@@ -88,7 +88,9 @@ describe('the words are blind to the kind', () => {
 
   it('over born towns every opened subject is told by a rumor of every kind, each in its own pool\'s words', () => {
     /** @type {Record<string, Set<string>>} */ const kinds = Object.fromEntries(OPEN_MATTERS.map((m) => [m, new Set()]));
-    for (const { seed, s } of born) {
+    // the second step's subjects are read over the second step's own field too (RUMORS REDESIGN 3: the rumors dealt on the
+    // stored seed)
+    for (const { seed, s } of [...born, ...second]) {
       const words = new Map(townRumorWordsOf(s).map((w) => [w.id, w]));
       for (const r of townRumorsOf(s).filter((x) => OPEN_MATTERS.includes(x.matter))) {
         kinds[r.matter].add(r.kind);

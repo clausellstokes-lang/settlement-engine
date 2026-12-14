@@ -15,9 +15,8 @@
  * Pure: no randomness, no clock, no write.
  * @enforced-by tests/domain/voices/voicesWhisper.test.js
  */
-import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
 import { RUMORS_TUNING } from './rumorsTuning.js';
-import { townRumorsOf, rumorFactsOf } from './townRumors.js';
+import { townRumorsOf, rumorFactsOf, rumorDrawOf } from './townRumors.js';
 import { townRumorWordsOf } from './rumorWords.js';
 import { FAVOUR_OF, TIE_GROUP, spokenNameOf } from '../voices/personGrounds.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
@@ -32,8 +31,6 @@ const WHISPER_POOL = Object.freeze({ 'short-weight': 'short-weight', debt: 'debt
 
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
-/** @param {string} key @returns {number} a draw in [0, 1) */
-const drawOf = (key) => mix32(fnv1a32(key)) / 4294967296;
 
 /**
  * @param {Record<string, any>} s @param {Record<string, any> | null | undefined} npc
@@ -44,7 +41,7 @@ export function whisperGroundOf(s, npc) {
   if (!id || !s) return null;
   const facts = rumorFactsOf(s);
   if (facts.seatHeads.has(id) || !facts.people.has(id)) return null;
-  if (drawOf(`${facts.key}::rumors.whisper.holds::${id}`) >= RUMORS_TUNING.whisperOdds) return null;
+  if (rumorDrawOf(facts, `rumors.whisper.holds::${id}`) >= RUMORS_TUNING.whisperOdds) return null;
   const order = powerOrderOf(s);
   const powerOf = (/** @type {unknown} */ who) => str(firstRankMembershipOf(facts.people.get(str(who)), order)?.power);
   const mine = powerOf(id);
@@ -63,7 +60,7 @@ export function whisperGroundOf(s, npc) {
     return named.some((o) => coldTie(o) || coldPower(o)) || (!!house && str(r.place?.name) === house);
   });
   if (!options.length) return null;
-  const r = options.reduce((best, x) => (drawOf(`${facts.key}::rumors.whisper.which::${id}::${x.id}`) > drawOf(`${facts.key}::rumors.whisper.which::${id}::${best.id}`) ? x : best));
+  const r = options.reduce((best, x) => (rumorDrawOf(facts, `rumors.whisper.which::${id}::${x.id}`) > rumorDrawOf(facts, `rumors.whisper.which::${id}::${best.id}`) ? x : best));
   if (r.kind === 'false') {
     const other = spokenNameOf(facts.people.get(str(r.target)));
     // the tab's own "what is so", in the form the card prints it ("In truth, <note>."): its first letter lowered, its stop off;

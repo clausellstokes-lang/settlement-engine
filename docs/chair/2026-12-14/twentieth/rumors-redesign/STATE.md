@@ -8,7 +8,7 @@ measure again. Start file `docs/chair/2026-12-14/twentieth/prompts/START-RUMORS-
 `a40092a4746934a4`, sha256 `de228952...5ec2`, matched at seating. Branch `lane/rumors-redesign-2026-12-14`, read by name
 at seating at `d6aa6da2b4161bed89a8e4af04e7328d95c9ce17`, equal to the checkout letter for letter.
 
-CLOSE LINE: not yet (unit 4 waits on the chair's wording of the key's reach measure, by message).
+CLOSE LINE: `RUMORS REDESIGN 3 STOP <the remote tip that carries this STATE>`: unit 4 built and pushed; two kept stops wait on the chair's word (UNIT 4, THE STOPS).
 
 ## STEP 1, THE BASE (19:09 to 19:13 UTC on 2026-12-14; sent to the chair)
 
@@ -81,11 +81,56 @@ rumors; FRAME 1,186; HEAD 342; AIM 342; POWERS 0; NAMED 108; LIFTABLE 1,274: 511
 liftable and tellable 0; tellable by none and refused 0; the kind of trouble open: the town's debt. By name: the rumors'
 six files and `engineCoreLazyEdge`, 43 of 43 green.
 
+## UNIT 4, THE KEY'S REACH ON THE RUMORS (T-13 point 2; T-15 point 2 (a), (f); built 19:44 to 19:58 UTC)
+
+THE MEASURE was worded by the chair by message and made over the field of 528 towns after unit 3; its table went to the
+chair BY MESSAGE ALONE. It showed a kind told, so the cure was built at once. Its particulars are in no file.
+
+WHAT IS GUARANTEED, each red first at `5fa075afe` (in a scratch worktree outside the repository, the new test file alone
+copied in: 4 of 4 red), each with its own plant, every plant taken out and the files' sha256 shown equal (`townRumors.js`
+`cbba2a8535ef`, `rumorWords.js` `17a6aee5e7d8`). HELD BY `tests/domain/rumors/rumorsKeyReach.test.js` (new):
+- (a) A LIFTED RUMOR'S KIND FOLLOWS FROM NOTHING A READER IS SERVED: every draw of a town's rumors (the deal, the words,
+  where it is heard, the whisper's) stands on the record's stored seed (`townRumors.js :: rumorDrawOf`); the players'
+  record at rest carries no seed; records alike but for their seeds are served one players' record and are dealt apart. No
+  new stored thing is made. PLANT (the draws on the id again) reds (a), (b) and (d).
+- (b) FROM ALL THE OUTCOMES A READER SEES ON ONE RECORD, NO WITHHELD OUTCOME CAN BE TOLD BY A SEARCH SMALLER THAN THE SEED'S
+  OWN. PLANT reds (b).
+- (c) A TOWN THAT HOLDS NO SEED LIFTS NO RUMOR (`rumorLiftable` fails closed there, its call unchanged); its rumors are dealt
+  on the maker's page as before. PLANT (the seed's check taken out) reds (c).
+- (d) A MARK OF LIFTING THAT NAMES NO RUMOR THE RECORD NOW DEALS LIFTS NOTHING: where the record holds a seed, a rumor's id
+  names the rumor itself (`rumor.<n>.<tag>`); where it holds none, `rumor.<n>` as before. PLANT (the tag taken out) reds (d).
+
+WHAT MOVES: every rumor of a born town that holds a seed is dealt once anew on the maker's page: over the field, 2,388 of
+2,811 rumors take another matter or kind at their place. THE COUNT EACH TOWN HOLDS STANDS (no town's count moves). No birth,
+golden or stored figure moves.
+
+THE MEASURE AFTER, the same field: 2,811 rumors (1,137 true, 826 half right, 848 dead wrong); FRAME 1,186; HEAD 323; AIM
+323; POWERS 0; NAMED 80; LIFTABLE 1,299: 505 true, 459 half right, 335 dead wrong; liftable and tellable 0; tellable by
+none and refused 19 (troubles of kinds `OPEN_TROUBLES` keeps closed, which this deal's fixed point would leave open: the
+predicate refuses more than it must, and nothing is opened, by the release bar). The key's reach after: sent by message.
+
+By name: the rumors' six files, the new one and `engineCoreLazyEdge`: 46 of 47 green; the one red is STOP 1 below.
+
+THE STOPS (kept stops of COMMON point 16; sent to the chair at once):
+- STOP 1, a test that would have to be weakened: `voicesWhisper.test.js` "the whisper is the rarest ground" falls under its
+  floor of one card in 24 on its own field (19 of 586). The whisper's odds are unchanged; its rate over wide fields moves
+  within about one deviation (by count, sent by message). Lowering the floor or choosing a field to pass it is not this
+  seat's; the chair rules.
+- STOP 2, a figure of the start file's that moves: THE MIX OF ITS KINDS stands by its quota in every town, but a place whose
+  kind the record cannot fill takes another kind, and with the draws on the seed the kinds dealt differ from today's in 64
+  of 528 towns (the count in none).
+
 ## FOR THE PLAYERS' GAIN'S BUILDER (RUMORS REDESIGN 3)
 
 - THE CALL DOES NOT CHANGE: `rumorLiftable(settlement, rumorId)` from `src/domain/rumors/rumorWords.js`.
 - WHAT A LIFTABLE RUMOR MAY NAME: as RUMORS REDESIGN 2 says below, but a trouble's kind is now the town's debt alone.
-- A merge keeps: `NO_STAKE_YET`, `stakedOf`, `CARD_SAYS_OWES` and `cardSaysOwes` in `townRumors.js`; `OPEN_TROUBLES` as it stands.
+- A TOWN THAT HOLDS NO SEED LIFTS NO RUMOR: `rumorLiftable` refuses every rumor of a record without `_seed` (a copy, a file
+  brought in) until T-15 point 2 (e)'s unit gives it a seed of its own.
+- A RUMOR'S ID: `rumor.<n>.<tag>` where the record holds a seed; a stored mark of lifting names that id, and a mark that
+  names no rumor the record now deals lifts nothing.
+- THE TIP THE PLAYERS' LANE MERGES: the tip that carries this STATE, once the chair rules the two stops.
+- A merge keeps: `NO_STAKE_YET`, `stakedOf`, `CARD_SAYS_OWES`, `cardSaysOwes` and `rumorDrawOf` in `townRumors.js`;
+  `OPEN_TROUBLES` as it stands; the seed's check in `rumorLiftable`.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -93,6 +138,13 @@ six files and `engineCoreLazyEdge`, 43 of 43 green.
   re-aimed (19 true, 4 half right, 4 dead wrong -> 8 true, 2 half right, 3 dead wrong), the births unchanged.
 - READING (N-96 (b)), step 2: NAMED holds bad blood in a town of two powers (the predecessor's 106 is 68 by the fixed point
   and 38 of that class).
+- `tests/domain/voices/voicesWhisper.test.js`, the births of a quoted whisper re-aimed, their assertions unchanged:
+  `hxd-town-34` -> `hxd-town-4` (the first from 0 on to quote one); `wd-town-284` -> `wd-town-936` (the first of 0 to 1,199
+  to quote a dead wrong debt opening with the one named). Cause: the rumors dealt on the stored seed.
+- `tests/domain/rumors/rumorsKindBlind.test.js`, "over born towns every opened subject is told by a rumor of every kind":
+  its field gains the second step's own field (the trouble, opened by the second step, was met there only true in the first
+  field after the new deal). Cause: the same.
+- READING (N-96 (b)), unit 4: the seed goes last in each draw's string (the reason went to the chair by message).
 - READING (N-96 (b)), unit 3: "neither gaining nor losing" is the record's "no stake yet" alone, as the predecessor's
   RESUME PLAN words it; a split whose reason is another (a power the trouble raised) is a stake, and is passed over.
 
@@ -108,13 +160,11 @@ A successor on another account starts from this file alone:
    that names this seat or lane.
 2. DONE: step 1, step 2 (the measure made again reproduces), unit 3 (T-7 point 2, and the war closed by the measure; the
    chair's find of 19:24 UTC, the debt's part).
-3. NEXT: unit 4, THE KEY'S REACH ON THE RUMORS (T-13 point 2; T-15 point 2 (a) and (f)), MEASURED FIRST: the chair worded
-   the measure BY MESSAGE (received at 19:28 UTC), and nothing of it is in any file. A successor asks the chair for that
-   wording by message before it measures. T-15 point 2 (f) adds a guarantee: A MARK OF LIFTING THAT NAMES NO RUMOR THE
-   RECORD NOW DEALS LIFTS NOTHING. Its
-   particulars and table go BY MESSAGE ALONE. The guarantees to build, where the measure shows a kind told, are (a) to (c)
-   of the start file's point 4, each red first with its plant.
-4. Then unit 5 (the measure after, the same field), unit 6 (the close).
+3. DONE: unit 4 (the key's reach: measured, sent, built and pushed with its four guarantees) and unit 5 (the measure
+   after, sent by message). WAITING ON THE CHAIR'S WORD: STOP 1 (the whisper's floor) and STOP 2 (the mix of kinds moving
+   in 64 towns), both in UNIT 4 above. A successor reads the chair's entries newer than 19:58 UTC on 2026-12-14 for that
+   word and builds only what it rules, then unit 6 (the close: twenty rumors old beside new on the new deal, for the owner).
+4. The measure of the key's reach is the chair's wording, by message alone: a successor asks the chair for it.
 5. The measure's script stands outside the repository: re-make it from RUMORS REDESIGN 1's recipe below and the class
    definitions in STEP 2 above; at this lane's tip after unit 3 it must give the figures of the last MEASURE AFTER above.
 

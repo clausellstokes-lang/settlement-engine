@@ -21,9 +21,8 @@
  * Pure: no randomness, no clock, no write. Read by the Rumors tab on the maker's own page alone.
  * @enforced-by tests/domain/rumors/rumorWords.test.js
  */
-import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
 import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
-import { townRumorsOf, rumorFactsOf, rumorAdmitted, deadWrongDrawOf, OPEN_MATTERS, POWER_MATTERS, RUMOR_KINDS } from './townRumors.js';
+import { townRumorsOf, rumorFactsOf, rumorAdmitted, deadWrongDrawOf, rumorDrawOf, OPEN_MATTERS, POWER_MATTERS, RUMOR_KINDS } from './townRumors.js';
 import { spokenNameOf } from '../voices/personGrounds.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
@@ -32,8 +31,6 @@ import { liveInstitutions } from '../institutions/institutionRoster.js';
 
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
-/** @param {string} key @returns {number} a draw in [0, 1) */
-const drawOf = (key) => mix32(fnv1a32(key)) / 4294967296;
 /** @param {string} t @returns {string} */
 const capital = (t) => (t ? `${t.charAt(0).toUpperCase()}${t.slice(1)}` : t);
 /**
@@ -97,7 +94,7 @@ export function rumorFrameOf(settlement, r) {
     : r.kind === 'false' ? `false.${matter}` : r.kind === 'half' && matter.startsWith('crime.') ? 'half.crime' : `true.${matter}`;
   const lines = RUMOR_LINES[pool] || [];
   if (!lines.length) return null;
-  return { pool, at: Math.floor(drawOf(`${rumorFactsOf(settlement).key}::rumors.line::${str(r.id)}`) * lines.length) };
+  return { pool, at: Math.floor(rumorDrawOf(rumorFactsOf(settlement), `rumors.line::${str(r.id)}`) * lines.length) };
 }
 
 /**
@@ -122,7 +119,8 @@ export function rumorLiftable(settlement, rumorId) {
   const id = typeof rumorId === 'string' ? str(rumorId) : rumorId && typeof rumorId === 'object' ? str(rumorId.id) : '';
   const r = /** @type {Record<string, any> | undefined} */ (id ? townRumorsOf(settlement).find((x) => x.id === id) : undefined);
   const facts = rumorFactsOf(settlement);
-  if (!r || !rumorAdmitted(r, facts) || !OPEN_MATTERS.includes(str(r.matter))) return false;
+  // A TOWN THAT HOLDS NO SEED LIFTS NO RUMOR (T-13 point 2 (a)): its draws do not stand on a key no reader is served
+  if (!facts.seed || !r || !rumorAdmitted(r, facts) || !OPEN_MATTERS.includes(str(r.matter))) return false;
   // A FIELD IT DOES NOT KNOW, OR ONE OF ANOTHER SUBJECT, IS REFUSED (RUMORS REDESIGN 2)
   const known = [...COMMON_FIELDS, ...(SUBJECT_FIELDS[str(r.matter)] || [])];
   if (Object.keys(r).some((k) => !known.includes(k) && r[k] !== undefined && r[k] !== null && r[k] !== '')) return false;
@@ -171,12 +169,12 @@ function tell(s, r, said) {
   const facts = rumorFactsOf(s);
   const pick = (/** @type {string} */ pool, /** @type {string} */ what) => {
     const lines = RUMOR_LINES[pool] || [];
-    return lines.length ? lines[Math.floor(drawOf(`${facts.key}::rumors.${what}::${r.id}`) * lines.length)].text : '';
+    return lines.length ? lines[Math.floor(rumorDrawOf(facts, `rumors.${what}::${r.id}`) * lines.length)].text : '';
   };
   /** a line of the pool, from its keyed place on, whose words the town has not yet said @returns {string} */
   const fresh = (/** @type {string} */ pool, /** @type {string} */ what, /** @type {Record<string, string>} */ values, /** @type {number} */ from = -1) => {
     const lines = RUMOR_LINES[pool] || [];
-    const at = from >= 0 ? from : Math.floor(drawOf(`${facts.key}::rumors.${what}::${r.id}`) * lines.length);
+    const at = from >= 0 ? from : Math.floor(rumorDrawOf(facts, `rumors.${what}::${r.id}`) * lines.length);
     for (let k = 0; k < lines.length; k += 1) {
       const text = put(lines[(at + k) % lines.length].text, values);
       if (text && !said.has(text)) { said.add(text); return text; }
