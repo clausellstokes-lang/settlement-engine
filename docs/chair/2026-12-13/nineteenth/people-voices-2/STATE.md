@@ -108,7 +108,7 @@ ground (about one card in four may pick it), so a test that pins a person card's
 `tests/data/voicesLines.test.js` (+230 lines, +46 pools); `tests/lint/stablePickIds.baseline.json` (+230 ids). Named as
 they red. NAMED FOR THE OWNER, NOT WRITTEN: the tuning register's row for the new values in `voicesTuning.js`.
 
-## UNIT 2: THE PLAN'S CHANGE (03:08 UTC)
+## UNIT 2: THE PLAN'S CHANGE (03:04 UTC)
 
 - `src/domain/voices/voicesTuning.js`: `VOICES_TUNING.place`, the values of (2) above (the owner's to sign).
 - `src/domain/voices/personGrounds.js`: `placeOf(s)` (the six subjects' states from the record, memoised), `placeGroundOf(s,
@@ -123,8 +123,80 @@ they red. NAMED FOR THE OWNER, NOT WRITTEN: the tuning register's row for the ne
   the seat's circle: person.dislikes-safety-beasts"); restored, sha256 `671bd27d...20fe572` before and after.
 - RUNS: the voices' 16 files by name, 211 of 212: the base's red alone.
 
+## UNIT 3: THE LINES OF THE PLACE (03:26 UTC)
+
+- THE TABLE: `P2-place-lines.tsv` beside this file, 225 lines in 45 pools, four versions each, written into
+  `src/data/voices/saidLines.js` by PEOPLE VOICES 1's converter (`../people-voices/convert-person-lines.mjs`), which now
+  reads both tables into its one block, and takes an optional sixth cell: atoms every version of a line needs (used here
+  for the pool's own state, `route: road` and the like on the four route pools whose lines speak of traffic, and
+  `livestock` on the two herd pools: the presumption walker's outside and resource classes). The ids banked by the door
+  (`scripts/stable-pick-ids-door.mjs --write`: +225, and re-wordings in place).
+- A READING TAKEN, NAMED (N-96 (b)): `dislikes` of safety keeps `lawless` and `beasts` and drops `war`: a war or an
+  unrest is a stress, a ground of its own, which (f) bars from the dislike. 45 pools, not 46.
+- A READING TAKEN, NAMED (N-96 (b)), BEHAVIOUR, RED FIRST: with the lines in and the page's ground pick as it stood, the
+  two grounds took 4 of 928 quotes over the set (likes 3, dislikes 1): a holder's place ground ranked among ten or more.
+  THE CHEAPER CURE: one who holds a place ground speaks on it first where no card of the page has yet spoken on that side
+  (`voicePlan.js`, the ground pick; the page's rule holds, so a page bears one of each at most). The case red at the
+  prior code ("pv-thorp-1 Dietwald Meyer: holds person.likes-route-river, fresh on the page, said 'Everything's damp.'"),
+  green after; THE PLANT (the preference matched to no ground) red; restored, sha256 `aa3f7696...0544414` equal.
+- THE STYLE LAW (the chair's message of 02:36 UTC): `styleLaw.walker` green; "a stranger" in `saidLines.js` 2 before, 0
+  after. The two lines of PEOPLE VOICES 1, re-worded in its table: `SAID.person.roots-came-posted.4` welcoming "The people
+  here made a stranger on duty feel at home." -> "The people here made a newcomer on duty feel at home.";
+  `SAID.person.self-wary.2` cautious "It's wiser not to say too much to a stranger." -> "It's wiser not to say too much to
+  someone you've only just met." No line added raises a count.
+- READ: every one of the 57 place quotes the set plans, beside its card. CUT AND RE-WORDED on that reading: "street" where
+  a hamlet may hear it (four lines to "lane"; one road line to "the place"); "No road, no trade, no choice." in an
+  isolated town that may hold roads ("Nothing passes through here, so we make do."); the false reads of the walker
+  ("hides" the verb, "salt fish", "carts roll", "furrow").
+- TESTS: `voicesPlaceGrounds.test.js` 8 cases (adds: every pool five deep, at least three admitted per temper in every
+  town that holds its state, 1,000 and more pool-towns checked; the holder speaks first). RUNS BY NAME: the voices' 16
+  files and the line guards (`stablePickIds.walker`, `presumptionClasses.walker`, `styleLaw.walker`,
+  `voicesLinesImporters`, `voicesOnlyInTheSlot`): 293 of 294, the base's red alone; the card's surfaces (`CardVoice`,
+  `cardVoiceSites`, `cardVoiceSession`, `cardVoiceSessionPlan`, `voicesFollowRiteEdit`, `pdf/cardVoicePdf`,
+  `pdf/cardVoicePdfSample`, `ui/peopleRollProves`): 44 of 45, the red PEOPLE VOICES 1 classed the base's own ("the live
+  card reads the store's town").
+
+### (5) THE SHARES, WITH THE TWO GROUNDS IN (the same 180 births, 928 quotes; the cards not a person's do not move)
+
+| ground | today | with |
+|---|---|---|
+| self | 42 | 30 |
+| work | 31 | 21 |
+| roots | 28 | 22 |
+| tie | 25 | 22 |
+| want | 25 | 21 |
+| memory | 25 | 17 |
+| ruler | 16 | 12 |
+| standing | 14 | 12 |
+| debt | 13 | 12 |
+| economy | 10 | 6 |
+| members | 9 | 9 |
+| head | 8 | 6 |
+| favour | 5 | 4 |
+| stress | 3 | 3 |
+| likes | 0 | 28 |
+| dislikes | 0 | 29 |
+
+57 of the 254 person quotes (22 per cent; 6 per cent of all 928), drawn from 27 of the 45 pools.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/data/voicesLines.test.js` | 563 lines in 101 pools | 788 in 146 (`+ 225`, `+ 45`) | the 225 rows this seat adds |
+| `tests/lint/stablePickIds.baseline.json` | | 225 ids added by the door; 2 of PEOPLE VOICES 1's re-worded in place | the same rows; the style law's two lines |
+
+## FOR THE OWNER'S SIGNING
+
+- `voicesTuning.js :: VOICES_TUNING.place`: the odds (0.25), the lean by temperament, the subjects' leanings, the mix's
+  share (0.35). Its row in the tuning register NAMED, not written.
+- In the smallest settlements nobody speaks ill of the place, because the only people who speak are its head and those
+  right under them (the chair's ruling of 02:58 UTC).
+- NEW VISIBLE LINES on the owner's page alone: the 225 of `P2-place-lines.tsv`; the two re-worded of PEOPLE VOICES 1.
+
 ## LOG
 
 - 02:28 UTC this STATE, the base.
 - 02:35 UTC unit 1, the measure; the thorp's STOP sent.
-- 03:09 UTC unit 2, the plan's change, red first with one plant.
+- 03:04 UTC `ac1f9dac` unit 2, the plan's change, red first with one plant.
+- 03:27 UTC unit 3, the lines of the place, and the holder's preference, red first with one plant.

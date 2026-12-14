@@ -19,6 +19,9 @@ import { cardsOf } from '../../../src/domain/voices/cardsOf.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
 import { rootsOf } from '../../../src/domain/voices/roots.js';
 import { rankIn } from '../../../src/domain/people/membership.js';
+import { PLACE_SUBJECTS, placeOf as placeStatesOf } from '../../../src/domain/voices/personGrounds.js';
+import { SAID_LINES } from '../../../src/data/voices/saidLines.js';
+import { declarationAdmits, declarationOf } from '../../../src/domain/facts/factVocabulary.js';
 
 const TIERS = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const ROUTES = Object.freeze(['road', 'river', 'port', 'isolated', 'crossroads']);
@@ -113,7 +116,7 @@ describe('what a person likes and cannot stand of the place', () => {
           if (subject === 'size') expect(state, where).toBe(['thorp', 'hamlet', 'village'].includes(s.tier) ? 'small' : 'large');
           if (subject === 'land') expect(state, where).toBe(f.terrain);
           if (subject === 'route') expect(state, where).toBe(String(f.route).replace('_', '-'));
-          if (subject === 'safety') expect(state, where).toBe(side === 'likes' ? (kept ? 'kept' : '(no like of safety here)') : war ? 'war' : lawless ? 'lawless' : beasts ? 'beasts' : '(no dislike of safety here)');
+          if (subject === 'safety') expect(state, where).toBe(side === 'likes' ? (kept ? 'kept' : '(no like of safety here)') : lawless ? 'lawless' : beasts ? 'beasts' : '(no dislike of safety here)');
           if (subject === 'table') {
             expect(state, where).toBe((f.foodSources || [])[0]);
             if (side === 'likes') expect(hungry, `${where}: no like of the table where hunger is on`).toBe(false);
@@ -147,6 +150,55 @@ describe('what a person likes and cannot stand of the place', () => {
       expect(dislikes / n, `${k}: ${dislikes} dislikes of ${n}`).toBeGreaterThanOrEqual(0.25);
     }
     expect(by.size, `rows: ${[...by.keys()]}`).toBeGreaterThanOrEqual(8);
+  });
+
+  it('every pool of the place is five lines deep, and at least three of each temper are admitted in every town that holds its state', () => {
+    const pools = Object.keys(SAID_LINES).filter((p) => /^person\.(likes|dislikes)-/.test(p));
+    expect(pools.length, 'the pools of the place').toBe(45);
+    for (const p of pools) expect(/** @type {any} */ (SAID_LINES)[p].length, p).toBeGreaterThanOrEqual(5);
+    let checked = 0;
+    for (const { seed, s } of born) {
+      const f = /** @type {any} */ (factsOf(s));
+      const states = placeStatesOf(s);
+      for (const side of /** @type {const} */ (['likes', 'dislikes'])) {
+        for (const subject of PLACE_SUBJECTS) {
+          const state = states[side][subject];
+          if (!state) continue;
+          const pool = `person.${side}-${subject}-${state}`;
+          const lines = /** @type {any[]} */ (/** @type {any} */ (SAID_LINES)[pool]);
+          expect(lines, `${seed}: ${pool} has lines`).toBeTruthy();
+          for (const temper of ['welcoming', 'transactional', 'cautious', 'dismissive']) {
+            const admitted = lines.filter((l) => !l.ineligible && !l.versions[temper].ineligible
+              && declarationAdmits(declarationOf({ needs: l.versions[temper].needs || [], excludes: l.versions[temper].excludes || [], crisis: l.versions[temper].crisis || [] }), f).admitted).length;
+            expect(admitted, `${seed} ${pool} ${temper}`).toBeGreaterThanOrEqual(3);
+            checked += 1;
+          }
+        }
+      }
+    }
+    expect(checked, 'pools checked').toBeGreaterThan(1000);
+  });
+
+  it('a holder speaks on what it likes or cannot stand where no card of the page has yet spoken on that side', () => {
+    const poolOf = new Map(Object.entries(SAID_LINES).flatMap(([pool, lines]) => /** @type {any[]} */ (lines).map((l) => [l.id, pool])));
+    let spoke = 0;
+    for (const { seed, s } of born) {
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      /** @type {Set<string>} */ const said = new Set();
+      for (const k of plan.order) {
+        const q = plan.quotes.get(k);
+        if (!q || q.kind !== 'person') continue;
+        const card = plan.cards.find((c) => c.kind === 'person' && c.id === q.id);
+        const ground = card.grounds.find((/** @type {any} */ g) => g.pool === poolOf.get(q.lineId))?.ground;
+        const held = placeOf(card)[0];
+        if (held && !said.has(held.ground)) {
+          expect(ground, `${seed} ${q.speaker.name}: holds ${held.pool}, fresh on the page, said "${q.text}"`).toBe(held.ground);
+          spoke += 1;
+        }
+        if (ground) said.add(ground);
+      }
+    }
+    expect(spoke, 'place quotes over the set').toBeGreaterThan(20);
   });
 
   it('no reader\'s page gains a quote', () => {

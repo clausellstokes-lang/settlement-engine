@@ -228,9 +228,11 @@ const PLACE_MEMO = new WeakMap();
  * THE PLACE'S SUBJECTS, EACH FROM A STORED FACT (START-PEOPLE-VOICES-2 (d), (e)): what a person may like or dislike of it.
  *   size    the stored tier: small (thorp, hamlet, village), large (town and up)
  *   land    the stored terrain              route   the stored trade route (`mountain_pass` read `mountain-pass`)
- *   safety  a like: `kept`, where nothing reads unsafe, a defence stands (walls, palisade, watch, garrison or militia) and
- *           the law's band is adequate or better; a dislike: `war` (the threat or unrest family, or a danger coming), else
- *           `lawless` (the law's band critical or collapsed, or a crime wave), else `beasts` (the page prints them a threat)
+ *   safety  a like: `kept`, where nothing reads unsafe (the threat or unrest family, a danger coming, the law's band
+ *           critical or collapsed, a crime wave, the beasts printed a threat), a defence stands (walls, palisade, watch,
+ *           garrison or militia) and the law's band is adequate or better; a dislike: `lawless` (the law's band critical or
+ *           collapsed, or a crime wave), else `beasts` (the page prints them a threat). A war or an unrest is a stress, a
+ *           ground of its own, and is not disliked here (START-PEOPLE-VOICES-2 (f))
  *   table   the food record's first source; never a like where hunger is on or the shown food band is famine or deficit
  *   mix     the share of the town's people who came (`roots.js`), `came` at `mixCame` or more, else `old`
  * Memoised on the record. @param {Record<string, any>} s @returns {PlaceStates}
@@ -258,7 +260,7 @@ export function placeOf(s) {
   const mix = roots.length ? (roots.filter((r) => r.kind.startsWith('came')).length / roots.length >= VOICES_TUNING.place.mixCame ? 'came' : 'old') : null;
   const out = {
     likes: { size, land, route, safety: kept ? 'kept' : null, table: food && !hungry ? food : null, mix },
-    dislikes: { size, land, route, safety: war ? 'war' : lawless ? 'lawless' : beasts ? 'beasts' : null, table: food, mix },
+    dislikes: { size, land, route, safety: lawless ? 'lawless' : beasts ? 'beasts' : null, table: food, mix },
   };
   PLACE_MEMO.set(s, out);
   return out;

@@ -428,7 +428,10 @@ function composePlan(s, options) {
       const open = domain.filter((d) => !taken.has(d.id) && declarationAdmits(declarationOf(d), now).admitted);
       const grounds = [...new Set(open.map((d) => d.ground))];
       const fresh = grounds.filter((g) => !pageGrounds.has(g));
-      const ranked = rankRendezvous(fresh.length ? fresh : grounds, `${identity}::voices.ground::${card.kind}:${card.id}`, (g) => g);
+      // PEOPLE VOICES 2: one who holds what they like or cannot stand of the place speaks on it first, where no card of the
+      // page has yet spoken on that side (so a page bears one of each at most, by the rule above)
+      const place = fresh.find((g) => g === 'likes' || g === 'dislikes');
+      const ranked = place ? [place] : rankRendezvous(fresh.length ? fresh : grounds, `${identity}::voices.ground::${card.kind}:${card.id}`, (g) => g);
       if (ranked.length) domain = domain.filter((d) => d.ground === ranked[0]);
     }
     const drawn = drawDeclared(domain, { rankKey: `${identity}::voices.line::${card.kind}:${card.id}`, key: `${identity}::voices.line::${card.kind}:${card.id}`, taken, facts, poolId: 'voices.said', surface: 'voices' });
