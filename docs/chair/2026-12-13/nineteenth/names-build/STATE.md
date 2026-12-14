@@ -952,3 +952,86 @@ names it by the door's cell where the table holds one; a culture with no cell pr
 NOT YET BUILT, NEXT: the goal's "the druid circle" (`people/goals.js :: houseFill`, a lower-cased noun read at print through
 the one goal door, `npcInteriorityRead.js :: npcGoalShownOf`, whose "the card itself, the same object" property is pinned in
 `tests/components/goalNotCrossed.test.jsx`).
+
+## THE FIELD AT `41c68541a` (unit 4)
+
+Base `eff5c5af3e` against `41c68541a` (rendered from the repository at that head, 04:59 to 05:04 UTC): 317,618 printed lines,
+ONE moved (the same ruled Magic tab line), and no other.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/domain/display/houseNameCallers.scan.test.js` `PENDING_FIGURE` | 12 | 6, 4, 3, 0 | rows out, each a file this seat moved or found already reading the door, named in each batch above |
+| the same, `NAMED` | 15 rows | 17 rows | `SupplyChainFlow.jsx` (its houses are `chainHousesOf`'s, through the door) and `EconomicsTrade.jsx` (prints no house's name), worded by what each file is |
+| the same, `readsTheDoor` and its header | four door functions | five, `houseLabelsInTextShownIn` added | the door's twin calls the door for every held house; THE CHAIR MAY OVERRULE: if it reads this as a row that lets a file off a guard (COMMON point 16, KEPT (5)), the three files of unit 4 go back to `PENDING` |
+| a choice between two honest readings | the services' pill fallback, a service's own name | the service's own name kept as stored; only the fallback (its house, for a service with no name) through the door | N-45 point 5 |
+| the same | the order of work | the goal's site after the stored sentences, not built at my line | its door's "same object" pin (`goalNotCrossed`) asks a reading of its own |
+
+## FOR THE OWNER (every line a reader sees that changed, old beside new)
+
+In a town of the five or a blend, where the door's table holds a cell (on this lane's table today only "Druid Circle"; on
+the rows' lane fifty rows); a town of the six and a record of no culture print as before:
+
+| site (this seat) | old | new |
+|---|---|---|
+| the print's defence chapter: a force, a criminal operation; its defence headline (the wall, the force); the journal's defence headline | the seam's label or display name ("Druid Circle") | the door's cell ("Grove Circle") |
+| the print's Services pill of a service with no name of its own | the house's label | the door's cell |
+| the print's and the journal's institutions headline (a small place's houses); the print's institution card's title where display and stored names differ; a resource row's "Needs" (print and journal) | the label, or the cell of the display name | the cell of the STORED name |
+| a printed link to a house in a live narrative (a major figure's motivation) | the label | the door's cell |
+| a stored sentence's held house: the Viability tab's and chapter's issues, stress effects and warnings (the siege list among them), the history's and the journal's tensions, the journal's issues; the chapter's issue house | the label | the door's cell |
+
+THE FIELD MOVES NO LINE of these sites over the 120 births (the shipped table's one row reaches none of them there).
+
+## THE PAIRING'S STARTING TABLE (N-73 point 1 (c); the start file's (c))
+
+| prints a CARD'S OR A ROW'S OWN NAME (plain name first, the culture's word in brackets, when the pairing is built) | prints IN WRITING OR SPEECH (the culture's own word) |
+|---|---|
+| `InstitutionLink` (label, title); `EntityLink` to a house; the service row's house (`serviceComponents`); the Summary roster's pills and a quarter's landmarks; the Institutions tab's card (`houseNameShownIn`) and its service doors; the Defense tab's force cards and criminal operations; the institution card's heading (`institutionProfile`); the interior's heading; the DM panel's and the print's DM block's houses; the crisis page's and tab's cast rows; a chain card's houses (`chainHouses`, the print's supply chain nodes); the print's institution card title, defence chapter forces and criminal operations, Services pill fallback, NPC card's house; the journal's institutions rows, defence forces and operations, a notable NPC's "House" | the Economics tab's "Via" lines; the Resources tab's "Needs" and gap lines, and the print's resource "Needs"; the Economy desk's row; the Magic tab's "supplied by"; the quick guide's seat ("the <seat>"); tonight's defences; the crisis hooks (cast and lever sentences) and the crisis levers' lines; a tradition's description; a daily life line; the sentence noun (`institutionSentenceNoun`); the Medical Readiness note; the print's and the journal's headlines; every stored sentence read through the twin; a printed link in a live narrative; and, when built, a goal |
+
+## FOR THE JOINER (every file outside docs this seat changed since `d09f569df016`)
+
+Shared with a change the join (`lane/fifth-join-2026-12-13` at `51b1991ab269`) already holds: `src/foundry/journalPages.js`,
+`src/pdf/sections/DefenseSecurity.jsx`, `src/pdf/sections/Institutions.jsx`, `src/pdf/sections/NotableNPCs.jsx`. On the join
+as at my base: `src/components/new/tabs/ViabilityTab.jsx`, `src/pdf/lib/headlines.js`, `src/pdf/lib/viewModelBodySlices.js`,
+`src/pdf/primitives/EntityRef.jsx`, `src/pdf/primitives/ProseText.jsx`, `src/pdf/sections/HistoryFounding.jsx`,
+`src/pdf/sections/Services.jsx`, `src/pdf/sections/ViabilityAssessment.jsx`. Not on the join (this lane's own):
+`src/domain/display/institutionDisplayNameShown.js` (gains `houseLabelsInTextShownIn`), the scan, and four new tests
+(`tests/pdf/houseNamesPrintBatchB.test.jsx`, `houseNamesPrintLibBatch.test.jsx`, `houseNamesEntityRefBatch.test.jsx`,
+`tests/domain/display/houseNamesStoredSentences.test.jsx`). New optional props: `EntityRef` and `ProseText` (`record`);
+new optional arguments: `defenseHeadline(def, _identity, record)`, `servicesHeadline(services, record)`; the journal's
+`servicesPage`, `powerPage` and `viabilityPage` take `settlement = vm.raw`. Every test of this seat plants its own table.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES BUILD 6)
+
+On the record at `c40f7b6116a8`: N-112 (point 7 records my STEP 1 and batch (b) and the three finds); N-113 (point 1 (a):
+at the owner's line the chair stops every seat; nothing rules a unit of mine). None rules a unit of this seat's.
+
+## THE CLOSE (NAMES BUILD 6)
+
+Closed at my line by my own estimate (about 330,000), built and pushed: STEP 1; unit 2's batches `src/pdf/sections` (b),
+`src/pdf/lib` (with the institution card's title on its stored name), `src/pdf/primitives/EntityRef.jsx`; unit 4, the stored
+sentences through the door's twin. THE SCAN STANDS AT NOTHING PENDING. Each batch red first, a plant, the plant out with its
+sha256 equal; every importer red compared at the head before it, case for case. NOT BUILT: the goal's site; the cremation
+rungs.
+
+## RESUME PLAN (NAMES BUILD 6, written at its close; a successor starts here alone)
+
+1. From the repository root on this branch: deepen a shallow checkout; `npm ci`. Read COMMON-NINETEENTH, the start files
+   (`prompts/START-NAMES-BUILD-5.txt`, `-6.txt`, and the successor's own) on the record, this STATE whole, and every chair
+   entry newer than N-113 that names this seat or the names' lane. The base figures are this seat's (N-96 (d)): 167, 1113,
+   0 errors; the scan at 0; the field 317,618 lines, one moved.
+2. THE GOAL'S SITE (N-31 point 3 (c), N-39 point 3 (e)): a goal's stored sentence names a house through `people/goals.js ::
+   houseFill` ("the " and the display noun, lower-cased, its bracket struck); every print site reads the goal through
+   `npcInteriorityRead.js :: npcGoalShownOf(settlement, npc)`, which hands the card back AS THE SAME OBJECT where nothing is
+   withheld, a property `tests/components/goalNotCrossed.test.jsx` pins on a born town (line 119). The cheapest reading:
+   in that door, where a held house's door prints another name than its label, rewrite the goal's `short` and `long` from
+   that house's fill to "the " and the door's name in the fill's own case, returning a copy ONLY where a half changes, so
+   a town with no cell keeps the same object; a planted-table test red first (the goal's two halves, in the five and the
+   blend, in the six and with no culture); a plant; the importers of the door (`goalPrintSites.walker` among them). If the
+   pin would red on the shipped table or at the join, that is a STOP: name it to the chair.
+3. THE CREMATION RUNGS (N-12 point 4 (f)): the South-Asian-inspired rungs said rung by rung in ONE MESSAGE to the chair
+   first, each line written whole or struck; the wording is the chair's to sign and the owner's to veto. Build only what
+   is signed.
+4. Then stop (N-77 points 1 and 2). The close: STATE, SIGNED BY THE SEAT, FOR THE OWNER, FOR THE JOINER (every file outside
+   docs changed since `d09f569df016`), the pairing's table above carried on.
