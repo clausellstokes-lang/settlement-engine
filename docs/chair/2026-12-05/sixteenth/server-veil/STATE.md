@@ -4046,10 +4046,32 @@ others: `dossierPhoneFloorAllViews` 2, `phoneChromeFloor.census` 2, `powerRegist
 `dossierDeviceCeilings` 1, `organicHousesTowns` 2, `organicPeopleTowns` 2, `pdfCureIncomeMixServed` 2, `dossierWordsHold` 1,
 `pdfCureLeadingExportRoutes` 1, `governmentNameTwinPage127` 1.
 
+## THE IMPORT'S HOSTED ROAD, THE MEASURE IN PART (written 2026-12-14 21:29 UTC; sent to the chair by message)
+| part | word |
+| --- | --- |
+| (i) the command admits a record carrying its own stamp; nothing hosted strips it | HOLDS (executed: a scratch case on migration 184's own test chain, git-excluded, deleted) |
+| (ii) the row's seed column at the next save; any trigger or check that refuses | READ, NOT RUN: filled at a whole save from the stamp, not at a partial update; no trigger guards it |
+| (iii) the revert; (iv) regeneration of a copy with no config; (v) the other two roads | NOT MADE: the successor's |
+
+## SERVER-VEIL 35 CLOSES AT ITS LINE (written 2026-12-14 21:29 UTC)
+| row | word |
+| --- | --- |
+| STEP 1, THE BASE | DONE: 26 of 26 files, 312 of 312 |
+| (2) THE MINT'S LENGTH | BUILT BY THE PREDECESSOR (dce2f2b894bc), VERIFIED HERE |
+| (3) THE MEETING | DONE, PROVED, PUSHED (7ce637bff) |
+| THE IMPORT'S HOSTED ROAD | MEASURED IN PART: (i) holds; (ii) read; (iii) to (v) the successor's |
+| THE KIND OF A VEILED POWER | ITS PLAN NOT YET SENT: the successor's |
+| (4) to (7) | NOT BEGUN |
+SIGNED BY THE SEAT (N-96): nothing. FOR THE OWNER'S SIGNING: nothing. WORDS FOR THE OWNER'S VETO: none.
+FOR THE OWNER'S HAND: nothing of the chain changed at this seat's close. The hosted bundles are rebuilt once, on the joined
+tree, at the one signing (T-15 point 3 (b)), and not by any seat.
+FOR THE JOINER: `tests/kernel/prngSeedEntropy.test.js` (one comment), and the merge of the players' lane at 723dd2202ffa.
+
 ## SERVER-VEIL 35: RESUME PLAN (written 2026-12-14 21:24 UTC; supersedes every earlier one)
 A successor on another account starts here alone. Read this section whole, then the chair's record from T-16 on (COMMON point
 12), and the chair's messages if any reach it. The particulars of every measure went by message alone and are in no file.
-1. THE IMPORT'S HOSTED ROAD, MEASURE FIRST, a table by message, nothing built: (i) migration 184's command on the local chain
+1. THE IMPORT'S HOSTED ROAD, MEASURE FIRST, a table by message, nothing built ((i) HOLDS and (ii) IS READ, above: make
+   (ii) by execution on the whole chain, then (iii) to (v)): (i) migration 184's command on the local chain
    admits an entry whose record carries its own seed stamp, and nothing on the hosted side refuses, strips or rewrites it; (ii)
    whether the ordinary save next fills the row's seed column from that stamp (`saves.js :: migrateSaveToV2`), and whether any
    trigger or check refuses it; (iii) a revert to a snapshot of the file's history: the copy's own seed outlives it, and no seed
