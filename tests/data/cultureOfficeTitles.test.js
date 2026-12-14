@@ -135,7 +135,7 @@ describe('TITLES-1 · CT1, a cell the table does not hold falls back to today\'s
   it('the null of the cell read is today\'s, and only for the families that have a title today', () => {
     expect(officeTitleOf({ family: 'faith', tier: 'city', culture: 'arabic' })).toBeNull();
     expect(officeTitleIn({ family: 'faith', tier: 'city', culture: 'arabic', government: 'Ecclesiastical Council' })).toBe('Lord Warden');
-    expect(officeTitleIn({ family: 'merchant', tier: 'metropolis', culture: 'norse', government: 'Grand Merchant Senate' })).toBe('Doge');
+    expect(officeTitleIn({ family: 'merchant', tier: 'metropolis', culture: 'norse', government: 'Grand Merchant Senate' })).toBe('First Magnate'); // N-116 point 3 (e) (iv)
     expect(officeTitleIn({ family: 'elders', tier: 'hamlet', culture: 'latin', government: null })).toBe('Elder');
     for (const family of ['sovereign', 'appointed', 'underboss', 'crime_boss']) {
       for (const culture of cultures) for (const tier of OFFICE_TIERS) expect(officeTitleOf({ family, tier, culture })).not.toBeNull();
@@ -207,7 +207,7 @@ describe('TITLES-1 · officeWordInfo, the reverse read for the readers that matc
     expect(officeWordInfo('Jarl')).toEqual({ families: ['appointed', 'headman'], sovereign: true, crown: false, sex: null });
     expect(officeWordInfo('Lawspeaker')).toEqual({ families: ['assembly', 'council'], sovereign: false, crown: false, sex: null });
     expect(officeWordInfo('Mayor')).toEqual({ families: ['council', 'headman'], sovereign: false, crown: false, sex: null });
-    expect(officeWordInfo('Doge')).toEqual({ families: ['merchant'], sovereign: false, crown: false, sex: null });
+    expect(officeWordInfo('First Magnate')).toEqual({ families: ['merchant'], sovereign: false, crown: false, sex: null }); // N-116 point 3 (e) (iv): 'Doge' left the plain table
     expect(officeWordInfo('Monarch')).toEqual({ families: [], sovereign: false, crown: true, sex: null });
     expect(officeWordInfo(' Underboss ')).toEqual({ families: ['underboss'], sovereign: false, crown: false, sex: null });
     expect(officeWordInfo('Baker')).toBeNull();

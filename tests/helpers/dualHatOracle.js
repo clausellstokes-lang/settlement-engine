@@ -33,9 +33,9 @@ export const OFFICE_LITERALS = Object.freeze({
   'Military City Council': 'Lord Marshal',
   'Grand Military Council': 'Lord Marshal',
   'Garrison Command': 'Lord Marshal',
-  'Merchant Council': 'Burgomaster',
-  'Merchant City Council': 'Lord Burgomaster',
-  'Grand Merchant Senate': 'Doge',
+  'Merchant Council': 'First Magnate', // N-116 point 3 (e) (iv): one nation's own three titles left the plain table
+  'Merchant City Council': 'First Magnate',
+  'Grand Merchant Senate': 'First Magnate',
   'Merchant oligarchy': 'First Magnate',
   'Grand Merchant Oligarchy': 'First Magnate',
   'Guild Council': 'Alderman',
