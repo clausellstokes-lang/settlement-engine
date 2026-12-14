@@ -1393,3 +1393,143 @@ GUARD (N-120 point 2 (b)) before a push that changes an import under `src`: four
    new under SIGNED BY THE SEAT. (c) EVERY AUTHORED BYNAME OPENS WITH A PARTICLE THE ONE READER DECLARES ("the X"), so no
    byname reads as a family. (d) A BYNAME IN PLAIN ENGLISH IS READ BY EYE AND SEARCHED ONLY WHERE IN DOUBT; one in the
    people's own tongue is searched (N-128 point 2 (d)). (e) A ROW WITH NO SEAT WORDS GIVES NO SEAT (`seatsFor`).
+
+# NAME FORMS BUILD 9: STATE, CARRIED ON
+
+A builder seat of the nineteenth chair, seated at 10:07 UTC on 2026-12-14 (N-133 point 6), session `session_01FbPLbfWVejc71bR2MbsmnS`,
+the successor of NAME FORMS BUILD 8 by pointer and by guarantee. Its lane read by name at seating: `ffe9153c4f1e`, equal to
+HEAD letter for letter. Start file `prompts/START-NAME-FORMS-BUILD-9.txt` on the record at `ce9e396ab3bc`, its sha256
+`aa95729d...0995` matched. Read: COMMON whole, start files 9 and 8 (and 7, 6 by their pointers), this STATE's NAME FORMS
+BUILD 7 and 8 parts, N-132 whole, N-128 point 2 (c) (d), N-129 point 1 (b), N-130 point 2, N-120 point 2 (b), N-77 points 1
+and 2, N-113 point 1 (a), N-23 point 4 and N-18 point 5.
+
+## STEP 1, THE BASE (by message at 10:12 UTC, asking nothing)
+
+- Deepened; `npm ci` exit 0; the three push gates exit 0 (40 lint warnings, no error). Base figures NAME FORMS BUILD 8's (N-96 (d)).
+- The eight files of the ten moved reds, by name, at the tip: 14 red of 91. Of them 4 are the base's own (bar3PeopleTies
+  r2r-hamlet-10 and r2r-hamlet-3; bar3People2Rows r2s-religious_conversion-village-0; the rename bar's goals figure) and 10 the
+  Norse-inspired row's, as NAME FORMS BUILD 8 classed them.
+
+## UNIT 1, THE NORSE-INSPIRED ROW'S TEN MOVED REDS (N-132 point 2; the start file's (b), (c) and (d))
+
+Each found by a probe of the seat's own (a scratch vitest config outside the repository) on the tip beside a clean worktree at
+`2b07f17df` (before the row), every card read by its id.
+
+| file | case | what the tree gives | the move |
+|---|---|---|---|
+| `councilSeatsOfTheKind` | the scholar town's three seats and its librarian | the same four cards by id, named anew | NAME PIN, signed by the seat (N-96) |
+| `tailCrisisBatch3` | r2s-indebted-thorp-1's holder | the same card and line, named anew | NAME PIN, the same |
+| `tailTies3Batch1` | r2r-village-10's faith card | the same card and row, one name alone ("Vifil") | NAME PIN, the same |
+| `bar3People2Rows` | KEEP r2r-village-29 | the same old-debt tie between the same two cards draws another line of its pool; the creditor first, the debtor's own secret still agrees | RE-AIMED IN ITS OWN TOWN (its premise holds there) |
+| `bar3PeopleTies` | ROW r2r-village-0 | the pair draws another line of the tie: no vote line and no twin | RE-PICKED BY THE ROW'S OWN PREDICATE: r2r-village-4, the lowest r2r-village printing the twin (0 to 59 scanned) |
+| `personRenameReachesSentences` | C dp-thorp-87 ("a hold on Ragnarsson too") | the line is not drawn there; of plan-C thorps 0 to 599 two print it, each with a pronoun (the parties differ in sex) | RE-PICKED BY THE FILE'S OWN RULE: dp-metropolis-10, the lowest plan-C metropolis whose line takes the surname ("a hold on Ilić too") |
+| `personRenameReachesSentences` | C dp-metropolis-98 (a bracketed name's first mention in its stripped possessive, then its surname) | no bracket in that town; NOT FOUND in plan-C metropolis 0 to 199, city 0 to 599, town 0 to 199 (the probe finds the base's own case) | A STOP, BY MESSAGE: below |
+| `personRenameAiCopyBar` | the bracketed people; the floor after the lost card | 190 (was 245); 186 (floor more than 200) | RE-PINNED, SIGNED BY THE CHAIR (N-132 point 2 (a)): 190; the floor to more than 150 |
+| `namesInSentences.walker` | CN3ii twice | green by the cure | THE CURE, SIGNED BY THE CHAIR (N-132 point 2 (b)): below |
+
+THE SISTER FILE (N-132 point 2 (a), "so is the same count where a sister file pins it"): `personRenameAiCopyServerBar`, the
+bracketed people 245 to 190 and its put-back 244 to 189 (the same one not back: V dp-city-143); with them its count of the
+name-reference leaves at narration, 57 to 49, the seat's reading of the same signing as NAME FORMS BUILD 5 read N-43 point 4 (h)
+(63 to 57 beside 263 to 245), NAMED FOR THE CHAIR'S VETO.
+
+NOT RETAKEN (named for the join, as N-57 point 4 (a) left it): the rename bar's goals figure, now 119 at this tip (pinned 163).
+
+### (b) THE WALKER OF NAMES IN SENTENCES (N-132 point 2 (b))
+
+- `peopleOf` no longer keeps only names of two words or more: a person of one name alone is a person. RED FIRST: its two red
+  cases (CN3ii half name; CN3ii pronoun), red at the tip, green after. ONE PLANT: a stored string of the pool's first town that
+  speaks of a person of two names by the surname alone, where no one bears that word as a whole name, reds the half-name arm (1
+  half name, the planted one); taken out, the file's sha256 `3c7f859eebc034dd` before and after.
+- A SURPRISE, FOR THE CHAIR (by message): the cure moves one sentence into CN2. r2s-recently_betrayed-metropolis-0: "Hrolf
+  Ingvarsson sends difficult cases to Hrolf, and the senior charter master sends them back solved." Two people, one bearing the
+  other's given name alone; CN2's detector (`repeatedNamesIn`, a substring count) counts "Hrolf" twice. It is the class N-132
+  named and left unbuilt, met in an arm the ruling did not name. Its cure would change the helper (count a name only where no
+  longer name of the town covers it), which the ruling's "nothing else of the walker changes" forbids. NOT BUILT; the file is
+  12 of 13.
+- NAMED, ONE LINE (not built): a one-word name is read by `includes`, so "Inge" is read as named inside "Ingesson".
+
+### (d) A WOMAN BEARS "the Skald" (N-132 point 2 (c), amending N-25 point 4 (e))
+
+- `nameMaker.js`: the man's gate on the Skald leaves (one condition, read by this row's `skald` field alone); the pool's note
+  says so. THE START FILE SAYS "the row's data and nothing else": the gate stood in the maker, not the data; the seat took the
+  cheaper of the two honest cures (the gate out, against a new data field the maker would read), N-96 (b), named below.
+- The row's guard: a new case, a woman bears the Skald as a man does and as rarely, no "the Poetess". RED FIRST 1 of 10 (women
+  0); 10 of 10 after. THE OLD CASE'S BOUND RE-CENTRED: the mixed sample's Skald share was held in (0.01, 0.05) while the women
+  bore none; at the row's own 1/20 it sits at 0.051, so both cases hold it in (0.035, 0.065) (deterministic samples). ONE
+  PLANT: the gate put back reds 2 of 10; taken out, `nameMaker.js` sha256 `a9518554ec154291` before and after.
+- BIRTHS: over 198 (`nf9-<culture>-<size>-<0..2>`, the eleven cultures pinned) byte for byte; over 120 Norse-inspired
+  (`nf9w-norse-<size>-<0..19>`) 6 move, 8 cards, every one a woman whose home byname becomes "the Skald"; no town's name moves.
+
+## WORDS A VISITOR WILL READ (NAME FORMS BUILD 9): the eight cards (d) moves, old beside new
+
+| birth | card | old | new |
+|---|---|---|---|
+| nf9w-norse-town-18 | the sawmill | Borgny the Westerner | Borgny the Skald |
+| nf9w-norse-city-18 | the wizard's tower | Bodil the Westerner | Bodil the Skald |
+| nf9w-norse-metropolis-2 | the major monasteries | Bera the Islander | Bera the Skald |
+| nf9w-norse-metropolis-4 | a veiled card | Gunnhild the Islander | Gunnhild the Skald |
+| nf9w-norse-metropolis-10 | the barge company | Bergthora the Easterner | Bergthora the Skald |
+| nf9w-norse-metropolis-10 | the post relay | Ragnhild the Southerner | Ragnhild the Skald |
+| nf9w-norse-metropolis-10 | the mint official | Hild the Westerner | Hild the Skald |
+| nf9w-norse-metropolis-15 | the state granary | Steinunn the Islander | Steinunn the Skald |
+
+## SIGNED BY THE SEAT (N-96) (NAME FORMS BUILD 9)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `councilSeatsOfTheKind` | Kolbeinn Amlethsson, Freya Gislason, Magnr Ubbason (the circle-keeper); the librarian Asdis Rognvaldsson | Eindride, Isgerd Grettisdottir, Jokull the Watchful; Thurid Gisladottir | the same cards by id, the Norse-inspired row |
+| `tailCrisisBatch3` | Eir Ragnarsson of Household Council, ... | Vigdis Hrafnsdottir of Household Council, ... | the same holder |
+| `tailTies3Batch1` | Palnatoke Andersson | Vifil | the same faith card |
+| `bar3People2Rows` KEEP r2r-village-29 | "Lofn Halfdarson paid Thorstein Ljotsson's bail eleven years ago" | "Dagny Jormundardottir kept Dag Bardarson's name out of a scandal that ruined two others" | the same tie, another line of its pool; the premise holds in its town |
+| `bar3PeopleTies` ROW | r2r-village-0, Mord Bjarnarson and Dag Magnusson | r2r-village-4, Genji Xiao and Tae Zhou | re-picked by the row's own predicate, as N-127 point 2 (d) signed its two siblings; the chair may overrule |
+| `personRenameReachesSentences` | C dp-thorp-87, Eirik Ragnarsson, "a hold on Ragnarsson too" | C dp-metropolis-10, Boleslav Ilić, "a hold on Ilić too" | re-picked by the file's own rule (no plan-C thorp holds it); the old-name check reads letters beyond ASCII, since "\b" does not end on "ć" |
+| `personRenameAiCopyServerBar` | 57 references at narration | 49 | read with N-132 point 2 (a)'s count (above); the chair may overrule |
+| `nameMaker.js` | a man's gate on the Skald | none | (d): the cheaper honest cure |
+| `nameRowsNorse` | the Skald share in (0.01, 0.05) | (0.035, 0.065) | re-centred on the row's 1/20 now women bear it |
+
+## PINS BOTH LANES MAY MOVE (for the meeting of the two lanes; NAME FORMS B reads this)
+
+| holder | rests on | the row that moves it |
+|---|---|---|
+| `bar3PeopleTies` ROW r2r-village-4 | an East-Asian-inspired town | the culture made two (neither lane now) |
+| `bar3PeopleTies` KEEP r2r-hamlet-21 | a Slavic-inspired town | NAME FORMS B's Slavic-inspired row |
+| `personRenameReachesSentences` C dp-metropolis-10 | a Slavic-inspired town | NAME FORMS B's Slavic-inspired row |
+| `personRenameAiCopyBar`, `personRenameAiCopyServerBar` | the count of bracketed people and its kin | every row on either lane (N-132 point 2 (a)) |
+
+## THE STOP (NAME FORMS BUILD 9), by message to the chair, two questions
+
+1. `personRenameReachesSentences` C dp-metropolis-98: THE PREMISE IS NOT FOUND (the counts above: plan-C metropolis 0 to 199,
+   city 0 to 599, town 0 to 199; brackets are rare where no whole name is drawn twice). The seat's pointer, the file's own
+   precedent: the record AS SAVED BEFORE THE ROW, as `savedBeforeD4V78` keeps V dp-city-78 (the fifteenth chair's ruling), the
+   base's own sentence and card set on the born town; or a row the chair names. NOT BUILT; the case stays red.
+2. `namesInSentences.walker` CN2: the one sentence above. Either the helper counts a name only where no longer name of the town
+   covers it (a change beyond "nothing else of the walker changes"), or the chair rules another way. NOT BUILT; the case stays red.
+
+## RESUME PLAN (NAME FORMS BUILD 9's, current: a successor starts here alone)
+
+The lane holds the join at merge 24 (`2aeec9fa90fa`). Read COMMON, your start file, this STATE's NAME FORMS BUILD 7, 8 and 9
+parts, N-132 and every newer entry naming this lane. Scratch is lost: remake a clean worktree outside the repository (`git
+worktree add --detach`, `node_modules` linked) and, for births, a probe through a scratch vitest config (`mergeConfig` of the
+tree's `vite.config.js` imported by path, `mergeConfig` from `node_modules/vite/dist/node/index.js`; `test.dir` the probe's
+folder, `test.include` the probe's file, `setupFiles: []`; the probe imports the tree by a root path it is given and writes to a
+file). THE EDGE GUARD (N-120 point 2 (b)) before a push that changes an import under `src`: 2 of 3 red at this tip, the same
+output as at `ffe9153c4`; add no edge.
+1. UNIT 1 (the ten moved reds, (b), (c), (d)) IS BUILT AND PUSHED save the two of THE STOP. At this tip the files run by name:
+   the eight of the reds, `personRenameAiCopyServerBar` and `nameRowsNorse`: 8 red of 109, of them 4 the base's own (above), the
+   goals figure (119, not retaken), and THE STOP's two (C dp-metropolis-98; CN2). Build what the chair rules on THE STOP first.
+2. THEN THE LATIN-INSPIRED ROW (N-129 point 1 (b); start file 9 point 3): N-18 point 5 as N-23 point 4 amends it, one Rome of
+   the Empire's first two centuries: (b) a noble house is a family name with its branch name, borne by every member, one pair a
+   noble house in a town, no pair a house or a famous man of history bore (the check's five and the first reader's in the
+   guard); (c) a noble house's pair implies nobility and sits with the noble's houses, nothing else does; (d) of the citizen's
+   two-name forms nine in ten bear family name with a third name, one in ten forename with family name, the high outside a
+   noble house half all three; (e) no emperor's grant as a form ("Aurelius", "Flavius" plain family names); (f) no trade form;
+   (g) a woman: the family name's feminine with a third name's feminine, one in four the family name alone, no man's third name
+   in "-a" given to a woman; (h) the humble: one name with "son of" or "daughter of" (non-citizens), one name alone; the unfree
+   one name alone, never "son of"; (i) the mark of a generation as ruled, "Hostus" and "Mamercus" not forenames, "Vibius" a
+   family name only. With it N-23 point 5 and the newest entry that names the culture; the given names from `PEOPLES.tsv`'s own
+   entries (this STATE's NAME FORMS BUILD 8 RESUME PLAN point 4 (a) to (e) are the readings any row follows). Its moved reds:
+   grep the tests for the culture's names, run each file found by name on a clean worktree and on the tree; the pins as N-96
+   and N-132 point 2 (a) sign them; dp-thorp-1163 is a Latin-inspired birth that holds unit 3's shape.
+3. THEN, one culture a commit, only a row that closes whole: the Arabic-, the Steppe- (the Mongols' one list), the
+   South-Asian-, the Mesoamerican-inspired (the Nahua), as start file 9 point 4 words them; where the record leaves a rule open,
+   a STOP by message. NOT THIS LANE'S: the Celtic-, the Slavic- and the Greek-inspired (NAME FORMS B), the East-Asian-inspired.
