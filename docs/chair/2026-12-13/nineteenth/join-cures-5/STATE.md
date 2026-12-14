@@ -636,7 +636,7 @@ artifact, or the button says why not.
   the exact replay. The red case and the argument were taken out of the tree again, the landing file's sha256 equal to its
   base (`c78b5778cf4c`): an arm is not pushed without its cure.
 
-## POINT 3, RULED AT 10:24 UTC AND BUILT (`24bc5facff`)
+## POINT 3, RULED AT 10:24 UTC AND BUILT (`24bc5facff`; the option's key in the action's typed options `21f2f4349a`, after the push hook's type ratchet refused the first push)
 
 RULED by the chair (10:24 UTC), a narrow form of (A), neither (B) nor (C): THE EXACT REPLAY ROLLS WHAT ITS BIRTH ROLLED.
 Built: `src/lib/generationIntent.js` declares one option under the sample fork's intent, `FORK_PRIORITIES_ROLLED`, with its
@@ -679,7 +679,7 @@ SIGNED BY THE SEAT (N-96), point 3:
    10:14 UTC above), then this section.
 2. BUILT: unit 1 (the merge of the join after merge 33, `e5267ecde3`), unit 2 (`5b56898931`), unit 3 (classed; none other
    unclaimed). Gates at `e5c5f08e28`: 167 / 167, 1,113 / 1,113, lint 0 errors and 40 warnings.
-3. OPEN, IN THE CHAIR'S ORDER: (i) POINT 3: BUILT (`24bc5facff`), nothing owed. (ii) POINT 1: take the HistoryFounding row
+3. OPEN, IN THE CHAIR'S ORDER: (i) POINT 3: BUILT (`24bc5facff`, `21f2f4349a`), nothing owed. (ii) POINT 1: take the HistoryFounding row
    out of `tests/lint/.prose-numerics-baseline.json` (184 to 183), run `tests/lint/proseNumerics.test.js` by name (the
    identity case green, the other three the base's), list it SIGNED BY THE CHAIR. (iii) POINT 2: the live head's word, the
    PENDING row struck, pins re-aimed, listed FOR THE OWNER and FOR THE JOINER; the edge guard by name before the push.
