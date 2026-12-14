@@ -276,8 +276,7 @@ function cardsOf(s, kind) {
     if (star === path.length - 1) { out.push(...bucketsAt(s, path.slice(0, star)).flat()); continue; }
     for (const owner of listAt(s, path.slice(0, star))) out.push(...listAt(owner, path.slice(star + 1)));
   }
-  return out;
-}
+  return out; }
 
 /**
  * The record lists held under a record's keys (the defence profile's buckets).
@@ -317,8 +316,7 @@ function dropHookKeys(v) {
     if (HOOK_KEY_RE.test(k)) continue;
     out[k] = dropHookKeys(c);
   }
-  return out;
-}
+  return out; }
 
 /** @param {Rec} s @param {string} key @returns {Rec|null} */
 function recAt(s, key) {
@@ -428,8 +426,7 @@ export function parseVeilAddress(address) {
     if (k <= 0 || k === tail.length - 1) return null;
     return { type: 'field', kind, id: tail.slice(0, k), field: tail.slice(k + 1) };
   }
-  return null;
-}
+  return null; }
 
 /**
  * May this address enter the hidden set? Groupings must be registered; card addresses
@@ -701,8 +698,7 @@ export function applyVeil(publicSettlement, veil) {
     if (p.type === 'class') {
       if (!classes.has(p.kind)) classes.set(p.kind, new Set());
       /** @type {Set<string>} */ (classes.get(p.kind)).add(p.field);
-      continue;
-    }
+      continue; }
     if (p.type === 'field') {
       if (!fields.has(p.kind)) fields.set(p.kind, new Map());
       const byId = /** @type {Map<string, Set<string>>} */ (fields.get(p.kind));
@@ -856,8 +852,7 @@ export function applyVeil(publicSettlement, veil) {
 
   markVeiled(s, [...groupings].sort());
   VEILED_HOUSES.set(s, Object.freeze(hiddenHouses.flatMap(h => [str(h.name), str(h.id)]).filter(Boolean)));
-  return s;
-}
+  return s; }
 
 /**
  * Each hideable BLOCK whose display the public prose projection (`data.publicProse`, see
@@ -947,8 +942,7 @@ function chronicleTimeOf(e) {
     const at = typeof v === 'string' ? Date.parse(v) : typeof v === 'number' ? v : NaN;
     if (Number.isFinite(at)) return at;
   }
-  return NaN;
-}
+  return NaN; }
 
 /**
  * LL-15 (6n): THE PUBLIC CHRONICLE as the page may print it. The server answers the LIVE event
@@ -1071,8 +1065,7 @@ export function writeShareVeil(memberOverrides, deltas, mode = {}) {
     snapshot: mode.snapshot !== undefined ? mode.snapshot : prior.snapshot,
   });
   out[VEIL_OVERRIDE_KEY] = { v: VEIL_VERSION, deltas: rest, ...next };
-  return out;
-}
+  return out; }
 
 // ── SNAPSHOT OR LIVE (X-24) ─────────────────────────────────────────────────────────
 // SNAPSHOT (the default) freezes the public copy at export, with its time; the reader
@@ -1104,8 +1097,7 @@ export function clampShareMode(raw) {
     try { size = JSON.stringify(raw.snapshot).length; } catch { /* unserialisable: dropped */ }
     if (size <= VEIL_LIMITS.snapshotMaxChars) out.snapshot = raw.snapshot;
   }
-  return out;
-}
+  return out; }
 
 /**
  * Read a share's mode record. `mode` is null for a share exported before X-24 (the reader
@@ -1332,8 +1324,7 @@ export function curateModelFor(publicSettlement, deltas) {
         });
         if (!whole && !eyes.length) return [];
         return [{ kind, id, name, whole, eyes }];
-      });
-    });
+      }); });
     const switches = sec.switches.filter(([address]) => usable.has(address)).map(([address, label]) => {
       const e = { ...eye(address), label };
       note(e, `${label}: hidden for everyone`);
@@ -1377,8 +1368,7 @@ function withVeilMarksOf(from, to) {
   if (groupings) VEILED_GROUPINGS.set(to, groupings);
   const houses = VEILED_HOUSES.get(from);
   if (houses) VEILED_HOUSES.set(to, houses);
-  return to;
-}
+  return to; }
 import { withholdStringsNamingHiddenHouses } from './veilWithheld.js'; // VEIL-CURE: at the end, so no cited line moves
 import { institutionHouseLabel } from './institutionDisplayName.js'; // VEIL-CURE, likewise
 
