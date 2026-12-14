@@ -241,8 +241,11 @@ describe('K12-S32: THE TEXT ARM SKIPS THE HOMES THAT SAY BY ID THEY MEAN HIM (a 
     // each form of his name follows him: the full bracketed name, and (since FAITH-CURE D-4 re-dealt this town's ties: Saburo
     // Lin's edge) the bracket's later possessive, "Masao Deng the warehouse factor's", which K12-S3 reads as his
     const POSSESSIVE = "Masao Deng the warehouse factor's";
-    expect(mine(rec).some((/** @type {any} */ e) => e.description.includes(POSSESSIVE)), 'the premise: an edge of his holds the possessive form').toBe(true);
-    expect(mine(out).map((/** @type {any} */ e) => e.description), 'his keyed edges follow him').toEqual(mine(rec).map((/** @type {any} */ e) => e.description.split(FACTOR).join('Masao Deng').split(POSSESSIVE).join("Masao Deng's")));
+    // re-aimed (JOIN CURES 7, 2026-12-14, row J): the staple's births (merge 15) re-dealt this town's ties again, and the
+    // possessive now prints in his edge's tension (Saburo Lin's), not its description: the edge's two sentences are read
+    /** an edge's own sentences @param {any} e */ const said = (e) => [e.description, e.tension || ''].join('\n');
+    expect(mine(rec).some((/** @type {any} */ e) => said(e).includes(POSSESSIVE)), 'the premise: an edge of his holds the possessive form').toBe(true);
+    expect(mine(out).map(said), 'his keyed edges follow him').toEqual(mine(rec).map((/** @type {any} */ e) => said(e).split(FACTOR).join('Masao Deng').split(POSSESSIVE).join("Masao Deng's")));
   });
   it('a hit OUTSIDE his keyed homes still refuses: the same town with his old name in a sentence that names him by no id', () => {
     const rec = clone(born.town2); const P = rec.npcs[0].name;
