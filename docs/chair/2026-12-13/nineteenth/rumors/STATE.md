@@ -120,6 +120,11 @@ OLD BESIDE NEW, every visible line changed (the owner's to strike):
   change, green after; one plant (the old keyed order of sources) reds the first, taken out, the sha256 equal. The test
   of no repeat was green at the base's births and holds the guarantee now built.
 
+## UNIT 5, THE LIFTING'S MEASURE: SENT TO THE CHAIR BY MESSAGE (03:59 UTC), nothing built
+
+Done before unit 4, as the start file orders while PEOPLE VOICES 2 is not closed. Its particulars are in the message
+alone. The chair rules the lifting after the veil stands.
+
 ## FOR THE OWNER'S SIGNING
 
 - `RUMORS_TUNING` (new, draft): countByTier thorp 2, hamlet 3, village 4, town 6, city 8, metropolis 10 (default 4);
@@ -143,5 +148,14 @@ OLD BESIDE NEW, every visible line changed (the owner's to strike):
 
 ## RESUME PLAN
 
-Unit 4 (the whisper, after PEOPLE VOICES 2's close is named),
-5 (the lifting's measure, by message), then the close, as the start file lists them.
+1. Fetch the record; read the chair's entries newer than 03:50 UTC on 2026-12-14 that name RUMORS 1: the ruling on the
+   device ceiling (the kept stop) binds first; build it before any lower unit.
+2. Unit 4, the whisper, once the chair names PEOPLE VOICES 2's close (`lane/people-voices-2-2026-12-14`): merge it once
+   (a conflict that cannot keep both sides is a STOP); read its STATE's part FOR RUMORS 1 and take the bonds through its
+   one door into the set's sources; then the ground `whisper` in the voices' plan, red first, one plant (a whisper in the
+   mouth of the seat's head is refused); the bar holds the top alone (N-108 point 1 (a)); about one card in twelve, a
+   tuning value; the speaker's reason from the record; four versions by disposition, five lines a pool.
+3. The close: STATE whole; `RUMORS.md` FOR THE OWNER (every line of every pool, four sample towns with every rumor, six
+   whispering cards, the tuning values old beside new, FOR THE JOINER, what was not built); `RUMORS 1 BUILT <sha>`.
+   The scratch scripts that printed the samples are lost with the container: `rumorWords.js :: townRumorWordsOf` over
+   births `hxd-<tier>-<i>` makes them again.
