@@ -11,8 +11,8 @@ The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbw
 |---|---|---|
 | 1 | THE BASE | DONE 09:37 UTC: `npm ci` 0; the three push gates 0 (lint 0 errors, 40 warnings, the base's) |
 | 2 | THE SMALL ROWS (a) to (g) | BUILT, pushed `98f77f90ea` |
-| 3 | THE REFERENCE'S SHUT DOORS | BUILT, this push |
-| 4 | THE PILLS (9 entries in `src/copy/sectionHelp.js`) | owed |
+| 3 | THE REFERENCE'S SHUT DOORS | BUILT, pushed `30b52d6536` |
+| 4 | THE PILLS (9 entries in `src/copy/sectionHelp.js`) | BUILT, this push (no line moved; one case more) |
 | 5 | THE GUIDE'S OWN REWRITE (5 sections, 8 sub-heads, 20 steps, the living world's file) | owed |
 | 6 | THE GUARD | owed; built before the line whatever else is not |
 
@@ -74,6 +74,22 @@ The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbw
   same body line for line at `efa3ccd37`). The edge guard `engineCoreLazyEdge` GREEN; the search index is read by the
   Compendium's lazy pages only (`seoCompendium.js` does not import it): no first-paint byte moves.
 
+## UNIT 4: THE PILLS (words; one sitting)
+
+- THE COUNT: every pill a person can open is an `InfoPill`, handed its text at 18 places in `src` (outside the look's
+  samples): 14 hand a `SECTION_HELP.<key>` directly, and 4 are the two wrappers passing on the `pill`/`help` a section
+  head is handed. All read one of the nine entries of `src/copy/sectionHelp.js`. The landing's "waypoint" labels are not pills (no "?", no text to open).
+- READ, EACH: none speaks of the page, a part of the screen or the machinery (the test's own word list green); none is
+  over two sentences; none only repeats its heading ("Who holds power and how firmly." under "Who runs this
+  settlement?" adds "how firmly"; the rest add more). NONE MOVES; none goes; none is added (OLD-NEW, unit 4).
+- ONE CASE MORE in `tests/copy/sectionHelp.test.js`: NO PILL HOLDS MORE THAN TWO SENTENCES, read where a pill is handed
+  its words: every `InfoPill` text and every `pill`/`help` a section head passes is one of the nine (whose two-sentence
+  cap the per-entry arm holds), or the two wrappers' own pass-through. Green, 13 of 13. RED BY A PLANT: the Power tab's
+  pill handed "Who holds power. How firmly they hold it. And who would take it.": red; taken out, sha256 equal
+  (`46fd7944...d8f8`). A LIMIT, named: the scan reads a JSX tag up to its first `>`, so a pill handed inside a head whose
+  earlier attribute holds a `>` is not counted (one today, the Economics tab's supply chains head, handed
+  `SECTION_HELP.supplyChains`); the per-entry cap still holds its words.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -110,6 +126,7 @@ The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbw
 | `src/components/organic/samples/look/LookRail.jsx` | two copies (2 (e)) |
 | `src/pdf/lib/format.js`, `src/pdf/sections/Overview.jsx`, `src/pdf/sections/EconomicsTrade.jsx`, `tests/pdf/foodFiguresEverySurface.test.jsx`, `tests/lint/chartProportionCensus.walker.test.js` | E9 |
 | `src/pdf/sections/Institutions.jsx` | E13 |
+| `tests/copy/sectionHelp.test.js` | unit 4: one case |
 | `src/lib/underDevelopmentOperations.js` (new), `src/components/compendium/RegistryHubs.jsx`, `src/components/compendium/CompendiumDashboard.jsx`, `src/domain/compendium/searchIndex.js`, `src/components/howto/AboutManifesto.jsx`, `public/sitemap.xml`, `tests/components/compendiumShutDoorOperations.test.jsx` (new), `tests/ui/compendiumHubs.test.jsx`, `tests/lib/doorsCuresSearchLines.test.js` | unit 3 |
 | `src/components/settlement/eventComposer/EventComposerCorruptionFields.jsx`, `EventComposerRelationshipExtras.jsx`, `applyOutcome.js` | 2 (g) |
 
@@ -135,6 +152,6 @@ page names "How it was made" (PLAIN DOSSIER's row; not changed by this seat): fo
    `lane/chair-2026-11-08`), `prompts/START-PLAIN-LAST-1.txt` there with what it takes by pointer, the chair's entries
    from N-128 on that name PLAIN LAST or this lane, this file and OLD-NEW.md.
 2. The lane's tip is the base; the base's reds are listed under unit 2 (COMMON point 16 (d)).
-3. Units 2 and 3 are built. Next: 4 (the pills), 5 (the Guide), 6 (the guard), as the start file has them; unit 6
-   before the line whatever else is not.
+3. Units 2, 3 and 4 are built. Next: 5 (the Guide), 6 (the guard), as the start file has them; unit 6 before the
+   line whatever else is not.
 4. NOT YOURS UNTIL THE CHAIR'S WORD: the seven sentences on what a share shows, hides or copies (PLAIN REST 1's STATE).

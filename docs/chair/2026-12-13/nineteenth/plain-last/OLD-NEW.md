@@ -78,3 +78,23 @@ While a door is shut, its operations do not print in the Compendium; they come b
 | the Compendium's A to Z and its search | every operation's name | the 78 |
 | the About page, "How it works" | The operation registry lists all 158 operations the simulator can perform, ... | The operation registry lists all 78 operations the simulator can perform, ... |
 | outside the site: the sitemap and the baked pages | 80 entry pages of the shut doors' operations | (not listed, not baked) |
+
+## UNIT 4: THE PILLS
+
+Nine pills a person can open, each one of the nine lines below; every "?" on a working surface is handed one of them.
+Each read against the owner's word (one generic line, two sentences at most, never of the page, plain direct words,
+the fewest that serve): NONE MOVES. None speaks of the page, of a part of the screen or of the machinery; none is
+longer than two sentences; none only repeats its heading. No pill is added: no working surface lost an instruction a
+person cannot do without at that very spot (the instructions the plain lanes took went to the Guide, unit 5).
+
+| pill | its line (unchanged) |
+|---|---|
+| Systems Health | Safety, viability and defense. As judged at the first survey. |
+| Tensions & Conflicts | Who is at odds with whom, and how badly. |
+| Foundations | What is holding up and what is under strain. |
+| Institutions | Each institution: what it is, who it backs, what it offers. |
+| Services | What can be bought or hired here, and what is short. |
+| Supply chains | What is made here and what it depends on. |
+| Power | Who holds power and how firmly. |
+| Relationships | The settlement's ties, inside and with its neighbours. |
+| NPCs | The people worth knowing and what each one holds. |
