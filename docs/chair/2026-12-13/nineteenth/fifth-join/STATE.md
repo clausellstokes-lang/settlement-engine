@@ -1,5 +1,53 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 8: STATE (kept current at every push; FIFTH JOIN 7's, 6's, 5's, 4's, 3's, 2's and 1's sections below are left as they were)
+
+`git rev-parse HEAD` at seating: 70ef5a9c20969d01295aa7f899184c132b7a87cc, equal letter for letter to the lane read by name.
+Seat: FIFTH JOIN 8, the joiner seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
+Session: session_01FbPLbegTv46emUS32okvXH. Seated at 10:13 UTC on 2026-12-14 (N-128 point 6 (b), N-129 point 3).
+Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-FIFTH-JOIN-8.txt` on the record at `ce9e396ab3bc`, sha256
+`495b66a5f9124318f5b68132146a0afa76fb923acac5d0b63a46ce8a087aba7d`, checked at seating. THE ORDER, typed by the chair after
+point 10 of the seating message: merge 35 (the voices' lane at `344a6acd544c`, N-128 point 4), merge 36 (the join's
+cures' lane at `1eab5248f7d0`, N-128 point 3), each at the sha named; after every merge the edge guard by name; this seat
+cures nothing.
+
+## STEP 1, THE BASE (10:13 to 10:14 UTC)
+
+The checkout unshallowed whole; `npm ci` exit 0. By COMMON point 16 (d) the base is FIFTH JOIN 7's: ratchet 167 / 167,
+strict 1,113 / 1,113, lint 0 errors and 40 warnings. The two lanes read by name at 10:13 UTC: the voices' lane EQUAL to
+the sha named; the join's cures' lane HAS MOVED to `e5c5f08e2832` (JOIN CURES 9 writing it): the named sha, an ancestor
+of that tip, is merged.
+
+## MEASURED BEFORE THEY WERE BEGUN (10:13 UTC), `git merge-tree`, no write
+
+| n | lane at the sha named | merge base | ahead | the lane's files | changed by both sides and differing | conflicts |
+|---|---|---|---|---|---|---|
+| 35 | voices', `344a6acd544c` | `1794a457beb1` | 8 | 22 | 8 (the lane's STATE, `P1-person-lines.tsv`, `R1-rumor-lines.tsv`, `rumorLines.js`, `saidLines.js`, `voicesLines.test.js`, `rumorWords.test.js`, `stablePickIds.baseline.json`) | NONE |
+| 36 | join's cures', `1eab5248f7d0` | `97f42cac3ad0` | 12 | 6 | 2 (`presumedThings.widened.register.json`, `personRenameGuardWide.test.js`) | NONE, against the tip and again against merge 35's commit |
+
+## THE TABLE OF MERGES (FIFTH JOIN 8)
+
+| n | lane | sha merged | merge commit | conflicts | the lane's own tests | the hook's gates |
+|---|---|---|---|---|---|---|
+| 35 | PEOPLE VOICES 5's and 6's, `lane/people-voices-2-2026-12-14` (CLOSED; named at seating; N-128 point 4) | `344a6acd544c3a0737479943f5637ddd32614443` (read by name at 10:13 UTC: equal) | `c7642ac0db5b9beb67d5b00503f44c62cd1ad87f` | NONE; the tree equals git's own merge (`077dccf6c939`); the lock file equal; the hook's `eslint --fix` moved nothing. THE TWO GENERATED FILES both sides changed, checked against their generators on the merged tree: `node scripts/gen-rumor-lines.mjs --check` exit 0; `convert-person-lines.mjs` (106 pools, 530 lines) writes `saidLines.js` byte for byte equal. Its part FOR THE JOINER (PEOPLE VOICES 5 and 6) read: no file under `src/domain` or `src/components` from unit 6, no import | 38 files by name, 10:15 to 10:21 UTC: the edge guard; the 4 test files the merge changes; the lane's own list (PEOPLE VOICES 4's RESUME PLAN: the 14 under `tests/domain/voices`, `security/voicesVeil`, the 7 components, the 6 lint walkers, `ui/peopleRollProves`); the callers' scan; `noLegacyFactionReaders.walker`; the two that read every test file: 30 green, 8 red (13 cases of 538). THE EDGE GUARD GREEN, 3 of 3: NO EDGE ADDED. CURED BY THE MERGE: `houseNameCallers.scan` whole (red at the first parent by `src/domain/rumors/rumorWords.js` alone, merge 34's one red left). The 8 red files run alone at the first parent `70ef5a9c2096` in a scratch worktree (10:21 to 10:27 UTC): 13 failed there too, EVERY FAILING CASE AND BODY LINE EQUAL (150 lines compared): THE BASE'S, each as an earlier table classes it: `tuningRegister.walker` 6, `voicePlan` the liar 1, `peopleRollProves` 1, `presumedThings` ARM 1 (merge 31's nine rows; merge 36 brings their bank), `styleLaw` 1 (merge 33's two dead allowances), the anchors walker 1, `noLegacyFactionReaders` 1, `presumptionClasses.walker` 1. NO RED OF THE LANE, NONE OF THE MEETING. NO BIRTH MOVES: the lane changes the wording of quotes and a rumor's note, and a rumor's naming of a house through the door | at the push of this commit |
+
+## RESUME PLAN (FIFTH JOIN 8; kept current)
+
+1. A full clone (`git fetch --unshallow origin`), `npm ci`. This tip's gates are the successor's base.
+2. MADE: merge 35, the voices' lane at `344a6acd544c`.
+3. NEXT: merge 36, `lane/join-cures-5-2026-12-14` at `1eab5248f7d0ffe130787ddfd777a4c1c8f190b5` (JOIN CURES 8's close),
+   never at the lane's tip (JOIN CURES 9 writes it beyond). Measured clean against merge 35's commit. Its part FOR THE
+   JOINER (JOIN CURES 7 and 8): the nine rows of the widened register under the made file's entry; the ONE LIST case of
+   `personRenameGuardWide` reads `said(e)`; the key `cardsOf.js:420`.
+   NOT NAMED until the chair says so: the cures' lane beyond that sha; the houses' names' rows' lane beyond merge 34 and
+   its second lane; the pairing's lane; the last plain seat's lane; the name forms' two lanes; the veil's lane; the
+   frame's switch (only by an entry that says the owner gave his word). N-117 point 3 (b) and N-119 point 5 hold the
+   members signed for the packet manifest's three rows, letter for letter.
+4. AFTER EVERY MERGE (N-120 point 2 (b)): `tests/architecture/engineCoreLazyEdge.test.js` by name, and say whether the
+   merge ADDED an edge; where it did, a build and `node --max-old-space-size=6144 scripts/boot-smoke.mjs --dist <dir>`.
+5. A red named by no table is run alone at the first parent in a scratch worktree outside the repository, bodies compared.
+6. THE PROGRAM MAY GO ON FROM ANOTHER ACCOUNT (N-113 point 1 (a)): a successor there starts from this STATE alone.
+
 # FIFTH JOIN 7: STATE (kept current at every push; FIFTH JOIN 6's, 5's, 4's, 3's, 2's and 1's sections below are left as they were)
 
 `git rev-parse HEAD` at seating: 388a09122bca7529661a89b969fe6025c466df67, equal letter for letter to the lane read by name.
