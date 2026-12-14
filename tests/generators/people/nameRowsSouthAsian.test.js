@@ -11,6 +11,10 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as P from '../../../src/data/people/nameFormPoolsSouthAsian.js';
 import { NAMING_DATA } from '../../../src/data/namingData.js';
+import * as maker from '../../../src/generators/people/nameMaker.js';
+import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
+import { readNameParts } from '../../../src/data/people/nameParts.js';
+import { familyNameOf } from '../../../src/domain/voices/roots.js';
 
 const LISTS = NAMING_DATA.south_asian;
 /** NAMES CHECK 1's Indo-Aryan entries that stand (at `b046a89f8cde`), with N-125 point 4's six of a tale. */
@@ -84,10 +88,128 @@ describe('the South-Asian-inspired pools: each pool holds its own kind', () => {
     expect(P.SOUTH_ASIAN_POOLS.fathers).toBe(MEN);
     expect(P.SOUTH_ASIAN_POOLS.devi).toEqual({ ending: 'devi', share: 1 / 4 });
   });
-  it('nothing reads the pools yet: the only importer is this guard (the row joins in its second push)', () => {
+  it('the row alone reads the pools: the only importer under src is the table of rows (the row\'s second push)', () => {
     /** @param {string} dir @returns {string[]} */
     const walk = (dir) => readdirSync(dir).flatMap((f) => { const p = join(dir, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
     const readers = walk('src').filter((f) => /\.(m?js|jsx|ts|tsx)$/.test(f) && readFileSync(f, 'utf8').includes('nameFormPoolsSouthAsian'));
-    expect(readers.filter((f) => !f.endsWith('nameFormPoolsSouthAsian.js'))).toEqual([]);
+    expect(readers.filter((f) => !f.endsWith('nameFormPoolsSouthAsian.js'))).toEqual([join('src', 'data', 'people', 'nameFormRows.js')]);
+  });
+});
+
+/**
+ * THE ROW WIRED (NAME FORMS D 1, the row's second push): THE GUARANTEE'S CASES. A person bears a given name of the row's pools and
+ * no family name, with one part in plain English: "son of" or "daughter of" a man of the men's pool, "the" and the card's own
+ * trade, "from" a village of the halves, "of" a seat, or nothing. The noble and the ruler bear "of" a seat, a lady her given
+ * name in "-devi"; no other woman bears "-devi" as a mark of rank. No mark of a generation and no number. Every name reads back
+ * to its first word as its given name; the later mention is the given name; the family's reader reads a father's form as today.
+ */
+const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'south_asian', gender: 'male', given: 'Arjun', second: 'Sharma', value: 0.5, id: 'npc_x', tier: 'town', ...over });
+const many = (/** @type {number} */ n, /** @type {(i: number) => Record<string, any>} */ over) => Array.from({ length: n }, (_, i) => make({ id: `s${i}`, value: (i * 7919) % 10007 / 10007, ...over(i) }));
+const ROW = NAME_FORM_ROWS.south_asian;
+const STANDINGS = /** @type {Array<[string, Record<string, any>]>} */ ([
+  ['country', { tier: 'thorp' }], ['country', { tier: 'town', title: 'the miller' }], ['middling', { tier: 'city', title: 'the guild master' }],
+  ['middling', { tier: 'city', title: 'the master weaver' }], ['high', { tier: 'city', title: 'the castellan' }],
+  ['servant', { houseKey: "Lord's reeve" }], ['noble', { houseKey: 'Noble governor' }], ['sovereign', { houseKey: 'Royal seat' }],
+]);
+const SECONDS = new Set(LISTS.surnames.filter((w) => !MOVED_GIVENS.includes(w)));
+const devi = (/** @type {string} */ g) => (g.endsWith('devi') ? g : `${g}devi`);
+const VILLAGES = maker.formedCompounds(P.SOUTH_ASIAN_POOLS, 'origin');
+/** @param {string} name @param {string} sex @returns {{ given: string, part: string | null, rest: string | null }} the name taken apart by its own pools */
+function partsOf(name, sex) {
+  const m = /^(\S+)(?: (son of|daughter of|the|from|of) (.+))?$/.exec(name);
+  expect(m, name).toBeTruthy();
+  const given = /** @type {RegExpExecArray} */ (m)[1];
+  const pool = sex === 'female' ? WOMEN : MEN;
+  expect(pool.includes(given) || (sex === 'female' && pool.map(devi).includes(given)), name).toBe(true);
+  return { given, part: /** @type {RegExpExecArray} */ (m)[2] || null, rest: /** @type {RegExpExecArray} */ (m)[3] || null };
+}
+
+describe('the South-Asian-inspired row, wired: the guarantee', () => {
+  it('the row stands in the table and reads the pools', () => {
+    expect(ROW).toBeTruthy();
+    expect(ROW.pools).toBe(P.SOUTH_ASIAN_POOLS);
+  });
+  it('a given name of the row\'s pools and no family name: one plain part, of its own kind, or none; no mark, no number', () => {
+    for (const [, over] of STANDINGS) {
+      for (const sex of ['male', 'female']) {
+        for (const { name, form } of many(400, () => ({ gender: sex, ...over }))) {
+          const { given, part, rest } = partsOf(name, sex);
+          if (form === 'alone') expect(part, name).toBe(null);
+          if (form === 'father') { expect(part, name).toBe(sex === 'female' ? 'daughter of' : 'son of'); expect(MEN, name).toContain(rest); expect(rest, name).not.toBe(given); }
+          if (form === 'trade') { expect(part, name).toBe('the'); expect(rest, name).toBe(P.SOUTH_ASIAN_TRADE_OF[over.title]); }
+          if (form === 'from') { expect(part, name).toBe('from'); expect(VILLAGES, name).toContain(rest); }
+          if (form === 'house') { expect(part, name).toBe('of'); expect(maker.formedCompounds(P.SOUTH_ASIAN_POOLS, 'seat'), name).toContain(rest); }
+          expect(name.split(' ').filter((w) => SECONDS.has(w)), name).toEqual([]);
+          expect(name, name).not.toMatch(/\b[IVX]+$|the Younger|the Elder/);
+        }
+      }
+    }
+  });
+  it('the noble and the ruler bear "of" a seat, a lady her given name in "-devi"; the noble power\'s card its power\'s seat; the high a quarter', () => {
+    for (const over of [{ houseKey: 'Noble governor' }, { houseKey: 'Royal seat' }]) {
+      for (const { name, form } of many(500, () => ({ gender: 'female', ...over }))) { expect(form, name).toBe('house'); expect(name.split(' ')[0], name).toMatch(/devi$/); }
+      for (const { form } of many(500, () => ({ gender: 'male', ...over }))) expect(form).toBe('house');
+    }
+    expect(make({ houseKey: 'Noble governor', noblePower: 'the Raja', seat: 'Navapura' }).name).toMatch(/ of Navapura$/);
+    const high = many(4000, () => ({ tier: 'city', title: 'the castellan' }));
+    const houses = high.filter((x) => x.form === 'house').length / high.length;
+    expect(houses).toBeGreaterThan(0.2);
+    expect(houses).toBeLessThan(0.3);
+    for (const [standing, over] of STANDINGS) {
+      if (['noble', 'sovereign', 'high'].includes(standing)) continue;
+      for (const { form } of many(500, () => over)) expect(form).not.toBe('house');
+    }
+  });
+  it('"-devi" is no mark of rank: about one woman in four of any other standing bears it', () => {
+    const women = many(4000, () => ({ gender: 'female', tier: 'city', title: 'the guild master' }));
+    const share = women.filter((x) => x.name.split(' ')[0].endsWith('devi') && !WOMEN.includes(x.name.split(' ')[0])).length / women.length;
+    expect(share).toBeGreaterThan(0.18);
+    expect(share).toBeLessThan(0.3);
+    for (const { name } of many(500, () => ({ gender: 'male', tier: 'city' }))) expect(name.split(' ')[0]).not.toMatch(/devi$/);
+  });
+  it('the one name alone is the countryfolk\'s half, never a name of fewer than four letters, a famous whole name or a given name borne alone', () => {
+    const thorp = many(4000, () => ({ tier: 'thorp' }));
+    const alone = thorp.filter((x) => x.form === 'alone');
+    // the half is of the men whose given name may stand alone (the guard's own are never drawn alone)
+    const free = thorp.filter((x) => { const g = x.name.split(' ')[0]; return g.length >= 4 && !P.SOUTH_ASIAN_FAMOUS_ALONE.includes(g); });
+    expect(alone.length / free.length).toBeGreaterThan(0.42);
+    expect(alone.length / free.length).toBeLessThan(0.58);
+    for (const { name } of alone) { expect(name.length, name).toBeGreaterThanOrEqual(4); expect(P.SOUTH_ASIAN_FAMOUS_ALONE, name).not.toContain(name); }
+    for (const [standing, over] of STANDINGS) if (standing !== 'country') for (const { form } of many(500, () => over)) expect(form).not.toBe('alone');
+    const first = make({ tier: 'thorp', id: 'a0' });
+    const takenGivens = new Set([first.name.split(' ')[0]]);
+    for (const x of many(500, () => ({ tier: 'thorp', takenGivens }))) if (x.form === 'alone') expect(takenGivens.has(x.name)).toBe(false);
+  });
+  it('the trade is the card\'s own, the crafts and the trade alone, never on a veiled card; a village is never the town\'s own name', () => {
+    for (const { form } of many(1000, () => ({ tier: 'city', title: 'the guild master' }))) expect(form).not.toBe('trade');
+    const weavers = many(2000, () => ({ tier: 'city', title: 'the master weaver' }));
+    expect(weavers.filter((x) => x.form === 'trade').length / weavers.length).toBeGreaterThan(0.2);
+    for (const { form } of many(1000, () => ({ tier: 'city', title: 'the master weaver', veiled: true }))) { expect(form).not.toBe('trade'); expect(form).not.toBe('house'); }
+    for (const { name, form } of many(2000, () => ({ tier: 'city', townName: 'Navapura' }))) if (form === 'from') expect(name, name).not.toMatch(/ from Navapura$/);
+  });
+  it('no whole name twice at the draw', () => {
+    const taken = new Set();
+    for (let i = 0; i < 300; i += 1) {
+      const { name } = make({ id: `t${i}`, value: (i * 7919) % 10007 / 10007, tier: 'town', takenNames: taken });
+      expect(taken.has(name.toLowerCase()), name).toBe(false);
+      taken.add(name.toLowerCase());
+    }
+  });
+  it('every name reads back to its first word as its given name, the later mention its given name; the family\'s reader reads a father\'s form as today and a place, a trade or a seat as no family', () => {
+    for (const [, over] of STANDINGS) {
+      for (const sex of ['male', 'female']) {
+        for (const { name, form } of many(500, () => ({ gender: sex, ...over }))) {
+          const parts = readNameParts(name);
+          expect(parts.given, name).toBe(name.split(' ')[0]);
+          if (form === 'alone') { expect(parts.second, name).toBe(null); expect(familyNameOf(name), name).toBe(''); continue; }
+          expect(parts.later, name).toEqual([parts.given]);
+          if (form === 'father') expect(familyNameOf(name), name).toBe(name.split(' ').at(-1));
+          else expect(familyNameOf(name), name).toBe('');
+        }
+      }
+    }
+    expect(familyNameOf('Madhav son of Govind')).toBe('Govind');
+    expect(familyNameOf('Kamala from Navapura')).toBe('');
+    expect(familyNameOf('Vikram of Suryapat')).toBe('');
   });
 });

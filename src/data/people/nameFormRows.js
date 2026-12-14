@@ -20,6 +20,7 @@
 import { GERMANIC_POOLS } from './nameFormPoolsGermanic.js';
 import { NORSE_POOLS } from './nameFormPoolsNorse.js';
 import { LATIN_POOLS } from './nameFormPoolsLatin.js';
+import { SOUTH_ASIAN_POOLS } from './nameFormPoolsSouthAsian.js';
 
 /** The houses whose face is a SOVEREIGN (NAME FORMS MEASURE 1's standings: the ruler of a Royal seat or a Palace). */
 export const SOVEREIGN_HOUSES = Object.freeze(['Royal seat', 'Palace/government complex']);
@@ -177,7 +178,43 @@ const LATIN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ (
 })));
 
 /**
+ * THE SOUTH-ASIAN-INSPIRED ROW (NAME FORMS D 1): NAME FORMS MEASURE 3's table as N-19 point 8 accepted it, N-32 point 5 (b) and
+ * N-34 point 3 amend it, one rule of about 700 to 1250. A given name and no family name; its forms are the row's own
+ * (`nameMaker.js :: plainName`): SA1 `father` "son of" or "daughter of" a man of the men's pool; SA2 `trade` "the" and the card's
+ * own trade's plain word, the crafts and the trade alone, else the father's; SA3 `from` a village of the culture's halves, never
+ * the town's own name; SA4 one name alone, the countryfolk's half, never a famous person's whole name; SA5 `house` "of" the
+ * house's seat, one seat a noble power, and the lady's given name in "-devi" ("-devi" no mark of rank: about one woman in four
+ * of any other standing). No mark of a generation; no number. NOT BUILT: "wife of" (the maker is handed no husband's card, N-19
+ * point 8 (g)); SA6, the cloistered's one religious name (no list stands).
+ */
+const SOUTH_ASIAN_HIGH = Object.freeze({ father: 50, from: 25, house: 25 });
+const SOUTH_ASIAN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  forms: {
+    alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
+    father: { kind: 'father', kin: 'none', later: 'given', before: false },
+    trade: { kind: 'tradeOwn', kin: 'none', later: 'given', before: false },
+    from: { kind: 'origin', kin: 'none', later: 'given', before: false },
+    house: { kind: 'house', kin: 'house', later: 'given', before: false },
+  },
+  standings: {
+    sovereign: { house: 1 },
+    noble: { house: 1 },
+    servant: { father: 70, from: 30 },
+    high: SOUTH_ASIAN_HIGH,
+    bishop: SOUTH_ASIAN_HIGH,
+    middling: { father: 50, trade: 25, from: 25 },
+    country: { father: 80, from: 20 },
+  },
+  alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 2, town: 1 / 2, city: 1 / 2, metropolis: 1 / 2 },
+  womanEnding: 0,
+  marks: [],
+  numbers: { words: [], share: 0 },
+  pools: SOUTH_ASIAN_POOLS,
+  guard: { shorterThan: 4, words: [] },
+})));
+
+/**
  * THE ROWS, BY CULTURE. A culture with no row here is named by today's rule (`npcGenerator.js :: pickFirst`).
  * @type {Readonly<Record<string, NameFormRow>>}
  */
-export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE, latin: LATIN });
+export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE, latin: LATIN, south_asian: SOUTH_ASIAN });

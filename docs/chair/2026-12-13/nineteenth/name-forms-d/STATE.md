@@ -57,6 +57,95 @@ NAMED, NOT BUILT (for the chair at the close): (a) THE RESEARCH'S SEVEN SECOND P
 ONE RELIGIOUS NAME: the record gives no list; recall proposes only famous monks' whole names, which the guard of N-34 point 3
 (d) keeps from being drawn alone. Its pool is not in this push.
 
+## UNIT 2, THE SOUTH-ASIAN-INSPIRED ROW, ITS SECOND PUSH: THE ROW WIRED INTO THE MAKER
+
+- `nameFormRows.js`: THE ROW `south_asian` (forms `father`, `trade`, `from`, `house`, `alone`) and one import line. Weights as
+  NAME FORMS MEASURE 3 tables them: the noble and the ruler `house` (SA5) all; the lord's servants `father` 70, `from` 30; the
+  high and the bishop `father` 50, `from` 25, `house` 25 (a noble house's younger child); the middling `father` 50, `trade` 25
+  (the crafts and the trade alone, else the father's), `from` 25; the countryfolk `father` 40, `from` 10, one name alone 50.
+  No mark of a generation, no number.
+- `nameForms.js :: south_asian`: the particles "son of", "daughter of" (a father), "from", "of" (a place), "the" (a byname),
+  each a plain English phrase. "of" keeps the one reading the shared reader already gives it (a place): no other culture's
+  particle changes, so the later mention is the given name and the possessive the given name's (N-19 point 8 (i), (j)).
+- `nameMaker.js`: ONE BRANCH, `plainName`, taken where the row's pools carry "-devi"; no other culture's path changes. The given
+  name is the row's own, re-picked by the keyed hash (no draw); a father is never the bearer's own name; a village is never the
+  town's own name; the one name alone never for a name of fewer than four letters, a famous person's whole name or a given name
+  the town bears alone; a lady's given name in "-devi", any other woman's about one in four; no whole name twice at the draw.
+- THE GUARANTEE'S CASES (`nameRowsSouthAsian.test.js`, 8 more and the pools' last case re-aimed, 17 in all). RED FIRST at
+  `10888ade24fd` (a clean worktree with the file copied): 9 of 17 red, the 8 new and the re-aimed one. 17 of 17 on the tree.
+  TWO PLANTS: the father's check taken out of the maker reds the forms' case alone; "-devi" left to chance for a lady reds the
+  noble's case alone. Taken out, `nameMaker.js` sha256 `4612b439223bc31a` before and after.
+- THE FAMILY'S READER (`domain/voices/roots.js :: familyNameOf`) PROVEN AMONG THE READERS, unchanged: a father's form gives the
+  father ("Madhav son of Govind" Govind), as today's rule for a father's form; "from", "of" and "the" give no family; one name
+  alone none. Every name's given name is its first word; the later mention is the given name.
+- BIRTHS (`nfd1-<culture>-<size>-<0..2>`, 198, eleven cultures): the other ten cultures' 180 byte for byte; the 18
+  South-Asian-inspired move, the same cards by id; no town's name moves. Over their 511 cards: whole-name namesakes 2 before,
+  none after.
+- THE EDGE GUARD (an import under `src` changed): 2 of 3 red, the same output as at `10888ade24fd`; no edge added.
+
+### WORDS A VISITOR WILL READ: ten people a tier, old beside new (the first South-Asian-inspired birth of each tier, `nfd1-south_asian-<size>-0`)
+
+| tier | card | old | new |
+|---|---|---|---|
+| thorp | the eldest householder | Pankaj Basu | Rajyavardhana son of Yudhisthir |
+| hamlet | the camp overseer | Nirmala Desai | Kumaradevi daughter of Oommen |
+| hamlet | the carpenter | Udayan Dixit | Gautam |
+| hamlet | the collier | Meena Bajaj | Rajyashri daughter of Prasad |
+| village | the boat-headman | Hemant Goswami | Dev son of Anand |
+| village | the priestess | Deepa Joshi | Padmini from Bhagakota |
+| village | the ferryman | Jagdish Kapoor | Vikram from Kamalamangalam |
+| village | the carpenter | Balarama Ghosh | Bhoja son of Ashoka |
+| village | the miller | Malati Kaur | Mohini daughter of Gautam |
+| village | the thatcher | Chandra Chatterjee | Mahipala from Navakudi |
+| village | the bowyer | Mamata Dubey | Tara from Shripat |
+| village | the boatwright | Anand Bhatt | Anand son of Nagabhata |
+| village | the sawyer | Girija Balan | Vijjika daughter of Jayachandra |
+| village | the brewer | Tribhuvan Dutta | Lal son of Govind |
+| town | the senior priestess | Rekha Dixit | Bharatidevi from Rajikheta |
+| town | the wharfinger | Jayanti Das | Mandakini from Jayapuram |
+| town | the lady | Pavithra Roy | Mayanalladevi of Jayavaram |
+| town | the senior craft-guild master | Madhuri Deshpande | Prabhavati from Shrikund |
+| town | the keeper of the sick | Sneha Kumar | Shilabhattarikadevi from Dharmahatta |
+| town | the salt master | Vandana Dutta | Indumati daughter of Kalyan |
+| town | the miller | Bharat Parekh | Uday |
+| town | the watch captain | Santosh Acharya | Kumarapala son of Mohan |
+| town | the garrison commander | Kavya Sahni | Shanti daughter of Aditya |
+| town | the innkeeper | Uday Gupta | Devraj son of Vikram |
+| city | the chief administrator | Diya Kulkarni | Damayanti daughter of Ravi |
+| city | the watch commander | Subramanya Kumar | Devraj son of Yudhisthir |
+| city | the garrison commander | Durga Panda | Leeladevi of Prabhaghatta |
+| city | the network's head | Kaikeyyi Basu | Anuradhadevi daughter of Devraj |
+| city | the lady | Jayanti Kaur | Aditidevi of Devavataka |
+| city | the grove elder | Renuka Balan | Sharada from Nandahatta |
+| city | the senior guild master | Ashoka Kapur | Mahipala from Purinand |
+| city | the company captain | Mohini Chaudhary | Prabhavati daughter of Jayachandra |
+| city | the castellan | Priya Patil | Yashodha daughter of Bharat |
+| city | the senior charter master | Harihara Jain | Rajyavardhana son of Vijay |
+| metropolis | the occupying governor | Rajan Upadhyay | Jayachandra son of Kalyan |
+| metropolis | the garrison commander | Vivek Varma | Kumarapala son of Vijay |
+| metropolis | the exchange master | Santosh Sahu | Harsha from Nandagiri |
+| metropolis | the senior craft-guild master | Devraj Devdas | Vigraharaja son of Kumarapala |
+| metropolis | the senior priestess | Gayatri Mukherjee | Didda daughter of Yudhisthir |
+| metropolis | the chancellor | Laxman Anand | Rajan from Devakuta |
+| metropolis | the senior guild master | Supriya Khanna | Yashodha daughter of Anangapala |
+| metropolis | the watch commander | Nalayani Devdas | Anuradha daughter of Madhav |
+| metropolis | the luxury merchant | Swati Chatterjee | Kamala daughter of Vijay |
+| metropolis | the mint master | Veerendra Naidu | Bharat son of Lal |
+
+### THE MOVED REDS (72 holder files run by name, base `10888ade24fd` beside the tree): 24 red at the base, the base's own; 10 NEW in 6 files
+
+The holders: every test file that names the culture or one of its old second names, the name forms' own tests, the bars of
+NAME FORMS BUILD 10's table. Each new red rests on a South-Asian-inspired birth's old name. HELD, the next work (one commit a
+kind), none cured in this push:
+
+| file | case | what the tree gives | the move |
+|---|---|---|---|
+| `faceHonorificsHolder` | KT1 KEEP, r2r-hamlet-43 | "Mukhiya Indira Chatterjee" no longer born | a name pin of the same card by id (N-96 (a)), if the line is otherwise unchanged |
+| `bar2People2Trade` | KEEP r2r-hamlet-33 | "Chitragupta Acharya and Jyoti Chaudhary trained ..." no longer born | the same |
+| `personRenameHeldForms` | K12-S2 and four K12-S4 rows, V dp-village-99 | the premise "Tukaram Kapoor" (and the sentences naming the person) not found | re-picked by the file's own rule, as N-137 point 3 ruled `savedBeforeNorseM98` |
+| `personRenameReachesSentences` | K12, V dp-village-99; K12-S1, the reader's 36 renames | "two people of one base" not found; 44 renames for 36 | the premise re-picked by the file's own rule; the count re-pinned where it is the seat's to sign |
+| `councilSeatsOfTheKind` | D-4 (b), one seat changes | the seated names moved ("Priya Basu" among them) | a name pin of the same seats by id (N-96 (a)) |
+
 ## SIGNED BY THE SEAT (N-96) (NAME FORMS D 1)
 
 | file | old | new | cause |
@@ -66,31 +155,41 @@ ONE RELIGIOUS NAME: the record gives no list; recall proposes only famous monks'
 | `nameFormPoolsSouthAsian.js` | (none) | "Sharada" stands for "Sharda" | the research's FOR THE BUILDER names them one name; its convention keeps the full Sanskrit form |
 | `nameFormPoolsSouthAsian.js` | (none) | every research entry never drawn alone | N-125 point 4 (a): the guard keeps a name one famous person bore whole from being drawn alone; each was found as a king's, a queen's or a poet's |
 | `nameFormPoolsSouthAsian.js` | (none) | the list's spellings kept ("Govind", "Madhav") | one spelling a name; no entry of the people is spelt two ways in the pools |
+| `nameFormRows.js` | (none) | the countryfolk's one name alone at a half at every tier | NAME FORMS MEASURE 3's table, which N-19 point 8 accepts for this culture, gives SA4 at half of the countryfolk with no tier's share; the newer, culture's own reading |
+| `nameForms.js` | (none) | "of" read as a place, as the shared reader already reads it | the one reading that changes no other culture's particle; the noble's seat is then no family to the family's reader (named below) |
+| `nameMaker.js` | (none) | "wife of" not built | the maker is handed no husband's card; N-19 point 8 (g) prints it only where he is one |
+| `nameRowsSouthAsian.test.js` | "nothing reads the pools yet" | "the row alone reads the pools" | the row's second push, as the first push's plan named |
 
 ## FOR THE ONE WHO MERGES THE LANES (start file B-1's (d), read for this lane), current at this push
 
 - FILES OUTSIDE DOCS: `src/data/people/nameFormPoolsSouthAsian.js` (new, this lane's alone);
   `tests/generators/people/nameRowsSouthAsian.test.js` (new, this lane's alone).
-- HUNKS IN FILES THE LANES SHARE: none yet. The second push will add, in the Latin-inspired row's form: in
-  `nameFormRows.js`, one import line and one row `south_asian` beside `latin` in `NAME_FORM_ROWS`; in `nameMaker.js`, the
-  fewest lines for the forms the row needs; in `nameForms.js`, the row's particles.
-- PINS BOTH LANES MAY MOVE: none yet.
+- FILES OUTSIDE DOCS AT THE SECOND PUSH: `src/data/people/nameFormRows.js`, `src/data/people/nameForms.js`,
+  `src/generators/people/nameMaker.js` (shared); the two new files above (this lane's alone).
+- HUNKS IN FILES THE LANES SHARE, each in the Latin-inspired row's form: `nameFormRows.js`: one import line after the Latin
+  import; the block `SOUTH_ASIAN_HIGH` and `SOUTH_ASIAN` before "THE ROWS, BY CULTURE"; `south_asian: SOUTH_ASIAN` added to
+  `NAME_FORM_ROWS`. `nameForms.js`: the block `south_asian` before `greek`. `nameMaker.js`: one line after the Latin branch's
+  line in `makeName` (`if (row.pools.devi) return plainName(...)`); the function `plainName` before `townNamesOf`.
+- PINS BOTH LANES MAY MOVE: none moved. The ten new reds above rest on this culture's towns alone.
+- NAMED, NOT BUILT: the noble house's seat reads as no family (the shared "of" is a place); a culture's own reading of "of"
+  needs a reader that knows the culture, which the one reader of the string does not.
 
 ## RESUME PLAN (NAME FORMS D 1's, current: a successor starts here alone)
 
 Read COMMON, the start file D-1 and what it names, this STATE, and every entry of the record newer than N-140 that names this
 seat or lane. Scratch is lost: `npm ci`; run tests by name through `sh scripts/gate-tail.sh`.
 1. UNIT 1, THE SOUTH-ASIAN-INSPIRED ROW'S FIRST PUSH (the pools as data with their guard), IS BUILT AND PUSHED; no birth moves.
-2. NEXT, THE ROW'S SECOND PUSH: the row `south_asian` in `nameFormRows.js` reading `nameFormPoolsSouthAsian.js`, as NAME FORMS
-   MEASURE 3's table (SA1 to SA5; SA6 waits, above) and N-19 point 8 (a) to (k), N-32 point 5 (b) and N-34 point 3 (d) rule
-   it: the father's form "son of" or "daughter of" a man of the men's pool; "wife of" only where the husband is a card of the
-   town (N-19 point 8 (g)), else "daughter of"; the trade "the" + the title's plain word, crafts and trade alone, else the
-   father's; "from" + a village of the places, never the town's own name; the one name alone of the countryfolk (half, by the
-   table), never for a name of fewer than four letters nor a famous one; the noble "of" + the house's seat, one seat a noble
-   power; the lady's given name in "-devi", and "-devi" on about one woman in four of any other standing; no mark of a
-   generation, no number. Shares: the measure's table by standing. The particles join `nameForms.js :: south_asian`. The
-   guarantee's cases red first (as `nameRowsLatin.test.js`), the family's reader (`domain/voices/roots.js :: familyNameOf`)
-   proven (a father's, a place's and a trade's part read as no family), ten people a tier old beside new, the moved reds
-   re-pinned where they are the seat's to sign (N-132 point 2 (a) for the bar's count); the edge guard by name before the push.
-   The guard's last case ("nothing reads the pools yet") is re-aimed in that push, signed by the seat.
-3. THEN THE MESOAMERICAN-INSPIRED ROW (the Nahua), in two pushes the same way. NOT THIS LANE'S: every other culture's row.
+   UNIT 2, THE ROW WIRED (the second push), IS BUILT AND PUSHED. ITS TEN MOVED REDS (the table above) ARE THE NEXT WORK, one
+   commit a kind: the two name pins of a KEEP line (`faceHonorificsHolder` KT1, `bar2People2Trade` r2r-hamlet-33) and the
+   council's seats (`councilSeatsOfTheKind` D-4 (b)), each the same card by id, signed under N-96 (a) if the line is otherwise
+   unchanged; the premises of V dp-village-99 in `personRenameHeldForms` and `personRenameReachesSentences` re-picked by each
+   file's own rule (as N-137 point 3 ruled `savedBeforeNorseM98`), or held for the chair with their lines. Run the six files by
+   name at the tree and at `10888ade24fd` first. The probe of births: a scratch vitest config (`mergeConfig` of the tree's
+   `vite.config.js` by path; `test.dir` the probe's folder; `setupFiles: []`) whose probe imports the tree by a root path and
+   writes `nfd1-<culture>-<size>-<i>` births to a file.
+2. THEN THE MESOAMERICAN-INSPIRED ROW (the Nahua), in two pushes the same way: N-19 point 8 (c) and (e), N-34 point 3 (d),
+   NAME FORMS MEASURE 3's Mesoamerican section, NAMES CHECK B's Nahua list (`lane/names-check-b-2026-12-14`); one block a town,
+   read from what the town stores (N-19 point 8 (c): if nothing stored can carry it, a STOP before building). The Maya are not
+   built (N-125 point 1 (d)).
+3. FOR THE CHAIR AT THE CLOSE: the named-not-built of unit 1 (the seven royal houses; SA6) and of unit 2 ("wife of"; the seat no
+   family). NOT THIS LANE'S: every other culture's row.
