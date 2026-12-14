@@ -6,6 +6,20 @@ record at `595d93ebcd05`, sha256 `d914794bf347f56516eaa4d1fcd489f24ab0dbc56cff18
 TAB: Institutions. Read on the record since seating: T-23 to T-25 (T-25 point 2 (a) rules the cure built here; point 3 the
 first paint's raw bytes).
 
+## TABS SWITCH D 2 (the successor; seated 23:24 UTC 2026-12-14; session session_01ACmDYWSAZHuKhXCvZswo5c)
+
+Start file `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-D-2.txt` on the record at `7ed08194b991`, sha256
+`6325abea5bf51b21fae506b616d955edf70d2b85dfb5685b48241f8c51d05c1e`, checked at seating. Read on the record: T-19, T-21
+point 6, T-25 points 2 and 3, T-27 point 1, T-28.
+
+- UNIT 1, THE BASE (CONFIRMED, 23:24 to 23:33 UTC): the lane's tip read by name, `c9c3b2e5f0ff`, equal to the seating
+  message; unshallowed; `npm ci` 0. Gates: type ratchet 0, strict domain 0, lint 0 errors and 40 warnings. The tab's guards
+  by name (`institutionsRollProves`, `institutionsTabSwitch`, `organicHousesTowns`, `houseDescEyeClosed`,
+  `houseDescReadCensus`): 19 of 22 green; the 3 reds are the base's own as STEP 1 below classes them.
+- UNIT 2, THE PICTURES (CONFIRMED, 23:33 to 23:40 UTC): four pairs under `pictures/` with `pictures/OLD-NEW.md`, OLD at the
+  join's tip `374158f6fd`, NEW at this lane's tip; the maker's page and the players' page at 1366 and 390; every picture
+  looked at; no console error on the eight pages; nothing the old tab did is missing.
+
 ## STEP 1, THE BASE (CONFIRMED, 22:12 to 22:29 UTC)
 
 The base read by name, letter for letter equal; the checkout unshallowed; `npm ci` exit 0. THE THREE GATES: type ratchet 0,
@@ -111,7 +125,7 @@ card. Every description a reader's roll prints goes through the tab's own `insti
 ## NOT BUILT, BY NAME
 
 - UNIT 4: the security folder by name, every file; the page's own tests by name; `tests/lint` whole against the base's titles.
-- UNIT 5: THE PICTURES, old beside new.
+- (UNIT 5, THE PICTURES: BUILT by TABS SWITCH D 2, see above.)
 
 ## RESUME PLAN (a successor, on this account or another, starts here alone)
 
@@ -122,10 +136,13 @@ card. Every description a reader's roll prints goes through the tab's own `insti
    `tests/components/dossierPhoneFloorAllViews.test.jsx`, the search results' tests); `tests/lint` whole against the base's
    titles (run it whole in a clean worktree at the base too). A security case red here and green at the base is handled by
    T-19 point 2 (d) and T-25 point 2 before anything else is pushed.
-3. UNIT 5: the pictures, as the pointer's unit 4 words them, of the Institutions tab, OLD at 374158f6fd, NEW at this tip:
+3. DONE BY TABS SWITCH D 2 (`pictures/`). Was: UNIT 5: the pictures, as the pointer's unit 4 words them, of the Institutions tab, OLD at 374158f6fd, NEW at this tip:
    one born village and one born city by seed; the maker's saved page, the player view, a shared page; 1440 and 390 wide;
    the rail open. A scratch harness (never committed) served by each tree's own Vite, mounting `SettlementDossierHero` and
    `PublicDossierView` with the real store and a configured stand-in of the hosted client (`tests/ui/lookPatternGuard.js ::
    supabaseStub` is the shape); the page opened at `#sf-group-systems` then `#sf-tab-institutions`. Files under
    `docs/chair/2026-12-14/twentieth/switch-tabs-d/pictures/` with `OLD-NEW.md`.
-4. Close: this file's sections current; the close line `TABS SWITCH D 1 BUILT <sha>`.
+4. TABS SWITCH D 2's unit 3, if not yet pushed: in `tests/security/houseDescReadCensus.test.js` the `why` of the row keyed
+   `src/components/new/tabs/institutionsView.js institutionDescription` is worded as what the file is now; its key and count
+   do not move (T-28 point 1).
+5. Close: this file's sections current; the close line `TABS SWITCH D 2 BUILT <sha>`.
