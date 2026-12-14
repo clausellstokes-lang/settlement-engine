@@ -131,3 +131,31 @@ export const LATIN_GROUNDS = Object.freeze({
   Onesimus: 'a public slave or freedman of Rome (the inscriptions of the city)',
   Philippus: 'the same',
 });
+
+/**
+ * THE POOLS AS THE ROW READS THEM (NAME FORMS BUILD 10, the row's second push). `roman` tells the maker the row's forms are its
+ * own (`nameMaker.js :: romanName`). `forbiddenPairs`, lower-case: every pair of history and every great family's pair, a man's
+ * and a woman's, which no name but a noble house's may end in. A great family's pair is the row's "seat" (one to a noble power
+ * of a town, by the maker's one rule of seats): its words are the pairs whole, with no ending.
+ */
+const GREAT_PAIRS = LATIN_GREAT_FAMILIES.map((g) => `${g.family} ${g.branch}`);
+export const LATIN_POOLS = Object.freeze({
+  roman: true,
+  forenames: LATIN_FORENAMES,
+  families: LATIN_FAMILY_NAMES,
+  thirds: LATIN_THIRD_NAMES,
+  thirdsWomen: LATIN_THIRD_NAMES_WOMEN,
+  great: LATIN_GREAT_FAMILIES,
+  singleMen: LATIN_SINGLE_MEN,
+  singleWomen: LATIN_SINGLE_WOMEN,
+  /** one woman in four bears the family name alone, the older way, at every standing (N-23 point 4 (g)) */
+  womanFamilyAlone: 1 / 4,
+  forbiddenPairs: Object.freeze([...LATIN_PAIRS_OF_HISTORY, ...GREAT_PAIRS,
+    ...LATIN_GREAT_FAMILIES.filter((g) => g.woman).map((g) => `${g.family.replace(/ius$/, 'ia')} ${g.woman}`)].map((x) => x.toLowerCase())),
+  tradeOf: Object.freeze({}),
+  officeOf: Object.freeze({}),
+  originPrefixes: Object.freeze([]),
+  originEndings: Object.freeze([]),
+  seatPrefixes: Object.freeze(GREAT_PAIRS),
+  seatEndings: Object.freeze(['']),
+});

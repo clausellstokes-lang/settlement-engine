@@ -1643,6 +1643,94 @@ Corvus (Claudia Corva), Sulpicius Falco, Caecilius Pansa, Servilius Macer, Juniu
 Postumius Cordus (Postumia Corda). THE GUARD LIST OF PAIRS OF HISTORY: the check's five and 64 houses and famous people the seat
 recalls, a list of exclusion only (no name enters a pool by it).
 
+## UNIT 2, THE LATIN-INSPIRED ROW, ITS SECOND PUSH: THE ROW WIRED INTO THE MAKER
+
+- `nameFormRows.js`: THE ROW `latin` (forms `everyday`, `citizen`, `three`, `humble`, `alone`, `house`; one more form kind,
+  `roman`, in the type). Weights: middling `everyday` 58.5, `citizen` 6.5, `humble` 5 (the measure's L1 and L2 at nine to one,
+  L5 kept, L3 and L4 out); the high and the bishop the same with `three` 70 (half); the countryfolk `everyday` 31.5, `citizen`
+  3.5, `humble` 35, with the one name alone by tier as N-18 point 3 (c) words it (thorp and hamlet a half, village a third, town
+  a fifth, city and metropolis a tenth); `servant` one name alone always; the noble and the ruler a great family's pair. "the
+  Younger" one man in twenty-five; no number.
+- `nameFormPoolsLatin.js`: `LATIN_POOLS`, the pools as the row reads them, with `forbiddenPairs` (every pair of history, every
+  great family's pair, a man's and a woman's, lower-case) and the great families' pairs as the row's seats (one to a noble power
+  of a town, by the maker's one rule of seats).
+- `nameMaker.js`: ONE BRANCH, `romanName`, taken where the row's pools say `roman`; no other culture's path changes. A woman bears
+  no forename; a non-noble name never ends in a forbidden pair (re-picked within its pool); no whole name twice at the draw; a
+  noble card the power does not hold bears a pair no earlier card bears.
+- THE GUARANTEE'S CASES (`nameRowsLatin.test.js`, 9 more, 20 in all). RED FIRST at `a62be841` (a clean worktree with the file
+  copied): 7 of the 9 red; two hold there already, the readers' (today's names read back the same way, which is the case's point)
+  and the veiled card's (vacuous with no row). 20 of 20 on the tree. TWO PLANTS: the forbidden-pair check taken out of the maker
+  reds the pairs' case alone; the servant set to `humble` reds the servant's case alone. Taken out, sha256 `nameMaker.js`
+  `7966c1b173c07594` and `nameFormRows.js` `e0c96788267a6879` before and after.
+- THE FAMILY'S READER (`domain/voices/roots.js :: familyNameOf`) PROVEN AMONG THE READERS, unchanged: it reads the new forms by
+  today's rule, the last word ("Gaius Cornelius Rufus" Rufus, "Cornelia Rufa" Rufa), the humble's father ("Felix son of Primus"
+  Primus), and nothing of a one-word name; every name's given name is its first word.
+- BIRTHS (`nf10-<culture>-<size>-<0..2>`, 198, eleven cultures): the other ten cultures' 180 byte for byte; the 18
+  Latin-inspired move, the same cards by id; no town's name moves. Over their 552 cards: whole-name namesakes 4 before, none
+  after; no name ends in a forbidden pair but a noble's.
+- THE EDGE GUARD (an import under `src` changed): 2 of 3 red, the same output as at `a62be841`; no edge added.
+
+### WORDS A VISITOR WILL READ: ten people a tier, old beside new (the first Latin-inspired birth of each tier, `nf10-latin-<size>-0`)
+
+| tier | card | old | new |
+|---|---|---|---|
+| thorp | the head shepherd | Laberia Brutus | Valeria Rufa |
+| hamlet | the mine captain | Aemilia Varro | Felicia |
+| hamlet | the peat-master | Sempronia Severus | Prima |
+| hamlet | the carpenter | Portia Gallus | Livia Tuberta |
+| hamlet | the militia captain | Grata Bassus (the militia captain) | Horatia |
+| hamlet | the charter master | Grata Bassus (the charter master) | Tertia daughter of Zoilus |
+| hamlet | the hedge wizard | Cara Silanus | Laberia Laevina |
+| village | the boat-headman | Denter Laenas | Helvius Dentatus |
+| village | the priestess | Walpurga Calvus | Domitia |
+| village | the ferryman | Vibius Cicero | Zosimus son of Donatus |
+| village | the miller | Galeria Celer | Plinia Gemina |
+| village | the lodge master | Strabo Gratus | Caecilius Caepio |
+| village | the boatwright | Isidora Maximus | Horatia Laevina |
+| town | the senior guild master | Celer Plancus | Servilius Pansa |
+| town | the wharfinger | Munatia Pulvillus | Domitia Marcella |
+| town | the senior craft-guild master | Valeria Crispus | Fulvia |
+| town | the bloc's speaker | Torquatus Strabo | Vergilius Denter |
+| town | the granary keeper | Zona Ursus | Sempronia |
+| town | the warehouse factor | Corvus Celer | Aurelius Vetus |
+| town | the master weaver | Horatius Maximus | Galerius Celer |
+| town | the bowyer | Metellus Maximus | Horatius Laevinus |
+| town | the tailor | Laevinus Aquila | Helvius Falco |
+| town | the watch captain | Moderatus Moderatus | Maesius Tubertus |
+| city | the senior craft-guild master | Lavinia Balbus | Aemilia Juliana |
+| city | the garrison commander | Felicia Nero | Junia |
+| city | the lord | Laenas Lateranus | Decimus Cornelius Geminus |
+| city | the lady | Walpurga Laenas | Fabia |
+| city | the fuller | Jovianus Cicero | Flavius Pansa |
+| city | the chief magistrate | Domitia Serranus | Aelia Calvina |
+| city | the watch commander | Decima Nasica | Cassia Figula |
+| city | the mine captain | Cassia Paullus | Nasidia |
+| city | the senior guild master | Hostus Falco | Maesius Gratus |
+| city | the castellan | Egeria Gallus | Trebia Plotina |
+| metropolis | the senior guild master | Macrina Celer | Domitia Corva |
+| metropolis | the senior craft-guild master | Cornelia Corvinus | Helvia Marcella |
+| metropolis | the garrison commander | Lavinia Sabinus | Nonia Laevina |
+| metropolis | the exchange master | Decius Vetus | Valerius Albinus |
+| metropolis | the senior priest | Vetus Orestes | Vipsanius Calvinus |
+| metropolis | the network's head | Aelius Orestes | Communis son of Zosimus |
+| metropolis | the guild archmage | Vipsania Barba | Gratidia |
+| metropolis | the investigator | Baebia Scaeva | Decia |
+| metropolis | the postmaster | Valens Flavius | Eburius Afer |
+| metropolis | the master of granaries | Tertia Hostus | Flavia Corda |
+
+### THE MOVED REDS (46 holder files run by name, base `a62be841` beside the tree): 22 red at the base, the base's own; 8 NEW
+
+| file | case | what the tree gives | the move |
+|---|---|---|---|
+| `personRenameAiCopyBar` | the bracketed people | 178 (was 190) | RE-PIN, SIGNED BY THE CHAIR IN ADVANCE (N-132 point 2 (a)); the floor stays more than 150 |
+| `personRenameAiCopyServerBar` | (1) the bracketed people; (4) the put-back | 178 (190); 177 (189) | the same |
+| `personRenameAiCopyServerBar` | the addendum, V dp-city-5 ("Messalina ...") | its premise is not found in the born town | HELD: as `savedBeforeNorseM98` was ruled (N-137 point 3), or re-picked by the file's own rule |
+| `personRenameGuard` | CUT-3, the grove elder, no namesake | the premise moved | HELD: re-pick by the file's own rule |
+| `tailCrisisBatch3` | a KEEP sibling prints | 1 of 2 KEEP cases fails | HELD: read |
+| `tonightConcreteFirst` | soak1k-78 | "Geta Aquila" now "Felix son of Onesimus" | HELD: a name pin if the same card by id (N-96 (a)) |
+| `holderTitleForms` | KEEP, a holder of the face's own sex | one row now listed | HELD: read |
+| `namesInSentences.walker` | CN2 | "Vipsania has begun to count the debt Galeria Laeva owes among Vipsania's assets" (r2s-politically_fractured-village-0): a woman of one name, the family name alone, named twice in one sentence | HELD, A SURPRISE FOR THE CHAIR: a one-word whole name printed again where its later mention is itself |
+
 ## SIGNED BY THE SEAT (N-96) (NAME FORMS BUILD 10)
 
 | file | old | new | cause |
@@ -1651,6 +1739,9 @@ recalls, a list of exclusion only (no name enters a pool by it).
 | `nameFormPoolsLatin.js` | (none) | the twelve great families' pairs | authored pairs of pooled names, none of history by the guard list (N-96 (b)) |
 | `nameFormPoolsLatin.js` | (none) | "Statius" and "Pius" held out | in "-ius" each reads as a family name; the cheaper of two honest readings |
 | `nameRowsLatin.test.js` | (none) | the "-ia" rule on the women's third names alone | a woman's single name ("Tertia") stands alone, where "-ia" marks no family |
+| `nameFormRows.js` | (none) | the row's weights: the measure's L1 and L2 at nine to one, L5 kept, L3 and L4 out, the rest in proportion; the high half all three | N-23 point 4 (c), (d), (e), (f) read on the measure's table; the cheaper honest reading |
+| `nameMaker.js` | (none) | a noble card the power does not hold (a lady, a governor) bears a great family of its own, not the power's | a Roman wife kept her own family name; one pair to a noble house holds by the maker's one rule of seats |
+| `nameMaker.js` | (none) | the humble's father is a man's single name; a humble woman's own name of the women's six | the measure's L5; the women's six are thin (named in the RESUME PLAN) |
 
 ## RESUME PLAN (NAME FORMS BUILD 10's, current: a successor starts here alone)
 
@@ -1659,7 +1750,10 @@ parts, N-138 point 4 and every newer entry naming this lane. Scratch is lost: re
 for births, a probe through a scratch vitest config, as NAME FORMS BUILD 9's RESUME PLAN words it. THE EDGE GUARD (N-120 point 2
 (b)) before a push that changes an import under `src`: 2 of 3 red at `ffe9153c4`, the same output expected; add no edge.
 1. UNIT 1, THE LATIN-INSPIRED ROW'S FIRST PUSH (the pools as data with their guard), IS BUILT AND PUSHED; no birth moves.
-2. THE ROW'S SECOND PUSH: the row `latin` in `nameFormRows.js` reading `nameFormPoolsLatin.js`, wired by the maker as N-23 point 4
+   UNIT 2, THE ROW WIRED (the second push), IS BUILT AND PUSHED. ITS EIGHT MOVED REDS (the table above) are the next work, one
+   commit a kind: the two bar files' counts by N-132 point 2 (a); the name pin; the premises re-picked by each file's own rule;
+   CN2 to the chair as a surprise. Then the RESUME PLAN's point 3.
+2. (BUILT, as unit 2 above; kept for the record) THE ROW'S SECOND PUSH: the row `latin` in `nameFormRows.js` reading `nameFormPoolsLatin.js`, wired by the maker as N-23 point 4
    (a) to (j) and N-138 point 4 (a) rule it: a man's forename from the forenames, a woman's "given" the feminine of a family
    name; nine in ten of the citizen's two names a family name with a third name, one in ten a forename with a family name; of
    the high outside a noble house half all three; a woman the feminine family name with a feminine third name, one in four the

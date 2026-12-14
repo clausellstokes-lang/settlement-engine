@@ -211,6 +211,7 @@ export function makeName(input, rows = NAME_FORM_ROWS) {
   const tier = String(input.tier || 'town');
   const at = (/** @type {string} */ label) => keyed(input.value, input.id, label);
   const standing = standingOf(input);
+  if (row.pools.roman) return romanName(row, input, standing, tier, rows); // the Latin-inspired row's own forms (NAME FORMS BUILD 10)
   const female = input.gender === 'female';
   // THE ROW'S OWN GIVEN NAMES (the Norse-inspired): re-picked from the people's pool by the keyed hash, no draw
   const given = row.pools.givens ? pickAt(row.pools.givens[female ? 'female' : 'male'], at('given')) : input.given;
@@ -265,6 +266,76 @@ export function makeName(input, rows = NAME_FORM_ROWS) {
     if (!taken.has(candidate.toLowerCase())) return { name: candidate, form };
   }
   return { name: name || todaysName(input), form };
+}
+
+/**
+ * THE LATIN-INSPIRED ROW'S NAME (NAME FORMS BUILD 10; N-23 point 4 and N-138 point 4 (a)): its forms are not a given name with
+ * a second part, so the row reads its own pools here. A citizen bears a family name with a third name ("Antonius Balbus"), one
+ * in ten a forename with a family name ("Gaius Terentius"); of the high, half all three. A woman bears her family name's
+ * feminine with a feminine third name ("Domitia Crispa"), one in four the family name alone; never a forename. The noble
+ * standing and the ruler bear a great family's pair, one to a noble house in a town ("Lucius Aemilius Calvus", "Aemilia
+ * Calva"); no other name is a great family's pair, and no name is a pair of history. The humble bear one name with "son of" or
+ * "daughter of"; the standing `servant` one name alone, never "son of", and no owner's name; the countryfolk's one name alone
+ * by the town's size. "the Younger" on a man, rarely; no number; no grant form; no trade form.
+ * @param {NameFormRow} row @param {NameInput} input @param {string} standing @param {string} tier
+ * @param {Readonly<Record<string, NameFormRow>>} rows
+ * @returns {{ name: string, form: string }}
+ */
+function romanName(row, input, standing, tier, rows) {
+  const at = (/** @type {string} */ label) => keyed(input.value, input.id, label);
+  const p = row.pools;
+  const female = input.gender === 'female';
+  const taken = input.takenNames || new Set();
+  const weights = weightsOf(row, standing, tier);
+  const share = standing === 'country' ? Number(row.alone[tier] || 0) : 0;
+  if (share > 0) {
+    const total = Object.values(weights).reduce((a, b) => a + b, 0);
+    for (const key of Object.keys(weights)) weights[key] *= 1 - share;
+    weights.alone = (weights.alone || 0) + total * share;
+  }
+  const entries = Object.entries(weights).filter(([, v]) => v > 0);
+  const sum = entries.reduce((a, [, v]) => a + v, 0);
+  let roll = at('form') * sum;
+  let form = entries[entries.length - 1][0];
+  for (const [key, v] of entries) { if (roll < v) { form = key; break; } roll -= v; }
+  const feminine = (/** @type {string} */ family) => family.replace(/ius$/, 'ia');
+  const mark = !female && row.marks.find((m) => m.standings.includes(standing) && at(`mark:${m.mark}`) < m.share);
+  const marked = (/** @type {string} */ name) => (mark ? `${name} ${mark.mark}` : name);
+  if (form === 'house') {
+    // the noble power's card bears its power's pair (handed); any other bearer a pair no power of the town and no earlier card bears
+    const held = new Set(input.heldSeats || []);
+    for (const g of p.great) {
+      const pair = `${g.family} ${g.branch}`;
+      const hers = `${feminine(g.family)}${g.woman ? ` ${g.woman}` : ''}`.toLowerCase();
+      if ([...taken].some((n) => n.endsWith(pair.toLowerCase()) || (g.woman && n === hers))) held.add(pair);
+    }
+    const seatKey = String(input.id);
+    const seat = input.seat || seatsFor(input.culture, [seatKey], rows, held, input.birth).get(seatKey) || `${p.great[0].family} ${p.great[0].branch}`;
+    const g = p.great.find((x) => `${x.family} ${x.branch}` === seat) || p.great[0];
+    if (female) return { name: `${feminine(g.family)}${g.woman ? ` ${g.woman}` : ''}`, form };
+    return { name: marked(`${pickAt(p.forenames, at('forename'))} ${seat}`), form };
+  }
+  const singles = female ? p.singleWomen : p.singleMen;
+  /** @type {string | null} */ let first = null;
+  for (let k = 0; k < 24; k += 1) {
+    const pick = (/** @type {ReadonlyArray<string>} */ list, /** @type {string} */ label) => pickAt(list, at(k ? `${label}:${k}` : label));
+    let name;
+    if (form === 'alone') name = pick(singles, 'single');
+    else if (form === 'humble') name = `${pick(singles, 'single')} ${female ? 'daughter of' : 'son of'} ${pick(p.singleMen, 'father')}`;
+    else {
+      const family = pick(p.families, 'family');
+      if (female) name = at(k ? `woman-alone:${k}` : 'woman-alone') < p.womanFamilyAlone ? feminine(family) : `${feminine(family)} ${pick(p.thirdsWomen, 'third')}`;
+      else if (form === 'citizen') name = `${pick(p.forenames, 'forename')} ${family}`;
+      else if (form === 'three') name = `${pick(p.forenames, 'forename')} ${family} ${pick(p.thirds, 'third')}`;
+      else name = `${family} ${pick(p.thirds, 'third')}`;
+      const low = ` ${name.toLowerCase()}`;
+      if (p.forbiddenPairs.some((/** @type {string} */ pair) => low.endsWith(` ${pair}`))) continue;
+      if (form !== 'alone' && form !== 'humble') name = marked(name);
+    }
+    first = first || name;
+    if (!taken.has(name.toLowerCase()) && (form !== 'alone' || !input.takenGivens?.has(name))) return { name, form };
+  }
+  return { name: first || todaysName(input), form };
 }
 
 /**

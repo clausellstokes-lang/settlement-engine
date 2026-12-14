@@ -19,6 +19,7 @@
  */
 import { GERMANIC_POOLS } from './nameFormPoolsGermanic.js';
 import { NORSE_POOLS } from './nameFormPoolsNorse.js';
+import { LATIN_POOLS } from './nameFormPoolsLatin.js';
 
 /** The houses whose face is a SOVEREIGN (NAME FORMS MEASURE 1's standings: the ruler of a Royal seat or a Palace). */
 export const SOVEREIGN_HOUSES = Object.freeze(['Royal seat', 'Palace/government complex']);
@@ -46,7 +47,7 @@ export const VILLAGE_LAND = Object.freeze([...LAND_AND_LOW_CRAFTS, 'the head she
   'the wildfowler', 'the thatcher', 'the peat-reeve', 'the carpenter', 'the smith', 'the maltster', 'the alewife',
   'the fishmonger', 'the boat-headman', 'the camp foreman', 'the headman', 'the village elder', 'the eldest']);
 
-/** @typedef {'alone' | 'tradeOwn' | 'tradeInherited' | 'father' | 'mother' | 'origin' | 'dwelling' | 'nickname' | 'byname' | 'tradeOrigin' | 'house' | 'sovereign' | 'office'} FormKind */
+/** @typedef {'alone' | 'roman' | 'tradeOwn' | 'tradeInherited' | 'father' | 'mother' | 'origin' | 'dwelling' | 'nickname' | 'byname' | 'tradeOrigin' | 'house' | 'sovereign' | 'office'} FormKind */
 /** @typedef {{ kind: FormKind, kin: 'second' | 'stem' | 'house' | 'none', later: 'second' | 'house' | 'given' | 'whole', before: boolean, woman?: 'in' }} FormColumns */
 /** @typedef {Record<string, number> & { mix?: string, house?: number, houseTiers?: string[] }} StandingWeights */
 /**
@@ -137,7 +138,46 @@ const NORSE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ (
 })));
 
 /**
+ * THE LATIN-INSPIRED ROW (NAME FORMS BUILD 10): NAME FORMS MEASURE 1's table as N-18 point 5 accepted it and N-23 point 4 amends
+ * it, one Rome of the Empire's first two centuries; N-138 point 4 (a). Its forms are the row's own (`roman`: the maker reads them
+ * from the pools, `nameMaker.js :: romanName`): `everyday` a family name with a third name, `citizen` a forename with a family
+ * name, nine to one (N-23 point 4 (d)); `three` all three, half of the high; `humble` one name with "son of" or "daughter of";
+ * `alone` one name alone, the countryfolk's by the town's size (N-18 point 3 (c)) and THE STANDING `servant` always (N-138 point
+ * 4 (a) (i): never "son of"); `house` a great family's pair, the noble's and the ruler's (no number). The measure's shares less
+ * the grant's and the trade's forms (N-23 point 4 (e), (f)) and the high's quarter of a great family (N-23 point 4 (c)), the
+ * rest kept in proportion. A woman's form is the maker's: her family name's feminine with a feminine third name, one in four the
+ * family name alone; never a forename.
+ */
+const LATIN_MIDDLING = Object.freeze({ everyday: 58.5, citizen: 6.5, humble: 5 });
+const LATIN_HIGH = Object.freeze({ three: 70, everyday: 58.5, citizen: 6.5, humble: 5 }); // all three half, the rest as the middling's
+const LATIN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  forms: {
+    alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
+    humble: { kind: 'father', kin: 'none', later: 'given', before: false },
+    everyday: { kind: 'roman', kin: 'second', later: 'second', before: false },
+    citizen: { kind: 'roman', kin: 'second', later: 'second', before: false },
+    three: { kind: 'roman', kin: 'second', later: 'second', before: false },
+    house: { kind: 'house', kin: 'house', later: 'second', before: false },
+  },
+  standings: {
+    sovereign: { house: 1 },
+    noble: { house: 1 },
+    servant: { alone: 1 },
+    high: LATIN_HIGH,
+    bishop: LATIN_HIGH,
+    middling: LATIN_MIDDLING,
+    country: { everyday: 31.5, citizen: 3.5, humble: 35 },
+  },
+  alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 },
+  womanEnding: 0,
+  marks: [{ mark: 'the Younger', share: 1 / 25, standings: ['country', 'middling', 'high', 'bishop', 'noble'], sex: 'male' }],
+  numbers: { words: [], share: 0 },
+  pools: LATIN_POOLS,
+  guard: { shorterThan: 0, words: [] },
+})));
+
+/**
  * THE ROWS, BY CULTURE. A culture with no row here is named by today's rule (`npcGenerator.js :: pickFirst`).
  * @type {Readonly<Record<string, NameFormRow>>}
  */
-export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE });
+export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE, latin: LATIN });

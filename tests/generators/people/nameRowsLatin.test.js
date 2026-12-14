@@ -9,6 +9,10 @@
 import { describe, expect, it } from 'vitest';
 import * as P from '../../../src/data/people/nameFormPoolsLatin.js';
 import { NAMING_DATA } from '../../../src/data/namingData.js';
+import * as maker from '../../../src/generators/people/nameMaker.js';
+import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
+import { readNameParts } from '../../../src/data/people/nameParts.js';
+import { familyNameOf } from '../../../src/domain/voices/roots.js';
 
 const LISTS = NAMING_DATA.latin;
 /** NAME FORMS CHECK 1's five pairs that the first table's pools rebuild (N-23 point 4 (b)). */
@@ -95,5 +99,139 @@ describe('the Latin-inspired pools: no authored name without its ground; nothing
   });
   it('no name the record marks stands in a pool', () => {
     for (const n of MARKED) expect(ALL, n).not.toContain(n);
+  });
+});
+
+/**
+ * THE ROW WIRED (NAME FORMS BUILD 10, the row's second push): THE GUARANTEE'S CASES. A woman bears no forename: her family name's
+ * feminine with a feminine third name, one in four the family name alone. A citizen bears a family name with a third name nine
+ * in ten, a forename with a family name one in ten; of the high, half all three. The noble standing and the ruler bear a great
+ * family's pair, and no other name ends in one; no name is a pair of history. The humble bear one name with "son of" or
+ * "daughter of"; the standing `servant` one name alone, never "son of". No number, no grant form, no trade form. Every name reads
+ * back to its first word as its given name, and the family's reader reads the new forms as it reads today's.
+ */
+const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'latin', gender: 'male', given: 'Marcus', second: 'Varro', value: 0.5, id: 'npc_x', tier: 'town', ...over });
+const many = (/** @type {number} */ n, /** @type {(i: number) => Record<string, any>} */ over) => Array.from({ length: n }, (_, i) => make({ id: `l${i}`, value: (i * 7919) % 10007 / 10007, ...over(i) }));
+const ROW = NAME_FORM_ROWS.latin;
+const STANDINGS = /** @type {Array<[string, Record<string, any>]>} */ ([
+  ['country', { tier: 'thorp' }], ['country', { tier: 'town', title: 'the miller' }], ['middling', { tier: 'city', title: 'the guild master' }],
+  ['high', { tier: 'city', title: 'the abbot' }], ['bishop', { tier: 'city', title: 'the bishop' }], ['servant', { houseKey: "Lord's reeve" }],
+  ['noble', { houseKey: 'Noble governor' }], ['sovereign', { houseKey: 'Royal seat' }],
+]);
+const endsInPair = (/** @type {string} */ name) => (ROW?.pools?.forbiddenPairs || []).some((/** @type {string} */ pair) => ` ${name.toLowerCase()}`.endsWith(` ${pair}`));
+
+describe('the Latin-inspired row, wired: the guarantee', () => {
+  it('the row stands in the table and reads the pools', () => {
+    expect(ROW).toBeTruthy();
+    expect(ROW.pools).toBe(P.LATIN_POOLS);
+  });
+  it('a woman bears no forename: her family name\'s feminine, with a feminine third name or, one in four, alone', () => {
+    let alone = 0; let all = 0;
+    for (const [standing, over] of STANDINGS) {
+      if (['servant', 'noble', 'sovereign'].includes(standing)) continue;
+      for (const { name, form } of many(2000, () => ({ gender: 'female', ...over }))) {
+        const words = name.split(' ');
+        expect(P.LATIN_FORENAMES, name).not.toContain(words[0]);
+        if (form === 'humble' || form === 'alone') continue;
+        all += 1;
+        expect(P.LATIN_FAMILY_NAMES.map(feminine), name).toContain(words[0]);
+        if (words.length === 1) alone += 1;
+        else { expect(words.length, name).toBe(2); expect(P.LATIN_THIRD_NAMES_WOMEN, name).toContain(words[1]); }
+      }
+    }
+    expect(alone / all).toBeGreaterThan(0.2);
+    expect(alone / all).toBeLessThan(0.3);
+  });
+  it('a citizen bears a family name with a third name nine in ten, a forename with a family name one in ten; of the high, half all three', () => {
+    const count = (/** @type {Array<{ form: string | null }>} */ xs, /** @type {string} */ f) => xs.filter((x) => x.form === f).length;
+    const mid = many(4000, () => ({ tier: 'city', title: 'the guild master' }));
+    const two = count(mid, 'everyday') + count(mid, 'citizen');
+    expect(count(mid, 'citizen') / two).toBeGreaterThan(0.07);
+    expect(count(mid, 'citizen') / two).toBeLessThan(0.13);
+    expect(count(mid, 'three')).toBe(0);
+    const high = many(4000, () => ({ tier: 'city', title: 'the abbot' }));
+    expect(count(high, 'three') / high.length).toBeGreaterThan(0.45);
+    expect(count(high, 'three') / high.length).toBeLessThan(0.55);
+    for (const { name, form } of [...mid, ...high]) {
+      const w = name.replace(/ the Younger$/, '').split(' ');
+      if (form === 'everyday') { expect(P.LATIN_FAMILY_NAMES, name).toContain(w[0]); expect(P.LATIN_THIRD_NAMES, name).toContain(w[1]); }
+      if (form === 'citizen') { expect(P.LATIN_FORENAMES, name).toContain(w[0]); expect(P.LATIN_FAMILY_NAMES, name).toContain(w[1]); expect(w.length, name).toBe(2); }
+      if (form === 'three') { expect(P.LATIN_FORENAMES, name).toContain(w[0]); expect(P.LATIN_FAMILY_NAMES, name).toContain(w[1]); expect(P.LATIN_THIRD_NAMES, name).toContain(w[2]); }
+    }
+  });
+  it('the noble standing and the ruler bear a great family\'s pair (a woman its feminines), and no other name ends in one; no name is a pair of history', () => {
+    const great = P.LATIN_GREAT_FAMILIES.flatMap((g) => [`${g.family} ${g.branch}`, `${feminine(g.family)}${g.woman ? ` ${g.woman}` : ''}`]);
+    for (const [standing, over] of STANDINGS) {
+      for (const sex of ['male', 'female']) {
+        for (const { name, form } of many(1500, () => ({ gender: sex, ...over }))) {
+          if (standing === 'noble' || standing === 'sovereign') {
+            expect(form, name).toBe('house');
+            const bare = name.replace(/ the Younger$/, '');
+            expect(great.some((pair) => bare === pair || bare.endsWith(` ${pair}`)), name).toBe(true);
+          } else {
+            expect(form, name).not.toBe('house');
+            expect(endsInPair(name.replace(/ the Younger$/, '')), name).toBe(false);
+          }
+          for (const pair of P.LATIN_PAIRS_OF_HISTORY) expect(` ${name} `.includes(` ${pair} `), name).toBe(false);
+        }
+      }
+    }
+  });
+  it('one pair to a noble house in a town: a noble card the power does not hold bears a pair no earlier card bears', () => {
+    const seats = maker.seatsFor('latin', ['the Senate', 'the Guild'], NAME_FORM_ROWS, new Set(), 'seed-1');
+    expect(new Set(seats.values()).size).toBe(2);
+    const first = make({ houseKey: 'Noble governor', id: 'n1', seat: null });
+    const taken = new Set([first.name.toLowerCase()]);
+    for (let i = 0; i < 200; i += 1) {
+      const next = make({ houseKey: 'Noble governor', id: `n2-${i}`, value: i / 200, takenNames: taken });
+      expect(next.name.split(' ').slice(1).join(' '), next.name).not.toBe(first.name.split(' ').slice(1).join(' '));
+    }
+  });
+  it('the humble bear one name with "son of" or "daughter of"; the standing servant one name alone, never "son of", and no owner\'s name', () => {
+    for (const sex of ['male', 'female']) {
+      const singles = sex === 'female' ? P.LATIN_SINGLE_WOMEN : P.LATIN_SINGLE_MEN;
+      for (const { name, form } of many(3000, () => ({ gender: sex, tier: 'thorp' }))) {
+        if (form === 'humble') expect(name, name).toMatch(new RegExp(`^(${singles.join('|')}) ${sex === 'female' ? 'daughter' : 'son'} of (${P.LATIN_SINGLE_MEN.join('|')})$`));
+        if (form === 'alone') expect(singles, name).toContain(name);
+      }
+      for (const { name, form } of many(1000, () => ({ gender: sex, houseKey: "Lord's reeve" }))) {
+        expect(form, name).toBe('alone');
+        expect(singles, name).toContain(name);
+      }
+    }
+  });
+  it('no number, no grant form, no trade form; "the Younger" on a man alone, rarely', () => {
+    let younger = 0; let men = 0;
+    for (const [, over] of STANDINGS) {
+      for (const sex of ['male', 'female']) {
+        for (const { name } of many(1000, () => ({ gender: sex, ...over }))) {
+          expect(name, name).not.toMatch(/\b[IVX]+$/);
+          if (/ the Younger$/.test(name)) { expect(sex, name).toBe('male'); younger += 1; }
+          if (sex === 'male') men += 1;
+        }
+      }
+    }
+    expect(younger / men).toBeGreaterThan(0.01);
+    expect(younger / men).toBeLessThan(0.06);
+  });
+  it('every name reads back to its first word as its given name; the family\'s reader reads the new forms as it reads today\'s (the last word; the humble\'s father)', () => {
+    for (const [, over] of STANDINGS) {
+      for (const sex of ['male', 'female']) {
+        for (const { name, form } of many(500, () => ({ gender: sex, ...over }))) {
+          const parts = readNameParts(name);
+          expect(parts.given, name).toBe(name.split(' ')[0]);
+          const bare = name.replace(/ the Younger$/, '');
+          if (form === 'humble') { expect(parts.reads, name).toBe('father'); expect(familyNameOf(name), name).toBe(bare.split(' ').at(-1)); }
+          else if (bare.includes(' ')) expect(familyNameOf(name), name).toBe(bare.split(' ').at(-1));
+          else expect(familyNameOf(name), name).toBe('');
+        }
+      }
+    }
+    expect(familyNameOf('Gaius Cornelius Rufus')).toBe('Rufus');
+    expect(familyNameOf('Cornelia Rufa')).toBe('Rufa');
+    expect(familyNameOf('Felix son of Primus')).toBe('Primus');
+  });
+  it('a veiled card bears no noble pair and no forename beyond a citizen\'s', () => {
+    for (const { form } of many(500, () => ({ houseKey: 'Noble governor', veiled: true }))) expect(form).not.toBe('house');
   });
 });
