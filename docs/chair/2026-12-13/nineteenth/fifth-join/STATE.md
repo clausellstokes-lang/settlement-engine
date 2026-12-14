@@ -1,5 +1,60 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 7: STATE (kept current at every push; FIFTH JOIN 6's, 5's, 4's, 3's, 2's and 1's sections below are left as they were)
+
+`git rev-parse HEAD` at seating: 388a09122bca7529661a89b969fe6025c466df67, equal letter for letter to the lane read by name.
+Seat: FIFTH JOIN 7, the joiner seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
+Session: session_01FbPLbd3f4XriMMLrvq3zCf. Seated at 07:36 UTC on 2026-12-14 (N-122 points 1 and 2).
+Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-FIFTH-JOIN-7.txt` on the record at `248bcd29e124`, sha256
+`6c697766c9ecee09b7dc2a9378e88422f18978ddd96b7b3e4a1108bbf161b513`, checked at seating. THE ORDER: merge 29 (the boot's
+cure), 30 (the join's cures), 31 (the plain rest), 32 (the site's defects), each at the sha named; after every merge the
+edge guard by name; this seat cures nothing.
+
+## STEP 1, THE BASE (07:35 to 07:37 UTC)
+
+The checkout unshallowed whole; `npm ci` exit 0. By COMMON point 16 (d) the base is FIFTH JOIN 6's: ratchet 167 / 167,
+strict 1,113 / 1,113, lint 0 errors and 40 warnings. The four lanes read by name at 07:37 UTC: the join's cures', the plain
+rest's and the site's defects' each equal the sha named; the first page's lane HAS MOVED to `0843651acc07`: the named sha
+is merged.
+
+## THE TABLE OF MERGES (FIFTH JOIN 7)
+
+| n | lane | sha merged | merge commit | conflicts | the lane's own tests | the hook's gates |
+|---|---|---|---|---|---|---|
+| 29 | THE BOOT'S CURE, FIRST PAINT 2's, `lane/first-paint-2026-12-14` (named at seating; N-122 point 1) | `96fc957560de0cb93088e9a22026ea85110c3fe4` (the cure `cf034bf9578f` and one commit more, its STATE alone: read by diff) | `a38618de6cda0a84666b1ed6280a2ad02928593b` | NONE; merge base `fcc8d6a967bb`; the tree equals git's own merge (`d10a05949a6a`); the lock file equal; NO FILE CHANGED BY BOTH SIDES (the lane: three rows on `vite.config.js`'s line of `resolveCulture.js` in the lazy list and a note at the file's foot; its STATE) | THE EDGE GUARD by name: GREEN, 3 of 3 (the three edges of merge 24 gone; NO EDGE ADDED). THE BUILD, default, exit 0; `scripts/boot-smoke.mjs --dist dist`: PASS, acyclic, 9,555 static chunk edges, 620 of 620 chunks initialised, the shell mounted (18,552 B under `#root`). `--mode e2e` (a scratch output directory): PASS, 9,555 edges, 620 of 620, mounted. `VITE_ENGINE_REMOTE=true` (a scratch output directory): PASS, 9,070 edges, 617 of 617, mounted. THE BUILT APP OF THE JOINED TREE BOOTS IN ALL THREE MODES. All 79 files of `tests/build` by name with `VERIFY_DIST=1` (07:38 to 07:43 UTC): 72 green, 7 red, 16 red cases of 681, EXACTLY FIRST PAINT 2's 16 at its cure, by name: the first-paint budgets 3 (HELD, below); the engine chunk's ceiling 1 (950,002 against 909,928); the generation worker's ceiling 1 (2,889,325 against 2,579,708); `tableClerkLazy` anti-vacuity 1; the committed edge bundle 8 (`engineBundleReplay` 3, `engineServiceCore` 1, `engineServiceStoreParity` 4); `landingFixtureFreshness` 2. CURED BY THE MERGE, the ten of merge 24's edge (merge 25's row): `bootSmoke` 1, `accountGalleryLazy` 1, `cultureProfilesLazy` 1, `engineChunkLazy` 2, `vendorPdfLazy` ARCH car 2 2 and WEAVE ST-2 1, the edge guard 2. The lane's own `engineChunkLazy` and `supplyTablesLazy` GREEN. `sourceCitationIntegrity.walker` (the lane's STATE cites the config's lines): ARM 2 the same four rows as FIFTH JOIN 6's plan point 3, none new. NO BIRTH MOVES: placement only, no source line | at the push of this commit: said to the chair by message |
+
+## HELD FOR THE ONE SIGNING (FIFTH JOIN 7), none taken again
+
+- Merge 29, THE THREE FIRST-PAINT BUDGETS (`tests/build/vendorPdfLazy.test.js`): raw 1,307,589 against 1,175,492; gzip
+  411,341 against 373,999; Brotli 344,593 against 313,994; 8 chunks (merge 25's tree: 12 chunks, 3,723,174 / 1,062,890 /
+  862,857; FIRST PAINT 1's tip: 1,307,501 / 411,350 / 344,448).
+- THE GENERATION WORKER: 2,889,325 B on this tree (merge 25's read 2,854,368; FIRST PAINT 1's base 2,846,148): +34,957
+  since merge 25, by merges 26 to 28 (not measured merge by merge; merge 29 leaves the worker byte-identical by FIRST PAINT 2's proof); the ceiling 2,579,708. The engine chunk: 950,002
+  (merge 25's read 949,983).
+
+## RESUME PLAN (FIFTH JOIN 7; kept current)
+
+1. A full clone (`git fetch --unshallow origin`), `npm ci`. This tip's gates are the successor's base.
+2. MADE: merge 29, the boot's cure at `96fc957560de`. THE BUILT APP BOOTS.
+3. NEXT, IN THIS ORDER, each at the sha named and never at the lane's tip: merge 30, `lane/join-cures-5-2026-12-14` at
+   `4f66941325fe32c787bfeb76715cb19d8706a0f7` (measured by `git merge-tree`: no conflict; two files both sides change and
+   that differ, `scripts/mutation-coverage-manifest.json` and `tests/lint/presumedThings.widened.register.json`, each a
+   list both sides add to: read where both changed); merge 31, `lane/plain-rest-2026-12-14` at
+   `ba53c3f9cb4f9c6b9588f0b71250ad8cecbdec87` (its STATE's part FOR THE JOINER, BY FILE); merge 32,
+   `lane/site-defects-j-2026-12-14` at `6d8fb957934fb75ff7ac2ee1eb10aac05c2b6cd9` (its account is the part under
+   "# SITE-DEFECTS J" of `docs/chair/2026-12-08/seventeenth/site-defects-e/STATE.md`, with its part FOR THE JOINER).
+   NOT NAMED until the chair says so: the dossier's plain lane; the voices', the rows', the pairing's and the join's
+   cures' lanes at their closes; the frame's lane only by an entry that says the owner gave his word (its account FOR
+   THE JOINER omits `src/components/organic/dossierRail.css` and `e2e/frame-ribbon-shut.spec.js` and one owed minting
+   of the sample pages, N-121 point 4); the veil's lanes; the name forms' lane (N-117 point 3 (b) and N-119 point 5 hold
+   the members signed for the packet manifest's three rows, letter for letter).
+4. AFTER EVERY MERGE (N-120 point 2 (b)): `tests/architecture/engineCoreLazyEdge.test.js` by name, and say whether the
+   merge ADDED an edge; where it did, a build and `node --max-old-space-size=6144 scripts/boot-smoke.mjs --dist <dir>`,
+   the new edge named with its lane. A build of the default mode writes `dist/` (ignored); the other two modes take
+   `--outDir <scratch> --emptyOutDir` outside the repository.
+5. A WIDE LANE: measured first by FIFTH JOIN 5's plan point 5 below; a red named by no table is run alone at both parents.
+6. THE PROGRAM MAY GO ON FROM ANOTHER ACCOUNT (N-113 point 1 (a)): a successor there starts from this STATE alone.
+
 # FIFTH JOIN 6: STATE (kept current at every push; FIFTH JOIN 5's, 4's, 3's, 2's and 1's sections below are left as they were)
 
 `git rev-parse HEAD` at seating: 728f4b5e7c1866c2048bc5ca046e8668b268dc40, equal letter for letter to the lane read by name.
