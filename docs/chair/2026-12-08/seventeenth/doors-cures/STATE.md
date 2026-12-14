@@ -1587,3 +1587,84 @@ town's reader page).
 
 DOORS 28 BUILT, its tip the commit that carries this section; closed at its line by `date -u` 00:19 UTC on 2026-12-14.
 No pull request.
+
+# DOORS 29
+
+STATE: base `git rev-parse HEAD` = 98a2ff5464ae0c67e69d6dbd941c763fc786be63 at seating (the lane's tip read by name;
+the container's checkout stood there, no local change; deepened). Start file `START-DOORS-29.txt` on
+`lane/chair-2026-11-08` at `80ca196b480f` (its sha256 a42b0266...f639 matched), with the nineteenth chair's seating
+message; COMMON-NINETEENTH binds, its points 15 and 16 above all. No pull request. Time labels `date -u`: began 00:35
+UTC, 2026-12-14.
+
+## STEP 1, THE BASE
+
+`npm ci`: exit 0. DOORS 28's close is this seat's base (COMMON point 16 (d)): its eight standing reds are taken as
+named, not run again; this seat cures none and adds none.
+
+## (j) ROW 5, THE THREE SEARCH LINES: BUILT
+
+THE GUARANTEE: WHILE ITS DOOR IS CLOSED EACH OF THE THREE LINES IS THE RULED CLOSED LINE WHERE IT IS MADE, AND SO IN
+WHAT THE APP SETS IN A PAGE'S HEAD AND ON EVERY PAGE THE BUILD BAKES: no baked page carries an open line. Opened by the
+one helper, today's line returns, to the character.
+
+WHERE THE WORDS ARE MADE: `src/lib/seo.js`, read whole; each line is a constant made at module load, as the price
+page's line already was. Each now asks the registry on its own line, so no cited line moves (:33, :89, :91):
+`DEFAULT_DESCRIPTION` and `'about-guide'` ask the Realm; `gallery` is the closed line while both share doors are
+closed. TABLE ROW: `tests/helpers/doorSites/works.js`, cure `withheld` (the file's row in `selling.js`, the price
+page's clause, stands).
+
+WHAT IS BAKED, read and now run: `scripts/prerender-routes.mjs` writes `headForView(view).description` into every
+static route but `/` (whose head is `index.html`'s own sentence, not on the table), and `siteGraph()`, whose
+description IS `DEFAULT_DESCRIPTION`, into the structured data of EVERY baked page (the static routes, `/` among them,
+the 15 gallery hubs, the compendium's entries and sections). The Guide's page (`/about/guide`) is baked. The bare
+`/gallery` is not baked (a dynamic view). No indexable static route falls back to the default for its own description
+(`prerenderRoutes` pins that), so the default reaches the baked pages through the structured data alone.
+
+THE ARM: `tests/lib/doorsCuresSearchLines.test.js` (new), six rows: every door closed, the three lines and the
+structured data's description are the ruled lines; every door closed, no baked page (all of them, made by the
+prerender's own functions over a shell) carries an open line, anchored on the Guide's page baking its closed line and
+every page carrying the closed default; the Realm opened, today's Guide line and default and the Gallery's still
+closed; and the Guide's baked page today's; each share door opened alone, today's Gallery line and the Realm's two
+still closed. RED FIRST (CONFIRMED): at the arm's commit b8b13cde7d, before the cure, 5 failed, 1 passed (the Realm
+opened, the Guide's baked page). AT THE TIP: 6 of 6.
+
+THE PLANTS (CONFIRMED), each put into `src/lib/seo.js`, the arm run by name, taken out, the file equal by sha256
+(dc509e513f0feaf5) after each:
+
+| plant | what | result |
+|---|---|---|
+| PLANT 42 | the default never asks its door (the open line always) | RED 4 of 6 |
+| PLANT 43 | the Gallery's line closed while EITHER share door is closed | RED 2 of 6 |
+| PLANT 44 | the Guide's line asks the wrong door (the shared maps) | RED 3 of 6 |
+
+THE RUNS, by name (`sh scripts/gate-tail.sh`): the arm; `doorSites.walker`; `underDevelopmentDoors`;
+`presumedThings.walker`; `negativeAssertionAnchor.walker`; `doorMounts.walker`; `presumptionClasses.walker`;
+`layerBoundaries`; `doorsCuresCensusRows`; and every test that reads `seo.js`, the prerender, `seoCompendium` or
+`seoDossier` by search (`prerenderRoutes`, `seo`, `sitemap`, `metaShell`, `injectGalleryMeta`, `vendorPdfLazy`,
+`sellingDoors`, `launchLock.upsells`, `voiceMechanics`, `seoCompendium`, `compendiumSectionRoutes`, `galleryHubPage`,
+`galleryHubBackLink`, `terrainReaderRouting`, `terrainReadSingleSource`, `partyLivePrintedOnly`, the title contracts,
+`compendiumHubs`, `galleryDetailRestore`, `partyLinkView`, `partyLiveInPlace`). 32 files, 367 passed, 34 skipped (the
+files' own), 3 failed, all the base's: `doorSites.walker` (still exactly DefenseTab.jsx and DefenseSecurity.jsx) and
+`presumedThings.walker` ARM 1's two cases. No test line re-aimed: no test pinned an open line with the doors closed.
+eslint on the three changed files: clean.
+
+FOR THE OWNER'S SIGNING (COMMON point 8; named for the join's one signing, as ENGINE STEP 16's was): `seo.js` is in the
+first-paint closure. By the module alone, minified as the build does (esbuild, this seat's estimate; no build run):
+raw 5,466 -> 5,759 (+293), gzip 2,355 -> 2,405 (+50), Brotli 1,993 -> 2,038 (+45). The budgets that hold it are
+`tests/build/vendorPdfLazy.test.js`'s first-paint figures, read on a fresh build (VERIFY_DIST) on the joined tree.
+
+FOR THE OWNER, old beside new (each while its door is closed; opened, the old returns). COMMON point 15: each is what a
+search result or a link preview says a page holds, a promise:
+
+| where a person meets it | old | new |
+|---|---|---|
+| a search result or link preview for the Guide (/about/guide) | "How to use SettlementForge, from a first town to the living world, with a reference and the common questions." | "How to use SettlementForge from a first town on, with a reference and the common questions." |
+| a search result or link preview for the Gallery, as the app sets it | "Browse settlements and realms shared by the SettlementForge community." | "Browse settlements shared by the SettlementForge community." |
+| every page without its own line, and the site's description in every page's structured data | "Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running." | "Living tabletop-RPG settlements with economies, factions, NPCs and history." |
+
+SEEN BEYOND THE RULED LINES, NAMED, NOT BUILT: a scraper fetching the bare `/gallery` is answered by the server's own
+head (`api/_metaShell.js:84`), a different sentence on no table, "Browse living settlements and realms shared by the
+SettlementForge community." It is not one of the three ruled lines, and this seat adds no word of its own; sent to the
+chair.
+
+FOR THE JOINER: `src/lib/seo.js`; `tests/helpers/doorSites/works.js`.

@@ -36,4 +36,5 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/pdf/variants.js', doors: ['realm'], cure: 'withheld', what: "the export picker's Campaign State line leaves out the living world, the war front and the pantheon, where its words are made (X6, N-52 point 4 (c))" },
   { file: 'src/components/gallery/galleryUtils.js', doors: ['realm', 'custom-content'], cure: 'withheld', what: "the Gallery's filter Has patron deity (the Realm and custom content), neither drawn, counted nor sent with the query (U3, E-51 point 5 (d))" },
   { file: 'src/lib/pricingMoments.js', doors: ['realm'], cure: 'withheld', what: "the two cards that name the paid tier leave the neighbour network and the living realm out (rows 14 and N2, E-51 point 5 (c))" },
+  { file: 'src/lib/seo.js', doors: ['realm', 'share-maps', 'share-campaign'], cure: 'withheld', what: "the three search lines (the Guide's, the Gallery's, every page's default) leave the living world and shared realms out, where they are made and so on every baked page (row 5, (j))" },
 ]);
