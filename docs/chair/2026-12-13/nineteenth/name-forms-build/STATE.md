@@ -1729,7 +1729,7 @@ recalls, a list of exclusion only (no name enters a pool by it).
 | `tailCrisisBatch3` | KEEP r2r-thorp-1 | the same line, its holder "Julius Varus the Younger" (was Lepidus Brutus) | BUILT: A NAME PIN, signed by the seat (N-96 (a)); green |
 | `tonightConcreteFirst` | soak1k-78 | the same seat, still 'want' with nothing, named "Felix son of Onesimus" (was Geta Aquila) | BUILT: A NAME PIN (N-96 (a)); green |
 | `holderTitleForms` | KEEP r2r-hamlet-11, the alewife | `npc_alehouse`, female, "the alewife" both, named "Prima" (was Valeria Cicero) | BUILT: A NAME PIN (N-96 (a)); green; the file's MOVE case is red at the base too |
-| `namesInSentences.walker` | CN2 | "Vipsania has begun to count the debt Galeria Laeva owes among Vipsania's assets" (r2s-politically_fractured-village-0): a woman of one name, the family name alone, named twice in one sentence | HELD, A SURPRISE FOR THE CHAIR: a one-word whole name printed again where its later mention is itself |
+| `namesInSentences.walker` | CN2 | "Vipsania has begun to count the debt Galeria Laeva owes among Vipsania's assets" (r2s-politically_fractured-village-0) | BUILT AS THE CHAIR RULED IN ADVANCE (its message of 12:17 UTC): `repeatedNamesIn` counts a full name of two words or more only; a one-word whole name named again is no repeat. Red first: CN2 red at `cf1a37699`, 13 of 13 after. ONE PLANT: a two-word full name twice in a stored sentence of the pool's first town ("Cosij Chan sends difficult cases to Cosij Chan.") reds CN2; taken out, the walker's sha256 `3c7f859eebc034dd` before and after. The ceiling's figure does not move |
 
 ## SIGNED BY THE SEAT (N-96) (NAME FORMS BUILD 10)
 
@@ -1759,7 +1759,7 @@ recalls, a list of exclusion only (no name enters a pool by it).
 
 CLOSED AFTER THE LATIN-INSPIRED ROW, its order ended by N-139 point 6 (d) (the five beyond the six pass to NAME FORMS C and D).
 Pushed: unit 1 (`a62be841`), unit 2 (`cf1a37699`), the moved reds' counts and name pins (`1a138ec8f`) and this STATE. HELD FOR
-THE CHAIR, by message at the close: (1) V dp-city-5 ("Messalina Ravilla (the grove elder)"), the premise of
+THE CHAIR, by message at the close (BOTH RULED BY THE CHAIR'S MESSAGE OF 12:17 UTC, which crossed the close; CN2 BUILT, above): (1) V dp-city-5 ("Messalina Ravilla (the grove elder)"), the premise of
 `personRenameAiCopyServerBar`'s addendum and of `personRenameGuard`'s CUT-3 "NOT refused" case: the row draws no whole name twice,
 so no bracket stands in the born town; the seat's pointer is the precedent of N-137 point 3, the record as saved before the row
 (the birth at `a62be841`). (2) CN2, the one sentence: a woman bearing the family name alone is one word, so her later mention is
