@@ -216,7 +216,7 @@ for (const width of ['desk', 'phone']) {
     // holds while share maps is open (the page must then ask, to serve the open kind).
     test('D4 a party link, both share doors closed: no request for the share; the ruled sentence, no door panel', async () => {
       render(<GalleryPage onNavigate={() => {}} routeSlug="party-1" />);
-      await screen.findByText('This link is not available. Shared maps and campaigns are under development.');
+      await screen.findByText('This link is not available. If it led to a shared map or campaign, those are under development.');
       expect(H.gallery.fetchUnlistedCampaign).not.toHaveBeenCalled();
       expect(screen.queryByText(WORDS)).toBeNull();
       expect(screen.queryByText('The Ashen March')).toBeNull();
