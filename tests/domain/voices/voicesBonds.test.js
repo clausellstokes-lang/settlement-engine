@@ -16,6 +16,8 @@
  *
  * @plant the other's half of a named present bond not written (`bonds.js`, the present loop) reds "the other agrees".
  * @plant the hearth's odds not drawn (`personGrounds.js :: hearthGroundOf`) reds "about one card in eight holds the hearth".
+ * @plant a former spouse with a card spoken of by the unnamed pool (`personGrounds.js :: hearthGroundOf`, its `bondOption`)
+ *   reds "the hearth names the other wherever the other has a card" (PEOPLE VOICES 3, unit 3).
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { bondLineOf, bondsOf, secretIsOfHeart } from '../../../src/domain/voices/bonds.js';
@@ -75,10 +77,16 @@ describe('the bonds of the heart', () => {
 
   it('every bound of a named pair holds; a secret of the heart or the family holds no bond', () => {
     let pairs = 0; let same = 0; let withPast = 0;
+    /** @type {Record<string, number>} */ const met = { family: 0, rival: 0, enemy: 0 };
     for (const { seed, s } of born) {
       const npcs = byId(s);
       const ties = /** @type {any[]} */ (s.relationships || []);
       const tiesOf = (/** @type {string} */ a, /** @type {string} */ b) => ties.filter((t) => (t.from === a && t.to === b) || (t.from === b && t.to === a)).map((t) => t.type);
+      // THE ANCHOR (PEOPLE VOICES 3, unit 4): the positive form of the three negatives below, through the same `tiesOf`, where a pair holds the kind
+      for (const kind of Object.keys(met)) {
+        const t = ties.find((x) => x.type === kind);
+        if (t) { expect(tiesOf(t.from, t.to), `${seed}: ${kind}`).toContain(kind); met[kind] += 1; }
+      }
       for (const [id, b] of bondsOf(s)) {
         const n = npcs.get(id);
         const where = `${seed} ${n?.name}`;
@@ -96,10 +104,10 @@ describe('the bonds of the heart', () => {
           if (n.gender && n.gender === o.gender) same += 1;
           const fam = familyNameOf(n.name);
           expect(fam && fam === familyNameOf(o.name), `${where} and ${o.name}: no family name in common`).toBe(false);
-          expect(tiesOf(id, bond.other), `${where} and ${o.name}: no family tie`).not.toContain('family');
+          expect(tiesOf(id, bond.other), `${where} and ${o.name}: no family tie`).not.toContain('family'); // anchored: the same tiesOf answers toContain('family') where a pair holds it (met over the set)
           if (when === 'present') {
-            expect(tiesOf(id, bond.other), `${where} and ${o.name}: a present pair, no rival`).not.toContain('rival');
-            expect(tiesOf(id, bond.other), `${where} and ${o.name}: a present pair, no enemy`).not.toContain('enemy');
+            expect(tiesOf(id, bond.other), `${where} and ${o.name}: a present pair, no rival`).not.toContain('rival'); // anchored: the same tiesOf answers toContain('rival') where a pair holds it (met over the set)
+            expect(tiesOf(id, bond.other), `${where} and ${o.name}: a present pair, no enemy`).not.toContain('enemy'); // anchored: the same tiesOf answers toContain('enemy') where a pair holds it (met over the set)
           }
           expect(b.present?.other && b.past?.other ? b.present.other !== b.past.other : true, `${where}: two bonds, two people`).toBe(true);
         }
@@ -109,6 +117,7 @@ describe('the bonds of the heart', () => {
     expect(pairs, 'named pairs').toBeGreaterThan(10);
     expect(same / pairs, `${same} of ${pairs} named pairs of one gender`).toBeLessThan(0.25);
     expect(withPast, 'some hold a present bond and a past one').toBeGreaterThan(0);
+    for (const kind of Object.keys(met)) expect(met[kind], `the births hold a ${kind} tie (the anchor met it)`).toBeGreaterThan(0);
   });
 
   it('peppered: most hold none, about one in four any', () => {
@@ -166,6 +175,35 @@ describe('the hearth', () => {
     }
     expect(held / cards, `${held} of ${cards}`).toBeGreaterThan(0.08);
     expect(held / cards, `${held} of ${cards}`).toBeLessThan(0.18);
+  });
+
+  // PEOPLE VOICES 3, unit 3 (START-PEOPLE-VOICES-3, UNIT 3): where the other of a bond has a card, the holder always speaks
+  // the named pool of its bond, the other named through the one name door; the unnamed pools stand for an other with no card
+  it('the hearth names the other wherever the other has a card', () => {
+    let named = 0; let unnamed = 0;
+    for (const { seed, s } of born) {
+      const bonds = bondsOf(s);
+      const npcs = byId(s);
+      for (const card of cardsOf(s).filter((c) => c.kind === 'person' && !c.silent)) {
+        const g = hearthOf(card);
+        if (!g || g.pool === 'person.hearth-kin') continue;
+        const b = bonds.get(card.id);
+        const bond = /^person\.hearth-(wed|courting)/.test(g.pool) ? b?.present : b?.past;
+        const other = bond?.other ? npcs.get(bond.other) : null;
+        const where = `${seed} ${card.npc.name} ${g.pool}`;
+        if (other?.name) {
+          named += 1;
+          expect(g.pool, where).toBe(`person.hearth-${bond.kind}-named`);
+          expect(g.fill.other, where).toBe(other.name);
+        } else {
+          unnamed += 1;
+          expect(g.pool, where).toBe(`person.hearth-${bond?.kind}`);
+          expect(g.fill.other, where).toBeUndefined();
+        }
+      }
+    }
+    expect(named, 'hearths of a bond whose other has a card (the case met some)').toBeGreaterThan(0);
+    expect(unnamed, 'hearths of a bond whose other has no card (the unnamed pools stand)').toBeGreaterThan(0);
   });
 
   it('one side of a bond, or of kin, speaks of it on a page', () => {

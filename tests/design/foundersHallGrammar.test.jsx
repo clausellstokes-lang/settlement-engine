@@ -8,7 +8,7 @@
  * as the local build and the undeployed site; an answer with no chair held; a fixture of three chairs held):
  *   (a) the page's root is the grammar's, with the Hall's own hook (`.sg.sg-hall`: the Hall takes no wash, so
  *       its one reading sheet is flat paper of its own), holding one reading sheet;
- *   (b) its head is the grammar's head: the house seal, the kicker it prints today, the title, the deck;
+ *   (b) its head is the grammar's head: the house seal, the kicker it prints today, the title (its deck went in PLAIN REST 1);
  *   (c) every word of the page's own stands in a device of the grammar (the head, prose, a section's heading,
  *       the ruled list and its group head, the action row), and no element of the page's own carries a style
  *       of its own. Set aside, by name: the shared Button (`.sf-btn`, used as it is, the row's control with
@@ -103,15 +103,16 @@ describe.each([
     expect(sheets[0].classList.contains('sg-sheet--reading')).toBe(true);
   });
 
-  test('(b) the head is the grammar\'s: the seal, the kicker, the title, the deck', async () => {
+  test('(b) the head is the grammar\'s: the seal, the kicker, the title', async () => {
     const { container } = await renderHall(answer);
     const head = container.querySelector('.sg .sg-head');
     expect(head).not.toBeNull();
     expect(head.querySelector('img')?.getAttribute('alt')).toBe('');
     expect(head.querySelector('.sg-kicker')?.textContent).toBe('By invitation, I\u2013XXX');
     expect(head.querySelector('h1')?.textContent).toBe('The Founders’ Hall');
-    expect(head.querySelector('.sg-deck')?.textContent)
-      .toBe('Thirty chairs, given to the people who carried SettlementForge before it could carry itself.');
+    // PLAIN REST 1 (unit 8): the deck ("Thirty chairs, given to the people who carried SettlementForge before it
+    // could carry itself.") painted beyond the offer the covenant states, and went.
+    expect(head.querySelector('.sg-deck'), 'the head carries no deck').toBeNull();
   });
 
   test('(c) every word stands in a device, and nothing of the page\'s own carries a style', async () => {

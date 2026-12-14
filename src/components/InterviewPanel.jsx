@@ -83,7 +83,7 @@ function AnswerSegments({ segments }) {
         ) : (
           <div key={i} data-testid="interview-conjecture" style={{ borderLeft: `2px dashed ${MUTED}`, paddingLeft: SP.sm }}>
             <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-              Conjecture · not in the record
+              Conjecture · not on record
             </span>
             <p style={{ margin: 0, fontSize: FS.sm, color: MUTED, fontStyle: 'italic', fontFamily: serif_, lineHeight: 1.5 }}>{seg.text}</p>
           </div>

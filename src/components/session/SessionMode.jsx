@@ -484,10 +484,6 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
               </div>
             </section>
           )}
-
-          <div style={{ marginTop: 'auto', paddingTop: 8, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, textAlign: 'center', fontStyle: 'italic' }}>
-            Press Esc to return to the dossier
-          </div>
         </div>
       </div>
     </div>

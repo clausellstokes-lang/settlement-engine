@@ -147,7 +147,7 @@ export function ImportProposalRow({
           fontSize: proseFontSize(FS.xxs, mobile),
           lineHeight: 1.45,
         }}>
-          Not applied in this pass: {issue.message}
+          Not applied: {issue.message}
         </p>
       ))}
     </li>

@@ -17,7 +17,9 @@
  *      who has already spoken on the page (ONE QUOTE A PERSON A PAGE); the card's earlier tier first, then within it a temper
  *      not yet heard on the tab before one that has (ruling 9 as amended by V-8 (7)), then the rendezvous rank on the town's key.
  *      The speaker is spent the moment the card wins: a speaker is spent only where the card won its quote.
- *   3. WHAT IS SAID? The card's pools (`data/voices/saidLines.js`), less an INELIGIBLE line (a needs word with no atom),
+ *   3. WHAT IS SAID? (A person's card first picks one ground: the place, then the hearth on a draw, then, on THE LEAN's draw
+ *      (`lean.ownFirst`, PEOPLE VOICES 4), a ground whose line names what is the town's own, else the grounds by rank.)
+ *      The card's pools (`data/voices/saidLines.js`), less an INELIGIBLE line (a needs word with no atom),
  *      a line whose speaker rule does not take this speaker, and a version whose slot the card cannot fill; ASKED OF THE
  *      RECORD THROUGH THE ONE DOOR (`facts/drawDeclared.js`, the ranked mode: a line's `needs` and its version's), skipping a
  *      line already printed on the page. The version is the speaker's stored disposition (none reads transactional).
@@ -388,7 +390,8 @@ function composePlan(s, options) {
       if (raw === null) return [];
       // a person ground's line may open on a power's slot, which prints its article in lower case: the head takes a capital
       const text = card.grounds ? raw.charAt(0).toUpperCase() + raw.slice(1) : raw;
-      return [{ id: str(l.id), text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [], ground: src.ground, tie: src.tie, pool: src.pool, note: src.note }];
+      // PEOPLE VOICES 4 (THE LEAN): a version NAMES what is the town's own where it carries a slot the town fills
+      return [{ id: str(l.id), text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [], ground: src.ground, tie: src.tie, pool: src.pool, note: src.note, names: /\{\w+\}/.test(v.text) }];
     }));
   };
   // THE PAGE'S GROUNDS (N-78 point 1 (d), N-82 point 1 (d)): the grounds the person cards have spoken on, the ties spoken of
@@ -433,8 +436,16 @@ function composePlan(s, options) {
       // and, rarer, one who holds the hearth speaks of it first on a keyed draw (`hearth.first`) where it is fresh and no place is
       const place = fresh.find((g) => g === 'likes' || g === 'dislikes')
         || (fresh.includes('hearth') && drawOf(identity, `voices.hearth.first::${card.kind}:${card.id}`) < T.hearth.first ? 'hearth' : undefined);
-      const ranked = place ? [place] : rankRendezvous(fresh.length ? fresh : grounds, `${identity}::voices.ground::${card.kind}:${card.id}`, (g) => g);
-      if (ranked.length) domain = domain.filter((d) => d.ground === ranked[0]);
+      // PEOPLE VOICES 4, THE LEAN (N-115 point 8 (c)): where the grounds to rank hold a line that names what is the town's own
+      // beside one that names nothing, a keyed draw (`lean.ownFirst`) ranks only the grounds that name, and the line is drawn
+      // from those that name; else the grounds rank as before. No ground is taken from a card: one that holds no ground that
+      // names speaks on what it holds
+      const toRank = fresh.length ? fresh : grounds;
+      const naming = new Set(open.filter((d) => d.names).map((d) => d.ground));
+      const own = toRank.filter((g) => naming.has(g));
+      const lean = !place && own.length > 0 && own.length < toRank.length && drawOf(identity, `voices.lean::${card.kind}:${card.id}`) < T.lean.ownFirst;
+      const ranked = place ? [place] : rankRendezvous(lean ? own : toRank, `${identity}::voices.ground::${card.kind}:${card.id}`, (g) => g);
+      if (ranked.length) domain = domain.filter((d) => d.ground === ranked[0] && (!lean || d.names));
     }
     const drawn = drawDeclared(domain, { rankKey: `${identity}::voices.line::${card.kind}:${card.id}`, key: `${identity}::voices.line::${card.kind}:${card.id}`, taken, facts, poolId: 'voices.said', surface: 'voices' });
     if (!drawn.line) return null;

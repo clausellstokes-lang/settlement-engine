@@ -8,10 +8,14 @@
  * on a page no two person cards speak on one ground where the later card held a ground still unspoken with a line it could
  * say; one side of a tie speaks of it; missing home is said once a page at most, and only by one who came grown; the town's
  * talk is never the seat's head's or inner circle's; "I remember" only where the speaker's age reaches the event; no
- * reader's page gains a quote.
+ * reader's page gains a quote. THE LEAN (PEOPLE VOICES 4, N-115 point 8 (c)): where a card could speak on a ground whose
+ * line names what is the town's own, most such cards do.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { OWNER_AUDIENCE, MISSING_HOME_POOL, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
+import { OWNER_AUDIENCE, MISSING_HOME_POOL, voicePlanOf, speakerAdmits, filled, temperOf } from '../../../src/domain/voices/voicePlan.js';
+import { cardAdmits } from '../../../src/domain/voices/cardWords.js';
+import { factsOf } from '../../../src/domain/facts/factsOf.js';
+import { declarationAdmits, declarationOf } from '../../../src/domain/facts/factVocabulary.js';
 import { SAID_LINES } from '../../../src/data/voices/saidLines.js';
 import { rootsOf, ageLowerOf } from '../../../src/domain/voices/roots.js';
 import { CHILD_YEARS } from '../../../src/domain/voices/personGrounds.js';
@@ -102,6 +106,39 @@ describe('a person\'s card on its grounds', () => {
     expect(quotes).toBeGreaterThan(8);
     // a repeat stands only where the card had no other ground with a free line: rare across the set
     expect(repeats / quotes, `${repeats} of ${quotes}`).toBeLessThan(0.2);
+  });
+
+  // THE LEAN (PEOPLE VOICES 4, N-115 point 8 (c)): a line NAMES what is the town's own where its version carries a slot the
+  // town fills (a person, a power or the seat, the ruler, an event, a good, a crisis). Of the person quotes on a ground the
+  // lean governs (the place and the hearth go before it) whose card held a free line that names, most name. Without the
+  // lean a third do (the eight towns: 4 of 12); with it, the weight's share and more.
+  it('the lean: a card that could speak on what is the town\'s own mostly does', () => {
+    const SLOT = /\{\w+\}/;
+    const lineOf = new Map(Object.values(SAID_LINES).flatMap((lines) => /** @type {any[]} */ (lines).map((l) => [l.id, l])));
+    let could = 0; let named = 0;
+    for (const { s } of born) {
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      const facts = factsOf(s);
+      const printed = new Set([...plan.quotes.values()].map((q) => q.lineId));
+      for (const q of personQuotes(plan)) {
+        const card = plan.cards.find((c) => c.kind === 'person' && c.id === q.id);
+        const g = card.grounds.find((/** @type {any} */ x) => x.pool === poolOf.get(q.lineId));
+        if (['likes', 'dislikes', 'hearth'].includes(g.ground)) continue;
+        const npc = card.npc; const temper = temperOf(npc);
+        const free = card.grounds.some((/** @type {any} */ src) => (SAID_LINES[src.pool] || []).some((/** @type {any} */ l) => {
+          const v = l.versions[temper];
+          if (!SLOT.test(v.text) || l.ineligible || v.ineligible || (l.id !== q.lineId && printed.has(l.id))) return false;
+          if (!speakerAdmits(l.speaker || [], npc, card, plan.cards.context, true) || !cardAdmits(v, card)) return false;
+          const text = filled(v.text, { ...card.fill, ...src.fill });
+          return text !== null && declarationAdmits(declarationOf({ id: l.id, text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [] }), facts).admitted;
+        }));
+        if (!free) continue;
+        could += 1;
+        if (SLOT.test(lineOf.get(q.lineId).versions[temper].text)) named += 1;
+      }
+    }
+    expect(could).toBeGreaterThan(10);
+    expect(named / could, `${named} of ${could} name what is the town's own`).toBeGreaterThanOrEqual(0.75);
   });
 
   it('no reader\'s page gains a quote', () => {

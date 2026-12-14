@@ -324,9 +324,6 @@ export const en = Object.freeze({
         saving:      'Saving',
         saved:       'Your recovery questions are saved.',
         saveError:   'We could not save your recovery questions. Please try again.',
-        // Gentle, non-blocking nudge shown on the account page when no questions
-        // are set. Points to this same section.
-        nudge:       'Set up account recovery questions so you can reset your password if you ever forget it.',
       },
     },
     // Minimal email-confirmation landing page. The confirmation link lands here,
@@ -435,10 +432,10 @@ export const en = Object.freeze({
       bodyRef: 'errors.forgeUpdated',
     },
     // The engine service answered `engine_version_retired`: this page pinned an engine the
-    // server no longer serves. One plain sentence, and the cure is the only door (ENGINE-3).
+    // server no longer serves. The error and its one cure, the reload (ENGINE-3).
     engineVersionRetired: {
       rubric: 'Generation failed',
-      body:   'The generator on the server has moved on from this page; reload to continue.',
+      body:   'This page is out of date. Reload the page.',
     },
     // The engine service's rate guard answered 429 (remote-path R3). A limit, not a fault:
     // waiting cures it, and no clock time is promised (the client cannot tell which window).
@@ -462,8 +459,8 @@ export const en = Object.freeze({
     // "Use my custom content" switch. lib/engineRefusal.js picks the KEYS in this order (neighbour,
     // content, campaign); RefusalNotice resolves them and joins them with `join`.
     engineUnsupported: {
-      rubric: 'Not in this build',
-      body:   'This build’s forge cannot make a settlement {what}, so no settlement was made.',
+      rubric: 'Not available',
+      body:   'A settlement cannot be forged {what}.',
       join:   ' and ',
       what: {
         neighbour: 'with a neighbour active',
@@ -491,7 +488,7 @@ export const en = Object.freeze({
     // onward to Create (the chair's ruling on P27, 2026-12-06).
     staffOnly: {
       rubric: 'Not this account',
-      body:   'The developer admin panel is open to the team only. Nothing is missing from your account; this page simply is not part of it.',
+      body:   'The developer admin panel is open to the team only.',
     },
     // ⛔ THE PRE-GENERATION OPTIONS ARE AN ACCOUNT'S (the owner, §934.34: "only hamlet,
     // village, and town can be accessed without signing in and only with everything on
@@ -533,7 +530,7 @@ export const en = Object.freeze({
     // mistyped it or whether the link they followed has rotted.
     pageNotFound: {
       rubric: 'No such page',
-      body:   'There is no page at {path}, so this is the Create page instead. The address may be mistyped, or the link may have gone stale.',
+      body:   'There is no page at {path}. The address may be mistyped, or the link may have gone stale.',
     },
     // ── THE ACCOUNT THAT IS NOT ACTIVE (ENGINE-CURE 5, unit B2; a block of its own, so it can
     // be struck whole). The engine service refuses an account that is not active with its own
@@ -749,13 +746,11 @@ export const en = Object.freeze({
     narrative: {
       button:      'Generate narrative ({cost} credits)',
       shortLabel:  'Narrative',
-      description: 'A literary thesis of the settlement, refined across 13 passes.',
       running:     'Composing the thesis…',
     },
     progression: {
       button:      'Generate progression ({cost} credits)',
       shortLabel:  'Progression',
-      description: 'A diff-aware evolution of the prior narrative against new state.',
       running:     'Tracking what changed…',
     },
     insufficient: 'You need {cost} credits for this. You have {balance}.',
@@ -768,10 +763,9 @@ export const en = Object.freeze({
     // ai.narrative.button / ai.insufficient) of always pluralizing "credits" —
     // the narrative cost is 3 (fast 2), so the singular case never renders.
     inlineHint:   '{cost} credits · streams section by section · partial failures keep your raw draft intact',
-    // Regenerate / progress verbs (migrated from copy/strings.js `ai.*`).
+    // Regenerate verbs (migrated from copy/strings.js `ai.*`).
     regenerateCta:  'Regenerate narrative',
     regenerateHint: '{cost} credits · replaces the current prose with a fresh pass',
-    progressCta:    'Apply event and progress narrative',
   },
 
   // ── THE ONE DOOR (C13) — the single Surveyor entry + the proposal register ─
@@ -982,11 +976,10 @@ export const en = Object.freeze({
     referralBodyFounder:   'Share your account ID. When someone subscribes for the first time and names it, you get 10 credits.',
     referralCopy:          'Copy account ID',
     referralCopied:        'Copied',
-    referralNoId:          'Your account ID is assigned shortly after sign-up. Check back in a moment.',
+    referralNoId:          'Your account ID did not load. Reload the page.',
     // Redeem block (107). Unknown / expired / exhausted codes all read the
     // same line on purpose, mirroring the validator's anti-enumeration.
     redeemLabel:           'Redeem a code',
-    redeemHint:            'Enter a code to check it before you choose a purchase.',
     redeemPlaceholder:     'SFC-XXXXXXXXXXXX',
     redeemApply:           'Apply',
     redeemChecking:        'Checking...',
@@ -1009,10 +1002,10 @@ export const en = Object.freeze({
     forgeYourOwn: 'Forge your own',
     untitled:     'Untitled settlement',
     emptyTitle:   'No public dossiers yet.',
-    emptyBody:    'Be the first to publish one. A shared dossier gets its own page that anyone can find.',
+    emptyBody:    'A shared dossier gets its own page that anyone can find.',
     emptyFilteredBody: 'No settlements match your filters.',
     clearFilters: 'Clear filters',
-    loadError:    'The gallery could not be loaded. Try again in a moment.',
+    loadError:    'The gallery could not be loaded. Try again.',
     // The recovery beside that line: re-runs the reader's current query.
     retry:        'Try again',
     backToList:   'Back to gallery',
@@ -1107,9 +1100,8 @@ export const en = Object.freeze({
     saveFailed:   'Couldn’t save. Your work is still on screen. Try once more.',
     libraryFull:  'Your library is full. Free a slot or upgrade.',
     loadFailed:   'Couldn’t load that dossier. Refresh and try again.',
-    networkOff:   'You’re offline. Reconnect and we’ll retry.',
     generateFail: 'That settlement could not be made. Try again.',
-    aiUnavailable: 'Narrative refinement is unavailable for the moment. The world itself is untouched. Your settlement still generates and exports.',
+    aiUnavailable: 'Narrative refinement is unavailable. Try again later.',
     // Vision V-H (R-23): user-facing failure copy routed off component literals
     // into the register, so failures speak in one voice and the i18n door stays open.
     forgeStart:        'The forge stalled before your settlement took shape. Try once more.',
@@ -1167,7 +1159,7 @@ export const en = Object.freeze({
     importCommandFail:   'The reconciliation stopped before it returned a command receipt.',
     importRecoveryFail:  'This browser could not prepare the private recovery receipt.',
     deleteConfirmPhrase: 'Type {phrase} to confirm.',
-    seatCodeSent:        'We emailed you a confirmation code.',
+    seatCodeSent:        'A confirmation code was sent to your email.',
     seatSoldBack:        'Your seat has been sold back. Your payout will follow.',
     buybackStartFail:    'The buyback could not be started.',
     buybackFail:         'The buyback could not be completed.',
@@ -1186,7 +1178,7 @@ export const en = Object.freeze({
     proposalReceiptMissing: 'The realm returned without an exact terminal receipt for that proposal.',
     canonRecoveryOpenFail: 'The recovery check could not be opened. No command was retried.',
     worldClockStartFail: 'The world clock could not be started. Try again in a moment.',
-    namingFail:          'That name could not be saved. Try again in a moment.',
+    namingFail:          'That name could not be saved. Try again.',
     // THE CIVILITY REFUSALS (DESIGN_PROFILE_IMAGE.md §9). Polite and
     // NON-ACCUSATORY by explicit design: no moralising, no lecture, and never an
     // echo of the matched word — checkCivility does not even return it, so no
@@ -1261,12 +1253,12 @@ export const en = Object.freeze({
   // ── Command palette (V-H R-20; SB5 routed its strings off inline literals) ──
   palette: {
     dialogLabel:  'Command palette',
-    inputLabel:   'Jump to a page, a settlement, or a figure',
-    placeholder:  'Jump to a page, a settlement, or a figure…',
+    inputLabel:   'Jump to a page, a settlement, or an NPC',
+    placeholder:  'Jump to a page, a settlement, or an NPC…',
     resultsLabel: 'Results',
     pageHint:     'Page',
     goTo:         'Go to {label}',
-    emptyNoMatch: 'Nothing by that name in this realm. Try a page, a settlement, or a figure within one.',
+    emptyNoMatch: 'No page, settlement or NPC by that name.',
     emptyPrompt:  'Type to search your pages, settlements, and the figures within them.',
   },
 
@@ -1295,13 +1287,9 @@ export const en = Object.freeze({
     // something different from the live button beside it, which is how a village came to be
     // asked to save a 'town'. One string now, filled from the settlement's own tier.
     signupButton:  'Save with a free account',
-    afterAuthHint: 'We’ll save your dossier as soon as you’re in.',
-    successTpl:    'Saved as {settlementName}. Find it in Settlements.',
-    limitReached:  'You’ve hit the {limit}-save cap on the free tier.',
     // Migrated from copy/strings.js `save.*`.
     cloud:     'Save Draft to Cloud',
     saved:     'Draft saved',
-    overwrite: 'Save replaces the existing draft for this slot.',
   },
 
   // ── Detail-view actions (migrated from copy/strings.js `detail.*`) ────────
@@ -1443,8 +1431,8 @@ export const en = Object.freeze({
       body:     'Upgrade unlocks unlimited exports.',
     },
     first_save: {
-      headline: 'Save it. Come back tomorrow.',
-      body:     'Your dossier is yours to keep. Free tier holds 3 saves, plenty for a campaign’s first arc.',
+      headline: 'Saved to your Library.',
+      body:     'Free tier holds 3 saves.',
     },
     anon_cap_hit: {
       headline: 'You’ve forged today’s free towns.',

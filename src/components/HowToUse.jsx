@@ -478,16 +478,42 @@ function Reference() {
       ['DM Screen', doorClosed(DOOR.REALM)
         ? <>At-the-table view of whatever you have open: the dossier at a glance and the session ledger, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>
         : <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>],
+      // PLAIN REST 1 (ruling n): the matter of the feedback panel's own lead line stands here instead.
+      ['Feedback & support', 'Opens from the footer and sends the team a note about something you found, or a question.'],
     ]},
     ...DOSSIER_TAB_SECTIONS,
     { heading: 'In the Library', rows: [
       ['Campaigns',`With Cartographer, create named campaign folders in the ${LIBRARY} tab to group settlements together. Move settlements between campaigns using the arrow button. Export a whole campaign as PDF from its folder header.`],
+      // PLAIN REST 1 (ruling n): the matter of the instructions that left the Library's own surface (the filter
+      // chips' tooltips, the Canonize tooltip, the import panel's lead and placeholder) stands here instead.
+      ['Search and filters',`Search matches the names of settlements, NPCs and powers. Under Filters, Pending edits shows settlements edited since they were canonized, Has neighbours those linked to a neighbour, and In crisis those in a vulnerable or critical health band.`],
+      ['Canonize',`Canonize a draft from its More actions menu in the ${LIBRARY}. Canon locks its NPC and power names and starts its campaign timeline.`],
+      ['Import',`In a campaign folder's Books and export menu, Import reads notes you paste or upload, an event to a line, and proposes an event for each; you confirm each one before it joins the chronicle. It also compares settlements from an earlier SettlementForge export with the campaign, and you choose what happens to each one before anything is applied.`],
       // ABOUT-CURRENT A2 (2026-11-10): sharing with the table, in the share panel's own
       // sentences (ShareToGallery.jsx, its private-state note; the button label is
       // SettlementDetailActions.jsx's). tests/components/aboutCurrent.test.jsx pins each
       // sentence to that source, so the Guide claims nothing the panel does not.
       ['Share to Gallery', SHARE_ENTRY],
+      // PLAIN REST 1 (ruling n): the matter of the instructions that left the share dialog and the gallery page (the
+      // owner's listing note, the cover box's drag and crop, the report notes' placeholder) stands here instead.
+      ['Gallery listing','To change a listed settlement\'s cover image, description, tags or visibility, or to remove it from the gallery, open Manage gallery from its dossier or its gallery page. A cover image is dropped on its box or chosen from a file, then cropped to a landscape cover.'],
+      ['Reports','Report, on a gallery page or beside a comment, sends a reason and any notes you add for review.'],
       ['Export PDF','Print-ready settlement briefing. Cover page, index, relationship diagram, NPC cards, and economic appendix.'],
+      // PLAIN REST 1 (ruling n): the matter of the session view's own footer hint ("Press Esc ...") stands here instead.
+      ['Session Mode',`Among a saved settlement's actions, Session Mode shows its dossier for play at the table. Esc returns to the dossier.`],
+    ]},
+    // PLAIN REST 1 (ruling n): the matter of the instructions that left the Account page (the linked sign-in methods,
+    // the lost device, the recovery questions' nudge, the email preferences' lead, the redeem hint, the profile image's
+    // crop, the support section's way to a ticket) stands here instead.
+    { heading: 'On the Account page', rows: [
+      ['Login and security','Any provider linked there signs you in, and the sign-in screen can also email you a sign-in link. If you lose a device, Sign out everywhere ends every session.'],
+      ['Recovery questions','Set two questions there, and a forgotten password can be reset by answering one of them.'],
+      ['Email preferences','Choose there which of the optional emails you receive.'],
+      ['Redeem a code','Under Subscription, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout.'],
+      ['Profile image','An image you upload is cropped to a circle.'],
+      ['Customer Support','A question the FAQ there does not answer goes in a new ticket.'],
+      // PLAIN REST 1, unit 8 (ruling n): the matter of the key hint's tail ("You can still save and verify it.").
+      ['AI provider and keys','A key that does not start with sk-ant- can still be saved. Save & verify checks it.'],
     ]},
     { heading: 'The Realm\'s map', mark: <UnderDevelopmentMark doors={DOOR.REALM} block />, rows: [
       ['Place a settlement','Drag a saved settlement\'s card onto the map. A new burg is made at that point, linked to your settlement.'],

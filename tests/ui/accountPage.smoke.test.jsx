@@ -121,7 +121,7 @@ describe('AccountPage — decomposition smoke', () => {
       </OperatorMessagesProvider>,
     );
     expect((await screen.findByLabelText(/subject/i)).value).toBe('Re: Route-linked concern');
-    expect(screen.getByRole('status').textContent).toMatch(/This ticket is linked to it/i);
+    expect(screen.getByRole('status').textContent).toBe('This ticket is linked to a direct message from SettlementForge.');
   });
 });
 

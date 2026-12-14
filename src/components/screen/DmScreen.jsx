@@ -41,7 +41,7 @@ import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 // reads it as it always did, and it is split around the words that become the link, the
 // house's pattern for one string with an element inside it (components/edit/FreeField.jsx,
 // `t('edit.field.uncovered').split('{chars}')`). The link's words are the sentence's own.
-const EMPTY_LINE = 'Open a settlement from the Library to show it here.';
+const EMPTY_LINE = 'Open a settlement from the Library.';
 const LIBRARY_WORDS = 'the Library';
 const [EMPTY_BEFORE, EMPTY_AFTER] = EMPTY_LINE.split(LIBRARY_WORDS);
 
