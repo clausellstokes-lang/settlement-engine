@@ -931,3 +931,107 @@ the close.
    linked; run the named files there and on the cure with `--reporter=json --outputFile=<file>` and diff the failed case
    names; a script outside the repository that mirrors `vite.config.js :: computeEngineSharedDomain` and prints whether
    a file is in the core closure.
+
+# NAMES PAIR 6
+
+A builder seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe), the successor of NAMES PAIR 5 by
+pointer, SEATED WITH A SECURITY ARM. Start file: `docs/chair/2026-12-14/twentieth/prompts/START-NAMES-PAIR-6.txt` on the
+record at `f698c7ae59bb` (sha256 `866b7a0d...fb075`, matched at seating). Seated at 20:04 UTC on 2026-12-14 at
+`35bb6d553961` (checked letter for letter). This seat's session: session_01ACmDYZ9uashXsnfDQiS6qZ (made at 20:04:21).
+
+## THE UNITS
+
+| unit | what | sha |
+|---|---|---|
+| base | the three gates and the named guards at `35bb6d553961` (below) | no commit |
+| batch 7b (a) | THE MEASURE of a reader's search index: nothing withheld; sent to the chair by message | no commit |
+| batch 7b (b) | THE DOSSIER'S SEARCH: a person's index text holds THE PAIR; the guarantee grows, red first | (this commit) |
+
+## THE BASE (at `35bb6d553961`)
+
+- The three gates: the type ratchet 167 (ceiling 167); the strict domain gate 1113 (ceiling 1113); the linter 0 errors, 40
+  warnings. All exit 0. They equal NAMES PAIR 5's.
+- By name: the edge guard, `officePairWithheld`, `doorFormsWithheld`, and the nine `officeFace*` files: 12 files, 43 of 43
+  green.
+
+## BATCH 7b (a): THE MEASURE, BY MESSAGE
+
+Over the 66 born towns, as born and with each of the 18 paired leaders' houses veiled, the reader's page as
+`PublicDossierView.jsx` mounts it: a reader's search index holds no card and no field the maker withholds from readers,
+kind by kind (people, houses, powers, ties, conflicts, events). The counts went to the chair by message at about 20:14
+UTC. No find; no stop.
+
+## BATCH 7b (b): THE DOSSIER'S SEARCH (face PAIR: the card the result renders)
+
+- `src/domain/dossier/dossierSearch.js :: enumerateDossierObjects`, the people's index text (line 276): the office is
+  `officeInFace(npc, view, OFFICE_FACES.PAIR)` where it was `officeAsHeld(npc)`; `view` is the record the enumeration
+  reads (the projected one under the player gate). The stored role stays beside it. The import at the file's end (no
+  cited line moves). `officeAsHeld` stays imported: the ties' text reads it (line 360, which waits with the tie rows).
+- RED FIRST: `tests/domain/people/officeFaceDossierSearch.test.js` (new), 2 cases over the 66 born towns, the maker's own
+  search: the Germanic-inspired town's mayor as a literal (Luitgard Neumann's text holds "Mayor (Burgomaster)", found by
+  "Burgomaster" and by "Mayor"); every leader whose office prints a pair found by either word (18, in 9 of 11 cultures).
+  Red 2 of 2 on the base (20 misses), green on the cure.
+- THE GUARANTEE GREW IN THE SAME COMMIT, RED FIRST: `tests/security/officePairWithheld.test.jsx`, a second case named "A
+  READER'S SEARCH BY EITHER WORD FINDS NO CARD, AND NO WORD OF A CARD, THAT THE MAKER WITHHOLDS FROM READERS", read on two
+  searches: the reader's page as `PublicDossierView.jsx` mounts it, and the search's own player gate handed the town as
+  stored. Red on the base by its control (36 misses: with the house shown, no holder found by either word on either
+  search); green on the cure; the control's floor 15 where the reader's page counts 18. Its head lists batch 7b.
+- PLANTS, each taken out with `dossierSearch.js` sha256 `65362fe4eb7d5f15` equal: THE SECURITY PLANT (the index text reads
+  the record as handed, not the gated one) red, 162 misses on the player gate; THE FACE PLANT (PAIR made PLAIN) red 2 of 2
+  in the build's file, 18 misses.
+- THE EDGE GUARD by name on the cure: green, no edge added (the search is lazy; only its view imports it).
+- NOTHING BORN MOVES: one index text changed; no line a page prints changes.
+- NAMED FILES: the 41 test files that name the search, its views, the office's doors (`officeFace`, `officeHolderForms`),
+  with the edge guard and `doorFormsWithheld`: on the cure 6 red cases; the same files on a base worktree at
+  `35bb6d553961`: 5, case for case the same (`seatWordsOnce` 1, `ruinFilterRoster.walker` 2, `personRenameGuardWide` 1,
+  `safetyReaderBytes` 1), and one more on the cure, `chronicleSnapshotShape` 1, an UNSEEDED birth (its own header says
+  so) whose chronicle row prints the own title when the drawn city holds a paired leader (NAMES PAIR 4's batch 4b): red 2
+  of 5 runs on the base itself. The base's own; nothing new.
+- WORDS A VISITOR READS: none changes; FOR-THE-OWNER point 11 says what the search now finds.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/security/officePairWithheld.test.jsx` | its head lists batches 1 to 7a | its head lists batch 7b, and its second case | the guarantee grown with the search, as ordered |
+| the guarantee's second search | the start file: a reader's page | the reader's page and the player gate handed the town as stored | on the reader's page the record is served already projected, so only the gate handed a stored town can show an index that reads the maker's record (the plant) |
+
+## LISTED FOR THE JOIN'S ONE SIGNING
+
+- Nothing: no golden row, no stored picture, no pin re-taken.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING
+
+T-1, T-7, T-12 point 3, T-15 point 6, T-16 (point 4 whole, point 8 seats this brief), read at seating on the record at
+`f698c7ae59bb`; T-17 (point 1 records my seating, point 6 my place in the count) at `b97ff190757a`, read before the push
+of batch 7b. Nothing else rules this seat; the tie rows still wait on the chair's word.
+
+## FOR THE ONE WHO MERGES (every file outside docs this seat changed)
+
+- `src/domain/dossier/dossierSearch.js` (line 276 and one import at the end).
+- Tests: `tests/domain/people/officeFaceDossierSearch.test.js` (new); `tests/security/officePairWithheld.test.jsx` (its head
+  and a second case).
+
+## NAMED, NOT BUILT
+
+- The tie rows of the relationships tab, and with them the ties' index text of the search (`dossierSearch.js:360`):
+  waiting on the chair's word.
+- A person's label in an event's line: the veil's lane's (T-16 point 4), not this lane's.
+- Optional, on the chair's word: the narration's face by a door that faces an office being taken (NAMES PAIR 5, batch 6).
+- Units 5, 6, 7, 9 (current to batch 7b) and 10 of START-NAMES-PAIR-1.
+
+## RESUME PLAN (current at every push; a successor on another account starts here alone)
+
+1. Deepen; `git fetch origin lane/names-pair-2026-12-14`, stand on its tip; `npm ci`. Read COMMON-TWENTIETH and
+   START-NAMES-PAIR-6 on the record (`lane/chair-2026-11-08`), and by pointer START-NAMES-PAIR-5, -4, -3, -2, -1; this
+   STATE whole; every chair entry newer than T-16 that names this seat or lane. Run by name: the edge guard,
+   `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`,
+   `tests/domain/people/officeFace*.test.*` (all green at this tip). The base figures above are this tree's (N-96 (d)).
+2. BATCH 7b: MEASURED, BUILT AND PUSHED (this section). Batches 5b, 6, 7a: NAMES PAIR 5's.
+3. THE TIE ROWS WAIT: as NAMES PAIR 4's RESUME PLAN point 3 words it, on the chair's word naming the join's tip; the ties'
+   index text of the search waits with them.
+4. NEXT: units 5, 6, 7, 9, 10 as START-NAMES-PAIR-1 words them, each a commit, pushed after each. A unit that cannot
+   close whole inside the line is not begun.
+5. Scratch to rebuild (never committed): a base worktree OUTSIDE the repository at the previous tip, `node_modules`
+   linked; run the named files there and on the cure with `--reporter=json --outputFile=<file>` and diff the failed case
+   names. A measure probe lives under `tests/` for its run and is deleted after it.

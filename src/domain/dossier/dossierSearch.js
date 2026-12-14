@@ -273,7 +273,7 @@ export function enumerateDossierObjects(settlement, viewer = {}, options = {}) {
       type: 'npc', key: `npc:${entry.id}:${objects.length}`, tab: entry.tab, id: entry.id,
       names: [entry.currentName],
       text: [
-        npc.title, officeAsHeld(npc), npc.role, ...cardPowerNames(npc), cardHouseOf(npc), npc.structuralPosition, // 127-35 (5): the role as printed (the one print door) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
+        npc.title, officeInFace(npc, view, OFFICE_FACES.PAIR), npc.role, ...cardPowerNames(npc), cardHouseOf(npc), npc.structuralPosition, // 127-35 (5): the role as printed (the one print door; NAMES PAIR 6, batch 7b: the pair, as the card prints it) and as stored; read here, not through a shared helper (the observed-shape resolver unifies a shared helper's parameter across its callers); one line, so no cited line below moves
         ...traits.map((t) => (t ? t.value : '')),
         ...(dmFieldsSearchable ? [npc.activeConstraint, asRecord(npcGoalShownOf(view, npc).goal)?.short, npcGoalShownOf(view, npc).goal] : []), // FAITH-CURE D-3b
       ],
@@ -591,6 +591,7 @@ export function searchDossier(settlement, query, viewer = {}, options = {}) {
   return { settlement: enumeration.settlement, ...rankDossierObjects(enumeration, query, options) };
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { OFFICE_FACES, officeInFace } from '../people/officeFace.js'; // NAMES PAIR 6, batch 7b: a person's office in its face (the pair, as the card prints it); at the end of the file, so no cited line moves
 import { isVeiledPower } from '../people/cardVeil.js'; // AR-4 (A''); at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 /** FAITH-CURE D-3b: the goal halves the door withholds on this card (the index's Goal trait reads the record). @param {unknown} view @param {unknown} npc @returns {string[]} */

@@ -79,8 +79,16 @@ Written by NAMES PAIR 2, NAMES PAIR 3 and NAMES PAIR 4, kept current at every pu
    culture's own word, since what it writes cannot be told in advance. On the server, this reaches the AI once its shared
    code is rebuilt and deployed, which is yours to do.
 
-Not yet built (each prints today's word until its turn): the search by an office's word, the tie rows of the relationships page (they wait on two other
-lanes that change that page this day), the rumors.
+11. THE SEARCH (NAMES PAIR 6). A person's card prints the office as the pair, so the search now finds that person by either
+   word: in a born Germanic-inspired town, searching "Burgomaster" finds Luitgard Neumann (before, only "Mayor" did); in a
+   born Latin-inspired city, "Magistrate" and "Duumvir" both find Celer Scipio (before, only "Lord Mayor", the word
+   stored on his card). Of the 66 born towns, 18 leaders are found by a word that found them not before, in nine of the
+   eleven cultures. No line on the page changes: the search finds the same cards it shows. On a page you share, a
+   person whose office you keep from your players is found by neither word, as before.
+   - Kept as today, until the tie rows' turn: a tie found by searching an office's word.
+
+Not yet built (each prints today's word until its turn): the tie rows of the relationships page and what the search finds
+in them (they wait on two other lanes that change that page this day), the rumors.
 
 Kept as today, measured (NAMES PAIR 4): the office beside a local person on a neighbour's card (no part of the app writes
 that row today, so no town reaches it); the people without a place (each row says a FORMER office, "former Mayor", and the

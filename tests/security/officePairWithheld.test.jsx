@@ -32,6 +32,11 @@
  *   batch 7a (NAMES PAIR 5): not read here: the AI's inputs (`aiGrounding.js`, the grounding's people;
  *            `summary/tonightAtTheTable.js`, read by the briefs' composers) hand THE PLAIN WORD, one word, never the pair
  *            nor the own word.
+ *   batch 7b (NAMES PAIR 6): the dossier's search (`dossier/dossierSearch.js`, a person's index text holds the pair). A
+ *            READER'S SEARCH BY EITHER WORD FINDS NO CARD, AND NO WORD OF A CARD, THAT THE MAKER WITHHOLDS FROM READERS: read
+ *            on the reader's page as `PublicDossierView.jsx` mounts it (the players' record, both views set) and under the
+ *            search's own player gate handed the town as stored (the second case below). The control: the house shown,
+ *            either word finds the person on both.
  */
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -51,6 +56,8 @@ import { rulingChainOf } from '../../src/domain/dossier/powerStrata.js';
 import { composeTonightSheet } from '../../src/domain/summary/tonightSheet.js';
 import { printRecordOf } from '../../src/domain/display/printRecord.js';
 import { collectWorldBook } from '../../src/utils/generateWorldBook.js';
+import { recordWithRoleTitlesFollowed } from '../../src/domain/display/publicSafe.js';
+import { enumerateDossierObjects, foldSearchText, rankDossierObjects } from '../../src/domain/dossier/dossierSearch.js';
 
 afterEach(cleanup);
 
@@ -136,5 +143,53 @@ describe('NAMES PAIR 2 (unit 8) · what is withheld is withheld in both words', 
     expect(seatShown, 'the control: with the house shown, the seat row prints the pair').toBeGreaterThanOrEqual(SEAT_SHOWN_FLOOR);
     expect(sheetShown, 'the control: with the house shown, tonight\'s sheet prints the pair').toBeGreaterThanOrEqual(SHEET_SHOWN_FLOOR);
     expect(bookShown, 'the control: with the house shown, the players\' world book prints the pair').toBeGreaterThanOrEqual(BOOK_SHOWN_FLOOR);
+  }, 240000);
+});
+
+/** The two readers' searches (batch 7b): the reader's page as `PublicDossierView.jsx` mounts it (`OutputContainer.jsx` hands
+ *  the search the record it is served, its role titles followed, with both views set), and the search's own player gate
+ *  handed the town as stored, as the owner's preview of the players' page hands it.
+ *  @param {any} town @param {string} id @param {boolean} veiled */
+function readerSearchesOf(town, id, veiled) {
+  const rec = readerTownOf(town, id, veiled);
+  return {
+    'the reader\'s page': { rec, objects: enumerateDossierObjects(recordWithRoleTitlesFollowed(rec), { publicDossier: true, playerView: true }) },
+    'the player gate': { rec, objects: enumerateDossierObjects(printRecordOf(recordWithRoleTitlesFollowed(storedTownOf(town, id, veiled)), { audience: 'owner' }), { playerView: true }) },
+  };
+}
+/** Batch 7b's control, anti-vacuity: leaders found by either word with the house shown (18 on the reader's page at batch 7b), on each search. */
+const SEARCH_SHOWN_FLOOR = 15;
+
+describe('NAMES PAIR 6 (batch 7b) · the dossier\'s search', () => {
+  test('A READER\'S SEARCH BY EITHER WORD FINDS NO CARD, AND NO WORD OF A CARD, THAT THE MAKER WITHHOLDS FROM READERS', () => {
+    expect(PAIRED.length, 'anti-vacuity: leaders whose office prints a pair').toBeGreaterThanOrEqual(12);
+    /** @type {string[]} */ const misses = [];
+    /** @type {Record<string, number>} */ const shownFound = {};
+    for (const { at, town, id, pair, own } of PAIRED) {
+      const leader = town.npcs.find((/** @type {any} */ n) => n.id === id);
+      const plain = String(officeInFace(leader, town, OFFICE_FACES.PLAIN, cardOfficeOf(leader)));
+      const name = foldSearchText(leader.name);
+      for (const [surface, { objects }] of Object.entries(readerSearchesOf(town, id, false))) {
+        const hits = [plain, own].map((q) => rankDossierObjects(objects, q).groups.flatMap((g) => g.objects));
+        if (hits.every((list) => list.some((o) => o.type === 'npc' && /** @type {any} */ (o.raw)?.id === id))) shownFound[surface] = (shownFound[surface] || 0) + 1;
+        else misses.push(`${at}, ${surface}: the control, the house shown, is not found by either word`);
+      }
+      for (const [surface, { rec, objects }] of Object.entries(readerSearchesOf(town, id, true))) {
+        const held = foldSearchText(JSON.stringify(rec));
+        for (const q of [plain, own, pair]) {
+          for (const o of rankDossierObjects(objects, q).groups.flatMap((g) => g.objects)) {
+            const strings = [...o.names, ...o.text].map(foldSearchText);
+            if (o.type === 'npc' && /** @type {any} */ (o.raw)?.id === id) misses.push(`${at}, ${surface}: "${q}" finds the veiled card`);
+            if (strings.some((t) => t.includes(foldSearchText(pair)) || wordRe(foldSearchText(own)).test(t))) misses.push(`${at}, ${surface}: "${q}" finds a card bearing the withheld office`);
+            if (strings.some((t) => t.includes(name)) && strings.some((t) => wordRe(foldSearchText(plain)).test(t))) misses.push(`${at}, ${surface}: "${q}" finds a card naming the veiled holder with the office's word`);
+            if (surface === 'the reader\'s page' && o.names.length && !o.names.some((n) => held.includes(foldSearchText(n)))) misses.push(`${at}, ${surface}: "${q}" finds a card the readers' record does not hold`);
+          }
+        }
+      }
+    }
+    expect(misses).toEqual([]);
+    for (const surface of ['the reader\'s page', 'the player gate']) {
+      expect(shownFound[surface] || 0, `the control: with the house shown, ${surface} finds the holder by either word`).toBeGreaterThanOrEqual(SEARCH_SHOWN_FLOOR);
+    }
   }, 240000);
 });
