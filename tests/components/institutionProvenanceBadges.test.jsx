@@ -137,7 +137,9 @@ describe('InstitutionsTab cards — the provenance badge', () => {
     expect(pillText, 'the page\'s ? pill must render').toBeTruthy();
     // RE-KEYED (R2-CODE-B round 3, ruling (b)): "REQ" (history) left the roster, so the key no longer
     // promises it; the required row is unbadged (pinned below), and the key's other marks stand.
-    expect(pillText.textContent).toContain('you, the living world, or a dependency');
+    // re-aimed (JOIN CURES 4, 2026-12-14, the chair's word): the pill's sentence as the join's tree prints it, the Realm's
+    // door closed (DOORS 26 unit 2 (b), src/copy/sectionHelp.js: the help leaves the living world out while it is closed)
+    expect(pillText.textContent).toContain('you or a dependency');
     expect(pillText.textContent).not.toContain('history'); // anchored: the pill's text is read above
     // every mark the key promises is a glyph the badge really draws, each with its title
     const marks = [
