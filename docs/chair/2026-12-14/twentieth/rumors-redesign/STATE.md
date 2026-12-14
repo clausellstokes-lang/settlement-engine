@@ -38,13 +38,81 @@ Every rumor of the field at the base, counted in every class that tells its kind
 Projected by the plan sent: about 800 of the 2,780 liftable (457 true and half right, and the false that draw an opened
 subject). Measured after the build: below.
 
+## UNIT 3, THE WORDS AND THE DRAW (built 16:20 to 16:40 UTC; T-1 point 3 (a))
+
+- THE OPENED SUBJECTS (`townRumors.js :: OPEN_MATTERS`): a secret kept, bad blood between two, a debt. Each is now taken
+  by a rumor of every kind: a dead wrong rumor's matters (`FALSE_MATTERS`) gain the three, and "a debt dodged" is a debt.
+  A dead wrong rumor that names two draws its second from the same aim as its first, never the first; where the aim
+  holds no second, the list's next matter that names one alone. The guard (`rumorAdmitted`) refuses a dead wrong rumor
+  whose second is the seat's head.
+- THE FRAME (`rumorWords.js :: rumorFrameOf`, used by the telling itself): an opened subject is told from its one pool
+  (`tell.secret`, `tell.cold-tie`, `tell.debt`) at one keyed place, whatever the rumor's kind. Every other subject is
+  told as before and stays the maker's alone (READING, N-96 (b): (a) is read within the subjects (c) leaves liftable; the
+  frames of a subject (c) refuses stay as they are, so the maker's page keeps its whole range).
+- THE TABLE: `docs/chair/2026-12-14/twentieth/rumors-redesign/R1-rumor-lines.tsv` (the nineteenth chair's table at
+  `docs/chair/2026-12-13/nineteenth/rumors/R1-rumor-lines.tsv` stays as it was, as that seat's record); the converter
+  `scripts/gen-rumor-lines.mjs` reads the new one; `src/data/rumors/rumorLines.js` GENERATED, 69 pools, 194 lines.
+- THE WHISPER (`whisper.js`): a dead wrong debt is whispered in the whisper's own debt-dodged pool; a dead wrong secret
+  or bad blood is no whisper's option (the whisper has no pool for them). A whisper is never of anyone its rumor names.
+- RED FIRST: `tests/domain/rumors/rumorsKindBlind.test.js`, 2 cases, RED at the base (2 of 2), green after. ONE PLANT (a
+  half right rumor of an opened subject told from the true pool) reds 2 of 2; taken out, sha256 of `rumorWords.js` equal
+  (`97cf057b...33d6`).
+- By name after the unit: the rumors' four files and the new one, 29 of 29 green. The ten holders beside them
+  (`styleLaw`, `engineCoreLazyEdge`, `voicesLines`, `dossierDeviceCeilings`, `tabSentencesOnce`, `presumedThings`,
+  `presumptionClasses`, `tuningRegister`, `houseChosenClausesOnPlayersPage`, `playerFilesAtRest`): 198 green, 10 red,
+  each red the base's, its failure's text equal line for line to the base's run in a scratch worktree.
+
+WHAT MOVES IN A BORN TOWN (over the field): of 2,780 rumors, 1,379 are told in other words, in 414 of the 528 towns; 652
+of them have another matter (a dead wrong rumor's matter drawn anew over seven); NO KIND MOVES AND NO COUNT MOVES; no
+birth, golden or stored figure moves. The true and half right debts move because their pool holds ten lines now.
+
+## FOR THE OWNER (old beside new; his to strike)
+
+THE ONE LINE REWORDED: "{target} slipped out of a debt last season and thinks nobody noticed." is now "{person} has a
+debt hanging over them and hopes nobody notices." (so a true debt may take it). The other four lines of "a debt dodged"
+join the debt's pool as they were; the five lines each of a secret, bad blood and a debt keep their words in pools now
+named `tell.*`.
+
+TWENTY RUMORS OF THE FIELD, OLD BESIDE NEW (the town's seed, the rumor, its kind):
+- rr-germanic-hamlet-0 rumor.1, true: "Ask Gertrude Schneider about Volkera Richter and you will hear about a debt." -> "Do not lend to Volkera Richter; you will not see it back."
+- rr-germanic-hamlet-5 rumor.1, half right: "Tangmar Schäfer has a hold on Christiane Schneider: there is money owing." -> "Christiane Schneider still has not paid Tangmar Schäfer back."
+- rr-germanic-village-1 rumor.2, true: "Ask Ludwig Wagner about Eadgyth Richter and you will hear about a debt." -> "Eadgyth Richter borrowed from someone and has been dodging them since."
+- rr-germanic-village-4 rumor.2, true: "Walburga Maier crosses the street when Guta Huber comes by; money is owed." -> "Walburga Maier has a debt and has been hiding from it."
+- rr-germanic-town-0 rumor.3, true: "Thecla Eisenberg crosses the street when Elfriede Maier comes by; money is owed." -> "Thecla Eisenberg has a debt hanging over them and hopes nobody notices."
+- rr-germanic-town-2 rumor.2, false: "Clemens Klein has a debt and has been hiding from it." -> "Clemens Klein borrowed from someone and has been dodging them since."
+- rr-germanic-town-4 rumor.4, false: "Friedrich Gärtner moves goods by night, and not for the cool air." -> "Friedrich Gärtner bought a favour from someone who should not sell them."
+- rr-germanic-town-6 rumor.5, false: "Burkhard Naumann has a sweetheart nobody is meant to know about." -> "Burkhard Naumann has been keeping something back, and it shows."
+- rr-germanic-city-1 rumor.5, false: "Wigbert Gruber goes walking late, and not alone." -> "Keep Wigbert Gruber and Mathilde Braun at different tables."
+- rr-germanic-city-3 rumor.1, false: "There was money in it when Hedwig Krüger got that permission." -> "Hedwig Krüger is courting somebody quietly, they say."
+- rr-germanic-city-4 rumor.5, false: "Severin Fuchs owes half the town and pays none of it." -> "Severin Fuchs moves goods by night, and not for the cool air."
+- rr-germanic-city-6 rumor.4, half right: "Ask Ottilia Lange about Aldric Moser and you will hear about a debt." -> "Aldric Moser borrowed from someone and has been dodging them since."
+- rr-germanic-metropolis-1 rumor.4, false: "Irene Engel is courting somebody quietly, they say." -> "There is bad blood between Irene Engel and Ottilie Kauf."
+- rr-germanic-metropolis-2 rumor.7, half right: "Klara Forster has a hold on Ermintrude Keller: there is money owing." -> "Ermintrude Keller still has not paid Klara Forster back."
+- rr-latin-town-4 rumor.1, false: "Quintus Nero owes half the town and pays none of it." -> "Titia Tubertus has a hold on Quintus Nero: there is money owing."
+- rr-latin-city-6 rumor.8, false: "Plautilla Flavius bought a favour from someone who should not sell them." -> "Plautilla Flavius has been keeping something back, and it shows."
+- rr-celtic-town-4 rumor.6, false: "Nechtan Sweetman got what was wanted with a purse, not a plea." -> "Ask Nechtan Sweetman a straight question and watch how long the answer takes."
+- rr-arabic-village-3 rumor.3, false: "Arwa al-Hakim gives short weight, if you do not watch the scales." -> "Latifa al-Jabbar has a hold on Arwa al-Hakim: there is money owing."
+- rr-arabic-village-6 rumor.4, false: "Ola al-Misri gives short weight, if you do not watch the scales." -> "Fatima al-Mawsili has a hold on Ola al-Misri: there is money owing."
+- rr-arabic-hamlet-1 rumor.3, half right: "Ghalia ibn Khalid has a matter they would sooner nobody looked into." -> "There is something Ghalia ibn Khalid does not want known; anyone can see that much."
+
+NAMED FOR THE OWNER, NOT CHANGED: under a dead wrong rumor whose one named person does keep something, the maker's fold
+reads "Not this. What <name> does keep is on their card."; under a secret's vague line that "Not this." reads oddly.
+
 ## FOR THE OWNER'S SIGNING
 
 (none yet)
 
 ## SIGNED BY THE SEAT (N-96)
 
-(none yet)
+- `tests/domain/rumors/townRumors.test.js`, the plant "a false rumor off the short list": `matter: 'secret'` to
+  `matter: 'crime.smuggling'` (a secret is on the list now; the limit and its plant stand).
+- `tests/domain/rumors/rumorWords.test.js`, "every rumor pool holds five lines at the least": the pools it reads gain
+  `tell` (the opened subjects' pools; without it the rule would read them not at all).
+- `tests/domain/voices/voicesWhisper.test.js`, the birth added for a quoted whisper: `hxd-town-6` to `hxd-town-34` (the
+  first of `hxd-town-0` to `-39` whose page quotes one now, a dead wrong one: the case's assertions unchanged).
+- READING (N-96 (b)): the redesigned table lives under this lane's folder; the nineteenth chair's table stays as its
+  seat's record.
+- READING (N-96 (b)): (a) is read within the subjects (c) leaves liftable (above).
 
 ## NAMED, NOT BUILT
 
@@ -55,7 +123,7 @@ subject). Measured after the build: below.
 A successor on another account starts from this STATE alone:
 1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`);
    read COMMON-TWENTIETH.md, the start file, and every T entry newer than 16:00 UTC on 2026-12-14 naming this seat.
-2. Step 1 and the measure are done and sent. The plan sent at 16:20 UTC is the build: unit 3 (the words and the draw),
-   then unit 4 (the predicate and its proof), then the close.
+2. Step 1, the measure (sent 16:20 UTC) and unit 3 are done and pushed. Next: unit 4 (the predicate
+   `rumorLiftable(settlement, rumorId)` in `townRumors.js` and its proof, red first, one plant), then the close.
 3. The measure's script stands outside the repository and is lost with this container: it is re-made from the recipe
    above and the classes' definitions sent to the chair.

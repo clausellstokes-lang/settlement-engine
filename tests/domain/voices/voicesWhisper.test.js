@@ -30,8 +30,9 @@ beforeAll(async () => {
       born.push({ seed, s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: tier }), null, { seed, customContent: {} }) });
     }
   }
-  // a birth whose page quotes a whisper (measured: one person quote in about a hundred is a whisper)
-  born.push({ seed: 'hxd-town-6', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'hxd-town-6', customContent: {} }) });
+  // a birth whose page quotes a whisper (measured: one person quote in about a hundred is a whisper; re-aimed from
+  // hxd-town-6 by RUMORS REDESIGN 1, whose dead wrong matters moved: hxd-town-34 quotes one, of a favour bought)
+  born.push({ seed: 'hxd-town-34', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'hxd-town-34', customContent: {} }) });
 }, 240_000);
 
 const COLD_TIES = ['rival', 'enemy', 'political'];

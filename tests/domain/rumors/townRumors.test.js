@@ -96,7 +96,7 @@ describe('the town\'s own rumors: the set', () => {
     expect(rumorAdmitted(aFalse, facts)).toBe(true);
     expect(rumorAdmitted({ ...aFalse, target: head }, facts), 'a false rumor of the seat\'s head').toBe(false);
     expect(rumorAdmitted({ ...aFalse, matter: 'crime.killing' }, facts), 'a false rumor of a violent matter').toBe(false);
-    expect(rumorAdmitted({ ...aFalse, matter: 'secret' }, facts), 'a false rumor off the short list').toBe(false);
+    expect(rumorAdmitted({ ...aFalse, matter: 'crime.smuggling' }, facts), 'a false rumor off the short list').toBe(false);
     expect(rumorAdmitted({ ...aHalf, wrong: head }, facts), 'a half right rumor that accuses the seat\'s head').toBe(false);
     expect(rumorAdmitted({ ...aHalf, matter: 'crime.killing' }, facts), 'a half right rumor that accuses one of a violent matter').toBe(false);
     for (const catalogId of ['kidnapping_ring', 'human_trafficking_network', 'outlaw_shelter', 'slave_market', 'slave_market_district']) {

@@ -124,7 +124,7 @@ describe('the town\'s own rumors, in words', () => {
 
   it('every rumor pool holds five lines at the least', () => {
     for (const [pool, lines] of Object.entries(RUMOR_LINES)) {
-      if (/^(true|half|false|heard|teller)\b/.test(pool)) expect(lines.length, pool).toBeGreaterThanOrEqual(5);
+      if (/^(tell|true|half|false|heard|teller)\b/.test(pool)) expect(lines.length, pool).toBeGreaterThanOrEqual(5);
     }
   });
 });

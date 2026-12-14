@@ -23,6 +23,13 @@ import { FAVOUR_OF, TIE_GROUP, spokenNameOf } from '../voices/personGrounds.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 import { cardHouseOf } from '../people/cardPowers.js';
 
+/**
+ * The whisper's pool for a dead wrong rumor's matter (RUMORS REDESIGN 1): a debt is whispered as one dodged; a dead wrong
+ * rumor of a matter with no whisper's pool (a secret kept, bad blood between two) is no whisper.
+ * @type {Readonly<Record<string, string>>}
+ */
+const WHISPER_POOL = Object.freeze({ 'short-weight': 'short-weight', debt: 'debt-dodged', 'night-goods': 'night-goods', 'favour-bought': 'favour-bought', sweetheart: 'sweetheart' });
+
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 /** @param {string} key @returns {number} a draw in [0, 1) */
@@ -50,9 +57,9 @@ export function whisperGroundOf(s, npc) {
     const theirs = powerOf(other);
     return !!mine && !!theirs && mine !== theirs && rels.some((r) => Array.isArray(r?.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.includes(mine) && r.pair.includes(theirs));
   };
-  const options = townRumorsOf(s).filter((r) => r.kind === 'false' || r.matter === 'bond').filter((r) => {
+  const options = townRumorsOf(s).filter((r) => (r.kind === 'false' && Object.hasOwn(WHISPER_POOL, r.matter)) || r.matter === 'bond').filter((r) => {
+    if ([r.target, r.person, r.other].map(str).includes(id)) return false;
     const named = (r.kind === 'false' ? [r.target] : [r.person, r.other]).map(str);
-    if (named.includes(id)) return false;
     return named.some((o) => coldTie(o) || coldPower(o)) || (!!house && str(r.place?.name) === house);
   });
   if (!options.length) return null;
@@ -62,7 +69,7 @@ export function whisperGroundOf(s, npc) {
     // the tab's own "what is so", in the form the card prints it ("In truth, <note>."): its first letter lowered, its stop off
     const so = str(townRumorWordsOf(s).find((w) => w.id === r.id)?.so);
     const note = so ? `${so.charAt(0).toLowerCase()}${so.slice(1).replace(/\.$/, '')}` : null;
-    return other ? { ground: 'whisper', pool: `person.whisper-${r.matter}`, fill: { other }, tie: `whisper:${r.id}`, rumor: r.id, note } : null;
+    return other ? { ground: 'whisper', pool: `person.whisper-${WHISPER_POOL[r.matter]}`, fill: { other }, tie: `whisper:${r.id}`, rumor: r.id, note } : null;
   }
   const other = spokenNameOf(facts.people.get(str(r.person)));
   const partner = spokenNameOf(facts.people.get(str(r.other)));

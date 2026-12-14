@@ -19,8 +19,11 @@
  *   half     the right matter with ONE thing wrong (the person, the house, the power or the side); where the wrong thing
  *            is a person the rumor is held to a false rumor's limits, since it accuses one the record does not
  *   false    dead wrong: aimed at one the record gives the town a reason to distrust (a cold tie, a power cold to the
- *            seat's, one who came grown), DRAWN WITHOUT READING THE TRUTH; its matter from FALSE_MATTERS alone. Its note
- *            alone reads the truth: 'something' where the record holds a matter of the one named, else 'nothing'.
+ *            seat's, one who came grown), DRAWN WITHOUT READING THE TRUTH; its matter from FALSE_MATTERS alone; where its
+ *            matter names two, the second is drawn from the same aim. Its note alone reads the truth: 'something' where
+ *            the record holds a matter of the one named, else 'nothing'.
+ * THE WORDS ARE BLIND TO THE KIND (RUMORS REDESIGN 1; T-1 point 3 (a)): an OPENED subject (OPEN_MATTERS) is taken by a
+ * rumor of every kind, and its telling is drawn from one pool by one draw whatever its kind (`rumorWords.js`).
  * THE LIMITS (the guard): no rumor is drawn from a house of crime the voices give no kind (`houseFamily.js ::
  * CRIMINAL_KINDS`, by catalogue id, never by a word), nor of a person of such a house, nor from a catalogue entry whose id
  * holds `slave` or `enslaved`; a rumor that accuses one the record does not never names a violent matter and never the
@@ -48,8 +51,15 @@ import { SUPPLY_FACTION_WANTS } from '../../data/supplyGoods.js';
 
 /** The kinds, in the order a place's draw reads the weights. */
 export const RUMOR_KINDS = Object.freeze(['true', 'half', 'false']);
-/** A dead wrong rumor's matter: small things alone (the ruling's short fixed list). */
-export const FALSE_MATTERS = Object.freeze(['short-weight', 'debt-dodged', 'night-goods', 'favour-bought', 'sweetheart']);
+/**
+ * A dead wrong rumor's matter: small things alone (the ruling's short fixed list), and the OPENED subjects, which a rumor of
+ * every kind takes (RUMORS REDESIGN 1: "a debt dodged" is a debt; a secret kept; bad blood between two).
+ */
+export const FALSE_MATTERS = Object.freeze(['short-weight', 'debt', 'night-goods', 'favour-bought', 'sweetheart', 'secret', 'cold-tie']);
+/** THE OPENED SUBJECTS: each taken by a rumor of every kind, and told from one pool by one draw whatever the kind. */
+export const OPEN_MATTERS = Object.freeze(['secret', 'cold-tie', 'debt']);
+/** The opened subjects that name two persons: a dead wrong one draws its second from the same aim. */
+const TWO_NAMED = Object.freeze(['cold-tie', 'debt']);
 /** The matters that are of violence: never the matter of a rumor that accuses one the record does not. */
 export const VIOLENT_MATTERS = Object.freeze(['crime.killing']);
 /** The sources. */
@@ -160,6 +170,7 @@ export function rumorAdmitted(r, facts) {
     if (VIOLENT_MATTERS.includes(str(r.matter))) return false;
     const accused = r.kind === 'false' ? str(r.target) : str(r.wrong);
     if (!accused || facts.seatHeads.has(accused)) return false;
+    if (r.kind === 'false' && str(r.other) && facts.seatHeads.has(str(r.other))) return false;
   }
   if (r.kind === 'false' && !FALSE_MATTERS.includes(str(r.matter))) return false;
   return true;
@@ -307,9 +318,15 @@ function composeRumors(s) {
     if (kind === 'false') {
       if (falseAt >= distrust.length) return null;
       const target = distrust[falseAt];
-      const matter = FALSE_MATTERS[Math.floor(drawOf(`${key}::rumors.false::${falseAt}`) * FALSE_MATTERS.length)];
+      // the second named, where the matter names two: drawn from the same aim, never the target; where the aim holds no
+      // second, the list's next matter that names one alone
+      const others = distrust.filter((id) => id !== target);
+      const other = others.length ? others[Math.floor(drawOf(`${key}::rumors.false.other::${falseAt}`) * others.length)] : '';
+      const at = Math.floor(drawOf(`${key}::rumors.false::${falseAt}`) * FALSE_MATTERS.length);
+      const matter = /** @type {string} */ (Array.from(FALSE_MATTERS, (_, k) => FALSE_MATTERS[(at + k) % FALSE_MATTERS.length])
+        .find((m) => other || !TWO_NAMED.includes(m)));
       falseAt += 1;
-      return { source: 'false', matter, target, wrongIs: null, card: { kind: 'person', id: target } };
+      return { source: 'false', matter, target, ...(TWO_NAMED.includes(matter) ? { other } : {}), wrongIs: null, card: { kind: 'person', id: target } };
     }
     const order = SOURCE_TIERS.flatMap((tier) => [...tier].sort((a, b) => drawOf(`${key}::rumors.source::${i}::${a}`) - drawOf(`${key}::rumors.source::${i}::${b}`)));
     for (const src of order) {

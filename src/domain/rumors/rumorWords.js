@@ -2,10 +2,14 @@
  * domain/rumors/rumorWords.js: THE TOWN'S OWN RUMORS, IN WORDS (RUMORS 1, N-108 point 2).
  *
  *   townRumorWordsOf(settlement)   every rumor of the town's one set, told: { id, telling, heard, kind, so, card }
+ *   rumorFrameOf(settlement, rumor) the pool a rumor's telling is drawn from, and the line's keyed place in it
  *
  * THE TELLING is a line of its pool (`data/rumors/rumorLines.js`, generated from the table), chosen on the town's key and
- * the rumor's place in the set. A half right rumor is told in the true pool's words with its one wrong thing in place, so
- * no kind shows in its words; a dead wrong one in its small matter's pool. WHERE IT IS HEARD: a kind of person at a house
+ * the rumor's place in the set. THE WORDS ARE BLIND TO THE KIND (RUMORS REDESIGN 1; T-1 point 3 (a)): a rumor of an
+ * opened subject (`townRumors.js :: OPEN_MATTERS`) is told from that subject's one pool (`tell.<matter>`) at one keyed
+ * place, whatever its kind; a half right one with its one wrong thing in place, a dead wrong one naming whom it is aimed
+ * at. Any other subject is told as before: a half right rumor in the true pool's words, a dead wrong one in its small
+ * matter's pool. WHERE IT IS HEARD: a kind of person at a house
  * the town holds, never a name. THE MAKER'S FOLD (`kind`, `so`, `card`) holds labels and the town's facts alone: its
  * kind in a word or two; what is so, said as a fact, restating no secret; and the card that holds the matter, by its
  * printed name. A person is named through the voices' one name door (`personGrounds.js :: spokenNameOf`), a power by its
@@ -18,7 +22,7 @@
  */
 import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
 import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
-import { townRumorsOf, rumorFactsOf } from './townRumors.js';
+import { townRumorsOf, rumorFactsOf, OPEN_MATTERS } from './townRumors.js';
 import { spokenNameOf } from '../voices/personGrounds.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
@@ -66,6 +70,22 @@ const label = (pool) => str(RUMOR_LINES[pool]?.[0]?.text);
 /** @type {WeakMap<object, ReadonlyArray<RumorWords>>} */ const MEMO = new WeakMap();
 
 /**
+ * THE FRAME: the pool a rumor's telling is drawn from, and the keyed place in it the draw starts at. An opened subject's
+ * pool and place are drawn with no regard to the rumor's kind.
+ * @param {Record<string, any> | null | undefined} settlement @param {Record<string, any> | null | undefined} r
+ * @returns {{ pool: string, at: number } | null}
+ */
+export function rumorFrameOf(settlement, r) {
+  if (!settlement || typeof settlement !== 'object' || !r || typeof r !== 'object') return null;
+  const matter = str(r.matter);
+  const pool = OPEN_MATTERS.includes(matter) ? `tell.${matter}`
+    : r.kind === 'false' ? `false.${matter}` : r.kind === 'half' && matter.startsWith('crime.') ? 'half.crime' : `true.${matter}`;
+  const lines = RUMOR_LINES[pool] || [];
+  if (!lines.length) return null;
+  return { pool, at: Math.floor(drawOf(`${rumorFactsOf(settlement).key}::rumors.line::${str(r.id)}`) * lines.length) };
+}
+
+/**
  * @param {Record<string, any> | null | undefined} settlement @returns {ReadonlyArray<RumorWords>}
  */
 export function townRumorWordsOf(settlement) {
@@ -90,9 +110,9 @@ function tell(s, r, said) {
     return lines.length ? lines[Math.floor(drawOf(`${facts.key}::rumors.${what}::${r.id}`) * lines.length)].text : '';
   };
   /** a line of the pool, from its keyed place on, whose words the town has not yet said @returns {string} */
-  const fresh = (/** @type {string} */ pool, /** @type {string} */ what, /** @type {Record<string, string>} */ values) => {
+  const fresh = (/** @type {string} */ pool, /** @type {string} */ what, /** @type {Record<string, string>} */ values, /** @type {number} */ from = -1) => {
     const lines = RUMOR_LINES[pool] || [];
-    const at = Math.floor(drawOf(`${facts.key}::rumors.${what}::${r.id}`) * lines.length);
+    const at = from >= 0 ? from : Math.floor(drawOf(`${facts.key}::rumors.${what}::${r.id}`) * lines.length);
     for (let k = 0; k < lines.length; k += 1) {
       const text = put(lines[(at + k) % lines.length].text, values);
       if (text && !said.has(text)) { said.add(text); return text; }
@@ -115,12 +135,14 @@ function tell(s, r, said) {
     // the place by its kind: where the rumor is heard, else the town by its name
     where: r.place && str(r.place.name) ? houseNamed(str(r.place.name), s) : str(s.name),
   };
-  // THE TELLING: a half right rumor of a person speaks of the wrong one in the true pool's words
-  const told = { ...fill, ...(r.kind === 'half' && matter === 'secret' ? { person: fill.wrong } : {}),
+  // THE TELLING: a half right rumor of a person speaks of the wrong one in the true pool's words; a dead wrong one of an
+  // opened subject names whom it is aimed at in the subject's own slot
+  const told = { ...fill, ...(r.kind === 'false' && OPEN_MATTERS.includes(matter) ? { person: fill.target } : {}),
+    ...(r.kind === 'half' && matter === 'secret' ? { person: fill.wrong } : {}),
     ...(r.kind === 'half' && matter === 'cold-tie' ? { other: fill.wrong } : {}),
     ...(r.kind === 'half' && crime ? { house: fill.wrongHouse } : {}) };
-  const pool = r.kind === 'false' ? `false.${matter}` : r.kind === 'half' && crime ? 'half.crime' : `true.${matter}`;
-  const telling = fresh(pool, 'line', told);
+  const frame = rumorFrameOf(s, r);
+  const telling = frame ? fresh(frame.pool, 'line', told, frame.at) : '';
   if (!telling) return null;
   // WHERE IT IS HEARD
   const place = r.place && str(r.place.name) ? r.place : null;
