@@ -3907,11 +3907,74 @@ table SENT TO THE CHAIR BY MESSAGE:
 | THE KEY'S REACH, (iii) the stored seed on any road | DOES NOT HOLD (no road serves it) |
 | THE MINT'S LENGTH | HOLDS; no cure before the chair's word |
 
-## SERVER-VEIL 34: RESUME PLAN (written 2026-12-14 18:40 UTC; at 18:53 UTC: (2) is whole and SENT, the chair rules THE KEY'S REACH and THE MINT'S LENGTH)
-A successor on another account starts here alone, in the start file's order: (2) is SENT and asks the chair's word on THE KEY'S
-REACH, whose cure no batch of T-6 point 4 holds; read the chair's ruling on the record (COMMON point 12) before (3). Then (3) THE
-MEETING: merge `lane/players-gain-build-2026-12-14` at the newest sha the chair's record names for it, by git's own merge, and run
-every file under `tests/security` by name on the merged tree; (4) THE CHAIN'S ONE CHANGE in ONE NEW MIGRATION numbered after the
-merged tree's last, in T-6 point 4 (a)'s order, a cure that would serve anything the chain withholds today sent to the chair as
-a plan first (S5's second named line among them); (5) the proofs whole once; (6) the page's batch: THE COPY'S KEY, LATER ROW (c),
-THE POWERS' WANTS, LATER ROW (d).
+## THE CHAIR'S RULINGS ON ROW (2) (by message after 18:52 UTC; on the record as T-13 point 2; written 2026-12-14 19:00 UTC)
+- THE KEY'S REACH IS NOT CURED IN THE CHAIN: the id stays served and keys what the maker's page and a reader's page both show; a
+  draw whose outcome a reader's page may withhold moves to the stored seed (T-13 point 2 (a)), in page code, on the lanes that own
+  the draws. THE CHAIN'S ONE CHANGE GAINS NO ROW FOR IT. This seat's part is the measure, sent by message.
+- S5's SECOND NAMED LINE: its plan to the chair by message first; it rides in the chain's one change only if the chair signs it.
+  ITS PLAN WAS SENT (19:00 UTC).
+- LATER ROW (d): in the page's batch, as ruled.
+- THE MEETING waits on the players' lane's next push; the chair names that tip on the record.
+
+## ROW (2), CLOSED BY LABEL (written 2026-12-14 19:00 UTC; CONFIRMED where a case ran)
+HELD WITH THE COPY'S WRITER: ROW T's guarantee tried once on the road by which a copy is written from a share (the client's whole
+writer: the fetch, its scrubs, the normalize, the saved copy and the library), every form of ROW T's arm, both leads: it holds
+there (10 copies, none carries a withheld tie or lead). CLOSED AS NOT FOUND.
+EACH LABEL BELOW IS CLOSED AS NOT FOUND (the chair's ruled wording): named by an earlier chair; its case stood only in messages
+no account can read; no guarantee of it stands in any file; not cured and not made again.
+| label (the chair's list of fourteen) | SERVER-VEIL 33's row |
+| --- | --- |
+| D6's open part | 13 |
+| H12 | 12 (its label holds D6, F10, H12) |
+| C17's default rows of part C | 12 |
+| THE FROZEN COPY's further limit | 11 (not in the fourteen by that name) |
+| a further property of the mint (N-84 point 1 (e), first line) | 15 |
+| N-84 point 1 (e), second line (an older writer of person ids) | 15 (not in the fourteen by that name; no road reaches it) |
+| the office ids of worlds off under the law | none (in no row and in no file of this lane) |
+| ROW K's one limit | none (in no row by that name) |
+| SERVER-VEIL 29's two lines and SERVER-VEIL 30's one line | 22 (not in the fourteen by that name) |
+The rest of the fourteen, mapped: WHAT A TOWN MADE BEFORE THE FIRST CURE STILL HOLDS is row 14 (H5b), in the chain's batch; an id
+not the mint of a name beside it is row 16, in the chain's batch; two records share a served id is row 17, its plan with the
+chair; a name the maker types in another spelling is row 18, NOT BUILT (T-6 point 4 (d)); a town taken from a share lacks the
+powers' wants is row 19, in the page's batch; HELD WITH THE REALM'S DOOR is row 20, the owner's; HELD WITH THE COPY'S WRITER is
+row 21, closed above; HELD WITH A FAMILY'S TIERS is not of the veil (a label of the rungs' lane, N-128 point 5 (c)).
+
+## FOR THE OWNER'S HAND (written 2026-12-14 19:00 UTC)
+LIMITS THAT COULD NOT BE MADE AGAIN, by label (each closed as not found, above): D6's open part; H12; C17's default rows of part
+C; THE FROZEN COPY's further limit; a further property of the mint; an older writer of person ids; the office ids of worlds off
+under the law; ROW K's one limit; SERVER-VEIL 29's two lines and SERVER-VEIL 30's one line; HELD WITH THE COPY'S WRITER (tried
+on its guarantee and found to hold).
+THE MINT'S LENGTH, measured, the chair to rule: if it is ruled, the hosted functions' engine bundles are rebuilt and deployed by
+the owner's hand.
+NOTHING OF THE CHAIN IS YET THIS SEAT'S: no file of the chain changed at this seat's close.
+
+## SERVER-VEIL 34 CLOSES AT ITS LINE: BUILT (this commit) (written 2026-12-14 19:00 UTC)
+| row | word |
+| --- | --- |
+| (1) THE BASE | DONE: the lane's arms by name, 26 files, 312 of 312 |
+| (2) THE MEASURE'S REST, THE KEY'S REACH, THE MINT'S LENGTH | SENT; RULED IN PART (T-13 point 2); closed by label above |
+| (2) THE KEY'S REACH (i), ITS EYE PART | NOT MADE: the successor's first row (RESUME PLAN 1) |
+| S5's SECOND NAMED LINE | ITS PLAN SENT; the chair's word awaited |
+| (3) to (7) | NOT BEGUN |
+SIGNED BY THE SEAT (N-96): nothing. FOR THE OWNER'S SIGNING: nothing. WORDS FOR THE OWNER'S VETO: none.
+
+## SERVER-VEIL 34: RESUME PLAN (written 2026-12-14 19:00 UTC; supersedes every earlier one)
+A successor on another account starts here alone. Read this section whole, then the chair's record from T-13 on (COMMON point
+12), and the chair's messages if any reach it. The particulars of every measure went by message alone and are in no file.
+1. THE KEY'S REACH (i), ITS EYE PART, by message alone: for each pick a page makes when it opens (the callers of the two
+   `pickKeyOf`, in `domain/display/pickKey.js` and `domain/voices/voicePlan.js`, and the sites that hash the id or the seed), a
+   line an eye of the maker's screen hides whose INPUTS the readers' record still carries: name it by pick. Method: a field of
+   made towns on the twin; for each eye of `galleryVeil.js :: CARD_KINDS`, hide it, project the readers' record, and run the
+   pick on it at the DM audience. Such a line is a field the chain should withhold: a row for the chain's one change, its plan to
+   the chair first.
+2. S5's SECOND NAMED LINE: build only on the chair's signed word, inside the chain's one change.
+3. THE MEETING (start file row (3)): merge `lane/players-gain-build-2026-12-14` at the tip the chair's record names, by git's
+   own merge; every file under `tests/security` by name on the merged tree; a conflict in the chain, its twin or the veil's page
+   is a STOP.
+4. THE CHAIN'S ONE CHANGE (row (4)): ONE NEW MIGRATION numbered after the merged tree's last, in T-6 point 4 (a)'s order (LATER
+   ROW (a); LATER ROW (b), its plan to the chair first; FORMER's optional follow-up; H5b; S5's first named line; S5's second if
+   signed; THE FOLD'S REACH last). Each red first, one plant, pushed alone.
+5. THE PROOFS WHOLE once, started as soon as (4)'s last cure is pushed, as this STATE's earlier sections say how.
+6. THE PAGE'S BATCH: THE COPY'S KEY (T-11 point 4 (a) to (c)), LATER ROW (c), THE POWERS' WANTS, LATER ROW (d).
+7. THE CLOSE as the start file's row (7) words it.
+The base: SERVER-VEIL 33's figures; the lane's arms 26 of 26 files green at 5882d07dc8d7 (this section's STEP 1).
