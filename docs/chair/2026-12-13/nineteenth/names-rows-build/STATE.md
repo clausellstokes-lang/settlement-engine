@@ -1004,3 +1004,62 @@ head. Nothing is unpushed. A successor starts here alone:
 3. THE PLAIN COLUMN (N-25 point 7), as BUILD 2's RESUME PLAN item 4 words it; a no-culture cell that needs the door is a
    STOP.
 4. OPTIONAL FOLLOW-UP, named, not built: a twin test over every string literal under `src`.
+
+# NAMES ROWS BUILD 6: STATE (carried on from NAMES ROWS BUILD 5 above)
+
+- **Seat:** NAMES ROWS BUILD 6, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
+  the one writer of `lane/names-rows-2026-12-13` from `5e7a81739e10`. Start file:
+  `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-BUILD-6.txt` on the record at `f361addf0556`, its sha256
+  `a4acaa78...e0c9` matched. COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-4, -5 and -6, this STATE, N-52, N-73 point 1 (c),
+  N-77 points 1 and 2, N-96 (COMMON point 16), N-112 point 1, N-113 point 1 and N-115 read; NAMES BUILD 6's STATE on
+  `lane/names-build-2026-12-13` at `393f566eaef4` read in the parts the start file names.
+
+## STEP 1, THE BASE (05:46 to 05:55 UTC)
+
+| check | figure |
+|---|---|
+| the lane read by name | `5e7a81739e10` letter for letter; the checkout deepened |
+| `npm ci` | exit 0 |
+| `typecheck:ratchet`, `typecheck:domain:strict`, `lint` | exit 0: 167, 1113, 0 errors (40 warnings) |
+| the ten named files | 468 of 468 |
+
+The field's and the walkers' base figures are BUILD 5's at its close (N-96 (d)).
+
+## UNIT 2, THE ONE MERGE (05:55 to 06:05 UTC)
+
+`fbdf378d95529ac445dc252800815f305f640a4e`: `lane/names-build-2026-12-13` at `393f566eaef41df2355da7fd1ba822106af6366c`
+(NAMES BUILD 6's close) merged into this lane, a commit of its own. NO CONFLICT: three files changed on both sides
+(`tests/domain/display/houseNameCallers.scan.test.js`, `tests/lint/houseNameBinding.shared.mjs`,
+`tests/lint/presumedThings.walker.test.js`), merged by git with both sides' work standing.
+
+After it: the ten named files with the names' lane's scan and its batches' tests by name (24 files: the ten, and
+`houseNamesInteriorBatch`, `houseNamesDisplayBatchA` to `D`, `houseNamesStoredSentences`, `institutionProfile`,
+`houseNamesDossierBatch`, `houseNamesDailyLifeBatch`, `houseNamesTraditionsBatch`, `houseNamesJournalBatch`,
+`houseNamesEntityRefBatch`, `houseNamesPrintBatchB`, `houseNamesPrintLibBatch`): 683 of 683. THE DOOR'S GUARANTEE by
+execution: `doorFormsWithheld` and the rows test's guarantee cases green among them.
+
+THE FIELD, 192 births, `5e7a81739e10` against `fbdf378d9552`, one compare (499,193 lines of the earlier render; the
+compare counts the lines of the earlier render, every view of every seed as a multiset, both ways):
+
+| culture | lines moved | towns |
+|---|---|---|
+| South-Asian-inspired | 360 | 64 of 66 |
+| East-Asian-inspired | 101 | 12 of 12 |
+| Arabic-inspired | 80 | 12 of 12 |
+| Mesoamerican-inspired | 102 | 12 of 12 |
+| Steppe-inspired | 23 | 8 of 12 |
+| Latin-, Greek-, Norse-, Celtic-, Germanic-, Slavic-inspired | 0 | 0 of 78 |
+
+Every moved line read in a sample is a built row of the five now printed through the door at a site the names' builders
+moved (the Economics tab's houses, the Daily Life lines, the Magic tab's suppliers, the print's Services, Institutions and
+Economics chapters). The plan holds no blend and no record of no culture; the rows test's blend and no-culture cases are
+green.
+
+## RESUME PLAN (NAMES ROWS BUILD 6, kept current at every push)
+
+Pushed: STEP 1; unit 2 (the merge). Next, in order: unit 3 (the six's rows, Latin-inspired first, as BUILD 5's RESUME PLAN
+item 2 words it), unit 4 (the five's twins from `TWINS-PROPOSAL.md`), unit 5 (the goal's site, as NAMES BUILD 6's RESUME
+PLAN item 2 words it), unit 6 (the plain column), unit 7 (the cremation rungs in one message to the chair). THE FIELD'S
+TOOLS: `mkplan.mjs` as BUILD 5's RESUME PLAN item 1 words it (192 rows); `sab-render.mjs <plan> <out> 4` from a worktree of
+the old tip outside the repository (`node_modules` linked) and from the repository; compare every view of every seed as a
+multiset of lines, both ways, by culture.
