@@ -58,10 +58,10 @@ const MOVE = Object.freeze([
 /** [seed, name, gender, the face, the line that still prints]. */
 const KEEP = Object.freeze([
   ['r2r-town-11', 'Patrick MacNamara', 'male', 'the front man', 'Frontman Patrick MacNamara'],
-  ['r2r-village-5', 'Jassim al-Farabi', 'male', 'the ferryman', 'Ferryman Jassim al-Farabi'],
+  ['r2r-village-5', 'Adel the Tall', 'male', 'the ferryman', 'Ferryman Adel the Tall'], // RE-PINNED 2026-12-14 (NAME FORMS C 2, the Arabic-inspired row): the same card, npc_river_ferry; was Jassim al-Farabi
   ['r2r-thorp-0', 'Cosij Chan', 'male', 'the boat-headman', 'Headman Cosij Chan'],
   ['r2r-thorp-0', 'Cuauhtli Ahau', 'male', 'the camp foreman', 'Foreman Cuauhtli Ahau'],
-  ['r2r-town-10', 'Tamara al-Hassan', 'female', 'the foundling-mother', 'Mother Tamara al-Hassan'],
+  ['r2r-town-10', 'Nabila bint Usama', 'female', 'the foundling-mother', 'Mother Nabila bint Usama'], // RE-PINNED 2026-12-14 (NAME FORMS C 2): the same card, npc_foundling_home; was Tamara al-Hassan
   ['r2r-hamlet-43', 'Indira Chatterjee', 'female', 'the headman', 'Mukhiya Indira Chatterjee'], // the culture's own word, unsexed
 ]);
 

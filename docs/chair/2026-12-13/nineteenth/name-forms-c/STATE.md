@@ -391,14 +391,14 @@ Deepened; `npm ci` exit 0; the three push gates 0, 0, 0. The base figures are NA
 
 | file | case | what the tree gives | the cure owed |
 |---|---|---|---|
-| `personRenameAiCopyBar` | K12-S15 (F2), the bracketed people after the lost card | 150, not above the floor of 150 | THE FLOOR FALLS to 100, SIGNED BY THE CHAIR IN ADVANCE (N-132 point 2 (a)) |
+| `personRenameAiCopyBar` | K12-S15 (F2), the bracketed people after the lost card | 150, not above the floor of 150 | CURED: THE FLOOR FALLS to 100, SIGNED BY THE CHAIR IN ADVANCE (N-132 point 2 (a)): the round fifty next below 150 |
 | `personRenameHeldForms` | K12-S2, C dp-town-297: "two Dalila al-Wahabis" | the premise is not found in the born town | the record as saved before the row (N-137 point 3 (a)) |
-| `faceHonorificsHolder` | KT1 KEEP: r2r-village-5 "Jassim al-Farabi", r2r-town-10 "Tamara al-Hassan" | the holders' names moved | name pins re-aimed to the same cards (N-96 (a)), or the saved record |
-| `seatHolderCard` | N2: r2r-town-1 "Tabassum al-Dimashqi" | the seat row names another | a name pin, the same card (N-96 (a)) |
+| `faceHonorificsHolder` | KT1 KEEP: r2r-village-5 "Jassim al-Farabi", r2r-town-10 "Tamara al-Hassan" | the holders' names moved | CURED: two name pins re-aimed to the same cards by id (npc_river_ferry "Adel the Tall", npc_foundling_home "Nabila bint Usama"), each line as the tree prints it (N-96 (a)) |
+| `seatHolderCard` | N2: r2r-town-1 "Tabassum al-Dimashqi" | the seat row names another | CURED: a name pin re-aimed to the same card, npc_teleportation_circle "Sukayna bint Malik" (high, power 10) (N-96 (a)) |
 | `bar3People2Rows` | r2r-town-12 "Ola al-Amin", KEEP "Shahd al-Kindi" | the premises moved | the saved record (N-137 point 3 (a)) or each file's own re-pick |
 | `bar3PeopleTies` | r2r-hamlet-36 "Ghalia al-Jabbar ... Ziyad al-Hassan" | the premise moved | the same |
 | `bar4PeopleKinds` | C18833, C37293, C2708, C18802 ("Latifa al-Amin", "Bashir al-Jabbar", "Khulood al-Misri") | the premises moved | the same |
-| `tailTies2Batch1` | NOT (T3): r2r-thorp-13's passed threat | the tie no longer prints | confirm the town is Arabic-inspired first; else a STOP |
+| `tailTies2Batch1` | NOT (T3): r2r-thorp-13's passed threat | the tie no longer prints | r2r-thorp-13 IS Arabic-inspired (probed); the saved record or the file's own re-pick |
 
 ## SIGNED BY THE SEAT (N-96) (NAME FORMS C 2)
 
@@ -431,7 +431,7 @@ than T-1 naming this lane. Scratch is lost: remake a clean worktree of the base 
 `vite.config.js` by path, `test.dir` the probe's folder, `setupFiles: []`; births `nfc2-<culture>-<size>-<i>` by
 `generateSettlementPipeline` as `nameMakerWiring.test.js` makes them). THE EDGE GUARD before a push that changes an import under
 `src`: 2 of 3 red, the same output expected.
-1. THE ARABIC-INSPIRED ROW IS WIRED AND PUSHED (this commit). ITS TWELVE MOVED REDS (the table above) are the next commit, cured as
+1. THE ARABIC-INSPIRED ROW IS WIRED AND PUSHED (`e775778c8`). FOUR OF ITS TWELVE MOVED REDS ARE CURED (the floor, three name pins: the table above, each file then red only in the base's own cases). THE EIGHT LEFT are cured as
    N-132 point 2 (a) and N-137 point 3 rule them, each listed; a red that rests on no Arabic-inspired born name is a STOP.
 2. THE STEPPE-INSPIRED ROW, its second push, as C 1's RESUME PLAN point 3 words it (T1 to T8; "of the", "son of", "daughter of",
    "of", "the"; a wife's consort clan; never `STEPPE_NOT_DRAWN`; never "Bayan the Rich"; the lord's poorer clansmen where the town

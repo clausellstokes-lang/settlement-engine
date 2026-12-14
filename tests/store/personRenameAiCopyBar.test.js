@@ -164,7 +164,8 @@ describe('K12-S15 (F2): a copy narrated before the record lost a card: the shiel
   it('every leaf both hold that agreed before an act agrees after it (0 added disagreement)', () => {
     // THE FLOOR FALLS WITH THE COUNT (2026-12-14, NAME FORMS BUILD 9; SIGNED BY THE CHAIR IN ADVANCE WITHIN A BOUND, N-132 point 2 (a):
     // the round fifty next below the tree's count, never thirty or under): 186 people after the lost card, was more than 200
-    expect(LOST.people, 'the bracketed people after the lost card (anti-vacuity)').toBeGreaterThan(150);
+    // FLOOR FALLEN 2026-12-14 (NAME FORMS C 2, the Arabic-inspired row; N-132 point 2 (a), signed by the chair in advance within its bound): the tree gives 150, so the floor falls to the round fifty next below, 100
+    expect(LOST.people, 'the bracketed people after the lost card (anti-vacuity)').toBeGreaterThan(100);
     expect(Object.fromEntries(Object.entries(LOST.added).map(([a, l]) => [a, l.length])), 'added disagreement, by act').toEqual({});
   });
 });
