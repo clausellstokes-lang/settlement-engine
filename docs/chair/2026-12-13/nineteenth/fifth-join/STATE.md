@@ -1,5 +1,49 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 5: STATE (kept current at every push; FIFTH JOIN 4's, 3's, 2's and 1's sections below are left as they were)
+
+`git rev-parse HEAD` at seating: 0d66a34b710461685c9a1481e874a1d380e4a368, equal letter for letter to the lane read by name.
+Seat: FIFTH JOIN 5, the joiner seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
+Session: session_01FbPLbfWGmYNB5myggC1DHV. Seated at 03:07 UTC on 2026-12-14 (N-110 point 2 (b)).
+Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-FIFTH-JOIN-5.txt` on the record at `2bbf876925`, sha256
+`d58438c03ab20311c58752bd9018e43a053c89f8274b16fd25f82af6ac10c89c`, checked at seating. THE ORDER: merge 16 (the engine
+cure's lane at `43fdbb56194d` exactly); merge 17 (the join's fourth cures' lane) at the sha the chair names by message;
+then each lane the chair names by sha. No second set of runs. This seat cures nothing.
+
+## STEP 1, THE BASE (03:08 to 03:09 UTC)
+
+The checkout unshallowed whole; `npm ci` exit 0. By COMMON point 16 (d) the base is FIFTH JOIN 4's: ratchet 167 / 167,
+strict 1,113 / 1,113, lint 0 errors and 40 warnings. Sent to the chair at 03:09 UTC.
+
+## THE TABLE OF MERGES (FIFTH JOIN 5)
+
+| n | lane | sha merged | merge commit | conflicts | the lane's own tests | the hook's gates |
+|---|---|---|---|---|---|---|
+| 16 | THE ENGINE CURE'S, `lane/engine-cure-2026-12-06` (ENGINE-CURE 1 to 19; named by the chair's message of 02:36 UTC, N-109 point 3 (b)), at the one commit its measure was taken at, NEVER AT THE LANE'S TIP | `43fdbb56194d62747fe8f0836352e47b4cf7b3c5` (the lane read by name at 03:08 UTC: its tip still that commit) | `4228078dddb6a038d1cddb88295d9deb229f0b80` | NONE; merge base `be48e037e3`; measured again against `0d66a34b71` (`git merge-tree`, tree `67e3e14e8e`, the committed tree equal); the lock file equal. THE FIVE FILES BOTH SIDES CHANGE, read where both changed them: `HomeHero.jsx` (the join's cap button to the pop-up; the cure's superseded-session return), `SettlementsPanel.jsx` (the join's quota sign-in to the pop-up; the cure's reopen of a given-back save), `src/copy/en.js` (the join's reset notice; the cure's four refusal sentences: NO SENTENCE CHANGED BY BOTH, so point 5's rule had nothing to settle), `authSlice.js` (the join's pop-up closed at a sign-in elsewhere; the cure's eviction memory, renewal return and give-back after it), `scripts/mutation-coverage-manifest.json` (each side's rows kept; it parses): BOTH SIDES STAND in each, no line of one side lost | 31 files by name, 03:10 to 03:12 UTC: the 29 test files the merge changes and the two walkers that read every test file: 29 green, 2 red (345 of 348 tests). THE WALKERS, read against the same two run alone at `0d66a34b71` in a scratch worktree: `negativeAssertionAnchor.walker` adds exactly 8 in 4 files, the lane's own new files (`lib/engineRemoteRegenSectionSaid` 3, `store/evictedSaveGiveBack` 1, `ui/evictedSaveLibraryAcross` 2, `ui/sessionEvictedBannerOneSentence` 2); its generation-facing quarantine EQUAL at both; `mutationCoverageManifest` TOTALITY adds exactly 2 files, the lane's own (`generators/claimsReadAfterConserve`, `generators/powerWordBandOfStoredShare`): NAMED BY NO TABLE, THE ENGINE CURE'S, for the join's cures' builder. THE LANE'S NAMED FILES (its 13 red files at its base and tip, and its two laws), 15 by name, 03:13 to 03:28 UTC: 3 green (`bar5PowersStanding`, `powerDescClaimLabel`, `governmentNameClassifiers127`), 12 red (38 tests), each as classed: FIFTH JOIN 3's table names `mergeLadderHeldKeys` 4, `worldFactRederive` 1, `generationForkCensus` 2, `pipelinePinnedChoosers` 2, `nameHeldThroughAssembly` 1, `x46NpcBand` 1 (births moved), `proseNumerics` 3, `proseWiringCensus.walker` 9, `writerReach.walker` 9, each at its count. NAMED BY NO JOIN TABLE (`tests/property` was never in the join's runs), each red at the lane's own base and tip with the same failure text by ENGINE-CURE 19's STATE, and the lane's base is on the join's line: `property/editCorpusRatchet` 4 (A3, A4, A7, A8 over the 63-row corpus), `property/espionageDormancyFence` 1 (the driven golden: 360 towns to the pre-coupling corpus), `property/generatorGoldenMaster` 1 (byte-identical output): THE BASE'S BY A GLANCE, not measured again | (filled at the push) |
+
+## MERGE 16: HELD FOR THE ONE SIGNING, none taken again
+
+- THE BIRTHS THAT MOVE (ENGINE-CURE 18 and 19, the lane's own figures, not measured again here): through the boundary, of
+  the 525, 296 towns move; `powerLabel` 847, `factions[].desc` 17, `institutions[].desc` 24. As the golden master runs,
+  the 525's dump is byte-identical (the lane's measure): the golden manifest is NOT taken again.
+- THE FOUR TEST PINS THE CHAIR SIGNED on the lane (ENGINE-CURE 19's close), each green here:
+  `defenseUnderworldLine` premise "Minor" to "Significant"; `seatOutranked` control `r2s-under_siege-city-1` to `-4`;
+  `houseDescLateReRead` KEEP `r2r-city-29` to `r2r-city-139`; `stressLateReRead` NEVER `r2s-insurgency-metropolis-1`
+  to `-3`.
+- WORDS A VISITOR READS, the lane's own (its STATE, each the owner's to veto): four sentences added to `src/copy/en.js`
+  (`rerollTooLarge`, `rerollFailed`, `accountInactiveForge`, `accountInactiveReroll`). No sentence of the join's changed.
+- NO EDGE BUNDLE REBUILT (the lane's W-138): the committed engine bundle differs from `index.ts` until the owner's deploy.
+
+## RESUME PLAN (FIFTH JOIN 5; kept current)
+
+1. As FIFTH JOIN 1's plan, step 1 (a full clone, `npm ci`). This tip's gates are the successor's base.
+2. MADE: merge 16, the engine cure's lane at `43fdbb56194d`, clean, its tests read as the row says.
+3. NEXT: MERGE 17, `lane/join-cures-4-2026-12-14`, at the sha the chair names by message at its builder's close. The
+   two meeting reds of merge 15 (`chainCardNoHouse`, `engineChunkLazy`) are the join's cures' builder's, not the joiner's.
+4. THEN, ONLY IN THE ORDER THE CHAIR NAMES: the plain surface's three lanes; the staple's rice unit; the engine cure's
+   newer commits; the voices' second lane; the house names'; the rumors'; the join's fifth cures'. The veil's lanes and
+   a tab's switch are not the joiner's until named.
+
 # FIFTH JOIN 4: STATE (kept current at every push; FIFTH JOIN 3's, 2's and 1's sections below are left as they were)
 
 `git rev-parse HEAD` at seating: d3cb5a1407603f488195bd2908a7e1f22bbc6d9b, equal letter for letter to the lane read by name.
