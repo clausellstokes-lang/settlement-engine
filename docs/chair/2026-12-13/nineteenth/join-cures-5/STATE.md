@@ -525,3 +525,96 @@ JOIN CURES 7's rows of this part stand as written.
 5. The scratch files used for measures stood outside the repository and are not part of the lane.
 
 JOIN CURES 8 CLOSED at the tip that carries this line.
+
+# JOIN CURES 9
+
+Seat: JOIN CURES 9, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), seated at 09:41
+UTC (N-129 point 1 (c); N-130 point 1 (c)). Session: session_01FbPLbdXRARXYEe3tTuTDPa. Lane: this one, read by name at
+seating at `1eab5248f7d0ffe130787ddfd777a4c1c8f190b5`, equal. Start file: `prompts/START-JOIN-CURES-9.txt` on the record at
+`8d16cbe78093`, sha256 `65dbcb46869bcf7f2f5b2c7a96d8c03889eea51a3a51c66bd8cb92b31e3b0271`, checked at seating; bound by
+pointer to `START-JOIN-CURES-8.txt` and through it to the earlier start files, narrowed by the release bar (N-77 points 1 and
+2) and by COMMON point 16. Read on the record at 09:55 UTC: N-130, nothing newer naming this seat.
+
+## STEP 1, THE BASE (09:42 to 10:02 UTC on 2026-12-14)
+
+The checkout unshallowed whole; `npm ci` exit 0. Unit 1's merge first (below). On the merged tree, by name (09:44 UTC): THE
+EDGE GUARD (`tests/architecture/engineCoreLazyEdge.test.js`) GREEN; `dossierBarLive` red 7, `styleLaw.walker` red 1,
+`proseNumerics` red 4 (the joiner's 3 of the base and merge 33's one row). The base's figures of the gates are JOIN CURES 8's
+(COMMON point 16 (d)); the hook runs them at this seat's push.
+
+THE ONE TABLE OF THE JOIN'S REDS OF MERGE 33 (the tip merged, `efa3ccd37ad7`: merge 33 and the joiner's STATE), each classed
+by the merge that brought it, from the joiner's table (56 files run, 13 red, 28 cases) and this seat's runs on the merged tree:
+
+| test | today | brought by | whose, the end |
+|---|---|---|---|
+| `ui/dossierBarLive` 7 | red 7, then green | merge 33 (PLAIN DOSSIER 2 unit 3, `c9a792ad13`: the part's twin moved to "population", the live row not) | THIS SEAT'S: unit 2 (a), CURED |
+| `lint/styleLaw.walker` 1 | red 1, then green | merge 33 (the copy's two keys re-worded) | THIS SEAT'S: unit 2 (b), CURED |
+| `lint/proseNumerics`, the identity case | red on `EconomicsTab.jsx:666`, then on `HistoryFounding.jsx:392` | merge 33 (both: `c9a792ad13` moved the Economics line; `9c75b55cbf` wrote the founding's years in words) | THIS SEAT'S: unit 2 (c), the Economics row CURED as signed; the founding's row SENT TO THE CHAIR for its word (below) |
+| `lint/proseNumerics` 3 (exact identity, ceilings, the +1 mutant) | red | before merge 29 (JOIN CURES 8's table) | THE BASE'S |
+| `components/institutionsFabricGroup` 1, `ui/peopleRollProves` 5 | red (run here 09:55 UTC: the same) | before merge 33 (red the same at its first parent, by the joiner) | THE BASE'S: not merge 33 |
+| `ui/dossierWordsHold` 1, `design/dossierDeviceCeilings` 1, `phoneChromeFloor.census` 2 | red | before merge 33 | HELD FOR THE ONE SIGNING (stored records and a census) |
+| `copy/voiceMechanics` 2 | red | before merge 29 | THE BASE'S |
+| TOTALITY 2, the anchors walker | red | merge 24 | the house names' rows' builder's (merge 34) |
+| `presumedThings` ARM 1, `personRenameGuardWide` 1 | red at merge 33's first parent; this lane holds their cures (`09a0c34597`; `e7b4de70b2`) | merges 31 and 15 | CURED ON THIS LANE before; the join takes them with merge 36 |
+
+## THE UNITS (each a commit of its own)
+
+| unit | what | state | commit |
+|---|---|---|---|
+| 1 | ONE MERGE: `lane/fifth-join-2026-12-13` at `efa3ccd37ad7007459cbb81c8206b34dd8088e33` (the join after merge 33), named by the chair's note to the seating message (i). No conflict. The two files both sides touched keep both (the widened presumed-things register; `personRenameGuardWide`). The merge does not stage the packet manifest, so no member is owed. The merged tree differs from the join's tip only in this lane's own six files | BUILT | `e5267ecde3` |
+| 2 | THE NINE CASES MERGE 33 BROUGHT, each classed first. (a) `dossierBarLive` 7: one fault on every face, the part prints "population 8,770" where the live row (`DossierHeaderRow.jsx:75`) prints "8,770 pop."; PLAIN DOSSIER 2 unit 3 moved the part as a twin under N-110 point 5 (b) ("the head writes no short form of a word") and left the live row. WORDS DEPARTED BY A RULING: one row in the guard's PENDING list, THE POPULATION'S WORD, mapping that one form of the live row's words on the visitor's faces and the owner's bar; the figure and its order still read. No product line moves. Red 7 at the base, 19 of 19 after; ONE PLANT, the part printing "8,770 souls", reds; taken out, the part's sha256 equal. (b) `styleLaw` 1: the two dead allowances leave (signed in advance); the walker's planted example named `surveyorDoor.proposed` as its allowed key and is re-aimed to `aboutLiving.headerEyebrow`, still allowed, the same shape; 20 of 20. (c) `proseNumerics`: the row at `EconomicsTab.jsx:666` re-keyed to `:664`, where the live scan finds the same literal (signed in advance). The identity case then reds on one row more, `HistoryFounding.jsx:392` (`{Math.round(min + span * p)}`): merge 33's, the literal gone and no live hit there (the years now in words); NOT SIGNED, so not taken: sent to the chair | BUILT; one row for the chair's word | `5b56898931` |
+| 3 | THE JOIN'S UNCLAIMED REDS OF MERGE 33: classed in the one table above. None is unclaimed but unit 2's | EMPTY | |
+
+## SIGNED BY THE CHAIR, JOIN CURES 9
+
+| file | old | new | the chair's word |
+|---|---|---|---|
+| `scripts/lib/style-law-scan.mjs` (ALLOW, `src/copy/en.js`, `the-engine`) | eleven keys, among them `surveyorDoor.proposed` and `edit.shell.counterparty.note` | nine; those two leave | the start file's unit 2 (b), N-129 point 1 (c): a dead allowance leaves, for these two and no other |
+| `tests/lint/.prose-numerics-baseline.json` | `EconomicsTab.jsx` line 666, percentToken, `` `Shadow Economy: ${bmc}% of trade unrecorded` `` | line 664, the same | the start file's unit 2 (c): re-keyed to the same literal, for that one row |
+
+## SIGNED BY THE SEAT (N-96), JOIN CURES 9
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/ui/dossierBarLive.test.jsx` | the PENDING list: the name by the words; the chips as clerk's words | and THE POPULATION'S WORD (N-110 point 5 (b)): the live row's "<figure> pop." read as "population <figure>", that one form | the plain dossier moved the twin by ruling and left the live row (merge 33) |
+| `tests/lint/styleLaw.walker.test.js` | the planted allowed key `surveyorDoor.proposed` | `aboutLiving.headerEyebrow` | the signed removal of that allowance |
+| the choice (COMMON point 16 (b)) | | the pending row and not the live row moved: no sentence a reader sees changes here; the live row's "pop." is named to the chair | which of two cures |
+
+## LISTED FOR THE CHAIR, JOIN CURES 9
+
+| file | old | new | the cause |
+|---|---|---|---|
+| `tests/lint/.prose-numerics-baseline.json` | the row `src/pdf/sections/HistoryFounding.jsx` line 392, floatInterpolation, `{Math.round(min + span * p)}` | the row leaves (no row added) | merge 33 (`9c75b55cbf`): the founding's years printed in words; no live hit; the debt fell |
+
+NAMED TO THE CHAIR, NOT BUILT: the live dossier's head (`src/components/dossier/DossierHeaderRow.jsx:75`) still prints "8,770
+pop.", a short form under N-110 point 5 (b); a sentence a reader sees, not this seat's.
+
+## FOR THE OWNER'S SIGNING, JOIN CURES 9
+
+Nothing: no golden, picture, stored figure, size or census of births moved by this lane; no sentence a person reads changed.
+
+## FOR THE JOINER, JOIN CURES 9
+
+This lane holds the join at `efa3ccd37ad7` (merge 33). What a merge must keep:
+
+| unit | file | what a merge must keep |
+|---|---|---|
+| 2 | `tests/ui/dossierBarLive.test.jsx` | `POPULATION_WORD` in the PENDING list; where the live row comes to print "population", the row is struck |
+| 2 | `scripts/lib/style-law-scan.mjs`; `tests/lint/styleLaw.walker.test.js` | nine keys under `the-engine`; the planted key `aboutLiving.headerEyebrow` |
+| 2 | `tests/lint/.prose-numerics-baseline.json` | the Economics row at line 664 |
+
+JOIN CURES 7's and 8's rows of this part stand as written.
+
+## RESUME PLAN (JOIN CURES 9; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
+   it. Read COMMON-NINETEENTH.md, the successor's own start file on the record and the paragraphs it points to, the
+   chair's entries newer than N-130 naming this seat or lane, then this section.
+2. BUILT: unit 1 (the merge of the join after merge 33, `e5267ecde3`), unit 2 (`5b56898931`), unit 3 (classed; none other
+   unclaimed). OPEN: the founding's row of `proseNumerics` (LISTED FOR THE CHAIR above): on the chair's word that it
+   leaves, take that one row out of the baseline (184 to 183 rows), run `tests/lint/proseNumerics.test.js` by name: the
+   identity case goes green, the other three stay the base's.
+3. This lane holds the join at `efa3ccd37ad7` (merge 33). A second merge of the join is a successor's, only on the chair's
+   word. LEFT RED ON THIS TREE AND NOT THIS LANE'S: the rows of the one table above marked the base's, held, or another
+   lane's.
+4. The scratch files used for measures stood outside the repository and are not part of the lane.
