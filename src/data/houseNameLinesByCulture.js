@@ -956,6 +956,23 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bAnd the newly dead wait in the charnel house\./g, 'And the newly dead are laid wherever the old grounds can find room.'),
     twin(/\bThe charnel house holds what the old plots gave up, and with the roads cut it now holds the newly dead as well\./g, 'The old plots are full, and with the roads cut the newly dead are laid wherever room can be found among them.'),
     twin(/\bthe charnel house holds what the old plots gave up, and with the roads cut it now holds the newly dead as well\./g, 'the old plots are full, and with the roads cut the newly dead are laid wherever room can be found among them.'),
+    // Parish burial grounds
+    twin(/\bEach congregation keeps its own burial ground\b/g, 'Each clan keeps its own burial ground'), // "Field of mounds", T-20 point 4 (a): the proposal's twins and T-8 point 1 (e) (NAMES ROWS B 6)
+    twin(/\beach congregation keeps its own burial ground\b/g, 'each clan keeps its own burial ground'),
+    twin(/\bA ground for each congregation\b/g, 'A ground for each clan'),
+    twin(/\ba ground for each congregation\b/g, 'a ground for each clan'),
+    twin(/\bEach congregation buries its own\b/g, 'Each clan buries its own'),
+    twin(/\beach congregation buries its own\b/g, 'each clan buries its own'),
+    twin(/\bThe sexton holds the register\b/g, 'The mound-keeper holds the register'),
+    twin(/\bthe sexton holds the register\b/g, 'the mound-keeper holds the register'),
+    twin(/\bThe sexton's register\b/g, 'The mound-keeper\'s register'),
+    twin(/\bthe sexton's register\b/g, 'the mound-keeper\'s register'),
+    twin(/\bThe sexton keeps the roll\b/g, 'The mound-keeper keeps the roll'),
+    twin(/\bthe sexton keeps the roll\b/g, 'the mound-keeper keeps the roll'),
+    twin(/\bThe sexton records who lies where\./g, 'The mound-keeper records who lies where.'),
+    twin(/\bthe sexton records who lies where\./g, 'the mound-keeper records who lies where.'),
+    twin(/\bInterment in the congregation's ground, with the rite that congregation keeps\./g, 'Burial in the clan\'s ground, with the rite that clan keeps.'),
+    twin(/\binterment in the congregation's ground, with the rite that congregation keeps\./g, 'burial in the clan\'s ground, with the rite that clan keeps.'),
     // Cathedral (10,000+ only)
     twin(/\bBishop's seat\./g, 'Seat of the city\'s chief elder of the faith.'),
     twin(/\bbishop's seat\./g, 'seat of the city\'s chief elder of the faith.'),

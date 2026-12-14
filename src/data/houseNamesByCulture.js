@@ -82,7 +82,7 @@ export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
   'Cartographer\'s guild': Object.freeze({ latin: 'Surveyors\' guild' }),
   'Burial ground': Object.freeze({ south_asian: 'Cremation ground' }),
   'Cemetery network': Object.freeze({ south_asian: 'Cremation and burial grounds' }),
-  'Parish burial grounds': Object.freeze({ south_asian: 'Cremation grounds', norse: 'Grave fields', celtic: 'Kin burial grounds' }),
+  'Parish burial grounds': Object.freeze({ south_asian: 'Cremation grounds', steppe: 'Field of mounds', norse: 'Grave fields', celtic: 'Kin burial grounds' }),
   'Graveyard': Object.freeze({ south_asian: 'Burning ground', norse: 'Burial mounds' }),
   'Burial grounds and charnel house': Object.freeze({ latin: 'Great burial grounds', greek: 'Great burial grounds', norse: 'Great burial grounds', east_asian: 'Great burial grounds', arabic: 'Great burial grounds', mesoamerican: 'Great burial grounds', steppe: 'Great burial grounds' }),
   'Small hospital': Object.freeze({ latin: 'Healing temple', greek: 'Healing temple' }),

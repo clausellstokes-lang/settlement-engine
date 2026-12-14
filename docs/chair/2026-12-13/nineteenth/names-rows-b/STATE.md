@@ -1006,3 +1006,62 @@ Graveyard's "Burial mounds" (its service "Grave maintenance" is the Burial groun
 "Burial mounds" (a case of the door's guarantee reds: COMMON 16, kept (1)). NOT BEGUN, since it could not close inside this
 seat's line: T-12 point 2 (b), (c), (d), whose measures so far stand in the RESUME PLAN's point 4; the goal's site; the
 plain column. The gates at each push: exit 0 (167, 1113, 0 errors, 40 warnings).
+
+# NAMES ROWS B 6: STATE (carried on from NAMES ROWS B 5 above; seated by the twentieth chair, T-20 point 4)
+
+Start file `docs/chair/2026-12-14/twentieth/prompts/START-NAMES-ROWS-B-6.txt` on the record at `409936cddce6` (its sha256
+`305f6c643d0e7242...5b418b` matched). PAUSED BY THE CHAIR at 21:59 UTC on the owner's word ("then pause everything and focus
+on getting the sites done first!"), after one unit: the chair ordered this one unit pushed and nothing else begun.
+
+## STEP 1, THE BASE (21:30 to 21:34 UTC)
+
+The lane read by name at `ea1095b94c66a3ded4f202c85208761640a7adcd`, the checkout equal; deepened; `npm ci` exit 0. The base
+figures and reds are B 5's (COMMON 16 (d)).
+
+## UNIT 2, THE STEPPE-INSPIRED PARISH BURIAL GROUNDS (T-20 point 4 (a); 21:35 to 21:59 UTC)
+
+THE CAUSE of the reddened case of the door's guarantee was measured in a scratch worktree and SENT TO THE CHAIR BY MESSAGE
+ALONE; it is the cause T-20 point 4 (a) names. BY GUARANTEE: a house the page withholds is named by no form at rest and in the
+feed; the door is not changed. BUILT with the form the chair signed, "Field of mounds", and the row's lines as the proposal's
+twins and T-8 point 1 (e) word them (the old words join `LINE_OLD_WORDS.steppe`; the row leaves `WAITING.steppe`).
+Red first: the new test data at `ea1095b94c`'s src data, `houseNameRowsFive.test.js` 2 of 786 red (the name, the lines).
+Plants: a twin out ("The mound-keeper records who lies where.") 1 red; the form before the cure put back (in the door's
+table and the test data) 1 red, the door's guarantee case of this row; each taken out, sha256 equal
+(`688b8af0c4311ff6`; `395dda17158cf852`, `6fc3547dca3c82d4`). `houseNameRowsFive.test.js` and
+`tests/security/doorFormsWithheld.test.js` 800 of 800 green. THE 37 FILES: 1333 of 1340, the 7 reds the base's own, none
+naming a file of this unit. THE FIELD was not run (the pause): the change is one cell and one block, both keyed to the
+Steppe-inspired alone.
+
+## FOR THE OWNER (NAMES ROWS B 6, old beside new, his to strike)
+
+The Parish burial grounds of the Steppe-inspired: its name and five lines, old beside new, in `TWINS-BUILT.md` beside this file.
+
+## SIGNED BY THE SEAT (NAMES ROWS B 6, N-96)
+
+- `tests/domain/display/houseNameCells.data.js`, `LINE_OLD_WORDS.steppe` 'Parish burial grounds': the old words the Celtic-
+  and Norse-inspired rows of that house already use (congregation, house of worship, sexton, parish).
+
+## FOR THE ONE WHO MERGES (NAMES ROWS B 6)
+
+Every file outside docs since `ea1095b94c`: `src/data/houseNamesByCulture.js` (one cell), `src/data/houseNameLinesByCulture.js`
+(one block under the Steppe-inspired), `tests/domain/display/houseNameCells.data.js`. No pin moved; no import changed; no
+security test changed.
+
+## RESUME PLAN (NAMES ROWS B 6, at the pause; a successor on another account starts here alone)
+
+1. From the repository root on `lane/names-rows-b-2026-12-14`: deepen; `npm ci`. Read COMMON-TWENTIETH,
+   START-NAMES-ROWS-B-6 and START-NAMES-ROWS-B-5 on the record (`lane/chair-2026-11-08`), T-20 point 4 whole, T-8 point 1,
+   T-12 point 2, and every newer T entry naming this seat or lane; this STATE's B 4, B 5 and B 6 sections; `TWINS-BUILT.md`.
+   Base figures: this push (the 37 files 1333 of 1340, the 7 base reds).
+2. DONE: the start file's step 1 and step 2 (the Parish burial grounds, this push).
+3. NEXT, each its own commit, by B 4's RESUME PLAN point 3 HOW: (a) step 3, THE GRAVEYARD of the Steppe-inspired (T-20 point 4
+   (b)): the form "Burial mounds" in the door's cell; the lines are the proposal's (`names-rows-build/TWINS-PROPOSAL.md` rows
+   of "Graveyard (Burial mounds)") and T-8 point 1 (e) ("Hallowed ground about the mounds."), BUT THE SERVICE "Grave
+   maintenance" KEEPS ITS STORED NAME (the twin "Mound upkeep" is withdrawn); the row leaves `WAITING.steppe`. The guard
+   `houseNameTwinsOwnHouse` reads each twin block's header as a plain list of house names: provenance goes in a trailing
+   comment. (b) step 4, THE PORTERS' HALL of the Mesoamerican-inspired (T-20 point 4 (c)): the lines that name the porters
+   DECLARED (each with its needs and a twin that presumes nothing, worded by the seat in the plainest words, the carrying
+   named and the carriers not), shown old beside new; "Porter hire" printed at the Carriers' hiring hall too, under a header
+   naming both houses (the Great arena's precedent). (c) step 5, T-12 point 2 (b), (c), (d) as B 5's RESUME PLAN point 4
+   measured them; for (b), T-20 point 4 (d) opens the one file outside the lane, its change kept to the identity line.
+4. THE CLOSE as the start file's step 6.
