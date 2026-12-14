@@ -76,7 +76,7 @@ export const PLAYER_SAFE_SOURCES = /** @type {ReadonlySet<string>} */ (Object.fr
 export const ALL_SOURCES = /** @type {ReadonlySet<string>} */ (Object.freeze(new Set(Object.values(SOURCE))));
 
 /** The honesty boundary string: a claim with no source resolves to this. */
-export const ENGINE_DOES_NOT_RECORD = 'the engine does not record this';
+export const ENGINE_DOES_NOT_RECORD = 'not on record';
 
 /**
  * True iff `source` is a known, player-safe read. Fail-closed: an unknown token is

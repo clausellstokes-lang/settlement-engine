@@ -274,8 +274,8 @@ export const ROWS = [
   ['PLAIN-REST-1', '2835', 'src/components/founders/RequestChairLetter.jsx', 'This is a letter.', "return 'A line or two more, please.';"],
   ['PLAIN-REST-1', '2842', 'src/components/founders/RequestChairLetter.jsx', 'There is nothing to track.', '<p>Your letter is in.</p>'],
   ['PLAIN-REST-1', '45561', 'src/lib/foundersHall.js', 'nothing to qualify on', null],
-  ['PLAIN-REST-1', '45132', 'src/lib/aiAnalyst.js', "'the engine does not record this'", "'not in the record'"],
-  ['PLAIN-REST-1', '45132b', 'src/components/AiAnalystPanel.jsx', 'the engine does not record this', '◇ not in the record'],
+  ['PLAIN-REST-1', '45132', 'src/lib/aiAnalyst.js', "'the engine does not record this'", "'not on record'"],
+  ['PLAIN-REST-1', '45132b', 'src/components/AiAnalystPanel.jsx', 'the engine does not record this', '◇ not on record'],
   ['PLAIN-REST-1', '46073', 'src/lib/surveyorByok.js', 'You can still save and verify it.', 'they start with “sk-ant-”).'],
 ];
 
