@@ -483,6 +483,17 @@ function Reference() {
       ['Reports','Report, on a gallery page or beside a comment, sends a reason and any notes you add for review.'],
       ['Export PDF','Print-ready settlement briefing. Cover page, index, relationship diagram, NPC cards, and economic appendix.'],
     ]},
+    // PLAIN REST 1 (ruling n): the matter of the instructions that left the Account page (the linked sign-in methods,
+    // the lost device, the recovery questions' nudge, the email preferences' lead, the redeem hint, the profile image's
+    // crop, the support section's way to a ticket) stands here instead.
+    { heading: 'On the Account page', rows: [
+      ['Login and security','Any provider linked there signs you in, and the sign-in screen can also email you a sign-in link. If you lose a device, Sign out everywhere ends every session.'],
+      ['Recovery questions','Set two questions there, and a forgotten password can be reset by answering one of them.'],
+      ['Email preferences','Choose there which of the optional emails you receive.'],
+      ['Redeem a code','Under Subscription, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout.'],
+      ['Profile image','An image you upload is cropped to a circle.'],
+      ['Customer Support','A question the FAQ there does not answer goes in a new ticket.'],
+    ]},
     { heading: 'The Realm\'s map', mark: <UnderDevelopmentMark doors={DOOR.REALM} block />, rows: [
       ['Place a settlement','Drag a saved settlement\'s card onto the map. A new burg is made at that point, linked to your settlement.'],
       ['Open a placed settlement',`Click its burg to see its settlement and open it in the ${LIBRARY}.`],

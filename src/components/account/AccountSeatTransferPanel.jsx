@@ -294,7 +294,7 @@ export default function AccountSeatTransferPanel({ auth }) {
                   onClick={() => run(async () => {
                     const { nomineeAcceptStart } = await import('../../lib/founderTransferClient.js');
                     return nomineeAcceptStart();
-                  }, 'We emailed you a verification code.')}>
+                  }, 'A verification code was sent to your email.')}>
                   {busy ? 'Working…' : 'Accept: email me a code'}
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                 </Button>
@@ -406,7 +406,7 @@ export default function AccountSeatTransferPanel({ auth }) {
                         const out = await initiateTransfer({ toEmail: toEmail.trim().toLowerCase(), payoutForm });
                         if (out?.case_id) setInitiateCaseId(out.case_id);
                         return out;
-                      }, 'We emailed you a confirmation code.')}>
+                      }, 'A confirmation code was sent to your email.')}>
                       {busy ? 'Working…' : 'Begin transfer: email me a code'}
                     </Button>
                   </div>
@@ -425,7 +425,7 @@ export default function AccountSeatTransferPanel({ auth }) {
                         const out = await confirmInitiate({ caseId: initiateCaseId, code: initiateCode.trim() });
                         setInitiateCaseId(null); setInitiateCode(''); setToEmail('');
                         return out;
-                      }, 'Confirmed. We’ve emailed your nominee their invitation.')}>
+                      }, 'Confirmed. An invitation was emailed to your nominee.')}>
                       {busy ? 'Working…' : 'Confirm'}
                     </Button>
                   </div>

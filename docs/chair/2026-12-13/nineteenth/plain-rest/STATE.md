@@ -23,9 +23,9 @@ SPEAK OF ITSELF (COMMON point 15; N-90, N-91, N-96), carried to the rest of the 
 |---|---|---|
 | 1 | the base | DONE `d72455cdc787` |
 | 2 | LIBRARY, ERRORS+NOTFOUND | DONE `c1df73832314`; one STOP sent (row 7929) |
-| 3 | GALLERY+SHARE, and the one-word rows of units 2 and 3 | DONE (this commit) |
-| 4 | ACCOUNT | next |
-| 5 | STATE-LAYER, DM-SCREEN, SCREENS | |
+| 3 | GALLERY+SHARE, and the one-word rows of units 2 and 3 | DONE `097be56c0545` |
+| 4 | ACCOUNT | DONE (this commit) |
+| 5 | STATE-LAYER, DM-SCREEN, SCREENS | next |
 | 6 | one merge of the fifth join's tip, when an entry names it | |
 | 7 | SHELL+NAV | |
 | 8 | ABOUT, FOOTER, FOUNDERS, ROADMAP, OUTSIDE-SITE, LIB+CONFIG rows a person reads | |
@@ -90,6 +90,30 @@ order (N-96 point 1 (b)).
   44 and 44. About fifty neighbours run after, green. Red before and after, the base's: `phoneChromeFloor.census`,
   the guidance registry's title census, `sourceCitationIntegrity`, `deepCraftKillList`, `voiceMechanics`, `doorSites`.
 
+## UNIT 4: THE ACCOUNT PAGES (102 rows; 3 one-word rows)
+
+- THE ROWS: STAYS 44, SHORTENED 12, CUT 11, GOES 13 (9 of them dead copy, each key searched with its prefix and template
+  forms: no reader). UNTOUCHED (e): 17 (one also (d)). NOT BUILT: 3 behind a closed door (the doors' lane's two forms of
+  the import lead, and its marked pair on the free plan's card); 1 an operator's (the support console's row). NOT MINE
+  (k): 1, the registration's deferred-security sentence (no reader; left for the sign-in's seat).
+- ONE-WORD: the unavailable narration's "generates" went with its cut; "generator" in the research consent and its
+  switch's title, "Generator research", stand under (e).
+- READ AGAINST THE CODE (ruling (e), (m)), ALL KEPT, NO STOP: the research, market, Do Not Track and AI-prose consents;
+  the consent saved on this device first; the stored provider key; automatic credit reload; import adds and never
+  overwrites, and the free slots' cut; the export's contents and its second file; campaign deletion; the deletion
+  request then sign-out; the mails outside the preferences; the ticket's browser record and its reply mail; one active
+  session; the profile image cropped on the device; the free first narration; the founder seat's 72-hour review and the
+  nominee's invitation; the recovery question asked at random; Cartographer's unlimited saves; campaigns' import needs
+  Cartographer.
+- REPORTED, NOT BUILT: the export's sentence names "private custom content", whose page is behind the closed door, with
+  no mark; it is a true data promise and stands under (e). The free plan's card's marked pair begins with a sentence of
+  selling that ruling (b) would take; it is the doors' lane's and is left whole.
+- THE GUIDE (ruling (n)): a new group "On the Account page", six rows.
+- TESTS, each alone before and after: `wordsBuildC.pins` 177 to 187; `accountW4d` 7; `accountEmailPreferences` 3;
+  `accountRecoveryQuestionsSection` 3; `accountRuled8Reads` 5; `accountTickets` 6; `accountPage.smoke` 9;
+  `presumedThings.walker` 44. About forty neighbours green after. Red before and after, the base's, as in unit 3, and
+  `negativeAssertionAnchor.walker` (seven rows, none in a file of this unit).
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -105,6 +129,13 @@ order (N-96 point 1 (b)).
 | `e2e/support/pageProof.js` | waits for 'was updated while this page was open' | waits for the new line | the sentence moved |
 | `tests/components/refusalNotice.test.jsx` | three verbatim "This build's forge cannot make a settlement ..." | the three new verbatim sentences; "so no settlement was made" held absent | rulings (a), (i) (unit 3) |
 | `tests/components/partyLinkShareDialog.test.jsx` | the Unlisted link's tooltip /private link for your players/ | the tooltip absent; the visible line still asserted | the tooltip instructed (unit 3) |
+| `tests/copy/wordsBuildC.pins.test.js` | rows EP3, SE10, SB4, SU2, TK7, AU2 pin the old lines; SE5, SE13, RD2, N5 likewise | the new lines; NEW null for the four cut; ten rows hold each replaced line absent | the sentences moved or went (unit 4) |
+| `tests/ui/accountW4d.test.jsx` | /Sign in or upgrade to import/ | 'Sign in to import settlements.' | the line moved (unit 4) |
+| `tests/ui/accountEmailPreferences.test.jsx` | the error with "Nothing was changed" | 'Email preferences did not load. Press Retry.' | reassurance cut (unit 4) |
+| `tests/ui/accountRecoveryQuestionsSection.test.jsx` | the nudge present | the nudge absent | the nudge went (unit 4) |
+| `tests/components/accountRuled8Reads.test.jsx` | two toContain of the narration's selling | absent, anchored on 'Narrative credits' | selling cut (unit 4) |
+| `tests/ui/accountTickets.test.jsx`, `tests/ui/accountPage.smoke.test.jsx` | /This ticket is linked to it/ | the new sentence, exact | the line moved (unit 4) |
+| `tests/lint/presumedThings.widened.register.json` | the row for "Sign in or upgrade to import settlements into your library." | removed | its sentence moved (unit 4) |
 | `tests/lint/presumedThings.widened.register.json` | two rows for GalleryDetail's two cut tooltips | removed | their sentences are gone (unit 3) |
 
 ## FOR THE OWNER'S SIGNING
@@ -112,7 +143,8 @@ order (N-96 point 1 (b)).
 HELD, NOT SIGNED, not taken again (figures that went down, for the join's one signing): `phoneChromeFloor.census`, one
 drift row (`/settlements`) cleared, since the Library dropped its last small-type call; the guidance registry's title
 census 503 to 493 against its baseline 486, still red. Unit 3: `phoneChromeFloor.census` one drift row more cleared
-(`/gallery`, 22 rows to 21); the title census 493 to 490, still red.
+(`/gallery`, 22 rows to 21); the title census 493 to 490, still red. Unit 4: `/account` floored 107 to 103 at the base, to
+100 after (three small-type calls left with their elements); the title census 490 to 489.
 
 ## RESUME PLAN
 

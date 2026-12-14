@@ -21,7 +21,7 @@ import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import {
-  INK, MUTED, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
+  INK, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
@@ -265,9 +265,6 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                   Cancel
                 </Button>
               </div>
-              <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>
-                Your current password is checked before it is changed.
-              </div>
             </div>
           )}
         </div>
@@ -278,7 +275,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
             Linked accounts
           </div>
           <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-            Sign in with any connected provider. You must keep at least one method connected.
+            You must keep at least one method connected.
           </p>
           {identityError && <div style={{ marginBottom: SP.sm }}><ErrorBanner>{identityError}</ErrorBanner></div>}
 
@@ -300,8 +297,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                         <Button
                           variant="ghost" size="md" busy={busy}
                           disabled={onlyOneIdentity}
-                          title={onlyOneIdentity ? 'You must keep at least one method connected' : undefined}
-                                  onClick={() => handleUnlink(linked)}
+                          onClick={() => handleUnlink(linked)}
                         >
                           Unlink
                         </Button>
@@ -316,7 +312,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
               })}
               {connectedProviders.has('email') && (
                 <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, marginTop: SP.xs }}>
-                  {PROVIDER_LABELS.email} is connected. You can also ask the sign-in screen to email you a sign-in link.
+                  {PROVIDER_LABELS.email} is connected.
                 </div>
               )}
             </div>
@@ -338,7 +334,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
               </div>
               <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, marginTop: 2, lineHeight: 1.45 }}>
                 Your account allows one active session at a time. Signing in on another device
-                signs this one out. If you lose a device, press Sign out everywhere.
+                signs this one out.
               </div>
             </div>
             <Button variant="secondary" size="md" busy={globalBusy} onClick={handleSignOutEverywhere}>

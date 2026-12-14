@@ -9,7 +9,8 @@
  * the durable, signed-in home for that enrollment. The test pins:
  *   • Status reads from authGetSecurityQuestionIds and lists the current
  *     questions when set ("already set" status reflected).
- *   • A not-set account shows the nudge + "not set" status.
+ *   • A not-set account shows the "not set" status, and no nudge beside it (PLAIN REST 1: the nudge, an
+ *     instruction, left the page for the Guide).
  *   • Saving calls authSetSecurityAnswers with the chosen questions/answers and
  *     re-reads status afterward.
  *
@@ -57,13 +58,13 @@ describe('AccountRecoveryQuestionsSection — already-set status', () => {
   });
 });
 
-describe('AccountRecoveryQuestionsSection — not-set nudge', () => {
-  it('shows the not-set status and the gentle nudge', async () => {
+describe('AccountRecoveryQuestionsSection: not-set status', () => {
+  it('shows the not-set status, and the nudge is gone', async () => {
     authGetSecurityQuestionIds.mockResolvedValue([]);
     render(<AccountRecoveryQuestionsSection />);
 
     await screen.findByText('You have not set any recovery questions yet.');
-    expect(screen.getByText(/Set up account recovery questions/i)).toBeTruthy();
+    expect(screen.queryByText(/Set up account recovery questions/i)).toBeNull();
     expect(screen.getByText('Set recovery questions')).toBeTruthy();
   });
 });

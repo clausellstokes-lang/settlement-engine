@@ -85,3 +85,47 @@ THE GUIDE, "In the Library", two rows added (ruling (n)):
 |---|---|
 | Gallery listing | To change a listed settlement's cover image, description, tags or visibility, or to remove it from the gallery, open Manage gallery from its dossier or its gallery page. A cover image is dropped on its box or chosen from a file, then cropped to a landscape cover. |
 | Reports | Report, on a gallery page or beside a comment, sends a reason and any notes you add for review. |
+
+## THE ACCOUNT PAGES (unit 4)
+
+| where | old | new |
+|---|---|---|
+| Profile, the image | You'll crop it to a circle. Cropping happens on your device. The original file, and anything your camera recorded in it, stays in this browser. | Cropping happens on your device. The original file, and anything your camera recorded in it, stays in this browser. |
+| Profile, when the name is not saved | That name could not be saved. Try again in a moment. | That name could not be saved. Try again. |
+| Login and security, the password form | Your current password is checked before it is changed. | (gone) |
+| Login and security, linked accounts | Sign in with any connected provider. You must keep at least one method connected. | You must keep at least one method connected. |
+| Login and security, Unlink when it is the last, its tooltip | You must keep at least one method connected | (gone: the line above says it) |
+| Login and security, e-mail connected | Email & password is connected. You can also ask the sign-in screen to email you a sign-in link. | Email & password is connected. |
+| Login and security, the active session | Your account allows one active session at a time. Signing in on another device signs this one out. If you lose a device, press Sign out everywhere. | Your account allows one active session at a time. Signing in on another device signs this one out. |
+| Recovery questions, when none are set | Set up account recovery questions so you can reset your password if you ever forget it. | (gone; said in the Guide) |
+| Email preferences, when they fail to load | Email preferences did not load. Nothing was changed; press Retry. | Email preferences did not load. Press Retry. |
+| Email preferences, the lead | Choose which non-essential emails you receive. Changes save as you make them. | Changes save as you make them. |
+| AI provider and keys, before a key is verified | Verify this key first, then the capability check can run. | Verify this key first. |
+| AI provider and keys, model per task | Verify your key to choose a model per task from the models it can access. | Verify your key to choose a model per task. |
+| AI provider and keys, when usage fails to load | Your usage did not load. The figures below are empty. | Your usage did not load. Reload the page. |
+| Subscription, Narrative credits at none | Try Narrate. Turn a settlement's data into table-ready prose. Your first narration is free. | Your first narration is free. |
+| Subscription, Refer a friend, no account ID | Your account ID is assigned shortly after sign-up. Check back in a moment. | Your account ID did not load. Reload the page. |
+| Subscription, Redeem a code | Enter a code to check it before you choose a purchase. | (gone; said in the Guide) |
+| Data and privacy, import, signed out | Sign in or upgrade to import settlements into your library. | Sign in to import settlements. |
+| Data and privacy, import over the free limit | Your library has {n} free slots; the first {n} will be imported and the rest skipped. Free up space or upgrade to bring in the rest. | Your library has {n} free slots; the first {n} will be imported and the rest skipped. Cartographer has unlimited saves. |
+| Founder seat, accept | We emailed you a verification code. | A verification code was sent to your email. |
+| Founder seat, begin a transfer, and sell back | We emailed you a confirmation code. | A confirmation code was sent to your email. |
+| Founder seat, confirmed | Confirmed. We've emailed your nominee their invitation. | Confirmed. An invitation was emailed to your nominee. |
+| Customer Support, under the questions | Most questions are answered below. If yours is not, open a ticket. Replies appear here and are sent to you by email. You can also write to {email}. | Replies to a ticket are sent to you by email. You can also write to {email}. |
+| Customer Support, end of the questions | Customer Support is on your Account page. | (gone) |
+| Customer Support, no tickets | No tickets yet. If the FAQ above did not answer your question, open a new ticket. | No tickets yet. |
+| Customer Support, a ticket from a message | You are replying to a direct message from SettlementForge. This ticket is linked to it. | This ticket is linked to a direct message from SettlementForge. |
+| Customer Support, a linked article | Support linked a help article that may answer this: {article} | Support linked a help article: {article} |
+| (no reader found, removed) | Narrative refinement is unavailable for the moment. The world itself is untouched. Your settlement still generates and exports. | Narrative refinement is unavailable. Try again later. (kept as a key a test reads) |
+| (no reader found, removed) | You're offline. Reconnect and we'll retry. / We'll save your dossier as soon as you're in. / Saved as {name}. Find it in Settlements. / You've hit the {limit}-save cap on the free tier. / Save replaces the existing draft for this slot. / A literary thesis of the settlement, refined across 13 passes. / A diff-aware evolution of the prior narrative against new state. / Apply event and progress narrative | (gone: dead copy) |
+
+THE GUIDE, a new group "On the Account page", six rows (ruling (n)):
+
+| row | new |
+|---|---|
+| Login and security | Any provider linked there signs you in, and the sign-in screen can also email you a sign-in link. If you lose a device, Sign out everywhere ends every session. |
+| Recovery questions | Set two questions there, and a forgotten password can be reset by answering one of them. |
+| Email preferences | Choose there which of the optional emails you receive. |
+| Redeem a code | Under Subscription, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout. |
+| Profile image | An image you upload is cropped to a circle. |
+| Customer Support | A question the FAQ there does not answer goes in a new ticket. |

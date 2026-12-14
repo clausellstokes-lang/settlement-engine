@@ -446,7 +446,7 @@ export default function AccountDataPrivacySection({
               </label>
               {!canSave && (
                 <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 0` }}>
-                  Sign in or upgrade to import settlements into your library.
+                  Sign in to import settlements.
                 </p>
               )}
             </>
@@ -472,7 +472,7 @@ export default function AccountDataPrivacySection({
               {importOverLimit && (
                 <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: swatch.info, lineHeight: 1.5 }}>
                   Your library has {remainingSlots} free slot{remainingSlots === 1 ? '' : 's'}; the first {remainingSlots} will be
-                  imported and the rest skipped. Free up space or upgrade to bring in the rest.
+                  imported and the rest skipped. Cartographer has unlimited saves.
                 </div>
               )}
               {importPreview.campaigns > 0 && auth?.tier !== 'premium' && (

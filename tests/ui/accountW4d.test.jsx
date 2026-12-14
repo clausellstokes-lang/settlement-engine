@@ -134,7 +134,7 @@ describe('W4d — Data & Privacy export + import wiring', () => {
       <AccountDataPrivacySection auth={{ user: {}, tier: 'free' }} onImport={vi.fn()} canSave={false} maxSaves={0} />
     );
     expect(screen.getByLabelText('Choose an export file to import').disabled).toBe(true);
-    expect(screen.getByText(/Sign in or upgrade to import/i)).toBeTruthy();
+    expect(screen.getByText('Sign in to import settlements.')).toBeTruthy();
 
     rerender(<AccountDataPrivacySection auth={{ user: {}, tier: 'free' }} onImport={vi.fn()} canSave maxSaves={3} />);
     expect(screen.getByLabelText('Choose an export file to import').disabled).toBe(false);

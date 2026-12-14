@@ -64,7 +64,7 @@ export default function AccountEmailPreferencesSection() {
           ownerId,
           sessionIdentity,
           prefs: null,
-          error: 'Email preferences did not load. Nothing was changed; press Retry.',
+          error: 'Email preferences did not load. Press Retry.',
         });
       }
     }
@@ -84,7 +84,7 @@ export default function AccountEmailPreferencesSection() {
             ownerId,
             sessionIdentity,
             prefs: null,
-            error: 'Email preferences did not load. Nothing was changed; press Retry.',
+            error: 'Email preferences did not load. Press Retry.',
           });
         }
       });
@@ -150,7 +150,7 @@ export default function AccountEmailPreferencesSection() {
     <Section title="Email preferences">
       <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
         <p style={{ fontSize: FS.sm, color: BODY, margin: 0, lineHeight: 1.5 }}>
-          Choose which non-essential emails you receive. Changes save as you make them.
+          Changes save as you make them.
         </p>
 
         {visibleError && (

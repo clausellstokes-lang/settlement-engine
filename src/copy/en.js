@@ -353,9 +353,6 @@ export const en = Object.freeze({
         saving:      'Saving',
         saved:       'Your recovery questions are saved.',
         saveError:   'We could not save your recovery questions. Please try again.',
-        // Gentle, non-blocking nudge shown on the account page when no questions
-        // are set. Points to this same section.
-        nudge:       'Set up account recovery questions so you can reset your password if you ever forget it.',
       },
     },
     // Minimal email-confirmation landing page. The confirmation link lands here,
@@ -753,13 +750,11 @@ export const en = Object.freeze({
     narrative: {
       button:      'Generate narrative ({cost} credits)',
       shortLabel:  'Narrative',
-      description: 'A literary thesis of the settlement, refined across 13 passes.',
       running:     'Composing the thesis…',
     },
     progression: {
       button:      'Generate progression ({cost} credits)',
       shortLabel:  'Progression',
-      description: 'A diff-aware evolution of the prior narrative against new state.',
       running:     'Tracking what changed…',
     },
     insufficient: 'You need {cost} credits for this. You have {balance}.',
@@ -772,10 +767,9 @@ export const en = Object.freeze({
     // ai.narrative.button / ai.insufficient) of always pluralizing "credits" —
     // the narrative cost is 3 (fast 2), so the singular case never renders.
     inlineHint:   '{cost} credits · streams section by section · partial failures keep your raw draft intact',
-    // Regenerate / progress verbs (migrated from copy/strings.js `ai.*`).
+    // Regenerate verbs (migrated from copy/strings.js `ai.*`).
     regenerateCta:  'Regenerate narrative',
     regenerateHint: '{cost} credits · replaces the current prose with a fresh pass',
-    progressCta:    'Apply event and progress narrative',
   },
 
   // ── THE ONE DOOR (C13) — the single Surveyor entry + the proposal register ─
@@ -1024,11 +1018,10 @@ export const en = Object.freeze({
     referralBodyFounder:   'Share your account ID. When someone subscribes for the first time and names it, you get 10 credits.',
     referralCopy:          'Copy account ID',
     referralCopied:        'Copied',
-    referralNoId:          'Your account ID is assigned shortly after sign-up. Check back in a moment.',
+    referralNoId:          'Your account ID did not load. Reload the page.',
     // Redeem block (107). Unknown / expired / exhausted codes all read the
     // same line on purpose, mirroring the validator's anti-enumeration.
     redeemLabel:           'Redeem a code',
-    redeemHint:            'Enter a code to check it before you choose a purchase.',
     redeemPlaceholder:     'SFC-XXXXXXXXXXXX',
     redeemApply:           'Apply',
     redeemChecking:        'Checking...',
@@ -1148,9 +1141,8 @@ export const en = Object.freeze({
   errors: {
     saveFailed:   'Couldn’t save. Your work is still on screen. Try once more.',
     loadFailed:   'Couldn’t load that dossier. Refresh and try again.',
-    networkOff:   'You’re offline. Reconnect and we’ll retry.',
     generateFail: 'The simulator hit a snag. We’re looking at it. Try again in a moment.',
-    aiUnavailable: 'Narrative refinement is unavailable for the moment. The world itself is untouched. Your settlement still generates and exports.',
+    aiUnavailable: 'Narrative refinement is unavailable. Try again later.',
     // Vision V-H (R-23): user-facing failure copy routed off component literals
     // into the register, so failures speak in one voice and the i18n door stays open.
     forgeStart:        'The forge stalled before your settlement took shape. Try once more.',
@@ -1208,7 +1200,7 @@ export const en = Object.freeze({
     importCommandFail:   'The reconciliation stopped before it returned a command receipt.',
     importRecoveryFail:  'This browser could not prepare the private recovery receipt.',
     deleteConfirmPhrase: 'Type {phrase} to confirm.',
-    seatCodeSent:        'We emailed you a confirmation code.',
+    seatCodeSent:        'A confirmation code was sent to your email.',
     seatSoldBack:        'Your seat has been sold back. Your payout will follow.',
     buybackStartFail:    'The buyback could not be started.',
     buybackFail:         'The buyback could not be completed.',
@@ -1227,7 +1219,7 @@ export const en = Object.freeze({
     proposalReceiptMissing: 'The realm returned without an exact terminal receipt for that proposal.',
     canonRecoveryOpenFail: 'The recovery check could not be opened. No command was retried.',
     worldClockStartFail: 'The world clock could not be started. Try again in a moment.',
-    namingFail:          'That name could not be saved. Try again in a moment.',
+    namingFail:          'That name could not be saved. Try again.',
     // THE CIVILITY REFUSALS (DESIGN_PROFILE_IMAGE.md §9). Polite and
     // NON-ACCUSATORY by explicit design: no moralising, no lecture, and never an
     // echo of the matched word — checkCivility does not even return it, so no
@@ -1336,13 +1328,9 @@ export const en = Object.freeze({
     // something different from the live button beside it, which is how a village came to be
     // asked to save a 'town'. One string now, filled from the settlement's own tier.
     signupButton:  'Save this {tierNoun}. Free account →',
-    afterAuthHint: 'We’ll save your dossier as soon as you’re in.',
-    successTpl:    'Saved as {settlementName}. Find it in Settlements.',
-    limitReached:  'You’ve hit the {limit}-save cap on the free tier.',
     // Migrated from copy/strings.js `save.*`.
     cloud:     'Save Draft to Cloud',
     saved:     'Draft saved',
-    overwrite: 'Save replaces the existing draft for this slot.',
   },
 
   // ── Detail-view actions (migrated from copy/strings.js `detail.*`) ────────
