@@ -10093,3 +10093,84 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 9. THE PLACES. Nine ran at 07:53 UTC (the first research seat closed). PLAYERS GAIN MEASURE 1 is seated once this
     entry stands: TEN. The next places that free go to the last plain seat, once merges 31 and 33 are in the join, and
     to a second reader of the researched names, once the second research seat closes.
+
+- **N-125 THREE SEATS CLOSED AT THEIR LINES AND THREE BRIEFED IN THEIR PLACES; THE CREMATION RUNGS SIGNED; A TALE'S
+  PERSON RULED; TWO STOPS RULED; TWO LANES NAMED TO THE JOINER (written 08:10 UTC on 2026-12-14).**
+  - 1. CLOSED, each with nothing unpushed by its own account.
+    - (a) `NAMES ROWS BUILD 7 BUILT fc133b689f1a33b3de8ea6e7ff24eafa7e8460f1`: the lane's one merge of the join (at
+      merge 25), the meeting's red cured, the walkers' rows, the cremation rungs said. Not built: the five remaining
+      of the six, and the three units after them. Its lists signed by the seat and its account for the joiner are READ
+      BY THE CHAIR: THEY STAND.
+    - (b) PEOPLE VOICES 5, at its line: `1205771217d9b00b424c6cf6d9267f1c6f5795a9`. Units 1 to 4 are built. Unit 4
+      (`ae86c5654f`): A RUMOR NAMES NO HOUSE THE ROSTER'S FILTER TAKES OUT. With every named house ruined, 2,688 of
+      2,688 rumors named one before and none does after; a newly made town's rumors are letter for letter as before,
+      384 of 384. Unit 5 was a stop (point 3 (b)); unit 6 is not begun. Its list signed by the seat and every row of
+      `LINES-5.md` are READ BY THE CHAIR: THEY STAND.
+    - (c) `NAMES RESEARCH 2 RESEARCHED abec4726e0a1de3e0a3dfef18c8ff2d93fd37e78`: four peoples, 181 rows. The Nahua as
+      N-124 point 4 (d) has them. THE JAPANESE: 65 men entered, and the men reach the bar; 27 women entered, and THE
+      WOMEN STAND SHORT BY 36 (the age's documents name a woman as a daughter or a wife). THE MAYA WERE STOPPED SHORT:
+      nine men, no woman, eighteen lineage names; the age's record names men chiefly as lords and women almost never.
+      The Greek of the polis took no new entry (N-124 point 5).
+    - (d) RULED on (c). THE BAR DOES NOT BEND: a short list stands at what the record gives (N-123 point 6 (b)). THE
+      MAYA ARE NOT ADMITTED AS A PEOPLE OF THEIR OWN ON SO FEW NAMES (N-76 point 1 (d)); they are listed with their
+      shortfall, and what the few names already in the list do is ruled with the strays' unit. Named by the seat, not
+      ordered: one scholar's lists that no search reached could reopen this.
+  - 2. THE CREMATION RUNGS ARE SIGNED (the South-Asian-inspired burial houses, N-12 point 4 (f)). The chair read every
+    line of `docs/chair/2026-12-13/nineteenth/names-rows-build/CREMATION-RUNGS.md` at the close of (1) (a), old beside
+    new.
+    - (a) RUNGS 1, 2, 3 AND 5 ARE SIGNED AS WRITTEN, with one change by the chair: in rung 2's first line "with a
+      resident priest to light the pyre" reads "with a resident priest to lead the rite at the pyre".
+    - (b) RUNG 4 IS STRUCK FOR THAT CULTURE, as the builder says: the house's whole matter is bones lifted to a
+      charnel house, and a pyre leaves none. It keeps its stored name and lines there.
+    - (c) Built by NAMES ROWS BUILD 8, one commit a rung; shown to the owner old beside new.
+  - 3. TWO STOPS RULED, by message at 08:07 UTC.
+    - (a) JOIN CURES 7 (its units 1 to 4 at `8b2c78809d90f186e0e8edbc90c156709414484d`; row J built; its listed
+      figures held for the one signing). Its stop on the rename's held forms: the chair read the case and its notes
+      whole. RULED, SIGNED BY THE CHAIR: THE EXEMPTION OF A LEAF WITH NO ID IS THE LEAF'S, NOT THE FORM'S. Such a leaf
+      cannot say whom it means, so a dropped bracket leaves it as born; the form left standing there is still true of
+      the person and still tells them from a namesake. The test's exempt set widens to the leaves born holding the
+      stripped possessive; a count keeps the keyed arm; a leaf with an id that keeps the possessive stays red. No line
+      of the product moves.
+    - (b) PEOPLE VOICES 5's unit 5: the measure refuted the start file. The cards read a tension's own list of the
+      powers it names, and the walker already holds that read as a reviewed row; the line moved by one at merge 21.
+      RULED, SIGNED BY THE CHAIR: THE ROW IS RE-KEYED TO THE LINE, its reason unchanged; no card moves. Given to JOIN
+      CURES 7.
+  - 4. THE SECOND READING OF THE RESEARCHED NAMES. NAMES CHECK 1 has read six peoples (the Norse women, the Arab
+    women, the Gaels, the Indo-Aryan, the Chinese, the Rus'): EVERY LIST IS SOUND by the one-in-five rule, and of the
+    sampled rows seen in a search one did not stand. The rows entered from knowledge alone failed heavily among the
+    women: heroines of plays and tales, and calendar names.
+    - (a) A TALE'S PERSON, RULED BY THE RELEASE BAR (N-77), widening the reading the seat had signed: A HUMAN PERSON'S
+      OWN NAME IN A TALE, A PLAY, AN EPIC OR A SAGA OF THE PEOPLE'S OWN, WRITTEN IN THE AGE OR WITHIN TWO CENTURIES
+      AFTER IT, STANDS AS A NAME OF THE PEOPLE. The work is the age's own witness that such a name was a person's. It
+      is marked as of a tale, and the guard keeps a name one famous person bore whole from being drawn alone (N-35
+      point 1 (b)).
+    - (b) WHAT STILL DOES NOT STAND: a god's, a goddess's or a spirit's name not shown borne by people of the age
+      (N-43 point 10 (b)); a byname, an epithet or a court sobriquet; a name first met after that window (a later
+      historians' name, a later spelling, a calendar's name not shown borne).
+    - (c) The reader re-marks from its own notes, with no new search, and gives the shortfalls again. ITS VERDICTS ARE
+      NOT YET THE BUILDER'S: a later entry names the commit.
+  - 5. THE JOIN. MERGE 30 made (the join's cures' lane at its sixth seat's close): the join stands at
+    `9741cc6fd02471ae66e38446aaee0782245babae`, no conflict, the edge guard green. NAMED TO THE JOINER, both closes
+    read by the chair: MERGE 34, `lane/names-rows-2026-12-13` at `fc133b689f1a33b3de8ea6e7ff24eafa7e8460f1`; MERGE 35,
+    `lane/people-voices-2-2026-12-14` at `1205771217d9b00b424c6cf6d9267f1c6f5795a9`. The two meet: the callers' scan
+    is green only with both in.
+  - 6. THE PAIRING. NAMES PAIR 1, unit 2, at `77398bb33d`: THE THREE TITLES OF ONE NATION'S OWN HAVE LEFT THE PLAIN
+    TABLE (N-116 point 3 (e) (iv)). Each now prints "First Magnate", the word the same table already prints for the
+    merchants' seat at every rung; no word of the builder's own. No golden row moves, since no town of the corpus
+    holds those three governments. Of 360 other births 29 move, exactly those the three govern, and only in the role's
+    word. A town made before keeps its stored word. Shown to the owner old beside new.
+  - 7. THE NAME FORMS. NAME FORMS BUILD 7, unit 3, at `0bc06a20f`: the third of the three rows is re-keyed to a thorp
+    whose culture's row is built; its three files stand 68 of 68. It builds the three signed lists next (N-124 point
+    5).
+  - 8. THE PLAIN SURFACE. Sent to the owner at 08:01 UTC: the sixth list old beside new, 111 rows. ONE LINE RULED
+    THERE, for the last plain seat: the Session Ledger's sentence that names the machinery reads "Kept verbatim on the
+    receipt. Flavor only."; an earlier chair's ruling had kept it, and the owner's later word on the machinery's names
+    (N-90, N-106 point 4) governs.
+  - 9. BRIEFED, each by pointer: NAMES ROWS BUILD 8 (`prompts/START-NAMES-ROWS-BUILD-8.txt`: the signed rungs, then
+    the five remaining of the six, the Greek-inspired first); NAMES CHECK 2 (`prompts/START-NAMES-CHECK-2.txt`: the
+    Nahua, the Japanese, the Maya; then what the first reader leaves); PEOPLE VOICES 6
+    (`prompts/START-PEOPLE-VOICES-6.txt`: one small unit, a power's name agrees with no verb, and the close).
+  - 10. THE PLACES. SEATED at 08:01 UTC: PLAYERS GAIN MEASURE 1, `session_01FbPLbeFuY4kXpZBE2B7ipp`. Seven ran at
+    08:08 UTC. The three of point 9 are seated once this entry stands: TEN. The last plain seat takes the next place
+    that frees. The first version of what the next account needs was given to the owner at 08:04 UTC (N-113 point 1
+    (a)).
