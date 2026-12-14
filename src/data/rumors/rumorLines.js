@@ -250,7 +250,7 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.noun.crime.extortion.1", text: "the trade in protection" },
   ],
   "noun.crime.tunnels": [
-    { id: "RUM.noun.crime.tunnels.1", text: "the traffic underground" },
+    { id: "RUM.noun.crime.tunnels.1", text: "the business underground" },
   ],
   "noun.trouble.plague_onset": [
     { id: "RUM.noun.trouble.plague_onset.1", text: "the sickness" },

@@ -5329,7 +5329,7 @@ export const SAID_LINES = deepFreeze({
       versions: {
         welcoming: { text: 'I worry every time the children are out late.' },
         transactional: { text: 'A lock is the first thing anyone buys here.' },
-        cautious: { text: 'There\'s no law worth the name here.' },
+        cautious: { text: 'There\'s no order worth the name here.' },
         dismissive: { text: 'Lawless place.' },
       } },
     { id: 'SAID.person.dislikes-safety-lawless.3', speaker: ['own-person'],

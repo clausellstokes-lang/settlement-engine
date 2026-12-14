@@ -659,3 +659,30 @@ point 8, N-116 (the last entry at seating; none newer names this seat).
   is run on each town"; `presumedThings.walker` ARM 1 (two: `saidLines.js :: law :: "There's no law worth the name
   here."` and `rumorLines.js :: openTrade :: "the traffic underground"`, THIS SEAT'S UNIT 2); ARM 2 (twelve lines of a
   mill: the staple's, not this lane's).
+
+## UNIT 2: THE TWO LINES THE WORD-TO-THING WALKER NAMES (06:27 UTC)
+
+NO REGISTER ROW, in either register. THE MOVE TAKEN, of the two honest ones (N-96 point 1 (b)): RE-WORDED, both. Neither
+ground's stored fact is the thing the walker reads, so to declare it would claim a fact the ground does not stand on.
+The lawless ground stands on the law's band or a crime wave, not on a missing watch or garrison (the walker's `law` reads
+those two). The rumor's noun stands on a house of crime of its kind, not on open trade (the walker's `openTrade` reads
+"traffic").
+
+| line | old | new |
+|---|---|---|
+| `SAID.person.dislikes-safety-lawless.2`, cautious (`P2-place-lines.tsv`) | There's no law worth the name here. | There's no order worth the name here. |
+| `RUM.noun.crime.tunnels.1` (`rumors/R1-rumor-lines.tsv`) | the traffic underground | the business underground |
+
+- The lawless line keeps the meaning the chair ruled for PEOPLE VOICES 3: the stored condition in a person's mouth,
+  naming no one and judging no named power. It also keeps its cautious disposition. The rumor's noun stays singular, so
+  the five `half.crime` frames that carry it ("{crime} runs through {house}", "{crime} goes on behind {house}") still
+  agree. It also avoids a fifth "trade" beside its four neighbours (the under-the-counter trade, the trade in stolen
+  goods, in secrets, in protection).
+- THROUGH THE CONVERTERS: `convert-person-lines.mjs` (106 pools, 530 rows; that one line of `saidLines.js` moved);
+  `gen-rumor-lines.mjs` then `--check` equal (70 pools, 194 lines); the door `--write`: `+0 added | 0 retired | 1
+  re-worded`. No other line moved.
+- PROVED, RUN BY NAME: `lint/presumedThings.walker` ARM 1 GREEN (at the base it was red with exactly these two; now at
+  nought); its ARM 2 red with the base's twelve mill lines alone, no more and no fewer. Also green:
+  `data/voicesLines`, `domain/rumors/{rumorWords,townRumors}`, `domain/voices/{voicesPlaceGrounds,voicesWhisper}`,
+  `components/rumorsTabFaces`, `lint/{stablePickIds,styleLaw,presumptionClasses}.walker`. In all, 9 of 10 files and 165
+  of 166 tests; the one red is ARM 2's base red.
