@@ -1044,7 +1044,16 @@ point 6, T-6 point 5, T-16 point 7, T-17 point 3, T-18 (the entry that seats thi
 | unit | what | state | commit |
 |---|---|---|---|
 | 1 | ONE MERGE OF THE JOIN: `lane/fifth-join-2026-12-13` at `a0e86455f4bd09a54730da10eeb88b6959e53ac9` (merge 49, PLAIN LAST 4, and the joiner's STATE), as the seating message names it (the join's lane had moved on to `499b5ef1dc85`; not merged). No conflict, `--no-ff`. The merged tree is the join's tree with this lane's own rows since merge 48 upon it (the twelve files of FOR THE JOINER, JOIN CURES 12) and nothing else. By name after it: the edge guard and the guard of the app's own voice green, 7 of 7 | BUILT | `c713eb666` |
-| 2 | THE COACH'S ONE LINE: `src/components/PostGenCoach.jsx`'s share action hands `state: { panel: 'share' }` to `navigate`, so the step "Share with your players" lands on the save's page with the sharing panel open (JOIN CURES 12 unit 3 reads it on mount). Red first in `tests/components/postGenCoach.test.jsx` (`expected null to deeply equal { panel: 'share' }`), green 42 of 42; plant `{ panel: 'shares' }` red, taken out, sha256 `6657132b1111e3aa5d01edffa5842c81de1cbc6b4fced4a49d88c8bcafabbe83` equal. MEASURED: the card of next steps has one host, `PostGenCoach` (mounted in the shell, `src/App.jsx` `<PostGenCoach key={view} />`), and its whisper's origin is `['generate']` alone (`src/domain/display/guidanceRegistry.js`), so it shows on `/create` and nowhere else (the page-of-origin case pins it absent on `/settlements/:id`); the step's address is always `/settlements/:id`, so `navigate` never meets an equal address and THE STEP NEVER DOES NOTHING. No such place; no second red owed | BUILT | this commit |
+| 2 | THE COACH'S ONE LINE: `src/components/PostGenCoach.jsx`'s share action hands `state: { panel: 'share' }` to `navigate`, so the step "Share with your players" lands on the save's page with the sharing panel open (JOIN CURES 12 unit 3 reads it on mount). Red first in `tests/components/postGenCoach.test.jsx` (`expected null to deeply equal { panel: 'share' }`), green 42 of 42; plant `{ panel: 'shares' }` red, taken out, sha256 `6657132b1111e3aa5d01edffa5842c81de1cbc6b4fced4a49d88c8bcafabbe83` equal. MEASURED: the card of next steps has one host, `PostGenCoach` (mounted in the shell, `src/App.jsx` `<PostGenCoach key={view} />`), and its whisper's origin is `['generate']` alone (`src/domain/display/guidanceRegistry.js`), so it shows on `/create` and nowhere else (the page-of-origin case pins it absent on `/settlements/:id`); the step's address is always `/settlements/:id`, so `navigate` never meets an equal address and THE STEP NEVER DOES NOTHING. No such place; no second red owed | BUILT | `200830622` |
+| 5 (part 1) | `domainAnyCastBaseline`, 13 of this seat's 94 holes: `clergyLines` 4 (a roster row as `Record<string, unknown>`), `processorMatch` 1 (the row read for its catalogue id and its name; a stamp that is not a string matches nothing, as the string-only id set already made it), `supplyLineWord` 6 (`LineRecord`, each field narrowed where read), `supplyTownInputs` 2 of 4 (the tier as the account's `Tier`; the goods' table by its own type). JSDoc only; no output moved. `typecheck:domain:strict` 1113 of ceiling 1113 and `typecheck:ratchet` 167 of 167, green; the 13 test files that import the four, 170 of 171, the one red equal at the base (below) | BUILT | `7e8b62f89` |
+| 6 (b) | `tests/components/surveyorInterpretApplyPanel.test.jsx`: the pin `/engine gen-.*\/sim-/i` re-aimed to `/version gen-.*\/sim-/i`. FOUND: PLAIN DOSSIER 2 unit 3 (`c9a792ad1`) changed the receipt to "Reproducible: version ...", a row of its OLD-NEW (`docs/chair/2026-12-13/nineteenth/plain-dossier/OLD-NEW.md`, "the Surveyor's receipt") the nineteenth chair read and let stand (N-124 point 3). 10 of 10 | BUILT | `712401574` |
+| 6 (a) | `tests/ui/dossierFrameSwitch.test.jsx`, the anchors walker's last row: lines 97 and 101 anchored by the content's own positive (an `anchored:` line above each); the reader's page's three (108 to 110) by a new positive that its tab panel was drawn and holds text, each marked on its own line. No assertion weakened. The file and `negativeAssertionAnchor.walker` 15 of 15; the walker GREEN WHOLE | BUILT | `48281714d` |
+| 6 (c) | `tests/lint/ledgerCitationIntegrity`, MEASURED: the repository's own checks fetch the branch before the case runs (`.github/workflows/ci.yml`, the step "Fetch the ledger branch (two suites read it by ref)", in each ratchet shard and in a second job). It STANDS AS CLASS (D), named: a fresh clone needs `git fetch origin +refs/heads/review-fixes-2026-07-08:refs/heads/review-fixes-2026-07-08` | MEASURED | this commit |
+
+
+SEEN ON THIS TREE AND NOT THIS SEAT'S, nothing cured: `tests/domain/supplyLineWord.test.js` (8) "the look corpus's sixty births:
+275 lines", "On a substitute" 39 for its pinned 38, red equal at the base before unit 5 and after it: a stored births figure,
+FOR THE ONE SIGNING (class A), old 38 beside new 39.
 
 ## UNIT 3: THE TABLE AFTER THE MERGE (on `c713eb666`'s tree with unit 2 upon it; run by name 20:53 to 20:57 UTC)
 
@@ -1107,7 +1116,11 @@ NAMED, NOT PROPOSED: the panel's rotate and stop print the hosted side's words t
    check `git rev-parse HEAD` against it. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the record
    (`lane/chair-2026-11-08`), your own start file there, the chair's entries in `CHAIR-HANDOFF-TWENTIETH.md` newer than
    T-18 that name this seat or lane, then this section.
-2. BUILT: units 1 and 2; unit 3's table and unit 4's measure (above).
-3. OWED, in this order (START-JOIN-CURES-13 units 5, 6): unit 4's lines, built ONLY once the chair
-   signs them (measured and sent: the section above); `domainAnyCastBaseline`'s six files (`supplyLaws`,
-   `supplyAccount`, `supplyTownInputs`, `supplyLineWord`, `clergyLines`, `processorMatch`); the three small things.
+2. BUILT: units 1 and 2; unit 3's table; unit 4's measure; unit 5 part 1; unit 6 (a), (b) and (c) (above).
+3. OWED: unit 4's lines, built ONLY once the chair signs them (measured and sent: the section above);
+   unit 5's 81 holes left: `supplyLaws` 54, `supplyAccount` 25, `supplyTownInputs` 2 (`arr`'s `any[]` and the `record`
+   param, line 49 and line 56). Each hole a real type (the domain's idiom: a local typedef of the fields read, each
+   narrowed where read; the account's output has no typedef yet, so `supplyLaws`' `account` holes wait on one written
+   in `supplyAccount.js` from what `supplyAccount` returns); no row added to the baseline or the ledger; after it both
+   typecheckers green at their ceilings and the files that import them run by name. A hole only a shape made again
+   could type is LISTED WITH ITS LINE, not forced.
