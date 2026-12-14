@@ -24,3 +24,12 @@ Hausa names that searches showed (the day names were met only on name-meaning si
 FOR AN EYE: the kings' names are rare, each one man's (not famous, so kept); "Hausatu" holds the people's own name;
 "Auta" means the youngest child; "Goro" is also the kola nut. LEFT: a dynasty's name, the most famous king, a word the
 rules write nowhere.
+
+## COUNTS BY MARK (the chair's T-2, marked after the close)
+
+| List | AGE | TRADITIONAL | FAITH, OWN FORM | Counted | Bar |
+|---|---|---|---|---|---|
+| given-m | 5 | 23 | 12 | 40 | 70 |
+| given-f | 2 | 20 | 4 | 26 | 70 |
+
+FAMOUS, listed apart and not counted: Rumfa, Amina. `FROM KNOWLEDGE` replaces `KNOWN`: a second reader searches every such row.

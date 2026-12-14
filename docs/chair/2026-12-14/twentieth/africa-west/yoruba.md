@@ -24,3 +24,12 @@ LOOKED FOR AND NOT FOUND: any woman of the age but one ruler; the meanings of mo
 
 FOR AN EYE: the Oyo kings' names are rare; "Obalokun" holds a god's name in a compound (kept, as "Abdullah" is, N-20
 point 3 (f)). LEFT: the founder's name, two kings' names that are gods' names.
+
+## COUNTS BY MARK (the chair's T-2, marked after the close)
+
+| List | AGE | TRADITIONAL | FAITH, OWN FORM | Counted | Bar |
+|---|---|---|---|---|---|
+| given-m | 5 | 36 | 0 | 41 | 70 |
+| given-f | 0 | 20 | 0 | 20 | 70 |
+
+FAMOUS, listed apart and not counted: Oranyan. `FROM KNOWLEDGE` replaces `KNOWN`: a second reader searches every such row.

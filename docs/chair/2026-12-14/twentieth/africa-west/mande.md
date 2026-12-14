@@ -24,3 +24,13 @@ Ibn Battuta's.
 
 FOR AN EYE: "Tiramakhan" and "Fakoli" are generals of the epic, heroes in their region (kept as not famous to a reader;
 the chair may strike). LEFT: the hero, his mother and his foe, the royal clan's name (a dynasty's).
+
+## COUNTS BY MARK (the chair's T-2, marked after the close)
+
+| List | AGE | TRADITIONAL | FAITH, OWN FORM | Counted | Bar |
+|---|---|---|---|---|---|
+| given-m | 1 | 10 | 5 | 16 | 70 |
+| given-f | 2 | 7 | 5 | 14 | 70 |
+| second (clan) | 0 | 20 | 0 | 20 | 60 |
+
+FAMOUS, listed apart and not counted: Tiramakhan, Fakoli, Sunjata, Sumanguru, Sogolon. `FROM KNOWLEDGE` replaces `KNOWN`: a second reader searches every such row. "Musa" leaves: it is the Arab form itself (T-2 (d)).
