@@ -6,7 +6,9 @@
  * Gallery's (`gallery`, the shared maps and campaigns: closed while both share doors are closed) and every page's
  * default (`DEFAULT_DESCRIPTION`, the Realm; it is also the site's description in the structured data every page
  * carries). The build bakes them into the static pages (`scripts/prerender-routes.mjs`): no baked page carries an open
- * line while its door is closed. Opened by the one helper, today's line returns, to the character.
+ * line while its door is closed. The server's own head for the bare Gallery (`api/_metaShell.js`, what a link's
+ * preview of the Gallery shows) takes the Gallery's ruled line too (the chair's ruling of 00:58 UTC on 2026-12-14).
+ * Opened by the one helper, today's line returns, to the character.
  */
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
@@ -23,6 +25,7 @@ const OPEN = {
   guide: 'How to use SettlementForge, from a first town to the living world, with a reference and the common questions.',
   gallery: 'Browse settlements and realms shared by the SettlementForge community.',
   fallback: 'Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running.',
+  server: 'Browse living settlements and realms shared by the SettlementForge community.',
 };
 const CLOSED = {
   guide: 'How to use SettlementForge from a first town on, with a reference and the common questions.',
@@ -51,11 +54,13 @@ const SHELL = `<!doctype html>
 async function lines() {
   vi.resetModules();
   const seo = await import('../../src/lib/seo.js');
+  const shell = await import('../../api/_metaShell.js');
   return {
     guide: seo.VIEW_DESCRIPTIONS['about-guide'],
     gallery: seo.VIEW_DESCRIPTIONS.gallery,
     fallback: seo.DEFAULT_DESCRIPTION,
     site: seo.siteGraph()['@graph'].find((n) => n['@type'] === 'SoftwareApplication').description,
+    server: shell.buildMetaForKind({ kind: 'gallery-index', noindex: false }, null).description,
   };
 }
 
@@ -78,8 +83,8 @@ const ogDescription = (html) => (html.match(/<meta\s+property="og:description"\s
 beforeEach(() => { H.open = null; });
 
 describe('every door closed: the ruled lines', () => {
-  test('the three lines where they are made, and the site description in the structured data', async () => {
-    expect(await lines()).toEqual({ guide: CLOSED.guide, gallery: CLOSED.gallery, fallback: CLOSED.fallback, site: CLOSED.fallback });
+  test('the three lines where they are made, the site description in the structured data, and the server\'s Gallery line', async () => {
+    expect(await lines()).toEqual({ guide: CLOSED.guide, gallery: CLOSED.gallery, fallback: CLOSED.fallback, site: CLOSED.fallback, server: CLOSED.gallery });
   });
 
   test('no baked page carries an open line; the Guide\'s page bakes its closed line', async () => {
@@ -98,7 +103,7 @@ describe('every door closed: the ruled lines', () => {
 describe('the Realm opened by the one helper: today\'s Guide line and default; the Gallery\'s stays closed', () => {
   test('the lines', async () => {
     H.open = [DOOR.REALM];
-    expect(await lines()).toEqual({ guide: OPEN.guide, gallery: CLOSED.gallery, fallback: OPEN.fallback, site: OPEN.fallback });
+    expect(await lines()).toEqual({ guide: OPEN.guide, gallery: CLOSED.gallery, fallback: OPEN.fallback, site: OPEN.fallback, server: CLOSED.gallery });
   });
 
   test('the Guide\'s baked page', async () => {
@@ -112,6 +117,6 @@ describe('the Realm opened by the one helper: today\'s Guide line and default; t
 describe('one share door opened by the one helper: today\'s Gallery line; the Realm\'s lines stay closed', () => {
   test.each([['share-maps'], ['share-campaign']])('%s', async (door) => {
     H.open = [door];
-    expect(await lines()).toEqual({ guide: CLOSED.guide, gallery: OPEN.gallery, fallback: CLOSED.fallback, site: CLOSED.fallback });
+    expect(await lines()).toEqual({ guide: CLOSED.guide, gallery: OPEN.gallery, fallback: CLOSED.fallback, site: CLOSED.fallback, server: OPEN.server });
   });
 });
