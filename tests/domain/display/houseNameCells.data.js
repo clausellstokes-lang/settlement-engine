@@ -401,7 +401,6 @@ export const WAITING = Object.freeze({
     'Burial grounds and charnel house': CREMATION,
   }),
   arabic: Object.freeze({
-    'Market square': 'T-3 point 3 (f): its line "A broad open square given over to market days and fairs." does not fit its sentence with the signed word ("A broad open covered market"); sent to the chair (NAMES ROWS B 4)',
   }),
   mesoamerican: Object.freeze({
     'Alehouse': LINES,
@@ -569,6 +568,7 @@ export const LINE_OLD_WORDS = Object.freeze({
   arabic: Object.freeze({
     'Alehouse': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i, // the five's twins, T-3 point 3 (NAMES ROWS B 4)
     'Ale house': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
+    'Market square': /\b(squares?|open)\b/i, // the chair's word on the stop: "open" leaves with the square (NAMES ROWS B 4)
     'Multiple market squares': /\bsquares?\b/i,
     'Coaching inn': /\bcoach\w*/i,
     'Burial grounds and charnel house': /\b(charnel|ossuary|bones?|lift\w*)\b/i,

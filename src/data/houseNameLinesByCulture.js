@@ -447,6 +447,11 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bAle brewed in the house and sold from it\./g, 'Date wine made in the house and sold from it.'),
     twin(/\bale is brewed and sold under the same roof\./g, 'date wine is made and sold under the same roof.'),
     twin(/\bAle is brewed and sold under the same roof\./g, 'Date wine is made and sold under the same roof.'),
+    // Market square
+    twin(/\bbroad open square\b/g, 'broad covered market'), // the changed words alone, T-3 point 3 (f) ruled by the chair (NAMES ROWS B 4)
+    twin(/\bBroad open square\b/g, 'Broad covered market'),
+    twin(/\bpublic notices read in the square\./g, 'public notices read in the covered market.'),
+    twin(/\bPublic notices read in the square\./g, 'Public notices read in the covered market.'),
     // Multiple market squares
     twin(/\bdifferent squares specialize\b/g, 'different covered markets specialize'),
     twin(/\bDifferent squares specialize\b/g, 'Different covered markets specialize'),

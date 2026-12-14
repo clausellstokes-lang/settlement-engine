@@ -72,7 +72,7 @@ export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
   'Monastery or friary': Object.freeze({ mesoamerican: 'Priests\' school' }),
   'Multiple monasteries': Object.freeze({ mesoamerican: 'Priests\' schools' }),
   'Major monasteries (5-10)': Object.freeze({ mesoamerican: 'Major priests\' schools' }),
-  'Market square': Object.freeze({ latin: 'Forum', greek: 'Agora', east_asian: 'Market ward', south_asian: 'Bazaar' }),
+  'Market square': Object.freeze({ latin: 'Forum', greek: 'Agora', east_asian: 'Market ward', south_asian: 'Bazaar', arabic: 'Covered market' }),
   'Multiple market squares': Object.freeze({ latin: 'Forums', greek: 'Agoras', east_asian: 'Market wards', south_asian: 'Bazaars', arabic: 'Covered markets' }),
   'Alehouse': Object.freeze({ latin: 'Wine house', greek: 'Wine house', east_asian: 'Wine house', south_asian: 'Palm-wine house', arabic: 'Date-wine house' }),
   'Ale house': Object.freeze({ latin: 'Wine house', greek: 'Wine house', east_asian: 'Wine house', south_asian: 'Palm-wine house', arabic: 'Date-wine house' }),

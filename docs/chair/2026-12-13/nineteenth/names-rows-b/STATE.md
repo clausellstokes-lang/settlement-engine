@@ -791,6 +791,11 @@ faces, through the leaf in each of the eleven cultures and a blend, `5f65fd4a28`
 Arabic-inspired, each a built row's name, line or face; every other culture 0. (B 3's 192-birth render is not rebuilt: a
 stored sentence that names a house through the door is not in this field.) Every changed line, old beside new, is in
 `TWINS-BUILT.md`. THE 37 FILES: 1291 of 1298, the 7 reds the base's own, none naming a file of this unit.
+THE CHAIR'S WORD ON THE STOP (its message at 19:43 UTC): the Market square's line signed whole, "A broad covered market
+given over to market days and fairs." ("open" leaves with the square); the livestock line stands as built. BUILT as a twin
+of the changed words alone ("broad open square"), the row released with its other line: red first 2 of 746 at
+`58de1385af`'s src data; the plant (the new twin out) 1 red, sha256 equal (`24b5935e79698ecb`); the field 3 changes more,
+the row's name and its two lines, in the Arabic-inspired alone (73 in all against `5f65fd4a28`). THE 37 FILES: 1293 of 1300, the 7 reds the base's own.
 
 ## FOR THE OWNER (NAMES ROWS B 4, old beside new, his to strike)
 
@@ -817,7 +822,8 @@ The Arabic-inspired: every changed line, its names and its faces, old beside new
 
 ## NAMED, NOT BUILT (NAMES ROWS B 4, one line each, for the chair)
 
-- THE SIEGE LINES OF THE CULTURES BUILT BEFORE: in the Latin-, Greek- and Norse-inspired the burial house's first siege line
+- (THE CHAIR'S WORD OF 19:43 UTC: these are signed whole on the record in its next entry, owed to the successor with the
+  Steppe-inspired; not begun here.) THE SIEGE LINES OF THE CULTURES BUILT BEFORE: in the Latin-, Greek- and Norse-inspired the burial house's first siege line
   still prints "and the newly dead wait in the charnel house", and the second reads "The tombs hold (The mounds hold) what the
   old plots gave up, and with the roads cut it now holds the newly dead as well" ("it now holds" after a plural). Their
   houses' twins are their own words; no word is signed for these lines.
@@ -838,13 +844,33 @@ changed.
 1. From the repository root on `lane/names-rows-b-2026-12-14`: deepen; `npm ci`. Read COMMON-TWENTIETH and
    START-NAMES-ROWS-B-4 on the record (`lane/chair-2026-11-08`), T-3 point 3, T-8 point 1, T-12 point 2 and every newer T
    entry naming this seat or lane; this STATE's B 3 and B 4 sections; `TWINS-BUILT.md`. Base figures: this seat's last push.
-2. DONE: T-12 point 2 (a), the siege lines (`5f65fd4a28`); the Arabic-inspired twins (the Market square waits on the
-   chair's word for one line).
-3. NEXT: the Mesoamerican- and Steppe-inspired twins, one culture a commit, as B 3's RESUME PLAN point 3 lists the
-   rows, with T-8 point 1 and the siege twins of the Great burial grounds (copy the East-Asian-inspired block's four siege
-   twins; the rows case reds until they stand). The four files: the door's cell (`houseNamesByCulture.js`), the twins
-   (`houseNameLinesByCulture.js`), the role words (`houseRoleWordsByCulture.js`), the test's data
-   (`houseNameCells.data.js`: the row leaves `WAITING`, its old words join `LINE_OLD_WORDS`). Red first at the previous data;
-   two plants; the 37 files.
+2. DONE: T-12 point 2 (a), the siege lines (`5f65fd4a28`); the Arabic-inspired twins whole (`58de1385af`, and the Market
+   square on the chair's word of 19:43 UTC).
+3. NEXT: the Mesoamerican- and Steppe-inspired twins, one culture a commit, as B 3's RESUME PLAN point 3 lists the rows,
+   with T-3 point 3 ((b) the agave-wine maker's line, (d) the ball game's words) and T-8 point 1 ((a) the burial grounds,
+   (c) the Canoe yard and "Slipway", (d) the Porters' hall's three services, (e) the Steppe-inspired burial mounds, (f) the
+   faces). HOW, as this seat built the Arabic-inspired (`58de1385af`): (i) list each waiting row's stuck lines through the
+   leaf in a town of the culture (every line of the house, its siege and crisis siblings among them, tested against the
+   row's old words); (ii) write the twins under each house's header in both cases of the first letter: the rows the cultures
+   built before share are copied from the South-Asian-inspired block with the culture's words ({drink}, {market}, the
+   fighter word), the Great burial grounds from the East-Asian-inspired block WHOLE (its four siege twins among them: the
+   rows case `T-12 point 2 (a)` in `houseNameRowsFive.test.js` reds until they stand), the rest from the signed words;
+   (iii) the door's cell (`houseNamesByCulture.js`), the faces (`houseRoleWordsByCulture.js` and `ROLE_WORDS_SHOWN`), the
+   test's data (the row leaves `WAITING`, its old words join `LINE_OLD_WORDS`); (iv) red first with the new test data at the
+   previous src data; two plants (a twin out, a door cell out), each taken out with the sha256 shown equal; (v) THE FIELD:
+   every line of every catalogue house, every house's name and the faces, through the leaf in the eleven cultures and a
+   blend, a detached worktree of the previous tip against the tree (about forty lines of node; none of it committed);
+   (vi) the 37 files; (vii) every changed line old beside new appended to `TWINS-BUILT.md`. A line that does not fit its
+   sentence with the signed words is a stop for that line alone (T-3 point 3 (f)): the row waits, the rest builds.
+   THEN, owed with the Steppe-inspired by the chair's word of 19:43 UTC: the Latin-, Greek- and Norse-inspired burial
+   grounds' two siege lines, as the chair signs them whole on the record (read its entry after T-14 first).
 4. Then T-12 point 2 (b), (c), (d), each measured first, the three measures in one message; then the goal's site and the
    plain column where the line allows.
+
+## THE CLOSE (NAMES ROWS B 4, at its context line)
+
+`NAMES ROWS B 4 BUILT` at the push of this STATE: unit 1 (the base); unit 2, the siege lines (`5f65fd4a28`); of unit 3 the
+Arabic-inspired whole (`58de1385af`, and the Market square on the chair's word, this push). Not begun, since none could
+close inside this seat's line: the Mesoamerican- and Steppe-inspired twins, the older cultures' siege lines, T-12 point 2
+(b), (c) and (d), the goal's site, the plain column (the RESUME PLAN above, points 3 and 4). The gates at each push: exit 0
+(167, 1113, 0 errors, 40 warnings).

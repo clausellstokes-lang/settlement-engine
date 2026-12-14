@@ -118,7 +118,9 @@ here: its reason is in `WAITING` (`tests/domain/display/houseNameCells.data.js`)
 
 ## THE ARABIC-INSPIRED (NAMES ROWS B 4)
 
-The Market square waits (its line "A broad open square given over to market days and fairs." is a stop of T-3 point 3 (f)).
+- **Market square**: "Market square" to "Covered market" (the chair's word on the stop, signed whole)
+  - "A broad open square given over to market days and fairs." to "A broad covered market given over to market days and fairs."
+  - "Official proclamations, wanted notices, and public notices read in the square." to "Official proclamations, wanted notices, and public notices read in the covered market."
 
 - **Alehouse**: "Alehouse" to "Date-wine house"
   - its face: "the alewife" to "the date-wine seller"
