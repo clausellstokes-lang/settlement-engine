@@ -12,7 +12,7 @@ matched at seating). Lane `lane/names-pair-2026-12-14`, cut at the joined tree's
 | 1 | THE BASE, measured (below) | no commit |
 | 2 | THE THREE TITLES LEAVE THE PLAIN TABLE | `77398bb33d` |
 | 3 | THE CULTURE'S OWN TITLE OF AN OFFICE, and the latent cells | `49ee91bec6` |
-| 4 (part A) | THE DOOR KNOWS ITS FACE: the door and its three faces, red first, one plant a face; NO CALLER WIRED YET | the commit that carries this line |
+| 4 (part A) | THE DOOR KNOWS ITS FACE: the door and its three faces, red first, one plant a face; NO CALLER WIRED YET | `09f12a8d2c` |
 
 ## UNIT 1: THE BASE (at `388a09122bca`)
 
@@ -163,6 +163,14 @@ guard by name before each push.
   `src/domain/people/officeFace.js` and `tests/domain/people/officeFace.test.js`: no other lane is known to write
   them at this tip. The name forms' builder writes name lists in `namingData.js`: the two meet line by line, no line in
   common expected.
+
+## THE CLOSE (written 08:22 UTC on 2026-12-14)
+
+CLOSED AT MY LINE by my own estimate (near 300,000), every unit built pushed, nothing unpushed: units 1, 2, 3 and 4 part
+A. NOT BUILT, for the successor: unit 4 part B (the callers) and units 5 to 10. The chair's entries read since seating:
+N-123 (seats me; rules no unit), N-124 point 6 (records unit 2: it stands as shown to the owner). The scratch worktree of
+the base is removed; the scratch proofs lived outside the repository and are lost with the container: rebuild them from
+point 4 below if a later unit moves births.
 
 ## RESUME PLAN (current at every push; a successor on another account starts here alone)
 
