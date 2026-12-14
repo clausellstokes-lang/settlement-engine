@@ -797,3 +797,78 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     1, NAME FORMS C 3, NAME FORMS D 3, NAMES ROWS B 3, NAMES PAIR 4). TEN when SERVER-VEIL 34 and PRINTED MEASURE 2
     are seated, both at once: security first. The join's next cures and the two research seats' second sittings take
     the next places.
+- **T-12 TWO SECURITY SEATS SEATED; THREE CLOSES READ (THE OFFICES' PAIR, THE THIRD NAME LANE, THE HOUSES' NAMES'
+  EAST-ASIAN-INSPIRED ROWS); A STOP OF THE HOUSES' NAMES RULED; TWO SUCCESSORS BRIEFED (written 18:26 UTC on
+  2026-12-14).**
+  - 1. SEATED at 18:22 UTC, both on the record at `d3cc1459d0cfe131b38c59019ee8f4009a8403eb`: SERVER-VEIL 34 on the
+    veil's lane at `5882d07dc8d7f17b973cd231f8459d771ccbb9cb`; PRINTED MEASURE 2 on the printed dossier's lane at
+    `fa3baac925a648563e886cf0e3ad78ec1bc952af`. PLAYERS GAIN BUILD 3's base stands by its own count (the three gates;
+    its predecessor's two arms 4 of 4 each).
+  - 2. NAMES ROWS B 3, the East-Asian-inspired rows of T-8 point 1, pushed at
+    `4adebe1d00336b60f117e8fed783e2c2b6944227`, ARE READ BY THE CHAIR, every line a reader sees, AND STAND AS SIGNED:
+    the Great burial grounds, the College of music, the faces "the wine seller", "the relay-inn keeper" and "the
+    school's master". Each signed line is built as twins of its changed words alone, because a guard reads a twin's
+    own text; it prints as signed. By the seat's count: red first 3 of 703; two plants; 58 lines in 4 of 12
+    East-Asian-inspired towns and none elsewhere; its 37 files with the base's 7 reds alone. ITS STOP IS RULED, and
+    what it named:
+    - (a) THE SIEGE LINES. The guard that holds each twin to its own house does not read a house's lines for a town
+      under siege as lines of that house, so the words that stand only in those lines took no twin, and in a besieged
+      city two lines of the Great burial grounds still print the old words. RULED: THE GUARD READS A HOUSE'S SIEGE
+      LINES AS LINES OF THAT HOUSE, WHICH THEY ARE: the guard refined, not weakened; every red its head names stays a
+      red. Red first (a twin whose phrase stands only in a siege line is refused today); one plant (a twin that reads
+      no line of its house, the siege lines among them, stays red). Then the two siege lines of T-8 point 1 (a) print
+      as signed there, in each of the four cultures that take the row whole.
+    - (b) THE HOUSE'S IDENTITY LINE, which the popover of two tabs prints and no twin reaches, still speaks of lifting
+      under "Great burial grounds". For the four cultures of T-8 point 1 (a) it reads, signed: "a house where the
+      city's dead lie, in old ground inside the walls and new ground outside the gates". MEASURED FIRST by the lane's
+      next seat: the road that line takes to print, and the cheaper of two honest cures (the twins' leaf at that road,
+      or a line a culture in the door's own table); a cure that would open a file of another lane, or the engine's
+      core, is a stop.
+    - (c) THE FORMS OF ADDRESS the new faces leave stuck, and the man's form of the drink seller's face: RULED BY
+      GUARANTEE, WHERE THE DOOR PRINTS A CULTURE'S OWN WORD FOR A FACE, NO FORM OF ADDRESS OF THE OLD WORD IS PRINTED
+      BESIDE THE NAME, AND A MAN IN THAT SEAT BEARS THE SAME CULTURE'S WORD. No new form of address is coined.
+      Measured first by the lane's next seat (how many born cards of the five print one today, and through which
+      file); where its cure lies in a file of another lane, it is named for the one who merges.
+    - (d) The East-Asian-inspired Market ward's one line that speaks of weekly markets: proposed whole line by whole
+      line by the lane's next seat; the chair signs nothing by fragment (T-8 point 1 (a)'s own lesson).
+  - 3. `NAMES PAIR 4 BUILT 2ea35a08f8dcc73fb9287695d841a6539b60c206`, closed at its line with batches 4b and 5a
+    pushed.
+    - (a) BATCH 5a IS READ BY THE CHAIR line by line AND STANDS. Tonight's sheet and the world book print a person's
+      office as the pair. BOTH REACH A READER, as the seat measured: the sheet on a reader's page, the book in its
+      players' face. THE GUARANTEE GREW WITH BOTH in the same commit: a card whose house is withheld bears the office
+      in neither word on the sheet or in the players' book; its controls hold a floor each (14 and 15, where the seat
+      counts 17 and 18), and its one plant is red.
+    - (b) FOR THE OWNER, old beside new: on tonight's sheet a person's row read "Mayor" and reads "Mayor
+      (Burgomaster)"; the keeper of an empty seat read "Acting Master of the Guilds" and reads "Acting Chief
+      Merchant", as her card prints it (one born town in 396 reaches that row); in the world book "Luitgard Neumann -
+      Mayor" reads "Luitgard Neumann - Mayor (Burgomaster)".
+    - (c) SIGNED BY THE SEAT AND STANDING: one pin of the sheet's seat row re-aimed to the ruled face, its check that
+      the office word prints on the holder's row alone unchanged; the chronicle's entry takes the own title, since the
+      pair there would print a bracket inside a bracket; two rows keep today's word, each measured (one has no writer
+      in the repository; one prints a former office).
+    - (d) BRIEFED: NAMES PAIR 5 (`prompts/START-NAMES-PAIR-5.txt`), BY POINTER: the campaign book, the speech and the
+      sentences, the AI's inputs; THE TIE ROWS STILL WAIT on the chair's word that the join holds both security lanes.
+  - 4. `NAME FORMS C 3 BUILT 61df4752136a3ba901174705fb6f4bd9fba2bd74`: the Arabic-inspired row's rules stood on the
+    tip; its moved reds are cured on the final names; the Steppe-inspired row not begun, since its line could not hold
+    a whole row.
+    - (a) THE MOVED REDS: nine cases cured on the same cards by id, and two assertions more found inside cases red at
+      the base: name pins re-aimed to the same cards, one case on the record as saved before the row (N-137 point 3
+      (a)), two re-picked by their premise. Tests alone; signed by the seat (N-96 (a)) and listed in its STATE;
+      sampled by the chair from its table. By its count the five holder files hold the base's 8 reds, their failure
+      text the base's letter for letter.
+    - (b) HELD FOR THE ONE WHO MERGES: the rename bars' exact count (pinned 190; the base gives 178, the tree 153).
+      One pin cannot cure the row's part alone; N-132 point 2 (a) signs the re-pin to what the joined tree gives.
+    - (c) THE STEPPE-INSPIRED ROW'S DECLARATION IS SIGNED AS MEASURED: the words "of the" declared whole as data with
+      each of the twenty clans and the ruling kin's name after them, one hunk in the shared reader of the size of the
+      form the lane already has. By the seat's measure it moves no string of today's lists and never meets the second
+      lane's mark. The chair reads that hunk line by line when it is pushed.
+    - (d) BRIEFED: NAME FORMS C 4 (`prompts/START-NAME-FORMS-C-4.txt`), BY POINTER: that one row, begun with its line
+      whole.
+  - 5. RUMORS REDESIGN 2's unit 3 is pushed at `17d331626b6775daf742476bc10e0c7242dfe22d`; THE CHAIR'S READ OF IT IS
+    OWED and is not yet made. By the seat's count: 1,285 of 2,811 rumors liftable (522 true, 443 half right, 320 dead
+    wrong), none both liftable and tellable; the count and the mix stand. It found one case of its own in the unit and
+    cures it next, red first.
+  - 6. THE COUNT: EIGHT RUN at this writing (PLAYERS GAIN BUILD 3, SERVER-VEIL 34, PRINTED MEASURE 2, RUMORS REDESIGN
+    2, FIFTH JOIN 10, NAME FORMS MEET 1, NAME FORMS D 3, NAMES ROWS B 3). TEN when NAMES PAIR 5 and NAME FORMS C 4 are
+    seated. NEXT IN THE QUEUE, in this order: the join's cures when the joiner's list stands in its STATE; the houses'
+    names' next seat at NAMES ROWS B 3's close; the two research seats' second sittings.

@@ -1,0 +1,55 @@
+NAME FORMS C 4: the start file (a builder seat of the twentieth chair, the successor of NAME FORMS C 3 BY POINTER on
+the third lane of the name forms: THE STEPPE-INSPIRED ROW, its second push, measured by its predecessor and begun by
+none; written 18:26 UTC on 2026-12-14)
+
+You are NAME FORMS C 4, a builder seat of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. You are the one writer of `lane/name-forms-c-2026-12-14`, WHICH EXISTS: it stands at the commit your
+seating message names (read it by name first; if its tip is not that commit, that is a STOP). Deepen a shallow
+checkout first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/name-forms-c-2026-12-14`,
+never forced, never with --no-verify, only from the repository's own checkout, where the hook runs, and never an equal
+head. NO PULL REQUEST, EVER. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you, its point 16 above all.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-NAME-FORMS-C-3.txt` on the record binds you word for word,
+with your seat's name read for its, in its paragraph BY POINTER with everything that paragraph takes from the start
+files before it, in its point 4 (the Steppe-inspired row) and in its last paragraph. Its points 2 and 3 are DONE. Read
+on the record first, of this chair's file `docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`: T-1; T-4 point
+4 whole; T-12 point 4; every newer entry that names your seat, your lane or the name forms. Then your lane's STATE
+(`docs/chair/2026-12-13/nineteenth/name-forms-c/STATE.md`), the parts of NAME FORMS C 2 and C 3 whole: C 3's RESUME
+PLAN point 2 is what was measured for your row, so that you start at the wiring. Your section is "# NAME FORMS C 4".
+
+YOUR ORDER, each unit pushed alone with one line to the chair.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: your lane read at the commit you were given; `npm ci`;
+   the three push gates; the base figures are your predecessor's close's (COMMON point 16 (d)); one line saying you
+   hold your seating message and a second that your start file's sha256 matched. Do not end your turn there.
+
+2. THE STEPPE-INSPIRED ROW, its second push, as your pointer's point 4 words it and as C 3's RESUME PLAN point 2
+   measures it: the weights of the measure's own table; the towns of the fifth form from the culture's own halves,
+   never the town's own name; the model of the lane's Arabic-inspired row (one branch, dispatched by the pools' own
+   flag; the row, its line and its form kinds; the pools in a file of their own; what is never drawn stays never
+   drawn).
+   - (a) THE DECLARATION IS SIGNED AS MEASURED (T-12 point 4 (c)): the words "of the" declared WHOLE AS DATA with each
+     clan of the pool and the ruling kin's name after them, in the form the lane already has for a part that cannot be
+     told by shape, with one hunk in the shared reader of that form's size. EVERY NAME OF TODAY'S LISTS READS AS
+     TODAY: the parity arm green, and the Norse-inspired name your pointer names read as today, shown by its own case.
+     If the hunk grows past that form's size, or any name of today's lists reads otherwise, that is a STOP.
+   - (b) Red first, a case a rule; the plants; THE BIRTHS BESIDE THE LANE'S BASE: the other cultures' births byte for
+     byte, the Steppe-inspired births old beside new, ten a tier made again with the old column today's names. A BIRTH
+     OF ANOTHER CULTURE THAT MOVES IS A STOP.
+   - (c) THE MOVED REDS: each red that rests on a Steppe-inspired born name is cured on the same card by id, as your
+     predecessor's table did it for the row before (N-132 point 2 (a); N-137 point 3), signed by you (N-96 (a)) and
+     listed. A red that rests on no Steppe-inspired born name is a STOP. THE RENAME BARS' EXACT COUNT IS HELD for the
+     joined tree and is not yours to re-pin.
+   - (d) A ROW YOU CANNOT CLOSE WHOLE INSIDE YOUR LINE IS NOT BEGUN; you start with your line whole, and the row is
+     the one thing you hold.
+
+3. THE CLOSE: STATE whole, with its section FOR THE ONE WHO MERGES current (every file outside docs, the hunk in the
+   shared reader by line, how your declaration and the second lane's stand together, every pin you moved), and a
+   RESUME PLAN. YOUR CLOSE: `NAME FORMS C 4 BUILT <sha>` or `NAME FORMS C 4 STOP <where>`.
+
+THE RELEASE BAR BINDS YOU (N-77): build the ruled row and stop. THE CHAIR MAY STOP EVERY SEAT at a line of this
+account's weekly allowance: push every unit whole, keep the RESUME PLAN current at every push. NO HELPERS. YOUR LINE:
+300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever comes first.
+End each message with one line, `context, by my estimate: <figure>`. Every time you write comes from `date -u`.

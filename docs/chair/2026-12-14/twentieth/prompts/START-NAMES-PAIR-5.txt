@@ -1,0 +1,58 @@
+NAMES PAIR 5: the start file (a builder seat of the twentieth chair, the successor of NAMES PAIR 4 BY POINTER on its
+lane: the exports' second part, the speech and the sentences, the AI's inputs, each batch with the guarantee growing
+where a surface reaches a reader; the tie rows of a reader's page last and only on the chair's word; written 18:26 UTC
+on 2026-12-14)
+
+You are NAMES PAIR 5, a builder seat of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. You are the one writer of `lane/names-pair-2026-12-14`, WHICH EXISTS: it stands at the commit your
+seating message names (read it by name first; if its tip is not that commit, that is a STOP). Deepen a shallow
+checkout first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/names-pair-2026-12-14`, never
+forced, never with --no-verify, only from the repository's own checkout, where the hook runs, and never an equal head.
+NO PULL REQUEST, EVER. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you, its point 16 above all.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-NAMES-PAIR-4.txt` on the record binds you word for word,
+with your number read for its, in every paragraph but its numbered points 1 to 3, which are DONE as this file says.
+YOUR STATE is the same file as your predecessors', `docs/chair/2026-12-13/nineteenth/names-pair/STATE.md`, in a new
+last section "# NAMES PAIR 5". Read on the record first, of this chair's file
+`docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`: T-1; T-7 point 3; T-12 point 3; every newer entry that
+names your seat, your lane or the offices' pair.
+
+WHAT STANDS. NAMES PAIR 4 closed at its line with batches 4b and 5a pushed, both READ BY THE CHAIR AND STANDING (T-7
+point 3; T-12 point 3). Its section of STATE, with its RESUME PLAN, is where you start; the base figures are its
+close's (COMMON point 16 (d)).
+
+YOUR ORDER, a batch a commit, pushed after each with one line to the chair.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: the RESUME PLAN's point 1 (your lane at the commit you
+   were given; `npm ci`; the three push gates; by name and green: the edge guard,
+   `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`, the tests of the office's
+   faces); one line saying you hold your seating message and a second that your start file's sha256 matched. Do not
+   end your turn there.
+
+2. BATCH 5b, THE CAMPAIGN BOOK, as the RESUME PLAN's point 4 words it: a person's row THE PAIR; the ties' entries by
+   the door that finds the person, THE PAIR. LOOK AGAIN FIRST whether a lane of security changes the ties' entries of
+   that file: `lane/players-gain-build-2026-12-14` and `lane/server-veil-2026-12-06` are on the remote now; if either
+   changes them, the ties' entries wait with the tie rows and the person's row is built alone. MEASURE whether the
+   campaign book has a face for players; where it has one, THE GUARANTEE GROWS in the same commit, red first.
+
+3. BATCH 6, SPEECH AND SENTENCES, THE OWN TITLE, the four sites the RESUME PLAN names. BATCH 7, THE AI'S INPUTS, a
+   face each by what it prints, PLAIN where it cannot be told. FOR EACH FILE FIRST: whether it is in the engine's core
+   closure; a core file keeps today's word unless an option is handed in from outside; a generator never.
+
+4. THE TIE ROWS OF THE RELATIONSHIPS TAB STILL WAIT, as your pointer's point 4 words it: not opened until the chair
+   says, by message or on the record, that the join holds both security lanes and names the tip you take them from. If
+   every other batch is built before that word comes, go on to point 5.
+
+5. THEN units 5, 6, 7, 9 and 10 of START-NAMES-PAIR-1, each as it words it. A unit you cannot close whole inside your
+   line is not begun.
+
+6. THE CLOSE, as your pointer's point 6 words it, with your name: `NAMES PAIR 5 BUILT <sha>` (which batches are
+   pushed) or `NAMES PAIR 5 STOP <where>`.
+
+THE RELEASE BAR BINDS YOU (N-77): build the ruled batch and stop. THE CHAIR MAY STOP EVERY SEAT at a line of this
+account's weekly allowance: begin no batch you cannot close, push every batch whole, keep the RESUME PLAN current at
+every push. NO HELPERS. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells
+it to you, whichever comes first. End each message with one line, `context, by my estimate: <figure>`. Every time you
+write comes from `date -u`.
