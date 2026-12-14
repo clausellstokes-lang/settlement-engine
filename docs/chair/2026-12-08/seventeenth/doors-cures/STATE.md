@@ -1668,3 +1668,54 @@ SettlementForge community." It is not one of the three ruled lines, and this sea
 chair.
 
 FOR THE JOINER: `src/lib/seo.js`; `tests/helpers/doorSites/works.js`.
+
+## (g) U1, THE ABOUT PARAGRAPH: BUILT
+
+THE GUARANTEE: WHILE THE REALM IS CLOSED THE ABOUT PAGE'S PARAGRAPH ON THE CAUSAL VARIABLES (what moves once a campaign
+advances; "That loop is why the war layer ends its own wars.") ENDS WITH THE MARK, in the mark's own inline form, its
+one mark. The page is where /about, /how-to and /compare land. Opened by the one helper: the paragraph reads as before
+and carries no mark. No word of the paragraph moves.
+
+WHERE: `src/components/howto/AboutManifesto.jsx` (the file is under `howto/`, not `about/` as DOORS 28's plan said),
+read whole; the paragraph is the `Mechanism` "The causal variables", :246 to :255 at the base. The mark and its one
+comment line stand after the paragraph's last sentence, as the page's custom content mark (:163-164) stands; lines
+after :254 move by two (no citation of them stands outside history). TABLE ROW: `tests/helpers/doorSites/works.js`,
+cure `marked` (the file's row in `guide.js`, the custom content mark, stands).
+
+THE ARM: `tests/components/doorsCuresAboutCausal.test.jsx` (new), two rows: the Realm closed, the paragraph's text
+ends with its last sentence and then the two words, one mark in it, the paragraph's last element; the Realm opened by
+the one helper, the paragraph ends with its last sentence and holds no mark. RED FIRST (CONFIRMED): at the arm's commit
+b3c3489247, before the cure, 1 failed (the closed row), 1 passed. AT THE TIP: 2 of 2.
+
+THE PLANTS (CONFIRMED), each put into `AboutManifesto.jsx`, the arm run by name, taken out, the file equal by sha256
+(cd47be3dc38bffa8) after each:
+
+| plant | what | result |
+|---|---|---|
+| PLANT 45 | the mark names custom content instead of the Realm | RED 1 of 2 |
+| PLANT 46 | no mark | RED 1 of 2 |
+| PLANT 47 | the mark before the last sentence, not at the paragraph's end | RED 1 of 2 |
+
+TEST RE-AIMED, SIGNED BY THE SEAT (N-96 (a), a count that moves by exactly the one mark this cure adds):
+`tests/components/doorsGuideAboutManifesto.test.jsx` (row 48, the custom content mark) pinned that mark as the page's
+only one, and the page markless with custom content opened. Now: with every door closed the page's marks are exactly
+that paragraph's and the Realm's (U1); with custom content opened, exactly the Realm's. Its own paragraph's guarantee is
+unchanged; its head note says so in its own words.
+
+THE RUNS, by name: the arm; `doorsGuideAboutManifesto`; `doorSites.walker`; `underDevelopmentDoors`;
+`presumedThings.walker`; `negativeAssertionAnchor.walker`; `doorMounts.walker`; `presumptionClasses.walker`;
+`layerBoundaries`; `doorsCuresCensusRows`; `guidanceRegistry.walker`; `covenantNames.census`;
+`campaignRuntimeRouteGate`; and every test that names `howto/AboutManifesto`, `AboutWhatThisIs`, the page's view or
+`UnderDevelopmentMark` by search (`aboutManifesto`, `aboutSplit`, `aboutGrammar`, `howToUseLivingWorld` among them).
+27 files, 396 of 399: the three reds are the base's (`doorSites.walker`, still exactly DefenseTab.jsx and
+DefenseSecurity.jsx; `presumedThings.walker` ARM 1's two cases, still DefenseTab.jsx's famine clause; the About
+paragraph's banked row is still found). eslint on the four changed files: clean.
+
+FOR THE OWNER, old beside new (while the Realm is closed; opened, the old returns):
+
+| where a person meets it | old | new |
+|---|---|---|
+| About, What this Is (where /about, /how-to and /compare land), "The causal variables" | "... Advance time and they shift together: a war drains economic capacity, which lowers the settlement's strength, which feeds the drive back toward peace. That loop is why the war layer ends its own wars." | the same, then the two words "Under development" in gold italic at the paragraph's end |
+
+FOR THE JOINER: `src/components/howto/AboutManifesto.jsx`; `tests/components/doorsGuideAboutManifesto.test.jsx`;
+`tests/helpers/doorSites/works.js`.
