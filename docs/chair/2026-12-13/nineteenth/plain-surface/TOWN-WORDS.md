@@ -78,6 +78,35 @@ the machinery's quantity) and the 13 sorts at zero. The whole table by sort and 
 - A LINE OF THE APP'S OWN, UNCOUNTED BY THE CENSUS, found here: sort 17's sentence (a template). It goes to the
   census's rows by the builder's hand.
 
+## THE WHOLE TABLE BY SORT (part 2)
+
+`town-words-counts.md` holds it whole: every sort with its towns, lines and distinct texts; three examples of each;
+the lines of every sort met at least once by every place it prints (21 tabs, their tooltips, 16 export pages); the
+lines by place. `town-words.tsv` holds each sort's 60 texts met in most towns, with their places. The whole list of
+texts (every text of every sort) is written by the same command outside the repository (`town-words-full.tsv`).
+
+## THE CENSUS'S TWO MIXED SURFACES, SPLIT (the predecessor's RESUME PLAN, point 3)
+
+Every row of the census on DATA and DOMAIN-DISPLAY (34,234) is marked by what the 525 towns print:
+PRINTED-IN-A-TOWN when its text is printed as a town's content in at least one town (exactly, or standing inside a
+printed line by its longest plain part of twelve letters or more); NOT-SEEN otherwise. Rows:
+`census-mixed-split.tsv` (census id, surface, kind by rule, split, file, line).
+
+| surface | printed in a town | not seen | all |
+|---|---|---|---|
+| DATA | 5,869 | 21,652 | 27,521 |
+| DOMAIN-DISPLAY | 651 | 6,062 | 6,713 |
+| both | 6,520 | 27,714 | 34,234 |
+
+- PRINTED-IN-A-TOWN is THE TOWN'S: 6,520 rows the builder of the app's surfaces reads no further.
+- NOT-SEEN IS NOT THE APP'S BY THAT ALONE: it holds the app's own words of those files, the catalog these 525 towns
+  did not draw, and what prints only on a view not read (a player's view, a free account, an edit, a campaign). It is
+  the set unit 3 marks.
+- THE CENSUS'S RULE MISREADS THE TOWN'S VOICE: all 160 rows of the mixed surfaces that the census's rule classes
+  MACHINERY and that a town prints are, read by hand, the town's own lines ("what is left of the debt" read as the
+  screen's left; "Find a new source of supply" read as an instruction; "there's always work for us" read as the
+  app's "we"). Their MACHINERY mark is withdrawn: they are TOWN.
+
 ## NOT REACHED, BY NAME
 
 - THE PDF EXPORT: drawn by `@react-pdf` from the same view model as the Foundry pages (`src/pdf/lib/viewModel.js`);

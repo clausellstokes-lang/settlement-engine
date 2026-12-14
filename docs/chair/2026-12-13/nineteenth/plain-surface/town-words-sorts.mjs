@@ -169,6 +169,11 @@ export function classAll({ OUT, HERE, TREE, SHARDS }) {
     const ex = [...r.texts].sort((a, b) => b[1].towns.size - a[1].towns.size || a[0].localeCompare(b[0])).slice(0, 3);
     md.push(`- **${r.id}** (${r.towns.size} towns): ` + (ex.map(([t, x]) => `"${short(t, x.span).replace(/\|/g, '\\|')}" (${x.towns.size} towns; ${topWhere(x.where, 1)[0][0]})`).join('; ') || 'none'));
   }
+  // THE WHOLE TABLE: every sort met at least once, by every place it prints (lines)
+  const live = ranked.filter((r) => r.lines);
+  const places = [...whereTotals].sort((a, b) => b[1] - a[1]).map(([w]) => w);
+  md.push('', '## The whole table: lines by sort and place', '', `| place | ${live.map((r) => r.id).join(' | ')} |`, `|---|${live.map(() => '---').join('|')}|`);
+  for (const w of places) md.push(`| ${w} | ${live.map((r) => r.where.get(w) || 0).join(' | ')} |`);
   md.push('', '## Where the town\'s content prints (lines)', '', '| where | lines |', '|---|---|');
   for (const [w, c] of [...whereTotals].sort((a, b) => b[1] - a[1])) md.push(`| ${w} | ${c} |`);
   md.push('', '## Places that failed to render (towns)', '');

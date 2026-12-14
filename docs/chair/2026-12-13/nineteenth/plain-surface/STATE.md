@@ -139,7 +139,7 @@ Seated by the chair's message (N-100 point 7, N-101 point 1); start file `prompt
 | unit | what | state |
 |---|---|---|
 | 1 | the base | DONE, sent 00:06 UTC |
-| 2 | the machinery's words inside a town's content | THE TWENTY SORTS PUSHED (`TOWN-WORDS.md`, the tool `town-words*.mjs`, `town-words.measure.jsx`, `town-words-counts.md`, `town-words.tsv`); the whole table and the mixed surfaces' split next |
+| 2 | the machinery's words inside a town's content | DONE: the twenty sorts pushed `5365c8c52` (sent 00:41 UTC); the whole table by sort and place and the mixed surfaces' split (`census-mixed-split.tsv`: 6,520 of 34,234 rows printed in a town) pushed with this line |
 | 3 | the unsure rows marked APP or TOWN | NOT BEGUN |
 | 4 | one word for one thing (a proposal) | NOT BEGUN |
 | 5 | the guard, designed and measured | NOT BEGUN |
