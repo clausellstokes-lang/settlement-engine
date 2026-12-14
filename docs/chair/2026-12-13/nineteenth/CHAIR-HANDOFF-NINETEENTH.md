@@ -8925,3 +8925,37 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     PLACES THAT FREE, in this order: HOSTED 1 (to brief; the owner's fourth part), JOIN CURES 5 (to brief, after merge
     16), LOOK FRAME 8, NAMES BUILD 6. The week's meter stood at about a third at 02:57 UTC; at this pace the chair's
     line for seating successors is met at about 10:00 UTC on 2026-12-14.
+
+- **N-111 THE JOINER'S SUCCESSOR AND THE RUMORS' BUILDER ARE SEATED; THE JOIN'S FOURTH CURES CLOSE AND MERGE 17 IS
+  NAMED; THE HOSTED WORDS' BUILDER IS BRIEFED (written 03:09 UTC on 2026-12-14).**
+  - 1. TWO SEATS SEATED at 03:07 UTC, as N-110 named. FIFTH JOIN 5, `session_01FbPLbfWGmYNB5myggC1DHV`, at
+    `0d66a34b710461685c9a1481e874a1d380e4a368`; its start file's sum on the record:
+    `d58438c03ab20311c58752bd9018e43a053c89f8274b16fd25f82af6ac10c89c`. RUMORS 1, `session_01FbPLbcx3UkfyiiHgNQSaY3`,
+    its lane `lane/rumors-2026-12-14` new at the same commit; its start file's sum:
+    `9d24d5c040290d5b8eff23278b25b847ba2bd2fc50090bd80ad49d6aab6e3b96`. What its start file's (c) leaves to its
+    seating message was typed there, after point 10, and stands in no file.
+  - 2. JOIN CURES 4 CLOSED at 03:04 UTC: `BUILT 46c7acc7b446f98a0a5f378fb8ca26e25d1d73b4`, idle, nothing unpushed.
+    Seventeen units; no line of the product moved; the gates equal at every push. `publicProseEquality` is cured by
+    one narrow row of the test.
+    - (a) ITS LIST SIGNED BY THE SEAT IS READ BY THE CHAIR, once, as N-96 has it: fourteen rows, each a row of a
+      census, an anchor, a re-key, a ruled word or a record's own figure. THEY STAND.
+    - (b) HELD, unchanged: `playerFilesAtRest` (f), WITH THE REALM'S DOOR; seven rows of ceilings and pins, and the
+      births and stored figures of prose, FOR THE ONE SIGNING.
+    - (c) MERGE 17 IS NAMED to the joiner, by message at 03:07 UTC: that lane at that sha, after merge 16. It changes
+      no file of the product.
+  - 3. HOSTED 1 IS BRIEFED (`prompts/START-HOSTED-1.txt`) and takes the free place once this entry stands, on a new
+    lane, `lane/hosted-words-2026-12-14`.
+    - (a) Its first unit is THE MEASURE OF THE ONE CURE, by message. The cure is built only on the chair's word, red
+      first, with two plants that must stay refused; the chair reads it line by line before the seat goes on.
+    - (b) THE GUARANTEE OF THE CURE: THE WARNING IS SENT ONLY FOR A CALLER THAT PROVES THE NIGHTLY SWEEP'S OWN SECRET;
+      NO CALLER AT LARGE CAN HAVE A MAIL SENT TO AN ADDRESS OF ITS CHOOSING; NO WORD OF THE CALLER'S CHOOSING REACHES
+      A MAIL.
+    - (c) Then the list's words, in one sitting. A row marked untouched stays untouched: a consent, a deletion, a
+      renewal, a sentence of the sign-in. A sentence of a share is not touched. A promise the code does not keep is
+      not printed.
+    - (d) Its close holds two short files for the owner: every changed sentence old beside new, and what the deploy
+      takes, by name only. A SEAT DEPLOYS NOTHING.
+  - 4. THE PLACES. CLOSED SINCE N-110: JOIN CURES 4. RUNNING NINE: SERVER-VEIL 29, PEOPLE VOICES 2, STAPLE BUILD 13,
+    ENGINE-CURE 20, PLAIN REST 1, PLAIN BUILD 4, PLAIN DOSSIER 2, FIFTH JOIN 5, RUMORS 1. SEATED ONCE THIS ENTRY
+    STANDS: HOSTED 1: ten of ten. THE NEXT PLACES THAT FREE, in this order: JOIN CURES 5 (to brief, after merge 16),
+    LOOK FRAME 8, NAMES BUILD 6.
