@@ -1183,3 +1183,183 @@ remote equals the head; nothing is unpushed.
    out of `WAITING` only when every line reads true); unit 5 (the goal's site, NAMES BUILD 6's RESUME PLAN item 2); unit 6 (the
    plain column, BUILD 2's RESUME PLAN item 4); unit 7 (the cremation rungs said in one message to the chair). Then stop.
 4. OPTIONAL FOLLOW-UP, named, not built: a twin test over every string literal under `src`.
+
+# NAMES ROWS BUILD 7: STATE (carried on from NAMES ROWS BUILD 6 above)
+
+- **Seat:** NAMES ROWS BUILD 7, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
+  the one writer of `lane/names-rows-2026-12-13` from `3856a174f5ac`. Start file:
+  `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-BUILD-7.txt` on the record at `493b3662f340`, its sha256
+  `34242134...b25e` matched. COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-4 to -7, this STATE (BUILD 6 whole), N-73 point 1
+  (c), N-77 points 1 and 2, N-108 point 2 (h), N-117 point 3, N-119 and N-120 read. THE TWO AMENDMENTS of the seating
+  message (N-120 point 1): `src/domain/rumors/rumorWords.js` is NOT this lane's (the voices' builder takes it); the edge
+  guard `tests/architecture/engineCoreLazyEdge.test.js` runs by name before every push that changes an import under
+  `src`, and no edge is added (its three at the join's tip are the base).
+
+## STEP 1, THE BASE (06:45 to 06:52 UTC)
+
+| check | figure |
+|---|---|
+| the lane read by name | `3856a174f5ac` letter for letter; the checkout unshallowed |
+| `npm ci` | exit 0 |
+| `typecheck:ratchet`, `typecheck:domain:strict`, `lint` | exit 0: 167, 1113, 0 errors (40 warnings) |
+| the ten named files | 542 of 542 |
+
+## UNIT 2, THE LANE MEETS THE JOIN, ONE MERGE (06:53 to 07:02 UTC)
+
+`f52323647`: `lane/fifth-join-2026-12-13` at `5b3d845e3de8837f75a1b75b638192e9d1eca486` (read by name at 06:53 UTC; merge 25
+made, 26 and 27 not yet) merged into this lane, a commit of its own. Measured first by `git merge-tree`: NO CONFLICT (tree
+`59dd8bc41251`; the committed tree differs from it by the manifest's one member alone; lint-staged changed nothing). The lock
+file equal.
+
+THE PACKETS' ROW: the merge stages `docs/implementation/PACKET_MANIFEST.json`; the join's tip does not hold DOM-4's member;
+the validator red on `DOM-4.requiredSymbols[4]` alone. The row gained one member, `retiredBy`, letter for letter from N-117
+point 3 (b) (SIGNED BY THE CHAIR), named in the merge commit's message. The validator: valid, 257 packets;
+`tests/scripts/implementationPackets.test.js` 21 of 21. EM-R4's rows are not on this tree (the name forms' lane is not in the
+join).
+
+After it: the gates exit 0 (167, 1113, 0 errors). The ten named files, the two walkers that read every test file and the
+edge guard, 13 files by name: 8 green, 5 red, EVERY RED AS CLASSED by the joiner's merge 24 and 25 rows:
+
+| file | red | whose |
+|---|---|---|
+| `houseNameCallers.scan` | 1: seven importers unclassed (`InstitutionsRoll.jsx`, `PeopleRoll.jsx`, `PowerRegister.jsx`, `institutionsView.js`, `powerView.js`, `servicesView.js` of the organic proving pages; `src/domain/rumors/rumorWords.js`) | THE MEETING: this seat's unit 3 for the six; `rumorWords.js` the voices' builder's (N-120 point 1 (a)) |
+| `negativeAssertionAnchor.walker` | 2: this lane's 10 in 7 files (`houseNamesInteriorBatch` 1, `houseNamesNewBatchA` 2, `houseNamesSummaryRoster` 1, `houseNamesDisplayBatchB` 1, `houseNamesDisplayBatchC` 1, `houseNamesPrintBatchA` 2, `houseNamesPrintLibBatch` 2), beside the join's own rows; the quarantine as the join's | this seat's unit 4 (the 10); the rest the join's |
+| `mutationCoverageManifest` TOTALITY | 18 files: this lane's 2 (`houseNameCallers.scan`, `doorFormsWithheld`) and the join's 16 | this seat's unit 4 (the 2); the rest the join's |
+| `presumedThings.walker` | ARM 1 2, ARM 2 12 | the join's, as merge 23's rows |
+| `engineCoreLazyEdge` | 2: the three edges of N-120 point 2 | THE BASE (Amendment 2); FIRST PAINT 2's cure |
+
+THE DOOR'S GUARANTEE by execution: `doorFormsWithheld` green among them (it reds only in the manifest's TOTALITY).
+
+## UNIT 3, THE MEETING'S RED, CURED ON THIS LANE (07:06 to 07:40 UTC)
+
+`c47731a74`. MEASURED: of the six proving files of the new look the scan named, four print a house's name and two only order
+by it:
+
+| file | prints a house's name? | cure |
+|---|---|---|
+| `src/components/organic/proving/PowerRegister.jsx` | yes: the owner's panel, a handler's, an agent's and a front's house | `institutionHouseLabelShownIn(house, settlement)`, as its twin `WhoRunsThisTownPanel.jsx` |
+| `src/components/organic/proving/InstitutionsRoll.jsx` | yes: a service's link on a house's Services line | `institutionHouseLabelShownIn(svc.name, settlement)`, as its twin `InstitutionsTab.jsx` |
+| `src/components/organic/proving/PeopleRoll.jsx` | yes: a person's house on the card | `houseNameShownIn(cardDoor.name, settlement)`, as its twin `npcComponents.jsx` |
+| `src/components/organic/proving/servicesView.js` | yes: a Services row's name (`rowOf`) | `rowOf` takes the page's record, `institutionDisplayNameShownIn(name, record)`, as its twin `ServiceItem`; `ServicesBill.jsx` hands it the record it holds (one line, the caller) |
+| `src/components/organic/proving/institutionsView.js` | no: the seam is the sort key of a house's services | NAMED in the scan with why (signed by the chair in the start file for such a file) |
+| `src/components/organic/proving/powerView.js` | no: the seam is the sort key of the roster, the houses behind a power and the fronts | NAMED in the scan with why |
+
+`src/domain/rumors/rumorWords.js`: NOT THIS LANE'S (N-120 point 1 (a)); untouched; THE SCAN STAYS RED ON THIS LANE BY THAT ONE
+FILE until the voices' lane is joined. No rumor moves on this lane.
+
+Proof: `tests/components/houseNamesProvingBatch.test.jsx` (new) at the uncured source 12 of 20 red (each site in a town of the
+Latin-inspired, the South-Asian-inspired and a blend), the Celtic-inspired and no-culture cases green both sides; cured 20 of
+20. One plant (a front's house handed no record): 3 red; taken out, sha256 equal (`2adeff6827ba1e67`). The scan 7 to 1
+unclassed. The edge guard: its three base edges, no fourth. The new look's own tests, each red ALSO AT THE BASE (run there in
+a scratch worktree): `powerRegisterProves` 10 cases (the pattern's guard and the two states over the corpus), `organicHousesTowns`
+2 and `organicPeopleTowns` 2 (the frozen towns against a fresh birth), every diff the same size or smaller after the cure;
+`peopleRollProves` 5 red at the base, 1 after (the voices' classed case, "the live card reads the store's town"). NONE IS THIS
+LANE'S; named for the join's cures' builder.
+
+OPTIONAL FOLLOW-UP, named, not built (N-77 (e)): the new look's two views order houses A to Z by the label while the pages
+print the door's name; in a town of a built culture such a list may read out of A to Z order. The pages are unrouted today.
+
+## UNIT 4, THE LANE'S OWN ROWS OF THE JOIN'S WALKERS (07:40 to 07:42 UTC; a time label first written ahead of the clock, CORRECTED BY NAME from `date -u`)
+
+`51d07f91e`. `negativeAssertionAnchor.walker`: the 10 bare negatives in 7 of the names' test files each sit under a positive
+assertion on the same print; each takes the walker's one-line `// anchored: <why>` on the line above. The walker's list 23 to
+16 files, none this lane's. `mutationCoverageManifest` TOTALITY: `houseNameCallers.scan` and `doorFormsWithheld` each take a
+rationale row of the estate's "-plant-executed-" form; plants executed and restored byte-identical: a NAMED row out of the scan,
+unclassed 1 to 2 (sha256 `20ab64b6f5694f35` equal after); the door's forms out of the veil's list of a withheld house's forms,
+`doorFormsWithheld` 6 of 14 red (sha256 `b4df95f4cb17d4ff` equal after). TOTALITY 18 to 16, none this lane's.
+
+## SIGNED BY THE SEAT (NAMES ROWS BUILD 7, N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `docs/implementation/PACKET_MANIFEST.json` (in the merge commit) | DOM-4 `requiredSymbols[4]` without `retiredBy` | the member letter for letter from N-117 point 3 (b) | signed by the chair (N-117 point 3 (b)); named in the merge's message |
+| `tests/domain/display/houseNameCallers.scan.test.js` | no row for the new look's two views | `institutionsView.js` and `powerView.js` NAMED with why | signed by the chair in START-NAMES-ROWS-BUILD-7 point 3 for a file that prints no house's name |
+| `src/components/organic/proving/ServicesBill.jsx` | `rowOf(svc, sets, impactShown)` | `rowOf(svc, sets, impactShown, settlement)` | a seventh file, the caller that hands the record: the cheaper of two honest readings of "takes the door" (N-96 (b)) |
+| 7 test files of the names' batches | 10 bare negatives | each with `// anchored: <why>` above | the walker's own marker; the start file point 4 |
+| `scripts/mutation-coverage-manifest.json` | no entry for the scan and the guarantee | two rationale rows, each with its executed plant | the start file point 4 |
+
+## FOR THE JOINER (NAMES ROWS BUILD 7, so far)
+
+Every file outside docs changed since unit 2's merge: the five proving files above, `tests/components/houseNamesProvingBatch.test.jsx`
+(new), `tests/domain/display/houseNameCallers.scan.test.js`, the 7 anchored test files, `scripts/mutation-coverage-manifest.json`.
+WHERE THE LANE MEETS THE JOIN: the scan stays red here by `src/domain/rumors/rumorWords.js` alone until the voices' lane (PEOPLE
+VOICES 5) is joined, which takes the door into the rumors; the anchors walker and TOTALITY hold none of this lane's rows.
+
+
+## UNIT 9, THE CREMATION RUNGS, SAID RUNG BY RUNG (07:47 to 07:52 UTC)
+
+`CREMATION-RUNGS.md` in this folder: the five South-Asian-inspired burial rungs, every line of each house as a
+South-Asian-inspired town prints it today beside its proposed twin, or the rung struck. Rungs 1, 2, 3 and 5 WRITTEN WHOLE;
+rung 4 (Burial grounds and charnel house) STRUCK, its matter being bones lifted to a charnel house. The table is a document
+because one message holds 300 words and the rungs hold 59 lines (N-96 (b), the cheaper reading); ONE MESSAGE to the chair
+points to it. NOTHING BUILT: a rung builds only once signed.
+
+## SIGNED BY THE SEAT (NAMES ROWS BUILD 7, added at the close)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `docs/chair/2026-12-13/nineteenth/names-rows-build/CREMATION-RUNGS.md` (new) | the rungs said in one message | a document and one message pointing to it | a message holds 300 words and the rungs 59 lines (N-96 (b)) |
+
+## FOR THE OWNER (NAMES ROWS BUILD 7, his to strike)
+
+No stored name, role word or line of any culture moved on this lane at this seat. ON THE NEW LOOK'S PAGES (the proving
+Power register, People roll, Institutions roll and Services bill, unrouted today), a house's name now prints as the live
+pages print it: in a town whose culture's row is built, the culture's own word (for example "Grove Circle" for "Druid
+Circle" in a South-Asian-inspired town); in a town of a culture not built, or of no culture, as stored. Rumors: none moved
+here (the rumors' file is another lane's). The cremation rungs: proposed, not built (`CREMATION-RUNGS.md`), each line old
+beside new.
+
+## FOR THE JOINER (NAMES ROWS BUILD 7, at the close)
+
+Every file outside docs changed since unit 2's merge (`f52323647`): `src/components/organic/proving/PowerRegister.jsx`,
+`InstitutionsRoll.jsx`, `PeopleRoll.jsx`, `ServicesBill.jsx`, `servicesView.js`; `tests/components/houseNamesProvingBatch.test.jsx`
+(new); `tests/domain/display/houseNameCallers.scan.test.js`; the 7 anchored test files (`houseNamesInteriorBatch`,
+`houseNamesNewBatchA`, `houseNamesSummaryRoster`, `houseNamesDisplayBatchB`, `houseNamesDisplayBatchC`, `houseNamesPrintBatchA`,
+`houseNamesPrintLibBatch`); `scripts/mutation-coverage-manifest.json`. THIS LANE HOLDS THE JOIN AT `5b3d845e3de8` (merge 25);
+its merge by the joiner meets merges 26 on in no file of this lane's own beyond what those lanes change. WHERE THE LANE MEETS
+THE JOIN: the scan stays red here by `src/domain/rumors/rumorWords.js` alone until PEOPLE VOICES 5's lane is joined; the
+anchors walker and TOTALITY then hold none of this lane's rows. The new look's own reds (`powerRegisterProves` 10,
+`organicHousesTowns` 2, `organicPeopleTowns` 2, `peopleRollProves` 1) stand at the join's base, none this lane's.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES ROWS BUILD 7)
+
+The record at `493b3662f340` (seating), `76a249eb0466` (06:53 UTC: N-120, the two amendments), `248bcd29e124` (07:43 UTC:
+N-121, N-122; none rules a unit of this seat's beyond naming merge 27 to the joiner).
+
+## THE FIGURES AT THE CLOSE (NAMES ROWS BUILD 7)
+
+The push gates at each push: exit 0 (167, 1113, 0 errors, 40 warnings). On the joined tree: the ten named files green but
+the scan (1 case: `rumorWords.js`); `houseNamesProvingBatch` 20 of 20; the anchors walker 16 files and TOTALITY 16, none this
+lane's; presumedThings ARM 1 2 and ARM 2 12 (the join's, merge 23's rows); the edge guard's three base edges, no fourth; the
+door's guarantee 14 of 14. The field of 192 births was not run at this seat: no row was built and no line of a town moved
+by this lane's own change (the merge's lines are the join's own, read by the joiner).
+
+## THE CLOSE (NAMES ROWS BUILD 7)
+
+Closed by my own estimate near my line (about 235,000 of 300,000): the next unit, the Greek-inspired rows, needs the field's
+tools rebuilt and two renders and would cross it (the start files' rule: close first). Built and pushed: STEP 1; unit 2, the
+merge; unit 3, the meeting's red; unit 4, the walkers' rows; unit 9, the cremation rungs said. NOT BUILT: unit 5 (the five
+remaining of the six: Greek-, Norse-, Celtic-, Germanic-, Slavic-inspired); unit 6 (the five's twins); unit 7 (the goal's
+site); unit 8 (the plain column).
+
+## RESUME PLAN (NAMES ROWS BUILD 7, written at the close; a successor on any account starts here alone)
+
+Pushed at the close: STEP 1; unit 2 (`f52323647`, the merge of the join at `5b3d845e3de8`); unit 3 (`c47731a74`); unit 4
+(`51d07f91e`); unit 9 (`CREMATION-RUNGS.md`); this STATE. The remote equals the head; nothing is unpushed.
+
+1. From the repository root on this branch: deepen a shallow checkout; `npm ci`. Read COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-4
+   to -7 and your own on the record, this STATE (BUILD 6's RESUME PLAN items 1 and 2, and this seat's sections), and every
+   chair entry newer than N-122 that names this seat or lane (a signing of `CREMATION-RUNGS.md` above all). Base figures:
+   this close's (N-96 (d)). Before a push that changes an import under `src`, run `tests/architecture/engineCoreLazyEdge.test.js`
+   by name: its three edges from the door's leaf are the base until FIRST PAINT 2's cure is joined; a fourth is a STOP.
+2. THE FIVE REMAINING OF THE SIX, ONE CULTURE A COMMIT, next the Greek-inspired, then the Norse-, Celtic-, Germanic- and
+   Slavic-inspired, as BUILD 6's RESUME PLAN item 2 words it (the tools there; `GROVE_BUILT_IN_SIX` gains each but the Celtic).
+   NEW ON THIS TREE since the merge: the names' batch tests pin a culture of the six to the seam's label (for example
+   `houseNamesNewBatchA`'s `germanic` case, and `houseNamesProvingBatch`'s `celtic` case, which stays: the Celtic-inspired keeps
+   "Druid Circle"); a culture built moves such a pin by exactly its ruled cell: re-aim it, listed in SIGNED BY THE SEAT, as BUILD
+   6 re-aimed the leaf's test. Run with the ten named files the 24 files of BUILD 6's unit 2 and `houseNamesProvingBatch`.
+3. Then, in order: unit 6 (the five's twins, `TWINS-PROPOSAL.md`); unit 7 (the goal's site, NAMES BUILD 6's RESUME PLAN item 2 on
+   `docs/chair/2026-12-13/nineteenth/names-build/STATE.md`); unit 8 (the plain column, BUILD 2's RESUME PLAN item 4); the cremation
+   rungs only as the chair signs them (`CREMATION-RUNGS.md`, its last section says what a signing builds); the close.
+4. OPTIONAL FOLLOW-UPS, named, not built: a twin test over every string literal under `src`; the new look's two views sorting by
+   the door's name (unit 3).
