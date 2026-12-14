@@ -8352,3 +8352,67 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     Create page as built. At 00:42 UTC he was told in plain words of the two security rows that are open (N-100 point
     3; N-101 point 3), each his to reverse, and of the meter.
   - 4. THE PLACES, TEN, each now seated, as N-102 point 8 names them. No place is free. The chair's two lines stand.
+
+- **N-104 THE VOICES BUILT WHOLE AND READ; TWO STOPS SIGNED (THE SIGN-IN'S ARM, THE ENGINE CURE'S CONTROLS); THE FIRST
+  PLAIN BUILDER'S REGISTER ROWS; THE REST OF THE APP'S SURFACES BRIEFED (written 00:58 UTC on 2026-12-14).**
+  - 1. PEOPLE VOICES 1 CLOSED WHOLE: `BUILT 3830656ff890`, idle, nothing unpushed. All twelve grounds: 235 lines in 47
+    pools, each pool five lines deep in four versions; a person's card speaks on ONE ground, a ground no card of the
+    page has spoken on coming first; the roots line stands on a person's card on the owner's page alone.
+    - (a) THE CHAIR'S BOUND BUILT: "as a child" is said only of one who came at twelve or under, read by the UPPER end
+      of the stored age band; one older than twelve and not yet grown reads "Came here young" and speaks no roots
+      quote; "came grown" stays read by the band's lower year. The chair's message of 00:04 UTC reached the seat only
+      when its turn ended, at 00:47: it built the three points in one commit more, after its first close at
+      `28e166c266a1`.
+    - (b) READ BY THE CHAIR: the 235 lines in their four versions and the roots' wordings, every one: THEY STAND, none
+      struck. No line names a made-up place or person; no secret is a subject; "I remember" is said of an event only
+      by one who saw it. The stored history's events are troubles almost to a one, so the lines of memory fit them.
+      The gate of the roots line was read: the owner's audience alone, nothing under a reader's audience or under
+      none.
+    - (c) THE OWNER WAS SENT, at 00:54 UTC, every line by subject and twelve cards old beside new, with no question:
+      his to strike line by line.
+    - (d) NAMED, NOT BUILT: the printed dossier's roots line; the hardship's own-house ordering; the long want. One
+      base red classed by cause: A PIN OF A BORN TOWN (the liar of one born metropolis), HELD FOR THE JOIN'S ONE
+      SIGNING.
+    - (e) THE LANE IS NAMED TO THE JOINER as merge 12, at `3830656ff890`, made ahead of merge 11.
+  - 2. SIGNIN 19, UNIT 2: the join's tip merged into the lane (`752610bd8`; tip `a91639c15540`): the four named files
+    met and both sides stand in each; the unit files are red only where the joined tree is red. The browser arms: five
+    re-aimed to the joined tree's ruled word on the Account button (signed by the seat); two red by the arm's own
+    form: it read its start point while the joined Guide still grew. THE CHAIR SIGNED the cheapest honest move of the
+    test's form: the start point is read once the page's height stands still; the wait is bounded and the case fails
+    when the bound runs out; the assertion is unchanged. NAMED, NOT BUILT: the joined Guide grows after its first
+    paint. Its close follows.
+  - 3. ENGINE-CURE 19: THE UNIT BUILT AND HELD AT BOUND (7). Six bounds hold: the two laws unchanged, red with the
+    held patch alone and green after; a second reading draws nothing; through the boundary 847 to none; as the golden
+    master runs nothing moves; the field proof equal over the 525. Two controls beyond bound (5) fell because their
+    premise was the stale word. THE CHAIR SIGNED THE TWO RE-PICKS (`houseDescLateReRead`, `stressLateReRead`), as
+    bound (5) signed its two: the control's id alone moves, chosen by the test's own predicate; one plant each. The
+    unit is pushed whole on that word. NAMED, NOT BUILT: 109 noble faces under a risen word.
+  - 4. PLAIN BUILD 2, UNIT 2 PUSHED `68828496affd`: the words unit 4 left, by rulings (q) to (v), and the pill.
+    - (a) ITS STOP RULED, a row that lets a file off a guard (N-96, kept): TWO ROWS in the register of the walker of
+      presumed things, SIGNED BY THE CHAIR, for the card's two sentences that name the library; any old row whose
+      sentence is gone leaves with them; one plant. Moving the sentences to where the guard does not read was refused.
+    - (b) At the card's last step the worded button is not shown: one control reads "Done".
+    - (c) A DEFECT OF THE PAGE, ORDERED CURED, measured first and red first: a signed-in person whose library is full
+      reads "Save with a free account" on the save button. THE GUARANTEE: A BUTTON SAYS WHAT IT DOES FOR THE PERSON
+      WHO SEES IT.
+  - 5. PLAIN MEASURE 2. UNIT 2 DONE `3914dfa9355a`: THE MACHINERY'S WORDS INSIDE A TOWN'S CONTENT, MEASURED over the
+    525 towns as a maker reads them, 740,137 lines: no raw key, no underscore and no unfilled template in any town;
+    none of the machinery's names. What the towns carry is the form's mark, in twenty sorts by count (a label and a
+    colon; a middle dot between a name and a state; a bracketed cause; an arrow for a word; years cut short; an office
+    printed as a membership in 19 towns). FOR THE CHAIR'S RULING AND THE OWNER'S EYE (N-91 point 2 (j)): ruled at the
+    next entry. UNIT 3 DONE `4d0afed95d46`: the 2,087 unsure rows of the app's own surfaces marked, APP 1,821, TOWN
+    265, one a developer's.
+  - 6. DOORS 29, ROW 5 PUSHED `97119ea27006`: the three search lines are the ruled lines where they are made. ONE LINE
+    MORE, RULED: the sentence the server itself gives for the bare gallery (`api/_metaShell.js`) speaks of what is
+    closed; it takes the ruled gallery sentence letter for letter, the arm reading it too.
+  - 7. PLAIN REST 1 BRIEFED (`prompts/START-PLAIN-REST-1.txt`), a new lane `lane/plain-rest-2026-12-14` at the fifth
+    join's tip: THE REST OF THE APP'S OWN SURFACES, counted and built in one sitting (N-96 point 1 (e)): the library,
+    the errors, the gallery and the share sheets, the account pages, the toasts, the screen at the table, the shell,
+    the About pages, the footer, the roadmap, what stands outside the site; the hosted words (the e-mails and the
+    server's replies) LISTED for the owner and not built. Its rulings in brief, each the owner's to strike: an error
+    keeps its remedy and loses the rest; at a limit, the state and one action; a closed door's sentence is the doors'
+    lane's; what a share shows, hides or copies is not touched; a consent and a promise about a person's data or money
+    stand as written; the legal pages are not touched and the admin's pages are not built; on the About pages no
+    sentence is false as a person meets it (no "your seed"); "institution", not "house".
+  - 8. THE PLACES, TEN once this entry stands: PEOPLE VOICES 1 closed; PLAIN REST 1 takes its place. The chair's two
+    lines stand.
