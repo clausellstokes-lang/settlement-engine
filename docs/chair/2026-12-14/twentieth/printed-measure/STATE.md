@@ -15,7 +15,7 @@ STATE LINE: branch `lane/printed-measure-2026-12-14`; the report at `5f71dec6e62
 |---|---|
 | (i) the two lines on the cards | BUILT, pushed `e48072d97`. See below |
 | (ii) the chapter "Rumors in <town>" | BUILT, pushed `d9d7e0dd9`. See below |
-| (iii) case 5, the guarantee for readers | NOT STARTED: the seat stopped at its context line (300,000 by its estimate) before it; the RESUME PLAN's step 4 is the whole of it |
+| (iii) case 5, the guarantee for readers | BUILT by PRINTED MEASURE 2, in the commit that carries its section below |
 
 ### UNIT (i), THE TWO LINES (written 17:39 UTC)
 
@@ -94,35 +94,107 @@ this STATE after it.
 
 Nothing yet.
 
+# PRINTED MEASURE 2
+
+THE SUCCESSOR BY POINTER (seated 18:22 UTC on 2026-12-14, T-12 point 1; start file
+`prompts/START-PRINTED-MEASURE-2.txt` on the record at `d3cc1459d0cf`, its sha256 matched). Its one unit is (iii); then
+its close. Written 18:34 UTC on 2026-12-14.
+
+## STEP 1, THE BASE
+
+The lane read by name at `fa3baac925a648563e886cf0e3ad78ec1bc952af`, the checkout the same. `npm ci` exit 0.
+`tests/pdf/printedCardLinesAndRumors.test.jsx` by name: 4 of 4 green. Sent to the chair at 18:24 UTC.
+
+## UNIT (iii), THE GUARANTEE OF THE PRINT FOR READERS: BUILT
+
+- THE GUARANTEE (N-145 point 5; T-7 point 5 (b)): A PRINT MADE FOR READERS CARRIES ONLY WHAT THE READERS' RECORD HOLDS;
+  NO PRINT GIVES A READER WHAT THE PAGE WITHHOLDS. The new file `tests/security/playerBookWithholdsMakersWords.test.js`,
+  beside `playerFilesAtRest.test.js`, makes the Player Book as its one caller makes it (each save through
+  `printRecordOf(..., { audience: 'owner' })`, then `collectWorldBook` and `generateWorldBook` in mode 'player') and
+  holds, over a field of born towns, that the book carries IN ITS COLLECTED MODEL AND IN ITS PAINTED TEXT no roots' line
+  and no bond's line of the maker's record, no rumor's telling or place it is heard, and no rumor's kind, what is so or
+  card (the fold's own forms, "DM truth" with them in the text). The maker's words are computed in the same run by the
+  maker's own functions (`rootsLineOf`, `bondLineOf`, `townRumorWordsOf`).
+- THE FIELD, its seeds and its counts: nine towns held as a save holds them (normalized, the public stamp written), at
+  the store's default dials `pm2-reader-thorp`, `-hamlet`, `-village`, `-town`, `-city`, `-metropolis`, and at the
+  criminal dial 80 with the stress infiltrated `pm2-reader-village-d`, `-town-d`, `-city-d`. Roots' lines 255 in 9 towns;
+  bond's lines 71 in 8 towns (the thorp holds none); rumors 50 in 9 towns. Town by town (cards, roots, bonds, rumors):
+  thorp 1, 1, 0, 1; hamlet 9, 8, 2, 3; village 7, 7, 2, 4; town 27, 27, 7, 6; city 71, 70, 20, 8; metropolis 85, 83,
+  24, 10; village-d 6, 6, 4, 4; town-d 23, 23, 4, 6; city-d 32, 30, 8, 8. The file's first case holds the field not
+  vacuous by floors under these counts, and the maker's own book of the same towns names their people (a control).
+  The reader of the painted text is a control too: it finds each town's own name and a listed person in the text.
+- GREEN ON THE BASE, 3 of 3 (as the start file foresaw: the book gains nothing by the signed plan). NO FIND.
+- ITS PLANT, ONE, in `src/utils/generateWorldBook.js` (the maker's rumors' tellings and roots' lines handed into the
+  book's town entry, its overview, in `collectWorldBook`): RED, 2 of 3 (the collected model 214 finds, the painted text
+  77; the field's case green). Taken out by restoring the file from its copy: sha256
+  `ec772f11f56c64fb7b8312feab80bba110cce79b726f51a0c7a167f913de088e` before and after, equal; nothing under `src` moves.
+- (a) THE ROW IT OWES: one row in `scripts/mutation-coverage-manifest.json`, kind `rationale` with its text inline, as
+  the rows of `tests/copy/` beside it carry theirs: what it proves, by guarantee, and that its plant's red run stands
+  here. Nothing else in the manifest moves.
+- (b) RUN BY NAME before the push:
+  - the new file: 3 of 3 green;
+  - `tests/security/playerFilesAtRest.test.js`: 8 of 9; ONE RED, NOT THIS LANE'S: case (f), the census of feeds, its
+    row `src/domain/briefs/composers.js` unread. RED THE SAME on this lane's base `fa3baac92` and on the join's base
+    `4fca7c8dc6f9` (each run in a scratch worktree, 1 failed, 8 passed);
+  - `tests/lint/mutationCoverageManifest.test.js`: 9 of 10; ONE RED, NOT THIS LANE'S: the totality case names eight
+    files of other lanes (`capturedHiddenPowerIds.pglite.test.jsx` and the seven `served*.pglite` files under
+    `tests/security`), the veil's eight of T-2 point 3; THIS FILE is not among them, so its row holds;
+  - the three push gates (`typecheck:ratchet`, `typecheck:domain:strict`, `lint`): each exit 0.
+- No golden, no ceiling, no stored picture, no figure of births moved.
+
+## FOR THE OWNER, OLD BESIDE NEW, IN PLAIN WORDS
+
+PRINTED MEASURE 1's table of the words a reader will see stands as above (the maker's own document alone). This unit
+adds no word anywhere: it is a guarantee, in one plain sentence: THE PLAYER BOOK, THE ONE PRINT MADE FOR READERS, CARRIES
+NONE OF THE MAKER'S ROOTS' LINES, BOND'S LINES OR RUMORS, NOR ANY RUMOR'S TRUTH, AND A TEST NOW HOLDS IT SO.
+
+## FOR THE JOINER
+
+The lane's base: `4fca7c8dc6f9` (the join at merge 46). Its tip: the commit that carries this section. Every file
+outside `docs` the lane changed since its base:
+`src/pdf/SettlementPDF.jsx`, `src/pdf/primitives/CardVoice.jsx`, `src/pdf/sections/AIAppendix.jsx`,
+`src/pdf/sections/FaithWar.jsx`, `src/pdf/sections/NotableNPCs.jsx`, `src/pdf/sections/Timeline.jsx`,
+`src/pdf/sections/TownRumors.jsx` (new), `src/pdf/variants.js`, `src/utils/generateSettlementPDF.js`,
+`tests/pdf/printedCardLinesAndRumors.test.jsx` (new), `tests/security/playerBookWithholdsMakersWords.test.js` (new),
+`scripts/mutation-coverage-manifest.json` (one row). Reds met on this lane and not its own, each the same on the join's
+base: `tests/lint/writerReach.walker.test.js` (9 of 52, unit (ii) above); `tests/security/playerFilesAtRest.test.js`
+case (f); the manifest's totality case for the veil's eight.
+
+## NAMED, NOT BUILT (REPORT part 4)
+
+- P2, the Foundry module: the lines and the chapter on its person pages. FOUNDRY.
+- P3, the Campaign PDF: no person card and no rumor; nothing named. CAMPAIGN.
+- P4, the World Book: a rumors' entry in its town dossier. WORLDBOOK.
+- P5, the Player Book: following a share's own choices, once the players' gain is joined and the chair rules which
+  veil it is cut under. PLAYERS.
+
+## SIGNED BY THE SEAT (N-96), PRINTED MEASURE 2
+
+- `scripts/mutation-coverage-manifest.json`: old, no row for the new file; new, its one `rationale` row, inline. Cause:
+  the file this unit adds (N-96 (a)).
+- The file's name and form: one file, three cases (the field's control, the collected model, the painted text); the
+  painted text read through the shared reader `tests/helpers/jsPdfPaintedText.js`, its runs joined so a wrapped line
+  rejoins at its break, each word checked as written and as the book's text pass writes it. The cheaper of two honest
+  readings (the other: a file a case).
+- The field: nine towns, the six sizes and three at the criminal dial, rather than the measure's 528 (the floors in the
+  file hold it not vacuous; the time is about seven seconds).
+
+## FOR THE OWNER'S SIGNING
+
+Nothing from this seat.
+
+## CLOSE
+
+`PRINTED MEASURE 2 BUILT` at the commit that carries this section, said to the chair by message with its sha.
+
 ## RESUME PLAN (for a successor on another account, alone)
 
-1. Read COMMON-TWENTIETH, the start file, `REPORT.md` (part 4, row P1, is the signed plan) and this file; fetch the
-   record and read T-7 and every entry naming PRINTED MEASURE. `npm ci`.
-2. Check out `lane/printed-measure-2026-12-14` at its remote tip; run `tests/pdf/printedCardLinesAndRumors.test.jsx`
-   by name: green is the base of the next unit.
-3. UNIT (ii) IS BUILT; what follows is how it was built, for a reader. THE CHAPTER: case 2 written red first in the same test file (every rumor the maker's tab shows,
-   `townRumorWordsOf`, stands in the chapter with its telling, where it is heard, "DM truth", "<kind>. <so>" and
-   "<tab>: <name>", in the tab's order; a town with none has no chapter and no contents row); then the cure: the caller
-   builds the rumors' words as plain strings beside `cardLines`; a new section `src/pdf/sections/TownRumors.jsx`
-   headed "Rumors in <town>" (the page's own label), placed after History & Founding and before Faith & War; the row
-   `rumors` in `src/pdf/variants.js` (Draft Brief and Canon Dossier true, Timeline Packet and Campaign State false);
-   the contents' row with the same words. Case 3 widened to the rumors' words, case 4 to `src/domain/rumors/` and
-   `src/data/rumors/`; one plant each. The contents' numbers after the chapter move by one: a pin that moves by it is
-   the seat's to sign (N-96 (a)); a golden is a STOP.
-4. UNIT (iii), CASE 5, THE ONE THING OWED: a new file under `tests/security/` beside `playerFilesAtRest.test.js`
-   (read its head for how it makes a Player Book: `generateWorldBook` in mode 'player', the saves handed through
-   `printRecordOf(..., { audience: 'owner' })` as `CampaignFolder.jsx` line 16 hands them). THE GUARANTEE: A THING THE
-   READERS' RECORD WITHHOLDS STANDS ON NO PRINT FOR READERS: over a field of born towns, the Player Book's collected
-   model and its text carry no roots' line, no bond's line (`rootsLineOf`, `bondLineOf` of the maker's record), no
-   rumor's telling or place, and no rumor's kind, what is so or card (`townRumorWordsOf`). Green on this tip; ONE PLANT
-   (the maker's lines or rumors handed into the Player Book's town entry in `src/utils/generateWorldBook.js`): red;
-   taken out, sha256 shown equal. `tests/security` is an enforcer folder of `tests/lint/mutationCoverage.shared.mjs`,
-   so the new file needs a row in `scripts/mutation-coverage-manifest.json`: of the kind the security proof files
-   beside it take (for instance `tests/security/veilMarksOnPlayersPage.test.jsx`: `rationale` with a `ref`), never
-   `uncovered`, saying what is proven and where its red-first proof stands (T-2 point 3 (a)'s precedent). That row
-   counts a file the unit adds (N-96 (a)); if the manifest's form asks more than one row, it is a stop for the chair.
-   Run by name before the push: the new file, `tests/security/playerFilesAtRest.test.js`,
-   `tests/lint/mutationCoverageManifest.test.js` (its totality case may already be red on the join for the veil's
-   eight rows, T-2 point 3: then only this file's row is this unit's).
-5. Push each unit alone by `git push origin HEAD:refs/heads/lane/printed-measure-2026-12-14`, one line to the chair.
-   Close: `PRINTED MEASURE 1 BUILT <sha>` or `PRINTED MEASURE 1 STOP <where>`.
+NOTHING OF ROW P1 IS OWED: units (i), (ii) and (iii) are built and pushed. The chair reads unit (iii) and names the lane
+to the joiner. If a further unit reaches a successor by message:
+1. Read COMMON-TWENTIETH, the start file the chair names, `REPORT.md` and this file; fetch the record and read every
+   entry of `CHAIR-HANDOFF-TWENTIETH.md` that names PRINTED MEASURE or this lane. `npm ci`.
+2. Check out `lane/printed-measure-2026-12-14` at its remote tip; run by name
+   `tests/pdf/printedCardLinesAndRumors.test.jsx` (4 of 4) and `tests/security/playerBookWithholdsMakersWords.test.js`
+   (3 of 3): green is the base. The reds named under FOR THE JOINER are not this lane's.
+3. A find goes to the chair by message alone, at once, nothing of it in any file.
+4. Push only by `git push origin HEAD:refs/heads/lane/printed-measure-2026-12-14`, never forced, no pull request.
