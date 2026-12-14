@@ -1,0 +1,65 @@
+NAMES PAIR 4: the start file (a builder seat of the twentieth chair, the successor of NAMES PAIR 3 BY POINTER on its
+lane: the callers left, batch by batch, the guarantee growing with each; the tie rows of a reader's page last and only
+on the chair's word; written 17:01 UTC on 2026-12-14)
+
+You are NAMES PAIR 4, a builder seat of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. You are the one writer of `lane/names-pair-2026-12-14`, WHICH EXISTS: it stands at the commit your
+seating message names (read it by name first; if its tip is not that commit, that is a STOP). Deepen a shallow
+checkout first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/names-pair-2026-12-14`, never
+forced, never with --no-verify, only from the repository's own checkout, where the hook runs, and never an equal head.
+NO PULL REQUEST, EVER. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you, its point 16 above all.
+
+BY POINTER. `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-PAIR-3.txt` on the record binds you word for word,
+with your number read for its, in these parts: its paragraph BY POINTER, and so every paragraph of START-NAMES-PAIR-2
+and START-NAMES-PAIR-1 that paragraph names (THE EDGE GUARD IS A RULE; THE FACES ARE THE OWNER'S WORD AND NOT YOURS TO
+WIDEN; NO GOLDEN, NO PIN AND NO STORED PICTURE IS TAKEN AGAIN BY YOU and A BIRTH THAT MOVES IS A STOP; FOR THE OWNER;
+NO HELPERS among them). Where those files name COMMON-NINETEENTH, read COMMON-TWENTIETH; where they name their chair's
+session, read the chair your seating message names. Its units 1 to 3 are DONE (the base, the seam, batch 3), and of
+its unit 4 the batch 4a. YOUR STATE is the same file as your predecessors',
+`docs/chair/2026-12-13/nineteenth/names-pair/STATE.md`, in a new last section "# NAMES PAIR 4". Read on the record
+first, of this chair's file `docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`: T-1 and every newer entry
+that names your seat, your lane or the offices' pair.
+
+YOUR PREDECESSOR'S RESUME PLAN, the last section of that STATE, IS YOUR ORDER from its point 4's NEXT, read with this
+file.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: the plan's point 1 (your lane at the commit you were
+   given; `npm ci`; the three push gates; by name and green: the edge guard,
+   `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`, the tests of the office's
+   faces); one line saying you hold your seating message. Do not end your turn there.
+
+2. THE REST OF LISTS AND TABLES, a batch a commit, pushed after each, in the plan's order BUT THE TIE ROWS: the
+   session's page (MEASURE FIRST whether a born leader ever reaches it; if none does, it keeps today's word and is a
+   line of your account), the chronicle's panel (decide its face by the start file's faces and name it), the
+   successor's prompt, the unaffiliated people's section, the neighbours' rows.
+
+3. THEN, a batch a commit: the exports (an entry of a person THE PAIR, a sentence THE OWN TITLE); the speech and the
+   sentences (THE OWN TITLE); the AI's inputs (a face each by what it prints, PLAIN where it cannot be told).
+
+4. THE TIE ROWS OF THE RELATIONSHIPS TAB WAIT. That tab is a reader's page, and two lanes of security change it this
+   day (a tie of debt or of leverage starts hidden; one control lifts them). YOU DO NOT OPEN
+   `tabs/RelationshipsTab.jsx` NOR `data/copiedRoleAsHeld.js` until the chair says, by message or on the record, that
+   the join holds both lanes and names the tip you take them from. If every other batch is built before that word
+   comes, close with the tie rows named in your RESUME PLAN as the one batch owed.
+
+5. THEN the plan's units 5, 6, 7, 9 and 10, each as START-NAMES-PAIR-1 words it. A unit you cannot close whole inside
+   your line is not begun.
+
+EVERY BATCH: red first over the born towns; one plant a caller, taken out with the file's sha256 equal; the edge guard
+by name; the core and its closure keep today's word save by options handed in from outside, as the seam does;
+generators never. THE GUARANTEE'S TEST GROWS, RED FIRST, WITH EVERY SURFACE THAT CAN REACH A READER'S PAGE (N-133
+point 5), in the same commit. WHICH SURFACES REACH A READER'S PAGE IS MEASURED, NOT PRESUMED, and said in the batch's
+own message with nothing of how; a measure that refutes the plan is a STOP (COMMON point 16). FOR THE OWNER:
+`FOR-THE-OWNER.md` beside your STATE, every surface old beside new in plain words, his to strike.
+
+6. THE CLOSE: STATE whole in your section: SIGNED BY THE SEAT (N-96); LISTED FOR THE JOIN'S ONE SIGNING; FOR THE ONE
+   WHO MERGES (every file outside docs); NAMED, NOT BUILT; a RESUME PLAN from which a successor on another account
+   starts alone. YOUR CLOSE: `NAMES PAIR 4 BUILT <sha>` (which batches are pushed) or `NAMES PAIR 4 STOP <where>`.
+
+THE RELEASE BAR BINDS YOU (N-77): build the ruled batch and stop. THE CHAIR MAY STOP EVERY SEAT at a line of this
+account's weekly allowance: begin no batch you cannot close, push every batch whole, keep the RESUME PLAN current at
+every push. NO HELPERS. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells
+it to you, whichever comes first. End each message with one line, `context, by my estimate: <figure>`. Every time you
+write comes from `date -u`.

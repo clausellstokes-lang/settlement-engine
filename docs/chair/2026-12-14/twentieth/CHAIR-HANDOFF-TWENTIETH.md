@@ -241,3 +241,97 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
       Built as T-1 point 3 (e) ruled in advance. The seat names in its STATE the migration that rule rests on, for the
       owner's checklist: THE DELETE IS NOT DEPLOYED BEFORE THAT MIGRATION IS APPLIED.
   - 5. THE COUNT: NINE RUN at 16:42 UTC; TEN when NAMES ROWS B 3 is seated.
+
+- **T-4 THE HOUSES' SECOND ROWS LANE JOINED; A GUARANTEE'S CONTROL FOUND RED ON THE JOINED TREE AND ITS CURE NAMED;
+  THE ARABIC-INSPIRED ROW WIRED AND TWO OF ITS RULES RE-RULED; THE RUMORS' REDESIGN BUILT AT 781 (written 17:01 UTC on
+  2026-12-14).**
+  - 1. SEATED: NAMES ROWS B 3 at 16:51 UTC, session_01ACmDYaLLvSUn1U4yjLuEuu, on `lane/names-rows-b-2026-12-14` at
+    `43076bb4665e98f01866b104093dc7cab44731ad`, read by name in the same step, on `prompts/START-NAMES-ROWS-B-3.txt`
+    at the record's `ad1f535d4051`.
+  - 2. THE JOIN. FIFTH JOIN 10 pushed MERGE 46 (the second rows lane of the houses' names at `43076bb4665e`):
+    `lane/fifth-join-2026-12-13` at `4fca7c8dc6f9f8bf68b4d260c71777b23abbe811`; every file under `tests/security` by
+    name, the join's own two reds alone; N-141 point 1 (b) holds. Merge 47 (the frame's switch at `6bfa8ecf4393`) is
+    being made.
+    - (a) THE JOINER'S FIND: in `tests/domain/display/houseNameRowsFive.test.js`, the last describe (the door's
+      guarantee rides with every row), the CONTROL is green at merge 44's tip and RED at merge 45's tip and since. It
+      sits outside `tests/security`, so merge 45's proof never ran it.
+    - (b) MEASURED BY THE CHAIR on the joined tree: the cases and the control of that describe ride the town's first
+      tie; since the veil's unit 2 a tie of debt or of leverage starts hidden; the security folder's twin of the
+      guarantee (`tests/security/doorFormsWithheld.test.js`) was re-aimed by the veil's builder to a tie the page
+      serves by default and is green; the names' file was not. So on the joined tree THE CASES OF THAT DESCRIBE MAY BE
+      GREEN WITHOUT TEETH. Nothing of the product is weaker by it: the proof is.
+    - (c) RULED: the cure is JOIN CURES 11's UNIT 4, on `lane/join-cures-5-2026-12-14`, in that test file's last
+      describe alone: the line rides a tie the page serves by default, in the cases and in the control alike; THE
+      TEETH PROVEN BY ONE PLANT (the withholding taken out of the cases, the cases red; the plant out, the sha256
+      equal); nothing under `src` moves. NAMES ROWS B 3 does not edit that describe on its lane.
+    - (d) RULED, THE JOINER'S STANDING PROOF WIDENS from merge 48 on: beside `tests/security` whole and `tests/lint`
+      whole (T-2 point 3), by name, the five files outside `tests/security` that read the players' record at rest or
+      the feed at rest: `tests/domain/display/houseNameRowsFive.test.js`,
+      `tests/domain/display/houseNameCallers.scan.test.js`, `tests/domain/briefs.test.js`,
+      `tests/domain/dmScreenView.test.js`, `tests/lint/ruinFilterRoster.walker.test.js`. A GUARANTEE'S OWN CASE THERE,
+      GREEN IN THE JOIN AND RED ON THE MERGED TREE, STOPS THE MERGE as N-141 point 1 (b) does; A RED CONTROL OF A
+      GUARANTEE STOPS NO MERGE AND IS TOLD TO THE CHAIR IN THE MERGE'S OWN MESSAGE, and its cure is seated before the
+      next merge of a lane of security.
+  - 3. JOIN CURES 11 closed at `35cd4ed8afa3eb9d2fa2db96fa4c73d5e8bca2f0` (units 1 to 3) and was woken for unit 4.
+    READ BY THE CHAIR: the source hunks of units 2 and 3 line by line (`powerView.js`, `PowerRegister.jsx`), its
+    signed rows, its table for the joiner. They stand. VISIBLE, for the owner: the powers' roster, the ladder and the
+    owner's fronts now sort by the name the page prints, as the houses behind a power do since JOIN CURES 10; the
+    proving twin's web prints a tie's line as the live tab already prints it. The lane is named to the joiner by its
+    new tip when unit 4 is pushed: MERGE 48. NOT ITS: `proseNumerics` 3 and `factLayers.walker` 1, red at merge 45,
+    are its successor's with what the joiner's run of `tests/lint` whole lists.
+  - 4. THE ARABIC-INSPIRED ROW IS WIRED: NAME FORMS C 2 at `e775778c8049a4a43027d08facc5dfee6d037241`. READ BY THE
+    CHAIR: the shared reader's hunk line by line (`nameParts.js`, twelve lines in, five out: a declared part before
+    the given name is taken off the head of the words and the word after it is the given name;
+    `traditionDescription.js` line 640), the row's declarations, the pools' hunk, the seat's signed rows, the ten a
+    tier. THE HUNK STANDS. The other ten cultures' births byte for byte; the eighteen Arabic-inspired births move.
+    RULED, each a tuning value shown to the owner old beside new:
+    - (a) THE NICKNAME FLOODED: a pool of three ("the Lame", "the Tall", "the One-Eyed") at the measure's weight of
+      ten and fifteen in a hundred gave five of the seat's forty-four sample cards one of two bodily marks. RULED: A
+      NICKNAME IS BORNE ONCE IN A TOWN, and THE FORM'S WEIGHT IS THE POOL'S COUNT IN A HUNDRED, never above the
+      measure's own (three today, the freed weight to the father's form); a wider pool raises it with no new ruling.
+      The three words stand as N-143 point 6 (b) left them.
+    - (b) NO SECOND PART IS FORMED ON THE BEARER'S OWN GIVEN NAME (the sample's "Karima al-Karimiyya"): the next is
+      taken; the same for a father's name equal to the bearer's own, if the maker can make one.
+    - (c) A LOWER-CASE OPENING PART AT A SENTENCE'S HEAD (N-20 point 6 (f); measured by the seat at three sentences in
+      eighteen births, one card) IS NOT BUILT ON A ROW'S LANE: it is measured once for every row at the meeting of the
+      name lanes and ruled there.
+    - (d) THE ORDER: (a) and (b) in one commit, red first, the births beside the base again and the ten a tier made
+      again; THEN the twelve moved reds on the final names; then the Steppe-inspired row if the seat's line allows,
+      else a successor's.
+  - 5. PLAIN LAST 4 closed at `c4bbd8bac73d82aef8c74702fdbff6665ea7e61c` with the share step landing on the save's
+    page and the panel shut: T-3 point 4 reached it only after its close (pushed 16:49 UTC; its last read of the
+    record was before). It is woken. RULED AGAIN, the same word: the press lands with the sharing panel open. AND
+    RULED, its second open point: THE FROZEN ROW'S LINE NAMES WHAT THE ROW OFFERS: old "Frozen until <date>.
+    Reactivate or export.", new "Frozen until <date>. Reactivate, export or delete." If that line does not fit under
+    its line it stands in its RESUME PLAN as the one thing owed.
+  - 6. THE RUMORS' REDESIGN IS BUILT: RUMORS REDESIGN 1 at `8127fa931b97a17089112450f3486839315a4fcd` (the words blind
+    to the kind; the one predicate `rumorLiftable`, failing closed). ITS OWN MEASURE over 528 towns and 2,780 rumors:
+    LIFTABLE 781 (222 true, 235 half right, 324 dead wrong); liftable and tellable by any class of the measure, none;
+    no kind and no count moves; 1,379 rumors are told in other words. OLD BESIDE NEW FOR THE OWNER: under N-127 point
+    4 (d), 1,487 of 2,753 liftable and none dead wrong; now 781 of 2,780 and of every kind. THE COST IS ABOUT SEVEN
+    HUNDRED RUMORS A MAKER COULD LIFT AND NOW CANNOT. Its close and one find sent by message are awaited; THE WIDENING
+    (more subjects opened to every kind; the class the seat named and held closed, measured) is a successor's, briefed
+    on that close.
+  - 7. AFRICA EAST RESEARCH 1 closed again at `545b2d03431a5d3017aead6c6d0632759ad44312` with T-2 point 7's marks
+    applied: the highland people 76 men (74 of them the faith's names in the people's own form; 17 seen in a source
+    this sitting) and 10 women; THE NILE PEOPLE 3 MEN AND 5 WOMEN once the names in another people's form left. No
+    people is admitted or refused on one sitting.
+  - 8. THE OWNER WAS TOLD at 16:58 UTC, old beside new: the rumors' count and its cost; the one switch of debts and
+    leverage (T-2 point 4); the share step; the frozen save's Delete and its line; the two labels and the checkbox's
+    sentence; the order of the roster; the Arabic-inspired sample and rulings (a) and (b) of point 4; the research's
+    counts and that a page fetch is refused to the research seats; the control of point 2; the chair's errors by name.
+  - 9. CORRECTED BY NAME, the chair's own: (a) three of its messages of this hour bore a time label ahead of the
+    clock, written from its estimate and not from `date -u` (to JOIN CURES 11 and FIFTH JOIN 10 "16:55" for about
+    16:53; to NAME FORMS C 2 "17:02" for about 16:55; to PLAIN LAST 4 "17:06" for about 16:57). The messages' words
+    stand; their labels do not. (b) T-3's ruling of the share step was sent to a seat deep in its last unit and
+    reached it only after its close: A RULING A SEAT WAITS ON NEAR ITS CLOSE IS PUSHED TO THE RECORD BEFORE IT IS
+    SENT, since a seat reads the record before it closes.
+  - 10. BRIEFED: `prompts/START-NAMES-PAIR-4.txt` (the pairing's successor: the callers left, batch by batch; THE TIE
+    ROWS OF THE RELATIONSHIPS TAB WAIT until the join holds the veil's and the players' gain's lanes, since that tab
+    is a reader's page two lanes of security change this day) and `prompts/START-PRINTED-MEASURE-1.txt` (N-145 point
+    5's kept stop: which prints exist, which record each reads, what each would gain; a measure seat, by guarantee,
+    changing no line of the product). Each is seated as a place frees, after a successor of the rumors' redesign and
+    of the join's cures.
+  - 11. THE COUNT at 17:00 UTC: TEN RUN (PLAYERS GAIN BUILD 2, SERVER-VEIL 33, RUMORS REDESIGN 1, FIFTH JOIN 10, JOIN
+    CURES 11, PLAIN LAST 4, NAME FORMS B 4, NAME FORMS C 2, NAME FORMS D 2, NAMES ROWS B 3). Both research seats are
+    closed.
