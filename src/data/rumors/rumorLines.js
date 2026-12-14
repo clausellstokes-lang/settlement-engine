@@ -25,7 +25,7 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.true.secret.5", text: "{person} goes quiet whenever certain talk starts up." },
   ],
   "true.crime.smuggling": [
-    { id: "RUM.true.crime.smuggling.1", text: "Goods come in after dark, and the folk at {where} know they never saw the toll." },
+    { id: "RUM.true.crime.smuggling.1", text: "Loads move after dark, and the folk at {where} know they never paid the duty." },
     { id: "RUM.true.crime.smuggling.2", text: "Ask at {where} where the cheap salt comes from and watch the subject change." },
     { id: "RUM.true.crime.smuggling.3", text: "Somebody is moving loads past the duty; they talk of it at {where}, quietly." },
     { id: "RUM.true.crime.smuggling.4", text: "There are carts near {where} at night with no business there." },
@@ -47,7 +47,7 @@ export const RUMOR_LINES = deepFreeze({
   ],
   "true.crime.secrets": [
     { id: "RUM.true.crime.secrets.1", text: "Secrets are bought and sold here like grain; mind what you say at {where}." },
-    { id: "RUM.true.crime.secrets.2", text: "Somebody pays for gossip from {where}, and pays well." },
+    { id: "RUM.true.crime.secrets.2", text: "What is said at {where} finds a buyer every time." },
     { id: "RUM.true.crime.secrets.3", text: "What you whisper at {where} can be sold by morning." },
     { id: "RUM.true.crime.secrets.4", text: "Folk at {where} say there is a trade in other folk's business." },
     { id: "RUM.true.crime.secrets.5", text: "Mind what you say near {where}; somebody is collecting it." },
@@ -108,12 +108,19 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.true.want.4", text: "There is good money in {good} in this town just now." },
     { id: "RUM.true.want.5", text: "Those who run things are asking after {good}." },
   ],
+  "true.bond": [
+    { id: "RUM.true.bond.1", text: "{person} and {other} are a pair, and the whole town knows it." },
+    { id: "RUM.true.bond.2", text: "{person} has eyes for nobody but {other}, folk say." },
+    { id: "RUM.true.bond.3", text: "{person} and {other} keep each other close, and do not hide it." },
+    { id: "RUM.true.bond.4", text: "Where you find {person}, you will find {other} before long." },
+    { id: "RUM.true.bond.5", text: "{person} and {other} make a match most folk are glad of." },
+  ],
   "half.crime": [
-    { id: "RUM.half.crime.1", text: "They say {crime} runs through the {house}." },
-    { id: "RUM.half.crime.2", text: "If you want to know about {crime}, ask at the {house}, but quietly." },
-    { id: "RUM.half.crime.3", text: "There is more behind the {house} than its sign says; {crime}, folk say." },
-    { id: "RUM.half.crime.4", text: "Folk say {crime} is done at the {house}." },
-    { id: "RUM.half.crime.5", text: "{crime} goes on behind the {house}, or so it is told." },
+    { id: "RUM.half.crime.1", text: "They say {crime} runs through {house}." },
+    { id: "RUM.half.crime.2", text: "If you want to know about {crime}, ask at {house}, but quietly." },
+    { id: "RUM.half.crime.3", text: "There is more behind {house} than its sign says; {crime}, folk say." },
+    { id: "RUM.half.crime.4", text: "Folk say {crime} is done at {house}." },
+    { id: "RUM.half.crime.5", text: "{crime} goes on behind {house}, or so it is told." },
   ],
   "false.short-weight": [
     { id: "RUM.false.short-weight.1", text: "{target} gives short weight, if you do not watch the scales." },
@@ -151,11 +158,11 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.false.sweetheart.5", text: "{target} has been seen with a sweetheart, and keeps it quiet." },
   ],
   "heard": [
-    { id: "RUM.heard.1", text: "Heard at the {place}, from {teller}." },
-    { id: "RUM.heard.2", text: "Told at the {place} by {teller}." },
-    { id: "RUM.heard.3", text: "Going round the {place}; {teller} passed it on." },
-    { id: "RUM.heard.4", text: "{teller} at the {place} tells it." },
-    { id: "RUM.heard.5", text: "Picked up at the {place}, from {teller}." },
+    { id: "RUM.heard.1", text: "Heard at {place}, from {teller}." },
+    { id: "RUM.heard.2", text: "Told at {place} by {teller}." },
+    { id: "RUM.heard.3", text: "Going round {place}; {teller} passed it on." },
+    { id: "RUM.heard.4", text: "{teller} at {place} tells it." },
+    { id: "RUM.heard.5", text: "Picked up at {place}, from {teller}." },
   ],
   "heard.none": [
     { id: "RUM.heard.none.1", text: "Heard in passing, from {teller}." },
@@ -174,14 +181,14 @@ export const RUMOR_LINES = deepFreeze({
   "teller.inn": [
     { id: "RUM.teller.inn.1", text: "a regular" },
     { id: "RUM.teller.inn.2", text: "a carter resting the horses" },
-    { id: "RUM.teller.inn.3", text: "a traveller at the hearth" },
+    { id: "RUM.teller.inn.3", text: "someone by the fire" },
     { id: "RUM.teller.inn.4", text: "the serving hand" },
     { id: "RUM.teller.inn.5", text: "a drover" },
   ],
   "teller.market": [
     { id: "RUM.teller.market.1", text: "a stallholder" },
     { id: "RUM.teller.market.2", text: "a porter" },
-    { id: "RUM.teller.market.3", text: "a buyer of cloth" },
+    { id: "RUM.teller.market.3", text: "a basket-carrier" },
     { id: "RUM.teller.market.4", text: "a hawker" },
     { id: "RUM.teller.market.5", text: "a weigher" },
   ],
@@ -303,10 +310,10 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.so.half.secret.1", text: "{person} holds the secret, not {wrong}." },
   ],
   "so.true.crime": [
-    { id: "RUM.so.true.crime.1", text: "The {house} is at work in the town." },
+    { id: "RUM.so.true.crime.1", text: "{house} is at work in the town." },
   ],
   "so.half.crime": [
-    { id: "RUM.so.half.crime.1", text: "The {house} is at work in the town; nothing ties the {wrongHouse} to it." },
+    { id: "RUM.so.half.crime.1", text: "{house} is at work in the town; nothing ties {wrongHouse} to it." },
   ],
   "so.true.trouble": [
     { id: "RUM.so.true.trouble.1", text: "{trouble} profits {power}." },
@@ -331,6 +338,9 @@ export const RUMOR_LINES = deepFreeze({
   ],
   "so.half.debt": [
     { id: "RUM.so.half.debt.1", text: "It runs the other way: {other} owes {person}." },
+  ],
+  "so.true.bond": [
+    { id: "RUM.so.true.bond.1", text: "{person} and {other} are a pair." },
   ],
   "so.true.want": [
     { id: "RUM.so.true.want.1", text: "The town wants {good}." },

@@ -123,15 +123,43 @@ OLD BESIDE NEW, every visible line changed (the owner's to strike):
   change, green after; one plant (the old keyed order of sources) reds the first, taken out, the sha256 equal. The test
   of no repeat was green at the base's births and holds the guarantee now built.
 
-## UNIT 5, THE LIFTING'S MEASURE: SENT TO THE CHAIR BY MESSAGE (03:59 UTC), nothing built
+## UNIT 4, THE WHISPER (after the chair named PEOPLE VOICES 2's close at 04:05 UTC)
 
-Done before unit 4, as the start file orders while PEOPLE VOICES 2 is not closed. Its particulars are in the message
-alone. The chair rules the lifting after the veil stands.
+- MERGED ONCE: `lane/people-voices-2-2026-12-14` at its named close `337d9c77847f` (`a7377ebaf6`), no conflict. The lane's
+  remote tip stood one commit later (`c648ca694a`, its STATE's resume plan alone): not merged, as the chair named the
+  close.
+- THE BONDS through their one door (`bonds.js :: bondsOf`): an open bond between two of the roster is a source of the set
+  (true talk alone; the tab's pool `true.bond`, five lines; its note `so.true.bond`).
+- THE GROUND `whisper` (`src/domain/rumors/whisper.js :: whisperGroundOf`, added last to a person card's grounds in
+  `cardsOf.js`): one of the town's rumors in one person's mouth, a dead wrong one worded as a suspicion or true talk of an
+  open bond; never of its speaker; its speaker's reason a cold tie to one named, a power cold to theirs, or the rumor's
+  place is the speaker's house; THE BAR HOLDS THE TOP ALONE (the head of each power of the seat holds none). A suspicion's
+  quote carries the tab's own "what is so" in the liar's note's form ("In truth, ..."), on the maker's page alone, as the
+  card already prints it; true talk of a bond none. The plan carries the note through its line (`voicePlan.js`, two lines
+  changed in place). The caps stand; no reader's page gains a quote.
+- THE LINES: `R2-whisper-lines.tsv` beside this file, 30 lines in 6 pools (the five small matters and the bond), four
+  versions each, written into the voices' block by the voices' own converter (its list of tables gains this one), the
+  ids banked by the door (+30).
+- RED FIRST: `tests/domain/voices/voicesWhisper.test.js`, 5 cases, red at the base (no module), green after. ONE PLANT
+  (the bar taken out) reds the bar's case; taken out, the sha256 equal.
+- MEASURED over 56 births (`hxd-<village to metropolis>-<0..13>`): the ground on 203 of 2,435 person cards (0.083, one in
+  twelve) at `whisperOdds` 0.35; a whisper is QUOTED on about one person quote in a hundred (1 of 110), since the plan
+  ranks a card's grounds. NAMED, NOT BUILT: a lean to speak it first, as the hearth has; the owner's to ask.
+- THE CHAIR'S CAUTION (04:05 UTC), the scan: 12 places in 11 of my lines set "the" before a house's slot (half.crime 5,
+  heard 5, the two notes of a house of crime); each slot is now filled with its own article (`rumorWords.js ::
+  houseNamed`) and the line holds none. No article or adjective stands before a power's slot in any line; the whisper's
+  lines hold no power or house slot.
+- By name after the unit: the voices' eleven files, the rumors' three, `voicesLines`, `cardBondOwnerOnly`,
+  `stablePickIds`, `styleLaw`, `presumptionClasses`, `tabSentencesOnce` green but the base's reds (`voicePlan` V-4;
+  `styleLaw` "a stranger"); `presumedThings` ARM 1 names one line of the merged lane ("There's no law worth the name
+  here.", not mine) and ARM 2 is the base's. Four of my rumor lines that `presumptionClasses` caught were reworded.
+
+## UNIT 5: MEASURED BY MESSAGE; A KEPT STOP TWICE OVER; NOT BUILT
 
 ## FOR THE OWNER'S SIGNING
 
 - `RUMORS_TUNING` (new, draft): countByTier thorp 2, hamlet 3, village 4, town 6, city 8, metropolis 10 (default 4);
-  kindWeights true 0.4, half 0.3, false 0.3; sourceShare 0.3. Held by `tests/domain/rumors/townRumors.test.js`.
+  kindWeights true 0.4, half 0.3, false 0.3; sourceShare 0.3; whisperOdds 0.35. Held by `tests/domain/rumors/townRumors.test.js`.
 - HELD FIGURES, `tests/design/dossierDeviceCeilings.test.jsx`, as ruled at 04:02 UTC: look-city / owner / rumors boxes
   1 to 8 (one card a rumor); look-thorp / owner / rumors no rise. The readers' rows fall (boxes 1 to 0, sizes 2 to 1).
 - `tests/ui/dossierWordsHold.test.jsx` (red at the base, 671 rows), its Rumors rows move by this unit: every reader's
@@ -146,6 +174,11 @@ alone. The chair rules the lifting after the veil stands.
   unit adds; its rows are cards with a fold).
 - `tests/components/doorsCuresTeasers.test.jsx`, the three Rumors rows: the words pinned (the sentence, and on the
   owner's row the DM's sentence) re-aimed to none, the mark alone (N-110 point 5 (b)); its two unused constants out.
+- `tests/data/voicesLines.test.js`: the said lines 818 to 848 and their ids 818 to 848 (+30, the whisper's lines), the
+  pools 152 to 158 (+6).
+- `tests/lint/stablePickIds.baseline.json`: +30 ids, banked by the door (`scripts/stable-pick-ids-door.mjs --write`).
+- `docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`: its list of tables gains `R2-whisper-lines.tsv`.
+- `tests/lint/.tuning-register.json`, the RUMORS_TUNING row: one unit more (`whisperOdds`) and its figure in the note.
 - `tests/components/dossierDepthTabs.test.jsx`, the Rumors teaser case: the sentence and the DM's sentence it pinned
   re-aimed to the teaser holding the mark alone on every face.
 
@@ -153,12 +186,7 @@ alone. The chair rules the lifting after the veil stands.
 
 1. Fetch the record; read the chair's entries newer than 03:50 UTC on 2026-12-14 that name RUMORS 1: the ruling on the
    device ceiling (the kept stop) binds first; build it before any lower unit.
-2. Unit 4, the whisper, once the chair names PEOPLE VOICES 2's close (`lane/people-voices-2-2026-12-14`): merge it once
-   (a conflict that cannot keep both sides is a STOP); read its STATE's part FOR RUMORS 1 and take the bonds through its
-   one door into the set's sources; then the ground `whisper` in the voices' plan, red first, one plant (a whisper in the
-   mouth of the seat's head is refused); the bar holds the top alone (N-108 point 1 (a)); about one card in twelve, a
-   tuning value; the speaker's reason from the record; four versions by disposition, five lines a pool.
-3. The close: STATE whole; `RUMORS.md` FOR THE OWNER (every line of every pool, four sample towns with every rumor, six
+2. The close: STATE whole; `RUMORS.md` FOR THE OWNER (every line of every pool, four sample towns with every rumor, six
    whispering cards, the tuning values old beside new, FOR THE JOINER, what was not built); `RUMORS 1 BUILT <sha>`.
    The scratch scripts that printed the samples are lost with the container: `rumorWords.js :: townRumorWordsOf` over
    births `hxd-<tier>-<i>` makes them again.

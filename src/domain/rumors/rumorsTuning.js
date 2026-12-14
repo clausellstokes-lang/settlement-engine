@@ -10,6 +10,8 @@
  *   kindWeights   the odds of each kind on a rumor's place: true, half right, dead wrong
  *   sourceShare   the share of a town's rumors one source (secrets, ties, debts...) may hold at most, rounded up, at least
  *                 one: so a town where every person holds a secret is not all secrets
+ *   whisperOdds   of the people who may whisper one of the town's rumors (a reason the record gives, not of the top), how
+ *                 many hold the ground `whisper`: so that about one person card in twelve holds it
  *
  * Pure data.
  * @enforced-by tests/domain/rumors/townRumors.test.js
@@ -19,4 +21,5 @@ export const RUMORS_TUNING = Object.freeze({
   countDefault: 4,
   kindWeights: Object.freeze({ true: 0.4, half: 0.3, false: 0.3 }),
   sourceShare: 0.3,
+  whisperOdds: 0.35,
 });

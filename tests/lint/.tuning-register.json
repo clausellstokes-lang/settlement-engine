@@ -313,10 +313,11 @@
         "kindWeights.true": "probability",
         "kindWeights.half": "probability",
         "kindWeights.false": "probability",
-        "sourceShare": "probability"
+        "sourceShare": "probability",
+        "whisperOdds": "probability"
       },
       "band": null,
-      "note": "RUMORS 1 (the nineteenth chair's ruling N-108 point 2, 2026-12-14): the town's own rumors, view time only (no birth reads it). countByTier: how many rumors a town holds at most (thorp 2, hamlet 3, village 4, town 6, city 8, metropolis 10; countDefault 4); kindWeights: the odds of each kind on a rumor's place (true 0.4, half right 0.3, dead wrong 0.3); sourceShare: one source holds at most this share of a town's rumors, rounded up, at least one (0.3). The chair's figures as ruled; registered DRAFT, signed by none, the owner's to sign."
+      "note": "RUMORS 1 (the nineteenth chair's ruling N-108 point 2, 2026-12-14): the town's own rumors, view time only (no birth reads it). countByTier: how many rumors a town holds at most (thorp 2, hamlet 3, village 4, town 6, city 8, metropolis 10; countDefault 4); kindWeights: the odds of each kind on a rumor's place (true 0.4, half right 0.3, dead wrong 0.3); sourceShare: one source holds at most this share of a town's rumors, rounded up, at least one (0.3). whisperOdds: of the people who may whisper (a reason the record gives, not of the top), how many hold the ground (0.35). The chair's figures as ruled; registered DRAFT, signed by none, the owner's to sign."
     },
     "src/domain/voices/voicesTuning.js#VOICES_TUNING": {
       "role": null,

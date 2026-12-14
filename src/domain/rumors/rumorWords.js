@@ -37,6 +37,15 @@ const put = (text, values) => {
   const out = text.replace(/\{([^}]*)\}/g, (_, k) => { const v = values[k] || ''; if (!v) missing = true; return v; });
   return missing ? '' : capital(out);
 };
+/**
+ * A HOUSE BY ITS DOOR, WITH ITS OWN ARTICLE (the chair's caution of 04:05 UTC: no article stands before a slot a house's
+ * name fills, since a name may carry its own): the sentence noun, "the" put before it only where it holds none.
+ * @param {string} name @returns {string}
+ */
+const houseNamed = (name) => {
+  const noun = institutionSentenceNoun(name);
+  return !noun ? '' : /^(?:the|a|an)\s/i.test(noun) ? noun : `the ${noun}`;
+};
 /** @param {string} pool @returns {string} the one line of a label pool */
 const label = (pool) => str(RUMOR_LINES[pool]?.[0]?.text);
 
@@ -97,10 +106,10 @@ function tell(s, r, said) {
     person: person(r.person), other: person(r.other), wrong: person(r.wrong), target: person(r.target),
     power: power(r.power), otherPower: power(r.otherPower), rightPower: power(r.rightPower),
     trouble: label(`noun.trouble.${str(r.trouble)}`), crime: crime ? label(`noun.crime.${crime}`) : '', good,
-    house: r.house ? institutionSentenceNoun(str(houseOf(r.house)?.name) || str(r.house)) : '',
-    wrongHouse: r.wrongHouse ? institutionSentenceNoun(str(r.wrongHouse)) : '',
+    house: r.house ? houseNamed(str(houseOf(r.house)?.name) || str(r.house)) : '',
+    wrongHouse: r.wrongHouse ? houseNamed(str(r.wrongHouse)) : '',
     // the place by its kind: where the rumor is heard, else the town by its name
-    where: r.place && str(r.place.name) ? `the ${institutionSentenceNoun(str(r.place.name))}` : str(s.name),
+    where: r.place && str(r.place.name) ? houseNamed(str(r.place.name)) : str(s.name),
   };
   // THE TELLING: a half right rumor of a person speaks of the wrong one in the true pool's words
   const told = { ...fill, ...(r.kind === 'half' && matter === 'secret' ? { person: fill.wrong } : {}),
@@ -112,7 +121,7 @@ function tell(s, r, said) {
   // WHERE IT IS HEARD
   const place = r.place && str(r.place.name) ? r.place : null;
   const tellers = place ? `teller.${str(place.family)}` : 'teller.none';
-  const heard = fresh(place ? 'heard' : 'heard.none', 'heard', { place: place ? institutionSentenceNoun(str(place.name)) : '', teller: pick(tellers, 'teller') });
+  const heard = fresh(place ? 'heard' : 'heard.none', 'heard', { place: place ? houseNamed(str(place.name)) : '', teller: pick(tellers, 'teller') });
   // THE MAKER'S FOLD
   const soPool = r.kind === 'false' ? `so.false.${r.so === 'something' ? 'something' : 'nothing'}` : `so.${r.kind}.${crime ? 'crime' : matter}`;
   const so = put(label(soPool), fill);

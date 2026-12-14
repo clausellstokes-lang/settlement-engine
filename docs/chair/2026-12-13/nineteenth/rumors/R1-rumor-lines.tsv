@@ -4,7 +4,7 @@ true.secret	Ask {person} a straight question and watch how long the answer takes
 true.secret	{person} has a matter they would sooner nobody looked into.
 true.secret	There is something {person} does not want known; anyone can see that much.
 true.secret	{person} goes quiet whenever certain talk starts up.
-true.crime.smuggling	Goods come in after dark, and the folk at {where} know they never saw the toll.
+true.crime.smuggling	Loads move after dark, and the folk at {where} know they never paid the duty.
 true.crime.smuggling	Ask at {where} where the cheap salt comes from and watch the subject change.
 true.crime.smuggling	Somebody is moving loads past the duty; they talk of it at {where}, quietly.
 true.crime.smuggling	There are carts near {where} at night with no business there.
@@ -20,7 +20,7 @@ true.crime.theft	Purses go missing around {where} too neatly for it to be chance
 true.crime.theft	Ask at {where} who buys stolen goods and asks no questions.
 true.crime.theft	Lock your door; ask at {where} and they will tell you the thieving here is organised.
 true.crime.secrets	Secrets are bought and sold here like grain; mind what you say at {where}.
-true.crime.secrets	Somebody pays for gossip from {where}, and pays well.
+true.crime.secrets	What is said at {where} finds a buyer every time.
 true.crime.secrets	What you whisper at {where} can be sold by morning.
 true.crime.secrets	Folk at {where} say there is a trade in other folk's business.
 true.crime.secrets	Mind what you say near {where}; somebody is collecting it.
@@ -64,11 +64,16 @@ true.want	Bring {good} here and you will go home with an empty cart.
 true.want	The big folk here cannot get enough {good}.
 true.want	There is good money in {good} in this town just now.
 true.want	Those who run things are asking after {good}.
-half.crime	They say {crime} runs through the {house}.
-half.crime	If you want to know about {crime}, ask at the {house}, but quietly.
-half.crime	There is more behind the {house} than its sign says; {crime}, folk say.
-half.crime	Folk say {crime} is done at the {house}.
-half.crime	{crime} goes on behind the {house}, or so it is told.
+true.bond	{person} and {other} are a pair, and the whole town knows it.
+true.bond	{person} has eyes for nobody but {other}, folk say.
+true.bond	{person} and {other} keep each other close, and do not hide it.
+true.bond	Where you find {person}, you will find {other} before long.
+true.bond	{person} and {other} make a match most folk are glad of.
+half.crime	They say {crime} runs through {house}.
+half.crime	If you want to know about {crime}, ask at {house}, but quietly.
+half.crime	There is more behind {house} than its sign says; {crime}, folk say.
+half.crime	Folk say {crime} is done at {house}.
+half.crime	{crime} goes on behind {house}, or so it is told.
 false.short-weight	{target} gives short weight, if you do not watch the scales.
 false.short-weight	Count your change twice when you deal with {target}.
 false.short-weight	{target}'s measures are a thumb short, folk say.
@@ -94,11 +99,11 @@ false.sweetheart	{target} goes walking late, and not alone.
 false.sweetheart	{target} is courting somebody quietly, they say.
 false.sweetheart	There is someone {target} sees when nobody is looking.
 false.sweetheart	{target} has been seen with a sweetheart, and keeps it quiet.
-heard	Heard at the {place}, from {teller}.
-heard	Told at the {place} by {teller}.
-heard	Going round the {place}; {teller} passed it on.
-heard	{teller} at the {place} tells it.
-heard	Picked up at the {place}, from {teller}.
+heard	Heard at {place}, from {teller}.
+heard	Told at {place} by {teller}.
+heard	Going round {place}; {teller} passed it on.
+heard	{teller} at {place} tells it.
+heard	Picked up at {place}, from {teller}.
 heard.none	Heard in passing, from {teller}.
 heard.none	{teller} tells it.
 heard.none	Going round; {teller} passed it on.
@@ -111,12 +116,12 @@ teller.none	a herder
 teller.none	a traveller
 teller.inn	a regular
 teller.inn	a carter resting the horses
-teller.inn	a traveller at the hearth
+teller.inn	someone by the fire
 teller.inn	the serving hand
 teller.inn	a drover
 teller.market	a stallholder
 teller.market	a porter
-teller.market	a buyer of cloth
+teller.market	a basket-carrier
 teller.market	a hawker
 teller.market	a weigher
 teller.temple	a sexton
@@ -174,8 +179,8 @@ card.power	Power
 card.trade	Economics
 so.true.secret	{person} holds a secret.
 so.half.secret	{person} holds the secret, not {wrong}.
-so.true.crime	The {house} is at work in the town.
-so.half.crime	The {house} is at work in the town; nothing ties the {wrongHouse} to it.
+so.true.crime	{house} is at work in the town.
+so.half.crime	{house} is at work in the town; nothing ties {wrongHouse} to it.
 so.true.trouble	{trouble} profits {power}.
 so.half.trouble	{trouble} profits {rightPower} and costs {power}.
 so.true.cold-tie	{person} and {other} are at odds.
@@ -184,6 +189,7 @@ so.true.cold-power	There is bad blood between {power} and {otherPower}.
 so.half.cold-power	The bad blood is between {power} and {rightPower}, not {otherPower}.
 so.true.debt	{person} owes {other}.
 so.half.debt	It runs the other way: {other} owes {person}.
+so.true.bond	{person} and {other} are a pair.
 so.true.want	The town wants {good}.
 so.false.something	Not this, but there is something against {target}.
 so.false.nothing	Nothing stands against {target}.

@@ -20,13 +20,13 @@ const tsv = args.find((a) => !a.startsWith('--')) || 'docs/chair/2026-12-13/nine
 /** The slots a pool may hold, by its pool's prefix (the longest prefix that matches wins). */
 const SLOTS = Object.freeze({
   'true.secret': ['person'], 'true.crime': ['where'], 'true.trouble': ['power', 'trouble'], 'true.cold-tie': ['person', 'other'],
-  'true.cold-power': ['power', 'otherPower'], 'true.debt': ['person', 'other'], 'true.want': ['good'],
+  'true.cold-power': ['power', 'otherPower'], 'true.debt': ['person', 'other'], 'true.want': ['good'], 'true.bond': ['person', 'other'],
   'half.crime': ['crime', 'house'], false: ['target'], heard: ['place', 'teller'], 'heard.none': ['teller'], teller: [],
   noun: [], kind: [], card: [],
   'so.true.secret': ['person'], 'so.half.secret': ['person', 'wrong'], 'so.true.crime': ['house'], 'so.half.crime': ['house', 'wrongHouse'],
   'so.true.trouble': ['power', 'trouble'], 'so.half.trouble': ['rightPower', 'power', 'trouble'], 'so.true.cold-tie': ['person', 'other'],
   'so.half.cold-tie': ['person', 'other', 'wrong'], 'so.true.cold-power': ['power', 'otherPower'], 'so.half.cold-power': ['power', 'rightPower', 'otherPower'],
-  'so.true.debt': ['person', 'other'], 'so.half.debt': ['person', 'other'], 'so.true.want': ['good'], 'so.false': ['target'],
+  'so.true.debt': ['person', 'other'], 'so.half.debt': ['person', 'other'], 'so.true.want': ['good'], 'so.true.bond': ['person', 'other'], 'so.false': ['target'],
 });
 /** A label pool holds one line; every other pool five at the least. */
 const ONE = (pool) => /^(noun|kind|card|so)\./.test(pool);

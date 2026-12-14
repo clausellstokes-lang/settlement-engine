@@ -12,7 +12,7 @@
  * ids. It draws
  * from stored facts alone: people's secrets; the houses of crime the town holds, by their catalogue kind; the town's
  * trouble and the power its stored stakes say gains by it; cold ties; cold powers; debts; the wants the powers' demand
- * holds.
+ * holds; an open bond between two of the roster (`bonds.js`).
  *
  * THREE KINDS, mixed so that none shows its kind in its words:
  *   true     it points at a stored matter and does not tell all; it never restates a secret
@@ -35,6 +35,7 @@ import { RUMORS_TUNING } from './rumorsTuning.js';
 import { CRIMINAL_KINDS, houseFamilyOf } from '../voices/houseFamily.js';
 import { FAVOUR_OF, STRESS_FAMILY, TIE_GROUP } from '../voices/personGrounds.js';
 import { rootsOf } from '../voices/roots.js';
+import { bondsOf } from '../voices/bonds.js';
 import { cardHouseOf } from '../people/cardPowers.js';
 import { holdsMembership, rankIn } from '../people/membership.js';
 import { derivePowerStrata } from '../dossier/powerStrata.js';
@@ -48,13 +49,13 @@ export const FALSE_MATTERS = Object.freeze(['short-weight', 'debt-dodged', 'nigh
 /** The matters that are of violence: never the matter of a rumor that accuses one the record does not. */
 export const VIOLENT_MATTERS = Object.freeze(['crime.killing']);
 /** The sources. */
-export const RUMOR_SOURCES = Object.freeze(['secret', 'crime', 'trouble', 'cold-tie', 'cold-power', 'debt', 'want']);
+export const RUMOR_SOURCES = Object.freeze(['secret', 'crime', 'trouble', 'cold-tie', 'cold-power', 'debt', 'want', 'bond']);
 /**
  * THE CUT LEADS WITH WHAT FEW TOWNS HOLD (N-112 point 1 (e)): a place of the set
  * tries these sources first, in a keyed order; then a cold tie and a want; a secret of the everyday kind last.
  */
 export const RARE_SOURCES = Object.freeze(['trouble', 'cold-power', 'crime', 'debt']);
-const SOURCE_TIERS = Object.freeze([RARE_SOURCES, Object.freeze(['cold-tie', 'want']), Object.freeze(['secret'])]);
+const SOURCE_TIERS = Object.freeze([RARE_SOURCES, Object.freeze(['cold-tie', 'want', 'bond']), Object.freeze(['secret'])]);
 /** The families of house where talk is heard (a workshop, a pit or a show is often named for its trade's person). */
 const PLACE_FAMILIES = Object.freeze(['inn', 'market', 'temple', 'water', 'grain', 'watch', 'care', 'learning']);
 /** A catalogue id the set never draws from. */
@@ -251,6 +252,12 @@ function mattersOf(facts) {
     const goods = Object.hasOwn(SUPPLY_FACTION_WANTS, want) ? SUPPLY_FACTION_WANTS[want] : [];
     if (!goods.length || goods.some((g) => SLAVE_ID.test(g))) continue;
     out.want.push({ key: `want::${want}`, true: { matter: 'want', want, card: { kind: 'trade', id: want } }, half: null });
+  }
+  // AN OPEN BOND between two of the roster (wed, or courting openly: `bonds.js`, the bonds' one door): true talk alone
+  for (const [id, b] of bondsOf(s)) {
+    const other = str(b?.present?.other);
+    if (!other || !(id < other) || !people.has(id) || !people.has(other)) continue;
+    out.bond.push({ key: `bond::${id}|${other}`, true: { matter: 'bond', person: id, other, card: { kind: 'person', id } }, half: null });
   }
   for (const src of RUMOR_SOURCES) out[src].sort((x, y) => drawOf(`${key}::rumors.matter::${x.key}`) - drawOf(`${key}::rumors.matter::${y.key}`) || (x.key < y.key ? -1 : 1));
   return out;
