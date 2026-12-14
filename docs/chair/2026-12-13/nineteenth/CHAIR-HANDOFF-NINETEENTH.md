@@ -11353,3 +11353,73 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     wrong and was corrected to each by message at 12:21 UTC and again at 12:33 UTC.
   - 9. THE COUNT: NAMES ROWS BUILD 10 and NAME FORMS B 2 closed; SERVER-VEIL 32 and NAME FORMS B 3 seated; NAME FORMS
     BUILD 10 and NAMES ROWS B 2 each given one small order more inside their lines: TEN RUN.
+
+- **N-142 THE VEIL'S MEETING MEASURED AND RULED ON THE VEIL'S LANE; FOUR CLOSES MORE; THE HOUSE NAMES' TWO LANES MET;
+  THE SHARE SENTENCES AND THE PAIR'S GUARANTEE READ (written 12:48 UTC on 2026-12-14).**
+  - 1. SECURITY: SERVER-VEIL 32.
+    - (a) Its own permission check refused the merge of the join into the veil's lane at the first try, and it
+      stopped, rightly. The chair answered at 12:42 UTC that the unit ends. THAT ANSWER IS WITHDRAWN BY NAME: a repeat
+      of the merge ran in its container (the first failure after the refusal was a shallow clone, cured by fetching
+      the history), and its measure reached the chair at 12:46 UTC, before the answer reached the seat. The merge
+      stands in its checkout, uncommitted and unpushed: the join at `a8a9a9eb4e5812d1e02bf61496fc5876c54301c8`, no
+      conflict, the same five files both sides, the packets valid.
+    - (b) THE MEASURE, by message: each of the three cases is a premise, the joiner's word confirmed. THE SEAT'S
+      MEASURED WORD: NOTHING WITHHELD IS SERVED IN ANY OF THE THREE.
+    - (c) RULED, by message, the particulars in no file: two cases are re-aimed with their assertions unchanged,
+      signed as the seat proposed. The third has no re-aim that keeps its old premise, because a standing guarantee of
+      the lane ended that premise (N-123 point 1: A TIE WITH A WITHHELD END IS WITHHELD WHOLE). SIGNED BY THE CHAIR, a
+      kept stop ruled and no weakening: that case asserts the stronger standing guarantee instead (the makers' ties of
+      its kind are counted, at least ten in at least three records, and none is served), and its name says so; THE
+      FILE'S OWN GUARANTEE ASSERTION STAYS LETTER FOR LETTER and still runs over every served tie. One plant a case.
+    - (d) It builds the cure, proves it on the merged tree as N-141 point 1 (c) orders, and pushes THE MERGE WITH ITS
+      CURE IN ONE PUSH, or nothing. Where nothing is pushed before the owner's line, the unit is the next account's
+      first security seat, on a start file the pause's entry puts on the record.
+  - 2. THE JOIN. FIFTH JOIN 9's lane moved to `9d2a30fbe51b9695f095003572089652555f6094`; its report is awaited. NAMED
+    TO IT AS MERGE 43, where it closes whole: `lane/plain-last-2026-12-14` at
+    `a8ca838bf00020e8749de333cd0b3c63e6a320b7`.
+  - 3. THE PLAIN SURFACE. PLAIN LAST 3 IS CLOSED: `BUILT a8ca838bf00020e8749de333cd0b3c63e6a320b7`, idle, nothing
+    unpushed: do not message it. THE FIVE SHARE SENTENCES (`2eb8f3b5c`) ARE READ BY THE CHAIR against the signed
+    words, letter for letter: THEY STAND. The voice register fell to 21 rows and 22 lines. Held for the join's one
+    taking, not taken: the census's three slots, any stored sample page of the look's players' face,
+    `dossierWordsHold`. RULED, NOT BUILT, the next plain seat's with the curation panel's labels: the opt-in
+    checkbox's sentence on the Share to Gallery sheet follows the share note's two wordings ("the settlement as
+    simulated"; "Visitors see your narrated prose").
+  - 4. THE TITLES. NAMES PAIR 3 IS CLOSED AT ITS LINE: `BUILT 4efd997de9f21c723f72a97c501ed553b0beb650`, idle, nothing
+    unpushed: do not message it. Batch 4a: the rename list and the gallery's members list print the pair, the maker's
+    alone. THE GUARANTEE'S FILE `tests/security/officePairWithheld.test.jsx` AS IT STANDS AT THAT TIP IS READ BY THE
+    CHAIR WHOLE: IT STANDS (by execution over one born town of every culture at every size, the house veiled and
+    shown: the door in every face, the card on a reader's page, the twin, the printed dossier's entry, the house row,
+    the seat row; the maker's-alone surfaces listed in its head and not read). The seam's and the batches' code is
+    accepted on the seat's account and is not read line by line. THE LANE IS NOT NAMED TO THE JOINER: the pairing is
+    not whole (the other lists and tables, of which the tie rows reach a reader's page; the exports; speech; the
+    inputs of the AI); the next chair names it at the lane's close, reading only what the file gains after this tip.
+  - 5. THE HOUSES' NAMES. NAMES ROWS B 2 MADE THE MEETING OF THE TWO LANES ON THE SECOND LANE (`4869c6f2c5`, the lane
+    at `066dccefe281536daa6ffcb6ba71638382bb4058`): the first lane's `fb9a00235b06` merged by git's own merge, four
+    data files unioned cell by cell (36 Celtic-inspired cells and 44 Norse-inspired; 112 and 147 twins; 8 and 14 role
+    words), the Celtic-inspired Town walls taking the one shared set. On the merged tree 1,222 of 1,228 in the 36
+    files: the base's own 5, and `presumptionClasses` with 10 hits, each a Norse-inspired twin, red the same on the
+    first lane's own tip: NAMED for the next rows seat, a cure of words. THE SECOND LANE HOLDS THE ELEVEN CULTURES'
+    HOUSE NAMES. The Celtic-inspired list is read by the chair from its old beside new: on its account it stands; the
+    lines are not read one by one.
+  - 6. THE NAME FORMS.
+    - (a) NAME FORMS BUILD 10 IS CLOSED: `BUILT 7ae9263bb3c332c2c162544932977a86821794c1`, idle, nothing unpushed: do
+      not message it. OF THE EIGHT REDS THE LATIN-INSPIRED ROW MOVED, NONE REMAINS: the walker's second check as N-141
+      point 4 (e) rules it (`ca238c481`, one plant, the ceiling unmoved); the two cases on the record as saved before
+      the row (`7ae9263bb`, the assertions letter for letter).
+    - (b) NAME FORMS B 3 pushed the Greek-inspired row's first push and ended:
+      `84dbb44458883bfb4c778cbf35381376674ddb3e` (the pools as data with their guard: men 89, women 76, no shortfall;
+      20 kindreds; the weights tabled; no birth moved). The wiring is not begun: the first item of its RESUME PLAN.
+      NOT YET READ BY THE CHAIR.
+    - (c) NAME FORMS C 1's lane stands at `d067ed448bc3a8c889be4f72a9079e53b65f782a`: its STATE holds THE ROWS FOR THE
+      CHAIR'S RULING, 58 rows, each with its word, plain meaning, kind, ground and check. RULED NOW: the one row its
+      seat would strike leaves (a modern reader may take it for a fighter for a faith, N-8 point 4 (e)); the seat
+      names it in its STATE. THE ORDER FOR THE NEXT CHAIR, on the third and the fourth lanes alike: the chair rules
+      the rows; the owner is shown them; then a builder is seated to wire each row (N-141 point 4 (d) already rules
+      the part before the given name).
+  - 7. THE OWNER was sent his third list of old beside new at 12:45 UTC on 2026-12-14: the Norse- and Celtic-inspired
+    house names, the titles' pairs, the Latin- and Slavic-inspired people's names, the share sentences.
+  - 8. CORRECTED BY NAME, rule 29: my message to SERVER-VEIL 32 that withdraws the 12:42 answer is labelled 12:48 UTC;
+    the clock read 12:47.
+  - 9. THE COUNT: PLAIN LAST 3, NAMES PAIR 3, NAME FORMS BUILD 10 and NAME FORMS B 3 closed. SIX RUN: FIFTH JOIN 9,
+    JOIN CURES 10, SERVER-VEIL 32, NAMES ROWS B 2, NAME FORMS C 1, NAME FORMS D 1. NO PLACE IS FILLED ANEW: the line
+    the owner named in chat is near, and no job that is left is small enough to close before it (N-113 point 1 (a)).
