@@ -60,7 +60,7 @@ const P2_TOWNS = Object.freeze([
 ]);
 /** P1 'warm-cold': the three census towns where a warm tie stood beside an enemy's at 8aef8e7d46 (the pairs named) */
 const WARM_COLD_TOWNS = Object.freeze([
-  ['r2r-hamlet-15', 'Otgonbayar Ongut|Üljeytü Merkit'],
+  ['r2r-hamlet-15', 'Qabul|Möge the Clever'], // RE-AIMED 2026-12-14 by NAME FORMS C 4: the same two cards by id (npc_peat_cutter, npc_lord_s_steward) under the Steppe-inspired row (was "Otgonbayar Ongut|Üljeytü Merkit")
   ['r2r-village-11', 'Ekaterina Kozlov|Nikoleta Komarov'],
   // the lit birth's value (the flip, 2026-11-23, CLOSE-5 F-SEAT): the town's ties moved and the base's pair (Dáirine
   // Flaherty|Emmet O'Meara) holds none lit; the town's one pair of two ties lit is this one, a lifelong teacher's (warm) first

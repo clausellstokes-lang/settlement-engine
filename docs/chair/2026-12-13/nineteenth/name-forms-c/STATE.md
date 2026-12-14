@@ -705,31 +705,65 @@ hold it to a noble power; the chair's to order.
 | metropolis | the senior charter master | Solongo Budaad | Kököchin of the Barlas |
 | metropolis | the exchange master | Erdenebayar Noyakin | Abishqa son of Belgütei |
 
-### THE MOVED REDS (20 holder files run by name, base `61df4752` beside the tree): 23 red at the base, the base's own; 9 NEW
+### THE MOVED REDS (20 holder files run by name, base `61df4752` beside the tree): 23 red at the base, the base's own; 9 NEW, each resting on a Steppe-inspired born name (every town below is Steppe-inspired at base and tree, probed)
 
-Held for the next commit, each to be cured on the same card by id (N-132 point 2 (a), N-137 point 3): `bar4PeopleKinds` (a)
-warm-cold; `bar3PeopleTies` KEEP r2r-town-20 ("Maghan Urgench took Toghan Tayichi'ud in ..."); `bar2People2Trade` r2r-hamlet-41
-("Kadan Kereit and Mönkhzul Borjigin ..."); `styledTitleOnRows` r2r-town-19 ("Bayarmaa Mangghud"); `nameHoldsItsRole` the PDF's
-headline (V dp-city-21); `personRenameReachesSentences` four cases (V dp-city-21 twice, the DM-edited home, the shared page).
+| file | case | what moved (by id) | state |
+|---|---|---|---|
+| `styledTitleOnRows` | r2r-town-19 "Bayarmaa Mangghud" is "the abbess" | npc_monastery_or_friary, the same abbess, now "Günji daughter of Belgütei" | CURED: the name pin re-aimed to the same card (N-96 (a)) |
+| `bar4PeopleKinds` | (a) warm-cold, r2r-hamlet-15 "Otgonbayar Ongut\|Üljeytü Merkit" | npc_peat_cutter and npc_lord_s_steward, the same two respect ties, now "Qabul" and "Möge the Clever" | CURED: the pair's names re-aimed to the same cards (N-96 (a)) |
+| `bar3PeopleTies` | KEEP r2r-town-20 "Maghan Urgench took Toghan Tayichi'ud in as an apprentice and taught them the trade" | npc_town_watch and npc_warden_s_lodge, the same mentor tie, its line re-drawn by name to another variant ("still uses ... methods"): no trade line prints there | HELD: RE-PICK BY THE PREMISE, the file's own rule (the lowest r2r-town whose mentor tie prints the trade line on a pair whose trades are known and shared, `pairTradeKnown`, `pairSharesTrade`) |
+| `bar2People2Trade` | r2r-hamlet-41, the rivals' twin "Kadan Kereit and Mönkhzul Borjigin are rivals, and neither gives the other ground." | npc_fisher_s_landing and npc_adventurers_charter_hall, the same rival tie, re-drawn by name ("are rivals for the same patron's favour") | HELD: RE-PICK BY THE PREMISE, the file's own rule (a hamlet whose rival pair shares no trade and prints the twin) |
+| `nameHoldsItsRole` | the PDF's headline (V dp-city-21) | the premise was a bracketed namesake, "Senggum Chagatai (the senior guild master)"; the row draws no whole name twice, so no bracket | HELD: THE RECORD AS SAVED BEFORE THE ROW (N-137 point 3 (a)), as the file's own `savedBeforeD4V78` and C 3's `savedBeforeArabicT297` are made |
+| `personRenameReachesSentences` | V dp-city-21 a bracketed name; the Library's immutable form; the DM-edited home; the shared page's projection | the same premise (`personOf('V')`) | HELD: the same saved record, one helper for the five |
+
+MEASURED FOR THE FIVE OF V dp-city-21: NO RE-PICK STANDS. Over dp-city-0 to 119 at `V_CONFIG` on the tree, one birth's seat holder bears a
+bracketed name: dp-city-78 (Mesoamerican-inspired), already the file's own saved record, and its headline does not name him. So the saved
+record of dp-city-21 at `61df4752` is the cure: the seat holder's two namesake cards by id with their names, and every string the five
+cases read that names them, as that birth held them.
+
+THE BASE'S 23 REDS' FAILURE TEXTS ARE NOT YET COMPARED base beside tree (C 3 found moved assertions inside cases red at the base): owed.
+
+### SIGNED BY THE SEAT (N-96), THE MOVED REDS
+
+| file | old | new | cause |
+|---|---|---|---|
+| `styledTitleOnRows.test.js` | r2r-town-19 "Bayarmaa Mangghud" | "Günji daughter of Belgütei" | the same card by id, the same role |
+| `bar4PeopleKinds.test.js` | r2r-hamlet-15 "Otgonbayar Ongut\|Üljeytü Merkit" | "Qabul\|Möge the Clever" | the same two cards by id, the same two ties |
 
 ## RESUME PLAN (NAME FORMS C 4's, current: a successor on another account starts here alone)
 
 The lane stands at its tip by name. Read COMMON-TWENTIETH, the start file C-4 (and what it takes by pointer), this STATE's C 2 to C 4
 parts, and every chair's entry newer than T-12 naming this lane. Scratch is lost: the worktree and the probe are made as C 2's RESUME
-PLAN says. THE HOLDER FILES: the 12 test files that match a name of today's Steppe-inspired shape (a given name of
+PLAN says (a probe test file outside the repository importing the tree by a root path it is handed; its config `mergeConfig` of the
+tree's `vite.config.js`, then `test.include` the probe alone, `test.setupFiles` emptied, `test.dir` the probe's folder; births
+`nfc2-` as C 2 made them, `r2r-` by `birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType })` with the files' own `DIALS`, `dp-city-` by
+`birthConfig(V_CONFIG)`). THE HOLDER FILES: the 12 test files that match a name of today's Steppe-inspired shape (a given name of
 `NAMING_DATA.steppe` with one of its surnames) with C 2's and C 3's eight (`personRenameAiCopyBar`, `personRenameAiCopyServerBar`,
-`personRenameGuard`, `tailCrisisBatch3`, `personRenameHeldForms`, `seatHolderCard`, `bar3People2Rows`, `tailTies2Batch1`): 20.
-1. THE ROW IS WIRED AND PUSHED (this commit).
-2. THE NINE MOVED REDS above, each on the same card by id, each checked first to rest on a Steppe-inspired born name (a red that rests
-   on none is a STOP); and the base's 23 reds' failure texts compared base beside tree (C 3 found moved assertions inside cases red at
-   the base). Signed by the seat and listed. THE RENAME BARS' EXACT COUNT IS HELD for the joined tree.
-3. THE CLOSE: STATE whole, FOR THE ONE WHO MERGES current.
+`personRenameGuard`, `tailCrisisBatch3`, `personRenameHeldForms`, `seatHolderCard`, `bar3People2Rows`, `tailTies2Batch1`): 20. At
+`61df4752` 23 red, the base's own.
+1. THE ROW IS WIRED AND PUSHED (`8b900f2666ba`); TWO MOVED REDS CURED (this commit).
+2. THE SEVEN LEFT, as the table above routes each: `bar3PeopleTies` KEEP r2r-town-20 and `bar2People2Trade` r2r-hamlet-41 re-picked by
+   each file's own premise (scan r2r seeds, the file's own predicate, never the line's words); the five of V dp-city-21 by one saved
+   record of dp-city-21 at `61df4752` (no re-pick stands, measured above). A red that rests on no Steppe-inspired born name is a STOP.
+3. THEN the base's 23 reds' failure texts base beside tree, each moved assertion re-pinned to the same card (C 3's finding).
+4. THE CLOSE: STATE whole. THE RENAME BARS' EXACT COUNT IS HELD for the joined tree.
 
 ## FOR THE ONE WHO MERGES THE LANES (NAME FORMS C 4)
 
 - FILES OUTSIDE DOCS CHANGED BY THIS SEAT: `src/data/people/nameFormPoolsSteppe.js` (`STEPPE_POOLS`, one import),
   `src/data/people/nameFormRows.js` (one import, the row `steppe`, its line, the kind `clan`), `src/data/people/nameForms.js` (the
-  row `steppe`; the key `kin` in the type), `src/data/people/nameParts.js` (THE HUNK, above), `src/generators/people/nameMaker.js` (one
-  line in `makeName`; the function `steppeName`); `tests/generators/people/nameRowsSteppe.test.js` (10 cases).
-- THE TWO "of the" DECLARATIONS stand together (above): the second lane's particle with `after: 'father'`, this lane's `kin`.
-- PINS MOVED: none yet (the moved reds are the next commit's).
+  row `steppe`; the key `kin` in the type), `src/data/people/nameParts.js` (THE HUNK: lines 15, 47, 53, 61, 105 to 107),
+  `src/generators/people/nameMaker.js` (one line in `makeName`; the function `steppeName`); tests `nameRowsSteppe.test.js` (10
+  cases), `styledTitleOnRows.test.js` (one pin), `bar4PeopleKinds.test.js` (one row).
+- THE TWO "of the" DECLARATIONS stand together: the second lane's particle with `after: 'father'` (read only inside a father's second
+  part) and this lane's `kin` (read whole before the particle step, only where the rest of the name is "of the" and a declared clan).
+  A Steppe-inspired name never holds "of the" after a father's particle, and no Greek-inspired kindred is a clan, so they never meet.
+  Note: the reader keeps one particle per word string (`closedSetsOf`, a Map by words); this lane adds no "of the" particle, so the
+  second lane's stands alone there.
+- PINS MOVED: the two above, each a name on the same card by id. THE RENAME BARS' EXACT COUNT IS HELD.
+
+## THE CLOSE (NAME FORMS C 4)
+
+`NAME FORMS C 4 BUILT`: the Steppe-inspired row wired and pushed (`8b900f2666ba`); two of its nine moved reds cured on the same cards
+(the close's commit); seven held with their routes (RESUME PLAN point 2), since this seat's line could not hold a saved record and two
+re-picks. Nothing unpushed at the close.

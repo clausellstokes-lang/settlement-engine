@@ -74,9 +74,9 @@ describe('COHERENCE-POWERS-8 R2 · a woman\'s row agrees with her card', () => {
     // title ("the lady"); the face she holds ("the lord") stays on her card's `institution.title`
     for (const [c, word] of mine) { expect(c.institution.title).toBe('the lord'); expect(c.role).toBe('the lady'); expect(word).toBe('the lady'); }
   }, 60000);
-  it('r2r-town-19: Bayarmaa Mangghud is "the abbess"; r2r-city-3: Kleonike Kamytzes is "the senior abbess"', async () => {
+  it('r2r-town-19: Günji daughter of Belgütei is "the abbess"; r2r-city-3: Kleonike Kamytzes is "the senior abbess"', async () => {
     await loadGenerationLawPayloads();
-    const a = ends(born('r2r-town-19')).filter(([c]) => c.name === 'Bayarmaa Mangghud');
+    const a = ends(born('r2r-town-19')).filter(([c]) => c.name === 'Günji daughter of Belgütei'); // RE-AIMED 2026-12-14 by NAME FORMS C 4: the same card by id (npc_monastery_or_friary) under the Steppe-inspired row (was "Bayarmaa Mangghud")
     const b = ends(born('r2r-city-3')).filter(([c]) => c.name === 'Kleonike Kamytzes'); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
     expect(a.length).toBeGreaterThan(0);
     expect(b.length).toBeGreaterThan(0);
