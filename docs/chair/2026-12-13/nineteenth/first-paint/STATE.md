@@ -1,3 +1,78 @@
+# FIRST PAINT 2: STATE
+
+A builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the successor of FIRST PAINT 1 on
+`lane/first-paint-2026-12-14`. Seated at 06:57 UTC on 2026-12-14 at the lane's tip `0a9f842d3895b5d312e2bc7d9743c1d02ff5d791`
+(read by name, equal to the checkout). The start file: `docs/chair/2026-12-13/nineteenth/prompts/START-FIRST-PAINT-2.txt` on the
+chair's record at `76a249eb0466b15af256a0751eb029e95f28f900` (sha256
+`c23a765731696519b18369736e9611cbf9a5b114f2f7aef1306b3acae83a1f72`, matched). FIRST PAINT 1's STATE follows this section whole.
+
+## UNIT 1, THE BASE (06:58 UTC)
+
+The lane's tip read by name: `0a9f842d3895b5d312e2bc7d9743c1d02ff5d791`, equal to HEAD. `npm ci`: exit 0. The base's figures
+are FIRST PAINT 1's (COMMON point 16 (d)), not run again. The three push gates run in the hook at this lane's first push.
+
+## UNIT 2, THE LANE MEETS THE JOIN ONCE (06:59 UTC), AND THE MEASURE (07:03 UTC), written before any line moves
+
+THE MERGE: `lane/fifth-join-2026-12-13` read by name at 06:59 UTC stood at `fcc8d6a967bbfed5b872cfe0b98260da370161fd`
+(merge 26, the plain rest's lane, above merges 24 and 25), merged once, no conflict, in a commit of its own (`ce846cca9`).
+The hook's packet validator passed on the staged manifest: no row was added. The merged tree equals the join's tip but for
+this file.
+
+THE MEASURE, on the merged tree (one `npm run build`; the first page by `tests/build/vendorPdfLazy.test.js`'s three
+functions copied letter for letter into a scratch script; the module edges from a build report: a scratch config outside
+the repository that imports the repository's config whole and adds one plugin writing every chunk's modules and Rollup's
+`getModuleInfo().importedIds` and `importers`):
+
+- THE BOOT'S SMOKE CASE (`node --max-old-space-size=6144 scripts/boot-smoke.mjs --dist dist`): FAIL. Stage 1: 9,980 static
+  chunk edges, a CYCLE of 4 chunks (coherence-lazy > engine-core, fortune-merits, data-lazy; data-lazy > engine-core;
+  engine-core > coherence-lazy; fortune-merits > data-lazy). Stage 2: 158 of 620 chunks initialised, "Cannot access 'Oc'
+  before initialization" at coherence-lazy. Stage 3: the shell does not mount. The joiner's report stands.
+- THE EDGE GUARD (`tests/architecture/engineCoreLazyEdge.test.js`, by name): 2 failed, 1 passed, on exactly three edges:
+  `display/churchLinesElsewhere.js -> facts/factsOf.js [coherence-lazy]`, `display/churchLinesElsewhere.js ->
+  resolveCulture.js [coherence-lazy]`, `display/churchWordCultures.js -> resolveCulture.js [coherence-lazy]`.
+- EVERY STATIC MODULE EDGE FROM A CHUNK OF THE FIRST PAGE INTO A LAZY CHUNK (the build report): the same three, all out of
+  `engine-core`, and no other.
+- WHERE THE TWO FILES RIDE, AND WHO IMPORTS THEM. Both ride `engine-core`. `churchLinesElsewhere.js` has 34 importers: 33 in
+  lazy chunks (the tabs, the PDF, the dossier, the voices, coherence-lazy itself) and ONE in `engine-core`:
+  `display/institutionDisplayNameShown.js`. `churchWordCultures.js` has three: `chainNeedShown.js` (EconomicsTab, lazy),
+  `institutionDescShown.js` (lazy) and `churchLinesElsewhere.js` (engine-core). `institutionDisplayNameShown.js` has 29
+  importers, every one in a lazy chunk.
+- IS ANY OF THEM ON THE FIRST PAGE BY ITS OWN READING? The module-level static closure of the entry chunk's own modules
+  (Rollup's `importedIds`) reaches NONE of `churchLinesElsewhere.js`, `churchWordCultures.js`,
+  `institutionDisplayNameShown.js`, `resolveCulture.js` or `facts/factsOf.js`. All three ride `engine-core` only through
+  the config's derivation (a generator's domain imports, walked). The upstream set inside `engine-core` is exactly those three
+  modules: no other module of the eager chunks imports any of them.
+- THEIR LAZY IMPORTERS AND `coherence-lazy`: of the 35 chunks that hold an importer of the three, 32 already import
+  `coherence-lazy` statically; three do not today (`playersFeedAtRest`, `InstitutionLink`, `institutionSentenceNoun`), and each
+  of those reaches `facts/factsOf.js` and `resolveCulture.js` through these modules at the source, so each needs
+  `coherence-lazy` whichever chunk the three ride.
+
+THE FIRST PAGE BY CHUNK, the merged tree (raw / gzip / Brotli):
+
+| chunk | before merge 15 (`b595eb48f196`) | FIRST PAINT 1's tip (`0a9f842d3895`) | the merged tree (`ce846cca9`) |
+|---|---|---|---|
+| index (the entry) | 491,151 / 156,871 / 130,157 | 495,305 / 158,294 / 131,160 | 495,870 / 158,269 / 131,126 |
+| engine-core | 341,930 / 110,286 / 92,573 | 346,595 / 111,760 / 93,929 | 355,983 / 114,768 / 96,168 |
+| data | 165,465 / 49,750 / 40,801 | 240,790 / 66,817 / 54,737 | 399,287 / 115,059 / 90,731 |
+| vendor-react | 193,176 / 60,454 / 52,076 | 193,176 / 60,454 / 52,076 | 193,176 / 60,454 / 52,076 |
+| vendor-state | 17,046 / 7,106 / 6,420 | 17,046 / 7,106 / 6,420 | 17,046 / 7,106 / 6,420 |
+| kernel | 5,648 / 2,837 / 2,563 | 5,648 / 2,837 / 2,563 | 5,648 / 2,837 / 2,563 |
+| content-identity | 5,362 / 2,610 / 2,244 | 5,362 / 2,610 / 2,244 | 5,362 / 2,610 / 2,244 |
+| vendor-icons | 3,579 / 1,472 / 1,319 | 3,579 / 1,472 / 1,319 | 3,579 / 1,472 / 1,319 |
+| coherence-lazy | | | 334,081 / 113,689 / 96,138 |
+| data-lazy | | | 1,908,583 / 484,514 / 382,011 |
+| fortune-merits | | | 2,287 / 1,104 / 999 |
+| fortune-law | | | 1,850 / 834 / 734 |
+| **total** | **8: 1,223,357 / 391,386 / 328,153** | **8: 1,307,501 / 411,350 / 344,448** | **12: 3,722,752 / 1,062,716 / 862,529** |
+
+THE READING THIS POINTS TO: (a), PLACEMENT. No module the first page reaches imports the two files; their one importer on an
+eager chunk, `institutionDisplayNameShown.js`, is itself reached by no module of the first page and has no eager importer.
+So the three ride `coherence-lazy` beside `resolveCulture.js` and `facts/factsOf.js`, the modules they read, by the config's
+own convention (FIRSTPAINT2_LAZY_DOMAIN: excised from the derived grouping and pinned, never left unpinned); no source line
+moves, and neither file of the house names' lane is touched. `institutionDisplayNameShown.js` is not one of the two files:
+it rides with them because it imports `churchLinesElsewhere.js`, and left in `engine-core` it would be the next
+`engine-core -> coherence-lazy` edge (named under SIGNED BY THE SEAT).
+
 # FIRST PAINT 1: STATE
 
 A builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB). The lane:
