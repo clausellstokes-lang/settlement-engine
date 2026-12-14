@@ -89,13 +89,30 @@ maker presses again (as built); (b) THE CONTROL NEVER SAYS MORE THAN IS TRUE: it
 drawn, never from a mark of its own, AND HAS A THIRD STATE WHERE SOME ARE LIFTED AND SOME NOT; (c) its word stays "Debts and
 leverage", no instruction beside it.
 BUILT: `tieClassSwitch.js :: tieClassSwitchOf` gives `hidden` (every tie of the class hidden) and `mixed` (some lifted, some
-not); a press from either lifts every one, a press when all are shown hides them all again. `CurateMode.jsx`: the eye draws
+not); as first built a press from either lifted every one: SUPERSEDED BY UNIT 1c below. `CurateMode.jsx`: the eye draws
 the third state ("Some shown", `aria-pressed="mixed"`, its press named "Show ...") and its note "Some shown, by you".
 THE ARM (in `tieClassSwitch.pglite.test.jsx`, cases S4 and the curate screen): RED FIRST, 2 of 2 (the control read "Hidden"
 while a tie was shown); GREEN, the file 4 of 4. PLANT: the third state out (`mixed` always false): 2 red; restored,
 `tieClassSwitch.js` `05da8254b2d76fbbfbfb1cd453a0e9031ac85524b32bf5a0ebcf4ed59f3ce888`. eslint exit 0; every test naming
 `ManageGallery`, `CurateMode`, `curateModelFor` or `CurateEye` outside the pglite files, with the edge and voice guards: 8
 files, 163 of 163.
+
+## UNIT 1c, A PRESS FROM THE THIRD STATE HIDES THEM ALL (its own commit; CONFIRMED; written 2026-12-14 18:01 UTC)
+
+THE CHAIR'S RULING by message (after 17:56 UTC; unit 1 and 1b read line by line and standing): (a) the third state, its words
+signed: the button "Some shown", the note "Some shown, by you"; (b) A PRESS FROM THE THIRD STATE HIDES THEM ALL AGAIN (the safer
+side): every address of the class cleared; only where every one is hidden does a press lift every one; (c) red first, the
+row's words in all three states and the deltas a press writes from each, one plant; and (its message of 16:29 UTC, (e)) one
+case more: a tie born after the press stays hidden on the page and on the served copy, and the control does not read as on.
+BUILT: `tieClassSwitch.js :: toggleTieClass` lifts only from `hidden`; from `mixed`, as from all shown, it clears every address
+of the class. `CurateMode.jsx`: the third state's press is named "Hide ..." (it hides).
+THE ARM (`tieClassSwitch.pglite.test.jsx`, S4 and the curate screen): the three states' words ("Hidden" with "Hidden from
+visitors, by default"; "Shown" with "Shown, by you"; "Some shown", `aria-pressed="mixed"`, with "Some shown, by you") and the
+deltas a press writes from each (all hidden: every address lifted; all shown: none; the third state: none, every other delta
+kept); the tie born later (chain and page serve it hidden; the control reads the third state, not on). RED FIRST 2 of 2;
+GREEN 4 of 4. PLANT (the press from the third state lifts again): 2 red; restored, `tieClassSwitch.js`
+`5eb16fc2ea1fd2e0f0b710462abc80d3059d7107a5a54aff6e6c34591785095f`. eslint exit 0; the 8 curate readers with the edge and
+voice guards 163 of 163.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -139,10 +156,12 @@ the maker lifts its house; the dead wrong made liftable as they stand; the rumor
 | UNIT 1 | BUILT, pushed with this file |
 | UNIT 1b | BUILT, pushed with this file |
 | THE THIRD STATE (T-2 point 4 (b)) | BUILT, pushed with this file |
-| THE VEIL'S PROOFS WHOLE OVER 217's (22) | NOT STARTED BY THIS SEAT, by its reading of T-6 point 4 (a) (the veil's lane merges this lane at the tip the chair names, numbers its own file after it, and the proofs whole run once over both changes together); said to the chair by message, its to overrule. IF THE CHAIR RULES THEM THIS LANE'S: base `becc57644ed6`, tip this lane's tip; base `becc57644ed6`, tip this push; by the veil's STATE (`docs/chair/2026-12-05/sixteenth/server-veil/STATE.md`, SERVER-VEIL 31's THE PROOFS): `measure/gen-records.mjs` lane and reader records, `measure/jobs.sh base tip`, `compare.py`, `fieldcompare.py`, `deepcheck.py`, the owner's table by `catalog.mjs`, the cost arm. What differs is counted town by town and field by field; the cost arm's pin does not move |
+| UNIT 1c (the chair's ruling after 17:56 UTC) | BUILT, pushed with this file |
+| THE VEIL'S PROOFS WHOLE OVER 217's (22) | THIS LANE'S, by the chair's message after 17:56 UTC (point 5: "as your start file orders, one line before you start them"); NOT YET RUN: say one line to the chair, then: base `becc57644ed6`, tip this lane's tip; base `becc57644ed6`, tip this push; by the veil's STATE (`docs/chair/2026-12-05/sixteenth/server-veil/STATE.md`, SERVER-VEIL 31's THE PROOFS): `measure/gen-records.mjs` lane and reader records, `measure/jobs.sh base tip`, `compare.py`, `fieldcompare.py`, `deepcheck.py`, the owner's table by `catalog.mjs`, the cost arm. What differs is counted town by town and field by field; the cost arm's pin does not move |
 | UNIT 2 | after the proofs start: the lines' site in the composer (C1, C4b, C5's draw), the reader's branch of `CardRoots`, the two eyes "Origin" and "Marriage" |
+| UNIT 2, THE CHAIR'S GUARANTEES (message after 17:56 UTC, point 3), each with its arm red first | A LINE IS COMPOSED ONLY FOR A PERSON THE READERS' RECORD HOLDS. A BOND'S LINE THAT NAMES A PERSON THE READERS' RECORD DOES NOT HOLD IS NOT COMPOSED. EVERY PERSON A BOND'S LINE NAMES STANDS IN THE ENTRY'S OWN LIST OF THE NAMED (`with`). The unit's message says, by count over the 528 towns, how many bond's lines the second withholds. One line to the chair at each push: tip and context |
 | UNIT 2 FIRST STEP | the composer's site `people:lines` in `PUBLIC_PROSE_SITES` (`publicProseCompose.js`) by `rootsLineOf` and `bondLineOf` on the maker's record, entry `{ id, roots, bond, with }`; C1's cut by the veil bit (`cardInstitutionVeilOf`), C4b (`isVeiledPower` under a posting why), C5's keyed draw (one tuning value, about one in five, on the town's key and the person's id alone); the reader's branch of `CardRoots` (`CardVoice.jsx`) through `publicProseOf(record, 'people:lines')`; the eyes: `curateModelFor`'s `valueOf` reads the line from the site by the card's id, `FIELD_LABELS` gains "Origin" and "Marriage". Measure C5, C6, C7 again first, by message alone. Red first, one plant a cut |
-| UNIT 3 | NAMED BY THE CHAIR (T-6 point 2 (e)): `lane/rumors-redesign-2026-12-14` at `c75489fad57ded29ca41e8f23faf819872b05768`; its predicate is the one judge (`rumorWords.js`; it reads the town's own rumor by its id and fails closed); RULE (k) read by its guarantee: A LIFTED RUMOR NAMES NOTHING THE PAGE WITHHOLDS. Merge that sha into this lane by git's own merge (a conflict is a STOP) AFTER UNIT 2, and build unit 3 once on it. Read T-6 and newer entries whole first |
+| UNIT 3 | NAMED BY THE CHAIR (T-6 point 2 (e)): `lane/rumors-redesign-2026-12-14` at `c75489fad57ded29ca41e8f23faf819872b05768`; its predicate is the one judge (`rumorWords.js`; it reads the town's own rumor by its id and fails closed); RULE (k) read by its guarantee: A LIFTED RUMOR NAMES NOTHING THE PAGE WITHHOLDS. Merge THAT SHA, not the lane's tip, into this lane by git's own merge (a conflict is a STOP) once UNIT 2 IS PUSHED; read that lane's STATE section FOR THE PLAYERS' GAIN'S BUILDER; the predicate is `rumorWords.js :: rumorLiftable(settlement, rumorId)`; the judge at the save refuses a lift where anything the rumor names (each person, each power, a trouble, the house where it is heard) is withheld by the page, or where it meets a field or subject it does not know; build on the predicate alone, naming no subject of its own, and build unit 3 once on it. Read T-6 and newer entries whole first |
 A successor on another account, holding none of this seat's messages: read COMMON-TWENTIETH, the start file and its pointer,
 this file; fetch the record and read the chair's entries newer than 2026-12-14 15:57 UTC that name this seat or lane; take this
 STATE's base figures as its own (N-96 (d)); remake the 528 towns by the measure's recipe if a unit needs them (about 90 s);

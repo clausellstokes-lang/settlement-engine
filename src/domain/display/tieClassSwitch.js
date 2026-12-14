@@ -24,7 +24,9 @@ function classAddressesOf(payload) {
 /**
  * The control as the curate screen draws it, or null where the copy carries no tie of the class. It never says more than
  * is true (T-2 point 4 (b)): its state is read from the ties themselves each time it is drawn, never from a mark of its own:
- * `hidden` where every such tie is hidden, `mixed` where some are lifted and some not; a press from either lifts every one.
+ * `hidden` where every such tie is hidden, `mixed` where some are lifted and some not. Only where every one is hidden does a
+ * press lift every one; from the third state, as where every one is shown, a press hides them all again (the chair's ruling
+ * of 2026-12-14 17:56 UTC, unit 1c: the safer side).
  * @param {unknown} payload galleryPayloadFor's output (before the veil)
  * @param {ReadonlyArray<{ address: string, hidden: boolean }>|null|undefined} deltas
  */
@@ -37,8 +39,8 @@ export function tieClassSwitchOf(payload, deltas) {
 }
 
 /**
- * Press the control: where any tie of the class is hidden, every one is lifted by its own address; where none is, every
- * such address is cleared, and the default hides them all again. Every other delta is kept as it was.
+ * Press the control: where every tie of the class is hidden, every one is lifted by its own address; otherwise every such
+ * address is cleared, and the default hides them all again. Every other delta is kept as it was.
  * @param {ReadonlyArray<{ address: string, hidden: boolean }>|null|undefined} deltas
  * @param {unknown} payload galleryPayloadFor's output (before the veil)
  * @returns {Array<{ address: string, hidden: boolean }>}
@@ -46,6 +48,5 @@ export function tieClassSwitchOf(payload, deltas) {
 export function toggleTieClass(deltas, payload) {
   const addresses = new Set(classAddressesOf(payload));
   const rest = clampVeilDeltas(deltas).filter((d) => !addresses.has(d.address));
-  const now = tieClassSwitchOf(payload, deltas);
-  return now?.hidden || now?.mixed ? [...rest, ...[...addresses].map((address) => ({ address, hidden: false }))] : rest;
+  return tieClassSwitchOf(payload, deltas)?.hidden ? [...rest, ...[...addresses].map((address) => ({ address, hidden: false }))] : rest;
 }

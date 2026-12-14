@@ -124,14 +124,21 @@ describe('THE ONE SWITCH: every tie of debt or of leverage lifted at once and hi
 
   it('S4 and the twin: it writes each such tie\'s own address alone and keeps every other delta; the client module and the page answer as the chain', async () => {
     const other = { address: 'field:npc:npc_1:personality', hidden: true };
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
     expect(toggleTieClass([other], PAYLOAD()), 'pressed').toEqual([other, ...['u1', 'u2'].map((id) => ({ address: `card:relationship:${id}`, hidden: false }))]);
     expect(toggleTieClass(toggleTieClass([other], PAYLOAD()), PAYLOAD()), 'pressed again').toEqual([other]);
     expect(tieClassSwitchOf(PAYLOAD(), []), 'the control by default').toEqual({ address: TIE_CLASS_SWITCH, label: 'Debts and leverage', hidden: true, mixed: false, defaultHidden: true });
     expect(tieClassSwitchOf(PAYLOAD(), ON()), 'the control pressed').toMatchObject({ hidden: false, mixed: false });
-    // T-2 point 4 (b): THE CONTROL NEVER SAYS MORE THAN IS TRUE: a third state where some are lifted and some not; a press there lifts every one
+    // T-2 point 4 (b): THE CONTROL NEVER SAYS MORE THAN IS TRUE: a third state where some are lifted and some not; a press there
+    // hides them all again (the chair's ruling of 17:56 UTC, unit 1c: every address of the class cleared, every other delta kept)
     expect(tieClassSwitchOf(PAYLOAD(), EYE_AFTER()), 'some lifted, some not').toMatchObject({ hidden: false, mixed: true });
-    expect(toggleTieClass(EYE_AFTER(), PAYLOAD()), 'pressed from the third state').toEqual(ON());
-    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    expect(toggleTieClass([other, ...EYE_AFTER()], PAYLOAD()), 'pressed from the third state').toEqual([other]);
+    // a tie born after the press stays hidden on the page and on the served copy, and the control does not read as on
+    const later = { ...STOWN(), relationships: [...STOWN().relationships, tie('u6', 'npc_1', 'npc_2', 'debtor_creditor', 'Outstanding Debt')] };
+    const lov = writeShareVeil({}, ON());
+    const lchain = await sql('select public._gallery_veil_fields(public._gallery_sanitize_public_json($1::jsonb), $1::jsonb, $2::jsonb, false) as r', [JSON.stringify(later), JSON.stringify(lov)]);
+    expect([tiesOf(lchain), tiesOf(projectShareVeil(toPublicSafe(clone(later)), lov))], 'born later: chain, page').toEqual([['u1', 'u2', 'u3', 'u4'], ['u1', 'u2', 'u3', 'u4']]);
+    expect(tieClassSwitchOf(galleryPayloadFor(later, { shareDm: false }), ON()), 'born later: the control').toMatchObject({ hidden: false, mixed: true });
     for (const [deltas, want] of [[[], ['u3', 'u4']], [ON(), ['u1', 'u2', 'u3', 'u4']], [OFF(), ['u3', 'u4']], [EYE_AFTER(), ['u1', 'u3', 'u4']]]) {
       const rec = STOWN(); const ov = writeShareVeil({}, deltas);
       const chainOut = await sql('select public._gallery_veil_fields(public._gallery_sanitize_public_json($1::jsonb), $1::jsonb, $2::jsonb, false) as r', [JSON.stringify(rec), JSON.stringify(ov)]);
@@ -146,14 +153,24 @@ describe('THE ONE SWITCH: every tie of debt or of leverage lifted at once and hi
     render(<CurateMode payload={PAYLOAD()} deltas={[]} onDone={(d) => { done = d; }} onCancel={() => {}} />);
     expect(screen.getByText('Debts and leverage, for everyone')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Show Debts and leverage, for everyone' }).textContent).toBe('Hidden');
+    expect(screen.getAllByText('Hidden from visitors, by default').length, 'hidden: its note').toBeGreaterThan(0);
     fireEvent.click(screen.getByRole('button', { name: 'Show Debts and leverage, for everyone' }));
     fireEvent.click(screen.getByRole('button', { name: 'Done' }));
     expect(done).toEqual(['u1', 'u2'].map((id) => ({ address: `card:relationship:${id}`, hidden: false })));
     cleanup();
-    render(<CurateMode payload={PAYLOAD()} deltas={EYE_AFTER()} onDone={() => {}} onCancel={() => {}} />);
-    const third = screen.getByRole('button', { name: 'Show Debts and leverage, for everyone' });
+    render(<CurateMode payload={PAYLOAD()} deltas={ON()} onDone={(d) => { done = d; }} onCancel={() => {}} />);
+    const on = screen.getByRole('button', { name: 'Hide Debts and leverage, for everyone' });
+    expect([on.textContent, on.getAttribute('aria-pressed')], 'every one shown').toEqual(['Shown', 'false']);
+    expect(screen.getAllByText('Shown, by you').length, 'shown: its note').toBeGreaterThan(0);
+    fireEvent.click(on); fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(done, 'pressed when every one is shown').toEqual([]);
+    cleanup();
+    render(<CurateMode payload={PAYLOAD()} deltas={EYE_AFTER()} onDone={(d) => { done = d; }} onCancel={() => {}} />);
+    const third = screen.getByRole('button', { name: 'Hide Debts and leverage, for everyone' });
     expect([third.textContent, third.getAttribute('aria-pressed')], 'the third state').toEqual(['Some shown', 'mixed']);
     expect(screen.getByText('Some shown, by you')).toBeTruthy();
+    fireEvent.click(third); fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+    expect(done, 'pressed from the third state').toEqual([]);
     cleanup();
   });
 });
