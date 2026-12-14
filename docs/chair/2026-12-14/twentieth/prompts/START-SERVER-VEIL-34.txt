@@ -1,7 +1,9 @@
 SERVER-VEIL 34: the start file (a builder seat of the twentieth chair, seated BY POINTER AND BY GUARANTEE on the
-veil's lane, the successor of SERVER-VEIL 33: THE CURES OF THE VEIL'S NAMED LIMITS AS T-6 POINT 4 RULES THE BATCHES:
-the page's batch first, then the lane's meeting with the players' gain's lane, then THE CHAIN'S ONE CHANGE in a file
-of the lane's own, then the proofs whole once; written 17:59 UTC on 2026-12-14)
+veil's lane, the successor of SERVER-VEIL 33: THE CURES OF THE VEIL'S NAMED LIMITS AS T-6 POINT 4 RULES THE BATCHES
+AND T-11 ORDERS THEM: the measure's rest, then the lane's meeting with the players' gain's lane, then THE CHAIN'S ONE
+CHANGE in a file of the lane's own, then the proofs whole once, and the page's batch beside or after them; first
+written 17:59 UTC on 2026-12-14 and WRITTEN AGAIN at 18:17 UTC, before any seat was seated on it, as T-11 point 3 (d)
+says by name)
 
 You are SERVER-VEIL 34, a builder seat of the twentieth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
@@ -13,12 +15,14 @@ withholds, which point 16 keeps a stop.
 
 BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-SERVER-VEIL-33.txt` on the record binds you word for word,
 with your number read for its, in its paragraph BY POINTER and everything that paragraph binds in turn, in its row
-(3), THE CURES, and in its last paragraph. Its rows (1) and (2) and its unit 1b are done. Your section of STATE is "#
-SERVER-VEIL 34". Your close is `SERVER-VEIL 34 BUILT <sha>` or `SERVER-VEIL 34 STOP <where>`. Read on the record
-first, of this chair's file `docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`: T-1; T-6 point 4 WHOLE (the
-batches, by label); T-7 point 4 (the copy's key); T-9 point 1 (what the players' gain's builder changed, and the
-chair's correction of T-6 point 4 (a)); every newer entry that names your seat or the veil. Then your lane's STATE,
-the section "# SERVER-VEIL 33" whole: each label with its one word, and its RESUME PLAN.
+(3), THE CURES, and in its last paragraph. Its rows (1) and (2) and its unit 1b are done, but for the rows of the
+measure your row (2) names. Your section of STATE is "# SERVER-VEIL 34". Your close is `SERVER-VEIL 34 BUILT <sha>` or
+`SERVER-VEIL 34 STOP <where>`. Read on the record first, of this chair's file
+`docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`: T-1; T-6 point 4 WHOLE (the batches, by label); T-7
+point 4 (the copy's key); T-9 point 1 (what the players' gain's builder changed, and the chair's correction of T-6
+point 4 (a)); T-10 point 1 (c); T-11 WHOLE; every newer entry that names your seat or the veil. Then your lane's
+STATE, the sections of SERVER-VEIL 33 whole: each label with its one word, the chair's ruling of the batches, and its
+newest RESUME PLAN. WHERE THAT RESUME PLAN'S ORDER AND THIS FILE'S DIFFER, THIS FILE'S ORDER STANDS.
 
 WHAT YOU HOLD AND WHAT YOU DO NOT. A label's particulars are in no file. Your predecessor's tables reach you from the
 chair BY MESSAGE ALONE, after your step 1. Until then, and wherever a table is silent, a label's case is found from
@@ -33,41 +37,58 @@ lines.
    one line saying you hold your seating message and a second that your start file's sha256 matched. Do not end your
    turn there.
 
-(2) THE PAGE'S BATCH, no change of the chain (T-6 point 4 (c)), in this order: THE COPY'S KEY, if your predecessor's
-   measure puts its cure in the page's code (T-7 point 4; its guarantee: A COPY TAKEN FROM A SHARE DRAWS NOTHING ON
-   THE ORIGINAL'S KEY); LATER ROW (c); THE POWERS' WANTS; LATER ROW (d) if its measure shows it holds.
+(2) THE MEASURE'S REST, FIRST, BY MESSAGE ALONE: a measure and no cure. Your predecessor closed before its measure was
+   whole: its newest RESUME PLAN's step 1 names the rows still to measure, their order, and how a case is found from
+   its guarantee alone. BEFORE THOSE ROWS, ONE ROW OF THE CHAIR'S: THE KEY'S REACH (T-11 point 4 (d)), whose question
+   reaches you by message with the tables. Send ONE TABLE by message: each label with its one word (HOLDS, DOES NOT
+   HOLD, NOT FOUND), and for a label that holds, what its cure would touch (the chain, the twin, the page's code, a
+   stored shape) and its size. Into STATE goes each label's one word and nothing else. THEN GO ON TO (3) IN THE SAME
+   TURN, with one exception: where a row's measure shows a cure that would touch the chain and that no batch of T-6
+   point 4 holds, say so at the head of your table and end your turn there, since such a cure rides in the chain's one
+   change only by the chair's word.
 
-(3) THE MEETING. The players' gain's builder changes the chain INSIDE the veil's own migration, as its start file
-   ordered (T-9 point 1). When the chair names that lane's tip to you by message, merge
-   `lane/players-gain-build-2026-12-14` at that sha by git's own merge. A conflict in a file of the chain, of its
-   client twin or of the veil's page is a STOP with the hunks' places. Then every file under `tests/security` by name
-   on the merged tree: N-141 point 1 (b) binds you (a security case green on either side and red on the merged tree
-   stops the merge, and no such tree is pushed).
+(3) THE MEETING. The players' gain's builders changed the chain INSIDE the veil's own migration, as their start file
+   ordered (T-9 point 1), and that change is whole on their lane. MERGE `lane/players-gain-build-2026-12-14` AT THE
+   NEWEST SHA OF IT THAT THE CHAIR'S RECORD NAMES FOR THE MEETING (T-11 point 2 names the first; fetch the record at
+   this row and take the newest), by git's own merge. The chair's trial of that merge at the two tips T-11 names
+   showed no conflict. A conflict in a file of the chain, of its client twin or of the veil's page is a STOP with the
+   hunks' places; in the coverage manifest, where each side added rows of its own, keep both sides' rows whole and say
+   so in your line; any other conflict is a STOP. Then every file under `tests/security` by name on the merged tree:
+   N-141 point 1 (b) binds you (a security case green on either side and red on the merged tree stops the merge, and
+   no such tree is pushed).
 
 (4) THE CHAIN'S ONE CHANGE (T-6 point 4 (a) and (b)), NOT BEGUN BEFORE (3): ONE NEW MIGRATION of your lane, numbered
    after the last one the merged tree holds; the veil's own earlier migration is not edited by you. In it, in this
    order: LATER ROW (a); LATER ROW (b); FORMER's optional follow-up; H5b; S5's first named line; S5's second named
-   line if its measure shows it holds; THE COPY'S KEY if its cure touches the chain; THE FOLD'S REACH last, to the
-   bound a standard fold reaches when applied alike on both roads. THE KEPT STOP: A CURE THAT WOULD SERVE ANYTHING THE
-   CHAIN WITHHOLDS TODAY IS NOT BUILT ON YOUR READING: its plan comes to the chair by message first. The client twin
-   moves with the chain in the same commit. The file's header says WHAT each part guarantees and how it is rolled
-   back, never how a withheld thing could be told. It moves no grant, signature, right or search path unless the chair
-   has signed that by message.
+   line if its measure shows it holds; any row the chair has added by its word after your table; THE FOLD'S REACH
+   last, to the bound a standard fold reaches when applied alike on both roads. THE KEPT STOP: A CURE THAT WOULD SERVE
+   ANYTHING THE CHAIN WITHHOLDS TODAY IS NOT BUILT ON YOUR READING: its plan comes to the chair by message first. The
+   client twin moves with the chain in the same commit. The file's header says WHAT each part guarantees and how it is
+   rolled back, never how a withheld thing could be told. It moves no grant, signature, right or search path unless
+   the chair has signed that by message.
 
-(5) THE PROOFS WHOLE, ONCE, over both changes of the chain together, as the lane's STATE says how. One line to the
-   chair before you start them.
+(5) THE PROOFS WHOLE, ONCE, over both changes of the chain together, as the lane's STATE says how: STARTED AS SOON AS
+   (4)'s LAST CURE IS PUSHED. One line to the chair before you start them. They follow the last commit that changes a
+   function of the chain: nothing of (6) may change one, and a row of (6) that would is a stop.
 
-(6) THE CLOSE: STATE whole in your section: each label with its guarantee and the test that holds it, nothing of
+(6) THE PAGE'S BATCH, no change of the chain (T-6 point 4 (c)), in this order: THE COPY'S KEY as T-11 point 4 (a) to
+   (c) rules it (its guarantee: A COPY TAKEN FROM A SHARE DRAWS NOTHING ON THE ORIGINAL'S KEY); LATER ROW (c); THE
+   POWERS' WANTS; LATER ROW (d) if its measure shows it holds. IT MAY BE BUILT WHILE THE PROOFS RUN only if they run
+   from a tree of their own that your edits do not touch (a second working tree at the commit of (4)'s last cure); if
+   you cannot be sure of that, it waits until the run is whole.
+
+(7) THE CLOSE: STATE whole in your section: each label with its guarantee and the test that holds it, nothing of
    where; FOR THE OWNER'S HAND (each file of the chain by name with its sha256, and the order in which they are
    applied, by his hand alone); FOR THE JOINER (every file outside docs); the RESUME PLAN current, from which a
-   successor on another account goes on alone.
+   successor on another account goes on alone, in this file's order.
 
 NOT BUILT, by T-6 point 4 (d), whatever you find: FORMER's named limit; R4 (e); S5's FIND 1; THE REALM'S FEED; NOT
 GROWTH. A label your predecessor closed by its measure, or as not found, stays closed. THE RELEASE BAR STANDS: the
 order is to cure what is named, not to search for more.
 
 THE CHAIR MAY STOP EVERY SEAT at a line of this account's weekly allowance: push what is whole, keep the RESUME PLAN
-current at every push, and if the chair tells you to stop, say your tip in one line. You never run the hosted
-database's command and you touch no hosted thing. NO HELPERS: you start no agent and no session of your own. End each
-message with one line, `context, by my estimate: <figure>`. Every time you write comes from `date -u`. YOUR LINE:
-300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever comes first.
+current at every push, and if the chair tells you to stop, say your tip in one line. A unit you cannot finish whole
+inside your line is not begun: half a security unit is never pushed. You never run the hosted database's command and
+you touch no hosted thing. NO HELPERS: you start no agent and no session of your own. End each message with one line,
+`context, by my estimate: <figure>`. Every time you write comes from `date -u`. YOUR LINE: 300,000 by your own
+estimate OR 600,000 by the harness's count as the chair tells it to you, whichever comes first.

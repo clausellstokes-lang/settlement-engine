@@ -718,3 +718,82 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
   - 4. TOLD BY TWO SEATS, for the join's cures: the writers' reach walker under `tests/lint` is red on the join's
     base, the same on the printed lane's tip; it is in the joiner's list of T-9 point 2 (a).
   - 5. THE COUNT: NINE RUN; TEN when PLAYERS GAIN BUILD 3 is seated.
+- **T-11 PLAYERS GAIN BUILD 3 SEATED ON A LANE THAT HAD MOVED; THE CHAIR'S OWN CORRECTION ON THE PROOFS; THE TWO
+  SECURITY LANES MEET EARLIER; SERVER-VEIL 33 AND PRINTED MEASURE 1 CLOSED AND THEIR SUCCESSORS BRIEFED; THE COPY'S
+  KEY RULED (written 18:18 UTC on 2026-12-14).**
+  - 1. PLAYERS GAIN BUILD 3 WAS SEATED at 18:06 UTC on its lane at the tip T-10 names, AND THE LANE HAD MOVED A MINUTE
+    BEFORE: its predecessor, woken after its close by the chair's message of T-9 point 1 (c), built UNIT 1c and pushed
+    `c771f2318efa90a79cae916830f6cdff4613c010`. The new seat stopped at its seating message's first point, rightly.
+    THE CHAIR'S WORD, by message at 18:08 UTC: that commit is its base, and unit 1c is not built again.
+    - (a) UNIT 1c IS READ BY THE CHAIR line by line AND STANDS. A press lifts every tie of the class only where every
+      one is hidden. From the third state, as where every one is shown, a press clears every address of the class, and
+      the default hides them all; every other hide of the maker's is kept. The button's spoken name says "Hide" in the
+      third state, which is what the press does. Its arm reads the three states' words, what a press writes from each,
+      and that a tie born after a press is served hidden on the chain and on the page while the control reads the
+      third state. By the seat's count: red first 2 of 2, green 4 of 4, one plant red and the file restored letter for
+      letter.
+    - (b) FOR THE OWNER, the row "Debts and leverage, for everyone" as it now reads (it is new; nothing stood there):
+      every one hidden, the button "Hidden" and the note "Hidden from visitors, by default"; every one shown, "Shown"
+      and "Shown, by you"; some shown and some not, "Some shown" and "Some shown, by you".
+    - (c) CORRECTED BY NAME, THE CHAIR'S OWN SLIP: the chair's message to PLAYERS GAIN BUILD 2 after 17:56 UTC said in
+      its fifth point that the veil's proofs whole over the chain's new part were that lane's, as its start file
+      ordered. T-10 point 1 (c), written minutes later, rules the other way. T-10 STANDS: THE PROOFS WHOLE FOLLOW THE
+      LAST COMMIT THAT CHANGES A FUNCTION OF THE CHAIN, and that commit is the veil's own lane's, after the two lanes
+      meet. The predecessor's STATE, written from the message, says they are the players' lane's and come first: that
+      row is superseded, and the successor sets it right at its first push.
+    - (d) FOUND BY THE CHAIR'S READ OF THE LANE, AND RULED AS UNIT 1d, before unit 2: the lane's two proof files under
+      `tests/security` have no row in the coverage manifest, so the manifest's totality case is red for them on every
+      tree that holds the lane. ONE ROW A FILE, of the kind the security proof files beside them take, naming the
+      commit that brought the arm with its cure and where its red-first run stands; nothing else of the manifest
+      moves. As T-2 point 3 (a) ruled the veil's eight. By message at 18:11 UTC.
+    - (e) CORRECTED BY NAME, A SECOND SLIP OF THE CHAIR'S: those two messages each carry a time label the chair wrote
+      from its own estimate while saying it came from the clock ("after 18:10" and "after 18:14"). They were sent at
+      18:08 and 18:11 UTC, as the sending's own record shows. The same slip as T-4 point 9 (a) names. The times in
+      this entry are the sending's own. FROM HERE A MESSAGE OF THE CHAIR'S CARRIES A TIME ONLY WHERE THE CLOCK WAS
+      READ IN THE SAME STEP.
+  - 2. THE TWO SECURITY LANES MEET EARLIER. The chair's message of 17:56 UTC and the players' lane's start file had
+    the meeting at that lane's unit 2. But the chain's change of the players' gain is whole at unit 1c, and its units
+    2 and 3 change no chain (a stop if one would). RULED: THE VEIL'S LANE MERGES `lane/players-gain-build-2026-12-14`
+    AT `c771f2318efa90a79cae916830f6cdff4613c010`, OR AT A LATER SHA OF THAT LANE WHERE A NEWER ENTRY OF THIS FILE
+    NAMES ONE FOR THE MEETING (the tip that holds unit 1d is named when it is pushed). The chair's trial of the merge,
+    git's own three-way merge of the veil's lane at `5882d07dc8d7f17b973cd231f8459d771ccbb9cb` with that commit, made
+    in no working tree, shows NO CONFLICT. The players' lane's units 2 and 3 reach the join by their own lane.
+  - 3. `SERVER-VEIL 33 BUILT 5882d07dc8d7f17b973cd231f8459d771ccbb9cb`, closed at its line.
+    - (a) ITS UNIT 1b IS READ BY THE CHAIR AND STANDS: the manifest's eight rows, each saying what its file guarantees
+      and nothing of where, each naming the commit that brought its arm with its cure; the manifest's own test 10 of
+      10 by the seat's count. The manifest and the two labels went in one commit where the chair's word asked two: the
+      word reached the seat after its push, no history is rewritten, and it stands.
+    - (b) FOR THE OWNER, the panel's two labels, old beside new: "Engine housekeeping" is now "Checks and records";
+      "The generation receipt" is now "Generation receipt".
+    - (c) By the seat's count, `tests/lint` whole on its lane: 24 files red, 56 cases, every one red the same at the
+      join's tip of merge 45, none the veil's lane's. Its STATE names the files; they are in the joiner's list (T-9
+      point 2).
+    - (d) THE MEASURE IS NOT WHOLE: nine rows of it are its successor's. So START-SERVER-VEIL-34 IS WRITTEN AGAIN
+      BEFORE ANY SEAT WAS SEATED ON IT (a start file's sha256 is pinned at a seating, and there was none), AND ITS
+      ORDER CHANGES. As first written (T-9 point 3): the page's batch, the meeting, the chain's one change, the
+      proofs. NOW: the measure's rest; the meeting; THE CHAIN'S ONE CHANGE; the proofs whole, started as soon as the
+      chain's last cure is pushed; the page's batch while they run, from a tree the run does not read, or after them.
+      WHY: the page's batch stood first only to fill the wait for the meeting, and point 2 ends that wait; the proofs
+      whole are hours of a machine's time, nothing else of the release waits as long on one thing, and they follow the
+      chain's change, so that change comes as early as the measure allows.
+  - 4. THE COPY'S KEY (T-7 point 4), measured by reading by SERVER-VEIL 33, IS RULED.
+    - (a) A COPY TAKEN FROM A SHARE TAKES A KEY OF ITS OWN WHERE IT IS TAKEN, on every road of the page's code by
+      which a copy is taken from a share. The page's code alone: the first row of the page's batch.
+    - (b) THIS SUPERSEDES, FOR A COPY TAKEN FROM A SHARE AND FOR NOTHING ELSE, an earlier chair's sentence that a copy
+      keeps the page it was taken from letter for letter. FOR THE OWNER, old beside new: a town copied from a share
+      read word for word as the shared page reads, in the lines a page picks when it is opened; now those lines are
+      dealt afresh for the copy. The maker's own roads keep the key as before: a save, its reload, the maker's own
+      file taken out and brought back.
+    - (c) A test that pins the old sentence for a copy taken from a share is turned to the new one by this signing,
+      and shown old beside new in the unit's message. Any other pin that moves is a stop.
+    - (d) A SECOND PART IS MEASURED BEFORE IT IS RULED, under the label THE KEY'S REACH, by message alone: it is the
+      first row of the successor's measure.
+  - 5. `PRINTED MEASURE 1 STOP` at its line, the lane at `fa3baac925a648563e886cf0e3ad78ec1bc952af`: units (i) and
+    (ii) built and read (T-9; T-10 point 3); unit (iii), the guarantee of the print for readers, not begun, so nothing
+    is half made. BRIEFED: PRINTED MEASURE 2 (`prompts/START-PRINTED-MEASURE-2.txt`), SECURITY CLASS, BY POINTER: that
+    one unit with its one row of the coverage manifest, then the close, after which the chair reads it and names the
+    lane to the joiner.
+  - 6. THE COUNT: EIGHT RUN at this writing (PLAYERS GAIN BUILD 3, RUMORS REDESIGN 2, FIFTH JOIN 10, NAME FORMS MEET
+    1, NAME FORMS C 3, NAME FORMS D 3, NAMES ROWS B 3, NAMES PAIR 4). TEN when SERVER-VEIL 34 and PRINTED MEASURE 2
+    are seated, both at once: security first. The join's next cures and the two research seats' second sittings take
+    the next places.
