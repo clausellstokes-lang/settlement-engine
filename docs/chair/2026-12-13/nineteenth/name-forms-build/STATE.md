@@ -1377,8 +1377,19 @@ GUARD (N-120 point 2 (b)) before a push that changes an import under `src`: four
    `personRenameReachesSentences`' two premises found again by the file's own rule (a father's form's later mention, read
    at lines near 490 and 516) or a STOP with the counts; `personRenameAiCopyBar`'s floor and the walker's `peopleOf` are THE
    CHAIR'S, by message; "the Poetess", the chair's.
-3. THEN THE ROWS, ONE CULTURE A COMMIT: the Latin-inspired, then the Celtic-, the Slavic- and the Greek-inspired, as NAME
-   FORMS BUILD 7's RESUME PLAN item 2 words them; each draws its given names from pools of its own as the Norse-inspired
-   does (N-128 point 2 (c)); the Slavic-inspired row moves `bar3PeopleTies` KEEP r2r-hamlet-21 (a name pin, the seat's).
-   The Mongols (from `names-check-b/FOR-THE-BUILDER.md` at `998a946cc7e4`, N-128 point 5 (a)) with the Steppe-inspired row;
-   the Nahua with the Mesoamerican-inspired; the Japanese not this lane's; the Maya not built.
+3. THEN THE LATIN-INSPIRED ROW AND NO OTHER (the chair's message of 09:40 UTC, N-129 point 1 (b)), as NAME FORMS BUILD 7's
+   RESUME PLAN item 2 words it. THE CELTIC-, THE SLAVIC- AND THE GREEK-INSPIRED ROWS ARE NAME FORMS B's, on
+   `lane/name-forms-b-2026-12-14` (made at this lane's `2b07f17df`): this lane builds none of them, does not merge that lane
+   and does not message it; a later seat merges the two. A PIN BOTH LANES MAY MOVE, listed for that seat: `bar3PeopleTies`
+   KEEP r2r-hamlet-21 rests on a Slavic-inspired town (NAME FORMS B's row moves it); every shared holder this lane's rows
+   re-aim is listed in its STATE with the culture that moved it. The Mongols and the Nahua wait for their cultures' rows
+   (`names-check-b/FOR-THE-BUILDER.md` at `998a946cc7e4`, N-128 point 5 (a)); the Japanese not this lane's; the Maya not built.
+4. THE READINGS THIS LANE SIGNS, WORDED FOR ANY CULTURE'S BUILDER (N-128 point 2 (c) and (d); NAME FORMS B follows them):
+   (a) A ROW'S GIVEN NAMES ARE ITS OWN POOLS: the people's entries `PEOPLES.tsv` marks as theirs with no mark (SHARED alone
+   kept), plus the second reading's entries that stand, less what the record marks held out (a deity, a tale's being not a
+   person, a name of legend the chair named, a rank, a common noun, the second spelling of one name); the maker re-picks the
+   given name from `pools.givens` by the keyed hash, no draw (`nameMaker.js`). A given name drawn alone elsewhere stays the
+   list's: the strays' unit. (b) ONE SPELLING A NAME, ONE CONVENTION, as that people's research report writes it; old beside
+   new under SIGNED BY THE SEAT. (c) EVERY AUTHORED BYNAME OPENS WITH A PARTICLE THE ONE READER DECLARES ("the X"), so no
+   byname reads as a family. (d) A BYNAME IN PLAIN ENGLISH IS READ BY EYE AND SEARCHED ONLY WHERE IN DOUBT; one in the
+   people's own tongue is searched (N-128 point 2 (d)). (e) A ROW WITH NO SEAT WORDS GIVES NO SEAT (`seatsFor`).
