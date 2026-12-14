@@ -655,7 +655,7 @@ FIGURES THAT MOVE INSIDE CASES RED AT THE BASE (held red by the same case, as NA
 merged tree): `personRenameAiCopyBar` and `personRenameAiCopyServerBar` "the 245": 214 at the base, 185 on the tree;
 `personRenameAiCopyServerBar` the put-back "244": 213 to 184; `goalSentencesOnceInTown` (u) holdings moved: hamlet 51 to 56, town
 204 to 208, city 336 to 343, metropolis 931 to 934. The goldens and the manifests red by the same cases.
-GATES: lint 0 errors on the changed files. THE FIRST PUSH WAS REFUSED BY THE HOOK'S RATCHET (16:58 UTC): `nameFormPoolsGreek.js`
+GATES: lint 0 errors on the changed files. THE FIRST PUSH WAS REFUSED BY THE HOOK'S RATCHET (16:54 UTC, by its log's time): `nameFormPoolsGreek.js`
 line 67, a type error latent while nothing read the file (the kindreds' JSDoc cast with no step through `unknown`, TS2352). CURED by
 that step alone, no value moved (N-77 point 2 (a): a defect of a form, the cheapest honest move); the ratchet 167 of 167 again, the
 row's file 10 of 10; the push made again.
@@ -710,6 +710,13 @@ metropolis (nfb4-greek-metropolis-0, 80 cards), old | new
 | Kynegeiros Palaiologos | Hippokrates son of Nikolaos |
 | Pythionike Laskaris | Kleoboule daughter of Hermippos |
 | Deinomache Photeinopoulos | Ladike daughter of Kriton |
+
+## THE CLOSE (NAME FORMS B 4)
+
+PUSHED at 16:59 UTC: `25e5e4d86` (the row wired, its cures, STATE) and `bf64ce32c` (the pools' cast), by the hook's three gates:
+ratchet 167 of 167, strict domain 1113 of 1113, lint 0 errors (40 warnings); then this STATE's close alone. Nothing is signed for
+the owner: the goldens and manifests red at the base stay red by the same cases (the join's one signing). Closed well inside its
+line, by its own estimate of about 185,000 of 300,000.
 
 ## SIGNED BY THE SEAT (N-96) (NAME FORMS B 4)
 
