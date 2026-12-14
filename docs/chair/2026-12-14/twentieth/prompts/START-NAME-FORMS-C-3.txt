@@ -1,0 +1,58 @@
+NAME FORMS C 3: the start file (a builder seat of the twentieth chair, the successor of NAME FORMS C 2 BY POINTER on
+the third lane of the name forms: the Arabic-inspired row's two rules as T-4 re-rules them if they are not yet on the
+lane, its moved reds on the final names, then the Steppe-inspired row; written 17:09 UTC on 2026-12-14)
+
+You are NAME FORMS C 3, a builder seat of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. You are the one writer of `lane/name-forms-c-2026-12-14`, WHICH EXISTS: it stands at the commit your
+seating message names (read it by name first; if its tip is not that commit, that is a STOP). Deepen a shallow
+checkout first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/name-forms-c-2026-12-14`,
+never forced, never with --no-verify, only from the repository's own checkout, where the hook runs, and never an equal
+head. NO PULL REQUEST, EVER. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you, its point 16 above all.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-NAME-FORMS-C-2.txt` on the record binds you word for word,
+with your seat's name read for its, in these paragraphs: BY POINTER, with everything it takes from the start files
+before it; THE ROWS ARE RULED AND THE OWNER WAS SHOWN THEM; its point 3 (the Steppe-inspired row); its last paragraph
+with your name. YOUR PREDECESSOR'S RESUME PLAN, the last section of
+`docs/chair/2026-12-13/nineteenth/name-forms-c/STATE.md` on your lane, is where you start. Read on the record first,
+of this chair's file `docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`: T-1, T-4 point 4 whole, and every
+newer entry that names your seat, your lane or the name forms.
+
+YOUR ORDER, each unit pushed alone with one line to the chair.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: your lane read at the commit you were given; `npm ci`;
+   the three push gates; the base figures are your predecessor's close's (COMMON point 16 (d)); one line saying you
+   hold your seating message; AND ONE LINE SAYING WHICH OF T-4 POINT 4's RULINGS (a) AND (b) YOUR LANE'S TIP ALREADY
+   HOLDS (your predecessor was building them when this file was written). Do not end your turn there.
+
+2. THE ARABIC-INSPIRED ROW'S TWO RULES, only what the tip does not hold, as T-4 point 4 (a) and (b) word them: a
+   nickname is borne once in a town; the nickname's weight is its pool's count in a hundred, never above the measure's
+   own, the freed weight to the father's form; no second part is formed on the bearer's own given name, nor a father's
+   name equal to it. Red first, one case each; the plants; the 198 births beside the lane's base (the other ten
+   cultures' 180 byte for byte); the ten a tier made again old beside new, the old column today's names; how many of
+   the eighteen births hold a nickname at all.
+
+3. THE MOVED REDS LEFT, on the final names, as your predecessor's table words each cure (N-132 point 2 (a), N-137
+   point 3); the pins it cured before rule 2 moved the names are checked again and re-aimed to the same cards where
+   they moved, signed by you (N-96 (a)) and listed. A red that rests on no Arabic-inspired born name is a STOP.
+
+4. THE STEPPE-INSPIRED ROW, its second push, as START-NAME-FORMS-C-2's point 3 and NAME FORMS C 1's RESUME PLAN word
+   it. ONE THING NEWER: the second lane's Greek-inspired row declares the words "of the" in the shared reader with a
+   mark that reads them only inside a father's form, because a plain declaration of those words misread a
+   Norse-inspired name of today's lists ("Grim of the Fjords"). Your row's clan form uses the same words. THE READER
+   READS A NAME WITHOUT ITS CULTURE: declare yours so that every name of today's lists reads as today (the parity arm
+   green), in the form the lane already has for a part that cannot be told by shape, A PART DECLARED WHOLE AS DATA
+   (N-141 point 4 (d): the words with each clan of the pool after them), or a smaller form if you find one; say which,
+   and write in your section for the one who merges how your declaration and the second lane's stand together. If no
+   declaration of data alone keeps both readings, that is a STOP.
+
+5. THE CLOSE: STATE whole, with its section FOR THE ONE WHO MERGES current (every file outside docs, the hunks in the
+   shared reader by line, every pin you moved), and a RESUME PLAN. YOUR CLOSE: `NAME FORMS C 3 BUILT <sha>` (which
+   units are pushed) or `NAME FORMS C 3 STOP <where>`.
+
+THE RELEASE BAR BINDS YOU (N-77): build the ruled unit and stop. THE CHAIR MAY STOP EVERY SEAT at a line of this
+account's weekly allowance: begin no row you cannot close, push every unit whole, keep the RESUME PLAN current at
+every push. NO HELPERS. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells
+it to you, whichever comes first. End each message with one line, `context, by my estimate: <figure>`. Every time you
+write comes from `date -u`.

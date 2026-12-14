@@ -335,3 +335,60 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
   - 11. THE COUNT at 17:00 UTC: TEN RUN (PLAYERS GAIN BUILD 2, SERVER-VEIL 33, RUMORS REDESIGN 1, FIFTH JOIN 10, JOIN
     CURES 11, PLAIN LAST 4, NAME FORMS B 4, NAME FORMS C 2, NAME FORMS D 2, NAMES ROWS B 3). Both research seats are
     closed.
+
+- **T-5 TWO SEATED; THE CONTROL CURED AND ITS TEETH PROVEN, MERGE 48 NAMED; THE GREEK-INSPIRED ROW WIRED AND READ; THE
+  NAHUA WOMEN TAKE THE DAY NAME WHEN THEIR POOL IS USED UP (written 17:10 UTC on 2026-12-14).**
+  - 1. SEATED, each lane's tip read by name in the same step, each on its start file at the record's `890807cc9126`:
+    NAMES PAIR 4 at 17:05 UTC, session_01ACmDYWgN68n3KkKR2M4Tyv, on `lane/names-pair-2026-12-14` at
+    `4efd997de9f21c723f72a97c501ed553b0beb650`; PRINTED MEASURE 1 at 17:07 UTC, session_01ACmDYY4EFT1kTPA6aRtuNK, its
+    lane `lane/printed-measure-2026-12-14` new at the join's tip `4fca7c8dc6f9f8bf68b4d260c71777b23abbe811`.
+  - 2. THE CONTROL OF T-4 POINT 2 IS CURED: JOIN CURES 11 closed again at `65b07827f1c36d1ef6cf78d61825ee323e12f4a9`,
+    unit 4 in one commit, the test file's last describe alone. RED FIRST at its earlier tip: the control red, THE
+    GUARANTEE'S 354 CASES ALL GREEN, so they were green without teeth. THE CURE: one helper that takes a tie the page
+    serves by default, used by the cases and by the control. THE TEETH: with the one line that withholds the house
+    taken out, 354 OF 354 CASES RED, each at its first assertion; the plant out, the file's sha256 equal. The file
+    whole, the security folder's twin, the edge guard and the app's own voice green. READ BY THE CHAIR: the diff
+    whole. NAMED TO THE JOINER as MERGE 48, after merge 47, with the one meeting to expect in that describe (merge
+    46's loop and unit 4's plant both stand).
+  - 3. THE GREEK-INSPIRED ROW IS WIRED: NAME FORMS B 4 closed at `f185919a9a081bc567902a9acc7bb58c9dd1e1ee`; the
+    second lane's order is whole. Over 1,050 births the other cultures' 953 byte for byte, the 97 Greek-inspired move,
+    the same cards. READ BY THE CHAIR: its hunks in the shared reader line by line (`nameParts.js`: a particle
+    declared with the mark `after` is read only inside a father's second part, and there opens the kindred;
+    `nameForms.js`: the mark in the type and the one declaration), its signed rows, the ten a tier. THEY STAND. The
+    free are named by a father, about one in six by the city they came from, a few countryfolk by one name alone, the
+    lords and the ruler by father and kindred. NAMED, NOT BUILT, for the strays' unit: the culture's town halves hold
+    a later age's words, so a person may be "of" a town so named.
+  - 4. NAME FORMS C 2 closed at `e91a133559a2e882d8b7ac1280d873cccf739b5c` before T-4 point 4 reached it (four of the
+    twelve moved reds cured, the Steppe-inspired row not begun), was woken by the same word and is building rulings
+    (a) and (b) there. What it leaves is its successor's: `prompts/START-NAME-FORMS-C-3.txt`.
+  - 5. THE MESOAMERICAN-INSPIRED ROW. NAME FORMS D 2 cured the ten held reds of the South-Asian-inspired row
+    (`cdd9ab6362513ada8cd480bb29ff5fb4193f6c5b`, signed by the seat) and sent THE MEASURE T-2 point 8 (e) asked for,
+    over sixty births. Outside the lords' kin a city holds 16 to 36 men and 13 to 41 women, a metropolis 28 to 49 and
+    31 to 49, against pools of 27 men and 16 or 17 women: in a city nine towns of ten, and in a metropolis every town,
+    hold more women than the pool; about eight men of a metropolis would take the numbered day name and ABOUT
+    TWENTY-FOUR WOMEN WOULD BE WHOLE NAMESAKES, printed with a title in a bracket or an age word.
+    - (a) RE-RULED, T-2 point 8 (e), the women: WHEN THE POOL OF EVERYONE'S WOMEN IS USED UP, A WOMAN TAKES THE
+      NUMBERED DAY NAME, AS A MAN DOES. No whole name twice while a pool or a day name is free; a namesake prints as
+      today only when both are used up. The rest of (e) stands.
+    - (b) OLD BESIDE NEW FOR THE OWNER: he was shown at 16:32 UTC that a woman's namesake prints as every culture's
+      does today; with the measure, more than half the women of the largest towns would have shared a name. The seat
+      says, with its unit, the share of a city's and a metropolis's cards that bear a numbered day name, men and women
+      apart, and shows one metropolis's roster whole.
+  - 6. PLAIN LAST 4. (a) The frozen row's line is built (`cd96627f7`): "Frozen until <date>. Reactivate, export or
+    delete." (b) ITS STOP ON THE SHARE STEP: the router hands the page no passing state. RULED: ONE OPTION IN
+    `src/hooks/useRoute.js :: navigate`, a state handed on with the address unchanged, DEFAULT NONE, every other
+    caller as today, red first; the page starts its sharing panel open from that state; nothing stored. Built by it or
+    by a successor, as its line decides. (c) NAMED, NOT BUILT: the retention mail's own line names two of the three
+    things a frozen save offers; it is true as it stands and lies under `supabase`.
+  - 7. BRIEFED: `prompts/START-NAME-FORMS-C-3.txt` (the third lane's successor: the two rules of T-4 point 4 where the
+    tip does not hold them, the moved reds on the final names, then the Steppe-inspired row, whose clan form meets the
+    second lane's mark in the one reader and is declared so that every name of today's lists reads as today) and
+    `prompts/START-NAME-FORMS-MEET-1.txt` (THE ONE WHO MERGES THE NAME FORMS' LANES, on the name forms' own lane: the
+    second lane now, the fourth and the third as each is named; the proof of a meeting is every row's guarantee,
+    births byte for byte beside each lane's own, and the reader's parity over every row; it measures T-4 point 4 (c)
+    and builds nothing of it).
+  - 8. THE COUNT at 17:10 UTC: TEN RUN (PLAYERS GAIN BUILD 2, SERVER-VEIL 33, RUMORS REDESIGN 1, FIFTH JOIN 10, PLAIN
+    LAST 4, NAME FORMS C 2, NAME FORMS D 2, NAMES ROWS B 3, NAMES PAIR 4, PRINTED MEASURE 1). CLOSED since T-4: JOIN
+    CURES 11, NAME FORMS B 4. Next into a free place, in this order: a successor of the rumors' redesign and of the
+    join's cures once each is briefed; NAME FORMS MEET 1; NAME FORMS C 3 at its predecessor's close; the two research
+    seats' second sittings.
