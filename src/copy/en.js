@@ -826,7 +826,7 @@ export const en = Object.freeze({
   // ── Onboarding Coach + Checklist (UI Redesign §18.6 / §18.7) ─────────────
   onboarding: {
     coach: {
-      dismiss:      'I’ve got it from here',
+      dismiss:      'Done',
     },
   },
 
@@ -836,19 +836,12 @@ export const en = Object.freeze({
   // no second person costume. W-GUIDE-2 adds the Surveyor's-notes register
   // (guidanceNotes) alongside these; the registry SHAPE is ready for it.
   guidance: {
-    // The retired PostGenCoach's three steps, preserved (§5).
-    postGenCoach: {
-      read:      'Every tab is a different angle on the same place. Start with Overview.',
-      simulated: 'The rail shows the steps the engine took. Open any to see what it decided.',
-      save:      'Sign in and your work survives the tab close. Your first three saves are free.',
-    },
-    // The post-generate what's-next coach (PostGenCoach — the C4 host).
-    wizardNextSteps: 'A short, state-aware list of what to do with a fresh settlement.',
+    // The post-generate what's-next coach (PostGenCoach, the C4 host): the card's plain name, read by a screen reader
+    // (ruling (q), F6).
+    wizardNextSteps: 'What is next for this dossier',
     // W-COMPOSER-2: the realm forcing surface + the docket (mechanism whispers).
     realmOrders: 'Anything the world can do, you can order. Orders stage as proposals; the walls hold even under force.',
     realmDocket: 'The realm’s staged future, in the order the tick will consume it. Every entry stays editable or cancelable until then.',
-    // The return-visit resume (WelcomeBackCard).
-    welcomeBack: 'Pick up your last settlement, or forge a follow-up.',
     // The absorbed HelpPopover compendium hints (§5) — title + body per config
     // topic, moved out of the component's inline COMPENDIUM_HINTS. The anchor
     // (glossaryRef) lives in the registry so the lifeline link cannot drift.
@@ -1312,7 +1305,7 @@ export const en = Object.freeze({
   // ── Detail-view actions (migrated from copy/strings.js `detail.*`) ────────
   detail: {
     canonizeCta:  'Canonize for Campaign',
-    canonizeHint: 'Marks this town as part of your campaign world. Future changes become events on a timeline.',
+    canonizeHint: 'Future changes become events on a timeline.',
     canonizeAfter:  'Canon. Changes from here become campaign events.',
     resetToDraft:   'Reset to Draft',
     // Plural handled by the caller: pass {count} and {noun} ('entry'/'entries').
@@ -1540,7 +1533,7 @@ export const en = Object.freeze({
     resolveResources:       'reading the land…',
     resolveStress:          'reading the pressure…',
     resolveNeighbour:       'binding neighbours…',
-    assembleInstitutions:   'seating the houses…',
+    assembleInstitutions:   'founding the institutions…',
     generateEconomy:        'building the market…',
     generatePower:          'naming the powers…',
     factionCorrelationPass: 'finding alliances…',

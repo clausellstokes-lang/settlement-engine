@@ -51,16 +51,16 @@ Every sentence this lane changes, in the order a visitor meets it. Each line is 
 | Magic, in a realm without magic | This realm was built without magic, so that is the starting answer here. Change it if this one place is the exception. | (nothing) |
 | Magic, no magic and isolated | This explicit isolated premise will be preserved. If local food, reserves, seasonal access, and patronage are insufficient, the dossier will label the support gap as by design. | (nothing) |
 | the institutions' fold | Force or exclude specific institutions as hard constraints. | (nothing) |
-| the services' fold | Guarantee or forbid a service. Force one in, and the simulator adds whatever institution it takes to provide it. | A forced service brings the house that provides it. |
+| the services' fold | Guarantee or forbid a service. Force one in, and the simulator adds whatever institution it takes to provide it. | A forced service brings its institution. |
 | the trade fold | Control which goods leave and which arrive. This feeds supply chains and trade between settlements. | Goods that leave and goods that arrive. |
 | a phone, Advanced | Hard constraints are best set on desktop / Forcing or forbidding specific institutions, services, and trade goods needs the full constraint console, which has room to work on a larger screen. On your phone you can pick a character, set the foundations, and generate a draft. The simulator rolls these constraints from working defaults until you refine them on desktop. | Open on a wider screen to force or forbid. |
 | the services, none left | Larger settlements sustain more trades. Raise the size, or widen the filters above, and the services return to the roster. | Raise the size to see more services. |
 | Clear all, nothing set | nothing forced or forbidden yet | Nothing forced or forbidden |
 | an archetype | The guild IS the government | The guild is the government |
-| Your settings, nothing steered | Fully procedural / The simulator decides everything. Steer it with the controls above. | Fully procedural |
+| Your settings, nothing steered | Fully procedural / The simulator decides everything. Steer it with the controls above. | Nothing set |
 | Your settings, a foundation alone | Forging from your chosen foundations below. | (nothing) |
 | while a settlement is made | resolving constraints... / collapsing duplicates... / cascading tensions... / walking outliers... / mirroring the neighbours... | (not shown) |
-| the same | sourcing resources... / sourcing institutions... / casting NPCs... | reading the land... / seating the houses... / casting the people... |
+| the same | sourcing resources... / sourcing institutions... / casting NPCs... | reading the land... / founding the institutions... / casting the people... |
 | a failed forge | The simulator hit a snag. We're looking at it. Try again in a moment. | That settlement could not be made. Try again. |
 | after a forge, the toolbar, on hover | Forge a new draft from the same configuration. The current draft is discarded. / Start a fresh draft from the Create landing. Your current draft is cleared. | The current draft is discarded. / The current draft is cleared. |
 | Export a draft, on hover | Export this draft as a PDF without saving it | PDF without saving |
@@ -69,6 +69,32 @@ Every sentence this lane changes, in the order a visitor meets it. Each line is 
 | after a forge, the new-settlement card | Or start a new settlement / Pick a mode to forge another. | Start a new settlement |
 | leaving a draft | This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again. | This draft is not saved and will be lost. |
 | the size lines (no reader found: printed nowhere today) | A few households at a crossroads. Barely a dot on the map. / A handful of families. One inn, if you're lucky. / Politics. Districts. Things that go wrong at scale. | A few households at a crossroads. / A handful of families. / Politics. Districts. |
+
+## After a settlement is made: the card at the corner (PLAIN BUILD 2)
+
+The card stays (the owner's order of 2026-10-30); its words are cut. Its headline ("{name} is ready.") and its count
+of steps stand.
+
+| where | old | new |
+|---|---|---|
+| the save step, a person who can save | Save it to your library / Keep it for campaigns, inline editing, and export. | Save to Library |
+| the save step, the library full | Save it. Free up a slot or upgrade / You've reached your library's save cap. | Save to Library / Your library is full. Free a slot or upgrade. |
+| the save step, a visitor | Save it. Create a free account / A free account keeps your settlements and reaches every size up to metropolis. | Save with a free account |
+| the export step | Export a PDF / A print-ready dossier for the table. | Export PDF |
+| the refine step | Refine the details / Rename or tweak fields inline, then re-roll anything that misses. | Refine the details |
+| the map step (not offered while the Realm is closed) | Place it on your world map / Drag it from your library onto the map to link trade and neighbours. (or: Save it first, then drag it from your library to link trade and neighbours.) | Place it on your world map |
+| the card's worded button, on a phone | I've got it from here | Done |
+| the card's name, read by a screen reader only | What is next for this dossier | What is next for this dossier (unchanged; now drawn from the line below) |
+| (printed nowhere: the card's registered line) | A short, state-aware list of what to do with a fresh settlement. | What is next for this dossier |
+| (printed nowhere: three lines once meant for a first dossier) | Every tab is a different angle on the same place. Start with Overview. / The rail shows the steps the engine took. Open any to see what it decided. / Sign in and your work survives the tab close. Your first three saves are free. | (gone) |
+| (printed nowhere: the welcome-back card's registered line) | Pick up your last settlement, or forge a follow-up. | (gone) |
+| (printed nowhere: the trailing "forge another" line) | Same settings for a new draft, or switch modes to start over. | (gone) |
+
+## A settlement's page (PLAIN BUILD 2)
+
+| where | old | new |
+|---|---|---|
+| a draft, beside the act that makes it part of the campaign world | Marks this town as part of your campaign world. Future changes become events on a timeline. | Future changes become events on a timeline. |
 
 ## The Guide (Power user), added
 

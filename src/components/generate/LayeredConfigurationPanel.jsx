@@ -62,7 +62,7 @@ import { SP } from '../theme.js';
 // the expert depth, not fine print (P1 progressive-disclosure-WITH-scent).
 const DEEP_SECTIONS = [
   { id: 'institutions', label: 'Institutions', collapsedHint: 'Force or forbid', Panel: InstitutionalGrid },
-  { id: 'services', label: 'Available Services', hint: 'A forced service brings the house that provides it.', collapsedHint: 'Guarantee or forbid', Panel: ServicesTogglePanel },
+  { id: 'services', label: 'Available Services', hint: 'A forced service brings its institution.', collapsedHint: 'Guarantee or forbid', Panel: ServicesTogglePanel },
   { id: 'trade', label: 'Trade Dynamics', hint: 'Goods that leave and goods that arrive.', collapsedHint: 'Exports & imports', Panel: TradeDynamicsPanel },
 ];
 

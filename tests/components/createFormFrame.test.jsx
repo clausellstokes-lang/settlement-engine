@@ -349,7 +349,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       ]);
       for (const b of heads) fireEvent.click(b);
       const hints = folds.map((f) => f.querySelector(':scope > .sheet-fold-body > p.sg-help-line')?.textContent);
-      expect(hints).toEqual([undefined, 'A forced service brings the house that provides it.', 'Goods that leave and goods that arrive.']);
+      expect(hints).toEqual([undefined, 'A forced service brings its institution.', 'Goods that leave and goods that arrive.']);
       // (e) is rebuilt a panel a commit (SITE-PAGE CREATE I): a panel not yet rebuilt is left out here; Trade's is in
       const pending = folds.filter((f) => !PANELS_REBUILT.includes(f.querySelector(':scope > button .sheet-fold-title')?.textContent));
       const panelInside = (el) => pending.some((f) => f.contains(el.closest('.sheet-fold-body > :not(.sg-help-line)'))) || !!el.closest('button[aria-label^="Help: "]');
@@ -563,7 +563,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
         const facts = () => [...closeout().querySelectorAll('.cr-fact')].map((f) => [...f.children].map((c) => c.className));
         expect(facts().length, 'the six facts').toBe(6);
         expect(facts().every((f) => f.join() === 'cr-fact-label,cr-fact-value'), 'each fact its label and its value').toBe(true);
-        expect(closeout().querySelector('.cr-closeout-focal')?.firstChild.textContent).toBe('Fully procedural');
+        expect(closeout().querySelector('.cr-closeout-focal')?.firstChild.textContent).toBe('Nothing set');
         expect(closeout().querySelector('button'), 'no button: "Forge a draft" is the one gold action').toBeNull();
         drawsNothing(closeout(), 'the close-out, fully procedural');
         // steered: an emphasis, a forced and an excluded house, a campaign: every line it can draw, on the paper

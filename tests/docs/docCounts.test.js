@@ -243,8 +243,11 @@ describe('product copy: the pipeline rail states no step count (dom-4)', () => {
     expect('the steps the engine took'.match(re)).toBeNull();
   });
 
-  it('the rail promise survives (the absence arm is not vacuous)', () => {
-    expect(enJs).toMatch(/The rail shows the steps the engine took\./);
+  it('the coach block the absence arm reads is live (the absence arm is not vacuous)', () => {
+    // The rail's promise left as dead copy (the nineteenth chair's ruling (r)); the block the arm counts in still
+    // carries the card's worded button.
+    const coach = enJs.match(/coach:\s*\{([\s\S]*?)\n {4}\},/);
+    expect(coach?.[1]).toMatch(/dismiss:\s*'Done'/);
   });
 });
 

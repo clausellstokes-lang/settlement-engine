@@ -521,32 +521,6 @@
     "5b92ba2cefa187e6"
    ]
   ],
-  "src/components/generate/nextSteps.js": [
-   [
-    "house: library",
-    "family",
-    "Save it to your library",
-    "6a0b2020e608c7c2"
-   ],
-   [
-    "house: library",
-    "family",
-    "You've reached your library's save cap.",
-    "bd27180fc66cc163"
-   ],
-   [
-    "house: library",
-    "family",
-    "Drag it from your library onto the map to link trade and neighbours.",
-    "8cf3b6cdd8c39050"
-   ],
-   [
-    "house: library",
-    "family",
-    "Save it first, then drag it from your library to link trade and neighbours.",
-    "ca731a16f5646fbd"
-   ]
-  ],
   "src/components/home/LandingArtifacts.jsx": [
    [
     "smith",

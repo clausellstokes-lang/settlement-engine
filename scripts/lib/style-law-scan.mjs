@@ -228,7 +228,6 @@ export const ALLOW = Object.freeze({
   'src/copy/en.js': Object.freeze({
     'the-engine': Object.freeze([
       'surveyorDoor.proposed',
-      'guidance.postGenCoach.simulated',
       'guidance.notes.realm.empty.a',
       'guidance.notes.dossier.first.a',
       'guidance.notes.dossier.onward.a',

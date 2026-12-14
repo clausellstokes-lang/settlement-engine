@@ -193,7 +193,7 @@ export default function WizardCloseout() {
             nothing deviates, the headline says so outright. */}
         {summary.procedural ? (
           <div className="cr-closeout-focal">
-            Fully procedural
+            Nothing set
           </div>
         ) : (summary.emphasis || summary.constraintParts.length > 0 || summary.place) ? (
           <div className="cr-closeout-focal">

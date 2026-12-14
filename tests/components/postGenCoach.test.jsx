@@ -144,11 +144,11 @@ describe('PostGenCoach — what\'s-next steps', () => {
     render(<PostGenCoach />);
     // Save is the first forward move; for an anon user it carries the
     // free-account framing.
-    clickNextUntil(() => screen.queryByText(/create a free account/i));
-    expect(screen.getByText(/create a free account/i)).toBeTruthy();
+    clickNextUntil(() => screen.queryByText(/Save with a free account/i));
+    expect(screen.getByText(/Save with a free account/i)).toBeTruthy();
     // Each subsequent move is its own step.
-    clickNextUntil(() => screen.queryByText('Export a PDF'));
-    expect(screen.getByText('Export a PDF')).toBeTruthy();
+    clickNextUntil(() => screen.queryByText('Export PDF'));
+    expect(screen.getByText('Export PDF')).toBeTruthy();
     clickNextUntil(() => screen.queryByText('Refine the details'));
     expect(screen.getByText('Refine the details')).toBeTruthy();
     clickNextUntil(() => screen.queryByText('Place it on your world map'));
@@ -161,8 +161,8 @@ describe('PostGenCoach — what\'s-next steps', () => {
 
   it('shows the free-account save framing for anonymous users', () => {
     render(<PostGenCoach />);
-    clickNextUntil(() => screen.queryByText(/create a free account/i));
-    expect(screen.getByText(/create a free account/i)).toBeTruthy();
+    clickNextUntil(() => screen.queryByText(/Save with a free account/i));
+    expect(screen.getByText(/Save with a free account/i)).toBeTruthy();
   });
 
   it('shows the library save framing for signed-in users who can save', () => {
@@ -173,8 +173,8 @@ describe('PostGenCoach — what\'s-next steps', () => {
     // itself is pinned in the origin block below.
     localStorage.setItem('sf:guidance:dossier_first_callouts', '1');
     render(<PostGenCoach />);
-    clickNextUntil(() => screen.queryByText(/Save it to your library/i));
-    expect(screen.getByText(/Save it to your library/i)).toBeTruthy();
+    clickNextUntil(() => screen.queryByText(/Save to Library/i));
+    expect(screen.getByText(/Save to Library/i)).toBeTruthy();
   });
 
   it('"Done" on the final step dismisses the coach and persists via the unified key', () => {
@@ -195,12 +195,12 @@ describe('PostGenCoach — what\'s-next steps', () => {
     expect(second.container.firstChild).toBeNull();
   });
 
-  it('the ghost "got it" control dismisses from any step and persists (phone card)', () => {
+  it('the ghost "Done" control dismisses from any step and persists (phone card)', () => {
     // The desktop corner card carries one exit, the house close; the phone card keeps
     // its in-flow shape and with it this second, worded exit.
     setViewport(390, 844);
     const view = render(<PostGenCoach />);
-    fireEvent.click(screen.getByRole('button', { name: /got it from here/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Done' }));
     expect(view.container.firstChild).toBeNull();
     expect(localStorage.getItem('sf:guidance:wizard_next_steps')).toBe('1');
   });
@@ -437,15 +437,15 @@ describe('PostGenCoach — the corner card (the owner, 2026-10-30)', () => {
   it('one idea per panel: the headline, the current step and back/next, nothing else', () => {
     render(<PostGenCoach />);
     expect(screen.getByText('Erdenkul is ready.')).toBeTruthy();
-    expect(screen.getByText(/create a free account/i)).toBeTruthy();
-    expect(screen.queryByText('Export a PDF')).toBeNull();
+    expect(screen.getByText(/Save with a free account/i)).toBeTruthy();
+    expect(screen.queryByText('Export PDF')).toBeNull();
     expect(screen.getByRole('button', { name: 'Next' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Close' })).toBeTruthy();
     // One exit on the small card: the house close (the worded ghost exit is the phone's).
-    expect(screen.queryByRole('button', { name: /got it from here/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Done' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     expect(screen.getByRole('button', { name: 'Back' })).toBeTruthy();
-    expect(screen.getByText('Export a PDF')).toBeTruthy();
+    expect(screen.getByText('Export PDF')).toBeTruthy();
   });
 
   it('a click on the header folds it to a one-line pill, and the pill unfolds it', () => {

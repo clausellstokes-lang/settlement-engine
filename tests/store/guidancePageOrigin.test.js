@@ -146,7 +146,7 @@ describe('the page budget across the lifecycle — one at a time, in order', () 
     try { localStorage.clear(); } catch { /* no-op */ }
   });
 
-  it('a signed-in newborn is shown the coach FIRST, then the preserved steps', () => {
+  it('a signed-in newborn is shown the coach FIRST, then nothing', () => {
     // The first-dossier teaching band that outranked the coach (60 to 50) is removed (site
     // defects T, 2026-12-06): a first dossier opens with no teaching card, so the coach is
     // the highest-priority unbidden whisper on /create for a signed-in newborn.
@@ -158,9 +158,8 @@ describe('the page budget across the lifecycle — one at a time, in order', () 
     };
     expect(selectPageWhisper(HOME, ctx)?.id).toBe(SUBJECT);
     markGuidanceDismissed(SUBJECT);
-    // The three preserved coach steps are next in priority — the page never goes quiet
-    // while teaching remains, and never shows two things at once.
-    const third = selectPageWhisper(HOME, ctx);
-    expect(third?.id).toBe('postgen_read_dossier');
+    // The three preserved coach steps that came next left as dead copy (the nineteenth chair's ruling (r)): once the
+    // coach is closed the page shows nothing, and it never showed two things at once.
+    expect(selectPageWhisper(HOME, ctx)).toBeNull();
   });
 });

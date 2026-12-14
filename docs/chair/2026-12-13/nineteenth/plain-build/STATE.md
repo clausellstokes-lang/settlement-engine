@@ -209,15 +209,94 @@ the one rewording named under unit 2 (p).
 
 - MEASURED FIRST (00:29 UTC): `sourceCitationIntegrity.walker` ARM 2 red with the four named lines AND the same four
   addresses quoted in this lane's own STATE (the stop's description, lines 111 to 113).
-- RE-AIMED, exactly the four, each to the thing its sentence names:
-  - `site-pages/create/STATE.md:783`: `ConfigurationPanel.jsx:510` to `:478` (the sheet's "No. Historical mode"
-    option, standing).
-  - `site-pages/create-advanced/STATE.md:45`: `WizardCloseout.jsx:241-252 (GOLD_BG chips)` to `WizardCloseout.jsx
-    (GOLD_BG chips)`: the gold chips no longer stand (the closing list is a field list now), so the file's name with
-    no line.
-  - `words-build/STATE-A.md:245`: `CharacterPresetCard.jsx:234` to `:186` (where `PrioritySliders` is mounted) and
-    `ConfigurationPanel.jsx:523` to `:493` (where the nearby resources' panel is mounted). The other addresses of
-    that row are within their files and are not touched.
+- RE-AIMED, exactly the four, each to the thing its sentence names (given here as "line N", so that this record is
+  not itself read as a citation):
+  - `site-pages/create/STATE.md`, its line 783: ConfigurationPanel.jsx line 510 to line 478 (the sheet's "No.
+    Historical mode" option, standing).
+  - `site-pages/create-advanced/STATE.md`, its line 45: WizardCloseout.jsx lines 241 to 252 (GOLD_BG chips) to the
+    file's name alone: the gold chips no longer stand (the closing list is a field list now).
+  - `words-build/STATE-A.md`, its line 245: CharacterPresetCard.jsx line 234 to line 186 (where `PrioritySliders` is
+    mounted) and ConfigurationPanel.jsx line 523 to line 493 (where the nearby resources' panel is mounted). The other
+    addresses of that row are within their files and are not touched.
 - THIS LANE'S OWN STATE: the stop's four quoted addresses (lines 111 to 113) are reworded "at line N" so the walker
   does not read a record of the stop as a citation; their meaning is unchanged.
 - After (00:30 UTC): `sourceCitationIntegrity.walker` 18 of 18 green.
+- A SLIP OF MINE, SAID: the walker was run before this section was appended, and the section first quoted the four
+  old addresses whole, so the pushed `67202332e` reds the walker on four lines of this file. The commit of (q) to (v)
+  rewords them as above; the walker is green after it.
+
+## UNIT 2 (q) TO (v): THE WORDS UNIT 4 LEFT (one commit of words), HELD AT ONE STOP
+
+Every sentence old beside new is in `OLD-NEW.md` (the card at the corner; a settlement's page; three rows of the
+Create page moved in place).
+
+- (q) THE CARD STAYS; ITS WORDS ARE CUT. `generate/nextSteps.js`: each step its label, in the words the page's own
+  control bears ("Save to Library", "Save with a free account", "Export PDF"); "Refine the details" and "Place it on
+  your world map" have no control of their own on the page and keep their labels. Every hint out but the full
+  library's: "Your library is full. Free a slot or upgrade." The `footer`'s hint out (nothing reads the footer). The
+  `saved` argument is read by nothing now and is kept as `_saved` (no caller moves). `PostGenCoach.jsx`: the hint's
+  paragraph is drawn only when a step has one (both cards), so a hint takes its element with it; no layout else.
+  F2: "I've got it from here" is "Done".
+  - READ AS THE CHEAPER OF TWO HONEST READINGS (COMMON 16 (b)): the save step where the library is full is labelled
+    "Save to Library", the save control's words for a person who has an account. The page's own button in that state
+    reads "Save with a free account" (`SaveToLibraryButton.jsx` draws the visitor's door whenever `canSave()` is
+    false), which would be false on that step. NAMED, NOT BUILT: that button's words for a signed-in person at the cap.
+  - A FIND FOR THE CHAIR (F2): on a phone, on the LAST step, the card shows two buttons named "Done": the worded
+    button and the primary, which reads "Done" on the last step (both close the card). Ruling (q)'s aim, "no two
+    controls of the card bear one name", holds on every step but the last. Built as ruled; sent.
+  - F6: nothing printed `guidance.wizardNextSteps`, and the registry walker requires every whisper's body to resolve,
+    so it could not go with its key without weakening that arm. Its line becomes the card's plain name ("What is next
+    for this dossier", the words the card's two regions already spoke), and both regions now read it: no spoken or
+    printed change. COMMON 16 (b).
+- (r) THE THREE ROWS: MEASURED, DEAD. No page draws `postgen_read_dossier`, `postgen_watch_simulated` or
+  `postgen_save_it` (no host renders a page whisper's body; the coach renders its own steps). Their priorities (30,
+  29, 28) sit under the coach's own (50), and the coach shows only when the page's one whisper is its own, so the
+  card shows exactly when it showed. They left with their three keys. F5's three saves stand on the pricing page
+  (the ladder's free cell reads `TIER_FACTS.free.saveLimit`, 3). The coach's tests: red only on the old labels,
+  re-aimed; green after.
+- (s) F7: `guidance.welcomeBack` printed nowhere (`WelcomeBackCard.jsx` prints its own `hero.welcomeBack.*` lines);
+  the key went and the whisper's body now names the card's own label `hero.welcomeBack.eyebrow`, so the walker's
+  arm holds and nothing of the card moves. COMMON 16 (b).
+- (t) C42: "Marks this town as part of your campaign world." out; "Future changes become events on a timeline." and
+  the state after the act stand.
+- (u) "Fully procedural" is "Nothing set".
+- (v) "A forced service brings its institution."; the second state while a settlement is made, "founding the
+  institutions...". Searched what units 2 to 4 added: the houses' pill ("Each house: ...") is the owner's sentence and
+  older than unit 2; `PipelineRail.jsx`'s "a house's draw" is a code comment about the staple's houses. Nothing else.
+
+THE STOP (COMMON 16, kept (5)), SENT TO THE CHAIR: `presumedThings.walker` ARM 1 reds on TWO NEW LINES of
+`generate/nextSteps.js`, "Save to Library" and "Your library is full. Free a slot or upgrade.": the guard reads every
+literal of three words or more under `src/components` that uses a registered thing's word ("library", the house), and
+its register is shrink-only and keyed by file (the same words stand banked for `SaveToLibraryButton.jsx` and
+`LookRail.jsx`; the old labels' rows left with them by `--shrink`). The card cannot take the ruled words without a
+row or a move of the words out of the guard's roots. Options for the chair: (A) a row each under the reason the
+file's old rows bore ("family"); (B) the two lines read from the copy file; (C) other words. NOT CURED until ruled;
+this commit carries the red.
+
+RUNS BY NAME (00:32 to 00:42 UTC): 34 files (the holders found by a fixed-string search of the old lines, the
+guidance walkers, the style law, the census, the locales). Red, each red the same at the base: `docCounts`'s
+migration count, `guidanceRegistry.walker`'s title= census (502, as PLAIN BUILD 1 left it), `deepCraftKillList`,
+`phoneChromeFloor.census`, `negativeAssertionAnchor.walker` (the same eight files), `presumedThings.walker`'s Defense
+tab row, and `sovereigntyLightingContract.walker` (two arms: `foreignGuestHold.test.js` 109 against 106, the file
+count 4249 against 3996), A BASE RED NAMED IN NO STATE BEFORE, RUN AT THE BASE `84757e85e` in a scratch worktree:
+the same two arms, the same figures. New: the stop's two lines only.
+
+THE PHONE'S FLOOR (ruling (w)): `phoneChromeFloor.census` red as at PLAIN BUILD 1's close; its figures not taken
+again.
+
+## SIGNED BY THE SEAT (N-96), PLAIN BUILD 2
+
+| file | old | new | cause |
+|---|---|---|---|
+| three closed seats' STATE files | four past-EOF citations | re-aimed | (p), signed by the chair |
+| this lane's `STATE.md` | the stop's four quoted addresses as citations | "at line N" | (p) |
+| `tests/components/wizardNextSteps.test.js` | every step and the footer carry a hint; the cap's label names a slot, its hint "cap" | no hint on any; the cap's label names the library, its hint the ruled sentence | (q) |
+| `tests/components/postGenCoach.test.jsx` | "Export a PDF", "Save it to your library", "create a free account", the button "got it from here" | "Export PDF", "Save to Library", "Save with a free account", "Done" | (q), F2 |
+| `tests/components/wizardCloseout.test.jsx`, `customContentDrawCloseout.test.jsx`, `createFormFrame.test.jsx` | "Fully procedural"; the services' hint with "the house" | "Nothing set"; "A forced service brings its institution." | (u), (v) |
+| `tests/docs/docCounts.test.js` | the anchor pins "The rail shows the steps the engine took." | the anchor pins that the coach block the absence arm reads is live ("Done") | (r): the anchor's sentence went |
+| `tests/domain/guidanceRegistry.walker.test.js` | the per-surface budget pinned on `dossier`; the veteran's band on `dossier` | on `config` (six whispers); the realm's teaching band on its page, a newborn as its anchor | (r): `dossier` holds no whisper now |
+| `tests/lint/guidanceOrigin.walker.test.js` | the registry has 15 or more whispers; the page budget pinned on /create | 12 or more (three left); on /realm (three unbidden) | (r) |
+| `tests/store/guidancePageOrigin.test.js` | after the coach, `postgen_read_dossier` | after the coach, nothing | (r) |
+| `tests/lint/presumedThings.widened.register.json` | the four rows of `nextSteps.js` | out (by `--shrink`; the Defense tab's stale row, not this seat's, put back) | (q) |
+| `scripts/lib/style-law-scan.mjs` | the allowance `guidance.postGenCoach.simulated` | out: its key is gone | (r) |
+| `src/domain/display/guidanceRegistry.js` | three whispers; `home_welcome_back`'s body `guidance.welcomeBack` | out; `hero.welcomeBack.eyebrow` | (r), (s) |

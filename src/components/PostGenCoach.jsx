@@ -268,7 +268,7 @@ export default function PostGenCoach() {
       <div
         ref={cardRef}
         role="region"
-        aria-label="What is next for this dossier"
+        aria-label={t('guidance.wizardNextSteps')}
         tabIndex={-1}
         style={{
           ...anchor,
@@ -330,9 +330,11 @@ export default function PostGenCoach() {
             }}>
               {cur.label}
             </h3>
-            <p style={{ margin: `${SP.xs}px 0 0`, fontSize: FS.sm, color: BODY, lineHeight: 1.5 }}>
-              {cur.hint}
-            </p>
+            {cur.hint && (
+              <p style={{ margin: `${SP.xs}px 0 0`, fontSize: FS.sm, color: BODY, lineHeight: 1.5 }}>
+                {cur.hint}
+              </p>
+            )}
             <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginTop: SP.md }}>
               {step > 0 && (
                 <Button variant="secondary" size="sm" onClick={back} icon={<ChevronLeft size={12} />}>
@@ -375,7 +377,7 @@ export default function PostGenCoach() {
       // is FirstDossierCallouts' labelled region. The name is the card's own stable rubric,
       // not the step heading, which changes under the reader as they page through.
       role="region"
-      aria-label="What is next for this dossier"
+      aria-label={t('guidance.wizardNextSteps')}
       tabIndex={-1}
       style={{
         ...dock,
@@ -445,17 +447,20 @@ export default function PostGenCoach() {
         }}>
           {cur.label}
         </h3>
-        {/* The first forward move (Save) reads as the key next step — a gold
-            left-rule + weight; the rest are quiet rows. */}
-        <p style={{
-          margin: `${SP.sm}px 0 0`, fontSize: FS.sm,
-          color: cur.primary ? INK : BODY,
-          fontWeight: cur.primary ? 600 : 400,
-          lineHeight: 1.55,
-          ...(cur.primary ? { paddingLeft: SP.md, borderLeft: `2px solid ${GOLD}` } : null),
-        }}>
-          {cur.hint}
-        </p>
+        {/* A step bears its label alone; the one line left is the full library's error with its remedy
+            (ruling (q)), and with no line there is no element. The first forward move (Save) reads as the key
+            next step: a gold left-rule + weight. */}
+        {cur.hint && (
+          <p style={{
+            margin: `${SP.sm}px 0 0`, fontSize: FS.sm,
+            color: cur.primary ? INK : BODY,
+            fontWeight: cur.primary ? 600 : 400,
+            lineHeight: 1.55,
+            ...(cur.primary ? { paddingLeft: SP.md, borderLeft: `2px solid ${GOLD}` } : null),
+          }}>
+            {cur.hint}
+          </p>
+        )}
 
         {/* Actions */}
         <div style={{
