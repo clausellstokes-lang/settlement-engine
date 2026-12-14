@@ -2,6 +2,16 @@
 
 Plain words, no file's name. Each row is the owner's to strike.
 
+## PLAIN LAST 4
+
+### Share to Gallery: the box to publish the narrated version (shown when the settlement has narration)
+
+| where | old | new |
+|---|---|---|
+| beside the box "Publish the AI-narrated version" | ... instead of the raw simulation. Viewers see your refined prose; DM-private content is stripped unless you enable the option below. Save details (or re-share) to apply. | ... instead of the settlement as simulated. Visitors see your narrated prose; DM-private content is stripped unless you enable the option below. Save details (or re-share) to apply. |
+
+The two wordings follow the share note beside it (the chair's N-142 point 3); the rest of the sentence is letter for letter.
+
 ## UNIT 2: THE SMALL ROWS THE PLAIN LANES LEFT
 
 ### The page after a payment

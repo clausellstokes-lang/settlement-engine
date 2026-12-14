@@ -9,11 +9,17 @@ Seated 2026-12-14 by the twentieth chair (`session_01ACmDYYYmz4JBoaSY4q4gBe`). S
 | unit | what | state |
 |---|---|---|
 | 1 | THE BASE AND THE MEETING WITH THE JOIN | DONE 16:11 UTC: `npm ci` 0; the join's tip `becc57644ed6` merged by git's own fast-forward; the three push gates 0 (lint 0 errors, 40 warnings) |
-| 2 | the checkbox's sentence on Share to Gallery | next |
+| 2 | the checkbox's sentence on Share to Gallery | BUILT: the two wordings of the share note, the rest letter for letter; no test pinned the old words, so no pin was re-aimed |
 | 3 | the curation panel's labels | measured: the labels are not in the named file (see below) |
 | 4 | the step "Share with your players"; the anchors walker's seven lines | open |
 | 5 | the Delete on a frozen save, measured first | open |
 | 6 | THE CLOSE | open |
+
+### HOLDERS BY NAME, UNIT 2
+
+27 files (every test naming `ShareToGallery`, and the guard `tests/lint/appVoice.walker.test.js`): 3 red in 2 files, NONE
+MINE: `playerFilesAtRest` (f) 1 and `phoneChromeFloor.census` 2, red the same by name at `8bc00aa75` (the base) in a
+scratch worktree outside the tree. The guard green.
 
 ### RESUME PLAN, PLAIN LAST 4 (for a successor on another account, from this file alone)
 
