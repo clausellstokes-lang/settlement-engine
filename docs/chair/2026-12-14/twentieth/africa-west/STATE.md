@@ -7,7 +7,7 @@ A words seat of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe), THE SECO
 under this folder alone; changes no file of the product. Aim: THE FLOOR (T-8 point 2 (a)): 53 men's names and 30
 women's a people, a row SEEN counts, FROM KNOWLEDGE counts up to the SEEN of its list, a row listed apart never.
 
-Last written 19:39 UTC on 2026-12-14.
+Last written 19:42 UTC on 2026-12-14.
 
 ## PROGRESS BY THE START FILE'S ORDER
 
@@ -17,7 +17,13 @@ Last written 19:39 UTC on 2026-12-14.
    read "Temple", "Temples", "Access to a temple" (`HOUSES.tsv`, T-8 (e)); the Hausa second part prints "son of" and
    "daughter of" (`NAMING-RULES.md`); the staples' leaning noted (`STAPLES.md`). Tiramakhan and Fakoli stay apart;
    Obalokun and Sharefa stay; the king lists' rare names stay. The article stood already.
-3. THE WOMEN: not begun.
+3. THE WOMEN, DONE (seven searches): HAUSA WOMEN AT THE FLOOR, 33: eight mothers of kings from the scholars' lists drawn
+   from the Kano Chronicle (Kaunasu, Salmata, Tasafi, Duki, Zama, Zenabu, Yerduna, Baiwa). YORUBA WOMEN 24, short 6:
+   Talabi (Akinnaso, 1980) and Iyayun (Johnson; Oyewumi, 1998) SEEN; Ayinke and Asabi FROM KNOWLEDGE (searched once, met
+   on name-meaning lists only); three searches gave no scholar's list of the women's oriki (Akinyemi, 1993, on women's
+   oriki was met by its title only). MANDE WOMEN 17, short 13: Triban and Namandje (the epic) and Kanku (the Tarikh
+   al-Fattash, Levtzion's reading) SEEN; three searches gave no list of Mande women's names. LEFT AT THAT LEVEL by the
+   release bar: two honest searches each added nothing more.
 4. THE PLACE HALVES: not begun.
 5. THE ROWS FROM KNOWLEDGE: not begun.
 6. THE MEN, THEN THE CLANS: not begun.
@@ -28,11 +34,11 @@ Last written 19:39 UTC on 2026-12-14.
 | List | SEEN | FROM KNOWLEDGE | Counted | Floor | Short of floor | Bar | Short of bar |
 |---|---|---|---|---|---|---|---|
 | Hausa men | 28 | 12 | 40 | 53 | 13 | 70 | 30 |
-| Hausa women | 15 | 10 | 25 | 30 | 5 | 70 | 45 |
+| Hausa women | 23 | 10 | 33 | 30 | AT THE FLOOR | 70 | 37 |
 | Yoruba men | 27 | 14 | 41 | 53 | 12 | 70 | 29 |
-| Yoruba women | 10 | 10 | 20 | 30 | 10 | 70 | 50 |
+| Yoruba women | 12 | 12 | 24 | 30 | 6 | 70 | 46 |
 | Mande men | 9 | 7 | 16 | 53 | 37 | 70 | 54 |
-| Mande women | 7 | 7 | 14 | 30 | 16 | 70 | 56 |
+| Mande women | 10 | 7 | 17 | 30 | 13 | 70 | 53 |
 | Mande clans | 10 | 10 | 20 | none | | 60 | 40 |
 
 ## SIGNED BY THE SEAT (N-96), THE SECOND SITTING
@@ -42,6 +48,11 @@ Last written 19:39 UTC on 2026-12-14.
   place of the first sitting's "Shrine". The other honest reading, "Prayer hall" as the Arabic-inspired row prints, was
   not taken: one cell a culture, and the forest's faith was not a hall of prayer. The monasteries' three rows print the
   stored name, as four of the five do.
+- (b) "Zama" and "Zenabu", the two readings of one king's mother's name, are entered as two women's names: each is a
+  woman's name the record gives in the age. Strike "Zenabu" and the Hausa women stand at 32, still at the floor.
+- (b) "Nana Triban" of the epic is entered as "Triban": "Nana" is a form of address, and a given name prints as one word.
+- (b) A mother of a Kano king is SEEN where a search showed her name in the reference lists of the kings built from
+  Palmer's translation, as the first sitting counted its rows; the Chronicle's own page was not opened.
 
 ## RESUME PLAN (the second sitting)
 
