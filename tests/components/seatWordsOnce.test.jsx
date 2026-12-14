@@ -25,7 +25,7 @@ import { rulingChainOf } from '../../src/domain/dossier/powerStrata.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
-import { officeAsHeld } from '../../src/data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door
+import { OFFICE_FACES, officeInFace } from '../../src/domain/people/officeFace.js'; // CULTURE-TRUE 127 (127-33): the one print door; NAMES PAIR 2: in its face
 
 afterEach(cleanup);
 
@@ -76,7 +76,7 @@ function n6MissesOf(s, key) {
   // second reading of the stored word
   // 127-35: an office is a role that is neither the title nor the house's face (cardPowers.js :: cardOfficeOf's pair): a 127 face's
   // role is its face word beside a minted title, and holds no office
-  const office = holder && holder.institution?.kind === 'house' && holder.role !== holder.title && holder.role !== holder.institution?.title ? officeAsHeld(holder) : null;
+  const office = holder && holder.institution?.kind === 'house' && holder.role !== holder.title && holder.role !== holder.institution?.title ? officeInFace(holder, s, OFFICE_FACES.OWN) : null; // NAMES PAIR 2: with a name, the own title (N-73 point 1 (b))
   if (!office) return [];
   const c = render(<InstitutionsTab settlement={s} />).container;
   const rows = [...c.querySelectorAll('[data-testid="institution-face"]')].map((r) => r.textContent || '').filter((t) => t.includes(name));

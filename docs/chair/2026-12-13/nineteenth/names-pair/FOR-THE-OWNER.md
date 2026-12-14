@@ -18,9 +18,16 @@ Written by NAMES PAIR 2, kept current at every push. Plain words; old beside new
    leads it. It now prints the pair. The same on the second look of the page and on the printed dossier's person
    entry. A town's caretaker of an empty seat prints "Acting" before the pair.
 
-Not yet built (each prints today's plain word until its turn): the seat's row on the Power page, the house rows that
-name the leader, the caretaker's sentence, the powers' view, the lists and tables of people, the sheet for tonight, the
+2. WITH A NAME. The house row on the Institutions page that names the leader now opens on the culture's own title
+   before the name: "Burgomaster Luitgard Neumann" (was "Mayor Luitgard Neumann"). A caretaker of an empty seat, named on
+   a tie's card: "Acting Duumvir" (was "Acting First Councillor"). Where the culture has no own title, the plain word.
+
+Not yet built (each prints today's word until its turn): the powers' view, the lists and tables of people, the sheet for tonight, the
 world book, the campaign book, the quotes and rumors.
+
+Kept as today, by the app's own build rule (these files load with the town's maker and cannot reach the culture's table
+without slowing the first screen): the Power page's seat row and its caretaker sentence, and the person's "known
+locally as" line. A later change can hand them the word from outside.
 
 ## The leader's power line, old beside new (one born town of each culture at each size; only the towns that change)
 

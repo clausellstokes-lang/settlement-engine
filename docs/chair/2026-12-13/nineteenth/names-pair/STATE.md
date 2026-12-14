@@ -212,7 +212,8 @@ letter). This seat's session: session_01FbPLbdiwTDQvm7dspaUcYY.
 |---|---|---|
 | (a) | ONE MERGE of the join, `lane/fifth-join-2026-12-13` at `97f42cac3ad0` (read by name 09:10 UTC): no conflict; the packet manifest not staged | `900b909e4` |
 | (c) batch 1 | THE CARD'S POWER LINE PRINTS THE PAIR: the card, its twin, the printed dossier's card | `b754d57d5` |
-| 8 | THE GUARANTEE THAT RIDES WITH EVERY PAIR: what is withheld is withheld in both words | this push |
+| 8 | THE GUARANTEE THAT RIDES WITH EVERY PAIR: what is withheld is withheld in both words | `57b662215` |
+| (c) batch 2 | WITH A NAME, THE OWN TITLE: the house rows that name the leader, the keeper's caretaker form | this push |
 
 ## THE BASE ON THE MERGED TREE (at `900b909e4`)
 
@@ -261,13 +262,46 @@ letter). This seat's session: session_01FbPLbdiwTDQvm7dspaUcYY.
   adds no road of its own; the test proves both by execution.
 - IT RUNS BY NAME BEFORE EVERY LATER PUSH, with `doorFormsWithheld.test.js` (the house's twin; the house pair is unit 7)
   and the edge guard.
+- GROWN WITH BATCH 2 (N-133 point 5: the test grows with every batch): read surface by surface, every leak listed; the
+  house row (`connectionOf`) joins it. Under the one plant 18 leaders leak on the door, the twin, the printed dossier and
+  THE HOUSE ROW by name; restored, `publicSafe.js` sha256 `4c48929812be24a0...` equal, green. On a reader's page the card
+  itself prints no seat office even with the house shown (the served record's own behaviour), so the control reads the
+  surfaces together. The maker's alone, listed in the file's head: a tie card's keeper form.
 - The house half of unit 8 ("Plain (Own)" for a house, listed where a withheld house's forms are listed) rides with unit
   7, when the house's pair is built.
+
+## BATCH 2: WITH A NAME, THE OWN TITLE (face OWN)
+
+- `src/domain/people/seatKeeperDisplay.js`: `connectionOf` (the house row "<office> <name>", read by the Institutions tab
+  and its twin `institutionsView.js`) prints the office through the door, face OWN, the keeper's in its caretaker form;
+  `keeperFormInFace(town, face)` (new): `keeperFormOf` with a dual-hat keeper's office through the door.
+- `src/domain/people/seatKeeper.js`: `seatKeeperLineOf` and `seatKeeperStyledNameOf` take an optional form in its face (the
+  door is not imported here: the door imports this file).
+- `src/components/new/npcComponents.jsx`: a tie's card styles the keeper by `keeperFormInFace(..., OWN)`.
+- LINES OF THE ACCOUNT, THE ENGINE'S CORE (no door): `src/domain/dossier/powerStrata.js` (the seat row's keeper sentence,
+  and the seat row), `src/domain/npcProfile.js`, `src/domain/dossier/faithReading.js` lie in the closure the engine's core
+  is derived from (`vite.config.js :: computeEngineSharedDomain`, every domain file a generator reaches): an import of the
+  door there puts the door and `cardDoor.js` in the core (MEASURED: the edge guard red by three edges with the import in
+  `powerStrata.js`, green with it out). They print today's word. A cure would hand the faced form in from a caller
+  outside the closure, as `cardPowerLine` takes it; named, not built.
+- RED FIRST: `tests/domain/people/officeFaceOwn.test.jsx` (new), 3 cases, red 3 of 3 on the batch-1 tip ("Mayor Luitgard
+  Neumann" where "Burgomaster Luitgard Neumann" is due; "Acting First Councillor" where "Acting Duumvir"), green on the
+  cure. ONE PLANT A CALLER (OWN made PAIR), each red, each out, sha256 equal: `seatKeeperDisplay.js` `f180e6b43e7a9a3c`,
+  `npcComponents.jsx` `b806827dfb1add69`.
+- NAMED FILES: the 71 test files that import `seatKeeper.js`, `seatKeeperDisplay.js`, the Institutions tab or its twin, and
+  those of `npcComponents.jsx` that read a keeper: 14 red; 12 of them the batch-1 tip's own, case for case (run there);
+  the 2 new (`seatWordsOnce` N6, `seatKeeper` F7) pinned the Connection row to today's word and are re-aimed to the
+  ruled face (SIGNED BY THE SEAT, below): both green.
+- A COHERENCE SEAM, NAMED FOR THE CHAIR: where a culture sets a plain word of its own (East-Asian "Chief", Slavic
+  "Elder", Mesoamerican "Chief"), the house row now names the holder by it while the seat row (engine's core) prints
+  the stored word ("Headman"). Sent by message.
 
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
 |---|---|---|---|
+| `tests/components/seatWordsOnce.test.jsx` (N6, the Connection row) | opens on `officeAsHeld(holder)` | opens on `officeInFace(holder, town, OWN)` | the row names the holder: the own title (N-73 point 1 (b)); still exact, still the office held and no other office's word |
+| `tests/domain/people/seatKeeper.test.js` (F7, the Connection row) | opens on the card's caretaker form of today's word | opens on `seatOfficeInFace(keeper, town, OWN, true)`, and that form must itself be a caretaker's form | the same ruling; the card and the seat row checks stand unchanged |
 | `seatOfficeInFace` (keeper) | a first draft made a crown's keeper the Regent from the plain word | the caretaker's form of the office in its face | no crown passes the door: the branch guarded a thing supposed (N-77 point 2 (a)) |
 
 ## LISTED FOR THE JOIN'S ONE SIGNING
@@ -281,15 +315,14 @@ letter). This seat's session: session_01FbPLbdiwTDQvm7dspaUcYY.
    N-128 that names this seat or lane.
 2. Base figures above are this tree's (N-96 (d)).
 3. Unit 8 is built: run `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js` and the edge
-   guard by name before every push. NEXT, the callers' batches in this order: (2) the keeper's forms and the house rows
-   that name the leader, OWN (`seatKeeper.js :: keeperFormOf` and its line, `seatKeeperDisplay.js :: connectionOf`; the
-   door imports `seatKeeper.js`, so a cycle is met: break it by moving `governmentOf`'s read, or pass the faced office in,
-   as `cardPowerLine` does); (3) the seat row (`dossier/powerStrata.js`) and the powers' view (`people/patronage.js ::
+   guard by name before every push. Batches 1 and 2 are built. NEXT, in this order: (3) the seat row (`dossier/powerStrata.js`) and the powers' view (`people/patronage.js ::
    dmPowerViewOf`), PAIR; (4) lists and tables (`institutionTable.js`, `SessionMode.jsx`, `GalleryMemberVisibility.jsx`,
    `SettlementDetailEditNames.jsx`, `ChroniclePanel.jsx`, `SuccessorPrompt.jsx`, the tie rows through `copiedRoleAsHeld`),
    PAIR; (5) exports (`tonightSheet.js`, `generateWorldBook.js`, `generateCampaignPDF.js`), an entry of a person PAIR, a
    sentence OWN; (6) the speech and the sentences (`voicePlan.js`, `plotHooks.js`, `entities/npcs.js`), OWN. ENGINE CORE
-   (no door): `npcProfile.js`, `cardPowers.js` keep the plain word, lines of the account. Generators write at birth: never
+   (no door; `closure.mjs` below lists a file's membership): `npcProfile.js`, `cardPowers.js`, `powerStrata.js`,
+   `faithReading.js` keep today's word, lines of the account; a file outside the closure today can enter it when a closure
+   member imports it, so run the edge guard by name after every import of the door. Generators write at birth: never
    wired. Then units 5, 6, 7, 9, 10.
-4. Scratch: `census.mjs` births one town per culture and size (seeds `np2-<culture>-<size>-<i>`) and lists each leader's
+4. Scratch: `closure.mjs` replicates `computeEngineSharedDomain` and says which files lie in the closure. `census.mjs` births one town per culture and size (seeds `np2-<culture>-<size>-<i>`) and lists each leader's
    held word and three faces; rebuild from this line.

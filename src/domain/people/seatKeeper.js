@@ -90,12 +90,12 @@ export function keeperFormOf(settlement) {
 /**
  * The seat row's keeper sentence: "Acting Burgomaster Tserenpuntsag Barlas, the senior guild master, keeps the seat
  * meanwhile." / "Regent Biljana Nikolić keeps the seat meanwhile."; '' where the seat is held or no one keeps it.
- * @param {unknown} settlement @returns {string}
+ * @param {unknown} settlement @param {string} [shownForm] NAMES PAIR 2: the form in its face (`seatKeeperDisplay.js :: keeperFormInFace`) @returns {string}
  */
-export function seatKeeperLineOf(settlement) {
+export function seatKeeperLineOf(settlement, shownForm = undefined) {
   const keeper = seatKeeperOf(settlement);
   if (!keeper) return '';
-  const form = keeperFormOf(settlement);
+  const form = shownForm ?? keeperFormOf(settlement);
   if (cardOfficeOf(keeper)) {
     const title = String(keeper.title || '');
     const named = title && !nameHoldsRole(keeper.name, title) ? `${keeper.name}, ${title},` : String(keeper.name); // K10: the one helper
@@ -109,12 +109,12 @@ export function seatKeeperLineOf(settlement) {
  * seat's keeper is styled; the Tonight sheet and the conflict card read it): "Acting Burgomaster Tserenpuntsag Barlas",
  * "Regent Biljana Nikolić" — the caretaker's form the seat row prints (keeperFormOf), then the name; the bare name where
  * the keeper has no form; '' where the seat is held or no one keeps it.
- * @param {unknown} settlement @returns {string}
+ * @param {unknown} settlement @param {string} [shownForm] NAMES PAIR 2: the form in its face (`seatKeeperDisplay.js :: keeperFormInFace`) @returns {string}
  */
-export function seatKeeperStyledNameOf(settlement) {
+export function seatKeeperStyledNameOf(settlement, shownForm = undefined) {
   const keeper = seatKeeperOf(settlement);
   if (!keeper) return '';
-  const form = keeperFormOf(settlement);
+  const form = shownForm ?? keeperFormOf(settlement);
   return form ? `${form} ${String(keeper.name || '')}` : String(keeper.name || '');
 }
 

@@ -3,12 +3,12 @@
  * them (COHERENCE-POWERS-3, F7). The display half of seatKeeper.js: it reads the card's place guard (cardDoor.js), which
  * the engine core never imports.
  */
-import { caretakerFormOf, cardOfficeOf } from './cardPowers.js';
+import { cardOfficeOf } from './cardPowers.js';
 import { nameHoldsRole } from './nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { cardHonorificOf, faceNameOf } from './cardDoor.js';
-import { governmentOf, keeperHonorificOf, seatKeeperOf } from './seatKeeper.js';
+import { keeperHonorificOf, seatKeeperOf } from './seatKeeper.js';
 import { OFFICE_WORDS } from '../../data/officeTitles.js';
-import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door
+import { OFFICE_FACES, seatOfficeInFace } from './officeFace.js'; // NAMES PAIR 2: the office's door, in its face
 
 /** @typedef {import('../rulingPower.js').RulingPowerSettlement} RulingPowerSettlement */
 /** @typedef {import('./seatKeeper.js').KeeperCard} KeeperCard */
@@ -52,8 +52,7 @@ export function connectionOf(face, settlement, seatFaced) {
   const keeper = seatKeeperOf(settlement);
   const keeps = !!keeper && keeper.id === face?.id;
   if (seatFaced || cardOfficeOf(face)) {
-    const office = officeAsHeld(face, cardOfficeOf(face)); // CULTURE-TRUE 127 (127-33): the office as its holder holds it (print)
-    const shown = keeps ? caretakerFormOf(office, governmentOf(settlement)) : office;
+    const shown = seatOfficeInFace(face, settlement, OFFICE_FACES.OWN, keeps); // NAMES PAIR 2: the office before the name, the own title (the keeper's caretaker form of it)
     const title = String(face?.title || '');
     return { name: `${shown} ${face.name}`, tail: title && !nameHoldsRole(face.name, title) ? `, ${title}` : '' }; // K10: the one helper
   }
@@ -62,3 +61,16 @@ export function connectionOf(face, settlement, seatFaced) {
   return { name: honorific ? `${honorific} ${face.name}` : String(face?.name || ''), tail: '' };
 }
 
+
+/**
+ * THE KEEPER'S FORM IN ITS FACE (NAMES PAIR 2; the caretaker's form stands before a name: the own title, as the chair
+ * ruled): `seatKeeper.js :: keeperFormOf` with a dual-hat keeper's office through the office's door in `face`; a keeper
+ * that holds no office keeps its honorific's caretaker form; '' where the seat is held.
+ * @param {unknown} settlement @param {'pair' | 'own' | 'plain'} face @returns {string}
+ */
+export function keeperFormInFace(settlement, face) {
+  const keeper = seatKeeperOf(settlement);
+  if (!keeper) return '';
+  if (!cardOfficeOf(keeper)) return keeperHonorificOf(keeper, settlement);
+  return String(seatOfficeInFace(keeper, settlement, face, true) || '');
+}

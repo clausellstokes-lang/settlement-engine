@@ -17,6 +17,7 @@ import { rulingChainOf } from '../../../src/domain/dossier/powerStrata.js';
 import { caretakerFormOf, cardPowerLine, governingNameOf } from '../../../src/domain/people/cardPowers.js';
 import { seatKeeperOf } from '../../../src/domain/people/seatKeeper.js';
 import { connectionOf, shownHonorificOf } from '../../../src/domain/people/seatKeeperDisplay.js';
+import { OFFICE_FACES, seatOfficeInFace } from '../../../src/domain/people/officeFace.js';
 
 const DIALS = Object.freeze({
   tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat',
@@ -59,7 +60,8 @@ describe('COHERENCE-POWERS-3 F7 — the empty seat\'s keeper', () => {
       if (!CARETAKER.test(cardForm)) misses.push(`${seed}: the card prints "${cardForm}"`);
       if (!seat.includes(`${cardForm} ${keeper.name}`) || !seat.endsWith(' keeps the seat meanwhile.')) misses.push(`${seed}: the seat row reads "${seat}"`);
       const connection = connectionOf(keeper, s, hat);
-      if (!connection.name.startsWith(`${cardForm} `)) misses.push(`${seed}: the Connection row reads "${connection.name}"`);
+      const named = hat ? seatOfficeInFace(keeper, s, OFFICE_FACES.OWN, true) : cardForm; // NAMES PAIR 2: before a name, the own title's caretaker form (N-73 point 1 (b))
+      if (!CARETAKER.test(named) || !connection.name.startsWith(`${named} `)) misses.push(`${seed}: the Connection row reads "${connection.name}"`);
     }
     expect(vacant).toBeGreaterThan(20);
     expect(misses).toEqual([]);

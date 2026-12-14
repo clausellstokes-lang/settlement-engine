@@ -25,8 +25,8 @@ import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereabout
 import { cardTieLines } from '../../domain/relationships/cardTies.js';
 import { cardPowerLine, cardPowerNames, cardHouseOf, governingNameOf } from '../../domain/people/cardPowers.js';
 import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../domain/people/cardDoor.js'; // AR-17: the role word
-import { keeperFormOf, seatKeeperOf } from '../../domain/people/seatKeeper.js'; import { OFFICE_FACES, officeInFace, seatOfficeInFace } from '../../domain/people/officeFace.js'; // NAMES PAIR 2: the office's door, in its face
-import { shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
+import { seatKeeperOf } from '../../domain/people/seatKeeper.js'; import { OFFICE_FACES, officeInFace, seatOfficeInFace } from '../../domain/people/officeFace.js'; // NAMES PAIR 2: the office's door, in its face
+import { keeperFormInFace, shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf, handlerNameableOf } from '../../domain/people/allegiance.js';
 import { rowMarkText } from '../../domain/display/crisisStoppedRow.js'; import { copiedRoleAsHeld, roleSearchWordsOf } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door
 import {
@@ -135,7 +135,7 @@ export function NPCRelCard2({rel, style={color:'#6b5340',bg:'#faf8f4',border:'#e
   // bare title of the office no one holds. The stored role is read unchanged for everyone else.
   const keeperSettlement = reader ? null : settlement; // N-16: the card's town is the page's own record on the owner's page and none on a reader's page, never the store's
   const seatKeeper = seatKeeperOf(keeperSettlement);
-  const seatKeeperForm = seatKeeper ? keeperFormOf(keeperSettlement) : '';
+  const seatKeeperForm = seatKeeper ? keeperFormInFace(keeperSettlement, OFFICE_FACES.OWN) : ''; // NAMES PAIR 2: before a name, the own title
   const people = (settlement || keeperSettlement)?.npcs; const roleShown = (/** @type {unknown} */ id, /** @type {unknown} */ stored, /** @type {unknown} */ name) => (seatKeeper && seatKeeperForm && seatKeeper.id && seatKeeper.id === id ? seatKeeperForm : titleShownIn(copiedRoleAsHeld(people, { id, name }, stored), settlement || keeperSettlement, (people || []).find((/** @type {{ id?: unknown, gender?: unknown }} */ p) => p?.id === id)?.gender)); // CULTURE-TRUE 127 (127-33): a tie's copy of a person's role prints through the one door, by the tie's person (the page's own town where the caller passes it: the players' page holds no store town); one line, so no cited line below moves
   const [open,setOpen]=useState(false); const hasBody = !!(rel.description || rel.tension); // CL-5: a tie served without its sentences opens to nothing, so it offers nothing to open
   // THE TWO PHONE FLOORS — the card's two paragraphs take the PROSE floor; the

@@ -7,6 +7,11 @@
  * players' record at rest (`playersRecordAtRest.js`, the record a reader's page and a players' file are made from): the
  * door in every face, the card as a reader's page renders it, its twin's power line and the printed dossier's entry name
  * neither the pair nor the own word. The control: the house shown, the same reads print the pair.
+ * THE TEST GROWS WITH EVERY BATCH (N-133 point 5): each surface a batch wires joins it, read surface by surface.
+ *   batch 1: the door; the card's power line on a reader's page; the twin's power line; the printed dossier's entry.
+ *   batch 2: the house row that names the holder (`seatKeeperDisplay.js :: connectionOf`, the Institutions tab and its
+ *            twin). THE MAKER'S ALONE, not read here: a tie card's keeper form (`npcComponents.jsx :: NPCRelCard2` drops the
+ *            keeper on a reader's page) and `keeperFormInFace` where only the maker's page hands it a town.
  */
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -21,6 +26,7 @@ import { CULTURE_PROFILE_KEYS } from '../../src/data/cultureProfiles.js';
 import { cardOfficeOf, governingNameOf } from '../../src/domain/people/cardPowers.js';
 import { OFFICE_FACES, officeInFace, seatOfficeInFace } from '../../src/domain/people/officeFace.js';
 import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
+import { connectionOf } from '../../src/domain/people/seatKeeperDisplay.js';
 
 afterEach(cleanup);
 
@@ -49,10 +55,10 @@ function readerTownOf(town, id, veiled) {
   card.institution = { ...card.institution, veiled };
   return playersRecordAtRest(t);
 }
-/** Every print of the card the pair is wired to, as one text. @param {any} rec @param {string} id */
+/** Every print of the card the pair is wired to, surface by surface. @param {any} rec @param {string} id @returns {Record<string, string>} */
 function printsOf(rec, id) {
   const card = (rec.npcs || []).find((/** @type {any} */ n) => n.id === id);
-  if (!card) return '';
+  if (!card) return {};
   const door = Object.values(OFFICE_FACES).map((f) => `${officeInFace(card, rec, f)} | ${seatOfficeInFace(card, rec, f)}`).join(' | ');
   const twin = powerTailOf(card, governingNameOf(rec), false, rec);
   const { container } = render(<NPCCategoryGroup category="civic" label="Civic" group={[card]} settlement={rec} reader />);
@@ -61,7 +67,8 @@ function printsOf(rec, id) {
   cleanup();
   const vm = buildViewModel({ settlement: normalizeSettlement(rec) });
   const entry = (vm.npcs?.all || []).find((/** @type {any} */ n) => n.id === id || n.name === card.name);
-  return [door, twin, page, entry?.powerLine || ''].join(' || ');
+  const row = connectionOf(card, rec, true);
+  return { 'the door': door, 'the card': page, 'the twin': twin, 'the printed dossier': entry?.powerLine || '', 'the house row': `${row.name}${row.tail}` };
 }
 /** @param {string} word */
 const wordRe = (word) => new RegExp(`(^|[^\\p{L}])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u');
@@ -69,12 +76,16 @@ const wordRe = (word) => new RegExp(`(^|[^\\p{L}])${word.replace(/[.*+?^${}()|[\
 describe('NAMES PAIR 2 (unit 8) · what is withheld is withheld in both words', () => {
   test('a veiled card bears the office in neither word, in no face; the control prints the pair', () => {
     expect(PAIRED.length, 'anti-vacuity: leaders whose office prints a pair').toBeGreaterThanOrEqual(12);
+    /** @type {string[]} */ const misses = [];
     for (const { at, town, id, pair, own } of PAIRED) {
       const shown = printsOf(readerTownOf(town, id, false), id);
-      expect(shown, `${at}: the control, the house shown, prints the pair`).toContain(pair);
-      const veiled = printsOf(readerTownOf(town, id, true), id);
-      expect(veiled.includes(pair), `${at}: the pair "${pair}" on a veiled card`).toBe(false);
-      expect(wordRe(own).test(veiled), `${at}: the own word "${own}" on a veiled card`).toBe(false);
+      expect(Object.values(shown).join(' || '), `${at}: the control, the house shown, prints the pair`).toContain(pair);
+      expect(shown['the house row'], `${at}: the control, the house row names the holder by the own title`).toContain(own);
+      for (const [surface, text] of Object.entries(printsOf(readerTownOf(town, id, true), id))) {
+        if (text.includes(pair)) misses.push(`${at}, ${surface}: the pair "${pair}" on a veiled card`);
+        if (wordRe(own).test(text)) misses.push(`${at}, ${surface}: the own word "${own}" on a veiled card`);
+      }
     }
+    expect(misses).toEqual([]);
   }, 240000);
 });
