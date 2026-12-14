@@ -12,7 +12,8 @@ const IDS = ['germanic','latin','celtic','arabic','norse','slavic','east_asian',
 const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
 const TERRAINS = ['plains', 'hills', 'forest', 'riverside', 'coastal', 'mountain', 'desert'];
 const N = Number(process.argv[2] || 20);
-// The culture's own words (titles, offices, honorifics) that claim a people, from unit 2's table, for unit 5.
+// The culture's own words (titles, offices, honorifics) that claim a people, from unit 2's table: the record holds
+// none but names that equal a title ("Richter", "Hakim"), so unit 5 reads the printed honorific instead.
 const OWN = {};
 for (const l of fs.readFileSync(path.join(ROOT, 'PEOPLES.tsv'), 'utf8').trim().split('\n').slice(1)) {
   const [c, , key, , entry, people] = l.split('\t');

@@ -1,0 +1,95 @@
+culture	towns	towns with any pairing that jars	(a) towns: the culture's honorific before a name of another people	(b) towns: a half of the town's own name	(c) towns: a person's two names of two peoples	cards printing the culture's own honorific	of them before a name of another people
+germanic	120	65	0	4	64	0	0
+latin	120	84	3	64	47	174	3
+celtic	120	118	0	111	94	20	0
+arabic	120	99	0	82	52	136	0
+norse	120	59	0	9	53	82	0
+slavic	120	113	10	34	109	111	10
+east_asian	120	107	46	14	107	65	51
+mesoamerican	120	112	70	63	101	83	78
+south_asian	120	85	9	44	51	97	9
+steppe	120	102	0	53	86	84	0
+greek	120	57	0	9	52	0	0
+
+EXAMPLES
+germanic	(b)	Kleinmoor ("Klein", German) beside Eadgyth Müller (English)
+germanic	(b)	Breitgate ("gate", English) beside Notger Fuchs; Walburga Lehmann (German)
+germanic	(b)	Flachgate ("gate", English) beside Arnold Waldmann; Ulrike Koch (German)
+germanic	(c)	Eadgyth Müller (English given name, German family name), in Kleinmoor
+germanic	(c)	Ingrid Schäfer (Norse given name, German family name), in Oberhafen
+germanic	(c)	Kunizza Hoffmann (Italian given name, German family name), in Berghafen
+latin	(a)	Prefect Tullia Perdix (the honorific Roman, the name Greek), in Capomunicipium
+latin	(a)	Domina Drusilla Orestes (the honorific Roman, the name Greek), in Valleminus
+latin	(a)	Prefect Zona Orestes (the honorific Roman, the name Greek), in Pratoporta
+latin	(b)	Pratolitus ("Prato", Italian) beside Maesia Corvinus; Lucia Varro (Roman)
+latin	(b)	Colleporta ("Colle", Italian) beside Quintus Cato; Julianus Caesar (Roman)
+latin	(b)	Collelitus ("Colle", Italian) beside Iulia Cato (Roman)
+latin	(c)	Xenia Rufus (Greek given name, Roman family name), in Campovicus
+latin	(c)	Walpurga Calvus (German given name, Roman family name), in Pratocastra
+latin	(c)	Walpurga Denter (German given name, Roman family name), in Fontecolonia
+celtic	(b)	Rathholme ("holme", Norse) beside Irial Burke; Diarmuid O'Brien (Irish)
+celtic	(b)	Caerfield ("Caer", Welsh) beside Órlaith MacCarthy; Fiachra O'Brien (Irish)
+celtic	(b)	Doirewell ("well", English) beside Caoimhe Murphy; The High Priestess (Irish)
+celtic	(c)	Malcolm O'Brien (Scottish given name, Irish family name), in Doirewell
+celtic	(c)	Rhiannon MacDonald (Welsh given name, Scottish family name), in Cathford
+celtic	(c)	Vénus MacDonald (Roman given name, Scottish family name), in Rathton
+arabic	(b)	Jabalmela ("mela", Indo-Aryan) beside Bahija al-Rahman; Ziyad al-Malik (Arab)
+arabic	(b)	Hadithakot ("kot", Indo-Aryan) beside Reem ibn Rashid; Ibtisam al-Aziz (Arab)
+arabic	(b)	Hadithashahr ("shahr", Persian) beside Abdullah al-Aziz (Arab)
+arabic	(c)	Uzma al-Din (Persian given name, Arab family name), in Karakoasis
+arabic	(c)	Uzma al-Malik (Persian given name, Arab family name), in Qasrtappa
+arabic	(c)	Akhtar al-Qadir (Persian given name, Arab family name), in Madinattappa
+norse	(b)	Ravenhavn ("Raven", English) beside Ubbi Ragnarsson; Myrkjartan Ragnarsson (Norse)
+norse	(b)	Ravenkvam ("Raven", English) beside Sigurd Gunnarsson (Norse)
+norse	(b)	Ravenli ("Raven", English) beside Grettir Asgersson; Ingrid Andersson (Norse)
+norse	(c)	Wiglaf Mordsson (English given name, Norse family name), in Kolbø
+norse	(c)	Conan Gormsson (Irish given name, Norse family name), in Eldfoss
+norse	(c)	Ulfric Halfdarson (English given name, Norse family name), in Fjordset
+slavic	(a)	Boyar Nikolai Ilić (the honorific Rus', the name South Slavs), in Stredin
+slavic	(a)	Boyar Maxim Filipović (the honorific Rus', the name South Slavs), in Svetoichi
+slavic	(a)	Boyarina Biljana Marković (the honorific Rus', the name South Slavs), in Lipoburg
+slavic	(b)	Divopol ("pol", Greek) beside Viktoriya Volkov; Eva Pavlov (Rus')
+slavic	(b)	Kaliburg ("burg", German) beside Dmytro Sokolov; The High Priestess (Rus')
+slavic	(b)	Ravennick ("Raven", English) beside Radomir Ivanov (Rus')
+slavic	(c)	Havel Pavlov (West Slavs given name, Rus' family name), in Tihograd
+slavic	(c)	Vesna Volkov (South Slavs given name, Rus' family name), in Strednick
+slavic	(c)	Olivija Popov (South Slavs given name, Rus' family name), in Grudichi
+east_asian	(a)	Daimyo Manchu Sun (the honorific Japanese, the name Chinese), in Dazhen
+east_asian	(a)	Daimyo Hua Wang (the honorific Japanese, the name Chinese), in Jinxian
+east_asian	(a)	Daimyo Fumiko Chen (the honorific Japanese, the name Chinese), in Jinxian
+east_asian	(b)	Hudao ("Hu", Chinese) beside Jong Wu (Korean)
+east_asian	(b)	Fengbu ("Feng", Chinese) beside Chae Liu; The High Priestess (Korean)
+east_asian	(b)	Mingtang ("Ming", Chinese) beside Tae Yang; The High Priestess (Korean)
+east_asian	(c)	Jong Wu (Korean given name, Chinese family name), in Hudao
+east_asian	(c)	Setsuko Zhang (Japanese given name, Chinese family name), in Xintian
+east_asian	(c)	Byung Chen (Korean given name, Chinese family name), in Tianji
+mesoamerican	(a)	Tlatoani Winal Chi (the honorific Nahua, the name Maya), in Xochikin
+mesoamerican	(a)	Tlatoani Chimalli Chuc (the honorific Nahua, the name Maya), in Dzibco
+mesoamerican	(a)	Tlatoani Ix Chup Balam (the honorific Nahua, the name Maya), in Dzibco
+mesoamerican	(b)	Becanxochitl ("xochitl", Nahua) beside Tao Chan; Kukulcan Chan (Maya)
+mesoamerican	(b)	Quirigha ("Quirig", Maya) beside Xolotl Ahau (Nahua)
+mesoamerican	(b)	Tulumxochitl ("xochitl", Nahua) beside Xoc Ahau; The High Priestess (Maya)
+mesoamerican	(c)	Xolotl Ahau (Nahua given name, Maya family name), in Quirigha
+mesoamerican	(c)	Yagul Chel (Zapotec given name, Maya family name), in Uxmalitza
+mesoamerican	(c)	Xochitl Chi (Nahua given name, Maya family name), in Edznacalco
+south_asian	(a)	Raja Nagendra Balan (the honorific Indo-Aryan, the name Dravidian), in Kamalatala
+south_asian	(a)	Rani Rajani Balan (the honorific Indo-Aryan, the name Dravidian), in Mahakund
+south_asian	(a)	Purohit Bharati Iyer (the honorific Indo-Aryan, the name Dravidian), in Navagarh
+south_asian	(b)	Devakota ("kota", Dravidian) beside Chitragupta Basu; Shobha Bhat (Indo-Aryan)
+south_asian	(b)	Shrikota ("kota", Dravidian) beside Madhav Bhatt; Anjali Acharya (Indo-Aryan)
+south_asian	(b)	Brahmakota ("kota", Dravidian) beside Chitragupta Bakshi (Persian)
+south_asian	(c)	Narayanan Basu (Dravidian given name, Indo-Aryan family name), in Mahakota
+south_asian	(c)	Subramanya Dixit (Dravidian given name, Indo-Aryan family name), in Dharmapat
+south_asian	(c)	Gangamma Chaudhary (Dravidian given name, Indo-Aryan family name), in Gangakota
+steppe	(b)	Vatanshari ("Vatan", Turks) beside Güyük Kiyad (Mongols)
+steppe	(b)	Vatannuur ("Vatan", Turks) beside Rentsendorj Taichiud (Mongols)
+steppe	(b)	Darhanbaliq ("baliq", Turks) beside Gantögs Kiyad (Mongols)
+steppe	(c)	Barlas Jadaran (Turks given name, Mongols family name), in Yekebalik
+steppe	(c)	Rashid Jadaran (Arab given name, Mongols family name), in Khangol
+steppe	(c)	Fatima Jadaran (Arab given name, Mongols family name), in Ulanüüd
+greek	(b)	Megalburg ("burg", German) beside Kyr Akropolites; Irini Alexios (Greek)
+greek	(b)	Megalambelos ("Megal", Greek) beside Roxane Botaneiates (Persian)
+greek	(b)	Kalliburg ("burg", German) beside Hierotheos Gregoraios; Theophano Gabalas (Greek)
+greek	(c)	Pulcheria Alexios (Roman given name, Greek family name), in Megacastron
+greek	(c)	Roxane Botaneiates (Persian given name, Greek family name), in Megalambelos
+greek	(c)	Pavlos Kalojan (Greek given name, South Slavs family name), in Nikephanthi
