@@ -3,7 +3,7 @@
  * doorsCuresSectionHelp.test.jsx: THE INSTITUTIONS HELP (the doors lane, DOORS 26 unit 2 (b); the
  * chair's ruling E-51 point 5 (b), row 8 of the lane's table).
  *
- * Guaranteed: WHILE THE REALM IS CLOSED, THE INSTITUTIONS ? HELP SAYS "Each house: what it is, who
+ * Guaranteed: WHILE THE REALM IS CLOSED, THE INSTITUTIONS ? HELP SAYS "Each institution: what it is, who
  * it backs, what it offers." AND DOES NOT NAME THE LIVING WORLD. The words are made in one place
  * (src/copy/sectionHelp.js, SECTION_HELP), so every face that reads them (the live Institutions tab,
  * and any other face drawn from the same entry) prints the same sentence. With the Realm opened by
@@ -26,7 +26,7 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
 import { SECTION_HELP } from '../../src/copy/sectionHelp.js';
 import InfoPill from '../../src/components/primitives/InfoPill.jsx';
 
-const LINE = 'Each house: what it is, who it backs, what it offers.';
+const LINE = 'Each institution: what it is, who it backs, what it offers.';
 
 /** Every word the pill carries, in text and in its spoken names. */
 function pillWords(container) {

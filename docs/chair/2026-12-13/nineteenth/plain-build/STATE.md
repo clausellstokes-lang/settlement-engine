@@ -300,3 +300,22 @@ again.
 | `tests/lint/presumedThings.widened.register.json` | the four rows of `nextSteps.js` | out (by `--shrink`; the Defense tab's stale row, not this seat's, put back) | (q) |
 | `scripts/lib/style-law-scan.mjs` | the allowance `guidance.postGenCoach.simulated` | out: its key is gone | (r) |
 | `src/domain/display/guidanceRegistry.js` | three whispers; `home_welcome_back`'s body `guidance.welcomeBack` | out; `hero.welcomeBack.eyebrow` | (r), (s) |
+| `tests/components/doorsCuresSectionHelp.test.jsx` | the pill's line "Each house: ..." | "Each institution: ..." | N-103 point 2 (a) |
+
+## UNIT 2, ONE ROW MORE (N-103 point 2 (a), read on the record at 00:45 UTC)
+
+- The institutions' pill (`src/copy/sectionHelp.js`, `institutions`): "Each house: what it is, who it backs, what it
+  offers." is "Each institution: ...". Nothing else of the pill moves; its holder still asserts, over every word the
+  rendered pill carries, that the living world is not named while the Realm is closed.
+- SEARCHED for any other "house" in the app's own sentences on this lane's surfaces (the copy files, the Create
+  page's components, the card): none. NAMED, NOT BUILT: the Guide's line "Every institution, house by house, with the
+  services each provides." (`HowToUse.jsx`): the Guide's own rewrite is not this seat's. Every other "Each house" in
+  `src/` is a town's own content (the catalogs and their variants) and does not move (N-103 point 2 (b)).
+- NOT TAKEN AGAIN: the sameness census's register (`scripts/census/sameness-census.register.json`) names the old
+  sentence as the label of its institutions-pill row; no test reads it (the census's own measure, for its next
+  taking). The minted look pages and the two frozen sample towns print the old sentence (the pictures' one taking,
+  as PLAIN BUILD 1 listed).
+- RUNS BY NAME (00:47 UTC): `doorsCuresSectionHelp`, `copy/sectionHelp`, `samenessCensus.walker`, `styleLaw.walker`,
+  `g5FirstSurveyPdfTwins`, `g5FirstSurveyCopy`, `doorSites.walker`: green but three base reds: the step 1 two, and
+  `samenessCensus.walker`'s unread-source arm (two `.png` files under the look samples), A BASE RED NAMED IN NO STATE
+  BEFORE, run at the base `84757e85e` in the scratch worktree: the same two files.
