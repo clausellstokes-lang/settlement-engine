@@ -29,7 +29,6 @@ beforeAll(async () => {
   born.town297 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-297', customContent: {} }); // K12-S2's first case, re-keyed (FAITH-CURE D-4)
   born.city15 = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-15', customContent: {} }); // K12-S5's exemption's witness (LINE-REDS)
   born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
-  born.hamlet118 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-118', customContent: {} });
   born.hamlet8 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-8', customContent: {} });
   born.village99 = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-village-99', customContent: {} }); // RE-AIMED 2026-12-14 by NAME FORMS D 2: the South-Asian-inspired row names the same card anew, by id (npc_healer_divine_1st_level; was Tukaram Kapoor)
 }, 120_000);
@@ -262,24 +261,28 @@ describe('K12-S7: in a home with NO id, a leaf is never half-rewritten (the thir
     await renameAsTheLineWhereRefused(useStore, idx(live(), 'Fang Sun'), KEEPER);
     expect(now(live(), leaves), 'after the put-back: as born').toEqual(leaves);
   });
-  it('C dp-hamlet-118: "Itzel Hau (the innkeeper)" dropped to "Itzel Hau", then put back: the town\'s PRESSURE SENTENCE is as born after each act', async () => {
-    const INNKEEPER = 'Itzel Hau (the innkeeper)';
-    open(born.hamlet118); const pre = live(); const self = idx(pre, INNKEEPER);
-    const leaves = noIdLeaves(pre, INNKEEPER, self).filter(([path]) => path === 'pressureSentence');
-    expect(leaves.length, 'the premise: the pressure sentence names the innkeeper in full').toBe(1);
-    await refusedThenAsTheLine(useStore, self, 'Itzel Hau');
+  // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS D 4): the Mesoamerican-inspired row draws no whole name twice in a town, so
+  // dp-hamlet-118's innkeeper and alewife no longer share a base and no bracket stands; of the plan-C hamlets 0 to 9999 of the cultures
+  // no lane wires, dp-hamlet-139 (this file's own Qingxian, east_asian) alone holds a bracketed name beside its namesake whose
+  // pressure sentence names it in full: the dairy farmer (was dp-hamlet-118, Itzel Hau (the innkeeper)), for both cases below
+  it('C dp-hamlet-139: "Fang Sun (the dairy farmer)" dropped to "Fang Sun", then put back: the town\'s PRESSURE SENTENCE is as born after each act', async () => {
+    const FARMER = 'Fang Sun (the dairy farmer)';
+    open(born.hamlet139); const pre = live(); const self = idx(pre, FARMER);
+    const leaves = noIdLeaves(pre, FARMER, self).filter(([path]) => path === 'pressureSentence');
+    expect(leaves.length, 'the premise: the pressure sentence names the dairy farmer in full').toBe(1);
+    await refusedThenAsTheLine(useStore, self, 'Fang Sun');
     expect(now(live(), leaves), 'after the drop: as born').toEqual(leaves);
-    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Itzel Hau'), INNKEEPER);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Fang Sun'), FARMER);
     expect(now(live(), leaves), 'after the put-back: as born').toEqual(leaves);
   });
-  it('C dp-hamlet-118: "Itzel Hau (the innkeeper)" renamed to a FREE name, then back: the pressure sentence moves WHOLE and returns WHOLE', async () => {
-    const INNKEEPER = 'Itzel Hau (the innkeeper)';
-    open(born.hamlet118); const pre = live(); const self = idx(pre, INNKEEPER);
-    const leaves = noIdLeaves(pre, INNKEEPER, self).filter(([path]) => path === 'pressureSentence');
+  it('C dp-hamlet-139: "Fang Sun (the dairy farmer)" renamed to a FREE name, then back: the pressure sentence moves WHOLE and returns WHOLE', async () => {
+    const FARMER = 'Fang Sun (the dairy farmer)';
+    open(born.hamlet139); const pre = live(); const self = idx(pre, FARMER);
+    const leaves = noIdLeaves(pre, FARMER, self).filter(([path]) => path === 'pressureSentence');
     await renameAsTheLineWhereRefused(useStore, self, NEW);
     const moved = String(live().pressureSentence);
-    expect(moved.includes(NEW) && !moved.includes('Itzel Hau (the innkeeper)'), 'moved whole').toBe(true);
-    await renameAsTheLineWhereRefused(useStore, idx(live(), NEW), INNKEEPER);
+    expect(moved.includes(NEW) && !moved.includes(FARMER), 'moved whole').toBe(true);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), NEW), FARMER);
     expect(now(live(), leaves), 'returned whole').toEqual(leaves);
   });
 });

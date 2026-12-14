@@ -43,6 +43,7 @@ beforeAll(async () => {
   born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
   born.hamlet118 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-118', customContent: {} });
   born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
+  born.hamlet170 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-170', customContent: {} }); // K12-S41, re-picked (NAME FORMS D 4)
 }, 120_000);
 /** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));
 const S = () => useStore.getState();
@@ -403,9 +404,13 @@ describe('K12-S38: a word of his OWN present name standing in ANOTHER\'s text is
 });
 
 describe('K12-S41: THE NAMED LIMIT the deletion brings (a printed refusal rather than text silently moved)', () => {
-  it('C dp-hamlet-118: "Jade Ahau" to "Ahau" (his surname alone) is REFUSED: his own later mention "Ahau" stands in `prominentRelationship.full`, a home that does not say by id it means him', async () => {
-    const rec = born.hamlet118;
-    expect(String(rec.prominentRelationship?.full || ''), 'the premise: his later mention in the prominent tie').toMatch(/(?<![\p{L}])Ahau(?![\p{L}])/u);
-    expect((await refused(rec, 'Jade Ahau', 'Ahau')).kind).toBe('text');
+  // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS D 4): the Mesoamerican-inspired row names dp-hamlet-118's people by one name or
+  // a day name read whole, so no surname stands alone there; dp-hamlet-170 (Velikoko, slavic, a culture no lane wires) is the lowest
+  // plan-C hamlet of celtic or slavic whose prominent tie names one of its two people later by the surname alone, a surname no other
+  // card bears (was dp-hamlet-118, Jade Ahau)
+  it('C dp-hamlet-170: "Isidor Volkov" to "Volkov" (his surname alone) is REFUSED: his own later mention "Volkov" stands in `prominentRelationship.full`, a home that does not say by id it means him', async () => {
+    const rec = born.hamlet170;
+    expect(String(rec.prominentRelationship?.full || ''), 'the premise: his later mention in the prominent tie').toMatch(/(?<![\p{L}])Volkov(?![\p{L}])/u);
+    expect((await refused(rec, 'Isidor Volkov', 'Volkov')).kind).toBe('text');
   });
 });
