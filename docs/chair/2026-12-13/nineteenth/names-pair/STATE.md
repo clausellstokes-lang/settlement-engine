@@ -211,7 +211,8 @@ letter). This seat's session: session_01FbPLbdiwTDQvm7dspaUcYY.
 | unit | what | sha |
 |---|---|---|
 | (a) | ONE MERGE of the join, `lane/fifth-join-2026-12-13` at `97f42cac3ad0` (read by name 09:10 UTC): no conflict; the packet manifest not staged | `900b909e4` |
-| (c) batch 1 | THE CARD'S POWER LINE PRINTS THE PAIR: the card, its twin, the printed dossier's card | this push |
+| (c) batch 1 | THE CARD'S POWER LINE PRINTS THE PAIR: the card, its twin, the printed dossier's card | `b754d57d5` |
+| 8 | THE GUARANTEE THAT RIDES WITH EVERY PAIR: what is withheld is withheld in both words | this push |
 
 ## THE BASE ON THE MERGED TREE (at `900b909e4`)
 
@@ -245,6 +246,24 @@ letter). This seat's session: session_01FbPLbdiwTDQvm7dspaUcYY.
 - A SEAM WHILE BATCHES LAND: until every caller is wired, one town can print the pair on the card and today's plain word
   on the seat row. The lane is not named to the joiner before the guarantee stands and the chair has read it.
 
+## UNIT 8: THE GUARANTEE THAT RIDES WITH EVERY PAIR (built right after batch 1, as the start file orders)
+
+- `tests/security/officePairWithheld.test.jsx` (new), the office's like of `tests/security/doorFormsWithheld.test.js`:
+  over one born town of every culture at every size, every leader whose office prints a pair (at least 12; 24 at this
+  tip), its house veiled and read from the players' record at rest: the door in every face, the card as a reader's page
+  renders it, the twin's power line and the printed dossier's entry name NEITHER the pair NOR the own word (the own word
+  matched as a whole word). THE CONTROL: the house shown, the same reads print the pair.
+- RED FIRST: on the merged base the control is red (no pair printed; the door's caller helper absent). ONE PLANT that lets
+  the players' record keep a veiled card's house reds it ("Mayor (Burgomaster)" on a veiled Germanic town's leader); taken
+  out, `publicSafe.js` sha256 `4c48929812be24a0...` before and after. Two narrower plants (one key of the card kept; the
+  door naming the seat office without the card's own word) stay green: the record withholds more than one key of a veiled
+  card, so neither opens a road alone. Said plainly: the guarantee is held by the record a reader is served, and the door
+  adds no road of its own; the test proves both by execution.
+- IT RUNS BY NAME BEFORE EVERY LATER PUSH, with `doorFormsWithheld.test.js` (the house's twin; the house pair is unit 7)
+  and the edge guard.
+- The house half of unit 8 ("Plain (Own)" for a house, listed where a withheld house's forms are listed) rides with unit
+  7, when the house's pair is built.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -261,8 +280,8 @@ letter). This seat's session: session_01FbPLbdiwTDQvm7dspaUcYY.
    and START-NAMES-PAIR-1 on the record, this STATE whole (both sections), N-127 point 7 (b) and every chair entry newer than
    N-128 that names this seat or lane.
 2. Base figures above are this tree's (N-96 (d)).
-3. NEXT: UNIT 8, THE GUARANTEE (what is withheld is withheld in both words), red first, before any further batch; then run
-   it by name before every later push. Then the callers' batches in this order: (2) the keeper's forms and the house rows
+3. Unit 8 is built: run `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js` and the edge
+   guard by name before every push. NEXT, the callers' batches in this order: (2) the keeper's forms and the house rows
    that name the leader, OWN (`seatKeeper.js :: keeperFormOf` and its line, `seatKeeperDisplay.js :: connectionOf`; the
    door imports `seatKeeper.js`, so a cycle is met: break it by moving `governmentOf`'s read, or pass the faced office in,
    as `cardPowerLine` does); (3) the seat row (`dossier/powerStrata.js`) and the powers' view (`people/patronage.js ::

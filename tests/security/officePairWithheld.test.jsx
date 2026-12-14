@@ -1,0 +1,80 @@
+/** @vitest-environment jsdom */
+/**
+ * officePairWithheld.test.jsx: NAMES PAIR 2, unit 8. THE GUARANTEE THAT RIDES WITH EVERY PAIR (N-127 point 7 (b); the start
+ * file's unit 8): WHAT IS WITHHELD IS WITHHELD IN BOTH WORDS. "Plain (Own)" is a new form of an office's word; a card the
+ * players' record veils bears the office in NEITHER word, in no face, on any surface the pair is wired to. By execution over
+ * one born town of every culture at every size: every leader whose office prints a pair, its house veiled, read from the
+ * players' record at rest (`playersRecordAtRest.js`, the record a reader's page and a players' file are made from): the
+ * door in every face, the card as a reader's page renders it, its twin's power line and the printed dossier's entry name
+ * neither the pair nor the own word. The control: the house shown, the same reads print the pair.
+ */
+import { afterEach, beforeAll, describe, expect, test } from 'vitest';
+import { cleanup, fireEvent, render } from '@testing-library/react';
+import { NPCCategoryGroup } from '../../src/components/new/npcComponents.jsx';
+import { powerTailOf } from '../../src/components/organic/proving/peopleView.js';
+import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
+import { normalizeSettlement } from '../../src/domain/normalizeSettlement.js';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { CULTURE_PROFILE_KEYS } from '../../src/data/cultureProfiles.js';
+import { cardOfficeOf, governingNameOf } from '../../src/domain/people/cardPowers.js';
+import { OFFICE_FACES, officeInFace, seatOfficeInFace } from '../../src/domain/people/officeFace.js';
+import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
+
+afterEach(cleanup);
+
+const SIZES = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+/** @type {Array<{ at: string, town: any, id: string, pair: string, own: string }>} */
+const PAIRED = [];
+beforeAll(async () => {
+  await loadGenerationLawPayloads();
+  for (const culture of CULTURE_PROFILE_KEYS) for (const size of SIZES) {
+    const town = generateSettlementPipeline(birthConfig({
+      ...DEFAULT_CONFIG, settType: size, culture, tradeRouteAccess: 'random_trade', monsterThreat: 'random_threat', magicExists: true, contentProfile: 'grounded',
+    }), null, { seed: `np2-${culture}-${size}-0`, customContent: {} });
+    for (const leader of town.npcs || []) {
+      if (!cardOfficeOf(leader)) continue;
+      const pair = officeInFace(leader, town, OFFICE_FACES.PAIR, cardOfficeOf(leader));
+      const own = officeInFace(leader, town, OFFICE_FACES.OWN, cardOfficeOf(leader));
+      if (pair.includes(' (')) PAIRED.push({ at: `${culture} ${size} ${leader.name}`, town, id: leader.id, pair, own });
+    }
+  }
+}, 120000);
+
+/** The town with the leader's house veiled (or shown), read as the players' record at rest. @param {any} town @param {string} id @param {boolean} veiled */
+function readerTownOf(town, id, veiled) {
+  const t = JSON.parse(JSON.stringify(town));
+  const card = t.npcs.find((/** @type {any} */ n) => n.id === id);
+  card.institution = { ...card.institution, veiled };
+  return playersRecordAtRest(t);
+}
+/** Every print of the card the pair is wired to, as one text. @param {any} rec @param {string} id */
+function printsOf(rec, id) {
+  const card = (rec.npcs || []).find((/** @type {any} */ n) => n.id === id);
+  if (!card) return '';
+  const door = Object.values(OFFICE_FACES).map((f) => `${officeInFace(card, rec, f)} | ${seatOfficeInFace(card, rec, f)}`).join(' | ');
+  const twin = powerTailOf(card, governingNameOf(rec), false, rec);
+  const { container } = render(<NPCCategoryGroup category="civic" label="Civic" group={[card]} settlement={rec} reader />);
+  for (const b of [...container.querySelectorAll('button[aria-expanded="false"]')]) fireEvent.click(b);
+  const page = (container.textContent || '').replace(/\s+/g, ' ');
+  cleanup();
+  const vm = buildViewModel({ settlement: normalizeSettlement(rec) });
+  const entry = (vm.npcs?.all || []).find((/** @type {any} */ n) => n.id === id || n.name === card.name);
+  return [door, twin, page, entry?.powerLine || ''].join(' || ');
+}
+/** @param {string} word */
+const wordRe = (word) => new RegExp(`(^|[^\\p{L}])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u');
+
+describe('NAMES PAIR 2 (unit 8) · what is withheld is withheld in both words', () => {
+  test('a veiled card bears the office in neither word, in no face; the control prints the pair', () => {
+    expect(PAIRED.length, 'anti-vacuity: leaders whose office prints a pair').toBeGreaterThanOrEqual(12);
+    for (const { at, town, id, pair, own } of PAIRED) {
+      const shown = printsOf(readerTownOf(town, id, false), id);
+      expect(shown, `${at}: the control, the house shown, prints the pair`).toContain(pair);
+      const veiled = printsOf(readerTownOf(town, id, true), id);
+      expect(veiled.includes(pair), `${at}: the pair "${pair}" on a veiled card`).toBe(false);
+      expect(wordRe(own).test(veiled), `${at}: the own word "${own}" on a veiled card`).toBe(false);
+    }
+  }, 240000);
+});
