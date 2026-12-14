@@ -763,3 +763,66 @@ opening, brief, voice and commons prints old lines: the joiner's whole runs name
    pictures; what was not built, by row; FOR THE JOINER.
 
 PLAIN BUILD 3 BUILT, its tip the commit that carries this line. No pull request.
+
+# PLAIN BUILD 4 (the successor on this lane)
+
+Seat: PLAIN BUILD 4, a builder of the nineteenth chair, this lane's one writer from 02:45 UTC on 2026-12-14. Start
+file `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-BUILD-4.txt` on the chair's record at `3a69e784d0ed`
+(sha256 `30188c92...ff6c`, matched). Its units: the pricing page's promises read against the code, then its words; the
+Compendium; dead copy. What stands above is PLAIN BUILD 1's, 2's and 3's and is not rewritten.
+
+## STEP 1: THE BASE (02:49 UTC on 2026-12-14)
+
+- The lane read by name at seating: `f8ba87cb843408822bcc38aeff83fd97bbe093d5`, equal to the checkout letter for
+  letter. Checkout unshallowed; `npm ci` exit 0. The record read at `3a69e784d0ed`: no entry newer than N-109.
+- The three push gates: `typecheck:ratchet`, `typecheck:domain:strict`, `lint`: each exit 0.
+- The base is PLAIN BUILD 3's close (COMMON point 16 (d)): its figures and its classed reds are taken as this seat's.
+
+## UNIT 2, FIRST PART: THE PRICING PAGE'S PROMISES READ AGAINST WHAT KEEPS THEM (ruling (z); 02:54 UTC)
+
+Every sentence the page prints that says what a plan or a purchase gives, and every promise of money, read once
+against the code or setting that keeps it. Read, never run or changed: `supabase/` (functions and migrations). The
+variant copy is the one printed (the flag `pricingSimulationCopy` is on by default). The Founder's own card is not
+drawn (invitation-only tiers leave the row), so its feature lines are not rows here. Every price on the page stands
+behind the launch lock (`lib/launchGate.js`), which is not one of the four doors. The production database stands at
+migration 204 (`supabase/applied-head.json`); a row kept only by a later migration says so.
+
+A STOP HOLDS ITS ROW ALONE (N-107 point 5 (d)): rows marked NOT KEPT or PARTLY are held for the chair; no word of a
+held row moves. Every other row is free for the words that follow.
+
+| # | where | sentence | kept by | true? |
+|---|---|---|---|---|
+| P1 | under the head | The price on this page is the price at checkout, before tax. Prices are in US dollars. | `create-checkout`: each product maps to a Stripe price id from the environment and is sold as that one price, quantity one; no fee and no tax line is added in code; a redeem code only lowers it. The amounts and currency live on the owner's Stripe prices | TRUE IN CODE; the amounts NOT READABLE HERE |
+| P2 | every price | $5.99 per month; the three packs; $2.99 | `config/pricing.js`; every buying button is shut until launch and wears "Available at launch" | TRUE AS SHOWN (priced, not yet sold) |
+| P3 | the free card | Keep any dossier's PDF for $2.99, yours to re-download | `108` (the right is the account's, any tier, while the save stands); the purchase is shut until launch | TRUE AT LAUNCH. FOR THE CHAIR: this line names a price and wears no launch mark (the ladder's same price does) |
+| P4 | the free card | Generate any size from hamlet to metropolis, free (tagline and line) | `store/authSlice.js` (free: thorp to capital; capital and metropolis one rank); no server size gate | TRUE |
+| P5 | the free card; the comparison | 3 saved settlements / 3 saves; Unlimited saves (Cartographer) | `033` save trigger: premium and founder no cap, else 3, active rows only | TRUE |
+| P6 | the free card | Share your settlements to the community Gallery | `105` `publish_settlement`: no tier check; the closed doors are the Gallery's Maps and Campaigns tabs only | TRUE |
+| P7 | the free card | Pay-per-use narrative refinement (credit packs) | `create-checkout` sells packs to any account; `generate-narrative` has no premium gate | TRUE |
+| P8 | Cartographer | Campaigns | the Library's campaigns, premium-written (`canManageCampaigns`), behind no door | TRUE |
+| P9 | Cartographer | Import settlements from the Gallery | `131`: the import read requires premium access | TRUE |
+| P10 | Cartographer | Unlimited PDF and JSON export of every settlement | `authSlice.js` premium `export: true`; exports shut until launch for all but staff | TRUE (a free account also has JSON from the Library; the line does not say otherwise) |
+| P11 | Cartographer | 30 narrative credits every month, then pay-per-use packs | `stripe-webhook` grants 30 on the subscription's create and cycle invoices; packs sold to every tier | TRUE |
+| P12 | Cartographer; the head; the service line; the ladder | the Realm's and custom content's lines (run the region, the war layer and pantheon, the chronicle, custom content, the living Realm, map chains, the living service line, the page's subtitle) | behind the Realm's and custom content's doors | KEPT BEHIND A CLOSED DOOR, EACH MARKED (ruling (aa): not touched) |
+| P13 | the Surveyor card; the ladder | The AI workshop, with Cartographer. Each task has its own price. / ... for Cartographer accounts. / Surveyor ... comes with Cartographer | `has_surveyor_entitlement`: premium admitted by migration 210; 210 is NOT APPLIED (production at 204), where only staff and an entitlement row are admitted | KEPT BY THE TREE; until 210 is applied a Cartographer is refused (the owner's migration, his checklist) |
+| P14 | the Surveyor card | Bring your own key: connect your own Anthropic or OpenAI key and pay your provider directly for inference. Tasks then run without touching your credit balance. | every Surveyor task spends its credits whatever key runs it; a brought key zeroes only the house's own cost record; every task and the key's check are Anthropic only; the narrations take no brought key | NOT KEPT (STOP): credits are spent with a brought key, and no OpenAI key is taken |
+| P15 | the task menu | Every AI task has a flat price. The engine may take one pass or ten underneath. The price is the price. | one debit per run, whatever the passes inside it | TRUE |
+| P16 | the task menu | Dollar figures are estimates at the starter-pack rate. Task prices in credits are flat and do not vary. | `192`: a narration costs 5, or 2 on a fast model (daily life 4 or 3, progression 6 or 4), picked by the model the person chooses; a nightly re-pricing may move each by one once its operator sets it | NOT KEPT (STOP): three tasks' prices vary with the model chosen |
+| P17 | the task menu; the FAQ | A task that fails refunds its credits automatically. | the Surveyor's tasks refund on any failure; a narration refunds when its core fails; a daily-life run that fails after a paragraph reached the person keeps the whole charge | PARTLY (STOP): a daily-life run that fails part way is not refunded |
+| P18 | the FAQ | If the core generation succeeds but an optional polish step fails, you keep the result you paid for. | the narration's refund rule (a refinement's failure keeps the charge and the result) | TRUE |
+| P19 | the packs' head | A credit refines one settlement's data into narrated prose. | `192`: one narration costs 5 credits, or 2 | NOT KEPT (STOP): one credit does not narrate a settlement |
+| P20 | the packs; the FAQ | Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with. | packs granted with no expiry; the monthly grant expires at its period's end, and spending skips an expired grant | TRUE |
+| P21 | the packs | Buy in bulk for a deeper discount. / Credits are {perCredit} each in the starter pack; larger packs cost less per credit. | the active set 25, 60, 150 credits: $0.20, $0.17, $0.13 each | TRUE FOR THE SET SHOWN (the old packs stay mapped in checkout, live only if their price ids are set: NOT READABLE HERE) |
+| P22 | the bundle | {price} buys one settlement's dossier as a PDF. Pay for the thing, own the thing. / No account is needed. If you buy it with an account, you can download it again for as long as the settlement stays in your Library, on any plan. / You buy it from the settlement's dossier. | `create-checkout` sells the dossier to a visitor; `108` the right is the account's whatever its tier and goes only with the save; `165` the purge spares a bought settlement | TRUE AT LAUNCH (the buying button is marked) |
+| P23 | the charter; the FAQ | The paid Cartographer tier's features, with no renewal. {seats} chairs, given by invitation. / The chairs are not for sale. / You can ask for one by letter in the Hall. | `024`: premium access includes a founder, and a subscription's end skips a founder; `160` seats a chair as founder and premium; the Founder product is abolished in checkout; the seats' table holds 1 to 30; the Hall's letter is sent signed in | TRUE (a staff tool can set the founder flag alone, without the plan or a seat: one line for the chair, not a stop) |
+| P24 | the charter | A seated chair carries {credits} credits. | the 30 are granted only on a Founder purchase, which is abolished; a chair handed on moves no credits; no code gives a chair by invitation with credits | NOT KEPT (STOP) by code for a chair given today |
+| P25 | the FAQ | When a subscription ends, the free tier's {freeSaves} saves stay active. The rest can be exported or deleted for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept. | `024` `handle_premium_downgrade` sets EVERY active save inactive; the person then chooses up to three to reactivate (`023`); inactive saves are read-only, deletable and keep their PDF export; removed after three months by a daily job; a bought settlement is spared (`165`) | PARTLY (STOP): no save stays active by itself; up to three can be made active again |
+| P26 | the FAQ | Forging is free without an account, and a free account adds saves and every settlement size. A card enters the story only when you buy something. | a visitor forges a Town with no account; the free account's sizes and three saves (P4, P5) | TRUE |
+| P27 | the comparison | Every tier runs the same simulation. / The full deterministic engine (both columns) | one generation path, no tier branch (`store/settlementLifecycleHelpers.js`, `engine-generate`); custom content behind its closed door | TRUE |
+
+NOT ROWS (a claim of method, not of a plan or of money): the anti-AI line and the Surveyor's "It proposes; only the
+engine writes canon."
+
+THE ROWS HELD FOR THE CHAIR (no word of them moves): P14, P16, P17, P19, P24, P25. Each is listed by sentence and the
+line that breaks it above. Named for the chair, not stops: P3 (a price line with no launch mark), P13 (kept by an
+unapplied migration), P23's staff tool.
