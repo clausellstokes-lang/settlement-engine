@@ -425,16 +425,49 @@ Deepened; `npm ci` exit 0; the three push gates 0, 0, 0. The base figures are NA
 
 ## RESUME PLAN (NAME FORMS C 2's, current: a successor on another account starts here alone)
 
-Read COMMON-TWENTIETH, the start file C-2 (and what it takes by pointer), this STATE's C 2 part, and every chair's entry newer
-than T-1 naming this lane. Scratch is lost: remake a clean worktree of the base outside the repository (`git worktree add
---detach`, `node_modules` linked) and, for births, a probe through a scratch vitest config (`mergeConfig` of the tree's
-`vite.config.js` by path, `test.dir` the probe's folder, `setupFiles: []`; births `nfc2-<culture>-<size>-<i>` by
-`generateSettlementPipeline` as `nameMakerWiring.test.js` makes them). THE EDGE GUARD before a push that changes an import under
-`src`: 2 of 3 red, the same output expected.
-1. THE ARABIC-INSPIRED ROW IS WIRED AND PUSHED (`e775778c8`). FOUR OF ITS TWELVE MOVED REDS ARE CURED (the floor, three name pins: the table above, each file then red only in the base's own cases). THE EIGHT LEFT are cured as
-   N-132 point 2 (a) and N-137 point 3 rule them, each listed; a red that rests on no Arabic-inspired born name is a STOP.
-2. THE STEPPE-INSPIRED ROW, its second push, as C 1's RESUME PLAN point 3 words it (T1 to T8; "of the", "son of", "daughter of",
-   "of", "the"; a wife's consort clan; never `STEPPE_NOT_DRAWN`; never "Bayan the Rich"; the lord's poorer clansmen where the town
-   holds that power; one name alone three in ten of the countryfolk, under the guard; for a person of one name alone, a later
-   mention is the name itself, N-141 point 4 (e)). Red first, plants, births, ten a tier, the moved reds.
-3. THE CLOSE: `NAME FORMS C 2 BUILT <sha>` or `STOP <where>`.
+The lane stands at THE CLOSE's commit below. Read COMMON-TWENTIETH, the start file C-2 (and what it takes by pointer), this
+STATE's C 2 part whole, and every chair's entry newer than T-1 naming this lane. Scratch is lost: remake a clean worktree of the
+base outside the repository (`git worktree add --detach <dir> <sha>`, `node_modules` linked) and, for births, a probe through a
+scratch vitest config (`mergeConfig` from `node_modules/vite/dist/node/index.js` of the tree's `vite.config.js` imported by path;
+`test.dir` the probe's folder, `test.include` its file, `setupFiles: []`; the probe imports the tree by a root path it is handed and
+writes to a file; births `nfc2-<culture>-<size>-<i>` by `generateSettlementPipeline({ ...configOf({ seed, size, crisis: null },
+DEFAULT_CONFIG, birthConfig), culture }, null, { seed, customContent: {} })` as `nameMakerWiring.test.js` makes them; the census
+towns `r2r-<size>-<i>` by `birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType })` as `faceHonorificsHolder.test.js` makes them).
+THE HOLDER FILES: every test file that matches `\bal-[A-Z][a-z]+|\bibn [A-Z]` (22) with `personRenameAiCopyServerBar`,
+`personRenameGuard`, `tailCrisisBatch3`; at `289380fc2` 22 cases of them red, the base's own. THE EDGE GUARD before a push that
+changes an import under `src`: 2 of 3 red, the same output expected.
+1. THE ARABIC-INSPIRED ROW IS WIRED AND PUSHED (`e775778c8`); FOUR MOVED REDS CURED (`edee17f28`). THE EIGHT LEFT, each resting
+   on an Arabic-inspired born name (every town below is Arabic-inspired, probed), cured as N-137 point 3 (a) rules: THE RECORD AS
+   SAVED BEFORE THE ROW as the case's fixture (the base's birth at `289380fc2`: the named cards' names by id and every string the
+   case reads that names them, as `personRenameReachesSentences.test.js :: savedBeforeNorseM98` does), the assertion unchanged
+   letter for letter; or the case re-picked by the file's own rule where the file states one. A commit a kind; each listed.
+   - `personRenameHeldForms` K12-S2, C dp-town-297 ("two Dalila al-Wahabis"): the row draws no whole name twice in a town, so no
+     Arabic-inspired birth holds two namesakes. The file's own rule is "the lowest dp-town that holds it" (two bracketed namesakes,
+     the innkeeper's possessive printed, a goal keyed to the tavern keeper naming the bare base): re-pick over the dp-towns, or the
+     saved record of dp-town-297.
+   - `bar3People2Rows` r2r-town-12: "Ola al-Amin keeps the flaw ..." and KEEP "Shahd al-Kindi's good-humoured / wrathful".
+   - `bar3PeopleTies` r2r-hamlet-36: not "Ghalia al-Jabbar voted against Ziyad al-Hassan ...".
+   - `bar4PeopleKinds` C18833 and C18802 (bar0-hamlet-calm-rand-23, "Latifa al-Amin"), C37293 (bar0-town-calm-rand-22, "Bashir
+     al-Jabbar governs on Imad al-Andalusi ..."), C2708 (bar0-city-under_siege+famine-rand-22, "Khulood al-Misri").
+   - `tailTies2Batch1` NOT (T3), KEEP: r2r-thorp-13's "joined against a threat that has since passed" no longer prints (the tie's
+     draw is keyed on the whole name).
+2. THE STEPPE-INSPIRED ROW, its second push, NOT BEGUN, as C 1's RESUME PLAN point 3 words it, in the form this seat's Arabic-inspired
+   row has (`nameMaker.js :: arabicName` is the model: one branch, a form a card may not bear gives its weight in proportion): T1
+   one name alone, three in ten of the countryfolk, under the guard (never a given name of two words; `STEPPE_NOT_DRAWN` never
+   drawn); T2 "of the" a clan, a woman her birth clan for life; T3 "son of", "daughter of" a father of the men's pool; T4 "the" a
+   trait (never "Bayan the Rich"); T5 "of" a town of the culture's own halves, for a townsman alone (the halves by the device's
+   rule, never the town's own name); T6 the face's office in plain English ("the Steward"), the lord's servants six in ten; T7 the
+   noble house's great clan, one clan a noble power (the clans as the seats, as the Arabic houses are), its kin, a quarter of the
+   high, the lord's poorer clansmen ten of a hundred countryfolk and eight of the middling only where the town holds that power; a
+   noble wife a consort clan of her own; T8 "of the Golden Kin" the ruler and the ruler's blood kin. The particles to declare:
+   "of the" (house), "son of", "daughter of" (father), "of" (place), "the" (byname), plain. FOR A PERSON OF ONE NAME ALONE, A
+   LATER MENTION IS THE NAME ITSELF (N-141 point 4 (e)). The title after the name is the honorifics' table's, not this row's (N-20
+   point 6 (a)). Red first, plants, births base beside tree (the other ten cultures byte for byte), ten a tier, the moved reds.
+3. N-20 POINT 6 (f) (a leading "al-" at a sentence's head) is NAMED, NOT BUILT, the chair's to order (the measure above).
+
+## THE CLOSE (NAME FORMS C 2)
+
+`NAME FORMS C 2 BUILT`: the Arabic-inspired row wired (`e775778c8`), four of its twelve moved reds cured (`edee17f28`), and this
+STATE (the close's commit). Eight moved reds held with their routes (RESUME PLAN point 1); the Steppe-inspired row not begun: this
+seat's context line could not hold the eight and a whole row, and the start file bars a row that cannot close. Nothing unpushed at
+the close.
