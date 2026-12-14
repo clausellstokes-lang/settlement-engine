@@ -119,15 +119,17 @@ describe('AccountSecuritySection — sessions + MFA stub', () => {
     const onSignOut = vi.fn().mockResolvedValue(undefined);
     render(<AccountSecuritySection auth={AUTH} onSignOut={onSignOut} />);
 
-    fireEvent.click(await screen.findByText('Sign out all'));
+    fireEvent.click(await screen.findByText('Sign out everywhere'));
     await waitFor(() => expect(signOutEverywhere).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(onSignOut).toHaveBeenCalledTimes(1));
   });
 
-  it('renders a disabled "coming soon" two-factor stub', async () => {
+  it('the two-factor block is cut (RULED-8 SE11): no pill, no sentence, no button', async () => {
     render(<AccountSecuritySection auth={AUTH} onSignOut={vi.fn()} />);
-    expect(await screen.findByText('Coming soon')).toBeTruthy();
-    const setUp = screen.getByRole('button', { name: /two-factor authentication coming soon/i });
-    expect(setUp.disabled).toBe(true);
+    // anchored: the section rendered (its sign-out button is there).
+    expect(await screen.findByText('Sign out everywhere')).toBeTruthy();
+    expect(screen.queryByText('Coming soon')).toBeNull();
+    expect(screen.queryByText(/two-factor/i)).toBeNull();
+    expect(screen.queryByRole('button', { name: /two-factor/i })).toBeNull();
   });
 });

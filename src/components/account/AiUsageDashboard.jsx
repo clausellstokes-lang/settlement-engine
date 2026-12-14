@@ -86,7 +86,7 @@ export default function AiUsageDashboard({ provider = 'anthropic' }) {
     let alive = true;
     Promise.all([getUsageEvents(30), getPriceEstimates()])
       .then(([ev, pr]) => { if (alive) { setEvents(ev); setPrices(pr); } })
-      .catch((e) => { if (alive) { setEvents([]); setError(e.message || 'Could not load usage.'); } });
+      .catch((e) => { if (alive) { setEvents([]); setError(e.message || 'Your usage did not load. The figures below are empty.'); } });
     return () => { alive = false; };
   }, []);
 
@@ -141,8 +141,8 @@ export default function AiUsageDashboard({ provider = 'anthropic' }) {
       )}
 
       <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5, background: GOLD_BG, border: `1px solid ${BORDER}`, padding: `${SP.sm}px ${SP.md}px` }}>
-        Costs are <strong>estimates</strong> from a maintained price table. No provider exposes a live balance,
-        so this meter is your <em>trend</em>. Your provider’s console is the source of truth.
+        Costs are <strong>estimates</strong> from a price table. Your provider’s console shows what you
+        were charged.
       </div>
     </div>
   );

@@ -23,7 +23,7 @@ import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import DeleteConfirmation from '../DeleteConfirmation';
 import { emblem } from '../../design/organic/ornament/compose.js';
-import { useStore } from '../../store/index.js';
+import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { t } from '../../copy/index.js';
 import { relColor } from '../../domain/display/relationshipColors.js';
 import { track, EVENTS } from '../../lib/analytics.js';
@@ -117,7 +117,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   const setUserPref = useStore(state => state.setUserPref);
   // THE DM'S AUTHORED RITES, the ONE live thing the frozen export reads (POINT 128 U5; the owner's decision (5),
   // OWNER-ANSWERS-2026-11-30.md: the frozen PDF prints the custom rites the DM authored, their own content, read-only).
-  const authoredRites = useStore(state => state.customContent?.traditions);
+  const authoredRites = useStore(shownCustomTraditions);
   // ⛔ THE SLICE IS REACHED DYNAMICALLY, which is this file's own idiom for a chunk it
   // must not carry (the destroy control and the PDF export above) and is what keeps the
   // whole edit volume out of the Library's closure: the KEY and the MODE are read out of
@@ -360,7 +360,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                     column keeps its width. */}
                 <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => onNavigate?.('pricing')}
                   style={{ padding:'6px 10px', fontSize:chromeFontSize(FS.xs, mobile), color:GOLD_TXT, fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>
-                  Free a slot or Upgrade
+                  Free a slot or upgrade
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                 </Button>
               </div>
@@ -498,7 +498,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 icon={<Unlock size={12}/>}
                 title={canReactivate ? 'Reactivate this retained settlement' : undefined}
               >
-                {reactivatingId === s.id ? 'Restoring...' : 'Reactivate'}
+                {reactivatingId === s.id ? 'Reactivating…' : 'Reactivate'}
               </Button>
               {/* AUDIT-2.2 — read-only extraction, always available on a frozen
                   save even without an active plan. Subordinate to the gold
@@ -513,7 +513,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   disabled={exportBusy}
                   busy={exportBusy}
                   icon={<FileText size={12}/>}
-                  title="Export this settlement as a PDF, yours to keep even while frozen."
+                  title="Export this settlement as a PDF."
                 >
                   {exportBusy ? 'Exporting…' : 'Export PDF'}
                 </Button>
@@ -673,8 +673,8 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             <DeleteConfirmation
               entityName={s.name}
               details={(s.settlement?.neighbourNetwork||[]).length > 0
-                ? `This settlement has ${s.settlement.neighbourNetwork.length} neighbour link(s). Deleting it will remove those relationships from linked settlements. This settlement will be gone for good. Export a copy first if you want to keep one.`
-                : 'This settlement will be gone for good. Export a copy first if you want to keep one.'}
+                ? `Deleting it removes its ${s.settlement.neighbourNetwork.length} neighbour link${s.settlement.neighbourNetwork.length === 1 ? '' : 's'}. This cannot be undone. Export a copy first if you want one.`
+                : 'This cannot be undone. Export a copy first if you want one.'}
               onConfirm={() => deleteConfirmed(s.id)}
               onCancel={() => setDeleteId(null)}
             />

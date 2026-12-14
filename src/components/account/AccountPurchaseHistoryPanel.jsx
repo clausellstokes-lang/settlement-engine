@@ -78,7 +78,7 @@ export default function AccountPurchaseHistoryPanel({ auth }) {
         <div style={{ fontSize: FS.sm, color: MUTED, padding: `${SP.sm}px 0` }}>Loading your purchases…</div>
       ) : rows.length === 0 ? (
         <div style={{ fontSize: FS.sm, color: MUTED, padding: `${SP.sm}px 0` }}>
-          {failed ? "Couldn't load your purchases just now." : 'No purchases yet.'}
+          {failed ? 'Your purchases did not load. Reload the page to try again.' : 'No purchases yet.'}
         </div>
       ) : (
         <div role="table" aria-label="Past purchases">

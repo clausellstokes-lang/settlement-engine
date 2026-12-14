@@ -211,7 +211,21 @@ for (const width of ['desk', 'phone']) {
       expect(screen.queryByText(WORDS)).toBeNull();
     });
 
-    test('D4 a party link: the page shows the two words; nothing of the campaign is rendered or kept', async () => {
+    // RE-CAST (the seventeenth chair's ruling on the doors' first guarantee): while BOTH share
+    // doors are closed the page asks for no share; the campaign's door on its party link now
+    // holds while share maps is open (the page must then ask, to serve the open kind).
+    test('D4 a party link, both share doors closed: no request for the share; the ruled sentence, no door panel', async () => {
+      render(<GalleryPage onNavigate={() => {}} routeSlug="party-1" />);
+      await screen.findByText('This link is not available. Shared maps and campaigns are under development.');
+      expect(H.gallery.fetchUnlistedCampaign).not.toHaveBeenCalled();
+      expect(screen.queryByText(WORDS)).toBeNull();
+      expect(screen.queryByText('The Ashen March')).toBeNull();
+      expect(H.mounted.player).toBe(0);
+      expect(H.gallery.fetchPartyLinkDossier).not.toHaveBeenCalled();
+    });
+
+    test('D4 a party link, share maps open: the page shows the two words; nothing of the campaign is rendered or kept', async () => {
+      H.open = [DOOR.SHARE_MAPS];
       render(<GalleryPage onNavigate={() => {}} routeSlug="party-1" />);
       await screen.findByText(WORDS);
       expect(H.gallery.fetchUnlistedCampaign).toHaveBeenCalledTimes(1);

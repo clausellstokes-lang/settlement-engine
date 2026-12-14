@@ -199,15 +199,108 @@ const COMPONENT_LITERALS = walkSources(COMPONENTS).map((absolute) => ({
 }));
 
 /**
- * How many sites under src/components name this id as a whole string literal.
+ * ⭐ THE PROVING DIRECTORY (the chair's ruling, 2026-12-05 20:57 UTC, way 2 "done as a law and not as a hole"). A tab
+ * rebuilt in the organic kit is first built BESIDE its live twin, unrouted, and proved word for word against it before
+ * the owner's one-line switch. While both stand, every mount id the twin spells is spelled twice under src/components,
+ * so REACHABILITY reads 'exactly one site' over everything EXCEPT this directory, and THE PROVING TWIN (below) holds
+ * the directory to its own law instead: nothing routed imports it, each file names its twin, it spells exactly its
+ * twin's ids, and it convicts itself when the twin is gone (so the directory empties at the switch and cannot rot).
+ * The first-paint law grades its sites with the proving component as its own root. This is the ONE constant that
+ * names the directory here.
+ */
+const PROVING_DIR = 'src/components/organic/proving/';
+/** The one file outside the directory that may import from it: the look samples' registry (the sample pages). */
+const PROVING_IMPORTER = 'src/components/organic/samples/look/registry.jsx';
+/** @param {string} rel @returns {boolean} */
+const inProving = (rel) => String(rel).startsWith(PROVING_DIR);
+
+/**
+ * How many sites under src/components name this id as a whole string literal; a file in the proving directory is not
+ * a site (it answers to THE PROVING TWIN instead), so the routed tree's verdict is the one it always was.
  * @param {string} id
  * @param {{rel: string, literals: string[]}[]} [tree]
  * @returns {number}
  */
 function componentSites(id, tree = COMPONENT_LITERALS) {
   let seen = 0;
-  for (const file of tree) for (const literal of file.literals) if (literal === id) seen += 1;
+  for (const file of tree) {
+    if (inProving(file.rel)) continue;
+    for (const literal of file.literals) if (literal === id) seen += 1;
+  }
   return seen;
+}
+
+/**
+ * The paths a PROVING_TWIN declaration names: `export const PROVING_TWIN = [...]` (bare or under Object.freeze), its
+ * string literals in order. Null when the file declares none.
+ * @param {string} raw @returns {string[]|null}
+ */
+function provingDeclaration(raw) {
+  const m = /export\s+const\s+PROVING_TWIN\s*=\s*(?:Object\.freeze\(\s*)?\[([^\]]*)\]/.exec(raw);
+  return m ? stringLiterals(m[1]) : null;
+}
+
+/** Every module specifier a file imports (static `from '…'`, side-effect `import '…'` and dynamic `import('…')`). */
+function importSpecifiers(raw) {
+  return [...raw.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)(['"])([^'"\n]+)\1/g)].map((m) => m[2]);
+}
+
+/** A relative specifier resolved against the importing file, as a repo-relative path; a bare package stays as it is. */
+function resolveSpecifier(rel, spec) {
+  if (!spec.startsWith('.')) return spec;
+  const parts = rel.split('/').slice(0, -1);
+  for (const piece of spec.split('/')) {
+    if (piece === '..') parts.pop();
+    else if (piece !== '.' && piece !== '') parts.push(piece);
+  }
+  return parts.join('/');
+}
+
+/**
+ * THE PROVING TWIN, as offences. TOTAL over the files passed in (every source file under src/), the registry's mount
+ * ids and a reader for the twins, so the shipped tree and the planted controls are judged by one function.
+ *   (i)   a file outside the directory that imports from it, other than PROVING_IMPORTER, convicts (a routed import is
+ *         the switch, which is the owner's);
+ *   (ii)  each proving file declares PROVING_TWIN; the files that declare one twin spell, between them, EXACTLY the
+ *         mount ids that twin's files spell, each once: a missing id convicts, an extra id convicts, a doubled id convicts;
+ *   (iii) a proving file whose twin no longer exists convicts.
+ * @param {{rel: string, raw: string}[]} files
+ * @param {ReadonlySet<string>} mountIds
+ * @param {(rel: string) => string|null} readTwin the twin file's source, or null when it does not exist
+ * @returns {string[]}
+ */
+function provingTwinFaults(files, mountIds, readTwin) {
+  const bad = [];
+  for (const f of files) {
+    if (inProving(f.rel) || f.rel === PROVING_IMPORTER) continue;
+    for (const spec of importSpecifiers(f.raw)) {
+      if (inProving(`${resolveSpecifier(f.rel, spec)}/`) || inProving(resolveSpecifier(f.rel, spec))) {
+        bad.push(`${f.rel} imports ${spec} from the proving directory: only ${PROVING_IMPORTER} may, and a routed import is the switch`);
+      }
+    }
+  }
+  const groups = new Map();
+  for (const f of files.filter((x) => inProving(x.rel))) {
+    const twin = provingDeclaration(f.raw);
+    if (!twin || twin.length === 0) { bad.push(`${f.rel}: declares no PROVING_TWIN, so nothing says what it proves against`); continue; }
+    const dead = twin.filter((t) => readTwin(t) == null);
+    if (dead.length) { bad.push(`${f.rel}: its twin ${dead.join(', ')} no longer exists, so the proving file outlived the switch`); continue; }
+    const key = [...twin].sort().join('|');
+    if (!groups.has(key)) groups.set(key, { twin: [...twin].sort(), members: [] });
+    groups.get(key).members.push(f);
+  }
+  for (const { twin, members } of groups.values()) {
+    const want = new Set(twin.flatMap((t) => stringLiterals(readTwin(t) || '')).filter((l) => mountIds.has(l)));
+    const got = new Map();
+    for (const f of members) for (const l of stringLiterals(f.raw)) if (mountIds.has(l)) got.set(l, (got.get(l) || 0) + 1);
+    const who = members.map((f) => f.rel).sort().join(' + ');
+    for (const id of [...want].sort()) if (!got.has(id)) bad.push(`${who}: spells no ${id}, which its twin spells`);
+    for (const [id, n] of [...got].sort()) {
+      if (!want.has(id)) bad.push(`${who}: spells ${id}, which its twin does not`);
+      else if (n > 1) bad.push(`${who}: spells ${id} ${n} times; a twin spells each of its twin's ids once`);
+    }
+  }
+  return bad.sort();
 }
 
 // ── The rules. Each is TOTAL over a registry passed in, and each returns the offences it
@@ -486,6 +579,15 @@ describe('C2 mount registry — the guards can see the defects they guard', () =
     expect(componentSites('economics'), 'the live component scan finds nothing')
       .toBeGreaterThan(0);
     expect(componentSites('overview.__probe.never')).toBe(0);
+    // THE PROVING DIRECTORY (the chair's ruling, 2026-12-05): a second literal there is not a second site, and the same
+    // literal one directory over still is, so the exception is the directory and nothing wider.
+    const proving = [...WIRED_TREE, { rel: `${PROVING_DIR}ProbeLedger.jsx`, literals: ['power.tensions'] }];
+    expect(unreachableMounts(CLEAN, proving)).toEqual([]);
+    const beside = [...WIRED_TREE, { rel: 'src/components/organic/provingx/ProbeLedger.jsx', literals: ['power.tensions'] }];
+    expect(unreachableMounts(CLEAN, beside)).toEqual(['power.tensions: 2 sites under src/components']);
+    // …and a proving file is never the ONE site: a position built only there is a position the dossier does not build.
+    expect(unreachableMounts(CLEAN, [{ rel: `${PROVING_DIR}ProbeLedger.jsx`, literals: CLEAN.map((row) => row.mount) }]))
+      .toEqual(CLEAN.map((row) => `${row.mount}: 0 sites under src/components`).sort());
   });
 
   test('the routing ledger reds an unrouted block, a doubled block and a stranger', () => {
@@ -578,6 +680,70 @@ describe('C2 mount registry — the shipped table', () => {
     ).toBeLessThanOrEqual(committed.UNMOUNTED_BLOCKS.blocks);
     // The baseline is a real number about a real corpus, not a placeholder.
     expect(committed.UNMOUNTED_BLOCKS.blocks).toBeLessThanOrEqual(CORPUS_BLOCKS.length);
+  });
+});
+
+describe('THE PROVING TWIN — a tab built beside its live twin stands under the twin\'s law, unrouted, and empties at the switch', () => {
+  const TWIN = 'src/components/new/tabs/ProbeTab.jsx';
+  const LEDGER = `${PROVING_DIR}ProbeLedger.jsx`;
+  const VIEW = `${PROVING_DIR}probeView.js`;
+  const IDS = new Set(['economics.prosperityHeader', 'economics.foodSecurity', 'power.tensions']);
+  const TWINS = Object.freeze({ [TWIN]: "const A = 'economics.prosperityHeader'; const B = 'economics.foodSecurity';" });
+  const declare = `export const PROVING_TWIN = Object.freeze(['${TWIN}']);`;
+  /** The lawful shape: a ledger spelling its twin's two ids once, a view module spelling none, the samples registry importing it. */
+  const CLEAN_TREE = Object.freeze([
+    { rel: LEDGER, raw: `${declare}\nconst A = 'economics.prosperityHeader';\nconst B = 'economics.foodSecurity';` },
+    { rel: VIEW, raw: `${declare}\nexport const view = 1;` },
+    { rel: PROVING_IMPORTER, raw: "import ProbeLedger from '../../proving/ProbeLedger.jsx';" },
+    { rel: TWIN, raw: TWINS[TWIN] },
+  ]);
+  const readTwin = (rel) => (rel in TWINS ? TWINS[rel] : null);
+  const swap = (rel, raw) => CLEAN_TREE.map((f) => (f.rel === rel ? { rel, raw } : f));
+
+  test('guard the guard: the clean twin is silent, and the declaration and import readers read what they say', () => {
+    expect(provingTwinFaults(CLEAN_TREE, IDS, readTwin)).toEqual([]);
+    expect(provingDeclaration(declare)).toEqual([TWIN]);
+    expect(provingDeclaration("export const PROVING_TWIN = ['a.jsx', 'b.jsx'];")).toEqual(['a.jsx', 'b.jsx']);
+    expect(provingDeclaration('export const OTHER = [];')).toBeNull();
+    expect(resolveSpecifier('src/components/organic/samples/look/LookLedger.jsx', '../../proving/EconomicsLedger.jsx'))
+      .toBe('src/components/organic/proving/EconomicsLedger.jsx');
+    expect(importSpecifiers("import a from './a.js';\nimport './b.css';\nconst c = import('./c.jsx');")).toEqual(['./a.js', './b.css', './c.jsx']);
+  });
+
+  test('(i) a routed import of the proving directory convicts, and only that', () => {
+    const routed = [...CLEAN_TREE, { rel: 'src/components/OutputContainer.jsx', raw: "const L = lazy(() => import('./organic/proving/ProbeLedger.jsx'));" }];
+    expect(provingTwinFaults(routed, IDS, readTwin)).toEqual([
+      `src/components/OutputContainer.jsx imports ./organic/proving/ProbeLedger.jsx from the proving directory: only ${PROVING_IMPORTER} may, and a routed import is the switch`,
+    ]);
+  });
+
+  test('(ii) a missing id, an extra id and a doubled id each convict, and only that', () => {
+    const missing = swap(LEDGER, `${declare}\nconst A = 'economics.prosperityHeader';`);
+    expect(provingTwinFaults(missing, IDS, readTwin)).toEqual([`${LEDGER} + ${VIEW}: spells no economics.foodSecurity, which its twin spells`]);
+    const extra = swap(VIEW, `${declare}\nconst C = 'power.tensions';`);
+    expect(provingTwinFaults(extra, IDS, readTwin)).toEqual([`${LEDGER} + ${VIEW}: spells power.tensions, which its twin does not`]);
+    const doubled = swap(VIEW, `${declare}\nconst C = 'economics.foodSecurity';`);
+    expect(provingTwinFaults(doubled, IDS, readTwin)).toEqual([`${LEDGER} + ${VIEW}: spells economics.foodSecurity 2 times; a twin spells each of its twin's ids once`]);
+    const undeclared = swap(VIEW, 'export const view = 1;');
+    expect(provingTwinFaults(undeclared, IDS, readTwin)).toEqual([`${VIEW}: declares no PROVING_TWIN, so nothing says what it proves against`]);
+  });
+
+  test('(iii) a proving file whose twin is gone convicts, so the directory empties at the switch', () => {
+    expect(provingTwinFaults(CLEAN_TREE, IDS, () => null)).toEqual([
+      `${LEDGER}: its twin ${TWIN} no longer exists, so the proving file outlived the switch`,
+      `${VIEW}: its twin ${TWIN} no longer exists, so the proving file outlived the switch`,
+    ]);
+  });
+
+  test('THE SHIPPED TREE: every proving file names a living twin, spells exactly its ids, and nothing routed imports it', () => {
+    const SRC = join(ROOT, 'src');
+    const files = walkSources(SRC).map((absolute) => ({ rel: relative(ROOT, absolute).replace(/\\/g, '/'), raw: readFileSync(absolute, 'utf8') }));
+    expect(files.length, 'the source walk emptied').toBeGreaterThan(400);
+    const read = (rel) => { try { return readFileSync(join(ROOT, rel), 'utf8'); } catch { return null; } };
+    expect(provingTwinFaults(files, new Set(DOSSIER_MOUNTS.map((row) => row.mount)), read),
+      'THE PROVING TWIN. A file in the proving directory answers to its live twin: it is imported by nothing routed (the'
+      + ' switch is the owner\'s), it declares PROVING_TWIN, it spells exactly the mount ids its twin spells, each once,'
+      + ' and it goes when its twin goes.').toEqual([]);
   });
 });
 
@@ -1337,7 +1503,12 @@ describe('THE PUBLIC-DOSSIER GUARD — a mounted desk never draws for a free vie
  * outlive the layout that earned it.
  */
 describe('THE FIRST-PAINT LAW — a sentence behind a shut fold reaches no reader', () => {
-  const HOST_TAGS = Object.freeze(['Section', 'Collapsible']);
+  // THE ORGANIC KIT'S FOLDS (the chair's ruling, 2026-12-05): `Fold` and `SectionFold` (components/organic/Devices.jsx)
+  // are <details> elements, so a shut one keeps its bytes in the DOM and shows none of them; for a reader it is the
+  // same fold. They join the hosts in the routed tree and the proving directory alike; their openness is their `open`.
+  const HOST_TAGS = Object.freeze(['Section', 'Collapsible', 'Fold', 'SectionFold']);
+  /** Each organic fold's openness when its `open` is not written: the device's own default parameter. */
+  const ORGANIC_FOLD_DEFAULT = Object.freeze({ Fold: 'closed', SectionFold: 'open' });
   const DOSSIER_ROOT = 'src/components/OutputContainer.jsx';
   /** A declaration has to argue; this is the floor that stops a token buying an exemption. */
   const REASON_FLOOR = 120;
@@ -1427,6 +1598,15 @@ describe('THE FIRST-PAINT LAW — a sentence behind a shut fold reaches no reade
    * @returns {'open'|'closed'|'conditional'}
    */
   function hostOpenness(attrs) {
+    // An organic fold is open only when `open` is statically true (bare or `{true}`); unwritten, its device default.
+    const organic = /^<(Fold|SectionFold)(?=[\s>/])/.exec(attrs);
+    if (organic) {
+      const o = attrs.match(/\sopen(?=[\s=>/])(\s*=\s*(\{[^]*?\}|"[^"]*"|'[^']*'))?/);
+      if (!o) return ORGANIC_FOLD_DEFAULT[organic[1]];
+      if (!o[2]) return 'open';
+      const v = o[2].replace(/^\{|\}$/g, '').trim();
+      return v === 'true' ? 'open' : v === 'false' ? 'closed' : 'conditional';
+    }
     const folds = attrs.startsWith('<Collapsible') || /\bcollapsible\b/.test(attrs);
     if (!folds) return 'open';
     const m = attrs.match(/\bdefaultOpen\s*(=\s*(\{[^]*?\}|"[^"]*"|'[^']*'))?/);
@@ -1769,6 +1949,9 @@ describe('THE FIRST-PAINT LAW — a sentence behind a shut fold reaches no reade
       seen.add(key);
       for (const up of renderSites(owner)) {
         if (up.file === file && up.pos === pos) continue;
+        // THE PROVING DIRECTORY IS ITS OWN ROOT: a proving file's sites climb only through proving files (the proving
+        // component is the root its first paint happens in), and a routed site never climbs into one.
+        if (inProving(up.file.rel) !== inProving(file.rel)) continue;
         here.push(...hostsOf(up.file, up.pos, seen, depth + 1));
       }
       return here;
@@ -2086,6 +2269,33 @@ describe('THE FIRST-PAINT LAW — a sentence behind a shut fold reaches no reade
     // A GLANCE row is out of scope by law, not by accident: a glance draws no sentence, so
     // there is no sentence for a fold to hide.
     expect(foldedSentenceMounts([{ ...PROBE_ROW[0], rung: MOUNT_RUNGS.GLANCE }], tree(shutHost))).toEqual([]);
+  });
+
+  test('NON-VACUITY: the organic folds are hosts, and a proving file is graded with its own component as the root', () => {
+    // The openness reader, on the two organic folds: a Fold is shut unless `open` is written true; a SectionFold is open
+    // unless `open` is written false or as an expression.
+    expect(hostOpenness('<Fold summary={s}>')).toBe('closed');
+    expect(hostOpenness('<Fold summary={s} open>')).toBe('open');
+    expect(hostOpenness('<Fold summary={s} open={true}>')).toBe('open');
+    expect(hostOpenness('<SectionFold head="Flows">')).toBe('open');
+    expect(hostOpenness('<SectionFold head="Flows" open={false}>')).toBe('closed');
+    expect(hostOpenness('<SectionFold head="Flows" open={v.flows.open}>')).toBe('conditional');
+    // A proving ledger drawn four ways: inside a shut SectionFold, a conditional one, a bare (shut) Fold, and an open one.
+    const LEDGER = `${PROVING_DIR}ProbeLedger.jsx`;
+    for (const [host, verdict] of [['SectionFold head="Deep" open={false}', 'closed'], ['SectionFold head="Deep" open={v.open}', 'conditional'],
+      ['Fold summary="Deep"', 'closed'], ['SectionFold head="Deep"', null]]) {
+      const got = foldedSentenceMounts(PROBE_ROW, tree(probeTab(host, true), LEDGER));
+      if (verdict) {
+        expect(got, `${host}: the fold did not plant`).toHaveLength(1);
+        expect(got[0]).toContain(`${verdict} on first paint`);
+      } else expect(got, host).toEqual([]);
+    }
+    // THE ROOT: the same ledger, its draw outside every fold, rendered by a sample page INSIDE a shut Section, is clean —
+    // the walk does not leave the proving directory, so a sample's frame never grades the ledger's first paint…
+    const sample = { rel: PROVING_IMPORTER, raw: 'export function Page() { return <Section title="S" collapsible defaultOpen={false}><ProbeTab /></Section>; }' };
+    expect(foldedSentenceMounts(PROBE_ROW, [...tree(probeTab('SectionFold head="Deep"', false), LEDGER), sample])).toEqual([]);
+    // …while the same two files with the draw in the ROUTED tree climb into that frame as they always did.
+    expect(foldedSentenceMounts(PROBE_ROW, [...tree(probeTab('SectionFold head="Deep"', false)), sample])).toHaveLength(1);
   });
 
   test('THE SHIPPED TABLE: every sentence mount is visible on first paint, or declares why not', () => {

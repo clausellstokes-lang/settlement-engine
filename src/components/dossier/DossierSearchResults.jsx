@@ -20,7 +20,7 @@ import { useMemo, useState } from 'react';
 import { FS, INK, BODY, SP, sans } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { literaryTitle } from '../new/labelLadder.js';
-import { useStore } from '../../store/index.js';
+import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { useDossierEntities } from './DossierEntityContext.jsx';
 import { enumerateDossierObjects, rankDossierObjects, isSearchActive, SEARCH_RESULTS_ID, MATCH } from '../../domain/dossier/dossierSearch.js';
 import { printRecordOf } from '../../domain/display/printRecord.js';
@@ -74,7 +74,7 @@ function renderContext(settlement) {
 const RENDERERS = Object.freeze({
   npc: {
     Component: NPCInlineCard,
-    props: (o, ctx) => ({ npc: o.raw, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc, reader: !!ctx.reader }), // AR-4: a reader's search
+    props: (o, ctx) => ({ npc: o.raw, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc, reader: !!ctx.reader, settlement: ctx.reader ? null : ctx.settlement }), // AR-4: a reader's search; N-16: the page's own record on the owner's page
   },
   institution: {
     Component: InstitutionCard,
@@ -91,7 +91,7 @@ const RENDERERS = Object.freeze({
       return {
         svc, accent: Ts[o.meta.category]?.accent, isCriminal: o.meta.category === 'criminal',
         tradeDeps: ctx.sets.tradeDeps, impaired: ctx.sets.impaired, degraded: ctx.sets.degraded,
-        vulnerable: ctx.sets.vulnerable, depReasons: ctx.sets.depReasons,
+        vulnerable: ctx.sets.vulnerable, vulnerableNeeds: ctx.sets.vulnerableNeeds, depReasons: ctx.sets.depReasons, // W2: the row's mark in its needs' word
         settlement: ctx.settlement, chainDepth: ctx.chainDepth.get(host),
         audience: ctx.audience, // DESC-EYE: the page's audience, handed to the row's house popover
       };
@@ -117,7 +117,7 @@ const RENDERERS = Object.freeze({
   },
   tie: {
     Component: NPCRelCard2,
-    props: (o, ctx) => ({ rel: o.raw, style: relationshipTypeStyle(o.meta.tieType), settlement: ctx.settlement }), // 127-33: the tie's people, for the print door
+    props: (o, ctx) => ({ rel: o.raw, style: relationshipTypeStyle(o.meta.tieType), settlement: ctx.settlement, reader: !!ctx.reader }), // 127-33: the tie's people, for the print door; N-16: a reader's page
   },
   conflict: { Component: ConflictCard, props: (o) => ({ conflict: o.raw }) },
   event: {
@@ -194,7 +194,7 @@ function FoundObject({ object, ctx }) {
  * }} props  `children` is the tab body, kept in place while the query is still too short to search on.
  */
 export default function DossierSearchResults({ settlement, query, tabs, publicDossier = false, playerView = false, npcProps = {}, onOpenTab, children = null }) {
-  const customTraditions = useStore((s) => s.customContent?.traditions);
+  const customTraditions = useStore(shownCustomTraditions);
   const { navigateToEntity } = useDossierEntities();
   const enumeration = useMemo(
     () => enumerateDossierObjects(publicDossier ? settlement : printRecordOf(settlement, { audience: 'owner' }), { publicDossier, playerView }, { customTraditions }), // SURVEY S-A-2: the owner's search reads the lines the tabs print

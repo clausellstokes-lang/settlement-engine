@@ -36,6 +36,10 @@ const storeState = {
   markCampaignLettersRead: vi.fn(),
 };
 
+// This file reads the DM Screen's letter, which shows only while the Realm is open (the
+// census row D10); opened by the one helper (tests/helpers/openDoors.js), the Realm door only.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 vi.mock('../../src/store/index.js', () => {
   function useStore(selector) { return selector(storeState); }
   useStore.getState = () => storeState;

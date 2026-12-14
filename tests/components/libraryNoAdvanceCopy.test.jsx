@@ -128,8 +128,8 @@ describe('the Library promises no advance (owner, 2026-11-10)', () => {
     expect(screen.getByRole('table', { name: 'Settlements in The Reach' })).toBeTruthy();
     expect(screen.getByRole('heading', { name: /Unassigned \(1\)/ })).toBeTruthy();
     // Copy by deletion: each sentence minus its advancing clause.
-    expect(screen.getByText('Your saved settlements and campaigns. Reopen a town or export a dossier for the table.')).toBeTruthy();
-    expect(screen.getByText('Group towns into one world.')).toBeTruthy();
+    expect(screen.getByText('Your saved settlements and campaigns.')).toBeTruthy();
+    expect(screen.getByText('Group settlements into one world.')).toBeTruthy();
     // And the negative over the whole page.
     // anchored: the body holds the folder table, the ledger heading and both kept sentences asserted present above.
     expect(document.body.textContent).not.toMatch(/advanc/i);

@@ -18,8 +18,9 @@ const place = (tier, extra = {}) => ({ tier, institutions: [], ...extra });
 describe('the luxury band (tier: ≥ village), filtered through filterDeclared', () => {
   const imports = ['Salt', 'Fine textiles', 'Luxury goods', 'Spices', 'Quality textiles', 'camel_herds', 'Grain'];
   it('a thorp and a hamlet print no luxury import; a village and above print them all', () => {
-    expect(displayTradeList(imports, place('thorp'), { side: 'imports' })).toEqual(['Salt', 'Grain']);
-    expect(displayTradeList(imports, place('hamlet'), { side: 'imports' })).toEqual(['Salt', 'Grain']);
+    // camel_herds names the good camels, a transport, off the band (ENGINE STEP 5, unit 3; the chair, 23:23 UTC on 2026-12-12)
+    expect(displayTradeList(imports, place('thorp'), { side: 'imports' })).toEqual(['Salt', 'camel_herds', 'Grain']);
+    expect(displayTradeList(imports, place('hamlet'), { side: 'imports' })).toEqual(['Salt', 'camel_herds', 'Grain']);
     expect(displayTradeList(imports, place('village'), { side: 'imports' })).toEqual(imports);
     expect(displayTradeList(imports, place('city'), { side: 'imports' })).toEqual(imports);
   });

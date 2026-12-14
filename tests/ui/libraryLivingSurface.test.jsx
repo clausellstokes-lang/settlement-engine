@@ -211,10 +211,12 @@ describe('SaveQuotaMeter — reads the cap passed in, never hardcodes 3', async 
   // `max` is 0), so the pin reads the same module the component does.
   const { FREE_SAVE_LIMIT } = await import('../../src/config/tierFacts.js');
 
-  test('free at cap → "0 of 3", "at cap", progressbar max mirrors the prop', () => {
+  test('free at cap → "0 of 3 saves left on Wanderer.", progressbar max mirrors the prop', () => {
     const { container } = render(<SaveQuotaMeter tier="free" used={3} max={3} />);
     expect(screen.getByText(/0 of 3 saves/i)).toBeTruthy();
-    expect(screen.getByText(/at cap/i)).toBeTruthy();
+    // RULED-7 H3: the state is said in words; "· at cap" goes (the hatch on the bar stays).
+    expect(screen.getByTestId('quota-label').textContent).toBe('0 of 3 saves left on Wanderer.');
+    expect(screen.queryByText(/at cap/i)).toBeNull();
     const bar = container.querySelector('[role="progressbar"]');
     expect(bar.getAttribute('aria-valuemax')).toBe('3');
     expect(bar.getAttribute('aria-valuenow')).toBe('3');

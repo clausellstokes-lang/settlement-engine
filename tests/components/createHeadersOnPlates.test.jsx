@@ -23,6 +23,13 @@
  * Anchored, never vacuous: the walk must visit the named headers and subtitles (a render that
  * lost them would otherwise pass over nothing), and at least a floor of text nodes.
  * Red on the base (ecadf531a): every one of those headers and subtitles had no surface.
+ *
+ * RE-CAST FOR THE SHEET (SITE-PAGE CREATE B, 2026-12-08; the chair's ruling (6)): the form leaves its stacked cards
+ * for one working sheet on the wash's paper (the grammar: `.sg` > `.sg-sheet`; the wash, the veil at 0.62, is the
+ * ground lane's and lists the form by its page). THE SAME ORDER, HELD ON THE SHEET: a text node of the form stands on
+ * paper when a house surface is under it (the old rule, still good for every card left), OR when it stands inside the
+ * grammar's sheet AND the ground under this mode's form resolves to the wash (resolveViewBackground). A sheet on the
+ * bare painting is NOT paper: the second clause reds it. The first-screen part (Founding Worlds) is unchanged.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
@@ -45,6 +52,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { CARD, CARD_HDR, PARCH, CARD_ALT, swatch } from '../../src/components/theme.js';
 import GenerateWizard from '../../src/components/GenerateWizard.jsx';
 import FoundingWorlds from '../../src/components/generate/FoundingWorlds.jsx';
+import { resolveViewBackground } from '../../src/config/pageBackgrounds.js';
 
 function baseState() {
   return {
@@ -107,8 +115,14 @@ function paintsItsOwnPlate(el) {
   return fill !== '' && fill !== 'transparent';
 }
 
-/** Every non-blank text node under `root` whose nearest house surface is NOT inside `root`. */
-function bareTexts(root) {
+/** The wash's paper under the grammar's sheet: the sheet, inside `.sg`, on a form whose ground resolves to the wash. */
+function onWashedSheet(el, mode) {
+  if (!el.classList.contains('sg-sheet') || !el.closest('.sg')) return false;
+  return mode != null && resolveViewBackground({ view: 'generate', wizardMode: mode }).ground === 'wash';
+}
+
+/** Every non-blank text node under `root` whose nearest house surface (or washed sheet) is NOT inside `root`. */
+function bareTexts(root, mode = null) {
   const surfaces = surfaceSet();
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const visited = [];
@@ -121,7 +135,7 @@ function bareTexts(root) {
     let el = node.parentElement;
     let onPlate = false;
     while (el && el !== root.parentElement) {
-      if (surfaces.has(el.style.backgroundColor) || paintsItsOwnPlate(el)) { onPlate = true; break; }
+      if (surfaces.has(el.style.backgroundColor) || paintsItsOwnPlate(el) || onWashedSheet(el, mode)) { onPlate = true; break; }
       el = el.parentElement;
     }
     if (!onPlate) bare.push(text);
@@ -139,7 +153,7 @@ describe('the configuration before generation: no bare text on the painting', ()
     // button that the wizard draws (the ChangeModeBar onward). Its root is the wizard's own
     // column, the first element in the render.
     const root = container.firstElementChild;
-    const { visited, bare } = bareTexts(root);
+    const { visited, bare } = bareTexts(root, 'advanced');
     // anchored: the walk reached the headers this rule is about.
     for (const must of [
       'Forge a settlement',
@@ -154,6 +168,25 @@ describe('the configuration before generation: no bare text on the painting', ()
     expect(visited, 'the removed exact-seed card is drawn').not.toContain('Exact seed');  // anchored: the walk is proven to visit the named headers just above
     expect(visited.length, 'the walk visited too few text nodes to mean anything').toBeGreaterThanOrEqual(60);
     expect(bare, 'text stands bare on the painted page').toEqual([]);
+  });
+
+  test('Basic, desktop and phone: every header, subtitle, label and help line stands on paper', () => {
+    for (const mobile of [false, true]) {
+      S.state = { ...baseState(), wizardMode: 'basic' };
+      const { container } = render(<GenerateWizard isMobile={mobile} />);
+      const { visited, bare } = bareTexts(container.firstElementChild, 'basic');
+      for (const must of [
+        'Forge a settlement',
+        'Character', 'Pick a settlement archetype to shape it in one tap',
+        'Foundations', 'size, route, culture: the essentials',
+        'Settlement Name (optional)', 'Size', 'Cultural tradition', 'Generated themes', 'Forge a draft',
+      ]) {
+        expect(visited, `the render never drew "${must}"`).toContain(must);
+      }
+      expect(visited.length, 'the walk visited too few text nodes to mean anything').toBeGreaterThanOrEqual(40);
+      expect(bare, `text stands bare on the painted page (${mobile ? 'phone' : 'desk'})`).toEqual([]);
+      cleanup();
+    }
   });
 
   test('Founding Worlds: the heading and its lead stand on a plate', () => {

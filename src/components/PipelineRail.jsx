@@ -250,7 +250,7 @@ export default function PipelineRail({ compact = false, settlement: settlementPr
   // honestly absent for a viewer, never fabricated).
   const storeSettlement = useStore(s => s.settlement);
   const settlement = settlementProp || storeSettlement;
-  const viewerMode = !!settlementProp && (!history || history.length === 0);
+  const viewerMode = !!settlementProp; // N-16: handed a page's record, the rail reads that record alone
   // PDF-CURE MS-1 ROUTES 3: a settlement HANDED IN is the public dossier's (PublicSimulationBand, the served record; no
   // owner surface hands one), so the spine's "It survives by" names the exports that page prints, never the record's own
   const exportsShown = settlementProp ? exportsAsPrinted(settlementProp) : null;

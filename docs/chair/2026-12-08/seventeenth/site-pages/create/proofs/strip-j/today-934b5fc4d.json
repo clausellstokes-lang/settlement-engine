@@ -1,0 +1,120 @@
+{
+ "tree": "/tmp/claude-0/s/065938060046/scratchpad/base",
+ "folds": [
+  {
+   "title": "Institutions",
+   "position": "sticky",
+   "top": "0px",
+   "zIndex": "10",
+   "stripTag": "DIV.",
+   "hdrBottom": 41,
+   "rest": 41,
+   "clips": [
+    {
+     "tag": "SECTION",
+     "cls": "",
+     "overflow": "hidden/hidden",
+     "scrolls": false,
+     "isFold": true
+    }
+   ],
+   "held": 0,
+   "steps": 6,
+   "first": {
+    "y": 1738,
+    "stripTop": 122,
+    "unstuck": 122,
+    "held": false
+   },
+   "last": {
+    "y": 1986,
+    "stripTop": -126,
+    "unstuck": -126,
+    "held": false
+   },
+   "heldSteps": [],
+   "innerSteps": []
+  },
+  {
+   "title": "Available Services",
+   "position": "sticky",
+   "top": "0px",
+   "zIndex": "10",
+   "stripTag": "DIV.",
+   "hdrBottom": 41,
+   "rest": 41,
+   "clips": [
+    {
+     "tag": "SECTION",
+     "cls": "",
+     "overflow": "hidden/hidden",
+     "scrolls": false,
+     "isFold": true
+    }
+   ],
+   "held": 0,
+   "steps": 400,
+   "first": {
+    "y": 1779,
+    "stripTop": 122,
+    "unstuck": 122,
+    "held": false
+   },
+   "last": {
+    "y": 25719,
+    "stripTop": -23818,
+    "unstuck": -23818,
+    "held": false
+   },
+   "heldSteps": [],
+   "innerSteps": []
+  },
+  {
+   "title": "Trade Dynamics",
+   "position": "sticky",
+   "top": "0px",
+   "zIndex": "10",
+   "stripTag": "DIV.",
+   "hdrBottom": 41,
+   "rest": 41,
+   "clips": [
+    {
+     "tag": "SECTION",
+     "cls": "",
+     "overflow": "hidden/hidden",
+     "scrolls": false,
+     "isFold": true
+    }
+   ],
+   "held": 0,
+   "steps": 11,
+   "first": {
+    "y": 1820,
+    "stripTop": 122,
+    "unstuck": 122,
+    "held": false
+   },
+   "last": {
+    "y": 2381,
+    "stripTop": -439,
+    "unstuck": -439,
+    "held": false
+   },
+   "heldSteps": [],
+   "innerSteps": [
+    {
+     "scroller": "DIV. 360/2525",
+     "containsStrip": false,
+     "stripTopBefore": 122,
+     "stripTopAfter": 122
+    },
+    {
+     "scroller": "DIV. 360/2525",
+     "containsStrip": false,
+     "stripTopBefore": 122,
+     "stripTopAfter": 122
+    }
+   ]
+  }
+ ]
+}

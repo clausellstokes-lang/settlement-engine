@@ -1,0 +1,115 @@
+/* dossierRail.css: THE RAIL, the live part's sheet (LOOK FRAME 7, unit R1, the eighteenth chair, 2026-12-12; organic/DossierRail.jsx).
+   The sample rail's drawing (E-52 point 2, E-81 point 4) for a part the app may import, every selector under .lk-dr or
+   .lk-dr-frame. THE RAIL ASKS ITS OWN CONTAINER (the frame round the tab, 60rem and wider), NEVER THE WINDOW, and HOLDS THE PIN
+   the list held before it (the list's desk form now stands inside the rail and pins nothing). No new colour: the rail's ground
+   is the sheet's, its rules the page's hairline, the verbs the kit's verb drawing. No filled box, icon, stripe, pill, rounded
+   corner or shadow. The header the rail docks under is the list's one property (--lk-sl-dock, sectionList.css). */
+
+.lk-dr-frame { container: lkdr / inline-size; --lk-dr-pad: 0.75rem; }
+.lk-dr { display: none; }
+/* THE RIBBON (E-65): the owner's picture in two layers, the shade under the band, each filling the box; drawn only while the rail
+   is shut; the lift's second copy of the shade at no strength at rest. Its red is the picture's own. Its name is spoken only
+   while shut. */
+.lk-dr__spoken { display: none; }
+.lk-dr__ribbon { display: none; position: relative; width: 54px; height: 24px; }
+.lk-dr__ribbon > img { position: absolute; left: 0; top: 0; display: block; width: 54px; height: 24px; }
+.lk-dr__lift { opacity: 0; }
+
+/* THE VERBS, in the rail and in the row's menu alike: one line each and no box (the kit's verb draws each). A running verb
+   shows its hint line, the progress words, at rest. */
+.lk-dr__verbs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.lk-dr__act { display: flex; flex-direction: column; min-height: 2.25rem; justify-content: center; }
+/* UNIT V (the chair's ruling of 09:20 UTC): THE BUSY LINE IS DRAWN AT REST under its inert verb, in the flow, in the form of the
+   main verb's hint (the kit's rule for it), no ground and no edge; under the pointer and the focus it stays in the flow. The kit
+   hides a hint that is not the main verb's, and floats it under the pointer, by rules of three classes: these weigh four, so
+   they win in any order, and they set the place outright (position, left, top, width), so no custom property of the kit's
+   pointer rule moves the line. */
+.lk-dr .lk-dr__act--busy > .lk-verbline > .lk-verb__hint,
+.lk-dr-row__menu .lk-dr__act--busy > .lk-verbline > .lk-verb__hint {
+  display: block; flex-basis: 100%; position: static; left: auto; top: auto; z-index: auto; width: auto; max-width: var(--lk-measure);
+  padding: 0; border: 0; background: none; font-family: var(--_serif); font-size: var(--lk-t5); line-height: 1.45; color: var(--_ink-body);
+}
+/* UNIT V: A LAUNCH VERB IN THE RAIL AND IN THE ROW'S MENU IS DRAWN AS ITS SIBLINGS (E-52 point 2 (c)): no ground, no edge, no
+   padding of its own, the siblings' ink and their one underline; "Available at launch" stays after it, the kit's note. */
+/* UNIT V2 (the chair's ruling of 10:00 UTC): A SECOND LINE BINDS TO ITS OWN VERB. A verb's box is 44 px and its words 17, so a
+   line under the box stood midway between its verb and the next; the main verb's hint, the busy line and (in the rail, where it
+   stands under its verb) the note are drawn up into the foot of their verb's box, never pressable themselves (a press on the
+   verb's box lands on the verb). THE NOTE is a remark: the serif small type, regular, in the launch hue; in the narrow row's menu,
+   where it stands beside its verb, it stays there. */
+.lk-dr .lk-verbline--main > .lk-verb__hint, .lk-dr-row__menu .lk-verbline--main > .lk-verb__hint,
+.lk-dr .lk-dr__act--busy > .lk-verbline > .lk-verb__hint, .lk-dr-row__menu .lk-dr__act--busy > .lk-verbline > .lk-verb__hint,
+.lk-dr .lk-verbline > .lk-verb__note { margin-top: -0.65rem; pointer-events: none; }
+.lk-dr .lk-verbline > .lk-verb__note { flex-basis: 100%; }
+.lk-dr .lk-verb__note, .lk-dr-row__menu .lk-verb__note { font-family: var(--_serif); font-weight: 400; pointer-events: none; }
+.lk-dr .lk-verb--launch, .lk-dr-row__menu .lk-verb--launch { background: none; border: 0; padding: 0; }
+.lk-dr .lk-verb--launch .lk-verb__text, .lk-dr-row__menu .lk-verb--launch .lk-verb__text { color: inherit; text-decoration: underline 1px var(--_hairline); }
+
+/* NARROWER THAN 60rem: THE DOCKED ROW (the list's own row). "Jump to" at its left; at its right one control, "Actions", a word,
+   which opens every verb. With no list the row holds "Actions" alone, at its right. */
+.lk-dr-row__more { position: relative; flex: none; margin-left: auto; }
+.lk-dr-row__ctl {
+  list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem;
+  font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
+  text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
+}
+.lk-dr-row__ctl::-webkit-details-marker { display: none; }
+.lk-dr-row__menu {
+  position: absolute; right: 0; top: 3rem; z-index: 3; box-sizing: border-box; width: min(18rem, calc(100cqi - 2rem)); padding: 0.5rem 0.9rem;
+  background-color: var(--_ground); border: 1px solid var(--_hairline);
+}
+/* NARROWER THAN 30rem: the opened list spans the row. */
+@container lkdr (max-width: 29.99rem) {
+  .lk-dr-row__more { position: static; }
+  .lk-dr-row__menu { left: 0; right: 0; top: 100%; width: auto; }
+}
+
+/* A DESK, BY THE RAIL'S OWN CONTAINER: ONE RAIL ON THE LEFT, in the list's margin, pinned under the site's header, never running
+   past the window. */
+@container lkdr (min-width: 60rem) {
+  .lk-dr {
+    display: flex; flex-direction: column; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-sl-dock); z-index: 2;
+    max-height: calc(100vh - var(--lk-sl-dock)); box-sizing: border-box; padding: 0 0.5rem 0 var(--lk-sl-gutter); background-color: var(--_ground);
+  }
+  /* THE HEAD LINE, a native disclosure: "Jump to" (or, with no list, "Actions") and "Hide". */
+  .lk-dr > details { flex: none; }
+  .lk-dr > details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; border-bottom: 1px solid var(--_hairline); }
+  .lk-dr > details > summary::-webkit-details-marker { display: none; }
+  .lk-dr__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
+  .lk-dr__hide {
+    margin: 0 0 0 auto; display: inline-flex; align-items: center; min-height: 2.75rem;
+    font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
+    text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
+  }
+  /* THE BODY: the list, which scrolls inside itself where the list and the actions do not both fit; one hairline; the actions,
+     which stay whole. */
+  .lk-dr__body { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
+  .lk-dr > details:not([open]) + .lk-dr__body { display: none; }
+  .lk-dr .lk-sl-list { flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: var(--lk-dr-pad) 0; }
+  .lk-dr__actions { flex: none; border-top: 1px solid var(--_hairline); padding: var(--lk-dr-pad) 0 1rem; }
+  .lk-dr__body > .lk-dr__actions:first-child { border-top: 0; }
+  .lk-dr__actions > .lk-dr__label { display: block; margin: 0 0 0.25rem; }
+
+  /* SHUT (E-57, E-65): nothing is left but the ribbon, lying across the sheet's left edge: its box, 54 by 24 px and the pressable
+     area, stands 18 px outside the sheet's edge and 36 px inside it, its top 10 px below the top of where the rail's head stood,
+     pinned as the rail is pinned. Its name is spoken and never drawn. The sheet takes the rail's room. */
+  .lk-sl-sheet:has(> .lk-dr > details:not([open])) { grid-template-columns: 0 minmax(0, 1fr); }
+  .lk-sl-sheet:has(> .lk-dr > details:not([open])) > .lk-sl-column { grid-column: 1 / -1; }
+  .lk-dr:has(> details:not([open])) { width: 0; max-height: none; padding: 0; overflow: visible; background: none; }
+  .lk-dr > details:not([open]) > summary { display: block; width: 54px; min-height: 0; height: 24px; margin: 10px 0 0 -18px; padding: 0; border: 0; }
+  .lk-dr > details:not([open]) .lk-dr__label, .lk-dr > details:not([open]) .lk-dr__hide { display: none; }
+  .lk-dr > details:not([open]) .lk-dr__spoken {
+    display: block; position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .lk-dr > details:not([open]) .lk-dr__ribbon { display: block; }
+  /* THE LIFT (E-65 point 4): under a pointer or the keyboard's focus a second copy of the shade comes in at half strength and,
+     unless a person has asked for reduced motion, the band rises 1 px. */
+  .lk-dr > details:not([open]) > summary:hover .lk-dr__lift, .lk-dr > details:not([open]) > summary:focus-visible .lk-dr__lift { opacity: 0.5; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lk-dr__band { transition: transform 120ms ease-out; }
+    .lk-dr > details:not([open]) > summary:hover .lk-dr__band, .lk-dr > details:not([open]) > summary:focus-visible .lk-dr__band { transform: translateY(-1px); }
+  }
+}
+
+@media print {
+  .lk-dr, .lk-dr-row__more { display: none !important; }
+}

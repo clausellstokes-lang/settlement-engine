@@ -31,6 +31,22 @@ import Segmented from '../primitives/Segmented.jsx';
 import BottomSheet from '../primitives/BottomSheet.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
+
+/**
+ * THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (d)): a filter that can match
+ * nothing while its door is closed is not drawn, and A FILTER THAT IS NOT DRAWN IS NOT APPLIED.
+ * "At war" needs the Realm; "Has deity" needs the Realm or custom content (no open road gives a
+ * town a patron deity while both are closed). Asked at each read, so the doors' opening brings
+ * both back with no other change.
+ * @returns {Set<string>} the filter keys withheld now
+ */
+function withheldFilterKeys() {
+  const out = new Set();
+  if (doorClosed(DOOR.REALM)) out.add('atWar');
+  if (doorClosed(DOOR.REALM) && doorClosed(DOOR.CUSTOM_CONTENT)) out.add('hasDeity');
+  return out;
+}
 
 /** Sort options. Stable keys; renames break callers. */
 export const SORT_OPTIONS = Object.freeze({
@@ -39,7 +55,7 @@ export const SORT_OPTIONS = Object.freeze({
     Number(a.savedAt || a.campaignState?.editedAt || 0) },
   name:   { label: 'Name',   compare: (a, b) =>
     String(a.name || '').localeCompare(String(b.name || '')) },
-  tier:   { label: 'Tier',   compare: (a, b) => {
+  tier:   { label: 'Size',   compare: (a, b) => {
     const order = { thorp: 0, hamlet: 1, village: 2, town: 3, city: 4, capital: 5, metropolis: 6 };
     return (order[a.tier] ?? 99) - (order[b.tier] ?? 99);
   } },
@@ -88,6 +104,7 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
   // by clearing every filter, or by a sort that floats it. The predicate is the domain's
   // one reading of the discriminant, never a second spelling of it.
   let out = saves.filter((save) => !isPhantomSave(save));
+  const withheld = withheldFilterKeys();
 
   if (query && query.trim()) {
     const q = query.trim().toLowerCase();
@@ -131,7 +148,7 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
 
   // ── Living-world filters ────────────────────────────────────────────────────
   // Has deity is settlement-local (the embedded snapshot), so it needs no context.
-  if (filters.hasDeity) {
+  if (filters.hasDeity && !withheld.has('hasDeity')) {
     out = out.filter(s => !!s.settlement?.config?.primaryDeitySnapshot?.name);
   }
   // In crisis floats off the SAME health derivation as the "Needs attention" sort
@@ -143,7 +160,7 @@ export function applyLibraryFilters(saves, { query = '', sort = 'recent', filter
   }
   // At war reads the LIVE campaign worldState the parent resolves per save. With
   // no context (e.g. an isolated test without campaign wiring) it matches nothing.
-  if (filters.atWar) {
+  if (filters.atWar && !withheld.has('atWar')) {
     const liveWorldFor = typeof context.liveWorldFor === 'function' ? context.liveWorldFor : null;
     out = liveWorldFor
       ? out.filter(s => {
@@ -200,8 +217,9 @@ export default function LibraryToolbar({
   // The campaign selector is a value, not a boolean — count it once if set.
   // canonOnly/draftOnly are surfaced on the front-line All|Drafts|Canon segment,
   // so they no longer count toward the disclosure's hidden-filter badge.
+  const withheld = withheldFilterKeys();
   const activeFilterCount = Object.entries(filters || {})
-    .filter(([k, v]) => k !== 'canonOnly' && k !== 'draftOnly' && !!v).length;
+    .filter(([k, v]) => k !== 'canonOnly' && k !== 'draftOnly' && !withheld.has(k) && !!v).length;
 
   // The phase All|Drafts|Canon lens — a front-line control on desktop, folded
   // into the mobile Filters sheet (so the collapsed mobile toolbar stays Search
@@ -229,8 +247,8 @@ export default function LibraryToolbar({
       {/* Structure */}
       <Button size="sm" variant={filters?.hasNeighbours ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasNeighbours} onClick={() => toggleFilter('hasNeighbours')} title="Show settlements linked to a neighbour.">Has neighbours</Button>
       {/* Living world */}
-      <Button size="sm" variant={filters?.atWar ? 'danger' : 'secondary'} aria-pressed={!!filters?.atWar} onClick={() => toggleFilter('atWar')} title="Show settlements under siege or besieging a neighbour.">At war</Button>
-      <Button size="sm" variant={filters?.hasDeity ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasDeity} onClick={() => toggleFilter('hasDeity')} title="Show settlements with a patron deity.">Has deity</Button>
+      {!withheld.has('atWar') && <Button size="sm" variant={filters?.atWar ? 'danger' : 'secondary'} aria-pressed={!!filters?.atWar} onClick={() => toggleFilter('atWar')} title="Show settlements under siege or besieging a neighbour.">At war</Button>}
+      {!withheld.has('hasDeity') && <Button size="sm" variant={filters?.hasDeity ? 'gold' : 'secondary'} aria-pressed={!!filters?.hasDeity} onClick={() => toggleFilter('hasDeity')} title="Show settlements with a patron deity.">Has deity</Button>}
       <Button size="sm" variant={filters?.inCrisis ? 'danger' : 'secondary'} aria-pressed={!!filters?.inCrisis} onClick={() => toggleFilter('inCrisis')} title="Show settlements in a vulnerable or critical health band.">In crisis</Button>
 
       {/* The in-Filters Campaign selector was removed (legibility wave, 2026-07-22):
@@ -383,7 +401,7 @@ export default function LibraryToolbar({
             {visibleCount === totalCount
               ? `${totalCount} settlement${totalCount === 1 ? '' : 's'}`
               : `${visibleCount} of ${totalCount}`}
-            {activeFilterCount > 0 && ` · ${activeFilterCount} filter${activeFilterCount === 1 ? '' : 's'}`}
+            {activeFilterCount > 0 && `, ${activeFilterCount} filter${activeFilterCount === 1 ? '' : 's'}`}
           </span>
         </div>
       </div>
@@ -415,7 +433,7 @@ export default function LibraryToolbar({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-label="Search settlements, NPCs, and powers"
-          placeholder={`Search ${totalCount} settlement${totalCount === 1 ? '' : 's'} + NPCs + powers…`}
+          placeholder={`Search ${totalCount} settlement${totalCount === 1 ? '' : 's'}, NPCs and powers…`}
           style={{
             flex: 1, border: 'none', outline: 'none',
             background: 'transparent', fontFamily: sans,
@@ -511,7 +529,7 @@ export default function LibraryToolbar({
         {visibleCount === totalCount
           ? `${totalCount} settlement${totalCount === 1 ? '' : 's'}`
           : `${visibleCount} of ${totalCount}`}
-        {activeFilterCount > 0 && ` · ${activeFilterCount} filter${activeFilterCount === 1 ? '' : 's'}`}
+        {activeFilterCount > 0 && `, ${activeFilterCount} filter${activeFilterCount === 1 ? '' : 's'}`}
       </span>
 
       {/* ── Filter panel (collapsible) ────────────────────────────────────── */}

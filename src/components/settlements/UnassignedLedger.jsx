@@ -28,12 +28,14 @@ export default function UnassignedLedger({
   const mobile = useIsMobile();
   return (
     <section>
-      {/* Unassigned settlements — a real <h2> for 5-second orientation +
-          screen-reader landmarking. 'Settlements (n)' when there are no
-          campaigns, 'Unassigned (n)' when they exist. */}
-      <h2 style={{ margin:'0 0 6px', paddingLeft:4, fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:SECOND, textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:sans }}>
-        {campaignsExist ? 'Unassigned' : 'Settlements'} ({saves.length})
-      </h2>
+      {/* Unassigned settlements — a real <h2>, 'Unassigned (n)', printed only when
+          campaigns exist (RULED-7 N6): with none, the toolbar above already gives the
+          count, and the table keeps its caption for a screen reader. */}
+      {campaignsExist && (
+        <h2 style={{ margin:'0 0 6px', paddingLeft:4, fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:SECOND, textTransform:'uppercase', letterSpacing:'0.06em', fontFamily:sans }}>
+          Unassigned ({saves.length})
+        </h2>
+      )}
       {/* The ledger — a real table (a genuinely tabular comparison surface) on a
           proper card ground. Owner order (2026-07-22): the unassigned rows had no
           background and stopped short of the search/sort/filter toolbar above.

@@ -262,7 +262,7 @@ export function CampaignFolder({
                     <ExportItem
                       Icon={BookOpen}
                       label={wbBusy ? 'Binding…' : 'World Book'}
-                      desc="the full record, for your eyes"
+                      desc="the full record, for the DM"
                       disabled={settlements.length === 0 || wbBusy}
                       onClick={(e) => { setExportOpen(false); handleWorldBook('dm')(e); }} />
                   </LaunchGatedExport>
@@ -318,7 +318,7 @@ export function CampaignFolder({
       {confirmDelete && (
         <DeleteConfirmation
           entityName={realmNameOf(campaign)}
-          details={`This campaign contains ${settlements.length} settlement(s). They will become unassigned, not deleted.${campaign.mapState ? ' The saved map state will be lost.' : ''}`}
+          details={`Its ${settlements.length} ${settlements.length === 1 ? 'settlement stays' : 'settlements stay'} in your Library, unassigned. The rest of the campaign is deleted with it${campaign.mapState ? ', its saved map included' : ''}. This cannot be undone.`}
           onConfirm={() => { onDeleteCampaign(campaign.id); setConfirmDelete(false); }}
           onCancel={() => setConfirmDelete(false)}
         />

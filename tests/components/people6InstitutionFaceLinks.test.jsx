@@ -135,7 +135,7 @@ describe('3. the NPC card: the institution line is a door back', () => {
 
   it('a house face\'s line opens the Institutions tab on the house\'s own id', () => {
     const setActiveTab = vi.fn();
-    const { getByTestId } = render(<Dossier settlement={SETTLEMENT} setActiveTab={setActiveTab}><NPCInlineCard npc={MILLER} /></Dossier>);
+    const { getByTestId } = render(<Dossier settlement={SETTLEMENT} setActiveTab={setActiveTab}><NPCInlineCard npc={MILLER} settlement={SETTLEMENT} /></Dossier>);
     fireEvent.click(within(getByTestId('npc-institution-door')).getByRole('button', { name: /^Go to / }));
     expect(setActiveTab).toHaveBeenCalledWith('institutions', 'entity_link');
     expect(useStore.getState().focusedEntity?.id).toBe(entityIdFor('institution', SETTLEMENT.institutions[0]));

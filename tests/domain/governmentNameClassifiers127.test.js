@@ -164,13 +164,16 @@ const codeOf = (/** @type {string} */ src) => { let out = ''; let i = 0; const n
   if (c === '/' && d === '*') { const j = src.indexOf('*/', i + 2); const k = j < 0 ? n : j + 2; out += src.slice(i, k).replace(/[^\n]/g, ' '); i = k; continue; }
   if (c === '"' || c === "'" || c === '`') { let j = i + 1; while (j < n && src[j] !== c) { if (src[j] === '\\') j++; j++; } out += src.slice(i, j + 1); i = j + 1; continue; }
   out += c; i++; } return out; };
+/** the same code with the module specifier of every import or export statement (and of a dynamic `import(...)`) emptied:
+ *  a specifier is a path, never a literal a line tests a name against (the chair's ruling on JOIN-REDS 2.1, 2026-12-08) */
+const specifiersOff = (/** @type {string} */ code) => code.replace(/((?:^|;)[ \t]*(?:import|export)\b[^'"`;]*?\bfrom[ \t]*|(?:^|;)[ \t]*import[ \t]*|\bimport[ \t]*\([ \t]*)(['"])[^'"\n]*\2/gm, (_, pre, q) => `${pre}${q}${q}`);
     /** @param {string} dir @returns {string[]} */
     const files = (dir) => readdirSync(dir).flatMap((f) => { const q = join(dir, f); return statSync(q).isDirectory() ? files(q) : /\.(js|jsx)$/.test(f) ? [q] : []; });
     /** @type {Record<string, number>} */ const found = {};
     for (const f of files('src')) {
       if (f === join('src', 'data', 'governmentNameAliases.js')) continue; // the door itself
       const c = codeOf(readFileSync(f, 'utf8')); if (!NAME.test(c)) continue;
-      for (const m of c.matchAll(/(['"`])((?:(?!\1)[^\n])*?)\1|\/((?:[^/\n\\]|\\.)+)\/[a-z]*/g)) {
+      for (const m of specifiersOff(c).matchAll(/(['"`])((?:(?!\1)[^\n])*?)\1|\/((?:[^/\n\\]|\\.)+)\/[a-z]*/g)) {
         const t = m[2] ?? m[3] ?? '';
         if (/\b(?:church|ecclesiast|alderm|temple|notabl)/i.test(t) && t.trim().split(/\s+/).length <= 3) found[f] = (found[f] ?? 0) + 1;
       }

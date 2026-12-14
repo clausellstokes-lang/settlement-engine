@@ -291,7 +291,10 @@ const CEILINGS = Object.freeze({
   // keep the same token radii they already had. The shrink-only rule reads a shrink as a
   // win to LOCK, so it is lowered here rather than left slack. boxShadow, rgbaLiterals
   // and tintedCallouts measured unchanged by the same act.
-  borderRadius: 82,     // the rounded-card tell — plates are rule-framed, not rounded
+  // LOWERED BY SITE-PAGE GUIDE (the seventeenth chair's rebuild, wave 4; 2026-12-08): borderRadius 82->77. The
+  // Guide composed in the site grammar: HowToUse.jsx's two rounded marks (the numbered gold circle, the aside's dot)
+  // and LivingWorldTab.jsx's three (the two premium pills, the system card's pill) struck; nothing rounded added.
+  borderRadius: 77,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (100->86 on the 2026-07-22 zero-exemption refinement: 15
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
@@ -299,10 +302,14 @@ const CEILINGS = Object.freeze({
   boxShadow: 59,        // print has no z-axis — depth is ink, never elevation
                         // (72->69 at LANE PW's burn-down: five z-axis lifts struck,
                         // four of them carrying an rgba that fell with them)
-  rgbaLiterals: 157,    // off-palette translucent washes — ink tones come from the ramp
+  rgbaLiterals: 156,    // off-palette translucent washes; ink tones come from the ramp
+                        // (157->156, SITE-PAGE CREATE H (b), 2026-12-09: Fine-tune's random-pool resource chip
+                        // left its gold wash for the sheet's chip face; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
                         // was cut by RULED-1 L9 and its paragraph's rgba ink went with it; win locked)
-  tintedCallouts: 160,  // the tinted callout box — replaced by rubric-headed clerk's notes
+  tintedCallouts: 158,  // the tinted callout box: replaced by rubric-headed clerk's notes
+                        // (160->158, SITE-PAGE CREATE V (f), 2026-12-12: the close-out "Your settings" left its
+                        // GOLD_BG fact chips for the sheet's plain row, its import with them; win locked)
 });
 
 const PATTERNS = Object.freeze({

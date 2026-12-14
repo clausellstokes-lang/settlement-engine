@@ -11,6 +11,11 @@
  * card for card, including the tradition cards the session never shows.
  */
 import { afterEach, describe, expect, it, vi } from 'vitest';
+// The custom content page is closed (src/lib/underDevelopment.js). This file pins its pages as they are
+// with it opened, by the shared helper (tests/helpers/openDoors.js); every assertion is held. The closed
+// page is held by tests/components/doorsCuresShownTraditions.test.jsx.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['custom-content']));
 import { cleanup, render } from '@testing-library/react';
 import React from 'react';
 

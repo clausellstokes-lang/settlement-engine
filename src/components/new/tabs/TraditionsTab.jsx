@@ -27,7 +27,7 @@ import { motifGlyph } from '../../../domain/traditions/genesis.js';
 import { shownTraditionsOf, sameWindowPlan, calendarLineOf, motifChipOf, descriptionSetOf } from '../../../domain/traditions/shownTraditions.js';
 import { describeTradition } from '../../../domain/traditions/traditionDescription.js';
 import { publicProseOf } from '../../../domain/display/publicProse.js';
-import { useStore } from '../../../store/index.js';
+import { useStore } from '../../../store/index.js'; import { shownCustomTraditions } from '../../../lib/customContentDraw.js';
 import {
   BODY, BORDER, CARD, FS, GOLD, INK, MUTED, SECOND, sans,
 } from '../../theme.js';
@@ -153,7 +153,7 @@ export default function TraditionsTab({ settlement, publicDossier = false, playe
   // WB-j genesis consumption — a DM's authored custom traditions merge into the PREVIEW founding set; the lit mirror
   // is the tick mover's authored truth. The set, the admissible rows (CENSUS-3b unit 5) and the calendar plan are the
   // one helper's (domain/traditions/shownTraditions.js), which the save-time composer of the shared page also reads.
-  const customTraditions = useStore(s => s.customContent?.traditions);
+  const customTraditions = useStore(shownCustomTraditions);
   const shown = useMemo(
     () => (publicDossier ? null : shownTraditionsOf(settlement, customTraditions)),
     [publicDossier, settlement, customTraditions],

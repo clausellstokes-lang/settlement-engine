@@ -1,0 +1,185 @@
+/** @vitest-environment jsdom */
+/**
+ * createModeAsksBeforeDiscard.test.jsx — P39 (seventeenth chair, T-37).
+ *
+ * Under "Or start a new settlement" (the branch drawn when a settlement is on the
+ * page and the dossier is not shown), a click on a mode used to call
+ * clearSettlement() at once: an unsaved draft was discarded with no question. The
+ * New control of the same page asks first ("Leave this draft?"). The guarantee:
+ * the mode click asks the SAME question, by the same dialog, under the same test
+ * of "unsaved" that New uses (requestExit: a settlement, no activeSaveId, and a
+ * signed-in tier). Confirmed, the click does what it did before; cancelled,
+ * nothing changes. Saved, anonymous, or no settlement: no question.
+ */
+
+import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
+import { render, screen, fireEvent, cleanup, within } from '@testing-library/react';
+
+vi.mock('../../src/lib/analytics.js', () => ({
+  track: vi.fn(),
+  Funnel: { track: vi.fn() },
+  EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
+}));
+vi.mock('../../src/lib/flags.js', () => ({ flag: vi.fn(() => false) }));
+vi.mock('../../src/lib/anonGenCounter.js', () => ({ anonAtCap: vi.fn(() => false) }));
+vi.mock('../../src/lib/saves.js', () => ({ saves: { save: vi.fn(() => Promise.resolve()) } }));
+
+vi.mock('../../src/components/HomeHero.jsx', () => ({ default: () => <div>home-hero-instant</div> }));
+vi.mock('../../src/components/generate/FoundingWorlds.jsx', () => ({ default: () => null }));
+vi.mock('../../src/components/OutputContainer', () => ({ default: () => <div>dossier-body</div> }));
+vi.mock('../../src/components/generate/PipelineReveal.jsx', () => ({ default: () => null }));
+vi.mock('../../src/components/generate/SaveToLibraryButton.jsx', () => ({ SaveToLibraryButton: () => null }));
+vi.mock('../../src/components/BuyThisDossier.jsx', () => ({ default: () => null }));
+vi.mock('../../src/components/generate/ExportDraftButton.jsx', () => ({ default: () => null }));
+vi.mock('../../src/components/ConfigurationPanel', () => ({ default: () => <div>config-panel</div> }));
+vi.mock('../../src/components/ConfigurationPanel.jsx', () => ({ default: () => <div>config-panel</div> }));
+vi.mock('../../src/components/InstitutionalGrid.jsx', () => ({ default: () => <div>institutions-panel</div> }));
+vi.mock('../../src/components/ServicesTogglePanel.jsx', () => ({ default: () => <div>services-panel</div> }));
+vi.mock('../../src/components/TradeDynamicsPanel.jsx', () => ({ default: () => <div>trade-panel</div> }));
+vi.mock('../../src/components/generate/CharacterPresetCard.jsx', () => ({ default: () => <div>character-card</div> }));
+vi.mock('../../src/components/generate/PlaceInRegionCard.jsx', () => ({ default: () => <div>place-in-region</div> }));
+
+const storeState = {
+  settlement: null,
+  activeSaveId: null,
+  config: { settType: 'town' },
+  wizardStep: 0,
+  wizardMode: null,
+  loadedFromSave: null,
+  importedNeighbour: null,
+  canSave: () => false,
+  auth: { tier: 'anon', role: 'user' },
+  aiSettlement: null,
+  pipelineRevealActive: false,
+  generateSettlement: vi.fn(),
+  setWizardStep: vi.fn(),
+  setWizardMode: vi.fn(),
+  clearLoadedFromSave: vi.fn(),
+  clearNeighbour: vi.fn(),
+  clearSettlement: vi.fn(),
+  setSettlement: vi.fn(),
+  dismissPipelineReveal: vi.fn(),
+  institutionToggles: {},
+  goodsToggles: {},
+};
+
+vi.mock('../../src/store/index.js', () => {
+  function useStore(selector) { return selector(storeState); }
+  useStore.subscribe = () => () => {};
+  useStore.getState = () => storeState;
+  return { useStore };
+});
+
+async function renderWizard() {
+  const GenerateWizard = (await import('../../src/components/GenerateWizard.jsx')).default;
+  return render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
+}
+
+function resetStore() {
+  Object.assign(storeState, {
+    settlement: null,
+    activeSaveId: null,
+    wizardMode: null,
+    auth: { tier: 'anon', role: 'user' },
+  });
+  vi.clearAllMocks();
+}
+
+/**
+ * Reach the branch under test the way a person does: the dossier is on the page,
+ * Back is pressed (answered "Discard and go back" when New's test asks), and the
+ * page draws "Or start a new settlement". The mocked store keeps the settlement, so
+ * that branch is what renders. Mocks are cleared after, so every later call is the
+ * mode click's own.
+ */
+async function reachStartNewBranch() {
+  await renderWizard();
+  fireEvent.click(screen.getByRole('button', { name: 'Back' }));
+  const asked = screen.queryByRole('button', { name: 'Discard and go back' });
+  if (asked) fireEvent.click(asked);
+  expect(screen.getByText('Or start a new settlement')).toBeTruthy();
+  expect(screen.queryByText('Leave this draft?')).toBeNull();
+  vi.clearAllMocks();
+}
+
+function expectNothingDiscarded() {
+  expect(storeState.clearSettlement).not.toHaveBeenCalled();
+  expect(storeState.setWizardMode).not.toHaveBeenCalled();
+  expect(storeState.setWizardStep).not.toHaveBeenCalled();
+}
+
+function expectStartedNew(mode) {
+  expect(storeState.clearSettlement).toHaveBeenCalledTimes(1);
+  expect(storeState.setWizardMode).toHaveBeenCalledWith(mode);
+  expect(storeState.setWizardStep).toHaveBeenCalledWith(0);
+}
+
+describe('P39 — a mode click under "Or start a new settlement" asks before it discards an unsaved draft', () => {
+  beforeEach(resetStore);
+  afterEach(cleanup);
+
+  it('UNSAVED draft: the click asks New\'s question; Cancel changes nothing; confirm does what the click did', async () => {
+    storeState.settlement = { name: 'Rollton', tier: 'town', population: 1200 };
+    storeState.activeSaveId = null;
+    storeState.auth = { tier: 'free', role: 'user' };
+    await reachStartNewBranch();
+
+    // The click asks, and discards nothing yet.
+    fireEvent.click(screen.getByRole('button', { name: 'Basic' }));
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByText('Leave this draft?')).toBeTruthy();
+    expect(within(dialog).getByText(
+      "This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again.",
+    )).toBeTruthy();
+    // The same buttons as New: Cancel, and New's own confirm label.
+    expect(within(dialog).getByRole('button', { name: 'Cancel' })).toBeTruthy();
+    expect(within(dialog).getByRole('button', { name: 'Discard and start new' })).toBeTruthy();
+    expect(within(dialog).queryByRole('button', { name: 'Discard and go back' })).toBeNull();
+    expectNothingDiscarded();
+
+    // Cancelled: nothing changes, the branch is still drawn.
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByText('Leave this draft?')).toBeNull();
+    expect(screen.getByText('Or start a new settlement')).toBeTruthy();
+    expectNothingDiscarded();
+
+    // Confirmed: the click's own effect, with the mode that was clicked.
+    fireEvent.click(screen.getByRole('button', { name: 'Advanced' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Discard and start new' }));
+    expect(screen.queryByText('Leave this draft?')).toBeNull();
+    expectStartedNew('advanced');
+  });
+
+  it('SAVED settlement: the click asks nothing and does what it did', async () => {
+    storeState.settlement = { name: 'Keptford', tier: 'town', population: 1200 };
+    storeState.activeSaveId = 'save-1';
+    storeState.auth = { tier: 'free', role: 'user' };
+    await reachStartNewBranch();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Basic' }));
+    expect(screen.queryByText('Leave this draft?')).toBeNull();
+    expectStartedNew('basic');
+  });
+
+  it('ANONYMOUS draft (New\'s test exempts it): the click asks nothing and does what it did', async () => {
+    storeState.settlement = { name: 'Rollton', tier: 'town', population: 1200 };
+    storeState.activeSaveId = null;
+    storeState.auth = { tier: 'anon', role: 'user' };
+    await reachStartNewBranch();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Advanced' }));
+    expect(screen.queryByText('Leave this draft?')).toBeNull();
+    expectStartedNew('advanced');
+  });
+
+  it('NO settlement on the page: the mode click asks nothing and sets the mode', async () => {
+    storeState.settlement = null;
+    storeState.auth = { tier: 'free', role: 'user' };
+    await renderWizard();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Basic' }));
+    expect(screen.queryByText('Leave this draft?')).toBeNull();
+    expect(storeState.clearSettlement).not.toHaveBeenCalled();
+    expect(storeState.setWizardMode).toHaveBeenCalledWith('basic');
+  });
+});

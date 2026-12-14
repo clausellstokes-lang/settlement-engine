@@ -223,6 +223,14 @@ export function useGalleryPageState(routeSlug = null) {
       // V-25b — a settlement miss may be an unlisted CAMPAIGN party link. Resolve it
       // to its read-only player face before declaring the slug unavailable.
       if (!next) {
+        // THE DOORS (lib/underDevelopment.js): while BOTH share doors are closed the page asks the
+        // server for nothing of a share; it cannot tell a map's link from a campaign's, so it says
+        // both are under development. While either is open the share is asked for, as before.
+        if (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN)) {
+          setDossier(null);
+          setDossierError('This link is not available. Shared maps and campaigns are under development.');
+          return;
+        }
         const campaign = await fetchUnlistedCampaign(slug);
         if (dossierRequestGenRef.current !== requestGen) return;
         // THE DOOR (lib/underDevelopment.js): while share campaign is closed, nothing of the

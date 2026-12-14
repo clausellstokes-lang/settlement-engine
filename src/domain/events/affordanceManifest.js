@@ -24,7 +24,8 @@
  * tests/build/vendorPdfLazy.test.js (closure sentinel + byte budget).
  */
 
-import { EVENT_REGISTRY, EVENT_TYPES } from './registry.js';
+import { EVENT_TYPES } from './registry.js';
+import { actionLabel } from './actionLabel.js';
 import { readCorruptionClimate } from '../corruption.js';
 import { governingFactionOf, RULING_POWER_CAUSES } from '../rulingPower.js';
 import { reconcileCultImposition } from '../worldPulse/cultImpositionApply.js';
@@ -320,7 +321,7 @@ const entry = (/** @type {Mut} */ e) => Object.freeze({
   targetsFrom: /** @type {Record<string, string|null>} */ (TARGET_ENTITY_BY_EVENT)[e.type] ?? null,
   dials: [],
   coversVetoCodes: [],
-  label: EVENT_REGISTRY[e.type]?.label || e.type,
+  label: actionLabel(e.type),
   ...e,
 });
 
@@ -340,7 +341,7 @@ export const AFFORDANCE_MANIFEST = Object.freeze({
     type: 'IMPAIR_INSTITUTION', family: 'Economy',
     coversVetoCodes: ['institution_not_found'],
     predicate: (/** @type {Mut} */ s) => gate((s?.institutions || []).length > 0,
-      'No institutions to impair.', 'Add an institution first.'),
+      'No institutions to hamper.', 'Add an institution first.'),
   }),
   RESTORE_INSTITUTION: entry({
     type: 'RESTORE_INSTITUTION', family: 'Economy',
@@ -348,7 +349,7 @@ export const AFFORDANCE_MANIFEST = Object.freeze({
     targetOptions: (/** @type {Mut} */ s) => buildTargetOptions(s, 'institutions')
       .filter(o => impairedEntities(s?.institutions).some((/** @type {Mut} */ e) => String(e.id || e.name) === o.id || String(e.name) === o.name)),
     predicate: (/** @type {Mut} */ s) => gate(impairedEntities(s?.institutions).length > 0,
-      'No institution is impaired.', 'Only a wounded institution can recover.'),
+      'No institution is hampered.', 'Only a wounded institution can recover.'),
   }),
   DEPLETE_RESOURCE: entry({
     type: 'DEPLETE_RESOURCE', family: 'Economy',
@@ -634,8 +635,8 @@ export const AFFORDANCE_MANIFEST = Object.freeze({
   }),
   DAMAGE_INSTITUTION: entry({
     type: 'DAMAGE_INSTITUTION', family: 'Economy',
-    foldedInto: { via: 'IMPAIR_INSTITUTION', note: 'Damage is authored as Impair institution (the single "weaken it" action).' },
-    predicate: () => no(['Folded into Impair institution.']),
+    foldedInto: { via: 'IMPAIR_INSTITUTION', note: `Damage is authored as ${actionLabel('IMPAIR_INSTITUTION')} (the single "weaken it" action).` },
+    predicate: () => no([`Folded into ${actionLabel('IMPAIR_INSTITUTION')}.`]),
   }),
   DEMOTE_NPC: entry({
     type: 'DEMOTE_NPC', family: 'People',
@@ -677,7 +678,7 @@ export const AFFORDANCE_MANIFEST = Object.freeze({
 const VETO_PROSE = {
   institution_not_found: d => `No institution "${d}" is here to act on.`,
   faction_not_found: d => `No power "${d}" is here to act on.`,
-  faction_already_present: d => `${d || 'That power'} is already present; impair or restore it instead of adding it again.`,
+  faction_already_present: d => `${d || 'That power'} is already present; weaken or restore it instead of adding it again.`,
   // CUT-3 (point 124d, K12-S23): raised AT AUTHORING by the composer (`components/edit/personNameRefusal.js :: withNamingGuard`), never by a mutator; the detail is
   // the line already worded (`namingTakenLine` there)
   npc_name_taken: d => d || 'That name is already one this town uses, so the new person needs another name.',

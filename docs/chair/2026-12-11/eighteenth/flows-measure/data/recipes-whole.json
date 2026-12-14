@@ -1,0 +1,3328 @@
+{
+ "_doc": "FLOWS MEASURE 1, A2: the houses whose recipe is whole from the engine tables alone (needs and things made keyed to the house; sources as each need's own table gives them). Written by tools/a2-houses.mjs; never by hand.",
+ "houses": [
+  {
+   "house": "Academy of magic",
+   "catalogId": "academy_of_magic",
+   "lines": [
+    "magical_goods"
+   ],
+   "needs": [
+    {
+     "good": "Magical ley lines",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "magical_node"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "alchemical finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.alchemical",
+     "sources": {
+      "suppliers": [
+       "apothecary",
+       "apothecary district",
+       "foraging_areas",
+       "magical_node"
+      ],
+      "road": [
+       "Alchemical reagents and scribal supplies",
+       "Alchemical reagents, rare minerals, and imported inks",
+       "Alchemical reagents, rare minerals, inks, and binding materials (bulk)"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Higher education",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    },
+    {
+     "good": "Arcane & spellcasting services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Ale house",
+   "catalogId": "ale_house",
+   "lines": [
+    "brewing"
+   ],
+   "needs": [
+    {
+     "good": "Grain",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "grain_fields",
+       "fertile_floodplain"
+      ],
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Pilgrim hospitality",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Hospitality for travellers",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Alehouse",
+   "catalogId": "alehouse",
+   "lines": [
+    "brewing",
+    "tavern_social"
+   ],
+   "needs": [
+    {
+     "good": "Grain",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "grain_fields",
+       "fertile_floodplain"
+      ],
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Pilgrim hospitality",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Hospitality for travellers",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Apothecary",
+   "catalogId": "apothecary",
+   "lines": [
+    "herbalism"
+   ],
+   "needs": [
+    {
+     "good": "medicinal herbs",
+     "from": "RESOURCE_CHAINS.herbs",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "medicinal herbs",
+        "herbs"
+       ],
+       "noun": "medicinal herbs",
+       "plural": true
+      }
+     }
+    },
+    {
+     "good": "hot_springs_mineral",
+     "from": "RESOURCE_CHAINS.mineralHot",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "hot springs",
+        "hot springs mineral",
+        "healing waters"
+       ],
+       "noun": "water from the hot springs",
+       "raw": "mineral hot springs"
+      }
+     }
+    },
+    {
+     "good": "medicinal herbs",
+     "family": "herbs",
+     "from": "MATERIAL_OF",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "medicinal herbs",
+        "herbs"
+       ],
+       "noun": "medicinal herbs",
+       "plural": true
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "religious finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.religious"
+    },
+    {
+     "good": "alchemical finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.alchemical"
+    }
+   ],
+   "sameWork": [
+    "apothecary: apothecar/herbalist/alchemist",
+    "alchemist shop: alchemist/apothecar"
+   ]
+  },
+  {
+   "house": "Apothecary (established)",
+   "catalogId": "apothecary_established",
+   "lines": [
+    "beekeeping_wax"
+   ],
+   "needs": [
+    {
+     "good": "medicinal herbs",
+     "family": "herbs",
+     "from": "HOUSE_NEED_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "medicinal herbs",
+        "herbs"
+       ],
+       "noun": "medicinal herbs",
+       "plural": true
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "religious finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.religious"
+    },
+    {
+     "good": "alchemical finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.alchemical"
+    }
+   ],
+   "sameWork": [
+    "apothecary: apothecar/herbalist/alchemist",
+    "alchemist shop: alchemist/apothecar"
+   ]
+  },
+  {
+   "house": "Bakers (5-15)",
+   "catalogId": "bakers_5_15",
+   "lines": [
+    "food_processing"
+   ],
+   "needs": [
+    {
+     "good": "Grain",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "grain_fields",
+       "fertile_floodplain"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "grain",
+     "from": "RESOURCE_CHAINS.grain",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "grain",
+        "flour",
+        "grain fields",
+        "fertile floodplain"
+       ],
+       "noun": "grain",
+       "food": [
+        "grain",
+        "mill"
+       ],
+       "staple": true
+      }
+     }
+    },
+    {
+     "good": "grain",
+     "family": "grain",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "grain",
+        "flour",
+        "grain fields",
+        "fertile floodplain"
+       ],
+       "noun": "grain",
+       "food": [
+        "grain",
+        "mill"
+       ],
+       "staple": true
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Baked goods",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Banking district",
+   "catalogId": "banking_district",
+   "lines": [
+    "transit_finance"
+   ],
+   "needs": [
+    {
+     "good": "Precious metals",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "precious_metals"
+      ],
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Financial services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Banking houses",
+   "catalogId": "banking_houses",
+   "lines": [
+    "transit_finance"
+   ],
+   "needs": [
+    {
+     "good": "Precious metals",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "precious_metals"
+      ],
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Financial services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Bardic college",
+   "catalogId": "bardic_college",
+   "lines": [
+    "performance"
+   ],
+   "needs": [
+    {
+     "good": "luxury finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.luxury",
+     "sources": {
+      "suppliers": [
+       "weavers",
+       "tailor",
+       "dyer",
+       "luxury goods"
+      ],
+      "road": [
+       "Luxury textiles and exotic goods",
+       "Silk, fine dyes, and imported cloth",
+       "Silk, fine dyes, exotic textiles, and finished luxury garments"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Entertainment & cultural tourism",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Barge and river transport company",
+   "catalogId": "barge_and_river_transport_company",
+   "lines": [
+    "shipbuilding",
+    "warehouse_logistics"
+   ],
+   "needs": [
+    {
+     "good": "maritime finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.maritime",
+     "sources": {
+      "suppliers": [
+       "ropemaker",
+       "managed_forest"
+      ],
+      "road": [
+       "Rope, oakum, and rigging supplies",
+       "Cordage, canvas, and vessel-maintenance supplies",
+       "Cordage, tar, timber fittings, and bulk vessel supplies"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Salted fish",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "River fish",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Freshwater catch",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Blacksmith",
+   "catalogId": "blacksmith",
+   "lines": [
+    "iron"
+   ],
+   "needs": [
+    {
+     "good": "iron ore",
+     "family": "ironOre",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "iron",
+        "iron ore",
+        "iron deposits"
+       ],
+       "noun": "iron ore"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Quality tools and weapons",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Basic metalwork",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Weapons and armour",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Iron ore",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Basic metalwork",
+     "from": "RESOURCE_GOOD_INST_GATES.iron_deposits"
+    },
+    {
+     "good": "Weapons and armour",
+     "from": "RESOURCE_GOOD_INST_GATES.iron_deposits"
+    },
+    {
+     "good": "military finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.military"
+    }
+   ],
+   "sameWork": [
+    "blacksmiths' guild: blacksmith/smithy/smith/armourer/armorer/weaponsmith/metalworker"
+   ]
+  },
+  {
+   "house": "Blacksmiths (3-10)",
+   "catalogId": "blacksmiths_3_10",
+   "lines": [
+    "iron",
+    "weapons_armor"
+   ],
+   "needs": [
+    {
+     "good": "Iron + fuel",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "iron_deposits",
+       "coal_deposits"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "iron ore",
+     "family": "ironOre",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "iron",
+        "iron ore",
+        "iron deposits"
+       ],
+       "noun": "iron ore"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Advanced weapons and armor",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Master-crafted weapons",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Quality tools and weapons",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Basic metalwork",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Weapons and armour",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Iron ore",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Basic metalwork",
+     "from": "RESOURCE_GOOD_INST_GATES.iron_deposits"
+    },
+    {
+     "good": "Weapons and armour",
+     "from": "RESOURCE_GOOD_INST_GATES.iron_deposits"
+    },
+    {
+     "good": "military finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.military"
+    }
+   ],
+   "sameWork": [
+    "blacksmiths' guild: blacksmith/smithy/smith/armourer/armorer/weaponsmith/metalworker"
+   ]
+  },
+  {
+   "house": "Brickmaker",
+   "catalogId": "brickmaker",
+   "lines": [
+    "stone",
+    "clay",
+    "ceramics_brick"
+   ],
+   "needs": [
+    {
+     "good": "clay",
+     "from": "RESOURCE_CHAINS.clay",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "clay",
+        "river clay"
+       ],
+       "noun": "clay"
+      }
+     }
+    },
+    {
+     "good": "clay",
+     "family": "clay",
+     "from": "MATERIAL_OF",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "clay",
+        "river clay"
+       ],
+       "noun": "clay"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Fired brick",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Roof tiles",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Fired brick",
+     "from": "RESOURCE_GOOD_INST_GATES.river_clay"
+    },
+    {
+     "good": "Roof tiles",
+     "from": "RESOURCE_GOOD_INST_GATES.river_clay"
+    }
+   ],
+   "sameWork": [
+    "brickmaker: brickmaker/brickworks/potter"
+   ]
+  },
+  {
+   "house": "Caravanserai",
+   "catalogId": "caravanserai",
+   "lines": [
+    "oasis_agriculture",
+    "date_palm_harvest",
+    "caravan_trade"
+   ],
+   "needs": [
+    {
+     "good": "camel_herds",
+     "from": "RESOURCE_CHAINS.camelCaravan",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "camel",
+        "camels",
+        "camel herds"
+       ],
+       "noun": "camels",
+       "plural": true,
+       "route": true
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Pilgrim hospitality",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Hospitality for travellers",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Carpenter",
+   "catalogId": "carpenter",
+   "lines": [
+    "timber"
+   ],
+   "needs": [
+    {
+     "good": "timber",
+     "family": "timber",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "timber",
+        "wood",
+        "lumber",
+        "managed forest"
+       ],
+       "noun": "timber"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Hardwood beams",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Hardwood beams",
+     "from": "RESOURCE_GOOD_INST_GATES.managed_forest"
+    }
+   ],
+   "sameWork": [
+    "carpenters' guild: carpenter/joiner/cooper/wheelwright"
+   ]
+  },
+  {
+   "house": "Carpenter (part-time)",
+   "catalogId": "carpenter_part_time",
+   "lines": [
+    "timber",
+    "mountain_timber_harvest"
+   ],
+   "needs": [
+    {
+     "good": "Timber",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "managed_forest",
+       "shipbuilding_timber"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "timber",
+     "family": "timber",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "timber",
+        "wood",
+        "lumber",
+        "managed forest"
+       ],
+       "noun": "timber"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Hardwood beams",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Hardwood beams",
+     "from": "RESOURCE_GOOD_INST_GATES.managed_forest"
+    }
+   ],
+   "sameWork": [
+    "carpenters' guild: carpenter/joiner/cooper/wheelwright"
+   ]
+  },
+  {
+   "house": "Carpenters (5-15)",
+   "catalogId": "carpenters_5_15",
+   "lines": [
+    "timber"
+   ],
+   "needs": [
+    {
+     "good": "Timber",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "managed_forest",
+       "shipbuilding_timber"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "timber",
+     "family": "timber",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "timber",
+        "wood",
+        "lumber",
+        "managed forest"
+       ],
+       "noun": "timber"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Hardwood beams",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Hardwood beams",
+     "from": "RESOURCE_GOOD_INST_GATES.managed_forest"
+    }
+   ],
+   "sameWork": [
+    "carpenters' guild: carpenter/joiner/cooper/wheelwright"
+   ]
+  },
+  {
+   "house": "Charcoal burner",
+   "catalogId": "charcoal_burner",
+   "lines": [
+    "fuel",
+    "petty_mining",
+    "mountain_timber_harvest"
+   ],
+   "needs": [
+    {
+     "good": "mountain_timber",
+     "from": "RESOURCE_CHAINS.mountainTimber",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "timber",
+        "wood",
+        "mountain timber"
+       ],
+       "noun": "timber",
+       "raw": "timber"
+      }
+     }
+    },
+    {
+     "good": "timber",
+     "family": "timber",
+     "from": "MATERIAL_OF",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "timber",
+        "wood",
+        "lumber",
+        "managed forest"
+       ],
+       "noun": "timber"
+      }
+     }
+    },
+    {
+     "good": "Timber",
+     "from": "RUNS_ON_BOUGHT",
+     "sources": {
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Charcoal",
+     "from": "RESOURCE_GOOD_INST_GATES.managed_forest"
+    },
+    {
+     "good": "Charcoal",
+     "from": "RESOURCE_GOOD_INST_GATES.mountain_timber"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "City walls and gates",
+   "catalogId": "city_walls_and_gates",
+   "lines": [
+    "fortification"
+   ],
+   "needs": [
+    {
+     "good": "Stone",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "stone_quarry"
+      ],
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Toll revenue",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Toll income",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Cobbler's guild",
+   "catalogId": "cobbler_s_guild",
+   "lines": [
+    "leather",
+    "leather_goods"
+   ],
+   "needs": [
+    {
+     "good": "hides",
+     "family": "hides",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "animal hides",
+        "hides",
+        "furs"
+       ],
+       "noun": "hides",
+       "plural": true
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Boots and shoes",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Leather goods",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Saddles and harness",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Leather armour",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Belts and straps",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": [
+    "leatherworkers' guild: leatherwork/cobbler/furrier/saddler/cordwainer/shoemaker"
+   ]
+  },
+  {
+   "house": "Cooper",
+   "catalogId": "cooper",
+   "lines": [
+    "livestock",
+    "fishing",
+    "river_fishing",
+    "brewing"
+   ],
+   "needs": [
+    {
+     "good": "timber",
+     "family": "timber",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "timber",
+        "wood",
+        "lumber",
+        "managed forest"
+       ],
+       "noun": "timber"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Barrels and containers",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": [
+    "carpenters' guild: carpenter/joiner/cooper/wheelwright"
+   ]
+  },
+  {
+   "house": "Dairy farmer",
+   "catalogId": "dairy_farmer",
+   "lines": [
+    "livestock",
+    "alpine_wool",
+    "food_processing"
+   ],
+   "needs": [
+    {
+     "good": "livestock",
+     "from": "RESOURCE_CHAINS.livestock",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "livestock",
+        "dairy",
+        "grazing land",
+        "cattle"
+       ],
+       "noun": "livestock",
+       "food": [
+        "livestock"
+       ]
+      }
+     }
+    },
+    {
+     "good": "livestock",
+     "family": "livestock",
+     "from": "MATERIAL_OF",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "livestock",
+        "dairy",
+        "grazing land",
+        "cattle"
+       ],
+       "noun": "livestock",
+       "food": [
+        "livestock"
+       ]
+      }
+     }
+    },
+    {
+     "good": "Livestock",
+     "from": "RUNS_ON_BOUGHT",
+     "sources": {
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Dairy products",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Dairy products",
+     "from": "RESOURCE_GOOD_INST_GATES.grazing_land"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Docks/port facilities",
+   "catalogId": "docks_port_facilities",
+   "lines": [
+    "harbour_trade"
+   ],
+   "needs": [
+    {
+     "good": "Timber",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "shipbuilding_timber",
+       "managed_forest"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "maritime finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.maritime",
+     "sources": {
+      "suppliers": [
+       "ropemaker",
+       "managed_forest"
+      ],
+      "road": [
+       "Rope, oakum, and rigging supplies",
+       "Cordage, canvas, and vessel-maintenance supplies",
+       "Cordage, tar, timber fittings, and bulk vessel supplies"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Salted fish",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Smoked seafood",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "River fish",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Freshwater catch",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Waterborne freight services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Fish market",
+   "catalogId": "fish_market",
+   "lines": [
+    "fishing"
+   ],
+   "needs": [
+    {
+     "good": "fish",
+     "family": "fish",
+     "from": "MATERIAL_OF",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "fish",
+        "fishing grounds",
+        "river fish"
+       ],
+       "noun": "fish",
+       "food": [
+        "fish"
+       ]
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Salted fish",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Smoked seafood",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "River fish",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Freshwater catch",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Fisher's landing",
+   "catalogId": "fisher_s_landing",
+   "lines": [
+    "fishing",
+    "river_fishing"
+   ],
+   "needs": [
+    {
+     "good": "fish",
+     "family": "fish",
+     "from": "MATERIAL_OF",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "fish",
+        "fishing grounds",
+        "river fish"
+       ],
+       "noun": "fish",
+       "food": [
+        "fish"
+       ]
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Salted fish",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Smoked seafood",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "River fish",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Freshwater catch",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Fishmonger",
+   "catalogId": "fishmonger",
+   "lines": [
+    "fishing",
+    "river_fishing",
+    "reed_marsh"
+   ],
+   "needs": [
+    {
+     "good": "fish",
+     "from": "RESOURCE_CHAINS.fish",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "fish",
+        "fishing grounds",
+        "river fish"
+       ],
+       "noun": "fish",
+       "food": [
+        "fish"
+       ]
+      }
+     }
+    },
+    {
+     "good": "fish",
+     "family": "fish",
+     "from": "MATERIAL_OF",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "fish",
+        "fishing grounds",
+        "river fish"
+       ],
+       "noun": "fish",
+       "food": [
+        "fish"
+       ]
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Salted fish",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Smoked seafood",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "River fish",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Freshwater catch",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Fuller",
+   "catalogId": "fuller",
+   "lines": [
+    "alpine_wool",
+    "textiles",
+    "textile_finishing"
+   ],
+   "needs": [
+    {
+     "good": "wool",
+     "family": "wool",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "wool"
+       ],
+       "noun": "wool"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "processed textiles",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Processed textiles",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Fine wool cloth",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Fulled cloth",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Fulled cloth",
+     "from": "RESOURCE_GOOD_INST_GATES.river_mills"
+    }
+   ],
+   "sameWork": [
+    "fulling mill: fuller/fulling"
+   ]
+  },
+  {
+   "house": "Glassblower",
+   "catalogId": "glassblower",
+   "lines": [
+    "desert_glasswork",
+    "glass_print"
+   ],
+   "needs": [
+    {
+     "good": "glass sand",
+     "from": "RESOURCE_CHAINS.sand",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "glass sand",
+        "glass"
+       ],
+       "noun": "glass sand",
+       "raw": "glass sand",
+       "route": true
+      }
+     }
+    },
+    {
+     "good": "glass_sand",
+     "from": "RESOURCE_CHAINS.desertGlass",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "glass sand",
+        "glass"
+       ],
+       "noun": "glass sand",
+       "raw": "glass sand",
+       "route": true
+      }
+     }
+    },
+    {
+     "good": "glass sand",
+     "family": "sand",
+     "from": "MATERIAL_OF",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "glass sand",
+        "glass"
+       ],
+       "noun": "glass sand",
+       "raw": "glass sand",
+       "route": true
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Glass blanks",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Glassware",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Raw sand",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "glass",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Window glass",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "windows",
+     "from": "RESOURCE_CHAINS.sand (its only processor)"
+    },
+    {
+     "good": "bottles",
+     "from": "RESOURCE_CHAINS.sand (its only processor)"
+    },
+    {
+     "good": "decorative glass",
+     "from": "RESOURCE_CHAINS.sand (its only processor)"
+    }
+   ],
+   "sameWork": [
+    "glassblower: glassblow/glassmaker/glassworks"
+   ]
+  },
+  {
+   "house": "Glassmakers",
+   "catalogId": "glassmakers",
+   "lines": [
+    "desert_glasswork",
+    "glass_print"
+   ],
+   "needs": [
+    {
+     "good": "glass sand",
+     "family": "sand",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "glass sand",
+        "glass"
+       ],
+       "noun": "glass sand",
+       "raw": "glass sand",
+       "route": true
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Glass blanks",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Glassware",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Raw sand",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "glass",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Window glass",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": [
+    "glassblower: glassblow/glassmaker/glassworks"
+   ]
+  },
+  {
+   "house": "Great library",
+   "catalogId": "great_library",
+   "lines": [
+    "cartography"
+   ],
+   "needs": [
+    {
+     "good": "Paper + knowledge sources",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "managed_forest",
+       "ancient_ruins"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "alchemical finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.alchemical",
+     "sources": {
+      "suppliers": [
+       "apothecary",
+       "apothecary district",
+       "foraging_areas",
+       "magical_node"
+      ],
+      "road": [
+       "Alchemical reagents and scribal supplies",
+       "Alchemical reagents, rare minerals, and imported inks",
+       "Alchemical reagents, rare minerals, inks, and binding materials (bulk)"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Books and manuscripts",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Research & scholarly services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Harbour master's office",
+   "catalogId": "harbour_master_s_office",
+   "lines": [
+    "harbour_trade"
+   ],
+   "needs": [
+    {
+     "good": "Fishing + timber",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "fishing_grounds",
+       "river_fish",
+       "shipbuilding_timber",
+       "managed_forest"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "maritime finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.maritime",
+     "sources": {
+      "suppliers": [
+       "ropemaker",
+       "managed_forest"
+      ],
+      "road": [
+       "Rope, oakum, and rigging supplies",
+       "Cordage, canvas, and vessel-maintenance supplies",
+       "Cordage, tar, timber fittings, and bulk vessel supplies"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Salted fish",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Smoked seafood",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "River fish",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Freshwater catch",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Hospital network",
+   "catalogId": "hospital_network",
+   "lines": [
+    "hospital"
+   ],
+   "needs": [
+    {
+     "good": "Medicinal herbs + supplies",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "foraging_areas",
+       "ancient_grove",
+       "managed_forest"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "religious finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.religious",
+     "sources": {
+      "suppliers": [
+       "beekeeper",
+       "chandler",
+       "apothecary"
+      ],
+      "road": [
+       "Incense and votive candles",
+       "Incense, ritual oil, and vestment materials",
+       "Incense, ritual oil, sacred texts, and vestment cloth (bulk)"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Medical & surgical services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Inns and taverns (district)",
+   "catalogId": "inns_and_taverns_district",
+   "lines": [
+    "tavern_social"
+   ],
+   "needs": [
+    {
+     "good": "Grain",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "grain_fields",
+       "fertile_floodplain"
+      ],
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Pilgrim hospitality",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Hospitality for travellers",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Luxury goods quarter",
+   "catalogId": "luxury_goods_quarter",
+   "lines": [
+    "luxury_goods",
+    "spices_dyes",
+    "silk_luxury_textiles"
+   ],
+   "needs": [
+    {
+     "good": "Luxury materials",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "grazing_land",
+       "precious_metals",
+       "gemstone_deposits",
+       "managed_forest"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "luxury",
+     "family": "luxury",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": null
+     }
+    },
+    {
+     "good": "luxury finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.luxury",
+     "sources": {
+      "suppliers": [
+       "weavers",
+       "tailor",
+       "dyer",
+       "luxury goods"
+      ],
+      "road": [
+       "Luxury textiles and exotic goods",
+       "Silk, fine dyes, and imported cloth",
+       "Silk, fine dyes, exotic textiles, and finished luxury garments"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Fine metalwork and jewelry",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "luxury finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.luxury"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Mages' guild",
+   "catalogId": "mages_guild",
+   "lines": [
+    "spellcasting"
+   ],
+   "needs": [
+    {
+     "good": "Magical ley lines",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "magical_node"
+      ],
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Arcane & spellcasting services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Major hospital",
+   "catalogId": "major_hospital",
+   "lines": [
+    "hospital"
+   ],
+   "needs": [
+    {
+     "good": "Medicinal herbs + supplies",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "foraging_areas",
+       "ancient_grove",
+       "managed_forest"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "religious finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.religious",
+     "sources": {
+      "suppliers": [
+       "beekeeper",
+       "chandler",
+       "apothecary"
+      ],
+      "road": [
+       "Incense and votive candles",
+       "Incense, ritual oil, and vestment materials",
+       "Incense, ritual oil, sacred texts, and vestment cloth (bulk)"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Medical & surgical services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Major monasteries",
+   "catalogId": null,
+   "lines": [
+    "divine_healing",
+    "parish",
+    "pilgrimage"
+   ],
+   "needs": [
+    {
+     "good": "religious finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.religious",
+     "sources": {
+      "suppliers": [
+       "beekeeper",
+       "chandler",
+       "apothecary"
+      ],
+      "road": [
+       "Incense and votive candles",
+       "Incense, ritual oil, and vestment materials",
+       "Incense, ritual oil, sacred texts, and vestment cloth (bulk)"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Books and manuscripts",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Religious services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Maltster",
+   "catalogId": "maltster",
+   "lines": [
+    "grain"
+   ],
+   "needs": [
+    {
+     "good": "grain",
+     "family": "grain",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "grain",
+        "flour",
+        "grain fields",
+        "fertile floodplain"
+       ],
+       "noun": "grain",
+       "food": [
+        "grain",
+        "mill"
+       ],
+       "staple": true
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Milled flour",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Milled flour",
+     "from": "RESOURCE_GOOD_INST_GATES.river_mills"
+    },
+    {
+     "good": "Processed grain",
+     "from": "RESOURCE_GOOD_INST_GATES.river_mills"
+    },
+    {
+     "good": "Milled flour",
+     "from": "RESOURCE_GOOD_INST_GATES.grain_fields"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Mercenary quarter",
+   "catalogId": "mercenary_quarter",
+   "lines": [
+    "mercenary"
+   ],
+   "needs": [
+    {
+     "good": "Iron + grain",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "iron_deposits",
+       "grain_fields"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "military finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.military",
+     "sources": {
+      "suppliers": [
+       "resident smith",
+       "blacksmith",
+       "blacksmiths (3-10)",
+       "smelter",
+       "specialized metalworkers",
+       "specialized metal",
+       "dungeon delving supply"
+      ],
+      "road": [
+       "Replacement arms and basic equipment",
+       "Quality weapons and armour",
+       "Advanced weapons and armour (bulk contract)"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Armed escort & mercenary hire",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Mill",
+   "catalogId": "mill",
+   "lines": [
+    "grain",
+    "river_milling"
+   ],
+   "needs": [
+    {
+     "good": "Grain",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "grain_fields",
+       "fertile_floodplain",
+       "river_mills"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "grain",
+     "from": "RESOURCE_CHAINS.grain",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "grain",
+        "flour",
+        "grain fields",
+        "fertile floodplain"
+       ],
+       "noun": "grain",
+       "food": [
+        "grain",
+        "mill"
+       ],
+       "staple": true
+      }
+     }
+    },
+    {
+     "good": "grain",
+     "family": "grain",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "grain",
+        "flour",
+        "grain fields",
+        "fertile floodplain"
+       ],
+       "noun": "grain",
+       "food": [
+        "grain",
+        "mill"
+       ],
+       "staple": true
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "flour",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Flour and meal",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Milled flour",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Milled flour",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Milled flour",
+     "from": "RESOURCE_GOOD_INST_GATES.river_mills"
+    },
+    {
+     "good": "Processed grain",
+     "from": "RESOURCE_GOOD_INST_GATES.river_mills"
+    },
+    {
+     "good": "Milled flour",
+     "from": "RESOURCE_GOOD_INST_GATES.grain_fields"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Mills (2-5)",
+   "catalogId": "mills_2_5",
+   "lines": [
+    "grain",
+    "river_milling",
+    "floodplain_agriculture"
+   ],
+   "needs": [
+    {
+     "good": "Grain + water power",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "grain_fields",
+       "fertile_floodplain",
+       "river_mills"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "grain",
+     "family": "grain",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "grain",
+        "flour",
+        "grain fields",
+        "fertile floodplain"
+       ],
+       "noun": "grain",
+       "food": [
+        "grain",
+        "mill"
+       ],
+       "staple": true
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "flour",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Flour and meal",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Milled flour",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Milled flour",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Milled flour",
+     "from": "RESOURCE_GOOD_INST_GATES.river_mills"
+    },
+    {
+     "good": "Processed grain",
+     "from": "RESOURCE_GOOD_INST_GATES.river_mills"
+    },
+    {
+     "good": "Milled flour",
+     "from": "RESOURCE_GOOD_INST_GATES.grain_fields"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Mine",
+   "catalogId": "mine",
+   "lines": [
+    "iron"
+   ],
+   "needs": [
+    {
+     "good": "iron ore",
+     "family": "ironOre",
+     "from": "MATERIAL_OF",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "iron",
+        "iron ore",
+        "iron deposits"
+       ],
+       "noun": "iron ore"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Precious metals",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Precious metals",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Raw gemstones",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Iron ore",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Mine (open cast)",
+   "catalogId": "mine_open_cast",
+   "lines": [
+    "iron",
+    "petty_mining"
+   ],
+   "needs": [
+    {
+     "good": "iron ore",
+     "family": "ironOre",
+     "from": "MATERIAL_OF",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "iron",
+        "iron ore",
+        "iron deposits"
+       ],
+       "noun": "iron ore"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Precious metals",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Precious metals",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Raw gemstones",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Iron ore",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Iron ore",
+     "from": "line petty_mining on iron_deposits (its only house)"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Money changers",
+   "catalogId": "money_changers",
+   "lines": [
+    "transit_finance"
+   ],
+   "needs": [
+    {
+     "good": "Precious metals",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "precious_metals"
+      ],
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Financial services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Planar embassy",
+   "catalogId": "planar_embassy",
+   "lines": [
+    "planar"
+   ],
+   "needs": [
+    {
+     "good": "Magical ley lines",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "magical_node"
+      ],
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Extraplanar goods & services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Potter",
+   "catalogId": "potter",
+   "lines": [
+    "clay",
+    "ceramics_brick"
+   ],
+   "needs": [
+    {
+     "good": "clay",
+     "from": "RESOURCE_CHAINS.clay",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "clay",
+        "river clay"
+       ],
+       "noun": "clay"
+      }
+     }
+    },
+    {
+     "good": "clay",
+     "family": "clay",
+     "from": "MATERIAL_OF",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "clay",
+        "river clay"
+       ],
+       "noun": "clay"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "pottery",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Pottery and ceramics",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Pottery and ceramics",
+     "from": "RESOURCE_GOOD_INST_GATES.river_clay"
+    }
+   ],
+   "sameWork": [
+    "potter: potter/pottery",
+    "brickmaker: brickmaker/brickworks/potter"
+   ]
+  },
+  {
+   "house": "Printing house",
+   "catalogId": "printing_house",
+   "lines": [
+    "glass_print"
+   ],
+   "needs": [
+    {
+     "good": "Timber/rags (paper)",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "managed_forest"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "alchemical finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.alchemical",
+     "sources": {
+      "suppliers": [
+       "apothecary",
+       "apothecary district",
+       "foraging_areas",
+       "magical_node"
+      ],
+      "road": [
+       "Alchemical reagents and scribal supplies",
+       "Alchemical reagents, rare minerals, and imported inks",
+       "Alchemical reagents, rare minerals, inks, and binding materials (bulk)"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Books and manuscripts",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Resident smith (part-time)",
+   "catalogId": "resident_smith_part_time",
+   "lines": [
+    "iron"
+   ],
+   "needs": [
+    {
+     "good": "Iron + fuel",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "iron_deposits",
+       "coal_deposits"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "iron ore",
+     "family": "ironOre",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "iron",
+        "iron ore",
+        "iron deposits"
+       ],
+       "noun": "iron ore"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Quality tools and weapons",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "military finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.military"
+    }
+   ],
+   "sameWork": [
+    "blacksmiths' guild: blacksmith/smithy/smith/armourer/armorer/weaponsmith/metalworker"
+   ]
+  },
+  {
+   "house": "River boatyard",
+   "catalogId": "river_boatyard",
+   "lines": [
+    "shipbuilding",
+    "coastal_shipbuilding"
+   ],
+   "needs": [
+    {
+     "good": "maritime finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.maritime",
+     "sources": {
+      "suppliers": [
+       "ropemaker",
+       "managed_forest"
+      ],
+      "road": [
+       "Rope, oakum, and rigging supplies",
+       "Cordage, canvas, and vessel-maintenance supplies",
+       "Cordage, tar, timber fittings, and bulk vessel supplies"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "River craft",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Ship construction",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "River barges",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "River ferry",
+   "catalogId": "river_ferry",
+   "lines": [
+    "shipbuilding"
+   ],
+   "needs": [
+    {
+     "good": "maritime finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.maritime",
+     "sources": {
+      "suppliers": [
+       "ropemaker",
+       "managed_forest"
+      ],
+      "road": [
+       "Rope, oakum, and rigging supplies",
+       "Cordage, canvas, and vessel-maintenance supplies",
+       "Cordage, tar, timber fittings, and bulk vessel supplies"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "River fish",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Freshwater catch",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Sage's quarter",
+   "catalogId": "sage_s_quarter",
+   "lines": [
+    "scholarship",
+    "intelligence"
+   ],
+   "needs": [
+    {
+     "good": "Paper materials",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "managed_forest"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "alchemical finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.alchemical",
+     "sources": {
+      "suppliers": [
+       "apothecary",
+       "apothecary district",
+       "foraging_areas",
+       "magical_node"
+      ],
+      "road": [
+       "Alchemical reagents and scribal supplies",
+       "Alchemical reagents, rare minerals, and imported inks",
+       "Alchemical reagents, rare minerals, inks, and binding materials (bulk)"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Books and manuscripts",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Rare texts",
+     "from": "RESOURCE_GOOD_INST_GATES.ancient_ruins"
+    },
+    {
+     "good": "Research & scholarly services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Salt works",
+   "catalogId": "salt_works",
+   "lines": [
+    "salt",
+    "fishing"
+   ],
+   "needs": [
+    {
+     "good": "desert_salt",
+     "from": "RESOURCE_CHAINS.desertSalt",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "salt",
+        "desert salt",
+        "salt flats",
+        "salt pans"
+       ],
+       "noun": "salt"
+      }
+     }
+    },
+    {
+     "good": "salt",
+     "family": "desertSalt",
+     "from": "MATERIAL_OF",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "salt",
+        "desert salt",
+        "salt flats",
+        "salt pans"
+       ],
+       "noun": "salt"
+      }
+     }
+    },
+    {
+     "good": "Salt",
+     "from": "RUNS_ON_BOUGHT",
+     "sources": {
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Sea salt",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Salt for preservation",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Preserved foods",
+     "from": "line salt (its only house)"
+    },
+    {
+     "good": "table salt",
+     "from": "RESOURCE_CHAINS.desertSalt (its only processor)"
+    },
+    {
+     "good": "salt for preservation",
+     "from": "RESOURCE_CHAINS.desertSalt (its only processor)"
+    },
+    {
+     "good": "salt for trade",
+     "from": "RESOURCE_CHAINS.desertSalt (its only processor)"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Sawmill",
+   "catalogId": "sawmill",
+   "lines": [
+    "timber",
+    "coastal_shipbuilding",
+    "river_milling",
+    "mountain_timber_harvest"
+   ],
+   "needs": [
+    {
+     "good": "timber",
+     "from": "RESOURCE_CHAINS.timber",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "timber",
+        "wood",
+        "lumber",
+        "managed forest"
+       ],
+       "noun": "timber"
+      }
+     }
+    },
+    {
+     "good": "mountain_timber",
+     "from": "RESOURCE_CHAINS.mountainTimber",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "timber",
+        "wood",
+        "mountain timber"
+       ],
+       "noun": "timber",
+       "raw": "timber"
+      }
+     }
+    },
+    {
+     "good": "timber",
+     "family": "timber",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "timber",
+        "wood",
+        "lumber",
+        "managed forest"
+       ],
+       "noun": "timber"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Milled flour",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Milled timber",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Milled lumber",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Milled lumber",
+     "from": "RESOURCE_GOOD_INST_GATES.shipbuilding_timber"
+    },
+    {
+     "good": "Milled flour",
+     "from": "RESOURCE_GOOD_INST_GATES.river_mills"
+    },
+    {
+     "good": "Processed grain",
+     "from": "RESOURCE_GOOD_INST_GATES.river_mills"
+    },
+    {
+     "good": "Milled timber",
+     "from": "RESOURCE_GOOD_INST_GATES.managed_forest"
+    },
+    {
+     "good": "Pine planks",
+     "from": "RESOURCE_GOOD_INST_GATES.mountain_timber"
+    },
+    {
+     "good": "Milled flour",
+     "from": "RESOURCE_GOOD_INST_GATES.grain_fields"
+    }
+   ],
+   "sameWork": [
+    "sawmill: sawmill/sawyer/lumber"
+   ]
+  },
+  {
+   "house": "Scroll scribe",
+   "catalogId": "scroll_scribe",
+   "lines": [
+    "magical_goods"
+   ],
+   "needs": [
+    {
+     "good": "alchemical finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.alchemical",
+     "sources": {
+      "suppliers": [
+       "apothecary",
+       "apothecary district",
+       "foraging_areas",
+       "magical_node"
+      ],
+      "road": [
+       "Alchemical reagents and scribal supplies",
+       "Alchemical reagents, rare minerals, and imported inks",
+       "Alchemical reagents, rare minerals, inks, and binding materials (bulk)"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Books and manuscripts",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Shipyard",
+   "catalogId": "shipyard",
+   "lines": [
+    "harbour_trade",
+    "coastal_shipbuilding"
+   ],
+   "needs": [
+    {
+     "good": "Timber + iron",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "shipbuilding_timber",
+       "managed_forest",
+       "iron_deposits"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "timber",
+     "family": "timber",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "timber",
+        "wood",
+        "lumber",
+        "managed forest"
+       ],
+       "noun": "timber"
+      }
+     }
+    },
+    {
+     "good": "maritime finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.maritime",
+     "sources": {
+      "suppliers": [
+       "ropemaker",
+       "managed_forest"
+      ],
+      "road": [
+       "Rope, oakum, and rigging supplies",
+       "Cordage, canvas, and vessel-maintenance supplies",
+       "Cordage, tar, timber fittings, and bulk vessel supplies"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "River craft",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Ship construction",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Ocean-going vessels",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "River barges",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Port & maritime services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Small hospital",
+   "catalogId": "small_hospital",
+   "lines": [
+    "hospital"
+   ],
+   "needs": [
+    {
+     "good": "Medicinal herbs",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "foraging_areas",
+       "ancient_grove"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "religious finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.religious",
+     "sources": {
+      "suppliers": [
+       "beekeeper",
+       "chandler",
+       "apothecary"
+      ],
+      "road": [
+       "Incense and votive candles",
+       "Incense, ritual oil, and vestment materials",
+       "Incense, ritual oil, sacred texts, and vestment cloth (bulk)"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Medical & surgical services",
+     "from": "INSTITUTIONAL_SERVICE_MAP"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Smelter",
+   "catalogId": "smelter",
+   "lines": [
+    "smelting"
+   ],
+   "needs": [
+    {
+     "good": "iron ore",
+     "from": "RESOURCE_CHAINS.ironOre",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "iron",
+        "iron ore",
+        "iron deposits"
+       ],
+       "noun": "iron ore"
+      }
+     }
+    },
+    {
+     "good": "copper ore",
+     "from": "RESOURCE_CHAINS.copperOre",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "copper",
+        "copper ore"
+       ],
+       "noun": "copper ore"
+      }
+     }
+    },
+    {
+     "good": "gold/silver ore",
+     "from": "RESOURCE_CHAINS.preciousMetals",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "precious metals",
+        "gold",
+        "silver"
+       ],
+       "noun": "gold or silver ore"
+      }
+     }
+    },
+    {
+     "good": "iron ore",
+     "family": "ironOre",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "iron",
+        "iron ore",
+        "iron deposits"
+       ],
+       "noun": "iron ore"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Precious metals",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Precious metals",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Iron ore",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "military finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.military"
+    }
+   ],
+   "sameWork": [
+    "smelter: smelter/foundry/ironworks"
+   ]
+  },
+  {
+   "house": "Specialized metalworkers",
+   "catalogId": "specialized_metalworkers",
+   "lines": [
+    "smelting",
+    "precious_metals_mining",
+    "weapons_armor",
+    "luxury_goods"
+   ],
+   "needs": [
+    {
+     "good": "Metal ore + fuel",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "iron_deposits",
+       "coal_deposits",
+       "precious_metals"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "iron ore",
+     "family": "ironOre",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "iron",
+        "iron ore",
+        "iron deposits"
+       ],
+       "noun": "iron ore"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Precious metals",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Advanced weapons and armor",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Master-crafted weapons",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Quality tools and weapons",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Fine metalwork and jewelry",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "military finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.military"
+    }
+   ],
+   "sameWork": [
+    "blacksmiths' guild: blacksmith/smithy/smith/armourer/armorer/weaponsmith/metalworker"
+   ]
+  },
+  {
+   "house": "Stone quarry",
+   "catalogId": "stone_quarry",
+   "lines": [
+    "stone",
+    "petty_mining"
+   ],
+   "needs": [
+    {
+     "good": "stone",
+     "from": "RESOURCE_CHAINS.stone",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "stone",
+        "stone quarry"
+       ],
+       "noun": "stone"
+      }
+     }
+    },
+    {
+     "good": "stone",
+     "family": "stone",
+     "from": "MATERIAL_OF",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "stone",
+        "stone quarry"
+       ],
+       "noun": "stone"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Quarried stone",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Quarried stone",
+     "from": "line petty_mining on stone_quarry (its only house)"
+    },
+    {
+     "good": "Building materials",
+     "from": "line petty_mining on stone_quarry (its only house)"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Tanner (established)",
+   "catalogId": "tanner_established",
+   "lines": [
+    "hunting",
+    "leather",
+    "leather_goods"
+   ],
+   "needs": [
+    {
+     "good": "hides",
+     "family": "hides",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "animal hides",
+        "hides",
+        "furs"
+       ],
+       "noun": "hides",
+       "plural": true
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Camel leather",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Tanners",
+   "catalogId": "tanners",
+   "lines": [
+    "leather_goods"
+   ],
+   "needs": [
+    {
+     "good": "hides",
+     "family": "hides",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "animal hides",
+        "hides",
+        "furs"
+       ],
+       "noun": "hides",
+       "plural": true
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Camel leather",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Tannery",
+   "catalogId": "tannery",
+   "lines": [
+    "leather",
+    "leather_goods"
+   ],
+   "needs": [
+    {
+     "good": "water",
+     "from": "INDUSTRY_WATER_NEEDS",
+     "sources": {
+      "alternatives": [
+       "Water source",
+       "Aqueduct or water system"
+      ]
+     }
+    },
+    {
+     "good": "livestock",
+     "from": "RESOURCE_CHAINS.livestock",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "livestock",
+        "dairy",
+        "grazing land",
+        "cattle"
+       ],
+       "noun": "livestock",
+       "food": [
+        "livestock"
+       ]
+      }
+     }
+    },
+    {
+     "good": "animal hides",
+     "from": "RESOURCE_CHAINS.hides",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "animal hides",
+        "hides",
+        "furs"
+       ],
+       "noun": "hides",
+       "plural": true
+      }
+     }
+    },
+    {
+     "good": "hides",
+     "family": "hides",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "animal hides",
+        "hides",
+        "furs"
+       ],
+       "noun": "hides",
+       "plural": true
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Camel leather",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Leather goods",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Leather armour",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Boots and shoes",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Saddles and harness",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Tanned leather",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Leather goods",
+     "from": "RESOURCE_GOOD_INST_GATES.grazing_land"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Taverns (5-20)",
+   "catalogId": "taverns_5_20",
+   "lines": [
+    "tavern_social"
+   ],
+   "needs": [
+    {
+     "good": "Grain",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "grain_fields",
+       "fertile_floodplain"
+      ],
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Pilgrim hospitality",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Hospitality for travellers",
+     "from": "GOOD_WORKING_HOUSES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Warden's Lodge",
+   "catalogId": "warden_s_lodge",
+   "lines": [
+    "hunting",
+    "herbalism"
+   ],
+   "needs": [
+    {
+     "good": "military finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.military",
+     "sources": {
+      "suppliers": [
+       "resident smith",
+       "blacksmith",
+       "blacksmiths (3-10)",
+       "smelter",
+       "specialized metalworkers",
+       "specialized metal",
+       "dungeon delving supply"
+      ],
+      "road": [
+       "Replacement arms and basic equipment",
+       "Quality weapons and armour",
+       "Advanced weapons and armour (bulk contract)"
+      ]
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Game meat",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Furs and pelts",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    },
+    {
+     "good": "Hunting trophies",
+     "from": "CHAIN_OUTPUT_INST_GATES"
+    }
+   ],
+   "sameWork": []
+  },
+  {
+   "house": "Weavers/Textile workers",
+   "catalogId": "weavers_textile_workers",
+   "lines": [
+    "alpine_wool",
+    "textiles"
+   ],
+   "needs": [
+    {
+     "good": "Wool / flax",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "grazing_land",
+       "grain_fields"
+      ],
+      "road": true
+     }
+    },
+    {
+     "good": "wool",
+     "family": "wool",
+     "from": "HOUSE_TRADE_INPUT",
+     "sources": {
+      "chainInput": {
+       "words": [
+        "wool"
+       ],
+       "noun": "wool"
+      }
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "processed textiles",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Processed textiles",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Fine wool cloth",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Fine textiles",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "luxury finished goods",
+     "from": "INSTITUTION_FINISHED_GOODS_DEMAND.luxury"
+    }
+   ],
+   "sameWork": [
+    "weavers' guild: weaver/textile/cloth"
+   ]
+  },
+  {
+   "house": "Wizard's tower",
+   "catalogId": "wizard_s_tower",
+   "lines": [
+    "scholarship",
+    "alchemy",
+    "spellcasting",
+    "magical_goods"
+   ],
+   "needs": [
+    {
+     "good": "Magical ley lines",
+     "from": "TRADE_DEPENDENCY_NEEDS",
+     "sources": {
+      "grounds": [
+       "magical_node"
+      ],
+      "road": true
+     }
+    }
+   ],
+   "makes": [
+    {
+     "good": "Books and manuscripts",
+     "from": "GOOD_WORKING_HOUSES"
+    },
+    {
+     "good": "Magical services",
+     "from": "RESOURCE_GOOD_INST_GATES.magical_node"
+    }
+   ],
+   "sameWork": []
+  }
+ ]
+}

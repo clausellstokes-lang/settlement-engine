@@ -36,14 +36,19 @@ import { viewToPath } from '../../src/lib/routes.js';
 
 afterEach(() => { cleanup(); mocks.navigate.mockReset(); });
 
+/** The empty card's paragraph, whole. */
+const a_text = (/** @type {HTMLElement} */ c) => (c.querySelector('a')?.parentElement?.textContent || '').trim();
+
 describe('the empty DM Screen offers one link to the Library (P28)', () => {
-  it('nothing open: "your library" is a link to the Library, and a click goes there', () => {
+  it('nothing open: "the Library" is a link to the Library, and a click goes there', () => {
     mocks.state = { settlement: null, campaigns: [], activeCampaignId: null };
     const { container } = render(<DmScreen />);
     // Anchor: the empty card is on the page.
     expect(screen.getByText(/Open a settlement from/)).toBeTruthy();
     const links = [...container.querySelectorAll('a')];
-    expect(links.map((a) => a.textContent.trim()), 'the empty card offers no link').toEqual(['your library']);
+    expect(links.map((a) => a.textContent.trim()), 'the empty card offers no link').toEqual(['the Library']);
+    // RULED-7 D6: the sentence names the page by its nav label.
+    expect(a_text(container)).toBe('Open a settlement from the Library to show it here.');
     const a = links[0];
     expect(a.getAttribute('href')).toBe(viewToPath('settlements'));
     // The house law for a link in running text: underlined, in the paragraph's own ink.
@@ -59,6 +64,6 @@ describe('the empty DM Screen offers one link to the Library (P28)', () => {
     const texts = [...container.querySelectorAll('a')].map((x) => x.textContent.trim());
     texts.push('(the screen rendered)');
     expect(screen.getByText('Anyuan')).toBeTruthy();
-    expectAbsentWithAnchor(texts, 'your library', '(the screen rendered)', 'the empty card\'s link drawn over an open settlement');
+    expectAbsentWithAnchor(texts, 'the Library', '(the screen rendered)', 'the empty card\'s link drawn over an open settlement');
   });
 });

@@ -18,3 +18,19 @@ import { DOOR, doorClosed } from './underDevelopment.js';
 export function customContentMayDraw() {
   return !doorClosed(DOOR.CUSTOM_CONTENT);
 }
+
+/** What a town's pages are given of the library's traditions while the door is closed: none. */
+const NO_LIBRARY_TRADITIONS = Object.freeze([]);
+
+/**
+ * THE ONE READ of the library's traditions for what a town shows (its Traditions tab, the table
+ * view, its voices, a search over it, a saved town's and a draft's export). While the custom
+ * content page is closed a town shows only what its own record holds, so this answers what an
+ * account whose library holds none gives: one stable empty list, never a new one, so a component
+ * that selects it re-renders on nothing. Opened, it is the store's own value, as before the door.
+ * @param {{ customContent?: { traditions?: unknown } } | null | undefined} state  the store's state
+ * @returns {unknown} the library's traditions, or the closed answer
+ */
+export function shownCustomTraditions(state) {
+  return customContentMayDraw() ? state?.customContent?.traditions : NO_LIBRARY_TRADITIONS;
+}

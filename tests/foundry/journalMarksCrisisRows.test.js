@@ -49,8 +49,10 @@ const RED = [
   // (then 5% -> 4% at 9cc8c6821, above; Toll Revenue stays 15%)
   ['r2s-famine-town-1', 'Economics & Trade', '- Grain Sales: 4%', '- Grain Sales (scarce): 4%'],
   ['r2s-plague_onset-town-0', 'Economics & Trade', '- Market Taxes: 36%', '- Market Taxes (curtailed): 36%'],
-  ['r2s-famine-town-1', 'Economics & Trade', '- **Grain & Bread** *(impaired)*', '- **Grain & Bread** *(impaired)*: Scarce in the famine.'],
-  ['r2s-plague_onset-town-0', 'Economics & Trade', '- **Caravan & Overland Trade** *(vulnerable)*', '- **Caravan & Overland Trade** *(vulnerable)*: Curtailed by the outbreak.'],
+  // re-aimed (JOIN CURES 1 unit 5, 2026-12-13): the chain's word moved with the owner's word (E-130 point 3; the look's W3,
+  // 46e6a99cad: "impaired" gives way to "Supply disrupted" through the print's helper the journal reads); the row and the mark are the same
+  ['r2s-famine-town-1', 'Economics & Trade', '- **Grain & Bread** *(supply disrupted)*', '- **Grain & Bread** *(supply disrupted)*: Scarce in the famine.'],
+  ['r2s-plague_onset-town-0', 'Economics & Trade', '- **Caravan & Overland Trade** *(trade dependent)*', '- **Caravan & Overland Trade** *(trade dependent)*: Curtailed by the outbreak.'],
   // BAR3-SERVICES-2 SV7 (2026-11-15): re-keyed, a row of its own goes on (its "Meals and drink"): the inn reads "Curtailed by the siege."
   ['r2s-under_siege-town-3', 'Institutions', '- **Inns**: Lodging for traveling merchants.', '- **Inns**: Curtailed by the siege. Lodging for traveling merchants.'],
   ['r2s-famine-town-1', 'Institutions', "- **Mills**: The town's grain is ground at a handful of sites.", "- **Mills**: Scarce in the famine. The town's grain is ground at a handful of sites."],

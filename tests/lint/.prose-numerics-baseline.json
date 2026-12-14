@@ -420,6 +420,24 @@
     "snippet": "{r.power}"
   },
   {
+    "path": "src/components/organic/proving/EconomicsLedger.jsx",
+    "line": 213,
+    "category": "floatInterpolation",
+    "snippet": "{incomeEntry.percentage}"
+  },
+  {
+    "path": "src/components/organic/proving/EconomicsLedger.jsx",
+    "line": 213,
+    "category": "percentToken",
+    "snippet": "{incomeEntry.percentage}"
+  },
+  {
+    "path": "src/components/organic/proving/PowerRegister.jsx",
+    "line": 195,
+    "category": "floatInterpolation",
+    "snippet": "{r.power}"
+  },
+  {
     "path": "src/components/organic/samples/DossierSample.jsx",
     "line": 32,
     "category": "floatInterpolation",

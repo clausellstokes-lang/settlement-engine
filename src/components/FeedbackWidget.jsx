@@ -85,17 +85,18 @@ export default function FeedbackWidget({ visible = true }) {
     setSending(true);
     setError(null);
     try {
-      if (isConfigured && supabase) {
-        const { error: insErr } = await supabase.from('support_messages').insert({
-          user_id: auth?.user?.id || null,
-          email: effectiveEmail,
-          subject: 'In-app feedback',
-          message: message.trim(),
-          category: 'other',
-          generation_ref: generationRef,
-        });
-        if (insErr) throw insErr;
-      }
+      // RULED-9 FW3: the thank-you follows only a write that did not fail. With no
+      // server set up there is no write, so the panel says the note was not sent.
+      if (!isConfigured || !supabase) throw new Error('');
+      const { error: insErr } = await supabase.from('support_messages').insert({
+        user_id: auth?.user?.id || null,
+        email: effectiveEmail,
+        subject: 'In-app feedback',
+        message: message.trim(),
+        category: 'other',
+        generation_ref: generationRef,
+      });
+      if (insErr) throw insErr;
       setSent(true);
       setMessage('');
     } catch (e) {
@@ -159,14 +160,14 @@ export default function FeedbackWidget({ visible = true }) {
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.sm, padding: SP.md }}>
           <Check size={28} color={swatch.success} />
           <div style={{ fontSize: FS.sm, color: BODY, textAlign: 'center', lineHeight: 1.5 }}>
-            Thank you. Your note reached the team.
+            Thank you. Your note was sent.
           </div>
           <Button variant="secondary" size="sm" onClick={reset}>Send another</Button>
         </div>
       ) : (
         <>
           <p style={{ fontSize: FS.sm, color: BODY, margin: 0, lineHeight: 1.5 }}>
-            Feedback, questions, comments, concerns, or troubleshooting. It goes straight to the team.
+            Tell us what you found, or ask a question.
           </p>
 
           {error && (
@@ -216,7 +217,7 @@ export default function FeedbackWidget({ visible = true }) {
               submitters send with just their email and no account id. */}
           {signedIn && (
             <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, lineHeight: 1.5 }}>
-              Sent from your account, so we can follow up.
+              Sent with your account's ID and email address.
             </div>
           )}
 

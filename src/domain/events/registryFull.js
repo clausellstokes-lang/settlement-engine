@@ -25,6 +25,7 @@ for (const [type, prose] of Object.entries(EVENT_PROSE)) {
 }
 
 export * from './registry.js';
+export { actionLabel } from './actionLabel.js';
 
 /**
  * The subsystem keys an event of a given type touches: RERUN_KEYS_FOR_EVENT.

@@ -64,6 +64,7 @@ import { deriveCausalState, compareCausalState } from '../src/domain/causalState
 import { chronicleTimeline } from '../src/domain/display/chronicleTimeline.js';
 import { tickCalendarLabel } from '../src/domain/display/humanizeEngineTokens.js';
 import { DEFAULT_CONFIG } from '../src/store/configSlice.js';
+import { VANILLA_CONTENT_ENVIRONMENT } from '../src/domain/content/contentEnvironmentDefaults.js';
 import { birthConfig, loadGenerationLawPayloads } from '../src/domain/density/densityCreateBoundary.js'; import { officeAsHeld } from '../src/data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-39): a person's role as printed, the one print door
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -127,6 +128,13 @@ export const forgeConfigFor = (settType) => Object.freeze({ ...storeConfigFor(se
  * stay what the fixture records, and this wraps them. The transport's `engineVersion` stamp is
  * NOT written: it is a record stamp the lane adds outside the pipeline, never part of the town.
  * `tests/build/landingFixtureForgeRoad.test.js` holds the two births equal, whole, dark and lit.
+ *
+ * The store's lane hands the pipeline the content runtime of a reader who holds no custom
+ * content: no content, and the vanilla environment's stamp (`settlementContentRuntime.js ::
+ * settlementContentRuntimeOptions`, path A while the custom content page is closed;
+ * `customContentSlice.js :: getActiveCustomContentRuntime` when it is open). So this birth
+ * carries the same stamp, `customContentProvenance`, and nothing else of content (JOIN-REDS 4,
+ * the seventeenth chair, written 2026-12-08 from `date -u`).
  * @param {Record<string, unknown>} config the recorded generation inputs
  * @param {string} seed
  */
@@ -138,7 +146,11 @@ export function birthOnTheButtonsRoad(config, seed) {
     _goodsToggles: {},
     _servicesToggles: {},
   });
-  return generateSettlementPipeline(born, null, { seed, customContent: {} });
+  return generateSettlementPipeline(born, null, {
+    seed,
+    customContent: {},
+    contentProvenance: { scope: 'standalone', environment: VANILLA_CONTENT_ENVIRONMENT, bindingHash: null },
+  });
 }
 
 // Rival warlike major deities stamped on two neighbors (simulate-religion's

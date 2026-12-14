@@ -41,6 +41,8 @@ export const OTHER_SHAPES = Object.freeze({
   // character sentence reads its powers as `ps` (POWERS_RECEIVER) and FactionBar takes them as `powers`; no site remains.
   'src/components/new/tabs/HistoryTab.jsx': 'a tension\'s faction names', 'src/components/new/tabs/OverviewTab.jsx': 'a tension\'s faction names',
   'src/components/new/tabs/PowerTab.jsx': 'r = powerStructure',
+  // JOIN CURES 2 (the nineteenth chair's N-96 (b)): one of these two rows leaves when the tab's switch retires its twin.
+  'src/components/organic/proving/PowerRegister.jsx': 'r = powerStructure (the proving twin of PowerTab.jsx)',
   'src/components/settlement/EventComposer.jsx:179': 'the DM\'s custom powers',
   'src/components/dossier/CascadePreviewPanel.jsx:288': 'the preview\'s powers count (MERGE-5AB ruling 1: the preview is the edit layer\'s)',
   'src/lib/editFingerprint.js:63': 'the preview\'s powers count (MERGE-5AB ruling 1)',

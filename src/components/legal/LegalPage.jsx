@@ -5,8 +5,8 @@
  * Composed in the site grammar (`src/styles/siteGrammar.css`, under `.sg`) on the
  * ground called the wash (`src/styles/siteWash.css`; the view is listed in
  * `VIEW_GROUNDS`): the page's own head set plain (kicker, title, deck), the
- * reading sheet, prose in the reading serif, each section under a rule with its
- * heading. A visible "under review" note is stamped with POLICY_STATUS + the
+ * reading sheet, prose in the reading serif, each section parted from the last by
+ * space alone (no rule: `src/styles/legalPages.css`) with its heading. A visible "under review" note is stamped with POLICY_STATUS + the
  * effective date, so a reader always knows this is an honest working draft, not
  * reviewed legal text. Type only: no box, no stripe, no ornament.
  *
@@ -17,16 +17,13 @@
 import { BODY } from '../theme.js';
 import { POLICY_STATUS, POLICY_EFFECTIVE } from '../../lib/policyVersion.js';
 
-/** A titled prose section, under a rule. Its id is the heading's (the /refunds address opens at one). */
+/** A titled prose section, parted by space alone. Its id is the heading's (the /refunds address opens at one). */
 export function LegalSection({ heading, id, children }) {
   return (
-    <>
-      <hr className="sg-rule" />
-      <section aria-labelledby={id} className="sg-prose">
-        <h2 id={id}>{heading}</h2>
-        {children}
-      </section>
-    </>
+    <section aria-labelledby={id} className="sg-prose sg-legal">
+      <h2 id={id}>{heading}</h2>
+      {children}
+    </section>
   );
 }
 

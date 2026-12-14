@@ -206,21 +206,21 @@ async function supabaseSetSecurityAnswers({ q1, a1, q2, a2 }) {
  * Read which of the caller's two security-question slots are set, via the
  * SECURITY DEFINER RPC `get_my_security_question_ids` (migration 066). Returns
  * the stored `{ slot, questionId }` pairs (NEVER the answer hash). Needs a live
- * session (auth.uid()); returns an empty array on any failure so the UI degrades
- * to a "not set yet" state rather than throwing.
+ * session (auth.uid()); returns null on any failure (RULED-8 RQ2: the page says the
+ * questions did not load, not that none are set) rather than throwing.
  *
- * @returns {Promise<Array<{ slot: number, questionId: string }>>}
+ * @returns {Promise<Array<{ slot: number, questionId: string }> | null>}
  */
 async function supabaseGetSecurityQuestionIds() {
   try {
     const { data, error } = await supabase.rpc('get_my_security_question_ids');
-    if (error || !Array.isArray(data)) return [];
+    if (error || !Array.isArray(data)) return null;
     return data.map((row) => ({
       slot: Number(row.slot),
       questionId: String(row.question_id),
     }));
   } catch {
-    return [];
+    return null;
   }
 }
 

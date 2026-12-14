@@ -293,11 +293,11 @@ describe('WarTab — believed units, staleness bands, and the DM-truth divergenc
       owner.unmount();
     }
 
-    // Fail-closed: the public reader keeps the believed unit picture (the player
-    // half of §805) but no truth disclosure and no belief band.
+    // Fail-closed: the public reader prints what an empty store prints (N-16): the
+    // war tab's teaser, with no truth disclosure and no belief band.
     asWarOwner();
     const second = render(<WarTab settlement={homeTown()} saveId="home" publicDossier />);
-    expect(screen.getByTestId('war-units')).toBeTruthy();
+    expect(screen.getByTestId('war-teaser')).toBeTruthy(); // N-16: the reader's page prints what an empty store prints
     expect(screen.queryByTestId('war-beliefs')).toBeNull();
     expect(screen.queryByTestId('war-unit-truth')).toBeNull();
     second.unmount();
@@ -305,22 +305,22 @@ describe('WarTab — believed units, staleness bands, and the DM-truth divergenc
     // The player view suppresses the truth even for a premium viewer.
     asWarOwner();
     render(<WarTab settlement={homeTown()} saveId="home" playerView />);
-    expect(screen.getByTestId('war-units')).toBeTruthy();
+    expect(screen.getByTestId('war-teaser')).toBeTruthy(); // N-16: the reader's page prints what an empty store prints
     expect(screen.queryByTestId('war-beliefs')).toBeNull();
     expect(screen.queryByTestId('war-unit-truth')).toBeNull();
   });
 
-  it('a non-campaign settlement renders the launch teaser: the pill and one paragraph, no controls (X-7b)', () => {
+  it('a non-campaign settlement renders the launch teaser: one paragraph, no controls (X-7b); while the Realm is closed the mark ends it in place of the pill (doorsCuresTeasers.test.jsx holds both states)', () => {
     useStore.__set({ auth: { tier: 'premium' } });
     const { container } = render(<WarTab settlement={{ id: 'lone', name: 'Lonetop' }} saveId={null} />);
     expect(screen.queryByTestId('war-units')).toBeNull();
     const teaser = screen.getByTestId('war-teaser');
-    expect(teaser.textContent).toContain('Available at launch');
+    expect(teaser.textContent).toContain('Under development');
     expect(teaser.textContent).toMatch(/From here you raise Lonetop's troops, send them out, call them home, and read what they report back\./);
     expect(teaser.querySelectorAll('button, a, [role="button"]')).toHaveLength(0);
     // The old explainer and plain line are gone.
-    expectAbsentWithAnchor(container.textContent, 'War is a campaign story', 'Available at launch', 'the W10 explainer');
-    expectAbsentWithAnchor(container.textContent, 'No war.', 'Available at launch', 'the plain line the teaser replaced');
+    expectAbsentWithAnchor(container.textContent, 'War is a campaign story', 'From here you raise Lonetop', 'the W10 explainer');
+    expectAbsentWithAnchor(container.textContent, 'No war.', 'From here you raise Lonetop', 'the plain line the teaser replaced');
   });
 
   it('a live war picture renders the body, never the teaser', () => {
@@ -378,8 +378,8 @@ describe('WarTab — the war half of the warFaith desk (DESK-4)', () => {
       .find((t) => privText.includes(t));
     expect(line, 'the private render drew no DS-WAR-1 sentence to test the gate with').toBeTruthy();
     expectPresentThenAbsent(privText, pubText, line, 'the public gate: DS-WAR-1 on the war tab');
-    // The DATUM is untouched by the gate — the war block's own rows still render.
-    expect(pubText).toMatch(/The host, marching on Foehold/);
+    // N-16: the public render carries no war block, so the gate above holds with no sentence to withhold; the teaser prints.
+    expect(pubText).toMatch(/From here you raise Homestead's troops/); // N-16: the reader's page prints what an empty store prints
   });
 
   it('the DORMANT NOTE replaces the plain line only when the whole PAGE-SET is at rest', () => {
@@ -437,8 +437,8 @@ describe('WarTab — the martial crisis is the Overview\'s (X-3), and the tab ne
         expect(screen.queryByTestId('war-martial-crisis')).toBeNull();
         expect(screen.getByTestId('war-teaser')).toBeTruthy();
         if (peace) expectPresentThenAbsent(calmText, container.textContent, peace, `${type}, in a campaign: ${inCampaign}`);
-        expectAbsentWithAnchor(container.textContent, `The ${type} summary as generated.`, 'Available at launch', `${type} summary (X-3)`);
-        for (const words of PEACE_WORDS) expectAbsentWithAnchor(container.textContent, words, 'Available at launch', `${type} peace words`);
+        expectAbsentWithAnchor(container.textContent, `The ${type} summary as generated.`, 'From here you raise', `${type} summary (X-3)`);
+        for (const words of PEACE_WORDS) expectAbsentWithAnchor(container.textContent, words, 'From here you raise', `${type} peace words`);
         cleanup();
       }
     }
@@ -511,11 +511,11 @@ describe('warTabHasContent — the War tab\'s presence predicate (W10 / X-7)', (
       render(<WarTab settlement={settlement} saveId={saveId} publicDossier />);
       const showsNoWar = !!screen.queryByTestId('war-teaser');
       const present = warTabHasContent(settlement, { saveId, campaigns });
-      expect(present, `${settlement.name}`).toBe(!showsNoWar);
+      expect(warTabHasContent(settlement, { saveId, campaigns: null }), `${settlement.name}`).toBe(!showsNoWar); // N-16: the reader's page reads no campaign of the store's
       answers.push(present);
       cleanup();
     }
-    // Both answers are exercised, so the agreement cannot hold vacuously.
+    // The store's campaigns give both answers; the public tab reads none (N-16) and agrees with the predicate given none.
     expect(answers).toEqual([false, false, true, true]);
   });
 });
@@ -663,11 +663,11 @@ describe('MagicTab — 10-facet posture + magic-free dormancy', () => {
 });
 
 describe('RumorsTab — the launch teaser (X-7b); the DM-truth sentence keeps its gate', () => {
-  it('with no rumor ledger: the pill and one paragraph; the DM sentence only on the owner view', () => {
+  it('with no rumor ledger: one paragraph, the mark ending it while the Realm is closed; the DM sentence only on the owner view', () => {
     useStore.__set({ auth: { tier: 'premium' }, campaigns: [], savedSettlements: [] });
     const priv = render(<RumorsTab settlement={{ id: 'quiet', name: 'Stillwater' }} saveId="quiet" />);
     const teaser = screen.getByTestId('rumors-teaser').textContent;
-    expect(teaser).toContain('Available at launch');
+    expect(teaser).toContain('Under development');
     expect(teaser).toContain('What Stillwater has heard from the rest of the realm, true or not, as the news reaches it.');
     const dm = 'Beside each telling, what the DM knows to be true.';
     expect(teaser).toContain(dm);
@@ -681,6 +681,6 @@ describe('RumorsTab — the launch teaser (X-7b); the DM-truth sentence keeps it
       expect(container.textContent).toContain('What Stillwater has heard');
       cleanup();
     }
-    expectAbsentWithAnchor(privText, 'the moment it happens', 'Available at launch', 'U3 contradiction');
+    expectAbsentWithAnchor(privText, 'the moment it happens', 'What Stillwater has heard', 'U3 contradiction');
   });
 });

@@ -3,7 +3,7 @@ import { VoicesAudience } from './primitives/CardVoice.jsx';
 import { FS, MUTED, SP, sans, swatch } from './theme.js';
 import { runTemplateNarrative } from '../generators/aiLayer';
 import { MapPin, Coins, Building2, Shield, Swords, Users, History, Package, CircleCheckBig, Compass, Cog, StickyNote, Sparkles, Drama, ScrollText, Clock } from 'lucide-react';
-import { useStore } from '../store/index.js';
+import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 import { isConfigured } from '../lib/supabase.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
 import LifecycleSpine from './primitives/LifecycleSpine.jsx';
@@ -298,7 +298,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // P142 / D-6 — Table View overlay state. The trigger lives on the Overview since the DM
   // Summary tab was removed (X-5; routed through renderTab's onOpenTableView); this reads
   // the pref reactively so the overlay mounts/unmounts on toggle.
-  const tableViewOpen = useStore(s => s.userPrefs?.tableViewOpen);
+  const [tableViewHeld, setTableViewHeld] = useState(() => !!(playerView || (readOnly && !saveId)) && !!useStore.getState().userPrefs?.tableViewOpen); const tableViewOpen = useStore(s => s.userPrefs?.tableViewOpen) && !tableViewHeld; // N-75: on a reader's page what stands open at opening is the page's own choice, then the reader's
   const setUserPref = useStore(s => s.setUserPref);
   const [activeTab, _setActiveTab] = useState('overview');
   // Analytics: how the next resolved tab came to be selected. A direct tab-strip
@@ -341,7 +341,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // Use store-based AI (credit-gated via edge function) when Supabase is configured,
   // fall back to the local template narrative engine for local dev
   const aiLoading = isConfigured ? storeAiLoading : localAiLoading;
-  const aiRegenerating = isConfigured ? storeAiRegenerating : false;
+  const aiRegenerating = isConfigured && !playerView && !(readOnly && !saveId) ? storeAiRegenerating : false; // N-16 point 4 (a): a reader's page draws no session of the store's
   const aiError = isConfigured ? storeAiError : localAiError;
   const displayProgress = isConfigured ? storeAiProgress : aiProgress;
 
@@ -449,7 +449,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const publicDossier = readOnly && !saveId;
   // THE VOICES' AUDIENCE (S-G1, the chair's ruling E28 point 12): the owner's own page hears the townspeople's quotes;
   // the shared page and the player view hear none. Given ONCE, here, with the record every card's slot reads.
-  const voicesCustomTraditions = useStore(s => s.customContent?.traditions);
+  const voicesCustomTraditions = useStore(shownCustomTraditions);
   const voicesAudience = React.useMemo(() => ({
     audience: !playerView && !publicDossier ? 'owner' : 'reader',
     settlement: rawSettlement,
@@ -709,7 +709,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       case 'traditions': return <TraditionsTab settlement={s} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
       // The Table View trigger moved here when the DM Summary tab, which carried it, was
       // removed (X-5). A first dossier opens with no teaching card (site defects T, 2026-12-06).
-      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={flag('tableView') ? () => useStore.getState().setUserPref?.('tableViewOpen', true) : undefined} />;
+      case 'overview':   return <OverviewTab settlement={s} narrativeNote={null} onNavigateTab={setActiveTab} publicDossier={publicDossier} playerView={playerView} worldState={owningWorldState} onOpenTableView={flag('tableView') ? () => { setTableViewHeld(false); useStore.getState().setUserPref?.('tableViewOpen', true); } : undefined} />;
       case 'economics':  return <EconomicsTab settlement={s} narrativeNote={null} saveId={saveId} publicDossier={publicDossier} playerView={playerView} />;
       case 'services':   return <ServicesTab services={s.availableServices} settlement={s} narrativeNote={null} publicDossier={publicDossier} playerView={playerView} />;
       case 'institutions': return <InstitutionsTab settlement={s} canAuthor={npcAuthoringAllowed} publicDossier={publicDossier} playerView={playerView} />;
@@ -825,7 +825,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // CROSS-SETTLEMENT FOCUS (INSPECTOR-ADDRESS-WEB, owner 2026-07-22): land a Realm
   // Inspector link on the right tab + card once this dossier mounts. Extracted to
   // a hook (keeps this file under its line ceiling); see useCrossSettlementFocus.
-  useCrossSettlementFocus({ focusedEntity, index: entityNav.index, allTabs, saveId, activeTab, setActiveTab });
+  useCrossSettlementFocus({ focusedEntity: playerView || publicDossier ? null : focusedEntity, index: entityNav.index, allTabs, saveId, activeTab, setActiveTab }); // N-55: a reader's page opens on its own choice and the reader's
 
   // Deferred null check (see comment near the top of this component).
   // All hooks are now committed; safe to early-exit.
@@ -963,7 +963,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               delta — grouped as ONE spacing-grouped column. Self-gates to nothing
               when no notice is present so it never paints an empty band above the
               hero content. (B1.) */}
-          <DossierSessionNotices
+          {!publicDossier && !playerView && <DossierSessionNotices /* N-16 point 4 (a): a reader's page draws no session of the store's */
             showNarrative={showNarrative}
             aiError={aiError}
             aiErrorIsCredits={aiErrorIsCredits}
@@ -973,7 +973,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             onDismissViolations={clearAiViolations}
             regenDelta={storeLastRegenerationDelta}
             onDismissRegenDelta={clearLastRegenerationDelta}
-          />
+          />}
           {/* Regenerate overlay — floats progress above the dimmed existing content */}
           {aiRegenerating && (
             <div

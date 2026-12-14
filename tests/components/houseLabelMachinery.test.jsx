@@ -79,7 +79,7 @@ describe('the one home: institutionHouseLabel', () => {
 describe('the NPC card names its house without the catalogue\'s count or gate', () => {
   test('resolved links: the guild\'s count and the parlour\'s gate leave the card line', () => {
     for (const [npc, label, machinery] of [[GUILDSMAN, 'Merchant guilds', /\(15-40\)/], [DREAMER, 'Dream parlors', /high magic/]]) {
-      const { getByTestId } = render(<Dossier settlement={SETTLEMENT}><NPCInlineCard npc={npc} /></Dossier>);
+      const { getByTestId } = render(<Dossier settlement={SETTLEMENT}><NPCInlineCard npc={npc} settlement={SETTLEMENT} /></Dossier>);
       const door = getByTestId('npc-institution-door');
       expect(door.textContent).toBe(label);
       expect(within(door).getByRole('button')).toBeTruthy();

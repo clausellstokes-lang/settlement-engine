@@ -52,6 +52,7 @@ export default function AccountAutoReloadPanel({ auth }) {
   const purchasesAreOpen = purchasesOpen();
   const [storedEnabled, setStoredEnabled] = useState(false);
   const [form, setForm] = useState(null);        // null = loading
+  const [loadFailed, setLoadFailed] = useState(false);
   const [status, setStatus] = useState({ thisMonthSpentCents: 0, openAttempt: null });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(null);
@@ -74,7 +75,8 @@ export default function AccountAutoReloadPanel({ auth }) {
         setStoredEnabled(Boolean(s.enabled));
         setStatus(st);
       } catch {
-        if (alive) setForm({ ...AUTO_RELOAD_DEFAULTS, capDollars: Math.round(AUTO_RELOAD_DEFAULTS.monthlyCapCents / 100) });
+        // RULED-8 AR6: a failed load says so; the defaults are not shown as if they were stored.
+        if (alive) setLoadFailed(true);
       }
     })();
     return () => { alive = false; };
@@ -113,14 +115,18 @@ export default function AccountAutoReloadPanel({ auth }) {
 
   return (
     <Section title="Automatic credit reload">
-      {form === null ? (
+      {loadFailed ? (
+        <div role="status" style={{ fontSize: FS.sm, color: MUTED, padding: `${SP.sm}px 0` }}>
+          Your auto-reload settings did not load. Reload the page to try again.
+        </div>
+      ) : form === null ? (
         <div style={{ fontSize: FS.sm, color: MUTED, padding: `${SP.sm}px 0` }}>Loading…</div>
       ) : (
         <div>
           <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5, margin: `0 0 ${SP.sm}px` }}>
-            When your balance falls below the threshold we top it back up to your target and charge
-            your saved card. Off by default. To save or change a card, buy a credit pack with the
-            &ldquo;save my card&rdquo; box checked, or use the billing portal above.
+            When your balance falls below the threshold, it is topped up to your target and your saved
+            card is charged. Off by default. To save or change a card, buy a credit pack with
+            &ldquo;Save my card&rdquo; checked.
           </p>
 
           <Row

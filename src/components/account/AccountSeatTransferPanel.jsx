@@ -271,20 +271,15 @@ export default function AccountSeatTransferPanel({ auth }) {
   // live/incoming case can sell their seat back whenever the buyback switch is lit.
   const buybackEligible = isFounder && !incoming && !outgoing;
 
+  // RULED-4 T-1 (G9): while the transfer switch is off the panel prints nothing; its two
+  // lines about transfers are cut (the owner's order of 2026-08-02 retires the flow). The
+  // switch is known only once the read returns, so nothing prints while it loads either.
+  // The buyback affordance keeps its own switch (§6.8) and renders nothing while it is off.
+  if (loading) return null;
+  if (!available) return buybackEligible ? <BuybackAffordance onDone={refresh} /> : null;
+
   return (
     <Section title="Founder seat transfer">
-      {loading ? (
-        <div style={{ fontSize: FS.sm, color: MUTED, padding: `${SP.sm}px 0` }}>Loading…</div>
-      ) : !available ? (
-        <>
-          {/* KEY-INERT: the transfer master switch is off. Show the promise, not controls. */}
-          <p style={{ fontSize: FS.sm, color: BODY, lineHeight: 1.6, margin: `${SP.xs}px 0 0` }}>
-            Founder seats can change hands through the official transfer process. Transfers
-            are coming under the published terms.
-          </p>
-          {buybackEligible && <BuybackAffordance onDone={refresh} />}
-        </>
-      ) : (
         <div>
           {/* ── Incoming: a nominee with a pending invitation ── */}
           {incoming && (
@@ -445,7 +440,6 @@ export default function AccountSeatTransferPanel({ auth }) {
           {error && <Note tone="danger">{error}</Note>}
           {notice && <Note tone="success">{notice}</Note>}
         </div>
-      )}
     </Section>
   );
 }

@@ -69,7 +69,7 @@ describe('Account Messages reader', () => {
     await waitFor(() => expect(service.markOperatorMessageRead).toHaveBeenCalledWith('direct-1'));
     await waitFor(() => expect(screen.getByLabelText('Unread probe').textContent).toBe('0'));
 
-    fireEvent.click(screen.getByRole('button', { name: /Reply via Feedback & support/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^Reply in Customer Support$/i }));
     expect(onReply).toHaveBeenCalledWith(expect.objectContaining({ id: 'direct-1', kind: 'direct' }));
   });
 

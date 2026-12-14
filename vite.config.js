@@ -368,6 +368,18 @@ export const ENGINE_SHARED_DOMAIN_EXCISIONS = [
   // @guarded-by tests/build/engineChunkLazy.test.js (KINDS-1 K1: the excision's row, the pinned chunk, no
   //   densityCreateBoundary -> engine edge).
   '/src/domain/trouble/troubleLaw.js',
+  // JOIN CURES 1 unit 1 (2026-12-13; the nineteenth chair's N-66 point 3: A FIRST PAGE THAT READS NO SUPPLY TABLE LOADS
+  // NONE). The four readers of the supply tables leave EAGER engine-core. NO first-paint module reaches any of them: their
+  // importers outside src/domain/supply/ are the generators assembleInstitutions, cascadeGenerator, factionCorrelation
+  // and economy/supplyAtSeam (lazy `engine`) and display/tradeListDisplay.js (lazy). They rode engine-core only because
+  // ESD seeds every domain module a generator imports, and the derived EAGER_DATA rule then filed data/supplyGoods.js and
+  // data/supplyRecipes.js into the eager `data` chunk (first paint +206,587 B raw at the fifth join). Excised, the
+  // tables return to `data-lazy` by that rule. Placement only: births byte-equal.
+  // @guarded-by tests/build/supplyTablesLazy.test.js.
+  '/src/domain/supply/depositWithholding.js',
+  '/src/domain/supply/supplyTownInputs.js',
+  '/src/domain/supply/supplyLaws.js',
+  '/src/domain/supply/supplyAccount.js',
 ];
 // FIRSTPAINT-2 (LANDING-6, 2026-11-05; the chair's ruling on vendorPdfLazy x4, "a cure, not a rise"). The rung-1
 // window's lanes (CRISIS, the coherence findings of TRUTH / SELF-VOUCH / F1 / F3 / F9 / F10, PLACE-NOT-TIER's sea

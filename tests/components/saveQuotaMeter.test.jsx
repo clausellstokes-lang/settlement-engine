@@ -58,7 +58,8 @@ describe('SaveQuotaMeter — tier states', () => {
     const label = screen.getByTestId('quota-label').textContent || '';
     expect(label).toMatch(/Sign in free/i);
     expect(label).toContain(`save up to ${FREE_SAVE_LIMIT} settlements`);
-    expect(label).toMatch(/keep them across sessions/i);
+    // RULED-7 V2: the line ends at the cap.
+    expect(label).toBe(`Sign in free to save up to ${FREE_SAVE_LIMIT} settlements.`);
     // anchored: the two assertions above prove the label is the live anon line AND already carries the free cap, so a missing 0 cannot mean a vanished label
     expect(label).not.toMatch(/\b0\b/);
     expect(screen.queryByTestId('quota-bar')).toBeNull();

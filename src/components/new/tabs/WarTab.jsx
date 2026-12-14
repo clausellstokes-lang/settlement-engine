@@ -56,6 +56,8 @@ import { faithPanelModel } from '../../settlement/faithPanelModel.js';
 import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
 import useIsMobile from '../../../hooks/useIsMobile.js';
 import AvailableAtLaunchPill from '../../primitives/AvailableAtLaunchPill.jsx';
+import UnderDevelopmentMark from '../../UnderDevelopmentMark.jsx';
+import { DOOR, doorClosed } from '../../../lib/underDevelopment.js';
 // THE WAR & FAITH DESK, drawn through its one gated call site (WarFaithDesk.jsx). This tab
 // does NOT call the desk itself: `warFaith` is one corpus leaf spanning two tabs, and the
 // mount walker admits exactly one caller per desk so the public-dossier gate stays in one
@@ -118,11 +120,16 @@ export function martialCrisisBanners(settlement) {
  */
 function WarLaunchTeaser({ name }) {
   const mobile = useIsMobile();
+  // THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (a)): while the Realm
+  // is closed the pill is not drawn and the mark ends the paragraph; the paragraph then keeps
+  // no gap for the pill. Opened, the teaser is as before.
+  const realmClosed = doorClosed(DOOR.REALM);
   return (
     <div data-testid="war-teaser" style={{ background: CARD, border: `1px solid ${BORDER}`, padding: '14px 16px', ...FLUSH }}>
-      <AvailableAtLaunchPill />
-      <p style={{ margin: '8px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.sm, mobile), lineHeight: 1.6 }}>
+      {!realmClosed && <AvailableAtLaunchPill />}
+      <p style={{ margin: realmClosed ? 0 : '8px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.sm, mobile), lineHeight: 1.6 }}>
         {`From here you raise ${name}'s troops, send them out, call them home, and read what they report back.`}
+        <UnderDevelopmentMark doors={DOOR.REALM} />
       </p>
     </div>
   );
@@ -582,7 +589,7 @@ export default function WarTab({ settlement, saveId = null, playerView = false, 
   const sid = saveId != null ? String(saveId)
     : (settlement?.id != null ? String(settlement.id) : null);
 
-  const campaigns = useStore(s => s.campaigns);
+  const campaigns = useStore(s => (playerView || publicDossier ? null : s.campaigns)); // N-16: a reader's page reads no campaign of the store's
   const savedSettlements = useStore(s => s.savedSettlements);
   // The DM truth reveal (the includeGroundTruth convention, RumorsTab verbatim): the VIEW
   // and the DATA, never the tier — never on the player view, never on a public/shared dossier.

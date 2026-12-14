@@ -346,7 +346,7 @@ export default function CompendiumPanel({ config, standalone=false, routeEntry, 
       <>
         <CompendiumGlobalSearch onSelect={handleGlobalSelect} />
         <div style={{ padding:'14px', background:CARD }}>
-          <CompendiumHubGrid sections={SECTIONS} customCount={customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
+          <CompendiumHubGrid sections={SECTIONS} customCount={doorClosed(DOOR.CUSTOM_CONTENT) ? 0 : customContentCount} launchLocked={!purchasesOpen()} onOpen={(s) => openSection(tabForSectionSlug(s))} />
         </div>
       </>
     );

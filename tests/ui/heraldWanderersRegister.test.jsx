@@ -338,7 +338,9 @@ describe('W-H4 — the dossier unaffiliates section', () => {
     const { campaign } = campaignWithWanderer();
     storeState.campaigns = [campaign];
     render(<UnaffiliatesSection saveId="sav_thorn" playerView />);
-    expect(screen.getAllByTestId('unaffiliate-row')).toHaveLength(1);
+    // N-16: a reader's page draws nothing the record does not carry: no section and no row
+    expect(screen.queryByTestId('dossier-unaffiliates')).toBeNull();
+    expect(screen.queryAllByTestId('unaffiliate-row')).toHaveLength(0);
     expect(screen.queryByTestId('unaffiliate-dm-line')).toBeNull();
   });
 });
@@ -413,7 +415,7 @@ describe('W-H4 — the advertised undo is REACHABLE (the dead-op wiring half)', 
     // …and never on a player dossier, the same audience rule the verbs follow.
     cleanup();
     render(<UnaffiliatesSection saveId="sav_thorn" playerView />);
-    expect(screen.getAllByTestId('unaffiliate-row')).toHaveLength(1);
+    expect(screen.queryAllByTestId('unaffiliate-row')).toHaveLength(0); // N-16: a reader's page draws nothing the record does not carry
     expect(screen.queryByTestId('wanderer-undo')).toBeNull();
   });
 });

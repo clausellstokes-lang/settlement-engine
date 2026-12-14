@@ -17,8 +17,6 @@ import { useMemo } from 'react';
 import { useStore } from '../../store/index.js';
 import { buildRegistry } from '../../lib/customRegistry.js';
 import { customContentMayDraw } from '../../lib/customContentDraw.js';
-import {
-  GOLD_TXT, GOLD_BG, INK, BODY, MUTED, BORDER, CARD, CARD_HDR, sans, serif_, FS, SP } from '../theme.js';
 
 /** Title-case a config enum value; collapse any `random*` value to "Random". */
 function humanize(v) {
@@ -178,43 +176,30 @@ export default function WizardCloseout() {
     institutionToggles, servicesToggles, goodsToggles, campaignName, deityName,
   });
 
+  // ON THE SHEET (SITE-PAGE CREATE V, section (f)): the close-out is a section of Create's working sheet, as the
+  // constraints' section is: the grammar's h2 ("Your settings", where a tinted band carried it in capitals), the focal
+  // line in the sheet's serif, its quieter lines the grammar's help lines, the six facts a plain row of label and value.
+  // No card edge, band, ground, chip box or gold ink; nothing under 14 px. "Forge a draft" below stays the one gold
+  // action. Every word and the group's name are today's.
+  // @enforced-by tests/components/createFormFrame.test.jsx
   return (
-    <div
-      role="group"
-      aria-label="Configuration summary"
-      style={{
-        border: `1px solid ${BORDER}`,
-        overflow: 'hidden', marginBottom: SP.sm,
-        background: CARD,
-        // Subordinate to the Generate button below; border + header tint fence
-        // it without a shadow that would over-elevate a review card (P5).
-      }}
-    >
-      <div style={{
-        padding: `${SP.sm + 1}px ${SP.lg}px`, background: CARD_HDR,
-        borderBottom: `1px solid ${BORDER}`,
-      }}>
-        {/* Keyword-first eyebrow demoted; the readiness verb is chrome, not the
-            scannable content. */}
-        <span style={{ fontSize: FS.sm, color: BODY, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-          Your settings
-        </span>
-      </div>
+    <section role="group" aria-label="Configuration summary" className="cr-section cr-closeout">
+      <h2>Your settings</h2>
 
-      <div style={{ padding: `${SP.md}px ${SP.lg}px`, fontFamily: sans }}>
+      <div>
         {/* FOCAL line — the delta from a default roll (P3/P6). What the GM
             deliberately steered is the largest, boldest, top-most fact; the
-            baseline enum chips below are the secondary verification row. When
+            baseline facts below are the secondary verification row. When
             nothing deviates, the headline says so outright. */}
         {summary.procedural ? (
-          <div style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 700, color: INK, lineHeight: 1.3 }}>
+          <div className="cr-closeout-focal">
             Fully procedural
-            <span style={{ display: 'block', fontFamily: sans, fontSize: FS.sm, fontWeight: 400, color: BODY, marginTop: 2 }}>
+            <span className="cr-closeout-sub">
               The simulator decides everything. Steer it with the controls above.
             </span>
           </div>
         ) : (
-          <div style={{ fontFamily: serif_, fontSize: FS.lg, fontWeight: 700, color: INK, lineHeight: 1.35 }}>
+          <div className="cr-closeout-focal">
             {summary.emphasis && (
               <span>{summary.emphasis.join(' · ')}-led</span>
             )}
@@ -222,36 +207,31 @@ export default function WizardCloseout() {
               <span>{summary.emphasis ? ', ' : ''}{summary.constraintParts.join(' · ')}</span>
             )}
             {summary.place && (
-              <span style={{ display: 'block', fontFamily: sans, fontSize: FS.sm, fontWeight: 600, color: GOLD_TXT, marginTop: 2 }}>
+              <span className="cr-closeout-sub cr-closeout-place">
                 Placed in {summary.place}
               </span>
             )}
             {!summary.emphasis && summary.constraintParts.length === 0 && !summary.place && (
               // Deviated only via non-default enum picks (e.g. a fixed Tier);
-              // those are the chips below — name the steering plainly here.
-              <span style={{ fontFamily: sans, fontSize: FS.sm, fontWeight: 400, color: BODY }}>
+              // those are the facts below: name the steering plainly here.
+              <span className="cr-closeout-sub cr-closeout-inline">
                 Forging from your chosen foundations below.
               </span>
             )}
           </div>
         )}
 
-        {/* Secondary verification row — the baseline enums, demoted to quiet
-            chips beneath the focal delta. */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: SP.xs, marginTop: SP.sm }}>
+        {/* Secondary verification row: the baseline enums, each its label and
+            its value, beneath the focal delta. */}
+        <div className="cr-facts">
           {summary.facts.map(f => (
-            <span key={f.label} style={{
-              display: 'inline-flex', alignItems: 'baseline', gap: 5,
-              padding: '3px 10px', background: GOLD_BG,
-              border: `1px solid ${BORDER}`,
-              fontSize: FS.xs,
-            }}>
-              <span style={{ color: MUTED, fontWeight: 600 }}>{f.label}</span>
-              <span style={{ color: INK, fontWeight: 700 }}>{f.value}</span>
+            <span key={f.label} className="cr-fact">
+              <span className="cr-fact-label">{f.label}</span>
+              <span className="cr-fact-value">{f.value}</span>
             </span>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

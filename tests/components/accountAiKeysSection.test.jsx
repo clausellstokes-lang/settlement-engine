@@ -125,7 +125,8 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
   it('states the caps enforcement + no-charge boundary in-UI', async () => {
     api.status = [];
     render(<AccountAiKeysSection />);
-    await waitFor(() => screen.getByText(/enforced at the edge/i));
+    // RULED-8 AK14: the line names what the caps and the pause apply to.
+    await waitFor(() => screen.getByText(/Caps and the pause apply to Surveyor/i));
     expect(screen.getByText(/nothing is charged/i)).toBeTruthy();
   });
 
@@ -144,7 +145,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     api.status = healthyRow();
     render(<AccountAiKeysSection />);
     await waitFor(() => screen.getByText(/Model capability/));
-    const button = screen.getByRole('button', { name: /run capability probe/i });
+    const button = screen.getByRole('button', { name: /run the capability check/i });
     expect(button.disabled).toBe(false);
     expect(screen.getByText(/has not run a capability check yet/i)).toBeTruthy();
     // the honest boundary: no credits, but the provider does charge
@@ -160,7 +161,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
       return { ok: true, tier: 'journeyman', passes: 2, model: 'claude-haiku-4-5', tasks: [] };
     });
     render(<AccountAiKeysSection />);
-    fireEvent.click(await screen.findByRole('button', { name: /run capability probe/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /run the capability check/i }));
 
     await waitFor(() => expect(api.probeByokKey).toHaveBeenCalledWith('anthropic'));
     await waitFor(() => screen.getByText('Journeyman'));
@@ -174,7 +175,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
     api.status = [{ provider: 'anthropic', has_key: true, health: 'unverified', last_verified_at: null, last_checked_at: null, last_error_class: null }];
     render(<AccountAiKeysSection />);
     await waitFor(() => screen.getByText(/Model capability/));
-    expect(screen.getByRole('button', { name: /run capability probe/i }).disabled).toBe(true);
+    expect(screen.getByRole('button', { name: /run the capability check/i }).disabled).toBe(true);
     expect(screen.getByText(/Verify this key first/i)).toBeTruthy();
   });
 
@@ -185,7 +186,7 @@ describe('AccountAiKeysSection — BYOK management surface (#29)', () => {
       message: 'Your provider key is out of credit, so nothing was charged.',
     }));
     render(<AccountAiKeysSection />);
-    fireEvent.click(await screen.findByRole('button', { name: /run capability probe/i }));
+    fireEvent.click(await screen.findByRole('button', { name: /run the capability check/i }));
     await waitFor(() => screen.getByText(/out of credit, so nothing was charged/i));
     expect(screen.queryByText('Journeyman')).toBeNull();
     expect(screen.queryByText('Scout')).toBeNull();

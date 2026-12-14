@@ -257,6 +257,8 @@ const RUIN_AGNOSTIC_EXEMPT = Object.freeze({
   // exactly the stale state that arm exists to forbid.
   'src/domain/display/visibilityAudit.js': 'display/audit — covert-dossier impairment read',
   'src/domain/display/impairedListShown.js': 'name-lookup/display — BAR7-CARDS item 3 (2026-11-17; RULED EXEMPT BY THE CHAIR after the landing at a44495b59): impairedListMarked finds the roster row of each house the record\'s Outlook list NAMES, only to ask the mark leaf (crisisStoppedRow.js :: rowMarkText) for its mark; a ruined house takes no mark and falls out of the list. It sums nothing and credits no institution with capacity. Routing it through liveInstitutions() would KEEP a ruined house\'s name (a name the roster does not hold is kept), the opposite of a filter. The helper stood unscanned in ViabilityTab.jsx (a component file) before it moved to this leaf.',
+  // JOIN CURES 2 (the nineteenth chair's N-96 (c), 2026-12-13; SIGNED with the pin 120 -> 121 below).
+  'src/domain/supply/supplyTownInputs.js': 'birth seam only (RULED EXEMPT BY THE CHAIR, N-96 (c)): no product site imports it and no house is ruined at a birth\'s seam; on a lived town the ruin filter is owed before it is wired',
 });
 
 /**
@@ -572,7 +574,10 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // src/domain/display/playersFeedAtRest.js :: playersFeedAtRest's roster read (housesOf: the owner's houses, ruined or standing,
     // for the withholding lookup), EXEMPT above (its row came with the lane at 4715add8d; the lane's base was already red on this
     // pin, so its own gate could not see the move). Read from this arm's own failure message ("expected 120 to be 119").
-    expect(readers.length).toBe(120);
+    // JOIN CURES 2 (2026-12-13, the nineteenth chair's N-96 (c), SIGNED): 120 -> 121, src/domain/supply/supplyTownInputs.js (the
+    // supply account's adapter, through the trunk at the fifth join), EXEMPT above (birth seam only). Read from this arm's own
+    // failure at the join's tip ("expected 121 to be 120").
+    expect(readers.length).toBe(121);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

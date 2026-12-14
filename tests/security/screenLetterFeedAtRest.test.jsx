@@ -23,6 +23,10 @@ import { ensureRegionalGraph } from '../../src/domain/region/index.js';
 
 /** The store the screen reads; each render sets it. `leaf` switches the players' feed leaf: 'real', or 'empty' (returns nothing). */
 const H = vi.hoisted(() => ({ state: /** @type {any} */ (null), leaf: 'real', calls: 0 }));
+// This file reads the DM Screen's letter, which shows only while the Realm is open (the
+// census row D10); opened by the one helper (tests/helpers/openDoors.js), the Realm door only.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 vi.mock('../../src/store/index.js', () => {
   function useStore(selector) { return selector(H.state); }
   useStore.getState = () => H.state;

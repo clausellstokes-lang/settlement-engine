@@ -34,7 +34,7 @@ export default function SessionEvictedBanner() {
       }}
     >
       <span>
-        Signed out because your account signed in on another device. Your work is saved.
+        Signed out because your account signed in on another device. Your work on this page is kept.
         Sign in again to continue.
       </span>
       <span style={{ flexShrink: 0 }}>

@@ -392,6 +392,8 @@ export const ARM1_INSTRUMENTS = Object.freeze({
   'src/domain/facts/factLayers.js': Object.freeze({ hits: 3, strips: 0, reason: 'the layer table (W2-A-LEAVES): its leaves\' doc strings, read by its walker and no printing file' }),
   // the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2)
   'src/data/people/goalSecretRefusals.js': Object.freeze({ hits: 21, strips: 0, reason: 'the closed list of venal secrets (GOALS-1/2): a matcher, never printed; its texts are copies of live pool lines, pinned by the parity arm "(i) PARITY: every text of the closed list is a live secret line of its source pool; a text no pool holds reds" (tests/data/goalSecretRefusals.test.js); the chair\'s ruling of 2026-11-20 16:04 UTC' }),
+  // the eighteenth chair's ruling, E-100 (SUPPLY 2, unit W, 2026-12-12): the supply program's closed table of goods
+  'src/data/supplyGoods.js': Object.freeze({ hits: 11, strips: 0, reason: 'the closed table of goods (the supply program): its names are join keys to names today\'s tables already hold, read by the supply account and by no printing file' }),
 });
 
 /** Is this literal one of ARM1_NOT_PRINTED's sites? @param {string} rel @param {any} node */

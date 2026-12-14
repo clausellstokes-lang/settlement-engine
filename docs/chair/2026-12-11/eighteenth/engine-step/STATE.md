@@ -1,0 +1,541 @@
+# ENGINE STEP 5
+
+`git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458`, a strict ancestor of the expected tip `07f4e264dc7043758f8424369c29f91f11698a58` (31 behind, nothing ahead, clean; the clone shallow, deepened first): the lane fetched by its explicit refspec, fast-forwarded with --ff-only, HEAD equal to the expected tip letter for letter.
+
+A builder seat of the eighteenth chair, the engine step's fifth sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-5.txt` on the record at `3459bb5bb8` (its first paragraph ends "written 22:14 UTC on 2026-12-12)"). The seating message of 22:17 UTC is held. Every time below is from `date -u`.
+
+## THE BASE (sent to the chair at 22:42 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `07f4e264dc`, fast-forwarded to it (above), clean |
+| Account's lane by name | `a62f60a763`, already an ancestor of HEAD: a merge brings nothing, none made |
+| The 19 gate files and `tests/joins/supplyPrintedNames.test.js` (the five supply files within) | 930 of 930 |
+| Push gates | ratchet 167 (ceiling 167); strict 1113 (ceiling 1113); lint 0 errors (40 warnings) |
+| presumptionClasses; presumedThings | green; green |
+| writerReach | red 9 of 52; by the report door judged 12,835, DARK 1,412; the 22 red identities exactly THE WALKERS' REDS SIGNED BY THE CHAIR (ENGINE STEP 3's section), letter for letter, and no more |
+| observedShapeReaders | red 5, the signed set |
+| The 23 named files in one run (a clean worktree at the tip, outside the repository) | 46 failed of 450 in 17 files: ENGINE STEP 4's base set exactly. Green: presumptionClasses, presumedThings, tradeListWriters, generatorVersionRelease, goldenViewModel, dataFlowContract. No other red |
+
+## UNIT 3: THE GOODS' BUCKETS WITH THE CATALOGUE COLUMN (BUILT; SIGNED BY THE CHAIR AT 23:23 UTC; written 23:18 UTC)
+
+THE TABLE `src/data/goodBuckets.js` (new, closed, one row a good, keyed by the goods' table's key): `bucket`, one of the catalogue's ten categories or a tag of its own (`GOOD_BUCKET_TAGS`: `condition`, `people`, each for the chair's word); `catalogueId`, the catalogue's own id or null; `between`, the other bucket where a good stood between two. No row takes "other". Neither the catalogue's file nor the goods' table's file is edited. THE BAND: `tradeListDisplay.js :: luxuryRowOf`: an entry that names a good (the laws' `goodsOfListName`, its trade mark struck) carries the band where ONE of its goods is a luxury by the table; an entry that names none keeps today's label match (`LUXURY_CLASS`). `tradeListDeclarations.js` exports `LUXURY_BAND`, that word alone. THE TEST `tests/joins/goodBuckets.test.js` (13 cases: closed, buckets, ids held to the catalogue, the rulings' goods, the band's arm).
+
+| Step | Read |
+|---|---|
+| Red first (a worktree at the tip with the table and the test, the band unchanged) | red 2 of 13: the band's two cases where old and new differ ("Cut gems" not banded; "Dyed cloth" banded) |
+| Green | 13 of 13 |
+| PLANT 1 | the band read by label again: red 2; restored, sha256 `7d65afca...` equal |
+| PLANT 2 | spices `food`, copper ore's id `copper`: red 4; restored, sha256 `3e66ed48...` equal |
+| THE PROOF (`tools/u5-buckets.mjs`, `data/u5-buckets.md`) | the table whole (214 goods: arcane 11, condition 14, finished_good 48, food 34, fuel 5, luxury 15, military 7, people 1, raw_material 51, service 19, transport 9; 124 with no catalogue id); the 36 rows: 3 move (Dyed cloth, Gem appraisal, camel_herds), 9 name no good and keep the label; 7 goods whose bucket differs from their entry's category; 55 goods between two buckets |
+| Luxury over the 720 (each tree's own births and reader) | banded entries 449 to 547, in 98 towns; PRINTED LISTS MOVED IN 0 TOWNS (every new banded entry stands in a village or above); `r2r-town-0`: none banded, both trees |
+| THE FIELD PROOF (`tools/field-proof.mjs`, `data/u5-field-proof.md`) | 0 towns, 0 fields (history and goals read the display at birth; nothing moved) |
+| The hook's ratchet (first push refused, nothing landed) | `luxuryRowOf`'s JSDoc return named `needs` required where the label rows carry it optional: +1 type error in `tradeListDisplay.js`. Widened to `needs?`, a type alone; the arm green again |
+
+FIVE GOODS PLACED BY MEASURE (named): a first draft put incense, recovered artefacts, rare texts, hunting trophies and precious metals in luxury; the display's own tests and the 720 showed a hamlet's shrine incense (dp-hamlet-82, Ringworth), a thorp's ruin finds (Knockwell) and six hamlets' bullion from their veins withheld. Each now sits in finished_good or raw_material, luxury named as its other bucket.
+
+THE HOLDER, MOVED WITH THE RULED CHANGE (the chair, 23:23 UTC, point 4): `tests/domain/display/tradeListDisplay.test.js` "a thorp and a hamlet print no luxury import", its thorp and hamlet lines. BEFORE: `['Salt', 'Grain']`; AFTER: `['Salt', 'camel_herds', 'Grain']` (camel herds name the good camels, a transport, off the band). No other pin moves.
+
+THE DISPLAY'S READERS (54 test files that import it, and the layer guard): base 4 reds (printedTradeListsRoute, vendorPdfLazy, tailDefeconCatalogueCommodities, safetyReaderBytes), the same 4 here and the holder above; no other.
+
+## THE STOP AT THE WALKER (sent before 23:22 UTC with unit 3's proof; RULED AT 23:23 UTC, BELOW. Unit 3 `b2f133ba9` is pushed with this STATE, on the environment's stop hook, so nothing is lost; the push is not a reading of the STOP)
+
+`luxuryRowOf` imports `goodsOfListName` from `supply/supplyLaws.js`, which brings the account into a counting surface's reach. writerReach stays red 9 of 52 (its case titles equal to the base's by md5) but two identities move: `factionWants on economicState` leaves the DARK list (now lit), and `because on plan`, a banked member, is now LIT-NAME, a new "STALE bank member" red. Judged 12,835 equal; DARK 1,412 to 1,410; LIT-NAME 10,713 to 10,715. Folding it out needs `--write`, a register write no seat makes. Unit 2's keyed readers will import the same function. observedShapeReaders: its five failure titles equal to the base's (md5).
+
+## THE CHAIR'S RULING OF 23:23 UTC, HELD (written 23:29 UTC)
+
+(1) THE STOP RULED: both writerReach moves SIGNED, toward lit and nothing dark: `factionWants on economicState` leaves the DARK list (old: DARK and unregistered; new: lit); `because on plan` leaves the bank (old: banked; new: read by name, LIT-NAME); DARK 1,412 to 1,410; judged 12,835 equal. The register write (`--write`) granted for this unit's commit alone, on three conditions (the register's diff exactly those two removed, nothing added; writerReach's red set after it equal to the base's 9 of 52 by the titles' md5; both identities named old beside new). From then the new list is held. Unit 2's (b) and (c): a move toward lit alone takes the chair's signing the same way; a move toward DARK, or a new bank member, is a STOP; no register write ahead of a move. (2) `condition` ACCEPTED (needs and access, not goods; no reader that prints or counts goods takes them); `people` ACCEPTED for its one row, named in every pushed file by its id `enslaved_people` alone (the proof table's name cell now says so, and its tool). (3) The 55 between and the 7 that differ ACCEPTED as measured. (4) The holder moves, named before and after (above). (5) The five goods out of luxury and the band's 449 to 547 in 98 towns ACCEPTED; both proof files committed under `data/`. (6) Go on: commit, push, the sha, then unit 2.
+
+THE REGISTER WRITE WAS NOT MADE. `node scripts/check-writer-reach.mjs --write` was REFUSED BY THIS SEAT'S OWN PERMISSION CHECK (its reason: undermining oversight); by COMMON point 1 that refusal stands and nothing was tried in its place. By reading the script, the write could not meet condition one in any case: it rebuilds the whole baseline (all nine stale members folded out, not one) and refuses outright while any dark identity is unbanked (the 13 signed of unit 2 are). So the baseline is unedited, and until a register write lands as its own commit (the chair, 23:28 UTC) THE LANE CARRIES `because on plan`, a STALE bank member, AS A KNOWN RED inside writerReach's 9 failing cases, and THE LIST HELD FROM NOW is the signed list with `factionWants on economicState` out and `because on plan` (STALE) in: 22 identities.
+
+THE CLOSE'S GATES (this tree, the holder moved): the 54 files that import `tradeListDisplay.js` and the layer guard: 4 failed of 55 files, EXACTLY the base's four (printedTradeListsRoute, vendorPdfLazy, tailDefeconCatalogueCommodities, safetyReaderBytes), the holder green. The 19 gate files, `supplyPrintedNames`, `goodBuckets` and the four walkers: 1,089 passed, 14 failed, exactly writerReach 9 and observedShapeReaders 5, each file's failure titles equal to the base's by md5; writerReach by the report door judged 12,835, DARK 1,410, its 22 identities equal to THE LIST HELD FROM NOW.
+
+## RESUME PLAN (ENGINE STEP 5, AT ITS CLOSE; written 23:29 UTC; a successor starts here alone)
+
+ENGINE STEP 5 CLOSES AT ITS LINE: about 235,000 by its own estimate at unit 3's push; unit 2 (three commits, three field proofs over the 720, the golden rows, one signing message) is estimated at 150,000, and the sum passes the 350,000 line, so by the start file's rule it is not started. Read COMMON, the successor's start file, this section whole, ENGINE STEP 4's section (THE CHAIR'S MESSAGES OF 21:18 AND 22:06 UTC, HELD) and ENGINE STEP 3's (THE WALKERS' REDS SIGNED BY THE CHAIR, amended by the ruling above), and the record from E-141 to its end. `npm ci`. Worktrees outside the repository with `node_modules` linked; push only from the repository's own checkout. Never write a file a running proof reads.
+
+PUSHED BY THIS SEAT: unit 3 (`b2f133ba9`, its type line `934f2b49d6`, and the close with the holder's move, the proof's id-only row and this STATE). NOTHING UNPUSHED. Unit 3 is SIGNED (23:23 UTC); the register write is owed to no one (refused, above).
+
+NEXT, IN THE CHAIR'S ORDER OF 22:06 UTC: 2, THE READERS KEYED, three commits, each red first with a plant, all three for signing in one message: (a) `region/goodsCatalog.js :: normalizeGood` reads `GOOD_BUCKETS[k].catalogueId` for an entry naming a good (the catalogue's file is not edited: the read goes in a caller or a wrapper; measure where `normalizeGood` is called first). NOTE for the chair's eye: where a good has no id the ruling reads its printed name as a name is read today, and the catalogue's fuzzy match gives some printed names an id anyway ("Herbs" to arcane_reagents; "Ash wood" to fuel); show those beside the table's none. (b) `houseInputAtHand.js :: housesShortOf`, `housesOnSpentGround`, `importsBring`, and `resourceGenerator.js :: importsBroughtAtBirth` read through `goodsOfListName` first and compare keys. (c) `needNotBroughtIn.js :: needListOf`'s stock test and `readerBattery.js :: recordHoldsGood` read keyed. Each commit's field proof on today's lists over the 720, old read beside keyed (`u4-readers.mjs` turned to it), the links, the world pulse's figures, the golden rows (`tools/golden-rows.mjs`), and writerReach's identities by the report door old beside new: a move toward lit alone is signed as at 23:23 UTC; a move toward DARK or a new bank member is a STOP; no register write ahead of a move. 3, then unit 3b.
+
+EVERY PUSH: the 19 gate files, `supplyPrintedNames`, `goodBuckets`, the four walkers by name (writerReach red 9 of 52, case titles' md5 equal to the base's, its identities by the report door equal to THE LIST HELD FROM NOW above; observedShapeReaders the signed five), ratchet 167, strict 1113, lint 0 errors.
+
+# ENGINE STEP 4
+
+`git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458`, a strict ancestor of the expected tip `127783f213bd552ac95a30d716f714c1f5285afb` (28 behind, nothing ahead, clean): the lane fetched by its explicit refspec, fast-forwarded with --ff-only, HEAD equal to the expected tip letter for letter.
+
+A builder seat of the eighteenth chair, the engine step's fourth sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-4.txt` on the record at `2bea3f25f8` (its first paragraph ends "written 20:57 UTC on 2026-12-12)"). The seating message of 21:01 UTC is held. Every time below is from `date -u`. Written 21:46 UTC on 2026-12-12.
+
+## THE BASE (sent to the chair at 21:30 UTC; it asked nothing)
+
+| Item | Read |
+|---|---|
+| Lane by name | `127783f213`, fast-forwarded to it (above), clean |
+| Account's lane by name | `a62f60a763`, already an ancestor of HEAD: a merge brings nothing, none made |
+| The five supply files | 752 of 752 |
+| The 19 gate files and `tests/joins/supplyPrintedNames.test.js` | 930 of 930 (927 and 3) |
+| Push gates | ratchet 167 (ceiling 167); strict 1113 (ceiling 1113); lint 0 errors (40 warnings) |
+| presumptionClasses; presumedThings | green 17 of 17; green |
+| writerReach | red 9 of 52; by the report door judged 12,835, DARK 1,412, the red identities exactly THE WALKERS' REDS SIGNED BY THE CHAIR (ENGINE STEP 3's section), letter for letter, and no more |
+| observedShapeReaders | red 5, the signed set |
+| The 23 named files in one run | 46 failed of 450 in 17 files: ENGINE STEP 3's named set with presumedThings cured. Green: presumptionClasses, presumedThings, tradeListWriters, generatorVersionRelease, goldenViewModel, dataFlowContract. No other red |
+
+## UNIT 1: THE FIREWOOD WORD (E-136 point 4 (a); BUILT, the commit after this line, FOR THE CHAIR'S SIGNING)
+
+`src/domain/facts/chainWorking.js :: WORKED_BY_HOUSE`, the charcoal burner's entry: its `brought` test (read by `houseWorksGood`) takes "firewood" beside timber, wood and lumber, and its cause names the ruling. `\bwood\b` never met "Firewood" (no word boundary inside the word), so the good's written name read as no bought wood where today's label "Fuel wood" did.
+
+| Step | Read |
+|---|---|
+| The arm (`tests/domain/facts/charcoalBurnerWorksTheTimber.test.js`, the unit case): a burner on a live forest with "Firewood" brought in does not work the timber; and with "Fuel wood" | RED at the base on "firewood bought, by its written name" alone (expected true to be false); then green |
+| Green | the arm, `chainWorking`, the apothecary's and the trade's leaf tests, `gapLineReadsChainLeaf`, `faultsNeed`, presumedThings, presumptionClasses: 88 of 88 |
+| PLANT | the test without the word: the arm red on the same case; restored, sha256 `22b2af22...` equal |
+| THE FIELD PROOF (`tools/field-proof.mjs`, `127783f213` beside this tree; `data/u4-firewood-field-proof.md`) | 0 towns, 0 fields over the 720 |
+| What the leaf answers (`tools/u4-firewood.mjs`, `data/u4-firewood.md`) | no birth today holds an import the burner meets only by the word (0 of 720), so no town and no printed line moves today. The word keeps the burner's meaning for 3b, where the written list names the good "Firewood" |
+| Gates | the 19 gate files, `supplyPrintedNames`, the arm and the four walkers by name: 1,092 tests, 14 failed, exactly writerReach 9 and observedShapeReaders 5; writerReach's identities by the report door equal to the base's letter for letter (judged 12,835, DARK 1,412); observedShapeReaders' five failure titles equal to the base's (md5) |
+
+FOR THE CHAIR'S SIGNING: the word, its 0 towns and 0 fields today.
+
+PUSHED `271eaadee` (the hook ran, exit 0: ratchet 167, strict 1113, lint 0 errors).
+
+## UNIT 2: THE REMAINING MEASURE, AND A STOP (nothing of the product changed; written 21:57 UTC)
+
+TOOL `tools/u4-readers.mjs`, TABLE `data/u4-readers.md`. PART A, static: the goods catalogue's canonicaliser (`region/goodsCatalog.js :: normalizeGood`, an alias table and a fuzzy match) for each of the 632 labels today's table resolves, beside its goods' printed names. PART B, by execution over the 720: each birth beside its WRITTEN COPY (each import entry that names goods replaced by their printed names; an entry naming none kept); every reader asked of both; 593 births change.
+
+| Reader | Towns whose answer moves (of 720) | Read |
+|---|---|---|
+| `dossierViewModel :: outlookFactsOf, pick` (through `deriveViability`) | 0 | SOUND, named and left |
+| `economyStateProse :: tradeProfilePoolKey` | 0 | SOUND, named and left |
+| `region/tradeLinks :: deriveTradeLinks`; the world pulse's `tradeSalience`, `tradeWar :: importedCommodities`, `routeNetworkFlowsMaterial :: goodIdsOf/link` (each through `normalizeGood`) | 409 (the links, the town as its own neighbour) | BREAKS. PART A: 89 labels have a catalogue id no printed name of their goods has ("Metal tools" iron, "Tools" none; "Medicinal herbs" medical_services, "Herbs" arcane_reagents); 52 the reverse. Today's ids are often wrong ("table salt" fish, "Refined beeswax" iron). An import is paired with another list's export by id, and the export list stays labels until unit 4 |
+| `houseInputAtHand :: inputAtHandCore` (`housesShortOf`); `spentGroundReading` (`housesOnSpentGround`) | 35 (and 3 in order alone); 34 | BREAKS: a house reads short, or on spent ground, where today it does not (r2r-town-6 Wizard's tower, r2r-city-2 Sawmill, r2r-city-12 Alchemist, "its materials") |
+| `readerBattery :: recordHoldsGood` (copied) | 173 | word reader: gains where a compound is written as its goods ("Raw hides and animal products" to "Raw hides", "Meat": "game meat" held) |
+| `needNotBroughtIn :: stockHad, needListOf` | 20 | "Iron (weapons)" as "Iron" meets the metals need (mark (c)); "Cloth" meets fine textiles |
+| `generationCoherence :: projectionAgreementFindings` | 28 | the "a little" mark gone: "Grain stands ... unqualified". 3b's own reader change (proposal (c)) |
+| `resourceGenerator :: importsBroughtAtBirth` | 6 | "Shipbuilding timber" written "Ship timber" |
+| `houseInputAtHand :: importsBring` (`housesWantingTradeInput`) | 1 | r2s-under_siege-town-1 |
+| `warCosts :: authoredGood` (PART A) | | catalogue ids met by a label 12, by a printed name 14 (fuel and arms gained, none lost) |
+| `inferSupplyChains` (neighbour's imports); `neighbourGenerator :: getNeighbourEconomicBias` | not by the corpus | by reading: the first a stem-word match against a maker's own chain names (custom content alone; the corpus holds none); the second copies the neighbour's entries as keys and matches exports by inclusion |
+
+STOP, sent to the chair with unit 1's sha for signing: the readers above that break or move on the written form need the chair's word before the luxury list and 3b.
+
+## THE CHAIR'S MESSAGES OF 21:18 AND 22:06 UTC, HELD (written 22:07 UTC)
+
+21:18 UTC (E-139 point 3): UNIT 3 BECOMES THE GOODS' BUCKETS, the luxury band read from them. (a) The buckets are `REGIONAL_GOOD_CATEGORIES` of `src/domain/region/goodsCatalog.js` (food, raw_material, fuel, finished_good, luxury, service, arcane, military, transport, other); no second class list; that file not edited. (b) Every good of the goods table that a house or a ground yields, or the account carries, takes ONE bucket, keyed by the good's key, in a new closed table of the lane's (one data file, named by the builder, with its test); a good that truly fits none gets a tag of its own, named for the chair's word; "other" never hides an undecided good; the goods table's file not edited. (c) A good takes the bucket of what it is in that form: silk, spices, gemstones, fine dyes are luxuries; wool, cloth, flax are not; iron ore is a raw material, never a luxury; a good broader than the luxury takes none. (d) The luxury band (no luxury in a thorp's or a hamlet's lists) reads that table for an entry that names a good; an entry naming no good keeps today's label match. (e) The proof in one commit alone: the table whole (each good, its kind, its bucket, the houses or grounds that yield it); the 36 old label rows as the cross-check, old beside new; luxury on `r2r-town-0` and over the 720, old beside new; every difference named; for signing, every new tag and every good between two buckets named, in one message that ends the turn.
+
+22:06 UTC: (1) UNIT 1 `271eaadee9` SIGNED. (2) UNIT 2'S STOP RULED, ONE PRINCIPLE: EVERY READER OF A TRADE LIST READS AN ENTRY AS ITS GOODS, KEYED, THROUGH `goodsOfListName`, WHERE THE ENTRY NAMES A GOOD; only an entry that names no good keeps today's word read. (a) THE CANONICALISER: the catalogue id is a SECOND COLUMN of the same table keyed by good; ids drawn only from the catalogue's own ids, a test holds every id to the catalogue, the catalogue's file not edited, a good no entry fits has no id; `normalizeGood` reads the column for an entry that names a good, and where the good has no id it reads that good's printed name as it reads a name today, never the label; the links and the world pulse follow `normalizeGood` alone; bucket and id are separate columns, and a good whose bucket differs from its catalogue entry's category is named in the proof. (b) THE HOUSE-INPUT READERS: `housesShortOf`, `housesOnSpentGround`, `importsBring` and `importsBroughtAtBirth` read through `goodsOfListName` first and compare keys (importsBring's one town moved because "Meat" met the Butchers' livestock: keyed, Meat is not Livestock, so it must not move). (c) NOT ACCEPTED AS THEY STAND: `needListOf` (its stock test) and `recordHoldsGood` read keyed too (Cloth is not Fine cloth; Meat is not Game); "Iron (weapons)" meeting the metals need is right and the keyed read gives it today, the mark struck; `projectionAgreementFindings`: 3b keeps the "a little" mark in a form the reader reads, its proof showing that reader at 0. (3) THE ORDER, each step its own commit, red first, with a plant, below. (4) The line: plan for half again this seat's estimate.
+
+## RESUME PLAN (ENGINE STEP 4, AT ITS CLOSE; a successor starts here alone)
+
+ENGINE STEP 4 CLOSES AT ITS LINE (about 197,000 by its own estimate, read as half again by the chair's word). Read COMMON, `prompts/START-ENGINE-STEP-4.txt` (and the successor's own start file), this section whole, ENGINE STEP 3's section, and the record from E-137 to its end. `npm ci`. Worktrees outside the repository with `node_modules` linked; push only from the repository's own checkout (the hook rule, E-137). The walkers' report door: `node scripts/check-writer-reach.mjs --report-to=<a file path, not a folder>`; compare its `✗` identities sorted with THE WALKERS' REDS SIGNED BY THE CHAIR (ENGINE STEP 3's section). The tools: `tools/field-proof.mjs <old-tree> <new-tree> <out.md> <scratch>` (about 140 s a tree); `tools/u4-readers.mjs <out.md> [limit]` (each birth beside its written copy, every reader asked of both; about 3 minutes over the 720); `tools/u4-firewood.mjs`.
+
+PUSHED BY THIS SEAT: unit 1, the firewood word `271eaadee` (SIGNED); unit 2's measure and STOP `4183a6580e` (RULED); this close. Nothing unpushed. NOTHING OF UNIT 3 OR AFTER IS STARTED.
+
+NEXT, IN THE CHAIR'S ORDER OF 22:06 UTC (fetch the record first):
+1. UNIT 3, THE GOODS' BUCKETS with the catalogue column, as the two messages above rule it: one new closed data file of the lane's and its test (every id held to the catalogue's ids; every good a house or ground yields or the account carries placed); the luxury band of `tradeListDisplay.js` reads it for an entry that names a good. PROOF in one message for signing, which ends the turn: the table whole; the 36 old label rows (`data/tradeListDeclarations.js :: LUXURY_CLASS`) old beside new; luxury on `r2r-town-0` and over the 720, old beside new; every good whose bucket and catalogue category differ; every new tag and every good between two buckets.
+2. THE READERS KEYED, three commits, each red first with a plant: (a) the canonicaliser (`normalizeGood` reads the id column); (b) `housesShortOf`, `housesOnSpentGround`, `importsBring`, `importsBroughtAtBirth`; (c) `needListOf`'s stock test and `recordHoldsGood`. Each commit's field proof on TODAY'S lists over the 720, the old read beside the keyed read: towns moved per reader with each kind of move named, the links, the world pulse's figures, the golden rows (`tools/golden-rows.mjs`); a walker or golden row that moves is named, nothing taken again. All three to the chair for signing in one message, which ends the turn. `u4-readers.mjs` can be turned to this: ask each reader of today's record old and keyed.
+3. THEN 3b, the lists written whole (ENGINE STEP 3's start file's UNIT 3B and the amendment; E-127 point 5; E-128 point 5): its proof each birth beside its written copy, both read keyed, every reader at 0 movers save content named one by one; `projectionAgreementFindings` at 0 (the "a little" mark kept in a form it reads); law 12 on imports at zero; the four lost meanings named; law 12's `wantRefused` and plain counts old beside new; the four towns, the owner's city first. `revenuesOffTheLists` is unit 4's.
+
+EVERY PUSH: the 19 gate files and `supplyPrintedNames` (930), the four walkers by name (writerReach and observedShapeReaders red by exactly the signed set; presumptionClasses 17 of 17; presumedThings green), ratchet 167, strict 1113, lint 0 errors. Merge the account's lane at its tip by name at each unit's start (parked at `a62f60a763`, already merged).
+
+# ENGINE STEP 3
+
+`git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458`, a strict ancestor of the expected tip `e961ae815d8b2e9d83a2c109e279bce0ddbb2ff2` (14 behind, nothing ahead, clean): the lane fetched by its explicit refspec, fast-forwarded with --ff-only, HEAD equal to the expected tip letter for letter.
+
+A builder seat of the eighteenth chair, the engine step's third sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-3.txt` on the record at `fa7faadfb4` (its first paragraph ends "written 18:38 UTC on 2026-12-12)"); it binds ENGINE STEP 1's start file's standing paragraphs. The seating message of 19:13 UTC is held (list P accepted at `25d5194d79`; the account's lane parked at `a62f60a763`; writerReach's one more identity signed; the golden rows measured by hash; law 12's two counts for 3b). Every time below is from `date -u`. Written 19:55 UTC on 2026-12-12.
+
+## THE BASE
+
+| Item | Read |
+|---|---|
+| Lane by name | `e961ae815d`, fast-forwarded to it (above), clean |
+| Account's lane merged by name | `a62f60a763` (SUPPLY 6's resume plan; list P `25d5194d79` and the field `economicState.factionWants` in it) by an ordinary merge, `760cdb8051`, no conflict |
+| The five supply files | 752 of 752 |
+| The 19 gate files (the five, the maker's roads set of eleven, `supplyAtSeam`, `depositWithholding`, `desertWithholdsHouses`) | 927 of 927 |
+| Push gates | ratchet 167 (ceiling 167); strict 1113 (ceiling 1113); lint 0 errors (40 warnings) |
+| presumptionClasses walker | GREEN 17 of 17 (the supply lane's cure `1f42d5e43c`, merged) |
+| writerReach walker | red 9 cases of 52: exactly the identities below, and no more |
+| observedShapeReaders walker | red 5 cases: the base's 4 and the signed one; its failures letter for letter equal at `e961ae815d` (the field moves nothing there) |
+| The 23 named files in one run | 47 failed of 450 in 18 files: the named set of ENGINE STEP 2's base with presumptionClasses green, and ONE MORE, below |
+| ONE MORE RED, THE MERGE'S (the supply lane's file, NOT CURED, named to the chair) | `tests/lint/presumedThings.walker.test.js` 1 ("every source literal that names a thing declares it, or has its row"): the beekeeper's ruling sentence in `src/data/supplyRecipes.js` :228 as `1f42d5e43c` reworded it. Green at `e961ae815d` by name |
+
+## THE WALKERS' REDS SIGNED BY THE CHAIR
+
+E-128 point 2 (b), and the chair's seating message of 19:13 UTC point 3 for the one identity of list P. Each named here by running both walkers at this base (`scripts/check-writer-reach.mjs --report-to=<scratch>` and the walkers by name), from the walkers' own corpus town (config 1, seed `osr-a`, plain and with famine). The 21 identities of unit 2 are the same list, letter for letter, at unit 2 `729fde6502`, at `e961ae815d` and at this base; the base adds the one identity of list P alone. From here every push runs both walkers by name; AN IDENTITY BEYOND THIS LIST IS A STOP. Nothing is taken again (E-115 point 3 (l)): raised once, at the release's last close, on the owner's checklist.
+
+writerReach, THE 13 DARK IDENTITIES OF UNIT 2 (DARK and unregistered):
+- `clock.bread_riot.chain.food_security.forage on clockStages`
+- `custom.candles_and_wax on osr004`
+- `custom.quality_tools_and_weapons on osr004`
+- `custom.wild_honey on osr004`
+- `originTick on osr004:npc_fuller`
+- `priorCauses on osr004:npc_fuller`
+- `proud on osr004:npc_elder_grove_council`
+- `proud on osr004:npc_mercenary_quarter`
+- `resolveHold on osr004:npc_fuller`
+- `weakness on osr004:npc_elder_grove_council`
+- `weakness on osr004:npc_fuller`
+- `weakness on osr004:npc_luxury_goods_quarter`
+- `weakness on osr004:npc_mercenary_quarter`
+
+writerReach, THE 8 STALE BANKED MEMBERS OF UNIT 2 (no longer written):
+- `custom.books_and_manuscripts on osr004`
+- `custom.glassware on osr004`
+- `desert_salt on reasons`
+- `proud on osr004:npc_major_hospital`
+- `proud on osr004:npc_veteran_s_lodge`
+- `weakness on osr004:npc_banking_houses`
+- `weakness on osr004:npc_multiple_adventurers_guilds`
+- `weakness on osr004:npc_tanner_established`
+
+writerReach, THE ONE IDENTITY OF LIST P (DARK and unregistered): `factionWants on economicState`.
+
+writerReach, its shapes 1746 (frozen) to 1741 (unit 2); and the base's own red since ENGINE STEP 1, `stressTypes on _config is missing from the frozen surfaceReach` (the round-trip case).
+
+observedShapeReaders, THE ONE OF UNIT 2: the corpus's pulse totals of wizard news, `wizardNewsAccumulatedEntries` 2647 to 2597, `wizardNewsFinalEntries` 419 to 411, `wizardNewsUnique` 421 to 413. Beside it the base's four (the shrink-only inventory, 6 violations; the provenance drift of four sample towns; the schema-7 figures; the unreviewed-UI cohort), named since ENGINE STEP 1.
+
+writerReach's figures, OLD BESIDE NEW (this lane's tree holds unit 2, so they differ from the account lane's; nothing re-pinned):
+
+| Figure | Frozen register | `e961ae815d` | This base `760cdb8051` | The account's lane, SUPPLY 6's (for comparison) |
+|---|---|---|---|---|
+| judged write population | | 12,834 | 12,835 | 12,771 to 12,772 |
+| DARK identities (the swap mutant's count) | 1,406 | 1,411 | 1,412 | 1,406 to 1,407 |
+| the shapes digest (two arms) | `e5a7c99d4477...` | `1e1d2f0561e5...` | `90d18aa9f3b8...` | `e5a7c99d` to `80bed76e` |
+| shapes | 1,746 | 1,741 | 1,741 | |
+| red cases | | 9 of 52 | 9 of 52 | |
+
+## THE GOLDEN ROWS THE MERGE MOVES, BY HASH (the seating message point 4; `data/s3-base-golden-rows.md`; NOTHING TAKEN AGAIN)
+
+`tools/golden-rows.mjs`, `e961ae815d` beside this base `760cdb8051`, the golden master's own 525 configs. The stored manifest read, the same file in both trees: red 525 of 525 at both, as it has stood since its last signing.
+
+| Read | Count |
+|---|---|
+| ROWS MOVED BY THE MERGE | 307 of 525 (village 72, town 91, city 72, metropolis 72; thorp and hamlet 0) |
+| THE FIELDS THAT MOVE | `economicState.factionWants` ALONE (at the top two levels: `economicState`, and in it only `factionWants`), in each of the 307 |
+| Roster rows out or in | none |
+| Newly red, or healed | none |
+
+FOR THE CHAIR'S SIGNING: the 307 rows, the one field `economicState.factionWants` alone moving.
+
+PUSHED `05f669de0c` with the merge (hook exit 0); THE BASE SENT to the chair (one message, after the push).
+
+## UNIT 3A: THE MEASURE FIRST, AND A STOP (nothing of the product built; written 20:03 UTC)
+
+TOOL: `tools/u3a-forms.mjs`, TABLE `data/u3a-forms.md`. It changes nothing. It asks a reader's own test of an entry of both forms: TODAY'S LABEL (every name the goods' table resolves, 632) and THE WRITTEN FORM (a good's one printed name, `SUPPLY_GOODS[k].name`, 214 goods).
+
+(1) A SURPRISE, SENT TO THE CHAIR AT ONCE (it bears on 3b): A GOOD'S PRINTED NAME DOES NOT ALWAYS RESOLVE. `supplyGoodsOfName` indexes each good's `names` (today's labels) and the compound names, not the good's own name. So the laws' `goodsOfListName` reads nothing for 61 of the 214 printed names:
+- 34 carried: "Food", "Fruit", "Fuel", "Game", "Herbs", "Precious ore", "Farm produce", "Rags", "Reeds", "Sand", "Copper", "Linen", "Paper", "Reagents", "Rope", "Ale", "Arms", "Arrows", "Baskets", "Books", "Bows", "Candles", "Coin", "Contraband", `enslaved_people`, "Fine arms", "Fine cloth", "Healing waters", "Incense", "Livery", "Maps", "Religious supplies", "Soap", "Spices";
+- 18 services and 9 conditions;
+- none resolves to another good.
+
+A list written by those names would be law 12's unresolved names, so 3b's bar (law 12 on imports at zero) cannot be met as the table stands. THE CURE IS THE SUPPLY LANE'S (its index, `src/data/supplyGoods.js`): each good's own name indexed, refused by the test where it collides. The account's lane is parked; the chair orders it. NOT MINE.
+
+(2) THE READERS WHOSE TEST IS THEIR OWN WORDS ON THE LABEL READ THE WRITTEN FORM BY THOSE WORDS ALREADY. Measured: `warIronHook.js :: warHoldsIron` (through it `warReach :: warTakesOf`, `tradeAtWork`, `houseInputAtHand`), `supplyStory.js :: importsName`, `chainWorking.js :: houseWorksGood`. No printed name answers yes where no label of its good does (GAINED none). What the written form changes is a good's MEANING, where an old label of a good carried a material's word that the good's name does not (LOST):
+- iron or metal: tools ("Metal tools"), jewellery ("Fine metalwork and jewelry");
+- clay: pottery ("clay pots");
+- grain: flour ("Processed grain");
+- wool: fine cloth ("Fine wool cloth");
+- the charcoal burner's timber: firewood ("Fuel wood").
+
+An arm "red first" on these readers cannot be had by form: a printed name such as "Iron ore" or "Salt" is read by the same words. A cure through `goodsOfListName` first would change nothing for the written form, and would move today's births wherever a LOST label stands. PROPOSED: these readers are named sound and left as they stand; the LOST meanings are named in 3b's proof as content the written list moves, each for the chair's word (most are cures in substance: "clay pots" is not clay).
+
+(3) THE READERS KEYED BY A LABEL LETTER FOR LETTER DO BREAK ON THE WRITTEN FORM. `tradeListDisplay.js`:
+- `LUXURY_BY_LABEL` (36 rows of `LUXURY_CLASS`): 21 rows are met through a good's printed name. 4 are lost: "Cut gemstones", "Dyed cloth", "Gem appraisal", "camel_herds". 11 name no good ("Spices", "Silk", "Gems", "Fine cloth" among them, item (1)).
+- `revenuesOffTheLists` (9 labels of `REVENUE_HOMES`): every one names a service ("Tolls", "Commerce", "Transport", "Healing"). The account's imports are carried goods only, so the written import list never meets them; the export list is untouched until unit 4.
+
+A cure here needs a rule: which goods a luxury row means. Reading it off the labels as `goodsOfListName` resolves them would make iron ore a luxury, through "Metal ore + gems". So that rule is the chair's, not invented.
+
+NOT MEASURED (left for the successor, by the same tool): `readerBattery :: recordHoldsGood` (a word in common, by design its own simple reader), `dossierViewModel :: outlookFactsOf`, `economyStateProse :: tradeProfilePoolKey` (the export's mark), `houseInputAtHand :: importsBring, housesWantingTradeInput`, `needNotBroughtIn :: stockHad, needListOf`, `generationCoherence :: projectionAgreementFindings` (the grain words; the "a little" mark retires at 3b), `neighbourGenerator :: getNeighbourEconomicBias` (keyed by the economy's candidate labels: expected to break), and the nine maybes of the proposal (f).
+
+STOP AT 3A, sent to the chair: (1) is the supply lane's to cure before 3b; (2) and (3) need the chair's word on what a reader of the written form means, before any reader is changed.
+
+## THE CHAIR'S MESSAGES OF 20:01, 20:05 AND 20:15 UTC, HELD (written 20:38 UTC)
+
+20:01 UTC: the base held; THE 307 GOLDEN ROWS SIGNED (factionWants alone); the walkers hold as signed; the presumedThings red is this lane's to cure, NOT YOURS lifted for the beekeeper's string alone.
+20:05 UTC: the printed-name find held; THE CURE IS THIS LANE'S, NOT YOURS lifted for the index of `src/data/supplyGoods.js` alone (each good's printed name indexed beside its names, for all 214; no name, recipe, law, walker, rule book or register moves); in a commit of its own, red first, with a test that every printed name resolves to its good alone and one that refuses a collision (a real collision is a STOP); measured old beside new (law 12 by label on `r2r-town-0` and the 720, the golden rows by hash, the five files, the walkers).
+20:15 UTC, 3A RULED: (a) the word-readers are sound and stay; tools and jewellery not iron or metal, pottery not clay, flour not grain, fine cloth not wool: ACCEPTED as content moved, named in 3b's proof; FIREWOOD IS KEPT for the charcoal burner: in `chainWorking.js :: houseWorksGood` the burner's word test takes "firewood", in a commit of its own, red first (an arm where a written "Firewood" meets the burner; plant the test without the word), its field proof naming every town it moves, for signing. (b) THE LUXURY BAND IS A CLOSED LIST OF GOODS, keyed by good, drafted from today's 36 rows by the chair's rules (i) to (v) (a good takes the class only where it is the luxury the label means; of several goods only the luxuries, never iron ore; a broader good takes none, "Dyed cloth" does not make finished cloth a luxury; a service none; a row naming exactly one good once printed names resolve gives it to that good); a row fitting no rule is a STOP on that row; its commit alone with a table old beside new (each row and its goods, base and after; the goods marked luxury on `r2r-town-0` and over the 720). (c) `revenuesOffTheLists` is unit 4's; nothing at 3b. The readers not measured are measured by `tools/u3a-forms.mjs` before 3b's first line; a reader that breaks is a STOP with its table. THE ORDER: the beekeeper string; the index; the firewood word; the remaining measure; the luxury list; then 3b. Each commit pushed alone with the walkers by name.
+
+## THE BEEKEEPER STRING (BUILT, PUSHED `e97d697988`)
+
+`src/data/supplyRecipes.js` :228, the ruling text after "list G, the chair (16:48 UTC):" now reads "what it makes is its own, by its catalogue sentence". No recipe field moved. presumedThings red 1 at the base, then green 44 of 44; presumptionClasses 17 of 17; the five supply files whole (813 with the two walkers); writerReach and observedShapeReaders the signed set. PLANT: the old string, red; restored, sha256 `351dcacc...` equal.
+
+## THE INDEX: BUILT, MEASURED, NOT PUSHED, AND A STOP (sent 20:32 UTC; awaiting the chair's word)
+
+BUILT in this seat's checkout as `19d0bdfce0` (and the tool `tools/s3-law12.mjs` as `fc2131d411` after it), NEITHER PUSHED: the session closes at its line, so both are lost with it. Their content is on the lane, inert, for the successor: the index's diff `data/s3-index-cure.patch.txt` (apply with `git apply`), the new test `data/s3-supplyPrintedNames.test.js.txt` (to `tests/joins/supplyPrintedNames.test.js`), and the tool (pushed here).
+
+| Step | Read |
+|---|---|
+| Collisions, measured first | none (no printed name shared, none a label of another good, none a compound name) |
+| The new test, at the base | red on exactly the 61 printed names; the collision cases green |
+| With the index | green 3 of 3; PLANTS: the index without the printed names red; a collision planted in the table (alum given the label "Coal") red; sha256 `3a864ca6...` equal after |
+| Golden rows by hash, `e97d697988` beside `19d0bdfce0` | 0 of 525 |
+| Law 12 over the 720 (`tools/s3-law12.mjs`) | imports, plain: 289 to 186 ("Paper" 93 and "Herbs" 10 resolve); imports, `wantRefused`: 52 to 52; exports, plain: 71 to 71. `r2r-town-0`: `wantRefused` 2 on imports, plain 0, UNMOVED |
+| Beyond law 12, the same cause (the records' labels "Paper" and "Herbs" now read as goods; `supply-account/tools/oldnew-run.mjs`) | law 1: 5778 to 5685; law 10: 7083 to 6990 (import:paper 239 to 149, import:herbs 34 to 31); law 3: 3211 to 3214 (paper 4 to 7). No list moved; houses by state unmoved |
+| THE STOP | `tests/joins/supplyGoods.test.js`, case (c) "no plural struck or added, no part of a word, no bracket struck, no sign split": RED 1. Its `held` set is each good's `names` and the compound names only, so 42 near-variants that are now printed names resolve ("copper", the first word of "copper ore"; "paper", "ale", "spices", ...). THE SUPPLY LANE'S TEST, outside the lift |
+
+PROPOSED to the chair, measured in scratch: ONE LINE of case (c): `held` counts each good's printed name beside its names (`flatMap((g) => [g.name, ...g.names])`). Then 0 near-variants resolve, and the printed names' own near-variants are checked as well: stronger, not weaker.
+
+## THE INDEX PUSHED (the chair, 20:37 UTC: yes to the one line; NOT YOURS lifted for that line alone; written 20:46 UTC)
+
+`19d0bdfce0` (the index, its test) is pushed with this commit, merged over the close `07ff014505` by an ordinary merge. `tests/joins/supplyGoods.test.js` case (c): `held` counts each good's printed name beside its names (`flatMap((g) => [g.name, ...g.names])`), that line alone. THE 42 near-variants it had refused are 28 distinct words, EACH A GOOD'S OWN PRINTED NAME (checked by execution): copper, fuel, food, game (game_meat), reeds, building, coin (coins), linen, paper, rope, ale, arrows, books, bows, contraband, healing, livery, maps, defence, entertainment, hospitality, information, harbour, transport, candles, herbs, incense, spices. GATES: the 19 gate files and `supplyPrintedNames` green; presumptionClasses 17 of 17; presumedThings green; writerReach and observedShapeReaders red by exactly the signed set (the writerReach identities letter for letter). The figures beyond law 12 (the table above) go to the chair to sign on the diff. STEP 1 OF THE RESUME PLAN BELOW IS DONE: the successor starts at step 2, the firewood word.
+
+## RESUME PLAN (ENGINE STEP 3, AT ITS CLOSE; a successor starts here alone)
+
+ENGINE STEP 3 CLOSES AT ITS CONTEXT LINE. Read COMMON, `prompts/START-ENGINE-STEP-3.txt`, this section and the rulings held above, ENGINE STEP 2's and ENGINE STEP 1's sections below, and the record from E-128 to its end. Then `npm ci`. Worktrees go outside the repository with `node_modules` linked. The walkers' report door is `node scripts/check-writer-reach.mjs --report-to=<scratch path>`; `scripts/check-observed-shape-readers.mjs` refuses a shallow clone, so use the walker test by name. A walker run reports its red cases in parallel order, so compare them sorted.
+
+PUSHED BY THIS SEAT: the base (merge `760cdb8051`, STATE `05f669de0c`); 3a's measure and STOP (`8f550b128a`); the beekeeper string (`e97d697988`); this close. NOTHING ELSE OF THE PRODUCT CHANGED.
+
+NEXT, IN THE CHAIR'S ORDER (fetch the record first: an entry newer than 20:38 UTC may rule the STOP above):
+1. THE INDEX: apply `data/s3-index-cure.patch.txt`, add the test from `data/s3-supplyPrintedNames.test.js.txt`, and, ON THE CHAIR'S WORD ONLY, case (c)'s one line as proposed. Show it red first at the base, the plants, and the gates; then measure again as in the table above; push it alone.
+2. THE FIREWOOD WORD (20:15 (a)).
+3. The remaining readers measured by `tools/u3a-forms.mjs` (STATE's "NOT MEASURED" list in unit 3a above); a reader that breaks is a STOP with its table.
+4. THE LUXURY LIST (20:15 (b)).
+5. 3b as briefed, its bar law 12 on imports at zero; the four LOST meanings of (a) named in its proof; law 12's `wantRefused` and plain counts old beside new.
+
+Merge the account's lane at its tip by name at each unit's start (parked at `a62f60a763`, already merged).
+
+EVERY PUSH: the three walkers by name (writerReach and observedShapeReaders red by exactly THE WALKERS' REDS SIGNED BY THE CHAIR above; presumptionClasses 17 of 17) and presumedThings, now green. Also the five supply files, the 19 gate files, ratchet 167, strict 1113, lint 0 errors.
+
+# ENGINE STEP 2
+
+`git rev-parse HEAD` at seating: `729fde65025b6c5a6f55183e4975600010fb8458` (the lane by name at seating; the expected tip, equal letter for letter; no fast-forward was needed).
+
+A builder seat of the eighteenth chair, the engine step's second sitting, seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-2.txt` on the record at `821b4f421f` (its first paragraph ends "written 17:22 UTC on 2026-12-12)"); it binds ENGINE STEP 1's start file's standing paragraphs. Every time below is from `date -u`. Written 17:58 UTC on 2026-12-12.
+
+## THE BASE (sent to the chair; its head time, "17:58 UTC", was NOT read from the clock: it was sent before 17:58 UTC, corrected here and in the next message)
+
+| Item | Read |
+|---|---|
+| Lane by name | `729fde6502`, HEAD there, clean |
+| Account's lane merged by name | `e9cab506d6` (SUPPLY 5's close: X, lists G and W, the far road's seventh) by an ordinary merge, `b9753626b5`, no conflict |
+| The 19 gate files of ENGINE STEP 1's STATE (five supply files, the maker's roads set, the two arms, `desertWithholdsHouses`) | 916 of 917. RED: `tests/generators/depositWithholding.test.js` "r2r-village-13: no Mine stands where the record names none of its grounds". THE MERGE'S: list G makes the mine win `precious_metals`, which that village names (its grounds by execution: ancient_grove, foraging_areas, precious_metals, river_fish), so the Mine stands on its own ground and `depositWithholdsHouse` answers false. Named to the chair, NOT CURED |
+| Push gates | ratchet 167 (ceiling 167); strict 1113 (ceiling 1113); lint 0 errors |
+| Reds, 23 files in one run by name (the named set, the walkers, the eight holders, `dataFlowContract`) | 47 failed in 18 files: the named set as ENGINE STEP 1 gives it (with the base's prose manifest 3, herald desk 1, edit pins 2, fork census 2) and THREE MORE, below. Green: `tradeListWriters`, `presumedThings`, `dataFlowContract`, `generatorVersionRelease`, `goldenViewModel` |
+| `tests/lint/presumptionClasses.walker.test.js` | red 1: three undeclared lines of `src/data/supplyRecipes.js` (lists G and W). Green at `729fde6502`: THE MERGE'S, the supply lane's file |
+| `tests/lint/writerReach.walker.test.js` 9 (named 1), `tests/lint/observedShapeReaders.walker.test.js` 5 (named 4: the world's wizard-news counts) | at unit 2's parent `03121da1d0`: 1 and 4; at `729fde6502`: 9 and 5. UNIT 2 MOVED THEM (its gates ran no walker, so its STATE did not name them). NAMED RED for the chair's signing; nothing taken again |
+
+## UNIT 2B: THE GOLDEN ROWS UNIT 2 MOVES (a measure pushed alone; nothing of the product changed; NO GOLDEN TAKEN AGAIN)
+
+TOOL: `tools/golden-rows.mjs <old-tree> <new-tree> <out.md> [scratch]` with its child `tools/golden-digest.mjs`: births the generator golden master's own corpus (its 525 configs, the tree's own `goldenCorpus()` and `keyOf`) in each tree exactly as `generatorGoldenMaster.test.js :: hashFor` does, and compares row by row: the golden's own hash old beside new, the fields moved at the record's top two levels, the roster rows out and in; and each row against the STORED manifest (read, the same file in both trees). TABLE: `data/u2b-golden-rows.md`, unit 2's parent `03121da1d0` beside unit 2 `729fde6502`.
+
+| Row | Read |
+|---|---|
+| Red against the stored manifest | 525 of 525 at BOTH trees (the manifest predates the lanes since its last signing; the holder is red 1 either way) |
+| MOVED BY UNIT 2 | 4 ROWS, all towns: `town|germanic|auto|random_trade|civilized|gm-seed-a` (salt works withheld), `town|germanic|mountain|random_trade|civilized|gm-seed-a` (salt works withheld; a cascade row "Weavers/Textile workers" in), `town|germanic|auto|random_trade|civilized|gm-seed-c` (stone quarry withheld), `town|germanic|mountain|random_trade|civilized|gm-seed-c` (stone quarry withheld) |
+| Their fields | 43 fields at the top two levels, each row's in the table (the services, the economy's lines, compound and safety, the institutions, the people, the powers, the ties, the coherence receipt; the second row also its lists, income and resource analysis) |
+| Newly red, or healed | none |
+
+FOR THE CHAIR'S SIGNING (E-49 point 1 (c)), not taken again: the four rows above, on this table and the chair's read of unit 2's diff.
+
+## UNIT 3'S PROPOSAL: WHAT IS BROUGHT IN (sent to the chair at 18:05 UTC or after; NOTHING BUILT; awaiting the ruling)
+
+The account's lane merged again at its tip `86bb11b34a` (SUPPLY 6's animal feed and its counts) by an ordinary merge, `2e22051623`, no conflict. THE MEASURE: `tools/u3-measure.mjs`, `data/u3-measure.md` (720 births at `2e22051623`). WHAT THE ACCOUNT CARRIES AT THAT TIP, read: `input.listed`, `must`, `may`, each good's `pool`, `soldBecause: 'listed'` (unit X); lists G and W; `farRoad: true` on seven goods (always brought in where taken and the road is open); animal feed raw from four grounds. Its `imports` are carried goods only, each `{ good, takers }`; a service over the road is not among them.
+
+(a) THE WRITER. A new file `src/generators/economy/writeTradeLists.js` beside `supplyAtSeam.js`: `writeImportList(ctx, economicState)` asks `supplyInputAtSeam` and `supplyAccount`, and writes `economicState.primaryImports` as the account's `imports`, WHOLE, NO CUT, each good BY ITS ONE PRINTED NAME, in the order of (e). No draw, no clock. The printed name is answered by a new file of the lane's in `src/domain/supply/` (the goods' table read there alone; the importers' guard green and unedited), as unit 2 did. ASKED in `economyReconcilePass` right after `generateAvailableServices`; then the sentences and the links made again (d); then the authored goods (`applyCustomTradeGoodsConfig`, moved below and keeping the final say); then the custom services and the reviewed chains as they stand.
+
+(b) WHAT IT RETIRES, and the draws. Every upstream writer still runs as it stands, so that no stream moves (`getGoodsModifiers`' dead draws, the stage-five slave label's `_rng`); their import labels are simply overwritten at the seam (3b's list entries, 3h, 3j, 3k's labels, the stage-five import). REMOVED after the seam: the demand pass (`economyReconcilePass` :162 to :186; `computeDemandImports` draws nothing); the subsuming and the reconciling of `finalizeTradeLists` (its authored half kept); `sayHowLittleGrain` at :194; the birth's two appends in `resourceGenerator.js` (:901 to :902, :914 to :915; their picks are keyed by the seed, no stream; the resource analysis still computed). THE EXPORT LIST IS NOT TOUCHED AT UNIT 3: today 284 export labels in 205 towns name a good the account brings in (rare texts 102, dyes 43, iron ore 26, reagents 25, precious metals 23); a reconcile against the written list would strike them, so it is not asked; they stay counted by the laws until unit 4. Exports can still move where a demand label struck one through today's reconcile: counted at the build, named in the proof by field.
+
+(c) THE MARKS ON THE IMPORT LIST (today, entries in towns): "(weapons)" 25 (the siege's "Iron (weapons)": iron is written as Iron where the account brings it in; `facts/ironAtHand.js` reads both); "(a little, beside its own harvest)" 28 (gone from the list; the reader asks the food record by the predicate `sayHowLittleGrain` already uses: `generationCoherence.js` :534, `EconomicsTab.jsx`, `resourceGenerator.js` :769); "(bulk)" 46 and "(bulk contract)" 52 (finished-goods labels, retired with their writer, no field). The export marks ("(transit)", "(naval route only)", "(taxed by occupation)") are unit 4's. NO NEW STORED FIELD (COMMON point 8).
+
+(d) MADE AGAIN AT UNIT 3: what reads the IMPORT list: each income row's sentence (`trueIncomeDesc`) and the neighbour's links (`deriveTradeLinks`, the native part replaced, the custom links kept). The rows, the prosperity pair, the situation line, the complexity and the stores read the export list or the rows, not the imports: NOT made again until unit 4, and the proof by field holds them unmoved. THIS DEPARTS FROM THE LETTER OF THE LINE OF 16:48 UTC for the chair's ruling (a second run of `deriveProsperityLabels` replays a draw).
+
+(e) THE ORDER (E-115 point 3 (f)), by measure over 631 towns where today's first import names a good: by kind (raw, worked, finished) then A to Z keeps today's leader in 103 (the goods' table's own order also 103; most takers first 68; the townsfolk's first 46; A to Z 44). Today's leading good is brought in by the account at all in 420. NO RULE THAT READS THE ACCOUNT ALONE KEEPS TODAY'S LEADER IN MOST TOWNS. PROPOSED: by kind, then A to Z.
+
+(f) THE READERS OF M2 CURED IN THE UNIT (the import list; M2's "yes" and "maybe"). EACH READS AN ENTRY THROUGH `goodsOfListName` FIRST (a good's one name resolves letter for letter, and so does an old label that names a good); WHERE IT NAMES NO GOOD (a stored town's old label: 117 distinct today, "Grapes and must" 145, "Paper" 93, "Capital" 41), THE READER'S PRESENT TEXT MATCH STANDS. YES: `coherence/readerBattery.js :: recordHoldsGood`; `display/dossierViewModel.js :: outlookFactsOf`; `display/stateProse/economyStateProse.js :: tradeProfilePoolKey`; `display/tradeListDisplay.js :: revenuesOffTheLists, importsAsPrinted, arrivingOf`; `facts/chainWorking.js :: houseWorksGood`; `facts/houseInputAtHand.js :: importsBring, housesWantingTradeInput`; `facts/needNotBroughtIn.js :: stockHad, needListOf`; `facts/supplyStory.js :: importsName`; `facts/warReach.js :: warTakesOf`; `generators/generationCoherence.js :: projectionAgreementFindings`; `generators/neighbourGenerator.js :: getNeighbourEconomicBias`. MAYBE: `display/dossierViewModel.js :: pick`; `inferSupplyChains.js`; `facts/houseInputAtHand.js :: inputAtHandCore, spentGroundReading`; `worldPulse/routeNetworkFlowsMaterial.js :: link`; `worldPulse/tradeSalience.js`, `tradeWar.js :: importedCommodities`; `worldPulse/warCosts.js :: authoredGood`; `resourceGenerator.js :: importsBroughtAtBirth`; `region/tradeLinks.js :: deriveTradeLinks`. Each judged when read whole at the build; a maybe found sound is named and left.
+
+(g) TWO PUSHES, EACH PROVED ALONE. 3a: the readers read both forms; today's births hold today's labels, so NOTHING MOVES over the 720 by the proof by field; an arm per reader with a hand-built record of each form, red first. 3b: the writer and (b) to (d); the proof by field with the fields moved and their counts; law 1's imports part, law 3 and law 7 at zero over the 720 by the account lane's tool; law 12 on imports at zero; the lengths by tier (median today 1, 2, 4, 10, 12, 12; written 3, 4, 8, 14, 20, 20; max 29); the four towns; the holders it moves named red, none taken again.
+
+(h) THE FOUR TOWNS, today beside written (`data/u3-measure.md` (5)): the owner's city 12 labels ("Capital", "Luxury materials", "Replacement arms and basic equipment", ...) to 19 goods, each with its takers; the thorp 0 to 3 (salt, cloth, tools for the townsfolk); the village 0 to 8; the town 8 to 12 ("Stolen silver plate" and "Undeclared wine and oil" gone; firewood, hops, malt, leather, arms, candles, metal goods in).
+
+## THE CHAIR'S MESSAGE OF 17:58 UTC (it reached this seat at 18:10 UTC, after 2B and unit 3's proposal were pushed), HELD
+
+Its orders: (1) the arm's case `r2r-village-13` moved by the ruled change, in a commit of its own; (2) `presumptionClasses.walker` red 1 is the supply lane's, cured there by SUPPLY 6, merged at this lane's next unit's start, named red until then; (3) UNIT 2C BEFORE 2B: writerReach 9 to 1 and observedShapeReaders 5 to 4 by unit 2's own code, no walker, register, ceiling or count touched; from now each push's gates run those three walkers by name beside the 19 files. 2B was measured before the cure, out of the order given, because the message came after the push; it is to be taken again after 2C.
+
+### (1) THE ARM'S CASE MOVED (BUILT, the commit after this line; written 18:15 UTC)
+
+`tests/generators/depositWithholding.test.js`: `r2r-village-13` moved to the controls (its Mine stands on the precious-metal ground it names, list G); the negative is now `r2r-town-51`, the first birth of the plan's order with a Mine drawn at unit 2's parent (`03121da1d0`) and none of the mine's grounds named under list G, found by execution (`r2r-town-52`, `r2r-metropolis-45` and four more follow). NO VILLAGE OF THE CORPUS IS SUCH A BIRTH: every village with a Mine at the parent (nine) names a mine ground under list G. Green 20 of 20. PLANT: the draw site's deposit clause taken out of `assembleInstitutions.js` :451: 10 red, the new negative's two cases among them; restored, sha256 `b0cf8c50...` equal. Nothing else taken again.
+
+### (3) UNIT 2C: STOPPED (sent to the chair at once; nothing committed)
+
+By execution over the walkers' own corpus (`scripts/lib/observed-shape-corpus.mjs`, its four configs by seeds `osr-a` to `osr-d`, with the famine pass), at `03121da1d0` beside `729fde6502`: ONE town moves, config 1 (city, nordic, coastal, river), seed `osr-a`, plain and with famine: the salt works (generated, no ground named) is withheld and the cascade draws again: out Citadel, Customs house, Ropemaker; in Chandler, Elder Grove Council, River boatyard. writerReach's 13 new dark identities are keys every house's people carry, on the slots of houses now drawn, and the chandler's goods; its 8 stale members are the houses gone and the salt works' reason; shapes 1746 to 1741. observedShapeReaders' one is that town's pulse totals. Unit 2 writes no key of its own. Under ruling (A) no code of unit 2 restores the counts; only (B) (refused) or the registers taken again (forbidden to this seat). Awaiting the chair's word.
+
+## THE CHAIR'S MESSAGES OF 18:10 AND 18:11 UTC (reached this seat at 18:23 UTC, after the STOP at 2C was sent), HELD
+
+18:10 UTC: 2B at `1285ac73ae` READ, NOT SIGNED; (1) the arm's case (built above); (2) presumptionClasses CURED ON THE SUPPLY LANE AT `1f42d5e43c`: merge the account's lane at that tip by name at the next unit's start, the walker then green; (3) 2C as in the message of 17:58 UTC (STOPPED above, awaiting the word); then the golden rows again over the cured unit, signed then; the three walkers by name beside the 19 files at every push.
+
+18:11 UTC, UNIT 3 RULED (the order stands: 2C, the golden rows again, then 3a, then 3b): (a) the writer as proposed; (b) the retirements as proposed, ONE CONDITION: 3b retires the demand pass only once the account carries the factions' wants: 3b merges the account's lane AFTER LIST P IS BUILT there and its proof names what list P moves; if list P is not built when 3b is ready, STOP; (c) the marks as proposed, no new stored field; (d) THE DEPARTURE ACCEPTED: what reads only the export list or the rows is made again at unit 4; (e) THE STORED ORDER: THE TOWNSFOLK'S GOODS FIRST, THEN MOST TAKERS, THEN A TO Z (not by kind); the proof names the leading good of the four towns; (f) the readers as proposed; (g) two pushes, 3a then 3b, each red first with plants; (h) the four towns at 3b, each good with its takers and the leading good named; the owner's city goes to the owner from that table, so it must read plainly.
+
+## RESUME PLAN (ENGINE STEP 2; a successor starts here alone)
+
+Read COMMON, the start file `prompts/START-ENGINE-STEP-2.txt`, this section, ENGINE STEP 1's section below, the record from E-115 to its end. `npm ci`. Worktrees outside the repository with `node_modules` linked for the tools that compare two trees.
+
+BUILT: the base (the merge `b9753626b5`); unit 2B (`1285ac73ae`); the second merge `2e22051623` and unit 3's measure and proposal (above; SENT, one message). NEXT: THE CHAIR'S WORD ON 2C (above); then 2B taken again on the cured unit as the chair rules (its table replacing `data/u2b-golden-rows.md`); then THE CHAIR'S RULING ON UNIT 3 (fetch the record, E-125 and after, for an entry naming ENGINE STEP 2); then build as ruled, merging the account's lane first (SUPPLY 6's cure of presumptionClasses), 3a (the readers read both forms, nothing moves) and 3b (the writer), each pushed alone, red first, plants, the proof by field (`tools/field-proof.mjs` against the push's parent), the account lane's laws over the 720, the four towns. Merge the account's lane at its tip by name at each unit's start (SUPPLY 6 builds animal feed on it). OWED TO THE CHAIR'S WORD: the arm's case `r2r-village-13` (red by list G, not cured); the walkers unit 2 moved (named red above).
+
+`git rev-parse HEAD` at seating: `4db384db8cfd2497dc840b80cbf73c5e1783a42b` (the measure's lane by name at 15:50 UTC).
+
+# ENGINE STEP 1: STATE (a builder seat of the eighteenth chair; the engine step's first sitting)
+
+Seated by pointer on `lane/engine-step-2026-12-12`, its one writer. Start file `prompts/START-ENGINE-STEP-1.txt` on the
+record at `8dec18a6ee` (its first paragraph ends "written 13:39 UTC on 2026-12-12)"); the seating message amends its
+turn rule (E-116 point 4 (b)). Every time below is from `date -u`. Written 16:37 UTC on 2026-12-12.
+
+## THE BASE (sent 16:09 UTC; ACCEPTED, E-118 point 4)
+
+| Item | Read |
+|---|---|
+| Measure's lane by name | `4db384db8c`; HEAD stood there; the branch made there |
+| Account's lane merged | `ce151fa977` (SUPPLY 4's unit H) by an ordinary merge, `6fda06681e`, no conflict |
+| Five supply test files | `tests/domain/supply/{supplyAccount,supplyLaws,supplyTownInputs}.test.js`, `tests/joins/{supplyGoods,supplyRecipes}.test.js`: 724 of 724 |
+| Reds, 14 files in one run by name | 28 failed of 337 in 12 files, EQUAL to the account lane's named set (proseWiringCensus.walker 9, observedShapeReaders.walker 4, proseNumerics 3, editCorpusRatchet 3, voiceMechanics 2, espionageDormancyFence 1, guidanceRegistry.walker 1, playerFilesAtRest 1, styleShorthandLonghand.walker 1, sectionHelp 1; generatorGoldenMaster 1, worldFactRederive 1); both walkers green |
+| A BASE RED THE SET DOES NOT NAME (found at unit 1's gates, named to the chair, not cured) | `tests/lint/writerReach.walker.test.js` 1 of 52 ("stressTypes on _config is missing from the frozen surfaceReach"), the same at the base worktree `6fda06681e` |
+
+## UNIT 1: THE MEASURES OWED, AND THE ADAPTER ASKED OF A TOWN IN THE MAKING (BUILT, the commits after this line)
+
+NOTHING A TOWN PRINTS OR STORES MOVES (the proof by field below). Code: `src/generators/economy/supplyAtSeam.js` (new;
+`seamRecordOf`, `supplyInputAtSeam`), its arm `tests/generators/supplyAtSeam.test.js` (new). Every table under `data/`
+is taken at `e862bd542c` by a tool under `tools/`.
+
+### (a) THE MAKER'S OWN CONTENT: ITS ROADS, IN THE BIRTH'S ORDER
+
+| # | Road | File :: function (step) | Reaches | Tests that hold it, by name |
+|---|---|---|---|---|
+| 1 | custom grounds | `steps/resolveResources.js` (custom injection from :343; `config.nearbyResourcesCustom`, `nearbyResourceDefinitions`) | a line, by `computeActiveChains.js` :232 (`customDeps.chainsFedByResource`), so the export list through 3g; the reviewed chains (road 6) | `customContentDeterminism`, `customSupplyChainActivation`, `customContentReferencePack.matrix` (tests/generators) |
+| 2 | custom houses | `steps/assembleInstitutions.js` :810 (`source: 'custom'`, `isCustom`, no catalogue id) | the finished goods' supply (`economy/finishedGoodsDemand.js` :57, `customDeps.finishedGoodsSupply`: an export where custom supply meets demand, and `customTradeEndpoints`); the food (`foodLand.js`, `customFoodImpact`) | `customContentDeterminism`, `tests/lib/finishedGoodsSupply`, `customFoodImpact.integration` |
+| 3 | authored trade goods, added or struck (ADD/REMOVE_TRADE_GOOD, `config.customTradeGoods`) | `steps/generateEconomy.js :: applyCustomTradeGoodsConfig` in `computeEconomyState` (:376), then AGAIN in `economyReconcilePass.js :: finalizeTradeLists` at :190 ("this is the final say") | both lists, `customTradeLabels` | `tests/joins/customTradeGoods` |
+| 4 | custom labels' links and categories | `generateEconomy.js :: projectCustomTradeSemantics` (:381, and :360 of the reconcile step) | `tradeLinks`, `customCategoryExports/Imports`, `customTradeLabels` | `customTradeSemanticsAmbiguity`, `customContentReferencePack.matrix` |
+| 5 | custom services | `economyReconcilePass.js` :215 to :311 (a draw `rng.chance(0.3)` unless essential; a provider is a gate) | `availableServices` only; no list | `customServiceProviderGate`, `customServiceProvenance`, `customContentDeterminism` |
+| 6 | a reviewed custom chain's endpoints | `economyReconcilePass.js` :319 to :361 (`evaluateConfirmedCustomSupplyChains`, `promoteActiveCustomChainTrade` :355, `finalizeTradeLists` again :359 with the authored goods, `projectCustomTradeSemantics`) | both lists, `customChains`; the last writer of the lists in the birth | `customSupplyChainActivation`, `tests/domain/customContentMechanicalClaims` |
+
+THE MAKER'S ROADS SET, run by name at every push, green and unedited: those eleven files (`tests/joins/customTradeGoods`,
+`tests/generators/{customSupplyChainActivation,customTradeSemanticsAmbiguity,customContentReferencePack.matrix,
+customContentDeterminism,customServiceProviderGate,customServiceProvenance,customFoodImpact.integration}`,
+`tests/domain/customContentMechanicalClaims`, `tests/lib/{finishedGoodsSupply,dependencyEngineAmbiguity}`).
+
+BY EXECUTION (`data/u1-maker-probe.md`, two hand-built towns): A CUSTOM HOUSE stands on the roster with no catalogue id;
+the adapter reads it `unresolved:<its name>`, at work; the account counts it with no recipe (`noRecipe`), so it needs,
+makes and sells nothing there. A CUSTOM GROUND stands in `config.nearbyResources`, `nearbyResourcesCustom` and
+`nearbyResourceDefinitions`; the adapter does not read it (its grounds are the native roster alone) and the account never
+sees it. Neither stands on either list in those births.
+
+### (b) THE 31 DEPOSIT HOUSES WITH NO CATALOGUE ID: THEIR WRITER (`data/u1-roster31.md`)
+
+THE CASCADE. All 31 (salt works 17, stone quarry 14; town 6, city 7, metropolis 18) first stand after `cascadePass`,
+rows `source: 'cascade'` with no catalogue id (the cascade's rows are not stamped; the adapter resolves them by exact
+name). The other 94 are `assembleInstitutions`' (catalogue id stamped). 125 houses in 110 towns, as M7 counted. The
+cascade's own call site of the withholding law (`cascadeGenerator.js` :213) is where unit 2 refuses them.
+
+### (c) THE SEAM'S EXACT LINE
+
+| Row | Read |
+|---|---|
+| Houses final | after `coherenceRepairPass`; the economy derived again at the reconcile step's :158 where the roster changed |
+| Grounds final | `resolveResources` alone (M1) |
+| Road, food record final | at the end of the reconcile step's re-derivation (:160); the food band reads famine, deficit and surplus, never the stores (`foodBalance.js :: deriveFoodRecord`), so the stores share, which follows the income rows, does not move the food input |
+| FOUND: a house's state under a siege reads the services | `facts/tradeAtWork.js :: houseStoppedBySiege` reads `availableServices`, which the reconcile step makes at :198. Asked before them, the input differs in 12 of 720 (siege towns); asked after them, 720 of 720 equal (`data/u1-seam-720.md`) |
+| The maker's say after the line | :190 (authored goods), :215 (custom services, no list), :319 to :361 (reviewed chains, the last writer): each stays as it stands |
+| Derived from the lists inside the economy step, so made AFTER the function or AGAIN | the income rows kept or re-sourced by the export list (`keepRowsThePageBearsOut`) and each row's sentence (`trueIncomeDesc`, both lists); FROM THE ROWS the prosperity pair (`prosperity`, `prosperityStanding`), the situation line, `economicComplexity` (also the exports' count) and the stores (laid by at the standing label's share); `tradeLinks` (the neighbour's links, `deriveTradeLinks` over the lists); the early owners sidecar (custom only). The neighbour's bias (3m) and the grain words (`sayHowLittleGrain`) are list writers, retired or made a field at their units |
+| A LOOP TO WEIGH AT UNIT 4, NOT 3 | the services read `prosperity` (the upkeep roll), the prosperity reads the income rows, the rows read the EXPORT list, and the siege stops read the services: a written export list can move the prosperity and so, under a siege, a house's state. The import list reaches only the sentences |
+
+PROPOSAL: THE FUNCTION IS ASKED IN `economyReconcilePass` RIGHT AFTER THE NATIVE SERVICES ARE MADE (:204), on the economy
+in hand; the demand imports (:162 to :186) and the canonicalising half of `finalizeTradeLists` retire with unit 3; the
+authored goods (`applyCustomTradeGoodsConfig`, today at :190) move below the function and keep their final say, then the
+custom services and the reviewed chains as they stand; the income rows and sentences, the prosperity pair, the situation
+line, the complexity, the stores and the neighbour's links are made again from the written lists before the authored
+goods. For unit 4: the services are not made again; where a written export list moves the prosperity, the count of such
+towns (and of siege towns whose stops would move) is measured first.
+
+### (d) THE ADAPTER ASKED AT THE LINE, NOTHING WRITTEN
+
+| Step | Result |
+|---|---|
+| Red at the base | the arm red (no such module); then the naive asking (`supplyTownInputs(ctx)` as it stands) red 13 of 14 (grounds, place and road lost) |
+| Green | the arm 15 of 15 (the suite's grid, a siege town `r2s-under_siege-town-0`, the look's city, and "asking writes nothing") |
+| Plants | U1 the raw config read (14 red); U2 no services (1 red: the siege town); U3 no stress (3 red); file sha256 `04e34db04bbca9cb...` equal after |
+| Over the 720 | `data/u1-seam-720.md`: the whole input equal 720 of 720, every part (asked at the step's end through `onStep`; between the line and the step's end nothing the adapter reads is written, by reading: the custom services, the reviewed chains and the traces write services, lists, `customChains` and receipts only) |
+
+### (e) THE TOOL OF THE PROOF BY FIELD
+
+`tools/field-proof.mjs <old-tree> <new-tree> <out.md> [scratch]` births the 720 in each tree (`tools/field-digest.mjs`,
+each tree's own src and plan, one after the other, about 2 minutes each) and compares the stored records field by field
+at the top two levels (240 fields in a birth): which fields differ, in how many towns, by tier. ON (d)'s COMMIT AGAINST
+ITS PARENT (`data/u1-field-proof.md`, `6fda06681e` beside `e862bd542c`): 0 TOWNS, 0 FIELDS. NOTHING MOVED.
+
+### (f) THE FOUR TOWNS (`data/u1-four-towns.md`)
+
+THE RULE, stated in the tool's head before it ran: the owner's city is the look's city (`look-city`); the thorp, the
+village and the town are each the first calm birth of that size in the banked plan's order whose road the account reads
+open: `r2r-thorp-0`, `r2r-village-0`, `r2r-town-0`. Today beside the account, good by good, through `goodsOfListName`:
+the city 19 sold and 12 brought in today, the account 35 and 19 ("Capital" names no good); the thorp 1 and 0, the account
+7 and 3; the village (isolated, a poor road reaching) 0 and 0, the account 17 and 8; the town 6 and 8, the account 12 and
+12 ("Stolen silver plate", "Undeclared wine and oil" name no good). Each line's state beside its houses' states.
+
+### GATES AT UNIT 1
+
+| Gate | Result |
+|---|---|
+| Five supply files, the maker's roads set, the arm (17 files by name) | 849 of 849 |
+| Walkers over src: presumptionClasses, presumedThings, tradeListWriters, writerReach, observedShapeReaders; dataFlowContract | 5 red in 2 files: observedShapeReaders 4 (the base's named set), writerReach 1 (the base's, unnamed; above) |
+| Type ratchet; domain strict; lint on the touched files | 167 (ceiling 167); 1113 (ceiling 1113); exit 0 |
+
+THE HOLDERS UNIT 1 MOVES: NONE (the proof by field).
+
+## UNIT 2: THE WITHHOLDING EXTENDED TO THE DEPOSITS (BUILT, the commit after this line)
+
+THE CHAIR'S MESSAGES HELD: base accepted (16:12 UTC); unit 1 accepted and the seam's line ruled as proposed (16:48 UTC);
+the STOP at unit 2 ruled (A) (16:54 UTC): the 45 towns are the unit's moved set, every move following from the roster; (B)
+is not built. The account's lane merged at its tip `bc915971d5` (SUPPLY 5's X; lists G and W proposed), by an ordinary
+merge, `da5fb7befa`, no conflict: the unit's base.
+
+CODE: `src/domain/supply/depositWithholding.js` (new; `depositWithholdsHouse(land, house)`: a house whose recipe wins a
+deposit, none of its grounds named among the native keys in any state, no stand-in named, on every terrain; a custom
+row never). The three call sites ask it beside `landWithholdsHouse` after their draw, each on its own line, no cited
+line moved: `assembleInstitutions.js` :26 and :451 (the draw and the exclusive group's winner, :581 and :631),
+`cascadeGenerator.js` :10 and :213 (the 31 of unit 1 (b); the cascade's place under its cap taken),
+`factionCorrelation.js` :17 and :227. The recipes' importers' guard green and unedited. ARM:
+`tests/generators/depositWithholding.test.js` (new).
+
+| Step | Result |
+|---|---|
+| Red at `da5fb7befa` | 6 of 11 (the four named births, two cases of the one question) |
+| Green | 19 of 19 (with the ruling's hold: after every roster pass no deposit house stands with no ground, on the four named and four towns of the moved set) |
+| Plants | D1 cascade site unasked 1 red; D2 draw site unasked 3; D3 terrain-keyed 4; D4 a custom row withheld 1; D5 own ground ignored 4; sha256 equal after (`7c739380...`, `7fc22f7d...`, `b0cf8c50...`) |
+| The refused, old beside new (`data/u2-rosters.md`) | deposit houses with no ground 125 to 0 in 110 towns (stone quarry 57, salt works 48, mine 13, open cast mine 7, by tier in the table) |
+| THE MOVED SET (ruled (A)) | 160 other roster rows in 45 towns, listed by town and row with its source: cascade 73 added, 76 removed; coherence_repair 3 and 2; generated 3 and 2; faction_boost 1 removed. Three hamlets moved only `simulationTrace` and the coherence receipt (`r2r-hamlet-24`, `r2s-occupied-hamlet-1`, `r2s-recently_betrayed-hamlet-2`) |
+| The proof by field (`data/u2-field-proof.md`) | 113 towns, 85 fields, every one a town with a house moved or one of the three hamlets; no field moved in any other town |
+| `noGround` | 0 by construction (no deposit house with no ground stands after the roster passes, over the 720, by the tool) |
+| The four towns (`data/u2-four-towns.md`) | UNMOVED by unit 2 (the tool at `da5fb7befa` and in the unit's tree equal); their account side differs from unit 1's table by SUPPLY 5's X, not by this unit |
+| Gates | five supply files, the maker's roads set, the two arms, `desertWithholdsHouses`: 909 of 909 in 19 files; ratchet 167; strict 1113; lint 0 |
+
+THE HOLDERS (E-115 point 3 (l); NOT ONE TAKEN AGAIN), the eight content holders run by name at the base and with the unit:
+
+| Holder | At the base `da5fb7befa` | With unit 2 |
+|---|---|---|
+| `tests/property/generatorGoldenMaster.test.js` | red 1 (the named set) | red 1; the whole-town rows of the 45 towns' configs where its corpus meets them: NOT SEPARATED (its corpus is its own 525, not the 720; owed below) |
+| `tests/domain/worldFactRederive.test.js` | red 1 (the named set) | red 1 |
+| `tests/property/dossierProseManifest.test.js` | red 3 (all 1,050 rows already moved at the base) | red 3 |
+| `tests/property/heraldKnowledgeDeskGolden.test.js` | red 1 (desk hash `ec4380ee...`) | red 1, THE HASH MOVES AGAIN (`fb1d24ad...`): NAMED RED for the chair's signing |
+| `tests/domain/editWorldFactResources.test.js` | red 2 | red 2 |
+| `tests/generators/generationForkCensus.test.js` | red 1 (A1) | RED 2: A4 NEW ("both landing triples re-executed ... zero differing landing paths"): NAMED RED for the chair's signing |
+| `tests/lint/generatorVersionRelease.test.js`, `tests/pdf/goldenViewModel.test.js` | green | green |
+
+THE BASE'S REDS NAMED HERE (not this unit's; not cured): at `da5fb7befa` the prose manifest 3, the herald desk 1, the
+edit pins 2 and the fork census 1 stand red beside the named set.
+
+## RESUME PLAN (a successor starts here alone)
+
+Read COMMON, the start file, this file, the record from E-115 to its end. `npm ci`. A base worktree outside the repository
+at the parent of the unit under proof, `node_modules` linked, for `tools/field-proof.mjs` (its scratch keeps `old.jsonl`
+and `new.jsonl` for `tools/u2-rosters.mjs`).
+
+BUILT: unit 1 (`1b8320f986`, accepted), unit 2 (the commit after its line). NEXT, IN ORDER:
+1. UNIT 3'S PROPOSAL, ONE MESSAGE, NOTHING BUILT (start file; E-115 points 3 (b), (c), (d), (f), (j)), ON THE LINE RULED
+   AT 16:48 UTC: the one writer in `economyReconcilePass` right after the native services (:204); the demand imports and
+   the canonicalising part of `finalizeTradeLists` retire; the authored goods below it keep the final say; the income
+   rows and sentences, the prosperity pair, the situation line, the complexity, the stores and the neighbour's links made
+   again; the services NOT made again. The proposal names: the function's shape and file (beside
+   `src/generators/economy/supplyAtSeam.js`); the import writers it retires (M1 3h, 3j, 3k's labels, the demand pass, the
+   birth's imports of `generateNarratives`) and what each one's draw needs to stay as it is (the dead draws of
+   `getGoodsModifiers` and the slave label kept); each trailing mark's fate and readers (`supplyLaws.js :: TRAILING_MARKS`);
+   M2's import readers it cures and how each reads a stored town's old labels; the stored list's order by measure; the
+   four towns old beside new. The account's lane at its tip first (X's `input.listed`, `must`, `may`, `pool`; lists G and
+   W being built: `farRoad`).
+2. OWED FROM UNIT 2: the generator golden master's own corpus (525 configs) old beside new, by row, to name the golden
+   rows unit 2 moves (a tool like `field-proof.mjs` over that corpus); the chair signs.
