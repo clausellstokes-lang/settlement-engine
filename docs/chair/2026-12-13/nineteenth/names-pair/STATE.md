@@ -900,7 +900,10 @@ before the close. Nothing else rules this seat; the tie rows still wait on the c
   page, the map's register) AND STORED in the chronicle, which the shared gallery carries (`lib/gallery.js`, its chronicle
   entry keeps `narrativeSummary`) to a reader's page.
 - STOP by the chair's point 3: a surface a players' page reads prints it. Not built; no file of the product changed. A
-  finding was sent to the chair by message.
+  finding was sent to the chair by message: "the chronicle's line and a house withheld from readers: to be measured on
+  the veil's lane".
+- RULED BY THE CHAIR (by message, 19:32 UTC): THE STOP IS RIGHT. The unit passes to the veil's lane
+  (`lane/server-veil-2026-12-06`); this lane keeps the measure and builds no part of it.
 
 ## THE CLOSE (written 19:17 UTC on 2026-12-14)
 
@@ -919,7 +922,8 @@ the close.
    each push's hook ran the three gates green on them.
 2. BATCH 5b: BUILT AND PUSHED. BATCH 6: MEASURED AND PUSHED, no site to face. BATCH 7a: BUILT AND PUSHED (this section).
 3. THE TIE ROWS WAIT: as NAMES PAIR 4's RESUME PLAN point 3 words it, on the chair's word naming the join's tip. THE
-   UNIT OF T-15 POINT 6 (a person's label in an event's line) IS STOPPED, measured above: it waits on the chair's word.
+   UNIT OF T-15 POINT 6 (a person's label in an event's line) IS STOPPED and PASSED TO THE VEIL'S LANE by the chair's
+   word: not this lane's. The narration's other reading stays named (batch 6).
 4. NEXT, a batch a commit, pushed after each: (7b) THE DOSSIER SEARCH as NAMED, NOT BUILT words it (read
    `dossier/dossierSearch.js` whole first; measure what a reader's view holds of a withheld card's office). Then units 5,
    6, 7, 9, 10 as START-NAMES-PAIR-1 words them.
