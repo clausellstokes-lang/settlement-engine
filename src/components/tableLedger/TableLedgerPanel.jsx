@@ -224,7 +224,7 @@ export default function TableLedgerPanel() {
           style={{ ...selectStyle, resize: 'vertical', minHeight: 44 }}
         />
         <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, margin: `${SP.xs}px 0 0` }}>
-          Kept verbatim on the receipt. Flavor only: the engine does not read it.
+          Kept verbatim on the receipt. Flavor only.
         </p>
       </div>
 

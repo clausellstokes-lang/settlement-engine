@@ -283,25 +283,25 @@ const CHART_CENSUS = Object.freeze([
   {
     id: 'pdf-overview-produced',
     path: 'src/pdf/sections/Overview.jsx', dim: 'width',
-    drawn: '`${prodPct}%`', figure: 'smart(prod)',
+    drawn: '`${prodPct}%`', figure: 'foodFigure(prod)',
     verdict: 'one-source', sharedOn: ['production'],
   },
   {
     id: 'pdf-overview-needed',
     path: 'src/pdf/sections/Overview.jsx', dim: 'width',
-    drawn: '`${needPct}%`', figure: 'smart(need)',
+    drawn: '`${needPct}%`', figure: 'foodFigure(need)',
     verdict: 'one-source', sharedOn: ['need'],
   },
   {
     id: 'pdf-economics-produced',
     path: 'src/pdf/sections/EconomicsTrade.jsx', dim: 'width',
-    drawn: '`${prodPct}%`', figure: 'smart(prod)',
+    drawn: '`${prodPct}%`', figure: 'foodFigure(prod)',
     verdict: 'one-source', sharedOn: ['production'],
   },
   {
     id: 'pdf-economics-needed',
     path: 'src/pdf/sections/EconomicsTrade.jsx', dim: 'width',
-    drawn: '`${needPct}%`', figure: 'smart(need)',
+    drawn: '`${needPct}%`', figure: 'foodFigure(need)',
     verdict: 'one-source', sharedOn: ['need'],
   },
   {

@@ -46,7 +46,7 @@ const POLISH_HINT = t('ai.inlineHint', { cost: getAiCost('narrative') });
 export const OWNER_ACTIONS = Object.freeze([
   { id: 'canonize', words: t('detail.canonizeCta'), main: true, hint: t('detail.canonizeHint') },
   { id: 'session', words: 'Session Mode', hint: 'A distraction-free run-of-play view for the table.' },
-  { id: 'edit', words: 'Edit Dossier', hint: 'Edit dossier prose. Edited NPCs survive a reroll.' },
+  { id: 'edit', words: 'Edit Dossier', hint: 'Edit dossier prose. Edited NPCs are kept when NPCs are regenerated.' },
   { id: 'polish', words: t('ai.polishCta'), hint: POLISH_HINT, cost: costOf(POLISH_HINT) },
   { id: 'export', words: t('export.primaryCta'), launch: true },
   { id: 'share', words: 'Share to Gallery', hint: 'Publish this dossier to the public gallery, or manage its listing.' },
@@ -65,7 +65,7 @@ export const NARRATED_ACTIONS = Object.freeze(OWNER_ACTIONS.map((a) => (a.id ===
  */
 export const DRAFT_ACTIONS = Object.freeze([
   { id: 'save', words: 'Save to Library', main: true },
-  { id: 'simulated', words: 'How this was simulated' },
+  { id: 'simulated', words: 'How it was made' },
   { id: 'forge', words: 'Forge again' },
   { id: 'new', words: 'New Draft' },
 ]);

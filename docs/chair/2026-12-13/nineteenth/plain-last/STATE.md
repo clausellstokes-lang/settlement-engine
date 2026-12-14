@@ -1,0 +1,110 @@
+# PLAIN LAST 1: STATE (kept current at every push)
+
+The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbwhf42pzargjB`). Start file:
+`docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-LAST-1.txt` on the record (`lane/chair-2026-11-08` at
+`63449ed44c99`), sha256 `3432c29b...81da73`. Lane `lane/plain-last-2026-12-14`, made at
+`efa3ccd37ad7007459cbb81c8206b34dd8088e33` (the join after merge 33). OLD-NEW.md beside this file is the owner's list.
+
+## UNITS
+
+| unit | what | state |
+|---|---|---|
+| 1 | THE BASE | DONE 09:37 UTC: `npm ci` 0; the three push gates 0 (lint 0 errors, 40 warnings, the base's) |
+| 2 | THE SMALL ROWS (a) to (g) | BUILT, this push |
+| 3 | THE REFERENCE'S SHUT DOORS | next |
+| 4 | THE PILLS (9 entries in `src/copy/sectionHelp.js`) | owed |
+| 5 | THE GUIDE'S OWN REWRITE (5 sections, 8 sub-heads, 20 steps, the living world's file) | owed |
+| 6 | THE GUARD | owed; built before the line whatever else is not |
+
+## UNIT 2: THE SMALL ROWS (words; red first released, N-96 (c))
+
+- (a) THE PAGE AFTER A PAYMENT: "Checking the payment."; "Thank you."; and, by the brief's own rule that no provider is
+  named on that page, the failed card's remedy says "payment receipt" for "Stripe receipt". No pin held these lines.
+- (b) THE DEAD KEY `authBlurb.freeBody`: no reader in `src` (searched, a key built from pieces included: the whole
+  `authBlurb` namespace has no reader in `src`; only `freeBody` is this row's). The key left; its one pin, the case
+  "free blurb is where full-size generation lives" in `tests/copy/pricingP9.test.js`, asserted on the key alone and left
+  with it (SIGNED BY THE SEAT). `copyKeyResolution.walker` green.
+- (c) THE CARD UNDER AN UNNARRATED SETTLEMENT'S TITLE (`AIInlineCard`, edit mode): the card keeps its label, its button
+  and the price it is handed; the sentence on how a narration arrives, the instruction before it and the reassurance
+  after it are gone; handed no price, no paragraph is drawn. The price holder `liveFaultsMarkAndPrice` keeps its
+  guarantee (no price unhanded; the handed price printed), its three matches re-aimed (SIGNED BY THE SEAT).
+- (d) THE SESSION LEDGER: "Kept verbatim on the receipt. Flavor only." (N-125); its pin in `wordsBuildC.pins` re-aimed.
+- (e) THE NEW FRAME'S RAIL: the look's sample rail (`samples/look/LookRail.jsx`) held two copies the live page re-worded
+  ("Edited NPCs survive a reroll."; "How this was simulated"): each takes its original's form. No stored sample page holds
+  either line (searched); `sectionListLive`, `dossierRailLive` green; `dossierBarLive` 7 red, THE BASE'S SEVEN by name.
+- (f) THE PRINTED DOSSIER: E9: the food figures of the Overview's food bar and of Economics and Trade print through
+  `foodFigure` (`src/pdf/lib/format.js`, new): from a thousand up the product's `formatCount`, below it `smart` as
+  before. The tab's row already printed through `formatCount`; the parity holder `foodFiguresEverySurface` reads the
+  PDF's figures with grouping now (its four PDF patterns `(\d+)` to `([\d,]+)`; the figure compared is the same number,
+  the commas stripped as the tab's side already did): GREEN, the parity held both ways. `chartProportionCensus` ARM 2:
+  four rows' `figure` re-aimed from `smart(...)` to `foodFigure(...)`, the drawn run and the figure still one source
+  (SIGNED BY THE SEAT). E13, FOUND BY THE PRINT'S OWN READ (the census's `exports-read.tsv`, pages 7 and 8: "Essential
+  Religious Church", "Essential Housing", "Essential Water"): no template composes them; they are a house's tag chips
+  printed side by side, and "Essential" is the catalogue's own flag `essential` (a house the catalogue requires), a key.
+  The flag is no longer printed; every other tag stands as a word; a house whose only tag is the flag prints no tag row.
+- (g) THE EVENT COMPOSER, read by group: three rows built (a patron "above"; a level "below"; "Try again in a moment"
+  twice). Every other hint stands (a choice's label, what a choice does in the town, a state). The refusal of a power's
+  rename STANDS: it names no machinery, no part of the screen, sells nothing, forecasts nothing.
+- HOLDERS BY NAME (every test naming a changed file, 82 files in two runs): green but for the base's reds, each the
+  same by case name at `efa3ccd37` in a scratch worktree: `voiceMechanics` 2 (the JSX debt of two sample files, the same
+  body), `styleLaw.walker` 1 (two dead allowances of `the-engine`, the same body), `dossierBarLive` 7,
+  `houseNameCallers.scan` 1, `safetyReaderBytes` 1 (3300 of 3300 moved at the base too).
+- THE EDGE GUARD (N-120 point 2 (b)): one import added under `src` (`src/pdf/lib/format.js` reads
+  `src/domain/formatNumber.js`, a leaf with no imports, already read by the PDF's Overview): `engineCoreLazyEdge` run by
+  name, GREEN. No edge added.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/copy/pricingP9.test.js` | the case "free blurb is where full-size generation lives" (asserts on `authBlurb.freeBody`) | (gone with the key) | row 2 (b): the brief orders the dead key out; the case pinned the key alone |
+| `tests/components/liveFaultsMarkAndPrice.test.jsx` | anti-vacuity `/Polish this draft with AI\./`; `/Costs 5 credits,/`; `/Costs 1 credit,/` | `/Polish with AI/` (the card's button); `/Costs 5 credits\./`; `/Costs 1 credit\./` | row 2 (c): the sentence ruled by the brief; the price guarantee unchanged |
+| `tests/copy/wordsBuildC.pins.test.js` | DS4: "Kept verbatim on the receipt. Flavor only: the engine does not read it." | "Kept verbatim on the receipt. Flavor only." | row 2 (d): N-125 |
+| `tests/pdf/foodFiguresEverySurface.test.jsx` | the PDF's four patterns `PRODUCED\|(\d+)`, `NEEDED`, `DEFICIT`, `provision covers` | `([\d,]+)` | row 2 (f) E9: the figure printed grouped; the number compared unchanged |
+| `tests/lint/chartProportionCensus.walker.test.js` | four rows' figure `smart(prod)`, `smart(need)` (Overview, Economics and Trade) | `foodFigure(prod)`, `foodFigure(need)` | row 2 (f) E9: the same variable through the new helper; the pair still one source |
+| (a reading, N-96 (b)) | the card of 2 (c): what "keeps its label, its action and its price" leaves | the instruction and the reassurance go with the forecast | the cheaper of two honest readings |
+| (a reading, N-96 (b)) | the page after a payment: "no provider is named on that page" | the failed card's "Stripe receipt" is "payment receipt" too | the brief's own rule for the page |
+| (a reading, N-96 (b)) | E13: "the need names a template composes" | the tag chips; the catalogue's flag `essential` not printed | what the print shows; no template exists |
+
+## FOR THE OWNER'S SIGNING
+
+(none yet)
+
+## FOR THE CHAIR'S SIGNING
+
+(the guard's register, at unit 6)
+
+## FOR THE JOINER, BY FILE (every file outside docs this lane changed)
+
+| file | hunk |
+|---|---|
+| `src/components/SingleDossierSuccessPage.jsx` | three lines (2 (a)) |
+| `src/copy/en.js` | `authBlurb.freeBody` out (2 (b)) |
+| `tests/copy/pricingP9.test.js` | one case out (2 (b)) |
+| `src/components/settlement/AIInlineCard.jsx`, `tests/components/liveFaultsMarkAndPrice.test.jsx` | the card's paragraph (2 (c)) |
+| `src/components/tableLedger/TableLedgerPanel.jsx`, `tests/copy/wordsBuildC.pins.test.js` | one line (2 (d)) |
+| `src/components/organic/samples/look/LookRail.jsx` | two copies (2 (e)) |
+| `src/pdf/lib/format.js`, `src/pdf/sections/Overview.jsx`, `src/pdf/sections/EconomicsTrade.jsx`, `tests/pdf/foodFiguresEverySurface.test.jsx`, `tests/lint/chartProportionCensus.walker.test.js` | E9 |
+| `src/pdf/sections/Institutions.jsx` | E13 |
+| `src/components/settlement/eventComposer/EventComposerCorruptionFields.jsx`, `EventComposerRelationshipExtras.jsx`, `applyOutcome.js` | 2 (g) |
+
+STORED PICTURES THAT MAY RED (none run, none taken): any picture of the page after a payment, of the edit mode's inline
+card, of the Session Ledger's form, of the printed dossier's Overview, Economics and Trade or Institutions pages. A
+stale e2e name: `e2e/phone-horizontal-overflow.spec.js` asks for the control "How this was simulated", which the live
+page names "How it was made" (PLAIN DOSSIER's row; not changed by this seat): for the join's browser run.
+
+## WHAT WAS NOT BUILT, BY ROW
+
+- `authBlurb`'s other three keys have no reader either: not this row's (the brief names one key); named.
+- The refusal of a power's rename: read, stands (2 (g)).
+
+## RESUME PLAN (for a successor on another account, from this file alone)
+
+1. A full clone; `npm ci`; read COMMON (`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the record
+   `lane/chair-2026-11-08`), `prompts/START-PLAIN-LAST-1.txt` there with what it takes by pointer, the chair's entries
+   from N-128 on that name PLAIN LAST or this lane, this file and OLD-NEW.md.
+2. The lane's tip is the base; the base's reds are listed under unit 2 (COMMON point 16 (d)).
+3. Next: unit 3 (the 80 operations of the four shut doors leave the Compendium's Operations tab and its A to Z while
+   their doors are shut; BEHAVIOUR: red first, one plant); then 4, 5, 6 as the start file has them; unit 6 before the
+   line whatever else is not.
+4. NOT YOURS UNTIL THE CHAIR'S WORD: the seven sentences on what a share shows, hides or copies (PLAIN REST 1's STATE).

@@ -63,7 +63,7 @@ export function EventComposerCorruptionFields({
       ) : (
         <Field label="Criminal organization" hint="No criminal organization in this settlement to corrupt through">
           <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontFamily: sans, color: MUTED, padding: '6px 0' }}>
-            This settlement has no criminal organization. Add one (e.g. a Thieves&rsquo; Guild) before imposing corruption, or choose a foreign patron above.
+            This settlement has no criminal organization. Add one (e.g. a Thieves&rsquo; Guild) before imposing corruption, or choose a foreign patron.
           </div>
         </Field>
       )}

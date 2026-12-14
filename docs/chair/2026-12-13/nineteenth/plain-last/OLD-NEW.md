@@ -1,0 +1,67 @@
+# PLAIN LAST 1: OLD BESIDE NEW (the owner's list; every line this seat changed, in the order a reader meets it)
+
+Plain words, no file's name. Each row is the owner's to strike.
+
+## UNIT 2: THE SMALL ROWS THE PLAIN LANES LEFT
+
+### The page after a payment
+
+| where | old | new |
+|---|---|---|
+| while the payment is checked, under "Confirming your purchase" | Checking the paid Stripe session before preparing the PDF. | Checking the payment. |
+| the dossier is ready, the line under the heading | Thanks for backing the work. {name} is yours. The download should begin automatically. | Thank you. {name} is yours. The download should begin automatically. |
+| the dossier could not be verified, the remedy | ... Check your Stripe receipt for the session ID and send it to support. | ... Check your payment receipt for the session ID and send it to support. |
+
+The third row is the brief's own rule for the page ("no provider is named on that page"): the remedy keeps its meaning.
+
+### The sign-in
+
+| where | old | new |
+|---|---|---|
+| (printed nowhere: the free account's line, a key no screen reads) | Generate any size, from hamlet to metropolis, and save your work. Keep any dossier's PDF for $2.99. | (gone, with its key) |
+
+### A settlement not yet narrated: the card under its title (in edit mode)
+
+| where | old | new |
+|---|---|---|
+| the card's line, handed a price | Polish this draft with AI. Costs {n} credits, streams section by section. Partial failures keep your raw draft intact, and you can revert to raw any time. | Costs {n} credits. |
+| the card's line, handed no price (as today) | Polish this draft with AI. Streams section by section. Partial failures keep your raw draft intact, and you can revert to raw any time. | (no line: the card keeps its label "Want table-ready prose?" and its button "Polish with AI") |
+
+### The Session Ledger, under "In your own words"
+
+| where | old | new |
+|---|---|---|
+| the field's note | Kept verbatim on the receipt. Flavor only: the engine does not read it. | Kept verbatim on the receipt. Flavor only. |
+
+### The new frame's rail (the look's sample rail, which holds its own copies of the live words)
+
+| where | old | new |
+|---|---|---|
+| Edit Dossier, its hint | Edit dossier prose. Edited NPCs survive a reroll. | Edit dossier prose. Edited NPCs are kept when NPCs are regenerated. |
+| the draft's verbs | How this was simulated | How it was made |
+
+Each now reads as its original reads on the live page.
+
+### The printed dossier
+
+| where | old | new |
+|---|---|---|
+| Overview, the food bar; Economics and Trade, the food block (a figure of a thousand or more) | Produced 7834 / Needed 15128 / Deficit 7294 | Produced 7,834 / Needed 15,128 / Deficit 7,294 |
+| Institutions, a house's tags | Essential · Religious · Church (and "Essential" before Housing, Water and the rest) | Religious · Church (the catalogue's own flag "essential" is not printed) |
+
+The food figures now read as the Economics tab's row reads them (it already printed "15,128").
+
+### The event composer
+
+| where | old | new |
+|---|---|---|
+| corruption, no criminal organization | ... before imposing corruption, or choose a foreign patron above. | ... before imposing corruption, or choose a foreign patron. |
+| an infiltration's instigating neighbour, its hint | Optional. Names who is behind the infiltration; sours that neighbour by the level below | Optional. Names who is behind the infiltration; sours that neighbour by the chosen level |
+| a change that could not be queued | This change could not be queued right now. Try again in a moment. | This change could not be queued right now. Try again. |
+| changes that could not be queued | These changes could not be queued right now. Try again in a moment. | These changes could not be queued right now. Try again. |
+
+READ AND STANDING (row (g)): every other hint of the composer is a choice's label, a field's hint of what the choice
+does in the town, or a state; none names the machinery, speaks of the screen, sells or forecasts. The refusal of a
+power's rename ("... is already written in this town's text. Choose a different name, so renaming this power never
+rewrites it.") names no machinery, no part of the screen, sells nothing and forecasts nothing: it STANDS (its "town"
+is one word for one thing, not this row's rule).
