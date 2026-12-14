@@ -862,3 +862,145 @@ test.describe('phone layout: the Surveyor tab shows its own words at 390px', () 
     }
   });
 });
+
+/**
+ * P42-B (site defects J, 2026-12-14): ON A PHONE THE SURVEYOR'S TAB MEETS NO CONTROL OF ANY
+ * PAGE, AND NO PAGE'S CONTROL MOVES FOR IT. Measured by SITE-DEFECTS I (the lane's map,
+ * `docs/chair/2026-12-08/seventeenth/site-defects-e/tools/sd-free-map.cjs`): at rest the tab,
+ * on the left edge under the header, lay over a page's own Back on every compendium section
+ * and entry, the gallery's hubs, a made settlement and a saved one, so a tap on Back opened the
+ * chat. No place on the left edge is free on every page; the chosen form (B) hangs the tab from
+ * the header's foot, 150 px from the left. A CONTROL is the map's own selector; MEETS is any
+ * overlap of area above 0 between whole boxes, the tab's own box excepted. A TAP is a touch at
+ * the control's centre, as a person's thumb lands.
+ */
+for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
+  test.describe(`phone layout: the Surveyor tab meets no page's control at ${w}x${h}`, () => {
+    test.use({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true });
+
+    test(`P42-B: at ${w}x${h} the tab meets no control, a page's Back goes back, and the tab opens the chat`, async ({ page }) => {
+      test.setTimeout(240_000);
+      await page.addInitScript(() => {
+        try {
+          localStorage.setItem('settlement_mock_auth', JSON.stringify({
+            user: { id: 'mock-staff-p42b', email: 'staff-p42b@example.test', user_metadata: {} },
+            session: { access_token: 'mock-token' },
+            tier: 'premium',
+            role: 'admin',
+            displayName: 'Staff',
+            isFounder: false,
+            needsVerification: false,
+            emailNotifications: true,
+          }));
+        } catch { /* private mode */ }
+      });
+      const rest = async () => {
+        await page.waitForLoadState('networkidle').catch(() => {});
+        await page.evaluate(async () => {
+          window.scrollTo(0, 0);
+          if (document.fonts?.ready) await document.fonts.ready;
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        });
+        await page.waitForTimeout(300);
+      };
+      // The tab's box and every visible control it meets (the map's selector and its test of meeting).
+      const meets = () => page.evaluate(() => {
+        const tab = document.querySelector('button.sf-door-tab');
+        if (!tab) return null;
+        const t = tab.getBoundingClientRect();
+        const SEL = 'a[href], button, input, select, textarea, summary, [role="button"], [role="link"], [role="tab"], [role="checkbox"], [role="switch"], [role="menuitem"], [tabindex]:not([tabindex="-1"])';
+        const shown = (el) => { const cs = getComputedStyle(el); return cs.visibility !== 'hidden' && cs.display !== 'none' && parseFloat(cs.opacity) > 0; };
+        return [...document.querySelectorAll(SEL)].filter((el) => {
+          if (el === tab || tab.contains(el)) return false;
+          const r = el.getBoundingClientRect();
+          if (r.width < 1 || r.height < 1 || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return false;
+          return shown(el) && Math.min(r.right, t.right) - Math.max(r.left, t.left) > 0 && Math.min(r.bottom, t.bottom) - Math.max(r.top, t.top) > 0;
+        }).map((el) => `${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') || el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 30)}"`);
+      });
+      // The centre of a visible control whose words are exactly `name`, in the top of the page.
+      const centreOf = (name) => page.evaluate((nm) => {
+        const el = [...document.querySelectorAll('a[href], button, [role="button"]')].find((e) => {
+          const r = e.getBoundingClientRect();
+          return r.width > 0 && r.top < 300 && (e.getAttribute('aria-label') || e.textContent || '').trim() === nm;
+        });
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      }, name);
+      const chat = page.getByRole('dialog', { name: 'The Surveyor' });
+
+      // Each page: the tab meets nothing; a tap on the tab opens the chat, which closes by touch.
+      // Every fault of every page is gathered, so a red names each kind of page it holds.
+      const faults = [];
+      const check = async (label) => {
+        await rest();
+        const met = await meets();
+        expect(met, `${label}: the door drew no tab for an admitted session`).not.toBeNull();
+        if (met.length) faults.push(`${label}: at rest the Surveyor's tab meets ${met.join(', ')}`);
+        const tab = await page.locator('button.sf-door-tab').boundingBox();
+        await page.touchscreen.tap(tab.x + tab.width / 2, tab.y + tab.height / 2);
+        await expect(chat, `${label}: a tap on the tab did not open the chat`).toHaveCount(1);
+        await page.getByRole('button', { name: 'Close the Surveyor', exact: true }).tap();
+        await expect(chat, `${label}: the chat did not close`).toHaveCount(0);
+        await rest();
+      };
+      // A tap on the page's own Back goes back: the chat stays shut and the page leaves.
+      const tapBack = async (label, name) => {
+        const at = await centreOf(name);
+        expect(at, `${label}: the page drew no "${name}"`).not.toBeNull();
+        const before = page.url();
+        await page.touchscreen.tap(at.x, at.y);
+        await page.waitForTimeout(600);
+        if (await chat.count()) {
+          faults.push(`${label}: a tap on the page's "${name}" opened the chat`);
+          await page.getByRole('button', { name: 'Close the Surveyor', exact: true }).tap();
+          await expect(chat).toHaveCount(0);
+        }
+        await rest();
+        const gone = (await centreOf(name)) === null;
+        if (page.url() === before && !gone) faults.push(`${label}: a tap on "${name}" did not go back`);
+      };
+
+      // 1. A compendium section, reached by a tap in /compendium.
+      await page.goto('/compendium');
+      await rest();
+      await page.locator('a[href="/compendium/tiers"]').first().click();
+      await check('a compendium section');
+      await tapBack('a compendium section', 'Back');
+      // 2. A compendium entry, opened by its address as a link is followed.
+      await page.goto('/compendium/tier-thorp');
+      await check('a compendium entry');
+      await tapBack('a compendium entry', 'Back');
+      // 3. A gallery hub.
+      await page.goto('/gallery/at-war');
+      await check('a gallery hub');
+      await tapBack('a gallery hub', 'Back to gallery');
+      // 4. A settlement just made.
+      await page.goto('/create');
+      await rest();
+      await page.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first().click();
+      await page.getByRole('button', { name: /^Save to Library$/ }).waitFor({ timeout: 60_000 });
+      await page.keyboard.press('Escape').catch(() => {});
+      await check('a made settlement');
+      await page.getByRole('button', { name: /^Save to Library$/ }).click();
+      await page.getByRole('button', { name: /Saved to Library/ }).waitFor({ timeout: 15_000 });
+      await rest();
+      await tapBack('a made settlement', 'Back');
+      // 5. A saved settlement opened from the Library.
+      const saved = await page.evaluate(() => (JSON.parse(localStorage.getItem('dnd_settlement_saves') || '[]')[0] || {}).name);
+      expect(saved, 'anti-vacuity: the settlement was saved').toBeTruthy();
+      await page.goto('/settlements');
+      await rest();
+      await page.getByText(saved, { exact: false }).first().click();
+      await page.getByRole('button', { name: /Back to list/i }).waitFor({ timeout: 15_000 });
+      await check('a saved settlement');
+      await tapBack('a saved settlement', 'Back to list');
+      // 6 and 7. Two pages the tab never met.
+      await page.goto('/create');
+      await check('/create');
+      await page.goto('/about/guide');
+      await check('/about/guide');
+      expect(faults, 'on a phone the Surveyor\'s tab meets a page\'s own control').toEqual([]);
+    });
+  });
+}
