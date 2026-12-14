@@ -58,11 +58,34 @@ tellable 0; tellable by none and refused 0; the kind of trouble left open: the t
 
 By name after the unit: the rumors' six files and `engineCoreLazyEdge`, 42 of 42 green.
 
+## UNIT 3, THE CHAIR'S FIND ADDED (by message of 19:24 UTC; built 19:28 to 19:36 UTC)
+
+THE FIND (the chair's read of RUMORS REDESIGN 2's unit 4; on the record in the chair's next entry): a dead wrong rumor of a
+debt could name a person whose own card says they owe, so the maker's line "{target} owes nobody." contradicted the card.
+MEASURED FIRST over the field of 528 towns, after unit 3: of 72 dead wrong debts, 1 names one whose secret says they owe
+(the record's own reader, `npcData.js :: secretOwes`), 1 one whose own line says so; no stored kind of a secret exists (a
+secret is stored as its words alone), and the stored pool lines and rare secrets that say so gave none. Of 91 dead wrong
+rumors of bad blood between two, NONE names two whose card says they are at odds: the debt's part alone is built.
+
+WHAT IS GUARANTEED: THE MAKER'S LINE UNDER A DEAD WRONG RUMOR SAYS NOTHING THE TARGET'S OWN CARD CONTRADICTS. The draw passes
+a debt over where the target's own card says they owe, as it does for a tie (T-2 point 5 (b)): a secret read by the record's
+own reader, or a secret or a person's own line of its pool that says so (`townRumors.js :: CARD_SAYS_OWES`, `cardSaysOwes`;
+neither data file is imported; the test pins each line to its pool and reads the card by `secretOwes` itself). A secret is
+read only to pass a rumor over; a secret is still no dead wrong rumor's matter. HELD BY `rumorsKindBlind.test.js` "THE MAKER'S
+LINE UNDER A DEAD WRONG DEBT SAYS NOTHING THE TARGET'S OWN CARD CONTRADICTS" (two births of the field added): RED at
+`58362d213afa`; green after; PLANT (the draw no longer reading the card) reds it; taken out, `townRumors.js` `a17a0bf6f41a`
+equal. The page that reads a secret is the maker's alone; nothing a reader's page withholds is touched.
+
+WHAT MOVES: 3 dead wrong debts in 3 towns take another small matter; no kind, no count, no birth. THE MEASURE AFTER: 2,811
+rumors; FRAME 1,186; HEAD 342; AIM 342; POWERS 0; NAMED 108; LIFTABLE 1,274: 511 true, 441 half right, 322 dead wrong;
+liftable and tellable 0; tellable by none and refused 0; the kind of trouble open: the town's debt. By name: the rumors'
+six files and `engineCoreLazyEdge`, 43 of 43 green.
+
 ## FOR THE PLAYERS' GAIN'S BUILDER (RUMORS REDESIGN 3)
 
 - THE CALL DOES NOT CHANGE: `rumorLiftable(settlement, rumorId)` from `src/domain/rumors/rumorWords.js`.
 - WHAT A LIFTABLE RUMOR MAY NAME: as RUMORS REDESIGN 2 says below, but a trouble's kind is now the town's debt alone.
-- A merge keeps: `NO_STAKE_YET` and `stakedOf` in `townRumors.js`; `OPEN_TROUBLES` as it stands.
+- A merge keeps: `NO_STAKE_YET`, `stakedOf`, `CARD_SAYS_OWES` and `cardSaysOwes` in `townRumors.js`; `OPEN_TROUBLES` as it stands.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -83,14 +106,17 @@ A successor on another account starts from this file alone:
 1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`); read
    COMMON-TWENTIETH.md, `prompts/START-RUMORS-REDESIGN-3.txt`, and every T entry newer than 18:58 UTC on 2026-12-14
    that names this seat or lane.
-2. DONE: step 1, step 2 (the measure made again reproduces), unit 3 (T-7 point 2, and the war closed by the measure).
-3. NEXT: unit 4, THE KEY'S REACH ON THE RUMORS (T-13 point 2), MEASURED FIRST: the chair words the measure BY MESSAGE, and
-   nothing of it is in any file. A successor asks the chair for that wording by message before it measures. Its
+2. DONE: step 1, step 2 (the measure made again reproduces), unit 3 (T-7 point 2, and the war closed by the measure; the
+   chair's find of 19:24 UTC, the debt's part).
+3. NEXT: unit 4, THE KEY'S REACH ON THE RUMORS (T-13 point 2; T-15 point 2 (a) and (f)), MEASURED FIRST: the chair worded
+   the measure BY MESSAGE (received at 19:28 UTC), and nothing of it is in any file. A successor asks the chair for that
+   wording by message before it measures. T-15 point 2 (f) adds a guarantee: A MARK OF LIFTING THAT NAMES NO RUMOR THE
+   RECORD NOW DEALS LIFTS NOTHING. Its
    particulars and table go BY MESSAGE ALONE. The guarantees to build, where the measure shows a kind told, are (a) to (c)
    of the start file's point 4, each red first with its plant.
 4. Then unit 5 (the measure after, the same field), unit 6 (the close).
 5. The measure's script stands outside the repository: re-make it from RUMORS REDESIGN 1's recipe below and the class
-   definitions in STEP 2 above; at this lane's tip after unit 3 it must give the figures of THE MEASURE AFTER THIS UNIT.
+   definitions in STEP 2 above; at this lane's tip after unit 3 it must give the figures of the last MEASURE AFTER above.
 
 # RUMORS REDESIGN 2 (its record, as it closed)
 

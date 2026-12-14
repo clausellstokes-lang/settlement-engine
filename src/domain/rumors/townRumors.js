@@ -107,6 +107,41 @@ export const NO_STAKE_YET = 'it could side with either camp';
 const stakedOf = (s, type) => new Set(stressesOf(s).filter((st) => str(st?.type) === type)
   .flatMap((st) => (Array.isArray(st?.cast?.stakes) ? st.cast.stakes : [])
     .filter((/** @type {any} */ k) => !(k?.stake === 'split' && str(k?.reason) === NO_STAKE_YET)).map((/** @type {any} */ k) => str(k?.factionId))));
+/**
+ * A CARD'S OWN WORD THAT ITS HOLDER OWES (the chair's find on RUMORS REDESIGN 2's unit 4): the secrets and the person's own
+ * lines that say so, each a line of its pool as the card holds it (`{target}` a name; pinned to the pools by the test), and
+ * the record's own reader of a secret that the holder owes a named person a debt (`npcData.js :: secretOwes`, read alike;
+ * neither data file is in the rumors' imports). A dead wrong debt passes such a person over, so the maker's line "{target}
+ * owes nobody." says nothing the target's own card contradicts. A secret is read here only to pass a rumor over.
+ */
+export const CARD_SAYS_OWES = Object.freeze({
+  secrets: Object.freeze([
+    'Deeply in debt to a creditor who owns the debt as leverage, not income',
+    'Owes a life-debt to someone whose interests directly conflict with their current role',
+    'Owes their life to {target}, and has never found a way to say it',
+    'Owes a year of service to something in the woods, and the year has not yet been called in',
+  ]),
+  hooks: Object.freeze([
+    "Someone is buying up their debts. Quietly. They don't know who, or why, or when they plan to call them in.",
+    "An inheritance they did not expect has arrived from a relative they never met, along with that relative's debts.",
+    'Their partner in a small venture has disappeared with the takings and left the debts in their name.',
+    'Someone keeps paying off their small debts around the place before they can, and has left no name.',
+    'They owe their post to a patron who has started asking for repayment in favours they cannot grant openly.',
+  ]),
+});
+/** @param {string} line @returns {RegExp} a pool's line as the card holds it */
+const lineShape = (line) => new RegExp(`^${line.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[^}]*\}/g, '.+')}$`);
+const OWES_SECRETS = CARD_SAYS_OWES.secrets.map(lineShape);
+/**
+ * @param {Record<string, any>} s @param {Record<string, any> | undefined} n @returns {boolean} the person's own card says they owe
+ */
+const cardSaysOwes = (s, n) => {
+  if (!n) return false;
+  const what = typeof n.secret?.what === 'string' ? n.secret.what : '';
+  return (Array.isArray(s.npcs) ? s.npcs : []).some((/** @type {any} */ y) => y !== n && typeof y?.name === 'string' && y.name !== '' && what.startsWith(`Owes ${y.name} a debt`))
+    || OWES_SECRETS.some((re) => re.test(what))
+    || (Array.isArray(n.plotHooks) ? n.plotHooks : []).some((/** @type {unknown} */ h) => CARD_SAYS_OWES.hooks.includes(String(h)));
+};
 /** @param {Record<string, any>} s @param {string} p @param {string} q @returns {boolean} the record holds bad blood between two powers */
 const coldBetween = (s, p, q) => (Array.isArray(s.powerStructure?.factionRelationships) ? s.powerStructure.factionRelationships : [])
   .some((/** @type {any} */ r) => Array.isArray(r?.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.map(str).includes(p) && r.pair.map(str).includes(q));
@@ -369,7 +404,8 @@ function composeRumors(s) {
       const at = Math.floor(drawOf(`${key}::rumors.false::${falseAt}`) * FALSE_MATTERS.length);
       // IT STAYS WRONG: the one matter it would speak of is read, and passed over where the record holds it
       const ties = /** @type {Record<string, any>[]} */ (Array.isArray(s.relationships) ? s.relationships : []);
-      const holds = (/** @type {string} */ m) => (m === 'debt' && ties.some((t) => str(t?.type) === 'debtor_creditor' && str(t.from) === target))
+      // a debt is held where a tie makes the one named a debtor, or where their own card says they owe (CARD_SAYS_OWES)
+      const holds = (/** @type {string} */ m) => (m === 'debt' && (ties.some((t) => str(t?.type) === 'debtor_creditor' && str(t.from) === target) || cardSaysOwes(s, facts.people.get(target))))
         || (m === 'cold-tie' && ties.some((t) => TIE_GROUP[str(t?.type)] === 'rival' && [str(t.from), str(t.to)].includes(target) && [str(t.from), str(t.to)].includes(other)));
       // THE SECOND STEP: the powers and the trouble a dead wrong rumor of the town's powers names, drawn on keys alone; the
       // truth of its one matter is read (has this power a stake in this trouble; is there bad blood between these two), and

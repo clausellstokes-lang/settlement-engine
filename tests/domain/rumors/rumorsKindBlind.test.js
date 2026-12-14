@@ -17,12 +17,14 @@
  * between two powers names two of the roster between which the record holds none; neither names a person.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { townRumorsOf, deadWrongDrawOf, rumorFactsOf, OPEN_MATTERS, RUMOR_KINDS, NO_STAKE_YET } from '../../../src/domain/rumors/townRumors.js';
+import { townRumorsOf, deadWrongDrawOf, rumorFactsOf, OPEN_MATTERS, RUMOR_KINDS, NO_STAKE_YET, CARD_SAYS_OWES } from '../../../src/domain/rumors/townRumors.js';
 import { FAVOUR_OF, TIE_GROUP } from '../../../src/domain/voices/personGrounds.js';
 import { CULTURES } from '../../../src/data/worldFactOptions.js';
 import { rumorFrameOf, townRumorWordsOf } from '../../../src/domain/rumors/rumorWords.js';
 import { RUMOR_LINES } from '../../../src/data/rumors/rumorLines.js';
 import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
+import { secretOwes, NPC_CRIMINAL_SECRETS, NPC_FACTION_LOYALTY } from '../../../src/data/npcData.js';
+import { RARE_SECRET_ROWS } from '../../../src/data/rareSecrets.js';
 
 const TIERS = Object.freeze(['hamlet', 'village', 'town', 'city', 'metropolis']);
 const PER_TIER = 4;
@@ -31,6 +33,8 @@ const PER_TIER = 4;
 /** @type {Array<{ seed: string, s: Record<string, any> }>} */ const second = [];
 /** The two subjects the second step opens (T-6 point 3 (a)). */
 const SECOND = Object.freeze(['trouble', 'cold-power']);
+/** Two births of the measure's field whose dead wrong debt named, before the cure, one whose own card says they owe. */
+/** @type {Array<{ seed: string, s: Record<string, any> }>} */ const owing = [];
 beforeAll(async () => {
   const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
   const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
@@ -48,6 +52,9 @@ beforeAll(async () => {
         second.push({ seed, s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: tier, culture }), null, { seed, customContent: {} }) });
       }
     }
+  }
+  for (const [seed, culture] of [['rr-latin-town-4', 'latin'], ['rr-east_asian-town-6', 'east_asian']]) {
+    owing.push({ seed, s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town', culture }), null, { seed, customContent: {} }) });
   }
 }, 240_000);
 
@@ -163,5 +170,28 @@ describe('the words are blind to the kind', () => {
     }
     expect(said).toBe(0);
     for (const m of SECOND) expect(seen[m], m).toBeGreaterThan(1);
+  });
+
+  it('THE MAKER\'S LINE UNDER A DEAD WRONG DEBT SAYS NOTHING THE TARGET\'S OWN CARD CONTRADICTS: no dead wrong debt names one whose own card says they owe (T-2 point 5 (b))', () => {
+    // the rumors' reading of a card's own word, pinned to the pools the card's lines are drawn from
+    const pools = JSON.stringify([NPC_CRIMINAL_SECRETS, NPC_FACTION_LOYALTY, Object.values(RARE_SECRET_ROWS).flat().map((/** @type {any} */ r) => r.what)]);
+    for (const line of [...CARD_SAYS_OWES.secrets, ...CARD_SAYS_OWES.hooks]) expect(pools, line).toContain(JSON.stringify(line).slice(1, -1));
+    const shape = (/** @type {string} */ line) => new RegExp(`^${line.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[^}]*\}/g, '.+')}$`);
+    /** THE CARD SAYS ITS HOLDER OWES: its secret by the record's own reader (`npcData.js :: secretOwes`) or a line of the pools */
+    const owes = (/** @type {Record<string, any>} */ s, /** @type {any} */ n) => !!n && (s.npcs.some((/** @type {any} */ y) => y !== n && secretOwes(n, y))
+      || CARD_SAYS_OWES.secrets.some((l) => shape(l).test(String(n.secret?.what || '')))
+      || (n.plotHooks || []).some((/** @type {unknown} */ h) => CARD_SAYS_OWES.hooks.includes(String(h))));
+    let seen = 0; let said = 0; let cards = 0;
+    for (const { seed, s } of [...born, ...second, ...owing]) {
+      const byId = new Map(s.npcs.map((/** @type {any} */ n) => [n.id, n]));
+      for (const r of /** @type {any[]} */ (townRumorsOf(s).filter((x) => x.kind === 'false' && x.matter === 'debt'))) {
+        if (owes(s, byId.get(r.target))) { said += 1; expect(false, `${seed} ${r.id}`).toBe(true); }
+        seen += 1;
+      }
+    }
+    for (const { s } of owing) cards += s.npcs.filter((/** @type {any} */ n) => owes(s, n)).length;
+    expect(said).toBe(0);
+    expect(seen).toBeGreaterThan(5);
+    expect(cards).toBeGreaterThan(1);
   });
 });
