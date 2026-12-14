@@ -11,6 +11,7 @@
  * talk of a bond carries none; no reader's page gains a quote.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { OWNER_AUDIENCE, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
 import { whisperGroundOf } from '../../../src/domain/rumors/whisper.js';
 import { townRumorsOf, rumorFactsOf } from '../../../src/domain/rumors/townRumors.js';
@@ -40,7 +41,7 @@ const COLD_POWERS = ['competitive', 'tense', 'hostile', 'rival'];
 describe('the whisper on a card', () => {
   it('a whisper is one of the town\'s rumors, never of its speaker, with a reason the record gives', () => {
     let seen = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const set = new Map(townRumorsOf(s).map((r) => [r.id, r]));
       const order = powerOrderOf(s);
       for (const npc of s.npcs) {
@@ -62,18 +63,18 @@ describe('the whisper on a card', () => {
           || (!!r.place && r.place.name === cardHouseOf(npc));
         expect(cold, `${where}: the speaker's reason`).toBe(true);
       }
-    }
+    }), 'every born town');
     expect(seen).toBeGreaterThan(0);
   });
 
   it('THE BAR HOLDS THE TOP ALONE: the seat\'s head and the first of each power of the seat hold no whisper', () => {
     let heads = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       for (const id of rumorFactsOf(s).seatHeads) {
         heads += 1;
         expect(whisperGroundOf(s, s.npcs.find((n) => n.id === id)), `${seed} ${id}`).toBeNull();
       }
-    }
+    }), 'every born town');
     expect(heads).toBeGreaterThan(0);
   });
 
@@ -92,7 +93,7 @@ describe('the whisper on a card', () => {
 
   it('a suspicion\'s quote carries the tab\'s own "what is so" for the maker; true talk of a bond carries none', () => {
     let quoted = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
       const words = new Map(townRumorWordsOf(s).map((w) => [w.id, w]));
       const rumors = new Map(townRumorsOf(s).map((r) => [r.id, r]));
@@ -104,13 +105,13 @@ describe('the whisper on a card', () => {
         if (r.kind === 'false') expect(`In truth, ${q.liar?.inTruth}.`, `${seed} ${q.id}`).toBe(`In truth, ${String(words.get(r.id)?.so).charAt(0).toLowerCase()}${String(words.get(r.id)?.so).slice(1)}`);
         else expect(q.liar, `${seed} ${q.id}`).toBeNull();
       }
-    }
+    }), 'every born town');
     expect(quoted).toBeGreaterThan(0);
   });
 
   it('no reader\'s page gains a quote', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       expect(voicePlanOf(s, { audience: 'player' }).quotes.size, seed).toBe(0);
-    }
+    }), 'every born town');
   });
 });

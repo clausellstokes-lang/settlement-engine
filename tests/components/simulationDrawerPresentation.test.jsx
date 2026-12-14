@@ -24,6 +24,8 @@ describe('Simulation drawer — reader language', () => {
 
     fireEvent.click(trigger);
     const dialog = screen.getByRole('dialog', { name: 'How it was made' });
+    expect(dialog.textContent).toMatch(/How it was made/);
+    // anchored: the dialog's own heading is asserted in its text just above, so this absence cannot pass on an empty read
     expect(dialog.textContent).not.toMatch(/same choices|rebuild|Open a stage|decided and why/i);
     expect(dialog.textContent).not.toMatch(/simulat|pure-functional|deterministic|fourteen|seventeen/i);
   });

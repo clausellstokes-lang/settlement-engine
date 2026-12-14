@@ -12,6 +12,7 @@
  * line names what is the town's own, most such cards do.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { OWNER_AUDIENCE, MISSING_HOME_POOL, voicePlanOf, speakerAdmits, filled, temperOf } from '../../../src/domain/voices/voicePlan.js';
 import { cardAdmits } from '../../../src/domain/voices/cardWords.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
@@ -53,7 +54,7 @@ describe('a person\'s card on its grounds', () => {
   });
 
   it('every ground is a fact of the record', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
       const seat = s.powerStructure.governingName;
       for (const card of plan.cards.filter((c) => c.kind === 'person')) {
@@ -78,12 +79,12 @@ describe('a person\'s card on its grounds', () => {
           }
         }
       }
-    }
+    }), 'every born town');
   });
 
   it('on a page: no two cards on one ground while another stood open; one side of a tie; missing home once', () => {
     let repeats = 0; let quotes = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
       const seen = new Set(); const ties = new Set(); let home = 0;
       for (const q of personQuotes(plan)) {
@@ -102,7 +103,7 @@ describe('a person\'s card on its grounds', () => {
         if (g.pool === MISSING_HOME_POOL) home += 1;
       }
       expect(home, `${seed}: missing home`).toBeLessThanOrEqual(1);
-    }
+    }), 'every born town');
     expect(quotes).toBeGreaterThan(8);
     // a repeat stands only where the card had no other ground with a free line: rare across the set
     expect(repeats / quotes, `${repeats} of ${quotes}`).toBeLessThan(0.2);

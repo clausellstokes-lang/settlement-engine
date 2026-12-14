@@ -14,6 +14,7 @@
  * @plant the seat's circle bar taken out of `personGrounds.js :: placeGroundOf` reds "the seat's circle never holds dislikes".
  */
 import { beforeAll, describe, expect, it } from 'vitest';
+import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 import { OWNER_AUDIENCE, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
 import { cardsOf } from '../../../src/domain/voices/cardsOf.js';
 import { factsOf } from '../../../src/domain/facts/factsOf.js';
@@ -52,7 +53,7 @@ const ofSeatCircle = (/** @type {Record<string, any>} */ s, /** @type {any} */ n
 describe('what a person likes and cannot stand of the place', () => {
   it('a person holds one of the two at most, never both; some hold each; most hold neither', () => {
     let likes = 0; let dislikes = 0; let cards = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       for (const card of speakers(s)) {
         cards += 1;
         const held = placeOf(card);
@@ -60,7 +61,7 @@ describe('what a person likes and cannot stand of the place', () => {
         if (held[0]?.ground === 'likes') likes += 1;
         if (held[0]?.ground === 'dislikes') dislikes += 1;
       }
-    }
+    }), 'every born town');
     expect(likes, 'some hold what they like').toBeGreaterThan(0);
     expect(dislikes, 'some hold what they cannot stand').toBeGreaterThan(0);
     expect((likes + dislikes) / cards, `${likes + dislikes} of ${cards}: about one card in four`).toBeGreaterThan(0.18);
@@ -69,31 +70,31 @@ describe('what a person likes and cannot stand of the place', () => {
 
   it('the same person in the same town holds the same (a second birth of the same seed)', () => {
     let held = 0;
-    for (const { seed, tier, route, s } of born.filter((_, i) => i % 15 === 4)) {
+    expectNoSeedFailures(collectSeedFailures(born.filter((_, i) => i % 15 === 4), ({ seed, tier, route, s }) => {
       const again = new Map(speakers(birth(seed, tier, route)).map((c) => [c.id, placeOf(c).map((/** @type {any} */ g) => g.pool).join()]));
       for (const card of speakers(s)) {
         const pools = placeOf(card).map((/** @type {any} */ g) => g.pool).join();
         if (pools) held += 1;
         expect(again.get(card.id), `${seed} ${card.npc.name}`).toBe(pools);
       }
-    }
+    }), 'every born town');
     expect(held, 'the check met holders').toBeGreaterThan(0);
   });
 
   it('the seat\'s circle never holds dislikes', () => {
     let circleHolders = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       for (const card of speakers(s).filter((c) => ofSeatCircle(s, c.npc))) {
         const held = placeOf(card);
         if (held.length) circleHolders += 1;
         expect(held.some((/** @type {any} */ g) => g.ground === 'dislikes'), `${seed} ${card.npc.name}, of the seat's circle: ${held.map((/** @type {any} */ g) => g.pool)}`).toBe(false);
       }
-    }
+    }), 'every born town');
     expect(circleHolders, 'the circle holds likes somewhere').toBeGreaterThan(0);
   });
 
   it('every place ground is of a state the record holds', () => {
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const f = factsOf(s);
       const fams = f.crisis?.families || [];
       const law = f.lawBand;
@@ -124,7 +125,7 @@ describe('what a person likes and cannot stand of the place', () => {
           if (subject === 'mix') expect(state, where).toBe(came >= 0.35 ? 'came' : 'old');
         }
       }
-    }
+    }), 'every born town');
   });
 
   it('THE MIX: neither side under a quarter in any tier from the hamlet up, nor under any stored prosperity there (the thorp excused by name)', () => {
@@ -157,7 +158,7 @@ describe('what a person likes and cannot stand of the place', () => {
     expect(pools.length, 'the pools of the place').toBe(45);
     for (const p of pools) expect(/** @type {any} */ (SAID_LINES)[p].length, p).toBeGreaterThanOrEqual(5);
     let checked = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const f = /** @type {any} */ (factsOf(s));
       const states = placeStatesOf(s);
       for (const side of /** @type {const} */ (['likes', 'dislikes'])) {
@@ -175,14 +176,14 @@ describe('what a person likes and cannot stand of the place', () => {
           }
         }
       }
-    }
+    }), 'every born town');
     expect(checked, 'pools checked').toBeGreaterThan(1000);
   });
 
   it('a holder speaks on what it likes or cannot stand where no card of the page has yet spoken on that side', () => {
     const poolOf = new Map(Object.entries(SAID_LINES).flatMap(([pool, lines]) => /** @type {any[]} */ (lines).map((l) => [l.id, pool])));
     let spoke = 0;
-    for (const { seed, s } of born) {
+    expectNoSeedFailures(collectSeedFailures(born, ({ seed, s }) => {
       const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
       /** @type {Set<string>} */ const said = new Set();
       for (const k of plan.order) {
@@ -197,16 +198,16 @@ describe('what a person likes and cannot stand of the place', () => {
         }
         if (ground) said.add(ground);
       }
-    }
+    }), 'every born town');
     expect(spoke, 'place quotes over the set').toBeGreaterThan(20);
   });
 
   it('no reader\'s page gains a quote', () => {
-    for (const { seed, s } of born.filter((_, i) => i % 30 === 7)) {
+    expectNoSeedFailures(collectSeedFailures(born.filter((_, i) => i % 30 === 7), ({ seed, s }) => {
       for (const audience of ['reader', 'share', '', undefined]) {
         expect(voicePlanOf(s, /** @type {any} */ ({ audience })).quotes.size, `${seed} ${audience}`).toBe(0);
       }
       expect(voicePlanOf(s, { audience: OWNER_AUDIENCE }).quotes.size, `${seed}: the owner's page speaks`).toBeGreaterThan(0);
-    }
+    }), 'every born town');
   });
 });
