@@ -47,6 +47,22 @@ const birthKey = (birth) => (birth == null || birth === '' ? null : String(birth
 /** @template T @param {ReadonlyArray<T>} list @param {number} at @returns {T} */
 const pickAt = (list, at) => list[Math.floor(at * list.length) % list.length];
 
+/**
+ * THE ROW A TOWN IS NAMED BY (NAME FORMS B 2): a row with `blocks` names its people by one block a town (the Slavic-inspired,
+ * N-28 point 3 (l)), picked by a keyed hash of the birth (the record's seed) by the blocks' shares, so every seam of one birth
+ * reads the same block; with no birth handed, its first block. A row without blocks is itself, unchanged.
+ * @param {NameFormRow | undefined} row @param {unknown} birth @returns {NameFormRow | undefined}
+ */
+export function rowOfTown(row, birth) {
+  if (!row?.blocks) return row;
+  const blocks = Object.values(row.blocks);
+  const salt = birthKey(birth);
+  let roll = salt === null ? 0 : mixed(`block|${salt}`) / 4294967296;
+  let block = blocks[0];
+  for (const b of blocks) { if (roll < b.share) { block = b; break; } roll -= b.share; }
+  return /** @type {NameFormRow} */ ({ ...row, forms: block.forms, standings: block.standings, alone: block.alone, pools: block.pools });
+}
+
 /** THE NAME OF TODAY'S RULE: the given name and the second name the second draw picked. */
 const todaysName = (/** @type {NameInput} */ input) => `${input.given} ${input.second}`;
 
@@ -92,6 +108,14 @@ function weightsOf(row, standing, tier) {
 /** The woman's ending "-in" on a second part ("Müller", "Müllerin"; "Lange", "Langin"). */
 export const withWomansEnding = (/** @type {string} */ second) => (/in$/.test(second) ? second : `${second.replace(/e$/, '')}in`);
 /** A kindred's daughter's form (NAME FORMS B 1, N-27 point 3 (a)): "O'Reilly", "Ní Reilly"; "MacQuarrie", "NicQuarrie". */
+/**
+ * THE SLAVIC-INSPIRED WOMAN'S FORM (NAME FORMS B 2, N-28 point 3 (d)): the endings' table's where it holds the word ("Petrov",
+ * "Petrova"; "Vladimirovich", "Vladimirovna"); else "-sky" takes "-skaya", "-ić" stands as her brothers bear it, and "-a" follows
+ * the rest ("Volkova", "Kuznetsova").
+ * @param {string} second @param {Record<string, any>} pools
+ */
+export const withTableWoman = (second, pools) => pools?.womanOf?.[second]
+  || (/ić$/.test(second) ? second : /sky$/.test(second) ? second.replace(/sky$/, 'skaya') : `${second}a`);
 export const withDaughtersForm = (/** @type {string} */ second) => second.replace(/^O'(?=\p{Lu})/u, 'Ní ').replace(/^Mac(?=\p{Lu})/u, 'Nic');
 /** THE TOWN'S LORD'S KINDRED (NAME FORMS B 1, N-18 point 5 (b)): the governing power's seat where that power is a noble lord, else none. */
 export const lordSeatOf = (/** @type {string | null | undefined} */ governing, /** @type {string | null | undefined} */ seat) => (governing && NOBLE_GOVERNING_POWERS.includes(governing) && seat) || null;
@@ -127,14 +151,17 @@ export function formedCompounds(pools, which) {
  * @returns {Map<string, string>}
  */
 export function seatsFor(culture, powers, rows = NAME_FORM_ROWS, heldSeats = new Set(), birth = null) {
-  const row = rows[culture];
+  const row = rowOfTown(rows[culture], birth);
   /** @type {Map<string, string>} */ const out = new Map();
   if (!row) return out;
-  const all = formedCompounds(row.pools, 'seat');
+  const formed = formedCompounds(row.pools, 'seat');
+  // a founder's house beside the formed seat, one power in two by its key (the Slavic-inspired, N-28 point 3 (c))
+  const founders = row.pools.founderHouses || null;
   const held = new Set(heldSeats);
   for (const power of powers) {
     if (out.has(power)) continue;
     const salt = birthKey(birth);
+    const all = founders && (salt === null ? fnv1a32(`seat-kind|${power}`) : mixed(`seat-kind|${salt}|${power}`)) % 2 ? founders : formed;
     const start = (salt === null ? fnv1a32(`seat|${power}`) : mixed(`seat|${salt}|${power}`)) % all.length;
     let seat = all[start];
     for (let k = 1; held.has(seat) && k < all.length; k += 1) seat = all[(start + k) % all.length];
@@ -156,7 +183,9 @@ function secondOf(row, kind, input, k) {
     case 'tradeOwn': return k ? pickAt(p.trades, at('trade')) : p.tradeOf[String(input.title || '')] || null;
     case 'tradeInherited': return pickAt(p.trades, at('trade'));
     case 'father': {
-      const father = pickAt(p.brittonic?.givens.includes(input.given) ? p.brittonic.fathers : p.fathers, at('father'));
+      // a woman of the South block's no house: her father's given name, after "daughter of" (N-28 point 3 (g))
+      const pool = input.gender === 'female' && p.womanFathers ? p.womanFathers : p.brittonic?.givens.includes(input.given) ? p.brittonic.fathers : p.fathers;
+      const father = pickAt(pool, at('father'));
       return keyed(input.value, input.id, 'genitive') < p.fatherGenitive && !/[sxz]$/.test(father) ? `${father}s` : father;
     }
     case 'origin': {
@@ -173,6 +202,7 @@ function secondOf(row, kind, input, k) {
     case 'office': return k ? null : p.officeOf[String(input.title || '')] || null;
     case 'kindred': return pickAt(p.kindreds, at('kindred'));
     case 'lordsKin': return k ? null : input.lordSeat || null;
+    case 'ruler': return pickAt(p.fullFathers, at('father')); // the ruler's father's full name (SL5, N-28 point 3 (f))
     default: return null;
   }
 }
@@ -185,7 +215,7 @@ function secondOf(row, kind, input, k) {
  * @returns {{ name: string, form: string | null }}
  */
 export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
-  const row = rows[input.culture];
+  const row = rowOfTown(rows[input.culture], input.birth);
   if (!row) return { name: todaysName(input), form: null };
   const tier = String(input.tier || 'town');
   const at = (/** @type {string} */ label) => keyed(input.value, input.id, label);
@@ -197,8 +227,10 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
   const again = (/** @type {string} */ name) => !!row.pools.givens && retry < 8 && !!input.takenNames?.has(name.toLowerCase());
   const weights = weightsOf(row, standing, tier);
   // a veiled card never bears its own trade's or its office's word (what a served page withholds, N-20 point 9 (b))
-  if (input.veiled) { weights.tradeInherited = (weights.tradeInherited || 0) + (weights.tradeOwn || 0) + (weights.office || 0); delete weights.tradeOwn; delete weights.office; delete weights.house; delete weights.lordsKin; }
-  if (weights.tradeOwn && !row.pools.tradeOf[String(input.title || '')]) { weights.tradeInherited = (weights.tradeInherited || 0) + weights.tradeOwn; delete weights.tradeOwn; }
+  // (a row with no inherited trade, the Slavic-inspired South block's, folds the trade's share into the father's name)
+  const fold = row.forms.tradeInherited ? 'tradeInherited' : 'father';
+  if (input.veiled) { weights[fold] = (weights[fold] || 0) + (weights.tradeOwn || 0) + (weights.office || 0); delete weights.tradeOwn; delete weights.office; delete weights.house; delete weights.lordsKin; }
+  if (weights.tradeOwn && !row.pools.tradeOf[String(input.title || '')]) { weights[fold] = (weights[fold] || 0) + weights.tradeOwn; delete weights.tradeOwn; }
   // the lord's kindred only where the town holds a noble lord (N-18 point 5 (b)); a Welsh-named person bears no Gaelic kindred,
   // the father's name or an epithet in its stead (N-27 point 3 (b))
   if (!input.lordSeat) delete weights.lordsKin;
@@ -231,7 +263,8 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
   }
   const taken = input.takenNames || new Set();
   const ending = female && !!columns.woman && at('woman') < row.womanEnding;
-  const womans = (/** @type {string} */ second) => (columns.woman === 'daughter' ? withDaughtersForm(second) : withWomansEnding(second));
+  const womans = (/** @type {string} */ second) => (columns.woman === 'daughter' ? withDaughtersForm(second)
+    : columns.woman === 'table' ? withTableWoman(second, row.pools) : withWomansEnding(second));
   const lead = brittonic && kind === 'father' ? (female ? brittonic.womanParticle : brittonic.particle) : (female ? columns.womanParticle ?? columns.particle : columns.particle);
   const mark = row.marks.find((m) => m.standings.includes(standing) && (m.sex === 'any' || m.sex === input.gender)
     && (!m.old || /sixties|seventies/.test(String(input.age || ''))) && at(`mark:${m.mark}`) < m.share);
@@ -252,6 +285,8 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
     const second = secondOf(row, kind, { ...input, given }, k);
     if (!second) break;
     if (input.veiled && (second === row.pools.tradeOf[String(input.title || '')] || second === row.pools.officeOf[String(input.title || '')])) continue;
+    // A NOBLE HOUSE'S NAME IS BORNE IN ITS TOWN BY THE HOUSE ALONE (the Slavic-inspired, N-28 point 3 (c)): no other form draws it
+    if (row.houseAlone && input.heldSeats?.has(second)) continue;
     const formed = ending ? womans(second) : second;
     const candidate = whole(lead ? `${lead} ${formed}` : formed);
     name = name || candidate;

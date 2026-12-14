@@ -298,6 +298,116 @@ men reds 2 (the given names' case and the table's); taken out, the pools' sha256
 THE SHORTFALL (N-115's bar, 70 given names a sex): East men 73 meet it; East women 44 (26 short); South men 25 (45 short);
 South women 19 (51 short). Listed, not filled: no name is invented (N-123 point 6 (b)).
 
+(i) PUSHED: `81fca1b73` (the hook's three gates: ratchet 167, strict domain 1113, lint 0 errors).
+
+## UNIT 2, THE SLAVIC-INSPIRED ROW: (ii) THE ROW WIRED INTO THE MAKER
+
+THE ROW (`nameFormRows.js` `SLAVIC`, two blocks; N-28 point 3 as the pools' section reads it): ONE BLOCK A TOWN, keyed by the
+birth (the record's seed, which every seam of one birth hands), the East three in four. THE EAST: SL1 the father's name's short
+form by the table (65), SL2 the nickname's son (15), SL3 the card's own trade as a byname in plain English, else the trade's
+son (20; the countryfolk 70, 15, 15); SL4 a noble house, princely "-sky" or a founder's "-ov", one power in two; SL5 the ruler
+his father's full name; a woman's form by the table ("-ova", "-eva", "-ina", "-skaya", "-ovna"). THE SOUTH: SL6 the father's
+"-ić" (80), a woman of no house "daughter of" her father's given name; the card's own trade's byname (20); a great house its
+founder's "-ić", borne by its women as by its men. One name alone: the East one in ten at every tier, the South N-18's shares,
+the countryfolk alone. A noble house's name borne in its town by the house alone (`houseAlone`). "The Younger" one man in fifty.
+THE MAKER (`nameMaker.js`): `rowOfTown` (a row with blocks read by the birth's block; a row without blocks is itself);
+`withTableWoman`; `seatsFor` reads the town's block and draws a founder's house one power in two; the father's pool of a South
+woman; the `ruler` form; the trade's share folds to the father's where a block has no inherited trade; the house-alone skip.
+`nameForms.js`: the Slavic-inspired declares "daughter of" and "the" (each already read by the reader from other rows).
+NOTHING OF ANOTHER ROW MOVES: each change is a no-op on a row without blocks, `founderHouses`, `womanFathers`, `houseAlone` or
+`woman: 'table'`.
+
+RED FIRST (`nameRowsSlavic.test.js`, 6 new cases, 12 in all): 6 of 6 red at `81fca1b73`, 12 of 12 after. THE CASES: one block a
+town by the birth, the East about three in four; a woman's form and a man's ("-skaya", "-ovna", "daughter of", the South's
+"-ić"); one name alone by block and tier, the countryfolk alone; a name that implies nobility only with a noble house or the
+ruler, a quarter of the high; a house's name borne by the house alone, the seats one per power, the two kinds one in two;
+every name reads back (its given name the block's own, its family by `familyNameOf`, a later mention). THREE PLANTS, each red and
+taken out: the woman's form off (1 red); the blocks' shares misread (1); the house-alone skip off (1). `nameMaker.js` sha256
+`552546d003995adc` before and after.
+
+THE PROOFS BY EXECUTION (the births probe, base `81fca1b73` beside the tree, 1,050 births, 4,008,049 strings):
+- EVERY OTHER CULTURE'S AND THE BLEND'S BIRTHS STAY BYTE FOR BYTE, 956 of 956. EVERY SLAVIC-INSPIRED BIRTH MOVES, 94 of 94,
+  each with the same count of cards; 14,065 strings move (the cards' names, the ties that name them, the goals and secrets
+  that print a name).
+- Of the 94: 66 East, 28 South, none mixed; 2,387 cards: a given name not the block's own 0; a whole name twice in a town 0.
+  THE FORMS read back: a short form 1,631, "-ić" 307, "daughter of" 289, a trade's byname 82, one name alone 46, "-sky" or
+  "-skaya" 30, a ruler's full name 2.
+THE EDGE GUARD (N-120 point 2 (b)) by name: 2 of 3 red at the base and the same 2 on the tree, the same four edges: NO EDGE
+ADDED (the row's new import, `nameFormRows.js` to `nameFormPoolsSlavic.js`, is no edge out of engine-core).
+
+THE NAMED FILES (51: NAME FORMS BUILD 4's 45, `nameSeatsByBirth`, `doorFormsWithheld`, `familyNameOfForms`,
+`namingSignedSwaps`, `nameRowsCeltic`, `nameRowsSlavic`) ON THE TREE before the pins: 14 files, 41 cases red. AT THE BASE the
+files whose count could move (`bar3People2Rows`, `bar3PeopleTies`, `handlerPoolAdmits`, `holderTitleForms`,
+`personRenameGuardWide`, `personRenameHeldForms`, `goalSentencesOnceInTown`): 16 cases red, the tree's same 16 less the row's 4
+below; the others' reds are the predecessor's 37 by file and count (the goldens, `dossierProseManifest`, `generationForkCensus`,
+`proseWiringCensus.walker`, `personRenameAiCopyBar` 1 of 6, `personRenameAiCopyServerBar` 2 of 8). 37 + 4 = 41.
+THE ROW MOVES 4 CASES, each a pin on a Slavic-inspired town:
+- `holderTitleForms` KEEP r2r-village-2: RE-PINNED (the same card by id: "Boris Bykov" to "Gavril Nikolayev"); and in MOVE, the
+  same cards' names re-pinned ("Alexei Volkov" to "Egor Tverdislavov", "Cveta Klimov" to "Raisa Sviatopolkova"). KEEP green;
+  MOVE red as at the base, by its four Greek-inspired rows alone (the other lane's).
+- `bar3PeopleTies` KEEP r2r-hamlet-26 and r2r-hamlet-21: RE-PICKED BY THE PREMISE, the lowest r2r-hamlet where each vote line
+  prints: r2r-hamlet-58 (a Steppe-inspired town) and r2r-hamlet-25 (a Germanic-inspired town). Green; the file's 2 reds are the
+  base's.
+- `bar3People2Rows` r2s-mass_migration-thorp-2: MOVED, NOT YET RE-AIMED. The tie no longer draws the scandal line, and the row's
+  premise (an old-debt line whose drawn order the secret exchanges) is not seen in a birth's output: a re-pick must read the
+  drawn order (`npcData.js :: pairProse`, `secretOwes`). The precedent is NAME FORMS BUILD 9's: the record as saved before the
+  row, which the chair ruled case by case. RED ON THE TREE, NAMED FOR THE CHAIR.
+
+
+## WORDS A VISITOR WILL READ (COMMON point 9; the owner's to strike): TEN PEOPLE A TIER, old beside new
+
+The first Slavic-inspired fresh birth of each tier (a thorp has one card, a hamlet one); the first ten cards, old | new. The
+thorp's and the town's births are of the South block, the rest of the East.
+
+thorp (nfb2-slavic-thorp-0, 1 cards), old | new
+| Ekaterina Kozlov | Cveta daughter of Milko |
+hamlet (nfb2-slavic-hamlet-0, 1 cards), old | new
+| Denis Petrov | Iziaslav Melnikov |
+village (nfb2-slavic-village-0, 12 cards), old | new
+| Vaclav Frolov | Mikhail Bondarev |
+| Ivo Kiselev | Vadim Ostromirov |
+| Olivija Fedorov | Eva Bondareva |
+| Yuri Kovalev | Mstislav Vasilkov |
+| Slavica Denisov | Milusha Grigoryeva |
+| Oleg Gusev | Aleksander Vasilyev |
+| Eva Kovalev | Ekaterina Golubeva |
+| Gordanka Golubev | Agafia Askoldova |
+| Stoycho Pavlov | Ostromir the Cooper |
+| Evgeny Novikov | Danilo Volodarev |
+town (nfb2-slavic-town-0, 16 cards), old | new
+| Ivo Kozlov | Stoycho Jovanović |
+| Dalibor Orlov | Slobodan Petrović |
+| Milko Stepanov | Panayot Matić |
+| Boleslav Loginov | Panayot Đurić |
+| Natasha Komarov | Olivija daughter of Stoycho |
+| Ivana Lazarev | Ivana daughter of Uroš |
+| Eva Medvedev | Milena daughter of Milko |
+| Dubravka Kudryavtsev | Radmila daughter of Uglješa |
+| Vera Denisov | Elica daughter of Velko |
+| Teodora Sokolov | Nataša daughter of Slobodan |
+city (nfb2-slavic-city-0, 55 cards), old | new
+| Fedor Obradović | Boris Evgenyev |
+| Ivana Ilić | Malfrida Rurikova |
+| Veronika Fedorov | Daria Tihomirskaya |
+| Slavica Grbić | Galina Vadimova |
+| Orlin Saveliev | Sviatoslav Aleksandrov |
+| Sonya Kozlov | Rogneda Vasilkova |
+| Wojciech Komarov | Bogdan Sveneldov |
+| Anna Saveliev | Sofia Rurikova |
+| Jelena Medvedev | Anastasia Lipodvorskaya |
+| Pavel Vinogradov | Vadim Goncharov |
+metropolis (nfb2-slavic-metropolis-0, 77 cards), old | new
+| Aneta Nikolayev | Malusha Plotnikova |
+| Yaroslava Matić | Fevronia Kudryavtseva |
+| Darya Bogdanov | Tatiana Kiseleva |
+| Viktoriya Hadžić | Sofia Sviatoslavova |
+| Xeno Đorđević | Bogdan Kovalev |
+| Oleg Titov | Onfim Rurikov |
+| Jagoda Tarasov | Yaroslava Zavidova |
+| Uroš Aleksandrov | Rurik Bykov |
+| Oksana Stepanov | Ksenia Mikhailova |
+| Gleb Aleksandrov | Bogdan Sveneldov |
+
 ## SIGNED BY THE SEAT (N-96) (NAME FORMS B 2)
 
 | file | old | new | cause |
@@ -311,6 +421,16 @@ South women 19 (51 short). Listed, not filled: no name is invented (N-123 point 
 | the founders' houses (b) | | the nicknames less Morozov and Orlov | N-28 point 3 (c), never a real house's |
 | the trades' sons (b) | the measure's seven authored | five admitted by this seat's search; Kozhevnikov, Tkachev out | N-138 point 4 (a) (ii)'s rule in the same form: recall proposes, only search admits |
 | the princely "-sky" (b) | | the Rus' "-o" prefixes by "gorod", "mir", "dvor"; "grad", "pol" and "Miro" out | "grad" the South's; "pol" another culture's; "Miromirsky" twice one word |
+| the South block's trade (b) | | no inherited trade; the trade's share to the father's "-ić" where the card's face has no trade | the trade's "-ov" is the East's; the list's "-ić" names are fathers' names |
+| the South block's ruler (b) | | a great house's "-ić" (the table's SL5 is the East's) | the cheaper of two readings: N-28 point 3 (g) names a great house and no ruler's form |
+| the servant, the bishop (b) | | the servant the middling row; the bishop of the high, a quarter of a house | the predecessor's readings in the same form |
+| a card with no birth handed (b) | | the East block | the larger block; every seam of a birth hands it today |
+| the guard of one name alone (b) | | shorter than four letters, and Marina, Vera, Petra (English words) | the other rows' guard in the same form |
+| the mark (b) | "the Younger" on about one man in fifty | at every standing that bears a second part | N-28 point 3 (j); the table names no standing |
+| `holderTitleForms` KEEP r2r-village-2 | "Boris Bykov" | "Gavril Nikolayev" | the same card by id, its name moved by the row alone (N-96 (a)) |
+| `holderTitleForms` MOVE r2r-hamlet-1, r2r-village-2 | "Alexei Volkov", "Cveta Klimov" | "Egor Tverdislavov", "Raisa Sviatopolkova" | the same cards by id |
+| `bar3PeopleTies` KEEP | r2r-hamlet-26, r2r-hamlet-21 | r2r-hamlet-58, r2r-hamlet-25 | re-picked by the rows' own predicate, as N-127 point 2 (d) signed their siblings; the chair may overrule |
+| the order of the work (b) | the row's moved pins re-aimed before its push | the row pushed with one moved pin named, its re-pick owed | the owner's line may fall inside the sitting: what is not pushed is lost |
 
 ## FOR THE ONE WHO MERGES THE TWO LANES (start file (d)), current at this push
 
@@ -321,16 +441,30 @@ own); `src/data/people/nameFormRows.js`; `src/data/people/nameForms.js`; `src/da
 `tests/generators/people/holderTitleForms.test.js`; `tests/lint/namesInSentences.walker.test.js`;
 `src/data/people/nameFormPoolsSlavic.js` and `tests/generators/people/nameRowsSlavic.test.js` (new, this lane's own).
 HUNKS IN FILES THE OTHER LANE MAY CHANGE: NAME FORMS B 1's, in its section above, stand; and NAME FORMS B 2's:
+- `nameFormRows.js`: the import of `SLAVIC_ENDINGS, SLAVIC_POOLS` beside the Celtic one; `FormKind` adds `ruler`;
+  `FormColumns` `woman` adds `'table'` and its two lines of comment; `NameFormRow` adds `blocks` and `houseAlone`; the block
+  `SLAVIC_WOMAN_OF` to `SLAVIC` before "THE ROWS, BY CULTURE"; `NAME_FORM_ROWS` takes `slavic: SLAVIC`. The other lane's rows
+  sit in the same places: keep both.
+- `nameMaker.js`: `rowOfTown` after `pickAt`; `withTableWoman` before `withDaughtersForm`; in `seatsFor`, `rowOfTown`, `formed`,
+  `founders` and the per-power `all`; in `secondOf`, the father's `pool` (a South woman's) and the `ruler` case; in `makeName`,
+  `rowOfTown` for `rows[input.culture]`, `fold` and the two lines that read it, `womans` with the `'table'` branch, and the
+  house-alone skip in the loop. If the other lane changes these lines, keep both: each of mine is a no-op on a row that does
+  not ask for it.
+- `nameForms.js`: the `slavic` declarations take "daughter of" and "the".
+- `tests/data/people/nameParts.test.js`: the new case reads every row's pools, the Slavic-inspired's too (no given name of
+  two words there).
 - `nameParts.js`: rule 6's sentence in the header (the given name whole, N-138 point 4 (b)), and its one line
   `out.later = [rest[rest.length - 1], out.given];` with its comment. The other lane takes the same ruling: keep this line.
 - `nameParts.test.js`: two imports (`makeName`, `NAME_FORM_ROWS`); `DECLARED_TWO_WORDS` and the describe "a given name of two
   words is read whole" before "a name of today's shape"; in the parity loop, `todays` and the two `expect` lines that read it.
   If the other lane adds a row whose pools hold a given name of two words, that row must declare it in `nameForms.js`
   `compoundGiven`, or the new case reds.
-PINS BOTH LANES MAY MOVE: NAME FORMS B 1's, above, stand (`holderTitleForms` KEEP r2r-city-1; `bar3PeopleTies` KEEP
-r2r-hamlet-21, a Slavic-inspired town, moved by this lane's Slavic-inspired row when it is wired). The other lane's STATE adds
-`personRenameReachesSentences` C dp-metropolis-10 (a Slavic-inspired town): the same row moves it. Ruling (b)'s parity pin is
-the chair's, one form on both lanes.
+PINS BOTH LANES MAY MOVE (each made again on the merged tree): `holderTitleForms` KEEP r2r-city-1 (NAME FORMS B 1) and KEEP
+r2r-village-2, MOVE r2r-hamlet-1 and r2r-village-2 (NAME FORMS B 2, the same cards renamed); `bar3PeopleTies` KEEP
+r2r-hamlet-26 to r2r-hamlet-58 (a Steppe-inspired town: the other lane's Steppe-inspired row will move it again) and KEEP
+r2r-hamlet-21 to r2r-hamlet-25 (Germanic-inspired); `bar3People2Rows` r2s-mass_migration-thorp-2, moved and not yet re-aimed.
+`personRenameReachesSentences` C dp-metropolis-10, which the other lane's STATE names as resting on a Slavic-inspired town, is
+GREEN on this lane's tree. Ruling (b)'s parity pin is the chair's, one form on both lanes.
 
 ## RESUME PLAN (NAME FORMS B 2's, current: a successor on another account starts here alone)
 
@@ -342,10 +476,11 @@ births probe (plain node: import the tree's `generateSettlementPipeline`, `birth
 from `tests/components/pageCensusWalk.shared.mjs`; the census's `r2` 720 and five fresh a culture and size with `cfg.culture`
 set; call `generateSettlementPipeline(cfg, null, { seed })`; a sha256 of every string of each record, base beside tree).
 1. UNIT 1, RULING (b), IS BUILT AND PUSHED (`73247abbc`).
-2. THE SLAVIC-INSPIRED ROW, in two pushes: (i) its pools and table as data with their guard, read by nothing: PUSHED; (ii) NEXT: the
-   row wired into the maker (see the section of the Slavic-inspired row below once it exists), red first, the readers proven,
-   ten people a tier, `bar3PeopleTies` KEEP r2r-hamlet-21 and `personRenameReachesSentences` C dp-metropolis-10 re-aimed under
-   N-96 (a) and listed above.
+2. THE SLAVIC-INSPIRED ROW, in two pushes: (i) its pools and table as data with their guard, read by nothing: PUSHED
+   (`81fca1b73`); (ii) the row wired: PUSHED, with its section above. ONE MOVED PIN IS OWED: `bar3People2Rows`
+   r2s-mass_migration-thorp-2 (re-pick by the drawn order, or the chair's ruling; read the chair's record first). The named
+   files are 51 (NAME FORMS BUILD 4's 45, `nameSeatsByBirth`, `doorFormsWithheld`, `familyNameOfForms`, `namingSignedSwaps`,
+   `nameRowsCeltic`, `nameRowsSlavic`): run on the tree, then at the base only the files red on the tree.
 3. THEN THE GREEK-INSPIRED ROW (N-29 point 4, N-34 point 4, row GR-K2 at `0fba2221f8d3`), with the guard's rows (N-124 point 5
    (b) and N-41 point 7 (e)'s seven whole names), in the same two pushes, only if it can close whole.
 4. Never the Norse- or the Latin-inspired rows, the strays' unit, one people a town, or the culture to be made two.

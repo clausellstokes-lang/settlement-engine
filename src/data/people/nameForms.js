@@ -47,7 +47,15 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
     // NAME FORMS B 1: the Celtic-inspired row's own given names of two words, in its one convention
     compoundGiven: Object.freeze(['Bé Bhinn', 'Bé Binn', 'Bé Fáil', 'Dub Choblaig', 'Máel Coluim', 'Máel Sechnaill', 'Máel Muire', 'Gilla Críst', 'Mac Bethad']),
   }),
-  slavic: Object.freeze({ marks: Object.freeze(['the Younger']) }),
+  // NAME FORMS B 2: the Slavic-inspired South block's woman of no house ("daughter of", N-28 point 3 (g)) and the card's own trade
+  // as a byname ("the Smith", N-28 point 3 (b))
+  slavic: Object.freeze({
+    particles: Object.freeze([
+      Object.freeze({ words: 'daughter of', reads: 'father', plain: true }),
+      Object.freeze({ words: 'the', reads: 'byname', plain: true }),
+    ]),
+    marks: Object.freeze(['the Younger']),
+  }),
   latin: Object.freeze({
     particles: Object.freeze([
       Object.freeze({ words: 'son of', reads: 'father', plain: true }),
