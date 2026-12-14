@@ -368,7 +368,13 @@ unit 2 (and unit 3's `vi.mock` wrapper to record the maker's calls).
    value a tuning value); the Nahua-inspired name ONE NAME from everyone's pool at any standing, "-tzin" on the lords (standings
    `sovereign`, `noble`) and a quarter of the high, drawn from the high-born's pool (or everyone's under the ending), never on
    the countryfolk; no whole name twice while the pool lasts (the re-pick); WHEN THE MEN'S POOL IS USED UP the next man takes the
-   numbered day name; a woman's namesake prints as every culture's does today (the bracket or the epithet, unit 3). THE DAY-NAME
+   numbered day name. THE WOMEN, RE-RULED BY THE CHAIR'S MESSAGE AFTER 17:02 UTC ON 2026-12-14 (T-2 point 8 (e) moved by the
+   measure): WHEN THE POOL OF EVERYONE'S WOMEN IS USED UP, A WOMAN TAKES THE NUMBERED DAY NAME, AS A MAN DOES; no whole name twice
+   while a pool or a day name is free; a namesake prints as today only when both are used up. The birth-order share bends to
+   supply: its names first, then the rest of everyone's women, then the day name. The high-born's lists are the lords' and the
+   ladies' alone. THE UNIT'S MESSAGE SAYS, over the sixty births of unit 3's recipe, the share of a metropolis's and a city's cards
+   in a Nahua-inspired town that bear a numbered day name, men and women apart, and shows one metropolis's roster whole; IF THAT
+   SHARE IS ABOVE HALF OF A TOWN'S CARDS, its first line says so (the owner's to see, not a STOP). THE DAY-NAME
    BLOCK: every person a number word and a sign ("Six Deer"), no whole name twice (260 in all). (c) `nameForms.js`: a
    `mesoamerican` block only if a mark is printed ("the Younger"); a day name and one name alone have no particle. (d) THE
    GUARANTEE red first, the readers proven (`nameParts.js :: readNameParts`, `domain/voices/roots.js :: familyNameOf`): FOR ONE
