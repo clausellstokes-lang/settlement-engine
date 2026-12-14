@@ -1,0 +1,1428 @@
+{
+ "meta": {
+  "dist": "/tmp/claude-0/s/516039708888/scratchpad/w1/configured",
+  "width": 1440
+ },
+ "pages": {
+  "signin": {
+   "path": "/signin",
+   "controls": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "SettlementForge home",
+     "text": "SettlementForge",
+     "href": "/create",
+     "disabled": null
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Email address",
+     "text": null,
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "input",
+     "type": "password",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Password",
+     "text": null,
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Show password",
+     "text": "◎",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "input",
+     "type": "checkbox",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Remember me on this device",
+     "text": null,
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Sign in",
+     "text": "Sign in",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Forgot password?",
+     "text": "Forgot password?",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Continue with Discord",
+     "text": "Continue with Discord",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Continue with Google",
+     "text": "Continue with Google",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Email me a sign-in link",
+     "text": "Email me a sign-in link",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Create an account",
+     "text": "Create an account",
+     "href": "/register",
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": "SettlementForge home"
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": "Email address",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "input",
+     "type": "password",
+     "name": "Password",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Show password"
+    },
+    {
+     "tag": "input",
+     "type": "checkbox",
+     "name": "Remember me on this device",
+     "focus": {
+      "outline": "solid 3px rgb(0, 0, 0)",
+      "outlineOffset": "0px",
+      "border": "0px none rgb(0, 0, 0)",
+      "boxShadow": "none",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Sign in"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forgot password?"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Continue with Discord"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Continue with Google"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Email me a sign-in link"
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": "Create an account"
+    }
+   ]
+  },
+  "register": {
+   "path": "/register",
+   "controls": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "SettlementForge home",
+     "text": "SettlementForge",
+     "href": "/create",
+     "disabled": null
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Email address",
+     "text": null,
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "input",
+     "type": "password",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Password",
+     "text": null,
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Show password",
+     "text": "◎",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "input",
+     "type": "password",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Confirm password",
+     "text": null,
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Show password",
+     "text": "◎",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Create account",
+     "text": "Create account",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Sign in",
+     "text": "Sign in",
+     "href": "/signin",
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": "SettlementForge home"
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": "Email address",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "input",
+     "type": "password",
+     "name": "Password",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Show password"
+    },
+    {
+     "tag": "input",
+     "type": "password",
+     "name": "Confirm password",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Show password"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Create account"
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": "Sign in"
+    }
+   ]
+  },
+  "reset-password": {
+   "path": "/reset-password",
+   "controls": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "SettlementForge home",
+     "text": "SettlementForge",
+     "href": "/create",
+     "disabled": null
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Email address",
+     "text": null,
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Continue",
+     "text": "Continue",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Back to sign in",
+     "text": "Back to sign in",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Back to sign in",
+     "text": "Back to sign in",
+     "href": "/signin",
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": "SettlementForge home"
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": "Email address",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Continue"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Back to sign in"
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": "Back to sign in"
+    }
+   ]
+  },
+  "set-new-password": {
+   "path": "/set-new-password",
+   "controls": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "SettlementForge home",
+     "text": "SettlementForge",
+     "href": "/create",
+     "disabled": null
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Back to sign in",
+     "text": "Back to sign in",
+     "href": "/signin",
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": "SettlementForge home"
+    },
+    {
+     "tag": "a",
+     "type": null,
+     "name": "Back to sign in"
+    }
+   ]
+  },
+  "verify-email": {
+   "path": "/verify-email",
+   "controls": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "SettlementForge home",
+     "text": "SettlementForge",
+     "href": "/create",
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Go to sign in",
+     "text": "Go to sign in",
+     "href": null,
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": "SettlementForge home"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Go to sign in"
+    }
+   ]
+  },
+  "confirm-email": {
+   "path": "/confirm-email",
+   "controls": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "SettlementForge home",
+     "text": "SettlementForge",
+     "href": "/create",
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Go to sign in",
+     "text": "Go to sign in",
+     "href": null,
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "a",
+     "type": null,
+     "name": "SettlementForge home"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Go to sign in"
+    }
+   ]
+  },
+  "modal": {
+   "path": "/create",
+   "controls": [
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Close",
+     "text": "",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Sign In",
+     "text": "Sign In",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Create Account",
+     "text": "Create Account",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Email address",
+     "text": null,
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "input",
+     "type": "password",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Password",
+     "text": null,
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Show password",
+     "text": "◎",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "input",
+     "type": "checkbox",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Remember me on this device",
+     "text": null,
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Sign in",
+     "text": "Sign in",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Forgot password?",
+     "text": "Forgot password?",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Continue with Discord",
+     "text": "Continue with Discord",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Continue with Google",
+     "text": "Continue with Google",
+     "href": null,
+     "disabled": null
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": null,
+     "autocomplete": null,
+     "required": null,
+     "accName": "Email me a sign-in link",
+     "text": "Email me a sign-in link",
+     "href": null,
+     "disabled": null
+    }
+   ],
+   "tabOrder": [
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Close"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Sign In"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Create Account"
+    },
+    {
+     "tag": "input",
+     "type": "email",
+     "name": "Email address",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "input",
+     "type": "password",
+     "name": "Password",
+     "focus": {
+      "outline": "solid 3px rgb(44, 34, 16)",
+      "outlineOffset": "0px",
+      "border": "1px solid rgb(166, 134, 60)",
+      "boxShadow": "none",
+      "background": "rgb(251, 245, 230)"
+     }
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Show password"
+    },
+    {
+     "tag": "input",
+     "type": "checkbox",
+     "name": "Remember me on this device",
+     "focus": {
+      "outline": "solid 3px rgb(0, 0, 0)",
+      "outlineOffset": "0px",
+      "border": "0px none rgb(0, 0, 0)",
+      "boxShadow": "none",
+      "background": "rgba(0, 0, 0, 0)"
+     }
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Sign in"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Forgot password?"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Continue with Discord"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Continue with Google"
+    },
+    {
+     "tag": "button",
+     "type": "button",
+     "name": "Email me a sign-in link"
+    }
+   ]
+  }
+ },
+ "signinWays": {
+  "password": {
+   "sent": [
+    {
+     "method": "POST",
+     "host": "mock.supabase.co",
+     "path": "/auth/v1/token",
+     "query": [
+      "grant_type"
+     ],
+     "bodyKeys": [
+      "email",
+      "gotrue_meta_security",
+      "password"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "role": "alert",
+     "live": "assertive",
+     "text": "That email or password did not work."
+    }
+   ],
+   "landed": "/signin"
+  },
+  "password-enter-key": {
+   "sent": [
+    {
+     "method": "POST",
+     "host": "mock.supabase.co",
+     "path": "/auth/v1/token",
+     "query": [
+      "grant_type"
+     ],
+     "bodyKeys": [
+      "email",
+      "gotrue_meta_security",
+      "password"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "role": "alert",
+     "live": "assertive",
+     "text": "That email or password did not work."
+    }
+   ],
+   "landed": "/signin"
+  },
+  "email-link": {
+   "sent": [
+    {
+     "method": "POST",
+     "host": "mock.supabase.co",
+     "path": "/auth/v1/otp",
+     "query": [
+      "redirect_to"
+     ],
+     "bodyKeys": [
+      "code_challenge",
+      "code_challenge_method",
+      "create_user",
+      "data",
+      "email",
+      "gotrue_meta_security"
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "role": "alert",
+     "live": "assertive",
+     "text": "That email or password did not work."
+    }
+   ],
+   "landed": "/signin"
+  },
+  "email-link-no-email": {
+   "sent": [],
+   "notes": [
+    {
+     "role": "alert",
+     "live": "assertive",
+     "text": "Enter your email address to continue."
+    }
+   ],
+   "landed": "/signin"
+  },
+  "discord": {
+   "sent": [
+    {
+     "method": "GET",
+     "host": "mock.supabase.co",
+     "path": "/auth/v1/authorize",
+     "query": [
+      "provider",
+      "redirect_to"
+     ],
+     "bodyKeys": null
+    }
+   ],
+   "notes": null,
+   "landed": "/auth/v1/authorize?provider=discord&redirect_to=http%3A%2F%2Flocalhost%3A4191"
+  },
+  "google": {
+   "sent": [
+    {
+     "method": "GET",
+     "host": "mock.supabase.co",
+     "path": "/auth/v1/authorize",
+     "query": [
+      "provider",
+      "redirect_to"
+     ],
+     "bodyKeys": null
+    }
+   ],
+   "notes": null,
+   "landed": "/auth/v1/authorize?provider=google&redirect_to=http%3A%2F%2Flocalhost%3A4191"
+  },
+  "forgot-password": {
+   "sent": [],
+   "notes": [],
+   "landed": "/reset-password"
+  },
+  "create-account": {
+   "sent": [],
+   "notes": [],
+   "landed": "/register"
+  }
+ },
+ "signinLeads": {
+  "/signin": "/signin",
+  "/signin?next=%2Faccount": "/signin"
+ },
+ "presses": {
+  "signin": [
+   {
+    "label": "SettlementForge home",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Show password",
+    "sent": [],
+    "notes": [],
+    "landed": "/signin",
+    "fieldsAfter": [
+     "email",
+     "text",
+     "checkbox"
+    ]
+   },
+   {
+    "label": "Sign in",
+    "sent": [
+     {
+      "method": "POST",
+      "host": "mock.supabase.co",
+      "path": "/auth/v1/token",
+      "query": [
+       "grant_type"
+      ],
+      "bodyKeys": [
+       "email",
+       "gotrue_meta_security",
+       "password"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "role": "alert",
+      "live": "assertive",
+      "text": "That email or password did not work."
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   },
+   {
+    "label": "Forgot password?",
+    "sent": [],
+    "notes": [],
+    "landed": "/reset-password",
+    "fieldsAfter": [
+     "email"
+    ]
+   },
+   {
+    "label": "Continue with Discord",
+    "sent": [
+     {
+      "method": "GET",
+      "host": "mock.supabase.co",
+      "path": "/auth/v1/authorize",
+      "query": [
+       "provider",
+       "redirect_to"
+      ],
+      "bodyKeys": null
+     }
+    ],
+    "notes": null,
+    "landed": "mock.supabase.co/auth/v1/authorize",
+    "fieldsAfter": null
+   },
+   {
+    "label": "Continue with Google",
+    "sent": [
+     {
+      "method": "GET",
+      "host": "mock.supabase.co",
+      "path": "/auth/v1/authorize",
+      "query": [
+       "provider",
+       "redirect_to"
+      ],
+      "bodyKeys": null
+     }
+    ],
+    "notes": null,
+    "landed": "mock.supabase.co/auth/v1/authorize",
+    "fieldsAfter": null
+   },
+   {
+    "label": "Email me a sign-in link",
+    "sent": [
+     {
+      "method": "POST",
+      "host": "mock.supabase.co",
+      "path": "/auth/v1/otp",
+      "query": [
+       "redirect_to"
+      ],
+      "bodyKeys": [
+       "code_challenge",
+       "code_challenge_method",
+       "create_user",
+       "data",
+       "email",
+       "gotrue_meta_security"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "role": "alert",
+      "live": "assertive",
+      "text": "That email or password did not work."
+     }
+    ],
+    "landed": "/signin",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   },
+   {
+    "label": "Create an account",
+    "sent": [],
+    "notes": [],
+    "landed": "/register",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "password"
+    ]
+   }
+  ],
+  "register": [
+   {
+    "label": "SettlementForge home",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Show password",
+    "sent": [],
+    "notes": [],
+    "landed": "/register",
+    "fieldsAfter": [
+     "email",
+     "text",
+     "password"
+    ]
+   },
+   {
+    "label": "Show password",
+    "sent": [],
+    "notes": [],
+    "landed": "/register",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "text"
+    ]
+   },
+   {
+    "label": "Create account",
+    "sent": [
+     {
+      "method": "POST",
+      "host": "mock.supabase.co",
+      "path": "/auth/v1/signup",
+      "query": [],
+      "bodyKeys": [
+       "code_challenge",
+       "code_challenge_method",
+       "data",
+       "email",
+       "gotrue_meta_security",
+       "password"
+      ]
+     },
+     {
+      "method": "GET",
+      "host": "mock.supabase.co",
+      "path": "/rest/v1/profiles",
+      "query": [
+       "id",
+       "select"
+      ],
+      "bodyKeys": null
+     }
+    ],
+    "notes": [
+     {
+      "role": "status",
+      "live": "polite",
+      "text": "We sent a confirmation link to reader@example.com. Check your inbox and click the link to activate your account."
+     }
+    ],
+    "landed": "/register",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Sign in",
+    "sent": [],
+    "notes": [],
+    "landed": "/signin",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   }
+  ],
+  "reset-password": [
+   {
+    "label": "SettlementForge home",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Continue",
+    "sent": [
+     {
+      "method": "POST",
+      "host": "mock.supabase.co",
+      "path": "/functions/v1/auth-recovery",
+      "query": [],
+      "bodyKeys": [
+       "action",
+       "email"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "role": "status",
+      "live": "polite",
+      "text": "We could not find an account for that email address. Check the spelling, or create a new account."
+     }
+    ],
+    "landed": "/reset-password",
+    "fieldsAfter": [
+     "email"
+    ]
+   },
+   {
+    "label": "Back to sign in",
+    "sent": [],
+    "notes": [],
+    "landed": "/signin",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   },
+   {
+    "label": "Back to sign in",
+    "sent": [],
+    "notes": [],
+    "landed": "/signin",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   }
+  ],
+  "set-new-password": [
+   {
+    "label": "SettlementForge home",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Back to sign in",
+    "sent": [],
+    "notes": [],
+    "landed": "/signin",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   }
+  ],
+  "verify-email": [
+   {
+    "label": "SettlementForge home",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Go to sign in",
+    "sent": [],
+    "notes": [],
+    "landed": "/signin",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   }
+  ],
+  "confirm-email": [
+   {
+    "label": "SettlementForge home",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": []
+   },
+   {
+    "label": "Go to sign in",
+    "sent": [],
+    "notes": [],
+    "landed": "/signin",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   }
+  ],
+  "modal": [
+   {
+    "label": "Close",
+    "sent": [],
+    "notes": null,
+    "landed": "/create",
+    "fieldsAfter": null
+   },
+   {
+    "label": "Sign In",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   },
+   {
+    "label": "Create Account",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "password"
+    ]
+   },
+   {
+    "label": "Show password",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": [
+     "email",
+     "text",
+     "checkbox"
+    ]
+   },
+   {
+    "label": "Sign in",
+    "sent": [
+     {
+      "method": "POST",
+      "host": "mock.supabase.co",
+      "path": "/auth/v1/token",
+      "query": [
+       "grant_type"
+      ],
+      "bodyKeys": [
+       "email",
+       "gotrue_meta_security",
+       "password"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "role": "alert",
+      "live": "assertive",
+      "text": "That email or password did not work."
+     }
+    ],
+    "landed": "/create",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   },
+   {
+    "label": "Forgot password?",
+    "sent": [],
+    "notes": [],
+    "landed": "/create",
+    "fieldsAfter": [
+     "email"
+    ]
+   },
+   {
+    "label": "Continue with Discord",
+    "sent": [
+     {
+      "method": "GET",
+      "host": "mock.supabase.co",
+      "path": "/auth/v1/authorize",
+      "query": [
+       "provider",
+       "redirect_to"
+      ],
+      "bodyKeys": null
+     }
+    ],
+    "notes": null,
+    "landed": "mock.supabase.co/auth/v1/authorize",
+    "fieldsAfter": null
+   },
+   {
+    "label": "Continue with Google",
+    "sent": [
+     {
+      "method": "GET",
+      "host": "mock.supabase.co",
+      "path": "/auth/v1/authorize",
+      "query": [
+       "provider",
+       "redirect_to"
+      ],
+      "bodyKeys": null
+     }
+    ],
+    "notes": null,
+    "landed": "mock.supabase.co/auth/v1/authorize",
+    "fieldsAfter": null
+   },
+   {
+    "label": "Email me a sign-in link",
+    "sent": [
+     {
+      "method": "POST",
+      "host": "mock.supabase.co",
+      "path": "/auth/v1/otp",
+      "query": [
+       "redirect_to"
+      ],
+      "bodyKeys": [
+       "code_challenge",
+       "code_challenge_method",
+       "create_user",
+       "data",
+       "email",
+       "gotrue_meta_security"
+      ]
+     }
+    ],
+    "notes": [
+     {
+      "role": "alert",
+      "live": "assertive",
+      "text": "That email or password did not work."
+     }
+    ],
+    "landed": "/create",
+    "fieldsAfter": [
+     "email",
+     "password",
+     "checkbox"
+    ]
+   }
+  ]
+ }
+}

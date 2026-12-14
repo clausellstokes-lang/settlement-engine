@@ -7,7 +7,7 @@
  * URL and fires a 'PASSWORD_RECOVERY' auth event, establishing a short-lived
  * recovery session. With that session active we show a "set a new password"
  * form (new + confirm) → authUpdatePassword (updateUser({ password })) → on
- * success the user is fully authed and we route into the app.
+ * success the page says so, signs the reset link's session out and goes to the sign-in.
  *
  * Authorization rests on the PASSWORD_RECOVERY event alone (latched at client
  * creation in supabase.js so a pre-mount firing is not lost). A URL marker such
@@ -33,15 +33,15 @@ import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { viewToPath } from '../../lib/routes.js';
 import { supabase, isConfigured, hasActiveRecoveryFlow, consumeRecoveryFlow } from '../../lib/supabase.js';
-import { SECOND, FS, SP } from '../theme.js';
 import { t } from '../../copy/index.js';
-import {
-  AuthPageShell, FooterLink, Input, Button as AuthCTAButton, Alert, Button,
-} from './authUI.jsx';
+import { FooterLink } from './authUI.jsx';
+import { SheetInput as Input, SheetButton, SheetAlert as Alert } from './sheetControls.jsx';
+import SignInSheet from './SignInSheet.jsx';
+import { notePasswordSet } from './passwordSetNotice.js';
 
 export default function SetNewPasswordPage() {
   const authUpdatePassword = useStore(s => s.authUpdatePassword);
-  const onAuthed = () => navigate('settlements');
+  const authSignOut = useStore(s => s.authSignOut);
 
   // 'checking' until we know whether a recovery session is present, then
   // 'ready' (show the form) or 'no-session' (show the fallback). In mock /
@@ -106,9 +106,15 @@ export default function SetNewPasswordPage() {
     try {
       await authUpdatePassword(password);
       setDone(true);
-      // The update refreshes the session into a full one; route into the app.
-      // A short beat lets the success note read before the navigation.
-      setTimeout(() => onAuthed(), 1200);
+      // THE OWNER'S WORD (2026-12-09; SITE-PAGE SIGNIN 9): once the password is set, the person goes to the sign-in. A
+      // beat lets the success line read; then the reset link's session is ended by the site's own sign-out (the
+      // store's authSignOut, called as the Account page calls it), and the sign-in is reached as "Back to sign in"
+      // goes, the line that the password is set carried in memory alone (passwordSetNotice.js).
+      setTimeout(async () => {
+        await authSignOut?.();
+        notePasswordSet();
+        navigate('signin');
+      }, 1500);
     } catch (e) {
       setError(t('auth.setNew.failed'));
     } finally {
@@ -119,30 +125,31 @@ export default function SetNewPasswordPage() {
   const onEnter = (e) => { if (e.key === 'Enter') handleSubmit(); };
 
   return (
-    <AuthPageShell
+    // THE SITE GRAMMAR'S SHEET (SITE-PAGE SIGNIN 5, the plate Sign in took, 2026-12-08): SignInSheet in AuthPageShell's
+    // place, the ready phase's line its deck, each control by its twin in sheetControls.jsx (the gold action SheetButton;
+    // the ghost "request a new link" SheetButton's ghost, as AuthPanel pairs it). Words, fields, order, presses as before.
+    <SignInSheet
       title={t('auth.setNew.title')}
       subtitle={phase === 'ready' ? t('auth.setNew.prose') : undefined}
       footer={
-        <span>
-          <FooterLink
-            href={viewToPath('signin')}
-            onClick={(e) => { e.preventDefault(); navigate('signin'); }}
-          >
-            {t('auth.button.backToSignIn')}
-          </FooterLink>
-        </span>
+        <FooterLink
+          href={viewToPath('signin')}
+          onClick={(e) => { e.preventDefault(); navigate('signin'); }}
+        >
+          {t('auth.button.backToSignIn')}
+        </FooterLink>
       }
     >
       {phase === 'checking' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }}>
-          <p role="status" aria-live="polite" style={{ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }}>
+        <div className="sg-signin-form">
+          <p role="status" aria-live="polite" className="sg-signin-prose">
             {t('auth.confirm.confirming')}
           </p>
         </div>
       )}
 
       {phase === 'ready' && !done && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg }}>
+        <div className="sg-signin-form">
           {error && <Alert type="error">{error}</Alert>}
           <Input
             type="password"
@@ -158,9 +165,9 @@ export default function SetNewPasswordPage() {
             onChange={setConfirm}
             onKeyDown={onEnter}
           />
-          <AuthCTAButton onClick={handleSubmit} disabled={loading}>
+          <SheetButton onClick={handleSubmit} disabled={loading}>
             {loading ? t('auth.button.working') : t('auth.setNew.submit')}
-          </AuthCTAButton>
+          </SheetButton>
         </div>
       )}
 
@@ -169,15 +176,15 @@ export default function SetNewPasswordPage() {
       )}
 
       {phase === 'no-session' && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg }}>
-          <p style={{ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }}>
+        <div className="sg-signin-form">
+          <p className="sg-signin-prose">
             {t('auth.setNew.requestProse')}
           </p>
-          <Button variant="ghost" onClick={() => navigate('reset-password')}>
+          <SheetButton variant="ghost" onClick={() => navigate('reset-password')}>
             {t('auth.setNew.requestLink')}
-          </Button>
+          </SheetButton>
         </div>
       )}
-    </AuthPageShell>
+    </SignInSheet>
   );
 }

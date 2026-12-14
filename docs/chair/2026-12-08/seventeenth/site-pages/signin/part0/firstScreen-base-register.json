@@ -1,0 +1,294 @@
+{
+ "register 1440 rest": {
+  "screen": 900,
+  "visible": [
+   41,
+   849
+  ],
+  "doc": 1021,
+  "controls": [
+   {
+    "name": "a \"Skip to content\"",
+    "top": -48,
+    "bottom": -4,
+    "height": 44,
+    "whole": false
+   },
+   {
+    "name": "a \"SettlementForge home\"",
+    "top": 147,
+    "bottom": 171,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "input[email] \"\"",
+    "top": 338,
+    "bottom": 386,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "input[password] \"\"",
+    "top": 418,
+    "bottom": 466,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\"",
+    "top": 420,
+    "bottom": 464,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "input[password] \"\" #2",
+    "top": 498,
+    "bottom": 546,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #2",
+    "top": 500,
+    "bottom": 544,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Create account\"",
+    "top": 558,
+    "bottom": 602,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "a \"Sign in\"",
+    "top": 644,
+    "bottom": 660,
+    "height": 16,
+    "whole": true
+   }
+  ]
+ },
+ "register 1440 refusal": {
+  "screen": 900,
+  "visible": [
+   41,
+   849
+  ],
+  "doc": 1021,
+  "controls": [
+   {
+    "name": "a \"Skip to content\"",
+    "top": -48,
+    "bottom": -4,
+    "height": 44,
+    "whole": false
+   },
+   {
+    "name": "a \"SettlementForge home\"",
+    "top": 147,
+    "bottom": 171,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "input[email] \"\"",
+    "top": 338,
+    "bottom": 386,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "input[password] \"\"",
+    "top": 418,
+    "bottom": 466,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\"",
+    "top": 420,
+    "bottom": 464,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "input[password] \"\" #2",
+    "top": 498,
+    "bottom": 546,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #2",
+    "top": 500,
+    "bottom": 544,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Create account\"",
+    "top": 558,
+    "bottom": 602,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "a \"Sign in\"",
+    "top": 644,
+    "bottom": 660,
+    "height": 16,
+    "whole": true
+   }
+  ]
+ },
+ "register 390 rest": {
+  "screen": 844,
+  "visible": [
+   23,
+   799
+  ],
+  "doc": 1125,
+  "controls": [
+   {
+    "name": "a \"Skip to content\"",
+    "top": -48,
+    "bottom": -4,
+    "height": 44,
+    "whole": false
+   },
+   {
+    "name": "a \"SettlementForge home\"",
+    "top": 97,
+    "bottom": 121,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "input[email] \"\"",
+    "top": 288,
+    "bottom": 336,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "input[password] \"\"",
+    "top": 368,
+    "bottom": 416,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\"",
+    "top": 370,
+    "bottom": 414,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "input[password] \"\" #2",
+    "top": 448,
+    "bottom": 496,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #2",
+    "top": 450,
+    "bottom": 494,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Create account\"",
+    "top": 508,
+    "bottom": 552,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "a \"Sign in\"",
+    "top": 594,
+    "bottom": 610,
+    "height": 16,
+    "whole": true
+   }
+  ]
+ },
+ "register 390 refusal": {
+  "screen": 844,
+  "visible": [
+   23,
+   799
+  ],
+  "doc": 1125,
+  "controls": [
+   {
+    "name": "a \"Skip to content\"",
+    "top": -48,
+    "bottom": -4,
+    "height": 44,
+    "whole": false
+   },
+   {
+    "name": "a \"SettlementForge home\"",
+    "top": 97,
+    "bottom": 121,
+    "height": 24,
+    "whole": true
+   },
+   {
+    "name": "input[email] \"\"",
+    "top": 288,
+    "bottom": 336,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "input[password] \"\"",
+    "top": 368,
+    "bottom": 416,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\"",
+    "top": 370,
+    "bottom": 414,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "input[password] \"\" #2",
+    "top": 448,
+    "bottom": 496,
+    "height": 48,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #2",
+    "top": 450,
+    "bottom": 494,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "button \"Create account\"",
+    "top": 508,
+    "bottom": 552,
+    "height": 44,
+    "whole": true
+   },
+   {
+    "name": "a \"Sign in\"",
+    "top": 594,
+    "bottom": 610,
+    "height": 16,
+    "whole": true
+   }
+  ]
+ }
+}

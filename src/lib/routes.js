@@ -473,15 +473,27 @@ export function redirectForView(view, search = '') {
 }
 
 /**
+ * THE THREE SIGN-IN ADDRESSES (SITE-PAGE SIGNIN 12, step 3; the owner's pick of 2026-12-09: the pop-up is the one
+ * container for signing in, creating an account and asking for a reset). Each address stays valid, keeps its title, and
+ * opens the pop-up over the landing in the form named here (AuthPanel's modes).
+ * @type {Readonly<Record<string, 'signin'|'signup'|'reset'>>}
+ */
+export const SIGNIN_ADDRESS_MODE = Object.freeze({ signin: 'signin', register: 'signup', 'reset-password': 'reset' });
+
+/**
  * True if `path` is a safe internal destination for a post-auth redirect
  * (the `?next=` param). Blocks protocol-relative (//evil.com) and absolute
  * (http://…) URLs so the redirect can't be used as an open redirect.
+ * SIGNIN 18: and a link this refuses lands where a refused link lands, never on the error screen.
+ * SIGNIN 19: and a path not already in its plainest form is refused, so this check alone keeps a person on this site.
  */
 export function isSafeNextPath(path) {
   return (
     typeof path === 'string' &&
     path.startsWith('/') &&
     !path.startsWith('//') &&
-    !path.startsWith('/\\')
+    !path.startsWith('/\\') &&
+    ![...path].some((ch) => ch.charCodeAt(0) < 0x20 || ch.charCodeAt(0) === 0x7f) &&
+    !/^[^?#]*?(?:[\\/](?:\.|%2e){1,2}(?=[\\/?#]|$)|[^?#][\\/]{2})/i.test(path)
   );
 }
