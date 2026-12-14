@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { slugify } from '../../../../kernel/slugify.js';
-import { LookPage, SampleSheet, SampleNote, SectionHead, GroupLabel, Fold, Voice } from './LookPrimitives.jsx';
+import { LookPage, SampleSheet, SampleNote, SectionHead, GroupLabel, Fold, Voice, labelWords } from './LookPrimitives.jsx';
 import { TOWNS, nodeOf, ownRuns, runsOf, wordsOf, hasFlag } from './townWords.js';
 
 /**
@@ -13,7 +13,7 @@ import { TOWNS, nodeOf, ownRuns, runsOf, wordsOf, hasFlag } from './townWords.js
 
 const isRun = Array.isArray;
 const slug = (s) => slugify(s);
-/** UNIT 5 (the sixteenth chair, 2026-12-06): no colon after a capitals label; the capitals part the label from its value. */
+/** A label is read as its words alone ("Temperament"); the owner's colon is printed by the kit's labelWords (E-124 point 4). */
 const unColon = (label) => label.replace(/\s*:\s*$/, '');
 
 /**
@@ -62,7 +62,7 @@ function personOf(node) {
     if (hasFlag(x, 'b') || (nextIsColon && !hasFlag(x, 'i'))) {
       cur = { label: unColon(x[0]), values: [] };
       items.push(cur);
-    } else if (x[0] === ':' && cur && !cur.values.length) return; // UNIT 5: the label's colon, its own run, is not printed
+    } else if (x[0] === ':' && cur && !cur.values.length) return; // the label's colon, its own run, is read here and printed by labelWords
     else if (cur) cur.values.push(x);
   });
   return {
@@ -129,7 +129,7 @@ function Person({ p, open }) {
             ? <p key={k} className="lk-entry__line lk-people-sentence"><Runs runs={it.sentence} /></p>
             : (
               <p key={k} className="lk-entry__line">
-                <span className="lk-entry__label">{it.label}</span>
+                <span className="lk-entry__label">{labelWords(it.label)}</span>
                 {' '}<Runs runs={it.values} />
               </p>
             )))}

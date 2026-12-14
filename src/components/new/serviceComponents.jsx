@@ -4,7 +4,7 @@ import InstitutionLink from '../primitives/InstitutionLink.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js'; import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3)
+import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3)
 import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
 // R2-CODE-B item 1: a row whose `institution` is a provenance word ("(smuggling)") names no house.
 import { SERVICE_PROVENANCE_SENTINELS } from '../../domain/institutionRename.js';
@@ -12,7 +12,7 @@ import { SERVICE_PROVENANCE_SENTINELS } from '../../domain/institutionRename.js'
 // declares the index's own anchor and follows THE ONE FOCUS CONVENTION (X-20 (c)), so a click on a
 // house's service lands with this row at the top of the Services tab.
 import { entityAnchor, entityIdFor, serviceEntityOf } from '../../domain/dossier/entityLinks.js';
-import { useEntityFocus } from '../dossier/useEntityFocus.js';
+import { useEntityFocus } from '../dossier/useEntityFocus.js'; import { markWordOf } from './tabHelpers.js'; // W2: a mark's word, by its needs
 
 // ── ServiceItem ───────────────────────────────────────────────────────────────
 /**
@@ -41,7 +41,7 @@ export function serviceImpactReason(svc, { impaired, degraded, depReasons }) {
 // "Needs {resource}". The two props are still accepted from the callers and read by nothing.
 // DESC-EYE (the sixteenth chair, 2026-12-06): `audience` is whose page draws the row ('reader' on the players' page),
 // handed to the house popover, whose line follows the one leaf (houseDescriptionLine.js).
-export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDeps, impaired, degraded, vulnerable, depReasons, chainDepth: _chainDepth=null, settlement=null, impactShown=false, impactCovers: _impactCovers=null, audience=undefined }) {
+export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDeps, impaired, degraded, vulnerable, vulnerableNeeds = null, depReasons, chainDepth: _chainDepth=null, settlement=null, impactShown=false, impactCovers: _impactCovers=null, audience=undefined }) {
   // THE PHONE PROSE FLOOR — the description sentence and the impairment reason.
   // The service name, the ✦ custom mark, the status pill, the chain-depth chip
   // and the institution attribution keep their own steps: they are the row's
@@ -54,7 +54,8 @@ export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDep
   // key because it is a LOOKUP below — impaired/degraded/vulnerable sets and depReasons are
   // all keyed by the engine's spelling. `displayName` is the only one that reaches the page.
   const name  = typeof svc === 'string' ? svc : svc?.name || '';
-  const displayName = institutionDisplayName(name);
+  // NAMES BUILD 1, unit 2 (CN-4): the printed name reads the door, handed the settlement the row is handed.
+  const displayName = institutionDisplayNameShownIn(name, settlement);
   const desc  = typeof svc === 'object' ? (svc.desc || '') : '';
   // The row's provider, attributed as the record has it: RS-19 is kept in the RECORD (lane
   // REVIEW-INTAKE unit 2), so a row's institution is always the house that really offers it.
@@ -72,7 +73,7 @@ export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDep
   // RUNG 3, THE STATUS VALUE — colour and weight carry the meaning in this pill, so the
   // case does not have to. The print twin already speaks these words (`Services.jsx`
   // renders 'Impaired'), so the screen was the half that was shouting.
-  const statusLabel = isImp ? ' Impaired' : isDeg ? ' Reduced' : isVul ? ' Vulnerable' : null;
+  const statusLabel = isImp ? ' Supply disrupted' : isDeg ? ' Reduced' : isVul ? ` ${markWordOf({ vulnerableNeeds }, name, inst)}` : null; // W2 (R3): the word of the row's needs, never the old word
 
   return (
     <div ref={focusRef} id={entityAnchor('service', entity)} data-testid="service-row" style={{

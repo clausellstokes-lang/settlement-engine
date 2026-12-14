@@ -19,6 +19,10 @@
  *     of the per-request botGuard. Its caller-supplied placeholders are
  *     schema-validated (digit-only counters) so the rendered mail can
  *     never carry attacker-controlled text.
+ *   - retention_warning is sent for ONE caller alone: the nightly sweep
+ *     (retention-warning-cron), which proves its own secret in the
+ *     x-cron-secret header. See SWEEP_TEMPLATE below. The signed-in path
+ *     does not send it.
  *
  * Templates: inlined here (kept in sync with src/lib/emailTemplates.js
  * — the client tests assert key parity). Edge function can't import
@@ -42,6 +46,7 @@ import { botGuard } from "../_shared/requestMeta.ts";
 import { getCorsHeaders as sharedCorsHeaders } from "../_shared/cors.ts";
 import { selectMailAdapter } from "../_shared/mailAdapter.ts";
 import { logSafe, maskIp } from "../_shared/log.ts";
+import { timingSafeEqualText } from "../_shared/cronWorkerPolicy.ts";
 
 /** Per-request CORS headers from the shared allowlist (preserves prior Allow-Headers). */
 function corsHeadersFor(req: Request): Record<string, string> {
@@ -55,22 +60,15 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
     text: [
       "Hello {displayName},",
       "",
-      "Your SettlementForge account is live. A few orientation notes:",
+      "Your SettlementForge account is live.",
       "",
-      "  • Every settlement is simulated from constraints. Not AI-generated.",
-      "    Each town is the only coherent settlement that satisfies the",
-      "    constraints you set — sliders, terrain, trade, stress.",
-      "",
-      "  • Your first three saves are free. After that, sign up for a",
-      "    Cartographer subscription.",
+      "  • The free plan holds three saves. Cartographer has unlimited saves.",
       "",
       "  • Narrative refinement (the optional prose layer) costs credits",
       "    per pass. Cartographer subscriptions include a monthly",
       "    allowance; credit packs top you up.",
       "",
-      "Forge well.",
-      "",
-      "— SettlementForge",
+      "SettlementForge",
       "https://settlementforge.com",
     ].join("\n"),
   },
@@ -79,16 +77,11 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
     text: [
       "Hello {displayName},",
       "",
-      "Your settlement {settlementName} ({tier}) has been saved to your",
-      "campaign library. You can find it any time at:",
+      "{settlementName} ({tier}) is saved in your Library:",
       "",
       "  https://settlementforge.com/?view=settlements",
       "",
-      "The save preserves the simulator state, your edits, and any",
-      "narrative refinement passes you have run. Future regenerations",
-      "will not overwrite locked entities.",
-      "",
-      "— SettlementForge",
+      "SettlementForge",
     ].join("\n"),
   },
   export_confirmation: {
@@ -98,11 +91,7 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
       "",
       "Your {settlementName} ({tier}) dossier export is ready.",
       "",
-      "The PDF includes the simulator output, your saved canon, and any",
-      "narrative refinement you have layered on. If anything looks off,",
-      "you can re-export from the settlement detail view at any time.",
-      "",
-      "— SettlementForge",
+      "SettlementForge",
     ].join("\n"),
   },
   credit_low: {
@@ -117,11 +106,10 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
       "Top up here:",
       "  https://settlementforge.com/?view=pricing",
       "",
-      "Reminder: settlements themselves never use credits — only the",
-      "optional narrative refinement layer does. Your simulator output",
-      "continues to work as normal.",
+      "Reminder: settlements themselves never use credits; only the",
+      "optional narrative refinement layer does.",
       "",
-      "— SettlementForge",
+      "SettlementForge",
     ].join("\n"),
   },
   founder_thank_you: {
@@ -129,42 +117,34 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
     text: [
       "Hello {displayName},",
       "",
-      "You are one of the first 30 supporters. Thank you.",
+      "You are one of the first 30 supporters.",
       "",
       "Your Founder Lifetime seat is permanent — Cartographer-tier",
       "access, unlimited saves, all current and future expansion packs.",
       "You also get the Founder badge on every dossier you publish.",
       "",
-      "A direct line to the dev lives in Discord. The invite is on your",
-      "account page.",
-      "",
-      "Forge well.",
-      "",
-      "— SettlementForge",
+      "SettlementForge",
     ].join("\n"),
   },
   cap_warning: {
-    subject: "Anonymous generation cap reached",
+    subject: "Daily limit reached",
     text: [
       "Hello,",
       "",
-      "You have hit the daily cap for anonymous settlement generation",
-      "on SettlementForge ({capUsed} of {capTotal} used). The cap",
-      "resets at midnight UTC.",
+      "You have reached today's limit without an account ({capUsed} of {capTotal}).",
+      "The limit resets at midnight, your local time.",
       "",
-      "Sign up for a free account to unlock:",
-      "  • Up to Town size (Capital with a Cartographer subscription)",
-      "  • Saved settlements (3 free)",
-      "  • Keep any saved dossier's PDF for $2.99, yours to re-download",
+      "A free account has no daily limit.",
       "",
-      "Sign up: https://settlementforge.com/?view=signin",
+      "Sign in: https://settlementforge.com/?view=signin",
       "",
-      "— SettlementForge",
+      "SettlementForge",
     ].join("\n"),
   },
 
   // Retention warning (downgrade-transition audit 2.2) — kept in sync with
-  // src/lib/emailTemplates.js. Authenticated template (recipient from auth.uid()).
+  // src/lib/emailTemplates.js. Sent only for the nightly sweep's own secret
+  // (SWEEP_TEMPLATE below); its one caller-supplied placeholder is the date.
   retention_warning: {
     subject: "Your retained settlements expire soon",
     text: [
@@ -180,10 +160,7 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
       "  • Resubscribe to restore full access to every retained settlement:",
       "    https://settlementforge.com/pricing",
       "",
-      "Your simulator output is untouched — retention only limits how many",
-      "settlements stay in your live library.",
-      "",
-      "— SettlementForge",
+      "SettlementForge",
     ].join("\n"),
   },
 
@@ -229,6 +206,28 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
 // path AND a placeholder rule set of its own.
 const ANON_OK_TEMPLATES = new Set(["cap_warning"]);
 
+// THE SIGNED-IN PATH SENDS ONLY WHAT THE APP SENDS. Today the app sends one
+// template on it, the welcome (src/store/authSlice.js, on a first sign-in). Any
+// other template's name on this path is refused; each gets its way in when its
+// sender is built, with its own rule. On this path the render receives the
+// greeting alone, every other key of the payload dropped, and the send consumes
+// the same limiter as the open path (by the caller's address and the account's
+// own address), failing closed as it does.
+const SESSION_TEMPLATES = new Set(["welcome"]);
+
+// A greeting's name: trimmed, at most the app's own bound for a display name
+// (64 characters, update_display_name in migration 195), no line break or
+// control character, no "://", no "@", no "www.". Null when it is anything else.
+const GREETING_MAX = 64;
+function asGreetingName(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  if (/[\p{Cc}\u2028\u2029]/u.test(value)) return null;
+  const name = value.trim();
+  if (!name || [...name].length > GREETING_MAX) return null;
+  if (/:\/\/|@|www\./i.test(name)) return null;
+  return name;
+}
+
 // Rate-limit defaults for the anonymous path. Kept in the function (not the DB
 // signature defaults) so the policy is visible at the call site; passed
 // explicitly to consume_email_rate_limit.
@@ -273,6 +272,31 @@ const ANON_PLACEHOLDER_RULES: Record<
   },
 };
 
+// THE NIGHTLY SWEEP'S OWN WAY IN, apart from the open set above and from the
+// signed-in path. The retention warning is sent only for a caller that proves
+// the sweep's own secret (the env value retention-warning-cron is itself gated
+// on) in the x-cron-secret header: closed when the secret is not set (503); the
+// secret compared in constant time (403); this one template alone; the recipient
+// held to a plausible address (400); the one placeholder the caller supplies
+// held to its exact shape, a real calendar date (400). Every other key is
+// dropped, so the greeting is never the caller's. The decision rests on the
+// secret alone, never on a bearer. No value of the secret is logged.
+const SWEEP_TEMPLATE = "retention_warning";
+const SWEEP_SECRET_ENV = "RETENTION_WARNING_CRON_SECRET";
+const SWEEP_SECRET_HEADER = "x-cron-secret";
+
+// A calendar date as the sweep writes it: YYYY-MM-DD, and a day that exists.
+function asCalendarDate(value: unknown): string | null {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const day = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(day.getTime())) return null;
+  return day.toISOString().slice(0, 10) === value ? value : null;
+}
+
+const SWEEP_PLACEHOLDER_RULES: Record<string, (value: unknown) => string | null> = {
+  retentionUntil: asCalendarDate,
+};
+
 // Validate a caller-supplied anonymous payload against its template's rules.
 // Every declared placeholder must be present and pass its rule; keys outside
 // the schema are dropped (interpolate() would never read them, but we don't
@@ -284,6 +308,15 @@ function validateAnonPayload(
 ): Record<string, string> | null {
   const rules = ANON_PLACEHOLDER_RULES[template];
   if (!rules) return null; // no declared schema → fail closed
+  return validateByRules(rules, payload);
+}
+
+// The one rule both caller-supplied ways in keep: each declared placeholder
+// present and of its shape, every other key dropped. Null means reject.
+function validateByRules(
+  rules: Record<string, (value: unknown) => string | null>,
+  payload: Record<string, unknown>,
+): Record<string, string> | null {
   const out: Record<string, string> = {};
   for (const [key, rule] of Object.entries(rules)) {
     const value = rule(payload?.[key]);
@@ -371,6 +404,13 @@ async function consumeAnonRateLimit(
   return { ok: true };
 }
 
+/** The signed-in caller's own client: its session decides who the caller is. */
+function defaultUserClient(authHeader: string) {
+  return createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
+    global: { headers: { Authorization: authHeader } },
+  });
+}
+
 /**
  * Exported handler with an injectable `deps` seam (production passes nothing)
  * so the anonymous-path trust boundary — bot reject, recipient plausibility,
@@ -382,9 +422,11 @@ export async function handleSendEmail(
   deps: {
     consumeRateLimit?: typeof consumeAnonRateLimit;
     dispatch?: typeof sendViaResend;
+    userClient?: (authHeader: string) => ReturnType<typeof createClient>;
   } = {},
 ): Promise<Response> {
   const consumeRateLimit = deps.consumeRateLimit ?? consumeAnonRateLimit;
+  const makeUserClient = deps.userClient ?? defaultUserClient;
   const dispatch = deps.dispatch ?? sendViaResend;
 
   const corsHeaders = corsHeadersFor(req);
@@ -413,8 +455,44 @@ export async function handleSendEmail(
     let to: string | null = null;
     let displayName: string | null = null;
     let anonPayload: Record<string, string> | null = null;
+    let sweepPayload: Record<string, string> | null = null;
 
-    if (ANON_OK_TEMPLATES.has(template)) {
+    if (template === SWEEP_TEMPLATE) {
+      // The nightly sweep's own way in (see SWEEP_TEMPLATE): the secret alone
+      // decides; a bearer is never read here.
+      const expected = (Deno.env.get(SWEEP_SECRET_ENV) || "").trim();
+      if (!expected) {
+        console.error("[send-email] retention warning refused: the sweep's secret is not set");
+        return new Response(
+          JSON.stringify({ ok: false, reason: "secret_unconfigured" }),
+          { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      const provided = req.headers.get(SWEEP_SECRET_HEADER) || "";
+      if (!(await timingSafeEqualText(provided, expected))) {
+        return new Response(
+          JSON.stringify({ ok: false, reason: "forbidden" }),
+          { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      if (!isPlausibleEmail(recipient)) {
+        return new Response(
+          JSON.stringify({ ok: false, reason: "bad_recipient" }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      sweepPayload = validateByRules(
+        SWEEP_PLACEHOLDER_RULES,
+        (payload ?? {}) as Record<string, unknown>,
+      );
+      if (sweepPayload === null) {
+        return new Response(
+          JSON.stringify({ ok: false, reason: "bad_payload" }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      to = recipient;
+    } else if (ANON_OK_TEMPLATES.has(template)) {
       // Caller-supplied recipient: require a plausible single-address email
       // (stricter than ".includes('@')") and reject control chars/whitespace.
       if (!isPlausibleEmail(recipient)) {
@@ -454,6 +532,12 @@ export async function handleSendEmail(
       to = recipient;
     } else {
       // Authenticated path: read email + display_name from auth.uid()
+      if (!SESSION_TEMPLATES.has(template)) {
+        return new Response(
+          JSON.stringify({ ok: false, reason: "template_not_admitted" }),
+          { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
       const authHeader = req.headers.get("Authorization");
       if (!authHeader) {
         return new Response(
@@ -461,11 +545,7 @@ export async function handleSendEmail(
           { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
-      const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-      const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-      const userClient = createClient(supabaseUrl, supabaseAnonKey, {
-        global: { headers: { Authorization: authHeader } },
-      });
+      const userClient = makeUserClient(authHeader);
       const { data: { user }, error: userErr } = await userClient.auth.getUser();
       if (userErr || !user) {
         return new Response(
@@ -474,11 +554,23 @@ export async function handleSendEmail(
         );
       }
       to = user.email ?? null;
-      displayName = user.user_metadata?.display_name ?? null;
+      // The greeting, in today's order: the request's name, else the account's
+      // own, else "there"; each held to a name's shape before it is used.
+      displayName =
+        asGreetingName((payload as Record<string, unknown> | null)?.displayName) ??
+        asGreetingName(user.user_metadata?.display_name);
       if (!to) {
         return new Response(
           JSON.stringify({ ok: false, reason: "no_email_on_account" }),
           { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      const limit = await consumeRateLimit(ip, to);
+      if (!limit.ok) {
+        const status = limit.reason === "rate_limited" ? 429 : 503;
+        return new Response(
+          JSON.stringify({ ok: false, reason: limit.reason }),
+          { status, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
     }
@@ -501,14 +593,16 @@ export async function handleSendEmail(
     const fromEmail = mailer.from;
     const apiKey = mailer.token;
 
-    // Render. Inject displayName from auth if not supplied.
-    // For the anonymous path only the schema-validated payload (digit-only
-    // counters for cap_warning) reaches the renderer — the raw caller payload
-    // never does. Authenticated paths trust the values they assemble from
-    // auth state, so their behavior is unchanged.
-    const safePayload = ANON_OK_TEMPLATES.has(template)
+    // Render. For the anonymous path only the schema-validated payload
+    // (digit-only counters for cap_warning) reaches the renderer; the raw
+    // caller payload never does. The sweep's way in passes its one validated
+    // date. The signed-in path passes nothing of the payload: the greeting
+    // alone, already held to a name's shape above.
+    const safePayload = template === SWEEP_TEMPLATE
+      ? sweepPayload!
+      : ANON_OK_TEMPLATES.has(template)
       ? anonPayload!
-      : payload;
+      : {};
     const fullPayload = { displayName: displayName || "there", ...safePayload };
     const tmpl = TEMPLATES[template];
     const subject = interpolate(tmpl.subject, fullPayload);

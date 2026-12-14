@@ -75,7 +75,7 @@ export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
       />
 
       <ChapterHeadline tone="gold">
-        {servicesHeadline(s)}
+        {servicesHeadline(s, settlement)}
       </ChapterHeadline>
       {ordinaryLine && (
         <Text style={{ ...type.italic, color: palette.second, fontSize: pt['8.5'], marginBottom: space.xs }}>{ordinaryLine}</Text>
@@ -144,7 +144,7 @@ function CategoryHeader({ cat, count, stats }) {
         {count} {plural(count, 'institution')}
       </Text>
       <View style={{ flex: 1 }} />
-      {stats.impaired > 0 && <Tag tone="bad">{stats.impaired} impaired</Tag>}
+      {stats.impaired > 0 && <Tag tone="bad">{stats.impaired} hampered</Tag>}
       {stats.degraded > 0 && <Tag tone="warn">{stats.degraded} reduced</Tag>}
       {stats.vulnerable > 0 && <Tag tone="warn">{stats.vulnerable} vulnerable</Tag>}
     </View>
@@ -229,13 +229,13 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
         <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
           <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'] }}>
             {/* ROUND THREE, ruling (a): the card's title is the house's label, the one display leaf. */}
-            {houseNameShownIn(inst, town)}
+            {houseNameShownIn(raw || inst, town) /* NAMES BUILD 6 (CN-4): the door reads the record's own house, the stored name */}
           </Text>
           {isCustom && (
             <Text style={{ color: palette.gold, fontSize: pt['9'], marginLeft: 3 }}>*</Text>
           )}
         </View>
-        {status !== 'healthy' && <Pill tone={tone}>{cap(status)}</Pill>}
+        {status !== 'healthy' && <Pill tone={tone}>{status === 'impaired' ? 'Hampered' : cap(status)}</Pill>}{/* W3 (E-130 point 3 (d)): a house's own status is an event's mark, not its supply */}
       </View>
 
       {/* Tags */}

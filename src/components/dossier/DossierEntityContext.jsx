@@ -19,7 +19,7 @@ import { createContext, useContext } from 'react';
  * dossier (Storybook, an isolated test) degrades to plain text rather than
  * throwing.
  *
- * @type {import('react').Context<{ index: object|null, navigateToEntity: (id: string) => void, scope?: object|null }>}
+ * @type {import('react').Context<{ index: object|null, navigateToEntity: (id: string) => void, scope?: object|null, focusHeld?: { target: object|null }|null }>}
  */
 export const DossierEntityContext = createContext({
   index: null,

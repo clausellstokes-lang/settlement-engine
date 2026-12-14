@@ -38,6 +38,7 @@ import { effectiveStatus, STATUS_ACTIVE } from '../entities/status.js';
 import { houseStoppedBySiege } from '../facts/tradeAtWork.js';
 import { SUPPLY_GOODS, CARRIED_KINDS } from '../../data/supplyGoods.js';
 import { goodsOfListName } from './supplyLaws.js';
+import { chainMagicallySustained } from '../magicReliance.js';
 
 /** THE HOUSES OF MAGICAL TRADE, by exact catalogue id (the chair's ruling (d) on A0: never by fragments of names). */
 export const MAGICAL_TRADE_IDS = Object.freeze(['airship_docking_high_magic', 'planar_embassy', 'planar_traders', 'teleportation_circle']);
@@ -81,7 +82,7 @@ export function supplyTownInputs(record) {
     if (g.condition !== 'depleted') return { key: g.key, state: /** @type {const} */ ('sound') };
     const magic = lines.filter((l) => l.resourceKey === g.key && l.magicNote);
     if (magic.length === 0) return { key: g.key, state: /** @type {const} */ ('spent') };
-    return { key: g.key, state: magic.some((l) => l.status === 'magically_sustained') ? /** @type {const} */ ('lifted') : /** @type {const} */ ('liftedInPart') };
+    return { key: g.key, state: magic.some(chainMagicallySustained) ? /** @type {const} */ ('lifted') : /** @type {const} */ ('liftedInPart') };
   }).sort((x, y) => byCode(x.key, y.key));
 
   const route = tradeRouteOf(r);

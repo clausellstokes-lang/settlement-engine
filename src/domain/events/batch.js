@@ -27,6 +27,7 @@
  */
 
 import { EVENT_REGISTRY } from './registry.js';
+import { actionLabel } from './actionLabel.js';
 import { mutateSettlementChecked } from './mutate.js';
 import { slugify } from './mutateHelpers.js'; // code-quality-5: the byte-identical copy, now merged
 
@@ -220,7 +221,7 @@ export function validateBatch(settlement, events = []) {
   /** @type {Array<{index:number, eventId:any, severity:string, message:string}>} */
   const warnings = [];
   events.forEach((event, index) => {
-    const label = EVENT_REGISTRY[event?.type]?.label || event?.type || 'Change';
+    const label = actionLabel(event?.type) || 'Change';
     // Check references against what exists so far (settlement + earlier adds).
     for (const { kind, ref } of eventConsumes(event)) {
       if (!nsHas(ns, kind, ref)) {
@@ -307,7 +308,7 @@ export function applyEventBatch({ settlement, systemState = null, events = [], n
           severity: 'veto',
           code: mutated.veto.code,
           detail: mutated.veto.detail,
-          message: `${spec.label || event.type} refused: ${mutated.veto.code}${mutated.veto.detail ? ` (${mutated.veto.detail})` : ''}`,
+          message: `${actionLabel(event.type)} refused: ${mutated.veto.code}${mutated.veto.detail ? ` (${mutated.veto.detail})` : ''}`,
         }],
       });
       continue;

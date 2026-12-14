@@ -1028,7 +1028,9 @@ describe('(z2) a tie among powers breaks on born position, never on the name', (
     const co = coupByStrongest(born);
     const after = co.powerStructure.factions;
     expect(after.length, 'the coup keeps every row in its place (a demoted house would be appended)').toBeGreaterThanOrEqual(before.length);
-    const moved = born.powerStructure.factions.map((/** @type {any} */ f, /** @type {number} */ i) => (f === g ? null : (after[i]?.category === f.category && after[i]?.powerLabel === f.powerLabel ? null : i))).filter((/** @type {any} */ i) => i !== null);
+    // ENGINE-CURE 21: a power is known by its category and its born figure (`rawPower`); its word follows its share, which the
+    // coup now takes to a hundred, so the word is no mark of the row
+    const moved = born.powerStructure.factions.map((/** @type {any} */ f, /** @type {number} */ i) => (f === g ? null : (after[i]?.category === f.category && after[i]?.rawPower === f.rawPower ? null : i))).filter((/** @type {any} */ i) => i !== null);
     expect(moved, 'each power but the re-formed seat stands where it was born').toEqual([]);
     expect(after.findIndex((/** @type {any} */ f) => f?.isGoverning), 'the seat stands in the governing row\'s place').toBe(born.powerStructure.factions.indexOf(g));
   }, HEAVY);

@@ -351,7 +351,7 @@ registerStep('assembleSettlement', {
   // roster already at 100; no draw. A HELD powerStructure is the DM's and is not rewritten.
   if (chooseOrPin(pins, 'powerStructure', () => UNPINNED) === UNPINNED) {
     const conserved = conserveSeatPower({
-      config: settlement.config, powerStructure: settlement.powerStructure,
+      config: settlement.config, powerStructure: settlement.powerStructure, tier: settlement.tier, institutions: settlement.institutions, // ENGINE-CURE 19: the claims read again (applyDensityLaw.js)
     });
     if (conserved !== settlement.powerStructure) settlement.powerStructure = conserved;
     // COHERENCE-POWERS-3 (F2): every text that names a power reads the final roster (power/rosterText.js). Only where

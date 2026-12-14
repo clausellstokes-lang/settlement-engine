@@ -147,9 +147,9 @@ describe('the kit\'s "?" (unit K1)', () => {
   it('(9) at rest it is drawn as the shown pages draw it: the circle and its "?", the words hidden', () => {
     const out = renderToStaticMarkup(<SectionHead pill={TEXT}>Economic flows</SectionHead>);
     expect(out).toMatch(/<span class="lk-pill"><button [^>]*class="[^"]*lk-pill__press"[^>]*><span class="lk-pill__q">\?<\/span><\/button>/);
-    expect(out, 'the button carries no inline mark of its own').not.toMatch(/<button[^>]*style=/);
+    expect(out, 'the button carries no inline mark of its own').not.toMatch(/<button[^>]*style=/); // anchored: the line above proves out holds the pill's button
     expect(out).toContain(`role="tooltip">${TEXT}</span>`);
-    expect(out).not.toContain('lk-pill--open');
+    expect(out).not.toContain('lk-pill--open'); // anchored: the lines above prove out holds the pill at rest, its button and its words
     const css = readFileSync(resolve(process.cwd(), 'src/styles/organicDevices.css'), 'utf-8');
     const rule = (sel) => {
       const at = css.indexOf(`${sel} {`);
@@ -195,7 +195,7 @@ describe('the kit\'s "?" (unit K1)', () => {
     expect(press, 'the button lays out its circle as a flex box').toContain('display: inline-flex');
     expect(press, 'centred across').toContain('justify-content: center');
     expect(press, 'centred down').toContain('align-items: center');
-    expect(press, 'the button stays the circle\'s own size where there is no floor').not.toMatch(/(?:^|[\s;{])(?:min-|max-)?(?:width|height):/);
+    expect(press, 'the button stays the circle\'s own size where there is no floor').not.toMatch(/(?:^|[\s;{])(?:min-|max-)?(?:width|height):/); // anchored: the three lines above prove press is the button's own rule
     expect(press, 'and draws no padding of its own').toContain('padding: 0');
     const floor = readFileSync(resolve(process.cwd(), 'src/styles/a11y.css'), 'utf-8');
     expect(floor, 'the floor this arm answers to').toMatch(/button,[\s\S]*?\{\s*min-height: 24px;\s*min-width: 24px;/);

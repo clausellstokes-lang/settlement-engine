@@ -13,7 +13,7 @@
  * named twice is named once. `present` is the card's old first-word read, unchanged. Pure: no draw,
  * no write; the record does not move.
  */
-import { institutionHouseLabel } from './institutionDisplayName.js';
+import { institutionHouseLabel, institutionHouseLabelShownIn } from './institutionDisplayNameShown.js';
 import { resourceDisplayName } from './resourceDisplayName.js';
 import { idOfHouse, sourceStoryOf, ventureMarkText } from '../facts/supplyStory.js';
 import { ventureHouseOf } from '../facts/houseInputAtHand.js'; // PDF-CURE AR-14b: the failed venture, as the page reads it
@@ -49,6 +49,9 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * quarry on a spent mining card) is true on the card and stays. A source house on its only, spent ground (worked out, or
  * buying in) is listed as before, and so is every house that is no source house. Without `onCard` the reading is the one
  * before. Pure: no draw, no write; the stored `processingInstitutions` do not move.
+ * NAMES BUILD 4, unit 2 (CN-4; the chair's N-8 point 4 (a)): each house is named through the door
+ * (`institutionDisplayNameShown.js :: institutionHouseLabelShownIn`), handed the card's town, so a town of the five or a
+ * blend prints its culture's name where the door's table holds one; without a town, the label as before.
  * @param {ReadonlyArray<unknown>} patterns the chain's `processingInstitutions`
  * @param {ReadonlyArray<unknown>} instNames the settlement's institution names, raw
  * @param {{ chain?: unknown, town?: unknown } | null} [onCard] the card's chain (as the record holds it) and its town
@@ -57,6 +60,7 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 export function chainHousesOf(patterns, instNames, onCard = null) {
   const atWorkElsewhere = workersOfAnotherGround(onCard);
   const abandoned = abandonedVentureOf(onCard); // AR-14b: the town's abandoned venture leaves the card's houses
+  const shownIn = /** @type {Parameters<typeof institutionHouseLabelShownIn>[1]} */ (onCard && onCard.town && typeof onCard.town === 'object' ? onCard.town : null); // the door's record
   let abandonedHere = false;
   const rawNames = (Array.isArray(instNames) ? instNames : []).map((n) => String(n || '')).filter(Boolean);
   /** @type {Array<{ name: string, present: boolean }>} */
@@ -80,14 +84,14 @@ export function chainHousesOf(patterns, instNames, onCard = null) {
     for (const house of houses) {
       if (atWorkElsewhere(house)) continue;
       if (abandoned && house === abandoned.name) { abandonedHere = true; continue; }
-      const name = institutionHouseLabel(house);
+      const name = institutionHouseLabelShownIn(house, shownIn);
       if (seen.has(name)) continue;
       seen.add(name);
       out.push({ name, present: true });
     }
   }
   // AR-14b: a chain left with no house but the abandoned venture names that house with the venture's mark, the page's words
-  if (abandonedHere && out.length === 0 && abandoned) out.push({ name: `${institutionHouseLabel(abandoned.name)} (${abandoned.mark})`, present: true });
+  if (abandonedHere && out.length === 0 && abandoned) out.push({ name: `${institutionHouseLabelShownIn(abandoned.name, shownIn)} (${abandoned.mark})`, present: true });
   return out;
 }
 

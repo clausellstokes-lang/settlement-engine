@@ -35,6 +35,22 @@ const LOOK_IDS = [
   'look-f2-economics-city', 'look-f2-economics-thorp', 'look-f2-economics-players-city', 'look-f2-economics-players-thorp',
   'look-f3-economics-city', 'look-f3-economics-thorp', 'look-f3-economics-players-city', 'look-f3-overview-city', 'look-f3-overview-thorp',
   'look-f3-people-city', 'look-f3-people-thorp', 'look-f3-institutions-city', 'look-f3-institutions-thorp',
+  // LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11): the proving Institutions roll, both audiences
+  'look-houses-institutions-city', 'look-houses-institutions-thorp', 'look-houses-institutions-players-city', 'look-houses-institutions-players-thorp',
+  // LOOK HOUSES 5 (lane/dossier-look-houses-2026-12-11, unit 2 (c)): the proving Services bill, both audiences
+  'look-houses-services-city', 'look-houses-services-thorp', 'look-houses-services-players-city', 'look-houses-services-players-thorp',
+  // LOOK HOUSES 9 (lane/dossier-look-houses-2026-12-11, unit P3): the proving Power register, both audiences
+  'look-houses-power-city', 'look-houses-power-thorp', 'look-houses-power-players-city', 'look-houses-power-players-thorp',
+  // LOOK PEOPLE 3 (lane/dossier-look-people-2026-12-12): the proving People roll, both audiences
+  'look-people-roll-city', 'look-people-roll-thorp', 'look-people-roll-players-city', 'look-people-roll-players-thorp',
+  // LOOK FRAME 2 (lane/dossier-look-frame-2026-12-11), B1: the owner's rail
+  'look-frame-rail-under-city', 'look-frame-rail-ribbon-city', 'look-frame-rail-under-thorp', 'look-frame-rail-ribbon-thorp',
+  'look-frame-rail-draft-city', 'look-frame-rail-narrated-city',
+  // LOOK FRAME 7, unit M3: the owner's rail in edit mode, and a first narration running (the live part mounted)
+  'look-frame-rail-edit-city', 'look-frame-rail-running-city',
+  // LOOK FRAME 2, B2: the bar's read-only form
+  'look-frame-bar-gallery-city', 'look-frame-bar-gallery-titled-city', 'look-frame-bar-gallery-thorp',
+  'look-frame-bar-players-city', 'look-frame-bar-players-shut-city', 'look-frame-bar-players-thorp',
 ];
 const DIR = resolve(process.cwd(), 'docs', 'samples', 'organic-craft');
 const ORGANIC_CSS = readFileSync(resolve(process.cwd(), 'src', 'styles', 'organic.css'), 'utf-8');

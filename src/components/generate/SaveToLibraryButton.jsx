@@ -12,6 +12,8 @@ import { saves as savesService } from '../../lib/saves.js';
 import { t } from '../../copy/index.js';
 import { writeDraft, clearDraft } from '../../lib/pendingSaveDraft.js';
 import { useStore } from '../../store';
+import { activeSaveCount } from '../../lib/saveAccess.js';
+import { SIGNIN_ADDRESS_MODE } from '../../lib/routes.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 import { sans, FS, SP, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
@@ -29,6 +31,13 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
   // components-shell-commerce-2). The freshly-saved row itself surfaces on the
   // next library hydration (savesService.list → setSavedSettlements).
   const setActiveSaveId = useStore(s => s.setActiveSaveId);
+  // A FULL LIBRARY IS SAID AS A FULL LIBRARY (the nineteenth chair's ruling of 2026-12-14, 01:13 UTC): at the cap
+  // "Try once more" is false. The fact is the product's own: the active count against maxSaves(), or, where the
+  // library is not loaded, the server's own refusal (migration 014: "save limit reached").
+  const savedSettlements = useStore(s => s.savedSettlements);
+  const maxSaves = useStore(s => s.maxSaves);
+  // The door's words promise a free account, so the pop-up it opens asks for create account (E-32 point 3).
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
 
   const handleSave = async () => {
     if (!settlement || savingRef.current) return;
@@ -66,7 +75,10 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
         .catch(() => { /* never block the save */ });
     } catch (e) {
       console.error('Save failed:', e);
-      setSaveError(t('errors.saveFailed'));
+      const max = typeof maxSaves === 'function' ? maxSaves() : Infinity;
+      const full = (Number.isFinite(max) && activeSaveCount(savedSettlements) >= max)
+        || /save limit reached/i.test(String(e?.message || ''));
+      setSaveError(t(full ? 'errors.libraryFull' : 'errors.saveFailed'));
     } finally {
       savingRef.current = false;
       setSaving(false);
@@ -104,6 +116,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
           config: minted._config || null,
         });
         if (typeof onSignIn === 'function') onSignIn();
+        setAuthModalOpen?.(true, SIGNIN_ADDRESS_MODE.register);
         // Analytics + auth flow open
         import('../../lib/analytics.js').then(({ Funnel, EVENTS }) => {
           Funnel.track(EVENTS.SAVE_BUTTON_CLICKED, { tier: settlement.tier });
@@ -126,7 +139,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
           onClick={handleSignupSave}
           disabled={saving}
           busy={saving}
-          title="We'll save your dossier as soon as you're in."
+          title="Saves once you sign in."
         >
           {/* THE NOUN FOLLOWS THE TIER (ODQ §934.22 item 3): this door asked a village of
             * 633 to save a 'town'. `tierNounFor` refuses a tier this build does not know,

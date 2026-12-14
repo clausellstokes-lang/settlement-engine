@@ -11032,7 +11032,8 @@
         },
         {
           "path": "src/copy/en.js",
-          "symbol": "The rail on the right shows the steps the engine took."
+          "symbol": "The rail on the right shows the steps the engine took.",
+          "retiredBy": "§934.105 (rule 39 addendum, judgment 269; §731.3's idiom): the owner's word of 2026-12-13 on the plain surface, recorded by the nineteenth chair at N-90 and N-91 (docs/chair/2026-12-13/nineteenth/CHAIR-HANDOFF-NINETEENTH.md), took the onboarding coach's sentences out of the app: PLAIN BUILD 1 (84757e85e), joined at merge 19"
         }
       ],
       "retiredSymbols": [
@@ -11161,7 +11162,7 @@
         },
         {
           "path": "src/copy/pricingPage.js",
-          "symbol": "capNote: 'A chair is given, never sold.',"
+          "symbol": "capNote: 'The chairs are not for sale.',"
         },
         {
           "path": "src/components/PricingPage.jsx",
@@ -41067,6 +41068,7 @@
         {
           "path": "src/generators/steps/assembleSettlement.js",
           "symbol": "const settlementName = (effectiveConfig.customName?.trim()) || generateSettlementName(culture);",
+          "retiredBy": "§934.105 (rule 39 addendum, judgment 269; §731.3's idiom): NAME FORMS BUILD 3 (1db60411f) REWROTE this line in place: the mint is handed the cast as a second argument, so that a town's name yields where a person of the cast bears an origin of that name; the mint still runs in place, unconditionally, and spends its two draws, with no draw more of any stream. The one line the nineteenth chair granted at N-33 point 4 (docs/chair/2026-12-13/nineteenth/CHAIR-HANDOFF-NINETEENTH.md); retired by the chair's ruling of 2026-12-14, vetoable by the owner",
           "_note": "⭐ THE MINT EXPRESSION, PRESERVED BYTE-IDENTICAL AND IN PLACE. It is the member's whole subject: it RUNS unconditionally so its two draws are spent at their exact position on the assembly step's shared ambient stream, and the consult below discards its result when the name is held. Moving it, wrapping it or gating it is the member's ONE forbidden edit (§11 STOP 1). count 1. NO LINE ADDRESS IS CARRIED HERE (§P2.22)."
         },
         {
@@ -41098,6 +41100,7 @@
         {
           "path": "src/generators/npcGenerator.js",
           "symbol": "export const generateSettlementName = (r = 'germanic') => {",
+          "retiredBy": "§934.105 (rule 39 addendum, judgment 269; §731.3's idiom): NAME FORMS BUILD 3 (1db60411f) REWROTE this line in place: the mint's declaration gains a second parameter, the cast, null by default; its two draws stand in their order, with no draw more of any stream. The nineteenth chair's ruling N-33 point 4 (docs/chair/2026-12-13/nineteenth/CHAIR-HANDOFF-NINETEENTH.md); retired by the chair's ruling of 2026-12-14, vetoable by the owner",
           "_note": "THE MINT ITSELF, NOT EDITED BY THIS MEMBER. Its two `_rng()` draws (prefix index, suffix index) are measured at exactly 2 per generation in 63/63 rows. The consult is deliberately NOT placed here: this function is never called on the `customName` path, so a consult inside it loses the held name whenever the record was generated with a custom name (measured 3/3). count 1."
         },
         {

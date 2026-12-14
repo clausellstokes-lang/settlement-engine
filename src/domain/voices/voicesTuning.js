@@ -14,6 +14,18 @@
  *               the cards of its weight on the tab
  *   tabCap      the hard cap of quotes on one tab, the weightiest first
  *   personCap   quotes one person may sign on one page
+ *   place       WHAT A PERSON LIKES AND CANNOT STAND OF THE PLACE (PEOPLE VOICES 2, N-107 point 1; the values the chair let
+ *               stand at 02:58 UTC on 2026-12-14, the owner's to sign; their register row is NAMED, not written):
+ *     odds        how many people hold one of the two (about one card in four)
+ *     likes       the chance one who holds it holds `likes`, by the family of their temperament (`none`: no family read)
+ *     temperLean  the subjects a temperament leans to, each weighed `temperWeight` over the base weight of one
+ *     wantLean    the subjects the family of a want leans to, each weighed `wantWeight` more
+ *     mixCame     the share of a town's people who came at which its people's mix reads "came", else "old"
+ *   hearth      THE HEARTH (PEOPLE VOICES 2, START-PEOPLE-VOICES-2 (p), the owner's to sign):
+ *     odds        of one who holds a bond or kin, how many hold the hearth (about one card in eight of all)
+ *     wedNamed    of one wed to a person of the roster, how many speak of them by name
+ *     first       of the hearth's holders whose card speaks while the hearth is fresh on the page and no place ground is,
+ *                 how many speak of it first (the rest rank it among their grounds as before): rarer than the place's
  *
  * Pure data.
  * @enforced-by tests/domain/voices/voicePlan.test.js
@@ -24,4 +36,19 @@ export const VOICES_TUNING = Object.freeze({
   tabBudget: Object.freeze({ weighty: 2, lesser: 1 }),
   tabCap: 3,
   personCap: 1,
+  place: Object.freeze({
+    odds: 0.25,
+    likes: Object.freeze(/** @type {Record<string, number>} */ ({ warm: 0.65, steady: 0.6, drive: 0.5, firm: 0.5, hot: 0.25, wary: 0.25, none: 0.5 })),
+    temperLean: Object.freeze(/** @type {Record<string, ReadonlyArray<string>>} */ ({
+      drive: Object.freeze(['route', 'size']), wary: Object.freeze(['safety']), warm: Object.freeze(['mix']), hot: Object.freeze(['size']),
+      steady: Object.freeze(['land', 'table']), firm: Object.freeze([]),
+    })),
+    temperWeight: 2,
+    wantLean: Object.freeze(/** @type {Record<string, ReadonlyArray<string>>} */ ({
+      standing: Object.freeze(['size']), trade: Object.freeze(['route', 'table']), people: Object.freeze(['mix']), self: Object.freeze(['land']),
+    })),
+    wantWeight: 1,
+    mixCame: 0.35,
+  }),
+  hearth: Object.freeze({ odds: 0.3, wedNamed: 0.6, first: 0.5 }),
 });

@@ -16,12 +16,26 @@
  * row) is byte-equal to the read before the table; (e) on a players' page the price list prints no label the same page's
  * trade list does not print; (f) a campaign: a KEEP row moves with its band, an OWN row reads usual, a REPOINT row reads
  * the re-pointed good's band.
+ *
+ * RE-AIMED 2026-12-13 (ENGINE STEP 14, (a4); the chair's signing, N-57, of N-7 point 4 (1) (a4)): THE PRICE LIST READS
+ * ITS ENTRIES KEYED. A row is a good its entry names by the goods' table (`supply/listEntryGoods.js :: goodsOfEntryName`):
+ * by the good's catalogue id where the table's column gives one (the catalogue's name), else by its own key
+ * (`supply.<key>`, the good's printed name); a service by the goods' table prints no price row; the reviewed table
+ * (RULING N) governs only an entry that names no good by the goods' table; NO-ROW entries print none, as before. RULING N
+ * is superseded, by name, for an entry that names a good. Every arm is kept and reads that reading: the rows an entry
+ * prints are `expectedRows`, read from the goods' table here (its keys, its column, the good's name and bucket), not from
+ * the door the product reads; (a) reads every row an entry prints; (c) a service by the goods' table as by the
+ * catalogue; (d) a keyed row byte-equal to its good's quote; (e) the respelling check reads every row printed in its
+ * entry's own words; (f) the keyed rows read their goods' bands, an entry naming no good still reads OWN.
  */
 import { beforeAll, describe, expect, test } from 'vitest';
-import { deriveMarketPrices, deriveMarketQuote, resolveGood } from '../../../src/domain/display/marketPrices.js';
+import { deriveMarketPrices, deriveMarketQuote, resolveGoods } from '../../../src/domain/display/marketPrices.js';
 import { tradeListsAsPrinted } from '../../../src/domain/display/tradeListDisplay.js';
 import { tradePillWord } from '../../../src/domain/display/tradePillWord.js';
 import { normalizeGood, exactGoodId, GOOD_CATALOG } from '../../../src/domain/region/goodsCatalog.js';
+import { goodsOfEntryName } from '../../../src/domain/supply/listEntryGoods.js';
+import { GOOD_BUCKETS } from '../../../src/data/goodBuckets.js';
+import { SUPPLY_GOODS } from '../../../src/data/supplyGoods.js';
 import { toPublicSafe } from '../../../src/domain/display/publicSafe.js';
 import { withPublicProse } from '../../../src/domain/display/publicProse.js';
 import { composePublicProse } from '../../../src/components/new/publicProseCompose.js';
@@ -85,6 +99,41 @@ function expectedRow(raw) {
   return { id: null, label: lessParen(raw) }; // OWN (and a guess no row holds): the label's own words
 }
 
+/** Does the entry name a good by the goods' table (N-57)? @param {string} raw */
+const namesGood = (raw) => !!goodsOfEntryName(String(raw));
+
+/**
+ * THE ROWS AN ENTRY PRINTS (N-57), read from the goods' table: for an entry that names goods, one row a good it names,
+ * by the column's catalogue id (the catalogue's name and category) or its own key (`supply.<key>`, its printed name, its
+ * bucket), a service by the column or the bucket none, no id twice; a NO-ROW entry none; an entry that names no good, the
+ * reviewed table's row (`expectedRow`).
+ * @param {string} raw @returns {Array<{ id: string | null, label: string, category?: string }>}
+ */
+function expectedRows(raw) {
+  if (!namesGood(raw)) { const r = expectedRow(raw); return r ? [r] : []; }
+  if (classOf(keyOf(raw)) === 'no-row') return [];
+  /** @type {Array<{ id: string, label: string, category: string }>} */ const out = [];
+  for (const k of /** @type {readonly string[]} */ (goodsOfEntryName(String(raw)))) {
+    const b = /** @type {any} */ (GOOD_BUCKETS)[k];
+    const cat = b?.catalogueId ? /** @type {any} */ (GOOD_CATALOG)[b.catalogueId] : null;
+    const row = cat ? (cat.kind === 'good' ? { id: String(b.catalogueId), label: String(cat.label), category: String(cat.category || 'other') } : null)
+      : (b?.bucket === 'service' ? null : { id: `supply.${k}`, label: String(/** @type {any} */ (SUPPLY_GOODS)[k].name), category: String(b?.bucket ?? 'other') });
+    if (row && !out.some((r) => r.id === row.id)) out.push(row);
+  }
+  return out;
+}
+/** The ids of the goods an entry names that are services by the goods' table (N-57). @param {string} raw @returns {string[]} */
+function serviceIdsNamed(raw) {
+  if (!namesGood(raw)) return [];
+  return /** @type {readonly string[]} */ (goodsOfEntryName(String(raw))).flatMap((k) => {
+    const b = /** @type {any} */ (GOOD_BUCKETS)[k];
+    if (b?.catalogueId) return /** @type {any} */ (GOOD_CATALOG)[b.catalogueId]?.kind === 'good' ? [] : [String(b.catalogueId)];
+    return b?.bucket === 'service' ? [`supply.${k}`] : [];
+  });
+}
+/** The labels an entry's rows print, by the product. @param {string} raw */
+const gotLabels = (raw) => resolveGoods(raw).map((g) => String(g.label));
+
 /** @typedef {{ seed: string, size: string, town: any, lists: ReturnType<typeof tradeListsAsPrinted> }} Born */
 /** @type {Born[]} */ const CORPUS = [];
 /** The price list a page prints for a record and its lists. @param {any} town @param {any} lists @param {any} [worldState] */
@@ -121,14 +170,18 @@ describe('PRICE-NAMES: a printed price-list row is never named by a guess', () =
         const rows = [...page.exports, ...page.imports];
         for (const raw of printed(b.lists).filter((r) => keyOf(r) === key)) {
           const guess = String(normalizeGood(raw)?.label);
-          const want = expectedRow(raw);
-          const got = resolveGood(raw);
-          expect(got?.label ?? null, `${b.seed}: "${raw}" (guessed "${guess}")`).toBe(want?.label ?? null);
-          expect(got?.label, `${b.seed}: "${raw}" prints the guess`).not.toBe(guess);
+          const want = expectedRows(raw).map((r) => r.label);
+          const got = gotLabels(raw);
+          expect(got, `${b.seed}: "${raw}" (guessed "${guess}")`).toEqual(want);
+          // N-57: where the goods' table names the good, its row is that good, pinned above, even where it is the old guess
+          // ("Finished clothing", "Exotic imports", "Alchemical reagents and scribal supplies"); the guess is refused where
+          // the reviewed table governs
+          if (namesGood(raw)) continue;
+          expect(got, `${b.seed}: "${raw}" prints the guess`).not.toContain(guess);
           // the page: the guess's name is printed only where another printed entry names that good exactly. Anchored by
           // the read before the table (the catalogue's own name for each printed entry, as arm d reads it): the guess was
           // there, so its absence from the page's rows is the table's doing, not a list that drifted away.
-          const named = printed(b.lists).some((r) => keyOf(r) !== key && (resolveGood(r)?.label === guess));
+          const named = printed(b.lists).some((r) => keyOf(r) !== key && gotLabels(r).includes(guess));
           const before = printed(b.lists).map((r) => normalizeGood(r)).filter((g) => g?.kind === 'good').map((g) => String(g?.label));
           if (!named) expectPresentThenAbsent(before, rows.map((q) => q.label), guess, `${b.seed}: the page prints "${guess}" for "${raw}"`);
         }
@@ -162,11 +215,22 @@ describe('PRICE-NAMES: a printed price-list row is never named by a guess', () =
       const page = pricesOf(b.town, b.lists);
       for (const q of [...page.exports, ...page.imports]) expect(serviceNames.has(q.label), `${b.seed}: "${q.label}" is a service`).toBe(false);
       for (const raw of printed(b.lists)) {
+        if (namesGood(raw)) {
+          // N-57: a service by the goods' table prints no price row; a NO-ROW entry none
+          const ids = serviceIdsNamed(raw);
+          const noRow = NO_ROW.includes(keyOf(raw));
+          if (!ids.length && !noRow) continue;
+          services += 1;
+          const rows = resolveGoods(raw);
+          if (noRow) expect(rows, `${b.seed}: the NO-ROW entry "${raw}" prints a row`).toEqual([]);
+          for (const id of ids) expect(rows.map((r) => r.id), `${b.seed}: the service ${id} of "${raw}" prints a row`).not.toContain(id);
+          continue;
+        }
         const g = normalizeGood(raw);
         const service = g?.kind === 'service' || NO_ROW.includes(keyOf(raw));
         if (!service) continue;
         services += 1;
-        expect(resolveGood(raw), `${b.seed}: the service "${raw}" prints a row`).toBeNull();
+        expect(resolveGoods(raw), `${b.seed}: the service "${raw}" prints a row`).toEqual([]);
       }
     });
     expectNoSeedFailures(failures, 'no service prints a row');
@@ -176,10 +240,24 @@ describe('PRICE-NAMES: a printed price-list row is never named by a guess', () =
   test('(d) KEEP rows, exact hits and custom goods are byte-equal to the read before the table (name, id, band) over the 600', () => {
     let kept = 0;
     let same = 0;
+    let keyed = 0;
     const failures = collectSeedFailures(CORPUS, (b) => {
       const page = pricesOf(b.town, b.lists);
       const byId = new Map([...page.exports, ...page.imports].map((q) => [q.id, q]));
       for (const raw of printed(b.lists)) {
+        if (namesGood(raw)) {
+          // N-57: a keyed row is byte-equal to its good's quote (the catalogue's name or the good's own, by its id)
+          for (const r of expectedRows(raw)) {
+            const want = deriveMarketQuote({ good: { id: String(r.id), label: r.label, kind: 'good', category: String(r.category) }, settlementId: 'x', band: 'adequate', driftBand: null });
+            expect(byId.get(String(r.id)), `${b.seed}: "${raw}" keyed`).toEqual(want);
+            keyed += 1;
+          }
+          // the floors count their class by either route (N-57): a KEEP entry, or an exact or custom one, the goods' table now reads
+          const before = normalizeGood(raw);
+          if (classOf(keyOf(raw)) === 'keep' && guessedGood(raw)) kept += 1;
+          else if (before?.kind === 'good' && !guessedGood(raw)) same += 1;
+          continue;
+        }
         const g = normalizeGood(raw);
         if (!g || g.kind !== 'good') continue;
         const guessed = guessedGood(raw);
@@ -192,18 +270,22 @@ describe('PRICE-NAMES: a printed price-list row is never named by a guess', () =
     expectNoSeedFailures(failures, 'every row that is not a re-named guess is as it was');
     expect(kept, 'KEEP rows are met (non-vacuity)').toBeGreaterThan(300);
     expect(same, 'exact and custom rows are met (non-vacuity)').toBeGreaterThan(1000);
+    expect(keyed, 'keyed rows are met (non-vacuity)').toBeGreaterThan(1000);
   }, 120_000);
 
   // THE ONE ALLOWED DIFFERENCE (the chair's ruling (2), 2026-12-05): the imports pill prints its entry through the resource
   // seam (`tradePillWord.js :: tradePillWord(item, 'imports')` → `resourceDisplayName.js`), which re-spells an imported
   // "Precious metals" as "Precious metal veins"; the row keeps the record's own word. Named, with its count over the 600,
   // so a second re-spelled label reds until someone looks at it. The pill's wording is the owner's question, not this unit's.
-  const RESPELLED = Object.freeze({ 'Precious metals': 'Precious metal veins' });
-  const RESPELLED_TOWNS = 83;
+  // N-57: the check reads every row printed in its entry's own words, so a keyed good's row is read too; it meets one more
+  // re-spelling by the same seam, an imported "Glass sand" as "Fine glass sand", named here (ENGINE STEP 14, for the owner).
+  const RESPELLED = Object.freeze({ 'Precious metals': 'Precious metal veins', 'Glass sand': 'Fine glass sand' });
+  const RESPELLED_TOWNS = 92; // N-57: 83 (Precious metals alone, before) to 92, the 9 towns of an imported Glass sand added
 
   test('(e) on a players\' page the price list prints no label the same page\'s trade list does not print (the 600 at rest, and a share that reveals more)', () => {
     let rows = 0;
     let own = 0;
+    let inWords = 0;
     /** @type {Set<string>} */ const respelledTowns = new Set();
     const failures = collectSeedFailures(CORPUS, (b) => {
       const atRest = toPublicSafe(withPublicProse(b.town, composePublicProse(b.town)));
@@ -218,16 +300,21 @@ describe('PRICE-NAMES: a printed price-list row is never named by a guess', () =
           ...lists.imports.map((i) => ({ raw: String(i), word: String(tradePillWord(i, 'imports')) }))];
         for (const q of [...page.exports, ...page.imports]) {
           rows += 1;
-          // 1. the row is MADE BY an entry the same page's trade list prints (by the reviewed table)
-          const from = entries.filter(({ raw }) => { const w = expectedRow(raw); return !!w && w.label === q.label && (w.id == null || w.id === q.id); });
+          // 1. the row is MADE BY an entry the same page's trade list prints (by the goods' table, else the reviewed table; N-57)
+          const from = entries.filter(({ raw }) => expectedRows(raw).some((w) => w.label === q.label && (w.id == null || w.id === q.id)));
           expect(from.length, `${b.seed}: the price list prints "${q.label}", which no entry of the page's trade list makes`).toBeGreaterThan(0);
           // 2. its text is that entry's handed string less its parenthetical (OWN), or a catalogue name by an exact hit,
           //    KEEP or REPOINT; an OWN row's text is what the pill prints, less the parenthetical, but for the one named re-spelling
-          const ownFrom = from.filter(({ raw }) => guessedGood(raw) && expectedRow(raw)?.id == null);
-          if (!ownFrom.length) continue;
-          own += 1;
-          for (const { raw, word } of ownFrom) {
-            expect(lessParen(raw), `${b.seed}: the OWN row "${q.label}"`).toBe(q.label);
+          const ownFrom = from.filter(({ raw }) => !namesGood(raw) && guessedGood(raw) && expectedRow(raw)?.id == null);
+          // the floor counts the OWN class by either route (N-57): a row made by an entry the reviewed table classes OWN
+          if (from.some(({ raw }) => guessedGood(raw) && classOf(keyOf(raw)) === 'own')) own += 1;
+          for (const { raw } of ownFrom) expect(lessParen(raw), `${b.seed}: the OWN row "${q.label}"`).toBe(q.label);
+          // N-57: every row printed in its entry's own words (an OWN row, or a keyed good whose printed name is its entry's)
+          // is what the pill prints, less the parenthetical, but for the one named re-spelling
+          const wordsFrom = from.filter(({ raw }) => lessParen(raw) === q.label && (namesGood(raw) || ownFrom.some((o) => o.raw === raw)));
+          if (!wordsFrom.length) continue;
+          inWords += 1;
+          for (const { raw, word } of wordsFrom) {
             if (lessParen(word) === q.label) continue;
             expect(/** @type {Record<string, string>} */ (RESPELLED)[q.label], `${b.seed}: the pill prints "${word}" for the row "${q.label}" (a re-spelling not named)`).toBe(lessParen(word));
             respelledTowns.add(b.seed);
@@ -238,21 +325,26 @@ describe('PRICE-NAMES: a printed price-list row is never named by a guess', () =
     expectNoSeedFailures(failures, 'the players\' price list prints only what its trade list prints');
     expect(rows, 'rows are read (non-vacuity)').toBeGreaterThan(5000);
     expect(own, 'OWN rows are read (non-vacuity)').toBeGreaterThan(300);
+    expect(inWords, 'rows in their entry\'s own words are read (non-vacuity)').toBeGreaterThan(300);
     expect(respelledTowns.size, 'the towns where the imports pill re-spells "Precious metals"').toBe(RESPELLED_TOWNS);
   }, 900_000);
 
   test('(f) a campaign: a KEEP row moves with its band, an OWN row reads usual, a REPOINT row reads the re-pointed good\'s band', () => {
-    const eco = { primaryExports: ['Raw wool', 'Paper materials', 'Smoked seafood (transit)'], primaryImports: [] };
+    // N-57: Raw wool, Paper materials and Smoked seafood name goods by the goods' table (textiles by the column, paper
+    // materials by its own key, fish by the column): each reads its good's band. "Game and hides" names no good: OWN, usual.
+    const eco = { primaryExports: ['Raw wool', 'Paper materials', 'Smoked seafood (transit)', 'Game and hides'], primaryImports: [] };
     // Raw wool keeps textiles; Paper materials was guessed Dressed stone; Smoked seafood was guessed Salt
-    const world = { spatialLedgers: { commodityStocks: { t1: { textiles: 0, stone: 0, salt: 40, fish: 0 } } } };
+    const world = { spatialLedgers: { commodityStocks: { t1: { textiles: 0, stone: 40, 'supply.paper_materials': 0, salt: 40, fish: 0, 'custom.game_and_hides': 0 } } } };
     const m = deriveMarketPrices({ economicState: eco, worldState: world, settlementId: 't1' });
     const row = (/** @type {string} */ label) => m.exports.find((q) => q.label === label);
     expect(row('Textiles')?.movement, 'KEEP moves with its band').toBe('near_double');
-    expect(row('Paper materials')?.movement, 'OWN reads usual').toBe('usual');
-    expect(row('Paper materials')?.id).toBe('custom.paper_materials');
+    expect(row('Paper materials')?.movement, 'a good\'s own key reads its own band, not stone').toBe('near_double');
+    expect(row('Paper materials')?.id).toBe('supply.paper_materials');
     expect(row('Fish')?.movement, 'REPOINT reads fish, not salt').toBe('near_double');
-    expect(m.exports.map((q) => q.label)).toEqual(['Textiles', 'Paper materials', 'Fish']);
-    const flat = deriveMarketPrices({ economicState: eco, worldState: { spatialLedgers: { commodityStocks: { t1: { textiles: 40, stone: 40, salt: 0, fish: 40 } } } }, settlementId: 't1' });
-    expect(flat.exports.map((q) => q.movement), 'the surplus side').toEqual(['third_under', 'usual', 'third_under']);
+    expect(row('Game and hides')?.movement, 'OWN reads usual').toBe('usual');
+    expect(row('Game and hides')?.id).toBe('custom.game_and_hides');
+    expect(m.exports.map((q) => q.label)).toEqual(['Textiles', 'Paper materials', 'Fish', 'Game and hides']);
+    const flat = deriveMarketPrices({ economicState: eco, worldState: { spatialLedgers: { commodityStocks: { t1: { textiles: 40, stone: 0, 'supply.paper_materials': 40, salt: 0, fish: 40, 'custom.game_and_hides': 40 } } } }, settlementId: 't1' });
+    expect(flat.exports.map((q) => q.movement), 'the surplus side').toEqual(['third_under', 'third_under', 'third_under', 'usual']);
   });
 });

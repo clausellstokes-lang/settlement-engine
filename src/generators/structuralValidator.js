@@ -350,12 +350,12 @@ export const checkInstCompat = (institutions, tier, _magicPriority) => {
  * @param {Object} config       - Settlement config
  * @returns {{ violations: Array, suggestions: Array }}
  */
-export const checkStructuralValidity = (institutions, config = {}) => {
+export const checkStructuralValidity = (institutions, config = {}, stapleWithheld = []) => { // STAPLE BUILD 8, K2 (N-33 point 2 (c)): `stapleWithheld`, the rows the staple withheld as the draw gave them, read by the river's suggestion alone
   const violations  = [];
   const suggestions = [];
 
   const instNames    = institutions.map(i => i.name);
-  const expandedSet  = [...expandInstitutionSet(instNames)];
+  const expandedSet  = [...expandInstitutionSet(instNames)]; const drawnSet = stapleWithheld.length ? [...expandInstitutionSet([...instNames, ...stapleWithheld.map(i => i.name)])] : expandedSet; // STAPLE BUILD 8, K2: the roster as drawn
   const authoredInstitutionNamed = name => institutions.find(institution => (
     String(institution?.name || '').toLowerCase() === String(name || '').toLowerCase()
     && isAuthoredGenerationEntity(institution)
@@ -720,7 +720,7 @@ export const checkStructuralValidity = (institutions, config = {}) => {
   }
 
   // ── Suggestions ───────────────────────────────────────────────────────────
-  const inExp = (keyword) => expandedSet.some(n => n.toLowerCase().includes(keyword.toLowerCase()));
+  const inExp = (keyword) => expandedSet.some(n => n.toLowerCase().includes(keyword.toLowerCase())); const inDrawn = (keyword) => drawnSet.some(n => n.toLowerCase().includes(keyword.toLowerCase())); // STAPLE BUILD 8, K2: the river's suggestion reads the roster as drawn
 
   if (tierAtLeast(tier, 'town') && (inExp('Garrison') || inExp('Multiple garrisons') || inExp('Professional guard'))
       && !inExp('wall') && !inExp('citadel') && threat !== 'heartland') {
@@ -767,8 +767,8 @@ export const checkStructuralValidity = (institutions, config = {}) => {
   }
 
   if (route === 'river'
-      && !inExp('Dock') && !inExp('Mill') && !inExp('Fisher')
-      && !inExp('barge') && !inExp('harbour') && !inExp('harbor')) {
+      && !inDrawn('Dock') && !inDrawn('Mill') && !inDrawn('Fisher') // STAPLE BUILD 8, K2 (N-33 point 2 (c)): IT DOES NOT COME WHERE THE WITHHELD ROW ANSWERED IT
+      && !inDrawn('barge') && !inDrawn('harbour') && !inDrawn('harbor')) {
     suggestions.push({
       type:      'suggestion',
       reason:    'A river settlement should exploit its water access: mills, docks, or fishmongers.',

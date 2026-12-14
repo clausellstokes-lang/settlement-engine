@@ -1,0 +1,107 @@
+diff --git a/src/domain/rulingPower.js b/src/domain/rulingPower.js
+index cc4cb038c..78cb47071 100644
+--- a/src/domain/rulingPower.js
++++ b/src/domain/rulingPower.js
+@@ -52,6 +52,7 @@ import { powerKindOf, storedFormOf, withoutGoverningVerdictsOf } from './facts/p
+ import { seatsByHolder } from './seat/seatLaw.js';
+ import { isOldPowerShape, keepOneDominant, powerLabelOf } from './factions/powerBands.js'; // ENGINE-CURE 20: the one band table (a pure leaf)
+ import { settleClergyAfterTransfer } from './factions/clergyLines.js'; // ENGINE-CURE 20: the births' clergy settler (a pure leaf)
++import { sharesOfPrinted } from './display/printedFigures.js'; // ENGINE-CURE 21: the players' relabel's rule (a pure leaf over powerBands.js)
+ // The old table's name, kept for its readers (the titles lane's test, U2-CURE2): the one table's
+ // derived view, re-exported, never declared here.
+ export { TRANSFER_FORMS_VIEW as GOVERNMENT_PREFERENCES } from './seat/seatTable.js';
+@@ -638,10 +639,15 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
+   // the one-Dominant rule after, as the birth's conservation sets it (`density/applyDensityLaw.js :: conservePower`). No share
+   // and no row moves; a row with no figure (and the old save shape) keeps what it has; a row whose word holds is not copied.
+   // Where a word moved, the clergy's two lines are read as the births end (`factions/clergyLines.js`): the winner holds the seat.
++  // ENGINE-CURE 21 (N-110 point 7): THE SHARES TOTAL A HUNDRED. The transfer's own figures (the winner's +6, the deposed house's
++  // row) are taken to a hundred by the players' relabel's rule (`display/printedFigures.js :: sharesOfPrinted`: the largest
++  // remainder, a tie to the earlier row), BEFORE the words are set, so the words follow the shares as stored. A roster the rule
++  // cannot read (a row with no figure) is left as the transfer wrote it; a row whose share holds is not copied.
+   const rosterFactions = isOldPowerShape(transferred) ? transferred : (() => {
++    const shares = sharesOfPrinted(transferred, 'power');
+     // every worded row a copy (keepOneDominant writes in place); a row with no figure keeps its word
+     /** @type {Array<RulingFaction & { powerLabel?: string }>} */
+-    const rows = transferred;
++    const rows = shares ? transferred.map((f, i) => (f.power === shares[i] ? f : { ...f, power: shares[i] })) : transferred;
+     const worded = rows.map(f => (f && 'powerLabel' in f ? { ...f, powerLabel: Number.isFinite(f.power) ? powerLabelOf(/** @type {number} */ (f.power)) : f.powerLabel } : f));
+     keepOneDominant(worded);
+     const settled = worded.map((f, i) => (f?.powerLabel === rows[i]?.powerLabel ? rows[i] : f));
+diff --git a/tests/domain/events/rulingPowerWordFollowsShare.test.js b/tests/domain/events/rulingPowerWordFollowsShare.test.js
+index fb893bc56..a19f1048f 100644
+--- a/tests/domain/events/rulingPowerWordFollowsShare.test.js
++++ b/tests/domain/events/rulingPowerWordFollowsShare.test.js
+@@ -63,6 +63,19 @@ const undone = [];
+ const CLERGY_AT_MARGINS = 'Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.';
+ const CLERGY_WITH_WEIGHT = 'The faith holds no office in the hall, but its moral authority is real and its word carries political weight here.';
+ const RANK = /** @type {Record<string, number>} */ ({ Suppressed: 0, Minor: 1, Significant: 2, Strong: 3, Dominant: 4 });
++/**
++ * The players' relabel's rule, written out (ENGINE-CURE 21): floor(w*100/S), the rest by the largest remainder w*100 mod S,
++ * a tie to the earlier row; whole numbers summing to 100.
++ * @param {number[]} w @returns {number[]}
++ */
++const largestRemainder = (w) => {
++  const S = w.reduce((a, b) => a + b, 0);
++  const out = w.map((x) => Math.floor((x * 100) / S));
++  const order = w.map((_x, i) => i).sort((a, b) => ((w[b] * 100) % S) - ((w[a] * 100) % S) || a - b);
++  let left = 100 - out.reduce((a, b) => a + b, 0);
++  for (const i of order) { if (left <= 0) break; out[i] += 1; left -= 1; }
++  return out;
++};
+ beforeAll(async () => {
+   await loadGenerationLawPayloads();
+   for (const size of SIZES) {
+@@ -102,15 +115,46 @@ describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band
+     });
+     expect(off).toEqual([]);
+   });
+-  it('the event\'s own figures stand: the winner gains 6, every other kept row keeps its share', () => {
+-    const moved = walks.flatMap((w) => w.before.powerStructure.factions.flatMap((/** @type {any} */ f) => {
+-      const now = w.after.powerStructure.factions.find((/** @type {any} */ g) => g.faction === f.faction && !g.isGoverning === !f.isGoverning);
+-      if (!now) return [];
+-      const want = f.faction === w.target ? f.power + 6 : f.power;
+-      return now.power === want ? [] : [`${w.size} ${w.cause} ${w.target}: ${f.faction} ${f.power} -> ${now.power}`];
+-    }));
++  it('the event\'s own figures stand, taken to a hundred: the winner gains 6, every other row keeps its figure, each row\'s share of that roster by the largest remainder', () => {
++    // ENGINE-CURE 21 (N-110 point 7; N-112 point 4): re-aimed by its own predicate. The roster the transfer writes (the seat
++    // reshaped in place, the winner +6, the deposed house appended with the seat's figure where it lives) is taken to a hundred
++    // by the players' relabel's rule (`display/printedFigures.js :: sharesOfPrinted`), written here as the arithmetic itself.
++    const moved = walks.flatMap((w) => {
++      const was = w.before.powerStructure.factions;
++      const now = w.after.powerStructure.factions;
++      const seat = was.find((/** @type {any} */ f) => f.isGoverning);
++      const figures = now.map((/** @type {any} */ _g, /** @type {number} */ i) => (i < was.length
++        ? (was[i].faction === w.target ? Math.min(100, was[i].power + 6) : was[i].power)
++        : seat.power));
++      const want = largestRemainder(figures);
++      return now.flatMap((/** @type {any} */ g, /** @type {number} */ i) => (g.power === want[i] ? [] : [`${w.size} ${w.cause} ${w.target}: ${g.faction} ${figures[i]} -> ${g.power} (want ${want[i]})`]));
++    });
+     expect(moved).toEqual([]);
+   });
++  it('ENGINE-CURE 21 · the shares total a hundred; the order of the powers is unchanged; none is added or dropped beyond the event\'s own; no share is nought that was not', () => {
++    const off = walks.flatMap((w) => {
++      const was = w.before.powerStructure.factions;
++      const now = w.after.powerStructure.factions;
++      const tag = `${w.size} ${w.cause} ${w.target}`;
++      const seat = was.find((/** @type {any} */ f) => f.isGoverning);
++      const out = [];
++      const total = now.reduce((/** @type {number} */ a, /** @type {any} */ f) => a + f.power, 0);
++      if (total !== 100) out.push(`${tag}: total ${total}`);
++      // the rows: the transfer keeps every row in its place and appends at most the deposed house, under the seat's old name
++      if (now.length < was.length || now.length > was.length + 1) out.push(`${tag}: rows ${was.length} -> ${now.length}`);
++      if (now.length === was.length + 1 && now[was.length].faction !== seat.faction) out.push(`${tag}: added ${now[was.length].faction}`);
++      // the figures the transfer writes, before any taking to a hundred, in roster order
++      const figures = now.map((/** @type {any} */ _g, /** @type {number} */ i) => (i < was.length
++        ? (was[i].faction === w.target ? Math.min(100, was[i].power + 6) : was[i].power)
++        : seat.power));
++      for (let i = 0; i < now.length; i += 1) for (let j = 0; j < now.length; j += 1) {
++        if (Math.sign(figures[i] - figures[j]) !== Math.sign(now[i].power - now[j].power)) out.push(`${tag}: order ${now[i].faction} ${figures[i]}/${now[i].power} beside ${now[j].faction} ${figures[j]}/${now[j].power}`);
++      }
++      now.forEach((/** @type {any} */ g, /** @type {number} */ i) => { if (g.power === 0 && figures[i] !== 0) out.push(`${tag}: ${g.faction} ${figures[i]} -> 0`); });
++      return out;
++    });
++    expect(off).toEqual([]);
++  });
+   it('the two laws of a claim beside its word find nothing', () => {
+     const found = walks.flatMap((w) => [
+       ...w.after.powerStructure.factions.filter((/** @type {any} */ f) => (f.powerLabel === 'Minor' || f.powerLabel === 'Suppressed') && CLAIMS.some((re) => re.test(String(f.desc))))

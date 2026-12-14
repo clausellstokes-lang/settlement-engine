@@ -47,7 +47,7 @@ export function triggerPricingMoment(reason, openModal, opts = {}) {
   if (typeof openModal !== 'function') return false;
   if (opts.tier === 'premium' || opts.tier === 'developer' || opts.tier === 'admin') return false;
 
-  const content = tx(`moments.${reason}`);
+  const content = withClosedDoors(reason, tx(`moments.${reason}`));
   if (!content) {
     console.warn(`[pricingMoments] unknown reason: ${reason}`);
     return false;
@@ -94,3 +94,21 @@ function wasRecentlyTriggered(reason) {
 function markTriggered(reason) {
   try { localStorage.setItem(STORAGE_PREFIX + reason, String(Date.now())); } catch {}
 }
+
+/**
+ * THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (c), rows 14 and N2): while the Realm is closed
+ * the two cards that name the paid tier leave the closed thing out. The words stay made in the copy
+ * (`copy/en.js`, `moments`); the closed form cuts the one clause from that literal, so today's words return to the
+ * character when the door opens.
+ * @param {string} reason
+ * @param {{ headline: string, body: string } | null} content
+ */
+function withClosedDoors(reason, content) {
+  const cut = REALM_CLAUSE[reason];
+  if (!content || !cut || !doorClosed(DOOR.REALM)) return content;
+  return { ...content, body: content.body.replace(cut, '') };
+}
+const REALM_CLAUSE = Object.freeze({ third_save: ', the neighbour network,', first_canonize: ', the living realm,' });
+
+// DOORS 28 (rows 14 and N2): at the END, so no cited line moves.
+import { DOOR, doorClosed } from './underDevelopment.js';

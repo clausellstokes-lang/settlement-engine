@@ -54,7 +54,7 @@ describe('the kit\'s verb (unit K2)', () => {
     expect(act).toHaveBeenCalledTimes(1);
     const launched = html(<Verb onAction={act} launch>Export PDF</Verb>);
     expect(launched).toMatch(/^<button [^>]*class="[^"]*\blk-verb\b[^"]*\blk-verb--launch\b[^"]*"[^>]*><span class="lk-verb__text">Export PDF<\/span><\/button>$/);
-    expect(launched, 'no inline mark when typeset').not.toMatch(/style=/);
+    expect(launched, 'no inline mark when typeset').not.toMatch(/style=/); // anchored: the line above proves launched is the whole launch verb
   });
 
   it('(3) the same drawing: the button\'s own marks are undone by the sheet', () => {
@@ -100,7 +100,7 @@ describe('the kit\'s verb (unit K2)', () => {
     const note = rule('.lk-verb__note');
     expect(note).toContain('color: var(--lk-launch-edge)');
     expect(note).toContain('font-size: var(--lk-t5)');
-    expect(note, 'no box').not.toMatch(/background|border/);
+    expect(note, 'no box').not.toMatch(/background|border/); // anchored: the two lines above prove note is the note's own rule
   });
 
   it('(7) the main verb is drawn heavier than its siblings', () => {

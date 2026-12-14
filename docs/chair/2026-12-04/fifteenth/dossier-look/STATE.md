@@ -1,4 +1,1433 @@
-# LOOK LEDGER 5 (the eighteenth chair; `git rev-parse HEAD` at seating: 302143f90b7da8258301623ffbb8705726fa6e41; seated 01:44 UTC 2026-12-12; this section written from 01:51 UTC; OPEN; the line moved to 250,000 by the chair at about 02:28 UTC)
+# LOOK LEDGER 13 (the eighteenth chair; `git rev-parse HEAD` at seating: c660967dd2dacb3b631260c720418cf50c71e940; seated 2026-12-13, the first clock read 00:38 UTC; this section written from 00:58 UTC; CLOSED `LOOK LEDGER 13 BUILT`, see CLOSE)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-13.txt` on the record (its first paragraph ends "written
+23:30 UTC on 2026-12-12)", checked; the record at ef6dda1517); the seating message of 00:36 UTC held; COMMON-EIGHTEENTH read
+whole; LOOK LEDGER 12 below read whole; by search LOOK LEDGER 11's signing method and W3's take; START-LOOK-LEDGER-9's UNIT L'S
+PICTURES; START-LOOK-LEDGER-8's NOT YOURS and STATE; E-49 point 1 (c), E-115 point 3 (l), E-139 point 2, E-143 point 2, E-144
+point 5, E-145 point 2 and the entries after it naming the look. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 00:38 to 00:52 UTC)
+HEAD equal to the expected tip letter for letter on seating (no fetch needed); the worktree clean. `npm ci` exit 0. By name: the
+kit and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`, `negativeAssertionAnchor.walker`, `organicSamples`,
+`lookOrder`, `ledgerLinkForm`, `verbHintPlace`) 93, the arms `supplyDisruptedWord` 7, `hamperInstitutionWord` 4, `verbLineTarget`
+5, `alsoEarnedOrder` 4, `presumedThings.walker` 44: 157 of 157; the two ledger guards 32 of 32 (482 s). `signing-red-set.mjs`:
+"RED 277 rows; LIST 277 rows." NOT EQUAL by exactly W3b's four rows (E-145 point 2) and nothing else. THE REDS AT THE BASE by
+name: as LOOK LEDGER 9's and LOOK LEDGER 8's STEP 1, plus the edge bundles' 7 freshness and reproducibility guards; named, not
+run here. No more.
+
+## UNIT 1, THE SIGNING LIST TAKES W3b'S FOUR SIGNED FIGURES (CONFIRMED, the commit is this section's own)
+`SIGNING-LIST-AFTER-THE-JOIN.md`: the four rows of W3's nine-cell part read W3b's figure in place, by LOOK LEDGER 11's method:
+| Row (look-words-metropolis-0) | The list (W3) | The list now (W3b, signed 23:15 UTC, E-145 point 2) |
+|---|---|---|
+| viability.owner | words 168 -> 170; 48f91aa06d86ab5e -> 24819ef8eb71fa1f | words 168 -> 169; 48f91aa06d86ab5e -> c78299d09eb4f45c |
+| viability.players stamped at rest | words 168 -> 170; 48f91aa06d86ab5e -> 24819ef8eb71fa1f | words 168 -> 169; 48f91aa06d86ab5e -> c78299d09eb4f45c |
+| viability.players unstamped at rest | words 143 -> 145; bd1a74e87cf3d4e0 -> c2c4f81da3c27c86 | words 143 -> 144; bd1a74e87cf3d4e0 -> f670eb43b9f3cbdf |
+| viability.gallery, unmarked | words 143 -> 145; bd1a74e87cf3d4e0 -> c2c4f81da3c27c86 | words 143 -> 144; bd1a74e87cf3d4e0 -> f670eb43b9f3cbdf |
+Opened 0 -> 0 in each. The new shas and figures were read from the words hold's own code run in a scratch worktree at the tip (its
+copy of `dossierWordsHold.test.jsx` writes its `now` to a scratch file; nothing stored taken again); each old sha checked equal to
+the stored record. The head gains a paragraph naming the signing; the causes table a row for W3b (4 cells, of W3's 9, no new
+cell; ALL stays 267); the nine-cell part one note. No other row moves; the two stored records are not taken again (E-115 point 3
+(l)). THE TOOL AFTER, run live (it runs the two tests itself): "RED 277 rows; LIST 277 rows." EQUAL.
+
+## UNIT 2, L'S PICTURES (CONFIRMED, the commit is this section's own, pushed alone)
+`docs/chair/2026-12-11/eighteenth/look-ledger/pictures/l/` (`l-link-1440.png`, `l-link-390.png`, `figures.json`, its README in a
+person's words): in the app, the link's three states (at rest, under the pointer, holding the keyboard's focus), old beside new,
+at 1440 and 390, deviceScaleFactor 2, the container's Chromium, the owner's page, the town `f2-ledger-metropolis-0` (Ardwood, a
+metropolis, made once by the pictures seat's `makeTown.mjs` on the landing button's road, sha256 621dd00d3d73dc57...; both builds
+handed the same file), Economics, the Shadow economy's desk, "Underground network". OLD: a scratch tree at `c660967dd2` with unit
+L's twin lines taken back out (`git diff 5e7e2a74a2^ 5e7e2a74a2` on the two twins, applied in reverse: it applies clean); NEW: a
+scratch tree at `c660967dd2`; in both the dossier's lazy route points Economics and Resources at the twins (the pictures seat's
+HOW step 1). Built by `proofPages.mjs build`; served and opened by the pictures seat's `ledgerApp.mjs` (its tab marker the twin's
+page on both sides); the take is its `link.mjs` with the sides renamed, the crop the desk paragraph whole, and the focus reached
+by the keyboard (Shift+Tab, then Tab; `:focus-visible` true on both sides); composed by its `compose.py`, side labels changed.
+Read by name: `HOW.md`, `ledgerApp.mjs`, `compose.py`, and `link.mjs` beside them. WHAT THE BROWSER REPORTS (`figures.json`):
+| State | Old | New |
+|---|---|---|
+| at rest | rgb(160, 118, 42), 700, half-gold underline | rgb(74, 59, 34) (the sentence's), 400, hairline underline rgb(200, 184, 154), 0.06em |
+| under the pointer | as at rest (cursor a hand) | as at rest (cursor a hand) |
+| holding the focus | the app's ring, solid 3px rgb(160, 118, 42), offset 2px | the same ring |
+Lora 18 px at 1440, 16.07 px at 390, on both sides. NO WORD CHANGES; no figure moves; nothing signed here. THE CHAIR LOOKS AT
+THEM AND SENDS THEM TO THE OWNER. Scratch `takeL.mjs` (the take) and `ledgerAppL.mjs` are not on the lane.
+
+## FOR THE OWNER (LOOK LEDGER 13)
+On the rebuilt Economics tab, a name that is a link ("Underground network" in the Shadow economy's paragraph) no longer shouts in
+gold and bold: it keeps the sentence's own colour and weight, with the look's thin underline. Under the mouse nothing changes on
+either side; with the keyboard both sides draw the same gold ring. The two pictures show it. No visible line changed in my units.
+
+## FOR THE OWNER'S SIGNING (LOOK LEDGER 13)
+Nothing. The four W3b rows signed in E-145 point 2 are taken into the signing list (unit 1); the tool reads EQUAL at 277.
+
+## FOR THE FAMILIES (LOOK LEDGER 13)
+Nothing to pick: unit 1 is the list beside this file and unit 2 is pictures.
+
+## GUARANTEES (LOOK LEDGER 13)
+No stored state, record, town, golden or picture baseline taken again; nothing under `supabase/` edited; no census figure
+re-pinned; no source or test changed; every push from this checkout with its hook, by the explicit refspec.
+
+## CLOSE (written 01:08 UTC 2026-12-13): `LOOK LEDGER 13 BUILT` (step 1; the signing list `1801262db9`, EQUAL at 277; L's pictures, the commit carrying this section)
+WHAT IS OWED ON THIS LANE BEFORE THE JOIN (START-LOOK-LEDGER-13): both units, built. Nothing asked of the chair but its look at
+L's pictures.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci`. By name: the kit and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`, `negativeAssertionAnchor.walker`,
+   `organicSamples`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace`) 93; the arms `supplyDisruptedWord` 7, `hamperInstitutionWord`
+   4, `verbLineTarget` 5, `alsoEarnedOrder` 4; `presumedThings.walker` 44 (157 in all); the two ledger guards 32 (about 8 min);
+   `signing-red-set.mjs` EQUAL, RED 277 / LIST 277 (about 3 min). Reds at the base: as LOOK LEDGER 9's and 8's STEP 1, plus the
+   edge bundles' 7 guards; nothing more.
+2. Fetch the record: any ruling on L's pictures, and the join's own orders (LOOK PEOPLE 4 named two of the look's files for the
+   join, not for this lane now: the one-form walker passing over pages without the look's main mark, and the older copy of the
+   economics ledger's proof red 7 on the people's lane).
+3. Scratch used and not on the lane, described well enough to write again: the words dump (a scratch worktree whose copy of
+   `dossierWordsHold.test.jsx` writes its `now` to the file in `WORDS_DUMP`, one added line before the RECORD write); the pictures
+   (two worktrees, the route lines and the reverse of L's twin diff as above, `proofPages.mjs build` each into a folder linked as
+   `<scratch>/hp/w<old|new>`, `HP_SCRATCH`, `HP_TOWN`, `SIDES=old,new`; `takeL.mjs` as described; `compose.py` with the labels
+   "OLD: without unit L" and "NEW: the tip").
+
+# LOOK LEDGER 12 (the eighteenth chair; `git rev-parse HEAD` at seating: 6fe6aee2a521647e7ec31573254be327b1bb4b3d; seated 2026-12-12, the first clock read 21:53 UTC; this section written from 22:16 UTC; CLOSED `LOOK LEDGER 12 BUILT`, see CLOSE)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-12.txt` on the record (its first paragraph ends "written
+21:46 UTC on 2026-12-12)", checked; the record at d3e20989be); COMMON-EIGHTEENTH read whole; LOOK LEDGER 11 below read whole; by
+search LOOK LEDGER 10, LOOK LEDGER 8's K7 measures, its "Also earned" measure and the rulings of 17:19 UTC; START-LOOK-LEDGER-9 whole;
+START-LOOK-LEDGER-8's NOT YOURS, STATE and YOUR CONTEXT LINE; E-34, E-49 point 1 (c), E-115 point 3 (l), E-116 point 4 (b), E-123
+point 4, E-137 point 3, E-139 point 2, E-140. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 21:53 to 22:04 UTC)
+The clone was shallow and stood on a4d91908b3: deepened, a strict ancestor of the tip (911 behind, 0 ahead) with a clean worktree;
+fetched by the explicit refspec, fast-forwarded --ff-only; HEAD equal to the expected tip letter for letter. `npm ci` exit 0. By
+name: the kit and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`, `negativeAssertionAnchor.walker`, `organicSamples`,
+`lookOrder`, `ledgerLinkForm`, `verbHintPlace`) with the arms `supplyDisruptedWord` and `hamperInstitutionWord`: 104 of 104; the two
+ledger guards 32 of 32 (433 s); `signing-red-set.mjs` "RED 277 rows; LIST 277 rows." EQUAL. THE REDS AT THE BASE by name: as LOOK
+LEDGER 9's and LOOK LEDGER 8's STEP 1, plus the edge bundles' 7 freshness and reproducibility guards; named, not run here. No more.
+
+## UNIT K7 OF THE KIT (E-105 point 6 (b) (i); built as ruled at 17:19 UTC, E-123 point 4 (c); CONFIRMED, the commit is this section's own)
+THE LAST VARIANT, MEASURED INSIDE THE BUILD: the narrow target anchored to the bottom of its line (`bottom: 0`, the verb's width,
+44 px tall, reaching up and not down), beside today and the narrow target centred, in the container's Chromium at 1440 and 390,
+over Power's four pages (the houses' lane at ff035b0a22) and People's four (the people's lane at 0bbf67c88e), as minted, the rule
+added as a style tag. Covered sample points: every 4 px over each line fragment of every other control (`a[href]`, `button`,
+`summary`, `[tabindex]`, fields), a point counted where the hit lands on a verb; sticky and fixed set static. Scratch tool
+`k7probe.cjs`, not on the lane (described in the RESUME PLAN).
+| Covered points (in the row before) | Today | Narrow, centred | Narrow, anchored to the bottom |
+|---|---|---|---|
+| Power, folds as minted | 122 (122) | 546 (290) | 578 (578) |
+| Power, every fold open | 0 | 256 (0) | 0 |
+| People, folds as minted | 449 (449) | 1,165 (545) | 2,457 (1,359) |
+| People, every fold open | 0 | 366 (0) | 1,098 (0) |
+| 9x9 grid over each verb's 44 px square landing on it, 1440 / 390 | 36% / 36% | 36% / 36% | 27% / 27% |
+THE BOTTOM-ANCHORED TARGET COVERS MORE THAN TODAY on Power (folds as minted) and on People (both states): where a lead line runs to
+two or three lines, 44 px upward reaches the line above in the same paragraph and the row before. SO, BY THE RULING, THE NARROW
+VARIANT IS BUILT, and where it covers more than today is named here: Power at 1440, the members' names under a lead line (90 to 119
+points a city page, 38 a thorp's) and at 390 the house names of the row before (50 to 96); People's city at 390 the "Go to" links
+(356 points, folds open or shut) and the folds' summaries of the row before (254, folds shut); People's city at 1440 two names (32);
+People's thorp at 390 one link (10). Lifting other controls: NOT BUILT. The narrow target is today's press target (the grid equal).
+THE RULE, in `src/styles/organicDevices.css` after the `.lk-verb` rule and nowhere else, two lines and their comment:
+`p .lk-verb { min-height: 0; position: relative; }` and `p .lk-verb::after { content: ''; position: absolute; left: 0; width: 100%;
+top: 50%; height: 2.75rem; transform: translateY(-50%); }`.
+THE ARM, NEW: `tests/ui/verbLineTarget.test.js`, 5 tests, laying the kit's sheet as `sectionFoldKit` does: (1) in a paragraph the
+verb's least height is undone and it frames the target; (2) the target 44 px tall, as wide as the verb, centred, and drawing
+nothing; (3) the verb's own rule keeps 2.75rem and only the paragraph's rule undoes it; (4) no other sheet under `src/styles` or
+`src/components/organic` sets a verb's height or target. RED AT THE BASE: 4 of 5 (clause (4) green there by construction). GREEN AT
+THE TIP: 5 of 5. PLANTS (each taken out, the file's sha256 equal): P1 the least height kept (2 red); P2 no target (2); P3 the
+target 2rem (1); P4 a rule undoing a verb's height in a verbline, not a paragraph (1); P5 the target drawn (1); P6 a target rule in
+the ledger's sheet (1).
+A REAL BROWSER'S MEASURE BESIDE THE ARM (the tests' own DOM draws no height): the lead line of a row with a verb, with the rule,
+26.09 px at 1440 (44 today) on Power and People, as a row without one; at 390 46.56 (67.28 today) on Power; the verb's box
+18.13 px at 1440 and 17.42 at 390 (44 today).
+THE PIXEL PROOF (scratch `pixproof.cjs`: full page, 1440 and 390, deviceScaleFactor 1, old beside new): this lane's 37 pages
+minted again in the tree (not committed here; THE MINTING follows, pushed alone) against the base's, and the houses' 12, the
+people's 4 roll pages and the frame's 14 (at 49691ff02d) as minted against the same with the rule added: 134 comparisons, 110
+identical to the pixel; the 24 that move are exactly the 12 pages that hold a verb in a paragraph, at both widths: here the six
+overview pages (the crisis line; 5 or 6 px shorter at 1440, 25 or 26 at 390), Power's four (18 to 54 px at 1440, 20 to 62 at 390),
+People's city (4,831 to 3,703 at 1440; 6,897 to 5,592 at 390) and People's thorp (same height, its rows rise). TEXT PROOF: each of
+the 37 pages differs from the base by the one inserted rule and nothing else.
+GATES BY NAME at the tip: `verbLineTarget`, `organicOneForm`, `organicDevices`, `sectionFoldKit`, `verbHintPlace`, `organicVerb`,
+`organicInfoPill`, `negativeAssertionAnchor.walker`, `organicSamples` (green with the pages minted in the tree; RED BY DESIGN at
+this commit, the drift guard alone, until the minting), `lookOrder`, `ledgerLinkForm`: 118 of 118. eslint clean on the arm.
+`signing-red-set.mjs` after: "RED 277 rows; LIST 277 rows." EQUAL.
+
+## THE MINTING OF K7 AND "ALSO EARNED" (CONFIRMED, the commit is this section's own, pushed alone)
+`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js` at 6a5e74ee1b: all 37 look pages move by bytes, each
+by the one inserted rule and nothing else (the text proof under K7); by the pixel, only the six overview pages (the crisis line),
+as K7's pixel proof gives. "ALSO EARNED" MOVES NO PAGE: the drift guard is green against these pages with the twin's A to Z line in
+the tree and without it (no sample town prints a pair the order turns), so this is the one minting for both units. After:
+`organicSamples` 6 of 6.
+
+## "ALSO EARNED" (E-123 point 4 (d); the strip row RULED (a) at 22:37 UTC; CONFIRMED, the commit is this section's own)
+MY STOP (22:28 UTC): the strip row could not keep its reason. `presumedThings.walker`'s MIRROR ROWS lets an `after-base: look-twin`
+strip stand only while the live tab banks the same receiver under `not-a-draw`; the live tab keeps `revenuesOffTheLists(s)` by the
+ruling, so the twin's new receiver was an orphan, red (run by name on the draft).
+THE CHAIR'S RULING (22:37 UTC, by message): (a). The twin's strip row takes the new receiver under its own reason, `not-a-draw`:
+the same fixed homes, only reordered, so no draw; the look-twin mirror goes because the twin no longer spells the live receiver.
+A row following its re-spelled site, no new words printed. The look-twin count falls from 4 to 3 and never rises.
+THE STRIP ROW, OLD BESIDE NEW (by `stripSites`; `tests/lint/presumedThings.widened.register.json`):
+| Row | File | Receiver | Reason |
+|---|---|---|---|
+| OLD | `src/components/organic/proving/EconomicsLedger.jsx` | `revenuesOffTheLists(s)` | after-base: look-twin |
+| NEW | the same | `orderByName(revenuesOffTheLists(s), (r) => r.text)` | not-a-draw |
+BUILT: the twin's line (`EconomicsLedger.jsx:322`, the list through the look's helper); the MIRROR ROWS comment above it reworded
+(the twin orders the line alone; its strip banked under its own reason); the register row; the guard's order line's words
+(`economicsLedgerProves.test.jsx:177`: "Also earned" A to Z too, the live tab keeping the table's order); THE ARM, NEW,
+`tests/ui/alsoEarnedOrder.test.jsx`, 4 tests, a hand-built record (E-34 condition 5: a born thorp, seed `look-thorp`, its lists
+naming all four homes with a gate, a market, a hospital and a road, no income row of their families): the declared-facts gate
+passes all four in the table's order (Tolls, Transit trade, Market taxes, Medical care); the twin prints them A to Z, each with its
+own words; the live tab, the print and the journal still spell the function's list unordered. RED AT THE BASE 1 of 4 (the order
+clause); GREEN 4 of 4. PLANTS (each taken out, sha256 equal): the table's order put back (1 red); a desc dropped (2); the live tab
+ordered (1). No printed line moves on any town measured (LOOK LEDGER 8's measure: no town lists a pair the order turns).
+GATES BY NAME: `presumedThings.walker` 43 of 44, the one red ARM 1 at the base's siege line (below; W3b cures it), MIRROR ROWS and
+ARM 3 green; `alsoEarnedOrder`, `negativeAssertionAnchor.walker`, `lookOrder`, `revenuesOffTheLists` with it: 78 of 79 in all (the
+same one red); `economicsLedgerProves` 21 of 21 (425 s; W3b's three files stood edited in the tree for part of that run, the
+guard reads no Outlook line, and they were set aside before this commit); eslint clean on the three files. `signing-red-set.mjs`
+after: "RED 277 rows; LIST 277 rows." EQUAL. NO PAGE MOVES (the minting's drift guard, above).
+## UNIT W3b, THE SIEGE LINE IN THE RECORD'S FRAME (the chair's ruling of 22:37 UTC, by message; CONFIRMED, the commit is this section's own)
+THE RED IT CURES, named at 22:28 UTC: `presumedThings.walker` ARM 1 red at this lane's base on `src/domain/display/impairedListShown.js
+:: siege :: "The siege has disrupted supply to "`, placed by bisect along the first parent (green at cb0bc50a88, red at 46e6a99cad,
+LOOK LEDGER 10's W3). RULED: the lane's own; W3's frame used a registered state's words the old frame did not, and the register is
+shrink-only, so no row absorbs it. THE CURE: the line returns to the record's frame with the owner's word.
+| The Outlook's siege list (the tab and the print) | Words |
+|---|---|
+| the record's sentence (kept, `viability.js`) | "7 institutions critically impaired by siege: A, B." |
+| W3's printed line (46e6a99cad) | "The siege has disrupted supply to 7 institutions: A, B." |
+| W3b's printed line | "7 institutions with supply disrupted by siege: A, B." ("1 institution" for one) |
+The count and the names are as before (the mark leaf's houses, recounted). One function prints it (`siegeListLine`); its comment
+says so.
+THE ARM: the walker's ARM 1 by name: red at the base on that literal; GREEN at this commit (the walker 44 of 44). ONE PLANT: W3's
+frame put back in `siegeListLine`: ARM 1 red on the same literal; restored, sha256 equal.
+THE PINS THAT HELD W3'S FRAME, MOVED WITH THIS RULED CHANGE (no other pin moved):
+| Pin | Before (W3) | After (W3b) |
+|---|---|---|
+| `tests/components/bar7CardsMarkOnce.test.jsx` `IMPAIRED` (and its head's item 3) | `/^The siege has disrupted supply to (\d+) institutions?: (.+)\.$/` | `/^(\d+) institutions? with supply disrupted by siege: (.+)\.$/` |
+| `tests/ui/supplyDisruptedWord.test.jsx` (7), the siege's list (and its name) | `/^The siege has disrupted supply to (1 institution\|\d+ institutions): .+\.$/` | `/^(1 institution\|\d+ institutions) with supply disrupted by siege: .+\.$/` |
+GATES BY NAME: `presumedThings.walker` 44 of 44; `bar7CardsMarkOnce`, `supplyDisruptedWord`, `organicSamples` green (60 of 60 with
+the walker). W3b MOVES NO PAGE: the drift guard green against the minted pages, so `cf2b1ffb77` stands as the one minting for K7,
+"Also earned" and W3b. `signing-red-set.mjs` after: "RED 277 rows; LIST 277 rows." NOT EQUAL: four rows of W3's signed set move
+by one word each (below, FOR THE OWNER'S SIGNING); nothing else moved.
+
+## FOR THE OWNER (LOOK LEDGER 12)
+A row whose first line carries a verb ("Holds power", "Pin", "Open the Crisis tab") is now as tall as a row without one: Power's
+city page 54 px shorter at desk width, People's city page 1,128 px shorter at desk width and 1,305 at phone width. The verb is
+pressed exactly where it was pressed before. On Economics' twin, "Also earned" lists its revenues A to Z. A VISIBLE LINE CHANGED
+(his to veto): the Outlook's siege list reads "7 institutions with supply disrupted by siege: A, B." where W3 made it "The siege has
+disrupted supply to 7 institutions: A, B." (before W3: "7 institutions critically impaired by siege: A, B.").
+
+## FOR THE OWNER'S SIGNING (LOOK LEDGER 12; the chair signs under E-49 point 1 (c), asked by message at the close)
+W3b moves four rows of the words hold (`tests/ui/dossierWordsHold.test.jsx`), each W3's signed figure (20:09 UTC) less one word; the
+stored record (168 and 143) is not taken again. By the signing tool's own lines, old (the list) beside new (red now):
+| Row (look-words-metropolis-0) | The list (W3, signed) | Now (W3b) |
+|---|---|---|
+| viability.owner | words 168 -> 170 opened 0 -> 0 | words 168 -> 169 opened 0 -> 0 |
+| viability.players stamped at rest | words 168 -> 170 opened 0 -> 0 | words 168 -> 169 opened 0 -> 0 |
+| viability.players unstamped at rest | words 143 -> 145 opened 0 -> 0 | words 143 -> 144 opened 0 -> 0 |
+| viability.gallery, unmarked | words 143 -> 145 opened 0 -> 0 | words 143 -> 144 opened 0 -> 0 |
+On the signing: `SIGNING-LIST-AFTER-THE-JOIN.md` takes the four new figures in place of W3's, each row's sha column read from the
+words hold's own code (LOOK LEDGER 11's method, its RESUME PLAN step 4), until the tool reads EQUAL at 277.
+
+## FOR THE FAMILIES (LOOK LEDGER 12)
+In order, after LOOK LEDGER 11's picks: `git cherry-pick 6a5e74ee1b 8ac3208f5f <W3b>` (K7; "Also earned"; W3b, the commit carrying
+this section; the STATE hunks conflict on a family's branch: take the family's own STATE). The minting `cf2b1ffb77` is not picked: a
+family mints its own pages. K7 changes the kit's sheet and adds one test; every page that inlines the kit's sheet is minted again on
+the family's own lane. Sites of the other look lanes printing the siege list: none outside `impairedListShown.js` (it is the one
+function), so a family takes W3b by the pick.
+
+## GUARANTEES (LOOK LEDGER 12)
+No stored state, record, town, golden or picture taken again; nothing under `supabase/` edited; no census figure re-pinned (the four
+rows above wait on the chair); every arm has its plant; no push without the hook (each from this checkout).
+
+## CLOSE (written 22:59 UTC 2026-12-12): `LOOK LEDGER 12 BUILT` (step 1; K7 `6a5e74ee1b`; the one minting `cf2b1ffb77`; "Also earned" `8ac3208f5f`; W3b, the commit carrying this section; L's pictures NOT STARTED)
+Closed at my line (300,000 by my own estimate, at about 270,000 counted high): L's pictures (two app builds, a take of the link's
+three states at two widths, old beside new) cannot be pushed whole in what is left. ONE ASK STANDS WITH THE CHAIR: the signing of
+W3b's four rows (above).
+RESUME PLAN (a successor starts here alone):
+1. `npm ci` (`git fetch --deepen` if shallow). By name: the kit and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`,
+   `negativeAssertionAnchor.walker`, `organicSamples`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace`) 93; the arms
+   `supplyDisruptedWord` 7, `hamperInstitutionWord` 4, `verbLineTarget` 5, `alsoEarnedOrder` 4; `presumedThings.walker` 44 of 44;
+   the two ledger guards 32 (about 7 to 11 min); `signing-red-set.mjs` NOT EQUAL by exactly the four rows above until signed. Reds at
+   the base: as LOOK LEDGER 9's and 8's STEP 1, plus the edge bundles' 7 guards; nothing more.
+2. Fetch the record: the chair's signing of W3b's four rows binds first; on it, the signing list as FOR THE OWNER'S SIGNING says,
+   pushed, the tool EQUAL.
+3. L'S PICTURES, pushed alone: the link's three states (rest, pointer, focus), old beside new at 1440 and 390, in the app, the town
+   `f2-ledger-metropolis-0`, Economics, the Shadow economy's desk ("Underground network"); the pictures seat's tools on
+   `lane/dossier-look-ledger-pictures-2026-12-11` (`HOW.md`, `ledgerApp.mjs`, `compose.py`), read by name; LOOK LEDGER 11's take
+   script (its RESUME PLAN step 4) is the method. THE CHAIR LOOKS AT THEM AND SENDS THEM TO THE OWNER. Then the close.
+4. From the chair's ruling of 22:37 UTC: every unit that changes printed words runs `tests/lint/presumedThings.walker.test.js` by
+   name before its push.
+5. Scratch, not on the lane: `k7probe.cjs` (Chromium at 1440 and 390; per page and variant, folds as minted and all open; sticky and
+   fixed set static; sample points every 4 px over each line fragment of every `a[href]`, `button`, `summary`, `[tabindex]`, field,
+   counted where the hit lands on a `.lk-verb`, split by the row (`.lk-entry`, `li`, `tr`) of the control against the verb's; the
+   9x9 grid over each `p .lk-verb`'s 44 px square; the lead heights); `pixproof.cjs` (full-page screenshots old beside new, raw
+   pixels compared with sharp); `strips.mjs` (`stripSites` on a file); the plants as a shell function (a perl edit, the test by
+   name, the file restored, sha256 compared).
+
+# LOOK LEDGER 11 (the eighteenth chair; `git rev-parse HEAD` at seating: b20bf89b05505f532c6cb5e0a955d443d86be660; seated 2026-12-12, the first clock read 20:36 UTC; this section written from 20:44 UTC; CLOSED `LOOK LEDGER 11 BUILT 1a082fb120`, see CLOSE)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-11.txt` on the record (its first paragraph ends "written
+20:30 UTC on 2026-12-12)", checked; the record at 48046c230f); COMMON-EIGHTEENTH read whole; LOOK LEDGER 10 below read whole;
+START-LOOK-LEDGER-10 whole, START-LOOK-LEDGER-9 whole, START-LOOK-LEDGER-8's NOT YOURS, STATE and YOUR CONTEXT LINE; E-49 point 1
+(c), E-116 point 4 (b), E-130, E-131, E-134, E-136. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 20:36 to 20:44 UTC; the ledger guards below)
+The clone was shallow and stood on a4d91908b3: deepened, a strict ancestor of the tip (0 ahead) with a clean worktree; fetched by
+the explicit refspec, fast-forwarded --ff-only; HEAD equal to the expected tip letter for letter. `npm ci` exit 0. By name: the kit
+and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`, `negativeAssertionAnchor.walker`, `organicSamples`, `lookOrder`,
+`ledgerLinkForm`, `verbHintPlace`) and the arm `supplyDisruptedWord`: 100 of 100 (93 and 7). The signing tool at the base (its two
+tests run in a scratch worktree at the tip, the tool reading that log): "RED 277 rows; LIST 268 rows." NOT EQUAL, by design, the 56
+and 47 rows of `w3-signing-rows.txt` exactly. THE REDS AT THE BASE by name: as LOOK LEDGER 9's and LOOK LEDGER 8's STEP 1, named
+and not run here. No more reds found. The two ledger guards (`economicsLedgerProves`, `resourcesLedgerProves`): 32 of 32
+(20:44 to 20:55 UTC).
+
+## THE CHAIR'S RECORD OF SIGNINGS, OWED BY LOOK LEDGER 10'S CLOSE (E-136 point 2)
+- THE COLON SIGNED at 19:35 UTC (E-134 point 3): the pages of both mintings (`26eae630f3`, `d3ff7026f6`), the colon's moved pins and
+  the guards' PENDING lines, as LOOK LEDGER 9's UNIT CL and UNIT VIA name them.
+- W3'S CENSUS ROWS AND ITS NINE MOVED PINS SIGNED at 20:09 UTC (E-136 point 2), by the owner's word as ruled, the tool's rows old
+  beside new (`w3-signing-rows.txt` at `46e6a99cad`) and the diff. LOOK LEDGER 10's line asking for that signing is answered.
+- ROW 7 OF W3'S COUNT RULED at 19:35 UTC (E-134 point 4): the event composer's action reads "Hamper institution"; its descriptions
+  and gate lines say "hamper" and "hampered"; its key and anything stored keep their names.
+
+## THE SIGNING LIST (CONFIRMED, the commit is this section's own)
+`SIGNING-LIST-AFTER-THE-JOIN.md` takes W3's 47 new figures in place of the old (each row keeps its group; its sha column reads
+the record's sha -> the sha after W3) and W3's 9 new rows in a part of their own at the end, from the tool's own lines
+(`w3-signing-rows.txt`); its head names the signing (the chair, 20:09 UTC, `46e6a99cad`); its causes table gains W3's row (56
+cells: 47 changed, 9 new; ALL 267 cells, 21 groups). The new shas were read from the words hold's own code run in a scratch
+worktree (the test's `now` written to a scratch file; nothing stored taken again), and the script checked every figure against
+the tool's lines and every old sha against the stored record. THE TOOL AFTER: "RED 277 rows; LIST 277 rows." EQUAL. The two stored
+records are not taken again (E-115 point 3 (l)).
+
+## ROW 7: THE CHAIR'S RULING ON MY STOP (received 20:43 UTC by message; BUILT, see ROW 7 OF W3 below)
+My STOP (20:42 UTC): `src/domain/events/registry.js` is an input of two committed edge bundles, each with a freshness guard, so the
+label cannot move there. RULED, OPTION (a): registry.js and both bundles stay byte for byte; the registry's label is treated like
+a stored string and the display words the printed line; ONE DISPLAY FUNCTION keyed by the action's key gives "Hamper institution",
+and the manifest entry, the four callers (the composer's stale notice, BatchCart, the refusal messages in `eventPipeline.js` and
+`batch.js`) and the fold's note and reason print through it; never compared on the old label's text. THE ARM: no composer
+surface prints the old words, red at the base, with a plant; one assertion that registry.js and both bundles are unchanged from
+the base. ACCEPTED, beyond the count: the destroy warning "institutions are hampered"; the successor prompt "The institution stays
+hampered until filled."; the veto line "weaken or restore it instead".
+FOR THE OWNER'S MERGE CHECKLIST: the registry's label and the two edge bundles (`aiCharterBundle`, `aiOutputSchemaBundle`) keep
+"Impair institution". Changing them together, with the bundles rebuilt under `supabase/`, is his hands at merge, and optional.
+
+## ROW 7 OF W3, THE EVENT COMPOSER (CONFIRMED, the commit is this section's own)
+THE PRINTED LINES AND WHAT EACH NOW PRINTS (old beside new; the action's key `IMPAIR_INSTITUTION` and every stored string kept):
+| Site | File | Old | New |
+|---|---|---|---|
+| the action's printed name (the manifest entry; the composer's stale notice; the batch cart; the pipeline's "requires a target" and refusal lines; the batch's warning and refusal lines; the glossary's row) | `actionLabel.js` (NEW, the one display function, keyed by the action's key), `affordanceManifest.js`, `EventComposer.jsx` (through `registryFull.js`, which re-exports it), `BatchCart.jsx`, `eventPipeline.js`, `batch.js`, `docs/glossary.md` (by `npm run gen:glossary`: that row alone moved) | Impair institution | Hamper institution |
+| the description of the action | `registryProse.js` | Mark an institution as impaired along a chosen dimension (...) | Mark an institution as hampered along a chosen dimension (...) |
+| the description of its restore | `registryProse.js` | Recovery from a prior impairment. Removes impairments tagged with the chosen cause event. | Recovery for a hampered institution. Removes the marks tagged with the chosen cause event. |
+| the description of a power's restore | `registryProse.js` | A power recovers from a prior impairment. | A hampered power recovers. |
+| the gate line on an empty town | `affordanceManifest.js` | No institutions to impair. | No institutions to hamper. |
+| the restore's gate line | `affordanceManifest.js` | No institution is impaired. | No institution is hampered. |
+| the fold's note and reason (Damage) | `affordanceManifest.js` (through `actionLabel`) | Damage is authored as Impair institution (...) / Folded into Impair institution. | Damage is authored as Hamper institution (...) / Folded into Hamper institution. |
+| BEYOND THE COUNT, ACCEPTED (20:43 UTC): the destroy warning | `ApplyControls.jsx` | ...institutions are impaired... | ...institutions are hampered... |
+| BEYOND THE COUNT, ACCEPTED: the successor prompt | `SuccessorPrompt.jsx` | The impairment will persist until filled. | The institution stays hampered until filled. |
+| BEYOND THE COUNT, ACCEPTED: the veto line (a power) | `affordanceManifest.js` | ...is already present; impair or restore it instead of adding it again. | ...weaken or restore it instead... |
+| BEYOND THE CHAIR'S FOUR CALLERS, the same function: the pipeline's "requires a target" line and the batch's warning line | `eventPipeline.js`, `batch.js` | Impair institution requires a target / Impair institution: "X" isn't in the settlement... | Hamper institution ... |
+NOT YOURS LIFTED FOR THESE WORDS ALONE (E-130 point 3 (h)), file by file: `actionLabel.js`, `registryFull.js`, `affordanceManifest.js`,
+`registryProse.js`, `EventComposer.jsx`, `BatchCart.jsx`, `eventPipeline.js`, `batch.js`, `ApplyControls.jsx`, `SuccessorPrompt.jsx`,
+`docs/glossary.md`. `registry.js` and both edge bundles are byte for byte as at the base (the arm holds their sha256). No pin moved.
+THE ARM, NEW: `tests/ui/hamperInstitutionWord.test.jsx`, 4 tests: (1) every manifest label, fold note, dial label, gate line (an empty
+town and a town with a house), refusal line and description is free of the family, anchored on the new words, and only the one
+action's printed name differs from the registry's label; (2) the batch cart, the destroy warning and the successor prompt as they
+mount; (3) the pipeline's and the batch's own lines for the action; (4) `registry.js`, `aiCharterBundle.js` and
+`aiOutputSchemaBundle.js` equal their sha256 at the base. RED AT THE BASE (`b20bf89b05`, in a scratch worktree): 3 of 4 (the
+bytes' clause green there by construction). GREEN AT THE TIP: 4 of 4. PLANTS (each taken out, the file's sha256 equal): P1 the
+printed name map emptied (3 red); P2 a description back to "impairment" (1); P3 the destroy warning back (1); P4 the veto line
+back (1); P5 one comment line added to `registry.js` (1).
+GATES BY NAME at the tip: 27 files (the composer's, the events' walkers and tests, the destroy and successor surfaces, the glossary,
+the lucide and prose walkers, the negative-assertion walker, the three edge-bundle guards, both W3 arms): 275 of 282; the 7 red are
+the edge bundles' freshness and reproducibility guards, red identically at the base (7 of 7 there) and on the record's own lists
+of reds (`shards/PREJOIN`, `shards/PDFTIP`). eslint clean on the 11 changed files. The composer is in neither stored record's tabs,
+so the signing tool's rows do not move.
+
+## W3'S PICTURES (CONFIRMED, the commit is this section's own, pushed alone)
+`docs/chair/2026-12-11/eighteenth/look-ledger/pictures/w3/` (`w3-1440.png`, `w3-390.png`, its README): in the app, old (the build
+at `cb0bc50a88`) beside new (at `201d420feb`), at 1440 and 390, deviceScaleFactor 2, the container's Chromium, the owner's page, one
+siege metropolis (seed `rw3-metropolis-under_siege-1`): a chain card's chip, the flows' count, a service row's pill, a house's tag,
+the Compendium's ladder entry. Read by name: the pictures seat's tools (`lane/dossier-look-ledger-pictures-2026-12-11` at 3bfdd3ad71:
+`HOW.md`, `ledgerApp.mjs`, `compose.py`) and the rebuild guard's `proofPages.mjs build`. NAMED: the pill's row carries an open
+district hint on both sides. THE COMPOSER'S ROW IS NOT A PICTURE: the composer did not mount on the owner's page as this run opened
+it; the particulars went to the chair by message (COMMON point 7); its words old beside new are in the README and held by the arm.
+
+## FOR THE FAMILIES (LOOK LEDGER 11)
+W3 `46e6a99cad` and row 7 `201d420feb`, picked in that order after the colon and "Via": `git cherry-pick 63eff76e59 6f45ad2b14
+46e6a99cad 201d420feb` (the STATE hunks conflict on a family's branch: take the family's own STATE). Row 7 touches no look file.
+Sites of the other look lanes that print the word family outside the kit, read by name and never changed: the houses' lane at
+ff035b0a22, `src/components/organic/proving/ServicesBill.jsx` ("N impaired", as LOOK LEDGER 10 named it); the people's lane at
+0bbf67c88e, the same `ServicesBill.jsx` line 188 ("N impaired", the clerk's word on a category head); its `EconomicsLedger.jsx` and
+`economicsView.js` are the look's own and take the word by the pick.
+
+## FOR THE OWNER (LOOK LEDGER 11)
+The event composer now says "Hamper institution" where it said "Impair institution", and its descriptions and gate lines say
+"hamper" and "hampered"; destroying a town warns that "institutions are hampered"; the successor prompt reads "The institution
+stays hampered until filled."; adding a power already present suggests you "weaken or restore it instead". The engine's own
+registry and the two AI bundles keep the old name (your merge checklist, below). W3's pictures show the new words in the app.
+FOR THE OWNER'S MERGE CHECKLIST: the registry's label (`src/domain/events/registry.js`) and the two edge bundles keep "Impair
+institution"; changing them together, the bundles rebuilt under `supabase/`, is his hands at merge, and optional.
+
+## GUARANTEES (LOOK LEDGER 11)
+No stored state, record, town, golden or picture taken again; nothing under `supabase/` edited (the arm holds both bundles' and the
+registry's sha256); no census figure re-pinned; every arm has its plant.
+
+## CLOSE (written 21:36 UTC 2026-12-12): `LOOK LEDGER 11 BUILT 1a082fb120` (step 1; the signing list `b04059424f`, EQUAL at 277; row 7 `201d420feb`; W3's pictures `1a082fb120`; K7, "Also earned", their minting and L's pictures NOT STARTED)
+Closed before K7 because K7 (a measure in a real browser, an arm, plants and a pixel proof over the minted pages) could not be
+pushed whole inside my line by the harness's count (194,534 at 20:42 UTC; my own count of the work since puts it near 340,000).
+THE COMPOSER'S PICTURE IS OPEN: the particulars of why it was not reached went to the chair by message; the chair's word decides
+whether a successor takes it.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci` (`git fetch --deepen` if shallow). By name: the kit and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`,
+   `negativeAssertionAnchor.walker`, `organicSamples`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace`) 93; the arms
+   `supplyDisruptedWord` 7 and `hamperInstitutionWord` 4; the two ledger guards 32 (about 11 min on 4 cores);
+   `signing-red-set.mjs` EQUAL, RED 277 / LIST 277 (its two tests take about 4 min). Reds at the base: as LOOK LEDGER 9's and 8's
+   STEP 1, plus the edge bundles' freshness and reproducibility guards (7 tests, red at `b20bf89b05` too, on the record's shard
+   lists); nothing more.
+2. Fetch the record: the chair's word on the composer's picture, and its signing of W3's pictures.
+3. K7, "Also earned", their one minting and L's pictures, as START-LOOK-LEDGER-9.txt words them (LOOK LEDGER 8's RESUME PLAN
+   steps 3 to 6 as the chair ruled at 17:19 UTC). K7'S SHA TO THE CHAIR AT ONCE: the houses' and the people's lanes wait on it.
+4. Scratch used and not on the lane, each described well enough to write again: `compose_list.py` (the list's rows: each '-' row
+   of `w3-signing-rows.txt` replaced in place by its '+' row, the sha column the record's sha -> the dump's; the 9 new rows in a
+   part of their own; asserts every figure against the tool's lines and every old sha against the stored record); the words dump
+   (a scratch worktree whose copy of `dossierWordsHold.test.jsx` writes its `now` to a scratch file); the pictures: two
+   worktrees built by `proofPages.mjs build`, the pictures seat's `ledgerApp.mjs` with one tab marker per tab, a take script
+   (open every fold, sticky and fixed static, find the first element whose own text is the state word or the count, shoot its
+   enclosing card at deviceScaleFactor 2), a siege town by `makeTown.mjs` with stresses (`selectedStressesRandom: false`,
+   `selectedStresses`, `_randomizePriorities: true`), `compose.py` with its side labels changed; `plant.sh` (a plant, the arm by
+   name, the file restored and its sha256 compared).
+
+# LOOK LEDGER 10 (the eighteenth chair; `git rev-parse HEAD` at seating: 3ebf6b02b6ecb9606167efce5b889e7a4e369092; seated 2026-12-12, the first clock read 19:09 UTC; this section written from 19:22 UTC; CLOSED `LOOK LEDGER 10 BUILT 46e6a99cad`, see CLOSE)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-10.txt` on the record (its first paragraph ends "written
+19:02 UTC on 2026-12-12)", checked; the record at fa7faadfb4); COMMON-EIGHTEENTH read whole; LOOK LEDGER 9 below read whole;
+START-LOOK-LEDGER-9 whole and START-LOOK-LEDGER-8's NOT YOURS, STATE and YOUR CONTEXT LINE; E-34 whole, E-49 point 1 (c), E-87
+point 6, E-116 point 4 (b), E-124 point 4 (by the start file of LOOK LEDGER 9), E-129, E-130, E-131. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 19:09 to 19:20 UTC)
+The clone was shallow and stood on a4d91908b3: deepened, a strict ancestor of the tip (0 ahead) with a clean worktree; fetched by
+the explicit refspec, fast-forwarded --ff-only; HEAD equal to the expected tip letter for letter. `npm ci` exit 0. By name:
+`organicOneForm`, `organicDevices`, `sectionFoldKit`, `negativeAssertionAnchor.walker` 44 of 44; `organicSamples` RED BY DESIGN
+(the drift guard alone: "Via" not minted); `economicsLedgerProves` and `resourcesLedgerProves` 32 of 32 (19:13 to 19:20 UTC);
+`signing-red-set.mjs` "RED 268 rows; LIST 268 rows." "EQUAL". THE REDS AT THE BASE by name: as LOOK LEDGER 9's and LOOK LEDGER 8's
+STEP 1 (`voiceMechanics`, `factLayers.walker`, LOOK LEDGER 7's second list, the golden master; `supplyLineWordSurfaces`' timeout
+on a 4-core container), named and not run here. No more reds found.
+
+## THE MINTING OF "VIA" (CONFIRMED, the commit is this section's own, pushed alone)
+`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js` at 3ebf6b02b6: 4 of the 37 look pages move, the
+other 33 byte-identical. THE PROOF BY PAGE (the scratch text proof: in each new page every rule (1) label reading "Via:" loses its
+last colon, and the page then equals the first minting's page as parsed, node for node):
+| Page | "Via" labels that took the colon | Proof |
+|---|---|---|
+| `look-f2-economics-city.html` | 38 | only labels moved |
+| `look-f2-economics-players-city.html` | 37 | only labels moved |
+| `look-f3-economics-city.html` | 38 | only labels moved |
+| `look-f3-economics-players-city.html` | 37 | only labels moved |
+TOTAL 150 (the arm's count at `26eae630f3`); no page with any other change. With the first minting's 1,759 labels on 35 pages,
+the colon has moved 1,909 labels against the base `988aa5c6c3`. THE WRAP (the scratch wrap check, the container's Chromium, 1440
+and 390, every line carrying a "Via" label, its height old beside new, and each page's height): 300 lines measured, none moved;
+every page height equal. The first minting's ten wrapped lines stand as LOOK LEDGER 9 named them.
+After: `organicSamples`, `organicOneForm`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace` 54 of 54.
+FOR THE CHAIR'S SIGNING (E-49 point 1 (c)): the pages of both mintings, the colon's moved pins and the guards' PENDING lines, as
+LOOK LEDGER 9's UNIT CL and UNIT VIA name them.
+
+## THE COLON'S PICTURES (CONFIRMED, the commit is this section's own, pushed alone)
+`docs/chair/2026-12-11/eighteenth/look-ledger/pictures/colon/` (`colon-1440.png`, `colon-390.png`, its README): the five rows of
+LOOK LEDGER 9's RESUME PLAN step 5, old (the pages at `988aa5c6c3`) beside new (at `d3ff7026f6`), at 1440 and 390, deviceScaleFactor
+2, the container's Chromium, the pages served as minted. Read by name: the pictures seat's tools on
+`lane/dossier-look-ledger-pictures-2026-12-11` at 3bfdd3ad71 (`HOW.md`, `compose.py`, `take.mjs`); `compose.py` lays them out with
+its two side labels changed. Scratch, not on the lane: an element shot per row and side (every enclosing fold opened and the
+element's own folds, sticky heads set in place, the element's screenshot). NAMED: no card on the sample pages carries a tie
+(the people's cards' labels are Flaw, Temperament, Constraint, Wants, Standing, How they deal, Secret, Hidden allegiance), so the
+card row shows none; the row's title says so.
+
+## UNIT W3, THE OWNER'S NEWER WORD (E-130 point 3, E-131 point 3 (b); CONFIRMED, the commit is this section's own)
+HIS WORD (18:46 UTC): "change "impaired" to "supply lines disrupted" or a more appropriate term". THE COUNT (E-130 (e)) went to the
+chair at 19:34 UTC before the build, one table: 1,157 src lines name the family, mostly identifiers and the status token.
+THE PRINTED SITES AND WHAT EACH NOW PRINTS (display unless named; old beside new):
+| Site | File | Sense | Old | New |
+|---|---|---|---|---|
+| a chain card's chip | `EconomicsTab.jsx`, `economicsView.js` (the twin), `SupplyChainsPanel.jsx` (the panel's rows), `pdf/lib/chainStateOnPage.js`, `pdf/sections/SupplyChainFlow.jsx` | supply | Impaired | Supply disrupted |
+| a service row's pill (and the Economics service card, which reads the chip's label) | `serviceComponents.jsx` | supply | Impaired | Supply disrupted |
+| a house's tag on Institutions | `InstitutionsTab.jsx :: houseStatus` | supply | Impaired | Supply disrupted |
+| the flows' count, the tab, the twin, the print's caption | `EconomicsTab.jsx`, `economicsView.js`, `SupplyChainFlow.jsx` | supply | "(3 active · 1 impaired)" | "(3 active · 1 disrupted)" |
+| a category's tag on Services | `ServicesTab.jsx` | supply | "2 impaired" | "2 disrupted" |
+| the print's flow legend | `SupplyChainFlow.jsx` | supply | Impaired / institution missing | Supply disrupted / institution missing |
+| a line's word, every surface through the one function | `supplyLineWord.js` | supply | Feeder impaired | Feeder disrupted |
+| the Compendium's ladder (and its generated data, by `npm run gen:compendium-data`: those four strings alone moved) | `bandLadders.js`, `compendiumData.generated.js` | supply | Feeder impaired / "...the chain that feeds it is impaired." / "...would impair it." / Impaired | Feeder disrupted / "...is disrupted." / "...would disrupt its supply." / Supply disrupted |
+| the Compendium's Economy card | `CatalogTabs.jsx` | supply | "...a siege or blockade would impair it" | "...would disrupt its supply" |
+| the Outlook's siege list, the tab and the print (the record keeps its sentence; the display words every such line, recounted or not) | `impairedListShown.js` | supply | "7 institutions critically impaired by siege: A, B." | "The siege has disrupted supply to 7 institutions: A, B." |
+| the pipeline trace's result word | `tracePresentation.js` | supply (a chain's result) | Impaired | Supply disrupted |
+| the airships under a blockade | `defenseDisplay.js`, `dossierViewModel.js` | not supply | "impaired by siege countermeasures" | "hampered by siege countermeasures" |
+| the resilience risk (a house's own status, set by events and the world pulse) and its reader | `domain/state/deriveSystemState.js`, `systemStateLinesShown.js` | an event's mark | "2 impaired institutions" | "2 hampered institutions" |
+| the print's house pill and its category tag (a house's own status) | `pdf/sections/Institutions.jsx` | an event's mark | Impaired / "1 impaired" | Hampered / "1 hampered" |
+NOT YOURS LIFTED FOR THESE WORDS ALONE (E-131 point 3 (b)), file by file: every file in the table but `economicsView.js` (the
+look's own). The supply chains panel is `SupplyChainsPanel.jsx`. Nothing any file decides moved; no stored string moved.
+NOT BUILT, A STOP SENT (19:34 UTC, row 7 of the count): THE EVENT COMPOSER, 8 printed lines (`domain/events/registry.js` the action
+"Impair institution"; `registryProse.js` 3 descriptions; `affordanceManifest.js` 4 gate lines). An action's name is not a state,
+and "hampered" does not settle "Impair institution". They wait on the chair's word.
+NOT CHANGED, NAMED (E-131 point 3 (b)): `humanizeEngineTokens.js` 'Impaired' (1; it feeds two edge bundles, so a change moves their
+pins; its callers that pass the token sit on the Realm, a closed door). STORED, IN THE ENGINE'S OWN FILES, COUNTED: the upstream
+note (`computeActiveChains.js`, 3 forms; printed nowhere: `chainFlowFacts` hands every card a null note); "Siege, road closure, or
+blockade would impair operations" (`economicState.js`, 1; the need's line words it "would cut them off"); the airship channel "airship
+runs (impaired by siege)" (`foodBalance.js`, 1); the world pulse's lift summary and reason (`institutionStatusLifecycle.js`, 2);
+"Impairment: <type>" defaults (`entities/status.js`, `events/mutateEntities.js`, 2); the siege list (`viability.js`, 1; worded by
+the display, above). Internal rows not read on a visitor's surface by this unit (where they print was not traced): the institution
+table's "impaired: <type>" (`institutionTable.js`), the certification rows (`subsystemRowsWaves.js`), the visibility audit's label.
+THE ARM, NEW: `tests/ui/supplyDisruptedWord.test.jsx`, 7 tests: (1) the minted look pages print no form of the word; (2) Economics,
+its twin, Services, Institutions and the Outlook as the app mounts them, every fold opened, on both faces (owner; players at rest),
+the panel's rows and the print's flow and chain cards, on `look-city`, `look-thorp` and three crisis towns
+(`rw3-metropolis-under_siege-1`, `rw3-town-under_siege+famine-1`, `rw3-thorp-famine-1`), text and titles: no form; anchored, the
+chip says "Supply disrupted" on the tab, the twin and the print, and a flows head ends "N disrupted"; (3) the one function's
+words, the Compendium's ladder and Economy card, the siege's list in its new words. RED AT THE BASE (`cb0bc50a88`, in a scratch
+worktree): 6 of 7 (the minted pages' clause is green there: no page ever printed the word). GREEN AT THE TIP: 7 of 7 (24 s).
+PLANTS (each taken out, the file's sha256 equal): P1 the tab's chip back to "Impaired" (2 red); P2 the twin's count "impaired" (1);
+P3 "Feeder impaired" (2); P4 the siege's list "has impaired supply" (2); P5 the Services tag "impaired" (1); P6 a minted page with
+the word typed in (1).
+PINS AND TEXTS MOVED WITH THE RULED CHANGE, IN THE SAME COMMIT, word for word as the table: `bar7CardsMarkOnce` (the siege list's
+pattern), `economicsChainStateUnderCrisis` (3 tests' "Impaired"), `institutionsInverted` (houseStatus), `servicesRowMachinery` (the
+pill), `supplyLineWord` (the word, its count key in the corpus pin "'Feeder disrupted': 10"), `chainStateThreeSurfaces` (the chip
+and the flow's caption), `labelLadderParity` (the print's house pill "Hampered" and tag "hampered"), `economicsLedgerProves` (the
+flows head), `supplyLineWordSurfaces` (the ladder's names and readings). Those ten files with the arm: 99 of 99.
+GATES BY NAME: the 53 files that pin the family's printed forms, run at the tip before the pins moved: 10 red, every one a moved
+word but `dossierProseManifest` (3), on LOOK LEDGER 7's list of reds at the base; after: the ten 99 of 99. Kit and look:
+`organicOneForm`, `organicDevices`, `sectionFoldKit`, `negativeAssertionAnchor.walker`, `organicSamples`, `lookOrder`,
+`ledgerLinkForm`, `verbHintPlace` 93 of 93. eslint clean on the 28 changed files (one old warning in `dossierViewModel.js` :868,
+not touched).
+FOR THE OWNER'S SIGNING (COMMON point 8; E-49 point 1 (c)): THE SIGNING TOOL READS NOT EQUAL after W3: RED 277 rows, LIST 268. Its
+two tests (`dossierWordsHold`, `dossierDeviceCeilings`) are red at the base; W3 moves the words census of every tab that prints
+the supply state ("Supply disrupted" is two words where "Impaired" was one): 47 listed rows take a new figure and 9 rows are newly
+red. Every row, old beside new: `docs/chair/2026-12-04/fifteenth/dossier-look/w3-signing-rows.txt`. Nothing re-pinned.
+W3'S MINTING: none is owed. `organicSamples` is green at the W3 commit: no look page printed the family, so no page moves.
+
+## FOR THE OWNER
+The colon now stands after every capitals label that its value follows, "Via" included, on every sample page (1,909 labels against
+the base). The supply state reads "Supply disrupted" wherever it read "Impaired": a chain's chip, a service's pill, a house's tag,
+the supply chains panel, the print, the Compendium; a count reads "3 active · 1 disrupted"; "Feeder disrupted"; the Outlook reads
+"The siege has disrupted supply to 7 institutions: ...". Where the word never meant supply it reads "hampered" (the airships under
+a blockade; a house's own status in the resilience risk and the print's house card). The event composer still says "Impair
+institution": that waits on the chair's word.
+
+## FOR THE FAMILIES
+The colon `63eff76e59`, "Via" `6f45ad2b14` (`git cherry-pick 63eff76e59 6f45ad2b14`, in that order; a family mints its own pages).
+W3 `46e6a99cadc02f34185bb05f7fe72c234b93f325`, picked by `git cherry-pick 46e6a99cad` after the two (its STATE hunk will conflict on
+a family's branch: take the family's own STATE). Sites of the other look lanes that print the word outside the kit, read by name
+and never changed: on `lane/dossier-look-houses-2026-12-11` at ff035b0a22, `src/components/organic/proving/ServicesBill.jsx` ("N
+impaired"); on `lane/dossier-look-people-2026-12-12` at 0bbf67c88e, not read by this seat (OWED: the people's lane's printed sites
+of the family, by name, RESUME PLAN step 3).
+
+## GUARANTEES
+No stored state, record, town, golden or picture taken again; nothing under `supabase/` edited; no census figure re-pinned (W3's
+rows are listed for signing); every arm has its plant.
+
+## CLOSE (written 20:07 UTC 2026-12-12): `LOOK LEDGER 10 BUILT 46e6a99cad` (step 1; "Via" minted `d3ff7026f6`; the colon's pictures `cb0bc50a88`; W3's count sent; W3 `46e6a99cad`; W3's minting none owed; W3's pictures, K7, "Also earned", their minting and L's pictures NOT STARTED)
+Closed at my line (250,000 by my own estimate, at about 235,000 counted high). W3 IS BUILT AND PUSHED WHOLE; its pictures are the
+first item owed, and they cannot be taken and pushed whole in what was left. ONE STOP STANDS WITH THE CHAIR: the event composer's 8
+lines (W3's count, row 7). No message of the chair's reached this seat before its close; the record at 4c6c460275 (20:00 UTC) held
+no ruling naming this seat after its seating.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci` (`git fetch --deepen` if shallow). By name: the kit and look set (`organicOneForm`, `organicDevices`, `sectionFoldKit`,
+   `negativeAssertionAnchor.walker`, `organicSamples`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace`) 93; the arm
+   `supplyDisruptedWord` 7; the two ledger guards 32 (about 7 min); `signing-red-set.mjs` NOT EQUAL by design, RED 277 / LIST 268,
+   the rows in `w3-signing-rows.txt` until the chair signs them. Reds at the base: as LOOK LEDGER 9's and 8's STEP 1, plus nothing.
+2. Fetch the record: the chair's word on the event composer's 8 lines binds first (built as W3 was: the arm's surfaces widened to
+   the composer, red first, a plant), and its signing of W3's census rows.
+3. W3'S PICTURES, pushed alone, the sha to the chair at once: old (`cb0bc50a88`) beside new (`46e6a99cad`), at 1440 and 390,
+   deviceScaleFactor 2, Chromium, IN THE APP (no sample page prints the word): a chain card's chip (Economics, `rw3-metropolis-
+   under_siege-1`, Hunting & Trapping), a service row's pill (Services, the same town), a house's tag (Institutions), the flows'
+   count (Economics' head), the Compendium's ladder entry. The pictures seat's tools (`lane/dossier-look-ledger-pictures-2026-12-11`
+   at 3bfdd3ad71: `ledgerApp.mjs` opens a tab in the app for a town; `compose.py` with its side labels changed). Also read by name
+   the people's lane for printed sites of the family (FOR THE FAMILIES).
+4. Then K7, "Also earned", their one minting and L's pictures, as START-LOOK-LEDGER-9.txt words them (LOOK LEDGER 8's RESUME PLAN
+   steps 3 to 6 as the chair ruled at 17:19 UTC). K7'S SHA TO THE CHAIR AT ONCE.
+5. Scratch used and not on the lane, each described well enough to write again: `textproof.mjs` (per page, every rule (1) label
+   reading "Via:" loses its last colon, then the page equals the old as parsed by jsdom, serialized); `wrapproof.cjs` (Chromium at
+   1440 and 390, the pages served with `/fonts` and `/textures` from `public/`: each label's line height and the page height, old
+   beside new); `elemshots.cjs` (per row and side: open every enclosing and inner fold, set sticky and fixed elements static,
+   screenshot the element at deviceScaleFactor 2; writes `compose.py`'s spec).
+
+# LOOK LEDGER 9 (the eighteenth chair; `git rev-parse HEAD` at seating: 988aa5c6c39b4e7ec7bc2266701b6e96344f0677; seated 2026-12-12, the first clock read 17:40 UTC; this section written from 18:25 UTC; CLOSED `LOOK LEDGER 9 BUILT 6f45ad2b14`, see CLOSE)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-9.txt` on the record (its first paragraph ends "written
+17:32 UTC on 2026-12-12)", checked; the record at 497b26d66b); COMMON-EIGHTEENTH read whole; LOOK LEDGER 8 below read whole; E-34
+whole, E-49 point 1 (c), E-116 point 4 (b), E-123 point 4, E-124 whole; LOOK LEDGER 8's start file's NOT YOURS, STATE and YOUR
+CONTEXT LINE. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 17:40 to 17:59 UTC)
+The clone was shallow and stood on a4d91908b3: deepened, a strict ancestor of the tip (0 ahead, 899 behind) with a clean worktree;
+fetched by the explicit refspec, fast-forwarded --ff-only; HEAD equal to the expected tip letter for letter. `npm ci` exit 0.
+By name: `sectionFoldKit`, `verbHintPlace`, `ledgerLinkForm`, `organicSamples`, `lookOrder`, `organicOneForm` green; the walker with
+unit C's four files 63 of 63; `economicsLedgerProves` and `resourcesLedgerProves` 32 of 32 (507 s); `signing-red-set.mjs` "RED 268
+rows; LIST 268 rows." "EQUAL". THE REDS AT THE BASE by name: as LOOK LEDGER 8's STEP 1 (`voiceMechanics`, `factLayers.walker`, LOOK
+LEDGER 7's second list, the golden master), named and not run here. ONE MORE, NAMED: `supplyLineWordSurfaces` (1) "a house's mark:
+Institutions' tag and the Services rows" passes its 20,000 ms test timeout on this container (4 cores), alone and beside others,
+and the two tests after it then fail on the half-done render; with `--testTimeout=120000` the file is 10 of 10. Speed, not
+behaviour; no earlier timeout of it on the record (grep of `docs/chair`); not bisected (a timeout has no first-parent cause); sent
+to the chair; nothing changed for it.
+
+## UNIT CL, THE OWNER'S COLON (E-124 point 4; CONFIRMED, the commit is this section's own)
+THE KIT: `Devices.jsx` exports `labelWords(label)` and `RUN_IN_LABELS` (['Via']): the label's words, one colon after them, none
+doubled (a colon already ending the words is read as the words), an empty label empty, a word of rule (3) bare. The entry's lines,
+the field list and the situation register print their labels through it; no colon is typed into a label's words anywhere. The
+other sites of this lane call it: `LookPeople.jsx` (a card's rows and a tie's kind: the label is read as its words, as unit 6 needs
+for "Temperament" and "Standing", and printed through the helper), `LookOverview.jsx` (the head's "Governed by"),
+`LookPrimitives.jsx :: Voice` (the voice's "DM"). `LookInstitutions.jsx` and `LookHistory.jsx` print through the kit already: their
+comments now say so. The twins print through the kit; their sources hold labels as words alone.
+THE THREE RULES, BY CLASS (the classes the walk reads, every one in one list):
+| Rule | Classes | Words |
+|---|---|---|
+| (1) one colon | `.lk-entry__label`, `.lk-fields__label`, `.lk-head__label`, `.lk-situation th`, `.lk-voice__mark` | a card's rows (Wants, Temperament, Secret, How they deal, Standing, Hidden allegiance), a house's (Connection, Backs, Services), a chain's (From, Outputs), the field lists (Trade, Founded by, Early trial, How survived, Origin, Off-book), Governed by, the register's nine, DM |
+| (2) none | `.lk-group`, `.lk-entry__key`, `.lk-word`, `.lk-account__unit`, `.lk-schedule__th`, `.lk-roll__label`, `.lk-notes-label`, `.lk-timeline__end` | group labels with counts, margin keys, the clerk's word, an account's unit, column heads, a roll's label (Exports, Imports), Campaign Context, Founded / Now |
+| (3) none | (withdrawn by the chair at 18:36 UTC: see UNIT VIA) | Via now takes the colon under rule (1) |
+READ BY ME AS SETTLED, NAMED FOR THE CHAIR: "From" (a chain's line beside "Via") is a ledger entry's label, rule (1), though it
+reads as a preposition; the situation register's labels are rule (1) as a field list is (beside their value at desk width, above it
+on a phone, as a field list); the voice's "DM" is rule (1) (its note follows on the line); "Governed by" is rule (1) (its value
+follows; the head line's space after it is the label's margin, not a typed space: a copied head reads "Governed by:Merchant Guild
+Council", an optional follow-up, not built). Not capitals, so outside the ruling: the section list's "Jump to" row.
+THE ARM: `tests/design/organicOneForm.test.jsx` unit 5's walk flipped with its head: rule (1) ends in exactly one colon, rules (2)
+and (3) in none (a part of the label too: a group's words before its count), none followed by a colon run; the kit's rule (3) list
+equal to the ruling's; non-vacuity on sixteen named labels; the twin's test flipped (its labels words alone, printed through the
+kit, each taking the colon but "Via"; never doubled; empty stays empty). RED AT THE BASE: the walk 1,701 labels without their
+colon (and the kit's two exports absent). GREEN AT THE TIP: the file 5 of 5. PLANTS (each taken out; `Devices.jsx` and
+`LookPeople.jsx` sha256 equal): CL1 the entry prints its label bare (1,026 faults); CL2 a card's row typed with a colon by hand,
+"Flaw::" (580); CL3 a group's label through the helper (69, "The fabric of the place:"); CL4 the kit's rule (3) list emptied
+(red: the list, and "Via:" in the twin's labels).
+ARMS MOVED WITH THE RULED CHANGE, IN THE SAME COMMIT: `organicOneForm` unit 6's `cardsOf` keys a row by the label's words, its colon
+aside; `tests/ui/organicDevices.test.jsx` (the field list "Trade:", the register "Safety: Dangerous By night.", and the entry's line
+"Backs:" asserted); `economicsLedgerProves` PENDING: unit 5's line for "Inbound:" / "Outbound:" is gone (the twin and the live tab
+now print the same), one line added for the owner's colon (the live ':' count moved by the twin's label colons less the live
+tab's "Inbound:" / "Outbound:"; "Via" keeps unit 5's line); `resourcesLedgerProves` PENDING likewise ("Needs:" / "Draws on:" now
+equal, one line for the colon). The guards before the move: 22 of 32 red, every difference a ':' count (3,688 lines, no other
+character); after: 32 of 32. Kit tests `organicDevices`, `organicOneForm`, `sectionFoldKit` 35 of 35; the walker 9 of 9; eslint
+clean on the ten files. `organicSamples` is red at this commit until the minting below (the pages carry the old labels).
+
+## THE FIRST MINTING OF THE COLON (CONFIRMED, `26eae630f3be5c1b04acd60098ab395b26a39623`, pushed alone; NOW STALE: "Via" moved after it, so the pages are minted again once, after W3, by the chair's 18:36 and 18:51 UTC messages)
+`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js` at 63eff76e59: 35 of the 37 look pages move, the
+two notes pages identical. THE PROOF BY PAGE (a scratch tool: in each new page every label of rule (1)'s classes loses its last
+colon, and the page is then equal to the old page as parsed, node for node):
+| Page | Labels that took a colon | Proof |
+|---|---|---|
+| `look-economics-city.html` | 2 | only labels moved |
+| `look-economics-players-city.html` | 2 | only labels moved |
+| `look-economics-players-thorp.html` | 2 | only labels moved |
+| `look-economics-thorp.html` | 1 | only labels moved |
+| `look-f1-economics-city.html` | 2 | only labels moved |
+| `look-f1-economics-thorp.html` | 1 | only labels moved |
+| `look-f1-history-city.html` | 3 | only labels moved |
+| `look-f1-history-thorp.html` | 4 | only labels moved |
+| `look-f1-overview-city.html` | 10 | only labels moved |
+| `look-f1-overview-thorp.html` | 10 | only labels moved |
+| `look-f2-economics-city.html` | 41 | only labels moved |
+| `look-f2-economics-players-city.html` | 40 | only labels moved |
+| `look-f2-economics-players-thorp.html` | 1 | only labels moved |
+| `look-f2-economics-thorp.html` | 1 | only labels moved |
+| `look-f3-economics-city.html` | 41 | only labels moved |
+| `look-f3-economics-players-city.html` | 40 | only labels moved |
+| `look-f3-economics-thorp.html` | 1 | only labels moved |
+| `look-f3-institutions-city.html` | 209 | only labels moved |
+| `look-f3-institutions-thorp.html` | 9 | only labels moved |
+| `look-f3-overview-city.html` | 10 | only labels moved |
+| `look-f3-overview-thorp.html` | 10 | only labels moved |
+| `look-f3-people-city.html` | 283 | only labels moved |
+| `look-f3-people-thorp.html` | 7 | only labels moved |
+| `look-history-city.html` | 3 | only labels moved |
+| `look-history-thorp.html` | 4 | only labels moved |
+| `look-institutions-city-a.html` | 209 | only labels moved |
+| `look-institutions-city-b.html` | 209 | only labels moved |
+| `look-institutions-city-c.html` | 209 | only labels moved |
+| `look-institutions-thorp-a.html` | 9 | only labels moved |
+| `look-institutions-thorp-b.html` | 9 | only labels moved |
+| `look-institutions-thorp-c.html` | 9 | only labels moved |
+| `look-notes-city.html` | 0 | identical |
+| `look-notes-thorp.html` | 0 | identical |
+| `look-overview-city.html` | 39 | only labels moved |
+| `look-overview-thorp.html` | 39 | only labels moved |
+| `look-people-city.html` | 283 | only labels moved |
+| `look-people-thorp.html` | 7 | only labels moved |
+TOTAL 1,759 labels; no page with any other change. THE WRAP (a scratch tool, the container's Chromium, 1440 and 390, every line
+that carries a label of rule (1), its height old beside new, and each page's height): ten lines wrap onto one more line because of
+the colon, every other line and every page height equal but one:
+| Page, width | Lines (old height to new) |
+|---|---|
+| `look-people-city` and `look-f3-people-city`, 1440 | six run-in lines 22.5 to 45 px: "How they deal: Takes the cloth, ...", "How they deal: Asks where you are bound ...", "Secret: Lets the rats in one store ...", "Wants: Keep the friendship with Gaius Rutilius ...", "Wants: Win over the best hands ...", "How they deal: Will arrange a performance ..." (page height equal) |
+| `look-people-city` and `look-f3-people-city`, 390 | "Wants: Collect every coin they are owed, however small." 21.05 to 42.09; "Secret: Lets the college's singers ..." 42.09 to 63.14 (page height equal) |
+| `look-institutions-city-a`, 390 | "Connection: Master of the Workhouse Laelia Capito" 21.05 to 42.09; the page 12,293 to 12,314 px |
+After: `organicSamples`, `organicOneForm`, `lookOrder`, `ledgerLinkForm`, `verbHintPlace` 54 of 54.
+FOR THE FAMILIES: pick the colon `63eff76e59` and "Via" `6f45ad2b14`, not this minting (stale); a family mints its own pages.
+
+## UNIT VIA, THE CHAIR'S CORRECTION OF 18:36 UTC (CONFIRMED, the commit is this section's own)
+THE CHAIR'S MESSAGE OF 18:36 UTC, held (and its message of 18:51 UTC, W3, held: built after this unit, before the one minting): the colon `63eff76e59` accepted; my four readings stand ("From", the register's labels,
+"DM", "Governed by" each take the colon); "VIA" TAKES IT TOO: the chair's exemption of 17:28 UTC withdrawn (in a chain's entry
+"Via" stands between "From" and "Outputs" as a field label and the three read alike; the live tab printed "Via:"); no word is
+exempt; built in a commit of its own, red first; then ONE minting over both, pushed alone (MY FIRST MINTING `26eae630f3` WAS
+ALREADY PUSHED when the message came, so the pages are minted again after this unit); then the pictures. The chair signs the
+moved pins and the guards' PENDING lines, with what this unit moves, on the minting's diff.
+BUILT: `Devices.jsx` drops `RUN_IN_LABELS`; `labelWords` gives every non-empty label one colon; its comment says no word is exempt.
+THE ARM (`organicOneForm`): "Via" is walked under rule (1); the kit holds no exemption list (`RUN_IN_LABELS` undefined); the twin's
+labels each take the colon, "Via:" with them. RED AT ITS BASE (`26eae630f3`): the walk 150 "Via" labels without their colon, the
+kit's list present, the twin's "Via" bare. GREEN: `organicOneForm` and `organicDevices` 29 of 29. PLANT CL4 (replacing the old
+CL4): the exemption put back in `labelWords` (a bare "Via"): red, the walk 150 faults and the twin's "Via" bare; taken out,
+`Devices.jsx` sha256 equal. Guards: `economicsLedgerProves` 21 of 21, `resourcesLedgerProves` 11 of 11. MOVED WITH IT: `economicsLedgerProves` PENDING, unit
+5's line for the service economy's "Via:" gone (the twin and the live tab now print the same), the colon line's count less the
+live tab's "Via:" as well.
+
+## FOR THE OWNER
+Every capitals label that its value follows now ends in a colon: "Wants: ...", "Temperament: Patient", "Connection: ...",
+"Backs: ...", "Governed by: ...", "Prosperity: Moderate", "DM: In truth ...". Group labels, heads, column heads, margin keys, the
+clerk's word and the ledger's "Via" take none. On the sample pages 1,759 labels on 35 pages took one; ten lines wrap onto one
+more line because of it (named under THE MINTING).
+
+## FOR THE FAMILIES
+The colon: `63eff76e5964cf3f2ba9306f39fab916adf1a962` and "Via" `6f45ad2b14f593724da6699cac61f951dc4d96ef`, picked by `git cherry-pick
+63eff76e59 6f45ad2b14` (in that order); the pages' minting is still owed (RESUME PLAN). Sites of other look lanes that
+print such a label outside the kit, read by name and never changed: on `lane/dossier-look-people-2026-12-12` at 0bbf67c88e,
+`src/components/organic/proving/PeopleRoll.jsx` (its own entry line, a tie's kind, and its head's comment that labels carry no
+colon; the same comment's twin at :43); on `lane/dossier-look-houses-2026-12-11` at ff035b0a22,
+`src/components/organic/proving/InstitutionsRoll.jsx` (the contact row's "Connection:" typed by hand as the live card's words, not
+a capitals label, its head comment calling the colon the owner's open question, which his word now settles; its "Backs" and
+"Services" go through the kit's entry lines and take the colon when the kit is picked). The people's lane carries the same
+`InstitutionsRoll.jsx` (:99). Their next seats take `labelWords` from the kit.
+
+## GUARANTEES
+No stored state, record, town, golden or picture taken again; nothing under `supabase/` edited; the signing tool EQUAL, 268 and
+268, at seating; every arm has its plant.
+
+## CLOSE (written 18:58 UTC 2026-12-12): `LOOK LEDGER 9 BUILT 6f45ad2b14` (step 1; the colon `63eff76e59`; its first minting `26eae630f3`, now stale; "Via" `6f45ad2b14`; W3, the one minting, the pictures, K7, "Also earned", the second minting and L's pictures NOT STARTED)
+Closed at my line (250,000 by my own estimate, at about 235,000 counted high): W3 cannot be measured and pushed whole inside what
+is left. THE COLON IS BUILT AND PUSHED WHOLE; ITS MINTING AND PICTURES WAIT, BY THE CHAIR'S ORDER OF 18:51 UTC, ON W3, so that one
+minting covers the colon, "Via" and W3: this is the chair's reordering, not a colon left behind.
+THE CHAIR'S MESSAGE OF 18:51 UTC (held; it binds the successor word for word as the chair sent it; read it on the record's
+hand-off file, the entry after E-124 that names W3, or ask the chair): the owner's word, "impaired" becomes "Supply disrupted"
+as a state (a chip, a pill, a house's tag, the supply chains panel, the look's ledgers and views, the PDF, the compendium);
+"disrupted" in a count or where "supply" stands ("3 active · 1 disrupted", "Feeder disrupted", "Upstream supply disrupted: A or
+B", "The siege has disrupted supply to N institutions: ...", "would disrupt its supply"); nothing stored moves (the token
+'impaired', identifiers and the record's sentences stay; the display words the printed line); not the supply sense ("hampered":
+the airships' run under a blockade, an event's mark on a house, the composer's warning; a shared word map split by its callers'
+sense); a sentence none of this settles a STOP for that sentence alone; FIRST one message with every printed site of the family
+(impaired, impair, impairs, impairment) by surface and sense, counted, in one table, then build without waiting; THE ARM a walk
+over the minted pages and the tests' own DOM finding no printed form on any surface, red at the base, with plants; the players'
+face the same word, nothing new printed on it; W3's commits listed by sha in STATE for the houses' and people's lanes.
+A ROUGH COUNT, NOT THE TABLE (e) ASKS: `git grep -i impair -- src` gives 1,153 lines, mostly identifiers and the status token; a
+quoted-or-JSX-text filter leaves about 115 candidate lines (domain/display 31, domain/worldPulse 18, domain/events 13,
+components/new 10, domain 8, pdf/lib 4, domain/compendium 4, data 4, generators 9, the rest 1 to 3 each). Two lists of my start
+file's NOT YOURS meet W3 (the Supply Chains tab and the supply program; the engine): the chair's message names the supply chains
+panel itself, so the successor builds there by that word and names each such file; the engine's own files (the worldPulse
+kernels) print through display callers, and a site there that must change is a STOP to the chair.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci` (`git fetch --deepen` if shallow). By name: `organicOneForm` and `organicDevices` 29; `sectionFoldKit`; the walker 9;
+   `organicSamples` RED BY DESIGN at this tip ("Via" is not minted; nothing else); the two ledger guards 32 (about 8.5 min);
+   `signing-red-set.mjs` EQUAL 268. `supplyLineWordSurfaces` passes only with a longer timeout on a 4-core container (STEP 1).
+2. Fetch the record; the chair's entries after 18:51 UTC naming this lane bind first (the chair signs the colon's pins and the
+   guards' PENDING lines on the minting's diff).
+3. W3 as the chair's 18:51 UTC message rules it: (e) the table first, sent; then the arm red at the base, the build in commits of
+   its own, plants; the pins and texts that move named.
+4. ONE MINTING over the colon, "Via" and W3: `UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js`, pushed
+   alone, with the proof by page (the scratch text proof below: every rule (1) label loses its colon and W3's words go back, and
+   the page equals the old as parsed) and the wrap check; against the base `988aa5c6c3` for the colon's counts (1,759 labels on 35
+   pages at the first minting, plus 150 "Via" on the economics pages) and the lines that wrap (ten at the first minting).
+5. THE PICTURES, pushed alone, at 1440 and 390, deviceScaleFactor 2, Chromium (`/opt/pw-browsers/chromium`): the colon's five
+   rows (a city person's opened card `look-people-city #dossier-npc-npc-veiled-0cc567f344fbf2a4`, a house's card
+   `look-institutions-city-a #dossier-institution-hired-blades`, the field list `look-history-city .lk-fields`, the register
+   `look-f1-overview-city .lk-situation`, a ledger entry `look-f2-economics-city .lk-ledger-flow:has(.lk-entry__label)`), old
+   (`988aa5c6c3`) beside new; and W3's (a chain card, a service row, a house tag, the flows' count, the compendium entry). Laid out
+   by the pictures seat's `compose.py` (`lane/dossier-look-ledger-pictures-2026-12-11`, `docs/chair/2026-12-11/eighteenth/
+   look-ledger-pictures/tools/`), its two side labels changed. THE SHA TO THE CHAIR AT ONCE.
+6. Then LOOK LEDGER 8's RESUME PLAN steps 3 to 6 as the chair ruled at 17:19 UTC (K7, "Also earned", their one minting, L's
+   pictures), unchanged.
+7. Scratch used and not on the lane, each described well enough to write again: the label inventory (every element a page's
+   sheets set in capitals, by selector, with its words and what follows); the text proof (`textproof.mjs`: per page, strip the
+   last colon of each rule (1) label in the new page, then compare with the old page node for node); the wrap check
+   (`wrapproof.cjs`: each label-carrying line's height and the page height, old beside new, at 1440 and 390); the element shots
+   (`colonshots.cjs`: open every enclosing fold, screenshot the element, both trees).
+
+# LOOK LEDGER 8 (the eighteenth chair; `git rev-parse HEAD` at seating: f42c3cc7f5e12f12b264d83e82dd7e296a7b67b8; seated 2026-12-12, the first clock read 16:47 UTC; this section written from 17:02 UTC; CLOSED `LOOK LEDGER 8 BUILT 0ff98235fa`, see CLOSE)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-8.txt` on the record (its first paragraph ends "written
+11:50 UTC on 2026-12-12)", checked; the record at fee4467e6e); COMMON-EIGHTEENTH read whole; LOOK LEDGER 7 below read whole; E-34
+whole, E-49 point 1 (c), E-80 point 8, E-101 point 10, E-105 point 6 (b) and (c), E-106 points 4 and 5, and the entries after
+the start file that name the look, the kit or this seat (E-107 point 6, E-113 point 6, E-115 point 8, E-116 point 4, E-117
+point 4, E-118 point 5, E-120 point 2). The seating message's three newer things held. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 16:47 to 16:58 UTC)
+The clone was shallow and stood on a4d91908b3: deepened, a strict ancestor of the tip with nothing ahead and a clean worktree;
+fetched by the explicit refspec, fast-forwarded --ff-only; HEAD equal to the expected tip letter for letter. `npm ci` exit 0;
+`supplyLineWordSurfaces`, `sectionFoldKit`, `verbHintPlace`, `ledgerLinkForm`, `organicSamples`, `lookOrder` 65 of 65;
+`economicsLedgerProves` and `resourcesLedgerProves` 32 of 32 (448 s); `signing-red-set.mjs` "RED 268 rows; LIST 268 rows."
+"EQUAL". THE REDS AT THE BASE, run by name: `negativeAssertionAnchor.walker` (1 test: the four files, nine sites, unit C below),
+`voiceMechanics` (2), `factLayers.walker` (1); named and not run here: LOOK LEDGER 7 STEP 1's second list and the golden master
+(the release line's own). No more reds than named. A CORRECTION: the first message to the chair gave the runs' end as 17:06 UTC,
+a time not read from the clock; they ended at 16:58 UTC.
+
+## UNIT C, THE CURE OF FOUR TEST FILES (E-101 point 10 (e); CONFIRMED, the commit is this section's own)
+The walker's rule (its head): a `not.toContain|not.toMatch|not.toHaveProperty` is anchored by the helper on its line or by
+`// anchored: <why>` on its own line or the one above, on one line. Each of the nine sites took the anchor it asks, in the form of
+W2's anchor (`e310e5833a`): a marker on the assertion's own line naming the positive it rests on. Where the test held no positive
+on the same subject (`lookOrder` (6) and (13), `supplyLineWord`'s source scan), one positive line was added above the site, the
+module's own export read from the same text (`compareNames`, `orderByGroup`, `supplyLineWord`). NO SITE SILENCED, STRUCK OR LISTED.
+| File | Sites | Anchor |
+|---|---|---|
+| `tests/design/lookOrder.test.js` | (6), (13) | a new positive: SOURCE holds `export function compareNames(` / `orderByGroup(`; the marker |
+| `tests/domain/supplyLineWord.test.js` | the closed list; the source scan | the two lines above (the word is one of the five); a new positive: `code` holds `export function supplyLineWord(` |
+| `tests/ui/organicInfoPill.test.jsx` | (9) twice; (11) | the pill's markup asserted above; the button's own rule asserted above |
+| `tests/ui/organicVerb.test.jsx` | the launch verb; the note | the whole launch verb asserted above; the note's own rule asserted above |
+RED AT THE BASE: the walker, its one test, on exactly these four files and nine sites. AT THE TIP: the walker and the four files
+63 of 63; eslint clean on the five files. PLANTS (each in the subject the anchored assertion reads; each taken out, the file's
+sha256 equal): C-P1 `lookOrder.js` asks `localeCompare` (`lookOrder` (6) red); C-P2 `supplyLineWord.js` calls `.indexOf(`
+(`supplyLineWord` (3) red); C-P3 `.lk-pill__press` takes a `min-height` (`organicInfoPill` (11) red); C-P4 `.lk-verb__note`
+takes a `border` (`organicVerb` (6) red). IN THE SAME COMMIT: `Devices.jsx :: SectionFold`'s comment now says the kit's sheet
+draws the marker (since K5), where it said the ledger's sheet did. A comment alone: no page moves.
+
+## UNIT K7, THE MEASURE (sent to the chair; nothing of K7 built)
+Taken in Chromium at 1440 and 390 over the minted pages of four lanes, read by name (`f42c3cc7f5` here, the houses' lane at
+`ff035b0a22`, the people's at `0bbf67c88e`, the frame's at `49691ff02d`), each page's sheets as minted, a candidate rule added as a
+style tag; scratch tools, not on the lane (a verb probe, a hit grid, a covered-points count by line fragments, full-page pictures
+compared pixel by pixel).
+| Place (a): a verb in a line of words | Pages | Line with verb / without, 1440 | 390 |
+|---|---|---|---|
+| Power, a row's lead (a `p`) | houses' 4 | 44 / 26.09 | 44 or 67.28 / 23.28 or 46.56 |
+| People, a row's lead (a `p`), 63 pins on the city | people's 2 | 44 / 26.09 | 44 to 90.56 / 23.28 to 69.84 |
+| Overview, the crisis line (a `p`, flex) | 6, on all four lanes | 57.88 / 53.03 | 91.23 / 65.84 |
+| People's head, "Reroll" (a `div`, flex) | people's 2 | 44.89 / 43.58 | 44.19 / 37.50 |
+(b) 718 verbs not in a paragraph (the bars, their menus, the frame's foot, the rail's lines and choices, the main verbs, People's
+head): under every candidate none changes its size or its x; only the overview foot's verbs move up by the crisis line's shrink.
+(c) PROPOSED: `p .lk-verb { min-height: 0; position: relative }` and a `::after` 2.75rem tall, centred, invisible. In a paragraph
+the verb's box is its words' height (18.13 px at 1440, 17.42 at 390). PIXELS, 412 pictures: exactly the 60 pictures of the pages
+holding a verb in a paragraph move (Power city 3170 to 3116 px; People city at 390 6617 to 5311); every other page identical
+(one frame picture, `look-frame-rail-under-thorp` at 390, differs on a plain repeat in 1 of 3 runs).
+(d) No two targets overlap: the densest list, People's 63 pins, stands at a pitch of at least 47.1 px (1440) and 44.3 (390).
+FOUND: a 44 px target over a 26 px line reaches about 9 px into the line below and covers parts of nearby controls.
+| Covered sample points (by line fragment) | Today | (c), width max(100%, 2.75rem) | NARROW, width 100% |
+|---|---|---|---|
+| Folds as minted: Power / People | 14 / 314 | 150 / 1,196 | 150 / 477 |
+| Every fold open: Power / People | 0 / 0 | 128 / 203 | 128 / 86 |
+| 9x9 grid over each verb's 44 px square, landing on it, 1440 / 390 | 62% / 59% | 100% / 100% | 62% / 60% |
+The narrow target is today's press target across (the verb's width, 44 px tall); narrowest verb "Pin", 19.28 px at 1440, 18.50
+at 390. Where narrow still covers more than today: Power's members' names under a lead line (0 to 12 or 30 points a page),
+the house name beside the verb (2 to 4, 1 to 8), People city at 390 the "Go to" links (223 to 342) and the secret marks (86 to
+126). Lifting the covered controls (`.lk-entry :is(a, button, [tabindex]):not(.lk-verb) { position: relative; z-index: 1 }`)
+cures Power but moves 60 more pictures (Institutions, People, the frame's rail pages) and does not reach People's open fold
+bodies: NOT PROPOSED, NOT BUILT.
+THE CHAIR'S LINE OF 17:10 UTC (read 17:11 UTC): the form of (c) accepted in principle; PEOPLE'S HEAD IS LEFT (a head, not a
+row's lead line: 1.3 px at 1440, 6.7 at 390); one more measure, the narrow variant, taken above and sent. The chair rules after
+the count: (c), the narrow variant, or (c) with the covered controls lifted.
+
+## "ALSO EARNED", THE MEASURE (sent to the chair; nothing built)
+By a scratch test (the guard's own births and faces; `revenuesOffTheLists` as printed today against `orderByName(..., (r) =>
+r.text)`): on the guard's table (124 pages) 4 print the line, "Transit trade" alone (f2-ledger-thorp-6, f2-ledger-village-1,
+both faces); over the census's 720 births and the fixture towns (1,444 pages) 24 print it, "Transit trade" or "Tolls, Transit
+trade", already A to Z. A TO Z MOVES NO PRINTED LINE ON ANY TOWN MEASURED (the table's order, Tolls, Transit trade, Market taxes,
+Medical care, is not A to Z; no town lists a pair it turns). Four surfaces print the list through the one function: the live
+tab, the twin, the print (`EconomicsTrade.jsx`), the Foundry journal. PROPOSED: the twin alone (`EconomicsLedger.jsx:322`). Files
+holding the line: the four sources; the guard's named order line (`economicsLedgerProves.test.jsx:181`, "... and "Also earned"
+as today"); the register; `tests/domain/display/revenuesOffTheLists.test.js` (unmoved); no minted page. THE STRIP ROW by
+`stripSites` on the draft: old `EconomicsLedger.jsx :: revenuesOffTheLists(s)` ("after-base: look-twin"), new
+`EconomicsLedger.jsx :: orderByName(revenuesOffTheLists(s), (r) => r.text)`, the same reason; no other row moves. The arm needs
+a hand-built record (E-34 condition 5); if the function's declared-facts gate refuses one, a STOP.
+
+## FOR THE OWNER
+Nothing a person sees has changed in this sitting (unit C is tests and a comment). K7, when built, makes a row whose lead line
+carries a verb ("Holds power", "Pin", "Open the Crisis tab") as tall as a row without one: Power's city page 54 px shorter,
+People's city page at phone width 1,306 px shorter.
+
+## FOR THE FAMILIES
+Unit C `0ff98235fae58b5a807a1e0d669be87f35c455b1` (tests and a comment; the four test files are this lane's). K7 not yet built:
+the houses' and the people's lanes still wait on its sha.
+
+## GUARANTEES
+No stored state, record, town, golden or picture taken again; no page minted; nothing under `supabase/` edited; the signing tool
+EQUAL, 268 and 268, at seating (unit C moves no row it reads); every arm has its plant.
+
+## CLOSE (written 17:18 UTC 2026-12-12): `LOOK LEDGER 8 BUILT 0ff98235fa` (step 1, unit C; K7 and "Also earned" MEASURED and sent, NOT BUILT, each waiting on the chair's line; the minting and L's pictures NOT STARTED)
+Closed at my line (250,000 by my own estimate, at about 220,000): K7's build (the rule, its arm, a plant a clause, the browser
+measure, the kit's tests, the pixel proof) cannot be pushed whole inside what is left.
+THE CHAIR'S RULINGS OF 17:19 UTC (received after this close, read 17:22 UTC; they bind the successor and supersede steps 2 to 4
+below where they differ): UNIT C ACCEPTED. K7 RULED: measure ONE VARIANT MORE inside the build, the narrow target ANCHORED TO THE
+BOTTOM OF ITS LINE (the verb's width, 44 px tall, reaching up into the row's own top space and not down), with the same columns
+as the narrow table above plus the points it covers in the row before (folds as minted and open); IF IT COVERS NO MORE THAN TODAY
+on both Power and People, folds as minted and open, BUILD IT; OTHERWISE BUILD THE NARROW VARIANT as measured and name in STATE
+where it covers more than today. Lifting other controls is NOT built in either case. Then the build as the start file gives it
+(the two lines in the kit's sheet alone, an arm red first, a plant a clause, the pixel proof, the sha to the chair at once),
+WITHOUT ASKING AGAIN. "ALSO EARNED" RULED AS PROPOSED: the twin alone orders the line A to Z by the helper; the live tab, the print
+and the journal keep theirs; the guard's order line changes its words; the arm a hand-built record (E-34 condition 5), red at the
+base, a plant restoring the table's order; the declared-facts gate refusing such a record is a STOP; the strip row signed by the
+chair when built (E-49 point 1 (c)). Then the one minting and L's pictures.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci` (`git fetch --deepen` if the clone is shallow). By name: `sectionFoldKit` (6), `verbHintPlace` (23),
+   `ledgerLinkForm` (3), `supplyLineWordSurfaces` (10), `organicSamples` with `lookOrder` (23 with 17 in lookOrder), the walker
+   with the four files of unit C (63 of 63), the two ledger guards (32, about 7.5 min); `signing-red-set.mjs` EQUAL on 268.
+   Reds at the base by name: STEP 1 above (`voiceMechanics` 2, `factLayers.walker` 1, LOOK LEDGER 7's second list, the golden
+   master); the negative-assertion walker is no longer red on this lane's files.
+2. Fetch the record; the chair's rulings after 17:10 UTC on K7 (which of (c), narrow, or (c) lifted) and on "Also earned" (the
+   twin alone; the strip row's signing) bind first.
+3. K7 as ruled: the rule in `src/styles/organicDevices.css` after the `.lk-verb` block and nowhere else; an arm laying the kit's
+   sheet as `tests/ui/sectionFoldKit.test.js` does (red at the base: no rule for a verb in a paragraph); a plant a clause (the
+   least height kept; no target; the target's height; the selector reaching a verb not in a paragraph); a real browser's measure
+   beside it (this section's numbers are the expectation: the lead 26.09 at 1440, 23.28 at 390; 718 verbs unmoved); the kit's
+   tests by name; the 37 pages of this lane minted again (`UPDATE_ORGANIC_SAMPLES=1 npx vitest run
+   tests/design/organicSamples.test.js`) with the pixel proof: only the six overview pages move here (the crisis line), every
+   other identical. ITS SHA TO THE CHAIR AT ONCE (the houses' lane and the people's wait on it).
+4. "Also earned" as ruled (the hand-built arm first; then the strip row in the register by the chair's signing).
+5. One minting for what K7 and "Also earned" move, pushed alone (the six overview pages; "Also earned" moves none).
+6. L's pictures, pushed alone: the link's three states (rest, pointer, focus) old beside new at 1440 and 390, in the app, the
+   town `f2-ledger-metropolis-0`, Economics, the Shadow economy's desk ("Underground network"); the pictures seat's tools on
+   `lane/dossier-look-ledger-pictures-2026-12-11`, read by name.
+7. Scratch used and not on the lane, each described above well enough to write again: the verb probe, the hit grid, the
+   covered-points count (sample points over each control's line fragments, with folds as minted and all opened), the full-page
+   pixel comparer (sharp, raw buffers), the "Also earned" scratch test (run by `npx vitest run --dir <scratch> <file>`).
+
+
+# LOOK LEDGER 7 (the eighteenth chair; `git rev-parse HEAD` at seating: 7feb45a223a4cdc954bd130f277aa16c5972f4fd; seated 06:36 UTC 2026-12-12; this section written from 07:55 UTC; CLOSED `LOOK LEDGER 7 BUILT 8487e71bf1`, see THE SECOND CLOSE)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-7.txt` on the record (its first paragraph ends "written
+06:23 UTC on 2026-12-12)", checked; the record at 1aa08df550); COMMON-EIGHTEENTH read whole; E-83 whole, E-85 point 2, E-87
+point 6 whole, E-89 point 4, E-92 point 4, E-93; the seating message's four newer things held. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 06:37 to 06:47 UTC)
+The clone was shallow and stale (a4d91908b); unshallowed, a4d91908b is an ancestor of the tip, fast-forward clean, HEAD equal to
+the expected tip. `npm ci` exit 0; `supplyLineWord`, `lookOrder`, `organicSamples` 40 of 40; `economicsLedgerProves` and
+`resourcesLedgerProves` 32 of 32 (392 s); `signing-red-set.mjs` EQUAL, 202 / 202 (06:47 UTC).
+THE REDS AT THE BASE, by name: `tests/copy/voiceMechanics.test.js` (2), `tests/lint/factLayers.walker.test.js` (1, the
+`ConfigurationPanel.jsx` row), and the golden master `tests/property/generatorGoldenMaster.test.js`, the release line's own
+(E-93), named and not taken. FOUND WHILE PROVING W2, ALSO RED AT THE BASE (the same 20 files run by name at 7feb45a2 in a
+worktree outside the tree, 35 tests): `printedTradeListsRoute`, `dossierPhoneFloorAllViews` (2), `pdfCureIncomeMixServed` (2),
+`phoneChromeFloor.census`, `deepCraftKillList` (2), `dossierDeviceCeilings`, `observedShapeReaders.walker` (4),
+`proseNumerics` (3), `proseWiringCensus.walker` (9), `styleShorthandLonghand.walker`, `writerReach.walker`,
+`dossierProseManifest` (3), `dossierWordsHold`, `safetyReaderBytes`, beside the two above. Not this lane's; not cured.
+
+## UNIT W2, THE OWNER'S WORD ON EVERY SURFACE (CONFIRMED; the commit is named in FOR THE FAMILIES)
+Every place of W0's table (1) calls the one function. No stored state, stored town or golden of a generated town changed.
+| Part | Place | What changed |
+|---|---|---|
+| (a) | `EconomicsTab.jsx` | `FLOW_STATUS.vulnerable` keeps its colours and loses its label; the chip prints `supplyLineWord(chain, town, { [state]: label }).word` for the shown chain (every other state its label of today). No line added or cut (the prose-numerics register keys this file by line). |
+| (a) | `economicsView.js`, `EconomicsLedger.jsx` | the twin's table loses `vulnerable`; its entry's word is the same call with the twin's words |
+| (a) | `SupplyChainsPanel.jsx` | `STATUS.vulnerable` loses its never-printed label; colour and dot stay |
+| (b) | `chainStateOnPage.js`, `crisisMarksOnPage.js` | `CHAIN_STATE_WORDS` loses `vulnerable`; the word through the function, read from the record the page is handed (the card's helper passes the town). The Foundry journal reads the same helper, so its row follows with no edit of its own |
+| (b) | `SupplyChainFlow.jsx` | rows stay colour only; the legend names the swatch by the words in use in the town, A to Z (none in use: no such swatch); a group's caption counts by word, A to Z, in lower case ("· 2 trade dependent · 1 strained") |
+| (c) | `domain/compendium/bandLadders.js` and its generated file | the old entry gives way to the five, A to Z, in the start file's words; the generated file made again by `npm run gen:compendium-data` (one line moved) |
+| (d) | `tabHelpers.js` | `computeChainSets` also keeps `vulnerableNeeds` (each item, the needs of severity vulnerable that put it in the set); `markWordOf(sets, ...names)` words a mark by `needsWord` (the first name holding needs first; "Strained" where the sets keep none) |
+| (d) | `InstitutionsTab.jsx`, `serviceComponents.jsx`, `ServicesTab.jsx`, `DossierSearchResults.jsx` | the house's tag reads the house's needs first; the Services row's pill the row's own needs first; the tab and the search hand the row the needs. The Services category counts print no word and do not change |
+The humaniser (`humanizeEngineTokens.js`) and its caller are NOT touched (R4). Nothing under `supabase/` is edited.
+THE ARMS: `tests/ui/supplyLineWordSurfaces.test.jsx`, on the guard's table (the two fixture towns and the sixty-birth corpus,
+each on the owner's page and the players' page stamped at rest, 124 pages). RED AT THE BASE: 8 of 9 (the other ladders' arm
+green by design; its plant reds it); at the tip 10 of 10 (the search's arm added after P12, below).
+| Plant (each taken out; the file's sha256 equal after every plant) | Red arms |
+|---|---|
+| P1 the tab's chip prints the old word | (1) tab and twin; (2) one word; (4) players |
+| P2 the print reads the word from no record | (2) one word |
+| P3 the readiness ladder takes a new word | (3) |
+| P4 the tab reads the word from no record | (2), (4) |
+| P5 the twin reads the word from no record | (2), (4) |
+| P6 the legend not A to Z | (2) the flow |
+| P7 a caption counts every line under one word | (2) the flow |
+| P8 the house tag prints the old word | (1) house mark, (1) search, (2) house mark |
+| P9 the Services row prints the old word | (1) house mark, (1) search |
+| P10 a mark ignores its needs | (2) house mark |
+| P11 the Compendium keeps the old entry | (1) Compendium |
+| P12 the search hands its row no needs | first none (the arm only looked for the old word); the arm then compared the search's words with the tabs' reading of the same needs, and P12 reds it |
+TEST LINES THAT MOVE WITH THE WORD (each word for word; for the chair's signing): `economicsSiegeAccessOnlyCard.test.jsx:47`
+(the chip list of a negative: "Vulnerable" gives way to the five words); `pageLaws/pageB.mjs:78` (the card head's pattern: the
+five words in its place); `pageLaws/law8.mjs:123,127,128` (a house's milder mark: "Trade dependent" or "Strained");
+`institutionsInverted.test.jsx:175,185,187` (hand-built sets that keep no need: "Strained"); `journalMarksCrisisRows.test.js:53`
+(the journal's row "*(vulnerable)*" reads "*(trade dependent)*"); `chainStateThreeSurfaces.test.jsx` (its model of the tab's
+word: a line's state by cause is the function's; the key list compares the keys that keep a word) and
+`pdf2ReadsTheTabs.test.jsx` (its `tabWord` the same, handed the town). Each was red at the change and is green after it.
+GATES BY NAME at the tip: every test file that names a changed file (227 files, 2,675 tests): the red set equals the base's
+by test name, plus the four files above until their lines moved, then 47 of 47; the twin's guard (see below); the page-law
+users `bar6PeopleLaw10`, `leftMarks`, `bar5FoodFacts`, `bar6MarksLaw8` 26 of 26; `presumptionClasses`, `presumedThings`,
+`supplyLineWord`, `supplyChainsPanelStatus`, `magicSupplyBlue`, `supplyChainFlowStatusParity` 87 of 87; eslint clean.
+TWO BASE REDS GREW BY THIS CHANGE, AS FIGURES THE WORD MOVES (FOR THE OWNER'S SIGNING): `dossierWordsHold` (192 rows at the
+base, 258 at the tip: the pages count words, and "Trade dependent", "On a substitute", "Feeder impaired" are two or three
+words where the old was one); `observedShapeReaders.walker` (its drift list of execution inputs, 4 at the base, 5 at the tip:
+the generated Compendium file, "lawful, and the shrink-only re-freeze absorbs it"). Neither is taken again here.
+THE PRINT'S BOXES (E-87 point 6 (g), the STOP's measure; a scratch tool, not on the lane, over the census's 720 births and the
+two sample towns, widths in the print's own font, Nunito, at the print's sizes): the worst group head is 330 pt of a 491 pt
+box (caption 250 pt, "10 chains · 3 impaired · 1 feeder impaired · 1 on a substitute · 2 trade dependent", r2r-metropolis-51):
+one line, no overflow. The worst legend label is 248 pt (all five words, r2r-metropolis-14); the legend is a wrapping row, and
+in 2 of the 722 towns its last swatch goes to a second line inside its box (the old row was 329 pt of 505). No overflow.
+
+## UNIT S, THE FROZEN TOWNS TAKEN AGAIN (the chair's ruling (b), received 08:17 UTC; E-32 point 4; CONFIRMED)
+`LOOK_SAMPLE_TOWNS=1 npx vitest run tests/design/organicSampleTowns.test.jsx` at `c1cbdd3e01` (08:17 UTC): the two frozen
+towns written again, nothing else. THE LIST, machine-made: `frozen-towns-list.md` beside this file, by
+`frozen-towns-list.mjs` (`node docs/chair/2026-12-04/fifteenth/dossier-look/frozen-towns-list.mjs c1cbdd3e01 <out>`), every
+moved leaf by its path, old beside new; the tool's own time stamp set aside; exit 0 (no leaf of neither class).
+| Town | Moved | Class W (the old word to one of the five) | Class S (stale at the lane's base) |
+|---|---|---|---|
+| `city.town.json` | 192 | 37: Economics owner 14, players 14, Institutions' tree 9 | 155: `printed.economics.players` 17; `printed.people.ownerTree` 138 |
+| `thorp.town.json` | 1 | 0 | 1: `printed.economics.players` 1 |
+The stored record and frame of each town are unmoved: only what the pages printed moved.
+CLASS S BY LABEL AND COUNT, with the commit the lane's log gives by the field: `printed.economics.players` (18 leaves, both
+towns: the players' income shares and their unit's words): `6761973cb` ("figures: a players' page says its shares are shares
+of the rows it lists"). `printed.people.ownerTree` (138 leaves, the city: the People page's entries in another order and
+seven goal sentences naming another person): the order, `143b8f1bc` ("look UNIT 4: the list on People takes its group
+labels"); the goal sentences, not found by the field's name in the log.
+THE PROOFS: `signing-red-set.mjs` after S prints exactly what it printed after W2 (NOT EQUAL by the word alone, as above; S
+moves no row); the size bound (`MAX_BYTES`, 400,000) unmoved, the towns at 161,357 and 19,857 bytes; the twin's guard
+`economicsLedgerProves` with `organicSampleTowns` and `organicLedgerTowns`, 27 of 27. THE PAGES THAT WILL MOVE AT THE
+MINTING (the samples' tool over these towns, measured in a scratch worktree): the index and fourteen pages,
+`look-economics-city`, `look-economics-players-city`, `look-economics-players-thorp`, `look-f1-economics-city`,
+`look-f2-economics-city`, `look-f2-economics-players-city`, `look-f3-economics-city`, `look-f3-economics-players-city`,
+`look-f3-institutions-city`, `look-institutions-city-a`, `-b`, `-c`, `look-f3-people-city`, `look-people-city`; each counted
+part by part at the minting.
+
+## THE MINTING (CONFIRMED, be633bcea503fd7860e5ca77a4040718ed4b2131, pushed alone; the chair told at 08:39 UTC)
+`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js` over the towns of S: the index and fourteen
+pages moved, as measured. After it: `organicSamples`, `lookOrder`, `organicSampleTowns` 25 of 25 (the drift guard green
+again); `signing-red-set.mjs` prints what it printed after W2. THE PROOF, PART BY PART (every changed markup token of each
+page, old against new, classed): `look-f2-economics-city`, `look-f2-economics-players-city`, `look-f3-economics-city`,
+`look-f3-economics-players-city`, `look-economics-city`, `look-f1-economics-city`: the word alone, 14 each (11 "Trade
+dependent", 1 "On a substitute", 2 "Strained"); `look-f3-institutions-city`, `look-institutions-city-a`, `-b`: the word
+alone, 9 each (8 "Trade dependent", 1 "Strained"); `look-institutions-city-c`: the same 9, and its key of the words on the
+page names two words where it named one; `look-economics-players-city`, `look-economics-players-thorp` (the earlier
+sample's two players' pages, minted again and not retired, E-32 point 4 (b)) and `look-f3-people-city`, `look-people-city`:
+the leaves of class S (and the city's players' page its one line in the word); the index: its notes on the players' pages.
+BY THE PIXEL (Chromium, both widths, 1440 and 390, old against new): the four F2 and F3 Economics pages 0 pixels differ
+(the flows fold is shut on the page); where the height holds (`look-economics-city` and `look-f1-economics-city` at 390,
+`look-f3-institutions-city` and `look-institutions-city-b` at both, `-a` at 1440) every differing pixel lies on a word's
+box, save `-a` at 1440, whose 3,800 lie on the words' own lines just right of them (the wider word moves what follows it);
+the two Economics pages at 1440 grow 46 and 47 pixels from the flows (a word wraps), `-a` at 390 and `-c` (its key) grow;
+the pages of class S grow or shrink by their own leaves.
+FOR THE OWNER, the two players' pages, by label: "Income Sources" with its table and its "%" column gives way to "Income
+Sources: shares of the income listed" with each share as "N%"; the shares' figures; on the city the sentence under them
+reads anew; the city's one line of a supply line's state now "On a substitute".
+
+## AFTER THE CLOSE: THE CHAIR'S ACCEPTANCE OF W2 (its message of 08:24 UTC, read 08:43 UTC)
+W2 read whole and ACCEPTED. (1) THE COMPENDIUM'S READING OF "Trade dependent", as the chair worded it, in a commit of its own
+(`21d721956f7bbefd5e663c9f629d126e731360ac`, 08:43 UTC): old "The chain runs on a good that is brought in. A closed road, a
+siege or a blockade would stop it."; new "... would impair it."; the generated file made again by its own command; the arm's
+line with it, word for word. The arms 10 of 10 and the 22 test files that name the generated file green but
+`observedShapeReaders.walker` (its four reds of the base, its drift list still 5). (2) THE SIGNING LIST AMENDED by the tool's
+own output, in a commit with STATE alone: the cause "the owner's word (W2, e7bfded5b6)" in the causes' table, 124 cells (58
+changed, 66 new); the 58 listed rows that read another figure replaced by their lines as the test prints them today, each moved
+out of its group into a group of its first causes "+ THE OWNER'S WORD" (the five groups they emptied stand at "(0 cells)");
+the 66 under "THE OWNER'S WORD" alone; each new sha taken by the guard's own door (`DOSSIER_WORDS_RECORD=1`) in a scratch
+worktree outside the tree at `21d721956f`, never committed. The red set has not moved since W2 (S, the minting and the
+reading's commit move no row). The two stored records stay red and unedited. THE TOOL'S LAST LINES (08:50 UTC): "RED 268
+rows; LIST 268 rows." "EQUAL". (3) THE DRIFT LIST of `observedShapeReaders.walker` (red at the base): W2's one addition, the
+generated Compendium file (4 inputs, 5); a freshness pin of the release line, never taken again by a lane.
+
+## THE LINE LIFTED (the chair's message of 08:51 UTC): work to 470,000 by my own estimate; the close above is lifted. K5, K6
+and unit L measured (nothing built), each sent to the chair:
+
+### UNIT K5, THE MEASURE (sent before 09:01 UTC; the "09:05" the message gives was not read from the clock)
+| Part | Found |
+|---|---|
+| (1) section folds on this lane | the Economics twin (5 on the city's owner page, 4 players', 3 thorp) and the Resources twin (no sample page); sample pages: the seven F2 and F3 Economics pages, 27 folds, all on the ledger's page; no other page |
+| (2) the ledger's six lines (`organicEconomicsLedger.css` 11 to 16, under `.lk-ledger-page`) | the rule above (1 px, ink-strong); the room (1.2rem above, 0.9rem below); the browser's marker hidden; the marker, shut and open (the small fold's two marks); the pointer; the 44 px target (min-height 2.75rem, margin 0) |
+| (3) other pages of this lane | none |
+| (4) the houses' bill (at 1c90ea6e57, in a scratch worktree, its kit sheet replaced by the draft) | Services at 1440 and 390: each category gains its rule, its room and its marker; the black band's top stands twice (the fold's rule just under the band's own edge, inset by the band's sides) and the band gains room inside; nothing else in the bill's sheet doubles; 45 of its pages move bytes |
+| (5) tests | `organicDevices.test.jsx` (the section fold's arm: its marker in the ledger's sheet and not in the kit's) reds and flips; 66 other kit tests green with the draft |
+| (6) a minting on this lane | 37 pages move bytes (each inlines the kit's sheet); pixels 74 of 74 identical at 1440 and 390 |
+
+### UNIT K6, THE MEASURE (sent before 09:01 UTC; the message's "09:10" was not read from the clock)
+No sample page of this lane draws a verb with a hint. On a scratch page with a sample page's own sheets (an 107-character
+hint, shown by focus): at 1440 the panel runs past the right edge by 67 px with the verb at the right edge; at 390 by 75
+(middle) and 206 (right); at 320 by 13 (left), 110 (middle), 206 (right). The panel is placed by the sheet alone; the "?" by a
+measure (`pillTipPlace`). Proposed: the Verb places its shown hint through the same measure, horizontal part, by two custom
+properties the sheet reads with today's values as fallbacks; nothing moves where it fits.
+
+### UNIT L, THE MEASURE (sent before 09:01 UTC; the message's "09:16" was not read from the clock)
+The two twins draw a name as a link in one place each, the desk paragraph through `MentionText` (`EconomicsLedger.jsx:87`,
+`ResourcesLedger.jsx:59`), in EntityLink's own default (gold, bold, a half-gold underline; the app's focus ring); the kit's
+anchors already take the look's form; no sample page draws such a link. The houses' branch hands `lookLink.js ::
+LOOK_LINK_STYLE` (sha256 49ae0a35724e52c2ba3f4d8d9c2da6cb7494b2912cb3a8079aa3a0ee7a1e5f5f at 1c90ea6e57) to EntityLink and
+InstitutionLink and mirrors `MentionText` in each twin.
+
+## THE CHAIR'S RULINGS OF 09:07 UTC (read 09:07 UTC)
+SIGNED: the signing list as amended for the owner's word, on `9c94d1c130`, by the eighteenth chair (E-100), on the owner's
+deferral (E-49 point 1 (c)), after its own run of the tool at that commit ("RED 268 rows; LIST 268 rows." "EQUAL"). The drift
+list of `observedShapeReaders` stays named as the release line's pin. `frozen-towns-list.md` stands as pushed. K5, K6 and L
+ruled as proposed; the black band's doubled top is the houses' lane's (the band is their own class,
+`organicServicesBill.css :: .lk-services-cat--criminal`), carried by the chair to that seat.
+
+## UNIT K5, BUILT (CONFIRMED, aae99dc7d2eff370d7f48bf9a42029963428dc65)
+The kit's sheet gains the six lines unscoped (after `.lk-sechead__text`, so the summary's margin 0 stands after the head's);
+the ledger's sheet loses them (its head note says so); the section fold's arm in `organicDevices.test.jsx` flips its anchor
+(old: present in the ledger's sheet, absent from the kit's; new: the reverse). The arm `tests/ui/sectionFoldKit.test.js`:
+RED AT THE BASE 6 of 6, at the tip 6 of 6; plants (each taken out, sha256 equal): K5-P1 the kit loses the rule and room ((1));
+K5-P2 a line put back in the ledger's sheet ((2)); K5-P3 the marker not the small fold's ((1), (3)); K5-P4 the summary before
+the head's rule ((1)). Gates by name: the kit's tests 73 of 73; the two ledger guards 32 of 32. PIXELS (the measure's run, the
+same rules): 37 pages that inline the kit's sheet, 74 of 74 identical at 1440 and 390. FOR THE HOUSES' LANE: with K5 picked,
+each Services category gains its rule, room and marker; the band's top doubles, theirs to answer.
+
+## UNIT K6, BUILT (CONFIRMED, 415250c7927efdd7e76c227d1886cafb5030c132)
+`Devices.jsx :: placeHint`, handed to a hinted verb's line (not the main verb's) on a pointer in and the focus in, sets
+`--lk-hint-width` (only where the window is narrower than the panel) and `--lk-hint-x` (only where the panel must move), by
+`pillTipPlace`; the sheet's shown hint reads `left: var(--lk-hint-x, 0)` and `max-width: var(--lk-hint-width, 18rem)`. The arm
+`tests/ui/verbHintPlace.test.jsx` (the measure's nine placements, by focus and by pointer, the layout handed to the elements):
+RED AT THE BASE 13 (the twelve placements that ran past an edge and the sheet's arm; the arms that nothing moves where it fits
+and that the main verb is not placed hold at the base by nature); at the tip 23 of 23; plants: K6-P1 not placed on focus
+((1) focus, 6); K6-P2 not placed on a pointer ((1) pointer, 6); K6-P3 an offset where it fits ((2), 3); K6-P4 the main verb
+placed ((3)); K6-P5 the sheet reads no offset ((4)); K6-P6 the width not held ((1) at 320, 6). A hint is hidden at rest: the
+pages' pixels at rest are proven at the minting.
+A STALE NOTE, NOT EDITED (optional follow-up): `Devices.jsx :: SectionFold`'s comment still says its marker is drawn by the
+ledger's sheet.
+
+## UNIT L, BUILT (CONFIRMED, 5e7e2a74a234774da7088d796fe32e746262334d)
+`src/design/organic/lookLink.js` created byte for byte as `lane/dossier-look-houses-2026-12-11` holds it: SHA256 BOTH
+49ae0a35724e52c2ba3f4d8d9c2da6cb7494b2912cb3a8079aa3a0ee7a1e5f5f (FOR THE JOINER: the two lanes' copies meet equal). Each twin
+(`EconomicsLedger.jsx`, `ResourcesLedger.jsx`) draws its desk paragraph through `LedgerMentions`, a mirror of `MentionText`
+(the same `linkMentions`) handing `LOOK_LINK_STYLE`; no kit, mention or link file edited. The arm
+`tests/ui/ledgerLinkForm.test.jsx`, under the app's providers (the entity index as OutputContainer provides it), every state
+of the guard's table, on both fixture towns and the two corpus births whose desk links a name (`f2-ledger-metropolis-0` and
+`-6`, "Underground network" in the Shadow economy's desk; the fixture towns' desks link none, and no players' page of these
+towns draws such a link): RED AT THE BASE (the form: gold, bold), at the tip 3 of 3; plants L-P1 the mirror hands no style
+((1)); L-P2 the mirror links no name ((1), (2)); L-P3 the form in the old gold ((1)); L-P4 an outline of its own ((1) the
+ring). No town of the table draws a Resources link, so the Resources mirror is held by (2) and the guards alone. Gates: the
+two ledger guards (the pattern guard) with the walkers that read the twins and the raw colour pin, 188 of 189, the one red
+below. NOT DONE: the link's three states as pictures (resume plan).
+A BASE RED NOT NAMED BEFORE: `tests/lint/negativeAssertionAnchor.walker.test.js` reds at 7feb45a2 on four older files
+(`lookOrder` 2, `supplyLineWord` 2, `organicInfoPill` 3, `organicVerb` 2). W2's search arm had added one site; anchored in
+its own commit `e310e5833a`, the walker is back to the base's four.
+
+## THE SECOND MINTING (CONFIRMED, 8487e71bf1c75c9be38194651ab8346d6953291e, pages alone)
+K5 and K6 change the kit's sheet, which 37 pages inline: the samples' tool moved those 37 and nothing else. PIXELS, old (at
+`5e7e2a74a2`) against new, at 1440 and 390: 74 of 74 identical. `organicSamples` and `lookOrder` 23 of 23 after it.
+
+## FOR THE OWNER (W2; what a person reads)
+| Surface | Printed | Prints now |
+|---|---|---|
+| Economics, a supply line's chip (both faces) | "Vulnerable" | "Trade dependent", "On a substitute", "Feeder impaired", "Feeder missing" or "Strained", by the line's cause; every other chip as before |
+| The proving twin of Economics | the same | the same, through the same function |
+| The print: a chain card | "Vulnerable" | the same five words |
+| The print: the flow's legend | a swatch "Vulnerable" | that swatch named by the words in use in the town, A to Z ("Strained / Trade dependent"); none in use, no such swatch |
+| The print: a group's caption | "· 3 vulnerable" | "· 2 trade dependent · 1 strained" |
+| The Foundry journal's chain row | "*(vulnerable)*" | "*(trade dependent)*" and the others, in lower case |
+| The Compendium, Chain Status | one entry "Vulnerable: The chain still runs, but under stress; a shock would bite." | five entries, A to Z, in the start file's words |
+| Institutions, a house's tag; Services, a row's pill; the search's card and row | "Vulnerable" | "Trade dependent", or "Strained" where the house wants a ley line |
+THE SAMPLE CITY'S FOURTEEN LINES: eleven "Trade dependent", one "On a substitute", two "Strained". THE OLD WORD STAYS, as told
+to the owner at 03:45 UTC, on defence readiness, the settlement's stability and the government's stability. NOT CURED (named in
+LOOK LEDGER 6): the 265 ley-line lines carry the record's sentence "Dependent on trade routes. ..." beside "Strained" on
+Services' impaired rows and in the search; eight of the city's fourteen cards carry a word no line of the card explains.
+
+## THE SIGNING TOOL AFTER W2: NOT EQUAL, BY THE WORD ALONE (08:04 UTC)
+`signing-red-set.mjs` at `e7bfded5b6`: RED 268 rows, LIST 202 rows, NOT EQUAL. The device counter's rows did not move; every
+moved row is a words row of the guard `dossierWordsHold` on Economics, Institutions or Services: 58 rows of the list now read
+another figure, and 124 rows stand red in their place (Economics 52, Institutions 36, Services 36). THE PROOF THAT NOTHING
+MOVED BUT THE STATE'S WORD (a scratch test, not on the lane): the guard's own 18 towns, its four page states and the three
+tabs, every text node and reader attribute dumped in order at the base (a worktree outside the tree) and at `e7bfded5b6`:
+216 cells, 124 moved, the same node count in each, and every differing node is "Vulnerable" with one of the five words in
+its place and nothing else: Economics 244 "Trade dependent", 68 "Strained", 56 "On a substitute", 4 "Feeder impaired";
+Institutions 388 "Trade dependent", 28 "Strained"; Services 664 "Trade dependent", 76 "Strained". The list is the owner's
+(SIGNING-LIST-AFTER-THE-JOIN.md); it goes to the chair for its signing (E-49 point 1 (c)), and is not taken again here.
+
+## FOR THE OWNER'S SIGNING (the figures sent to the chair at about 08:13 UTC, in one message; none taken again on the lane)
+A CORRECTION: the message and this heading first said 08:20 UTC, a time not read from the clock; `date -u` read 08:13 UTC
+at the commit that followed it.
+Taken in a scratch worktree outside the tree at `ca3e842c9f`, by each file's own tool:
+| File | Tool | Old beside new |
+|---|---|---|
+| `look-f2-economics-city`, `look-f2-economics-players-city`, `look-f3-economics-city`, `look-f3-economics-players-city` | `UPDATE_ORGANIC_SAMPLES=1` over `organicSamples.test.js` (alone) | 14 "Vulnerable" on each page become 11 "Trade dependent", 1 "On a substitute", 2 "Strained"; a token diff of each page finds nothing else; every other page does not move |
+| the signing list (the guard `dossierWordsHold`) | `signing-red-set.mjs` | 58 listed rows read another figure; 124 rows red in their place; proven word-only (above) |
+| `observedShapeReaders.walker` drift list (red at the base) | none | 4 entries, 5 with the generated Compendium file |
+| the test lines | by hand, in W2's commit | the seven files named in W2 above |
+STOP ON ONE ROW (sent with the figures): `city.town.json` by `LOOK_SAMPLE_TOWNS=1` moves the 37 words expected (28 on
+Economics, 9 house marks) AND 155 other leaves (the players' income shares and "% of the income listed", stale at the base),
+and `thorp.town.json` 1 other leaf. That is LOOK LEDGER 3's stale-towns unit, not this sitting's. Until it is re-taken the
+three pages drawn from the frozen words (`look-economics-city`, `look-economics-players-city`, `look-f1-economics-city`) and
+the four Institutions pages (`look-f3-institutions-city`, `look-institutions-city-a`, `-b`, `-c`) keep "Vulnerable". Asked
+of the chair: (a) leave it for that unit (proposed), or (b) re-take it now with its 156 stale leaves signed too.
+THE SAMPLES' DRIFT GUARD (`organicSamples.test.js`, "each committed fixture is byte-identical") stands red at `e7bfded5b6`
+on the four pages by design until the minting; the towns' guard is green.
+
+## FOR THE FAMILIES
+| Unit | Commits | Pick |
+|---|---|---|
+| W1, the state's word | 2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a, then 2ae3ae61a2e7787eedc8b3f7055015895b049cde | as LOOK LEDGER 6 gives it |
+| W2, every surface | e7bfded5b617a71dc1dcbb492e4497e7b1d26077, after W1's two | `git cherry-pick 2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a 2ae3ae61a2e7787eedc8b3f7055015895b049cde e7bfded5b617a71dc1dcbb492e4497e7b1d26077` |
+The houses' lane: W2 holds the live Institutions and Services tabs' mark (`tabHelpers.js :: markWordOf`), which their twins
+follow.
+
+## FOR THE FAMILIES (the picks, in order)
+After W1's two: W2 `e7bfded5b617a71dc1dcbb492e4497e7b1d26077`; S `b6686529ec49a996510bc1ce46ef5224c7051b2a` (the towns
+and the list, with STATE); the minting `be633bcea503fd7860e5ca77a4040718ed4b2131` (pages alone). A family that holds its own
+frozen towns picks W2 alone, with the reading `21d721956f7bbefd5e663c9f629d126e731360ac` and W2's anchor
+`e310e5833adc9086ee23c1d75f83bf9a0fa55fc8`. THE KIT, each picked alone at a family's next minting: K5
+`aae99dc7d2eff370d7f48bf9a42029963428dc65`; K6 `415250c7927efdd7e76c227d1886cafb5030c132`; unit L
+`5e7e2a74a234774da7088d796fe32e746262334d` (the houses' lane holds `lookLink.js` already, equal by sha256).
+
+## GUARANTEES
+(i) No stored state, record, stored town or golden of a generated town moved (S took the look's own frozen fixtures
+again, E-32 point 4: their records and frames are unmoved). (ii) `signing-red-set.mjs` EQUAL, 202 / 202, at
+seating; after W2 NOT EQUAL by the word alone (above), for the chair's signing. (iii) No sentence added to a card; the record's need sentence untouched; the humaniser and its
+caller untouched; nothing under `supabase/` edited. (iv) Every arm has a plant that reds it. (v) No new stored setting.
+
+## THE SECOND CLOSE (written 09:38 UTC 2026-12-12): `LOOK LEDGER 7 BUILT 8487e71bf1` (step 1, W2, S, the minting, the reading, the signing list, K5, K6, unit L, the second minting; "Also earned" and L's pictures NOT STARTED)
+Closed at my lifted line (470,000 by my own estimate, at about 455,000).
+RESUME PLAN (a successor starts here alone; it supersedes the first close's):
+1. `npm ci` (`git fetch --unshallow` if the clone is shallow). By name: `supplyLineWordSurfaces` (10), `sectionFoldKit` (6),
+   `verbHintPlace` (23), `ledgerLinkForm` (3), `organicSamples` with `lookOrder` (23), `economicsLedgerProves` and
+   `resourcesLedgerProves` (32, about 6.5 min); `signing-red-set.mjs` ends EQUAL on 268 rows (signed, E-100). Reds at the
+   base by name: STEP 1 above, plus the negative-assertion walker's four files (UNIT L above).
+2. Fetch the record; the chair's entries after E-100 that name the look, the word, the kit or this seat bind first.
+3. UNIT L'S PICTURES, pushed alone: the link's three states (rest, pointer, focus) old beside new at 1440 and 390, in the app
+   as the pictures seat took them (its tools on `lane/dossier-look-ledger-pictures-2026-12-11`, read by name); the town
+   `f2-ledger-metropolis-0`, Economics, the Shadow economy's desk ("Underground network").
+4. "ALSO EARNED", as `START-LOOK-LEDGER-6.txt` words it: MEASURE FIRST and send the measure to the chair; build nothing before
+   the chair's line (the chair's ruling of 09:07 UTC, point 6).
+5. Scratch used and not on the lane (each described above well enough to write again): the census of the print's boxes, the
+   word proof over the guard's cells, the pixel tools, the plant runner.
+
+## CLOSE (written 08:40 UTC 2026-12-12): `LOOK LEDGER 7 BUILT be633bcea5` (step 1, W2, S and the minting; K5, K6, unit L and "Also earned" NOT STARTED)
+Closed at my line (300,000 by my own estimate, at about 290,000) after the minting (the two small units the chair's acceptance ordered were done after it, above), because K5 cannot be measured, built and
+pushed whole inside what is left.
+OWED TO THE CHAIR'S SIGNING (sent 08:13 and 08:39 UTC): the four pages' words; the signing list (58 rows to 124, by the word
+alone); the drift list of `observedShapeReaders` (4 to 5); the test lines of W2; and, with the minting, the pages of S.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci` (the clone may be shallow: `git fetch --unshallow`). By name: `tests/ui/supplyLineWordSurfaces.test.jsx` (10,
+   about 90 s), `tests/domain/supplyLineWord.test.js` (17), `tests/design/organicSamples.test.js` with `lookOrder` and
+   `organicSampleTowns` (25), `tests/ui/economicsLedgerProves.test.jsx` (about 6.5 min); `signing-red-set.mjs` reads NOT
+   EQUAL by the word alone (above) until the chair signs the list; after a signing, it must read EQUAL against the list as
+   signed. Reds at the base by name: STEP 1 above (the golden master the release line's own).
+2. Fetch the record; the chair's entries after E-98 that name the look, the word, the kit or this seat bind first (the
+   signing of W2's figures above among them).
+3. UNIT K5, then K6, then unit L, each as `prompts/START-LOOK-LEDGER-5.txt` words it, measure first; each kit commit's sha to
+   the chair at once (the houses' lane and the frame's wait on K5 and K6); then ONE minting for the three with the proof that
+   nothing moved but what they name (THE MINTING above is the method: the token classes, then the pixels against the words'
+   boxes, `frozen-towns-list.mjs` for any town).
+4. "Also earned" last, as `START-LOOK-LEDGER-6.txt` words it (the presumed-things register's strip row to the chair before
+   that commit).
+5. Scratch used here and not on the lane: the census of the print's boxes, the word proof over the guard's cells, the pixel
+   tool; each is described in this section well enough to write again.
+
+# LOOK LEDGER 6 (the eighteenth chair; `git rev-parse HEAD` at seating: 4627b7bdfc641bb1126ac239e176b6792c07a6be; seated 04:38 UTC 2026-12-12; this section written from 04:55 UTC; W1 written 05:57 UTC; CLOSED `LOOK LEDGER 6 BUILT 2ae3ae61a2`, see CLOSE)
+Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-6.txt` on the record (its first paragraph ends "written
+04:32 UTC on 2026-12-12, in place of the file of 04:05 UTC, which no seat was given", checked; the record at 071d8cc5df);
+COMMON-EIGHTEENTH read whole; E-83 and E-85 point 2 read whole, E-49 point 1 (c) and E-34; the seating message's five newer
+things held. CONFIRMED = run here.
+
+## STEP 1 (CONFIRMED, 04:38 to 04:50 UTC)
+`npm ci` (exit 0); `signing-red-set.mjs` EQUAL, 202 / 202 (04:41 UTC); `lookOrder` and `organicSamples` 23 of 23;
+`economicsLedgerProves` and `resourcesLedgerProves` 32 of 32 (04:42 to 04:49 UTC).
+
+## UNIT W0, THE MEASURE (CONFIRMED, 04:40 to 04:53 UTC; sent to the chair at 04:53 UTC; nothing built before it)
+The census: the 720 towns of the measure's tool (`birth-corpus.mjs`, run from an untracked copy, 102.9 s) and the look's two
+sample towns. The classes by a scratch tool that reads the code's own two lists from the source text (not on the lane).
+
+### (1) Every place under `src` that prints a supply line's state as a word, or a word derived from it
+| Place | File and line | Reads | Its word comes from |
+|---|---|---|---|
+| Economics tab, the flow card's chip | `src/components/new/tabs/EconomicsTab.jsx:86` (`FLOW_STATUS`), used at :156 | the state as a crisis leaves it (`chainAsShown`, then `chainCardUnderSiege`) | its own table (copy 1) |
+| Economics tab, the counts and the filter | `EconomicsTab.jsx:120-138` | the same | no word: "Issues (n)" counts impaired and vulnerable; the head counts active and impaired. Nothing to change |
+| Economics' twin | `src/components/organic/proving/economicsView.js:53` (`FLOW_STATUS_WORDS`), drawn at `EconomicsLedger.jsx:218`; its counts and filter `economicsView.js:132-155` | the same reader | its own table (copy 2); the counts print no word |
+| The supply panel, and the Compendium's chain manager that draws its row | `src/components/new/SupplyChainsPanel.jsx:25` (`STATUS`), `getStatus` :36; `src/components/compendium/SupplyChainsManager.jsx:22` | the stored state | PRINTS NO WORD: colour and the dot (◐) only; the table's `label` is never drawn |
+| The print, a chain card | `src/pdf/sections/Services.jsx:245` through `src/pdf/lib/chainStateOnPage.js:20` (`CHAIN_STATE_WORDS`) and `src/pdf/lib/crisisMarksOnPage.js` | the state as a crisis leaves it (the tab's reader) | its own table (copy 3) |
+| The print, the flow | `src/pdf/sections/SupplyChainFlow.jsx:37` (`STATUS`): the row draws colour only; the legend prints "Vulnerable" (:193); a group's caption prints " · N vulnerable" (:228) | the tab's shown state (`chainCardOnPage`) | its own table (a fourth, unprinted labels) and two literals |
+| The humaniser, on the criminal economy's chips | `src/domain/display/humanizeEngineTokens.js:229` (`supplyChainStatus`), printed at `EconomicsTab.jsx:689` and `EconomicsLedger.jsx:342` | the stored state | its own table. No criminal line stores the state in the census |
+| The Compendium's reading of a chain's state | `src/domain/compendium/bandLadders.js:92` (`CHAIN_STATUS_LEVELS`), made into `src/domain/compendium/generated/compendiumData.generated.js:73` | none (a reference ladder) | its own entry |
+| A house's mark: Institutions' tag, the Services row's pill and its category counts, the search's hits | `InstitutionsTab.jsx:192` (`statusOf`); `serviceComponents.jsx:75`; `ServicesTab.jsx:174-182`; `DossierSearchResults.jsx:94` | NOT a line's state: the house's trade need (`tabHelpers.js :: computeChainSets`, `tradeDependencies[].severity === 'vulnerable'`, less a need met by magical trade, a siege or an isolated road) | literals |
+| The print's Institutions tag | `src/pdf/sections/Institutions.jsx:149` | a house's stored `status`, which no birth writes | a literal; never printed in the census |
+The chair's three copies stand (tab, twin, print) and one reader of the state as a crisis leaves it (`domain/display/chainStateShown.js`).
+Besides them: the panel's and the print flow's tables (colour only), the print's legend and caption, the humaniser, the
+Compendium's entry, and the house mark, which is set by a house's need and not by a line.
+
+### (2) Sentences under `src` that use the word of a supply line as prose (NOT changed in this unit)
+| File and line | The sentence | Note |
+|---|---|---|
+| `src/components/compendium/CatalogTabs.jsx:121` | "Each trade dependency is graded vulnerable (it leans on open trade routes, so a siege or blockade would impair it) or critical" | the Compendium's Exports & Imports card |
+| `src/domain/state/deriveSystemState.js:340` | "N vulnerable supply chains" | counts spent or substitute grounds; reworded before print (`systemStateLinesShown.js:60`) |
+| `src/generators/economy/viability.js:552` | "... Standard for this trade route: vulnerability if supply is disrupted." | counts the houses' needs of severity vulnerable |
+| `viability.js:242`, `src/domain/display/incomeOrdinaryLines.js:22`, `src/domain/display/exportPosture.js:23` | "Vulnerable to supply disruption", "this income stream is vulnerable to supply disruption", "Exports exist but trade routes are vulnerable" | borderline: craft supply, an income line, the export posture |
+THE HOUSE'S NEED SENTENCE, NAMED APART: "Dependent on trade routes. Siege, road closure, or blockade would impair operations."
+is a literal of `src/generators/economy/economicState.js:673` (the need's `impact`, for severity vulnerable), handed on to
+`activeChains[].dependency.impact` (`computeActiveChains.js:430`), a trace reason (`steps/generateEconomy.js:417`) and the
+houses' reasons (`tabHelpers.js:37`). PRINTED by `src/components/new/serviceComponents.jsx:115,120` (after "Needs
+{resource}.", cut to 70 characters, only on a row marked impaired or reduced), grouped once by `ServicesTab.jsx:236-240`, and
+in the search (`DossierSearchResults.jsx:60,94`). Reworded and not printed by `domain/display/chainNeedShown.js`. CLASS (a3):
+265 of the census's 273 (a3) lines carry it, both of the sample city's two.
+
+### (3) The other ladders that print the same word (NOT touched)
+| Ladder | Its table | Printed by |
+|---|---|---|
+| Defence readiness | `src/data/bandLadders.js:37-43` (`READINESS_BANDS`), written to `defenseProfile.readiness.label` by `defenseGenerator.js:682-686`; literals `rulingStructure.js:722`, `fortuneLaw.js:139-141` | DefenseTab, OverviewTab, SummaryTab, the print's Defence |
+| Settlement stability (system state) | `src/domain/state/bands.js:33` (`bandFor`, `BAND_HINT`) | SystemStateBar, the print's snapshot, the Compendium's stability ladder, the library's signals |
+| Governance stability | literals `governanceNarrative.js:284,336`, classed by `labelBands.js:84` (`STABILITY_BANDS`) | the print's Power and Overview, SummaryTab |
+THE PROOF: `bandLadders.js`, `state/bands.js` and `labelBands.js` import nothing; none of the line-word tables of (1) imports
+any of them (the one shared import, `labelBands.js`, is its complexity labels, not `STABILITY_BANDS`).
+
+### (4) The causes, counted (exclusive, in the start file's precedence)
+What cannot be carried: `ABSTRACT_IMPORTS`, a LOCAL CONST inside `deriveImportsFromChains`
+(`src/generators/computeActiveChains.js:991`), not exported. Its words: "Magical ley lines", "Ley line access", "Arcane energy",
+"Planar energy", "Divine favor", "Spiritual energy" (and, as access to trade: "Trade access", "Trade access + grain",
+"Trade access + commodities", "Trade access + harbour", "Trade route access").
+| Class | Census (720) | Sample city | The words it gathers |
+|---|---|---|---|
+| (a1) a need, its good on the import list | 1,245 | 5 | Grain, Iron, Iron + fuel, Iron + grain, Paper materials, Luxury materials, Precious metals, Stone, Medicinal herbs + supplies, Paper + knowledge sources, and nine more |
+| (a2) access to trade itself | 118 | 3 | Capital + trade access 71, Trade access + grain 25, Trade access + harbour 15, + commodities 4, Trade access 3 |
+| (a3) cannot be carried, not had | 273 | 2 | Magical ley lines, all 273 (265 carry the house's trade sentence, 8 the magical trade one) |
+| (a4) carried, on no import list | 361 (346 on a list at its cap of ten or more) | 1 | Metal ore + fuel 74, Grain 71, Iron + fuel 53, Stone 42, Iron + grain 29, and eight more |
+| (b) a missing feeder, its good brought in | 434 | 2 (Fortifications; Leather & Hides) | |
+| (c) a missing feeder, its good not brought in | 26 | 0 | |
+| (d) a substitute ground | 512 | 1 (Leatherworking & Cordwaining) | |
+| (e) held up by magic | 304: food 183, healing 66, extraction 38, timber 17 | 0 | every one a spent ground lifted from Impaired by part-recovery (food, timber, extraction), or a healing line lifted from Impaired by divine or alchemical healing (4 of them under a critical need) |
+| (f) a feeder in trouble | 179: feeder impaired 26; feeder itself (a1) 90, (a4) 3, (b) 29, (c) 6, (d) 2, (e) 4, (g) 19 | 0 | |
+| (g) lowered by the code's own table | 46 | 0 | |
+| (h) none | 0 | 0 | |
+| TOTAL | 3,498 of 3,498 lines storing the state (77 hold two causes: a need and magic 56, a need and a substitute 21) | 14 of 14 | |
+BY THE RULING'S WORDS (several causes: trade, a substitute, the feeder's words, then (a3)): census Trade dependent 2,280, On a
+substitute 514, Feeder impaired 91, Feeder missing 32, Strained 273, (e) 308 for the chair's word. THE SAMPLE CITY: 11 Trade
+dependent, 1 On a substitute, 2 Strained: the chair's reading holds, line by line. The look thorp holds no line.
+THE HOUSES' MARK, counted apart (a need of severity vulnerable, not magical, no siege, no isolated road): census 3,967 needs
+that can be carried or are access, 304 ley lines; the sample city 8 and 1.
+
+### (5) What holds the printed word (the list for the chair's signing)
+| File | Rows | Taken by |
+|---|---|---|
+| `src/components/organic/samples/towns/city.town.json` | 28 (printed Economics, owner 14, players 14) | `LOOK_SAMPLE_TOWNS=1` over `tests/design/organicSampleTowns.test.jsx` |
+| `docs/samples/organic-craft/look-economics-city.html`, `look-economics-players-city.html`, `look-f1-economics-city.html` | 14 each (from the frozen words above) | `UPDATE_ORGANIC_SAMPLES=1` over `tests/design/organicSamples.test.js` |
+| `look-f2-economics-city.html`, `look-f2-economics-players-city.html`, `look-f3-economics-city.html`, `look-f3-economics-players-city.html` | 14 each (from `city.ledger.json` through the twin's table) | the same |
+| `tests/components/economicsSiegeAccessOnlyCard.test.jsx:47` | 1 (a list of chip words in a negative assertion) | by hand, a test |
+| `tests/helpers/pageLaws/pageB.mjs:78` | 1 (the chain card's head pattern) | by hand, a test helper |
+| comments or messages only: `supplyChainsPanelStatus.test.jsx`, `supplyChainFlowStatusParity.test.js`, `pdfCureShortChainsShown.test.jsx`, `chainCardTruth.test.js` | | |
+| `supabase/functions/_shared/aiCharterBundle.js:13415`, `aiOutputSchemaBundle.js:13413` (the humaniser's table, bundled) | 1 each | NOT EDITED: a row for the owner's checklist; each pinned to its source by a freshness test |
+No golden, snapshot, ceiling, baseline or manifest holds the line's word. The house mark's word is held by the Institutions
+sample pages and several tests: it changes only on the chair's ruling of R3 below.
+
+### (6) The players' face
+Measured and sent to the chair by message (04:54 UTC).
+
+### The rulings asked (in the message of 04:53 UTC)
+(e) the magic lines' word (suggested "Strained"); R1 the closed list is a local const (hoist and export it in W1's commit,
+output-neutral, or not); R2 (g) and (h) differ only by a sentence (suggested: (g) by the code's own `CHAIN_DEPS`, else
+"Strained"); R3 the house mark is set by a need, not a line (suggested: W1 words a need too); R4 the humaniser feeds two
+pinned edge bundles (suggested: its table untouched, its caller calls the function); R5 the print's legend and caption.
+
+## THE CHAIR'S RULING OF W0 (received 04:59 UTC by message; E-87 point 6 on the record)
+The census and the classes accepted; five words; (e), (a3) and (h) print "Strained"; R1 allowed as two commits (the move
+alone, then the function); R2 (g) by `CHAIN_DEPS`; R3 the house mark by its needs; R4 the humaniser's table and its caller
+untouched (no line on that caller's path stores the state; the two edge bundles and their freshness pins do not move); R5
+the print's legend and caption by the words in use; the words A to Z where they stand together; the prose not changed.
+THE WORD ON A PLAYERS' PAGE IS MADE FROM THE RECORD THAT PAGE IS HANDED AND FROM NOTHING ELSE; the players' face was
+measured, sent to the chair and ruled.
+
+## THE STOP AT W1a AND ITS RULING (stop sent 05:16 UTC; ruled by message, received about 05:29 UTC)
+The first shape (the three tables whole, the eleven labels as a union of two named sets) was output-neutral and red on two
+shrink-only walkers green at the base: `presumedThings` arm 1 (the harbour label moved; its banked row went stale) and
+`presumptionClasses` (five new lines). Committed nothing. RULED: move only what the word's function reads. The five
+labels of access to trade stay in the generator to the byte; the module holds the six things that cannot be carried,
+`UPSTREAM_IMPORT_LABELS` and `CHAIN_DEPS`; `presumptionClasses` admits the module's pool by its own form, one declaration.
+
+## UNIT W1a, THE MOVE (CONFIRMED, 2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a)
+Adds `src/data/supplyLineTables.js` (imports nothing; sha256 8efe5822c26c3790225d129a18a614d413d4545643cc54ac3d98ebc33a342573):
+`CHAIN_DEPS` and `UPSTREAM_IMPORT_LABELS` word for word (frozen), and `NOT_CARRIED_NEEDS`, the six. `computeActiveChains.js`
+imports the three and builds its `ABSTRACT_IMPORTS` in place from the six and its own five labels, the harbour line
+unchanged to the byte. `tests/lint/presumptionClasses.shared.mjs` and its walker's pin gain one line each.
+THE PROOF: the 720 births by the measure's tool (an untracked copy, deleted after) hash
+151dca8fd4526cc7c990484b7b19ae53aaacd2e21acd59be99bbafed7a085573 before and after, equal (a measure, in no gate); the 18
+test files that import the generator, 160 of 160; the walkers `presumedThings` (untouched, green), `presumptionClasses`
+(its one declaration), `chainPrintSites`, `tradeListWriters`, `institutionRegistry`, `copyCorruption`,
+`partyPlacingLines`, `stepPresentationEngineFence`, 104 of 104; `node scripts/presumed-things-door.mjs --check` exit 0;
+`node scripts/presumption-classes-door.mjs --check` exit 0; eslint clean; `signing-red-set.mjs` EQUAL, 202 / 202.
+`scripts/boot-smoke.mjs` not run here (it needs a built `dist/`; the module imports nothing).
+THE DECLARATION, old beside new (`tests/lint/presumptionClasses.walker.test.js`, the pinned list of `RECORD_FACT_POOLS`):
+old, seven lines ending `'src/data/economicData.js :: TRADE_DEPENDENCY_NEEDS :: resource,goods',` then
+`'src/generators/structuralValidator.js :: FUNDED_EMBATTLED :: office',`; new, the same with one line between those two:
+`'src/data/supplyLineTables.js :: UPSTREAM_IMPORT_LABELS :: goods,resource',`. In the shared file, beside
+`TRADE_DEPENDENCY_NEEDS`'s: `{ file: 'src/data/supplyLineTables.js', pool: 'UPSTREAM_IMPORT_LABELS', classes: ['goods',
+'resource'], reason: 'the good a line buys where its feeder is missing: a want and no presence' }`. Its register and its
+ceiling do not move.
+THE LINE IN `houseKinds.js`, its mechanism: the walker folds a text over every file that holds it, each class taking the best
+status any occurrence earns; at the base "Raw hides and animal products" stood also in `computeActiveChains.js`, one of the
+walker's bound files (`BOUND_FILES`), so `houseKinds.js`'s copy took that line's "bound" answer, and the move left the text in
+no bound file; the declaration gives the module's occurrence the status "record", and the fold answers `houseKinds.js` again
+by the same rule (green, `houseKinds.js` not edited).
+Red at the base and not this lane's: `voiceMechanics` (2), `factLayers.walker` (the `ConfigurationPanel.jsx` row), and the
+golden master `tests/property/generatorGoldenMaster.test.js`, read red at f223babd1c ("every config produces byte-identical
+output to the golden master": expected 525 configs to equal none), the same 525 at the move. Not cured, not taken again.
+
+## UNIT W1b, THE FUNCTION (CONFIRMED, 2ae3ae61a2e7787eedc8b3f7055015895b049cde)
+Adds `src/domain/display/supplyLineWord.js` (sha256 915ec2a503959cb04f11335e21a083c41bff106381d0250b3794fa13f7008268)
+and `tests/domain/supplyLineWord.test.js`; touches nothing else. `supplyLineWord(line, town, surfaceWords)` returns
+`{ key, word }`: for a line that stores the state, a key of `LINE_WORDS` and its word by the ruled precedence; for any other
+state, the state and the surface's own word (null where its table holds none). `needsWord(needs)` words a house's mark
+(E-87 point 5). `LINE_WORD_ORDER` is the words A to Z as printed (E-87 point 8). It imports only the data module; it reads
+the six for (a3) and never the five labels of access to trade.
+RED FIRST: at 2f7b931fa4 the test file is RED (the module does not exist). At 2ae3ae61a2: 17 of 17; eslint clean;
+`presumedThings`, `presumptionClasses`, `chainPrintSites` 67 of 67 with it in the tree.
+THE CENSUS ARM, on the towns the lane's guards birth (W0's counts, written in the test): the sample city 11 Trade
+dependent, 1 On a substitute, 2 Strained; the thorp none; the look corpus's sixty births, 275 lines: Trade dependent 189,
+On a substitute 38, Feeder impaired 10, Feeder missing 1, Strained 37 (by W0's classes: a1 98, a2 5, a4 29, b 45 and the
+feeders' trade 12; d 38; f over an impaired feeder 3, g 5, f over g 2; c 1; a3 22, e 15).
+| Plant (each taken out; the file's sha256 equal after every plant) | Red arms |
+|---|---|
+| P1 the old word for "Strained" | (1), (2), (5), (6), (8) |
+| P2 a need that cannot be carried counts as trade | (2), (6), (8) |
+| P3 a copy of the six in place of the import | (3) |
+| P4 every other state loses the surface's word | (4) |
+| P5 (g) read from the note's sentence | (3), (5) |
+| P6 a substitute before trade | (2), (8) |
+| P7 a feeder that stores the state is not asked | (5), (8) |
+| P8 a read of a field the players' record lacks (`needIcon`) | (7) |
+| P9 the house mark prefers "Strained" | (6) |
+| P10 the words not A to Z | (1) |
+| P11 not pure (every second call differs) | (2), (5), (7), (8) |
+| P12 the import list not read for a missing feeder | (2), (8) |
+| P13 (g) not known | (5), (8) |
+After W1b: `signing-red-set.mjs` EQUAL, 202 / 202 (05:56 UTC).
+
+## FOR THE FAMILIES
+THE WORD'S FUNCTION IS TWO COMMITS, picked together, in order:
+| Unit | Commits | Pick |
+|---|---|---|
+| W1, the state's word | 2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a, then 2ae3ae61a2e7787eedc8b3f7055015895b049cde | `git cherry-pick 2f7b931fa4a8a4d4c3fa6b2208135bbda48df11a 2ae3ae61a2e7787eedc8b3f7055015895b049cde` |
+
+## NAMED, NOT CURED (E-87 point 9): THE TRADE SENTENCE BESIDE "STRAINED"
+265 of the census's 273 lines of class (a3) (a Wizard's tower's need of "Magical ley lines") carry the house's sentence
+"Dependent on trade routes. Siege, road closure, or blockade would impair operations." (`economicState.js:673`); after W2
+they print "Strained". The sentence is printed on the impaired or reduced rows of the Services tab
+(`serviceComponents.jsx:115,120`) and in the search's service hits (`DossierSearchResults.jsx:60,94`). The sample city's two
+arcane lines are among them. The record is the supply program's to cure.
+
+## THE CARDS WHOSE NEW WORD STANDS BY NO LINE OF ITS CAUSE (E-87 point 13; information for the supply page, not a unit)
+The sample city as Economics' twin prints it today (`look-f2-economics-city.html`):
+| Card | Its word after W2 | What the card prints beside it today |
+|---|---|---|
+| Leatherworking & Cordwaining | On a substitute | "From Hunting grounds" |
+| Leather & Hides | Trade dependent | "From Hunting grounds" |
+| Fortifications | Trade dependent | "From Stone quarry" (the record's missing feeder is stone, bought; B6 counts such notes untrue) |
+| Magical Items & Enchanting | Strained | its houses and outputs only |
+| Spellcasting Services | Strained | its income share and houses only |
+| Camel Caravan Trade; Caravan & Overland Trade; Storage & Logistics | Trade dependent | their house and outputs only (the need is "Capital + trade access") |
+The other six (Standing Garrison, Intelligence & Communications, Luxury Goods, Letters of Credit & Finance, Silk & Luxury
+Textiles, Spices & Dyes) print a line that says the good is brought in.
+
+## FOR THE OWNER (W0 and W1; nothing a visitor reads has changed yet)
+No page prints a new word yet: W1 adds the one function and moves three engine tables, and no surface calls it until W2.
+What W2 will change, old beside new: a supply line that printed "Vulnerable" prints "Trade dependent", "On a substitute",
+"Feeder impaired", "Feeder missing" or "Strained", by its cause (the census's 3,498 such lines: 2,280, 514, 91, 32 and 581);
+the sample city's fourteen read eleven "Trade dependent", one "On a substitute", two "Strained". A house's mark on
+Institutions and Services reads "Trade dependent", or "Strained" for a ley line. The defence readiness, the settlement's
+stability and the governance's stability keep "Vulnerable".
+
+## FOR THE OWNER'S SIGNING
+Nothing yet. W2 will bring the chair, before any is taken again: `city.town.json` (28) and the seven economics sample pages
+(14 each), old beside new by word, and the two test lines (`economicsSiegeAccessOnlyCard.test.jsx:47`, `pageB.mjs:78`).
+
+## GUARANTEES
+(i) The stored state does not change: no record, golden or fixture moved (the 720 births hash equal across the move). (ii)
+`signing-red-set.mjs` EQUAL, 202 / 202, at seating and after each commit. (iii) W1a touches the data module, the generator
+and the one walker declaration with its pin, by the chair's ruling; W1b only its two new files. (iv) Every arm of W1b has a
+plant that reds it (13). (v) No new stored setting. (vi) No live tab's file edited yet.
+
+## CLOSE (written 06:00 UTC 2026-12-12): `LOOK LEDGER 6 BUILT 2ae3ae61a2` (W0 and W1 whole; W2, K5, K6, unit L and "Also earned" NOT STARTED)
+Closed at my line (250,000 by my own estimate) after W1, because W2 cannot be pushed whole inside it: it edits the live
+surfaces, re-takes figures that wait on the chair's signing, and ends in a minting.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci`. By name: `tests/domain/supplyLineWord.test.js` (17), `tests/ui/economicsLedgerProves.test.jsx` and
+   `tests/ui/resourcesLedgerProves.test.jsx` (32, about 7.5 min), `tests/design/lookOrder.test.js` with
+   `tests/design/organicSamples.test.js` (23); `signing-red-set.mjs` (EQUAL, 202 / 202). Red at the base and not this
+   lane's: `voiceMechanics` (2), `factLayers.walker` (`ConfigurationPanel.jsx`), the golden master (525 configs).
+2. Fetch the record; the chair's entries after E-88 that name the word, the look or this seat bind first.
+3. W2, red first, in as few commits as keep each whole, every place of W0 (1) calling `supplyLineWord` (or `needsWord`):
+   (a) THE TAB, THE PANEL, THE TWIN: `EconomicsTab.jsx` `FLOW_STATUS.vulnerable` keeps its colours and loses its label, the
+   chip at :156 prints `supplyLineWord(chain, town, labels).word` for the shown chain; `economicsView.js`
+   `FLOW_STATUS_WORDS` loses `vulnerable`, `EconomicsLedger.jsx:218` calls the function with the twin's words; the guard's
+   comparison stands green in every state, the pending list gains no line; `SupplyChainsPanel.jsx` `STATUS.vulnerable`
+   loses its unprinted label only (the colour fallback stays). (b) THE PRINT: `chainStateOnPage.js` `CHAIN_STATE_WORDS`
+   loses `vulnerable`, the word through the function; `SupplyChainFlow.jsx`: the legend's swatch names the words in use in
+   that town (A to Z, `LINE_WORD_ORDER`), the group caption counts by word in use; STOP if either overflows its box in the
+   census's worst town. (c) THE COMPENDIUM: `domain/compendium/bandLadders.js` `CHAIN_STATUS_LEVELS` loses "Vulnerable" for
+   the five entries in the start file's words, A to Z; `compendiumData.generated.js` made again by its own command. The
+   humaniser and its caller are NOT touched (R4); any arm that walks sources for the word admits
+   `humanizeEngineTokens.js` by name with that reason. (d) THE HOUSE MARK (R3): `tabHelpers.js :: computeChainSets` keeps
+   each house's and service's needs of severity vulnerable; `InstitutionsTab.jsx :: statusOf`, `serviceComponents.jsx:75`
+   and the Services tab's category counts print `needsWord(needs).word` (a count by word); the search follows through the
+   same parts. The arms of the start file: no surface prints the old word for a line's state on any town of the guard's
+   table; one line, one word on every surface; the three other ladders print their word as before; a players' page prints
+   the function's word for the record it is handed.
+   THEN the figures for the chair's signing before any is taken again (`city.town.json` 28; seven economics pages, 14
+   each; the Institutions and Services pages that print the house mark; the two test lines), each old beside new by word,
+   by the tool that takes it; then ONE minting, pushed alone, with the part-by-part and pixel proof that nothing moved but
+   the state's words (LOOK LEDGER 5's THE MINTING is the method); its sha to the chair at once.
+4. Then K5, K6, unit L and their one minting, and "Also earned" last, as `prompts/START-LOOK-LEDGER-5.txt` and
+   `START-LOOK-LEDGER-6.txt` order them.
+5. The census's tool is NOT on this lane: an untracked copy at its own path from `lane/flows-measure-2026-12-12`, deleted
+   after use, never committed. The class tool of W0 was scratch; its rules are W0 (4)'s table and the function itself.
+
+
+# LOOK LEDGER 5 (the eighteenth chair; `git rev-parse HEAD` at seating: 302143f90b7da8258301623ffbb8705726fa6e41; seated 01:44 UTC 2026-12-12; this section written from 01:51 UTC; the line moved to 250,000 by the chair at about 02:28 UTC; CLOSED `LOOK LEDGER 5 BUILT 90888dbe3d`, see CLOSE)
 Start file: `docs/chair/2026-12-11/eighteenth/prompts/START-LOOK-LEDGER-5.txt` on the record ("written 01:40 UTC on
 2026-12-12", checked; the record at 79e64d280b); COMMON-EIGHTEENTH read whole; E-71, E-72 and E-73 read whole; the
 seating message's four newer things held. CONFIRMED = run here.
@@ -104,6 +1533,74 @@ each card with its kind in the margin ("Trade & entrepôt", "Food security"...);
 its count ("Arcane & magical 2" ... "Service economy 7", "Trade & entrepôt 8" on the sample city), the cards A to Z and
 flush left; a service's card reads "Banking & Finance  Operational Export" where it read "Banking & Finance  Service Export
 Operational" with "Service" and "Export" in the margin. The exports, local goods and needs read A to Z.
+
+## UNIT O2, RESOURCES (CONFIRMED, 1c606dbdec3ae1a5f613cc36e9749153982a2f74)
+Changes `ResourcesLedger.jsx`, `resourcesView.js` and `tests/ui/resourcesLedgerProves.test.jsx`; nothing else. As E-76
+point 3 rules: the cards in the four stages' sequence, A to Z by the printed name inside a stage (the live tab orders a
+stage by the record's key); what the land offers, Depleted, Abundant, the proven grounds, the commodities (the failed mark
+not counted), the export potential (no value printed under accent b) and the terrain's effects A to Z; the gaps as today.
+THE GUARD: `ruledLiveListsOf` puts the live rows in the ruled order (the stages' sizes the record's own groups, as the
+live tab draws them) and the twin's rows are compared one for one; one pending line (the order). At 0b10c0f52 (the guard
+on the old twin): 8 of 11 RED (the rolls). At 1c606dbdec: 11 of 11 (about 3.5 min).
+| Plant (each taken out; both files' sha256 equal after) | Red |
+|---|---|
+| two cards of a stage out of order | the corpus (entries) |
+| two stages out of order | the corpus (entries) |
+| a roll out of order (Abundant by the key) | fixture, corpus, hand-built (roll items) |
+| the commodities in the record's order | fixture, corpus, hand-built (roll items) |
+| the gaps re-ordered | the corpus (entries) |
+| the exports out of order | the corpus, hand-built (entries) |
+SIDE GATES, by name: `organicSectionList`, `organicLedgerTowns`, `organicOneForm`, `chainPrintSites`,
+`economyReadModelCoverage`, `dossierMountRegistry`, `presumedThings`: 124 of 124. `factLayers` red at the base, the same row.
+FOR THE OWNER, old beside new: Resources' rolls read A to Z ("Ancient Grove, Extensive Grain Fields, Hunting Grounds, Stone
+quarry, Wild Foraging Areas" where they read by the record's key); the commodities A to Z, where they read as each ground
+followed by what it added; the cards keep their stages, A to Z inside. No word changed.
+
+## THE MINTING (CONFIRMED, 90888dbe3d353df33b8caef522739034c6b12d59, its own commit)
+`UPDATE_ORGANIC_SAMPLES=1 npx vitest run tests/design/organicSamples.test.js`: FOUR pages moved, `look-f2-economics-city`,
+`look-f2-economics-players-city`, `look-f3-economics-city`, `look-f3-economics-players-city`; the thorp pages and every
+other page did not (their lists stood in the ruled order already, or carry no reordered list). No Resources page exists
+(LOOK LEDGER 3's unit 4). THE PROOF: (1) PIXELS: each page in Chromium, old (at e4e51cd44) against new, at 1440 and 390,
+the app's fonts and textures served, with the reordered sections (`details:has(#economics-flows | trade | shadow |
+custom-chains)`) set aside on both: 8 OF 8 IDENTICAL TO THE PIXEL. Part by part without setting aside, every part outside
+those sections has IDENTICAL MARKUP old and new; its pixels differ only because it stands lower or higher by the flows'
+new height (the grain and the fractions of a pixel under it). (2) WORDS inside the sections: Trade profile and Shadow
+economy hold the same words, reordered; Economic flows loses each kind's repeats (a kind of k cards said once, not k
+times) and "Service" seven times, and gains the eleven counts (ten on a players' page, where the criminal economy's one
+card is not drawn): "Arcane & magical 2", "Criminal economy 1", "Defense & security 3", "Entertainment & culture 2", "Food
+security 3", "Healing & medicine 2", "Knowledge & information 3", "Manufacturing & crafts 5", "Religion & civic 2",
+"Service economy 7", "Trade & entrepôt 8": the owner's preview of E-73 point 3, word for word.
+After it: `organicSamples` with `lookOrder`, 23 of 23; `signing-red-set.mjs` EQUAL, 202 / 202 (03:27 UTC).
+
+## FOR THE OWNER'S SIGNING
+Nothing. No golden, pin, ceiling or register row moved (line 213's two prose-numerics rows stand; the presumed-things
+register is untouched: "Also earned" kept its order for that reason, E-80 point 8).
+
+## GUARANTEES
+(i) No live tab's file edited; nothing routed. (ii) `signing-red-set.mjs` EQUAL, 202 / 202, at seating and at the minting's
+tip. (iii) O1 and its amendment touch only the helper and its test; each tab's commit only its twin, its view and its
+guard; the minting only the four pages. (iv) Every arm has a plant that reds it (O1 13, the amendment 4, Economics 9,
+Resources 6). (v) No new stored setting.
+
+## CLOSE (written 03:29 UTC): `LOOK LEDGER 5 BUILT 90888dbe3d` (O1 and its amendment, O2 on both tabs, the minting)
+Closed at the chair's moved line (250,000 by this seat's estimate). K5, K6 and unit L are NOT STARTED.
+RESUME PLAN (a successor starts here alone):
+1. `npm ci`. By name: `tests/design/lookOrder.test.js` (17), `tests/ui/economicsLedgerProves.test.jsx` (21, about 7.5 min),
+   `tests/ui/resourcesLedgerProves.test.jsx` (11, about 3.5 min), `tests/design/organicSamples.test.js`;
+   `signing-red-set.mjs` (EQUAL, 202 / 202). Red at the base and not this lane's: `factLayers.walker` (a row of
+   `ConfigurationPanel.jsx`), `proseNumerics` (3).
+2. Fetch the record; rulings newer than E-81 that name the look's lane bind first.
+3. K5 (the section fold's form to the kit), K6 (a hint's panel inside the window), unit L (a link's form on the twins), then
+   one minting for the three, each as `prompts/START-LOOK-LEDGER-5.txt` on the record orders it, measure first. K5's
+   measure (4) reads the houses' branch by name at the tip found.
+4. A KIT OR TWIN CHANGE MOVES PAGES: mint in the commit after, and prove it as THE MINTING above (the part-by-part markup,
+   and the pixels with the moved sections set aside; a section's id stands on its heading, so set aside
+   `details:has(#id)`). The scratch tools (not on the lane): a static server over the samples and `public/fonts`,
+   Playwright on the container's Chromium.
+5. LOOK LEDGER 3's three units (the stale sample towns, the failed card's colour, Resources' four sample pages) stand.
+6. LAST (E-80 point 8, the chair's message of 02:59 UTC): "ALSO EARNED", Economics' closing line of the income account, A
+   to Z, with the presumed-things register's strip row (`EconomicsLedger.jsx :: revenuesOffTheLists(s)`) old beside new for
+   the chair's signing. Not built in this sitting.
 
 ## FOR THE FAMILIES
 THE HELPER IS TWO COMMITS, picked together, in order:

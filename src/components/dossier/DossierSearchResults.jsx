@@ -74,7 +74,7 @@ function renderContext(settlement) {
 const RENDERERS = Object.freeze({
   npc: {
     Component: NPCInlineCard,
-    props: (o, ctx) => ({ npc: o.raw, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc, reader: !!ctx.reader }), // AR-4: a reader's search
+    props: (o, ctx) => ({ npc: o.raw, pinnedIds: ctx.npc.pinnedIds, onTogglePin: ctx.npc.onTogglePin, canAuthorNpc: !!ctx.npc.canAuthorNpc, reader: !!ctx.reader, settlement: ctx.reader ? null : ctx.settlement }), // AR-4: a reader's search; N-16: the page's own record on the owner's page
   },
   institution: {
     Component: InstitutionCard,
@@ -91,7 +91,7 @@ const RENDERERS = Object.freeze({
       return {
         svc, accent: Ts[o.meta.category]?.accent, isCriminal: o.meta.category === 'criminal',
         tradeDeps: ctx.sets.tradeDeps, impaired: ctx.sets.impaired, degraded: ctx.sets.degraded,
-        vulnerable: ctx.sets.vulnerable, depReasons: ctx.sets.depReasons,
+        vulnerable: ctx.sets.vulnerable, vulnerableNeeds: ctx.sets.vulnerableNeeds, depReasons: ctx.sets.depReasons, // W2: the row's mark in its needs' word
         settlement: ctx.settlement, chainDepth: ctx.chainDepth.get(host),
         audience: ctx.audience, // DESC-EYE: the page's audience, handed to the row's house popover
       };
@@ -117,7 +117,7 @@ const RENDERERS = Object.freeze({
   },
   tie: {
     Component: NPCRelCard2,
-    props: (o, ctx) => ({ rel: o.raw, style: relationshipTypeStyle(o.meta.tieType), settlement: ctx.settlement }), // 127-33: the tie's people, for the print door
+    props: (o, ctx) => ({ rel: o.raw, style: relationshipTypeStyle(o.meta.tieType), settlement: ctx.settlement, reader: !!ctx.reader }), // 127-33: the tie's people, for the print door; N-16: a reader's page
   },
   conflict: { Component: ConflictCard, props: (o) => ({ conflict: o.raw }) },
   event: {

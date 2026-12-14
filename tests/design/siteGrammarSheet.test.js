@@ -32,6 +32,7 @@ const GRAMMAR = join(ROOT, 'src/styles/siteGrammar.css');
 const WASH = join(ROOT, 'src/styles/siteWash.css');
 const LEGAL = join(ROOT, 'src/styles/legalPages.css');
 const LEGAL_FRAME = join(ROOT, 'src/components/legal/LegalPage.jsx');
+const CREATE = join(ROOT, 'src/styles/createForms.css');
 
 // ── a small CSS reader: rules with their selectors, declarations and enclosing @media ─────────────
 export function readRules(css) {
@@ -175,6 +176,15 @@ describe('src/styles/siteGrammar.css: the grammar under one root class, at the h
   });
 });
 
+// A PAGE'S OWN RULES (the recipe's step 6): the sign-in family's stylesheet (SITE-PAGE SIGNIN 2, 2026-12-08).
+describe('src/styles/signinSheet.css: the sign-in family\'s own rules, under `.sg` and the same law', () => {
+  it('exists, holds rules, and breaks none of the sheet\'s laws', () => {
+    const css = readFileSync(join(ROOT, 'src/styles/signinSheet.css'), 'utf8');
+    expect(readRules(css).length).toBeGreaterThan(5);
+    expect(breaches(css, '.sg')).toEqual([]);
+  });
+});
+
 describe('src/styles/foundersHall.css: the Hall\'s rules of its own, under the grammar (SITE-PAGE FOUNDERS 2)', () => {
   const HALL_SHEET = join(ROOT, 'src/styles/foundersHall.css');
   it('breaks none of the sheet\'s laws, every rule under the Hall\'s own root', () => {
@@ -203,6 +213,15 @@ describe('src/styles/legalPages.css: Terms and Privacy carry type only (the chai
     const frame = readFileSync(LEGAL_FRAME, 'utf8');
     expect(frame.includes('sg-rule'), 'the legal frame still draws the grammar\'s rule').toBe(false);
     expect(frame).toMatch(/className="sg-prose sg-legal"/);
+  });
+});
+
+describe('src/styles/createForms.css: Create\'s two forms on the working sheet (SITE-PAGE CREATE C, 2026-12-08)', () => {
+  it('exists and breaks none of the sheet\'s laws', () => {
+    expect(existsSync(CREATE), 'src/styles/createForms.css is missing').toBe(true);
+    const css = readFileSync(CREATE, 'utf8');
+    expect(readRules(css).length).toBeGreaterThan(0);
+    expect(breaches(css, '.sg')).toEqual([]);
   });
 });
 

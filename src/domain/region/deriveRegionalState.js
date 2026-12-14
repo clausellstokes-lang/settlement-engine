@@ -13,6 +13,8 @@ import {
   nativeSemanticResourceKeys,
 } from '../content/customContentSemanticAuthority.js';
 import { normalizeGood, normalizeGoodsList } from './goodsCatalog.js';
+// ENGINE STEP 7 unit 2 (a2) (i), N-7: a trade list's entry is read as its goods, keyed
+import { catalogueGoodsOfList } from '../supply/listEntryGoods.js';
 import { TIER_ORDER } from '../../data/constants.js';
 
 const UNHEALTHY_CHAIN_STATUSES = new Set(['strained', 'scarce', 'blocked', 'captured', 'substituted', 'collapsing']);
@@ -287,8 +289,8 @@ export function deriveRegionalState(input) {
     name: settlement.name || input?.name || null,
     tier: settlement.tier || input?.tier || null,
     population: Math.max(0, Math.round(Number(settlement.population) || 0)),
-    exports: normalizeGoodsList(exportLabels(settlement)),
-    imports: normalizeGoodsList(importLabels(settlement)),
+    exports: catalogueGoodsOfList(exportLabels(settlement)),
+    imports: catalogueGoodsOfList(importLabels(settlement)),
     localProduction: normalizeGoodsList(localProductionLabels(settlement)),
     activeChains: deriveAllSupplyChainStates(/** @type {import('../supplyChainState.js').ChainsSettlementSource} */ (settlement)),
     route: tradeRouteState(settlement, input),

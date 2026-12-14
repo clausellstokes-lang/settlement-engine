@@ -19,7 +19,7 @@
   },
   {
    "file": "src/domain/events/batch.js",
-   "line": 151,
+   "line": 152,
    "field": "linkedFactionIds",
    "class": "LEGACY",
    "reason": "batch.js :: eventConsumes \u2014 an ADD_NPC EVENT PAYLOAD key, not a card: no src composer writes it (buildEvent writes linkedInstitutionIds only); reached by an older or external payload; mirrors mutateEntities :: addNpc"

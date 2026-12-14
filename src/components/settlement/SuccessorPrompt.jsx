@@ -184,8 +184,8 @@ export default function SuccessorPrompt() {
               marginBottom: 12, lineHeight: 1.5,
             }}>
               No obvious successor among the existing NPCs. Appoint someone new,
-              or dismiss this prompt to leave the role vacant. The impairment
-              will persist until filled.
+              or dismiss this prompt to leave the role vacant. The institution
+              stays hampered until filled.
             </div>
           )}
 

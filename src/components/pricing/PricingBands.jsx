@@ -14,7 +14,7 @@
  * pricing.* keys where the old cards already own them. Numbers: config only.
  */
 
-import { getActiveAiCosts, TIERS } from '../../config/pricing.js';
+import { getActiveAiCosts } from '../../config/pricing.js';
 import { resolveLiveStandardCost } from '../../config/livePricing.js';
 import {
   getCreditAnchor, approxDollarsForCredits, SURVEYOR_SURFACE, } from '../../config/pricingDisplay.js';
@@ -170,8 +170,6 @@ export function FounderCharterBand({ founderSeatsRemaining, cta, isPrimaryCta: _
         </p>
         <p style={{ margin: 0, fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontFamily: sans, fontWeight: 600, lineHeight: 1.55 }}>
           {tp('band2.charter.capNote', { seats })}
-          {' '}
-          {typeof TIERS.founder.oneTimeCredits === 'number' && tp('band2.charter.credits', { credits: TIERS.founder.oneTimeCredits })}
         </p>
       </div>
       <div style={{ flex: '1 1 240px', minWidth: 240, display: 'flex', flexDirection: 'column', gap: SP.sm }}>

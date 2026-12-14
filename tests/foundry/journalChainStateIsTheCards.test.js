@@ -50,11 +50,14 @@ describe('the journal\'s chain line prints the card\'s state (W2-C-LEAVES-7 item
     expect(stateOf(chainLines(town)[i]), 'the journal writes no state').toBe('');
   }, 120000);
 
+  // re-aimed (JOIN CURES 4, 2026-12-14): the journal's word moved with the owner's word (E-130 point 3; the look's W3,
+  // 46e6a99cad: the state "impaired" is printed "supply disrupted" through the print's helper the journal reads, as the
+  // card prints it); the card's state and the case are the same
   test('a grain chain whose card prints "impaired" is impaired on the journal too (r2r-hamlet-0)', () => {
     const town = birth720('r2r-hamlet-0');
     const { i, chain } = chainOf(town, 'grain');
     expect(chainStateShown(chain, town), 'anchored: the card').toBe('impaired');
-    expect(stateOf(chainLines(town)[i])).toBe('impaired');
+    expect(stateOf(chainLines(town)[i])).toBe('supply disrupted');
   }, 120000);
 
   test('the guard town: a River Mill with a mill of its own keeps "running" on both (r2r-village-27)', () => {

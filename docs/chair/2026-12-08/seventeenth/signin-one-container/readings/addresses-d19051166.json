@@ -1,0 +1,412 @@
+{
+  "plant": false,
+  "rows": [
+    {
+      "who": "visitor",
+      "open": "/signin",
+      "at": "/signin",
+      "title": "Sign in · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Welcome back"
+      ],
+      "headerSignIn": true,
+      "afterSuccess": {
+        "at": "/create",
+        "title": "Forge a settlement · SettlementForge",
+        "dialog": false,
+        "headings": [
+          "Welcome back.",
+          "For full control, pick a mode below.",
+          "Founding Worlds"
+        ],
+        "headerSignIn": false
+      }
+    },
+    {
+      "who": "visitor",
+      "open": "/signin?next=%2Faccount",
+      "at": "/signin?next=%2Faccount",
+      "title": "Sign in · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Welcome back"
+      ],
+      "headerSignIn": true,
+      "afterSuccess": {
+        "at": "/create",
+        "title": "Forge a settlement · SettlementForge",
+        "dialog": false,
+        "headings": [
+          "Welcome back.",
+          "For full control, pick a mode below.",
+          "Founding Worlds"
+        ],
+        "headerSignIn": false
+      }
+    },
+    {
+      "who": "visitor",
+      "open": "/signin?next=%2Ffounders",
+      "at": "/signin?next=%2Ffounders",
+      "title": "Sign in · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Welcome back"
+      ],
+      "headerSignIn": true,
+      "afterSuccess": {
+        "at": "/create",
+        "title": "Forge a settlement · SettlementForge",
+        "dialog": false,
+        "headings": [
+          "Welcome back.",
+          "For full control, pick a mode below.",
+          "Founding Worlds"
+        ],
+        "headerSignIn": false
+      }
+    },
+    {
+      "who": "visitor",
+      "open": "/signin?next=https%3A%2F%2Fexample.invalid%2F",
+      "at": "/signin?next=https%3A%2F%2Fexample.invalid%2F",
+      "title": "Sign in · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Welcome back"
+      ],
+      "headerSignIn": true,
+      "afterSuccess": {
+        "at": "/create",
+        "title": "Forge a settlement · SettlementForge",
+        "dialog": false,
+        "headings": [
+          "Welcome back.",
+          "For full control, pick a mode below.",
+          "Founding Worlds"
+        ],
+        "headerSignIn": false
+      }
+    },
+    {
+      "who": "visitor",
+      "open": "/register",
+      "at": "/register",
+      "title": "Create your account · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Create your account"
+      ],
+      "headerSignIn": true,
+      "afterSuccess": {
+        "at": "/register",
+        "title": "Create your account · SettlementForge",
+        "dialog": false,
+        "headings": [
+          "Create your account"
+        ],
+        "headerSignIn": true
+      }
+    },
+    {
+      "who": "visitor",
+      "open": "/register?next=%2Faccount",
+      "at": "/register?next=%2Faccount",
+      "title": "Create your account · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Create your account"
+      ],
+      "headerSignIn": true,
+      "afterSuccess": {
+        "at": "/register?next=%2Faccount",
+        "title": "Create your account · SettlementForge",
+        "dialog": false,
+        "headings": [
+          "Create your account"
+        ],
+        "headerSignIn": true
+      }
+    },
+    {
+      "who": "visitor",
+      "open": "/register?next=%2Ffounders",
+      "at": "/register?next=%2Ffounders",
+      "title": "Create your account · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Create your account"
+      ],
+      "headerSignIn": true,
+      "afterSuccess": {
+        "at": "/register?next=%2Ffounders",
+        "title": "Create your account · SettlementForge",
+        "dialog": false,
+        "headings": [
+          "Create your account"
+        ],
+        "headerSignIn": true
+      }
+    },
+    {
+      "who": "visitor",
+      "open": "/register?next=https%3A%2F%2Fexample.invalid%2F",
+      "at": "/register?next=https%3A%2F%2Fexample.invalid%2F",
+      "title": "Create your account · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Create your account"
+      ],
+      "headerSignIn": true,
+      "afterSuccess": {
+        "at": "/register?next=https%3A%2F%2Fexample.invalid%2F",
+        "title": "Create your account · SettlementForge",
+        "dialog": false,
+        "headings": [
+          "Create your account"
+        ],
+        "headerSignIn": true
+      }
+    },
+    {
+      "who": "visitor",
+      "open": "/reset-password",
+      "at": "/reset-password",
+      "title": "Reset your password · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Reset your password"
+      ],
+      "headerSignIn": true
+    },
+    {
+      "who": "visitor",
+      "open": "/reset-password?next=%2Faccount",
+      "at": "/reset-password?next=%2Faccount",
+      "title": "Reset your password · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Reset your password"
+      ],
+      "headerSignIn": true
+    },
+    {
+      "who": "visitor",
+      "open": "/reset-password?next=%2Ffounders",
+      "at": "/reset-password?next=%2Ffounders",
+      "title": "Reset your password · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Reset your password"
+      ],
+      "headerSignIn": true
+    },
+    {
+      "who": "visitor",
+      "open": "/reset-password?next=https%3A%2F%2Fexample.invalid%2F",
+      "at": "/reset-password?next=https%3A%2F%2Fexample.invalid%2F",
+      "title": "Reset your password · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Reset your password"
+      ],
+      "headerSignIn": true
+    },
+    {
+      "who": "member",
+      "open": "/signin",
+      "at": "/create",
+      "title": "Forge a settlement · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Welcome back.",
+        "For full control, pick a mode below.",
+        "Founding Worlds"
+      ],
+      "headerSignIn": false
+    },
+    {
+      "who": "member",
+      "open": "/signin?next=%2Faccount",
+      "at": "/account",
+      "title": "Profile · Account · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Account",
+        "Profile"
+      ],
+      "headerSignIn": false
+    },
+    {
+      "who": "member",
+      "open": "/signin?next=%2Ffounders",
+      "at": "/founders",
+      "title": "The Founders' Hall · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "The Founders’ Hall",
+        "The Founders’ Covenant",
+        "Request a chair"
+      ],
+      "headerSignIn": false
+    },
+    {
+      "who": "member",
+      "open": "/signin?next=https%3A%2F%2Fexample.invalid%2F",
+      "at": "/create",
+      "title": "Forge a settlement · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Welcome back.",
+        "For full control, pick a mode below.",
+        "Founding Worlds"
+      ],
+      "headerSignIn": false
+    },
+    {
+      "who": "member",
+      "open": "/register",
+      "at": "/create",
+      "title": "Forge a settlement · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Welcome back.",
+        "For full control, pick a mode below.",
+        "Founding Worlds"
+      ],
+      "headerSignIn": false
+    },
+    {
+      "who": "member",
+      "open": "/register?next=%2Faccount",
+      "at": "/account",
+      "title": "Profile · Account · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Account",
+        "Profile"
+      ],
+      "headerSignIn": false
+    },
+    {
+      "who": "member",
+      "open": "/register?next=%2Ffounders",
+      "at": "/founders",
+      "title": "The Founders' Hall · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "The Founders’ Hall",
+        "The Founders’ Covenant",
+        "Request a chair"
+      ],
+      "headerSignIn": false
+    },
+    {
+      "who": "member",
+      "open": "/register?next=https%3A%2F%2Fexample.invalid%2F",
+      "at": "/create",
+      "title": "Forge a settlement · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Welcome back.",
+        "For full control, pick a mode below.",
+        "Founding Worlds"
+      ],
+      "headerSignIn": false
+    },
+    {
+      "who": "member",
+      "open": "/reset-password",
+      "at": "/reset-password",
+      "title": "Reset your password · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Reset your password"
+      ],
+      "headerSignIn": false
+    },
+    {
+      "who": "member",
+      "open": "/reset-password?next=%2Faccount",
+      "at": "/reset-password?next=%2Faccount",
+      "title": "Reset your password · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Reset your password"
+      ],
+      "headerSignIn": false
+    },
+    {
+      "who": "member",
+      "open": "/reset-password?next=%2Ffounders",
+      "at": "/reset-password?next=%2Ffounders",
+      "title": "Reset your password · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Reset your password"
+      ],
+      "headerSignIn": false
+    },
+    {
+      "who": "member",
+      "open": "/reset-password?next=https%3A%2F%2Fexample.invalid%2F",
+      "at": "/reset-password?next=https%3A%2F%2Fexample.invalid%2F",
+      "title": "Reset your password · SettlementForge",
+      "dialog": false,
+      "headings": [
+        "Reset your password"
+      ],
+      "headerSignIn": false
+    },
+    {
+      "who": "visitor",
+      "open": "/about then the header's Sign In (the pop-up)",
+      "at": "/about/what-this-is",
+      "title": "About · SettlementForge",
+      "dialog": true,
+      "headings": [
+        "A settlement that remembers what your players did to it.",
+        "The premise",
+        "A canvas to build on and a world to explore",
+        "One tick, in dependency order"
+      ],
+      "headerSignIn": true,
+      "afterSuccess": {
+        "at": "/about/what-this-is",
+        "title": "About · SettlementForge",
+        "dialog": false,
+        "headings": [
+          "A settlement that remembers what your players did to it.",
+          "The premise",
+          "A canvas to build on and a world to explore",
+          "One tick, in dependency order"
+        ],
+        "headerSignIn": false
+      }
+    },
+    {
+      "who": "visitor",
+      "open": "/signin?next=%2Ffounders then the header's Sign In (the pop-up)",
+      "at": "/signin?next=%2Ffounders",
+      "title": "Sign in · SettlementForge",
+      "dialog": true,
+      "headings": [
+        "Welcome back",
+        "Welcome back"
+      ],
+      "headerSignIn": true,
+      "afterSuccess": {
+        "at": "/founders",
+        "title": "The Founders' Hall · SettlementForge",
+        "dialog": false,
+        "headings": [
+          "The Founders’ Hall",
+          "The Founders’ Covenant",
+          "Request a chair"
+        ],
+        "headerSignIn": false
+      }
+    }
+  ]
+}
