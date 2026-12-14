@@ -7,6 +7,14 @@ after merge 35, `lane/fifth-join-2026-12-13`; an ancestor of that lane's tip, re
 `81987fa785dd1d53b75b8844495fd4a329d49c36a640c4bcbe16654e3abed452`, matched. The reader's table read at
 `efa710996ca4` of `lane/first-screens-read-2026-12-14`.
 
+## FIRST SCREENS CURES 2 (the successor, seated before 11:48 UTC on 2026-12-14)
+
+Seated on the predecessor's start file (sha256 `81987fa7...ed452`, matched) and on the chair's seating message, whose
+order after its point 10 (units 6 and 7) is newer than the start file. THE BASE: the lane's tip read by name at
+seating was `47058f7ea16c2e8e17de02f4a0ebe6a196771918`, one commit newer than the seating message's
+`0029b2f5b8fb`; stopped and said so; the chair ruled it the base (11:49 UTC: the predecessor's last push, read by the
+chair, stands). By N-96 (d) the base figures are the predecessor's. `npm ci` exit 0.
+
 ## STEP 1, THE BASE (10:35 to 10:38 UTC on 2026-12-14)
 
 The checkout unshallowed whole; `npm ci` exit 0. By COMMON point 16 (d) the base figures are the joined tree's
@@ -211,6 +219,45 @@ units 1 to 4 among them.
 FILES: `src/domain/summary/tonightSheet.js`, `src/components/TonightSheet.jsx`, `src/pdf/sections/
 TonightAtTheTable.jsx`, `src/foundry/journalPages.js`, `tests/domain/tonightPersonTag.test.js` (new), this STATE.
 
+## UNIT 6, TWO PRESETS' NAMES (the chair's order at FIRST SCREENS CURES 2's seating) (11:49 to 11:55 UTC)
+
+THE RULING: a preset writes five priorities and a threat and nothing else; a name that states a form of government is
+a promise the preset does not keep, since the dossier prints who governs as a fact of its own. The chair's signed
+words, the owner's to strike. "Safe Province Capital" STANDS, as every other name does.
+
+OLD BESIDE NEW, the chip's label on the Create page (Basic and Advanced), the owner's to veto:
+
+| key (does not move) | old name | new name |
+|---|---|---|
+| `theocracy` | Theocracy | Devout Community |
+| `merchant_republic` | Merchant Republic | Merchants' Haven |
+
+NO BIRTH MOVES: the name is read by the chip alone (`CharacterPresetCard.jsx`, its label; "The archetype label feeds
+nothing in the generator"). Nothing that makes or narrates a settlement reads it: the founding seeds and every store
+read the KEY; `archetypePatch` and every value are byte for byte. No id, no stored thing moves.
+
+WHERE THE NAMES PRINT, searched over the tree: the chip, and the tests that pin it. No help, no pill, no landing line,
+no Guide line names either preset (the Guide is the last plain seat's; nothing to send). NOT A PRESET, LEFT AS THEY
+ARE: the compendium's archetype catalog ("Merchant Republic", "Theocracy", "Mage Theocracy": `catalogData.js`, its
+generated data, `CatalogTabs.jsx`, `seoCompendium.js`'s list of the compendium's archetypes) names what the GENERATOR
+derives from the sliders, a different thing; and every government named "Theocracy" or "Merchant Republic" in the
+domain and its tests. No stored sample page reddens (the samples print no preset).
+
+THE GUARD: `tests/components/characterPresetLines.test.js` gains one case: no preset name states a form of government
+(theocracy, republic, monarchy, kingdom, oligarchy, council and their kin). Words, so red first and the plant are
+released (N-96 (c)).
+
+THE TESTS, by name (7 files: the guard, `characterPresetCard`, `layeredConfigurationPanel`, `createBasicCensus`,
+`createAdvancedCensus`, `foundingSeeds`, `foundingSeeds.probe`): 77 passed, 2 skipped, green. The two walkers that
+read the presets' file: `presumedThings.walker` red by the base's own twelve rows (none of this file);
+`observedShapeReaders.walker` 6 red, THE SAME 6 with the same figures (reads 2223 against 2197; files 55 against 49)
+run alone at the base `47058f7` in a scratch worktree: the base's. No import changed (the edge guard is not owed).
+
+FILES: `src/components/generate/characterPresets.js` (two names, two header lines), `tests/components/
+characterPresetLines.test.js` (one case), `tests/components/characterPresetCard.test.jsx` (two pins),
+`tests/components/layeredConfigurationPanel.test.jsx` (one pin), `tests/components/createBasicCensus.expected.json`
+and `createAdvancedCensus.expected.json` (the two names wherever they stand), this STATE.
+
 ## POINT 5: THE READER'S ROWS NO BUILDER HOLDS (the table at `ac6ee44f4f`, read 11:14 UTC)
 
 FALSE or BROKEN rows of the reader's table that no builder named in N-133, N-134 or N-135 holds, each with the file
@@ -248,6 +295,12 @@ question.
 - Unit 3's words (N-96 (b), (e)): nine lines of the place's own terms (trade, arms, faith, magic, crime), shown old
   beside new above.
 
+- Unit 6 (N-96 (a)): the census pins `tests/components/createBasicCensus.expected.json` (8 lines) and
+  `createAdvancedCensus.expected.json` (20 lines), each spoken name, text and "button ... pressed" act: "Theocracy" to
+  "Devout Community", "Merchant Republic" to "Merchants' Haven", cause: the names the chair ruled; no control, order or
+  count moves (37 and 43 stand). `characterPresetCard.test.jsx` (two `getByText`) and
+  `layeredConfigurationPanel.test.jsx` (one `getAllByText`) re-aimed the same way.
+
 ## FOR THE OWNER'S SIGNING
 
 Nothing.
@@ -274,6 +327,10 @@ Nothing.
 - `src/components/generate/characterPresets.js`: nine `desc` values and the header note;
   `tests/components/characterPresetLines.test.js`: new; `tests/lint/presumedThings.widened.register.json`: one row
   of the presets' file out (an only-shrinks register: keep the other lanes' removals beside it).
+- Unit 6: `src/components/generate/characterPresets.js` (two `name` values, two header lines; unit 3 changed its
+  `desc` values), `tests/components/characterPresetLines.test.js`, `characterPresetCard.test.jsx`,
+  `layeredConfigurationPanel.test.jsx`, `createBasicCensus.expected.json`, `createAdvancedCensus.expected.json`: if
+  another lane moves a Create control, its census lines meet these by line.
 - None of these is a file of the cures' lane, the last plain seat's lane or the pairing's lane, by this seat's
   knowledge at 10:50 UTC.
 
@@ -282,11 +339,12 @@ Nothing.
 1. A full clone; `git fetch origin lane/first-screens-cures-2026-12-14`; check out its tip; `npm ci`.
 2. Read COMMON-NINETEENTH.md and the start file on `lane/chair-2026-11-08`, then the chair's entries after N-134 that
    name this seat.
-3. Units 1 to 5 are pushed, units 4 and 5 brought to the chair's brief of 10:40 UTC (one export selector; the
-   cleric's second word kept where it says more). Next: any unit the chair rules after N-138 (by message or on the record). Owed to the
-   chair at the close: the three preset names proposed (Theocracy, Merchant Republic, Safe Province Capital), the
-   refine step's finding (unit 4), the close-out's "Religion-led" signed as standing. Was: unit 3
-   (presets' words, `src/data/characterPresets.js` or wherever the preset lines live: measure first, every size, a
-   few seeds; rewrite only what does not hold; no birth moves).
+3. Units 1 to 5 are pushed (FIRST SCREENS CURES 1), units 4 and 5 brought to the chair's brief of 10:40 UTC. FIRST
+   SCREENS CURES 2: unit 6 (two presets' names) pushed. NEXT: UNIT 7, THE REFINE STEP: "Refine the details" is
+   named only where its reader holds at least one control now that changes the settlement's details, asked through
+   the controls' own gate (one helper, no second table), failing closed as unit 4 does; measure first (a visitor and
+   a signed-in free reader, every tab and sub-tab, each control that edits, renames, rerolls or regenerates, with its
+   gate); behaviour, so red first and one plant; if no reader holds such a control, STOP and say so. Then close with
+   `FIRST SCREENS CURES 2 BUILT <sha>`. Owed at the close: the close-out's "Religion-led" STANDS (ruled).
 4. A browser case runs through a scratch config (never committed) pointing at `/opt/pw-browsers/chromium`, with
    `npm run dev -- --mode e2e` on 5173.

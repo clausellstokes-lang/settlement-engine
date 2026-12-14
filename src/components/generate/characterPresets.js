@@ -14,18 +14,20 @@
  * follow, and the threat. It never says who governs or what size of place it is: a preset writes five priorities
  * and a threat and nothing else, and who governs follows the house of government the town draws (measured over
  * every size, N-134 point 2 (c); tests/components/characterPresetLines.test.js).
+ * A preset's NAME states no form of government either: "Theocracy" became "Devout Community" and "Merchant Republic"
+ * became "Merchants' Haven" (the chair's words at FIRST SCREENS CURES 2's seating); the keys do not move.
  */
 
 export const ARCHETYPES = [
   { key: 'balanced', name: 'Balanced', desc: 'No dominant characteristic', threat: 'frontier', e: 50, m: 50, mg: 50, r: 50, c: 50 },
-  { key: 'merchant_republic', name: 'Merchant Republic', desc: 'Trade first, above arms and faith', threat: 'heartland', e: 82, m: 38, mg: 42, r: 32, c: 62 },
+  { key: 'merchant_republic', name: "Merchants' Haven", desc: 'Trade first, above arms and faith', threat: 'heartland', e: 82, m: 38, mg: 42, r: 32, c: 62 },
   { key: 'trade_crossroads', name: 'Trade Crossroads', desc: 'Trade first by a wide margin', threat: 'heartland', e: 85, m: 55, mg: 45, r: 40, c: 55 },
   { key: 'mining_colony', name: 'Mining Colony', desc: 'Resource extraction; high military', threat: 'frontier', e: 68, m: 72, mg: 22, r: 35, c: 52 },
   { key: 'military_fortress', name: 'Military Fortress', desc: 'Heavily garrisoned; spartan', threat: 'frontier', e: 28, m: 92, mg: 18, r: 42, c: 28 },
   { key: 'frontier_outpost', name: 'Frontier Outpost', desc: 'Arms first, on the frontier', threat: 'frontier', e: 35, m: 80, mg: 25, r: 38, c: 40 },
   { key: 'besieged_holdout', name: 'Besieged Holdout', desc: 'Under constant threat; fortified by necessity', threat: 'plagued', e: 25, m: 88, mg: 32, r: 65, c: 35 },
   { key: 'plague_of_beasts', name: 'Embattled: Creature Threat', desc: 'Hostile incursion; survival economy', threat: 'plagued', e: 22, m: 75, mg: 38, r: 78, c: 48 },
-  { key: 'theocracy', name: 'Theocracy', desc: 'Faith first, above trade and arms', threat: 'heartland', e: 38, m: 52, mg: 35, r: 92, c: 18 },
+  { key: 'theocracy', name: 'Devout Community', desc: 'Faith first, above trade and arms', threat: 'heartland', e: 38, m: 52, mg: 35, r: 92, c: 18 },
   { key: 'holy_sanctuary', name: 'Holy Sanctuary', desc: 'Faith first; little crime and few arms', threat: 'heartland', e: 35, m: 22, mg: 38, r: 95, c: 15 },
   { key: 'crusader_chapter', name: 'Crusader Chapter', desc: 'Faith and force unified', threat: 'frontier', e: 32, m: 82, mg: 28, r: 82, c: 18 },
   { key: 'mage_city', name: 'Mage City', desc: 'Magic first, trade second', threat: 'heartland', e: 62, m: 28, mg: 92, r: 22, c: 38 },

@@ -7,7 +7,8 @@
  * size (five seeds each): "Church controls civic life" held in 10 of 30 forges, "The guild is the government" in 8,
  * so the lines that said who governs, or what size of place it is, were rewritten to the preset's own values.
  *
- * Two arms: (1) no line says who governs; (2) each rewritten line's claim holds against the preset's own values.
+ * Two arms: (1) no line says who governs, and no name states a form of government; (2) each rewritten line's claim
+ * holds against the preset's own values.
  */
 import { describe, expect, it } from 'vitest';
 import { ARCHETYPES } from '../../src/components/generate/characterPresets.js';
@@ -21,6 +22,10 @@ const ranked = (a) => [...PRI].sort((x, y) => a[y] - a[x]);
 describe('a preset line never says who governs', () => {
   it('no line names a government, a ruler or a seat', () => {
     const says = ARCHETYPES.filter((a) => /govern|controls|\brules?\b|ruled|council|vacuum|capital|republic|seat/i.test(a.desc)).map((a) => `${a.key}: ${a.desc}`);
+    expect(says).toEqual([]);
+  });
+  it('no name states a form of government (the dossier prints who governs as a fact of its own; ruled at the seating of FIRST SCREENS CURES 2)', () => {
+    const says = ARCHETYPES.filter((a) => /theocra|republic|monarch|kingdom|oligarch|democra|aristocra|plutocra|magocra|stratocra|tyrann|junta|council|principality|dominion/i.test(a.name)).map((a) => `${a.key}: ${a.name}`);
     expect(says).toEqual([]);
   });
 });
