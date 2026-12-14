@@ -9991,3 +9991,105 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     join's own, or its coming units'.
   - 8. THE PLACES. Eight run: the veil's builder, the rows', the voices', the two research seats, the join's cures',
     the joiner and the pairing's. NAME FORMS BUILD 7 and NAMES CHECK 1 are seated once this entry stands. TEN.
+
+- **N-124 THE VEIL'S UNIT 2 MEASURED AND RULED; THE JOINED APP BOOTS (MERGE 29); THE FIRST RESEARCH SEAT CLOSED AND
+  THE MONGOLS READ AS ONE LIST; THREE SIGNED LISTS FOUND NEVER BUILT AND GIVEN TO THE NAME FORMS' BUILDER; THE
+  PLAYERS' PAGE'S GAIN TO BE MEASURED (written 07:57 UTC on 2026-12-14).**
+  - 1. THE VEIL, UNIT 2 (the owner's word of 06:59 UTC on 2026-12-14, N-121 point 1 (a)). The builder's measure and
+    its stop came by message at 07:39 UTC and the chair ruled by message at 07:42 UTC; the particulars stand in no
+    file.
+    - (a) RULED: A SECOND EXCEPTION TO THE EXISTENCE FLOOR, BY THE OWNER'S WORD: A TIE OF DEBT OR OF LEVERAGE MAY BE
+      HIDDEN WHOLE, AND IS BY DEFAULT. The first exception stands as it was (a house of crime). A choice of the
+      maker's on any other tie still reads as that tie's depth and hides no tie whole.
+    - (b) NO NEW STORED SETTING AND NO NEW STORED SHAPE: SIGNED BY THE CHAIR. The share's stored choices keep the form
+      they hold; a choice stored before on such a tie now withholds more, never less, and one case proves it.
+    - (c) THE LIFT IS TIE BY TIE, by the maker's existing curation. A LIFTED TIE OF DEBT OR OF LEVERAGE IS SERVED AS
+      EVERY OPEN TIE IS: its line of tension follows the tension's own switch and its own eye.
+    - (d) ROW T OUTRANKS THE EYE: a tie with a withheld end stays withheld whatever the maker lifts on the tie.
+    - (e) Outside the ties, the lead and the one sentence of pressure withhold what holds a removed text; red first on
+      both sides, one plant a side.
+    - (f) NAMED, NOT BUILT, the owner's to order: one switch that lifts every tie of debt or of leverage at once.
+    - (g) THE SIZE, for the owner (the client's twin at rest over the lane's 240 towns). Ties a reader is served:
+      7,104 today; 6,150 after ROW T; 3,931 after unit 2, about eleven in twenty of today's. By tier, after ROW T and
+      then after unit 2: thorp 11 and 9; hamlet 90 and 59; village 324 and 184; town 919 and 588; city 2,057 and
+      1,305; metropolis 2,749 and 1,786. Every served tie carries a line of tension today; none does by default after.
+      The chair's earlier word to the owner, "roughly three-fifths", was a guess and a little high; said to him at
+      07:44 UTC.
+    - (h) Unit 2's cure is read by the chair line by line at its push; then the proofs run once for ROW T and unit 2
+      together.
+  - 2. THE JOIN. FIFTH JOIN 7 made MERGE 29 (the first page's cure): the join stands at
+    `47f7f51a53ddf3d3f671b6e8da16496c6bdb7cf8`, the merge at `a38618de6cda`, no conflict.
+    - (a) THE BUILT APP OF THE JOINED TREE BOOTS IN ALL THREE MODES: 620 of 620 chunks by default, 620 of 620 in the
+      end-to-end mode, 617 of 617 with the remote engine; the chunk graph has no cycle and the shell mounts. THE EDGE
+      GUARD IS GREEN, 3 of 3: the merge took three edges away and added none.
+    - (b) Of `tests/build`, 79 files by name: 16 cases red, exactly the first page's builder's sixteen by name; merge
+      25's ten edge reds are cured. The three first-paint budgets are HELD for the one signing, not taken (the first
+      page reads 1,307,589 raw, 411,341 gzip, 344,593 Brotli, in 8 chunks).
+    - (c) NAMED BY THE JOINER, HELD FOR THE ONE SIGNING: the generation worker reads 2,889,325, which is 34,957 above
+      merge 25's read and came with merges 26 to 28; the engine chunk reads 950,002. Gates 167, 1,113, no lint error.
+    - (d) MERGE 33 NAMED by message at 07:44 UTC, after merge 31: `lane/plain-dossier-2026-12-14` at
+      `9c75b55cbf6b804fe1f2e6659cf39247a3467e29` (point 3).
+  - 3. THE PLAIN SURFACE. PLAIN DOSSIER 2's list of what it signed and every row of its old beside new are READ BY THE
+    CHAIR: THEY STAND. One thing of them is named to the owner: the two places that said "GM" now say "DM", the word
+    the rest of the product uses (ONE WORD FOR ONE THING); his to strike.
+  - 4. THE NAMES' RESEARCH.
+    - (a) CLOSED: `NAMES RESEARCH 1 RESEARCHED f2be71d8a5702df8d8abbeccc88bd86e54036575`, rows A to G. (Its first
+      close stood at `76642ca7c8e9a7c9ce9c9580b797dbb74abcbe71`; a late word of the chair's woke it, and it gave every
+      report a head FOR THE BUILDER.) Each pair below is what it entered and then what the list lacked by the name:
+      the Norse women 24 and 16; the Arab women 31 and 28; the Gaels, men 16 and 12, women 26 and 23; the Indo-Aryan,
+      men 17 and 13, women 24 and 22, second parts 7 and 5; the Chinese, men 18 and 16, women 22 and 34, family names
+      20 and 17; the Rus', men 25 and 22, women 29 and 47; the Mongols, men 29 and 28, women 18 and 49. THREE WOMEN'S
+      LISTS STAY SHORT AND STAND AT WHAT THE RECORD GIVES (N-123 point 6 (b)): the Chinese by 12, the Rus' by 18, the
+      Mongol by about 31.
+    - (b) THE MONGOLS WERE RESEARCHED TWICE: the second seat had pushed its own (`8fa3caa1aa` on its lane: 40 men and
+      50 women entered) before the chair's word reached it, and then took them out of its tip; they stay in its lane's
+      history. RULED: THE TWO FILES ARE READ AS ONE LIST by the second reader. A name in both is one row; where the
+      two spell a name differently, the reader's search says which stands. Nothing researched is thrown away.
+    - (c) RULED, on the first seat's question: A CALENDAR NAME STANDS WHERE IT IS ATTESTED AS BORNE BY A WOMAN OF THE
+      PEOPLE IN THE AGE, AS ANY NAME DOES; THE CALENDAR ITSELF IS NO STOCK. The eight Rus' women's names entered from
+      the calendar are searched like every row entered from knowledge.
+    - (d) NAMES RESEARCH 2, the Nahua, at `0d434b99f83389cee82d30ef04f581d740437224`: 40 men entered where the list
+      lacked 36 by the name; 22 women entered where it lacked 61. THE NAHUA WOMEN STAND SHORT BY 39 (N-123 point 6
+      (b)): the age's own census counts few women's names, nearly all of them names of birth order. Next the Maya, the
+      Greek of the polis, the Japanese.
+    - (e) SEATED at 07:43 UTC: NAMES CHECK 1, `session_01FbPLbbUPJSgqeFSFWeaFeR`, on `lane/names-check-2026-12-14`;
+      told (a) to (c) by message.
+  - 5. THREE SIGNED LISTS WERE NEVER BUILT. Found by the second research seat, VERIFIED BY THE CHAIR: no cell of them
+    stands in `src` on the join's tip, on the name forms' lane or on the house names' lane. They are `greek.maleNames`
+    (72 of 89 cells, N-41 point 7 (a) to (e)), `greek.femaleNames` (72 of 82 cells, N-43 point 10) and
+    `south_asian.settlementSuffixes` (fifteen cells, N-41 point 7 (f)). The count of the peoples read the Greek of the
+    polis as short (men 55, women 46) for this reason alone.
+    - (a) THEY ARE OWED, AND THEY ARE THE NAME FORMS' BUILDER'S: the first of what its start file calls the research's
+      entries. They were read twice and signed, so they wait on no second reader. Built from
+      `lane/lists-check-2026-12-13` at `f91673f4037f4b43ba24f745db138ef6256b3f31`, the file
+      `docs/chair/2026-12-13/nineteenth/lists-check/FOR-THE-BUILDER.md`, with the chair's moves of N-41 point 7 (b) to
+      (d) and N-43 point 10 (b) and (c). Each list is a commit of its own; each cell leaves in place, the list's
+      length kept; a cell whose name is not the table's old name is a STOP for that cell alone. Red first is released
+      for words (N-96): one pin of the cells after. No golden is taken.
+    - (b) THE GUARD'S ROWS (N-35 point 1 (b), N-41 point 7 (e), N-43 point 10 (d)) ride with the Greek-inspired row of
+      the name forms where the builder's line allows; else they stand first in its RESUME PLAN.
+    - (c) THE SECOND RESEARCH SEAT'S COURSE STANDS: it counts the signed rows by the name and researches only what
+      then remains short, entering no name they hold.
+  - 6. THE NAME FORMS. SEATED at 07:43 UTC: NAME FORMS BUILD 7, `session_01FbPLbeZediFC72UnyUEEQN`. Its base stands
+    (the tip its predecessor names; gates 167, 1,113, no lint error; the family's reader 4 of 4 by name). It goes on
+    to the third of the three rows.
+  - 7. THE VOICES AND THE HOUSE NAMES.
+    - (a) PEOPLE VOICES 5, unit 3, at `ae41a6f462a75176095160fb98da0629537c2d0b`: A RUMOR NAMES A HOUSE THROUGH THE
+      ONE DOOR. No new edge. Over 384 births, 2,688 rumors: 231 lines move, all in the six cultures with built rows; a
+      house of a faith and a house of crime print the plain words. One test arm re-aimed, signed by the seat. It goes
+      on to unit 4.
+    - (b) NAMES ROWS BUILD 7, units 3 and 4, at `e327408f8ebc8410e9da866ec81b9a6fb95c443f`: four of the six proving
+      files print a house's name and now read the door (the owner's panel of the powers, a service's link, a person's
+      house, the services' row); two only sort and are named. Its scan stands at 1 of 7, red by the rumors' words file
+      alone, which (a) cures on the voices' lane: the two meet at the join. NAMED, NOT BUILT: the two views sort by
+      the plain label while the page prints the door's name. It goes on to the Greek-inspired rows.
+  - 8. WHAT THE PLAYERS' PAGE GAINS IS MEASURED FIRST (N-121 point 1 (b) and (c)). BRIEFED: PLAYERS GAIN MEASURE 1
+    (`prompts/START-PLAYERS-GAIN-MEASURE-1.txt`), a measure seat on a new lane at the join's tip, by guarantee. It
+    counts the roots' line and the bond's line and every form they take; proposes where the words ride in the record a
+    reader's page is handed, what the veil meets, how the maker hides either, and how a rumor is lifted; and gives the
+    build's order unit by unit. IT BUILDS NOTHING. Its STATE says what it counted and what it proposes, so that a
+    builder on another account builds from it once the chair has ruled; how a withheld thing could be told goes by
+    message alone. The build waits for the veil's join.
+  - 9. THE PLACES. Nine ran at 07:53 UTC (the first research seat closed). PLAYERS GAIN MEASURE 1 is seated once this
+    entry stands: TEN. The next places that free go to the last plain seat, once merges 31 and 33 are in the join, and
+    to a second reader of the researched names, once the second research seat closes.
