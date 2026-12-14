@@ -482,3 +482,40 @@ base's own 5 with the same hits (`bar3ServicesRows` now green, cured by `adcf170
 every one a Norse-inspired twin ("foreign merchants' representatives", "laid in the mounds", "the king's land"), RED THE
 SAME on the first lane's own tip `fb9a00235b06` (10 of 10, run there by name): that lane's, not the meeting's. Named for the
 chair. No import under `src` moved.
+
+THE FIELD on the merged tree (`4869c6f2c5`), 192 births against `f69da35576` (the tree before either culture), 507,228
+lines of the earlier render: THE NORSE-INSPIRED 565 lines gone and 565 come (1,130 both ways) in 12 of 12 towns; THE
+CELTIC-INSPIRED 417 and 417 in 9 of 12 (as on this lane alone; the Town walls' shared twins print in place of this lane's
+own); EVERY OTHER CULTURE 0. The three gates at the push of `066dccefe2`: exit 0 (167, 1113, 0 errors, 40 warnings).
+
+## THE DWELLINGS (the chair's order, point 3), the commit after the meeting
+
+Under the first lane's fixture of the door's guarantee's case (a house of the town printing the same name is withheld with
+it; the assertion unmoved; signed by that lane's seat and read by the chair), the three rungs print "Roundhouses" as the
+Norse-inspired's print "Longhouses": they leave `WAITING`, and `FAMILY_TIERS` leaves with them. Red first: the rows test and
+the cells test 2 red at the previous data; green after; the door's guarantee, the seam and the cells green; the walkers'
+reds the base's own (ARM 1 2, ARM 2 12, presumptionClasses the first lane's 10). The field over the 12 Celtic-inspired
+births (only a Celtic-inspired key moved): 28 lines in 6 towns (the thorps, hamlets and villages), every one the house's
+name ("Roundhouses", the roster, the town's institutions sentence). FOR THE OWNER: Dwellings to Roundhouses (the three rungs).
+
+## THE CHAIR'S RULINGS ON MY CLOSE (its message of 12:37 UTC)
+
+The hosteller NOT BUILT ("the innkeeper" stands; a role word keyed by house is named and not ordered); the two overlay faces
+stay with the titles' lane; "bishop" beside "Great sanctuary" stands, named for the closing read; "sanctuary records" and
+"its own sacred enclosure" stand; the other waits stand.
+
+## RESUME PLAN (NAMES ROWS B 2, at the close after the meeting; a successor on any account starts here alone)
+
+THIS LANE HOLDS THE ELEVEN CULTURES' HOUSE NAMES and is the one the joiner is given. Pushed: unit 1, the Celtic-inspired,
+the meeting (`4869c6f2c5`), the Dwellings, this STATE. Read the remote against the head before anything.
+
+1. From the repository root on this branch: deepen a shallow checkout; `npm ci`. Read COMMON-NINETEENTH, your start file on
+   the record, this STATE whole, the first lane's STATE (`docs/chair/2026-12-13/nineteenth/names-rows-build/STATE.md`, now in
+   this tree, NAMES ROWS BUILD 10's RESUME PLAN above all), and every chair entry newer than N-140 that names this lane.
+   Base figures: this close's (N-96 (d)), with the reds named above.
+2. WHAT FOLLOWS, in the first lane's order (BUILD 7's RESUME PLAN items 3 and 4, carried by BUILD 10): THE FIVE'S TWINS, THE
+   GOAL'S SITE, THE PLAIN COLUMN, then the measure of the surfaces outside the tabs (N-140 point 5 (c)).
+3. THE TOOLS: as point 2 of this lane's earlier RESUME PLAN (the 192-birth plan, `sab-render.mjs` from a detached worktree of
+   the old tip and from the repository, the multiset compare by culture).
+4. NAMED, NOT ORDERED: the rows that wait (each with its reason in `WAITING`); the hosteller's role word keyed by house; the
+   presumptionClasses red of the Norse-inspired twins (10 hits, the first lane's own at `fb9a00235b06`).
