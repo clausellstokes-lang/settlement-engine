@@ -3793,6 +3793,23 @@ batches so that the chain changes once) WAS SENT TO THE CHAIR BY MESSAGE at 17:1
 | NOT GROWTH (a few roads' fixed cost, SERVER-VEIL 7) | STANDS: a cost, no withholding; `servedReadCost.pglite` green at the base |
 NOTHING IS CURED before the chair rules the batches (T-1 point 3 (c)).
 
+## UNIT 1b, THE CHAIR'S WORD BY MESSAGE (reached this seat at 17:15 UTC, after its turn; written 2026-12-14 17:56 UTC; CONFIRMED)
+The two messages of about 16:20 and 16:29 UTC, which T-2 records, reached this seat only after d4cc71dde was pushed. They ask
+three things more, each done here:
+(c) EACH ROW NAMES ITS RED-FIRST COMMIT: the eight rows now name the commit that brought each arm with its cure (6233bd8bd,
+92a99934b, 92cf5f281, dbe752d2d, 2685ac3f0, 679db901e, 384ec364e; `servedVeilWhole` first at d3c58f216, each later block with its
+own cure's commit). `mutationCoverageManifest.test.js` by name: 10 of 10.
+(d) `tests/lint` RUN WHOLE ONCE (17:16 to 17:48 UTC): 241 files, 217 green, 24 red, 56 cases of 3,489. ALL 24 FILES, ALL 56 CASES,
+ARE RED THE SAME AT THE JOIN'S TIP becc57644ed6 (run by name there in a scratch worktree): none is this lane's or this unit's,
+and none is cured here. The files: contractTestAntiVacuity.walker, domainAnyCastBaseline, factLayers.walker,
+ledgerCitationIntegrity, negativeAssertionAnchor.walker, netCurrentExtractorAnchor.walker, newsHeadlineContract.walker,
+newsVoiceContract.walker, observedShapeReaders.walker, presumptionClasses.walker, proseComposed.walker, proseCorpusBytes,
+proseDrawnAnchors.walker, proseFamilyContract.walker, proseNumerics, proseWiringCensus.walker, samenessHideable.walker,
+seedLoopTotality.walker, siteCoherenceRatchet, sovereigntyLightingContract.walker, styleLaw.walker,
+styleShorthandLonghand.walker, tuningRegister.walker, writerReach.walker.
+(e) A COMMIT EACH: the manifest and the two labels went in ONE commit (d4cc71dde), pushed before the word arrived; no history is
+rewritten. This commit carries the rows' commits alone.
+
 ## SERVER-VEIL 33: RESUME PLAN (written 2026-12-14 16:50 UTC)
 | row | word |
 | --- | --- |
