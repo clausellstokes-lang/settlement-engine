@@ -41,8 +41,10 @@ const stateOf = (/** @type {string} */ line) => line.match(/^- \*\*.*?\*\*(?: \*
 describe('the journal\'s chain line prints the card\'s state (W2-C-LEAVES-7 item 9)', () => {
   beforeAll(async () => { await loadGenerationLawPayloads(); });
 
-  test('a River Mill whose only mill is "Access to external mill" is not run here: no state on the card or the journal (r2r-hamlet-18)', () => {
-    const town = birth720('r2r-hamlet-18');
+  // re-keyed (JOIN CURES 5, 2026-12-14): r2r-hamlet-18 holds no River Mill chain since the economy's lane (merge 15);
+  // r2r-hamlet-29 is the nearest of the family that meets this case's own premise (the two anchored lines below)
+  test('a River Mill whose only mill is "Access to external mill" is not run here: no state on the card or the journal (r2r-hamlet-29)', () => {
+    const town = birth720('r2r-hamlet-29');
     const { i, chain } = chainOf(town, 'river_milling');
     expect(chain?.status, 'anchored: the record says running').toBe('running');
     expect(town.institutions.map((/** @type {any} */ x) => x.name).filter((n) => /mill/i.test(n)), 'anchored: the only mill').toEqual(['Access to external mill']);
