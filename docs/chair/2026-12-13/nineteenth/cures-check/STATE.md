@@ -180,3 +180,27 @@ Nothing. This seat signs nothing and moved nothing.
 1. Fetch the record; read the chair's entries newer than N-99 that name this seat or this lane. A ruling there binds first.
 2. S5 is said to the chair: its finding by message alone, its row here by label and word. A cure of it is the veil's
    builder's, read again once within its own lines, on the chair's message naming the tip.
+
+# CURES CHECK 2, WOKEN ONCE (the chair's message of 02:04 UTC on 2026-12-14): S5's cure read once, within its own lines
+
+`git rev-parse HEAD` at the wake: bb3d652674bf3b0c3b4500d0dd74eb1f679e5b5f, my lane by name equal to it and clean. The veil's
+lane by name: eb6beb168985, equal to the chair's message, read in a worktree of its own; its parent tip 213be6d7a010 beside
+it. The record by name: 8cbf6dab4401. Every particular goes to the chair by message alone; none is written here.
+
+## METHOD (02:04 to 02:19 UTC)
+LOCAL PGlite chains in this container; the cure's tip and its parent tip as scratch worktrees; eleven rows of my own and the
+product's towns of my earlier sample, each with a hide of mine; seven roads and the twin; the catalog on both chains; my own
+inputs for the helper, against the twin and the door itself. The sizes alone are written here.
+
+## THE CHAIR'S SEVEN POINTS
+| Point | Word |
+|---|---|
+| 1 | DOES NOT STAND: a finding was sent |
+| 2 | STANDS |
+| 3 | STANDS |
+| 4 | STANDS |
+| 5 | STANDS |
+| 6 | STANDS |
+| 7 | DOES NOT STAND: a finding was sent |
+
+THE CLOSE: S5 DOES NOT STAND: 2 FINDS, each sent to the chair by message.
