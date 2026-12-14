@@ -1013,9 +1013,14 @@ THE ONE SIGNING as the table gives them. No sentence a reader sees changed.
    `supplyTownInputs` 4, `processorMatch` 1, `cardsOf` 1): each hole a real type, no row added to the baseline or the
    declared-overrun ledger; after it, `tests/lint/domainAnyCastBaseline.test.js` red only by the three rumors files (the
    rumors' lane's) and `npm run typecheck:domain:strict` green. A cure that cannot type a hole honestly is a STOP with the line.
-4. OWED, UNIT 3's LAST LINE, ONLY WHEN THE CHAIR PUTS MERGE 49 IN THIS LANE'S TREE (PLAIN LAST 4 at `24cce430d0ae`):
+4. NEXT, NAMED BY THE CHAIR (its message of 20:04 UTC; the record at `f698c7ae59bb`, T-16 point 7), NOT BEGUN HERE: this seat
+   stood at its line. (a) ONE MERGE of the join at `a0e86455f4bd09a54730da10eeb88b6959e53ac9` (merge 49, PLAIN LAST 4 at
+   `24cce430d0ae`, merge commit `6a654435b119`), as unit 1 was made. (b) THE COACH'S ONE LINE upon it:
    `src/components/PostGenCoach.jsx`'s share action passes `state: { panel: 'share' }` to `navigate`; red first in
-   `tests/components/postGenCoach.test.jsx` (the press hands that state), one plant.
+   `tests/components/postGenCoach.test.jsx` (the press hands that state), one plant. (c) THE TABLE AFTER THE MERGE, a row a
+   file by class, in this STATE: by the joiner's word the merge cures the anchors walker's three rows (`postGenCoach`,
+   `wizardNextSteps`, `tonightPersonTag`); `simulationDrawerPresentation` is cured on this lane (unit 2 (C)) and
+   `dossierFrameSwitch` stays merge 47's.
 5. NOT THIS LANE'S (unit 2's table): the security folder's three files and its seed loop (the veil's); the rumors' files; the
    each-parked files of running lanes; merge 42's three anchors (PLAIN LAST 4) and `dossierFrameSwitch` (the frame's
    successor); `presumptionClasses` (held for the chair's signing); `samenessHideable` and `contractTestAntiVacuity` (STOPs
