@@ -484,3 +484,58 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     PLAIN LAST 4, NAME FORMS D 2. NAME FORMS D 3 AND RUMORS REDESIGN 2 ARE SEATED ONCE THIS ENTRY STANDS. Next into a
     free place: SERVER-VEIL 34 at its predecessor's close; NAME FORMS C 3 at its predecessor's close; the join's next
     cures once the joiner's list and merge 49 stand; the two research seats' second sittings.
+
+- **T-7 TEN RUN AGAIN: THREE SEATED; A FIND RULED; THE PRINTED DOSSIER'S PLAN SIGNED; ONE CLAUSE OF A START FILE
+  CORRECTED BY NAME (written 17:37 UTC on 2026-12-14).**
+  - 1. SEATED, each lane's tip read by name in the same step, each on its start file at the record's `47d1b4a11e0e`:
+    NAME FORMS D 3 at 17:32 UTC, session_01ACmDYXzQof7SRcDZAjsoxv, on `lane/name-forms-d-2026-12-14` at
+    `ff2447b812de1bdbe635752f57712137a398472b`; RUMORS REDESIGN 2 at 17:32 UTC, session_01ACmDYZZhKbM2qW3SUsMpXn, on
+    `lane/rumors-redesign-2026-12-14` at `c75489fad57ded29ca41e8f23faf819872b05768`; NAME FORMS C 3 at 17:35 UTC,
+    session_01ACmDYWjB1Bn7xXKFMwPTFJ, on `lane/name-forms-c-2026-12-14` at `ad2026dbfb8704548b9a37b2311010dafc939483`.
+  - 2. CORRECTED BY NAME (rule 18): `prompts/START-RUMORS-REDESIGN-2.txt`, its unit 3 (ii), says that a dead wrong
+    rumor of a trouble names a power "that the record does not give as gaining by it". THAT CLAUSE IS WRONG. IT NAMES
+    A POWER THE RECORD GIVES AS NEITHER GAINING NOR LOSING BY THAT TROUBLE: a half right rumor of a trouble names the
+    one who loses as the one who gains, so a dead wrong one that named a loser would be half right by chance. Sent to
+    the seat at 17:33 UTC, before its base. The file is not wrapped again (its sha256 is pinned in the seating
+    message); this entry amends it. The maker's lines of T-6 point 3 (c) stand as signed: each claims only what the
+    draw has read.
+  - 3. NAME FORMS C 2 CLOSED at `ad2026dbfb8704548b9a37b2311010dafc939483`, with T-4 point 4 (a) and (b) built in one
+    commit, red first, two plants. READ BY THE CHAIR, line by line: the weights (`nameFormRows.js`: the nickname at
+    its pool's count, three today, the freed weight the father's; the high's and the servants' in proportion, each
+    equal to what the table gave before but for that move); the maker's two hunks (`nameMaker.js`: a nickname borne
+    already in the town is not drawn, and with none left the form drops; no part of belonging on the bearer's own
+    given name, no father's name the bearer's own); the two cases; the three name pins re-aimed to the same cards; the
+    floor of `personRenameAiCopyBar` fallen to 100 within the bound signed in advance (N-132 point 2 (a)). THEY STAND.
+    Over its 198 births the other ten cultures' 180 are byte for byte; a nickname stands on 17 of 565 cards, in 10 of
+    18 births. EIGHT moved reds are left to its successor, with the Steppe-inspired row.
+  - 4. A FIND, SENT BY PRINTED MEASURE 1 BY MESSAGE ALONE, IS RULED: IT IS CURED BEFORE RELEASE, ON THE VEIL'S LANE,
+    under the label "THE COPY'S KEY". Measured first by SERVER-VEIL 33; if its cure touches the chain it rides in the
+    chain's one change (T-6 point 4 (a)), else it is the first row of the page code's batch. It does not gate the
+    printed dossier's build. Its guarantee and its particulars are in messages alone.
+  - 5. THE PRINTED DOSSIER (the order of eight, its fourth): PRINTED MEASURE 1 MEASURED at
+    `5f71dec6e622c1ddbf09d41ef91abe023a4b8de2`; its report is read whole by the chair. FIVE PRINTS: the settlement's
+    PDF in four variants, the Foundry module, the Campaign PDF and the World Book read the maker's record; the Player
+    Book, the one print made for readers, reads the players' record at rest and nothing past it. NONE OF THE THREE
+    THINGS STANDS IN ANY PRINT TODAY. RULED:
+    - (a) ITS PLAN FOR THE SETTLEMENT'S PDF IS SIGNED AS WRITTEN (its part 4, row P1, (a) to (g)), AND THE SAME SEAT
+      BUILDS IT on its own lane, to its line. On each person card of Notable NPCs, above the card's quote: the roots'
+      line, then the bond's line, letter for letter the maker's page's, or none. A chapter headed with the page's own
+      label, "Rumors in <town>", after History & Founding and before Faith & War: each rumor's telling, where it is
+      heard, and the tab's own fold beneath. In Draft Brief and Canon Dossier, which hold the person cards; not in
+      Timeline Packet or Campaign State. The contents' row is the chapter's head. The words are made on the caller's
+      thread and handed to the worker as strings. The pins that move by the rows of the change are the seat's to sign;
+      a golden, a ceiling or a stored picture that would move is a STOP.
+    - (b) THE PLAYER BOOK STAYS CUT AT REST, AS TODAY, AND GAINS NOTHING: the order names the printed dossier; N-145
+      point 5 (b) sets what a print for readers may carry at most, and orders nothing onto it. ITS GUARANTEE IS BUILT
+      NOW, red by plant: A THING THE READERS' RECORD WITHHOLDS STANDS ON NO PRINT FOR READERS. NAMED, NOT BUILT: the
+      Player Book following a share's own choices; the lines and the chapter on the Foundry module's person pages; a
+      rumors' entry in the World Book.
+    - (c) OLD BESIDE NEW FOR THE OWNER, one card of one born village: today the card prints the name, the office, the
+      pills and the quote; by the plan it prints, between the pills and the quote, "Of an old family here." and
+      "Married to Pilgrim Klein."
+  - 6. NAME FORMS MEET 1's base stands: the three rows' guarantee files green by name, the base's own reds taken as
+    its predecessor's. It is on its unit 2, the second lane.
+  - 7. THE COUNT: TEN RUN (PLAYERS GAIN BUILD 2, SERVER-VEIL 33, RUMORS REDESIGN 2, FIFTH JOIN 10, NAME FORMS MEET 1,
+    NAME FORMS C 3, NAME FORMS D 3, NAMES ROWS B 3, NAMES PAIR 4, PRINTED MEASURE 1). CLOSED since T-6: NAME FORMS C
+    2. Next into a free place: SERVER-VEIL 34 at its predecessor's close; the join's next cures; the two research
+    seats' second sittings.
