@@ -1793,3 +1793,55 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     - (d) NAMES ROWS B 6 PAUSED at `c58f4c6b1712833164c80720376d19cbee0609a0`: "Field of mounds" pushed red first with
       two plants; by its count 1,333 of 1,340 cases green in 37 files, the 7 reds the base's own. Its other rows are
       in its RESUME PLAN.
+- **T-23 THE READER CLOSED, EVERY ROW STANDING BUT ITS TWO FINDS; FIFTH JOIN 11 BRIEFED FOR ITS PLACE, TO MERGE EACH
+  TAB AS IT IS PUSHED AND READ; THE SITE'S OTHER PAGES MEASURED: THEY CARRY A DESIGNED LOOK ALREADY, AND THE CHAIR'S
+  ESTIMATE IS CORRECTED BY NAME (written 22:22 UTC on 2026-12-14).**
+  - 1. THE COUNT (T-22 point 2 owed it). TEN RAN from 22:12 UTC, all on the site: TABS SWITCH C 1 and D 1 were seated
+    at 22:11 UTC on their new lanes. TABS TWINS CHECK 1 closed at 22:14 UTC (point 2), so NINE RUN as this is written,
+    and FIFTH JOIN 11 (point 3) takes the tenth place. NO TAB IS PUSHED YET: read by name at 22:21 UTC, no lane of the
+    switch and no lane of the look is on the remote. TABS SWITCH A 1 is in its first tab (People). TABS SWITCH B 1 was
+    still closing its measure at 22:15 UTC, at about half its line by the harness's count, so its second tab may go to
+    a successor.
+  - 2. THE READER CLOSED: TABS TWINS CHECK 1 at `0fed2438c9821b70d07f580d7c0211439bb9f08a`, at its line, every row but
+    its last read. ITS ROWS, a label and a word (the particulars by message alone): with all six rebuilt tabs in their
+    old tabs' places, EVERY CURE OF THE TABS' LANE THAT HAS A REBUILT TAB STANDS, BUT THE TWO OF T-21 POINT 6 (a)
+    (Economics, Power). On its own cases, drawn from the guarantee's sentence alone, Institutions, Services, Resources
+    and the People's changed lines STAND, and Economics and Power do not, each by its one find and no other. Every
+    press and search a reader can make inside the six tabs was read after it, and the only differences are those two.
+    A RAW ID NEVER PRINTS: STANDS. NOT READ, by name: its last row (what each switch itself changed of the mounting
+    and of the tab); a phone's width; the maker's player view as a face of its own; the cures of the tabs' lane whose
+    tab has no rebuilt tab. It met the chair's rulings and found none wrong (COMMON point 13).
+    - (a) RULED: the two finds are cured by the switch's builders as T-19 point 2 (d) words it (Economics by TABS
+      SWITCH C 1, Power by TABS SWITCH B 1), each with the reader's arm its red first.
+    - (b) RULED: THE ROWS NOT READ GO TO ONE SUCCESSOR, TABS TWINS CHECK 2, SEATED ON THE JOINED TREE ONCE THE SIX
+      TABS ARE IN IT: one pass on the tree that ships, in place of four passes on four lanes (T-20 point 7 (a) worded
+      it lane by lane; this supersedes that). T-19's CONDITION (5) is met by that pass and is held AT THE RELEASE, as
+      T-19 words it: it does not hold a merge into the join.
+  - 3. FIFTH JOIN 11 BRIEFED (`prompts/START-FIFTH-JOIN-11.txt`, by pointer to its predecessor's), to be seated after
+    this entry's push on the join's lane at `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328`. THE SWITCH IS MADE IN THE
+    JOINED TREE TAB BY TAB (T-21 point 3 (e)): a switch's lane is named to the joiner once for each tab its builder
+    pushes, at the sha named. THE CHAIR NAMES A TAB ONLY AFTER IT HAS READ THAT TAB'S CHANGED LINES UNDER THE SECURITY
+    FOLDER OLD BESIDE NEW (T-21 point 6 (b)) and the cases that left (T-19 point 2 (c)). The joiner makes its base at
+    once, so that a tab is merged as soon as it is read. The rows FOR THE JOINER of T-21 point 8 and T-22 point 1 (c)
+    are in its start file, and ONE OF THEM IS WORDED NEARER: where a view file takes a helper from another tab's view
+    file across two lanes, the import's path after both are in is the meeting's own line; the joiner writes it in the
+    merge's commit and says so, and a tree that does not load after it is a stop. A size pin or a ceiling that two
+    lanes each moved is listed old and new for the one signing and is never taken again by the joiner.
+  - 4. THE SITE'S OTHER PAGES, MEASURED BY THE CHAIR (T-21 point 3 (e) owed it). On the chair's own build of the
+    join's tree at merge 49, a desk window 1,366 wide, signed out, ten pages pictured and counted over each whole page
+    (boxes with corners rounded by four pixels or more, then pills, then shadows): Home 59, 15, 17; Create 7, 0, 0;
+    the Library 10, 3, 0; the Compendium 2, 0, 0; Pricing 17, 0, 0; the Gallery 44, 4, 2; About 3, 0, 0; the Guide 2,
+    0, 0; Founders 2, 0, 0; and the sign-in's sheet, which opens over Home.
+    - (a) THE FINDING: THESE PAGES ALREADY CARRY A DESIGNED PAPER LOOK (the drawn header, drawn grounds, paper cards,
+      hairlines), made in the summer's work that the census of surfaces records. WHAT BREAKS THE LOOK'S LAWS THERE IS
+      SMALL: rounded filled buttons on Home and on Create; in the Library a coloured stripe and a rounded pill on a
+      sample's card; in the Gallery rounded filled chips and a rounded control of segments; Home's pills and shadows.
+    - (b) CORRECTED BY NAME (rule 18): the chair told the owner that the site's other pages would take "about one more
+      day". THAT WAS TOO HIGH. They take small cures by one builder: a measure table first, page by page, then the
+      cures, with pictures old beside new. Told to the owner at 22:19 UTC.
+    - (c) THE LARGE WORK IS THE SETTLEMENT'S PAGE: its tabs, its index, its search and its foot, its floating list,
+      and its own panels and sheets around the tabs, which no lane of the look holds yet.
+  - 5. THE PLACES AS THEY FREE, in this order, each on the site (T-21 point 1): LOOK NOTES 1 again; LOOK WORLD B 1; a
+    successor for a switch's builder that closes at its line with a tab unswitched; one builder for the settlement's
+    page's own panels and sheets; one for the small cures of point 4; TABS TWINS CHECK 2 once the six tabs are in the
+    joined tree. The last three are briefed in the next entry.
