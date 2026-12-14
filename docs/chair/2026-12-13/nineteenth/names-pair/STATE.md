@@ -891,6 +891,17 @@ before the close. Nothing else rules this seat; the tie rows still wait on the c
 - Optional, on the chair's word: the narration's face by a door that faces an office being taken (batch 6, above).
 - Units 5, 6, 7, 9 (current to batch 5b) and 10 of START-NAMES-PAIR-1.
 
+## UNIT ORDERED BY THE CHAIR (T-15 point 6, by message after the close): A PERSON'S LABEL IN AN EVENT'S LINE. STOP, MEASURED
+
+- MEASURED: `events/registry.js :: labelOf` title-cases a target id; 38 call sites in the registry's narrations, over every
+  kind of target. A person's id reaches it through the successor's prompt (it sends the person's id) and the composer's
+  target picker (`affordanceManifest.js :: buildTargetOptions`, a person by id). What it returns is the event's
+  `narrativeSummary`, printed on the maker's pages (the composer's preview, the archive panel, the timeline, the session
+  page, the map's register) AND STORED in the chronicle, which the shared gallery carries (`lib/gallery.js`, its chronicle
+  entry keeps `narrativeSummary`) to a reader's page.
+- STOP by the chair's point 3: a surface a players' page reads prints it. Not built; no file of the product changed. A
+  finding was sent to the chair by message.
+
 ## THE CLOSE (written 19:17 UTC on 2026-12-14)
 
 CLOSED AT MY LINE by my own estimate (near 215,000 at this writing): batch 7b, the dossier search, grows a security arm
@@ -907,7 +918,8 @@ the close.
    `tests/domain/people/officeFace*.test.*` (all green at this tip). The base figures above are this tree's (N-96 (d)):
    each push's hook ran the three gates green on them.
 2. BATCH 5b: BUILT AND PUSHED. BATCH 6: MEASURED AND PUSHED, no site to face. BATCH 7a: BUILT AND PUSHED (this section).
-3. THE TIE ROWS WAIT: as NAMES PAIR 4's RESUME PLAN point 3 words it, on the chair's word naming the join's tip.
+3. THE TIE ROWS WAIT: as NAMES PAIR 4's RESUME PLAN point 3 words it, on the chair's word naming the join's tip. THE
+   UNIT OF T-15 POINT 6 (a person's label in an event's line) IS STOPPED, measured above: it waits on the chair's word.
 4. NEXT, a batch a commit, pushed after each: (7b) THE DOSSIER SEARCH as NAMED, NOT BUILT words it (read
    `dossier/dossierSearch.js` whole first; measure what a reader's view holds of a withheld card's office). Then units 5,
    6, 7, 9, 10 as START-NAMES-PAIR-1 words them.
