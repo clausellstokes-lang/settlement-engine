@@ -398,8 +398,9 @@ export default function StructuredCampaignReconciliation({
             style={{ position: 'absolute', width: 1, height: 1, opacity: 0 }}
           />
           <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile) }}>
-            Structured SettlementForge JSON only, up to 5 MB. Campaign prose is preserved
-            as authored content and is never inferred into events or simulation facts.
+            {/* The figure is the import's own limit, read from the one constant (N-107 point 5). */}
+            Structured SettlementForge JSON only, up to {Math.round(MAX_IMPORT_BYTES / (1024 * 1024))} MB.
+            Campaign prose is never turned into events or facts.
           </p>
         </>
       )}

@@ -112,7 +112,7 @@ describe('About: the exact-town replay', () => {
     });
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { getByRole } = render(<AboutPage />);
-    fireEvent.click(getByRole('button', { name: 'Forge this exact town' }));
+    fireEvent.click(getByRole('button', { name: 'Forge this exact settlement' }));
     await waitFor(() => expect(generateSettlement).toHaveBeenCalledTimes(1));
     expect(generateSettlement).toHaveBeenCalledWith(landingFixture.seed, { intent: GENERATION_INTENT_SAMPLE_FORK });
   });

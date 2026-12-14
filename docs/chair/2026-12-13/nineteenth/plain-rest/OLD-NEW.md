@@ -29,6 +29,7 @@ is his to strike. "(gone)" means the sentence and its element leave the screen.
 | Bring your campaign, a heading | Already have a SettlementForge export? | SettlementForge export |
 | Bring your campaign, when events are added | {n} events joined your chronicle. They now read as your table's own history, marked as authored at the table. | {n} events joined your chronicle, marked as authored at the table. |
 | comparing an export, recovered | The saved receipt belongs to an older membership plan, so it was not attached to this new review. | The saved receipt belongs to an older membership plan, so it was not attached. |
+| comparing an export, the file's limit (N-107 point 5: the figure follows the code, read from its one constant) | Structured SettlementForge JSON only, up to 5 MB. Campaign prose is preserved as authored content and is never inferred into events or simulation facts. | Structured SettlementForge JSON only, up to 32 MB. Campaign prose is never turned into events or facts. |
 | comparing an export, the file step | Compare settlements from an earlier export with this campaign. The file is reviewed locally first; nothing is created, replaced, or attached on upload. | The file is reviewed locally first; nothing is created, replaced, or attached on upload. |
 | comparing an export, the review | {d} of {t} settlements decided. Every row needs an explicit choice. | {d} of {t} settlements decided. |
 | comparing an export, nothing found | No readable settlement records were found in the selected source scope. | No readable settlement records were found. |
@@ -129,3 +130,9 @@ THE GUIDE, a new group "On the Account page", six rows (ruling (n)):
 | Redeem a code | Under Subscription, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout. |
 | Profile image | An image you upload is cropped to a circle. |
 | Customer Support | A question the FAQ there does not answer goes in a new ticket. |
+
+## THE ABOUT PAGES (unit 8, one row moved ahead by the chair's message of 02:41 UTC)
+
+| where | old | new |
+|---|---|---|
+| See it for yourself, the button | Forge this exact town | Forge this exact settlement |

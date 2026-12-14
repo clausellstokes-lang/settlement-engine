@@ -72,7 +72,7 @@ export default function ForgeExactDemo() {
       </p>
       <div className="sg-actions">
         <Button variant="secondary" size="md" busy={forging} onClick={forge}>
-          Forge this exact town
+          Forge this exact settlement
         </Button>
       </div>
       {/* The refusal reads under the control that raised it. */}

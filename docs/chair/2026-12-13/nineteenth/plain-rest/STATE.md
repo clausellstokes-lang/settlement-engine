@@ -52,9 +52,12 @@ under ruling (c). Untouched: 3 under ruling (d), 3 under ruling (e), 2 exports u
 - READ AGAINST THE CODE (ruling (m)): the free plan's three saves (the save limit, the tier gate and the pricing page's
   Wanderer card all say 3: kept); "Nothing is written until you say so" (only confirmed records are written, on the Add
   press: kept); "reviewed locally first" (admission writes nothing and calls no network: kept).
-- STOP, NOT BUILT (ruling (m)): the export comparison's file step says "Structured SettlementForge JSON only, up to 5
-  MB." The code admits up to 32 MB (`MAX_IMPORT_BYTES`, `src/lib/accountTransferContract.js` line 18). Sent to the chair.
-  The same sentence's "simulation facts" waits for that ruling.
+- STOP (ruling (m)), RULED BY THE CHAIR (N-107 point 5) AND BUILT AFTER UNIT 4: the export comparison's file step said
+  "up to 5 MB" while the code admits 32 MB. THE FIGURE FOLLOWS THE CODE: the sentence reads its number from
+  `MAX_IMPORT_BYTES`. Its second sentence is a promise, read against the admission: no prose becomes an event, and a
+  campaign's chronicle is not imported at all ("remains in the source"), so "kept as written" would say too much; it
+  reads "Campaign prose is never turned into events or facts." The two rows listed under (c): NAMED, NOT BUILT, by the
+  same ruling (no person at launch holds a campaign made before the Realm closed).
 - THE GUIDE (ruling (n)): three rows added under "In the Library" (Search and filters, Canonize, Import); nothing added
   where the Guide's Campaigns row already said it.
 - TESTS, each run alone before and after: `wordsBuildC.pins` 169 to 177 green; `libraryNoAdvanceCopy` 1;
@@ -147,6 +150,7 @@ because it changes no source (the cheaper order, N-96 point 1 (b)).
 | `tests/ui/accountRecoveryQuestionsSection.test.jsx` | the nudge present | the nudge absent | the nudge went (unit 4) |
 | `tests/components/accountRuled8Reads.test.jsx` | two toContain of the narration's selling | absent, anchored on 'Narrative credits' | selling cut (unit 4) |
 | `tests/ui/accountTickets.test.jsx`, `tests/ui/accountPage.smoke.test.jsx` | /This ticket is linked to it/ | the new sentence, exact | the line moved (unit 4) |
+| `tests/ui/aboutManifesto.test.jsx` | the button 'Forge this exact town' | 'Forge this exact settlement' | the chair's message of 02:41 UTC; 6 of 6 before and after |
 | `tests/lint/presumedThings.widened.register.json` | the row for "Sign in or upgrade to import settlements into your library." | removed | its sentence moved (unit 4) |
 | `tests/lint/presumedThings.widened.register.json` | two rows for GalleryDetail's two cut tooltips | removed | their sentences are gone (unit 3) |
 
