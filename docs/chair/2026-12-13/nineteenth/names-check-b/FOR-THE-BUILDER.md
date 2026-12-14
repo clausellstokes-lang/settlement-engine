@@ -172,3 +172,36 @@ AND FROM THAT SEAT'S STATE, the spelling: no long marks (Saburo, Gio, Juro, Inuc
 THIS SEAT'S NOTE FOR THE EYE: the empresses' names Sadako, Akiko and Tokuko are the scholars' readings of the
 characters the age wrote (also read Teishi, Shoshi, Tokushi); Ohime is an eldest daughter's calling, as Taro is an
 eldest son's.
+
+### Maya (from `names-research-b/maya.tsv` and `maya.md`, read at `abec4726`)
+
+NOT ADMITTED AS A PEOPLE OF THEIR OWN (N-125 point 1 (d)): what these entries do is ruled with the strays' unit. Build
+none of them before that ruling names how.
+
+THE ENTRIES THAT STAND, 26.
+
+- `given-m`, 9: Naum, Makam, Nachi, Napot, Mochan, Dzun, Kukum, Nachan, Hunac Ceel. (Nachi, Napot, Nachan and Naum
+  are Na- names, the mother's lineage, as the report says; Dzun may be a word for leader, by one scholar.)
+- `given-f`: none was entered.
+- `second` (lineage names), 17: Cauich, Cupul, Akhol, Pat, Cocom, Canul, Che, Chable, Dzib, Euan, Hoil, Poot, Uicab,
+  Ceh, Huchim, Noh, Tamay. (Eleven stand by the Maya surnames of Yucatan as later records and today bear them; the
+  16th-century lists of Roys were not reached by any search.)
+
+DO NOT BUILD: Iuit (NOT FOUND).
+
+THE SHORTFALLS: men 9 against 64 lacked by the name: SHORT BY 55; women none against 56: SHORT BY 56; lineage names 17
+against 15: NONE SHORT.
+
+FROM `maya.md`, under its head FOR THE BUILDER, unchanged:
+
+- ENTRIES THE COUNT HELD CLEAN THAT ARE A DEITY'S OR A TALE'S PERSON: men Bakab, Chac, Hunab, Itzam, Tepeu (a creator
+  of the K'iche' book), Kukulcan, Kisin; women Acna and Akna (one goddess), Ixchel, Kanleox, Ahulane, Bolontiku, Chac
+  Chel, Ek Chuah, Kinich; Hunahpu (a hero of the K'iche' book).
+- FAMILY NAMES HELD AS GIVEN NAMES: Balam, Chan, Ek, Kan, Xib (men) and Chan, Xaman, Xoc, Yax, Oc (women) stand in
+  both lists; in the age they are lineage names.
+- A PERSON'S NAME HELD AS A FAMILY NAME: Kakupacal (a lord of Chichen Itza) and Paxbolon (a Chontal ruler). Quej is a
+  K'iche' word, of another Maya people; Itza is a people's name.
+- Nakul (men) reads as Nakuk misspelled: Nakuk Pech wrote the Chronicle of Chac Xulub Chen.
+- Che and Dzib also stand among today's place halves (tree; writing); as lineage names they are the age's own.
+
+AND FROM THAT SEAT'S STATE, the spelling: the colonial orthography of today's list (c and k, dz, x).

@@ -35,6 +35,7 @@ the Japanese; the Maya last, as the line allows. NAMES CHECK 1's re-marked rows 
 | Nahua (row H) | `abec4726` | 62 (40 men, 22 women) | 39 (28 KNOWN, 11 SEEN) | 38 of 39 searched; 61 of 62 in all | 1 (Michin) | 0 | 0 of 11 | SOUND |
 | Mongols, file 2 (row G again) | `8fa3caa1` | 90 (40 men, 50 women): 38 one row with file 1, 52 new | 36 of the new (29 KNOWN, 7 SEEN) | 30 of 36 searched; 46 of 52 new | 6 (Güchü, Tolun, Qorijin, Quurchin, Mertei, Bayaujin) | 0 | 0 of 7 | SOUND |
 | Japanese (row K) | `abec4726` | 92 (65 men, 27 women) | 54 (36 KNOWN, 18 SEEN) | 54 of 54 searched; 92 of 92 in all | 0 | 0 | 0 of 18 | SOUND |
+| Maya (row I) | `abec4726` | 27 (9 men, 18 lineage names) | 23 (21 KNOWN, 2 SEEN) | 22 of 23 searched; 26 of 27 in all | 1 (Iuit) | 0 | 0 of 2 | SOUND, and NOT ADMITTED as a people (N-125 point 1 (d)) |
 
 - NAHUA: 39 of the 40 men stand, against 36 lacked by the name: THE MEN ARE NOT SHORT (one short if the four doubtful
   entries of today's list leave). All 22 women stand, against 61 lacked: THE WOMEN STAND SHORT BY 39, as the research
@@ -75,6 +76,16 @@ the Japanese; the Maya last, as the line allows. NAMES CHECK 1's re-marked rows 
   (Teishi, Shoshi, Tokushi): kept, and said for the eye; Sadako is of the 10th century's last years, at the edge of the
   age held.
 
+- MAYA, read only as the chair ordered (not admitted as a people of their own; what the few names do is ruled with
+  the strays' unit). All 9 men's names stand: the lords of the Xiu papers, Landa and the Books of Chilam Balam, each
+  shown by an account. Of the 18 lineage names 17 stand and Iuit is NOT FOUND. THE WITNESS IS WEAKER THAN FOR THE
+  OTHER PEOPLES: no search reached Roys's lists or the Cozumel census of 1570, so eleven lineage names stand by the
+  Maya surnames of Yucatan as later records and today bear them (Hoil by the compiler of a Chilam Balam book, 1782;
+  Euan by a man of the 19th century and a town of Ceh Pech), not by the 16th century's own record. A reader with Roys's
+  books could tighten this. By eye: the Na- names (Nachi, Napot, Nachan, Naum) are the mother's lineage, as the report
+  says, not a birth name; Dzun is read by one scholar as a word for leader. Men 9 against 64 lacked: SHORT BY 55; women
+  none: SHORT BY 56; lineage names 17 against 15: NONE SHORT.
+
 ## SIGNED BY THE SEAT (N-96)
 
 - The sample's rule: every third SEEN row in the file's order, as NAMES CHECK 1 read it.
@@ -99,9 +110,9 @@ that name this seat, then this file. Branch `lane/names-check-b-2026-12-14`; pus
 HEAD:refs/heads/lane/names-check-b-2026-12-14`, never forced, never `--no-verify`, NO PULL REQUEST.
 
 DONE: the re-marking of NAMES CHECK 1's rows (`FOR-THE-BUILDER.md`, part one); the Nahua (pushed at `019bd1fb`); the
-Mongols as one list (`323009c3`); the Japanese (this push).
-NEXT, IN THIS ORDER:
-1. THE MAYA, as the line allows (`maya.tsv`, `maya.md`): not admitted as a people of their own (N-125 point 1 (d));
-   read what was entered.
-Push after each. Close as `NAMES CHECK 2 READ <sha>`. Messages to the chair so far: one, after the Mongols' push (the re-marking, the Nahua, the Mongols); one after the
-Japanese.
+Mongols as one list (`323009c3`); the Japanese (`b0ea0b59`); the Maya (the close).
+ALL FOUR UNITS ARE DONE; THE SEAT IS CLOSED: `NAMES CHECK 2 READ <the tip of this lane>`. Nothing waits. Units a
+successor might be given, only if the chair sends them: Gio, Tomoe and Tora (Japanese) searched for a real bearer;
+the Maya lineage names searched again in Roys's two books, if a reader can open them; Qorchi and Mönglik (Mongols)
+searched again under other spellings (Qorchi Noyan; Münglig), if the chair reopens NAMES CHECK 1's verdicts.
+Messages to the chair: one sent after 08:37 UTC (the re-marking, the Nahua, the Mongols, the Japanese); one at the close.
