@@ -449,7 +449,9 @@ function mesoamericanName(row, input, standing) {
   const n = p.nahua;
   const everyone = n.everyone[sex];
   const weights = row.standings[standing] || row.standings.middling;
-  const lordShare = Number(weights.lord || 0) / Object.values(weights).reduce((a, b) => a + Number(b), 0);
+  let total = 0;
+  for (const v of Object.values(weights)) if (typeof v === 'number') total += v;
+  const lordShare = Number(weights.lord || 0) / total;
   if (lordShare > 0 && at('form') < lordShare) {
     const tzin = (/** @type {string} */ g) => n.tzin.declared[g] || (n.tzin.asStored.includes(g) ? g : `${g.replace(/(tli|tl|li)$/, '')}${n.tzin.ending}`);
     const name = walk([...new Set([...n.highBorn[sex], ...everyone].map(tzin))], 'lord');

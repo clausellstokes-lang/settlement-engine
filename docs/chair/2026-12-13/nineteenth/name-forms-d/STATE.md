@@ -422,7 +422,9 @@ D 2's close's (N-96 (d)).
   PLANTS: the walk cut to one pick reds the used-up case alone; the reader's day name taken out reds the later mention's case
   alone; every standing given the high's lord share reds four cases (the "-tzin", the one-name, the birth-order and the
   "the Younger" cases). Taken out, `nameMaker.js` sha256 `4a4f405a6f7fd702` and `nameParts.js` `16d8bfec714ef8c4` before and
-  after. The other ten name files (`nameParts`, `nameFormsGuarantee`, `nameMaker`, `nameMakerWiring`, `nameOriginNotTown`, the
+  after. THE TYPE RATCHET refused the first push (one error, the lord's share summed over a union); the sum is made a typed loop,
+  the same figures: the three plants run again on it, each red as before, `nameMaker.js` `3ef8329e75e3e714` before and after;
+  the 18 births byte for byte with the first push's. The other ten name files (`nameParts`, `nameFormsGuarantee`, `nameMaker`, `nameMakerWiring`, `nameOriginNotTown`, the
   four other rows', `nameSeatsByBirth`, `nameTownYields`) 121 of 121 on the tree.
 - THE READERS PROVEN: for one name alone and for a day name `readNameParts` gives the whole name as the given name and no
   second part, `laterMentionWords` none (the name prints whole), `familyNameOf` none; "Tochtli the Younger" reads "Tochtli" with
@@ -486,7 +488,7 @@ script) for about ten minutes before I stopped it; it changed nothing in the tre
 - HUNKS IN FILES THE LANES SHARE, BY LINE AT THIS PUSH, each for the chair to read: `src/data/people/nameFormRows.js`: line 24
   (the import, after the South-Asian one); lines 217 to 259 (the block `MESOAMERICAN_HIGH`, `MESOAMERICAN_ONE`, `MESOAMERICAN`,
   before "THE ROWS, BY CULTURE"); line 264 (`mesoamerican: MESOAMERICAN` added to `NAME_FORM_ROWS`).
-  `src/generators/people/nameMaker.js`: line 216 (the branch, after the South-Asian line in `makeName`); lines 407 to 468
+  `src/generators/people/nameMaker.js`: line 216 (the branch, after the South-Asian line in `makeName`); lines 407 to 470
   (`mesoamericanBlockOf` and `mesoamericanName`, before `townNamesOf`). `src/data/people/nameForms.js`: lines 16 and 17 (the
   header's `dayNames`), 23 and 24 (the typedef), 69 to 77 (the block `mesoamerican` before `greek`).
   `src/data/people/nameParts.js`: lines 10 and 11 (rule 3's words), 45 to 46 and 48 to 49 (the day sets gathered), 59 to 60 (the
