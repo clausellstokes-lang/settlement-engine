@@ -3006,3 +3006,65 @@ that names `isSafeNextPath`, `lib/routes`, `signinAddress` or `useRoute` (69 fil
 each the base's own, red the same in a scratch worktree of the base: `tests/docs/architectureFreshness.test.js` (its two
 migration-count cases, as SIGNIN 18 named) and `tests/components/phoneChromeFloor.census.test.js` (its route baseline
 row, which counts pages' sizes, not the check); `npx eslint` of the three files: clean.
+
+### UNIT 2, THE JOINED TREE MERGED INTO THE LANE (the lane's unit 6)
+
+THE TIP, read by name at 00:24 UTC on 2026-12-14: `lane/fifth-join-2026-12-13` at
+**`d3cb5a1407603f488195bd2908a7e1f22bbc6d9b`**. One merge, one way, in a commit of its own (`752610bd8`). The conflicts
+were exactly the four files the join's measure named; no other file conflicted. Four more files merged clean
+(`src/components/SettlementsPanel.jsx`, `src/copy/en.js`, `src/lib/auth.js`, `src/lib/routes.js`), each equal to git's
+own three-way merge of the two sides: the commit hook changed nothing of the joined tree.
+
+### FOR THE JOINER (SIGNIN 19, unit 2), each of the four files: whose lines, and why
+
+- `src/App.jsx` (two places, the ground's preload and the painted ground): the join's call (`params` and `search`
+  passed, for a view that lists its pages) with the lane's one change kept: at the three sign-in addresses the ground is
+  the landing's (`home`), since those addresses draw the landing under the pop-up.
+- `src/components/howto/LivingWorldTab.jsx`: the join's ladder (its classes, its imports, the two imports it took out
+  stay out) with the lane's two imports, its two store reads and its press: the free-account rung opens the pop-up in
+  create account for a person with no account, and travels as before for a member.
+- `src/config/pageBackgrounds.js`: both sides' washes (`WASH_NAMES` holds the lane's `signin` and the join's five) and
+  both sides' grounds (the lane's three mail pages on the sign-in wash; the join's four pages and Create's two forms).
+- `tests/design/siteGrammarSheet.test.js`: both sides' describes, the lane's sign-in sheet first, then the join's Hall,
+  legal and Create sheets.
+
+### AFTER THE MERGE: WHAT WAS RUN, AND THE REDS BY NAME
+
+UNIT FILES (156 files: every unit file that names the four files, the sign-in's unit files, and the files that name the
+check): 2,681 passed, 40 skipped, 14 failed, in 8 files. THE SAME 14 CASES ARE RED AT THE JOIN'S TIP `d3cb5a140` (a
+scratch worktree, the 8 files): the joined tree's own, not this lane's: `doorSites.walker`, `phoneChromeFloor.census`
+(two cases), `deepCraftKillList` (borderRadius 78 of 77, boxShadow 60 of 59), `architectureFreshness` (two),
+`docCounts`, `negativeAssertionAnchor.walker`, `proseCorpusBytes` (two), `dossierProseManifest` (three). Two of them
+carry the lane's own entries as well, each red the same at the lane's base `f86a2b73278d` (a scratch worktree), so not
+the meeting's: `negativeAssertionAnchor.walker` lists `tests/ui/authModalAskedForm.test.jsx` (three bare negatives) beside
+the join's six files; `phoneChromeFloor.census` lists the six sign-in and mail rows beside the join's. ONE ROW MOVES BY
+THE MEETING, held for the join's one signing, not taken again: the census's `/about/guide` row reads floored 9 -> 2
+merged (9 -> 11 at the lane's base, 9 -> 0 with its files collapsed at the join's tip).
+THE LANE'S BROWSER ARMS on the merged tree: 102 passed, 7 failed. (i) FIVE (SIGNIN 18 unit 1's four two-tab cases with
+a sign-out, unit 2's one case): the Account page's button is "Sign out" in the joined tree (a words ruling), and the
+arms asked for "Sign Out": re-aimed, below; with it all five green. (ii) TWO (`SIGNIN 15 P7 G14`, "(a) closed by
+Close" and "(a) closed by Escape": 14 px off, steady): THE PRODUCT HOLDS G14: measured, the pop-up's opening and its
+close leave the scroll where it was; the joined Guide grows by some 300 px within half a second of its first paint, with
+no press, and the arm reads its start point while it grows. THE CHEAPEST MOVE OF THE TEST'S FORM (the start point read
+once the page's height stands still) was tried uncommitted: all of G14 and SIGNIN 18 units 1 and 2 green twice over;
+then taken out, the spec's sha256 equal to the re-aimed file. IT WAITS FOR THE CHAIR'S WORD (a test of the sign-in, of a
+kind point 16 (a) does not release).
+
+### SIGNED BY THE SEAT (N-96)
+
+- `e2e/signin-one-container.spec.js`, three lines (the describes `SIGNIN 18 unit 1` twice, `SIGNIN 18 unit 2` once):
+  OLD `getByRole('button', { name: 'Sign Out', exact: true })`, NEW `{ name: 'Sign out', exact: true }`. The cause: the
+  joined tree's Account page names its button "Sign out" by a words ruling (WORDS-BUILD C2, RULED-8).
+
+### FOR THE OWNER (SIGNIN 19)
+
+- Unit 1: a malformed link that sends a person on after signing in, written so that it is not in its plainest form:
+  OLD, some reached a page of this site by a roundabout address; NEW, they take the person to Create, as other refused
+  links do. Every ordinary link lands as before. No word changed.
+- Unit 2: nothing a person sees changes by the merge itself: both sides' work stands in the four files.
+
+### RESUME PLAN (SIGNIN 19, at the unit 2 merge)
+
+Unit 1 is built and pushed (arm `08ac24154`, cure `f9435fd18`). Unit 2's merge is committed (`752610bd8`) with the
+re-aim. OPEN: the chair's word on the G14 arm's start point (above). On the word: the one change in `pressGuideRoad`,
+the lane's browser arms whole (109 expected), push, close. Without it: the two G14 reds stand on the lane, named here.

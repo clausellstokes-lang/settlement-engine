@@ -1009,7 +1009,7 @@ test.describe('SIGNIN 18 unit 1: the pop-up shows only when asked, reads its add
       await signInInOtherTab(a, b);
       await expect(a.getByRole('dialog'), 'the sign-in made elsewhere closes it').toHaveCount(0);
       await b.goto('/account');
-      await b.getByRole('button', { name: 'Sign Out', exact: true }).click();
+      await b.getByRole('button', { name: 'Sign out', exact: true }).click();
       await expect(headerSignIn(a), 'tab A hears the sign-out').toBeVisible({ timeout: 10000 });
       await a.waitForTimeout(800);
       await expect(a.getByRole('dialog'), 'nobody asked: no pop-up').toHaveCount(0);
@@ -1021,7 +1021,7 @@ test.describe('SIGNIN 18 unit 1: the pop-up shows only when asked, reads its add
       await openByButton(a, which);
       await signInInOtherTab(a, b);
       await moveInSite(a, '/account');
-      await a.getByRole('button', { name: 'Sign Out', exact: true }).click();
+      await a.getByRole('button', { name: 'Sign out', exact: true }).click();
       const d = await popUpAt(a, SIGN_IN);
       expect(new URL(a.url()).search, 'the guard\'s return rides the address').toBe('?next=%2Faccount');
       await signInFrom(d);
@@ -1084,7 +1084,7 @@ test.describe('SIGNIN 18 unit 2: after the two tabs\' sequence, each address ope
     await openByButton(a, 'the Guide\'s');
     await signInInOtherTab(a, b);
     await b.goto('/account');
-    await b.getByRole('button', { name: 'Sign Out', exact: true }).click();
+    await b.getByRole('button', { name: 'Sign out', exact: true }).click();
     await expect(headerSignIn(a), 'tab A hears the sign-out').toBeVisible({ timeout: 10000 });
     for (const at of ADDRESS) {
       await moveInSite(a, at.path);
