@@ -185,6 +185,10 @@
 --       name, the log's mask and the tile columns read the names as before. A town whose withheld names hold no '_' is
 --       served as before. Client twin: publicSafe.js :: doorSpeltNames, in publicVeilPass, toPublicSafe's revealed person
 --       and unseenCaptureIds.js :: oneRuleAt.
+--   (20) (SERVER-VEIL 30, the chair's ruling on ROW T) A TIE WITH A WITHHELD END IS WITHHELD WHOLE: (6)'s root, where CL-5
+--       cut such a tie's sentences and CL-5b the lead's prose, leaves the tie out of `relationships` and the lead out of the
+--       record; every other tie is served as before. Reveal DM serves them whole, as before. Client twin: publicSafe.js ::
+--       publicVeilPass.
 -- NOTHING ELSE: no table, column, policy, row or stored data, no grant but (8) and no revoke but those named; every reader of the sanitizer, of the log's
 --   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
@@ -240,7 +244,8 @@
 --   then hidden; every road, held copies, Reveal DM and the production door; the record that carries no earlier name;
 --   the stored row; the writers; the twin).
 --   tests/security/servedVeilWhole.pglite.test.jsx (SERVER-VEIL 19 and 20: R1, R2 FROZEN, R3 NARRATED, R13, each on every
---   road and the production door beside its control; SERVER-VEIL 29, (19): the block 'THE POWERS' WANTS'; (19b): the block 'THE DOOR'S SPELLING').
+--   road and the production door beside its control; SERVER-VEIL 29, (19): the block 'THE POWERS' WANTS'; (19b): the block 'THE DOOR'S SPELLING'; SERVER-VEIL 30, (20): the block
+--   'ROW T').
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
@@ -1615,27 +1620,22 @@ begin
          and (n -> 'institution' ->> 'kind') in ('house', 'power')
          and coalesce(nullif(n -> 'institution' ->> 'key', ''), nullif(n -> 'institution' ->> 'name', '')) is not null
          and not coalesce((n -> 'institution' -> 'veiled') = 'false'::jsonb, false);
-      -- a veiled face's title by its ties: the `from` end's npc1Role, the `to` end's npc2Role; and a tie with a
-      -- withheld end is served without its description and its tension (CL-5, the fifteenth chair's ruling of 2026-12-04)
+      -- (20; ROW T): a tie with a withheld end is withheld whole (CL-5, the fifteenth chair's ruling of 2026-12-04, cut its
+      -- sentences here); every other tie is served as before
       if coalesce(array_length(veiled_ids, 1), 0) > 0 and jsonb_typeof(out -> 'relationships') = 'array' then
         out := jsonb_set(out, '{relationships}', (
-          select coalesce(jsonb_agg(
-                   case when jsonb_typeof(r) = 'object' then
-                     (case when coalesce((r ->> 'from') = any(veiled_ids), false) then r - 'npc1Role' else r end)
-                     - (case when coalesce((r ->> 'to') = any(veiled_ids), false) then 'npc2Role' else '' end)
-                     - (case when coalesce((r ->> 'from') = any(veiled_ids), false) or coalesce((r ->> 'to') = any(veiled_ids), false)
-                             then array['description', 'tension'] else '{}'::text[] end)
-                   else r end
-                   order by ord), '[]'::jsonb)
-            from jsonb_array_elements(out -> 'relationships') with ordinality as t(r, ord)));
+          select coalesce(jsonb_agg(r order by ord), '[]'::jsonb)
+            from jsonb_array_elements(out -> 'relationships') with ordinality as t(r, ord)
+           where not (jsonb_typeof(r) = 'object'
+                      and (coalesce((r ->> 'from') = any(veiled_ids), false) or coalesce((r ->> 'to') = any(veiled_ids), false)))));
       end if;
-      -- CL-5b: the relationship the page leads with, where it has a withheld end (a veiled face's name), is served without
-      -- its prose (`full`, `phrasing`, `tension`), as the tie itself is above
+      -- CL-5b, (20; ROW T): the relationship the page leads with, where it has a withheld end (a veiled face's name), is
+      -- withheld whole, as the tie itself is above
       if coalesce(array_length(veiled_ids, 1), 0) > 0 and jsonb_typeof(out -> 'prominentRelationship') = 'object'
          and exists (select 1 from jsonb_array_elements(case when jsonb_typeof(out -> 'npcs') = 'array' then out -> 'npcs' else '[]'::jsonb end) as t(n)
                       where jsonb_typeof(n) = 'object' and (n ->> 'id') = any(veiled_ids) and jsonb_typeof(n -> 'name') = 'string'
                         and ((n -> 'name') = (out -> 'prominentRelationship' -> 'npc1') or (n -> 'name') = (out -> 'prominentRelationship' -> 'npc2'))) then
-        out := jsonb_set(out, '{prominentRelationship}', (out -> 'prominentRelationship') - array['full', 'phrasing', 'tension']);
+        out := out - 'prominentRelationship';
       end if;
       -- 208 (ALLEGIANCE-CAR2, J-20): THE HALL'S HOLD IS DM-ONLY. The capture state is derived from the ruling three's
       -- HIDDEN allegiances, so the public page carries none of it: `criminalCaptureState` leaves the power structure,

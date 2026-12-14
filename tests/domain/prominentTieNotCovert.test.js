@@ -152,7 +152,12 @@ describe('CL-5c: the notable connection is drawn only from ties that carry their
     const towns = [];
     for (let i = 0; i < 40 && towns.length < 26; i += 1) {
       const owner = generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType: ['town', 'city', 'metropolis'][i % 3], _randomizePriorities: true }), null, { seed: `cl5c-${i}`, customContent: {} });
-      const page = projectShareVeil(toPublicSafe(owner), writeShareVeil({}, []));
+      const pub = projectShareVeil(toPublicSafe(owner), writeShareVeil({}, []));
+      // 217 (20; ROW T): a tie with a withheld end is now withheld whole; the town is made here as CL-5 served it (each such
+      // tie without its description and its tension), so the pick is still held to ties without their sentences
+      const kept = new Map((pub.relationships || []).map((r) => [r.id, r]));
+      const page = { ...pub, relationships: (owner.relationships || []).filter((r) => r && r.covert !== true)
+        .map((r) => kept.get(r.id) || Object.fromEntries(Object.entries(r).filter(([k]) => k !== 'description' && k !== 'tension'))) };
       if ((page.relationships || []).some((r) => r && !r.description && !r.tension)) towns.push(page);
     }
     expect(towns.length, 'anchored: public towns holding ties without their sentences').toBe(26);

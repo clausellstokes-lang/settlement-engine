@@ -1518,3 +1518,107 @@ describe('THE DOOR\'S SPELLING: the record\'s mask meets a withheld name in the 
     expect(doorSpeltNames(['Vesper_Cartel'])).toEqual(['Vesper_Cartel', 'Vesper Cartel']);
   }, 600_000);
 });
+
+// ── ROW T (SERVER-VEIL 30): A TIE WITH A WITHHELD END IS WITHHELD WHOLE, ON THE CHAIN AND ON ITS CLIENT TWIN ALIKE, AND IT COMES
+// BACK WHOLE WHEN THE MAKER LIFTS WHAT WITHHELD ITS END ─────────────────────────────────────────────────────────────────────
+describe('ROW T: a tie with a withheld end is withheld whole, on the chain and on its client twin alike', () => {
+  /** a made town: two withheld faces (a house's and a power's), two open people; a tie of every kind with a withheld end */
+  const face = (id, name, kind, key) => ({ id, name, role: 'agent', title: 'the agent', institution: { kind, key, veiled: true } });
+  const tie = (id, from, to, type, extra = {}) => ({ id, from, to, type, strength: 2, npc1Name: from, npc2Name: to, npc1Role: 'r1', npc2Role: 'r2',
+    description: `${id} said`, tension: `${id} strain`, ...extra });
+  const TTOWN = (lead = 'withheld') => ({
+    ...TOWN(false),
+    npcs: [{ id: 'npc_1', name: 'Mara Quell', role: 'Reeve', institution: { kind: 'house', key: 'Salt Exchange', veiled: false } },
+      { id: 'npc_2', name: 'Tob Lark', role: 'Miller' }, face('npc_3', 'Vel Cray', 'house', 'Black market'), face('npc_4', 'Ona Pike', 'power', POWER)],
+    relationships: [tie('t1', 'npc_1', 'npc_2', 'ally'), tie('t2', 'npc_3', 'npc_1', 'rival'), tie('t3', 'npc_2', 'npc_3', 'enemy'),
+      tie('t4', 'npc_3', 'npc_4', 'political'), tie('t5', 'npc_1', 'npc_4', 'respect'), tie('t6', 'npc_3', 'npc_1', 'patron_client', { covert: true, handler: true }),
+      tie('t7', 'npc_2', 'npc_1', 'family')],
+    prominentRelationship: { npc1: lead === 'withheld' ? 'Vel Cray' : 'Mara Quell', npc2: lead === 'withheld' ? 'Mara Quell' : 'Tob Lark', type: 'rival',
+      full: 'the lead said', phrasing: 'the lead phrased', tension: 'the lead strain' },
+  });
+  const WITHHELD = new Set(['npc_3', 'npc_4']); const NAMES = new Set(['Vel Cray', 'Ona Pike']);
+  const OPEN = ['t1', 't7'];
+  /** the ties with a withheld end a value serves, at any depth, and a lead that names a withheld face */
+  const withheldAt = (v, p = '', out = []) => {
+    if (Array.isArray(v)) v.forEach((x, i) => withheldAt(x, `${p}[${i}]`, out));
+    else if (v && typeof v === 'object') {
+      if (WITHHELD.has(v.from) || WITHHELD.has(v.to)) out.push(`${p}: tie ${v.id}`);
+      if (NAMES.has(v.npc1) || NAMES.has(v.npc2)) out.push(`${p}: the lead`);
+      for (const [k, x] of Object.entries(v)) withheldAt(x, `${p}.${k}`, out);
+    }
+    return out;
+  };
+  const recOf = (v) => (v && !Array.isArray(v.relationships) && v.settlement ? v.settlement : v);
+  /** a frozen copy as the maker's own writer takes it */
+  const TFROZEN = (rec) => writeShareVeil({}, [], { mode: 'snapshot', at: AT, snapshot: galleryPayloadFor(rec, { shareDm: false }) });
+  /** every form a record is served in, Reveal DM off */
+  const TFORMS = (rec) => [
+    ['plain', rec, {}], ['a marked share', rec, writeShareVeil({}, [])], ['a share\'s frozen copy', rec, TFROZEN(rec)],
+    ['a narrated copy', rec, {}, { narrated: rec }],
+    ['a withheld face revealed', rec, writeShareVeil({ npc_3: { revealDm: true }, npc_4: { revealDm: true } }, [])],
+  ];
+  const tRoads = (s) => [...allRoads(s), ['the frozen copy served', s.gallery.gallery_member_overrides?.$veil?.snapshot ?? null],
+    ['the link\'s overrides', s.link.gallery_member_overrides], ['the gallery page', s.pages[0]], ['the link page', s.pages[1]]];
+
+  it('the class: every road and both pages, in every form: no tie with a withheld end is served, nor a lead that names a withheld face', async () => {
+    const found = [];
+    for (const [label, rec, ov, opts] of TFORMS(TTOWN())) {
+      const s = await serve(rec, ov, opts);
+      expect(s.imported, `${label}: the import serves the row`).toBeTruthy();
+      for (const [road, v] of tRoads(s)) for (const at of withheldAt(v)) found.push(`${label}: ${road}${at}`);
+    }
+    expect(found, 'by form and road').toEqual([]);
+  }, 600_000);
+
+  it('what is served is the open ties alone, each as before, so a count of ties agrees with the ties served; an open lead is served as before', async () => {
+    const differ = [];
+    for (const lead of ['withheld', 'open']) {
+      for (const [label, rec, ov, opts] of TFORMS(TTOWN(lead))) {
+        const s = await serve(rec, ov, opts);
+        for (const [road, v] of tRoads(s).filter(([r]) => !/overrides/.test(r))) {
+          const d = recOf(v);
+          if (!d) continue;
+          const ids = (d.relationships || []).map((r) => r.id);
+          if (JSON.stringify(ids) !== JSON.stringify(OPEN)) differ.push(`${lead}: ${label}: ${road}: ${JSON.stringify(ids)}`);
+          for (const r of d.relationships || []) if (r.description !== `${r.id} said` || r.tension !== `${r.id} strain`) differ.push(`${lead}: ${label}: ${road}: ${r.id} as served`);
+          const pr = d.prominentRelationship;
+          if (lead === 'open' && !(pr && pr.full === 'the lead said' && pr.type === 'rival')) differ.push(`${lead}: ${label}: ${road}: the lead`);
+        }
+      }
+    }
+    expect(differ, 'by lead, form and road').toEqual([]);
+  }, 600_000);
+
+  it('the lift: the maker\'s Reveal DM serves every tie whole, a withheld end\'s included, with the lead, on the roads it serves', async () => {
+    const rec = TTOWN();
+    const s = await serve(rec, writeShareVeil({}, []), { dm: true });
+    for (const [road, v] of [['the gallery read', s.gallery.data], ['the import', s.imported?.data], ['the gallery page', s.pages[0]]]) {
+      const d = recOf(v);
+      expect((d.relationships || []).map((r) => r.id), road).toEqual(['t1', 't2', 't3', 't4', 't5', 't6', 't7']);
+      expect(d.relationships.find((r) => r.id === 't2'), road).toEqual(rec.relationships[1]);
+      expect(d.prominentRelationship, road).toEqual(rec.prominentRelationship);
+    }
+  }, 600_000);
+
+  it('the twin: the client answers as the chain in both modes, and the records the players\' page and its readers are cut from carry no such tie', async () => {
+    const { playersRecordAtRest } = await import('../../src/domain/display/playersRecordAtRest.js');
+    const { publicVeiledRecordOf } = await import('../../src/domain/display/publicSafe.js');
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    const found = [];
+    for (const lead of ['withheld', 'open']) {
+      const rec = TTOWN(lead);
+      for (const full of [false, true]) {
+        const twin = toPublicSafe(clone(rec), { full });
+        const chainOf = await sql(full ? 'select public._gallery_dm_full_json($1::jsonb) as r' : 'select public._gallery_sanitize_public_json($1::jsonb) as r', [JSON.stringify(rec)]);
+        expect(twin.relationships, `${lead}: full ${full}: the ties, twin against chain`).toEqual(chainOf.relationships);
+        expect(twin.prominentRelationship, `${lead}: full ${full}: the lead, twin against chain`).toEqual(chainOf.prominentRelationship);
+        if (!full) for (const at of withheldAt(twin)) found.push(`${lead}: the twin${at}`);
+      }
+      for (const [l, v] of [['the players\' record at rest', playersRecordAtRest(clone(rec))], ['the readers\' record', publicVeiledRecordOf(clone(rec))],
+        ['the writer of a frozen copy', galleryPayloadFor(clone(rec), { shareDm: false })], ['a withheld face revealed', toPublicSafe(clone(rec), { memberOverrides: { npc_3: { revealDm: true } } })]]) {
+        for (const at of withheldAt(v)) found.push(`${lead}: ${l}${at}`);
+      }
+    }
+    expect(found, 'by lead and record').toEqual([]);
+  }, 600_000);
+});

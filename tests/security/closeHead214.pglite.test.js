@@ -168,6 +168,15 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
     "-- 217 (SERVER-VEIL): the names by the one helper the log's mask reads (216's, re-created above: each hidden row's",
     '-- name by _gallery_power_name; an empty name masks nothing), so the record and the log mask the same names',
     'hidden_names := public._gallery_hidden_power_names(value);',
+    "-- (20; ROW T): a tie with a withheld end is withheld whole (CL-5, the fifteenth chair's ruling of 2026-12-04, cut its",
+    '-- sentences here); every other tie is served as before',
+    "select coalesce(jsonb_agg(r order by ord), '[]'::jsonb)",
+    "from jsonb_array_elements(out -> 'relationships') with ordinality as t(r, ord)",
+    "where not (jsonb_typeof(r) = 'object'",
+    "and (coalesce((r ->> 'from') = any(veiled_ids), false) or coalesce((r ->> 'to') = any(veiled_ids), false)))));",
+    "-- CL-5b, (20; ROW T): the relationship the page leads with, where it has a withheld end (a veiled face's name), is",
+    '-- withheld whole, as the tie itself is above',
+    "out := out - 'prominentRelationship';",
     "then jsonb_set(f, '{contestsNiche}', 'true'::jsonb) else f end) - array['captureState', 'modifier', 'formerNames']",
     "-- 217 (13; SERVER-VEIL 18): a power's earlier names are the veil's own bookkeeping, served on no road",
     "else f - array['captureState', 'formerNames'] end order by ord), '[]'::jsonb)",
@@ -194,7 +203,7 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
     "-- (10): last, a captured hidden power's minted ids (parsed whole) read as an unseen interest's",
     'out := public._gallery_unseen_capture_ids(out, mask_names, unmasked);',
   ]);
-  expect(at214.filter((l) => !at217.includes(l)).length, "214's lines 217 does not carry: the changes' old lines").toBe(19);
+  expect(at214.filter((l) => !at217.includes(l)).length, "214's lines 217 does not carry: the changes' old lines").toBe(33);
   expect(kept.length).toBe(at217.length - added.length);
   expect(lastDefiner('_gallery_carry_tie_role')).toBe(HEAD);
   // master's 204 stands byte for byte under its own number
@@ -230,11 +239,11 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
     expect(Object.keys(before.relationships[0]).filter((k) => /^npc[12]Role$/.test(k))).toEqual([]);
     expect(after.relationships[0].npc1Role).toBe('Ferry warden');
     expect(after.relationships[0].npc2Role).toBe('Toll keeper');
-    expect('npc1Role' in after.relationships[1]).toBe(false); // the veiled face (the line's pass), not restored by the carry
-    expect(after.relationships[1].npc2Role).toBe('Ferry warden');
+    expect(before.relationships.map((r) => r.id), 'anchored: served at 213').toEqual(['tie_n1', 'tie_n3']);
+    expect(after.relationships.map((r) => r.id)).toEqual(['tie_n1']); // 217 (20; ROW T): the veiled face's tie is withheld whole, its role with it
   });
 
-  it('CL-5: a tie with a withheld end is served without its description and its tension; an open tie keeps both (server and client)', async () => {
+  it('CL-5, ROW T: a tie with a withheld end is withheld whole; an open tie keeps its description and its tension (server and client)', async () => {
     const before = await cut.dossier('close-ford');
     const after = await whole.dossier('close-ford');
     const client = JSON.parse(JSON.stringify(toPublicSafe(TOWN)));
@@ -242,21 +251,19 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
     expect(before.relationships[1].description, 'anchored: served at 213').toBe(TOWN.relationships[1].description);
     expect(before.relationships[1].tension, 'anchored: served at 213').toBe(TOWN.relationships[1].tension);
     for (const [served, side] of [[after, 'server'], [client, 'client']]) {
-      expect(served.relationships[1].id, side).toBe('tie_n3');
-      expect(Object.keys(served.relationships[1]).filter((k) => k === 'description' || k === 'tension'), side).toEqual([]);
+      expect(served.relationships.map((r) => r.id), side).toEqual(['tie_n1']);
       expect(served.relationships[0].description, side).toBe(TOWN.relationships[0].description);
       expect(served.relationships[0].tension, side).toBe(TOWN.relationships[0].tension);
     }
   });
 
-  it('CL-5b: the relationship the page leads with, where it has a withheld end, is served without its prose (server and client)', async () => {
+  it('CL-5b, ROW T: the relationship the page leads with, where it has a withheld end, is withheld whole (server and client)', async () => {
     const before = await cut.dossier('close-ford');
     const after = await whole.dossier('close-ford');
     const client = JSON.parse(JSON.stringify(toPublicSafe(TOWN)));
     expect(before.prominentRelationship.full, 'anchored: served at 213').toBe(TOWN.prominentRelationship.full);
     for (const [served, side] of [[after, 'server'], [client, 'client']]) {
-      expect(Object.keys(served.prominentRelationship).filter((k) => k === 'full' || k === 'phrasing' || k === 'tension'), side).toEqual([]);
-      expect(served.prominentRelationship.npc1, side).toBe('Cass');
+      expect('prominentRelationship' in served, side).toBe(false);
     }
     // an open lead keeps both (the client; the born towns below hold the server to the client row for row)
     const open = JSON.parse(JSON.stringify(toPublicSafe({ ...TOWN, prominentRelationship: { ...TOWN.prominentRelationship, npc1: 'Bo' } })));

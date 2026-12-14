@@ -3371,3 +3371,78 @@ MOVED. FOR THE OWNER'S SIGNING from the cost: nothing.
 RESUME PLAN: ROW T, A TIE'S KIND: OPEN (the chair's, by message; a successor builds it after the proofs, on the chair's word).
 Nothing else of this lane is left to build or to prove. The migration stays off the owner's checklist until the chair
 says otherwise; it is applied by the owner's hands alone. A successor without this seat's messages needs none.
+
+# SERVER-VEIL 30 (seat of the nineteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating d29d336ddfcec9d8896c8f154c0f8b5c2d782a49, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name, no fast-forward needed; opened 2026-12-14, its first measure at 06:36 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee. This seat's rows, in the chair's order: ROW T, A TIE'S
+KIND (N-118 point 1 (b)); then the proofs for that cure alone, on the chair's word; then one row for the owner. Every particular
+goes to the chair by message only (COMMON point 7). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## THE BASE (written 2026-12-14 07:28 UTC)
+SERVER-VEIL 29's figures taken as this seat's (N-96 (d)): the tip is the one its STATE names. Known reds carried by name, each red
+at this seat's cure exactly as at the base: `pdfCureIncomeMixServed` (2 of 5); `architectureFreshness` (2); `docCounts` (1);
+`netCurrentExtractorAnchor` (1); `ruinFilterRoster` (1); `writerReach` (1).
+
+## ROW T, A TIE'S KIND: CURED BEFORE RELEASE (its own commit; written 2026-12-14 07:28 UTC; CONFIRMED)
+THE GUARANTEE (the chair's ruling, N-118 point 1 (b); WITHHELD WHOLE): A TIE WITH A WITHHELD END IS WITHHELD WHOLE, ON THE CHAIN
+AND ON ITS CLIENT TWIN ALIKE, AND IT COMES BACK WHOLE WHEN THE MAKER LIFTS WHAT WITHHELD ITS END. The relationship the page leads
+with is such a tie where it has a withheld end, and is withheld whole with it.
+THE MEASURE, sent to the chair by message at 06:42 UTC, asking nothing (no bound met): every served road and both pages, six
+forms, and the twin; the count a page prints; the lift. One surprise, the size, sent with it: over the lane's records, on the
+players' record at rest, 954 of 7,104 ties have a withheld end; over the reader's, 2,233 of 16,000.
+BUILT, chain (217 (20), header and one body): `_gallery_sanitize_public_json`'s root, at the place CL-5 cut such a tie's sentences,
+leaves the tie out of `relationships` (the case becomes a `where`), and at CL-5b's place leaves the lead out of the record. Twin:
+`publicSafe.js :: publicVeilPass`, the same two places (the `.map` becomes a filter; the lead is deleted). Every other tie is
+served as before. Reveal DM serves them whole, as before. No grant, signature, rights or search path moves. No sentence a person
+reads moves. THE COUNT: the page's counts of ties are counted from the ties served, so they agree with them; no record serves a
+count of ties.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'ROW T: ...', new), run by name:
+- 'the class: ...': every road and both pages, five forms. RED FIRST at d29d336dd; green here.
+- 'what is served is the open ties alone, ...': a lead withheld and a lead open, every road and page, five forms. Red at
+  d29d336dd; green here.
+- 'the lift: ...': Reveal DM serves every tie whole, with the lead (the control; green at both).
+- 'the twin: ...': both modes against the chain, and the records the players' page, its readers and the writer of a frozen copy
+  are cut from. Red at d29d336dd; green here.
+PLANTS, each run on the block by name, red, the file restored: T SERVER (the chain's tie cut out: 3 red); T LEAD (the chain's lead
+cut out: 2 red); T CLIENT (the twin's tie cut out: 3 red); T CLIENT LEAD (the twin's lead cut out: 2 red). Restored: 217 sha256
+71fc15645d97658e46b373689e93d0f703c7a00869c9411db56d999d41349fbe, `publicSafe.js`
+dff41d0caf33b2095cdc68301365113f8a4389531ff6fb9256bf275565802018, each equal before and after.
+THE ARMS OF EVERY EARLIER CURE: the arm file whole and the cost row, by name: 74 of 74.
+TESTS WHOSE TEXT THIS SEAT EDITED, each re-aimed to the chair's ruling (CL-5's served-without-sentences form is replaced by
+WITHHELD WHOLE), no assertion of a withheld thing taken out, each old beside new:
+| file | old | new |
+| --- | --- | --- |
+| `closeHead214.pglite.test.js`, the directed tie's roles | the withheld end's tie served, its role withheld | anchored: both ties served at 213; at the head the open tie alone |
+| `closeHead214.pglite.test.js`, CL-5 (title: 'CL-5, ROW T: ...') | the withheld end's tie served without its description and its tension | the open tie alone is served, server and client; the open tie keeps both (unchanged) |
+| `closeHead214.pglite.test.js`, CL-5b (title: 'CL-5b, ROW T: ...') | the lead served without its prose, its names kept | the lead is not served, server and client; an open lead keeps its prose (unchanged) |
+| `gallerySanitizer.pglite.test.js`, 207's veiled face's ties | both ties served, the veiled end's title off each; the ties resolve | anchored: the record holds both ties; none is served; both people are served; the title nowhere (unchanged) |
+| `prominentTieNotCovert.test.js`, CL-5c | its towns are the players' records as the projection serves them | its towns are made as CL-5 served them (each such tie without its two sentences), since the projection now serves none; the anchor (26 towns), the 780 draws and both assertions unchanged |
+SIGNED BY THE SEAT (N-96):
+| file | old | new | cause |
+| --- | --- | --- | --- |
+| `tests/security/closeHead214.pglite.test.js` (PRESENCE) | the list as (19b) left it; 214's lines 217 does not carry: 19 | nine lines added by name ((20)'s two comments, its `select`, `from`, `where` and its condition; CL-5b's two comments, `out := out - 'prominentRelationship';`); 33 | this seat's own lines: the 14 lines of CL-5's and CL-5b's old body leave |
+GATES at the cure: every test file that reads the twin, the migration, the grants' register, the chain's harness, the veil's table
+or a migration by path, 230 files, run once by name: 3,911 of 3,926 green, 1 skipped; the 14 red these and no other: the base
+reds of THE BASE (8) and the six tests re-aimed above (then green, the three files by name, exit 0). The cost row
+`servedReadCost.pglite.test.js` by name: green; its cases unedited, THE PIN IS NOT MOVED. `typecheck:domain:strict` exit 0
+(1113, the ceiling); eslint on the changed files exit 0.
+FOR THE OWNER'S TABLE (the proofs take it): the body of `_gallery_sanitize_public_json` changes; nothing is new and nothing leaves.
+THE MAKER'S OWN SCREEN: the maker's own view reads the record itself and does not move. The player view of the maker's screen is
+the players' page, and moves with it.
+NAMED, NOT BUILT: one line more was sent to the chair by message only.
+
+## SERVER-VEIL 30: RESUME PLAN (written 2026-12-14 07:28 UTC)
+| label | word |
+| --- | --- |
+| ROW T, A TIE'S KIND | CURED BEFORE RELEASE (this commit); THE CHAIR READS IT LINE BY LINE, ONCE |
+| THE PROOFS FOR ROW T | NOT YET RUN: after the chair's word, once |
+| THE OWNER'S ROW | NOT YET WRITTEN: after the proofs |
+A successor without this seat's messages starts here: read this section; wait for the chair's word on ROW T on the record
+(COMMON point 12). Then THE PROOFS FOR THIS CURE ALONE, as SERVER-VEIL 29's section words the run: records by
+`measure/gen-records.mjs` (lane, reader), worktrees of 1c9673230 (base) and of this lane's code tip (tip) in scratch with
+node_modules linked, `S=<scratch> sh measure/jobs.sh base tip` (about an hour; keep the turn with waits under ten minutes), then
+`python3 measure/compare.py base tip`: what differs must be exactly the ties with a withheld end and the lead with one, counted
+town by town and field by field; anything else is a STOP. Then the owner's table (`measure/catalog.mjs`), both chains, both trees:
+the sanitizer's body alone moves. Then the cost row and its pin. Then the owner's row: what a players' page showed of such a tie
+and shows now, in a person's words, and the counts by the town's size. The migration stays off the owner's checklist until ROW T
+is cured, read and proven; it is applied by the owner's hands alone.
