@@ -6,7 +6,10 @@ cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 Seat: FIFTH JOIN 8, the joiner seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
 Session: session_01FbPLbegTv46emUS32okvXH. Seated at 10:13 UTC on 2026-12-14 (N-128 point 6 (b), N-129 point 3).
 Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-FIFTH-JOIN-8.txt` on the record at `ce9e396ab3bc`, sha256
-`495b66a5f9124318f5b68132146a0afa76fb923acac5d0b63a46ce8a087aba7d`, checked at seating. THE ORDER, typed by the chair after
+`495b66a5f9124318f5b68132146a0afa76fb923acac5d0b63a46ce8a087aba7d`, checked at seating. THE BASE MOVED BY ONE COMMIT AFTER SEATING: FIFTH JOIN 7's last, `9af889f4a22d5cd9ea7f1e1d08d134d6932a7880`
+(STATE.md alone, its RESUME PLAN re-typed to the same two shas), found at the first push of merge 35 and sent as a STOP; RULED
+by the chair's message of 10:23 UTC (not a second writer; taken by an ordinary merge, since this tree had moved past
+`70ef5a9c2096`). THE ORDER, typed by the chair after
 point 10 of the seating message: merge 35 (the voices' lane at `344a6acd544c`, N-128 point 4), merge 36 (the join's
 cures' lane at `1eab5248f7d0`, N-128 point 3), each at the sha named; after every merge the edge guard by name; this seat
 cures nothing.
@@ -34,7 +37,7 @@ of that tip, is merged.
 ## RESUME PLAN (FIFTH JOIN 8; kept current)
 
 1. A full clone (`git fetch --unshallow origin`), `npm ci`. This tip's gates are the successor's base.
-2. MADE: merge 35, the voices' lane at `344a6acd544c`.
+2. MADE: merge 35, the voices' lane at `344a6acd544c`; then FIFTH JOIN 7's last STATE commit `9af889f4a22d`, taken by a plain merge as the chair ruled.
 3. NEXT: merge 36, `lane/join-cures-5-2026-12-14` at `1eab5248f7d0ffe130787ddfd777a4c1c8f190b5` (JOIN CURES 8's close),
    never at the lane's tip (JOIN CURES 9 writes it beyond). Measured clean against merge 35's commit. Its part FOR THE
    JOINER (JOIN CURES 7 and 8): the nine rows of the widened register under the made file's entry; the ONE LIST case of
