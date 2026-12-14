@@ -1183,3 +1183,49 @@ remote equals the head; nothing is unpushed.
    out of `WAITING` only when every line reads true); unit 5 (the goal's site, NAMES BUILD 6's RESUME PLAN item 2); unit 6 (the
    plain column, BUILD 2's RESUME PLAN item 4); unit 7 (the cremation rungs said in one message to the chair). Then stop.
 4. OPTIONAL FOLLOW-UP, named, not built: a twin test over every string literal under `src`.
+
+# NAMES ROWS BUILD 7: STATE (carried on from NAMES ROWS BUILD 6 above)
+
+- **Seat:** NAMES ROWS BUILD 7, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
+  the one writer of `lane/names-rows-2026-12-13` from `3856a174f5ac`. Start file:
+  `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-BUILD-7.txt` on the record at `493b3662f340`, its sha256
+  `34242134...b25e` matched. COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-4 to -7, this STATE (BUILD 6 whole), N-73 point 1
+  (c), N-77 points 1 and 2, N-108 point 2 (h), N-117 point 3, N-119 and N-120 read. THE TWO AMENDMENTS of the seating
+  message (N-120 point 1): `src/domain/rumors/rumorWords.js` is NOT this lane's (the voices' builder takes it); the edge
+  guard `tests/architecture/engineCoreLazyEdge.test.js` runs by name before every push that changes an import under
+  `src`, and no edge is added (its three at the join's tip are the base).
+
+## STEP 1, THE BASE (06:45 to 06:52 UTC)
+
+| check | figure |
+|---|---|
+| the lane read by name | `3856a174f5ac` letter for letter; the checkout unshallowed |
+| `npm ci` | exit 0 |
+| `typecheck:ratchet`, `typecheck:domain:strict`, `lint` | exit 0: 167, 1113, 0 errors (40 warnings) |
+| the ten named files | 542 of 542 |
+
+## UNIT 2, THE LANE MEETS THE JOIN, ONE MERGE (06:53 to 07:02 UTC)
+
+`f52323647`: `lane/fifth-join-2026-12-13` at `5b3d845e3de8837f75a1b75b638192e9d1eca486` (read by name at 06:53 UTC; merge 25
+made, 26 and 27 not yet) merged into this lane, a commit of its own. Measured first by `git merge-tree`: NO CONFLICT (tree
+`59dd8bc41251`; the committed tree differs from it by the manifest's one member alone; lint-staged changed nothing). The lock
+file equal.
+
+THE PACKETS' ROW: the merge stages `docs/implementation/PACKET_MANIFEST.json`; the join's tip does not hold DOM-4's member;
+the validator red on `DOM-4.requiredSymbols[4]` alone. The row gained one member, `retiredBy`, letter for letter from N-117
+point 3 (b) (SIGNED BY THE CHAIR), named in the merge commit's message. The validator: valid, 257 packets;
+`tests/scripts/implementationPackets.test.js` 21 of 21. EM-R4's rows are not on this tree (the name forms' lane is not in the
+join).
+
+After it: the gates exit 0 (167, 1113, 0 errors). The ten named files, the two walkers that read every test file and the
+edge guard, 13 files by name: 8 green, 5 red, EVERY RED AS CLASSED by the joiner's merge 24 and 25 rows:
+
+| file | red | whose |
+|---|---|---|
+| `houseNameCallers.scan` | 1: seven importers unclassed (`InstitutionsRoll.jsx`, `PeopleRoll.jsx`, `PowerRegister.jsx`, `institutionsView.js`, `powerView.js`, `servicesView.js` of the organic proving pages; `src/domain/rumors/rumorWords.js`) | THE MEETING: this seat's unit 3 for the six; `rumorWords.js` the voices' builder's (N-120 point 1 (a)) |
+| `negativeAssertionAnchor.walker` | 2: this lane's 10 in 7 files (`houseNamesInteriorBatch` 1, `houseNamesNewBatchA` 2, `houseNamesSummaryRoster` 1, `houseNamesDisplayBatchB` 1, `houseNamesDisplayBatchC` 1, `houseNamesPrintBatchA` 2, `houseNamesPrintLibBatch` 2), beside the join's own rows; the quarantine as the join's | this seat's unit 4 (the 10); the rest the join's |
+| `mutationCoverageManifest` TOTALITY | 18 files: this lane's 2 (`houseNameCallers.scan`, `doorFormsWithheld`) and the join's 16 | this seat's unit 4 (the 2); the rest the join's |
+| `presumedThings.walker` | ARM 1 2, ARM 2 12 | the join's, as merge 23's rows |
+| `engineCoreLazyEdge` | 2: the three edges of N-120 point 2 | THE BASE (Amendment 2); FIRST PAINT 2's cure |
+
+THE DOOR'S GUARANTEE by execution: `doorFormsWithheld` green among them (it reds only in the manifest's TOTALITY).
