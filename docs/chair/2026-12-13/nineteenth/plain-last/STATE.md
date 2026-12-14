@@ -1,5 +1,84 @@
 # PLAIN LAST: STATE (kept current at every push)
 
+## PLAIN LAST 3 (the successor by pointer of PLAIN LAST 2; this part is newer than everything below it)
+
+Seated 11:32 UTC on 2026-12-14 by the nineteenth chair (`session_01FbPLbd8Yzbwhf42pzargjB`). Start file
+`docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-LAST-3.txt` on the record at `ac6412a944ea`, sha256
+`e24ec1f1...990c`, matched. Base: the lane's tip `b478e693a86abe7d4d139c9f75fc91f2ddf4d39a` (PLAIN LAST 2's close), read
+by name and equal to the checkout. Its reds are PLAIN LAST 2's (N-96 (d)). The seating message's points (i) to (v),
+written by the chair at 11:32 UTC, are newer than the start file and set the order: (iv) and (ii) in one small commit;
+sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sentences).
+
+| unit | what | state |
+|---|---|---|
+| 1 | THE BASE | DONE 11:43 UTC: `npm ci` 0; the three push gates 0 (strict 1113 of 1113, lint 0 errors 40 warnings, the base's) |
+| (iv)+(ii) | the walker's manifest entry; the account preference's line; Quick start's two words of the chair | BUILT, the first push |
+| section 4 | Reference | LEFT |
+| section 5 | Frequently asked questions | LEFT |
+| section 3 | The living world, hidden whole behind its shut door, its anchor unpublished (seating (iii)) | LEFT |
+| (b) | the share's sentences in the chair's signed words | LEFT |
+
+### (iv) AND (ii): ONE SMALL COMMIT
+
+- (iv) THE MANIFEST: `tests/lint/appVoice.walker.test.js` had no entry in `scripts/mutation-coverage-manifest.json`
+  (the manifest's totality case red on it at the base, with two other files not this lane's). ADDED in the form the
+  manifest's newest entries have: `kind: 'rationale'`, the reason inline (the walker's five plants run in memory beside
+  their cured twins on every run; a sweep plant's revert is the forbidden checkout). The totality case now names only
+  the two files not this lane's (`houseNameCallers.scan`, `doorFormsWithheld`).
+- (iv) THE ACCOUNT PREFERENCE: its description "Pre-check the narrated prose pass on the forge." GOES (the label says
+  it). The line it raised in the walkers of presumed things leaves with it: `presumedThings.walker` arm 1's fresh list
+  and `presumptionClasses.walker`'s new-line list no longer name it. No row added anywhere.
+- (ii) QUICK START: step 5 reads "Before the session, read Overview, NPCs and Power. At the table, press Open Tonight."
+  The button's printed label read first: `TONIGHT_COPY.open` is "Open Tonight" (`src/domain/summary/tonightSheet.js`),
+  printed on Overview behind the `tableView` flag, which is on by default (`src/lib/flagRegistry.js`). The Constraint
+  sentence's brackets lose "neighbours"; its house-voice twin loses "the temper of its neighbours" by the same reason (no
+  control sets a neighbour before a forge): a reading, listed (N-96 (b)).
+- THIS LANE'S OWN DEBT FOUND AND CURED: the Guide's first two sections (PLAIN LAST 2) left 8 rows of
+  `tests/lint/presumedThings.widened.register.json` stale (lines of the old Guide that are gone), red in
+  `presumedThings.walker`'s "no stale row". Removed through the register's own door
+  (`node scripts/presumed-things-door.mjs --shrink`: "removed 8 stale rows"), the register only shrinking. Green after.
+- A STOP ON TWO ROWS (sent to the chair): the same walker's arm 1 reds on two lines PLAIN LAST 2's Quick start added,
+  each a control's printed label: "Forge a draft" (read as the smith) and "Save to Library" (read as the library house).
+  A row that lets a line off the guard is the chair's (N-96, kept); the label must be named letter for letter, so no
+  rewording cures it. They stand red until the word.
+- HOLDERS BY NAME (31 files: every test reading the Guide's two files or the account's section, the four walkers named
+  above): green but `deepCraftKillList` 2 (the base's), `mutationCoverageManifest` 1 and `presumptionClasses.walker` 1
+  (each only other lanes' files now), `presumedThings.walker` 1 (the compendium's made file and three tabs, other lanes';
+  and the two rows of the stop above).
+
+### SIGNED BY THE SEAT (N-96), PLAIN LAST 3
+
+| file | old | new | cause |
+|---|---|---|---|
+| `scripts/mutation-coverage-manifest.json` | no entry for `tests/lint/appVoice.walker.test.js` | one `rationale` entry | the chair's (iv), N-96 (a) |
+| `tests/lint/presumedThings.widened.register.json` | 8 rows of the old Guide's lines | (rows out, by the door's `--shrink`) | the lines are gone (PLAIN LAST 2's sections 1 and 2) |
+| (a reading, N-96 (b)) | the Constraint sentence loses "neighbours" | its house-voice twin loses "the temper of its neighbours" too | the same reason, the same sentence in the other voice |
+
+### FOR THE JOINER, PLAIN LAST 3
+
+| file | hunk |
+|---|---|
+| `scripts/mutation-coverage-manifest.json` | one entry (iv) |
+| `src/components/account/AccountPreferencesSection.jsx` | one description gone (iv) |
+| `src/components/HowToUse.jsx`, `src/components/howto/HandbookVoiced.jsx` | Quick start step 5; the Constraint sentence in both voices (ii) |
+| `tests/lint/presumedThings.widened.register.json` | 8 stale rows out |
+
+### RESUME PLAN, PLAIN LAST 3 (for a successor on another account, from this file alone)
+
+1. A full clone; `npm ci`; read COMMON (`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the record
+   `lane/chair-2026-11-08`), `prompts/START-PLAIN-LAST-3.txt` there with what it takes by pointer, the chair's entries
+   from N-136 on that name PLAIN LAST or this lane, this part of this file and OLD-NEW.md.
+2. The lane's tip is the base; its reds are those named under HOLDERS above (all other lanes' but the stop's two rows).
+3. OWED, in order: SECTION 4, Reference (`Reference()` in `src/components/HowToUse.jsx`: the register row "Every catalog
+   the engine uses is in the"; the Library's "Campaigns" row says what section 2 says; the custom content paragraph and
+   the Realm's map group run through shut doors: drawn only while open, red first, one plant; the share entry's
+   sentences NOT TOUCHED); SECTION 5, FAQ (the account FAQ's keys, shared with the Account page); SECTION 3, The living
+   world, as the seating message's point (iii) rules it (hidden whole while the Realm is shut, by the doors' one
+   record, with its index line; its anchor unpublished while shut: the list of published anchors reads the doors'
+   record; `aboutSplit`'s pin keeps its assertion letter for letter; a link to the anchor from another page drawn on the
+   same condition; red first, one plant); then ruling (b) of the start file, one commit.
+4. THE STOP ON TWO ROWS (above) waits on the chair's word; build only what it signs.
+
 ## PLAIN LAST 2 (the successor by pointer; this part is newer than everything below it)
 
 Seated 10:40 UTC on 2026-12-14 by the nineteenth chair (`session_01FbPLbd8Yzbwhf42pzargjB`). Start file

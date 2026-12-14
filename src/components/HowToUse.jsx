@@ -214,7 +214,7 @@ function QuickStart() {
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
         <strong style={{ color:GOLD }}>Constraint</strong> is the method. You set what is possible (priorities,
-        stress conditions, forced institutions, terrain, neighbours), and the settlement satisfies all of it at once.
+        stress conditions, forced institutions, terrain), and the settlement satisfies all of it at once.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
         <strong style={{ color:GOLD }}>Coherence</strong> follows from constraint. A struggling frontier town
@@ -236,7 +236,7 @@ function QuickStart() {
       <Step n={2}>Choose a <strong>Size</strong>. Without an account, every settlement is a {ANON_MAX_SIZE_LABEL}.</Step>
       <Step n={3}>Choose a <strong>Trade Route</strong> and a <strong>Terrain</strong>.</Step>
       <Step n={4}>Press <strong>Forge a draft</strong>.</Step>
-      <Step n={5}>Before the session, read <strong>Overview</strong>, <strong>NPCs</strong> and <strong>Power</strong>; at the table, keep <strong>Daily Life</strong> open.</Step>
+      <Step n={5}>Before the session, read <strong>Overview</strong>, <strong>NPCs</strong> and <strong>Power</strong>. At the table, press <strong>Open Tonight</strong>.</Step>
       <Step n={6}>Press <strong>Save to Library</strong>.</Step>
       <Step n={7}>In the {LIBRARY}, press <strong>Export PDF</strong> on the saved settlement (with Cartographer; on a free account, {SINGLE_DOSSIER_PRICE} keeps a saved settlement&rsquo;s PDF).</Step>
       </ol>

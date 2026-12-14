@@ -199,3 +199,12 @@ Prompt paragraph gone.
 | Linking, the line after the steps | A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers. A Patron creates dependency chains in the client's economy. A Cold War seeds clandestine intelligence powers (deep-cover operatives, commercial fronts) on both sides. | A link adds each settlement to the other's neighbour network and gives both NPC contacts and conflicts that suit the relationship type. |
 
 The last row by the chair's ruling of 11:22 UTC: the old line told of effects no control of the app reaches.
+
+## PLAIN LAST 3: THE CHAIR'S TWO WORDS ON QUICK START, AND THE ACCOUNT'S ONE LINE
+
+| where | old | new |
+|---|---|---|
+| the Guide, Quick start, step 5 | Before the session, read Overview, NPCs and Power; at the table, keep Daily Life open. | Before the session, read Overview, NPCs and Power. At the table, press Open Tonight. |
+| the Guide, Quick start, "Why it works this way", Constraint | You set what is possible (priorities, stress conditions, forced institutions, terrain, neighbours), and the settlement satisfies all of it at once. | You set what is possible (priorities, stress conditions, forced institutions, terrain), and the settlement satisfies all of it at once. |
+| the same paragraph, in the house voice | ... a slider, a stress, a forced institution, the terrain at its gates, the temper of its neighbours. The settlement that emerges ... | ... a slider, a stress, a forced institution, the terrain at its gates. The settlement that emerges ... |
+| the Account page, Product Preferences, under "Narrate new settlements by default (uses credits)" | Pre-check the narrated prose pass on the forge. | (gone: the label says it) |

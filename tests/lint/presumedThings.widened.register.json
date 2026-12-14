@@ -83,64 +83,16 @@
     "d96bffe21fb8c51c"
    ],
    [
-    "house: library",
-    "family",
-    "Sliders, stress conditions, neighbour links, and the campaign library.",
-    "c640a3d4dd500da4"
-   ],
-   [
-    "house: library",
-    "family",
-    "tab is your campaign library. Your saves live here; campaigns, linking, and map placement come with Cartographer.",
-    "af29aa421228097d"
-   ],
-   [
-    "house: library",
-    "family",
-    "after generating to store a settlement in your library.",
-    "cbba1b85b2bee3f1"
-   ],
-   [
     "smith",
     "family",
     "A settlement you forge is a draft until you mark it canon from your",
     "01485d154b7642d3"
    ],
    [
-    "temple",
-    "after-base: words-2026-12",
-    "step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size. A hermit kingdom excl",
-    "0a1a9d0df2ec99d6"
-   ],
-   [
-    "famine",
-    "after-base: words-2026-12",
-    ". Famine with Political Fracture means food distribution contested by powers. The Overview's crisis card carries each ac",
-    "38cc7ef051d547a9"
-   ],
-   [
-    "market",
-    "after-base: words-2026-12",
-    "A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers",
-    "fdc97ae8fe6ae993"
-   ],
-   [
-    "armedForce",
-    "after-base: words-2026-12",
-    "A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers",
-    "fdc97ae8fe6ae993"
-   ],
-   [
     "house: library",
     "after-base: site-library-2026-12",
     "In the Library",
     "55c9c6bf72db67ce"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Forge settlements that know about each other. The relationship type modifies the economic engine, power weights, and ins",
-    "66fc19ceef29e8d7"
    ],
    [
     "smith",
