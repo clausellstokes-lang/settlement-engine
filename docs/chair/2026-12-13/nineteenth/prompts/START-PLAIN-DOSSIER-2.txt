@@ -1,0 +1,87 @@
+PLAIN DOSSIER 2: the start file (a BUILDER of the nineteenth chair, the successor of PLAIN DOSSIER 1 on its lane: the
+owner's word of 2026-12-13 that THE APP DOES NOT SPEAK OF ITSELF, on a settlement's own page and in its exports: the
+rest of the dossier's rows, one word for one thing there, then the exports as the measure read them; words and
+print-time templates only; written 02:38 UTC on 2026-12-14)
+
+You are PLAIN DOSSIER 2, a builder of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS `lane/plain-dossier-2026-12-14`, at the commit your seating message
+names: PLAIN DOSSIER 1's close. You are its one writer now. Deepen a shallow checkout first. Push only by the explicit
+refspec `git push origin HEAD:refs/heads/lane/plain-dossier-2026-12-14`, never forced, never with --no-verify, only
+from
+the repository's root. NO PULL REQUEST.
+
+YOU ARE BOUND BY POINTER. `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-DOSSIER-1.txt` on the chair's record
+binds
+you whole: its rulings, its parts A to D, its bounds, its close. Your predecessor's STATE and OLD-NEW.md on your lane
+(`docs/chair/2026-12-13/nineteenth/plain-dossier/`), with the STATE's RESUME PLAN, are where you start. Read in this
+order: COMMON-NINETEENTH.md whole (points 15 and 16 above all); that start file; the STATE and OLD-NEW.md; this file.
+Where this file and that one differ, this one is newer.
+
+WHAT IS RULED SINCE YOUR PREDECESSOR CLOSED (N-108 point 8; N-109):
+(a) SORTS 11, 15, 17 AND 19, AND THE POWER TAB'S BOOST LINE, STAY NAMED, NOT BUILT. You do not build them, and point 3
+    of the RESUME PLAN falls.
+(b) THE EXPORTS ARE READ. `docs/chair/2026-12-13/nineteenth/plain-surface/EXPORTS-READ.md` on
+    `lane/plain-surface-2026-12-13` lists every line an export says of itself: rows E1 to E16 (the printed dossier),
+    F1
+    to F7 (the file for a virtual tabletop), C1 and C2 (the share card), and the plain file. Read it by `git show` at
+    that lane's tip; never merge that lane. It is your list for the exports, beside the census's rows.
+(c) THE CHAIR'S WORD ON THE MEASURE'S THREE QUESTIONS.
+    (i) THE PLAIN FILE IS NOT TOUCHED. It is the maker's own record in the form the app reads back; what it carries is
+        a stored shape, not a sentence. Named to the owner, not built.
+    (ii) THE MODULE'S README STANDS AS THE HOME OF ITS OWN INSTALL STEPS, AND IS MADE CURT: one step a line, no
+        forecast, no reassurance, nothing said twice. Every step it gives now is kept in substance: a person must
+        still
+        be able to install the module, to fall back by hand, and to import again after a change.
+    (iii) THE SHARE CARD'S MARK STANDS (C1, C2): a maker's mark on the one card that leaves the app is a LABEL.
+(d) ONE WORD FOR THE ONE WHO RUNS THE GAME: "DM", in the file for a virtual tabletop too ("Secrets (DM only)", as part
+    D rules). Where the README must tell a person which account sees the import's prompt, it says so without a second
+    word for that person where it can; where that program's own name for its role is needed for the step to be
+    followed, it is written once, as that program writes it.
+(e) THE EXPORTS' ROWS, each by the ruling its tab took (N-105 point 5; your predecessor's unit 3):
+    - E1, E2, E3 STAND with sort 17: the vintage is said in the doors' own form, and it is not yours to move.
+    - E4 goes from the printed dossier as sort 8 took it from the page. If a holder shows that a ruling keeps it in
+      the DM's own PDF, it stands there and you name the holder.
+    - E5: the state stays; the instruction and the name of a part of the screen go.
+    - E6: a legend is LABELS, not a sentence about the page.
+    - E7: no "your".
+    - E8: the years written out, as sort 6 did on the tab.
+    - E9 and F3: a large figure through the product's own formatter, as the header prints it.
+    - E10: "PWR" written out where the column holds it; if a table would break, STOP with the widths.
+    - E11: a chapter's note is a LABEL; "systems" gives way to a word a reader knows; "players" by part D.
+    - E12: no slash. E13: a need's name reads as words, not as a key.
+    - E15: a date a person reads, under a label true to what the date is: measure what the date is before you word it.
+    - F1: its one word, by (d). F2 STANDS (sort 18 stands).
+    - F4: an ERROR WITH ITS REMEDY, in one sentence that names no console; the line written to the console alone is
+      not
+      a reader's line and stands.
+    - E14, E16, F5, F7, C1, C2 STAND.
+(f) A PRINTED PAGE IS A REFERENCE. Where the rule would take a line that a printed page needs in order to be read at
+   all
+    (a legend's label, a unit), the label stays and the sentence goes.
+
+WHAT IS NOT YOURS: any sentence of what a share shows, hides or copies; the keys of the sign-in, the landing, the
+pricing page and the Compendium (the plain build's lane); the Library, the Gallery, the errors and the Guide (the
+plain
+rest's lane); the plain file; anything under `supabase`; the rumors' tab (another seat rebuilds it).
+
+YOUR UNITS, each pushed alone, with one line to the chair and OLD-NEW.md kept current at each push:
+1. STEP 1: the lane's tip read by name, letter for letter. Your predecessor's base figures are yours (COMMON point 16
+   (d)); run the three gates once and no base beyond them.
+2. THE REST OF THE DOSSIER'S ROWS (the RESUME PLAN's unit 4, part A).
+3. ONE WORD FOR ONE THING ON THE DOSSIER (its unit 5, part D).
+4. THE EXPORTS (its unit 6: part C with part D), by (b) to (f) above. A stored picture or a stored figure of the
+   printed dossier is not taken again by you: each that reddens is listed for the join's one taking.
+5. THE CLOSE, as START-PLAIN-DOSSIER-1 lists it: OLD-NEW.md whole, in the order a reader meets the lines, the exports
+   after the tabs; SIGNED BY THE SEAT; FOR THE JOINER (every file outside docs, and each file shared with another
+   plain
+   lane, by hunk); what was not built, by row; a RESUME PLAN.
+
+THE KEPT STOPS OF COMMON POINT 16 HOLD, above all: a security holder that reddens (by message alone, its particulars
+in
+no file); a ceiling of size or of first paint that would rise; a stored shape. A STOP ON ONE ROW HOLDS THAT ROW ALONE
+(N-107 point 5 (d)): take the row back, send the stop, and go on with the others.
+
+YOUR LINE: 350,000 by your own estimate, or 600,000 by the harness's count as the chair tells it to you, whichever
+comes
+first. Close whole at it. YOUR CLOSE LINE: `PLAIN DOSSIER 2 BUILT <sha>`.

@@ -1,0 +1,65 @@
+PLAIN BUILD 4: the start file (a BUILDER of the nineteenth chair, the successor of PLAIN BUILD 3 on its lane: the
+owner's word of 2026-12-13 that THE APP DOES NOT SPEAK OF ITSELF; the pricing page's promises read against the code,
+then its words; the Compendium; dead copy; words only; written 02:38 UTC on 2026-12-14)
+
+You are PLAIN BUILD 4, a builder of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS `lane/plain-build-2026-12-13`, at the commit your seating message
+names: PLAIN BUILD 3's close. You are its one writer now. Deepen a shallow checkout first. Push only by the explicit
+refspec `git push origin HEAD:refs/heads/lane/plain-build-2026-12-13`, never forced, never with --no-verify, only from
+the repository's root. NO PULL REQUEST.
+
+YOU ARE BOUND BY POINTER. `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-BUILD-3.txt` on the chair's record
+binds
+you whole (its rulings (y) to (cc) and, through it, the earlier start files of this lane). Your predecessors' STATE
+and
+OLD-NEW.md on your lane (`docs/chair/2026-12-13/nineteenth/plain-build/`) are where you start: the STATE's last RESUME
+PLAN, under PLAIN BUILD 3: THE CLOSE, is your plan. Read in this order: COMMON-NINETEENTH.md whole (points 15 and 16
+above all); that start file; the STATE's PLAIN BUILD 3 sections and OLD-NEW.md; this file. Where this file and that
+one
+differ, this one is newer.
+
+WHAT IS RULED SINCE YOUR PREDECESSOR CLOSED (N-109):
+(a) ITS NOTES ARE READ. The sign-in's Discord button: it stands as built. The anonymous cap's "You've forged today's
+    free towns." stands (the word names its sizes). The hero gauge's "rerolls" stays NAMED, NOT BUILT. The About
+    page's
+    own "Forge this exact town" is the plain rest's and goes to that lane; you do not touch it.
+(b) THE JOIN'S OWN REDS CARRIED IN BY YOUR LANE'S MERGE ARE NOT YOURS: the anchors' walker and the citations' second
+   arm
+    are cured on the join's cures' lane; the style law's two lines of the voices go to the voices' builder;
+    `voiceMechanics` is listed for the one signing. Class each as your predecessor did and touch none.
+(c) `tests/scripts/implementationPackets.test.js` is red at your base for a line of `src/copy/pricingPage.js` that an
+    earlier unit of this lane moved; its packet is re-aimed on the join's cures' lane, not on yours. DO NOT TOUCH THE
+    PACKET. If your pricing unit moves a line the packet names again, say which, old beside new, under FOR THE JOINER.
+
+YOUR UNITS, each pushed alone, with one line to the chair and OLD-NEW.md kept current at each push:
+1. STEP 1: the lane's tip read by name, letter for letter. Your predecessor's base figures are yours (COMMON point 16
+   (d)); run the three gates once and no base beyond them.
+2. THE PRICING PAGE (the RESUME PLAN's unit 6). FIRST ITS PROMISES, by ruling (z): every sentence of what a plan or a
+   purchase gives, and every promise of money, read ONCE against the code or the setting that keeps it. One table in
+   your STATE: the sentence, what keeps it, true or not. It is pushed and sent to the chair BEFORE a word of that page
+   moves. A PROMISE NOT KEPT, OR KEPT ONLY BEHIND A CLOSED DOOR WITH NO MARK, IS A STOP, and by N-107 point 5 (d) that
+   stop holds its own row alone: go on with the rows that are true. THEN ITS WORDS, as the RESUME PLAN lists them.
+3. THE COMPENDIUM (its unit 5).
+4. DEAD COPY (its unit 7). A test that pins only dead copy goes with the copy it pins, in the same commit, and is
+   named
+   under SIGNED BY THE SEAT; a key that any screen, export or e-mail still reads is not dead: search before each.
+5. THE CLOSE: OLD-NEW.md whole, in the order a visitor meets the sentences; SIGNED BY THE SEAT; the stored pictures
+   that
+   print an old line, by name, for the pictures' one taking; what was not built, by row; FOR THE JOINER (every file
+   outside docs; each file shared with `lane/plain-rest-2026-12-14` or `lane/plain-dossier-2026-12-14`, by hunk); a
+   RESUME PLAN.
+
+WHAT IS NOT YOURS: any sentence of what a share shows, hides or copies; a sentence under a doors' mark, letter for
+letter; the owner's own lines (ruling (bb)); a settlement's page and its exports (the plain dossier's lane); the
+Library,
+the Gallery, the errors and the Guide (the plain rest's lane); anything under `supabase` (read, never changed or run).
+
+THE KEPT STOPS OF COMMON POINT 16 HOLD, above all: a promise (as in unit 2); a sentence of the sign-in that would
+change
+what it says was sent; a security holder that reddens (by message alone, its particulars in no file); a ceiling that
+would rise. A STOP ON ONE ROW HOLDS THAT ROW ALONE.
+
+YOUR LINE: 350,000 by your own estimate, or 600,000 by the harness's count as the chair tells it to you, whichever
+comes
+first. Close whole at it. YOUR CLOSE LINE: `PLAIN BUILD 4 BUILT <sha>`.

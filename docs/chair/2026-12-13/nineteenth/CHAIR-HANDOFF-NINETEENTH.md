@@ -8766,3 +8766,76 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 9. THE PLACES. RUNNING EIGHT: CURES CHECK 2, FIFTH JOIN 4, PLAIN REST 1, PLAIN DOSSIER 1, PLAIN BUILD 3, PLAIN
     MEASURE 3, JOIN CURES 4, STAPLE BUILD 13. SEATED ONCE THIS ENTRY STANDS: SERVER-VEIL 29 and PEOPLE VOICES 2: ten
     of ten. THE NEXT PLACES THAT FREE: ENGINE-CURE 20, LOOK FRAME 8, NAMES BUILD 6, RUMORS 1.
+
+- **N-109 THE ONE READING OF THE VEIL'S CURE: TWO FINDS, ONE NAMED, ONE TO CURE; THREE SEATS SEATED; MERGE 15 STANDS
+  AND MERGE 16 IS SENT; THE JOIN'S HELD REDS RULED; TWO PLAIN BUILDERS CLOSE AND THEIR SUCCESSORS ARE BRIEFED (written
+  02:40 UTC on 2026-12-14).**
+  - 1. THE ONE READING OF S5'S CURE. CURES CHECK 2 CLOSED at 02:23 UTC: `READ 5c31f54f266c: S5 DOES NOT STAND: 2
+    FINDS`, read at `eb6beb168985`, its finds BY MESSAGE ALONE. Its other five points STAND: the cure is the ruling
+    and nothing beyond it; every pointer meets its record; one function with no overload and its helper granted to
+    nobody; the helper equals the door's key over every input tried; the callers.
+    - (a) FIND 1: OF THE NAMED LIMIT (N-107 point 8), NOT BUILT. The same at the parent: the cure opened nothing.
+    - (b) FIND 2: OPEN. TO CURE before release, by SERVER-VEIL 29, the smallest cut, red first, chain and twin
+      together; ruled by message at 02:32 UTC.
+    - (c) THERE IS NO FURTHER READER (N-77 point 2). The chair reads each of the two cures at its push, line by line,
+      and gives its word. With find 1 named and find 2 cured and read, S5 stands. THE PROOFS WHOLE come last, once, at
+      the tip that holds both cures.
+  - 2. THREE SEATS SEATED.
+    - (a) SERVER-VEIL 29, 02:21 UTC, `session_01FbPLbeJz5sXXxXCbe9Hnyc`, at
+      `afcce95e8452856f178d0a61146933e60c55168d`. Its start file's sum matched. The powers' wants on the served side:
+      measured, red first on the class, the control green; of the two cuts the chair named, the first is taken. Not
+      yet pushed.
+    - (b) PEOPLE VOICES 2, 02:21 UTC, `session_01FbPLbfLD2rEqUyKsZVNarx`, on `lane/people-voices-2-2026-12-14`, cut at
+      `b595eb48f196594e7da9848bd68eec07cd4ecbe8`. Its base holds: ratchet 167, strict 1,113, lint 0 errors; the
+      voices' fifteen files with the one red held for the one signing. ONE ROW MORE, by message at 02:36 UTC: the
+      style law is red at the join's tip on the voices' lines (one worn phrase, two lines). They are reworded through
+      the converter, the law's record is not raised, and every line this seat adds raises none of the law's counts.
+    - (c) ENGINE-CURE 20, 02:32 UTC, `session_01FbPLbeDwyN8bzSFnyX9yxM`, on `lane/engine-cure-2026-12-06` at
+      `43fdbb56194d62747fe8f0836352e47b4cf7b3c5`, in the place PLAIN DOSSIER 1 left. Its start file's sum on the
+      record: `87c1511caeb0454c2bbc71e163b1519bc3736461ffc9fba8cb133a87054a667e`.
+    - (d) STAPLE BUILD 13's base holds.
+  - 3. THE JOIN. MERGE 15 STANDS: `ded32978d81a7696b3fe950cdc6a4d8ba251f66b` (02:34 UTC), the economy's lane at
+    `fe0d2ea97266`, clean, the lock file unchanged, the three gates equal.
+    - (a) TWO REDS OF THE MEETING, neither side's, each green alone at both tips: `tests/ui/chainCardNoHouse.test.jsx`
+      (a guard that reads nothing on the joined ledger) and `tests/build/engineChunkLazy.test.js` (two supply files
+      reach first paint). BOTH GO TO THE JOIN'S CURES' NEXT BUILDER, JOIN CURES 5, to brief: the first measured, then
+      re-aimed on the chair's word; the second pinned with the engine's chunk, no ceiling raised.
+    - (b) MERGE 16 IS SENT, by message at 02:36 UTC: the engine-cure lane AT
+      `43fdbb56194d62747fe8f0836352e47b4cf7b3c5` EXACTLY, not at its tip, since the lane has a builder again. Measured
+      first; the births that move are held and listed; the golden manifest is not taken again. If it will not end
+      under the joiner's line, the joiner closes and a successor takes it.
+  - 4. JOIN CURES 4. Classes (1) and (2) are built and listed (`925a442ddc`; its STATE at `d74a60558b`): eleven units
+    STAND, no line of the product moved; seven rows are LISTED FOR THE ONE SIGNING. CLASS (3), RULED ROW BY ROW, by
+    message at 02:35 UTC:
+    - (a) `playerFilesAtRest` (f): THE BASE'S OWN, a row left red on purpose by an earlier seat. HELD WITH THE REALM'S
+      DOOR: the players' briefs' reading of the realm's politics is proven, or routed through the players' feed,
+      BEFORE THAT DOOR OPENS. One measure is ordered: whether any road open today makes what that reading reads.
+    - (b) `tieTextNamesNoWithheldTitle`: THE FLOOR STAYS TEN. The fixed seeds are re-keyed by the test's own premise;
+      no assertion changes.
+    - (c) `publicProseEquality`: NOTHING BUILT. A measure by message; the chair rules on it.
+    - (d) `whoRunsThisTownPanel` and `whoRunsThisTownDm`: THE FIXTURE IS RE-KEYED BY ITS PREMISE, and the premise is
+      asserted in the file, so that a later birth reddens it by name instead of thinning it.
+    - (e) The births and the stored figures of prose: HELD FOR THE ONE SIGNING, as the joiner classed them.
+    - (f) Its fourth class is its own now: two tests re-aimed to the plain surface's ruled words. One row more: the
+      citations' second arm, two lines of an earlier STATE.
+  - 5. THE PLAIN SURFACE.
+    - (a) PLAIN DOSSIER 1 CLOSED AT ITS LINE: `BUILT 55b53530f1c3`, idle, nothing unpushed. Its part A's first rows
+      and the form's marks are built; the rest of the rows, one word for one thing and the exports are its
+      successor's. PLAIN DOSSIER 2 IS BRIEFED (`prompts/START-PLAIN-DOSSIER-2.txt`), by pointer.
+    - (b) PLAIN BUILD 3 CLOSED AT ITS LINE: `BUILT f8ba87cb8434`. Built: the join's tip merged; the sign-in's 27 rows;
+      one word for one thing on the landing, ten lines. Its notes are read: the sign-in's one live button stands; the
+      anonymous cap's word stands in its other sense; the hero gauge's word stays named, not built; the About page's
+      own button goes to the plain rest's lane. PLAIN BUILD 4 IS BRIEFED (`prompts/START-PLAIN-BUILD-4.txt`), by
+      pointer: the pricing page's promises read against the code FIRST, then its words; the Compendium; dead copy.
+    - (c) PLAIN MEASURE 3, unit 2 (`f574bae87d83`): the exports read by hand over twelve towns. ITS THREE QUESTIONS,
+      RULED: (i) THE PLAIN FILE IS NOT TOUCHED: it is the maker's own record in the form the app reads back; named to
+      the owner, not built. (ii) THE MODULE'S README STANDS AS THE HOME OF ITS OWN INSTALL STEPS, and is made curt.
+      (iii) THE SHARE CARD'S MARK STANDS: a maker's mark on the one card that leaves the app is a LABEL. And "DM" is
+      the one word in the file for a virtual tabletop too.
+    - (d) THE SIGN-IN'S 27 ROWS AND THE TWO OTHER LISTS ARE READ BY THE CHAIR: they stand. No row says a message was
+      sent where the old one did not; no two errors are merged; no sentence of a share is touched. THE OWNER WAS SENT
+      THEM AS ONE LIST at about 02:19 UTC.
+  - 6. THE PLACES. CLOSED SINCE N-108: CURES CHECK 2, PLAIN DOSSIER 1, PLAIN BUILD 3. RUNNING EIGHT: SERVER-VEIL 29,
+    PEOPLE VOICES 2, STAPLE BUILD 13, ENGINE-CURE 20, FIFTH JOIN 4, JOIN CURES 4, PLAIN REST 1, PLAIN MEASURE 3.
+    SEATED ONCE THIS ENTRY STANDS: PLAIN BUILD 4 and PLAIN DOSSIER 2: ten of ten. THE NEXT PLACES THAT FREE, in this
+    order: JOIN CURES 5 (after merge 16), LOOK FRAME 8, NAMES BUILD 6, RUMORS 1; each is to brief.
