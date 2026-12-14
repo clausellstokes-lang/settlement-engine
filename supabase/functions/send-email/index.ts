@@ -19,6 +19,10 @@
  *     of the per-request botGuard. Its caller-supplied placeholders are
  *     schema-validated (digit-only counters) so the rendered mail can
  *     never carry attacker-controlled text.
+ *   - retention_warning is sent for ONE caller alone: the nightly sweep
+ *     (retention-warning-cron), which proves its own secret in the
+ *     x-cron-secret header. See SWEEP_TEMPLATE below. The signed-in path
+ *     does not send it.
  *
  * Templates: inlined here (kept in sync with src/lib/emailTemplates.js
  * — the client tests assert key parity). Edge function can't import
@@ -42,6 +46,7 @@ import { botGuard } from "../_shared/requestMeta.ts";
 import { getCorsHeaders as sharedCorsHeaders } from "../_shared/cors.ts";
 import { selectMailAdapter } from "../_shared/mailAdapter.ts";
 import { logSafe, maskIp } from "../_shared/log.ts";
+import { timingSafeEqualText } from "../_shared/cronWorkerPolicy.ts";
 
 /** Per-request CORS headers from the shared allowlist (preserves prior Allow-Headers). */
 function corsHeadersFor(req: Request): Record<string, string> {
@@ -164,7 +169,8 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
   },
 
   // Retention warning (downgrade-transition audit 2.2) — kept in sync with
-  // src/lib/emailTemplates.js. Authenticated template (recipient from auth.uid()).
+  // src/lib/emailTemplates.js. Sent only for the nightly sweep's own secret
+  // (SWEEP_TEMPLATE below); its one caller-supplied placeholder is the date.
   retention_warning: {
     subject: "Your retained settlements expire soon",
     text: [
@@ -273,6 +279,31 @@ const ANON_PLACEHOLDER_RULES: Record<
   },
 };
 
+// THE NIGHTLY SWEEP'S OWN WAY IN, apart from the open set above and from the
+// signed-in path. The retention warning is sent only for a caller that proves
+// the sweep's own secret (the env value retention-warning-cron is itself gated
+// on) in the x-cron-secret header: closed when the secret is not set (503); the
+// secret compared in constant time (403); this one template alone; the recipient
+// held to a plausible address (400); the one placeholder the caller supplies
+// held to its exact shape, a real calendar date (400). Every other key is
+// dropped, so the greeting is never the caller's. The decision rests on the
+// secret alone, never on a bearer. No value of the secret is logged.
+const SWEEP_TEMPLATE = "retention_warning";
+const SWEEP_SECRET_ENV = "RETENTION_WARNING_CRON_SECRET";
+const SWEEP_SECRET_HEADER = "x-cron-secret";
+
+// A calendar date as the sweep writes it: YYYY-MM-DD, and a day that exists.
+function asCalendarDate(value: unknown): string | null {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const day = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(day.getTime())) return null;
+  return day.toISOString().slice(0, 10) === value ? value : null;
+}
+
+const SWEEP_PLACEHOLDER_RULES: Record<string, (value: unknown) => string | null> = {
+  retentionUntil: asCalendarDate,
+};
+
 // Validate a caller-supplied anonymous payload against its template's rules.
 // Every declared placeholder must be present and pass its rule; keys outside
 // the schema are dropped (interpolate() would never read them, but we don't
@@ -284,6 +315,15 @@ function validateAnonPayload(
 ): Record<string, string> | null {
   const rules = ANON_PLACEHOLDER_RULES[template];
   if (!rules) return null; // no declared schema → fail closed
+  return validateByRules(rules, payload);
+}
+
+// The one rule both caller-supplied ways in keep: each declared placeholder
+// present and of its shape, every other key dropped. Null means reject.
+function validateByRules(
+  rules: Record<string, (value: unknown) => string | null>,
+  payload: Record<string, unknown>,
+): Record<string, string> | null {
   const out: Record<string, string> = {};
   for (const [key, rule] of Object.entries(rules)) {
     const value = rule(payload?.[key]);
@@ -413,8 +453,44 @@ export async function handleSendEmail(
     let to: string | null = null;
     let displayName: string | null = null;
     let anonPayload: Record<string, string> | null = null;
+    let sweepPayload: Record<string, string> | null = null;
 
-    if (ANON_OK_TEMPLATES.has(template)) {
+    if (template === SWEEP_TEMPLATE) {
+      // The nightly sweep's own way in (see SWEEP_TEMPLATE): the secret alone
+      // decides; a bearer is never read here.
+      const expected = (Deno.env.get(SWEEP_SECRET_ENV) || "").trim();
+      if (!expected) {
+        console.error("[send-email] retention warning refused: the sweep's secret is not set");
+        return new Response(
+          JSON.stringify({ ok: false, reason: "secret_unconfigured" }),
+          { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      const provided = req.headers.get(SWEEP_SECRET_HEADER) || "";
+      if (!(await timingSafeEqualText(provided, expected))) {
+        return new Response(
+          JSON.stringify({ ok: false, reason: "forbidden" }),
+          { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      if (!isPlausibleEmail(recipient)) {
+        return new Response(
+          JSON.stringify({ ok: false, reason: "bad_recipient" }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      sweepPayload = validateByRules(
+        SWEEP_PLACEHOLDER_RULES,
+        (payload ?? {}) as Record<string, unknown>,
+      );
+      if (sweepPayload === null) {
+        return new Response(
+          JSON.stringify({ ok: false, reason: "bad_payload" }),
+          { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      to = recipient;
+    } else if (ANON_OK_TEMPLATES.has(template)) {
       // Caller-supplied recipient: require a plausible single-address email
       // (stricter than ".includes('@')") and reject control chars/whitespace.
       if (!isPlausibleEmail(recipient)) {
@@ -506,7 +582,9 @@ export async function handleSendEmail(
     // counters for cap_warning) reaches the renderer — the raw caller payload
     // never does. Authenticated paths trust the values they assemble from
     // auth state, so their behavior is unchanged.
-    const safePayload = ANON_OK_TEMPLATES.has(template)
+    const safePayload = template === SWEEP_TEMPLATE
+      ? sweepPayload!
+      : ANON_OK_TEMPLATES.has(template)
       ? anonPayload!
       : payload;
     const fullPayload = { displayName: displayName || "there", ...safePayload };

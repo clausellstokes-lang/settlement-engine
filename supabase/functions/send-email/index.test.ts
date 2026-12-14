@@ -10,9 +10,12 @@
 import { assertEquals, assertStringIncludes } from 'https://deno.land/std@0.224.0/assert/mod.ts';
 import { installScopedTestEnv } from '../_shared/scopedTestEnv.ts';
 
+const SWEEP_SECRET = 'sweep-secret-for-tests';
+
 const scopedEnv = installScopedTestEnv({
   RESEND_API_KEY: 're_test_dummy',
   RESEND_FROM_EMAIL: 'SettlementForge <hello@settlementforge.test>',
+  RETENTION_WARNING_CRON_SECRET: SWEEP_SECRET,
 });
 
 const { handleSendEmail } = await import('./index.ts');
@@ -231,4 +234,147 @@ scopedEnv.test('unknown template is rejected 400', async () => {
   const res = await handleSendEmail(post({ template: 'nope', payload: {} }), deps);
   assertEquals(res.status, 400);
   assertEquals(sent.length, 0);
+});
+
+// ── THE RETENTION WARNING: THE NIGHTLY SWEEP'S OWN WAY IN ────────────────────
+// The warning before a purge is sent for one caller alone: the nightly sweep
+// (retention-warning-cron), which proves its own secret in the x-cron-secret
+// header. No caller at large can have a mail sent to an address of its
+// choosing, and no word of the caller's choosing reaches the mail.
+
+const sweepPost = (
+  body: unknown,
+  headers: Record<string, string> = { 'x-cron-secret': SWEEP_SECRET },
+) =>
+  new Request('https://edge/send-email', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...headers },
+    body: JSON.stringify(body),
+  });
+
+const warningBody = (
+  payload: Record<string, unknown> = { retentionUntil: '2026-07-10' },
+  recipient: unknown = 'dm@example.com',
+) => ({ template: 'retention_warning', recipient, payload });
+
+scopedEnv.test("the sweep's own call is admitted: one warning leaves for its recipient, with the date", async () => {
+  const { deps, sent, limited } = makeDeps();
+  const res = await handleSendEmail(sweepPost(warningBody()), deps);
+  assertEquals(res.status, 200);
+  assertEquals((await res.json()).ok, true);
+  assertEquals(sent.length, 1);
+  assertEquals(sent[0].to, 'dm@example.com');
+  assertStringIncludes(sent[0].text, 'removed after 2026-07-10 unless you act');
+  assertStringIncludes(sent[0].text, 'Hello there,');
+  assertEquals(/\{\w+\}/.test(sent[0].subject + sent[0].text), false);
+  // The secret's way in consumes no visitor's budget.
+  assertEquals(limited.length, 0);
+});
+
+scopedEnv.test('PLANT 1, stays refused: no caller without the secret has the warning sent', async () => {
+  const callers: Array<Record<string, string>> = [
+    {},
+    { 'x-cron-secret': 'not-the-secret' },
+    { 'x-cron-secret': '' },
+    { 'Authorization': 'Bearer some-signed-in-session' },
+    { 'Authorization': `Bearer ${SWEEP_SECRET}` },
+  ];
+  for (const headers of callers) {
+    const { deps, sent } = makeDeps();
+    const res = await handleSendEmail(sweepPost(warningBody(), headers), deps);
+    assertEquals(res.status >= 400, true, `expected a refusal for ${JSON.stringify(headers)}`);
+    assertEquals(sent.length, 0, `nothing may leave for ${JSON.stringify(headers)}`);
+  }
+});
+
+scopedEnv.test('PLANT 2, stays refused: the secret opens no other template to an address of its choosing', async () => {
+  // cap_warning is left out by name: it is the open path, held by its own rate
+  // limit and placeholder rules, and a secret neither widens nor narrows it.
+  const others = ['welcome', 'save_confirmation', 'export_confirmation', 'credit_low', 'founder_thank_you', 'ops_error_alert'];
+  for (const template of others) {
+    const { deps, sent } = makeDeps();
+    const res = await handleSendEmail(
+      sweepPost({ template, recipient: 'someone@example.com', payload: { retentionUntil: '2026-07-10' } }),
+      deps,
+    );
+    assertEquals(res.status >= 400, true, `expected a refusal for ${template}`);
+    assertEquals(sent.length, 0, `nothing may leave for ${template}`);
+  }
+});
+
+scopedEnv.test('the way in is CLOSED when the secret is not set: 503, and nothing leaves', async () => {
+  const { deps, sent } = makeDeps();
+  const prior = Deno.env.get('RETENTION_WARNING_CRON_SECRET');
+  Deno.env.delete('RETENTION_WARNING_CRON_SECRET');
+  try {
+    for (const headers of [{ 'x-cron-secret': '' }, { 'x-cron-secret': SWEEP_SECRET }, {}]) {
+      const res = await handleSendEmail(sweepPost(warningBody(), headers), deps);
+      assertEquals(res.status, 503);
+    }
+  } finally {
+    if (prior !== undefined) Deno.env.set('RETENTION_WARNING_CRON_SECRET', prior);
+  }
+  assertEquals(sent.length, 0);
+});
+
+scopedEnv.test('a wrong secret, or a session in its place, is 403', async () => {
+  for (const headers of [{ 'x-cron-secret': 'nope' }, {}, { 'Authorization': 'Bearer some-signed-in-session' }]) {
+    const { deps, sent } = makeDeps();
+    const res = await handleSendEmail(sweepPost(warningBody(), headers), deps);
+    assertEquals(res.status, 403);
+    assertEquals(sent.length, 0);
+  }
+});
+
+scopedEnv.test('an implausible recipient is 400, even with the secret', async () => {
+  for (const recipient of ['not-an-email', '', null, 'a@b', 'two@example.com, three@example.com', ['dm@example.com']]) {
+    const { deps, sent } = makeDeps();
+    const res = await handleSendEmail(sweepPost(warningBody(undefined, recipient)), deps);
+    assertEquals(res.status, 400, `expected 400 for recipient=${JSON.stringify(recipient)}`);
+    assertEquals((await res.json()).reason, 'bad_recipient');
+    assertEquals(sent.length, 0);
+  }
+});
+
+scopedEnv.test('the date is held to its shape: free text, a false day or any other form is 400', async () => {
+  const bads: unknown[] = [
+    'soon',
+    'Jan 1, 2027',
+    '2026-07-10 click http://evil.example',
+    '2026-02-30',
+    '2026-13-01',
+    '2026-7-1',
+    ' 2026-07-10',
+    '2026-07-10T00:00:00Z',
+    20260710,
+    null,
+    ['2026-07-10'],
+  ];
+  for (const bad of bads) {
+    const { deps, sent } = makeDeps();
+    const res = await handleSendEmail(sweepPost(warningBody({ retentionUntil: bad })), deps);
+    assertEquals(res.status, 400, `expected 400 for retentionUntil=${JSON.stringify(bad)}`);
+    assertEquals((await res.json()).reason, 'bad_payload');
+    assertEquals(sent.length, 0);
+  }
+  const { deps, sent } = makeDeps();
+  const res = await handleSendEmail(sweepPost(warningBody({})), deps);
+  assertEquals(res.status, 400);
+  assertEquals(sent.length, 0);
+});
+
+scopedEnv.test('keys beyond the date are dropped: the greeting is never the caller\'s', async () => {
+  const { deps, sent } = makeDeps();
+  const res = await handleSendEmail(
+    sweepPost(warningBody({
+      retentionUntil: '2026-07-10',
+      displayName: 'visit http://evil.example',
+      count: 'claim a refund at http://evil.example',
+    })),
+    deps,
+  );
+  assertEquals(res.status, 200);
+  assertEquals(sent.length, 1);
+  assertEquals(sent[0].text.includes('evil.example'), false);
+  assertStringIncludes(sent[0].text, 'Hello there,');
 });
