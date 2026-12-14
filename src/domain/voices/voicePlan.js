@@ -428,7 +428,12 @@ function composePlan(s, options) {
       const open = domain.filter((d) => !taken.has(d.id) && declarationAdmits(declarationOf(d), now).admitted);
       const grounds = [...new Set(open.map((d) => d.ground))];
       const fresh = grounds.filter((g) => !pageGrounds.has(g));
-      const ranked = rankRendezvous(fresh.length ? fresh : grounds, `${identity}::voices.ground::${card.kind}:${card.id}`, (g) => g);
+      // PEOPLE VOICES 2: one who holds what they like or cannot stand of the place speaks on it first, where no card of the
+      // page has yet spoken on that side (so a page bears one of each at most, by the rule above)
+      // and, rarer, one who holds the hearth speaks of it first on a keyed draw (`hearth.first`) where it is fresh and no place is
+      const place = fresh.find((g) => g === 'likes' || g === 'dislikes')
+        || (fresh.includes('hearth') && drawOf(identity, `voices.hearth.first::${card.kind}:${card.id}`) < T.hearth.first ? 'hearth' : undefined);
+      const ranked = place ? [place] : rankRendezvous(fresh.length ? fresh : grounds, `${identity}::voices.ground::${card.kind}:${card.id}`, (g) => g);
       if (ranked.length) domain = domain.filter((d) => d.ground === ranked[0]);
     }
     const drawn = drawDeclared(domain, { rankKey: `${identity}::voices.line::${card.kind}:${card.id}`, key: `${identity}::voices.line::${card.kind}:${card.id}`, taken, facts, poolId: 'voices.said', surface: 'voices' });
@@ -510,3 +515,4 @@ function composePlan(s, options) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 export { rootsLineOf } from './roots.js'; // PEOPLE VOICES 1 (N-96 point 2): the card's roots line rides the quote's own lazy import; at the end of the file, so no cited line moves
+export { bondLineOf } from './bonds.js'; // PEOPLE VOICES 2 (N-108 point 1 (b)): the card's bond line rides the same lazy import
