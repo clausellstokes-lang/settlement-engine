@@ -407,15 +407,17 @@ describe('budget pin — one whisper per surface, ever', () => {
     data: { tier: 'free', savedCount: 0 },
   };
 
-  it('the dossier surface has 2+ simultaneously-eligible whispers', () => {
-    const eligible = whispersForSurface('dossier').filter((w) => isWhisperEligible(w, newbornDossierCtx));
+  // THE SURFACE THIS PIN MEASURES MOVED (the nineteenth chair's ruling (r)): the dossier surface's three preserved
+  // coach steps left as dead copy, so the per-surface budget is pinned on the config surface, which carries six.
+  it('the config surface has 2+ simultaneously-eligible whispers', () => {
+    const eligible = whispersForSurface('config').filter((w) => isWhisperEligible(w, newbornDossierCtx));
     expect(eligible.length).toBeGreaterThanOrEqual(2);
   });
 
   it('selectWhisper returns exactly ONE — the highest priority — never the rest', () => {
-    const picked = selectWhisper('dossier', newbornDossierCtx);
+    const picked = selectWhisper('config', newbornDossierCtx);
     expect(picked).not.toBeNull();
-    const eligible = whispersForSurface('dossier').filter((w) => isWhisperEligible(w, newbornDossierCtx));
+    const eligible = whispersForSurface('config').filter((w) => isWhisperEligible(w, newbornDossierCtx));
     const maxPriority = Math.max(...eligible.map((w) => w.priority));
     expect(picked.priority).toBe(maxPriority);
     // A second whisper cannot also be returned: selectWhisper's contract is a
@@ -444,8 +446,12 @@ describe('firsts-backfill pin — a veteran sees no newborn hints', () => {
     }
   });
 
-  it('the dossier teaching band does not render for a veteran', () => {
-    expect(selectWhisper('dossier', veteranCtx)).toBeNull();
+  // The dossier's teaching left (ruling (r)); the realm's two teaching whispers are the band this pin measures now,
+  // on their own page, with the newborn as its anchor.
+  it('the realm teaching band does not render for a veteran', () => {
+    const onRealm = (ctx) => ({ ...ctx, route: 'realm' });
+    expect(selectWhisper('realm', onRealm({ ...veteranCtx, isNewborn: true }))?.budgetClass).toBe('teaching');
+    expect(selectWhisper('realm', onRealm(veteranCtx))?.budgetClass).not.toBe('teaching');
   });
 });
 

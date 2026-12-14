@@ -293,7 +293,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
         />
       )}
     <section
-      aria-label={isAnon ? 'Anonymous settlement generator' : 'Welcome back. Instant generator'}
+      aria-label="Make a settlement"
       style={{
         // Deep Craft material: a FLAT parchment plate (hairline rule, no rounded
         // corners or drop shadow) framed at LANDING_MAX (master's composition).

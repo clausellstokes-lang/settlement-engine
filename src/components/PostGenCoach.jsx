@@ -103,6 +103,7 @@ import Button from './primitives/Button.jsx';
 import DialogClose from './primitives/DialogClose.jsx';
 import { useDialogDismiss } from './primitives/useDialogFocusTrap.js';
 import { buildNextSteps } from './generate/nextSteps.js';
+import { activeSaveCount } from '../lib/saveAccess.js';
 import { isGuidanceDismissed, markGuidanceDismissed, guidanceDismissalKey } from '../lib/guidance.js';
 import {
   selectPageWhisper, deriveGuidanceFirst, deriveGuidanceNewborn,
@@ -136,6 +137,8 @@ export default function PostGenCoach() {
   const authTier = useStore(s => s.auth?.tier);
   const activeSaveId = useStore(s => s.activeSaveId);
   const savedSettlements = useStore(s => s.savedSettlements);
+  // The full library is the product's own count against maxSaves() (src/lib/saveAccess.js; the ruling of 01:13 UTC).
+  const maxSaves = useStore(s => s.maxSaves);
   // ⭐ THE FORGE'S OWN COMPLETION SIGNAL (see THE COACH WAITS FOR THE FORGE above). The
   // generate action arms this the moment the engine returns; PipelineReveal is its only
   // consumer and clears it through dismissPipelineReveal() when playback reaches the
@@ -221,7 +224,9 @@ export default function PostGenCoach() {
   const saved = activeSaveId != null
     || (Array.isArray(savedSettlements)
         && savedSettlements.some(e => e?.name === settlement.name && e?.tier === settlement.tier));
-  const guide = buildNextSteps({ settlement, canSave, signedIn, saved });
+  const max = typeof maxSaves === 'function' ? maxSaves() : Infinity;
+  const libraryFull = Number.isFinite(max) && activeSaveCount(savedSettlements) >= max;
+  const guide = buildNextSteps({ settlement, canSave, signedIn, libraryFull, saved });
   const panels = guide.steps.map((s2, i) => ({ label: s2.label, hint: s2.hint, primary: i === 0 }));
   const total = panels.length;
   const safeStep = Math.min(step, total - 1);
@@ -268,7 +273,7 @@ export default function PostGenCoach() {
       <div
         ref={cardRef}
         role="region"
-        aria-label="What is next for this dossier"
+        aria-label={t('guidance.wizardNextSteps')}
         tabIndex={-1}
         style={{
           ...anchor,
@@ -330,9 +335,11 @@ export default function PostGenCoach() {
             }}>
               {cur.label}
             </h3>
-            <p style={{ margin: `${SP.xs}px 0 0`, fontSize: FS.sm, color: BODY, lineHeight: 1.5 }}>
-              {cur.hint}
-            </p>
+            {cur.hint && (
+              <p style={{ margin: `${SP.xs}px 0 0`, fontSize: FS.sm, color: BODY, lineHeight: 1.5 }}>
+                {cur.hint}
+              </p>
+            )}
             <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginTop: SP.md }}>
               {step > 0 && (
                 <Button variant="secondary" size="sm" onClick={back} icon={<ChevronLeft size={12} />}>
@@ -375,7 +382,7 @@ export default function PostGenCoach() {
       // is FirstDossierCallouts' labelled region. The name is the card's own stable rubric,
       // not the step heading, which changes under the reader as they page through.
       role="region"
-      aria-label="What is next for this dossier"
+      aria-label={t('guidance.wizardNextSteps')}
       tabIndex={-1}
       style={{
         ...dock,
@@ -445,17 +452,20 @@ export default function PostGenCoach() {
         }}>
           {cur.label}
         </h3>
-        {/* The first forward move (Save) reads as the key next step — a gold
-            left-rule + weight; the rest are quiet rows. */}
-        <p style={{
-          margin: `${SP.sm}px 0 0`, fontSize: FS.sm,
-          color: cur.primary ? INK : BODY,
-          fontWeight: cur.primary ? 600 : 400,
-          lineHeight: 1.55,
-          ...(cur.primary ? { paddingLeft: SP.md, borderLeft: `2px solid ${GOLD}` } : null),
-        }}>
-          {cur.hint}
-        </p>
+        {/* A step bears its label alone; the one line left is the full library's error with its remedy
+            (ruling (q)), and with no line there is no element. The first forward move (Save) reads as the key
+            next step: a gold left-rule + weight. */}
+        {cur.hint && (
+          <p style={{
+            margin: `${SP.sm}px 0 0`, fontSize: FS.sm,
+            color: cur.primary ? INK : BODY,
+            fontWeight: cur.primary ? 600 : 400,
+            lineHeight: 1.55,
+            ...(cur.primary ? { paddingLeft: SP.md, borderLeft: `2px solid ${GOLD}` } : null),
+          }}>
+            {cur.hint}
+          </p>
+        )}
 
         {/* Actions */}
         <div style={{
@@ -472,15 +482,18 @@ export default function PostGenCoach() {
             </Button>
           )}
           <span style={{ flex: 1 }} />
-          {/* Always-present escape hatch from any step. */}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={close}
-            style={{ color: MUTED }}
-          >
-            {t('onboarding.coach.dismiss')}
-          </Button>
+          {/* The worded escape hatch, at every step but the last, where the primary's own "Done" is the one (the
+              nineteenth chair's ruling of 2026-12-14 on F2: no two controls of the card bear one name). */}
+          {!isLast && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={close}
+              style={{ color: MUTED }}
+            >
+              {t('onboarding.coach.dismiss')}
+            </Button>
+          )}
           <Button
             variant="primary"
             size="sm"

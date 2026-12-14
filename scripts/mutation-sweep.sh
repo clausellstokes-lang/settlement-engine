@@ -1685,7 +1685,7 @@ check_caught_planted "citations/past-EOF address planted in live code" \
 #      language", one or two sentences, "don't make it meta"). The Systems Health pill is
 #      given an em dash, which tests/copy/sectionHelp.test.js forbids on every pill (no
 #      figure, no dash, no meta word, at most two sentences); the copy test must red.
-perl -0pi -e "s/read side by side/read — side by side/" src/copy/sectionHelp.js
+perl -0pi -e "s/viability and defense/viability — and defense/" src/copy/sectionHelp.js
 check_caught "copy/section-help pill copy law" src/copy/sectionHelp.js "npx vitest run tests/copy/sectionHelp.test.js"
 
 # 115. THE STAND-IN IS NOT A MILL (FOOD-2, the food base numbers). The grain-processor read is
@@ -2171,11 +2171,12 @@ perl -0pi -e "s/<Input type=\"email\" label=\{t\('auth\.placeholder\.email'\)\} 
 check_caught "site-defects-a/no sign-in field repeats its label as its placeholder" src/components/auth/AuthPanel.jsx "npx vitest run tests/ui/authLabelPlaceholderContract.test.jsx --no-file-parallelism" "the signin form names each field once"
 
 # SITE-DEFECTS A, SECTION G. THE SIGN-IN FAMILY NAMES EACH MAILED LINK ONCE (the sixteenth chair's site-defects lane A,
-#      2026-12-06). The reset page's subtitle calls the reset link a "secure link" again;
+#      2026-12-06). The recovery's close calls the reset link a "secure link" again (re-aimed 2026-12-14: the reset page's
+#      subtitle it named left with the plain surface's S4);
 #      tests/copy/authMailedLinkNames.test.js must red.
 #      Measured in this checkout (SITE-DEFECTS A, 2026-12-06): clean => 2 passed; planted => 1 red, 1 passed,
 #      title_matches=1; restored byte-identically => 2 passed.
-perl -0pi -e "s/We will email you a reset link to set a new password\./We will email you a secure link to set a new password./" src/copy/en.js
+perl -0pi -e "s/Check your email for a reset link\./Check your email for a secure link./" src/copy/en.js
 check_caught "site-defects-a/the sign-in family names each mailed link once" src/copy/en.js "npx vitest run tests/copy/authMailedLinkNames.test.js --no-file-parallelism" "every \"<kind> link\" in the auth copy is one of the three names"
 
 # SITE-DEFECTS A, SECTION G. THE ACCOUNT PAGE NAMES ITS SUBSCRIPTION SECTION ONE WAY (the sixteenth chair's site-defects

@@ -27,7 +27,7 @@
 import { test, expect } from '@playwright/test';
 
 async function waitForHero(page) {
-  await page.waitForSelector('[aria-label="Anonymous settlement generator"]', { timeout: 10_000 });
+  await page.waitForSelector('[aria-label="Make a settlement"]', { timeout: 10_000 });
 }
 
 async function waitForDossier(page) {
@@ -64,7 +64,7 @@ async function seedAnonCapAndRerender(page) {
       localStorage.setItem('sf.anon.gens', JSON.stringify({ date, full: 99, reroll: 99 }));
     } catch { /* private mode */ }
   });
-  const hero = page.getByLabel('Anonymous settlement generator');
+  const hero = page.getByLabel('Make a settlement');
   await sizeButton(hero, 'Town').click();
 }
 
@@ -191,7 +191,7 @@ test.describe('Tier 3.7 Flow B — auth modal + credits gating', () => {
 
   test('after generation: anonymous Save attempt routes through auth (no silent save)', async ({ page }) => {
     // Generate a settlement first.
-    const hero = page.getByLabel('Anonymous settlement generator');
+    const hero = page.getByLabel('Make a settlement');
     await sizeButton(hero, 'Town').click();
     await primaryHeroCta(hero).click();
 
@@ -344,11 +344,8 @@ async function settledBalance(page) {
 /** Generate a settlement via the instant hero (signed-in variant). */
 async function liveGenerate(page) {
   await page.goto('/create');
-  // Signed-in users get the same instant hero under a different label
-  // (HomeHero.jsx: 'Welcome back. Instant generator').
-  const hero = page.locator(
-    '[aria-label="Welcome back. Instant generator"], [aria-label="Anonymous settlement generator"]',
-  ).first();
+  // Signed-in users get the same instant hero under the same label (HomeHero.jsx: 'Make a settlement').
+  const hero = page.locator('[aria-label="Make a settlement"]').first();
   await expect(hero).toBeVisible({ timeout: 15_000 });
   // Town: the one size a signed-out visitor has (2026-10-30), and on the ladder for an account.
   await hero.locator('button[data-settlement-size="town"]').click();

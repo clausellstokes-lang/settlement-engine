@@ -37,8 +37,8 @@ describe('buildNextSteps', () => {
     for (const s of [...g.steps, g.footer]) {
       expect(typeof s.label).toBe('string');
       expect(s.label.length).toBeGreaterThan(0);
-      expect(typeof s.hint).toBe('string');
-      expect(s.hint.length).toBeGreaterThan(0);
+      // A step bears its label alone (the nineteenth chair's ruling (q)): no hint, but where the library is full.
+      expect(s.hint).toBeUndefined();
     }
   });
 
@@ -52,10 +52,16 @@ describe('buildNextSteps', () => {
     expect(stepById(g, 'save').label).toMatch(/library/i);
   });
 
-  it('signed-in users who cannot save get the cap/upgrade framing', () => {
-    const g = buildNextSteps({ canSave: false, signedIn: true });
-    expect(stepById(g, 'save').label).toMatch(/slot|upgrade/i);
-    expect(stepById(g, 'save').hint).toMatch(/cap/i);
+  // Reached by the count (the nineteenth chair's ruling of 2026-12-14, 01:13 UTC), not by `!canSave`.
+  it('signed-in users whose library is full get the full library as an error with its remedy', () => {
+    const g = buildNextSteps({ canSave: true, signedIn: true, libraryFull: true });
+    expect(stepById(g, 'save').label).toMatch(/library/i);
+    expect(stepById(g, 'save').hint).toBe('Your library is full. Free a slot or upgrade.');
+  });
+
+  it('a full library is not said to a visitor, nor to a signed-in person below the cap', () => {
+    expect(stepById(buildNextSteps({ canSave: false, signedIn: false, libraryFull: true }), 'save').hint).toBeUndefined();
+    expect(stepById(buildNextSteps({ canSave: true, signedIn: true, libraryFull: false }), 'save').hint).toBeUndefined();
   });
 
   it('save framing prefers canSave even if signedIn is unknown', () => {

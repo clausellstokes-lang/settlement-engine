@@ -193,12 +193,9 @@ export default function WizardCloseout() {
             nothing deviates, the headline says so outright. */}
         {summary.procedural ? (
           <div className="cr-closeout-focal">
-            Fully procedural
-            <span className="cr-closeout-sub">
-              The simulator decides everything. Steer it with the controls above.
-            </span>
+            Nothing set
           </div>
-        ) : (
+        ) : (summary.emphasis || summary.constraintParts.length > 0 || summary.place) ? (
           <div className="cr-closeout-focal">
             {summary.emphasis && (
               <span>{summary.emphasis.join(' · ')}-led</span>
@@ -211,15 +208,8 @@ export default function WizardCloseout() {
                 Placed in {summary.place}
               </span>
             )}
-            {!summary.emphasis && summary.constraintParts.length === 0 && !summary.place && (
-              // Deviated only via non-default enum picks (e.g. a fixed Tier);
-              // those are the facts below: name the steering plainly here.
-              <span className="cr-closeout-sub cr-closeout-inline">
-                Forging from your chosen foundations below.
-              </span>
-            )}
           </div>
-        )}
+        ) : null}
 
         {/* Secondary verification row: the baseline enums, each its label and
             its value, beneath the focal delta. */}

@@ -85,7 +85,7 @@ export function TiersTab({ _search='' }) {
         <span style={{ fontSize:FS.sm, color:SEC, lineHeight:1.5 }}>{desc}</span>
       </div>))}
     <SectionHeading id="threat" accent={swatch['#8B1A1A']}>Monster Threat</SectionHeading>
-    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:MUT, fontStyle:'italic', margin:'0 0 8px' }}>The regional threat set at generation. The engine has three arms (heartland, frontier, plagued).</p>
+    <p style={{ fontSize:proseFontSize(FS.xs, mobile), color:MUT, fontStyle:'italic', margin:'0 0 8px' }}>The regional threat, set when a settlement is forged. It has three arms (heartland, frontier, plagued).</p>
     {[['Safe Heartland','Monsters are rumor. Civilian institutions dominate and the militia is law enforcement.','#1a5a28'],['Active Frontier','A managed, active threat. Walls and garrison are elevated; raids and patrols are routine.',ECON_TXT],['Embattled Region','Active war or monster pressure. The militia is the most important institution, and crisis conditions hold.','#8b1a1a']].map(([name,desc,color])=>(
       <div key={name} style={{ display:'flex', gap:10, padding:'6px 0', borderBottom:`1px solid ${BOR}` }}>
         <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color, minWidth:110, flexShrink:0 }}>{name}</span>
@@ -246,7 +246,7 @@ export function StressTab({ search='' }) {
 export function NeighbourTab({ search='' }) {
   const mobile = useIsMobile();
   return <>
-    <p id="neighbours" style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>Relationship types modify the economic engine, power weights, and institution probabilities before generation.</p>
+    <p id="neighbours" style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 12px' }}>Relationship types modify the economy, power weights, and institution probabilities before a settlement is forged.</p>
     {CD.relationships.entries.filter(r=>!search||r.label.toLowerCase().includes(search)||r.effect.toLowerCase().includes(search)).map(r => (
       <div key={r.id} style={{ display:'flex', gap:10, padding:'8px 0', borderBottom:`1px solid ${BOR}`, alignItems:'flex-start' }}>
         <span style={{ fontSize:chromeFontSize(FS.xs, mobile), fontWeight:700, color:r.color, minWidth:105, flexShrink:0, background:`${r.color}14`, padding:'2px 7px', textAlign:'center' }}>{r.label}</span>
@@ -332,7 +332,7 @@ export function InstitutionsTab({ _config, search }) {
   return <>
     {/* Italic descriptor lead-in, the one-liner above the entry list. */}
     <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:BODY, fontStyle:'italic', margin:'0 0 8px' }}>
-      Every institution the simulator can generate, and what selects it.
+      Every institution a settlement can hold, and what selects it.
     </div>
     {/* The load-bearing fact (the counts) reads loud in BODY/bold; the label
         words around it are quieted, not the value. */}
@@ -346,7 +346,7 @@ export function InstitutionsTab({ _config, search }) {
     </p>
     {filtered.length === 0 ? (
       <div style={{ padding:'20px 16px', textAlign:'center', fontSize:FS.sm, color:BODY }}>
-        No institutions match your search. Clear the search box above to see the full catalog.
+        No institutions match your search. Clear the search to see the full catalog.
       </div>
     ) : (
     <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))', gap:6 }}>

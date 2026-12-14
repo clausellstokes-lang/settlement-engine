@@ -60,10 +60,10 @@ describe('WizardCloseout — W-2 close-out card', () => {
     expect(screen.getByText('On')).toBeTruthy();
   });
 
-  it('leads with "Fully procedural" when config == defaults (the delta is the focal line)', () => {
+  it('leads with "Nothing set" when config == defaults (the delta is the focal line)', () => {
     render(<WizardCloseout />);
     // P3: when nothing deviates from a default roll, say so outright as the headline.
-    expect(screen.getByText(/fully procedural/i)).toBeTruthy();
+    expect(screen.getByText(/nothing set/i)).toBeTruthy();
   });
 
   it('promotes the priority emphasis into the focal delta line', () => {
@@ -71,8 +71,8 @@ describe('WizardCloseout — W-2 close-out card', () => {
     render(<WizardCloseout />);
     // Emphasis is now the focal "<x>-led" delta, not a quiet "Priorities:" line.
     expect(screen.getByText(/Economy · Magic-led/)).toBeTruthy();
-    // …and "Fully procedural" no longer shows, since the config deviated.
-    expect(screen.queryByText(/fully procedural/i)).toBeNull();
+    // …and "Nothing set" no longer shows, since the config deviated.
+    expect(screen.queryByText(/nothing set/i)).toBeNull();
   });
 
   it('promotes forced/excluded counts into the focal delta line', () => {

@@ -129,9 +129,6 @@ export default function FoundingWorlds({ onNavigate }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginBottom: SP.xs }}>
           <h2 style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.lg, fontWeight: 900 }}>Founding Worlds</h2>
         </div>
-        <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.5 }}>
-          Fork one of these curated settlements into your own draft, all deterministic from their seed.
-        </p>
       </div>
       {/* The refusal sits directly under the lead-in, above the cards the reader
           clicked, announced as well as shown (role=alert inside the notice). */}

@@ -57,7 +57,7 @@ describe('the wizard close-out while the custom content page is closed', () => {
     render(<WizardCloseout />);
     expect(screen.queryByText(/Oru of the Ford/)).toBeNull();
     expect(screen.queryByText(/patron/)).toBeNull();
-    expect(screen.getByText('Fully procedural')).toBeTruthy();
+    expect(screen.getByText('Nothing set')).toBeTruthy();
     expect(JSON.stringify(data.config)).toBe(frozen);
     expect(data.config).toBe(config);
   });
@@ -77,6 +77,6 @@ describe('the wizard close-out while the custom content page is closed', () => {
     seed({ primaryDeityRef: REF });
     render(<WizardCloseout />);
     expect(screen.getByText('Placed in patron Oru of the Ford')).toBeTruthy();
-    expect(screen.queryByText('Fully procedural')).toBeNull();
+    expect(screen.queryByText('Nothing set')).toBeNull();
   });
 });

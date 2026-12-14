@@ -31,7 +31,7 @@ import { test, expect } from '@playwright/test';
 const FIELD = 'Search institutions, services and goods';
 const SECTION = 'section[aria-labelledby="cr-constraints"]';
 const REST_PIN = new URL('./fixtures/createSearchHeldRest.json', import.meta.url);
-const PHONE_NOTICE = 'Hard constraints are best set on desktopForcing or forbidding specific institutions, services, and trade goods needs the full constraint console, which has room to work on a larger screen. On your phone you can pick a character, set the foundations, and generate a draft. The simulator rolls these constraints from working defaults until you refine them on desktop.';
+const PHONE_NOTICE = 'Open on a wider screen to force or forbid.';
 
 const MEMBER = {
   user: { id: 'mock-search-held-e2e', email: 'held@example.test', user_metadata: {} },

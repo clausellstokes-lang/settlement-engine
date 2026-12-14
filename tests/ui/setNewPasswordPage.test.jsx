@@ -75,7 +75,7 @@ describe('SetNewPasswordPage', () => {
     fireEvent.change(confirm, { target: { value: 'hunter2' } });
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /set new password/i })); });
     expect(authUpdatePassword).toHaveBeenCalledWith('hunter2');
-    expect(await screen.findByText(/your password is set/i)).toBeTruthy();
+    expect(await screen.findByText(/^password set\.$/i)).toBeTruthy();
   });
 });
 

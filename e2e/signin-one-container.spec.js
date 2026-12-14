@@ -837,7 +837,7 @@ test.describe('SIGNIN 17 unit 1: the Account page\'s reset mail is asked for a n
     await main.locator('input[type=password]').nth(0).fill('not-a-password');
     await main.locator('input[type=password]').nth(1).fill('not-a-password');
     await main.getByRole('button', { name: 'Set new password', exact: true }).click();
-    await expect(main.locator('[role=status]', { hasText: 'Your password is set. Taking you to sign in' })).toBeVisible({ timeout: 3000 });
+    await expect(main.locator('[role=status]', { hasText: 'Password set.' })).toBeVisible({ timeout: 3000 });
     await expect.poll(() => pathOf(page), { timeout: 5000 }).toBe('/signin');
     const d = page.getByRole('dialog');
     await expect(d.locator('[role=status]', { hasText: 'Your password is set. Sign in with your new password.' })).toBeVisible();
@@ -885,7 +885,7 @@ const SHORT_STATES = [
   ['New password', 'ready, refused', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password');
     await shortSheet(p).getByRole('button', { name: 'Set new password', exact: true }).click(); await expect(shortSheet(p).locator('[role=alert]')).toBeVisible(); }],
   ['New password', 'ready, working', async (p) => { await wireShort(p, { holdPut: true }); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password'); await fillNewPassword(p); await shows(p, 'Working'); }],
-  ['New password', 'done', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Choose a new password'); await fillNewPassword(p); await shows(p, 'Taking you to sign in'); }],
+  ['New password', 'done', async (p) => { await wireShort(p); await p.goto(NEW_PASSWORD_ARRIVAL); await shows(p, 'Set a new password'); await fillNewPassword(p); await shows(p, 'Password set.'); }],
   ['New password', 'no reset session', async (p) => { await wireShort(p); await p.goto('/set-new-password'); await shows(p, 'This page completes'); }],
   ['Verify email', 'confirming', async (p) => { await wireShort(p, { member: true, holdProfile: true }); await p.goto('/verify-email'); await shows(p, 'Confirming your email'); }],
   ['Verify email', 'confirmed', async (p) => { await wireShort(p, { member: true }); await p.goto('/verify-email'); await shows(p, 'Your email is confirmed'); }],

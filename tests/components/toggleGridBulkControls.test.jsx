@@ -159,7 +159,7 @@ describe('the Create panel clears every constraint through resetAllToggles', () 
   test('the control is inert, and says so, while nothing is set', () => {
     render(<ResetConstraintsButton />);
     expect(screen.getByRole('button', { name: 'Clear all' }).disabled).toBe(true);
-    expect(screen.getByText(/nothing forced or forbidden yet/i)).toBeTruthy();
+    expect(screen.getByText(/^Nothing forced or forbidden$/)).toBeTruthy();
   });
 
   test('it counts what is set across the three grids and clears all four bags', () => {

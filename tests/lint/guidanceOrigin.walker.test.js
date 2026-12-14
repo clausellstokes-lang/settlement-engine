@@ -107,7 +107,8 @@ const permissive = (route) => ({
 
 describe('the origin law — every whisper declares the page its moment happened on', () => {
   it('the registry is non-trivial (guard the guard)', () => {
-    expect(GUIDANCE_WHISPERS.length).toBeGreaterThanOrEqual(15);
+    // 15 -> 12: the three preserved coach steps left as dead copy (the nineteenth chair's ruling (r)).
+    expect(GUIDANCE_WHISPERS.length).toBeGreaterThanOrEqual(12);
     expect(GUIDANCE_ORIGINS.length).toBeGreaterThanOrEqual(5);
   });
 
@@ -272,22 +273,24 @@ describe('the shell mounts no host that cannot say which page it is on', () => {
 // ── (f) THE PAGE BUDGET ─────────────────────────────────────────────────────────
 
 describe('one hint at a time per page, by priority, never stacked', () => {
-  it('/create has 2+ simultaneously-eligible unbidden whispers, and shows exactly ONE', () => {
-    const ctx = permissive('generate');
-    const eligible = whispersForRoute('generate')
+  // THE PAGE THIS BUDGET IS PINNED ON MOVED (the nineteenth chair's ruling (r)): /create's three lower whispers left as
+  // dead copy, so the coach is its one unbidden whisper; /realm carries three.
+  it('/realm has 2+ simultaneously-eligible unbidden whispers, and shows exactly ONE', () => {
+    const ctx = permissive('realm');
+    const eligible = whispersForRoute('realm')
       .filter((w) => !w.summoned && isWhisperEligible(w, ctx));
     expect(eligible.length, 'the budget would be untested if only one could ever qualify')
       .toBeGreaterThanOrEqual(2);
-    const picked = selectPageWhisper('generate', ctx);
+    const picked = selectPageWhisper('realm', ctx);
     expect(picked).not.toBeNull();
     expect(picked.priority).toBe(Math.max(...eligible.map((w) => w.priority)));
     expect(Array.isArray(picked)).toBe(false);
   });
 
   it('the loser waits for the winner to be CLOSED, rather than never appearing', () => {
-    const ctx = permissive('generate');
-    const first = selectPageWhisper('generate', ctx);
-    const second = selectPageWhisper('generate', { ...ctx, isDismissed: (id) => id === first.id });
+    const ctx = permissive('realm');
+    const first = selectPageWhisper('realm', ctx);
+    const second = selectPageWhisper('realm', { ...ctx, isDismissed: (id) => id === first.id });
     expect(second).not.toBeNull();
     expect(second.id).not.toBe(first.id);
     expect(second.priority).toBeLessThan(first.priority);

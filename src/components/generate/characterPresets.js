@@ -27,7 +27,7 @@ export const ARCHETYPES = [
   { key: 'arcane_academy', name: 'Arcane Academy', desc: 'Magical education above all', threat: 'heartland', e: 52, m: 32, mg: 96, r: 28, c: 35 },
   { key: 'monster_hunters', name: "Monster Hunters' Lodge", desc: 'Magic and military vs creatures', threat: 'plagued', e: 42, m: 72, mg: 68, r: 38, c: 30 },
   { key: 'lawless_frontier', name: 'Lawless Frontier', desc: 'Criminal networks fill the vacuum', threat: 'frontier', e: 42, m: 58, mg: 30, r: 28, c: 82 },
-  { key: 'criminal_haven', name: 'Criminal Haven', desc: 'The guild IS the government', threat: 'heartland', e: 72, m: 25, mg: 35, r: 20, c: 90 },
+  { key: 'criminal_haven', name: 'Criminal Haven', desc: 'The guild is the government', threat: 'heartland', e: 72, m: 25, mg: 35, r: 20, c: 90 },
   { key: 'safe_province_capital', name: 'Safe Province Capital', desc: 'Peaceful administrative centre', threat: 'heartland', e: 68, m: 42, mg: 48, r: 55, c: 38 },
 ];
 

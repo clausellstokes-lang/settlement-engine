@@ -63,7 +63,7 @@ export const en = Object.freeze({
   hero: {
     eyebrow:    'A simulator for Dungeon Masters',
     title:      'Forge a settlement worth running a campaign in.',
-    subtitle:   'Every street, every power, every reason the place hasn’t collapsed yet. Simulated in seconds, exported in a click.',
+    subtitle:   'Every street, every power, every reason the settlement hasn’t collapsed yet.',
     cta:        'Begin a settlement',
     // ⚠ THE PROMISE IS SCOPED TO WHAT THE CODE ACTUALLY DOES (2026-09-18). It read
     // "Your first dossier is yours to keep", which claims durable ownership, and
@@ -73,7 +73,7 @@ export const en = Object.freeze({
     // a later visit in the same browser finds it (store/persistProjection.js). The
     // sibling `note` below carries the sign-in step, so this line does not have to.
     ctaSubline: 'No account needed. Your first dossier stays in this browser.',
-    note:       'Free anonymous generations are capped at town size. Sign in to push further.',
+    note:       'Without an account, settlements are capped at town size. Sign in to push further.',
     // ── Two-voice rewrite ───────────────────────────────────────────────
     v2: {
       headline:     'The town is simulated, so each piece explains the others.',
@@ -150,14 +150,9 @@ export const en = Object.freeze({
   // ── Generate wizard ───────────────────────────────────────────────────────
   generate: {
     title:    'New settlement',
-    subtitle: 'Pick a size and a region. The rest is up to the simulator.',
     button:   'Generate',
-    subline:  'Roughly 10 to 20 seconds. Watch the pipeline as it runs.',
     // Pre-generate config-screen header (canonical PageHeader idiom).
     introTitle:    'Forge a settlement',
-    // Mode-specific guidance, chunked to one idea per sentence (voice rule 6).
-    introSubtitleBasic:    'Pick a character and set the foundations, then generate. The simulator fills in everything else. To shape institutions, services, and trade yourself, switch to Advanced.',
-    introSubtitleAdvanced: 'Pick a character and the foundations. Open Fine-tune and the deep constraints to control institutions, services, and trade. Generate when ready.',
     sizes: {
       thorp:   'Thorpe',
       hamlet:  'Hamlet',
@@ -167,11 +162,11 @@ export const en = Object.freeze({
       metropolis: 'Metropolis',
     },
     sizeHint: {
-      thorp:   'A few households at a crossroads. Barely a dot on the map.',
-      hamlet:  'A handful of families. One inn, if you’re lucky.',
+      thorp:   'A few households at a crossroads.',
+      hamlet:  'A handful of families.',
       village: 'A market square, a temple, a militia of farmers.',
       town:    'A real economy. Guilds. A jail.',
-      city:    'Politics. Districts. Things that go wrong at scale.',
+      city:    'Politics. Districts.',
       metropolis: 'The seat of something larger than itself.',
     },
     // THE GAUGE — the commissioning desk's scale-rule size strip (Deep Craft
@@ -189,8 +184,8 @@ export const en = Object.freeze({
     // Mode selector (migrated from copy/strings.js `generate.*`). One verb per
     // action class: Forge (first generation) / Reforge (regenerate). "Draft" is
     // the artifact noun (draft → canon lifecycle is preserved).
-    quickMode:    { title: 'Basic Generate',    cta: 'Forge a Draft',  subtitle: 'Minimal config. Set the foundations and go.' },
-    advancedMode: { title: 'Advanced Generate', cta: 'Forge a Draft',  subtitle: 'Full configuration, step by step' },
+    quickMode:    { title: 'Basic Generate',    cta: 'Forge a Draft' },
+    advancedMode: { title: 'Advanced Generate', cta: 'Forge a Draft' },
     regenerate:   { cta: 'Reforge Draft',       confirm: 'Reforge the settlement? All unsaved placements will be lost.' },
   },
 
@@ -208,19 +203,9 @@ export const en = Object.freeze({
   // ── Auth modal ────────────────────────────────────────────────────────────
   auth: {
     modalTitle: 'Welcome back',
-    title:    'Sign in to keep your work',
-    // THE SYSTEM IS CALLED THE NEIGHBOUR SYSTEM everywhere it is documented: the
-    // Compendium tab (CompendiumPanel.jsx), its search category, and the Practical
-    // Guide's reference row. Only these auth strings and the checklist said
-    // "Neighbourhood System", which is a different phrase for the same feature on
-    // the two surfaces a new account meets first.
-    subtitle: 'Saves and every settlement size.',
-    signinSubtitle: 'Sign in to save your work and forge every settlement size.',
-    signupSubtitle: 'Create a free {tier} account to save your work and reach every settlement size.',
-    resetPageSubtitle: 'We will email you a reset link to set a new password.',
+    signupSubtitle: 'A free {tier} account saves your work and opens every size.',
     discord: {
       label:       'Continue with Discord',
-      placeholder: 'Coming soon. We’re finishing the OAuth review.',
     },
     google:  { label: 'Continue with Google' },
     oauth: {
@@ -235,7 +220,6 @@ export const en = Object.freeze({
     email: {
       label:       'Send a magic link',
       placeholder: 'you@example.com',
-      sent:        'Check your inbox. The link signs you in.',
     },
     password: {
       label:    'Sign in with a password',
@@ -253,43 +237,35 @@ export const en = Object.freeze({
       differentEmail: 'Use a different email',
       backToSignIn:   'Back to sign in',
     },
-    // Password-reset request: the prose intro and the post-send confirmation.
-    // Formal register, no contractions (auth/security copy).
-    reset: {
-      prose: 'Enter your email address and we will send a link to reset your password.',
-      sent:  'Check your email for a password reset link.',
-    },
     // Forgot-password challenge flow (the multi-step reset mode). Step 1 looks
     // the email up; step 2 asks ONE of the account's two security questions at
     // random; a correct answer mails the reset link. The user chose to reveal
     // whether an account exists, so `noAccount` is an honest miss. Formal
     // register, no contractions (auth/security copy).
     recovery: {
-      lookupProse:   'Enter your email address. If it has an account with a security question set, we will ask you that question to confirm it is you.',
       lookupCta:     'Continue',
       noAccount:     'We could not find an account for that email address. Check the spelling, or create a new account.',
       noQuestion:    'This account does not have a security question set, so it cannot be recovered this way. Try an email sign-in link instead.',
       questionProse: 'Answer your security question to confirm this account is yours.',
       answerLabel:   'Your answer',
       verifyCta:     'Verify answer',
-      sent:          'That matched. Check your email for a link to set a new password.',
+      sent:          'Check your email for a reset link.',
       wrongAnswer:   'That answer did not match. Check it and try again.',
-      tooMany:       'Too many attempts. Wait a few minutes, then try again.',
-      unavailable:   'Account recovery is unavailable right now. Please try again shortly.',
-      startOver:     'Start over with a different email',
+      tooMany:       'Too many attempts. Try again in a few minutes.',
+      unavailable:   'Account recovery is unavailable. Try again later.',
+      startOver:     'Use a different email',
     },
     // Set-new-password page (the recovery-link landing). When a recovery session
     // is active the form below completes the reset; otherwise the page falls back
     // to the request form. Formal register, no contractions (auth/security copy).
     setNew: {
       title:        'Set a new password',
-      prose:        'Choose a new password for your account. You are signed in through your reset link.',
-      requestProse: 'This page completes a password reset. Open it from the link in your reset email, or request a new link below.',
+      requestProse: 'This reset link is missing or expired.',
       newLabel:     'New password',
       confirmLabel: 'Confirm new password',
       submit:       'Set new password',
       // SITE-PAGE SIGNIN 9 (the owner, 2026-12-09): the page now ends the reset link's session and goes to the sign-in.
-      success:      'Your password is set. Taking you to sign in…',
+      success:      'Password set.',
       signInNotice: 'Your password is set. Sign in with your new password.',
       failed:       'We could not set your password. The reset link may have expired. Request a new one.',
       requestLink:  'Send a reset link',
@@ -297,26 +273,19 @@ export const en = Object.freeze({
     // Magic-link "check your inbox" close. {email} is interpolated; the link
     // window is a scannable spec, so a digit is acceptable there.
     magic: {
-      sent: 'Check {email} for a sign-in link. The link works for 1 hour.',
+      sent: 'Check {email} for a sign-in link. It works for one hour.',
     },
     // Post sign-up email verification close. {email} is interpolated.
-    // `sent` is AuthPanel's inline close; the rest power the /verify-email
-    // link-landing page, a thin status surface over auth state (loading /
-    // confirmed / expired). Supabase confirms via the emailed link, so there
-    // is no code field here.
+    // These power the /verify-email link-landing page, a thin status surface
+    // over auth state (loading / confirmed / expired). Supabase confirms via the
+    // emailed link, so there is no code field here.
     verify: {
-      sent:       'We sent a confirmation link to {email}. Check your inbox and click the link to activate your account.',
       title:      'Verify your email',
       confirming: 'Confirming your email…',
-      confirmed:  'Your email is confirmed. Taking you to your settlements…',
+      confirmed:  'Email confirmed.',
       expired:    'This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a new link.',
       continue:   'Continue',
       goSignIn:   'Go to sign in',
-      // The post-signup "check your inbox" screen now waits for the confirmation
-      // link and signs the original window in automatically. These lines explain
-      // that wait, calmly, with no countdown drama.
-      polling:    'Keep this window open. The moment you confirm your email, here or on any device, we will sign you in automatically.',
-      pollingTimedOut: 'We are still waiting on your confirmation. Once you have clicked the link, you can sign in directly.',
     },
     // Security questions, captured at sign-up (email/password accounts only).
     // The answers are hashed on the server and never reach the client; these
@@ -324,11 +293,11 @@ export const en = Object.freeze({
     // contractions (auth/security copy).
     security: {
       heading:     'Security questions',
-      prose:       'Pick two questions and answer them. When you recover your account, you are asked one of them, chosen at random.',
+      prose:       'One of these is asked if you lose your password.',
       question1:   'First question',
       question2:   'Second question',
-      answer1:      'Answer to the first question',
-      answer2:      'Answer to the second question',
+      answer1:      'First answer',
+      answer2:      'Second answer',
       choosePrompt: 'Choose a question',
       error: {
         bothRequired: 'Choose both questions and answer each one.',
@@ -366,11 +335,8 @@ export const en = Object.freeze({
     confirm: {
       title:       'Email confirmed',
       confirming:  'Confirming…',
-      confirmed:   'Your email is confirmed. You can close this tab. Your original window is signing you in.',
-      // Browsers block scripts from closing tabs the user opened, so the close
-      // button is best-effort and we say so plainly.
+      confirmed:   'Email confirmed. You can close this tab. Your original window is signing you in.',
       closeTab:    'Close this tab',
-      closeNote:   'If this tab does not close, you can close it yourself.',
       failed:      'We could not confirm this link. It may have expired. Return to sign in and request a new one.',
       goSignIn:    'Go to sign in',
     },
@@ -384,7 +350,7 @@ export const en = Object.freeze({
     error: {
       generic:    'Something went wrong. Try again.',
       invalid:    'That email or password did not work.',
-      rateLimit:  'Too many attempts. Try again in a minute.',
+      rateLimit:  'Too many attempts. Try again in a few minutes.',
       network:    'No network. Check your connection.',
       // A sign-in refused because the address is not yet confirmed (RULED-3 S34, T-29).
       emailNotConfirmed: 'Your email address is not confirmed yet. Check your inbox for the confirmation link.',
@@ -397,11 +363,11 @@ export const en = Object.freeze({
       passwordMismatch: 'Those passwords do not match.',
       passwordRequired: 'Enter a new password to continue.',
       emailRequired:    'Enter your email address to continue.',
-      signInFailed:     'We could not sign you in. Please try again.',
-      signUpFailed:     'We could not create your account. Please try again.',
-      resetFailed:      'We could not send the password reset link. Please try again.',
-      magicLinkFailed:  'We could not send the sign-in link. Please try again.',
-      oauthFailed:      'We could not complete the sign-in. Please try again.',
+      signInFailed:     'Sign-in failed. Try again.',
+      signUpFailed:     'Creating the account failed. Try again.',
+      resetFailed:      'Sending the reset link failed. Try again.',
+      magicLinkFailed:  'Sending the sign-in link failed. Try again.',
+      oauthFailed:      'The sign-in did not complete. Try again.',
     },
     legal: 'By continuing you agree to the Terms and Privacy Policy.',
   },
@@ -608,7 +574,7 @@ export const en = Object.freeze({
     // W-DOC reconcile: "only the Narrative Layer" was a stale claim once the
     // Surveyor workshop shipped — evolved to the schema-wall promise (every AI
     // feature reads and proposes; only the deterministic engine writes canon).
-    antiAi:       'Settlements are simulated from constraints. Every optional AI feature reads and proposes; only the deterministic engine writes canon.',
+    antiAi:       'Settlements are simulated from constraints. Every optional AI feature reads and proposes, and none writes canon.',
     tiers: {
       heading:     'Subscription tiers',
       wanderer: {
@@ -692,7 +658,7 @@ export const en = Object.freeze({
     },
     creditPacks: {
       heading:  'Narrative Credit Packs',
-      subhead:  'A credit refines one settlement\'s data into narrated prose. Buy in bulk for a deeper discount. Credits bought in a pack do not expire.',
+      subhead:  'A settlement’s narration costs five credits, or two on a fast model. Buy in bulk for a deeper discount. Credits bought in a pack do not expire.',
       pack:     '{credits} credits',
       perEach:  '{price}/ea',
       best:     'Best value',
@@ -861,38 +827,7 @@ export const en = Object.freeze({
   // ── Onboarding Coach + Checklist (UI Redesign §18.6 / §18.7) ─────────────
   onboarding: {
     coach: {
-      welcomeTitle: 'Welcome to SettlementForge.',
-      welcomeBody:  'You’ve made a settlement. Now it’s yours to use. Three small steps and you’ll know your way around.',
-      step1Title:   'Read the dossier.',
-      step1Body:    'Every tab is a different angle on the same place. Start with Overview. Drift through Economics, Power, and Daily Life.',
-      step2Title:   'Watch how it was simulated.',
-      step2Body:    'The rail on the right shows the steps the engine took. Tap any to see what it decided.',
-      step3Title:   'Save it.',
-      step3Body:    'Sign in and your work survives the tab close. Your first three saves are free.',
-      dismiss:      'I’ve got it from here',
-    },
-    firstRun: {
-      stepCounter:  'Step {current} of {total}',
-      step0Title:   "Let's build your first settlement",
-      step0Body:    'Pick a size below (Thorp is small, Metropolis is huge), then click Generate. You can always regenerate or tweak the sliders.',
-      step1Title:   'Ready to forge your world',
-      step1Body:    'Hit the Generate button below. Every click rolls a fresh settlement shaped by your choices. Economy, powers, NPCs, crises.',
-      step2Title:   'Here it is. Explore the tabs',
-      step2Body:    'Each tab reveals a different layer: Summary hooks, Daily Life, Economics, Power, NPCs, History, and more. Click around.',
-      step3Title:   "You're all set",
-      step3Body:    'Save this to your library, keep its PDF for $2.99, or start a new settlement. The top tabs hold the Compendium, the World Map, and deeper guides.',
-      finish:       'Finish tour',
-      dismiss:      'Dismiss onboarding',
-    },
-    checklist: {
-      title:           'Get the most from SettlementForge',
-      subtitle:        'Five small things. Knock them out as you explore.',
-      itemGenerate:    'Generate your first settlement',
-      itemRead:        'Read three different tabs',
-      itemRail:        'Tap a step in the simulation rail',
-      itemSave:        'Save the dossier',
-      itemNeighbour:   'Link a second settlement (Neighbour System)',
-      completeBadge:   'Complete',
+      dismiss:      'Done',
     },
   },
 
@@ -902,19 +837,12 @@ export const en = Object.freeze({
   // no second person costume. W-GUIDE-2 adds the Surveyor's-notes register
   // (guidanceNotes) alongside these; the registry SHAPE is ready for it.
   guidance: {
-    // The retired PostGenCoach's three steps, preserved (§5).
-    postGenCoach: {
-      read:      'Every tab is a different angle on the same place. Start with Overview.',
-      simulated: 'The rail shows the steps the engine took. Open any to see what it decided.',
-      save:      'Sign in and your work survives the tab close. Your first three saves are free.',
-    },
-    // The post-generate what's-next coach (PostGenCoach — the C4 host).
-    wizardNextSteps: 'A short, state-aware list of what to do with a fresh settlement.',
+    // The post-generate what's-next coach (PostGenCoach, the C4 host): the card's plain name, read by a screen reader
+    // (ruling (q), F6).
+    wizardNextSteps: 'What is next for this dossier',
     // W-COMPOSER-2: the realm forcing surface + the docket (mechanism whispers).
     realmOrders: 'Anything the world can do, you can order. Orders stage as proposals; the walls hold even under force.',
     realmDocket: 'The realm’s staged future, in the order the tick will consume it. Every entry stays editable or cancelable until then.',
-    // The return-visit resume (WelcomeBackCard).
-    welcomeBack: 'Pick up your last settlement, or forge a follow-up.',
     // The absorbed HelpPopover compendium hints (§5) — title + body per config
     // topic, moved out of the component's inline COMPENDIUM_HINTS. The anchor
     // (glossaryRef) lives in the registry so the lifeline link cannot drift.
@@ -1177,9 +1105,10 @@ export const en = Object.freeze({
   // ── Errors (user-facing only — internal logs stay in console) ────────────
   errors: {
     saveFailed:   'Couldn’t save. Your work is still on screen. Try once more.',
+    libraryFull:  'Your library is full. Free a slot or upgrade.',
     loadFailed:   'Couldn’t load that dossier. Refresh and try again.',
     networkOff:   'You’re offline. Reconnect and we’ll retry.',
-    generateFail: 'The simulator hit a snag. We’re looking at it. Try again in a moment.',
+    generateFail: 'That settlement could not be made. Try again.',
     aiUnavailable: 'Narrative refinement is unavailable for the moment. The world itself is untouched. Your settlement still generates and exports.',
     // Vision V-H (R-23): user-facing failure copy routed off component literals
     // into the register, so failures speak in one voice and the i18n door stays open.
@@ -1187,7 +1116,7 @@ export const en = Object.freeze({
     // lib/staleDeploy.js: a tab left open across a deploy. forgeUpdated replaces
     // forgeStart when the failure was a chunk of the previous build (HomeHero is lazy,
     // so the register is loaded there; the EAGER notice keeps its own literals).
-    forgeUpdated:      'SettlementForge was updated while this page was open. Reload the page to forge with the new version.',
+    forgeUpdated:      'SettlementForge has been updated. Reload to continue.',
     realmSlots:        'There aren’t enough free save slots for a realm this size. Clear a few, then try again.',
     realmBuild:        'The realm didn’t come together this time. Try once more.',
     mapExport:         'The map didn’t finish exporting. Try once more.',
@@ -1365,7 +1294,7 @@ export const en = Object.freeze({
     // THE NOUN FOLLOWS THE TIER (ODQ §934.22 item 3). This key had NO consumer and said
     // something different from the live button beside it, which is how a village came to be
     // asked to save a 'town'. One string now, filled from the settlement's own tier.
-    signupButton:  'Save this {tierNoun}. Free account →',
+    signupButton:  'Save with a free account',
     afterAuthHint: 'We’ll save your dossier as soon as you’re in.',
     successTpl:    'Saved as {settlementName}. Find it in Settlements.',
     limitReached:  'You’ve hit the {limit}-save cap on the free tier.',
@@ -1378,7 +1307,7 @@ export const en = Object.freeze({
   // ── Detail-view actions (migrated from copy/strings.js `detail.*`) ────────
   detail: {
     canonizeCta:  'Canonize for Campaign',
-    canonizeHint: 'Marks this town as part of your campaign world. Future changes become events on a timeline.',
+    canonizeHint: 'Future changes become events on a timeline.',
     canonizeAfter:  'Canon. Changes from here become campaign events.',
     resetToDraft:   'Reset to Draft',
     // Plural handled by the caller: pass {count} and {noun} ('entry'/'entries').
@@ -1583,9 +1512,9 @@ export const en = Object.freeze({
   // sells size/metropolis/capital as premium. Premium is the simulation.
   pricingPitch: {
     wanderer: {
-      lineNew:          'Generate any size, free. Find out if it works for you.',
+      lineNew:          'Forge any size, free. Find out if it works for you.',
       lineIntermediate: 'Any size, free. See if a session a week calls for more.',
-      lineWorldbuilder: 'Try the engine, full size. Three saves is enough to see if the coherence holds.',
+      lineWorldbuilder: 'Try the simulator, full size. Three saves is enough to see if the coherence holds.',
     },
     cartographer: {
       lineNew:          'When you’re ready for a campaign instead of an evening: advance time and watch the region run.',
@@ -1603,19 +1532,14 @@ export const en = Object.freeze({
   // Marketing-facing translations of the actual pipeline step names.
   // Theatrical by design — the user sees engine work, not function names.
   pipelineSteps: {
-    resolveConfig:          'resolving constraints…',
-    resolveResources:       'sourcing resources…',
+    resolveResources:       'reading the land…',
     resolveStress:          'reading the pressure…',
     resolveNeighbour:       'binding neighbours…',
-    assembleInstitutions:   'sourcing institutions…',
-    subsumptionPass:        'collapsing duplicates…',
-    cascadePass:            'cascading tensions…',
-    isolationPass:          'walking outliers…',
+    assembleInstitutions:   'founding the institutions…',
     generateEconomy:        'building the market…',
     generatePower:          'naming the powers…',
-    neighbourFactions:      'mirroring the neighbours…',
     factionCorrelationPass: 'finding alliances…',
-    generatePopulation:     'casting NPCs…',
+    generatePopulation:     'casting the people…',
     generateNarratives:     'knotting hooks…',
     assembleSettlement:     'assembling the dossier…',
   },
@@ -1681,7 +1605,7 @@ export const en = Object.freeze({
     // Free account, dossier NOT saved yet. Export rights attach to a save, so the
     // honest path is to save first.
     saveFirst: {
-      cta:      'Save this settlement to unlock its exports',
+      cta:      'Save this settlement first',
       // `subline` (the static save-first export pitch) was removed per owner order
       // (2026-07-22, order-6 extension): no static export-pitch copy renders on the
       // dossier; the button label carries the meaning. `atCap` is a save-limit
@@ -1731,7 +1655,7 @@ export const en = Object.freeze({
     callouts: {
       newDm: {
         eyebrow: 'For the new DM',
-        body:    'Captain Velda Marsh is corrupt because the wall-fund collapsed to pay for the salt-road garrison. Towns hang together when their problems explain each other.',
+        body:    'Captain Velda Marsh is corrupt because the wall-fund collapsed to pay for the salt-road garrison. Settlements hang together when their problems explain each other.',
       },
       worldbuilder: {
         eyebrow: 'For the worldbuilder',
@@ -1742,7 +1666,7 @@ export const en = Object.freeze({
         body:    '“The wall-fund ledger has gone missing. The Captain blames the merchants. The merchants blame the militia. Someone is hiding it in plain sight.”',
       },
     },
-    footer: 'A whole settlement from the simulator. Yours is forged in about eight seconds.',
+    footer: 'A whole settlement.',
   },
 
   // ── Footer ────────────────────────────────────────────────────────────────
@@ -1814,7 +1738,7 @@ export const en = Object.freeze({
   replay: {
     eyebrow:  'A region waking up',
     title:    'Watch a region wake up',
-    subtitle: 'One campaign, advanced four months. No account, the same read-outs the simulation produces.',
+    subtitle: 'One campaign, advanced four months.',
     stepLabel: 'Month {step} of {total}',
     prev:     'Back',
     next:     'Advance a month',

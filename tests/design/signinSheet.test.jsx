@@ -92,7 +92,7 @@ describe('the sign-in plate reader (controls first)', () => {
 // (no account, no service). The phase with no reset link ('no-session') is what a configured build shows, and is read in
 // the browser by the lane's tools.
 describe('/set-new-password stands on the grammar, its form and its notice (red before its rebuild, green after)', () => {
-  it("the page's root is the grammar's `.sg`, its sheet the reading sheet, the line under the title the deck", () => {
+  it("the page's root is the grammar's `.sg`, its sheet the reading sheet, no line under the title (S14)", () => {
     const { container } = render(<SetNewPasswordPage />);
     const root = container.firstElementChild;
     expect(root, 'the page rendered nothing').toBeTruthy();
@@ -100,8 +100,7 @@ describe('/set-new-password stands on the grammar, its form and its notice (red 
     const sheet = root.querySelector('.sg-sheet');
     expect(sheet && sheet.classList.contains('sg-sheet--reading'), 'no reading sheet under the root').toBe(true);
     expect(sheet.querySelector('h1')?.textContent).toBe('Set a new password');
-    expect(sheet.querySelector('.sg-head .sg-deck')?.textContent)
-      .toBe('Choose a new password for your account. You are signed in through your reset link.');
+    expect(sheet.querySelector('.sg-head .sg-deck')).toBeNull(); // anchored: the h1 above is read from the same head
   });
 
   it('the plate carries no band, card, corner, shadow, gradient or inline size: the form, then the notice', async () => {
@@ -120,7 +119,7 @@ describe('/set-new-password stands on the grammar, its form and its notice (red 
       fireEvent.change(fields[1], { target: { value: 'abcdefgh' } });
       await act(async () => { fireEvent.click(submit); });
       // Anchor: the notice of success.
-      expect(container.textContent).toContain('Your password is set.');
+      expect(container.textContent).toContain('Password set.');
       expect(plateBreaches(container)).toEqual([]);
     } finally {
       useStore.setState({ authUpdatePassword: saved });
@@ -132,7 +131,7 @@ describe('/verify-email stands on the grammar, each phase (red before its rebuil
   const PHASES = [
     // [the phase, the auth state that draws it, the words that anchor it]
     ['confirming', { loading: true, tier: 'anon', user: null }, 'Confirming your email…'],
-    ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Your email is confirmed.'],
+    ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Email confirmed.'],
     ['expired', { loading: false, tier: 'anon', user: null }, 'This confirmation link is invalid or has expired.'],
   ];
   const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));
@@ -175,7 +174,7 @@ describe('/confirm-email stands on the grammar, each phase (red before its rebui
     // [the phase, the auth state that draws it, its h1, the words that anchor it]
     ['confirming', { loading: true, tier: 'anon', user: null }, 'Verify your email', 'Confirming…'],
     ['confirmed', { loading: false, tier: 'free', user: { id: 'u1', email: 'gm@example.test' } }, 'Email confirmed',
-      'If this tab does not close, you can close it yourself.'],
+      'Email confirmed. You can close this tab.'],
     ['failed', { loading: false, tier: 'anon', user: null }, 'Verify your email', 'We could not confirm this link.'],
   ];
   const at = (auth) => useStore.setState((s) => ({ auth: { ...s.auth, ...auth } }));

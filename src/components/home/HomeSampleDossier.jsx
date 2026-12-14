@@ -12,7 +12,7 @@
  * Visual mirrors the SampleProofCard mockup from the canvas:
  *   - Dark ink header with the settlement name + meta strip
  *   - Three callout cards with colored left borders (green/violet/amber)
- *   - Calm footer line tying it back to the simulator
+ *   - Calm footer line: what the sample is, and its counts
  *
  * Fires DOSSIER_PREVIEW_VIEWED once per session on mount so we can
  * measure the proof-card's contribution to conversion.

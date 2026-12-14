@@ -50,8 +50,12 @@ function LineMark({ line }) {
   return doors ? <UnderDevelopmentMark doors={doors} /> : null;
 }
 
+/** A line that quotes money, as the comparison table's cells judge it (pricing/PricingBands.jsx). */
+const LINE_QUOTES_MONEY = /[$£€]/;
 function FeatureRow({ children }) {
   const mobile = useIsMobile();
+  // N-110 point 5 (c): a line that quotes a price wears the launch mark while purchases are closed.
+  const launchLocked = !purchasesOpen() && typeof children === 'string' && LINE_QUOTES_MONEY.test(children);
   return (
     <li style={{
       display: 'flex', alignItems: 'flex-start', gap: 8,
@@ -59,7 +63,7 @@ function FeatureRow({ children }) {
       fontFamily: sans, lineHeight: 1.5,
     }}>
       <span aria-hidden="true" style={{ color: 'var(--oc-rubric)', fontWeight: 700, flexShrink: 0 }}>{FEATURE_MARK}</span>
-      <span>{children}<LineMark line={children} /></span>
+      <span>{children}<LineMark line={children} />{launchLocked && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}</span>
     </li>
   );
 }
