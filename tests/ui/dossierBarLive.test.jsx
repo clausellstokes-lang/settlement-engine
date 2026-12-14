@@ -55,6 +55,9 @@ import { t } from '../../src/copy/index.js';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
 import { TOWNS } from '../../src/components/organic/samples/look/townWords.js';
+import { OverviewTab } from '../../src/components/new/tabs/OverviewTab.jsx';
+import { TIER_LABELS } from '../../src/components/new/design.js';
+import { formatCount } from '../../src/domain/formatNumber.js';
 import { FACE_STATES, pagesOf, figuresOf, figureOrderFaults, carriedBy, attributeFaults, trackReads, readFaults, supabaseStub } from './lookPatternGuard.js';
 
 /** The build the stub stands for: a configured one (its `isConfigured`), as every visitor's face is served. */
@@ -680,4 +683,27 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     expect(draft.stylesheet.length, 'the draft names its sheets').toBeGreaterThan(0);
     expect(draft.stylesheet).not.toContain(SHEET_PATH); // anchored: the line above proves the subject is there to be searched
   });
+});
+
+describe('THE HEAD\'S WORDS FOR THE SIZE AND THE POPULATION (N-110 point 5 (b); N-134 point 2 (f), row 8)', () => {
+  let thorp = null;
+  beforeAll(async () => { await loadGenerationLawPayloads(); thorp = born('thorp', 'look-thorp'); }, 600000);
+  test('a thorp birth: the dark bar prints "Thorpe" and "population <figure>"; the Overview\'s identity line prints "Thorpe"; both from the one table', () => {
+    shim();
+    expect(thorp.tier).toBe('thorp');
+    expect(TIER_LABELS.thorp).toBe('Thorpe'); // the one table both read (components/new/design.js), no second
+    const bar = render(<LiveBar settlement={thorp} />);
+    const barWords = [...bar.container.querySelectorAll('span')].filter((e) => e.children.length === 0).map((e) => (e.textContent || '').trim());
+    expect(barWords).toContain('Thorpe');
+    expect(barWords).toContain(`population ${formatCount(thorp.population)}`);
+    expect(barWords).not.toContain('Thorp'); // anchored: the line above it finds the size's word among the same leaves
+    cleanup();
+    const overview = render(<OverviewTab settlement={thorp} />);
+    const identity = overview.getByTestId('overview-identity-row');
+    const idWords = [...identity.querySelectorAll('span')].filter((e) => e.children.length === 0).map((e) => (e.textContent || '').trim());
+    expect(idWords[0]).toBe(thorp.name);
+    expect(idWords[1]).toBe('Thorpe');
+    expect(idWords).not.toContain('Thorp'); // anchored: the size's word stands second in the same leaves
+    cleanup();
+  }, 120000);
 });

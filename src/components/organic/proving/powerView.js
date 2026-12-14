@@ -19,6 +19,7 @@
  */
 import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
 import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
+import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 
 /** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
 export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/PowerTab.jsx']);
@@ -117,8 +118,12 @@ export function webShownOf(groups) {
     .flatMap(({ members }) => members.map((g) => ({ ...g, edges: tiesOf(g.edges) })));
 }
 
-/** P5, the houses behind a power: the groups as they stand (their labels are sentences, the last a catch-all), the houses A to Z inside. */
-export const supportShownOf = (groups) => groups.map((g) => ({ ...g, edges: orderByName(g.edges, (e) => houseNameOf(e.name)) }));
+/**
+ * P5, the houses behind a power: the groups as they stand (their labels are sentences, the last a catch-all), the houses A to
+ * Z inside BY THE NAME THE CARD PRINTS (the door's, `institutionHouseLabelShownIn` over the record the page is handed, as
+ * InstitutionLink prints it), never the stored label: a house the door re-names stands where its printed name sorts.
+ */
+export const supportShownOf = (groups, record) => groups.map((g) => ({ ...g, edges: orderByName(g.edges, (e) => institutionHouseLabelShownIn(e.name, record) || 'Institution') }));
 
 /**
  * P6, the owner's panel: the ruling three by rank and what a face lends, as they stand; a face's "also ... in" A to Z by the

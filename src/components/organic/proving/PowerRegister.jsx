@@ -135,7 +135,7 @@ function ThePowers({ settlement, powers, factionSupport, showCoupChip, reader, a
             </Entry>
           );
           if (!support.length) return <div key={`${p.name}-${i}`} className="lk-power-at">{entry}</div>;
-          const groups = supportShownOf(groupSupportByBasis(support));
+          const groups = supportShownOf(groupSupportByBasis(support), settlement);
           return (
             <div key={`${p.name}-${i}`} className="lk-power-at">
               <Fold summary={entry}>

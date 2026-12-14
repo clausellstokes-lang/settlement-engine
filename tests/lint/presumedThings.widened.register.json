@@ -931,6 +931,22 @@
     "e2581ae22f168324"
    ]
   ],
+  "src/components/new/tabs/ServicesTab.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a settlement to see available services.",
+    "bffce3c33dfc5808"
+   ]
+  ],
+  "src/components/new/tabs/ViabilityTab.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "No coherence data available. Forge a settlement first.",
+    "a84e75cc65a62eb7"
+   ]
+  ],
   "src/components/new/tabs/WarTab.jsx": [
    [
     "walls",
@@ -961,6 +977,14 @@
     "family",
     "An army is abroad, besieging",
     "13cc788f04e62473"
+   ]
+  ],
+  "src/components/organic/proving/ServicesBill.jsx": [
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a settlement to see available services.",
+    "bffce3c33dfc5808"
    ]
   ],
   "src/components/organic/proving/economicsView.js": [
