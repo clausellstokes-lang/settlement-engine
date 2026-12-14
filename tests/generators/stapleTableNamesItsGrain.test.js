@@ -27,7 +27,7 @@ describe('a rice-first town: its table names rice, and its Bakers do not call br
     expect(firstGrainOf(s.economicState.foodSecurity.foodRecord.staple.mix)).toBe('rice');
     const line = foodwaysLineOf(s);
     expect(line).toMatch(/\brice from the home fields\b/);
-    expect(line).not.toMatch(/\bbread\b/i);
+    expect(line).not.toMatch(/\bbread\b/i); // anchored: the line names rice on the line above
     expect(s.culturalIdentity.foodways).toBe(line);
   }, 60_000);
   it('r2r-town-45: the Bakers\' bread is daily bread, not the staple food of most people', () => {

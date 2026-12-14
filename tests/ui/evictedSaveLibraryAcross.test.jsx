@@ -212,7 +212,8 @@ describe('B3-2 unit 1: the Library mounted across the sign-in', () => {
     expect(useStore.getState().activeSaveId).toBe(null);
     expect(detailOpen(view)).toBe(false);
     expect(window.location.pathname).toBe('/settlements');
-    expect(view.container.textContent).not.toContain(world.name);
+    expect(view.container.textContent.trim().length, 'the Library page prints').toBeGreaterThan(0);
+    expect(view.container.textContent).not.toContain(world.name); // anchored: the Library page prints, on the line above
     await useStore.getState().commitPendingEdits();
     const c = npcs()[2];
     await useStore.getState().queueEdit('rename-npc', { npcId: c.id, newName: 'Library Other After' });
@@ -221,7 +222,7 @@ describe('B3-2 unit 1: the Library mounted across the sign-in', () => {
     expect(useStore.getState().activeSaveId).toBe(null);
     for (const w of writes) {
       expect(w.row).not.toBe(SAVE_ID);
-      expect(w.args).not.toContain(SAVE_ID);
+      expect(w.args).not.toContain(SAVE_ID); // anchored: `args` is the write's own arguments as JSON, set for every write by the spy above
     }
     expect(writes.filter((w) => w.asAccount === OTHER_USER.id && w.args.includes(SAVE_ID))).toEqual([]);
   }, 180_000);

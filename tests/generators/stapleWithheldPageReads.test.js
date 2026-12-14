@@ -77,14 +77,15 @@ describe('K1: the town\'s mill warning does not come where the staple withholds 
     const s = birth(seed);
     expect(withheldIds(s)).toContain('institution.mills_2_5');
     const warnings = s.economicViability?.warnings || [];
-    expect(warnings.map((w) => w.title)).not.toContain(MILL_WARNING);
-    expect(warnings.flatMap((w) => w.suggestedFixes || [])).not.toContain(MILL_FIX);
+    expect(Array.isArray(s.economicViability?.warnings), 'the town stores its warnings').toBe(true);
+    expect(warnings.map((w) => w.title)).not.toContain(MILL_WARNING); // anchored: the stored warnings are read just above; the reader's own control prints MILL_WARNING below
+    expect(warnings.flatMap((w) => w.suggestedFixes || [])).not.toContain(MILL_FIX); // anchored: the same stored warnings, read just above
   }, 60_000);
   it('a town that drew no mill still hears it; a town whose staple withheld its mill does not (a made roster)', () => {
     const titles = (withheld) => deriveFoodBalanceAnalysis(440, null, [{ name: 'Tavern' }], { tier: 'town' }, null, withheld)
       .warnings.map((w) => w.title);
     expect(titles([])).toContain(MILL_WARNING);
-    expect(titles([{ name: 'Mills (2-5)', source: 'required' }])).not.toContain(MILL_WARNING);
+    expect(titles([{ name: 'Mills (2-5)', source: 'required' }])).not.toContain(MILL_WARNING); // anchored: the same reader prints MILL_WARNING on the line above
   });
 });
 
@@ -94,13 +95,14 @@ describe('K2: the river\'s suggestion does not come where the withheld row answe
   it.each(['r2r-thorp-0', 'r2r-thorp-3', 'r2r-thorp-22'])('%s', (seed) => {
     const s = birth(seed);
     expect(withheldIds(s).some((id) => id.includes('mill'))).toBe(true);
-    expect((s.structuralSuggestions || []).map((x) => x.reason)).not.toContain(RIVER_REASON);
+    expect(Array.isArray(s.structuralSuggestions), 'the town stores its suggestions').toBe(true);
+    expect((s.structuralSuggestions || []).map((x) => x.reason)).not.toContain(RIVER_REASON); // anchored: the stored suggestions are read just above; the reader's own control prints RIVER_REASON below
   }, 60_000);
   it('a river place that drew no mill is still told; one whose staple withheld its mill is not (a made roster)', () => {
     const reasons = (withheld) => checkStructuralValidity([{ name: 'Tavern' }], { tier: 'thorp', tradeRouteAccess: 'river' }, withheld)
       .suggestions.map((x) => x.reason);
     expect(reasons([])).toContain(RIVER_REASON);
-    expect(reasons([{ name: 'Access to external mill', source: 'required' }])).not.toContain(RIVER_REASON);
+    expect(reasons([{ name: 'Access to external mill', source: 'required' }])).not.toContain(RIVER_REASON); // anchored: the same reader prints RIVER_REASON on the line above
   });
 });
 
@@ -146,7 +148,8 @@ describe('K9: the foodways sentence is composed from the sources less the withhe
     expect(record.foodSources).toEqual(['fish', 'mill']);
     expect(sourcesNamedIn(record.foodwaysLine)).toEqual(['fish']);
     expect(sourcesNamedIn(foodwaysLineOf(s))).toEqual(['fish']);
-    expect(sourcesNamedIn(s.culturalIdentity?.foodways || '')).not.toContain('mill');
+    expect(sourcesNamedIn(s.culturalIdentity?.foodways || ''), 'the stored foodways names the fish').toContain('fish');
+    expect(sourcesNamedIn(s.culturalIdentity?.foodways || '')).not.toContain('mill'); // anchored: the same line names fish on the line above
   }, 60_000);
 });
 
@@ -218,7 +221,8 @@ describe('K5: the grain\'s need and the viability\'s dependency stand in a place
     expect(s.economicState.foodSecurity.foodRecord.staple.need).toBe('substitute');
     expect(withheldIds(s).some((id) => id.includes('mill'))).toBe(true);
     expect(depTitles(s).filter((t) => /grain/i.test(t))).toEqual([]);
-    expect(String(s.resourceAnalysis.imports.reasons.grain || '')).not.toMatch(/Required by/);
+    expect(typeof s.resourceAnalysis.imports.reasons, 'the town stores its import reasons').toBe('object');
+    expect(String(s.resourceAnalysis.imports.reasons.grain || '')).not.toMatch(/Required by/); // anchored: the stored import reasons are read on the line above
   }, 60_000);
 });
 

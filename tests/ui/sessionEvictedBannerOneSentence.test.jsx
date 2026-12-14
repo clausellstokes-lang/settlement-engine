@@ -56,7 +56,7 @@ describe('B3-1: the eviction banner, one sentence in every state', () => {
     const reads = [...src.matchAll(/useStore\s*\(([^;]*?)\);/g)].map((m) => m[1].replace(/\s+/g, ''));
     expect(reads).toEqual(['(s)=>s.sessionEvicted']);
     expect(src.match(/useStore/g)?.length, 'useStore is imported once and called once').toBe(2);
-    expect(src).not.toMatch(/getState\s*\(/);
-    expect(src).not.toMatch(/\b(settlement|activeSaveId|pendingEditsQueue|savedSettlements|draftOrigin)\b/);
+    expect(src).not.toMatch(/getState\s*\(/); // anchored: `src` holds the one read pinned above
+    expect(src).not.toMatch(/\b(settlement|activeSaveId|pendingEditsQueue|savedSettlements|draftOrigin)\b/); // anchored: `src` holds the one read pinned above
   });
 });

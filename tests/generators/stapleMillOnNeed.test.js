@@ -54,7 +54,7 @@ describe('the necessity guard reads the need', () => {
   const config = (nearbyResources) => ({ terrainType: 'coastal', tradeRouteAccess: 'port', nearbyResources, cultureProfileKey: 'norse' });
   it('a port hamlet that lives on rich fish is not asked for grain; one that does not is', () => {
     setActiveRng(createPRNG('staple-guard'));
-    expect(generateTradeIncomeStreams('hamlet', [], 'port', {}, config(['fishing_grounds'])).necessityImports).not.toContain('Grain');
+    expect(generateTradeIncomeStreams('hamlet', [], 'port', {}, config(['fishing_grounds'])).necessityImports).not.toContain('Grain'); // anchored: the same call's list holds Grain on the next line
     expect(generateTradeIncomeStreams('hamlet', [], 'port', {}, config([])).necessityImports).toContain('Grain');
   });
 });

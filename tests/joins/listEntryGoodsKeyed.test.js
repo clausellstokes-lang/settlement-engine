@@ -102,7 +102,7 @@ describe('(a2) (ii): one reading at the door of a value that carries a good\'s o
       const src = readFileSync(new URL(`../../src/domain/worldPulse/${f}.js`, import.meta.url), 'utf8');
       const body = src.slice(src.indexOf('function goodId('), src.indexOf('}', src.indexOf('function goodId(')));
       expect(body).toContain('return keyedGoodId(');
-      expect(body).not.toContain('normalizeGood');
+      expect(body).not.toContain('normalizeGood'); // anchored: the body holds the door's call on the line above
     }
   });
 });
@@ -123,7 +123,7 @@ describe('(a2) (iii): the four sentences of supplyWebWarfare print a good\'s own
     const body = src.slice(src.indexOf('function raidNews('), src.indexOf('severity: 0.65', src.indexOf('function raidNews(')));
     expect(body).toContain('const good = goodWordOfId(stage.input);');
     expect(body.match(/\$\{good\}/g)?.length).toBe(4);
-    expect(src).not.toMatch(/\$\{[^}]*\.input\}/);
+    expect(src).not.toMatch(/\$\{[^}]*\.input\}/); // anchored: the file's raid sentences print the door's word four times just above
   });
 });
 

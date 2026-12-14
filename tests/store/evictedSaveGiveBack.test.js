@@ -138,7 +138,7 @@ describe('B3-2: the saved town gets its save back when the same account signs in
     await settle();
     for (const w of writes) {
       expect(w.row).not.toBe(SAVE_ID);
-      expect(w.args).not.toContain(SAVE_ID);
+      expect(w.args).not.toContain(SAVE_ID); // anchored: `args` is the write's own arguments as JSON, set for every write by the spy above
     }
   }, 120_000);
 
