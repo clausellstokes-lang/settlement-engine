@@ -389,7 +389,6 @@ const HELD = "the church's and the manor's stored words, held for the owner (N-2
 const LEAF_PINS = "the leaf's test, churchLinesElsewhere.test.js (not this lane's file): its cases pin a house of the six, or a line of its house, as stored; named for the chair (NAMES ROWS BUILD 6)";
 const WALKER_TEMPLE = "presumedThings.walker, ARM 1: its cell or its lines' twins name the thing temple, which its house's stored name does not answer for the books (NAMES ROWS BUILD 6)";
 const WALKER_DRUID = "presumedThings.walker, ARM 1: its measure's in-place word for the resident priest, \"the druid\", names the thing druid, which its house's stored name does not answer for the books (NAMES ROWS B 2)";
-const FAMILY_TIERS = "the door's guarantee's case (houseNameRowsFive.test.js): its born village holds Dwellings (15-100), which prints the same name as the withheld rung beside it (N-129 point 4 (c), HELD WITH A FAMILY'S TIERS, named and not built); the three rungs wait together (NAMES ROWS B 2)";
 const LINES = 'its lines: a line carries the word the new name leaves, and no ruled phrase makes it true (START-NAMES-BUILD-2 step 5 (b); twins proposed to the chair)';
 
 /** A NEW or RULED cell that waits, by culture and stored name, with its reason. It prints as today.
@@ -492,9 +491,6 @@ export const WAITING = Object.freeze({
     'Gladiatorial school': LINES,
     'Colosseum/arena': LINES,
     'Graveyard': WALKER_DRUID,
-    'Dwellings (1-8)': FAMILY_TIERS,
-    'Dwellings (5-25)': FAMILY_TIERS,
-    'Dwellings (15-100)': FAMILY_TIERS,
   }),
   germanic: Object.freeze({
     'International trade center': 'N-39 point 4 (b): "Merchants\' hall" waits on its lines where a line says exchange',
