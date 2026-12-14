@@ -203,9 +203,63 @@ THE SMALLEST BUILD FOR PART C: in the composer's site, C1's cut by the bit (abou
 (about 3 to 8 lines), each red first on a planted case, one plant a cut; C6 rides part D's arm (about 4 lines a side). C2, C3,
 C4 and C7 build nothing.
 
+## D. THE MAKER'S HIDING (READ; written 2026-12-14 08:20 UTC)
+
+THE SHARE'S GRAMMAR (READ, `src/domain/display/galleryVeil.js`): a share's stored choices are a DELTA LIST of `{ address,
+hidden }` against the one default set, inside the share row's `gallery_member_overrides` under `$veil`. The address forms:
+`tab:`, `block:`, `card:<kind>:<id>`, `field:<kind>:<id>:<field>` (one part of one card), `class:<kind>:<field>` (that part
+on every card). A card kind's parts are its `fields`, each naming the card keys it removes, or none where its removal acts
+elsewhere in the record (`institution.services` and `institution.people`: the precedent). The chain holds the same table as
+a literal (`217 :: _gallery_veil_kinds`) and applies a share's field hides in `_gallery_veil_fields`, on live and frozen
+copies alike.
+
+PROPOSED ADDRESSES: `field:npc:<id>:roots` and `field:npc:<id>:bond`: AN ADDRESS OF A FORM THE STORED SHARE ALREADY HOLDS
+(the field form of the npc kind), two new PART NAMES of that kind. `CARD_KINDS.npc.fields` gains `roots: []` and `bond: []`
+(no card key: their removal acts on the stamp's site, as `services` acts on the services' rows), and the chain's literal the
+same two. Shown by default: NO DEFAULT ROW.
+NO NEW STORED SETTING. THE STORED SHAPE: the delta list keeps its form; what is new is two part names of an existing address
+form. Whether that is a new stored shape IS THE CHAIR'S TO RULE, said plainly; the nearest precedent, N-124 point 1 (b),
+signed that the share's stored choices keeping their form is no new stored shape.
+
+WHAT A HIDE DOES, AT SERVE TIME, ON THE CHAIN AND THE TWIN ALIKE (a share's choice, so it cannot be cut at the save):
+- `roots` hidden on a card (by its eye, or by `class:npc:roots`): its entry in the site loses `roots`. C6: so does the entry
+  of a card whose `physical` the share hides.
+- `bond` hidden on a card: its entry loses `bond` and `with`, AND SO DOES THE ENTRY OF EVERY PERSON ITS `with` NAMES.
+  PROPOSED (D-PAIR): A NAMED PAIR'S BOND IS ONE FACT: an eye closed on either card withholds it on both, as ROW T withholds a
+  tie with a withheld end whole; otherwise the other card tells what the maker hid.
+- Reveal DM on serves the share's hides as it serves every other hide; a hide of a line never lifts anything.
+
+WHAT THE MAKER'S CURATION PAGE WOULD DRAW (`curateModelFor`): a card's eye is drawn where `valueOf` finds the part's value;
+one special case more, as `institution.services` has, reads the part's value from the site by the card's id, so the eye
+shows the line itself as its excerpt and is drawn only on a card that bears the line. `FIELD_LABELS` gains the eyes' words.
+WORDS THE MAKER READS, OLD BESIDE NEW, THE OWNER'S TO VETO (COMMON point 9): old, none; new, "Roots" and "Bond" (the eye's
+label), and in the hidden list "<name>: roots", "<name>: bond" (the page's own pattern). NAMED, NOT PROPOSED: a class
+switch for either in the NPCs section (one line each).
+
+THE SMALLEST BUILD FOR PART D: the twin: two part names (2 lines), the removal in `applyVeil` with D-PAIR and C6 (about 12
+lines), `valueOf`'s case and the labels (about 3 lines); the chain: the literal (1 line) and the removal in
+`_gallery_veil_fields` (about 20 lines), in the veil's migration chain by the owner's hand. Red first on each side, one plant
+a side; the twin's answer equal to the chain's on the same cases.
+
+## E. THE EXPORTS AND THE OTHER FACES (READ; written 2026-12-14 08:20 UTC)
+
+| face | what it reads | prints the lines once they ride |
+| --- | --- | --- |
+| the shared page (the gallery's) and the players' link | the served record, through the dossier container, which hands every card a reader's audience (`OutputContainer.jsx`: 'reader' where `playerView` or `publicDossier`) | YES, by part B's one branch of `CardRoots`; no other change |
+| the maker's own player view | the maker's record, a reader's audience | YES, the stamp of the last save, by the same branch (what the players are handed); before a first save, none |
+| a search of a reader's page (`dossierSearch.js`, `DossierSearchResults.jsx`) | mounts each found person through the component its tab uses | YES, the lines print on a found card with no change. The search does not MATCH the lines' words: NAMED, NOT PROPOSED |
+| the players' export (`src/lib/worldExport.js` through `playersRecordAtRest`) | the record at rest: the projection under the resting veil, the stamp with it | THE FILE CARRIES THE SITE AS IT CARRIES EVERY SITE, with no change; it takes no share's hides (a file goes to a whole table); C1 and C5 hold, being in the stamp |
+| the owner's export (`full`) | `toPublicSafe(full)` | carries the site, with no change |
+| the second screen (`SessionMode.jsx`) | the maker's own face, an owner's audience; mounts the quote, not `CardRoots` | NO: it prints neither line today and gains none |
+| the printed dossier | | NAMED, NOT BUILT (N-121 point 1 (b)) |
+| the proving twin of the people's page (`PeopleRoll.jsx`) | mounts `CardRoots` | YES, through the same branch |
+| the import of a shared town | the record as served, the stamp with it | the importer's own page draws live; its stamp is composed again at its first save; no change |
+
+THE SMALLEST BUILD FOR PART E: none beyond part B's branch.
+
 ## RESUME PLAN (kept current at every push)
 
-Parts done: A, B, C. Next: D (the maker's hiding), E (the exports and other faces), F (the lifting of a rumor; read the
+Parts done: A, B, C, D, E. Next: F (the lifting of a rumor; read the
 veil's lane tip again first and name the commit read), G (the order of the build), then the close message `PLAYERS GAIN
 MEASURE 1 MEASURED <sha>`. The towns are made again by the recipe above in about a minute.
 PARTICULARS SENT BY MESSAGE ALONE, by label (a successor on another account measures only these again, from the code and the
