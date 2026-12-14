@@ -3637,6 +3637,23 @@ the file exit 0.
 THE LANE'S 26 ARM FILES BY NAME after the three commits (the cost row among them): 26 of 26 files, 552 of 552.
 SIGNED BY THE SEAT (N-96): nothing.
 
+## FOR THE JOINER, RE-MEASURED AFTER THE THREE UNITS (written 2026-12-14 11:55 UTC; CONFIRMED)
+The join's tip read by name at 11:43 UTC: `lane/fifth-join-2026-12-13` at afc469209610584944d2ab1d2aa8a3c689da6e99. The lane's
+tip: 537113bc496daa59b9d21148a5c7e1a99c7173af. Merge base b76253a2a572b09e5895bb26ef30ddd6963697b2. Git's own merge in a fresh
+scratch worktree outside the repository, then aborted there; NO MERGE IS COMMITTED AND NOTHING IS RESOLVED ON THE LANE.
+FILES: the lane 56 since the base, the join 2,209; BOTH CHANGED, the same 5, each merged without a conflict:
+| file | lane | join | conflict |
+| --- | --- | --- | --- |
+| `scripts/mutation-coverage-manifest.json` | 8/0 | 300/0 | none |
+| `src/domain/display/galleryVeil.js` | 51/23 | 19/4 | none |
+| `src/lib/gallery.js` | 7/6 | 18/9 | none |
+| `tests/lib/gallery.test.js` | 3/4 | 13/1 | none |
+| `tests/security/printedFiguresOnPlayersPage.test.js` | 2/1 | 19/9 | none |
+CONFLICTS: 0. The join adds no migration (`validate:migration-head` exit 0, head 217). `validate:packets` exit 0 (257, 0 READY).
+ON THE MERGED SCRATCH TREE, BY NAME: the lane's 26 arm files, the allowlists' drift pin and the edge guard, 28 of 28 files, 569 of
+569 green (the cost row 6 of 6, `servedFormerNames` 7 of 7). eslint on the five files and `CurateMode.jsx`: exit 0;
+`galleryVeil.js` counted 793 of its ceiling 800. NO RED.
+
 ## SERVER-VEIL 31: RESUME PLAN (written 2026-12-14 10:50 UTC)
 | label | word |
 | --- | --- |
@@ -3645,7 +3662,10 @@ SIGNED BY THE SEAT (N-96): nothing.
 | ROW K | MEASURED: HOLDS |
 | THE MEETING WITH THE JOINED TREE | MEASURED, NOT MADE: 0 conflicts; 2 reds on the merged tree (one arm case, one line ceiling); RULED by the chair (11:20 UTC) |
 | RED 1, RED 2, THE PANEL'S SENTENCE | BUILT on the lane, three commits, as ruled; pushed |
-| FOR THE JOINER, RE-MEASURED | NEXT: a fresh scratch merge against the join's tip read by name then; then the lane's tip in one line to the chair |
+| FOR THE JOINER, RE-MEASURED | DONE at the join's afc469209610: 0 conflicts, 569 of 569, eslint green; THE CHAIR READS THE PUSH AND NAMES THE LANE TO THE JOINER |
+A successor without this seat's messages: nothing of this lane is left to build. Fetch the record (COMMON point 12) and act only
+on a ruling of the chair that names this lane. If the join moves before the joiner takes the lane, the re-measure above is run
+again the same way (a fresh scratch merge, the 28 files by name, eslint on the files both sides changed) and written here.
 A successor without this seat's messages starts here: read this section whole. Then THE MEETING WITH THE JOINED TREE, MEASURED
 AND NOT MADE: read `lane/fifth-join-2026-12-13` by name; in a scratch worktree outside the repository, git's own merge of the
 lane's tip with the join's tip; every file both sides changed, named; every conflict with its size; whether the merged tree's
