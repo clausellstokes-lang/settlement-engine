@@ -26,6 +26,7 @@ import { DEFAULT_CONFIG } from '../../../src/store/configSlice.js';
 import { DIALS } from '../../components/pageCensusWalk.shared.mjs';
 import { playersRecordAtRest } from '../../../src/domain/display/playersRecordAtRest.js';
 import { playersFeedAtRest } from '../../../src/domain/display/playersFeedAtRest.js';
+import { isHideableTie } from '../../../src/domain/display/galleryVeil.js';
 import { CELL_CULTURES, HOUSE_NAME_CELLS, LINE_OLD_WORDS, NOT_YET_BUILT, ROLE_WORDS_SHOWN, WAITING } from './houseNameCells.data.js';
 
 const town = (/** @type {string} */ culture) => ({ config: { culture } });
@@ -137,6 +138,9 @@ describe("THE DOOR'S GUARANTEE RIDES WITH EVERY ROW (N-11 point 6)", () => {
   }, 300000);
 
   const cases = BUILT.flatMap((culture) => rowsOf(culture).flatMap(([stored]) => [[culture, stored, culture], [culture, stored, 'mixed']]));
+  // the line rides a tie the page serves by default (a tie of debt or of leverage starts hidden since the veil's unit 2), as
+  // the security folder's twin plants it (tests/security/doorFormsWithheld.test.js); JOIN CURES 11, unit 4
+  const servedTie = (/** @type {any} */ t) => t.relationships.find((/** @type {any} */ r) => !isHideableTie(r));
 
   test.each(cases.length ? cases : [['(none built)', '', '']])('%s, %s, in a town of %s: withheld, it is named by no form at rest and in the feed', (_, stored, shownIn) => {
     if (!stored) return;
@@ -151,7 +155,7 @@ describe("THE DOOR'S GUARANTEE RIDES WITH EVERY ROW (N-11 point 6)", () => {
     // tier of one family, as the Norse-inspired "Longhouses") is withheld with it, so that none shown beside it bears the name
     for (const h of t.institutions) if (h !== house && houseNameShownIn(h, t) === printed) h.priorityCategory = 'criminal';
     const line = `The elders meet at the ${printed} at dusk.`;
-    t.relationships[0].description = line;
+    servedTie(t).description = line;
     const rest = JSON.stringify(playersRecordAtRest(t));
     expect(rest.includes(line), `the record at rest keeps "${line}"`).toBe(false);
     const kept = playersFeedAtRest([{ headline: 'Dusk', summary: line }, { headline: 'Market', summary: 'A quiet market day.' }], [{ id: 'm1', settlement: t }]);
@@ -161,7 +165,7 @@ describe("THE DOOR'S GUARANTEE RIDES WITH EVERY ROW (N-11 point 6)", () => {
   test('the control: the house shown, the line stands at rest', () => {
     const t = JSON.parse(JSON.stringify(born));
     const line = `The elders meet at the ${houseNameShownIn(t.institutions[0], t)} at dusk.`;
-    t.relationships[0].description = line;
+    servedTie(t).description = line;
     expect(JSON.stringify(playersRecordAtRest(t))).toContain(line);
   });
 });

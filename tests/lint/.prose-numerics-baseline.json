@@ -433,7 +433,7 @@
   },
   {
     "path": "src/components/organic/proving/PowerRegister.jsx",
-    "line": 195,
+    "line": 196,
     "category": "floatInterpolation",
     "snippet": "{r.power}"
   },

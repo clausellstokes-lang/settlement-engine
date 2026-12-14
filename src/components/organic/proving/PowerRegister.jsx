@@ -19,6 +19,7 @@ import { entityIdFor } from '../../../domain/dossier/entityLinks.js';
 import { powerNameInProse } from '../../../domain/display/governanceAccount.js';
 import { powerCardId } from '../../../domain/voices/cardIds.js';
 import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
+import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js';
 import { dmPowerViewOf } from '../../../domain/people/patronage.js';
 import { boostWords, rulingHeadOf } from '../../../data/people/dmPowerLines.js';
 import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js';
@@ -176,7 +177,7 @@ function TheFactions({ settlement, roster, reader, audience, rowRefs }) {
   return (
     <div className="lk-power-roster">
       <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`}>
-        {rosterShownOf(roster).map(({ row, at: i }) => {
+        {rosterShownOf(roster, settlement).map(({ row, at: i }) => {
           const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {};
           const members = membersByRank(settlement?.npcs || [], r.name);
           const memberCount = members.length;
@@ -269,7 +270,7 @@ function Face({ face }) {
   return <EntityLink id={entityIdFor('npc', face, face.name)} type="npc" fallback={face.name} style={LOOK_LINK_STYLE} />;
 }
 function WhoRunsThisTown({ settlement }) {
-  const view = panelShownOf(dmPowerViewOf(settlement));
+  const view = panelShownOf(dmPowerViewOf(settlement), settlement);
   if (!view) return null;
   return (
     <div className="lk-power-dm">
@@ -330,7 +331,7 @@ function WhoRunsThisTown({ settlement }) {
 /** PowerTab's ladder: per power its name, its churn word, its desk line, and its rungs as a schedule. */
 function TheLadder({ settlement, factions, roster, publicDossier, playerView }) {
   if (!hasLadder(settlement)) return null;
-  const rows = ladderShownOf(powerLadderRowsOf(settlement, factions), rosterShownOf(roster));
+  const rows = ladderShownOf(powerLadderRowsOf(settlement, factions), rosterShownOf(roster, settlement));
   if (!rows.length) return null;
   const columns = [{ key: 'rank', label: '' }, { key: 'name', label: '' }, { key: 'measure', label: '' }];
   return (
@@ -396,7 +397,9 @@ export function PowerRegister({ powerStructure: r, settlement: s, narrativeNote,
   const reader = publicDossier || playerView;
   const audience = publicDossier ? 'reader' : 'owner';
   const { powers, roster } = derivePowerStrata(s);
-  const groups = groupRelationships(r?.factionRelationships);
+  // PowerStrata :: the web's ties, each narrative read through the door as the live tab reads it (SOUTH ASIAN BUILD 1, U1;
+  // mirrored by JOIN CURES 11, unit 3).
+  const groups = groupRelationships((Array.isArray(r?.factionRelationships) ? r.factionRelationships : []).map((t) => (t && typeof t === 'object' ? { ...t, narrative: churchLineShown(t.narrative, s) } : t)));
   const factionSupport = deriveFactionSupport(s);
 
   const standing = [{ label: 'Stability', value: m }];

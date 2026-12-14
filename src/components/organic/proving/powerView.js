@@ -18,7 +18,6 @@
  * nothing of it.
  */
 import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
-import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
 import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 
 /** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
@@ -76,7 +75,8 @@ export const titleAfter = (face) => (face?.title && !carriesTitle(face.name, Str
 // rows, E-80 point 7 (c)). Every list of named things by its group and A to Z, through the one helper
 // (src/design/organic/lookOrder.js), each name as the register prints it; an order stays only where the page shows what it
 // follows. Content is not order: each function returns the things it is handed, every one, and adds or drops nothing. ──
-const houseNameOf = (/** @type {unknown} */ name) => institutionHouseLabel(/** @type {any} */ (name)) || 'Institution';
+/** A house's name as the page prints it: the door over the record the page is handed (InstitutionLink's own reading). */
+const houseNameShownOf = (/** @type {unknown} */ name, /** @type {any} */ record) => institutionHouseLabelShownIn(name, record) || 'Institution';
 
 /** P3, the seat's list: the ruler first (its word says so), then the contenders A to Z by name whatever their word. */
 export function seatShownOf(powers) {
@@ -88,13 +88,13 @@ export function seatShownOf(powers) {
 export const printedShareOf = (row) => (shareKnown(row) ? row.power : '');
 
 /**
- * P4, the roster: by the share each row prints, largest first, equal shares A to Z by the printed name; A to Z whole on a
- * page where any row prints no share. Each row comes back with `at`, its place in the record (its jump's address and
- * the focus's row stay its own).
- * @template T @param {readonly T[]} roster @returns {{ row: T, at: number }[]}
+ * P4, the roster: by the share each row prints, largest first, equal shares A to Z by the printed name (the door's, over the
+ * record the page is handed, as InstitutionLink prints it); A to Z whole on a page where any row prints no share. Each row
+ * comes back with `at`, its place in the record (its jump's address and the focus's row stay its own).
+ * @template T @param {readonly T[]} roster @param {unknown} [record] the record the page is handed @returns {{ row: T, at: number }[]}
  */
-export function rosterShownOf(roster) {
-  const byName = orderByName(roster.map((row, at) => ({ row, at })), (x) => houseNameOf(/** @type {any} */ (x.row).name));
+export function rosterShownOf(roster, record) {
+  const byName = orderByName(roster.map((row, at) => ({ row, at })), (x) => houseNameShownOf(/** @type {any} */ (x.row).name, record));
   if (byName.some((x) => printedShareOf(x.row) === '')) return byName;
   return byName.sort((a, b) => Number(printedShareOf(b.row)) - Number(printedShareOf(a.row)));
 }
@@ -123,21 +123,21 @@ export function webShownOf(groups) {
  * Z inside BY THE NAME THE CARD PRINTS (the door's, `institutionHouseLabelShownIn` over the record the page is handed, as
  * InstitutionLink prints it), never the stored label: a house the door re-names stands where its printed name sorts.
  */
-export const supportShownOf = (groups, record) => groups.map((g) => ({ ...g, edges: orderByName(g.edges, (e) => institutionHouseLabelShownIn(e.name, record) || 'Institution') }));
+export const supportShownOf = (groups, record) => groups.map((g) => ({ ...g, edges: orderByName(g.edges, (e) => houseNameShownOf(e.name, record)) }));
 
 /**
  * P6, the owner's panel: the ruling three by rank and what a face lends, as they stand; a face's "also ... in" A to Z by the
  * power's name; the guilds A to Z, their handlers A to Z, each handler's agents A to Z; the fronts by the house's printed
- * label, then the face's name; the boosts A to Z.
+ * label (the door's, over the record the page is handed), then the face's name; the boosts A to Z.
  */
-export function panelShownOf(view) {
+export function panelShownOf(view, record) {
   if (!view) return view;
   const faceName = (f) => f.name;
   return {
     ...view,
     rulingThree: view.rulingThree.map((f) => ({ ...f, openPowers: orderByName(f.openPowers, (m) => m.powerName) })),
     answers: orderByName(view.answers, (g) => g.guild).map((g) => ({ ...g, handlers: orderByName(g.handlers, faceName).map((h) => ({ ...h, agents: orderByName(h.agents, faceName) })) })),
-    fronts: orderByName(orderByName(view.fronts, faceName), (f) => institutionHouseLabel(f.house)),
+    fronts: orderByName(orderByName(view.fronts, faceName), (f) => institutionHouseLabelShownIn(f.house, record)),
     boosts: orderByName(view.boosts, (b) => b.powerName),
   };
 }
