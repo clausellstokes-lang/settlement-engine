@@ -4004,3 +4004,64 @@ A successor on another account starts here alone. Read this section whole, then 
    is named to the chair at the push), LATER ROW (c), THE POWERS' WANTS, LATER ROW (d).
 7. THE CLOSE as the start file's row (7) words it.
 The base: SERVER-VEIL 33's figures; the lane's arms 26 of 26 files green at 5882d07dc8d7 (this section's STEP 1).
+
+# SERVER-VEIL 35 (seat of the twentieth chair; branch lane/server-veil-2026-12-06; HEAD at seating 93a92e1fce7be03d865ca143da2871a0ff71e157, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name; then dce2f2b894bc4a2cfbff2011a5b66f1f404db928 by fast-forward, the chair's correction of the seating (T-16 point 1 (a)); opened 2026-12-14 19:21 UTC)
+Seated on `docs/chair/2026-12-14/twentieth/prompts/START-SERVER-VEIL-35.txt` (sha256 matched) by the twentieth chair. Every
+particular goes to the chair by message only (COMMON point 7). CONFIRMED = executed here, in this container.
+
+## STEP 1, THE BASE (written 2026-12-14 21:24 UTC; CONFIRMED)
+`npm ci` exit 0. The base figures are SERVER-VEIL 33's (COMMON point 16 (d)). The lane's arms by name at 93a92e1fc, the 26 files
+SERVER-VEIL 34's STEP 1 names: 26 of 26 files, 312 of 312 cases, exit 0 (19:24 to 19:34 UTC). Sent to the chair by message.
+
+## ROW (2), THE MINT'S LENGTH: BUILT BY THE PREDECESSOR, VERIFIED HERE (written 2026-12-14 21:24 UTC; CONFIRMED)
+The lane moved to dce2f2b894bc after this seat's seating read (T-16 point 1 (a)). This seat's own build of the row was dropped
+unpushed on the chair's word. Verified at dce2f2b894bc: `tests/kernel/prngSeedEntropy.test.js` 9 of 9. The two golden masters
+(`generatorGoldenMaster`, `generatorGoldenMasterLit`) red in the same 4 cases at dce2f2b894bc and at 93a92e1fc (a scratch
+worktree): the base's. NOTHING BORN MOVES, by execution: the 525 configurations of the golden's corpus, plain and through
+`birthConfig`, hash alike with the mint at 13 and at 26 (a scratch test, git-excluded, deleted).
+THE CHAIR'S WORD (T-16 point 5 of its message): the comment above the width's case says the guarantee alone; changed in this
+seat's meeting commit, the test 9 of 9 and eslint exit 0 after it.
+
+## THE CHAIR'S RULINGS TO THIS SEAT (by message after 20:01 UTC; T-16 on the record at f698c7ae59bb; written 2026-12-14 21:24 UTC)
+- THE PREDECESSOR'S RESUME PLAN IS CORRECTED: its step 0 (the seven desks' lines on the readers' record) and its step 1 (the eye
+  part) ARE NOT THIS LANE'S. Both measures of T-15 point 2 (c) are VEIL LENS MEASURE 1's, on its own lane.
+- THE IMPORT'S HOSTED ROAD (migration 184's command, read first as ordered): the seat stopped on it; RULED by message: neither a
+  row of the chain nor a named limit if a measure holds; the measure (five parts) goes to the chair by message, table first,
+  before any build; if its first part does not hold, it is a STOP. Migration 184 is not edited.
+- THE HOSTED MINT WITH NO SEED SENT: read and answered by message; not a row.
+- A NEW ROW OF THE CHAIN'S ONE CHANGE, by label and word: THE KIND OF A VEILED POWER. THE READERS' RECORD GIVES A POWER NO KIND
+  AND NO MARK BUT WHAT THE READERS' PAGE PRINTS FOR IT. Its plan to the chair by message first; nothing built before the ruling.
+- T-16 point 4 (b) and (c), THE CHRONICLE'S LINE: waits on the lens measure's third measure; built only after its table is ruled.
+
+## ROW (3), THE MEETING (written 2026-12-14 21:24 UTC; CONFIRMED)
+`lane/players-gain-build-2026-12-14` at 723dd2202ffa2afa02defbc6cea06f4a2d375cbb (T-16 point 2 (d)), merged by git's own merge
+into dce2f2b894bc: NO CONFLICT, the coverage manifest merged with both sides' rows whole (`mutationCoverageManifest` 10 of 10 on
+the merged tree). On the merged tree, by name, one run (20:03 to 21:04 UTC): every test file under `tests/security` (236) and
+that lane's readers by its own rule (every test naming the composer, its sites, `CardRoots`, `CardVoice`, the curate model, the
+site, the roots or the bonds: 128 files by this seat's reading of the rule; the lane's STATE says 129 and lists none), 332 files
+in all: 318 green, 1 skipped, 13 red; 4,440 of 4,460 cases green, 19 red. THE SAME 19 CASES, BY NAME, ARE RED ALIKE on each side
+(dce2f2b894bc and 723dd2202ffa) and at the players' lane's base 080a78624ee7 (each in a scratch worktree): NO RED IS THE
+MEETING'S. The two red files under `tests/security` are the join's own (`houseDescReadCensus`, `playerFilesAtRest` (f)). The
+others: `dossierPhoneFloorAllViews` 2, `phoneChromeFloor.census` 2, `powerRegisterProves` 2, `peopleRollProves` 1,
+`dossierDeviceCeilings` 1, `organicHousesTowns` 2, `organicPeopleTowns` 2, `pdfCureIncomeMixServed` 2, `dossierWordsHold` 1,
+`pdfCureLeadingExportRoutes` 1, `governmentNameTwinPage127` 1.
+
+## SERVER-VEIL 35: RESUME PLAN (written 2026-12-14 21:24 UTC; supersedes every earlier one)
+A successor on another account starts here alone. Read this section whole, then the chair's record from T-16 on (COMMON point
+12), and the chair's messages if any reach it. The particulars of every measure went by message alone and are in no file.
+1. THE IMPORT'S HOSTED ROAD, MEASURE FIRST, a table by message, nothing built: (i) migration 184's command on the local chain
+   admits an entry whose record carries its own seed stamp, and nothing on the hosted side refuses, strips or rewrites it; (ii)
+   whether the ordinary save next fills the row's seed column from that stamp (`saves.js :: migrateSaveToV2`), and whether any
+   trigger or check refuses it; (iii) a revert to a snapshot of the file's history: the copy's own seed outlives it, and no seed
+   a file names is on the copy or one revert away (`importScrub.js`, `settlementVersionHistoryActions.js ::
+   revertToSnapshotAction`); (iv) regeneration of a copy whose config is null, today and with a seed present; (v) which of the
+   other two roads (a copy of a share, a copy from the gallery) write through the ordinary save alone. If (i) does not hold,
+   STOP. Then the build as the chair rules: the page stamps the copy's own freshly minted seed after every scrub, in the page's
+   batch with THE COPY'S KEY.
+2. THE KIND OF A VEILED POWER: the plan to the chair by message (every reader of that mark on a readers' page and on the hosted
+   side, what each prints after, the pins that turn, how it stands beside F5-H, the cost to the proofs); nothing built first.
+3. THE CHAIN'S ONE CHANGE (start file row (4)): ONE NEW MIGRATION numbered after the merged tree's last, in T-6 point 4 (a)'s
+   order with S5's second named line (T-15 point 4) and the rows the chair adds; THE FOLD'S REACH last. Its last cure is not
+   pushed, and the proofs not started, before an entry on the record says the lens measure's rows are ruled.
+4. THE PROOFS WHOLE once; 5. THE PAGE'S BATCH; 6. THE CLOSE, as the start file orders.
+The base: SERVER-VEIL 33's figures; on the merged tree, the 19 red cases above, red alike on both sides.
