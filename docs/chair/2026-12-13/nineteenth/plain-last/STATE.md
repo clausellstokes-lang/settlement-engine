@@ -100,7 +100,7 @@ scratch worktree outside the tree. The guard green.
 
 No stored picture, sample page, golden or figure is known to redden by these changes; none was taken.
 
-### THE CLOSE OF PLAIN LAST 4 (written 16:42 UTC on 2026-12-14)
+### THE CLOSE OF PLAIN LAST 4 (written 16:45 UTC on 2026-12-14)
 
 - BUILT, each pushed: unit 1 `8bc00aa75`; unit 2 `0976e2f35`; unit 4 `49006ddc7`; unit 5 `052c17a1b`; this close, the
   push after it. Unit 3 CLOSED with nothing built (the chair's T-2 point 6: the veil's file, given to SERVER-VEIL 33).
