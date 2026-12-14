@@ -56,6 +56,13 @@ UNIT 2b: A NAMED LIMIT OF THE GREETING'S SHAPE, BY MESSAGE ALONE; NOT BUILT.
 
 ## DEPLOY.md: WRITTEN (the functions so far; the warning's settings; the checklist line; a deletion's cancel)
 
+## UNIT 3, THE WORDS: IN PROGRESS (the list read at `lane/plain-rest-2026-12-14` tip `6b423fdfcc1f`)
+
+- DONE: the mails of `send-email` and their twin `src/lib/emailTemplates.js`, moved by the same rows letter for letter:
+  e-mail 1 (cap warning; its reset is the code's hour, "midnight, your local time"), 3 (welcome), 4 (saved),
+  5 (exported), 6 (credits low), 8 (founder thank-you; the Discord sentence goes), 10 (retention warning).
+  The signature drops its dash in each.
+
 ## SIGNED BY THE SEAT (N-96)
 
 - (b) A test's form: the sweep and the mail function are not imported into one Deno test file, because each binds
@@ -64,6 +71,11 @@ UNIT 2b: A NAMED LIMIT OF THE GREETING'S SHAPE, BY MESSAGE ALONE; NOT BUILT.
 - `retention-warning-cron/index.test.ts`, the happy path: `payload.count` is 2 becomes the payload is exactly
   `{ retentionUntil: "2026-07-10" }`. The cause: the cure itself (the template reads no count). SIGNED BY THE CHAIR
   at 04:01 UTC, with the test's form above.
+- `tests/lib/emailTemplates.test.js`: "welcome email frames settlements as simulated, not AI-generated" (pins
+  `simulated` and `Not AI-generated`, both cut by the list) becomes "welcome email states the free plan's saves" (pins
+  "The free plan holds three saves. Cartographer has unlimited saves."). The cause: the list's rows for e-mail 3.
+- `supabase/functions/send-email/index.test.ts`: the cap mail's "(3 of 3 used)" and "(2 of 3 used)" become "(3 of 3)."
+  and "(2 of 3).". The cause: the list's row for e-mail 1's first sentence.
 - (b) A test's form, unit 2b: the mail function gains the `deps.userClient` seam that `parley`,
   `construct-settlement` and `generate-narrative` already carry (production passes nothing), because a real client
   leaves a timer that Deno's leak check reds. The red-first run was the base plus that seam alone.
@@ -78,7 +90,12 @@ UNIT 2b: A NAMED LIMIT OF THE GREETING'S SHAPE, BY MESSAGE ALONE; NOT BUILT.
 ## RESUME PLAN
 
 1. Units 2 and 2b stand. `DEPLOY.md` is written; add each function unit 3 changes to its list.
-2. UNIT 3, THE WORDS, in one sitting: read the list again at `lane/plain-rest-2026-12-14`'s tip of the moment
+2. UNIT 3, THE WORDS, in one sitting. NEXT ROW: e-mail 9, the referral reward (`_shared/referralEmails.ts`), then
+   e-mails 11 and 18's signature-free rows (`account-actions`), 12 and 13 (`admin-actions`), 14
+   (`_shared/operatorMessageEmail.ts`), 16 (`auth-recovery`); then the server's replies; then the one-word rows. HELD
+   AS A STOP, NOT BUILT: #47828 and #48197 ("the engine does not record this"), because the list moves them with the
+   model's prompts (#47830, #47838, #48204), which are never this seat's, and with three copies under `src`.
+   Before the words began: read the list again at `lane/plain-rest-2026-12-14`'s tip of the moment
    (`docs/chair/2026-12-13/nineteenth/plain-rest/FOR-THE-OWNER-HOSTED.md`, last read at `48f75e34`), say which commit,
    take the newer rows; first `git diff` the twin `src/lib/emailTemplates.js` against that lane. Rows in the list's
    order: the mails, the server's replies, the one-word rows.

@@ -93,14 +93,14 @@ scopedEnv.test('legit cap_warning (digit strings, as the client sends) dispatche
   assertEquals((await res.json()).ok, true);
   assertEquals(sent.length, 1);
   assertEquals(sent[0].to, 'reader@example.com');
-  assertStringIncludes(sent[0].text, '(3 of 3 used)');
+  assertStringIncludes(sent[0].text, '(3 of 3).');
 });
 
 scopedEnv.test('numeric counter values are accepted too', async () => {
   const { deps, sent } = makeDeps();
   const res = await handleSendEmail(post(capBody({ capUsed: 2, capTotal: 3 })), deps);
   assertEquals(res.status, 200);
-  assertStringIncludes(sent[0].text, '(2 of 3 used)');
+  assertStringIncludes(sent[0].text, '(2 of 3).');
 });
 
 scopedEnv.test('free text in a placeholder is rejected 400 and nothing is dispatched', async () => {
