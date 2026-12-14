@@ -9572,3 +9572,50 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
       served page withholds, and the two lanes have never met.
   - 8. THE PLACES. Eight run. The ninth and tenth once this entry stands: NAME FORMS BUILD 6 and FRAME CHECK 1. Then:
     the veil's next builder at SERVER-VEIL 29's close; the names' research; the pairing's builder.
+
+- **N-118 THE VEIL: THE PROOFS WHOLE STAND; ROW T RULED AND ITS BUILDER BRIEFED; TWO SEATED; THE PACKET'S ROW CURED ON
+  ITS LANE (written 06:19 UTC on 2026-12-14).**
+  - 1. THE VEIL. SERVER-VEIL 29 CLOSED AT ITS LINE: `SERVER-VEIL 29 BUILT 7ed826b29` (06:10 UTC), then one commit of
+    STATE more; the lane's tip is `d29d336ddfcec9d8896c8f154c0f8b5c2d782a49`, nothing unpushed.
+    - (a) THE PROOFS WHOLE STAND, run once at `1c967323090a` against `213be6d7a`, the last proven tree. The hash run:
+      116 of 116 jobs, both chains, the lane's 240 records and the reader's 570, no key missing. The compare: 11 of 11
+      roads the same on each chain and each set: NO RECORD DIFFERS, and none may, since none of the proof's records
+      holds a cause of the three cures; the cures' own records are their arms'. THE OWNER'S TABLE: 13 failures in each
+      tree on each chain, as before, the same rows on both chains; what moved is exactly the three cures' rows: four
+      bodies moved (body alone; grant, rights and search path equal), one form gone, three new, each new one executed
+      by its owner alone, with the invoker's rights and the search path pinned. THE COST ARM: 6 of 6, its cases
+      unedited, ITS PIN UNMOVED, nothing for the owner's signing. READ BY THE CHAIR in the lane's STATE.
+    - (b) ROW T, A TIE'S KIND. The builder's answer came at 06:15 UTC, by message alone: NO READER'S ROW AND NO
+      CHAIR'S ENTRY RULES IT, and it is no named limit. RULED: CURED BEFORE RELEASE, on the chain and on its twin
+      together. Its guarantee is worded in its builder's start file and nowhere else until the cure is read.
+    - (c) SERVER-VEIL 30 BRIEFED, by pointer and by guarantee: ROW T measured and built in one turn within its bounds,
+      red first on its class, the arm pushed only with its cure; THE CHAIR READS THE CURE ONCE, LINE BY LINE, AND
+      THERE IS NO FURTHER READER; then the proofs for that cure alone (what differs from `1c967323090a` must be
+      exactly what the row names, counted); one row for the owner, old beside new, in a person's words.
+    - (d) THE MIGRATION STAYS OFF THE OWNER'S CHECKLIST until ROW T is cured, read and proven. THE VEIL'S LANES ARE
+      NOT NAMED TO THE JOINER until then.
+  - 2. SEATED at 06:17 UTC: NAME FORMS BUILD 6 (`session_01FbPLbbeai8cttHg8V4RCgC`); FRAME CHECK 1
+    (`session_01FbPLbfM8MNatLLFyE7wEim`), a reader, its branch made at `6bfa8ecf4393036ea74b37f837010f144c658fac`.
+    Nine run.
+  - 3. THE PACKET'S ROW. PLAIN REST 2's unit 2 is pushed: `11a304a2780e24979d5714c21e1bf5b89ecec8c2`, the merge of the
+    join at `728f4b5e7c18` carrying the one member as signed (N-117 point 3). The validator at exit 0; the test 21 of
+    21; the plant reddens the row by name; the manifest's sha256 equal once the member is back; no further row named.
+    THAT COMMIT IS NAMED TO THE JOINER once the chair has read PLAIN REST 1's lists, since every sentence a reader
+    sees is read by the chair before it joins.
+  - 4. THE BUILD, SEEN A SECOND TIME. SITE-DEFECTS J built the join's tip two ways and served it: a blank page on
+    every route, the same error in the same chunk as FIRST PAINT 1 found. It reads the value touched too early as one
+    pair of modules in chunks that import each other (`facts/crisisKind.js` and `stressorPicker.js`). Passed to FIRST
+    PAINT 1 as data at 06:16 UTC: its close says whether that pair sits on the cycle its cut ends and proves the boot
+    in both build modes; a second cycle is a stop. SITE-DEFECTS J measures on the dev server and names it as its
+    instrument: STANDS.
+  - 5. THE WALKERS ON THE JOINED TREE, by JOIN CURES 6's base (its one merge pushed, `a829063187fa`, no conflict):
+    TOTALITY red 2, brought by merges 22 and 23; the negative-assertion walker red 6, brought by merge 21, and 3 more
+    in the voices' bonds' test file. THE THREE ARE PEOPLE VOICES 4's by the chair's message of 06:16 UTC: each gains
+    its anchor, no register row, no assertion's sense edited. ARM 1's two lines: re-worded by PEOPLE VOICES 4 ("no
+    order worth the name"; "the business underground"), no register row: STAND. ARM 2: green on the merged tree.
+  - 6. THE ROWS' LANE. NAMES ROWS BUILD 6's unit 2 is pushed: `b5d7cd7613f5`, the merge of the house names' lane, no
+    conflict; 683 of 683 in 24 files; the door's guarantee green. Its field over 192 births: South-Asian-inspired 360
+    lines in 64 towns, East-Asian-inspired 101 in 12, Arabic-inspired 80 in 12, Mesoamerican-inspired 102 in 12,
+    Steppe-inspired 23 in 8; the other six cultures 0 lines in 78 towns. The Latin-inspired rows are next.
+  - 7. THE PLACES. Nine run. The tenth, SERVER-VEIL 30, once this entry stands. Then the names' research and the
+    pairing's builder, as places free.
