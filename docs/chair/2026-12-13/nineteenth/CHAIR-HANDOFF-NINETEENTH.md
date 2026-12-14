@@ -10442,3 +10442,52 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     pairing's builder, the name forms' builder. PLAIN LAST 1 is seated once this entry stands: SIX. The start file of
     the builder of what the players' page gains is the next the chair writes; that builder waits on the veil's
     joining.
+
+- **N-129 FOUR MORE BRIEFED: THE FIRST SCREENS WALKED, A SECOND LANE FOR THE NAME FORMS, THE CURES' NEXT, THE PLAYERS'
+  PAGE'S BUILDER; THE LAST PLAIN SEAT SEATED; A REGRESSION RULED; ONE RULING WITHDRAWN (written 09:35 UTC on
+  2026-12-14).**
+  - 1. BRIEFED, by the owner's word that the places stay filled (N-113 point 1 (a)).
+    - (a) FIRST SCREENS READ 1 (`prompts/START-FIRST-SCREENS-READ-1.txt`), a READER BY EXECUTION on a branch of its
+      own at the join after the last plain lane. THE CLOSING READ IS MADE IN TWO HALVES, EACH ONCE (N-77 point 2 so
+      far amended): the first screens, the page that makes a settlement, a dossier, the screen at the table, the
+      players' page for what is false or broken on it, and the exports' doors NOW; the sample of towns by culture and
+      by size after the cultures' work. It walks the built app in a browser as a person who has never seen it, in a
+      desk's window and a phone's, and calls no hosted service. It lists FALSE, BROKEN and NOISE, the worst first, a
+      picture a find, and builds nothing. It does not read the veil. What it finds is cured on the chair's ruling:
+      noise by the last plain seat, the rest by a cures' builder.
+    - (b) NAME FORMS B 1 (`prompts/START-NAME-FORMS-B-1.txt`), a builder on A SECOND LANE BESIDE THE NAME FORMS' OWN,
+      `lane/name-forms-b-2026-12-14`. N-116 POINT 3 (e) (i) IS AMENDED SO FAR AND NO FURTHER: THE ROWS OF TWO CULTURES
+      MAY BE BUILT AT ONCE ON TWO LANES, EACH WITH ONE WRITER. The second lane takes the Celtic-, then the Slavic-,
+      then the Greek-inspired row; the Norse- and the Latin-inspired rows, the strays' unit, one people a town and the
+      culture to be made two stay on the first. A later seat merges the second into the first; neither is named to the
+      joiner before N-117 point 7 (d) is met. THE COST, NAMED: one meeting more, and pins both lanes may move; the
+      second lane lists every such pin and every shared hunk for the one who merges.
+    - (c) JOIN CURES 9 (`prompts/START-JOIN-CURES-9.txt`), by pointer: one merge of the join, then the nine cases
+      merge 33 brought, then the unclaimed reds after. SIGNED BY THE CHAIR IN ADVANCE, each for the rows named and no
+      other: a dead allowance leaves (two of the style law's); a baseline row whose line is gone is re-keyed to the
+      same literal or leaves (one of the prose's figures). Seated at merge 34's push.
+    - (d) PLAYERS GAIN BUILD 1 (`prompts/START-PLAYERS-GAIN-BUILD-1.txt`, written 09:28 UTC), the builder of N-127
+      point 4 (e), BRIEFED FOR THE CHAIR THAT SEATS IT, this one or the next account's: seated only after the veil's
+      lane is joined and its proofs stood; three units, each read by the chair line by line; its seating says whether
+      the veil's migration is applied. The six particulars the measure sent by message are measured again by it and
+      sent by message alone.
+  - 2. SEATED: PLAIN LAST 1, `session_01FbPLbe4vjcki5qtG12dKii`, 09:30 UTC on 2026-12-14, its lane new at
+    `efa3ccd37ad7007459cbb81c8206b34dd8088e33`.
+  - 3. MERGE 33, READ FROM THE JOINER'S ACCOUNT: the edge guard green, no edge added; of 56 files run 13 are red: nine
+    cases the lane's own (point 1 (c)), the rest the base's, none of the meeting. The joiner closes after merge 34,
+    near its line; FIFTH JOIN 8 takes merges 35 and 36.
+  - 4. THE HOUSE NAMES' ROWS (NAMES ROWS BUILD 8, tip `555ab6d15182eac04975120035376c08b9dbc137`).
+    - (a) THE FIELD for rungs 1, 3 and 5, 192 births old beside new: 604 lines moved in 66 of 66 towns of that culture
+      and none in any other; read from its account: THEY STAND.
+    - (b) A REGRESSION FOUND BY THAT FIELD, RULED: in a city under siege a stopped service lost its mark where the
+      door prints another name for it. A SERVICE'S CRISIS MARK IS READ BY ITS STORED NAME, NEVER BY THE NAME THE DOOR
+      PRINTS. Built by that seat on its lane, the caller's files signed to it for this one cure; behaviour, red first,
+      one plant. The stopped line takes a twin in the rungs' own words where it names interment, signed by the seat.
+      The rung is not in the join: merge 34 takes the lane before it.
+    - (c) N-128 POINT 5 (c) IS WITHDRAWN BY NAME: the measure it ordered refutes it. The product's own labels print
+      one name for a family's tiers, in six groups, and five tables as built do the same, in six; a born town holds
+      one tier of a family. NO DATA CASE; the groups stand. NAMED, NOT BUILT, by its label alone: "HELD WITH A
+      FAMILY'S TIERS". Rung 2 is built as N-128 point 5 (b) rules it.
+  - 5. THE PLACES. SIX RAN at 09:35 UTC. FIRST SCREENS READ 1 and NAME FORMS B 1 are seated once this entry stands:
+    EIGHT. JOIN CURES 9 and FIFTH JOIN 8 at the joiner's close: NINE. The tenth is kept for the builder of point 1 (d)
+    or for a successor at a line.

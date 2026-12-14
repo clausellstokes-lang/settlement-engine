@@ -1,0 +1,119 @@
+PLAYERS GAIN BUILD 1: the start file (a BUILDER of the chair that seats it, SECURITY CLASS: what the players' page
+gains by the owner's word of 06:59 UTC on 2026-12-14: on a reader's page a person's card prints its roots' line and
+its bond's line, and the maker may lift a rumor; seated ONLY AFTER THE VEIL STANDS AND IS JOINED; three units, each
+read by the chair line by line; written 09:28 UTC on 2026-12-14)
+
+You are PLAYERS GAIN BUILD 1, a builder of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS `lane/players-gain-build-2026-12-14`, a NEW branch at the commit your seating message
+names: the joined tree WITH THE VEIL'S LANE IN IT. If your seating message does not say that the veil's lane is joined
+and that its proofs stood, that is a STOP before your first act. You are its one writer. Deepen a shallow checkout
+first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/players-gain-build-2026-12-14`, never
+forced, never with --no-verify, only from the repository's root, and never an equal head. NO PULL REQUEST. NO MERGE IS
+YOURS.
+
+READ, in this order: `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole, points 7 and 16 above all; this file; of the nineteenth chair's file beside it: N-16,
+N-17 point 4, N-95, N-96 point 2, N-108, N-121 point 1, N-123 point 1, N-124 point 1, N-126 point 3, N-127 point 4,
+N-128 point 1, and every entry newer than this file that names your seat, your lane, the veil or the players' page; on
+`lane/players-gain-measure-2026-12-14` at `ec99da8258fd0c55dc3951942a5c4114c23dde14`, read by `git show` and NEVER
+MERGED: `docs/chair/2026-12-13/nineteenth/players-gain/STATE.md` whole (every count, the table of rulings, part G's
+table of units, its RESUME PLAN and the recipe of THE TOWNS); on your own tree: the veil's STATE
+(`docs/chair/2026-12-05/sixteenth/server-veil/STATE.md`), its newest seat's part and its RESUME PLAN, for how the
+veil's proofs are run whole.
+
+WHAT IS RULED. You build it and nothing beside it.
+
+THE TWO LINES.
+(a) ON A READER'S PAGE A PERSON'S CARD PRINTS THE ROOTS' LINE AND THE BOND'S LINE THE MAKER'S OWN PAGE PRINTS FOR THAT
+   PERSON, LETTER FOR LETTER, OR NONE.
+(b) THE LINES REACH A READER'S PAGE ONLY IN THE RECORD THE PAGE IS HANDED (N-16): they are drawn on the maker's side,
+   at every save, by the one composer of the stamp of composed words, with the very functions the maker's page prints
+   from, and they ride as ONE SITE MORE of that stamp: one entry a person (`id`, `roots`, `bond`, `with`). No key of a
+   card, no key of the record, no stored shape but the site. A share made before the build prints none until its next
+   save.
+(c) C1: A BOND'S LINE THAT NAMES A VEILED CARD, AND A VEILED CARD'S BOND'S LINE THAT NAMES ANYONE, NEVER REACH A
+   READER'S RECORD, ON ANY ROAD, IN ANY FORM. The cut stands in the composer; a line so cut does not come back with a
+   lift.
+(d) C2: A VEILED CARD BEARS ITS ROOTS' LINE, AND A BOND'S LINE THAT NAMES NO ONE.
+(e) C4b: NO ROOTS' LINE A READER IS HANDED RESTS ON A POWER THE PAGE WITHHOLDS.
+(f) C5: ABOUT ONE CARD IN FIVE BEARS NO ROOTS' LINE ON A READER'S PAGE, BY A KEYED DRAW OVER EVERY CARD ALIKE, THE
+   SAME AT EVERY SAVE. One tuning value, the owner's to change; cut in the composer.
+(g) NO LINE FOR ONE WHOSE STORED SECRET IS THEIR PAST (N-96 point 2 (d)), on every page.
+(h) THE MAKER'S HIDING: each line has its own eye, by two part names more of an address form the stored share already
+   holds. NO NEW STORED SETTING AND NO NEW STORED SHAPE; one case proves that a share stored before the build reads as
+   before. Shown by default. A CARD'S BOND'S LINE IS WITHHELD WHERE ITS OWN EYE IS CLOSED OR THE EYE OF ANY CARD IT
+   NAMES IS CLOSED. At serve time, ON THE CHAIN AND ON ITS CLIENT TWIN ALIKE. THE WORDS THE MAKER READS: "Origin" and
+   "Marriage".
+(i) THE FACES: the shared page, the players' link, the maker's player view and a search's found card print through one
+   branch; the two exports carry the site.
+(j) NO READER'S PAGE GAINS A QUOTE.
+
+THE RUMOR (N-127 point 4).
+(k) F1: A RUMOR IS LIFTED BY THE MAKER'S HAND, ONE AT A TIME. NOT LIFTABLE: one that names a veiled card, a hidden
+   power or a house the page withholds; and one whose matter is the powers' wants, never. Judged at the save by the
+   stored bit, failing closed: a rumor not liftable has no eye and is never written.
+(l) A RUMOR IS LIFTABLE ONLY WHERE ITS WORDS TELL NOTHING OF ITS KIND: the true and the half right outside crime. THE
+   DEAD WRONG AND EVERY RUMOR OF CRIME STAY THE MAKER'S ALONE. The guard proves it over every line the product can
+   say.
+(m) THE KIND `rumor` IS SIGNED: a new kind of the card form the stored share already holds, hidden whole by default;
+   no new stored setting, no new stored shape; one case proves that a share stored before the build reads as before.
+   F2: A LIFT'S ADDRESS TELLS NOTHING OF A RUMOR'S MATTER, KIND OR TRUTH, AND NO READER CAN DRAW ONE.
+(n) NOTHING UNLIFTED IS EVER WRITTEN: one site more of the stamp, `town:rumors`, one entry a lifted rumor: its telling
+   and where it is heard, letter for letter the maker's page at that save; NEVER ITS KIND, ITS TRUTH OR ITS CARD. A
+   lift writes the choice and then stamps; a taking back stamps and then writes the choice; a stamp that fails is no
+   stamp. THE SAVE COMPOSES FROM THE ROW'S OWN CHOICES AS IT READS THEM AT THAT SAVE; where a save does not read the
+   row, that is a STOP for the chair. Nothing of the rumors on the chain. A named limit: a frozen copy keeps the words
+   of its freezing.
+
+YOUR UNITS, each its own commit, RED FIRST, ONE PLANT A SIDE, every plant taken out and the file's sha256 shown equal;
+each pushed alone with one line to the chair; the chair reads each line by line before the next begins to rest on it.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: `npm ci`; the three push gates; your checkout read letter
+   for letter; the towns of the measure made again by its recipe; one line saying you hold your seating message.
+
+2. UNIT 1, THE LINES' HIDES AT SERVE TIME, on the chain and its twin: the two part names, their removal from the
+   site's entries, the pair's rule of (h), and the case that a share stored before reads as before. YOUR SEATING
+   MESSAGE SAYS WHETHER THE VEIL'S MIGRATION IS APPLIED: if it is, your change of the chain is A NEW MIGRATION FILE,
+   the next number; if it is not, it is made in the veil's own migration as its builders made theirs. Either way THE
+   VEIL'S PROOFS RUN WHOLE ONCE OVER IT, as the veil's STATE says how, started as soon as the unit's cure is pushed;
+   what differs is counted town by town and field by field, and the cost arm's pin does not move. The migration
+   reaches the owner's hand through the chair; you apply nothing, you run no `supabase` command, and no hosted
+   database is touched.
+
+3. UNIT 2, THE LINES' SITE IN THE COMPOSER, with C1, C4b and C5's draw; the reader's branch of the card; the two eyes.
+   IT IS NOT DEPLOYED BEFORE UNIT 1'S MIGRATION IS APPLIED: say so in your STATE under FOR THE OWNER'S HAND, in one
+   line, with the order.
+
+4. UNIT 3, THE RUMORS, as (k) to (n): the kind and its default; the composer's site of lifted words alone; a lift and
+   its taking back stamping the record again; the reader's branch of the Rumors tab; the eye. It does not wait on the
+   migration.
+
+5. THE CLOSE: STATE whole (`docs/chair/2026-12-13/nineteenth/players-gain-build/STATE.md`): what each unit guarantees
+   and the test that holds it, by name; FOR THE OWNER, old beside new in plain words (what a player now reads on a
+   card and on the Rumors tab; the two eyes' words and the rumor's eye; about one card in five showing no origin); FOR
+   THE OWNER'S HAND (the migration and the order); FOR THE JOINER (every file outside docs); NAMED, NOT BUILT; a
+   RESUME PLAN from which a successor on another account starts alone. YOUR CLOSE LINE: `PLAYERS GAIN BUILD 1 BUILT
+   <sha>` or `PLAYERS GAIN BUILD 1 STOP <where>`.
+
+BY MESSAGE ALONE. The measure sent six particulars by message, and no file holds them: C5, C6, C7, F2, F-ORDER,
+F-WORDS. Messages do not pass between accounts. YOU MEASURE EACH AGAIN from the code and the towns before the unit
+that needs it, and you send what you find to the chair BY MESSAGE ALONE: nothing of how a reader could come by a
+withheld thing, of what a served record could give away, or of what tells a rumor's kind goes into any file, pushed or
+not. A pushed file says WHAT is guaranteed and by which test, never HOW it could fail. A red-first arm is pushed only
+with its cure. A case that shows an uncured find is never pushed.
+
+NAMED, NOT BUILT, and not yours: the cut of C1 at serve time; the maker opening a line C5's draw left silent; C6's
+coupling; a switch for either line as a class; the search matching the lines' words; the printed dossier's entry; a
+rumor that names a veiled card made liftable when the maker lifts its house; the dead wrong made liftable as they
+stand; the rumors' own redesign; one switch that lifts every tie of debt or of leverage at once.
+
+THE KEPT STOPS OF COMMON POINT 16 HOLD, each a stop BY MESSAGE: a holder of the veil that reddens; a golden, a pin or
+a ceiling that would move; a stored shape beyond what this file signs; a file or a branch not yours; a measure that
+refutes this file. THE EDGE GUARD (N-120 point 2 (b)): where you change an import under `src`, run
+`tests/architecture/engineCoreLazyEdge.test.js` by name before your push and add no edge; a new edge is a stop. THE
+RELEASE BAR BINDS YOU (N-77): build the ruled unit and stop; a guard for what is built and for nothing supposed.
+
+NO HELPERS: you start no agent inside your session. You write to no seat and message none but the chair. Every time
+you write comes from `date -u`. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair
+tells it to you, whichever comes first; at it you close whole.

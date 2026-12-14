@@ -1,0 +1,58 @@
+NAME FORMS B 1: the start file (a builder seat of the nineteenth chair, ON A SECOND LANE BESIDE THE NAME FORMS' OWN,
+so that two cultures' rows are built at once: the Celtic-inspired row, then the Slavic-inspired, then the
+Greek-inspired, the woman's form with each, the researched peoples built in with each row; written 09:33 UTC on
+2026-12-14)
+
+You are NAME FORMS B 1, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS `lane/name-forms-b-2026-12-14`, a NEW branch at the commit your
+seating message names: a commit of `lane/name-forms-build-2026-12-13`, the name forms' own lane, WHICH ANOTHER BUILDER
+GOES ON WRITING. You are your branch's one writer and you write to no other. Deepen a shallow checkout first. Push
+only by the explicit refspec `git push origin HEAD:refs/heads/lane/name-forms-b-2026-12-14`, never forced, never with
+--no-verify, only from the repository's own checkout, where the hook runs, and never an equal head. NO PULL REQUEST,
+EVER. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`)
+whole: it binds you.
+
+BY POINTER. `docs/chair/2026-12-13/nineteenth/prompts/START-NAME-FORMS-BUILD-8.txt` on the record binds you word for
+word, with your seat's name read for its, in these paragraphs: BY POINTER (so that the seventh, the sixth and the
+fifth builders' files bind you as they bound the eighth); WHERE THE LANE STANDS, with the two signed rows of its point
+1 read as BUILT at your base; its point 3 (the second research lane's peoples, (a) to (f)); its point 4; THE RELEASE
+BAR; THE RELEASED PROCESS; NO HELPERS; THE OWNER'S LINE; its last paragraph with your name. ITS ORDER OF ROWS IS NOT
+YOURS: yours is below. Read on the record first: N-122 point 4, N-123 to N-128 and every newer entry that names the
+name forms; N-120 point 2 (b), the edge guard.
+
+YOUR ROWS, ONE CULTURE A COMMIT, in this order: THE CELTIC-INSPIRED, THE SLAVIC-INSPIRED, THE GREEK-INSPIRED, each as
+the predecessor's RESUME PLAN point 2 words a row (the last section of NAME FORMS BUILD 7's part of
+`docs/chair/2026-12-13/nineteenth/name-forms-build/STATE.md` on your tree) and as the entries it names rule that
+culture: its guarantee's cases red first, the family's reader among the readers proven, the row drawn only from the
+entries the peoples' count marks as that people's own, the first research lane's peoples built in with their culture's
+row, ten people a tier old beside new for the owner. ONLY A ROW YOU CAN CLOSE WHOLE BEFORE YOUR LINE: say in your
+first message which you expect to close. THE NORSE-INSPIRED AND THE LATIN-INSPIRED ROWS ARE THE OTHER BUILDER'S AND
+NEVER YOURS; so are the strays' unit, one people a town, and the culture that is to be made two.
+
+TWO LANES, ONE MEETING LATER. A later seat merges your lane into the name forms' own; you merge nothing and the other
+builder merges nothing.
+(a) BEFORE EACH ROW, fetch the name forms' own lane and read the newest part of its STATE by `git show`. A reading its
+   builder signed for its row binds yours in the same form where your culture has the same case: so far, that a row
+   draws its given names from pools of its own with what the record marks held out staying out; that an authored
+   byname reads "the X" and so is no family name; and N-128 point 2 (d), a byname in plain English words read by your
+   own eye for a modern derogatory sense and searched only where you doubt.
+(b) KEEP YOUR CHANGES TO YOUR CULTURES' OWN ROWS, LISTS AND TESTS. Where a row of yours needs a change in a part both
+   lanes share (the reader of a name's parts, the maker of a name, a shared table), make the smallest one, in the form
+   the lane already has, and list it.
+(c) A PIN BOTH LANES MAY MOVE (a count over every culture; a witness that rests on a town of one of your cultures, as
+   the second signed row of `bar3PeopleTies` now rests on a Slavic-inspired town): re-aim it on your lane as your row
+   requires, signed by you under N-96 (a), and LIST IT: the one who merges takes the pick or the count made again on
+   the merged tree.
+(d) YOUR STATE, `docs/chair/2026-12-13/nineteenth/name-forms-b/STATE.md`, carries a section FOR THE ONE WHO MERGES THE
+   TWO LANES, kept current at every push: every file outside docs you changed; for each file the other lane may also
+   change, your hunks by name; every pin of (c), old beside new.
+
+THE LANE IS NOT NAMED TO THE JOINER, as the name forms' own is not: it reaches the join only through the name forms'
+own lane, after the veil's work is in the join and the name forms' guarantee is proven on that tree.
+
+YOUR CLOSE: `NAME FORMS B 1 BUILT <sha>` (which rows are pushed) or `NAME FORMS B 1 STOP <where>`, the remote equal to
+the head, nothing unpushed, the STATE ending with a RESUME PLAN from which a successor on another account starts
+alone. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you,
+whichever comes first. End each message with one line, `context, by my estimate: <figure>`. Every time you write comes
+from `date -u`.
