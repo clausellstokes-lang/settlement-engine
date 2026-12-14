@@ -1,0 +1,101 @@
+/**
+ * data/people/nameFormPoolsGreek.js: THE GREEK-INSPIRED ROW'S POOLS (NAME FORMS B 3; the nineteenth chair's N-29 point 4,
+ * N-34 point 4, N-41 point 7, N-43 point 10, N-124 point 5). DATA ONLY, AND READ BY NOTHING YET: the row in
+ * `nameFormRows.js` that reads it is the next commit's.
+ *
+ * ONE AGE, THE POLIS, WHOLE (N-29 point 4 (a); read as the archaic and the classical ages, before the kings, N-41 point 7
+ * (b)). THE GIVEN NAMES ARE THE ROW'S OWN: the culture's naming lists as the lists' readers' tables stand signed (the men's
+ * 72 of 89 swaps, N-41 point 7 (a) to (d); the women's 72 of 82, N-43 point 10), built in the lists already. THE SIX
+ * WOMEN'S CELLS THE READER FOUND NOT FOUND AND THE CHAIR LEFT STANDING (N-43 point 10 (c)) stay in the culture's list but
+ * not in the row's: no search admitted them (N-138 point 4 (ii)). The lists themselves stay the cultures' builder's;
+ * nothing leaves them here.
+ */
+
+/** THE MEN'S GIVEN NAMES: the culture's list as signed, whole, in its order (89). */
+const MEN = Object.freeze([
+  'Kallias', 'Agamemnon', 'Aischylos', 'Alexandros', 'Hipponikos', 'Lysimachos', 'Andronikos', 'Megakles', 'Xanthippos',
+  'Aristoteles', 'Kallikrates', 'Hagnon', 'Phormion', 'Demostratos', 'Pythodoros', 'Demetrios', 'Diogenes', 'Dionysios',
+  'Nikostratos', 'Euthydemos', 'Kephalos', 'Polemarchos', 'Glaukon', 'Adeimantos', 'Hierotheos', 'Ariston', 'Apollodoros',
+  'Pasion', 'Archestratos', 'Eukrates', 'Lysikles', 'Androkles', 'Leontios', 'Peisandros', 'Thrasyllos', 'Kallistratos',
+  'Diodotos', 'Philon', 'Nikomachos', 'Thrasyboulos', 'Nikolaos', 'Nikon', 'Lykon', 'Meletos', 'Anytos', 'Epikrates',
+  'Philippos', 'Kleitophon', 'Lysanias', 'Aristodemos', 'Aristokles', 'Leagros', 'Ameinias', 'Sophanes', 'Leokrates', 'Dexileos',
+  'Stephanos', 'Philokles', 'Lykomedes', 'Hippokrates', 'Theodoros', 'Kallippos', 'Hegesippos', 'Aristarchos', 'Antimachos',
+  'Nikodemos', 'Eryximachos', 'Xenophon', 'Akoumenos', 'Androtion', 'Lamachos', 'Laches', 'Charmides', 'Timotheos', 'Menon',
+  'Hermippos', 'Hieronymos', 'Agathon', 'Gylippos', 'Hermokrates', 'Kriton', 'Chairephon', 'Kynegeiros', 'Tolmides', 'Euboulos',
+  'Phaidros', 'Thrasymachos', 'Archidamos', 'Demades',
+]);
+
+/** THE WOMEN'S GIVEN NAMES: the culture's list as signed, in its order, without its six NOT FOUND cells (76). */
+const WOMEN = Object.freeze([
+  'Agariste', 'Koisyra', 'Lysistrate', 'Lysimache', 'Hegeso', 'Phanostrate', 'Eukoline', 'Myrto', 'Kallippe', 'Archestrate',
+  'Chilonis', 'Bacchis', 'Melitta', 'Mika', 'Kallisto', 'Nikoboule', 'Eirene', 'Hipparete', 'Deinomache', 'Phainarete',
+  'Periktione', 'Potone', 'Kleoboule', 'Archedike', 'Myrrhine', 'Chrysis', 'Theano', 'Archippe', 'Mnesarete', 'Ampharete',
+  'Phrasikleia', 'Mnesagora', 'Kallistrate', 'Nikarete', 'Philinna', 'Habrotonon', 'Phano', 'Plangon', 'Pythias', 'Phye',
+  'Herpyllis', 'Lampito', 'Timaia', 'Pheretime', 'Stratonike', 'Nikandre', 'Gongyla', 'Atthis', 'Anaktoria', 'Kleis', 'Kynane',
+  'Phila', 'Nikesipolis', 'Demainete', 'Myia', 'Lastheneia', 'Pythionike', 'Theodora', 'Theodosia', 'Elpinike', 'Neaira',
+  'Telesilla', 'Praxilla', 'Myrtis', 'Kyniska', 'Hipparchia', 'Thargelia', 'Axiothea', 'Kleoboulina', 'Damo', 'Glykera',
+  'Aristokleia', 'Timycha', 'Timandra', 'Kleonike', 'Ladike',
+]);
+
+/**
+ * THE GUARD'S ROWS (N-35 point 1 (b), N-41 point 7 (e), N-43 point 10 (d), N-124 point 5 (b)): a given name borne by one
+ * famous person alone, NEVER DRAWN ALONE: a card that bears it always bears the father's name or its city after it. The
+ * men's 27 (the 20 swaps so marked, and seven names that stand and are one famous man's whole name); the women's 22 (the
+ * 19 swaps so marked and the three spares).
+ */
+export const GREEK_NEVER_ALONE = Object.freeze({
+  male: Object.freeze([
+    'Agamemnon', 'Aischylos', 'Alexandros', 'Aristoteles', 'Diogenes', 'Philippos', 'Xenophon',
+    'Hippokrates', 'Lamachos', 'Laches', 'Charmides', 'Timotheos', 'Menon', 'Hermippos', 'Agathon', 'Gylippos', 'Hermokrates',
+    'Kriton', 'Chairephon', 'Kynegeiros', 'Tolmides', 'Euboulos', 'Phaidros', 'Thrasymachos', 'Demades', 'Thrasyboulos',
+    'Archidamos',
+  ]),
+  female: Object.freeze([
+    'Myia', 'Lastheneia', 'Pythionike', 'Elpinike', 'Neaira', 'Telesilla', 'Praxilla', 'Myrtis', 'Kyniska', 'Hipparchia',
+    'Axiothea', 'Kleoboulina', 'Damo', 'Glykera', 'Aristokleia', 'Timycha', 'Timandra', 'Kleonike', 'Ladike',
+    'Phye', 'Pheretime', 'Thargelia',
+  ]),
+});
+
+/**
+ * THE GREAT KINDRED'S NAME (N-29 point 4 (c), built from NAME FORMS CHECK 2's table GR-K2 at `0fba2221f8d3`, accepted by
+ * N-34 point 4): twenty founders, each a name a man of the polis's age is recorded bearing, none a god's, none a real
+ * kindred's, dynasty's or people's founder; beside each its kindred's name in the histories' English form. THE FOUNDER'S
+ * NAME NEVER PRINTS: the card prints "of the" and the kindred's name after the father's, for the houses of the noble
+ * standing alone. Each row: [founder, the kindred as printed after "of the"].
+ */
+export const GREEK_KINDREDS = Object.freeze(/** @type {ReadonlyArray<readonly [string, string]>} */ ([
+  ['Sostratos', 'Sostratids'], ['Nikostratos', 'Nicostratids'], ['Phormion', 'Phormionids'], ['Hipponikos', 'Hipponicids'],
+  ['Thrasyboulos', 'Thrasybulids'], ['Lysikles', 'Lysiclids'], ['Archestratos', 'Archestratids'], ['Xenokles', 'Xenoclids'],
+  ['Mnesikles', 'Mnesiclids'], ['Antiphon', 'Antiphontids'], ['Damon', 'Damonids'], ['Philon', 'Philonids'],
+  ['Euktemon', 'Euctemonids'], ['Lykon', 'Lyconids'], ['Kleon', 'Cleonids'], ['Nikias', 'Niciads'], ['Pasion', 'Pasionids'],
+  ['Charinos', 'Charinids'], ['Aristokles', 'Aristoclids'], ['Lampon', 'Lamponids'],
+].map((row) => Object.freeze(row))));
+
+/**
+ * THE WEIGHTS, TABLED (N-29 point 4 (g)): the measure's table (GR1 to GR4) once the trade's form (d) and the house's
+ * name (a) have left, the trade's weight gone to the father's. GR1 THE FATHER, "X son of Y", "X daughter of Y" (b); GR2 A
+ * HOME ELSEWHERE, "X of <city>", the city by rule from the culture's own town halves (b); THE KINDRED, the father's form
+ * and then "of the" and a kindred's name, the noble standing's alone and the sovereign's (c). ONE NAME ALONE by the shares
+ * of N-18 point 3 (c), the countryfolk alone (e); the row's other weights scale down beside it. NO MARK OF A GENERATION
+ * (f). Read by nothing yet.
+ */
+export const GREEK_WEIGHTS = Object.freeze({
+  standings: Object.freeze({
+    sovereign: Object.freeze({ kindred: 1 }),
+    noble: Object.freeze({ kindred: 1 }),
+    servant: Object.freeze({ father: 80, origin: 20 }),
+    high: Object.freeze({ father: 80, origin: 20 }),
+    bishop: Object.freeze({ father: 80, origin: 20 }),
+    middling: Object.freeze({ father: 80, origin: 20 }),
+    country: Object.freeze({ father: 90, origin: 10 }),
+  }),
+  alone: Object.freeze({ thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 }),
+});
+
+/** The pools of the Greek-inspired row (`NameFormRow.pools`). */
+export const GREEK_POOLS = Object.freeze({
+  givens: Object.freeze({ male: MEN, female: WOMEN }),
+  neverAlone: GREEK_NEVER_ALONE,
+  kindreds: GREEK_KINDREDS,
+});

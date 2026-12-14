@@ -498,3 +498,86 @@ set; call `generateSettlementPipeline(cfg, null, { seed })`; a sha256 of every s
    the Slavic-inspired: (i) the pools as data with their guard, read by nothing; (ii) the row wired. The maker's
    `woman: 'table'`, `rowOfTown` and `womanFathers` may serve; "son of", "daughter of", "of" and "the" are declared already.
 4. Never the Norse- or the Latin-inspired rows, the strays' unit, one people a town, or the culture to be made two.
+
+# NAME FORMS B 3: STATE, CARRIED ON
+
+A builder seat of the nineteenth chair, seated on its predecessor's start file (N-139 point 6 (b)) at 12:38 UTC on 2026-12-14,
+the order typed in its seating message: ONE ROW, THE GREEK-INSPIRED, IN TWO PUSHES. Its lane read by name at
+`ee181fa7e6d59e8e4756b7861b6b26a7188d587f`, equal to the checkout. COMMON at the record's `9b404b6abe27` read whole; start file
+`prompts/START-NAME-FORMS-B-2.txt` read whole, its sha256 `4dad2d52...0da4` matched. Read: this STATE's NAME FORMS B 2 part and
+its RESUME PLAN; N-29 point 4, N-34 point 4, N-41 point 7, N-43 point 10 (by `lists-check/FOR-THE-BUILDER.md` at `f91673f4037f`),
+N-124 point 5, N-18 point 3 (c), N-139 and N-140 point 6; NAME FORMS MEASURE 1's Greek-inspired section (`REPORT.md` lines 632 to
+695 on `lane/name-forms-measure-2026-12-13`); GR-K2 (`name-forms-check/REPORT.md` at `0fba2221f8d3`).
+
+## STEP 1, THE BASE
+
+`npm ci` exit 0. The base figures are NAME FORMS B 2's close (N-96 (d)): ratchet 167, strict domain 1113, lint 0. A base worktree
+at `ee181fa7e` outside the repository, `node_modules` linked.
+
+## UNIT 3, THE GREEK-INSPIRED ROW: (i) ITS POOLS AND TABLE AS DATA, READ BY NOTHING
+
+FILES: NEW `src/data/people/nameFormPoolsGreek.js` (nothing imports it at this push: no birth moves; no import under `src`
+changes, so the edge guard is not owed); NEW `tests/generators/people/nameRowsGreek.test.js` (6 cases, its guard).
+THE POOLS:
+- THE MEN'S GIVEN NAMES 89: the culture's list as the lists' readers' table stands signed and built (N-41 point 7 (a) to (d):
+  72 swaps, 17 standing), whole and in its order.
+- THE WOMEN'S GIVEN NAMES 76: the culture's list as signed (N-43 point 10) WITHOUT ITS SIX NOT FOUND CELLS, which the chair left
+  standing in the list (Drosida, Melane, Melanthi, Sophia, Xenodoche, Zosime): no search admitted them (N-138 point 4 (ii)); they
+  stay in the culture's list, which this lane does not change.
+- THE GUARD'S ROWS, NEVER DRAWN ALONE: the men's 27 (N-41 point 7 (e)), the women's 22 (N-43 point 10 (d)), each in its pool.
+- THE KINDREDS 20: GR-K2's founders with the kindred as printed after "of the" (N-34 point 4); the founder never prints.
+- THE WEIGHTS, TABLED (N-29 point 4 (g)): sovereign and noble the kindred (the father's form, then "of the" and the kindred);
+  servant, high, bishop, middling father 80 and a home elsewhere 20 (the measure's 65 and 20 with the trade's 15 gone to the
+  father); countryfolk father 90, a home elsewhere 10 (80, 10, the trade's 10 to the father); one name alone by N-18 point 3
+  (c)'s shares (thorp and hamlet a half, village a third, town a fifth, city and metropolis a tenth), the countryfolk alone.
+RED FIRST: the guard is new with its file (red at the base: no file; 6 of 6 green on the tree). ONE PLANT: "Sophia" (a NOT
+FOUND cell) set at the end of the women's pool, and by the same line pattern at the end of the women's guard row, reds 2 (the
+women's pool and the guard's rows); taken out, the pools' sha256 `c9a55dad139d1933` before and after. Lint 0 on both files.
+THE SHORTFALL (N-115's bar, 70 given names a sex): none. Men 89, women 76. LISTED, LEFT OUT: the six women above.
+
+## SIGNED BY THE SEAT (N-96) (NAME FORMS B 3)
+
+- N-96 (b), two honest readings, the cheaper taken: THE SIX NOT FOUND WOMEN LEAVE THE ROW'S POOL (the list keeps them) rather
+  than enter it unsearched; the pool still meets the bar.
+- N-96 (b): THE KINDRED IS THE NOBLE STANDING'S AND THE SOVEREIGN'S ALONE, the high none (N-29 point 4 (c) "for the houses of
+  the noble standing alone"; the measure's "+25" for a great house's younger child was the house's name, which left by (a)).
+- N-96 (b): THE SERVANT AND THE BISHOP TAKE THE MIDDLING'S WEIGHTS (the measure tabled no row of their own).
+
+## NAMED, NOT BUILT
+
+- `nameForms.js` declares for `greek` the mark "the Younger" and the particle "the" (a byname). N-29 point 4 (d) and (f) take
+  the trade's form and the mark of a generation out: the row wired must ask for neither (marks `[]`, no `tradeOwn`). The
+  declarations themselves may stay (they are what the reader of a name's parts reads); the one who wires decides, listed.
+- GR2's city: "by rule from the culture's own town halves" (the measure; N-29 point 4 (b)). The halves are the culture's
+  `settlementPrefixes` and `settlementSuffixes` as LISTS CHECK 2 signed them; no city pool is tabled here: the row wired draws
+  one prefix and one suffix, a town's name other than the card's own town.
+
+UNIT 3 (i) PUSHED: the commit of this STATE (the hook's three gates).
+
+## FOR THE ONE WHO MERGES THE LANES, NAME FORMS B 3's
+
+NEW FILES, this lane's own: `src/data/people/nameFormPoolsGreek.js`, `tests/generators/people/nameRowsGreek.test.js`. No hunk
+in a shared file at this push.
+
+## RESUME PLAN (NAME FORMS B 3's, current: a successor on another account starts here alone)
+
+Read COMMON, the start file B-2 (and by its pointer B-1 and the files it names), this STATE's NAME FORMS B 2 and B 3 parts whole,
+the other name forms lanes' newest STATE parts, and every chair entry newer than N-140 naming this lane. Remake scratch as NAME
+FORMS B 2's RESUME PLAN says (a base worktree at the lane's tip outside the repository; the births probe, plain node).
+1. UNITS 1 AND 2 (NAME FORMS B 2) ARE BUILT AND PUSHED. UNIT 3 (i), THE GREEK-INSPIRED POOLS AS DATA, IS PUSHED.
+2. NEXT, FIRST: UNIT 3 (ii), THE GREEK-INSPIRED ROW WIRED INTO THE MAKER, NOT BEGUN. One push, whole or not at all:
+   - `nameFormRows.js`: a `GREEK` row reading `GREEK_POOLS` and `GREEK_WEIGHTS` (`standings`, `alone`); forms `alone`, `father`
+     (particle "son of", a woman's "daughter of", the father's given name from the men's pool; `later: 'given'`), `origin` ("of"
+     and a city made from the culture's own halves, never the card's own town; `later: 'given'`), and the kindred (the father's
+     form, then "of the" and a kindred of `GREEK_KINDREDS`, one per noble power, the sovereign too, no number); `marks: []`;
+     no `tradeOwn`, no `house`; `NAME_FORM_ROWS` takes `greek: GREEK`. Check whether the maker can print a second part of two
+     particles ("Kallias son of Hipponikos of the Sostratids"); if it cannot, the smallest change, and the reader of a name's
+     parts must read it back (the family's reader: the kindred, not the father).
+   - THE GUARANTEE, red first, in `nameRowsGreek.test.js` as `nameRowsSlavic.test.js` has it: the given name the pool's own; a
+     woman's "daughter of"; no name in `GREEK_NEVER_ALONE` ever drawn alone; one name alone the countryfolk's alone by the shares;
+     the kindred the noble's and the sovereign's alone; no trade form, no house, no mark; every name read back through the one
+     reader of a name's parts and the family's reader; plants.
+   - The births probe, base beside tree: the other cultures' births byte for byte; the Greek-inspired births move by the row
+     alone; ten people a tier old beside new for the owner; the moved pins re-aimed and listed (N-96 (a)), the named files (NAME
+     FORMS B 2's 51 and `nameRowsGreek`) run on the tree, at the base only those red on the tree.
+3. Never the Norse- or the Latin-inspired rows, the strays' unit, one people a town, or the culture to be made two.
