@@ -361,14 +361,14 @@ describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'
     }
   }, 120000);
 
-  test('THE SHUT FORM IN THE SHEET: nothing but the ribbon (no word drawn, the name hidden but spoken), the column keeps the sheet\'s whole width (FIRST SCREEN 1), the box and place as the sample\'s, the lift, reduced motion', () => {
+  test('THE SHUT FORM IN THE SHEET: nothing but the ribbon (no word drawn, the name hidden but spoken), the sheet takes the margin\'s room (FIRST SCREEN 2), the box and place as the sample\'s, the lift, reduced motion', () => {
     const at = rules.indexOf('@container lkdr (min-width: 60rem)');
     const desk = rules.slice(at);
     expect(at).toBeGreaterThan(-1);
     expect(rules.slice(0, at)).toMatch(/\.lk-dr__ribbon \{[^}]*display: none;/); // the ribbon drawn only while shut
     expect(rules.slice(0, at)).toMatch(/\.lk-dr__spoken \{[^}]*display: none;/);
-    expect(rules).not.toMatch(/grid/); // FIRST SCREEN 1: no track and no column for the rail, open or shut
-    expect(desk).toMatch(/\.lk-sl-sheet:has\(> \.lk-dr-pin > \.lk-dr > details:not\(\[open\]\)\) > \.lk-sl-column \{ padding-left: 2\.75rem; \}/);
+    expect(desk).toMatch(/\.lk-sl-sheet:has\(> \.lk-dr-pin > \.lk-dr > details:not\(\[open\]\)\) \{ grid-template-columns: 0 minmax\(0, 1fr\); \}/);
+    expect(desk).toMatch(/\.lk-sl-sheet:has\(> \.lk-dr-pin > \.lk-dr > details:not\(\[open\]\)\) > \.lk-sl-column \{ grid-column: 1 \/ -1; padding-left: 2\.75rem; \}/);
     expect(desk).toMatch(/details:not\(\[open\]\) > summary \{[^}]*width: 54px;[^}]*height: 24px;[^}]*margin: 10px 0 0 -18px;/);
     expect(desk).toMatch(/details:not\(\[open\]\) \.lk-dr__label, \.lk-dr > details:not\(\[open\]\) \.lk-dr__hide \{ display: none; \}/);
     expect(desk).toMatch(/details:not\(\[open\]\) \.lk-dr__spoken \{[^}]*position: absolute; width: 1px; height: 1px;[^}]*clip: rect\(0 0 0 0\);/);

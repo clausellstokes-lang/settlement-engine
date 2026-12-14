@@ -1,9 +1,10 @@
 /**
- * THE FLOATING PANEL, IN A REAL BROWSER (FIRST SCREEN 1, unit 1, the twentieth chair, 2026-12-14; the owner's word: "that left
- * blank column should not be a column at all but a floating section list"). THE GUARANTEE: on a desk, THE PAGE'S COLUMN TAKES
- * THE FRAME'S WHOLE WIDTH on a signed-out visitor's draft and on the maker's saved page, and the panel AT REST covers no letter
- * of the page. Its jsdom half is tests/ui/frameFloatingPanel.test.jsx. The real app through the repository's own browser seam:
- * the e2e dev server's local data, a signed-in free account by the mock key (flow-c's way) for the maker's page.
+ * THE FLOATING PANEL, IN A REAL BROWSER (FIRST SCREEN 1, unit 1, the twentieth chair, 2026-12-14), RE-AIMED BY FIRST SCREEN 2 TO
+ * THE OWNER'S FORM OF T-26 point 2, where the opening over the page and the column of the frame's whole width on the maker's page
+ * are STRUCK. WHAT STANDS, held here: A PAGE WITH NOTHING TO SHOW (a signed-out visitor's draft) KEEPS NO MARGIN, its column the
+ * frame's whole width; on the maker's page THE PANEL AT REST COVERS NO LETTER of the page, and IT IS PINNED UNDER THE SITE'S HEADER
+ * as the page scrolls. The bookmarks' own form: e2e/dossier-bookmarks.spec.js. The real app through the repository's own browser
+ * seam: the e2e dev server's local data, a signed-in free account by the mock key (flow-c's way) for the maker's page.
  */
 import { test, expect } from '@playwright/test';
 
@@ -37,20 +38,20 @@ function measure() {
   return { frame: box('.lk-dr-frame'), column: box('.lk-sl-column'), covers };
 }
 
-async function check(page, face, faults) {
+async function check(page, face, faults, whole = true) {
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 900 });
     await page.waitForTimeout(500);
     const { frame, column, covers } = await page.evaluate(measure);
     if (!frame || !column) { faults.push(`${face} ${width}: no frame`); continue; }
-    if (Math.abs(column.left - frame.left) > 1 || Math.abs(column.width - frame.width) > 1) {
+    if (whole && (Math.abs(column.left - frame.left) > 1 || Math.abs(column.width - frame.width) > 1)) {
       faults.push(`${face} ${width}: the column ${Math.round(column.left)}+${Math.round(column.width)} in the frame ${Math.round(frame.left)}+${Math.round(frame.width)}`);
     }
     if (covers.length) faults.push(`${face} ${width}: under the panel at rest: ${covers.join('; ')}`);
   }
 }
 
-test.describe('THE FRAME KEEPS NO MARGIN AND NO COLUMN: the page\'s column takes the frame\'s whole width', () => {
+test.describe('NOTHING TO SHOW, NO MARGIN; THE PANEL AT REST OVER NO LETTER, PINNED UNDER THE HEADER', () => {
   test.beforeEach(async ({}, testInfo) => {
     test.skip(testInfo.project.name === 'mobile-safari', 'the widths are set by the case itself');
     test.setTimeout(120_000);
@@ -83,11 +84,10 @@ test.describe('THE FRAME KEEPS NO MARGIN AND NO COLUMN: the page\'s column takes
     await expect(page.locator('.lk-dr-frame')).toHaveCount(1);
     await expect(page.locator('aside.lk-dr')).toHaveCount(1);
     const faults = [];
-    await check(page, 'the maker\'s page', faults);
-    // THE PANEL IS PINNED UNDER THE SITE'S HEADER: opened, and the page scrolled, its top stays at the header's foot.
+    await check(page, 'the maker\'s page', faults, false);
+    // THE PANEL IS PINNED UNDER THE SITE'S HEADER: open at rest, and the page scrolled, its top stays at the header's foot.
     await page.setViewportSize({ width: 1366, height: 768 });
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.locator('.lk-dr > details > summary').click();
     await expect(page.locator('.lk-dr > details')).toHaveJSProperty('open', true);
     await page.evaluate(() => window.scrollTo(0, 700));
     await page.waitForTimeout(400);
@@ -95,7 +95,7 @@ test.describe('THE FRAME KEEPS NO MARGIN AND NO COLUMN: the page\'s column takes
       top: document.querySelector('.lk-dr').getBoundingClientRect().top,
       dock: parseFloat(getComputedStyle(document.querySelector('.lk-dr-pin')).top),
     }));
-    if (Math.abs(top - dock) > 1) faults.push(`the opened panel scrolled 700: its top ${Math.round(top)}, the header's foot ${Math.round(dock)}`);
+    if (Math.abs(top - dock) > 1) faults.push(`the panel scrolled 700: its top ${Math.round(top)}, the header's foot ${Math.round(dock)}`);
     expect(faults).toEqual([]);
   });
 });
