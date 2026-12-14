@@ -41,7 +41,7 @@ THE SHORTFALLS AFTER THE RE-MARKING, by the name, against the shortfall the rese
 | Indo-Aryan | women | 22 | 22 | none |
 | Chinese | women | 21 | 34 | 13 |
 | Rus' | women | 22 | 47 | 25 |
-| Mongols | men | 25 (40 with the second file) | 28 | 3 before the second file; NONE with it (below) |
+| Mongols | men | 25 (42 with the second file and the two found again) | 28 | 3 before the second file; NONE with it (below) |
 | Mongols | women | 15 (46 with the second file) | 49 | 34 before the second file; 3 with it (below) |
 
 Every other list of those seven peoples stands at or over what it lacked, as NAMES CHECK 1 wrote it.
@@ -86,14 +86,17 @@ verdicts stand as written, with Bodonchar and Alan-Qo'a re-marked). FILE 2: `nam
 of NAMES CHECK 1's `FOR-THE-BUILDER.md`. A name in both files is one row, given once below in file 1's form; file 2
 adds 52 names, of which 46 stand.
 
-THE ENTRIES THAT STAND, 86.
+THE ENTRIES THAT STAND, 88.
 
-- `given-m`, 40.
+- `given-m`, 42.
   - From file 1 (25): Temüjin, Qasar, Belgütei, Temüge, Bo'orchu, Boroqul, Tolui, Güyük, Ariq-Böke, Qaidu, Toqta,
     Tegüder, Baidu, Geikhatu, Mengü-Temür, Jürchedei, Quyildar, Daritai, Quchar, Tarqutai, Bodonchar (OF A TALE),
     Qabul, Ambaqai, Nogai, Shigi-Qutuqu.
   - From file 2 (15): Sartaq, Ulaghchi, Buqa, Baraq, Alghu, Abishqa, Duwa, Qachiun, Degei, Kitbuqa, Choban, Nayan,
     Nomoqan, Qaishan, Kököchü.
+  - Found again by another spelling, by the chair's word of 08:51 UTC on 2026-12-14 (2): Qorchi (the accounts also
+    write Khorchi), Munglig (file 1 and file 2 write Mönglik; the translation of the Secret History shown writes
+    Munglig). Each is one row of both files; NAMES CHECK 1's NOT FOUND on them no longer stands.
 - `given-f`, 46.
   - From file 1 (15): Alan-Qo'a (OF A TALE), Qulan, Yisügen, Al-Altan, Oghul-Qaimish, Chabi, Nambui, Bulughan, Möge,
     Begtütmish, Gürbesü, Qojin, Tümelün, Kököchin, Qutui.
@@ -102,25 +105,26 @@ THE ENTRIES THAT STAND, 86.
     Qoaqchin, Chaur, Qadaqan, Botoqui, Qutuqtai, Toqiyatai, Nukdan, Qultaq, Öljetei, Keremün.
 
 DO NOT BUILD: from file 1, as NAMES CHECK 1 wrote it, Tayang, Buiruq (STRUCK: titles), Abiqa (STRUCK: today's Ibaka),
-Qorchi, Mönglik, Ebegei, Kelmish (NOT FOUND); file 2's rows of those same names fall with them. From file 2: Güchü,
+Ebegei, Kelmish (NOT FOUND); file 2's rows of those same names fall with them. From file 2: Güchü,
 Tolun, Qorijin, Quurchin, Mertei, Bayaujin (NOT FOUND).
 
 ONE NAME, TWO SPELLINGS, given once in file 1's form: Bo'orchu (file 2 Boorchu), Shigi-Qutuqu (Shigi Qutuqu),
 Ariq-Böke (Ariq Böke), Oghul-Qaimish (Oghul Qaimish), Geikhatu (Gaykhatu: a search shows both), Ambaqai (Ambaghai:
-searches show both), Al-Altan (Altalun: one woman, one name).
+searches show both), Al-Altan (Altalun: one woman, one name), Munglig (both files Mönglik; the source shown writes
+Munglig).
 
 TWO NAMES, NOT ONE: Tümelün (a daughter) and Temülün (a sister); Öljei and Öljetei; Kököchin (a woman) and Kököchü
 (a man); Nayan and today's Naya.
 
-THE SHORTFALLS AS ONE LIST: the men lacked 28 by the name and 40 stand: NONE SHORT. The women lacked 49 by the name and
+THE SHORTFALLS AS ONE LIST: the men lacked 28 by the name and 42 stand: NONE SHORT. The women lacked 49 by the name and
 46 stand: THE WOMEN STAND SHORT BY 3, at what the record gives (N-123 point 6 (b)).
 
-THE SPELLING OF ONE LIST, FOR THE BUILDER'S EYE: the two files keep two conventions. File 1 writes the apostrophe
-between vowels and hyphenates two words (Bo'orchu, Alan-Qo'a, Shigi-Qutuqu). File 2 drops the apostrophe, reading
-today's clean list so (Naya, Höelün), and leaves two words apart (Sati Beg, Bayan Qutugh). By the research's rule of
-one spelling (today's clean entries: no apostrophe; two words hyphenated, as today's Altan-Gua), one list would read
-Boorchu, Alan-Qoa, Sati-Beg, Bayan-Qutugh. The names are the same in either form; the form is the builder's to set
-once.
+THE SPELLING OF ONE LIST, RULED BY THE CHAIR (08:51 UTC on 2026-12-14): ONE SPELLING A NAME AND ONE CONVENTION
+THROUGH THE PEOPLE'S WHOLE LIST. THE CHOICE IS THE NAMES' BUILDER'S, signed by that seat, old beside new in its file for
+the owner. This seat respells nothing. What the builder chooses between: file 1 writes the apostrophe between vowels
+and hyphenates two words (Bo'orchu, Alan-Qo'a, Shigi-Qutuqu); file 2 drops the apostrophe, reading today's clean list
+so (Naya, Höelün), and leaves two words apart (Sati Beg, Bayan Qutugh). The rows that are one name under two spellings
+are those listed above under ONE NAME, TWO SPELLINGS.
 
 FROM FILE 1's `mongols.md`, under its head FOR THE BUILDER, as NAMES CHECK 1 carried it over: see that seat's file,
 unchanged.
@@ -205,3 +209,23 @@ FROM `maya.md`, under its head FOR THE BUILDER, unchanged:
 - Che and Dzib also stand among today's place halves (tree; writing); as lineage names they are the age's own.
 
 AND FROM THAT SEAT'S STATE, the spelling: the colonial orthography of today's list (c and k, dz, x).
+
+## PART THREE: THE SHORTFALLS BY PEOPLE, AT THIS SEAT'S CLOSE
+
+By the name, against the bar (N-115 point 10 (c)); a short list stands at what the record gives (N-123 point 6 (b)).
+
+| people | men | women | second names |
+|---|---|---|---|
+| Norse | (not researched) | none short | (none by the rule) |
+| Arab | (not researched) | none short | (none by the rule) |
+| Gaels | none short | short by 1 | (none by the rule) |
+| Indo-Aryan | none short | none short | none short |
+| Chinese | none short | short by 13 | none short |
+| Rus' | none short | short by 25 | (none by the rule) |
+| Mongols, as one list | none short | short by 3 | (none by the rule) |
+| Nahua | none short (1 if today's four doubtful leave) | short by 39 | (none by the rule) |
+| Japanese | none short | short by 36 (39 if today's three doubtful leave) | (the houses' names said, not entered) |
+| Maya (not admitted as a people) | short by 55 | short by 56 | none short |
+
+The Norse to the Rus' are as NAMES CHECK 1 wrote them, with the re-marking of part one; the Mongols, the Nahua, the
+Japanese and the Maya are this seat's.

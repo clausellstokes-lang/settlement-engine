@@ -51,7 +51,7 @@ the Japanese; the Maya last, as the line allows. NAMES CHECK 1's re-marked rows 
 
 - MONGOLS, AS ONE LIST (N-124 point 4 (b)). Of file 2's 90 rows, 38 are names file 1 holds (35 in the same spelling or
   a hyphen apart, 3 in another form: Gaykhatu, Ambaghai, Altalun): each is one row with file 1's, and NAMES CHECK 1's
-  verdict stands for it, unread again. Of the 52 new rows 46 stand. As one list THE MEN STAND AT 40 against 28 lacked
+  verdict stands for it, unread again. Of the 52 new rows 46 stand. As one list THE MEN STAND AT 42 (with the two of the chair's ruling below) against 28 lacked
   by the name: NONE SHORT. THE WOMEN STAND AT 46 against 49: SHORT BY 3. The six NOT FOUND are all `KNOWN` rows; every
   sampled `SEEN` row stands. Of the 29 `KNOWN` rows 23 stand. Sochigel stands, though the account says the Secret
   History does not name her (the later chronicles do); Qutuqtai stands by another woman of the name than the row's;
@@ -59,11 +59,16 @@ the Japanese; the Maya last, as the line allows. NAMES CHECK 1's re-marked rows 
   wrote it), no god's name; the four names of Buddhist origin (Shirindari, Sugabala, Budashiri, Danashiri) are
   personal names borne by Yuan empresses, not a faith's office; Kököchü is the shaman's own name, not his title Teb
   Tengri; Temülün and Tümelün, Öljei and Öljetei, Nayan and today's Naya are two names each. The two files spell by two
-  conventions: said for the builder, not respelled here.
-- A JUDGMENT ON A RULING (COMMON point 13). The chair's word keeps NAMES CHECK 1's verdicts on file 1 unread again.
-  That keeps Qorchi and Mönglik out, though file 2 enters both again from the Secret History (a Baarin elder;
-  Chinggis's stepfather), and by this seat's own knowledge, not searched, both are persons of that work, Mönglik
-  written Münglig by many. NAMES CHECK 1's NOT FOUND there may be a miss of spelling. Not re-read; named for the chair.
+  conventions: one spelling a name and one convention through the list is the builder's choice (the chair, 08:51
+  UTC); the rows that are one name under two spellings are named in `FOR-THE-BUILDER.md`; nothing respelled here.
+- A JUDGMENT ON A RULING (COMMON point 13), AND THE CHAIR'S ANSWER. This seat said the word keeping NAMES CHECK 1's
+  file-1 verdicts unread kept out Qorchi and Mönglik, which file 2 enters again from the Secret History. THE CHAIR
+  RULED (08:51 UTC on 2026-12-14): a NOT FOUND on one spelling does not outlast a find on another; each searched by its
+  variant spellings, two or three searches a name; it stands only where a search shows it borne in the people's own
+  chronicle of the age. DONE: Mönglik STANDS-AS Munglig (a translation of the Secret History: Yesugei, dying, sends
+  Munglig to bring Temujin home), one search; Qorchi STANDS (accounts drawn from the Secret History: Qorchi, also
+  Khorchi, of the Ba'arin, and the Tumat maidens of 1217), two searches. As one list the men now stand at 42. Every
+  other verdict of the first reading stays unread.
 
 - JAPANESE: every row stands. The men, 65 against 57 lacked by the name: NONE SHORT. The women, 27 entered and 7 today,
   34 against 70: THE WOMEN STAND SHORT BY 36, as the research said. All 36 `KNOWN` rows stand: the calling names Taro to
@@ -98,7 +103,8 @@ the Japanese; the Maya last, as the line allows. NAMES CHECK 1's re-marked rows 
   verdict stands as written); the other form is named in the row's note.
 - MONGOLS: the sample of file 2 is taken over its 23 new `SEEN` rows (every third: 7), since its rows that file 1
   holds are not read again.
-- MONGOLS: the spelling of one list (apostrophes, hyphens) is named for the builder and not decided here.
+- MONGOLS: Mönglik is given as STANDS-AS Munglig, the spelling the source shows, as the chair's word asks; the list's
+  own convention (ü or u) is the builder's to set.
 - JAPANESE: Gio, Tomoe and Tora, read by eye only, are given the mark `(OF A TALE)` for the guard, the safer of two
   readings; a search would show whether each is also a real woman of the record.
 
@@ -113,6 +119,9 @@ DONE: the re-marking of NAMES CHECK 1's rows (`FOR-THE-BUILDER.md`, part one); t
 Mongols as one list (`323009c3`); the Japanese (`b0ea0b59`); the Maya (the close).
 ALL FOUR UNITS ARE DONE; THE SEAT IS CLOSED: `NAMES CHECK 2 READ <the tip of this lane>`. Nothing waits. Units a
 successor might be given, only if the chair sends them: Gio, Tomoe and Tora (Japanese) searched for a real bearer;
-the Maya lineage names searched again in Roys's two books, if a reader can open them; Qorchi and Mönglik (Mongols)
-searched again under other spellings (Qorchi Noyan; Münglig), if the chair reopens NAMES CHECK 1's verdicts.
-Messages to the chair: one sent after 08:37 UTC (the re-marking, the Nahua, the Mongols, the Japanese); one at the close.
+the Maya lineage names searched again in Roys's two books, if a reader can open them.
+Messages to the chair: one sent after 08:37 UTC (the re-marking, the Nahua, the Mongols, the Japanese); one at the close
+(`ad62f564`); one after the chair's word of 08:51 UTC (Qorchi and Munglig found; this push).
+AFTER THE CLOSE: the chair's word of 08:51 UTC (its points (a) to (d)) is built: Qorchi and Munglig stand; the
+spelling is the builder's; the Japanese marks and Yashovati confirmed; the shortfalls by people are in
+`FOR-THE-BUILDER.md` part three.
