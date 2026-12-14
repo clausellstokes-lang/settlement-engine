@@ -8330,3 +8330,25 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 8. THE PLACES, TEN once this entry stands: ENGINE-CURE 19, STAPLE BUILD 12, JOIN CURES 3, PEOPLE VOICES 1, SIGNIN
     19, SERVER-VEIL 28, PLAIN MEASURE 2, PLAIN BUILD 2, FIFTH JOIN 4, DOORS 29. No place is free. The chair's two
     lines stand.
+
+- **N-103 THE JOINER AND THE DOORS' BUILDER SEATED; THE PILL'S ONE WORD; THE OWNER SENT THE LIST OLD BESIDE NEW
+  (written 00:42 UTC on 2026-12-14).**
+  - 1. SEATED at 00:36 UTC on 2026-12-14, each by pointer, each after its predecessor was read idle with nothing
+    unpushed: FIFTH JOIN 4 (`session_01FbPLbcDJyFrXRLS6KBmnnZ`) at `d3cb5a140760`; DOORS 29
+    (`session_01FbPLbdj8NbUbqBQJHhpsFz`) at `98a2ff5464ae`.
+  - 2. PLAIN BUILD 2: THE BASE HOLDS, its predecessor's close, the three gates each exit 0. UNIT 2 (p) PUSHED
+    `67202332eb22`: the four citations re-aimed, three at the line where the cited thing stands, the fourth (the gold
+    closing chips, which are gone) at its file's name with no line; the citations' walker whole, 18 of 18 green.
+    - (a) RULING (v), ONE ROW MORE, by message at 00:42 UTC: the pill beside a settlement's institutions
+      (`src/copy/sectionHelp.js`, the key `institutions`) says "institution" where it said "house". The word predates
+      the builders; the product's word is "institution" (ONE WORD FOR ONE THING, N-90). Nothing else of the pill
+      moves. Any other such "house" in the app's own sentences on the surfaces its units cover moves the same way and
+      is listed old beside new.
+    - (b) THE TOWN'S OWN VOICE IS NOT THE APP'S: a "house" inside a town's own content (a noble house, a house of a
+      faith, a sentence the generator writes of the town) does not move.
+  - 3. THE OWNER WAS SENT, at 00:36 UTC, the list old beside new, with no question: the rulings of N-101 point 2 that
+    change what he was shown before (the card that comes up after a settlement is made stays, as he ordered on
+    2026-10-30, with its sentences cut and its button worded "Done"); the four sentences of N-102 point 5 (b); the
+    Create page as built. At 00:42 UTC he was told in plain words of the two security rows that are open (N-100 point
+    3; N-101 point 3), each his to reverse, and of the meter.
+  - 4. THE PLACES, TEN, each now seated, as N-102 point 8 names them. No place is free. The chair's two lines stand.
