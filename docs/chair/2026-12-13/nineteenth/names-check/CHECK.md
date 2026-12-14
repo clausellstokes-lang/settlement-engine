@@ -26,11 +26,30 @@ no name of its own.
 | people | read at | rows read | searched | stand | not found | struck | searched SEEN not standing | sound? |
 |---|---|---|---|---|---|---|---|---|
 | Norse, women (row A) | `76642ca7` (`.tsv`), `f2be71d8` (`.md`) | 24, and the 15 marked of row A | 13 (7 KNOWN, 5 SEEN, Iðunn) | 12 | 1 (Aslaug) | 0 | 0 of 5 | SOUND |
+| Arab, women (row B) | `f2be71d8` | 31 | 17 (11 KNOWN, 6 SEEN) | 16 | 1 (Suad) | 0 | 0 of 6 | SOUND |
+| Gaels (row C) | `f2be71d8` | 42 (16 men, 26 women) | 22 (12 KNOWN, 10 SEEN) | 18 | 4 (Moninne, Cranat, Ruadnat, Damnat) | 0 | 0 of 10 | SOUND |
+| Indo-Aryan (row D) | `f2be71d8` | 48 (17 men, 24 women, 7 second) | 24 (13 KNOWN, 11 SEEN) | 16 | 8 | 1 (Hammira) | 0 of 11 | SOUND |
 
 - NORSE: 23 of the 24 new women's names stand; Aslaug is not found as an ordinary woman's name of the age (only the
   legendary queen and a later Norwegian use). With Iðunn kept from row A, the fill stands at 23 against the 16 the
   research read as lacked. Signy stands by Hardar saga, not by Landnámabók as its row says; Groa by Landnámabók, not
   by Laxdæla saga. By eye nothing in row A's thirteen leavings is wrong.
+- ARAB: 30 of the 31 new women's names stand, against 28 lacked; Suad is found only as the beloved of the ode, not as an
+  ordinary woman's name of the age. Fakhita stands by another woman of the 7th century than the row's. By eye: no name
+  repeats today's list (Umama and today's Umayma are two names); the court slave women's names (Khayzuran, Arib, Inan)
+  are ordinary names of the age and none reads as a slur.
+- GAELS: all 16 men's names stand, against 12 lacked by the name. Of the 26 women's names 22 stand, against 23 lacked
+  by the name (17 by the count's spelling): THE WOMEN STAY ONE SHORT BY THE NAME. The four not found are all `KNOWN`
+  rows: Moninne and Cranat are shown only as saints' names, Damnat only as a legend's figure, Ruadnat not at all.
+  Every searched `SEEN` row stands. By eye: no name repeats today's lists; Conchobar and Muiredach are the age's forms
+  of today's marked Connor and Murdoch, as the report says; Derbáil and today's Deirbhile are two names.
+- INDO-ARYAN: 16 of the 17 men stand, against 13 lacked; Hammira is STRUCK by eye, of the 13th to 14th century by its
+  own row. All 7 second names stand, against 5. Of the 24 women 16 stand, against 22 lacked by the name: THE WOMEN
+  STAY 6 SHORT. The eight not found are all `KNOWN` rows: the six heroines of the plays and romances (Vasavadatta,
+  Ratnavali, Malavika, Kadambari, Mahashveta, Patralekha) are shown as no real woman's name; Samyukta only as the late
+  ballad's bride; Kamalavati not at all. Every searched `SEEN` row stands, so the list is sound by the rule; but of the
+  women's twelve `KNOWN` rows only four stand. Yashovati (a `SEEN` row out of the sample) is a queen of the chronicle's
+  legendary books: read by eye only.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -42,8 +61,8 @@ no name of its own.
 ## RESUME PLAN
 
 A successor (on any account) starts from this file alone. Read COMMON-NINETEENTH and the start file on the chair's
-record, the chair's entries newer than N-123 that name this seat, then this file. DONE: the Norse women. NEXT, in
-order: the Arab, the Gaels, the Indo-Aryan, the Chinese, the Rus', the Mongols, on `lane/names-research-2026-12-14`
+record, the chair's entries newer than N-123 that name this seat, then this file. DONE: the Norse women, the Arab, the Gaels, the Indo-Aryan. NEXT, in
+order: the Chinese, the Rus', the Mongols, on `lane/names-research-2026-12-14`
 under `docs/chair/2026-12-13/nineteenth/names-research/` (each `.tsv` and `.md`); then the Nahua, the Maya, the Greek
 of the polis and the Japanese on `lane/names-research-b-2026-12-14` under `names-research-b/`, as each is pushed. For
 each: fetch the lane by name, write the commit read, read as above, write `CHECK-<people>.tsv` (row, name, list,
