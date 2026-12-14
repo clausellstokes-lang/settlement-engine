@@ -98,13 +98,13 @@ import {
   GOLD, INK, BODY, MUTED, BORDER, CARD, CARD_HDR, sans, serif_, FS, SP, PAGE_MAX,
   aboveFooter, aboveBottomNav } from './theme.js';
 import useIsMobile from '../hooks/useIsMobile.js';
-import { useRoute } from '../hooks/useRoute.js';
+import { useRoute, navigate } from '../hooks/useRoute.js';
 import Button from './primitives/Button.jsx';
 import DialogClose from './primitives/DialogClose.jsx';
 import { useDialogDismiss } from './primitives/useDialogFocusTrap.js';
 import { buildNextSteps } from './generate/nextSteps.js';
 import { exportsOpenFor, selectCanExportFreely, selectExportStaff } from './primitives/exportLaunchGate.js';
-import { activeSaveCount } from '../lib/saveAccess.js';
+import { activeSaveCount, isSaveActive } from '../lib/saveAccess.js';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js';
 import { isGuidanceDismissed, markGuidanceDismissed, guidanceDismissalKey } from '../lib/guidance.js';
 import {
@@ -237,12 +237,29 @@ export default function PostGenCoach() {
         && savedSettlements.some(e => e?.name === settlement.name && e?.tier === settlement.tier));
   const max = typeof maxSaves === 'function' ? maxSaves() : Infinity;
   const libraryFull = Number.isFinite(max) && activeSaveCount(savedSettlements) >= max;
-  const guide = buildNextSteps({ settlement, canSave, signedIn, libraryFull, saved, canExportNow, canRefineNow });
-  const panels = guide.steps.map((s2, i) => ({ label: s2.label, hint: s2.hint, primary: i === 0 }));
+  // "Share with your players" (N-145 point 6) only for one who can make the players' link now: a signed-in owner whose
+  // settlement is an active save (the link is made from the save's own page in the Library, which opens an active save).
+  const activeSave = activeSaveId != null && Array.isArray(savedSettlements)
+    ? savedSettlements.find(e => String(e?.id) === String(activeSaveId)) : null;
+  const canShareNow = signedIn && !!activeSave && isSaveActive(activeSave);
+  const guide = buildNextSteps({ settlement, canSave, signedIn, libraryFull, saved, canExportNow, canRefineNow, canShareNow });
+  // A step with an action bears it on its own label: the share step opens the save's own page, where the sharing is.
+  const actions = { share: () => navigate('settlements', { params: { id: activeSaveId } }) };
+  const panels = guide.steps.map((s2, i) => ({ label: s2.label, hint: s2.hint, primary: i === 0, action: actions[s2.id] }));
   const total = panels.length;
   const safeStep = Math.min(step, total - 1);
   const cur = panels[safeStep];
   const isLast = safeStep === total - 1;
+
+  // The label that is its own action (N-145 point 6): a link-styled control in the heading's place, the heading's words.
+  const stepLabel = cur.action
+    ? (
+      <Button variant="ghost" size="sm" onClick={cur.action}
+        style={{ padding: 0, border: 'none', background: 'transparent', font: 'inherit', color: 'inherit', textDecoration: 'underline' }}>
+        {cur.label}
+      </Button>
+    )
+    : cur.label;
 
   function close() {
     markGuidanceDismissed(WHISPER_ID);
@@ -344,7 +361,7 @@ export default function PostGenCoach() {
             <h3 style={{
               margin: `${SP.xs}px 0 0`, fontFamily: serif_, fontSize: FS.md, fontWeight: 600, color: INK,
             }}>
-              {cur.label}
+              {stepLabel}
             </h3>
             {cur.hint && (
               <p style={{ margin: `${SP.xs}px 0 0`, fontSize: FS.sm, color: BODY, lineHeight: 1.5 }}>
@@ -461,7 +478,7 @@ export default function PostGenCoach() {
         <h3 style={{
           margin: 0, fontFamily: serif_, fontSize: FS.lg, fontWeight: 600, color: INK,
         }}>
-          {cur.label}
+          {stepLabel}
         </h3>
         {/* A step bears its label alone; the one line left is the full library's error with its remedy
             (ruling (q)), and with no line there is no element. The first forward move (Save) reads as the key

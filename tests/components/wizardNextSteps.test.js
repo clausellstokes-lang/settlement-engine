@@ -11,6 +11,7 @@ import { describe, it, expect, vi } from 'vitest';
 vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
   (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 import { buildNextSteps } from '../../src/components/generate/nextSteps.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 const ids = (g) => g.steps.map(s => s.id);
 const stepById = (g, id) => g.steps.find(s => s.id === id);
@@ -71,18 +72,28 @@ describe('buildNextSteps', () => {
 
   it('every step the card names has an action its reader can take now: the export step only where the reader can export now (N-136 point 2 (a))', () => {
     for (const who of [{ canSave: false, signedIn: false }, { canSave: true, signedIn: true }]) {
-      expect(ids(buildNextSteps({ ...who, canExportNow: false })), 'a reader whose export is shut').not.toContain('export');
-      expect(ids(buildNextSteps({ ...who })), 'a caller that says nothing names no export').not.toContain('export');
+      expectAbsentWithAnchor(ids(buildNextSteps({ ...who, canExportNow: false })), 'export', 'save', 'a reader whose export is shut');
+      expectAbsentWithAnchor(ids(buildNextSteps({ ...who })), 'export', 'save', 'a caller that says nothing names no export');
       expect(ids(buildNextSteps({ ...who, canExportNow: true })), 'a reader who can export now').toContain('export');
     }
   });
 
   it('every step the card names has an action its reader can take now: the refine step only where the reader holds a control that changes the details now (N-136 point 2 (a))', () => {
     for (const who of [{ canSave: false, signedIn: false }, { canSave: true, signedIn: true }]) {
-      expect(ids(buildNextSteps({ ...who, canRefineNow: false })), 'a reader who holds no such control').not.toContain('refine');
-      expect(ids(buildNextSteps({ ...who })), 'a caller that says nothing names no refine step').not.toContain('refine');
+      expectAbsentWithAnchor(ids(buildNextSteps({ ...who, canRefineNow: false })), 'refine', 'save', 'a reader who holds no such control');
+      expectAbsentWithAnchor(ids(buildNextSteps({ ...who })), 'refine', 'save', 'a caller that says nothing names no refine step');
       expect(ids(buildNextSteps({ ...who, canRefineNow: true })), 'a reader who holds one').toContain('refine');
     }
+  });
+
+  it('the step "Share with your players" only where the reader can share now, right after the save step (the owner\'s order, N-145 point 6)', () => {
+    const who = { canSave: true, signedIn: true };
+    expectAbsentWithAnchor(ids(buildNextSteps({ ...who, canShareNow: false })), 'share', 'save', 'a reader who cannot share now');
+    expectAbsentWithAnchor(ids(buildNextSteps({ ...who })), 'share', 'save', 'a caller that says nothing names no share step');
+    const g = buildNextSteps({ ...who, canShareNow: true });
+    expect(ids(g).slice(0, 2)).toEqual(['save', 'share']);
+    expect(stepById(g, 'share').label).toBe('Share with your players');
+    expect(stepById(g, 'share').hint, 'no sentence stands beside it').toBeUndefined();
   });
 
   it('defends against missing args', () => {

@@ -68,6 +68,7 @@ vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
 import PostGenCoach from '../../src/components/PostGenCoach.jsx';
 import { useStore } from '../../src/store/index.js';
 import { aboveFooter, aboveBottomNav } from '../../src/lib/chromeInsets.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
@@ -139,7 +140,7 @@ describe('PostGenCoach — what\'s-next steps', () => {
       fireEvent.click(next);
     }
     expect(screen.getByText('Place it on your world map'), 'the walk reached the last step').toBeTruthy();
-    expect(seen).not.toContain('export');
+    expectAbsentWithAnchor(seen, 'export', 'other');
   });
 
   it('every step names an action its reader can take now: "Refine the details" only for a reader who holds a control that changes the details (N-136 point 2 (a))', () => {
@@ -158,7 +159,7 @@ describe('PostGenCoach — what\'s-next steps', () => {
     for (const tier of ['anon', 'free']) {
       useStore.__set({ auth: { tier } });
       render(<PostGenCoach />);
-      expect(walk(), `a ${tier} reader`).not.toContain('refine');
+      expectAbsentWithAnchor(walk(), 'refine', 'other', `a ${tier} reader`);
     }
     // A paid reader holds the dossier's rerolls, through the one authoring gate.
     useStore.__set({ auth: { tier: 'premium' } });
@@ -297,6 +298,60 @@ function navigateTo(path) {
     window.dispatchEvent(new Event('sf:navigate'));
   });
 }
+
+// THE OWNER'S ORDER OF 2026-12-14 (N-145 point 6): one step "Share with your players", a label that is its own
+// action, shown only to one who can take it now (N-136 point 2 (a)). The players' link is made by the share controls
+// of a saved settlement's own Library page; making it asks a signed-in owner of a saved row, and the Library opens only
+// an active save. The step opens that page, the road the app already holds.
+describe('PostGenCoach — the step "Share with your players" (N-145 point 6)', () => {
+  const SHARE = 'Share with your players';
+  const walkLabels = () => {
+    const seen = [];
+    for (let i = 0; i < 10; i += 1) {
+      seen.push(screen.queryByText(SHARE) ? 'share' : 'other');
+      const next = screen.queryByRole('button', { name: 'Next' });
+      if (!next) break;
+      fireEvent.click(next);
+    }
+    cleanup();
+    return seen;
+  };
+  beforeEach(() => {
+    try { localStorage.clear(); } catch { /* no-op */ }
+    navigateTo('/create');
+    useStore.__set({
+      settlement: { tier: 'Village', name: 'Saltmoor' },
+      canSave: () => true,
+      auth: { tier: 'free' },
+      activeSaveId: 's1',
+      savedSettlements: [{ id: 's1', name: 'Saltmoor', tier: 'Village', access_state: 'active' }],
+      isElevated: undefined,
+    });
+  });
+  afterEach(() => { cleanup(); navigateTo('/'); });
+
+  it('a visitor, an unsaved settlement and a frozen save are never offered the step', () => {
+    useStore.__set({ auth: { tier: 'anon' }, canSave: () => false });
+    render(<PostGenCoach />);
+    expectAbsentWithAnchor(walkLabels(), 'share', 'other', 'a visitor');
+    useStore.__set({ auth: { tier: 'free' }, canSave: () => true, activeSaveId: null });
+    render(<PostGenCoach />);
+    expectAbsentWithAnchor(walkLabels(), 'share', 'other', 'a settlement not saved');
+    useStore.__set({ activeSaveId: 's1', savedSettlements: [{ id: 's1', name: 'Saltmoor', tier: 'Village', access_state: 'inactive_plan' }] });
+    render(<PostGenCoach />);
+    expectAbsentWithAnchor(walkLabels(), 'share', 'other', 'a frozen save');
+  });
+
+  it('a signed-in owner of the saved settlement reads it second; its label is its own action and opens the save\'s own page', () => {
+    render(<PostGenCoach />);
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    const step = screen.getByRole('button', { name: SHARE });
+    expect(step.closest('h3'), 'the label is the step\'s heading').not.toBeNull();
+    expect(step.closest('h3').parentElement.querySelector('p'), 'no sentence stands beside it').toBeNull();
+    fireEvent.click(step);
+    expect(window.location.pathname).toBe('/settlements/s1');
+  });
+});
 
 describe('PostGenCoach — the page of origin (ODQ §934.29)', () => {
   beforeEach(() => {
