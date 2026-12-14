@@ -12,7 +12,7 @@ PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-res
 | list | rows | SEEN | FROM KNOWLEDGE | counted | floor | short of the floor | short of the bar (70) |
 |---|---|---|---|---|---|---|---|
 | highland men | 76 | 17 | 59 | 34 | 53 | 19 | 36 |
-| highland women | 10 | 6 | 4 | 10 | 30 | 20 | 60 |
+| highland women | 31 | 29 | 2 | 31 | 30 | 0 | 39 |
 | Nile men | 3 | 3 | 0 | 3 | 53 | 50 | 67 |
 | Nile women | 5 | 5 | 0 | 5 | 30 | 25 | 65 |
 
@@ -26,17 +26,23 @@ PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-res
   grounds and candidates re-worded); the coast's and the staples' leanings noted (`coast.md`, `STAPLES.md`). The
   articles of (g) appear in none of this folder's files. (c) and (d) are the West's rows.
 
+- STEP 3, THE WOMEN FIRST: the highland women 10 rows to 31 counted (29 SEEN, 2 FROM KNOWLEDGE), the floor met;
+  `highland.md`'s second sitting's section says how. Eight searches.
+
 ## SIGNED BY THE SEAT (N-96), THIS SITTING
 
 - (b) THE FAITH'S HOUSE "Parish church" and its plurals: the five print "Temple" (three of them) or "Prayer hall" (the
   Arabic-inspired); the seat takes "Temple", the word most of the five print and the Latin-inspired too.
+- (b) THE WINDOW (T-2 point 7 (b)) read to admit names of the 17th century written within two centuries of the age's
+  end: five highland women (Walatta Giyorgis, Amata Iyasus, Wald Saala, Ehta Krestos, Ilarya). Without them the women
+  count 26, under the floor by 4. FOR THE CHAIR'S EYE.
 
 ## RESUME PLAN (a successor on another account starts from this file alone)
 
 1. Read COMMON-TWENTIETH.md and START-AFRICA-RESEARCH-2.txt (and by pointer START-AFRICA-RESEARCH-1.txt) on the
    record whole, CHAIR-HANDOFF-TWENTIETH.md's T-2 point 7, T-3 point 1, T-8 point 2 and every newer entry naming this
    seat; then this file whole and the names' files.
-2. THE ORDER LEFT (the start file's): 3 the women first (the highland's to 30 counted, then the Nile's); 4 the place
+2. THE ORDER LEFT (the start file's): 3 the women first (the highland's DONE at 31; the Nile's next); 4 the place
    halves toward 30 and 30; 5 every row FROM KNOWLEDGE searched once, the men first, then the titles and the houses'
    counterparts (none shown: the plain word); 6 the men to the floor; one more try for the Nile's own names; 7 the close.
 3. HOW A ROW IS COUNTED: the table above; `count.py`'s rule is in T-8 point 2 (a): SEEN + min(SEEN, FROM KNOWLEDGE).

@@ -11,7 +11,7 @@ this sitting.
 | list | entered | the bar | short | SEEN | KNOWN |
 |---|---|---|---|---|---|
 | given-m | 76 (AGE 2; FAITH, OWN FORM 74; TRADITIONAL 0) | 70 (77 with the one in ten) | none (one under the overshoot) | 17 | 59 FROM KNOWLEDGE |
-| given-f | 10 (AGE 2; FAITH, OWN FORM 8; TRADITIONAL 0) | 70 | 60 | 6 | 4 FROM KNOWLEDGE |
+| given-f | 31 (AGE 11; FAITH, OWN FORM 20; TRADITIONAL 0), and 1 listed apart | 70 | 39 (THE FLOOR OF 30 IS MET: 31 counted) | 29 | 2 FROM KNOWLEDGE |
 | second | none owed: the second part is the father's given name (`NAMING-RULES.md`) | | | | |
 
 MARKED BY THE CHAIR'S RULING T-2 (16:22 UTC): the column `mark` reads AGE or FAITH, OWN FORM (a name of devotion in the people's own Ge'ez form, the people's courts holding that faith in the age); `held` reads SEEN or FROM KNOWLEDGE. The highland names of the age are overwhelmingly names of devotion. FAMOUS (listed apart, not counted): the kings' own names of one bearer named below under WHAT LEFT.
@@ -35,3 +35,23 @@ form ("daughter of", "handmaid of", "fruit of" before a revered name) are attest
 
 CANDIDATES OF ANOTHER AGE (not entered; a line of the report, rule (1)): "Walatta Petros" (a holy woman, died 1642; her acts
 written 1672), the commonest woman's form of the next age, "daughter of" a saint; "Mentewab" (18th century).
+
+## THE SECOND SITTING'S WOMEN (19:42 UTC on 2026-12-14)
+
+TWENTY-ONE WOMEN'S ROWS ADDED AND FOUR RAISED TO SEEN, by eight searches of this sitting: the consorts and daughters the
+chronicles of Amda Seyon, Zara Yaqob, Lebna Dengel, Sarsa Dengel and Susenyos name; two women of the gospels' donation
+notes; the queen of the acts of Lalibela; two women of the acts of Walatta Petros. Counted by T-8 point 2 (a): 29 SEEN
+and 2 FROM KNOWLEDGE, so 31, at the floor of 30 and one over.
+
+READ AS A CHOICE (N-96 (b), named in STATE): THE WINDOW OF T-2 POINT 7 (b) ("a name written in the age or within two
+centuries after it is a name OF THE AGE") admits five women of the 17th century (the chronicle of Susenyos; the acts of
+Walatta Petros, written 1672). The first sitting held "Walatta Petros" a candidate of another age, before that ruling.
+Without the five the list counts 24 SEEN and 2, so 26, under the floor by 4.
+
+LISTED APART: "Walatta Petros", one famous holy woman's own name. LEFT: "Adal Mangasha", a king's daughter of the 15th
+century, since her name holds a state's name. Most rows are royal women: the age's records name few others, which a
+reader should know when the list prints for a market woman.
+
+THE SOURCES' KIND: the search returned summaries of scholars' studies (the Ethiopian Journal of Social Sciences, the
+journal Aethiopica, the Beta Masaheft persons' index) and of the consorts' and royal genealogies drawn from the
+chronicles; the chronicle is named as the source where the summary named it.
