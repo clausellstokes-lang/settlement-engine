@@ -6,12 +6,13 @@ Seat: FIRST SCREEN 1, a builder of the twentieth chair. Start file
 matched at seating). Rulings that bind it: T-20 point 7 (b); T-21 points 1 and 2 (the owner's word re-aiming unit 1); T-22
 point 4 (the floating list's rule SIGNED) and point 5 (unit 2 WITHDRAWN; unit 3 made last, only if the line holds).
 
-## WHERE THE LANE STANDS (22:21 UTC on 2026-12-14)
+## WHERE THE LANE STANDS (22:40 UTC on 2026-12-14): CLOSED AT THE SEAT'S LINE
 - STEP 1, THE BASE: DONE. The lane made at `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328` (the fifth join's tip).
-- UNIT 1, THE FLOATING PANEL (re-aimed by the owner): BUILT, red first, six plants, in the commit that carries this STATE.
+- UNIT 1, THE FLOATING PANEL (re-aimed by the owner): BUILT, red first, six plants, pushed at `849824bbf57f4ff29c2e6ecb18ae5062ad61deef`.
 - UNIT 2 (a visible "Skip"): WITHDRAWN by T-22 point 5 on this seat's measure. Nothing built.
-- UNIT 4 (the pictures, owed with unit 1's push by T-22 point 4): NEXT.
-- UNIT 3 (the phone measure): last, only if the line holds.
+- UNIT 4 (the pictures, owed by T-22 point 4): DONE, nine pairs under `pictures/` with `OLD-NEW.md`, each looked at: no fault of
+  this unit shown (the dev server's own "flags" button sits over words at the bottom left, old and new alike, in no served page).
+- UNIT 3 (the phone measure): NOT MADE, the seat's line reached (T-22 point 5: last, only if the line holds).
 
 ## THE BASE (21:28 to 21:37 UTC)
 | What | Result |
@@ -102,13 +103,11 @@ free, so the column would need no clearance.
 ## RESUME PLAN (a successor on another account starts here alone)
 1. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md`, the start file, then T-20 point 7 (b), T-21 point 2 and T-22
    points 4 and 5 in `CHAIR-HANDOFF-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`), then any newer entry naming
-   FIRST SCREEN.
+   FIRST SCREEN: the chair's ruling on the two finds of unit 1 (the card's clip; the panel resting shut on every face) is there.
 2. Fetch this lane by name, deepen it, `npm ci`. Base figures above are this tree's (COMMON point 16 (d)).
-3. UNIT 4, THE PICTURES (owed): `npx vite --mode e2e --port 5173` in the background; the faces as in
-   `e2e/frame-floating-panel.spec.js` (the visitor: `/create`, "Forge a town"; the maker: the mock key `settlement_mock_auth`,
-   "Save to Library", `/settlements/<id>`). OLD from the base's five source files (`git show 374158f6:<path>` into place while
-   the server runs, then restored, sha256 compared), NEW from the tip. Pairs at 1366, 1920 and 390: the maker's page at rest and
-   opened, the visitor's draft. One file a pair under `docs/chair/2026-12-14/twentieth/first-screen/pictures/` and `OLD-NEW.md`.
-   Look at each before pushing.
-4. UNIT 3, the phone measure, only if the line holds; by message, building nothing.
-5. Close: this file whole; the line `FIRST SCREEN 1 BUILT <sha>`.
+3. UNIT 3, THE MEASURE THAT BUILDS NOTHING (only if the chair still wants it), by message, one table: as a signed-out visitor at
+   390 wide, the front page, the forging and the town's first page (what is cut off, what overlaps, what cannot be reached by
+   touch); the sign-in step from "Save with a free account"; a second forging and a reroll; the screen at the day's limit and
+   what it tells a person to do. Each fault in a person's words with the file that draws it; nothing cured without the chair's
+   word. The way: `npx vite --mode e2e --port 5173` in the background and a scratch Playwright script outside the repository.
+4. Close: this file whole; the line `FIRST SCREEN 1 BUILT <sha>`.
