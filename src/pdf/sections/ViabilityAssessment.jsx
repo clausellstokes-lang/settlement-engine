@@ -24,7 +24,7 @@ import { tokenCase } from '../../domain/display/labelCase.js';
 import { viabilityVerdict } from '../../domain/display/viabilityVerdict.js';
 import { stripViabilityToken, trimViabilitySummary } from '../../domain/display/viabilityFilter.js';
 import { StateProse } from '../primitives/StateProse.jsx';
-import { houseLabelsInText, institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
+import { houseLabelsInTextShownIn, institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4, CN-5): through the door
 
 const SEVERITY_TONE = {
   critical: 'bad', severe: 'bad', high: 'bad',
@@ -39,11 +39,11 @@ export function ViabilityAssessment({ settlement, narrativeMode, vm, stateProse 
   // critically impaired by siege: Taverns (5-20), …", written at birth by viability.js) is read with
   // each held house's label, as the page's Outlook reads it; the record keeps its bytes.
   const houses = Array.isArray(settlement?.institutions) ? settlement.institutions : [];
-  const housed = (/** @type {unknown} */ t) => (typeof t === 'string' ? houseLabelsInText(t, houses) : t);
+  const housed = (/** @type {unknown} */ t) => (typeof t === 'string' ? houseLabelsInTextShownIn(t, houses, settlement) : t);
   const issues = (v.issues || []).map((iss) => ({
     ...iss,
     description: housed(iss?.description),
-    institution: iss?.institution ? institutionHouseLabel(iss.institution) : iss?.institution,
+    institution: iss?.institution ? institutionHouseLabelShownIn(iss.institution, settlement) : iss?.institution,
   }));
   const warnings = (v.warnings || []).filter(Boolean);
   const violations = v.structuralViolations || [];

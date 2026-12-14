@@ -382,7 +382,7 @@ lines. NAMED, NOT BUILT: a guard that binds a twin only where every literal its 
 
 WAITING ON THE CHAIR'S WORD: the amendment, signed on that table, then built in a commit of its own with a dated note.
 
-## THE WALKERS' AMENDMENT, BUILT (signed as drafted by the chair at 10:40 UTC; ruled on the record as N-29; 10:40 to 10:48 UTC)
+## THE WALKERS' AMENDMENT, BUILT (signed as drafted by the chair at 10:40 UTC; ruled on the record as N-30 point 3, which the chair's message named N-29; 10:40 to 10:48 UTC)
 
 The draft of `walkers-unit/AMENDMENT.diff`, built as drafted, test-side only, the registers untouched and no row added:
 `tests/lint/houseNameBinding.shared.mjs` (new), `presumedThings.shared.mjs`, `presumptionClasses.shared.mjs` and one planted
@@ -402,11 +402,636 @@ monasteries (5-10)'. Nothing is added to a vocabulary or a register for it. WHAT
 a monastery in the registered words (`registeredWords.js`), a religious house whose truth is the church's or the priest's
 atom, so that the monastery's stored name names a thing whose atoms answer its priests.
 
-## RESUME PLAN (NAMES BUILD 3, at the walkers' amendment built, 10:48 UTC; a successor starts here alone)
+## A CORRECTION OF THE AMENDMENT'S NOTES (`03927da1a`)
 
-1. As NAMES BUILD 2's RESUME PLAN point 1, with `prompts/START-NAMES-BUILD-3.txt`. Read the chair's entries newer than
-   N-28 that name this seat or this lane (N-29 rules the walkers' amendment and the twins' test).
-2. The walkers' amendment is BUILT. The joining of the rows' lane is the rows' seat's merge of this lane, one way, at the
-   chair's word; nothing of it is this seat's until the chair says.
-3. NAMES BUILD 2's RESUME PLAN points 2 and 3 (unit 2's batches left, the scan from 25 to nothing pending), then its point
-   4 (unit 4 and the cremation rungs said rung by rung in one message first).
+The record holds the signing as N-30 point 3 (the chair's message had named N-29): the dated notes of the three test files
+and this STATE name N-30 point 3; N-29 point 3 (c) stays named for the twins' test. Comments only.
+
+## UNIT 2, BATCH `src/domain/traditions` (`3d5b8f279`; 10:52 to 11:06 UTC)
+
+`traditionDescription.js :: houseInProse(inst, record)` names a house through the door (`institutionHouseLabelShownIn`),
+handed the record the description is composed for: the house that keeps the rite (`houseFor`) and the house that owns
+it (`ownerFor`), for the owner and the reader alike. Test `tests/domain/traditions/houseNamesTraditionsBatch.test.js` (the
+planted table; six cultures by two audiences by the two sites): red at the base's files 12 of 24, green 24 of 24; a plant
+(the owner's house not handed the record) reds 6, taken out, sha256 equal. The scan 25 to 24. The 50 test files that
+import the changed file or its importers, with the scan and the census: 3 red of 737, each red before the batch too
+(`dossierDeviceCeilings`, `dossierWordsHold`, both on NAMES BUILD 2's base list; `voicePlan` > "a line marked, at the LINE,
+with a card word its house does not hold is refused there", red at the seating base `266092d35a` as well). THE FIELD,
+base `eff5c5af3e` against the batch: 317,618 printed lines, 0 move.
+
+VISIBLE WORDS: in a town of the five or a blend, a tradition's description names its keeping or owning house by the
+door's cell where the table holds one (today only "Druid Circle" to "Grove Circle"); the six and no culture as before.
+
+## UNIT 2, BATCH `src/components/interior` (`673dc1acd`; 11:08 to 11:13 UTC)
+
+`InteriorView.jsx`'s heading and its image's text read `institutionDisplayNameShownIn`, handed the settlement the view is
+handed. Test `tests/components/houseNamesInteriorBatch.test.jsx` (the planted table; the interior's builder stubbed, so the
+heading alone is read): red at the base's file 3 of 6, green 6 of 6; a plant (the settlement not handed) reds 3, taken
+out, sha256 equal. The scan 24 to 23. Every test file that names the view (`interiorLazy`, `settlementMapSurfaceAllowlist`,
+the census, the batch's own): 41 passed, 1 skipped by its own guard (`interiorLazy`, which needs a build). The view has no
+product importer today. THE FIELD, base `eff5c5af3e` against `673dc1acd`: 317,618 printed lines, 0 move.
+
+VISIBLE WORDS: the interior's heading, in a town of the five or a blend, names the house by the door's cell where the
+table holds one; the six and no culture as before.
+
+## N-31 POINT 3 (c), READ (the record at `73da481ba`)
+
+The two sites it names for this unit: "Druid Circle" on the Magic tab is the scan's `PENDING_BEYOND` row
+(`tabs/MagicTab.jsx`, cured where its name is composed, `dossierViewModel.js :: proseHouseName`, in the batch
+`src/domain/display`); "the druid circle" in a goal is a sentence written at birth by `people/goals.js`, which the scan
+names as unit 4's (read at print through the door's twin of `houseLabelsInText`), so it waits for unit 4.
+
+## THE CLOSE (NAMES BUILD 3)
+
+Closed at my line by my own estimate (about 275,000 at the close), built: STEP 1; the walkers' unit (the measure and
+proposal, then the amendment built as signed, N-30 point 3, with the note's correction); unit 2's batches
+`src/domain/traditions` and `src/components/interior`, each pushed with its field proof. The scan stands at 23 pending
+(22 by import, 1 beyond). The base's reds met (each red before this seat's commits, case for case): `whoRunsThisTownDm`
+> "the view model carries `dm` only on the DM layer"; `factLayers.walker` > "READERS"; `voicePlan` > "a line marked, at the
+LINE, with a card word its house does not hold is refused there"; `dossierDeviceCeilings`; `dossierWordsHold`.
+
+## RESUME PLAN (NAMES BUILD 3, written at its close, 11:13 UTC; a successor starts here alone)
+
+1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, the start files
+   (`prompts/START-NAMES-BUILD-2.txt`, `-3.txt`, and the successor's own) on the record, this STATE whole, and every chair
+   entry newer than N-31 that names this seat, the names' lane or the rows' lane. N-30 point 3 signed the walkers'
+   amendment (built); the rows' seat merges this lane one way at the chair's word, and the joining into this lane is this
+   seat's unit only on the chair's word, with the proofs NAMES BUILD 2's FOR THE JOIN names.
+2. UNIT 2 GOES ON, the scan's 23 pending (`tests/domain/display/houseNameCallers.scan.test.js`: 22 by import, 1 beyond),
+   as NAMES BUILD 2's RESUME PLAN point 2 has it (a batch a directory, a test that plants the door's table by a module
+   mock, red at the base's files, a plant, the scan's row out). The patterns of this seat:
+   `tests/domain/traditions/houseNamesTraditionsBatch.test.js` (a leaf's sentence, by audience) and
+   `tests/components/houseNamesInteriorBatch.test.jsx` (a component, its heavy builder stubbed). THE BATCHES LEFT:
+   `src/domain/dossier` (`dossierSearch.js` 306, 319, 320, 443: a search MATCHES the printed name, N-8 point 4 (b), so its
+   names list holds the door's name beside the stored one; `entityLinks.js` 278, 448: a SERVICE's label; read first
+   whether a service's name is a house's, else NAME it with why); `src/domain/display` (`chainHouses.js`,
+   `defenseDisplay.js`, `dossierViewModel.js` 935 with the `PENDING_BEYOND` Magic tab cured there, `impairedListShown.js`
+   (a matcher: name it or move it), `institutionProfile.js`, `institutionSentenceNoun.js`, `validationOnPage.js`);
+   `src/foundry/journalPages.js` (190, 195, 220, 339, 441; its `houseLabelsInText` lines 279 and 477 are unit 4's);
+   `src/pdf/lib` (`headlines.js`, `viewModelBodySlices.js`); `src/pdf/primitives/EntityRef.jsx` (75: it holds no record;
+   a record handed down is a new prop: read its callers first); the print's sections left (`DefenseSecurity`,
+   `EconomicsTrade`, `HistoryFounding`, `Institutions`, `NotableNPCs`, `Services`, `SupplyChainFlow`,
+   `ViabilityAssessment`); `npcComponents.jsx:460` (hand `EntityLink` the record: only its "Go to" label moves).
+3. THE PROOFS AT EACH BATCH, as NAMES BUILD 2's RESUME PLAN point 3; the base's reds above are named. THE FIELD: rebuild
+   the plan of 120 births (42 `sa1r-<size>-<terrain>` over `TERRAINS` with culture south_asian; 24
+   `sa1s-<crisis>-<size>` over famine, under_siege, religious_conversion, plague_onset with culture south_asian; 48
+   `sab-<culture>-<size>-<plains|coastal>` for arabic, east_asian, mesoamerican, steppe; 6 `sab-germanic-<size>` on
+   plains; rows `{ seed, size, crisis, over: { culture, terrainOverride } }`, seed equal to the label); a base worktree
+   OUTSIDE the repository at `eff5c5af3e` with `node_modules` linked; `sab-render.mjs <plan.json> <out> 4` from each; compare
+   each view's lines as multisets. The figure to hold: 317,618 printed lines, 0 move.
+4. Then unit 4 (CN-5, the stored sentences through the door's twin of `houseLabelsInText`: `ViabilityTab.jsx`, the
+   journal's two lines, the goal's "the druid circle" of N-31 point 3 (c) among them), and the South-Asian-inspired
+   cremation rungs said rung by rung in one message first (N-12 point 4 (f)).
+
+# NAMES BUILD 4: STATE (carried on from NAMES BUILD 3's, above)
+
+- **Seat:** NAMES BUILD 4, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the one
+  writer of `lane/names-build-2026-12-13`, seated at `a2945aa8f36c7d3f218ef64646ff9d5fecdd8e07` (read by name, equal to the
+  checkout). Start file `prompts/START-NAMES-BUILD-4.txt` on the record at `77bc57e34e`, its sha256 `6f79d97c...6752b0e`
+  matched; COMMON-NINETEENTH, START-NAMES-BUILD-3, this STATE, N-33, N-32 point 6, N-31 point 3, N-30 point 3, N-12 point 4
+  (f) and N-8 point 4 (b) read.
+
+## STEP 1, THE BASE (11:35 to 11:48 UTC)
+
+`npm ci` exit 0; `typecheck:ratchet` 167, ceiling 167; `typecheck:domain:strict` 1113, ceiling 1113; `lint` 0 errors, 40
+warnings. The predecessors' 18 proof files by name (both walkers, `doorFormsWithheld`, `houseNamesSeam`,
+`churchLinesElsewhere`, `groveCircleSixSurfaces`, the scan at 23, `institutionLabelSeam.census`, `whoRunsThisTownDm`, the
+nine batch tests): 273 of 274, the one red the base's (`whoRunsThisTownDm` > "the view model carries `dm` only on the DM
+layer"). The base's other named reds, one case each, red as the STATE names them: `factLayers.walker` > "READERS",
+`voicePlan`, `dossierDeviceCeilings`, `dossierWordsHold`. THE FIELD (the plan rebuilt as NAMES BUILD 3's RESUME PLAN point
+3 has it), base `eff5c5af3e` against `a2945aa8f3`: 317,618 printed lines, 0 move.
+
+THE BASE'S REDS MET SINCE (each red at the seating head `a2945aa8f3` too, case for case, by a run on a worktree there):
+`close7SickCare` and `dailyLifeOffice` > "(e) the door: ... the eager first-paint graph ..."; `newsHeadlineContract.walker`
+("introductions drifted: expected 421, got 413"); `pdfCureChainVenture` (pdfcure-city-16's Salt works); and in batch (a)'s
+wide run, 15 cases in 10 files, the same 15 at the seating head: `printedTradeListsRoute`, `bar2ServicesRows`,
+`crisisStoppedRows`, `dossierPhoneFloorAllViews`, `publicProseEquality`, `dossierDeviceCeilings`, `proseNumerics`,
+`ruinFilterRoster.walker`, `pdfCureChainVenture`, `dossierWordsHold`.
+
+## UNIT 2, BATCH `src/domain/display` (a) (12:00 to 12:25 UTC)
+
+`chainHouses.js :: chainHousesOf` names each house of a chain card, and the abandoned venture with its mark, through the
+door (`institutionHouseLabelShownIn`), handed the card's town (`onCard.town`, which the Services and supply-chain pages
+already hand it); without a town, the label as before. `institutionSentenceNoun.js` takes an optional record and reads
+`institutionDisplayNameShownIn`; handed none, as before. Test `tests/domain/display/houseNamesDisplayBatchA.test.js` (the
+planted table, and the venture planted by a module mock): red at the seating head's files 9 of 19, green 19 of 19; a
+plant (the card's house not handed the town) reds 3, taken out, sha256 equal (`0d424982...cb5243a`). The scan 23 to 22.
+
+TAKEN BACK, FOR THE OWNER'S SIGNING: `institutionProfile.js`'s heading through the door reds the exact pin
+`tests/domain/display/institutionProfile.test.js` > "village: every profile is well-formed" (`expect(p.name).toBe(
+institutionHouseLabel(inst))`; its village draws a culture of the five, "Grove Circle" against "Druid Circle"). The move
+is taken back (the file's sha256 equal to the committed blob, `c176178f...dd2105`); the file stays PENDING.
+
+FOUND BEYOND THE SEAM, joined to `PENDING_BEYOND` and named to the chair (my message of 11:48 UTC): `src/domain/dailyLife.js
+:: sayDeclared` says a daily life line's `{house}` through `institutionSentenceNoun` without the record (the Daily Life
+tab; it imports no seam). NAMED, NOT HANDED: the world pulse's power-move lines (`worldPulse/factionCompetition.js`) call
+the noun with no record: they are written as the world moves, not at print.
+
+PROOFS: the 86 test files that import a changed file or its importers, with the scan and the census, ran on the cure with
+the profile still moved: 4 red files, each the base's (above), and the profile's pin (taken back; its file then 68 of 68
+with the batch's test, the scan, the census and the noun's own test). The chain card's 119 importer and neighbour files: 15
+red cases, the same 15 at the seating head. Typechecks 167 and 1113 (a typing line added for the card's town, after which
+the batch test, its plant and the 119 files ran again). THE FIELD, base `eff5c5af3e` against the batch's cure: 317,618
+printed lines, 0 move.
+
+VISIBLE WORDS: a chain card's houses (the Services and supply-chain pages, the card's town handed) and a sentence noun
+handed a record, in a town of the five or a blend, name a house by the door's cell where the table holds one (today only
+"Druid Circle" to "Grove Circle"); the six and no culture as before.
+
+## UNIT 2, BATCH `src/domain/display` (b): THE MAGIC TAB'S SUPPLIER (12:30 to 12:48 UTC)
+
+`dossierViewModel.js :: proseHouseName(house, record)` names a supplying house through the door
+(`institutionDisplayNameShownIn`, the bracket struck as before), handed the record `deriveMagicSupplyView` is handed: the
+houses named, and the houses named with their stop (`stoppedSupplyOf`). Every edit stands on its own line: the file's lines
+are cited elsewhere and none moves (1006 lines before and after). This cures the scan's row beyond the seam,
+`tabs/MagicTab.jsx` ("supplied by Druid Circle", N-31 point 3 (c)), where its name is composed; the row comes out with the
+view model's own. Test `tests/domain/display/houseNamesDisplayBatchB.test.js` (the planted table; the reliance, the
+supplying houses and a house's stop planted by module mocks): red at the seating head's files 6 of 12, green 12 of 12; a
+plant (the supplier's houses not handed the record) reds 3, taken out, sha256 equal (`448dea82...70792190`). The scan 22 to
+20. THE 77 test files that import or name the view model, the Magic tab or `magicMeasuresApart`, with the scan and the
+census: 12 red cases in 10 files, the same 12 at the pushed head `680b27e30a`, and the five files not met before
+(`vendorPdfLazy`, `displayEconStoresFacetTimber`, `magicMeasuresApart`, `phoneChromeFloor.census`, `voiceMechanics` 2) red
+at the seating head `a2945aa8f3` too. Typechecks 167 and 1113.
+
+THE FIELD, base `eff5c5af3e` against the batch: of 317,618 printed lines, ONE MOVES, in one Steppe-inspired town, the site
+ruled: `sab-steppe-village-coastal`, Magic, "Reliance on magic: Relied upon · for food (grove provision) · supplied by Druid
+Circle" to "... supplied by Grove Circle". No other line moves. No golden holds the old line (searched by its words).
+
+VISIBLE WORDS: the Magic tab's reliance line, in a town of the five or a blend, names its supplying house by the door's
+cell where the table holds one (today only "Druid Circle" to "Grove Circle"); the six and no culture as before.
+
+## UNIT 2, BATCH `src/domain/display` (c): THE HEALER'S HOUSE; THE SIEGE LIST'S MATCHER NAMED (12:53 to 13:04 UTC)
+
+`defenseDisplay.js :: healerLabel(name, record)` names the Medical Readiness row's healer's house through the door
+(`institutionDisplayNameShownIn`, the count band struck as before), handed the record `deriveSupportingCapabilities` is
+handed (the Defense tab, the print's defence chapter). Every edit on its own line (1017 lines before and after; the file's
+lines are cited elsewhere). NAMED, NOT MOVED (N-33 point 3 (d)): `impairedListShown.js` line 42 is a MATCHER: it finds a
+roster house by the name the stored siege line (`viability.js`, written at birth) carries, and the names it prints are that
+stored sentence's, read at print by unit 4 (CN-5). UNIT 4 MUST KEEP: where the door's twin rewrites that stored line, the
+matcher still finds its houses (it matches the stored name and the display name today; a twin applied before it would
+want the door's name too). Test `tests/domain/display/houseNamesDisplayBatchC.test.js` (the planted table; the defence
+facts planted): red at the pushed head's file 3 of 6 (`defenseDisplay.js` equal at `680b27e30a` and `bba16b2c9e`), green 6
+of 6, with the scan and the census 45 of 45; a plant (the healer's house not handed the record) reds 3, taken out, sha256
+equal (`17394fb0...8f18fc759`). The scan 20 to 18. The 95 test files that name the defence display, the supporting rows or
+the siege list: 6 red cases, the same 6 at the pushed head `bba16b2c9e` (`bar3Defecon2Lines`, `threatRowsTrueUnderBand`,
+`factLayers.walker` READERS with its diff equal line for line, `ruinFilterRoster.walker` 2, `playerFilesAtRest` (f)).
+Typechecks 167 and 1113. THE FIELD, base `eff5c5af3e` against the batch: the one ruled line of batch (b) and no other.
+
+VISIBLE WORDS: the Defense tab's Medical Readiness note, in a town of the five or a blend, names the healer's house by the
+door's cell where the table holds one; the six and no culture as before.
+
+## UNIT 2, BATCH `src/domain/display` (d): THE GAP LINES AND THE DESK'S FULL ROW (13:08 to 13:28 UTC)
+
+`validationOnPage.js`: `houseWords(inst, record)` (the Resources tab's gap lines "No <good> reaches the <house>.", "The <house>
+is worked out ...", and the failed venture's line through `ventureLine(v, inst, record)`), `proseHouseName(inst, record)`
+(the Economy desk's full row, `exploitationForDesk`) and the missing houses of a half-way line ("... no <house> finishes
+it.") name a house through the door (`institutionDisplayNameShownIn`), each handed the record `resourceGapLines` or
+`exploitationForDesk` is handed. Every edit on its own line (679 lines before and after). The page's mark reads only the
+good of "No <good> reaches ..." (`crisisStoppedRow.js :: housesShortOfInput`), never the house. Test
+`tests/domain/display/houseNamesDisplayBatchD.test.js` (the planted table; the failed venture and the export planted by
+module mocks): red at the pushed head's file 9 of 18 (each red the door's assertion, every arm printing its line), green 18
+of 18, with the scan and the census 57 of 57; a plant (the missing house not handed the record) reds 3, taken out, sha256
+equal (`e29d3298...77638bd91`). The scan 18 to 17. The 74 test files that name the page's validation reader, its gap and
+desk readers or the mark's reader: 9 red cases, the same 9 at the pushed head `0a775eb54e` (`factHomesLazy` (a) and (b),
+their bodies equal line for line; `crisisStoppedRows` 2; `birthKindsLaw`; `faultsBirth` FR21 (3); `bar4ScenePresumption`
+MU1; `ruinFilterRoster.walker` 2). Typechecks 167 and 1113. THE FIELD, base `eff5c5af3e` against the batch: batch (b)'s one
+ruled line and no other.
+
+VISIBLE WORDS: the Resources tab's gap lines and the Economy desk's full row, in a town of the five or a blend, name a house
+by the door's cell where the table holds one; the six and no culture as before.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES BUILD 4)
+
+On the record at `68aaa6265`, read at 13:28 UTC: N-34 point 1 (e) (a red case said to be this lane's to cure) CORRECTED by
+N-35 point 2: a base red, cured where its cause was made; this seat does nothing about it. N-35 point 3 (b): the daily life
+site is the right reading, handed the record in a batch of its own. THE PROFILE'S PIN IS SIGNED (the chair's message of
+12:39 UTC, on the record as point 5 of a later entry): the heading built in a commit of its own, red first on the old pin,
+the field's moved lines counted by culture, nothing outside the five's towns and the blends moving. Batches (a), (b) and
+(c) accepted. "the druid circle" in a goal stays this seat's unit 4 (N-31 point 3 (c), read again).
+
+## FOR THE OWNER'S SIGNING (NAMES BUILD 4)
+
+THE PROFILE'S PIN: ITS FIRST LINE SIGNED, ITS SECOND NOT; NOTHING BUILT (13:31 UTC). With the heading through the door, the
+signed line moved as signed is green, and the SAME CASE reds on its next line, the echo (line 56), which the signing did
+not name: in the village (a culture of the five) "Druid Circle" has no bracket and no seam mapping, so the echo expects
+the stored name and the card prints "Grove Circle". Red first on the old pin: 1 of 8; with the signed line moved: still 1 of
+8, on the echo. The heading and the pin are TAKEN BACK (both files' sha256 equal to the committed blobs, `c176178f...` and
+`c72c2df0...`); the file stays PENDING. ASKED OF THE CHAIR, both lines together:
+
+| holder | old | new | why |
+|---|---|---|---|
+| `tests/domain/display/institutionProfile.test.js` > "<label>: every profile is well-formed and oneLiner is authored-or-null", line 53 (SIGNED, 12:39 UTC) | `expect(p.name).toBe(institutionHouseLabel(inst))` | `expect(p.name).toBe(institutionHouseLabelShownIn(inst, settlement))` | the card's heading reads the door, handed the settlement the card is handed |
+| the same case, line 56, the echo (NOT SIGNED) | `if (institutionHouseLabel(inst.name) === inst.name) expect(p.name).toBe(inst.name);` | `if (institutionHouseLabelShownIn(inst.name, settlement) === inst.name) expect(p.name).toBe(inst.name);` | the echo's property kept: a name the door prints as stored still echoes exactly; a name the door renames is held by the line above |
+
+## THE CLOSE (NAMES BUILD 4)
+
+Closed at my line by my own estimate (about 320,000 at the close), built and pushed: STEP 1; unit 2's batches
+`src/domain/display` (a), (b), (c) and (d), each with its field proof (the field: one line of 317,618 moves, the ruled
+Magic tab site, in one Steppe-inspired town). The scan stands at 17 pending (16 by import, 1 beyond: `dailyLife.js`). The
+profile's heading waits on the second line of its pin (above). The base's reds met are listed in STEP 1 and in each
+batch, each red at the head before it, case for case.
+
+## RESUME PLAN (NAMES BUILD 4, written at its close, 13:32 UTC; a successor starts here alone)
+
+1. From the repository root on this branch: `npm ci`. Read COMMON-NINETEENTH, the start files (`prompts/START-NAMES-BUILD-3.txt`,
+   `-4.txt`, and the successor's own) on the record, this STATE whole, and every chair entry newer than the one that
+   signed the profile's pin (point 5 of the entry after N-36) that names this seat or the names' lane. FIRST, IF THE CHAIR
+   HAS SIGNED THE ECHO (FOR THE OWNER'S SIGNING, above): build the profile's heading in a commit of its own: in
+   `institutionProfile.js` the import of `institutionHouseLabelShownIn` from `./institutionDisplayNameShown.js` and `name:
+   institutionHouseLabelShownIn(inst, settlement) || name`; both pin lines moved with one dated note; red first on the old
+   pin (1 of 8), green 8 of 8, a plant (the heading handed `{}`) reds 1, taken out, sha256 equal; the scan's row out (17
+   to 16); the importers (`InstitutionCard`, `InstitutionLink` and every test that names them); the field counted by
+   culture, nothing outside the five's towns and the blends moving.
+2. UNIT 2 GOES ON, the scan's pending (`tests/domain/display/houseNameCallers.scan.test.js`), as NAMES BUILD 2's RESUME
+   PLAN point 2 has it, a test per batch that plants the door's table by a module mock and the batch's other inputs by
+   module mocks reading fields of the made record (this seat's four tests, `houseNamesDisplayBatchA` to `D`, are the
+   pattern), red at the pushed head's files (a worktree OUTSIDE the repository at the head, `node_modules` linked, the
+   test copied in, run, removed), a plant, the scan's row out. A FILE WHOSE LINES ARE CITED ELSEWHERE (its imports at the
+   foot "so no cited line moves": `dossierViewModel.js`, `defenseDisplay.js`) is edited line for line, its line count
+   equal. THE BATCHES LEFT: `src/domain/dailyLife.js :: sayDeclared` (the row beyond the seam: hand
+   `institutionSentenceNoun(label, s)` the record at its ten callers, each with `s` in scope; N-35 point 3 (b) orders it
+   a batch of its own); `src/domain/dossier` (`dossierSearch.js` 306, 319, 320, 443: a search MATCHES the printed name,
+   N-8 point 4 (b), so its list holds the door's name beside the stored one; `entityLinks.js` 278, 448: a service's
+   label, read first whether it is a house's name, else NAMED with why); `src/foundry/journalPages.js` (190, 195, 220,
+   339, 441; its `houseLabelsInText` lines 279 and 477 are unit 4's); `src/pdf/lib` (`headlines.js`,
+   `viewModelBodySlices.js`); `src/pdf/primitives/EntityRef.jsx` (it holds no record: read its callers first); the
+   print's sections (`DefenseSecurity`, `EconomicsTrade` (its two `chainHousesOf` calls hand no town), `HistoryFounding`,
+   `Institutions`, `NotableNPCs`, `Services`, `SupplyChainFlow`, `ViabilityAssessment`); `npcComponents.jsx:460` (hand
+   `EntityLink` the record: only its "Go to" label moves). `tabs/ViabilityTab.jsx` is unit 4's.
+3. THE PROOFS AT EACH BATCH: the batch's test, the scan, `institutionLabelSeam.census`, every test file that imports or
+   names a changed file, each red run again at the pushed head and compared case by case (a walker or census that lists
+   files or lines, `factLayers.walker` and `factHomesLazy` among them, compared by its body line for line); typechecks 167
+   and 1113. THE FIELD: the plan of 120 births as NAMES BUILD 3's RESUME PLAN point 3 has it (seed equal to the label;
+   `sa1s` rows carry no terrain); a base worktree OUTSIDE the repository at `eff5c5af3e`; `sab-render.mjs <plan.json>
+   <out> 4` from each (about three minutes); every view's lines compared as multisets. The figure to hold: 317,618 printed
+   lines, ONE moved (the Magic tab's supplier in `sab-steppe-village-coastal`, "Druid Circle" to "Grove Circle"), and any
+   other moved line named by its site.
+4. Then unit 4 (CN-5, the stored sentences through the door's twin of `houseLabelsInText`: `ViabilityTab.jsx`, the
+   journal's two lines, the goal's "the druid circle" (N-31 point 3 (c)); KEEP the siege list's matcher,
+   `impairedListShown.js`, finding its houses where a twin rewrites that stored line), and the South-Asian-inspired
+   cremation rungs said rung by rung in one message first (N-12 point 4 (f)). The joining only on the chair's word.
+
+# NAMES BUILD 5: STATE (carried on from NAMES BUILD 4's, above)
+
+- **Seat:** NAMES BUILD 5, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the one
+  writer of `lane/names-build-2026-12-13`, seated at `3095084983d2cf363af682b059ac6772015e2797` (read by name, equal to the
+  checkout; deepened). Start file `prompts/START-NAMES-BUILD-5.txt` on the record at `fbbb84ceef63`, its sha256
+  `63f9fbb5...07a0` matched; COMMON-NINETEENTH, START-NAMES-BUILD-4, this STATE, N-38 point 5, N-39 point 3 (e), N-40
+  points 6 and 7 (e) and N-41 read. N-41 is the newest entry on the record at seating.
+
+## STEP 1, THE BASE (13:58 to 14:13 UTC; my message to the chair said "14:04 to 14:20", a label written without the clock)
+
+`npm ci` exit 0; `typecheck:ratchet` 167, ceiling 167; `typecheck:domain:strict` 1113, ceiling 1113; `lint` 0 errors, 40
+warnings. The 22 proof files by name (both walkers, `doorFormsWithheld`, `houseNamesSeam`, `churchLinesElsewhere`,
+`groveCircleSixSurfaces`, the scan at 17, `institutionLabelSeam.census`, `whoRunsThisTownDm`, the thirteen batch tests):
+328 of 329, the one red the base's (`whoRunsThisTownDm` > "the view model carries `dm` only on the DM layer"). The base's
+other named reds, one case each, red as this STATE names them: `factLayers.walker` READERS, `voicePlan`,
+`dossierDeviceCeilings`, `dossierWordsHold`, `close7SickCare` (e), `dailyLifeOffice` (e), `newsHeadlineContract.walker`,
+`pdfCureChainVenture`. THE FIELD (the plan of 120 births rebuilt as NAMES BUILD 3's RESUME PLAN point 3 has it), base
+`eff5c5af3e` against `3095084983`: 317,618 printed lines, ONE moved, batch (b)'s ruled line, and no other.
+
+## THE HEADING THROUGH THE DOOR, BOTH PIN LINES SIGNED (N-38 point 5, N-41 point 5 (b); 14:13 to 14:30 UTC)
+
+`institutionProfile.js :: deriveInstitutionProfile` names the card's heading through the door
+(`institutionHouseLabelShownIn(inst, settlement)`), handed the settlement the card is handed; the file's one seam import
+now reads the seam through the door (its line count equal, 283). The pin in `tests/domain/display/institutionProfile.test.js`
+moved as signed, both lines (53 and the echo), with one dated note, and its import with them; nothing else of that file.
+RED FIRST on the old pin: 1 of 8 (village); GREEN 8 of 8; a plant (the heading handed `{}`) reds 1 (village), taken out,
+sha256 equal (`433b003e...3088945c`). The scan 17 to 16. THE 26 test files that name the profile, `InstitutionCard` or
+`InstitutionLink`, with the scan: 10 red cases in 6 files, the same 10 at the seating head `3095084983` by a run on a
+worktree there, the failure bodies equal line for line (`dossierPhoneFloorAllViews` 2, `phoneChromeFloor.census`,
+`voiceMechanics` 2, `deepCraftKillList` 2, `ruinFilterRoster.walker` 2, `generatorGoldenMaster`). Typechecks 167 and 1113.
+THE FIELD, base `eff5c5af3e` against the heading: batch (b)'s one ruled line and no other (the census walk opens no
+institution card; the move is held by the signed pin).
+
+VISIBLE WORDS: the institution card's heading, in a town of the five or a blend, names the house by the door's cell where
+the table holds one (today only "Druid Circle" to "Grove Circle"); a culture with no cell prints as today.
+
+## UNIT 2, THE DAILY LIFE BATCH (N-35 point 3 (b); 14:33 to 14:50 UTC)
+
+`dailyLife.js :: sayDeclared(pick, house, refs, record)` says each `{house}` of a picked line through the sentence noun
+handed the record (`institutionSentenceNoun(label, record)`, which reads the door since batch (a)); its ten callers hand
+it `s`, the record the slot is derived for (the Daily Life tab and the print's daily life page). Every edit on its own
+line (1156 lines before and after). The references' labels (`refs`) keep the stored name: they are link targets, not
+printed. Test `tests/domain/houseNamesDailyLifeBatch.test.js` (the door's table planted; every daily life pool planted as
+one line naming the town's inn, by a module mock of `filterDeclared` for the surface `dailyLife` alone; a town born once
+and read as six cultures): red at the pushed head's file (`dailyLife.js` sha256 equal to `d6120f565a`'s) 3 of 7, green 7
+of 7; a plant (the noun handed no record) reds 3, taken out, sha256 equal (`850f6772...1fb3a354`). The scan's row beyond
+the seam comes out: 16 to 15 (15 by import, 0 beyond). The 108 test files that name the daily life reader, its six
+importers or the noun, with the scan and the census: 32 red cases in 17 files, the same 32 at the pushed head by a run on
+a worktree there, the failure bodies equal line for line but one: `aiGroundingBundle.freshness` (red at the head too, the
+bundle stale) receives another live hash, because `dailyLife.js` is one of the bundle's inputs (FOR THE JOIN, below). No
+bundle is rebuilt. Typechecks 167 and 1113. THE FIELD, base `eff5c5af3e` against the batch: batch (b)'s one ruled line and
+no other.
+
+VISIBLE WORDS: a daily life line that names a house ("the <house>"), in a town of the five or a blend, names it by the
+door's cell where the table holds one; a culture with no cell prints as today.
+
+## UNIT 2, BATCH `src/domain/dossier` (14:56 to 15:09 UTC)
+
+`dossierSearch.js :: enumerateDossierObjects`: a search MATCHES the printed name (N-8 point 4 (b)), so where it lists a
+house's name it holds the door's name first, beside the display and stored names: a service row's host house (line 320)
+and a worked chain's processing houses (line 443), each through `houseNameShownIn` on the record the search is handed,
+as the institution's own entry already did (line 305). Lines 306 and 319 are a SERVICE's own name, no house's, and stay
+(a note on each line). Every edit on its own line (597 lines before and after; line 329 is cited elsewhere).
+`entityLinks.js` is NAMED, NOT MOVED (N-33 point 3 (d)): its two sites (`readCurrentName`, the services' link targets)
+label a SERVICE. A FIND, sent to the chair: two service names equal house stored names ("Weekly market", offered by the
+Market square; "Black market bazaar", offered by the Underground city); the door's table holds neither today, and the
+service of that name keeps its label when a row renames the house. Test
+`tests/domain/dossier/houseNamesDossierBatch.test.js` (the planted table; a made town with two houses, two services and
+one worked chain): red at the pushed head's file (sha256 equal to `b6df67e895`'s, run on a worktree there) 6 of 18, green
+18 of 18; a plant (the chain's houses not handed the record) reds 3, taken out, sha256 equal (`da0f4545...236c6186`). The
+scan 15 to 13 (one moved, one named). The 20 test files that name the search, its two importers or the scan and census:
+4 red cases in 3 files, the same 4 at the pushed head, the bodies equal line for line (`publicProseEquality`,
+`ruinFilterRoster.walker` 2, `safetyReaderBytes`). Typechecks 167 and 1113. THE FIELD, base `eff5c5af3e` against the
+batch: batch (b)'s one ruled line and no other (the search prints nothing).
+
+VISIBLE WORDS: none printed. The dossier's search finds a service by its host house's name as printed, and a worked chain
+by its houses' names as printed, in a town of the five or a blend; the stored names still find them.
+
+## UNIT 2, BATCH `src/foundry/journalPages.js` (15:10 to 15:31 UTC)
+
+The Foundry journal names a house through the door, each site handed the record the journal is built for and nothing
+else: the crisis page's cast and levers (`crisisJournalPage(settlement)`), a notable NPC's house (`notableNpcPage(n,
+record)`, handed `settlement` by its caller), the institutions page's rows (`institutionsPage(vm, settlement)`), and the
+defence page's armed forces (`defensePage(vm, settlement = vm.raw)`, handed `settlement` by its caller), each through
+`institutionHouseLabelShownIn`. FOUND BEYOND THE SEAM, CURED IN THE BATCH (named to the chair): the defence page's
+criminal operations printed each house's STORED name raw (`o.name`, from `criminalInstitutions`), as the Defense tab's did
+before NAMES BUILD 2's batch (c); they read `institutionStoredNameShownIn(o.name, settlement)`. The file's one seam import
+reads the seam through the door; its two `houseLabelsInText` lines (279, 477) are unit 4's, untouched. Every edit on its
+own line (641 lines before and after; the file's imports at its foot keep its lines). Test
+`tests/foundry/houseNamesJournalBatch.test.js` (the planted table; one city under siege born once and read as six
+cultures; the crisis page's cast planted with one house row by a module mock of `composeCrisisPage`, since that city's
+cast names people alone): red at the pushed head's file (sha256 equal to `1c221ddec4`'s, run on a worktree there) 6 of 13,
+green 13 of 13; a plant (the criminal operations not handed the record) reds 3, taken out, sha256 equal
+(`4dd8195b...e70ebac1`). The scan 13 to 12. The 100 test files that name the journal, its importer (`moduleBuilder.js`)
+or the scan and census: 15 red cases in 6 files, the same 15 at the pushed head, the failure bodies equal as sets
+(`voiceMechanics` 2, `foundryWorldModule`, `writerReach.walker` 9, `pdfCureChainVenture`, `whoRunsThisTownDm` (the base's
+one), `safetyReaderBytes`). Typechecks 167 and 1113. THE FIELD, base `eff5c5af3e` against the batch: batch (b)'s one ruled line and no other (the
+journal is not in the census walk; the moves are held by the batch's test).
+
+VISIBLE WORDS: the Foundry journal's crisis cast and levers, a notable NPC's "House", the institutions page's rows, the
+defence page's armed forces and its criminal operations, in a town of the five or a blend, name a house by the door's
+cell where the table holds one; a culture with no cell prints as today.
+
+## FOR THE JOIN (NAMES BUILD 5)
+
+- `tests/edgeFunctions/aiGroundingBundle.freshness.test.js` is red at this seat's seating head (the bundle stale, the
+  base's); the daily life batch moves its live hash again (`5c069e67970a7ecf` at `d6120f565a`, `92d94bb2182b7dd1` after),
+  the stored `75588c2bee4c0f74` unmoved. The bundle is the joiner's to rebuild, never a lane's (COMMON point 1).
+- Changed print sites: `src/domain/display/institutionProfile.js` (the card's heading), `src/domain/dailyLife.js`
+  (`sayDeclared` takes the record), `src/domain/dossier/dossierSearch.js` (the search's lists),
+  `src/foundry/journalPages.js` (`notableNpcPage` and `defensePage` take the record).
+- Both lanes edit `tests/domain/display/houseNameCallers.scan.test.js`: this lane its `PENDING` list, `PENDING_BEYOND`
+  and `PENDING_FIGURE` (lines 50 to 77 at this seat's close), and one row of its `NAMED` list (`entityLinks.js`).
+- THE SHIPPED TABLE: no test of this seat reads the shipped table and says a town of the six prints as stored (N-41
+  (d)); every batch test plants its own table, and the heading's pin reads the door on both its lines.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES BUILD 5)
+
+On the record at `0c3e7daa9c5d`: N-42 (rules nothing for this seat); N-43 point 1 (d) (this seat's base recorded); N-44
+point 1 (e) (the heading, `d6120f565a40`, ACCEPTED). On the record at `bd6e1bb872d3`, read at the close: N-45 point 5
+(A SERVICE'S LABEL IS NO HOUSE'S NAME: the two services print as stored and pass through no door of the houses' names,
+ACCEPTED; the services' labels are a list no reader has read for the cultures, NAMED, NOT BUILT); N-45 point 3 (b) (a
+successor takes this RESUME PLAN as its order; one message a unit; one line a commit, which asks nothing; a STOP only
+where the plan or the brief names one); N-45 point 1 (a) (the houses' names through one door are sixth in the owner's
+order). None rules a unit of this seat's.
+
+## THE CLOSE (NAMES BUILD 5)
+
+Closed before my line by my own estimate (about 315,000 at the close; the next batch would cross 350,000), built and
+pushed: STEP 1; the heading through the door with both signed pin lines; unit 2's daily life batch, `src/domain/dossier`
+and the journal (`src/foundry/journalPages.js`), each with its field proof. The scan stands at 12 pending (12 by import,
+0 beyond). The field: one line of 317,618 moves, batch (b)'s ruled Magic tab site. The base's reds met are named in STEP 1
+and in each batch, each red at the head before it, case for case.
+
+## RESUME PLAN (NAMES BUILD 5, written at its close; a successor starts here alone)
+
+1. From the repository root on this branch: deepen a shallow checkout; `npm ci`. Read COMMON-NINETEENTH, the start files
+   (`prompts/START-NAMES-BUILD-4.txt`, `-5.txt`, and the successor's own) on the record, this STATE whole, and every chair
+   entry newer than N-44 that names this seat or the names' lane. Nothing waits on a signing.
+2. UNIT 2 GOES ON, the scan's 12 pending (`tests/domain/display/houseNameCallers.scan.test.js`), as NAMES BUILD 2's RESUME
+   PLAN point 2 has it: a batch a directory, a test that plants the door's table by a module mock (and the batch's other
+   inputs by module mocks, or one town born once and read as six cultures: this seat's `houseNamesDailyLifeBatch`,
+   `houseNamesDossierBatch` and `houseNamesJournalBatch` are the pattern), red at the pushed head's files (a worktree
+   OUTSIDE the repository at the head, `node_modules` linked, the test copied in, run, removed), a plant, the scan's row
+   out. A file whose lines are cited elsewhere is edited line for line, its line count equal. THE BATCHES LEFT:
+   `src/pdf/lib` (`headlines.js`, `viewModelBodySlices.js`: its `criminalOps` at line 183 carries the stored names the
+   print's defence chapter prints); `src/pdf/primitives/EntityRef.jsx` (it holds no record: read its callers first); the
+   print's sections (`DefenseSecurity` (read its criminal operations: a stored name printed raw is cured by
+   `institutionStoredNameShownIn`, as the journal's was), `EconomicsTrade` (its two `chainHousesOf` calls hand no town),
+   `HistoryFounding`, `Institutions`, `NotableNPCs`, `Services`, `SupplyChainFlow`, `ViabilityAssessment`);
+   `npcComponents.jsx:460` (hand `EntityLink` the record: only its "Go to" label moves). `tabs/ViabilityTab.jsx` is unit
+   4's. A SERVICE's own name is no house's (`entityLinks.js`, named): read a site's name first.
+3. THE PROOFS AT EACH BATCH: the batch's test, the scan, `institutionLabelSeam.census`, every test file that imports or
+   names a changed file (or its importers), each red run again at the pushed head and compared case by case, the failure
+   bodies as sets (a stale edge bundle's live hash moves when its input moves: name it FOR THE JOIN, never rebuild);
+   typechecks 167 and 1113. THE FIELD: the plan of 120 births as NAMES BUILD 3's RESUME PLAN point 3 has it (seed equal to
+   the label; `sa1s` rows carry no terrain; `crisis: null` where none); a base worktree OUTSIDE the repository at
+   `eff5c5af3e`; `sab-render.mjs <plan.json> <out> 4` from each (about four minutes); every view's lines compared as
+   multisets. The figure to hold: 317,618 printed lines, ONE moved (the Magic tab's supplier in
+   `sab-steppe-village-coastal`, "Druid Circle" to "Grove Circle"), and any other moved line named by its site.
+4. Then unit 4 (CN-5, the stored sentences through the door's twin of `houseLabelsInText`: `ViabilityTab.jsx`, the
+   journal's two lines (279, 477), the goal's "the druid circle" (N-31 point 3 (c), N-39 point 3 (e)); KEEP the siege
+   list's matcher, `impairedListShown.js`, finding its houses where a twin rewrites that stored line), and the
+   South-Asian-inspired cremation rungs said rung by rung in one message first (N-12 point 4 (f)). The joining only on
+   the chair's word, with the proofs NAMES BUILD 2's FOR THE JOIN names; this seat's FOR THE JOIN adds the stale bundle.
+
+# NAMES BUILD 6: STATE (carried on from NAMES BUILD 5's, above)
+
+- **Seat:** NAMES BUILD 6, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the one
+  writer of `lane/names-build-2026-12-13`, seated at `d09f569df016c1255dfb75d3329c969c99cd8779` (read by name, equal to the
+  checkout). Start file `prompts/START-NAMES-BUILD-6.txt` on the record at `0f736cca0e1b`, its sha256 `1e4aaed8...cc819`
+  matched; COMMON-NINETEENTH, START-NAMES-BUILD-5, this STATE, N-77 points 1 and 2, N-45 point 5 and N-110 point 8 read.
+  N-112 was not on the record at seating (no stop, by the seating message).
+
+## STEP 1, THE BASE (03:41 to 03:45 UTC)
+
+`npm ci` exit 0; `typecheck:ratchet` 167, ceiling 167; `typecheck:domain:strict` 1113, ceiling 1113; `lint` 0 errors, 40
+warnings. The scan: 12 pending, by file: `tabs/ViabilityTab.jsx`; `src/pdf/lib/headlines.js`, `viewModelBodySlices.js`;
+`src/pdf/primitives/EntityRef.jsx`; `src/pdf/sections/` `DefenseSecurity`, `EconomicsTrade`, `HistoryFounding`,
+`Institutions`, `NotableNPCs`, `Services`, `SupplyChainFlow`, `ViabilityAssessment`. The base's other figures are NAMES
+BUILD 5's, taken as mine (N-96 (d)).
+
+## UNIT 2, BATCH `src/pdf/sections` (b) (03:45 to 03:57 UTC)
+
+The print's defence chapter names a force's house (`institutionDisplayNameShownIn`) and a criminal operation's house
+(`institutionHouseLabelShownIn`) through the door, handed the chapter's record; the Services chapter's pill for a service
+with no name of its own names its house through the door (`svcLabel(svc, town)`), the service's own name kept as stored (N-45
+point 5). Every edit on its own line (385 and 336 lines before and after). ROWS OUT WITHOUT A MOVE: `Institutions.jsx`
+(the card title reads the door since SOUTH ASIAN BUILD 1; its other seam reads are keys and, at line 291, a SERVICE's own
+label) and `NotableNPCs.jsx` (the NPC's house reads the door at line 67; line 210 labels that printed name). NAMED:
+`SupplyChainFlow.jsx` (its nodes are `chainHousesOf`'s, through the door with the card's town; held by an arm of the batch's
+test) and `EconomicsTrade.jsx` (its two `chainHousesOf` calls hand an empty roster, so they name no house). Test
+`tests/pdf/houseNamesPrintBatchB.test.jsx` (the planted table): red at the pushed head's files 6 of 18, green 18 of 18; a
+plant (the force's house not handed the record) reds 3, taken out, sha256 equal (`87b34f44...beffa374`). The scan 12 to 6.
+The 76 test files that name either chapter or the print: 17 red cases in 7 files, the same 17 at the pushed head by a run on
+a worktree there, the bodies of `layerBoundaries` and `writerReach.walker` equal line for line (`layerBoundaries`,
+`vendorPdfLazy`, `proseNumerics` 3, `writerReach.walker` 9, `pdfCureChainVenture`, `whoRunsThisTownDm` (the base's one),
+`safetyReaderBytes`).
+
+VISIBLE WORDS: the print's defence chapter (a force, a criminal operation) and a nameless service's pill, in a town of the
+five or a blend, name a house by the door's cell where the table holds one; a culture with no cell prints as today.
+
+NAMED BEYOND THE BAR (one line each, not built): `EconomicsTrade.jsx`'s PROC row and a custom chain's houses never print, the
+roster handed to `chainHousesOf` being empty. The Institutions tab's service door (`InstitutionsTab.jsx:361`, NAMES BUILD 2's
+batch (c)) hands a SERVICE's own name to the door, which N-45 point 5 says no service's label passes through; no row of the
+table equals a service's name today, so nothing prints differently.
+
+## UNIT 2, BATCH `src/pdf/lib`, WITH THE INSTITUTION CARD'S TITLE ON ITS STORED NAME (04:00 to 04:20 UTC)
+
+`headlines.js`: `defenseHeadline(def, _identity, record)` names the wall and the force (and counts the printed forces) through
+the door; `servicesHeadline(services, record)` names a small place's houses through the door ON EACH HOUSE'S STORED NAME (the
+slice carries the display name; the record's roster maps it back). `viewModelBodySlices.js`: an unexploited resource row's
+"Needs" names each house through the door, handed the record the slice is built from; the slice's own `name` stays the
+display name, a join key (the card's services and backs are keyed on it). Their callers hand the record: the print's
+institutions and defence chapters (`settlement`), the Foundry journal's services and defence pages (`servicesPage(vm,
+settlement = vm.raw)`, as `institutionsPage` and `defensePage` already take it). A FIND CURED IN THE BATCH (sent to the chair at
+03:59 UTC): the print's institution card read the door on the slice's DISPLAY name, so a row keyed by a stored name whose
+display differs (on the rows' lane: "Access to parish church", "Parish church", the three "Parish churches", "Monastery or
+friary") would miss its cell; the title now reads the record's own house (`houseNameShownIn(raw || inst, town)`). Test
+`tests/pdf/houseNamesPrintLibBatch.test.jsx` (the planted table; a town holding "Parish churches (2-5)"): red at the pushed
+head's files 12 of 24, green 24 of 24; a plant (the card's title read on the slice's name) reds 3, taken out, sha256 equal
+(`748a489e...b406fa6f6a`). The scan 6 to 4. The 219 test files that name the headlines, the slices, the view model, either
+chapter, the print or the journal, with the scan and the census: 26 red cases in 11 files, the same 26 at the seating head by
+a run on a worktree there, the bodies of the six walker-like files equal line for line (`layerBoundaries`,
+`printedTradeListsRoute`, `vendorPdfLazy`, `voiceMechanics` 2, `storedTitleHonorific127`, `observedShapeReaders.walker` 5,
+`proseNumerics` 3, `writerReach.walker` 9, `pdfCureChainVenture`, `whoRunsThisTownDm`, `safetyReaderBytes`).
+`headlines.js` gains one line (546 to 547); no line of it is cited elsewhere.
+
+VISIBLE WORDS: the print's and the journal's defence headline (the wall, the force), the institutions headline (a small
+place's houses), a resource row's "Needs", and the print's institution card's title where a house's display name differs from
+its stored name, in a town of the five or a blend, name a house by the door's cell where the table holds one; a culture with no
+cell prints as today.
+
+## UNIT 2, BATCH `src/pdf/primitives/EntityRef.jsx` (04:22 to 04:34 UTC; corrected from "04:40", a label written ahead of the clock)
+
+The print's `EntityRef` names a linked house through the door (`institutionHouseLabelShownIn`), handed the print's record by
+a new optional prop `record`; handed none, the label as before; a link of another kind never reads the door. Its one road
+to a house (a live narrative's entity token, read by `ProseText`, which takes and hands on `record`) is the print's major
+figure's motivation row (`NotableNPCs.jsx`: `FullCard` takes `town`, its motivation `TextRow` hands it as `record`). Test
+`tests/pdf/houseNamesEntityRefBatch.test.jsx` (the planted table; a planted index): red at the pushed head's files (each
+sha256 equal to the head's, run on a worktree there) 6 of 12, green 12 of 12; a plant (the motivation row not handed the
+record) reds 3, taken out, sha256 equal (`25e2795d...a2720ceaf`). The scan 4 to 3. The 68 test files that name the link, the
+prose, the NPC chapter or the print, with the scan and the census: 15 red cases in 5 files, each among the seating head's
+reds above, the bodies of `writerReach.walker` and `storedTitleHonorific127` equal line for line. `ProseText.jsx` gains two
+lines (a prop and its JSDoc), `EntityRef.jsx` one (its JSDoc); no line of either is cited elsewhere.
+
+VISIBLE WORDS: a printed link to a house in a live narrative (a major figure's motivation), in a town of the five or a blend,
+names the house by the door's cell where the table holds one; a culture with no cell prints as today.
+
+## THE FIELD AT `7e2bfb0e2` (the three batches above; 04:42 to 04:47 UTC)
+
+The plan of 120 births (NAMES BUILD 3's RESUME PLAN point 3), base `eff5c5af3e` against the pushed head `7e2bfb0e2`, rendered
+from worktrees outside the repository: 317,618 printed lines, ONE moved (NAMES BUILD 4's ruled Magic tab line in
+`sab-steppe-village-coastal`, "supplied by Druid Circle" to "supplied by Grove Circle"), and no other.
+
+## UNIT 4, THE STORED SENTENCES THROUGH THE DOOR'S TWIN (04:35 to 04:58 UTC)
+
+`institutionDisplayNameShown.js :: houseLabelsInTextShownIn(text, houses, record)`, new: the seam's reading of a stored
+sentence (`houseLabelsInText`, unchanged) and then each held house whose door prints another name than its label read as the
+door's name where that label stands whole (no letter or digit beside it); with no cell, byte for byte the seam's reading. The
+record keeps its bytes; the siege list's matcher (`impairedListShown.js`) reads the stored line before it and finds its houses
+as before. Its sites, each handed the record its page is handed: the Viability tab's issues, stress effects and warnings
+(`ViabilityTab.jsx`, four sites); the print's Viability chapter (its issues, and an issue's own house through
+`institutionHouseLabelShownIn`) and its history's tensions (`ViabilityAssessment.jsx`, `HistoryFounding.jsx`); the Foundry
+journal's tensions and issues (`journalPages.js`: `powerPage` and `viabilityPage` take `settlement = vm.raw`, handed it by
+their caller). The scan's detector counts the twin as reading the door (one word added to `readsTheDoor` and its header).
+Test `tests/domain/display/houseNamesStoredSentences.test.jsx` (the planted table; planted towns; the journal on one town born
+once): red at the pushed head's files with only the twin's module copied in 12 of 30 (every site in the five and the blend),
+green 30 of 30; a plant (the history's tensions not handed the record) reds 3, taken out, sha256 equal
+(`2a26daf8...b29e390a`). THE SCAN 3 TO 0: NOTHING PENDING. The 133 test files that name the sites, the twin, the matcher, the
+print or the journal, with the scan and the census: every red case red at the pushed head too, by a run on a worktree there,
+the bodies equal line for line (the five not met before in this seat: `publicProseEquality`, `dossierDeviceCeilings`,
+`ruinFilterRoster.walker` 2, `styleShorthandLonghand.walker`, `dossierWordsHold`).
+
+VISIBLE WORDS: a stored sentence that names a held house (the Viability tab's and chapter's issues and stress effects, the
+siege list among them; the history's and the journal's tensions; the journal's issues), in a town of the five or a blend,
+names it by the door's cell where the table holds one; a culture with no cell prints as today.
+
+NOT YET BUILT, NEXT: the goal's "the druid circle" (`people/goals.js :: houseFill`, a lower-cased noun read at print through
+the one goal door, `npcInteriorityRead.js :: npcGoalShownOf`, whose "the card itself, the same object" property is pinned in
+`tests/components/goalNotCrossed.test.jsx`).
+
+## THE FIELD AT `41c68541a` (unit 4)
+
+Base `eff5c5af3e` against `41c68541a` (rendered from the repository at that head, 04:59 to 05:04 UTC): 317,618 printed lines,
+ONE moved (the same ruled Magic tab line), and no other.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/domain/display/houseNameCallers.scan.test.js` `PENDING_FIGURE` | 12 | 6, 4, 3, 0 | rows out, each a file this seat moved or found already reading the door, named in each batch above |
+| the same, `NAMED` | 15 rows | 17 rows | `SupplyChainFlow.jsx` (its houses are `chainHousesOf`'s, through the door) and `EconomicsTrade.jsx` (prints no house's name), worded by what each file is |
+| the same, `readsTheDoor` and its header | four door functions | five, `houseLabelsInTextShownIn` added | the door's twin calls the door for every held house; THE CHAIR MAY OVERRULE: if it reads this as a row that lets a file off a guard (COMMON point 16, KEPT (5)), the three files of unit 4 go back to `PENDING` |
+| a choice between two honest readings | the services' pill fallback, a service's own name | the service's own name kept as stored; only the fallback (its house, for a service with no name) through the door | N-45 point 5 |
+| the same | the order of work | the goal's site after the stored sentences, not built at my line | its door's "same object" pin (`goalNotCrossed`) asks a reading of its own |
+
+## FOR THE OWNER (every line a reader sees that changed, old beside new)
+
+In a town of the five or a blend, where the door's table holds a cell (on this lane's table today only "Druid Circle"; on
+the rows' lane fifty rows); a town of the six and a record of no culture print as before:
+
+| site (this seat) | old | new |
+|---|---|---|
+| the print's defence chapter: a force, a criminal operation; its defence headline (the wall, the force); the journal's defence headline | the seam's label or display name ("Druid Circle") | the door's cell ("Grove Circle") |
+| the print's Services pill of a service with no name of its own | the house's label | the door's cell |
+| the print's and the journal's institutions headline (a small place's houses); the print's institution card's title where display and stored names differ; a resource row's "Needs" (print and journal) | the label, or the cell of the display name | the cell of the STORED name |
+| a printed link to a house in a live narrative (a major figure's motivation) | the label | the door's cell |
+| a stored sentence's held house: the Viability tab's and chapter's issues, stress effects and warnings (the siege list among them), the history's and the journal's tensions, the journal's issues; the chapter's issue house | the label | the door's cell |
+
+THE FIELD MOVES NO LINE of these sites over the 120 births (the shipped table's one row reaches none of them there).
+
+## THE PAIRING'S STARTING TABLE (N-73 point 1 (c); the start file's (c))
+
+| prints a CARD'S OR A ROW'S OWN NAME (plain name first, the culture's word in brackets, when the pairing is built) | prints IN WRITING OR SPEECH (the culture's own word) |
+|---|---|
+| `InstitutionLink` (label, title); `EntityLink` to a house; the service row's house (`serviceComponents`); the Summary roster's pills and a quarter's landmarks; the Institutions tab's card (`houseNameShownIn`) and its service doors; the Defense tab's force cards and criminal operations; the institution card's heading (`institutionProfile`); the interior's heading; the DM panel's and the print's DM block's houses; the crisis page's and tab's cast rows; a chain card's houses (`chainHouses`, the print's supply chain nodes); the print's institution card title, defence chapter forces and criminal operations, Services pill fallback, NPC card's house; the journal's institutions rows, defence forces and operations, a notable NPC's "House" | the Economics tab's "Via" lines; the Resources tab's "Needs" and gap lines, and the print's resource "Needs"; the Economy desk's row; the Magic tab's "supplied by"; the quick guide's seat ("the <seat>"); tonight's defences; the crisis hooks (cast and lever sentences) and the crisis levers' lines; a tradition's description; a daily life line; the sentence noun (`institutionSentenceNoun`); the Medical Readiness note; the print's and the journal's headlines; every stored sentence read through the twin; a printed link in a live narrative; and, when built, a goal |
+
+## FOR THE JOINER (every file outside docs this seat changed since `d09f569df016`)
+
+Shared with a change the join (`lane/fifth-join-2026-12-13` at `51b1991ab269`) already holds: `src/foundry/journalPages.js`,
+`src/pdf/sections/DefenseSecurity.jsx`, `src/pdf/sections/Institutions.jsx`, `src/pdf/sections/NotableNPCs.jsx`. On the join
+as at my base: `src/components/new/tabs/ViabilityTab.jsx`, `src/pdf/lib/headlines.js`, `src/pdf/lib/viewModelBodySlices.js`,
+`src/pdf/primitives/EntityRef.jsx`, `src/pdf/primitives/ProseText.jsx`, `src/pdf/sections/HistoryFounding.jsx`,
+`src/pdf/sections/Services.jsx`, `src/pdf/sections/ViabilityAssessment.jsx`. Not on the join (this lane's own):
+`src/domain/display/institutionDisplayNameShown.js` (gains `houseLabelsInTextShownIn`), the scan, and four new tests
+(`tests/pdf/houseNamesPrintBatchB.test.jsx`, `houseNamesPrintLibBatch.test.jsx`, `houseNamesEntityRefBatch.test.jsx`,
+`tests/domain/display/houseNamesStoredSentences.test.jsx`). New optional props: `EntityRef` and `ProseText` (`record`);
+new optional arguments: `defenseHeadline(def, _identity, record)`, `servicesHeadline(services, record)`; the journal's
+`servicesPage`, `powerPage` and `viabilityPage` take `settlement = vm.raw`. Every test of this seat plants its own table.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES BUILD 6)
+
+On the record at `c40f7b6116a8`: N-112 (point 7 records my STEP 1 and batch (b) and the three finds); N-113 (point 1 (a):
+at the owner's line the chair stops every seat; nothing rules a unit of mine). None rules a unit of this seat's.
+
+## THE CLOSE (NAMES BUILD 6)
+
+Closed at my line by my own estimate (about 330,000), built and pushed: STEP 1; unit 2's batches `src/pdf/sections` (b),
+`src/pdf/lib` (with the institution card's title on its stored name), `src/pdf/primitives/EntityRef.jsx`; unit 4, the stored
+sentences through the door's twin. THE SCAN STANDS AT NOTHING PENDING. Each batch red first, a plant, the plant out with its
+sha256 equal; every importer red compared at the head before it, case for case. NOT BUILT: the goal's site; the cremation
+rungs.
+
+## RESUME PLAN (NAMES BUILD 6, written at its close; a successor starts here alone)
+
+1. From the repository root on this branch: deepen a shallow checkout; `npm ci`. Read COMMON-NINETEENTH, the start files
+   (`prompts/START-NAMES-BUILD-5.txt`, `-6.txt`, and the successor's own) on the record, this STATE whole, and every chair
+   entry newer than N-113 that names this seat or the names' lane. The base figures are this seat's (N-96 (d)): 167, 1113,
+   0 errors; the scan at 0; the field 317,618 lines, one moved.
+2. THE GOAL'S SITE (N-31 point 3 (c), N-39 point 3 (e)): a goal's stored sentence names a house through `people/goals.js ::
+   houseFill` ("the " and the display noun, lower-cased, its bracket struck); every print site reads the goal through
+   `npcInteriorityRead.js :: npcGoalShownOf(settlement, npc)`, which hands the card back AS THE SAME OBJECT where nothing is
+   withheld, a property `tests/components/goalNotCrossed.test.jsx` pins on a born town (line 119). The cheapest reading:
+   in that door, where a held house's door prints another name than its label, rewrite the goal's `short` and `long` from
+   that house's fill to "the " and the door's name in the fill's own case, returning a copy ONLY where a half changes, so
+   a town with no cell keeps the same object; a planted-table test red first (the goal's two halves, in the five and the
+   blend, in the six and with no culture); a plant; the importers of the door (`goalPrintSites.walker` among them). If the
+   pin would red on the shipped table or at the join, that is a STOP: name it to the chair.
+3. THE CREMATION RUNGS (N-12 point 4 (f)): the South-Asian-inspired rungs said rung by rung in ONE MESSAGE to the chair
+   first, each line written whole or struck; the wording is the chair's to sign and the owner's to veto. Build only what
+   is signed.
+4. Then stop (N-77 points 1 and 2). The close: STATE, SIGNED BY THE SEAT, FOR THE OWNER, FOR THE JOINER (every file outside
+   docs changed since `d09f569df016`), the pairing's table above carried on.

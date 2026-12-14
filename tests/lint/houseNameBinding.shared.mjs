@@ -1,7 +1,8 @@
 /**
  * houseNameBinding.shared.mjs - THE NAMES' THREE FILES READ AS BOUND TO THEIR HOUSE (the nineteenth chair's N-27 point 6),
  * for both walkers (`presumedThings.walker`, `presumptionClasses.walker`). SIGNED AS DRAFTED by the chair at 10:40 UTC on
- * 2026-12-13 (its message to NAMES BUILD 3, ruled on the record as N-29), test-side only: the registers untouched, no row.
+ * 2026-12-13 (its message to NAMES BUILD 3, ruled on the record as N-30 point 3), test-side only: the registers untouched,
+ * no row.
  * A twin's group header is proved true by the rows' lane's own test (N-29 point 3 (c): a twin touches its own house's lines
  * alone), not here.
  *

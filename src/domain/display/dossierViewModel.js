@@ -786,7 +786,7 @@ export function deriveMagicSupplyView(settlement) {
   // no supplier named: the record holds one, the crisis has stopped it.
   const houses = supplying.filter((name) => !stoppedOnPage(settlement, name));
   if (supplying.length && !houses.length && !people.length) return { supply: stoppedSupplyOf(settlement, supplying), statable: true }; // R24g (1) (CLOSE-7 BATCH): named, with the page's own stop (`stoppedSupplyOf`, at the foot)
-  const parts = houses.map(proseHouseName).filter((n, i, all) => n && all.findIndex((p) => p.toLowerCase() === n.toLowerCase()) === i);
+  const parts = houses.map((h) => proseHouseName(h, settlement)).filter((n, i, all) => n && all.findIndex((p) => p.toLowerCase() === n.toLowerCase()) === i);
   if (people.length === 1) parts.push(people[0]);
   else if (people.length > 1) parts.push(`${people.length} practitioners`);
   if (parts.length === 0) return { supply: null, statable: false };
@@ -908,7 +908,7 @@ import { bandForVariable } from '../causalState.js'; import { foundationBandShow
 // W2-A-LEAVES (row 3): the leaf the Magic tab's reliance line names its source from (an import at the foot, so the
 // lines the prose wiring census cites above keep their numbers).
 import { magicSourceOf } from '../facts/magicSource.js';
-import { institutionDisplayName } from './institutionDisplayName.js'; import { pickKeyOf } from './pickKey.js';
+import { institutionDisplayNameShownIn } from './institutionDisplayNameShown.js'; import { pickKeyOf } from './pickKey.js';
 import { rowMarkText } from './crisisStoppedRow.js'; // BAR8 MARKS-2 item 6: the supplier's mark (at the foot: no cited line moves)
 
 /**
@@ -928,11 +928,11 @@ function stoppedOnPage(settlement, name) {
  * catalogue count range or condition — "Cathedral (10,000+ only)", "Dream parlors (high magic)"). Its display
  * label (`institutionDisplayName`, the one seam for a house's label), with any bracketed count or note struck: in
  * a sentence a house is named, never counted or qualified.
- * @param {string} house a roster house's name
+ * @param {string} house a roster house's name @param {unknown} record the record the page is handed (NAMES BUILD 4, unit 2: the door, N-8 point 4 (a))
  * @returns {string}
  */
-function proseHouseName(house) {
-  return institutionDisplayName(house).replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+function proseHouseName(house, record) {
+  return institutionDisplayNameShownIn(house, /** @type {Parameters<typeof institutionDisplayNameShownIn>[1]} */ (record)).replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -960,7 +960,7 @@ const OPEN_REVOLT = Object.freeze(['slave_revolt', 'insurgency']);
  * @returns {string}
  */
 function stoppedSupplyOf(settlement, supplying) {
-  const rows = supplying.map((name) => ({ name: proseHouseName(name), mark: String(rowMarkText(settlement, 'house', { name }) || '') }))
+  const rows = supplying.map((name) => ({ name: proseHouseName(name, settlement), mark: String(rowMarkText(settlement, 'house', { name }) || '') }))
     .filter((r, i, all) => r.name && all.findIndex((p) => p.name.toLowerCase() === r.name.toLowerCase()) === i);
   const join = (/** @type {string[]} */ xs) => (xs.length === 1 ? xs[0] : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
   return new Set(rows.map((r) => r.mark)).size === 1

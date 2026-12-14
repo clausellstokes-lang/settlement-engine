@@ -165,7 +165,7 @@ describe('the five arms, planted', () => {
     // … and in a named file the exemption is a said or liar line's VERSION text alone: a `text` under no temper is no voice
     expect(planted(V, `export const NOTES = [\n  { text: '${p}' },\n];\n`)).toEqual([`plenty:none :: ${p}`]);
   });
-  // N-27 point 6, the amendment signed by the chair at 10:40 UTC on 2026-12-13 (N-29): `houseNameBinding.shared.mjs`
+  // N-27 point 6, the amendment signed by the chair at 10:40 UTC on 2026-12-13 (N-30 point 3): `houseNameBinding.shared.mjs`
   test('N-27 point 6: the names\' three files are bound to their house, never for size; a size word meets its shelves', () => {
     const L = 'src/data/houseNameLinesByCulture.js';
     const lines = (/** @type {string} */ house, /** @type {string} */ text) => `export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({\n  south_asian: Object.freeze([\n    // ${house}\n    twin(/\\bx\\b/g, '${text}'),\n  ]),\n});\n`;

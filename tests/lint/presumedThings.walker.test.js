@@ -277,7 +277,7 @@ describe('F3 — a declaration counts only on an object a door draws, and only w
     expect(hitsOf('src/data/planted.js', [blurb, 'drawDeclared([X], { facts, draw });'])).toEqual([]);
   });
 
-  // N-27 point 6, the amendment signed by the chair at 10:40 UTC on 2026-12-13 (N-29): `houseNameBinding.shared.mjs`
+  // N-27 point 6, the amendment signed by the chair at 10:40 UTC on 2026-12-13 (N-30 point 3): `houseNameBinding.shared.mjs`
   test('N-27 point 6: a line of the names\' three files is bound to its house: its own thing answers, never a size or another house', () => {
     const N = 'src/data/houseNamesByCulture.js';
     const cell = (/** @type {string} */ house, /** @type {string} */ text) => `export const HOUSE_NAMES_BY_CULTURE = Object.freeze({\n  '${house}': Object.freeze({ south_asian: '${text}' }),\n});\n`;

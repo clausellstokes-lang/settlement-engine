@@ -81,7 +81,7 @@
 import { nameHoldsRole } from '../people/nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { rankRendezvous } from '../../kernel/proseHash.js';
 import { powerNameInProse } from '../display/governanceAccount.js';
-import { institutionHouseLabel } from '../display/institutionDisplayName.js';
+import { institutionHouseLabelShownIn } from '../display/institutionDisplayNameShown.js';
 import { houseSentenceName } from '../../data/houseSentenceName.js';
 import { powerVerb } from '../../data/people/powerSentenceName.js';
 import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
@@ -338,16 +338,18 @@ function wantedPower(rec, element, act, core) {
 
 /**
  * A house in a sentence, with its article: the house's prose form (data/houseSentenceName.js :: houseSentenceName over
- * its display label, institutionDisplayName.js :: institutionHouseLabel), so "Colosseum/arena" reads "the arena". The
+ * its display label as this town prints it, institutionDisplayNameShown.js :: institutionHouseLabelShownIn: the door's
+ * cell where the names' table holds one, else institutionDisplayName.js :: institutionHouseLabel; NAMES BUILD 3, unit 2),
+ * so "Colosseum/arena" reads "the arena". The
  * helper covers the slash labels; two strips it does not cover stay, each for its own reason:
  *   - a leading count word ("Multiple market squares", "Major monasteries (5-10)" → "Major monasteries"):
  *     institutionHouseLabel keeps it as the roster's label, and the frame's article reads "the multiple market squares";
  *   - a trailing qualifier in brackets that is not catalogue machinery ("Priest (resident)", "Resident smith
  *     (part-time)"): institutionHouseLabel strips only machinery brackets, and a bracket inside a sentence is a gloss.
- * @param {Rec} inst @returns {string}
+ * @param {Rec} inst @param {Rec} record the record the description is composed for @returns {string}
  */
-function houseInProse(inst) {
-  const label = houseSentenceName(institutionHouseLabel(inst)).replace(/^(multiple|major)\s+/i, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+function houseInProse(inst, record) {
+  const label = houseSentenceName(institutionHouseLabelShownIn(inst, record)).replace(/^(multiple|major)\s+/i, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
   if (!label) return '';
   const words = label.split(' ');
   const proper = words.length > 1 && words.every((w) => /^[A-Z]/.test(w));
@@ -367,7 +369,7 @@ function houseFor(rows, settlement, reader) {
   for (const row of rows || []) {
     for (const id of row.ids) {
       const inst = houses.find((i) => idOf(i) === id && !(reader && isHideableHouse(i)));
-      const prose = inst ? houseInProse(inst) : '';
+      const prose = inst ? houseInProse(inst, settlement) : '';
       if (inst && prose) return { inst, name: str(inst.name), row, prose };
     }
   }
@@ -437,7 +439,7 @@ function ownerFor(rec, settlement, reader) {
   if (kind === 'institution') {
     const inst = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement)).map(recordOf).find((i) => str(i.name) === label);
     if (!inst || (reader && isHideableHouse(inst))) return null;
-    const prose = houseInProse(inst);
+    const prose = houseInProse(inst, settlement);
     return prose ? { prose, name: label, power: false } : null;
   }
   return null;

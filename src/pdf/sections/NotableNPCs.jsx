@@ -38,7 +38,7 @@ import { resourceKeysInLine } from '../../domain/display/resourceKeysInLine.js';
  * displayed correctly but was invisible to pdftotext, leaving DMs with
  * "blank" sections when they grep'd the file.
  */
-function TextRow({ label: l, value, multiline = false, labelWidth = 90, marginBottom = 3, index = null }) {
+function TextRow({ label: l, value, multiline = false, labelWidth = 90, marginBottom = 3, index = null, record = null }) {
   if (value == null || value === '') return null;
   return (
     <View style={{ flexDirection: 'row', marginBottom, alignItems: 'flex-start' }}>
@@ -57,7 +57,7 @@ function TextRow({ label: l, value, multiline = false, labelWidth = 90, marginBo
         {/* When an entity index is supplied, the value may carry ⟦entity:…⟧
             tokens (NPC goal prose) — render through ProseText so they become
             inline EntityRef links; otherwise it's plain text. */}
-        {index ? <ProseText text={String(value)} index={index} /> : safe(value)}
+        {index ? <ProseText text={String(value)} index={index} record={record} /> : safe(value)}
       </Text>
     </View>
   );
@@ -111,7 +111,7 @@ export function NotableNPCs({ settlement, narrativeMode, vm, voices = null }) {
             MAJOR FIGURES
           </Text>
           {major.map((npc, i) => (
-            <FullCard key={`maj-${i}`} npc={npc} index={index} voices={voices} />
+            <FullCard key={`maj-${i}`} npc={npc} index={index} voices={voices} town={settlement} />
           ))}
         </View>
       )}
@@ -139,7 +139,7 @@ export function NotableNPCs({ settlement, narrativeMode, vm, voices = null }) {
   );
 }
 
-function FullCard({ npc, index, voices = null }) {
+function FullCard({ npc, index, voices = null, town = null }) { // NAMES BUILD 6: `town`, the print's record, for a house a motivation's link names
   const name = safe(npc.name || 'Unnamed');
   const title = safe(npc.title || '');
   // Phase-D: this card is the anchor TARGET for any npc.id reference.
@@ -231,7 +231,7 @@ function FullCard({ npc, index, voices = null }) {
       {/* Personality and motivation — labeled prose blocks. X-48: no look, voice or tell. */}
       <View style={{ marginTop: 4 }}>
         <TextRow label="PERSONALITY" value={npc.personality} multiline />
-        <TextRow label="MOTIVATION"  value={resourceKeysInLine(npc.motivation)}  multiline index={index} />
+        <TextRow label="MOTIVATION"  value={resourceKeysInLine(npc.motivation)}  multiline index={index} record={town} />
         <TextRow label="HOW THEY DEAL" value={npc.dealing} multiline />
       </View>
 

@@ -22,8 +22,8 @@ import {
 } from '../../../src/domain/display/institutionProfile.js';
 import { INSTITUTION_IDENTITY } from '../../../src/domain/display/institutionVocabulary.js';
 import {
-  institutionHouseLabel,
-} from '../../../src/domain/display/institutionDisplayName.js';
+  institutionHouseLabelShownIn,
+} from '../../../src/domain/display/institutionDisplayNameShown.js';
 
 const gen = (config, seed) => generateSettlementPipeline(config, null, { seed, customContent: {} });
 const DOMAINS = new Set(['economy', 'defense', 'power', 'services']);
@@ -50,10 +50,14 @@ describe('deriveInstitutionProfile — shape + honesty', () => {
         // RE-KEYED (R2-CODE-B round 3, ruling (a), the chair 2026-11-13): the card's heading is
         // the house's LABEL, the one display leaf (the display label less the catalogue's count
         // range, gate or condition), so the honesty pin reads that leaf.
-        expect(p.name).toBe(institutionHouseLabel(inst));
+        // MOVED, SIGNED (NAMES BUILD 5, 2026-12-13, 14:16 UTC): line 53 by the chair's N-38 point 5 and the echo
+        // below by N-41 point 5 (b), each as tabled old beside new. The card's heading reads the door, handed the
+        // settlement the card is handed: was `institutionHouseLabel(inst)` here and `institutionHouseLabel(inst.name)`
+        // in the echo. The echo's property is kept: a name the door prints as stored still echoes exactly.
+        expect(p.name).toBe(institutionHouseLabelShownIn(inst, settlement));
         // …and for every name with no bracket and no mapping the echo still holds exactly,
         // which is the assertion that would catch a seam wired to the wrong field.
-        if (institutionHouseLabel(inst.name) === inst.name) expect(p.name).toBe(inst.name);
+        if (institutionHouseLabelShownIn(inst.name, settlement) === inst.name) expect(p.name).toBe(inst.name);
         // oneLiner is the authored identity or null — never fabricated. When
         // present it is the exact vocabulary string for this institution.
         if (p.oneLiner === null) {

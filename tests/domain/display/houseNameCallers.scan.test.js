@@ -6,6 +6,7 @@
  * the seam read through the door (`domain/display/institutionDisplayNameShown.js`). Each such file is one of three:
  *   - IT READS THE DOOR: it calls `houseNameShownIn`, `institutionHouseLabelShownIn`, `institutionDisplayNameShownIn` or
  *     `institutionStoredNameShownIn` (a site that printed the stored name raw),
+ *     or `houseLabelsInTextShownIn` (a stored sentence read at print, the door's twin of `houseLabelsInText`; NAMES BUILD 6),
  *     and is in neither list below;
  *   - NAMED: it prints no house's name to a reader of a town, or is not this lane's to write, and the reason stands beside
  *     it; it never moves;
@@ -40,34 +41,17 @@ const NAMED = Object.freeze({
   'src/components/new/SupplyChainsPanel.jsx': 'its `ChainRow` is the Compendium\'s chain renderer alone (no town in view); the dossier\'s chain facts print through `chainHouses.js`',
   'src/components/organic/proving/EconomicsLedger.jsx': 'the look\'s twin, the look\'s lanes\' to write (FOR THE JOIN)',
   'src/components/organic/proving/ResourcesLedger.jsx': 'the look\'s twin, the look\'s lanes\' to write (FOR THE JOIN)',
+  // NAMES BUILD 4 (batch `src/domain/display` (c); N-33 point 3 (d): a matcher is NAMED with why)
+  'src/domain/display/impairedListShown.js': 'a MATCHER: finds a roster house by the name the stored siege line (`viability.js`, written at birth) carries; the names it prints are that stored sentence\'s, read at print by unit 4 (CN-5)',
+  // NAMES BUILD 5 (batch `src/domain/dossier`; N-33 point 3 (d): a service's label that is no house's name is NAMED with why)
+  'src/domain/dossier/entityLinks.js': 'a SERVICE\'s label (`readCurrentName` and the services\' link targets): a service\'s own name, no house\'s; two service names equal house stored names ("Weekly market", "Black market bazaar") and are the service, not the house',
+  // NAMES BUILD 6 (batch `src/pdf/sections` (b))
+  'src/pdf/sections/SupplyChainFlow.jsx': 'its nodes print the houses `chainHousesOf` names, which reads the door handed the card\'s town (NAMES BUILD 4, batch `src/domain/display` (a)); the seam at the node reads that printed name; held by `tests/pdf/houseNamesPrintBatchB.test.jsx`',
+  'src/pdf/sections/EconomicsTrade.jsx': 'prints no house\'s name: its two `chainHousesOf` calls hand an empty roster, so they name no house, and its seam reads a custom chain\'s flow of goods',
 });
 
 /** The print sites not yet moved to the door; this list only shrinks. */
 const PENDING = Object.freeze([
-  'src/components/interior/InteriorView.jsx',
-  'src/components/new/tabs/ViabilityTab.jsx',
-  'src/domain/display/chainHouses.js',
-  'src/domain/display/defenseDisplay.js',
-  'src/domain/display/dossierViewModel.js',
-  'src/domain/display/impairedListShown.js',
-  'src/domain/display/institutionProfile.js',
-  'src/domain/display/institutionSentenceNoun.js',
-  'src/domain/display/validationOnPage.js',
-  'src/domain/dossier/dossierSearch.js',
-  'src/domain/dossier/entityLinks.js',
-  'src/domain/traditions/traditionDescription.js',
-  'src/foundry/journalPages.js',
-  'src/pdf/lib/headlines.js',
-  'src/pdf/lib/viewModelBodySlices.js',
-  'src/pdf/primitives/EntityRef.jsx',
-  'src/pdf/sections/DefenseSecurity.jsx',
-  'src/pdf/sections/EconomicsTrade.jsx',
-  'src/pdf/sections/HistoryFounding.jsx',
-  'src/pdf/sections/Institutions.jsx',
-  'src/pdf/sections/NotableNPCs.jsx',
-  'src/pdf/sections/Services.jsx',
-  'src/pdf/sections/SupplyChainFlow.jsx',
-  'src/pdf/sections/ViabilityAssessment.jsx',
 ]);
 
 /** THE PENDING FIGURE, exact: lowered by each batch that moves a file. */
@@ -77,17 +61,27 @@ const PENDING = Object.freeze([
  * goes through the door"), each with its site; it counts in the pending figure and leaves when it reads the door.
  */
 const PENDING_BEYOND = Object.freeze({
-  'src/components/new/tabs/MagicTab.jsx': 'line 176: the magic supplier\'s stored name printed raw ("supplied by ...")',
+  // NAMES BUILD 5 (the daily life batch, N-35 point 3 (b)): `src/domain/dailyLife.js :: sayDeclared` hands the sentence noun
+  // the record at its ten callers and left this list; `tests/domain/houseNamesDailyLifeBatch.test.js` holds it.
 });
 
 /** THE PENDING FIGURE, exact: both lists together; lowered by each batch that moves a file. */
-const PENDING_FIGURE = 25;
+// NAMES BUILD 6, batch `src/pdf/sections` (b), 2026-12-14: `DefenseSecurity.jsx` and `Services.jsx` moved (held by
+// `tests/pdf/houseNamesPrintBatchB.test.jsx`); `Institutions.jsx` and `NotableNPCs.jsx` already read the door (the card title, the
+// NPC's house, SOUTH ASIAN BUILD 1), their other seam reads keys or a SERVICE's own label (N-45 point 5); two NAMED. 12 to 6.
+// NAMES BUILD 6, batch `src/pdf/lib`, 2026-12-14: the defence and institutions headlines and a resource row's "Needs" read
+// the door (held by `tests/pdf/houseNamesPrintLibBatch.test.jsx`); the slice's own `name` stays the display name, a join key. 6 to 4.
+// NAMES BUILD 6, batch `src/pdf/primitives/EntityRef.jsx`, 2026-12-14: a printed link to a house reads the door, handed the
+// print's record by its one road (held by `tests/pdf/houseNamesEntityRefBatch.test.jsx`). 4 to 3.
+// NAMES BUILD 6, unit 4 (CN-5), 2026-12-14: the stored sentences read at print through the door's twin
+// (`houseLabelsInTextShownIn`; held by `tests/domain/display/houseNamesStoredSentences.test.jsx`). 3 to 0: NOTHING PENDING.
+const PENDING_FIGURE = 0;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);
 
 /** Does this file's text call the door? @param {string} source @returns {boolean} */
-export const readsTheDoor = (source) => /\b(?:houseNameShownIn|institutionHouseLabelShownIn|institutionDisplayNameShownIn|institutionStoredNameShownIn)\s*\(/.test(source);
+export const readsTheDoor = (source) => /\b(?:houseNameShownIn|institutionHouseLabelShownIn|institutionDisplayNameShownIn|institutionStoredNameShownIn|houseLabelsInTextShownIn)\s*\(/.test(source);
 
 /** @param {string} dir @returns {string[]} every .js and .jsx file under it, relative to the root */
 function walk(dir) {
