@@ -12,6 +12,10 @@ under `docs/chair/2026-12-14/twentieth/africa-east/`. Start file
 | file | what | pushed in |
 |---|---|---|
 | `MEASURE.md` | step 1: every level a culture holds, by file (ten levels) | the first push |
+| `PEOPLES.md` | A: three peoples weighed; the highland admitted for men; the Nile short; the coast no list of its own | the second push |
+| `highland.tsv`, `highland.md` | B: men 76 (SEEN 17), women 10 (SEEN 6); women short by 60 | the second push |
+| `nile.tsv`, `nile.md` | B: men 25 (SEEN 12), women 9 (SEEN 8); short in both | the second push |
+| `coast.md` | B: why there is no coast list | the second push |
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -20,7 +24,14 @@ under `docs/chair/2026-12-14/twentieth/africa-east/`. Start file
 
 ## FOR THE CHAIR'S RULING
 
-(filled as the files land)
+1. THE CULTURE STANDS ON ONE PEOPLE NEAR THE BAR, SHORT IN ITS WOMEN (`PEOPLES.md`). Three honest courses: (a) hold the
+   culture's wiring until a later sitting fills the highland women from the land charters and registers; (b) admit the
+   highland people with ten women's names, the shortfall shown to the owner; (c) seat a sitting with the Warsaw database
+   for the Nile people. The seat proposes (a) with (c): under the start file a thin culture does more harm than none.
+2. THE KNOWN ROWS: highland men 59 of 76, women 4 of 10; Nile men 13 of 25, women 1 of 9. THE SHARE SEEN IN THE HIGHLAND
+   LIST IS UNDER HALF.
+3. THE COAST: no people of its own names (`coast.md`); a coast town's people is the chair's to rule.
+4. A COMPOUND HOLDING GOD'S NAME ("Gabra Egziabher", "Egzi Kebra") entered by N-20 point 3 (f).
 
 ## FOR THE BUILDER
 
