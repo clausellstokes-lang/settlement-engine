@@ -297,14 +297,14 @@ function identityPage(vm, settlement = vm.raw) {
   ) || null;
 }
 
-function servicesPage(vm) {
+function servicesPage(vm, settlement = vm.raw) {
   const s = vm.services;
   // A category is listed only where something is on offer: every category key is present on the
   // slice, most as an empty list, so a truthiness filter printed all eleven (Magic in a world
   // without it) (W7 HOOKS, the owner's style law of 2026-11-07).
   const avail = Object.entries(s.available || {}).filter(([, v]) => (Array.isArray(v) ? v.length > 0 : !!v));
   return md(
-    lede(servicesHeadline(s)),
+    lede(servicesHeadline(s, settlement)),
     // The category only: the service rows themselves are the catalogue's, and some name a food
     // source the place does not hold (coh:food-words convicted 183 of 1,000 when they were listed).
     avail.length ? md('', '## Available services', avail.map(([k]) => bullet(cap(humanize(k))))) : null,
@@ -429,7 +429,7 @@ function defensePage(vm, settlement = vm.raw) {
   const forces = ['fortifications', 'standing', 'contracted', 'charter', 'arcane']
     .flatMap(k => d.armedForces?.[k] || []);
   return md(
-    lede(defenseHeadline(d, vm.identity)),
+    lede(defenseHeadline(d, vm.identity, settlement)),
     '',
     kv('Readiness', d.readiness?.label),
     kv('Safety', d.safetyLabel),
@@ -601,7 +601,7 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
   if (inc('plotHooks'))           push('Plot Hooks', plotHooksPage(vm));
   if (inc('powerStructure'))      push('Power', powerPage(vm, settlement?.institutions));
   if (inc('identityDailyLife'))   push('Identity & Daily Life', identityPage(vm, settlement));
-  if (inc('services'))            push('Services', servicesPage(vm));
+  if (inc('services'))            push('Services', servicesPage(vm, settlement));
   if (inc('institutions'))        push('Institutions', institutionsPage(vm, settlement));
   if (inc('economicsTrade'))      push('Economics & Trade', economicsPage(vm, settlement));
   if (inc('resourcesProduction')) push('Resources & Production', resourcesPage(vm));

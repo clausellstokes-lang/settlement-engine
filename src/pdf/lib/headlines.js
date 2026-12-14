@@ -12,7 +12,7 @@
 import { cap, humanize, label as labelOf } from './format.js';
 import { coverageRatioPct } from './foodCoverage.js';
 import { stripViabilityToken, trimViabilitySummary } from '../../domain/display/viabilityFilter.js'; // AR-19: the verdict line as the chapter prints it
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayName, institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a house through the door
 import { isArcaneSupportRow } from '../../domain/display/defenseDisplay.js'; // AR-23: the Arcane Support row's one reader
 import { plotHookSourcePage } from '../../domain/dossier/plotHooks.js';
 import { withPowerSentenceNames, powerSentenceName } from '../../domain/display/powerSentenceName.js';
@@ -291,7 +291,7 @@ export function economicsTone(eco) {
 }
 
 // ── Defense ────────────────────────────────────────────────────────────────
-export function defenseHeadline(def, _identity) {
+export function defenseHeadline(def, _identity, record = null) { // NAMES BUILD 6 (CN-4): handed the print's record, each house through the door
   if (!def) return null;
   // THE LABEL FIRST ("Lightly defended"), the score in plain figures, then what stands: the
   // enclosure and the force by their roster names (READS `defenseProfile.institutions`, the
@@ -301,9 +301,9 @@ export function defenseHeadline(def, _identity) {
   const avg = def.scoreAvg ?? null;
   if (!readiness && avg == null) return null;
   const inst = def.institutions || {};
-  const wallName = plainName(institutionDisplayName(inst.walls?.[0] || '')) || null;
+  const wallName = plainName(institutionDisplayNameShownIn(inst.walls?.[0] || '', record)) || null;
   const forceRow = [inst.garrison, inst.watch, inst.militia, inst.mercenary, inst.charter]
-    .map((rows) => institutionDisplayName(rows?.[0] || '')).find(Boolean);
+    .map((rows) => institutionDisplayNameShownIn(rows?.[0] || '', record)).find(Boolean);
   const force = forceRow ? `the ${plainName(forceRow)}` : null;
   const wall = wallName ? withArticle(wallName) : null;
   let what;
@@ -315,7 +315,7 @@ export function defenseHeadline(def, _identity) {
     // deriveArmedForces gives them to the slice); where more print, or none is handed, the clause is WITHHELD.
     const af = def.armedForces;
     const printed = af ? new Set(['standing', 'contracted', 'charter', 'arcane']
-      .flatMap((k) => (af[k] || []).map((f) => plainName(institutionDisplayName(f?.name || '') || f?.name || ''))).filter(Boolean)) : null;
+      .flatMap((k) => (af[k] || []).map((f) => plainName(institutionDisplayNameShownIn(f?.name || '', record) || f?.name || ''))).filter(Boolean)) : null;
     what = printed && printed.size === 1 ? `no walls; ${force} is all that stands guard` : 'no walls';
   }
   else {
@@ -355,7 +355,7 @@ const CATEGORY_WORDS = Object.freeze({
   infrastructure: 'infrastructure', defense: 'defence', adventuring: 'adventuring', criminal: 'crime',
   entertainment: 'entertainment', magic: 'magic', exotic: 'the exotic',
 });
-export function servicesHeadline(services) {
+export function servicesHeadline(services, record = null) { // NAMES BUILD 6 (CN-4): handed the print's record, each house through the door on its STORED name
   if (!services) return null;
   const list = services.detailed || [];
   const total = list.length;
@@ -365,7 +365,8 @@ export function servicesHeadline(services) {
   // were machinery.
   if (total <= 8) {
     // Each house by its display name, through the one institution label seam.
-    const names = [...new Set(list.map((inst) => plainName(institutionDisplayName(inst))).filter(Boolean))];
+    const stored = new Map((Array.isArray(record?.institutions) ? record.institutions : []).map((/** @type {any} */ r) => [institutionDisplayName(r), r?.name])); // the slice carries the display name; the door reads the stored one
+    const names = [...new Set(list.map((inst) => plainName(institutionDisplayNameShownIn(stored.get(inst?.name) || inst, record))).filter(Boolean))];
     return `${capFirst(countWord(total))} institution${total === 1 ? '' : 's'}: ${listOf(names)}.`;
   }
   const byCat = {};

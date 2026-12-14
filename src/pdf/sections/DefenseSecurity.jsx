@@ -52,7 +52,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
       />
 
       <ChapterHeadline tone={defenseTone(d)}>
-        {defenseHeadline(d, vm.identity)}
+        {defenseHeadline(d, vm.identity, settlement)}
       </ChapterHeadline>
 
       {/* ── The mounted state prose (the screen's ProseBlock positions) ── */}

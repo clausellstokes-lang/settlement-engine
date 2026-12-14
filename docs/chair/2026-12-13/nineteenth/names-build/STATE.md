@@ -877,3 +877,29 @@ NAMED BEYOND THE BAR (one line each, not built): `EconomicsTrade.jsx`'s PROC row
 roster handed to `chainHousesOf` being empty. The Institutions tab's service door (`InstitutionsTab.jsx:361`, NAMES BUILD 2's
 batch (c)) hands a SERVICE's own name to the door, which N-45 point 5 says no service's label passes through; no row of the
 table equals a service's name today, so nothing prints differently.
+
+## UNIT 2, BATCH `src/pdf/lib`, WITH THE INSTITUTION CARD'S TITLE ON ITS STORED NAME (04:00 to 04:20 UTC)
+
+`headlines.js`: `defenseHeadline(def, _identity, record)` names the wall and the force (and counts the printed forces) through
+the door; `servicesHeadline(services, record)` names a small place's houses through the door ON EACH HOUSE'S STORED NAME (the
+slice carries the display name; the record's roster maps it back). `viewModelBodySlices.js`: an unexploited resource row's
+"Needs" names each house through the door, handed the record the slice is built from; the slice's own `name` stays the
+display name, a join key (the card's services and backs are keyed on it). Their callers hand the record: the print's
+institutions and defence chapters (`settlement`), the Foundry journal's services and defence pages (`servicesPage(vm,
+settlement = vm.raw)`, as `institutionsPage` and `defensePage` already take it). A FIND CURED IN THE BATCH (sent to the chair at
+03:59 UTC): the print's institution card read the door on the slice's DISPLAY name, so a row keyed by a stored name whose
+display differs (on the rows' lane: "Access to parish church", "Parish church", the three "Parish churches", "Monastery or
+friary") would miss its cell; the title now reads the record's own house (`houseNameShownIn(raw || inst, town)`). Test
+`tests/pdf/houseNamesPrintLibBatch.test.jsx` (the planted table; a town holding "Parish churches (2-5)"): red at the pushed
+head's files 12 of 24, green 24 of 24; a plant (the card's title read on the slice's name) reds 3, taken out, sha256 equal
+(`748a489e...b406fa6f6a`). The scan 6 to 4. The 219 test files that name the headlines, the slices, the view model, either
+chapter, the print or the journal, with the scan and the census: 26 red cases in 11 files, the same 26 at the seating head by
+a run on a worktree there, the bodies of the six walker-like files equal line for line (`layerBoundaries`,
+`printedTradeListsRoute`, `vendorPdfLazy`, `voiceMechanics` 2, `storedTitleHonorific127`, `observedShapeReaders.walker` 5,
+`proseNumerics` 3, `writerReach.walker` 9, `pdfCureChainVenture`, `whoRunsThisTownDm`, `safetyReaderBytes`).
+`headlines.js` gains one line (546 to 547); no line of it is cited elsewhere.
+
+VISIBLE WORDS: the print's and the journal's defence headline (the wall, the force), the institutions headline (a small
+place's houses), a resource row's "Needs", and the print's institution card's title where a house's display name differs from
+its stored name, in a town of the five or a blend, name a house by the door's cell where the table holds one; a culture with no
+cell prints as today.
