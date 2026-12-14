@@ -10,6 +10,8 @@
 import { useMemo } from 'react';
 import { GOLD_TXT, GOLD_B, INK, MUTED as MUT, SECOND as SEC, BORDER as BOR, serif_, sans, FS, launchSkin } from '../theme.js';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compendiumData.generated.js';
 import { slug } from './registrySlug.js';
 import { sectionSlugForTab } from '../../lib/compendiumSections.js';
@@ -62,7 +64,9 @@ const LAUNCH_SCRIM = `color-mix(in srgb, ${color['launch-900']} 86%, transparent
  * on a phone. Each tile is a LINK to its section page inside a nav landmark:
  * a painting behind a scrim, the kicker, the name in regal gold and the serif, its count.
  * My Custom Content wears the launch skin with the existing "Available at launch" pill while
- * purchases are closed (lib/launchGate.js).
+ * purchases are closed (lib/launchGate.js), and while its door is shut (lib/underDevelopment.js)
+ * it wears the door's own two words instead, whatever the launch's gate says: ONE DOOR, ONE MARK
+ * (the chair's N-136 point 2 (c); tests/components/oneDoorOneMark.test.jsx).
  *
  * @param {{ sections: ReadonlyArray<{ slug: string, tab: string, kicker?: string, label: string }>,
  *   customCount?: number, onOpen: (slug: string) => void, launchLocked?: boolean }} props
@@ -77,7 +81,8 @@ export function CompendiumHubGrid({ sections, customCount = 0, onOpen, launchLoc
         {sections.map(({ slug: s, tab, kicker, label }) => {
           const isCustom = tab === 'custom';
           const count = isCustom ? (customCount > 0 ? customCount : undefined) : BOX_COUNTS[tab];
-          const locked = isCustom && launchLocked;
+          const doorShut = isCustom && doorClosed(DOOR.CUSTOM_CONTENT);
+          const locked = isCustom && launchLocked && !doorShut;
           return (
             <li key={s} style={{ display:'flex', minWidth:0, position:'relative', background:INK }}>
               <a href={`/compendium/${s}`} onClick={(e) => { e.preventDefault(); onOpen(s); }}
@@ -105,6 +110,9 @@ export function CompendiumHubGrid({ sections, customCount = 0, onOpen, launchLoc
                 </span>
                 {locked && (
                   <span style={{ position:'relative', zIndex:1, marginTop:4, maxWidth:'100%' }}><AvailableAtLaunchPill style={mobile ? { whiteSpace:'normal', maxWidth:'100%', boxSizing:'border-box' } : undefined} /></span>
+                )}
+                {doorShut && (
+                  <span style={{ position:'relative', zIndex:1, maxWidth:'100%' }}><UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} ground="dark" block /></span>
                 )}
               </a>
             </li>
