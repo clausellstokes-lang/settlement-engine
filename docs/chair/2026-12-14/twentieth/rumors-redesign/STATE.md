@@ -9,7 +9,8 @@ the rumors' draws moved onto the one signed door, the measure made again, then t
 checkout. Rulings since: T-20 point 2 (the record at `409936cddce6`), and the chair's messages (their particulars by message
 alone).
 
-CLOSE LINE: see the RESUME PLAN below; `RUMORS REDESIGN 4 BUILT <the remote tip that carries this STATE>` once unit 8 is pushed.
+CLOSE LINE: `RUMORS REDESIGN 4 BUILT <the remote tip that carries this STATE>`: units 1 to 6 and 8 built and pushed (the units at
+`689fbd959b27`); unit 7, the join's three finds, not begun at this seat's line and named whole in the RESUME PLAN.
 
 ## STEP 1, THE BASE (20:38 to 20:43 UTC on 2026-12-14; sent to the chair)
 
@@ -156,7 +157,7 @@ A successor on another account starts from this file alone:
    COMMON-TWENTIETH.md, `prompts/START-RUMORS-REDESIGN-4.txt`, and every T entry from T-20 on that names this seat or lane.
 2. DONE: step 1, step 2, unit 3 (the door), unit 4 (the draws on the door, the four guarantees and the source case; the
    debt closed; the whisper's field), units 5 and 6 (the measure after, the key's reach, the class), unit 8's twenty rumors
-   (above). The close line is sent at the push of this file.
+   (above). CLOSED at this seat's line.
 3. OWED, NOT BEGUN: UNIT 7, each by the guard's own rule, never by a row that lets a file off a guard (a kept stop):
    (a) the guard of sameness reads `src/data/rumors/rumorLines.js :: RUMOR_LINES` as registered nowhere: MEASURED FIRST, by
    message, what the guard asks of a pool whose lines may name a house a share can hide, and whether registering it changes
