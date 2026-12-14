@@ -30,7 +30,7 @@ no test. Every finding below was seen twice unless its row says otherwise.
   "PASS: the built bundle boots."
 - Served by `vite preview` on 127.0.0.1:4173: `/` answers 200; an unknown address answers 200 (the app's own notice).
 
-## THE TABLE (steps 1 and 2 of the walk; units 3 and 4 add to it)
+## THE TABLE (steps 1 to 4 of the walk; unit 4 adds to it)
 
 Worst first. Kind: FALSE, BROKEN, NOISE. Where: the screen. Acts: how to see it again. Win: the window(s) it was seen in.
 
@@ -51,6 +51,37 @@ Worst first. Kind: FALSE, BROKEN, NOISE. Where: the screen. Acts: how to see it 
 | 13 | NOISE | /create, no-account card | "Without an account, settlements are capped at town size. Sign in to push further. Sign in ." The line says "Sign in" twice, and the link stands apart from its full stop. | /create with no account | desk, phone | `02-create-anon-phone.jpg` | |
 | 14 | NOISE | /create, the button that saves on a fresh dossier (signed-in) | A button reads "Save this settlement first" beside "Save to Library": an instruction as a label. | SIGNED-IN DOUBLE, forge, read the dossier's foot and tonight's sheet | desk (2 towns) | none | `src/copy/en.js:1595` |
 | 15 | NOISE | Sign-in dialog | "Running in local mode. No backend configured." Prints only because this build has no hosted key; a served release does not print it. Listed for completeness, not a release find. | /signin | desk, phone | none | `src/copy/en.js:345` |
+
+| 16 | FALSE | A fresh dossier, the coach "X is ready. WHAT'S NEXT" | For a visitor with no account, step 2 of 3 reads "Export PDF". The dossier's only PDF road, "Buy this dossier", prints "Available at launch" and is disabled; the coach's line is a label with no action. | forge a town with no account, press Next on the coach | desk (3 towns; the phone shows no coach) | `14-find-coach-export-step-desk.jpg` | `src/components/generate/nextSteps.js:68` offers the export step to every reader |
+| 17 | BROKEN | A fresh dossier, the same coach | The coach card lies over the dossier until closed: the fifth Systems Health card ("Reliance on magic") and the end of the market line under it; over the "How it was made" drawer's steps when that is open. | forge any town; open "How it was made" | desk (every forge, more than five) | `10-find-coach-over-drawer-desk.jpg` | `src/components/PostGenCoach.jsx` |
+| 18 | NOISE | The DM Screen (/screen, from the Guide's "Open the DM Screen"), the Session Ledger | "Kept verbatim on the receipt. Flavor only: the engine does not read it." (the machinery's name); "Canonize this settlement to write a chronicle line." shown to a visitor who can neither save nor canonize ("Record it" stays disabled; canonizing lives in the Library's More actions). | forge a town with no account, Guide, "Open the DM Screen" | desk, phone | `11-dm-screen-desk.jpg`, `12-dm-screen-phone.jpg` | `src/components/tableLedger/TableLedgerPanel.jsx:227` and `:233` |
+| 19 | NOISE | Dossier, Systems, Outlook | "Judged at the first survey; not re-run since." ("re-run": the machinery) | any dossier, Systems, Outlook | desk, phone | none | |
+| 20 | NOISE | Dossier, Systems, Magic | A heading "ENVELOPE" over Availability, Legality, Institutional control: the machinery's word. | any dossier, Systems, Magic | desk, phone | none | |
+| 21 | NOISE | Dossier, Notes, AI Notes | "Woven into AI narration as established campaign flavor. Settlement facts still win where they conflict. It may therefore appear in generated prose ... You confirm it before each AI run, and DM Notes are never included." An instruction of four sentences on a working surface. | any dossier, Notes, AI Notes | desk, phone | none | |
+| 22 | NOISE | Dossier, Systems, Power; the NPCs' group headings | A power named "Military/Guard" (a slash-joined category as a name): "Ruler Military/Guard", "MILITARY/GUARD (2)". | any dossier with a guard power, Systems, Power | desk, phone (two towns) | none | |
+| 23 | NOISE | Tonight's sheet, PEOPLE TO VOICE | A cleric's role prints twice: "the senior priest · Senior cleric". | forge towns until a cleric is voiced | desk (Kilfield, Steinfurt) | none | |
+
+STEPS 3 AND 4, WHAT STANDS CLEAN (both windows unless named): every top tab and sub-tab of a dossier opened (Summary:
+Overview, Foundations, Plot Hooks; Systems: Institutions, Services, Economics, Resources, Power, Defense, Magic, Outlook;
+World: NPCs, Relationships, Daily Life, Traditions, History, Rumors & News, War, Faith; Notes: DM Notes, AI Notes,
+Chronicle), each with no console error and no sideways scroll; every "?" pill opens and closes; a person's card opens
+(flaw, ties, wants, secret); the search finds ("guild") and says when nothing matches ('Nothing in this dossier matches
+"zzqx".'); "Full relationship web" goes to Relationships; "How it was made" opens its drawer (desk). The DM Screen's
+counts agree with the dossier ("30 named folk" against "30 Key NPCs"; "40" against "40"). The War tab prints "Under
+development", as the release's marks do.
+
+THE ROAD TO TONIGHT'S SHEET, timed from a cold load of `/` with no account: 3 acts. Desk: landing painted 1.1 s; act 1
+"Forge your first settlement" to the create card 1.5 s; act 2 "Forge a town" to the dossier 9.8 s; act 3 "Open
+Tonight" to the sheet 11.6 s. Phone: 1.1 s, 1.4 s, 10.4 s, 12.2 s. Where a person stalls: "Open Tonight" is a small
+text button (11 px on desk, 85 x 30) under the epigraph, never named by the coach, whose three steps are save, export
+and refine.
+
+SEEN ONCE, NOT A FIND (for the second half's sample or a later eye): in one Mesoamerican-inspired town a person named
+"Rain Goddess Xib" and a "Veloz Xib"; in the same town the Power tab's "Military/Guard holds the governing seat" while
+"Its seat is held by Xiuhcoatl May", who is first of the Military Council and not of Military/Guard; a person's card
+printing "Temperament: candid" and "Disposition candid"; a metropolis's sheet "Defence Massive walls and fortifications,
+Multiple garrisons, Professional city watch, Multiple adventurers' guilds." (a raw list); the "How it was made" drawer's
+step names ("Resolve configuration", "Subsume duplicates", "Cascade institutional effects").
 
 STEPS 1 AND 2, WHAT STANDS CLEAN (seen in both windows): the landing's first screen; /home and / (which goes to /home);
 the sign-in dialog's states reachable without the hosted side (/signin, /register, /reset-password); /set-new-password;
@@ -76,6 +107,9 @@ A successor on another account starts alone: fetch this branch; `npm ci`; `npm r
 4173 --strictPort --host 127.0.0.1`; walk with Playwright's chromium (require('playwright'), launch with no options),
 every request off 127.0.0.1 aborted. The signed-in double: `localStorage.setItem('settlement_mock_auth', ...)` with the
 shape in `e2e/flow-c-save-journey.spec.js` lines 28 to 37, set by an init script before the first load. Units done: 1
-(the build and smoke), 2 (steps 1 and 2: this table). Next: unit 3 (steps 3 and 4: a dossier's every tab, "?" pills, a
-person's card, a house's card, the search, Rumors; tonight's sheet timed from the first screen; the DM Screen at
-/screen, reached from the Guide's "Open the DM Screen"). Then unit 4 (steps 5 to 7), unit 5 (the close).
+(the build and smoke), 2 (steps 1 and 2), 3 (steps 3 and 4: rows 16 to 23). Next: unit 4 (steps 5 to 7: the
+players' page as the maker reaches it, read only for what is false or broken, no picture of it, nothing of the veil in
+any file; every export a person can start without paying, its file opened; the Library, Gallery, Guide, Compendium,
+About, Roadmap; the four shut doors confirmed). Then unit 5 (the close: the table whole, the FIRST TEN MINUTES, the ten
+worst rows to the chair). Not yet opened in unit 3: a house's card as its own dialog (the Institutions tab prints each
+institution whole, so no card was needed) and a rumor's "DM truth" (the harness's click did not land; not a find).
