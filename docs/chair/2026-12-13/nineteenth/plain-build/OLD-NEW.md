@@ -218,3 +218,23 @@ have to do for each old line to stand, is `PROMISES-CUT-TO-THE-TRUTH.md` beside 
 | the task menu, under the table | Dollar figures are estimates at the starter-pack rate. Task prices in credits are flat and do not vary. | Dollar figures are estimates at the starter-pack rate. Each task costs the credits shown; a narration costs fewer on a fast model. |
 | the task menu, its last line; the FAQ "What if an AI task fails?" | A task that fails refunds its credits automatically. | A task that fails before it gives you anything refunds its credits automatically. |
 | the FAQ "What happens to my worlds if I cancel?" | When a subscription ends, the free tier's 3 saves stay active. The rest ... | When a subscription ends, every save is frozen, and you can reactivate up to 3 of them. The rest ... |
+
+## 9. The Compendium (PLAIN BUILD 4, by ruling (y))
+
+A sentence that states a rule a settlement is made by stands. What went: the machinery's names, a sentence about a part
+of the screen, an instruction, a sentence false as a person meets it. The custom content page stands letter for letter
+behind its closed door, and so does the Living World's marked first sentence.
+
+| where | old | new |
+|---|---|---|
+| the Compendium's catalogs, their description | Every catalog the deterministic engine renders from its own registries: tiers, institutions, archetypes, the operation registry, calamity, and the Living World systems. | Every catalog a settlement is simulated from: tiers, institutions, archetypes, the operations, calamity, and the Living World systems. |
+| the calamity | ... the mechanics are the same underneath. Honest by design: a flood and a fire differ in the telling, not in the maths. | ... the mechanics are the same underneath. A flood and a fire differ in the telling, not in the maths. |
+| the regional threat | The regional threat set at generation. The engine has three arms (heartland, frontier, plagued). | The regional threat, set when a settlement is forged. It has three arms (heartland, frontier, plagued). |
+| the neighbours | Relationship types modify the economic engine, power weights, and institution probabilities before generation. | Relationship types modify the economy, power weights, and institution probabilities before a settlement is forged. |
+| the institutions | Every institution the simulator can generate, and what selects it. | Every institution a settlement can hold, and what selects it. |
+| the institutions, a search that finds none | No institutions match your search. Clear the search box above to see the full catalog. | No institutions match your search. Clear the search to see the full catalog. |
+| the A to Z index | Every named entry in the Compendium (N in all) in one alphabetical index. Each is a stable link into its catalog. | Every named entry in the Compendium (N in all) in one alphabetical index. |
+| the operations | This is every operation the engine can perform: the complete list of ways your world can change. Each shows its class and whether it can be undone. Show keys adds its scope and the receipt it leaves. | Every operation: the complete list of ways your world can change, each with its class and whether it can be undone. |
+| the operations, the AI's stages | ... a compiler proposes a plan or prose, and only the deterministic engine writes, through these operations. Read, propose, write. | ... a compiler proposes a plan or prose, and only these operations write. Read, propose, write. |
+| the Living World, the pressures | ... each carrying its own reasons. Pressures are how the engine turns a static state into a settlement about to do something. | ... each carrying its own reasons. Pressures turn a static state into a settlement about to do something. |
+| the Living World, the endgame systems | Each is gated by a virtual simulation flag. Preset membership below is rendered from the real preset configs: a preset lights a system when its rules set that flag. | A system runs when a preset's rules switch it on. |

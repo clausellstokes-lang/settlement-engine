@@ -922,3 +922,106 @@ SIGNED BY THE SEAT (N-96), unit 2, third part:
 | `tests/components/sellingDoors.test.jsx` | the FAQ's answer "the free tier's {freeSaves} saves stay active" | "every save is frozen, and you can reactivate up to {freeSaves} of them" | P25, ruled |
 | `tests/lint/launchPillHostWrap.walker.test.js` | `OTHER_HOSTS` without `PricingTierCards.jsx` | `PricingTierCards.jsx`: 1, a tier card's priced line, an inline span in a list line that wraps | the mark this unit adds (a pill outside a Button, which the rule does not judge) |
 | the six's words (COMMON 16 (b)) | the cheapest exact form of each | as in `OLD-NEW.md` 7b | P24 cut whole (a chair carries no credits today) rather than a sentence saying so |
+
+## UNIT 3: THE COMPENDIUM, BUILT (by ruling (y) and (aa); 03:25 UTC on 2026-12-14)
+
+THE MEASURE: the count's COMPENDIUM rows of kind MACHINERY or UNSURE (110) and the one-word rows there (19), read
+against the tree (each found by its words; the count's lines have drifted). Old beside new: `OLD-NEW.md` section 9.
+
+- BEHIND THE CUSTOM CONTENT DOOR, letter for letter (ruling (aa)): every row of `CustomContent*.jsx`,
+  `customContentEditorCopy.js`, `ContentPackBar.jsx`, `Dependencies.jsx`, `FactionEventBanner.jsx`,
+  `SupplyChainsManager.jsx`, and the custom page's phone gate in `CompendiumPanel.jsx` (rows 240 to 242): the page
+  shows only "Under development" while the door is closed, so none of them prints.
+- UNDER THE REALM'S MARK, letter for letter: the Living World's marked paragraph (rows 2311 and 2312; its holder
+  `doorsGuideRegistryHubs` pins the paragraph whole as otherwise unchanged, so 2312 went back to its old words).
+- BUILT, eleven lines: rows 234, 2031 ("Honest by design:" goes), 2060 (the machinery's name goes; the three arms
+  stay, as `compendiumMonsterThreat` holds the intro to name the producer's arms), 2108, 2125 (one-word: generate),
+  2129, 2136, 2301 (the instruction "Show keys ..." goes), 2302, 2319, 2321.
+- STAND, each a rule a settlement is made by, or a label, a state or an error with its remedy: 249 (it already uses
+  the owner's name), 2034 ("a calamity rolls": a roll of chance, another sense, N-105 6 (h)), 2039 to 2056, 2062 to
+  2105, 2111 to 2117, 2128, 2131, 2135, 2141, 2294 to 2296, 2315, 2316, 2322; 2325 ("simulation presets": a part's own
+  name). One-word rows on en.js lines 1283 to 1288 ("character" as a letter of text): another sense, not rows.
+- THE STYLE LAW, READ FIRST: its `the-engine` phrase strikes "the simulator", so no new line names it; where a
+  sentence read as well without the name, the name went (N-106 point 4 (d)).
+
+RUNS BY NAME (03:16 to 03:24 UTC): 120 files (every test that renders or names a Compendium file, the walkers of the
+RESUME PLAN, `presumedThings`). Red, the classed set as before, by figure (`phoneChromeFloor`, `deepCraftKillList`,
+`proseNumerics`, the anchors' walker's seven, `styleLaw` on `saidLines.js` alone, the citations' two rows,
+`voiceMechanics`). Two of this unit's, cured above in their sentences (no test moved). FIVE MORE, RED THE SAME AT
+THIS LANE'S TIP BEFORE THE UNIT (`50ba8b65c`, run in a scratch worktree outside the repository, 1, 1, 5, 1, 1 failed
+cases as after): `printedTradeListsRoute`, `organicSamples`, `observedShapeReaders.walker`, `generatorGoldenMaster`,
+`houseDescReadCensus`. Not this seat's; named FOR THE JOINER. No test was changed in this unit.
+
+## PLAIN BUILD 4: THE CLOSE (03:25 UTC on 2026-12-14), AT MY LINE
+
+By my own estimate the seat stands near 320,000; dead copy (unit 4) would cross 350,000. So the seat closes here with
+units 1 to 3 built and unit 4 named in the RESUME PLAN. `OLD-NEW.md` stands whole in the order a visitor meets the
+sentences: section 0 (the sign-in), 1 and 1b (the landing), 2 to 6 as before, 7 and 7b (the pricing page), 8 (buying
+a dossier), 9 (the Compendium).
+
+### UNITS (PLAIN BUILD 4)
+
+| # | unit | state |
+|---|---|---|
+| 1 | the base | read at `f8ba87cb8434`; the three gates exit 0 (message only) |
+| 2 | the pricing page | `efac06cb4` (the promises' table, 27 rows); `db6a525f1` (its words; the chair's 02:58 rows); `50ba8b65c` (six promises cut to the truth, N-110 5 (c); the price line's mark, red first) |
+| 3 | the Compendium | THIS COMMIT |
+| 4 | dead copy | NOT BEGUN (the line) |
+
+### SIGNED BY THE SEAT (N-96), PLAIN BUILD 4, ALL UNITS
+
+Listed in full under unit 2's second and third parts: the purchase rung's four holders (five pins); the rung's and
+the anti-AI line's readings (COMMON 16 (b)); the FAQ's pin in `sellingDoors`; the pill-host walker's `OTHER_HOSTS`
+row; the six's exact forms. Unit 3 signed nothing (no test moved). One new test case, red first with its plant:
+`launchLock.pricing.test.jsx`, the tier cards' priced lines.
+
+### WHAT WAS NOT BUILT, BY ROW, WITH WHY
+
+- Unit 4, dead copy, whole: the line.
+- The free card's "Generate any size from hamlet to metropolis, free" (tagline and first line) and the comparison's
+  "World generation" head: the old verb, in no row of the count on this surface.
+- The privacy page's "the free tier's 3 saves stay active" (the legal pages are the owner's); the Founder's welcome
+  e-mail's Discord invite (the e-mails, the hosted lane).
+- The custom content page's rows and the Realm's marked lines: behind their doors (ruling (aa)).
+
+### STORED PICTURES NOT TAKEN AGAIN (for the pictures' one taking)
+
+None was named red by this seat's runs. Any stored picture of the pricing page (the Surveyor card, the task menu, the
+packs, the charter, the comparison and its note, the FAQ), of the export rung on a settlement's page, or of the
+Compendium's catalogs, operations and Living World prints old lines: the joiner's whole runs name them.
+
+### FOR THE JOINER
+
+- FILES OUTSIDE DOCS: `src/copy/en.js`, `src/copy/pricingPage.js`, `src/components/SingleDossierSuccessPage.jsx`,
+  `src/components/pricing/PricingBands.jsx`, `src/components/pricing/PricingTierCards.jsx`,
+  `src/components/CompendiumPanel.jsx`, `src/components/compendium/{CatalogHubs,CatalogTabs,CompendiumDashboard,RegistryHubs}.jsx`;
+  tests: `launchLock.dossier`, `actionsPanelRelocation`, `buyThisDossierRungAdvance`, `buyThisDossierSaveFirst`,
+  `launchLock.pricing`, `sellingDoors` (all `tests/components/`), `tests/lint/launchPillHostWrap.walker.test.js`.
+- SHARED WITH `lane/plain-rest-2026-12-14` AND `lane/plain-dossier-2026-12-14`, BY HUNK: `src/copy/en.js`, four hunks,
+  each one line: `pricing.antiAi`; `pricing.creditPacks.subhead`; `dossierExport.saveFirst.cta` (the purchase rung, a
+  settlement's page: the chair's row A1, routed to this seat); `pricingPitch.wanderer.lineNew` and `.lineWorldbuilder`
+  (one hunk). `src/components/BuyThisDossier.jsx` is NOT changed (its comment still quotes the rung's old line).
+- THE PACKET (start file (c)): no line `implementationPackets` names moved; `pricingPage.js` lost one line
+  (`charter.credits`), and the packet names symbols there, not lines.
+- REDS RED THE SAME BEFORE THIS SEAT'S UNIT 3, never in an earlier seat's list: `printedTradeListsRoute`,
+  `organicSamples`, `observedShapeReaders.walker`, `generatorGoldenMaster`, `houseDescReadCensus`.
+- The classed reds of PLAIN BUILD 3's close stand unchanged in figure.
+
+### RESUME PLAN (a successor starts from this file alone, at this lane's tip)
+
+1. FIRST: COMMON, `START-PLAIN-BUILD-4.txt` (and through it START-PLAIN-BUILD-3's rulings (y) to (cc)), this file's
+   PLAIN BUILD 3 and 4 sections, `PROMISES-CUT-TO-THE-TRUTH.md`, and the chair's entries newer than N-110 that name
+   this lane.
+2. UNIT 4, DEAD COPY, each key only after your own search (pieces and namespaces included) finds no reader; a test
+   that pins only dead copy goes with it, named under SIGNED BY THE SEAT:
+   - `pricing.singleDossier` (its "e-mail you a full PDF" is false and printed nowhere; `lockedPriceSlots.census`
+     reads its price and lists it as the one priced block: that census arm moves with it);
+   - `pricing.tiers.founder.features` and `pricing.variant.tiers.founder.*` (the Founder card is never drawn; check
+     `tagline`, `standing`, `standingSub`, `chairsHeld` before each, since `tierPriceSlot` and the teaser read some);
+   - `authBlurb.*` (`tests/copy/pricingP9.test.js` pins both bodies), `landing.brief.h2` and `.body`, the size lines
+     (C37), the rest of `generate.quickMode` and `.advancedMode`, `auth.email.label`, `auth.discord.label`,
+     `auth.google.label` (from PLAIN BUILD 3's plan).
+3. THE STYLE LAW strikes "the simulator" (`the-engine`): word around it; never add an allow-list row.
+4. THE CLOSE: OLD-NEW whole; SIGNED BY THE SEAT; the pictures; what was not built; FOR THE JOINER.
+
+PLAIN BUILD 4 BUILT, its tip the commit that carries this line. No pull request.
