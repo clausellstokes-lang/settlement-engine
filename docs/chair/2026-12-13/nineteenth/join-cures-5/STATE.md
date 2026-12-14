@@ -906,3 +906,31 @@ stood outside the repository and is removed.
    `EconomicsLedger.jsx`, `LookPeople.jsx`, `OverviewTab.jsx`, `townRumors.js` and others), not named to this seat. THE
    CHAIR'S RULING (16:55 UTC): TOTALITY's eight files are the veil's builder's (T-2 point 3); `proseNumerics` 3 and
    `factLayers.walker` 1 go to this lane's successor with what the joiner's run of `tests/lint` whole lists.
+
+# JOIN CURES 12
+
+Seat: JOIN CURES 12, a builder seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe), seated on
+`docs/chair/2026-12-14/twentieth/prompts/START-JOIN-CURES-12.txt` on the record at `a40092a4746934a4edb25ad1b946fe63ab20a180`,
+sha256 `a62630aacb599668a4cb6d54cf5ebbcdd80174113c12c5abb7e6deb70d6f8cc7`, checked at seating. Session: its own,
+session_01ACmDYYEnFUdXfHoNwyrWQ5. Lane read by name at seating (19:05 UTC): `65b07827f1c36d1ef6cf78d61825ee323e12f4a9`,
+equal. Read on the record: COMMON-TWENTIETH whole; the start files by pointer (JOIN CURES 11, 9, 8, 7); T-1, T-2 point 3,
+T-5 points 2 and 6, T-6 point 5, T-11 point 3, T-14 (the entry that seats this seat); N-77 points 1 and 2. The joiner's
+STATE at `b6ea4debd476`: its row of `tests/lint` whole, HELD FOR THE ONE SIGNING, its RESUME PLAN. THE BASE (COMMON
+point 16 (d)): the joiner's figures for `b6ea4debd476`; `npm ci` exit 0.
+
+## THE UNITS (each a commit of its own)
+
+| unit | what | state | commit |
+|---|---|---|---|
+| 1 | ONE MERGE OF THE JOIN: `lane/fifth-join-2026-12-13` read by name at `b6ea4debd4766296b9535f2ce08b6b7854f6f2f6` (merge 48 and one commit of the joiner's STATE upon it). The join already held this lane (merge 48; the merge base is this lane's tip), so the merge is made with a commit of its own (`--no-ff`), as the predecessor's signed choice; the merged tree equals the join's tree file for file (`git diff` against it empty). By name after it: the edge guard and the guard of the app's own voice green, 7 of 7 | BUILT | `bd404d071b05` |
+
+## RESUME PLAN (JOIN CURES 12; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. Clone whole (`git fetch --unshallow origin`), `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and
+   check `git rev-parse HEAD` against it. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the record
+   (`lane/chair-2026-11-08`), `prompts/START-JOIN-CURES-12.txt` beside it, the chair's entries in
+   `CHAIR-HANDOFF-TWENTIETH.md` newer than T-14 that name this seat or lane, then this section.
+2. BUILT: unit 1 (`bd404d071b05`, the merge of the join at `b6ea4debd476`; the tree is the join's).
+3. NEXT: unit 2, the join's 25 red files under `tests/lint` (the joiner's table at `b6ea4debd476`, THE JOIN'S `tests/lint`
+   REDS, A ROW A FILE), each classed (A) to (E) of the start file, one table to the chair by message before any cure; then
+   (B) in one commit, (C) in another. Then unit 3, the share step's opening (T-5 point 6 (b)).
