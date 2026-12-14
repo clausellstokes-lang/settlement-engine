@@ -9152,3 +9152,79 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     FRAME 8, NAMES BUILD 6, ENGINE-CURE 21. JOIN CURES 5 takes the tenth once this entry stands. PEOPLE VOICES 3 takes
     the next place that frees (RUMORS 1 is at its close). After them: the count of the cultures' peoples and the plain
     surface's last seat, both to brief.
+
+- **N-114 TWO SEATS SEATED; THE TOWN'S OWN RUMORS BUILT, EVERY LINE READ; MERGES 21 AND 22 NAMED; THE HOSTED WORDS
+  BUILT AND READ; THE COUNT OF THE CULTURES' PEOPLES BRIEFED (written 04:53 UTC on 2026-12-14).**
+  - 1. THE PLACES. JOIN CURES 5 SEATED at 04:34 UTC, `session_01FbPLbc4B3FXGF7qpkjQhEX`, on a new lane
+    `lane/join-cures-5-2026-12-14` cut at `8ec7518da6831b1956fff5b8b96bb2272e0cbcde`. PEOPLE VOICES 3 SEATED at 04:37
+    UTC, `session_01FbPLbe9a3M3hVhMhp4nkCM`, on the voices' second lane at `c648ca694a8dc8502a5b8c7dece04b2fc156ae97`.
+    ITS SEATING MESSAGE REPLACES ITS START FILE'S PARAGRAPH "BESIDE YOU", because RUMORS 1 closed minutes after that
+    file was written: BEFORE ITS FIRST UNIT IT MERGES `lane/rumors-2026-12-14` ONCE, at the commit point 2 (a) names,
+    since both lanes move the same counts and the same generated files and a joiner that cures nothing could not meet
+    them. Nothing else of the rumors' files is its to change but point 2 (c).
+  - 2. THE TOWN'S OWN RUMORS, BUILT (N-108 point 2).
+    - (a) RUMORS 1 CLOSED: `RUMORS 1 BUILT 16922e6e1fba9f93c80a2e716304d09005325edc`, idle, nothing unpushed. AS
+      BUILT: one keyed set a town, read when the page is shown, nothing stored, no birth moved, from stored facts
+      alone; by size two, three, four, six, eight and ten, thorp to metropolis; three kinds mixed so that none shows
+      its kind, four in ten true, three in ten half right, three in ten false; for the maker under each its kind, one
+      line of what is so and the card that holds the matter; the whisper is one of the town's rumors in a person's
+      mouth, on about one card in twelve (203 of 2,435), spoken about once in a hundred quotes; the seat's head never
+      whispers and is never a false rumor's target. NO READER'S PAGE GAINS A RUMOR: the tab shows the set only on the
+      maker's own page, and a guard of the faces holds it. CORRECTED BY NAME: the chair told the owner the mix would
+      be about four, three and a half, two and a half in ten; the built weights stand as tuning values for his
+      signing, and he is told.
+    - (b) EVERY LINE READ BY THE CHAIR, with the whisper's code and the faces' gate: THE LINES STAND BUT FOUR
+      RE-WORDINGS, each of grammar or of a plain word. No named person among the 2,266 of the chair's own seventy-two
+      towns is under age, so a rumor of a sweetheart names no child.
+    - (c) THE FOUR, PEOPLE VOICES 3's UNIT 6 (sent by message at 04:40 UTC), through the rumors' own generator: EVERY
+      TROUBLE'S NOUN IS SINGULAR, so that every line which makes it a subject agrees (`noun.trouble.indebted` "the
+      town's debt"; `noun.trouble.politically_fractured` "the feud at the top"; `noun.trouble.mass_migration` "the
+      crush on the roads"); `true.cold-power`, the fifth line, becomes "{power} will stand against anything
+      {otherPower} might want." (a power's name may be plural); `half.crime`, the third line, "than the sign says";
+      `teller.temple`, "a caretaker" for a faith's own office. The chair scanned that table for the class: these are
+      all. Old beside new goes into that seat's list for the owner.
+    - (d) NAMED, NOT BUILT (the seat's own list, accepted): the lifting of a rumor to the players (A KEPT STOP TWICE
+      OVER, measured by message alone); a rumors chapter in the printed dossier; a lean for the whisper to be spoken
+      first; a filter of places named for a trade's person. HELD FOR THE ONE SIGNING: the two Rumors rows of the
+      device ceilings, the Rumors rows of the words' hold, the rumors' tuning values.
+  - 3. THE JOIN. MERGE 21 NAMED (04:40 UTC): the rumors' lane at the commit of point 2 (a), exactly; its generated
+    files re-run, never merged by hand; a birth moving, or a conflict beyond the files its own plan names, is a stop.
+    MERGE 22 NAMED: the hosted words' lane, `lane/hosted-words-2026-12-14`, at
+    `29a7588c2004b7c8fc1e4e8a4216b1dd1ee9e414` exactly; no other lane changes a file under `supabase`; its three
+    vitest files by name after it; the functions' own suites were run by its builder, not by the joiner. The voices'
+    lane comes once more at PEOPLE VOICES 3's close, after 21.
+  - 4. THE HOSTED WORDS (N-110 point 6 (c)).
+    - (a) HOSTED 1 CLOSED: `HOSTED 1 BUILT 29a7588c2004b7c8fc1e4e8a4216b1dd1ee9e414`: units 1, 2, 2b and 3 pushed; its
+      list old beside new and its deploy note (names only, no value) stand beside its STATE. THE SEAT DEPLOYED NOTHING
+      and touched no hosted database.
+    - (b) UNIT 3, THE WORDS, READ BY THE CHAIR LINE BY LINE (thirteen mails, ten replies): THEY STAND BUT ONE
+      SENTENCE. Checked in the code, each true: the free plan holds three saves and the paid plan has no limit of
+      saves; a visitor's daily limit is counted by the browser's own day, so it resets at local midnight; an account
+      has no daily limit; "Account > Support" and "Feedback & support" are the product's own labels of two things. THE
+      ONE: the reset mail's "It expires shortly" STAYS, by the plain surface's own (d): a sentence stays where a
+      person must act before a thing lapses. It is put back by the plain surface's last seat.
+    - (c) ITS HELD STOP, RULED. The one sentence the analyst and the interview say when the record holds no answer
+      names the machinery, and a person reads it. IT MOVES IN ALL ITS PLACES AT ONCE, as the list words it ("not on
+      record"; "Nothing on record answers this."): the two constants, the three lines of the models' prompts that
+      quote it, the three copies under `src`. Nothing else of a prompt changes. One guard arm holds the places to one
+      sentence, red first. With it "Thesis generation failed." as the list words it. THE PLAIN SURFACE'S LAST SEAT's:
+      the one seat after HOSTED 1 that may change those named lines under `supabase`.
+    - (d) ITS SLIP, said by the seat: a commit made while a push stood in its hook. The next push's gates ran over
+      that tree and stood equal to the base: accepted. One suite of the checkout's function is red in twelve cases at
+      the base and in the same twelve after: not this lane's.
+    - (e) FOR THE OWNER'S CHECKLIST, its point (3): the functions the deploy takes are listed by name in the lane's
+      `DEPLOY.md`, with the four settings the warning before a purge needs, the one line of the sign-in settings, and
+      how a deletion is cancelled by hand.
+  - 5. THE CULTURES. PEOPLES COUNT 1 IS BRIEFED (`prompts/START-PEOPLES-COUNT-1.txt`), a measure on a new lane
+    `lane/peoples-count-2026-12-14` cut at the join's tip: every list and table of the eleven sorted by people, from
+    the earlier measures and readers first; the bar a people must meet, measured on one town's roster (N-112 point 1
+    (a) stands: a name met again in another town is no defect); each people against that bar; the pairings that jar
+    today; the size of one culture, of the East-Asian-inspired culture made two and of the two African-inspired ones,
+    FOR THE OWNER BEFORE ANYTHING IS BUILT; last, the census of print sites. It changes no file of the product and
+    proposes no new name. It takes the place HOSTED 1 freed.
+  - 6. THE LINE. The hour the chair gave the owner in chat for his line was late by more than an hour at the measured
+    rate: CORRECTED to him in chat, by name.
+  - 7. THE PLACES. Ten run once PEOPLES COUNT 1 is seated: SERVER-VEIL 29, FIFTH JOIN 5, PLAIN REST 1, PLAIN DOSSIER
+    2, LOOK FRAME 8, NAMES BUILD 6, ENGINE-CURE 21, JOIN CURES 5, PEOPLE VOICES 3, PEOPLES COUNT 1. The next place
+    that frees goes to the plain surface's last seat (to brief: the Guide with the pills; point 4 (b) and (c); the
+    four rows of N-112 point 3 (b) (iii); the credit error's recovery; then the guard).
