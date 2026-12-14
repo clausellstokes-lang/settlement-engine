@@ -108,8 +108,11 @@ describe('MS-1 ROUTES 3: each twin of a card reads the card\'s reader; the impor
       return deriveMarketPrices({ economicState: town.economicState, worldState: null, settlementId: town.id || 'x', exportsShown: lists.exports, ...(printed ? { importsShown: lists.imports } : {}) }).imports.map((q) => q.label);
     };
     const aberbury = birth('pdfcure-village-1', 'village');
-    expect(quotes(aberbury, false), 'the record\'s list (non-vacuity)').toEqual(['Route maps and intelligence', 'Incense and votive candles', 'Gold and silver torcs', 'Timber', 'Fish']);
-    expect(quotes(aberbury, true)).toEqual(['Incense and votive candles', 'Gold and silver torcs', 'Timber', 'Fish']);
+    // RE-AIMED 2026-12-13 (ENGINE STEP 14, (a4); N-57 point 5): the price list reads its entries keyed: "Route maps and
+    // intelligence" prices as Maps, "Incense and votive candles" as Incense and Candles; the printed list is still the
+    // record's less its maps row.
+    expect(quotes(aberbury, false), 'the record\'s list (non-vacuity)').toEqual(['Maps', 'Incense', 'Candles', 'Gold and silver torcs', 'Timber', 'Fish']);
+    expect(quotes(aberbury, true)).toEqual(['Incense', 'Candles', 'Gold and silver torcs', 'Timber', 'Fish']);
     const umaagam = birth('pdfcure-thorp-59', 'thorp');
     expect(tradeListsAsPrinted(umaagam).tradeStopped, 'a siege cuts its trade (non-vacuity)').toBe(true);
     expect(quotes(umaagam, false)).toEqual(['Grain', 'Salt', 'Iron']);

@@ -28,7 +28,9 @@
  * PURE: no Date, no Math.random, no store, no mutation, zero draws.
  */
 
-import { REGIONAL_GOOD_CATEGORIES, normalizeGood } from '../region/goodsCatalog.js';
+import { REGIONAL_GOOD_CATEGORIES } from '../region/goodsCatalog.js';
+// ENGINE STEP 7 unit 2 (a2) (ii), N-12: a value carrying a good's own id is read at the door
+import { catalogueEntryOfId } from '../supply/listEntryGoods.js';
 import { subjectAxesActive } from './beliefAxes.js';
 import { SCARCITY_BANDS } from './beliefAxisSubjects.js';
 import { belief } from './beliefMap.js';
@@ -65,7 +67,7 @@ export function believedDearnessRank(band) {
  */
 export function goodClassOf(good) {
   if (typeof good !== 'string' || !good) return null;
-  const entry = normalizeGood(good);
+  const entry = catalogueEntryOfId(good);
   const category = entry ? String(entry.category) : '';
   return REGIONAL_GOOD_CATEGORIES.includes(category) ? category : null;
 }

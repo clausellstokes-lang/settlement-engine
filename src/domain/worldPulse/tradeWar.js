@@ -43,7 +43,8 @@
 
 import { contestOverThirdParty } from '../region/contestOverThirdParty.js';
 import { mintDirectedChannel } from '../region/graph.js';
-import { normalizeGood } from '../region/goodsCatalog.js';
+// ENGINE STEP 6 unit 2 (a1), the chair's principle (E-141 point 5 (a); N-7): a list's entry is read as its goods, keyed
+import { catalogueGoodsOfEntry, catalogueEntryOfId, keyedGoodId } from '../supply/listEntryGoods.js';
 import { clamp01 } from '../region/contestMath.js';
 import { supplyCompleteness } from './supplyCompleteness.js';
 import {
@@ -135,8 +136,7 @@ const WINDDOWN_SUMMARY = Object.freeze([
  * @param {any} value @returns {string|null}
  */
 function goodId(value) {
-  const good = normalizeGood(value);
-  return good ? good.id : null;
+  return keyedGoodId(value); // ENGINE STEP 7 (a2) (ii), N-12: one reading at the door; a good's own id is never re-read by its label
 }
 
 /**
@@ -254,7 +254,7 @@ function importedCommodities(snapshot, buyerId) {
   const eco = entry?.settlement?.economicState || entry?.settlement?.economy || {};
   const imports = eco.primaryImports || eco.imports || [];
   const ids = new Set();
-  for (const imp of imports) { const id = goodId(imp); if (id) ids.add(id); }
+  for (const imp of imports) for (const g of catalogueGoodsOfEntry(imp)) ids.add(g.id);
   return [...ids].sort(codepoint);
 }
 
@@ -266,7 +266,7 @@ function exportsCommodity(snapshot, supplierId, commodityId) {
   const entry = snapshot?.byId?.get?.(String(supplierId));
   const eco = entry?.settlement?.economicState || entry?.settlement?.economy || {};
   const exportsList = eco.primaryExports || eco.exports || [];
-  for (const e of exportsList) { if (goodId(e) === commodityId) return true; }
+  for (const e of exportsList) { if (catalogueGoodsOfEntry(e).some((g) => g.id === commodityId)) return true; }
   // Production also counts via supplyCompleteness producing a non-zero score.
   return supplyCompleteness(snapshot, supplierId, commodityId) > 0;
 }
@@ -387,7 +387,7 @@ export function evaluateTradeWar({ snapshot, worldState, rng, tick = 0, now = nu
     return item?.name || item?.settlement?.name || String(id);
   };
   const commodityLabelFor = (/** @type {any} */ commodityId) => {
-    const good = normalizeGood(commodityId);
+    const good = catalogueEntryOfId(commodityId);
     return good?.label || good?.sourceLabel || commodityId;
   };
   // The good as a word inside a sentence ("iron", "salted fish"); the headline that names

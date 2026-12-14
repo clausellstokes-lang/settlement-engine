@@ -101,6 +101,8 @@ import { stableSampleByWeight } from '../region/contestMath.js';
 import { clamp01 } from '../../kernel/math.js';
 import { stablePart } from './stablePart.js';
 import { abandonFloorScale } from './momentum.js';
+// ENGINE STEP 7 unit 2 (a2) (iii), N-12: a link's input prints through the door (a good's own id as its printed name)
+import { goodWordOfId } from '../supply/listEntryGoods.js';
 
 /** @typedef {{ fork?: (key: string) => { random: () => number } } | null} RngLike */
 /** @typedef {import('./supplyKernel.js').SpatialDigest} SpatialDigest */
@@ -928,22 +930,23 @@ function raidNews(aggressorId, targetId, stage, name, wrongVillage, confidence01
   const A = name(aggressorId);
   const V = name(stage.satelliteId);
   const Tn = name(targetId);
+  const good = goodWordOfId(stage.input);
   // Hoisted so the id and the kind cannot drift apart (npcGrowthKernel.js:704 idiom).
   const kind = wrongVillage ? 'webwar_wrong_village' : 'webwar_raid';
   const reasons = [
-    `${A} struck ${V} to sever ${Tn}'s supply of ${stage.input}.`,
+    `${A} struck ${V} to sever ${Tn}'s supply of ${good}.`,
   ];
   if (wrongVillage) {
     const readWord = confidence01 < 0.5 ? 'thin and much-doubted' : 'confident but stale';
-    reasons.push(`But ${V} no longer fed ${Tn}. The ${stage.input} had come by another road. ${A} burned the wrong village on a ${readWord} read: a misjudgment.`);
+    reasons.push(`But ${V} no longer fed ${Tn}. The ${good} had come by another road. ${A} burned the wrong village on a ${readWord} read: a misjudgment.`);
   }
   return {
     id: `wizard_news.${tick}.${kind}.${stablePart(aggressorId)}.${stablePart(stage.satelliteId)}.${stablePart(targetId)}`,
     kind,
     headline: wrongVillage ? `${A} burns the wrong village` : `${A} raids ${V}`,
     summary: wrongVillage
-      ? `${A} put ${V} to the torch believing it fed ${Tn}, but the ${stage.input} had come by another road for seasons. The atrocity bought nothing.`
-      : `${A}'s raiders put ${V}'s stores to the torch to sever ${Tn}'s supply of ${stage.input}. The villagers scatter; the town's web thins.`,
+      ? `${A} put ${V} to the torch believing it fed ${Tn}, but the ${good} had come by another road for seasons. The atrocity bought nothing.`
+      : `${A}'s raiders put ${V}'s stores to the torch to sever ${Tn}'s supply of ${good}. The villagers scatter; the town's web thins.`,
     reasons,
     settlementIds: [String(aggressorId), String(stage.satelliteId), String(targetId)],
     significance: 'major',

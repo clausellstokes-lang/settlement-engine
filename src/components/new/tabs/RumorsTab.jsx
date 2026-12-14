@@ -176,22 +176,20 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
   }, [sid, campaigns, includeGroundTruth, activatedDeityNames, nameFor]);
 
   // THE LAUNCH TEASER (owner addendum X-7b, 2026-10-30): the tab is always in the strip, and
-  // with no rumor ledger it shows the launch idiom and one short paragraph. The DM-truth
-  // sentence keeps the audience gate: never on the player view or a public dossier.
+  // with no rumor ledger it shows the launch idiom in one paragraph.
   // THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (a)): while the Realm
-  // is closed the pill is not drawn and the mark ends the paragraph, after its last sentence;
-  // the paragraph then keeps no gap for the pill. Opened, the teaser is as before.
+  // is closed the pill is not drawn and the paragraph holds the mark; the paragraph then keeps
+  // no gap for the pill. Opened, the pill is drawn and the mark is not.
+  // THE PLAIN SURFACE (N-110 point 5 (b)): the tab's own sentence about the realm's news goes on every face; the mark
+  // stands alone. THE TOWN'S OWN RUMORS stand above the realm's part on the maker's own page alone.
   if (!view) {
-    const name = settlement?.name || 'this settlement';
-    const dmView = !playerView && !publicDossier;
     const realmClosed = doorClosed(DOOR.REALM);
     return (
       <div data-testid="rumors-tab" style={{ padding: '12px 14px', fontFamily: sans }}>
+        {includeGroundTruth && <TownRumors settlement={settlement} />}
         <div data-testid="rumors-teaser" style={{ background: CARD, border: `1px solid ${BORDER}`, padding: '14px 16px' }}>
           {!realmClosed && <AvailableAtLaunchPill />}
           <p style={{ margin: realmClosed ? 0 : '8px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.sm, mobile), lineHeight: 1.6 }}>
-            {`What ${name} has heard from the rest of the realm, true or not, as the news reaches it.`}
-            {dmView && <span data-testid="rumors-teaser-dm">{' Beside each telling, what the DM knows to be true.'}</span>}
             <UnderDevelopmentMark doors={DOOR.REALM} />
           </p>
         </div>
@@ -201,6 +199,7 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
 
   return (
     <div data-testid="rumors-tab" style={{ padding: '12px 14px', fontFamily: sans }}>
+      {includeGroundTruth && <TownRumors settlement={settlement} />}
       <p style={{ margin: '0 0 12px', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
         What {settlement?.name || 'this settlement'} has heard, as it believes it.
       </p>
@@ -226,3 +225,52 @@ export default function RumorsTab({ settlement, saveId = null, playerView = fals
     </div>
   );
 }
+
+/**
+ * THE TOWN'S OWN RUMORS (RUMORS 1, N-108 point 2): one card a rumor, drawn as the realm's card is: the telling, where it
+ * is heard, and the maker's fold. Rendered on the maker's own page alone (the caller's `includeGroundTruth`): no reader's
+ * page gains a rumor, its kind or what is so.
+ * @param {{ words: ReadonlyArray<import('../../../domain/rumors/rumorWords.js').RumorWords> }} props
+ */
+function TownRumorCard({ words }) {
+  const mobile = useIsMobile();
+  return (
+    <article data-testid="town-rumor" style={{ border: `1px solid ${BORDER}`, background: CARD, padding: '10px 12px' }}>
+      <h4 style={{ margin: 0, color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 900, overflowWrap: 'anywhere' }}>
+        {words.telling}
+      </h4>
+      <p style={{ margin: '5px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
+        {words.heard}
+      </p>
+      {/* the chair's ruling of 04:02 UTC on 2026-12-14: the fold keeps no border and no ground of its own, and its summary
+          and body are set in the size of the line above it */}
+      <details style={{ marginTop: 6 }}>
+        <summary style={{ cursor: 'pointer', color: GOLD, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), fontWeight: 900 }}>
+          DM truth
+        </summary>
+        <div style={{ paddingTop: 4, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), lineHeight: 1.5 }}>
+          <div><strong style={{ color: INK }}>{words.kind}.</strong> {words.so}</div>
+          <div style={{ color: SECOND }}>{`${words.card.tab}: ${words.card.name}`}</div>
+        </div>
+      </details>
+    </article>
+  );
+}
+
+/** @param {{ settlement: any }} props */
+function TownRumors({ settlement }) {
+  const words = useMemo(() => townRumorWordsOf(settlement), [settlement]);
+  if (!words.length) return null;
+  return (
+    <section data-testid="town-rumors" style={{ marginBottom: 14 }}>
+      <h3 style={{ margin: '0 0 8px', color: INK, fontFamily: sans, fontSize: FS.sm, fontWeight: 900 }}>
+        {`Rumors in ${settlement?.name || 'this settlement'}`}
+      </h3>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        {words.map(w => <TownRumorCard key={w.id} words={w} />)}
+      </div>
+    </section>
+  );
+}
+
+import { townRumorWordsOf } from '../../../domain/rumors/rumorWords.js'; // RUMORS 1: at the end of the file, so no cited line moves

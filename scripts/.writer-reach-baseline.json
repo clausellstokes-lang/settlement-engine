@@ -85,7 +85,7 @@
   "judged": 12771,
   "lit": 710,
   "litName": 10655,
-  "dark": 1406,
+  "dark": 1419,
   "thinKeys": 16714,
   "thinShapes": 1199,
   "knownShapes": 547
@@ -103,7 +103,7 @@
  },
  "registerDigest": "66919206e4d932964430d33786b44f7d6de17566cc52e83fc5ee83647e2cfbf5",
  "pendingSurfaceCeiling": 0,
- "reviewableDarkCount": 395,
+ "reviewableDarkCount": 393,
  "darkUnregistered": [
   {
    "identity": "Bulk grain and flour on reasons",
@@ -358,12 +358,6 @@
    "rows": 464
   },
   {
-   "identity": "arcane_reagents on osr014",
-   "key": "arcane_reagents",
-   "shape": "osr014",
-   "rows": 348
-  },
-  {
    "identity": "arms on osr000",
    "key": "arms",
    "shape": "osr000",
@@ -382,6 +376,12 @@
    "rows": 416
   },
   {
+   "identity": "arms on osr003",
+   "key": "arms",
+   "shape": "osr003",
+   "rows": 388
+  },
+  {
    "identity": "arms on osr004",
    "key": "arms",
    "shape": "osr004",
@@ -392,6 +392,18 @@
    "key": "arms",
    "shape": "osr006",
    "rows": 497
+  },
+  {
+   "identity": "arms on osr012",
+   "key": "arms",
+   "shape": "osr012",
+   "rows": 393
+  },
+  {
+   "identity": "arms on osr013",
+   "key": "arms",
+   "shape": "osr013",
+   "rows": 351
   },
   {
    "identity": "asymmetry on relationshipMemory",
@@ -434,12 +446,6 @@
    "key": "backing01",
    "shape": "steadings",
    "rows": 444
-  },
-  {
-   "identity": "because on plan",
-   "key": "because",
-   "shape": "plan",
-   "rows": 800
   },
   {
    "identity": "belief_convergence on reasons",
@@ -720,6 +726,12 @@
   {
    "identity": "clock.bread_riot.chain.food_security.fishing on clockStages",
    "key": "clock.bread_riot.chain.food_security.fishing",
+   "shape": "clockStages",
+   "rows": 800
+  },
+  {
+   "identity": "clock.bread_riot.chain.food_security.forage on clockStages",
+   "key": "clock.bread_riot.chain.food_security.forage",
    "shape": "clockStages",
    "rows": 800
   },
@@ -1054,270 +1066,6 @@
    "rows": 1070
   },
   {
-   "identity": "custom.ale on osr003",
-   "key": "custom.ale",
-   "shape": "osr003",
-   "rows": 391
-  },
-  {
-   "identity": "custom.alum on osr012",
-   "key": "custom.alum",
-   "shape": "osr012",
-   "rows": 375
-  },
-  {
-   "identity": "custom.alum on osr013",
-   "key": "custom.alum",
-   "shape": "osr013",
-   "rows": 351
-  },
-  {
-   "identity": "custom.alum on osr015",
-   "key": "custom.alum",
-   "shape": "osr015",
-   "rows": 349
-  },
-  {
-   "identity": "custom.beer on osr003",
-   "key": "custom.beer",
-   "shape": "osr003",
-   "rows": 391
-  },
-  {
-   "identity": "custom.books_and_manuscripts on osr004",
-   "key": "custom.books_and_manuscripts",
-   "shape": "osr004",
-   "rows": 439
-  },
-  {
-   "identity": "custom.candles_and_wax on osr000",
-   "key": "custom.candles_and_wax",
-   "shape": "osr000",
-   "rows": 379
-  },
-  {
-   "identity": "custom.candles_and_wax on osr002",
-   "key": "custom.candles_and_wax",
-   "shape": "osr002",
-   "rows": 416
-  },
-  {
-   "identity": "custom.candles_and_wax on osr005",
-   "key": "custom.candles_and_wax",
-   "shape": "osr005",
-   "rows": 467
-  },
-  {
-   "identity": "custom.candles_and_wax on osr007",
-   "key": "custom.candles_and_wax",
-   "shape": "osr007",
-   "rows": 464
-  },
-  {
-   "identity": "custom.cavalry_mounts on osr002",
-   "key": "custom.cavalry_mounts",
-   "shape": "osr002",
-   "rows": 416
-  },
-  {
-   "identity": "custom.cavalry_mounts on osr013",
-   "key": "custom.cavalry_mounts",
-   "shape": "osr013",
-   "rows": 351
-  },
-  {
-   "identity": "custom.cultural_tourism_revenue on osr004",
-   "key": "custom.cultural_tourism_revenue",
-   "shape": "osr004",
-   "rows": 439
-  },
-  {
-   "identity": "custom.cultural_tourism_revenue on osr005",
-   "key": "custom.cultural_tourism_revenue",
-   "shape": "osr005",
-   "rows": 467
-  },
-  {
-   "identity": "custom.cultural_tourism_revenue on osr006",
-   "key": "custom.cultural_tourism_revenue",
-   "shape": "osr006",
-   "rows": 497
-  },
-  {
-   "identity": "custom.draft_horses on osr002",
-   "key": "custom.draft_horses",
-   "shape": "osr002",
-   "rows": 416
-  },
-  {
-   "identity": "custom.draft_horses on osr013",
-   "key": "custom.draft_horses",
-   "shape": "osr013",
-   "rows": 351
-  },
-  {
-   "identity": "custom.fine_metalwork_and_jewelry on osr004",
-   "key": "custom.fine_metalwork_and_jewelry",
-   "shape": "osr004",
-   "rows": 439
-  },
-  {
-   "identity": "custom.fine_metalwork_and_jewelry on osr005",
-   "key": "custom.fine_metalwork_and_jewelry",
-   "shape": "osr005",
-   "rows": 467
-  },
-  {
-   "identity": "custom.fine_wool_cloth on osr014",
-   "key": "custom.fine_wool_cloth",
-   "shape": "osr014",
-   "rows": 348
-  },
-  {
-   "identity": "custom.fine_wool_cloth on osr015",
-   "key": "custom.fine_wool_cloth",
-   "shape": "osr015",
-   "rows": 349
-  },
-  {
-   "identity": "custom.glassware on osr004",
-   "key": "custom.glassware",
-   "shape": "osr004",
-   "rows": 439
-  },
-  {
-   "identity": "custom.guild_manufactured_goods on osr000",
-   "key": "custom.guild_manufactured_goods",
-   "shape": "osr000",
-   "rows": 379
-  },
-  {
-   "identity": "custom.guild_manufactured_goods on osr002",
-   "key": "custom.guild_manufactured_goods",
-   "shape": "osr002",
-   "rows": 416
-  },
-  {
-   "identity": "custom.guild_manufactured_goods on osr014",
-   "key": "custom.guild_manufactured_goods",
-   "shape": "osr014",
-   "rows": 348
-  },
-  {
-   "identity": "custom.guild_manufactured_goods on osr015",
-   "key": "custom.guild_manufactured_goods",
-   "shape": "osr015",
-   "rows": 349
-  },
-  {
-   "identity": "custom.herbal_remedies on osr003",
-   "key": "custom.herbal_remedies",
-   "shape": "osr003",
-   "rows": 391
-  },
-  {
-   "identity": "custom.hunting_trophies on osr000",
-   "key": "custom.hunting_trophies",
-   "shape": "osr000",
-   "rows": 379
-  },
-  {
-   "identity": "custom.hunting_trophies on osr004",
-   "key": "custom.hunting_trophies",
-   "shape": "osr004",
-   "rows": 439
-  },
-  {
-   "identity": "custom.pass_transit_trade on osr013",
-   "key": "custom.pass_transit_trade",
-   "shape": "osr013",
-   "rows": 351
-  },
-  {
-   "identity": "custom.sulfur on osr012",
-   "key": "custom.sulfur",
-   "shape": "osr012",
-   "rows": 375
-  },
-  {
-   "identity": "custom.sulfur on osr013",
-   "key": "custom.sulfur",
-   "shape": "osr013",
-   "rows": 351
-  },
-  {
-   "identity": "custom.sulfur on osr015",
-   "key": "custom.sulfur",
-   "shape": "osr015",
-   "rows": 349
-  },
-  {
-   "identity": "custom.toll_revenue on osr013",
-   "key": "custom.toll_revenue",
-   "shape": "osr013",
-   "rows": 351
-  },
-  {
-   "identity": "custom.waterborne_freight_services on osr004",
-   "key": "custom.waterborne_freight_services",
-   "shape": "osr004",
-   "rows": 439
-  },
-  {
-   "identity": "custom.waterborne_freight_services on osr005",
-   "key": "custom.waterborne_freight_services",
-   "shape": "osr005",
-   "rows": 467
-  },
-  {
-   "identity": "custom.waterborne_freight_services on osr006",
-   "key": "custom.waterborne_freight_services",
-   "shape": "osr006",
-   "rows": 497
-  },
-  {
-   "identity": "custom.waterborne_freight_services on osr007",
-   "key": "custom.waterborne_freight_services",
-   "shape": "osr007",
-   "rows": 464
-  },
-  {
-   "identity": "custom.wild_honey on osr000",
-   "key": "custom.wild_honey",
-   "shape": "osr000",
-   "rows": 379
-  },
-  {
-   "identity": "custom.wild_honey on osr001",
-   "key": "custom.wild_honey",
-   "shape": "osr001",
-   "rows": 323
-  },
-  {
-   "identity": "custom.wild_honey on osr002",
-   "key": "custom.wild_honey",
-   "shape": "osr002",
-   "rows": 416
-  },
-  {
-   "identity": "custom.wild_honey on osr003",
-   "key": "custom.wild_honey",
-   "shape": "osr003",
-   "rows": 391
-  },
-  {
-   "identity": "custom.wild_honey on osr005",
-   "key": "custom.wild_honey",
-   "shape": "osr005",
-   "rows": 467
-  },
-  {
-   "identity": "custom.wild_honey on osr007",
-   "key": "custom.wild_honey",
-   "shape": "osr007",
-   "rows": 464
-  },
-  {
    "identity": "decayMultiplier on counterforce",
    "key": "decayMultiplier",
    "shape": "counterforce",
@@ -1352,12 +1100,6 @@
    "key": "desert",
    "shape": "byTerrain",
    "rows": 1250
-  },
-  {
-   "identity": "desert_salt on reasons",
-   "key": "desert_salt",
-   "shape": "reasons",
-   "rows": 4414
   },
   {
    "identity": "deterministic on conflictResolution",
@@ -1858,28 +1600,10 @@
    "rows": 9860
   },
   {
-   "identity": "fuel on osr000",
-   "key": "fuel",
-   "shape": "osr000",
-   "rows": 379
-  },
-  {
    "identity": "fuel on osr001",
    "key": "fuel",
    "shape": "osr001",
    "rows": 323
-  },
-  {
-   "identity": "fuel on osr002",
-   "key": "fuel",
-   "shape": "osr002",
-   "rows": 416
-  },
-  {
-   "identity": "fuel on osr003",
-   "key": "fuel",
-   "shape": "osr003",
-   "rows": 391
   },
   {
    "identity": "fuel on osr004",
@@ -1898,12 +1622,6 @@
    "key": "fuel",
    "shape": "osr006",
    "rows": 497
-  },
-  {
-   "identity": "fuel on osr007",
-   "key": "fuel",
-   "shape": "osr007",
-   "rows": 464
   },
   {
    "identity": "fuel on osr012",
@@ -2990,6 +2708,12 @@
    "key": "originTick",
    "shape": "osr002:npc_weavers_textile_workers",
    "rows": 112
+  },
+  {
+   "identity": "originTick on osr004:npc_fuller",
+   "key": "originTick",
+   "shape": "osr004:npc_fuller",
+   "rows": 88
   },
   {
    "identity": "originTick on osr004:npc_smelter",
@@ -5068,6 +4792,12 @@
    "rows": 112
   },
   {
+   "identity": "priorCauses on osr004:npc_fuller",
+   "key": "priorCauses",
+   "shape": "osr004:npc_fuller",
+   "rows": 88
+  },
+  {
    "identity": "priorCauses on osr004:npc_smelter",
    "key": "priorCauses",
    "shape": "osr004:npc_smelter",
@@ -5170,12 +4900,6 @@
    "rows": 561
   },
   {
-   "identity": "prosperityAccrued on osr002",
-   "key": "prosperityAccrued",
-   "shape": "osr002",
-   "rows": 416
-  },
-  {
    "identity": "prosperityAccrued on osr003",
    "key": "prosperityAccrued",
    "shape": "osr003",
@@ -5188,76 +4912,28 @@
    "rows": 467
   },
   {
+   "identity": "prosperityAccrued on osr006",
+   "key": "prosperityAccrued",
+   "shape": "osr006",
+   "rows": 525
+  },
+  {
    "identity": "prosperityAccrued on osr007",
    "key": "prosperityAccrued",
    "shape": "osr007",
    "rows": 464
   },
   {
+   "identity": "prosperityAccrued on osr012",
+   "key": "prosperityAccrued",
+   "shape": "osr012",
+   "rows": 393
+  },
+  {
    "identity": "proud on npcGrowth",
    "key": "proud",
    "shape": "npcGrowth",
    "rows": 1060
-  },
-  {
-   "identity": "proud on osr003:npc_bowyers_fletchers_guild",
-   "key": "proud",
-   "shape": "osr003:npc_bowyers_fletchers_guild",
-   "rows": 103
-  },
-  {
-   "identity": "proud on osr003:npc_caravaneer_s_post",
-   "key": "proud",
-   "shape": "osr003:npc_caravaneer_s_post",
-   "rows": 103
-  },
-  {
-   "identity": "proud on osr003:npc_craft_guilds_5_15",
-   "key": "proud",
-   "shape": "osr003:npc_craft_guilds_5_15",
-   "rows": 103
-  },
-  {
-   "identity": "proud on osr003:npc_merchant_warehouses",
-   "key": "proud",
-   "shape": "osr003:npc_merchant_warehouses",
-   "rows": 103
-  },
-  {
-   "identity": "proud on osr003:npc_mills_2_5",
-   "key": "proud",
-   "shape": "osr003:npc_mills_2_5",
-   "rows": 103
-  },
-  {
-   "identity": "proud on osr003:npc_parish_churches_2_5",
-   "key": "proud",
-   "shape": "osr003:npc_parish_churches_2_5",
-   "rows": 103
-  },
-  {
-   "identity": "proud on osr003:npc_power_landed_gentry",
-   "key": "proud",
-   "shape": "osr003:npc_power_landed_gentry",
-   "rows": 103
-  },
-  {
-   "identity": "proud on osr003:npc_town_granary",
-   "key": "proud",
-   "shape": "osr003:npc_town_granary",
-   "rows": 103
-  },
-  {
-   "identity": "proud on osr003:npc_town_watch",
-   "key": "proud",
-   "shape": "osr003:npc_town_watch",
-   "rows": 103
-  },
-  {
-   "identity": "proud on osr003:npc_weavers_textile_workers",
-   "key": "proud",
-   "shape": "osr003:npc_weavers_textile_workers",
-   "rows": 103
   },
   {
    "identity": "proud on osr004:npc_alchemist_quarter",
@@ -5278,6 +4954,12 @@
    "rows": 107
   },
   {
+   "identity": "proud on osr004:npc_elder_grove_council",
+   "key": "proud",
+   "shape": "osr004:npc_elder_grove_council",
+   "rows": 107
+  },
+  {
    "identity": "proud on osr004:npc_garrison",
    "key": "proud",
    "shape": "osr004:npc_garrison",
@@ -5290,9 +4972,9 @@
    "rows": 107
   },
   {
-   "identity": "proud on osr004:npc_major_hospital",
+   "identity": "proud on osr004:npc_mercenary_quarter",
    "key": "proud",
-   "shape": "osr004:npc_major_hospital",
+   "shape": "osr004:npc_mercenary_quarter",
    "rows": 107
   },
   {
@@ -5341,12 +5023,6 @@
    "identity": "proud on osr004:npc_veiled_de9d8ee5a0dd3dc3",
    "key": "proud",
    "shape": "osr004:npc_veiled_de9d8ee5a0dd3dc3",
-   "rows": 107
-  },
-  {
-   "identity": "proud on osr004:npc_veteran_s_lodge",
-   "key": "proud",
-   "shape": "osr004:npc_veteran_s_lodge",
    "rows": 107
   },
   {
@@ -5528,6 +5204,66 @@
    "key": "proud",
    "shape": "osr007:npc_veiled_0bc7035c2677d7f4",
    "rows": 107
+  },
+  {
+   "identity": "proud on osr012:npc_barracks",
+   "key": "proud",
+   "shape": "osr012:npc_barracks",
+   "rows": 103
+  },
+  {
+   "identity": "proud on osr012:npc_blacksmiths_3_10",
+   "key": "proud",
+   "shape": "osr012:npc_blacksmiths_3_10",
+   "rows": 103
+  },
+  {
+   "identity": "proud on osr012:npc_bowyers_fletchers_guild",
+   "key": "proud",
+   "shape": "osr012:npc_bowyers_fletchers_guild",
+   "rows": 103
+  },
+  {
+   "identity": "proud on osr012:npc_carriers_guild",
+   "key": "proud",
+   "shape": "osr012:npc_carriers_guild",
+   "rows": 103
+  },
+  {
+   "identity": "proud on osr012:npc_fish_market",
+   "key": "proud",
+   "shape": "osr012:npc_fish_market",
+   "rows": 103
+  },
+  {
+   "identity": "proud on osr012:npc_hunter_s_lodge",
+   "key": "proud",
+   "shape": "osr012:npc_hunter_s_lodge",
+   "rows": 103
+  },
+  {
+   "identity": "proud on osr012:npc_inn_multiple",
+   "key": "proud",
+   "shape": "osr012:npc_inn_multiple",
+   "rows": 103
+  },
+  {
+   "identity": "proud on osr012:npc_lord_s_appointee",
+   "key": "proud",
+   "shape": "osr012:npc_lord_s_appointee",
+   "rows": 103
+  },
+  {
+   "identity": "proud on osr012:npc_mills_2_5",
+   "key": "proud",
+   "shape": "osr012:npc_mills_2_5",
+   "rows": 103
+  },
+  {
+   "identity": "proud on osr012:npc_parish_churches_2_5",
+   "key": "proud",
+   "shape": "osr012:npc_parish_churches_2_5",
+   "rows": 103
   },
   {
    "identity": "provision on plan",
@@ -5738,6 +5474,12 @@
    "key": "resolveHold",
    "shape": "osr002:npc_weavers_textile_workers",
    "rows": 112
+  },
+  {
+   "identity": "resolveHold on osr004:npc_fuller",
+   "key": "resolveHold",
+   "shape": "osr004:npc_fuller",
+   "rows": 88
   },
   {
    "identity": "resolveHold on osr004:npc_smelter",
@@ -6454,30 +6196,6 @@
    "rows": 323
   },
   {
-   "identity": "stone on osr004",
-   "key": "stone",
-   "shape": "osr004",
-   "rows": 439
-  },
-  {
-   "identity": "stone on osr005",
-   "key": "stone",
-   "shape": "osr005",
-   "rows": 467
-  },
-  {
-   "identity": "stone on osr006",
-   "key": "stone",
-   "shape": "osr006",
-   "rows": 497
-  },
-  {
-   "identity": "stone on osr007",
-   "key": "stone",
-   "shape": "osr007",
-   "rows": 464
-  },
-  {
    "identity": "stone on reasons",
    "key": "stone",
    "shape": "reasons",
@@ -6518,6 +6236,348 @@
    "key": "supersessionReason",
    "shape": "proposals",
    "rows": 338
+  },
+  {
+   "identity": "supply.alum on osr012",
+   "key": "supply.alum",
+   "shape": "osr012",
+   "rows": 393
+  },
+  {
+   "identity": "supply.alum on osr013",
+   "key": "supply.alum",
+   "shape": "osr013",
+   "rows": 351
+  },
+  {
+   "identity": "supply.alum on osr015",
+   "key": "supply.alum",
+   "shape": "osr015",
+   "rows": 349
+  },
+  {
+   "identity": "supply.beeswax on osr000",
+   "key": "supply.beeswax",
+   "shape": "osr000",
+   "rows": 379
+  },
+  {
+   "identity": "supply.beeswax on osr002",
+   "key": "supply.beeswax",
+   "shape": "osr002",
+   "rows": 401
+  },
+  {
+   "identity": "supply.beeswax on osr004",
+   "key": "supply.beeswax",
+   "shape": "osr004",
+   "rows": 439
+  },
+  {
+   "identity": "supply.beeswax on osr005",
+   "key": "supply.beeswax",
+   "shape": "osr005",
+   "rows": 467
+  },
+  {
+   "identity": "supply.beeswax on osr007",
+   "key": "supply.beeswax",
+   "shape": "osr007",
+   "rows": 464
+  },
+  {
+   "identity": "supply.candles on osr000",
+   "key": "supply.candles",
+   "shape": "osr000",
+   "rows": 379
+  },
+  {
+   "identity": "supply.candles on osr002",
+   "key": "supply.candles",
+   "shape": "osr002",
+   "rows": 401
+  },
+  {
+   "identity": "supply.candles on osr003",
+   "key": "supply.candles",
+   "shape": "osr003",
+   "rows": 388
+  },
+  {
+   "identity": "supply.candles on osr004",
+   "key": "supply.candles",
+   "shape": "osr004",
+   "rows": 439
+  },
+  {
+   "identity": "supply.candles on osr005",
+   "key": "supply.candles",
+   "shape": "osr005",
+   "rows": 467
+  },
+  {
+   "identity": "supply.candles on osr007",
+   "key": "supply.candles",
+   "shape": "osr007",
+   "rows": 464
+  },
+  {
+   "identity": "supply.candles on osr008",
+   "key": "supply.candles",
+   "shape": "osr008",
+   "rows": 297
+  },
+  {
+   "identity": "supply.candles on osr009",
+   "key": "supply.candles",
+   "shape": "osr009",
+   "rows": 316
+  },
+  {
+   "identity": "supply.candles on osr010",
+   "key": "supply.candles",
+   "shape": "osr010",
+   "rows": 292
+  },
+  {
+   "identity": "supply.candles on osr011",
+   "key": "supply.candles",
+   "shape": "osr011",
+   "rows": 290
+  },
+  {
+   "identity": "supply.candles on osr014",
+   "key": "supply.candles",
+   "shape": "osr014",
+   "rows": 348
+  },
+  {
+   "identity": "supply.fish_oil on osr005",
+   "key": "supply.fish_oil",
+   "shape": "osr005",
+   "rows": 467
+  },
+  {
+   "identity": "supply.fish_oil on osr006",
+   "key": "supply.fish_oil",
+   "shape": "osr006",
+   "rows": 525
+  },
+  {
+   "identity": "supply.fish_oil on osr007",
+   "key": "supply.fish_oil",
+   "shape": "osr007",
+   "rows": 464
+  },
+  {
+   "identity": "supply.healing_waters on osr006",
+   "key": "supply.healing_waters",
+   "shape": "osr006",
+   "rows": 525
+  },
+  {
+   "identity": "supply.healing_waters on osr007",
+   "key": "supply.healing_waters",
+   "shape": "osr007",
+   "rows": 464
+  },
+  {
+   "identity": "supply.healing_waters on osr015",
+   "key": "supply.healing_waters",
+   "shape": "osr015",
+   "rows": 349
+  },
+  {
+   "identity": "supply.herbal_remedies on osr003",
+   "key": "supply.herbal_remedies",
+   "shape": "osr003",
+   "rows": 388
+  },
+  {
+   "identity": "supply.herbs on osr001",
+   "key": "supply.herbs",
+   "shape": "osr001",
+   "rows": 323
+  },
+  {
+   "identity": "supply.herbs on osr003",
+   "key": "supply.herbs",
+   "shape": "osr003",
+   "rows": 388
+  },
+  {
+   "identity": "supply.herbs on osr005",
+   "key": "supply.herbs",
+   "shape": "osr005",
+   "rows": 467
+  },
+  {
+   "identity": "supply.herbs on osr006",
+   "key": "supply.herbs",
+   "shape": "osr006",
+   "rows": 525
+  },
+  {
+   "identity": "supply.herbs on osr012",
+   "key": "supply.herbs",
+   "shape": "osr012",
+   "rows": 393
+  },
+  {
+   "identity": "supply.herbs on osr014",
+   "key": "supply.herbs",
+   "shape": "osr014",
+   "rows": 348
+  },
+  {
+   "identity": "supply.hunting_trophies on osr000",
+   "key": "supply.hunting_trophies",
+   "shape": "osr000",
+   "rows": 379
+  },
+  {
+   "identity": "supply.hunting_trophies on osr004",
+   "key": "supply.hunting_trophies",
+   "shape": "osr004",
+   "rows": 439
+  },
+  {
+   "identity": "supply.manufactured_goods on osr000",
+   "key": "supply.manufactured_goods",
+   "shape": "osr000",
+   "rows": 379
+  },
+  {
+   "identity": "supply.manufactured_goods on osr002",
+   "key": "supply.manufactured_goods",
+   "shape": "osr002",
+   "rows": 401
+  },
+  {
+   "identity": "supply.manufactured_goods on osr014",
+   "key": "supply.manufactured_goods",
+   "shape": "osr014",
+   "rows": 348
+  },
+  {
+   "identity": "supply.manufactured_goods on osr015",
+   "key": "supply.manufactured_goods",
+   "shape": "osr015",
+   "rows": 349
+  },
+  {
+   "identity": "supply.mineral_salts on osr012",
+   "key": "supply.mineral_salts",
+   "shape": "osr012",
+   "rows": 393
+  },
+  {
+   "identity": "supply.mineral_salts on osr013",
+   "key": "supply.mineral_salts",
+   "shape": "osr013",
+   "rows": 351
+  },
+  {
+   "identity": "supply.mineral_salts on osr015",
+   "key": "supply.mineral_salts",
+   "shape": "osr015",
+   "rows": 349
+  },
+  {
+   "identity": "supply.rare_texts on osr004",
+   "key": "supply.rare_texts",
+   "shape": "osr004",
+   "rows": 439
+  },
+  {
+   "identity": "supply.rare_texts on osr006",
+   "key": "supply.rare_texts",
+   "shape": "osr006",
+   "rows": 525
+  },
+  {
+   "identity": "supply.rare_texts on osr007",
+   "key": "supply.rare_texts",
+   "shape": "osr007",
+   "rows": 464
+  },
+  {
+   "identity": "supply.sacred_wood on osr000",
+   "key": "supply.sacred_wood",
+   "shape": "osr000",
+   "rows": 379
+  },
+  {
+   "identity": "supply.sacred_wood on osr001",
+   "key": "supply.sacred_wood",
+   "shape": "osr001",
+   "rows": 323
+  },
+  {
+   "identity": "supply.sacred_wood on osr002",
+   "key": "supply.sacred_wood",
+   "shape": "osr002",
+   "rows": 401
+  },
+  {
+   "identity": "supply.sacred_wood on osr003",
+   "key": "supply.sacred_wood",
+   "shape": "osr003",
+   "rows": 388
+  },
+  {
+   "identity": "supply.sacred_wood on osr004",
+   "key": "supply.sacred_wood",
+   "shape": "osr004",
+   "rows": 439
+  },
+  {
+   "identity": "supply.sacred_wood on osr005",
+   "key": "supply.sacred_wood",
+   "shape": "osr005",
+   "rows": 467
+  },
+  {
+   "identity": "supply.sacred_wood on osr007",
+   "key": "supply.sacred_wood",
+   "shape": "osr007",
+   "rows": 464
+  },
+  {
+   "identity": "supply.sacred_wood on osr012",
+   "key": "supply.sacred_wood",
+   "shape": "osr012",
+   "rows": 393
+  },
+  {
+   "identity": "supply.sacred_wood on osr014",
+   "key": "supply.sacred_wood",
+   "shape": "osr014",
+   "rows": 348
+  },
+  {
+   "identity": "supply.sulfur on osr012",
+   "key": "supply.sulfur",
+   "shape": "osr012",
+   "rows": 393
+  },
+  {
+   "identity": "supply.sulfur on osr013",
+   "key": "supply.sulfur",
+   "shape": "osr013",
+   "rows": 351
+  },
+  {
+   "identity": "supply.sulfur on osr015",
+   "key": "supply.sulfur",
+   "shape": "osr015",
+   "rows": 349
+  },
+  {
+   "identity": "supply.tools on osr004",
+   "key": "supply.tools",
+   "shape": "osr004",
+   "rows": 439
   },
   {
    "identity": "support on metadata",
@@ -6622,6 +6682,12 @@
    "rows": 464
   },
   {
+   "identity": "textiles on osr012",
+   "key": "textiles",
+   "shape": "osr012",
+   "rows": 393
+  },
+  {
    "identity": "textiles on osr013",
    "key": "textiles",
    "shape": "osr013",
@@ -6646,12 +6712,6 @@
    "rows": 1070
   },
   {
-   "identity": "throughput on osr002",
-   "key": "throughput",
-   "shape": "osr002",
-   "rows": 416
-  },
-  {
    "identity": "throughput on osr003",
    "key": "throughput",
    "shape": "osr003",
@@ -6664,10 +6724,22 @@
    "rows": 467
   },
   {
+   "identity": "throughput on osr006",
+   "key": "throughput",
+   "shape": "osr006",
+   "rows": 525
+  },
+  {
    "identity": "throughput on osr007",
    "key": "throughput",
    "shape": "osr007",
    "rows": 464
+  },
+  {
+   "identity": "throughput on osr012",
+   "key": "throughput",
+   "shape": "osr012",
+   "rows": 393
   },
   {
    "identity": "tierDrift on osr000",
@@ -7270,12 +7342,6 @@
    "rows": 107
   },
   {
-   "identity": "weakness on osr004:npc_banking_houses",
-   "key": "weakness",
-   "shape": "osr004:npc_banking_houses",
-   "rows": 87
-  },
-  {
    "identity": "weakness on osr004:npc_bardic_college",
    "key": "weakness",
    "shape": "osr004:npc_bardic_college",
@@ -7294,6 +7360,18 @@
    "rows": 107
   },
   {
+   "identity": "weakness on osr004:npc_elder_grove_council",
+   "key": "weakness",
+   "shape": "osr004:npc_elder_grove_council",
+   "rows": 107
+  },
+  {
+   "identity": "weakness on osr004:npc_fuller",
+   "key": "weakness",
+   "shape": "osr004:npc_fuller",
+   "rows": 88
+  },
+  {
    "identity": "weakness on osr004:npc_garrison",
    "key": "weakness",
    "shape": "osr004:npc_garrison",
@@ -7306,9 +7384,21 @@
    "rows": 107
   },
   {
+   "identity": "weakness on osr004:npc_luxury_goods_quarter",
+   "key": "weakness",
+   "shape": "osr004:npc_luxury_goods_quarter",
+   "rows": 87
+  },
+  {
    "identity": "weakness on osr004:npc_major_hospital",
    "key": "weakness",
    "shape": "osr004:npc_major_hospital",
+   "rows": 107
+  },
+  {
+   "identity": "weakness on osr004:npc_mercenary_quarter",
+   "key": "weakness",
+   "shape": "osr004:npc_mercenary_quarter",
    "rows": 107
   },
   {
@@ -7321,12 +7411,6 @@
    "identity": "weakness on osr004:npc_mills_2_5",
    "key": "weakness",
    "shape": "osr004:npc_mills_2_5",
-   "rows": 87
-  },
-  {
-   "identity": "weakness on osr004:npc_multiple_adventurers_guilds",
-   "key": "weakness",
-   "shape": "osr004:npc_multiple_adventurers_guilds",
    "rows": 87
   },
   {
@@ -7376,12 +7460,6 @@
    "key": "weakness",
    "shape": "osr004:npc_tailor_s_guild",
    "rows": 40
-  },
-  {
-   "identity": "weakness on osr004:npc_tanner_established",
-   "key": "weakness",
-   "shape": "osr004:npc_tanner_established",
-   "rows": 87
   },
   {
    "identity": "weakness on osr004:npc_veiled_cb463ca1bc3eac6f",

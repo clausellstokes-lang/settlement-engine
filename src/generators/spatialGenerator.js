@@ -4,6 +4,7 @@
  */
 import { defenseFactsOf } from '../domain/defense/defenseFacts.js';
 import { createGenerationWorldLaw } from './generationContext.js';
+import { hasInstitution } from '../domain/facts/institutions.js'; // STAPLE BUILD 1 U3: the riverside village's mill row read against the roster
 import { textOf } from '../domain/facts/textOf.js'; // R-C (CENSUS-2d): a declared cell gives back its text; CENSUS-1e's T-branch wiring enforces
 
 /**
@@ -340,7 +341,13 @@ export const generateSpatialLayout = (tier, institutions, tradeRoute, terrainTyp
         coastal:   sacredSubject
           ? { text: `${sacredSubject} and green above the tideline, a harbour lane leading down to the water`, needs: ['coast'] }
           : { text: 'A green above the tideline, a harbour lane leading down to the water', needs: ['coast'] },
-        riverside: { text: 'Village green beside the mill, the river road running through the centre', needs: ['river', 'institution: mill'] },
+        // STAPLE BUILD 1 U3 (the chair's ruling of 00:34 UTC, 2026-12-13): `textOf` carries a row's declaration and never
+        // reads it, so the mill row printed in a village whose roster holds no mill (the mill withdrawn where the staple
+        // is a substitute). The declaration is read here against the roster this function is handed, the roster after
+        // the withdrawal (facts/institutions.js :: hasInstitution); where no mill stands, the twin names only the river.
+        riverside: hasInstitution({ institutions }, 'mill')
+          ? { text: 'Village green beside the mill, the river road running through the centre', needs: ['river', 'institution: mill'] }
+          : { text: 'Village green on the riverbank, the river road running through the centre', needs: ['river'] },
         forest:    sacredBare
           ? `A clearing settlement: ${sacredBare}, green, and dwellings ringed by managed woodland`
           : 'A clearing settlement: green and dwellings ringed by managed woodland',

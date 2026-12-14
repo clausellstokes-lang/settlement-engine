@@ -298,6 +298,27 @@
   ],
   "moduleSideCitation": "§725.1 — the owner ruled no map leg in launch tuning at all; every map constant is module-side. These ids are enrolled by totality but are REFUSED `signed` and never reach the sitting's desk.",
   "tables": {
+    "src/domain/rumors/rumorsTuning.js#RUMORS_TUNING": {
+      "role": null,
+      "status": "draft",
+      "signedAt": null,
+      "unit": {
+        "countByTier.thorp": "count",
+        "countByTier.hamlet": "count",
+        "countByTier.village": "count",
+        "countByTier.town": "count",
+        "countByTier.city": "count",
+        "countByTier.metropolis": "count",
+        "countDefault": "count",
+        "kindWeights.true": "probability",
+        "kindWeights.half": "probability",
+        "kindWeights.false": "probability",
+        "sourceShare": "probability",
+        "whisperOdds": "probability"
+      },
+      "band": null,
+      "note": "RUMORS 1 (the nineteenth chair's ruling N-108 point 2, 2026-12-14): the town's own rumors, view time only (no birth reads it). countByTier: how many rumors a town holds at most (thorp 2, hamlet 3, village 4, town 6, city 8, metropolis 10; countDefault 4); kindWeights: the odds of each kind on a rumor's place (true 0.4, half right 0.3, dead wrong 0.3); sourceShare: one source holds at most this share of a town's rumors, rounded up, at least one (0.3). whisperOdds: of the people who may whisper (a reason the record gives, not of the top), how many hold the ground (0.35). The chair's figures as ruled; registered DRAFT, signed by none, the owner's to sign."
+    },
     "src/domain/voices/voicesTuning.js#VOICES_TUNING": {
       "role": null,
       "status": "draft",

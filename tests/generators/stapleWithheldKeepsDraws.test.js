@@ -1,0 +1,39 @@
+/**
+ * A HOUSE THE STAPLE WITHHOLDS TAKES ITS DRAWS AS BEFORE AND IS WITHDRAWN AFTER EVERY DRAW (STAPLE BUILD 6; the
+ * nineteenth chair's ruling of 08:43 UTC on 2026-12-13, its points 1 to 4, on N-19 point 4 (c) and (d)). U3's mill row,
+ * withdrawn from a place that lives on a substitute, comes under the rule:
+ * - THE ROSTER differs from the tree that withdraws nothing by the withdrawn row alone: the cascade reads the row as it
+ *   was drawn, so it rolls no second chance on it and no later draw moves;
+ * - THE FOOD RECORD and THE PROSPERITY STANDING differ in nothing: the food writer and the standing read the withdrawn
+ *   row as the draw gave it (a town is not poorer for a house its staple does not need).
+ * The figures below are each birth's in the tree that withdraws nothing (the tip `f30228c5e3` with U3's withdrawal
+ * switched off in a scratch tree, never committed; `N19-CUT3-MEASURE.md` (d) 3). Red at `d68da6bf4`.
+ */
+import { beforeAll, describe, expect, it } from 'vitest';
+import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
+import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
+import { censusPlan, configOf } from '../components/pageCensusWalk.shared.mjs';
+
+const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
+const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
+
+beforeAll(async () => { await loadGenerationLawPayloads(); });
+
+// [birth, the withdrawn row, the roster of the tree that withdraws nothing less that row, its figures]
+const CASES = [
+  ["r2r-thorp-0", "Access to external mill", ["Access to parish church","Burial ground","Dwellings (1-8)","Fishing community","Informal elder consensus","Subsistence farming","Water source","Woodcutter's camp"], { storageMonths: 2, resilienceScore: 61, band: "secure", standing: "Prosperous", prosperity: "Prosperous" }],
+  ["r2r-village-10", "Mill", ["Common grazing land","Dwellings (15-100)","Farmland","Fence (word of mouth)","Fisher's landing","Graveyard","Multiple water sources","Parish church","Peat cutter","Priest (resident)","River ferry"], { storageMonths: 2.1, resilienceScore: 51, band: "secure", standing: "Comfortable", prosperity: "Comfortable" }],
+  ["r2r-village-13", "Mill", ["Adventurers' charter hall","Apothecary","Carpenter","Common grazing land","Dwellings (15-100)","Farmland","Fisher's landing","Fishmonger","Graveyard","Hunter's lodge","Mine","Multiple water sources","Pack animal trader","Parish church","Priest (resident)","River boatyard","River ferry","Tailor","Thatcher","Wayside shrine"], { storageMonths: 2.1, resilienceScore: 51, band: "secure", standing: "Prosperous", prosperity: "Prosperous" }],
+  ["r2r-village-14", "Mill", ["Citizen militia","Common grazing land","Dairy farmer","Dwellings (15-100)","Farmland","Fisher's landing","Fuller","Graveyard","Multiple water sources","Palisade or earthworks","Parish church","Peat cutter","Priest (resident)","River boatyard","River ferry","Sawmill","Tannery","Village musician","Weekly market"], { storageMonths: 2.1, resilienceScore: 51, band: "secure", standing: "Comfortable", prosperity: "Comfortable" }],
+];
+
+describe('U3 under the rule: the withdrawn mill moves the roster by itself alone, and the food record and the standing not at all', () => {
+  it.each(CASES)('%s', (seed, withdrawn, roster, want) => {
+    const s = birth(seed);
+    const fs = s.economicState.foodSecurity;
+    expect(s.institutions.map((i) => i.name).sort()).toEqual(roster);
+    expect(s.institutions.some((i) => i.name === withdrawn)).toBe(false);
+    expect({ storageMonths: fs.storageMonths, resilienceScore: fs.resilienceScore, band: fs.foodRecord.band, standing: s.economicState.prosperityStanding, prosperity: s.economicState.prosperity }).toEqual(want);
+  }, 60_000);
+});

@@ -26,7 +26,9 @@
  * codepoint-sorted iteration so every derived list is stable.
  */
 
-import { normalizeGood, goodCriticality } from '../region/goodsCatalog.js';
+import { goodCriticality } from '../region/goodsCatalog.js';
+// ENGINE STEP 6 unit 2 (a1), the chair's principle (E-141 point 5 (a); N-7): a list's entry is read as its goods, keyed
+import { catalogueGoodsOfEntry, catalogueEntryOfId } from '../supply/listEntryGoods.js';
 import { canonExports } from '../canonicalAccessors.js';
 import { routeNetworkComponents, routeConnected } from './routeNetworkLedger.js';
 
@@ -66,8 +68,7 @@ export function goodIdsOf(raw) {
   const ids = new Set();
   if (!Array.isArray(raw)) return ids;
   for (const entry of raw) {
-    const good = normalizeGood(/** @type {never} */ (entry));
-    if (good && good.id) ids.add(String(good.id));
+    for (const good of catalogueGoodsOfEntry(/** @type {never} */ (entry))) if (good.id) ids.add(String(good.id));
   }
   return ids;
 }
@@ -81,7 +82,7 @@ export function goodIdsOf(raw) {
  * @returns {string}
  */
 export function goodLabelOf(goodId) {
-  const good = normalizeGood(/** @type {never} */ (goodId));
+  const good = catalogueEntryOfId(goodId);
   return good && good.label ? String(good.label) : String(goodId);
 }
 

@@ -556,6 +556,7 @@
    ["mill", "after-release", "Sets the mill's toll by who is asking, and charges the families who owe money far more than the rest", "27c3538cc1b2512b"],
    ["mill", "after-release", "Talks freely about the harvest and who brought what to the mill; it is a good place to hear who is short this year.", "2c76ef146295c661"],
    ["mill", "after-release", "The bakers would turn on the miller at once, and the people who ate the bread would not forgive it", "b197b64ead64c9e9"],
+   ["mill", "after-release", "The households who buy the flour would turn on the miller at once, and none of them would forgive it", "159d6a43f1be872d"],
    ["mill", "after-release", "The families who were overcharged would talk, and the mill's good name would go first", "aaaa7044b8f8931d"],
    ["mill", "after-release", "The miller has started counting logs and asking where they went", "ea76363c03ec5e6b"],
    ["mill", "after-release", "The other bakers would turn on both of them, and the miller would sell the baker out first", "713fa40696bfed4a"],

@@ -27,14 +27,18 @@ function censusBirth(seed) {
 }
 
 /** R3: [seed, the tab's shortfall (lb/day) the view must now hold, its old figure at the base] */
+// PINNED AGAIN 2026-12-13 (STAPLE BUILD 4; signed by the nineteenth chair, N-13 point 2): THE ONE HOME OF THE FOOD
+// SHARE (N-11 point 7 (b)) has the writer publish whole pounds that add up, its uncovered pounds its true gap rounded,
+// and the view and the tab print them. `r2s-succession_void-metropolis-3`: old 2035, new 2034 (the tab's remainder of
+// rounded rows was a pound above the true gap). `r2r-thorp-32`: old "1 lb/day, not 2", new 2 lb/day in both homes (2 lb
+// of 16, 13%, the writer's true gap), so it moves to KEEP.
 const R3_GONE = [
-  ['r2s-succession_void-metropolis-3', 2035, 0],
+  ['r2s-succession_void-metropolis-3', 2034, 0],
   ['r2s-wartime-metropolis-2', 20281, 19232],
   ['r2s-under_siege-hamlet-2', 65, 66],
-  ['r2r-thorp-32', 1, 2],
 ];
 /** R3: [seed, the shortfall both homes already shared] */
-const R3_KEEP = [['r2r-city-20', 1033], ['r2s-under_siege-town-3', 3331]];
+const R3_KEEP = [['r2r-city-20', 1033], ['r2s-under_siege-town-3', 3331], ['r2r-thorp-32', 2]];
 
 /** R2: [seed, the capture the row must now read, the row's old share at the base] */
 const R2_GONE = [['r2s-slave_revolt-metropolis-3', 46, 16], ['r2s-under_siege-metropolis-3', 45, 18], ['r2r-city-17', 18, 9], ['r2r-city-19', 23, 11]];
