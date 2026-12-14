@@ -887,11 +887,17 @@ point 1, N-115 point 10, N-116 point 3, N-117.
   form); `personRenameHeldForms` 2 of 20 (the base's one, and dp-hamlet-8's premise "Vasili Petrov"); `handlerPoolAdmits`
   1 of 3 (a re-deal of Mesoamerican-inspired names, no culture of this lane's).
 
-## FOR THE CHAIR (NAME FORMS BUILD 6)
+## SIGNED BY THE CHAIR (NAME FORMS BUILD 6)
 
-- `nameHeldThroughAssembly` A5 pins the mint's expression letter for letter, as EM-R4's row did; the row is retired by
-  the chair's word, the test is not. Not mine to sign under N-96 (a) (a row this seat did not build moved it). WHAT COULD
-  STAND: the pin re-aimed at the line as `1db60411f` wrote it, the assertion's sense kept. The chair's to rule.
+| holder | old | new | cause |
+|---|---|---|---|
+| `nameHeldThroughAssembly` A5, the constant `MINT_EXPRESSION` (the chair's message of 07:14 UTC) | `... \|\| generateSettlementName(culture);` | `... \|\| generateSettlementName(culture, npcs);` | the line as `1db60411f` wrote it under N-33 point 4; its packet row retired at N-119 point 5. A5 red at the base at that assertion alone, whole after (1 of 7 run by name, the rest of A5 green); A PLANT, the mint called before the custom name: A5 red; restored, `assembleSettlement.js` sha256 `0b3bacf6d1fa46ed` before and after. A1 stays red, held for the join's one signing |
+
+## THE CHAIR'S WORD SINCE SEATING (NAME FORMS BUILD 6)
+
+- 07:05 UTC, N-120 point 2 (b): THE EDGE GUARD IS A RULE. Where a push changes an import under `src`, run
+  `tests/architecture/engineCoreLazyEdge.test.js` by name before it and add no edge; a new edge is a STOP. Three edges
+  after merge 24 are the first page's builder's, not this lane's; a fourth would be.
 
 ## UNIT 3, THE READERS OF A NAME THE JOIN BROUGHT, MEASURED (by message, a STOP; 07:13 UTC)
 
