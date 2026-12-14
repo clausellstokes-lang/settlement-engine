@@ -34,7 +34,7 @@
  *
  * ZERO EAGER. Lazy route (AppViews registers it via lazy()).
  */
-import { GOLD, ANCHOR_OFFSET, serif_, FS, swatch } from './theme.js';
+import { GOLD, ANCHOR_OFFSET, FS, swatch } from './theme.js';
 import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE, FOUNDER_SEATS } from '../config/tierFacts.js';
 import { useFlag } from '../lib/flags.js';
 import LivingWorldTab from './howto/LivingWorldTab.jsx';
@@ -107,8 +107,8 @@ function GuideSection({ unit, heading, children }) {
 // tests/components/aboutSplit.test.jsx binds these keys to unitsForView(
 // ABOUT_GUIDE_VIEW) in BOTH directions, which is why the table is exported at all.
 export const SECTION_BLURBS = Object.freeze({
-  quick: 'The sixty-second path to a first settlement, and the idea underneath it.',
-  power: 'Sliders, stress conditions, neighbour links, and the campaign library.',
+  quick: 'A first settlement, step by step, and the idea underneath it.',
+  power: 'Priorities, stresses, neighbour links, campaigns and names.',
   living: 'The premium layer: how a whole region keeps moving between sessions.',
   ref: 'Navigation, the detail tabs, the workflow, and deep links to the Compendium.',
   faq: 'Credits, billing, gallery privacy, and how the simulator relates to AI.',
@@ -203,42 +203,27 @@ function QuickStart() {
   // steps below are clarity-mandated and stay plain in both states.
   const voiced = useFlag('handbookVoice');
 
+  // PLAIN LAST 2, unit C (the Guide's own rewrite, 2026-12-14): the essay says what the simulator does once, in plain
+  // prose; no generator, no engine, no control the app does not hold (the first screens' row 24: no AI-prompt export).
   const conceptIntro = (
     <div style={{ padding:'12px 14px', background:'linear-gradient(135deg,#1c1409 0%,#2d1f0e 100%)',
       marginBottom:14 }}>
-      <div style={{ fontFamily:serif_, fontSize: FS['16'], fontWeight:600, color:GOLD, marginBottom:6 }}>
-        A generator that keeps a world inside your bounds.
-      </div>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
         The town is simulated, so each piece explains the others. Every institution, NPC secret, power
-        tension and export emerges from the mechanical relationships that governed real historical
-        settlements.
+        tension and export follows from the pressures that governed real historical settlements.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
-        <strong style={{ color:GOLD }}>Constraint-driven</strong> is the core principle. You constrain what's
-        possible: sliders, stress conditions, forced institutions, terrain, neighbour relationships. The
-        settlement that comes out satisfies all your constraints at once. That's meaningfully different
-        from rolling tables or selecting from a list.
+        <strong style={{ color:GOLD }}>Constraint</strong> is the method. You set what is possible (priorities,
+        stress conditions, forced institutions, terrain, neighbours), and the settlement satisfies all of it at once.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
         <strong style={{ color:GOLD }}>Coherence</strong> follows from constraint. A struggling frontier town
         with high criminal priority will have a corrupt guard, underfunded walls, a black market, and NPCs
-        whose secrets reflect exactly that pressure, because all those outputs are derived from the same
-        constraint set.
-      </p>
-      <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
-        <strong style={{ color:GOLD }}>The Narrative Refinement Layer</strong> is powered by AI. You can optionally refine the simulator's output
-        into table-ready prose. Hit the purple button in any saved settlement and the layer
-        synthesizes the full settlement state into narrative. Power tensions, economic pressures,
-        historical character, and daily texture become a coherent voice grounded in what was
-        actually simulated.
+        whose secrets reflect exactly that pressure, because all of them come from the same constraints.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:0 }}>
-        <strong style={{ color:GOLD }}>Narrative AI Prompt</strong> is for deeper work. The export
-        button packages the full settlement brief (economy, power structure, NPC goals and secrets,
-        stress conditions, history) as a structured prompt for any external AI tool. Because the
-        brief is coherent, an outside assistant has the same facts each time you ask. Hand it to
-        any AI assistant and ask it anything about the settlement.
+        <strong style={{ color:GOLD }}>The Narrative Refinement Layer</strong> is powered by AI. On a saved
+        settlement, <strong>Polish with AI</strong> turns what the simulator holds into table-ready prose.
       </p>
     </div>
   );
@@ -247,14 +232,15 @@ function QuickStart() {
     <>
       <SubHead>Your first settlement</SubHead>
       <ol className="guide-steps">
-      <Step n={1}>Signed in, pick a <strong>mode</strong> on the Create tab: <strong>Basic</strong> for minimal config (size, route, threat, terrain) or <strong>Advanced</strong> for the full step-by-step wizard with priority sliders, institution toggles, services, and trade dynamics.</Step>
-      <Step n={2}>Pick a <strong>tier</strong>. Hamlet or Village for a small roadside settlement, Town for a proper community. Without an account you forge a {ANON_MAX_SIZE_LABEL} only; sign in free for every size.</Step>
-      <Step n={3} aside={<>To get a specific service such as <em>Remove Curse</em> or <em>Healing</em>, find the institution that provides it in the Compendium's <strong>Institutions</strong> tab, then force that institution in Advanced mode's <strong>Institutions</strong> step.</>}>Pick a <strong>trade route</strong>. Road is the safe default. Port and Crossroads produce richer economies. Pick a <strong>nearby terrain</strong>. Forests, mountains, and coastlines affect what resources appear and which supply chains are viable.</Step>
-      <Step n={4}>Hit <strong>Generate</strong>. Read the <strong>Overview</strong> tab first.</Step>
-      <Step n={5}>Browse the <strong>NPCs</strong> and <strong>Power</strong> tabs to build your session picture. Daily Life is for mid-session quick reference.</Step>
-      <Step n={6}><strong>Save</strong> to the {LIBRARY} tab to keep it for future sessions. You can also <strong>Export</strong> a print-ready PDF briefing (unlimited with Cartographer; on a free account, {SINGLE_DOSSIER_PRICE} keeps a saved settlement's PDF), or copy the Narrative AI Prompt for any AI assistant.</Step>
+      <Step n={1}>Open <strong>Create</strong> and choose <strong>Basic</strong> or <strong>Advanced</strong>.</Step>
+      <Step n={2}>Choose a <strong>Size</strong>. Without an account, every settlement is a {ANON_MAX_SIZE_LABEL}.</Step>
+      <Step n={3}>Choose a <strong>Trade Route</strong> and a <strong>Terrain</strong>.</Step>
+      <Step n={4}>Press <strong>Forge a draft</strong>.</Step>
+      <Step n={5}>Before the session, read <strong>Overview</strong>, <strong>NPCs</strong> and <strong>Power</strong>; at the table, keep <strong>Daily Life</strong> open.</Step>
+      <Step n={6}>Press <strong>Save to Library</strong>.</Step>
+      <Step n={7}>In the {LIBRARY}, press <strong>Export PDF</strong> on the saved settlement (with Cartographer; on a free account, {SINGLE_DOSSIER_PRICE} keeps a saved settlement&rsquo;s PDF).</Step>
       </ol>
-      <Tip>You don't need to read every section before the session starts. The Overview and Daily Life are designed for the table. The other tabs are for prep and immersion.</Tip>
+      <Tip>For a particular service, such as <em>Remove Curse</em>, find the institution that provides it in the Compendium&rsquo;s <strong>Institutions</strong> tab and force it in Advanced&rsquo;s <strong>Institutions</strong> step.</Tip>
     </>
   );
 
@@ -269,25 +255,27 @@ function QuickStart() {
 }
 
 function PowerUser() {
+  // PLAIN LAST 2, unit C, section 2 (2026-12-14): one task a heading, one act a step, each control by its printed label.
+  // Gone: the neighbour-bias step (no control writes it since R-5b), the AI-prompt exports (the first screens' row 24),
+  // the machinery's names (row 30), what Quick start already says, and the World Map's step while the Realm is shut.
   return (
     <>
       <div className="guide-group">
-        <SubHead>Sliders, stresses and institutions</SubHead>
+        <SubHead>Priorities, stresses and institutions</SubHead>
         <p>
-          The five sliders compete for institutional probability. Raising Economy doesn't suppress Military,
-          it makes economic institutions more likely. High Religion with low Magic triggers heresy suppression.
-          High Criminal with low Military enables shadow governance. Think of sliders as describing what the
-          settlement <em>cares about</em>.
+          The five sliders compete for institutional probability: under <strong>Priorities</strong> in Advanced, Economy,
+          Military, Magic, Religion and Criminal say what the settlement <em>cares about</em>. Raising Economy doesn&rsquo;t
+          suppress Military; it makes economic institutions more likely.
+          High Religion with low Magic triggers heresy suppression.
+          High Criminal with low Military enables shadow governance.
         </p>
         <p>
-          An archetype sets the five sliders for you. Random rolls them fresh for each settlement; Custom leaves them to you.
+          Under <strong>Character</strong>, an <strong>Archetype</strong> sets the five Priorities. <strong>Random</strong> rolls
+          them fresh for each settlement; <strong>Custom</strong> leaves them to you.
         </p>
         <p>
-          Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure.
-        </p>
-        <p>
-          With Random on, the nearby resources are picked to suit the route and terrain, and some may begin depleted.
-          Turn Random off to set each one yourself.
+          With <strong>Random</strong> on under <strong>Nearby Resources</strong>, the resources are picked to suit the route and
+          terrain, and some may begin depleted. Turn Random off to set each one yourself.
         </p>
         <p>
           An isolated town or larger is supported first by local food, its hinterland, reserves, seasonal access and
@@ -295,9 +283,8 @@ function PowerUser() {
           as a last resort.
         </p>
         <ol className="guide-steps">
-        <Step n={1}>In Advanced mode's <strong>Institutions</strong> step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size. A hermit kingdom excludes all trade infrastructure.</Step>
-        <Step n={2}>Apply <strong>Stress Conditions</strong> (Famine, Plague, Siege, Political Fracture, etc.) to shift the entire output. Stresses are not cosmetic. They modify institution probabilities, NPC goals, power tensions, and safety profiles.</Step>
-        <Step n={3}>Multiple stresses <strong>compound</strong>. Famine with Political Fracture means food distribution contested by powers. The Overview's crisis card carries each active stress.</Step>
+        <Step n={1}>In Advanced&rsquo;s <strong>Institutions</strong> step, force or forbid an institution.</Step>
+        <Step n={2}>Under <strong>Settlement Stress</strong>, choose one or more stresses. Each changes institution probabilities, NPC goals, power tensions and safety, and several compound.</Step>
         </ol>
         <Tip>Forces and exclusions persist through regeneration.</Tip>
         <Tip>A forced institution is placed unless the world's rules refuse it, and one forced below its usual size keeps its own description. The settlement's other text may not mention it, and two institutions that normally exclude each other both stay.</Tip>
@@ -305,33 +292,22 @@ function PowerUser() {
 
       <div className="guide-group">
         <SubHead>Linking settlements as neighbours</SubHead>
-        <p>
-          Forge settlements that know about each other. The relationship type modifies the economic engine,
-          power weights, and institution probabilities. All linking is done from the <strong>{LIBRARY}</strong> tab.
-        </p>
         <ol className="guide-steps">
-        <Step n={1}>Open a saved settlement in the <strong>{LIBRARY} tab</strong>. In the detail view, click <strong>Link a Neighbouring Settlement</strong> and choose another saved settlement.</Step>
-        <Step n={2}>Pick a relationship type: Trade Partner, Allied, Patron, Client, Rival, Cold War, or Hostile. The relationship is bidirectional and both settlements update immediately.</Step>
-        <Step n={3}>To bias a <em>new</em> settlement against an existing neighbour: in the {LIBRARY} tab, click <strong>Set as Neighbour</strong> on a saved settlement. The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before the settlement is forged.</Step>
-        <Step n={4}>Open either settlement's <strong>Relationships</strong> tab to see the inter-settlement picture: relationship, NPC contacts, and active engagements.</Step>
-        <Step n={5}>With Cartographer, use <strong>Edit Names</strong> in the {LIBRARY} tab to rename any NPC or power. Changes cascade to all linked partner records automatically.</Step>
+        <Step n={1}>Open a saved settlement in the {LIBRARY} and press <strong>Link a Neighbouring Settlement</strong>, then choose another saved settlement.</Step>
+        <Step n={2}>Choose a relationship type: Trade Partner, Allied, Patron, Client, Rival, Cold War, or Hostile. The relationship is bidirectional and both settlements update immediately.</Step>
+        <Step n={3}>Open either settlement&rsquo;s <strong>Relationships</strong> tab for the relationship, its NPC contacts and its active engagements.</Step>
         </ol>
-        <Tip>A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers. A Patron creates dependency chains in the client's economy. A Cold War seeds clandestine intelligence powers (deep-cover operatives, commercial fronts) on both sides.</Tip>
+        {/* The chair's ruling of 11:22 UTC, 2026-12-14: what a link makes, read in SettlementsPanel's handleLink alone. */}
+        <Tip>A link adds each settlement to the other&rsquo;s neighbour network and gives both NPC contacts and conflicts that suit the relationship type.</Tip>
       </div>
 
       <div className="guide-group">
-        <SubHead>Managing Saved Settlements &amp; Campaigns</SubHead>
-        <p>
-          The {LIBRARY} tab is your campaign library. Your saves live here; campaigns, linking, and map placement come with Cartographer.
-          <UnderDevelopmentMark doors={DOOR.REALM} />
-        </p>
+        <SubHead>Campaigns and names</SubHead>
         <ol className="guide-steps">
-        <Step n={1}><strong>Save</strong> after generating to store a settlement in your library.</Step>
-        <Step n={2}><strong>Campaigns</strong> (Cartographer). Group settlements into named campaign folders directly inside the {LIBRARY} tab. Use the arrow button on any saved settlement to move it between campaigns. Export a campaign to PDF for a complete campaign dossier.</Step>
-        <Step n={3}><strong>Export PDF</strong> from the detail view header for a print-ready settlement brief, or export a full campaign PDF from the campaign folder.</Step>
-        <Step n={4}><strong>Narrative AI Prompt</strong> and <strong>Map AI Prompt</strong> exports are also available in the detail view. Use these to feed your settlement into an AI assistant for session fiction or map generation.</Step>
-        <Step n={5}><strong>Edit Names</strong> (Cartographer) lets you rename any NPC or power. Changes propagate to all linked neighbour records automatically.</Step>
-        <Step n={6}><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.<UnderDevelopmentMark doors={DOOR.REALM} /></Step>
+        <Step n={1}>With Cartographer, create a campaign in the {LIBRARY} and move saved settlements into it. A campaign exports as one PDF from its folder.</Step>
+        <Step n={2}>With Cartographer, rename any NPC or power under <strong>Edit Names</strong> on a saved settlement. The change reaches every linked neighbour&rsquo;s records.</Step>
+        {/* The World Map's step runs through the Realm (lib/underDevelopment.js): it returns with that door, its words as they were. */}
+        {!doorClosed(DOOR.REALM) && <Step n={3}><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.</Step>}
         </ol>
       </div>
     </>

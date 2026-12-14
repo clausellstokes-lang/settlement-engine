@@ -70,7 +70,7 @@ describe('The landing voice CTA — a refusal never navigates', () => {
 
     const said = (await screen.findByRole('alert')).textContent;
     expect(said).toContain(narrateWords().rubric);
-    expect(said).toContain('reads a town that already exists');
+    expect(said).toContain('Forge a settlement first.');
     expect(onNavigate, 'the refusal navigated, which is the defect it replaced').not.toHaveBeenCalled();
   });
 

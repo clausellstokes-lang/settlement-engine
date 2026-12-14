@@ -55,7 +55,8 @@ describe('Keeper’s Handbook ↔ engine claims parity', () => {
   it('Rival: compete-economy + military hardening are real; the struck "elevates criminal presence" drift stays out', () => {
     expect(REL_DYNAMICS.rival.economyMode).toBe('compete');
     expect(REL_DYNAMICS.rival.militaryBias).toBeGreaterThan(0);
-    expect(handbook).toMatch(/Rival crowds into the same export markets/);
+    // THE TIP CUT (the chair's ruling of 11:22 UTC, 2026-12-14, signed): the Guide tells of no effect a link does not make.
+    expect(handbook).not.toMatch(/Rival crowds into the same export markets/);
     // The engine has NO rival→criminal-presence knob (REL_DYNAMICS carries
     // economyMode/govMirrorW/govAntithesisW/militaryBias only) — the old prose
     // claim drifted and was struck (C3 finding 1). Keep it out.
@@ -67,12 +68,12 @@ describe('Keeper’s Handbook ↔ engine claims parity', () => {
 
   it('Patron: the dependency-chain claim rides the dependent economy mode', () => {
     expect(REL_DYNAMICS.patron.economyMode).toBe('dependent');
-    expect(handbook).toMatch(/Patron creates dependency chains/);
+    expect(handbook).not.toMatch(/Patron creates dependency chains/);
   });
 
   it('Cold War: clandestine intelligence FACTIONS — never "intelligence NPCs" (finding 9)', () => {
     expect(handbook).not.toMatch(/intelligence NPCs/);
-    expect(handbook).toMatch(/Cold War seeds clandestine intelligence powers/);
+    expect(handbook).not.toMatch(/Cold War seeds clandestine intelligence powers/);
     expect(getMirrorFactionLabel('military', 'cold_war', 'X')).toMatch(/Deep Cover Operatives/);
     expect(getMirrorFactionLabel('criminal', 'cold_war', 'X')).toMatch(/Clandestine Network/);
   });

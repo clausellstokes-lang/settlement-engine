@@ -13,6 +13,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SECTION_HELP, SYSTEMS_HEALTH_VINTAGE } from '../../src/copy/sectionHelp.js';
+import { en } from '../../src/copy/en.js';
+import { whisperById } from '../../src/domain/display/guidanceRegistry.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const META_WORDS = /\b(this (section|page|tab|panel|card)|the (section|page|tab) (shows|explains|lists)|click|tap|hover|below|above)\b/i;
@@ -103,6 +105,28 @@ describe('the ? pills say one plain thing each', () => {
     }
     expect(handed.length, 'anti-vacuity: the pills are found where they are handed').toBeGreaterThanOrEqual(entries.length);
     expect(wrong, 'a pill handed words that are not one of the nine').toEqual([]);
+  });
+
+  // EVERY HELP ON THE PAGE THAT MAKES A SETTLEMENT IS READ AGAINST ITS CONTROL (the chair, N-133 point 2 (b),
+  // 2026-12-14; PLAIN LAST 2, unit A): each `<Lbl topic="x">Label</Lbl>` whose help the registry knows opens a help
+  // titled by the control's own label, letter for letter, in two sentences at most, naming no raw key.
+  it('every help on the page that makes a settlement is titled by its control and holds two sentences at most', () => {
+    const panel = readFileSync(join(ROOT, 'src/components/ConfigurationPanel.jsx'), 'utf8');
+    const read = [];
+    const wrong = [];
+    for (const m of panel.matchAll(/<Lbl topic="([a-z-]+)">([^<]+)<\/Lbl>/g)) {
+      const [, topic, label] = m;
+      if (!whisperById(`config_${topic.replace(/-/g, '_')}`)) continue;
+      const camel = topic.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+      const { title, body } = en.guidance.compendium[camel];
+      read.push(topic);
+      if (title !== label) wrong.push(`${topic}: title "${title}" is not the control's label "${label}"`);
+      const sentences = body.split(/(?<=[.!?])\s+/).filter(Boolean);
+      if (sentences.length > 2) wrong.push(`${topic}: ${sentences.length} sentences`);
+      if (/"[a-z][a-z_-]*"|[=≠]/.test(body)) wrong.push(`${topic}: a raw key or a sign in "${body}"`);
+    }
+    expect(read.length, 'anti-vacuity: the six helps are read').toBe(6);
+    expect(wrong).toEqual([]);
   });
 
   it('the Systems Health pill carries the vintage sentence the document prints (the G5 twin)', () => {

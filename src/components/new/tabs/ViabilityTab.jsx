@@ -33,7 +33,7 @@ import { edged } from '../../../design/edgedBox.js';
 import { FLUSH } from '../../../design/flush.js';
 
 /** The page's one first-survey vintage label (owner-queue #28 at one site per page, X-8). */
-export const FIRST_SURVEY_LABEL = 'Judged at the first survey; not re-run since.';
+export const FIRST_SURVEY_LABEL = 'Judged at the first survey.';
 
 /** DS-DEF-12's one position on this page (W2 DEF construction C3–C5). */
 const ISOLATION_SUPPORT_MOUNT = 'viability.isolationSupport';

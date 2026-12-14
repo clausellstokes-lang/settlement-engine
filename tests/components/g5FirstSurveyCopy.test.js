@@ -57,7 +57,7 @@ describe('G5 first-survey framing — ViabilityTab (Outlook)', () => {
   // headers no longer carry their own "· First Survey" suffix.
   test('the page carries ONE vintage label, and the coaching caption is gone', () => {
     const src = read(VIABILITY_TAB);
-    expect(src).toMatch(/Judged at the first survey; not re-run since\./);
+    expect(src).toMatch(/Judged at the first survey\./);
     expect(src.match(/first survey/gi) || [], 'the vintage is said once in this file').toHaveLength(1);
     // Negative: the coaching sentences stay dead.
     expect(src).not.toMatch(/This tab checks whether/); // anchored: the toMatch on the vintage label above reads this same source

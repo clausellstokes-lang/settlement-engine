@@ -11,27 +11,6 @@
     {
       "rule": "machinery",
       "file": "src/components/HowToUse.jsx",
-      "text": "A generator that keeps a world inside your bounds.",
-      "count": 1,
-      "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
-    },
-    {
-      "rule": "machinery",
-      "file": "src/components/HowToUse.jsx",
-      "text": "Forge settlements that know about each other. The relationship type modifies the economic engine, power weights, and institution probabilities. All linking is done from the",
-      "count": 1,
-      "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
-    },
-    {
-      "rule": "machinery",
-      "file": "src/components/HowToUse.jsx",
-      "text": "on a saved settlement. The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before the settlement is forged.",
-      "count": 1,
-      "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
-    },
-    {
-      "rule": "machinery",
-      "file": "src/components/HowToUse.jsx",
       "text": "Every catalog the engine uses is in the",
       "count": 1,
       "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
@@ -98,20 +77,6 @@
       "text": "Reviewed definition. Runtime status is evaluated per generated settlement; this card does not claim the chain is running.",
       "count": 1,
       "keeps": "a sentence only the custom content door reaches is the doors' lane's, not built (START-PLAIN-REST-1 ruling (c))"
-    },
-    {
-      "rule": "machinery",
-      "file": "src/components/howto/HandbookVoiced.jsx",
-      "text": "A generator that keeps a world inside your bounds.",
-      "count": 1,
-      "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
-    },
-    {
-      "rule": "machinery",
-      "file": "src/components/howto/HandbookVoiced.jsx",
-      "text": "is powered by AI, and it waits under a single button. When you want table-ready prose, the layer gathers the whole simulated state (the power tensions, the strain on the purse, the character earned by its history, the texture of a working day) into one voice that says only what the engine already holds.",
-      "count": 1,
-      "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
     },
     {
       "rule": "retired-word",
@@ -196,13 +161,6 @@
       "text": "Your first Narrative is on us. It turns this town’s data into prose your players can hear.",
       "count": 1,
       "keeps": "the welcome card's own line (START-PLAIN-LAST-1 unit 6 (e), a STANDS row named by the chair)"
-    },
-    {
-      "rule": "machinery",
-      "file": "src/copy/landing.js",
-      "text": "Then advance time. In its first week Cnocby turned to the faith of Vael, its patron creed after a long contest of devotion; by week three the village had gone onto a war footing, and soon the split between the faiths ended, leaving its sectarian memory behind; then Étaín Sullivan set out to shield their people; and by week twelve crime had taken hold of its streets. Every one of those is a record the engine wrote, and every one carries its cause.",
-      "count": 1,
-      "keeps": "selling's home: the line N-96 point 6 left to the owner stands (N-105 point 6 (d))"
     }
   ]
 }

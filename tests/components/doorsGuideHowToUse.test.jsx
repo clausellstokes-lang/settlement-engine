@@ -62,9 +62,10 @@ describe('the Guide, the doors closed', () => {
 
   test('the Realm\'s sentences carry the mark at their end, the two headings carry it as a line', () => {
     const { container } = render(<HowToUse />);
-    // row 42: the Library's sentence and Step 6
-    expect(markAfter(container, 'map placement come with Cartographer.')?.parentElement.tagName).toBe('P');
-    expect(markAfter(container, 'Toggle relationships and supply-chain overlays from the map toolbar.')?.parentElement.tagName).toBe('P');
+    // row 42, RULED AGAIN (PLAIN LAST 2, unit C section 2, 2026-12-14; START-PLAIN-LAST-1 5 (e)): WHILE A DOOR IS SHUT THE
+    // GUIDE HOLDS NO STEP THROUGH IT. The World Map's step is not drawn; the Library's sentence no longer names the map.
+    expectAbsentWithAnchor(container.textContent, 'Drag any saved settlement onto the embedded fantasy map', 'Edit Names', 'Power user');
+    expectAbsentWithAnchor(container.textContent, 'map placement', 'Edit Names', 'Power user');
     // row 43: the Navigation line on the world map
     expect(markAfter(container, NAV_DESCRIPTIONS.realm)).toBeTruthy();
     // row 20 (ruled again): the sharing entry names Mark Canon, whole, with no mark
@@ -78,8 +79,8 @@ describe('the Guide, the doors closed', () => {
       expect(m?.getAttribute('data-under-development-mark'), text).toBe('');
       expect(m.style.display).toBe('block');
     }
-    // five of the Realm, one of custom content, two of the Living World tab (its own test)
-    expect(marks(container).length).toBe(8);
+    // three of the Realm, one of custom content, two of the Living World tab (its own test)
+    expect(marks(container).length).toBe(6);
   });
 });
 
@@ -93,12 +94,14 @@ describe('the Guide, the doors opened by the double', () => {
     expect(a?.textContent).toBe('My Custom Content');
     expect(a.parentElement.textContent).toContain('presets under My Custom Content. Custom items appear');
     expect(shareEntry(container).textContent).toBe(SHARE_ENTRY_SENTENCES.join(' '));
+    // The World Map's step returns with the Realm's door, its words as they were.
+    expect(container.textContent).toContain('Drag any saved settlement onto the embedded fantasy map to place it geographically.');
   });
 
   test('custom content opened alone: its link returns while the Realm\'s marks stay', () => {
     H.open = [DOOR.CUSTOM_CONTENT];
     const { container } = render(<HowToUse />);
     expect(container.querySelector('a[href="/compendium?mode=custom"]')).toBeTruthy();
-    expect(marks(container).length).toBe(7);
+    expect(marks(container).length).toBe(5);
   });
 });

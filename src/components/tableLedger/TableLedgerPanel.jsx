@@ -158,6 +158,11 @@ export default function TableLedgerPanel() {
   }
 
   const incidentNeedsCanon = kind === 'incident' && phase !== 'canon';
+  // AN ERROR WITH ITS REMEDY IS TRUE FOR THE READER WHO READS IT (the chair, 2026-12-14, the first screens' row 18):
+  // "Canonize" is the first act only of a reader whose settlement is saved. The panel reads no account, so it cannot
+  // tell a visitor (sign in first) from a signed-in reader with an unsaved draft (save first): the line is shown
+  // only where it is true, on a saved settlement.
+  const savedHere = typeof ownerKey === 'string' && ownerKey.startsWith('save:');
   const targetChosen = !spec.needsTarget || !!targetRef;
   const canRecord = targetChosen && !incidentNeedsCanon;
 
@@ -228,7 +233,7 @@ export default function TableLedgerPanel() {
         </p>
       </div>
 
-      {incidentNeedsCanon && (
+      {incidentNeedsCanon && savedHere && (
         <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: AMBER_DEEP, margin: `0 0 ${SP.sm}px` }}>
           Canonize this settlement to write a chronicle line.
         </p>

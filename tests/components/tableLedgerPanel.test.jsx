@@ -39,6 +39,22 @@ function pickKind(kindId) {
   fireEvent.change(screen.getByLabelText('What happened'), { target: { value: kindId } });
 }
 
+describe('the canonize line is shown only to a reader it is true for (the first screens\' row 18)', () => {
+  const LINE = 'Canonize this settlement to write a chronicle line.';
+  test('a saved draft: the line, beside the disabled "Record it"', () => {
+    STORE = { ...storeFor({ name: 'Ash' }), phase: 'draft', activeSaveId: 'save-a' };
+    render(<TableLedgerPanel />);
+    expect(screen.getByText(LINE)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Record it' }).disabled).toBe(true);
+  });
+  test('an unsaved draft (a visitor, or a reader who has not saved it): no line that names an act not yet theirs', () => {
+    STORE = { ...storeFor({ name: 'Ash' }), phase: 'draft' };
+    render(<TableLedgerPanel />);
+    expect(screen.queryByText(LINE)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Record it' }).disabled).toBe(true);
+  });
+});
+
 describe('TableLedgerPanel — stressor targets via canonStressors', () => {
   test('the `stresses` alias populates the hardship picker', () => {
     STORE = storeFor({ name: 'Ash', stresses: [{ type: 'famine', label: 'Famine' }] });

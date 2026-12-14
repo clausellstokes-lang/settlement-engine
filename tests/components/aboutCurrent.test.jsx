@@ -58,7 +58,9 @@ describe('ABOUT-CURRENT — the Navigation list is the header', () => {
     expectAbsentWithAnchor(container.textContent, 'Settlements tab', `${library} tab`, 'rendered Guide');
     const src = read('src/components/HowToUse.jsx');
     expectAbsentWithAnchor(src, 'Settlements tab', '{LIBRARY} tab', 'Guide source');
-    expectAbsentWithAnchor(src, 'Settlements</strong> tab', '{LIBRARY}</strong> tab', 'Guide source, bold');
+    // Its liveness anchor re-aimed (PLAIN LAST 2, unit C section 2): the Guide names the Library in bold no more; a bold
+    // label it still prints keeps the source collection live.
+    expectAbsentWithAnchor(src, 'Settlements</strong> tab', '<strong>Edit Names</strong>', 'Guide source, bold');
   });
 });
 
