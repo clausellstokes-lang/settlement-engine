@@ -217,8 +217,11 @@ A successor on another account starts from this file alone:
    Red first in `rumorsKindBlind.test.js` "A DEAD WRONG RUMOR OF EITHER SUBJECT STAYS WRONG" (its `gains` helper to count
    a loss as said by chance too), one plant, then the measure again: `OPEN_TROUBLES` must still equal the kinds of
    trouble its fixed point leaves open, else change it by the measure. The maker's lines stand.
-4. Then every ruled unit is built and pushed. A successor builds only what a newer T entry or the chair's message rules.
-5. The measure's script stands outside the repository: re-make it from the recipe in RUMORS REDESIGN 1's record below
+4. OWED NEXT, BEFORE ANY CURE: "THE KEY'S REACH: to be measured, by message alone" (the chair's message of 18:48 UTC on
+   2026-12-14, on the record at T-13 point 2). Its particulars are the chair's to send to a successor by message; this
+   seat closed at its context line before making it. No cure is built before the chair's word.
+5. Then every ruled unit is built and pushed. A successor builds only what a newer T entry or the chair's message rules.
+6. The measure's script stands outside the repository: re-make it from the recipe in RUMORS REDESIGN 1's record below
    and the class labels above, each class read from the guarantee's own words in `rumorWords.js :: rumorLiftable`.
 
 # RUMORS REDESIGN 1 (its record, as it closed)
