@@ -13,7 +13,7 @@ Seated 2026-12-14 by the twentieth chair (`session_01ACmDYYYmz4JBoaSY4q4gBe`). S
 | 3 | the curation panel's labels | CLOSED, nothing built (the chair's T-2): the labels are in the veil's file `src/domain/display/galleryVeil.js`, given to the veil's builder; the chair's signed words are below |
 | 4 | the step "Share with your players"; the anchors walker's seven lines | BUILT: red first, one plant (below) |
 | 5 | the Delete on a frozen save, measured first | BUILT: measured and sent by message; no rule under `supabase` must change; red first, one plant (below) |
-| 6 | THE CLOSE | open |
+| 6 | THE CLOSE | DONE, the last push |
 
 ### UNIT 3, RULED BY THE CHAIR (T-2), FOR THE OWNER'S LIST
 
@@ -89,13 +89,43 @@ receipt" reads "Generation receipt" (the Versions tab's own word, no bracket); "
 MINE: `playerFilesAtRest` (f) 1 and `phoneChromeFloor.census` 2, red the same by name at `8bc00aa75` (the base) in a
 scratch worktree outside the tree. The guard green.
 
+### FOR THE JOINER, PLAIN LAST 4
+
+| file | hunk |
+|---|---|
+| `src/components/ShareToGallery.jsx` | unit 2: the checkbox's sentence |
+| `src/components/generate/nextSteps.js`, `src/components/PostGenCoach.jsx` | unit 4: the share step, its gate and its action |
+| `tests/components/wizardNextSteps.test.js`, `tests/components/postGenCoach.test.jsx`, `tests/domain/tonightPersonTag.test.js` | unit 4: the new cases; the seven anchored lines |
+| `src/components/settlements/SettlementCard.jsx`, `tests/components/libraryRowDateAndDelete.test.jsx` | unit 5: the frozen save's Delete |
+
+No stored picture, sample page, golden or figure is known to redden by these changes; none was taken.
+
+### THE CLOSE OF PLAIN LAST 4 (written 16:42 UTC on 2026-12-14)
+
+- BUILT, each pushed: unit 1 `8bc00aa75`; unit 2 `0976e2f35`; unit 4 `49006ddc7`; unit 5 `052c17a1b`; this close, the
+  push after it. Unit 3 CLOSED with nothing built (the chair's T-2 point 6: the veil's file, given to SERVER-VEIL 33).
+- FOR THE CHAIR'S SIGNING: none owed (SIGNED BY THE SEAT above, for the chair's one read at the close).
+- FOR THE OWNER'S SIGNING: none (no figure, size, golden or picture taken). OLD-NEW.md holds every visible line, old
+  beside new: the checkbox's sentence; the step "Share with your players"; the frozen save's Delete; the curation
+  panel's two labels as signed (built on the veil's lane).
+- THE GUARD: `tests/lint/appVoice.walker.test.js` green at every push; its register untouched (no row added, none
+  left).
+- REDS SEEN, NONE MINE, each red the same at the base: `playerFilesAtRest` (f) 1, `phoneChromeFloor.census` 2,
+  `deepCraftKillList` 2 (borderRadius, boxShadow), the anchors walker's `simulationDrawerPresentation` 2.
+- WHAT WAS NOT BUILT, BY ROW: the share step opens the save's Library page and not its share panel itself (a reading
+  taken, N-96 (b): the panel's own opening would need a seam in `SettlementDetail.jsx`, outside the unit); the
+  client holds no check that the account is active (the server asks it); the frozen row's state line ("Frozen until
+  <date>. Reactivate or export.") does not name Delete; the curation panel's labels (the veil's lane).
+
 ### RESUME PLAN, PLAIN LAST 4 (for a successor on another account, from this file alone)
 
 1. A full clone; `npm ci`; read on the record (`lane/chair-2026-11-08`) `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md`,
    `prompts/START-PLAIN-LAST-4.txt` beside it with what it takes by pointer, and `CHAIR-HANDOFF-TWENTIETH.md` from T-1
-   on; then this part of this file.
-2. The lane's tip is the base (the join's tip `becc57644ed6` and after); its reds are the joiner's figures.
-3. Build the units of the table above not marked DONE or BUILT, in order, each pushed alone.
+   on; then this part of this file and OLD-NEW.md.
+2. The lane's tip is the base; its reds are those under THE CLOSE above (each another lane's).
+3. EVERY UNIT OF THIS SEAT IS BUILT OR CLOSED AND PUSHED, THE CLOSE WITH THEM. A successor starts from what the chair
+   sends next. Open for the chair's word: whether the share step should open the share panel itself (a seam in
+   `SettlementDetail.jsx`); whether the frozen row's state line should name Delete.
 
 ## PLAIN LAST 3 (the successor by pointer of PLAIN LAST 2; this part is newer than everything below it)
 
