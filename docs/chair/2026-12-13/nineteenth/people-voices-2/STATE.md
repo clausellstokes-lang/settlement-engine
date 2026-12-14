@@ -775,7 +775,7 @@ favour; Ulandavan hearth, standing; Petentzal tie, memory, standing; Qasrdarya d
 ruler; Izamxochitl memory, tie, ruler; Wutian members; Weißstift favour, likes, dislikes. The villages do not move. Over
 the 180 births the grounds that name gain (memory 17 to 31, ruler 11 to 19, tie 20 to 27, debt 12 to 21, members 8 to
 15) and those that name nothing give way (self 24 to 8, roots 21 to 9, work 21 to 8, want 17 to 4, economy 5 to 0).
-The one person quote of the towns that still names nothing (Isolde Murray, Knockmere, her work) fell outside the
+The one person quote of the towns that still names nothing (Isolde Murray, Knockmere, on their work) fell outside the
 weight's share. The cards' own quotes (houses, powers, traditions, tensions) do not move.
 
 ### RUN BY NAME (after the build)
@@ -786,3 +786,99 @@ and `tuningRegister.walker`'s six. Those six are red at `0cef77e89` alike, run t
 pins `VOICES_TUNING` at its first nine leaves and never banked PEOPLE VOICES 2's `place` and `hearth`. This unit adds
 two lines to them, `keys 5 -> 8` (it read `5 -> 7`) and `lean.ownFirst has no unit`: the register row NAMED for the
 owner's signing, not written by this seat.
+
+## N-118 POINT 5, READ ON THE RECORD BEFORE THE CLOSE (06:31 UTC)
+
+The chair names three bare negatives "in the voices' bonds' test file" on the joined tree as this seat's (its message of
+06:16 UTC, which has not reached the seat). ON THIS LANE THEY ARE ALREADY ANCHORED: PEOPLE VOICES 3's unit 4
+(`a817b8f34`) gave each its positive form and its marker. The joined tree lacks them only because this lane has not
+joined since merge 20. RUN HERE: `lint/negativeAssertionAnchor.walker` does not name
+`tests/domain/voices/voicesBonds.test.js` (nor this seat's new arm in `voicesPersonGrounds.test.js`). It names only
+RUMORS 1's files (`components/rumorsTabFaces` 4, `domain/rumors/rumorWords` 1, `domain/voices/voicesWhisper` 1), as
+PEOPLE VOICES 3's STATE says. They are not of this ruling, and NOTHING IS BUILT FOR IT: the three join with this lane.
+
+## THE CLOSE (06:35 UTC)
+
+`LINES-4.md` beside this file, FOR THE OWNER, in plain words: the two lines old beside new; the lean in two sentences;
+the table before and after; the ten cards whose quote moved on the five towns and five cities, before and now.
+
+THE UNITS, with their commits: U1 the base `c0b01848e`; U2 the two lines `0cef77e89`; U3 the lean `d464ac258`; U4 the
+close, the commit that carries this section.
+
+## SIGNED BY THE SEAT (N-96), PEOPLE VOICES 4
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/lint/stablePickIds.baseline.json` (U2) | 1 digest | the same id, re-worded in place by the door | the lawless line's one version; no id added or retired (the rumors' ids are not in the door's scopes) |
+| `P2-place-lines.tsv`, `R1-rumor-lines.tsv` (U2) | to declare the thing, or to re-word | re-worded, both | neither ground stands on the walker's thing (N-96 (b)) |
+| `voicePlan.js` (U3) | the lean's form | a keyed draw under one weight at the rank step, after the place and the hearth; the leaned ground's lines that name | the cheaper of two equal forms (a weighted rank was the other), and the place's and hearth's counts stay as they are (N-96 (b)) |
+| `voicesTuning.js` (U3) | | `lean.ownFirst` 0.75 | three in four, a lean and not a rule; no row's bounds left, so not lowered |
+| `voicesPersonGrounds.test.js` (U3) | | one arm; the bar at three in four | red 4 of 12 (0.33) before, green after |
+| `voicePlan.js` head note (U3) | | one sentence in the third decision | nothing cites this file by line (searched) |
+
+## FOR THE OWNER'S SIGNING (PEOPLE VOICES 4)
+
+- NEW: `voicesTuning.js :: VOICES_TUNING.lean.ownFirst` = 0.75 (old: none). Its unit is a probability. ITS REGISTER ROW
+  IS NAMED, NOT WRITTEN: `tests/lint/.tuning-register.json` and `.tuning-inventory.json` hold `VOICES_TUNING` at its
+  first nine leaves (keys 5). Merges since have made it 7 keys; this makes it 8, with `place`, `hearth` and `lean`
+  unbanked. Held by `tests/lint/tuningRegister.walker.test.js` (red at the base for the same row) and, for the lean's
+  effect, by `voicesPersonGrounds.test.js`'s arm.
+- RE-WORDED VISIBLE LINES on the owner's page alone: unit 2's two (above and in `LINES-4.md`). The lean changes which line
+  a card says, never a line's words: the ten cards in `LINES-4.md`.
+
+## FOR THE JOINER (PEOPLE VOICES 4)
+
+- FILES THIS SEAT CHANGED after `bfe3132a5e81` (PEOPLE VOICES 3's close): `src/domain/voices/voicePlan.js` (`domainOf`'s
+  `names`; `chooseLine`'s rank step; one head-note sentence), `src/domain/voices/voicesTuning.js` (`lean`),
+  `tests/domain/voices/voicesPersonGrounds.test.js` (one arm, its imports, its head note),
+  `src/data/voices/saidLines.js` and `src/data/rumors/rumorLines.js` (GENERATED: re-run the converters after a merge,
+  never merge by hand), `tests/lint/stablePickIds.baseline.json` (the door, `--write`), the tables
+  `people-voices-2/P2-place-lines.tsv` and `rumors/R1-rumor-lines.tsv` (one row each), and this STATE with `LINES-4.md`.
+- THE COUNTS AT THIS TIP, unmoved: the converter's block 530 rows in 106 pools; the data test 858 lines in 160 pools; the
+  rumors' data 70 pools, 194 lines; the door's baseline 162 scopes, 1731 ids.
+- REDS BY NAME AT THIS TIP, EACH THE BASE'S: `voicePlan.test.js` dp-metropolis-10's liar; `ui/peopleRollProves` "every state
+  the module names is run on each town"; `presumedThings.walker` ARM 2 (the twelve mill lines, the staple's; ARM 1 is
+  GREEN); `tuningRegister.walker` six (`VOICES_TUNING`'s row unbanked since PEOPLE VOICES 2; this seat adds `keys 5 -> 8`
+  and `lean.ownFirst has no unit`); `negativeAssertionAnchor.walker` (the rumors' files only).
+- QUOTES OF A PERSON'S CARD MOVE by design (the lean). No birth moves; nothing is stored; no reader's page gains a quote.
+
+## NAMED, NOT BUILT (PEOPLE VOICES 4)
+
+- `SAID.person.standing-middle.5`, warm: "{power} has friends here, and that's worth a lot." takes a singular verb, so a
+  plural power's name prints "The Merchant Guilds has friends here". The lean now speaks it more often (Linzhou, in
+  `LINES-4.md`). PEOPLE VOICES 3's scan held articles and adjectives before a slot, not a verb's number after one. Not of
+  this brief: one re-wording for the chair to rule.
+- One more whisper spoken over the 180 births (1, then 2): the lean reaches a whisper because it names a person. If the
+  chair wants the whisper outside the lean, that is one clause in `chooseLine`, not built.
+- The tuning register's row for `VOICES_TUNING` (`place`, `hearth`, `lean`): the owner's.
+- History files of the rumors' and PEOPLE VOICES 2's seats (`rumors/RUMORS.md`, `rumors/STATE.md`, `LINES.md`) still quote
+  the two old wordings, as the record of what was.
+
+## RESUME PLAN (PEOPLE VOICES 4)
+
+THE BRIEF IS BUILT WHOLE: units 1 to 4 of the start file. N-118 point 5's three anchors are already on this lane
+(above). NOTHING IS LEFT OF THIS SEAT'S UNITS. A successor on any account starts from this file alone. Read
+`COMMON-NINETEENTH.md` whole on the chair's record (`lane/chair-2026-11-08`), the start file named at the head of this
+section, and the chair's entries in `CHAIR-HANDOFF-NINETEENTH.md` newer than N-118 that name this seat or lane. A further
+unit reaches a successor only by such an entry or a message of the chair's, and binds it as a start file does. The base
+figures stand here (COMMON point 16 (d)): run by name only the files a unit touches. HOW A LINE CHANGES: edit its table,
+then `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs` (a person's lines) or `node
+scripts/gen-rumor-lines.mjs` (the rumors'), then `node scripts/stable-pick-ids-door.mjs --write`; never by hand; move
+`tests/data/voicesLines.test.js`'s counts by the rows added or cut. HOW THE LEAN IS TUNED: `VOICES_TUNING.lean.ownFirst`
+alone, then run `domain/voices/voicesPersonGrounds` (its arm holds three in four at 0.75; a lower value may need the bar
+moved, which is the owner's to sign). THE FILES TO RUN BY NAME: the 14 under `tests/domain/voices/`,
+`domain/rumors/{rumorWords,townRumors}`, `data/voicesLines`, `security/voicesVeil`,
+`components/{voicesShareSilent,cardRootsOwnerOnly,cardBondOwnerOnly,voicesOnlyInTheSlot,CardVoice,cardVoiceSites,rumorsTabFaces}`,
+`lint/{stablePickIds.walker,presumptionClasses.walker,styleLaw.walker,voicesLinesImporters,presumedThings.walker,tuningRegister.walker}`,
+`ui/peopleRollProves`. The reds above are the base's. Push only by `git push origin
+HEAD:refs/heads/lane/people-voices-2-2026-12-14`, never an equal head, no pull request.
+
+## LOG (PEOPLE VOICES 4) (UTC, from `date -u`)
+
+- 05:56 seated; the lane read by name at `bfe3132a5e81`, equal; COMMON, the start file (sha256 matched), the pointed
+  paragraphs and N-107, N-108, N-112, N-115, N-116 read.
+- 06:08 U1 the base (`c0b01848e`); the first message sent.
+- 06:15 U2 (`0cef77e89`). Its header first read 06:27, a slip, corrected in U3's commit.
+- 06:29 U3 (`d464ac258`); one line sent.
+- 06:31 N-117 and N-118 read on the record: N-118 point 5's three anchors found already built on this lane.
+- 06:35 the close: `LINES-4.md` and this section.
