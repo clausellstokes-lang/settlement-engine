@@ -9484,3 +9484,91 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     once this entry stands. The ninth and tenth go to NAME FORMS BUILD 6 and to LOOK FRAME 9 (both to brief); then to
     the names' research, to the reader of condition (5) and to the pairing's builder; the veil's next builder takes
     SERVER-VEIL 29's place at its close.
+
+- **N-117 THREE SEATED; MERGE 24 RULED; A LANDED PACKET'S ROW RETIRED BY THE STANDARD'S OWN RULE; THE BUILT APP DID
+  NOT BOOT, CURED WITH THE FIRST PAGE; THE SHUT RIBBON CURED; TWO SEATS BRIEFED (written 06:13 UTC on 2026-12-14).**
+  - 1. SEATED at 05:56 UTC, each by pointer: JOIN CURES 6 (`session_01FbPLbc3PusoUGbLxxdh79r`), PEOPLE VOICES 4
+    (`session_01FbPLbcn7gXxzGYyJjPACFb`), SITE-DEFECTS J (`session_01FbPLbdLP94ADGep4Thk7mU`, its lane made at
+    `728f4b5e7c1866c2048bc5ca046e8668b268dc40`). Eight run. Read by the chair at 06:10 UTC by the lanes' figures: the
+    join's cures' lane holds the join's tip, and the rows' lane holds the house names' lane: each seat made its one
+    merge.
+  - 2. THE JOIN, MERGE 24. FIFTH JOIN 6 STOPPED at 05:50 UTC before it began: the house names' lane at `393f566eaef4`
+    conflicts in four files; fifteen files are changed by both sides; the lane is 789 behind (the chair's 783 was read
+    before merge 23). RULED at 06:05 UTC: MERGE 24 IS MADE WITH THE FOUR UNIONS AS THE JOINER TABLED THEM, in its own
+    commit: `npcComponents.jsx` both imports; `EconomicsTab.jsx` the guard and the door's call together;
+    `voicePlan.js` the join's block with the two-argument `speakerOf`, both imports and both exports, no one-argument
+    call left in the tree; `DefenseSecurity.jsx` both import lines. Then the fifteen shared files read, the merge's
+    files, the two walkers, the callers' scan and the gates; by name beside them
+    `tests/security/doorFormsWithheld.test.js` and every security file that reads `galleryVeil.js` or `publicSafe.js`.
+    A case green on both parents and red on the merge is a stop by message alone.
+  - 3. A LANDED PACKET'S ROW. PLAIN REST 2 STOPPED at 05:59 UTC, its merge of the join resolved and staged (two
+    conflicts, each side standing) and refused by the hook: the join's own change of
+    `docs/implementation/PACKET_MANIFEST.json` stages it, the hook validates the whole manifest, and packet DOM-4
+    requires one sentence in `src/copy/en.js` that is gone: the onboarding coach's, taken out by PLAIN BUILD 1
+    (`84757e85e`) on the owner's word on the plain surface (N-90, N-91) and joined at merge 19. IT IS THE JOIN'S OWN
+    RED SINCE MERGE 19: `tests/scripts/implementationPackets.test.js` 1 of 21; no seat ran that file then. The seat
+    passed no hook and touched no row.
+    - (a) RULED at 06:06 UTC BY THE OPERATING STANDARD'S RULE 39 ADDENDUM (judgment 269, A LANDED PIN A BUILDER
+      REWRITES): the row gains one member, `retiredBy`, in the idiom of the packet script's section 731.3; never a
+      rewrite of the landed packet, never a re-seal; nothing else of the packet moves. SIGNED BY THE CHAIR. It rides
+      in the seat's merge commit, since the hook leaves no other honest order, and is named in that commit's message.
+      Proven: the validator at exit 0, the test 21 of 21, one plant.
+    - (b) THE MEMBER'S TEXT, letter for letter, for every lane that meets the join before this cure is in it:
+      `§934.105 (rule 39 addendum, judgment 269; §731.3's idiom): the owner's word of 2026-12-13 on the plain surface,
+      recorded by the nineteenth chair at N-90 and N-91
+      (docs/chair/2026-12-13/nineteenth/CHAIR-HANDOFF-NINETEENTH.md), took the onboarding coach's sentences out of the
+      app: PLAIN BUILD 1 (84757e85e), joined at merge 19`
+    - (c) A FURTHER ROW OF THE SAME KIND (a sentence a plain builder took out or re-worded on the owner's word) is
+      signed in advance with the same member naming its own builder and commit, each listed for the chair's reading. A
+      row of any other kind is a stop.
+    - (d) MEASURED BY THE CHAIR: a lane the joiner merges stages only that lane's own files, so the joiner is not
+      stopped by it. Of the lanes not in the join, two merge the join into themselves across that change: the plain
+      rest's (ruled here) and the name forms' (briefed with the same member).
+  - 4. THE BUILT APP DID NOT BOOT. FIRST PAINT 1's first measure (06:02 UTC), THE SEAT'S REPORT, not yet read by the
+    chair: since merge 15 the build of the joined tree does not boot: a cycle among three chunks, the engine's eager
+    one and the two lazy ones; the shell does not mount. The dev server is not touched by it. The first page at the
+    join's tip: 12 chunks, 3,712,027 raw, 1,059,555 gzip, 860,212 Brotli.
+    - (a) CORRECTED BY NAME: N-115 point 4 named two edges from the first page into the lazy set. THERE IS ONE:
+      `institutions/processorMatch.js` reads `ALL_CATALOG_NAMES` from `institutionCategory.js`, new with the engine's
+      step 12. The second file the chair named, `spatialDigest.js`, sits in a lazy chunk that is also named `index`
+      and is not on the first page.
+    - (b) THE SEAT'S READING STANDS (06:06 UTC): `processorMatch.js` has no first-page importer, so it leaves the
+      first page with its pin beside `institutionCategory.js`. It keeps the brief's law and puts fewer bytes on the
+      first page than either reading the brief named.
+    - (c) THE GUARANTEE GAINS ONE LINE: THE BUILT APP BOOTS. The close proves by name, after a build: the boot's smoke
+      case; `tests/architecture/engineCoreLazyEdge.test.js`, red at the base on exactly this edge; the build tests; no
+      cycle among the chunks; a plant.
+    - (d) WHY IT STOOD UNSEEN FROM 02:34 UTC: the cases that catch it read a build, and no seat's run made one. FROM
+      NOW THE JOINER MAKES A BUILD AND RUNS THE BUILD TESTS AND THE BOOT'S SMOKE CASE once this lane is merged, and
+      again at its closing read. SAID TO THE OWNER at 06:07 UTC.
+  - 5. THE LOOK. LOOK FRAME 8 took the chair's message of 05:18 UTC after its close and BUILT: `LOOK FRAME 8 BUILT
+    6bfa8ecf4393036ea74b37f837010f144c658fac`, which supersedes `a58a5fe6cd`; nothing unpushed.
+    - (a) CORRECTED BY NAME: N-116 point 2 (a) gave the shut ribbon's cure to a successor. IT IS BUILT: the browser
+      case `e2e/frame-ribbon-shut.spec.js`, red and pushed alone (`fb88f62db9`: 19 by 22 px over the name at three
+      widths, none on a phone); the cure, one declaration in `dossierRail.css`: the shut column keeps its left clear
+      of the ribbon; green 2 of 2; a plant. READ BY THE CHAIR: the declaration, and the city's picture as taken again,
+      by eye: the name stands clear.
+    - (b) FOR THE ONE SIGNING: nine cases under the six re-aims N-116 counted, each old beside new in the lane's
+      STATE; ONE MINTING OWED: the thirteen sample pages that inline the rail's sheet read stale by their drift guard,
+      red by name, not minted again on the lane.
+    - (c) LOOK FRAME 9 IS NOT SEATED: the rail's two copied sentences take the plain surface's form with the last
+      plain seat.
+    - (d) CONDITION (5): FRAME CHECK 1 briefed, a reader by pointer and by guarantee, its four guarantees in its start
+      file. THE OWNER'S WORD ON THE SWITCH IS NOT ASKED FOR UNTIL ITS READ IS CLOSED AND RULED.
+  - 6. SENT TO THE OWNER at 06:07 UTC: the frame's eighteen pairs of pictures on one page, the two shut ones as taken
+    again; the peoples' count with the chair's notes above it. CORRECTED BY NAME: N-116 point 3 (d) said the sizes had
+    been sent; they went with this.
+  - 7. BRIEFED: NAME FORMS BUILD 6, the successor on the name forms' lane, by pointer and by guarantee.
+    - (a) THE LANE MEETS THE JOIN FIRST, one merge, measured before it is made, carrying the one member of point 3 (b)
+      and no other.
+    - (b) THE READERS OF A NAME THE JOIN BROUGHT, MEASURED FIRST, A STOP: what the town's people say, their bonds and
+      roots, the rumors, the maker's note and the houses' door came after the lane was cut and have never met a name
+      of one part or a byname. The chair rules which are cured and whose each is.
+    - (c) Then the three rows of N-57 point 4; then THE NORSE-INSPIRED AND THE LATIN-INSPIRED ROWS, the woman's form
+      with each, drawn only from the entries the peoples' count marks as that people's own; then the Celtic-, the
+      Slavic- and the Greek-inspired, as many as close whole.
+    - (d) THE NAME FORMS' LANE IS NOT NAMED TO THE JOINER UNTIL THE VEIL'S WORK IS IN THE JOIN AND THE NAME FORMS'
+      GUARANTEE IS PROVEN ON THAT TREE: what holds for a name of today's shape holds for every new form in what a
+      served page withholds, and the two lanes have never met.
+  - 8. THE PLACES. Eight run. The ninth and tenth once this entry stands: NAME FORMS BUILD 6 and FRAME CHECK 1. Then:
+    the veil's next builder at SERVER-VEIL 29's close; the names' research; the pairing's builder.
