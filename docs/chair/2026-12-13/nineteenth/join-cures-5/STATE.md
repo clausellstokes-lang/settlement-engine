@@ -136,7 +136,17 @@ Every file this lane changes (none of the product's; `src` is untouched), and wh
    a power and a person; one plant (the cut at the last dot put back: red), sha256 equal after; (iv) every target the
    tests hand the function today yields its label of today (say the count), and if an id holding dots would change its
    label, STOP with the cases; (v) no birth moves (an event is applied after a town is made), else STOP. A commit of its
-   own. The ARM 1 voices line was named to the chair: `SAID.person.dislikes-safety-lawless.2`, its `cautious` version. Look for the ruling on
+   own. The ARM 1 voices line was named to the chair: `SAID.person.dislikes-safety-lawless.2`, its `cautious` version.
+   F's MEASURE (i), BEGUN BY THIS SEAT (05:29 UTC), ITS LITERAL HALF ONLY: 328 distinct `targetId` string literals in
+   `tests` and `src`. 277 hold no dot (a raw name: the composer's own shape, `buildEvent.js` sends the picked name
+   trimmed); 49 hold one dot after a prefix (`institution` 14, `npc` 12, `faction` 8, `stressor` 6, `tradeRoute` 2,
+   `neighbour` 2, `inst` 2, `fac` 1, `resource` 1, `chain` 1, `history` 1, `old` 1); two hold two dots
+   (`neighbour.Blackmire Hollow.rival`, `neighbour.X.neutral`, both in `tests/lib/regionalFingerprint.test.js` as a
+   simulation trace's targets, which never reach `labelFromTarget`). NOT MEASURED YET: the targets the tests COMPUTE (an id
+   minted by the generator, e.g. `institution.mills_2_5`), which the successor reads by instrumenting the function in a
+   scratch copy and running the event tests by name; and which prefixes the code mints (`inst` and `fac` are short forms
+   some tests use: whether they are "known kinds" is part of (i)).
+6. THIS SEAT CLOSED AT ITS LINE (its own estimate near 260,000 of 300,000) before row F, with nothing of F written. Look for the ruling on
    the record (`git fetch --depth 1 origin lane/chair-2026-11-08`, the hand-off's entries naming JOIN CURES 5).
 4. NOT THIS LANE'S: `voicesBonds` 3 and ARM 1's `saidLines.js` row (the voices' builder); the rows HELD FOR THE JOIN'S ONE
    SIGNING by the joiner's table (`phoneChromeFloor.census`, the golden master, `voicePlan`, the births and stored figures);
