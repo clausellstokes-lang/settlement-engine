@@ -6,7 +6,8 @@
 // A sort file exports SORT = { <list key>: { D: 'people|GRADE|marks|note', O: { '<entry>': 'people|GRADE|marks|note' } } }.
 // GRADE: S = SURE, L = LIKELY, U = UNPLACED. marks, comma-separated: SH = SHARED, C:<id> = ANOTHER CULTURE'S (<id>),
 // A = ANOTHER AGE, I = INVENTED, F = FAITH, SLUR. An entry under O whose value is 'SLUR' is written as file, key,
-// index and the mark SLUR alone. An O entry matches every index that holds that exact entry.
+// index and the mark SLUR alone. An O entry matches every index that holds that exact entry; an O key '@<list>.<key>'
+// matches by the table's key instead, so that a word judged a slur is never written in a sort file.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -52,8 +53,10 @@ for (const c of wanted) {
   for (const e of entriesOf(c)) {
     const spec = SORT[e.list];
     if (!spec) throw new Error(`${c}: no sort for ${e.list}`);
-    const o = spec.O?.[e.entry];
-    if (o !== undefined) used.add(`${e.list}\u0000${e.entry}`);
+    const byKey = `@${e.key.split('.').slice(1).join('.')}`;
+    const o = spec.O?.[byKey] ?? spec.O?.[e.entry];
+    if (spec.O?.[byKey] !== undefined) used.add(`${e.list}\u0000${byKey}`);
+    else if (o !== undefined) used.add(`${e.list}\u0000${e.entry}`);
     if (o === 'SLUR') { rows.push([c, e.file, e.key, e.index, '', '', '', 'SLUR', '']); continue; }
     const [people, g, marks = '', note = ''] = (o ?? spec.D).split('|');
     if (!GRADE[g]) throw new Error(`${c} ${e.list} ${e.entry}: bad grade ${g}`);

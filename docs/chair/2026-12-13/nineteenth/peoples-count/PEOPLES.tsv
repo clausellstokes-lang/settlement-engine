@@ -3122,3 +3122,1092 @@ mesoamerican	src/data/cultureOfficeTitles.js	mesoamerican.military.metropolis	0	
 mesoamerican	src/data/faceHonorifics.js	mesoamerican.the lord	0	Tlatoani	Nahua	SURE		
 mesoamerican	src/data/faceHonorifics.js	mesoamerican.the monarch	0	Huey Tlatoani	Nahua	SURE		
 mesoamerican	src/data/faceHonorifics.js	mesoamerican.the priest	0	Tlamacazqui	Nahua	SURE	FAITH	a priest of the old faith
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	0	Nava	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	1	Maha	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	2	Shri	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	3	Raji	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	4	Chandra	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	5	Surya	Indo-Aryan	SURE	FAITH, SHARED	a god's or a goddess's name
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	6	Ganga	Indo-Aryan	SURE	FAITH, SHARED	the river and its goddess
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	7	Kashi	Indo-Aryan	LIKELY	SHARED	the holy city
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	8	Puri	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	9	Deva	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	10	Vishnu	Indo-Aryan	SURE	FAITH, SHARED	a god's or a goddess's name
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	11	Shiva	Indo-Aryan	SURE	FAITH, SHARED	a god's or a goddess's name
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	12	Brahma	Indo-Aryan	SURE	FAITH, SHARED	a god's or a goddess's name
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	13	Indra	Indo-Aryan	SURE	FAITH, SHARED	a god's or a goddess's name
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	14	Arya	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	15	Veda	Indo-Aryan	SURE	FAITH, SHARED	the scriptures' name
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	16	Dharma	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	17	Satya	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	18	Kripa	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	19	Amar	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	20	Nanda	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	21	Bhaga	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	22	Soma	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	23	Jaya	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	24	Vara	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	25	Padma	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	26	Kamala	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	27	Uma	Indo-Aryan	SURE	FAITH, SHARED	a god's or a goddess's name
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	28	Radha	Indo-Aryan	SURE	FAITH, SHARED	a god's or a goddess's name
+south_asian	src/data/namingData.js	south_asian.settlementPrefixes	29	Prabha	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	0	pur	Indo-Aryan	SURE	SHARED	
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	1	puram	Dravidian	SURE	SHARED	the southern form of pura
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	2	giri	Indo-Aryan	SURE	SHARED	
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	3	nagar	Indo-Aryan	SURE	SHARED	
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	4	pura	Indo-Aryan	SURE	SHARED	
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	5	thal	Indo-Aryan	LIKELY		
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	6	ghat	Indo-Aryan	SURE	SHARED	
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	7	kund	Indo-Aryan	SURE	SHARED	
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	8	pat	Indo-Aryan	LIKELY		
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	9	garh	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	10	kot	Indo-Aryan	SURE	SHARED	
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	11	halli	Dravidian	SURE		
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	12	palli	Dravidian	SURE		
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	13	wadi	Indo-Aryan	SURE		Marathi
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	14	bagh	Persian	SURE	ANOTHER CULTURE'S (arabic), SHARED	a Persian garden
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	15	mala	Dravidian	LIKELY		
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	16	varam	Dravidian	SURE		
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	17	valli	Dravidian	SURE		
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	18	kota	Dravidian	SURE		
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	19	bari	Indo-Aryan	LIKELY		Bengali
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	20	ganj	Persian	SURE	ANOTHER CULTURE'S (arabic), SHARED	Indo-Persian
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	21	peth	Indo-Aryan	SURE		Marathi
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	22	nand	Indo-Aryan	UNPLACED		
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	23	mandal	Indo-Aryan	SURE	SHARED	
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	24	peta	Dravidian	SURE		
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	25	agam	Dravidian	LIKELY		
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	26	abad	Persian	SURE	ANOTHER CULTURE'S (arabic), SHARED	Indo-Persian
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	27	grad	Rus'	SURE	ANOTHER CULTURE'S (slavic)	
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	28	tala	Indo-Aryan	SURE	SHARED	
+south_asian	src/data/namingData.js	south_asian.settlementSuffixes	29	gram	Indo-Aryan	SURE	SHARED	
+south_asian	src/data/namingData.js	south_asian.maleNames	0	Aarav	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	1	Abhimanyu	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	2	Aditya	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	3	Akash	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	4	Amitabh	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	5	Anand	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	6	Arjun	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	7	Ashoka	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	8	Atharva	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	9	Bharat	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	10	Chandra	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	11	Daksha	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	12	Dev	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.maleNames	13	Devraj	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.maleNames	14	Dhruv	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	15	Ganesh	Indo-Aryan	SURE	FAITH, SHARED	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	16	Gaurav	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	17	Gopal	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	18	Govind	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	19	Hari	Indo-Aryan	SURE	FAITH, SHARED	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	20	Ishan	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	21	Jagdish	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	22	Jai	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	23	Jatin	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	24	Kailash	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	25	Karan	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	26	Krishna	Indo-Aryan	SURE	FAITH, SHARED	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	27	Kumar	Indo-Aryan	LIKELY	INVENTED, SHARED	a title, prince; borne as a name's second part
+south_asian	src/data/namingData.js	south_asian.maleNames	28	Laxman	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern spelling of Lakshmana
+south_asian	src/data/namingData.js	south_asian.maleNames	29	Madhav	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	30	Mahesh	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	31	Manish	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	32	Mohan	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	33	Naresh	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	34	Nikhil	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	35	Om	Indo-Aryan	SURE	FAITH, SHARED	the sacred syllable
+south_asian	src/data/namingData.js	south_asian.maleNames	36	Pankaj	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	37	Pradeep	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	38	Prakash	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	39	Prasad	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	40	Prashant	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	41	Prithvi	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	42	Raj	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern short form
+south_asian	src/data/namingData.js	south_asian.maleNames	43	Rajan	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	44	Rajesh	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	45	Rakesh	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	46	Ram	Indo-Aryan	SURE	FAITH, SHARED	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	47	Ramesh	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	48	Ravi	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	49	Rohit	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	50	Sanjay	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	51	Sanjiv	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	52	Santosh	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	53	Satish	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	54	Shashi	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	55	Shiv	Indo-Aryan	SURE	FAITH, SHARED	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	56	Shyam	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	57	Siddharth	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.maleNames	58	Suresh	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	59	Umesh	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	60	Uday	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	61	Varun	Indo-Aryan	SURE	FAITH, SHARED	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	62	Vijay	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	63	Vikram	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	64	Vinod	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	65	Vipin	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	66	Vishnu	Indo-Aryan	SURE	FAITH, SHARED	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	67	Vivek	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	68	Yash	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	69	Yogesh	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	70	Chandrasekhar	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.maleNames	71	Dharmaraj	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.maleNames	72	Gautam	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	73	Hemant	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	74	Ishwar	Indo-Aryan	SURE	FAITH, SHARED	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	75	Jagannath	Indo-Aryan	SURE	FAITH, SHARED	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	76	Kalyan	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.maleNames	77	Lokesh	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	78	Narayanan	Dravidian	LIKELY		the Tamil form
+south_asian	src/data/namingData.js	south_asian.maleNames	79	Pandit	Indo-Aryan	SURE	INVENTED	a title, not a name
+south_asian	src/data/namingData.js	south_asian.maleNames	80	Raghuvir	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.maleNames	81	Satyajit	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	82	Tribhuvan	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	83	Udayan	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	84	Veerendra	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	85	Yudhisthir	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	86	Balarama	Indo-Aryan	SURE	FAITH, SHARED	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	87	Chitragupta	Indo-Aryan	SURE	FAITH, SHARED	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	88	Dayaram	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.maleNames	89	Ekalavya	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	90	Harihara	Indo-Aryan	SURE	FAITH, SHARED	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	91	Kapildev	Indo-Aryan	SURE	ANOTHER AGE, INVENTED	a modern cricketer's name run together
+south_asian	src/data/namingData.js	south_asian.maleNames	92	Lakshmana	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	93	Murugan	Dravidian	SURE	FAITH	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	94	Nagendra	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	95	Omkara	Indo-Aryan	SURE	FAITH, SHARED	the sacred syllable
+south_asian	src/data/namingData.js	south_asian.maleNames	96	Parshuram	Indo-Aryan	SURE	FAITH, SHARED	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	97	Ratnakara	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.maleNames	98	Subramanya	Dravidian	LIKELY	FAITH	a god's name
+south_asian	src/data/namingData.js	south_asian.maleNames	99	Tukaram	Indo-Aryan	LIKELY		Marathi, a seventeenth century saint
+south_asian	src/data/namingData.js	south_asian.femaleNames	0	Aarti	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	1	Aditi	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	2	Ananya	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	3	Anita	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	4	Anjali	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	5	Annapurna	Indo-Aryan	SURE	FAITH, SHARED	a goddess's name
+south_asian	src/data/namingData.js	south_asian.femaleNames	6	Anuradha	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	7	Archana	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	8	Bhavana	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	9	Chhaya	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	10	Damayanti	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	11	Deepa	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	12	Devaki	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	13	Dhara	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	14	Diya	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	15	Durga	Indo-Aryan	SURE	FAITH, SHARED	a goddess's name
+south_asian	src/data/namingData.js	south_asian.femaleNames	16	Esha	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	17	Ganga	Indo-Aryan	SURE	FAITH, SHARED	a goddess's name
+south_asian	src/data/namingData.js	south_asian.femaleNames	18	Gayatri	Indo-Aryan	SURE	FAITH, SHARED	a goddess's name
+south_asian	src/data/namingData.js	south_asian.femaleNames	19	Geetha	Dravidian	LIKELY	SHARED	a southern spelling
+south_asian	src/data/namingData.js	south_asian.femaleNames	20	Girija	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	21	Hema	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	22	Indira	Indo-Aryan	LIKELY	ANOTHER AGE, SHARED	
+south_asian	src/data/namingData.js	south_asian.femaleNames	23	Jayanti	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	24	Jyoti	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	25	Kalpana	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	26	Kamala	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	27	Kavya	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	28	Kiran	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	29	Lakshmi	Indo-Aryan	SURE	FAITH, SHARED	a goddess's name
+south_asian	src/data/namingData.js	south_asian.femaleNames	30	Lalita	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	31	Leela	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	32	Madhuri	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	33	Malati	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	34	Mamata	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	35	Mandakini	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	36	Manju	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	37	Meena	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.femaleNames	38	Meera	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	39	Mohini	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	40	Nalini	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	41	Nandini	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	42	Nirmala	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	43	Parvati	Indo-Aryan	SURE	FAITH, SHARED	a goddess's name
+south_asian	src/data/namingData.js	south_asian.femaleNames	44	Pavithra	Dravidian	LIKELY	ANOTHER AGE	a southern spelling
+south_asian	src/data/namingData.js	south_asian.femaleNames	45	Pooja	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	46	Priya	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	47	Radha	Indo-Aryan	SURE	FAITH, SHARED	a goddess's name
+south_asian	src/data/namingData.js	south_asian.femaleNames	48	Rajani	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	49	Rekha	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	50	Rohini	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	51	Savita	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	52	Shanti	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	53	Sharda	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	54	Sharada	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	55	Sheela	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	56	Shobha	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	57	Sita	Indo-Aryan	SURE	FAITH, SHARED	a goddess's name
+south_asian	src/data/namingData.js	south_asian.femaleNames	58	Sneha	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	59	Sona	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	60	Sudha	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	61	Sumitra	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	62	Sunita	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	63	Supriya	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	64	Swati	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	65	Tara	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	66	Usha	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.femaleNames	67	Vandana	Indo-Aryan	SURE	ANOTHER AGE, SHARED	a modern given name
+south_asian	src/data/namingData.js	south_asian.femaleNames	68	Vasudhara	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.femaleNames	69	Vijayalakshmi	Dravidian	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.femaleNames	70	Yamuna	Indo-Aryan	SURE	FAITH, SHARED	a goddess's name
+south_asian	src/data/namingData.js	south_asian.femaleNames	71	Yashodha	Dravidian	LIKELY	SHARED	a southern spelling
+south_asian	src/data/namingData.js	south_asian.femaleNames	72	Anusaya	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.femaleNames	73	Bharati	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	74	Chandravathi	Dravidian	LIKELY	SHARED	a southern spelling
+south_asian	src/data/namingData.js	south_asian.femaleNames	75	Devayani	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	76	Ekaparnika	Indo-Aryan	UNPLACED	INVENTED	
+south_asian	src/data/namingData.js	south_asian.femaleNames	77	Gangamma	Dravidian	SURE		Kannada and Telugu
+south_asian	src/data/namingData.js	south_asian.femaleNames	78	Hemavati	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.femaleNames	79	Indumati	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	80	Jambavati	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	81	Kaikeyyi	Indo-Aryan	LIKELY	INVENTED, SHARED	a misspelled Kaikeyi
+south_asian	src/data/namingData.js	south_asian.femaleNames	82	Lopamudra	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	83	Mandodari	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	84	Nalayani	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.femaleNames	85	Padmini	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	86	Renuka	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	87	Saraswati	Indo-Aryan	SURE	FAITH, SHARED	a goddess's name
+south_asian	src/data/namingData.js	south_asian.femaleNames	88	Shakuntala	Indo-Aryan	SURE	SHARED	Sanskrit, borne across the subcontinent
+south_asian	src/data/namingData.js	south_asian.femaleNames	89	Suvarchala	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.surnames	0	Acharya	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	1	Ahuja	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	2	Bajaj	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	3	Bakshi	Persian	LIKELY	ANOTHER CULTURE'S (arabic)	
+south_asian	src/data/namingData.js	south_asian.surnames	4	Balan	Dravidian	LIKELY		
+south_asian	src/data/namingData.js	south_asian.surnames	5	Banerjee	Indo-Aryan	SURE	ANOTHER AGE	an anglicized form of the British age
+south_asian	src/data/namingData.js	south_asian.surnames	6	Basu	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	7	Bhat	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	8	Bhatt	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	9	Chatterjee	Indo-Aryan	SURE	ANOTHER AGE	an anglicized form of the British age
+south_asian	src/data/namingData.js	south_asian.surnames	10	Chaudhary	Indo-Aryan	LIKELY	ANOTHER AGE	
+south_asian	src/data/namingData.js	south_asian.surnames	11	Choudhry	Indo-Aryan	LIKELY	ANOTHER AGE	
+south_asian	src/data/namingData.js	south_asian.surnames	12	Das	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	13	Desai	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	14	Deshpande	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	15	Dixit	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	16	Dubey	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	17	Dutta	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	18	Ghosh	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	19	Goswami	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	20	Gupta	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	21	Iyer	Dravidian	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	22	Jain	Indo-Aryan	SURE	FAITH	the faith's own name
+south_asian	src/data/namingData.js	south_asian.surnames	23	Jha	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	24	Joshi	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	25	Kapoor	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	26	Kapur	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	27	Kaur	Indo-Aryan	SURE	ANOTHER AGE, FAITH	a Sikh woman's name, of 1699 and after
+south_asian	src/data/namingData.js	south_asian.surnames	28	Khanna	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	29	Kulkarni	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	30	Kumar	Indo-Aryan	LIKELY	ANOTHER AGE, INVENTED	a given name as a family name
+south_asian	src/data/namingData.js	south_asian.surnames	31	Mehta	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	32	Mishra	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	33	Mukhopadhyay	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	34	Mukherjee	Indo-Aryan	SURE	ANOTHER AGE	an anglicized form of the British age
+south_asian	src/data/namingData.js	south_asian.surnames	35	Nair	Dravidian	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	36	Naidu	Dravidian	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	37	Nayak	Indo-Aryan	LIKELY	SHARED	
+south_asian	src/data/namingData.js	south_asian.surnames	38	Panda	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	39	Pandey	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	40	Parekh	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	41	Patel	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	42	Patil	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	43	Pillai	Dravidian	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	44	Prasad	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	45	Rao	Dravidian	LIKELY		
+south_asian	src/data/namingData.js	south_asian.surnames	46	Reddy	Dravidian	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	47	Roy	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	48	Sahni	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	49	Sahu	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	50	Sarkar	Persian	LIKELY	ANOTHER CULTURE'S (arabic)	a Persian title
+south_asian	src/data/namingData.js	south_asian.surnames	51	Seth	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	52	Shah	Persian	LIKELY	ANOTHER CULTURE'S (arabic), SHARED	borne by Gujarati merchants
+south_asian	src/data/namingData.js	south_asian.surnames	53	Sharma	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	54	Shastri	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	55	Shrivastava	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	56	Singh	Indo-Aryan	LIKELY	SHARED	Rajput, later Sikh
+south_asian	src/data/namingData.js	south_asian.surnames	57	Sinha	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	58	Srinivasan	Dravidian	LIKELY	ANOTHER AGE	a father's name as a family name
+south_asian	src/data/namingData.js	south_asian.surnames	59	Subramanian	Dravidian	LIKELY	ANOTHER AGE	a father's name as a family name
+south_asian	src/data/namingData.js	south_asian.surnames	60	Thakur	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	61	Trivedi	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	62	Upadhyay	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	63	Varma	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	64	Verma	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	65	Yadav	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	66	Anand	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	67	Bose	Indo-Aryan	SURE	ANOTHER AGE	anglicized
+south_asian	src/data/namingData.js	south_asian.surnames	68	Chakravarti	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	69	Devdas	Indo-Aryan	LIKELY	ANOTHER AGE	
+south_asian	src/data/namingData.js	south_asian.surnames	70	Giri	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	71	Hazra	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	72	Iyengar	Dravidian	SURE		
+south_asian	src/data/namingData.js	south_asian.surnames	73	Khatri	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	74	Lal	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	75	Mahajan	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	76	Narayanan	Dravidian	LIKELY		
+south_asian	src/data/namingData.js	south_asian.surnames	77	Oommen	Dravidian	SURE		Malayali Christian
+south_asian	src/data/namingData.js	south_asian.surnames	78	Pandya	Indo-Aryan	LIKELY		a caste or family name, fixed as a family name in a later age
+south_asian	src/data/namingData.js	south_asian.surnames	79	Rajan	Dravidian	LIKELY		
+south_asian	src/data/namingData.js	south_asian.surnames	80	Tagore	Indo-Aryan	SURE	ANOTHER AGE	anglicized Thakur, and a poet's name
+south_asian	src/data/namingData.js	south_asian.surnames	81	Wali	Arab	LIKELY	ANOTHER CULTURE'S (arabic)	Kashmiri, from the Arabic
+south_asian	src/data/namingData.js	south_asian.titles.mayor	0	Prabandha	Indo-Aryan	UNPLACED	INVENTED	a word for management
+south_asian	src/data/namingData.js	south_asian.titles.guild	0	Shreni Mukhya	Indo-Aryan	LIKELY		
+south_asian	src/data/namingData.js	south_asian.titles.priest	0	Purohit	Indo-Aryan	SURE	FAITH	a family priest
+south_asian	src/data/namingData.js	south_asian.titles.guard	0	Senani	Indo-Aryan	LIKELY		
+south_asian	src/data/namingData.js	south_asian.titles.lord	0	Raja	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.titles.lady	0	Rani	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.titles.merchant	0	Shreshtha	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.titles.sage	0	Pandit	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.titles.wizard	0	Tantrika	Indo-Aryan	SURE	FAITH	a practitioner of a faith's rites
+south_asian	src/data/namingData.js	south_asian.titles.inquisitor	0	Dharmarakshaka	Indo-Aryan	UNPLACED	INVENTED, FAITH	
+south_asian	src/data/namingData.js	south_asian.titles.master	0	Acharya	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.titles.captain	0	Senapati	Indo-Aryan	LIKELY		
+south_asian	src/data/namingData.js	south_asian.titles.archmage	0	Mahapurohit	Indo-Aryan	LIKELY	FAITH	
+south_asian	src/data/namingData.js	south_asian.titles.templar	0	Kshatriya	Indo-Aryan	SURE	INVENTED	a caste's name, not an office
+south_asian	src/data/namingData.js	south_asian.titles.harbor_master	0	Bandaragara	Indo-Aryan	UNPLACED	INVENTED	
+south_asian	src/data/namingData.js	south_asian.titles.overseer	0	Adhyaksha	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.titles.magistrate	0	Dharmadhikari	Indo-Aryan	LIKELY		
+south_asian	src/data/namingData.js	south_asian.titles.clerk	0	Lekhaka	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.titles.healer	0	Vaidya	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.titles.banker	0	Sreshi	Indo-Aryan	UNPLACED		
+south_asian	src/data/namingData.js	south_asian.titles.guild_master	0	Sreni Pramukha	Indo-Aryan	LIKELY		
+south_asian	src/data/namingData.js	south_asian.titles.tax_collector	0	Karanika	Indo-Aryan	LIKELY		
+south_asian	src/data/namingData.js	south_asian.titles.fence	0	Dalal	Persian	LIKELY	ANOTHER CULTURE'S (arabic)	from the Arabic
+south_asian	src/data/namingData.js	south_asian.titles.smuggler	0				SLUR	
+south_asian	src/data/namingData.js	south_asian.titles.council	0	Mantri	Indo-Aryan	SURE		
+south_asian	src/data/namingData.js	south_asian.titles.alchemist	0	Rasavadi	Indo-Aryan	LIKELY		
+south_asian	src/data/namingData.js	south_asian.titles.sorcerer	0	Tantrika	Indo-Aryan	SURE	FAITH	a practitioner of a faith's rites
+south_asian	src/data/cultureOfficeTitles.js	south_asian.sovereign.town	male	Raja	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.sovereign.town	female	Rani	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.sovereign.city	male	Maharaja	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.sovereign.city	female	Maharani	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.sovereign.metropolis	male	Samrat	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.sovereign.metropolis	female	Samrajni	Indo-Aryan	LIKELY		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.appointed.town	0	Faujdar	Persian	SURE	ANOTHER CULTURE'S (arabic), ANOTHER AGE	a Mughal office
+south_asian	src/data/cultureOfficeTitles.js	south_asian.appointed.city	0	Subahdar	Persian	SURE	ANOTHER CULTURE'S (arabic), ANOTHER AGE	a Mughal office
+south_asian	src/data/cultureOfficeTitles.js	south_asian.appointed.metropolis	0	Subahdar	Persian	SURE	ANOTHER CULTURE'S (arabic), ANOTHER AGE	a Mughal office
+south_asian	src/data/cultureOfficeTitles.js	south_asian.headman.thorp	0	Mukhiya	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.headman.hamlet	0	Mukhiya	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.headman.village	0	Mukhiya	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.council.village	0	Sarpanch	Indo-Aryan	LIKELY	ANOTHER AGE	
+south_asian	src/data/cultureOfficeTitles.js	south_asian.council.town	0	Sarpanch	Indo-Aryan	LIKELY	ANOTHER AGE	
+south_asian	src/data/cultureOfficeTitles.js	south_asian.elders.thorp	0	Sarpanch	Indo-Aryan	LIKELY	ANOTHER AGE	
+south_asian	src/data/cultureOfficeTitles.js	south_asian.elders.hamlet	0	Sarpanch	Indo-Aryan	LIKELY	ANOTHER AGE	
+south_asian	src/data/cultureOfficeTitles.js	south_asian.elders.village	0	Sarpanch	Indo-Aryan	LIKELY	ANOTHER AGE	
+south_asian	src/data/cultureOfficeTitles.js	south_asian.elders.town	0	Sarpanch	Indo-Aryan	LIKELY	ANOTHER AGE	
+south_asian	src/data/cultureOfficeTitles.js	south_asian.assembly.village	0	Sabhapati	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.assembly.town	0	Sabhapati	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.assembly.city	0	Sabhapati	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.assembly.metropolis	0	Sabhapati	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.merchant.town	0	Nagarsheth	Indo-Aryan	LIKELY		Gujarati
+south_asian	src/data/cultureOfficeTitles.js	south_asian.merchant.city	0	Nagarsheth	Indo-Aryan	LIKELY		Gujarati
+south_asian	src/data/cultureOfficeTitles.js	south_asian.merchant.metropolis	0	Nagarsheth	Indo-Aryan	LIKELY		Gujarati
+south_asian	src/data/cultureOfficeTitles.js	south_asian.guild.town	0	Jetthaka	Indo-Aryan	SURE		Pali and Prakrit, a guild's head
+south_asian	src/data/cultureOfficeTitles.js	south_asian.guild.city	0	Jetthaka	Indo-Aryan	SURE		Pali and Prakrit, a guild's head
+south_asian	src/data/cultureOfficeTitles.js	south_asian.guild.metropolis	0	Jetthaka	Indo-Aryan	SURE		Pali and Prakrit, a guild's head
+south_asian	src/data/cultureOfficeTitles.js	south_asian.military.town	0	Senapati	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.military.city	0	Senapati	Indo-Aryan	SURE		
+south_asian	src/data/cultureOfficeTitles.js	south_asian.military.metropolis	0	Senapati	Indo-Aryan	SURE		
+south_asian	src/data/faceHonorifics.js	south_asian.the headman	0	Mukhiya	Indo-Aryan	SURE		
+south_asian	src/data/faceHonorifics.js	south_asian.the lord	0.male	Raja	Indo-Aryan	SURE		
+south_asian	src/data/faceHonorifics.js	south_asian.the lord	0.female	Rani	Indo-Aryan	SURE		
+south_asian	src/data/faceHonorifics.js	south_asian.the monarch	0.male	Maharaja	Indo-Aryan	SURE		
+south_asian	src/data/faceHonorifics.js	south_asian.the monarch	0.female	Maharani	Indo-Aryan	SURE		
+south_asian	src/data/faceHonorifics.js	south_asian.the priest	0	Purohit	Indo-Aryan	SURE	FAITH	a family priest
+steppe	src/data/namingData.js	steppe.settlementPrefixes	0	Khan	Turks	SURE	SHARED	Mongol and Turkic
+steppe	src/data/namingData.js	steppe.settlementPrefixes	1	Temür	Turks	SURE	SHARED	
+steppe	src/data/namingData.js	steppe.settlementPrefixes	2	Altai	Mongols	SURE	SHARED	
+steppe	src/data/namingData.js	steppe.settlementPrefixes	3	Bayan	Mongols	SURE	SHARED	
+steppe	src/data/namingData.js	steppe.settlementPrefixes	4	Buyan	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.settlementPrefixes	5	Chinggis	Mongols	SURE	INVENTED	a conqueror's name
+steppe	src/data/namingData.js	steppe.settlementPrefixes	6	Darhan	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.settlementPrefixes	7	Erden	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.settlementPrefixes	8	Gantulga	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.settlementPrefixes	9	Khutulun	Mongols	SURE	INVENTED	a princess's name
+steppe	src/data/namingData.js	steppe.settlementPrefixes	10	Mönkh	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.settlementPrefixes	11	Ögedei	Mongols	SURE	INVENTED	a khan's name
+steppe	src/data/namingData.js	steppe.settlementPrefixes	12	Sübetei	Mongols	SURE	INVENTED	a general's name
+steppe	src/data/namingData.js	steppe.settlementPrefixes	13	Tumen	Mongols	SURE	SHARED	
+steppe	src/data/namingData.js	steppe.settlementPrefixes	14	Ulaan	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.settlementPrefixes	15	Yeke	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.settlementPrefixes	16	Zoltan	Hungarian	SURE	ANOTHER AGE	a Hungarian given name
+steppe	src/data/namingData.js	steppe.settlementPrefixes	17	Bayar	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.settlementPrefixes	18	Gankhuu	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.settlementPrefixes	19	Jalal	Arab	SURE	ANOTHER CULTURE'S (arabic)	
+steppe	src/data/namingData.js	steppe.settlementPrefixes	20	Keshig	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.settlementPrefixes	21	Nokhoi	Mongols	SURE		the word dog
+steppe	src/data/namingData.js	steppe.settlementPrefixes	22	Onon	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.settlementPrefixes	23	Qara	Turks	SURE	SHARED	
+steppe	src/data/namingData.js	steppe.settlementPrefixes	24	Sarai	Turks	LIKELY	SHARED	the Horde's city, from the Persian
+steppe	src/data/namingData.js	steppe.settlementPrefixes	25	Tarkhan	Turks	SURE	SHARED	
+steppe	src/data/namingData.js	steppe.settlementPrefixes	26	Ulan	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.settlementPrefixes	27	Vatan	Turks	LIKELY	ANOTHER AGE	the word homeland
+steppe	src/data/namingData.js	steppe.settlementPrefixes	28	Yurt	Turks	LIKELY		the Turkic word for a people's land
+steppe	src/data/namingData.js	steppe.settlementPrefixes	29	Zuu	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	0	abad	Persian	SURE	ANOTHER CULTURE'S (arabic)	
+steppe	src/data/namingData.js	steppe.settlementSuffixes	1	balik	Turks	SURE		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	2	baliq	Turks	SURE		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	3	bash	Turks	SURE		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	4	bulag	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	5	buurt	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	6	caravansarai	Persian	SURE	ANOTHER CULTURE'S (arabic)	the whole word
+steppe	src/data/namingData.js	steppe.settlementSuffixes	7	davan	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	8	gol	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	9	ger	Mongols	SURE		the word tent
+steppe	src/data/namingData.js	steppe.settlementSuffixes	10	han	Turks	LIKELY	SHARED	
+steppe	src/data/namingData.js	steppe.settlementSuffixes	11	hiid	Mongols	SURE	FAITH	a monastery
+steppe	src/data/namingData.js	steppe.settlementSuffixes	12	iin	Mongols	UNPLACED	INVENTED	a grammatical ending
+steppe	src/data/namingData.js	steppe.settlementSuffixes	13	khurel	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	14	kotan	Turks	LIKELY		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	15	köl	Turks	SURE		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	16	kul	Turks	SURE		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	17	kum	Turks	SURE		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	18	khand	Mongols	UNPLACED		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	19	kher	Mongols	UNPLACED		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	20	nuur	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	21	obo	Mongols	SURE	FAITH	a cairn of worship
+steppe	src/data/namingData.js	steppe.settlementSuffixes	22	ordu	Turks	SURE	SHARED	
+steppe	src/data/namingData.js	steppe.settlementSuffixes	23	örtöö	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	24	saray	Turks	SURE	SHARED	from the Persian
+steppe	src/data/namingData.js	steppe.settlementSuffixes	25	serai	Persian	SURE	ANOTHER CULTURE'S (arabic)	
+steppe	src/data/namingData.js	steppe.settlementSuffixes	26	shari	Mongols	UNPLACED		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	27	tala	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	28	tash	Turks	SURE		
+steppe	src/data/namingData.js	steppe.settlementSuffixes	29	üüd	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.maleNames	0	Arslankhan	Turks	LIKELY		
+steppe	src/data/namingData.js	steppe.maleNames	1	Batu	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	2	Berke	Mongols	SURE	SHARED	a khan of the Horde
+steppe	src/data/namingData.js	steppe.maleNames	3	Bochak	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.maleNames	4	Borte	Mongols	SURE	INVENTED	a woman's name, in the men's list
+steppe	src/data/namingData.js	steppe.maleNames	5	Burilgi	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.maleNames	6	Chagatai	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	7	Chilaun	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	8	Chinggis	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	9	Dorbei	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	10	Elchidei	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	11	Gantulga	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	12	Güchlüg	Turks	LIKELY	SHARED	a Naiman prince
+steppe	src/data/namingData.js	steppe.maleNames	13	Hoelun	Mongols	SURE	INVENTED	a woman's name, in the men's list
+steppe	src/data/namingData.js	steppe.maleNames	14	Hulegu	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	15	Jamukha	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	16	Jelme	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	17	Jochi	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	18	Jebe	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	19	Kadan	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	20	Khubilai	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	21	Kuchug	Turks	LIKELY	SHARED	
+steppe	src/data/namingData.js	steppe.maleNames	22	Maghan	Mongols	UNPLACED		
+steppe	src/data/namingData.js	steppe.maleNames	23	Menggü	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.maleNames	24	Möngke	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	25	Muqali	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	26	Naiman	Mongols	SURE	INVENTED	a tribe's name
+steppe	src/data/namingData.js	steppe.maleNames	27	Naya	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	28	Ögedei	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	29	Onggur	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	30	Qubilai	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	31	Qutula	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	32	Rashid	Arab	SURE	ANOTHER CULTURE'S (arabic)	
+steppe	src/data/namingData.js	steppe.maleNames	33	Samarkand	Persian	SURE	ANOTHER CULTURE'S (arabic), INVENTED	a city's name
+steppe	src/data/namingData.js	steppe.maleNames	34	Senggum	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	35	Sorqan	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	36	Sübetei	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	37	Temür	Turks	SURE	SHARED	
+steppe	src/data/namingData.js	steppe.maleNames	38	Timetei	Mongols	UNPLACED		
+steppe	src/data/namingData.js	steppe.maleNames	39	Toquchar	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	40	Torghil	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.maleNames	41	Tümer	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.maleNames	42	Uchakhain	Mongols	UNPLACED		
+steppe	src/data/namingData.js	steppe.maleNames	43	Ügedei	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	44	Vachir	Mongols	LIKELY	ANOTHER AGE	from the Tibetan, of the age after the sixteenth century
+steppe	src/data/namingData.js	steppe.maleNames	45	Wershi	Mongols	UNPLACED		
+steppe	src/data/namingData.js	steppe.maleNames	46	Yesukhei	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	47	Yisugei	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	48	Yüan	Chinese	SURE	ANOTHER CULTURE'S (east_asian), INVENTED	a dynasty's name
+steppe	src/data/namingData.js	steppe.maleNames	49	Zanabazar	Mongols	SURE	ANOTHER AGE, FAITH	a seventeenth century Buddhist leader's name
+steppe	src/data/namingData.js	steppe.maleNames	50	Toghrul	Turks	SURE	SHARED	
+steppe	src/data/namingData.js	steppe.maleNames	51	Orda	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	52	Noyans	Mongols	SURE	INVENTED	the plural of a rank
+steppe	src/data/namingData.js	steppe.maleNames	53	Mongke	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	54	Bayan	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	55	Abaqa	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	56	Arghun	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	57	Ghazan	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	58	Oljeitu	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	59	Abu Said	Arab	SURE	ANOTHER CULTURE'S (arabic)	borne by an Ilkhan
+steppe	src/data/namingData.js	steppe.maleNames	60	Timur	Turks	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	61	Shahrukh	Persian	SURE	ANOTHER CULTURE'S (arabic)	borne by the Timurids
+steppe	src/data/namingData.js	steppe.maleNames	62	Ulugh	Turks	SURE	INVENTED	an epithet, great
+steppe	src/data/namingData.js	steppe.maleNames	63	Babur	Turks	SURE		
+steppe	src/data/namingData.js	steppe.maleNames	64	Barlas	Turks	SURE	INVENTED	a tribe's name
+steppe	src/data/namingData.js	steppe.maleNames	65	Qarabek	Turks	LIKELY		
+steppe	src/data/namingData.js	steppe.maleNames	66	Toghan	Turks	LIKELY	SHARED	
+steppe	src/data/namingData.js	steppe.maleNames	67	Jayan	Mongols	UNPLACED		
+steppe	src/data/namingData.js	steppe.maleNames	68	Nergüi	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	69	Oyun	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	70	Purev	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	71	Saikhan	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	72	Zolboo	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	73	Altankhuyag	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	74	Bayasgalan	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	75	Gantögs	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	76	Khishigbayar	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	77	Luvsandorj	Mongols	LIKELY	ANOTHER AGE	from the Tibetan, of the age after the sixteenth century
+steppe	src/data/namingData.js	steppe.maleNames	78	Naranchuluun	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	79	Otgonbayar	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	80	Rentsendorj	Mongols	LIKELY	ANOTHER AGE	from the Tibetan, of the age after the sixteenth century
+steppe	src/data/namingData.js	steppe.maleNames	81	Sükhbaatar	Mongols	SURE	ANOTHER AGE	a twentieth century revolutionary's name
+steppe	src/data/namingData.js	steppe.maleNames	82	Tserenpuntsag	Mongols	LIKELY	ANOTHER AGE	from the Tibetan, of the age after the sixteenth century
+steppe	src/data/namingData.js	steppe.maleNames	83	Uranchimeg	Mongols	SURE	ANOTHER AGE, INVENTED	a modern woman's name, in the men's list
+steppe	src/data/namingData.js	steppe.maleNames	84	Vandansüren	Mongols	LIKELY	ANOTHER AGE	from the Tibetan, of the age after the sixteenth century
+steppe	src/data/namingData.js	steppe.maleNames	85	Zagdaakhüü	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	86	Altan	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.maleNames	87	Bilgüün	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	88	Erdenebayar	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.maleNames	89	Enkhbold	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	0	Alaqai	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.femaleNames	1	Börte	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.femaleNames	2	Checheyigen	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.femaleNames	3	Dokuz	Turks	SURE		Doquz Khatun
+steppe	src/data/namingData.js	steppe.femaleNames	4	Ergene	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.femaleNames	5	Fatima	Arab	SURE	ANOTHER CULTURE'S (arabic)	borne at the Mongol court
+steppe	src/data/namingData.js	steppe.femaleNames	6	Güyük	Mongols	SURE	INVENTED	a khan's name, a man's
+steppe	src/data/namingData.js	steppe.femaleNames	7	Höelün	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.femaleNames	8	Ibaka	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.femaleNames	9	Jalayir	Mongols	SURE	INVENTED	a tribe's name
+steppe	src/data/namingData.js	steppe.femaleNames	10	Khutulun	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.femaleNames	11	Liqian	Chinese	SURE	ANOTHER CULTURE'S (east_asian)	
+steppe	src/data/namingData.js	steppe.femaleNames	12	Manduhai	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.femaleNames	13	Nomun	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.femaleNames	14	Oghul	Turks	SURE	INVENTED	the word son
+steppe	src/data/namingData.js	steppe.femaleNames	15	Organa	Mongols	LIKELY		Orghana the regent
+steppe	src/data/namingData.js	steppe.femaleNames	16	Qutlugh	Turks	SURE	SHARED	
+steppe	src/data/namingData.js	steppe.femaleNames	17	Regünjid	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.femaleNames	18	Sorghaghtani	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.femaleNames	19	Toragana	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.femaleNames	20	Ughul	Turks	LIKELY	INVENTED	the word son
+steppe	src/data/namingData.js	steppe.femaleNames	21	Üljeytü	Mongols	SURE	INVENTED	an Ilkhan's name, a man's
+steppe	src/data/namingData.js	steppe.femaleNames	22	Vachir	Mongols	LIKELY	ANOTHER AGE, INVENTED	from the Tibetan, a man's
+steppe	src/data/namingData.js	steppe.femaleNames	23	Walun	Mongols	UNPLACED		
+steppe	src/data/namingData.js	steppe.femaleNames	24	Yesüi	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.femaleNames	25	Yesülün	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.femaleNames	26	Zümür	Mongols	UNPLACED		
+steppe	src/data/namingData.js	steppe.femaleNames	27	Altan-Gua	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.femaleNames	28	Borchigid	Mongols	SURE	INVENTED	a clan's name
+steppe	src/data/namingData.js	steppe.femaleNames	29	Chino-Ujin	Mongols	UNPLACED		
+steppe	src/data/namingData.js	steppe.femaleNames	30	Dogshin	Mongols	LIKELY	INVENTED	the word fierce
+steppe	src/data/namingData.js	steppe.femaleNames	31	Erene	Mongols	UNPLACED		
+steppe	src/data/namingData.js	steppe.femaleNames	32	Günji	Mongols	LIKELY		
+steppe	src/data/namingData.js	steppe.femaleNames	33	Khatan	Mongols	SURE	INVENTED	a title, queen
+steppe	src/data/namingData.js	steppe.femaleNames	34	Mönkhtsetseg	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	35	Narantuya	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	36	Otgontuya	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	37	Purevdorj	Mongols	SURE	ANOTHER AGE, INVENTED	a modern man's name
+steppe	src/data/namingData.js	steppe.femaleNames	38	Solongo	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	39	Tserenpuntsag	Mongols	LIKELY	ANOTHER AGE	from the Tibetan, of the age after the sixteenth century
+steppe	src/data/namingData.js	steppe.femaleNames	40	Unurtsetseg	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	41	Vangchug	Mongols	LIKELY	ANOTHER AGE	from the Tibetan, of the age after the sixteenth century
+steppe	src/data/namingData.js	steppe.femaleNames	42	Yanzhima	Mongols	LIKELY	ANOTHER AGE	from the Tibetan, of the age after the sixteenth century
+steppe	src/data/namingData.js	steppe.femaleNames	43	Zolzaya	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	44	Altantsetseg	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	45	Burmaa	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	46	Chimgee	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	47	Dolgorsüren	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	48	Enkhjargal	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	49	Gereltsetseg	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	50	Khongorzul	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	51	Lkhagvajav	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	52	Mönkhzul	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	53	Namsrai	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	54	Oyuntuya	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	55	Purevdulam	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	56	Selmeg	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	57	Tuyaa	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	58	Urangua	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	59	Yanjmaa	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	60	Zulzaga	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	61	Ariun	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	62	Bayarmaa	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	63	Enkhtuya	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	64	Gantuyaa	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	65	Khurelbaatar	Mongols	SURE	ANOTHER AGE, INVENTED	a modern man's name
+steppe	src/data/namingData.js	steppe.femaleNames	66	Munkhtuya	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.femaleNames	67	Sarnai	Mongols	SURE	ANOTHER AGE	a modern given name
+steppe	src/data/namingData.js	steppe.surnames	0	Borjigin	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	1	Kiyad	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	2	Jadaran	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	3	Taichiud	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	4	Tayichi'ud	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	5	Kereit	Mongols	SURE	SHARED	Turkic or Mongol
+steppe	src/data/namingData.js	steppe.surnames	6	Naiman	Mongols	SURE	SHARED	Turkic or Mongol
+steppe	src/data/namingData.js	steppe.surnames	7	Merkit	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	8	Ongut	Turks	LIKELY	SHARED	
+steppe	src/data/namingData.js	steppe.surnames	9	Qonggirad	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	10	Barlas	Turks	SURE		Timur's own tribe
+steppe	src/data/namingData.js	steppe.surnames	11	Jalayir	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	12	Suldus	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	13	Mangghud	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	14	Noyakin	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	15	Besud	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	16	Budaad	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	17	Arulad	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	18	Geniges	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	19	Ongirad	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	20	Olqunu'ud	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	21	Qatagin	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	22	Salji'ud	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	23	Dörbete	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	24	Ba'arin	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	25	Tanghud	Mongols	LIKELY	INVENTED	the Tangut people, in the Mongol form
+steppe	src/data/namingData.js	steppe.surnames	26	Yorqin	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	27	Jirgin	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	28	Önggirad	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	29	Arlat	Mongols	SURE		a clan's name
+steppe	src/data/namingData.js	steppe.surnames	30	Urgench	Persian	LIKELY	ANOTHER CULTURE'S (arabic), INVENTED	a Central Asian city's or land's name
+steppe	src/data/namingData.js	steppe.surnames	31	Samarkand	Persian	LIKELY	ANOTHER CULTURE'S (arabic), INVENTED	a Central Asian city's or land's name
+steppe	src/data/namingData.js	steppe.surnames	32	Bukhara	Persian	LIKELY	ANOTHER CULTURE'S (arabic), INVENTED	a Central Asian city's or land's name
+steppe	src/data/namingData.js	steppe.surnames	33	Fergana	Persian	LIKELY	ANOTHER CULTURE'S (arabic), INVENTED	a Central Asian city's or land's name
+steppe	src/data/namingData.js	steppe.surnames	34	Merv	Persian	LIKELY	ANOTHER CULTURE'S (arabic), INVENTED	a Central Asian city's or land's name
+steppe	src/data/namingData.js	steppe.surnames	35	Khwarezm	Persian	LIKELY	ANOTHER CULTURE'S (arabic), INVENTED	a Central Asian city's or land's name
+steppe	src/data/namingData.js	steppe.surnames	36	Chagatai	Mongols	SURE	INVENTED	a khanate's name
+steppe	src/data/namingData.js	steppe.surnames	37	Ilkhan	Mongols	SURE	INVENTED	a title
+steppe	src/data/namingData.js	steppe.surnames	38	Kipchak	Turks	SURE	INVENTED	a people's name, not a family's
+steppe	src/data/namingData.js	steppe.surnames	39	Oirat	Mongols	SURE	INVENTED	a people's name, not a family's
+steppe	src/data/namingData.js	steppe.surnames	40	Nogai	Turks	SURE	INVENTED	a people's name, not a family's
+steppe	src/data/namingData.js	steppe.surnames	41	Kazakh	Turks	SURE	ANOTHER AGE, INVENTED	a people's name of a later age, not a family's
+steppe	src/data/namingData.js	steppe.surnames	42	Uzbek	Turks	SURE	ANOTHER AGE, INVENTED	a people's name of a later age, not a family's
+steppe	src/data/namingData.js	steppe.surnames	43	Kyrgyz	Turks	SURE	ANOTHER AGE, INVENTED	a people's name of a later age, not a family's
+steppe	src/data/namingData.js	steppe.surnames	44	Uighur	Turks	SURE	INVENTED	a people's name, not a family's
+steppe	src/data/namingData.js	steppe.surnames	45	Cumans	Turks	SURE	INVENTED	a people's name, not a family's
+steppe	src/data/namingData.js	steppe.surnames	46	Qipchaq	Turks	SURE	INVENTED	a people's name, not a family's
+steppe	src/data/namingData.js	steppe.surnames	47	Ghurid	Persian	SURE	ANOTHER CULTURE'S (arabic), INVENTED	a dynasty's name
+steppe	src/data/namingData.js	steppe.surnames	48	Seljuk	Turks	SURE	INVENTED	a dynasty's name
+steppe	src/data/namingData.js	steppe.surnames	49	Ghaznavid	Turks	SURE	INVENTED	a dynasty's name
+steppe	src/data/namingData.js	steppe.surnames	50	Timurid	Turks	SURE	INVENTED	a dynasty's name
+steppe	src/data/namingData.js	steppe.surnames	51	Shaybanid	Turks	SURE	INVENTED	a dynasty's name
+steppe	src/data/namingData.js	steppe.surnames	52	Mughal	Turks	SURE	ANOTHER AGE, INVENTED	a dynasty of India, of a later age
+steppe	src/data/namingData.js	steppe.surnames	53	Zunghar	Mongols	SURE	ANOTHER AGE, INVENTED	a seventeenth century khanate's name
+steppe	src/data/namingData.js	steppe.surnames	54	Dzungar	Mongols	SURE	ANOTHER AGE, INVENTED	a seventeenth century khanate's name
+steppe	src/data/namingData.js	steppe.surnames	55	Kalmyk	Mongols	SURE	INVENTED	a people's name, not a family's
+steppe	src/data/namingData.js	steppe.surnames	56	Tatar	Turks	SURE	INVENTED	a people's name, not a family's
+steppe	src/data/namingData.js	steppe.surnames	57	Bashkir	Turks	SURE	INVENTED	a people's name, not a family's
+steppe	src/data/namingData.js	steppe.surnames	58	Kumyk	Turks	SURE	ANOTHER AGE, INVENTED	a people's name of a later age, not a family's
+steppe	src/data/namingData.js	steppe.surnames	59	Karachay	Turks	SURE	ANOTHER AGE, INVENTED	a people's name of a later age, not a family's
+steppe	src/data/namingData.js	steppe.surnames	60	Balkar	Turks	SURE	ANOTHER AGE, INVENTED	a people's name of a later age, not a family's
+steppe	src/data/namingData.js	steppe.surnames	61	Karakalpak	Turks	SURE	ANOTHER AGE, INVENTED	a people's name of a later age, not a family's
+steppe	src/data/namingData.js	steppe.titles.mayor	0	Darugachi	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.titles.guild	0	Baskak	Turks	SURE		a tax overseer of the Horde
+steppe	src/data/namingData.js	steppe.titles.priest	0	Shaman	plain	SURE	FAITH	the faith's office, a word of the Evenki
+steppe	src/data/namingData.js	steppe.titles.guard	0	Kheshig	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.titles.lord	0	Khan	Mongols	SURE	SHARED	
+steppe	src/data/namingData.js	steppe.titles.lady	0	Khatun	Mongols	SURE	SHARED	
+steppe	src/data/namingData.js	steppe.titles.merchant	0	Ortaq	Turks	SURE		
+steppe	src/data/namingData.js	steppe.titles.sage	0	Bakhshi	Mongols	LIKELY	FAITH	a Buddhist teacher, later a scribe
+steppe	src/data/namingData.js	steppe.titles.wizard	0	Böge	Mongols	SURE	FAITH	a shaman
+steppe	src/data/namingData.js	steppe.titles.inquisitor	0	Yarguchi	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.titles.master	0	Noyan	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.titles.captain	0	Minghan	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.titles.archmage	0	Ongon Böge	Mongols	LIKELY	FAITH, INVENTED	
+steppe	src/data/namingData.js	steppe.titles.templar	0	Baghatur	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.titles.harbor_master	0	Süin Darugachi	Mongols	UNPLACED	INVENTED	
+steppe	src/data/namingData.js	steppe.titles.overseer	0	Jarghuchi	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.titles.magistrate	0	Bitikchi	Turks	SURE		
+steppe	src/data/namingData.js	steppe.titles.clerk	0	Bicheachi	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.titles.healer	0	Otachi	Mongols	SURE		
+steppe	src/data/namingData.js	steppe.titles.banker	0	Baliqchi	Turks	LIKELY	INVENTED	reads as fisherman
+steppe	src/data/namingData.js	steppe.titles.guild_master	0	Ortaq Bashi	Turks	LIKELY	INVENTED	
+steppe	src/data/namingData.js	steppe.titles.tax_collector	0	Qubchuri	Mongols	SURE	INVENTED	the tax itself, not a person
+steppe	src/data/namingData.js	steppe.titles.fence	0	Dulat	Turks	LIKELY	INVENTED	a tribe's name
+steppe	src/data/namingData.js	steppe.titles.smuggler	0	Qara Bazar	Turks	LIKELY	INVENTED	black market, not a person
+steppe	src/data/namingData.js	steppe.titles.council	0	Kurultai	Mongols	SURE	INVENTED	the assembly itself, not a person
+steppe	src/data/namingData.js	steppe.titles.alchemist	0	Kimiya	Arab	LIKELY	ANOTHER CULTURE'S (arabic), INVENTED	the word alchemy
+steppe	src/data/namingData.js	steppe.titles.sorcerer	0	Boo Mörgöl	Mongols	LIKELY	FAITH, INVENTED	shamanism, not a person
+steppe	src/data/cultureOfficeTitles.js	steppe.sovereign.town	male	Khan	Mongols	SURE	SHARED	
+steppe	src/data/cultureOfficeTitles.js	steppe.sovereign.town	female	Khatun	Mongols	SURE	SHARED	
+steppe	src/data/cultureOfficeTitles.js	steppe.sovereign.city	male	Khan	Mongols	SURE	SHARED	
+steppe	src/data/cultureOfficeTitles.js	steppe.sovereign.city	female	Khatun	Mongols	SURE	SHARED	
+steppe	src/data/cultureOfficeTitles.js	steppe.sovereign.metropolis	male	Khagan	Mongols	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.sovereign.metropolis	female	Khatun	Mongols	SURE	SHARED	
+steppe	src/data/cultureOfficeTitles.js	steppe.appointed.town	0	Darughachi	Mongols	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.appointed.city	0	Darughachi	Mongols	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.appointed.metropolis	0	Darughachi	Mongols	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.headman.village	male	Beg	Turks	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.headman.village	female	Begim	Turks	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.headman.town	male	Beg	Turks	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.headman.town	female	Begim	Turks	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.headman.city	male	Beg	Turks	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.headman.city	female	Begim	Turks	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.headman.metropolis	male	Beg	Turks	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.headman.metropolis	female	Begim	Turks	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.council.town	0	Biy	Turks	SURE		Kazakh and Nogai
+steppe	src/data/cultureOfficeTitles.js	steppe.council.city	0	Biy	Turks	SURE		Kazakh and Nogai
+steppe	src/data/cultureOfficeTitles.js	steppe.council.metropolis	0	Biy	Turks	SURE		Kazakh and Nogai
+steppe	src/data/cultureOfficeTitles.js	steppe.elders.thorp	0	Biy	Turks	SURE		Kazakh and Nogai
+steppe	src/data/cultureOfficeTitles.js	steppe.elders.hamlet	0	Biy	Turks	SURE		Kazakh and Nogai
+steppe	src/data/cultureOfficeTitles.js	steppe.elders.village	0	Biy	Turks	SURE		Kazakh and Nogai
+steppe	src/data/cultureOfficeTitles.js	steppe.elders.town	0	Biy	Turks	SURE		Kazakh and Nogai
+steppe	src/data/cultureOfficeTitles.js	steppe.elders.city	0	Biy	Turks	SURE		Kazakh and Nogai
+steppe	src/data/cultureOfficeTitles.js	steppe.elders.metropolis	0	Biy	Turks	SURE		Kazakh and Nogai
+steppe	src/data/cultureOfficeTitles.js	steppe.military.village	0	Noyan	Mongols	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.military.town	0	Noyan	Mongols	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.military.city	0	Noyan	Mongols	SURE		
+steppe	src/data/cultureOfficeTitles.js	steppe.military.metropolis	0	Noyan	Mongols	SURE		
+steppe	src/data/faceHonorifics.js	steppe.the lord	0.male	Khan	Mongols	SURE	SHARED	
+steppe	src/data/faceHonorifics.js	steppe.the lord	0.female	Khatun	Mongols	SURE	SHARED	
+steppe	src/data/faceHonorifics.js	steppe.the war-leader	0	Noyan	Mongols	SURE		
+steppe	src/data/faceHonorifics.js	steppe.the occupying governor	0	Darughachi	Mongols	SURE		
+steppe	src/data/faceHonorifics.js	steppe.the priest	0	Shaman	plain	SURE	FAITH	the faith's office, a word of the Evenki
+greek	src/data/namingData.js	greek.settlementPrefixes	0	Nea	Greek	SURE		
+greek	src/data/namingData.js	greek.settlementPrefixes	1	Mega	Greek	SURE		
+greek	src/data/namingData.js	greek.settlementPrefixes	2	Palaio	Greek	SURE		
+greek	src/data/namingData.js	greek.settlementPrefixes	3	Agios	Greek	SURE	ANOTHER AGE, FAITH	a saint, of the Christian age
+greek	src/data/namingData.js	greek.settlementPrefixes	4	Agii	Greek	SURE	ANOTHER AGE, FAITH	saints, of the Christian age
+greek	src/data/namingData.js	greek.settlementPrefixes	5	Kato	Greek	LIKELY	ANOTHER AGE	modern
+greek	src/data/namingData.js	greek.settlementPrefixes	6	Ano	Greek	LIKELY	ANOTHER AGE	modern
+greek	src/data/namingData.js	greek.settlementPrefixes	7	Mikro	Greek	LIKELY	ANOTHER AGE	modern
+greek	src/data/namingData.js	greek.settlementPrefixes	8	Makro	Greek	LIKELY	ANOTHER AGE	modern
+greek	src/data/namingData.js	greek.settlementPrefixes	9	Achil	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	10	Andron	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	11	Archo	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	12	Aristo	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	13	Athena	Greek	SURE	FAITH	a goddess
+greek	src/data/namingData.js	greek.settlementPrefixes	14	Chrisso	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	15	Dion	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	16	Eleft	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	17	Evange	Greek	LIKELY	ANOTHER AGE	of the Gospel, Christian
+greek	src/data/namingData.js	greek.settlementPrefixes	18	Filop	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	19	Geras	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	20	Hagio	Greek	SURE	ANOTHER AGE, FAITH	holy, of the Christian age
+greek	src/data/namingData.js	greek.settlementPrefixes	21	Ioanno	Greek	LIKELY	ANOTHER AGE	of John, Christian
+greek	src/data/namingData.js	greek.settlementPrefixes	22	Kalli	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	23	Leont	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	24	Lyko	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	25	Megal	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	26	Nektar	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	27	Nikeph	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	28	Olymp	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementPrefixes	29	Pante	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementSuffixes	0	polis	Greek	SURE		
+greek	src/data/namingData.js	greek.settlementSuffixes	1	polis	Greek	SURE		
+greek	src/data/namingData.js	greek.settlementSuffixes	2	tion	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementSuffixes	3	ikon	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementSuffixes	4	eia	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementSuffixes	5	opolis	Greek	SURE		
+greek	src/data/namingData.js	greek.settlementSuffixes	6	burg	German	SURE	ANOTHER CULTURE'S (germanic)	
+greek	src/data/namingData.js	greek.settlementSuffixes	7	castron	Greek	SURE	ANOTHER AGE	Byzantine, from the Latin
+greek	src/data/namingData.js	greek.settlementSuffixes	8	kastro	Greek	SURE	ANOTHER AGE	modern
+greek	src/data/namingData.js	greek.settlementSuffixes	9	chorion	Greek	SURE	ANOTHER AGE	Byzantine and modern
+greek	src/data/namingData.js	greek.settlementSuffixes	10	rion	Greek	UNPLACED		
+greek	src/data/namingData.js	greek.settlementSuffixes	11	nea	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementSuffixes	12	vrysi	Greek	SURE	ANOTHER AGE	modern, a spring
+greek	src/data/namingData.js	greek.settlementSuffixes	13	petra	Greek	SURE		
+greek	src/data/namingData.js	greek.settlementSuffixes	14	akra	Greek	SURE		
+greek	src/data/namingData.js	greek.settlementSuffixes	15	limani	Greek	SURE	ANOTHER AGE	modern, from the Turkish
+greek	src/data/namingData.js	greek.settlementSuffixes	16	lathra	Greek	UNPLACED	INVENTED	the word secretly
+greek	src/data/namingData.js	greek.settlementSuffixes	17	rema	Greek	LIKELY	ANOTHER AGE	modern
+greek	src/data/namingData.js	greek.settlementSuffixes	18	chori	Greek	SURE	ANOTHER AGE	modern
+greek	src/data/namingData.js	greek.settlementSuffixes	19	chorio	Greek	SURE	ANOTHER AGE	modern
+greek	src/data/namingData.js	greek.settlementSuffixes	20	topia	Greek	LIKELY	INVENTED	
+greek	src/data/namingData.js	greek.settlementSuffixes	21	dion	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementSuffixes	22	ambelos	Greek	LIKELY	ANOTHER AGE	modern, a vine
+greek	src/data/namingData.js	greek.settlementSuffixes	23	pyrgos	Greek	SURE		
+greek	src/data/namingData.js	greek.settlementSuffixes	24	skala	Greek	SURE	ANOTHER AGE	modern, a landing
+greek	src/data/namingData.js	greek.settlementSuffixes	25	phoros	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementSuffixes	26	agio	Greek	LIKELY	ANOTHER AGE, FAITH	
+greek	src/data/namingData.js	greek.settlementSuffixes	27	arion	Greek	LIKELY		
+greek	src/data/namingData.js	greek.settlementSuffixes	28	ousa	Greek	SURE		
+greek	src/data/namingData.js	greek.settlementSuffixes	29	anthi	Greek	LIKELY	ANOTHER AGE	
+greek	src/data/namingData.js	greek.maleNames	0	Achilles	Greek	LIKELY	INVENTED	a hero
+greek	src/data/namingData.js	greek.maleNames	1	Agamemnon	Greek	SURE	INVENTED	a hero, not found as a man's name
+greek	src/data/namingData.js	greek.maleNames	2	Aischylos	Greek	SURE		
+greek	src/data/namingData.js	greek.maleNames	3	Alexandros	Greek	SURE		
+greek	src/data/namingData.js	greek.maleNames	4	Alexios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	5	Anastasios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	6	Andronikos	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	7	Angelos	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	8	Argyros	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.maleNames	9	Aristoteles	Greek	SURE		
+greek	src/data/namingData.js	greek.maleNames	10	Athanasios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	11	Basileios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	12	Christodoulos	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	13	Christophoros	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	14	Constantinos	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	15	Demetrios	Greek	SURE		
+greek	src/data/namingData.js	greek.maleNames	16	Diogenes	Greek	SURE		
+greek	src/data/namingData.js	greek.maleNames	17	Dionysios	Greek	SURE		
+greek	src/data/namingData.js	greek.maleNames	18	Emmanuel	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	19	Eustathios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	20	Filippos	Greek	LIKELY	ANOTHER AGE	a modern spelling
+greek	src/data/namingData.js	greek.maleNames	21	Georgios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	22	Gregorios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	23	Heracles	Greek	SURE	INVENTED	a hero, not found as a man's name
+greek	src/data/namingData.js	greek.maleNames	24	Hierotheos	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	25	Ioannes	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	26	Ioannikios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	27	Isaakios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	28	Kallinikos	Greek	LIKELY		
+greek	src/data/namingData.js	greek.maleNames	29	Konstantinos	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	30	Kyriakos	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	31	Kyr	Greek	SURE	ANOTHER AGE, INVENTED	a title, sir
+greek	src/data/namingData.js	greek.maleNames	32	Leontios	Greek	LIKELY	ANOTHER AGE	
+greek	src/data/namingData.js	greek.maleNames	33	Loukas	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	34	Manasses	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	35	Manouel	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	36	Markos	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	37	Michael	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	38	Michail	Greek	SURE	ANOTHER AGE	a modern spelling
+greek	src/data/namingData.js	greek.maleNames	39	Nikephoros	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	40	Nikolaos	Greek	LIKELY		
+greek	src/data/namingData.js	greek.maleNames	41	Nikon	Greek	SURE		
+greek	src/data/namingData.js	greek.maleNames	42	Pankratios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	43	Panteleimon	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	44	Pavlos	Greek	SURE	ANOTHER AGE	a modern spelling
+greek	src/data/namingData.js	greek.maleNames	45	Petros	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	46	Philippos	Greek	SURE		
+greek	src/data/namingData.js	greek.maleNames	47	Photios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	48	Prokopios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	49	Romanos	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	50	Sabbas	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	51	Sebastianos	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	52	Simeon	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	53	Sisinnios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	54	Sofokles	Greek	LIKELY		a later spelling of Sophokles
+greek	src/data/namingData.js	greek.maleNames	55	Sophronios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	56	Stephanos	Greek	SURE		
+greek	src/data/namingData.js	greek.maleNames	57	Stylianos	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	58	Symeon	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	59	Thodoros	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	60	Theodoros	Greek	SURE		
+greek	src/data/namingData.js	greek.maleNames	61	Theofanis	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	62	Theophanes	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	63	Theophylaktos	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	64	Thomas	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	65	Tryphon	Greek	LIKELY		Hellenistic
+greek	src/data/namingData.js	greek.maleNames	66	Vasileios	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	67	Xenophon	Greek	SURE		
+greek	src/data/namingData.js	greek.maleNames	68	Xristos	Greek	SURE	ANOTHER AGE, FAITH	a modern given name and a faith's own title
+greek	src/data/namingData.js	greek.maleNames	69	Alexandros	Greek	SURE		
+greek	src/data/namingData.js	greek.maleNames	70	Alexios II	Greek	SURE	ANOTHER AGE, INVENTED	an emperor's number
+greek	src/data/namingData.js	greek.maleNames	71	Andronikos I	Greek	SURE	ANOTHER AGE, INVENTED	an emperor's number
+greek	src/data/namingData.js	greek.maleNames	72	Christos	Greek	SURE	ANOTHER AGE, FAITH	a modern given name and a faith's own title
+greek	src/data/namingData.js	greek.maleNames	73	Demetrios	Greek	SURE		
+greek	src/data/namingData.js	greek.maleNames	74	Elias	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	75	Georgios II	Greek	SURE	ANOTHER AGE, INVENTED	an emperor's number
+greek	src/data/namingData.js	greek.maleNames	76	Hieronymos	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	77	Ioasaph	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	78	Katakalon	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.maleNames	79	Laskaris	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.maleNames	80	Melissenos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.maleNames	81	Niketas	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.maleNames	82	Phokas	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.maleNames	83	Raoul	Greek	SURE	ANOTHER AGE, INVENTED	a Norman family name of the empire
+greek	src/data/namingData.js	greek.maleNames	84	Sarantenos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.maleNames	85	Tornikes	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.maleNames	86	Vranas	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.maleNames	87	Zournaras	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.maleNames	88	Apokaukos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.femaleNames	0	Aikaterine	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	1	Anastasia	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	2	Angelina	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	3	Anna	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	4	Ariadne	Greek	LIKELY	INVENTED	of the myths
+greek	src/data/namingData.js	greek.femaleNames	5	Athanasia	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	6	Barbara	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	7	Basilissa	Greek	SURE	ANOTHER AGE, INVENTED	a title, empress
+greek	src/data/namingData.js	greek.femaleNames	8	Charis	Greek	SURE		
+greek	src/data/namingData.js	greek.femaleNames	9	Christodoulaki	Greek	SURE	ANOTHER AGE, INVENTED	a family's or a place's name made a woman's
+greek	src/data/namingData.js	greek.femaleNames	10	Chrysoberge	Greek	SURE	ANOTHER AGE, INVENTED	a family's or a place's name made a woman's
+greek	src/data/namingData.js	greek.femaleNames	11	Chrysostomissa	Greek	SURE	ANOTHER AGE, INVENTED	a family's or a place's name made a woman's
+greek	src/data/namingData.js	greek.femaleNames	12	Despoina	Greek	LIKELY	ANOTHER AGE, INVENTED	a title, lady
+greek	src/data/namingData.js	greek.femaleNames	13	Dimitra	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	14	Drosida	Greek	UNPLACED		
+greek	src/data/namingData.js	greek.femaleNames	15	Eire	Greek	UNPLACED		
+greek	src/data/namingData.js	greek.femaleNames	16	Eirenika	Greek	UNPLACED		
+greek	src/data/namingData.js	greek.femaleNames	17	Eirene	Greek	SURE		
+greek	src/data/namingData.js	greek.femaleNames	18	Ekaterini	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	19	Elektra	Greek	LIKELY	INVENTED	of the myths
+greek	src/data/namingData.js	greek.femaleNames	20	Eleni	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	21	Eudokia	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	22	Eudoxia	Greek	LIKELY	SHARED	
+greek	src/data/namingData.js	greek.femaleNames	23	Euphemia	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	24	Euphrosyne	Greek	LIKELY	SHARED	
+greek	src/data/namingData.js	greek.femaleNames	25	Evanthia	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	26	Evdokia	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	27	Georgia	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	28	Helene	Greek	LIKELY	SHARED	
+greek	src/data/namingData.js	greek.femaleNames	29	Hypatia	Greek	LIKELY		found for one woman of the fifth century
+greek	src/data/namingData.js	greek.femaleNames	30	Ioanna	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	31	Irene	Greek	LIKELY	SHARED	
+greek	src/data/namingData.js	greek.femaleNames	32	Kalliope	Greek	LIKELY	FAITH	a Muse
+greek	src/data/namingData.js	greek.femaleNames	33	Kallistrate	Greek	LIKELY		
+greek	src/data/namingData.js	greek.femaleNames	34	Kassandra	Greek	LIKELY	INVENTED	of the myths
+greek	src/data/namingData.js	greek.femaleNames	35	Komnenissa	Greek	SURE	ANOTHER AGE, INVENTED	a family's or a place's name made a woman's
+greek	src/data/namingData.js	greek.femaleNames	36	Konstantina	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	37	Kyriake	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	38	Laskarina	Greek	SURE	ANOTHER AGE, INVENTED	a family's or a place's name made a woman's
+greek	src/data/namingData.js	greek.femaleNames	39	Loudovika	Greek	LIKELY	ANOTHER AGE, INVENTED	a Frankish name
+greek	src/data/namingData.js	greek.femaleNames	40	Makedonissa	Greek	SURE	ANOTHER AGE, INVENTED	a family's or a place's name made a woman's
+greek	src/data/namingData.js	greek.femaleNames	41	Manuela	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	42	Maria	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	43	Maroula	Greek	SURE	ANOTHER AGE	a pet form
+greek	src/data/namingData.js	greek.femaleNames	44	Melane	Greek	UNPLACED		
+greek	src/data/namingData.js	greek.femaleNames	45	Melanthi	Greek	LIKELY	ANOTHER AGE	
+greek	src/data/namingData.js	greek.femaleNames	46	Nikomedissa	Greek	SURE	ANOTHER AGE, INVENTED	a family's or a place's name made a woman's
+greek	src/data/namingData.js	greek.femaleNames	47	Palaiologissa	Greek	SURE	ANOTHER AGE, INVENTED	a family's or a place's name made a woman's
+greek	src/data/namingData.js	greek.femaleNames	48	Panteleimonissa	Greek	SURE	ANOTHER AGE, INVENTED	a family's or a place's name made a woman's
+greek	src/data/namingData.js	greek.femaleNames	49	Penelope	Greek	LIKELY	INVENTED	of the myths
+greek	src/data/namingData.js	greek.femaleNames	50	Photeine	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	51	Platytera	Greek	SURE	ANOTHER AGE, FAITH	a title of the Virgin
+greek	src/data/namingData.js	greek.femaleNames	52	Podromissa	Greek	SURE	ANOTHER AGE, INVENTED	a family's or a place's name made a woman's
+greek	src/data/namingData.js	greek.femaleNames	53	Poulcheria	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	54	Pulcheria	Roman	LIKELY	ANOTHER CULTURE'S (latin), ANOTHER AGE	
+greek	src/data/namingData.js	greek.femaleNames	55	Roxane	Persian	LIKELY	ANOTHER CULTURE'S (arabic)	Bactrian
+greek	src/data/namingData.js	greek.femaleNames	56	Sebastiane	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	57	Sevaste	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	58	Sophia	Greek	LIKELY	SHARED	of both ages
+greek	src/data/namingData.js	greek.femaleNames	59	Symeonissa	Greek	SURE	ANOTHER AGE, INVENTED	a family's or a place's name made a woman's
+greek	src/data/namingData.js	greek.femaleNames	60	Thaleia	Greek	LIKELY	FAITH	a Muse
+greek	src/data/namingData.js	greek.femaleNames	61	Theodora	Greek	LIKELY	SHARED	of both ages
+greek	src/data/namingData.js	greek.femaleNames	62	Theodosia	Greek	LIKELY	SHARED	of both ages
+greek	src/data/namingData.js	greek.femaleNames	63	Theophano	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	64	Thomais	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	65	Trifena	Greek	LIKELY		Hellenistic
+greek	src/data/namingData.js	greek.femaleNames	66	Tyche	Greek	SURE	FAITH	a goddess
+greek	src/data/namingData.js	greek.femaleNames	67	Vasileia	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	68	Xenodoche	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	69	Xenia	Greek	LIKELY		
+greek	src/data/namingData.js	greek.femaleNames	70	Zoe	Greek	LIKELY	SHARED	of both ages
+greek	src/data/namingData.js	greek.femaleNames	71	Zosime	Greek	LIKELY		
+greek	src/data/namingData.js	greek.femaleNames	72	Akakisa	Greek	UNPLACED		
+greek	src/data/namingData.js	greek.femaleNames	73	Christofora	Greek	SURE	ANOTHER AGE	of the later empire, not the polis
+greek	src/data/namingData.js	greek.femaleNames	74	Despoina	Greek	LIKELY	ANOTHER AGE, INVENTED	a title, lady
+greek	src/data/namingData.js	greek.femaleNames	75	Eirenaion	Greek	UNPLACED	INVENTED	
+greek	src/data/namingData.js	greek.femaleNames	76	Glykeria	Greek	LIKELY		
+greek	src/data/namingData.js	greek.femaleNames	77	Hypatia	Greek	LIKELY		found for one woman of the fifth century
+greek	src/data/namingData.js	greek.femaleNames	78	Irini	Greek	SURE	ANOTHER AGE	a modern spelling
+greek	src/data/namingData.js	greek.femaleNames	79	Juliana	Roman	LIKELY	ANOTHER CULTURE'S (latin), ANOTHER AGE	
+greek	src/data/namingData.js	greek.femaleNames	80	Komnenou	Greek	SURE	ANOTHER AGE, INVENTED	a family's or a place's name made a woman's
+greek	src/data/namingData.js	greek.femaleNames	81	Matrona	Roman	LIKELY	ANOTHER CULTURE'S (latin)	
+greek	src/data/namingData.js	greek.surnames	0	Akropolites	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	1	Alexios	Greek	SURE	ANOTHER AGE, INVENTED	a given name
+greek	src/data/namingData.js	greek.surnames	2	Angelos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	3	Argyros	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	4	Attaleiates	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	5	Botaneiates	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	6	Bryennios	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	7	Chomatenos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	8	Choniates	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	9	Chortasmenos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	10	Chrysoberges	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	11	Comnenus	Greek	SURE	ANOTHER AGE, INVENTED	the Latin spelling of Komnenos
+greek	src/data/namingData.js	greek.surnames	12	Dalassenos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	13	Doukas	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	14	Drimys	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	15	Exazenos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	16	Gabalas	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	17	Glabas	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	18	Gregoraios	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	19	Hexamilites	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	20	Hyaleas	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	21	Iasites	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	22	Kalojan	South Slavs	SURE	ANOTHER CULTURE'S (slavic), ANOTHER AGE	a Bulgarian tsar's name
+greek	src/data/namingData.js	greek.surnames	23	Kamytzes	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	24	Kantakouzenos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	25	Kataphloron	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	26	Komnenos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	27	Kontostephanos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	28	Kurtikios	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	29	Kyriadotes	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	30	Laskaris	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	31	Lekapenos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	32	Limniotes	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	33	Makrembolites	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	34	Melas	Greek	LIKELY	ANOTHER AGE	
+greek	src/data/namingData.js	greek.surnames	35	Melissenos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	36	Mosele	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	37	Muzalon	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	38	Nestongos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	39	Nikerites	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	40	Niketas	Greek	SURE	ANOTHER AGE, INVENTED	a given name
+greek	src/data/namingData.js	greek.surnames	41	Oinaios	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	42	Palaiolagos	Greek	SURE	ANOTHER AGE, INVENTED	a misspelled Palaiologos
+greek	src/data/namingData.js	greek.surnames	43	Palaiologos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	44	Phakrases	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	45	Philanthropenos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	46	Phokas	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	47	Photeinopoulos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	48	Protostrator	Greek	SURE	ANOTHER AGE, INVENTED	a rank
+greek	src/data/namingData.js	greek.surnames	49	Raoul	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	50	Rhangabe	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	51	Skleraina	Greek	SURE	ANOTHER AGE, INVENTED	the woman's form
+greek	src/data/namingData.js	greek.surnames	52	Skleros	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	53	Strategopoulos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	54	Synadenos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	55	Tarchaneiotes	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	56	Tornikes	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	57	Tornikios	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	58	Triakontaphyllos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	59	Vatatzes	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	60	Voulgaropoulos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	61	Vryennios	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	62	Xerokampos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	63	Xiphilinos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	64	Zaoutzes	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	65	Zoe	Greek	SURE	ANOTHER AGE, INVENTED	a woman's given name
+greek	src/data/namingData.js	greek.surnames	66	Zonoras	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.surnames	67	Zotikos	Greek	SURE	ANOTHER AGE, INVENTED	a family name of the later empire
+greek	src/data/namingData.js	greek.titles.mayor	0	Exarchos	Greek	LIKELY	ANOTHER AGE	
+greek	src/data/namingData.js	greek.titles.guild	0	Protosynephoros	Greek	UNPLACED	INVENTED	
+greek	src/data/namingData.js	greek.titles.priest	0	Hieromonachos	Greek	SURE	ANOTHER AGE, FAITH	a monk who is a priest
+greek	src/data/namingData.js	greek.titles.guard	0	Strategos	Greek	SURE		
+greek	src/data/namingData.js	greek.titles.lord	0	Despotes	Greek	LIKELY	ANOTHER AGE	
+greek	src/data/namingData.js	greek.titles.lady	0	Despoina	Greek	LIKELY	ANOTHER AGE	
+greek	src/data/namingData.js	greek.titles.merchant	0	Emporos	Greek	SURE		
+greek	src/data/namingData.js	greek.titles.sage	0	Philosophos	Greek	SURE		
+greek	src/data/namingData.js	greek.titles.wizard	0	Magos	Persian	LIKELY	SHARED	from the Persian magus
+greek	src/data/namingData.js	greek.titles.inquisitor	0	Exetastes	Greek	SURE		
+greek	src/data/namingData.js	greek.titles.master	0	Protospatharos	Greek	SURE	ANOTHER AGE	a court rank
+greek	src/data/namingData.js	greek.titles.captain	0	Taxiarchos	Greek	SURE		
+greek	src/data/namingData.js	greek.titles.archmage	0	Archamagos	Greek	UNPLACED	INVENTED	
+greek	src/data/namingData.js	greek.titles.templar	0	Akrites	Greek	SURE	ANOTHER AGE	a frontier soldier of the empire
+greek	src/data/namingData.js	greek.titles.harbor_master	0	Limenarchos	Greek	LIKELY		
+greek	src/data/namingData.js	greek.titles.overseer	0	Krites	Greek	SURE		
+greek	src/data/namingData.js	greek.titles.magistrate	0	Dikastes	Greek	SURE		
+greek	src/data/namingData.js	greek.titles.clerk	0	Notarios	Greek	SURE	ANOTHER AGE	from the Latin
+greek	src/data/namingData.js	greek.titles.healer	0	Iatros	Greek	SURE		
+greek	src/data/namingData.js	greek.titles.banker	0	Trapezites	Greek	SURE		
+greek	src/data/namingData.js	greek.titles.guild_master	0	Protokometes	Greek	UNPLACED	INVENTED	
+greek	src/data/namingData.js	greek.titles.tax_collector	0	Koiaistor	Greek	SURE	ANOTHER AGE	the Latin quaestor
+greek	src/data/namingData.js	greek.titles.fence	0	Agyrtes	Greek	SURE		
+greek	src/data/namingData.js	greek.titles.smuggler	0	Lathremporikos	Greek	UNPLACED	INVENTED	
+greek	src/data/namingData.js	greek.titles.council	0	Symvoulios	Greek	LIKELY	ANOTHER AGE	modern
+greek	src/data/namingData.js	greek.titles.alchemist	0	Alchemikos	Greek	UNPLACED	ANOTHER AGE	
+greek	src/data/namingData.js	greek.titles.sorcerer	0	Goetes	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.sovereign.town	male	Basileus	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.sovereign.town	female	Basilissa	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.sovereign.city	male	Basileus	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.sovereign.city	female	Basilissa	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.appointed.town	0	Harmost	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.appointed.city	0	Harmost	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.appointed.metropolis	0	Harmost	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.headman.thorp	0	Komarch	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.headman.hamlet	0	Komarch	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.headman.village	0	Demarch	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.headman.town	0	Demarch	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.headman.city	0	Demarch	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.headman.metropolis	0	Demarch	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.council.town	0	Archon	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.council.city	0	Archon	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.council.metropolis	0	Archon	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.assembly.town	0	Epistates	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.assembly.city	0	Epistates	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.assembly.metropolis	0	Epistates	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.military.town	0	Polemarch	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.military.city	0	Polemarch	Greek	SURE		
+greek	src/data/cultureOfficeTitles.js	greek.military.metropolis	0	Polemarch	Greek	SURE		
+greek	src/data/faceHonorifics.js	greek.the mayor	0	Archon	Greek	SURE		
+greek	src/data/faceHonorifics.js	greek.the commander	0	Strategos	Greek	SURE		
+greek	src/data/faceHonorifics.js	greek.the high priest	0	Hierophant	Greek	SURE	FAITH	the mysteries' priest
