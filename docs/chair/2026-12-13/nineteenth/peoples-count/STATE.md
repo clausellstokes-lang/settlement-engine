@@ -12,10 +12,11 @@ no test and no table of the product, and proposes no new name. Everything it wri
 | 1 | the tables of a culture | DONE: `UNIT-1.md`, `UNIT-1-TABLES.tsv` | `a14357831` |
 | 2 | the peoples, `UNIT-2.md`, `PEOPLES.tsv`, `PEOPLES-BY-CULTURE.tsv` | DONE: all eleven sorted whole (germanic `a14357831`; latin, celtic, arabic `9c87c2365`; norse, slavic, east_asian, mesoamerican `b4f17f1a4`; south_asian, steppe, greek and the report this push) | this push |
 | 3 | the bar, measured | DONE: `UNIT-3.md`, `UNIT-3-ROSTERS.tsv`, `UNIT-3-COLLISIONS.tsv`; proposed 70 given names a sex, 60 family names or bynames where drawn from a list | `715757a6b` |
-| 4 | each people against the bar | DONE: `UNIT-4.md`, `UNIT-4-COUNTS.tsv`: 3 stand, 10 short | this push |
-| 5 | the pairings that jar | DONE: `UNIT-5.md`, `UNIT-5-PAIRINGS.tsv`: 1,001 of 1,320 towns | this push |
-| 6 | the size of one culture | DONE: `UNIT-6.md` | this push |
-| 7 | the census of print sites | NOT BEGUN | |
+| 4 | each people against the bar | DONE: `UNIT-4.md`, `UNIT-4-COUNTS.tsv`: 3 stand, 10 short | `451f25e8a` |
+| 5 | the pairings that jar | DONE: `UNIT-5.md`, `UNIT-5-PAIRINGS.tsv`: 1,001 of 1,320 towns | `ff97e5c08` |
+| 6 | the size of one culture | DONE: `UNIT-6.md` | `95ae8d803` |
+| 7 | the census of print sites | DONE: `UNIT-7.md` | this push |
+| close | `FOR-THE-OWNER.md` | DONE | this push |
 
 ## THE SCRIPTS (run from the repository root, after `npm ci`)
 
@@ -48,9 +49,24 @@ same table; an office's index is the sex where the cell has two words.
   one entry judged a slur is written in no file of this seat.
 - (b) Units 1 and 2 are reported to the chair in one message, since unit 1 is a table only.
 
+- (b) Unit 5 reads the honorific as printed (`faceNameOf`), since no record holds a culture title; its first run read
+  the record and found only names equal to a title, and was set aside. A thorp of two names takes the people of those
+  two, named in `UNIT-5.md`.
+- (b) Unit 7 counts the house's name by importer file of the seam on this tree, and cites the names' lane's own census
+  for what the door does there; the honorific sites are this seat's own.
+
+## FOUND, FOR THE CHAIR (lines of report; nothing built)
+
+- The 27 titles of `namingData.js` and the whole of `cultureOfficeTitles.js` print nowhere today (unit 7).
+- The plain office table `src/data/officeTitles.js` holds "Burgomaster", "Lord Burgomaster" and "Doge" by government,
+  the same in every culture, against N-41 point 8 (b); not counted.
+- A woman takes the men's patronymic family name in the Norse-inspired culture, and "-ov" in the Slavic-inspired
+  (unit 3).
+- One run overlapped a push's hook (unit 5's first run beside push 5): one heavy run at a time was not kept once.
+
 ## FOR THE OWNER'S SIGNING
 
-Nothing.
+Nothing. THE BAR (unit 3) is the chair's to rule.
 
 ## RESUME PLAN (a successor on another account starts here alone)
 
@@ -59,4 +75,5 @@ Nothing.
 2. Units 1 to 6 are done (unit 4 by `node .../scripts/unit4-against-bar.mjs > UNIT-4-COUNTS.tsv`; unit 5 by
    `node .../scripts/unit5-pairings.mjs 20 > UNIT-5-PAIRINGS.tsv`, about 5 minutes). `node .../scripts/build-peoples.mjs` rebuilds both tsv files from the sort files;
    `node .../scripts/pivot-peoples.mjs` prints unit 2's last table.
-3. Then unit 7 (the census of print sites), its message to the chair, and the close (`FOR-THE-OWNER.md`).
+3. All seven units and the close are done. A successor has only the chair's rulings on them to build, if any: read the
+   chair's file on the record for entries newer than 05:40 UTC on 2026-12-14 that name PEOPLES COUNT 1.
