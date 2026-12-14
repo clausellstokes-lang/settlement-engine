@@ -945,7 +945,8 @@ record at `f698c7ae59bb` (sha256 `866b7a0d...fb075`, matched at seating). Seated
 |---|---|---|
 | base | the three gates and the named guards at `35bb6d553961` (below) | no commit |
 | batch 7b (a) | THE MEASURE of a reader's search index: nothing withheld; sent to the chair by message | no commit |
-| batch 7b (b) | THE DOSSIER'S SEARCH: a person's index text holds THE PAIR; the guarantee grows, red first | (this commit) |
+| batch 7b (b) | THE DOSSIER'S SEARCH: a person's index text holds THE PAIR; the guarantee grows, red first | `0995b35b6d8f` |
+| unit 6 | THE CROSS-TABLE (N-72 point 5), MEASURED on the cells as they stand: no two offices of one town's dossier read as one; no stop | (this commit) |
 
 ## THE BASE (at `35bb6d553961`)
 
@@ -989,12 +990,30 @@ UTC. No find; no stop.
   of 5 runs on the base itself. The base's own; nothing new.
 - WORDS A VISITOR READS: none changes; FOR-THE-OWNER point 11 says what the search now finds.
 
+## UNIT 6: THE CROSS-TABLE, MEASURED (no file of the product changes)
+
+Measured at 20:39 UTC by a probe under `tests/`, deleted after its run, on the office's cells as they stand (unit 3's, at
+this lane's tip) and the honorifics' cells as they stand (unit 5 is not built).
+
+- THE TABLE: in each of the 11 cultures, every pair of the nine families of today (`cultureOfficeTitles.js ::
+  TODAY_FAMILIES`) at any size and either sex that print one word, the pair or the own word. ONE: the Latin-inspired
+  council and merchant print "Magistrate (Duumvir)" alike. A town has one government, so the two never stand in one
+  town's dossier. The South-Asian-inspired merchant and guild sharing "Shreshthin", which NAMES PAIR 1's plan named, do
+  not share it at this tip.
+- BY EXECUTION: 264 births, every size in every culture, four seeds each (`np2-<culture>-<size>-<n>`, n 0 to 3): 7,905
+  cards with an office, 69 of them printing a pair. In one town's dossier, NO TWO CARDS OF DIFFERENT STORED OFFICES
+  PRINT ONE WORD where a culture's word enters (the pair alike, the plain word alike, or one's pair the other's word as
+  held). No stop.
+- No guard is built (the release bar: a measure, nothing built to guard). When unit 5 sets the honorifics' cells, the
+  cross-table is run again on them, as N-72 point 5 orders it "once the cells are set".
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
 |---|---|---|---|
 | `tests/security/officePairWithheld.test.jsx` | its head lists batches 1 to 7a | its head lists batch 7b, and its second case | the guarantee grown with the search, as ordered |
 | the guarantee's second search | the start file: a reader's page | the reader's page and the player gate handed the town as stored | on the reader's page the record is served already projected, so only the gate handed a stored town can show an index that reads the maker's record (the plant) |
+| the order of units 5 and 6 | 5, then 6 "once the cells are set" | 6 measured now on the cells as they stand; 5 not begun; 6 run again after 5 | unit 5 cannot close whole inside this seat's line (a table of 265 lines read cell by cell, a file of 484, births reached through the ties' generator); the order of work (N-96 (b)) |
 
 ## LISTED FOR THE JOIN'S ONE SIGNING
 
@@ -1004,7 +1023,8 @@ UTC. No find; no stop.
 
 T-1, T-7, T-12 point 3, T-15 point 6, T-16 (point 4 whole, point 8 seats this brief), read at seating on the record at
 `f698c7ae59bb`; T-17 (point 1 records my seating, point 6 my place in the count) at `b97ff190757a`, read before the push
-of batch 7b. Nothing else rules this seat; the tie rows still wait on the chair's word.
+of batch 7b; T-18 (point 4 rules the measure of batch 7b (a): IT HOLDS, no row; point 8 my place in the count) at
+`3a607ac45b3d`, read before the close. Nothing else rules this seat; the tie rows still wait on the chair's word.
 
 ## FOR THE ONE WHO MERGES (every file outside docs this seat changed)
 
@@ -1018,7 +1038,14 @@ of batch 7b. Nothing else rules this seat; the tie rows still wait on the chair'
   waiting on the chair's word.
 - A person's label in an event's line: the veil's lane's (T-16 point 4), not this lane's.
 - Optional, on the chair's word: the narration's face by a door that faces an office being taken (NAMES PAIR 5, batch 6).
-- Units 5, 6, 7, 9 (current to batch 7b) and 10 of START-NAMES-PAIR-1.
+- Units 5, 7, 9 (current to unit 6) and 10 of START-NAMES-PAIR-1; unit 6 again once unit 5 has set its cells.
+
+## THE CLOSE (written 20:40 UTC on 2026-12-14)
+
+CLOSED BEFORE MY LINE by my own estimate (near 180,000 at this writing): unit 5 (the honorifics' cells) and unit 7 (the
+house's pair) could not each close whole inside what is left of it with a close after it, so neither is begun (the
+start file's rule). Every unit built is pushed: batch 7b (the measure by message; the search with its guarantee) and unit
+6 (measured). The scratch base worktree lived outside the repository and is removed at the close.
 
 ## RESUME PLAN (current at every push; a successor on another account starts here alone)
 
@@ -1027,11 +1054,16 @@ of batch 7b. Nothing else rules this seat; the tie rows still wait on the chair'
    STATE whole; every chair entry newer than T-16 that names this seat or lane. Run by name: the edge guard,
    `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`,
    `tests/domain/people/officeFace*.test.*` (all green at this tip). The base figures above are this tree's (N-96 (d)).
-2. BATCH 7b: MEASURED, BUILT AND PUSHED (this section). Batches 5b, 6, 7a: NAMES PAIR 5's.
+2. BATCH 7b: MEASURED, BUILT AND PUSHED. UNIT 6: MEASURED AND PUSHED on the cells as they stand (this section).
+   Batches 5b, 6, 7a: NAMES PAIR 5's.
 3. THE TIE ROWS WAIT: as NAMES PAIR 4's RESUME PLAN point 3 words it, on the chair's word naming the join's tip; the ties'
    index text of the search waits with them.
-4. NEXT: units 5, 6, 7, 9, 10 as START-NAMES-PAIR-1 words them, each a commit, pushed after each. A unit that cannot
-   close whole inside the line is not begun.
+4. NEXT: unit 5 (the honorifics' cells: family C's table, `FOR-THE-BUILDER.md` of WORDS CHECK 1 on
+   `lane/words-check-2026-12-13` at `19618035001c`, read whole with N-72 whole; the cells in `src/data/faceHonorifics.js`;
+   FIRST MEASURE whether a cell moves a birth, since `generators/people/ties.js` imports that file: a moved birth is a
+   STOP); then unit 6 run again on the set cells (rebuild the probe from the words above); then unit 7 (the house's
+   pair, with `tests/security/doorFormsWithheld.test.js` riding); unit 9; unit 10. Each a commit, pushed after each. A
+   unit that cannot close whole inside the line is not begun.
 5. Scratch to rebuild (never committed): a base worktree OUTSIDE the repository at the previous tip, `node_modules`
    linked; run the named files there and on the cure with `--reporter=json --outputFile=<file>` and diff the failed case
    names. A measure probe lives under `tests/` for its run and is deleted after it.

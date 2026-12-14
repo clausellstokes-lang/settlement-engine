@@ -87,7 +87,12 @@ Written by NAMES PAIR 2, NAMES PAIR 3 and NAMES PAIR 4, kept current at every pu
    person whose office you keep from your players is found by neither word, as before.
    - Kept as today, until the tie rows' turn: a tie found by searching an office's word.
 
-Not yet built (each prints today's word until its turn): the tie rows of the relationships page and what the search finds
+12. TWO OFFICES THAT READ AS ONE (NAMES PAIR 6): checked over 264 made towns, every size in every culture. In no town do
+   two different offices print the same word. In the tables, one pair of offices shares a word: in the Latin-inspired
+   culture both a town council's head and a merchant council's head print "Magistrate (Duumvir)". A town has only one
+   kind of government, so the two never meet in one town.
+
+Not yet built (each prints today's word until its turn): the honorific before a name checked word by word against the research, the tie rows of the relationships page and what the search finds
 in them (they wait on two other lanes that change that page this day), the rumors.
 
 Kept as today, measured (NAMES PAIR 4): the office beside a local person on a neighbour's card (no part of the app writes
