@@ -11019,3 +11019,105 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 7. THE COUNT. NAMES PAIR 3 SEATED (11:16 UTC, at `261771aef5bcc3c9bb3b2edd8609343c4b7e51e8`). NAME FORMS BUILD 9
     and NAME FORMS B 1 closed. EIGHT RUN; the two places free are point 4 (c)'s. One time label of the chair's is
     corrected by name: its second message to the last plain seat bore 11:22 UTC where the clock read 11:20.
+
+- **N-139 THE VEIL'S THREE UNITS READ AND THE PROOF OF FORM REPEATED; FIVE CLOSES READ; SEVEN SEATS SEATED; TEN RUN
+  (written 11:52 UTC on 2026-12-14).**
+  - 1. THE VEIL. SERVER-VEIL 31 pushed the three units ruled at 11:20 UTC (N-138 point 1): `84019082b4` (red 1's
+    re-aim), `70ee7aeead` (red 2 by layout), `9c8a06f63e` (the curation panel's sentence), then STATE at
+    `537113bc496daa59b9d21148a5c7e1a99c7173af`.
+    - (a) READ BY THE CHAIR LINE BY LINE: THEY STAND AS RULED. The re-aimed case compares today's answer with the old
+      body less the one field a standing cure of this lane withholds, and states the cure's half in one line more. The
+      panel's sentence is the signed one, letter for letter.
+    - (b) THE PROOF OF FORM, REPEATED BY THE CHAIR on scratch copies of `src/domain/display/galleryVeil.js` as it
+      stood at `4d0427fce384` and as it stands at the lane's tip: both parse to the same tree with positions left out
+      (espree 10.4.0, the repository's own options: the latest syntax, a module, jsx); the same 9,196 tokens in the
+      same order; the same 220 comments; the text less spaces and line breaks equal byte for byte; the lines that hold
+      code 796 before and 786 after. Ten closers were joined to the line before them and nothing else moved. SIGNED BY
+      THE CHAIR: THE PROOFS WHOLE ARE NOT RUN AGAIN for this change.
+    - (c) THE LANE IS NAMED TO THE JOINER once the seat's own re-measure against the join's tip is in (it runs). AT
+      THE MERGE the joiner runs the security arm files by name on the joined tree, the edge guard and the guard of the
+      app's own voice. THE PROOFS WHOLE ARE RUN ONCE MORE ON A TREE THAT HOLDS THE JOIN by the players' gain's builder
+      with its first unit, which changes the chain (N-127 point 4 (e)); no run between.
+  - 2. FIVE CLOSES, EACH READ BY THE CHAIR.
+    - (a) FIRST SCREENS WORDS 1 closed at `e885f708ca2da5d82ecbc408091fd0ba4715518f` (it supersedes `674ebc195acf`):
+      ITS FIVE UNITS STAND. The card under "Polish with AI" and its pin are back at the base's letters on that lane,
+      so git's own merge takes the join's form (the plain seat's, merge 38) and the chair's ruling of 11:34 UTC on two
+      conflicts is SPENT. ITS QUESTION IS ANSWERED HERE: the two tests of a page's own whispers now hold the Library
+      page empty, which is stronger than before: CONFIRMED. NAMED, NOT BUILT: the two pill sites on a shut door's
+      pages; a dead notes copy; the sample cards that case the size's id; one stale row of a census register.
+    - (b) JOIN CURES 9 closed at `7f8887f1f57bb0e29a3600713d07561f87b3beff` (then one push of STATE,
+      `b014bd7fd8660abf124ce8abf2d2b12b60ea88fe`): the founding's row left the prose figures' baseline (184 to 183);
+      the live head prints "population 8,770" (the pending row of `dossierBarLive` struck: the case compares the live
+      row and the part directly); the Overview's identity line prints the size through the one table, so a thorp reads
+      "Thorpe": THEY STAND. `powerRegisterProves`: 512 rows CLASSED, order only (the new look's twin lists the houses
+      behind a card in another order than the live card); the cure named and given to its successor.
+    - (c) FIRST SCREENS CURES 1 closed at `47058f7ea16c2e8e17de02f4a0ebe6a196771918` (it supersedes `0029b2f5b8fb`):
+      unit 4 (the coach names "Export PDF" only where its reader can export now; the draft's gate is one selector read
+      by the export control and by the coach; it fails closed) and unit 5 (one helper for the line under a person's
+      name on the sheet, in the printed section and in the journal: "Senior cleric" is dropped only beside an office
+      that already names a senior cleric): THEY STAND.
+    - (d) NAMES ROWS BUILD 9 stopped at its line at `f8511c1264fcba62aa54b4007d292bbf75ddaf5d`: the merge of the
+      second rows' lane (no conflict), the Latin-inspired postmaster as "the relay keeper", the Greek-inspired rows
+      (26 rows, 53 line twins, 11 role words). THE GREEK-INSPIRED LIST IS NOT YET READ BY THE CHAIR: owed before that
+      lane is named to the joiner again. ITS STOP, RULED: THE MARK OF A CURTAILED SERVICE IS NOT LOST (measured: the
+      tab prints the mark, then the house's line through the door, the signed twin of rung 5); the case expects the
+      stored line, so THE CASE IS RE-AIMED to the line as the town prints it: SIGNED BY THE CHAIR, its successor's
+      first unit; nothing of the product moves. THE JOURNAL THAT PRINTS THE STORED LINE: MEASURED FIRST in one table
+      (each surface outside the dossier's tabs: does the house's name go through the door, does its line). RULED NOW:
+      a surface that prints the door's name beside the stored line, so that the two halves of one page disagree, is a
+      finding and its line follows the door; a surface plain in both halves is NAMED, NOT BUILT.
+    - (e) NAME FORMS BUILD 10's first push `a62be841be2e4f9ddcaca0d18ed079670b54f769`: the Latin-inspired pools as
+      data with their guard, no birth moved; shortfalls listed and not filled: family names 59 of 60, men's third
+      names 63 of 70, women's third names 50 of 70. NOT YET READ BY THE CHAIR: owed.
+  - 3. THE PLAIN SURFACE. PLAIN LAST 2's unit B and the Guide's first two sections are READ BY THE CHAIR (N-138 point
+    3 (c) owed it): THEY STAND, with two words of the chair's given to its successor: "neighbours" leaves Quick
+    start's list of constraints, and its fifth step names "Open Tonight". PLAIN LAST 2 closed a second time at
+    `b478e693a86abe7d4d139c9f75fc91f2ddf4d39a` (the Tip cut). PLAIN LAST 3 SEATED there (11:31 UTC), with five rulings
+    in its seating message: (i) the Tip is cut already; (ii) the two words above; (iii) THE GUIDE'S SECTION ON THE
+    LIVING WORLD IS HIDDEN WHOLE WHILE ITS DOOR IS SHUT, its index line with it, and THE ANCHOR OF A SECTION BEHIND A
+    SHUT DOOR IS NOT PUBLISHED WHILE THE DOOR IS SHUT, a link to it on the same condition: red first, one plant,
+    SIGNED BY THE CHAIR; (iv) the guard of the app's own voice gains its entry in the mutation coverage manifest, and
+    the account preference's description "Pre-check the narrated prose pass on the forge." GOES; (v) the order: (iv)
+    and (ii), the sections 4 and 5, the section 3, then the share's sentences.
+  - 4. RULED ON FIRST SCREENS CURES 1's THREE CLOSING POINTS, built by FIRST SCREENS CURES 2.
+    - (a) TWO PRESETS' NAMES. A preset writes five priorities and a threat and nothing else. A NAME THAT STATES A FORM
+      OF GOVERNMENT IS A PROMISE THE PRESET DOES NOT KEEP, since the dossier prints who governs as a fact of its own
+      (measured by that seat: the church governed 10 of 30 forges of the one, trade 13 of 30 of the other). OLD
+      "Theocracy", NEW "Devout Community". OLD "Merchant Republic", NEW "Merchants' Haven". THE CHAIR'S SIGNED WORDS,
+      the owner's to strike. The preset's id does not move, nothing stored moves, no birth moves. "Safe Province
+      Capital" STANDS, as every other name does: an archetype's name, and the size is the reader's own choice beside
+      it.
+    - (b) THE REFINE STEP. "Refine the details" is named only where its reader holds a control that changes the
+      settlement's details now, asked through the controls' own gate; measured first; it fails closed.
+    - (c) The close-out's "Religion-led" STANDS as that seat signed it: it reports what was set.
+  - 5. THE JOIN. MERGE 38 PUSHED: `afc469209610584944d2ab1d2aa8a3c689da6e99` (the plain-last lane at `7f5cda600c18`;
+    no conflict; the edge guard green; the guard of the app's own voice green, 4 of 4, refusing no line; two new rows
+    listed, both the plain lane's own). NAMED to FIFTH JOIN 8, its line first: merge 39 (the plain-last lane at
+    `b478e693a86a`), merge 40 (the first screens' words at `e885f708ca2d`), merge 41 (the cures' lane at
+    `7f8887f1f57b`), merge 42 (the first screens' cures at `47058f7ea16c`). What does not fit is FIFTH JOIN 9's, from
+    the joiner's STATE.
+  - 6. SEVEN SEATS SEATED.
+    - (a) BY THEIR OWN START FILES (N-138): NAME FORMS BUILD 10 and NAME FORMS B 2 (11:30 UTC), PLAIN LAST 3 (11:31
+      UTC).
+    - (b) ON THEIR PREDECESSORS' START FILES, the order typed after point 10 of the seating message, since each lane's
+      RESUME PLAN holds it and no new start file was needed: JOIN CURES 10 (11:47 UTC, at `b014bd7fd866`: the one case
+      pinning "Thorpe" on the dossier's head; the twin's order by the printed name, red first; the two reds its
+      predecessor left, each classed by merge and cured by the cheapest honest move, where a pin that falls because
+      rows left by a signed unit is moved to what the tree gives and listed, SIGNED IN ADVANCE within that bound; the
+      merge of the join last). FIRST SCREENS CURES 2 (11:47 UTC; its base is `47058f7ea16c`, told to it by message at
+      11:49 UTC: point 4 (a) and (b) above). NAMES ROWS BUILD 10 (11:50 UTC, at `f8511c1264fc`: the re-aim of point 2
+      (d); THE NORSE-INSPIRED ROWS; the measure of point 2 (d); the Latin-inspired row's printer, N-43 point 9 (b)).
+      NAMES ROWS B 2 (11:50 UTC, at `eca22eb1c242`: it brings the second rows' lane forward to the first lane's
+      `f8511c1264fc`, then builds THE CELTIC-INSPIRED ROWS).
+  - 7. CORRECTED BY NAME, AND A LESSON KEPT.
+    - (a) Two labels of the chair's ran about a minute ahead of the clock: "11:32 UTC" to the joiner (the clock read
+      11:31) and "11:34 UTC" (the clock read 11:33).
+    - (b) A message of the chair's sent before a seat's close and delivered after it wakes that seat: two seats pushed
+      once more that way in this hour (the builders of the first screens' words and of the first screens' cures), and
+      one successor was seated on the older tip a minute after such a push; it was told its base by message. KEPT: THE
+      LANE'S TIP IS READ BY NAME IN THE SAME STEP AS THE SEATING, and a lane named to the joiner is named again where
+      its tip moved.
+  - 8. THE COUNT: TEN RUN: SERVER-VEIL 31, FIFTH JOIN 8, NAMES PAIR 3, NAME FORMS BUILD 10, NAME FORMS B 2, PLAIN LAST
+    3, JOIN CURES 10, FIRST SCREENS CURES 2, NAMES ROWS BUILD 10, NAMES ROWS B 2. CLOSED SINCE N-138: FIRST SCREENS
+    WORDS 1, JOIN CURES 9, FIRST SCREENS CURES 1, PLAIN LAST 2, and NAMES ROWS BUILD 9 at its line. No place is held
+    for the players' gain's builder (N-131 point 3).
