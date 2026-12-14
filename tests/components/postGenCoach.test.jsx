@@ -124,9 +124,47 @@ describe('PostGenCoach — what\'s-next steps', () => {
       auth: { tier: 'anon' },
       activeSaveId: null,
       savedSettlements: [],
+      isElevated: undefined,
     });
   });
   afterEach(() => cleanup());
+
+  it('every step names an action its reader can take now: a visitor whose export is shut is never offered "Export PDF" (N-136 point 2 (a))', () => {
+    render(<PostGenCoach />);
+    const seen = [];
+    for (let i = 0; i < 10; i += 1) {
+      seen.push(screen.queryByText('Export PDF') ? 'export' : 'other');
+      const next = screen.queryByRole('button', { name: 'Next' });
+      if (!next) break;
+      fireEvent.click(next);
+    }
+    expect(screen.getByText('Place it on your world map'), 'the walk reached the last step').toBeTruthy();
+    expect(seen).not.toContain('export');
+  });
+
+  it('every step names an action its reader can take now: "Refine the details" only for a reader who holds a control that changes the details (N-136 point 2 (a))', () => {
+    const walk = () => {
+      const seen = [];
+      for (let i = 0; i < 10; i += 1) {
+        seen.push(screen.queryByText('Refine the details') ? 'refine' : 'other');
+        const next = screen.queryByRole('button', { name: 'Next' });
+        if (!next) break;
+        fireEvent.click(next);
+      }
+      cleanup();
+      return seen;
+    };
+    // A visitor and a signed-in free reader hold no such control (measured over every tab and sub-tab).
+    for (const tier of ['anon', 'free']) {
+      useStore.__set({ auth: { tier } });
+      render(<PostGenCoach />);
+      expect(walk(), `a ${tier} reader`).not.toContain('refine');
+    }
+    // A paid reader holds the dossier's rerolls, through the one authoring gate.
+    useStore.__set({ auth: { tier: 'premium' } });
+    render(<PostGenCoach />);
+    expect(walk(), 'a premium reader').toContain('refine');
+  });
 
   it('renders nothing when there is no settlement', () => {
     useStore.__set({ settlement: null });
@@ -141,6 +179,8 @@ describe('PostGenCoach — what\'s-next steps', () => {
   });
 
   it('renders each forward move (save/export/refine/place) as its own step', () => {
+    // A staff reader, for whom exports are open before launch, so the export step is named (N-136 point 2 (a)).
+    useStore.__set({ isElevated: () => true });
     render(<PostGenCoach />);
     // Save is the first forward move; for an anon user it carries the
     // free-account framing.
@@ -472,7 +512,9 @@ describe('PostGenCoach — the corner card (the owner, 2026-10-30)', () => {
     expect(screen.queryByRole('button', { name: 'Done' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     expect(screen.getByRole('button', { name: 'Back' })).toBeTruthy();
-    expect(screen.getByText('Export PDF')).toBeTruthy();
+    // The second step for this reader, a visitor whose export is shut and who holds no control that changes the
+    // details (N-136 point 2 (a)): the map's, with the realm door opened for this file.
+    expect(screen.getByText('Place it on your world map')).toBeTruthy();
   });
 
   it('a click on the header folds it to a one-line pill, and the pill unfolds it', () => {

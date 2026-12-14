@@ -62,7 +62,7 @@ export const GUIDANCE_SURFACES = Object.freeze([
   //    themed invitation registered here. 'realm' is the realm-DASHBOARD empty
   //    state (CampaignEmptyState), NOT the map canvas — the map-pane guidance
   //    surfaces stay reserved for the map-coordinated pass. ──────────────────
-  'library',        // the empty library (SampleDashboard) — a Surveyor's-note invitation
+  'library',        // the empty library (SampleDashboard); its note left it (N-136 point 2 (f))
   'gallery',        // the empty public gallery (GalleryList) — plain, community voice
   'realm',          // the empty realm dashboard (CampaignEmptyState) — plain, wayfinding
 ]);
@@ -261,22 +261,9 @@ export const GUIDANCE_WHISPERS = Object.freeze([
   }),
 
   // ── W-GUIDE-2 §8: empty-states-as-invitations ─────────────────────────────
-  // The empty library is the one non-commerce rest-point warm enough for the
-  // Surveyor's persona (the note register). Its body is a guidance.notes.* key
-  // (the register binding the walker checks); the actual variant is FNV-selected
-  // by SurveyorNote at render, so the same keeper sees a stable line.
-  whisper({
-    id: 'library_empty_invitation',
-    surface: 'library',
-    origin: ['settlements'],
-    lane: 'reader',
-    register: 'note',
-    trigger: { condition: (ctx) => (ctx.data.savedCount || 0) === 0 },
-    priority: 40,
-    body: 'guidance.notes.library.empty.a',
-    budgetClass: 'teaching',
-    component: 'SampleDashboard',
-  }),
+  // The empty library's note in the Surveyor's voice (library_empty_invitation) LEFT
+  // the empty Library with its one mount (the chair's N-136 point 2 (f); the plain
+  // surface): no whisper is registered for that surface now.
   // The public gallery empty state: community voice, PLAIN (a publish/discovery
   // surface — the persona precedence guard keeps it off the costume). Reuses the
   // existing gallery.emptyBody copy.

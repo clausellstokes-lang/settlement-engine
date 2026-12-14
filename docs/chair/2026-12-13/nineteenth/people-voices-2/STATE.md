@@ -882,3 +882,329 @@ HEAD:refs/heads/lane/people-voices-2-2026-12-14`, never an equal head, no pull r
 - 06:29 U3 (`d464ac258`); one line sent.
 - 06:31 N-117 and N-118 read on the record: N-118 point 5's three anchors found already built on this lane.
 - 06:35 the close: `LINES-4.md` and this section.
+
+# PEOPLE VOICES 5
+
+Seat: PEOPLE VOICES 5, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the successor of
+PEOPLE VOICES 4 on this lane. Start file `docs/chair/2026-12-13/nineteenth/prompts/START-PEOPLE-VOICES-5.txt` on the
+record at `76a249eb0466`, sha256 `df1acdcd...cd276`, matched. The lane read by name at seating:
+`b9c598414bd588ccf971d1e912091a596350a0bc`, equal to the checkout. Read: COMMON whole; the start file and the
+paragraphs it points to (PEOPLE VOICES 4's, 3's, 2's and 1's start files); PEOPLE VOICES 4's part of this file; N-73
+point 1 (c), N-77 points 1 and 2, N-96, N-107 point 2, N-108 point 2, N-112 point 1, N-117 point 3, N-119, N-120 (the
+entry that seats this seat; none newer).
+
+## UNIT 1: THE BASE (07:12 UTC on 2026-12-14)
+
+- `npm ci` exit 0. The three push gates: type ratchet 167 of 167; domain strict 1113 of 1113; lint 0 errors, 40
+  warnings. All three exit 0.
+- THE GENERATORS WITH THEIR CHECK: `node scripts/gen-rumor-lines.mjs --check` exit 0; the person lines' converter
+  (106 pools, 530 rows) leaves `saidLines.js` byte for byte; `node scripts/stable-pick-ids-door.mjs`: the baseline
+  matches the tree (162 scopes, 1731 ids).
+- THE 32 FILES OF PEOPLE VOICES 4's RESUME PLAN, BY NAME: 28 of 32 files green, 475 of 484 tests. THE NINE REDS, EACH
+  THE BASE'S AS PEOPLE VOICES 4's FOR THE JOINER NAMES IT: `voicePlan.test.js` dp-metropolis-10's liar (1);
+  `ui/peopleRollProves` "every state the module names is run on each town" (1); `presumedThings.walker` ARM 2 (1, the
+  mill lines, the staple's); `tuningRegister.walker` (6, `VOICES_TUNING`'s row unbanked). Nothing moved.
+
+## UNIT 2: THE LANE MEETS THE JOIN, ONE MERGE (07:31 UTC)
+
+- THE JOIN READ BY NAME at 07:14 UTC: `lane/fifth-join-2026-12-13` at `1794a457beb11f24288fa7dc38c3ddbffd3ae650` (merge
+  27 and its STATE; merge 28, this lane at `b9c598414bd5`, not yet made). Merged as it stood, once: `ff34b2c90c59`.
+- MEASURED FIRST (`git merge-tree`): NO CONFLICT. Merge base `16922e6e1fba`; the join 267 commits ahead, the lane 15.
+  ONE FILE CHANGED BY BOTH SIDES: `src/domain/voices/voicePlan.js`, merged by git: the join's two-argument
+  `speakerOf(npc, s)` stands with the lane's lean; searched, no one-argument call is left. Nothing under `tests/security`
+  or `src/domain/display` conflicts. The packet manifest is the join's alone: the hook took the commit, no row added.
+- THE GENERATED FILES: untouched by the merge. Run again: the rumors' `--check` exit 0; the person lines' converter
+  (106 pools, 530 rows) leaves `saidLines.js` byte for byte; the door: 162 scopes, 1731 ids, matches.
+- AFTER THE MERGE, 38 FILES BY NAME: the 32 of the RESUME PLAN, the callers' scan, the two walkers
+  that read every test file (the anchors walker, the mutation manifest's TOTALITY), the edge guard, and the two walkers
+  units 4 and 5 name: 28 green, 10 red (512 of 535). Each red classed, the join's own files run alone at the join's tip
+  in a scratch worktree (`peopleRollProves`, the two walkers and the two units' walkers):
+  - THIS LANE'S BASE, unchanged: `voicePlan.test.js` the liar (1); `presumedThings.walker` ARM 2 (1, the mill lines;
+    ARM 1 green); `tuningRegister.walker` (6).
+  - THE JOIN'S OWN, red the same at its tip: `ui/peopleRollProves` 5 (the four corpus tiers, "the players' roll prints
+    more", and the fixture case); one body line's count moves by one letter in both columns (metropolis-1 "I": 98/99 to
+    99/100), the lane's quotes differing, the fault the same. `engineCoreLazyEdge` 2 (merge 24's three edges: the boot's
+    cure, FIRST PAINT 2's). The anchors walker and TOTALITY: the join's rows as its STATE classes them. CURED BY THE
+    MERGE: the anchors walker's `voicesBonds.test.js` 3 (this lane's anchors, PEOPLE VOICES 3's unit 4).
+  - THIS SEAT'S, BY ITS START FILE: `houseNameCallers.scan` 1 (of its seven, `src/domain/rumors/rumorWords.js` alone;
+    the six proving files are NAMES ROWS BUILD 7's): UNIT 3. `ruinFilterRoster.walker` 2 (`rumorWords.js`,
+    `townRumors.js`; the readers' pin 121 against 123): UNIT 4. `noLegacyFactionReaders.walker`: `cardsOf.js:420
+    factions`: UNIT 5; its other row, `applyDensityLaw.js:550 factionAffiliation`, is merge 16's (JOIN CURES 4's table).
+  - NOT THIS SEAT'S, by its start file: the anchors walker's rows on the rumors' test files (`rumorsTabFaces` 4,
+    `rumorWords` 1, `voicesWhisper` 1): the join's cures' builder's.
+
+## UNIT 3: A RUMOR NAMES A HOUSE THROUGH THE ONE DOOR (07:41 UTC)
+
+- THE GUARANTEE: WHERE A RUMOR OR A WHISPER PRINTS A HOUSE'S NAME, IT PRINTS THE NAME THE DOOR GIVES FOR THAT TOWN.
+- THE CURE, `src/domain/rumors/rumorWords.js` alone: the house's sentence noun (`institutionSentenceNoun`) is handed the
+  town's record at its four sites (the crime's house, the wrong house of a half right rumor, the place a rumor is said
+  of, where it is heard), so it reads the door (`institutionDisplayNameShownIn`, the door's own reader); the maker's card
+  name reads `institutionDisplayNameShownIn(house, s)` in place of the bare seam. The import of the seam is gone; the
+  file imports nothing new (the noun already reached the door's reader), so it adds no edge: the edge guard names the
+  same three edges as at the merge (merge 24's), none new. What a rumor names, its kind and its truth: untouched (the set
+  is `townRumors.js`, not changed). The whisper is a rumor in a person's mouth and reads these words.
+- RED FIRST: `houseNameCallers.scan` red on `rumorWords.js` at the base, and one arm more in
+  `tests/domain/rumors/rumorWords.test.js` ("a house is named through the one door", a Latin-inspired town born apart,
+  `pv5-latin-town-0`: where it is heard holds the door's noun, the card the door's name, and at least one house the door
+  names otherwise): red at the base, 2 of 16 with the scan. CURED: the scan names six files, none of them this seat's
+  (the proving pages', NAMES ROWS BUILD 7's); the arm green. ONE PLANT: `houseNamed` hands the noun no record: 2 red (the
+  arm; the town's-own arm); the file's sha256 equal once the plant is out (`5f8af9175caa3635`).
+- THE RUMORS' OWN TESTS BY NAME: `rumorWords` 7 of 7, `townRumors`, `voicesWhisper`, `rumorsTabFaces` green; the scan
+  red by the six proving files alone; the edge guard red by merge 24's three edges alone.
+- THE FIELD, 384 births (`pv5-<culture>-<tier>-<0..7>`, twelve cultures, village to metropolis), before and after:
+  2,688 rumors both ways, no count moved. 231 printed lines moved (the telling, where it is heard, what is so, the card),
+  ALL in the six cultures whose rows are built: Latin-inspired 50, Arabic-inspired 28, East-Asian-inspired 52,
+  Mesoamerican-inspired 53, South-Asian-inspired 39, Steppe-inspired 9. THE GERMANIC-, CELTIC-, NORSE-, SLAVIC- AND
+  GREEK-INSPIRED AND THE BLEND: 0. Ten examples a culture, old beside new, in `LINES-5.md`.
+- A HOUSE OF A FAITH AND A HOUSE OF CRIME print what the door holds for them: plain words ("the prayer hall", "the
+  temple"; the criminal Rookery "the message loft"), no culture's own term.
+
+## UNIT 4: A RUMOR NAMES NO HOUSE THE ROSTER'S FILTER TAKES OUT
+
+### THE MEASURE, FIRST (written 07:51 UTC, on unit 3's tip `ae41a6f462a7`)
+
+- WHAT THE FILTER TAKES OUT, AND WHY (`src/domain/institutions/institutionRoster.js :: isLiveInstitution`, the walker's
+  one accessor): a house stamped `_worldPulseInactive`, or one whose status is `ruined`, `removed`, `destroyed` or
+  `remnant`. A calamity, an abandonment or an economic close leaves such a house in the roster, never spliced out, so a
+  reader that treats the roster as what stands must pass it through `liveInstitutions`. `impaired` stays live.
+- WHERE THE RUMORS READ THE RAW ROSTER: `townRumors.js :: rumorFactsOf` (the limits: the houses of crime with no kind and
+  the catalogue's slave entries, with their people; and the places where talk is heard) and `mattersOf` (each house of
+  crime a rumor may speak of, and through the places, the front a half right rumor names); `rumorWords.js :: houseOf` (a
+  house's printed name, by its catalogue id or name).
+- OVER THE SAMPLE, 384 births (twelve cultures, village to metropolis, `pv5-<culture>-<tier>-<0..7>`): NO HOUSE IS TAKEN
+  OUT AT BIRTH (0 of 384 towns), so 0 of 2,688 rumors name one: the filter's houses are made as the world turns. THE
+  PLANT, as the voices' own (V-7): every house a town's rumors name, ruined by the world pulse's stamp: 2,688 of 2,688
+  rumors still name a ruined house, since every rumor says where it is heard. Five examples (the planted town):
+  - Warmholz, a Germanic-inspired town, a true rumor of crime: "There is more under the public bathhouse than cellars,
+    they say." with the underground network ruined and the bathhouse ruined.
+  - Breitengrund, a city, a half right rumor of crime: "There is more behind the inns and taverns than the sign says;
+    the trade in protection, folk say.", heard "at the apothecary district", all three houses ruined.
+  - Breitbrunn, a metropolis, a true rumor of a trouble: heard "at the enchanter's shop", the shop ruined.
+  - Pianopagus, a Latin-inspired village, a cold tie: "A pilgrim at the temple tells it.", the parish church ruined.
+  - Kaltenbrunn, a village, a false rumor: "Going round the cartographer's workshop; a copyist passed it on.", the
+    workshop ruined.
+- A RUMOR ABOUT A RUIN AS A RUIN: NONE. No line of the rumors' table speaks of a ruin, a burning, an abandonment or a
+  closing (searched; the one hit is "an empty cart", of a good). So no stop.
+
+### THE CURE (written 07:51 UTC)
+
+- THE GUARANTEE: A RUMOR NAMES NO HOUSE THE ROSTER'S FILTER TAKES OUT, and its limits still read the whole roster.
+- `townRumors.js`: the places where talk is heard (and so the fronts) and the houses of crime a rumor may speak of are
+  drawn from `liveInstitutions(s)`; the limits (the houses of crime with no kind, the slave entries, and their people)
+  are read over the whole roster as before, so a ruined such house's people stay excluded. One head-note sentence.
+  `rumorWords.js :: houseOf` looks a house up in `liveInstitutions(s)`, so it no longer reads the raw roster. What a
+  rumor names among standing houses, its kind, its truth, the whisper's and the false rumor's draw: untouched (the false
+  draw reads no house). No row added to the walker.
+- RED FIRST: one arm of `tests/domain/rumors/townRumors.test.js` (every house a town's rumors name, ruined two ways, the
+  world pulse's stamp and a closed status alone, with every kindless house of crime ruined too: no rumor names one, and
+  the excluded people are the same): red at the base ("rm-thorp-0 rumor.1 names Wayside shrine"), with the walker's 2.
+  CURED: the arm green; the walker green 12 of 12 with its readers' pin moved by one named row (SIGNED BY THE SEAT below).
+  ONE PLANT: the places drawn from the raw roster again: the arm red; the file's sha256 equal once out (`c986ed3b809e`).
+- THE FIELD AFTER, the same 384 births: EVERY BORN TOWN'S RUMORS IDENTICAL (384 of 384, every telling, place and note):
+  NO BIRTH MOVED, nothing stored. Under the plant: 0 of 2,688 name a ruined house. THE COUNT BY TIER, its tuning row
+  (`RUMORS_TUNING.countByTier`), before beside after, born and planted alike: village 4 a town, town 6, city 8,
+  metropolis 10 (384, 576, 768, 960 over 96 towns each): unmoved.
+- THE TESTS BY NAME: `rumorWords` 7 of 7, `townRumors` 12 of 12, `voicesWhisper`, `rumorsTabFaces`, `ruinFilterRoster`
+  green; the edge guard red by merge 24's three edges alone (each rumor file imports `institutionRoster.js`, a leaf the
+  graph already held: no new edge); the anchors walker's rumor rows are the join's cures' builder's (`rumorWords.test.js`'s
+  one row moved from line 67 to 74 by this seat's arm of unit 3, the same assertion).
+
+## UNIT 5: THE CARDS' ONE OLD READ OF THE POWERS: MEASURED, A STOP (written 07:56 UTC)
+
+- WHAT `src/domain/voices/cardsOf.js:420` READS: `t.factions` of a tension of `history.currentTensions`, the tension's
+  own list of the powers it names (the history's writer; `factionRename.js` keeps it as "the tension PARTY roster"),
+  then `.filter((f) => rosterNames.has(f))` against the powers' roster (`strata.roster`, `derivePowerStrata`). IT READS
+  NO RETIRED FIELD AND NOT THE NPC GROUPING: the walker flags it because its receiver `t` is not the powers.
+- WHAT THE WALKER'S OWN HEAD NOTE NAMES: for the powers, `powerStructure.factions` and its aliases (`POWERS_RECEIVER`);
+  for a read of ANOTHER SHAPE "(a tension's names, ...)", a reviewed row of `OTHER_SHAPES`, "never a silent one". The
+  walker's core ALREADY HOLDS THIS SITE'S ROW: `'src/domain/voices/cardsOf.js:419': 'a tension\'s faction names'`
+  (`tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs:81`). THE READ MOVED FROM 419 TO 420 at RUMORS 1's unit
+  4 (`8f7a798314`, merge 21), the read itself unchanged; it stands at 420 at the join's tip too.
+- SO THE MEASURE REFUTES THE START FILE'S PREMISE ("it reads the powers by the old field, with no row"): A KEPT STOP
+  (COMMON point 16, kept 8). SENT TO THE CHAIR BY MESSAGE. NOTHING BUILT. The cheapest honest move, for the chair's word:
+  the row's key re-aimed 419 to 420 (the form N-96 (a) releases for a line read unchanged); no card moves, since no
+  read changes. The walker's other row, `applyDensityLaw.js:550 factionAffiliation`, is merge 16's.
+
+## UNIT 6: NOT BEGUN (the line)
+
+The seat's estimate at unit 5's close stands near 255,000 of its 300,000: unit 6 would cross the line, so the seat closes
+first and names it in the RESUME PLAN. A first grep (not the count) finds about 25 rows of
+`people-voices/P1-person-lines.tsv` with a power's, a house's or a place's slot before a short verb, and none in the
+place, hearth, rumor or whisper tables.
+
+## SIGNED BY THE SEAT (N-96), PEOPLE VOICES 5
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/domain/rumors/rumorWords.test.js` (U3) | the town's-own arm read a house's noun with no record | `institutionSentenceNoun(i.name, s)` | a test that pins what a rumor names, re-aimed to the door's noun the unit prints (red otherwise on `rw-town-1`'s "forum") |
+| `tests/domain/rumors/rumorWords.test.js` (U3) | | one arm, a Latin-inspired town born apart (`pv5-latin-town-0`) | the test's form (N-96 (b)): beside the callers' scan, which is by file, an arm that holds the guarantee itself |
+| `townRumors.js` (U4) | | the limits over the whole roster; what a rumor names from the live roster | the cheaper of two honest readings (N-96 (b)): a ruined kindless house of crime keeps its people excluded |
+| `tests/lint/ruinFilterRoster.walker.test.js` (U4) | readers 121 | 122 | one row named: `townRumors.js`, COMPLIANT; `rumorWords.js` no longer reads the raw roster |
+
+## FOR THE OWNER'S SIGNING (PEOPLE VOICES 5)
+
+- NO NEW TUNING VALUE, no size, no golden. RE-WORDED VISIBLE LINES: none written by this seat; unit 3 changes how a house
+  prints in a rumor (the door's word), 231 printed lines over 384 births, ten a culture in `LINES-5.md`.
+
+## FOR THE JOINER (PEOPLE VOICES 5)
+
+- FILES THIS SEAT CHANGED after `b9c598414bd5` (PEOPLE VOICES 4's close, merge 28): the merge `ff34b2c90c59` (the join at
+  `1794a457beb1`, no conflict); `src/domain/rumors/rumorWords.js`, `src/domain/rumors/townRumors.js`,
+  `tests/domain/rumors/rumorWords.test.js`, `tests/domain/rumors/townRumors.test.js`,
+  `tests/lint/ruinFilterRoster.walker.test.js` (the readers' pin 122: at the join today 123 readers stand against 121, the
+  rumors' two; with this lane, 122), this STATE and `LINES-5.md`. NO GENERATED FILE CHANGED; no import edge added.
+- REDS BY NAME AT THIS TIP, each classed in unit 2 or after: the base's (`voicePlan.test.js` the liar 1;
+  `presumedThings.walker` ARM 2 1; `tuningRegister.walker` 6); the join's own (`ui/peopleRollProves` 5; the edge guard 2,
+  merge 24's three edges; the anchors walker and TOTALITY as the join's STATE classes them, the rumors' test files' rows
+  the join's cures' builder's); `houseNameCallers.scan` 1 by the six proving files (NAMES ROWS BUILD 7's);
+  `noLegacyFactionReaders.walker` 2 (`cardsOf.js:420`, unit 5's STOP; `applyDensityLaw.js:550`, merge 16's).
+- NO BIRTH MOVES; nothing stored; no reader's page gains a rumor or a quote.
+
+## NAMED, NOT BUILT (PEOPLE VOICES 5)
+
+- A house's sentence noun lowers only its first letter, so a rumor prints "the druid Circle" (before) and "the grove
+  Circle" (now) with a capital in the sentence: `institutionSentenceNoun.js`, the display's, not this lane's.
+- The power's name before a singular verb: unit 6, named in the RESUME PLAN.
+
+## RESUME PLAN (PEOPLE VOICES 5)
+
+A successor on any account starts from this file alone. Read `COMMON-NINETEENTH.md` whole on the record
+(`lane/chair-2026-11-08`), `prompts/START-PEOPLE-VOICES-5.txt` there (the units' words), and the chair's entries in
+`CHAIR-HANDOFF-NINETEENTH.md` newer than N-123 that name this seat or lane. UNITS 1 TO 4 ARE BUILT (above, with their
+shas). WHAT IS LEFT:
+1. UNIT 5, ON THE CHAIR'S WORD ONLY (a kept stop, sent at the close). If the chair signs the re-key: in
+   `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs`, the key `'src/domain/voices/cardsOf.js:419'` becomes
+   `:420`, its reason unchanged, with a short note of the move by RUMORS 1's unit 4; run `lint/noLegacyFactionReaders.walker`
+   by name (red then by `applyDensityLaw.js:550` alone, merge 16's); no card moves, so the proof is the voices' 14 files
+   by name equal to the base. If the chair rules otherwise, build what it rules.
+2. UNIT 6, A POWER'S NAME AGREES WITH ITS VERB, as the start file words it, whole: count every line of the five tables
+   (`people-voices/P1-person-lines.tsv`, `people-voices-2/P2-place-lines.tsv`, `people-voices-2/P2-hearth-lines.tsv`,
+   `rumors/R1-rumor-lines.tsv`, `rumors/R2-whisper-lines.tsv`) in which a verb or a pronoun agrees in number with a slot
+   that holds a power's, a house's or a people's name; re-word each so nothing agrees with the slot, meaning and
+   disposition kept; through the tables and their generators (`node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`;
+   `node scripts/gen-rumor-lines.mjs`; then `node scripts/stable-pick-ids-door.mjs --write`), never by hand; ONE TEST with
+   one plant in `tests/data/voicesLines.test.js` (no line of the pools holds such a slot before a verb of a short named
+   list); old beside new, every line, in `LINES-5.md` (its part 4 says it is not yet done: replace it).
+3. UNIT 7, THE CLOSE: `LINES-5.md` whole; this section's lists brought current; the close line `PEOPLE VOICES 5 BUILT
+   <sha>` or a successor's own.
+HOW TO RUN: the 32 files of PEOPLE VOICES 4's RESUME PLAN by name, with `domain/display/houseNameCallers.scan`,
+`lint/ruinFilterRoster.walker`, `lint/noLegacyFactionReaders.walker` and `architecture/engineCoreLazyEdge` (before any push
+that changes an import under `src`; add no edge); the reds above are this tip's base. THE FIELD SCRIPT (scratch, lost with
+the container): births `generateSettlementPipeline(birthConfig({ settType, culture }), null, { seed, customContent: {} })`
+after `loadGenerationLawPayloads()`, seeds `pv5-<culture>-<tier>-<0..7>` over the twelve cultures and village to
+metropolis, then `townRumorWordsOf` before and after. Push only by `git push origin
+HEAD:refs/heads/lane/people-voices-2-2026-12-14`, never an equal head, no pull request.
+
+## LOG (PEOPLE VOICES 5) (UTC, from `date -u`)
+
+- 06:59 seated; the lane read by name at `b9c598414bd5`, equal; COMMON, the start file (sha256 matched), the pointed
+  paragraphs and the named entries read.
+- 07:12 U1 the base (`d01acaef66`); the first message sent.
+- 07:14 the join read by name; U2 the merge (`ff34b2c90c59`), STATE pushed at `6bfcf95c9c`; one line sent.
+- 07:41 U3 (`ae41a6f462`); one line sent.
+- 07:51 U4, its measure (`cf574261eb`) and its cure (`ae86c5654f`); one line sent.
+- 07:56 U5 measured: a stop. The close at the line, this section; the stop sent with the close.
+
+# PEOPLE VOICES 6
+
+Seat: PEOPLE VOICES 6, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the successor of
+PEOPLE VOICES 5 on this lane, for ONE SMALL UNIT (its RESUME PLAN's point 2) and the close. Start file
+`docs/chair/2026-12-13/nineteenth/prompts/START-PEOPLE-VOICES-6.txt` on the record at `9f8ce805b977`, sha256
+`c5e5da36...d057d2e`, matched. The lane read by name at seating: `1205771217d9b00b424c6cf6d9267f1c6f5795a9`, equal to
+the checkout. Read: COMMON whole; the start file and what it points to (PEOPLE VOICES 5's start file in its named parts,
+and through it the earlier start files' WHAT BINDS EVERY LINE); PEOPLE VOICES 5's part of this file; N-112 point 1, N-113
+point 1 (a), N-125 (the entry that seats this seat; none newer names it).
+
+## STEP 1: THE BASE (08:28 UTC)
+
+- `npm ci` exit 0. The three push gates: type ratchet 167 of 167; domain strict 1113 of 1113; lint 0 errors, 40
+  warnings. All three exit 0. The base figures are PEOPLE VOICES 5's close's (N-96 (d)). The first message sent.
+- A SLIP, SAID: the seat's run of the 32 named files began at 08:28 and was still running when the tables changed
+  (08:29, by the table's own change time), so its figures are void as a base. They read, by name, as the base's 13 reds (the list below), and the base
+  stands as PEOPLE VOICES 5 left it.
+
+## UNIT 1: A POWER'S OR A HOUSE'S NAME AGREES WITH NO VERB
+
+- THE GUARANTEE: NO LINE A PERSON SAYS, NO RUMOR AND NO NOTE UNDER A RUMOR PUTS A VERB, A CONTRACTION, A POSSESSIVE OR A
+  PRONOUN THAT AGREES IN NUMBER AFTER A SLOT THAT HOLDS A POWER'S OR A HOUSE'S NAME, so a plural name ("the Merchant
+  Guilds") prints as well as a singular one.
+- THE SLOTS COUNTED: a power's name `{power}`, `{seat}`, `{otherPower}`, `{rightPower}` (each `powerNameWithArticle`); a
+  house's `{house}`, `{wrongHouse}`, `{where}`, `{place}` (each the door's noun). `{ruler}` and every other name slot
+  hold a person. NO SLOT HOLDS A PEOPLE'S NAME.
+- THE COUNT, over the five tables (`people-voices/P1-person-lines.tsv`, `people-voices-2/P2-place-lines.tsv`,
+  `people-voices-2/P2-hearth-lines.tsv`, `rumors/R1-rumor-lines.tsv`, `rumors/R2-whisper-lines.tsv`), 157 versions that
+  hold such a slot, each read: 51 AGREE. 50 in `P1-person-lines.tsv`, in 29 rows of the ruler, favour and standing pools
+  (12 welcoming, 17 transactional, 15 cautious, 6 dismissive; by the first fault a version holds, 44 a verb after the
+  slot, 4 a contraction or possessive alone, 2 a pronoun alone), and 1 in `R1-rumor-lines.tsv`: the maker's note `so.half.crime`, "nothing ties {wrongHouse} to it",
+  whose "it" is `{house}`. The place, hearth, rumor and whisper lines hold none: there every house's or power's slot
+  follows a preposition, or stands as an object, a compound subject ("{power} and {otherPower} are") or before a modal.
+  The first load's power lines outside the converter's block hold no such slot before a verb (five `{seat}`s, each an
+  object).
+- THE CURE, through the tables alone: each of the 51 re-worded so nothing agrees with the slot (the slot after a
+  preposition, as an object, or before "can", "will", "must"), its meaning and its disposition kept; no line added or
+  cut. Then `convert-person-lines.mjs` (106 pools, 530 rows), `node scripts/gen-rumor-lines.mjs` (70 pools, 194 lines;
+  `--check` exit 0), `node scripts/stable-pick-ids-door.mjs --write` (0 added, 0 retired, 29 re-worded; then the
+  baseline matches, 162 scopes, 1731 ids). THE GENERATED SAID FILE MOVED IN TEXT ALONE: with each text masked, every
+  changed version's shape (needs, excludes, card words) is the same before and after (50 versions). No import changed;
+  no file under `src/domain` changed.
+- ONE TEST, `tests/data/voicesLines.test.js` "agrees nothing in number with a power's or a house's name": over every
+  said line, the liar's (with its "in truth") and the rumors', no such slot stands as a subject before a verb of a short
+  named list or before "it"/"its" in its clause, and none takes "'s" wherever it stands; a slot after a preposition is
+  no subject. On the base's generated files it reds, 1 of 16, by 50 versions (the 51st, "I stay with {power} because I
+  believe in it", is a pronoun after a preposition: re-worded by reading, beyond the test's form). On the cure, 16 of
+  16. ONE PLANT: `standing-middle.5` welcoming put back as "{power} has friends here..." in the generated file: red by
+  that one version; out, the file's sha256 equal.
+- OLD BESIDE NEW, EVERY LINE, in `LINES-5.md` part 4 (replacing its "not yet done").
+- THE 32 FILES OF PEOPLE VOICES 4's RESUME PLAN, BY NAME, after the cure (08:45 UTC): 28 of 32 files green, 478 of 491
+  tests (one more than the base: the new arm). THE 13 REDS ARE THE BASE'S, by name and by message, equal to the void run
+  line for line: `voicePlan.test.js` dp-metropolis-10's liar (1); `presumedThings.walker` ARM 2 (1);
+  `tuningRegister.walker` (6); `ui/peopleRollProves` (5, the join's own). No other file touched by this unit's lines
+  moved. The edge guard is not owed: no import under `src` changed.
+
+## SIGNED BY THE SEAT (N-96), PEOPLE VOICES 6
+
+| file | old | new | cause |
+|---|---|---|---|
+| the count's reading (N-96 (b)) | | a contraction or a possessive after the slot ("{seat}'s in charge", "{power}'s word") counted as agreeing | the cheaper of two honest readings: "the Merchant Guilds's word" is the same fault, and its re-wording costs nothing more |
+| `R1-rumor-lines.tsv` `so.half.crime` | "... nothing ties {wrongHouse} to it." | "... nothing ties {wrongHouse} to the crime." | the cheaper cure: a `{crime}` slot there would change the generator's slot list |
+| `tests/data/voicesLines.test.js` | | one arm (the test's form, N-96 (b)): verbs and "it"/"its" after a slot that is no preposition's; "'s" after any slot | the start file's one test; a pronoun after a preposition ("believe in it") is held by reading alone |
+| `tests/lint/stablePickIds.baseline.json` | 29 rows' digests | re-banked by the door's own `--write` | the register's rows of the 29 re-worded lines; ids unchanged, none added or retired |
+
+## FOR THE OWNER'S SIGNING (PEOPLE VOICES 6)
+
+- 51 RE-WORDED VISIBLE LINES, every one old beside new in `LINES-5.md` part 4, for the owner's veto. They print on the
+  maker's own page alone (a person's quote, and the maker's note under a rumor). No tuning value, no size, no golden.
+
+## FOR THE JOINER (PEOPLE VOICES 6)
+
+- FILES THIS SEAT CHANGED after `1205771217d9` (PEOPLE VOICES 5's close, named to the joiner as merge 35):
+  `docs/chair/2026-12-13/nineteenth/people-voices/P1-person-lines.tsv`, `docs/chair/2026-12-13/nineteenth/rumors/R1-rumor-lines.tsv`,
+  `src/data/voices/saidLines.js` and `src/data/rumors/rumorLines.js` (GENERATED from those tables: on a conflict, never
+  merge them by hand; run `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs` and `node
+  scripts/gen-rumor-lines.mjs`, then `node scripts/stable-pick-ids-door.mjs --write`), `tests/data/voicesLines.test.js`,
+  `tests/lint/stablePickIds.baseline.json`, this STATE and `LINES-5.md`. NO FILE UNDER `src/domain` OR `src/components`;
+  no import; no count of lines or pools moved.
+- REDS BY NAME AT THIS TIP: PEOPLE VOICES 5's FOR THE JOINER, unchanged.
+
+## NAMED, NOT BUILT (PEOPLE VOICES 6)
+
+- A pronoun that agrees with a slot standing after a preposition ("I stay with {power} because I believe in it") is out
+  of the one test's reach; none stands now, by reading. A wider test would parse a clause, beyond the release bar.
+
+## RESUME PLAN (PEOPLE VOICES 6)
+
+THE BRIEF IS BUILT WHOLE: the one unit and the close. NOTHING IS LEFT OF THIS SEAT'S UNIT. A successor on any account
+starts from this file alone: read `COMMON-NINETEENTH.md` whole on the chair's record (`lane/chair-2026-11-08`) and the
+chair's entries in `CHAIR-HANDOFF-NINETEENTH.md` newer than N-125 that name this seat or lane; a further unit reaches it
+only so. HOW A LINE CHANGES and THE FILES TO RUN BY NAME: as PEOPLE VOICES 4's RESUME PLAN words them, with
+`tests/data/voicesLines.test.js` now holding the number arm; the 13 reds above are this tip's base. Push only by `git
+push origin HEAD:refs/heads/lane/people-voices-2-2026-12-14`, never an equal head, no pull request.
+
+## LOG (PEOPLE VOICES 6) (UTC, from `date -u`)
+
+- 08:24 (the first `date -u` read) seated; the lane read by name at `1205771217d9`, equal; COMMON, the start file (sha256 matched), the pointed
+  parts and N-112, N-113, N-125 read.
+- 08:28 STEP 1 the base; the first message sent (asks nothing).
+- 08:29 to 08:37 the 51 re-worded through the tables; generators and the door run; the test written, red on the base files, one
+  plant.
+- 08:45 the 32 files by name after the cure; this STATE; the close.

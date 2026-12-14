@@ -308,7 +308,8 @@ function cultureWordsOfServices(services, record) {
       const name = churchLineShown(r.name, /** @type {never} */ (record)); const desc = churchLineShown(r.desc, /** @type {never} */ (record));
       if (name === r.name && desc === r.desc) return row;
       moved = true;
-      return { ...row, name, desc };
+      // the chair, 09:34 UTC on 2026-12-14: the stored name and line stay beside the printed ones, for the row's crisis mark
+      return { ...row, name, desc, storedName: r.name, storedDesc: r.desc };
     });
     return moved ? out : list;
   };

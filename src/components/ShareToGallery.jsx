@@ -256,8 +256,8 @@ export default function ShareToGallery({
         : <Lock size={12} style={{ marginTop: 1, flexShrink: 0, color: MUTED }} />}
       <span>
         {shareNarrated && hasNarrative
-          ? <>The gallery will show your <strong>AI-narrated dossier</strong>. Viewers see the refined prose; DM-private content (secrets, hooks, notes) is still removed.</>
-          : <>The gallery shows the <strong>raw simulation</strong>. Your AI {aiKinds} prose stays private and is not included in the public dossier.</>}
+          ? <>The gallery will show your <strong>AI-narrated dossier</strong>. Visitors see the narrated prose; DM-private content (secrets, hooks, notes) is still removed.</>
+          : <>The gallery shows the <strong>settlement as simulated</strong>. Your AI {aiKinds} prose stays private and is not included in the public dossier.</>}
       </span>
     </div>
   ) : null;
@@ -506,7 +506,7 @@ export default function ShareToGallery({
           <strong style={{ color: INK }}>Allow others to import this settlement</strong>. Let other DMs clone the public version into their own library. Private DM content (secrets, notes) is never included in an import. Off by default; save details (or re-share) to apply.
           {mode === 'live'
             ? <> A live page is view only: import stays off.</>
-            : <> An import copies the public dossier as the server sends it, which still includes what you hide from visitors. It copies the settlement as it is today, not the frozen copy.</>}
+            : <> An import copies the public dossier, which still includes what you hide from visitors. It copies the settlement as it is today, not the frozen copy.</>}
         </span>
       </label>
       {/* Per-member (per-NPC) visibility (migration 092/093). Self-hides when the

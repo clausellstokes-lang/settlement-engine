@@ -38,6 +38,7 @@ import FoundersRoll from './FoundersRoll.jsx';
 import HouseColophon from '../organic/HouseColophon.jsx';
 import { anchorFor } from '../../lib/aboutMapping.js';
 import { DOOR } from '../../lib/underDevelopment.js';
+import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
 // ── Presentational helpers ───────────────────────────────────────────────────
@@ -188,7 +189,7 @@ export default function AboutManifesto() {
         </p>
         <p>
           The <A href="/compendium?tab=operations">operation registry</A> lists all{' '}
-          {CD.operations.count} operations the simulator can perform, each with its class and whether it
+          {shownOperations(CD.operations.entries).length} operations the simulator can perform, each with its class and whether it
           can be undone.
         </p>
         <p>

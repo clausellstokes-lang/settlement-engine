@@ -33,6 +33,7 @@ import DialogClose from './primitives/DialogClose.jsx';
 import { useDialogFocusTrap } from './primitives/useDialogFocusTrap.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
+import { TIER_LABELS } from './new/design.js';
 
 // THE LANTERN TABLE (C14) — the desk by night (reference plate 04): a warm umber
 // ground, cream ink, the four cheat-sheet kinds lit as lamp tones. The header
@@ -156,7 +157,8 @@ export default function TableView({ settlement, onClose, audience = undefined })
             <div style={{
               marginTop: 3, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, letterSpacing: '0.04em',
             }}>
-              {String(settlement?.tier || 'SETTLEMENT').toUpperCase()}
+              {/* The size by its one reader-facing word (design.js TIER_LABELS: a thorp reads "Thorpe"). */}
+              {String(TIER_LABELS[settlement?.tier] || settlement?.tier || 'SETTLEMENT').toUpperCase()}
               {settlement?.population != null && (
                 <> · {formatCount(settlement.population)} pop</>
               )}

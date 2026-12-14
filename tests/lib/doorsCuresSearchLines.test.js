@@ -89,7 +89,7 @@ describe('every door closed: the ruled lines', () => {
 
   test('no baked page carries an open line; the Guide\'s page bakes its closed line', async () => {
     const pages = await bakedPages();
-    expect(pages.length, 'anchor: the build bakes its pages').toBeGreaterThan(300);
+    expect(pages.length, 'anchor: the build bakes its pages').toBeGreaterThan(200); // 311 less the 80 shut doors' operations (PLAIN LAST 1)
     const guide = pages.find(([path]) => path === '/about/guide');
     expect(guide, 'anchor: the Guide\'s page is baked').toBeTruthy();
     expect(ogDescription(guide[1])).toBe(CLOSED.guide);

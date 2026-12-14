@@ -26,6 +26,10 @@
  */
 
 import { TERRAIN_OPTIONS, TIER_OPTIONS } from '../components/gallery/galleryUtils.js';
+// THE ONE READER OF A SIZE'S WORD (components/new/design.js TIER_LABELS): a size's collection is
+// named by its word, never by casing its stored id, which can only give "Thorp" (the chair's
+// N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx). The address keeps the id.
+import { TIER_LABELS } from '../components/new/design.js';
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ');
 
@@ -46,8 +50,8 @@ export const GALLERY_HUBS = Object.freeze([
   ...TIER_OPTIONS.map(tier => Object.freeze({
     id: `tier-${tier}`,
     path: `/gallery/tier/${tier}`,
-    title: `${cap(tier)} Settlements`,
-    blurb: `Every public ${tier} in the gallery: settlements of ${tier} scale, shared by their DMs.`,
+    title: `${TIER_LABELS[tier] || cap(tier)} Settlements`,
+    blurb: `Every public ${(TIER_LABELS[tier] || tier).toLowerCase()} in the gallery: settlements of ${(TIER_LABELS[tier] || tier).toLowerCase()} scale, shared by their DMs.`,
     query: Object.freeze({ filters: Object.freeze({ tier: Object.freeze([tier]) }) }),
   })),
   Object.freeze({

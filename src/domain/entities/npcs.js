@@ -86,7 +86,6 @@
  * @property {string=} title   legacy field — some generator paths used title, not role
  */
 
-import { slugify as kernelSlugify } from '../../kernel/slugify.js';
 import { membershipsOf } from '../people/membership.js';
 
 /**
@@ -179,10 +178,11 @@ export function membershipPowers(npc) {
 export function createNpc(input = {}) {
   // Auto-id deterministically from the NPC's identity (and an optional _idSeed the
   // caller can pass — e.g. the originating event id — to disambiguate same-named NPCs).
+  // H5b: the id spells no word of the name, so a name the page withholds is never served in a person's own id.
   const idSeed = input._idSeed != null
     ? String(input._idSeed)
     : [input.name, input.role, ...membershipPowers(input), ...(input.linkedInstitutionIds || [])].join('|');
-  const id = input.id || `npc.${slugify(input.name || 'unnamed')}_${shortHash(idSeed)}`;
+  const id = input.id || `npc.${shortHash(idSeed)}`;
   return {
     id,
     name: input.name || 'Unnamed',
@@ -368,14 +368,6 @@ const QUALITY = {
 };
 
 // ── Helpers ────────────────────────────────────────────────────────────────
-
-/**
- * @param {string | null | undefined} s
- * @returns {string}
- */
-function slugify(s) {
-  return kernelSlugify(s, { sep: '_', max: 32, fallback: 'npc' });
-}
 
 // Deterministic short hash (djb2). createNpc runs inside the pure, seeded event
 // pipeline — Math.random() here broke seed-replayability of stored settlements.

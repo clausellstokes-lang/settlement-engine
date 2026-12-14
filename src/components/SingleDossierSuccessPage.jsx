@@ -258,7 +258,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           fontSize: FS.md, color: BODY, lineHeight: 1.55,
         }}>
           {verification.error || 'This device no longer has the original settlement checkout details.'}
-          {' '}Check your Stripe receipt for the session ID and send it to support.
+          {' '}Check your payment receipt for the session ID and send it to support.
         </p>
         <a
           href={supportMailto('Single dossier recovery')}
@@ -317,7 +317,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         fontFamily: sans, color: INK, textAlign: 'center',
       }}>
         <h1 style={{ margin: 0, fontFamily: serif_, fontSize: FS.xxl }}>Confirming your purchase</h1>
-        <p style={{ margin: `${SP.sm}px 0 0`, color: BODY }}>Checking the paid Stripe session before preparing the PDF.</p>
+        <p style={{ margin: `${SP.sm}px 0 0`, color: BODY }}>Checking the payment.</p>
         {/* Wave-D human verification (INERT until activated). Managed/invisible;
             mints a best-effort token for the verify call and releases the M11
             initial-verify gate. This is post-payment, so the server never blocks
@@ -358,7 +358,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         fontFamily: serif_, fontStyle: 'italic',
         fontSize: FS.lg, color: BODY, lineHeight: 1.55,
       }}>
-        Thanks for backing the work. <strong style={{ fontStyle: 'normal' }}>{settlementName}</strong>{' '}
+        Thank you. <strong style={{ fontStyle: 'normal' }}>{settlementName}</strong>{' '}
         is yours. The download should begin automatically.
       </p>
 

@@ -673,7 +673,7 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
         .toContain('VERDICT');
       expect(
         // The tab's own vintage label since the UX consolidation (T2-11) replaced the caption.
-        screened.some((w) => w.startsWith('Judged at the first survey; not re-run since.')),
+        screened.some((w) => w.startsWith('Judged at the first survey.')),
         `${town}: the viability tab rendered its empty state, so the parity below is vacuous`,
       ).toBe(true);
 

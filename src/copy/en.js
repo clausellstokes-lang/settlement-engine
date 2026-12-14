@@ -73,7 +73,7 @@ export const en = Object.freeze({
     // a later visit in the same browser finds it (store/persistProjection.js). The
     // sibling `note` below carries the sign-in step, so this line does not have to.
     ctaSubline: 'No account needed. Your first dossier stays in this browser.',
-    note:       'Without an account, settlements are capped at town size. Sign in to push further.',
+    note:       'Without an account, settlements are capped at town size.',
     // ── Two-voice rewrite ───────────────────────────────────────────────
     v2: {
       headline:     'The town is simulated, so each piece explains the others.',
@@ -472,15 +472,15 @@ export const en = Object.freeze({
     // happened, that the settlement is unchanged, and that a second re-roll meets the same limit.
     // No figure and no code. The owner's to veto.
     rerollTooLarge: {
-      rubric: 'Too large to reroll',
-      body:   'This settlement is too large for the forge to reroll, so it is unchanged. A second reroll meets the same limit.',
+      rubric: 'Too large to regenerate',
+      body:   'This settlement is too large for the forge to regenerate, so it is unchanged. A second try meets the same limit.',
     },
     // Any other failure of a section re-roll through the engine service (ENGINE-CURE 3): another
     // refusal, a reply that could not be read. Before this the re-roll said nothing at all. The
     // settlement is unchanged (the lane writes nothing before the reply is in hand).
     rerollFailed: {
       rubric: 'Reroll failed',
-      body:   'The forge could not reroll that section, so the settlement is unchanged. Try once more.',
+      body:   'The forge could not regenerate that section, so the settlement is unchanged. Try once more.',
     },
     // No price: the admin panel is not sold, so this sentence must not read as an
     // upgrade prompt. It says whose page it is; StaffOnlyPage ends it with one link
@@ -514,7 +514,7 @@ export const en = Object.freeze({
     // problem here is that there is no dossier to read.
     narrateNeedsTown: {
       rubric: 'Nothing to narrate yet',
-      body:   'The Narrative Layer reads a town that already exists. Forge a settlement first, and the voice is waiting on its dossier.',
+      body:   'Forge a settlement first.',
     },
     // ⛔ THE DESTINATION WAS KEPT AND THE REASON DROPPED (REVIEW-P F10). `{page}` is the
     // guarded route's own label from lib/routes.js, so this sentence can never name a
@@ -581,7 +581,7 @@ export const en = Object.freeze({
         // Size is FREE: a free account generates ANY size up to metropolis
         // (anon visitors cap at town — signing up is what unlocks full size).
         features: [
-          'Forge any size, from hamlet to metropolis',
+          'Forge any size, from thorpe to metropolis',
           '3 saved settlements',
           'Share your settlements to the community Gallery',
           'Keep any dossier’s PDF for $2.99, yours to re-download',
@@ -672,9 +672,9 @@ export const en = Object.freeze({
       pageSubtitle: 'Generate a town in seconds. Then run the region for years.',
       tiers: {
         wanderer: {
-          tagline:  'Forge any size from hamlet to metropolis, free. See if a campaign takes root.',
+          tagline:  'Forge any size from thorpe to metropolis, free. See if a campaign takes root.',
           features: [
-            'Forge any size, from hamlet to metropolis, free',
+            'Forge any size, from thorpe to metropolis, free',
             '3 saved settlements',
             'Share your settlements to the community Gallery',
             'Keep any dossier’s PDF for $2.99, yours to re-download',
@@ -761,7 +761,9 @@ export const en = Object.freeze({
     // Cost is interpolated at call time. Follows the house convention (see
     // ai.narrative.button / ai.insufficient) of always pluralizing "credits" —
     // the narrative cost is 3 (fast 2), so the singular case never renders.
-    inlineHint:   '{cost} credits · streams section by section · partial failures keep your raw draft intact',
+    // The price alone (the chair's N-136 point 2 (g)): a price is a promise; the working and the
+    // reassurance that stood beside it went.
+    inlineHint:   '{cost} credits',
     // Regenerate verbs (migrated from copy/strings.js `ai.*`).
     regenerateCta:  'Regenerate narrative',
     regenerateHint: '{cost} credits · replaces the current prose with a fresh pass',
@@ -842,27 +844,27 @@ export const en = Object.freeze({
     compendium: {
       tradeRoute: {
         title: 'Trade Route',
-        body: 'How goods, news, and trouble move through the settlement. Crossroads = high diversity. River = food security. Isolated = thin services, high secrets.',
+        body: 'How goods, news, and trouble move through the settlement. A crossroads brings variety, a river brings food, and an isolated place has thin services and deep secrets.',
       },
       terrain: {
         title: 'Terrain',
-        body: 'Constrains what the settlement can produce, defend, and rely on. Coastal towns import grain; mountain holds export stone. Frontier terrains bias toward militarized institutions.',
+        body: 'What the settlement can produce, defend, and rely on. Coastal towns import grain; mountain holds export stone.',
       },
       culture: {
-        title: 'Culture',
-        body: 'Names, naming patterns, institution flavor, power archetypes. Drives the prose of the place more than the math. A "germanic" town and a "south-asian" town with identical configs read very differently.',
+        title: 'Cultural tradition',
+        body: 'The people’s names, the words for institutions and offices, and the look of the place.',
       },
       monsterThreat: {
-        title: 'Monster Threat',
-        body: 'Heartland = monsters are rumor. Frontier = active patrols. Plagued = the militia is the most important institution and people lock their doors at dusk.',
+        title: 'Regional Threat',
+        body: 'In a Safe Heartland monsters are rumor; on an Active Frontier patrols are out. In an Embattled Region the militia is the most important institution and people lock their doors at dusk.',
       },
       magicLevel: {
-        title: 'Magic Level',
-        body: 'None = magic is disabled. Low = rare and limited. Medium = a moderate, everyday presence. High = broad and pervasive. The level shapes institution distribution and NPC archetypes.',
+        title: 'Magic in the World?',
+        body: 'Yes: magic shapes which institutions stand and who lives there. No: a historical settlement with no magic.',
       },
       tier: {
-        title: 'Settlement size',
-        body: 'Thorpe through Metropolis. Each size sets the institution count, NPC count, district count, and what kinds of stressors are likely. Bigger ≠ better; a thorp can carry one perfect hook better than a metropolis.',
+        title: 'Size',
+        body: 'From Thorpe to Metropolis. A larger settlement holds more institutions, more people and more districts, and meets different troubles.',
       },
     },
     // ── The Surveyor's-notes register (W-GUIDE-2, §4) ─────────────────────
@@ -908,11 +910,11 @@ export const en = Object.freeze({
           b: 'Your dossier stays unwritten until you generate; the moment you do, everything on it will have been decided for reasons you can inspect.',
         },
         first: {
-          a: 'You are reading the engine’s own reasoning here, not a tale told at you; every line was decided before you arrived.',
+          a: 'You are reading the simulator’s own reasoning here, not a tale told at you; every line was decided before you arrived.',
           b: 'You will find no invented facts in your dossier. Each figure was reasoned from the last, and you can trace any of them home.',
         },
         onward: {
-          a: 'You have read enough dossiers to argue with one; when a figure surprises you, follow it back and see what the engine weighed.',
+          a: 'You have read enough dossiers to argue with one; when a figure surprises you, follow it back and see what the simulator weighed.',
           b: 'Your eye has learned this page. Look now for what the place is quietly straining under, and you will see its next year coming.',
         },
       },
@@ -926,7 +928,7 @@ export const en = Object.freeze({
           b: 'Your realm has taken its first breath without you; return often, for the country keeps its own calendar whether you watch or not.',
         },
         onward: {
-          a: 'You have watched a few seasons turn; trust the pressures the engine raises, for they read the year better than a hunch of yours will.',
+          a: 'You have watched a few seasons turn; trust the pressures the simulator raises, for they read the year better than a hunch of yours will.',
           b: 'Your world has a memory now. What you let pass last season is quietly shaping the trouble you will meet in this one.',
         },
       },
@@ -1449,7 +1451,7 @@ export const en = Object.freeze({
       body:     'Wanderer caps at 3 saves. Cartographer unlocks unlimited saves, the neighbour network, and full export.',
     },
     regen_burst: {
-      headline: 'You’re pushing the engine.',
+      headline: 'You’re pushing the forge.',
       // "Locks" left this line when the owner ordered the padlocks removed (2026-09-17).
       body:     'Drift and the chronicle: Cartographer hands you the worldbuilder controls.',
     },
@@ -1669,7 +1671,6 @@ export const en = Object.freeze({
   // the premium one.
   authBlurb: {
     freeLabel:    'Free account',
-    freeBody:     'Generate any size, from hamlet to metropolis, and save your work. Keep any dossier’s PDF for $2.99.',
     premiumLabel: 'Cartographer',
     premiumBody:  'Advance time and run the region for years: the self-ending war, the living pantheon, campaigns, and a chronicle that writes itself.',
   },
@@ -1762,7 +1763,7 @@ export const en = Object.freeze({
     },
     aiOrSim: {
       q: "Does SettlementForge use AI to write my settlement?",
-      a: 'The structural layer (population, powers, supply chains, hooks) is a deterministic simulator. Optional Narrative Refinement spends credits to turn the simulation into prose. You can keep the raw output and skip the LLM entirely.',
+      a: 'The structural layer (population, powers, supply chains, hooks) is a deterministic simulator. Optional Narrative Refinement spends credits to turn the simulated settlement into prose. You can keep the settlement as simulated and skip the AI entirely.',
     },
   },
 

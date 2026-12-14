@@ -56,17 +56,25 @@ export function saveStep({ canSave, signedIn, libraryFull = false }) {
  * @param {boolean} [args.libraryFull]: whether the active count stands at maxSaves() (src/lib/saveAccess.js).
  * @param {boolean} [args.saved]      : whether THIS settlement is already in the library (no step reads it since the
  *   map step lost its line, ruling (q)).
+ * @param {boolean} [args.canExportNow]: whether THIS reader can export this draft now (the caller asks the launch gate
+ *   and the draft's own export gate, as ExportDraftButton does). EVERY STEP THE CARD NAMES HAS AN ACTION ITS READER
+ *   CAN TAKE NOW (the nineteenth chair's N-136 point 2 (a)): the export step is named only where it is true. Fails
+ *   closed: a caller that says nothing names no export.
+ * @param {boolean} [args.canRefineNow]: whether THIS reader holds a control now that changes the settlement's details
+ *   (the dossier's rerolls and its change dock, each asked through the one authoring gate, lib/viewerAuthority.js
+ *   `viewerCanAuthor`; the caller asks it). The refine step is named only where it is true. Fails closed: a caller
+ *   that says nothing names no refine step.
  * @returns {{ headline: string, steps: Array<{id: string, label: string, hint?: string}>, footer: {id: string, label: string} }}
  */
-export function buildNextSteps({ settlement, canSave = false, signedIn = false, libraryFull = false, saved: _saved = false } = {}) {
+export function buildNextSteps({ settlement, canSave = false, signedIn = false, libraryFull = false, saved: _saved = false, canExportNow = false, canRefineNow = false } = {}) {
   const tier = settlement?.tier || 'settlement';
   const name = settlement?.name;
   return {
     headline: name ? `${name} is ready.` : `Your ${tier} is ready.`,
     steps: [
       saveStep({ canSave, signedIn, libraryFull }),
-      { id: 'export', label: 'Export PDF' },
-      { id: 'refine', label: 'Refine the details' },
+      ...(canExportNow === true ? [{ id: 'export', label: 'Export PDF' }] : []),
+      ...(canRefineNow === true ? [{ id: 'refine', label: 'Refine the details' }] : []),
       // Offered only while the realm door is open.
       ...(doorClosed(DOOR.REALM) ? [] : [{ id: 'map', label: 'Place it on your world map' }]),
     ],

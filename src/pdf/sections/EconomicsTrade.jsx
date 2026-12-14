@@ -22,7 +22,7 @@ import { BarMeter } from '../primitives/BarMeter.jsx';
 import { Pill } from '../primitives/Pill.jsx';
 import { EditableText, EditableProse } from '../primitives/Editable.jsx';
 import { type, palette, space, pt, swatch } from '../theme.js';
-import { cap, num, smart, label, finite, safePct } from '../lib/format.js';
+import { cap, num, smart, foodFigure, label, finite, safePct } from '../lib/format.js';
 import { flag } from '../../lib/flags.js';
 import {
   tradeLabelOwnership,
@@ -474,14 +474,14 @@ function FoodBalanceBlock({ fb, settlement = null }) {
           <View style={{ height: 5, backgroundColor: swatch['#F0E8D8'], borderRadius: 1, marginTop: 1 }}>
             <View style={{ width: `${prodPct}%`, height: '100%', backgroundColor: palette.good }} />
           </View>
-          <Text style={{ ...type.caption, fontSize: pt['8'], marginTop: 1 }}>{smart(prod)}</Text>
+          <Text style={{ ...type.caption, fontSize: pt['8'], marginTop: 1 }}>{foodFigure(prod)}</Text>
         </View>
         <View style={{ flex: 1 }}>
           <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted }}>NEEDED</Text>
           <View style={{ height: 5, backgroundColor: swatch['#F0E8D8'], borderRadius: 1, marginTop: 1 }}>
             <View style={{ width: `${needPct}%`, height: '100%', backgroundColor: palette.bad }} />
           </View>
-          <Text style={{ ...type.caption, fontSize: pt['8'], marginTop: 1 }}>{smart(need)}</Text>
+          <Text style={{ ...type.caption, fontSize: pt['8'], marginTop: 1 }}>{foodFigure(need)}</Text>
         </View>
         </>) : (
         <View style={{ flex: 2 }}>
@@ -502,7 +502,7 @@ function FoodBalanceBlock({ fb, settlement = null }) {
           <View style={{ flex: 1 }}>
             {fb.deficit > 0 && (<>
             <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.bad }}>DEFICIT</Text>
-            <Text style={{ ...type.numeric, fontSize: pt['13'], color: palette.bad }}>{smart(fb.deficit)}</Text>
+            <Text style={{ ...type.numeric, fontSize: pt['13'], color: palette.bad }}>{foodFigure(fb.deficit)}</Text>
             {fb.deficitPct != null && (
               <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted }}>
                 {fb.deficitPct}% of need
@@ -523,7 +523,7 @@ function FoodBalanceBlock({ fb, settlement = null }) {
                 above it; the screen names the same channel in the same words. */}
             {fb.magicOffset != null && (
               <Text style={{ ...type.caption, fontSize: pt['8'], color: palette.muted }}>
-                {churchLineShown(fb.magicChannel, settlement)} provision covers {smart(fb.magicOffset)}
+                {churchLineShown(fb.magicChannel, settlement)} provision covers {foodFigure(fb.magicOffset)}
               </Text>
             )}
           </View>

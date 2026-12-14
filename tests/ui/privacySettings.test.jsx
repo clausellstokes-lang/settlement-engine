@@ -124,7 +124,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
     fireEvent.click(screen.getByRole('switch', { name: /Generator research/i }));
 
     const notice = await screen.findByRole('status');
-    expect(notice.textContent).toMatch(/could not reach your account/i);
+    expect(notice.textContent).toMatch(/your account could not be reached/i);
     // The toggle stays where the user put it, and so does the stored record.
     // RE-POINTED (v3): the first click is now a GRANT, so "where the user put it" is ON.
     expect(screen.getByRole('switch', { name: /Generator research/i })
@@ -172,7 +172,7 @@ describe('PrivacySettings — the silent research disclosure', () => {
       session: { session_id: 'login-2', access_token: 'token-new-login' },
     };
     view.rerender(<PrivacySettings />);
-    expect((await screen.findByRole('status')).textContent).toMatch(/could not reach your account/i);
+    expect((await screen.findByRole('status')).textContent).toMatch(/your account could not be reached/i);
     release({ ok: true });
   });
 

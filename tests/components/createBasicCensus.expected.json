@@ -26,8 +26,8 @@
   },
   {
    "kind": "button",
-   "name": "Merchant Republic",
-   "text": "Merchant Republic",
+   "name": "Merchants' Haven",
+   "text": "Merchants' Haven",
    "pressed": "false"
   },
   {
@@ -68,8 +68,8 @@
   },
   {
    "kind": "button",
-   "name": "Theocracy",
-   "text": "Theocracy",
+   "name": "Devout Community",
+   "text": "Devout Community",
    "pressed": "false"
   },
   {
@@ -299,8 +299,8 @@
   },
   {
    "kind": "button",
-   "name": "Merchant Republic",
-   "text": "Merchant Republic",
+   "name": "Merchants' Haven",
+   "text": "Merchants' Haven",
    "pressed": "false"
   },
   {
@@ -341,8 +341,8 @@
   },
   {
    "kind": "button",
-   "name": "Theocracy",
-   "text": "Theocracy",
+   "name": "Devout Community",
+   "text": "Devout Community",
    "pressed": "false"
   },
   {

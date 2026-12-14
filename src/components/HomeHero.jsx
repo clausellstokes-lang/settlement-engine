@@ -553,7 +553,6 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
               >
                 Sign in
               </Button>
-              .
             </>
           )}
         </p>

@@ -25,6 +25,9 @@
  * CRIMINAL_KINDS`, by catalogue id, never by a word), nor of a person of such a house, nor from a catalogue entry whose id
  * holds `slave` or `enslaved`; a rumor that accuses one the record does not never names a violent matter and never the
  * seat's head. A true rumor of a violent matter points and names no act (its words).
+ * A RUMOR NAMES NO HOUSE THE ROSTER'S FILTER TAKES OUT (PEOPLE VOICES 5, unit 4): the houses it may name (a house of crime,
+ * a front, a place where talk is heard) are drawn from the live roster (`institutionRoster.js :: liveInstitutions`); the
+ * limits above are read over the whole roster, a ruined house's included, so its people stay as excluded as before.
  * THE COUNT FOLLOWS THE SIZE (`rumorsTuning.js`); a town whose record holds too little holds fewer.
  *
  * Pure: no randomness, no clock, no write.
@@ -37,6 +40,7 @@ import { FAVOUR_OF, STRESS_FAMILY, TIE_GROUP } from '../voices/personGrounds.js'
 import { rootsOf } from '../voices/roots.js';
 import { bondsOf } from '../voices/bonds.js';
 import { cardHouseOf } from '../people/cardPowers.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { holdsMembership, rankIn } from '../people/membership.js';
 import { derivePowerStrata } from '../dossier/powerStrata.js';
 import { NPC_UNAVAILABLE_STATUSES } from '../entities/npcs.js';
@@ -110,7 +114,7 @@ export function rumorFactsOf(s) {
   const ruler = strata.powers.find((/** @type {any} */ p) => p.role === 'ruler') || null;
   const seatNames = new Set([ruler ? str(ruler.name) : '', ruler ? str(ruler.seatOf) : '', str(s.powerStructure?.governingName)].filter(Boolean));
   const seatHeads = new Set(npcs.filter((n) => [...seatNames].some((p) => rankIn(n, p) === 1)).map((n) => str(n.id)));
-  const places = institutions
+  const places = /** @type {Record<string, any>[]} */ (liveInstitutions(s).filter((i) => i && typeof i === 'object'))
     .filter((i) => !excludedHouses.has(str(i.catalogId) || str(i.name)))
     .map((i) => ({ name: str(i.name), family: houseFamilyOf(i) || '' }))
     .filter((p) => p.name && PLACE_FAMILIES.includes(p.family));
@@ -203,7 +207,7 @@ function mattersOf(facts) {
       half: w ? { matter: 'secret', person: id, wrong: w, wrongIs: 'person', card: { kind: 'person', id } } : null });
   }
   const trades = facts.places.filter((p) => ['market', 'inn', 'workshop', 'water', 'grain'].includes(p.family));
-  for (const inst of /** @type {Record<string, any>[]} */ (Array.isArray(s.institutions) ? s.institutions : [])) {
+  for (const inst of /** @type {Record<string, any>[]} */ (liveInstitutions(s))) {
     const cid = str(inst?.catalogId);
     if (inst?.category !== 'Criminal' || !Object.hasOwn(CRIMINAL_KINDS, cid)) continue;
     const matter = `crime.${CRIMINAL_KINDS[cid]}`;

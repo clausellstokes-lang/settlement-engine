@@ -239,9 +239,11 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
       </View>
 
       {/* Tags */}
-      {inst.tags?.length > 0 && (
+      {inst.tags?.some((t) => String(t).toLowerCase() !== 'essential') && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 2 }}>
-          {churchTagsShown(inst.tags, town).slice(0, 4).map((t, i) => ( /* SOUTH ASIAN BUILD 1, U1: the bare tag "church" by the culture */
+          {/* PLAIN LAST 1, row E13: the catalogue's own flag `essential` (a house the catalogue requires) is a key, not a word
+              of what the house is, and is not printed; every other tag stands as a word ("Religious", "Housing"). */}
+          {churchTagsShown(inst.tags, town).filter((t) => String(t).toLowerCase() !== 'essential').slice(0, 4).map((t, i) => ( /* SOUTH ASIAN BUILD 1, U1: the bare tag "church" by the culture */
             <Tag key={`tg-${idx}-${i}`} tone="muted">{label(t) || humanize(String(t))}</Tag>
           ))}
         </View>

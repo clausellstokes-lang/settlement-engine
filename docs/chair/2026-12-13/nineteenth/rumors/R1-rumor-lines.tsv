@@ -180,7 +180,7 @@ card.trade	Economics
 so.true.secret	{person} holds a secret.
 so.half.secret	{person} holds the secret, not {wrong}.
 so.true.crime	The town holds {house}.
-so.half.crime	The town holds {house}; nothing ties {wrongHouse} to it.
+so.half.crime	The town holds {house}; nothing ties {wrongHouse} to the crime.
 so.true.trouble	{trouble} profits {power}.
 so.half.trouble	{trouble} profits {rightPower} and costs {power}.
 so.true.cold-tie	{person} and {other} are at odds.

@@ -31,7 +31,7 @@ describe('buildNextSteps', () => {
     // "Forge another" discards the dossier rather than building on it, so it
     // is intentionally NOT the final recency slot of `steps` — it returns as a
     // separate quiet `footer`.
-    const g = buildNextSteps({ settlement: { tier: 'Town' } });
+    const g = buildNextSteps({ settlement: { tier: 'Town' }, canExportNow: true, canRefineNow: true });
     expect(ids(g)).toEqual(['save', 'export', 'refine', 'map']);
     expect(g.footer.id).toBe('another');
     for (const s of [...g.steps, g.footer]) {
@@ -69,9 +69,26 @@ describe('buildNextSteps', () => {
     expect(stepById(buildNextSteps({ canSave: true }), 'save').label).toMatch(/library/i);
   });
 
+  it('every step the card names has an action its reader can take now: the export step only where the reader can export now (N-136 point 2 (a))', () => {
+    for (const who of [{ canSave: false, signedIn: false }, { canSave: true, signedIn: true }]) {
+      expect(ids(buildNextSteps({ ...who, canExportNow: false })), 'a reader whose export is shut').not.toContain('export');
+      expect(ids(buildNextSteps({ ...who })), 'a caller that says nothing names no export').not.toContain('export');
+      expect(ids(buildNextSteps({ ...who, canExportNow: true })), 'a reader who can export now').toContain('export');
+    }
+  });
+
+  it('every step the card names has an action its reader can take now: the refine step only where the reader holds a control that changes the details now (N-136 point 2 (a))', () => {
+    for (const who of [{ canSave: false, signedIn: false }, { canSave: true, signedIn: true }]) {
+      expect(ids(buildNextSteps({ ...who, canRefineNow: false })), 'a reader who holds no such control').not.toContain('refine');
+      expect(ids(buildNextSteps({ ...who })), 'a caller that says nothing names no refine step').not.toContain('refine');
+      expect(ids(buildNextSteps({ ...who, canRefineNow: true })), 'a reader who holds one').toContain('refine');
+    }
+  });
+
   it('defends against missing args', () => {
     const g = buildNextSteps();
-    expect(g.steps).toHaveLength(4);
+    // Save and map: the export and refine steps fail closed when the caller says nothing (N-136 point 2 (a)).
+    expect(g.steps).toHaveLength(2);
     expect(g.footer.id).toBe('another');
     // Default (no auth info) → anonymous framing.
     expect(stepById(g, 'save').label).toMatch(/free account/i);

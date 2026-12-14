@@ -64,7 +64,8 @@ export const ROWS = [
   ['RULED-7', 'D6', 'src/components/screen/DmScreen.jsx', 'to set the table: its dossier', "'Open a settlement from the Library.'"],
   ['RULED-7', 'D7', 'src/components/screen/DmScreen.jsx', "'What the table sees' : 'At a glance'", 'Player-safe</Badge>'],
   ['RULED-7', 'V2', 'src/components/settlements/SaveQuotaMeter.jsx', 'and keep them across sessions', 'to save up to {FREE_SAVE_LIMIT} settlements.'],
-  ['RULED-7', 'V5', 'src/components/settlements/SampleDashboard.jsx', 'Dismiss the library note', 'aria-label="Dismiss the note"'],
+  // V5's control left with the note it dismissed (the chair's N-136 point 2 (f)): no ruled line stands; the old one stays out.
+  ['RULED-7', 'V5', 'src/components/settlements/SampleDashboard.jsx', 'Dismiss the library note', null],
   ['RULED-7', 'V6', 'src/components/settlements/SampleDashboard.jsx', 'Or roll your own', 'Start from a sample\n'],
   ['RULED-7', 'V7', 'src/components/settlements/SampleDashboard.jsx', 'hand-picked seeds', "Three samples you can fork into {isAnon ? 'a draft' : 'your own saves'}."],
   // RULED-4 section 5 (the Account page's head, errors and Data), T-1, DS4.
@@ -103,7 +104,7 @@ export const ROWS = [
   ['RULED-7', 'L2', 'src/components/tableLedger/TableLedgerPanel.jsx', 'typed, bounded line the world', 'Record what happened at your table. Your own words are kept with each entry.'],
   ['RULED-7', 'L9', 'src/components/tableLedger/TableLedgerPanel.jsx', 'recorded, awaiting the world', '{tableEvents.length} to apply</span>'],
   ['RULED-7', 'L10', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Let the world feel it', 'onClick={commitTableEvents}>Apply them</Button>'],
-  ['RULED-4', 'DS4', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Never fed to the engine.', 'Kept verbatim on the receipt. Flavor only: the engine does not read it.'],
+  ['RULED-4', 'DS4', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Never fed to the engine.', 'Kept verbatim on the receipt. Flavor only.'],
   ['RULED-6', 'X2', 'src/components/account/AccountDataPrivacySection.jsx', 'They will become unassigned', "{confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}"],
   // The rows ruled by message: the privacy panel, Preferences, Profile, Support.
   ['BY-MESSAGE', 'P5', 'src/components/PrivacySettings.jsx', 'NPC secrets, and notes are never collected', 'Your own campaign text\n        and notes are not collected for this.'],

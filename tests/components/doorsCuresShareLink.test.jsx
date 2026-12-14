@@ -7,7 +7,8 @@
  * Guaranteed while the share maps door AND the share campaign door are closed: an address
  * under /gallery/<slug> whose settlement reads both miss (a campaign's party link, a plain
  * map's party link) makes no request for the share, and the page prints "This link is not
- * available. Shared maps and campaigns are under development." with no door panel drawn. A
+ * available. If it led to a shared map or campaign, those are under development." (the
+ * chair's N-136 point 2 (d)) with no door panel drawn. A
  * live settlement's party link still opens its dossier by its two reads.
  *
  * THE EDGE: the guarantee holds while BOTH share doors are closed. While either is open the
@@ -80,7 +81,7 @@ import { DOOR } from '../../src/lib/underDevelopment.js';
 
 const SLUG = 'k3v9q2xa7mzp';
 const WORDS = 'Under development';
-const NEW_LINE = 'This link is not available. Shared maps and campaigns are under development.';
+const NEW_LINE = 'This link is not available. If it led to a shared map or campaign, those are under development.';
 const OLD_LINE = 'This settlement is not available.';
 const SHARE_READ = 'get_unlisted_map';
 

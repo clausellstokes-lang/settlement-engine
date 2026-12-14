@@ -576,7 +576,8 @@ export default function GenerateWizard({ isMobile, onSignIn, onNavigate }) {
                 own sticky box (it must NOT be wrapped), so the seam is closed from
                 the dossier side. Holds on scroll (the sticky bar reserves its flow
                 box) and on mobile (the auto-hiding bar keeps its reserved space). */}
-            <div className="oc-arrival" style={{ maxWidth: PAGE_MAX, margin: '0 auto', marginTop: -16, width: '100%', willChange: 'transform' }}>
+            {/* No will-change here: it would frame every fixed layer the dossier opens (organic.css, THE ARRIVAL). */}
+            <div className="oc-arrival" style={{ maxWidth: PAGE_MAX, margin: '0 auto', marginTop: -16, width: '100%' }}>
               <OutputContainer hideHeader />
             </div>
           </Suspense>
