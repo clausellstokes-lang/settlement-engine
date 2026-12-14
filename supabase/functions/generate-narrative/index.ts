@@ -1812,7 +1812,7 @@ export async function handleGenerateNarrative(
             if (shouldRefundOnFailure('thesis')) await refund();
             const aiUsage = aggregateAiUsage(usageTelemetry);
             console.warn('[generate-narrative] ai_usage_failed', JSON.stringify(aiUsage));
-            send({ error: 'Thesis generation failed.', refunded: refundedFlag, aiUsage });
+            send({ error: 'The narrative could not be written. Try again.', refunded: refundedFlag, aiUsage });
             close();
             return;
           }

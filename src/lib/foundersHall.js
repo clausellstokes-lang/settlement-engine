@@ -354,7 +354,8 @@ export const HALL_LETTER_MAX = 1500;
 /**
  * THE PROMPTS (§5b), written in the covenant's register and framed around what
  * a founder IS, never what a founder GETS. Authored here so the letter surface
- * and its pins read the same words.
+ * and its pins read the same words. A prompt's `help` line is optional.
+ * @type {ReadonlyArray<Readonly<{ key: string, label: string, help?: string }>>}
  */
 export const HALL_LETTER_PROMPTS = Object.freeze([
   Object.freeze({
@@ -365,7 +366,6 @@ export const HALL_LETTER_PROMPTS = Object.freeze([
   Object.freeze({
     key: 'meaning',
     label: 'What would holding a chair mean to you?',
-    help: 'Write it as a letter. There is nothing to apply for and nothing to qualify on.',
   }),
 ]);
 

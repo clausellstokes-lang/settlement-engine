@@ -496,7 +496,7 @@ export function useGalleryPageState(routeSlug = null) {
     setActionNotice(null);
     try {
       await reportGalleryDossier(item.id, reason, body);
-      setActionNotice('Report sent to the moderation queue.');
+      setActionNotice('Report sent.');
       return true;
     } catch (err) {
       setActionError(err?.message || 'Report could not be sent.');

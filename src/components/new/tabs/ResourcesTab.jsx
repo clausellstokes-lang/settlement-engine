@@ -11,7 +11,8 @@ import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
 // town ('desert_salt', 'glass_sand', 'mountain_timber') and the processing names are
 // institution keys; both are PRINTS here, and nothing on this tab matches on them.
 import { resourceDisplayName, RESOURCE_DISPLAY_LABELS } from '../../../domain/display/resourceDisplayName.js';
-import { institutionDisplayName } from '../../../domain/display/institutionDisplayName.js';
+// NAMES BUILD 2, unit 2 (CN-4): "Needs" names each house through the door, handed the tab's settlement.
+import { institutionDisplayNameShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 // READER-R1 ruling 3: the gap rows the DM reads are the record-read lines, in the house voice.
 import { resourceGapLines, housesStillNeeded, exploitationGroupsShown } from '../../../domain/display/validationOnPage.js';
 import { FLUSH } from '../../../design/flush.js';
@@ -72,7 +73,7 @@ export function ResourceChainCard({ chain, stage, settlement = null, moved = fal
         ))}
       </div>
       {needs.length>0&&<div style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch['#5A3A10']}}>
-        Needs: {needs.map((n) => institutionDisplayName(n) || n).join(', ')}
+        Needs: {needs.map((n) => institutionDisplayNameShownIn(n, /** @type {never} */ (settlement)) || n).join(', ')}
       </div>}
       {!moved&&<DrawsOn deps={chain.dependsOn} mobile={mobile} />}
     </div>

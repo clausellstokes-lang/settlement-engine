@@ -24,7 +24,7 @@
  * on the screen and in print. Every sentence is a template over record names; the connective copy is the
  * owner's to veto (docs/chair/2026-11-09/OWNER-WORDS-DOSSIER-2026-11-09.md).
  */
-import { rulingChainOf } from '../dossier/powerStrata.js';
+import { rulingChainOf } from '../dossier/powerStrata.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { powerNameWithArticle, powerSentenceName } from './powerSentenceName.js';
 import { seatKeeperOf } from '../people/seatKeeper.js';
 import { drawDeclared, resolveDeclared } from '../facts/drawDeclared.js';
@@ -525,7 +525,7 @@ export function governanceAccountOf(settlement, opts = {}) {
   // STOP, 2026-11-09: 470 of the 1,000 lost theirs under the first reading). The fractured line
   // ("two … have stopped coming to meetings") and the unstressed baseline line are the ones the names
   // replace: they print only as the fallback, where no estranged power is named.
-  const vignette = text(s.powerStructure?.recentConflict);
+  const vignette = churchLineShown(text(s.powerStructure?.recentConflict), /** @type {never} */ (s)); // SOUTH ASIAN BUILD 1, U1
   const primary = typeof opts?.primaryStress === 'string' ? opts.primaryStress : (stressTypes[0] ?? null);
   const eventVignette = !!primary && primary !== 'politically_fractured';
   const fallback = estranged.length === 0 && blocs.names.length === 0 && !!vignette;

@@ -473,7 +473,7 @@ export async function handleAuthRecovery(
                 "You (or someone who answered your security question) asked to reset",
                 "your SettlementForge password.",
                 "",
-                "Open this link to choose a new password:",
+                "Open this link to choose a new password. It expires shortly:",
                 "",
                 `  ${actionLink}`,
                 "",

@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { crisisHookFor } from '../../../domain/crisis/crisisHooks.js';
 // THE STRESSORS DESK IS REACHED THROUGH ITS ONE CALLER (ARM 2), shared with the public prose
 // composer (SW-B7b): the reader owns the public branch and the conditions read.
@@ -355,7 +355,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           {/* A scene opening on a one-letter word ("A merchant…") loses the space after the raised
               initial, so it printed "Amerchant" (SW-3's diagnosis, ruled to SW-9 2026-11-09 02:18): the
               --lone modifier gives that initial a word-space (organic.css). The words are not touched. */}
-          <p className={/^[A-Za-z]\s/.test(r.arrivalScene)?'oc-dropcap-prose oc-dropcap-prose--lone':'oc-dropcap-prose'} data-testid="overview-place-arrival" style={{...serif,fontSize:proseFontSize(FS.lg,mobile),color:swatch.inkMag2,lineHeight:1.6,margin:0,fontStyle:'italic'}}>{r.arrivalScene}</p>
+          <p className={/^[A-Za-z]\s/.test(r.arrivalScene)?'oc-dropcap-prose oc-dropcap-prose--lone':'oc-dropcap-prose'} data-testid="overview-place-arrival" style={{...serif,fontSize:proseFontSize(FS.lg,mobile),color:swatch.inkMag2,lineHeight:1.6,margin:0,fontStyle:'italic'}}>{churchLineShown(r.arrivalScene, r)}</p>
         </div>
       )}
 

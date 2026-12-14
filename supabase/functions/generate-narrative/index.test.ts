@@ -252,7 +252,7 @@ scopedEnv.test('a thesis FAILURE refunds via the captured spend_id and does NOT 
 
   // The thesis call failed (no API key) → the stream emitted a refunded error line.
   const lines = body.trim().split('\n').map((l) => JSON.parse(l));
-  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('Thesis generation failed'));
+  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The narrative could not be written'));
   assertEquals(errLine !== undefined, true);
   assertEquals(errLine.refunded, true);
 
@@ -332,7 +332,7 @@ scopedEnv.test('a FIRST narrative claims the free run: claim_free_narrative call
   assertEquals(res.status, 200);          // streaming response opens; failure is in-band
   const body = await drain(res);
   const lines = body.trim().split('\n').map((l) => JSON.parse(l));
-  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('Thesis generation failed'));
+  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The narrative could not be written'));
   assertEquals(errLine !== undefined, true);
 
   // The free claim was made exactly once, in place of the spend.
@@ -365,7 +365,7 @@ scopedEnv.test('a SECOND narrative (free claim already used) FALLS THROUGH to th
   assertEquals(res.status, 200);
   const body = await drain(res);
   const lines = body.trim().split('\n').map((l) => JSON.parse(l));
-  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('Thesis generation failed'));
+  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The narrative could not be written'));
   assertEquals(errLine !== undefined, true);
   assertEquals(errLine.refunded, true);
 
@@ -515,7 +515,7 @@ scopedEnv.test('NO idempotency key behaves exactly as pre-119: claim_ai_request 
   assertEquals(res.status, 200);
   const body = await drain(res);
   const lines = body.trim().split('\n').map((l) => JSON.parse(l));
-  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('Thesis generation failed'));
+  const errLine = lines.find((l) => typeof l.error === 'string' && l.error.includes('The narrative could not be written'));
   assertEquals(errLine !== undefined, true);
   assertEquals(errLine.refunded, true);   // a real charge WAS refunded on the failure
 

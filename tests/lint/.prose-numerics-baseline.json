@@ -321,7 +321,7 @@
     "path": "src/components/new/npcComponents.jsx",
     "line": 173,
     "category": "floatInterpolation",
-    "snippet": "{rel.tension}"
+    "snippet": "{churchLineShown(rel.tension, settlement)}"
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",

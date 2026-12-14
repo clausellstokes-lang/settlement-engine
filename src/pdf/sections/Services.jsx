@@ -24,7 +24,7 @@ import { type, palette, space, pt } from '../theme.js';
 import { humanize, label, plural, stripZwnj } from '../lib/format.js';
 import { tokenCase } from '../../domain/display/labelCase.js';
 import { StateProse } from '../primitives/StateProse.jsx';
-import { institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
+import { institutionHouseLabel, institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a pill's house through the door
 import { chainHousesOf, chainSourceOf } from '../../domain/display/chainHouses.js';
 // RS-14: the card titles read the one label map the screen and the absences callout read.
 import { serviceLabel } from '../../domain/display/servicesDisplay.js';
@@ -216,7 +216,7 @@ function CategoryCard({ cat, town }) {
                   marginRight: 4, marginBottom: 2,
                 }}
               >
-                <Text style={{ ...type.pill, fontSize: pt['8.5'], color: palette.gold }}>{svcLabel(svc)}</Text>
+                <Text style={{ ...type.pill, fontSize: pt['8.5'], color: palette.gold }}>{svcLabel(svc, town)}</Text>
                 <Text style={{ fontSize: pt['8'], color: palette.gold, marginLeft: 3 }}>*</Text>
               </View>
             );
@@ -224,7 +224,7 @@ function CategoryCard({ cat, town }) {
           return (
             <Pill key={`svc-${cat.key}-${i}`} tone={tone}>
               {/* AR-14: after the door word, the venture's mark the page gives the row, in its words */}
-              {((word) => (word ? `${svcLabel(svc)} (${word})` : svcLabel(svc)))([svc && typeof svc === 'object' ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)].filter(Boolean).join(', ') || null)}
+              {((word) => (word ? `${svcLabel(svc, town)} (${word})` : svcLabel(svc, town)))([svc && typeof svc === 'object' ? stoppedWordOnPage(town, 'service', svc) : null, ventureMarkOnPill(town, svc)].filter(Boolean).join(', ') || null)}
             </Pill>
           );
         })}
@@ -313,7 +313,7 @@ function normalizeServiceList(raw) {
   return [];
 }
 
-function svcLabel(svc) {
+function svcLabel(svc, town = null) { // NAMES BUILD 6 (CN-4): handed the chapter's town; a service's own name is no house's (N-45 point 5)
   if (!svc) return '';
   // §934.13 — every arm goes through the label seam. `humanize` returns any string
   // containing whitespace unchanged, so it composes with the seam's authored case
@@ -322,7 +322,7 @@ function svcLabel(svc) {
   // range, household range, gate or condition).
   if (typeof svc === 'string') return humanize(institutionHouseLabel(svc));
   return humanize(institutionHouseLabel(svc)) ||
-         (svc.institution ? humanize(institutionHouseLabel(svc.institution)) : '');
+         (svc.institution ? humanize(institutionHouseLabelShownIn(svc.institution, town)) : '');
 }
 
 export default Services;

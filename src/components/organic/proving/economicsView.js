@@ -44,7 +44,7 @@ import { setsWithMarkedHousesWorse } from '../../../domain/display/crisisStopped
 import { computeChainSets } from '../../new/tabHelpers.js';
 import { chainCardUnderSiege, flowCrisisMarks, serviceCardShown } from '../../../domain/display/economicsCrisisMarks.js';
 import { tradePillWord } from '../../../domain/display/tradePillWord.js';
-import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js';
+import { orderByGroup, orderByName } from '../../../design/organic/lookOrder.js'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the druid's channel word by culture
 
 /** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
 export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/EconomicsTab.jsx', 'src/components/new/tabs/EconomicsGlance.jsx']);
@@ -96,7 +96,7 @@ function storesHeld(s) { const m = storesMonthsOf(s); return typeof m === 'numbe
 export function foodSentenceOf(s, eco, fb, fbal, foodBar, foodDeficit, foodSurplus) {
   const name = s?.name || 'This place';
   const carriers = foodCarriersShown(carriersOf(s, eco), s?.economicViability?.metrics?.foodBalance?.importChannel);
-  const magic = fb.magicFoodOffset > 0 ? ` ${foodBar.magicChannel.charAt(0).toUpperCase()}${foodBar.magicChannel.slice(1)} provision makes up ${shareWords(fb.magicFoodOffset / Math.max(1, fb.dailyNeed), GROWN_BANDS, 'nearly all')} of what it needs.` : '';
+  const channel = String(churchLineShown(foodBar.magicChannel, s)); const magic = fb.magicFoodOffset > 0 ? ` ${channel.charAt(0).toUpperCase()}${channel.slice(1)} provision makes up ${shareWords(fb.magicFoodOffset / Math.max(1, fb.dailyNeed), GROWN_BANDS, 'nearly all')} of what it needs.` : '';
   if (!foodDeficit) {
     if (!foodSurplus) return `What is grown here${fb.importCoverage > 0 && carriers ? ' and brought in' : ''} covers each day's food${Math.round(Number(eco?.foodSecurity?.foodRecord?.storageMonths)) >= 3 ? '.' : ', with nothing to spare against a bad year.'}`;
     const over = fb.surplus / Math.max(1, fb.dailyNeed);
@@ -246,7 +246,7 @@ export function economicsViewOf({ settlement: s, economicState, offerAudience })
       // the unit once in the account's head ("lbs/day", FOOD_UNIT), bare figures, no "+"; the same labels, figures and order.
       { name: 'Production', figure: formatCount(fb.dailyProduction) },
       ...(fb.importCoverage > 0 ? [{ figure: formatCount(fb.importCoverage), name: 'Imported' }] : []),
-      ...(fb.magicFoodOffset > 0 ? [{ figure: formatCount(fb.magicFoodOffset), name: upperFirst(`by ${foodBar.magicChannel} provision`) }] : []),
+      ...(fb.magicFoodOffset > 0 ? [{ figure: formatCount(fb.magicFoodOffset), name: upperFirst(`by ${churchLineShown(foodBar.magicChannel, s)} provision`) }] : []),
       { name: 'Need', figure: formatCount(fb.dailyNeed), need: true },
       ...(fb.deficit > 0 ? [{ name: 'Short', figure: formatCount(fb.deficit) }] : []),
     ],

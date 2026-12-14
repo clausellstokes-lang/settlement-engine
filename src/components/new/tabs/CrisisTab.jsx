@@ -105,7 +105,7 @@ function CastEditor({ section, roster, onDone, onRevert, onClose }) {
 }
 
 /** One crisis: the event, the cast, the stakes, the levers, what is seen first, the escalation. */
-export function CrisisSection({ section, canAuthor = false, roster = [] }) {
+export function CrisisSection({ section, canAuthor = false, roster = [], settlement = null }) {
   const mobile = useIsMobile();
   const { ref } = useEntityFocus(section.id);
   const editMode = useStore((s) => s.editMode);
@@ -128,7 +128,7 @@ export function CrisisSection({ section, canAuthor = false, roster = [] }) {
         {section.cast.map((r, i) => (
           <p key={`${r.role}-${r.id}-${i}`} data-testid="crisis-cast-row" data-role={r.role} style={prose}>
             <span style={{ fontWeight: 800, color: MARK.ink }}>{r.roleLabel}: </span>
-            <EntityLink id={r.doorId} type={r.kind} fallback={r.name} style={door} />
+            <EntityLink id={r.doorId} type={r.kind} fallback={r.name} style={door} record={settlement} />
             <span style={{ color: FAINT }}> · {r.reason}</span>
           </p>
         ))}
@@ -167,7 +167,7 @@ export function CrisisSection({ section, canAuthor = false, roster = [] }) {
       <Heading>{CRISIS_PAGE_COPY.levers}</Heading>
       {section.levers.map((l) => (
         <p key={l.institution} data-testid="crisis-lever" style={prose}>
-          <EntityLink id={l.doorId} type="institution" fallback={l.institution} style={door} />
+          <EntityLink id={l.doorId} type="institution" fallback={l.institution} style={door} record={settlement} />
           {l.holderName && <><span style={{ color: FAINT }}> · held by </span><EntityLink id={l.holderDoorId || ''} type="npc" fallback={l.holderName} style={door} /></>}
         </p>
       ))}
@@ -194,7 +194,7 @@ export default function CrisisTab({ settlement, canAuthor = false }) {
   return (
     <div style={{ ...FLUSH_PAGE, background: MARK.ground }} data-testid="crisis-tab">
       <div style={FLUSH_STACK}>
-        {sections.map((section) => <CrisisSection key={section.id} section={section} canAuthor={canAuthor} roster={roster} />)}
+        {sections.map((section) => <CrisisSection key={section.id} section={section} canAuthor={canAuthor} roster={roster} settlement={settlement} />)}
       </div>
     </div>
   );

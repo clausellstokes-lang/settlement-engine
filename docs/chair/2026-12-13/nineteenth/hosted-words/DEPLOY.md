@@ -41,3 +41,13 @@ what was found, what was sent and what failed. A warning counts as sent only whe
 A deletion request waits out its grace period (7 days unless the stored config says otherwise). Until it is taken,
 setting that request's `status` to `cancelled` in `deletion_requests` leaves it alone: the nightly deletion takes only
 requests whose status is `requested`. Once taken (status `processing`), it is no longer cancelled this way.
+
+## PLAIN REST 2, the hosted leftovers (names only; nothing deployed by the seat)
+
+- `ai-analyst`, `interview`, `parley` (the sentence where the record holds no answer: `ai-analyst/analystCore.ts`,
+  `interview/interviewCore.ts`; `parley` re-exports the analyst's constant)
+- `generate-narrative` (its error when the narrative is not written)
+- `auth-recovery` (the reset mail's line on the link's lapse, put back)
+- every function that imports `ai-analyst/analystCore.ts`, directly or through `_shared/constructCore.ts` or
+  `_shared/promptEfficiency.ts`, carries the changed module: `construct-realm`, `construct-settlement`,
+  `custom-content`, `interpret-session`, `surveyor-autonomy`, `surveyor-byok`

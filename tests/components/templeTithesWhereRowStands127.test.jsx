@@ -36,6 +36,10 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 
 const LABEL = 'Temple Tithes & Rents';
+/** SOUTH ASIAN BUILD 2, U1b (E-157 point 3, signed): the town is Arabic-inspired, one of the five cultures that are not
+ * European, so the tab prints the culture's words for the same label, as U1's table prints them there
+ * (`churchLinesElsewhere.js`); the seam's label and the journal's stand as written. */
+const TAB_LABEL = 'Temple Offerings & Rents';
 const LABEL_MD = esc(LABEL); // the journal is Foundry markdown: its "&" is written "&amp;" (renders as "&")
 const RENTS = { source: 'Church Tithes & Rents', percentage: 14, desc: 'Mandatory tithes plus rent income dominating the local economy.' };
 const PLAIN = { source: 'Church Tithes', percentage: 11, desc: 'Tithes, offerings, and fees collected by resident clergy.' };
@@ -72,7 +76,7 @@ describe('127-6: "Temple Tithes & Rents" prints only where the income row stands
 
   test('with the row: the tab and the journal print the label (and never the key)', () => {
     const t = withTithes(town, [RENTS]);
-    expect(tabText(t)).toContain(LABEL);
+    expect(tabText(t)).toContain(TAB_LABEL);
     expect(journalText(t)).toContain(LABEL_MD);
     expect(tabText(t)).not.toContain('Church Tithes'); // anchored: the line two above reads LABEL in this same tab, so the tab is live
   });
@@ -80,12 +84,12 @@ describe('127-6: "Temple Tithes & Rents" prints only where the income row stands
   test('without the row (the plain tithe row only, or no tithe row): the label prints nowhere', () => {
     for (const [name, t] of /** @type {const} */ ([['plain row only', withTithes(town, [PLAIN])], ['no tithe row', withTithes(town, [])]])) {
       const other = incomeDisplayName((t.economicState.incomeSources || []).find((/** @type {any} */ s) => !/Tithes/.test(String(s?.source))));
-      expectAbsentWithAnchor(tabText(t), LABEL, other, `${name}: the tab`); // the anchor: another income row of the same tab
+      expectAbsentWithAnchor(tabText(t), TAB_LABEL, other, `${name}: the tab`); // the anchor: another income row of the same tab
       expect(journalText(t), `${name}: the journal`).not.toContain(LABEL_MD); // anchored: journalText asserts this same text prints its "## Income" section
       expect(journalText(t), `${name}: the journal, raw`).not.toContain(LABEL); // anchored: journalText asserts this same text prints its "## Income" section
     }
     // the control: the plain row prints its own label
-    expect(tabText(withTithes(town, [PLAIN]))).toContain('Temple Tithes');
+    expect(tabText(withTithes(town, [PLAIN]))).toContain('Temple Offerings');
   });
 
   test('the literal stands in src only in the seam\'s map (every print reaches it through the seam)', () => {
