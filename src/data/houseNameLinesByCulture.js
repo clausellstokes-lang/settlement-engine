@@ -150,6 +150,14 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bEach congregation buries its own, and the sexton keeps\b/g, 'Each congregation burns its own, and the keeper of the ground keeps'),
     twin(/\bGuilds buy plots together so their members lie among their trade\./g, 'Guilds buy memorial places together so their members are remembered among their trade.'),
     twin(/\bwho work the burial ground\./g, 'who work the burning ground.'),
+    // Graveyard
+    twin(/\bHallowed ground about the church\./g, 'Hallowed burning ground.'),
+    twin(/\bConsecrated earth ringing the church\./g, 'Consecrated earth about the pyre-place.'),
+    twin(/\bPrepare and inter the dead\. Religious rites included where applicable\./g, 'Prepare and burn the dead. Religious rites included where applicable.'),
+    twin(/\bGrave markers and carved memorial stones\./g, 'Carved memorial stones.'),
+    twin(/\bOngoing care of family plots\. Purchased in advance\./g, 'Ongoing care of a family\'s memorial place. Purchased in advance.'),
+    twin(/\bto close it\./g, 'to lead the rite at the pyre.'),
+    twin(/\bThe ground nearest the wall is spoken for generations ahead, and everyone here can say who holds it\./g, 'The memorial places nearest the wall are spoken for generations ahead, and everyone here can say who holds them.'),
     // Burial ground; Graveyard; Parish burial grounds; Burial grounds and charnel house; Cemetery network
     twin(/^Burial$/g, 'Funeral rites'),
     // Burial ground; Graveyard

@@ -182,7 +182,7 @@ export const HOUSE_NAME_CELLS = Object.freeze({
   'Parish churches (10-30)': Object.freeze({ east_asian: R('Temples'), south_asian: R('Temples'), arabic: R('Prayer halls'), mesoamerican: R('Temples'), steppe: R('Houses of worship'), latin: R('Temples'), greek: R('Temples'), norse: R('Temples'), celtic: R('Sacred enclosures'), germanic: N('Parish churches'), slavic: R('Houses of worship') }),
   'Parish churches (50-100+)': Object.freeze({ east_asian: R('Temples'), south_asian: R('Temples'), arabic: R('Prayer halls'), mesoamerican: R('Temples'), steppe: R('Houses of worship'), latin: R('Temples'), greek: R('Temples'), norse: R('Temples'), celtic: R('Sacred enclosures'), germanic: N('Parish churches'), slavic: R('Houses of worship') }),
   'Burial ground': Object.freeze({ east_asian: R('Burial ground'), south_asian: R('Cremation ground'), arabic: R('Burial ground'), mesoamerican: R('Burial ground'), steppe: R('Burial ground'), latin: S, greek: S, norse: S, celtic: S, germanic: S, slavic: S }),
-  'Graveyard': Object.freeze({ east_asian: R('Graveyard'), south_asian: R('Cremation ground'), arabic: R('Graveyard'), mesoamerican: R('Graveyard'), steppe: R('Burial mounds'), latin: S, greek: S, norse: N('Burial mounds'), celtic: N('Burial mounds'), germanic: N('Churchyard'), slavic: S }),
+  'Graveyard': Object.freeze({ east_asian: R('Graveyard'), south_asian: R('Burning ground'), arabic: R('Graveyard'), mesoamerican: R('Graveyard'), steppe: R('Burial mounds'), latin: S, greek: S, norse: N('Burial mounds'), celtic: N('Burial mounds'), germanic: N('Churchyard'), slavic: S }),
   'Parish burial grounds': Object.freeze({ east_asian: R('Burial grounds'), south_asian: R('Cremation grounds'), arabic: R('Burial grounds'), mesoamerican: R('Burial grounds'), steppe: R('Burial mounds'), latin: S, greek: S, norse: N('Grave fields'), celtic: N('Kin burial grounds'), germanic: N('Churchyards'), slavic: S }),
   'Burial grounds and charnel house': Object.freeze({ east_asian: R('Great burial grounds'), south_asian: R('Great cremation grounds'), arabic: R('Great burial grounds'), mesoamerican: R('Great burial grounds'), steppe: R('Great burial grounds'), latin: R('Great burial grounds'), greek: R('Great burial grounds'), norse: R('Great burial grounds'), celtic: R('Great burial grounds'), germanic: R('Burial grounds and charnel house'), slavic: R('Burial grounds and charnel house') }),
   'Cemetery network': Object.freeze({ east_asian: R('Cemetery network'), south_asian: R('Cremation and burial grounds'), arabic: R('Cemetery network'), mesoamerican: R('Cemetery network'), steppe: R('Cemetery network'), latin: S, greek: S, norse: S, celtic: S, germanic: S, slavic: S }),
@@ -408,7 +408,6 @@ export const WAITING = Object.freeze({
   south_asian: Object.freeze({
     'Alehouse': LINES,
     'Ale house': LINES,
-    'Graveyard': CREMATION,
     'Burial grounds and charnel house': CREMATION,
     'Market square': LINES,
     'Multiple market squares': LINES,
@@ -531,6 +530,7 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Parish churches (2-5)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
     'Parish churches (50-100+)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
     'Burial ground': /\b(burial|buried|graves?|inter)\b/i, // the cremation rungs, N-125 point 2
+    'Graveyard': /\b(burial|graves?|inter|church)\b/i, // the cremation rungs, N-125 point 2
     'Parish burial grounds': /\b(burial|buries|buried|sexton|interment)\b/i, // the cremation rungs, N-125 point 2
     'Cemetery network': /^Burial\b/, // the cremation rungs, N-125 point 2
   }),
