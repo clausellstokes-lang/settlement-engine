@@ -140,8 +140,8 @@ Seated by the chair's message (N-100 point 7, N-101 point 1); start file `prompt
 |---|---|---|
 | 1 | the base | DONE, sent 00:06 UTC |
 | 2 | the machinery's words inside a town's content | DONE: the twenty sorts pushed `5365c8c52` (sent 00:41 UTC); the whole table by sort and place and the mixed surfaces' split (`census-mixed-split.tsv`: 6,520 of 34,234 rows printed in a town) pushed with this line |
-| 3 | the unsure rows marked APP or TOWN | DONE: all 2,087 UNSURE rows on the app's own surfaces marked (\`unsure-marks.mjs\`, \`unsure-marks.tsv\`, \`unsure-marks.md\`): APP 1,821, TOWN 265, DEV 1; LEFT UNSURE: 0 in every file. By rule 1,867 (the towns' print 62, the town's files 146, the copy keys 154, the server 141, the app's surfaces 930, read by file 582 with each file's first row read), by hand 72 |
-| 4 | one word for one thing (a proposal) | NOT BEGUN |
+| 3 | the unsure rows marked APP or TOWN | DONE: all 2,087 UNSURE rows on the app's own surfaces marked (\`unsure-marks.mjs\`, \`unsure-marks.tsv\`, \`unsure-marks.md\`): APP 1,821, TOWN 265, DEV 1; LEFT UNSURE: 0 in every file. By rule 2,015 (the towns' print 62, the town's files 146, the copy keys 154, the server 141, the app's surfaces 930, read by file 582 with each file's first row read), by hand 72 |
+| 4 | one word for one thing (a proposal) | DONE: \`ONE-WORD.md\` (the owner's to see), \`one-word.mjs\`, \`one-word.tsv\`, \`one-word-counts.md\`: eight things, one word each; 451 rows would move by rule (199 of them the machinery's, which N-90 already moves) |
 | 5 | the guard, designed and measured | NOT BEGUN |
 | 6 | what the rendered check did not reach | NOT BEGUN |
 | 7 | the close | NOT BEGUN |
