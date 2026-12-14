@@ -138,13 +138,13 @@ export function HistoryEventCard({evt, h, isExp, onToggle}) {
           <div style={{flex:1,minWidth:120}}>
             <div style={{display:'flex',alignItems:'baseline',gap:6,flexWrap:'wrap',marginBottom:2}}>
               <span style={{...serif,fontSize: FS['14'],fontWeight:600,color:swatch.inkMag}}>{evtName}</span>
-              {evtName!==typeLabel&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),fontWeight:700,color:ec.color}}>{typeLabel}</span>}
+              {!String(evtName||'').toLowerCase().includes(String(typeLabel||'').toLowerCase())&&<span style={{fontSize:chromeFontSize(FS.xs, mobile),fontWeight:700,color:ec.color}}>{typeLabel}</span>}
               {sev&&<span style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:700,color:SEV_COLORS[sev]||'#6b5340',background:`${SEV_COLORS[sev]||'#6b5340'}15`,padding:'0 5px'}}>{sev}</span>}
             </div>
             <p style={{fontSize:proseFontSize(FS.md, mobile),color:swatch.inkMag,lineHeight:1.45,margin:0}}><MentionText text={desc} selfId={evtId}/></p>
           </div>
           <div style={{flexShrink:0,textAlign:'right'}}>
-            <div style={{fontSize:FS.sm,fontWeight:700,color:yrsColor}}>{evt.yearsAgo}y ago</div>
+            <div style={{fontSize:FS.sm,fontWeight:700,color:yrsColor}}>{yearsAgoWords(evt.yearsAgo)}</div>
             <div style={{fontSize:chromeFontSize(FS.micro, mobile),color:yrsColor,marginTop:1}}>{yrsLabel}</div>
           </div>
           {evt.lastingEffects?.length>0&&<span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED,flexShrink:0,paddingTop:2}}>{isExp?'▲':'▼'}</span>}
@@ -223,7 +223,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
             return positioned.map(te => (
               <div key={te.i}>
                 {/* Dot */}
-                <div title={`${te.ec.label} - ${te.yearsAgo}y ago${te.open?' · still relevant today':''}`}
+                <div title={`${te.ec.label}, ${yearsAgoWords(te.yearsAgo)}${te.open?', still relevant today':''}`}
                   style={{position:'absolute',left:`${te.pct}%`,top:'50%',
                     transform:'translate(-50%,-50%)',
                     width:te.open?14:10,height:te.open?14:10,
@@ -336,3 +336,5 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
 export default React.memo(HistoryTab);
 import { tensionDescriptionShown } from '../../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
 import { printRecordOf } from '../../../domain/display/printRecord.js'; // S-E-4: one gate on every surface; at the end of the file, so no cited line moves
+// Sort 6 (N-105 point 5): a span of years in words, "13 years ago", "1 year ago"; at the end of the file, so no cited line moves.
+function yearsAgoWords(n) { return `${n} ${Number(n) === 1 ? 'year' : 'years'} ago`; }

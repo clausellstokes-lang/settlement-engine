@@ -127,7 +127,7 @@ export function CrisisSection({ section, canAuthor = false, roster = [] }) {
       <div data-testid="crisis-cast">
         {section.cast.map((r, i) => (
           <p key={`${r.role}-${r.id}-${i}`} data-testid="crisis-cast-row" data-role={r.role} style={prose}>
-            <span style={{ fontWeight: 800, color: MARK.ink }}>{r.roleLabel}: </span>
+            <span style={{ fontWeight: 800, color: MARK.ink }}>{capFirst(r.roleLabel)}: </span>
             <EntityLink id={r.doorId} type={r.kind} fallback={r.name} style={door} />
             <span style={{ color: FAINT }}> · {r.reason}</span>
           </p>
@@ -135,7 +135,7 @@ export function CrisisSection({ section, canAuthor = false, roster = [] }) {
         {section.cast.length === 0 && <p style={{ ...prose, fontStyle: 'italic' }}>{CRISIS_PAGE_COPY.nobody}</p>}
         {!section.edited && section.absent.map((a, i) => (
           <p key={`absent-${a.role}-${i}`} data-testid="crisis-cast-absent" style={{ ...prose, color: FAINT }}>
-            <span style={{ fontWeight: 800, color: MARK.muted }}>{a.roleLabel}: </span>{a.reason}
+            <span style={{ fontWeight: 800, color: MARK.muted }}>{capFirst(a.roleLabel)}: </span>{a.reason}
           </p>
         ))}
         {(section.edited || mayEdit) && (
@@ -160,7 +160,7 @@ export function CrisisSection({ section, canAuthor = false, roster = [] }) {
         <p key={k.factionId} data-testid="crisis-stake" style={prose}>
           <EntityLink id={k.doorId} type="faction" fallback={powerSentenceName(k.factionId)} verbatim={powerSentenceName(k.factionId) !== k.factionId} style={door} />
           <span style={{ fontWeight: 800, color: MARK.ink }}> {CRISIS_PAGE_COPY.stake[k.stake]}</span>
-          <span style={{ color: FAINT }}> · {k.reason}</span>
+          <span style={{ color: FAINT }}>: {k.reason}</span>
         </p>
       ))}
 
@@ -199,3 +199,5 @@ export default function CrisisTab({ settlement, canAuthor = false }) {
     </div>
   );
 }
+// Sort 3 (N-105 point 5): a role row opens with a capital, as a label with its value; at the end of the file, so no cited line moves.
+function capFirst(w) { return typeof w === 'string' && w ? w.charAt(0).toUpperCase() + w.slice(1) : w; }

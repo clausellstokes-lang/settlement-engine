@@ -362,7 +362,7 @@ function FaithTeaser({ lines, hint = null, publicDossier, showUpsell }) {
 /**
  * @param {{ settlement: any, publicDossier?: boolean, playerView?: boolean }} props
  */
-export default function FaithSection({ settlement, publicDossier = false, playerView = false }) {
+export default function FaithSection({ settlement, publicDossier = false, playerView: _playerView = false }) {
   const tier = useStore((s) => s.auth?.tier);
   const elevated = useStore((s) => (typeof s.isElevated === 'function' ? s.isElevated() : false));
   const isPremium = tier === 'premium' || elevated;
@@ -373,8 +373,8 @@ export default function FaithSection({ settlement, publicDossier = false, player
   if (model.hasEmbed) return <ActiveFaith model={model} />;
   // TEASER — no embeds: the faith line (names NO deity) for every owner; the upsell apart,
   // only for the viewer who does not hold what it sells.
-  // The DM's hint is a note to the owner: a shared page and the player view never print it (the chair's
-  // 23:2x ruling at the merge's point 22). The print position `faith.hint` (the DM's PDF) keeps it.
-  const ownersView = !publicDossier && !playerView;
-  return <FaithTeaser lines={model.line || []} hint={ownersView ? model.hint : null} publicDossier={publicDossier} showUpsell={!isPremium} />;
+  // The DM's hint (that the god and the house's name are theirs to set) speaks to the reader, so no view of the page
+  // prints it (sort 8, N-105 point 5; setting a god stands behind the custom content door, so the Guide gains nothing).
+  // The print position `faith.hint` (the DM's PDF) keeps it.
+  return <FaithTeaser lines={model.line || []} publicDossier={publicDossier} showUpsell={!isPremium} />;
 }

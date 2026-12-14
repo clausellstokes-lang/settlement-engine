@@ -113,7 +113,7 @@ function overviewPage(vm, { historyPrinted = true } = {}) {
     lede(overviewHeadline(o, id)),
     '',
     kv('Tier', id.tier),
-    kv('Population', id.population),
+    kv('Population', id.population != null ? formatCount(id.population) : id.population),
     kv('Dominant race', id.dominantRace),
     kv('Terrain', id.terrain),
     kv('Government', id.governmentType),
@@ -214,7 +214,7 @@ function npcQuickRefPage(vm) {
 
 function notableNpcPage(n) {
   return md(
-    kv('Role', n.title),
+    kv('Role', typeof n.title === 'string' && n.title ? n.title.charAt(0).toUpperCase() + n.title.slice(1) : n.title), // Sort 3 (N-105 point 5): the trade opens with a capital
     kv('Race', n.race),
     kv('Member of', n.factionLabel),
     kv('House', n.house ? institutionHouseLabel(n.house) : n.house),
@@ -639,3 +639,4 @@ function nearbyResourceName(x) {
 import { RESOURCE_DISPLAY_LABELS } from '../domain/display/resourceDisplayName.js';
 import { resourceKeysInLine } from '../domain/display/resourceKeysInLine.js'; // PDF-CURE AR-25a
 import { incomeDisplayName } from '../domain/display/incomeDisplayName.js'; // CULTURE-TRUE 127 (C2): an income row prints its label, the key stays
+import { formatCount } from '../domain/formatNumber.js'; // Sort 20 (N-105 point 5): the population through the app's own number format, as the header and the PDF print it; at the end of the file, so no cited line moves

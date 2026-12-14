@@ -87,3 +87,22 @@ commit.
   the players' view or a shared page: read in the code. They stand.
 - "Roughly N from marching." is the town's own content. It stands.
 - "A new figure rises to fill the vacuum left by (name)." is the town's own voice. It stands.
+
+## UNIT 3: THE FORM'S MARKS (part B), each shown as the measure's towns print it
+
+| sort | where | old | new |
+|---|---|---|---|
+| 3 | Crisis tab, a role row | instigator: an outside hand, unnamed / collaborates: no power gains | Instigator: an outside hand, unnamed / Collaborates: no power gains |
+| 3 | the Foundry export, a person's page | Role: the miller | Role: The miller |
+| 4 | Crisis tab, a power's stake | Religious Authorities loses · its own people feel the crisis first | Religious Authorities loses: its own people feel the crisis first |
+| 4 | Power tab, under "who runs", a boost (and its new-look twin) | Merchant Guilds · a little stronger than its own members make it | Merchant Guilds, a little stronger than its own members make it |
+| 6 | History tab, an event's age | 13y ago / 1y ago | 13 years ago / 1 year ago |
+| 6 | History tab, a dot's tooltip on the timeline | Disaster - 13y ago · still relevant today | Disaster, 13 years ago, still relevant today |
+| 8 | Faith tab, under the faith's line (every view of the page) | The faith's god and the name of its house of worship are yours to set. | (gone from the page; the DM's PDF keeps it; nothing added to the Guide, since setting a god stands behind the closed custom content page) |
+| 11 | Power tab, a power's row (and its new-look twin) | 100 | Power 100 |
+| 12 | an institution's card, "Processes" | Grain → bread, Grapes → aged wine, Livestock → leather goods | Grain into bread, Grapes into aged wine, Livestock into leather goods |
+| 14 | an institution's card, a chip beside its head | SERVICES Services offered | Services offered |
+| 14 | History tab, the type beside an event's name | The Occupation Occupation | The Occupation |
+| 15 | Power tab, a power's member line (and its new-look twin) | ↳ 1 member · first Felix Brauer | ↳ 1 member · Felix Brauer, first in standing |
+| 16 | an institution's card, a list cut short | ..., Livestock → leather goods, +2 more | ..., Livestock into leather goods, and two more |
+| 20 | the Foundry export, Overview | Population: 21400 | Population: 21,400 |
