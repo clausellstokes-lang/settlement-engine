@@ -1667,3 +1667,43 @@ STATE. Read the remote against the head before anything.
    twin as stuck; for the Norse-inspired the church's houses take the gate's church words, as the Latin-inspired's
    `LINE_OLD_WORDS` has them.
 4. Then BUILD 7's RESUME PLAN items 3 and 4 (units 6 to 8: the five's twins, the goal's site, the plain column).
+
+# NAMES ROWS BUILD 10: STATE (carried on from NAMES ROWS BUILD 9 above)
+
+- **Seat:** NAMES ROWS BUILD 10, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the
+  one writer of `lane/names-rows-2026-12-13` from `f8511c1264fc`. Seated on BUILD 9's start file
+  (`prompts/START-NAMES-ROWS-BUILD-9.txt` on the record at `ac6412a944ea`, its sha256 `0f1d7593...8e85` matched), with the
+  chair's order typed after point 10 of the seating message, newer than the start file: (i) the base; (ii) THE CURTAILED
+  CASE RE-AIMED, SIGNED BY THE CHAIR; (iii) the Norse-inspired rows; (iv) a short measure of the surfaces outside the
+  dossier's tabs, no build; (v) the Latin-inspired printer; (vi) the close. COMMON-NINETEENTH, this STATE (BUILD 9's
+  sections and RESUME PLAN) and N-138 read.
+
+## STEP 1, THE BASE (11:47 to 11:51 UTC)
+
+The lane read by name: `f8511c1264fc` letter for letter; the checkout unshallowed; `npm ci` exit 0. The base figures are
+BUILD 9's close (N-96 (d)).
+
+## UNIT 1, THE CURTAILED CASE RE-AIMED (the chair's signing at seating; N-138 point 5)
+
+`tests/components/bar3ServicesRows.test.jsx`, the case CURTAILED alone: the Institutions tab's expected line is read as the
+town prints it, by the tab's own reading through the door (`institutionDescription(inst, town, { audience: 'owner' })`, which
+is the call the tab makes); the PDF's and the Journal's expectations stand as they were (the stored line). Nothing of the
+product moves. RED BEFORE, by name: 1 of 1 (`r2r-metropolis-14`, the Cemetery network: the tab does not print "Curtailed by
+the siege. Burial has left the walls entirely: ..."). GREEN AFTER: the file 8 of 8.
+
+## FOR THE JOINER (NAMES ROWS BUILD 10)
+
+Since `f8511c1264fc`: `tests/components/bar3ServicesRows.test.jsx` (the case CURTAILED re-aimed, signed by the chair; the
+join's red of N-138 point 5 is cured by it).
+
+## RESUME PLAN (NAMES ROWS BUILD 10, current at every push; a successor on any account starts here alone)
+
+1. As BUILD 9's RESUME PLAN item 1, with this seat's sections read too. Unit 1 (the curtailed case) is BUILT.
+2. THE NORSE-INSPIRED, as BUILD 9's RESUME PLAN item 3 words it (its trap included). THE CELTIC-INSPIRED IS NOT THIS LANE'S:
+   the second lane builds it (the chair's order at BUILD 10's seating).
+3. A SHORT MEASURE, NO BUILD, after the Norse-inspired is pushed: for each surface that prints a house outside the dossier's
+   tabs (each section of the printed dossier that names a house or prints its line, the journal the module export writes,
+   the players' page), one row: does the house's NAME go through the door, does its LINE. Sent to the chair. A surface
+   that prints the door's name beside the stored line is a finding; its line follows the door (red first), built if the
+   line allows. A surface plain in both halves is named, not built.
+4. The Latin-inspired printer and its line of books (N-43 point 9 (b)), if the line allows.
