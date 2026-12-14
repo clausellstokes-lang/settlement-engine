@@ -11,7 +11,8 @@ matched at seating). Lane `lane/names-pair-2026-12-14`, cut at the joined tree's
 |---|---|---|
 | 1 | THE BASE, measured (below) | no commit |
 | 2 | THE THREE TITLES LEAVE THE PLAIN TABLE | `77398bb33d` |
-| 3 | THE CULTURE'S OWN TITLE OF AN OFFICE, and the latent cells | the commit that carries this line |
+| 3 | THE CULTURE'S OWN TITLE OF AN OFFICE, and the latent cells | `49ee91bec6` |
+| 4 (part A) | THE DOOR KNOWS ITS FACE: the door and its three faces, red first, one plant a face; NO CALLER WIRED YET | the commit that carries this line |
 
 ## UNIT 1: THE BASE (at `388a09122bca`)
 
@@ -111,6 +112,30 @@ Assembly") are a government's names, not an office's title: no cell of this file
 
 The named files (the 22, `seatTransfer`, the four naming files): the same 7 reds as the base, case for case.
 
+## UNIT 4, PART A: THE DOOR KNOWS ITS FACE (N-73 point 1 (b))
+
+`src/domain/people/officeFace.js` (new): `officeInFace(card, settlement, face, role)` and `OFFICE_FACES` (`pair`, `own`,
+`plain`), one door over `officeHolderForms.js :: officeAsHeld`, which stays the zero-import leaf. PAIR: "Plain (Own)";
+OWN: the own title; PLAIN: the plain word; no searched own title: the plain word alone in every face. The culture is the
+town's (`resolveCulture.js`, as `cardDoor.js` reads it), the sex the honorific's (`honorificSexOf`). It acts on ONE word:
+the card's own seat office (`cardOfficeOf`) as today's table writes it for this town's government at its size, in a
+family that has a title today; every other word (a house's face word, a town made before with its stored word, no town
+in hand) prints exactly as `officeAsHeld` prints it. Where the culture sets a plain word (East-Asian "Ward Head", Arabic
+"Chief Merchant", Latin "Magistrate"), that is the plain word printed.
+
+RED FIRST: `tests/domain/people/officeFace.test.js` (new) red on the tree before the door (the door absent), green with it:
+5 cases (the three faces where an own title stands; the plain word alone where none does, and the culture's plain word;
+the holder's sex and an office of a faith; every word that is not the seat office; and over every culture, tier and
+government the engine writes, the faces agree and no culture prints another's own word, more than 100 pairs). ONE PLANT
+A FACE, each red 3 of 5, each taken out: PAIR (the order reversed), OWN (the plain word for the own), PLAIN (the own word
+let through); `officeFace.js` sha256 `9475284a37a22fd5...` before and after each.
+
+NO CALLER IS WIRED: no page prints through the new door yet, so nothing printed moves in this commit. THE EDGE GUARD, by
+name: the same three known edges, none added. A WARNING FOR THE WIRING: `resolveCulture.js` stands in a lazy chunk
+(`coherence-lazy`), so an engine-core module that imports `officeFace.js` statically ADDS AN EDGE (a STOP by N-120 point
+2 (b)); wire the door from the tabs, the look's twins and the exports (which already read `cardDoor.js`), and run the edge
+guard by name before each push.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -129,12 +154,13 @@ The named files (the 22, `seatTransfer`, the four naming files): the same 7 reds
 
 ## LISTED FOR THE JOIN'S ONE SIGNING
 
-- Nothing from unit 2 or unit 3: no golden row, no stored figure moves.
+- Nothing from units 2, 3 and 4 (part A): no golden row, no stored figure moves.
 
 ## FOR THE JOINER
 
 - `src/data/officeTitles.js`, `tests/helpers/dualHatOracle.js`, `tests/data/cultureOfficeTitles.test.js`,
-  `src/data/cultureOfficeTitles.js`, `src/data/namingData.js` (the `titles` blocks only): no other lane is known to write
+  `src/data/cultureOfficeTitles.js`, `src/data/namingData.js` (the `titles` blocks only), and the new
+  `src/domain/people/officeFace.js` and `tests/domain/people/officeFace.test.js`: no other lane is known to write
   them at this tip. The name forms' builder writes name lists in `namingData.js`: the two meet line by line, no line in
   common expected.
 
@@ -144,11 +170,23 @@ The named files (the 22, `seatTransfer`, the four naming files): the same 7 reds
    tip; `npm ci`. Read COMMON-NINETEENTH and the start file on the record (`lane/chair-2026-11-08`), this STATE whole, and
    every chair entry newer than N-122 that names this seat or lane.
 2. The base figures above are this tree's (N-96 (d)): take them; run only the files a unit touches.
-3. Units 2 and 3 are built. Next: unit 4, THE DOOR KNOWS ITS FACE: give `src/data/officeHolderForms.js :: officeAsHeld`
-   (or a sibling in that zero-import leaf) the three faces, reading the town's culture as `cardDoor.js` reads it, and the
-   holder's family and size; the plain word from the stored role (or `officePlainTitleOf` where the culture sets one), the
-   own word from `officeOwnTitleOf`; then each of the 37 callers (the census, `peoples-count/UNIT-7.md` on
-   `lane/peoples-count-2026-12-14` at `61cb1089`) names its face. Then units 5 to 10 of the start file in order.
+3. Units 2, 3 and 4 part A are built and pushed. NEXT, UNIT 4 PART B, THE CALLERS, by the census
+   (`docs/chair/2026-12-13/nineteenth/peoples-count/UNIT-7.md` on `lane/peoples-count-2026-12-14` at `61cb1089`) and
+   `grep -rln officeAsHeld src` (37 files): each print of a person's office names its face and calls `officeInFace(card,
+   town, face, role)` in place of `officeAsHeld(card, role)` where a town is in hand: a person's card, a list, a table,
+   the powers' view and the seat row: `OFFICE_FACES.PAIR`; a line with the person's name before or after the office
+   (the Connection row "<office> <name>", the keeper's "Acting <office> <name>", the seat sentence), a quote, a rumor:
+   `OFFICE_FACES.OWN`; a page's explaining line that names no one: `OFFICE_FACES.PLAIN`. Exports follow the same rule
+   (an entry of a person as a card, a sentence as a sentence). A caller whose face cannot be told prints `PLAIN` and is
+   a line of the account. Batches of a few files, each red first over towns of every culture and tier (a born town's
+   printed line, read before and after), one plant a face, the edge guard by name before each push (see the warning
+   above: engine-core modules must not import the door). The keeper's caretaker form (`seatKeeper.js ::
+   caretakerFormOf`) composes on the plain word today: decide its face as OWN (it stands before a name). Then units 5 to
+   10 of the start file in order: 5 the honorifics' cells (family C's A and D cells in `src/data/faceHonorifics.js`); 6
+   the cross-table by execution (note: South-Asian merchant and guild share the own word Shreshthin; Latin council and
+   merchant at a metropolis share Magistrate (Duumvir), one government a town); 7 the house's pair; 8 the guarantee
+   (withheld in both words: `tests/security/doorFormsWithheld.test.js` and its like for an office); 9 FOR-THE-OWNER.md; 10
+   the close.
 4. Scratch proofs (never committed): `gen.mjs` (the golden corpus) and `gen2.mjs` (360 random births, seeds
    `np2-<tier>-<n>`) write each town's digest and its gzipped record; `compare.mjs` walks every differing leaf. Rebuild
    them from this STATE's words if a later unit moves births.

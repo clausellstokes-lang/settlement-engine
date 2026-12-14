@@ -1,0 +1,56 @@
+/**
+ * domain/people/officeFace.js: NAMES PAIR 1, unit 4. THE OFFICE'S PRINT DOOR KNOWS ITS FACE (N-73 point 1 (b), the owner's
+ * word as the chair ruled it, his to strike). One door over `officeHolderForms.js :: officeAsHeld`, the one print door of a
+ * person's office, which stays a zero-import leaf for first paint:
+ *   PAIR   on a person's card, in a list, in a table: the plain word first, the culture's own title after it in brackets;
+ *   OWN    with a name, anywhere, and where the town's people speak: the culture's own title;
+ *   PLAIN  where the page itself explains and names no one: the plain word.
+ * Where no own title is searched and right for the office and its age (`cultureOfficeTitles.js :: officeOwnTitleOf`), the
+ * plain word prints alone, in every face. The culture is the town's, read as the honorific's door reads it
+ * (`cardDoor.js`: `resolveCulture.js`); the holder's sex as the honorific's (`holderTitleForms.js :: honorificSexOf`).
+ * The door acts on ONE word only: the card's own seat office, as today's table writes it for this town's government at
+ * its size (a town made before keeps its stored word, printed as it stands); every other word prints as `officeAsHeld`
+ * prints it. An office of a faith has no own title (N-73 point 1 (a)).
+ */
+import { officeAsHeld } from '../../data/officeHolderForms.js';
+import { officeFamilyOfForm, officeOwnTitleOf, officePlainTitleOf, TODAY_FAMILIES, todayOfficeTitle } from '../../data/cultureOfficeTitles.js';
+import { honorificSexOf } from '../../data/holderTitleForms.js';
+import { resolveSettlementCulture } from '../resolveCulture.js';
+import { cardOfficeOf } from './cardPowers.js';
+import { governmentOf } from './seatKeeper.js';
+
+/** The three faces a caller names. @type {Readonly<{ PAIR: 'pair', OWN: 'own', PLAIN: 'plain' }>} */
+export const OFFICE_FACES = Object.freeze({ PAIR: 'pair', OWN: 'own', PLAIN: 'plain' });
+
+/**
+ * The office's two words for this card in this town, or null where the word is not the card's seat office as today's
+ * table writes it here. @param {unknown} card @param {unknown} settlement @param {unknown} word
+ * @returns {{ plain: string | null, own: string | null } | null}
+ */
+function officeWordsOf(card, settlement, word) {
+  if (typeof word !== 'string' || !card || !settlement || typeof settlement !== 'object') return null;
+  if (cardOfficeOf(card) !== word) return null;
+  const government = governmentOf(settlement);
+  const tier = /** @type {Record<string, unknown>} */ (settlement).tier;
+  if (typeof government !== 'string' || typeof tier !== 'string' || word !== todayOfficeTitle(government, tier)) return null;
+  const family = officeFamilyOfForm(government);
+  if (!family || !TODAY_FAMILIES.includes(family)) return null;
+  const culture = resolveSettlementCulture(/** @type {object} */ (settlement));
+  const sex = honorificSexOf(card) === 'female' ? 'female' : 'male';
+  const args = { family, tier, culture, sex };
+  return { plain: officePlainTitleOf(args), own: officeOwnTitleOf(args) };
+}
+
+/**
+ * THE OFFICE IN ITS FACE: `role` (default: the card's own) as `officeAsHeld` prints it, in the face the caller names.
+ * @param {unknown} card the person @param {unknown} settlement the town (its culture, size and government)
+ * @param {'pair' | 'own' | 'plain'} face @param {unknown} [role] @returns {any}
+ */
+export function officeInFace(card, settlement, face, role) {
+  const held = officeAsHeld(card, role);
+  const words = officeWordsOf(card, settlement, role === undefined ? /** @type {any} */ (card)?.role : role);
+  if (!words) return held;
+  const plain = words.plain ?? held;
+  if (face === OFFICE_FACES.PLAIN || !words.own) return plain;
+  return face === OFFICE_FACES.OWN ? words.own : `${plain} (${words.own})`;
+}
