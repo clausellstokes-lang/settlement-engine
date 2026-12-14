@@ -180,7 +180,7 @@ after (`51e0260100a722c2db8219d7ff88bb264dbe76998747205d4cfb3df30252e386`). No l
 `tests/lint/negativeAssertionAnchor.walker.test.js` names neither changed file; its two reds name other lanes' test files
 (ANOTHER'S, one line).
 
-## UNIT 5, THE CLOSE (06:28 UTC)
+## UNIT 5, THE CLOSE (06:28 UTC; the chair's two messages of 06:06 and 06:16 UTC reached this seat after it, and what they owe was added at 06:34 UTC)
 
 CORRECTED BY NAME: two time labels of this file were written without a reading of `date -u`: unit 3's heading said 06:16
 UTC (its commit was made at 06:15), unit 4's said 06:31 UTC (its commit was made at 06:23). Both now read as made.
@@ -206,15 +206,32 @@ UTC (its commit was made at 06:15), unit 4's said 06:31 UTC (its commit was made
 The tip's page beside the tree before merge 15: the same eight chunks by name; `data` +75,325 raw (the supply's signed rise,
 about 64,600 of it), `engine-core` +4,665, `index` +4,154; the rest equal.
 
+### WHY IT STOOD UNSEEN FROM MERGE 15 (the chair's 06:06 UTC message, point 3)
+
+`tests/build/bootSmoke.test.js`, `tests/build/vendorPdfLazy.test.js` (the budgets, ARCH car 2), `cultureProfilesLazy`,
+`accountGalleryLazy` and `engineChunkLazy` (FORTUNE U5c, U6) would each have caught it at merge 15, and
+`tests/architecture/engineCoreLazyEdge.test.js` needs no build at all. The first five read a build (`dist/`), skip
+without one, and no seat's run made a build; the edge guard reads the source and was red at the base (unit 2).
+
+A SECOND CHUNK NAMED `index` IS LAZY: the spatial barrel's (`domain/spatial/index.js`, reached by a dynamic import) is
+emitted as `index-<hash>.js` beside the entry's own `index-<hash>.js`; only the one `dist/index.html` loads is the first page's.
+
 ### THE GUARANTEE, PROVED BY NAME AFTER A BUILD (N-115 point 4; the chair's line added at 06:06 UTC: THE BUILT APP BOOTS)
 
 - No chunk of the first page imports `coherence-lazy` or `data-lazy` statically, and the first page's chunks are by name
   the eight it had before merge 15 (the table above).
-- THE BUILT APP BOOTS IN BOTH BUILD MODES: `scripts/boot-smoke.mjs --dist` on the tip's own build: stage 1 acyclic (9,586
+- THE BUILT APP BOOTS IN EVERY BUILD MODE TRIED: `scripts/boot-smoke.mjs --dist` on the tip's own build: stage 1 acyclic (9,586
   static chunk edges), 621 of 621 chunks initialised, the shell mounted (18,552 B under `#root`), PASS; on a build with
   `VITE_ENGINE_REMOTE=true` (the engine resolved away; a scratch output directory outside the repository): acyclic
-  (9,101 edges), 618 of 618 initialised, the shell mounted, PASS. `tests/build/bootSmoke.test.js`: red at the base,
-  green at the tip.
+  (9,101 edges), 618 of 618 initialised, the shell mounted, PASS; on a build with `--mode e2e` (the second mode the chair
+  named, 06:16 UTC; a scratch output directory): acyclic (9,586 edges), 621 of 621 initialised, the shell mounted, PASS.
+  `tests/build/bootSmoke.test.js`: red at the base, green at the tip.
+- HOW "NO CYCLE" IS READ, so the join's closing read can run the same: `node --max-old-space-size=6144
+  scripts/boot-smoke.mjs --dist <dir>` after a build; its stage 1 walks every emitted chunk's static imports and fails on
+  any cycle, naming the chunks; stage 2 initialises every chunk; stage 3 mounts the shell in jsdom.
+- THE PLANT THROUGH A BUILD (the chair's 06:06 UTC message, point 2): the row taken back off line 485 and the tree built
+  into a scratch directory: boot-smoke FAILS (stage 1, a cycle of 4 chunks) and `engineCoreLazyEdge.test.js` reddens, 2
+  cases; the file's sha256 equal again after (`eb59abb4e739d7cf3ab03f6a0d719e564333ecdd8878b1a019827763e300db61`).
 - `tests/architecture/engineCoreLazyEdge.test.js`: red at the base on exactly this edge (2), green at the tip; the plant
   of unit 3 reddens it again.
 - The build tests (all 79 files by name, `VERIFY_DIST=1`): unit 3's seven greens; unit 4's four (the orphan arm, the
@@ -225,7 +242,7 @@ THE CYCLE THIS CUT ENDS. By the build reports: `facts/crisisKind.js` rides `cohe
 `domain/stressorPicker.js`, which rides `engine-core`; with `processorMatch.js` in `engine-core` importing
 `coherence-lazy`, those two chunks imported each other, and the value read too early was that pair's. At the tip
 `engine-core` imports no `coherence-lazy` module (only `kernel`, `data`, `content-identity` remain on its import list),
-so the pair's edge runs lazy to eager alone. NO SECOND CYCLE: boot-smoke's stage 1 finds none in either mode.
+so the pair's edge runs lazy to eager alone. NO SECOND CYCLE: boot-smoke's stage 1 finds none in any of the three modes.
 
 ## THE TABLE OF UNITS
 
