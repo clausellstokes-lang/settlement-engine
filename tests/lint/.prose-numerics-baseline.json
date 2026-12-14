@@ -1038,12 +1038,6 @@
     "snippet": "{b.strength}"
   },
   {
-    "path": "src/pdf/sections/HistoryFounding.jsx",
-    "line": 392,
-    "category": "floatInterpolation",
-    "snippet": "{Math.round(min + span * p)}"
-  },
-  {
     "path": "src/pdf/sections/NPCQuickRef.jsx",
     "line": 78,
     "category": "floatInterpolation",
