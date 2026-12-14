@@ -191,5 +191,5 @@ so.true.debt	{person} owes {other}.
 so.half.debt	It runs the other way: {other} owes {person}.
 so.true.bond	{person} and {other} are a pair.
 so.true.want	The town wants {good}.
-so.false.something	Not this, but there is something against {target}.
+so.false.something	Not this. What {target} does keep is on their card.
 so.false.nothing	Nothing stands against {target}.

@@ -481,8 +481,9 @@ change of the rumors' files this seat may make (N-114 point 1):
 | `true.cold-power`, the fifth | Whatever {otherPower} wants, {power} will stand against it. | {power} will stand against anything {otherPower} might want. |
 | `half.crime`, the third | There is more behind {house} than its sign says; {crime}, folk say. | There is more behind {house} than the sign says; {crime}, folk say. |
 | `teller.temple` | a sexton | a caretaker |
+| `so.false.something` (the chair's message of 05:02 UTC, a fifth row) | Not this, but there is something against {target}. | Not this. What {target} does keep is on their card. |
 
-READINGS TAKEN (N-96 (b)): "a caretaker" replaces "a sexton", the one teller of the temple's that is a faith's own
+THE FIFTH ROW (the chair's message of 05:02 UTC, read after the close): a stored secret is not always a thing against its keeper, so the maker is sent to the card. The whisper's note joins it as a sentence (`whisper.js` lowers its first letter and drops its last stop): read on born towns, "DM In truth, not this. What Bertha Ritter does keep is on their card.". Run again by name after it: the rumors' two, `voicesWhisper`, `rumorsTabFaces`, `styleLaw`, `presumptionClasses`, `stablePickIds`: 7 of 7 files, 99 of 99. No rumors' test pinned a moved word. READINGS TAKEN (N-96 (b)): "a caretaker" replaces "a sexton", the one teller of the temple's that is a faith's own
 office. RUN BY NAME: `domain/rumors/{rumorWords,townRumors}`, `domain/voices/voicesWhisper`,
 `components/rumorsTabFaces`, `lint/{styleLaw,presumptionClasses,stablePickIds}.walker`, `domain/viabilityTruePage`: 8
 of 8 files, 163 of 163.
@@ -608,7 +609,7 @@ U5 `92ebf65db`; the close, the commit that carries this section.
 
 ## RESUME PLAN (PEOPLE VOICES 3)
 
-THE BRIEF IS BUILT WHOLE: U1 to U5 of the start file and U6 of N-114 point 2 (c), and the close. NOTHING IS LEFT OF
+THE BRIEF IS BUILT WHOLE: U1 to U5 of the start file and U6 of N-114 point 2 (c) with the fifth row of the chair's message of 05:02 UTC, and the close. NOTHING IS LEFT OF
 THIS SEAT'S UNITS. A successor (on any account) starts from this file alone: read COMMON-NINETEENTH whole, the start
 file named at the head of this section, and the chair's entries on the record newer than N-114 that name this seat or
 lane; a further unit reaches it only by such an entry or a message of the chair's, and binds it as a start file does.
@@ -631,3 +632,4 @@ The reds above are the base's.
   before any push of it).
 - 05:19 U6 (`58da5596e`) and U4 (`a817b8f34`). 05:25 U5 (`92ebf65db`); its table sent.
 - The close: LINES-3.md and this STATE whole, the commit after U5.
+- 05:35 U6's fifth row (`so.false.something`, the chair's message of 05:02 UTC, which reached the seat at 05:32 with the one of 04:40 UTC that words the four as N-114 does), the commit after the close.

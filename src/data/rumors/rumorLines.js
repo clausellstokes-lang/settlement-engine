@@ -346,7 +346,7 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.so.true.want.1", text: "The town wants {good}." },
   ],
   "so.false.something": [
-    { id: "RUM.so.false.something.1", text: "Not this, but there is something against {target}." },
+    { id: "RUM.so.false.something.1", text: "Not this. What {target} does keep is on their card." },
   ],
   "so.false.nothing": [
     { id: "RUM.so.false.nothing.1", text: "Nothing stands against {target}." },

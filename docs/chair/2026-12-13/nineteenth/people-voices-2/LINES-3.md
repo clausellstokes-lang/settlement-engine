@@ -43,6 +43,7 @@ too (before, about four in ten did not).
 | A true rumor of two groups at odds | Whatever {otherPower} wants, {power} will stand against it. | {power} will stand against anything {otherPower} might want. | A group's name may be plural; the new line reads right either way. |
 | A half true rumor of a house's crime | There is more behind {house} than its sign says; {crime}, folk say. | There is more behind {house} than the sign says; {crime}, folk say. | A plain word. |
 | Who tells a rumor heard at a temple | a sexton | a caretaker | "Sexton" is one faith's own office. |
+| Your note under a false rumor about a person | Not this, but there is something against {target}. | Not this. What {target} does keep is on their card. | Everyone named keeps a secret, and a secret is not always something against them; the note sends you to their card. |
 
 One line was found and kept as it is: a whispered rumor that begins "Poor {other} owes half the town, they say; I hope
 it comes right." It reads correctly with any person's name.
