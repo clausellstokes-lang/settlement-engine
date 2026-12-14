@@ -355,7 +355,7 @@
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 666,
+    "line": 664,
     "category": "percentToken",
     "snippet": "`Shadow Economy: ${bmc}% of trade unrecorded`"
   },

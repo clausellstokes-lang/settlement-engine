@@ -179,12 +179,17 @@ const controlsOf = (c) => [...c.querySelectorAll(CONTROL)].map((el) => el.outerH
  *    the same words as its title; where the title is other words, or there is none, the bar prints it.
  *  - THE CHIPS AS CLERK'S WORDS (E-40 point 3; E-54 point 4 (c)): the threat and the stress are the kit's clerk's word;
  *    the words are the live chips' own, so no word moves: a departure of drawing only, held by the attributes' constants.
+ *  - THE POPULATION'S WORD (N-110 point 5 (b), "the head writes no short form of a word"; PLAIN DOSSIER 2, unit 3): the
+ *    part prints "population 8,770" where the live row still prints "8,770 pop."; the figure and its place are kept, read
+ *    by the figures' arm. This one form and no other.
  * THE SEAL is drawn wherever the live row draws it (E-54 point 4 (b)) and is no departure.
  */
+const POPULATION_WORD = (w) => w.replace(/^(\d[\d,]*) pop\.$/, 'population $1');
 const nameHidden = (rec, hostTitle) => hostTitle != null && hostTitle === rec.name;
 const NAME_ONCE = { what: 'the name by the words', ruling: 'E-40 point 3 (c); E-54 point 4 (a)',
   apply: (f, ctx) => (ctx.hidden ? f.slice((String(ctx.name ?? '').match(/\d(?:[\d,.]*\d)?/g) || []).length) : f) };
-const pendingWords = (live, rec, hostTitle) => {
+const pendingWords = (raw, rec, hostTitle) => {
+  const live = raw.map(POPULATION_WORD);
   if (!nameHidden(rec, hostTitle)) return live;
   const at = live.indexOf(String(rec.name).replace(/\s+/g, ' ').trim());
   return at === 0 ? live.slice(1) : live; // the name is the row's first words; elsewhere it is not the pending line's
@@ -297,7 +302,7 @@ async function ownerFaults(rec, over = {}) {
     'the five steps': [band ? wordsOf(band.querySelector('ol')) : [], flat([...part.querySelectorAll('ol')])],
     'the current step': [band ? flat([...band.querySelectorAll('[aria-current="step"]')]) : [], flat([...part.querySelectorAll('[aria-current="step"]')])],
     'the choice': [toggled ? CHOICE_WORDS : [], flat([...part.querySelectorAll('.lk-db__choice')])],
-    'the bar': [wordsOf(less(live, ['[data-live-band]', '[data-live-slot]'])), wordsOf(less(part, ['.lk-db__choice', 'ol', 'button.lk-verb']))],
+    'the bar': [wordsOf(less(live, ['[data-live-band]', '[data-live-slot]'])).map(POPULATION_WORD), wordsOf(less(part, ['.lk-db__choice', 'ol', 'button.lk-verb']))],
   };
   for (const [run, [want, got]] of Object.entries(runs)) if (JSON.stringify(want) !== JSON.stringify(got)) faults.push(`${run}: live ${JSON.stringify(want)}, part ${JSON.stringify(got)}`);
   const all = wordsOf(part);
