@@ -112,6 +112,17 @@ export const familyNameOf = (name) => { const words = name.replace(/\s*\(.*\)\s*
  * @property {'road' | 'river' | 'sea' | null} how for came-grown
  */
 
+/**
+ * The kinds of the powers the roster prints, by name: A POWER NO PAGE PRINTS IS READ BY NO DRAW (the twentieth chair's ruling
+ * on PLAYERS GAIN BUILD 3's unit 2): a row with no figure prints neither the row nor a share (FIGURES F1), so a town whose
+ * powers carry no figure deals its roots as a town of no powers does.
+ * @param {Record<string, any>} s @returns {Map<string, string>}
+ */
+function printedPowerKinds(s) {
+  const rows = (Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : []).filter((/** @type {any} */ f) => f && typeof f.power === 'number' && Number.isFinite(f.power));
+  return new Map(rows.map((/** @type {any} */ f) => [str(f?.faction) || str(f?.name), str(f?.category).toLowerCase()]));
+}
+
 /** @type {WeakMap<object, Map<string, Roots>>} */
 const MEMO = new WeakMap();
 
@@ -143,7 +154,7 @@ function composeRoots(s) {
   const townYears = Number.isFinite(age) && age > 0 ? Math.floor(age) : null;
   const cameShare = Math.min(0.9, (Object.hasOwn(T.cameByTier, tier) ? T.cameByTier[/** @type {keyof typeof T.cameByTier} */ (tier)] : 0.4)
     * (Object.hasOwn(T.routeFactor, route) ? T.routeFactor[/** @type {keyof typeof T.routeFactor} */ (route)] : 1));
-  const kinds = new Map(((Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : [])).map((/** @type {any} */ f) => [str(f?.faction) || str(f?.name), str(f?.category).toLowerCase()]));
+  const kinds = printedPowerKinds(s);
   const order = powerOrderOf(s);
   const npcs = (Array.isArray(s.npcs) ? s.npcs : []).filter((/** @type {any} */ n) => n && typeof n === 'object' && str(n.id));
   /** @type {Map<string, Array<{ npc: Record<string, any>, lower: number, upper: number }>>} */ const families = new Map();
@@ -188,6 +199,25 @@ function composeRoots(s) {
     }
   }
   return out;
+}
+
+/**
+ * THE POWERS A POSTING RESTS ON (PLAYERS GAIN BUILD 3, unit 2, C4b): the names of the powers of a posting kind that the
+ * person's family holds at first rank, read as the family's draw above reads them (the family by the name's last word; a
+ * member with a stated age band and no secret of the past). Empty where none.
+ * @param {Record<string, unknown> | null | undefined} settlement @param {Record<string, unknown> | null | undefined} npc
+ * @returns {string[]}
+ */
+export function postingPowersOf(settlement, npc) {
+  if (!settlement || !npc) return [];
+  const s = /** @type {Record<string, any>} */ (settlement);
+  const kinds = printedPowerKinds(s);
+  const order = powerOrderOf(s);
+  const famOf = (/** @type {Record<string, any>} */ n) => familyNameOf(str(n.name)) || `#${str(n.id)}`;
+  const fam = famOf(npc);
+  const members = (Array.isArray(s.npcs) ? s.npcs : []).filter((/** @type {any} */ n) => n && typeof n === 'object' && str(n.id)
+    && ageLowerOf(n.physical?.age) !== null && !secretIsPast(n) && famOf(n) === fam);
+  return [...new Set(members.map((/** @type {any} */ m) => str(firstRankMembershipOf(m, order)?.power)).filter((p) => POSTING_KINDS.has(kinds.get(p) || '')))];
 }
 
 const SMALL = Object.freeze(['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',

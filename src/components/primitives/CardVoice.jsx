@@ -99,6 +99,10 @@ export default function CardVoice({ settlement: own = null, kind, id, dm = true,
  * point 2 (e)), and the line rides the quote's own lazy import, so the first paint carries nothing more.
  * THE BOND BESIDE IT (N-108 point 1 (b); PEOPLE VOICES 2): one short line more, under the roots line, from the bonds' one
  * door (`domain/voices/bonds.js :: bondLineOf`), on the same terms: the owner's page alone; none for one who holds no bond.
+ * THE READER'S BRANCH (PLAYERS GAIN BUILD 3, unit 2): on a reader's page (the shared page, the players' link, the maker's
+ * player view, a search's found card) the card prints the two lines the record it is handed carries for its person, in the
+ * stamp's site `people:lines` (`domain/display/peopleLines.js`), as drawn at the maker's save; never a draw of its own. A
+ * record with no such site, or a card whose id it does not hold, prints nothing.
  * @param {{ settlement?: any, npc: Record<string, unknown> | null | undefined, inset?: number | string }} props
  */
 export function CardRoots({ settlement: own = null, npc, inset = 0 }) {
@@ -107,9 +111,10 @@ export function CardRoots({ settlement: own = null, npc, inset = 0 }) {
   const owner = audience === 'owner' && !!settlement && !!npc;
   const mod = useVoicesModule(owner);
   const mobile = useIsMobile();
-  if (!owner || !mod) return null;
-  const line = mod.rootsLineOf(settlement, npc);
-  const bond = mod.bondLineOf(settlement, npc);
+  const shipped = !owner && !!settlement && !!npc ? shippedLinesOf(settlement, npc) : null;
+  if (!shipped && (!owner || !mod)) return null;
+  const line = shipped ? shipped.roots : /** @type {VoicesModule} */ (mod).rootsLineOf(settlement, npc);
+  const bond = shipped ? shipped.bond : /** @type {VoicesModule} */ (mod).bondLineOf(settlement, npc);
   if (!line && !bond) return null;
   const style = { marginTop: 4, paddingLeft: inset, fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3, lineHeight: 1.4 };
   return (
@@ -119,3 +124,19 @@ export function CardRoots({ settlement: own = null, npc, inset = 0 }) {
     </>
   );
 }
+
+/**
+ * The two lines a reader's record carries for one person (the stamp's site), or null. Strings only.
+ * @param {unknown} settlement @param {Record<string, unknown>} npc @returns {{ roots: string | null, bond: string | null } | null}
+ */
+function shippedLinesOf(settlement, npc) {
+  const site = publicProseOf(/** @type {Parameters<typeof publicProseOf>[0]} */ (settlement), PEOPLE_LINES_SITE);
+  const id = String(npc.id ?? '');
+  const entry = Array.isArray(site) && id ? site.find((e) => !!e && typeof e === 'object' && String(e.id) === id) : null;
+  if (!entry) return null;
+  const roots = typeof entry.roots === 'string' && entry.roots ? entry.roots : null;
+  const bond = typeof entry.bond === 'string' && entry.bond ? entry.bond : null;
+  return roots || bond ? { roots, bond } : null;
+}
+import { publicProseOf } from '../../domain/display/publicProse.js'; // PLAYERS GAIN BUILD 3: at the END, so no cited line moves
+import { PEOPLE_LINES_SITE } from '../../domain/display/peopleLines.js';

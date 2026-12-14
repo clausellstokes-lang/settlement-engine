@@ -134,6 +134,10 @@ export const PUBLIC_PROSE_SITES = Object.freeze(/** @type {PublicProseSite[]} */
   // THE READER'S description (shownTraditions.js :: sharedTraditionRowsOf). A list, as `power:ladder` is, so no row's
   // text becomes a key and the alias pass leaves it whole. The DM's custom traditions are the owner's library: not shipped.
   ['traditions', (s, publicDossier) => (publicDossier ? null : sharedTraditionRowsOf(s))],
+  // THE PEOPLE'S TWO LINES (PLAYERS GAIN BUILD 3, unit 2): a person's roots' line and bond's line, the maker's page's own words,
+  // as a LIST of entries `{ id, roots, bond, with }` (voices/peopleLinesSite.js), composed for the persons the SERVED page's
+  // record holds; a share's hides of either line act on it at serve time (display/peopleLines.js).
+  ['people:lines', (s, publicDossier, ctx) => (publicDossier ? null : peopleLinesOf(s, ctx?.servedRecord))],
 ]).map((entry) => /** @type {PublicProseSite} */ (Object.freeze(entry))));
 
 /**
@@ -186,3 +190,4 @@ export function composePublicProse(settlement, { publicDossier = false } = {}) {
   return { v: PUBLIC_PROSE_VERSION, law: PUBLIC_PROSE_LAW, blocks: aliasRepeatedRungs(blocks), ownWords: ownWordsStampOf(settlement) }; // FIGURES: the stamp's law
 }
 import { ownWordsStampOf } from '../../domain/display/ownWords.js'; // S-D-Y1-e: the stamp's ownWords; at the END, so no cited line moves
+import { peopleLinesOf } from '../../domain/voices/peopleLinesSite.js'; // PLAYERS GAIN BUILD 3: at the END, so no cited line moves

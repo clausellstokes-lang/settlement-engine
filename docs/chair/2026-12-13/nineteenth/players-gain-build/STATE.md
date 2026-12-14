@@ -126,7 +126,7 @@ voice guards 163 of 163.
 | --- | --- | --- |
 | Curate for visitors, Relationships | no such row | "Debts and leverage, for everyone", with the state words every switch has ("Hidden from visitors, by default"; "Shown, by you") |
 | the same row, some ties shown and some not | (no such state) | the eye reads "Some shown"; the note under the row reads "Some shown, by you" |
-| a person's card on a players' page (the shared page, the players' link, the maker's player view, a search's found card) (UNIT 2, HELD, NOT PUSHED) | no roots' line and no bond's line | the two lines the maker's own card prints for that person, letter for letter (e.g. "Came by road for work, forty-two years ago." and "Married to <name>."), once the maker saves again; none where the maker's card has none |
+| a person's card on a players' page (the shared page, the players' link, the maker's player view, a search's found card) (UNIT 2) | no roots' line and no bond's line | the two lines the maker's own card prints for that person, letter for letter (e.g. "Came by road for work, forty-two years ago." and "Married to <name>."), once the maker saves again; none where the maker's card has none |
 | the same, about one card in five (UNIT 2, C5) | (no line) | no roots' line, by a fixed draw over every card alike, the same at every save; the share is one tuning value, 0.2, his to change |
 | the same, a bond's line that names a person whose house is hidden, or a hidden house's person's bond's line that names anyone (UNIT 2, C1) | (no line) | no bond's line on either card (it does not come back when he lifts the house) |
 | Curate for visitors, a person's card (UNIT 2) | no eye for either line | two eyes more, "Origin" and "Marriage", each showing the line itself; hidden, the list reads "<name>: origin" or "<name>: marriage" |
@@ -135,7 +135,7 @@ voice guards 163 of 163.
 
 | figure | old | new | the test that holds it |
 | --- | --- | --- | --- |
-| the players' people tab's words, look-words-city-0 (UNIT 2, held) | 2,342 | 2,669 | `tests/ui/dossierWordsHold.test.jsx` (red at the base already) |
+| the players' people tab's words, look-words-city-0 (UNIT 2; SIGNED BY THE CHAIR, 19:27 UTC: the ceiling moves to what the tab prints with the two ordered lines) | 2,342 | 2,669 before the draw's cure (read again at the join) | `tests/ui/dossierWordsHold.test.jsx` (red at the base already) |
 | the same, look-words-city-1 | 1,852 (the base reads 1,804) | 2,101 | the same |
 | the frozen sample towns' players' People tab and roll, and a stored players' stamp | as stored | to be made again at the join's one signing (STALE) | `tests/design/organicPeopleTowns.test.jsx`, `tests/design/organicHousesTowns.test.jsx` (red at the base already) |
 
@@ -153,8 +153,8 @@ then the build that holds unit 2.
 `supabase/migrations/217_hidden_power_any_case.sql`, `tests/security/peopleLinesHides.pglite.test.jsx` (new),
 `tests/security/tieClassSwitch.pglite.test.jsx` (new). UNIT 2: `src/domain/voices/peopleLinesSite.js` (new),
 `src/domain/voices/roots.js`, `src/components/new/publicProseCompose.js`, `src/components/primitives/CardVoice.jsx`,
-`src/domain/display/galleryVeil.js`, `src/domain/display/peopleLines.js`, `tests/security/peopleLinesSite.test.jsx` (new):
-HELD, NOT PUSHED (the stop above).
+`src/domain/display/galleryVeil.js`, `src/domain/display/peopleLines.js`, `tests/security/peopleLinesSite.test.jsx` (new),
+`src/domain/display/seedDraw.js` (new), `scripts/mutation-coverage-manifest.json`.
 
 ## NAMED, NOT BUILT
 
@@ -198,12 +198,23 @@ tree: RED FIRST, its list naming the lane's two files beside the veil lane's eig
 one, and come with the lanes' meeting); WITH THE ROWS, the lane's two files leave the list and the veil lane's eight stay.
 SIGNED BY THE SEAT (N-96 (a)): the two rows, registers' rows that count files the lane added.
 
-## UNIT 2, THE TWO LINES ON A READER'S CARD (BUILT AND GREEN IN THIS SEAT'S CONTAINER; NOT PUSHED: HELD AT A STOP; written 2026-12-14 19:19 UTC)
+## UNIT 2, THE TWO LINES ON A READER'S CARD (its own commit; CONFIRMED; written 2026-12-14 19:34 UTC)
 
-HELD: its readers by name gave one red of this unit's own, a security file's case; a find went to the chair by message
-alone, with a proposed cure, after 19:19 UTC. NO FILE OF THE UNIT IS PUSHED until the chair rules (a case that shows an uncured
-find is never pushed). What follows is the unit as built in the container, for the successor's rebuild if the container is
-lost.
+BUILT AFTER A STOP: its readers gave one red of the unit's own and the draw owed T-13 point 2 (b); the chair ruled both
+(by message, 19:27 UTC). THE TWO CURES, each red first on the form as built, with one plant:
+- THE DRAW (T-13 point 2): `src/domain/display/seedDraw.js` NEW, THE DOOR FOR A DRAW THAT STANDS ON THE STORED SEED:
+  `seedDrawOf(settlement, label)`, a draw in [0, 1) from SHA-256 of the draw's own text with the seed last
+  (`contentFingerprint.js :: sha256Hex`), null where the record holds no seed. C5's draw reads it. Its case K (the draw is
+  SHA-256 of its text; no one 32-bit number fitted after a shared prefix gives the draws; no seed, no draw): RED on the form
+  as built (U PREFIX, 1 of 13), GREEN 13 of 13; restored `peopleLinesSite.js`
+  `9513dd0255a25329d55dae5092bbdd7582a480f7cc9e895393d0ef8d15e3cb57`.
+- A POWER NO PAGE PRINTS IS READ BY NO DRAW (the chair's ruling): `roots.js` reads a power's kind only where its row carries
+  a figure (a row with no figure prints neither the row nor a share), in the family's draw and in `postingPowersOf` alike;
+  births carry every figure, so no birth moves. C4b is read from the readers' record (a posting's power printed there and
+  carrying no veil bit). `figurelessRosterReadsEmpty.test.js` (c) HOLDS WHOLE, no named limit added: red on the form as
+  built (U FIG), green 3 of 3; restored `roots.js` `1b199b422faccc73343b3fce64efc38af2f1fa056134eccfa03683f3ebfb6793`.
+The manifest gains the row for `tests/security/peopleLinesSite.test.jsx` (kind `rationale`); its totality case names only
+the veil lane's eight files. eslint on every changed file exit 0.
 
 THE GUARANTEES (N-121 point 1 (b); the chair's rulings on the measure's parts B to D; T-9 point 1 (d)):
 - (a) ON A READER'S PAGE A PERSON'S CARD PRINTS THE ROOTS' LINE AND THE BOND'S LINE THE MAKER'S OWN PAGE PRINTS FOR THAT
@@ -273,10 +284,10 @@ a figure that rises, for the owner's signing). The device counter, the phone flo
 | UNIT 1c (the chair's ruling after 17:56 UTC) | BUILT, pushed with this file |
 | THE VEIL'S PROOFS WHOLE OVER 217's (22) | NOT THIS LANE'S (T-10 point 1 (c); T-11): the chair's message after 17:56 UTC that said otherwise is corrected by name. They run once, on the veil's own lane, over both changes of the chain, after that lane merges this one at a tip the chair names |
 | UNIT 1d (T-11 point 1 (d)) | BUILT, pushed at `080a78624ee7`: the veil's lane meets this lane at that tip (T-11 point 2) |
-| UNIT 2 (PLAYERS GAIN BUILD 3) | BUILT AND GREEN IN THE SEAT'S CONTAINER, NOT PUSHED: HELD AT A STOP sent by message after 19:19 UTC (one security file's case red by the unit; a find, particulars by message alone). On the chair's ruling: cure it red first with one plant, run the 129 readers' red files again by name, push the unit. If the container is lost: rebuild it from its section above, then run `figurelessRosterReadsEmpty.test.js` by name and STOP for the chair's ruling, which is on the record |
-| UNIT 2, OWED BEFORE ITS PUSH (the chair's message of 18:46 UTC, by label alone; particulars by message only) | (i) THE DRAW'S CONSTRUCTION: A DRAW WHOSE OUTCOME A READER'S PAGE MAY WITHHOLD STANDS ON A KEY THE SERVED RECORD DOES NOT CARRY (the stored seed; none, nothing given: T-13 point 2 (a)); FROM ALL THE OUTCOMES A READER SEES ON ONE RECORD, NO OUTCOME THE PAGE WITHHOLDS CAN BE TOLD BY A SEARCH SMALLER THAN THE SEED'S OWN (T-13 point 2 (b)), with its arm, red first on the form as built, green on the cure (proposed to the chair: `contentFingerprint.js :: sha256Hex`). (ii) THE OTHER DRAWS, MEASURED BY EXECUTION over the 528 towns, counts by message, by cause. (iii) THE STOP sent after 19:21 UTC (a find on the readers' record's powers; its case is `figurelessRosterReadsEmpty.test.js` (c)): the chair's ruling first. (iv) A manifest row for `tests/security/peopleLinesSite.test.jsx` in the same commit as the unit. Then the unit whole, one line to the chair with the tip |
-| NAMED LIMITS FOR THE OWNER, by label (the chair's 18:46 message, point 5) | C4b (none in the births) and C6; C7 kept, no build |
-| UNIT 3 | HELD ON THE CHAIR'S WORD (T-13 point 2 (d)): NOT BEGUN, the rumors' lane NOT merged. When the word comes: NAMED BY THE CHAIR (T-6 point 2 (e); T-9 point 1 (e)): `lane/rumors-redesign-2026-12-14` at `c75489fad57ded29ca41e8f23faf819872b05768`; its predicate is the one judge (`rumorWords.js`; it reads the town's own rumor by its id and fails closed); RULE (k) read by its guarantee: A LIFTED RUMOR NAMES NOTHING THE PAGE WITHHOLDS. Merge THAT SHA, not the lane's tip, into this lane by git's own merge (a conflict is a STOP) once UNIT 2 IS PUSHED; read that lane's STATE section FOR THE PLAYERS' GAIN'S BUILDER; the predicate is `rumorWords.js :: rumorLiftable(settlement, rumorId)`; the judge at the save refuses a lift where anything the rumor names (each person, each power, a trouble, the house where it is heard) is withheld by the page, or where it meets a field or subject it does not know; build on the predicate alone, naming no subject of its own, and build unit 3 once on it. Read T-6 and newer entries whole first |
+| UNIT 2 (PLAYERS GAIN BUILD 3) | BUILT, pushed with this file, both cures with it (the chair's word of 19:27 UTC) |
+| NAMED LIMITS FOR THE OWNER, by label | C4b (a power the maker's page prints and the veil keeps from readers: its family's roots' lines are left off the reader's page; none in the births) and C6; C7 kept, no build |
+| THE SUCCESSOR'S | UNIT 3 below, on the chair's word alone. The seed's draw door `src/domain/display/seedDraw.js` is the one the rumors' lane takes byte for byte |
+| UNIT 3 (THE SUCCESSOR'S) | HELD ON THE CHAIR'S WORD (T-13 point 2 (d)): NOT BEGUN, the rumors' lane NOT merged. When the word comes: NAMED BY THE CHAIR (T-6 point 2 (e); T-9 point 1 (e)): `lane/rumors-redesign-2026-12-14` at `c75489fad57ded29ca41e8f23faf819872b05768`; its predicate is the one judge (`rumorWords.js`; it reads the town's own rumor by its id and fails closed); RULE (k) read by its guarantee: A LIFTED RUMOR NAMES NOTHING THE PAGE WITHHOLDS. Merge THAT SHA, not the lane's tip, into this lane by git's own merge (a conflict is a STOP) once UNIT 2 IS PUSHED; read that lane's STATE section FOR THE PLAYERS' GAIN'S BUILDER; the predicate is `rumorWords.js :: rumorLiftable(settlement, rumorId)`; the judge at the save refuses a lift where anything the rumor names (each person, each power, a trouble, the house where it is heard) is withheld by the page, or where it meets a field or subject it does not know; build on the predicate alone, naming no subject of its own, and build unit 3 once on it. Read T-6 and newer entries whole first |
 A successor on another account, holding none of this seat's messages: read COMMON-TWENTIETH, the start file and its pointer,
 this file; fetch the record and read the chair's entries newer than 2026-12-14 15:57 UTC that name this seat or lane; take this
 STATE's base figures as its own (N-96 (d)); remake the 528 towns by the measure's recipe if a unit needs them (about 90 s);

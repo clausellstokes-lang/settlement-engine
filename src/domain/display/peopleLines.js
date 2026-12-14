@@ -32,3 +32,14 @@ export function withholdPeopleLines(record, hiddenOn) {
     return 'roots' in out || 'bond' in out ? [out] : [];
   });
 }
+
+/**
+ * The site's entries by person id, as a record carries them (PLAYERS GAIN BUILD 3: the curate screen's two eyes read the
+ * line itself).
+ * @param {unknown} record @returns {Map<string, Record<string, any>>}
+ */
+export function peopleLinesById(record) {
+  const blocks = isRec(record) && isRec(record.publicProse) ? record.publicProse.blocks : null;
+  const list = isRec(blocks) && Array.isArray(blocks[PEOPLE_LINES_SITE]) ? blocks[PEOPLE_LINES_SITE] : [];
+  return new Map(list.filter(isRec).map((e) => [String(e.id ?? ''), e]));
+}
