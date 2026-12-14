@@ -253,3 +253,25 @@ THE GUIDE, Reference, On the Account page (ruling (n)):
 | where | old | new |
 |---|---|---|
 | Privacy, on a paid plan that lapses, its first sentence (the rest of the paragraph stands letter for letter) | If a paid plan lapses, the free tier's 3 saves stay active and the rest enter a three-month retention window. | If a paid plan lapses, every save is frozen and you can reactivate up to 3 of them; the rest enter a three-month retention window. |
+
+
+# PLAIN REST 2: OLD BESIDE NEW
+
+The successor's rows, in the same form; PLAIN REST 1's rows above are not changed. Each line is the owner's to strike.
+
+## THE ANALYST AND THE INTERVIEW, WHERE THE RECORD HOLDS NO ANSWER (unit 3 (a))
+
+| where | old | new |
+|---|---|---|
+| the analyst's reply, beside a claim no record supports | the engine does not record this | not on record |
+| the analyst's panel, the mark beside such a claim | ◇ not in the record | ◇ not on record |
+| the interview's answer, when nothing on record answers it | the engine does not record this | Nothing on record answers this. |
+| the interview's panel, the label over a conjecture | Conjecture · not in the record | Conjecture · not on record |
+| (the models' prompts, which tell them what the person will see) | ... it will be shown as "the engine does not record this". / (no slices, answer that the engine does not record this) | ... it will be shown as "not on record". / (no slices: answer that nothing on record answers this) |
+
+## THE NARRATIVE'S ERROR AND THE RESET MAIL (unit 3 (b), (c))
+
+| where | old | new |
+|---|---|---|
+| a narrative that fails before it is written | Thesis generation failed. | The narrative could not be written. Try again. |
+| the reset mail (security questions), the line above the link | Open this link to choose a new password: | Open this link to choose a new password. It expires shortly: (put back as it stood before the hosted words) |

@@ -10,9 +10,9 @@ name. N-115 point 7 (b) briefs it; NO HELPERS: no agent is started inside this s
 | unit | what | state |
 |---|---|---|
 | 1 | the base | DONE 05:51 UTC: `npm ci` exit 0; ratchet 167 / 167, strict exit 0, lint 0 errors and 40 warnings |
-| 2 | one merge of `lane/fifth-join-2026-12-13` at `728f4b5e7c1866c2048bc5ca046e8668b268dc40` | DONE (this commit) |
-| 3 | the hosted leftovers: (a) "not on record"; (b) the narrative's error; (c) the reset mail's line put back; (d) DEPLOY.md | NEXT |
-| 4 | the recovery after a credit error | to do |
+| 2 | one merge of `lane/fifth-join-2026-12-13` at `728f4b5e7c1866c2048bc5ca046e8668b268dc40` | DONE `11a304a2780e` |
+| 3 | the hosted leftovers: (a) "not on record"; (b) the narrative's error; (c) the reset mail's line put back; (d) DEPLOY.md | DONE: (a) `8be903d86`; (b) to (d) this commit |
+| 4 | the recovery after a credit error | NEXT |
 | 5 | the pricing page's answer on a plan that ends | to do |
 | 6 | the four rows of N-112 point 3 (b) (iii) | to do |
 | 7 | the Compendium's operations | to do |
@@ -48,6 +48,36 @@ name. N-115 point 7 (b) briefs it; NO HELPERS: no agent is started inside this s
   member taken out, the validator reddens on DOM-4's row by name; put back, the manifest's sha256 equal. No further row
   named.
 
+## UNIT 3: THE HOSTED LEFTOVERS (N-114 point 4; nothing deployed, the `supabase` command not run, no hosted database touched, no bundle rebuilt)
+
+- (a) MEASURED FIRST, every form of the old sentence in the tree: the constants `ai-analyst/analystCore.ts`
+  `ENGINE_DOES_NOT_RECORD`, `interview/interviewCore.ts` `NO_RECEIPTS`, `src/domain/briefs/citations.js`
+  `ENGINE_DOES_NOT_RECORD`; the prompt lines that quote it (the analyst's house rule and its empty-slices line, the
+  interview's empty-slices line); the client labels in `AiAnalystPanel.jsx` and `src/lib/aiAnalyst.js` ("not in the
+  record", PLAIN REST 1's) AND A THIRD, NOT NAMED IN THE BRIEF, `InterviewPanel.jsx`'s "Conjecture · not in the record"
+  (the interview's label beside a claim: moved with them, N-96 point 1 (b)); `parley/parleyCore.ts` re-exports the
+  analyst's constant (it moves with it). MATCHERS: `tests/components/aiAnalystPanelMusings.test.jsx` (a fixture's
+  three strings) and two rows of `tests/copy/wordsBuildC.pins.test.js`, moved in the same commit; `tests/domain/
+  aiAnalyst.test.js` and `tests/domain/interview.test.js` read the constants by name and needed no move. No client
+  reads a reply for the sentence. LEFT AS THEY ARE, comments no person reads: the head notes of `citations.js`,
+  `analystCore.ts`, `ai-analyst/index.ts`, and `src/domain/ai/stateSlicers.js`.
+- (a) THE ONE TEST, `tests/copy/notOnRecordOneSentence.test.js`: red 9 of 9 on `11a304a2780e`; green 9 of 9 after;
+  ONE PLANT (the interview's label put back to "not in the record"): red 2 of 9, restored, sha256 equal
+  (`be31f2371b83...c011`). Its manifest row in `scripts/mutation-coverage-manifest.json`.
+- (b) `generate-narrative/index.ts`: "Thesis generation failed." to "The narrative could not be written. Try again.";
+  its Deno test's four matchers re-aimed. (c) `auth-recovery/index.ts`: the reset mail's line put back letter for
+  letter, "Open this link to choose a new password. It expires shortly:"; the hosted words' other two changes to that
+  mail stand. (d) `hosted-words/DEPLOY.md` gains a section, names only.
+- TESTS, by name, before and after: `aiAnalyst`, `interview`, `interviewCampaignScope`,
+  `interviewHistoryAudienceGate`, `aiParley`, `aiAnalystPanelMusings`, `wordsBuildC.pins`, `promptCompactionParity`,
+  `aiSurfaceSourceScan`, `aiFallbackTotality`, `personaSlicer` green both times; THE SHARED BUNDLES' FIVE FILES red 11
+  both times with the same bodies (`edgeSharedBundleReproducibility` 5, `aiCharterBundle` 1, `aiGroundingBundle` 2,
+  `aiOutputSchemaBundle` 1, `intentAtlasBundle` 2): the base's, none moved by this change, none rebuilt. The two walkers
+  that read every test file: the same bodies as the base, the new file anchored and in the manifest. DENO (the hosted
+  words' RESUME PLAN point 3, deno 2.5.6 in scratch): `generate-narrative/index.test.ts` 21 of 21;
+  `auth-recovery/index.test.ts` 12 of 12. The vitest readers of those two files (`pricing`, `modelRegistryAgreement`,
+  `entityRefProducerConsumer.contract`, `aiGroundingContract`, `powerRenameWalkBar`, `errorCopyBaseline`) 182 of 182.
+
 ## SIGNED BY THE CHAIR (its message of 06:06 UTC), PLAIN REST 2
 
 | file | old | new | rule |
@@ -58,13 +88,19 @@ name. N-115 point 7 (b) briefs it; NO HELPERS: no agent is started inside this s
 
 | file | old | new | cause |
 |---|---|---|---|
+| `tests/components/aiAnalystPanelMusings.test.jsx` | a fixture's "the engine does not record this" (three strings) | "Nothing on record answers this. (not on record)", "Nothing on record answers this.", "not on record" | unit 3 (a): the sentence the chair ruled |
+| `tests/copy/wordsBuildC.pins.test.js` | PLAIN-REST-1 rows 45132, 45132b, new "'not in the record'" and "◇ not in the record" | "'not on record'" and "◇ not on record" | unit 3 (a) |
+| `supabase/functions/generate-narrative/index.test.ts` | four matchers on 'Thesis generation failed' | 'The narrative could not be written' | unit 3 (b) |
+| `scripts/mutation-coverage-manifest.json` | (none) | one row for `tests/copy/notOnRecordOneSentence.test.js`, kind rationale | the unit's new test file |
 | `e2e/support/pageProof.js` | two sides: 'SettlementForge was updated. Save anything you want to keep' / 'SettlementForge has been updated' | `/SettlementForge (was\|has been) updated/` | the merge: both lines stand in the merged source |
 
 ## RESUME PLAN (PLAIN REST 2; kept current)
 
 1. A full clone; `npm ci`; read COMMON, the start file, the chair's entries from N-115 on that name this seat or lane,
    and this file. The lane's tip is the base: the gates' figures above stand for it (COMMON point 16 (d)).
-2. Build the units marked to do, in order, each pushed alone, by the start file. The merge of unit 2 is not made again.
+2. Build the units marked NEXT and to do, in order, each pushed alone, by the start file. Units 2 and 3 are not made again.
+3. Deno for the functions' tests: `npm install deno@2.5.6` in a scratch folder outside the repository; from
+   `supabase/functions`, `deno test --allow-env --allow-net --no-check --frozen <files>`.
 
 
 ---
