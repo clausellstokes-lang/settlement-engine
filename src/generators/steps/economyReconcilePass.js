@@ -208,7 +208,7 @@ registerStep('economyReconcilePass', {
   // STAPLE BUILD 13 (N-106 point 5 (b)): THE TABLE NAMES NO GRAIN BUT THE ONE THE TOWN EATS FIRST. Where bread grain is
   // not the stored staple's first grain, the Bakers' bread is not called the staple food of most people (stapleOf.js ::
   // breadLineOf); a bread-first town and an old town with no stored staple read as before.
-  const breadMix = storedStapleOf(economicState.foodSecurity?.foodRecord).mix;
+  const breadMix = /** @type {{ mix: import('../stapleOf.js').StapleMix }} */ (storedStapleOf(economicState.foodSecurity?.foodRecord)).mix;
   for (const list of Object.values(availableServices || {})) for (const svc of list || []) { const desc = svc ? breadLineOf(svc.desc, breadMix) : undefined; if (svc && desc !== svc.desc) svc.desc = desc; }
 
   // §14 — inject the user's CUSTOM services into the buyable-services map.

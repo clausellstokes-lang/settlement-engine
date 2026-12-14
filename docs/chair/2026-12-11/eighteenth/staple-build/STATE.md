@@ -81,6 +81,12 @@ git rev-parse HEAD at seating: fe0d2ea97266d449ff77ce80b95fb2ac5ba066b1
 - A maize-first town keeps its words: 4 of the 97 print a bread or mill phrase (STAPLE BUILD 12's count).
 - In a rice-first town the mill still prints flour (N-106 point 5 (c)).
 
+## THE FIRST PUSH REFUSED BY ITS HOOK (03:28 UTC), CURED
+
+- The type ratchet: `economyReconcilePass.js` +1 (`storedStapleOf` is typed to return an object). Cured by the cast the
+  four other readers of `storedStapleOf` use; no behaviour moves. The three gates again: 167, 1113, lint clean on the
+  touched files; the guard green.
+
 ## THE RUN AGAIN (the file as pushed, 03:26 UTC)
 
 - The 24 of those files that read the foodways line or the staple, or are a walker of a register that holds
