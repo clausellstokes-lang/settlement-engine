@@ -71,7 +71,7 @@ export default function GalleryMemberVisibility({ settlement, shareDm, importabl
               <div key={key} style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', padding: '5px 0', borderTop: `1px solid ${BORDER}` }}>
                 <span style={{ flex: 1, minWidth: 120, fontSize: FS.sm, color: INK }}>
                   <span style={{ fontWeight: 600 }}>{npc.name || 'Unnamed'}</span>
-                  {npc.role ? <span style={{ color: SECOND, fontSize: chromeFontSize(FS.xxs, mobile) }}> · {officeAsHeld(npc)}</span> : null}
+                  {npc.role ? <span style={{ color: SECOND, fontSize: chromeFontSize(FS.xxs, mobile) }}> · {officeInFace(npc, settlement, OFFICE_FACES.PAIR)}</span> : null}
                 </span>
                 <label htmlFor={revealId} style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: chromeFontSize(FS.xxs, mobile), fontFamily: sans, color: reveal ? swatch.danger : MUTED, cursor: 'pointer' }}>
                   <input
@@ -103,4 +103,4 @@ export default function GalleryMemberVisibility({ settlement, shareDm, importabl
     </div>
   );
 }
-import { officeAsHeld } from '../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { OFFICE_FACES, officeInFace } from '../domain/people/officeFace.js'; // NAMES PAIR 3: a list of people, the office as the pair (the office's door in its face, over the one print door); at the end of the file, so no cited line moves

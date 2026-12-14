@@ -17,6 +17,9 @@
  *   batch 3 (NAMES PAIR 3): THE MAKER'S ALONE, not read here: the powers' view's steward's place (`patronage.js ::
  *            dmPowerViewOf`), mounted only off the public and player views (`PowerTab.jsx`, its twin), and in the printed
  *            dossier only with `dmView`.
+ *   batch 4a (NAMES PAIR 3): THE MAKER'S ALONE, not read here: the rename list (`SettlementDetailEditNames.jsx`, on the
+ *            owner's own settlement page) and the gallery's members list (`GalleryMemberVisibility.jsx`, in the owner's
+ *            share settings).
  */
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';

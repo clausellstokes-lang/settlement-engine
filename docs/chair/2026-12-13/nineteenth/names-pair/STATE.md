@@ -401,7 +401,8 @@ letter). This seat's session: session_01FbPLbd2MS4JwCBMTWaGoEM.
 |---|---|---|
 | base | the three gates and the named guards at `261771aef5bc` (below) | no commit |
 | the seam | ONE OFFICE HAS ONE WORD ON ONE PAGE: the Power tab's seat row and its twin's take the office in its face from outside the core | `23cad2eac440` |
-| batch 3 | THE POWERS' VIEW: the steward's place, the keeper's caretaker form of the pair (the maker's alone) | (this commit) |
+| batch 3 | THE POWERS' VIEW: the steward's place, the keeper's caretaker form of the pair (the maker's alone) | `b8d6fc1d9622` |
+| batch 4a | LISTS OF PEOPLE: the rename list and the gallery's members list print the pair (the maker's alone) | (this commit) |
 
 ## THE BASE (at `261771aef5bc`)
 
@@ -467,10 +468,29 @@ letter). This seat's session: session_01FbPLbd2MS4JwCBMTWaGoEM.
   (`powerRegisterProves` 10, `bar2PeoplePowers` 3, `handlerNotCrossed` 2, `phoneChromeFloor.census` 2,
   `storedTitleHonorific127` 2). The base's own; nothing new.
 
+## BATCH 4a: LISTS OF PEOPLE (face PAIR; the first part of the plan's lists and tables)
+
+- `src/components/settlementDetail/SettlementDetailEditNames.jsx` (the office beside each person to rename) and
+  `src/components/GalleryMemberVisibility.jsx` ("name · office" in the gallery's share settings) print
+  `officeInFace(npc, settlement, OFFICE_FACES.PAIR)` in place of `officeAsHeld(npc)`; each file's import of the one print
+  door, at its end, becomes the import of the office's door. No cited line moves.
+- RED FIRST: `tests/domain/people/officeFaceLists.test.jsx` (new), 2 cases rendering both lists over the 66 born towns: red
+  2 of 2 on batch 3's tip (36 misses), green on the cure. ONE PLANT A CALLER (PAIR made PLAIN), each red 2 of 2, each taken
+  out, sha256 equal: `SettlementDetailEditNames.jsx` `b9cbeab112495aca`, `GalleryMemberVisibility.jsx` `021829748ff0eba5`.
+- THE GUARANTEE'S HEAD lists both THE MAKER'S ALONE (mounted only in `SettlementDetail.jsx`, the owner's settlement page,
+  and `ShareToGallery.jsx`, the owner's share settings): no case of it.
+- NAMED FILES: the 13 test files that read the two lists or scan the callers of the one print door, and the edge guard:
+  on the cure 101 passed, 2 red (`phoneChromeFloor.census` 2); the same on a base worktree at `b8d6fc1d9622`, case for
+  case. The edge guard green. The base's own; nothing new.
+- LINE OF THE ACCOUNT, MEASURED: `domain/institutions/institutionTable.js :: officesOf` is the prose composer's grounding
+  vocabulary (read through `domain/prose/holderTable.js`), not a printed list: its face cannot be told; it keeps today's
+  word.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
 |---|---|---|---|
+| batch 4a's extent | the plan's lists and tables as one batch | 4a: the two lists of people that a born leader reaches; the rest named in the RESUME PLAN | the start file: a batch that cannot close whole inside the line is not begun; the brief's batches are "of a few files" |
 | `rulingChainOf`'s options (the seam's shape) | the plan's `seatOffice`, a value | `officeOf`, a function of the card | the holder is chosen inside `rulingChainOf` (the hat-wearer, else the first live candidate), so a caller cannot hand in one card's office before the call; the cheaper of two honest shapes (N-96 point 1 (b)) |
 | `tests/domain/people/officeFaceSeatRow.test.jsx` (the per-town case) | every seat row contains the holder's pair | where the row names the office at all (today's word, the plain or the own), it names it by the pair | a house title that carries the office's word drops the office from the hats (`cardHatsOf`, unchanged), so no office word prints there: one word holds; measured on the Celtic and Greek hamlets |
 
@@ -480,7 +500,12 @@ letter). This seat's session: session_01FbPLbd2MS4JwCBMTWaGoEM.
 
 ## THE CHAIR'S ENTRIES READ SINCE SEATING
 
-N-137 (seats me; its point 2). No entry newer than N-137 at 11:22 UTC.
+N-137 (seats me; its point 2). N-138 and N-139, read at 12:13 UTC: they rule nothing of this seat (N-139 point 8 counts it among the ten).
+
+## THE CLOSE (written 12:36 UTC on 2026-12-14)
+
+CLOSED AT MY LINE by my own estimate (near 300,000 with the close), every batch built pushed, nothing unpushed: the
+seam, batch 3, batch 4a. The scratch base worktree lived outside the repository and is removed at the close.
 
 ## RESUME PLAN (current at every push; a successor on another account starts here alone)
 
@@ -500,8 +525,14 @@ N-137 (seats me; its point 2). No entry newer than N-137 at 11:22 UTC.
    panel mounts only off the public and player views, `PowerTab.jsx:448`; the twin says the owner's page alone; the
    dossier's chapter only with `dmView`). CHECK FIRST that `patronage.js` is outside the engine core's closure (the edge
    guard by name after the import).
-4. NEXT, in this order, a batch a commit, pushed after each (NAMES PAIR 2's RESUME PLAN point 4 holds the file list):
-   lists and tables (PAIR); exports (an entry of a person PAIR, a sentence OWN); speech and sentences (OWN); the AI's
+4. BATCH 4a: BUILT AND PUSHED (the rename list, the gallery's members list). NEXT, in this order, a batch a commit,
+   pushed after each (NAMES PAIR 2's RESUME PLAN point 4 holds the file list): THE REST OF LISTS AND TABLES (PAIR):
+   `session/SessionMode.jsx:446` (prints only the people NOT on tonight's sheet: measure first whether a born leader ever
+   reaches it; tonight's sheet is another lane's file), `ChroniclePanel.jsx:248` ("Name (office)": a name beside the
+   office, so OWN by the start file's faces; decide and name it), `settlement/SuccessorPrompt.jsx:145,167`, the tie rows
+   through `data/copiedRoleAsHeld.js` in `tabs/RelationshipsTab.jsx` (a reader's page: the guarantee grows),
+   `tabs/UnaffiliatesSection.jsx:67`, `neighbourComponents.jsx:87` (face them at the callers with `officeInFace(card,
+   town, face, role)`; `copiedRoleAsHeld` is a data leaf); then exports (an entry of a person PAIR, a sentence OWN); speech and sentences (OWN); the AI's
    inputs (a face each by what it prints, PLAIN where it cannot be told). Each batch: red first over the born towns, one
    plant a caller, THE GUARANTEE'S TEST GROWS with every surface that can reach a reader's page (red first), the edge
    guard by name. The core and its closure keep today's word (save by options handed in from outside, as the seam);

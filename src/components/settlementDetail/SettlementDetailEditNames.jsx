@@ -80,7 +80,7 @@ export default function SettlementDetailEditNames({
                       they're renaming — so it reads at BODY (AA), not chrome
                       MUTED (P7). */}
                   <span style={{fontSize:chromeFontSize(FS.xs, mobile),color:BODY,minWidth:130,flexShrink:0}}>
-                    {officeAsHeld(npc)}
+                    {officeInFace(npc, settlement, OFFICE_FACES.PAIR)}
                   </span>
                   {isEditing
                     ? <><input
@@ -174,4 +174,4 @@ export default function SettlementDetailEditNames({
       </div>
   );
 }
-import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33, 127-34): the one print door of a person's office; at the end of the file, so no cited line moves
+import { OFFICE_FACES, officeInFace } from '../../domain/people/officeFace.js'; // NAMES PAIR 3: a list of people, the office as the pair (the office's door in its face, over the one print door); at the end of the file, so no cited line moves
