@@ -265,7 +265,9 @@ Read COMMON-TWENTIETH, START-NAME-FORMS-MEET-2 and its pointer START-NAME-FORMS-
 than T-16 naming this seat or lane (T-20 point 3 above all). Copy the probes from PROBES.md outside the repository; worktrees at
 this lane's tip and at the merged lane's tip, `node_modules` linked; the merged tree is this checkout after the merge.
 1. DONE AND PUSHED: step 1; MEETING 2, the fourth lane at `f49c45b2fea3` (merge `0ee6bda4af`, pins `ef37c4720a`), proved.
-   `lowerhead.mjs` on the merged tree is sent by message after this push (the next section, when it stands).
+   PAUSED AT THE OWNER'S WORD after that push (the chair's message, about 22:00 UTC: "then pause everything and focus on getting
+   the sites done first!"): `lowerhead.mjs` on the merged tree after the fourth meeting was NOT RUN; the last meeting NOT BEGUN.
+   A successor runs `lowerhead.mjs` once, after the last meeting, over every row then in the tree.
 2. NEXT, THE LAST MEETING: the third lane `lane/name-forms-c-2026-12-14` at `04993de898ecf1d854ab79ea859e519e43041df1` (T-20 point 3
    (c)), read by name in the same step. Read its STATE's sections FOR THE ONE WHO MERGES first (its declaration of "of the" beside
    the second lane's; its rename bars stand at 122 and 121 at that tip, held for the one who merges). The same method: git's own
