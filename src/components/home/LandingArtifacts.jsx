@@ -272,9 +272,6 @@ export function MiniDossierCard({ onNavigate }) {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, marginTop: SP.md, flexWrap: 'wrap' }}>
           <ForgeExactButton onNavigate={onNavigate} />
-          <span style={{ fontFamily: sans, fontSize: FS.xs, fontWeight: 700, color: MUTED }}>
-            {tl('brief.deterministic')}
-          </span>
         </div>
       </div>
     </div>

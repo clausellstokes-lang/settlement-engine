@@ -236,7 +236,6 @@ export const ALLOW = Object.freeze({
       'pricingPitch.wanderer.lineWorldbuilder',
       'aboutLiving.headerEyebrow',
       'aboutLiving.systems.chronicle.coherence',
-      'replay.subtitle',
       'accountFaq.aiOrSim.a',
       'edit.shell.counterparty.note',
     ]),

@@ -219,14 +219,11 @@ describe('the landing prose quotes the fixture it is about', () => {
     expect(receipts.institution, 'the fixture institution is no longer the blacksmith').toContain('blacksmith');
   });
 
-  it('the 02 body names the three receipts the card shows', () => {
+  // The body no longer names each receipt (row L10 of the plain surface's proposal, built by PLAIN BUILD 2: "left",
+  // "right" and "the engine" went with the clause that named them); it names the town and counts the receipts.
+  it('the 02 body names the town and counts the receipts the card shows', () => {
     const body = landing.voice.body.toLowerCase();
     expect(body).toContain(fixture.town.name.toLowerCase());
-    // 2026-11-07 (PEOPLE-LAND second seat): the conflict receipt left with the faction grouping (the people car), so the
-    // card prints three receipts, each bound by its noun; the re-emitted fixture at lf-033 derives no conflict.
-    for (const word of ['road', 'timber', 'blacksmith']) {
-      expect(body, `the voice body stopped naming the "${word}" receipt`).toContain(word);
-    }
     const receipts = fixture.voice.receipts.map((r) => r.text.toLowerCase()).join(' | ');
     for (const word of ['road', 'timber', 'blacksmith']) {
       expect(receipts, `the fixture no longer carries a "${word}" receipt for the voice card`).toContain(word);

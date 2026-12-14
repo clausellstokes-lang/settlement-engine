@@ -293,7 +293,7 @@ export const ACTIONS = {
       await r.fulfill({ response: resp, body: html });
     });
     await page.evaluate(() => { history.pushState({}, '', '/pricing'); dispatchEvent(new PopStateEvent('popstate')); });
-    await page.getByText('was updated while this page was open').first().waitFor({ timeout: 15000 });
+    await page.getByText('SettlementForge has been updated').first().waitFor({ timeout: 15000 });
   },
   /** The route's loading fallback, held: Pricing's code is asked for and never answered. */
   async routeLoading(page) {

@@ -524,13 +524,13 @@
   "src/components/generate/nextSteps.js": [
    [
     "house: library",
-    "the label of the page's own save control: the app's library, never a town's (the nineteenth chair's ruling (A) of 2026-12-14, 00:57 UTC)",
+    "after-base: site-library-2026-12",
     "Save to Library",
     "d8e0a9cad5af7690"
    ],
    [
     "house: library",
-    "shown only to a person whose library is full: the app's library, never a town's (the nineteenth chair's ruling (A) of 2026-12-14, 00:57 UTC)",
+    "after-base: site-library-2026-12",
     "Your library is full. Free a slot or upgrade.",
     "7671c54548e747fa"
    ]

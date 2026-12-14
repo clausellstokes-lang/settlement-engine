@@ -99,14 +99,14 @@ export const landing = {
   brief: {
     // STRIP-1: `waypoint` ('02 · The visual') is REMOVED — it pilled the settlement-map
     // section, which is gone. The rest of this block feeds §01's MiniDossierCard.
-    h2:      'Read the Summary tab. That’s your session prep.',
+    h2:      'The Summary is your session prep.',
     // ⚑ FIXTURE-GROUNDED: the population (town.population 82) is quoted from the
     // frozen fixture, and the eyebrow's two dials (town.eyebrow "road village ·
     // mountain") are what "a mountain village the road reaches" says.
     // tests/copy/landingProseGrounding.test.js reds when a regenerated fixture
     // leaves this sentence behind. (The bakehouse clause was CUT on 2026-11-10,
     // FOUNDING-WORLDS / the chair's ruling N2: town.prose no longer carries one.)
-    body:    'This is Cnocby: eighty-two people, a mountain village the road reaches. The Summary tab is your session prep. Systems, powers and history sit one tab deeper, for when the party starts digging.',
+    body:    'This is Cnocby: eighty-two people, a mountain village the road reaches. Its systems, powers and history are there for when the party starts digging.',
     library: 'Sign in free to keep your settlements in your Library.',
     // ⛔ `cta` ('Forge a settlement') and `link` ('Read on: the voice') ARE
     // DELETED. Neither was rendered anywhere — the brief block feeds §01's
@@ -122,7 +122,8 @@ export const landing = {
     // fixture's exact seed + config through the SAME forge action as every
     // other generation — same anon cap, no special path. Determinism, quietly.
     forgeExact:    'Forge this exact town',
-    deterministic: 'The same seed makes the same town every time.',
+    // `deterministic` ('The same seed makes the same town every time.') went with its line (the nineteenth chair's
+    // ruling (b), N-96 point 6): with the seed shown to no one it is false as a person meets it.
   },
 
   // ── 03 · The voice ──────────────────────────────────────────────────────────
@@ -142,15 +143,15 @@ export const landing = {
     // 2026-11-04 at the rung-1 landing: the Religious Authorities and the blacksmith; re-grounded
     // 2026-11-07 at the people car's landing: the conflict receipt left with the faction grouping, so three
     // facts remain — the road, the timber, the blacksmith. An OWNER VETO POINT.)
-    body:   'Left is what the engine derived about Cnocby: the road it rolled, the timber it marked out, the blacksmith it seated. Right is the same three facts for the table. Everything it needs is already in the brief.',
+    body:   'Three facts about Cnocby, as worked out and as told at the table.',
     // Owner directive: disclose the AI up front (not prominent). The Narrative
     // Layer is no longer the ONLY AI surface (the Surveyor workshop is another),
     // so this line evolved (W-DOC reconcile, brief §4) from the stale "only AI
     // feature" claim to the SCHEMA-WALL promise: every AI feature reads and
     // proposes; only the deterministic engine writes canon (structural, not
     // policy). The promise is true of the Narrative Layer and every AI surface.
-    aiNote: 'The Narrative Layer is powered by AI. Every AI feature here reads and proposes; only the deterministic engine writes canon.',
-    rawTag: 'what the engine derived',
+    aiNote: 'The Narrative Layer uses AI. It proposes; it does not change the town.',
+    rawTag: 'As worked out',
     credit:      '5 credits',
     cta:         'Narrate',
     // ⛔ THE DOOR OUT OF THE NARRATE REFUSAL (REVIEW-P F4, ODQ §934.24(c)). The CTA

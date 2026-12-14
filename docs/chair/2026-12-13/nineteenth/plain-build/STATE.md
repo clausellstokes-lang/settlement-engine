@@ -347,3 +347,55 @@ SIGNED BY THE SEAT (N-96), PLAIN BUILD 2, continued:
   THE SAME MEASURE SAYS: the card's full-library step (`signedIn && !canSave`) is reached by no signed-in person
   today, so its one ruled line is shown to no one. Named for the chair, not built.
 - F6, F7: the chair's word, right as taken. THE TWO BASE REDS: held for the join's one signing, not taken again.
+
+SIGNED BY THE SEAT (N-96), PLAIN BUILD 2, unit 3 and the slip of (A):
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/lint/presumedThings.widened.register.json` | the two rows' reasons written as sentences | the register's named reason `after-base: site-library-2026-12` (a line naming the site's own Library, printed in the site's chrome and no town's text) | (A): "in the register's own form" |
+| `tests/copy/landingClaimsParity.test.js` | the voice body pins "Everything it needs is already in the brief."; the note pins "only the deterministic engine writes canon"; the seed's sentence pinned | the ruled body and note; the seed's sentence absent and "Forge this exact town" standing, the golden master's two files still required | L10, L11, L9 by (b) |
+| `tests/copy/landingProseGrounding.test.js` | the voice body names the road, the timber and the blacksmith | the voice body names the town and counts the three receipts (the fixture's three receipts still required) | L10 |
+| `e2e/flow-a-generate-save-export.spec.js`, `flow-b-auth-credits-ai.spec.js`, `flow-c-save-journey.spec.js`, `mobile-pointer-targets.spec.js` | the hero found by "Anonymous settlement generator" or "Welcome back. Instant generator" | by "Make a settlement" (no spec told a visitor from a person by the label: flow-b's helper took either, flow-c matched the shared word) | L19 by (d) |
+| `e2e/support/pageProof.js` | waits for "was updated while this page was open" | waits for "SettlementForge has been updated" | L18 |
+| `scripts/lib/style-law-scan.mjs` | the allowance `replay.subtitle` | out: its key no longer holds its phrase | L6 |
+
+## (A), A SLIP OF MINE CURED: THE ROWS' REASONS
+
+The two rows went up at `aa4ffbbcc` with their reasons written as sentences; the register's arm "every row carries a
+named reason" reads a reason only from the register's own list, and so reds at that commit. Cured here: both rows
+carry `after-base: site-library-2026-12`, the register's named reason for "a line ... that names the site's own
+Library page ..., not a house of a town: it prints in the site's chrome and in no town's text". The walker after:
+green but the Defense tab's base red.
+
+## UNIT 3: THE LANDING PAGE (rows L2 to L19), BUILT
+
+Read on the record before the unit (01:00 UTC): the chair's message of 00:57 UTC; no entry newer than N-103.
+
+BUILT, each old beside new in `OLD-NEW.md`: L2 (the wait and the benefit talk out), L6, L7, L8, L9 by ruling (b)
+(the sentence and its element out, nothing in its place; "Forge this exact town" stands alone in its row), L10, L11
+(the disclosure stays), L12, L18, L19 by ruling (d) (both labels "Make a settlement"; `isAnon` still chooses the
+sizes and the cap, as before). L0 as proposed: "simulated" stays where it is the product's claim (L3), "the engine",
+"the seed" and "the simulation" as an actor go.
+
+NOT BUILT, BY ROW: L1 and L17 (ruling (c): the owner's). L3, L4, L13, L14, L15, L16: STAYS as proposed. L5: built at
+unit 2 (row 0.4). NO "house" meaning an institution stands in the landing's sentences (N-103 point 2 (a)).
+
+READ AS THE CHEAPER OF TWO HONEST READINGS (COMMON 16 (b)): L7 and L8 (`landing.brief.h2`, `landing.brief.body`) have
+NO READER in `src/` (the 02 slot that drew the heading went at TE-STRIP-1; the mini dossier draws neither): printed
+nowhere today. Shortened as proposed, their removal a later dead-copy row (the body is still held by its grounding
+test).
+
+A PROMISE THAT STAYS, READ AGAINST THE CODE ONCE (ruling (m)'s kind): L11's "It proposes; it does not change the
+town." says what the old line said ("only the deterministic engine writes canon"): its grounding module and suites
+stand (`aiGrounding.js`, its two suites, held by `landingClaimsParity`).
+
+RUNS BY NAME (01:04 to 01:10 UTC): 46 files (the landing's, the hero's, the stale deploy's, the replay's, found by a
+fixed-string search of the old lines and of their keys, and the walkers). Red, each the same at the base:
+`phoneChromeFloor.census`, `deepCraftKillList`, `docCounts`'s migration count, `negativeAssertionAnchor.walker`,
+`presumedThings.walker`'s Defense tab row, and `proseNumerics` (three arms), A BASE RED NAMED IN NO STATE BEFORE, run
+at the base `84757e85e` in the scratch worktree: the same printed detail line for line; its one row in
+`LandingArtifacts.jsx` is at line 241, above the three lines this unit took out, so nothing of it moves here. The e2e
+specs are not run here (a browser run is the joiner's): FOR THE JOINER, the four specs above find the hero by its new
+name.
+
+THE PHONE'S FLOOR (ruling (w)): unit 3 changes no size; `phoneChromeFloor.census` red as before, not taken again.

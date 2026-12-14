@@ -113,15 +113,18 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
   it('the voice makes no never-invents claim; the AI note and the grounding layer stand', () => {
     // anchored: the body is the rendered paragraph; its receipts sentence is asserted beside it
     expect(landing.voice.body).not.toMatch(/never invents/);
-    expect(landing.voice.body).toMatch(/Everything it needs is already in the brief\./);
-    expect(landing.voice.aiNote).toMatch(/only the deterministic engine writes canon/);
+    expect(landing.voice.body).toMatch(/Three facts about Cnocby, as worked out and as told at the table\./);
+    expect(landing.voice.aiNote).toMatch(/It proposes; it does not change the town\./);
     expect(has('src/domain/aiGrounding.js'), 'grounding module missing').toBe(true);
     expect(has('tests/domain/aiGrounding.test.js'), 'grounding suite missing — the landing claim is no longer proven').toBe(true);
     expect(has('tests/edgeFunctions/aiGroundingContract.test.js'), 'edge grounding contract missing').toBe(true);
   });
 
-  it("'The same seed makes the same town every time.' is backed by the golden master", () => {
-    expect(landing.brief.deterministic).toBe('The same seed makes the same town every time.');
+  // The seed's sentence left (the nineteenth chair's ruling (b), N-96 point 6): with the seed shown to no one it was
+  // false as a person met it. The control that replays the fixture's own seed stands, and the golden master backs it.
+  it("'Forge this exact town' is backed by the golden master, and the seed's sentence is gone", () => {
+    expect(landing.brief.deterministic).toBeUndefined();
+    expect(landing.brief.forgeExact).toBe('Forge this exact town');
     expect(has('tests/property/generatorGoldenMaster.test.js'), 'golden-master suite missing — the determinism claim is no longer proven').toBe(true);
     expect(has('tests/fixtures/generator-golden-master.json'), 'golden-master fixture missing').toBe(true);
   });

@@ -12,6 +12,25 @@ Every sentence this lane changes, in the order a visitor meets it. Each line is 
 | the same, the Realm open | Each house: what it is, who it backs, what it offers. The badge says who put it here: you, the living world, or a dependency. | Each institution: what it is, who it backs, what it offers. (N-103: "house" moved to "institution") |
 | the ? beside a settlement's systems | Safety, viability and defense, read side by side. As judged at the first survey. | Safety, viability and defense. As judged at the first survey. |
 
+## The landing page (PLAIN BUILD 2)
+
+The eyebrow ("A simulator for Dungeon Masters") and the Founder's "Early access to new simulators" are not touched
+(ruling (c)): the owner's.
+
+| where | old | new |
+|---|---|---|
+| the hero, its name read by a screen reader (a visitor) | Anonymous settlement generator | Make a settlement |
+| the same (a signed-in person) | Welcome back. Instant generator | Make a settlement |
+| the hero, under the headline | Every street, every power, every reason the place hasn't collapsed yet. Simulated in seconds, exported in a click. | Every street, every power, every reason the place hasn't collapsed yet. |
+| the sample's heading (printed nowhere today) | Read the Summary tab. That's your session prep. | The Summary is your session prep. |
+| the sample's lead (printed nowhere today) | This is Cnocby: eighty-two people, a mountain village the road reaches. The Summary tab is your session prep. Systems, powers and history sit one tab deeper, for when the party starts digging. | This is Cnocby: eighty-two people, a mountain village the road reaches. Its systems, powers and history are there for when the party starts digging. |
+| beside "Forge this exact town" | The same seed makes the same town every time. | (nothing) |
+| the voice, its lead | Left is what the engine derived about Cnocby: the road it rolled, the timber it marked out, the blacksmith it seated. Right is the same three facts for the table. Everything it needs is already in the brief. | Three facts about Cnocby, as worked out and as told at the table. |
+| the voice, the first column's tag | what the engine derived | As worked out |
+| the voice, the AI's disclosure | The Narrative Layer is powered by AI. Every AI feature here reads and proposes; only the deterministic engine writes canon. | The Narrative Layer uses AI. It proposes; it does not change the town. |
+| the replay, under its heading | One campaign, advanced four months. No account, the same read-outs the simulation produces. | One campaign, advanced four months. |
+| a page left open across an update | SettlementForge was updated while this page was open. Reload the page to forge with the new version. | SettlementForge has been updated. Reload to continue. |
+
 ## The rail (how a settlement was made), a step opened
 
 | where | old | new |

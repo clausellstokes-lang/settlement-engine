@@ -63,7 +63,7 @@ export const en = Object.freeze({
   hero: {
     eyebrow:    'A simulator for Dungeon Masters',
     title:      'Forge a settlement worth running a campaign in.',
-    subtitle:   'Every street, every power, every reason the place hasn’t collapsed yet. Simulated in seconds, exported in a click.',
+    subtitle:   'Every street, every power, every reason the place hasn’t collapsed yet.',
     cta:        'Begin a settlement',
     // ⚠ THE PROMISE IS SCOPED TO WHAT THE CODE ACTUALLY DOES (2026-09-18). It read
     // "Your first dossier is yours to keep", which claims durable ownership, and
@@ -1114,7 +1114,7 @@ export const en = Object.freeze({
     // lib/staleDeploy.js: a tab left open across a deploy. forgeUpdated replaces
     // forgeStart when the failure was a chunk of the previous build (HomeHero is lazy,
     // so the register is loaded there; the EAGER notice keeps its own literals).
-    forgeUpdated:      'SettlementForge was updated while this page was open. Reload the page to forge with the new version.',
+    forgeUpdated:      'SettlementForge has been updated. Reload to continue.',
     realmSlots:        'There aren’t enough free save slots for a realm this size. Clear a few, then try again.',
     realmBuild:        'The realm didn’t come together this time. Try once more.',
     mapExport:         'The map didn’t finish exporting. Try once more.',
@@ -1736,7 +1736,7 @@ export const en = Object.freeze({
   replay: {
     eyebrow:  'A region waking up',
     title:    'Watch a region wake up',
-    subtitle: 'One campaign, advanced four months. No account, the same read-outs the simulation produces.',
+    subtitle: 'One campaign, advanced four months.',
     stepLabel: 'Month {step} of {total}',
     prev:     'Back',
     next:     'Advance a month',
