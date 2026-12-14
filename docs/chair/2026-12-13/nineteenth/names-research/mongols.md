@@ -1,7 +1,9 @@
 # NAMES RESEARCH 1: Mongols (row G), men and women
 
-Taken up because no second words seat was seated when row F was done (start file: "if none is seated when you
-finish F, go on with G").
+Taken up because no second words seat was on the record when row F was done (start file: "if none is seated when you
+finish F, go on with G"). N-122 point 7 (d), read at this row's commit, briefs NAMES RESEARCH 2 for the Mongols to the
+Japanese. SO THIS ROW IS OFFERED TO THAT SEAT AS A STARTING POINT: where its own Mongol file stands, ITS FILE GOVERNS
+and this one is set aside.
 
 THE AGE: the Mongol empire of the 12th to the 14th century: the Secret History's steppe and the khanates after it,
 which the Steppe-inspired profile evokes. One name, sometimes with the clan; women named as men are, by one name.

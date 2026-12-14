@@ -18,7 +18,9 @@ This seat writes only under `docs/chair/2026-12-13/nineteenth/names-research/` a
 | F | Rus' | `rus.tsv`, `rus.md` | 25 men, 29 women | 22 men, 46 women (47) | 33 | 21 | `858b79f9e` |
 | G | Mongols | `mongols.tsv`, `mongols.md` | 29 men, 18 women | 24 men (28), 49 women | 24 | 23 | this push |
 
-THE CLOSE: rows A to G done whole; H (Nahua), I (Maya), J (Greek of the polis), K (Japanese) not begun. `FOR-THE-OWNER.md`
+THE CLOSE: rows A to F, this seat's half, done whole. Row G (Mongols) was done before N-122 point 7 (d) was read: that
+entry gives G to K to NAMES RESEARCH 2, so row G is OFFERED to that seat as a starting point, and its own Mongol file
+governs where it stands. `FOR-THE-OWNER.md`
 is the owner's plain account of all seven. Closed at the seat's own line estimate (about 250,000 of 300,000), with
 room kept for a clean close rather than a half-done people.
 
@@ -35,7 +37,8 @@ chair): Chinese women 12 short, Rus' women 18 short, Mongol women about 31 short
   forms; the age's own spelling was taken over the list's modern half.
 - Row E: Lü and Han were left out of the family names (Lü would print as the list's Lu; Han is in today's family list
   as a Korean entry); Meng and Zeng were entered in their place.
-- Row G: taken up by the start file's own word (no second words seat on the record at F's close). Spelling: names of
+- Row G: taken up by the start file's own word (no second words seat on the record at F's close); N-122 (d), read
+  after, gives it to NAMES RESEARCH 2: offered, not withdrawn, so that nothing researched is lost. Spelling: names of
   two words joined by a hyphen, as the list's Altan-Gua.
 - The church-calendar names of row F are entered KNOWN with a note, not left out: the cheaper of two honest readings of
   rule 5 (the age did form women's names so; their bearers in the age were not found).
@@ -85,10 +88,10 @@ chair): Chinese women 12 short, Rus' women 18 short, Mongol women about 31 short
 
 A successor (on any account) starts from this file alone. Read COMMON-NINETEENTH and the start file on the chair's
 record (`docs/chair/2026-12-13/nineteenth/`), the chair's entries newer than N-121 that name this seat or a second words
-seat, then this STATE. Rows A to G are done whole (table above). NEXT: H (Nahua: men 35, women 56), then I (Maya: men
-51, women 39, lineage names 10; say so and stop if the old given names cannot reach the bar), J (Greek of the polis: men
-55, women 46), K (Japanese: men 57, women 63; of clan names only the age's rule and how many are attested), UNLESS a
-second words seat holds them on the record. Read today's entries of the people first (`../peoples-count/PEOPLES.tsv`,
+seat, then this STATE. Rows A to G are done whole (table above). NOTHING IS NEXT FOR THIS SEAT: G to K are NAMES RESEARCH 2's
+(N-122 point 7 (d)); a successor here does only what the chair names by message or on the record. Should the chair
+give this lane H onward: H (Nahua: men 35, women 56), I (Maya: men 51, women 39, lineage names 10; say so and stop if
+the old given names cannot reach the bar), J (Greek of the polis: men 55, women 46), K (Japanese: men 57, women 63). Read today's entries of the people first (`../peoples-count/PEOPLES.tsv`,
 by culture and people), read the shortfall by the name (doubles in two spellings count once) and add one in ten. For
 each people: `<people>.tsv` (7 columns: name, list, source_kind, source, age, held, note) and `<people>.md`; SEEN only
 where a search of the sitting showed the name, at least half SEEN; check no row repeats today's list (normalise accents
