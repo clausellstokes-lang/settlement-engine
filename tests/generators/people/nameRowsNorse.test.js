@@ -75,20 +75,30 @@ describe("the Norse-inspired row's own rules", () => {
       expect(r.name).not.toMatch(/\b[IVX]+$/);
     }
   });
-  it('the trade by the face\'s own title, a home elsewhere, the Skald for a man and rarely; a veiled card bears no word of its own trade', () => {
+  it('the trade by the face\'s own title, a home elsewhere, the Skald rarely; a veiled card bears no word of its own trade', () => {
     let trades = 0; let skalds = 0;
     for (const r of many(6000, (i) => ({ title: 'the smith', gender: i % 2 ? 'female' : 'male' }))) {
       if (r.form !== 'tradeOrigin') continue;
       const second = String(readNameParts(r.name).second);
       if (second === 'Smith') trades += 1;
-      if (second === 'Skald') { skalds += 1; expect(ROW.pools.givens.male).toContain(readNameParts(r.name).given); }
+      if (second === 'Skald') skalds += 1;
     }
     expect(trades).toBeGreaterThan(300); expect(skalds).toBe(0);
     const potter = many(8000, (i) => ({ title: 'the abbot', gender: i % 2 ? 'female' : 'male' })).filter((r) => r.form === 'tradeOrigin');
     const skaldShare = potter.filter((r) => /the Skald$/.test(r.name)).length / potter.length;
-    expect(skaldShare).toBeGreaterThan(0.01); expect(skaldShare).toBeLessThan(0.05);
+    // the row's own share, 1/20 of the trade-or-home draws; a woman bears it as a man does (N-132 point 2 (c)), so the mixed sample
+    // sits at the row's figure (was more than 0.01 and less than 0.05, when the women bore none)
+    expect(skaldShare).toBeGreaterThan(0.035); expect(skaldShare).toBeLessThan(0.065);
     for (const r of potter) expect(r.name).toMatch(/ the (Skald|Easterner|Westerner|Southerner|Islander)$/);
     for (const r of many(3000, () => ({ title: 'the smith', veiled: true }))) expect(r.name).not.toMatch(/the Smith/);
+  });
+  it('a woman bears "the Skald" as a man does, and as rarely (N-132 point 2 (c), amending N-25 point 4 (e)); no "the Poetess"', () => {
+    for (const gender of ['female', 'male']) {
+      const sample = many(8000, () => ({ title: 'the abbot', gender })).filter((r) => r.form === 'tradeOrigin');
+      const share = sample.filter((r) => /the Skald$/.test(r.name)).length / sample.length;
+      expect(share, gender).toBeGreaterThan(0.035); expect(share, gender).toBeLessThan(0.065);
+      for (const r of sample) expect(r.name).not.toMatch(/Poetess/);
+    }
   });
   it('the mark "the Young" only on a man of the middling or the noble whose father\'s name is his own', () => {
     let marked = 0;

@@ -186,10 +186,10 @@ function secondOf(row, kind, input, k) {
     case 'mother': return `${genitiveOf(pickAt(p.mothers, at('mother')), 'female', p.genitive)}${p.patronymic[input.gender === 'female' ? 'female' : 'male']}`;
     case 'byname': return pickAt(input.gender === 'female' ? p.bynamesWomen : p.bynames, at('byname'));
     case 'tradeOrigin': {
-      // N4: the face's own trade (never on a veiled card), else rarely the Skald for a man, else a home elsewhere
+      // N4: the face's own trade (never on a veiled card), else rarely the Skald, a woman as a man (N-132 point 2 (c)), else a home elsewhere
       const own = input.veiled ? null : p.tradeBynameOf[String(input.title || '')];
       if (!k && own) return own;
-      if (!k && input.gender !== 'female' && keyed(input.value, input.id, 'skald') < p.skald.share) return p.skald.byname;
+      if (!k && keyed(input.value, input.id, 'skald') < p.skald.share) return p.skald.byname;
       return pickAt(p.origins, at('home'));
     }
     case 'dwelling': return pickAt(p.dwellings, at('dwelling'));

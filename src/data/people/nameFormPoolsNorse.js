@@ -82,7 +82,7 @@ export const NORSE_POOLS = Object.freeze({
   bynames: NORSE_BYNAMES,
   bynamesWomen: NORSE_BYNAMES_WOMEN,
   tradeBynameOf: NORSE_TRADE_BYNAME_OF,
-  /** "the Skald", a man's, rarely, within N4 (N-25 point 4 (e)); the woman's "the Poetess" is held for the chair's word */
+  /** "the Skald", rarely, within N4, borne by a woman as by a man (N-25 point 4 (e) as N-132 point 2 (c) amends it: no "the Poetess") */
   skald: Object.freeze({ byname: 'the Skald', share: 1 / 20 }),
   origins: NORSE_ORIGINS,
   rulerBynames: NORSE_RULER_BYNAMES,
