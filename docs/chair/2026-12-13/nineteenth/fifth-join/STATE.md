@@ -1,5 +1,68 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 11: STATE (kept current at every push; FIFTH JOIN 10's and earlier sections below are left as they were)
+
+`git rev-parse HEAD` at seating: 374158f6fdf0435e7119eb3b8fb4c33cf9fa9328, equal letter for letter to the lane read by name.
+Seat: FIFTH JOIN 11, the joiner seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe).
+Session: session_01ACmDYYcrJqKsAgnK7sodvu.
+Seated at 22:25 UTC on 2026-12-14 (T-23 point 3). Start file:
+`docs/chair/2026-12-14/twentieth/prompts/START-FIFTH-JOIN-11.txt` on the record at `b2998157a1b2`, sha256
+`4d53e194aba7a2e24dd03125d90e34b561e5b635a41850e0ade2153b2bcf4f4a`, checked at seating. NOTHING NAMED AT SEATING: the
+switch of the six rebuilt tabs (four lanes, a tab a merge, from merge 51), the floating list and the look's lanes, each
+by the chair's message at the sha it names. This seat cures nothing.
+
+## STEP 1, THE BASE (22:27 to 23:02 UTC)
+
+The checkout unshallowed whole; `review-fixes-2026-07-08` fetched by name (read, never written); `npm ci` exit 0. THE
+THREE GATES of a lane's push, each through `scripts/gate-tail.sh`: `typecheck:ratchet` exit 0, `typecheck:domain:strict`
+exit 0, `lint` exit 0. EVERY TEST FILE UNDER `tests/security` BY NAME (234 files, 22:31 to 22:58 UTC): 231 green, 1
+skipped, 2 red, 2,894 of 2,897 cases green: THE JOIN'S OWN TWO ALONE (`houseDescReadCensus` 1, the census's pinned
+total; `playerFilesAtRest` 1, (f) the census with its count pin), as at merge 50. THE FILES HELD FOR THE ONE SIGNING,
+with the edge guard and the app's own voice, by name (8 files, 119 cases): 5 green (`dossierBarLive`,
+`dossierRailLive`, `dossierNarrativeNavGate`, the edge guard, the app's own voice), 3 red, 6 cases, EACH AS FIFTH JOIN
+10's LIST HOLDS IT: `organicSamples` drift guard 1 (`dossier-desk.html` stale first); `proseNumerics` 3 (the baseline,
+the ceilings, the +1 leak arm; red before merge 47, its titles unchanged); `sovereigntyLightingContract.walker` 2 (the
+estate's file count 4,373 against its pin of 3,996; the each-family park debt). Nothing moved since merge 50.
+
+## THE TABLE OF MERGES (FIFTH JOIN 11)
+
+| n | lane | sha merged | merge commit | conflicts | the lane's own tests | the hook's gates |
+|---|---|---|---|---|---|---|
+| (none yet) | | | | | | |
+
+## HELD FOR THE ONE SIGNING (FIFTH JOIN 11), none taken
+
+FIFTH JOIN 10's list below stands whole. Rows of the switch and of the look are added here as each merge brings them.
+
+## RESUME PLAN (FIFTH JOIN 11; kept current)
+
+1. A full clone (`git fetch --unshallow origin`), `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08`
+   (read, never written), `npm ci`. This tip's figures are the successor's base (COMMON point 16 (d)): STEP 1 above.
+2. MADE AND PUSHED: the base alone (this STATE). No merge yet.
+3. NEXT, each by the chair's message alone at the sha it names, never a lane's tip, each pushed alone with one line to
+   the chair (the merge's number, the lane, the sha merged, the new tip, the reds by file as FORM or the join's own):
+   THE FOUR LANES OF THE SWITCH (`lane/switch-tabs-a-2026-12-14` People then Resources; `-b-` Power then Services;
+   `-c-` Economics; `-d-` Institutions), a tab a merge from merge 51; then `lane/first-screen-2026-12-14`; then the
+   look's lanes (`look-summary`, `look-chrome`, `look-systems`, `look-world-a`, and the notes' and second world lane).
+4. WHERE THE LANES MEET (T-21 point 8; T-22 point 1 (c); T-23 point 3): the samples' registry and the walkers and
+   registers naming the six pairs, every lane's rows kept; THE ONE SECURITY ARM SHARED BY TWO TABS, changed by each lane
+   in the id's form alone, kept once, the Economics' cure TABS SWITCH C 1's (any other difference: STOP BY MESSAGE
+   ALONE); once Resources and Economics are both in, the resources' view file takes its helper from the economics' view
+   file at its new path, written in the merge's commit and said in the line to the chair (a tree that does not load is
+   a STOP); the look's lanes meet in the kit's sheets, the registry of mounts, the size pins and the router, each kept
+   whole from both sides; A SIZE PIN OR CEILING IS NEVER TAKEN AGAIN BY THIS SEAT: listed old and new under HELD FOR THE
+   ONE SIGNING. A red of form in an earlier merge's test that now meets a rebuilt tab: listed by file and case for the
+   join's cures' builder. A SECURITY RED STOPS THE MERGE: nothing pushed, particulars to the chair by message alone.
+5. BEFORE THE PUSH OF EVERY MERGE OF A TAB: the three gates; every file under `tests/security` by name (234 files, about
+   27 minutes, in the background with its exit code in its own log, waited in the foreground under ten minutes a wait;
+   the join's own two alone allowed); the files that name the merged tab (its own tests, the page's walkers and
+   registers, the size pins); the edge guard and the app's own voice by name; T-4 point 2 (d)'s five files; reds classed
+   at the first parent in a scratch worktree outside the repository.
+6. NOT NAMED (T-21 point 1, the site first): the players' lane, the rumors' lane, the join's cures' lane, the names'
+   lanes, the veil's lane.
+7. THE CHAIR MAY STOP EVERY SEAT at the week's line: push what passes the gates, say the tip in one line; a merge half
+   made is abandoned, never pushed. A successor on another account starts from this STATE alone.
+
 # FIFTH JOIN 10: STATE (kept current at every push; FIFTH JOIN 9's and earlier sections below are left as they were)
 
 `git rev-parse HEAD` at seating: becc57644ed6e3ec8a98a6e21ae3eac06669c66b, equal letter for letter to the lane read by name.
