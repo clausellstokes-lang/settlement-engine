@@ -1,5 +1,35 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 4: STATE (kept current at every push; FIFTH JOIN 3's, 2's and 1's sections below are left as they were)
+
+`git rev-parse HEAD` at seating: d3cb5a1407603f488195bd2908a7e1f22bbc6d9b, equal letter for letter to the lane read by name.
+Seat: FIFTH JOIN 4, the joiner seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
+Session: session_01FbPLbcDJyFrXRLS6KBmnnZ. Seated at 00:36 UTC on 2026-12-14 (N-103 point 1).
+Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-FIFTH-JOIN-4.txt` on the record at `80ca196b48`, sha256
+`97408953412f66c7dbfdb7127bd7ee28f73a0e4a3eef682878fe31a17729b61b`, checked at seating. THE ORDER: merge 11 (the
+sign-in's lane) at the sha the chair names after SIGNIN 19's close; then each lane the chair names by sha. No second
+set of runs. BY THE BAR this seat cures nothing; a red already classed is named by its line and not measured again.
+
+## STEP 1, THE BASE (00:36 to 00:38 UTC)
+
+The checkout unshallowed whole; `npm ci` exit 0. By COMMON point 16 (d) the base is FIFTH JOIN 3's: its gates at its
+last push and its one set of runs, not run again. Sent to the chair at 00:38 UTC.
+
+## THE TABLE OF MERGES (FIFTH JOIN 4)
+
+| n | lane | sha merged | merge commit | conflicts | the lane's own tests | the hook's gates |
+|---|---|---|---|---|---|---|
+| 12 | PEOPLE VOICES 1's, `lane/people-voices-2026-12-13` (CLOSED; named by the chair's message of 00:57 UTC, AHEAD OF MERGE 11) | `3830656ff89042696d8c3606b22dafd103e4c975` (read by name at 00:57 UTC: equal) | `6062067f1d48e581d7ddba0830f24c1f79307c93` | NONE; the tree equals git's own merge (`git merge-tree`, `03f141c1b7`); the lock file unchanged. The lane was cut at `739d33936a` and lacked merges 8 and 10: of the 34 files both sides changed since the cut, 33 are equal on both (merge 9's, which the lane merged itself) and `src/components/new/npcComponents.jsx` moves by the lane's own four lines alone (the join's side equal to the tabs' tip there). THE LANES MET IN NO FILE | 23 files by name, 00:58 to 01:05 UTC: the 6 test files the merge changes, the lane's named list (its 11 `tests/domain/voices/` files, `data/voicesLines`, `cardRootsOwnerOnly`, `voicesOnlyInTheSlot`, `voicesShareSilent`, `stablePickIds.walker`, `presumptionClasses.walker`, `voicesLinesImporters`, `security/voicesVeil`, `ui/peopleRollProves`), `security/liveCardReadsItsPage` (the tabs' live card, whose file the lane moves) and the two walkers that read every test file: 19 green, 4 red (316 of 320 tests green). EVERY RED AS CLASSED, nothing new: `negativeAssertionAnchor.walker` 10 in 6 files and `mutationCoverageManifest` TOTALITY 10 files, MERGE 9's ROW (the tabs' lane's own; THE JOIN'S NEXT CURES, N-102 point 4 (a)); `ui/peopleRollProves` one case ("the live card reads the store's town") and `domain/voices/voicePlan` one case (dp-metropolis-10's liar, `LIE.front.other.1`), THE VOICES' LANE'S OWN CLASSED REDS (its STATE; the chair's message, point 2), the second A PIN OF A BORN TOWN HELD FOR THE JOIN'S ONE SIGNING | at the push |
+
+## RESUME PLAN (FIFTH JOIN 4; a successor starts here alone)
+
+1. As FIFTH JOIN 1's plan, step 1. Then read this section, and the record's entries newer than N-103 that name the join.
+2. MADE: merge 12 (the voices' lane), ahead of merge 11 by the chair's message of 00:57 UTC.
+3. NEXT: merge 11, `lane/site-page-signin-2026-12-08` at the sha the chair names after SIGNIN 19's close (N-100 point 2
+   (a)); a conflict in any file is a stop said with the file's name; then the doors' lane, and each lane the chair
+   names by sha. After each merge: its own test files by name and the walkers that read every test file; the push;
+   the tip in one line to the chair.
+
 # FIFTH JOIN 3: STATE (kept current at every push; FIFTH JOIN 2's and FIFTH JOIN 1's sections below are left as they were)
 
 `git rev-parse HEAD` at seating: f216e802634565000a07028771467abeb296656c, equal letter for letter to the lane read by name.
