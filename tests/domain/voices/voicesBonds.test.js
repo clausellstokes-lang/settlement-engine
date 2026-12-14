@@ -77,10 +77,16 @@ describe('the bonds of the heart', () => {
 
   it('every bound of a named pair holds; a secret of the heart or the family holds no bond', () => {
     let pairs = 0; let same = 0; let withPast = 0;
+    /** @type {Record<string, number>} */ const met = { family: 0, rival: 0, enemy: 0 };
     for (const { seed, s } of born) {
       const npcs = byId(s);
       const ties = /** @type {any[]} */ (s.relationships || []);
       const tiesOf = (/** @type {string} */ a, /** @type {string} */ b) => ties.filter((t) => (t.from === a && t.to === b) || (t.from === b && t.to === a)).map((t) => t.type);
+      // THE ANCHOR (PEOPLE VOICES 3, unit 4): the positive form of the three negatives below, through the same `tiesOf`, where a pair holds the kind
+      for (const kind of Object.keys(met)) {
+        const t = ties.find((x) => x.type === kind);
+        if (t) { expect(tiesOf(t.from, t.to), `${seed}: ${kind}`).toContain(kind); met[kind] += 1; }
+      }
       for (const [id, b] of bondsOf(s)) {
         const n = npcs.get(id);
         const where = `${seed} ${n?.name}`;
@@ -98,10 +104,10 @@ describe('the bonds of the heart', () => {
           if (n.gender && n.gender === o.gender) same += 1;
           const fam = familyNameOf(n.name);
           expect(fam && fam === familyNameOf(o.name), `${where} and ${o.name}: no family name in common`).toBe(false);
-          expect(tiesOf(id, bond.other), `${where} and ${o.name}: no family tie`).not.toContain('family');
+          expect(tiesOf(id, bond.other), `${where} and ${o.name}: no family tie`).not.toContain('family'); // anchored: the same tiesOf answers toContain('family') where a pair holds it (met over the set)
           if (when === 'present') {
-            expect(tiesOf(id, bond.other), `${where} and ${o.name}: a present pair, no rival`).not.toContain('rival');
-            expect(tiesOf(id, bond.other), `${where} and ${o.name}: a present pair, no enemy`).not.toContain('enemy');
+            expect(tiesOf(id, bond.other), `${where} and ${o.name}: a present pair, no rival`).not.toContain('rival'); // anchored: the same tiesOf answers toContain('rival') where a pair holds it (met over the set)
+            expect(tiesOf(id, bond.other), `${where} and ${o.name}: a present pair, no enemy`).not.toContain('enemy'); // anchored: the same tiesOf answers toContain('enemy') where a pair holds it (met over the set)
           }
           expect(b.present?.other && b.past?.other ? b.present.other !== b.past.other : true, `${where}: two bonds, two people`).toBe(true);
         }
@@ -111,6 +117,7 @@ describe('the bonds of the heart', () => {
     expect(pairs, 'named pairs').toBeGreaterThan(10);
     expect(same / pairs, `${same} of ${pairs} named pairs of one gender`).toBeLessThan(0.25);
     expect(withPast, 'some hold a present bond and a past one').toBeGreaterThan(0);
+    for (const kind of Object.keys(met)) expect(met[kind], `the births hold a ${kind} tie (the anchor met it)`).toBeGreaterThan(0);
   });
 
   it('peppered: most hold none, about one in four any', () => {

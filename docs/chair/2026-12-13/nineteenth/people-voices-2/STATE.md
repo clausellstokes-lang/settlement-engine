@@ -487,6 +487,17 @@ office. RUN BY NAME: `domain/rumors/{rumorWords,townRumors}`, `domain/voices/voi
 `components/rumorsTabFaces`, `lint/{styleLaw,presumptionClasses,stablePickIds}.walker`, `domain/viabilityTruePage`: 8
 of 8 files, 163 of 163.
 
+## UNIT 4: THREE ANCHORS (signed in advance)
+
+`tests/domain/voices/voicesBonds.test.js`, "every bound of a named pair holds": its three bare negatives (no `family`
+tie; a present pair, no `rival`; no `enemy`) each gain the positive form of the same assertion in the same test: for
+each kind, where a pair of the births holds it, the same `tiesOf` answers `toContain(kind)`, and the births are held to
+meet each kind (family, rival and enemy are all met over the 48). Each negative carries its one-line `// anchored:`
+marker. Nothing else of the file changes. THE WALKER (`tests/lint/negativeAssertionAnchor.walker.test.js`): before, it
+names this file with 3 sites (18 files in all); after, not at all (17). Its other rows are other lanes' (the rumors' tab
+and words, the whisper's one, the staple's, the joins', the security and ui files), and its second red ("the
+generation-facing quarantine") is the staple's rows: not this seat's. The bonds test 8 of 8.
+
 ## SIGNED BY THE SEAT (N-96), PEOPLE VOICES 3
 
 | file | old | new | cause |
@@ -512,7 +523,7 @@ the chair's entries on the record newer than N-113 that name this seat or lane. 
 - U2 BUILT (above).
 - U3 BUILT (above).
 - U6 BUILT (above; N-114 point 2 (c), built before U4 as a ruling on the record).
-- U4: three anchors in `tests/domain/voices/voicesBonds.test.js` (start file, UNIT 4).
+- U4 BUILT (above).
 - U5: the sameness table, turned (PEOPLE VOICES 2's RESUME PLAN, U9), a measure only.
 - The close: `LINES-3.md` beside `LINES.md`; this section whole; `PEOPLE VOICES 3 BUILT <sha>` to the chair.
 Every line change: edit the table, then `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`,
