@@ -1,0 +1,72 @@
+// PEOPLES COUNT 1, unit 2: the Celtic-inspired culture sorted by people. Key in ../scripts/build-peoples.mjs.
+// Peoples, finer than a table hears so that unit 4 can join them: Irish, Scottish (the two Gaelic), Welsh, Breton
+// (the Britons), with English and Norse strays. SH on an Irish entry: shared by the Irish and the Scottish.
+// "plain" is an English word that claims no people.
+export const SORT = {
+  settlementPrefixes: { D: 'Irish|S|SH', O: {
+    Caer: 'Welsh|S', Llan: 'Welsh|S', Aber: 'Welsh|L|SH|also of eastern Scotland', Pen: 'Welsh|S|SH|also Cornish', Tre: 'Welsh|S|SH|also Cornish',
+    Bal: 'Scottish|L|SH', Ben: 'Scottish|S', Glen: 'Scottish|S|SH', Inver: 'Scottish|S', Strath: 'Scottish|S',
+    Knock: 'Irish|S', Rath: 'Irish|S', Ring: 'Irish|L', Cnoc: 'Irish|S', Bail: 'Irish|L', Cath: 'Irish|L', Doire: 'Irish|S',
+    Gort: 'Irish|S', Lough: 'Irish|S', Magh: 'Irish|S', Nead: 'Irish|L', Tigh: 'Irish|L|SH',
+  } },
+  settlementSuffixes: { D: 'English|S|C:germanic', O: {
+    by: 'Norse|S|C:norse', thorpe: 'Norse|L|C:norse,SH|also English', thwaite: 'Norse|S|C:norse', garth: 'Norse|S|C:norse',
+    holme: 'Norse|S|C:norse', beck: 'Norse|S|C:norse', gill: 'Norse|S|C:norse', fell: 'Norse|S|C:norse', ness: 'Norse|L|C:norse,SH|also English',
+    sike: 'Norse|L|C:norse', dale: 'English|S|C:germanic,SH|also Norse', glen: 'Scottish|S', combe: 'English|L|C:germanic|from the Britons\' cwm',
+    burn: 'English|L|C:germanic|the Scots word',
+  } },
+  maleNames: { D: 'Irish|S', O: {
+    Brennan: 'Irish|L|A|a surname as a given name', Cael: 'Irish|L', Eamon: 'Irish|L|A|a later spelling', Finn: 'Irish|S|SH',
+    Gareth: 'Welsh|L|A|from Malory, in English', Hugh: 'English|L|C:germanic|Norman', Ian: 'Scottish|S|A', Keir: 'Scottish|L|A|a surname as a given name',
+    Liam: 'Irish|S|A|a modern short form', Malcolm: 'Scottish|S', Niall: 'Irish|S|SH', Owen: 'Welsh|S|SH|also the Irish Eoghan',
+    Patrick: 'Irish|S|SH', Quinn: 'Irish|L|A|a surname as a given name', Rory: 'Irish|S|SH', Seamus: 'Irish|S|A|a later form', Uilliam: 'Irish|L|A',
+    Aidan: 'Irish|S|SH', Brian: 'Irish|S|SH', Connor: 'Irish|L|A|anglicized', Donal: 'Irish|L', Fergus: 'Irish|S|SH',
+    Gawain: 'Welsh|L||the knight of the tales, from Gwalchmai', Hamish: 'Scottish|S|A|anglicized', Ivor: 'Scottish|L|SH|from the Norse Ivarr',
+    Kieran: 'Irish|L|A|anglicized', Murdoch: 'Scottish|S|A|anglicized', Nuada: 'Irish|S|F|a god of the tales', Padraig: 'Irish|L', Rian: 'Irish|L',
+    Sorley: 'Scottish|S|A|anglicized from Somhairle', Tormod: 'Scottish|S', Uilleam: 'Scottish|L', Alastair: 'Scottish|S',
+    Emmet: 'Irish|L|A|a surname as a given name', Illann: 'Irish|L', Killian: 'Irish|L|A|anglicized', Malachy: 'Irish|L',
+    Proinsias: 'Irish|S|A|the later Irish form of Francis', Seosamh: 'Irish|S|A', Teague: 'Irish|L|A|anglicized',
+    Vortigen: 'Welsh|L||the Britons\' Vortigern, misspelled', Wulfric: 'English|S|C:germanic', Yves: 'Breton|S|SH|also French',
+    Barra: 'Irish|L', Caoilfhinn: 'Irish|L|I|a woman\'s name in the men\'s list', Giolla: 'Irish|L|I|a name\'s first part, not a name',
+    Hector: 'Scottish|L|A|anglicized Eachann', Irial: 'Irish|L', Niamhan: 'Irish|U', Peadar: 'Irish|L', Uinseann: 'Irish|S|A',
+    Veradach: 'Irish|U|I', Waitling: 'English|U|I', Daigh: 'Irish|U', 'Eanán': 'Irish|L', 'Háken': 'Norse|S|C:norse',
+    Laighen: 'Irish|U|I|a province\'s name', Nechtan: 'Scottish|S|SH|Pictish and Irish', 'Pól': 'Irish|L', Ruadh: 'Irish|L|I|an epithet, red',
+  } },
+  femaleNames: { D: 'Irish|S', O: {
+    Aisling: 'Irish|L|A|a modern given name', Ciara: 'Irish|L', Deirdre: 'Irish|L', Eileen: 'Irish|L|A|anglicized',
+    Fiona: 'Scottish|S|A|an eighteenth century coinage', Grainne: 'Irish|L', Honor: 'English|L|C:germanic', Isolde: 'Breton|L|SH|of the tales',
+    Kathleen: 'Irish|S|A|anglicized', Maeve: 'Irish|L|A|anglicized', Orla: 'Irish|L|A|anglicized', Rhiannon: 'Welsh|S||of the tales',
+    Siobhan: 'Irish|L', Una: 'Irish|L', Bronwyn: 'Welsh|L|A', Cara: 'Irish|L|A', Erin: 'Irish|S|A|a modern given name', Moira: 'Irish|L|A|anglicized',
+    Treasa: 'Irish|L|A', Dervla: 'Irish|L|A|anglicized', Finnuala: 'Irish|L', Saoirse: 'Irish|S|A|a twentieth century given name',
+    Tailte: 'Irish|L||a goddess of the tales', Tlachtga: 'Irish|L||a figure of the tales', Banbh: 'Irish|S|F|a goddess of Ireland',
+    Cesair: 'Irish|L||a figure of the tales', 'Ériu': 'Irish|S|F|a goddess of Ireland', 'Fódla': 'Irish|S|F|a goddess of Ireland',
+    Inghean: 'Irish|S|I|the word daughter, not a name', Morrigan: 'Irish|S|F|a goddess', 'Nóinín': 'Irish|L|A|a modern name, daisy',
+    Olwen: 'Welsh|S', Peig: 'Irish|L|A|a pet form', 'Réalt': 'Irish|L|A|a modern name, star', Tailtiu: 'Irish|L||a goddess of the tales',
+    'Vénus': 'Roman|S|C:latin,F|the Roman goddess', Liber: 'Roman|S|C:latin,F|a Roman god', 'Clíodhna': 'Irish|L||a figure of the tales',
+    Fuamnach: 'Irish|L', 'Naomhán': 'Irish|U|I|a man\'s form', 'Rónán': 'Irish|S|I|a man\'s name in the women\'s list', 'Scáthach': 'Irish|L',
+    Teamhair: 'Irish|L|I|the place Tara', 'Bé Bhinn': 'Irish|L', Cnoc: 'Irish|S|I|the word hill, not a name', Uathach: 'Irish|L',
+    'Saidhbhín': 'Irish|L', 'Dáirine': 'Irish|L', Credhe: 'Irish|L',
+  } },
+  surnames: { D: 'Irish|S|A|anglicized, a later age\'s form', O: {
+    MacDonald: 'Scottish|S|A', MacAlister: 'Scottish|S|A', MacBride: 'Irish|L|A,SH', MacCulloch: 'Scottish|S|A', MacEwan: 'Scottish|S|A',
+    MacGillivray: 'Scottish|S|A', MacGregor: 'Scottish|S|A', MacIntyre: 'Scottish|S|A', MacKenzie: 'Scottish|S|A', MacLachlan: 'Scottish|S|A',
+    MacLean: 'Scottish|S|A', MacMillan: 'Scottish|S|A', MacPherson: 'Scottish|S|A', MacQuarrie: 'Scottish|S|A', MacRae: 'Scottish|S|A',
+    MacSween: 'Scottish|S|A', MacTaggart: 'Scottish|S|A', MacTavish: 'Scottish|S|A', MacWhirter: 'Scottish|S|A', Lamont: 'Scottish|S|A',
+    Beaton: 'Scottish|L', Chisholm: 'Scottish|L|C:germanic|Scots or Norman, not Gaelic', Colquhoun: 'Scottish|S|A', Dunbar: 'Scottish|S',
+    Drummond: 'Scottish|S', Erskine: 'Scottish|L|C:germanic|Scots, not Gaelic', Forbes: 'Scottish|S', Gordon: 'Scottish|L|C:germanic|Norman, not Gaelic',
+    Grant: 'Scottish|L|C:germanic|Norman, not Gaelic', Hay: 'Scottish|L|C:germanic|Norman, not Gaelic', Innes: 'Scottish|S',
+    Johnston: 'Scottish|L|C:germanic|Scots, not Gaelic', Livingstone: 'Scottish|L|C:germanic|Scots, not Gaelic', Menzies: 'Scottish|L|C:germanic|Norman, not Gaelic',
+    Murray: 'Scottish|L|SH', Fitzgerald: 'Irish|S|A|Norman-Irish', Burke: 'Irish|S|A|Norman-Irish', Walsh: 'Irish|S|A|Norman-Irish',
+    Roche: 'Irish|S|A|Norman-Irish', Power: 'Irish|S|A|Norman-Irish', Sweetman: 'Irish|L|A|Norman-Irish', Jordan: 'Irish|L|A|Norman-Irish',
+    Tobin: 'Irish|L|A|Norman-Irish', Clifford: 'English|S|C:germanic', Thornton: 'English|S|C:germanic', Ward: 'Irish|L|A,SH',
+    Hayes: 'Irish|L|A', Carey: 'Irish|L|A',
+  } },
+  titles: { D: 'plain|S', O: {
+    Druid: 'plain|S|F|the old faith\'s office', Archdruid: 'plain|L|F,I', Laird: 'Scottish|S||Scots, a landholder',
+    Witchfinder: 'plain|S|A|a seventeenth century word', Craftmaster: 'plain|U|I', Moneykeeper: 'plain|U|I', Bard: 'plain|S|SH',
+  } },
+  offices: { D: 'plain|S', O: {
+    Maer: 'Welsh|S', Pencenedl: 'Welsh|S', Penteulu: 'Welsh|S', Vergobret: 'Gaulish|S|A|an office of Gaul before Rome',
+  } },
+  honorifics: { D: 'plain|S', O: { Druid: 'plain|S|F|the old faith\'s office' } },
+};
