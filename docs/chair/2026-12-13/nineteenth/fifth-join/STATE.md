@@ -42,7 +42,21 @@ of that tip, is merged.
 
 1. A full clone (`git fetch --unshallow origin`), `npm ci`. This tip's gates are the successor's base.
 2. MADE: merge 35, the voices' lane at `344a6acd544c`; then FIFTH JOIN 7's last STATE commit `9af889f4a22d`, taken by a plain merge as the chair ruled; merge 36, the join's cures' lane at `1eab5248f7d0`; merge 37, the rows' lane at `74c59770ab3a` (the chair's message of 10:40 UTC); merge 38, the last plain seat's lane at `7f5cda600c18` (its message of 10:58 UTC); merge 39, the same lane at `b478e693a86a` (its message of 11:32 UTC).
-3. NEXT: NOTHING IS NAMED. Each lane the chair names by sha, in the order named, each measured by `git merge-tree` first.
+3. NEXT, NAMED BY THE CHAIR'S MESSAGES OF 11:34, 11:44 AND 11:49 UTC, NOT MADE (they did not fit inside this seat's line),
+   IN THIS ORDER, each at the sha named and never at the lane's tip, each measured by `git merge-tree` first:
+   MERGE 40: `lane/first-screens-words-2026-12-14` at `e885f708ca2da5d82ecbc408091fd0ba4715518f` (FIRST SCREENS WORDS 1's
+   second close; it supersedes `674ebc195acf`, which is NOT merged; the ruling of 11:34 on `AIInlineCard.jsx` and
+   `liveFaultsMarkAndPrice.test.jsx` is SPENT: on that tip both equal the base and git's own merge takes the join's side).
+   Three files both sides change in different lines: `src/copy/en.js`, `src/components/compendium/CompendiumDashboard.jsx`,
+   the look's `LookRail.jsx`: git's own merge where clean; A CONFLICT IN ANY OF THEM IS A STOP with the hunk sent to the
+   chair. After it, by name: `tests/components/oneDoorOneMark.test.jsx`, `tests/components/emptyLibraryNoNote.test.jsx`,
+   `tests/copy/smallestSizeOneWord.test.jsx`, the edge guard, the app's own voice.
+   MERGE 41: `lane/join-cures-5-2026-12-14` at `7f8887f1f57bb0e29a3600713d07561f87b3beff` (JOIN CURES 9, closed; it holds the
+   join at merge 34).
+   MERGE 42: `lane/first-screens-cures-2026-12-14` at `47058f7ea16c2e8e17de02f4a0ebe6a196771918` (FIRST SCREENS CURES 1's
+   second close; it holds and supersedes `0029b2f5b8fb`). Its list FOR THE JOINER is at the foot of its STATE; the register
+   `tests/lint/presumedThings.widened.register.json` only shrinks: keep every lane's removals.
+   After each: the edge guard and the app's own voice by name, the reds classed as this seat's rows class them.
    NOT NAMED until the chair says so: the cures' lane beyond `1eab5248f7d0` (JOIN CURES 9; at its close); the houses' names'
    rows' lane beyond `74c59770ab3a` (merge 37; it moves when its next builder is seated) and its second lane
    (`lane/names-rows-b-2026-12-14`, which reaches the join only through the first); the first screens' cures' new lane; the last plain seat's lane beyond `b478e693a86a`; THE VEIL'S LANE, NEXT BY THE CHAIR'S MESSAGE OF 11:32 UTC, once the chair has read its seat's coming push, nothing of it before that word; the pairing's lane; the last plain seat's lane; the name forms' two
@@ -71,7 +85,8 @@ of that tip, is merged.
 
 FIFTH JOIN 8 CLOSED after merge 39, at the tip that carries this line (merges 35 to 39 made and pushed; nothing cured;
 nothing recorded again), near its line: the next merge, the veil's, would not end inside it. NEXT: FIFTH JOIN 9
-(`prompts/START-FIFTH-JOIN-9.txt` on the record), with whatever the chair names by sha, the veil's lane first once named.
+(`prompts/START-FIFTH-JOIN-9.txt` on the record): merges 40, 41 and 42 as point 3 names them, then what the chair names
+by sha (the veil's lane is not named yet).
 
 # FIFTH JOIN 7: STATE (kept current at every push; FIFTH JOIN 6's, 5's, 4's, 3's, 2's and 1's sections below are left as they were)
 
