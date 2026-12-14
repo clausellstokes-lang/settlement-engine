@@ -191,6 +191,20 @@ countryfolk) prints a famous whole name (N-34 point 3 (d)): the seat would guard
 names. (2) TWO GIVEN NAMES OF TWO WORDS ("Sati Beg", "Bayan Qutugh") read whole by the compound declaration (N-139); the second
 opens with the man's name "Bayan". (3) "Chagatai" stands as a man's name and is also a khanate's.
 
+## THE ROWS RULED AND SHOWN (the chair's message after 13:21 UTC; N-143 point 6 (b) carries it): THE STRIKES, ONE COMMIT
+
+THE ROWS ARE RULED AND THE OWNER IS SHOWN THEM (his list went to him at 13:20 UTC). Struck in the data, the guard's counts moved
+in the same commit, nothing wired. THE ARABIC-INSPIRED ROWS STAND BUT TWO: "al-Mujahid" (title of reign) and "al-Hallaj"
+(inherited trade: in a reader's ear one famous person's own) leave: titles of reign 5 and "al-Malika", inherited trades 14; the
+pair "al-Mujahid Shirkuh" leaves the guard list with its title. A tribe's word read as kin stands; the five houses, the eight
+honorifics, the three nicknames stand. THE STEPPE-INSPIRED ROWS STAND BUT NINE: seven men leave, each one famous person's own and
+no common name of its age ("Temüjin", "Tolui", "Güyük", "Jochi", "Qubilai", "Ögedei", "Chagatai"): THE MEN ARE 84 (the lists'
+45, the Mongols' 39); "Batu", "Timur", "Möngke" stay; NO GUARD IS BUILT FOR A FAMOUS NAME (open point (1) closed by the data;
+(3) by the strike). Two clans leave, "Arlat" (a second spelling of "Arulad") and "Dörbete" (a living people's name): THE CLANS ARE
+20. Open point (2): "Sati Beg" and "Bayan Qutugh" stay as data, `STEPPE_NOT_DRAWN`, not to be drawn until the reader of a given
+name of two words is on this lane (it comes with the meeting of the lanes). "Bayan the Rich" is refused by the wiring. Where the
+tables above give the older counts, this section is newer.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -237,13 +251,11 @@ as held.
 
 ## RESUME PLAN (NAME FORMS C 1's, current: a successor on another account starts here alone)
 
-BOTH ROWS' FIRST PUSHES ARE BUILT AND PUSHED; NO SECOND PUSH IS BEGUN, by the chair's word of 12:22 UTC. Read COMMON, the start
+BOTH ROWS' FIRST PUSHES ARE BUILT AND PUSHED, AND THE CHAIR'S STRIKES MADE; NO SECOND PUSH IS BEGUN. Read COMMON, the start
 file C-1 (and what it takes by pointer), this STATE whole, and every chair's entry newer than N-140 naming the name forms.
-1. FOR THE NEXT CHAIR, NOT A BUILDER: read THE ROWS FOR THE CHAIR'S RULING (the Arabic-inspired, 58 rows) and THE
-   STEPPE-INSPIRED ROWS FOR THE CHAIR'S RULING, row by row; rule each (the seat would strike "al-Mujahid"); rule the Steppe-inspired
-   row's three OPEN FOR THE WIRING; show the owner the rows. A row struck leaves the data file and its guard in one commit. Only
-   then seat a builder, one culture a sitting.
-2. THE ARABIC-INSPIRED WIRING (a builder, on that word), its second push: the row `arabic` in `nameFormRows.js` reading
+1. THE ROWS ARE RULED AND SHOWN (the section above). ONE BUILDER A CULTURE WIRES THE ROW, from the data as it stands at this
+   tip; nothing in the data is struck again without the chair's word.
+2. THE ARABIC-INSPIRED WIRING, its second push: the row `arabic` in `nameFormRows.js` reading
    `nameFormPoolsArabic.js` (one import line and one row, in the form the Latin-inspired row has there), the maker's branch for its
    forms (`nameMaker.js`, the fewest lines), the particles in `nameForms.js` ("ibn", "bint" read 'father'; "the" a byname, plain),
    and THE PART BEFORE THE GIVEN NAME AS THE STOP WAS RULED ABOVE (the reader's hunk the fewest lines; a leading part that is a
@@ -255,7 +267,8 @@ file C-1 (and what it takes by pointer), this STATE whole, and every chair's ent
    (c)); a face with no trade's word takes another form; the later mention and the possessive as N-20 point 6 (c) and (d) column
    them. Red first, plants, ten people a tier old beside new, the moved reds run by name base beside tree, the edge guard.
 3. THE STEPPE-INSPIRED WIRING, its second push, the same way: T1 to T8 as N-20 point 4 and N-34 point 3 (b) rule them; particles
-   "of the" (kin), "son of", "daughter of", "of" (a town), "the" (a trait or an office), plain; a wife's consort clan; the lord's
+   "of the" (kin), "son of", "daughter of", "of" (a town), "the" (a trait or an office), plain; a wife's consort clan; never a
+   name of `STEPPE_NOT_DRAWN`; never "Bayan the Rich"; the lord's
    poorer clansmen where the town holds that power; the title after the name is the honorifics' table's and not this row's (N-20
    point 6 (a)).
 4. THEN the Arabic-inspired shortfalls may be searched again by a later seat (trade words, nicknames, tribes, place-words), each
@@ -265,4 +278,5 @@ file C-1 (and what it takes by pointer), this STATE whole, and every chair's ent
 
 `NAME FORMS C 1 BUILT`: the Arabic-inspired row's first push (`9791fea4ae7f`) and the Steppe-inspired row's first push (this
 commit), both rows tabled for the chair's ruling above, and this STATE. No birth moved; no shared file changed; nothing unpushed
-at the close. Each second push waits for the chair's ruling of the rows and the owner's showing (the chair's word of 12:22 UTC).
+at the close. The rows are ruled and shown and the strikes made (the last commit); each second push is a builder's, one culture
+a sitting.

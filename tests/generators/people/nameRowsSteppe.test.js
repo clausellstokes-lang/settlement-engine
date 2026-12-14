@@ -15,10 +15,11 @@ const HELD_GIVEN = ['Borte', 'Gantulga', 'Hoelun', 'Naiman', 'Rashid', 'Samarkan
   'Abu Said', 'Shahrukh', 'Ulugh', 'Barlas', 'Enkhbold', 'Sükhbaatar', 'Fatima', 'Jalayir', 'Liqian', 'Oghul', 'Ughul',
   'Üljeytü', 'Borchigid', 'Dogshin', 'Khatan', 'Solongo', 'Sarnai',
   'Chinggis', 'Arslankhan', 'Khubilai', 'Mongke', 'Ügedei', 'Yesukhei',
+  'Temüjin', 'Tolui', 'Güyük', 'Jochi', 'Qubilai', 'Ögedei', 'Chagatai',
   'Tayang', 'Buiruq', 'Abiqa', 'Ebegei', 'Kelmish', 'Güchü', 'Tolun', 'Qorijin', 'Quurchin', 'Mertei', 'Bayaujin'];
 /** what leaves the clans (N-20 point 4 (e); the measure's DATA line): peoples, khanates, dynasties, cities and lands, titles */
 const NOT_CLANS = ['Borjigin', 'Tayichi\'ud', 'Ongirad', 'Önggirad', 'Kereit', 'Naiman', 'Ongut', 'Tanghud', 'Kipchak', 'Qipchaq',
-  'Cumans', 'Oirat', 'Nogai', 'Kazakh', 'Uzbek', 'Kyrgyz', 'Uighur', 'Tatar', 'Bashkir', 'Kalmyk', 'Zunghar', 'Dzungar',
+  'Cumans', 'Oirat', 'Arlat', 'Dörbete', 'Nogai', 'Kazakh', 'Uzbek', 'Kyrgyz', 'Uighur', 'Tatar', 'Bashkir', 'Kalmyk', 'Zunghar', 'Dzungar',
   'Chagatai', 'Ilkhan', 'Seljuk', 'Timurid', 'Mughal', 'Samarkand', 'Bukhara', 'Merv'];
 const COLOURS = /\b(White|Black|Red|Blue|Grey|Gray|Fair|Dark|Yellow|Green|Brown)\b/;
 const ALL_GIVEN = [...P.STEPPE_MEN, ...P.STEPPE_WOMEN];
@@ -33,7 +34,9 @@ describe('the Steppe-inspired pools: each pool holds its own kind', () => {
   it('the men meet the bar of 70; the women stand at what the record gives; the research lane\'s 42 and 46 stand whole', () => {
     expect(P.STEPPE_MEN.length).toBeGreaterThanOrEqual(70);
     expect(P.STEPPE_WOMEN.length).toBeGreaterThanOrEqual(69);
-    expect(P.STEPPE_MEN_RESEARCHED.length).toBe(42);
+    expect(P.STEPPE_MEN_RESEARCHED.length).toBe(39);
+    expect(P.STEPPE_MEN.length).toBe(84);
+    expect(P.STEPPE_CLANS.length).toBe(20);
     expect(P.STEPPE_WOMEN_RESEARCHED.length).toBe(46);
   });
   it('a trait is plain English after "the", no colour word; the consort clans are clans of the pool', () => {
@@ -49,9 +52,9 @@ describe('the Steppe-inspired pools: what leaves stays out', () => {
   });
   it('no name the record marks, no title worn as a name and no second spelling held out stands in a pool', () => {
     for (const n of HELD_GIVEN) expect(ALL_GIVEN, n).not.toContain(n);
-    // the women's list's "Güyük" is marked (a man's name); the research lane's man stands
-    expect(P.STEPPE_WOMEN).not.toContain('Güyük');
-    expect(P.STEPPE_MEN).toContain('Güyük');
+    // the famous men stay out (the chair's strike); the men borne by many stay
+    for (const n of ['Batu', 'Timur', 'Möngke']) expect(P.STEPPE_MEN, n).toContain(n);
+    for (const n of P.STEPPE_NOT_DRAWN) { expect(n, n).toMatch(/ /); expect(ALL_GIVEN, n).toContain(n); }
   });
   it('every given name taken from the lists is the lists\' own, of its sex', () => {
     for (const n of P.STEPPE_MEN_LISTED) expect(LISTS.maleNames, n).toContain(n);

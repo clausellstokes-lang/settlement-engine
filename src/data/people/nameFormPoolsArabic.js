@@ -60,10 +60,11 @@ export const ARABIC_TRADE_OF = Object.freeze({
 
 /**
  * A3, THE PARENT'S TRADE ("Ibn al-Haddad", the smith's son: the owner's Smithson in this world): the trade's words a father's
- * trade may be, each a word the search admits. The measure asks about 20: 15 stand.
+ * trade may be, each a word the search admits. The measure asks about 20: 14 stand ("al-Hallaj" struck by the chair, 13:21
+ * UTC on 2026-12-14: in a reader's ear one famous person's own).
  */
 export const ARABIC_TRADES = Object.freeze(['al-Khayyat', 'al-Najjar', 'al-Haddad', 'al-Dabbagh', 'al-Qassab', 'al-Khabbaz',
-  'al-Attar', 'al-Sayrafi', 'al-Sabbagh', 'al-Fakhkhar', 'al-Tahhan', 'al-Warraq', 'al-Hallaj', 'al-Bazzaz', 'al-Baqqal']);
+  'al-Attar', 'al-Sayrafi', 'al-Sabbagh', 'al-Fakhkhar', 'al-Tahhan', 'al-Warraq', 'al-Bazzaz', 'al-Baqqal']);
 
 /**
  * A4, A HOME ELSEWHERE: the game's own device, so that no real city is named (N-34 point 3 (c)): a place-word of the culture's
@@ -95,9 +96,10 @@ export const ARABIC_HOUSES = Object.freeze(['al-Bahiri', 'al-Balawi', 'al-Nasihi
 
 /**
  * A10, THE SOVEREIGN'S TITLE OF REIGN, before the given name ("al-Mansur Yusuf"); none a name of God (so not "al-Zahir",
- * "al-Muizz", "al-Nasir", "al-Adil"). A woman who rules bears "al-Malika" (N-34 point 3 (b)). The measure asks about 7: 6.
+ * "al-Muizz", "al-Nasir", "al-Adil"). A woman who rules bears "al-Malika" (N-34 point 3 (b)). The measure asks about 7: 5
+ * ("al-Mujahid" struck by the chair: a modern reader takes it as a fighter for a faith, N-8 point 4 (e)).
  */
-export const ARABIC_REGNAL = Object.freeze(['al-Mansur', 'al-Muzaffar', 'al-Ashraf', 'al-Muayyad', 'al-Kamil', 'al-Mujahid']);
+export const ARABIC_REGNAL = Object.freeze(['al-Mansur', 'al-Muzaffar', 'al-Ashraf', 'al-Muayyad', 'al-Kamil']);
 export const ARABIC_REGNAL_WOMAN = 'al-Malika';
 
 /** A11, THE COURT'S GRANTED HONORIFIC, before the given name ("Amin al-Dawla Yusuf"): the "al-Dawla" kind alone (N-20 point 6). */
@@ -115,7 +117,7 @@ export const ARABIC_NICKNAMES = Object.freeze(['the Lame', 'the Tall', 'the One-
  * as a guard of exclusion only (no word enters a pool by it).
  */
 export const ARABIC_PAIRS_OF_HISTORY = Object.freeze(['al-Ashraf Musa', 'al-Mansur Ibrahim', 'al-Muzaffar Umar', 'al-Mansur Ali',
-  'al-Kamil Muhammad', 'al-Ashraf Khalil', 'al-Mansur Qalawun', 'al-Muzaffar Qutuz', 'al-Muayyad Shaykh', 'al-Mujahid Shirkuh',
+  'al-Kamil Muhammad', 'al-Ashraf Khalil', 'al-Mansur Qalawun', 'al-Muzaffar Qutuz', 'al-Muayyad Shaykh',
   'al-Mansur Muhammad', 'al-Muzaffar Mahmud', 'al-Mansur Uthman', 'al-Ashraf Barsbay', 'al-Mansur Lajin', 'al-Kamil Shaban',
   'al-Muzaffar Hajji', 'al-Mansur Abd al-Aziz', 'al-Mansur Abu Bakr', 'al-Muzaffar Baybars']);
 
@@ -128,7 +130,6 @@ export const ARABIC_GROUNDS = Object.freeze({
   'al-Khayyat': 'the tailor (a naming guide\'s period list; a Lebanese explainer)',
   'al-Najjar': 'the carpenter (the same explainer)',
   'al-Haddad': 'the blacksmith (the same explainer)',
-  'al-Hallaj': 'the dresser of cotton (a naming guide\'s example of a trade\'s name)',
   'al-Dabbagh': 'the tanner (a list of the nisbas of al-Andalus)',
   'al-Qassab': 'the butcher (a glossary of the crafts)',
   'al-Khabbaz': 'the baker (a piece on the craft words of Arabic)',
@@ -156,7 +157,6 @@ export const ARABIC_GROUNDS = Object.freeze({
   'al-Ashraf': 'the same',
   'al-Muayyad': 'the same',
   'al-Kamil': 'the same (the Ayyubids)',
-  'al-Mujahid': 'the same (the Ayyubids of Homs)',
   'al-Malika': 'the queen, the title of the woman who ruled in 1250 (the chair\'s ruling, N-34 point 3 (b))',
   'Amin al-Dawla': 'granted to a court physician of Baghdad in the twelfth century (an encyclopaedia)',
   'Amid al-Dawla': 'among the "al-Dawla" honorifics (an encyclopaedia)',

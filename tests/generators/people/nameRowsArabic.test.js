@@ -33,6 +33,8 @@ const LEAVE = ['al-Baghdadi', 'al-Dimashqi', 'al-Misri', 'al-Masri', 'al-Basri',
   'al-Abbasi', 'al-Fatimi', 'al-Ayyubi', 'al-Hamdani', 'al-Tuluni', 'al-Bahri', 'al-Burji', 'al-Hashimi', 'al-Alawi',
   'al-Husayni', 'al-Hasani', 'al-Uthmani', 'al-Karaki', 'al-Madani'];
 /** names of God, never a title of reign (N-20 point 3; NAME FORMS MEASURE 2's DATA line) */
+/** struck by the chair (13:21 UTC on 2026-12-14) */
+const STRUCK = ['al-Mujahid', 'al-Hallaj'];
 const GOD = ['al-Zahir', 'al-Muizz', 'al-Nasir', 'al-Adil', 'al-Aziz', 'al-Malik', 'al-Hakim', 'al-Rahman', 'al-Qadir',
   'al-Jabbar', 'al-Amin'];
 const COLOURS = /\b(White|Black|Red|Green|Blue|Yellow|Brown|Grey|Gray|Fair|Dark|Ruddy|Swarthy)\b/;
@@ -81,7 +83,7 @@ describe('the Arabic-inspired pools: each pool holds its own kind', () => {
 
 describe('the Arabic-inspired pools: the closed list holds none of the kinds that leave', () => {
   it('no second part is a real city or land, a famous person\'s own name, a sacred lineage, a dynasty, a name of God or half a name', () => {
-    for (const n of LEAVE) expect(ALL_SECOND, n).not.toContain(n);
+    for (const n of [...LEAVE, ...STRUCK]) expect(ALL_SECOND, n).not.toContain(n);
   });
   it('no title of reign is a name of God', () => {
     for (const n of GOD) expect(P.ARABIC_REGNAL, n).not.toContain(n);
