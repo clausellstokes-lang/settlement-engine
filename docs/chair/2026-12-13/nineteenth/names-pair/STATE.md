@@ -869,7 +869,9 @@ plan are OUTSIDE the engine's core closure (the probe).
 
 ## THE CHAIR'S ENTRIES READ SINCE SEATING
 
-T-1, T-4 point 10, T-7 point 3, T-12 (point 3 seats the brief), read at 18:36 UTC on the record at `eb359af2390d`.
+T-1, T-4 point 10, T-7 point 3, T-12 (point 3 seats the brief), read at 18:36 UTC on the record at `eb359af2390d`; T-13
+(point 1 records my seating) at `e38529d53298`; T-14 (names my seat in its count alone) at `a40092a47469`, read again
+before the close. Nothing else rules this seat; the tie rows still wait on the chair's word.
 
 ## FOR THE ONE WHO MERGES (every file outside docs this seat changed)
 
@@ -889,13 +891,21 @@ T-1, T-4 point 10, T-7 point 3, T-12 (point 3 seats the brief), read at 18:36 UT
 - Optional, on the chair's word: the narration's face by a door that faces an office being taken (batch 6, above).
 - Units 5, 6, 7, 9 (current to batch 5b) and 10 of START-NAMES-PAIR-1.
 
+## THE CLOSE (written 19:17 UTC on 2026-12-14)
+
+CLOSED AT MY LINE by my own estimate (near 215,000 at this writing): batch 7b, the dossier search, grows a security arm
+red first and would not close whole inside the line with its close, so it is not begun (the start file's rule). Every
+batch built is pushed: 5b, 6 (measured), 7a. The scratch base worktree lived outside the repository and is removed at
+the close.
+
 ## RESUME PLAN (current at every push; a successor on another account starts here alone)
 
 1. Deepen; `git fetch origin lane/names-pair-2026-12-14`, stand on its tip; `npm ci`. Read COMMON-TWENTIETH and
    START-NAMES-PAIR-5 on the record (`lane/chair-2026-11-08`), and by pointer START-NAMES-PAIR-4, -3, -2, -1; this STATE
-   whole; every chair entry newer than T-12 that names this seat or lane. Run by name: the edge guard,
+   whole; every chair entry newer than T-14 that names this seat or lane. Run by name: the edge guard,
    `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`,
-   `tests/domain/people/officeFace*.test.*` (all green at this tip). The base figures above are this tree's (N-96 (d)).
+   `tests/domain/people/officeFace*.test.*` (all green at this tip). The base figures above are this tree's (N-96 (d)):
+   each push's hook ran the three gates green on them.
 2. BATCH 5b: BUILT AND PUSHED. BATCH 6: MEASURED AND PUSHED, no site to face. BATCH 7a: BUILT AND PUSHED (this section).
 3. THE TIE ROWS WAIT: as NAMES PAIR 4's RESUME PLAN point 3 words it, on the chair's word naming the join's tip.
 4. NEXT, a batch a commit, pushed after each: (7b) THE DOSSIER SEARCH as NAMED, NOT BUILT words it (read
