@@ -150,6 +150,14 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bEach congregation buries its own, and the sexton keeps\b/g, 'Each congregation burns its own, and the keeper of the ground keeps'),
     twin(/\bGuilds buy plots together so their members lie among their trade\./g, 'Guilds buy memorial places together so their members are remembered among their trade.'),
     twin(/\bwho work the burial ground\./g, 'who work the burning ground.'),
+    // Graveyard
+    twin(/\bHallowed ground about the church\./g, 'Hallowed burning ground.'),
+    twin(/\bConsecrated earth ringing the church\./g, 'Consecrated earth about the pyre-place.'),
+    twin(/\bPrepare and inter the dead\. Religious rites included where applicable\./g, 'Prepare and burn the dead. Religious rites included where applicable.'),
+    twin(/\bGrave markers and carved memorial stones\./g, 'Carved memorial stones.'),
+    twin(/\bOngoing care of family plots\. Purchased in advance\./g, 'Ongoing care of a family\'s memorial place. Purchased in advance.'),
+    twin(/\bto close it\./g, 'to lead the rite at the pyre.'),
+    twin(/\bThe ground nearest the wall is spoken for generations ahead, and everyone here can say who holds it\./g, 'The memorial places nearest the wall are spoken for generations ahead, and everyone here can say who holds them.'),
     // Burial ground; Graveyard; Parish burial grounds; Burial grounds and charnel house; Cemetery network
     twin(/^Burial$/g, 'Funeral rites'),
     // Burial ground; Graveyard
@@ -698,5 +706,72 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/^Gladiator hire$/g, 'Fighter hire'),
     twin(/\bRent trained gladiators for arena performances\b/g, 'Rent trained fighters for arena performances'),
     twin(/\brent trained gladiators for arena performances\b/g, 'rent trained fighters for arena performances'),
+  ]),
+  greek: Object.freeze([
+    // Alehouse
+    twin(/\bHome-brewed ale sold from someone's back room\b/g, 'Wine kept and sold from someone\'s back room'),
+    twin(/\bhome-brewed ale sold from someone's back room\b/g, 'wine kept and sold from someone\'s back room'),
+    twin(/\bAle brewed at home and sold out of a back room\b/g, 'Wine kept at home and sold out of a back room'),
+    twin(/\bale brewed at home and sold out of a back room\b/g, 'wine kept at home and sold out of a back room'),
+    twin(/\ba barrel of home brew, and a bench\b/g, 'a jar of wine, and a bench'),
+    twin(/\bA barrel of home brew, and a bench\b/g, 'A jar of wine, and a bench'),
+    // Ale house
+    twin(/\bAle brewed in the house and sold from it\b/g, 'Wine kept in the house and sold from it'),
+    twin(/\bale brewed in the house and sold from it\b/g, 'wine kept in the house and sold from it'),
+    twin(/\bAle is brewed and sold under the same roof\b/g, 'Wine is kept and sold under the same roof'),
+    twin(/\bale is brewed and sold under the same roof\b/g, 'wine is kept and sold under the same roof'),
+    twin(/\bThe ale is brewed at home and sold there\b/g, 'The wine is kept at home and sold there'),
+    twin(/\bthe ale is brewed at home and sold there\b/g, 'the wine is kept at home and sold there'),
+    twin(/\bAle, cider, and common spirits\. Often home-brewed\b/g, 'Wine and common spirits. Often the house\'s own'),
+    twin(/\bale, cider, and common spirits\. Often home-brewed\b/g, 'wine and common spirits. Often the house\'s own'),
+    twin(/\bInformation flows freely with the ale\b/g, 'Information flows freely with the wine'),
+    twin(/\binformation flows freely with the ale\b/g, 'information flows freely with the wine'),
+    // Printing house
+    twin(/^Books and broadsheets\.$/g, 'Books, copied by hand for sale.'),
+    // Parish churches (2-5)
+    twin(/\bcentralised or distributed congregation records\b/g, 'centralised or distributed temple records'),
+    twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed temple records'),
+    // Parish churches (50-100+)
+    twin(/\bevery quarter keeps its own parish\b/g, 'every quarter keeps its own temple'),
+    twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
+    // Burial grounds and charnel house
+    twin(/\btheir bones stacked in the charnel house to make room for the next\b/g, 'their bones placed in the tombs to make room for the next'),
+    twin(/\bTheir bones stacked in the charnel house to make room for the next\b/g, 'Their bones placed in the tombs to make room for the next'),
+    twin(/\btheir bones stacked to make room\b/g, 'their bones placed in the tombs to make room'),
+    twin(/\bTheir bones stacked to make room\b/g, 'Their bones placed in the tombs to make room'),
+    twin(/\bthe charnel house holds what the old plots gave up\b/g, 'the tombs hold what the old plots gave up'),
+    twin(/\bThe charnel house holds what the old plots gave up\b/g, 'The tombs hold what the old plots gave up'),
+    twin(/^Lifting and ossuary$/g, 'Lifting and entombment'),
+    twin(/\bonce the term is up and stacked in the charnel house\b/g, 'once the term is up and placed in the tombs'),
+    twin(/\bOnce the term is up and stacked in the charnel house\b/g, 'Once the term is up and placed in the tombs'),
+    // Druid Circle
+    twin(/\bA circle of druids tied to the land\b/g, 'A circle of grove keepers tied to the land'),
+    twin(/\ba circle of druids tied to the land\b/g, 'a circle of grove keepers tied to the land'),
+    twin(/\bA circle of druids bound to the land\b/g, 'A circle of grove keepers bound to the land'),
+    twin(/\ba circle of druids bound to the land\b/g, 'a circle of grove keepers bound to the land'),
+    twin(/\bDruids gathered in a circle\b/g, 'Grove keepers gathered in a circle'),
+    twin(/\bdruids gathered in a circle\b/g, 'grove keepers gathered in a circle'),
+    // Mayor and council
+    twin(/\bA mayor and council, come to office\b/g, 'Magistrates and a council, come to office'),
+    twin(/\ba mayor and council, come to office\b/g, 'magistrates and a council, come to office'),
+    // Bardic college
+    twin(/\bBards travel everywhere and hear everything\b/g, 'Its members travel everywhere and hear everything'),
+    twin(/\bbards travel everywhere and hear everything\b/g, 'its members travel everywhere and hear everything'),
+    // Gladiatorial school
+    twin(/^Gladiator training$/g, 'Wrestler training'),
+    twin(/^Gladiator hire$/g, 'Wrestler hire'),
+    twin(/\bRent trained gladiators for arena performances\b/g, 'Rent trained wrestlers for arena performances'),
+    twin(/\brent trained gladiators for arena performances\b/g, 'rent trained wrestlers for arena performances'),
+    // Colosseum/arena
+    twin(/\bGladiatorial games or monster fights\b/g, 'Armed bouts or monster fights'),
+    twin(/\bgladiatorial games or monster fights\b/g, 'armed bouts or monster fights'),
+    twin(/\bGladiators, or beasts set to fight\b/g, 'Armed fighters, or beasts set to fight'),
+    twin(/\bgladiators, or beasts set to fight\b/g, 'armed fighters, or beasts set to fight'),
+    twin(/\bGames of the arena, gladiatorial bouts or monster fights\b/g, 'Games of the great arena, armed bouts or monster fights'),
+    twin(/\bgames of the arena, gladiatorial bouts or monster fights\b/g, 'games of the great arena, armed bouts or monster fights'),
+    twin(/\bScheduled gladiatorial fights\b/g, 'Scheduled armed bouts'),
+    twin(/\bscheduled gladiatorial fights\b/g, 'scheduled armed bouts'),
+    // Colosseum/arena; Arena
+    twin(/^Gladiatorial combat$/g, 'Armed combat'),
   ]),
 });

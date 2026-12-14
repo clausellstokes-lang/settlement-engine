@@ -182,7 +182,7 @@ export const HOUSE_NAME_CELLS = Object.freeze({
   'Parish churches (10-30)': Object.freeze({ east_asian: R('Temples'), south_asian: R('Temples'), arabic: R('Prayer halls'), mesoamerican: R('Temples'), steppe: R('Houses of worship'), latin: R('Temples'), greek: R('Temples'), norse: R('Temples'), celtic: R('Sacred enclosures'), germanic: N('Parish churches'), slavic: R('Houses of worship') }),
   'Parish churches (50-100+)': Object.freeze({ east_asian: R('Temples'), south_asian: R('Temples'), arabic: R('Prayer halls'), mesoamerican: R('Temples'), steppe: R('Houses of worship'), latin: R('Temples'), greek: R('Temples'), norse: R('Temples'), celtic: R('Sacred enclosures'), germanic: N('Parish churches'), slavic: R('Houses of worship') }),
   'Burial ground': Object.freeze({ east_asian: R('Burial ground'), south_asian: R('Cremation ground'), arabic: R('Burial ground'), mesoamerican: R('Burial ground'), steppe: R('Burial ground'), latin: S, greek: S, norse: S, celtic: S, germanic: S, slavic: S }),
-  'Graveyard': Object.freeze({ east_asian: R('Graveyard'), south_asian: R('Cremation ground'), arabic: R('Graveyard'), mesoamerican: R('Graveyard'), steppe: R('Burial mounds'), latin: S, greek: S, norse: N('Burial mounds'), celtic: N('Burial mounds'), germanic: N('Churchyard'), slavic: S }),
+  'Graveyard': Object.freeze({ east_asian: R('Graveyard'), south_asian: R('Burning ground'), arabic: R('Graveyard'), mesoamerican: R('Graveyard'), steppe: R('Burial mounds'), latin: S, greek: S, norse: N('Burial mounds'), celtic: N('Burial mounds'), germanic: N('Churchyard'), slavic: S }),
   'Parish burial grounds': Object.freeze({ east_asian: R('Burial grounds'), south_asian: R('Cremation grounds'), arabic: R('Burial grounds'), mesoamerican: R('Burial grounds'), steppe: R('Burial mounds'), latin: S, greek: S, norse: N('Grave fields'), celtic: N('Kin burial grounds'), germanic: N('Churchyards'), slavic: S }),
   'Burial grounds and charnel house': Object.freeze({ east_asian: R('Great burial grounds'), south_asian: R('Great cremation grounds'), arabic: R('Great burial grounds'), mesoamerican: R('Great burial grounds'), steppe: R('Great burial grounds'), latin: R('Great burial grounds'), greek: R('Great burial grounds'), norse: R('Great burial grounds'), celtic: R('Great burial grounds'), germanic: R('Burial grounds and charnel house'), slavic: R('Burial grounds and charnel house') }),
   'Cemetery network': Object.freeze({ east_asian: R('Cemetery network'), south_asian: R('Cremation and burial grounds'), arabic: R('Cemetery network'), mesoamerican: R('Cemetery network'), steppe: R('Cemetery network'), latin: S, greek: S, norse: S, celtic: S, germanic: S, slavic: S }),
@@ -380,7 +380,7 @@ export const SIX_RULED_BY = Object.freeze({
 
 /** The cultures whose NEW and RULED cells wait whole: built one culture a commit, the five first (START-NAMES-BUILD-2 step
  * 5 (b)), then the six in N-38 point 3 (d)'s order: Latin-, Greek-, Norse-, Celtic-, Germanic-, Slavic-inspired. */
-export const NOT_YET_BUILT = Object.freeze(['greek', 'norse', 'celtic']);
+export const NOT_YET_BUILT = Object.freeze(['norse', 'celtic']);
 
 const CREMATION = "the South Asian cremation rungs: the names' builder's step 6 (START-NAMES-ROWS-BUILD-1 point 5)";
 const WALKER_AFTER = "presumedThings.walker, ARM 1, after the walkers' amendment (N-31 point 6): its twin \"a permanent underground market\" names the thing market, which its house's stored name does not answer for the books";
@@ -408,7 +408,6 @@ export const WAITING = Object.freeze({
   south_asian: Object.freeze({
     'Alehouse': LINES,
     'Ale house': LINES,
-    'Graveyard': CREMATION,
     'Burial grounds and charnel house': CREMATION,
     'Market square': LINES,
     'Multiple market squares': LINES,
@@ -468,6 +467,10 @@ export const WAITING = Object.freeze({
   greek: Object.freeze({
     'Coaching inn': 'N-38 point 3 (b): "Guest house" waits on its lines (a line of coaches or of a relay of horses takes a twin or is withheld)',
     'Almshouse': ALMS,
+    'Access to parish church': LEAF_PINS,
+    'Parish churches (10-30)': LEAF_PINS,
+    'Major hospital': WALKER_TEMPLE,
+    'Hospital network': WALKER_TEMPLE,
   }),
   norse: Object.freeze({
     'Coaching inn': 'N-43 point 9 (a): "Guest house" waits on its lines (a line of coaches or of a relay of horses takes a twin or is withheld)',
@@ -535,6 +538,7 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Parish churches (2-5)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
     'Parish churches (50-100+)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
     'Burial ground': /\b(burial|buried|graves?|inter)\b/i, // the cremation rungs, N-125 point 2
+    'Graveyard': /\b(burial|graves?|inter|church)\b/i, // the cremation rungs, N-125 point 2
     'Parish burial grounds': /\b(burial|buries|buried|sexton|interment)\b/i, // the cremation rungs, N-125 point 2
     'Cemetery network': /^Burial\b/, // the cremation rungs, N-125 point 2
   }),
@@ -719,6 +723,36 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Red light district': /\bred[- ]light\b/i,
     'Gladiatorial school': /\b(gladiat\w*|lanista)\b/i,
   }),
+  greek: Object.freeze({
+    'International trade center': /\b(international trade cent\w*|trade cent\w*)\b/i,
+    'Alehouse': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
+    'Ale house': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
+    'Coaching inn': /\bcoach\w*/i,
+    'Printing house': /^Books and broadsheets\.$/,
+    'Access to parish church': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish church': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (2-5)': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (10-30)': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (50-100+)': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Burial grounds and charnel house': /\b(charnel|ossuary|bones? stacked)\b/i,
+    'Small hospital': /\b(hospitals?|infirmar\w*)\b/i,
+    'Major hospital': /\b(hospitals?|infirmar\w*)\b/i,
+    'Hospital network': /\b(hospitals?|infirmar\w*)\b/i,
+    'Druid Circle': /\bdruid\w*/i,
+    'Mayor and council': /\bmayor\w*/i,
+    'Palace/government complex': /\bgovernment complex\b/i,
+    'Citadel': /\b(citadel|castle|keep)\b/i,
+    'Free company hall': /\bfree compan\w*/i,
+    'Opera house': /\b(opera|impresario)\b/i,
+    'Red light district': /\bred[- ]light\b/i,
+    'Brothel (red light district)': /\bred[- ]light\b/i,
+    'Advanced water infrastructure': /\binfrastructure\b/i,
+    'Workhouse': /\bworkhouses?\b/i,
+    'Rookery': /\brook\w*\b/i,
+    'Bardic college': /\bbard\w*/i,
+    'Gladiatorial school': /\b(gladiat\w*|lanista)\b/i,
+    'Colosseum/arena': /\b(gladiat\w*|colosseum)\b/i,
+  }),
 });
 
 /** A face's role word that follows a built row, by culture and the stored title (the readers' faces as N-20 point 11
@@ -781,6 +815,7 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the hospital\'s master': 'the chief physician',
     'the impresario': 'the master of the hall',
     'the mayor': 'the first magistrate',
+    'the postmaster': 'the relay keeper', // N-43 point 9 (c)
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),
@@ -801,6 +836,19 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the impresario': 'the master of the hall',
     'the lanista': 'the school\'s master',
     'the postmaster': 'the relay keeper',
+    'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
+  greek: Object.freeze({
+    'the alewife': 'the wine seller',
+    'the castellan': 'the keeper of the acropolis',
+    'the doge': 'the first citizen',
+    'the hospital\'s master': 'the public physician',
+    'the impresario': 'the master of the hall',
+    'the lanista': 'the school\'s master',
+    'the mayor': 'the first magistrate',
+    'the postmaster': 'the relay keeper',
+    'the printer': 'the bookseller',
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),
