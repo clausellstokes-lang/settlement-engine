@@ -838,7 +838,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           trigger in the action band below, not as a top-of-page rail — so the
           dossier card itself is the default landing surface and the simulation
           detail is one tap away rather than always-on chrome above the fold. */}
-      <div style={{ background: swatch['#FFFBF5'], border: '1px solid #c8b89a', overflow: 'hidden' }}>
+      <div style={{ background: swatch['#FFFBF5'], border: '1px solid #c8b89a', overflow: 'clip' /* clips as before, and is no scroll container, so the frame's pins dock under the site's header (FIRST SCREEN 1) */ }}>
         {/* THE FRAME'S SWITCH (LOOK FRAME 8, 2026-12-14): the dossier's bar (organic/DossierBar.jsx) stands where the identity
             header and the lifecycle band stood, handed what they were; the hideHeader host (the wizard's draft) mounts none. */}
         {hideHeader ? null : (

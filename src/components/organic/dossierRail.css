@@ -6,6 +6,7 @@
    corner or shadow. The header the rail docks under is the list's one property (--lk-sl-dock, sectionList.css). */
 
 .lk-dr-frame { container: lkdr / inline-size; --lk-dr-pad: 0.75rem; }
+.lk-dr-pin { display: none; }
 .lk-dr { display: none; }
 /* THE RIBBON (E-65): the owner's picture in two layers, the shade under the band, each filling the box; drawn only while the rail
    is shut; the lift's second copy of the shade at no strength at rest. Its red is the picture's own. Its name is spoken only
@@ -63,13 +64,21 @@
   .lk-dr-row__menu { left: 0; right: 0; top: 100%; width: auto; }
 }
 
-/* A DESK, BY THE RAIL'S OWN CONTAINER: ONE RAIL ON THE LEFT, in the list's margin, pinned under the site's header, never running
-   past the window. */
+/* A DESK, BY THE RAIL'S OWN CONTAINER: ONE FLOATING PANEL (FIRST SCREEN 1, the owner's word of 2026-12-14: no margin and no
+   column on any face). A PIN OF NO WIDTH at the head of the sheet (a float the page's lines do not run round), pinned under the
+   site's header, takes no room; the panel stands in it OVER the page at the frame's left edge, never running past the window or
+   past the sheet's end. Where the ground at the frame's left holds the open panel whole where it can be seen (the part's
+   `groundOf`, from the frame's own box) it stands there, its right edge at the frame's left edge;
+   elsewhere it is shut at rest, and opened it stands over the page with the sheet's ground and one hairline round it, as the
+   narrow row's menu is drawn. */
 @container lkdr (min-width: 60rem) {
+  .lk-dr-pin { display: block; float: left; width: 0; position: sticky; top: var(--lk-sl-dock); z-index: 4; }
   .lk-dr {
-    display: flex; flex-direction: column; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-sl-dock); z-index: 2;
+    display: flex; flex-direction: column; position: relative; width: var(--lk-sl-panel);
     max-height: calc(100vh - var(--lk-sl-dock)); box-sizing: border-box; padding: 0 0.5rem 0 var(--lk-sl-gutter); background-color: var(--_ground);
   }
+  .lk-dr.lk-dr--ground { margin-left: calc(-1 * var(--lk-sl-panel)); }
+  .lk-dr:not(.lk-dr--ground):has(> details[open]) { border: 1px solid var(--_hairline); }
   /* THE HEAD LINE, a native disclosure: "Jump to" (or, with no list, "Actions") and "Hide". */
   .lk-dr > details { flex: none; }
   .lk-dr > details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; border-bottom: 1px solid var(--_hairline); }
@@ -91,12 +100,13 @@
 
   /* SHUT (E-57, E-65): nothing is left but the ribbon, lying across the sheet's left edge: its box, 54 by 24 px and the pressable
      area, stands 18 px outside the sheet's edge and 36 px inside it, its top 10 px below the top of where the rail's head stood,
-     pinned as the rail is pinned. Its name is spoken and never drawn. The sheet takes the rail's room, and the column keeps 2.75rem
-     at its left, clear of the ribbon's 36 px inside the edge, so the ribbon covers no letter of the page (LOOK FRAME 8, the chair's
-     ruling of 2026-12-14: on a live tab the first panel sets its words at the column's edge). */
-  .lk-sl-sheet:has(> .lk-dr > details:not([open])) { grid-template-columns: 0 minmax(0, 1fr); }
-  .lk-sl-sheet:has(> .lk-dr > details:not([open])) > .lk-sl-column { grid-column: 1 / -1; padding-left: 2.75rem; }
-  .lk-dr:has(> details:not([open])) { width: 0; max-height: none; padding: 0; overflow: visible; background: none; }
+     pinned as the rail is pinned. Its name is spoken and never drawn. The column keeps 2.75rem at its left, clear of the ribbon's
+     36 px inside the edge, so the ribbon covers no letter of the page (LOOK FRAME 8, the chair's ruling of 2026-12-14: on a live tab
+     the first panel sets its words at the column's edge); where the panel is shut at rest (no ground holds it) the column keeps it
+     while the panel is opened over the page too, so the page never moves under it. */
+  .lk-sl-sheet:has(> .lk-dr-pin > .lk-dr:not(.lk-dr--ground)) > .lk-sl-column,
+  .lk-sl-sheet:has(> .lk-dr-pin > .lk-dr > details:not([open])) > .lk-sl-column { padding-left: 2.75rem; }
+  .lk-dr:has(> details:not([open])) { width: 0; max-height: none; padding: 0; overflow: visible; background: none; border: 0; }
   .lk-dr > details:not([open]) > summary { display: block; width: 54px; min-height: 0; height: 24px; margin: 10px 0 0 -18px; padding: 0; border: 0; }
   .lk-dr > details:not([open]) .lk-dr__label, .lk-dr > details:not([open]) .lk-dr__hide { display: none; }
   .lk-dr > details:not([open]) .lk-dr__spoken {

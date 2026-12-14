@@ -1,0 +1,101 @@
+/**
+ * THE FLOATING PANEL, IN A REAL BROWSER (FIRST SCREEN 1, unit 1, the twentieth chair, 2026-12-14; the owner's word: "that left
+ * blank column should not be a column at all but a floating section list"). THE GUARANTEE: on a desk, THE PAGE'S COLUMN TAKES
+ * THE FRAME'S WHOLE WIDTH on a signed-out visitor's draft and on the maker's saved page, and the panel AT REST covers no letter
+ * of the page. Its jsdom half is tests/ui/frameFloatingPanel.test.jsx. The real app through the repository's own browser seam:
+ * the e2e dev server's local data, a signed-in free account by the mock key (flow-c's way) for the maker's page.
+ */
+import { test, expect } from '@playwright/test';
+
+const MOCK_FREE_AUTH = {
+  user: { id: 'mock-free-e2e', email: 'wanderer@example.test', user_metadata: {} },
+  session: { access_token: 'mock-token' },
+  tier: 'free', role: 'user', displayName: 'Wanderer', isFounder: false, needsVerification: false, emailNotifications: true,
+};
+const SAVES_KEY = 'dnd_settlement_saves';
+const WIDTHS = [1366, 1920];
+
+/** The frame's and the column's boxes, and every letter of the column under the panel or its ribbon as they stand at rest. */
+function measure() {
+  const box = (sel) => { const el = document.querySelector(sel); if (!el) return null; const b = el.getBoundingClientRect(); return { left: b.left, width: b.width }; };
+  const covers = [];
+  const drawn = [...document.querySelectorAll('.lk-dr > details > summary, .lk-dr__body')]
+    .filter((el) => getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().width > 0).map((el) => el.getBoundingClientRect());
+  const walk = document.createTreeWalker(document.querySelector('.lk-sl-column'), NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    if (!n.textContent.trim()) continue;
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    for (const q of range.getClientRects()) {
+      for (const R of drawn) {
+        const x = Math.min(R.right, q.right) - Math.max(R.left, q.left);
+        const y = Math.min(R.bottom, q.bottom) - Math.max(R.top, q.top);
+        if (x > 0 && y > 0) covers.push(n.textContent.trim().slice(0, 24));
+      }
+    }
+  }
+  return { frame: box('.lk-dr-frame'), column: box('.lk-sl-column'), covers };
+}
+
+async function check(page, face, faults) {
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.waitForTimeout(500);
+    const { frame, column, covers } = await page.evaluate(measure);
+    if (!frame || !column) { faults.push(`${face} ${width}: no frame`); continue; }
+    if (Math.abs(column.left - frame.left) > 1 || Math.abs(column.width - frame.width) > 1) {
+      faults.push(`${face} ${width}: the column ${Math.round(column.left)}+${Math.round(column.width)} in the frame ${Math.round(frame.left)}+${Math.round(frame.width)}`);
+    }
+    if (covers.length) faults.push(`${face} ${width}: under the panel at rest: ${covers.join('; ')}`);
+  }
+}
+
+test.describe('THE FRAME KEEPS NO MARGIN AND NO COLUMN: the page\'s column takes the frame\'s whole width', () => {
+  test.beforeEach(async ({}, testInfo) => {
+    test.skip(testInfo.project.name === 'mobile-safari', 'the widths are set by the case itself');
+    test.setTimeout(120_000);
+  });
+
+  test('a signed-out visitor\'s draft', async ({ page }) => {
+    await page.goto('/create');
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
+    await expect(page.locator('.lk-dr-frame')).toHaveCount(1);
+    const faults = [];
+    await check(page, 'the visitor\'s draft', faults);
+    expect(faults).toEqual([]);
+  });
+
+  test('the maker\'s saved page', async ({ page }) => {
+    await page.addInitScript((auth) => {
+      try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ }
+    }, MOCK_FREE_AUTH);
+    await page.goto('/create');
+    await page.getByRole('button', { name: /^Forge a town/ }).click();
+    const save = page.getByRole('button', { name: /^Save to Library$/ });
+    await expect(save).toBeVisible({ timeout: 40_000 });
+    await save.click();
+    await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
+    const id = await page.evaluate((key) => String(JSON.parse(localStorage.getItem(key) || '[]')[0]?.id ?? ''), SAVES_KEY);
+    expect(id).toBeTruthy();
+    await page.goto(`/settlements/${encodeURIComponent(id)}`);
+    await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator('.lk-dr-frame')).toHaveCount(1);
+    await expect(page.locator('aside.lk-dr')).toHaveCount(1);
+    const faults = [];
+    await check(page, 'the maker\'s page', faults);
+    // THE PANEL IS PINNED UNDER THE SITE'S HEADER: opened, and the page scrolled, its top stays at the header's foot.
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.locator('.lk-dr > details > summary').click();
+    await expect(page.locator('.lk-dr > details')).toHaveJSProperty('open', true);
+    await page.evaluate(() => window.scrollTo(0, 700));
+    await page.waitForTimeout(400);
+    const { top, dock } = await page.evaluate(() => ({
+      top: document.querySelector('.lk-dr').getBoundingClientRect().top,
+      dock: parseFloat(getComputedStyle(document.querySelector('.lk-dr-pin')).top),
+    }));
+    if (Math.abs(top - dock) > 1) faults.push(`the opened panel scrolled 700: its top ${Math.round(top)}, the header's foot ${Math.round(dock)}`);
+    expect(faults).toEqual([]);
+  });
+});
