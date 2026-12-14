@@ -9932,3 +9932,62 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 10. THE PLACES. Seven run at this entry: the veil's builder, the first page's, the name forms', the house names'
     rows', the voices', the names' research and the join's cures'. Three are seated once it stands: the joiner, the
     pairing's builder and the second words seat. TEN.
+
+- **N-123 ROW T IS CURED, READ BY THE CHAIR AND STANDS; THE FIRST PAGE'S BUILDER AND THE NAME FORMS' BUILDER CLOSED;
+  THREE SEATED; THREE THINGS OF N-122 CORRECTED BY NAME; TWO SEATS BRIEFED (written 07:39 UTC on 2026-12-14).**
+  - 1. THE VEIL. ROW T, "A TIE'S KIND": CURED at `a0b5aa5ed7e495dab1d42ca01a285d63fd77824f` and READ BY THE CHAIR,
+    LINE BY LINE (07:37 UTC): the chain's two places, the client twin's same two, the head note, and six tests
+    re-aimed to the ruling, old beside new. IT STANDS. THE GUARANTEE HOLDS AS WORDED (N-118 point 1 (b)): A TIE WITH A
+    WITHHELD END IS WITHHELD WHOLE, ON THE CHAIN AND ON ITS CLIENT TWIN ALIKE, AND IT COMES BACK WHOLE WHEN THE MAKER
+    LIFTS WHAT WITHHELD ITS END; the tie the page leads with, where it has such an end, leaves with it. Its arm: four
+    cases, three red before; four plants, each red. The six re-aims take out no assertion of a withheld thing: each
+    now holds the tie absent where it held the tie's sentences absent. ONE LIMIT NAMED, NOT BUILT, by its label alone:
+    "HELD WITH THE COPY'S WRITER". THERE IS NO FURTHER READER of this cure. The builder goes on to unit 2 (N-121 point
+    1 (a)); the proofs then run once for both. The migration stays off the owner's checklist until they have.
+  - 2. THE BOOT. FIRST PAINT 2 CLOSED: `FIRST PAINT 2 BUILT 0843651acc074965aa07497fe7ce7b9c41b59bf2`: the cure N-122
+    point 1 read, with its proof and its STATE and no line of code more. MERGE 29 IS THAT CLOSE. Its proof: the three
+    modes boot; the edge guard green; one plant through a build (the boot fails, the guard reddens, the sum equal
+    again after); the six worker bundles byte-identical, so no birth moves; of the build tests 24 were red on the
+    merged tree and 16 at the cure, the 8 gone all of the lazy chunks, the 16 left the three budgets (HELD FOR THE ONE
+    SIGNING) and 13 of other owners. SIGNED BY THE SEAT, read: the third module rides with the two. NAMED, NOT BUILT:
+    the build's derivation seeds the first page's own chunk with display modules the entry does not reach.
+  - 3. SEATED, each by pointer to its start file on the record at `248bcd29e1247ff0b1f66e5adc255865d4ebbf96`: FIFTH
+    JOIN 7 at 07:34 UTC on 2026-12-14 (`session_01FbPLbd3f4XriMMLrvq3zCf`), with four merges named at its seating: 29,
+    the first page's close; 30, the join's cures' lane at `4f66941325fe32c787bfeb76715cb19d8706a0f7`; 31, the plain
+    surface's lane at `ba53c3f9cb4f9c6b9588f0b71250ad8cecbdec87`; 32, the site's defects' lane at
+    `6d8fb957934fb75ff7ac2ee1eb10aac05c2b6cd9`. NAMES PAIR 1 at 07:34 UTC (`session_01FbPLbd5JHKiuGSK2q3qQbC`). NAMES
+    RESEARCH 2 at 07:35 UTC (`session_01FbPLbe2jXfixrD5K8GLyUd`).
+  - 4. N-122, CORRECTED BY NAME. (a) Its point 10 said seven seats ran: SIX ran; the name forms' builder had closed at
+    07:27 UTC, its close unread when the entry was written. (b) Its point 5 named PLAIN REST 3's close as
+    `a776e52e897c`: the chair's message of 07:14 UTC reached that seat after that close, and it built both of its
+    points: `PLAIN REST 3 BUILT ba53c3f9cb4f9c6b9588f0b71250ad8cecbdec87`. The one `proseNumerics` row of its lane is
+    cured by the guard's own form (the figure printed from a named constant of the same file; the line prints as
+    before), so the sentence of N-122 point 3 that gave that row to the join's cures' builder IS WITHDRAWN: no such
+    message was sent. The page after a payment's heading that spoke with the app's "we" now reads "This dossier could
+    not be verified", in the heading and the tab's title alike; both signed by the seat, read: THEY STAND. The two
+    sentences beside that heading and the one dead line stay the last plain seat's. (c) Three time labels of the
+    chair's own read one to two minutes ahead of the clock (the joiner's seating message; two messages of this hour):
+    each said to its seat.
+  - 5. THE NAME FORMS. NAME FORMS BUILD 6 built unit 3's cure as N-122 point 4 (c) rules it and CLOSED AT ITS LINE:
+    `NAME FORMS BUILD 6 BUILT 24f44601f05ab5efae1e6498f492c7a92204bec9`. Red first: 3 of 4 made names red before, 4 of
+    4 after; one plant; the voices' fifteen files by name unchanged; over the 60 births a family read as a mark goes
+    from 51 to none and strangers joined as kin by a mark, a number or a particle from 39 to none; only the 51 marked
+    cards' families move. The second of the three rows is built, signed by the seat; the third is not, at its line.
+    NAME FORMS BUILD 7 is BRIEFED (`prompts/START-NAME-FORMS-BUILD-7.txt`), by pointer and by guarantee: the third
+    row; then the Norse- and the Latin-inspired rows, then the rest in order; A PEOPLE'S RESEARCHED ENTRIES ARE BUILT
+    IN ONLY WHERE A NEWER ENTRY SAYS THEY STAND AFTER THE SECOND READING. Seated once this entry stands.
+  - 6. THE NAMES' RESEARCH. (a) NAMES RESEARCH 1 has pushed the Gaels, the Indo-Aryan and the Chinese, and went on
+    with the Mongols before the second seat stood on the record: ITS HALF IS THE NORSE WOMEN TO THE MONGOLS, and NAMES
+    RESEARCH 2 BEGINS AT THE NAHUA; both told. (b) RULED (07:37 UTC): A LIST THAT STAYS SHORT AFTER HONEST RESEARCH,
+    BECAUSE THE AGE ITSELF RECORDS TOO FEW OWN NAMES, STANDS AT WHAT THE RECORD GIVES AND IS LISTED WITH ITS SHORTFALL
+    (N-115 point 10 (c)); no name of another age and no invented name fills it. So far: the Chinese women, short by
+    12; the Rus' women, by 18. (c) Each report holds, under one head, what it found for the builder: an entry the
+    count held clean that is a deity's or a tale's person; family names held as given names. (d) NAMES CHECK 1 is
+    BRIEFED (`prompts/START-NAMES-CHECK-1.txt`), a reader: every row by eye; by search every row its researcher
+    entered from knowledge alone and one in three of the rest; a verdict a row; where more than one in five of a
+    people's searched rows do not stand, the list is not sound and is said to the chair. Seated once this entry
+    stands.
+  - 7. THE VOICES. PEOPLE VOICES 5's unit 2: the lane met the join with no conflict; the reds are the base's, the
+    join's own, or its coming units'.
+  - 8. THE PLACES. Eight run: the veil's builder, the rows', the voices', the two research seats, the join's cures',
+    the joiner and the pairing's. NAME FORMS BUILD 7 and NAMES CHECK 1 are seated once this entry stands. TEN.
