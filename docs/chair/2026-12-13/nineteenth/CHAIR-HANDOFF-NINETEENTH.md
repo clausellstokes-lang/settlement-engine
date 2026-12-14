@@ -8581,3 +8581,104 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     ENGINE-CURE CHECK 1, PLAIN DOSSIER 1. SEATED ONCE THIS ENTRY STANDS: JOIN CURES 4, PLAIN MEASURE 3, PLAIN BUILD 3:
     nine of ten. THE TENTH is kept for the one reading of the veil's cure. LOOK FRAME 8 and NAMES BUILD 6 take the
     next places that free.
+
+- **N-107 THE OWNER'S TWO WORDS OF THE VOICES, RULED: WHAT A PERSON LIKES AND CANNOT STAND OF THE PLACE; THEN, RARER,
+  THE HEARTH AND THE WHISPER; S5'S CURE IS PUSHED AND ITS ONE READING BEGUN; THREE SEATS SEATED; THE STAPLE'S LANE IS
+  NAMED TO THE JOINER; THE ENGINE CURE'S READER FINDS TWO (written 02:05 UTC on 2026-12-14).**
+  - 1. THE OWNER'S WORD of about 01:42 UTC on 2026-12-14, of the people's voices: "and some qoutes about what people
+    don't like about the settlement or what they like about it. not everyone has to love it. but also based on
+    personality". ANSWERED FIRST, THEN RULED, his to strike: TWO GROUNDS MORE, `likes` and `dislikes`, under every
+    rule of the voices that stands (N-77 point 3, N-78 point 1, N-82 point 1, N-95).
+    - (a) PEPPERED: a person holds one of the two at most, never both, and most hold neither; about one card in four,
+      a tuning value, the owner's to sign.
+    - (b) BY PERSONALITY, THREE WAYS: which side, by a keyed draw that leans by the family of the person's temperament
+      (warm and steady to liking, hot and wary to disliking, the driven and the firm neither way; no family all of one
+      side); which subject, leaning by temperament and want; how it is said, by the four dispositions as every line.
+    - (c) SIX SUBJECTS, EACH FROM A STORED FACT: its size; its land; its road, river or sea; how safe it is; its
+      table; its mix of old families and those who came. NO LINE GAINSAYS THE RECORD.
+    - (d) A DISLIKE IS OF A THING OR A CONDITION: never of a people, a faith, a culture or a kind of person; it names
+      no person; it is not of the ruler, a power, the economy or a stress, which are grounds of their own.
+    - (e) THE SEAT'S HEAD AND ITS INNER CIRCLE HOLD ONLY WHAT THEY LIKE: they do not run their own town down to a
+      stranger.
+    - (f) NOT EVERYONE LOVES IT: two grounds, so one page may bear one of each. THE MIX IS MEASURED AND HELD: neither
+      side under a quarter in any tier or under any stored prosperity.
+    - (g) THE SAME PERSON IN THE SAME TOWN ALWAYS SAYS THE SAME. The caps stand. No reader's page gains a quote.
+      Nothing is stored and no birth moves.
+  - 2. THE OWNER'S SECOND WORD, of about 01:52 UTC: "and how about some lovers, spoouses, fleeting suspicions of
+    others being criminals (even if false), etrc etc etc peppered in there but more rare?". ANSWERED FIRST, THEN
+    RULED, his to strike: TWO RARER GROUNDS, `hearth` and `whisper`.
+    - (a) WHAT THE RECORD HOLDS: no birth makes a tie of family or of lovers, and the only stored matters of the heart
+      are secrets. A SECRET IS NO SUBJECT and stays one.
+    - (b) THE BONDS ARE HELD THE WAY THE ROOTS ARE (N-95): one keyed reading of the whole town at view time, nothing
+      stored, no birth moved. THE SAME PERSON ALWAYS HAS THE SAME BOND, AND THE OTHER AGREES. Kinds: wed to a named
+      person of the roster; wed to one the roster does not name; courting, openly; widowed; kin of a named person; for
+      most, none told.
+    - (c) A NAMED PAIR: both grown; no family name in common; no stored tie of rival or enemy between them; neither
+      holds a secret of the heart or of the family (such a person holds no bond); nothing that gainsays their roots.
+      Most pairs a man and a woman, about one in ten of one gender: a tuning value, the owner's to sign. No line
+      presumes a gender the record does not hold.
+    - (d) `hearth`: a person speaks of their spouse, their sweetheart, a late spouse or their kin. About one card in
+      eight. One side of a bond speaks of it on a page.
+    - (e) `whisper`: A PASSING SUSPICION OF ANOTHER NAMED PERSON, WORDED AS ONE, or true talk of an open bond between
+      two others. About one card in twelve, the rarest ground. Its matter is vague and small: never a violent crime,
+      never either kind of a house of crime the record does not name, never a people or a faith, never the seat's
+      head. ITS TARGET IS ONE THE RECORD GIVES THE SPEAKER A REASON TO DISTRUST (a cold tie, a power cold to the
+      speaker's own, one who came grown) AND IS DRAWN WITHOUT READING THE TRUTH: it is right only by chance, the
+      owner's "even if false". The seat's circle holds none.
+    - (f) A WORD OF THE CHAIR'S TO THE OWNER, TAKEN BACK BY NAME: the chair said a mark of an unfounded whisper would
+      have the app speak on a dossier's page, and left it out. Wrong: the liar's line already carries a DM's note, on
+      the owner's own page alone, and it is the town's content. A WHISPER CARRIES THAT NOTE, in two forms and no more:
+      the record holds nothing against the one named, or there is something in it. It restates no secret.
+    - (g) NAMED, NOT BUILT, the owner's to ask for: a bond as one line of both cards.
+    - (h) BRIEFED: PEOPLE VOICES 2 (`prompts/START-PEOPLE-VOICES-2.txt`), one builder for both words on a new lane cut
+      at the join's tip: likes and dislikes first, then the bonds and the hearth, then the whisper; measure and build
+      in one sitting; the owner is shown every line and eighteen sample cards at its close. It takes the next place
+      that frees.
+  - 3. THREE SEATS SEATED at 01:46 UTC on 2026-12-14: JOIN CURES 4, `session_01FbPLbfvTojpcvgp4E13m2k`, at
+    `b595eb48f196`; PLAIN MEASURE 3, `session_01FbPLbeUHvezREhQQVfEh4h`, at `dec089fbe2a4`; PLAIN BUILD 3,
+    `session_01FbPLbcJYVLYTEmfjv5KTmQ`, at `2c8ecbe3b045`. Each base holds. JOIN CURES 4's first push `2472746de32a`:
+    of its 35 rows run by name 32 are red and 3 green, each classed in its STATE.
+  - 4. STAPLE BUILD 12 CLOSED AT ITS LINE, `BUILT 9dbc5ac9d53c`, its close `fe0d2ea97266`: the engine's lane merged
+    and measured, the huller measured. Its last unit is NOT BUILT and stands in its RESUME PLAN as ruled.
+    - (a) ONE READING OF ITS OWN, TAKEN: "the field grain" names no grain and stands. So the foodways lines that move
+      are FOUR, not the five N-106 point 5 (b) counts; the Bakers' six stand as ruled.
+    - (b) STAPLE BUILD 13 BRIEFED (`prompts/START-STAPLE-BUILD-13.txt`): that one unit, red first with one plant, then
+      the close.
+    - (c) THE ECONOMY'S ONE LANE IS NAMED TO THE JOINER AS MERGE 15, at `fe0d2ea97266`: it holds the engine's lane
+      whole. Its own measure against `b595eb48f196` is clean. Its plan for meeting the join was read first. The rice
+      unit is a later, small merge.
+  - 5. PLAIN REST 1, unit 2 pushed (`c1df73832314`: the library and the errors). ITS STOP, RULED: the Library's
+    compare step says a file may be up to five megabytes where the code admits thirty-two.
+    - (a) THE FIGURE FOLLOWS THE CODE: the limit is one constant shared with the account's import, and no ceiling
+      moves. The sentence takes its figure from that constant, so the two cannot part again.
+    - (b) The sentence beside it is a promise and stays, read once against the code, with the machinery's word out of
+      it.
+    - (c) NAMED, NOT BUILT: two sentences that speak of a campaign's advance, which no person at launch can reach.
+    - (d) A PROMISE'S STOP HOLDS ITS OWN ROW ALONE, from now on, for PLAIN REST 1, PLAIN BUILD 3 and PLAIN DOSSIER 1:
+      where a promise is found that the code does not keep, that row waits, one message is sent, and the seat goes on
+      with the rows it does not touch. Every other stop of COMMON point 16 ends a turn as before.
+  - 6. PLAIN DOSSIER 1, unit 2 pushed (`b9e2d2e62`): rows D1 to D25 built. Two readings taken and listed. The holders
+    under `tests/security` that name its files: no red that is not the base's.
+  - 7. ENGINE-CURE CHECK 1: its base holds; the builder's proofs run again and equal; the four signed rows judged
+    true. TWO FINDS, by execution, RULED:
+    - (a) INSIDE THE CURE'S LINES: where the conservation lowers a word, a claim the seat's word has already turned to
+      its "hall" form is not read again, and a commanding claim stands beside the lowered word. Three rows in three of
+      300 towns of the census's shape; none in the 525; at the base each stood beside the stale word, so nothing is
+      worse. CURED BY A SUCCESSOR, one unit, red first: THE SECOND READING MEETS A CLAIM IN EVERY FORM THE SEAT'S WORD
+      GIVES IT.
+    - (b) "HOWEVER IT IS MADE" REACHES THE EVENT'S ROAD: on a saved settlement a change of ruling power raises the
+      winner's share and sets no word again, so the stored word stands beside a share of the next band. The road is
+      older than the cure. THE SAME SUCCESSOR, a second unit: after that event the word follows the share by the one
+      reading.
+    - (c) NAMED, MEASURED AT THE READER'S CLOSE, RULED THEN: what the shares total after that event.
+    - (d) ENGINE-CURE 20 is briefed at the reader's close. The lane as it stands is named to the joiner then; the two
+      units follow as a small merge.
+  - 8. S5: THE CURE IS PUSHED, the arm and the cure together, `eb6beb168985` (02:00 UTC). READ BY THE CHAIR line by
+    line: the ruling and nothing beyond it. ITS ONE READING is CURES CHECK 2's, woken once for it at 02:04 UTC. S5
+    DOES NOT STAND until that reading closes, and the migration stays off the owner's checklist. One limit NAMED, NOT
+    BUILT: a name the maker types in another spelling. The builder goes on by message: one measure, one answer, then
+    its turn ends.
+  - 9. THE PLACES. RUNNING NINE: SERVER-VEIL 28, CURES CHECK 2 (the one reading), FIFTH JOIN 4 (on merge 15), PLAIN
+    REST 1, PLAIN DOSSIER 1, PLAIN BUILD 3, PLAIN MEASURE 3, JOIN CURES 4, ENGINE-CURE CHECK 1. SEATED ONCE THIS ENTRY
+    STANDS: STAPLE BUILD 13: ten of ten. THE NEXT PLACES THAT FREE: PEOPLE VOICES 2, then ENGINE-CURE 20, LOOK FRAME
+    8, NAMES BUILD 6, each as its brief stands.
