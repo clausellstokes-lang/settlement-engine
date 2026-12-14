@@ -919,6 +919,27 @@ reader of a name's parts (`data/people/nameParts.js :: readNameParts`) for the s
 aside, in place of cutting the string; one line, and a name of today's shape reads as before. The woman's "-in" and the
 father's form are kin's (unit 6), not this cure's. Nothing of what a page withholds was found.
 
+## UNIT 3's CURE, AS THE CHAIR RULED IT (its message of 07:27 UTC: the one function, on this lane, signed as a file two lanes write)
+
+- `src/domain/voices/roots.js :: familyNameOf` reads a name through `data/people/nameParts.js :: readNameParts`: the
+  qualifier, the mark and the number set aside; a house's or a father's form gives its second part; a place's or a
+  byname's particle, one name alone and a description give none; else the second part's last word, as today. The import
+  at the file's end, so no cited line moves; nothing else of the file changed.
+- RED FIRST: NEW `tests/domain/voices/familyNameOfForms.test.js`, made names (a mark, a number, a place's and a byname's
+  particle, one name alone, a description, a house's and a father's form, today's shape): 3 of 4 red with the function as
+  it stood (today's shape green), 4 of 4 after. A PLANT, the last-word cut put back: 3 of 4 red; restored, `roots.js`
+  sha256 `47a69eaa2935866f` before and after.
+- TODAY'S SHAPE READS AS BEFORE: the voices' own files by name, 15 files, 205 tests: 202 green; 3 red, THE SAME 3 with the
+  function as it stood (`voicePlan` 2: a card word refused at the line, dp-village-86's keeper; `voicesBonds` 1: one name
+  alone's empty family read against `false`), each the forms' or the join's, none this cure's. The stable ids'
+  (`powerCardKeyStable`, `powerCardIdRoads`) whole. THE EDGE GUARD (N-120 point 2 (b)), run before the push: the same four
+  edges before and after (three of the house names' leaf files and `processorMatch.js`, the first page's builder's); no
+  edge of this cure.
+- OVER THE 60 BIRTHS, before beside after: a family read as a mark 51 to 0; a number 0 to 0; strangers joined as kin by a
+  mark, a number, a place's or a byname's particle 39 to 0; the 51 marked cards' families alone move (now their second
+  part), 1,694 unchanged. NAMED, NOT BUILT: a bare byname shared by strangers still reads as kin, as a shared surname does
+  today (kin pairs by family 256). The woman's "-in" beside its stem (39) is unit 6's.
+
 ## UNIT 4, THE THREE ROWS OF N-57 POINT 4 (a)
 
 - (1) A1's control digest: WAITS for the join's one signing, untouched.
@@ -940,7 +961,7 @@ father's form are kin's (unit 6), not this cure's. Nothing of what a page withho
 
 ## THE CLOSE (NAME FORMS BUILD 6)
 
-CLOSED AT ITS LINE at 07:23 UTC, by its own estimate of about 255,000 against its line of 300,000, after unit 4 (2): row
+CLOSED AT ITS LINE at 07:23 UTC (and again after unit 3's cure, below the RESUME PLAN's item 1), by its own estimate of about 255,000 against its line of 300,000, after unit 4 (2): row
 (3) whole (a seed found by the files' own rule across the dp- family, then some twenty pinned names re-aimed in three
 files and the two rename bars run, about ten minutes each) would cross it. Pushed: unit 2 (`2a5a7ad5e`, STATE
 `d93894135`), unit 3's measure (`e329d2257`, a STOP by message), A5's re-aim as the chair signed it (`b9b161565`), unit
@@ -958,9 +979,7 @@ them). THE NAMED FILES are the 46 and `tests/security/doorFormsWithheld.test.js`
 `bar3PeopleTies`' third (now 2 of 12). `nameHeldThroughAssembly` 1 of 7 (A1, the golden's). THE EDGE GUARD (N-120 point
 2 (b)): a push that changes an import under `src` runs `tests/architecture/engineCoreLazyEdge.test.js` by name first;
 three edges after merge 24 are the first page's builder's; a fourth is a STOP.
-1. UNIT 3, MEASURED AND SENT (above): build what the chair rules of it, if it gives this lane the cure. The cure proposed:
-   `voices/roots.js :: familyNameOf` asks `data/people/nameParts.js :: readNameParts` for the second part, the mark and
-   the number set aside; red first on a made name ("X Y the Younger" beside "Z W the Younger": no kin) with a plant.
+1. UNIT 3 IS CURED AS RULED (above). Its one guard: `tests/domain/voices/familyNameOfForms.test.js`.
 2. UNIT 4 (3), dp-thorp-109's three files (N-57 point 4 (a) (3)): THE PREMISE IS THE SHAPE: a man of two parts whose
    later mention prints in a tie line ("...'s seal ...; <later> needs ...") beside another man of two parts, the files'
    own rule (read `personRenameReachesSentences.test.js` near line 60 and 467 first for how dp-thorp-109 was found). Search
