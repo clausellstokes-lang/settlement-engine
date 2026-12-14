@@ -1,0 +1,433 @@
+culture	file	key	index	entry	people	grade	mark	note
+germanic	src/data/namingData.js	germanic.settlementPrefixes	0	Stein	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	1	Wald	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	2	Berg	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	3	Eisen	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	4	Grün	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	5	Schwarz	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	6	Rot	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	7	Weiß	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	8	Alt	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	9	Neu	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	10	Hoch	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	11	Nieder	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	12	Klein	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	13	Groß	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	14	Langen	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	15	Breiten	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	16	Kalten	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	17	Warm	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	18	Ober	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	19	Unter	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	20	Dunkel	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	21	Silber	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	22	Gold	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	23	Breit	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	24	Spitz	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	25	Flach	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	26	Rund	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	27	Lang	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	28	Hart	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementPrefixes	29	Weich	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	0	burg	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	1	heim	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	2	dorf	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	3	stadt	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	4	hausen	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	5	feld	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	6	hof	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	7	bach	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	8	thal	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	9	mark	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	10	kirche	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	11	brunn	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	12	furt	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	13	hafen	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	14	gate	English	LIKELY		Northern English street word, from the Norse
+germanic	src/data/namingData.js	germanic.settlementSuffixes	15	turm	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	16	hain	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	17	holz	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	18	moor	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	19	grund	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	20	walde	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	21	steig	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	22	brücke	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	23	see	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	24	berg	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	25	koppel	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	26	wiese	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	27	gasse	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	28	platz	German	SURE		
+germanic	src/data/namingData.js	germanic.settlementSuffixes	29	stift	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	0	Aldric	German	LIKELY		Frankish form
+germanic	src/data/namingData.js	germanic.maleNames	1	Bertram	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	2	Conrad	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	3	Dietrich	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	4	Ernst	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	5	Friedrich	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	6	Gottfried	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	7	Heinrich	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	8	Ignatz	German	SURE	ANOTHER AGE	after the sixteenth century saint
+germanic	src/data/namingData.js	germanic.maleNames	9	Johann	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	10	Klaus	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	11	Ludwig	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	12	Manfred	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	13	Otto	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	14	Reinhard	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	15	Siegfried	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	16	Theodor	German	LIKELY		
+germanic	src/data/namingData.js	germanic.maleNames	17	Ulrich	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	18	Viktor	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.maleNames	19	Wilhelm	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	20	Xavier	Spanish	SURE	ANOTHER CULTURE'S (latin), ANOTHER AGE	Basque, borne after the sixteenth century saint
+germanic	src/data/namingData.js	germanic.maleNames	21	Yohan	German	UNPLACED	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.maleNames	22	Zacharias	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	23	Albrecht	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	24	Burkhard	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	25	Clemens	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	26	Dietmar	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	27	Eckehart	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	28	Florentin	German	LIKELY		
+germanic	src/data/namingData.js	germanic.maleNames	29	Gerhard	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	30	Hartmann	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	31	Ivo	German	LIKELY		
+germanic	src/data/namingData.js	germanic.maleNames	32	Josef	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.maleNames	33	Kaspar	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	34	Leonhard	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	35	Moritz	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	36	Nikolaus	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	37	Oskar	German	SURE	ANOTHER AGE	from the eighteenth century Ossian
+germanic	src/data/namingData.js	germanic.maleNames	38	Philipp	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	39	Rudolf	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	40	Stefan	German	LIKELY		
+germanic	src/data/namingData.js	germanic.maleNames	41	Tobias	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	42	Valentin	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	43	Wendelin	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	44	Felix	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	45	Gregor	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	46	Hans	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	47	Lorenz	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	48	Martin	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	49	Paul	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	50	Peter	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	51	Simon	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	52	Thomas	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	53	Andreas	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	54	Benedikt	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	55	Christoph	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	56	Dominik	German	LIKELY		
+germanic	src/data/namingData.js	germanic.maleNames	57	Eberhard	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	58	Franz	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	59	Gunter	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	60	Herbert	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	61	Isidor	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.maleNames	62	Joachim	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	63	Karl	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	64	Leopold	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	65	Mathias	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	66	Norbert	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	67	Ottmar	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	68	Rainer	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	69	Severin	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	70	Tassilo	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	71	Wulfram	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	72	Anselm	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	73	Balduin	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	74	Cyriak	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	75	Diebold	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	76	Erasmus	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	77	Gebhard	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	78	Hinrik	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	79	Kilian	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	80	Leupold	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	81	Megingoz	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	82	Notker	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	83	Ortwin	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	84	Pilgrim	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	85	Quirinus	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	86	Richar	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	87	Sigebert	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	88	Tangmar	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	89	Ulbrecht	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	90	Volker	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	91	Wolfhard	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	92	Adalbero	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	93	Bonifaz	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	94	Cuno	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	95	Dankward	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	96	Egilbert	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	97	Folker	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	98	Giselbert	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	99	Hademar	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	100	Ingelbert	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	101	Konrad	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	102	Liutgar	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	103	Meinhard	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	104	Notger	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	105	Ortlieb	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	106	Peppo	German	LIKELY		
+germanic	src/data/namingData.js	germanic.maleNames	107	Radbot	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	108	Sigibald	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	109	Theotmar	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	110	Uto	German	LIKELY		
+germanic	src/data/namingData.js	germanic.maleNames	111	Werner	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	112	Wicher	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	113	Wigbert	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	114	Wolfger	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	115	Arnold	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	116	Berenger	German	LIKELY		Frankish, borne in Occitan lands
+germanic	src/data/namingData.js	germanic.maleNames	117	Dietwald	German	SURE		
+germanic	src/data/namingData.js	germanic.maleNames	118	Emmerich	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	0	Adelheid	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	1	Brunhild	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	2	Cordula	German	LIKELY		
+germanic	src/data/namingData.js	germanic.femaleNames	3	Dagmar	Norse	SURE	ANOTHER CULTURE'S (norse)	
+germanic	src/data/namingData.js	germanic.femaleNames	4	Elke	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.femaleNames	5	Frieda	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.femaleNames	6	Gertrud	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	7	Hedwig	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	8	Ingrid	Norse	SURE	ANOTHER CULTURE'S (norse)	
+germanic	src/data/namingData.js	germanic.femaleNames	9	Johanna	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	10	Klara	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	11	Liesel	German	SURE	ANOTHER AGE	a pet form
+germanic	src/data/namingData.js	germanic.femaleNames	12	Margarete	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	13	Ottilie	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	14	Petra	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.femaleNames	15	Rosamund	German	LIKELY	SHARED	Lombard, also English
+germanic	src/data/namingData.js	germanic.femaleNames	16	Sigrid	Norse	SURE	ANOTHER CULTURE'S (norse)	
+germanic	src/data/namingData.js	germanic.femaleNames	17	Trude	German	LIKELY	ANOTHER AGE	a pet form
+germanic	src/data/namingData.js	germanic.femaleNames	18	Ursula	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	19	Wilhelmina	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.femaleNames	20	Agnes	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	21	Berta	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	22	Christine	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	23	Dorothea	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	24	Elfriede	German	LIKELY	ANOTHER AGE	a nineteenth century revival
+germanic	src/data/namingData.js	germanic.femaleNames	25	Franziska	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.femaleNames	26	Gisela	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	27	Hildegard	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	28	Irene	Greek	LIKELY	ANOTHER CULTURE'S (greek)	
+germanic	src/data/namingData.js	germanic.femaleNames	29	Josefine	German	SURE	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.femaleNames	30	Katharina	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	31	Luise	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.femaleNames	32	Maria	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	33	Nora	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.femaleNames	34	Ottilia	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	35	Regina	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	36	Sabine	German	LIKELY		
+germanic	src/data/namingData.js	germanic.femaleNames	37	Therese	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.femaleNames	38	Veronika	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	39	Walburga	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	40	Anna	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	41	Barbara	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	42	Elisabeth	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	43	Gertrude	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	44	Helena	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	45	Ilse	German	LIKELY	ANOTHER AGE	a pet form
+germanic	src/data/namingData.js	germanic.femaleNames	46	Judith	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	47	Kunigunde	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	48	Lena	German	LIKELY	ANOTHER AGE	a pet form
+germanic	src/data/namingData.js	germanic.femaleNames	49	Mathilde	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	50	Renate	German	SURE	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.femaleNames	51	Sophia	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	52	Ulrike	German	SURE	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.femaleNames	53	Waltraud	German	LIKELY		
+germanic	src/data/namingData.js	germanic.femaleNames	54	Adelinde	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	55	Berchta	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	56	Cunigund	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	57	Diemut	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	58	Ermintrude	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	59	Fastrada	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	60	Godela	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	61	Hadwig	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	62	Irmgard	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	63	Jutta	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	64	Kunizza	Italian	LIKELY	ANOTHER CULTURE'S (latin)	
+germanic	src/data/namingData.js	germanic.femaleNames	65	Luitgard	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	66	Mechthild	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	67	Notburga	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	68	Oda	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	69	Petrissa	German	LIKELY		
+germanic	src/data/namingData.js	germanic.femaleNames	70	Richardis	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	71	Salome	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	72	Thecla	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	73	Udelhild	German	UNPLACED		
+germanic	src/data/namingData.js	germanic.femaleNames	74	Volkera	German	UNPLACED	INVENTED	
+germanic	src/data/namingData.js	germanic.femaleNames	75	Wendelgard	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	76	Adela	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	77	Bertha	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	78	Cäcilia	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	79	Diemoda	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	80	Eadgyth	English	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	81	Guta	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	82	Hadwige	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	83	Imma	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	84	Kunhild	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	85	Liutbirg	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	86	Mathildis	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	87	Nanthild	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	88	Osterhild	German	UNPLACED		
+germanic	src/data/namingData.js	germanic.femaleNames	89	Peregrina	German	LIKELY		
+germanic	src/data/namingData.js	germanic.femaleNames	90	Roswitha	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	91	Swanhild	German	LIKELY		
+germanic	src/data/namingData.js	germanic.femaleNames	92	Theodelinde	German	LIKELY		Lombard
+germanic	src/data/namingData.js	germanic.femaleNames	93	Uta	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	94	Vilbirg	German	LIKELY		
+germanic	src/data/namingData.js	germanic.femaleNames	95	Waltrada	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	96	Xantippa	Greek	SURE	ANOTHER CULTURE'S (greek)	
+germanic	src/data/namingData.js	germanic.femaleNames	97	Yolanda	Spanish	LIKELY	ANOTHER CULTURE'S (latin)	
+germanic	src/data/namingData.js	germanic.femaleNames	98	Zita	Italian	SURE	ANOTHER CULTURE'S (latin)	
+germanic	src/data/namingData.js	germanic.femaleNames	99	Aleidis	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	100	Beatrix	German	SURE		
+germanic	src/data/namingData.js	germanic.femaleNames	101	Christiane	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.femaleNames	102	Devota	Latin	LIKELY	ANOTHER CULTURE'S (latin)	
+germanic	src/data/namingData.js	germanic.surnames	0	Müller	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	1	Schmidt	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	2	Bauer	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	3	Wagner	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	4	Fischer	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	5	Weber	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	6	Meyer	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	7	Schneider	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	8	Richter	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	9	Koch	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	10	Becker	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	11	Schulz	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	12	Hoffmann	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	13	Schäfer	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	14	Klein	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	15	Wolf	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	16	Schröder	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	17	Neumann	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	18	Braun	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	19	Werner	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	20	Zimmermann	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	21	Krause	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	22	Hartmann	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	23	Lange	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	24	Schwarz	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	25	Walter	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	26	Schmitt	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	27	Krüger	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	28	Lehmann	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	29	Köhler	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	30	Maier	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	31	Huber	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	32	Herrmann	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	33	Kaiser	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	34	Fuchs	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	35	Vogel	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	36	Jung	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	37	Schubert	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	38	Wirth	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	39	Ritter	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	40	Gruber	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	41	Keller	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	42	Berger	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	43	Steiner	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	44	Moser	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	45	Friedmann	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	46	Brauer	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	47	Pfeiffer	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	48	Schenk	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	49	Forster	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	50	Gärtner	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	51	Naumann	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	52	Dietrich	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	53	Wenzel	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	54	Goldstein	German	LIKELY	ANOTHER AGE	an ornamental name of the eighteenth and nineteenth centuries
+germanic	src/data/namingData.js	germanic.surnames	55	Eisenberg	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	56	Rosenfeld	German	LIKELY	ANOTHER AGE	an ornamental name of the eighteenth and nineteenth centuries
+germanic	src/data/namingData.js	germanic.surnames	57	Fischbach	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	58	Steinberg	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	59	Waldmann	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	60	Brandt	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	61	Engel	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	62	Frank	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	63	Graf	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	64	Haas	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	65	Ihle	German	LIKELY		
+germanic	src/data/namingData.js	germanic.surnames	66	Jäger	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	67	Kern	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	68	Lenz	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	69	Mayer	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	70	Noll	German	LIKELY		
+germanic	src/data/namingData.js	germanic.surnames	71	Pfaff	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	72	Roth	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	73	Stahl	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	74	Theis	German	LIKELY		
+germanic	src/data/namingData.js	germanic.surnames	75	Uhl	German	LIKELY		
+germanic	src/data/namingData.js	germanic.surnames	76	Vogt	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	77	Weis	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	78	Zimmerer	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	79	Adler	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	80	Baum	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	81	Deutsch	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.surnames	82	Fink	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	83	Groß	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	84	Held	German	LIKELY		
+germanic	src/data/namingData.js	germanic.surnames	85	Kauf	German	UNPLACED	INVENTED	
+germanic	src/data/namingData.js	germanic.surnames	86	Licht	German	LIKELY		
+germanic	src/data/namingData.js	germanic.surnames	87	Meister	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	88	Neu	German	LIKELY		
+germanic	src/data/namingData.js	germanic.surnames	89	Ott	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	90	Prinz	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	91	Reich	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	92	Sauer	German	SURE		
+germanic	src/data/namingData.js	germanic.surnames	93	Treue	German	UNPLACED	INVENTED	
+germanic	src/data/namingData.js	germanic.surnames	94	Voll	German	UNPLACED	INVENTED	
+germanic	src/data/namingData.js	germanic.surnames	95	Weise	German	LIKELY		
+germanic	src/data/namingData.js	germanic.titles.mayor	0	Bürgermeister	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.guild	0	Zunftmeister	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.priest	0	Pfarrer	German	SURE	FAITH	a church office
+germanic	src/data/namingData.js	germanic.titles.guard	0	Hauptmann	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.lord	0	Herr	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.lady	0	Frau	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.merchant	0	Kaufmann	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.sage	0	Gelehrter	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.wizard	0	Zauberer	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.inquisitor	0	Inquisitor	Latin	LIKELY	FAITH	a church office
+germanic	src/data/namingData.js	germanic.titles.master	0	Meister	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.captain	0	Kapitän	German	SURE	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.titles.archmage	0	Erzmagier	German	SURE	INVENTED	
+germanic	src/data/namingData.js	germanic.titles.templar	0	Tempelritter	German	SURE	FAITH	a church order
+germanic	src/data/namingData.js	germanic.titles.harbor_master	0	Hafenmeister	German	LIKELY		
+germanic	src/data/namingData.js	germanic.titles.overseer	0	Aufseher	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.magistrate	0	Richter	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.clerk	0	Schreiber	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.healer	0	Heiler	German	LIKELY		
+germanic	src/data/namingData.js	germanic.titles.banker	0	Bankier	German	SURE	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.titles.guild_master	0	Gildenmeister	German	LIKELY		
+germanic	src/data/namingData.js	germanic.titles.tax_collector	0	Steuereinnehmer	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.titles.fence	0	Hehler	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.smuggler	0	Schmuggler	German	LIKELY	ANOTHER AGE	
+germanic	src/data/namingData.js	germanic.titles.council	0	Ratsherr	German	SURE		
+germanic	src/data/namingData.js	germanic.titles.alchemist	0	Alchemist	German	LIKELY		
+germanic	src/data/namingData.js	germanic.titles.sorcerer	0	Hexenmeister	German	LIKELY		
+germanic	src/data/cultureOfficeTitles.js	germanic.sovereign.town	male	Graf	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.sovereign.town	female	Gräfin	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.sovereign.city	male	König	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.sovereign.city	female	Königin	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.sovereign.metropolis	male	Kaiser	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.sovereign.metropolis	female	Kaiserin	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.appointed.thorp	0	Vogt	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.appointed.hamlet	0	Vogt	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.appointed.village	0	Vogt	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.appointed.town	0	Vogt	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.appointed.city	0	Landvogt	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.appointed.metropolis	0	Statthalter	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.headman.thorp	0	Bauermeister	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.headman.hamlet	0	Bauermeister	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.headman.village	0	Schultheiss	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.headman.town	0	Burgomaster	Dutch	SURE		the English form of the Low Countries word; N-41 point 8 (b)
+germanic	src/data/cultureOfficeTitles.js	germanic.headman.city	0	Burgomaster	Dutch	SURE		the English form of the Low Countries word; N-41 point 8 (b)
+germanic	src/data/cultureOfficeTitles.js	germanic.headman.metropolis	0	Burgomaster	Dutch	SURE		the English form of the Low Countries word; N-41 point 8 (b)
+germanic	src/data/cultureOfficeTitles.js	germanic.council.town	0	Burgomaster	Dutch	SURE		the English form of the Low Countries word; N-41 point 8 (b)
+germanic	src/data/cultureOfficeTitles.js	germanic.council.city	0	Burgomaster	Dutch	SURE		the English form of the Low Countries word; N-41 point 8 (b)
+germanic	src/data/cultureOfficeTitles.js	germanic.council.metropolis	0	Burgomaster	Dutch	SURE		the English form of the Low Countries word; N-41 point 8 (b)
+germanic	src/data/cultureOfficeTitles.js	germanic.guild.town	0	Zunftmeister	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.guild.city	0	Zunftmeister	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.guild.metropolis	0	Zunftmeister	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.military.city	0	Marschall	German	SURE		
+germanic	src/data/cultureOfficeTitles.js	germanic.military.metropolis	0	Marschall	German	SURE		
+germanic	src/data/faceHonorifics.js	germanic.the mayor	0	Burgomaster	Dutch	SURE		the English form of the Low Countries word; N-41 point 8 (b)

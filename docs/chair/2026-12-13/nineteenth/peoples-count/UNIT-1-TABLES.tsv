@@ -1,0 +1,110 @@
+file	key	germanic	latin	celtic	arabic	norse	slavic	east_asian	mesoamerican	south_asian	steppe	greek	middle
+src/data/namingData.js	NAMING_DATA[c].name	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].description	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].settlementPrefixes	30	30	30	30	30	30	30	30	30	30	30	30
+src/data/namingData.js	NAMING_DATA[c].settlementSuffixes	30	30	30	30	30	30	30	30	30	30	30	30
+src/data/namingData.js	NAMING_DATA[c].maleNames	119	111	94	111	100	110	110	81	100	90	89	100
+src/data/namingData.js	NAMING_DATA[c].femaleNames	103	85	80	87	86	89	84	73	90	68	82	85
+src/data/namingData.js	NAMING_DATA[c].surnames	96	84	88	68	67	91	84	67	82	62	68	82
+src/data/namingData.js	NAMING_DATA[c].titles.mayor	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.guild	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.priest	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.guard	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.lord	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.lady	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.merchant	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.sage	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.wizard	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.inquisitor	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.master	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.captain	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.archmage	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.templar	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.harbor_master	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.overseer	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.magistrate	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.clerk	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.healer	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.banker	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.guild_master	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.tax_collector	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.fence	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.smuggler	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.council	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.alchemist	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/namingData.js	NAMING_DATA[c].titles.sorcerer	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/cultureProfiles.js	CULTURE_PROFILES[c].key	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/cultureProfiles.js	CULTURE_PROFILES[c].label	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/cultureProfiles.js	CULTURE_PROFILES[c].scope	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/cultureProfiles.js	CULTURE_PROFILES[c].builtForm	2	2	2	2	2	2	2	2	2	2	2	2
+src/data/cultureProfiles.js	CULTURE_PROFILES[c].civicPattern	2	2	2	2	2	2	2	2	2	2	2	2
+src/data/cultureProfiles.js	CULTURE_PROFILES[c].exchangePattern	2	2	2	2	2	2	2	2	2	2	2	2
+src/data/cultureProfiles.js	CULTURE_PROFILES[c].foodways	2	2	2	2	2	2	2	2	2	2	2	2
+src/data/cultureProfiles.js	CULTURE_PROFILES[c].sacredLife	2	2	2	2	2	2	2	2	2	2	2	2
+src/data/cultureProfiles.js	CULTURE_PROFILES[c].defensePattern	2	2	2	2	2	2	2	2	2	2	2	2
+src/data/cultureProfiles.js	CULTURE_PROFILES[c].socialTexture	2	2	2	2	2	2	2	2	2	2	2	2
+src/data/cultureProfiles.js	CULTURE_PROFILES[c].architecturalDetails	3	3	3	3	3	3	3	3	3	3	3	3
+src/data/cultureProfiles.js	CULTURE_PROFILES[c].institutionBias	0	0	0	0	0	0	0	0	0	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].sovereign.town	2	1	1	2	1	2	1	1	2	2	2	2
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].sovereign.city	2	2	2	2	2	2	1	1	2	2	2	2
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].sovereign.metropolis	2	2	2	2	2	2	0	1	2	2	0	2
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].sovereign.village	0	0	0	2	1	0	0	0	0	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].appointed.thorp	1	2	1	0	0	1	0	0	0	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].appointed.hamlet	1	2	1	0	0	1	0	0	0	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].appointed.village	1	2	1	0	0	1	1	1	0	0	0	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].appointed.town	1	1	1	0	0	1	1	1	1	1	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].appointed.city	1	1	0	1	1	1	1	1	1	1	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].appointed.metropolis	1	1	0	1	1	1	1	1	1	1	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].headman.thorp	1	0	1	1	0	1	1	1	1	0	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].headman.hamlet	1	0	1	1	0	1	1	1	1	0	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].headman.village	1	0	1	1	1	1	1	1	1	2	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].headman.town	1	1	1	1	1	1	1	1	0	2	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].headman.city	1	1	0	1	1	1	1	0	0	2	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].headman.metropolis	1	1	0	1	1	1	1	0	0	2	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].council.town	1	1	1	1	1	1	1	0	1	1	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].council.city	1	1	1	1	1	1	1	0	0	1	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].council.metropolis	1	1	1	1	1	1	1	0	0	1	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].council.village	0	0	0	0	1	0	0	0	1	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].guild.town	1	0	0	0	0	0	0	0	1	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].guild.city	1	0	0	0	0	0	0	0	1	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].guild.metropolis	1	0	0	0	0	0	0	0	1	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].military.city	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].military.metropolis	1	1	1	1	1	1	1	1	1	1	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].military.village	0	1	1	1	1	1	1	0	0	1	0	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].military.town	0	1	1	1	1	1	1	1	1	1	1	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].assembly.town	0	1	0	0	1	0	0	0	1	0	1	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].assembly.city	0	1	0	0	1	0	0	0	1	0	1	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].assembly.metropolis	0	1	0	0	1	0	0	0	1	0	1	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].assembly.village	0	0	0	0	1	0	0	0	1	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].arcane.village	0	1	0	0	0	0	0	0	0	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].arcane.town	0	1	0	0	0	0	0	0	0	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].arcane.city	0	1	0	0	0	0	0	0	0	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].arcane.metropolis	0	1	0	0	0	0	0	0	0	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].elders.thorp	0	0	0	2	0	1	0	2	1	1	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].elders.hamlet	0	0	0	2	0	1	0	2	1	1	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].elders.village	0	0	0	2	0	1	0	2	1	1	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].elders.town	0	0	0	2	0	1	1	2	1	1	0	1
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].elders.city	0	0	0	2	0	1	1	0	0	1	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].elders.metropolis	0	0	0	2	0	1	1	0	0	1	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].merchant.town	0	0	0	1	0	1	0	0	1	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].merchant.city	0	0	0	1	0	1	0	0	1	0	0	0
+src/data/cultureOfficeTitles.js	CULTURE_OFFICE_TITLES[c].merchant.metropolis	0	0	0	1	0	1	0	0	1	0	0	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the mayor	1	0	0	0	0	0	0	0	0	0	1	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the lord	0	1	0	1	1	1	1	1	1	1	0	1
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the high priest	0	1	1	0	1	0	0	0	0	0	1	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the watch captain	0	1	0	0	0	0	0	0	0	0	0	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the watch commander	0	1	0	0	0	0	0	0	0	0	0	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the garrison commander	0	1	0	1	0	1	0	0	0	0	0	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the headman	0	0	1	1	1	1	0	0	1	0	0	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the priest	0	0	1	1	1	0	0	1	1	1	0	1
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the elder priest	0	0	1	1	1	0	0	0	0	0	0	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the eldest	0	0	0	1	0	1	0	0	0	0	0	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the village elder	0	0	0	1	0	1	0	0	0	0	0	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the governor	0	0	0	1	0	1	0	0	0	0	0	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the royal governor	0	0	0	1	0	0	0	0	0	0	0	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the war-leader	0	0	0	0	0	1	0	0	0	1	0	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the commander	0	0	0	0	0	1	0	0	0	0	1	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the monarch	0	0	0	0	0	0	0	1	1	0	0	0
+src/data/faceHonorifics.js	FACE_HONORIFICS_BY_CULTURE[c].the occupying governor	0	0	0	0	0	0	0	0	0	1	0	0
+src/data/arrivalProse.js	ARRIVAL_PEOPLE[c]	7	7	7	8	8	8	8	8	8	8	8	8
+src/data/traditionCorpus.js	TRADITION_CULTURE_FLAVOR[c]	3	3	3	3	3	3	3	3	3	3	3	3
