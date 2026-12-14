@@ -660,7 +660,7 @@ point 8, N-116 (the last entry at seating; none newer names this seat).
   here."` and `rumorLines.js :: openTrade :: "the traffic underground"`, THIS SEAT'S UNIT 2); ARM 2 (twelve lines of a
   mill: the staple's, not this lane's).
 
-## UNIT 2: THE TWO LINES THE WORD-TO-THING WALKER NAMES (06:27 UTC)
+## UNIT 2: THE TWO LINES THE WORD-TO-THING WALKER NAMES (06:15 UTC; the label first pushed read 06:27, a slip: the clock read 06:15)
 
 NO REGISTER ROW, in either register. THE MOVE TAKEN, of the two honest ones (N-96 point 1 (b)): RE-WORDED, both. Neither
 ground's stored fact is the thing the walker reads, so to declare it would claim a fact the ground does not stand on.
@@ -686,3 +686,103 @@ those two). The rumor's noun stands on a house of crime of its kind, not on open
   `data/voicesLines`, `domain/rumors/{rumorWords,townRumors}`, `domain/voices/{voicesPlaceGrounds,voicesWhisper}`,
   `components/rumorsTabFaces`, `lint/{stablePickIds,styleLaw,presumptionClasses}.walker`. In all, 9 of 10 files and 165
   of 166 tests; the one red is ARM 2's base red.
+
+## UNIT 3: THE LEAN (06:29 UTC)
+
+### MEASURE FIRST: BY WHAT RULE A PERSON'S CARD TAKES ITS GROUND TODAY
+
+`voicePlan.js :: chooseLine`, for a card with grounds (`personGrounds.js`), at the lane's tip after unit 2 (`0cef77e89`):
+1. THE DOMAIN: every line of every ground's pool this speaker may say (their mouth, their temper's version, its card
+   words, its slots filled), less a line barred on the page (a tie already spoken of; missing home said once).
+2. OPEN: the domain's lines not yet printed on the page and admitted by the one door (the record's needs and excludes).
+3. FRESH: the open grounds no card of the page has spoken on.
+4. THE ORDER: (i) a place ground (`likes` or `dislikes`) that is fresh is spoken first; (ii) else, the hearth where it is
+   fresh, on a keyed draw under `hearth.first` (0.5); (iii) ELSE THE FRESH GROUNDS (or, where none is fresh, all the open
+   ones) ARE RANKED BY A RENDEZVOUS RANK on the town's key and the card's id, and the first is taken. Nothing in this rank
+   looks at what a line names. Then the line is drawn from that ground alone by the door's ranked mode.
+5. THE CAPS: three quotes a tab, one a person a page; no two person cards on one ground while another stood open; one
+   side of a tie; a line prints once a town. The draws are keyed, so the same card in the same town picks the same.
+
+THE CLASSES of a printed quote, by the version it prints (PEOPLE VOICES 3's): NAMES the town's own where the version
+carries a slot the town fills; across all the pools the slots are `{other}` and `{partner}` (a person), `{power}` and
+`{seat}` (a power or house), `{ruler}`, `{event}`, `{good}`, `{crisisNoun}`, each the town's own. A STORED FEATURE BY ITS
+KIND where there is no slot but the line declares a fact (needs, card, crisis or power words) or is of the place. NOTHING
+where neither holds. "HELD ANOTHER GROUND THAT NAMES": among the card's other grounds, a line this speaker may say, not
+printed elsewhere on the page, admitted by the door, whose version carries a slot.
+
+From a scratch measure outside the repository (nothing committed); the five towns a size reproduce PEOPLE VOICES 3's
+table exactly:
+
+| set | person quotes | name nothing | of those, held another ground that names |
+|---|---|---|---|
+| five villages (`same-village-0..4`) | 5 | 0 | 0 |
+| five towns (`same-town-0..4`) | 12 | 7 | 7 |
+| five cities (`same-city-0..4`) | 12 | 4 | 4 |
+| PEOPLE VOICES 1's 180 births (`pv-<tier>-0..29`) | 255 | 95 | 92 |
+
+So nearly every card that named nothing could have named the town's own: the rank in step (iii) does not weigh it.
+
+### THE BUILD, RED FIRST
+
+- ONE TUNING WEIGHT: `voicesTuning.js :: VOICES_TUNING.lean.ownFirst` = 0.75, named in its head note. It is the owner's
+  to sign, and its register row is NAMED, not written (below).
+- THE PICK (`voicePlan.js`): each line of the domain carries `names` (its version holds a slot). At step (iii) only, where
+  the grounds to rank hold a ground with an open line that names beside a ground with none, a keyed draw
+  (`voices.lean::<card>`, under `ownFirst`) ranks the grounds that name alone, and the line is drawn from their lines that
+  name. Otherwise the grounds rank as before. Steps (i) and (ii) go before it unchanged. A card that holds no ground that
+  names speaks on what it holds. No ground is taken from any card: the lean changes which ground comes first, never which
+  grounds a card holds. The head note's third decision says so in one sentence.
+- RED FIRST: `tests/domain/voices/voicesPersonGrounds.test.js`, a new arm, "the lean: a card that could speak on what is
+  the town's own mostly does". Over its eight born towns it takes the person quotes on a ground the lean governs (not the
+  place, not the hearth) whose card held a free line that names; at least three in four of those quotes must name. RED
+  BEFORE THE CODE: `4 of 12 name what is the town's own` (0.33). GREEN AFTER, 5 of 5 tests in the file.
+- THE PLANT, ONE: the lean's condition made `false &&` in `voicePlan.js`; the arm went red (`4 of 12`). Restored, and
+  `voicePlan.js` sha256 `d941d3866cdf...3108b387` is equal before and after.
+
+### WHAT DOES NOT MOVE, SAID BEFORE BESIDE AFTER (the 180 births)
+
+| what | before | after |
+|---|---|---|
+| person quotes (the caps: no card gains or loses a quote) | 255 | 255 |
+| spoken on `likes` | 28 | 28 |
+| spoken on `dislikes` | 30 | 30 |
+| spoken on `hearth` | 16 | 16 |
+| spoken on `whisper` | 1 | 2 |
+| who holds a place, a hearth or a bond (`personGrounds.js`, `bonds.js`, untouched) | as their rows | the same |
+| the cards' own quotes (a house's, a power's, a tradition's, a tension's), by class, town by town | | the same |
+| lines a reader of five towns meets twice (village, town, city) | 0, 1, 1 | 0, 1, 1 |
+
+The PEPPERING holds. Who holds a like, a dislike, a hearth or a bond is drawn in files this unit does not touch, and the
+three spoken counts do not move, so no row's bounds are left and the weight stands at 0.75. ONE MORE WHISPER is spoken
+(a whisper names a person, so the lean may reach it). The whisper's bar, who may hold one, and every limit of a whisper
+and a rumor are untouched: it is said here, not cured. The DM's note rides every whisper as before. Nothing is stored and
+no birth moves: the plan is made at view time from the born record, and the bonds test holds the record byte for byte.
+NO READER'S PAGE GAINS A QUOTE: `voicesPersonGrounds` "no reader's page gains a quote", `security/voicesVeil` and
+`components/voicesShareSilent` are green. THE SAME PERSON IN THE SAME TOWN SAYS THE SAME ON EVERY VIEW: the measure run
+twice, in two processes, over all 195 births, gives byte-equal output.
+
+### THE SAMENESS TABLE, TURNED AGAIN (the same towns, before beside after)
+
+| set | person quotes | name the town's own | a stored feature | name nothing |
+|---|---|---|---|---|
+| five villages | 5 | 2, 2 | 3, 3 | 0, 0 |
+| five towns | 12 | 5, 11 | 0, 0 | 7, 1 |
+| five cities | 12 | 5, 9 | 3, 3 | 4, 0 |
+| the 180 births | 255 | 99, 162 | 61, 58 | 95, 35 |
+
+The grounds spoken, town by town, after: Linzhou memory, standing, ruler; Grünhausen favour, memory; Knockmere work,
+favour; Ulandavan hearth, standing; Petentzal tie, memory, standing; Qasrdarya debt, dislikes, hearth; Linling standing,
+ruler; Izamxochitl memory, tie, ruler; Wutian members; Weißstift favour, likes, dislikes. The villages do not move. Over
+the 180 births the grounds that name gain (memory 17 to 31, ruler 11 to 19, tie 20 to 27, debt 12 to 21, members 8 to
+15) and those that name nothing give way (self 24 to 8, roots 21 to 9, work 21 to 8, want 17 to 4, economy 5 to 0).
+The one person quote of the towns that still names nothing (Isolde Murray, Knockmere, her work) fell outside the
+weight's share. The cards' own quotes (houses, powers, traditions, tensions) do not move.
+
+### RUN BY NAME (after the build)
+
+The base's 31 files and `lint/tuningRegister.walker`: 28 of 32 files, 475 of 484 tests. THE NINE REDS: the base's four
+(the dp-metropolis-10 liar; `peopleRollProves`; `presumedThings` ARM 2's twelve mill lines; ARM 1 is now green, unit 2)
+and `tuningRegister.walker`'s six. Those six are red at `0cef77e89` alike, run there in a scratch worktree: the inventory
+pins `VOICES_TUNING` at its first nine leaves and never banked PEOPLE VOICES 2's `place` and `hearth`. This unit adds
+two lines to them, `keys 5 -> 8` (it read `5 -> 7`) and `lean.ownFirst has no unit`: the register row NAMED for the
+owner's signing, not written by this seat.
