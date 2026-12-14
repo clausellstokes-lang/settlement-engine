@@ -39,7 +39,7 @@ import { factsOf } from '../facts/factsOf.js';
 import { CRISIS_NOUN, LINE_ROLE_CLAUSE } from '../crisis/crisisHooks.js';
 import { powerNameInProse } from '../display/governanceAccount.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
-import { isSeatVacant, keeperFormOf, seatKeeperOf } from '../people/seatKeeper.js';
+import { isSeatVacant, seatKeeperOf } from '../people/seatKeeper.js';
 
 /**
  * THE ONE COPY CONSTANT for the sheet, on every surface that prints it.
@@ -548,9 +548,9 @@ function peopleOf(source) {
   // Power tab styles it ("Acting First Magnate"), from the one home the powers lane holds (people/seatKeeper.js), never by
   // the bare title of the office no one holds.
   const emptySeatKeeper = seatKeeperOf(source);
-  const emptySeatForm = emptySeatKeeper ? keeperFormOf(source) : '';
+  const emptySeatForm = emptySeatKeeper ? keeperFormInFace(source, OFFICE_FACES.PAIR) : '';
   /** @param {TonightNpc} npc @returns {string} */
-  const roleOf = (npc) => (emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : clean(String(titleShownIn(officeAsHeld(npc) || npc.title, /** @type {never} */ (source), /** @type {{ gender?: unknown }} */ (npc).gender) ?? ''))); // 127-33: the one print door; SOUTH ASIAN BUILD 2, U1b (3): the cast's role word in a town of the five
+  const roleOf = (npc) => (emptySeatKeeper && emptySeatForm && emptySeatKeeper.id && emptySeatKeeper.id === npc.id ? emptySeatForm : clean(String(titleShownIn(officeInFace(npc, source, OFFICE_FACES.PAIR) || npc.title, /** @type {never} */ (source), /** @type {{ gender?: unknown }} */ (npc).gender) ?? ''))); // 127-33: the one print door; SOUTH ASIAN BUILD 2, U1b (3): the cast's role word in a town of the five
   /** @param {{ npc: TonightNpc, index: number }} row @param {'seat'|'secret'|'cleric'|'cast'} why @param {string} line @param {string} [castLabel] @param {'want'|'secret'|'temperament'} [says] @param {{ castId: string, castKind: string }} [castOf] */
   const add = (row, why, line, castLabel, says = why === 'secret' ? 'secret' : 'want', castOf = undefined) => {
     const name = clean(row.npc.name);
@@ -752,6 +752,6 @@ function sentence(text) {
   const lead = text[0].toUpperCase() + text.slice(1);
   return /[.!?]$/.test(lead) ? lead : `${lead}.`;
 }
-import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { OFFICE_FACES, officeInFace } from '../people/officeFace.js'; import { keeperFormInFace } from '../people/seatKeeperDisplay.js'; // NAMES PAIR 4: the office's door in its face (an entry of a person: the pair; the empty seat's keeper in the caretaker's form of it), over the one print door; at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
 import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the cast's role word; at the end, so no cited line moves

@@ -407,20 +407,21 @@ describe('8. the tonight sheet names the old house\'s person by no office word a
   it('the four whose hooks list the old person: the office word sits on the holder\'s first alone', () => {
     build(true);
     expectNoSeedFailures(collectSeedFailures([
-      { seed: 'u7p-metropolis-15', oldPerson: 'Dietrich Engel', person: 'Josefine Wolf', word: 'Speaker of the Assembly' },
-      { seed: 'u7p-metropolis-21', oldPerson: 'Dietmar Uhl', person: 'Christine Jäger', word: 'Lord Mayor' },
-      { seed: 'u7p-metropolis-26', oldPerson: 'Brunhild Steiner', person: 'Gertrude Moser', word: 'Lord Mayor' },
-      { seed: 'u7p-metropolis-28', oldPerson: 'Josef Frank', person: 'Notburga Weber', word: 'Lord Mayor' },
-    ], ({ seed, oldPerson, person, word }) => {
+      // `shown`: the seat row's office as the sheet prints it, an entry of a person, THE PAIR (NAMES PAIR 4, N-73 point 1 (b))
+      { seed: 'u7p-metropolis-15', oldPerson: 'Dietrich Engel', person: 'Josefine Wolf', word: 'Speaker of the Assembly', shown: 'Speaker of the Assembly' },
+      { seed: 'u7p-metropolis-21', oldPerson: 'Dietmar Uhl', person: 'Christine Jäger', word: 'Lord Mayor', shown: 'Lord Mayor (Burgomaster)' },
+      { seed: 'u7p-metropolis-26', oldPerson: 'Brunhild Steiner', person: 'Gertrude Moser', word: 'Lord Mayor', shown: 'Lord Mayor (Burgomaster)' },
+      { seed: 'u7p-metropolis-28', oldPerson: 'Josef Frank', person: 'Notburga Weber', word: 'Lord Mayor', shown: 'Lord Mayor (Burgomaster)' },
+    ], ({ seed, oldPerson, person, word, shown }) => {
       const born = bear('metropolis', seed);
       const was = composeTonightSheet(born);
       expect(was.people.find((p) => p.why === 'seat'), `${seed}: before, the seat row is the old house's person in the office`)
-        .toMatchObject({ name: oldPerson, role: word });
+        .toMatchObject({ name: oldPerson, role: shown });
       const sheet = composeTonightSheet(dmTransfer(born, seed, TAKER));
       // the old person is still on the sheet, as a hook's source (the anchor: the read below is live)
       expect(sheet.hooks.map((h) => h.source), `${seed}: the old house's person is a hook's source`).toContain(oldPerson);
       expect(sheet.people.find((p) => p.why === 'seat'), `${seed}: the seat row is the holder's first in the office`)
-        .toMatchObject({ name: person, role: word });
+        .toMatchObject({ name: person, role: shown });
       // every string of the sheet that carries the office word is the holder's seat row's role, and nothing else
       expect(stringsOf(sheet).filter((x) => x.text.includes(word)).map((x) => x.path), `${seed}: where the office word prints`)
         .toEqual([`sheet.people.${sheet.people.findIndex((p) => p.why === 'seat')}.role`]);

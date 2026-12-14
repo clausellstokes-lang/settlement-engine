@@ -47,8 +47,18 @@ Written by NAMES PAIR 2, NAMES PAIR 3 and NAMES PAIR 4, kept current at every pu
      Burgomaster is gone." (was "... - Mayor is gone."). Its list of suggested successors prints the office as a list
      does: "Mayor (Burgomaster)" (was "Mayor").
 
+7. TONIGHT'S SHEET AND THE WORLD BOOK (NAMES PAIR 4). Each lists people with their office, so each prints the pair.
+   - Tonight's sheet, under each person to voice (on the Table View, the session screen, the printed chapter and the
+     journal): "Mayor (Burgomaster)" under Luitgard Neumann (was "Mayor"). A caretaker of an empty seat prints the
+     caretaker's form of it: "Acting Chief Merchant" for Selma al-Jabbar in a born Arabic-inspired metropolis (was "Acting
+     Master of the Guilds"), as her card already prints it.
+   - The world book's notable figures, in your book and in the players' book: "Luitgard Neumann - Mayor (Burgomaster)"
+     (was "Luitgard Neumann - Mayor").
+   - Where a house is kept from the players, its leader's office prints in neither word on the players' Table View or in
+     the players' book, as on every other page they see.
+
 Not yet built (each prints today's word until its turn): the tie rows of the relationships page (they wait on two other
-lanes that change that page this day), the sheet for tonight, the world book, the campaign book, the quotes and rumors.
+lanes that change that page this day), the campaign book, the quotes and rumors.
 
 Kept as today, measured (NAMES PAIR 4): the office beside a local person on a neighbour's card (no part of the app writes
 that row today, so no town reaches it); the people without a place (each row says a FORMER office, "former Mayor", and the

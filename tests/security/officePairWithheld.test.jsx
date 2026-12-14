@@ -23,6 +23,9 @@
  *   batch 4b (NAMES PAIR 4): THE MAKER'S ALONE, not read here: the session page's people (`SessionMode.jsx`), the
  *            chronicle's full entry (`ChroniclePanel.jsx`) and the successor's prompt (`SuccessorPrompt.jsx`), each mounted
  *            only in the owner's own settlement page (`SettlementDetail.jsx`).
+ *   batch 5a (NAMES PAIR 4): tonight's sheet's people to voice, as a reader's Table View composes it
+ *            (`OutputContainer.jsx` hands it `audience: 'reader'` on a reader's page), and the players' world book's
+ *            notable figures (`generateWorldBook.js :: collectWorldBook`, mode 'player', made from the record as stored).
  */
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -39,6 +42,9 @@ import { OFFICE_FACES, officeInFace, seatOfficeInFace } from '../../src/domain/p
 import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
 import { connectionOf, seatRowFacesOf } from '../../src/domain/people/seatKeeperDisplay.js';
 import { rulingChainOf } from '../../src/domain/dossier/powerStrata.js';
+import { composeTonightSheet } from '../../src/domain/summary/tonightSheet.js';
+import { printRecordOf } from '../../src/domain/display/printRecord.js';
+import { collectWorldBook } from '../../src/utils/generateWorldBook.js';
 
 afterEach(cleanup);
 
@@ -60,15 +66,26 @@ beforeAll(async () => {
   }
 }, 120000);
 
-/** The town with the leader's house veiled (or shown), read as the players' record at rest. @param {any} town @param {string} id @param {boolean} veiled */
-function readerTownOf(town, id, veiled) {
+/** The town with the leader's house veiled (or shown), as stored. @param {any} town @param {string} id @param {boolean} veiled */
+function storedTownOf(town, id, veiled) {
   const t = JSON.parse(JSON.stringify(town));
   const card = t.npcs.find((/** @type {any} */ n) => n.id === id);
   card.institution = { ...card.institution, veiled };
-  return playersRecordAtRest(t);
+  return t;
 }
-/** Every print of the card the pair is wired to, surface by surface. @param {any} rec @param {string} id @returns {Record<string, string>} */
-function printsOf(rec, id) {
+/** The town with the leader's house veiled (or shown), read as the players' record at rest. @param {any} town @param {string} id @param {boolean} veiled */
+function readerTownOf(town, id, veiled) {
+  return playersRecordAtRest(storedTownOf(town, id, veiled));
+}
+/** The two exports batch 5a wires, as a reader is handed them. @param {any} rec the players' record @param {any} stored the town as stored */
+function readerExportsOf(rec, stored) {
+  const sheet = composeTonightSheet(printRecordOf(rec, { audience: 'reader' })).people.map((p) => `${p.name}, ${p.role}`).join(' | ');
+  const book = collectWorldBook({ settlementIds: ['save-1'] }, [{ id: 'save-1', name: stored.name, settlement: stored }], { mode: 'player' })
+    .dossiers.flatMap((/** @type {any} */ d) => d.npcs.map((/** @type {any} */ n) => `${n.name} - ${n.role}`)).join(' | ');
+  return { 'tonight\'s sheet': sheet, 'the players\' world book': book };
+}
+/** Every print of the card the pair is wired to, surface by surface. @param {any} rec @param {string} id @param {any} stored @returns {Record<string, string>} */
+function printsOf(rec, id, stored) {
   const card = (rec.npcs || []).find((/** @type {any} */ n) => n.id === id);
   if (!card) return {};
   const door = Object.values(OFFICE_FACES).map((f) => `${officeInFace(card, rec, f)} | ${seatOfficeInFace(card, rec, f)}`).join(' | ');
@@ -82,10 +99,13 @@ function printsOf(rec, id) {
   const row = connectionOf(card, rec, true);
   const chain = rulingChainOf(rec, seatRowFacesOf(rec)); // the seat row as both Power pages read it
   const seat = `${chain.npc ? `${chain.npc.name}, ${chain.npc.role}` : ''} ${chain.absence?.line || ''}`.trim();
-  return { 'the door': door, 'the card': page, 'the twin': twin, 'the printed dossier': entry?.powerLine || '', 'the house row': `${row.name}${row.tail}`, 'the seat row': seat };
+  return { 'the door': door, 'the card': page, 'the twin': twin, 'the printed dossier': entry?.powerLine || '', 'the house row': `${row.name}${row.tail}`, 'the seat row': seat, ...readerExportsOf(rec, stored) };
 }
 /** The seat row's control, anti-vacuity: leaders whose seat row prints the pair with the house shown (15 at the seam). */
 const SEAT_SHOWN_FLOOR = 12;
+/** Batch 5a's controls, anti-vacuity: leaders whose row prints the pair with the house shown, on tonight's sheet (17 at batch 5a) and in the players' world book (18). */
+const SHEET_SHOWN_FLOOR = 14;
+const BOOK_SHOWN_FLOOR = 15;
 /** @param {string} word */
 const wordRe = (word) => new RegExp(`(^|[^\\p{L}])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'u');
 
@@ -93,18 +113,22 @@ describe('NAMES PAIR 2 (unit 8) · what is withheld is withheld in both words', 
   test('a veiled card bears the office in neither word, in no face; the control prints the pair', () => {
     expect(PAIRED.length, 'anti-vacuity: leaders whose office prints a pair').toBeGreaterThanOrEqual(12);
     /** @type {string[]} */ const misses = [];
-    let seatShown = 0;
+    let seatShown = 0; let sheetShown = 0; let bookShown = 0;
     for (const { at, town, id, pair, own } of PAIRED) {
-      const shown = printsOf(readerTownOf(town, id, false), id);
+      const shown = printsOf(readerTownOf(town, id, false), id, storedTownOf(town, id, false));
       if (shown['the seat row'].includes(pair)) seatShown += 1;
+      if (shown['tonight\'s sheet'].includes(pair)) sheetShown += 1;
+      if (shown['the players\' world book'].includes(pair)) bookShown += 1;
       expect(Object.values(shown).join(' || '), `${at}: the control, the house shown, prints the pair`).toContain(pair);
       expect(shown['the house row'], `${at}: the control, the house row names the holder by the own title`).toContain(own);
-      for (const [surface, text] of Object.entries(printsOf(readerTownOf(town, id, true), id))) {
+      for (const [surface, text] of Object.entries(printsOf(readerTownOf(town, id, true), id, storedTownOf(town, id, true)))) {
         if (text.includes(pair)) misses.push(`${at}, ${surface}: the pair "${pair}" on a veiled card`);
         if (wordRe(own).test(text)) misses.push(`${at}, ${surface}: the own word "${own}" on a veiled card`);
       }
     }
     expect(misses).toEqual([]);
     expect(seatShown, 'the control: with the house shown, the seat row prints the pair').toBeGreaterThanOrEqual(SEAT_SHOWN_FLOOR);
+    expect(sheetShown, 'the control: with the house shown, tonight\'s sheet prints the pair').toBeGreaterThanOrEqual(SHEET_SHOWN_FLOOR);
+    expect(bookShown, 'the control: with the house shown, the players\' world book prints the pair').toBeGreaterThanOrEqual(BOOK_SHOWN_FLOOR);
   }, 240000);
 });
