@@ -101,4 +101,17 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),
+  greek: Object.freeze({
+    'the alewife': 'the wine seller',
+    'the castellan': 'the keeper of the acropolis',
+    'the doge': 'the first citizen',
+    'the hospital\'s master': 'the public physician', // N-38 point 3 (b)
+    'the impresario': 'the master of the hall',
+    'the lanista': 'the school\'s master', // N-39 point 4 (a), N-40 point 3 (a)
+    'the mayor': 'the first magistrate',
+    'the postmaster': 'the relay keeper', // N-43 point 9 (c)
+    'the printer': 'the bookseller', // N-43 point 9 (b)
+    'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
 });
