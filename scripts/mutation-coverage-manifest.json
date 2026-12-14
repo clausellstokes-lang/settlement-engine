@@ -5292,6 +5292,50 @@
     "tests/generators/supplyAtSeam.test.js": {
       "kind": "rationale",
       "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/design/signinSheet.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by SITE-PAGE SIGNIN 2, letter (a) (lane/site-page-signin-2026-12-08; the seventeenth chair's plate for the sign-in family): the sign-in page rendered, its root the grammar's and its sheet the reading sheet, and no element of the page's own setting a font size, a background, a box border, a stripe, a corner, a shadow or a gradient in its style; each arm run first on a hand-built control plate holding the very thing it forbids, so a broken reader cannot pass vacuously. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 4, the nineteenth chair's N-106 point 6 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/security/campaignPartsReadThePage.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by TABS BUILD (lane/tabs-build-2026-12-13; the nineteenth chair's N-16 point 4 (a)): on a reader's page the Overview's steadings, the Economics, Rumors & News and War tabs and the strip's teasers print, in every state of the app's own store the file makes, on both faces of a shared page and on the players' link, exactly what an empty store prints, the maker's own page the control. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 4, the nineteenth chair's N-106 point 6 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/security/cardFocusReadsThePage.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by TABS BUILD 4, unit 9 (lane/tabs-build-2026-12-13; the nineteenth chair's N-17 point 4): on a reader's page a card and a row of a tab's roster print, and stand open or scroll, as an empty store gives, whatever the app's own store holds, on both faces of a shared page and on the players' link; a reader's own click still opens its card; the maker's own page the control. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 4, the nineteenth chair's N-106 point 6 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/security/dailyLifeReadsThePage.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by TABS BUILD 4, unit 8 (lane/tabs-build-2026-12-13; the nineteenth chair's N-16): on a reader's page the Daily Life tab prints, in every state of the app's own store the file makes, on both faces of a shared page and on the players' link, exactly what an empty store prints, the maker's own page the control. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 4, the nineteenth chair's N-106 point 6 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/security/liveCardReadsItsPage.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by TABS BUILD 1, unit 1 (lane/tabs-build-2026-12-13; the eighteenth chair's E-83 point 9 (c) and E-70 point 7 (f)): every surface that mounts the live card or a card of its family reads the record its page is handed and nothing else, a card's ties printed on the owner's page alone and none on a players' page, in every state of the store the file makes, each surface with its control. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 4, the nineteenth chair's N-106 point 6 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/security/openingPanelsReadThePage.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by TABS BUILD 4, unit 10 (lane/tabs-build-2026-12-13; the nineteenth chair's N-75 point 1): on a reader's page what stands mounted in the Table View when the page opens is what stands mounted with an empty store, in every state of the app's own store the file makes, on both faces of a shared page and on the players' link; a reader's own press still opens it; the maker's own page the control. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 4, the nineteenth chair's N-106 point 6 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/security/openingTabReadsThePage.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by TABS BUILD (lane/tabs-build-2026-12-13; the nineteenth chair's N-55 point 1 (d)): on a reader's page the tab the page opens on, in every state of the app's own store the file makes, is the tab it opens on with an empty store, on both faces of a shared page and on the players' link; a reader's own click on a link inside the page still lands; the maker's own page the control. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 4, the nineteenth chair's N-106 point 6 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/security/relationshipsPartnerReadsThePage.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by TABS BUILD 1, unit 3 (lane/tabs-build-2026-12-13; the nineteenth chair's N-16 point 4 (a)): on a reader's page the Relationships tab's lines that name a partner in another settlement draw from the record the page is handed alone, on both faces of a shared page, in every state of the app's own store the file makes, the maker's own page the control. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 4, the nineteenth chair's N-106 point 6 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/security/sessionNoticesReadThePage.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by TABS BUILD 2, unit 5 (lane/tabs-build-2026-12-13; the nineteenth chair's N-16 point 4 (a)): on a reader's page the dossier's session notices and its regeneration overlay print, in every state of the app's own store the file makes, on both faces of a shared page, exactly what an empty store prints, the maker's own page the control. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 4, the nineteenth chair's N-106 point 6 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/security/simulationRailReadsThePage.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by TABS BUILD 1, unit 4 (lane/tabs-build-2026-12-13; the nineteenth chair's N-16 point 4 (a)): the dossier's simulation rail, handed the page's record as a shared page hands it, draws from that record and nothing else in every state of the app's own store the file makes, the maker's own mounting (handed nothing) the control. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 4, the nineteenth chair's N-106 point 6 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/security/unaffiliatesOnAReadersPage.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by TABS BUILD 1, unit 2 (lane/tabs-build-2026-12-13; the nineteenth chair's N-16 point 4 (a)): on a reader's page the People page's section of people without a place draws nothing the record does not carry, on both faces of a shared page, in every state of the app's own store the file makes, the owner's own page the control. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 4, the nineteenth chair's N-106 point 6 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
     }
   },
   "meta": {
