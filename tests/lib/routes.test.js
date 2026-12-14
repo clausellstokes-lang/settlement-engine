@@ -341,7 +341,7 @@ describe('the /world/ route is retired (point 129)', () => {
 // is not already in its plainest form, so that a person is only ever sent on to a page of this site by the check itself.
 // The values are generated, each set into a path of this site; the landing is held by the lane's browser arm
 // (e2e/signin-one-container.spec.js, `SIGNIN 19 unit 1`).
-describe('routes — isSafeNextPath refuses a path not in its plainest form (SIGNIN 19 unit 1)', () => {
+describe('routes: isSafeNextPath refuses a path not in its plainest form (SIGNIN 19 unit 1)', () => {
   const seps = ['/', '\\'];
   const dots = ['.', '..', '%2e', '%2E', '%2e%2E', '.%2e', '%2e.'];
   const notPlain = [];

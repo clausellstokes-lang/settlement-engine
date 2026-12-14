@@ -2988,7 +2988,7 @@ MEASURED FIRST (00:08 UTC on 2026-12-14), one table sent to the chair by message
 values hold the class and pass at the base, so no stop. The class, made exact by the measure, went by message alone.
 THE ARM, alone, red at the base `f86a2b73278d`: `e2e/signin-one-container.spec.js`, the describe `SIGNIN 19 unit 1`
 (appended), two cases over generated values (a member arriving; a person signing in): both RED at the base; and
-`tests/lib/routes.test.js`, the describe `routes — isSafeNextPath refuses a path not in its plainest form (SIGNIN 19
+`tests/lib/routes.test.js`, the describe `routes: isSafeNextPath refuses a path not in its plainest form (SIGNIN 19
 unit 1)` (appended), two cases: "refuses each generated value" RED at the base, "still passes every plain page" green.
 THE CHANGE: `src/lib/routes.js`, `isSafeNextPath`: one condition added and one line of its comment. Nothing else; no
 caller changed; no word, nothing stored, no request.
