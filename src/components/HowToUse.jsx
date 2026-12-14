@@ -482,6 +482,8 @@ function Reference() {
       ['Gallery listing','To change a listed settlement\'s cover image, description, tags or visibility, or to remove it from the gallery, open Manage gallery from its dossier or its gallery page. A cover image is dropped on its box or chosen from a file, then cropped to a landscape cover.'],
       ['Reports','Report, on a gallery page or beside a comment, sends a reason and any notes you add for review.'],
       ['Export PDF','Print-ready settlement briefing. Cover page, index, relationship diagram, NPC cards, and economic appendix.'],
+      // PLAIN REST 1 (ruling n): the matter of the session view's own footer hint ("Press Esc ...") stands here instead.
+      ['Session Mode',`Among a saved settlement's actions, Session Mode shows its dossier for play at the table. Esc returns to the dossier.`],
     ]},
     // PLAIN REST 1 (ruling n): the matter of the instructions that left the Account page (the linked sign-in methods,
     // the lost device, the recovery questions' nudge, the email preferences' lead, the redeem hint, the profile image's

@@ -164,7 +164,7 @@ export const createAccountImportSlice = (set, get) => ({
       ? stateAtStart.canSave()
       : false;
     if (!stateAtStart.auth?.user || !canSave) {
-      return { ok: false, error: 'Sign in or upgrade to import your data.' };
+      return { ok: false, error: 'Sign in to import settlements.' };
     }
     const session = captureCampaignSession(stateAtStart, stateAtStart.auth.user.id);
     if (!session) {
@@ -861,7 +861,7 @@ export const createAccountImportSlice = (set, get) => ({
           if (typeof createImportedCampaign !== 'function') {
             campaignsSkipped.push({
               name: campaignName,
-              reason: 'The durable campaign import service is unavailable.',
+              reason: 'It could not be imported.',
             });
             continue;
           }
@@ -888,7 +888,7 @@ export const createAccountImportSlice = (set, get) => ({
             campaignsSkipped.push({
               name: campaignName,
               reason: campaignReceipt?.reason
-                || 'Campaign persistence was not confirmed.',
+                || 'Its save to your account was not confirmed.',
             });
             continue;
           }

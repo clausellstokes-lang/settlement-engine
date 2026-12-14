@@ -290,7 +290,7 @@ describe('importAccountData — gating + fail-closed', () => {
     const store = makeStore({ auth: { user: null }, canSave: () => false });
     const res = await store.getState().importAccountData(fileFor({ settlements: [SETTLEMENT()] }));
     expect(res.ok).toBe(false);
-    expect(res.error).toMatch(/sign in or upgrade/i);
+    expect(res.error).toBe('Sign in to import settlements.');
     expect(saveMock).not.toHaveBeenCalled();
   });
 

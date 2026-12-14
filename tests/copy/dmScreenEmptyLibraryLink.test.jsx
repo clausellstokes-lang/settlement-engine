@@ -48,7 +48,7 @@ describe('the empty DM Screen offers one link to the Library (P28)', () => {
     const links = [...container.querySelectorAll('a')];
     expect(links.map((a) => a.textContent.trim()), 'the empty card offers no link').toEqual(['the Library']);
     // RULED-7 D6: the sentence names the page by its nav label.
-    expect(a_text(container)).toBe('Open a settlement from the Library to show it here.');
+    expect(a_text(container)).toBe('Open a settlement from the Library.');
     const a = links[0];
     expect(a.getAttribute('href')).toBe(viewToPath('settlements'));
     // The house law for a link in running text: underlined, in the paragraph's own ink.

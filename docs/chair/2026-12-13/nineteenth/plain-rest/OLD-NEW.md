@@ -131,6 +131,23 @@ THE GUIDE, a new group "On the Account page", six rows (ruling (n)):
 | Profile image | An image you upload is cropped to a circle. |
 | Customer Support | A question the FAQ there does not answer goes in a new ticket. |
 
+## THE TOASTS, THE STATE LAYER AND THE SCREENS (unit 5)
+
+| where | old | new |
+|---|---|---|
+| a gallery page, after a report | Report sent to the moderation queue. | Report sent. |
+| the Account page's import, signed out (the store's own line) | Sign in or upgrade to import your data. | Sign in to import settlements. |
+| a campaign in an imported file, when it cannot be imported | The durable campaign import service is unavailable. | It could not be imported. |
+| the same, when its save is not confirmed | Campaign persistence was not confirmed. | Its save to your account was not confirmed. |
+| the screen at the table, with nothing open | Open a settlement from the Library to show it here. | Open a settlement from the Library. |
+| Session Mode, its foot | Press Esc to return to the dossier | (gone; said in the Guide) |
+
+THE GUIDE, "In the Library", one row added (ruling (n)):
+
+| row | new |
+|---|---|
+| Session Mode | Among a saved settlement's actions, Session Mode shows its dossier for play at the table. Esc returns to the dossier. |
+
 ## THE ABOUT PAGES (unit 8, one row moved ahead by the chair's message of 02:41 UTC)
 
 | where | old | new |

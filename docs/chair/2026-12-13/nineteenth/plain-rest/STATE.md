@@ -25,8 +25,8 @@ SPEAK OF ITSELF (COMMON point 15; N-90, N-91, N-96), carried to the rest of the 
 | 2 | LIBRARY, ERRORS+NOTFOUND | DONE `c1df73832314`; one STOP sent (row 7929) |
 | 3 | GALLERY+SHARE, and the one-word rows of units 2 and 3 | DONE `097be56c0545` |
 | 4 | ACCOUNT | DONE `90cce8e108` |
-| 5 | STATE-LAYER, DM-SCREEN, SCREENS | next |
-| 6 | one merge of the fifth join's tip, when an entry names it | |
+| 5 | STATE-LAYER, DM-SCREEN, SCREENS | DONE (this commit) |
+| 6 | one merge of the fifth join's tip at `b595eb48f196` (the chair's message of 01:47 UTC) | next |
 | 7 | SHELL+NAV | |
 | 8 | ABOUT, FOOTER, FOUNDERS, ROADMAP, OUTSIDE-SITE, LIB+CONFIG rows a person reads | |
 | 9 | EMAILS, SERVER-REPLIES: listed in `FOR-THE-OWNER-HOSTED.md`, not built | DONE (this commit), out of order: a list alone, made beside unit 4 |
@@ -129,6 +129,38 @@ because it changes no source (the cheaper order, N-96 point 1 (b)).
   repository, so not listed).
 - PROMISES THE CODE DOES NOT KEEP, SENT TO THE CHAIR AS A STOP (ruling (e), (m)), NOT BUILT: listed at the file's end.
 
+## THE RULED ROWS AFTER UNIT 4 (`48f75e3439`)
+
+Row 7929 built as N-107 point 5 ruled (above, unit 2). The About page's "Forge this exact town" became "Forge this
+exact settlement" (the chair's message of 02:41 UTC). THAT COMMIT REDDENED `presumedThings.walker` (two arms: the moved
+line undeclared, its old row stale), found in unit 5 and cured in unit 5's commit by re-keying the line's own row
+(file, thing and class unchanged; text and hash moved): SIGNED BY THE SEAT below.
+
+## UNIT 5: THE TOASTS AND THE STATE LAYER, THE SCREEN AT THE TABLE, THE OTHER SCREENS (318 rows; 20 one-word rows)
+
+- THE ROWS: STAYS 32 (25 of them operation labels), SHORTENED 2, CUT 3, GOES 1. UNTOUCHED (d) 5, (e) 2. NOT BUILT: 57
+  behind a closed door (the Realm and its map, custom content); 63 an operator's (39 exempt operations' reasons that
+  nothing prints; JSDoc, console lines, command specs); 152 THE OPERATIONS' DESCRIPTIONS, which print only on the
+  Compendium's public Operations section: the Compendium's reference entries are a pass of their own (WORDS-RULES
+  section 6), so NAMED, NOT BUILT, for the chair (nearly all would go under the rule: a decision about the Compendium).
+  ONE ROW NOT BUILT BECAUSE A TEST HOLDS IT: the store's destroy refusal ("... pass its exact name as confirmName to
+  confirm. Nothing was changed.", printed in the Library when the store refuses); `tests/store/destroyConfirmGate.test.js`
+  pins /confirmName/, a parameter's name a caller may need; moving it would delete that assertion. Named for the chair.
+- ONE-WORD, 20: none built. The operation label "Generate a settlement" was moved by the helper and PUT BACK by the
+  seat: its new line would need a new row in the presumed-things register (a row that lets a file off a guard, a kept
+  stop), and the label sits among the 152 descriptions. Left with them: ten more one-word words inside those
+  descriptions ("figure", "rerolls", "engine", "pipeline"). Left as another sense: "generate" of a narrative (four);
+  "Simulation rules", a dialog's name. Closed door: three.
+- REPORTED, NOT BUILT: the paused advance's sentence can print in a settlement's event composer for a campaign saved
+  before the Realm closed (named, not built, by N-107 point 5 (c)); the Faith refusal's "Deities come from your custom
+  Compendium." in the event manifest names the closed custom content with no mark (not a row of this unit).
+- READ AGAINST THE CODE, KEPT: the import's provenance and roster removals; the rows left behind on an account switch;
+  "Sign in" alone where only a signed-out person cannot save.
+- THE GUIDE (ruling (n)): one row, Session Mode.
+- TESTS, each alone before and after: `dmScreenEmptyLibraryLink` 2; `wordsBuildC.pins` 187 to 193; `galleryPage` 6;
+  `accountImportSlice` 27; `presumedThings.walker` red at this unit's base by the About's row, green after;
+  `operationRegistry.walker`, `compendiumDataFreshness` green. Red as at unit 4: the censuses and walkers named there.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -151,6 +183,12 @@ because it changes no source (the cheaper order, N-96 point 1 (b)).
 | `tests/components/accountRuled8Reads.test.jsx` | two toContain of the narration's selling | absent, anchored on 'Narrative credits' | selling cut (unit 4) |
 | `tests/ui/accountTickets.test.jsx`, `tests/ui/accountPage.smoke.test.jsx` | /This ticket is linked to it/ | the new sentence, exact | the line moved (unit 4) |
 | `tests/ui/aboutManifesto.test.jsx` | the button 'Forge this exact town' | 'Forge this exact settlement' | the chair's message of 02:41 UTC; 6 of 6 before and after |
+| `tests/lint/presumedThings.widened.register.json` | ForgeExactDemo's row: "Forge this exact town", `cf55a2f111ede667` | "Forge this exact settlement", `38a9451135e612ee` (thing `smith`, class `family` unchanged) | the same line's sentence moved; no row added (unit 5) |
+| `tests/lint/presumedThings.widened.register.json` and `wordsBuildC.pins` HAND_BANKED | DmScreen's row: "Open a settlement from the Library to show it here.", `6b4073c49958532e` | "Open a settlement from the Library.", `07912b09d91c0faf` | the same line's sentence moved (unit 5) |
+| `tests/copy/dmScreenEmptyLibraryLink.test.jsx` | 'Open a settlement from the Library to show it here.' | 'Open a settlement from the Library.' | the line was cut (unit 5) |
+| `tests/copy/wordsBuildC.pins.test.js` | RULED-7 D6 | the new line; five PLAIN-REST-1 rows hold the old lines absent | unit 5 |
+| `tests/components/galleryPage.test.jsx` | 'Report sent to the moderation queue.' | 'Report sent.' | unit 5 |
+| `tests/store/accountImportSlice.test.js` | /sign in or upgrade/i | 'Sign in to import settlements.' | unit 5 |
 | `tests/lint/presumedThings.widened.register.json` | the row for "Sign in or upgrade to import settlements into your library." | removed | its sentence moved (unit 4) |
 | `tests/lint/presumedThings.widened.register.json` | two rows for GalleryDetail's two cut tooltips | removed | their sentences are gone (unit 3) |
 
@@ -160,7 +198,8 @@ HELD, NOT SIGNED, not taken again (figures that went down, for the join's one si
 drift row (`/settlements`) cleared, since the Library dropped its last small-type call; the guidance registry's title
 census 503 to 493 against its baseline 486, still red. Unit 3: `phoneChromeFloor.census` one drift row more cleared
 (`/gallery`, 22 rows to 21); the title census 493 to 490, still red. Unit 4: `/account` floored 107 to 103 at the base, to
-100 after (three small-type calls left with their elements); the title census 490 to 489.
+100 after (three small-type calls left with their elements); the title census 490 to 489. Unit 5: `/settlements`
+869 to 868 and judged 1937 to 1936 (Session Mode's foot).
 
 ## RESUME PLAN
 

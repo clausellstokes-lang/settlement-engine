@@ -713,8 +713,8 @@
    [
     "smith",
     "family",
-    "Forge this exact town",
-    "cf55a2f111ede667"
+    "Forge this exact settlement",
+    "38a9451135e612ee"
    ]
   ],
   "src/components/howto/LivingWorldTab.jsx": [
@@ -1235,8 +1235,8 @@
    [
     "house: library",
     "after-base: site-library-2026-12",
-    "Open a settlement from the Library to show it here.",
-    "6b4073c49958532e"
+    "Open a settlement from the Library.",
+    "07912b09d91c0faf"
    ]
   ],
   "src/components/session/SessionMode.jsx": [

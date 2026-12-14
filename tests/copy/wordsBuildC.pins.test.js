@@ -61,7 +61,7 @@ export const ROWS = [
   ['RULED-7', 'D1', 'src/components/screen/DmScreen.jsx', 'eyebrow="At the table"', 'title="The DM Screen"'],
   ['RULED-7', 'D3', 'src/components/screen/DmScreen.jsx', 'the two faces of the table', 'title="The DM Screen"'],
   ['RULED-7', 'D5', 'src/components/screen/DmScreen.jsx', 'Nothing on the table yet', '<Card title="Open a settlement">'],
-  ['RULED-7', 'D6', 'src/components/screen/DmScreen.jsx', 'to set the table: its dossier', "'Open a settlement from the Library to show it here.'"],
+  ['RULED-7', 'D6', 'src/components/screen/DmScreen.jsx', 'to set the table: its dossier', "'Open a settlement from the Library.'"],
   ['RULED-7', 'D7', 'src/components/screen/DmScreen.jsx', "'What the table sees' : 'At a glance'", 'Player-safe</Badge>'],
   ['RULED-7', 'V2', 'src/components/settlements/SaveQuotaMeter.jsx', 'and keep them across sessions', 'to save up to {FREE_SAVE_LIMIT} settlements.'],
   ['RULED-7', 'V5', 'src/components/settlements/SampleDashboard.jsx', 'Dismiss the library note', 'aria-label="Dismiss the note"'],
@@ -218,6 +218,15 @@ export const ROWS = [
   ['PLAIN-REST-1', 'TK7', 'src/components/account/AccountTickets.jsx', 'You are replying to a direct message from SettlementForge.', 'This ticket is linked to a direct message from SettlementForge.'],
   ['PLAIN-REST-1', 'AU2', 'src/components/account/AiUsageDashboard.jsx', 'The figures below are empty.', "'Your usage did not load. Reload the page.'"],
   ['PLAIN-REST-1', 'RD2', 'src/copy/en.js', "'Enter a code to check it before you choose a purchase.'", null],
+  // PLAIN REST 1, unit 5 (the state layer and the screens): the line above that this lane ruled again, holding the
+  // line it replaced absent (D6 above re-aimed to the new state).
+  ['PLAIN-REST-1', 'D6', 'src/components/screen/DmScreen.jsx', 'Open a settlement from the Library to show it here.', "'Open a settlement from the Library.'"],
+  // ...and the unit's other lines, by the census row's id.
+  ['PLAIN-REST-1', '7144', 'src/components/session/SessionMode.jsx', 'Press Esc to return to the dossier', null],
+  ['PLAIN-REST-1', '44991', 'src/hooks/useGalleryPageState.js', 'Report sent to the moderation queue.', "setActionNotice('Report sent.');"],
+  ['PLAIN-REST-1', '46889', 'src/store/accountImportBody.js', 'Sign in or upgrade to import your data.', "error: 'Sign in to import settlements.'"],
+  ['PLAIN-REST-1', '46939', 'src/store/accountImportBody.js', 'The durable campaign import service is unavailable.', "reason: 'It could not be imported.',"],
+  ['PLAIN-REST-1', '46940', 'src/store/accountImportBody.js', 'Campaign persistence was not confirmed.', "|| 'Its save to your account was not confirmed.',"],
 ];
 
 const read = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');
@@ -249,7 +258,8 @@ export const HAND_BANKED = {
     ['src/components/account/AccountDataPrivacySection.jsx', 'house: library', '91bcd9571c79f9cb'],
     ['src/components/account/AccountDataPrivacySection.jsx', 'house: library', '548ce1b13f578ee8'],
     ['src/components/primitives/AvailableAtLaunchDialog.jsx', 'house: library', '07a3472be8c7d003'],
-    ['src/components/screen/DmScreen.jsx', 'house: library', '6b4073c49958532e'],
+    // PLAIN REST 1, unit 5: re-keyed by identity from 6b4073c49958532e (D6's "... to show it here." cut).
+    ['src/components/screen/DmScreen.jsx', 'house: library', '07912b09d91c0faf'],
     ['src/components/settlements/CampaignFolder.jsx', 'house: library', 'fe1ffd9e6115b12f'],
     ['src/components/settlements/DestroySettlementControl.jsx', 'house: library', '78021194a1fc27e8'],
     // RULED-10 A21: the old row 6f68372971ffaad1 ("... draft save in your library.") left by --shrink.
