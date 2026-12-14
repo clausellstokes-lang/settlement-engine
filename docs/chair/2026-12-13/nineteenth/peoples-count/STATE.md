@@ -10,7 +10,7 @@ no test and no table of the product, and proposes no new name. Everything it wri
 | unit | what | state | sha |
 |---|---|---|---|
 | 1 | the tables of a culture | DONE: `UNIT-1.md`, `UNIT-1-TABLES.tsv` | `a14357831` |
-| 2 | the peoples, `PEOPLES.tsv` and `PEOPLES-BY-CULTURE.tsv` | IN HAND: sorted whole: germanic (`a14357831`), latin, celtic, arabic (`9c87c2365`), norse, slavic, east_asian, mesoamerican. Not begun: south_asian, steppe, greek | this push |
+| 2 | the peoples, `UNIT-2.md`, `PEOPLES.tsv`, `PEOPLES-BY-CULTURE.tsv` | DONE: all eleven sorted whole (germanic `a14357831`; latin, celtic, arabic `9c87c2365`; norse, slavic, east_asian, mesoamerican `b4f17f1a4`; south_asian, steppe, greek and the report this push) | this push |
 | 3 | the bar, measured | NOT BEGUN | |
 | 4 | each people against the bar | NOT BEGUN | |
 | 5 | the pairings that jar | NOT BEGUN | |
@@ -38,8 +38,12 @@ same table; an office's index is the sex where the cell has two words.
 
 - (b) The ninth column, `note`, beside the eight the start file names: cheaper than a second file, and nothing is
   taken out.
-- (b) A deity's own name among the personal names is marked FAITH in every culture, by one rule; the faiths of the
-  Norse- and the Mesoamerican-inspired are living only in revival or remnant, and the chair may narrow the mark.
+- (b) FAITH marks, in every culture by one rule, a deity's own name among the entries and an office of a faith, old
+  or living; the old faiths (Norse, Celtic, Mesoamerican, the polis's) live only in revival or remnant, and the chair
+  may narrow the mark to the living faiths.
+- (b) The builder matches an override by the table's key (`@titles.smuggler`) as well as by the entry, so that the
+  one entry judged a slur is written in no file of this seat.
+- (b) Units 1 and 2 are reported to the chair in one message, since unit 1 is a table only.
 
 ## FOR THE OWNER'S SIGNING
 
@@ -49,6 +53,6 @@ Nothing.
 
 1. `git fetch origin lane/peoples-count-2026-12-14` and check out its tip; `npm ci`. Read COMMON, the start file and
    this file whole.
-2. Unit 2: write `sort/<culture>.mjs` for each culture not yet sorted (the table above), in the order of the start
-   file, by the form of `sort/germanic.mjs`; run the builder for that culture; commit and push after each culture.
+2. Units 1 and 2 are done. `node .../scripts/build-peoples.mjs` rebuilds both tsv files from the sort files;
+   `node .../scripts/pivot-peoples.mjs` prints unit 2's last table.
 3. Then units 3 to 7 in order, each with its message to the chair.
