@@ -50,7 +50,11 @@ can have a mail sent to an address of its choosing; no word of the caller's choo
   (five bundles' hashes), `negativeAssertionAnchor.walker` (files under `tests/generators` and
   `tests/domain/display`). None is this lane's.
 
-## UNIT 2b: THE SIGNED-IN PATH, RULED BY MESSAGE; BUILT `95ce36cf53`
+## UNIT 2b: THE SIGNED-IN PATH, RULED BY MESSAGE; BUILT `95ce36cf53`; READ BY THE CHAIR, IT STANDS (04:23 UTC)
+
+UNIT 2b: A NAMED LIMIT OF THE GREETING'S SHAPE, BY MESSAGE ALONE; NOT BUILT.
+
+## DEPLOY.md: WRITTEN (the functions so far; the warning's settings; the checklist line; a deletion's cancel)
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -73,8 +77,8 @@ can have a mail sent to an address of its choosing; no word of the caller's choo
 
 ## RESUME PLAN
 
-1. The chair reads unit 2b line by line; build nothing further until its word.
-2. Then UNIT 3, THE WORDS, in one sitting: read the list again at `lane/plain-rest-2026-12-14`'s tip of the moment
+1. Units 2 and 2b stand. `DEPLOY.md` is written; add each function unit 3 changes to its list.
+2. UNIT 3, THE WORDS, in one sitting: read the list again at `lane/plain-rest-2026-12-14`'s tip of the moment
    (`docs/chair/2026-12-13/nineteenth/plain-rest/FOR-THE-OWNER-HOSTED.md`, last read at `48f75e34`), say which commit,
    take the newer rows; first `git diff` the twin `src/lib/emailTemplates.js` against that lane. Rows in the list's
    order: the mails, the server's replies, the one-word rows.
