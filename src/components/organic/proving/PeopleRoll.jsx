@@ -20,7 +20,7 @@ import { useEntityFocus } from '../../dossier/useEntityFocus.js';
 import { LOOK_LINK_STYLE } from '../../../design/organic/lookLink.js';
 import { personCardId } from '../../../domain/voices/cardIds.js';
 import { entityAnchor, entityIdFor } from '../../../domain/dossier/entityLinks.js';
-import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
+import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js';
 import { slugify } from '../../../kernel/slugify.js';
 import { durableIdOf, groupsOf, matchesSearch, personOf, pinKeyOf } from './peopleView.js';
 
@@ -134,7 +134,7 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
             {c.nativeRole}
             {c.showRoleArchetype ? `${c.nativeRole ? ' · ' : ''}${c.roleArchetype} archetype` : ''}
             {c.cardLineTail && ownWords ? ' · ' : ''}
-            {c.cardDoor && <span className="lk-people-house"><EntityLink id={c.cardDoor.id} type={c.cardDoor.type} fallback={institutionHouseLabel(c.cardDoor.name)} verbatim style={LOOK_LINK_STYLE} /></span>}
+            {c.cardDoor && <span className="lk-people-house"><EntityLink id={c.cardDoor.id} type={c.cardDoor.type} fallback={houseNameShownIn(c.cardDoor.name, settlement)} verbatim style={LOOK_LINK_STYLE} /></span>}
             {c.cardDoor && c.cardPowerTail ? ' · ' : ''}
             {c.cardPowerTail && <span className="lk-people-standing">{c.cardPowerTail}</span>}
           </span>

@@ -19,7 +19,7 @@ import { institutionCardId } from '../../../domain/voices/cardIds.js';
 import { entityAnchor, entityIdFor, serviceEntityOf } from '../../../domain/dossier/entityLinks.js';
 import { formatBacksValue } from '../../../domain/dossier/powerSupport.js';
 import { powerSentenceName } from '../../../domain/display/powerSentenceName.js';
-import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
+import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 import { factionIdFromName } from '../../../lib/entities.js';
 import { slugify } from '../../../kernel/slugify.js';
 import { housesAndFabricOf, setsOf, rosterOf, marksOf, houseCardOf, serviceMarkWords, shownPowersOf } from './institutionsView.js';
@@ -122,7 +122,7 @@ function House({ entry, ctx, kind, runAddress }) {
         {services.map((svc, j) => {
           const entity = serviceEntityOf(svc);
           const after = serviceMarkWords(svc, marks.serviceStoppedBy, marks.serviceShortBy);
-          return <React.Fragment key={`${entity.id}-${j}`}>{j > 0 && ' '}<span className="lk-houses-name"><EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabel(svc.name)} style={LOOK_LINK_STYLE} />{after && <em>{after}</em>}</span></React.Fragment>;
+          return <React.Fragment key={`${entity.id}-${j}`}>{j > 0 && ' '}<span className="lk-houses-name"><EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabelShownIn(svc.name, settlement)} style={LOOK_LINK_STYLE} />{after && <em>{after}</em>}</span></React.Fragment>;
         })}
       </span>
     ) });

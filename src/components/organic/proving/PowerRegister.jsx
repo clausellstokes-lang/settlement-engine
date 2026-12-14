@@ -18,7 +18,7 @@ import { RANK_WORD } from '../../../domain/people/cardPowers.js';
 import { entityIdFor } from '../../../domain/dossier/entityLinks.js';
 import { powerNameInProse } from '../../../domain/display/governanceAccount.js';
 import { powerCardId } from '../../../domain/voices/cardIds.js';
-import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
+import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 import { dmPowerViewOf } from '../../../domain/people/patronage.js';
 import { boostWords, rulingHeadOf } from '../../../data/people/dmPowerLines.js';
 import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js';
@@ -293,10 +293,10 @@ function WhoRunsThisTown({ settlement }) {
             <p className="lk-power-dm-row"><strong>{g.guild}</strong>{g.boss && <>{' · led by '}<Face face={g.boss} />{titleAfter(g.boss)}</>}</p>
             {g.handlers.map((h) => (
               <div key={h.id} className="lk-power-dm-in">
-                <p className="lk-power-dm-row">{'handled by '}<Face face={h} />{titleAfter(h)}{h.house ? ` (${institutionHouseLabel(h.house)})` : ''}</p>
+                <p className="lk-power-dm-row">{'handled by '}<Face face={h} />{titleAfter(h)}{h.house ? ` (${institutionHouseLabelShownIn(h.house, settlement)})` : ''}</p>
                 {h.agents.map((a) => (
                   <p key={a.id} className="lk-power-dm-row lk-power-dm-in">
-                    <Face face={a} />{titleAfter(a)}{a.house ? ` (${institutionHouseLabel(a.house)})` : ''}{` · brings ${a.brings}${a.tie ? ` · ${a.tie}` : ''}`}
+                    <Face face={a} />{titleAfter(a)}{a.house ? ` (${institutionHouseLabelShownIn(a.house, settlement)})` : ''}{` · brings ${a.brings}${a.tie ? ` · ${a.tie}` : ''}`}
                   </p>
                 ))}
               </div>
@@ -308,7 +308,7 @@ function WhoRunsThisTown({ settlement }) {
         <GroupLabel>The fronts</GroupLabel>
         {view.fronts.map((f) => (
           <p key={f.id} className="lk-power-dm-row">
-            <strong>{institutionHouseLabel(f.house)}</strong>{' · '}<Face face={f} />{` · fronts for ${f.guild}`}{f.handler ? ` · handled by ${f.handler}` : ''}
+            <strong>{institutionHouseLabelShownIn(f.house, settlement)}</strong>{' · '}<Face face={f} />{` · fronts for ${f.guild}`}{f.handler ? ` · handled by ${f.handler}` : ''}
           </p>
         ))}
       </>}

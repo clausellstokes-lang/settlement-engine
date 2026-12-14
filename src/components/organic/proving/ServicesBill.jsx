@@ -82,7 +82,7 @@ function BillLines({ mount, rungs, settlementName, tier }) {
 function Service({ svc, isCriminal, sets, settlement, impactShown, audience, kind }) {
   const entity = serviceEntityOf(svc);
   const { ref: focusRef } = useEntityFocus(entityIdFor('service', entity));
-  const { displayName, desc, provider, isCustom, status, need } = rowOf(svc, sets, impactShown);
+  const { displayName, desc, provider, isCustom, status, need } = rowOf(svc, sets, impactShown, settlement);
   return (
     <div ref={focusRef} className={isCriminal ? 'lk-services-at lk-services-at--criminal' : 'lk-services-at'} data-testid="service-row">
       <Entry id={entityAnchor('service', entity)} className="lk-services-entry"

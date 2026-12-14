@@ -33,6 +33,7 @@ import { serviceImpactReason } from '../../new/serviceComponents';
 import { truncateAtWord } from '../../../lib/text.js';
 import { resourceDisplayName } from '../../../domain/display/resourceDisplayName.js';
 import { institutionDisplayName } from '../../../domain/display/institutionDisplayName.js';
+import { institutionDisplayNameShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 import { SERVICE_PROVENANCE_SENTINELS } from '../../../domain/institutionRename.js';
 import { servicesShownOf } from '../../../domain/display/townOffers.js';
 import { impairedInstitutionOf } from '../../new/deskHostArgs.js';
@@ -138,8 +139,9 @@ export function impactPlanOf(services, catOrder, isOpen, sets, cmp) {
  * @param {any} svc the row as the live tab hands it (its description marked where a crisis stops it)
  * @param {{ impaired: Set<string>, degraded: Set<string>, vulnerable: Set<string>, vulnerableNeeds?: Map<string, unknown[]>, depReasons: any }} sets
  * @param {boolean} impactShown
+ * @param {any} [record] the page's record: the row's name prints through the door (ServiceItem :: displayName)
  */
-export function rowOf(svc, { impaired, degraded, vulnerable, vulnerableNeeds, depReasons }, impactShown) {
+export function rowOf(svc, { impaired, degraded, vulnerable, vulnerableNeeds, depReasons }, impactShown, record) {
   const name = typeof svc === 'string' ? svc : svc?.name || '';
   const desc = typeof svc === 'object' ? (svc.desc || '') : '';
   const inst = typeof svc === 'object' ? (svc.institution || '') : '';
@@ -153,5 +155,5 @@ export function rowOf(svc, { impaired, degraded, vulnerable, vulnerableNeeds, de
   const status = isImp ? 'Supply disrupted' : isDeg ? 'Reduced' : isVul ? markWordOf({ vulnerableNeeds }, name, inst) : null;
   const r = serviceImpactReason(svc, { impaired, degraded, depReasons });
   const need = r ? { resource: resourceDisplayName(r.resource), sentence: r.impact && !impactShown ? truncateAtWord(r.impact, 70) : '' } : null;
-  return { displayName: institutionDisplayName(name), desc, provider, isCustom, status, need };
+  return { displayName: institutionDisplayNameShownIn(name, record), desc, provider, isCustom, status, need };
 }
