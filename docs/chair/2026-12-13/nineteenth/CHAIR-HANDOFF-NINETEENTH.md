@@ -8416,3 +8416,98 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     sentence is false as a person meets it (no "your seed"); "institution", not "house".
   - 8. THE PLACES, TEN once this entry stands: PEOPLE VOICES 1 closed; PLAIN REST 1 takes its place. The chair's two
     lines stand.
+
+- **N-105 FIVE SEATS CLOSE; THE JOIN TAKES THE VOICES AND IS NAMED THREE LANES MORE; THE FORM'S MARKS AND ONE WORD FOR
+  ONE THING, RULED; TWO SEATS BRIEFED (written 01:20 UTC on 2026-12-14).**
+  - 1. PLAIN REST 1 SEATED at 01:01 UTC on 2026-12-14, `session_01FbPLbdkumxu7fczoraEV3g`, on its new lane cut at the
+    fifth join's tip `d3cb5a140760`. ITS BASE HOLDS (`d72455cdc787`): the three gates equal to the joiner's; the start
+    file's sha256 matched.
+  - 2. FIVE SEATS CLOSED, each idle with nothing unpushed, read by name.
+    - (a) SIGNIN 19 CLOSED WHOLE, `BUILT b6a8c46e8480`: unit 1, the check narrowed (arm `08ac24154b`, cure
+      `f9435fd183`); unit 2, the join's tip merged into the lane, both sides standing in four files; its browser arms
+      109 green on the merged tree. HELD FOR THE ONE SIGNING: the phone floor's row for the Guide. NAMED, NOT BUILT:
+      the joined Guide grows after its first paint. NAMED TO THE JOINER AS MERGE 11.
+    - (b) DOORS 29 CLOSED WHOLE, `BUILT 316cb4da0144`: row 5's three search lines; the About paragraph's mark; and the
+      chair's one line more, the server's own gallery sentence (arm `483d46ec6c`, cure in the close's commit). Its
+      reading that a file outside `src` takes no row in the door sites' tables STANDS: the row is its STATE's. HELD
+      FOR THE ONE SIGNING: the first-paint closure grows by `src/lib/seo.js` alone. Nine sentences old beside new, FOR
+      THE OWNER. NAMED TO THE JOINER AS MERGE 13.
+    - (c) JOIN CURES 3 CLOSED AT ITS LINE, `BUILT 13ca1794fc5f`: units 1 to 3. UNIT 3: NO READER'S RECORD CARRIES THE
+      POWERS' WANTS, the guard `47657a81ef` and the cure `a4d415a6c2` pushed together. READ BY THE CHAIR: IT STANDS:
+      the guard holds both branches of the one projection, the records at rest and every reader state of the pattern's
+      table; the maker's own record keeps the field; one plant. NAMED, NOT BUILT: a town taken from a share lacks the
+      field. The served side waits on the veil's builder's measure. NAMED TO THE JOINER AS MERGE 14, one conflict
+      ruled ahead: in the door sites' table both sides' rows are kept, each once. Unit 4 is listed by file and cause
+      in its RESUME PLAN, for JOIN CURES 4.
+    - (d) ENGINE-CURE 19 CLOSED WHOLE, `BUILT 43fdbb56194d`: the unit pushed whole in one push: A POWER'S WORD IS THE
+      BAND OF ITS STORED SHARE, AND THE SENTENCES SETTLED TO IT READ AGAIN. The two re-picks stand within their four
+      bounds, each chosen by its test's own predicate, one plant each; the unit's 12 files, 61 cases, green. The four
+      signings are the chair's (two in its brief, two in N-104). Its table of bound (6) is shown to the owner. NAMED,
+      NOT BUILT: the 109 noble faces under a risen word. THE LANE'S ONE READING: ENGINE-CURE CHECK 1, BRIEFED
+      (`prompts/START-ENGINE-CURE-CHECK-1.txt`), a reader on a new lane `lane/engine-cure-check-2026-12-14` cut at
+      that tip: the builder's proofs once; the roads the builder did not walk (a part made again, an edit, a town
+      taken in, an older stored shape); sixty towns' sentences read as a person reads them; the chair's rulings
+      judged. The lane is named to the joiner after that reading.
+    - (e) PLAIN MEASURE 2 CLOSED, `MEASURED dec089fbe2a4`: units 2 to 5. Unit 4, ONE WORD FOR ONE THING, a proposal
+      (point 5). Unit 5, THE GUARD, designed and measured, not built: no holder today reds the app speaking of itself.
+      NOT REACHED, named: a phone's width; the error and checkout states; a saved settlement's page; the printed
+      dossier; the players', shared and free views. Its unit 6, the render check widened, is in its RESUME PLAN.
+  - 3. FIFTH JOIN 4: MERGE 12, THE VOICES' LANE, PUSHED `22df3d667c22`: clean, the lanes meeting in no file; 23 files
+    by name, 19 green, 4 red, each a row already classed. The joiner was named merge 11 at 01:11 UTC and merges 13 and
+    14 at 01:12 UTC. THE TIP TWO BUILDERS WAIT ON is merge 13's: it is named to them at the next entry.
+  - 4. PLAIN BUILD 2, `aa4ffbbcc414`: ruling (A) and the one "Done" built.
+    - (a) CORRECTED BY NAME (rule 18): N-104 point 4 (c) ordered a label's defect cured. MEASURED, NONE: a signed-in
+      person always reads "Save to Library". That order is taken back.
+    - (b) WHAT THE MEASURE FOUND INSTEAD, RULED: at a full library the press ends in a sentence whose remedy is to try
+      once more, which is false there; and the card's full-library step is shown to no one. THE GUARANTEE: A FULL
+      LIBRARY IS SAID AS A FULL LIBRARY: a person at the cap reads the one ruled line on the save button's row and on
+      the card's step. Within bounds: the fact is the product's own count, or the server's own refusal; every other
+      failure keeps its sentence; red first with one plant; the cap does not move; nothing under `supabase`.
+    - (c) ITS UNIT 4, rows D1 to D25 of a dossier's page, IS TAKEN FROM IT and given to PLAIN DOSSIER 1, so that a
+      settlement's page has one writer.
+  - 5. THE MACHINERY'S WORDS INSIDE A TOWN'S CONTENT, RULED (N-91 point 2 (j); N-104 point 5). No raw key, placeholder
+    or leak stands in any of the 525. THE FORM'S MARKS, the twenty sorts, each the owner's to strike:
+    - (a) BUILT, at print time only, no stored text and no birth moved: sort 3 (the crisis's role rows open with a
+      capital; a tooltip that repeats a shown trait goes); 4 (the middle dot gives way where its halves are one
+      sentence); 6 ("13 years ago"); 8 (the Faith tab's one line to the reader goes, its matter to the Guide if a
+      person can do it at launch); 11 (the Power tab's bare figure gains its word or goes); 12 (a single step in words
+      on an institution's card; a drawn chain stands); 14 (a chip that repeats its head goes); 15 in part (the member
+      line gains its missing word; the glyphs stand); 16 ("and two more"); 17 (the Defense tab's sentence about its
+      own bars goes); 19 (AN OFFICE IS SERVED, NOT JOINED, measured first); 20 in part (the export's population
+      through the number format).
+    - (b) STAND: sorts 1, 2, 5, 10, 13 and 18, and 7 but for one word: a label with its value, a table's cell and a
+      section's head are of the five kinds, and an export is a reference.
+    - (c) NAMED, NOT BUILT: sort 9, the catalogue's names with a slash (a change there moves births; a print rule in
+      the names' one door is named to the owner as an optional follow-up); the food sentence's figure, a stored
+      sentence, for the staple's lane.
+    - (d) THE OWNER WAS SENT the measure and these rulings at 01:03 UTC on 2026-12-14.
+  - 6. ONE WORD FOR ONE THING, RULED (N-90 point 1 (f)): the measure's proposal taken within bounds, the owner's to
+    strike row by row; 451 rows move by rule, 199 of them the machinery's that N-90 already moves.
+    - (a) The place made is a SETTLEMENT. A sentence of one settlement whose size is known may bear that size's own
+      noun by the product's one helper, as the save button does by the owner's earlier decision. Never "town" of a
+      place that is not of that size.
+    - (b) Making one is to FORGE, the button's word. The page's name, Create, is a place's name and stands.
+    - (c) Making a part again is to REGENERATE; "reroll" gives way.
+    - (d) The machinery has NO WORD on a working surface. On selling's home the lines the chair left to the owner
+      stand (N-96 point 6).
+    - (e) An INSTITUTION, never a "house" (N-103).
+    - (f) The person who runs the game is the DM.
+    - (g) A person of the settlement is an NPC in the app's own heads.
+    - (h) A WORD IN ANOTHER SENSE IS NOT A ROW, AND THE TOWN'S OWN VOICE NEVER MOVES. NOT TOUCHED: the legal pages;
+      what stands under `supabase`, listed for the owner.
+    - (i) WHO BUILDS: on a settlement's page and the exports, PLAIN DOSSIER 1; on its own surfaces, PLAIN REST 1,
+      whose ruling (i) is widened to this point by message; on the first screens' surfaces, the plain-build lane's
+      next seat.
+  - 7. PLAIN DOSSIER 1 BRIEFED (`prompts/START-PLAIN-DOSSIER-1.txt`), a builder on a new lane
+    `lane/plain-dossier-2026-12-14` cut at the join's tip: the app's rows of a settlement's page (D1 to D26 and the
+    census's other rows); the form's marks of point 5, with the new look's twins; the exports' app rows; point 6 on
+    these surfaces. No stored sentence, nothing a page withholds and no tab's switch moves by it.
+  - 8. STAPLE BUILD 12: THE ENGINE'S LANE MERGED, pushed `c7453b01a2dd`: over the 1,245 no birth and no golden row
+    moves. One red more is the engine's own and is NAMED FOR THE JOIN, not built: the tuning register's count of bare
+    decimals, one line in `listEntryGoods.js` (a row there would let a file off a guard). Next, the huller's measure.
+  - 9. A SEAT'S SLIP, by name: PEOPLE VOICES 1 labelled its last work five and eight minutes later than its commit's
+    own time. Labels only; no figure moved.
+  - 10. THE PLACES, of ten. RUNNING, five: STAPLE BUILD 12, SERVER-VEIL 28, PLAIN BUILD 2, FIFTH JOIN 4, PLAIN REST 1.
+    SEATED ONCE THIS ENTRY STANDS, two: ENGINE-CURE CHECK 1 and PLAIN DOSSIER 1. FREE, three, kept in this order: the
+    one reading of the veil's cure when it is pushed; JOIN CURES 4; the look's and the names' builders as they are
+    briefed. The chair's two lines stand.

@@ -1,0 +1,82 @@
+ENGINE-CURE CHECK 1: the start file (a READER seat of the nineteenth chair: the one reading of the engine-cure lane's
+unread unit, ENGINE-CURE 19's, that a power's word is the band of its stored share and that the sentences settled to
+that word agree with it; it changes no source and rules nothing; written 01:17 UTC on 2026-12-14)
+
+You are ENGINE-CURE CHECK 1, a reader seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS NEW AND YOUR OWN: `lane/engine-cure-check-2026-12-14`, cut from the
+commit of `lane/engine-cure-2026-12-06` that your seating message names (read that lane by name first and check your
+checkout letter for letter; if its tip is not that commit, that is a STOP). You are its one writer. Deepen a shallow
+checkout first. You change nothing under `src`, `tests`, `supabase` or `scripts`, on any branch: what you write is
+your lane's folder, `docs/chair/2026-12-13/nineteenth/engine-cure-check/`. A probe of yours lives in that folder or in
+scratch, never in the product's tree. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/engine-cure-check-2026-12-14`, never forced, never with --no-verify, only from the repository's
+root, where the hook runs, and never an equal head. NO PULL REQUEST, EVER. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you, above all its points 13 (A READER), 14 (A LONG RUN KEEPS YOUR TURN) and 16 (the base is run once for a
+tree: the builder's base figures in its STATE are yours, and you run again only what this file names).
+
+READ, in this order: COMMON whole; this file; on the lane you read,
+`docs/chair/2026-12-05/sixteenth/engine-cure/STATE.md` from the heading "ENGINE-CURE 17: UNIT 2, THE STRENGTH WORD ON
+POWER" to its end (ENGINE-CURE 18's and ENGINE-CURE 19's sections whole); `prompts/START-ENGINE-CURE-19.txt` in this
+chair's folder on the record, for the seven bounds the unit was built within; of the chair's file on the record, N-53
+point 3, N-58 point 1, N-77 points 1 and 2 (THE RELEASE BAR), N-104 point 3, the entry that holds this brief, and
+every entry newer than this file that names the engine-cure.
+
+THE GUARANTEE YOU TRY TO REFUTE, on the lane's tip (N-58 point 1 (a)): IN EVERY TOWN, HOWEVER IT IS MADE, EVERY
+POWER'S STORED STRENGTH WORD IS THE BAND OF ITS STORED SHARE BY THE ONE BAND TABLE, THE ONE-DOMINANT RULE AFTER, AND
+EVERY STORED SENTENCE SETTLED TO A POWER'S WORD IS SETTLED TO THE WORD THE TOWN STORES.
+
+WHAT YOU DO, each by execution, each said in one line of your STATE.
+
+(i) THE BUILDER'S PROOFS, ONCE: its arms red at the cure's parent (`00ede09b525f`) and green at the tip; its plants
+   (`tools/plants-ec19.mjs`), every plant taken out and each planted file's sha256 shown equal; its tool
+   `tools/powerWord.measure.mjs`, unedited, in both modes on the tip.
+
+(ii) THE ROADS THE BUILDER DID NOT WALK. "However it is made": the builder measured births through the Create page's
+   boundary (the 525) and the laws' corpora. Find in the code every other road by which a town a person holds comes to
+   store a power's share or a power's word: a part of a town made again; an edit after the town is made (a power, an
+   institution, the ruler, the size); a town taken in from a file or from a share; a town opened from an older stored
+   shape; an event applied to a stored town; and any other you find. For each road: does the stored word stay the band
+   of the stored share, and do the settled sentences agree with it afterwards? Walk each road on at least three towns
+   of different sizes, as the product itself walks it. A road no person can reach at launch (a closed door:
+   `src/lib/underDevelopment.js`) is named in one line and not walked.
+
+(iii) THE SENTENCES, AS A PERSON READS THEM. On sixty towns (from the 525 by an even stride, every size and every
+   culture among them, and the three towns of the builder's own table), read every power's word, share and description
+   as the Power tab is handed them, and every other stored sentence that speaks of a power's strength (the builder's
+   measure `tools/powerWordReaders.measure.mjs` lists the readers). IS ANY SENTENCE FALSE OF THE WORD AND THE SHARE
+   BESIDE IT? For one: a description that says a power holds the town beside the word Minor. The builder names one
+   kind as not built, a line written for a lower word beside a word that ROSE: count it over the 525 and quote three.
+   Count by kind; quote at most three of a kind, each with its town as the Create page would make it.
+
+(iv) THE CHAIR'S RULINGS YOU MEET (COMMON point 13). The four rows of "FOR THE OWNER'S SIGNING" at the lane's close,
+   two re-aimed premises and two controls picked again: was each old one truly stale, and does each new one hold its
+   test's own predicate? And the chair's ruling that the 109 noble faces under a risen word stay NAMED, NOT BUILT:
+   does a person see a contradiction on a card by it, or only a figure a band lower? One line each, and say plainly
+   where a ruling is wrong.
+
+(v) NOTHING ELSE MOVED. By the builder's field proof, only the word and the sentences settled to it differ between the
+   cure's parent and the tip. Run it once, and say whether any birth (a town's people, its institutions, its figures)
+   moves.
+
+THE RELEASE BAR BINDS YOU: you read the cure WITHIN ITS OWN LINES, once. A FIND is one of three: a town a person can
+make or hold at launch whose stored word is not the band of its stored share; a printed sentence false of the word
+beside it; a birth that moved which the unit does not explain. What is merely not as strong as it could be is one
+line, NAMED, and no find. THERE IS NO READER AFTER YOU for this unit. You build no cure.
+
+NOT YOURS: ENGINE-CURE 17's unit, the read at the return off the Library (read by the chair, N-52 point 3); any change
+of the product; the veil; the sign-in; the staple's lane; the join.
+
+WHAT YOU LEAVE, in your lane's folder: `STATE.md`, current at every push, with a RESUME PLAN from which a successor
+starts alone; `REPORT.md`: one table of the roads (the road, whether a person reaches it at launch, the towns walked,
+HOLDS or FIND); one table of the sentences by kind with counts; the rulings judged; and FOR THE BUILDER, each find
+with its town (the settings as the Create page takes them), the road, what is stored and what is printed, in a
+person's words.
+
+YOUR LINE IS READ BOTH WAYS: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to
+you, whichever comes first; do not multiply your estimate. Close whole with a RESUME PLAN. YOUR MESSAGES, each at most
+300 words and one table: the base (the tip read by name, `npm ci`, one line that you hold your seating message, and
+the roads you found, as a list); a FIND at once; the close, `ENGINE-CURE CHECK 1 READ <sha of your STATE's last
+commit>`, with the roads walked, the finds, and what you did not reach. End each with one line, `context, by my
+estimate: <figure>`. Every time you write comes from `date -u`.
