@@ -154,7 +154,7 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
     expectAbsentWithAnchor(text, 'handled by Adela Gärtner', 'handled by Herbert Schwarz', 'Breitenholz: the Thieves\' Guild\'s leader handles no Underground agent');
   });
 
-  it('the ruling three\'s "through": Vedavaram withholds a rival network\'s leader; Nandahalli keeps a handler who sits in a criminal SEAT', () => {
+  it('the ruling three\'s "through": Vedavaram withholds a rival network\'s leader; Nandakudi keeps a handler who sits in a criminal SEAT', () => {
     const born = (/** @type {number} */ i, /** @type {string} */ settType) => generateSettlementPipeline(birthConfig({ ...CREATE, settType }), null, { seed: `ar28-create-${i}`, customContent: {} });
     const veda = savedBeforeD2(born(430, 'city'));
     expect(veda.name).toBe('Vedavaram');
@@ -170,7 +170,7 @@ describe('AR-28: a handler is not named where that person leads or sits in anoth
     expect(pdfText(WhoRunsThisTown({ dm: /** @type {any} */ (dmPowerViewOf(veda)) }))).toContain("Third · Daksha Nair, the ferryman\n\n · answers to Thieves' Guild\n");
     cleanup();
     const nanda = born(239, 'metropolis');
-    expect(nanda.name).toBe('Nandahalli');
+    expect(nanda.name).toBe('Nandakudi'); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
     const kept = /** @type {any} */ (dmPowerViewOf(nanda)).rulingThree.find((/** @type {any} */ f) => f.name === 'Rakesh Chakravarti');
     expect(kept.answersTo).toEqual({ guild: "Thieves' Guild", handler: 'Dharmaraj Devdas' });
   }, 120000);

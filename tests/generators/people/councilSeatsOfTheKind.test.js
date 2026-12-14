@@ -13,7 +13,7 @@
  *   by the house table the librarian, whose house reads arcane but whose card is category `other`, would have taken it.
  *   (Re-keyed by identity at the floor fix: the first fixture, Taidao, is floor-limited, a named limit.)
  * - Cnocham (ar28-create-16): Merchant oligarchy; the banker takes the third seat from the chief magistrate.
- * - Aryahalli (ar28-create-9): Military Council, already two soldiers of three; untouched.
+ * - Aryakudi (ar28-create-9): Military Council, already two soldiers of three; untouched.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { generateSettlementPipeline } from '../../../src/generators/generateSettlementPipeline.js';
@@ -59,7 +59,7 @@ describe('D-4 (b): a one-kind governing power seats its own members of that kind
   }, 180000);
 
   it('the fixtures: each governing line claims one kind', () => {
-    expect([town.dagoy.name, town.cnocham.name, town.aryahalli.name]).toEqual(['Dagoy', 'Cnocham', 'Aryahalli']);
+    expect([town.dagoy.name, town.cnocham.name, town.aryahalli.name]).toEqual(['Dagoy', 'Cnocham', 'Aryakudi']); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed place words (N-124 point 5) rename this birth's town
     const kinds = (/** @type {any} */ t) => claimedKindsOf(t.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning).desc);
     expect(kinds(town.dagoy)).toEqual(['magic']);
     expect(kinds(town.cnocham)).toEqual(['economy']);
