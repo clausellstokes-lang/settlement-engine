@@ -450,7 +450,8 @@ EDGE GUARD (`tests/architecture/engineCoreLazyEdge.test.js`) GREEN, 3 of 3; `tes
 GREEN; `presumedThings.walker` red 1 (ARM 1, the nine literals: unit 2); `mutationCoverageManifest` TOTALITY red 2 and
 `negativeAssertionAnchor.walker` red (7 files, every one a `houseNames*` batch test): merge 24's rows, the house names' rows'
 builder's, joining with merge 34. The gates (by COMMON point 16 (d), JOIN CURES 7's figures stand as the base) are run in the
-hook at this seat's push.
+hook at this seat's push: at `0648c7ffec`, ratchet 167 / 167, strict 1,113 / 1,113, lint 0 errors and 40 warnings, equal to
+the base.
 
 THE ONE TABLE OF THE JOIN'S REDS OF MERGES 29 TO 32 (the tip merged, `97f42cac3ad0`), each classed by the merge that brought
 it, from the joiner's table (its rows of merges 29 to 32) and this seat's runs on the merged tree (08:55 UTC, seven files by
@@ -507,7 +508,7 @@ This lane holds the join at `97f42cac3ad0` (merge 32). What a merge must keep:
 
 JOIN CURES 7's rows of this part stand as written.
 
-## RESUME PLAN (JOIN CURES 8; kept current; a successor ON ANOTHER ACCOUNT starts here alone)
+## RESUME PLAN (JOIN CURES 8; CLOSED; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
    it. Read COMMON-NINETEENTH.md, the successor's own start file on the record and the paragraphs it points to, the
@@ -520,3 +521,7 @@ JOIN CURES 7's rows of this part stand as written.
    2 (the base's); `phoneChromeFloor.census` 2 and the build tests' ceilings and budgets (held for the one signing); the
    two pins and the base's K12-S2 JOIN CURES 7 listed.
 4. Unit 4 of the pointer (what the chair names by message after a later merge) is open: nothing named yet.
+   A unit named after this close binds a successor as its start file does.
+5. The scratch files used for measures stood outside the repository and are not part of the lane.
+
+JOIN CURES 8 CLOSED at the tip that carries this line.
