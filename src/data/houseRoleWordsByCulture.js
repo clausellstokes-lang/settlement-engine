@@ -78,6 +78,7 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the impresario': 'the master of the hall',
     'the mayor': 'the first magistrate',
     'the postmaster': 'the relay keeper', // N-43 point 9 (c)
+    'the printer': 'the bookseller', // N-43 point 9 (b)
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),

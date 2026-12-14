@@ -534,6 +534,8 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bfresh relay horses for coaches and dispatch riders\b/g, 'fresh relay horses for carriages and dispatch riders'),
     twin(/\balong the coaching route\b/g, 'along the relay route'),
     twin(/\bAlong the coaching route\b/g, 'Along the relay route'),
+    // Printing house
+    twin(/^Books and broadsheets\.$/g, 'Books, copied by hand for sale.'), // N-43 point 9 (b)
     // Public bathhouse
     twin(/\bA public bathhouse with hot water\b/g, 'Public baths with hot water'),
     twin(/\ba public bathhouse with hot water\b/g, 'public baths with hot water'),

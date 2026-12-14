@@ -656,6 +656,7 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Alehouse': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
     'Ale house': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
     'Coaching inn': /\bcoach\w*/i,
+    'Printing house': /^Books and broadsheets\.$/, // N-43 point 9 (b)
     'Public bathhouse': /\bbathhouses?\b/i,
     'Cartographer\'s workshop': /\bcartograph\w*/i,
     'Cartographer\'s guild': /\bcartograph\w*/i,
@@ -862,6 +863,7 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the postmaster': 'the relay keeper', // N-43 point 9 (c)
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
+    'the printer': 'the bookseller', // N-43 point 9 (b)
   }),
   germanic: Object.freeze({
     'the caravanserai keeper': 'the merchants\' innkeeper',
