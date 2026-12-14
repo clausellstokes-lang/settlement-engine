@@ -1,0 +1,79 @@
+{
+ "meta": {
+  "dist": "configured build of aad3dc384 (scratch)"
+ },
+ "rows": [
+  {
+   "path": "/set-new-password",
+   "width": 1440,
+   "height": 900,
+   "sheetTop": 131,
+   "sheetBottom": 412.4,
+   "firstTop": 132,
+   "lastFoot": 347.4,
+   "above": 1,
+   "below": 65,
+   "scrolls": true
+  },
+  {
+   "path": "/verify-email",
+   "width": 1440,
+   "height": 900,
+   "sheetTop": 131,
+   "sheetBottom": 388.4,
+   "firstTop": 132,
+   "lastFoot": 324.4,
+   "above": 1,
+   "below": 64,
+   "scrolls": true
+  },
+  {
+   "path": "/confirm-email",
+   "width": 1440,
+   "height": 900,
+   "sheetTop": 131,
+   "sheetBottom": 388.4,
+   "firstTop": 132,
+   "lastFoot": 324.4,
+   "above": 1,
+   "below": 64,
+   "scrolls": true
+  },
+  {
+   "path": "/set-new-password",
+   "width": 390,
+   "height": 844,
+   "sheetTop": 145.4,
+   "sheetBottom": 442,
+   "firstTop": 158.4,
+   "lastFoot": 393,
+   "above": 13,
+   "below": 49,
+   "scrolls": true
+  },
+  {
+   "path": "/verify-email",
+   "width": 390,
+   "height": 844,
+   "sheetTop": 145.4,
+   "sheetBottom": 418,
+   "firstTop": 158.4,
+   "lastFoot": 370,
+   "above": 13,
+   "below": 48,
+   "scrolls": true
+  },
+  {
+   "path": "/confirm-email",
+   "width": 390,
+   "height": 844,
+   "sheetTop": 145.4,
+   "sheetBottom": 418,
+   "firstTop": 158.4,
+   "lastFoot": 370,
+   "above": 13,
+   "below": 48,
+   "scrolls": true
+  }
+ ]
+}

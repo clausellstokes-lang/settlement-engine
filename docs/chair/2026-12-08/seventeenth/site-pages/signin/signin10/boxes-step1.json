@@ -1,0 +1,1755 @@
+{
+ "rows": [
+  {
+   "state": "popup-signin",
+   "width": 1440,
+   "region": {
+    "height": 716,
+    "width": 420,
+    "scrollHeights": [
+     646
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      363,
+      17,
+      36,
+      36
+     ]
+    },
+    {
+     "name": "Sign In",
+     "tag": "button",
+     "box": [
+      22,
+      94,
+      188,
+      34
+     ]
+    },
+    {
+     "name": "Create Account",
+     "tag": "button",
+     "box": [
+      210,
+      94,
+      188,
+      34
+     ]
+    },
+    {
+     "name": "email",
+     "tag": "input",
+     "box": [
+      21,
+      224,
+      378,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      21,
+      301,
+      378,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      351,
+      301,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Remember me on this device",
+     "tag": "input",
+     "box": [
+      21,
+      363,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "Sign in",
+     "tag": "button",
+     "box": [
+      21,
+      405,
+      378,
+      45
+     ]
+    },
+    {
+     "name": "Forgot password?",
+     "tag": "button",
+     "box": [
+      21,
+      458,
+      378,
+      45
+     ]
+    },
+    {
+     "name": "Continue with Discord",
+     "tag": "button",
+     "box": [
+      21,
+      540,
+      378,
+      45
+     ]
+    },
+    {
+     "name": "Continue with Google",
+     "tag": "button",
+     "box": [
+      21,
+      593,
+      378,
+      45
+     ]
+    },
+    {
+     "name": "Email me a sign-in link",
+     "tag": "button",
+     "box": [
+      21,
+      646,
+      378,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "popup-signin-error",
+   "width": 1440,
+   "region": {
+    "height": 765,
+    "width": 420,
+    "scrollHeights": [
+     695
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      363,
+      17,
+      36,
+      36
+     ]
+    },
+    {
+     "name": "Sign In",
+     "tag": "button",
+     "box": [
+      22,
+      94,
+      188,
+      34
+     ]
+    },
+    {
+     "name": "Create Account",
+     "tag": "button",
+     "box": [
+      210,
+      94,
+      188,
+      34
+     ]
+    },
+    {
+     "name": "email",
+     "tag": "input",
+     "box": [
+      21,
+      273,
+      378,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      21,
+      350,
+      378,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      351,
+      350,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Remember me on this device",
+     "tag": "input",
+     "box": [
+      21,
+      412,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "Sign in",
+     "tag": "button",
+     "box": [
+      21,
+      454,
+      378,
+      45
+     ]
+    },
+    {
+     "name": "Forgot password?",
+     "tag": "button",
+     "box": [
+      21,
+      507,
+      378,
+      45
+     ]
+    },
+    {
+     "name": "Continue with Discord",
+     "tag": "button",
+     "box": [
+      21,
+      589,
+      378,
+      45
+     ]
+    },
+    {
+     "name": "Continue with Google",
+     "tag": "button",
+     "box": [
+      21,
+      642,
+      378,
+      45
+     ]
+    },
+    {
+     "name": "Email me a sign-in link",
+     "tag": "button",
+     "box": [
+      21,
+      695,
+      378,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "popup-magic-sent",
+   "width": 1440,
+   "region": {
+    "height": 289,
+    "width": 420,
+    "scrollHeights": [
+     219
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      363,
+      17,
+      36,
+      36
+     ]
+    },
+    {
+     "name": "Resend link",
+     "tag": "button",
+     "box": [
+      21,
+      166,
+      378,
+      45
+     ]
+    },
+    {
+     "name": "Use a different email",
+     "tag": "button",
+     "box": [
+      21,
+      219,
+      378,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "popup-signup",
+   "width": 1440,
+   "region": {
+    "height": 500,
+    "width": 420,
+    "scrollHeights": [
+     430
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      363,
+      17,
+      36,
+      36
+     ]
+    },
+    {
+     "name": "Sign In",
+     "tag": "button",
+     "box": [
+      22,
+      94,
+      188,
+      34
+     ]
+    },
+    {
+     "name": "Create Account",
+     "tag": "button",
+     "box": [
+      210,
+      94,
+      188,
+      34
+     ]
+    },
+    {
+     "name": "email",
+     "tag": "input",
+     "box": [
+      21,
+      224,
+      378,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      21,
+      301,
+      378,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      351,
+      301,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      21,
+      378,
+      378,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      351,
+      378,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Create account",
+     "tag": "button",
+     "box": [
+      21,
+      430,
+      378,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "popup-reset-email",
+   "width": 1440,
+   "region": {
+    "height": 348,
+    "width": 420,
+    "scrollHeights": [
+     278
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      363,
+      17,
+      36,
+      36
+     ]
+    },
+    {
+     "name": "Email address",
+     "tag": "input",
+     "box": [
+      21,
+      173,
+      378,
+      44
+     ]
+    },
+    {
+     "name": "Continue",
+     "tag": "button",
+     "box": [
+      21,
+      225,
+      378,
+      45
+     ]
+    },
+    {
+     "name": "Back to sign in",
+     "tag": "button",
+     "box": [
+      21,
+      278,
+      131.3,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "popup-reset-question",
+   "width": 1440,
+   "region": {
+    "height": 380,
+    "width": 420,
+    "scrollHeights": [
+     310
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      363,
+      17,
+      36,
+      36
+     ]
+    },
+    {
+     "name": "Your answer",
+     "tag": "input",
+     "box": [
+      21,
+      205,
+      378,
+      44
+     ]
+    },
+    {
+     "name": "Verify answer",
+     "tag": "button",
+     "box": [
+      21,
+      257,
+      378,
+      45
+     ]
+    },
+    {
+     "name": "Start over with a different email",
+     "tag": "button",
+     "box": [
+      21,
+      310,
+      248.1,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "popup-reset-sent",
+   "width": 1440,
+   "region": {
+    "height": 236,
+    "width": 420,
+    "scrollHeights": [
+     166
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      363,
+      17,
+      36,
+      36
+     ]
+    },
+    {
+     "name": "Back to sign in",
+     "tag": "button",
+     "box": [
+      21,
+      166,
+      131.3,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "page-signin",
+   "width": 1440,
+   "region": {
+    "height": 1064.6,
+    "width": 1440,
+    "scrollHeights": []
+   },
+   "controls": [
+    {
+     "name": "SettlementForge home",
+     "tag": "a",
+     "box": [
+      490,
+      91.2,
+      108.6,
+      18
+     ]
+    },
+    {
+     "name": "email",
+     "tag": "input",
+     "box": [
+      490,
+      252.6,
+      460,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      490,
+      329.6,
+      460,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      902,
+      329.6,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Remember me on this device",
+     "tag": "input",
+     "box": [
+      490,
+      391.6,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "Sign in",
+     "tag": "button",
+     "box": [
+      490,
+      433.6,
+      460,
+      45
+     ]
+    },
+    {
+     "name": "Forgot password?",
+     "tag": "button",
+     "box": [
+      490,
+      486.6,
+      460,
+      45
+     ]
+    },
+    {
+     "name": "Continue with Discord",
+     "tag": "button",
+     "box": [
+      490,
+      568.6,
+      460,
+      45
+     ]
+    },
+    {
+     "name": "Continue with Google",
+     "tag": "button",
+     "box": [
+      490,
+      621.6,
+      460,
+      45
+     ]
+    },
+    {
+     "name": "Email me a sign-in link",
+     "tag": "button",
+     "box": [
+      490,
+      674.6,
+      460,
+      45
+     ]
+    },
+    {
+     "name": "Create an account",
+     "tag": "a",
+     "box": [
+      573,
+      737.6,
+      133.5,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "state": "page-signin-magic-sent",
+   "width": 1440,
+   "region": {
+    "height": 859.2,
+    "width": 1440,
+    "scrollHeights": []
+   },
+   "controls": [
+    {
+     "name": "SettlementForge home",
+     "tag": "a",
+     "box": [
+      490,
+      91.2,
+      108.6,
+      18
+     ]
+    },
+    {
+     "name": "Resend link",
+     "tag": "button",
+     "box": [
+      490,
+      238.6,
+      460,
+      45
+     ]
+    },
+    {
+     "name": "Use a different email",
+     "tag": "button",
+     "box": [
+      490,
+      291.6,
+      460,
+      45
+     ]
+    },
+    {
+     "name": "Create an account",
+     "tag": "a",
+     "box": [
+      573,
+      354.6,
+      133.5,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "state": "page-register",
+   "width": 1440,
+   "region": {
+    "height": 859.2,
+    "width": 1440,
+    "scrollHeights": []
+   },
+   "controls": [
+    {
+     "name": "SettlementForge home",
+     "tag": "a",
+     "box": [
+      490,
+      91.2,
+      108.6,
+      18
+     ]
+    },
+    {
+     "name": "email",
+     "tag": "input",
+     "box": [
+      490,
+      252.6,
+      460,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      490,
+      329.6,
+      460,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      902,
+      329.6,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      490,
+      406.6,
+      460,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      902,
+      406.6,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Create account",
+     "tag": "button",
+     "box": [
+      490,
+      458.6,
+      460,
+      45
+     ]
+    },
+    {
+     "name": "Sign in",
+     "tag": "a",
+     "box": [
+      682.5,
+      521.6,
+      51,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "state": "page-reset-password",
+   "width": 1440,
+   "region": {
+    "height": 859.2,
+    "width": 1440,
+    "scrollHeights": []
+   },
+   "controls": [
+    {
+     "name": "SettlementForge home",
+     "tag": "a",
+     "box": [
+      490,
+      91.2,
+      108.6,
+      18
+     ]
+    },
+    {
+     "name": "Email address",
+     "tag": "input",
+     "box": [
+      490,
+      280.6,
+      460,
+      44
+     ]
+    },
+    {
+     "name": "Continue",
+     "tag": "button",
+     "box": [
+      490,
+      332.6,
+      460,
+      45
+     ]
+    },
+    {
+     "name": "Back to sign in",
+     "tag": "button",
+     "box": [
+      490,
+      385.6,
+      131.3,
+      45
+     ]
+    },
+    {
+     "name": "Back to sign in",
+     "tag": "a",
+     "box": [
+      615.8,
+      448.6,
+      108.5,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "state": "popup-signin",
+   "width": 390,
+   "region": {
+    "height": 731,
+    "width": 351,
+    "scrollHeights": [
+     653
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      286,
+      17,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Sign In",
+     "tag": "button",
+     "box": [
+      22,
+      102,
+      153.5,
+      44
+     ]
+    },
+    {
+     "name": "Create Account",
+     "tag": "button",
+     "box": [
+      175.5,
+      102,
+      153.5,
+      44
+     ]
+    },
+    {
+     "name": "email",
+     "tag": "input",
+     "box": [
+      21,
+      242,
+      309,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      21,
+      319,
+      309,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      282,
+      319,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Remember me on this device",
+     "tag": "input",
+     "box": [
+      21,
+      381,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "Sign in",
+     "tag": "button",
+     "box": [
+      21,
+      423,
+      309,
+      45
+     ]
+    },
+    {
+     "name": "Forgot password?",
+     "tag": "button",
+     "box": [
+      21,
+      476,
+      309,
+      45
+     ]
+    },
+    {
+     "name": "Continue with Discord",
+     "tag": "button",
+     "box": [
+      21,
+      555,
+      309,
+      45
+     ]
+    },
+    {
+     "name": "Continue with Google",
+     "tag": "button",
+     "box": [
+      21,
+      608,
+      309,
+      45
+     ]
+    },
+    {
+     "name": "Email me a sign-in link",
+     "tag": "button",
+     "box": [
+      21,
+      661,
+      309,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "popup-signin-error",
+   "width": 390,
+   "region": {
+    "height": 759.6,
+    "width": 351,
+    "scrollHeights": [
+     702
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      286,
+      17,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Sign In",
+     "tag": "button",
+     "box": [
+      22,
+      102,
+      153.5,
+      44
+     ]
+    },
+    {
+     "name": "Create Account",
+     "tag": "button",
+     "box": [
+      175.5,
+      102,
+      153.5,
+      44
+     ]
+    },
+    {
+     "name": "email",
+     "tag": "input",
+     "box": [
+      21,
+      291,
+      309,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      21,
+      368,
+      309,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      282,
+      368,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Remember me on this device",
+     "tag": "input",
+     "box": [
+      21,
+      430,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "Sign in",
+     "tag": "button",
+     "box": [
+      21,
+      472,
+      309,
+      45
+     ]
+    },
+    {
+     "name": "Forgot password?",
+     "tag": "button",
+     "box": [
+      21,
+      525,
+      309,
+      45
+     ]
+    },
+    {
+     "name": "Continue with Discord",
+     "tag": "button",
+     "box": [
+      21,
+      604,
+      309,
+      45
+     ]
+    },
+    {
+     "name": "Continue with Google",
+     "tag": "button",
+     "box": [
+      21,
+      657,
+      309,
+      45
+     ]
+    },
+    {
+     "name": "Email me a sign-in link",
+     "tag": "button",
+     "box": [
+      21,
+      710,
+      309,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "popup-magic-sent",
+   "width": 390,
+   "region": {
+    "height": 297,
+    "width": 351,
+    "scrollHeights": [
+     219
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      286,
+      17,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Resend link",
+     "tag": "button",
+     "box": [
+      21,
+      174,
+      309,
+      45
+     ]
+    },
+    {
+     "name": "Use a different email",
+     "tag": "button",
+     "box": [
+      21,
+      227,
+      309,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "popup-signup",
+   "width": 390,
+   "region": {
+    "height": 545,
+    "width": 351,
+    "scrollHeights": [
+     467
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      286,
+      17,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Sign In",
+     "tag": "button",
+     "box": [
+      22,
+      102,
+      153.5,
+      44
+     ]
+    },
+    {
+     "name": "Create Account",
+     "tag": "button",
+     "box": [
+      175.5,
+      102,
+      153.5,
+      44
+     ]
+    },
+    {
+     "name": "email",
+     "tag": "input",
+     "box": [
+      21,
+      269,
+      309,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      21,
+      346,
+      309,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      282,
+      346,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      21,
+      423,
+      309,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      282,
+      423,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Create account",
+     "tag": "button",
+     "box": [
+      21,
+      475,
+      309,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "popup-reset-email",
+   "width": 390,
+   "region": {
+    "height": 380,
+    "width": 351,
+    "scrollHeights": [
+     302
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      286,
+      17,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Email address",
+     "tag": "input",
+     "box": [
+      21,
+      205,
+      309,
+      44
+     ]
+    },
+    {
+     "name": "Continue",
+     "tag": "button",
+     "box": [
+      21,
+      257,
+      309,
+      45
+     ]
+    },
+    {
+     "name": "Back to sign in",
+     "tag": "button",
+     "box": [
+      21,
+      310,
+      131.3,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "popup-reset-question",
+   "width": 390,
+   "region": {
+    "height": 388,
+    "width": 351,
+    "scrollHeights": [
+     310
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      286,
+      17,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Your answer",
+     "tag": "input",
+     "box": [
+      21,
+      213,
+      309,
+      44
+     ]
+    },
+    {
+     "name": "Verify answer",
+     "tag": "button",
+     "box": [
+      21,
+      265,
+      309,
+      45
+     ]
+    },
+    {
+     "name": "Start over with a different email",
+     "tag": "button",
+     "box": [
+      21,
+      318,
+      248.1,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "popup-reset-sent",
+   "width": 390,
+   "region": {
+    "height": 244,
+    "width": 351,
+    "scrollHeights": [
+     166
+    ]
+   },
+   "controls": [
+    {
+     "name": "Close",
+     "tag": "button",
+     "box": [
+      286,
+      17,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Back to sign in",
+     "tag": "button",
+     "box": [
+      21,
+      174,
+      131.3,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "state": "page-signin",
+   "width": 390,
+   "region": {
+    "height": 1037.6,
+    "width": 390,
+    "scrollHeights": []
+   },
+   "controls": [
+    {
+     "name": "SettlementForge home",
+     "tag": "a",
+     "box": [
+      20,
+      135,
+      108.6,
+      18
+     ]
+    },
+    {
+     "name": "email",
+     "tag": "input",
+     "box": [
+      20,
+      291.6,
+      350,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      20,
+      368.6,
+      350,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      322,
+      368.6,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Remember me on this device",
+     "tag": "input",
+     "box": [
+      20,
+      430.6,
+      24,
+      24
+     ]
+    },
+    {
+     "name": "Sign in",
+     "tag": "button",
+     "box": [
+      20,
+      472.6,
+      350,
+      45
+     ]
+    },
+    {
+     "name": "Forgot password?",
+     "tag": "button",
+     "box": [
+      20,
+      525.6,
+      350,
+      45
+     ]
+    },
+    {
+     "name": "Continue with Discord",
+     "tag": "button",
+     "box": [
+      20,
+      604.6,
+      350,
+      45
+     ]
+    },
+    {
+     "name": "Continue with Google",
+     "tag": "button",
+     "box": [
+      20,
+      657.6,
+      350,
+      45
+     ]
+    },
+    {
+     "name": "Email me a sign-in link",
+     "tag": "button",
+     "box": [
+      20,
+      710.6,
+      350,
+      45
+     ]
+    },
+    {
+     "name": "Create an account",
+     "tag": "a",
+     "box": [
+      103,
+      773.6,
+      133.5,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "state": "page-signin-magic-sent",
+   "width": 390,
+   "region": {
+    "height": 820.6,
+    "width": 390,
+    "scrollHeights": []
+   },
+   "controls": [
+    {
+     "name": "SettlementForge home",
+     "tag": "a",
+     "box": [
+      20,
+      135,
+      108.6,
+      18
+     ]
+    },
+    {
+     "name": "Resend link",
+     "tag": "button",
+     "box": [
+      20,
+      277.6,
+      350,
+      45
+     ]
+    },
+    {
+     "name": "Use a different email",
+     "tag": "button",
+     "box": [
+      20,
+      330.6,
+      350,
+      45
+     ]
+    },
+    {
+     "name": "Create an account",
+     "tag": "a",
+     "box": [
+      103,
+      393.6,
+      133.5,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "state": "page-register",
+   "width": 390,
+   "region": {
+    "height": 824.6,
+    "width": 390,
+    "scrollHeights": []
+   },
+   "controls": [
+    {
+     "name": "SettlementForge home",
+     "tag": "a",
+     "box": [
+      20,
+      135,
+      108.6,
+      18
+     ]
+    },
+    {
+     "name": "email",
+     "tag": "input",
+     "box": [
+      20,
+      291.6,
+      350,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      20,
+      368.6,
+      350,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      322,
+      368.6,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "password",
+     "tag": "input",
+     "box": [
+      20,
+      445.6,
+      350,
+      44
+     ]
+    },
+    {
+     "name": "Show password",
+     "tag": "button",
+     "box": [
+      322,
+      445.6,
+      44,
+      44
+     ]
+    },
+    {
+     "name": "Create account",
+     "tag": "button",
+     "box": [
+      20,
+      497.6,
+      350,
+      45
+     ]
+    },
+    {
+     "name": "Sign in",
+     "tag": "a",
+     "box": [
+      212.5,
+      560.6,
+      51,
+      22
+     ]
+    }
+   ]
+  },
+  {
+   "state": "page-reset-password",
+   "width": 390,
+   "region": {
+    "height": 820.6,
+    "width": 390,
+    "scrollHeights": []
+   },
+   "controls": [
+    {
+     "name": "SettlementForge home",
+     "tag": "a",
+     "box": [
+      20,
+      135,
+      108.6,
+      18
+     ]
+    },
+    {
+     "name": "Email address",
+     "tag": "input",
+     "box": [
+      20,
+      346.6,
+      350,
+      44
+     ]
+    },
+    {
+     "name": "Continue",
+     "tag": "button",
+     "box": [
+      20,
+      398.6,
+      350,
+      45
+     ]
+    },
+    {
+     "name": "Back to sign in",
+     "tag": "button",
+     "box": [
+      20,
+      451.6,
+      131.3,
+      45
+     ]
+    },
+    {
+     "name": "Back to sign in",
+     "tag": "a",
+     "box": [
+      145.8,
+      514.6,
+      108.5,
+      22
+     ]
+    }
+   ]
+  }
+ ],
+ "failed": 0
+}

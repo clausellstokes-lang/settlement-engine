@@ -31,6 +31,15 @@ vi.mock('../../src/lib/supabase.js', () => {
   };
 });
 
+// THE DOORS (src/lib/underDevelopment.js): the one helper opens a door for the one case below that needs it; every
+// other case runs with the doors as they stand (DOORS 28, U3).
+const DOORS = vi.hoisted(() => ({ open: null }));
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  const { openDoors } = await import('../helpers/openDoors.js');
+  return { ...actual, doorClosed: (name) => openDoors(actual, DOORS.open || []).doorClosed(name) };
+});
+
 import { supabase } from '../../src/lib/supabase.js';
 import {
   publishSettlement, unpublishSettlement,
@@ -45,7 +54,7 @@ import {
 import { activeMapFilterCount, emptyMapFilters } from '../../src/components/gallery/galleryMapsFilters.js';
 import { isVeiled, veilGroupingsOf } from '../../src/domain/display/galleryVeil.js';
 
-afterEach(() => vi.clearAllMocks());
+afterEach(() => { vi.clearAllMocks(); DOORS.open = null; });
 
 describe('gallery.js — publish/unpublish (RPC)', () => {
   it('publishSettlement calls publish_settlement and returns the slug', async () => {
@@ -128,6 +137,9 @@ describe('gallery.js — fetchPublicGallery (community listing)', () => {
   });
 
   it('forwards the bounded-vocab + boolean facets (incl. the importable opt-in) to the RPC', async () => {
+    // The patron-deity facet is withheld while the Realm and custom content are closed
+    // (tests/components/doorsCuresGalleryFilters.test.jsx holds that); opened, it is sent as here.
+    DOORS.open = ['realm'];
     await fetchPublicGallery({
       page: 0,
       filters: {

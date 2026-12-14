@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useRef } from 'react';
 import { useStore } from '../../store/index.js';
+import { useDossierEntities } from './DossierEntityContext.jsx';
 
 /**
  * useEntityFocus — THE ONE FOCUS CONVENTION every dossier card follows (RULINGS-CROSS X-20 (c)).
@@ -24,12 +25,24 @@ import { useStore } from '../../store/index.js';
 export const EntityFocusOverride = createContext(/** @type {string|null} */ (null));
 
 /**
+ * The store's focus target as this page reads it (N-17 point 4; N-75 point 1): on a reader's page what stands open when the
+ * page opens is the page's own choice and after that the reader's, so a target the app's own store already held when the page
+ * opened opens nothing; a target a click inside the page stamps after that does. The maker's own page reads the store as is.
+ * @returns {{ id?: string, ts?: number }|null}
+ */
+export function usePageFocusTarget() {
+  const focusedEntity = useStore(s => s.focusedEntity);
+  const { focusHeld } = useDossierEntities();
+  return focusHeld && focusedEntity === focusHeld.target ? null : focusedEntity;
+}
+
+/**
  * @param {string|null|undefined} id   the card's own entity id (as the index keys it)
  * @param {(() => void)} [onFocus]      opens the card (sets its own open state)
  * @returns {{ ref: import('react').MutableRefObject<any>, isFocused: boolean }}
  */
 export function useEntityFocus(id, onFocus) {
-  const focusedEntity = useStore(s => s.focusedEntity);
+  const focusedEntity = usePageFocusTarget();
   const forcedId = useContext(EntityFocusOverride);
   const ref = useRef(null);
   // The latest opener, so the effect below never closes over a stale card state.

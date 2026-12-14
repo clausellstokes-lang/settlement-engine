@@ -138,7 +138,7 @@ export const PDF_VARIANTS = {
   campaign_state: {
     audience: 'owner',
     label: 'Campaign State / War Room',
-    description: 'The living-world snapshot: state, the war front & pantheon, and the timeline.',
+    get description() { return doorClosed(DOOR.REALM) ? 'The snapshot: state and the timeline.' : 'The living-world snapshot: state, the war front & pantheon, and the timeline.'; },
     chapters: {
       cover: true,
       toc: true,
@@ -217,3 +217,8 @@ export function faithChapterVisible({ variant, phase, hasLiveWorld, faithUnlocke
   const included = shouldInclude(spec.chapters.faithWar, { phase, narrated, eventCount });
   return !!(included && hasLiveWorld && faithUnlocked);
 }
+
+// DOORS 28 (X6, the nineteenth chair's ruling N-52 point 4 (c)): while the Realm is closed the Campaign State line leaves out the
+// living world, the war front and the pantheon, and says what the variant prints for a town made today in the line's own words;
+// today's line returns when the door opens. At the END, so no cited line moves.
+import { DOOR, doorClosed } from '../lib/underDevelopment.js';

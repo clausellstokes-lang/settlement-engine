@@ -13,6 +13,7 @@ import { t } from '../../copy/index.js';
 import { writeDraft, clearDraft } from '../../lib/pendingSaveDraft.js';
 import { useStore } from '../../store';
 import { activeSaveCount } from '../../lib/saveAccess.js';
+import { SIGNIN_ADDRESS_MODE } from '../../lib/routes.js';
 import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 import { sans, FS, SP, swatch } from '../theme.js';
 import Button from '../primitives/Button.jsx';
@@ -35,6 +36,8 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
   // library is not loaded, the server's own refusal (migration 014: "save limit reached").
   const savedSettlements = useStore(s => s.savedSettlements);
   const maxSaves = useStore(s => s.maxSaves);
+  // The door's words promise a free account, so the pop-up it opens asks for create account (E-32 point 3).
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
 
   const handleSave = async () => {
     if (!settlement || savingRef.current) return;
@@ -113,6 +116,7 @@ export function SaveToLibraryButton({ settlement, canSave, isMobile: _isMobile, 
           config: minted._config || null,
         });
         if (typeof onSignIn === 'function') onSignIn();
+        setAuthModalOpen?.(true, SIGNIN_ADDRESS_MODE.register);
         // Analytics + auth flow open
         import('../../lib/analytics.js').then(({ Funnel, EVENTS }) => {
           Funnel.track(EVENTS.SAVE_BUTTON_CLICKED, { tier: settlement.tier });

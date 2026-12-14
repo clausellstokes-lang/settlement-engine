@@ -7,7 +7,7 @@ import { SECTION_HELP } from '../../../copy/sectionHelp.js';
 import { useStore } from '../../../store/index.js';
 import { flag } from '../../../lib/flags.js';
 import Button from '../../primitives/Button.jsx';
-import CardVoice from '../../primitives/CardVoice.jsx';
+import CardVoice, { CardRoots } from '../../primitives/CardVoice.jsx';
 import EntityLink from '../../primitives/EntityLink.jsx';
 import { EditableText } from '../../primitives/EditableText.jsx';
 import { NarrativeNote } from '../../new/NarrativeNote';
@@ -143,6 +143,7 @@ function Person({ npc, settlement, town, reader, placeNames, pinnedIds, onToggle
       </p>
       {c.hasSubline && c.houseMark && <p className="lk-people-mark lk-i">{c.houseMark}</p>}
       {/* A CARD READS THE RECORD ITS PAGE IS HANDED AND NOTHING ELSE: the voice part is handed the page's own record */}
+      <CardRoots settlement={settlement} npc={npc} />
       <CardVoice settlement={settlement} kind="person" id={personCardId(npc)} byline={false} />
     </>
   );

@@ -2183,6 +2183,10 @@
       "kind": "rationale",
       "ref": "pglite-executed"
     },
+    "tests/security/readerRecordCarriesNoPowersWants.test.jsx": {
+      "kind": "rationale",
+      "rationale": "NO READER'S RECORD CARRIES THE POWERS' WANTS (JOIN CURES 3, unit 3; the chair's ruling of 2026-12-14): every reader state of the pattern's table, both branches of the share's one projection (src/domain/display/galleryVeil.js :: projectShareVeil) and the players' record at rest. Proven red-first by hand at its build: red at its base on every road, green with the cure, red again under the plant that took the drop out of the projection, the planted file restored by hash, listed in docs/chair/2026-12-13/nineteenth/join-cures-3/STATE.md. A standing sweep plant would repeat that one proof at the cost of two births per run."
+    },
     "tests/security/recoveryLockout.pglite.test.js": {
       "kind": "rationale",
       "ref": "pglite-executed"
@@ -5244,6 +5248,50 @@
     "tests/design/organicHousesTowns.test.jsx": {
       "kind": "rationale",
       "rationale": "Introduced by LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11): the frozen towns the houses sample pages render the proving Institutions roll from, each trimmed only where the live tab and the roll print exactly what they print from the whole record, and each sample page printing what the roll prints from the same record (organicLedgerTowns.test.jsx's pattern)."
+    },
+    "tests/components/createAdvancedCensus.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by SITE-PAGE CREATE F (2026-12-09) and re-made by CREATE M and S: the census of the Create page's Advanced form at a desk, every control in its order of focus with its kind, spoken name, printed text and states, compared whole against its committed expectation through the real store; the forge's request for every choice runs when asked by name (CREATE_ADVANCED_REQUESTS=1). A dropped, reordered or renamed control fails the one equality. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 2, the nineteenth chair's N-78 point 3 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/components/createBasicCensus.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by SITE-PAGE CREATE B (2026-12-08): the census of the Create page's Basic form (every control in its order, kind, spoken name, a select's choices and starting value) for a free and a paid account at a desk and on a phone, compared whole against its committed expectation, and the forge's request from the filled form held whole. A dropped, reordered or renamed control or a changed request fails an equality. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 2, the nineteenth chair's N-78 point 3 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/copy/doorsCuresSystemsHealthVintage.test.js": {
+      "kind": "rationale",
+      "rationale": "Introduced by DOORS 27 (lane/doors-cures-2026-12-08; the nineteenth chair's N-52 point 4 (a), row X4): while the Realm is closed the Systems Health vintage sentence in src/copy/sectionHelp.js promises no re-judging, and opened by the one helper today's sentence returns; both the sentence and the pill's text are read from the module and held to exact strings. The doors are temporary by the owner's word, so a standing sweep plant against them is disproportionate, as for the doors' other rows. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 2, the nineteenth chair's N-78 point 3 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/design/dossierDeviceCeilings.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by the dossier look (2026-12-05): the dossier's device counter, rendering every routed tab of two sample towns on the owner's and the players' page and counting boxes, stripes, stripe colours, pills, bars and sizes of writing per tab, each held to a ceiling that only falls. A device grown back on any tab reds its row. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 2, the nineteenth chair's N-78 point 3 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/design/lookOrder.test.js": {
+      "kind": "rationale",
+      "rationale": "Introduced by LOOK LEDGER 5, unit O1 (the eighteenth chair's E-71 point 2 and E-73 point 2): the look's one order helper (src/design/organic/lookOrder.js), its groups A to Z by label and members A to Z by name, a caller's scale and catch-all, proved over every permutation of its inputs and by a read of the module's own source; every arm has a plant that reds it in the lane's STATE. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 2, the nineteenth chair's N-78 point 3 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/design/organicPeopleRollColon.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by LOOK PEOPLE 4 (2026-12-12; the eighteenth chair's E-124 point 4 and E-129 point 4): the proving People roll's four sample pages rendered fresh from the registry, every card label read and held to end in exactly one colon printed by the kit's one helper, a bare label with nothing after it holding none. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 2, the nineteenth chair's N-78 point 3 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/design/organicPeopleRollSheet.test.js": {
+      "kind": "rationale",
+      "rationale": "Introduced by LOOK PEOPLE 3 (2026-12-12): the People roll's sheet (src/styles/organicPeopleRoll.css) read as CSS reads it, the generated point before a person's line decoded by the syntax's own escape rule and held to a space, the point and a space. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 2, the nineteenth chair's N-78 point 3 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/design/organicPeopleTowns.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by LOOK PEOPLE 3 (lane/dossier-look-people-2026-12-12; organicHousesTowns.test.jsx's pattern): the frozen towns the people's sample pages render the proving People roll from, each trimmed only where the live People tab and its twin print exactly what they print from the whole record, and the players' town being the record a players' host hands its page. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 2, the nineteenth chair's N-78 point 3 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/design/organicSampleTowns.test.jsx": {
+      "kind": "rationale",
+      "rationale": "Introduced by the dossier look's bench (the fifteenth chair's D3, 2026-12-05): the sample bench's real towns, a rich city and a thin thorp, frozen with the record fields the compositions read and the printed runs of each live tab; every run each fixture is checked to exist, name its town and base, hold its fields and stay under its size bound. WHY RATIONALE, NOT kind:'mutation': the row was owed at the fifth join (JOIN CURES 2, the nineteenth chair's N-78 point 3 (a)), and by the release bar (N-77 point 2 (a)) no standing sweep plant is written for it; its arm's red is executed in its own body every run."
+    },
+    "tests/generators/depositWithholding.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
+    },
+    "tests/generators/supplyAtSeam.test.js": {
+      "kind": "rationale",
+      "ref": "generators-tree-admitted-subject-coupled-2026-08-30"
     }
   },
   "meta": {

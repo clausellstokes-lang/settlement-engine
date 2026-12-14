@@ -1349,3 +1349,491 @@ with a notice"; and `safetyReaderBytes` "each town's every reader surface hashes
 
 DOORS 27 BUILT, its tip the commit that carries this line; closed whole by the seating message's point 10 (N-56
 point 6 (b): not among the six). No pull request.
+
+# DOORS 28
+
+STATE: base `git rev-parse HEAD` = bda96c8b2d840c705cd473fd6713cfb075d04708 at seating (the lane's tip read by name;
+the container's checkout stood there, no local change; deepened). Start file `START-DOORS-28.txt` on
+`lane/chair-2026-11-08` at `dae9089103e7` (its sha256 89825a75...0213 matched), with the nineteenth chair's seating
+message; COMMON-NINETEENTH binds, its points 15 and 16 above all. No pull request. Time labels `date -u`: began 23:32
+UTC, 2026-12-13.
+
+## STEP 1, THE BASE
+
+`npm ci`: exit 0. The three gates run in the hook at the first push. DOORS 27's base figures are this seat's (COMMON
+point 16 (d)); its six standing reds are taken as named, not run again. RUN AT THE BASE BY THIS SEAT, because this
+seat's unit touches the files they read, and RED THERE, ON NO EARLIER LIST:
+- `tests/components/doorSites.walker.test.js`, "every file under src/ that asks the registry ... is in a table": two
+  files ask with no row, `src/components/new/tabs/DefenseTab.jsx` and `src/pdf/sections/DefenseSecurity.jsx` (DOORS
+  27's X3 cure). The chair's N-98 point 4 (a) routes this red to the builder of the join's cures: not cured here.
+- `tests/lint/presumedThings.walker.test.js`, ARM 1, two cases ("every source literal that names a thing declares it,
+  or has its row"; "no stale row"), both naming DefenseTab.jsx's famine clause and its banked row. Run in a scratch
+  worktree at bda96c8b2d84: the same two red, 50 of 52. Not cured here.
+
+## UNIT X (b), X6: MEASURED; BUILT
+
+THE MEASURE, by execution (a scratch probe run once by name and removed from the tree, never committed): the real
+generator, the record as the export hands it (`printRecordOf(normalizeSettlement(..))`, the owner's), its derived
+state, phase canon, an empty log, the variant `campaign_state`, the document walked to its text, the Realm closed.
+
+| town made today | free, no folder | premium, no folder | premium, in a folder made today |
+|---|---|---|---|
+| village, town, city (each) | Overview; Tonight; Current State; Plot Hooks & Quests; Power Structure; Defense & Security; Relationships; Timeline | the same | the same |
+
+In none of the nine: a Faith & War chapter, a Traditions chapter (an unlit town with no rites of the DM's), or a line
+naming the living world, the war front or the pantheon. (A draft town cannot pick the variant: the card is disabled
+off canon.)
+
+THE LINE, old beside new, while the Realm is closed (today's returns when it opens): "The living-world snapshot:
+state, the war front & pantheon, and the timeline." becomes "The snapshot: state and the timeline." The closed things
+are cut; "state" and "the timeline" are kept because the variant prints both for such a town (Current State,
+Timeline); no word is added, one comma goes with the cut list. THE CHOICE, SIGNED BY THE SEAT (COMMON point 16 (b)):
+the cheaper of two honest readings, the cut alone; the other reading, a line naming more of the printed headings
+(Power Structure, Defense & Security, Relationships), is not built. The variant's name, X5, X12 and X19 are LEFT.
+
+WHERE THE WORDS ARE MADE: `src/pdf/variants.js`, `PDF_VARIANTS.campaign_state.description`, now a getter on one line
+that asks `doorClosed(DOOR.REALM)`; the import at the file's end, so no cited line moves. The picker
+(`src/components/settlement/ExportSheet.jsx`) prints it in the card and as the card's tip (`title`); no other reader
+of the description exists in `src` (searched). TABLE ROW: `tests/helpers/doorSites/works.js`, cure `withheld`.
+
+THE ARM: `tests/components/doorsCuresExportPicker.test.jsx` (new), four rows: closed, the value where it is made;
+closed, a canon town's card prints and speaks the closed line and names no closed thing (anchored on the whole card);
+closed, a draft town's disabled card prints the closed line; opened by the one helper, today's line in both places.
+FOR WORDS RED FIRST IS RELEASED (COMMON point 16 (c)): the sentence and its arm move in one commit, no plant.
+
+THE RUNS, by name (`sh scripts/gate-tail.sh`): the arm; `doorSites.walker`; `underDevelopmentDoors`;
+`presumedThings.walker`; `negativeAssertionAnchor.walker`; `doorMounts.walker`; `presumptionClasses.walker`;
+`doorsCuresCensusRows`; and every test that reads `pdf/variants` or `ExportSheet` by search (`frozenExportNoLiveRites`,
+`settlementDetailPdfThreading`, `frozenExportRightsFloor`, `entitlementLadder.enforcement`,
+`economyReadModelCoverage.walker`, `faithWarGate`, `statePrintParity`, `customRitesPdfChapter`, `foundryFaithGate`,
+`exportLaunchTeaser`, `exportSheetStrandedPick`, `launchLock.dossier`, `nextActionRailNarrateGate`, `doorsWorksRows`,
+`settlementDossierHeroLiveState`, `actionsPanelRelocation`, `doorsCuresShownTraditions`, `exportDraftButton`,
+`a11yNavigationWiring`). 26 files 255 of 255, beside the three reds of the base above (the walker's list is still
+exactly its two files; the presumed things' two cases unchanged). eslint on the three changed files: clean.
+
+FOR THE OWNER, old beside new (while the Realm is closed; opened, the old returns):
+
+| where a person meets it | old | new |
+|---|---|---|
+| a saved town's Export sheet, the Campaign State / War Room card, its line and its tip | "The living-world snapshot: state, the war front & pantheon, and the timeline." | "The snapshot: state and the timeline." |
+
+COMMON POINT 15: the line is a promise (what an export holds), one of the five kinds.
+
+FOR THE JOINER: `src/pdf/variants.js`; `tests/helpers/doorSites/works.js`.
+`tests/ui/safetyReaderBytes.test.jsx` pins no export picker (its surfaces are a town's reader pages): not touched.
+
+## UNIT R: DOORS 26's RESUME PLAN UNDER THE RELEASE BAR (N-77 points 1 and 2)
+
+Each step by the bar's four kinds: (a) nothing withheld reaches a reader; (b) nothing on a first screen or in an export
+is false or broken; (c) a town reads coherent; (d) the joined tree's gates and the owner's checklist. A step that serves
+none is NAMED in one line and NOT BUILT (the seating message). The plain surface's builder moves sentences of the
+Create page, the landing page, the dossier's pills and the sign-in on a lane of its own: no step below moves one.
+
+| step | its rows | THE BAR | so |
+|---|---|---|---|
+| 1 | (c) the Gallery half, U3, "Has patron deity" | (b): a control on the public Gallery that can match nothing | BUILT (below) |
+| 2 | (i) rows 14 and N2, the two cards that name the paid tier | (b): row 14 promises "the neighbour network" with a paid tier after a free account's third save; N2 is the same copy and helper | BUILT (below) |
+| 3 | (j) row 5, what a search result and a link preview show | (b): the first thing a stranger reads; the default promises "a world that keeps running" | TO BUILD |
+| 4 | (g) U1, the About paragraph (where /about, /how-to and /compare land) | (b): a first screen that describes the Realm's variables and war layer unmarked | TO BUILD |
+| 4 | (d) U5, one mark moved to the end of a run in the Guide | none: the run is already marked; the move is of form | NAMED, NOT BUILT |
+| 4 | (h) row 4, the Guide's index line under "The living world" | none: the Guide is no first screen and the section it points to is marked | NAMED, NOT BUILT |
+| 5 | (e) row 7, the mark beside the band's step 4 | none: the band states no false thing (a step not reached), and its two browser measures go beyond the bar | NAMED, NOT BUILT |
+| 6 | (f) row 9, "advance the realm to apply" | none of the four by the letter: reached only in a campaign folder with confirmed channels and an applied event, no first screen | NAMED, NOT BUILT; the chair may rule it under (b) |
+| 7 | the pictures | none: the moved sentences go to the owner old beside new in words (N-96 point 1 (e)) | NAMED, NOT BUILT |
+
+## UNIT R STEP 1, (c) THE GALLERY HALF, U3: BUILT
+
+WHAT THE GALLERY KEEPS OF A FILTER'S STATE (DOORS 26 said it; read again here): the page's memory only
+(`useGalleryPageState.js`, `EMPTY_GALLERY_FILTERS`, `hasDeity` false at the start and on Clear); the address carries
+only a dossier's slug; the listing's query (`fetchPublicGallery` through `normalizeGalleryFilters`, `src/lib/gallery.js`)
+sends it to the server.
+
+THE GUARANTEE: WHILE THE REALM AND CUSTOM CONTENT ARE BOTH CLOSED THE GALLERY DOES NOT DRAW "Has patron deity", AND A
+FILTER THAT IS NOT DRAWN IS NOT APPLIED: a state naming it is not counted as an active filter (the count the sidebar's
+Clear and the list's "filtered" state read) and is not sent with the listing's query. Either door opened by the one
+helper: drawn, counted and sent as today.
+
+THE CURE: one question, `galleryFilterWithheld(key)` in `src/components/gallery/galleryUtils.js` (read whole), asked by
+the sidebar (`GallerySidebar.jsx`, read whole: the toggle is not drawn), by the count (`activeFilterCount`, same file:
+a withheld key is skipped) and by the query (`normalizeGalleryFilters`, `src/lib/gallery.js`, read whole: a withheld
+key is not sent). The imports stand at each file's end, or on an existing line, so no cited line moves. `src/lib`
+already reads `galleryUtils.js` (`galleryHubs.js`); `layerBoundaries` green. TABLE ROW: `tests/helpers/doorSites/works.js`,
+cure `withheld`.
+
+THE ARM: `tests/components/doorsCuresGalleryFilters.test.jsx` (new), four rows: both doors closed, the toggles drawn
+(the five others, exactly); both closed, a state naming the filter counted as none, no Clear offered for it alone
+(anchored on the sidebar's head), and the query sends only the other filter; custom content opened, and the Realm
+opened, each drawn, counted, Clear offered, and sent. RED FIRST (CONFIRMED): at the arm's commit 3e77a8089d, before
+the cure, 2 failed (the closed rows), 2 passed (the opened rows). AT THE TIP: 4 of 4.
+
+THE PLANTS (CONFIRMED), each put into the working tree, the arm run by name, taken out, the file equal by sha256:
+
+| plant | what | result | the file, as planted against and after |
+|---|---|---|---|
+| PLANT 36 | the toggle drawn while withheld | RED 1 of 4 | `GallerySidebar.jsx` edefa1b295f1a80f, equal |
+| PLANT 37 | a withheld filter counted | RED 1 of 4 | `galleryUtils.js` 2262c23b1af7fe30, equal |
+| PLANT 38 | a withheld filter sent with the query | RED 1 of 4 | `gallery.js` 5955d3eef4fa2212, equal |
+| PLANT 39 | withheld on the Realm alone | RED 1 of 4 | `galleryUtils.js` 2262c23b1af7fe30, equal |
+
+THE RUNS, by name: the arm; `doorSites.walker`; `underDevelopmentDoors`; `presumedThings.walker`;
+`negativeAssertionAnchor.walker`; `doorMounts.walker`; `presumptionClasses.walker`; `layerBoundaries`; and every test
+that reads `galleryUtils`, `GallerySidebar` or `lib/gallery.js` by search (103 files, among them `gallery`,
+`galleryFilterParity`, `gallerySidebarRestore`, `galleryFilterNames.census`, the gallery's security and privacy
+cases). 110 files, 1,053 passed, 6 skipped (skips the files carry themselves; none added by this seat), 5 failed before the re-aim:
+four are the base's (`playerFilesAtRest` (f), `composers.js` unlisted; `presumedThings.walker` ARM 1's two cases;
+`doorSites.walker`, still exactly DefenseTab.jsx and DefenseSecurity.jsx), and one was the pin re-aimed below, green
+after it (`gallery.test.js` 50 of 50 with the arm). eslint on the six changed files: clean.
+
+TEST RE-AIMED, SIGNED BY THE SEAT (N-96): `tests/lib/gallery.test.js`, the case "forwards the bounded-vocab + boolean
+facets ... to the RPC", pinned the deity facet sent with the doors closed. It now opens the Realm by the one helper
+for that case alone (a door double at the file's head, closed for every other case) and is otherwise unchanged; the
+closed state is held by the arm. Nothing skipped or weakened.
+
+FOR THE OWNER, the visible change (while the Realm and custom content are closed; either opened, the old returns):
+
+| where | old | new |
+|---|---|---|
+| the Gallery, Filters, Surface | toggles "Importable", "Has patron deity", "Has image", "Has comments", "Curated only", "Featured only" | the same without "Has patron deity" |
+
+FOR THE JOINER: `src/components/gallery/galleryUtils.js`; `src/components/gallery/GallerySidebar.jsx`;
+`src/lib/gallery.js`; `tests/lib/gallery.test.js`; `tests/helpers/doorSites/works.js`.
+
+## UNIT R STEP 2, (i) ROWS 14 AND N2, THE TWO CARDS THAT NAME THE PAID TIER: BUILT
+
+THE GUARANTEE: WHILE THE REALM IS CLOSED THE CARD AFTER A FREE ACCOUNT'S THIRD SAVE (row 14) AND THE CARD AFTER A TOWN
+IS FIRST MADE CANON (N2) LEAVE THE CLOSED THING OUT, IN THE RULED WORDS; EVERY OTHER MOMENT IS UNTOUCHED. Opened by the
+one helper: today's words, to the character.
+
+WHERE THE WORDS ARE MADE: `src/copy/en.js`, `moments.third_save.body` and `moments.first_canonize.body`, unchanged. Their
+one reader is `src/lib/pricingMoments.js` (`triggerPricingMoment`, the only `moments.` lookup in `src`, by search),
+read whole; it hands every card its words. THE CURE: there, while the Realm is closed, the one closed clause is cut from
+the copy's own literal (", the neighbour network," and ", the living realm,"), the way DOORS 27 cut X4's clause, so the
+copy keeps one spelling and the door's opening restores it. The import at the file's end. TABLE ROW:
+`tests/helpers/doorSites/works.js`, cure `withheld`. `en.js` is not changed (so not read whole).
+
+THE ARM: `tests/lib/doorsCuresPricingMoments.test.js` (new), five rows: closed, each card handed its headline and the
+ruled body; opened, each card today's; a third moment (`first_save`) equal closed and opened. RED FIRST (CONFIRMED):
+at the arm's commit 4bb122c8a0, before the cure, 2 failed (the closed rows), 3 passed. AT THE TIP: 5 of 5.
+PLANTS (CONFIRMED), `pricingMoments.js` equal by sha256 after each (3c938df8d8dfa2ff): PLANT 40 (the door struck: the
+cut never made) RED 2 of 5; PLANT 41 (the cut made with the Realm opened) RED 2 of 5.
+
+THE RUNS, by name: the arm; `doorSites.walker`; `underDevelopmentDoors`; `negativeAssertionAnchor.walker`;
+`doorMounts.walker`; `presumptionClasses.walker`; `layerBoundaries`; `presumedThings.walker` (alone, after: its two base cases only, 41 of 43); and every
+test naming `pricingMoments`, `third_save`, `first_canonize`, "neighbour network", `PricingMomentCard` or `saveMoments`
+by search (32 files, among them `pricingMoments`, `pricingMomentRouting`, `saveMoments`, `launchLock.pricing`,
+`phantomDoor`, `settlementSlice`). 39 files, 500 of 501: the one red is the base's (`doorSites.walker`, still exactly
+DefenseTab.jsx and DefenseSecurity.jsx). No test line re-aimed.
+
+FOR THE OWNER, old beside new (while the Realm is closed; opened, the old returns). COMMON point 15: each is a promise
+(a price's terms), on the card's own surface:
+
+| where a person meets it | old | new |
+|---|---|---|
+| the card after a free account's third save | "Wanderer caps at 3 saves. Cartographer unlocks unlimited saves, the neighbour network, and full export." | "Wanderer caps at 3 saves. Cartographer unlocks unlimited saves and full export." |
+| the card after a town is first made canon (not reached today, DOORS 26's table) | "Cartographer adds editing after generation, the living realm, and unlimited export. Everything else works the same on the free tier." | "Cartographer adds editing after generation and unlimited export. Everything else works the same on the free tier." |
+
+FOR THE JOINER: `src/lib/pricingMoments.js`; `tests/helpers/doorSites/works.js`.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/helpers/doorSites/works.js` | 16 rows | 17 rows | one row for `src/pdf/variants.js`, the file this unit's cure makes ask the registry |
+| `src/pdf/variants.js` (a choice of words) | (the line) | "The snapshot: state and the timeline." | the cheaper of two honest readings: the cut alone, no heading added |
+| `tests/helpers/doorSites/works.js` | 17 rows | 18 rows | one row for `src/components/gallery/galleryUtils.js`, the file unit R step 1's cure makes ask the registry |
+| `tests/lib/gallery.test.js` | the deity facet pinned as sent with the doors closed | that one case opens the Realm by the one helper | the ruled closed state (E-51 point 5 (d)) is held by the arm |
+| unit R's bar (a choice of reading) | DOORS 26's seven steps | steps 1 to 3 and (g) to build (1 and 2 built here); (d), (h), (e), (f) and the pictures named | COMMON point 16 (b): the cheaper honest reading of N-77 |
+| `tests/helpers/doorSites/works.js` | 18 rows | 19 rows | one row for `src/lib/pricingMoments.js`, the file unit R step 2's cure makes ask the registry |
+| `src/lib/pricingMoments.js` (a choice of place) | the cure where the words are made or in the card | in the copy's one reader, cutting from the copy's literal | the cheaper of two equal cures (COMMON point 16 (b)): `en.js` unchanged |
+
+## CLOSE AND RESUME PLAN (DOORS 28)
+
+DOORS 28 CLOSES AT ITS LINE (about 300,000 by its own estimate: step (j) and a close would cross 350,000), the lane
+green at its tip but for the base's reds, nothing half built. Built and pushed: X6 (`ce53ca99e5f9`); unit R step 1, U3
+(arm `3e77a8089d`, cure `5f7196e3daf5`); unit R step 2, rows 14 and N2 (arm `4bb122c8a0`, cure `52eda124611d`); this
+close.
+
+A SUCCESSOR STARTS HERE, alone, in this order (unit R's bar table above rules which steps are built):
+1. (j) ROW 5, THE THREE SEARCH LINES, `src/lib/seo.js` (346 lines; it already asks the registry for the price page's
+   line, the precedent, and has its row in `tests/helpers/doorSites/selling.js`). The ruled closed lines: `'about-guide'`
+   (:89, the Realm) "How to use SettlementForge from a first town on, with a reference and the common questions.";
+   `gallery` (:91, the shared maps and campaigns: closed while both share doors are closed) "Browse settlements shared
+   by the SettlementForge community."; `DEFAULT_DESCRIPTION` (:33, the Realm) "Living tabletop-RPG settlements with
+   economies, factions, NPCs and history." Each is a constant made at module load, as the pricing line is; the arm
+   reads them through `vi.resetModules()` as `tests/components/sellingDoors.test.jsx` row 39 does. WHAT IS BAKED, read
+   here and not yet run: `scripts/prerender-routes.mjs` `renderStatic` writes `headForView(view).description` into every
+   static route but `/` (whose head is `index.html`'s own, a different sentence, not on the table); the bare `/gallery`
+   is a dynamic view and is NOT baked (set at run time); `'about-guide'`'s route and every static view without its own
+   description (the default) ARE baked. Hold it with an arm over `staticRouteViews()` and `renderStatic`, as
+   `tests/build/prerenderRoutes.test.js` builds them: no baked page carries an open line while its door is closed.
+   Tests that pin the open lines: search `tests` for each sentence first. No sentence of the landing page moves.
+2. (g) U1, THE ABOUT PARAGRAPH, `src/components/about/AboutManifesto.jsx:247-253` (or where it now stands): one mark,
+   the mark's own inline form, at the paragraph's end, while the Realm is closed. Arm red first; a table row.
+3. Then close. The steps the bar names (d), (h), (e), (f) and the pictures stay NAMED, NOT BUILT unless the chair rules
+   otherwise.
+
+Standing reds at this tip, all the base's, none cured, none added: DOORS 27's six (`proseNumerics`,
+`playerFilesAtRest` (f), `sourceCitationIntegrity.walker` ARM 2, `phoneChromeFloor.census`, `accountImportSlice`
+"non-premium skips campaigns with a notice", `safetyReaderBytes`); and the two this seat found at its base and on no
+earlier list, both of DOORS 27's X3 cure: `doorSites.walker` (DefenseTab.jsx and DefenseSecurity.jsx with no row; N-98
+point 4 (a) and N-99 point 4 give it to JOIN CURES 3) and `presumedThings.walker` ARM 1's two cases (DefenseTab.jsx's
+famine clause and its banked row).
+
+FOR THE JOINER, all of this seat: `src/pdf/variants.js`; `src/components/gallery/galleryUtils.js`;
+`src/components/gallery/GallerySidebar.jsx`; `src/lib/gallery.js`; `src/lib/pricingMoments.js`;
+`tests/lib/gallery.test.js`; `tests/helpers/doorSites/works.js` (three rows). `tests/ui/safetyReaderBytes.test.jsx`
+pins none of the surfaces this seat changed (the export picker, the Gallery's filters, the pricing cards are no
+town's reader page).
+
+DOORS 28 BUILT, its tip the commit that carries this section; closed at its line by `date -u` 00:19 UTC on 2026-12-14.
+No pull request.
+
+# DOORS 29
+
+STATE: base `git rev-parse HEAD` = 98a2ff5464ae0c67e69d6dbd941c763fc786be63 at seating (the lane's tip read by name;
+the container's checkout stood there, no local change; deepened). Start file `START-DOORS-29.txt` on
+`lane/chair-2026-11-08` at `80ca196b480f` (its sha256 a42b0266...f639 matched), with the nineteenth chair's seating
+message; COMMON-NINETEENTH binds, its points 15 and 16 above all. No pull request. Time labels `date -u`: began 00:35
+UTC, 2026-12-14.
+
+## STEP 1, THE BASE
+
+`npm ci`: exit 0. DOORS 28's close is this seat's base (COMMON point 16 (d)): its eight standing reds are taken as
+named, not run again; this seat cures none and adds none.
+
+## (j) ROW 5, THE THREE SEARCH LINES: BUILT
+
+THE GUARANTEE: WHILE ITS DOOR IS CLOSED EACH OF THE THREE LINES IS THE RULED CLOSED LINE WHERE IT IS MADE, AND SO IN
+WHAT THE APP SETS IN A PAGE'S HEAD AND ON EVERY PAGE THE BUILD BAKES: no baked page carries an open line. Opened by the
+one helper, today's line returns, to the character.
+
+WHERE THE WORDS ARE MADE: `src/lib/seo.js`, read whole; each line is a constant made at module load, as the price
+page's line already was. Each now asks the registry on its own line, so no cited line moves (:33, :89, :91):
+`DEFAULT_DESCRIPTION` and `'about-guide'` ask the Realm; `gallery` is the closed line while both share doors are
+closed. TABLE ROW: `tests/helpers/doorSites/works.js`, cure `withheld` (the file's row in `selling.js`, the price
+page's clause, stands).
+
+WHAT IS BAKED, read and now run: `scripts/prerender-routes.mjs` writes `headForView(view).description` into every
+static route but `/` (whose head is `index.html`'s own sentence, not on the table), and `siteGraph()`, whose
+description IS `DEFAULT_DESCRIPTION`, into the structured data of EVERY baked page (the static routes, `/` among them,
+the 15 gallery hubs, the compendium's entries and sections). The Guide's page (`/about/guide`) is baked. The bare
+`/gallery` is not baked (a dynamic view). No indexable static route falls back to the default for its own description
+(`prerenderRoutes` pins that), so the default reaches the baked pages through the structured data alone.
+
+THE ARM: `tests/lib/doorsCuresSearchLines.test.js` (new), six rows: every door closed, the three lines and the
+structured data's description are the ruled lines; every door closed, no baked page (all of them, made by the
+prerender's own functions over a shell) carries an open line, anchored on the Guide's page baking its closed line and
+every page carrying the closed default; the Realm opened, today's Guide line and default and the Gallery's still
+closed; and the Guide's baked page today's; each share door opened alone, today's Gallery line and the Realm's two
+still closed. RED FIRST (CONFIRMED): at the arm's commit b8b13cde7d, before the cure, 5 failed, 1 passed (the Realm
+opened, the Guide's baked page). AT THE TIP: 6 of 6.
+
+THE PLANTS (CONFIRMED), each put into `src/lib/seo.js`, the arm run by name, taken out, the file equal by sha256
+(dc509e513f0feaf5) after each:
+
+| plant | what | result |
+|---|---|---|
+| PLANT 42 | the default never asks its door (the open line always) | RED 4 of 6 |
+| PLANT 43 | the Gallery's line closed while EITHER share door is closed | RED 2 of 6 |
+| PLANT 44 | the Guide's line asks the wrong door (the shared maps) | RED 3 of 6 |
+
+THE RUNS, by name (`sh scripts/gate-tail.sh`): the arm; `doorSites.walker`; `underDevelopmentDoors`;
+`presumedThings.walker`; `negativeAssertionAnchor.walker`; `doorMounts.walker`; `presumptionClasses.walker`;
+`layerBoundaries`; `doorsCuresCensusRows`; and every test that reads `seo.js`, the prerender, `seoCompendium` or
+`seoDossier` by search (`prerenderRoutes`, `seo`, `sitemap`, `metaShell`, `injectGalleryMeta`, `vendorPdfLazy`,
+`sellingDoors`, `launchLock.upsells`, `voiceMechanics`, `seoCompendium`, `compendiumSectionRoutes`, `galleryHubPage`,
+`galleryHubBackLink`, `terrainReaderRouting`, `terrainReadSingleSource`, `partyLivePrintedOnly`, the title contracts,
+`compendiumHubs`, `galleryDetailRestore`, `partyLinkView`, `partyLiveInPlace`). 32 files, 367 passed, 34 skipped (the
+files' own), 3 failed, all the base's: `doorSites.walker` (still exactly DefenseTab.jsx and DefenseSecurity.jsx) and
+`presumedThings.walker` ARM 1's two cases. No test line re-aimed: no test pinned an open line with the doors closed.
+eslint on the three changed files: clean.
+
+FOR THE OWNER'S SIGNING (COMMON point 8; named for the join's one signing, as ENGINE STEP 16's was): `seo.js` is in the
+first-paint closure. By the module alone, minified as the build does (esbuild, this seat's estimate; no build run):
+raw 5,466 -> 5,759 (+293), gzip 2,355 -> 2,405 (+50), Brotli 1,993 -> 2,038 (+45). The budgets that hold it are
+`tests/build/vendorPdfLazy.test.js`'s first-paint figures, read on a fresh build (VERIFY_DIST) on the joined tree.
+
+FOR THE OWNER, old beside new (each while its door is closed; opened, the old returns). COMMON point 15: each is what a
+search result or a link preview says a page holds, a promise:
+
+| where a person meets it | old | new |
+|---|---|---|
+| a search result or link preview for the Guide (/about/guide) | "How to use SettlementForge, from a first town to the living world, with a reference and the common questions." | "How to use SettlementForge from a first town on, with a reference and the common questions." |
+| a search result or link preview for the Gallery, as the app sets it | "Browse settlements and realms shared by the SettlementForge community." | "Browse settlements shared by the SettlementForge community." |
+| every page without its own line, and the site's description in every page's structured data | "Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running." | "Living tabletop-RPG settlements with economies, factions, NPCs and history." |
+
+SEEN BEYOND THE RULED LINES, NAMED, NOT BUILT: a scraper fetching the bare `/gallery` is answered by the server's own
+head (`api/_metaShell.js:84`), a different sentence on no table, "Browse living settlements and realms shared by the
+SettlementForge community." It is not one of the three ruled lines, and this seat adds no word of its own; sent to the
+chair.
+
+FOR THE JOINER: `src/lib/seo.js`; `tests/helpers/doorSites/works.js`.
+
+## (g) U1, THE ABOUT PARAGRAPH: BUILT
+
+THE GUARANTEE: WHILE THE REALM IS CLOSED THE ABOUT PAGE'S PARAGRAPH ON THE CAUSAL VARIABLES (what moves once a campaign
+advances; "That loop is why the war layer ends its own wars.") ENDS WITH THE MARK, in the mark's own inline form, its
+one mark. The page is where /about, /how-to and /compare land. Opened by the one helper: the paragraph reads as before
+and carries no mark. No word of the paragraph moves.
+
+WHERE: `src/components/howto/AboutManifesto.jsx` (the file is under `howto/`, not `about/` as DOORS 28's plan said),
+read whole; the paragraph is the `Mechanism` "The causal variables", :246 to :255 at the base. The mark and its one
+comment line stand after the paragraph's last sentence, as the page's custom content mark (:163-164) stands; lines
+after :254 move by two (no citation of them stands outside history). TABLE ROW: `tests/helpers/doorSites/works.js`,
+cure `marked` (the file's row in `guide.js`, the custom content mark, stands).
+
+THE ARM: `tests/components/doorsCuresAboutCausal.test.jsx` (new), two rows: the Realm closed, the paragraph's text
+ends with its last sentence and then the two words, one mark in it, the paragraph's last element; the Realm opened by
+the one helper, the paragraph ends with its last sentence and holds no mark. RED FIRST (CONFIRMED): at the arm's commit
+b3c3489247, before the cure, 1 failed (the closed row), 1 passed. AT THE TIP: 2 of 2.
+
+THE PLANTS (CONFIRMED), each put into `AboutManifesto.jsx`, the arm run by name, taken out, the file equal by sha256
+(cd47be3dc38bffa8) after each:
+
+| plant | what | result |
+|---|---|---|
+| PLANT 45 | the mark names custom content instead of the Realm | RED 1 of 2 |
+| PLANT 46 | no mark | RED 1 of 2 |
+| PLANT 47 | the mark before the last sentence, not at the paragraph's end | RED 1 of 2 |
+
+TEST RE-AIMED, SIGNED BY THE SEAT (N-96 (a), a count that moves by exactly the one mark this cure adds):
+`tests/components/doorsGuideAboutManifesto.test.jsx` (row 48, the custom content mark) pinned that mark as the page's
+only one, and the page markless with custom content opened. Now: with every door closed the page's marks are exactly
+that paragraph's and the Realm's (U1); with custom content opened, exactly the Realm's. Its own paragraph's guarantee is
+unchanged; its head note says so in its own words.
+
+THE RUNS, by name: the arm; `doorsGuideAboutManifesto`; `doorSites.walker`; `underDevelopmentDoors`;
+`presumedThings.walker`; `negativeAssertionAnchor.walker`; `doorMounts.walker`; `presumptionClasses.walker`;
+`layerBoundaries`; `doorsCuresCensusRows`; `guidanceRegistry.walker`; `covenantNames.census`;
+`campaignRuntimeRouteGate`; and every test that names `howto/AboutManifesto`, `AboutWhatThisIs`, the page's view or
+`UnderDevelopmentMark` by search (`aboutManifesto`, `aboutSplit`, `aboutGrammar`, `howToUseLivingWorld` among them).
+27 files, 396 of 399: the three reds are the base's (`doorSites.walker`, still exactly DefenseTab.jsx and
+DefenseSecurity.jsx; `presumedThings.walker` ARM 1's two cases, still DefenseTab.jsx's famine clause; the About
+paragraph's banked row is still found). eslint on the four changed files: clean.
+
+FOR THE OWNER, old beside new (while the Realm is closed; opened, the old returns):
+
+| where a person meets it | old | new |
+|---|---|---|
+| About, What this Is (where /about, /how-to and /compare land), "The causal variables" | "... Advance time and they shift together: a war drains economic capacity, which lowers the settlement's strength, which feeds the drive back toward peace. That loop is why the war layer ends its own wars." | the same, then the two words "Under development" in gold italic at the paragraph's end |
+
+FOR THE JOINER: `src/components/howto/AboutManifesto.jsx`; `tests/components/doorsGuideAboutManifesto.test.jsx`;
+`tests/helpers/doorSites/works.js`.
+
+## (j) ROW 5, ONE LINE MORE: THE SERVER'S GALLERY SENTENCE (the chair's ruling of 00:58 UTC, read at 01:01 UTC): BUILT
+
+THE RULING, by message after this seat's first close was pushed: `api/_metaShell.js`, the sentence the server gives a
+link's preview of the bare Gallery, takes the Gallery's ruled line letter for letter; that one sentence and nothing
+else of the file; the arm of row 5 reads it, red first, one plant; the table gains its row; any other sentence of the
+file that names a closed thing listed, not built.
+
+THE GUARANTEE: WHILE BOTH SHARE DOORS ARE CLOSED THE SERVER'S HEAD FOR THE BARE GALLERY SAYS "Browse settlements shared
+by the SettlementForge community." Either share door opened by the one helper: its own sentence of today, to the
+character.
+
+THE CURE: `api/_metaShell.js:84`, the one sentence, asks the registry on its own line (`buildMetaForKind`, kind
+`gallery-index`); the registry's import at the file's end (a leaf that imports nothing; `api/_galleryMeta.js` already
+imports from `src/`), so no cited line moves. Nothing else of the file moves. NO OTHER SENTENCE OF THE FILE NAMES A
+CLOSED THING: its one other served words are the title "Gallery · SettlementForge"; the unlisted card is built in
+`api/_galleryMeta.js`, not this file. Nothing under `supabase`; no deploy.
+
+THE ARM: `tests/lib/doorsCuresSearchLines.test.js`, the server's sentence read beside the three lines in its three
+line rows (closed: the ruled Gallery line; the Realm opened: still closed; each share door opened alone: today's).
+RED FIRST (CONFIRMED): at the arm's commit 483d46ec6c, before the cure, 2 failed (the closed rows), 4 passed. AT THE
+TIP: 6 of 6. PLANT 48 (CONFIRMED): the sentence asks the shared maps' door alone; RED 1 of 6; `_metaShell.js` equal by
+sha256 after (c15c16b4128a6b30).
+
+THE TABLE'S ROW, A CHOICE OF READING (SIGNED BY THE SEAT, N-96 (b)): the door sites' tables hold files under `src/`
+alone (`doorSites.walker`, its third rule, reds on any row elsewhere), so a row naming `api/_metaShell.js` cannot stand
+without changing a guard. The row is this section and the doors' table in this file (row 5 now names four lines); no
+row of `tests/helpers/doorSites/` is added. The chair may rule otherwise at the close.
+
+THE RUNS, by name: the arm; `doorSites.walker`; `layerBoundaries`; `negativeAssertionAnchor.walker`;
+`presumedThings.walker`; and every test naming `_metaShell`, `meta-shell` or `api/` by search (`metaShell`, `routes`,
+`sitemap`, `prerenderRoutes`, `injectGalleryMeta`, `terrainReadSingleSource`, `postDeployVerify`, `baseStateCapsule`,
+`cspReportSinkCap`, `cspHeaderShape`). 15 files, 227 passed, 6 skipped (the files' own), 3 failed, all the base's
+(`doorSites.walker`, the two DefenseTab and DefenseSecurity files; `presumedThings.walker` ARM 1's two cases). eslint on
+the two changed files: clean.
+
+FOR THE OWNER, old beside new (while both share doors are closed; either opened, the old returns):
+
+| where a person meets it | old | new |
+|---|---|---|
+| a link's preview of the Gallery, as the server gives it | "Browse living settlements and realms shared by the SettlementForge community." | "Browse settlements shared by the SettlementForge community." |
+
+FOR THE JOINER: `api/_metaShell.js`; `tests/lib/doorsCuresSearchLines.test.js`.
+
+## SIGNED BY THE SEAT (N-96), DOORS 29
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/helpers/doorSites/works.js` | 19 rows | 20 rows | one row for `src/lib/seo.js`'s three search lines ((j)); the file's row in `selling.js` stands |
+| `tests/helpers/doorSites/works.js` | 20 rows | 21 rows | one row for `src/components/howto/AboutManifesto.jsx`'s Realm mark ((g)); the file's row in `guide.js` stands |
+| `tests/components/doorsGuideAboutManifesto.test.jsx` | the custom content mark is the page's only mark; with custom content opened, no mark on the page | the page's marks are exactly that mark and the Realm's; with custom content opened, exactly the Realm's | a count that moves by exactly the one mark (g) adds |
+| `src/components/howto/AboutManifesto.jsx` (a choice of form) | the mark on the last sentence's line, no comment | the mark on its own line under one comment line, as the page's custom content mark stands; lines after :254 move by two | the page's own precedent; no citation of those lines stands outside history |
+| (j)'s scope (a choice of reading) | the three ruled lines, or those and the server's own Gallery sentence | the three ruled lines only; the server's sentence named and sent to the chair | the start file's "you add no word of your own"; SUPERSEDED by the chair's ruling of 00:58 UTC: built (section above) |
+| the server's sentence's table row (a choice of reading) | a row in `tests/helpers/doorSites/` | the row is the section above and the doors' table here; no helper row | the walker holds rows to files under `src/` |
+
+## FOR THE OWNER'S SIGNING (DOORS 29)
+
+| what | old | new | the test that holds it |
+|---|---|---|---|
+| the first-paint closure, by `src/lib/seo.js` alone (this seat's estimate, minified as the build does, no build run) | raw 5,466, gzip 2,355, Brotli 1,993 | raw 5,759 (+293), gzip 2,405 (+50), Brotli 2,038 (+45) | `tests/build/vendorPdfLazy.test.js`, its first-paint budgets, on a fresh build of the joined tree (VERIFY_DIST) |
+
+## CLOSE (DOORS 29)
+
+DOORS 29 CLOSES WHOLE, its start file's order done: step 1 (the base); (j) row 5, the three search lines (arm
+`b8b13cde7d`, cure `97119ea27006`); (g) U1, the About paragraph's mark (arm `b3c3489247`, cure `2162620f8ec5`); a
+first close (`557d4cc0852f`); then the chair's ruling of 00:58 UTC, row 5's server sentence (arm `483d46ec6c`, its cure
+in this close's commit); this close, amended. Plants 42 to 48 each red, each file equal after. Nothing taken again; no golden, no stored figure, no stored
+setting, no test skipped or weakened.
+
+THE LANE'S STANDING REDS AT THIS TIP, all the base's, none cured, none added (DOORS 28's eight, taken as named and not
+run again but where this seat's runs read them): `proseNumerics`; `playerFilesAtRest` (f); `sourceCitationIntegrity.walker`
+ARM 2; `phoneChromeFloor.census`; `accountImportSlice` "non-premium skips campaigns with a notice";
+`safetyReaderBytes`; `doorSites.walker` (DefenseTab.jsx and DefenseSecurity.jsx with no row; read again here, still
+exactly those two; JOIN CURES 3's lane carries their rows); `presumedThings.walker` ARM 1's two cases (DefenseTab.jsx's
+famine clause and its banked row; read again here, unchanged). `tests/ui/safetyReaderBytes.test.jsx` pins none of the
+surfaces this seat changed (a page's head, the About page are no town's reader page).
+
+FOR THE JOINER. The join merged this lane at `bda96c8b2d84`. Since then, DOORS 28 and DOORS 29 changed, outside
+`docs/`: `src/pdf/variants.js`; `src/components/gallery/galleryUtils.js`; `src/components/gallery/GallerySidebar.jsx`;
+`src/lib/gallery.js`; `src/lib/pricingMoments.js`; `src/lib/seo.js`; `src/components/howto/AboutManifesto.jsx`;
+`api/_metaShell.js`;
+`tests/helpers/doorSites/works.js` (five rows); `tests/lib/gallery.test.js`;
+`tests/components/doorsGuideAboutManifesto.test.jsx`; and six new arms (`doorsCuresExportPicker`,
+`doorsCuresGalleryFilters`, `doorsCuresPricingMoments`, `doorsCuresSearchLines`, `doorsCuresAboutCausal`, each
+`tests/...` by its name). MEASURED with `git merge-tree` against each seated lane's tip between 00:52 and 00:56 UTC (fetched by name):
+
+| lane | files this lane also changes | the merge | how to resolve |
+|---|---|---|---|
+| `lane/join-cures-3-2026-12-13` at `1fe1457400ff` | `tests/helpers/doorSites/works.js` | CONFLICT: both add rows at the table's end | keep every row of both sides, each once (its two rows, DefenseTab.jsx and DefenseSecurity.jsx; this lane's five); the order of rows does not matter to the walker |
+| `lane/plain-build-2026-12-13` at `68828496affd` | `tests/helpers/doorSites/works.js` (it re-words the `sectionHelp.js` row) | clean | take its row as it stands |
+| `lane/server-veil-2026-12-06` at `213be6d7a010` | `src/lib/gallery.js`, `tests/lib/gallery.test.js` | clean (other hunks: the veil's at the sanitizer and one import; this lane's at the filters' query and the door double) | keep both |
+| `lane/fifth-join-2026-12-13` at `d3cb5a140760`, and the engine-cure, engine-step, staple, people voices, plain surface, sign-in and tabs lanes | none | clean | |
+
+PLAIN BUILD 2 also moves the `institutions` pill of `src/copy/sectionHelp.js` (N-103 point 2 (a)), a file DOORS 26
+changed for row 8 and already in the join: not this lane's since the join's merge.
+
+FOR THE OWNER: EVERY SENTENCE THAT MOVED ON THIS LANE SINCE DOORS 27's CLOSE, in a person's words. Each holds while its
+door is closed; when the door opens, the old returns.
+
+| where a person meets it | old | new |
+|---|---|---|
+| a saved town's Export sheet: the Campaign State card's line, and its tip | "The living-world snapshot: state, the war front & pantheon, and the timeline." | "The snapshot: state and the timeline." |
+| the Gallery's filters, Surface | the switches "Importable", "Has patron deity", "Has image", "Has comments", "Curated only", "Featured only" | the same without "Has patron deity" |
+| the card after a free account's third save | "Wanderer caps at 3 saves. Cartographer unlocks unlimited saves, the neighbour network, and full export." | "Wanderer caps at 3 saves. Cartographer unlocks unlimited saves and full export." |
+| the card after a town is first made canon | "Cartographer adds editing after generation, the living realm, and unlimited export. Everything else works the same on the free tier." | "Cartographer adds editing after generation and unlimited export. Everything else works the same on the free tier." |
+| a search result or link preview for the Guide | "How to use SettlementForge, from a first town to the living world, with a reference and the common questions." | "How to use SettlementForge from a first town on, with a reference and the common questions." |
+| a search result or link preview for the Gallery, as the app sets it | "Browse settlements and realms shared by the SettlementForge community." | "Browse settlements shared by the SettlementForge community." |
+| a link's preview of the Gallery, as the server gives it | "Browse living settlements and realms shared by the SettlementForge community." | "Browse settlements shared by the SettlementForge community." |
+| every page without its own line, and the site's description that search engines read on every page | "Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running." | "Living tabletop-RPG settlements with economies, factions, NPCs and history." |
+| the About page, the paragraph "The causal variables" (ending "That loop is why the war layer ends its own wars.") | no mark | the same words, then "Under development" in gold italic |
+
+RESUME PLAN (for a successor, alone): the start file's order is done. NAMED, NOT BUILT, unless the chair rules
+otherwise: (d) U5, (h) row 4, (e) row 7, (f) row 9 (N-101 point 5: it stays named), the pictures. The server's
+Gallery sentence is built (the chair's ruling of 00:58 UTC). A successor builds only a unit the chair names, from this
+tip.
+
+DOORS 29 BUILT, its tip the commit that carries this section; closed by `date -u` 01:06 UTC on 2026-12-14 (a first close at 00:57 UTC, before the chair's ruling of 00:58 reached this seat). No pull
+request.

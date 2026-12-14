@@ -249,17 +249,22 @@ describe('the register', () => {
 
 /** E13d-2: the four homes the skipped sentences are derived from (the guard does not read them as pools). */
 const SKIP_HOMES = new Set(['data/faceHonorifics.js', 'data/institutionalCatalog.js', 'generators/people/mintTitles.js', 'copy/sectionHelp.js']);
+/** The look's frozen sample towns (JOIN CURES 2, at the fifth join): records the sample bench froze from a birth
+ *  (the tools of tests/design/organic*Towns.test.jsx write them), read whole by the sample pages
+ *  as a record and never drawn from as a pool; their titles and captions are the record's own fields. */
+const FROZEN_RECORDS = 'components/organic/samples/towns/';
 /**
  * E13d-2: read ONE source file's literals by its syntax tree. `rel` is the path under src/. Every string literal, template
  * (its expressions as `{…}`), JSX text and JSON value is cut by the door's `sentencesOf` after the door's digit mask; an
- * object key is not a line; an array whose every element is a role title is a title table. Style sheets hold no pool.
+ * object key is not a line; an array whose every element is a role title is a title table. Style sheets hold no pool, and
+ * neither does a PNG image (the frame's ribbon, at the fifth join; JOIN CURES 2): it holds no text a page prints.
  * @param {string} rel @param {string} src @param {Set<string>} skip @param {Set<string>} titles
  */
 function scanSource(rel, src, skip, titles) {
   /** @type {{ hits: string[], unread: string[], literals: number, titleTables: number }} */
   const out = { hits: [], unread: [], literals: 0, titleTables: 0 };
   const check = (/** @type {string} */ text, /** @type {string} */ at) => { out.literals++; for (const x of sentencesOf(String(text).replace(/\d+/g, '0'))) if (skip.has(x)) out.hits.push(`${rel}${at}: ${x}`); };
-  if (/\.css$/.test(rel)) return out;
+  if (/\.(css|png)$/.test(rel)) return out;
   if (/\.json$/.test(rel)) {
     let v; try { v = JSON.parse(src); } catch (e) { out.unread.push(`${rel}: ${String(e)}`); return out; }
     const walkJson = (/** @type {unknown} */ x) => { if (typeof x === 'string') check(x, ''); else if (Array.isArray(x)) x.forEach(walkJson); else if (x && typeof x === 'object') Object.values(x).forEach(walkJson); };
@@ -299,7 +304,7 @@ function scanSourceTree(skip, titles) {
       const full = join(d, e.name);
       if (e.isDirectory()) { walkDir(full); continue; }
       const rel = relative(root, full).split(sep).join('/');
-      if (SKIP_HOMES.has(rel)) continue;
+      if (SKIP_HOMES.has(rel) || rel.startsWith(FROZEN_RECORDS)) continue;
       out.files++;
       const r = scanSource(rel, readFileSync(full, 'utf8'), skip, titles);
       out.hits.push(...r.hits); out.unread.push(...r.unread); out.literals += r.literals;

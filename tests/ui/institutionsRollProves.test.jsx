@@ -531,7 +531,9 @@ describe('(e) EVERY NAME A LINK: a link to a house lands on that house\'s own en
   });
   test('the roll reads no width: the same tree at every width (no width read in the roll or its view)', () => {
     for (const f of ['src/components/organic/proving/InstitutionsRoll.jsx', 'src/components/organic/proving/institutionsView.js']) {
-      expect(readFileSync(join(ROOT, f), 'utf8'), f).not.toMatch(/useIsMobile|matchMedia|innerWidth/);
+      const src = readFileSync(join(ROOT, f), 'utf8');
+      expect(src, f).toMatch(/^export /m);
+      expect(src, f).not.toMatch(/useIsMobile|matchMedia|innerWidth/); // anchored: the line above proves src is the module, which exports
     }
   });
 });

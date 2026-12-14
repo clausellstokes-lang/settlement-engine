@@ -345,6 +345,7 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
       "import '../../styles/organicDevices.css';",
       "import './dossierBar.css';",
     ]);
+    // anchored: the import list above, read whole, proves code is the bar's module
     expect(code).not.toMatch(/\buse[A-Z]\w*\(|useStore|store\//);
   });
   test('(2) THE AUDIENCE, by the live expressions over the same props, character for character, never by a prop of the part\'s own', async () => {
@@ -378,16 +379,23 @@ describe('THE BAR, LIVE: (3)(4) the words, the figures, every attribute and the 
     await loadGenerationLawPayloads();
     for (const t of FIXTURE_TOWNS) towns[t.settType] = born(t.settType, t.seed);
   }, 600000);
-  test.each(FIXTURE_TOWNS.map((t) => t.settType))('the %s: every visitor\'s state, every face, no fault outside the pending list', async (town) => {
-    const { faults, seen } = await tableFaults(towns[town]);
-    expect(faults).toEqual([]);
-    expect([...seen.states]).toEqual(VISITOR_STATES); // every visitor's state of the table was run
-    expect(seen.hidden, 'faces whose host prints the town\'s name: the bar prints none').toBeGreaterThan(0);
-    expect(seen.printed, 'the campaign\'s face, whose host prints no title: the bar prints the name').toBeGreaterThan(0);
-    const owner = (await pagesOf(towns[town], { vi, states: [FACE_STATES[0].name] }));
-    expect(owner.map((p) => p.players)).toEqual([false]);
-    expect(await ownerFaults(owner[0].record), 'the owner\'s page').toEqual([]);
-  }, 600000);
+  test('each fixture town, the city and the thorp: every visitor\'s state, every face, no fault outside the pending list', async () => {
+    const failures = [];
+    // seed-loop: collected (each row's failure is caught and the whole list asserted once below; the park-debt arm, JOIN CURES 2)
+    for (const town of FIXTURE_TOWNS.map((t) => t.settType)) {
+      try {
+        const { faults, seen } = await tableFaults(towns[town]);
+        expect(faults).toEqual([]);
+        expect([...seen.states]).toEqual(VISITOR_STATES); // every visitor's state of the table was run
+        expect(seen.hidden, 'faces whose host prints the town\'s name: the bar prints none').toBeGreaterThan(0);
+        expect(seen.printed, 'the campaign\'s face, whose host prints no title: the bar prints the name').toBeGreaterThan(0);
+        const owner = (await pagesOf(towns[town], { vi, states: [FACE_STATES[0].name] }));
+        expect(owner.map((p) => p.players)).toEqual([false]);
+        expect(await ownerFaults(owner[0].record), 'the owner\'s page').toEqual([]);
+      } catch (e) { failures.push(`${town}: ${e?.message ?? e}`); } finally { cleanup(); }
+    }
+    expect(failures).toEqual([]);
+  }, 600000 * FIXTURE_TOWNS.length);
 });
 
 describe('THE BAR, LIVE: (5) the hand-built cases, each through every visitor\'s state', () => {
@@ -430,6 +438,7 @@ describe('THE BAR, LIVE: (5) the hand-built cases, each through every visitor\'s
     }
     // THE NAME WRAPS: the sheet lets it break anywhere and never cuts it (how it lays out at 390 is the lane's STATE's measure)
     expect(block('.lk-db__name')).toMatch(/overflow-wrap: anywhere;/);
+    // anchored: the line above proves rules holds the name's own rule
     expect(rules).not.toMatch(/text-overflow|line-clamp|white-space: nowrap/);
   }, 900000);
 });
@@ -544,6 +553,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
       }
     }
     // a plain rule of the part's sheet, inside the bar alone; the primitive is not edited and keeps its pencil elsewhere
+    // anchored: the next line proves rules holds the pencil's rule inside the name
     expect(rules).not.toMatch(/!important/);
     expect(block('.lk-db__name .editable-pencil'), 'the rule, inside the name').toBeTruthy();
     const primitive = read('src/components/primitives/EditableInline.jsx');
@@ -561,6 +571,7 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
     const trigger = mine.querySelector('[role="button"]');
     expect(trigger.getAttribute('aria-label')).toBe('Edit settlement name');
     // the type is the name's own: the primitive's trigger declares none of its own
+    // anchored: the line above proves trigger is the name's edit control
     expect(trigger.getAttribute('style')).not.toMatch(/(^|;\s*)(font[\w-]*|color|line-height|letter-spacing|text-transform|text-decoration[\w-]*)\s*:/);
     // the primitive's one mark, its pencil, is not drawn in the bar and takes no room (the arm above, in every state); the
     // primitive's transparent underline at rest stays, 1 px under the name (LOOK FRAME 5's STATE, unit C2 (i))
@@ -572,19 +583,26 @@ describe('THE BAR, LIVE: (5) THE OWNER\'S FACE, the kinds the fixture towns do n
 });
 
 describe('THE BAR, LIVE: (4) THE CORPUS, sixty births, every visitor\'s state and the owner\'s page', () => {
-  test.each(CORPUS_SIZES)('ten %s births: no fault outside the pending list', async (size) => {
-    await loadGenerationLawPayloads();
-    const all = [];
-    const t0 = Date.now();
-    for (let i = 0; i < CORPUS_PER_SIZE; i++) {
-      const seed = `f2-ledger-${size}-${i}`;
-      const T = born(size, seed);
-      const { faults } = await tableFaults(T);
-      all.push(...faults.map((f) => `${seed}: ${f}`), ...(await ownerFaults(T)).map((f) => `${seed}: the owner's page: ${f}`));
+  test('ten births of each size: no fault outside the pending list', async () => {
+    const failures = [];
+    // seed-loop: collected (each row's failure is caught and the whole list asserted once below; the park-debt arm, JOIN CURES 2)
+    for (const size of CORPUS_SIZES) {
+      try {
+        await loadGenerationLawPayloads();
+        const all = [];
+        const t0 = Date.now();
+        for (let i = 0; i < CORPUS_PER_SIZE; i++) {
+          const seed = `f2-ledger-${size}-${i}`;
+          const T = born(size, seed);
+          const { faults } = await tableFaults(T);
+          all.push(...faults.map((f) => `${seed}: ${f}`), ...(await ownerFaults(T)).map((f) => `${seed}: the owner's page: ${f}`));
+        }
+        console.log(`BAR CORPUS ${size}: ${CORPUS_PER_SIZE} births in ${Math.round((Date.now() - t0) / 1000)} s`);
+        expect(all).toEqual([]);
+      } catch (e) { failures.push(`${size}: ${e?.message ?? e}`); } finally { cleanup(); }
     }
-    console.log(`BAR CORPUS ${size}: ${CORPUS_PER_SIZE} births in ${Math.round((Date.now() - t0) / 1000)} s`);
-    expect(all).toEqual([]);
-  }, 900000);
+    expect(failures).toEqual([]);
+  }, 900000 * CORPUS_SIZES.length);
 });
 
 describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
@@ -601,7 +619,9 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     }
     // anchored: the four tones are asserted above; no other colour is written in the sheet
     expect(rules.match(/#[0-9a-f]{3,8}\b/gi)).toHaveLength(4);
+    // anchored: the line above proves rules holds the four tones of the bar's sheet
     expect(rules).not.toMatch(/rgba?\(|hsl|border-radius: (?!0)|box-shadow|::before|::after|url\(/i);
+    // anchored: the four tones asserted above prove rules is the bar's sheet
     expect(rules).not.toMatch(/lk-rail|lk-bar\b|lk-f3|lk-sl/);
   });
   test('MOUNTED BY NOTHING: no file of the app imports the part or its sheet, and the part imports no sample', () => {
@@ -612,6 +632,7 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
       .filter((p) => /DossierBar(\.jsx)?['"]|dossierBar\.css/.test(readFileSync(p, 'utf-8')));
     expect(users).toEqual([]);
     expect(SOURCE.length).toBeGreaterThan(0);
+    // anchored: the line above proves SOURCE, of which code is the stripped text, is built
     expect(code).not.toMatch(/samples\/|LookRail|lk-rail/);
   });
   test('(9) THE SAMPLE PAGES OF THE READ-ONLY BAR are minted as the app would mount the part: each page\'s bar is the part\'s markup for its town and its host\'s title', async () => {
@@ -656,6 +677,7 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     // the draft's bar is the wizard's toolbar, not the part's
     const draft = LOOK_SAMPLES.find((x) => x.id === 'look-frame-rail-draft-city');
     expect(parse(renderToStaticMarkup(draft.render())).querySelectorAll('.lk-db').length).toBe(0);
-    expect(draft.stylesheet).not.toContain(SHEET_PATH);
+    expect(draft.stylesheet.length, 'the draft names its sheets').toBeGreaterThan(0);
+    expect(draft.stylesheet).not.toContain(SHEET_PATH); // anchored: the line above proves the subject is there to be searched
   });
 });

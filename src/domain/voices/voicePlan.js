@@ -81,6 +81,8 @@ import { fnv1a32, mix32, rankRendezvous } from '../../kernel/proseHash.js';
 export const TEMPERS = Object.freeze(['welcoming', 'transactional', 'cautious', 'dismissive']);
 /** A person with no stored disposition speaks this version (`npcData.js :: dealingLineFor`'s own fallback). */
 export const DEFAULT_TEMPER = 'transactional';
+/** Missing home: one voice a page at most (N-95 point 2 (e)). */
+export const MISSING_HOME_POOL = 'person.roots-missing-home';
 /** The one audience that hears quotes (ruling 12). */
 export const OWNER_AUDIENCE = 'owner';
 
@@ -372,18 +374,31 @@ function composePlan(s, options) {
    */
   const domainOf = (card, npc, tier0) => {
     const temper = temperOf(npc);
-    const lines = /** @type {VoiceLine[]} */ (card.pools.flatMap((p) => /** @type {Record<string, unknown>} */ (SAID_LINES)[p] || []));
-    return lines.flatMap((l) => {
+    // PEOPLE VOICES 1: a person's card reads its GROUNDS, each a pool with its own fill (its trade's pools the first); every
+    // other card its pools, as before
+    const sources = card.grounds ? card.grounds.map((g) => ({ pool: g.pool, ground: g.ground, tie: g.tie, fill: { ...card.fill, ...g.fill } }))
+      : card.pools.map((p) => ({ pool: p, ground: '', tie: null, fill: card.fill }));
+    return sources.flatMap((src) => /** @type {VoiceLine[]} */ (/** @type {Record<string, unknown>} */ (SAID_LINES)[src.pool] || []).flatMap((l) => {
       if (!speakerAdmits(l.speaker || [], npc, card, ctx, tier0)) return [];
       const v = l.versions[temper];
       // a version answered nowhere is out; a card-level word must hold for this card (ruling G1-1 (2)); a speaker never
       // speaks out of temper: another LINE is taken
       if (l.ineligible || v.ineligible || !cardAdmits(v, card)) return [];
-      const text = filled(v.text, card.fill);
-      if (text === null) return [];
-      return [{ id: str(l.id), text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [] }];
-    });
+      const raw = filled(v.text, src.fill);
+      if (raw === null) return [];
+      // a person ground's line may open on a power's slot, which prints its article in lower case: the head takes a capital
+      const text = card.grounds ? raw.charAt(0).toUpperCase() + raw.slice(1) : raw;
+      return [{ id: str(l.id), text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [], ground: src.ground, tie: src.tie, pool: src.pool }];
+    }));
   };
+  // THE PAGE'S GROUNDS (N-78 point 1 (d), N-82 point 1 (d)): the grounds the person cards have spoken on, the ties spoken of
+  // (ONE SIDE OF A TIE SPEAKS OF IT ON A PAGE: N-77 point 3 (f)), and whether missing home has been said (one voice a page
+  // at most: N-95 point 2 (e))
+  /** @type {Set<string>} */ const pageGrounds = new Set();
+  /** @type {Set<string>} */ const pageTies = new Set();
+  let homeSaid = false;
+  /** @param {{ tie: string | null, pool: string }} d @returns {boolean} the entry may not be said on this page at all */
+  const barred = (d) => (!!d.tie && pageTies.has(d.tie)) || (d.pool === MISSING_HOME_POOL && homeSaid);
   /** @type {FactsLike | undefined} */ let factsNow;
   /**
    * THE CHAIR'S RULING V-6 (19:59 UTC): whether the card holds at least one line this person could say, the record's needs,
@@ -393,7 +408,7 @@ function composePlan(s, options) {
    * @param {VoiceCard} card @param {Record<string, unknown>} npc @param {boolean} tier0
    */
   const couldSay = (card, npc, tier0) => {
-    const domain = domainOf(card, npc, tier0).filter((d) => !taken.has(d.id));
+    const domain = domainOf(card, npc, tier0).filter((d) => !taken.has(d.id) && !barred(d));
     if (!domain.length) return false;
     // the door's own reading of the facts object (`drawDeclared.js` casts it so): factsOf's record is the FactsLike it asks
     if (factsNow === undefined) factsNow = /** @type {FactsLike} */ (/** @type {unknown} */ (facts()));
@@ -403,10 +418,27 @@ function composePlan(s, options) {
 
   /** @param {VoiceCard} card @param {Record<string, unknown>} npc @param {boolean} tier0 @returns {Quote | null} */
   const chooseLine = (card, npc, tier0) => {
-    const domain = domainOf(card, npc, tier0);
+    let domain = domainOf(card, npc, tier0).filter((d) => !barred(d));
     if (!domain.length) return null;
+    if (card.grounds) {
+      // A PERSON'S CARD PICKS ONE GROUND: of the grounds holding a free line the door admits, first those no card of the page
+      // has spoken on, ranked on the town's key and the card's id; then the line is drawn from that ground alone
+      if (factsNow === undefined) factsNow = /** @type {FactsLike} */ (/** @type {unknown} */ (facts()));
+      const now = factsNow;
+      const open = domain.filter((d) => !taken.has(d.id) && declarationAdmits(declarationOf(d), now).admitted);
+      const grounds = [...new Set(open.map((d) => d.ground))];
+      const fresh = grounds.filter((g) => !pageGrounds.has(g));
+      const ranked = rankRendezvous(fresh.length ? fresh : grounds, `${identity}::voices.ground::${card.kind}:${card.id}`, (g) => g);
+      if (ranked.length) domain = domain.filter((d) => d.ground === ranked[0]);
+    }
     const drawn = drawDeclared(domain, { rankKey: `${identity}::voices.line::${card.kind}:${card.id}`, key: `${identity}::voices.line::${card.kind}:${card.id}`, taken, facts, poolId: 'voices.said', surface: 'voices' });
     if (!drawn.line) return null;
+    if (card.grounds) {
+      const d = /** @type {{ ground: string, tie: string | null, pool: string }} */ (/** @type {unknown} */ (drawn.line));
+      pageGrounds.add(d.ground);
+      if (d.tie) pageTies.add(d.tie);
+      if (d.pool === MISSING_HOME_POOL) homeSaid = true;
+    }
     return { kind: card.kind, id: card.id, tab: card.tab, lineId: drawn.line.id, text: /** @type {string} */ (drawn.text), speaker: speakerOf(npc), liar: null };
   };
 
@@ -477,3 +509,4 @@ function composePlan(s, options) {
   return { quotes, outcome, speakers, order, cards };
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+export { rootsLineOf } from './roots.js'; // PEOPLE VOICES 1 (N-96 point 2): the card's roots line rides the quote's own lazy import; at the end of the file, so no cited line moves

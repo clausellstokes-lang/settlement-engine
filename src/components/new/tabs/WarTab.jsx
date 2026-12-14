@@ -589,7 +589,7 @@ export default function WarTab({ settlement, saveId = null, playerView = false, 
   const sid = saveId != null ? String(saveId)
     : (settlement?.id != null ? String(settlement.id) : null);
 
-  const campaigns = useStore(s => s.campaigns);
+  const campaigns = useStore(s => (playerView || publicDossier ? null : s.campaigns)); // N-16: a reader's page reads no campaign of the store's
   const savedSettlements = useStore(s => s.savedSettlements);
   // The DM truth reveal (the includeGroundTruth convention, RumorsTab verbatim): the VIEW
   // and the DATA, never the tier — never on the player view, never on a public/shared dossier.

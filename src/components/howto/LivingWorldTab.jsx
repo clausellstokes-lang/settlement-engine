@@ -19,6 +19,8 @@ import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE } from '../../config/tierFact
 import { TIERS } from '../../config/pricing.js';
 import Button from '../primitives/Button.jsx';
 import { navigate } from '../../hooks/useRoute.js';
+import { useStore } from '../../store/index.js';
+import { SIGNIN_ADDRESS_MODE } from '../../lib/routes.js';
 import { doorClosed, DOOR } from '../../lib/underDevelopment.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
@@ -47,6 +49,11 @@ function ValueLadder() {
   // can climb it. Kept ghost/low-emphasis so the three rungs don't become three
   // co-equal primaries.
   const ctaTargetFor = { tries: 'generate', saves: 'register', simulates: 'realm' };
+  // The free-account rung opens the sign-in pop-up over the Guide in create account, the form its address shows
+  // (SITE-PAGE SIGNIN 15, P7 G14); the other rungs travel as before.
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
+  // A signed-in person's press travels as it did before (E-32 (ii)): the pop-up is for a person with no account.
+  const signedIn = useStore(s => (s.auth?.tier || 'anon') !== 'anon');
   return (
     <section className="guide-block">
       <h2>{t('valueLadder.heading')}</h2>
@@ -62,7 +69,7 @@ function ValueLadder() {
           {/* A rung that leads only into the closed Realm keeps its words and loses its button. */}
           {!(ctaTargetFor[key] === 'realm' && doorClosed(DOOR.REALM)) && (
             <div>
-              <Button variant="ghost" size="sm" onClick={() => navigate(ctaTargetFor[key])}>
+              <Button variant="ghost" size="sm" onClick={() => (ctaTargetFor[key] === 'register' && !signedIn ? setAuthModalOpen(true, SIGNIN_ADDRESS_MODE.register) : navigate(ctaTargetFor[key]))}>
                 {t(`valueLadder.rungs.${key}.cta`)}
               </Button>
             </div>

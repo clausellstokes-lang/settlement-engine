@@ -7,8 +7,9 @@
  * Contract under test:
  *  1. AuthModal scroll-bounds on mobile — the dialog gets a maxHeight and the
  *     form body scrolls (overflowY:auto), so the tall sign-up form can't clip
- *     off a short iPhone viewport. On desktop the dialog is byte-identical:
- *     no maxHeight, no scroll override, the natural-height card.
+ *     off a short iPhone viewport. Since SITE-PAGE SIGNIN 10 step 1 (2026-12-09)
+ *     the desktop dialog is bounded the same way: a short desk window hid its
+ *     lowest controls (10 of 12 reachable at 1440 x 600).
  *  2. The raw segmented Sign In / Create Account tab strip — which can't be the
  *     Button primitive and so misses its mobile 44px floor — gets minHeight:44
  *     on mobile and stays at its dense desktop height otherwise.
@@ -39,8 +40,8 @@ function installMatchMedia(initialMatches) {
 }
 
 // A minimal store stub: AuthPanel reads a handful of actions; none fire here.
-// `auth` is read by the full-page routes (SignInPage / RegisterPage), which
-// redirect once a session exists — 'anon' keeps them on the form.
+// `auth` was read by the full-page routes (gone since SITE-PAGE SIGNIN 14's P6);
+// 'anon' is kept as the signed-out reader the pop-up is drawn for.
 const storeState = {
   auth: { tier: 'anon', loading: false },
   authSignUp: vi.fn(),
@@ -93,21 +94,23 @@ async function loadPanel() {
 // token to AuthPageShell's `subtitle`, so /signin and /register each printed the
 // sentence twice, one line apart, under the card header. The panel keeps it (the
 // modal reads the same key from the same writer); the pages dropped their copy.
-describe('the full-page auth routes render the shared subtitle exactly once', () => {
+// Since SITE-PAGE SIGNIN 12's step 3 /signin and /register open the pop-up over the landing, and since SIGNIN 14's P6
+// their pages are gone: the subtitle is read in the pop-up opened at each address, where a visitor now meets it.
+describe('the sign-in addresses render the shared subtitle exactly once', () => {
   // One parameterless test looping over the rows in its body, never `test.each`:
   // the lighting census's each/for park debt is shrink-only and a new `each` call
   // raises it (tests/lint/sovereigntyLightingContract.walker.test.js).
   test('/signin and /register each print their subtitle once', async () => {
     const routes = [
-      ['../../src/components/auth/SignInPage.jsx', 'auth.signinSubtitle', undefined],
-      ['../../src/components/auth/RegisterPage.jsx', 'auth.signupSubtitle', { tier: 'Wanderer' }],
+      ['signin', 'auth.signinSubtitle', undefined],
+      ['register', 'auth.signupSubtitle', { tier: 'Wanderer' }],
     ];
-    for (const [modulePath, key, vars] of routes) {
+    for (const [address, key, vars] of routes) {
       installMatchMedia(false);
       vi.resetModules();
       const { t: copy } = await import('../../src/copy/index.js');
-      const RoutePage = (await import(modulePath)).default;
-      const { unmount } = render(<RoutePage />);
+      const AuthModal = (await import('../../src/components/AuthModal.jsx')).default;
+      const { unmount } = render(<AuthModal onClose={() => {}} address={address} />);
 
       const sentence = copy(key, vars);
       // Control: the sentence is real copy and the page rendered it at all. Without
@@ -147,18 +150,19 @@ describe('AuthModal — mobile scroll-bound', () => {
     expect(body).toBeTruthy();
   });
 
-  test('desktop: the dialog has no maxHeight and no scroll override (byte-identical)', async () => {
+  test('desktop: the dialog is bounded and its body scrolls, as on mobile (SITE-PAGE SIGNIN 10 step 1)', async () => {
     installMatchMedia(false);
     const AuthModal = await loadModal();
     render(<AuthModal onClose={() => {}} isMobile={false} />);
 
     const dialog = screen.getByRole('dialog');
-    expect(dialog.style.maxHeight).toBe('');
-    expect(dialog.style.flexDirection).toBe('');
+    expect(dialog.style.maxHeight).toBe('90dvh');
+    expect(dialog.style.flexDirection).toBe('column');
 
     const scroller = Array.from(dialog.querySelectorAll('div'))
       .find((el) => el.style.overflowY === 'auto');
-    expect(scroller).toBeUndefined();
+    expect(scroller).toBeTruthy();
+    expect(scroller.style.minHeight).toBe('0px');
   });
 });
 

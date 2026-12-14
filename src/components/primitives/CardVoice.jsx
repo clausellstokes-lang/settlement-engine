@@ -91,3 +91,26 @@ export default function CardVoice({ settlement: own = null, kind, id, dm = true,
     </div>
   );
 }
+
+/**
+ * A PERSON'S ROOTS, ONE SHORT LINE ON THE CARD'S FACE (N-96 point 2; PEOPLE VOICES 1): the page's plain voice, not a quote,
+ * from the one fact the voices read (`domain/voices/roots.js :: rootsLineOf`), so the line and a quote never tell two
+ * stories. ON THE OWNER'S PAGE ALONE, by the same audience as the quote: a reader's page prints nothing (ruling 12; N-96
+ * point 2 (e)), and the line rides the quote's own lazy import, so the first paint carries nothing more.
+ * @param {{ settlement?: any, npc: Record<string, unknown> | null | undefined, inset?: number | string }} props
+ */
+export function CardRoots({ settlement: own = null, npc, inset = 0 }) {
+  const { audience, settlement: given = null } = useContext(VoicesAudienceContext);
+  const settlement = own || given;
+  const owner = audience === 'owner' && !!settlement && !!npc;
+  const mod = useVoicesModule(owner);
+  const mobile = useIsMobile();
+  if (!owner || !mod) return null;
+  const line = mod.rootsLineOf(settlement, npc);
+  if (!line) return null;
+  return (
+    <div data-testid="card-roots" style={{ marginTop: 4, paddingLeft: inset, fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3, lineHeight: 1.4 }}>
+      {line}
+    </div>
+  );
+}
