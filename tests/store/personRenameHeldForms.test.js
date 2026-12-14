@@ -22,12 +22,28 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 const SAVE = 'save-k12-s2';
 const NEW = 'Odalric Venn';
 const V_CONFIG = Object.freeze({ settType: 'village', population: 1500, tradeRouteAccess: 'random_trade', culture: 'random_culture', contentProfile: 'grounded', contentBoundaries: null, settlementAgeMode: 'auto', settlementAgeYears: 0, monsterThreat: 'random_threat', priorityEconomy: 50, priorityMilitary: 50, priorityMagic: 50, priorityReligion: 50, priorityCriminal: 50, magicExists: true, nearbyResourcesRandom: true, nearbyResources: null, nearbyResourcesDepleted: [], nearbyResourcesState: {}, selectedStresses: [], selectedStressesRandom: true, customName: '', customInstitutions: [], customResources: [], customTradeRoutes: [], powerDynamicsConfig: null, defenseScenarioConfig: null, _randomizePriorities: true });
+/**
+ * C dp-city-15 AS SAVED BEFORE THE GREEK-INSPIRED ROW (2026-12-14, NAME FORMS B 4, as N-137 point 3 (a) and N-141 point 4 (e) (1)
+ * rule a premise no birth holds any more: the record's source moves, the assertions are unchanged, as `savedBeforeNorseM98` and
+ * `savedBeforeLatinCity5` on the other lane). The row draws no whole name twice in a town, so no namesake holds the college
+ * master's base; a town saved before the row (the birth at `84dbb4445888`) holds the five cards' names, the three ties' lines
+ * and the prominent tie below (the same ids, types and ends).
+ * @param {any} t @returns {any}
+ */
+function savedBeforeGreekCity15(t) {
+  const named = {npc_elder_grove_council: "Archestrate Angelos",npc_brickmaker: "Meletos Nikerites (the brickmaker)",npc_bardic_college: "Meletos Nikerites (the college master)",npc_chandler: "Dexileos Protostrator",npc_veiled_22005557756c7cb1: "Phila Iasites"};
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
+  const lines = {tie_npc_brickmaker: {description: "Meletos Nikerites (the brickmaker) married into Archestrate Angelos's family. Archestrate Angelos opposed the match and still calls Meletos Nikerites (the brickmaker) by surname.",tension: "Meletos Nikerites the brickmaker's child wants to marry into Archestrate Angelos's household. Neither parent has given an answer.",npc1Name: "Meletos Nikerites (the brickmaker)",npc2Name: "Archestrate Angelos",proseVariant: 3},tie_npc_bardic_college: {description: "Phila Iasites bought up Meletos Nikerites the college master's debts when the lenders would wait no longer. Now Meletos Nikerites (the college master) pays in information every week, and the sum never seems to fall.",tension: "Phila Iasites has asked for a favour worth more than the whole debt. Meletos Nikerites (the college master) has asked what happens if the answer is no.",npc1Name: "Meletos Nikerites (the college master)",npc2Name: "Phila Iasites",proseVariant: 1},tie_npc_chandler: {description: "Dexileos Protostrator borrowed Meletos Nikerites the college master's good name to win a post. Meletos Nikerites (the college master) has never asked for it back.",tension: "Meletos Nikerites (the college master) has begun to count the debt Dexileos Protostrator owes among the college master's assets, and has had it written down before witnesses.",npc1Name: "Dexileos Protostrator",npc2Name: "Meletos Nikerites (the college master)",proseVariant: 7}};
+  for (const r of t.relationships) if (r.id in lines) Object.assign(r, lines[/** @type {keyof typeof lines} */ (r.id)]);
+  t.prominentRelationship = {npc1: "Dexileos Protostrator",npc2: "Meletos Nikerites (the college master)",type: "Outstanding Debt",phrasing: "Dexileos Protostrator and Meletos Nikerites (the college master) are tied by a debt not yet paid. Meletos Nikerites (the college master) has begun to count the debt Dexileos Protostrator owes among the college master's assets, and has had it written down before witnesses.",full: "Dexileos Protostrator borrowed Meletos Nikerites the college master's good name to win a post. Meletos Nikerites (the college master) has never asked for it back.",tension: "Meletos Nikerites (the college master) has begun to count the debt Dexileos Protostrator owes among the college master's assets, and has had it written down before witnesses."};
+  return t;
+}
 /** @type {Record<string, any>} */ const born = {};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
   born.town297 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-297', customContent: {} }); // K12-S2's first case, re-keyed (FAITH-CURE D-4)
-  born.city15 = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-15', customContent: {} }); // K12-S5's exemption's witness (LINE-REDS)
+  born.city15 = savedBeforeGreekCity15(generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-15', customContent: {} })); // K12-S5's exemption's witness (LINE-REDS), as saved before the Greek-inspired row
   born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
   born.hamlet118 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-118', customContent: {} });
   born.hamlet8 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-8', customContent: {} });

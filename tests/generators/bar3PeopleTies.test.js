@@ -50,11 +50,16 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
   ['r2r-hamlet-42', "Ai Li has asked Rong Liu for a vote against the head shepherd's own interests."], // the voter is seated; NAMES-1 (CN2): the role
-  ['r2r-hamlet-26', 'Anastasia Borisov and Egor Petrov sit on opposite sides of most questions and vote together'], // one power in common
+  // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS B 2, signed by the seat under N-96, as N-127 point 2 (d) signed its
+  // siblings): under the Slavic-inspired name forms r2r-hamlet-26's pair draws another line; r2r-hamlet-58 is the lowest
+  // r2r-hamlet where the vote line prints, the pair seated in one power (was r2r-hamlet-26, Anastasia Borisov and Egor Petrov)
+  ['r2r-hamlet-58', 'Burmaa Jalayir and Ügedei Jalayir sit on opposite sides of most questions and vote together'], // one power in common
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS BUILD 8, SIGNED BY THE CHAIR, N-127 point 2 (d) on N-57 point 4 (a) (2)'s
   // ground): under the signed Greek-inspired lists the vote line no longer prints in r2r-hamlet-5; r2r-hamlet-21 is the lowest
   // r2r-hamlet where it prints, the pair seated in one power (was r2r-hamlet-5, Panteleimon Akropolites and Dionysios Chomatenos)
-  ['r2r-hamlet-21', 'Lubomír Borisov voted against Yordan Morozov on a small matter last week.'], // one power in common
+  // RE-PICKED AGAIN (2026-12-14, NAME FORMS B 2, signed by the seat under N-96): under the Slavic-inspired name forms the line
+  // no longer prints in r2r-hamlet-21; r2r-hamlet-25 is the lowest r2r-hamlet where it prints (was r2r-hamlet-21, Lubomír Borisov)
+  ['r2r-hamlet-25', 'Petrissa Rudolfs voted against Liutgar Krüger on a small matter last week.'], // one power in common
   // RE-PICKED BY THE PREMISE (the flip, 2026-11-23, CLOSE-5 F-SEAT, CLOSE-5's ruling: a PREMISE): r2r-town-14's mentor tie
   // draws its pool's #5 lit, so no trade line stands there; r2r-town-34 is the lowest r2r-town of 200 lit holding the case by
   // its own predicate (a mentor tie drawn at the trade line's index, #3 `sharedTrade`, on a pair whose trades are known and

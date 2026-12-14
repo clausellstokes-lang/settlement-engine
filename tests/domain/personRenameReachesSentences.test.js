@@ -82,8 +82,12 @@ beforeAll(async () => {
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS BUILD 9): under the Norse-inspired row (N-132 point 1) dp-thorp-87 prints no
   // "a hold on <surname> too" (its pair's tie draws another line), nor does any plan-C thorp of 0 to 599 (two print the line, each
   // with a pronoun); dp-metropolis-10 is the lowest plan-C metropolis whose line takes the surname as the later mention (was
-  // dp-thorp-87, Eirik Ragnarsson)
-  born.C_M10 = generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-10', customContent: {} }); // K12-S3
+  // dp-thorp-87, Eirik Ragnarsson). RE-PICKED BY THE PREMISE AGAIN (2026-12-14, NAME FORMS MEET 1, the second lane met, N-96 (a)
+  // and (b)): under the Slavic-inspired row dp-metropolis-10 prints the line no more; on the merged tree no plan-C metropolis or city
+  // of 0 to 199 of a wired row prints it with a surname; dp-city-71 is the lowest plan-C carrier of a culture no name forms' lane
+  // wires whose surname no other card bears (metropolis 80, 90, 100, 122 and city 31 are of rows the third and the fourth lanes
+  // wire, and would move at their meetings; in metropolis 146 two more cards bear "Qian") (was dp-metropolis-10, Boleslav Ilić)
+  born.C_C71 = generateSettlementPipeline(birthConfig({ settType: 'city' }), null, { seed: 'dp-city-71', customContent: {} }); // K12-S3
   born.V78 = savedBeforeD4V78(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'city' }), null, { seed: 'dp-city-78', customContent: {} })); // K12-S3 (a bracketed later possessive), as saved before D-4
   born.C_M98 = savedBeforeNorseM98(generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-98', customContent: {} })); // K12-S3 (a first mention in the stripped possessive), as saved before the Norse-inspired row
 }, HEAVY);
@@ -510,13 +514,13 @@ describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirtee
     applyNpcRenameToSettlement(rec, NEW, 'Megingoz Clemens');
     expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(rec0));
   });
-  it('C dp-metropolis-10: "... a hold on Ilić too." follows the rename to "... a hold on Venn too."; back byte for byte', () => {
-    const s = born.C_M10; const line = lineWith(s, 'a hold on Ilić too');
+  it('C dp-city-71: "... a hold on Chen too." follows the rename to "... a hold on Venn too."; back byte for byte', () => {
+    const s = born.C_C71; const line = lineWith(s, 'a hold on Chen too');
     expect(line, 'the premise').toBeTruthy();
-    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Boleslav Ilić', NEW);
-    expect(strings(rec).filter((t) => /(?<![\p{L}'’-])Ilić(?![\p{L}'’-])/u.test(t) && !/Boleslav Ilić/.test(t)), 'no later mention of the old name').toEqual([]);
+    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Ruihua Chen', NEW);
+    expect(strings(rec).filter((t) => /(?<![\p{L}'’-])Chen(?![\p{L}'’-])/u.test(t) && !/Ruihua Chen/.test(t)), 'no later mention of the old name').toEqual([]);
     expect(lineWith(rec, 'a hold on Venn too'), 'the new surname').toBeTruthy();
-    applyNpcRenameToSettlement(rec, NEW, 'Boleslav Ilić');
+    applyNpcRenameToSettlement(rec, NEW, 'Ruihua Chen');
     expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
   });
   it('a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte', () => {

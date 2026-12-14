@@ -75,7 +75,9 @@ describe('D-4 (b): a one-kind governing power seats its own members of that kind
   });
 
   it('one seat changes where one is needed; a three already mostly of the kind is untouched', () => {
-    expect(seatsOf(town.cnocham)).toEqual({ 1: "Líadan O'Mahony", 2: 'Scáthach Tobin', 3: 'Blathnaid MacCulloch' });
+    // RE-AIMED 2026-12-14 by NAME FORMS MEET 1 (the second lane met, N-96 (a)): the Celtic-inspired row names the same three seats
+    // anew, by card id (was Líadan O'Mahony, Scáthach Tobin, Blathnaid MacCulloch)
+    expect(seatsOf(town.cnocham)).toEqual({ 1: 'Isolde ferch Gwrtheyrn', 2: 'Gormlaith Ní Dwyer', 3: 'Dub Choblaig NicGowan' });
     expect(seatsOf(town.aryahalli)).toEqual({ 1: 'Priya Basu', 2: 'Manish Patil', 3: 'Shanti Mukhopadhyay' });
   });
 

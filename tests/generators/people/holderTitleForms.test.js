@@ -44,9 +44,9 @@ function cardOf(seed, name) {
 const MOVE = Object.freeze([
   ['r2r-thorp-3', 'Borchigid Kiyad', 'female', 'the boat-headman', 'the boat-master', 'Elder'],
   ['r2r-thorp-41', 'Tianmei Yang', 'female', 'the camp foreman', 'the camp overseer', null],
-  ['r2r-hamlet-1', 'Alexei Volkov', 'male', 'the alewife', 'the brewster', null],
+  ['r2r-hamlet-1', 'Egor Tverdislavov', 'male', 'the alewife', 'the brewster', null], // NAME FORMS B 2: the same card, its name in the Slavic-inspired row's forms (was "Alexei Volkov"; signed by the seat under N-96)
   ['r2r-hamlet-43', 'Indira Chatterjee', 'female', 'the headman', 'the chief', null],
-  ['r2r-village-2', 'Cveta Klimov', 'female', 'the ferryman', 'the ferry keeper', null],
+  ['r2r-village-2', 'Raisa Sviatopolkova', 'female', 'the ferryman', 'the ferry keeper', null], // NAME FORMS B 2: the same card (was "Cveta Klimov"; signed by the seat under N-96)
   ['r2r-town-12', 'Shahd al-Kindi', 'female', 'the front man', 'the nominal owner', null],
   ['r2r-town-15', 'Kyriake Limniotes', 'female', 'the lord', 'the lady', null],
   ['r2r-town-15', 'Alexandros Kurtikios', 'male', 'the madam', 'the keeper of the house', null],
@@ -57,14 +57,14 @@ const MOVE = Object.freeze([
 ]);
 /** [seed, name, gender, the title that still prints, the role]. */
 const KEEP = Object.freeze([
-  ['r2r-village-2', 'Boris Bykov', 'male', 'the midwife', 'the midwife'], // the owner's veto: the word names the work
+  ['r2r-village-2', 'Gavril Nikolayev', 'male', 'the midwife', 'the midwife'], // the owner's veto: the word names the work (NAME FORMS B 2: the same card, was "Boris Bykov"; signed by the seat under N-96)
   ['r2r-village-5', 'Jassim al-Farabi', 'male', 'the ferryman', 'the ferryman'],
   // RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): "Radbot Klein" -> "Radbot von Rundberg". THE CAUSE: the Germanic-inspired name forms (N-43 (a)): a lord bears
   // a house, and his seat is keyed by the birth (N-43, find 2); the card, its sex, title and role stand.
   ['r2r-village-27', 'Radbot von Rundberg', 'male', 'the lord', 'the lord'],
   ['r2r-town-19', 'Bayarmaa Önggirad', 'female', 'the madam', 'the madam'],
   ['r2r-hamlet-11', 'Prima', 'female', 'the alewife', 'the alewife'], // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10, a name pin, N-96 (a)): npc_alehouse, named by the Latin-inspired row (was Valeria Cicero)
-  ['r2r-city-1', "Ide O'Flaherty", 'female', 'the watch commander', 'Lord Marshal'], // an office's title is the office's
+  ['r2r-city-1', 'Mugain ingen Pátraic', 'female', 'the watch commander', 'Lord Marshal'], // an office's title is the office's (NAME FORMS B 1, 2026-12-14: the card's name in the Celtic-inspired row's forms, was "Ide O'Flaherty"; signed by the seat under N-96)
 ]);
 
 beforeAll(async () => { await loadGenerationLawPayloads(); });

@@ -10,11 +10,14 @@
  *   3. the given name is the first word, or a declared given name of more words where the name opens with one;
  *   4. a Roman number straight after the given name is a ruler's number;
  *   5. a declared particle after that ("von", "mac", "son of", "of", "the") opens the second part and says what it is;
- *      with none, the rest of the name is the second part;
+ *      with none, the rest of the name is the second part; a father's particle with a house's after it ("son of Hipponikos of the
+ *      Sostratids") reads the house as the second part, the later mention the father's form's (NAME FORMS B 4);
  *   6. THE LATER MENTION'S WORDS (N-19 point 8 (i)): a second part opened by a particle of a father, a place or a byname
  *      gives the given name alone; a house's ("von") gives the house's last word, then the given name; a second part with no
- *      particle gives its last word, then the first word, exactly as today's rule; one name alone gives none (it prints
- *      whole). Never a particle, a number, a mark or a father's name.
+ *      particle gives its last word, then the given name, exactly as today's rule; one name alone gives none (it prints
+ *      whole). Never a particle, a number, a mark or a father's name. A GIVEN NAME OF TWO WORDS IS READ WHOLE ("Máel
+ *      Coluim", never "Máel": its first word alone is not that person's name; the nineteenth chair's N-138 point 4 (b)),
+ *      known only by the declared given names of more words (rule 3), which the rows take from their own pools.
  * A name of today's shape ("Given Second") reads exactly as before.
  * @enforced-by tests/data/people/nameParts.test.js
  */
@@ -93,16 +96,26 @@ export function readNameParts(name, table) {
   if (rest.length && isRoman(rest[0])) { out.number = rest[0]; rest = rest.slice(1); }
   if (!rest.length) return out; // one name alone: printed whole at every mention, as today's one-word name
   // 5. a declared particle opens the second part
-  const particle = sets.particles.find((p) => { const pw = p.words.split(' '); return rest.length > pw.length && pw.every((w, i) => rest[i] === w); });
+  const particle = sets.particles.find((p) => { if (p.after) return false; const pw = p.words.split(' '); return rest.length > pw.length && pw.every((w, i) => rest[i] === w); });
   if (particle) {
     out.particle = particle.words;
     out.reads = particle.reads;
     out.second = rest.slice(particle.words.split(' ').length).join(' ');
     out.later = particle.reads === 'house' ? [rest[rest.length - 1], out.given] : [out.given];
+    // 5a. a father's form with a house's particle after it ("son of Hipponikos of the Sostratids", NAME FORMS B 4): the house is
+    // the second part (the family), and the later mention stays the father's form's, the given name alone
+    if (particle.reads === 'father') {
+      const tail = out.second.split(' ');
+      for (const p of sets.particles.filter((x) => x.after === 'father')) {
+        const pw = p.words.split(' ');
+        const j = tail.findIndex((_, x) => x >= 1 && x + pw.length < tail.length && pw.every((w, i) => tail[x + i] === w));
+        if (j >= 1) { out.particle = p.words; out.reads = 'house'; out.second = tail.slice(j + pw.length).join(' '); break; }
+      }
+    }
     return out;
   }
   out.second = rest.join(' ');
-  // 6. today's rule: the last word, then the first
-  out.later = [rest[rest.length - 1], words[0]];
+  // 6. today's rule: the last word, then the given name (whole where it is of two words: N-138 point 4 (b))
+  out.later = [rest[rest.length - 1], out.given];
   return out;
 }
