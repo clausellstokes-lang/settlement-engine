@@ -11423,3 +11423,193 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 9. THE COUNT: PLAIN LAST 3, NAMES PAIR 3, NAME FORMS BUILD 10 and NAME FORMS B 3 closed. SIX RUN: FIFTH JOIN 9,
     JOIN CURES 10, SERVER-VEIL 32, NAMES ROWS B 2, NAME FORMS C 1, NAME FORMS D 1. NO PLACE IS FILLED ANEW: the line
     the owner named in chat is near, and no job that is left is small enough to close before it (N-113 point 1 (a)).
+
+- **N-143 THE OWNER'S LINE IS REACHED: EVERY SEAT IS STOPPED, BUT ONE THAT WAITS ON THE PROOF IN HAND AND THEN ENDS;
+  EACH IS RECORDED FOR THE NEXT ACCOUNT; THE PROGRAM IS PAUSED (written 13:50 UTC on 2026-12-14).**
+  - 1. THE LINE (N-113 point 1 (a)). The line the owner named in chat is reached. The higher of the meter's two
+    figures crossed it at 13:40 UTC and the chair read it at 13:44 UTC. Two seats ran then, each on a small order:
+    FIFTH JOIN 9 on merge 45 (point 3), and NAMES ROWS B 2 on the Norse-inspired twins of point 5, an order sent at
+    about 13:42 UTC, two minutes after the line was crossed and two before the chair read it. NAMES ROWS B 2 was
+    stopped at 13:45 UTC and pushed what was whole (point 5). FIFTH JOIN 9 was sent no further word: its standing
+    order already has it push merge 45 only on a whole proof and then end, and the proof in hand asks nothing of it
+    but to wait. THAT IT IS LEFT TO WAIT IS THE CHAIR'S JUDGEMENT, SIGNED AND TOLD TO THE OWNER IN CHAT, HIS TO CUT:
+    to drop the proof is to make the next account pay again, from a cold start, for the program's most important
+    merge. The four other seats of N-142's count had closed in the hour before. Each seat's closing line is in points
+    2 to 6; but for merge 45 in the joiner's own tree (point 3), each lane's remote equals its head and nothing is
+    unpushed. The next chair sits on another account: it holds none of this account's sessions, messages or memory,
+    and it starts from this record, the PICK-UP's section THE PROGRAM IS PAUSED and each lane's STATE, whose RESUME
+    PLAN stands at its foot. The owner holds a private start file and the opening message to paste.
+  - 2. SECURITY: THE VEIL'S MEETING WITH THE JOINED TREE (N-141 point 1, N-142 point 1). SERVER-VEIL 32 CLOSED: `BUILT
+    39a0c621369a725ee9ed902523980b000761c1c3`: one push of two commits: the lane's meeting with the joined tree at
+    `a8a9a9eb4e58` (`cb98e2a4e393f5d5db19423298d8044691a5efc2`: git's own merge, no conflict) cured in the same
+    commit, then STATE. THE CURE IS READ BY THE CHAIR LINE BY LINE: IT STANDS AS SIGNED IN N-142 POINT 1. Two files
+    under `tests/security` alone change; in two cases a premise is re-aimed and the assertions are unchanged; the
+    third asserts the stronger standing guarantee (the makers' ties of its kind counted, at least ten in at least
+    three records, and none served); the file's own guarantee assertion stands letter for letter; each new comment
+    says what is guaranteed and nothing of how. THE MERGE IS CHECKED BY THE CHAIR FILE BY FILE: it is git's own merge
+    of its two parents but for those two files (every path's blob read by name against both parents and their base;
+    the five files changed on both sides merged again and compared). The seat's proof on its merged tree, by name: 233
+    files under `tests/security`, 2,891 of 2,894 cases green, 1 skipped as at the join, the 2 reds the join's own
+    (`houseDescReadCensus` 1; `playerFilesAtRest` 1, red on purpose); the linter on the veil's page under its ceiling;
+    the packets valid; the edge and voice guards green; two plants, each a case red, each taken out again with the
+    source equal. NAMED for a later eye, a comment alone: one clause in the head of
+    `tieTextNamesNoWithheldTitle.test.jsx` is overtaken by the stronger guarantee its cases now assert. THE LANE WAS
+    NAMED TO THE JOINER AT 13:38 UTC AS MERGE 45 (point 3).
+  - 3. THE JOIN. FIFTH JOIN 9, AT ITS LAST PUSH: `MERGED 90da5d3b66613aead470373074397b4f7b04a2ea`. Merges 40 to 44
+    are made and pushed on the tree without the veil: 40 at `9d2a30fbe5` (the first screens' words), 41 at
+    `a17bb4b7dc` (the cures' lane), 42 at `7065d4cefa` (the first screens' cures), 43 at `3cd85f261d` (the plain
+    surface's last lane), 44 (the join's cures' lane at `110e2dec9216`), the lane then at
+    `90da5d3b66613aead470373074397b4f7b04a2ea`. Each: no conflict, the tree equal to git's own merge, the lock file
+    equal, the edge guard green with no edge added, the guard of the app's own voice green and refusing no line. CURED
+    BY THE MERGES THEMSELVES: `proseNumerics` 1 case and the founding's row (184 to 183) at merge 41; TOTALITY,
+    `presumedThings` NO STALE ROW, ARM 1's three rows of merges 38 and 39 and two files of the anchors walker at merge
+    43; `presumedThings` ARM 1 whole (the walker green) and `powerRegisterProves` 8 of 10 cases at merge 44. THE REDS
+    LEFT, for their builders, nothing cured by the joiner and no row added: the anchors walker in four files (one the
+    base's; three NEW BY MERGE 42 and that lane's own: `postGenCoach` 2 lines, `wizardNextSteps` 4 lines,
+    `tonightPersonTag` 1 line, each against a ceiling of none, red the same at that lane's own tip);
+    `powerRegisterProves` 2 cases (red at the first parent too, the same titles); `sectionSearch` 2 (the Institutions
+    filter, equal at the first parent). CORRECTED BY NAME: N-140 read the first screens' cures' lane and found its
+    words standing; the anchors walker was not run for that reading, and its seven lines are named here for the join's
+    cures' next builder. MERGE 45, THE VEIL'S LANE at `39a0c621369a`, was named at 13:38 UTC and IS MADE IN THE
+    JOINER'S OWN TREE (13:39 UTC: no conflict; one file both sides had changed since the lane's own meeting, the
+    mutation coverage manifest; the tree equal to git's own merge). ITS PROOF, every file under `tests/security` by
+    name, RUNS AS THIS IS WRITTEN (by the seat's own word it takes about 24 minutes) AND ASKS NO FURTHER WORK OF THE
+    SEAT BUT TO WAIT. THE SEAT'S STANDING ORDER, UNCHANGED AT THE LINE: push the merge, with its STATE in the same
+    push, ONLY if N-141 point 1 (b) holds on that tree (no security case that is green in the join is red on it; the
+    join's own two reds alone); else push nothing and say which file by name alone; then end, and begin no further
+    merge. SO THE NEXT CHAIR READS THE JOIN'S TIP BY NAME BEFORE ANYTHING ELSE: if it is still
+    `90da5d3b66613aead470373074397b4f7b04a2ea`, MERGE 45 IS NOT MADE and is the next joiner's first; if it moved, the
+    merge is made, the joiner's STATE holds the count of the security files on the joined tree, and the chair reads
+    that count before anything is seated on that tree. If this chair still sits when the proof ends, one short entry
+    follows this one. THE SECOND ROWS LANE is read at its close and stands (point 5): it is the next joiner's merge
+    after the veil's. Nothing half made is on the lane.
+  - 4. THE JOIN'S CURES.
+    - (a) JOIN CURES 10 pushed units 1 to 3 (a) (`d06405470a0cf46e91b86fabcb7c644d3e436258`): unit 1 `6623446c7` (the
+      case of "Thorpe" beside "population", 20 of 20); unit 2 `eb76cd9cb` (the twin's order); unit 3 (a):
+      `institutionTable` pinned again, 1,837 to 1,821, every move bisected to a signed unit (to 1,819 by the engine's
+      withheld deposit houses, E-115 point 3 (g); to 1,822 by the engine's merge of the supply tables; to 1,821 by the
+      mill on need, merge 15). UNITS 1, 2 AND 3 (a) ARE READ BY THE CHAIR: THEY STAND (unit 1 is a test alone; unit 2
+      orders the houses behind a power by the name the card prints; unit 3 (a)'s figure and its three causes stand in
+      the test's own comment).
+    - (b) ITS STOP ON UNIT 3 (b) IS RULED (A), SIGNED BY THE CHAIR (a row that lets a file off a guard is a kept
+      stop): three rows in `presumedThings.widened.register.json` under the reason the register already holds for the
+      site's own verb. The walker read "Forge" in two sentences of three files as a smith's thing, where it is the
+      verb the owner's word gave the making of a settlement (N-105 point 6). Nothing is presumed in a town; no
+      sentence changes; the signing holds these three rows alone. BUILT (`110e2dec9216249103db087182b639f5320a1fcc`)
+      AND READ BY THE CHAIR, row for row: THEY STAND.
+    - (c) NAMED, NOT BUILT: the roster's and the owner's panel's fronts still sort by the stored label (unit 2's
+      class); one entry of the mutation manifest plants a row that no longer reddens.
+    - (d) JOIN CURES 10 CLOSED: `BUILT 110e2dec9216249103db087182b639f5320a1fcc`: unit 3 (b) as ruled (ARM 1 red on
+      the three hits before, 4 of 4 after). UNIT 4, THE MERGE OF THE JOIN INTO ITS LANE, IS NOT BEGUN: it is first in
+      its RESUME PLAN, with the two points of (c). THE LANE IS IN THE JOIN BY MERGE 44 (point 3). Nothing is unpushed.
+  - 5. THE HOUSES' NAMES. NAMES ROWS B 2 CLOSED: `STOPPED 43076bb4665e98f01866b104093dc7cab44731ad` (its first close
+    was `b5cc44ad24d44d90694c7028d3874ca09dd931b4`; three small orders of the chair followed, each a push of its own).
+    The meeting of the two lanes is `4869c6f2c5` (four data files joined cell by cell). In the seat's field the
+    Norse-inspired print 1,130 lines in 12 of 12 towns and the Celtic-inspired 417 in 9 of 12. The Dwellings print
+    "Roundhouses" (`2a0aaa3500`: 28 lines in 6 towns). The one red carried in from the first lane,
+    `presumptionClasses` with 10 hits on Norse-inspired twins, IS CURED AS WORDS on the chair's order
+    (`846cb28266e7bc3ed25e2fef2f5ce5d1a231843a`: green by name, no register row added, no guard touched): the hub's
+    two lines say "merchants' representatives", the six lines of the bones say "reburied", and the four twin rows of
+    the fief print "the realm's land". READ BY THE CHAIR: THEY STAND; NAMED for the closing read: "the realm's land"
+    in a town under no realm. THE CELTIC-INSPIRED LINES (`99acc72238`: the twins and the eight role words) ARE READ BY
+    THE CHAIR, LINE BY LINE: THEY STAND BUT FIVE TWINS, re-worded by two words each: the assembly's "the free men"
+    becomes "the householders" (the stored line says "voters"; a town whose first of the council may be a woman does
+    not say "men", and no line presumes the unfree, N-132), and the palace's "the hall's men" becomes "the hall's
+    household". THE FIVE ARE BUILT (`6743d8697749b96a98e18414a46608334b19d88e`; the lane's 36 files pass 1,216 of
+    1,221, the 5 reds the base's own, the same hits; the three gates passed) AND READ BY THE CHAIR: THEY STAND. NAMED
+    for the closing read: "parish" in one line beside "sacred enclosure" in another; "the garrison commander" beside
+    "warband". THEN, ON THE CHAIR'S LAST SMALL ORDER, THE NORSE-INSPIRED TWINS THAT HELD THE SAME TWO PHRASES FOLLOW
+    THE SAME RE-WORDING (`43076bb4665e98f01866b104093dc7cab44731ad`): nine twin rows (the line of the seat of state
+    government is anchored whole and has one case): the assembly's two sentences say "the householders" and the
+    palace's three say "the hall's household"; the reasons of the Celtic-inspired reading hold for both cultures, and
+    the Norse-inspired lines, read earlier and found standing, stand but for these two phrases. The lane's 36 files
+    pass 1,216 of 1,221, the 5 reds the base's own; `presumptionClasses` green by name; the three gates passed; STATE
+    and the RESUME PLAN are current in the same push. READ BY THE CHAIR: THEY STAND. THE OWNER IS SHOWN the re-worded
+    lines old beside new in a plain list, his to strike. THE LANE IS READ BY THE CHAIR AT ITS CLOSE
+    (`43076bb4665e98f01866b104093dc7cab44731ad`) AND STANDS: it is named for the joiner after the veil's lane (point 7
+    (b)).
+  - 6. THE NAME FORMS.
+    - (a) NAME FORMS C 1 CLOSED: `BUILT 37585d9baf9cf1339820b1967c8c9908bd560d1b`: both rows' first pushes. The
+      Steppe-inspired pools: men 91, women 69 (1 short), clans 22 (4 short), consort clans 2 (4 short), traits 4 (8
+      short). No birth moved; no wiring is begun; its STATE lists both cultures' rows for the chair's ruling. THEN, ON
+      THE CHAIR'S SMALL ORDER, `BUILT 289380fc22988f81529765eb6e0bc190cd0b4790`: the strikes of (b) made in the data
+      in one commit, the guard's counts moved with them (20 of 20 green): the Steppe-inspired men stand at 84 and the
+      clans at 20; the two given names of two words are kept as data that is not drawn; nothing is wired; its STATE
+      marks the rows RULED and SHOWN.
+    - (b) THE ROWS OF THREE CULTURES ARE RULED BY THE CHAIR (N-141 point 4 (b)), AND THE OWNER IS SHOWN THEM (a plain
+      list sent to him at 13:20 UTC, his to strike): (i) THE ARABIC-INSPIRED ROWS STAND BUT TWO: the title of reign
+      struck in N-142 point 6 (c), and the inherited trade word "al-Hallaj", which in a reader's ear is one famous
+      person's own (the kinds of N-20 point 3 (d)). A tribe's word that is an ordinary family name is read as kin, not
+      as a living people; the five houses, scholars' families of one city of the age, stand; the eight granted
+      honorifics stand; the three nicknames in plain words stand. (ii) THE STEPPE-INSPIRED ROWS STAND BUT NINE. Seven
+      men's names leave the pool, each one famous person's own and no common name of its age: "Temüjin", "Tolui",
+      "Güyük", "Jochi", "Qubilai", "Ögedei" and "Chagatai", the last a khanate's name as well; "Batu", "Timur" and
+      "Möngke" stay, borne by many. Eighty-four men's names remain, above the bar, and NO GUARD IS BUILT FOR A FAMOUS
+      NAME: the cure is the data's. Two clans leave: "Arlat", a second spelling of "Arulad" (N-127 point 2 (f)), and
+      "Dorbete", a living people's name; twenty remain. The two given names of two words are held as data and not
+      drawn until the reader of a given name of two words is on that lane, which comes with the meeting of the lanes;
+      then each stands if the one reader reads it whole, red first. A man "Bayan the Rich" is refused by the wiring,
+      as the seat names it. (iii) THE SOUTH-ASIAN-INSPIRED POOLS STAND AS BUILT: no word is authored; the gods' bare
+      names, the holy halves of places and the royal houses stand in no pool; the names one famous person bore whole
+      are never drawn alone; no row is struck. THE STRIKES OF (i) AND (ii) ARE MADE IN THE DATA ((a)).
+    - (c) NAME FORMS D 1 built the South-Asian-inspired row's wiring (`7a6c6154273b6e45a174c303a0fe20940e901e9c`)
+      before the rows were ruled: the chair's word of 12:33 did not reach it while its turn ran. It named the breach
+      itself and cured it by one revert (`78b35dbddc1d5281af7df1576ab6c40d70a71891`): the wiring stayed in the lane's
+      history, built and measured (its guarantee 17 of 17, red first; the other ten cultures' 180 births byte for
+      byte, the 18 South-Asian-inspired births move, no town's name moves; 10 moved reds in 6 files, each resting on a
+      South-Asian-inspired born name, listed). The chair's word of 12:58, that the wiring might stand marked not
+      ruled, is WITHDRAWN AS MOOT. THEN, THE ROWS RULED AND THE OWNER SHOWN ((b) (iii)), THE CHAIR ORDERED THE WIRING
+      RESTORED BY ONE REVERT. DONE: `BUILT 95a76716332e9f097b93ae5c144905fd3680c70f`: THE SOUTH-ASIAN-INSPIRED ROW IS
+      WIRED WHOLE. The four files outside docs stand byte for byte as at the first wiring; the guarantee 17 of 17 by
+      name; the edge guard as at the base, no edge added; the three gates passed; the other ten cultures' 180 births
+      byte for byte, the 18 South-Asian-inspired births move, no town's name moves. TEN MOVED REDS IN SIX FILES ARE
+      LISTED AS HELD in its STATE for its successor (two name pins, the council's seats, one village's premises in two
+      files of the rename's). SIGNED BY THE SEAT (N-96 (b)): the countryfolk's one name alone at half at every tier;
+      "of" left as the shared reader's place, so a noble seat reads as no family; "wife of" not built. THE CODE OF THE
+      WIRING IS NOT YET READ BY THE CHAIR. UNDER IT ON THE LANE: THE MESOAMERICAN-INSPIRED FIRST PUSH
+      (`aea99e6b266f8fe60d09518ac52917ab432102b5`): the Nahua lists and the day signs as data with their guard (6 of
+      6, three plants); no birth moves; nothing reads it. IT IS NOT READ AND NOT RULED BY THE CHAIR, and its table row
+      by row is not built: the seat closed at its line. Its STATE lists the pools by count with the names held out,
+      the day signs' ground and TWO POINTS OPEN FOR ITS WIRING: the Maya-inspired block's two fifths of the towns,
+      when the Maya are not a people of their own (N-125 point 1 (d)); and the Nahua one name alone, where the guard
+      keeps famous whole names and names under four letters from standing alone.
+    - (d) THE GREEK-INSPIRED POOLS (`84dbb44458883bfb4c778cbf35381376674ddb3e`) ARE READ BY THE CHAIR IN THEIR STATE:
+      THEY STAND. No word is authored: the men's 89 and the women's 76 are the lists signed in N-41 point 7 and N-43
+      point 10 (the six cells no search admitted stay out of the pool), and the twenty kindreds are N-34 point 4's.
+      Their wiring waits for no ruling; the owner is shown ten people a tier when it is wired.
+    - (e) CORRECTED BY NAME: N-141 point 4 (c) and the PICK-UP said NAME FORMS D 1 was told not to wire. That was true
+      as sent and not as received. A WORD TO A RUNNING SEAT IS SENT WITH A PRIORITY; WITHOUT ONE IT ARRIVES ONLY WHEN
+      THE SEAT'S TURN ENDS.
+  - 7. THE NEXT CHAIR'S FIRST SEATS, IN THE OWNER'S ORDER.
+    - (a) SECURITY: the veil's meeting is cured and read (point 2) and waits for the joiner's merge alone (point 3
+      says how to tell whether it is made); no veil builder is owed for it, and no start file for one is on the
+      record. Then, and only after the joiner's merge of the veil's work is read green: PLAYERS GAIN BUILD 1
+      (`prompts/START-PLAYERS-GAIN-BUILD-1.txt`).
+    - (b) THE JOIN: a joiner on FIFTH JOIN 9's start file, its order typed after point 10: merge 45, the veil's lane
+      at `39a0c621369a725ee9ed902523980b000761c1c3` (cured and read, point 2), FIRST IF THE JOIN'S TIP DOES NOT HOLD
+      IT (point 3), with every file under `tests/security` run by name before any push (N-141 point 1 (b)); then the
+      second rows lane at its tip of point 5; then each lane the chair names after reading its close.
+    - (c) THE HOUSES' NAMES: a rows seat on the second rows lane (the five's twins, the goal's site, the plain
+      column); a successor for the pairing on its own lane (N-142 point 4).
+    - (d) THE NAME FORMS: the rows of the Arabic-, the Steppe- and the South-Asian-inspired lists are ruled and shown
+      (point 6 (b)): one builder a culture wires the Arabic- and the Steppe-inspired rows on the third lane, the
+      strikes already in the data; the part before the given name is declared data of the row and the guarantee grows
+      with it, red first, the hunk in the shared reader read by the chair line by line (N-141 point 4 (d)). The
+      Greek-inspired row on the second lane is wired with no further ruling (point 6 (d)). THE MESOAMERICAN-INSPIRED
+      ROW, on the fourth lane: the next chair reads the Nahua lists in that lane's STATE, rules the rows and the two
+      open points (point 6 (c)), shows the owner the list, and only then seats its wiring; the same builder first
+      cures the South-Asian-inspired row's ten held reds. Then the meeting of the four lanes on the first, strays out
+      and one people a town, and the East-Asian-inspired culture made two, last of the eleven (N-116 point 3 (e)).
+      N-117 point 7 (d) stands.
+    - (e) THE PLAIN SURFACE, after the veil's joining: the checkbox's sentence (N-142 point 3) and the curation
+      panel's labels, one small seat.
+    - (f) The closing read's second half, the join's one signing and the owner's checklist stand where N-129 point 1
+      (a) and the PICK-UP put them.
+  - 8. READS THE CHAIR STILL OWES, none made: the Latin-inspired name row whole; the Slavic-inspired row; the code of
+    the pairing's seam and batches; the code of the South-Asian-inspired wiring (its hunk in the shared reader line by
+    line); the Mesoamerican-inspired lists, which are not ruled. READ IN THIS HOUR, AND STANDING: the veil's cure of
+    the meeting (point 2); JOIN CURES 10's four units; the ten Norse-inspired house lines and the five Celtic-inspired
+    twins as built (point 5); the Latin-inspired printer among the house names (`5ccd8500d`: "the bookseller", "Books,
+    copied by hand for sale."); the Celtic-inspired house lines, line by line, but five twins (point 5).
+  - 9. THE COUNT: ONE SEAT, THE JOINER, WAITS ON THE PROOF IN HAND AND THEN ENDS (point 3); NONE ELSE RUNS. No seat is
+    seated by this chair again.
