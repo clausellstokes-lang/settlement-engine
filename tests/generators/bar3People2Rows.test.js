@@ -44,7 +44,10 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([
-  ['r2r-village-29', "Lofn Halfdarson paid Thorstein Ljotsson's bail eleven years ago"], // the debtor's own secret agrees
+  // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: under the Norse-inspired row (N-132 point 1) the same old-debt tie between the same two
+  // cards draws another line of its pool; the creditor still stands first and the debtor's own secret still says it owes the creditor
+  // ("Owes Dagny Jormundardottir a debt ..."), so nothing is exchanged (was "Lofn Halfdarson paid Thorstein Ljotsson's bail eleven years ago")
+  ['r2r-village-29', "Dagny Jormundardottir kept Dag Bardarson's name out of a scandal that ruined two others"], // the debtor's own secret agrees
   // BAR3-CLOSE-SWEEP-A (2026-11-15): the same famine secret in the places branch's b7bf413a7 words (H1), P4's sentence name
   ['r2r-village-24', 'decisions taken by the Elder Council'], // a name with no slash is its own sentence name; NAMES-2 (CN1): the article (NAMES-1 moved the text; this pin was left)
 ]);

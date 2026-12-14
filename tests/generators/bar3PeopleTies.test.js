@@ -29,7 +29,11 @@ function born(seed) {
 /** [town, the line that must not print, what prints in its place] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
   ['r2r-hamlet-10', 'Antonia Nero has asked Macer Varro for a vote against', "Antonia Nero has asked Macer Varro for a favour against his own interests. It is the first payment Antonia Nero has asked for."], // NAMES-1 (CN2): the second mention a pronoun,
-  ['r2r-village-0', 'Mord Bjarnarson and Dag Magnusson sit on opposite sides of most questions and vote together', 'Mord Bjarnarson and Dag Magnusson take opposite sides of most questions and stand together on the few that touch their shared interests.'],
+  // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS BUILD 9, as N-127 point 2 (d) signed this file's two other rows): under the
+  // Norse-inspired row (N-132 point 1) r2r-village-0's pair draws another line of the tie, so neither the refused claim nor its twin
+  // stands there; r2r-village-4 is the lowest r2r-village whose tie prints the twin, the row's own predicate (was r2r-village-0, Mord
+  // Bjarnarson and Dag Magnusson)
+  ['r2r-village-4', 'Genji Xiao and Tae Zhou sit on opposite sides of most questions and vote together', 'Genji Xiao and Tae Zhou take opposite sides of most questions and stand together on the few that touch their shared interests.'],
   ['r2r-hamlet-36', 'Ghalia al-Jabbar voted against Ziyad al-Hassan on a small matter', 'Ghalia al-Jabbar spoke against Ziyad al-Hassan on a small matter last week.'],
   // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc, the chair's ruling (a'): a mentor tie is written elder first):
   // Chan Chan (mid-fifties) is the elder of the pair, so both the refused trade line and its twin name Chan Chan first; the

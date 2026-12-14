@@ -67,8 +67,10 @@ describe('D-4 (b): a one-kind governing power seats its own members of that kind
   });
 
   it('the scholar town: the third seat goes to a mage by category, not to the librarian the house table would count', () => {
-    expect(seatsOf(town.dagoy)).toEqual({ 1: 'Kolbeinn Amlethsson', 2: 'Freya Gislason', 3: 'Magnr Ubbason (the circle-keeper)' });
-    const librarian = town.dagoy.npcs.find((/** @type {any} */ c) => c.name === 'Asdis Rognvaldsson');
+    // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: the Norse-inspired row (N-132 point 1) names the same three seats and the same
+    // librarian anew, by card id (was Kolbeinn Amlethsson, Freya Gislason, Magnr Ubbason (the circle-keeper); Asdis Rognvaldsson)
+    expect(seatsOf(town.dagoy)).toEqual({ 1: 'Eindride', 2: 'Isgerd Grettisdottir', 3: 'Jokull the Watchful' });
+    const librarian = town.dagoy.npcs.find((/** @type {any} */ c) => c.name === 'Thurid Gisladottir');
     expect(ofClaimedKind(librarian, ['magic'])).toBe(false); // anchored: the librarian's house reads arcane; its card is category `other`
   });
 

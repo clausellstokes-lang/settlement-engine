@@ -43,7 +43,8 @@ const hooks = (s) => [].concat(s.stress || []).filter(Boolean).flatMap((e) => cr
 
 /** [seed, words that must NOT print, what prints in their place] (READ-ALL row ids) */
 const FALSE = [
-  ['r2s-indebted-thorp-1', 'come to terms: holds the seat.', 'Eir Ragnarsson of Household Council, who holds the seat, is the one who would come to terms.'], // 11595
+  // RE-AIMED 2026-12-14 by NAME FORMS BUILD 9: the Norse-inspired row (N-132 point 1) names the same holder anew (was Eir Ragnarsson)
+  ['r2s-indebted-thorp-1', 'come to terms: holds the seat.', 'Vigdis Hrafnsdottir of Household Council, who holds the seat, is the one who would come to terms.'], // 11595
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2s-recently_betrayed-thorp-2 lit aims the betrayal at its holder
   // with no dispute clause ("..., who holds the seat."); the lowest r2s-recently_betrayed-thorp whose hook takes the clause
   // is thorp-0 (0 7 8 9 10 12 of 200), the row's own line restored
