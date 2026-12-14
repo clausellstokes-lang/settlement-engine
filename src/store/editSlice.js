@@ -1158,9 +1158,15 @@ export async function applyRosterDecreesAtTick(get, set, request) {
   //    bag equal to that layer — so a first newcomer's re-derivation is unmoved.
   const whole = /** @type {{roots: object, worldFacts: object, minted: object, phantoms: object}} */ (layer);
   const layerForRun = Object.freeze({ ...whole, minted: Object.freeze(mintedNow) });
+  // ENGINE-CURE 16 (unit B): a rejection still writes nothing and mints nobody, but the account's
+  // two refusals are answered by the lane module itself (`sayRederiveRefusal`), as the forge and
+  // the re-roll answer them; every other failure is said by nobody, as before.
   const answer = appended ?? await /** @type {{regenerateWithLayer: Function}} */ (lane).regenerateWithLayer(
     live, storedConfigFor(get(), saveId, live), layerForRun, DECLARATION_CONSULT,
-  ).then(null, () => null);
+  ).then(null, (/** @type {unknown} */ error) => {
+    /** @type {{sayRederiveRefusal?: Function}} */ (lane).sayRederiveRefusal?.(error, get, set);
+    return null;
+  });
   const answered = isPlainObject(answer) ? /** @type {{record?: unknown}} */ (answer).record : null;
   // ⭐ GUARD-2 (CLOSE-7; the chair's ruling R24n (2)): THE ANSWER'S STAMP IS CHECKED. `bornHere` reads this
   //    BUILD's constant, but on the remote lane the engine that runs is the service's bundle and the derive

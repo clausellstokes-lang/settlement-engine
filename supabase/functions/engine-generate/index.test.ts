@@ -11,7 +11,13 @@
  *   - the version pin: a version the server does not serve is 409 engine_version_retired
  *     carrying the served version, and generates nothing;
  *   - the rate guard: anonymous per IP and signed-in per account, 6 a minute, the 7th 429;
+ *     an anonymous caller's key is `ip:` and the keyed hash of the edge-set `cf-connecting-ip`
+ *     alone (a well-formed address); absent or malformed, the one shared `ip:0.0.0.0`;
  *     staff unlimited and never metered; a limiter error fails CLOSED;
+ *   - every metered op holds its body outside its record and toggle bags to 32 KB;
+ *   - a call the rate guard refuses writes at most one cost-log row per limiter key per window;
+ *   - a declared length past the whole-body cap is 413 before any byte is read; any other body
+ *     is read only up to the cap;
  *   - the bot guard: 403 before any body is read or any client is made;
  *   - account_is_active for a signed-in caller: an inactive account is 403, unmetered.
  */
@@ -39,6 +45,15 @@ const { handleEngineGenerate, ENGINE_VERSION, ENGINE_GENERATE_RATE_LIMITS } = aw
 scopedEnv.release();
 
 const BROWSER_UA = 'Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/120';
+/**
+ * The cost log's caller_hash for '203.0.113.7' under the stub service key, read from the handler at
+ * the base the bucket cure was cut from (d96fd003fa): unchanged, so the admin line still joins.
+ */
+const ADDR_CALLER_HASH = '75a92710625508ca';
+/** The limiter's key for an anonymous caller: the prefix, `u:ip:` and 16 hex, no address. */
+const HASHED_IP_KEY = /^eng[md]:u:ip:[0-9a-f]{16}$/;
+/** The refusal's cost-log gate key on the same limiter: the refusing window's prefix and `r`, the same identity. */
+const REFUSAL_GATE_KEY = /^eng[md]r:u:ip:[0-9a-f]{16}$/;
 
 async function sha256(s: string): Promise<string> {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -196,8 +211,13 @@ scopedEnv.test('rate: an anonymous IP gets 6 a minute, the 7th is 429 rate_limit
     await res.body?.cancel();
   }
   assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
-  assert(admin.rpcCalls.every((c) => String(c.p_key).includes(':ip:203.0.113.7')), 'anonymous traffic is keyed by IP');
-  assert(admin.rpcCalls.some((c) => c.p_key === 'engd:u:ip:203.0.113.7' && c.p_window_seconds === 86_400 && c.p_max === 200));
+  const limiterKeys = admin.rpcCalls.map((c) => String(c.p_key)).filter((k) => !REFUSAL_GATE_KEY.test(k));
+  assert(limiterKeys.every((k) => HASHED_IP_KEY.test(k)), 'anonymous traffic is keyed by the hash of the address');
+  // The one refusal asked the cost-log gate once, under the same hashed identity.
+  assertEquals(admin.rpcCalls.filter((c) => REFUSAL_GATE_KEY.test(String(c.p_key))).map((c) => [c.p_key, c.p_max, c.p_window_seconds]),
+    [[`engmr:u:ip:${ADDR_CALLER_HASH}`, 1, 60]]);
+  assert(admin.rpcCalls.every((c) => !String(c.p_key).includes('203.0.113.7')), 'no key holds the address');
+  assert(admin.rpcCalls.some((c) => c.p_key === `engd:u:ip:${ADDR_CALLER_HASH}` && c.p_window_seconds === 86_400 && c.p_max === 200));
 });
 
 scopedEnv.test('rate: a signed-in caller is metered per account, not per IP', async () => {
@@ -249,7 +269,109 @@ scopedEnv.test('rate: a limiter error fails CLOSED (429), and a bad JWT is simpl
   );
   assertEquals(res.status, 429);
   assertEquals((await res.json()).error, 'rate_limited');
-  assert(String(admin.rpcCalls[0]?.p_key).includes(':ip:'), 'the unresolved JWT fell back to the IP key');
+  assert(/^engm:u:ip:[0-9a-f]{16}$/.test(String(admin.rpcCalls[0]?.p_key)), 'the unresolved JWT fell back to the address key');
+});
+
+/** Seven anonymous calls, each with its own headers over post()'s; the statuses and the per-minute keys. */
+async function sevenCalls(headersFor: (i: number) => Record<string, string>) {
+  const admin = makeAdmin();
+  const statuses: number[] = [];
+  for (let i = 0; i < 7; i++) {
+    const res = await handleEngineGenerate(post({ seed: `bucket-${i}`, config: { settType: 'thorp' } }, headersFor(i)), { adminClient: admin.adminClient });
+    statuses.push(res.status);
+    await res.body?.cancel();
+  }
+  const keys = [...new Set(admin.rpcCalls.map((c) => String(c.p_key)).filter((k) => k.startsWith('engm:')))];
+  return { admin, statuses, keys };
+}
+
+scopedEnv.test('rate: the same cf-connecting-ip with a different x-forwarded-for and x-real-ip on every call is refused at the limit', async () => {
+  const { statuses, keys } = await sevenCalls((i) => ({ 'x-forwarded-for': `198.51.100.${i + 1}`, 'x-real-ip': `192.0.2.${i + 1}` }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  assertEquals(keys, [`engm:u:ip:${ADDR_CALLER_HASH}`]);
+});
+
+scopedEnv.test('rate: no cf-connecting-ip, x-forwarded-for and x-real-ip varied on every call, is ONE bucket and is refused at the limit', async () => {
+  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': '', 'x-forwarded-for': `198.51.100.${i + 1}, 10.0.0.1`, 'x-real-ip': `192.0.2.${i + 1}` }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  assertEquals(keys, ['engm:u:ip:0.0.0.0']);
+});
+
+scopedEnv.test('rate: a malformed cf-connecting-ip falls to the shared bucket, and the cost log counts it there', async () => {
+  const malformed = ['203.0.113.300', 'not-an-address', '203.0.113.7, 198.51.100.1', '2001:db8::g', '1.2.3', '2001:db8:::7', '203.0.113.7x'];
+  const { admin, statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': malformed[i], 'x-forwarded-for': `198.51.100.${i + 1}` }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  assertEquals(keys, ['engm:u:ip:0.0.0.0']);
+  assertEquals(new Set(admin.inserts.map((x) => (x.row.props as Record<string, unknown>).caller_hash)).size, 1);
+});
+
+scopedEnv.test('rate: no limiter key holds the address (IPv4 and IPv6); two addresses get two keys', async () => {
+  const admin = makeAdmin();
+  for (const addr of ['203.0.113.7', '2001:db8::7', '198.51.100.23']) {
+    const res = await handleEngineGenerate(post({ seed: 'two', config: { settType: 'thorp' } }, { 'cf-connecting-ip': addr }), { adminClient: admin.adminClient });
+    assertEquals(res.status, 200);
+    await res.body?.cancel();
+  }
+  for (const c of admin.rpcCalls) {
+    const key = String(c.p_key);
+    assert(HASHED_IP_KEY.test(key), key);
+    for (const addr of ['203.0.113.7', '2001:db8::7', '198.51.100.23']) assert(!key.includes(addr), key);
+  }
+  const perMinute = [...new Set(admin.rpcCalls.map((c) => String(c.p_key)).filter((k) => k.startsWith('engm:')))];
+  assertEquals(perMinute.length, 3);
+  assertEquals(perMinute[0], `engm:u:ip:${ADDR_CALLER_HASH}`);
+});
+
+// A CALLER WITH NO ACCOUNT IS COUNTED ONCE (ENGINE-CURE 4, unit C): an IPv4 caller by its address, as
+// before; an IPv6 caller by its network, the first 64 bits, whatever form the address is written in;
+// an IPv4 address written inside an IPv6 one by that IPv4 address. An absent or malformed value as before.
+scopedEnv.test('rate: seven addresses of one IPv6 network, in any written form, share one bucket; the seventh is refused', async () => {
+  const network = ['2001:db8:1:2::1', '2001:db8:1:2::2', '2001:0db8:0001:0002:0000:0000:0000:0003', '2001:DB8:1:2::4',
+    '2001:db8:1:2:ffff:ffff:ffff:fffe', '2001:db8:1:2:0:0:0:6', '2001:db8:1:2::7'];
+  const { admin, statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': network[i] }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  assertEquals(keys.length, 1);
+  assert(HASHED_IP_KEY.test(keys[0]), keys[0]);
+  // The cost log counts the same caller, by the limiter key's own 16 hex.
+  assertEquals([...new Set(admin.inserts.map((x) => (x.row.props as Record<string, unknown>).caller_hash))], [keys[0].slice(-16)]);
+});
+
+scopedEnv.test('rate: two IPv6 networks hold two buckets', async () => {
+  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': i % 2 ? `2001:db8:1:3::${i + 1}` : `2001:db8:1:2::${i + 1}` }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 200]);
+  assertEquals(keys.length, 2);
+});
+
+scopedEnv.test('rate: an IPv4 caller is counted as before, by its own address', async () => {
+  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': i % 2 ? '203.0.113.8' : '203.0.113.7' }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 200]);
+  assertEquals(keys.length, 2);
+  assert(keys.includes(`engm:u:ip:${ADDR_CALLER_HASH}`));
+});
+
+scopedEnv.test('rate: an IPv4 address written inside an IPv6 one is counted with its IPv4 form', async () => {
+  const forms = ['203.0.113.7', '::ffff:203.0.113.7', '::FFFF:cb00:7107', '0:0:0:0:0:ffff:203.0.113.7', '203.0.113.7', '::ffff:cb00:7107', '203.0.113.7'];
+  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': forms[i] }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  assertEquals(keys, [`engm:u:ip:${ADDR_CALLER_HASH}`]);
+});
+
+scopedEnv.test('rate: an absent or malformed value answers as before (a zone, brackets, a port among them)', async () => {
+  const malformed = ['fe80::1%eth0', '[2001:db8:1:2::1]', '203.0.113.7:443', '[2001:db8:1:2::1]:443', '', '', '2001:db8:1:2::1/64'];
+  const { statuses, keys } = await sevenCalls((i) => ({ 'cf-connecting-ip': malformed[i] }));
+  assertEquals(statuses, [200, 200, 200, 200, 200, 200, 429]);
+  assertEquals(keys, ['engm:u:ip:0.0.0.0']);
+});
+
+scopedEnv.test('rate: the signed-in key is as it was, whatever the address headers say', async () => {
+  const admin = makeAdmin({ users: { 'jwt-u1': 'user-1' }, roles: { 'user-1': 'user' } });
+  const res = await handleEngineGenerate(
+    post({ seed: 'acct-hdr', config: { settType: 'thorp' } }, { Authorization: 'Bearer jwt-u1', 'x-forwarded-for': '198.51.100.9' }),
+    { adminClient: admin.adminClient },
+  );
+  assertEquals(res.status, 200);
+  await res.body?.cancel();
+  assertEquals(admin.rpcCalls.map((c) => c.p_key), ['engm:u:u:user-1', 'engd:u:u:user-1']);
 });
 
 scopedEnv.test('bot guard: an obvious bot UA is 403 before any client is made', async () => {
@@ -330,6 +452,28 @@ scopedEnv.test('GENERATE: past 32 KB, only the four toggle bags are admitted —
   assertEquals(res.status, 413);
   assertEquals((await res.json()).maxBytes, 32 * 1024);
   assertEquals(admin.made(), 0);
+});
+
+scopedEnv.test('DERIVE and REGEN: past 32 KB outside the record and toggle bags is 413 before any client; the bags keep the 1 MiB cap', async () => {
+  const nearbyResources: string[] = [];
+  while (JSON.stringify(nearbyResources).length < 40_000) nearbyResources.push(`resource-${nearbyResources.length}`);
+  const bodies = [
+    { op: 'derive', seed: 's', config: { settType: 'city', nearbyResources } },
+    { op: 'derive', seed: 's', config: { settType: 'city' }, pins: {}, extra: nearbyResources },
+    { op: 'regenSection', section: 'npcs', settlement: {}, config: { nearbyResources } },
+    { op: 'regenSection', section: 'history', settlement: {}, locks: {}, config: {}, extra: nearbyResources },
+  ];
+  for (const body of bodies) {
+    const admin = makeAdmin();
+    const res = await handleEngineGenerate(post(body), { adminClient: admin.adminClient });
+    assertEquals(res.status, 413, JSON.stringify(Object.keys(body)));
+    assertEquals(await res.json(), { error: 'payload_too_large', maxBytes: 32 * 1024 });
+    assertEquals(admin.made(), 0);
+  }
+  const pad = 'x'.repeat(300 * 1024);
+  const bagged = await handleEngineGenerate(post({ op: 'regenSection', section: 'npcs', settlement: { institutions: 5, pad }, locks: { pad }, config: {} }), { adminClient: makeAdmin().adminClient });
+  assertEquals(bagged.status, 422, 'past the caps and the meter; the pass refuses the record');
+  await bagged.body?.cancel();
 });
 
 scopedEnv.test('OPS: an unknown op and a non-object pins bag are refused 400', async () => {
@@ -471,4 +615,106 @@ scopedEnv.test('COST LOG: rate_limited, refused (inactive) and failed are logged
   const ok = await handleEngineGenerate(post({ seed: cases.seeds[0], config: cases.config }), { adminClient: broken.adminClient });
   assertEquals(ok.status, 200);
   assert((await ok.json()).settlement, 'the town still answers');
+});
+
+// ── The sixteenth chair's rulings on parts B and C (2026-12-06) ─────────────────────────
+
+/** `n` derive calls from one address through one stub; their statuses. */
+async function deriveCalls(admin: ReturnType<typeof makeAdmin>, ip: string, n: number) {
+  const statuses: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const res = await handleEngineGenerate(post({ op: 'derive', seed: 's', config: { settType: 'thorp' } }, { 'cf-connecting-ip': ip }), { adminClient: admin.adminClient });
+    statuses.push(res.status);
+    await res.body?.cancel();
+  }
+  return statuses;
+}
+const outcomesOf = (admin: ReturnType<typeof makeAdmin>) => admin.inserts.map((x) => (x.row.props as Record<string, unknown>).outcome);
+
+scopedEnv.test('COST LOG: a refused call writes at most one row per limiter key per limiter window; a second key its own; allowed calls as before', async () => {
+  const admin = makeAdmin();
+  const statuses = await deriveCalls(admin, '203.0.113.7', 26);
+  assertEquals(statuses, [...Array(6).fill(200), ...Array(20).fill(429)]);
+  assertEquals(outcomesOf(admin), [...Array(6).fill('ok'), 'rate_limited']);
+  await deriveCalls(admin, '198.51.100.23', 10);
+  const limited = admin.inserts.filter((x) => (x.row.props as Record<string, unknown>).outcome === 'rate_limited');
+  assertEquals(limited.length, 2);
+  assertEquals(new Set(limited.map((x) => (x.row.props as Record<string, unknown>).caller_hash)).size, 2);
+  assertEquals(outcomesOf(admin).filter((o) => o === 'ok').length, 12);
+});
+
+scopedEnv.test('COST LOG: a limiter that errors answers 429 every time and writes no row', async () => {
+  const admin = makeAdmin({ rateError: true });
+  assertEquals(await deriveCalls(admin, '203.0.113.7', 4), [429, 429, 429, 429]);
+  assertEquals(admin.inserts.length, 0);
+});
+
+const WHOLE_CAP = 1024 * 1024;
+const PIECE = 64 * 1024;
+
+/** A request whose body is `bytes`, served in PIECE chunks, counting what the reader pulls. */
+function streamedPost(bytes: Uint8Array, headers: Record<string, string> = {}) {
+  const seen = { pulled: 0, done: false };
+  let at = 0;
+  const body = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      if (at >= bytes.length) { seen.done = true; controller.close(); return; }
+      const piece = bytes.subarray(at, at + PIECE);
+      at += piece.length;
+      seen.pulled += piece.length;
+      controller.enqueue(piece);
+    },
+  }, { highWaterMark: 0 });
+  const init: RequestInit & { duplex?: string } = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'user-agent': BROWSER_UA, 'cf-connecting-ip': '203.0.113.7', ...headers },
+    body,
+    duplex: 'half',
+  };
+  return { req: new Request('https://edge.test/functions/v1/engine-generate', init), seen };
+}
+
+/** A derive body of about `size` bytes, its pins bag padded. */
+function deriveBytes(size: number): Uint8Array {
+  const head = '{"op":"derive","seed":"s","config":{"settType":"thorp"},"pins":{"pad":"';
+  const tail = '"}}';
+  return new TextEncoder().encode(head + 'x'.repeat(Math.max(0, size - head.length - tail.length)) + tail);
+}
+
+scopedEnv.test('BODY: a declared content-length past the whole-body cap is 413 before any byte is read', async () => {
+  const admin = makeAdmin();
+  const bytes = deriveBytes(2 * WHOLE_CAP);
+  const { req, seen } = streamedPost(bytes, { 'content-length': String(bytes.length) });
+  const res = await handleEngineGenerate(req, { adminClient: admin.adminClient });
+  assertEquals(res.status, 413);
+  assertEquals(await res.json(), { error: 'payload_too_large', maxBytes: WHOLE_CAP });
+  assertEquals(seen.pulled, 0);
+  assertEquals(admin.made(), 0);
+});
+
+scopedEnv.test('BODY: no content-length, or one the body does not match, is read only until the cap is passed, then 413', async () => {
+  for (const headers of [{}, { 'content-length': '1024' }]) {
+    const admin = makeAdmin();
+    const { req, seen } = streamedPost(deriveBytes(4 * WHOLE_CAP), headers);
+    const res = await handleEngineGenerate(req, { adminClient: admin.adminClient });
+    assertEquals(res.status, 413, JSON.stringify(headers));
+    assertEquals(await res.json(), { error: 'payload_too_large', maxBytes: WHOLE_CAP });
+    assert(seen.pulled <= WHOLE_CAP + PIECE, `read ${seen.pulled} bytes`);
+    assertEquals(seen.done, false);
+    assertEquals(admin.made(), 0);
+  }
+});
+
+scopedEnv.test('BODY: an honest body is served as today (a matching content-length; a streamed body under the cap)', async () => {
+  const plain = new TextEncoder().encode(JSON.stringify({ op: 'derive', seed: 's', config: { settType: 'thorp' } }));
+  const declared = streamedPost(plain, { 'content-length': String(plain.length) });
+  const first = await handleEngineGenerate(declared.req, { adminClient: makeAdmin().adminClient });
+  assertEquals(first.status, 200);
+  await first.body?.cancel();
+  const big = deriveBytes(WHOLE_CAP - 64);
+  const open = streamedPost(big);
+  const second = await handleEngineGenerate(open.req, { adminClient: makeAdmin().adminClient });
+  assertEquals(second.status, 200);
+  await second.body?.cancel();
+  assertEquals(open.seen.pulled, big.length);
 });

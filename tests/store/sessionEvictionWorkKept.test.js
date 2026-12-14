@@ -1,11 +1,13 @@
 /** @vitest-environment jsdom */
 /**
- * sessionEvictionWorkKept.test.js — RULED-9 row SE1's condition, by execution.
+ * sessionEvictionWorkKept.test.js: the eviction banner's keeping clauses, by execution
+ * (RULED-9 row SE1, re-pointed by ENGINE-CURE 8, B3-1).
  *
  * The signed-out banner (src/components/SessionEvictedBanner.jsx) tells the reader
- * "Your work on this page is kept." The ruling accepted that sentence on one
- * condition: the work behind the banner is still there after the person signs in
- * again. THE LIFECYCLE PIN (sessionEvictionLifecycle.pin.test.js) stops before the
+ * "Anything on this page that is not saved yet is kept only while this page stays
+ * open. To keep it, sign in again here with your password, ..." Those clauses hold on
+ * one condition this file runs: the work behind the banner is still there after the
+ * person signs in again in the same tab. THE LIFECYCLE PIN (sessionEvictionLifecycle.pin.test.js) stops before the
  * auth service's SIGNED_OUT; this file runs the whole path through the store's own
  * auth listener: eviction, SIGNED_OUT (clearAuth), then SIGNED_IN, and reads the
  * town in the editor and the persisted settings at the end.
@@ -24,7 +26,7 @@ vi.mock('../../src/lib/authIntents.js', () => ({ consume: () => {} }));
 
 afterEach(() => { vi.restoreAllMocks(); });
 
-describe('SE1: the work on the page is kept through eviction and a new sign-in', () => {
+describe('SE1 (B3-1): the work on the page is kept through eviction and a sign-in in the same tab', () => {
   test('the town in the editor and the persisted settings survive SIGNED_OUT and SIGNED_IN', async () => {
     /** @type {null | ((...a: any[]) => void)} */
     let listener = null;

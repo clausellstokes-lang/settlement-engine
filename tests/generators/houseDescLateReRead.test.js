@@ -67,7 +67,8 @@ const RED = [
 const KEEP = [
   ['r2r-city-23', OLIGARCHY, 'Civic power belongs solely to the wealthy merchant families'],
   ['r2r-city-11', OLIGARCHY, 'monopolise power here'],
-  ['r2r-city-29', OLIGARCHY, 'hold exclusive civic power'],
+  // ENGINE-CURE 19 (the chair's ruling of 00:52 UTC, 2026-12-14): was r2r-city-29, whose premise was the stale word (a rival's word a band below its share); the first r2r-city to hold it now
+  ['r2r-city-139', OLIGARCHY, 'hold exclusive civic power'],
 ];
 
 describe('TAIL-HOUSES-5 batch 8: the late re-read reaches a house description (H20 (ii))', () => {

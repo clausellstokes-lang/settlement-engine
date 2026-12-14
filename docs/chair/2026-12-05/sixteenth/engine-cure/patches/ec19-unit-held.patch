@@ -1,0 +1,326 @@
+diff --git a/src/generators/density/applyDensityLaw.js b/src/generators/density/applyDensityLaw.js
+index 2a72067df..24fe01c7f 100644
+--- a/src/generators/density/applyDensityLaw.js
++++ b/src/generators/density/applyDensityLaw.js
+@@ -66,6 +66,8 @@ import { rollDensityPlan } from './densityRoll.js';
+ import { clamp01 } from '../../kernel/math.js';
+ import { prosperityRank01 } from '../../domain/prosperityRank.js';
+ import { renormalizeFactionPower } from '../power/rulingStructure.js';
++import { keepOneDominant, powerLabelOf } from '../../domain/factions/powerBands.js'; // ENGINE-CURE 18: the one band table
++import { settleClaimsToFinalLabel } from '../power/claimStanding.js'; import { isMaterializedCustomContent, nativeSemanticNames } from '../../domain/content/customContentSemanticAuthority.js'; // ENGINE-CURE 19: the claims read again
+ import { settleHouselessPowers } from '../power/rulerKin.js';
+ import { stressPowerRowOf } from '../../domain/people/stressPowerFaces.js';
+ 
+@@ -390,15 +392,41 @@ export function pruneToRoster(powerStructure, removed) {
+  * that tail took. Returns the input BY REFERENCE for a v1 world and for a roster already at
+  * 100; otherwise a new powerStructure whose seats are copies, renormalised. No draw.
+  *
++ * ENGINE-CURE 19 (the nineteenth chair's N-58 point 1): where a seat's word moves, its claim is read again
++ * (`claimsReadOnMovedWords`, below), so every stored sentence settled to a power's word is settled to the word stored.
++ *
+  * @param {{config?: Record<string, unknown>,
+- *          powerStructure?: {factions?: Array<Record<string, unknown>>}|null}} input
++ *          powerStructure?: {factions?: Array<Record<string, unknown>>}|null,
++ *          tier?: string, institutions?: unknown}} input
+  */
+ export function conserveSeatPower(input) {
+   const powerStructure = input.powerStructure;
+   if (!rollsRegisterVii(input.config || {}) || !powerStructure) return powerStructure;
+   const copy = { ...powerStructure };
+   conservePower(copy);
+-  return copy.factions === powerStructure.factions ? powerStructure : copy;
++  if (copy.factions === powerStructure.factions) return powerStructure;
++  claimsReadOnMovedWords(powerStructure.factions || [], copy.factions || [], input);
++  return copy;
++}
++
++/**
++ * THE CLAIMS READ AGAIN WHERE THE CONSERVATION MOVED A WORD (ENGINE-CURE 19; N-58 point 1: every stored sentence settled to
++ * a power's word is settled to the word the town stores). The power step settled each power's claim to its word
++ * (`power/claimStanding.js :: settleClaimsToLabel`); the conservation then moves shares and sets each moved share's word
++ * again (`conservePower`), and a word it LOWERS leaves a claim the new word denies. Each seat whose word moved (the
++ * renormalised roster keeps the roster's order, so a seat is read against its own row) has its claim read again by the
++ * power step's own label rules, from the word as stored, on the roster's native house names as the power step reads them
++ * (`settleClaimsToFinalLabel`). A seat whose word did not move is not read; no draw; the seats written are the copies
++ * `conservePower` made.
++ * @param {Array<Record<string, unknown>>} was the roster before the conservation
++ * @param {Array<Record<string, unknown>>} factions the conserved roster's seats, in the same order
++ * @param {{tier?: string, institutions?: unknown}} input
++ */
++function claimsReadOnMovedWords(was, factions, input) {
++  const moved = new Set(factions.filter((seat, i) => seat.powerLabel !== was[i]?.powerLabel));
++  if (!moved.size) return;
++  const houses = (Array.isArray(input.institutions) ? input.institutions : []).filter((i) => !isMaterializedCustomContent(i));
++  settleClaimsToFinalLabel(factions, moved, String(input.tier || ''), nativeSemanticNames(houses).map((n) => n.toLowerCase()));
+ }
+ 
+ function conservePower(powerStructure) {
+@@ -407,6 +435,12 @@ function conservePower(powerStructure) {
+   const sum = factions.reduce((acc, seat) => acc + num(seat.power, 0), 0);
+   if (sum === 100 && factions.every(seat => Number.isInteger(seat.power))) return;
+   powerStructure.factions = renormalizeFactionPower(factions.map(seat => ({ ...seat })));
++  // ENGINE-CURE 18 (N-53 point 3; the class, E-106 point 5): THE WORD IS THE BAND OF THE SHARE AS STORED. The power step
++  // labelled each seat from its share of that time; the renormalisation above moves the share, so each seat's word is set
++  // again from the share as stored, by the engine's one band table, the one-Dominant rule after (as
++  // `economyReconciliation` and `neighbourFactions` do after their own). No share moves; a seat with no word gets none.
++  for (const seat of powerStructure.factions) if ('powerLabel' in seat) seat.powerLabel = powerLabelOf(seat.power);
++  keepOneDominant(powerStructure.factions);
+ }
+ 
+ /**
+diff --git a/src/generators/power/claimStanding.js b/src/generators/power/claimStanding.js
+index a36fef71f..5d54ffd88 100644
+--- a/src/generators/power/claimStanding.js
++++ b/src/generators/power/claimStanding.js
+@@ -315,7 +315,29 @@ export function settleClaimsToLabel(factions, tier, instNames = [], legitimacy =
+       }
+     }
+   }
++  settleRungsToLabel(factions, factions, tier, instNames, governing);
++  const seat = factions.find((x) => x?.isGoverning);
++  const arcaneSeat = seat?.category === 'magic';
++  const seatRank = LABEL_RANK[String(seat?.powerLabel)] ?? -1;
++  const warehouse = instNames.map((n) => catalogIdForName(n)).some((id) => WAREHOUSE_IDS.has(id));
+   for (const f of factions) {
++    if (typeof f?.desc !== 'string') continue;
++    if (!seatIsCouncil(governing)) for (const [said, twin] of SEAT_WORDS) f.desc = f.desc.replace(said, twin);
++    if (!warehouse) f.desc = f.desc.replace('they set prices, control warehousing, and fund', 'they set prices and fund');
++    if (arcaneSeat && !f.isGoverning) f.desc = f.desc.replace(ARCANE_ADVISORY, ARCANE_ADVISORY_UNDER_ARCANE_SEAT);
++    settleUnderworldToSeat(f, seatRank);
++    if (holderName !== null && f.faction === holderName) f.desc = withoutSeatAccess(f.desc);
++  }
++}
++
++/**
++ * The label's rungs (COHERENCE-POWERS-8), over `rows` of the roster: each row whose label is Minor or Suppressed and whose
++ * description opens with a claim that label denies takes its ladder's rung for that label; the roster is the rung's context.
++ * @param {Array<Record<string, any>>} rows @param {Array<Record<string, any>>} factions @param {string} tier
++ * @param {string[]} instNames @param {string} governing
++ */
++function settleRungsToLabel(rows, factions, tier, instNames, governing) {
++  for (const f of rows) {
+     const label = f?.powerLabel;
+     if (label !== 'Minor' && label !== 'Suppressed') continue;
+     const desc = typeof f.desc === 'string' ? f.desc : '';
+@@ -331,19 +353,35 @@ export function settleClaimsToLabel(factions, tier, instNames = [], legitimacy =
+     if (line === null) continue;
+     f.desc = line + desc.slice(end);
+   }
++}
++
++/** The underworld's claim under a seat whose label stands above the guild's (P29: read on the labels alone). @param {Record<string, any>} f @param {number} seatRank */
++function settleUnderworldToSeat(f, seatRank) {
++  if (typeof f?.desc !== 'string' || f.isGoverning) return;
++  if (seatRank > (LABEL_RANK[String(f.powerLabel)] ?? 99) && f.desc.startsWith(UNDERWORLD_CLAIM)) {
++    f.desc = UNDERWORLD_UNDER_STRONGER_SEAT + f.desc.slice(UNDERWORLD_CLAIM.length);
++  }
++}
++
++/**
++ * THE CLAIMS READ AGAIN AFTER THE CONSERVATION (ENGINE-CURE 19; the nineteenth chair's N-58 point 1: every stored sentence
++ * settled to a power's word is settled to the word the town stores). The density law's seat-power conservation
++ * (`density/applyDensityLaw.js :: conserveSeatPower`) moves shares after the power step settled the claims, and sets each moved
++ * share's word again from the share as stored; a word it LOWERS leaves a claim the new word denies. Here the two label rules of
++ * `settleClaimsToLabel` read again, by their own rule, from the word as stored: the rungs on each row whose word moved, and the
++ * underworld's claim on each such row (on every row where the seat's own word moved). The seat's crisis lines, the seat's
++ * words, the warehouse and the holder's clause read no power's word and are not read again. No new line; no draw; mutates the
++ * rows it is handed, which the conservation copied.
++ * @param {Array<Record<string, any>>} factions the conserved roster
++ * @param {ReadonlySet<Record<string, any>>} moved the rows whose word the conservation moved
++ * @param {string} tier @param {string[]} instNames the roster's house names, lower-cased
++ */
++export function settleClaimsToFinalLabel(factions, moved, tier, instNames) {
++  if (!moved.size) return;
++  const governing = String(factions.find((x) => x?.isGoverning)?.faction || '');
++  settleRungsToLabel(factions.filter((f) => moved.has(f)), factions, tier, instNames, governing);
+   const seat = factions.find((x) => x?.isGoverning);
+-  const arcaneSeat = seat?.category === 'magic';
+   const seatRank = LABEL_RANK[String(seat?.powerLabel)] ?? -1;
+-  const warehouse = instNames.map((n) => catalogIdForName(n)).some((id) => WAREHOUSE_IDS.has(id));
+-  for (const f of factions) {
+-    if (typeof f?.desc !== 'string') continue;
+-    if (!seatIsCouncil(governing)) for (const [said, twin] of SEAT_WORDS) f.desc = f.desc.replace(said, twin);
+-    if (!warehouse) f.desc = f.desc.replace('they set prices, control warehousing, and fund', 'they set prices and fund');
+-    if (arcaneSeat && !f.isGoverning) f.desc = f.desc.replace(ARCANE_ADVISORY, ARCANE_ADVISORY_UNDER_ARCANE_SEAT);
+-    if (!f.isGoverning && seatRank > (LABEL_RANK[String(f.powerLabel)] ?? 99) && f.desc.startsWith(UNDERWORLD_CLAIM)) {
+-      f.desc = UNDERWORLD_UNDER_STRONGER_SEAT + f.desc.slice(UNDERWORLD_CLAIM.length);
+-    }
+-    if (holderName !== null && f.faction === holderName) f.desc = withoutSeatAccess(f.desc);
+-  }
++  for (const f of factions) if (moved.has(f) || (!!seat && moved.has(seat))) settleUnderworldToSeat(f, seatRank);
+ }
+ 
+diff --git a/src/generators/steps/assembleSettlement.js b/src/generators/steps/assembleSettlement.js
+index c403234e4..76a9391f0 100644
+--- a/src/generators/steps/assembleSettlement.js
++++ b/src/generators/steps/assembleSettlement.js
+@@ -351,7 +351,7 @@ registerStep('assembleSettlement', {
+   // roster already at 100; no draw. A HELD powerStructure is the DM's and is not rewritten.
+   if (chooseOrPin(pins, 'powerStructure', () => UNPINNED) === UNPINNED) {
+     const conserved = conserveSeatPower({
+-      config: settlement.config, powerStructure: settlement.powerStructure,
++      config: settlement.config, powerStructure: settlement.powerStructure, tier: settlement.tier, institutions: settlement.institutions, // ENGINE-CURE 19: the claims read again (applyDensityLaw.js)
+     });
+     if (conserved !== settlement.powerStructure) settlement.powerStructure = conserved;
+     // COHERENCE-POWERS-3 (F2): every text that names a power reads the final roster (power/rosterText.js). Only where
+diff --git a/tests/components/defenseUnderworldLine.test.jsx b/tests/components/defenseUnderworldLine.test.jsx
+index 6534ec280..098966d0c 100644
+--- a/tests/components/defenseUnderworldLine.test.jsx
++++ b/tests/components/defenseUnderworldLine.test.jsx
+@@ -10,6 +10,8 @@
+  *
+  * RED-FIRST at aac79b808: the reader's rr2s-city-famine-rand-1 and rr2s-metropolis-calm-rand-1 print
+  * "Underworld: Thieves' Guild · Minor" (power 18); after the cure, "Underworld: Thieves' Guild".
++ * ENGINE-CURE 19 (N-58 point 1 (b), bound 5): the stored word is now the band of the share it stores (18: "Significant"), so
++ * the premise is re-aimed to that band; the line still names the faction alone.
+  */
+ import { afterEach, beforeAll, describe, expect, test } from 'vitest';
+ import { cleanup, fireEvent, render } from '@testing-library/react';
+@@ -43,10 +45,10 @@ beforeAll(async () => {
+ afterEach(cleanup);
+ 
+ describe('the Underworld line names the faction and leaves its strength to the Power tab', () => {
+-  test('the premise: a criminal faction whose stored label is off its own figure', () => {
++  test('the premise: a criminal faction with a stored figure and the band of that figure', () => {
+     const famine = TABS.find((t) => t.seed === 'rr2s-city-famine-rand-1');
+     expect(famine.crim?.power).toBe(18);
+-    expect(famine.crim?.powerLabel).toBe('Minor');
++    expect(famine.crim?.powerLabel).toBe('Significant'); // ENGINE-CURE 19: was 'Minor', the stale word
+   });
+   test('each line is the faction by name, with no band', () => {
+     const failures = collectSeedFailures(TABS, ({ crim, lines }) => {
+diff --git a/tests/domain/facts/seatOutranked.test.js b/tests/domain/facts/seatOutranked.test.js
+index a14a23a78..c53e9fad6 100644
+--- a/tests/domain/facts/seatOutranked.test.js
++++ b/tests/domain/facts/seatOutranked.test.js
+@@ -4,6 +4,9 @@
+  * `factsOf.js`, `factLayers.js`), and its one declaring line (DS-POW-4 › Holding v3, "no rival yet outweighs"). The real
+  * row is the control: the census's r2s-under_siege-city-1, its Ecclesiastical Council (Significant) under a Military/Guard
+  * rated Strong, the line printed there at 600b7683a (REVIEW-BAR-5's C38889 is the same shape under an occupation).
++ * ENGINE-CURE 19 (N-58 point 1 (b), bound 5): that town's seat word was stale below its stored share; set to the band of the
++ * share, its seat is Dominant and outranked by none, so the control is chosen again by this test's own predicate in the same
++ * corpus: r2s-under_siege-city-4, its Merchant Guild Council (Minor) under a Military/Guard rated Strong.
+  *
+  * @enforced-by npx vitest run tests/domain/facts/seatOutranked.test.js
+  */
+@@ -32,7 +35,7 @@ const declaring = () => {
+ };
+ 
+ /** the control: the census's town where the line printed beside an outranked seat at 600b7683a (CENSUS-3's r2s- shape) */
+-const CONTROL = 'r2s-under_siege-city-1';
++const CONTROL = 'r2s-under_siege-city-4'; // ENGINE-CURE 19: was 'r2s-under_siege-city-1' (above)
+ const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
+ /** @type {any} */ let controlTown = null;
+ beforeAll(async () => {
+diff --git a/tests/generators/claimsReadAfterConserve.test.js b/tests/generators/claimsReadAfterConserve.test.js
+new file mode 100644
+index 000000000..dad7343b2
+--- /dev/null
++++ b/tests/generators/claimsReadAfterConserve.test.js
+@@ -0,0 +1,49 @@
++/**
++ * claimsReadAfterConserve.test.js: ENGINE-CURE 19 (the nineteenth chair's N-58 point 1): EVERY STORED SENTENCE SETTLED TO A
++ * POWER'S WORD IS SETTLED TO THE WORD THE TOWN STORES. The density law's seat-power conservation moves shares after the power
++ * step settled each power's claim to its word (`power/claimStanding.js :: settleClaimsToLabel`), and sets each moved share's
++ * word again; where it moves a word, the claim is read again by the same label rules from the word as stored
++ * (`settleClaimsToFinalLabel`, called by `steps/assembleSettlement.js :: claimsReadAfterConserve`). The towns are held by the
++ * two coherence laws (`powerDescClaimLabel.test.js`, `bar5PowersStanding.test.js`), unchanged; this file holds the reading
++ * itself on a constructed roster: the rungs and the underworld's claim read again where a word moved, and nothing read where
++ * none did. Every expected line is a literal.
++ */
++import { describe, expect, it } from 'vitest';
++import { settleClaimsToFinalLabel } from '../../src/generators/power/claimStanding.js';
++
++const CHURCH = "Church holds substantial temporal power; tithes fund civic works and the clergy's opinion on appointments carries decisive weight.";
++const ARCANE = 'Wizard towers and mage guilds hold genuine political weight; their services are structurally irreplaceable and they know it.';
++const UNDERWORLD = 'Underworld effectively controls vice, smuggling, and key officials; the nominal government tolerates this because it cannot currently change it.';
++
++/** a roster after the conservation: the seat's word and the church's moved, the arcane's and the guild's did not */
++function conserved() {
++  const seat = { faction: 'Town Council', isGoverning: true, power: 40, powerLabel: 'Dominant', desc: 'The council governs.' };
++  const church = { faction: 'Religious Authorities', power: 17, powerLabel: 'Minor', desc: `${CHURCH} They answer to the council.` };
++  const arcane = { faction: 'Arcane Orders', power: 12, powerLabel: 'Minor', desc: ARCANE };
++  const guild = { faction: "Thieves' Guild", power: 20, powerLabel: 'Significant', desc: UNDERWORLD };
++  return { roster: [seat, church, arcane, guild], seat, church, arcane, guild };
++}
++
++describe('ENGINE-CURE 19: the claims read again on the words the conservation moved', () => {
++  it('a moved word that denies its claim takes the rung for that word; the coda is kept', () => {
++    const { roster, seat, church } = conserved();
++    settleClaimsToFinalLabel(roster, new Set([seat, church]), 'city', []);
++    expect(church.desc).toBe('Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited. They answer to the council.');
++  });
++  it('a row whose word did not move is not read, though its claim stands beside a low word', () => {
++    const { roster, seat, church, arcane } = conserved();
++    settleClaimsToFinalLabel(roster, new Set([seat, church]), 'city', []);
++    expect(arcane.desc).toBe(ARCANE);
++  });
++  it('where the seat\'s word moved, the underworld\'s claim reads the seat as stronger', () => {
++    const { roster, seat, guild } = conserved();
++    settleClaimsToFinalLabel(roster, new Set([seat]), 'city', []);
++    expect(guild.desc).toBe('Underworld effectively controls vice and key officials; the seat is stronger, but has not moved to break its hold.');
++  });
++  it('nothing moved, nothing read', () => {
++    const { roster } = conserved();
++    const before = JSON.stringify(roster);
++    settleClaimsToFinalLabel(roster, new Set(), 'city', []);
++    expect(JSON.stringify(roster)).toBe(before);
++  });
++});
+diff --git a/tests/generators/powerWordBandOfStoredShare.test.js b/tests/generators/powerWordBandOfStoredShare.test.js
+new file mode 100644
+index 000000000..6dade95b0
+--- /dev/null
++++ b/tests/generators/powerWordBandOfStoredShare.test.js
+@@ -0,0 +1,51 @@
++/**
++ * powerWordBandOfStoredShare.test.js: ENGINE-CURE 18 (the nineteenth chair's N-53 point 3; the class, the eighteenth
++ * chair's E-106 point 5): A STORED WORD THAT IS THE BAND OF A FIGURE IS THE BAND OF THE FIGURE AS STORED.
++ *
++ * THE GUARANTEE: in every town, however it is made, every power's stored strength word (`powerLabel`) is the band of its
++ * stored share (`power`) by the engine's one band table (`domain/factions/powerBands.js :: powerLabelOf`), the one-Dominant
++ * rule (`keepOneDominant`) applied after.
++ *
++ * MEASURED (ENGINE-CURE 17, `docs/chair/2026-12-05/sixteenth/engine-cure/tools/powerWord.measure.mjs`): through the create
++ * boundary (`birthConfig`), 847 of 1,844 powers of the golden master's 525 configurations held a word one band or more
++ * below the band of their stored share, in 296 towns: the density law's seat-power conservation
++ * (`applyDensityLaw.js :: conserveSeatPower`) renormalises the roster after the power step labelled it, and set no word.
++ *
++ * The arm: a fifth of the golden master's configurations (every fifth row, all six tiers), each made through the create
++ * boundary with its own seed; every power of every town is read. The expected word is the one band table, read here.
++ */
++import { beforeAll, describe, expect, it } from 'vitest';
++import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
++import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
++import { keepOneDominant, powerLabelOf } from '../../src/domain/factions/powerBands.js';
++import { goldenCorpus } from '../helpers/goldenMasterCorpus.js';
++
++/** The words the one band table and the one-Dominant rule give a roster's stored shares. @param {any[]} factions */
++function wordsOfStoredShares(factions) {
++  const rows = factions.map((f) => ({ power: f.power, powerLabel: powerLabelOf(f.power) }));
++  keepOneDominant(rows);
++  return rows.map((r) => r.powerLabel);
++}
++
++describe('ENGINE-CURE 18: every power\'s stored strength word is the band of its stored share', () => {
++  beforeAll(async () => { await loadGenerationLawPayloads(); }, 180_000);
++
++  it('through the create boundary, every fifth configuration of the golden master\'s corpus: no power\'s word is off its share', () => {
++    const rows = goldenCorpus().filter((_, i) => i % 5 === 0);
++    /** @type {string[]} */
++    const off = [];
++    let powers = 0;
++    for (const config of rows) {
++      const { _seed, ...raw } = config;
++      const town = /** @type {any} */ (generateSettlementPipeline(birthConfig(raw), null, { seed: _seed, customContent: {} }));
++      const factions = town.powerStructure?.factions || [];
++      const want = wordsOfStoredShares(factions);
++      factions.forEach((f, i) => {
++        powers += 1;
++        if (f.powerLabel !== want[i]) off.push(`${raw.settType}|${raw.culture}|${_seed} :: ${f.faction} ${f.power} "${f.powerLabel}" (the band: "${want[i]}")`);
++      });
++    }
++    expect(powers).toBeGreaterThan(0);
++    expect(off).toEqual([]);
++  }, 1_800_000);
++});

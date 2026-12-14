@@ -28,7 +28,7 @@ export const ROWS = [
   ['RULED-9', 'RT1', 'src/main.jsx', '<h2>Render Error</h2>', '<h2>This page could not be shown.</h2>'],
   ['RULED-9', 'RT3', 'src/main.jsx', '<h2>This page could not be shown.</h2>\n          <pre>', '<p>Reload the page to try again.</p>'],
   ['RULED-9', 'LD2', 'src/components/primitives/AvailableAtLaunchDialog.jsx', 'your settlement is saved and will be ready', "'Exports open at launch. Your saved work stays in your Library.'"],
-  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'another device. Your work is saved.', 'another device. Your work on this page is kept.'],
+  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'another device. Your work is saved.', 'Anything on this page that is not\n        saved yet is kept only while this page stays open.'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1
   ['RULED-9', 'CS1', 'src/components/CampaignSyncBanner.jsx', "'Saving your changes to the cloud…'", "'Saving your changes…'"],
   ['RULED-9', 'CS2', 'src/components/CampaignSyncBanner.jsx', "'Some changes could not be saved to the cloud.'", "'Some changes could not be saved to your account.'"],
   ['RULED-9', 'CS3', 'src/components/CampaignSyncBanner.jsx', '`${syncing} syncing`', '`${failed} not saved`'],

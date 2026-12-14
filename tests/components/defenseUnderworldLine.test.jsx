@@ -10,6 +10,8 @@
  *
  * RED-FIRST at aac79b808: the reader's rr2s-city-famine-rand-1 and rr2s-metropolis-calm-rand-1 print
  * "Underworld: Thieves' Guild · Minor" (power 18); after the cure, "Underworld: Thieves' Guild".
+ * ENGINE-CURE 19 (N-58 point 1 (b), bound 5): the stored word is now the band of the share it stores (18: "Significant"), so
+ * the premise is re-aimed to that band; the line still names the faction alone.
  */
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -43,10 +45,10 @@ beforeAll(async () => {
 afterEach(cleanup);
 
 describe('the Underworld line names the faction and leaves its strength to the Power tab', () => {
-  test('the premise: a criminal faction whose stored label is off its own figure', () => {
+  test('the premise: a criminal faction with a stored figure and the band of that figure', () => {
     const famine = TABS.find((t) => t.seed === 'rr2s-city-famine-rand-1');
     expect(famine.crim?.power).toBe(18);
-    expect(famine.crim?.powerLabel).toBe('Minor');
+    expect(famine.crim?.powerLabel).toBe('Significant'); // ENGINE-CURE 19: was 'Minor', the stale word
   });
   test('each line is the faction by name, with no band', () => {
     const failures = collectSeedFailures(TABS, ({ crim, lines }) => {

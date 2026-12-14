@@ -72,6 +72,25 @@ describe('HomeHero: a generation the engine service refused', () => {
     });
   }
 
+  // ENGINE-CURE 5, unit B1: a session another device has claimed is said by the store's own
+  // eviction banner. The hero adds nothing of its own, so nothing advises trying again.
+  const refusedTyped = (serverError) => Object.assign(new Error('refused'),
+    { code: 'engine_refused', status: 401, serverError });
+  it('a superseded session: the hero prints nothing of its own', async () => {
+    storeState.generateSettlement.mockRejectedValue(refusedTyped('session_superseded'));
+    render(<HomeHero onSignIn={() => {}} onNavigate={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /forge a /i }));
+    await vi.waitFor(() => expect(storeState.generateSettlement).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r, 0));
+    expect(screen.queryByRole('alert'), 'no alert: the eviction banner speaks').toBeNull();
+  });
+  it('control: a 401 without the marker still says forgeStart', async () => {
+    storeState.generateSettlement.mockRejectedValue(refusedTyped('Unauthorized'));
+    render(<HomeHero onSignIn={() => {}} onNavigate={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: /forge a /i }));
+    expect((await screen.findByRole('alert')).textContent).toContain(t('errors.forgeStart'));
+  });
+
   it('control: an unnamed throw still says forgeStart', async () => {
     storeState.generateSettlement.mockRejectedValue(new Error('boom'));
     render(<HomeHero onSignIn={() => {}} onNavigate={() => {}} />);

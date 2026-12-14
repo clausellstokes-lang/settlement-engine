@@ -315,7 +315,29 @@ export function settleClaimsToLabel(factions, tier, instNames = [], legitimacy =
       }
     }
   }
+  settleRungsToLabel(factions, factions, tier, instNames, governing);
+  const seat = factions.find((x) => x?.isGoverning);
+  const arcaneSeat = seat?.category === 'magic';
+  const seatRank = LABEL_RANK[String(seat?.powerLabel)] ?? -1;
+  const warehouse = instNames.map((n) => catalogIdForName(n)).some((id) => WAREHOUSE_IDS.has(id));
   for (const f of factions) {
+    if (typeof f?.desc !== 'string') continue;
+    if (!seatIsCouncil(governing)) for (const [said, twin] of SEAT_WORDS) f.desc = f.desc.replace(said, twin);
+    if (!warehouse) f.desc = f.desc.replace('they set prices, control warehousing, and fund', 'they set prices and fund');
+    if (arcaneSeat && !f.isGoverning) f.desc = f.desc.replace(ARCANE_ADVISORY, ARCANE_ADVISORY_UNDER_ARCANE_SEAT);
+    settleUnderworldToSeat(f, seatRank);
+    if (holderName !== null && f.faction === holderName) f.desc = withoutSeatAccess(f.desc);
+  }
+}
+
+/**
+ * The label's rungs (COHERENCE-POWERS-8), over `rows` of the roster: each row whose label is Minor or Suppressed and whose
+ * description opens with a claim that label denies takes its ladder's rung for that label; the roster is the rung's context.
+ * @param {Array<Record<string, any>>} rows @param {Array<Record<string, any>>} factions @param {string} tier
+ * @param {string[]} instNames @param {string} governing
+ */
+function settleRungsToLabel(rows, factions, tier, instNames, governing) {
+  for (const f of rows) {
     const label = f?.powerLabel;
     if (label !== 'Minor' && label !== 'Suppressed') continue;
     const desc = typeof f.desc === 'string' ? f.desc : '';
@@ -331,19 +353,35 @@ export function settleClaimsToLabel(factions, tier, instNames = [], legitimacy =
     if (line === null) continue;
     f.desc = line + desc.slice(end);
   }
-  const seat = factions.find((x) => x?.isGoverning);
-  const arcaneSeat = seat?.category === 'magic';
-  const seatRank = LABEL_RANK[String(seat?.powerLabel)] ?? -1;
-  const warehouse = instNames.map((n) => catalogIdForName(n)).some((id) => WAREHOUSE_IDS.has(id));
-  for (const f of factions) {
-    if (typeof f?.desc !== 'string') continue;
-    if (!seatIsCouncil(governing)) for (const [said, twin] of SEAT_WORDS) f.desc = f.desc.replace(said, twin);
-    if (!warehouse) f.desc = f.desc.replace('they set prices, control warehousing, and fund', 'they set prices and fund');
-    if (arcaneSeat && !f.isGoverning) f.desc = f.desc.replace(ARCANE_ADVISORY, ARCANE_ADVISORY_UNDER_ARCANE_SEAT);
-    if (!f.isGoverning && seatRank > (LABEL_RANK[String(f.powerLabel)] ?? 99) && f.desc.startsWith(UNDERWORLD_CLAIM)) {
-      f.desc = UNDERWORLD_UNDER_STRONGER_SEAT + f.desc.slice(UNDERWORLD_CLAIM.length);
-    }
-    if (holderName !== null && f.faction === holderName) f.desc = withoutSeatAccess(f.desc);
+}
+
+/** The underworld's claim under a seat whose label stands above the guild's (P29: read on the labels alone). @param {Record<string, any>} f @param {number} seatRank */
+function settleUnderworldToSeat(f, seatRank) {
+  if (typeof f?.desc !== 'string' || f.isGoverning) return;
+  if (seatRank > (LABEL_RANK[String(f.powerLabel)] ?? 99) && f.desc.startsWith(UNDERWORLD_CLAIM)) {
+    f.desc = UNDERWORLD_UNDER_STRONGER_SEAT + f.desc.slice(UNDERWORLD_CLAIM.length);
   }
+}
+
+/**
+ * THE CLAIMS READ AGAIN AFTER THE CONSERVATION (ENGINE-CURE 19; the nineteenth chair's N-58 point 1: every stored sentence
+ * settled to a power's word is settled to the word the town stores). The density law's seat-power conservation
+ * (`density/applyDensityLaw.js :: conserveSeatPower`) moves shares after the power step settled the claims, and sets each moved
+ * share's word again from the share as stored; a word it LOWERS leaves a claim the new word denies. Here the two label rules of
+ * `settleClaimsToLabel` read again, by their own rule, from the word as stored: the rungs on each row whose word moved, and the
+ * underworld's claim on each such row (on every row where the seat's own word moved). The seat's crisis lines, the seat's
+ * words, the warehouse and the holder's clause read no power's word and are not read again. No new line; no draw; mutates the
+ * rows it is handed, which the conservation copied.
+ * @param {Array<Record<string, any>>} factions the conserved roster
+ * @param {ReadonlySet<Record<string, any>>} moved the rows whose word the conservation moved
+ * @param {string} tier @param {string[]} instNames the roster's house names, lower-cased
+ */
+export function settleClaimsToFinalLabel(factions, moved, tier, instNames) {
+  if (!moved.size) return;
+  const governing = String(factions.find((x) => x?.isGoverning)?.faction || '');
+  settleRungsToLabel(factions.filter((f) => moved.has(f)), factions, tier, instNames, governing);
+  const seat = factions.find((x) => x?.isGoverning);
+  const seatRank = LABEL_RANK[String(seat?.powerLabel)] ?? -1;
+  for (const f of factions) if (moved.has(f) || (!!seat && moved.has(seat))) settleUnderworldToSeat(f, seatRank);
 }
 

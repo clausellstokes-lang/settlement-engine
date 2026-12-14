@@ -55,6 +55,7 @@ export function unsupportedWhatKeys(inputs, scope) {
  * @returns {{ reason: string, vars: Record<string, string|string[]>|null }|null}
  */
 export function engineRefusalOf(error) {
+  if (engineAccountInactive(error)) return { reason: REFUSAL_REASONS.ACCOUNT_INACTIVE_FORGE, vars: null };
   const err = /** @type {{ code?: unknown, inputs?: unknown, scope?: unknown }|null|undefined} */ (error);
   const reason = engineRefusalReason(err?.code);
   if (!reason) return null;
@@ -64,7 +65,67 @@ export function engineRefusalOf(error) {
 }
 
 /** Every reason an engine service failure may be said as. @type {ReadonlyArray<string>} */
-export const ENGINE_REFUSAL_REASONS = Object.freeze([...new Set(Object.values(ENGINE_CODE_REASONS))]);
+export const ENGINE_REFUSAL_REASONS = Object.freeze([
+  ...new Set(Object.values(ENGINE_CODE_REASONS)), REFUSAL_REASONS.ACCOUNT_INACTIVE_FORGE,
+]);
+
+/**
+ * THE ACCOUNT THAT IS NOT ACTIVE (ENGINE-CURE 5, unit B2): the transport's typed `engine_refused`
+ * whose `serverError` is the function's own marker for it, and nothing else (a 403 without the
+ * marker is said as before). The forge says `ACCOUNT_INACTIVE_FORGE`; a re-roll says
+ * `ACCOUNT_INACTIVE_REROLL` (`sectionRerollRefusalOf`).
+ * @param {unknown} error the rejection
+ * @returns {boolean}
+ */
+function engineAccountInactive(error) {
+  const err = /** @type {{ code?: unknown, serverError?: unknown }|null|undefined} */ (error);
+  return err?.code === 'engine_refused' && err?.serverError === 'Account is not active';
+}
+
+/**
+ * The reasons of the one map above that are the GENERATION's sentence and not a re-roll's
+ * (ENGINE-CURE 4, unit A; ENGINE CHECK 2 against T-3's clause (c)): the service not reached
+ * (a server failure, a thrown fetch, no service configured) says "no settlement was made",
+ * which is the generation's account. A re-roll has no sentence of its own for it, so it says
+ * the re-roll's general failure.
+ * @type {ReadonlySet<string>}
+ */
+const GENERATION_ONLY_REASONS = new Set([REFUSAL_REASONS.ENGINE_UNAVAILABLE]);
+
+/**
+ * THE SECTION RE-ROLL SAYS EVERY FAILURE (ENGINE-CURE 3; the chair's T-3). The refusal record a
+ * failed re-roll through the engine service is said as, and never null:
+ *   - a failure with a sentence of its own says it (`engineRefusalOf`, the one map above),
+ *     unless that sentence is the generation's (`GENERATION_ONLY_REASONS`);
+ *   - a refusal for size (`engine_refused` with HTTP 413, whatever its body) says
+ *     REROLL_TOO_LARGE, because the general advice to try again is false for it;
+ *   - any other failure (another refusal, a reply that cannot be read, the service not
+ *     reached, no code at all) says REROLL_FAILED.
+ * Kept apart from `engineRefusalOf` on purpose: the size sentence speaks of a re-roll, and the
+ * generation lane and the hero read that map.
+ * @param {unknown} error the rejection
+ * @returns {{ reason: string, vars: Record<string, string|string[]>|null }}
+ */
+export function sectionRerollRefusalOf(error) {
+  if (engineAccountInactive(error)) return { reason: REFUSAL_REASONS.ACCOUNT_INACTIVE_REROLL, vars: null };
+  const own = engineRefusalOf(error);
+  if (own && !GENERATION_ONLY_REASONS.has(own.reason)) return own;
+  const err = /** @type {{ code?: unknown, status?: unknown }|null|undefined} */ (error);
+  if (err?.code === 'engine_refused' && err?.status === 413) {
+    return { reason: REFUSAL_REASONS.REROLL_TOO_LARGE, vars: null };
+  }
+  return { reason: REFUSAL_REASONS.REROLL_FAILED, vars: null };
+}
+
+/**
+ * Every reason the re-roll's lane clears on a served re-roll (remote-path FU-2): the reasons a
+ * re-roll through the service may be said as, with the generation's unreachable sentence kept
+ * among them as before, so a stale one is cleared as it was. @type {ReadonlyArray<string>}
+ */
+export const SECTION_REROLL_REFUSAL_REASONS = Object.freeze([
+  ...ENGINE_REFUSAL_REASONS, REFUSAL_REASONS.REROLL_TOO_LARGE, REFUSAL_REASONS.REROLL_FAILED,
+  REFUSAL_REASONS.ACCOUNT_INACTIVE_REROLL,
+]);
 
 /**
  * The reason an engine service failure is said as, or null when its code has no sentence of
@@ -76,4 +137,20 @@ export function engineRefusalReason(code) {
   return typeof code === 'string' && Object.hasOwn(ENGINE_CODE_REASONS, code)
     ? ENGINE_CODE_REASONS[code]
     : null;
+}
+
+/**
+ * A SESSION THAT IS NO LONGER THE ACCOUNT'S (ENGINE-CURE 5, unit B1). The service refuses a
+ * session another device has since claimed with its own marker in the body
+ * (`supabase/functions/_shared/sessionGate.ts`), which the transport carries as `serverError`.
+ * The product already has one answer for that: the store's `evictSession`, whose banner says why.
+ * Every lane that reaches the service hands the page to it on this marker, and ONLY on it (a 401
+ * without the marker is said as before), and records no refusal of its own: the lanes' own
+ * sentences advise trying again, which a superseded session cannot do.
+ * @param {unknown} error the rejection
+ * @returns {boolean}
+ */
+export function engineSessionSuperseded(error) {
+  const err = /** @type {{ code?: unknown, serverError?: unknown }|null|undefined} */ (error);
+  return err?.code === 'engine_refused' && err?.serverError === 'session_superseded';
 }

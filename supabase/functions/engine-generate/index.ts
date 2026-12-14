@@ -53,8 +53,9 @@
  * config passes through `birthConfig` and the pipeline runs with `customContent: {}`.
  *
  * THE SPINE (the order is the contract):
- *   CORS preflight → method gate (POST) → bot guard (403) → body cap + parse (413/400)
- *   → shape (400) → a `generate` body's rest without its toggle bags (413 over 32 KB) → version pin (409 `engine_version_retired`, carrying the served
+ *   CORS preflight → method gate (POST) → bot guard (403) → body cap (413: a declared length
+ *   past it before any read; any other body read only up to it) + parse (413/400)
+ *   → shape (400) → a metered body's rest without its record and toggle bags (413 over 32 KB) → version pin (409 `engine_version_retired`, carrying the served
  *   version) → OPTIONAL identity (a Bearer JWT that resolves to a user; anything else is
  *   anonymous) → for a signed-in caller: single-session gate (401) and account_is_active
  *   (403; the design's spine, docs/DESIGN_ENGINE_SERVICE.md "The contract") → staff read →
@@ -62,28 +63,58 @@
  *
  * Anonymous callers are served (verify_jwt = false in supabase/config.toml): generation
  * spends no credits and touches no account row, so the rate guard is its only ceiling,
- * keyed per account when signed in and per IP otherwise. The guard FAILS CLOSED (a
- * limiter error is a 429), per `_shared/rateLimit.ts`.
+ * keyed per account when signed in and otherwise by `ip:` and the keyed hash of the edge-set
+ * address (`_shared/requestMeta.ts :: edgeClientIp`) AS COUNTED (`countedAddress`): an IPv4
+ * address itself, an IPv6 address its network (the first 64 bits), an IPv4 address written
+ * inside an IPv6 one its IPv4 address; a caller with no such address shares the one literal
+ * `ip:0.0.0.0` bucket. The guard FAILS CLOSED (a limiter error is a 429), per
+ * `_shared/rateLimit.ts`.
  *
  * THE COST LOG (ENGINE-5 unit 4). Every METERED call — generate, derive, regenSection, from
  * the identity step on — writes one `engine_generate` row to `analytics_events` (the registry's
  * own name, `src/lib/analyticsEvents.js`, through the edge bundle): props { op, outcome
  * ('ok' | 'failed' | 'rate_limited' | 'refused'), duration_ms (from the request's arrival),
  * engine_version, caller ('account' | 'ip'), caller_hash, staff }. caller_hash is a keyed
- * HMAC-SHA-256 of the account id or the IP, 16 hex: the table's contract is that an IP is never
- * stored, and `actor_id` is the pseudonymous actor spine, not an account, so it stays null. A
- * stepMeta call and a shape refusal are not logged (no account, no generation). A log failure is
+ * HMAC-SHA-256 of the account id or the address as counted, 16 hex: the table's contract is
+ * that an IP is never stored, and `actor_id` is the pseudonymous actor spine, not an account,
+ * so it stays null. A
+ * stepMeta call and a shape refusal are not logged (no account, no generation). A call the rate
+ * guard refuses writes at most one row per limiter key per limiter window (`firstRefusalInWindow`).
+ * A log failure is
  * logged to logError and never changes the reply. The admin dashboard line reads these rows
  * through `report_engine_generations` (migration 205).
  *
  * Staff (profiles.role 'developer' | 'admin' — `src/lib/staffEntitlements.js ::
  * STAFF_ROLES`, the roles `src/store/authSlice.js :: isElevated` reads, mirrored below)
  * are unlimited. A role read error reads as NOT staff.
+ *
+ * WHAT ELSE THE FUNCTION KEEPS OR PRINTS (ENGINE-CURE 4, unit D). Beyond the cost log and the
+ * limiter's rows, a call may keep or print exactly these, and nothing more:
+ *   - A signed-in caller whose account has no current-session row: the single-session gate
+ *     (`_shared/sessionGate.ts :: isSessionSuperseded`) adopts the token's session, upserting one
+ *     `current_account_session` row { user_id, session_id (from the token), device_label (a
+ *     browser and a system read from the user agent, `deviceLabelFromRequest`), signed_in_at,
+ *     updated_at }. That row is how one session at a time is held.
+ *   - A generator throw (the 422, on generate, derive or regenSection): one `logError` line
+ *     { level, fn, user (the account id, or null), error (the message, redacted), ts, stage,
+ *     engineVersion }.
+ *   - An error of the account_is_active check: one `logError` line { level, fn, user (the
+ *     account id), error 'account_is_active errored', ts, stage 'account' }; the reply is the 403.
+ *   - The bot guard's 403 (`_shared/requestMeta.ts :: rejectObviousBot`): one warn line
+ *     { level, fn, ts, event 'bot_rejected', ip (the request's address, the edge header else the
+ *     first `x-forwarded-for` entry else `x-real-ip`, masked by `_shared/log.ts :: maskIp`: an
+ *     IPv4 address to its /24, an IPv6 address to its first three written groups), ua_class
+ *     (which bot pattern matched), ua_len }.
+ *   - No service-role environment: one `logError` line, user null, stage 'config'; the reply 503.
+ *   - The single-session gate's read failing, or its adopt throwing: one warn line with the error's
+ *     message (no account id); the call is allowed.
+ * A failed cost-log insert is the `logError` line named above (stage 'log', the account id or
+ * null).
  */
 
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.108.2';
-import { botGuard } from '../_shared/requestMeta.ts';
+import { botGuard, edgeClientIp, UNKNOWN_CLIENT_IP } from '../_shared/requestMeta.ts';
 import { logError } from '../_shared/logError.ts';
 import { getCorsHeaders as sharedCorsHeaders } from '../_shared/cors.ts';
 import { checkUserIpRate } from '../_shared/rateLimit.ts';
@@ -133,6 +164,9 @@ const MAX_BODY_BYTES = 256 * 1024;
  * serialised without them, is held to the old 32 KB. Checked on bytes, before any account read or
  * generation. A real shape validator for `config` is the durable cure (the lane's record, the first
  * hardening item after the deploy).
+ * THE SAME RULE HOLDS EVERY METERED OP (the sixteenth chair's cure 2, 2026-12-06): a `derive` or
+ * `regenSection` body, serialised without its record bags (RECORD_BAGS) and its config's toggle
+ * bags, is held to the same 32 KB with the same reply; the record bags keep the 1 MiB cap.
  */
 const GENERATE_TOGGLE_BAGS: ReadonlyArray<string> = Object.freeze([
   '_institutionToggles', '_categoryToggles', '_goodsToggles', '_servicesToggles',
@@ -146,6 +180,12 @@ const MAX_DERIVE_BODY_BYTES = 1024 * 1024;
 const OPS: ReadonlyArray<string> = Object.freeze(['generate', 'derive', 'stepMeta', 'regenSection']);
 /** The ops a whole settlement record may ride (the 1 MiB cap). */
 const RECORD_OPS: ReadonlyArray<string> = Object.freeze(['derive', 'regenSection']);
+/** Each metered op's record bags: outside the 32 KB rule, inside the whole-body cap. */
+const RECORD_BAGS: Readonly<Record<string, ReadonlyArray<string>>> = Object.freeze({
+  generate: Object.freeze([]),
+  derive: Object.freeze(['pins']),
+  regenSection: Object.freeze(['settlement', 'locks']),
+});
 const REGEN_SECTIONS: ReadonlyArray<string> = Object.freeze(['npcs', 'history']);
 const MAX_SEED_CHARS = 256;
 
@@ -201,8 +241,10 @@ async function isStaff(admin: EngineAdmin, userId: string): Promise<boolean> {
   }
 }
 
-/** Both windows, one identity key. True only when both are under rate. */
-async function underRate(admin: EngineAdmin, identity: string): Promise<boolean> {
+type RateDial = { max: number; windowSeconds: number; prefix: string };
+
+/** Both windows, one identity key. Null when both are under rate; else the window that refused. */
+async function refusingDial(admin: EngineAdmin, identity: string): Promise<RateDial | null> {
   for (const dial of [ENGINE_GENERATE_RATE_LIMITS.perMinute, ENGINE_GENERATE_RATE_LIMITS.perDay]) {
     const ok = await checkUserIpRate(admin, {
       prefix: dial.prefix,
@@ -210,9 +252,27 @@ async function underRate(admin: EngineAdmin, identity: string): Promise<boolean>
       userMax: dial.max,
       userWindowSeconds: dial.windowSeconds,
     });
-    if (!ok) return false;
+    if (!ok) return dial;
   }
-  return true;
+  return null;
+}
+
+/**
+ * THE REFUSAL'S COST-LOG ROW IS BOUNDED (the sixteenth chair's ruling on part B, 2026-12-06): a
+ * call the rate guard refuses writes AT MOST ONE cost-log row per limiter key per limiter window.
+ * The limiter answers only under/over, so the first refusal of a window is read from the same
+ * limiter (`ingest_check_rate`, no migration) under its own key — the refusing window's prefix
+ * and `r`, the same identity, a max of one, the same window length — which is under rate exactly
+ * once per window. Any error reads as "not the first" (no row): the bound holds when the limiter
+ * fails. An allowed call never reaches this and is logged as before.
+ */
+async function firstRefusalInWindow(admin: EngineAdmin, dial: RateDial, identity: string): Promise<boolean> {
+  return await checkUserIpRate(admin, {
+    prefix: `${dial.prefix}r`,
+    userId: identity,
+    userMax: 1,
+    userWindowSeconds: dial.windowSeconds,
+  });
 }
 
 /** The cost log's outcome vocabulary (props.outcome). */
@@ -224,6 +284,58 @@ async function callerHash(identity: string): Promise<string> {
     { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const mac = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(identity));
   return Array.from(new Uint8Array(mac)).slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * THE ADDRESS A CALLER WITH NO ACCOUNT IS COUNTED BY (ENGINE-CURE 4, unit C): counted once.
+ * An IPv4 address is itself, as before. An IPv6 address is its network, the first 64 bits,
+ * written one way whatever way the edge wrote it (`<g0>:<g1>:<g2>:<g3>::/64`, lower-case hex,
+ * no leading zeros). An IPv4 address written inside an IPv6 one (`::ffff:0:0/96`, dotted or in
+ * hex) is its IPv4 address. The shared sentinel stays itself. `edgeClientIp` has already held
+ * the value to an address's shape, so anything else is the sentinel.
+ */
+export function countedAddress(ip: string): string {
+  if (ip === UNKNOWN_CLIENT_IP || !ip.includes(':')) return ip;
+  const groups = ipv6Groups(ip);
+  if (!groups) return UNKNOWN_CLIENT_IP;
+  if (groups.slice(0, 5).every((g) => g === 0) && groups[5] === 0xffff) {
+    return [groups[6] >> 8, groups[6] & 0xff, groups[7] >> 8, groups[7] & 0xff].join('.');
+  }
+  return `${groups.slice(0, 4).map((g) => g.toString(16)).join(':')}::/64`;
+}
+
+/** The eight 16-bit groups of an IPv6 address of `edgeClientIp`'s shape (an IPv4 tail allowed), or null. */
+function ipv6Groups(ip: string): number[] | null {
+  let text = ip;
+  const tail: number[] = [];
+  const last = text.slice(text.lastIndexOf(':') + 1);
+  if (last.includes('.')) {
+    const o = last.split('.').map(Number);
+    if (o.length !== 4 || o.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return null;
+    tail.push((o[0] << 8) | o[1], (o[2] << 8) | o[3]);
+    const head = text.slice(0, text.lastIndexOf(':') + 1); // ends '::' or one ':' to drop
+    text = head.endsWith('::') ? head : head.slice(0, -1);
+  }
+  const halves = text.split('::');
+  if (halves.length > 2) return null;
+  const part = (h: string) => (h === '' ? [] : h.split(':').map((g) => parseInt(g, 16)));
+  const head = part(halves[0]);
+  const rest = halves.length === 2 ? part(halves[1]) : [];
+  const want = 8 - tail.length;
+  const fill = halves.length === 2 ? want - head.length - rest.length : 0;
+  const groups = [...head, ...new Array(Math.max(0, fill)).fill(0), ...rest, ...tail];
+  if (groups.length !== 8 || groups.some((g) => !Number.isInteger(g) || g < 0 || g > 0xffff)) return null;
+  return groups;
+}
+
+/**
+ * The rate guard's identity for a caller with no account: `ip:` and the keyed hash of the
+ * edge-set address AS COUNTED (`countedAddress`; the same 16 hex the cost log writes as
+ * caller_hash), so the limiter's key holds no address. The shared sentinel stays the literal
+ * `ip:0.0.0.0`: one bucket.
+ */
+async function addressIdentity(ip: string): Promise<string> {
+  return ip === UNKNOWN_CLIENT_IP ? `ip:${UNKNOWN_CLIENT_IP}` : `ip:${await callerHash(`ip:${ip}`)}`;
 }
 
 /** One cost-log row. Never throws and never changes the reply. */
@@ -265,6 +377,39 @@ function storeVanillaContentRuntime(config: Record<string, unknown>) {
   };
 }
 
+/**
+ * THE BODY IS HELD TO ITS CAP BEFORE IT IS READ (the sixteenth chair's ruling on part C,
+ * 2026-12-06). A request whose `content-length` declares more than `cap` bytes is answered
+ * without reading its body (null). Any other request — no `content-length`, or one the body does
+ * not match — is read chunk by chunk and abandoned (null) as soon as the bytes read pass `cap`.
+ * Otherwise the bytes, exactly as sent. A read error propagates, as `req.text()`'s did.
+ */
+async function readBodyWithin(req: Request, cap: number): Promise<Uint8Array | null> {
+  const declared = (req.headers.get('content-length') ?? '').trim();
+  if (/^\d+$/.test(declared) && Number(declared) > cap) return null;
+  if (!req.body) return new Uint8Array(0);
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > cap) {
+      await reader.cancel().catch(() => {});
+      return null;
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let at = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, at);
+    at += chunk.byteLength;
+  }
+  return out;
+}
+
 function isPlainObject(v: unknown): v is Record<string, unknown> {
   return typeof v === 'object' && v !== null && !Array.isArray(v);
 }
@@ -277,15 +422,21 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
 
   const guard = botGuard(req, FN);
   if (guard.reject) return guard.reject;
+  /** The edge-set address alone (never a caller's own header), AS COUNTED (`countedAddress`), for
+   *  the rate guard and the cost log. */
+  const callerIp = countedAddress(edgeClientIp(req));
 
   // ── Body: capped, parsed, shaped ───────────────────────────────────────────────────
   // The larger cap is read first (no body exceeds it); a `generate` body is then held to its
-  // own cap (MAX_BODY_BYTES) once the op is known.
-  const raw = await req.text();
+  // own cap (MAX_BODY_BYTES) once the op is known. The whole-body cap is held BEFORE and WHILE
+  // the body is read (`readBodyWithin`): a declared length past it is answered without a read,
+  // and any other body is read only up to it.
+  const tooLarge = () => json({ error: 'payload_too_large', maxBytes: MAX_DERIVE_BODY_BYTES }, 413, cors);
+  const wire = await readBodyWithin(req, MAX_DERIVE_BODY_BYTES);
+  if (wire === null) return tooLarge();
+  const raw = new TextDecoder().decode(wire);
   const rawBytes = new TextEncoder().encode(raw).length;
-  if (rawBytes > MAX_DERIVE_BODY_BYTES) {
-    return json({ error: 'payload_too_large', maxBytes: MAX_DERIVE_BODY_BYTES }, 413, cors);
-  }
+  if (rawBytes > MAX_DERIVE_BODY_BYTES) return tooLarge();
   let body: unknown;
   try {
     body = JSON.parse(raw);
@@ -307,10 +458,12 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
     }
     if (!isPlainObject(config)) return json({ error: 'invalid_config' }, 400, cors);
   }
-  if (op === 'generate') {
+  if (op !== 'stepMeta') {
     const rest: Record<string, unknown> = { ...(config as Record<string, unknown>) };
     for (const bag of GENERATE_TOGGLE_BAGS) delete rest[bag];
-    const restBytes = new TextEncoder().encode(JSON.stringify({ ...body, config: rest })).length;
+    const outer: Record<string, unknown> = { ...body, config: rest };
+    for (const bag of RECORD_BAGS[op]) delete outer[bag];
+    const restBytes = new TextEncoder().encode(JSON.stringify(outer)).length;
     if (restBytes > MAX_GENERATE_REST_BYTES) {
       return json({ error: 'payload_too_large', maxBytes: MAX_GENERATE_REST_BYTES }, 413, cors);
     }
@@ -354,7 +507,7 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
   let staff = false;
   /** The metered reply, logged once (the cost log). */
   const metered = async (response: Response, outcome: GenerationOutcome): Promise<Response> => {
-    await logGeneration(admin, { op, outcome, startedAt, userId, ip: guard.meta.ip, staff });
+    await logGeneration(admin, { op, outcome, startedAt, userId, ip: callerIp, staff });
     return response;
   };
   if (userId && await isSessionSuperseded(admin, userId, authHeader, deviceLabelFromRequest(req))) {
@@ -370,9 +523,11 @@ export async function handleEngineGenerate(req: Request, deps: Deps = {}): Promi
 
   // ── Rate guard (fail closed) ────────────────────────────────────────────────────────
   if (!staff) {
-    const identity = userId ? `u:${userId}` : `ip:${guard.meta.ip}`;
-    if (!(await underRate(admin, identity))) {
-      return metered(json({ error: 'rate_limited', limits: ENGINE_GENERATE_RATE_LIMITS }, 429, cors), 'rate_limited');
+    const identity = userId ? `u:${userId}` : await addressIdentity(callerIp);
+    const refusedBy = await refusingDial(admin, identity);
+    if (refusedBy) {
+      const refused = json({ error: 'rate_limited', limits: ENGINE_GENERATE_RATE_LIMITS }, 429, cors);
+      return (await firstRefusalInWindow(admin, refusedBy, identity)) ? metered(refused, 'rate_limited') : refused;
     }
   }
 

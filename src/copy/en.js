@@ -505,6 +505,21 @@ export const en = Object.freeze({
         campaign: 'inside a campaign',
       },
     },
+    // A section re-roll the engine service refused for its size (ENGINE-CURE 3, the chair's T-3).
+    // The same town posts the same body, so "try once more" is false here: the sentence says what
+    // happened, that the settlement is unchanged, and that a second re-roll meets the same limit.
+    // No figure and no code. The owner's to veto.
+    rerollTooLarge: {
+      rubric: 'Too large to reroll',
+      body:   'This settlement is too large for the forge to reroll, so it is unchanged. A second reroll meets the same limit.',
+    },
+    // Any other failure of a section re-roll through the engine service (ENGINE-CURE 3): another
+    // refusal, a reply that could not be read. Before this the re-roll said nothing at all. The
+    // settlement is unchanged (the lane writes nothing before the reply is in hand).
+    rerollFailed: {
+      rubric: 'Reroll failed',
+      body:   'The forge could not reroll that section, so the settlement is unchanged. Try once more.',
+    },
     // No price: the admin panel is not sold, so this sentence must not read as an
     // upgrade prompt. It says whose page it is; StaffOnlyPage ends it with one link
     // onward to Create (the chair's ruling on P27, 2026-12-06).
@@ -554,6 +569,19 @@ export const en = Object.freeze({
       rubric: 'No such page',
       body:   'There is no page at {path}, so this is the Create page instead. The address may be mistyped, or the link may have gone stale.',
     },
+    // ── THE ACCOUNT THAT IS NOT ACTIVE (ENGINE-CURE 5, unit B2; a block of its own, so it can
+    // be struck whole). The engine service refuses an account that is not active with its own
+    // marker; a retry meets the same refusal, so neither sentence advises one. The forge's and
+    // the re-roll's outcomes differ, so each has its own. The owner's to veto (wave 0).
+    accountInactiveForge: {
+      rubric: 'Account not active',
+      body:   'The forge needs an active account, so no settlement was made.',
+    },
+    accountInactiveReroll: {
+      rubric: 'Account not active',
+      body:   'The forge needs an active account, so the settlement is unchanged.',
+    },
+    // ── end of the block
   },
 
   // ⛔ THE LOCKED-REALM GATE'S VALUE LINES — THE OWNER'S OWN WORDS, AND THIS IS THE ONE
