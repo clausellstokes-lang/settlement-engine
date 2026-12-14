@@ -52,10 +52,12 @@ describe('(b) the inline card states a price only where it is handed one', () =>
     expect(text.match(/credits?\b/g), 'handed no price, the card states one').toBeNull();
   });
   test('handed a price, the card prints that price', () => {
+    // The price alone, beside nothing of the working or of reassurance (N-136 point 2 (g)).
+    const said = (c) => [...c.querySelectorAll('p')].find((el) => el.textContent.includes('Costs'))?.textContent;
     const { container } = render(<AIInlineCard settlement={{ name: 'Home' }} onPolish={() => {}} creditCost="5" />);
-    expect(container.textContent).toMatch(/Costs 5 credits,/);
+    expect(said(container)).toBe('Polish this draft with AI. Costs 5 credits.');
     cleanup();
     const one = render(<AIInlineCard settlement={{ name: 'Home' }} onPolish={() => {}} creditCost="1" />);
-    expect(one.container.textContent).toMatch(/Costs 1 credit,/);
+    expect(said(one.container)).toBe('Polish this draft with AI. Costs 1 credit.');
   });
 });

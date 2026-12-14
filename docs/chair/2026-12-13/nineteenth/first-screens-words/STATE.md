@@ -19,9 +19,9 @@ and 40 warnings. The joined tree's reds are those its RESUME PLAN point 3 lists;
 |---|---|---|---|---|
 | 1 | 25 | ONE DOOR, ONE MARK | `1843bc1b84` (its door-sites rows in unit 2's commit) | BUILT |
 | 2 | 26 | THE LINE OF A LINK THAT OPENS NOTHING | `2693cfd5b9` | BUILT |
-| 3 | 28 | THE NOTE LEAVES THE EMPTY LIBRARY | this commit | BUILT |
-| 4 | 29 | THE HINT UNDER "Polish with AI" | | NEXT |
-| 5 | 8 grows | THE SMALLEST SIZE'S ONE WORD IN THE GALLERY | | |
+| 3 | 28 | THE NOTE LEAVES THE EMPTY LIBRARY | `11c9bb5326` | BUILT |
+| 4 | 29 | THE HINT UNDER "Polish with AI" | this commit | BUILT |
+| 5 | 8 grows | THE SMALLEST SIZE'S ONE WORD IN THE GALLERY | | NEXT |
 
 ### UNIT 1, ONE DOOR, ONE MARK (row 25; N-136 point 2 (c)), 11:05 to 11:09 UTC
 
@@ -119,6 +119,26 @@ FILES: `src/components/settlements/SampleDashboard.jsx`, `src/domain/display/gui
 `tests/lint/guidanceOrigin.walker.test.js`, `tests/store/guidancePageOrigin.test.js`, `tests/lint/lucideTotality.test.js`,
 this STATE.
 
+### UNIT 4, THE HINT UNDER "Polish with AI" (row 29; N-136 point 2 (g)), 11:19 to 11:24 UTC
+
+A words unit (red first released, N-96 (c)). THE COPY: `ai.inlineHint` reads "{cost} credits" alone
+(`src/copy/en.js`; its readers: the rail's Polish rung, `NextActionRail.jsx`, and the samples' rail `LookRail.jsx`,
+whose `costOf` takes the hint's first part and so reads the whole: its comment re-worded). THE INLINE CARD
+(`src/components/settlement/AIInlineCard.jsx`): its cost sentence reads "Costs N credits." alone, the singular kept
+("Costs 1 credit."); "streams section by section" and "Partial failures keep your raw draft intact, and you can revert
+to raw any time." go; handed no price it states none, as before. Its first sentence "Polish this draft with AI." STANDS:
+the ruling names the cost sentence (near line 69) and the working and reassurance beside it; that line is neither
+(SIGNED BY THE SEAT, N-96 (b), the cheaper of two readings; the chair may strike it).
+
+PROOF, by name: `components/liveFaultsMarkAndPrice` (the price pins re-aimed to the paragraph's exact words, both
+numbers), `exportLaunchTeaser`, `launchLock.dossier`, `nextActionRailNarrateGate`, `doorsWorksRows`,
+`settlementDossierHeroLiveState`, `actionsPanelRelocation`, `ui/dossierRailLive`, `ui/sectionListLive`: green.
+`lint/presumedThings.walker` ARM 1: red by the base's three rows alone (merge 33's: `ServicesTab.jsx`,
+`ViabilityTab.jsx`, `ServicesBill.jsx`), none of this unit. No import changed.
+
+FILES: `src/copy/en.js`, `src/components/settlement/AIInlineCard.jsx`, `src/components/organic/samples/look/LookRail.jsx`
+(a comment), `tests/components/liveFaultsMarkAndPrice.test.jsx`, this STATE.
+
 ## FOR THE OWNER (old beside new, in plain words, his to strike)
 
 | unit | where | old | new |
@@ -127,6 +147,8 @@ this STATE.
 | 1 | The custom content page's upgrade card (seen by no one while the page's door is shut) | "Custom Compendium (Cartographer)"; its buttons wear "Available at launch" | "Custom Compendium (Cartographer) Under development"; its buttons wear no pill while the door is shut |
 | 2 | The Gallery, an address that opens nothing while both share doors are shut | "This link is not available. Shared maps and campaigns are under development." | "This link is not available. If it led to a shared map or campaign, those are under development." |
 | 3 | The Library with no saves (no account, or signed in with none) | above "Start from a sample": "A NOTE FROM THE SURVEYOR. Your shelves stand empty, and that is only the first morning of your survey. Every realm here began exactly where yours does now. – S." with a close button | nothing above "Start from a sample": the label, its one line and the three samples |
+| 4 | A saved settlement's page, the rail's "Polish with AI" (and the samples' rail) | "5 credits · streams section by section · partial failures keep your raw draft intact" | "5 credits" |
+| 4 | The edit mode's inline card "Want table-ready prose?" | "Polish this draft with AI. Costs 5 credits, streams section by section. Partial failures keep your raw draft intact, and you can revert to raw any time." | "Polish this draft with AI. Costs 5 credits." (no price handed: "Polish this draft with AI.") |
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -139,6 +161,8 @@ this STATE.
 | `tests/lint/guidanceOrigin.walker.test.js`, `tests/store/guidancePageOrigin.test.js` | the Library page in the loop of anchored absences, anchored by its one whisper | the Library page held EMPTY of whispers (`toEqual([])`), the loop anchored on the other pages as before; `shownOn('settlements')` still asserted | a defect of the tests' form the removed row exposes (no anchor exists on an empty page); held stronger, not weaker |
 | `tests/copy/wordsBuildC.pins.test.js` RULED-7 V5 | new line `aria-label="Dismiss the note"` must stand | new line `null` (the old line "Dismiss the library note" still must not print) | the control left with its note, by the chair's ruling |
 | `tests/lint/lucideTotality.test.js` (shrink-only register) | row `src/components/settlements/SampleDashboard.jsx` | the row deleted, a LEFT comment in its place | the file no longer imports lucide (its `X` left with the control); the register says delete a row when its file clears |
+| `tests/components/liveFaultsMarkAndPrice.test.jsx` (b) | `/Costs 5 credits,/`, `/Costs 1 credit,/` | the paragraph's exact words, "Polish this draft with AI. Costs 5 credits." and "... Costs 1 credit." | the pin follows the ruled words |
+| `src/components/settlement/AIInlineCard.jsx` (a reading, N-96 (b)) | | "Polish this draft with AI." kept before the price | the ruling names the cost sentence and what stood beside it; the cheaper reading keeps the card's first line |
 
 ## NAMED, NOT BUILT
 
@@ -158,6 +182,9 @@ this STATE.
   out); `tests/copy/wordsBuildC.pins.test.js` (V5), `tests/lint/guidanceOrigin.walker.test.js`,
   `tests/store/guidancePageOrigin.test.js`, `tests/lint/lucideTotality.test.js`. A lane that adds a whisper to the
   Library page should anchor those two tests on it again.
+- Unit 4: `src/copy/en.js` (`ai.inlineHint` alone), `src/components/settlement/AIInlineCard.jsx` (the paragraph),
+  `src/components/organic/samples/look/LookRail.jsx` (a comment), `tests/components/liveFaultsMarkAndPrice.test.jsx`.
+  The plain seat's lane holds `src/copy/en.js` too: a meeting there is line by line.
 
 ## RESUME PLAN (kept current at every push)
 
@@ -167,4 +194,4 @@ this STATE.
 2. The units in the table's order, each its own commit, pushed after each by
    `git push origin HEAD:refs/heads/lane/first-screens-words-2026-12-14` (never forced, never --no-verify, no pull
    request). Before a push that changes an import under `src`: `tests/architecture/engineCoreLazyEdge.test.js` by name.
-3. DONE: units 1, 2 and 3. NEXT: unit 4.
+3. DONE: units 1 to 4. NEXT: unit 5.

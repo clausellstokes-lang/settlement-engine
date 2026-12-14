@@ -33,7 +33,7 @@ import DossierBar from '../../DossierBar.jsx';
  *    THE APP WOULD MOUNT IT (`organic/DossierBar.jsx`, its owner's face, unit C2), as the visitor's bar is.
  */
 
-/** A hint's cost, in the words the hint itself uses (`ai.inlineHint`: "{cost} credits · …"): its first part. */
+/** A hint's cost, in the words the hint itself uses (`ai.inlineHint`: "{cost} credits", N-136 point 2 (g)): its first part. */
 const costOf = (hint) => hint.split(' · ')[0];
 const POLISH_HINT = t('ai.inlineHint', { cost: getAiCost('narrative') });
 

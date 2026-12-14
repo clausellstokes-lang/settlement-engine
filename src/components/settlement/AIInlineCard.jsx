@@ -65,10 +65,11 @@ export default function AIInlineCard({ settlement, onPolish, creditCost }) {
         fontFamily: 'system-ui, -apple-system, sans-serif',
         color: swatch.inkMag,
       }}>
+        {/* The price alone (the chair's N-136 point 2 (g)): a price is a promise; the working and
+            the reassurance that stood beside it went. */}
         Polish this draft with AI.{creditCost
-          ? ` Costs ${creditCost} credit${creditCost === '1' ? '' : 's'}, streams section by section.`
-          : ' Streams section by section.'} Partial failures keep your raw draft intact, and you can
-        revert to raw any time.
+          ? ` Costs ${creditCost} credit${creditCost === '1' ? '' : 's'}.`
+          : ''}
       </p>
       <Button
         type="button"
