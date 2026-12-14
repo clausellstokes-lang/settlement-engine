@@ -129,3 +129,21 @@ person cannot do without at that very spot (the instructions the plain lanes too
 | Magic in the World? | Magic Level | Magic in the World? | None = magic is disabled. Low = rare and limited. Medium = a moderate, everyday presence. High = broad and pervasive. The level shapes institution distribution and NPC archetypes. | Yes: magic shapes which institutions stand and who lives there. No: a historical settlement with no magic. |
 
 The "?" of each is also spoken by its new title where no other name is handed ("Help: Size").
+
+## PLAIN LAST 2, UNIT B: THE WORDS THE FIRST SCREENS' READER FOUND
+
+| where | old | new |
+|---|---|---|
+| the landing, the Realm, its second paragraph's last sentence | Every one of those is a record the engine wrote, and every one carries its cause. | Every one of those is a record the simulator wrote, and every one carries its cause. |
+| the landing, "Narrate" under the sample with no town in hand, the refusal's body (its heading "Nothing to narrate yet" kept) | The Narrative Layer reads a town that already exists. Forge a settlement first, and the voice is waiting on its dossier. | Forge a settlement first. |
+| the create page, the note under the headline (no account) | Without an account, settlements are capped at town size. Sign in to push further. Sign in . | Without an account, settlements are capped at town size. Sign in |
+| the pricing page, Wanderer, a feature (and the at-cap panel's Wanderer card) | Forge any size, from hamlet to metropolis | Forge any size, from thorpe to metropolis |
+| the pricing page's variant, Wanderer, the tagline | Forge any size from hamlet to metropolis, free. See if a campaign takes root. | Forge any size from thorpe to metropolis, free. See if a campaign takes root. |
+| the pricing page's variant, Wanderer, a feature | Forge any size, from hamlet to metropolis, free | Forge any size, from thorpe to metropolis, free |
+| the look's sample pricing card (sample data) | Generate any size, from hamlet to metropolis | Generate any size, from thorpe to metropolis |
+| the Session Ledger, kind "incident", a settlement not canonized, beside the disabled "Record it" | Canonize this settlement to write a chronicle line. (shown to every reader) | the same line, shown only when the settlement is saved; an unsaved draft shows no line |
+| the dossier, Systems, Outlook (and the printed dossier's viability chapter) | Judged at the first survey; not re-run since. | Judged at the first survey. |
+| the dossier, Systems, Magic, the heading over its six rows | ENVELOPE | STANDING |
+
+In the create page's row, "Sign in" is the link. ROW 21, the AI Notes' line, is not built: a stop on that row alone
+(its words hold a sentence on what a share shows).

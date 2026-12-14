@@ -10,8 +10,8 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
 | unit | what | state |
 |---|---|---|
 | 1 | THE BASE | DONE 10:44 UTC: `npm ci` 0; the three push gates 0 (types 167 of 167, strict 1113 of 1113, lint 0 errors 40 warnings, the base's) |
-| A | THE HELPS OF THE PAGE THAT MAKES A SETTLEMENT (the first screens' rows 3, 4, 11) | BUILT (this push) |
-| B | THE WORDS THE FIRST SCREENS' READER FOUND (rows 6, 7, 10, 13; and rows 18 to 21 by the seating message) | NEXT |
+| A | THE HELPS OF THE PAGE THAT MAKES A SETTLEMENT (the first screens' rows 3, 4, 11) | BUILT, pushed `fe73909eb8` |
+| B | THE WORDS THE FIRST SCREENS' READER FOUND (rows 6, 7, 10, 13; and rows 18 to 21 by the seating message) | BUILT (this push) but ROW 21, A STOP ON THAT ROW ALONE |
 | C | THE GUIDE'S OWN REWRITE, by sections | OWED |
 
 ### UNIT A: THE HELPS (words; red first released, N-96 (c); the baseline's one taking signed by the chair, N-135 2 (e))
@@ -40,12 +40,56 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
   the two sample files' JSX debt; `styleLaw.walker` 1, the two dead allowances of `the-engine`). No import under `src`
   moved.
 
+### UNIT B: THE WORDS THE FIRST SCREENS' READER FOUND (N-134 point 2; rows 18 to 21 by the chair's seating message)
+
+- ROW 6, "from hamlet to metropolis" (found by my own search, `src` whole): three lines of `src/copy/en.js` (the pricing
+  page's Wanderer feature, the variant's tagline and its feature) and one of the look's sample data
+  (`samples/fixtures.js`). The chair's fourth line of the copy was `authBlurb.freeBody`, gone with PLAIN LAST 1. Each now
+  "from thorpe to metropolis". A code comment in `src/data/institutionLadders.js` is not printed: not touched.
+- ROW 7, the landing's "Narrate" refusal: heading and door kept; body "Forge a settlement first.".
+- ROW 10, the landing's Realm paragraph: "a record the engine wrote" to "a record the simulator wrote"; its register row
+  left `tests/lint/appVoice.register.json`; the walker's CEILING 29 to 28 and CEILING_LINES 30 to 29.
+- ROW 13, the note under the create page's headline: "Without an account, settlements are capped at town size." and the
+  link "Sign in" after it, the stray full stop after the link gone (`HomeHero.jsx`).
+- ROW 18, the Session Ledger (BEHAVIOUR: red first, one plant): the panel reads the save's owner key already (no new
+  store reader), so it tells a SAVED settlement from an unsaved one, but NOT a visitor from a signed-in reader with an
+  unsaved draft (it reads no account). So, as the ruling allows: THE LINE IS SHOWN ONLY WHERE IT IS TRUE, on a saved
+  draft ("Canonize this settlement to write a chronicle line.", its words unchanged); an unsaved draft shows no line
+  under the disabled "Record it". Two cases in `tests/components/tableLedgerPanel.test.jsx`: GREEN on the cure; PLANT,
+  the base's form (`incidentNeedsCanon && (` without the save's test): the unsaved case RED; taken out, sha256 equal.
+  OPTIONAL FOLLOW-UP, named, not built: the two unsaved readers' lines ("Sign in ..." / "Save ...") need the account's
+  reader in the panel.
+- ROW 19, the Outlook: "Judged at the first survey." on the tab AND on its printed twin (`ViabilityAssessment.jsx`: the
+  holder of their parity, `g5FirstSurveyPdfTwins`, asks the same words). Pins re-aimed (SIGNED BY THE SEAT).
+- ROW 20, the Magic tab's heading "ENVELOPE": "Standing". READ FIRST: the heading stands over SIX rows (Availability,
+  Legality, Institutional control, Service cost, Risk, Religious acceptance), so "Access and law" would name three of
+  six; "Standing" (how magic stands in the place) names the whole. A word of mine, listed (N-96 (b)).
+- ROW 21, AI NOTES: A STOP ON THIS ROW ALONE, NOT BUILT. The sentence in the code is FIVE clauses, not four: the
+  reader's quote elided, with "...", "including shared narration if you publish it; otherwise it stays DM-private", a
+  sentence on what a share shows, which is NOT TOUCHED until the chair's word (START-PLAIN-LAST-1, 5 (f)); the ruled
+  words would drop it. Sent to the chair, old beside new.
+- HOLDERS BY NAME (115 files: every test naming a changed file, the pricing and landing copy tests, the guard and its
+  neighbours; 2006 cases): 20 red, ONE MINE, re-aimed (`landingNarrateRefusal`, the ruled sentence) and green on its
+  rerun. The other 19 are red BY THE SAME NAMES at `fe73909eb8` in a scratch worktree (`magicMeasuresApart` 1,
+  `phoneChromeFloor.census` 2, `voiceMechanics` 2, `deepCraftKillList` 2, `dossierDeviceCeilings` 1,
+  `houseNameCallers.scan` 1, `presumedThings.walker` 1, `presumptionClasses.walker` 1, `ruinFilterRoster.walker` 2,
+  `sovereigntyLightingContract.walker` 2, `styleLaw.walker` 1, `styleShorthandLonghand.walker` 1, `soakProseRepetition`
+  1, `dossierWordsHold` 1), with the same bodies but ONE: `dossierWordsHold`, a stored record of every tab's words, 836
+  rows at the base, 956 here: the 124 new rows are all the Magic tab (39) and the Outlook (54) on every page state, the
+  two rows this unit re-worded (4 base rows fell away). FOR THE JOIN'S ONE TAKING, not taken by me. No import under
+  `src` moved.
+
 ### SIGNED BY THE SEAT (N-96), PLAIN LAST 2
 
 | file | old | new | cause |
 |---|---|---|---|
 | `tests/components/helpPopoverName.test.jsx` | the "with `name`" arm swaps only the spoken name | it also swaps the unknown topic's one line, `More about <b>{topic}</b>` to the handed name | unit A: Age's raw key cured (a reading, N-96 (b)); the "without `name`" arm and the base file's two unknown topics unchanged |
 | (a reading, N-96 (b)) | "Age, where its help names the reference by a raw key: the reference is named as the app prints it, or the clause goes" | the raw key is the field's; the line names the field by its printed label, the Compendium as the app prints it | the cheaper cure; the base file's unknown-topic lines stay byte-equal |
+| `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js` | the landing's Realm row; CEILING 29, CEILING_LINES 30 | (row out); 28, 29 | unit B row 10: the line cured |
+| `tests/components/landingNarrateRefusal.test.jsx` | `toContain('reads a town that already exists')` | `toContain('Forge a settlement first.')` | unit B row 7: the ruled sentence |
+| `tests/components/g5FirstSurveyCopy.test.js`, `g5FirstSurveyPdfTwins.test.js`, `viabilityTabAdjudication.test.jsx` (3), `tests/ui/defenseTabFlow.test.js`, `tests/pdf/labelLadderParity.test.jsx` | "Judged at the first survey; not re-run since." | "Judged at the first survey." | unit B row 19: the ruled sentence |
+| (a reading, N-96 (b)) | row 20 "Access and law, or a truer plain label" | "Standing" | the heading stands over six rows, three of which are not access or law |
+| (a reading, N-96 (b)) | row 18 "show the line only where it is true" | shown on a saved draft only | the panel reads the save, not the account |
 
 ### FOR THE JOINER, PLAIN LAST 2
 
@@ -55,8 +99,18 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
 | `src/components/compendium/HelpPopover.jsx` | one line: the unknown topic names the field (unit A) |
 | `tests/copy/sectionHelp.test.js` | one case (unit A) |
 | `tests/components/helpPopoverName.test.jsx`, `tests/components/helpPopoverName.base.json` | the arm's swap; the baseline's one taking (unit A) |
+| `src/copy/en.js` | three "from thorpe to metropolis"; the Narrate refusal's body; the create page's note (unit B) |
+| `src/copy/landing.js`, `src/components/HomeHero.jsx`, `src/components/organic/samples/fixtures.js` | rows 10, 13, 6 (unit B) |
+| `src/components/tableLedger/TableLedgerPanel.jsx`, `tests/components/tableLedgerPanel.test.jsx` | row 18 (unit B) |
+| `src/components/new/tabs/ViabilityTab.jsx`, `src/pdf/sections/ViabilityAssessment.jsx` and the five pins | row 19 (unit B) |
+| `src/components/new/tabs/MagicTab.jsx` | row 20 (unit B) |
+| `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js`, `tests/components/landingNarrateRefusal.test.jsx` | unit B |
 
-STORED PICTURES THAT MAY RED (none run, none taken): any picture of the page that makes a settlement with a "?" opened.
+STORED PICTURES THAT MAY RED (none run, none taken): any picture of the page that makes a settlement with a "?" opened
+(unit A); of the pricing page, the at-cap panel, the landing's Narrate refusal or Realm, the create page's note, the
+Session Ledger, the Outlook (tab and print) or the Magic tab (unit B). A STORED CENSUS FIGURE, not taken:
+`scripts/census/sameness-census.register.json` names "Judged at the first survey; not re-run since." as the sentence of
+three slots (its file says nothing edits it by hand; `--write` at the join).
 
 ### RESUME PLAN, PLAIN LAST 2 (for a successor on another account, from this file alone)
 
@@ -64,16 +118,10 @@ STORED PICTURES THAT MAY RED (none run, none taken): any picture of the page tha
    `lane/chair-2026-11-08`), `prompts/START-PLAIN-LAST-2.txt` there with what it takes by pointer from
    `START-PLAIN-LAST-1.txt`, the chair's entries from N-133 on that name PLAIN LAST or this lane, this file and OLD-NEW.md.
 2. The lane's tip is the base; its reds are the three named under unit A.
-3. Unit A is built. NEXT, UNIT B, one commit, each row read in `src` by your own search: row 6 "from hamlet to
-   metropolis" to "from thorpe to metropolis" everywhere the app prints it (the copy and the look's sample data); row 7
-   the landing's "Narrate" refusal body "Forge a settlement first."; row 10 the landing's "the engine" to "the
-   simulator" and its register row out (`tests/lint/appVoice.register.json`, the walker's CEILING and CEILING_LINES fall
-   by one); row 13 the create page's note "Without an account, settlements are capped at town size." with the link "Sign
-   in" as its action; rows 18 to 21 by the chair's seating message to PLAIN LAST 2: the Session Ledger's "Canonize ..."
-   line names the first act that reader can take (no account: sign in; unsaved: save; saved: canonize) or shows only
-   where true; the Outlook "Judged at the first survey."; Magic's "ENVELOPE" a plain label ("Access and law"); AI Notes
-   "Woven into AI narration as campaign flavor, so it may appear in generated prose; settlement facts win where they
-   conflict. You confirm it before each AI run, and DM Notes are never included."
+3. Units A and B are built. ROW 21 (the AI Notes' line, `src/components/new/tabs/NotesTab.jsx`) WAITS ON THE CHAIR'S
+   WORD: its sentence holds "including shared narration if you publish it; otherwise it stays DM-private", a sentence
+   on what a share shows; build only the words the chair signs, in the same way as rows 18 to 20 (and the look's
+   `LookNotes.jsx` if it holds a copy).
 4. THEN UNIT C, the Guide by sections, the first first (PLAIN LAST 1's start file, unit 5 (a) to (f)); each Guide line
    the register holds leaves as it is rewritten, the ceilings falling by the same.
 5. NOT YOURS UNTIL THE CHAIR'S WORD: the seven sentences on what a share shows, hides or copies.

@@ -73,7 +73,7 @@ export const en = Object.freeze({
     // a later visit in the same browser finds it (store/persistProjection.js). The
     // sibling `note` below carries the sign-in step, so this line does not have to.
     ctaSubline: 'No account needed. Your first dossier stays in this browser.',
-    note:       'Without an account, settlements are capped at town size. Sign in to push further.',
+    note:       'Without an account, settlements are capped at town size.',
     // ── Two-voice rewrite ───────────────────────────────────────────────
     v2: {
       headline:     'The town is simulated, so each piece explains the others.',
@@ -514,7 +514,7 @@ export const en = Object.freeze({
     // problem here is that there is no dossier to read.
     narrateNeedsTown: {
       rubric: 'Nothing to narrate yet',
-      body:   'The Narrative Layer reads a town that already exists. Forge a settlement first, and the voice is waiting on its dossier.',
+      body:   'Forge a settlement first.',
     },
     // ⛔ THE DESTINATION WAS KEPT AND THE REASON DROPPED (REVIEW-P F10). `{page}` is the
     // guarded route's own label from lib/routes.js, so this sentence can never name a
@@ -581,7 +581,7 @@ export const en = Object.freeze({
         // Size is FREE: a free account generates ANY size up to metropolis
         // (anon visitors cap at town — signing up is what unlocks full size).
         features: [
-          'Forge any size, from hamlet to metropolis',
+          'Forge any size, from thorpe to metropolis',
           '3 saved settlements',
           'Share your settlements to the community Gallery',
           'Keep any dossier’s PDF for $2.99, yours to re-download',
@@ -672,9 +672,9 @@ export const en = Object.freeze({
       pageSubtitle: 'Generate a town in seconds. Then run the region for years.',
       tiers: {
         wanderer: {
-          tagline:  'Forge any size from hamlet to metropolis, free. See if a campaign takes root.',
+          tagline:  'Forge any size from thorpe to metropolis, free. See if a campaign takes root.',
           features: [
-            'Forge any size, from hamlet to metropolis, free',
+            'Forge any size, from thorpe to metropolis, free',
             '3 saved settlements',
             'Share your settlements to the community Gallery',
             'Keep any dossier’s PDF for $2.99, yours to re-download',

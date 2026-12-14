@@ -51,7 +51,7 @@ describe('G5 first-survey framing — PDF ViabilityAssessment twin', () => {
   // once, the same words as the Outlook tab, and the section headers drop their suffix.
   test('the chapter says the vintage ONCE, in the screen twin\'s words', () => {
     const src = read(VIABILITY_PDF);
-    expect(src).toMatch(/Judged at the first survey; not re-run since\./);
+    expect(src).toMatch(/Judged at the first survey\./);
     expect(src.match(/first survey/gi) || [], 'the vintage is said once in this file').toHaveLength(1);
   });
 
