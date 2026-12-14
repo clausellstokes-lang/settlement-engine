@@ -1,9 +1,7 @@
 # NAMES RESEARCH 1: Mongols (row G), men and women
 
-Taken up because no second words seat was on the record when row F was done (start file: "if none is seated when you
-finish F, go on with G"). N-122 point 7 (d), read at this row's commit, briefs NAMES RESEARCH 2 for the Mongols to the
-Japanese. SO THIS ROW IS OFFERED TO THAT SEAT AS A STARTING POINT: where its own Mongol file stands, ITS FILE GOVERNS
-and this one is set aside.
+Row G is this seat's by the chair's word of 07:38 UTC on 2026-12-14 (this seat's half is A to G; NAMES RESEARCH 2
+begins at H).
 
 THE AGE: the Mongol empire of the 12th to the 14th century: the Secret History's steppe and the khanates after it,
 which the Steppe-inspired profile evokes. One name, sometimes with the clan; women named as men are, by one name.
@@ -41,3 +39,10 @@ break between vowels (Bo'orchu, Alan-Qo'a); names of two words joined by a hyphe
 ## Not found
 
 - Not found by search: Qutui, Kelmish, Ebegei, Abiqa, Begtütmish, Gürbesü, Qojin, Tümelün, Kököchin (KNOWN rows).
+
+## FOR THE BUILDER
+
+- Keep one spelling: the scholars' romanisation with q, ü, ö; the apostrophe between vowels; two words hyphenated.
+- Güyük is a man's name: today's women's list holds it (marked); Hoelun and Borte stand in the men's list (marked).
+- Pairs of one name in today's clean men's list: Möngke and Mongke, Qubilai and Khubilai, Ögedei and Ügedei, Yesukhei and Yisugei.
+- THE WOMEN'S LIST STANDS ABOUT 31 SHORT, listed with its shortfall (the chair's ruling of 07:38 UTC on 2026-12-14).

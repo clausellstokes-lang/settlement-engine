@@ -41,3 +41,9 @@ the queen or the poet, drawn from those works; no work was opened.
 - Not found by search: Suryamati of Kashmir; the heroines of Bana's Kadambari as named women of the age.
 - Of another people: the Chola, Kakatiya and Hoysala queens (Rudramadevi, Lokamahadevi), the Dravidian candidate's.
 - Of another age: today's list holds many modern given names marked so; this seat did not re-judge them.
+
+## FOR THE BUILDER
+
+- Keep one spelling: Sanskrit forms with the final -a kept in compounds (as the list's Ratnakara), "sh" for the sibilants (as Shakuntala).
+- The seven second names are royal houses: best borne at the noble-aligned houses (N-15's word on nobility).
+- Pair of one name in today's clean list: Sharda and Sharada.

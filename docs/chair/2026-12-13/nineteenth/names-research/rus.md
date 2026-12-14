@@ -43,3 +43,10 @@ ending, as Sofia, Daria). New rows follow it (Sviatopolk, Iziaslav, Evdokia, Evf
 - Not found by search: Sbyslava, Verkhuslava, Dobrodeia, Kristina (KNOWN rows); Onfim (KNOWN).
 - Another age: Marfa the posadnik's widow (15th century); the bylina heroes' later forms (Alyosha, Ilya Muromets).
 - Another people: the South and West Slavic names of today's list, the candidates' own.
+
+## FOR THE BUILDER
+
+- Keep one spelling: modern English transliteration, "-ia" for the women's ending (as Sofia, Daria).
+- Today's clean men's list holds modern forms of church names (Aleksander, Dimitri, Nikolai, Sergei, Evgeny, Maxim, Vadim, Egor, Denis).
+- Pair of one name in today's clean list: Daria and Darya.
+- THE WOMEN'S LIST STANDS 18 SHORT, listed with its shortfall (the chair's ruling of 07:38 UTC on 2026-12-14); the eight church-calendar names are KNOWN, with a note.

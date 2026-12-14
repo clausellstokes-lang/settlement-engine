@@ -37,3 +37,10 @@ spelling. The names' builder chooses one spelling for the people and should brin
 - Not found by search: Ruadnat, Sláine, Cobflaith, Echrad (KNOWN rows, three entered).
 - Women's names after 1200 (Siobhán, Sadhbh in its late spelling) are another age's; none entered.
 - The Welsh row (Gwenllian, Angharad, Nest; Gruffudd, Rhodri) is another people's candidate: none entered.
+
+## FOR THE BUILDER
+
+- Bring the list to one spelling: the early medieval standard forms with accents (as Muirchertach, Étaín); today's modern Irish forms (Donnchadh, Fearghus, Padraig) are to be brought to it.
+- Conchobar is the age's form of the marked "Connor", and Muiredach of the marked "Murdoch": each replaces its later form.
+- Six unmarked clean women's entries are goddesses or women of the tales: Tailtiu (Tailte), Cesair, Fuamnach, Clíodhna, Tlachtga, Scáthach.
+- Pairs of one name in today's clean lists: Fergus and Fearghus, Aengus and Oengus; Grainne and Gráinne, Una and Úna, Fionnuala and Finnuala, Orlaith and Órlaith, Bebinn and Bé Bhinn, Tailte and Tailtiu.

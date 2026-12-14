@@ -44,3 +44,10 @@ the apostrophe pinyin requires; Lü was not entered, as it would print like the 
 - Women of an older age met, not entered: Wang Zhaojun, Ban Zhao, Cai Wenji (the Han), Mulan (a ballad of the
   north, 5th to 6th century).
 - Not found by search: the given names of Su Shi's and Lu You's households; Bao Junhui.
+
+## FOR THE BUILDER
+
+- Keep one spelling: pinyin without tone marks, two syllables as one word; Wan'er keeps its apostrophe.
+- Today's men's list holds family names of the age as given names (Chen, Li, Wu, Zhou, Zhu, Han, Yang, Lin, Guo, Xu): they read wrong as a man's given name.
+- Jin, Tao, Peng and Fang are entered as family names and also stand as given names in today's lists; the age used the syllable both ways.
+- THE WOMEN'S LIST STANDS 12 SHORT, listed with its shortfall (the chair's ruling of 07:38 UTC on 2026-12-14).

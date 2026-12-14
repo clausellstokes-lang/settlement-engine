@@ -39,3 +39,8 @@ rows: Juwayriya, Sukayna, Ulayya, Rabia (Rabi'a), Suad (Su'ad), Shifa (al-Shifa)
 - Of today's list, 21 entries are marked another age (modern names: Rania, Lina, Yara and the like); this seat confirms
   the mark is right by its own knowledge and did not search them.
 - Candidates of another people met: Bai Khatun (Turkic, 15th century) and the Persian court names; not entered.
+
+## FOR THE BUILDER
+
+- Keep one spelling: plain letters, no mark for the ayn or the hamza, the ending -a (as Ruqayya, Safiya).
+- Pairs of one name in today's clean list: Jamila and Jamilah, Mariam and Maryam.

@@ -59,3 +59,10 @@ ending -r dropped), with a minority in the old letters (Auðr, Þorbjörg). The 
   of the 13th and 14th centuries, a later age than the saga age), Signy (also a heroine of legend).
 - Candidates of another age met: Ingibjorg and Ingigerd are attested and common, but most richly in the 11th to 13th
   centuries; not entered, as the list has enough within the age.
+
+## FOR THE BUILDER
+
+- Keep one spelling: the plain spelling of the list's majority (no accents, "th" for the thorn, "d" for eth, the ending -r dropped).
+- Row A: thirteen faith entries leave (Freya, Frigg, Sif, Nanna, Lofn, Sigyn, Eir, Gefjon, Skadi, Rind, Nott, Skuld, Verdandi); Iðunn stays, and Idun is the same name (keep one).
+- Pairs of one name in today's clean list: Idun and Iðunn, Hild and Hildr, Unn and Unnr.
+- Clean entries that are the poems' valkyries and giantesses, not women's names of the age: Mist, Göndul, Járnsaxa, Menja.
