@@ -75,6 +75,72 @@ parent); Thiqat, Sana, Sadid, Nafis, Zayn al-Dawla (not found or tentative); the
 the Mute (not found, or a later bearer only); "the Hunchback" (found; a modern reader takes it as dismissive); al-Sahli's
 fellows al-Bahri (a dynasty's name made so) and al-Sharqi, al-Gharbi, al-Qibli (no half of the lists).
 
+### THE ROWS FOR THE CHAIR'S RULING AND THE OWNER'S SHOWING (the chair's word of 12:22 UTC: N-20 point 6 (g) (b) kept)
+
+The word, its plain meaning, its kind, its ground, its check against the kinds of N-20 point 3 (d). A meaning marked (r) is the
+seat's recall of the Arabic word; every other meaning is the search's gloss. No row is a community of faith, a sacred lineage,
+a dynasty or a state, a living people, one famous person's own name, or a real city or land, save where its note says.
+
+| word | plain meaning | kind | ground | note |
+|---|---|---|---|---|
+| al-Khayyat | the tailor | trade word; inherited trade | a naming guide's period list | |
+| al-Najjar | the carpenter | trade word; inherited trade | a Lebanese explainer of trade names | |
+| al-Haddad | the smith | trade word; inherited trade | the same; N-20 point 3 (a) ("Ibn al-Haddad") | |
+| al-Dabbagh | the tanner | trade word; inherited trade | a list of the nisbas of al-Andalus | |
+| al-Qassab | the butcher | trade word; inherited trade | a glossary of the crafts | |
+| al-Khabbaz | the baker | trade word; inherited trade | a piece on the craft words of Arabic | |
+| al-Attar | the perfumer, the spice dealer | trade word; inherited trade | the nisbas of al-Andalus; the Cairo Geniza | the face: the apothecary |
+| al-Sayrafi | the money changer | trade word; inherited trade | a narrators' database | the face: the exchange master |
+| al-Sabbagh | the dyer | trade word; inherited trade | a list of names of a trade | |
+| al-Fakhkhar | the potter | trade word; inherited trade | the nisbas of al-Andalus ("al-Fajjar") | one spelling, the seat's |
+| al-Tahhan | the miller | trade word; inherited trade | the chair's ruling, N-20 point 3 (a) and (g) | |
+| al-Warraq | the stationer, the copyist | trade word; inherited trade | the chair's ruling, N-19 point 10 | the face: the scribe |
+| al-Hallaj | the cotton dresser | inherited trade | a naming guide's example | no face of the world holds the trade |
+| al-Bazzaz | the cloth seller | inherited trade | the dictionaries, by a history of the markets | the same |
+| al-Baqqal | the grocer | inherited trade | the nisbas of al-Andalus | the same |
+| al-Jabali | of the mountain | place-word | the game's device by rule (N-34 point 3 (c)) from the town half "Jabal" | |
+| al-Nahri | of the river | place-word | the same, "Nahr" | |
+| al-Sahli | of the plain | place-word | the same, "Sahl"; the lists hold it | |
+| al-Talli | of the hill (r) | place-word | the same, "Tall" | |
+| al-Shatti | of the shore (r) | place-word | the same, "Shatt" | |
+| al-Qasri | of the castle (r) | place-word | the same, "Qasr" | also a tribal clan's nisba of the age |
+| al-Hisni | of the fort (r) | place-word | the same, "Hisn" | |
+| al-Ribati | of the frontier post (r) | place-word | the same, "Ribat" | |
+| al-Jabiri | of the line of Jabir (r) | family (not noble) | the lists' own, unmarked | a notable family of a modern city bears it |
+| al-Karimi | of the line of Karim (r) | family (not noble) | the same | also the name of a merchants' body of the age |
+| al-Nuri | of the line of Nur (r) | family (not noble) | the same | |
+| al-Tamimi | of the Tamim | tribe | the lists' own; an encyclopaedia | a tribe read as kin, not a living people (signed) |
+| al-Azdi | of the Azd | tribe | an encyclopaedia | the same |
+| al-Asadi | of the Asad | tribe | the same | the same |
+| al-Sulami | of the Sulaym | tribe | the same | the same |
+| al-Thaqafi | of the Thaqif | tribe | the same | the same |
+| al-Hudhali | of the Hudhayl | tribe | the same | the same |
+| al-Juhani | of the Juhayna | tribe | the same | the same |
+| al-Bahiri | of the line of Bahir | house (noble; its clients') | Bulliet's patrician families of Nishapur, by Encyclopaedia Iranica | a scholars' family of the age, not a ruling one |
+| al-Balawi | of the line of Baluya | house | the same | the same |
+| al-Nasihi | of the line of Nasih (r) | house | Bulliet's chapters, by a catalogue | the same |
+| al-Mahmi | (an ancestor's name, unread) | house | the same | the same |
+| al-Harashi | (an ancestor's name, unread) | house | the same | the same |
+| al-Mansur | the victorious (r) | title of reign | the lists of Ayyubid and Mamluk sultans | |
+| al-Muzaffar | the triumphant (r) | title of reign | the same | |
+| al-Ashraf | the most noble (r) | title of reign | the same | |
+| al-Muayyad | the upheld (r) | title of reign | the same | |
+| al-Kamil | the perfect (r) | title of reign | the same (the Ayyubids) | |
+| al-Mujahid | the one who strives (r) | title of reign | the same (the Ayyubids of Homs) | FOR THE CHAIR: a modern reader may take the word as a fighter for a faith (N-8 point 4 (e)); the seat would strike it |
+| al-Malika | the queen | title of reign, a woman's | the chair's ruling, N-34 point 3 (b) | |
+| Amin al-Dawla | trusted of the state | granted honorific | granted to a court physician of Baghdad, 12th century (an encyclopaedia) | |
+| Amid al-Dawla | pillar of the state (r) | granted honorific | among the "al-Dawla" honorifics (an encyclopaedia) | |
+| Makin al-Dawla | firm of the state (r) | granted honorific | a bearer in the Cairo Geniza (the Princeton Geniza Project) | |
+| Alam al-Dawla | banner of the state (r) | granted honorific | the same | |
+| Afif al-Dawla | upright of the state (r) | granted honorific | the same | |
+| Mamun al-Dawla | trusty of the state (r) | granted honorific | the same | |
+| Wajih al-Dawla | eminent of the state (r) | granted honorific | an official in a Geniza fiscal document | |
+| Humam al-Dawla | valiant of the state (r) | granted honorific | a Geniza list of officials' honorifics | |
+| the Lame | (al-Araj) | nickname | a list of the bynames of al-Andalus; N-20 point 3 (a) | |
+| the Tall | (al-Tawil) | nickname | the same | |
+| the One-Eyed | (al-Awar) | nickname | a dictionary of names: two companions and a commander of the 7th century | |
+| Ahmad | a given name | given name, one spelling | the lists' "Ahmed" (a Turkish spelling) | |
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -106,14 +172,24 @@ word. ASKED: may the reader take a part before the given name as declared data (
 "Abu" and "Umm" with the son's name after them, the titles of reign and the honorifics), a hunk in the shared reader? Or are
 the three forms held and the row built with the nine?
 
+THE CHAIR'S WORD, read at 12:37 UTC (its messages of 12:21 and 12:22 UTC, sent before this STOP): THE OWNER'S LINE FALLS
+SOONER; the first push is the sitting's whole goal; N-20 point 6 (g) is RELEASED in one half (no separate reader: the seat
+authors each row with its meaning, its ground and its check) and KEPT in the other (THE CHAIR RULES THE ROWS AND THE OWNER IS
+SHOWN THEM BEFORE A BUILDER WIRES THEM; the second push waits for that word). The research lane's Arab women stand as read. So
+the STOP's question waits with the rows for the next chair.
+
 ## RESUME PLAN (NAME FORMS C 1's, current: a successor on another account starts here alone)
 
 Read COMMON, the start file C-1 (and what it takes by pointer), this STATE whole, N-140 point 6 and every newer entry naming the
 name forms; the name forms' own lane's STATE (its newest part) before each row. Remake a clean worktree outside the repository
 and, for births, a probe through a scratch vitest config, as NAME FORMS BUILD 9's RESUME PLAN words it. THE EDGE GUARD (N-120
 point 2 (b)) before a push that changes an import under `src`.
-1. UNIT 1, THE ARABIC-INSPIRED ROW'S FIRST PUSH (the pools above), IS BUILT AND PUSHED; no birth moves.
-2. NEXT, THE ROW'S SECOND PUSH, ONLY ON THE CHAIR'S WORD ON THE STOP ABOVE (read the record first): the row `arabic` in `nameFormRows.js` reading `nameFormPoolsArabic.js` (one import line and one
+1. UNIT 1, THE ARABIC-INSPIRED ROW'S FIRST PUSH (the pools above), IS BUILT AND PUSHED (`9791fea4ae7f`); no birth moves. It is the sitting's whole goal by the chair's word of 12:21 UTC.
+2. NEXT, FOR THE NEXT CHAIR, NOT A BUILDER: read the table THE ROWS FOR THE CHAIR'S RULING above row by row, rule each (the
+   seat would strike "al-Mujahid"), show the owner the rows, and rule THE STOP's question (a part before the given name: the
+   reader takes it as declared data, or the three forms are held). Only then seat the builder that wires the row. A row the chair
+   strikes leaves the data file and its guard in one commit.
+   THEN, THE ROW'S SECOND PUSH (a builder, on that word): the row `arabic` in `nameFormRows.js` reading `nameFormPoolsArabic.js` (one import line and one
    row, in the form the Latin-inspired row has there), and the maker's branch for its forms (`nameMaker.js`, the fewest lines),
    with the particles declared in `nameForms.js` ("ibn", "bint" reads 'father'; "Abu", "Umm" before the given name; "the" a
    byname, plain). The forms and weights: NAME FORMS MEASURE 2's table (A1 to A12, the standings' rows) as N-20 point 3 (b), (c)
@@ -131,3 +207,9 @@ point 2 (b)) before a push that changes an import under `src`.
    Mongols' 88 that stand; the measure's T1 to T8 and its DATA line (traits, office words and consort clans to author, each by
    search). OPEN FOR THAT ROW'S WIRING: a given name that is one famous person's own ("Chinggis", a title; "Temüjin", "Tolui",
    "Güyük") drawn as one name alone would print a famous whole name (N-34 point 3 (d)).
+
+## THE CLOSE (NAME FORMS C 1)
+
+`NAME FORMS C 1 BUILT`: the Arabic-inspired row's first push (`9791fea4ae7f`), its rows tabled for the chair's ruling above, and
+this STATE. No birth moved; no shared file changed; nothing unpushed at the close. The second push waits for the chair's ruling
+of the rows and the owner's showing (the chair's word of 12:22 UTC).
