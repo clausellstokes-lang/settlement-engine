@@ -19,6 +19,7 @@ import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import { DOOR } from '../../lib/underDevelopment.js';
+import { shownOperations } from '../../lib/underDevelopmentOperations.js';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
 const KLASS_COLOR = { canon: '#8b1a1a', macro: '#3a1a7a', mechanical: '#6b5340' };
@@ -50,7 +51,13 @@ function ShowKeysToggle({ on, onChange }) {
 
 export function OperationsHub() {
   const mobile = useIsMobile();
-  const ops = CD.operations;
+  // WHILE A DOOR IS SHUT ITS OPERATIONS DO NOT PRINT (N-122 point 5 (b)): the cards, the count and the class counts
+  // read the operations that print; they come back with the door (lib/underDevelopmentOperations.js).
+  const ops = useMemo(() => {
+    const entries = shownOperations(CD.operations.entries);
+    const byKlass = Object.fromEntries(Object.keys(CD.operations.byKlass).map((k) => [k, entries.filter((o) => o.klass === k).length]));
+    return { ...CD.operations, entries, count: entries.length, byKlass };
+  }, []);
   const [klass, setKlass] = useState('all');
   const [showKeys, setShowKeys] = useState(false);
   const filters = ['all', 'canon', 'macro', 'mechanical'];

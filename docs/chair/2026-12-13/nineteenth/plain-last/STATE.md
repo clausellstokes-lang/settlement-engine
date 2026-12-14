@@ -10,8 +10,8 @@ The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbw
 | unit | what | state |
 |---|---|---|
 | 1 | THE BASE | DONE 09:37 UTC: `npm ci` 0; the three push gates 0 (lint 0 errors, 40 warnings, the base's) |
-| 2 | THE SMALL ROWS (a) to (g) | BUILT, this push |
-| 3 | THE REFERENCE'S SHUT DOORS | next |
+| 2 | THE SMALL ROWS (a) to (g) | BUILT, pushed `98f77f90ea` |
+| 3 | THE REFERENCE'S SHUT DOORS | BUILT, this push |
 | 4 | THE PILLS (9 entries in `src/copy/sectionHelp.js`) | owed |
 | 5 | THE GUIDE'S OWN REWRITE (5 sections, 8 sub-heads, 20 steps, the living world's file) | owed |
 | 6 | THE GUARD | owed; built before the line whatever else is not |
@@ -53,6 +53,27 @@ The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbw
   `src/domain/formatNumber.js`, a leaf with no imports, already read by the PDF's Overview): `engineCoreLazyEdge` run by
   name, GREEN. No edge added.
 
+## UNIT 3: THE REFERENCE'S SHUT DOORS (behaviour: red first, one plant)
+
+- WHICH DOOR AN OPERATION IS OF, SAID ONCE, beside the doors' record: `src/lib/underDevelopmentOperations.js` (new; a
+  leaf but for `underDevelopment.js`): the 80 by door (the Realm 64, custom content 15, shared maps 1), the same 80
+  names as PLAIN REST 3's STATE (compared by script: equal), each present in the Compendium's data. The smaller honest
+  move: one list, no change to the operations' registry and so none to the generated file.
+- THE READERS, each through `operationShown` / `shownOperations`: the Operations tab (cards, count, class counts), the
+  front page's tile count, the A to Z (the loop's form kept, a guard line inside it, so the label walker still reads
+  it), the Compendium's search index, and the About page's count (its sentence would else have said "lists all 158"
+  over a list of 78). No word of an operation changed.
+- RED FIRST: `tests/components/compendiumShutDoorOperations.test.jsx` (new), 4 cases: anti-vacuity (80, each in the
+  data); doors shut, none of the 80 on the tab or in the A to Z and each of the 78 on both, the tab's count 78; the
+  search finds none of the 80 and finds an open one; custom content opened by the one helper, its 15 back and the 65
+  still out, the count 93. RED at the base tree with the new file alone: 3 of 4 (the anti-vacuity green). GREEN after.
+  PLANT: the A to Z's guard line taken out: 2 red; put back, sha256 equal (`fb83355e...bc3dc`).
+- THE GENERATED SITEMAP made again by its own command (`node scripts/generate-sitemap.mjs`): 80 URLs out, each an
+  operation of a shut door, nothing else (312 to 232 URLs). The baked pages fall by the same 80 (311 to 231).
+- HOLDERS BY NAME (every test naming a changed file, 30 files): green but `layerBoundaries` (the base's cycle red, the
+  same body line for line at `efa3ccd37`). The edge guard `engineCoreLazyEdge` GREEN; the search index is read by the
+  Compendium's lazy pages only (`seoCompendium.js` does not import it): no first-paint byte moves.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -62,6 +83,9 @@ The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbw
 | `tests/copy/wordsBuildC.pins.test.js` | DS4: "Kept verbatim on the receipt. Flavor only: the engine does not read it." | "Kept verbatim on the receipt. Flavor only." | row 2 (d): N-125 |
 | `tests/pdf/foodFiguresEverySurface.test.jsx` | the PDF's four patterns `PRODUCED\|(\d+)`, `NEEDED`, `DEFICIT`, `provision covers` | `([\d,]+)` | row 2 (f) E9: the figure printed grouped; the number compared unchanged |
 | `tests/lint/chartProportionCensus.walker.test.js` | four rows' figure `smart(prod)`, `smart(need)` (Overview, Economics and Trade) | `foodFigure(prod)`, `foodFigure(need)` | row 2 (f) E9: the same variable through the new helper; the pair still one source |
+| `tests/ui/compendiumHubs.test.jsx` | three pins `String(CD.operations.count)` (158) | the count a person reads, `shownOperations(...).length` (78) | unit 3: moves by exactly the 80 rows named in `underDevelopmentOperations.js` |
+| `tests/lib/doorsCuresSearchLines.test.js` | anchor "the build bakes its pages" `> 300` | `> 200` | unit 3: the baked pages fall by exactly the 80 operations' pages (311 to 231) |
+| `public/sitemap.xml` | 312 URLs | 232 URLs (made by its own command) | unit 3: the 80 operations' URLs, each named |
 | (a reading, N-96 (b)) | the card of 2 (c): what "keeps its label, its action and its price" leaves | the instruction and the reassurance go with the forecast | the cheaper of two honest readings |
 | (a reading, N-96 (b)) | the page after a payment: "no provider is named on that page" | the failed card's "Stripe receipt" is "payment receipt" too | the brief's own rule for the page |
 | (a reading, N-96 (b)) | E13: "the need names a template composes" | the tag chips; the catalogue's flag `essential` not printed | what the print shows; no template exists |
@@ -86,12 +110,19 @@ The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbw
 | `src/components/organic/samples/look/LookRail.jsx` | two copies (2 (e)) |
 | `src/pdf/lib/format.js`, `src/pdf/sections/Overview.jsx`, `src/pdf/sections/EconomicsTrade.jsx`, `tests/pdf/foodFiguresEverySurface.test.jsx`, `tests/lint/chartProportionCensus.walker.test.js` | E9 |
 | `src/pdf/sections/Institutions.jsx` | E13 |
+| `src/lib/underDevelopmentOperations.js` (new), `src/components/compendium/RegistryHubs.jsx`, `src/components/compendium/CompendiumDashboard.jsx`, `src/domain/compendium/searchIndex.js`, `src/components/howto/AboutManifesto.jsx`, `public/sitemap.xml`, `tests/components/compendiumShutDoorOperations.test.jsx` (new), `tests/ui/compendiumHubs.test.jsx`, `tests/lib/doorsCuresSearchLines.test.js` | unit 3 |
 | `src/components/settlement/eventComposer/EventComposerCorruptionFields.jsx`, `EventComposerRelationshipExtras.jsx`, `applyOutcome.js` | 2 (g) |
 
-STORED PICTURES THAT MAY RED (none run, none taken): any picture of the page after a payment, of the edit mode's inline
+STORED PICTURES THAT MAY RED (none run, none taken): any picture of the Compendium's Operations tab, its front page or
+its A to Z (unit 3); any picture of the page after a payment, of the edit mode's inline
 card, of the Session Ledger's form, of the printed dossier's Overview, Economics and Trade or Institutions pages. A
 stale e2e name: `e2e/phone-horizontal-overflow.spec.js` asks for the control "How this was simulated", which the live
 page names "How it was made" (PLAIN DOSSIER's row; not changed by this seat): for the join's browser run.
+
+## A SLIP, SAID
+
+- The message for unit 2's push gave its time as 10:10 UTC without reading the clock; `date -u` read 10:08 after it.
+  Labels only; nothing moved.
 
 ## WHAT WAS NOT BUILT, BY ROW
 
@@ -104,7 +135,6 @@ page names "How it was made" (PLAIN DOSSIER's row; not changed by this seat): fo
    `lane/chair-2026-11-08`), `prompts/START-PLAIN-LAST-1.txt` there with what it takes by pointer, the chair's entries
    from N-128 on that name PLAIN LAST or this lane, this file and OLD-NEW.md.
 2. The lane's tip is the base; the base's reds are listed under unit 2 (COMMON point 16 (d)).
-3. Next: unit 3 (the 80 operations of the four shut doors leave the Compendium's Operations tab and its A to Z while
-   their doors are shut; BEHAVIOUR: red first, one plant); then 4, 5, 6 as the start file has them; unit 6 before the
-   line whatever else is not.
+3. Units 2 and 3 are built. Next: 4 (the pills), 5 (the Guide), 6 (the guard), as the start file has them; unit 6
+   before the line whatever else is not.
 4. NOT YOURS UNTIL THE CHAIR'S WORD: the seven sentences on what a share shows, hides or copies (PLAIN REST 1's STATE).

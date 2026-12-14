@@ -65,3 +65,16 @@ does in the town, or a state; none names the machinery, speaks of the screen, se
 power's rename ("... is already written in this town's text. Choose a different name, so renaming this power never
 rewrites it.") names no machinery, no part of the screen, sells nothing and forecasts nothing: it STANDS (its "town"
 is one word for one thing, not this row's rule).
+
+## UNIT 3: THE REFERENCE'S SHUT DOORS (behaviour; no word of an operation changed)
+
+While a door is shut, its operations do not print in the Compendium; they come back with the door.
+
+| where | old | new |
+|---|---|---|
+| the Compendium's front page, the Operations tile's count | 158 | 78 |
+| the Operations tab, its count and class counts | 158 operations · canon 6 · macro 46 · mechanical 106 | 78 operations · canon 5 · macro 14 · mechanical 59 |
+| the Operations tab, the cards | 158 cards | 78 cards: the 80 of the Realm (64), custom content (15) and shared maps (1) are not drawn |
+| the Compendium's A to Z and its search | every operation's name | the 78 |
+| the About page, "How it works" | The operation registry lists all 158 operations the simulator can perform, ... | The operation registry lists all 78 operations the simulator can perform, ... |
+| outside the site: the sitemap and the baked pages | 80 entry pages of the shut doors' operations | (not listed, not baked) |
