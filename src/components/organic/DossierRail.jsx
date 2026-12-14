@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
@@ -20,9 +20,11 @@ import './dossierRail.css';
  * disclosure: "Jump to", or "Actions" where no list stands, and "Hide"); THE LIST (organic/SectionList.jsx, as it is); one
  * hairline; THE ACTIONS, one line each and no box, by the kit's verb. Narrower than its container's 60rem it is the list's
  * docked row, "Jump to" at its left and one control "Actions" at its right. THE RAIL ASKS ITS OWN CONTAINER, never the window,
- * and holds the pin (dossierRail.css). THE FLOATING PANEL (FIRST SCREEN 1, the owner's word of 2026-12-14): on a desk the rail is
- * ONE PANEL FLOATING over the page from a pin of no height, and the page's column keeps the frame's whole width; it stands open
- * at rest in the ground at the frame's left only where that ground holds it whole (`groundOf`), and is shut at rest elsewhere.
+ * and holds the pin (dossierRail.css). THE BOOKMARKS OF THE DOSSIER (FIRST SCREEN 2, the owner's words of 2026-12-14, T-26 point
+ * 2): on a desk the rail stands in the dossier's margin BESIDE the page's column, never over it, AS TALL AS WHAT IT HOLDS, pinned
+ * under the site's header to the dossier's foot; while that margin stands the frame says so (`lk-dr-frame--margin`) and hands the
+ * dossier's card (OutputContainer.jsx, `.lk-dossier-card`) the head's depth and the margin's width, read from the laid-out boxes,
+ * so that the card paints its paper round the head and the column and NOT IN THE MARGIN: there the site's picture shows.
  *
  * THE ACTIONS ARE THE LIVE RUNGS: the live panel's own `computeItems` (settlement/NextActionRail.jsx) over the props the hero
  * hands that panel and over THE SAME FOUR STORE READS BY THE SAME EXPRESSIONS (the phase, the count of events, whether the town
@@ -57,27 +59,31 @@ const KEY = 'sf:dossier:rail';
 const SHUT = 'shut';
 const RIBBON_BODY = '/brand/ribbon/ribbon-body.png';
 const RIBBON_SHADOW = '/brand/ribbon/ribbon-shadow.png';
-/** The open panel's width in rem (--lk-sl-panel, sectionList.css). */
-const PANEL_REM = 13;
 /** The rail stands as a rail (a desk), by its own container: the sheet hides it below 60rem. */
 const standsAsRail = (el) => !!el && el.isConnected && getComputedStyle(el).display !== 'none';
 /**
- * THE ONE RULE OF OPEN OR SHUT AT REST (FIRST SCREEN 1, unit 1, the owner's word of 2026-12-14): does the ground at the left of
- * the frame's own box hold the open panel whole, where it can be seen? The ground runs from the frame's left edge to the left
- * edge of the nearest box round it that clips what stands outside it (else to the page's edge). true, it does; false, it does
- * not; null where the frame is not laid out (it has no width), where the part keeps the default it had.
+ * THE MARGIN'S PAINT (FIRST SCREEN 2, T-26 point 2 (b)): where the rail stands open as a rail in a frame that is laid out, the
+ * dossier's card round the frame is handed, as two custom properties, how far its head runs down (to the frame's top) and how wide
+ * the margin is (to the column's left), each from its inner edge; elsewhere they are taken away. Returns whether the margin stands.
  */
-function groundOf(el) {
-  const frame = el?.closest('.lk-dr-frame');
-  const b = frame?.getBoundingClientRect();
-  if (!b || !(b.width > 0)) return null;
-  let edge = 0;
-  for (let a = frame.parentElement; a && a !== document.body; a = a.parentElement) {
-    const clips = getComputedStyle(a).overflowX;
-    if (clips && clips !== 'visible') { edge = a.getBoundingClientRect().left; break; }
+function paintMargin(frame, open) {
+  const rail = frame?.querySelector('aside.lk-dr');
+  const card = frame?.closest('.lk-dossier-card');
+  const column = frame?.querySelector('.lk-sl-column');
+  const f = frame?.getBoundingClientRect();
+  const stands = !!open && standsAsRail(rail) && !!f && f.width > 0;
+  if (card) {
+    if (stands && column) {
+      const c = card.getBoundingClientRect();
+      const cs = getComputedStyle(card);
+      card.style.setProperty('--lk-dr-head', `${Math.max(0, f.top - c.top - (parseFloat(cs.borderTopWidth) || 0))}px`);
+      card.style.setProperty('--lk-dr-margin', `${Math.max(0, column.getBoundingClientRect().left - c.left - (parseFloat(cs.borderLeftWidth) || 0))}px`);
+    } else {
+      card.style.removeProperty('--lk-dr-head');
+      card.style.removeProperty('--lk-dr-margin');
+    }
   }
-  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  return b.left - edge >= PANEL_REM * rem;
+  return stands;
 }
 
 /** THE RIBBON: two layers taken whole, the shade under the band; the lift a second copy of the shade. Never spoken. */
@@ -175,63 +181,48 @@ export default function DossierRail({ name, names = null, children, settlement, 
 
   const has = acts.length > 0;
 
-  // THE SHUT FORM AND THE DEVICE'S MEMORY: open by default; a visitor's page remembers nothing. THE FLOATING PANEL (FIRST
-  // SCREEN 1): where the ground at the frame's left does not hold the open panel (`ground` false) it FLOATS: shut at rest, opened
-  // over the page by a press, shut again by a pick of an entry, a press outside it or Escape, and the key neither read nor written.
+  // THE SHUT FORM AND THE DEVICE'S MEMORY: open by default; a visitor's page remembers nothing.
   const [open, setOpen] = useState(true);
-  const [ground, setGround] = useState(null);
-  const floats = ground === false;
+  const [margin, setMargin] = useState(false);
   const remembers = !!save;
   const railEl = useRef(null);
   const read = useRef(false);
-  const said = useRef(null);
-  const groundNow = useRef(null);
-  /** Where the rail stands as a rail: the ground measured; with no ground it is shut; else the memory read once, as before. */
-  const settle = useCallback((el) => {
-    if (!el || !standsAsRail(el)) return;
-    const g = groundOf(el);
-    if (read.current && g === groundNow.current) return;
-    const was = groundNow.current;
-    groundNow.current = g;
-    setGround(g);
-    if (g === false) { setOpen(false); return; }
-    if (remembers && !read.current) {
-      read.current = true;
-      said.current = (() => { try { return window.localStorage.getItem(KEY); } catch { return null; } })();
-      if (said.current === SHUT) setOpen(false);
-    } else if (was === false) setOpen(said.current !== SHUT);
+  const frameEl = useRef(null);
+  /** The margin measured, and the card handed what it paints by (`paintMargin`). */
+  const measure = useCallback(() => setMargin(paintMargin(frameEl.current, open)), [open]);
+  const railRef = useCallback((el) => {
+    railEl.current = el;
+    measure();
+    if (!el || read.current || !remembers || !standsAsRail(el)) return;
     read.current = true;
-  }, [remembers]);
-  const railRef = useCallback((el) => { railEl.current = el; settle(el); }, [settle]);
-  useEffect(() => {
-    const again = () => settle(railEl.current);
-    window.addEventListener('resize', again);
-    return () => window.removeEventListener('resize', again);
-  }, [settle]);
-  // THE FLOATING PANEL, OPEN OVER THE PAGE: a pick of an entry, a press outside it and Escape shut it.
-  useEffect(() => {
-    const el = railEl.current;
-    if (!floats || !open || !el) return undefined;
-    const onKey = (e) => { if (e.key === 'Escape') { setOpen(false); el.querySelector(':scope > details > summary')?.focus(); } };
-    const onDown = (e) => { if (!el.contains(e.target)) setOpen(false); };
-    const onPick = (e) => { if (e.target.closest?.('.lk-sl-list a')) setOpen(false); };
-    document.addEventListener('keydown', onKey);
-    document.addEventListener('pointerdown', onDown);
-    el.addEventListener('click', onPick);
-    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); el.removeEventListener('click', onPick); };
-  }, [floats, open]);
+    const word = (() => { try { return window.localStorage.getItem(KEY); } catch { return null; } })();
+    if (word === SHUT) setOpen(false);
+  }, [remembers, measure]);
+  // THE MARGIN'S PAINT, measured as it opens and shuts, as the window and the card change size, and taken away at the end.
+  useLayoutEffect(() => {
+    measure();
+    const card = frameEl.current?.closest('.lk-dossier-card');
+    const watch = typeof ResizeObserver === 'function' && card ? new ResizeObserver(measure) : null;
+    watch?.observe(card);
+    window.addEventListener('resize', measure);
+    return () => {
+      watch?.disconnect();
+      window.removeEventListener('resize', measure);
+      card?.style.removeProperty('--lk-dr-head');
+      card?.style.removeProperty('--lk-dr-margin');
+    };
+  }, [measure]);
   const onPress = (e) => {
     e.preventDefault();
     const next = !open;
     setOpen(next);
-    if (floats || !remembers || !standsAsRail(railEl.current)) return;
-    said.current = next ? null : SHUT;
+    if (!remembers || !standsAsRail(railEl.current)) return;
     try { if (next) window.localStorage.removeItem(KEY); else window.localStorage.setItem(KEY, SHUT); } catch { /* the store refused: nothing a user sees changes */ }
   };
 
   const rail = (list) => (
     <div className="lk-dr-pin">
-    <aside className={ground ? 'lk-dr lk-dr--ground' : 'lk-dr'} aria-label={name} ref={railRef}>
+    <aside className="lk-dr" aria-label={name} ref={railRef}>
       <details open={open}>
         <summary onClick={onPress}>
           <span className="lk-dr__label" aria-hidden="true">{list ? JUMP : ACTIONS}</span>
@@ -260,7 +251,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   ) : null;
 
   return (
-    <div className="lk-dr-frame">
+    <div className={margin ? 'lk-dr-frame lk-dr-frame--margin' : 'lk-dr-frame'} ref={frameEl}>
       <SectionList name={name} names={names} rail={rail} more={more}>{children}</SectionList>
       {owner && (
         <ConfirmDialog

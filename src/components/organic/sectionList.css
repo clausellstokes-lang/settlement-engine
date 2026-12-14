@@ -56,8 +56,9 @@
 
 /* R3 · the desk form, by THE LIST'S OWN CONTAINER. NO MARGIN AND NO COLUMN IS KEPT FOR THE LIST, ON ANY FACE, WITH A LIST OR
    WITHOUT ONE (the owner's word, 2026-12-14, FIRST SCREEN 1): the sheet stays one block and the page's column takes its whole
-   width. In the rail the list stands in the rail's floating panel (dossierRail.css), which pins it; alone, it stands at the head
-   of the column. The list pins nothing of its own. --lk-sl-panel is the open panel's width, --lk-sl-gutter its inner edge. */
+   width. In the rail the list stands in the rail's panel, in the margin the rail's own sheet keeps where the rail stands
+   (dossierRail.css; FIRST SCREEN 2); alone, it stands at the head of the column. The list pins nothing of its own.
+   --lk-sl-panel is the margin's width, --lk-sl-gutter the panel's inner edge. */
 @container lksl (min-width: 60rem) {
   .lk-sl-sheet { --lk-sl-panel: 13rem; --lk-sl-gutter: clamp(1rem, 2cqi, 1.5rem); }
   .lk-sl-list {

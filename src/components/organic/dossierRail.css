@@ -64,21 +64,23 @@
   .lk-dr-row__menu { left: 0; right: 0; top: 100%; width: auto; }
 }
 
-/* A DESK, BY THE RAIL'S OWN CONTAINER: ONE FLOATING PANEL (FIRST SCREEN 1, the owner's word of 2026-12-14: no margin and no
-   column on any face). A PIN OF NO WIDTH at the head of the sheet (a float the page's lines do not run round), pinned under the
-   site's header, takes no room; the panel stands in it OVER the page at the frame's left edge, never running past the window or
-   past the sheet's end. Where the ground at the frame's left holds the open panel whole where it can be seen (the part's
-   `groundOf`, from the frame's own box) it stands there, its right edge at the frame's left edge;
-   elsewhere it is shut at rest, and opened it stands over the page with the sheet's ground and one hairline round it, as the
-   narrow row's menu is drawn. */
+/* A DESK, BY THE RAIL'S OWN CONTAINER: THE BOOKMARKS OF THE DOSSIER (FIRST SCREEN 2, the owner's words of 2026-12-14, T-26 point
+   2). Where the rail stands, the sheet keeps a MARGIN at its left and the page's column beside it, at the width it had there: the
+   rail stands in the margin, never over the column. JUST THAT COLUMN IS SHORTENED: the rail is as tall as what it holds, pinned
+   under the site's header from the margin's top to the sheet's foot (the pin, a grid item standing at its track's start); a
+   page with nothing to show has no rail, no pin and no margin. */
 @container lkdr (min-width: 60rem) {
-  .lk-dr-pin { display: block; float: left; width: 0; position: sticky; top: var(--lk-sl-dock); z-index: 4; }
+  .lk-sl-sheet:has(> .lk-dr-pin) { display: grid; grid-template-columns: var(--lk-sl-panel) minmax(0, 1fr); }
+  .lk-sl-sheet:has(> .lk-dr-pin) > .lk-sl-column { grid-column: 2; grid-row: 1; }
+  .lk-dr-pin { display: block; grid-column: 1; grid-row: 1; align-self: start; position: sticky; top: var(--lk-sl-dock); z-index: 2; }
   .lk-dr {
-    display: flex; flex-direction: column; position: relative; width: var(--lk-sl-panel);
+    display: flex; flex-direction: column; position: relative;
     max-height: calc(100vh - var(--lk-sl-dock)); box-sizing: border-box; padding: 0 0.5rem 0 var(--lk-sl-gutter); background-color: var(--_ground);
   }
-  .lk-dr.lk-dr--ground { margin-left: calc(-1 * var(--lk-sl-panel)); }
-  .lk-dr:not(.lk-dr--ground):has(> details[open]) { border: 1px solid var(--_hairline); }
+  /* THE MARGIN'S PAINT (T-26 point 2 (b)): while the margin stands (the part says so on the frame) nothing but the rail paints paper
+     in it: the frame's sheet paints none and the page's column paints its own. */
+  .lk-dr-frame--margin .lk-sl { background-color: transparent; }
+  .lk-dr-frame--margin .lk-sl-column { background-color: var(--_ground); }
   /* THE HEAD LINE, a native disclosure: "Jump to" (or, with no list, "Actions") and "Hide". */
   .lk-dr > details { flex: none; }
   .lk-dr > details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; border-bottom: 1px solid var(--_hairline); }
@@ -100,13 +102,12 @@
 
   /* SHUT (E-57, E-65): nothing is left but the ribbon, lying across the sheet's left edge: its box, 54 by 24 px and the pressable
      area, stands 18 px outside the sheet's edge and 36 px inside it, its top 10 px below the top of where the rail's head stood,
-     pinned as the rail is pinned. Its name is spoken and never drawn. The column keeps 2.75rem at its left, clear of the ribbon's
-     36 px inside the edge, so the ribbon covers no letter of the page (LOOK FRAME 8, the chair's ruling of 2026-12-14: on a live tab
-     the first panel sets its words at the column's edge); where the panel is shut at rest (no ground holds it) the column keeps it
-     while the panel is opened over the page too, so the page never moves under it. */
-  .lk-sl-sheet:has(> .lk-dr-pin > .lk-dr:not(.lk-dr--ground)) > .lk-sl-column,
-  .lk-sl-sheet:has(> .lk-dr-pin > .lk-dr > details:not([open])) > .lk-sl-column { padding-left: 2.75rem; }
-  .lk-dr:has(> details:not([open])) { width: 0; max-height: none; padding: 0; overflow: visible; background: none; border: 0; }
+     pinned as the rail is pinned. Its name is spoken and never drawn. The sheet takes the margin's room, and the column keeps
+     2.75rem at its left, clear of the ribbon's 36 px inside the edge, so the ribbon covers no letter of the page (LOOK FRAME 8, the
+     chair's ruling of 2026-12-14: on a live tab the first panel sets its words at the column's edge). */
+  .lk-sl-sheet:has(> .lk-dr-pin > .lk-dr > details:not([open])) { grid-template-columns: 0 minmax(0, 1fr); }
+  .lk-sl-sheet:has(> .lk-dr-pin > .lk-dr > details:not([open])) > .lk-sl-column { grid-column: 1 / -1; padding-left: 2.75rem; }
+  .lk-dr:has(> details:not([open])) { width: 0; max-height: none; padding: 0; overflow: visible; background: none; }
   .lk-dr > details:not([open]) > summary { display: block; width: 54px; min-height: 0; height: 24px; margin: 10px 0 0 -18px; padding: 0; border: 0; }
   .lk-dr > details:not([open]) .lk-dr__label, .lk-dr > details:not([open]) .lk-dr__hide { display: none; }
   .lk-dr > details:not([open]) .lk-dr__spoken {
@@ -121,6 +122,27 @@
     .lk-dr > details:not([open]) > summary:hover .lk-dr__band, .lk-dr > details:not([open]) > summary:focus-visible .lk-dr__band { transform: translateY(-1px); }
   }
 }
+
+/* THE DOSSIER'S CARD (OutputContainer.jsx, `.lk-dossier-card`; FIRST SCREEN 2). ITS CLIP (T-24 point 2 (c)): it clips what stands
+   outside it, by the word that makes it no scroll container (so the frame's pins dock under the site's header), and a browser
+   that does not know that word keeps the older one. ITS PAPER AND ITS EDGE: the card's paper is handed by its own line
+   (--lk-dossier-paper), its edge the page's hairline. WHILE THE BOOKMARKS' MARGIN STANDS (the frame says so; organic/DossierRail.jsx
+   hands the head's depth, --lk-dr-head, and the margin's width, --lk-dr-margin, each from the card's inner edge) THE CARD PAINTS
+   ITS PAPER AND ITS EDGE ROUND THE HEAD AND THE COLUMN AND NOT IN THE MARGIN, where the site's picture shows: the head's paper
+   and left edge down to the frame's top, the column's paper to the foot and its edge under it. The box round the frame paints
+   no paper of its own there (its inline ground is the one rule this sheet must outweigh). */
+.lk-dossier-card { overflow: hidden; overflow: clip; }
+.lk-dossier-card { background-color: var(--lk-dossier-paper); border: 1px solid var(--oc-ink-hairline); }
+.lk-dossier-card:has(.lk-dr-frame--margin) {
+  --_lk-p: linear-gradient(var(--lk-dossier-paper), var(--lk-dossier-paper));
+  --_lk-e: linear-gradient(var(--oc-ink-hairline), var(--oc-ink-hairline));
+  --_lk-h: calc(var(--lk-dr-head, 100%) + 1px);
+  --_lk-w: calc(100% - var(--lk-dr-margin, 0px) - 1px);
+  background: var(--_lk-e) 0 0 / 1px var(--_lk-h) no-repeat border-box, var(--_lk-e) 100% 100% / var(--_lk-w) 1px no-repeat border-box,
+    var(--_lk-p) 0 0 / 100% var(--_lk-h) no-repeat border-box, var(--_lk-p) 100% 0 / var(--_lk-w) 100% no-repeat border-box;
+  border-left-color: transparent; border-bottom-color: transparent;
+}
+.lk-dossier-card :has(> .lk-dr-frame--margin) { background: none !important; }
 
 @media print {
   .lk-dr, .lk-dr-row__more { display: none !important; }
