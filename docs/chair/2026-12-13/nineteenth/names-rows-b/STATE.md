@@ -995,3 +995,14 @@ the Latin-, Greek- and Norse-inspired lines). No pin moved; no import under `src
    leaf in a town of a culture; the field (every catalogue house's lines with siege and crisis siblings, names, faces by
    sex, eleven cultures and a blend) run on a detached worktree of the previous tip and on the tree, compared line by
    line. Then the goal's site and the plain column where the line allows.
+
+## THE CLOSE (NAMES ROWS B 5, at its context line)
+
+`NAMES ROWS B 5 BUILT` at the push of this STATE: unit 1 (the base); the Mesoamerican-inspired twins but the Porters' hall
+(`b28be13070`); the Steppe-inspired twins but both rungs of "Burial mounds" (`e2b7de116`); the three older cultures' siege
+lines (`aa6af1cc7`). THREE STOPS SENT TO THE CHAIR, each row waiting with its reason in `WAITING`: the Porters' hall (a
+guard refuses its signed lines that name the porters; its service "Pack animal hire" is another house's too); the
+Graveyard's "Burial mounds" (its service "Grave maintenance" is the Burial ground's too); the Parish burial grounds'
+"Burial mounds" (a case of the door's guarantee reds: COMMON 16, kept (1)). NOT BEGUN, since it could not close inside this
+seat's line: T-12 point 2 (b), (c), (d), whose measures so far stand in the RESUME PLAN's point 4; the goal's site; the
+plain column. The gates at each push: exit 0 (167, 1113, 0 errors, 40 warnings).
