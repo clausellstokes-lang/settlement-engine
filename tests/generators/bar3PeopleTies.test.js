@@ -67,7 +67,11 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // Germanic-inspired name forms r2r-town-34's mentor pair prints the twin, so no trade line stands there; r2r-town-20 is the
   // lowest r2r-town holding the case by the same predicate (the trade line printed on a pair whose trades are known and
   // shared, `pairTradeKnown` and `pairSharesTrade`: both of the military category) (was r2r-town-34, Hildegard Goldstein)
-  ['r2r-town-20', "Maghan Urgench took Toghan Tayichi'ud in as an apprentice and taught them the trade"], // the pair shares a trade
+  // RE-PICKED BY THE PREMISE AGAIN (2026-12-14, NAME FORMS C 5, the twentieth chair's start file C-5 point 2 (a)): under the
+  // Steppe-inspired row r2r-town-20's mentor pair draws another line by name, so no trade line stands there; r2r-town-110 is the
+  // lowest r2r-town of 0 to 199 of the Germanic-, Norse- or Latin-inspired holding the case by the same predicate (was
+  // r2r-town-20, Maghan Urgench and Toghan Tayichi'ud)
+  ['r2r-town-110', 'Ragnfrid Haraldsdottir took Alfhild Vifilsdottir in as an apprentice and taught them the trade'], // the pair shares a trade
 ]);
 
 /** @type {Record<string, string>} */

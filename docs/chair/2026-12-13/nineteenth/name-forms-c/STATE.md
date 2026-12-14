@@ -767,3 +767,35 @@ tree's `vite.config.js`, then `test.include` the probe alone, `test.setupFiles` 
 `NAME FORMS C 4 BUILT`: the Steppe-inspired row wired and pushed (`8b900f2666ba`); two of its nine moved reds cured on the same cards
 (the close's commit); seven held with their routes (RESUME PLAN point 2), since this seat's line could not hold a saved record and two
 re-picks. Nothing unpushed at the close.
+
+# NAME FORMS C 5: STATE, CARRIED ON
+
+A builder seat of the twentieth chair (the chair is `session_01ACmDYYYmz4JBoaSY4q4gBe`), session `session_01ACmDYKeSxXt3t7SyiCeb2`, seated 2026-12-14 on
+`START-NAME-FORMS-C-5.txt` (the record at `f698c7ae5`, its sha256 `b14b6bfb...5132` matched), the successor of NAME FORMS C 4 by
+pointer. Its lane read by name at seating: `842c9f03e8e1e512b72b9fd64cadd04e82092dac`, equal to HEAD letter for letter. Read:
+COMMON-TWENTIETH whole, the start files C-5, C-4, C-3, C-2, C-1; T-1, T-12 point 4, T-14 point 4, T-16 point 1 (c) and (d) (no newer
+entry names this seat); this STATE's C 2 to C 4 parts.
+
+## STEP 1, THE BASE (by message at 20:12 UTC, asking nothing)
+
+Deepened; `npm ci` exit 0; the three push gates 0, 0, 0. The base figures are NAME FORMS C 4's close (N-96 (d)).
+
+## UNIT 2 (a), THE TWO RE-PICKED BY THE PREMISE (tests alone)
+
+THE PROBE (outside the repository, as C 2's RESUME PLAN makes it): r2r-town and r2r-hamlet 0 to 199 at the files' own `DIALS`, each
+town's culture read off its config; THE FILES' OWN PREDICATES, never a line's words: (KEEP of `bar3PeopleTies`) a tie "Mentor and
+Successor" whose two cards' trades are known and shared (`pairTradeKnown`, `pairSharesTrade`) and whose description prints the trade
+line (desc #3, not its twin); (`bar2People2Trade`) the prominent tie a "Professional Rivalry" whose two cards' trades are known and
+NOT shared and whose rumour prints the twin gloss. THE PROBE PROVEN ON THE BASE `61df4752`: it finds r2r-town-20 and r2r-hamlet-41
+with the very lines the files pinned.
+
+| file | case | the tree's hits of the premise, 0 to 199 (culture) | picked |
+|---|---|---|---|
+| `bar3PeopleTies` | KEEP, the trade taught on a pair sharing a trade | town-110 (Norse), 131 (Mesoamerican), 132 (Arabic), 157 (Steppe), 181 (East Asian), 182 (Mesoamerican) | r2r-town-110, Norse-inspired, the lowest of the three cultures |
+| `bar2People2Trade` | the rivals' twin on a pair sharing no trade | hamlet-41 (Steppe), 52 (Norse), 56 (Slavic), 134 (Arabic), 167 (Celtic), 191 (Arabic) | r2r-hamlet-52, Norse-inspired, the lowest of the three cultures |
+
+A NOTE: r2r-hamlet-41 holds its premise on the tree under the row's new names ("Altan of the Jirgin and Regünjid daughter of
+Güchlüg"); the start file orders the re-pick to a culture no later meeting moves, and it is taken.
+
+BOTH FILES RUN BY NAME on the tree: 16 of 20 green; the 4 red (hamlet-23 twice, hamlet-10, hamlet-3) are the base's own, red at
+`61df4752` alike, THEIR FAILURE TEXT THE BASE'S LETTER FOR LETTER but for the test file's line numbers (the comments added).
