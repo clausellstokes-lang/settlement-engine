@@ -58,9 +58,10 @@ const label = (pool) => str(RUMOR_LINES[pool]?.[0]?.text);
  * THE KINDS OF TROUBLE THE MEASURE OPENED (RUMORS REDESIGN 2; start file point 3 (iv)): each shown taken by a rumor of
  * every kind over the measure's field of 528 towns, among the rumors liftable once every other class is closed. A trouble
  * of any other kind stays the maker's alone. MEASURED AGAIN after T-7 point 2 (RUMORS REDESIGN 3): a kind of trouble stays
- * opened only where all three kinds still take it; the war no longer does.
+ * opened only where all three kinds still take it; the war no longer does. MEASURED AGAIN on the one door's deal (RUMORS
+ * REDESIGN 4; T-20 point 2 (a)): the town's debt no longer is, and is closed by label; no kind of trouble is opened.
  */
-export const OPEN_TROUBLES = Object.freeze(['indebted']);
+export const OPEN_TROUBLES = Object.freeze(/** @type {string[]} */ ([]));
 /** The fields every rumor of the set carries, whatever its subject. */
 const COMMON_FIELDS = Object.freeze(['id', 'kind', 'source', 'matter', 'wrongIs', 'place', 'so', 'card']);
 /** The fields an opened subject's rumor may carry beside them (RUMORS REDESIGN 2): what it names, and the tie it reads. */
@@ -119,8 +120,9 @@ export function rumorLiftable(settlement, rumorId) {
   const id = typeof rumorId === 'string' ? str(rumorId) : rumorId && typeof rumorId === 'object' ? str(rumorId.id) : '';
   const r = /** @type {Record<string, any> | undefined} */ (id ? townRumorsOf(settlement).find((x) => x.id === id) : undefined);
   const facts = rumorFactsOf(settlement);
-  // A TOWN THAT HOLDS NO SEED LIFTS NO RUMOR (T-13 point 2 (a)): its draws do not stand on a key no reader is served
-  if (!facts.seed || !r || !rumorAdmitted(r, facts) || !OPEN_MATTERS.includes(str(r.matter))) return false;
+  // A TOWN THAT HOLDS NO SEED LIFTS NO RUMOR (T-13 point 2 (a)): its draws do not stand on a key no reader is served; whether
+  // it holds one is asked of the door
+  if (!facts.seeded || !r || !rumorAdmitted(r, facts) || !OPEN_MATTERS.includes(str(r.matter))) return false;
   // A FIELD IT DOES NOT KNOW, OR ONE OF ANOTHER SUBJECT, IS REFUSED (RUMORS REDESIGN 2)
   const known = [...COMMON_FIELDS, ...(SUBJECT_FIELDS[str(r.matter)] || [])];
   if (Object.keys(r).some((k) => !known.includes(k) && r[k] !== undefined && r[k] !== null && r[k] !== '')) return false;

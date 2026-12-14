@@ -1,4 +1,171 @@
-# RUMORS REDESIGN: STATE (RUMORS REDESIGN 3 first; then RUMORS REDESIGN 2's and RUMORS REDESIGN 1's records, as they closed)
+# RUMORS REDESIGN: STATE (RUMORS REDESIGN 4 first; then RUMORS REDESIGN 3's, 2's and 1's records, as they closed)
+
+# RUMORS REDESIGN 4
+
+Seat: RUMORS REDESIGN 4, a builder of the twentieth chair, SECURITY CLASS, the successor of RUMORS REDESIGN 3 by pointer:
+the rumors' draws moved onto the one signed door, the measure made again, then the close. Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-RUMORS-REDESIGN-4.txt` on the record at `3a607ac45b3d`, sha256
+`dcb4f9ff...319de`, matched at seating. Branch read by name at `17f07ad6cefd16c1fec832c02da8b2a7ae9e562a`, equal to the
+checkout. Rulings since: T-20 point 2 (the record at `409936cddce6`), and the chair's messages (their particulars by message
+alone).
+
+CLOSE LINE: see the RESUME PLAN below; `RUMORS REDESIGN 4 BUILT <the remote tip that carries this STATE>` once unit 8 is pushed.
+
+## STEP 1, THE BASE (20:38 to 20:43 UTC on 2026-12-14; sent to the chair)
+
+`npm ci` 0; `typecheck:ratchet` 0; `typecheck:domain:strict` 0; `lint` 0. The rumors' seven files by name: 43 of 44 green, the
+one red RUMORS REDESIGN 3's STOP 1 (the whisper's floor). Base figures: the predecessor's close's (COMMON 16 (d)).
+
+## STEP 2, THE MEASURE MADE AGAIN (20:43 to 20:47 UTC)
+
+The script stands outside the repository (the recipe of RUMORS REDESIGN 1, the classes of RUMORS REDESIGN 2 and 3; AIM read
+over the persons a rumor names, a rumor naming none is in no AIM). At `17f07ad6cefd` it gives the predecessor's last MEASURE
+AFTER exactly: 2,811 (1,137, 826, 848); FRAME 1,186; SUBJECT 1,186; HEAD 323; AIM 323; POWERS 0; NAMED 80; LIFTABLE 1,299
+(505, 459, 335); liftable and tellable 0; tellable by none and refused 19. THE KEY'S REACH, measured as the chair's message
+words it: at the base the chair's figures exactly, and before RUMORS REDESIGN 3's unit 4 its figures too.
+
+## UNIT 3, THE DOOR
+
+`src/domain/display/seedDraw.js` taken byte for byte from `lane/players-gain-build-2026-12-14` at `723dd2202ffa`, sha256
+`d2f8e1d151bca7a5a44c4df77c75840f9d2d6e3a7bac29c42d63a718e8d3ad7c`, never changed here. Its header names
+`tests/security/peopleLinesSite.test.jsx`, which this lane does not hold; no guard of this lane asked for it.
+
+## UNIT 4, THE RUMORS' DRAWS ON THE DOOR (T-18 point 2; T-20 point 2; built 20:47 to 21:35 UTC)
+
+WHAT IS GUARANTEED, HELD BY `tests/domain/rumors/rumorsKeyReach.test.js` (five cases, worded by what holds):
+- (a) A LIFTED RUMOR'S KIND FOLLOWS FROM NOTHING A READER IS SERVED: where the record holds a seed every draw of the rumors
+  stands on the door (`townRumors.js :: rumorDrawOf` gives the door's draw: the deal, the words, where a rumor is heard, the
+  whisper's); records alike but for their seeds are served one players' record and are dealt apart.
+- (b) NO WITHHELD OUTCOME CAN BE TOLD BY A SEARCH SMALLER THAN THE SEED'S OWN: every draw of a seeded record is the door's,
+  made whole from its own label and the seed; THE MARK IN A RUMOR'S ID is the door's draw on its own label (today's without
+  the seed), eight hex digits; no other hash in the rumors takes the seed.
+- (c) A RECORD THAT HOLDS NO SEED: its rumors are dealt on the maker's page on the town's key, as before RUMORS REDESIGN 3's
+  unit 4, its ids `rumor.<n>`, AND NONE CAN BE LIFTED (`rumorLiftable` fails closed, its call unchanged).
+- (d) A MARK OF LIFTING THAT NAMES NO RUMOR THE RECORD NOW DEALS LIFTS NOTHING.
+- (e) IN THE RUMORS' FILES THE STORED SEED IS READ BY THE DOOR ALONE: no source file of the rumors reads it (the case reads
+  the source), the facts carry no copy of it (`rumorFactsOf(...).seeded` is asked of the door), and the old key lost its
+  term of the seed.
+RED FIRST, in scratch worktrees outside the repository with the door and the new test copied in: at `5fa075afe` (the last
+signed tree before RUMORS REDESIGN 3's unit 4) 5 of 5 red; at `17f07ad6cefd` (b) and (e) red, (a), (c), (d) green on the
+unsigned construction. ONE PLANT A GUARANTEE, on the new construction: the draws off the door reds (a), (b), (d); one draw
+(the whisper's) on the town's key reds (b); the seed's check taken out of the predicate reds (c); the mark taken out of the
+id reds (d); a copy of the seed in the facts reds (e). Every plant taken out: `townRumors.js` `5592313edc92`,
+`rumorWords.js` `9f6c2da89d66` equal.
+
+THE TWO STOPS AND THE FIND, RULED (T-20 point 2):
+- STOP A: on the door's deal the town's debt became tellable (five lifted rumors over the field). THE DEBT IS CLOSED BY LABEL:
+  `rumorWords.js :: OPEN_TROUBLES` is empty; no trouble of the town is lifted.
+- STOP B: the whisper's floor was red on its own field (19 of 582 after the births' re-aim). ITS FIELD WIDENS to eighteen a
+  tier (signed in advance by T-18 point 2 (c), the field by T-20 point 2 (b)); the floor and the ceiling stand. Old beside
+  new: 3 a tier and two births, 582 cards; 18 a tier and two births, 3,012 cards, 170 whispers (1 in 17.7; three and a half
+  deviations above the floor). The case takes 1.9 s (was 0.3 s); its file 21 s (was about 5 s).
+- THE FIND, by its label: WHAT THE PAGE ITSELF SHOWS. NO CLOSURE IS BUILT and no subject is closed. The measure counts one
+  class more, by count alone (below). Every line the maker sees at a lift was read: no such line stands on this lane's tree
+  (the lift is the players' gain's lane's), so none promises more than that a rumor's words do not tell.
+
+WHAT MOVES (over the field of 528): every rumor of a born town that holds a seed is dealt once anew on the maker's page (2,804
+of 2,811 stand otherwise at their place). NO TOWN'S COUNT MOVES; THE QUOTAS STAND; the kinds dealt differ from the base's in
+52 towns (which kind a place falls to when the record cannot fill its own moves with the key: signed, T-18 point 2 (c)). No
+birth, golden or stored figure moves.
+
+## UNIT 5 AND 6, THE MEASURE AFTER (the same field; particulars by message alone)
+
+| | base `17f07ad6cefd` | after |
+|---|---|---|
+| rumors | 2,811 (1,137, 826, 848) | 2,811 (1,136, 832, 843) |
+| FRAME, SUBJECT | 1,186 | 1,185 |
+| HEAD, AIM | 323 | 324 |
+| POWERS | 0 | 0 |
+| NAMED | 80 | 107 |
+| LIFTABLE | 1,299 (505, 459, 335) | 1,276 (477, 467, 332) |
+| liftable and tellable | 0 | 0 |
+| tellable by none and refused | 19 | 14 |
+
+THE KEY'S REACH, by count, by kind (true, half right, dead wrong): liftable 505, 459, 335 -> 477, 467, 332; found again with
+the same truth 25, 5, 1 -> 14, 8, 1; towns 30 -> 23. THE CLASS OF UNIT 6, after the move, 23: WHAT THE PAGE ITSELF SHOWS
+23; RECORD 0; CHANCE 0.
+
+LIFTABLE OLD BESIDE NEW, for the owner: 1,487 of 2,753 under N-127 point 4 (d), every one true or half right; 1,299 of 2,811
+at this seat's base; 1,276 of 2,811 now, of every kind, no rumor of a trouble of the town among them.
+
+## FOR THE PLAYERS' GAIN'S BUILDER (RUMORS REDESIGN 4)
+
+- THE CALL DOES NOT CHANGE: `rumorLiftable(settlement, rumorId)` from `src/domain/rumors/rumorWords.js`.
+- A RECORD WITH NO SEED LIFTS NONE (its rumors are the maker's alone, ids `rumor.<n>`).
+- THE ID: `rumor.<n>.<eight hex digits>` where the record holds a seed, the mark the door's draw on the rumor's own label;
+  a stored mark of lifting names that id, and one that names no rumor the record now deals lifts nothing.
+- WHAT A LIFTABLE RUMOR MAY NAME: as RUMORS REDESIGN 2 says, but no trouble of the town (`OPEN_TROUBLES` is empty).
+- A MERGE KEEPS: `seedDraw.js` byte for byte (the same bytes as the players' lane's); `rumorDrawOf` on the door; the facts'
+  `seeded`; the empty `OPEN_TROUBLES`; and every keep of RUMORS REDESIGN 3 below but its `rumorDrawOf`.
+- THE TIP THE PLAYERS' LANE MERGES: the remote tip that carries this STATE, at the chair's word.
+
+## FOR THE OWNER (old beside new; his to strike)
+
+WHAT MOVED ON THE MAKER'S PAGE, in one sentence: every rumor of a town that holds a seed is dealt once anew, as many as
+before and of the same kinds by quota, and no rumor of a trouble of the town can be lifted any more.
+
+TWENTY RUMORS OF THE FIELD, OLD BESIDE NEW (the town's seed, the place in its set, its kind old and new):
+- rr-germanic-thorp-0 place 1, true -> true: "Dagmar Koch has a matter they would sooner nobody looked into." -> "Dagmar Koch has been keeping something back, and it shows." (the maker reads: "Dagmar Koch holds a secret.")
+- rr-mesoamerican-hamlet-3 place 2, dead wrong -> true: "Folk say the Free Elder Council and the Military Party are close to an open quarrel." -> "Metztli Chuc would not lend Kaban Chi a cup of water." (the maker reads: "Metztli Chuc and Kaban Chi are at odds.")
+- rr-arabic-village-6 place 3, half right -> half right: "Ola al-Misri goes quiet whenever certain talk starts up." -> "There is bad blood between Wijdan al-Kindi and Ola al-Misri." (the maker reads: "Wijdan al-Kindi is at odds with Zafar al-Din, not with Ola al-Misri.")
+- rr-south_asian-town-1 place 4, half right -> true: "The trade in protection goes on behind the merchant guilds, or so it is told." -> "Every stall near the barracks pays twice: once to the town, once to someone else." (the maker reads: "The town holds the street gang.")
+- rr-east_asian-city-4 place 5, dead wrong -> half right: "Keiko Guo gives short weight, if you do not watch the scales." -> "Wu Park has a debt hanging over them and hopes nobody notices." (the maker reads: "It runs the other way: Ho Lim owes Wu Park.")
+- rr-celtic-metropolis-7 place 6, half right -> true: "Ask Fiona Clifford about Proinsias Doyle and you will hear about a debt." -> "What you whisper at the academy of magic can be sold by morning." (the maker reads: "The town holds the whisper market.")
+- rr-greek-thorp-2 place 1, true -> true: "Xenodoche Argyros has a matter they would sooner nobody looked into." -> "Ask Xenodoche Argyros a straight question and watch how long the answer takes." (the maker reads: "Xenodoche Argyros holds a secret.")
+- rr-slavic-hamlet-5 place 2, true -> true: "Ctirad Popov has a debt hanging over them and hopes nobody notices." -> "Lock your door; ask at the burial ground and they will tell you the thieving here is organised." (the maker reads: "The town holds the fence.")
+- rr-latin-village-0 place 1, true -> half right: "Fabia Laenas owes Titia Cicero, and has owed for a long while." -> "Titia Cicero has a debt and has been hiding from it." (the maker reads: "It runs the other way: Livia Calvus owes Titia Cicero.")
+- rr-steppe-town-3 place 4, half right -> dead wrong: "Everyone is worse off for the town's debt except the Guild Council." -> "Manduhai Merkit has a friend in high places, and paid for the friendship." (the maker reads: "Not this. What Manduhai Merkit does keep is on their card.")
+- rr-norse-city-6 place 3, half right -> true: "Folk say the Noble Governorship and the Merchant Guilds are close to an open quarrel." -> "Folk say the Noble Families and the Noble Governorship are close to an open quarrel." (the maker reads: "There is bad blood between the Noble Families and the Noble Governorship.")
+- rr-germanic-metropolis-1 place 2, dead wrong -> half right: "There are carts at Vilbirg Prinz's door after dark." -> "The question of who comes next has not cost the Ducal Governorship a penny; quite the reverse." (the maker reads: "The question of who comes next profits the Noble Houses and costs the Ducal Governorship.")
+- rr-east_asian-town-5 place 4, dead wrong -> half right: "There is no love lost between the Town Mayor and the Religious Authorities." -> "The Merchant Guilds will stand against anything the Town Mayor might want." (the maker reads: "The bad blood is between the Merchant Guilds and the Craft Guilds, not the Town Mayor.")
+- rr-celtic-city-0 place 1, half right -> half right: "The City-State Council will stand against anything the Religious Authorities might want." -> "If you want to know about the under-the-counter trade, ask at the major annual fairs, but quietly." (the maker reads: "The town holds the black market; nothing ties the major annual fairs to the crime.")
+- rr-greek-metropolis-3 place 8, half right -> dead wrong: "They say the smuggling runs through the banking district." -> "Thodoros Phakrases has a friend in high places, and paid for the friendship." (the maker reads: "Not this. What Thodoros Phakrases does keep is on their card.")
+- rr-latin-hamlet-1 place 2, true -> half right: "There is something Flavia Cato does not want known; anyone can see that much." -> "Ask Flavia Cato about Lucius Bassus and you will hear about a debt." (the maker reads: "It runs the other way: Flavia Cato owes Lucius Bassus.")
+- rr-germanic-city-2 place 7, dead wrong -> dead wrong: "There is bad blood between Dietrich Schäfer and Imma Naumann." -> "There was money in it when Otto Steinberg got that permission." (the maker reads: "Not this. What Otto Steinberg does keep is on their card.")
+- rr-mesoamerican-metropolis-5 place 4, true -> dead wrong: "Kaban Quej owes Citlali Puc, and has owed for a long while." -> "Cuauhtemoc Itzam and Chimalli Yaxche cannot stand each other, whatever they say in company." (the maker reads: "Cuauhtemoc Itzam and Chimalli Yaxche are not at odds.")
+- rr-east_asian-village-6 place 3, true -> dead wrong: "Riko Luo would not lend Kai Liu a cup of water." -> "Jun Liang gives short weight, if you do not watch the scales." (the maker reads: "Not this. What Jun Liang does keep is on their card.")
+- rr-celtic-town-1 place 4, dead wrong -> dead wrong: "Mongfhind O'Connor has a debt hanging over them and hopes nobody notices." -> "The Town Mayor and the Guard smile at each other in public and scheme in private." (the maker reads: "There is no bad blood between the Town Mayor and the Guard.")
+
+## FOR THE OWNER'S SIGNING
+
+None: no size, golden, stored figure or tuning value moves. The whisper's field is signed by T-20 point 2 (b).
+
+## SIGNED BY THE SEAT (N-96)
+
+- `tests/domain/voices/voicesWhisper.test.js`, the births of a quoted whisper re-aimed, their assertions unchanged:
+  `hxd-town-4` -> `hxd-town-34` (the first from 0 on to quote one); `wd-town-936` -> `wd-town-1303` (the first from 0 on to
+  quote a dead wrong debt opening with the one named). Cause: the rumors dealt through the door.
+- `tests/domain/rumors/rumorLiftable.test.js`, "THE SECOND STEP": re-aimed as T-20 point 2 (a) signs (bad blood between two
+  powers lifted of every kind; no trouble lifted while none is opened). "FAILS CLOSED ON A FIELD...": its six plants run on
+  each subject a rumor is lifted of, bad blood between two powers always (12 -> 6 while no trouble is opened). Cause: the
+  debt closed.
+- READING (N-96 (b)): RED FIRST for the guarantees the unsigned construction already held is shown at `5fa075afe`, the last
+  signed tree, with the door copied in.
+- READING (N-96 (b)): whether a record holds a seed is the door's draw on the label `rumors.seeded`, not null.
+
+## NAMED, NOT BUILT (RUMORS REDESIGN 4)
+
+- UNIT 7, THE JOIN'S THREE FINDS IN THIS LANE'S FILES: not begun (this seat's line). Whole, in the RESUME PLAN.
+- Every kind of trouble stays the maker's alone; the fixed point leaves the war open on this deal, and nothing is opened by
+  the release bar.
+
+## RESUME PLAN (RUMORS REDESIGN 4; kept current at every push)
+
+A successor on another account starts from this file alone:
+1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`); read
+   COMMON-TWENTIETH.md, `prompts/START-RUMORS-REDESIGN-4.txt`, and every T entry from T-20 on that names this seat or lane.
+2. DONE: step 1, step 2, unit 3 (the door), unit 4 (the draws on the door, the four guarantees and the source case; the
+   debt closed; the whisper's field), units 5 and 6 (the measure after, the key's reach, the class), unit 8's twenty rumors
+   (above). The close line is sent at the push of this file.
+3. OWED, NOT BEGUN: UNIT 7, each by the guard's own rule, never by a row that lets a file off a guard (a kept stop):
+   (a) the guard of sameness reads `src/data/rumors/rumorLines.js :: RUMOR_LINES` as registered nowhere: MEASURED FIRST, by
+   message, what the guard asks of a pool whose lines may name a house a share can hide, and whether registering it changes
+   what any page prints; if it changes a page, STOP; if none, register it. (b) the any-cast baseline counts three files
+   (`townRumors`, `rumorWords`, `whisper`): each hole a real type, no row added; a hole that cannot be typed honestly is
+   listed with its line. (c) the seed-loop totality counts two test files: each loop through `tests/helpers/seedFailures.js`.
+4. The measure's scripts stand outside the repository: re-make them from RUMORS REDESIGN 1's recipe and the classes above;
+   the key's reach as the chair words it by message (ask the chair). At this lane's tip they give the AFTER figures above.
+
 
 # RUMORS REDESIGN 3
 

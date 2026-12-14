@@ -8,8 +8,8 @@
  *   deadWrongDrawOf(settlement) the ordered draw of a dead wrong rumor's targets, made WITHOUT READING THE TRUTH
  *
  * ONE SET A TOWN, READ AT VIEW TIME: nothing is stored, no birth moves. The same town always holds the same set while its
- * stored facts stand: every draw keys on the town's key (the voices' own, `voicePlan.js :: pickKeyOf`) and a matter's own
- * ids. It draws
+ * stored facts stand: every draw stands on the one door of the stored seed where the record holds one (`rumorDrawOf`;
+ * T-18 point 2), else on the town's key, with a matter's own ids. It draws
  * from stored facts alone: people's secrets; the houses of crime the town holds, by their catalogue kind; the town's
  * trouble and the power its stored stakes say gains by it; cold ties; cold powers; debts; the wants the powers' demand
  * holds; an open bond between two of the roster (`bonds.js`).
@@ -52,6 +52,7 @@ import { rootsOf } from '../voices/roots.js';
 import { bondsOf } from '../voices/bonds.js';
 import { cardHouseOf } from '../people/cardPowers.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
+import { seedDrawOf } from '../display/seedDraw.js';
 import { holdsMembership, rankIn } from '../people/membership.js';
 import { derivePowerStrata } from '../dossier/powerStrata.js';
 import { NPC_UNAVAILABLE_STATUSES } from '../entities/npcs.js';
@@ -145,21 +146,23 @@ const cardSaysOwes = (s, n) => {
 /** @param {Record<string, any>} s @param {string} p @param {string} q @returns {boolean} the record holds bad blood between two powers */
 const coldBetween = (s, p, q) => (Array.isArray(s.powerStructure?.factionRelationships) ? s.powerStructure.factionRelationships : [])
   .some((/** @type {any} */ r) => Array.isArray(r?.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.map(str).includes(p) && r.pair.map(str).includes(q));
-/** @param {string} key @returns {number} a draw in [0, 1) */
+/** @param {string} key @returns {number} a draw in [0, 1) on the town's key, for a record that holds no seed */
 const drawOf = (key) => mix32(fnv1a32(key)) / 4294967296;
 /**
- * THE KEY'S REACH (T-13 point 2; T-15 point 2): EVERY DRAW OF A TOWN'S RUMORS STANDS ON THE RECORD'S STORED SEED, which no
- * reader is served; nothing new is stored. The seed closes each draw's string, after the draw's own label. A record that
- * holds no seed keeps today's draws for the maker's own page, and lifts nothing (`rumorWords.js :: rumorLiftable`).
- * @param {{ key: string, seed: string }} facts @param {string} label the draw's own label @returns {number} a draw in [0, 1)
+ * THE KEY'S REACH ON THE ONE DOOR (T-13 point 2; T-15 point 2; T-18 point 2): IN THE RUMORS EVERY DRAW STANDS ON THE DOOR
+ * WHERE THE RECORD HOLDS A SEED (`display/seedDraw.js :: seedDrawOf`, made whole from the draw's own label and the stored
+ * seed, which no reader is served); nothing new is stored. THE STORED SEED IS READ BY THE DOOR ALONE: no hash in the
+ * rumors' files takes it, and the facts carry no copy of it. A RECORD THAT HOLDS NO SEED is dealt on the town's key as
+ * before, for the maker's own page alone, and lifts nothing (`rumorWords.js :: rumorLiftable`).
+ * @param {{ key: string, s: Record<string, any> }} facts @param {string} label the draw's own label @returns {number} a draw in [0, 1)
  */
-export const rumorDrawOf = (facts, label) => drawOf(facts.seed ? `${label}::${facts.seed}` : `${facts.key}::${label}`);
+export const rumorDrawOf = (facts, label) => seedDrawOf(facts.s, label) ?? drawOf(`${facts.key}::${label}`);
 const UNAVAILABLE = new Set([...NPC_UNAVAILABLE_STATUSES, 'missing']);
 
 /**
  * @typedef {object} RumorFacts
- * @property {string} key the town's key
- * @property {string} seed the record's stored seed, or '' where it holds none
+ * @property {string} key the town's key (its id, else its name), on which a record that holds no seed is dealt
+ * @property {boolean} seeded the door gives a draw: the record holds a seed (asked of the door; the seed is not copied here)
  * @property {string} tier
  * @property {Map<string, Record<string, any>>} people the persons a rumor may name: named, present, not of an excluded house
  * @property {Set<string>} excludedPeople persons of a house the set never draws from
@@ -206,7 +209,7 @@ export function rumorFactsOf(s) {
     .filter((p) => p.name && PLACE_FAMILIES.includes(p.family));
   const roster = [...new Set((Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : []).map((/** @type {any} */ f) => str(f?.faction)).filter(Boolean))];
   const troubles = [...new Set(stressesOf(s).map((st) => str(st?.type)).filter((type) => TROUBLE_SOURCES.includes(type)))];
-  const facts = { key: str(s.id) || str(s._seed) || str(s.name), seed: str(s._seed), tier: str(s.tier) || str(config.settType), people, excludedPeople, excludedHouses, seatHeads, seatNames, places, roster, troubles, s };
+  const facts = { key: str(s.id) || str(s.name), seeded: seedDrawOf(s, 'rumors.seeded') !== null, tier: str(s.tier) || str(config.settType), people, excludedPeople, excludedHouses, seatHeads, seatNames, places, roster, troubles, s };
   FACTS.set(s, facts);
   return facts;
 }
@@ -478,8 +481,10 @@ function composeRumors(s) {
     const place = facts.places.length ? facts.places[Math.floor(rumorDrawOf(facts, `rumors.place::${i}`) * facts.places.length)] : null;
     const target = body.target;
     // A RUMOR'S ID NAMES THE RUMOR ITSELF where the record holds a seed: a mark of lifting that names no rumor the record now
-    // deals names no id of its set, and lifts nothing (T-15 point 2 (f))
-    const tag = facts.seed ? `.${(mix32(fnv1a32(`rumors.id::${kind}::${JSON.stringify(body)}::${facts.seed}`)) >>> 0).toString(16).padStart(8, '0')}` : '';
+    // deals names no id of its set, and lifts nothing
+    // (T-15 point 2 (f)); its mark is the door's draw on the rumor's own label (T-18 point 2 (a))
+    const mark = seedDrawOf(s, `rumors.id::${kind}::${JSON.stringify(body)}`);
+    const tag = mark === null ? '' : `.${Math.floor(mark * 4294967296).toString(16).padStart(8, '0')}`;
     /** @type {any} */ const r = { id: `rumor.${out.length + 1}${tag}`, kind, place, so: null, ...body };
     if (kind === 'false' && target) {
       const npc = facts.people.get(/** @type {string} */ (target));

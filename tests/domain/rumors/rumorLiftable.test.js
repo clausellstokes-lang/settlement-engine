@@ -136,7 +136,7 @@ describe('the one predicate of what a maker may lift', () => {
     expect(tellable).toBe(0);
     for (const k of RUMOR_KINDS) expect(byKind[k], k).toBeGreaterThan(0);
   });
-  it('THE SECOND STEP: over a field of every culture, a trouble and who gains by it, and bad blood between two powers, are lifted of every kind (T-6 point 3 (a))', () => {
+  it('THE SECOND STEP: over a field of every culture, bad blood between two powers is lifted of every kind, and a trouble of the town only while a kind of trouble is opened (T-6 point 3 (a); T-20 point 2 (a))', () => {
     /** @type {Record<string, Set<string>>} */ const kinds = Object.fromEntries(SECOND.map((m) => [m, new Set()]));
     /** @type {Record<string, Set<string>>} the kinds that lift each kind of trouble */ const byTrouble = {};
     for (const { seed, s } of [...born, ...second]) {
@@ -157,7 +157,11 @@ describe('the one predicate of what a maker may lift', () => {
         kinds[r.matter].add(r.kind);
       }
     }
-    for (const m of SECOND) expect([...kinds[m]].sort(), m).toEqual([...RUMOR_KINDS].sort());
+    // bad blood between two powers is lifted of every kind; a trouble is lifted of every kind while a kind of trouble is
+    // opened, and NO TROUBLE IS LIFTED WHILE NONE IS OPENED (RUMORS REDESIGN 4: the town's debt closed by the measure on the
+    // one door's deal, T-20 point 2 (a))
+    expect([...kinds['cold-power']].sort(), 'cold-power').toEqual([...RUMOR_KINDS].sort());
+    expect([...kinds.trouble].sort(), 'trouble').toEqual(OPEN_TROUBLES.length ? [...RUMOR_KINDS].sort() : []);
     // A KIND OF TROUBLE STAYS OPENED ONLY WHERE ALL THREE KINDS STILL TAKE IT (RUMORS REDESIGN 3; T-7 point 2): every kind of
     // trouble lifted over the field is lifted of every kind
     for (const [trouble, held] of Object.entries(byTrouble)) expect([...held].sort(), trouble).toEqual([...RUMOR_KINDS].sort());
@@ -168,7 +172,11 @@ describe('the one predicate of what a maker may lift', () => {
     const someone = (/** @type {Record<string, any>} */ s) => String(deadWrongDrawOf(s)[0]);
     const notHeld = (/** @type {Record<string, any>} */ s) => ['famine', 'plague_onset', 'wartime', 'insurgency'].find((x) => ![s.stress].flat().some((st) => st?.type === x));
     let planted = 0;
-    for (const matter of SECOND) {
+    // each subject a rumor is lifted of (RUMORS REDESIGN 4: no trouble is lifted while none is opened, T-20 point 2 (a), which
+    // the second step's case asserts; bad blood between two powers always)
+    const subjects = SECOND.filter((m) => lifted.some((x) => x.r.matter === m));
+    expect(subjects).toContain('cold-power');
+    for (const matter of subjects) {
       const { s, r } = /** @type {{ s: Record<string, any>, r: any }} */ (lifted.find((x) => x.r.matter === matter));
       const plants = /** @type {Array<[string, Record<string, any>]>} */ ([
         ['a field it does not know', { ...r, note: 'planted' }],
@@ -189,6 +197,6 @@ describe('the one predicate of what a maker may lift', () => {
         planted += 1;
       }
     }
-    expect(planted).toBe(12);
+    expect(planted).toBe(6 * subjects.length);
   });
 });
