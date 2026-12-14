@@ -3611,13 +3611,41 @@ sha256 9ed9db9d4f8586c80117da2eb19727f9c34580d1a68d6a30dc90d8e3425f0b5a equal be
 lane's cures with the join's records, not a withheld thing served. Its particulars went to the chair by message only.
 BOTH REDS ARE THE CHAIR'S TO RULE: neither is cured here, and no ceiling is raised.
 
+## THE CHAIR'S RULING ON THE MEETING (by message, 11:20 UTC): THREE UNITS ON THE LANE FIRST, BY THIS SEAT (written 2026-12-14 11:39 UTC; CONFIRMED)
+RED 1, A RE-AIM SIGNED BY THE CHAIR to the guarantee of the powers' wants (its own commit): `tests/security/servedFormerNames.pglite.test.jsx`,
+case (iii): today's DM projection is compared with the old body's answer less the one field that cure withholds, named in the
+case by its path (`economicState.factionWants`), and one line more pins that today's answer holds no such field. The other two
+comparisons and the count stand; the case's subject is untouched. The file by name: on the lane 7 of 7; on a scratch merge with
+the join's tip 94a279342d8d, 7 of 7 with the re-aim (red without it: the measure above, 6 of 7).
+| test | old | new |
+| --- | --- | --- |
+| `servedFormerNames` (iii), the DM projection | today's answer equals the old body's | today's answer holds no `economicState.factionWants` and equals the old body's answer less it |
+RED 2, LAYOUT ALONE (its own commit): `src/domain/display/galleryVeil.js`, ten closing lines (`}` or `});`) joined to the line
+before them; no token moves, no string or template touched, no comment cut. Counted lines (eslint's max-lines, blanks and
+comments skipped): 796 to 786 of the ceiling 800; NO CEILING RAISED. THE PROOF OF FORM, by
+`node sameform.mjs <before> <after>` (espree, the parser eslint runs, `ecmaVersion: 'latest'`, module, jsx, comments; the
+keys `start`, `end`, `range`, `loc` left out): `{"sameTree":true,"sameTextLessSpace":true,"linesBefore":1395,"linesAfter":1385}`.
+The tool, in full: parse both files with those options, JSON of each tree without those four keys, compare; then each file's
+text with every run of spaces, tabs and line breaks taken out, compare. THE PROOFS WHOLE ARE NOT RUN AGAIN (the chair's ruling).
+THE CURATION PANEL'S SENTENCE (its own commit; words alone, signed by the chair; the owner's to veto):
+| file | old | new |
+| --- | --- | --- |
+| `src/components/gallery/CurateMode.jsx` | Names, roles and categories always show. A criminal or clandestine house is the exception: it can be hidden whole. | Names, roles and categories always show. A criminal or clandestine institution and a relationship of debt or leverage start hidden; you can show either. |
+No test pinned the old words (searched by its phrases). The sentence that hiding is not protection is not touched. By name after
+it: `presumedThings.walker` 43 of 43; `copyCorruption`, `copyKeyResolution.walker`, `namesInSentences.walker` 22 of 22; eslint on
+the file exit 0.
+THE LANE'S 26 ARM FILES BY NAME after the three commits (the cost row among them): 26 of 26 files, 552 of 552.
+SIGNED BY THE SEAT (N-96): nothing.
+
 ## SERVER-VEIL 31: RESUME PLAN (written 2026-12-14 10:50 UTC)
 | label | word |
 | --- | --- |
 | UNIT 2 | read by the chair: STANDS |
 | THE PROOFS FOR BOTH CURES | RUN ONCE AT 9a11a0403: WHAT DIFFERS IS EXACTLY THE GUARANTEED; THE TABLE EXACTLY THE TWO BODIES; THE COST ARM GREEN, ITS PIN UNMOVED |
 | ROW K | MEASURED: HOLDS |
-| THE MEETING WITH THE JOINED TREE | MEASURED, NOT MADE: 0 conflicts; 2 reds on the merged tree (one arm case, one line ceiling); THE CHAIR'S WORD ASKED |
+| THE MEETING WITH THE JOINED TREE | MEASURED, NOT MADE: 0 conflicts; 2 reds on the merged tree (one arm case, one line ceiling); RULED by the chair (11:20 UTC) |
+| RED 1, RED 2, THE PANEL'S SENTENCE | BUILT on the lane, three commits, as ruled; pushed |
+| FOR THE JOINER, RE-MEASURED | NEXT: a fresh scratch merge against the join's tip read by name then; then the lane's tip in one line to the chair |
 A successor without this seat's messages starts here: read this section whole. Then THE MEETING WITH THE JOINED TREE, MEASURED
 AND NOT MADE: read `lane/fifth-join-2026-12-13` by name; in a scratch worktree outside the repository, git's own merge of the
 lane's tip with the join's tip; every file both sides changed, named; every conflict with its size; whether the merged tree's
