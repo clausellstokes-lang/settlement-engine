@@ -19,6 +19,16 @@
  * keys are a service's name or line, each a line of every house that holds that service, or of no house where none does
  * (the chair's N-31 point 6 (a)).
  *
+ * A LINE SEVERAL HOUSES HOLD (the chair's ruling of 08:39 UTC on 2026-12-14 on NAMES ROWS BUILD 8's STOP, the guard refined, not
+ * weakened): NO HOUSE'S LINE PRINTS A TWIN THAT DOES NOT NAME THAT HOUSE. A twin may read a line that more than one house
+ * holds ONLY WHERE ITS HEADER NAMES EVERY HOLDER OF THAT LINE, the stored names joined by "; " (`// A; B; C`); a holder
+ * left out is red, as before. Such a header is true where at least one house it names has its ruled cell built in that
+ * culture and the twin reads a line of every house it names.
+ *
+ * THE INDEX TABLES' KEYS READ AS THEY ARE KEYED (the same ruling, NAMES ROWS BUILD 8, N-96 (b)): `SERVICE_DEPENDENCE_BY_DESC`
+ * is keyed by a service's NAME, then by that row's line; its outer keys are read as service names and its inner keys as
+ * service lines. Was: its outer keys read as service lines, so a service name it keys was held by no house.
+ *
  * REDS WHEN, in a culture the twins' file keys: a twin stands under no header, or the parse of the file does not hold every
  * twin the module exports; a header names no house whose ruled cell is built in that culture; a twin and its case pair read
  * no line of their header's house; a twin reads a line that another house holds, or that no house holds, whether its
@@ -38,7 +48,8 @@ import { HOLDER_RECORDS } from '../../../src/domain/prose/holderTable.js';
 const SOURCE = readFileSync(new URL('../../../src/data/houseNameLinesByCulture.js', import.meta.url), 'utf8');
 
 /** Each culture's twins' headers, in order, read from the file's text: one entry per `twin(` call, the nearest `// <name>`
- * above it within the culture's block. @type {Record<string, Array<string | null>>} */
+ * above it within the culture's block; a header of several houses is their names joined by "; ".
+ * @type {Record<string, Array<string | null>>} */
 const HEADERS = {};
 {
   /** @type {string | null} */ let culture = null; /** @type {string | null} */ let header = null;
@@ -95,7 +106,8 @@ for (const [house, services] of Object.entries(INSTITUTION_SERVICES)) for (const
 /** The services' index tables: each key a line of every house that holds that service, or of no house. */
 const INDEX_KEYS = Object.freeze({
   'serviceCategoryTables.js': Object.keys(SERVICE_CATEGORY_MAP).map((k) => [k, BY_SERVICE]),
-  'crisisDependence.js': [...Object.keys(SERVICE_DEPENDENCE).map((k) => [k, BY_SERVICE]), ...Object.keys(SERVICE_DEPENDENCE_BY_DESC).map((k) => [k, BY_SERVICE_LINE])],
+  'crisisDependence.js': [...Object.keys(SERVICE_DEPENDENCE).map((k) => [k, BY_SERVICE]), ...Object.keys(SERVICE_DEPENDENCE_BY_DESC).map((k) => [k, BY_SERVICE]),
+    ...Object.values(SERVICE_DEPENDENCE_BY_DESC).flatMap((rows) => Object.keys(rows).map((k) => [k, BY_SERVICE_LINE]))],
   'holderTable.js': HOLDER_RECORDS.flatMap((r) => r.services.map((k) => [k, BY_SERVICE])),
 });
 for (const [file, keys] of Object.entries(INDEX_KEYS)) for (const [key, by] of /** @type {Array<[string, Map<string, Set<string>>]>} */ (keys)) {
@@ -128,6 +140,24 @@ const casePairOf = (re) => {
 };
 
 const CULTURES = Object.keys(HOUSE_NAME_LINES_BY_CULTURE);
+
+/** The houses a header names: one stored name, or several joined by "; ". @param {string | null} header @returns {string[]} */
+const housesOfHeader = (header) => (header == null ? [] : header.split('; '));
+
+/** Every line a twin reads that a house its header does not name holds: NO HOUSE'S LINE PRINTS A TWIN THAT DOES NOT NAME
+ * THAT HOUSE. @param {ReadonlyArray<{ re: RegExp, lines: ReadonlyArray<{ text: string }> }>} twins
+ * @param {ReadonlyArray<string | null>} headers @returns {string[]} */
+const reachOf = (twins, headers) => {
+  const reach = [];
+  for (const [line, holders] of HOLDERS) {
+    for (const i of readersOf(twins, line)) {
+      const named = housesOfHeader(headers[i]);
+      const others = [...holders].filter((h) => !named.includes(h));
+      if (others.length) reach.push(`${headers[i]}: ${String(twins[i].re)} reads "${line}" (${others.join(', ')})`);
+    }
+  }
+  return reach;
+};
 
 /** N-42 point 5 (a): a house whose ruled cell is built in the culture: NEW or RULED in the ruled table, the culture built, the
  * house not waiting. @param {string} house @param {string} culture */
@@ -162,27 +192,33 @@ describe('A TWIN TOUCHES ITS OWN HOUSE\'S LINES ALONE (N-29 point 3 (c))', () =>
     const twins = HOUSE_NAME_LINES_BY_CULTURE[culture];
     const wrong = [];
     twins.forEach((t, i) => {
-      const house = /** @type {string} */ (HEADERS[culture][i]);
-      if (!ruledBuiltIn(house, culture)) { wrong.push(`${house}: no ruled cell built in ${culture}`); return; }
+      const header = /** @type {string} */ (HEADERS[culture][i]);
+      const named = housesOfHeader(header);
+      if (!named.some((house) => ruledBuiltIn(house, culture))) { wrong.push(`${header}: no ruled cell built in ${culture}`); return; }
       const pair = casePairOf(t.re);
-      const own = linesOf(house);
-      const reads = own.some((l) => readersOf(twins, l).has(i));
-      const pairReads = pair != null && twins.some((u, j) => j !== i && u.re.source === pair && HEADERS[culture][j] === house && own.some((l) => readersOf(twins, l).has(j)));
-      if (!reads && !pairReads) wrong.push(`${house}: ${String(t.re)} reads no line of its house`);
+      for (const house of named) {
+        const own = linesOf(house);
+        const reads = own.some((l) => readersOf(twins, l).has(i));
+        const pairReads = pair != null && twins.some((u, j) => j !== i && u.re.source === pair && HEADERS[culture][j] === header && own.some((l) => readersOf(twins, l).has(j)));
+        if (!reads && !pairReads) wrong.push(`${house}: ${String(t.re)} reads no line of its house`);
+      }
     });
     expect(wrong).toEqual([]);
   });
 
   test.each(CULTURES)('%s: no twin reads a line another house holds', (culture) => {
-    const twins = HOUSE_NAME_LINES_BY_CULTURE[culture];
-    const reach = [];
-    for (const [line, holders] of HOLDERS) {
-      for (const i of readersOf(twins, line)) {
-        const house = HEADERS[culture][i];
-        const others = [...holders].filter((h) => h !== house);
-        if (others.length) reach.push(`${house}: ${String(twins[i].re)} reads "${line}" (${others.join(', ')})`);
-      }
-    }
-    expect(reach).toEqual([]);
+    expect(reachOf(HOUSE_NAME_LINES_BY_CULTURE[culture], HEADERS[culture])).toEqual([]);
+  });
+
+  test('a line several houses hold: a twin whose header leaves one holder out is red; one whose header names every holder is not (the chair, 08:39 UTC on 2026-12-14)', () => {
+    // "Grave maintenance" is a service of the Burial ground and of the Graveyard alone; "Burial" of the five burial houses.
+    expect([...(HOLDERS.get('Grave maintenance') || [])].sort()).toEqual(['Burial ground', 'Graveyard']);
+    expect([...(HOLDERS.get('Burial') || [])].sort()).toEqual(['Burial ground', 'Burial grounds and charnel house', 'Cemetery network', 'Graveyard', 'Parish burial grounds']);
+    const one = [Object.freeze({ re: /^Grave maintenance$/g, lines: Object.freeze([Object.freeze({ text: 'Ground keeping' })]) })];
+    expect(reachOf(one, ['Burial ground'])).toEqual(['Burial ground: /^Grave maintenance$/g reads "Grave maintenance" (Graveyard)']);
+    expect(reachOf(one, ['Burial ground; Graveyard'])).toEqual([]);
+    const five = [Object.freeze({ re: /^Burial$/g, lines: Object.freeze([Object.freeze({ text: 'Funeral rites' })]) })];
+    expect(reachOf(five, ['Burial ground; Graveyard; Parish burial grounds; Cemetery network'])).toEqual(['Burial ground; Graveyard; Parish burial grounds; Cemetery network: /^Burial$/g reads "Burial" (Burial grounds and charnel house)']);
+    expect(reachOf(five, ['Burial ground; Graveyard; Parish burial grounds; Burial grounds and charnel house; Cemetery network'])).toEqual([]);
   });
 });

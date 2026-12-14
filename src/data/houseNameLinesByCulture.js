@@ -128,6 +128,40 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed temple records'),
     // Parish churches (50-100+)
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
+    // Burial ground
+    twin(/\bA corner of the holding left out of the plough, banked with turf and marked with fieldstones\. No clergy lives near enough to speak over anyone, so the words are said by whoever knew the dead best\. The oldest markers have lost their names to the weather and are kept clear anyway\./g, 'A corner of the holding left out of the plough, banked with turf, its pyre-stones blackened by old fires. No clergy lives near enough to speak over anyone, so the words are said by whoever knew the dead best. The oldest memorial stones have lost their names to the weather and are kept clear anyway.'),
+    twin(/\bA turf-banked corner of the holding, kept out of the plough and marked with fieldstones\. No clergy is near enough to speak, so the words fall to whoever knew the dead best\./g, 'A turf-banked corner of the holding, kept out of the plough, its pyre-stones blackened. No clergy is near enough to speak, so the words fall to whoever knew the dead best.'),
+    twin(/\bFieldstones on a low bank at the edge of the ploughland\. The rites are said by neighbours because there is nobody else to say them, and the weathered markers are kept clear regardless\./g, 'A pyre-place on a low bank at the edge of the ploughland. The rites are said by neighbours because there is nobody else to say them, and the weathered memorial stones are kept clear regardless.'),
+    twin(/\bA walled plot at the edge of the settlement, gated against livestock and kept by the households in turn\. The rite is held when a priest comes through, and the burial itself does not wait for one\. Families lie in rows by household, whatever their standing\. That is the custom here, and has nothing to do with being poor\./g, 'A walled ground at the edge of the settlement, gated against livestock and kept by the households in turn. The rite is held when a priest comes through, and the burning itself does not wait for one. Each household keeps its memorial stones in a row, whatever its standing. That is the custom here, and has nothing to do with being poor.'),
+    twin(/\bA walled plot gated against livestock, kept by the households in turn\. The rite waits for a priest passing through; the burial does not\./g, 'A walled ground gated against livestock, kept by the households in turn. The rite waits for a priest passing through; the burning does not.'),
+    twin(/\bA gated ground at the settlement edge, tended household by household\. Families lie in rows by house, whatever their standing; that is custom here, not want\./g, 'A gated ground at the settlement edge, tended household by household. Each house keeps its stones in a row, whatever its standing; that is custom here, not want.'),
+    twin(/\bDig, inter and close the grave\. Rites where there is someone at hand to say them\./g, 'Build the pyre, burn the dead and gather the ashes. Rites where there is someone at hand to say them.'),
+    twin(/^Grave marking$/g, 'Memorial stone'),
+    // Cemetery network
+    twin(/\bBurial has left\b/g, 'The pyres and the graves have left'),
+    twin(/\bInterment in the ground the ward is assigned to, reached by the burial roads\./g, 'Cremation or interment in the ground the ward is assigned to, reached by the burial roads.'),
+    // Parish burial grounds
+    twin(/\bEach congregation keeps its own burial ground, and one that has filled its ground buries beyond the town's edge instead\. The sexton holds the register of who lies where, which is the town's longest unbroken record and the one it reaches for in an inheritance dispute\. Guilds buy plots together so their members lie among their trade\./g, 'Each congregation keeps its own burning ground, and one that has outgrown its ground burns beyond the town\'s edge instead. The keeper of the ground holds the register of who was burned and when, which is the town\'s longest unbroken record and the one it reaches for in an inheritance dispute. Guilds buy memorial places together so their members are remembered among their trade.'),
+    twin(/\bA ground for each congregation, and burial out beyond the houses where a ground has filled\. The sexton's register of who lies where is the town's longest unbroken record\./g, 'A ground for each congregation, and pyres out beyond the houses where a ground has filled. The keeper\'s register of who was burned and when is the town\'s longest unbroken record.'),
+    twin(/\bInterment in the congregation's ground, with the rite that congregation keeps\./g, 'Cremation in the congregation\'s ground, with the rite that congregation keeps.'),
+    twin(/\bThe sexton records who lies where\. Consulted in inheritance disputes as often as in mourning\./g, 'The keeper of the ground records who was burned and when. Consulted in inheritance disputes as often as in mourning.'),
+    twin(/^Guild plot$/g, 'Guild memorial'),
+    twin(/\bA block of ground held by a trade for its members and their households\./g, 'A row of memorial places held by a trade for its members and their households.'),
+    twin(/\bEach congregation buries its own, and the sexton keeps\b/g, 'Each congregation burns its own, and the keeper of the ground keeps'),
+    twin(/\bGuilds buy plots together so their members lie among their trade\./g, 'Guilds buy memorial places together so their members are remembered among their trade.'),
+    twin(/\bwho work the burial ground\./g, 'who work the burning ground.'),
+    // Graveyard
+    twin(/\bHallowed ground about the church\./g, 'Hallowed burning ground.'),
+    twin(/\bConsecrated earth ringing the church\./g, 'Consecrated earth about the pyre-place.'),
+    twin(/\bPrepare and inter the dead\. Religious rites included where applicable\./g, 'Prepare and burn the dead. Religious rites included where applicable.'),
+    twin(/\bGrave markers and carved memorial stones\./g, 'Carved memorial stones.'),
+    twin(/\bOngoing care of family plots\. Purchased in advance\./g, 'Ongoing care of a family\'s memorial place. Purchased in advance.'),
+    twin(/\bto close it\./g, 'to lead the rite at the pyre.'),
+    twin(/\bThe ground nearest the wall is spoken for generations ahead, and everyone here can say who holds it\./g, 'The memorial places nearest the wall are spoken for generations ahead, and everyone here can say who holds them.'),
+    // Burial ground; Graveyard; Parish burial grounds; Burial grounds and charnel house; Cemetery network
+    twin(/^Burial$/g, 'Funeral rites'),
+    // Burial ground; Graveyard
+    twin(/^Grave maintenance$/g, 'Ground keeping'),
   ]),
   arabic: Object.freeze([
     // Lord's steward
