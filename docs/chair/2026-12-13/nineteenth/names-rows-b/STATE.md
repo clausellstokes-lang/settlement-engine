@@ -53,6 +53,49 @@ OTHER CULTURE 0. Every moved line read: a built house's name (cards, the roster,
 members), its own line through a twin, a face ("the relay-inn keeper", "the labour-house master", "the master of the hall",
 "the goldsmith") or a sentence naming a built house through the door ("Fresh relay horses for dispatch riders.").
 
+## THE SLAVIC-INSPIRED (built 10:29 to 10:43 UTC), `be38c43f97`
+
+The ruled table's cells as they stood on my tree, no word of my own. 20 NEW or RULED cells whose name is not today's label:
+19 BUILT, 1 NEW WAIT on its lines: the Colosseum/arena ("Great arena"), whose lines say "gladiatorial" (games, bouts, combat,
+fights) and the measure gives no in-place word for the adjective ("armed fighters" is a noun), as the Germanic-inspired and
+the five wait. The church's words hold no cell here (the table prints them as today).
+
+- `src/data/houseNamesByCulture.js`: 19 rows gain `slavic` (3 rows new to the table: Garrison, Multiple garrisons,
+  Gladiatorial school).
+- `src/data/houseNameLinesByCulture.js`: a `slavic` key, 45 twins under their houses' headers in HOUSE NAMES MEASURE 5's
+  in-place words (`hn5-proposals.mjs :: LINE_WORDS.slavic` and `LINES-slavic.md` at `59659c914610`): the Coaching inn's and
+  the Bardic college's as the Latin-inspired built them from the same words; the druids' as the leaf's; "the sovereign" and
+  "the sovereign's" for the crown and "royal" (among them the service name "Royal audience", which prints "The sovereign's
+  audience"); "water channels"; "retinue(s)"; "fighters" (the services "Gladiator training" and "Gladiator hire" print
+  "Fighter training" and "Fighter hire"). No service twinned lives on anything (`crisisDependence`: NONE), so the crisis
+  mark's regression the other lane cures cannot reach them. The Public bathhouse's line stands (the measure: a bathhouse it
+  is), so it has no old word.
+- `src/data/houseRoleWordsByCulture.js`: 7 role words. With a built house: the coaching-inn keeper, the impresario, the
+  lanista ("the school's master", N-40 point 3 (a)), the rookery boss, the workhouse master. RULED FACES whose house keeps its
+  name, as BUILD 5's RESUME PLAN item 2 names them for this culture: the doge prints "the mayor" (N-40 point 3 (a)); the
+  postmaster prints "the relay keeper" (N-43 point 9 (c)). Not built: the horse-coper (no renamed house, BUILD 6's reading).
+- `tests/domain/display/houseNameCells.data.js`: `NOT_YET_BUILT` loses `slavic`; `WAITING.slavic` the one row;
+  `LINE_OLD_WORDS.slavic` (17); `ROLE_WORDS_SHOWN.slavic` (7). `tests/domain/display/churchLinesElsewhere.test.js`:
+  `GROVE_BUILT_IN_SIX` gains `slavic`. No batch test pins a Slavic-inspired house.
+
+Red first: the new test data at the previous src data, 7 red in 3 files (the rows test 3, the cells test 1, the leaf's
+test 3). Plants: a twin out ("The crown governs") 1 red; a role word out ("the doge") 1 red; both taken out, sha256 equal
+(`693f3319971e014a`, `19f081227d487fd9`); lint-staged changed nothing at the commit. The 33 files green but the base's own 3
+reds, with the same hits. THE DOOR'S GUARANTEE and the twins' test green. No import changed.
+
+THE FIELD, `5f1756a912` against `be38c43f97`, 192 births, 507,228 lines: THE SLAVIC-INSPIRED 318 lines in 4 of 12 towns
+(city-coastal 112, city-plains 80, metropolis-coastal 220, metropolis-plains 224); EVERY OTHER CULTURE 0. Every moved line
+read: a built house's name (cards, the roster, the chains, the powers' members), its own line through a twin ("a metropolis
+being far too large for one retinue"), a service ("Fighter training"), a face ("the relay keeper", "the school's master") or a
+sentence naming a built house through the door ("Well-defended: city walls and gates, held by the retinue."). No birth of
+the plan holds the Royal seat or the free city, so "the sovereign" and "the mayor" for the doge moved no line of the field;
+the rows test proves them.
+
+NAMED FOR THE CHAIR, NOT MINE, one line each: (1) the Latin-inspired row (the other lane's) did not build N-43 point 9 (c)'s
+"the postmaster" to "the relay keeper", which that point rules for the Latin-, Greek-, Norse-, Celtic- and Slavic-inspired;
+(2) the face "the garrison commander" (the owner's overlay, `FACES_ELSEWHERE`) prints beside "Retinue" and "Retinues"
+("the garrison commander (Retinues)"), its word not this lane's.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -65,6 +108,9 @@ members), its own line through a twin, a face ("the relay-inn keeper", "the labo
 | `tests/domain/display/houseNameCells.data.js` | Gladiatorial school, Colosseum/arena built with the culture | in `WAITING` (`LINES`) | the cheaper reading: no ruled twin for their gladiators' lines, as in the five |
 | `src/data/houseNameLinesByCulture.js` | the measure's "for travellers and dispatch riders" | "for dispatch riders" | presumptionClasses refuses "travellers" (an outside word) in a twin literal; a cut, as the Latin-inspired's "travellers by carriage" |
 | `src/data/houseNameLinesByCulture.js` | a twin of "...that sees caravan traffic" whole | of "...that sees caravan" alone | presumedThings ARM 1 refuses "traffic" anew in a literal; the printed line is the same (BUILD 8's form) |
+| `tests/domain/display/churchLinesElsewhere.test.js` | `['latin', 'germanic']` | `['latin', 'germanic', 'slavic']` | the constant that gains each built culture |
+| `tests/domain/display/houseNameCells.data.js` | the Slavic-inspired Colosseum/arena built with the culture | in `WAITING` (`LINES`) | the cheaper reading: "gladiatorial" has no in-place word in the measure |
+| `src/data/houseRoleWordsByCulture.js` | the Slavic-inspired doge and postmaster as stored | "the mayor", "the relay keeper", though their houses keep their names | the reading of BUILD 5's RESUME PLAN item 2, which names both for this culture, over BUILD 6's "faces follow a built house" (N-96 (b)); the chair may strike them to the latter |
 
 ## FOR THE OWNER (the Germanic-inspired, old beside new, his to strike)
 
@@ -97,10 +143,42 @@ work of music".
 Not moved: the Merchants' hall, the Master-singers' school, the Fencing school, the Great arena (each waits on its lines);
 the church's and the manor's 13 words (held).
 
+## FOR THE OWNER (the Slavic-inspired, old beside new, his to strike)
+
+Houses: International trade center to Merchants' court; Coaching inn to Relay inn; Public bathhouse to Steam bathhouse; Druid
+Circle to Grove Circle; Democratic assembly to People's assembly; Royal seat to Sovereign's court; Advanced water
+infrastructure to Waterworks; Palace/government complex to Palace; Workhouse to Labour house; Sewage system to Sewers;
+Garrison to Retinue; Multiple garrisons to Retinues; Free company hall to Mercenary hall; Rookery to Message loft; Opera house
+to Hall of music; Bardic college to College of music; Brothel (red light district) to Brothels; Red light district to Brothel
+quarter; Gladiatorial school to School of arms.
+
+Role words: the coaching-inn keeper to the relay-inn keeper; the doge to the mayor; the impresario to the master of the hall;
+the lanista to the school's master; the postmaster to the relay keeper; the rookery boss to the loft boss; the workhouse
+master to the labour-house master.
+
+Lines (the phrase as stored to the phrase as printed): "scheduled coach departures" to "scheduled carriage departures";
+"coaches on a schedule" to "carriages on a schedule"; "by coach: fresh horses stabled" to "by carriage: fresh horses
+stabled"; "for coaches and dispatch riders" to "for carriages and dispatch riders"; "the coaching route" to "the relay route";
+"druids" to "grove keepers" (three lines); "The crown's own seat" to "The sovereign's own seat"; "in the crown's name" to "in
+the sovereign's name"; "The crown governs" to "The sovereign governs" (two lines); "through a royal governor" to "through the
+sovereign's governor"; "Centre of royal administration" to "Centre of the sovereign's administration"; the service "Royal
+audience" to "The sovereign's audience"; "aqueducts" to "water channels" (three lines); "Garrison forces" to "Retinue
+forces"; "Garrisons spread" to "Retinues spread"; "for one garrison" to "for one retinue"; "Multiple garrison points" to
+"Multiple retinue points"; "Garrison facilities" to "Retinue facilities"; "Bards travel everywhere" to "Its members travel
+everywhere"; the services "Gladiator training" and "Gladiator hire" to "Fighter training" and "Fighter hire"; "Rent trained
+gladiators" to "Rent trained fighters".
+
+Not moved: the Great arena (waits on its lines); the Public bathhouse's own line (it stands).
+
 ## FOR THE ONE WHO MERGES THE TWO LANES (kept current at every push)
 
 Measured at the Germanic-inspired's commit: `git merge-tree --write-tree 5f1756a912 74c59770ab3a` (the other lane's tip at
-10:26 UTC): NO CONFLICT.
+10:26 UTC): NO CONFLICT. Measured again at the Slavic-inspired's commit against the same tip (read again at 10:42 UTC): NO
+CONFLICT. The Slavic-inspired's hunks are of the same kinds and places as the Germanic-inspired's below (a `slavic:` key on
+16 rows of the door's table and 3 rows at its end; a `slavic` key at the end of the lines' and the role words' tables;
+`NOT_YET_BUILT` loses `slavic`; `WAITING.slavic`, `LINE_OLD_WORDS.slavic`, `ROLE_WORDS_SHOWN.slavic`; `GROVE_BUILT_IN_SIX`
+gains `slavic`). THE MERGED `NOT_YET_BUILT` holds only the cultures neither lane has built; THE MERGED `GROVE_BUILT_IN_SIX`
+holds every culture of the six either lane has built, never `celtic`.
 
 Every file outside docs this lane changed, and its hunks:
 
@@ -118,17 +196,28 @@ PINS OF (c), old beside new: none over every culture moved; the Germanic-inspire
 
 ## THE CHAIR'S ENTRIES READ SINCE SEATING
 
-The record at `cfa2f2e313e6` (seating, N-131 last) and `98e8ed6e3c36` (10:26 UTC: N-132, N-133; N-132 point 4 records my
-seating; none rules a unit of this seat's).
+The record at `cfa2f2e313e6` (seating, N-131 last), `98e8ed6e3c36` (10:26 UTC: N-132, N-133; N-132 point 4 records my
+seating) and `8295c52cab58` (10:42 UTC: N-134, N-135; N-135 point 6 records the Germanic-inspired's push). None rules a unit
+of this seat's.
 
-## THE FIGURES AT THE GERMANIC-INSPIRED'S PUSH
+## THE FIGURES AT THE CLOSE
 
-The 33 files 927 of 930, the 3 reds the base's own. The field: the Germanic-inspired 243 lines in 9 of 18 towns, 0 elsewhere.
-The push gates: at the push.
+The push gates at each push: exit 0 (167, 1113, 0 errors, 40 warnings). The 33 files: green but the base's own 3 reds (the
+callers' scan by `rumorWords.js`; presumedThings ARM 1 2 and ARM 2 12, the same hits as the base). THE FIELD, 192 births,
+507,228 lines: the Germanic-inspired 243 lines in 9 of 18 towns (`555ab6d15182` to `5f1756a912`), the Slavic-inspired 318
+lines in 4 of 12 towns (`5f1756a912` to `be38c43f97`), every other culture 0 at each step.
+
+## THE CLOSE
+
+Both cultures of my order built and pushed: the Germanic-inspired (`5f1756a912`), the Slavic-inspired (`be38c43f97`). My
+order holds no further unit: the Greek-, Norse- and Celtic-inspired, the rungs, the crisis mark's cure and the rest are the
+other lane's.
 
 ## RESUME PLAN (a successor on any account starts here alone)
 
-Pushed: STEP 1 and the Germanic-inspired (`5f1756a912`); this STATE. NOT BEGUN: the Slavic-inspired.
+Pushed: STEP 1, the Germanic-inspired (`5f1756a912`), the Slavic-inspired (`be38c43f97`) and this STATE. The remote equals the
+head. NOTHING OF THIS LANE'S ORDER IS LEFT. A successor seated here builds only what the chair orders by a new entry; the
+steps below are kept for such an order and for the one who merges.
 
 1. From the repository root on this branch: deepen a shallow checkout; `npm ci`. Read COMMON-NINETEENTH, START-NAMES-ROWS-B-1
    and your own on the record, this STATE, the other lane's newest STATE part (`git show
@@ -145,11 +234,11 @@ Pushed: STEP 1 and the Germanic-inspired (`5f1756a912`); this STATE. NOT BEGUN: 
    THE STUCK LINES: for every NEW or RULED cell of the culture whose name is not `institutionHouseLabel(stored)` and that
    does not wait, every line of its house (the rows test's `linesOf`) through `churchLineShown` in a town of the culture,
    tested against the candidate old words.
-3. THE SLAVIC-INSPIRED, as the Germanic-inspired above: its cells from the table (`node` over `HOUSE_NAME_CELLS`, label
-   compared), the old words and in-place words from HOUSE NAMES MEASURE 5 (`hn5-proposals.mjs :: LINE_WORDS.slavic` and
-   `LINES-slavic.md` at `59659c914610`); its faces as BUILD 5's RESUME PLAN item 2 names them ("the mayor" for the free
-   city's face, "the relay keeper", "the bookseller", "the poor-house keeper", each only with a built house); the church's
-   and the manor's words held; `GROVE_BUILT_IN_SIX` gains it; its pins in the batch tests re-aimed (`bar3PeopleTies` is the
-   name forms' and not this lane's); red first, two plants, the 33 files, the field old beside new with 0 lines in any other
-   culture; push; FOR THE ONE WHO MERGES current.
+3. A CULTURE, as the two above were built: its cells from the table (`node` over `HOUSE_NAME_CELLS`, the name compared
+   with `institutionHouseLabel(stored)`), the old words and in-place words from its measure (HOUSE NAMES MEASURE 4 at
+   `189d737e49bc` for the Norse-, Celtic- and Germanic-inspired; MEASURE 5 at `59659c914610` for the Latin-, Greek- and
+   Slavic-inspired); a twin of the changed words alone where a walker refuses a word the stored line is let off for, or a cut
+   where a walker refuses a new word; a row whose old word has no in-place word waits on its lines; the faces the record
+   rules; red first, two plants, the 33 files, the field old beside new with 0 lines in any other culture; push; FOR THE ONE
+   WHO MERGES current.
 4. THE CLOSE: `NAMES ROWS B 1 BUILT <sha>`, the remote equal to the head.
