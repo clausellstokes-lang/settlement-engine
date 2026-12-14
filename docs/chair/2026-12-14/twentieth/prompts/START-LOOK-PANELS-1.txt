@@ -1,0 +1,62 @@
+LOOK PANELS 1: the start file (a BUILDER of the twentieth chair on a new lane, BY POINTER to the common file of the
+new look: a settlement's page's own panels and sheets around its tabs, and the shared parts they are drawn with, which
+no lane of the look holds yet; a measure table first, then a part at a time; written 22:32 UTC on 2026-12-14)
+
+You are LOOK PANELS 1, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS NEW: `lane/look-panels-2026-12-14`, which you make at the commit your seating message
+names (the fifth join's tip). You are its one writer. Deepen a shallow checkout first. Push only by the explicit
+refspec `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`, never forced, never with --no-verify, only from
+the repository's root. NO PULL REQUEST. Read on the chair's record, in this order:
+`docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` whole (points 8, 15 and 16 above all);
+`docs/chair/2026-12-14/twentieth/prompts/LOOK-ALL-COMMON.txt` WHOLE: IT IS YOUR METHOD AND BINDS YOU WORD FOR WORD;
+T-21 points 1 to 3 and T-23 point 4 (c) of the chair's file; then this file.
+
+YOUR SURFACES are what a person meets on a settlement's page that is not a tab, not the bar, not the list, not the
+index, the search or the foot (each of those has its builder):
+- THE PANELS AND SHEETS OF A SETTLEMENT'S PAGE: the files under `src/components/settlement/` and
+  `src/components/settlementDetail/` that a settlement's page mounts outside its tabs (the export's sheet, the state
+  bars, the panel of what changed, the successor's prompt, the pending intentions, the panels of coherence and of the
+  world's certification, the narrative archive's panel, the inline card of the narrator, the provenance block, the
+  phase's badge, the cards and panels of a neighbour's link and of the network's effects, the actions and the edit of
+  names), the editor's dialog and shell under `src/components/edit/`, and the share's panel.
+- THE SHARED PARTS THEY ARE DRAWN WITH, under `src/components/primitives/`: the dialog and its close, the bottom
+  sheet, the pill, the badge and the state's badge, the card, the stat, the toast, the disclosure, the empty state. A
+  shared part is rebuilt ONCE, in its own file, and every page that mounts it takes it.
+NOT YOURS: the tabs' own files (the Chronicle's timeline and the event composer, the versions' tab and its comparison,
+the faith's section and the assignment of deities are their tabs' builders'); `NextActionRail.jsx`, THE CARD OF NEXT
+STEPS, WHICH IS NOT TOUCHED; the floating scroll buttons; the shared button and the control of segments (LOOK SITE 1
+holds those two files); the launch skin's parts (the marks and the dialog of what is available at launch), which stay
+by the owner's ruling; the map and every file under `src/components/map`; the dark header bar.
+
+UNIT 1, THE MEASURE, ONE TABLE BY MESSAGE, which asks the chair's word only where a row is a STOP; you go on with the
+rows that are plain while the chair reads. Mount a saved town as its maker (the e2e mode's mock key) and as a reader
+(a shared page, the players' link), walk every control a person can press outside the tabs, and list: each panel,
+sheet and dialog that can stand on the page (its file; which faces mount it; a picture of it at 1366); for each, its
+blocks and the device each takes (paragraph D of the common file: no form is invented); each shared part, with the
+count of pages and files that mount it; the tests that mount or name each, counted; and WHAT A PERSON MEETS MOST,
+FIRST: order your rows by how many of a new maker's first ten minutes meet the part.
+
+UNITS 2 AND AFTER, A PART AT A TIME, IN YOUR TABLE'S ORDER, each a commit of its own with its pictures, pushed alone
+with one line to the chair. THE SHARED PARTS FIRST where a panel is drawn with them. A shared part's change reaches
+pages that are not a settlement's (the Library, the account's pages, the Gallery): for each such part, pictures of two
+of those pages before and after go with the push, and A PART UNDER `src/components/map` THAT MOUNTS A SHARED PART
+KEEPS ITS LOOK: if the map's look would move, the map keeps the old form by the part's own option (its default
+unchanged for the map's callers), and you say so; if that cannot be done without touching a file under the map's
+directory, STOP with your one proposal.
+
+SECURITY CLASS, BY GUARANTEE. Several of your panels stand on a reader's page or are withheld from it. Paragraph E of
+the common file binds you whole: every case under `tests/security` that mounts or names a part you change is run by
+name at your base and after each part, is NEVER re-aimed and NEVER leaves; a panel that a reader's page does not mount
+is not mounted there after you; a rebuilt part reads no field its old form did not read on a reader's page and prints
+no raw id. A red is cured by carrying the old part's own cure, or is a STOP BY MESSAGE ALONE, the particulars in no
+file. Your STATE lists FOR THE READER what each part reads on a reader's page.
+
+SIZES: paragraph G of the common file. The shared parts are in the first paint: A FIRST-PAINT FIGURE THAT WOULD RISE
+IS A STOP; the kit's sheets are not imported by a file of the first paint; a shared part takes the look by its own few
+rules, in a sheet the first paint already loads, and you say the bytes old and new.
+
+YOUR FOLDER: `docs/chair/2026-12-14/twentieth/look-panels/`. YOUR CLOSE LINE: `LOOK PANELS 1 BUILT <sha>` (which parts
+are pushed) or `LOOK PANELS 1 STOP <where>`. THE OWNER WANTS THIS NOW: a part's measure is a few lines in the message
+that carries its push, never a wait. YOUR LINE is point 7 of your seating message: close whole at it, the parts not
+begun named in your RESUME PLAN in your table's order.

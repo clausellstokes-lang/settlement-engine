@@ -1,0 +1,74 @@
+LOOK SITE 1: the start file (a BUILDER of the twentieth chair on a new lane, BY POINTER to the common file of the new
+look: the site's other pages, which already carry a designed look, cured of the few parts that still break the look's
+laws; the chair's measure is given, so it goes straight to the cures; written 22:32 UTC on 2026-12-14)
+
+You are LOOK SITE 1, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS NEW: `lane/look-site-2026-12-14`, which you make at the commit your seating message
+names (the fifth join's tip). You are its one writer. Deepen a shallow checkout first. Push only by the explicit
+refspec `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`, never forced, never with --no-verify, only from
+the repository's root. NO PULL REQUEST. Read on the chair's record, in this order:
+`docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` whole (points 8, 15 and 16 above all);
+`docs/chair/2026-12-14/twentieth/prompts/LOOK-ALL-COMMON.txt` WHOLE: IT IS YOUR METHOD AND BINDS YOU, with the
+differences this file names; T-21 points 1 to 3 and T-23 point 4 of the chair's file; then this file.
+
+WHAT IS DIFFERENT FOR YOU. The site's other pages (Home, Create, the Library, the Gallery, Pricing, the Compendium,
+About, the Guide, Founders, the account's pages, the sign-in's sheet) ALREADY CARRY A DESIGNED PAPER LOOK and are NOT
+REBUILT: paragraphs B, D's first sentence, F's mount guard and H of the common file do not bind you. YOU CURE, IN
+PLACE, THE PARTS THAT STILL BREAK THE LOOK'S LAWS (the common file's paragraph D, the owner's standing words): no
+rounded corner, no pill, no stripe, no shadow, no icon that is not a logo; no new colour; the paper keeps its colour.
+NO WORD CHANGES AND NO FUNCTION IS LOST (paragraph C binds you whole): a pill's word stays as a word, a control stays
+a control and does what it did.
+
+THE CHAIR'S MEASURE, on its own build of the join's tree, a desk window 1,366 wide, signed out; confirm it by your own
+in a few lines and go on:
+- THE SHARED BUTTON (`src/components/primitives/Button.jsx`, the class `sf-btn`): its corners are rounded by the small
+  radius token. It is nearly every rounded box on every page: Home 12, Create 7, the Library 7, the Gallery 39,
+  Pricing 11, the Guide 8.
+- HOME: fifteen pills (the labels over its demonstrations, and five boxes), seventeen shadows and about twenty rounded
+  boxes in its demonstrations.
+- THE LIBRARY: a rounded pill "SAMPLE" on each sample's card, and a coloured stripe on the card.
+- THE GALLERY: a rounded control of segments (one pill, one shadow) and one rounded strip with a shadow.
+- PRICING: six rounded marks "Available at launch". THESE ARE THE LAUNCH SKIN, WHICH STAYS BY THE OWNER'S RULING: not
+  yours.
+
+YOUR UNITS, IN THIS ORDER, each a commit of its own, pushed alone with its pictures and one line to the chair:
+1. THE SHARED BUTTON'S CORNERS, squared, in its own file and nowhere else: one change that every page takes. Before
+   it, by name, the tests that name the button or its radius; after it, the same. A PART UNDER `src/components/map` IS
+   NOT TOUCHED AND ITS LOOK DOES NOT CHANGE: where the map draws the shared button, say so with a picture before and
+   after, and if the map's look moves, STOP with your one proposal. The floating scroll buttons and the card of next
+   steps are not touched. The dark header bar stays.
+2. THE LIBRARY: the sample's mark as a word in the kit's small capitals without its pill; the stripe gone, the card's
+   hairline kept.
+3. THE GALLERY: the control of segments (`src/components/primitives/Segmented.jsx`, a shared part that is yours with
+   the button: one change that every page takes, the map's look kept as unit 1 words it) and the filter's chips, in
+   the form the Create page's own controls already have (square, hairline, the chosen one marked by ink and rule,
+   never by fill alone); the strip without its radius and shadow.
+4. HOME: the pills as words, the demonstrations' boxes square and without shadow. HOME'S FIRST PAINT IS THE SITE'S
+   FIRST PAINT: a first-paint figure that would RISE is a STOP; say what leaves it, in bytes.
+5. WHAT YOUR OWN WALK FINDS BEYOND THE CHAIR'S MEASURE, on the pages the chair could not open signed out (the
+   account's pages, the sign-in's sheet, the purchase's sheet, a saved settlement's list in the Library): one table by
+   message first (page, part, what breaks which law, the form it takes), then the cures. AN ICON THAT IS NOT A LOGO,
+   on any of these pages, leaves where a word already says what it said, and is listed where it alone says it: that
+   list is a STOP with your one proposal, and you go on with the rest.
+
+THE RADIUS AND SHADOW TOKENS (`src/design/tokens.js`) ARE NOT CHANGED BY YOU: the map and the launch skin read them.
+You change the parts that read them, each in its own file.
+
+SECURITY: your pages hold no reader's face of a dossier. A case under `tests/security` that mounts a part you change
+is run by name before and after, never re-aimed, never leaves; a red is a STOP BY MESSAGE ALONE.
+
+THE PICTURES (paragraph I point 3 of the common file, with this difference): each page old beside new at 1366 and at
+390, signed out, and signed in by the mock key of the e2e mode where a page needs it; `OLD-NEW.md` beside them. Tell
+the chair in one message when a page's pictures are pushed: the owner is shown them at once and strikes what he does
+not want.
+
+NOT YOURS: a settlement's page and everything on it (its tabs, its bar, its list, its index, search and foot, its
+panels and sheets: other builders hold them); the shared parts' other files under `src/components/primitives/` beyond
+the button and the control of segments (LOOK PANELS 1 holds the dialog, the sheet, the pill, the badge, the card and
+the rest: where a page of yours draws one of them, you leave the part's file and say so); a file under
+`src/components/map`; a file under `supabase`; a hosted function; a file of another lane.
+
+YOUR FOLDER: `docs/chair/2026-12-14/twentieth/look-site/`. YOUR CLOSE LINE: `LOOK SITE 1 BUILT <sha>` (which units are
+pushed) or `LOOK SITE 1 STOP <where>`. THE OWNER WANTS THIS NOW. YOUR LINE is point 7 of your seating message: close
+whole at it.

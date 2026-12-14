@@ -1845,3 +1845,67 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     successor for a switch's builder that closes at its line with a tab unswitched; one builder for the settlement's
     page's own panels and sheets; one for the small cures of point 4; TABS TWINS CHECK 2 once the six tabs are in the
     joined tree. The last three are briefed in the next entry.
+- **T-24 THE FLOATING LIST BUILT AND READ, ONE SMALL CURE ASKED BEFORE IT IS NAMED TO THE JOINER; FIFTH JOIN 11
+  SEATED; THREE BUILDERS BRIEFED FOR THE NEXT PLACES: THE SERVICES' SWITCH ON A LANE OF ITS OWN, THE PANELS AND SHARED
+  PARTS OF A SETTLEMENT'S PAGE, AND THE SMALL CURES OF THE SITE'S OTHER PAGES (written 22:32 UTC on 2026-12-14).**
+  - 1. THE COUNT. FIFTH JOIN 11 was seated at 22:25 UTC on the join's lane (T-23 point 3) and makes its base: TEN RUN,
+    all on the site. No tab is pushed yet as this is written (each lane read by name at 22:31 UTC).
+  - 2. THE FLOATING LIST (T-21 point 2; T-22 point 4): FIRST SCREEN 1's unit, pushed at
+    `849824bbf57f4ff29c2e6ecb18ae5062ad61deef`, READ BY THE CHAIR, its five source files line by line and its STATE.
+    - (a) WHAT STANDS: no margin and no column on any face, with a list or without one; the page's column takes the
+      sheet's whole width (by its measure at a window 1,366 wide: a visitor's draft 990 before and 1,198 now, the
+      maker's page 1,108 before and 1,316 now). The list, and on the maker's page the actions under it, are ONE PANEL
+      that rests shut as the ribbon at the sheet's left edge; a press opens it over the page, pinned under the site's
+      header; Escape, a press outside it or the pick of an entry shuts it. No word was written. Red first: a new file
+      of thirteen cases, six of them red at its base, and two cases in a browser, both red at its base; six plants.
+    - (b) ITS TWO FINDS, both built on. (i) The dossier's card clipped by a word that made the card the scroll
+      container of every pinned part inside it: THE FRAME'S RAIL NEVER DOCKED UNDER THE HEADER, nor the phone's row,
+      at its base too; cured by the one word that clips and makes no such container. (ii) THE CARD'S CLIP HIDES THE
+      GROUND BESIDE THE SHEET, so a panel standing there could not be seen: THE PANEL RESTS SHUT ON EVERY FACE AT
+      EVERY DESK WIDTH, a reader's page with a list included. CORRECTED BY NAME (rule 18): T-22 point 4 said that a
+      reader's page with a list stands open on a wide window; IT DOES NOT. Told to the owner at 22:28 UTC, with the
+      other way of T-22 point 4, which stays his to choose.
+    - (c) ONE CURE ASKED BY THE CHAIR before the lane is named to the joiner: a browser that does not know the new
+      word drops the declaration whole and would then clip nothing (a phone's sideways scroll on three tabs, by the
+      builder's own measure of their span). The card keeps the old word as its fallback: both declarations in one rule
+      of a sheet the first paint already loads, no line added to the file of the page's router, no first-paint figure
+      risen; one case red first, one plant. Then its pictures, which are owed and go to the owner the minute they are
+      pushed.
+  - 3. THREE BRIEFS FOR THE NEXT PLACES, each a new lane at the join's tip `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328`.
+    - (a) TABS SWITCH E 1 (`lane/switch-tabs-e-2026-12-14`, `prompts/START-TABS-SWITCH-E-1.txt`, security class, by
+      pointer as T-22 point 1 (b) words the third and the fourth): THE SERVICES' SWITCH, taken from TABS SWITCH B 1,
+      which at 22:15 UTC was in its first tab (Power) at half its line, with a security row of its own there. SEATED
+      IN THE NEXT PLACE THAT FREES, unless TABS SWITCH B 1 has by then pushed Power and begun Services; TABS SWITCH B
+      1 is told by message at the seating. FOR THE JOINER: T-22 point 1 (c) holds for five lanes as for four.
+    - (b) LOOK PANELS 1 (`lane/look-panels-2026-12-14`, `prompts/START-LOOK-PANELS-1.txt`, security class by
+      guarantee): what a person meets on a settlement's page that is not a tab, the bar, the list, the index, the
+      search or the foot: its panels, sheets and dialogs, and THE SHARED PARTS they are drawn with (the dialog and its
+      close, the bottom sheet, the pill, the badge, the card, the stat, the toast, the disclosure, the empty state).
+      One measure table first, ordered by what a new maker meets most; a shared part is rebuilt once, in its own file.
+    - (c) LOOK SITE 1 (`lane/look-site-2026-12-14`, `prompts/START-LOOK-SITE-1.txt`): the site's other pages are NOT
+      rebuilt (T-23 point 4); it cures the parts that break the look's laws. THE CHAIR'S MEASURE, part by part, at a
+      window 1,366 wide, signed out: NEARLY EVERY ROUNDED BOX ON THESE PAGES IS THE ONE SHARED BUTTON (Home 12, Create
+      7, the Library 7, the Gallery 39, Pricing 11, the Guide 8); beyond it, Home's fifteen pills, seventeen shadows
+      and the rounded boxes of its demonstrations; the Library's mark on a sample's card, and its stripe; the
+      Gallery's control of segments and one strip. Pricing's six marks are THE LAUNCH SKIN AND STAY. It holds the
+      shared button and the control of segments, each changed once in its own file.
+    - (d) RULED FOR BOTH BUILDERS OF (b) AND (c): THE RADIUS AND SHADOW TOKENS ARE NOT CHANGED, because the map and
+      the launch skin read them: the parts that read them are changed, each in its own file. A PART UNDER THE MAP'S
+      DIRECTORY IS NOT TOUCHED AND THE MAP'S LOOK DOES NOT MOVE: where the map draws a shared part, a picture before
+      and after says so, and a look that would move is a stop with one proposal. The card of next steps and the
+      floating scroll buttons are not touched; the dark header bar stays.
+  - 4. THE PLACES AS THEY FREE, in this order (it supersedes T-23 point 5): TABS SWITCH E 1, as point 3 (a) words it;
+    LOOK NOTES 1 again; LOOK WORLD B 1; LOOK PANELS 1; LOOK SITE 1; a successor for any builder of the switch or of
+    the look that closes at its line with a surface unbuilt; TABS TWINS CHECK 2 once the six tabs are in the joined
+    tree.
+  - 5. LOOK NOTES 1'S FOUR NOTES OF ITS BASE (sent before its stop at 22:06 UTC), RULED for the builder that takes its
+    start file up again. (a) The kit's ruled writing field takes no value and no change: IT MAY GAIN THEM IN THE KIT'S
+    OWN FILE, ADDITIVELY, its present callers drawn as before; named FOR THE JOINER, since the look's lanes meet in
+    the kit. (b) A test of the hosted functions' contracts forbids one label's string anywhere in the notes' tab's
+    file: the string stays out of that file and the test is not touched; the label a person reads comes from where it
+    comes today. (c) The device ceilings of the two notes' tabs, which would fall, are listed old and new for the one
+    signing and are not taken again by the builder. (d) The one security case that mounts a surface of its lane is run
+    by name before and after each surface (the common file's paragraph E).
+  - 6. A FAULT OF THE CHAIR'S (rule 29): its message to FIRST SCREEN 1 was headed 22:30 UTC without the clock read
+    first; the clock, read just after the message was sent, gave 22:28. The heading stood ahead of the clock. This
+    entry's times are from the clock.
