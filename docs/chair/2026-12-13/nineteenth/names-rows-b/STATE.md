@@ -1,3 +1,7 @@
+> **THIS LANE HOLDS THE ELEVEN CULTURES' HOUSE NAMES (NAMES ROWS B 2, after the chair's order of 12:37 UTC on 2026-12-14).**
+> The first house-names lane (`lane/names-rows-2026-12-13`, closed at `fb9a00235b06`) is merged into this one (`4869c6f2c5`);
+> this lane is the one the joiner is given. Read the section THE MEETING OF THE TWO LANES and the last RESUME PLAN below.
+
 # NAMES ROWS B 1: STATE
 
 - **Seat:** NAMES ROWS B 1, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the one
@@ -460,3 +464,21 @@ ORDER IS LEFT; a successor builds only what a chair's entry orders.
    is a kept stop); the Burial grounds and charnel house, the School of arms and the Great arena need ruled in-place words for
    their lines; the hosteller needs a role word keyed by house, which the seam does not have.
 4. THE MEETING of the two lanes is the first lane's (FOR THE ONE WHO MERGES above).
+
+## THE MEETING OF THE TWO LANES (the chair's order of 12:37 UTC), `4869c6f2c5`
+
+`lane/names-rows-2026-12-13` at `fb9a00235b06` (read by name) merged by git's own merge. Four files conflicted, as measured:
+the three data files and the cells' data, each hunk two cultures' keys on one row or at one table's end. UNIONED CELL BY
+CELL, one row per house (the door's table: 36 Celtic-inspired cells, 44 Norse-inspired; the lines: 112 and 147 twins; the
+role words: 8 and 14). `NOT_YET_BUILT` is `[]`; `GROVE_BUILT_IN_SIX` keeps `norse` and never takes `celtic`; the
+Celtic-inspired Town walls take the Norse-inspired's twins, the one set the two cultures share (N-38 point 3 (c)): "Stone
+fortifications with gates" to "Earth and timber fortifications with gates", "Gated stone defences" to "Gated earth and
+timber defences", "Masonry walls pierced by gates" to "Earth and timber ramparts pierced by gates" (replacing this lane's
+"Banks and ditches with gates", "Gated banks and ditches", "A rampart pierced by gates"). Every other file as git's own
+merge gives it; no conflict of another kind.
+
+PROOF on the merged tree: the 36 files with `displayEconCrisisMarks` and `bar3ServicesRows`: 1222 of 1228; the reds: the
+base's own 5 with the same hits (`bar3ServicesRows` now green, cured by `adcf170243`), and presumptionClasses with 10 hits,
+every one a Norse-inspired twin ("foreign merchants' representatives", "laid in the mounds", "the king's land"), RED THE
+SAME on the first lane's own tip `fb9a00235b06` (10 of 10, run there by name): that lane's, not the meeting's. Named for the
+chair. No import under `src` moved.
