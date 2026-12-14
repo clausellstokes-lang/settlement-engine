@@ -532,3 +532,16 @@ to "Their bones reburied to make room"; "Once the term is up and laid in the mou
 "As the king's land" to "As the realm's land" (the twins of "as a noble fief" and "as a noble's fief").
 
 The RESUME PLAN above stands; its point 4's presumptionClasses red is cured.
+
+## FIVE CELTIC-INSPIRED TWINS RE-WORDED (the chair's reading of `99acc72238`, its message after 13:22 UTC)
+
+The chair read the Celtic-inspired twins and role words line by line: they stand but five, each re-worded by two words, in
+both cases of the first letter. FOR THE OWNER, old beside new: "the free men debate and vote on major laws" to "the
+householders debate and vote on major laws"; "its free men debating and settling the larger laws" to "its householders
+debating and settling the larger laws"; "the great hall, its audience halls, and the hall's men" to "the great hall, its
+audience halls, and the hall's household"; "a great hall with its audience halls and the hall's men" to "a great hall with
+its audience halls and the hall's household"; "the great hall, its halls of audience, and the hall's men" to "the great
+hall, its halls of audience, and the hall's household". No cell of the test's data held these words, so none moved. The 36
+files 1216 of 1221, the base's own 5 red with the same hits. The message reached this seat after the ten hits' push
+(`846cb28266`), so this is a push of its own. NAMED, NOT CHANGED: the Norse-inspired twins carry the same "free men" and
+"the hall's men" phrases; the order named the Celtic-inspired alone.
