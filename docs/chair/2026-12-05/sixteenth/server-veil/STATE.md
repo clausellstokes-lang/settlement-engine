@@ -3738,10 +3738,34 @@ THE BASE, every file under `tests/security` by name (233), one run, 16:07 to 16:
 So the base is the join's proof (N-144 point 1 (a)): 2,891 of 2,894, the two reds the join's own, 1 skipped. The arms of every
 cure of the lane are among the 233 files, green by name. NO RED IS THIS LANE'S.
 
+## UNIT 1b, RULED ON THE RECORD (T-2 points 3 (a) and 6; written 2026-12-14 17:03 UTC; CONFIRMED)
+Read on the record at ad1f535d4051 before row (2); built before any lower unit (COMMON point 12).
+(a) THE COVERAGE MANIFEST: `tests/lint/mutationCoverageManifest.test.js`, its totality case red at the base (eight proof files of
+this lane without a row); eight rows added to `scripts/mutation-coverage-manifest.json`, each `kind: "rationale"` as the PGlite
+proof files beside them are, none `uncovered`, `uncoveredBaseline` unmoved (186), each saying what it proves and where its red
+first proof stands (this STATE, the seat's section): `capturedHiddenPowerIds`, `servedFormerNames`, `servedHeldCopies`,
+`servedRefsKept`, `servedStaleAddresses`, `servedUnmarkedShare`, `servedVeilAddresses`, `servedVeilWhole`. The file by name:
+9 of 10 before, 10 of 10 after.
+(b) THE CURATION PANEL'S TWO LABELS (words alone, the owner's to veto; `src/domain/display/galleryVeil.js`, its line count
+unmoved, eslint exit 0):
+| place | old | new |
+| --- | --- | --- |
+| the panel's group label | Engine housekeeping | Checks and records |
+| that group's row | The generation receipt | Generation receipt |
+No test pinned either label (searched by both). By name after it: the readers of the curate sections and the guards (11 files:
+`publicSafe`, `traditionNeedsHeld`, `partyLinkClient`, `sovereigntyLightingContract.walker`, `houseDescEyeClosed`,
+`institutionDescSharedPage`, `ownWordsStamp`, `traditionDescriptionSharedPage`, `verySafeLineFloor`, the voice guard
+`appVoice.walker`, the edge guard `engineCoreLazyEdge`): 206 of 208; the 2 red both in `sovereigntyLightingContract.walker`
+(its file census and its park debt), red alike at 65c98404e without this unit (run in a scratch worktree): the base's, not
+this unit's.
+SIGNED BY THE SEAT (N-96): `scripts/mutation-coverage-manifest.json`, eight register rows, old none, new one each, the cause:
+this lane's own proof files, as T-2 point 3 (a) rules.
+
 ## SERVER-VEIL 33: RESUME PLAN (written 2026-12-14 16:50 UTC)
 | row | word |
 | --- | --- |
-| (1) THE LANE AT THE JOIN'S TIP, THE BASE | DONE (this push) |
+| (1) THE LANE AT THE JOIN'S TIP, THE BASE | DONE (65c98404e) |
+| 1b THE MANIFEST'S EIGHT ROWS, THE PANEL'S TWO LABELS | DONE (this push) |
 | (2) THE MEASURE OF EVERY LABEL, BY MESSAGE ALONE | NEXT |
 | (3) THE CURES | ONLY AS THE CHAIR RULES THE BATCHES |
 A successor without this seat's messages: read this section whole; then row (2) of the start file: for each label of the

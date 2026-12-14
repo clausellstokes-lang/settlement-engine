@@ -1187,9 +1187,9 @@ export const CURATE_SECTIONS = Object.freeze([
     groupings: [['block:rumors.dmTruth', 'What the DM knows to be true']] },
   { id: 'war', label: 'War', kinds: [], switches: [],
     groupings: [['block:war.truthVsBelief', 'Truth versus belief']] },
-  { id: 'housekeeping', label: 'Engine housekeeping', kinds: [], switches: [],
+  { id: 'housekeeping', label: 'Checks and records', kinds: [], switches: [],
     groupings: [['block:housekeeping.structuralIssues', 'Structural issues'], ['block:housekeeping.coherenceNotes', 'Coherence notes'],
-      ['block:housekeeping.firstSurvey', 'First-survey warnings'], ['block:housekeeping.receipt', 'The generation receipt'],
+      ['block:housekeeping.firstSurvey', 'First-survey warnings'], ['block:housekeeping.receipt', 'Generation receipt'],
       ['block:housekeeping.decrees', 'Pending decrees']] },
 ]);
 
