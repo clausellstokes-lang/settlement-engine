@@ -30,6 +30,12 @@ PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-res
   `highland.md`'s second sitting's section says how. Eight searches.
 - STEP 3, THE NILE WOMEN: 5 to 14 (all SEEN), short of the floor by 16; two searches added nothing, so the level is
   left (`nile.md`). Four searches.
+- STEP 4, THE PLACE HALVES: first halves 5 to 13 (11 SEEN), second halves 8 to 22 (17 SEEN), against 30 and 30
+  (`PLACES.tsv`). The highland's from the gazetteer's glosses of the highland tongues' place-name words, which are
+  today's place names: FOR THE CHAIR'S EYE, a half is attested as a word of the people's lands' names, not each in a
+  work of the age. The coast's: two searches added nothing (the toponymy study of the coast's past towns is named and
+  its text not reached), so the coast's halves stand at 1 and 3. A builder guards whole real names (e.g. 'Hager' with
+  'selam'). Five searches.
 
 ## SIGNED BY THE SEAT (N-96), THIS SITTING
 
@@ -45,7 +51,7 @@ PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-res
    record whole, CHAIR-HANDOFF-TWENTIETH.md's T-2 point 7, T-3 point 1, T-8 point 2 and every newer entry naming this
    seat; then this file whole and the names' files.
 2. THE ORDER LEFT (the start file's): 3 the women first (DONE: the highland 31, the Nile 14 and left); 4 the place
-   halves toward 30 and 30; 5 every row FROM KNOWLEDGE searched once, the men first, then the titles and the houses'
+   halves toward 30 and 30 (DONE to 13 and 22; the route on: more of the gazetteer's glosses, by several words a search); 5 every row FROM KNOWLEDGE searched once, the men first, then the titles and the houses'
    counterparts (none shown: the plain word); 6 the men to the floor; one more try for the Nile's own names; 7 the close.
 3. HOW A ROW IS COUNTED: the table above; `count.py`'s rule is in T-8 point 2 (a): SEEN + min(SEEN, FROM KNOWLEDGE).
 4. The works no search reached and the hosts that would open them stand in the first sitting's RESUME PLAN below.
