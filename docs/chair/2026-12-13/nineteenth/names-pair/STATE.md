@@ -213,7 +213,7 @@ letter). This seat's session: session_01FbPLbdiwTDQvm7dspaUcYY.
 | (a) | ONE MERGE of the join, `lane/fifth-join-2026-12-13` at `97f42cac3ad0` (read by name 09:10 UTC): no conflict; the packet manifest not staged | `900b909e4` |
 | (c) batch 1 | THE CARD'S POWER LINE PRINTS THE PAIR: the card, its twin, the printed dossier's card | `b754d57d5` |
 | 8 | THE GUARANTEE THAT RIDES WITH EVERY PAIR: what is withheld is withheld in both words | `57b662215` |
-| (c) batch 2 | WITH A NAME, THE OWN TITLE: the house rows that name the leader, the keeper's caretaker form | this push |
+| (c) batch 2 | WITH A NAME, THE OWN TITLE: the house rows that name the leader, the keeper's caretaker form | `453ffd69b` |
 
 ## THE BASE ON THE MERGED TREE (at `900b909e4`)
 
@@ -308,21 +308,70 @@ letter). This seat's session: session_01FbPLbdiwTDQvm7dspaUcYY.
 
 - Nothing yet: no golden row, no stored picture, no pin re-taken.
 
+## THE CHAIR'S ENTRIES READ SINCE SEATING
+
+N-128 point 2 (b) (seats me); N-130 point 4 (batch 1 stands); N-132 point 5 (unit 8 recorded); N-133 point 5 (the guarantee stands for batch 1's
+surfaces; RULED: its test grows with every batch, red first where a surface reaches a reader's page, a maker's surface
+listed in its head: built from batch 2 on); N-135 point 5 (batch 2 read; RULED: ONE OFFICE HAS ONE WORD ON ONE PAGE: the
+seat row and its keeper sentence take the office already in its face from a caller outside the closure, BUILT NEXT,
+BEFORE ANOTHER SURFACE IS WIRED; the guarantee's test grows with it). NOT YET BUILT: that cure (my line came first).
+
+## THE CLOSE (written 10:46 UTC on 2026-12-14)
+
+CLOSED AT MY LINE by my own estimate (near 300,000), every unit built pushed: the merge, batch 1, unit 8, batch 2.
+Batch 3 (the powers' view) was built and proven but NOT PUSHED: N-135 point 5 orders the seat row's cure before
+another surface, and the cure did not fit my line. Its whole content is in the RESUME PLAN point 4 below, to be pushed
+after the seat row's cure. The base worktree used for classing reds was outside the repository; it and the scratch
+scripts are lost with the container (rebuild from the RESUME PLAN).
+
 ## RESUME PLAN (current at every push; a successor on another account starts here alone)
 
-1. Deepen; `git fetch origin lane/names-pair-2026-12-14`, stand on its tip; `npm ci`. Read COMMON-NINETEENTH, START-NAMES-PAIR-2
-   and START-NAMES-PAIR-1 on the record, this STATE whole (both sections), N-127 point 7 (b) and every chair entry newer than
-   N-128 that names this seat or lane.
-2. Base figures above are this tree's (N-96 (d)).
-3. Unit 8 is built: run `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js` and the edge
-   guard by name before every push. Batches 1 and 2 are built. NEXT, in this order: (3) the seat row (`dossier/powerStrata.js`) and the powers' view (`people/patronage.js ::
-   dmPowerViewOf`), PAIR; (4) lists and tables (`institutionTable.js`, `SessionMode.jsx`, `GalleryMemberVisibility.jsx`,
-   `SettlementDetailEditNames.jsx`, `ChroniclePanel.jsx`, `SuccessorPrompt.jsx`, the tie rows through `copiedRoleAsHeld`),
-   PAIR; (5) exports (`tonightSheet.js`, `generateWorldBook.js`, `generateCampaignPDF.js`), an entry of a person PAIR, a
-   sentence OWN; (6) the speech and the sentences (`voicePlan.js`, `plotHooks.js`, `entities/npcs.js`), OWN. ENGINE CORE
-   (no door; `closure.mjs` below lists a file's membership): `npcProfile.js`, `cardPowers.js`, `powerStrata.js`,
-   `faithReading.js` keep today's word, lines of the account; a file outside the closure today can enter it when a closure
-   member imports it, so run the edge guard by name after every import of the door. Generators write at birth: never
-   wired. Then units 5, 6, 7, 9, 10.
-4. Scratch: `closure.mjs` replicates `computeEngineSharedDomain` and says which files lie in the closure. `census.mjs` births one town per culture and size (seeds `np2-<culture>-<size>-<i>`) and lists each leader's
-   held word and three faces; rebuild from this line.
+1. Deepen; `git fetch origin lane/names-pair-2026-12-14`, stand on its tip; `npm ci`. Read COMMON-NINETEENTH,
+   START-NAMES-PAIR-2 and START-NAMES-PAIR-1 on the record, this STATE whole (both sections), and every chair entry newer
+   than N-135 that names this seat or lane. Run by name: the edge guard, `tests/security/officePairWithheld.test.jsx`,
+   `tests/security/doorFormsWithheld.test.js`, `tests/domain/people/officeFace*.test.*` (all green at this tip).
+2. NEXT, FIRST (N-135 point 5): THE SEAT ROW TAKES THE OFFICE IN ITS FACE FROM OUTSIDE THE CLOSURE. Measured at this tip:
+   `src/domain/dossier/powerStrata.js :: rulingChainOf(settlement, options)` (in the closure; imports no door) prints the
+   holder's hats through `cardPowers.js :: cardHatsOf(card)` (line about 427 and 444: "the miller and Mayor"; face PAIR,
+   the seat's row) and the keeper sentence through `seatKeeperLineOf(settlement)` (line about 467; face OWN, before a
+   name). THE CUT, as the card's line was cut: `cardHatsOf(card, shown)` takes an optional office already in its face
+   (used where today it calls `officeAsHeld(card, office)`); `rulingChainOf`'s `options` takes `seatOffice` (the holder's
+   office in PAIR) and `keeperForm` (`seatKeeperDisplay.js :: keeperFormInFace(town, OWN)`), each absent = today. Its
+   callers OUTSIDE the closure hand them in: `components/new/tabs/PowerTab.jsx:93`, `components/organic/proving/
+   PowerRegister.jsx:90`, `domain/summary/tonightSheet.js:605` (it reads `.npc.name` only: no change needed). IN THE
+   CLOSURE (keep today, lines of the account): `display/governanceAccount.js:320`, `coherence/seatHolderFindings.js:118`,
+   `crisis/crisisCast.js:861`; `generators/power/claimStanding.js:246` is a generator (birth): never. Red first over the
+   born towns (the Power tab's seat row reads "Mayor (Burgomaster)" hats and "Acting Duumvir <name> ... keeps the seat
+   meanwhile" for the born Latin metropolis `np2-latin-metropolis-0`); one plant a caller; the guarantee's test grows with
+   the seat row (render PowerTab or call `rulingChainOf` with the options on the players' record; the seat row reaches a
+   reader's page); `tests/components/seatWordsOnce.test.jsx` and `tests/domain/people/seatKeeper.test.js` compare the seat
+   row with the card: re-aim, signed, if they pin today's word. Run the edge guard by name after every import.
+3. THEN BATCH 3, BUILT AND PROVEN HERE, NOT PUSHED (rebuild exactly): in `src/domain/people/patronage.js` the import line
+   `import { keeperFormOf } from './seatKeeper.js';` gains, on the same line, `import { keeperFormInFace } from
+   './seatKeeperDisplay.js'; import { OFFICE_FACES } from './officeFace.js'; // NAMES PAIR 2`, and the steward's place
+   `{ place: keeperFormOf(s) }` becomes `{ place: keeperFormInFace(s, OFFICE_FACES.PAIR) }` (a place in the powers' view:
+   the pair). In `tests/domain/people/officeFacePowerLine.test.jsx` a fourth case: the born Latin metropolis's steward
+   (`dmPowerViewOf(town).rulingThree`, rank 'steward') has place "Acting Magistrate (Duumvir)"; red on this tip ("Acting
+   First Councillor"), the plant PAIR made OWN red. The guarantee's head lists it THE MAKER'S ALONE (the panel mounts only
+   off the public and player views, `PowerTab.jsx:448`; the twin says the owner's page alone; the dossier's chapter only
+   with `dmView`). Measured here: the edge guard green; the 23 test files that read `patronage.js`, the panel or its twin:
+   19 reds in 5 files, the batch-2 tip's own, case for case.
+4. THEN, in this order: (4) lists and tables, PAIR (`institutions/institutionTable.js`, `session/SessionMode.jsx`,
+   `GalleryMemberVisibility.jsx`, `settlementDetail/SettlementDetailEditNames.jsx`, `ChroniclePanel.jsx`,
+   `settlement/SuccessorPrompt.jsx`, the tie rows through `data/copiedRoleAsHeld.js` in `RelationshipsTab.jsx`,
+   `UnaffiliatesSection.jsx`, `neighbourComponents.jsx`; `copiedRoleAsHeld` is a data leaf: face it at the callers with
+   `officeInFace(card, town, face, role)`); (5) exports (`summary/tonightSheet.js:551-553`, `utils/generateWorldBook.js:139`,
+   `utils/generateCampaignPDF.js:461,464,651`), an entry of a person PAIR, a sentence OWN; (6) speech and sentences, OWN
+   (`voices/voicePlan.js:154`, `dossier/plotHooks.js:530`, `entities/npcs.js:340`, `events/registry.js:304`); the AI's
+   inputs (`aiGrounding.js`, `ai/personaSlicer.js`, `npc/npcBank.js`, `dossierSearch.js`, `display/warResolve.js`,
+   `summary/settlementQuickGuide.js`, `summary/tonightAtTheTable.js`, `traditions/traditionDescription.js`): a face each
+   by what it prints, PLAIN where it cannot be told (a line of the account). Each batch: red first over the born towns,
+   one plant a caller, the guarantee grows with every surface that reaches a reader's page, the edge guard by name.
+   THE ENGINE'S CORE AND ITS CLOSURE (no door): `npcProfile.js`, `cardPowers.js`, `powerStrata.js` (save by options, as
+   point 2), `faithReading.js`, `governanceAccount.js`, `seatHolderFindings.js`, `crisisCast.js`; generators never.
+   Then units 5, 6, 7, 9 (FOR-THE-OWNER.md is current to batch 2), 10.
+5. Scratch to rebuild: `closure.mjs` (replicate `vite.config.js :: computeEngineSharedDomain`: every `src/domain` file a
+   generator reaches by static import, transitively; print a file's membership); `census.mjs` (birth one town per
+   culture and size, seeds `np2-<culture>-<size>-<i>`, the dials of the tests above; list each leader with
+   `cardOfficeOf`, its held word and its three faces); a base worktree outside the repository at the previous tip, with
+   `node_modules` linked, to class reds case for case.
