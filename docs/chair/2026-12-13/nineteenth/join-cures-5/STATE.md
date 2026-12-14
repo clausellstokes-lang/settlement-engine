@@ -713,6 +713,24 @@ FOR THE JOINER, points 1 to 3:
 | `tests/lint/.prose-numerics-baseline.json` | 183 rows, the Economics row at 664 |
 | `src/components/dossier/DossierHeaderRow.jsx`; `src/components/new/tabs/OverviewTab.jsx`; `tests/ui/dossierBarLive.test.jsx` | "population " before the figure; the size through `TIER_LABELS`; no PENDING row for the population |
 
+## POINT 4: THE SECOND MERGE (`381a7560b0`) AND `powerRegisterProves` CLASSED
+
+THE MERGE: `lane/fifth-join-2026-12-13` at `70ef5a9c20969d01295aa7f899184c132b7a87cc` (the join after merge 34), on the chair's
+word (its message of 10:10 UTC, point 4), after point 3 was pushed. No conflict; the packet manifest not staged, no member
+owed; the merged tree differs from the join's tip only in this lane's own seventeen files. THE EDGE GUARD GREEN on the merged
+tree (11:34 UTC).
+
+`ui/powerRegisterProves` on the merged tree (11:29 to 11:34 UTC): 10 cases red, the same ten red at the base before the
+merge (point 2's holders, named equal at the base worktree); merge 34 adds 512 body rows "every fold open: the houses behind
+card N: live [...], twin [...]" under them, the same at the rows' lane's tip (the joiner). MEASURED, every row parsed: ALL 512
+ARE ORDER ONLY: the live card and the new look's twin list the same houses, in a different order. The live lists them by the
+printed name (488 of 512 rows sorted so); the twin keeps another order (in look-city's card 1, "Surveyors' guild" stands
+after "Caravan masters' exchange", among the C's, where the house's stored name sorts). CLASS: merge 34's, the house names'
+rows lane's own (closed): the door prints a house under another name, and the twin orders by the stored name. LISTED, NOT
+BUILT: the rows sit under cases already red, so no cure greens a case, and this seat stood at its line. THE CHEAPEST HONEST
+CURE, NAMED: the twin (`src/components/organic/proving/PowerRegister.jsx`, its houses behind a card) orders by the printed
+name, as the live card does; behaviour, red first on the rows, one plant.
+
 ## RESUME PLAN (JOIN CURES 9; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
@@ -721,7 +739,9 @@ FOR THE JOINER, points 1 to 3:
    10:14 UTC above), then this section.
 2. BUILT: unit 1 (the merge of the join after merge 33, `e5267ecde3`), unit 2 (`5b56898931`), unit 3 (classed; none other
    unclaimed). Gates at `e5c5f08e28`: 167 / 167, 1,113 / 1,113, lint 0 errors and 40 warnings.
-3. OPEN, IN THE CHAIR'S ORDER: (i) POINT 3: BUILT (`24bc5facff`, `21f2f4349a`), nothing owed. (ii) POINT 1: BUILT (`fb362ac049`). (iii) POINT 2: BUILT (`44f68fbb81`). (iv) POINT 4: the second merge of the join at `70ef5a9c2096`, then `powerRegisterProves` classed.
-4. This lane holds the join at `efa3ccd37ad7` (merge 33). LEFT RED ON THIS TREE AND NOT THIS LANE'S: the rows of the one
+3. OPEN, IN THE CHAIR'S ORDER: (i) POINT 3: BUILT (`24bc5facff`, `21f2f4349a`), nothing owed. (ii) POINT 1: BUILT (`fb362ac049`). (iii) POINT 2: BUILT (`44f68fbb81`). (iv) POINT 4: the merge BUILT (`381a7560b0`); `powerRegisterProves`' 512 rows CLASSED and LISTED (above), the twin's order named as its cure, not built. (v) The reds point 3's holders showed for classing: `presumedThings` ARM 1, three "Forge a settlement" literals (`ServicesTab.jsx`, `ViabilityTab.jsx`, `organic/proving/ServicesBill.jsx`), and `institutionTable` 1 (1,821 service rows against a pinned 1,837): red the same at the base; NOT YET CLASSED BY MERGE; a successor classes them (run each at merge 33's two parents).
+4. This lane holds the join at `70ef5a9c2096` (merge 34). LEFT RED ON THIS TREE AND NOT THIS LANE'S: the rows of the one
    table above marked the base's, held, or another lane's.
 5. The scratch files used for measures stood outside the repository and are not part of the lane.
+
+JOIN CURES 9 CLOSED AT ITS LINE at the tip that carries this line.
