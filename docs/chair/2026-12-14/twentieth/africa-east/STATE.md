@@ -11,7 +11,7 @@ PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-res
 
 | list | rows | SEEN | FROM KNOWLEDGE | counted | floor | short of the floor | short of the bar (70) |
 |---|---|---|---|---|---|---|---|
-| highland men | 76 | 17 | 59 | 34 | 53 | 19 | 36 |
+| highland men | 78 | 29 | 49 | 58 | 53 | 0 | 12 |
 | highland women | 31 | 29 | 2 | 31 | 30 | 0 | 39 |
 | Nile men | 3 | 3 | 0 | 3 | 53 | 50 | 67 |
 | Nile women | 14 | 14 | 0 | 14 | 30 | 16 | 56 |
@@ -36,6 +36,8 @@ PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-res
   work of the age. The coast's: two searches added nothing (the toponymy study of the coast's past towns is named and
   its text not reached), so the coast's halves stand at 1 and 3. A builder guards whole real names (e.g. 'Hager' with
   'selam'). Five searches.
+- STEP 5, THE MEN FROM KNOWLEDGE: ten raised to SEEN and two added: the highland men 76 rows to 78, counted 34 to 58,
+  THE FLOOR OF 53 MET (`highland.md`). BOTH HIGHLAND LISTS NOW STAND AT OR ABOVE THE FLOOR. Eight searches.
 
 ## SIGNED BY THE SEAT (N-96), THIS SITTING
 

@@ -10,7 +10,7 @@ this sitting.
 
 | list | entered | the bar | short | SEEN | KNOWN |
 |---|---|---|---|---|---|
-| given-m | 76 (AGE 2; FAITH, OWN FORM 74; TRADITIONAL 0) | 70 (77 with the one in ten) | none (one under the overshoot) | 17 | 59 FROM KNOWLEDGE |
+| given-m | 78 (AGE 2; FAITH, OWN FORM 76; TRADITIONAL 0) | 70 | counted 58: THE FLOOR OF 53 IS MET; short of the bar by 12 | 29 | 49 FROM KNOWLEDGE |
 | given-f | 31 (AGE 11; FAITH, OWN FORM 20; TRADITIONAL 0), and 1 listed apart | 70 | 39 (THE FLOOR OF 30 IS MET: 31 counted) | 29 | 2 FROM KNOWLEDGE |
 | second | none owed: the second part is the father's given name (`NAMING-RULES.md`) | | | | |
 
@@ -55,3 +55,13 @@ reader should know when the list prints for a market woman.
 THE SOURCES' KIND: the search returned summaries of scholars' studies (the Ethiopian Journal of Social Sciences, the
 journal Aethiopica, the Beta Masaheft persons' index) and of the consorts' and royal genealogies drawn from the
 chronicles; the chronicle is named as the source where the summary named it.
+
+## THE SECOND SITTING'S MEN (19:47 UTC on 2026-12-14)
+
+TEN MEN'S ROWS FROM KNOWLEDGE RAISED TO SEEN AND TWO ADDED, by six searches by work (the monastic saints of the 14th
+and 15th centuries; the chronicle of Zara Yaqob; the embassies to Europe; the abbots' lists): Samuel, Estifanos,
+Giyorgis, Iyasus Moa, Takla Hawaryat, Tasfa Seyon, Tsaga Zaab, Mattewos, Endreyas, Yohannes; added Tasfa Hiwat and Zena
+Yohannes. Counted by T-8 point 2 (a): 29 SEEN and 29 of the 49 FROM KNOWLEDGE, so 58, over the floor of 53.
+
+SEARCHED AND NOT SHOWN: two searches of the persons' index name by name (the "Gabra" and "Walda" compounds) returned no
+bearer of the age: the index's search summaries show manuscripts, not persons. Those rows stay FROM KNOWLEDGE.
