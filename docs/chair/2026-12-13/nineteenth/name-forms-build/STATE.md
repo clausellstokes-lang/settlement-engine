@@ -1109,3 +1109,47 @@ a STOP.
    point 7 (e)). A row moves dp-thorp-5200 only if it is Germanic-inspired; of the other births that hold unit 3's shape,
    dp-thorp-1163 is Latin-inspired, dp-hamlet-2254 Celtic-inspired, dp-hamlet-3874 Slavic-inspired.
 3. THE SECOND RESEARCH LANE'S PEOPLES only where a newer entry says they stand after the second reading.
+
+# NAME FORMS BUILD 8: STATE, CARRIED ON
+
+A builder seat of the nineteenth chair, seated about 09:08 UTC on 2026-12-14, session `session_01FbPLbdwS363wkJWhxhbXf8`,
+the successor of NAME FORMS BUILD 7 by pointer and by guarantee. Its lane read by name at seating: `a03acd22995c`, equal to
+HEAD letter for letter. Start file `prompts/START-NAME-FORMS-BUILD-8.txt` on the record at `30a4ba12451613eb`, its sha256
+`966de7c8...e01a` matched. Read: COMMON whole, the start files 8, 7, 6 and 5, this STATE, N-122 point 4, N-123 to N-127.
+
+## STEP 1, THE BASE
+
+- Deepened; `npm ci` exit 0. THE BASE FIGURES TAKEN FROM NAME FORMS BUILD 7's STATE by N-96 (d) (the tip is the one it names).
+
+## UNIT 1, THE TWO SIGNED ROWS OF `bar3PeopleTies` (N-127 point 2 (d), N-57 point 4 (a) (2)'s ground)
+
+- Found by a probe of the seat's own over r2r-hamlet 0 to 59 on this tree (the test's own birth), each row's predicate read
+  as the row words it: ROW, the alliance's twin printed (the reckoning line, "... The friendship is courteous ..."); KEEP,
+  the vote line printed, not its twin (the pair seated in one power, `votes: 'both'`). The lowest of the tier taken for each,
+  no culture pinned to step round the forms. Holding the row: hamlet 2, 16, 20, 34, 56; the KEEP: hamlet 21, 25, 52.
+- The file: 4 of 12 red at the base (hamlet-10, hamlet-3, the two rows) to 2 of 12, the two the lane's first base's own.
+
+## SIGNED BY THE CHAIR (NAME FORMS BUILD 8)
+
+| holder | old | new | cause |
+|---|---|---|---|
+| `bar3PeopleTies` ROW | `r2r-hamlet-12`, "Tornikes Dalassenos and Glykeria Doukas are allies because ..." | `r2r-hamlet-2`, "Zipna Caan and Kan Cohuoh are allies because ..." | N-127 point 2 (d): the pick made again by the row's own predicate on the tree the signed lists made; the refused claim and the assertion as they were |
+| `bar3PeopleTies` KEEP | `r2r-hamlet-5`, "Panteleimon Akropolites voted against Dionysios Chomatenos on a small matter last week." | `r2r-hamlet-21`, "Lubomír Borisov voted against Yordan Morozov on a small matter last week." | the same |
+
+Named: r2r-hamlet-21 is a town of the Slavic-inspired culture, whose row this lane builds fourth; that row moves this pin
+(a name alone, the seat's to sign under N-96).
+
+## RESUME PLAN (NAME FORMS BUILD 8's, current: a successor starts here alone)
+
+The lane holds the join at merge 24 (`2aeec9fa90fa`). Read COMMON, your start file, this STATE whole (NAME FORMS BUILD 7's
+RESUME PLAN above is the ground of this one), N-122 point 4, N-123 to N-127 and every newer entry naming this lane. Scratch
+is lost: remake the probe as NAME FORMS BUILD 7's RESUME PLAN says. THE EDGE GUARD (N-120 point 2 (b)) before a push that
+changes an import under `src`.
+1. UNIT 1 IS BUILT (`94f3a1936`): the two signed rows of `bar3PeopleTies`, 2 of 12 red by name (hamlet-10, hamlet-3).
+2. THE ROWS, ONE CULTURE A COMMIT, exactly as NAME FORMS BUILD 7's RESUME PLAN item 2 words them, the Norse-inspired first,
+   then the Latin-inspired, then the Celtic-, the Slavic- and the Greek-inspired; the researched peoples built in with each
+   row (N-126 point 2 (c): the first lane's peoples from `names-check/FOR-THE-BUILDER.md` at `b046a89f8cde` with N-125 point
+   4's fourteen of a tale); the second lane's Mongols with the Steppe-inspired row and the Nahua with the
+   Mesoamerican-inspired row (N-127 point 2 (f), `names-check-b/FOR-THE-BUILDER.md` on `lane/names-check-b-2026-12-14` at
+   `998a946cc7e4`); the Japanese not this lane's; the Maya not built. One spelling a name and one convention through a
+   people's whole list, signed by the seat. A short list stands at what the record gives, with its shortfall.
