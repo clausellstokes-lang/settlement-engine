@@ -58,3 +58,30 @@ THE GUIDE, "In the Library", three rows added (ruling (n)), for the instructions
 | a part that could not be shown, its title | This part of the page could not be shown. | This could not be shown. |
 | the same, under it | The rest of the page still works. | (gone) |
 | the strip when the site was updated while open | SettlementForge was updated while this page was open. Save anything you want to keep, then reload to continue. | SettlementForge was updated. Save anything you want to keep, then reload. |
+| when forging is refused, its head | Not in this build | Not available |
+| when forging is refused (unit 3) | This build's forge cannot make a settlement {with a neighbour active / with your custom content / inside a campaign}, so no settlement was made. | A settlement cannot be forged {with a neighbour active / with your custom content / inside a campaign}. |
+
+## THE GALLERY AND THE SHARE SHEETS (unit 3)
+
+| where | old | new |
+|---|---|---|
+| under the Gallery's title | Settlements other DMs have shared. Click a tile to read its dossier. | (gone from the Gallery; the Guide's own list of pages still reads it) |
+| the Gallery, empty | Be the first to publish one. A shared dossier gets its own page that anyone can find. | A shared dossier gets its own page that anyone can find. |
+| the Gallery, when it fails to load | The gallery could not be loaded. Try again in a moment. | The gallery could not be loaded. Try again. |
+| a gallery page, Forge your own, its tooltip | Forge a settlement of your own | (gone: it repeated the button) |
+| a gallery page, Import, its tooltip (free plan) | Importing a settlement into your library is a Cartographer feature | Cartographer can import settlements. |
+| a gallery page, your own listing's card | This is your published settlement. Edit the listing details (image, description, tags, DM-private visibility) or remove it from the gallery. | (gone; said in the Guide) |
+| the same card, on a phone | The listing editor (cover image, description, tags, and visibility) has room to work on desktop. Open this dossier there to change how your settlement appears in the gallery. | (gone; its title "Edit your listing on a larger screen" stays) |
+| a gallery page, comments, signed out | Sign in to comment. Anyone can read the discussion. | Sign in to comment. |
+| a comment's Report, the notes box | Add context for the moderation queue | Notes |
+| a gallery page's Report dialog, the notes box | Add context for the moderation queue | (gone; the box keeps its label "Notes") |
+| Share, Unlisted link, its tooltip | Make a private link for your players | (gone; the line under the buttons says it) |
+| Share, the cover image's box | Drag an image here, or click to choose a file | Choose an image |
+| Share, the cover image's box, under it | You'll crop it to a landscape cover. JPEG, PNG, WebP, or GIF · up to 8 MB. | JPEG, PNG, WebP, or GIF · up to 8 MB. |
+
+THE GUIDE, "In the Library", two rows added (ruling (n)):
+
+| row | new |
+|---|---|
+| Gallery listing | To change a listed settlement's cover image, description, tags or visibility, or to remove it from the gallery, open Manage gallery from its dossier or its gallery page. A cover image is dropped on its box or chosen from a file, then cropped to a landscape cover. |
+| Reports | Report, on a gallery page or beside a comment, sends a reason and any notes you add for review. |

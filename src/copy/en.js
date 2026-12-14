@@ -494,8 +494,8 @@ export const en = Object.freeze({
     // "Use my custom content" switch. lib/engineRefusal.js picks the KEYS in this order (neighbour,
     // content, campaign); RefusalNotice resolves them and joins them with `join`.
     engineUnsupported: {
-      rubric: 'Not in this build',
-      body:   'This build’s forge cannot make a settlement {what}, so no settlement was made.',
+      rubric: 'Not available',
+      body:   'A settlement cannot be forged {what}.',
       join:   ' and ',
       what: {
         neighbour: 'with a neighbour active',
@@ -1051,10 +1051,10 @@ export const en = Object.freeze({
     forgeYourOwn: 'Forge your own',
     untitled:     'Untitled settlement',
     emptyTitle:   'No public dossiers yet.',
-    emptyBody:    'Be the first to publish one. A shared dossier gets its own page that anyone can find.',
+    emptyBody:    'A shared dossier gets its own page that anyone can find.',
     emptyFilteredBody: 'No settlements match your filters.',
     clearFilters: 'Clear filters',
-    loadError:    'The gallery could not be loaded. Try again in a moment.',
+    loadError:    'The gallery could not be loaded. Try again.',
     // The recovery beside that line: re-runs the reader's current query.
     retry:        'Try again',
     backToList:   'Back to gallery',

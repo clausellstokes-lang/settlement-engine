@@ -273,20 +273,21 @@ describe('the lane records a reason for every gate it closes', () => {
     render(<RefusalNotice refusal={store.state.lastRefusal} />);
     const said = screen.getByRole('alert').textContent;
     expect(said).toContain(phrase);
-    expect(said).toContain('so no settlement was made');
+    // PLAIN REST 1 (ruling a): the machinery's name and the reassurance left the sentence.
+    expect(said).not.toMatch(/build|no settlement was made/i);
     // anchored: `said` carries the unsupported sentence; the generic stall must not ride with it.
     expect(said).not.toContain(t('errors.forgeStart'));
   }
-  // The chair's two examples, VERBATIM (2026-11-10), and the third phrase on its own.
+  // The chair's two examples (2026-11-10), as PLAIN REST 1 words them (rulings a and i), and the third phrase on its own.
   test('engine_remote_unsupported inside a campaign: the chair\'s first example, verbatim', () =>
     unsupportedSaysWhatWasAskedFor(['contentEnvironment'], 'campaign',
-      'This build’s forge cannot make a settlement inside a campaign, so no settlement was made.'));
+      'A settlement cannot be forged inside a campaign.'));
   test('engine_remote_unsupported with a neighbour and homebrew: the chair\'s second example, verbatim, in order', () =>
     unsupportedSaysWhatWasAskedFor(['customContent', 'neighbour'], 'standalone',
-      'This build’s forge cannot make a settlement with a neighbour active and with your custom content, so no settlement was made.'));
+      'A settlement cannot be forged with a neighbour active and with your custom content.'));
   test('engine_remote_unsupported with an account\'s own environment names the custom content switch', () =>
     unsupportedSaysWhatWasAskedFor(['contentEnvironment'], 'standalone',
-      'This build’s forge cannot make a settlement with your custom content, so no settlement was made.'));
+      'A settlement cannot be forged with your custom content.'));
 
   // remote-path R3, kept after FU-4 struck the clause from the sentence:
   // a failed forge or regenerate leaves the draft that was on the page exactly in place.

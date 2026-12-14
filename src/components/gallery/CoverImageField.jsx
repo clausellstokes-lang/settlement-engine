@@ -148,8 +148,8 @@ export default function CoverImageField({ value = '', onChange, ownerId, settlem
           fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), transition: 'border-color 120ms, background 120ms',
         }}
       >
-        <span style={{ color: INK, fontWeight: 800 }}>Drag an image here, or click to choose a file</span>
-        <span style={{ color: MUTED }}>You’ll crop it to a landscape cover. JPEG, PNG, WebP, or GIF · up to 8&nbsp;MB.</span>
+        <span style={{ color: INK, fontWeight: 800 }}>Choose an image</span>
+        <span style={{ color: MUTED }}>JPEG, PNG, WebP, or GIF · up to 8&nbsp;MB.</span>
       </div>
       {error && <ErrorLine text={error} />}
       <input ref={inputRef} type="file" accept="image/*" onChange={onPick} aria-label="Choose a cover image file" style={{ display: 'none' }} />

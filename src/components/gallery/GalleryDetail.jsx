@@ -23,7 +23,7 @@ import GalleryReactionChips from './GalleryReactionChips.jsx';
 import GalleryReportDialog from './GalleryReportDialog.jsx';
 import VoteButton from './VoteButton.jsx';
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { chromeFontSize } from '../../design/proseScale.js';
 
 const PublicDossierView = React.lazy(() => import('../PublicDossierView.jsx'));
 // The players' page (SW-B7 row (b)): a party link renders here, never the gallery's
@@ -185,9 +185,6 @@ export default function GalleryDetail({
           <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Your gallery listing
           </div>
-          <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
-            This is your published settlement. Edit the listing details (image, description, tags, DM-private visibility) or remove it from the gallery.
-          </p>
           {/* The listing editor (image crop, description, tags, visibility) is a
               full authoring form, so on mobile it defers to desktop. The public
               dossier below stays fully readable, and Vote/Share/Report stay live,
@@ -195,7 +192,7 @@ export default function GalleryDetail({
           {isMobile ? (
             <DesktopOnlyGate
               title="Edit your listing on a larger screen"
-              message="The listing editor (cover image, description, tags, and visibility) has room to work on desktop. Open this dossier there to change how your settlement appears in the gallery."
+              message={null}
             />
           ) : (
             <ShareToGallery
@@ -275,7 +272,7 @@ export default function GalleryDetail({
                   disabled={!purchasesAreOpen}
                   style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}
                   onClick={() => onNavigate?.('pricing')}
-                  title="Importing a settlement into your library is a Cartographer feature"
+                  title="Cartographer can import settlements."
                 >
                   Import (premium)
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
@@ -288,7 +285,6 @@ export default function GalleryDetail({
                   variant="primary"
                   size="md"
                   onClick={() => onNavigate?.('generate')}
-                  title="Forge a settlement of your own"
                 >
                   {t('gallery.forgeYourOwn')}
                 </Button>

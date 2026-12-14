@@ -39,7 +39,8 @@ async function renderDialog(props) {
 describe('the share dialog — the party link (row (e))', () => {
   test('the unlisted button says the link lasts the settlement\'s life, shows its changes, and Rotate makes a new one', async () => {
     await renderDialog({ isPublic: false });
-    expect(screen.getByRole('button', { name: /unlisted link/i }).getAttribute('title')).toMatch(/private link for your players/i);
+    // PLAIN REST 1: the button's tooltip went (it instructed); the copy below says who the link is for.
+    expect(screen.getByRole('button', { name: /unlisted link/i }).getAttribute('title')).toBeNull();
     const copy = screen.getByText(/An unlisted link is for your players/);
     expect(copy.textContent).toMatch(/stays the same for as long as this settlement exists/);
     expect(copy.textContent).toMatch(/always shows your latest changes/);

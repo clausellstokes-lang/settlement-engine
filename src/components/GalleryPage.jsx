@@ -25,7 +25,7 @@ import Segmented from './primitives/Segmented.jsx';
 import { SP } from './theme.js';
 
 /**
- * One shared page frame + identity header for every tab. The title/subtitle and
+ * One shared page frame + identity header for every tab. The title and
  * the cross-sell "Forge your own" CTA give both the browse tabs and the maps/
  * campaigns tabs a single width/identity frame (P12) and one page-level header
  * (P6). The forge CTA is SECONDARY here: the gallery's primary job is browse/
@@ -37,7 +37,6 @@ function GalleryHeader({ onNavigate }) {
     <PageHeader
       eyebrow={tr('gallery.eyebrow')}
       title={tr('gallery.pageTitle')}
-      subtitle={tr('gallery.pageSubtitle')}
       actions={
         <Button
           variant="secondary"

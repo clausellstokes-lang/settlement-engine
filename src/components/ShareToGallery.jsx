@@ -602,7 +602,7 @@ export default function ShareToGallery({
   const partyControl = (isUnlisted && unlistedSlug)
     ? <UnlistedShareBar copied={unlistedCopied} busy={busy} error={error} onCopy={handleCopyUnlisted} onRotate={handleRotateUnlisted} onStop={handleStopUnlisted}
       live={partyLive.live} liveBusy={partyLive.busy} liveError={partyLive.error} onLive={partyLive.toggle} />
-    : <Button variant="secondary" size="sm" onClick={handleShareUnlisted} busy={busy} title="Make a private link for your players" icon={<Link2 size={12} />}>Unlisted link</Button>;
+    : <Button variant="secondary" size="sm" onClick={handleShareUnlisted} busy={busy} icon={<Link2 size={12} />}>Unlisted link</Button>;
 
   // Published state — show "Public" badge + copy link + unshare.
   if (isPublic && slug) {

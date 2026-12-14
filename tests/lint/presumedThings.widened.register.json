@@ -463,18 +463,6 @@
     "family",
     "Clone the public-safe version into your library",
     "d648fdfb4431425e"
-   ],
-   [
-    "house: library",
-    "family",
-    "Importing a settlement into your library is a Cartographer feature",
-    "b47b2e0661690d55"
-   ],
-   [
-    "smith",
-    "family",
-    "Forge a settlement of your own",
-    "5dbbf1ab912a3912"
    ]
   ],
   "src/components/gallery/MapShareEditor.jsx": [

@@ -477,6 +477,10 @@ function Reference() {
       // SettlementDetailActions.jsx's). tests/components/aboutCurrent.test.jsx pins each
       // sentence to that source, so the Guide claims nothing the panel does not.
       ['Share to Gallery', SHARE_ENTRY],
+      // PLAIN REST 1 (ruling n): the matter of the instructions that left the share dialog and the gallery page (the
+      // owner's listing note, the cover box's drag and crop, the report notes' placeholder) stands here instead.
+      ['Gallery listing','To change a listed settlement\'s cover image, description, tags or visibility, or to remove it from the gallery, open Manage gallery from its dossier or its gallery page. A cover image is dropped on its box or chosen from a file, then cropped to a landscape cover.'],
+      ['Reports','Report, on a gallery page or beside a comment, sends a reason and any notes you add for review.'],
       ['Export PDF','Print-ready settlement briefing. Cover page, index, relationship diagram, NPC cards, and economic appendix.'],
     ]},
     { heading: 'The Realm\'s map', mark: <UnderDevelopmentMark doors={DOOR.REALM} block />, rows: [

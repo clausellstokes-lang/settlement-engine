@@ -22,9 +22,9 @@ SPEAK OF ITSELF (COMMON point 15; N-90, N-91, N-96), carried to the rest of the 
 | unit | surfaces | state |
 |---|---|---|
 | 1 | the base | DONE `d72455cdc787` |
-| 2 | LIBRARY, ERRORS+NOTFOUND | DONE (this commit) |
-| 3 | GALLERY+SHARE | next |
-| 4 | ACCOUNT | |
+| 2 | LIBRARY, ERRORS+NOTFOUND | DONE `c1df73832314`; one STOP sent (row 7929) |
+| 3 | GALLERY+SHARE, and the one-word rows of units 2 and 3 | DONE (this commit) |
+| 4 | ACCOUNT | next |
 | 5 | STATE-LAYER, DM-SCREEN, SCREENS | |
 | 6 | one merge of the fifth join's tip, when an entry names it | |
 | 7 | SHELL+NAV | |
@@ -63,6 +63,33 @@ under ruling (c). Untouched: 3 under ruling (d), 3 under ruling (e), 2 exports u
   after, the base's: `phoneChromeFloor.census`, the guidance registry's title census, `sourceCitationIntegrity`,
   `deepCraftKillList`, `voiceMechanics`. No snapshot or golden touched.
 
+## UNIT 3: THE GALLERY AND THE SHARE SHEETS (73 rows), AND THE ONE-WORD ROWS OF UNITS 2 AND 3 (12 rows)
+
+The chair's message of 01:25 UTC (N-105 point 6) widened ruling (i) to the one-word count (`one-word.tsv` at
+`dec089fbe2a4`). Unit 2 was pushed before the message was read, so its six one-word rows ride with unit 3: the cheaper
+order (N-96 point 1 (b)).
+
+- THE ROWS: STAYS 11, SHORTENED 3, CUT 4, GOES 6. NOT BUILT: 31 behind a closed door (the Maps tab, the Campaigns tab,
+  a campaign's party link and the map's share editor, each mount shown withheld by `doorClosed`); 1 an operator's (the
+  admin's report queue). UNTOUCHED (d): 16. NOT MINE: 1, the gallery's search line the doors' lane ruled.
+- A SETTLEMENT'S UNLISTED LINK IS REACHABLE: its page is not behind the campaign's door, so its row is this seat's, and
+  it stands under (d).
+- ONE-WORD, 12: built 1 (the forge refusal); UNTOUCHED (d) 5; closed door 3; HELD under the STOP 1; already gone in unit
+  2 1; LEFT 1: "Create a new settlement and add it" (an export's record is copied; no settlement is forged, so "Forge"
+  would say a false thing).
+- FOR THE CHAIR AFTER THE VEIL, UNTOUCHED (d) THAT CARRY A ONE-WORD OR MACHINERY WORD: the party link's "the town is not
+  listed"; the party bar's "the houses the town hides"; curate's "a criminal or clandestine house"; the narrated
+  version's "the raw simulation" (two); the import box's "as the server sends it"; the live box's "within a few seconds"
+  (the poll is 5 s, kept); "above" and "below" in two share sentences.
+- REPORTED UNDER (c), NOT BUILT: the share dialog's "Live: the gallery page follows every save and every advance." names
+  the Advance with no mark.
+- READ AGAINST THE CODE, KEPT: the cover's four types and 8 MB; Cartographer's import; who reads a report (staff only);
+  the live poll; a shared dossier's own page.
+- THE GUIDE (ruling (n)): two rows added under "In the Library" (Gallery listing, Reports).
+- TESTS, each alone before and after: `refusalNotice` 23 and 23; `partyLinkShareDialog` 4 and 4; `presumedThings.walker`
+  44 and 44. About fifty neighbours run after, green. Red before and after, the base's: `phoneChromeFloor.census`,
+  the guidance registry's title census, `sourceCitationIntegrity`, `deepCraftKillList`, `voiceMechanics`, `doorSites`.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -76,12 +103,16 @@ under ruling (c). Untouched: 3 under ruling (d), 3 under ruling (e), 2 exports u
 | `tests/ui/frozenExportNoLiveRites.test.jsx` | the Export PDF tooltip's text | the tooltip absent | it repeated the label |
 | `tests/lint/presumedThings.widened.register.json` | two arm-1 rows (granary, famine) for the import placeholder | removed | their sentence is gone; the walker 44 of 44 |
 | `e2e/support/pageProof.js` | waits for 'was updated while this page was open' | waits for the new line | the sentence moved |
+| `tests/components/refusalNotice.test.jsx` | three verbatim "This build's forge cannot make a settlement ..." | the three new verbatim sentences; "so no settlement was made" held absent | rulings (a), (i) (unit 3) |
+| `tests/components/partyLinkShareDialog.test.jsx` | the Unlisted link's tooltip /private link for your players/ | the tooltip absent; the visible line still asserted | the tooltip instructed (unit 3) |
+| `tests/lint/presumedThings.widened.register.json` | two rows for GalleryDetail's two cut tooltips | removed | their sentences are gone (unit 3) |
 
 ## FOR THE OWNER'S SIGNING
 
 HELD, NOT SIGNED, not taken again (figures that went down, for the join's one signing): `phoneChromeFloor.census`, one
 drift row (`/settlements`) cleared, since the Library dropped its last small-type call; the guidance registry's title
-census 503 to 493 against its baseline 486, still red.
+census 503 to 493 against its baseline 486, still red. Unit 3: `phoneChromeFloor.census` one drift row more cleared
+(`/gallery`, 22 rows to 21); the title census 493 to 490, still red.
 
 ## RESUME PLAN
 

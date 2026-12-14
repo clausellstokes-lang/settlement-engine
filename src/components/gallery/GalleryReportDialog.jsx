@@ -157,7 +157,6 @@ export default function GalleryReportDialog({ dossier, auth, disabled, onReport,
                   onChange={event => setBody(event.target.value)}
                   maxLength={2000}
                   rows={5}
-                  placeholder="Add context for the moderation queue"
                   style={{
                     resize: 'vertical',
                     border: `1px solid ${BORDER}`,
