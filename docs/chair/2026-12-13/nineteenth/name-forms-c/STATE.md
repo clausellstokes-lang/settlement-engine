@@ -564,9 +564,32 @@ parts whole, and every chair's entry newer than T-7 naming this lane. Scratch is
 PLAN says (a probe config by `mergeConfig` of the tree's `vite.config.js`, `test.dir` the probe's folder, `setupFiles: []`; births
 `r2r-`, `r2s-`, `bar0-`, `dp-` by each test file's own `born`).
 1. UNITS 2 AND 3 ARE DONE (this commit). THE RENAME BARS' EXACT COUNTS ARE HELD for the joined tree.
-2. THE STEPPE-INSPIRED ROW, its second push, NOT BEGUN, as C 2's RESUME PLAN point 2 words it and START-NAME-FORMS-C-3's point 4: the
-   clan form's "of the" declared in the shared reader so that every name of today's lists reads as today, as A PART DECLARED WHOLE AS DATA
-   (the words with each clan of the pool after them, N-141 point 4 (d)) or a smaller form; the second lane's Greek-inspired row reads "of
-   the" only inside a father's form ("Grim of the Fjords" must read as today); write how the two declarations stand together for the one
-   who merges. If no declaration of data alone keeps both readings, that is a STOP.
+2. THE STEPPE-INSPIRED ROW, its second push, NOT BEGUN (this seat's line could not hold a whole row with margin), as C 2's RESUME
+   PLAN point 2 and START-NAME-FORMS-C-3's point 4 word it. WHAT THIS SEAT MEASURED FOR IT, so the successor starts at the wiring:
+   - THE WEIGHTS are NAME FORMS MEASURE 2's standings table (`origin/lane/name-forms-measure-2-2026-12-13`,
+     `docs/chair/2026-12-13/nineteenth/name-forms-measure-2/REPORT.md`, its Steppe-inspired section, the table "standing (Steppe)"):
+     noble T7 all (a woman half her house's clan, half a consort clan); the ruler T8 (and the ruler's blood kin, N-34 point 3 (b));
+     the lord's servants T6 60, the rest as the countryfolk; the high T7 25 (a great clan's younger kin), the rest as the middling;
+     the middling T2 30, the lord's clan 8 (only where the town holds a noble power), T3 20, T4 20, T5 20, T6 10 (own office alone);
+     the countryfolk T1 30, T2 35, the lord's clan 10 (likewise), T3 20, T4 15; T7 and T8 never below the high.
+   - T5'S TOWNS: `NAMING_DATA.steppe.settlementPrefixes` (30) by `settlementSuffixes` (30) as `originPrefixes` and `originEndings`, the
+     Germanic-inspired pools' form, read through `formedCompounds(pools, 'origin')`, never the town's own name; `originPlacesOf` reads a
+     place back where the reader's second part is the bare place.
+   - THE DECLARATION, MEASURED (no STOP): "of the" DECLARED WHOLE AS DATA, in the kunya's form (`{ words: ['of the'], names: [the 20
+     clans, 'Golden Kin'] }`, read as a house), needs a reader hunk in `nameParts.js` of the kunya's size. It moves no name of
+     today's lists: 0 of their 3,559 strings hold "of the"; "Grim of the Fjords" (`nameParts.test.js` line 32) reads as today, "Fjords"
+     being no clan. THE SECOND LANE'S MARK (`after: 'father'`, at `f185919a9a08`) reads "of the" only after a father's particle; a
+     Steppe-inspired clan never follows one (T3 is "son of" a father alone) and no Greek-inspired kindred is a clan, so the two never
+     meet: for the one who merges, both entries stand, each in its own culture's declarations. THE CLANS ARE WORDS OF TODAY'S
+     STEPPE-INSPIRED LIST (its surnames, all 20): declare the pair whole, never a clan's word alone.
+   - THE MODEL: `nameMaker.js :: arabicName` (one branch, dispatched by the pools' own flag as `arabic: true` is; a form a card may not
+     bear gives its weight in proportion), the row in `nameFormRows.js` (one import line, one row, its line in `NAME_FORM_ROWS`, the
+     new form kinds in the type), `STEPPE_POOLS` in `nameFormPoolsSteppe.js`; `STEPPE_NOT_DRAWN` never drawn; never "Bayan the Rich".
 3. N-20 POINT 6 (f) is the meeting's (T-4 point 4 (c)).
+
+## THE CLOSE (NAME FORMS C 3)
+
+`NAME FORMS C 3 BUILT`: unit 2 needed no build (the tip held T-4 point 4 (a) and (b), its two cases green by name); unit 3, the
+moved reds on the final names, pushed (`63af785140a6`), with two more found inside cases red at the base and the rename bars' exact
+counts held for the joined tree; the Steppe-inspired row not begun: this seat's line could not hold a whole row with margin, so the
+RESUME PLAN carries what was measured for it (point 2). Nothing unpushed at the close.
