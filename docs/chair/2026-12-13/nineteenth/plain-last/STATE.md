@@ -1,5 +1,28 @@
 # PLAIN LAST: STATE (kept current at every push)
 
+## PLAIN LAST 4 (the twentieth chair's seat, successor by pointer of PLAIN LAST 3; this part is newer than everything below it)
+
+Seated 2026-12-14 by the twentieth chair (`session_01ACmDYYYmz4JBoaSY4q4gBe`). Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-PLAIN-LAST-4.txt` on the record at `b00f8b576b8a`, sha256
+`d0467505...e45a2`, matched. The lane's tip read by name at `a8ca838bf000`, equal to the checkout.
+
+| unit | what | state |
+|---|---|---|
+| 1 | THE BASE AND THE MEETING WITH THE JOIN | DONE 16:11 UTC: `npm ci` 0; the join's tip `becc57644ed6` merged by git's own fast-forward; the three push gates 0 (lint 0 errors, 40 warnings) |
+| 2 | the checkbox's sentence on Share to Gallery | next |
+| 3 | the curation panel's labels | measured: the labels are not in the named file (see below) |
+| 4 | the step "Share with your players"; the anchors walker's seven lines | open |
+| 5 | the Delete on a frozen save, measured first | open |
+| 6 | THE CLOSE | open |
+
+### RESUME PLAN, PLAIN LAST 4 (for a successor on another account, from this file alone)
+
+1. A full clone; `npm ci`; read on the record (`lane/chair-2026-11-08`) `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md`,
+   `prompts/START-PLAIN-LAST-4.txt` beside it with what it takes by pointer, and `CHAIR-HANDOFF-TWENTIETH.md` from T-1
+   on; then this part of this file.
+2. The lane's tip is the base (the join's tip `becc57644ed6` and after); its reds are the joiner's figures.
+3. Build the units of the table above not marked DONE or BUILT, in order, each pushed alone.
+
 ## PLAIN LAST 3 (the successor by pointer of PLAIN LAST 2; this part is newer than everything below it)
 
 Seated 11:32 UTC on 2026-12-14 by the nineteenth chair (`session_01FbPLbd8Yzbwhf42pzargjB`). Start file
