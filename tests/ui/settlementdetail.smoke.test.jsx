@@ -110,3 +110,48 @@ describe('SettlementDetail — decomposition smoke', () => {
     expect(container.firstChild).not.toBeNull();
   });
 });
+
+// THE SHARE STEP'S OPENING (T-5 point 6 (b); T-6 point 5): the step "Share with your players" lands on the save's page with
+// the sharing panel open. The router hands a state on with the address unchanged (default none, every other caller as
+// today); the page starts its sharing panel open from that state, and a plain visit lands with it shut.
+describe('the share step opens the sharing panel', () => {
+  const props = {
+    detail, setDetail: noop, saves: [], _setSaves: noop, linking: false, setLinking: noop, editNamesOpen: false,
+    setEditNamesOpen: noop, handleLink: noop, removeNeighbour: noop, applyRename: noop, onLoad: noop,
+  };
+  const panelShown = (container) => [...container.querySelectorAll('div')].some((d) => d.textContent.trim() === 'Share to Gallery');
+
+  test('navigate without a state hands the history null, as today', async () => {
+    const { navigate } = await import('../../src/hooks/useRoute.js');
+    const push = vi.spyOn(window.history, 'pushState');
+    navigate('settlements', { params: { id: 'save-plain' }, scroll: false });
+    expect(push).toHaveBeenCalledTimes(1);
+    expect(push.mock.calls[0][0]).toBe(null);
+    push.mockRestore();
+  });
+
+  test('navigate with a state hands it on, the address the same as without it', async () => {
+    const { navigate } = await import('../../src/hooks/useRoute.js');
+    const push = vi.spyOn(window.history, 'pushState');
+    navigate('settlements', { params: { id: 'save-a' }, scroll: false });
+    navigate('settlements', { params: { id: 'save-b' }, scroll: false });
+    navigate('settlements', { params: { id: 'save-a' }, scroll: false, state: { panel: 'share' } });
+    expect(push).toHaveBeenCalledTimes(3);
+    expect(push.mock.calls[2][0]).toEqual({ panel: 'share' });
+    expect(push.mock.calls[2][2]).toBe(push.mock.calls[0][2]);
+    push.mockRestore();
+  });
+
+  test('a visit handed the share state lands with the panel open; a plain visit lands with it shut', async () => {
+    const SettlementDetail = (await import('../../src/components/SettlementDetail.jsx')).default;
+    window.history.replaceState(null, '');
+    const plain = render(<SettlementDetail {...props} />);
+    expect(plain.container.firstChild).not.toBeNull();
+    expect(panelShown(plain.container)).toBe(false);
+    cleanup();
+    window.history.replaceState({ panel: 'share' }, '');
+    const asked = render(<SettlementDetail {...props} />);
+    expect(panelShown(asked.container)).toBe(true);
+    window.history.replaceState(null, '');
+  });
+});

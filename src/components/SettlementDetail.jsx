@@ -192,7 +192,7 @@ export default function SettlementDetail({
   const [exporting,   setExporting]   = useState(false); // PDF export spinner
   const [exportSheetOpen, setExportSheetOpen] = useState(false); // variant picker modal
   const [sessionOpen, setSessionOpen] = useState(false); // W-Session run-of-play takeover
-  const [shareOpen, setShareOpen] = useState(false); // Share to Gallery panel, toggled from the header button
+  const [shareOpen, setShareOpen] = useState(() => typeof window !== 'undefined' && window.history.state?.panel === 'share'); // Share to Gallery panel, toggled from the header button; open on arrival from the step "Share with your players" (its navigate state)
   const [confirmRevertRaw, setConfirmRevertRaw] = useState(false);
   const [pdfError, setPdfError] = useState(null);
   const [imageExporting, setImageExporting] = useState(false); // share-image (PNG) export spinner

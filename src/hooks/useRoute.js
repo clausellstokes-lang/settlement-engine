@@ -60,11 +60,11 @@ function emit() {
  */
 export function navigate(view, opts = {}) {
   if (typeof window === 'undefined') return;
-  const { params, replace = false, search = '', hash = '', scroll = true } = opts;
+  const { params, replace = false, search = '', hash = '', scroll = true, state = null } = opts;
   const url = viewToPath(view, params) + search + hash;
   if (url === currentHref() && !replace) return; // don't stack identical entries
   if (replace) window.history.replaceState(window.history.state, '', url);
-  else window.history.pushState(null, '', url);
+  else window.history.pushState(state, '', url);
   emit();
   if (scroll) window.scrollTo(0, 0);
 }
