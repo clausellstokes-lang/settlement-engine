@@ -35,12 +35,33 @@ WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT:
 - A shut section's rows are now in the page while it is shut (hidden, as a fold holds them), where the old one drew them
   only once opened. Nothing more is printed: the old section printed the same rows when opened.
 
-## Magic
+## Magic (pictures taken by LOOK SYSTEMS 2, 2026-12-14)
 
-NO PICTURES YET: the command that serves the two trees for the pictures was refused by this seat's permission check
-(STATE, NOT BUILT). What changes for a person, measured by the words: the boxes with tinted headers and slate edges
-round Standing, Roles, the dependence block and the deity's coupling are gone; each is a section with a plain head; the
-six facets read as a field list in two columns, each label followed by a colon ("Availability: Limited").
+The same town, the same pages and the same widths as the Outlook's pairs (the stored birth `soak1k-24`, Grüngrund, a
+thorp); OLD is the join's tip `374158f6fdf0`, NEW is this lane's tip `f1022e9b3113` (Magic rebuilt at `63a5b851216d`).
 
-WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: the slate edge and the tinted header strips (no colour of the kit's).
-Nothing else: every word, test id and row stays, in its order.
+| Picture | What it is |
+| --- | --- |
+| `05-magic-maker-1366.png` | Your Magic tab, on a desk |
+| `06-magic-maker-390.png` | Your Magic tab, on a phone |
+| `07-magic-player-1366.png` | The players' Magic tab, on a desk |
+| `08-magic-player-390.png` | The players' Magic tab, on a phone |
+
+WHAT CHANGES FOR A PERSON: the tab no longer sits in boxes with tinted header strips. "Magic" and its one word of
+standing ("Limited") open the page; Standing, Roles and, on your page, "Reliance on magic, as judged at the first survey"
+are each a plain section head on the paper, parted by a rule. The six facets read as labels in small red capitals, each
+with a colon, and their words in the page's ink, in two columns on a desk and one on a phone, as before.
+
+WHAT THIS SEAT SAW: on all four, every line of the old panel is on the new one, in the same order: the title, the
+standing word, the six facets (Availability, Legality, Institutional control in the first column; Service cost, Risk,
+Religious acceptance in the second), the reliance line in bold and the four role lines, and on your page the reliance
+paragraph in italic. The players' page prints no reliance paragraph on either side, as before. Nothing overflows at 390.
+The page is longer: the heads are at the head size and the rows have more room. The one console line on each side at
+1366 on your page (a resource answered 404) is the same on OLD and NEW.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT:
+- The boxes, the tinted header strips, the slate edge before the reliance paragraph and the slate colour of the facet
+  words are gone: the kit has no colour of its own for them.
+- The hairline under each facet row is not drawn: the six rows stand on the paper without lines between them (the
+  predecessor's note said a hairline is drawn; the pictures show none). Named to the chair; no word or function is lost.
+- "Availability Limited" reads "Availability: Limited" (the look's colon after each label).

@@ -9,8 +9,16 @@ Surfaces, in order: 1. THE OUTLOOK (`src/components/new/tabs/ViabilityTab.jsx`),
 | Surface | State | Commit |
 | --- | --- | --- |
 | 1. The Outlook | BUILT, pictures pushed; read by the chair (T-27 point 5) | `43093632dc16` |
-| 3. Magic (built before Defense, COMMON 16 (b): the smaller surface, sure to close inside the line) | BUILT; PICTURES NOT TAKEN (my permission check refused the picture servers; the chair's ruling of 23:26 UTC: they go to the successor, and the owner is shown Magic when they exist) | `63a5b851216d` |
-| 2. Defense | NOT BEGUN (nothing of it changed); THE SUCCESSOR'S | |
+| 3. Magic (built before Defense, COMMON 16 (b): the smaller surface, sure to close inside the line) | BUILT; read and named by the chair (T-29 point 4); PICTURES TAKEN AND PUSHED BY LOOK SYSTEMS 2 (`pictures/05` to `08`) | `63a5b851216d` |
+| 2. Defense | NOT BEGUN (nothing of it changed); LOOK SYSTEMS 2's next unit | |
+
+LOOK SYSTEMS 2 (the successor, seated 2026-12-14 at the tip `f1022e9b3113`, start file
+`prompts/START-LOOK-SYSTEMS-2.txt`): THE BASE re-run at that tip (the three gates green; the Outlook's and Magic's 50
+test files by name, 6 cases red, each the base's as listed below); MAGIC'S PICTURES taken with the harness of the RESUME
+PLAN and pushed (`pictures/OLD-NEW.md`, section Magic). ONE THING SEEN, named to the chair: the six facet rows draw no
+hairline between them (each row is the first child of the column primitive's wrapper, so the kit's first-row rule takes
+its line); FOR THE OWNER's line on Magic below said a hairline is drawn, and the pictures show none. No word or function
+is lost. NEXT: Defense (RESUME PLAN point 3).
 
 CLOSED at the chair's word of 23:26 UTC ("CLOSE NOW, AT YOUR LINE"), by this docs-only push. Close line: `LOOK SYSTEMS 1
 BUILT <this push's sha>` (the Outlook and Magic pushed; Magic's pictures and Defense not built).
