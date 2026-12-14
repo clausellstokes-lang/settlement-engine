@@ -753,3 +753,38 @@ name, as the live card does; behaviour, red first on the rows, one plant.
 5. The scratch files used for measures stood outside the repository and are not part of the lane.
 
 JOIN CURES 9 CLOSED AT ITS LINE at the tip that carries this line.
+
+# JOIN CURES 10
+
+Seat: JOIN CURES 10, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), seated on its
+predecessor's start file (`prompts/START-JOIN-CURES-9.txt` on the record at `ac6412a944ea`, sha256
+`65dbcb46869bcf7f2f5b2c7a96d8c03889eea51a3a51c66bd8cb92b31e3b0271`, checked at seating) with the chair's order typed after
+point 10 of its seating message, which is newer. Session: session_01FbPLbd8Yzbwhf42pzargjB's seat, its own
+session_01FbPLbfMtUhJPsQduY31Cpc. Lane read by name at seating (11:48 UTC): `b014bd7fd8660abf124ce8abf2d2b12b60ea88fe`, equal.
+Read on the record at 11:48 UTC: N-136 point 1 (the landing's exact forge stands), N-138; nothing newer naming this seat.
+THE BASE (the order's (i); COMMON point 16 (d)): JOIN CURES 9's figures; `npm ci` exit 0.
+
+## THE UNITS (each a commit of its own)
+
+| unit | what | state | commit |
+|---|---|---|---|
+| 1 | THE ONE PINNING CASE (RESUME PLAN item 3 (vi) (a)): at the end of `tests/ui/dossierBarLive.test.jsx`, the guard where the head's "population" word is held, one case on a thorp birth (`look-thorp`, the file's own fixture seed): the live dark bar (`DossierHeaderRow.jsx`, mounted as a visitor's face) prints "Thorpe" and "population <figure>"; the Overview's identity line prints the name, then "Thorpe"; `TIER_LABELS.thorp` is "Thorpe", the one table both read. Words, so red first is released (COMMON point 16 (c)); a bite check made anyway: the Overview line put back to the raw token reds the case ("thorp"), and taken out the file's sha256 equal. The file 20 of 20 by name | BUILT | this commit |
+
+SIGNED BY THE SEAT (N-96), JOIN CURES 10:
+
+| file | old | new | cause |
+|---|---|---|---|
+| the choice (COMMON point 16 (b)) | | the case placed in `dossierBarLive.test.jsx` (the head's guard, where the population word's row stood), not a new file | where the "population" case stands |
+
+## RESUME PLAN (JOIN CURES 10; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
+   it. Read COMMON-NINETEENTH.md, the start file and the chair's entries newer than N-138 naming this seat or lane, then
+   JOIN CURES 9's RESUME PLAN and this section.
+2. BUILT: unit 1.
+3. OPEN, in the chair's order: unit 2, THE TWIN'S ORDER (JOIN CURES 9's RESUME PLAN item 3 (iv)): the houses behind a card
+   of `src/components/organic/proving/PowerRegister.jsx` ordered by the printed name (`institutionHouseLabelShownIn`, what
+   `InstitutionLink` prints) where `powerView.js :: supportShownOf` orders by the stored label; red first on the 512 rows
+   "the houses behind card N" of `ui/powerRegisterProves`, one plant. No cure stood on `lane/names-rows-2026-12-13` at
+   `f8511c1264fc` nor on `lane/names-pair-2026-12-14` at `261771aef5bc` (read 11:52 UTC). Then unit 3 (the two reds of
+   item 3 (v) and (vi) (b)), then unit 4 only if the line allows (the merge of the join, last).
