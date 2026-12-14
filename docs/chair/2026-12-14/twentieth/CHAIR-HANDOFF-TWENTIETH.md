@@ -2112,3 +2112,40 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     chair looked at the players' pair only after it had sent it; it shows no fault. NAMED TO FIFTH JOIN 11 AS MERGE
     54. LOOK CHROME 1 has pushed again (`256e2ce114a5917f514da7d765d0f97c9139a0b2`): not yet read.
   - 6. THE OWNER WAS TOLD the correction of T-26 point 6 (b), and that the bookmarks' builder began at 23:09 UTC.
+- **T-28 INSTITUTIONS, THE SECOND OF THE SIX TABS, IS PUSHED, READ, SIGNED AND NAMED; ITS BUILDER CLOSED AT ITS LINE
+  AND TWO SUCCESSORS ARE BRIEFED (TABS SWITCH D 2, TABS SWITCH C 2); THE JOINER NUMBERS ITS OWN MERGES; THE SEARCH
+  READ AND SHOWN; LOOK SYSTEMS 1 WOKEN (written 23:17 UTC on 2026-12-14).**
+  - 1. INSTITUTIONS. TABS SWITCH D 1 pushed `lane/switch-tabs-d-2026-12-14` at
+    `c9c3b2e5f0ffad2abb3eacf9272eeb42badce0bd` (the switch `3cf2981735`; one case out `fffab77d77`; its STATE) and
+    CLOSED AT ITS LINE: its pictures and its run of the security folder by name are not made. THE CHAIR READ IT
+    against the join's old tip. UNDER THE SECURITY FOLDER ONE LINE IS CHANGED, read old beside new: in
+    `tests/security/houseDescReadCensus.test.js` the key of one census row moves with its file to
+    `src/components/new/tabs/institutionsView.js`, ITS COUNT UNCHANGED. ITS WORDS OF WHY ARE NOW STALE (they call the
+    file a proving twin that nothing routes): cured by the successor, the key and the count not moving; it does not
+    hold the merge and IT IS OWED BEFORE THE ONE SIGNING. The description's eye is carried by the old card's test id
+    (T-25 point 2 (a)), for which the kit's `Entry` gains one optional `testId`, absent by default, its security case
+    untouched. SIGNED (T-19 point 2 (c)): the Institutions case that left `tests/components/dossierFlush.test.jsx`;
+    the comparing arms that left `tests/ui/institutionsRollProves.test.jsx` (T-27 point 1 (b)); the re-aims of form in
+    five test files, each control that proves a positive kept. Four helpers moved to a leaf of their own, re-exported
+    at the old path, to break an import cycle; the census's pinned total is red at the base by the base's own sum and
+    the switch moves none of it (its builder's measure). The first paint: raw up six bytes, both compressed figures
+    falling (T-25 point 3). NAMED TO FIFTH JOIN 11, TO BE MADE RIGHT AFTER SERVICES. TABS SWITCH D 2 IS BRIEFED
+    (`prompts/START-TABS-SWITCH-D-2.txt`): the pictures first, the census row's words, then the security folder by
+    name and the lint folder whole.
+  - 2. THE JOINER NUMBERS ITS OWN MERGES, IN THE ORDER IT MAKES THEM. The chair names a lane by lane and sha and says
+    only what goes first. The numbers of T-25 point 4, T-26 point 5 and T-27 points 1, 2 and 5 stand as namings and no
+    longer as numbers. THE ORDER AS IT STANDS: Services (begun); Institutions; the index of tabs WITH THE SEARCH
+    (`lane/look-chrome-2026-12-14`, now at `256e2ce114a5917f514da7d765d0f97c9139a0b2`); History; the Outlook. A tab of
+    the six goes ahead of any merge not yet begun. FIFTH JOIN 11's line: the withdrawn lane's merge was made in its
+    own checkout, never pushed, and abandoned; the remote held its base unchanged.
+  - 3. THE SEARCH. LOOK CHROME 1's second surface: two source files of the dossier's search, the lane's own sheet, one
+    new test file. Read by the chair: no existing test line changed; no file under the security folder changed; what
+    the search finds, and what a face is shown of it, is not touched. Its desk pair was looked at by the chair and
+    SHOWN TO THE OWNER between 23:11 and 23:14 UTC.
+  - 4. ECONOMICS' SUCCESSOR IS BRIEFED AHEAD OF ITS BUILDER'S CLOSE (`prompts/START-TABS-SWITCH-C-2.txt`), to be
+    seated on the lane the moment TABS SWITCH C 1 closes (T-27 point 4): the reds brought to the base's alone, then
+    the naming, the pictures, the security folder by name.
+  - 5. THE PLACES. TABS SWITCH D 1's close freed one, and LOOK SYSTEMS 1 WAS WOKEN INTO IT, as T-27 point 3 orders.
+    TEN RUN: TABS SWITCH A 1, B 1, C 1 and F 1; FIFTH JOIN 11; LOOK SUMMARY 1, LOOK CHROME 1, LOOK WORLD A 1 and LOOK
+    SYSTEMS 1; FIRST SCREEN 2. THE NEXT PLACES: TABS SWITCH D 2 at the next close (TABS SWITCH B 1's); TABS SWITCH C 2
+    at its builder's close; then the order of T-25 point 5.
