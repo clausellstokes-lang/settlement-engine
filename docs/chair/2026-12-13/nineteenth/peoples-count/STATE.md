@@ -11,7 +11,7 @@ no test and no table of the product, and proposes no new name. Everything it wri
 |---|---|---|---|
 | 1 | the tables of a culture | DONE: `UNIT-1.md`, `UNIT-1-TABLES.tsv` | `a14357831` |
 | 2 | the peoples, `UNIT-2.md`, `PEOPLES.tsv`, `PEOPLES-BY-CULTURE.tsv` | DONE: all eleven sorted whole (germanic `a14357831`; latin, celtic, arabic `9c87c2365`; norse, slavic, east_asian, mesoamerican `b4f17f1a4`; south_asian, steppe, greek and the report this push) | this push |
-| 3 | the bar, measured | NOT BEGUN | |
+| 3 | the bar, measured | DONE: `UNIT-3.md`, `UNIT-3-ROSTERS.tsv`, `UNIT-3-COLLISIONS.tsv`; proposed 70 given names a sex, 60 family names or bynames where drawn from a list | this push |
 | 4 | each people against the bar | NOT BEGUN | |
 | 5 | the pairings that jar | NOT BEGUN | |
 | 6 | the size of one culture | NOT BEGUN (one finding already noted in `UNIT-1.md`: a town left to the seed draws its culture by `rng.pick(CULTURES)`, `src/generators/steps/resolveConfig.js:166`) | |
@@ -20,6 +20,9 @@ no test and no table of the product, and proposes no new name. Everything it wri
 ## THE SCRIPTS (run from the repository root, after `npm ci`)
 
 - `node docs/chair/2026-12-13/nineteenth/peoples-count/scripts/unit1-tables.mjs > .../UNIT-1-TABLES.tsv`: unit 1's counts.
+- `ROSTER_OUT=<file> node .../scripts/unit3-rosters.mjs 20`: unit 3's 1,320 towns (about 4 minutes); writes
+  `UNIT-3-ROSTERS.tsv` and the rosters, with each town's own words, to `<file>` (outside the repository; units 4
+  and 5 read it). `node .../scripts/unit3-collisions.mjs <file>` writes `UNIT-3-COLLISIONS.tsv`.
 - `node docs/chair/2026-12-13/nineteenth/peoples-count/scripts/build-peoples.mjs [culture ...]`: unit 2. Reads the
   product's tables and the sort files `sort/<culture>.mjs`, writes `PEOPLES.tsv` (one row an entry) and
   `PEOPLES-BY-CULTURE.tsv` (by culture, people and list). It throws on an override that matches no entry. The key to
