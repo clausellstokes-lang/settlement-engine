@@ -89,6 +89,25 @@ receipt" reads "Generation receipt" (the Versions tab's own word, no bracket); "
 MINE: `playerFilesAtRest` (f) 1 and `phoneChromeFloor.census` 2, red the same by name at `8bc00aa75` (the base) in a
 scratch worktree outside the tree. The guard green.
 
+### THE CHAIR'S MESSAGE AFTER THE CLOSE (unit 4 overruled in one point; unit 5's migration named)
+
+- UNIT 4: the press must land on the save's page WITH THE SHARING PANEL OPEN, carried by the router's own passing
+  state, nothing stored, no new shape of address; the seam in `src/components/SettlementDetail.jsx` granted for that
+  alone; if the router cannot carry a passing state without a new address parameter, a STOP by message, the first
+  reading standing meanwhile.
+- MEASURED: the router (`src/hooks/useRoute.js`) cannot. `navigate(view, opts)` takes `params`, `replace`, `search`,
+  `hash`, `scroll` and always pushes `history.pushState(null, ...)`: no passing state reaches the page. Carrying one
+  without a new address needs one option more in `navigate` (a `state` handed to `pushState`), a file outside the
+  grant. STOP BY MESSAGE, nothing built; THE FIRST READING STANDS (the step opens the save's Library page).
+
+### FOR THE OWNER'S CHECKLIST, PLAIN LAST 4 (by the repository alone; nothing hosted was touched)
+
+- THE DELETE ON A FROZEN SAVE (unit 5) RESTS ON MIGRATION `supabase/migrations/179_owner_confirmed_privacy_deletes.sql`
+  (its delete policy "Users delete active own settlements" without the `access_state` term, and the batch delete of
+  `mutate_settlement_batch` that admits `inactive_plan` rows). The Delete is not deployed before that migration is
+  applied: without it the server answers a frozen save's delete with zero rows and the Library reports the delete as
+  failed.
+
 ### FOR THE JOINER, PLAIN LAST 4
 
 | file | hunk |
@@ -123,9 +142,12 @@ No stored picture, sample page, golden or figure is known to redden by these cha
    `prompts/START-PLAIN-LAST-4.txt` beside it with what it takes by pointer, and `CHAIR-HANDOFF-TWENTIETH.md` from T-1
    on; then this part of this file and OLD-NEW.md.
 2. The lane's tip is the base; its reds are those under THE CLOSE above (each another lane's).
-3. EVERY UNIT OF THIS SEAT IS BUILT OR CLOSED AND PUSHED, THE CLOSE WITH THEM. A successor starts from what the chair
-   sends next. Open for the chair's word: whether the share step should open the share panel itself (a seam in
-   `SettlementDetail.jsx`); whether the frozen row's state line should name Delete.
+3. EVERY UNIT OF THIS SEAT IS BUILT OR CLOSED AND PUSHED, THE CLOSE WITH THEM. OPEN: the chair's word on the STOP
+   above (the share panel opened on arrival needs a `state` option in `navigate`, `src/hooks/useRoute.js`). If granted:
+   `navigate` passes `opts.state` to `pushState`; the coach's share action passes a passing state naming the share
+   panel; `SettlementDetail.jsx` starts `shareOpen` from `window.history.state` on mount; red first (the step's press
+   lands with the panel open, a plain visit with it closed), one plant; run the holders of both files by name. Also
+   open for the chair's word: whether the frozen row's state line should name Delete.
 
 ## PLAIN LAST 3 (the successor by pointer of PLAIN LAST 2; this part is newer than everything below it)
 
