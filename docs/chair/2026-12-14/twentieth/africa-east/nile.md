@@ -9,11 +9,13 @@ inscriptions of Faras; the Database of Medieval Nubian Texts (Warsaw), named and
 
 | list | entered | the bar | short | SEEN | KNOWN |
 |---|---|---|---|---|---|
-| given-m | 25 | 70 | 45 | 12 | 13 |
-| given-f | 9 | 70 | 61 | 8 | 1 |
+| given-m | 3 (AGE 3) | 70 | 67 | 3 | 0 |
+| given-f | 5 (AGE 2; FAITH, OWN FORM 3) | 70 | 65 | 5 | 0 |
 | second | none owed: the second part is the father's name, "son of" or "daughter of" (`NAMING-RULES.md`) | | | | |
 
-SEEN 20 OF 34, OVER HALF.
+RE-COUNTED BY THE CHAIR'S RULING T-2 (d): A NAME IN ITS GREEK FORM IS NOT ENTERED. 26 rows left the list (the Greek forms of the inscriptions and the kings' lists: Merkurios, Zacharias, Kyriakos, Georgios, Markos, Simon, Abram, Marianos, Theophil, Ioannes, Petros, Paulos, Iesou, Kollouthos, Mena, Michael, Stephanos, Raphael, Solomon, David, Moses, Daniel, Anthelia, Mariam, Christina, Martha). What stands is Old Nubian: three men's names, two women's, and three women's names built in Old Nubian on a revered name.
+
+ALL 8 SEEN.
 
 THE SPELLING: the inscriptions' Greek forms in plain letters ("Georgios", "Ioannes", "Kyriakos"); the Old Nubian names as
 the scholars transliterate them, no marks ("Qalidurut", "Ouareno", "Eikkir").

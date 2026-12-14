@@ -10,9 +10,11 @@ this sitting.
 
 | list | entered | the bar | short | SEEN | KNOWN |
 |---|---|---|---|---|---|
-| given-m | 76 | 70 (77 with the one in ten) | none (one under the overshoot) | 17 | 59 |
-| given-f | 10 | 70 | 60 | 6 | 4 |
+| given-m | 76 (AGE 2; FAITH, OWN FORM 74; TRADITIONAL 0) | 70 (77 with the one in ten) | none (one under the overshoot) | 17 | 59 FROM KNOWLEDGE |
+| given-f | 10 (AGE 2; FAITH, OWN FORM 8; TRADITIONAL 0) | 70 | 60 | 6 | 4 FROM KNOWLEDGE |
 | second | none owed: the second part is the father's given name (`NAMING-RULES.md`) | | | | |
+
+MARKED BY THE CHAIR'S RULING T-2 (16:22 UTC): the column `mark` reads AGE or FAITH, OWN FORM (a name of devotion in the people's own Ge'ez form, the people's courts holding that faith in the age); `held` reads SEEN or FROM KNOWLEDGE. The highland names of the age are overwhelmingly names of devotion. FAMOUS (listed apart, not counted): the kings' own names of one bearer named below under WHAT LEFT.
 
 THE SHARE SEEN IS 23 OF 86, UNDER THE HALF THE START FILE ASKS. The search returns summaries, which name a few persons
 each; a page fetch is refused. The KNOWN rows are the compounds of devotion that the age's records are full of; each names

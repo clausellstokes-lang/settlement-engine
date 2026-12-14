@@ -15,7 +15,7 @@ recommendation is to hold the culture until the women's names are researched fur
 | people | men's names found | women's names found | where it stands |
 |---|---|---|---|
 | The highland kingdom (12th to 16th century) | 76 | 10 | enough men; women short by 60 |
-| The Nile kingdoms of Nubia (7th to 14th century) | 25 | 9 | short of both |
+| The Nile kingdoms of Nubia (7th to 14th century) | 3 | 5 | short of both; most names of the age are written in their Greek forms, which belong to another culture, and only the old Nubian names stand |
 | The coast's trading towns (12th to 16th century) | none of their own | none of their own | the names of the age are the Arabic-inspired culture's own names, with the coast's titles before them; no separate list |
 
 Why so few women: the chronicles and saints' lives name queens and a handful of holy women and few others. For the highland,
@@ -38,9 +38,9 @@ that same life); Gabra Masqal and Habta Maryam (14th-century records); Baeda Mar
 Krestos Samra (a 15th-century holy woman's life); Seble Wengel and Eleni (queens of the 16th and 15th centuries, the royal
 chronicles).
 
-Nile: Merkurios, Kyriakos and Georgios (kings, the king lists); Qalidurut (an old Nubian name, a king's father); Kudanbes
-(an old Nubian name, a 14th-century king); Marianos (a wall writing at Faras); Mariam and Michaeliko (Coptic grave stones,
-10th and 11th centuries); Christina and Eikkir (Greek inscriptions, 8th to 12th centuries).
+Nile (only eight stand): Qalidurut (a king's father, 7th century); Kudanbes and Kernabes (kings of the 14th century);
+Ouareno and Michaeliko (Coptic grave stones, 8th to 11th centuries); Iesousyko (a grave stone, died 1046); Eikkir (a Greek
+inscription, 11th to 12th century); Iesousanya (a wall writing at Faras, named as her father's daughter).
 
 ## Twelve titles, the plain word beside the proposed one
 
@@ -92,7 +92,7 @@ region only after 1500.
 ## What could not be found
 
 - Women's names, for every people, short of seventy.
-- Nubian names beyond the king lists and a few inscriptions.
+- Nubian names in their own old Nubian form beyond a few kings and inscriptions.
 - A coast list that would not repeat the Arabic-inspired culture's names.
 - Enough place-name parts: 14 found against the 60 the culture would hold.
 - A fourth people: the kingdoms of the great lakes and the southern highlands have no personal names recorded in works

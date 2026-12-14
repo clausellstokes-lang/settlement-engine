@@ -13,11 +13,11 @@ No file of the product, no test and no table was changed. About 21 web searches;
 | file | sha256 |
 |---|---|
 | `MEASURE.md` | `7fd3959b8f656621` |
-| `PEOPLES.md` | `1d0dc532798c282c` |
-| `highland.tsv` | `933226e1c48216fc` |
-| `highland.md` | `4d591d8c911c21b9` |
-| `nile.tsv` | `6a6a8481c7e98c4f` |
-| `nile.md` | `6875d8117c1d66fb` |
+| `PEOPLES.md` | `5348b21483464145` |
+| `highland.tsv` | `72905f90106ccc2a` |
+| `highland.md` | `d0bdf4636ff58543` |
+| `nile.tsv` | `24c2b8947665d627` |
+| `nile.md` | `e78c848a75d4fb18` |
 | `coast.md` | `2186065c038fb3a2` |
 | `NAMING-RULES.md` | `44f5b94343fbaa25` |
 | `TITLES.tsv` | `c71b5cb45d31b75b` |
@@ -25,14 +25,14 @@ No file of the product, no test and no table was changed. About 21 web searches;
 | `PLACES.tsv` | `a04144c2b8563954` |
 | `STAPLES.md` | `2eab068d3a904648` |
 | `PROFILE.md` | `1f43f569ac85e676` |
-| `FOR-THE-OWNER.md` | `ee7f77242824b6c4` |
+| `FOR-THE-OWNER.md` | `c60fcad32065e618` |
 
 | file | what it holds |
 |---|---|
 | `MEASURE.md` | step 1: ten levels a culture holds, by file |
 | `PEOPLES.md` | A: three peoples weighed: the highland admitted for men; the Nile short; the coast no list of its own |
-| `highland.tsv`, `highland.md` | B: men 76 (SEEN 17), women 10 (SEEN 6); women short by 60; SEEN under half |
-| `nile.tsv`, `nile.md` | B: men 25 (SEEN 12), women 9 (SEEN 8); short by 45 and 61 |
+| `highland.tsv`, `highland.md` | B: men 76 (SEEN 17; AGE 2, FAITH OWN FORM 74), women 10 (SEEN 6; AGE 2, FAITH OWN FORM 8); women short by 60 |
+| `nile.tsv`, `nile.md` | B: after T-2 (d), men 3, women 5, all SEEN; 26 Greek forms left |
 | `coast.md` | B: why there is no coast list |
 | `NAMING-RULES.md` | C: the highland's and the Nile's rules in the table of forms' columns, with reasons |
 | `TITLES.tsv` | D: 13 families and 21 faces; three peoples' columns; a faith's office plain |
@@ -61,7 +61,7 @@ No file of the product, no test and no table was changed. About 21 web searches;
    culture's wiring until a later sitting fills the highland women from the land charters and monastery registers; (b)
    admit the highland people with ten women's names, the shortfall shown to the owner; (c) seat a sitting with the Warsaw
    database for the Nile people. THE SEAT PROPOSES (a) WITH (c): under the start file a thin culture does more harm than none.
-2. THE KNOWN ROWS want a second reader's search: highland men 59 of 76, women 4 of 10; Nile men 13 of 25, women 1 of 9;
+2. THE KNOWN ROWS want a second reader's search: highland men 59 of 76 and women 4 of 10 FROM KNOWLEDGE; the Nile none;
    in TITLES "Negus", "Negest", "Negusa Nagast", "Shum", "Mwinyi"; every COUNTERPART row of HOUSES; PLACES 8 of 14.
 3. THE COAST: a coast town's people is the chair's to rule (`coast.md`).
 4. A COMPOUND HOLDING GOD'S NAME ("Gabra Egziabher", "Egzi Kebra") is entered by N-20 point 3 (f).
@@ -83,14 +83,38 @@ No file of the product, no test and no table was changed. About 21 web searches;
 - The houses: `HOUSES.tsv`, one row a catalogue house by its stored name; "prints" is the cell.
 - The place halves join with no space, as the measure shows; a whole real name must be guarded against.
 
-## RESUME PLAN (a successor on another account starts from this file alone)
+## THE CHAIR'S RULINGS RECEIVED AFTER THE CLOSE MESSAGE (T-2, three messages, read at 16:37 UTC) AND WHAT WAS DONE
 
-THE SEAT IS CLOSED: every file of the start file stands. What remains is the chair's, or a new sitting's if the chair
-seats one:
-1. Read COMMON-TWENTIETH.md and the start file on the record whole, then this file, `MEASURE.md` and `PEOPLES.md`.
-2. If the chair rules course (a): research the highland women's names of the 12th to 16th centuries from the land
-   charters copied into monastery gospels and from the monastery registers, to 77, at least half SEEN; append to
-   `highland.tsv` in its format and spelling; re-count in `highland.md`.
-3. If course (c): read the Warsaw database of medieval Nubian texts and Ochala's lists; fill `nile.tsv` to 77 a sex.
-4. The place halves to 30 and 30 (`PLACES.tsv`); the KNOWN rows of point 2 above searched and re-marked.
-5. Push after each file by the explicit refspec; one short message to the chair at each push.
+- T-2 OF 16:22 UTC (AGE, TRADITIONAL, FAITH OWN FORM, FAMOUS, FROM KNOWLEDGE): the names' files re-marked in the same
+  sitting: a column `mark` (AGE or FAITH, OWN FORM; no row stands as TRADITIONAL); `held` reads SEEN or FROM KNOWLEDGE.
+  BY (d) THE NILE'S 26 GREEK FORMS LEFT (named in `nile.md`): it stands at 3 men and 5 women, a candidate.
+- T-2 OF 16:33 UTC: no people is admitted or refused on one sitting; A SECOND SITTING, seated when a place frees, aims at
+  the shortfalls by name; the coast is no people of its own for names; the Nile is a candidate.
+
+## RESUME PLAN (a successor on another account starts from this file alone; the SECOND SITTING of T-2)
+
+1. Read COMMON-TWENTIETH.md, the start file and CHAIR-HANDOFF-TWENTIETH.md's T-2 on the record whole, then this file,
+   `MEASURE.md`, `PEOPLES.md`, `highland.md`, `nile.md`.
+2. THE HIGHLAND WOMEN FIRST (T-2 (5)), to 77, marked by T-2: SEARCH FIRST the acts of the women saints (Krestos Samra,
+   the women of the monastic houses), the chronicles' queens and princesses (the consorts of the kings of 1270 to 1600),
+   the land charters copied into the monastery gospels (women as donors and holders). Then the 59 men FROM KNOWLEDGE,
+   each searched and re-marked.
+3. THE PLACE HALVES toward 30 and 30 (T-2 (6)): the place-name studies of the northern highlands and the highland
+   gazetteer; the coast's town names.
+4. THE NILE: try once more by search for Old Nubian names (Ochala's lists; the Qasr Ibrim documents); then let it stand.
+5. THE WORKS NOT REACHED, AND WHY (a page fetch is refused; the search returns summaries naming a few persons each):
+   - highland: the Beta Masaheft persons' index; the theses on the saints' acts at Addis Ababa University; the
+     Princeton project on the Miracles of Mary (its persons); Lindahl's gazetteer and the district list of place names.
+   - Nile: the Database of Medieval Nubian Texts (Warsaw) and its names; Ochala's onomastic articles; Georges's list of
+     the feminine names whole; the journal of Nubian studies.
+6. THE HOSTS THAT WOULD OPEN THEM, for the owner (bare host names; the network is the owner's alone to open):
+   - betamasaheft.eu
+   - etd.aau.edu.et
+   - pemm.princeton.edu
+   - nai.uu.se
+   - zenodo.org
+   - dbmnt.uw.edu.pl
+   - apcz.umk.pl
+   - s-gabriel.org
+   - escholarship.org
+7. Push after each file by the explicit refspec; one short message to the chair at each push.
