@@ -150,7 +150,10 @@ export const THINGS = Object.freeze({
     presentForDenial: (f) => f.hasInstitution('docks'),
   },
   granary: { words: /\bgranar(?:y|ies)\b/i, atoms: ['institution: granary'], absent: (f) => !f.hasInstitution('granary') },
-  mill: { words: /\bmill(?:s|er|ers)?\b/i, atoms: ['institution: mill'], absent: (f) => !f.hasInstitution('mill') },
+  // JOIN CURES 5 (the chair's ruling of 05:01 UTC on 2026-12-14): the thing "mill" presumes is the GRAIN mill. A line that
+  // names another house's mill presumes THAT house: the fuller's fulling mill, the mill and lumber district, the mill
+  // that saws planks and beams (the sawmill's own words); none of them is the grain mill's.
+  mill: { words: /(?<!\bfulling |\bplanks and beams\b.*)\bmill(?:s|er|ers)?\b(?! and lumber\b|.*\bplanks and beams\b)/i, atoms: ['institution: mill'], absent: (f) => !f.hasInstitution('mill') },
   market: {
     words: /(?<!\bblack |\bwhisper )\bmarket(?:place|s| square| day| days| cross)?\b/i,
     atoms: ['market'],

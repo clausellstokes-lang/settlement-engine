@@ -224,7 +224,7 @@ Goods whose printed name canonicalises differently from today's names (first 40)
 | src/domain/display/magicProvisionShown.js:147 | activeChainsOf | activeChains | C | no |  | display and prose helpers |
 | src/domain/display/magicProvisionShown.js:172 | notesShown | chainNote | C | no |  | display and prose helpers |
 | src/domain/display/marketPrices.js:340,341 | deriveMarketPrices | primaryExports, primaryImports | C | no |  | display and prose helpers |
-| src/domain/display/printedFigures.js:101,102 | withPrintedFigures | incomeSources | C | no |  | display and prose helpers |
+| src/domain/display/printedFigures.js:77,78 | withPrintedFigures | incomeSources | C | no |  | display and prose helpers |
 | src/domain/display/stateProse/defenseStateProse.js:1963 | defenseSupportingProse | foodSecurity | C | no |  | display and prose helpers |
 | src/domain/display/stateProse/defenseStateProse.js:2071,2072 | hasNamedMagicChain | activeChains, chainNote | C | no |  | display and prose helpers |
 | src/domain/display/stateProse/dossierMounts.js:273 | (module) | foodSecurity | C | no |  | display and prose helpers |
