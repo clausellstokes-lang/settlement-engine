@@ -36,7 +36,9 @@ describe('Create controls — meaning before numeric precision', () => {
     expect(screen.getByText('Very High').textContent).toBe('Very High · 92');
   });
 
-  it('describes conditional stress generation instead of claiming a flat formula', () => {
+  // re-aimed (JOIN CURES 5, 2026-12-14): the page that makes a settlement no longer prints the Random state's sentence
+  // (the plain surface's cut, N-90; its OLD-NEW.md): the region prints its label and its pressed Random switch, and no formula
+  it('the stress control in its Random state prints its label and its switch, and claims no formula', () => {
     const { container } = render(
       <StressPanel
         config={{ selectedStressesRandom: true }}
@@ -44,12 +46,15 @@ describe('Create controls — meaning before numeric precision', () => {
       />,
     );
 
-    expect(container.textContent).toMatch(/Settlement conditions decide/);
-    expect(container.textContent).toMatch(/may have none/);
+    expect(container.textContent).toMatch(/Settlement Stress/);
+    expect(container.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Random');
     expect(container.textContent).not.toMatch(/40%|chance/i);
+    expect(container.textContent).not.toMatch(/Settlement conditions decide|may have none/); // anchored: the region prints its label and its pressed Random switch above
   });
 
-  it('explains resource depletion as size-sensitive availability, not a raw roll', () => {
+  // re-aimed (JOIN CURES 5, 2026-12-14): the resources' key no longer prints the Random state's sentence (the plain
+  // surface's cut, N-90; "said once in the Guide"): the region prints its label and its pressed Random switch, and no roll
+  it('the resources control in its Random state prints its label and its switch, and no raw roll', () => {
     const { container } = render(
       <NearbyResourcesPanel
         config={{
@@ -62,9 +67,10 @@ describe('Create controls — meaning before numeric precision', () => {
       />,
     );
 
-    expect(container.textContent).toMatch(/Some may begin depleted/);
-    expect(container.textContent).toMatch(/pressure rising as settlement size grows/);
+    expect(container.textContent).toMatch(/Nearby Resources/);
+    expect(container.querySelector('button[aria-pressed="true"]')?.textContent).toBe('Random');
     expect(container.textContent).not.toMatch(/% chance|% depleted/);
+    expect(container.textContent).not.toMatch(/Some may begin depleted|pressure rising as settlement size grows/); // anchored: the region prints its label and its pressed Random switch above
   });
 });
 
