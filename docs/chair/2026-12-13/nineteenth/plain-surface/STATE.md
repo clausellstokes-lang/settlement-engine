@@ -140,11 +140,11 @@ Seated by the chair's message (N-100 point 7, N-101 point 1); start file `prompt
 |---|---|---|
 | 1 | the base | DONE, sent 00:06 UTC |
 | 2 | the machinery's words inside a town's content | DONE: the twenty sorts pushed `5365c8c52` (sent 00:41 UTC); the whole table by sort and place and the mixed surfaces' split (`census-mixed-split.tsv`: 6,520 of 34,234 rows printed in a town) pushed with this line |
-| 3 | the unsure rows marked APP or TOWN | DONE: all 2,087 UNSURE rows on the app's own surfaces marked (\`unsure-marks.mjs\`, \`unsure-marks.tsv\`, \`unsure-marks.md\`): APP 1,821, TOWN 265, DEV 1; LEFT UNSURE: 0 in every file. By rule 2,015 (the towns' print 62, the town's files 146, the copy keys 154, the server 141, the app's surfaces 930, read by file 582 with each file's first row read), by hand 72 |
-| 4 | one word for one thing (a proposal) | DONE: \`ONE-WORD.md\` (the owner's to see), \`one-word.mjs\`, \`one-word.tsv\`, \`one-word-counts.md\`: eight things, one word each; 451 rows would move by rule (199 of them the machinery's, which N-90 already moves) |
-| 5 | the guard, designed and measured | DONE: \`GUARD.md\`, \`guard-measure.mjs\`: no holder reds the app speaking of itself today; W1 reds 622 rows at birth (607 register rows, 235 files), 446 after the proposals; W2 holds 13 sorts at zero and 43 print sites in its register; 2 of the 9 pills red on this tree when widened |
-| 6 | what the rendered check did not reach | NOT BEGUN |
-| 7 | the close | NOT BEGUN |
+| 3 | the unsure rows marked APP or TOWN | DONE: all 2,087 UNSURE rows on the app's own surfaces marked (`unsure-marks.mjs`, `unsure-marks.tsv`, `unsure-marks.md`): APP 1,821, TOWN 265, DEV 1; LEFT UNSURE: 0 in every file. By rule 2,015 (the towns' print 62, the town's files 146, the copy keys 154, the server 141, the app's surfaces 930, read by file 582 with each file's first row read), by hand 72 |
+| 4 | one word for one thing (a proposal) | DONE: `ONE-WORD.md` (the owner's to see), `one-word.mjs`, `one-word.tsv`, `one-word-counts.md`: eight things, one word each; 451 rows would move by rule (199 of them the machinery's, which N-90 already moves) |
+| 5 | the guard, designed and measured | DONE: `GUARD.md`, `guard-measure.mjs`: no holder reds the app speaking of itself today; W1 reds 622 rows at birth (607 register rows, 235 files), 446 after the proposals; W2 holds 13 sorts at zero and 43 print sites in its register; 2 of the 9 pills red on this tree when widened |
+| 6 | what the rendered check did not reach | NOT BEGUN AS A UNIT; REACHED IN PART by unit 2's read (below); CARRIED |
+| 7 | the close | DONE, this section |
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -152,12 +152,55 @@ Seated by the chair's message (N-100 point 7, N-101 point 1); start file `prompt
   golden's raw config: the town a person meets. One of two honest readings; the cheaper to explain.
 - The view read: the owner's premium page (the fullest a person sees); the other views named NOT REACHED.
 
-## RESUME PLAN (PLAIN MEASURE 2's, live)
+## THE CLOSE (01:06 UTC on 2026-12-14)
 
-1. Read COMMON, the start file, this section, `TOWN-WORDS.md`.
-2. Rerun if the tree moved: `TW_TREE=<sha> node docs/chair/2026-12-13/nineteenth/plain-surface/town-words.mjs` (about
-   ten minutes): 525 towns, 740,137 lines of the town's content, sort C1 at 94,006 lines on `02e895319483`.
-3. Rerun unit 3's marks after a census or a town-words run: \`UM_TREE=<sha> node
-   docs/chair/2026-12-13/nineteenth/plain-surface/unsure-marks.mjs --lines <town-words out>\`: 2,087 rows, UNSURE 0
-   on \`3914dfa93\`. Its rule A5 (582 rows, read by file) is the one a builder samples first.
-4. Then the units above in order, from the first NOT DONE.
+Closed before unit 6, by the start file's rule: at about 300,000 by this seat's estimate, unit 6 (the suite's server
+and the browser, about 35,000) and the close would reach the line. Pushed: units 2 (`5365c8c52`, `3914dfa93`), 3
+(`4d0afed95`), 4 (`e84611110`), 5 (`e8c648845`) and this close. Nothing unpushed. NOTHING DROPPED.
+
+| count | figure |
+|---|---|
+| towns read as printed (unit 2) | 525 of 525, none failed |
+| lines of the town's content | 740,137 (and 88,606 of the app's own, 7,238 of chrome, set apart) |
+| sorts at zero in every town (raw key, underscore, leak, template, ...) | 13 of 36 |
+| the twenty sorts' lines | 343,320 (sort 1, a label and a colon: 94,006) |
+| the census's mixed rows printed in a town / not seen | 6,520 / 27,714 of 34,234 |
+| UNSURE rows on the app's own surfaces marked (unit 3) | 2,087: APP 1,821, TOWN 265, DEV 1; LEFT UNSURE 0 |
+| rows one word for one thing would move (unit 4) | 451 by rule (199 of them the machinery's) |
+| W1 at birth / after the proposals (unit 5) | 622 / 446 rows |
+| W2 at birth | 0 lines on 13 sorts; 43 print sites in its register |
+| pills red when widened | 2 of 9 |
+
+NOT REACHED, BY NAME, CARRIED:
+- UNIT 6 as a browser's run: a phone's width; the error states, a failed forge, the checkout's success and failure;
+  a saved settlement's page (`/settlements/:id`); the gallery with entries; the account's sub-pages; the admin as
+  staff; toasts; dialogs other than the sign-in. REACHED IN PART BY UNIT 2: the dossier's inner tabs, all 21 content
+  tabs with every toggle opened, the owner's premium page at the desk, 525 towns: the app's lines there that the
+  census lacks were classed as the town's content (one found and named: TOWN-WORDS.md sort 17).
+- Of unit 2: the PDF export (not rendered); the Faith and War and Timeline export pages (a live campaign: closed);
+  a player's view, a shared page, a free or signed-out account; the Notes group; the narrative layer's prose; the
+  dossier's header row; a town after an edit.
+- Of unit 3: rule A5 (582 rows) marks by each file's first row: the builder samples it first.
+
+SIGNED BY THE SEAT (N-96), in addition to the two above: the town-words tool's sense of "a line" (a block element; an
+inline element's edge a space only between two letters); sort F1's bound (a catalog row is not one); the one-word
+sense filters (their noise named in ONE-WORD.md); the guard's walker figures counted by file and line.
+
+FOR THE OWNER'S SIGNING: nothing signed or re-recorded. ONE-WORD.md is a proposal, his to strike. A catalog edit for
+sort 9 (the names with a slash) would move goldens and births: named, not proposed.
+
+FOR THE CHAIR'S RULING: the twenty sorts of TOWN-WORDS.md (each its cheapest cure in a line; N-104 point 5 says ruled
+at its next entry); sort 17's sentence (the Defense tab), an app sentence about the screen that the census lacks.
+
+## RESUME PLAN (a successor starts here alone)
+
+1. READ: COMMON whole (points 15 and 16); the hand-off's entries from N-104 that name this lane or a plain seat; this
+   section; TOWN-WORDS.md, ONE-WORD.md, GUARD.md, unsure-marks.md.
+2. CHECK: `CENSUS_TREE=<sha> node docs/chair/2026-12-13/nineteenth/plain-surface/census.mjs` gives 48,462 rows on this
+   lane's tip (the source is unchanged since `02e895319483`). Only if the tree moved: `TW_TREE=<sha> node
+   .../town-words.mjs` (about ten minutes; 740,137 town lines on `02e895319483`), then `unsure-marks.mjs --lines
+   <its out>` (UNSURE 0), `one-word.mjs` (451), `guard-measure.mjs` (622 / 446).
+3. UNIT 6 (about 35,000): `render-check.mjs` widened as RENDERED.md's NOT REACHED names: a phone's width (the
+   suite's phone specs set the size), the error and checkout states the suite makes, a saved settlement's page by the
+   suite's own save flow (flow-c), toasts; each unmatched line found in the source and added to the census.
+4. Then whatever the chair's ruling on the twenty sorts asks of a measure; nothing is built by a measure seat.
