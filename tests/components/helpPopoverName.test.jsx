@@ -6,7 +6,8 @@
  * Basic passes the label its field prints); when not, NOTHING about the mark moves. This file holds the second half:
  * a mark drawn without `name`, on every topic a caller draws today and on one the registry does not know, has the
  * markup it had at the base, closed and open, byte for byte (helpPopoverName.base.json, taken through this same code
- * on the base 934b5fc4d before HelpPopover changed). With `name`, only the aria-label differs from the base.
+ * on the base 934b5fc4d before HelpPopover changed). With `name`, only the aria-label differs from the base, and on a
+ * topic the registry does not know, the field's name in its one line (the label, not the raw key).
  * The first half (Basic's seven marks read "Help: " + the printed label) is in createBasicCensus.test.jsx.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
@@ -41,11 +42,14 @@ describe('HelpPopover without `name`: the markup of the base, closed and open, o
   }
 });
 
-describe('HelpPopover with `name`: only the spoken name moves', () => {
+describe('HelpPopover with `name`: only the spoken name moves (and an unknown topic names the field by it)', () => {
   for (const topic of TOPICS) {
     test(topic, () => {
       const got = draw({ topic, name: 'Printed label' });
-      const swap = (html) => html.replace(/aria-label="Help: [^"]*"/, 'aria-label="Help: Printed label"');
+      // A topic the registry does not know names the field by the label it prints, not by its raw key (PLAIN LAST 2,
+      // unit A, 2026-12-14: the Age help read "More about settlement-age").
+      const swap = (html) => html.replace(/aria-label="Help: [^"]*"/, 'aria-label="Help: Printed label"')
+        .replace(`More about <b>${topic}</b>`, 'More about <b>Printed label</b>');
       expect(got).toEqual({ closed: swap(BASE[topic].closed), open: swap(BASE[topic].open) });
       expect(got.closed).toContain('aria-label="Help: Printed label"');
     });

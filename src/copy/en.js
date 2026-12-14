@@ -842,27 +842,27 @@ export const en = Object.freeze({
     compendium: {
       tradeRoute: {
         title: 'Trade Route',
-        body: 'How goods, news, and trouble move through the settlement. Crossroads = high diversity. River = food security. Isolated = thin services, high secrets.',
+        body: 'How goods, news, and trouble move through the settlement. A crossroads brings variety, a river brings food, and an isolated place has thin services and deep secrets.',
       },
       terrain: {
         title: 'Terrain',
-        body: 'Constrains what the settlement can produce, defend, and rely on. Coastal towns import grain; mountain holds export stone. Frontier terrains bias toward militarized institutions.',
+        body: 'What the settlement can produce, defend, and rely on. Coastal towns import grain; mountain holds export stone.',
       },
       culture: {
-        title: 'Culture',
-        body: 'Names, naming patterns, institution flavor, power archetypes. Drives the prose of the place more than the math. A "germanic" town and a "south-asian" town with identical configs read very differently.',
+        title: 'Cultural tradition',
+        body: 'The people’s names, the words for institutions and offices, and the look of the place.',
       },
       monsterThreat: {
-        title: 'Monster Threat',
-        body: 'Heartland = monsters are rumor. Frontier = active patrols. Plagued = the militia is the most important institution and people lock their doors at dusk.',
+        title: 'Regional Threat',
+        body: 'In a Safe Heartland monsters are rumor; on an Active Frontier patrols are out. In an Embattled Region the militia is the most important institution and people lock their doors at dusk.',
       },
       magicLevel: {
-        title: 'Magic Level',
-        body: 'None = magic is disabled. Low = rare and limited. Medium = a moderate, everyday presence. High = broad and pervasive. The level shapes institution distribution and NPC archetypes.',
+        title: 'Magic in the World?',
+        body: 'Yes: magic shapes which institutions stand and who lives there. No: a historical settlement with no magic.',
       },
       tier: {
-        title: 'Settlement size',
-        body: 'Thorpe through Metropolis. Each size sets the institution count, NPC count, district count, and what kinds of stressors are likely. Bigger ≠ better; a thorp can carry one perfect hook better than a metropolis.',
+        title: 'Size',
+        body: 'From Thorpe to Metropolis. A larger settlement holds more institutions, more people and more districts, and meets different troubles.',
       },
     },
     // ── The Surveyor's-notes register (W-GUIDE-2, §4) ─────────────────────

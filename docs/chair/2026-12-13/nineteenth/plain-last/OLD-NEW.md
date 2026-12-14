@@ -1,4 +1,4 @@
-# PLAIN LAST 1: OLD BESIDE NEW (the owner's list; every line this seat changed, in the order a reader meets it)
+# PLAIN LAST: OLD BESIDE NEW (the owner's list; every line the two seats changed, in the order a reader meets it)
 
 Plain words, no file's name. Each row is the owner's to strike.
 
@@ -115,3 +115,17 @@ person cannot do without at that very spot (the instructions the plain lanes too
 | Preferences, "Narrate new settlements by default", its line | Pre-check the narrated prose pass on the generator. | Pre-check the narrated prose pass on the forge. |
 | an edited line's mark, its tooltip | ... An edited NPC survives an NPC reroll; ... | ... An edited NPC is kept when NPCs are regenerated; ... |
 | the research setting, when the account could not be reached | Saved on this device, but we could not reach your account just now, so your other devices still have the old setting. ... | Saved on this device, but your account could not be reached, so your other devices still have the old setting. ... |
+
+## PLAIN LAST 2, UNIT A: THE HELPS ON THE PAGE THAT MAKES A SETTLEMENT (the "?" beside each field)
+
+| field | old title | new title | old text | new text |
+|---|---|---|---|---|
+| Size | Settlement size | Size | Thorpe through Metropolis. Each size sets the institution count, NPC count, district count, and what kinds of stressors are likely. Bigger ≠ better; a thorp can carry one perfect hook better than a metropolis. | From Thorpe to Metropolis. A larger settlement holds more institutions, more people and more districts, and meets different troubles. |
+| Trade Route | Trade Route | (same) | How goods, news, and trouble move through the settlement. Crossroads = high diversity. River = food security. Isolated = thin services, high secrets. | How goods, news, and trouble move through the settlement. A crossroads brings variety, a river brings food, and an isolated place has thin services and deep secrets. |
+| Terrain | Terrain | (same) | Constrains what the settlement can produce, defend, and rely on. Coastal towns import grain; mountain holds export stone. Frontier terrains bias toward militarized institutions. | What the settlement can produce, defend, and rely on. Coastal towns import grain; mountain holds export stone. |
+| Cultural tradition | Culture | Cultural tradition | Names, naming patterns, institution flavor, power archetypes. Drives the prose of the place more than the math. A "germanic" town and a "south-asian" town with identical configs read very differently. | The people’s names, the words for institutions and offices, and the look of the place. |
+| Age | (none) | (none) | More about settlement-age in the Compendium. | More about Age in the Compendium. |
+| Regional Threat | Monster Threat | Regional Threat | Heartland = monsters are rumor. Frontier = active patrols. Plagued = the militia is the most important institution and people lock their doors at dusk. | In a Safe Heartland monsters are rumor; on an Active Frontier patrols are out. In an Embattled Region the militia is the most important institution and people lock their doors at dusk. |
+| Magic in the World? | Magic Level | Magic in the World? | None = magic is disabled. Low = rare and limited. Medium = a moderate, everyday presence. High = broad and pervasive. The level shapes institution distribution and NPC archetypes. | Yes: magic shapes which institutions stand and who lives there. No: a historical settlement with no magic. |
+
+The "?" of each is also spoken by its new title where no other name is handed ("Help: Size").

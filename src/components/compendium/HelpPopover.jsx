@@ -137,7 +137,7 @@ export default function HelpPopover({ topic, label = 'Help', name }) {
           ) : (
             <>
               <div style={{ color: INK }}>
-                More about <b>{topic}</b> in the Compendium.
+                More about <b>{name || topic}</b> in the Compendium.
               </div>
               <a
                 href="/compendium"

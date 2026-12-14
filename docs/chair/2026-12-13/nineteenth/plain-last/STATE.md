@@ -1,4 +1,85 @@
-# PLAIN LAST 1: STATE (kept current at every push)
+# PLAIN LAST: STATE (kept current at every push)
+
+## PLAIN LAST 2 (the successor by pointer; this part is newer than everything below it)
+
+Seated 10:40 UTC on 2026-12-14 by the nineteenth chair (`session_01FbPLbd8Yzbwhf42pzargjB`). Start file
+`docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-LAST-2.txt` on the record at `8295c52cab58`, sha256
+`1fe4a5c1...6a09`, matched. Base: the lane's tip `7f5cda600c181d44a3320a8e22914be812404313` (PLAIN LAST 1's close), read
+by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
+
+| unit | what | state |
+|---|---|---|
+| 1 | THE BASE | DONE 10:44 UTC: `npm ci` 0; the three push gates 0 (types 167 of 167, strict 1113 of 1113, lint 0 errors 40 warnings, the base's) |
+| A | THE HELPS OF THE PAGE THAT MAKES A SETTLEMENT (the first screens' rows 3, 4, 11) | BUILT (this push) |
+| B | THE WORDS THE FIRST SCREENS' READER FOUND (rows 6, 7, 10, 13; and rows 18 to 21 by the seating message) | NEXT |
+| C | THE GUIDE'S OWN REWRITE, by sections | OWED |
+
+### UNIT A: THE HELPS (words; red first released, N-96 (c); the baseline's one taking signed by the chair, N-135 2 (e))
+
+- READ AGAINST ITS CONTROL, EACH: six helps (`guidance.compendium.*` in `src/copy/en.js`), worn by `ConfigurationPanel.jsx`'s
+  `Lbl topic`. Titles now the control's label letter for letter ("Size", "Trade Route", "Terrain", "Cultural tradition",
+  "Regional Threat", "Magic in the World?"); each body two sentences at most; no option the control does not offer (the
+  threat's "Plagued" and the magic's four levels gone; no "frontier" terrain); no raw key, no "=" or "≠". The words are
+  the chair's for Size, Cultural tradition and Magic, the draft's for Trade Route, Terrain and Regional Threat (OLD-NEW).
+- AGE: its "?" is a topic the registry does not know, so it printed "More about settlement-age in the Compendium." (a raw
+  key). The cheaper honest cure (N-96 (b)): the one line names the field by the label it prints ("More about Age in the
+  Compendium."), `name || topic` in `HelpPopover.jsx`. Drawn without a name (the baseline's arm) nothing moves.
+- THE CASE: `tests/copy/sectionHelp.test.js`, one case more: for each `<Lbl topic="x">Label</Lbl>` of the panel whose help
+  the registry knows, the title equals the label, the body holds two sentences at most, no quoted raw key and no "=" or
+  "≠"; anti-vacuity, six read. RED on the base's helps (five of six wrong: four titles, five bodies over two sentences,
+  four with a sign or a raw key); GREEN after.
+- THE BASELINE `tests/components/helpPopoverName.base.json`, TAKEN ONCE (signed by the chair, N-135 2 (e)), through the
+  test's own draw code (a scratch test, never committed, deleted after): 10 lines moved of 16, the six helps' "open" and
+  the "closed" of the four whose title changed (the mark is spoken by its title when no name is handed). Each moved line
+  compared by script with the title, the text and the spoken title masked: EQUAL. Age and the unknown topic: byte-equal.
+  Nothing else moved.
+- HOLDERS BY NAME (18 files: the pills, the baseline's test, the guard `appVoice.walker`, `copyKeyResolution.walker`,
+  `guidanceOrigin.walker`, `createBasicCensus`, `createFormFrame`, `magicOneAnswer`, `layeredConfigurationPanel`, the
+  Compendium's threat, world inputs, faith and power extras, `copyCorruption`, `vocabularyTotality.walker`,
+  `safetySeverity`, `voiceMechanics`, `styleLaw.walker`): green but the base's three by name and body (`voiceMechanics` 2,
+  the two sample files' JSX debt; `styleLaw.walker` 1, the two dead allowances of `the-engine`). No import under `src`
+  moved.
+
+### SIGNED BY THE SEAT (N-96), PLAIN LAST 2
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/helpPopoverName.test.jsx` | the "with `name`" arm swaps only the spoken name | it also swaps the unknown topic's one line, `More about <b>{topic}</b>` to the handed name | unit A: Age's raw key cured (a reading, N-96 (b)); the "without `name`" arm and the base file's two unknown topics unchanged |
+| (a reading, N-96 (b)) | "Age, where its help names the reference by a raw key: the reference is named as the app prints it, or the clause goes" | the raw key is the field's; the line names the field by its printed label, the Compendium as the app prints it | the cheaper cure; the base file's unknown-topic lines stay byte-equal |
+
+### FOR THE JOINER, PLAIN LAST 2
+
+| file | hunk |
+|---|---|
+| `src/copy/en.js` | the six helps (unit A) |
+| `src/components/compendium/HelpPopover.jsx` | one line: the unknown topic names the field (unit A) |
+| `tests/copy/sectionHelp.test.js` | one case (unit A) |
+| `tests/components/helpPopoverName.test.jsx`, `tests/components/helpPopoverName.base.json` | the arm's swap; the baseline's one taking (unit A) |
+
+STORED PICTURES THAT MAY RED (none run, none taken): any picture of the page that makes a settlement with a "?" opened.
+
+### RESUME PLAN, PLAIN LAST 2 (for a successor on another account, from this file alone)
+
+1. A full clone; `npm ci`; read COMMON (`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the record
+   `lane/chair-2026-11-08`), `prompts/START-PLAIN-LAST-2.txt` there with what it takes by pointer from
+   `START-PLAIN-LAST-1.txt`, the chair's entries from N-133 on that name PLAIN LAST or this lane, this file and OLD-NEW.md.
+2. The lane's tip is the base; its reds are the three named under unit A.
+3. Unit A is built. NEXT, UNIT B, one commit, each row read in `src` by your own search: row 6 "from hamlet to
+   metropolis" to "from thorpe to metropolis" everywhere the app prints it (the copy and the look's sample data); row 7
+   the landing's "Narrate" refusal body "Forge a settlement first."; row 10 the landing's "the engine" to "the
+   simulator" and its register row out (`tests/lint/appVoice.register.json`, the walker's CEILING and CEILING_LINES fall
+   by one); row 13 the create page's note "Without an account, settlements are capped at town size." with the link "Sign
+   in" as its action; rows 18 to 21 by the chair's seating message to PLAIN LAST 2: the Session Ledger's "Canonize ..."
+   line names the first act that reader can take (no account: sign in; unsaved: save; saved: canonize) or shows only
+   where true; the Outlook "Judged at the first survey."; Magic's "ENVELOPE" a plain label ("Access and law"); AI Notes
+   "Woven into AI narration as campaign flavor, so it may appear in generated prose; settlement facts win where they
+   conflict. You confirm it before each AI run, and DM Notes are never included."
+4. THEN UNIT C, the Guide by sections, the first first (PLAIN LAST 1's start file, unit 5 (a) to (f)); each Guide line
+   the register holds leaves as it is rewritten, the ceilings falling by the same.
+5. NOT YOURS UNTIL THE CHAIR'S WORD: the seven sentences on what a share shows, hides or copies.
+
+## PLAIN LAST 1 (history: the predecessor's state at its close, `7f5cda600c18`)
+
 
 The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbwhf42pzargjB`). Start file:
 `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-LAST-1.txt` on the record (`lane/chair-2026-11-08` at
