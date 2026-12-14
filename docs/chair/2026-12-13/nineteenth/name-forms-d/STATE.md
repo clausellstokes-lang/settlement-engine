@@ -228,7 +228,7 @@ famous whole name and a name under four letters from standing alone (N-19 point 
 - NAMED, NOT BUILT: the noble house's seat reads as no family (the shared "of" is a place); a culture's own reading of "of"
   needs a reader that knows the culture, which the one reader of the string does not.
 
-## RESUME PLAN (NAME FORMS D 1's, current: a successor starts here alone)
+## RESUME PLAN (NAME FORMS D 1's; SUPERSEDED by NAME FORMS D 2's at the end of this file)
 
 Read COMMON, the start file D-1 and what it names, this STATE, and every entry of the record newer than N-140 that names this
 seat or lane. Scratch is lost: `npm ci`; run tests by name through `sh scripts/gate-tail.sh`.
@@ -250,3 +250,64 @@ seat or lane. Scratch is lost: `npm ci`; run tests by name through `sh scripts/g
    with the two questions unit 3 names open on the record. NOTHING MORE IS THIS LANE'S UNTIL THE CHAIR RULES THE ROWS.
 3. FOR THE CHAIR: the rows of unit 1 to be read and ruled; the named-not-built (the seven royal houses and SA6, ruled in N-142;
    "wife of" and the seat read as no family). NOT THIS LANE'S: every other culture's row.
+
+# NAME FORMS D 2
+
+A builder seat of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe), seated at about 16:40 UTC on 2026-12-14, session
+`session_01ACmDYZz71GdTU1S1HZ41tQ`. The lane read by name at `95a76716332e9f097b93ae5c144905fd3680c70f`, equal to the checkout.
+Start file `docs/chair/2026-12-14/twentieth/prompts/START-NAME-FORMS-D-2.txt` on the record at `9e6eaec10921`, its sha256
+`200e1ac9...2f99` matched. Read: COMMON-TWENTIETH whole, START-D-2, START-D-1, this STATE, T-1, T-2 (point 8 whole), N-19 point
+8, N-34 point 3, N-35 point 1 (b), N-125 points 1 and 4, N-132, N-137 point 3, N-143 point 6, NAME FORMS MEASURE 3's
+Mesoamerican section, the research's Nahua rows (`nahua.tsv`, `nahua.md`) and the second reader's verdicts (`CHECK-nahua.tsv`).
+
+## UNIT 1, THE BASE (16:48 UTC)
+
+`npm ci` passed; the three push gates pass at the tip (exit 0; the lint 0 errors, 40 warnings). The base figures are NAME FORMS
+D 1's close's (N-96 (d)).
+
+## UNIT 2, THE TEN HELD REDS OF THE SOUTH-ASIAN-INSPIRED ROW (two commits, one a kind)
+
+The five files run by name at the tip (15 red) and at `aea99e6b2`, the tip before the wiring came back (5 red, the base's): the
+ten new reds are D 1's table, each resting on a South-Asian-inspired born name. After unit 2: 5 red in these files, the same 5
+as at `aea99e6b2` (the Latin-inspired row's, the other builder's).
+
+| file | case | the cure |
+|---|---|---|
+| `faceHonorificsHolder` | KT1 KEEP r2r-hamlet-43 | the same card by id (`npc_village_headman`): "Indira Chatterjee", "Mukhiya Indira Chatterjee" to "Yashodhadevi from Aryagiri", "Mukhiya Yashodhadevi from Aryagiri" |
+| `bar2People2Trade` | KEEP r2r-hamlet-33 | the pair's LINE moved (it is drawn by the names), so the row is RE-PICKED as the file re-picked r2r-town-95: the lowest r2r-hamlet whose rival pair draws the shared past's line, r2r-hamlet-47 (47, 54, 56 of 0 to 59): "Amandus son of Zoilus and Secunda trained together and have competed ever since." |
+| `councilSeatsOfTheKind` | D-4 (b), Aryakudi | the same three seats by id (`npc_citadel`, `npc_town_granary`, `npc_town_watch`): "Priya Basu", "Manish Patil", "Shanti Mukhopadhyay" to "Girijadevi daughter of Lakshmana", "Chandrasekhar son of Nagendra", "Malavikadevi daughter of Anangapala" |
+| `personRenameHeldForms` | K12-S2 V dp-village-99 and the four K12-S4 rows | the same card by id (`npc_healer_divine_1st_level`): "Tukaram Kapoor" to "Dev son of Prithvi"; each premise holds at the tip |
+| `personRenameReachesSentences` | K12, V dp-village-99, the measured case | the town AS SAVED BEFORE THE ROW (`savedBeforeSouthAsianV99`), in the form N-137 point 3 (a) signed for `savedBeforeNorseM98`: the two Pradeep Kapurs' names and the healer's keyed goal restored by id; NO BORN CARRIER: no plan-V village of 0 to 199 at the tip holds two people of one base with a goal keyed by id to one naming the bare base |
+| `personRenameReachesSentences` | K12-S1, the class's count | 36 to 44 (N-96 (a)): dp-village-99's two former namesakes, now "Gopal from Padmaagam" and "Mohan son of Ravi", carry no bracket and join the class, four shapes each; the class's assertion unchanged and green |
+
+THE PROBE OF BIRTHS (scratch, never committed): a vitest config that `mergeConfig`s the tree's `vite.config.js` by path
+(importing `vite` from the tree's `node_modules` by path), `test.dir` the probe's folder, `setupFiles: []`; the probe imports the
+tree (or a base worktree) by a root path from an environment variable and writes the births it is asked for to a file.
+
+## SIGNED BY THE SEAT (N-96) (NAME FORMS D 2)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `faceHonorificsHolder.test.js` | r2r-hamlet-43 "Indira Chatterjee" | "Yashodhadevi from Aryagiri" | the same card by id, renamed by the row; the line otherwise unchanged (N-96 (a)) |
+| `councilSeatsOfTheKind.test.js` | Aryakudi's three seats | the same seats' new names | the same cards by id (N-96 (a)) |
+| `personRenameHeldForms.test.js` | "Tukaram Kapoor" | "Dev son of Prithvi" | the same card by id (N-96 (a)) |
+| `personRenameReachesSentences.test.js` | 36 renames | 44 | a count's pin moved by exactly the two people the row adds to the class, each named (N-96 (a)) |
+| `bar2People2Trade.test.js` | KEEP r2r-hamlet-33 | KEEP r2r-hamlet-47 | the line moved with the names; the file's own re-pick rule, the cheaper of two honest readings (N-96 (b)) |
+| `personRenameReachesSentences.test.js` | the measured case on the born V99 | V99 as saved before the row | N-137 point 3 (a)'s form, as the start file rules it; no born carrier found |
+
+## FOR THE ONE WHO MERGES (NAME FORMS D 2's additions)
+
+- TESTS OUTSIDE THIS LANE'S OWN FILES, each a hunk of one or a few lines: `tests/data/faceHonorificsHolder.test.js` (one KEEP row),
+  `tests/generators/bar2People2Trade.test.js` (one KEEP row), `tests/generators/people/councilSeatsOfTheKind.test.js` (one
+  expect), `tests/store/personRenameHeldForms.test.js` (the name in the five V dp-village-99 cases and one comment),
+  `tests/domain/personRenameReachesSentences.test.js` (the function `savedBeforeSouthAsianV99` before `beforeAll`, one birth
+  line `born.V99S`, the measured case reading it, the count 36 to 44). A lane that moves these births again re-aims these lines.
+
+## RESUME PLAN (NAME FORMS D 2's, current: a successor on another account starts here alone)
+
+Read COMMON-TWENTIETH, START-NAME-FORMS-D-2 and what it names, this STATE whole, and every entry of the chair's file newer than
+T-2 that names this seat or lane. Scratch is lost: `npm ci`; tests by name through `sh scripts/gate-tail.sh`; the probe as above.
+1. DONE AND PUSHED: unit 1 (the base) and unit 2 (the ten held reds).
+2. NEXT, START-D-2 point 3: THE MEASURE BY MESSAGE (T-2 point 8 (e)), before any wiring; then go on without waiting.
+3. THEN point 4 (the data sorted again: everyone's, the high-born's, what leaves, "Yaocihuatl" searched once, the declared "-tzin"
+   forms) and point 5 (the row wired), then the close (point 6).
