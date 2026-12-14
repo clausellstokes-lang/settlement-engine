@@ -106,3 +106,22 @@ where fewer moved):
 | Gankhuuiin (town) | the card (your note) | Rookery | Message loft |
 | Keshigcaravansarai (village) | where it is heard | Picked up at the druid Circle, from a candle-seller. | Picked up at the grove Circle, from a candle-seller. |
 | Saraishari (metropolis) | where it is heard | Told at the international trade center by a hawker. | Told at the foreign merchants' hall by a hawker. |
+
+## 2. A RUMOR NO LONGER NAMES A HOUSE THAT IS GONE
+
+When the living world ruins, abandons or closes a house, the house stays in the town's record, marked. Before, a rumor
+could still be told at that house or name it as a front or a den. Now a rumor names only houses that stand; the town
+still holds the same number of rumors, drawn from what stands. A new town has no ruined house, so in every one of the
+384 new towns above, not one word of any rumor moved. Tried by ruining every house a town's rumors named: before, every
+one of the 2,688 rumors still named a ruined house; now none does.
+
+## 3. A PERSON'S CARD AND THE POWERS: NOTHING MOVED
+
+The one place a card reads which powers a town's tension names was measured: it reads the tension's own list of the
+powers it names, and already only those that stand on the town's roster. Nothing a card says changes. A bookkeeping
+question about it is with the chair.
+
+## 4. NOT YET DONE: "THE MERCHANT GUILDS HAS FRIENDS HERE"
+
+A few of a person's lines put a single verb after a power's name, so a plural name reads wrong ("The Merchant Guilds
+has friends here"). They are counted and re-worded by the next seat; no line has changed yet.

@@ -1008,3 +1008,99 @@ entry that seats this seat; none newer).
   green; the edge guard red by merge 24's three edges alone (each rumor file imports `institutionRoster.js`, a leaf the
   graph already held: no new edge); the anchors walker's rumor rows are the join's cures' builder's (`rumorWords.test.js`'s
   one row moved from line 67 to 74 by this seat's arm of unit 3, the same assertion).
+
+## UNIT 5: THE CARDS' ONE OLD READ OF THE POWERS: MEASURED, A STOP (written 07:56 UTC)
+
+- WHAT `src/domain/voices/cardsOf.js:420` READS: `t.factions` of a tension of `history.currentTensions`, the tension's
+  own list of the powers it names (the history's writer; `factionRename.js` keeps it as "the tension PARTY roster"),
+  then `.filter((f) => rosterNames.has(f))` against the powers' roster (`strata.roster`, `derivePowerStrata`). IT READS
+  NO RETIRED FIELD AND NOT THE NPC GROUPING: the walker flags it because its receiver `t` is not the powers.
+- WHAT THE WALKER'S OWN HEAD NOTE NAMES: for the powers, `powerStructure.factions` and its aliases (`POWERS_RECEIVER`);
+  for a read of ANOTHER SHAPE "(a tension's names, ...)", a reviewed row of `OTHER_SHAPES`, "never a silent one". The
+  walker's core ALREADY HOLDS THIS SITE'S ROW: `'src/domain/voices/cardsOf.js:419': 'a tension\'s faction names'`
+  (`tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs:81`). THE READ MOVED FROM 419 TO 420 at RUMORS 1's unit
+  4 (`8f7a798314`, merge 21), the read itself unchanged; it stands at 420 at the join's tip too.
+- SO THE MEASURE REFUTES THE START FILE'S PREMISE ("it reads the powers by the old field, with no row"): A KEPT STOP
+  (COMMON point 16, kept 8). SENT TO THE CHAIR BY MESSAGE. NOTHING BUILT. The cheapest honest move, for the chair's word:
+  the row's key re-aimed 419 to 420 (the form N-96 (a) releases for a line read unchanged); no card moves, since no
+  read changes. The walker's other row, `applyDensityLaw.js:550 factionAffiliation`, is merge 16's.
+
+## UNIT 6: NOT BEGUN (the line)
+
+The seat's estimate at unit 5's close stands near 255,000 of its 300,000: unit 6 would cross the line, so the seat closes
+first and names it in the RESUME PLAN. A first grep (not the count) finds about 25 rows of
+`people-voices/P1-person-lines.tsv` with a power's, a house's or a place's slot before a short verb, and none in the
+place, hearth, rumor or whisper tables.
+
+## SIGNED BY THE SEAT (N-96), PEOPLE VOICES 5
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/domain/rumors/rumorWords.test.js` (U3) | the town's-own arm read a house's noun with no record | `institutionSentenceNoun(i.name, s)` | a test that pins what a rumor names, re-aimed to the door's noun the unit prints (red otherwise on `rw-town-1`'s "forum") |
+| `tests/domain/rumors/rumorWords.test.js` (U3) | | one arm, a Latin-inspired town born apart (`pv5-latin-town-0`) | the test's form (N-96 (b)): beside the callers' scan, which is by file, an arm that holds the guarantee itself |
+| `townRumors.js` (U4) | | the limits over the whole roster; what a rumor names from the live roster | the cheaper of two honest readings (N-96 (b)): a ruined kindless house of crime keeps its people excluded |
+| `tests/lint/ruinFilterRoster.walker.test.js` (U4) | readers 121 | 122 | one row named: `townRumors.js`, COMPLIANT; `rumorWords.js` no longer reads the raw roster |
+
+## FOR THE OWNER'S SIGNING (PEOPLE VOICES 5)
+
+- NO NEW TUNING VALUE, no size, no golden. RE-WORDED VISIBLE LINES: none written by this seat; unit 3 changes how a house
+  prints in a rumor (the door's word), 231 printed lines over 384 births, ten a culture in `LINES-5.md`.
+
+## FOR THE JOINER (PEOPLE VOICES 5)
+
+- FILES THIS SEAT CHANGED after `b9c598414bd5` (PEOPLE VOICES 4's close, merge 28): the merge `ff34b2c90c59` (the join at
+  `1794a457beb1`, no conflict); `src/domain/rumors/rumorWords.js`, `src/domain/rumors/townRumors.js`,
+  `tests/domain/rumors/rumorWords.test.js`, `tests/domain/rumors/townRumors.test.js`,
+  `tests/lint/ruinFilterRoster.walker.test.js` (the readers' pin 122: at the join today 123 readers stand against 121, the
+  rumors' two; with this lane, 122), this STATE and `LINES-5.md`. NO GENERATED FILE CHANGED; no import edge added.
+- REDS BY NAME AT THIS TIP, each classed in unit 2 or after: the base's (`voicePlan.test.js` the liar 1;
+  `presumedThings.walker` ARM 2 1; `tuningRegister.walker` 6); the join's own (`ui/peopleRollProves` 5; the edge guard 2,
+  merge 24's three edges; the anchors walker and TOTALITY as the join's STATE classes them, the rumors' test files' rows
+  the join's cures' builder's); `houseNameCallers.scan` 1 by the six proving files (NAMES ROWS BUILD 7's);
+  `noLegacyFactionReaders.walker` 2 (`cardsOf.js:420`, unit 5's STOP; `applyDensityLaw.js:550`, merge 16's).
+- NO BIRTH MOVES; nothing stored; no reader's page gains a rumor or a quote.
+
+## NAMED, NOT BUILT (PEOPLE VOICES 5)
+
+- A house's sentence noun lowers only its first letter, so a rumor prints "the druid Circle" (before) and "the grove
+  Circle" (now) with a capital in the sentence: `institutionSentenceNoun.js`, the display's, not this lane's.
+- The power's name before a singular verb: unit 6, named in the RESUME PLAN.
+
+## RESUME PLAN (PEOPLE VOICES 5)
+
+A successor on any account starts from this file alone. Read `COMMON-NINETEENTH.md` whole on the record
+(`lane/chair-2026-11-08`), `prompts/START-PEOPLE-VOICES-5.txt` there (the units' words), and the chair's entries in
+`CHAIR-HANDOFF-NINETEENTH.md` newer than N-123 that name this seat or lane. UNITS 1 TO 4 ARE BUILT (above, with their
+shas). WHAT IS LEFT:
+1. UNIT 5, ON THE CHAIR'S WORD ONLY (a kept stop, sent at the close). If the chair signs the re-key: in
+   `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs`, the key `'src/domain/voices/cardsOf.js:419'` becomes
+   `:420`, its reason unchanged, with a short note of the move by RUMORS 1's unit 4; run `lint/noLegacyFactionReaders.walker`
+   by name (red then by `applyDensityLaw.js:550` alone, merge 16's); no card moves, so the proof is the voices' 14 files
+   by name equal to the base. If the chair rules otherwise, build what it rules.
+2. UNIT 6, A POWER'S NAME AGREES WITH ITS VERB, as the start file words it, whole: count every line of the five tables
+   (`people-voices/P1-person-lines.tsv`, `people-voices-2/P2-place-lines.tsv`, `people-voices-2/P2-hearth-lines.tsv`,
+   `rumors/R1-rumor-lines.tsv`, `rumors/R2-whisper-lines.tsv`) in which a verb or a pronoun agrees in number with a slot
+   that holds a power's, a house's or a people's name; re-word each so nothing agrees with the slot, meaning and
+   disposition kept; through the tables and their generators (`node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`;
+   `node scripts/gen-rumor-lines.mjs`; then `node scripts/stable-pick-ids-door.mjs --write`), never by hand; ONE TEST with
+   one plant in `tests/data/voicesLines.test.js` (no line of the pools holds such a slot before a verb of a short named
+   list); old beside new, every line, in `LINES-5.md` (its part 4 says it is not yet done: replace it).
+3. UNIT 7, THE CLOSE: `LINES-5.md` whole; this section's lists brought current; the close line `PEOPLE VOICES 5 BUILT
+   <sha>` or a successor's own.
+HOW TO RUN: the 32 files of PEOPLE VOICES 4's RESUME PLAN by name, with `domain/display/houseNameCallers.scan`,
+`lint/ruinFilterRoster.walker`, `lint/noLegacyFactionReaders.walker` and `architecture/engineCoreLazyEdge` (before any push
+that changes an import under `src`; add no edge); the reds above are this tip's base. THE FIELD SCRIPT (scratch, lost with
+the container): births `generateSettlementPipeline(birthConfig({ settType, culture }), null, { seed, customContent: {} })`
+after `loadGenerationLawPayloads()`, seeds `pv5-<culture>-<tier>-<0..7>` over the twelve cultures and village to
+metropolis, then `townRumorWordsOf` before and after. Push only by `git push origin
+HEAD:refs/heads/lane/people-voices-2-2026-12-14`, never an equal head, no pull request.
+
+## LOG (PEOPLE VOICES 5) (UTC, from `date -u`)
+
+- 06:59 seated; the lane read by name at `b9c598414bd5`, equal; COMMON, the start file (sha256 matched), the pointed
+  paragraphs and the named entries read.
+- 07:12 U1 the base (`d01acaef66`); the first message sent.
+- 07:14 the join read by name; U2 the merge (`ff34b2c90c59`), STATE pushed at `6bfcf95c9c`; one line sent.
+- 07:41 U3 (`ae41a6f462`); one line sent.
+- 07:51 U4, its measure (`cf574261eb`) and its cure (`ae86c5654f`); one line sent.
+- 07:56 U5 measured: a stop. The close at the line, this section; the stop sent with the close.
