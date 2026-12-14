@@ -9846,3 +9846,89 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     ROWS BUILD 7; PEOPLE VOICES 5; PLAIN REST 3; SITE-DEFECTS J; JOIN CURES 6, closing at its line. SEATED WHEN THIS
     ENTRY STANDS: NAMES RESEARCH 1 (the tenth), and JOIN CURES 7 at its predecessor's close. NEXT TO BRIEF: the
     pairing's builder; a second words seat.
+
+- **N-122 THE BUILT APP BOOTS ON THE FIRST PAGE'S LANE AND ITS CURE IS NAMED TO THE JOINER FIRST; THE JOINER, THE
+  PLAIN SURFACE'S BUILDER AND THE SITE'S DEFECTS' BUILDER CLOSED; ONE READER OF A NAME RULED; THREE SEATS BRIEFED
+  (written 07:30 UTC on 2026-12-14).**
+  - 1. THE BOOT. FIRST PAINT 2's unit 2 measured the join as merged: the boot fails by three edges out of the first
+    page's own code, and by nothing else. Its unit 3, THE CURE, `cf034bf9578fb070c9d59b24763431e393ced45a`, is READ BY
+    THE CHAIR line by line: placement only, three rows on one line of the build's lazy list and a note at the file's
+    foot; no source line moved and no file of the house names' lane is touched. By its report the built app boots in
+    all three modes, the chunk graph is acyclic, the edge guard is 3 of 3, and the first page is 8 chunks at 1,307,589
+    raw. IT STANDS. It is NAMED TO THE JOINER AS MERGE 29, by its sha, ahead of the seat's close, because the boot is
+    the most important open fault of the join; the joiner proves the boot on the joined tree after that merge. Unit 4,
+    the proof, runs on.
+  - 2. THE JOIN. FIFTH JOIN 6 made merges 26 (the plain surface's lane), 27 (the house names' rows) and 28 (the
+    voices' lane at `b9c598414bd588ccf971d1e912091a596350a0bc`: no conflict; in the one file both sides change, the
+    lean and merge 24's union both stand) and CLOSED AT ITS LINE: `FIFTH JOIN 6 MERGED
+    388a09122bca7529661a89b969fe6025c466df67`. NO MERGE AFTER 24 ADDED AN EDGE (the guard run by name after 25, 27 and
+    28: the same three each time). Cured by merge 28: `presumedThings` ARM 1 and the anchors' three bond rows. HELD
+    FOR THE ONE SIGNING, more: the moved digest of `stablePickIds.baseline.json`; the tuning register's row for the
+    voices; the two phone-floor figures merge 26 moved. The reds merges 26 and 27 brought are classed by the join's
+    cures' builder. FIFTH JOIN 7 is BRIEFED (`prompts/START-FIFTH-JOIN-7.txt`), by pointer, and seated once this entry
+    stands, with merge 29 (point 1) and merge 30 (the join's cures' lane at
+    `4f66941325fe32c787bfeb76715cb19d8706a0f7`) named; the plain surface's, the site's defects' and the dossier's
+    plain lanes follow by message as the chair reads each close.
+  - 3. THE JOIN'S CURES. JOIN CURES 6 CLOSED: `JOIN CURES 6 BUILT 4f66941325fe32c787bfeb76715cb19d8706a0f7`. ROW F,
+    READ WHOLE BY THE CHAIR: a picked name that holds a dot is stored whole; a target's label drops what stands before
+    the first dot only where that is one of the nine kinds a target bears; 164 distinct targets of 43 test files yield
+    today's label; one plant; all 525 digests equal. IT STANDS. JOIN CURES 7 was SEATED at 07:15 UTC on 2026-12-14
+    (`session_01FbPLbd4xwqnZBpscG4L8Cr`); the one `proseNumerics` row of merge 26 is now its own, by message.
+  - 4. THE NAME FORMS. (a) Unit 2: the lane met the join at merge 24, the three packet members added as signed. (b)
+    SIGNED BY THE CHAIR (07:14 UTC): in `nameHeldThroughAssembly`, part A5's pinned line of the town's name's mint is
+    re-aimed, letter for letter, to the line as the lane's own unit wrote it; nothing else of A5 moves; A1 is the
+    golden, held for the one signing. (c) UNIT 3's STOP, RULED (07:27 UTC). Measured over 60 births: of the readers of
+    a whole name the join brought, ONE DID NOT HOLD. The voices' reader of a family took a name's last word, so a mark
+    of a generation, or a ruler's number, read as a family: 51 of 1,745 cards, and 39 pairs of strangers joined as kin
+    (before the new forms: none). The quotes and bylines, the rumors and the maker's fold, and the houses' door HOLD.
+    RULED: (i) the cure is the name forms' builder's, on its own lane, in the one function `familyNameOf` of
+    `src/domain/voices/roots.js` and nothing else of that file: SIGNED BY THE CHAIR as a file two lanes write, since
+    the reader it needs lives on that lane alone; the voices' builder is told to leave that function; (ii) WHAT A
+    FAMILY IS, read through the one reader of a name's parts: the qualifier, the mark and the number are set aside; a
+    house's form gives its second part; a second part with no particle gives its last word, as today; A SECOND PART
+    OPENED BY A PARTICLE OF A PLACE OR OF A BYNAME IS NO FAMILY; a father's form gives its second part until the
+    lane's unit on kin rules it; (iii) red first and one plant; a name of today's shape reads as before, and a voices'
+    digest that moves for one is a stop; (iv) NAMED, NOT BUILT: a bare byname shared by strangers still reads as kin,
+    as a shared surname does today.
+  - 5. THE PLAIN SURFACE. PLAIN REST 3 CLOSED: `PLAIN REST 3 BUILT a776e52e897c5abe6a0e66d97883bee621f3a802`. (a) Unit
+    3, read: the free card's "Generate any size" is "Forge any size"; the comparison's head is "Settlements"; the
+    Surveyor's card says "a set price"; the page after a payment loses two reassurances, and its "We hit a temporary
+    snag confirming the payment." is "The payment could not be confirmed yet.". THEY STAND. (b) Unit 4, the
+    Compendium's operations, 158, all open to every visitor: 27 BUILT (the machinery's names out, the seed no one is
+    shown out, the old verb out), 51 STAND, and 80 ARE OF THE FOUR SHUT DOORS, untouched. RULED, the owner's to
+    strike: WHILE A DOOR IS SHUT ITS OPERATIONS DO NOT PRINT IN THE COMPENDIUM, on the Operations tab and in the A to
+    Z alike; they come back with the door, by the one record the doors read; their words are made plain when a door
+    opens, and not before. It is the last plain seat's to build. (c) SIGNED BY THE SEAT: three pins re-aimed to the
+    two ruled sentences of the pricing answer and the Privacy page. (d) Left for the last plain seat: the page after a
+    payment's heading that speaks with the app's "we" and two sentences beside it; one dead line of the sign-in's
+    copy. The seven sentences on what a share shows wait on the veil, as ruled.
+  - 6. THE SITE'S DEFECTS. SITE-DEFECTS J CLOSED: `SITE-DEFECTS J BUILT 6d8fb957934fb75ff7ac2ee1eb10aac05c2b6cd9`,
+    read by the chair from its account. On a phone the Surveyor's tab meets no page's control (0 of 210 readings); the
+    phone draft's panel shut by Escape keeps the keyboard's place; a plot hook's mark no longer prints as its code
+    (six stray characters before every hook); AND A FALSE PRICE IS GONE: the card under an unnarrated settlement's
+    title said a narration costs 1 where it costs 5, and now states no price it is not handed. THEY STAND. NAMED, NOT
+    BUILT, beyond the bar: the lane's owed plants; one upkeep line whose words are on no record; three small things of
+    focus and corners. No successor is seated for this lane.
+  - 7. THE NAMES' RESEARCH. NAMES RESEARCH 1 was SEATED at 07:15 UTC on 2026-12-14
+    (`session_01FbPLbbJ3SmnUuLCoxWipEq`) and has pushed its first two peoples (`82f9c37f1231`). (a) Of the fifteen
+    marked Norse women's entries ONE STANDS as an ordinary woman's name of the age; thirteen leave. (b) A MARK OF THE
+    COUNT, READ AGAIN: the count was distinct by spelling; read by the name, several pairs are one name, and some
+    entries it held clean are the poems' or the tales' women. The true shortfalls are somewhat larger (the Norse
+    women's about 16, not 11). The seat sizes each fill by the name, with one in ten over: SIGNED BY THE SEAT, IT
+    STANDS. (c) "SEEN" there means a search showed the name in a scholar's list or account drawn from the work named;
+    no work itself was opened; each report says so. IT STANDS AS WORDED. (d) NAMES RESEARCH 2 is BRIEFED
+    (`prompts/START-NAMES-RESEARCH-2.txt`), by pointer: the second half, the Mongols to the Japanese, on a lane of its
+    own; seated once this entry stands.
+  - 8. THE PAIRING. NAMES PAIR 1 is BRIEFED (`prompts/START-NAMES-PAIR-1.txt`), a builder on a new lane at the join's
+    tip, seated once this entry stands: the three titles of one nation's own leave the plain table for plain words the
+    table already prints (the births that move said and proven, the golden listed and not taken); the culture's own
+    title of an office set cell by cell from family C's table as N-72 rules it, an own word only where its grade is
+    searched and right; the office's one print door given its three faces (a card, a list or a table: the pair; with a
+    name or in speech: the own title; where the page explains: the plain word); the cross-table by execution; the
+    house's pair on its card and row through the one door, no row of the door's tables changed; and the guarantee that
+    rides with every pair, red first: WHAT IS WITHHELD IS WITHHELD IN BOTH WORDS.
+  - 9. THE VOICES. PEOPLE VOICES 5's unit 1, the base, stands: the nine reds are the base's. It meets the join at
+    merge 28 next.
+  - 10. THE PLACES. Seven run at this entry: the veil's builder, the first page's, the name forms', the house names'
+    rows', the voices', the names' research and the join's cures'. Three are seated once it stands: the joiner, the
+    pairing's builder and the second words seat. TEN.
