@@ -380,7 +380,7 @@ export const SIX_RULED_BY = Object.freeze({
 
 /** The cultures whose NEW and RULED cells wait whole: built one culture a commit, the five first (START-NAMES-BUILD-2 step
  * 5 (b)), then the six in N-38 point 3 (d)'s order: Latin-, Greek-, Norse-, Celtic-, Germanic-, Slavic-inspired. */
-export const NOT_YET_BUILT = Object.freeze(['greek', 'norse', 'celtic', 'germanic', 'slavic']);
+export const NOT_YET_BUILT = Object.freeze(['greek', 'norse', 'celtic']);
 
 const CREMATION = "the South Asian cremation rungs: the names' builder's step 6 (START-NAMES-ROWS-BUILD-1 point 5)";
 const WALKER_AFTER = "presumedThings.walker, ARM 1, after the walkers' amendment (N-31 point 6): its twin \"a permanent underground market\" names the thing market, which its house's stored name does not answer for the books";
@@ -495,8 +495,12 @@ export const WAITING = Object.freeze({
     'Great cathedral': HELD,
     'Lord\'s reeve': HELD,
     'Village reeve': HELD,
+    'Gladiatorial school': LINES,
+    'Colosseum/arena': LINES,
   }),
-  slavic: Object.freeze({}),
+  slavic: Object.freeze({
+    'Colosseum/arena': LINES,
+  }),
 });
 
 /** The rows the door's table held before this lane, built in every culture this table declares that is built (N-17 point 7
@@ -675,6 +679,46 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Bardic college': /\bbard\w*/i,
     'Colosseum/arena': /\bcolosseum\b/i,
   }),
+  germanic: Object.freeze({
+    'Shepherd collective': /\bcollective\b/i,
+    'Coaching inn': /\bcoach\w*/i,
+    'Caravanserai': /\b(caravanserai\w*|desert|camels?|caravans?)\b/i,
+    'Docks/port facilities': /\bfacilit\w*/i,
+    'Jeweller': /\bjewell?ers?\b/i,
+    'Druid Circle': /\bdruid\w*/i,
+    'Lord\'s appointee': /\bappointee\b/i,
+    'Mayor and council': /\bmayor\w*/i,
+    'Guild consortium': /\bconsorti\w*/i,
+    'City-state government': /\b(city-state|doge)\b/i,
+    'Democratic assembly': /\bdemocra\w*/i,
+    'Aqueduct or water system': /\baqueducts?\b/i,
+    'Advanced water infrastructure': /\b(aqueducts?|infrastructure)\b/i,
+    'Palace/government complex': /\b(government complex|ministr\w+)\b/i,
+    'Workhouse': /\bworkhouses?\b/i,
+    'Citadel': /\bcitadel\w*/i,
+    'Opera house': /\b(opera\w*|impresario)\b/i,
+    'Brothel (red light district)': /\bred[- ]light\b/i,
+    'Red light district': /\bred[- ]light\b/i,
+  }),
+  slavic: Object.freeze({
+    'International trade center': /\b(international trade cent\w*|trade cent\w*)\b/i,
+    'Coaching inn': /\bcoach\w*/i,
+    'Druid Circle': /\bdruid\w*/i,
+    'Democratic assembly': /\bdemocra\w*/i,
+    'Royal seat': /\b(royal|crown)\b/i,
+    'Palace/government complex': /\bgovernment complex\b/i,
+    'Advanced water infrastructure': /\b(infrastructure|aqueducts?)\b/i,
+    'Workhouse': /\bworkhouses?\b/i,
+    'Garrison': /\bgarrisons?\b/i,
+    'Multiple garrisons': /\bgarrisons?\b/i,
+    'Free company hall': /\bfree compan\w*/i,
+    'Rookery': /\brook\w*\b/i,
+    'Opera house': /\b(opera|impresario)\b/i,
+    'Bardic college': /\bbard\w*/i,
+    'Brothel (red light district)': /\bred[- ]light\b/i,
+    'Red light district': /\bred[- ]light\b/i,
+    'Gladiatorial school': /\b(gladiat\w*|lanista)\b/i,
+  }),
 });
 
 /** A face's role word that follows a built row, by culture and the stored title (the readers' faces as N-20 point 11
@@ -737,6 +781,26 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the hospital\'s master': 'the chief physician',
     'the impresario': 'the master of the hall',
     'the mayor': 'the first magistrate',
+    'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
+  germanic: Object.freeze({
+    'the caravanserai keeper': 'the merchants\' innkeeper',
+    'the coaching-inn keeper': 'the relay-inn keeper',
+    'the consortium speaker': 'the speaker of the guilds',
+    'the doge': 'the burgomaster',
+    'the impresario': 'the master of the hall',
+    'the jeweller': 'the goldsmith',
+    'the lord\'s appointee': 'the lord\'s bailiff',
+    'the mayor': 'the burgomaster',
+    'the workhouse master': 'the labour-house master',
+  }),
+  slavic: Object.freeze({
+    'the coaching-inn keeper': 'the relay-inn keeper',
+    'the doge': 'the mayor',
+    'the impresario': 'the master of the hall',
+    'the lanista': 'the school\'s master',
+    'the postmaster': 'the relay keeper',
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),
