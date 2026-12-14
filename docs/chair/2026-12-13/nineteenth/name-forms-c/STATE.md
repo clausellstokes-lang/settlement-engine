@@ -799,3 +799,23 @@ Güchlüg"); the start file orders the re-pick to a culture no later meeting mov
 
 BOTH FILES RUN BY NAME on the tree: 16 of 20 green; the 4 red (hamlet-23 twice, hamlet-10, hamlet-3) are the base's own, red at
 `61df4752` alike, THEIR FAILURE TEXT THE BASE'S LETTER FOR LETTER but for the test file's line numbers (the comments added).
+
+## UNIT 2 (b), THE FIVE OF V dp-city-21, BY ONE SAVED RECORD (tests alone; N-137 point 3 (a))
+
+`tests/helpers/savedBeforeSteppeV21.js` (NEW, one helper for the five, in the form of `savedBeforeNorseM98`): the birth of V
+dp-city-21 at `61df4752` probed beside the tree's (the same 71 cards and 71 ties by id; the town Steppe-inspired at both). The two
+namesake cards by id with their names (`npc_merchant_guilds_15_40` "Senggum Chagatai (the senior guild master)", the seat holder;
+`npc_cobbler_s_guild` "Senggum Chagatai (the cobbler)"); EVERY STRING OF THE RECORD THAT NAMES THEM at the base, 20 by a walk of every
+string leaf: three cards' lines (`npc_post_relay_station` and `npc_charcoal_burner` secret, `npc_chandler` goal, keyed to the seat
+holder by id) and five ties by id, from and to (`tie_npc_merchant_guilds_15_40`, `tie_npc_power_noble_families`,
+`tie_npc_veiled_c253182cd2c83fa3`, `tie_npc_cobbler_s_guild`, `tie_npc_chandler`: description, tension, the two names, the variant);
+and the names of those ties' five other ends, as the base held them (as `savedBeforeNorseM98` holds its tie's other end). The helper
+throws on a card or a tie it cannot find. Wired: `nameHoldsItsRole.test.js` (the birth of V dp-city-21, one line) and
+`personRenameReachesSentences.test.js` (`born.V`, one line). THE ASSERTIONS UNCHANGED LETTER FOR LETTER.
+
+RED FIRST: on the tree before the helper the five red (the PDF's headline; the bracketed name; the Library's immutable form; the
+DM-edited home; the shared page's projection), at `61df4752` the five green. After: 38 of 40 green; the 2 red (`nameHoldsItsRole` the
+seat, the tradition frames) are the base's own, red at `61df4752` alike (each on a plan-C town), THEIR FAILURE TEXT THE BASE'S LETTER
+FOR LETTER but for the file's line numbers. THE PLANT: the ties' restore taken out of the helper: the bracketed name's case red alone
+("the premise: stored sentences name the person: expected 1 to be greater than 2"); taken out, the helper's sha256 `41658a06e0ab63f2`
+before and after.
