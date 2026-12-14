@@ -56,9 +56,9 @@ CURES SEAT. The class is this seat's one word from each red's own message; nothi
 | `siteCoherenceRatchet` | 1 | PIN | the contradiction inventory moved (by the test's own words, an added row is a regression until proven otherwise) |
 | `styleLaw.walker` | 1 | PIN | one dead allowance in the register, `accountFaq.aiOrSim.a` |
 | `styleShorthandLonghand.walker` | 1 | PIN | the walk's floor: 174 pairs found for at least 186 |
-| `ledgerCitationIntegrity` | 1 | none of the four: THE CONTAINER'S | a suite that cannot load: it reads the local ref `refs/heads/review-fixes-2026-07-08`, which a fresh clone does not hold |
+| `ledgerCitationIntegrity` | 0 | GREEN | it read the local ref `refs/heads/review-fixes-2026-07-08`, which a fresh clone does not hold; fetched by name on the chair's word (read, never written), it loads: 10 of 10 green at merge 50's tip |
 
-By class: PIN 13 files, 35 reds; WALKER 10 files, 15 reds; STALE 1 file, 9 reds; REAL none read from the messages; the container's 1 file, 1 red (60 in all).
+By class: PIN 13 files, 35 reds; WALKER 10 files, 15 reds; STALE 1 file, 9 reds; REAL none read from the messages (59 in all: 57 cases and 2 suites that stop). `ledgerCitationIntegrity` GREEN once its history branch is fetched (the chair's message after 17:57 UTC, point 3).
 
 ## HELD FOR THE ONE SIGNING (FIFTH JOIN 10), none taken
 
@@ -71,7 +71,8 @@ By class: PIN 13 files, 35 reds; WALKER 10 files, 15 reds; STALE 1 file, 9 reds;
 
 ## RESUME PLAN (FIFTH JOIN 10; kept current)
 
-1. A full clone (`git fetch --unshallow origin`), `npm ci`. This tip's figures are the successor's base (COMMON point 16 (d)).
+1. A full clone (`git fetch --unshallow origin`), `git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08` (read,
+   never written; `ledgerCitationIntegrity` needs it), `npm ci`. This tip's figures are the successor's base (COMMON point 16 (d)).
 2. MADE AND PUSHED: merge 46 (the second rows lane of the houses' names at `43076bb4665e`); merge 47 (THE NEW FRAME'S
    SWITCH at `6bfa8ecf4393`, on the owner's word; each tab's own switch stays held); merge 48 (the join's cures at
    `65b07827f1c3`, T-5 point 2); merge 49 (the plain surface's last lane at `24cce430d0ae`, T-6 point 5); merge 50 (the printed dossier's lane at
