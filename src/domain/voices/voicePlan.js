@@ -384,8 +384,10 @@ function composePlan(s, options) {
       // a version answered nowhere is out; a card-level word must hold for this card (ruling G1-1 (2)); a speaker never
       // speaks out of temper: another LINE is taken
       if (l.ineligible || v.ineligible || !cardAdmits(v, card)) return [];
-      const text = filled(v.text, src.fill);
-      if (text === null) return [];
+      const raw = filled(v.text, src.fill);
+      if (raw === null) return [];
+      // a person ground's line may open on a power's slot, which prints its article in lower case: the head takes a capital
+      const text = card.grounds ? raw.charAt(0).toUpperCase() + raw.slice(1) : raw;
       return [{ id: str(l.id), text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [], ground: src.ground, tie: src.tie, pool: src.pool }];
     }));
   };

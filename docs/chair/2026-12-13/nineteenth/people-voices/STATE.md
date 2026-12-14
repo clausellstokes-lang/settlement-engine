@@ -77,7 +77,7 @@ nouns are still declared through the one door as today.
 `person.favour.{close,cold}`, `person.standing.{high,middle,low}`, `person.economy.{good,middling,hard}`,
 `person.stress.{sickness,hunger,money,fighting,unsettled}`, `person.roots.{old-family,born-here,came-child,founding}`,
 `person.roots.came.{work,fresh-start,after-someone,posted,trouble}`, `person.roots.missing-home`,
-`person.memory.{seen,told,town}`: 48 pools, 240 lines, 960 versions. Today's pools of a person's card (the house's
+`person.memory.{seen,told,town}`: 47 pools, 235 lines, 940 versions (BUILT; the pool names took hyphens, below). Today's pools of a person's card (the house's
 pools and `person.powerface`) stay whole as the card's thirteenth ground, its work.
 
 ### (5) The plan's change
@@ -149,7 +149,7 @@ SIX SAMPLE CARDS:
 | pv-village-3 (190 years, isolated) | Chandrasekhar Bakshi, the master of the hunt | late twenties | Of an old family here. |
 | pv-village-3 | Satyajit Bajaj, the priest | mid-thirties | Born and raised here. |
 | pv-town-1 (79 years, river) | Oleg Tarasov, the mine captain | early fifties | Came by the river for work, fourteen years ago. |
-| pv-town-1 | Slavica Saveliev, the smelt master | early twenties | Came here as a child, six years ago. |
+| pv-town-1 | Slavica Saveliev, the smelt master | early twenties | Came here young, six years ago. (sent at 23:54 UTC as "Came here as a child": she came at fourteen; the chair's bound of N-100 point 4 (b) makes it "young") |
 | pv-city-2 (382 years, port) | Euphrosyne Kataphloron, the senior guild master | early fifties | Came by sea for a fresh start, eleven years ago. |
 | pv-city-2 | Sebastiane Mosele, the lady | late fifties | Of an old family here. |
 
@@ -189,25 +189,96 @@ occupation_infiltration (a hidden hand), magical (left to the arcane tension's o
   tabs' lane's files; my one bare negative anchored); `ui/peopleRollProves` one case, "the live card reads the store's
   town: expected 0" (red the same at `e4616ec179a7`, where no card code of mine stands: the base's own).
 
+## THE LINES, EVERY GROUND (00:42 UTC)
+
+ALL TWELVE GROUNDS ARE BUILT, every pool five lines deep in four versions: 235 lines in 47 pools,
+`P1-person-lines.tsv` beside this file, written into `saidLines.js` by `convert-person-lines.mjs`. No version names a
+registered thing (eight versions re-worded where the reader took "mine" for a mine and "starving" for a famine). A line
+whose slot cannot fill is not said (`{ruler}`: the seat's first-ranked holder; `{seat}` and `{power}` with their article,
+the line's head capitalised; `{other}` through the one name door; `{event}` the stored event's name).
+
+| ground | pools |
+|---|---|
+| debt | `person.debt-creditor`, `person.debt-debtor` (the creditor hints and names no debt; the debtor speaks of the other's kindness) |
+| head, members | `person.member-head`, `person.head-member` |
+| tie | `person.tie-ally`, `person.tie-rival`, `person.tie-mentor` |
+| self | `person.self-{drive,wary,steady,warm,firm,hot}` |
+| want | `person.want-{standing,trade,people,self}` |
+| ruler | `person.ruler-{secure,doubted,contested,captured}` |
+| favour | `person.favour-close`, `person.favour-cold` |
+| standing | `person.standing-{high,middle,low}` |
+| economy | `person.economy-{good,middling,hard}` |
+| stressor | `person.stress-{sickness,hunger,money,fighting,unsettled}` |
+| roots | `person.roots-{old-family,born-here,came-child,founding}`, `person.roots-came-{work,fresh-start,after-someone,posted,trouble}`, `person.roots-missing-home` |
+| memory | `person.memory-{seen,told,town}` |
+
+THE SPREAD over 90 born towns (village, town, city, 30 each): 176 person quotes: self 30, work 23, memory 20, roots 19,
+want 17, tie 16, ruler 13, standing 11, head 8, member 6, debt 5, economy 4, favour 2, stress 2.
+
+FOR THE READER: the grounds and pools above; THREE TOWNS TO READ: `pv-village-3` (village, isolated),
+`pv-town-1` (town, river), `pv-city-2` (city, port), born by `birthConfig({ settType, tradeRouteAccess })`.
+
+### FOR THE OWNER: TWELVE QUOTES, OLD BESIDE NEW (a person's own card, the owner's page)
+
+| town | speaker | old | new | the card's roots line |
+|---|---|---|---|---|
+| pv-village-3 | Pavithra Jain, the camp overseer | The old hands show the young ones how to work safely. | I'm proud of how far Meena Kapoor and I have come together. | Born and raised here. |
+| pv-town-1 | Zorica Lazarev, the garrison commander | The new recruits might not hold in a real fight. | Not everyone here likes being told what's right. | Arrived by the river nineteen years ago, to leave trouble behind. |
+| pv-town-1 | Yuri Dmitriev, the watch captain | Most nights are quiet, thank goodness. | There's nowhere I'd rather have grown up. (ROOTS) | Born and raised here. |
+| pv-town-1 | Zorica Ilyin, the miller | A spoiled sack is a week's profit gone. | Working under Oleg Tarasov has been good for my prospects. | Came by the river to follow someone, three years ago. |
+| pv-city-2 | Matrona Palaiolagos, the master fishmonger | Reading the water wrong costs gear, and sometimes worse. | Everything here comes down to who has a say. | Born and raised here. |
+| pv-city-2 | Despoina Kyriadotes, the master weaver | Every hour spent chatting at the door is an hour unpaid. | A firm hand saves a lot of trouble. | Came by sea on a posting, twenty-nine years ago. |
+| pv-town-4 | Álfdís Mordsson, the senior guild master | Regulars are always greeted by name here. | I could tell you a story about every family here. (ROOTS) | Old family in the place. |
+| pv-town-4 | Skadi Bodvarsson, the company captain | On the way to a job, everyone shares what food they have. | Ask Verdandi Sigmundsson about me; they'll tell you the truth. | Local born. |
+| pv-village-14 | Annapurna Jain, the master of the hunt | (another line or none) | Plenty changed after the Economic Divide, and not all of it for the worse. (MEMORY) | Of an old family here. |
+| pv-village-0 | Friedrich Schneider, the brewster | (another line or none) | Under Oda Schröder, at least you know where you stand. (THE RULER) | Came by road for a fresh start, seventeen years ago. |
+| pv-village-25 | Smoke Caan, the innkeeper | (another line or none) | Keeping Chan Nah happy is part of how I keep going. (A DEBT) | One of the first settlers, forty-five years ago. |
+| pv-town-9 | Dokuz Khwarezm, the tanner | (another line or none) | I keep my door locked and my purse closer. (THE ECONOMY) | Old family in the place. |
+
+Every line of the 235, with its four versions, is in `P1-person-lines.tsv`: the owner's to strike, line by line.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
 |---|---|---|---|
-| `tests/data/voicesLines.test.js` | 328 lines in 54 pools | 393 in 67 (`+ 65`, `54 + 13`) | the 65 rows of roots and memory this unit adds |
-| `tests/lint/stablePickIds.baseline.json` | | 65 ids added by the door | the same 65 rows, banked by `scripts/stable-pick-ids-door.mjs --write` (+65, 0 retired, 0 re-worded) |
+| `tests/data/voicesLines.test.js` | 328 lines in 54 pools | 563 in 101 (`+ 235`, `54 + 47`) | the 235 rows this seat adds (65 at units 2 and 3, 170 after) |
+| `tests/lint/stablePickIds.baseline.json` | | 235 ids added by the door | the same rows, banked by `scripts/stable-pick-ids-door.mjs --write` (+65, then +170; 0 retired, 0 re-worded) |
 | `tests/domain/voices/voicePlan.test.js` V-9 (4) | the person card's line pinned to `inn-ordinary.9` | the card's pools hold the inn pool; the line pinned where the card speaks on its trade | a person card now picks one of its grounds (N-96 point 2 (a): a pin re-aimed) |
 | `tests/domain/voices/voicesNoLineLimit.test.js` | 4 towns | 5, C's `dp-city-32` added; the floor of four unchanged | a person card passes to another ground where its trade's line is taken, so fewer cards are passed over (N-96 point 2 (b): the cheaper of two honest cures; the floor not lowered) |
 
 ## FOR THE OWNER'S SIGNING
 
-- `roots.js :: ROOTS_TUNING`, new tuning values (the mix above).
+- `roots.js :: ROOTS_TUNING`, new tuning values (the mix above): SIGNED BY THE CHAIR in N-100 point 4 (b), his to strike.
+- THE CHAIR'S BOUND, BUILT: "as a child" only of one who came at twelve or under (`roots.js :: CHILD_AT_MOST`); one who
+  came at thirteen to fifteen is "came young" ("Came here young, six years ago." / "Came here in their youth, ...") and
+  speaks no roots quote (every line of the child's pool says so). Red first: the case red on the old code at
+  `pv-town-1`, Slavica Saveliev, who came at fourteen.
+- NEW VISIBLE LINES on the owner's page alone: the roots line of a person's card (wordings in `roots.js ::
+  ROOTS_WORDINGS`) and the 235 lines above. No reader's page gains either.
+
+## NAMED, NOT BUILT (the release bar)
+
+- The printed dossier's roots line (N-96 point 2 (f)): it needs a second carrier to the render worker.
+- The base's red `voicePlan.test.js` (dp-metropolis-10's liar, `LIE.front.other.1`): the chair classes it by cause
+  (N-100 point 4 (b)); not touched here, made no worse.
+- The town's talk's "first where a stress touches the speaker's own house or trade": built as the town's first stress
+  of a family; the house-matching order is a follow-up.
+- `people/goals` want families read the short want only; the long want is not read.
 
 ## LOG
 
 - 23:45 UTC `9d1c9ad0` merge 9's lanes, pushed alone.
 - 23:53 UTC `e2bdda29` unit 1; 23:58 UTC `e4616ec1` roots.js strict-clean (the first push's hook refused six strict errors).
+- 00:34 UTC `e317abce` units 2 and 3, roots and memory lines.
+- 00:42 UTC the chair's child bound, the lines of the other ten grounds, this STATE whole.
 
 ## RESUME PLAN
 
-Unit 2 (the plan's change, red first), unit 3 (the card's roots line, red first, one test that no reader's page prints
-it), then the lines ground by ground. See the start file on the record.
+THE BRIEF IS BUILT WHOLE: units 1 to 3 and the lines of all twelve grounds. A successor, if one is seated: (1) read the
+chair's entries newer than N-100 that name this lane; (2) strike or re-word any line the owner strikes, in
+`P1-person-lines.tsv`, then `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`, then
+`node scripts/stable-pick-ids-door.mjs --write` (a re-wording is re-banked in place; a cut line is retired), and move the
+count in `tests/data/voicesLines.test.js` by the rows cut; (3) run by name: `tests/domain/voices/` (its 12 files), the
+data test, `stablePickIds.walker`, `presumptionClasses.walker`, `voicesLinesImporters`, `voicesOnlyInTheSlot`,
+`cardRootsOwnerOnly`, `voicesShareSilent`, `security/voicesVeil`, `ui/peopleRollProves`. The base's figures stand here
+(N-96 point 1 (d)).

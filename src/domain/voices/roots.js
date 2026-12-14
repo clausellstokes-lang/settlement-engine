@@ -10,7 +10,8 @@
  * SAME PERSON IN THE SAME TOWN ALWAYS HAS THE SAME ROOTS: every draw keys on the town's key (`voicePlan.js :: pickKeyOf`)
  * and a family's name, never on a page or an order.
  *
- * THE KINDS: 'old-family' (of an old family), 'born-here', 'came-child', 'founding' (came with the founding), 'came-grown'
+ * THE KINDS: 'old-family' (of an old family), 'born-here', 'came-child' (at twelve or under), 'came-young' (at thirteen to
+ * fifteen: no roots quote, since every child's line says so), 'founding' (came with the founding), 'came-grown'
  * (with a `why` and a `how`). KIN AGREE: kin are read by the family name (the name's last word); a family draws ONCE, and
  * each member's kind follows from the family's draw and the member's own age: those who came together carry the same
  * years. A person older than the town came with its founding, and the founding's young are born here.
@@ -32,13 +33,15 @@ import { waterAccessKind } from '../tradeRouteSemantics.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
 
 /** The kinds, in the mix table's order. */
-export const ROOT_KINDS = Object.freeze(['old-family', 'born-here', 'came-child', 'founding', 'came-grown', 'withheld']);
+export const ROOT_KINDS = Object.freeze(['old-family', 'born-here', 'came-child', 'came-young', 'founding', 'came-grown', 'withheld']);
 /** Why one came grown. */
 export const ROOT_WHYS = Object.freeze(['work', 'fresh-start', 'after-someone', 'posted', 'trouble']);
 /** Two generations: no old family in a place younger. */
 export const OLD_FAMILY_MIN_YEARS = 50;
 /** Grown: the years a person must have had when they came. */
 export const GROWN_AT = 16;
+/** "As a child" only of one who came at twelve or under (the chair's bound, N-100 point 4 (b)); between, "young". */
+export const CHILD_AT_MOST = 12;
 
 /** THE MIX'S TUNING, the owner's to sign: the share of FAMILIES that came, by tier, and the route's factor on it. */
 export const ROOTS_TUNING = Object.freeze({
@@ -159,7 +162,8 @@ function composeRoots(s) {
       for (const { npc, lower } of members) {
         const at = lower - years;
         out.set(str(npc.id), at >= GROWN_AT ? { kind: 'came-grown', years, why, how }
-          : at >= 0 ? { kind: 'came-child', years, why: null, how: null } : { kind: 'born-here', years: null, why: null, how: null });
+          : at > CHILD_AT_MOST ? { kind: 'came-young', years, why: null, how: null }
+            : at >= 0 ? { kind: 'came-child', years, why: null, how: null } : { kind: 'born-here', years: null, why: null, how: null });
       }
       continue;
     }
@@ -196,6 +200,8 @@ export const ROOTS_WORDINGS = Object.freeze({
   'born-here': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([() => 'Born here.', () => 'Born and raised here.', () => 'Local born.'])),
   'came-child': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([(r) => `Came here as a child, ${yearsAgoWords(/** @type {number} */ (r.years))}.`,
     (r) => `Brought here young, ${yearsAgoWords(/** @type {number} */ (r.years))}.`, () => 'Grew up here; came as a child.'])),
+  'came-young': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([(r) => `Came here young, ${yearsAgoWords(/** @type {number} */ (r.years))}.`,
+    (r) => `Came here in their youth, ${yearsAgoWords(/** @type {number} */ (r.years))}.`])),
   founding: Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([(r) => `Came with the founding, ${yearsAgoWords(/** @type {number} */ (r.years))}.`,
     (r) => `One of the first settlers, ${yearsAgoWords(/** @type {number} */ (r.years))}.`, () => 'Here since the founding.'])),
   'came-grown': Object.freeze(/** @type {Array<(r: Roots) => string>} */ ([

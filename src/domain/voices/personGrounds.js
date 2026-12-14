@@ -168,7 +168,7 @@ export function personGroundsOf(s, npc, page, work) {
   // (11) ROOTS, (12) MEMORY
   const roots = rootsOf(s).get(id);
   if (roots && roots.kind !== 'withheld') {
-    add('roots', roots.kind === 'came-grown' ? `person.roots-came-${roots.why}` : `person.roots-${roots.kind}`);
+    if (roots.kind !== 'came-young') add('roots', roots.kind === 'came-grown' ? `person.roots-came-${roots.why}` : `person.roots-${roots.kind}`);
     if (roots.kind === 'came-grown') add('roots', 'person.roots-missing-home');
     const lower = ageLowerOf(npc.physical?.age);
     const events = /** @type {Record<string, any>[]} */ (Array.isArray(s.history?.eventsTimeline) ? s.history.eventsTimeline : [])

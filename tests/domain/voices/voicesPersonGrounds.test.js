@@ -86,7 +86,13 @@ describe('a person\'s card on its grounds', () => {
         quotes += 1;
         const card = plan.cards.find((c) => c.kind === 'person' && c.id === q.id);
         const g = card.grounds.find((x) => x.pool === poolOf.get(q.lineId));
-        if (seen.has(g.ground)) repeats += 1;
+        if (seen.has(g.ground)) {
+          repeats += 1;
+          // the rule: a card speaks on a ground already spoken on only where none of its own grounds holding lines stood
+          // unspoken (its trade's pools set aside: their card words and needs may refuse every line)
+          const open = card.grounds.filter((x) => x.ground !== 'work' && !seen.has(x.ground) && (SAID_LINES[x.pool] || []).length);
+          expect(open.map((x) => x.pool), `${seed} ${q.id}: spoke on ${g.ground} again while these stood unspoken`).toEqual([]);
+        }
         seen.add(g.ground);
         if (g.tie) { expect(ties.has(g.tie), `${seed}: ${g.tie} spoken of twice`).toBe(false); ties.add(g.tie); }
         if (g.pool === MISSING_HOME_POOL) home += 1;
