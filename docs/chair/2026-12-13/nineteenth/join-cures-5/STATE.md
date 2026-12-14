@@ -307,3 +307,50 @@ This lane holds the join at `2aeec9fa90fa` (merge 24; unit 1 took `728f4b5e7c18`
    (3) THE EDGE GUARD IS A RULE (N-120 point 2 (b)): a builder that changes an import under `src` runs
        `tests/architecture/engineCoreLazyEdge.test.js` by name before its push and adds no edge.
 4. JOIN CURES 6 CLOSED at its line, at the tip that carries this line.
+
+# JOIN CURES 7
+
+Seat: JOIN CURES 7, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), seated by N-121
+point 5. Session: session_01FbPLbd4xwqnZBpscG4L8Cr. Lane: this one, `lane/join-cures-5-2026-12-14`, read by name at seating
+at `4f66941325fe32c787bfeb76715cb19d8706a0f7`, equal. Start file: `prompts/START-JOIN-CURES-7.txt` on the record at
+`a91ad4864329`, sha256 `5ab380ebf1acceb210cdb19fb6f0bc36a88e3b3b31231f0b896b41a29858c55a`, checked at seating; bound by
+pointer to `START-JOIN-CURES-6.txt` and through it to the earlier start files, narrowed by the release bar (N-77 points 1 and
+2) and by COMMON point 16. No entry of the record newer than N-121 names this seat (read at 07:16 UTC).
+
+## STEP 1, THE BASE (07:17 to 07:42 UTC on 2026-12-14)
+
+The checkout unshallowed whole; `npm ci` exit 0. Unit 1's merge first (below). The packet validator on the merged tree: exit
+0, 257 packets. The hook's three gates run at unit 1's push. Ten files by name on the merged tree (07:19 to 07:28 UTC): 2
+green (`presumedThings.walker`, `sourceCitationIntegrity.walker`), 8 red (11 cases). Each red classed by runs alone on the
+join's own trees in scratch worktrees outside the repository (the lock file equal at each): the fifth join's base
+`c1c205e7c6`, merge 14 `b595eb48f1`, the staple lane's tip `fe0d2ea972` (merge 15's second parent), merge 15 `ded32978d8`,
+merge 16 `d8839e87df`, merge 18 `f047e10a84`, merge 19 `b2bf5a1fbb`, merge 20 `8ec7518da6`, merge 23 `728f4b5e7c`, merge
+24 `2aeec9fa90`.
+
+| test | today | brought by | class | whose, the move |
+|---|---|---|---|---|
+| `lint/mutationCoverageManifest` TOTALITY | red 2: `domain/display/houseNameCallers.scan`, `security/doorFormsWithheld` | merge 24 | (1) | THE HOUSE NAMES' ROWS' BUILDER'S (the start file): not built here |
+| `lint/negativeAssertionAnchor.walker` | red: 10 in 7 files, every one a `houseNames*` batch test | merge 24 | (1) | THE HOUSE NAMES' ROWS' BUILDER'S: not built here |
+| `architecture/engineCoreLazyEdge` | red 2 (both graphs: the three edges from the door's leaf) | merge 24 | | THE FIRST PAGE'S BUILDER'S (N-120 point 2): this lane adds no edge |
+| `components/institutionProvenanceBadges` | red 1: the pill's key asked for ("you or a dependency") | merge 19 (green at `f047e10a84`, red at `b2bf5a1fbb`): PLAIN BUILD 1 (`c5a100957d`) made the pill one generic line on the owner's word (N-90) | (1), an old word where a ruled word stands | ROW J, unit 2 |
+| `store/personRenameGuardWide` | red 1 (K12-S32 ONE LIST: the premise, an edge of his holds the possessive) | merge 15 (red the same at the staple lane's tip): dp-town-2's ties re-dealt; the factor's possessive left his edge's `description` for its `tension` | (1), a premise read in one field of the edge | ROW J, unit 2 |
+| `store/personRenameHeldForms` | red 2: K12-S2 "C dp-hamlet-8" (line 108) | the fifth join's base (red at `c1c205e7c6`) | THE BASE'S | HELD FOR THE JOIN'S ONE SIGNING |
+| the same file | K12-S5 step 1 (line 152) | merge 15 (red the same at the staple lane's tip) | A RULING'S WIDTH | unit 4: MEASURED below; the chair's word |
+| `store/personRenameAiCopyServerBar` | red 2: the bracketed people 259 against 263; the put-back 258 against 262 | merge 15: 263 at `b595eb48f1`, 259 at `ded32978d8` and on this tree, by a probe of the two corpora with the test's own seeds and pattern | (2)-like: a pinned count of births | LISTED FOR THE ONE SIGNING (unit 4) |
+| `generators/people/handlerPoolAdmits` | red 1: the re-deals pinned by name | merge 15 (red the same at the staple lane's tip) | a pinned name | LISTED FOR THE ONE SIGNING (unit 4) |
+| `lint/presumedThings.walker`, `lint/sourceCitationIntegrity.walker` | green | | | struck |
+
+## THE UNITS (each a commit of its own)
+
+| unit | what | state | commit |
+|---|---|---|---|
+| 1 | ONE MERGE: `lane/fifth-join-2026-12-13` at `6d23faec95cccbb63b9c56ccea9fe3201bc2b094` (the join after merge 28, the joiner closed), read by name at 07:17 UTC. No conflict. The two files both sides touched keep both: the mutation manifest holds this lane's rows and the join's; the presumed-things register is the join's with this lane's sawmill row out (unit 8). The merge stages the packet manifest: the validator at exit 0; DOM-4's signed member stands on the tip; EM-R4's two are owed by no tree without the name forms' lane, so none is added. The merged tree differs from the join's tip only in this lane's own files | BUILT | `9282e43250` |
+
+## RESUME PLAN (JOIN CURES 7; kept current; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
+   it. Read COMMON-NINETEENTH.md and `prompts/START-JOIN-CURES-7.txt` on the record and the paragraphs it points to, the
+   chair's entries newer than N-121 naming this seat or lane, then this section. The base figures are step 1's above.
+2. BUILT: unit 1 (the merge of the join after merge 28). This lane holds the join at `6d23faec95cc`; it merges no more.
+3. NEXT: unit 2 (row J), unit 3 (nothing of merges 24 to 28 is this lane's: merge 24's rows are the rows' builder's,
+   merges 25 to 28 add none), unit 4 (the merge 15 rows in the table above), then the close.
