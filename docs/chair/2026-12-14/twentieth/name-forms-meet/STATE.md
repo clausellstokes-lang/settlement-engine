@@ -123,29 +123,56 @@ lists (`bar3People2Rows` 1, `bar3PeopleTies` 2, `holderTitleForms` MOVE 1, `pers
 - The council's third town (Aryakudi, South-Asian-inspired) and the lower K12-S3 carriers rest on rows the fourth and the third
   lanes wire: made again at those meetings.
 
+## THE CHAIR'S WORD SINCE SEATING (its message of about 19:13 UTC; T-14 point 4 on the record at `a40092a47469`)
+
+- Unit 5 read: nothing to build; the case of T-4 point 4 (c) lives in the Arabic-inspired row.
+- RULED FOR THE RENAME BARS: THE FLOOR AND THE EXACT COUNT ARE SET ONCE, BY THE ONE WHO MERGES, AT THE LAST MEETING OF THE
+  NAME FORMS' LANES: the exact count to what the joined tree gives, the floor to the largest multiple of ten at or below it. A
+  FLOOR UNDER EIGHTY IS A STOP. No lane lowers one. This seat's floor of 100 (`personRenameAiCopyBar` K12-S15) stands until that
+  last meeting and is set again there, upward or downward by the rule, with the other three pins of the bars
+  (`personRenameAiCopyServerBar` (1) the bracketed people 122, (4) the put-back 121, (1) the references at narration 40).
+- LANES D AND C ARE NOT NAMED TO THIS SEAT: CLOSE NOW. A successor makes the later meetings from a fresh sitting.
+
 ## THE CLOSE (NAME FORMS MEET 1)
 
-MERGED: the second lane at `f185919a9a08` (merge `7d3420111`). WAITING, each when the chair names its tip: the fourth lane and
-the third. Unit 5 measured and sent. Nothing unpushed; the remote equal to the head at this STATE's push.
+MERGED: the second lane at `f185919a9a08` (merge `7d3420111`). NOT MERGED, by the chair's word: the fourth lane (NAME FORMS D 4
+building on it) and the third (NAME FORMS C 4 wiring the Steppe-inspired row). Unit 5 measured, read by the chair, nothing to
+build. Nothing unpushed; the remote equal to the head at this STATE's push.
 
 ## RESUME PLAN (NAME FORMS MEET 1's, current: a successor on another account starts here alone)
 
-Read COMMON-TWENTIETH, the start file, this STATE, the chair's hand-off from T-5 on (every entry naming this seat or this lane).
-Scratch is lost: remake outside the repository a worktree at each tip compared (`git worktree add --detach`, `node_modules`
-linked) and three probes, plain node: (1) BIRTHS: import the tree's `generateSettlementPipeline`, `birthConfig` and
-`loadGenerationLawPayloads` (`src/domain/density/densityCreateBoundary.js`), `DEFAULT_CONFIG` (`src/store/configSlice.js`),
-`censusPlan`, `configOf`, `SIZES` (`tests/components/pageCensusWalk.shared.mjs`); the plan `censusPlan('r2')` and five fresh a
-culture of `NAMING_DATA` and size with `cfg.culture` set; per birth its `config.culture`, a sha256 of `JSON.stringify(record)`
-and every card's `id=name`. (2) NAMES: `makeName` of the tree over every row's culture, tier, seven titles, four houses, both
-sexes, veiled and not, two ages, twelve ids each; today's lists; every birth's names. (3) READINGS: `readNameParts` and
-`laterMentionWords` of each name on each tree, compared to the merged tree. A lane's three cultures beside its own tip, every
-other culture beside the base.
-1. STEP 1 AND MERGE 1 (the second lane at `f185919a9a08`) ARE BUILT AND PUSHED.
-2. WAITING, EACH WHEN THE CHAIR NAMES ITS TIP AND NOT BEFORE: the fourth lane (`lane/name-forms-d-2026-12-14`: the South-Asian-
-   and the Mesoamerican-inspired rows) and the third (`lane/name-forms-c-2026-12-14`: the Arabic- and the Steppe-inspired), each
-   the same way: read by name in the same step, git's own merge, every lane's rows and hunks kept, the pins made again, the
-   proof (a) to (d), pushed alone with one line to the chair.
-3. UNIT 5 IS MEASURED AND SENT (above): none at a head on this tree. At the third lane's meeting, measure it again over the
-   Arabic-inspired row (the same probe: every lower-case-led tail of a card's name at a sentence's head) and send it; build
-   nothing of it before the chair rules.
-4. Never: wiring or re-ruling a row, the strays' unit, one people a town, the culture to be made two, the meeting with the join.
+Read COMMON-TWENTIETH, your start file, this STATE whole, and the chair's hand-off from T-5 on (every entry naming this seat or
+this lane; T-14 point 4 above all). Scratch is lost; THE PROBES ARE ON THIS LANE, every script whole with how to run it:
+`docs/chair/2026-12-14/twentieth/name-forms-meet/PROBES.md` (`probe.mjs` births, `cmp.mjs` births byte for byte by culture,
+`names.mjs` and `read.mjs` the reader's parity, `card.js` a pinned card by id, `lowerhead.mjs` sentence heads). Copy them
+outside the repository; make a worktree at each tip compared (`git worktree add --detach`, `node_modules` linked).
+1. STEP 1 AND MERGE 1 (the second lane at `f185919a9a08`) ARE BUILT AND PUSHED; this lane's base for the next meeting is its tip.
+2. EACH LATER MEETING (the fourth lane `lane/name-forms-d-2026-12-14`, the third `lane/name-forms-c-2026-12-14`), ONLY AT THE
+   TIP THE CHAIR NAMES, read by name in the same step: git's own merge (`git merge --no-ff`, conflicts re-shown with
+   `--conflict=diff3`); every lane's rows and hunks kept in `nameFormRows.js`, `nameMaker.js`, `nameParts.js`, `nameForms.js`
+   and the shared tests, as the lane's STATE sections FOR THE ONE WHO MERGES list them. THE PROOF: (a) every row's guarantee
+   file by name; (b) births byte for byte (`probe.mjs` on this lane's tip before the merge, on the merged lane's tip, on the
+   merged tree; `cmp.mjs` with the merged lane's cultures); (c) the reader's parity (`names.mjs` over the three trees' makers
+   and births, `read.mjs` on each, each name compared to its own lane's reading); (d) the edge guard
+   `tests/architecture/engineCoreLazyEdge.test.js` (2 of 3 red, the base's own output) and the three gates. Then
+   `lowerhead.mjs` on the merged tree, by row and by part, sent with three sentences a row (the third lane's Arabic-inspired
+   row is where T-4 point 4 (c)'s case lives); build nothing of it before the chair rules.
+3. THE PINS BOTH LANES MOVE, made again on the merged tree BY CARD ID: find each pinned card's id at the tip where the old
+   name stood and its name on the merged tree (`card.js` for the banked r2 births; for another birth, the test's own helper
+   in a short node script), and re-aim to the same card's new name with a dated comment; where the premise itself leaves the
+   town, RE-PICK BY THE PREMISE, preferring a carrier of a culture no remaining lane wires. This meeting's pins:
+   `tailTies3Batch1` (r2r-town-35 npc_gambling_den, r2r-thorp-5 npc_shepherd_collective), `councilSeatsOfTheKind` (Cnocham;
+   Aryakudi is South-Asian-inspired and moves at the fourth lane's meeting), `personRenameReachesSentences` K12-S3 C
+   (dp-city-71, East-Asian-inspired, should not move), the rename bars below.
+4. THE RENAME BARS (T-14 point 4): at THE LAST MEETING ONLY, set `personRenameAiCopyServerBar` (1) the bracketed people, (4)
+   the put-back and (1) the references at narration to what the joined tree gives, and `personRenameAiCopyBar` K12-S15's floor
+   to the largest multiple of ten at or below its count. A FLOOR UNDER EIGHTY IS A STOP. At a meeting that is not the last,
+   the counts are made again exactly (the cases must pass) but the floor of 100 is not lowered; if the count falls to 100 or
+   under before the last meeting, that is a STOP to the chair.
+5. THE REDS RED AT BOTH TIPS (36 cases of the 59 named files, the base's and the second lane's own, case for case):
+   `generatorGoldenMaster` 1, `generatorGoldenMasterLit` 3, `dossierProseManifest` 3, `generationForkCensus` 2,
+   `proseWiringCensus.walker` 9, `goalSentencesOnceInTown` 8, `bar3People2Rows` 1, `bar3PeopleTies` 2, `holderTitleForms`
+   MOVE 1, `personRenameAiCopyBar` K12-S13 1, `personRenameHeldForms` 2, `personRenameGuardWide` 1, `handlerPoolAdmits` 1,
+   `storedTitleHonorific127` 1. Goldens and stored figures are never taken again by a seat: listed for the join's one signing.
+   The 59 named files are listed in this STATE's MERGE 1 proof.
+6. Never: wiring or re-ruling a row, the strays' unit, one people a town, the culture to be made two, the meeting with the join.
