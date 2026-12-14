@@ -14,8 +14,8 @@ STATE LINE: branch `lane/printed-measure-2026-12-14`; the report at `5f71dec6e62
 | unit | status |
 |---|---|
 | (i) the two lines on the cards | BUILT, pushed `e48072d97`. See below |
-| (ii) the chapter "Rumors in <town>" | BUILT (this commit). See below |
-| (iii) case 5, the guarantee for readers | after (ii) |
+| (ii) the chapter "Rumors in <town>" | BUILT, pushed `d9d7e0dd9`. See below |
+| (iii) case 5, the guarantee for readers | NOT STARTED: the seat stopped at its context line (300,000 by its estimate) before it; the RESUME PLAN's step 4 is the whole of it |
 
 ### UNIT (i), THE TWO LINES (written 17:39 UTC)
 
@@ -72,6 +72,11 @@ STATE LINE: branch `lane/printed-measure-2026-12-14`; the report at `5f71dec6e62
 | the contents and the chapters' bands | "18 Faith & War", "19 Timeline", "20 AI Appendix" | "19 Faith & War", "20 Timeline", "21 AI Appendix" |
 | a new chapter after History & Founding | (nothing) | the band "18 Rumors in <town>"; a block a rumor: telling, where heard, "DM truth", "<kind>. <what is so>", "<tab>: <card>" |
 
+### WHERE THE SEAT STOPPED (written 17:58 UTC)
+
+At its context line, with units (i) and (ii) pushed green and nothing unpushed. The tip: `d9d7e0dd9` and the push of
+this STATE after it.
+
 ## SIGNED BY THE SEAT (N-96)
 
 - The print twin `CardRoots` stands in `src/pdf/primitives/CardVoice.jsx` beside the quote's twin, as the screen's
@@ -104,10 +109,20 @@ Nothing yet.
    the contents' row with the same words. Case 3 widened to the rumors' words, case 4 to `src/domain/rumors/` and
    `src/data/rumors/`; one plant each. The contents' numbers after the chapter move by one: a pin that moves by it is
    the seat's to sign (N-96 (a)); a golden is a STOP.
-4. UNIT (iii), CASE 5: a new file under `tests/security/` beside `playerFilesAtRest.test.js`: over a field of towns
-   the Player Book carries no roots' line, bond's line, rumor's telling, kind, truth or card of the maker's; green;
-   one plant (the maker's lines handed to it) red. If the coverage manifest
-   (`tests/lint/mutationCoverageManifest.test.js`) asks a row for the new file, the row counts a file the unit adds
-   (N-96 (a)).
+4. UNIT (iii), CASE 5, THE ONE THING OWED: a new file under `tests/security/` beside `playerFilesAtRest.test.js`
+   (read its head for how it makes a Player Book: `generateWorldBook` in mode 'player', the saves handed through
+   `printRecordOf(..., { audience: 'owner' })` as `CampaignFolder.jsx` line 16 hands them). THE GUARANTEE: A THING THE
+   READERS' RECORD WITHHOLDS STANDS ON NO PRINT FOR READERS: over a field of born towns, the Player Book's collected
+   model and its text carry no roots' line, no bond's line (`rootsLineOf`, `bondLineOf` of the maker's record), no
+   rumor's telling or place, and no rumor's kind, what is so or card (`townRumorWordsOf`). Green on this tip; ONE PLANT
+   (the maker's lines or rumors handed into the Player Book's town entry in `src/utils/generateWorldBook.js`): red;
+   taken out, sha256 shown equal. `tests/security` is an enforcer folder of `tests/lint/mutationCoverage.shared.mjs`,
+   so the new file needs a row in `scripts/mutation-coverage-manifest.json`: of the kind the security proof files
+   beside it take (for instance `tests/security/veilMarksOnPlayersPage.test.jsx`: `rationale` with a `ref`), never
+   `uncovered`, saying what is proven and where its red-first proof stands (T-2 point 3 (a)'s precedent). That row
+   counts a file the unit adds (N-96 (a)); if the manifest's form asks more than one row, it is a stop for the chair.
+   Run by name before the push: the new file, `tests/security/playerFilesAtRest.test.js`,
+   `tests/lint/mutationCoverageManifest.test.js` (its totality case may already be red on the join for the veil's
+   eight rows, T-2 point 3: then only this file's row is this unit's).
 5. Push each unit alone by `git push origin HEAD:refs/heads/lane/printed-measure-2026-12-14`, one line to the chair.
    Close: `PRINTED MEASURE 1 BUILT <sha>` or `PRINTED MEASURE 1 STOP <where>`.
