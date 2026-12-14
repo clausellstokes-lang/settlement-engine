@@ -1,0 +1,314 @@
+/**
+ * domain/rumors/townRumors.js: THE TOWN'S OWN RUMORS (the owner's word of 2026-12-14 on the Rumors tab, ruled N-108 point
+ * 2; RUMORS 1). In code the set is `townRumors`: "the town's talk" already names five grounds of the voices.
+ *
+ *   townRumorsOf(settlement)    the town's one set of rumors, in a fixed order (memoised on the record)
+ *   rumorFactsOf(settlement)    the facts the set and its guard read (memoised on the record)
+ *   rumorAdmitted(rumor, facts) THE GUARD: every limit of the ruling, asked of one rumor; every rumor drawn passes it
+ *   deadWrongDrawOf(settlement) the ordered draw of a dead wrong rumor's targets, made WITHOUT READING THE TRUTH
+ *
+ * ONE SET A TOWN, READ AT VIEW TIME: nothing is stored, no birth moves. The same town always holds the same set while its
+ * stored facts stand: every draw keys on the town's key (`voicePlan.js :: pickKeyOf`) and a matter's own ids. It draws
+ * from stored facts alone: people's secrets; the houses of crime the town holds, by their catalogue kind; the town's
+ * trouble and the power its stored stakes say gains by it; cold ties; cold powers; debts; the wants the powers' demand
+ * holds.
+ *
+ * THREE KINDS, mixed so that none shows its kind in its words:
+ *   true     it points at a stored matter and does not tell all; it never restates a secret
+ *   half     the right matter with ONE thing wrong (the person, the house, the power or the side); where the wrong thing
+ *            is a person the rumor is held to a false rumor's limits, since it accuses one the record does not
+ *   false    dead wrong: aimed at one the record gives the town a reason to distrust (a cold tie, a power cold to the
+ *            seat's, one who came grown), DRAWN WITHOUT READING THE TRUTH; its matter from FALSE_MATTERS alone. Its note
+ *            alone reads the truth: 'something' where the record holds a matter of the one named, else 'nothing'.
+ * THE LIMITS (the guard): no rumor is drawn from a house of crime the voices give no kind (`houseFamily.js ::
+ * CRIMINAL_KINDS`, by catalogue id, never by a word), nor of a person of such a house, nor from a catalogue entry whose id
+ * holds `slave` or `enslaved`; a rumor that accuses one the record does not never names a violent matter and never the
+ * seat's head. A true rumor of a violent matter points and names no act (its words).
+ * THE COUNT FOLLOWS THE SIZE (`rumorsTuning.js`); a town whose record holds too little holds fewer.
+ *
+ * Pure: no randomness, no clock, no write.
+ * @enforced-by tests/domain/rumors/townRumors.test.js
+ */
+import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
+import { RUMORS_TUNING } from './rumorsTuning.js';
+import { CRIMINAL_KINDS, SPEAKING_FAMILIES, houseFamilyOf } from '../voices/houseFamily.js';
+import { FAVOUR_OF, STRESS_FAMILY, TIE_GROUP } from '../voices/personGrounds.js';
+import { rootsOf } from '../voices/roots.js';
+import { pickKeyOf } from '../voices/voicePlan.js';
+import { cardHouseOf } from '../people/cardPowers.js';
+import { holdsMembership, rankIn } from '../people/membership.js';
+import { derivePowerStrata } from '../dossier/powerStrata.js';
+import { NPC_UNAVAILABLE_STATUSES } from '../entities/npcs.js';
+import { SUPPLY_FACTION_WANTS } from '../../data/supplyGoods.js';
+
+/** The kinds, in the order a place's draw reads the weights. */
+export const RUMOR_KINDS = Object.freeze(['true', 'half', 'false']);
+/** A dead wrong rumor's matter: small things alone (the ruling's short fixed list). */
+export const FALSE_MATTERS = Object.freeze(['short-weight', 'debt-dodged', 'night-goods', 'favour-bought', 'sweetheart']);
+/** The matters that are of violence: never the matter of a rumor that accuses one the record does not. */
+export const VIOLENT_MATTERS = Object.freeze(['crime.killing']);
+/** The sources, in the order a place tries them. */
+export const RUMOR_SOURCES = Object.freeze(['secret', 'crime', 'trouble', 'cold-tie', 'cold-power', 'debt', 'want']);
+/** A catalogue id the set never draws from. */
+const SLAVE_ID = /slave|enslaved/i;
+/** A trouble the set may speak of: the voices' known troubles, less any that names a faith. */
+const TROUBLE_SOURCES = Object.freeze(Object.keys(STRESS_FAMILY).filter((k) => k !== 'religious_conversion'));
+
+/** @param {unknown} v @returns {string} */
+const str = (v) => (typeof v === 'string' ? v.trim() : '');
+/** @param {string} key @returns {number} a draw in [0, 1) */
+const drawOf = (key) => mix32(fnv1a32(key)) / 4294967296;
+const UNAVAILABLE = new Set([...NPC_UNAVAILABLE_STATUSES, 'missing']);
+
+/**
+ * @typedef {object} RumorFacts
+ * @property {string} key the town's key
+ * @property {string} tier
+ * @property {Map<string, Record<string, any>>} people the persons a rumor may name: named, present, not of an excluded house
+ * @property {Set<string>} excludedPeople persons of a house the set never draws from
+ * @property {Set<string>} excludedHouses catalogue ids (or names) the set never draws from
+ * @property {Set<string>} seatHeads the head of each power of the seat
+ * @property {Set<string>} seatNames
+ * @property {Array<{ name: string, family: string }>} places the houses where talk is heard
+ * @property {Record<string, any>} s the record
+ */
+
+/** @type {WeakMap<object, RumorFacts>} */ const FACTS = new WeakMap();
+/** @type {WeakMap<object, ReadonlyArray<Rumor>>} */ const SETS = new WeakMap();
+
+/** @param {Record<string, any>} s @returns {RumorFacts} */
+export function rumorFactsOf(s) {
+  const held = FACTS.get(s);
+  if (held) return held;
+  const config = s.config && typeof s.config === 'object' ? s.config : {};
+  const institutions = /** @type {Record<string, any>[]} */ ((Array.isArray(s.institutions) ? s.institutions : []).filter((i) => i && typeof i === 'object'));
+  const excludedHouses = new Set();
+  /** @type {Map<string, Record<string, any>>} */ const houseByName = new Map();
+  for (const inst of institutions) {
+    const id = str(inst.catalogId) || str(inst.name);
+    houseByName.set(str(inst.name), inst);
+    if ((inst.category === 'Criminal' && !Object.hasOwn(CRIMINAL_KINDS, str(inst.catalogId))) || SLAVE_ID.test(id)) excludedHouses.add(id);
+  }
+  const npcs = /** @type {Record<string, any>[]} */ ((Array.isArray(s.npcs) ? s.npcs : []).filter((n) => n && typeof n === 'object' && str(n.id)));
+  const excludedPeople = new Set();
+  /** @type {Map<string, Record<string, any>>} */ const people = new Map();
+  for (const n of npcs) {
+    const house = houseByName.get(cardHouseOf(/** @type {never} */ (n)) || str(n.institution));
+    if (house && excludedHouses.has(str(house.catalogId) || str(house.name))) { excludedPeople.add(str(n.id)); continue; }
+    if (str(n.name) && !n.ousted && !UNAVAILABLE.has(str(n.status))) people.set(str(n.id), n);
+  }
+  const strata = derivePowerStrata(/** @type {never} */ (s), { audience: 'owner' });
+  const ruler = strata.powers.find((/** @type {any} */ p) => p.role === 'ruler') || null;
+  const seatNames = new Set([ruler ? str(ruler.name) : '', ruler ? str(ruler.seatOf) : '', str(s.powerStructure?.governingName)].filter(Boolean));
+  const seatHeads = new Set(npcs.filter((n) => [...seatNames].some((p) => rankIn(n, p) === 1)).map((n) => str(n.id)));
+  const places = institutions
+    .filter((i) => !excludedHouses.has(str(i.catalogId) || str(i.name)))
+    .map((i) => ({ name: str(i.name), family: houseFamilyOf(i) || '' }))
+    .filter((p) => p.name && SPEAKING_FAMILIES.includes(p.family) && p.family !== 'hall');
+  const facts = { key: pickKeyOf(s), tier: str(s.tier) || str(config.settType), people, excludedPeople, excludedHouses, seatHeads, seatNames, places, s };
+  FACTS.set(s, facts);
+  return facts;
+}
+
+/**
+ * @typedef {object} Rumor
+ * @property {string} id
+ * @property {'true' | 'half' | 'false'} kind
+ * @property {string} source one of RUMOR_SOURCES, or 'false'
+ * @property {string} matter the pool's matter: a source, `crime.<kind>`, or one of FALSE_MATTERS
+ * @property {string} [person] @property {string} [other] @property {string} [target] @property {string} [wrong]
+ * @property {'person' | 'house' | 'power' | 'side' | null} wrongIs
+ * @property {string} [house] a house of crime's catalogue id @property {string} [wrongHouse] a house's name
+ * @property {string} [power] @property {string} [otherPower] @property {string} [trouble] @property {string} [want]
+ * @property {string} [tie] a tie's id
+ * @property {{ name: string, family: string } | null} place where it is heard
+ * @property {'something' | 'nothing' | null} so a dead wrong rumor's note
+ * @property {{ kind: 'person' | 'house' | 'power' | 'trade', id: string }} card the card that holds the matter
+ */
+
+/**
+ * THE GUARD: every limit, asked of one rumor.
+ * @param {Partial<Rumor> & Record<string, any>} r @param {RumorFacts} facts @returns {boolean}
+ */
+export function rumorAdmitted(r, facts) {
+  if (!r || !RUMOR_KINDS.includes(str(r.kind))) return false;
+  for (const id of [r.house, r.wrongHouse, r.trouble, r.want, r.power, r.otherPower].map(str).filter(Boolean)) {
+    if (SLAVE_ID.test(id) || facts.excludedHouses.has(id)) return false;
+  }
+  if (r.house && !Object.hasOwn(CRIMINAL_KINDS, str(r.house))) return false;
+  if (r.want && (SUPPLY_FACTION_WANTS[str(r.want)] || []).some((g) => SLAVE_ID.test(g))) return false;
+  if (r.trouble && !TROUBLE_SOURCES.includes(str(r.trouble))) return false;
+  for (const id of [r.person, r.other, r.target, r.wrong].map(str).filter(Boolean)) {
+    if (facts.excludedPeople.has(id) || !facts.people.has(id)) return false;
+  }
+  const accuses = r.kind === 'false' || (r.kind === 'half' && r.wrongIs === 'person');
+  if (accuses) {
+    if (VIOLENT_MATTERS.includes(str(r.matter))) return false;
+    const accused = r.kind === 'false' ? str(r.target) : str(r.wrong);
+    if (!accused || facts.seatHeads.has(accused)) return false;
+  }
+  if (r.kind === 'false' && !FALSE_MATTERS.includes(str(r.matter))) return false;
+  return true;
+}
+
+/**
+ * THE DEAD WRONG DRAW: the persons the record gives the town a reason to distrust (an end of a cold tie, a member of a
+ * power cold to the seat's, one who came grown), in a keyed order. It reads no secret's matter, no debt and no house of
+ * crime: a dead wrong rumor is right only by chance.
+ * @param {Record<string, any>} s @returns {string[]}
+ */
+export function deadWrongDrawOf(s) {
+  const facts = rumorFactsOf(s);
+  const reasons = new Set();
+  for (const t of /** @type {Record<string, any>[]} */ (Array.isArray(s.relationships) ? s.relationships : [])) {
+    if (t && TIE_GROUP[str(t.type)] === 'rival') { reasons.add(str(t.from)); reasons.add(str(t.to)); }
+  }
+  const coldToSeat = (/** @type {Record<string, any>[]} */ (Array.isArray(s.powerStructure?.factionRelationships) ? s.powerStructure.factionRelationships : []))
+    .filter((r) => Array.isArray(r?.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.some((/** @type {string} */ p) => facts.seatNames.has(p)))
+    .flatMap((r) => r.pair.filter((/** @type {string} */ p) => !facts.seatNames.has(p)));
+  for (const [id, n] of facts.people) if (coldToSeat.some((p) => holdsMembership(n, p))) reasons.add(id);
+  for (const [id, roots] of rootsOf(s)) if (roots.kind === 'came-grown') reasons.add(id);
+  return [...reasons].filter((id) => facts.people.has(id) && !facts.seatHeads.has(id))
+    .sort((a, b) => drawOf(`${facts.key}::rumors.distrust::${a}`) - drawOf(`${facts.key}::rumors.distrust::${b}`) || (a < b ? -1 : 1));
+}
+
+/**
+ * Every matter the record holds, by source, each with what a true, a half right rumor of it would say.
+ * @param {RumorFacts} facts @returns {Record<string, Array<{ key: string, true: Partial<Rumor>, half: Partial<Rumor> | null }>>}
+ */
+function mattersOf(facts) {
+  const { s, people, key } = facts;
+  /** @type {Record<string, Array<{ key: string, true: Partial<Rumor>, half: Partial<Rumor> | null }>>} */
+  const out = Object.fromEntries(RUMOR_SOURCES.map((src) => [src, []]));
+  const ids = [...people.keys()];
+  /** another person, keyed: never the seat's head, never one of `not` */
+  const wrongPerson = (/** @type {string} */ k, /** @type {string[]} */ not) => {
+    const pool = ids.filter((id) => !not.includes(id) && !facts.seatHeads.has(id));
+    return pool.length ? pool[Math.floor(drawOf(`${key}::rumors.wrong::${k}`) * pool.length)] : null;
+  };
+  for (const [id, n] of people) {
+    if (!n.secret) continue;
+    const w = wrongPerson(`secret::${id}`, [id]);
+    out.secret.push({ key: `secret::${id}`, true: { matter: 'secret', person: id, card: { kind: 'person', id } },
+      half: w ? { matter: 'secret', person: id, wrong: w, wrongIs: 'person', card: { kind: 'person', id } } : null });
+  }
+  const trades = facts.places.filter((p) => ['market', 'inn', 'workshop', 'water', 'grain'].includes(p.family));
+  for (const inst of /** @type {Record<string, any>[]} */ (Array.isArray(s.institutions) ? s.institutions : [])) {
+    const cid = str(inst?.catalogId);
+    if (inst?.category !== 'Criminal' || !Object.hasOwn(CRIMINAL_KINDS, cid)) continue;
+    const matter = `crime.${CRIMINAL_KINDS[cid]}`;
+    const front = trades.length && !VIOLENT_MATTERS.includes(matter) ? trades[Math.floor(drawOf(`${key}::rumors.front::${cid}`) * trades.length)] : null;
+    out.crime.push({ key: `crime::${cid}`, true: { matter, house: cid, card: { kind: 'house', id: cid } },
+      half: front ? { matter, house: cid, wrongHouse: front.name, wrongIs: 'house', card: { kind: 'house', id: cid } } : null });
+  }
+  const stresses = Array.isArray(s.stress) ? s.stress : s.stress ? [s.stress] : [];
+  const roster = new Set((Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : []).map((/** @type {any} */ f) => str(f?.faction)).filter(Boolean));
+  for (const st of stresses) {
+    const type = str(st?.type);
+    if (!TROUBLE_SOURCES.includes(type)) continue;
+    const stakes = /** @type {Record<string, any>[]} */ (Array.isArray(st?.cast?.stakes) ? st.cast.stakes : []).filter((k) => roster.has(str(k?.factionId)));
+    const losers = stakes.filter((k) => k.stake === 'loses').map((k) => str(k.factionId));
+    for (const g of stakes.filter((k) => k.stake === 'gains')) {
+      const power = str(g.factionId);
+      const lose = losers.length ? losers[Math.floor(drawOf(`${key}::rumors.side::${type}::${power}`) * losers.length)] : null;
+      out.trouble.push({ key: `trouble::${type}::${power}`, true: { matter: 'trouble', trouble: type, power, card: { kind: 'power', id: power } },
+        half: lose ? { matter: 'trouble', trouble: type, power: lose, wrongIs: 'side', card: { kind: 'power', id: power } } : null });
+    }
+  }
+  for (const t of /** @type {Record<string, any>[]} */ (Array.isArray(s.relationships) ? s.relationships : [])) {
+    const a = str(t?.from); const b = str(t?.to);
+    if (!people.has(a) || !people.has(b)) continue;
+    if (TIE_GROUP[str(t.type)] === 'rival') {
+      const w = wrongPerson(`tie::${str(t.id)}`, [a, b]);
+      out['cold-tie'].push({ key: `tie::${str(t.id)}`, true: { matter: 'cold-tie', person: a, other: b, tie: str(t.id), card: { kind: 'person', id: a } },
+        half: w ? { matter: 'cold-tie', person: a, other: b, wrong: w, wrongIs: 'person', tie: str(t.id), card: { kind: 'person', id: a } } : null });
+    }
+    if (str(t.type) === 'debtor_creditor') {
+      out.debt.push({ key: `debt::${str(t.id)}`, true: { matter: 'debt', person: a, other: b, tie: str(t.id), card: { kind: 'person', id: a } },
+        half: { matter: 'debt', person: b, other: a, wrongIs: 'side', tie: str(t.id), card: { kind: 'person', id: a } } });
+    }
+  }
+  const rels = /** @type {Record<string, any>[]} */ (Array.isArray(s.powerStructure?.factionRelationships) ? s.powerStructure.factionRelationships : [])
+    .filter((r) => Array.isArray(r?.pair) && r.pair.length === 2 && r.pair.every((/** @type {unknown} */ p) => roster.has(str(p))));
+  for (const r of rels.filter((x) => FAVOUR_OF[str(x.type)] === 'cold')) {
+    const [p, q] = r.pair.map(str);
+    const close = rels.filter((x) => FAVOUR_OF[str(x.type)] === 'close' && x.pair.includes(p)).map((x) => str(x.pair.find((/** @type {string} */ y) => y !== p)));
+    const w = close.length ? close[Math.floor(drawOf(`${key}::rumors.power::${p}::${q}`) * close.length)] : null;
+    out['cold-power'].push({ key: `power::${p}::${q}`, true: { matter: 'cold-power', power: p, otherPower: q, card: { kind: 'power', id: p } },
+      half: w ? { matter: 'cold-power', power: p, otherPower: w, wrongIs: 'power', card: { kind: 'power', id: p } } : null });
+  }
+  for (const label of /** @type {unknown[]} */ (Array.isArray(s.economicState?.factionWants) ? s.economicState.factionWants : [])) {
+    const want = str(label);
+    const goods = Object.hasOwn(SUPPLY_FACTION_WANTS, want) ? SUPPLY_FACTION_WANTS[want] : [];
+    if (!goods.length || goods.some((g) => SLAVE_ID.test(g))) continue;
+    out.want.push({ key: `want::${want}`, true: { matter: 'want', want, card: { kind: 'trade', id: want } }, half: null });
+  }
+  for (const src of RUMOR_SOURCES) out[src].sort((x, y) => drawOf(`${key}::rumors.matter::${x.key}`) - drawOf(`${key}::rumors.matter::${y.key}`) || (x.key < y.key ? -1 : 1));
+  return out;
+}
+
+/**
+ * THE TOWN'S ONE SET OF RUMORS.
+ * @param {Record<string, any> | null | undefined} settlement @returns {ReadonlyArray<Rumor>}
+ */
+export function townRumorsOf(settlement) {
+  if (!settlement || typeof settlement !== 'object') return Object.freeze([]);
+  const held = SETS.get(settlement);
+  if (held) return held;
+  const out = Object.freeze(composeRumors(settlement));
+  SETS.set(settlement, out);
+  return out;
+}
+
+/** @param {Record<string, any>} s @returns {Rumor[]} */
+function composeRumors(s) {
+  const T = RUMORS_TUNING;
+  const facts = rumorFactsOf(s);
+  const { key } = facts;
+  const count = Object.hasOwn(T.countByTier, facts.tier) ? T.countByTier[/** @type {keyof typeof T.countByTier} */ (facts.tier)] : T.countDefault;
+  const cap = Math.max(1, Math.ceil(count * T.sourceShare));
+  const matters = mattersOf(facts);
+  const distrust = deadWrongDrawOf(s);
+  const used = new Set();
+  /** @type {Record<string, number>} */ const bySource = {};
+  let falseAt = 0;
+  /** @type {Rumor[]} */ const out = [];
+  const totalWeight = RUMOR_KINDS.reduce((a, k) => a + T.kindWeights[/** @type {keyof typeof T.kindWeights} */ (k)], 0);
+  /** @param {string} kind @param {number} i @returns {Partial<Rumor> | null} */
+  const fill = (kind, i) => {
+    if (kind === 'false') {
+      if (falseAt >= distrust.length) return null;
+      const target = distrust[falseAt];
+      const matter = FALSE_MATTERS[Math.floor(drawOf(`${key}::rumors.false::${falseAt}`) * FALSE_MATTERS.length)];
+      falseAt += 1;
+      return { source: 'false', matter, target, wrongIs: null, card: { kind: 'person', id: target } };
+    }
+    const order = [...RUMOR_SOURCES].sort((a, b) => drawOf(`${key}::rumors.source::${i}::${a}`) - drawOf(`${key}::rumors.source::${i}::${b}`));
+    for (const src of order) {
+      if ((bySource[src] || 0) >= cap) continue;
+      const m = matters[src].find((x) => !used.has(x.key) && (kind === 'true' || x.half));
+      if (!m) continue;
+      used.add(m.key);
+      bySource[src] = (bySource[src] || 0) + 1;
+      return { source: src, wrongIs: null, ...(kind === 'true' ? m.true : m.half) };
+    }
+    return null;
+  };
+  for (let i = 0; out.length < count && i < count * 3; i += 1) {
+    let u = drawOf(`${key}::rumors.kind::${i}`) * totalWeight;
+    let kind = RUMOR_KINDS[RUMOR_KINDS.length - 1];
+    for (const k of RUMOR_KINDS) { const w = T.kindWeights[/** @type {keyof typeof T.kindWeights} */ (k)]; if (u < w) { kind = k; break; } u -= w; }
+    const body = fill(kind, i);
+    if (!body) continue;
+    const place = facts.places.length ? facts.places[Math.floor(drawOf(`${key}::rumors.place::${i}`) * facts.places.length)] : null;
+    const target = body.target;
+    /** @type {any} */ const r = { id: `rumor.${out.length + 1}`, kind, place, so: null, ...body };
+    if (kind === 'false') {
+      const npc = facts.people.get(/** @type {string} */ (target));
+      const debtor = (Array.isArray(s.relationships) ? s.relationships : []).some((/** @type {any} */ t) => t?.type === 'debtor_creditor' && str(t.from) === target);
+      r.so = npc?.secret || debtor ? 'something' : 'nothing';
+    }
+    if (rumorAdmitted(r, facts)) out.push(r);
+  }
+  return out;
+}

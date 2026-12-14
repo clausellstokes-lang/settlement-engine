@@ -38,15 +38,45 @@ The tab today, at this release (no rumor ledger; the Realm's door closed): the m
 heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be
 true." and the closed door's mark; the player view and the shared page print the first sentence and the mark.
 
+## UNIT 2, THE SET (red first)
+
+- `src/domain/rumors/townRumors.js`: `townRumorsOf(settlement)`, one keyed set a town read at view time, memoised on the
+  record; `rumorAdmitted` (the guard, every limit; every drawn rumor passes it); `deadWrongDrawOf` (the dead wrong
+  targets, drawn from cold ties, powers cold to the seat's and those who came grown, reading no secret, debt or house of
+  crime); `rumorFactsOf`. `src/domain/rumors/rumorsTuning.js`: `RUMORS_TUNING`.
+- `tests/domain/rumors/townRumors.test.js`, 10 cases over 18 births (`rm-<tier>-<i>`, three a tier): RED at the base
+  (the module absent), then 10 of 10 green. FOUR PLANTS, each in the code, each reds the test, each taken out and the
+  file's sha256 shown equal: the seat's head let through as a false rumor's target; a violent matter let through for a
+  rumor that accuses; the houses of crime with no kind and the entries holding `slave` let through; the dead wrong draw
+  made to read the secrets.
+- The tuning register walker (`tuningRegister.walker.test.js`) is red at the base on five counts (`ROOTS_TUNING`
+  unregistered; bare decimals and named constants in `roots.js`, `personGrounds.js`, `listEntryGoods.js`,
+  `printedFigures.js`, `publicProse.js`; the inventory not refrozen). Mine adds one row to the register (signed below)
+  and one line to the inventory's red: `RUMORS_TUNING: measured, not in the inventory`. The inventory is refrozen by its
+  ritual on the joined tree, not by this seat: FOR THE JOINER.
+
+READINGS TAKEN (N-96 (b)), each the cheaper honest one:
+1. "The powers' wants" is `economicState.factionWants` (goods; no power named on it): a want's rumor is true alone, its
+   card the town's trade. A want whose goods are none, or hold an id with `slave` or `enslaved`, is no source.
+2. "Who gains by a trouble" is read from the trouble's stored stakes (`stress.cast.stakes`, a power that gains), the
+   stored fact that says so; the table of a house's trade against a trouble's kind is not built.
+3. A trouble is a source where the voices count it known (`personGrounds.js :: STRESS_FAMILY`), less the change of
+   faith (it would name a faith).
+4. The violent matter (`crime.killing`) is told TRUE ALONE: no half right rumor sets it on a wrong house.
+5. A person of a house the set never draws from is out of every rumor, as teller's place, subject or target.
+6. A dead wrong rumor's note: "something" where the one named holds a secret or owes a debt, else "nothing".
+
 ## FOR THE OWNER'S SIGNING
 
-(none yet)
+- `RUMORS_TUNING` (new, draft): countByTier thorp 2, hamlet 3, village 4, town 6, city 8, metropolis 10 (default 4);
+  kindWeights true 0.4, half 0.3, false 0.3; sourceShare 0.3. Held by `tests/domain/rumors/townRumors.test.js`.
 
 ## SIGNED BY THE SEAT (N-96)
 
-(none yet)
+- `tests/lint/.tuning-register.json`: no row, then one DRAFT row for `src/domain/rumors/rumorsTuning.js#RUMORS_TUNING`
+  (the table my unit adds; its units and note).
 
 ## RESUME PLAN
 
-Units 2 (the set, red first), 3 (the words and the tab), 4 (the whisper, after PEOPLE VOICES 2's close is named),
+Unit 3 (the words and the tab), 4 (the whisper, after PEOPLE VOICES 2's close is named),
 5 (the lifting's measure, by message), then the close, as the start file lists them.
