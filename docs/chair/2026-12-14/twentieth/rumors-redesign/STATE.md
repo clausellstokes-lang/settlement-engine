@@ -8,7 +8,7 @@ measure again. Start file `docs/chair/2026-12-14/twentieth/prompts/START-RUMORS-
 `a40092a4746934a4`, sha256 `de228952...5ec2`, matched at seating. Branch `lane/rumors-redesign-2026-12-14`, read by name
 at seating at `d6aa6da2b4161bed89a8e4af04e7328d95c9ce17`, equal to the checkout letter for letter.
 
-CLOSE LINE: `RUMORS REDESIGN 3 STOP <the remote tip that carries this STATE>`: unit 4 built and pushed; two kept stops wait on the chair's word (UNIT 4, THE STOPS).
+CLOSE LINE: `RUMORS REDESIGN 3 STOP <the remote tip that carries this STATE>`: unit 4 built and pushed on a construction the chair's messages (read late) had not signed; two kept stops wait on the chair's word (UNIT 4, THE STOPS); RESUME PLAN 4a and 4b owed.
 
 ## STEP 1, THE BASE (19:09 to 19:13 UTC on 2026-12-14; sent to the chair)
 
@@ -165,6 +165,21 @@ A successor on another account starts from this file alone:
    in 64 towns), both in UNIT 4 above. A successor reads the chair's entries newer than 19:58 UTC on 2026-12-14 for that
    word and builds only what it rules, then unit 6 (the close: twenty rumors old beside new on the new deal, for the owner).
 4. The measure of the key's reach is the chair's wording, by message alone: a successor asks the chair for it.
+4a. OWED FIRST, BY THE CHAIR'S TWO MESSAGES OF 19:33 AND 19:48 UTC, WHICH REACHED THIS SEAT ONLY AT 20:01 UTC, AFTER UNIT 4
+   WAS PUSHED: UNIT 4'S CONSTRUCTION IS NOT THE ONE SIGNED. The signed construction is ONE DOOR FOR EVERY LANE,
+   `src/domain/display/seedDraw.js` (`seedDrawOf(settlement, label)`: a draw from 0 up to 1, or null where the record holds
+   no seed), taken BYTE FOR BYTE from `lane/players-gain-build-2026-12-14` at `723dd2202ffa2afa02defbc6cea06f4a2d375cbb`,
+   sha256 `d2f8e1d151bca7a5a44c4df77c75840f9d2d6e3a7bac29c42d63a718e8d3ad7c` (`git show <sha>:<path> > <path>`; never merge
+   that lane). THE SUCCESSOR: (i) asks the chair by message whether `rumorDrawOf` in `townRumors.js` is replaced; (ii) on the
+   chair's word, aims at the door ONLY the draws that decide a FACT a reader's page may withhold (which rumor is dealt, its
+   kind, its matter, whom it names; T-15 point 2 (a)), red first, one plant a family of draws, a null draw failing closed
+   (nothing dealt by that draw; no lift); a draw that only chooses the app's words (the line of a pool, where it is heard)
+   stays as it was before unit 4; (iii) keeps the four guarantees of `rumorsKeyReach.test.js`, worded by what holds;
+   (iv) measures again after, old beside new, and says what moves on the maker's page FOR THE OWNER.
+4b. FOUND BY THE JOIN'S CURES IN THIS LANE'S FILES (the chair's message of 19:48 UTC), each cured by the guard's own rule
+   (register, type, name the loop), never by a row that lets a file off a guard (a kept stop): the lint guard of sameness
+   reads `rumorLines.js :: RUMOR_LINES` as unregistered; the any-cast baseline counts three of this lane's files; the
+   seed-loop totality counts two.
 5. The measure's script stands outside the repository: re-make it from RUMORS REDESIGN 1's recipe below and the class
    definitions in STEP 2 above; at this lane's tip after unit 3 it must give the figures of the last MEASURE AFTER above.
 
