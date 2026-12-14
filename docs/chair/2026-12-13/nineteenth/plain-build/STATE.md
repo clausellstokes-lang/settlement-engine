@@ -319,3 +319,31 @@ again.
   `g5FirstSurveyPdfTwins`, `g5FirstSurveyCopy`, `doorSites.walker`: green but three base reds: the step 1 two, and
   `samenessCensus.walker`'s unread-source arm (two `.png` files under the look samples), A BASE RED NAMED IN NO STATE
   BEFORE, run at the base `84757e85e` in the scratch worktree: the same two files.
+
+SIGNED BY THE SEAT (N-96), PLAIN BUILD 2, continued:
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/postGenCoach.test.jsx` | (no case) | one case: on a phone, at the last step, one control reads "Done" | the chair's ruling of 00:57 UTC, F2 |
+| `tests/lint/presumedThings.widened.register.json` | (no row of `nextSteps.js`) | two rows, "Save to Library" and "Your library is full. Free a slot or upgrade.", each with its reason | SIGNED BY THE CHAIR, (A) of 00:57 UTC |
+
+## THE STOP RULED (the chair's message of 00:57 UTC on 2026-12-14), BUILT
+
+- (A), SIGNED BY THE CHAIR: two rows in the widened register for `generate/nextSteps.js`, one per sentence as it
+  stands, thing `house: library`, each reason saying why the presumption holds (the page's own save control; a line
+  shown only to a person whose library is full; the app's library, never a town's). THE NET FIGURE: the file's four
+  old rows left at `2159b66b4`, two come in here: the register is two rows SHORTER than at the base. Nothing else of
+  the register moves. THE PLANT: a third literal of the kind ("Open the library and choose one.") planted in
+  `nextSteps.js` turns arm 1 red on that line alone (beside the Defense tab's base red); taken out, the file's sha256
+  equal.
+- F2: AT THE LAST STEP THE WORDED BUTTON IS NOT SHOWN (`PostGenCoach.jsx`, the phone card); the primary's "Done" is the
+  one. RED FIRST: the new case red at `68828496a` (two buttons named "Done" at the last step), green after; the coach's
+  37 cases green. THE PLANT: the condition put back to always: red; taken out, sha256 equal.
+- THE SAVE BUTTON'S FIND, MEASURED, AND IT WAS MINE AND WRONG: `canSave()` is false only for the `anon` tier
+  (`maxSaves` 0) or a staff persona with no session; a profile's tier is held by the database to `free` or `premium`
+  (the first migration's check), and `resolveTier` maps only those. So a signed-in person always sees "Save to Library"
+  and the press saves; at the cap the server refuses and the page says `errors.saveFailed`. A signed-in person never
+  reads "free account" on the save button today: nothing to cure, no case written (it would be green at the base).
+  THE SAME MEASURE SAYS: the card's full-library step (`signedIn && !canSave`) is reached by no signed-in person
+  today, so its one ruled line is shown to no one. Named for the chair, not built.
+- F6, F7: the chair's word, right as taken. THE TWO BASE REDS: held for the join's one signing, not taken again.

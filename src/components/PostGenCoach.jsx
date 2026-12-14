@@ -477,15 +477,18 @@ export default function PostGenCoach() {
             </Button>
           )}
           <span style={{ flex: 1 }} />
-          {/* Always-present escape hatch from any step. */}
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={close}
-            style={{ color: MUTED }}
-          >
-            {t('onboarding.coach.dismiss')}
-          </Button>
+          {/* The worded escape hatch, at every step but the last, where the primary's own "Done" is the one (the
+              nineteenth chair's ruling of 2026-12-14 on F2: no two controls of the card bear one name). */}
+          {!isLast && (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={close}
+              style={{ color: MUTED }}
+            >
+              {t('onboarding.coach.dismiss')}
+            </Button>
+          )}
           <Button
             variant="primary"
             size="sm"

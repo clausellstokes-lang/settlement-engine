@@ -205,6 +205,22 @@ describe('PostGenCoach — what\'s-next steps', () => {
     expect(localStorage.getItem('sf:guidance:wizard_next_steps')).toBe('1');
   });
 
+  it('at the last step on a phone one control reads "Done" (the worded button is not shown there)', () => {
+    // The nineteenth chair's ruling of 2026-12-14 00:57 UTC on F2: the worded button and the last step's primary both
+    // read "Done", so at the last step the worded button is not shown and the primary's "Done" is the one.
+    setViewport(390, 844);
+    render(<PostGenCoach />);
+    // At the first step the worded button is there and reads "Done" (the anchor: the control exists).
+    expect(screen.getAllByRole('button', { name: 'Done' })).toHaveLength(1);
+    let guard = 0;
+    while (screen.queryByRole('button', { name: 'Next' }) && guard < 10) {
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+      guard += 1;
+    }
+    expect(guard).toBeGreaterThan(0);
+    expect(screen.getAllByRole('button', { name: 'Done' })).toHaveLength(1);
+  });
+
   it('a legacy sf:dismissed_whats_next dismissal read-once-migrates to the unified key', () => {
     // The pre-consolidation WizardNextSteps dismissal carries forward — a keeper
     // who already dismissed the What's-next guide is never re-taught.

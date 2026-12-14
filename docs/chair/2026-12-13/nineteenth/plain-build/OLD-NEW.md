@@ -84,6 +84,7 @@ of steps stand.
 | the refine step | Refine the details / Rename or tweak fields inline, then re-roll anything that misses. | Refine the details |
 | the map step (not offered while the Realm is closed) | Place it on your world map / Drag it from your library onto the map to link trade and neighbours. (or: Save it first, then drag it from your library to link trade and neighbours.) | Place it on your world map |
 | the card's worded button, on a phone | I've got it from here | Done |
+| the same, at the last step (where the primary already reads "Done") | I've got it from here | (not shown: the primary's "Done" is the one) |
 | the card's name, read by a screen reader only | What is next for this dossier | What is next for this dossier (unchanged; now drawn from the line below) |
 | (printed nowhere: the card's registered line) | A short, state-aware list of what to do with a fresh settlement. | What is next for this dossier |
 | (printed nowhere: three lines once meant for a first dossier) | Every tab is a different angle on the same place. Start with Overview. / The rail shows the steps the engine took. Open any to see what it decided. / Sign in and your work survives the tab close. Your first three saves are free. | (gone) |
