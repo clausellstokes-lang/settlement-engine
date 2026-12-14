@@ -144,14 +144,50 @@ against 313,994. The tree before merge 15 already stood over the raw budget (1,2
 `data` +75,325 raw (the supply's tables, about 64,600 of it, are unit 4's), `engine-core` +4,665, `index` +4,154; every
 other chunk equal. No ceiling is raised or taken again: the rest is HELD FOR THE JOIN'S ONE SIGNING, listed below.
 
+## UNIT 4, THE SUPPLY'S TABLES ON THE FIRST PAGE (row A1; 06:31 UTC)
+
+ONE BUILD AND ONE READING, after unit 3 stood (the build report of that tree, the same scratch plugin):
+
+- On the first page: `domain/supply/listEntryGoods.js`, `supplyLaws.js` and `supplyAccount.js` ride `engine-core`;
+  `data/supplyGoods.js` and `data/supplyRecipes.js` ride `data`. `supplyLaws.js` and `supplyAccount.js` are excisions
+  that no rule places: Rollup co-locates them with their eager importer.
+- THE THREE EDGES: `region/deriveRegionalState.js` (engine-core, first page) calls `catalogueGoodsOfList` at once (its
+  lines 292 and 293); `region/tradeLinks.js` (engine-core, first page) calls `catalogueGoodsIntersect` at once (lines 64
+  and 65); `region/discoverDependencyCandidates.js` calls `catalogueGoodsIntersect` too, but since unit 3 it rides a lazy
+  chunk of its own. And a generator (`generators/resourceGenerator.js`) imports `listEntryGoods.js`, which seeds it into
+  the derived engine-core grouping.
+- THE HELPERS READ THE TABLES: `catalogueGoodsOfList` and `catalogueGoodsIntersect` read `SUPPLY_GOODS` (through
+  `ownGoodOfKey`) and `supplyLaws.js :: goodsOfListName`, which reads `supplyAccount.js :: SUPPLY_TABLES` and the goods'
+  table. No pure helper that imports no table can be moved to cut an edge; a cut would make a path wait. NO CUT.
+
+THE RISE, SIGNED BY THE CHAIR (the start file's unit 4; N-115 point 4 (c)), BUILT in each test's own form with a note
+dated 2026-12-14, "signed by the nineteenth chair":
+
+- `tests/build/engineChunkLazy.test.js`: the orphan-excision arm admits `/src/domain/supply/supplyLaws.js` and
+  `/src/domain/supply/supplyAccount.js` by name (`ADMITTED_EAGER_EXCISIONS`); nothing else in the file moves.
+- `tests/build/supplyTablesLazy.test.js`: its three arms admit the two readers and the two tables they read
+  (`ADMITTED`): `supplyLaws.js`, `supplyAccount.js`, `supplyGoods.js`, `supplyRecipes.js`. The other two readers
+  (`depositWithholding.js`, `supplyTownInputs.js`) stay guarded; nothing else in the file moves. While both tables are
+  admitted, the dist arm checks no table; it guards again the day the admission is struck.
+- No budget's figure is taken again; the bytes are LISTED FOR THE JOIN'S ONE SIGNING below (JOIN CURES 5's measure by
+  stubbed scratch builds, taken as it stands: `data` +64,556 raw / +14,691 gzip / +11,834 Brotli, `engine-core` +2,511
+  / +715 / +741).
+
+PROVED: both files green after the build, 39 of 39 (`VERIFY_DIST=1`); at the base they were red (unit 2: the orphan arm
+1, `supplyTablesLazy` 3). ONE PLANT: `import './depositWithholding.js';` put into `listEntryGoods.js` (a third supply
+file on the first page) reddens both guards, 2 cases, each naming `depositWithholding.js`; the file's sha256 equal again
+after (`51e0260100a722c2db8219d7ff88bb264dbe76998747205d4cfb3df30252e386`). No line of the product moved: no birth can move.
+`tests/lint/negativeAssertionAnchor.walker.test.js` names neither changed file; its two reds name other lanes' test files
+(ANOTHER'S, one line).
+
 ## THE TABLE OF UNITS
 
 | unit | what | state |
 |---|---|---|
 | 1 | the base | BUILT `911cb8013` |
 | 2 | the measure | BUILT `bebc0e05c` |
-| 3 | the two lazy chunks leave the first page | this commit |
-| 4 | the supply's tables (row A1) | to build after 3 |
+| 3 | the two lazy chunks leave the first page | BUILT `bdea4f4f8` |
+| 4 | the supply's tables (row A1) | this commit |
 | 5 | the close | |
 
 ## SIGNED BY THE SEAT (N-96)
@@ -159,6 +195,7 @@ other chunk equal. No ceiling is raised or taken again: the rest is HELD FOR THE
 | file | old | new | cause |
 |---|---|---|---|
 | the choice (COMMON point 16 (b)) | the brief's two readings (a leaf; the listed module off the list) | a third: the IMPORTER excised and pinned beside the module it reads | the standing guard's own remedy and the config's convention; measured, it puts the fewest bytes on the first page (unit 3's table); sent to the chair at step 1 for its overrule |
+| the choice (COMMON point 16 (b)) | "admit those two files" (the start file's unit 4) | in `supplyTablesLazy.test.js`, the two readers AND the two tables they read: the signed rise's bytes are the tables', and the readers alone would leave its two table arms red | the chair's to strike: two rows |
 | the choice (COMMON point 16 (b)) | births compared by towns generated | births held by the six worker bundles byte-identical and no source module changed | placement only; the generating code is the same bytes |
 
 ## LISTED FOR THE JOIN'S ONE SIGNING
@@ -168,16 +205,19 @@ other chunk equal. No ceiling is raised or taken again: the rest is HELD FOR THE
 | the first-paint raw budget | 1,175,492 against 1,307,501 after unit 3 (1,223,357 before merge 15) | `tests/build/vendorPdfLazy.test.js` |
 | the first-paint gzip budget | 373,999 against 411,350 after unit 3 (391,386 before merge 15) | the same |
 | the first-paint Brotli budget | 313,994 against 344,448 after unit 3 (328,153 before merge 15) | the same |
+| the supply's rise on the first page (signed by the chair, N-115 point 4 (c)) | `data` +64,556 raw / +14,691 gzip / +11,834 Brotli; `engine-core` +2,511 / +715 / +741 (JOIN CURES 5's measure) | `tests/build/engineChunkLazy.test.js`, `tests/build/supplyTablesLazy.test.js` (the admission) |
 
 ## FOR THE JOINER
 
 - Changed on this lane: `vite.config.js` (one row on line 485, beside `institutionCategory.js`; one note appended at the
-  file's foot); this STATE. `vite.config.js` and the files under `tests/build` are this lane's alone among the running
+  file's foot); `tests/build/engineChunkLazy.test.js` and `tests/build/supplyTablesLazy.test.js` (the signed admission
+  and its note, unit 4); this STATE. `vite.config.js` and the files under `tests/build` are this lane's alone among the running
   seats. A merge keeps the row on line 485 and the foot note; no other line of the file moves.
 
 ## NAMED, NOT BUILT
 
-- (none yet)
+- The region's code rides the first page while the Realm's door is shut (`deriveRegionalState.js`, `tradeLinks.js`,
+  `graph.js` and the supply's readers and tables behind them).
 
 ## RESUME PLAN
 
@@ -188,7 +228,6 @@ this file. Make the checkout at this lane's remote tip, `npm ci`, `npm run build
 that is not BUILT. The first page is measured by `vendorPdfLazy.test.js`'s three functions; a scratch copy of them, and
 a build report that wraps the repository's config with one plugin writing each chunk's modules and Rollup's
 `getModuleInfo().importedIds`, are each a few dozen lines and are rewritten from that description (never committed).
-UNIT 4 NEXT: one build and one reading of the three edges into `listEntryGoods.js` (JOIN CURES 5's STATE, row A1, at
-`1a3eebe6ce41`); a cut only by one pure helper moved to a leaf that imports no table; otherwise the chair's signed
-admission in `tests/build/engineChunkLazy.test.js` and `tests/build/supplyTablesLazy.test.js` as the start file's unit 4
-words it, with one plant.
+UNIT 5 NEXT, THE CLOSE: read the record for entries newer than the seating that name this seat; write this file whole
+(the one table of bytes by chunk at three trees: before merge 15, the base, the tip); push; send
+`FIRST PAINT 1 BUILT <sha>` to the chair.

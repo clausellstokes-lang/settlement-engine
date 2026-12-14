@@ -236,9 +236,17 @@ describe('engine chunk — no first-paint-reachable excision is left unpinned', 
     ).not.toHaveLength(0);
   });
 
+  // SIGNED BY THE NINETEENTH CHAIR, 2026-12-14 (N-115 point 4 (c); FIRST PAINT 1, unit 4). The supply's two readers
+  // reach the first page: the region's readers (deriveRegionalState.js, tradeLinks.js) and a generator read
+  // domain/supply/listEntryGoods.js, whose helpers read supplyLaws.js and the goods' table at once, and supplyLaws.js reads
+  // supplyAccount.js. No cut without making a path wait. The rise: about 64,600 B raw (14,700 gzip, 11,800 Brotli) on the
+  // eager `data` chunk and about 2,500 B on engine-core, LISTED FOR THE JOIN'S ONE SIGNING
+  // (docs/chair/2026-12-13/nineteenth/first-paint/STATE.md). These two alone; a third excision so reached still reddens.
+  const ADMITTED_EAGER_EXCISIONS = ['/src/domain/supply/supplyLaws.js', '/src/domain/supply/supplyAccount.js'];
+
   it('every excised module the first paint reaches is PLACED by manualChunks', () => {
     const { manualChunks } = viteConfig.build.rollupOptions.output;
-    const orphans = reachable.filter(frag => !manualChunks(join(ROOT, frag.slice(1))));
+    const orphans = reachable.filter(frag => !manualChunks(join(ROOT, frag.slice(1))) && !ADMITTED_EAGER_EXCISIONS.includes(frag));
     expect(
       orphans,
       `first-paint-reachable but UNPINNED (Rollup co-locates these into the lazy `
