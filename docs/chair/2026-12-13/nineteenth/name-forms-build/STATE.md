@@ -990,3 +990,62 @@ three edges after merge 24 are the first page's builder's; a fourth is a STOP.
    Greek-inspired, as start file 6's unit 5 words them, each with its guarantee's cases red first, drawn only from the
    entries `PEOPLES.tsv` (on `lane/peoples-count-2026-12-14`) marks as that people's own; ten people a tier old beside new
    under WORDS A VISITOR WILL READ.
+
+# NAME FORMS BUILD 7: STATE, CARRIED ON
+
+A builder seat of the nineteenth chair, seated about 07:40 UTC on 2026-12-14, session `session_01FbPLbeZediFC72UnyUEEQN`,
+the successor of NAME FORMS BUILD 6 by pointer and by guarantee. Its lane read by name at seating: `24f44601f05a`, equal to
+HEAD letter for letter. Start file `prompts/START-NAME-FORMS-BUILD-7.txt` on the record at `699c22b9f3e4`, its sha256
+`ec3c2738...5d9b` matched. Read: COMMON whole, the start files 7, 6 and 5, this STATE, N-57 point 4, N-117 to N-123.
+
+## STEP 1, THE BASE (by message at 07:45 UTC, asking nothing)
+
+- Deepened; `npm ci` exit 0. THE BASE FIGURES TAKEN FROM NAME FORMS BUILD 6's STATE by N-96 (d) (the tip is the one it names).
+- UNIT 2 WAS BUILT BY THE PREDECESSOR (N-123 point 5): `tests/domain/voices/familyNameOfForms.test.js` 4 of 4 by name here.
+
+## UNIT 3, THE THIRD OF THE THREE ROWS (N-57 point 4 (a) (3)): dp-thorp-109's three files
+
+- THE SHAPE, the files' own: a man of two parts whose later mention prints in the seal line ("<other> needs <him>'s seal on
+  certain papers; <later> needs <role>'s silence ...") beside ANOTHER MAN OF TWO PARTS, the line's other party, whose second
+  part the rename takes; every edge of his holds that man (else K12-S6 keys the edge to him alone and it moves, so
+  `personRenameAiCopy`'s "no other sentence written under the other man's surname" cannot hold); a goal keyed to him; a goal
+  that names him. Read by a probe of the seat's own (outside the repository, through a scratch vitest config), proven on a
+  tree before the rows (`9162b09f8`): it finds dp-thorp-109 there, the one birth of dp-thorp and dp-hamlet 0 to 299 that holds it.
+- SEARCHED AT THIS TIP, no culture pinned: dp-thorp 0 to 5,999, dp-hamlet 0 to 4,999, dp-village 0 to 299, dp-town 0 to 199;
+  11,500 births. Candidates (the seal line on a man of two parts): 14. HOLDING THE WHOLE SHAPE: 4, dp-thorp-1163
+  (Latin-inspired), dp-thorp-5200 (Germanic-inspired), dp-hamlet-2254 (Celtic-inspired), dp-hamlet-3874 (Slavic-inspired).
+- CHOSEN, N-96 (b): dp-thorp-5200, "Megingoz Clemens" beside "Karl Müller": the shape under the forms AS BUILT, a thorp as the
+  case was. dp-thorp-1163 is lower but of a culture with no row yet: this seat's own unit 4 builds that row next and would
+  move it, so it is passed over; named in the files' note.
+- SAID PLAINLY: a first pick, dp-hamlet-308 (a looser rule: the line's other party was "Norbert", one name alone, and the
+  other man of two parts stood outside the edge), left `personRenameAiCopy` red at its K12-S6 assertion; the rule was then
+  made strict and run again. Nothing of it was committed.
+- RE-AIMED (`84da75311`), each name pin alone: 18 red at the base (2, 1, 15) to 68 of 68 in the three files. The made
+  fixtures that also say "Gregor Weber" (the fail-closed case, R9, R15's contract, a rename that moves nothing) are not the
+  birth's and stand as they were.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/domain/personRenameReachesSentences.test.js` (3 cases and the birth's line) | `dp-thorp-109`, "Gregor Weber", "; Weber needs the fence" | `dp-thorp-5200`, "Megingoz Clemens", "; Clemens needs the fence" | N-57 point 4 (a) (3): the shape found by the files' own rule under the forms as built |
+| `tests/store/personRenameAiCopy.test.js` (1 case and the birth's line) | `dp-thorp-109`, "Gregor Weber" renamed "Schneider" | `dp-thorp-5200`, "Megingoz Clemens" renamed "Müller" | the same |
+| `tests/store/personRenameAiCopyHomes.test.js` (15 cases and the birth's line) | `dp-thorp-109`, "Gregor Weber", "; Weber", "Florentin Schneider" | `dp-thorp-5200`, "Megingoz Clemens", "; Clemens", "Karl Müller" | the same |
+
+## RESUME PLAN (NAME FORMS BUILD 7's, current: a successor starts here alone)
+
+The lane holds the join at merge 24 (`2aeec9fa90fa`). Read COMMON, your start file, this STATE whole, N-122 point 4, N-123
+and every newer entry naming this lane. Scratch is lost: remake a clean base worktree outside the repository and, for
+births, a probe run through a scratch vitest config (`mergeConfig` of the tree's `vite.config.js`, imported by its path;
+`test.include` the probe's own path; vite imported from `node_modules/vite/dist/node/index.js`). THE NAMED FILES are the 46
+and `doorFormsWithheld`; at this tip 13 red (NAME FORMS BUILD 6's 16 less the three files above, now whole). THE EDGE GUARD
+(N-120 point 2 (b)) before a push that changes an import under `src`.
+1. UNITS 2 AND 3 ARE BUILT. The three rows of N-57 point 4 (a): (1) waits for the join's one signing; (2) and (3) built.
+2. THE ROWS, ONE CULTURE A COMMIT: the Norse-, then the Latin-inspired, then the Celtic-, the Slavic- and the Greek-inspired,
+   as start file 6's unit 5 words them, each with its guarantee's cases red first, the family's reader
+   (`familyNameOfForms`) among the readers proven; drawn only from the entries `PEOPLES.tsv` (on
+   `lane/peoples-count-2026-12-14`) marks as that people's own; ten people a tier old beside new. THE NORSE-INSPIRED ROW:
+   NAME FORMS MEASURE 1's REPORT (on `lane/name-forms-measure-2026-12-13`, its Norse-inspired section) as N-18 point 5,
+   N-25 point 4, N-26 point 6 and N-27 point 4 amend it. A row moves dp-thorp-5200 only if it is Germanic-inspired; the
+   other three births above are of the rows to come.
+3. A PEOPLE'S RESEARCHED ENTRIES ARE BUILT IN ONLY WHERE A NEWER ENTRY SAYS THEY STAND AFTER THE SECOND READING.
