@@ -1,6 +1,6 @@
 # AFRICA WEST RESEARCH 1: EACH PEOPLE'S RULES AND REASONS OF NAMING (C)
 
-Written 16:23 UTC on 2026-12-14. Rules, never a list made by a rule: the families', the clans' and the houses' names are
+Written 16:21 UTC on 2026-12-14. Rules, never a list made by a rule: the families', the clans' and the houses' names are
 an authored, closed list (N-20 point 3 (d)). Each rule is put in the terms of the name forms' row (MEASURE.md, level 2):
 the forms, what kin share, what a later mention prints, what stands before the given name, the woman's form, the one name
 alone, the marks of high birth. WHERE THE AGE GIVES NO SHARE, NONE IS GIVEN: a share is the builder's to propose and the
