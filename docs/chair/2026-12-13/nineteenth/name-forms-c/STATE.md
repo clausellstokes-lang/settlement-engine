@@ -819,3 +819,32 @@ seat, the tradition frames) are the base's own, red at `61df4752` alike (each on
 FOR LETTER but for the file's line numbers. THE PLANT: the ties' restore taken out of the helper: the bracketed name's case red alone
 ("the premise: stored sentences name the person: expected 1 to be greater than 2"); taken out, the helper's sha256 `41658a06e0ab63f2`
 before and after.
+
+## UNIT 3, THE BASE'S REDS' FAILURE TEXTS, BASE BESIDE TREE (tests alone)
+
+THE 20 HOLDER FILES of C 4's RESUME PLAN (the 12 that hold a name of the base's Steppe-inspired shape, a given name of
+`NAMING_DATA.steppe` with one of its surnames, made again at `61df4752`, with C 2's and C 3's eight), run by name at `61df4752` and
+on the tree, the failure text compared CASE BY CASE (each FAIL block; durations and the test files' line numbers set aside). At the
+base 23 red, 184 green. On the tree before this unit 24 red: the 23 and ONE MORE, and four assertions moved inside the 23.
+
+- A FINDING: C 4'S CURE OF `bar4PeopleKinds` (a) warm-cold DID NOT HOLD. The case keys a pair by its two names SORTED
+  (`[npc1Name, npc2Name].sort().join('|')`); C 4 pinned "Qabul|Möge the Clever", which no sort gives, so the case found no tie and
+  stood red (expected 0 to be 2). The same two cards by id, the same two ties: re-pinned to "Möge the Clever|Qabul", and green. It
+  rests on the Steppe-inspired born names of r2r-hamlet-15.
+- FOUR ASSERTIONS MOVED INSIDE CASES RED AT THE BASE, each a card the row renamed (every town Steppe-inspired at base and tree,
+  probed; each card's sex, title, role and face unmoved), RE-PINNED TO THE SAME CARD BY ID:
+
+| file | row | old | new | the card |
+|---|---|---|---|---|
+| `faceHonorificsHolder` | MOVE r2r-thorp-3 | "Borchigid Kiyad", "Boat-Master Borchigid Kiyad" | "Walun the Clever", "Boat-Master Walun the Clever" | `npc_fishing_community` |
+| `holderTitleForms` | MOVE r2r-thorp-3 | "Borchigid Kiyad" | "Walun the Clever" | `npc_fishing_community` |
+| `holderTitleForms` | MOVE r2r-town-19 | "Bayarmaa Mangghud" | "Günji daughter of Belgütei" | `npc_monastery_or_friary` (C 4 re-aimed the same card in `styledTitleOnRows`) |
+| `holderTitleForms` | KEEP r2r-town-19 | "Bayarmaa Önggirad" | "Günji of the Yorqin" | `npc_brothel` |
+
+AFTER: 23 red, 184 green, THE 23 THE BASE'S OWN, EACH FAILURE TEXT THE BASE'S LETTER FOR LETTER BUT THREE, THE RENAME BARS' COUNTS,
+HELD (T-14 point 4; not this seat's): `personRenameAiCopyBar` "expected 153 to be 190" at the base, "expected 122" on the tree;
+`personRenameAiCopyServerBar` (1) the same, 153 and 122; (4) "expected 152 to be 189" at the base, 121 on the tree.
+
+NAMED, NOT CURED (a red of the base's own, resting on no Steppe-inspired name): `holderTitleForms` MOVE holds "r2r-town-12 Shahd
+al-Kindi: no card" at the base and on the tree alike, a card the Arabic-inspired row renamed (C 3 re-pinned the same card in
+`faceHonorificsHolder` to "Maymuna al-Sulamiyya" and not here); with it the base's own Greek-inspired rows of that case.

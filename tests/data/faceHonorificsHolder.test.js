@@ -49,7 +49,7 @@ function lineOf(seed, name) {
 const MOVE = Object.freeze([
   ['r2r-town-12', 'Maymuna al-Sulamiyya', 'female', 'the front man', 'Frontman', 'Nominal Owner Maymuna al-Sulamiyya'], // RE-PINNED 2026-12-14 (NAME FORMS C 3, the Arabic-inspired row): the same card, npc_veiled_c6491bd2b633dd93; was Shahd al-Kindi
   ['r2r-village-2', 'Cveta Klimov', 'female', 'the ferryman', 'Ferryman', 'Ferry Keeper Cveta Klimov'],
-  ['r2r-thorp-3', 'Borchigid Kiyad', 'female', 'the boat-headman', 'Headman', 'Boat-Master Borchigid Kiyad'],
+  ['r2r-thorp-3', 'Walun the Clever', 'female', 'the boat-headman', 'Headman', 'Boat-Master Walun the Clever'], // RE-PINNED 2026-12-14 (NAME FORMS C 5, the Steppe-inspired row): the same card, npc_fishing_community; was Borchigid Kiyad
   ['r2r-thorp-35', 'Messalina Maximus', 'female', 'the camp foreman', 'Foreman', 'Overseer Messalina Maximus'],
   ['r2s-insurgency-hamlet-0', 'Eirenika Comnenus', 'female', 'the headman', 'Headman', 'Chief Eirenika Comnenus'],
   ['r2s-mass_migration-hamlet-0', 'Plotina Varro', 'female', "the newcomers' spokesman", 'Spokesman', 'Speaker Plotina Varro'],
