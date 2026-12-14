@@ -531,3 +531,58 @@ SIGNED BY THE SEAT (N-96), this unit:
 
 THE RESUME PLAN ABOVE STANDS: unit 4, a dossier's page, is the next unit; then unit 5 when an entry says the join
 holds the sign-in's lane (the chair's message of 01:13 UTC: merge 11, with the doors' as merge 13).
+
+# PLAIN BUILD 3 (the successor on this lane)
+
+Seat: PLAIN BUILD 3, a builder of the nineteenth chair, this lane's one writer from 01:45 UTC on 2026-12-14. Start
+file `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-BUILD-3.txt` on the chair's record at `8cbf6dab4401`
+(sha256 `9111d613...77ee82`, matched). Its units: one merge of the join's tip; the sign-in (S1 to S27); one word for
+one thing on the first screens, the pricing page and the Compendium; the Compendium's MACHINERY and UNSURE rows; the
+pricing page's promises read against the code; dead copy. What stands above is PLAIN BUILD 1's and 2's and is not
+rewritten.
+
+## STEP 1: THE BASE (01:51 UTC on 2026-12-14)
+
+- The lane read by name at seating: `2c8ecbe3b045775279a515f442ff702ea711f930`, equal to the checkout letter for
+  letter. The join's tip `b595eb48f196`, the count's commit `dec089fbe2a4` on `lane/plain-surface-2026-12-13` and the
+  record `8cbf6dab4401`: each read by name, equal. Checkout unshallowed; `npm ci` exit 0.
+- The three push gates: `typecheck:ratchet`, `typecheck:domain:strict`, `lint`: each exit 0.
+- The base is PLAIN BUILD 2's close (COMMON point 16 (d)): its figures and its base reds are taken as this seat's.
+
+## UNIT 2: THE ONE MERGE OF THE JOIN'S TIP (`b595eb48f196`: the sign-in's, the doors' and the voices' lanes)
+
+- THE MERGE, its own commit `488eaee5f`: 165 commits of the join in, 11 of this lane's beside them. THREE CONFLICTS,
+  each in a file a unit of this lane changed, each resolved so that both sides stand:
+  - `generate/SaveToLibraryButton.jsx`: this lane's full library (the count's import and two store reads) and the
+    sign-in's E-32 point 3 (the door's pop-up asks for create account: its import and store read). Both kept whole.
+  - `site-pages/create-advanced/STATE.md`, its line 45: this lane's (p) and JOIN CURES 2's unit 5 struck the same
+    citation to the file's name; the join's wording stands (it says why the chips left).
+  - `words-build/STATE-A.md`, its line 245: both re-aimed the same two addresses. In the merged tree `PrioritySliders`
+    is mounted at line 186 and the resources' panel at line 493 (the file has 505 lines): this lane's addresses are
+    the true ones and stand; the join's note of the old line ("line 234 at that tip") is kept beside them.
+- No file outside the two sides' own changes moved (checked against both parents).
+- THE THREE GATES on the merged tree: each exit 0 (01:53 to 01:57 UTC).
+- RUNS BY NAME (01:58 UTC): 96 files: every test that renders or reads a file changed on both sides
+  (`HomeHero.jsx`, `PipelineRail.jsx`, `SaveToLibraryButton.jsx`, `en.js`, the door sites' table, the widened
+  register), every test that renders or pins the sign-in's files (unit 3's base), and the walkers. 89 green, 7 red:
+  - THE LANE'S BASE REDS, the same figures as PLAIN BUILD 1 and 2 left them: `phoneChromeFloor.census` (two arms;
+    liveness 1,933), `deepCraftKillList` (78 and 60), `proseNumerics` (three arms).
+  - THE JOIN'S OWN REDS, carried in by the merge, each RED THE SAME AT THE JOIN'S TIP `b595eb48f196` (run there in a
+    scratch worktree outside the repository): `negativeAssertionAnchor.walker` (seven files, the join's list line for
+    line: this lane's eight older files are no longer in it); `styleLaw.walker` (`src/data/voices/saidLines.js`, "a
+    stranger" 0 to 2, the voices' lane); `sourceCitationIntegrity.walker` ARM 2 (two lines of JOIN CURES 2's own
+    STATE, `join-cures/STATE.md` lines 120 and 121, quote the two old addresses its unit 5 re-aimed, as PLAIN BUILD 2's
+    first (p) commit did). Not this seat's files; FOR THE JOINER and JOIN CURES 4.
+  - ONE OF THIS LANE'S OWN, RED AT ITS PRE-MERGE TIP `2c8ecbe3b045` TOO, named in no STATE: `tests/copy/copy.test.js`,
+    "hero subtitle uses simulated in seconds framing": PLAIN BUILD 2's L2 took "Simulated in seconds, exported in a
+    click." out of the hero's subtitle and its pin was not moved with it. CURED HERE (COMMON 16 (a), (c)): the pin
+    holds the ruled line whole, keeps "never generated" (now anchored by it) and holds the simulator framing where it
+    stands (the owner's eyebrow). The anchors' walker banks the anchored site: its frozen row for `copy.test.js` 3 to
+    2. After: `copy.test.js` 26 of 26 green; the anchors' walker red only on the join's seven files.
+
+SIGNED BY THE SEAT (N-96), PLAIN BUILD 3:
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/copy/copy.test.js` | the hero's subtitle contains "simulated in seconds" | the subtitle is the ruled line whole; never "generated in seconds"; the eyebrow says "simulator" | L2, ruled; the pin PLAIN BUILD 2 missed |
+| `tests/lint/negativeAssertionAnchor.walker.test.js` | the frozen row `tests/copy/copy.test.js`: 3 | 2 | one site anchored by the pin above |

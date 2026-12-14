@@ -328,7 +328,7 @@ const FROZEN_UNANCHORED_NEGATIVES = Object.freeze({
   'tests/components/worldMapShellMemo.test.jsx': 1,
   'tests/components/worldPulseTranslation.test.jsx': 1,
   'tests/config/pageBackgrounds.test.js': 1,
-  'tests/copy/copy.test.js': 3,
+  'tests/copy/copy.test.js': 2,
   'tests/copy/localeParity.test.js': 1,
   'tests/copy/narrativeArchiveDisclosure.test.js': 1,
   'tests/copy/pricingP9.test.js': 8,

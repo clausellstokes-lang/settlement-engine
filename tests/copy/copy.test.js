@@ -139,11 +139,13 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     expect(line).not.toMatch(/\bAI\b/i); // anchored: the toBe above pins this line whole
   });
 
-  it('hero subtitle uses "simulated in seconds" framing (not "generated")', () => {
-    // The headline subtitle is what the first-visitor reads. Keep the
-    // simulator framing front-and-center.
-    expect(t('hero.subtitle').toLowerCase()).toContain('simulated in seconds');
-    expect(t('hero.subtitle').toLowerCase()).not.toContain('generated in seconds');
+  it('hero subtitle is the ruled line: no wait, never "generated"', () => {
+    // The headline subtitle is what the first-visitor reads. Row L2 of the plain surface (the nineteenth chair,
+    // 2026-12-14) took "Simulated in seconds, exported in a click." out: a wait and benefit talk. The eyebrow above it
+    // keeps the simulator framing ("A simulator for Dungeon Masters", the owner's).
+    expect(t('hero.subtitle')).toBe('Every street, every power, every reason the place hasn’t collapsed yet.');
+    expect(t('hero.subtitle').toLowerCase()).not.toContain('generated in seconds'); // anchored: the toBe above pins the line whole
+    expect(t('hero.eyebrow').toLowerCase()).toContain('simulator');
   });
 
   it('credit-pack heading is "Narrative Credit Packs" (not "AI Credit Packs")', () => {
