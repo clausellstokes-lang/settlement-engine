@@ -874,3 +874,84 @@ Arabic-inspired whole (`58de1385af`, and the Market square on the chair's word, 
 close inside this seat's line: the Mesoamerican- and Steppe-inspired twins, the older cultures' siege lines, T-12 point 2
 (b), (c) and (d), the goal's site, the plain column (the RESUME PLAN above, points 3 and 4). The gates at each push: exit 0
 (167, 1113, 0 errors, 40 warnings).
+
+# NAMES ROWS B 5: STATE (carried on from NAMES ROWS B 4 above; seated by the twentieth chair, T-17 point 6)
+
+Start file `docs/chair/2026-12-14/twentieth/prompts/START-NAMES-ROWS-B-5.txt` on the record at `b97ff190757a6d71` (its
+sha256 `79a6b62227a7dde4...2eba19` matched). The order: the Mesoamerican-inspired twins; the Steppe-inspired; the Latin-,
+Greek- and Norse-inspired siege lines (T-16 point 6 (c)); T-12 point 2 (b), (c), (d), each measured first; the goal's site
+and the plain column where the line allows; the close.
+
+## STEP 1, THE BASE (20:13 to 20:18 UTC)
+
+The lane read by name at `225f194878d739d89075b5ff65c0d5deaf9e459d`, the checkout equal; deepened; `npm ci` exit 0; the
+three push gates exit 0 (167, 1113, 0 errors, 40 warnings). The base figures and reds are B 4's (N-96 (d)). THE PROOF SET
+is B 3's 37 files by name.
+
+## UNIT 2, THE MESOAMERICAN-INSPIRED (20:18 to 20:30 UTC)
+
+Built as T-3 point 3 and T-8 point 1 sign them, no word of this seat's, by B 4's RESUME PLAN point 3 HOW: Agave-wine house
+(Alehouse, Ale house), Market plaza, Market plazas, Agave-wine maker (T-3 (b)), Great burial grounds (the East-Asian-
+inspired block whole, its four siege twins among them), House of song ("Its singers", T-8 (b)), Warriors' school
+("fighter"), Great ballcourt (T-3 (d): "ball games", "The ball game", "Ball games", "Scheduled ball games", "Teams of ball
+players matched before the crowd"), Canoe yard (the proposal's twins, T-8 (c) its stuck line whole and "Slipway"); faces
+"the agave-wine seller", "the school's master", "the ballcourt master" (T-8 (f)).
+A STOP FOR ONE ROW (T-3 point 3 (f), T-8 point 1 (g)), sent to the chair at 20:24 UTC: THE PORTERS' HALL waits, its reason
+in `WAITING`, nothing of it built, its face still "the pack-animal trader". `presumptionClasses.walker` refuses as an
+undeclared outside word every signed line that names the porters ("Porters by the season", "Porters engaged by the season
+...", "Hire porters, singly or by the gang, for a journey.", the descriptions' "Hires out porters, with their carrying
+frames, ..."); and `houseNameTwinsOwnHouse` refuses the twin of the service name "Pack animal hire", which the Carriers'
+hiring hall also holds.
+Red first at `225f194878`'s src data: 4 of 766 red (names, lines, faces, the siege case). Plants: a twin out ("Hull
+repairs, caulking, mast replacement.") 1 red; a door cell out (Canoe yard) 1 red; each taken out, sha256 equal
+(`4d871fd856becd07`, `5f0b976f12dfb77f`). THE FIELD (every line of every catalogue house with its siege and crisis siblings,
+every house's name, every face by sex, through the leaf in the eleven cultures and a blend, `225f194878` against this
+unit): 71 changes, all in the Mesoamerican-inspired, each a built row's name, line or face; every other culture 0. Every
+changed line, old beside new, is in `TWINS-BUILT.md`. THE 37 FILES: 1313 of 1320, the 7 reds the base's own, the same hits
+(the callers' scan `rumorWords.js`; presumedThings ARM 1 `rumorLines.js`, `saidLines.js`, and ARM 2, the mills; the edge
+guard's two cases; `negativeAssertionAnchor`'s two), none naming a file of this unit.
+
+## FOR THE OWNER (NAMES ROWS B 5, old beside new, his to strike)
+
+The Mesoamerican-inspired: every changed line, its names and its faces, old beside new, in `TWINS-BUILT.md` beside this
+file (10 names, 52 lines, 3 faces).
+
+## SIGNED BY THE SEAT (NAMES ROWS B 5, N-96)
+
+- `tests/domain/display/houseNameCells.data.js`, `LINE_OLD_WORDS` of the Mesoamerican-inspired: the rows the cultures built
+  before share take their old words; the Shipyard's are its ship words (ships, warships, merchantmen, vessels, keel, mast,
+  docks, lofts, ironworks, fittings, shipwrights), B 3's signed set widened to every ship word the proposal's twins remove.
+- `src/data/houseNameLinesByCulture.js`, the Great ballcourt: the twin of the service "Gladiatorial combat" ("The ball game")
+  stands under the header `// Colosseum/arena; Arena`, as each Great arena's: an Arena's same service prints it in a town of
+  the culture.
+
+## NAMED, NOT BUILT (NAMES ROWS B 5, one line each, for the chair)
+
+- The Canoe yard's line "City-scale shipyard constructing great trading and war canoes. ..." keeps "shipyard" (the signed
+  twin replaces the words after it); read as fitting (a yard that builds boats), N-96 (b).
+- The Great ballcourt keeps "Sporting events: Athletics, chariot races, and team competitions." and "Games of the arena,
+  ball games or monster fights, ..." as each Great arena does; no word is signed for them.
+- The Canoe yard's face "the master shipwright" has no signed word; it prints as stored.
+- The form of address of "the horse-coper" ("Horse-Coper", "Horse-Dealer", `faceHonorifics.js`) for T-12 point 2 (c).
+
+## FOR THE ONE WHO MERGES (NAMES ROWS B 5)
+
+Every file outside docs since `225f194878`: `src/data/houseNameLinesByCulture.js`, `src/data/houseNamesByCulture.js` (the
+Mesoamerican-inspired cells; one key added at the end, `Shipyard`), `src/data/houseRoleWordsByCulture.js`,
+`tests/domain/display/houseNameCells.data.js`. No pin moved; no import under `src` changed; no security test changed.
+
+## RESUME PLAN (NAMES ROWS B 5, current at every push; a successor on another account starts here alone)
+
+1. From the repository root on `lane/names-rows-b-2026-12-14`: deepen; `npm ci`. Read COMMON-TWENTIETH and
+   START-NAMES-ROWS-B-5 on the record (`lane/chair-2026-11-08`), T-3 point 3, T-8 point 1, T-12 point 2, T-16 point 6 and
+   every newer T entry naming this seat or lane; this STATE's B 4 and B 5 sections; `TWINS-BUILT.md`. Base figures: this
+   seat's last push.
+2. DONE: the Mesoamerican-inspired twins but the Porters' hall (this push).
+3. WAITING ON THE CHAIR: the Porters' hall (the stop above). Build it only as ruled, as its own commit.
+4. NEXT: the Steppe-inspired twins (Mare's-milk house, Relay inn, Burial mounds both rungs with T-8 (e), Great burial
+   grounds, Great and Grand sanctuary, College of music "Its members", Wrestling school "wrestler", Great arena; faces), by
+   B 4's RESUME PLAN point 3 HOW. The tools of this seat (scratch, about forty lines each, none committed): a lister of every
+   line of a house through the leaf in a town of a culture; the field (every catalogue house's lines with siege and crisis
+   siblings, names, faces by sex, eleven cultures and a blend) run on a detached worktree of the previous tip and on the
+   tree, compared line by line. Then the three older cultures' siege lines (T-16 point 6 (c)); then T-12 point 2 (b), (c),
+   (d), each measured first; then the goal's site and the plain column where the line allows.

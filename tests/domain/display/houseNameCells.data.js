@@ -403,17 +403,7 @@ export const WAITING = Object.freeze({
   arabic: Object.freeze({
   }),
   mesoamerican: Object.freeze({
-    'Alehouse': LINES,
-    'Ale house': LINES,
-    'Pack animal trader': 'N-31 point 5 (c): "Porters\' hall" waits on its lines (the house\'s lines speak of beasts); its face prints "the pack-animal trader" (N-30 point 5 (b))',
-    'Market square': LINES,
-    'Multiple market squares': LINES,
-    'Vintner': LINES,
-    'Burial grounds and charnel house': LINES,
-    'Bardic college': LINES,
-    'Gladiatorial school': LINES,
-    'Colosseum/arena': LINES,
-    'Shipyard': 'N-20 point 11 (d): the Canoe yard waits on its lines and prints as today',
+    'Pack animal trader': 'T-3 point 3 (f), T-8 point 1 (g): "Porters\' hall" waits on its lines; the signed lines that name the porters are refused by presumptionClasses.walker (an outside word, undeclared), and its service "Pack animal hire" is held by another house; sent to the chair (NAMES ROWS B 5). Its face prints "the pack-animal trader" (N-30 point 5 (b))',
   }),
   steppe: Object.freeze({
     'Alehouse': LINES,
@@ -605,6 +595,16 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Red light district': /\bred[- ]light\b/i,
   }),
   mesoamerican: Object.freeze({
+    'Alehouse': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i, // the five's twins, T-3 point 3 and T-8 (NAMES ROWS B 5)
+    'Ale house': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
+    'Market square': /\bsquares?\b/i,
+    'Multiple market squares': /\bsquares?\b/i,
+    'Vintner': /\b(grapes?|must|press(es|ed)?)\b/i,
+    'Burial grounds and charnel house': /\b(charnel|ossuary|bones?|lift\w*)\b/i,
+    'Bardic college': /\b(bard\w*|amphitheat\w*)\b/i,
+    'Gladiatorial school': /\b(gladiat\w*|lanista)\b/i,
+    'Colosseum/arena': /\b(gladiat\w*|colosseum)\b/i,
+    'Shipyard': /\b(ships?|warships|merchantmen|vessels?|keel|mast|docks?|lofts?|ironworks|fittings|shipwrights?)\b/i,
     'International trade center': /\binternational merchant\b/i,
     'Barge and river transport company': /\bbarges\b/i,
     'Public bathhouse': /\b(with heated water|hot and cold baths|in the bathhouse|heated water for communal bathing|fed with heated water|heated communal baths|a public bathhouse with hot water)\b/i,
@@ -883,11 +883,14 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
   }),
   mesoamerican: Object.freeze({
     'the abbot': 'the head priest',
+    'the alewife': 'the agave-wine seller', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 5)
+    'the arena master': 'the ballcourt master', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 5)
     'the barge master': 'the canoe master',
     'the chief magistrate': 'the chief judge',
     'the cobbler': 'the sandal-maker',
     'the horse-coper': 'the pack-animal trader',
     'the impresario': 'the master of the hall',
+    'the lanista': 'the school\'s master', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 5)
     'the magistrate': 'the judge',
     'the reeve': 'the tribute collector',
     'the rookery boss': 'the loft boss',

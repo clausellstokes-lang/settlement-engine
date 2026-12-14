@@ -57,11 +57,14 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
   mesoamerican: Object.freeze({
     'the abbess': 'the head priestess', // N-44 point 4 (c), N-49 point 3
     'the abbot': Object.freeze({ male: 'the head priest', female: 'the head priestess' }), // N-44 point 4 (c)
+    'the alewife': 'the agave-wine seller', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 5)
+    'the arena master': 'the ballcourt master', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 5)
     'the barge master': 'the canoe master',
     'the chief magistrate': 'the chief judge',
     'the cobbler': 'the sandal-maker',
     'the horse-coper': 'the pack-animal trader',
     'the impresario': 'the master of the hall',
+    'the lanista': 'the school\'s master', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 5)
     'the magistrate': 'the judge',
     'the reeve': 'the tribute collector',
     'the rookery boss': 'the loft boss',
