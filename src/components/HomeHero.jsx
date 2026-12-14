@@ -22,6 +22,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { useStore } from '../store/index.js';
 import { t } from '../copy/index.js';
+import { SIGNIN_ADDRESS_MODE } from '../lib/routes.js';
 import {
   anonAtCap, anonFullRemaining, anonRerollRemaining,
 } from '../lib/anonGenCounter.js';
@@ -32,7 +33,7 @@ import Button from './primitives/Button.jsx';
 import { ClerkNote } from './generate/ClerkNote.jsx';
 import RefusalNotice from './primitives/RefusalNotice.jsx';
 import { raisedHere, REFUSAL_SURFACES } from '../lib/refusalReasons.js';
-import { engineRefusalOf } from '../lib/engineRefusal.js';
+import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
 import { recoverFromChunkError } from '../lib/staleDeploy.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
@@ -87,7 +88,13 @@ function GaugeStation({ value, label, active, onClick, onHover }) {
       aria-pressed={active}
       className="sf-gauge-station oc-m-inkdarken oc-m-press"
       style={{
-        flex: '1 1 0', minWidth: 76, padding: `0 ${SP.xs}px ${SP.sm}px`,
+        // ⛔ SIX ON ONE ROW AT PHONE WIDTH (P17, measured 2026-12-06: at 390 the group is
+        // 324 px and six 76 px floors plus padding asked 504, so City and Metropolis
+        // wrapped under Thorpe). On a phone a station claims only its content's own
+        // minimum (`auto`: no word is ever cut) and the group's gap keeps the names apart;
+        // the desktop station is unchanged.
+        flex: '1 1 0', minWidth: mobile ? 'auto' : 76,
+        padding: `0 ${mobile ? 0 : SP.xs}px ${SP.sm}px`,
         background: 'transparent', border: 'none',
         cursor: 'pointer',
         textAlign: 'center', fontFamily: sans,
@@ -132,6 +139,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
   const setWizardMode = useStore(s => s.setWizardMode);
   const authTier = useStore(s => s.auth.tier);
   const displayName = useStore(s => s.auth.displayName);
+  // The cap's "Create free account" asks the pop-up for create account (E-32 point 3), at the button.
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   // P115 / X-9 — the WelcomeBackCard "Open" CTA selects a saved
   // settlement; SettlementsPanel reads selectedSettlementId on mount and
   // opens the matching save in detail view.
@@ -256,6 +265,8 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
       // has recorded the service's limit, its absence or its retired version before rethrowing;
       // an error here would win over that notice and tell a reader at a limit to try once more.
       if (engineRefusalOf(e)) return;
+      // A session another device has claimed is the eviction banner's to say (ENGINE-CURE 5, B1).
+      if (engineSessionSuperseded(e)) return;
       // A chunk of the previous build (this tab outlived a deploy): the recovery
       // confirms a new build is live and reloads or raises the notice; the message
       // says why a retry alone would not help. Anything else keeps forgeStart.
@@ -282,7 +293,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
         />
       )}
     <section
-      aria-label={isAnon ? 'Anonymous settlement generator' : 'Welcome back. Instant generator'}
+      aria-label="Make a settlement"
       style={{
         // Deep Craft material: a FLAT parchment plate (hairline rule, no rounded
         // corners or drop shadow) framed at LANDING_MAX (master's composition).
@@ -302,25 +313,17 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
           Two voices: marketing for anon, "Welcome back" for signed-in.
       */}
       {isAnon ? (
-        // Two-voice hero (GA — heroV2 promoted + inlined). Anti-AI line as H1
-        // (worldbuilder hook); italic deck translates for the new DM. The old
-        // eyebrow + separate anti-AI quote block were dropped: the H1 IS the anti-AI line.
+        // Two-voice hero (GA — heroV2 promoted + inlined). One line as H1 (RULED-1 C1,
+        // 2026-12-08): the contrast with other generators and the italic deck were cut;
+        // the line says what the town is.
         <>
           <h1 style={{
             margin: 0, fontFamily: serif_, fontWeight: 600,
             fontSize: FS['32'], color: INK, lineHeight: 1.15,
             letterSpacing: '-0.005em',
           }}>
-            {t('hero.v2.headline')}<br />
-            <em style={{ color: GOLD_DEEP }}>{t('hero.v2.headlineAccent')}</em>
+            {t('hero.v2.headline')}
           </h1>
-          <p style={{
-            margin: `${SP.md}px auto 0`, maxWidth: 520,
-            fontFamily: serif_, fontStyle: 'italic',
-            fontSize: FS.lg, color: BODY, lineHeight: 1.55,
-          }}>
-            {t('hero.v2.deck')}
-          </p>
         </>
       ) : (
         // No eyebrow on the signed-in hero. WelcomeBackCard (when it mounts
@@ -339,7 +342,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
             fontFamily: serif_, fontStyle: 'italic',
             fontSize: FS.md, color: BODY, lineHeight: 1.55,
           }}>
-            Pick a size. Roll a settlement: instant generation, every size from thorp to metropolis.
+            Pick a size and forge a settlement, from thorpe to metropolis.
           </p>
         </>
       )}
@@ -409,6 +412,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
             display: 'flex', alignItems: 'flex-start',
             borderTop: `1px solid ${GOLD_DEEP}`,
             paddingTop: 0, flexWrap: 'wrap',
+            columnGap: mobile ? SP.xs : undefined,
           }}
         >
           {sizes.map(size => (
@@ -463,7 +467,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
                 type="button"
                 variant="primary"
                 size="lg"
-                onClick={() => onSignIn?.()}
+                onClick={() => setAuthModalOpen?.(true, SIGNIN_ADDRESS_MODE.register)}
                 style={{ marginTop: SP.md }}
               >
                 Create free account →
@@ -487,7 +491,7 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
                 ? 'Forging…'
                 : isAnon
                   ? t('hero.v2.ctaTemplate', { tier: t(`generate.sizes.${pickedSize}`).toLowerCase() })
-                  : `Generate a ${t(`generate.sizes.${pickedSize}`).toLowerCase()}`}
+                  : `Forge a ${t(`generate.sizes.${pickedSize}`).toLowerCase()}`}
             </Button>
             {/* Plain-language failure surface (P10). The Deep Craft clerk's-note
                 idiom (no tinted wash, role=alert passed through); the CTA above IS
@@ -549,7 +553,6 @@ export default function HomeHero({ onSignIn, onNavigate, bare = false }) {
               >
                 Sign in
               </Button>
-              .
             </>
           )}
         </p>

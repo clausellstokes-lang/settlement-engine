@@ -191,29 +191,31 @@ function cleanStr(v) {
 }
 
 /**
- * Fetch the held chairs. Never throws; returns [] on any failure so the Hall
- * always renders (fail-closed to the pre-launch state).
+ * Fetch the held chairs. Never throws. Returns the server's answer as an array
+ * (empty when it answers that no chair is held), or null when there is no answer
+ * (not configured, an error, a malformed reply): the Hall then prints no count and
+ * no empty line, since it cannot know either (RULED-4 HC4), and still renders.
  *
  * Duplicate chair numbers in a malformed projection collapse to the FIRST row —
  * a chair has one holder, ever (§2 permanence), and the roll refuses to render
  * the same numeral twice even if the backend hands it over twice.
  *
- * @returns {Promise<HallChair[]>}
+ * @returns {Promise<HallChair[]|null>}
  */
 export async function fetchFounderChairs() {
-  if (!isConfigured) return [];
+  if (!isConfigured) return null;
   try {
     const { data, error } = await supabase.rpc('list_founder_chairs_public');
     if (error) {
       // Pre-deploy the RPC is absent; that is the expected state, not an incident.
       console.debug('[foundersHall] projection unavailable', error?.message ?? error);
-      return [];
+      return null;
     }
-    if (!Array.isArray(data)) return [];
+    if (!Array.isArray(data)) return null;
     return dedupeByChair(data.map(normalizeChairRow).filter(Boolean));
   } catch (e) {
     console.debug('[foundersHall] unexpected error', e);
-    return [];
+    return null;
   }
 }
 
@@ -352,7 +354,8 @@ export const HALL_LETTER_MAX = 1500;
 /**
  * THE PROMPTS (§5b), written in the covenant's register and framed around what
  * a founder IS, never what a founder GETS. Authored here so the letter surface
- * and its pins read the same words.
+ * and its pins read the same words. A prompt's `help` line is optional.
+ * @type {ReadonlyArray<Readonly<{ key: string, label: string, help?: string }>>}
  */
 export const HALL_LETTER_PROMPTS = Object.freeze([
   Object.freeze({
@@ -363,7 +366,6 @@ export const HALL_LETTER_PROMPTS = Object.freeze([
   Object.freeze({
     key: 'meaning',
     label: 'What would holding a chair mean to you?',
-    help: 'Write it as a letter. There is nothing to apply for and nothing to qualify on.',
   }),
 ]);
 

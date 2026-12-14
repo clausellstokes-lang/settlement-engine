@@ -290,7 +290,7 @@ beforeAll(() => {
     }
   }
   corpus = generated;
-});
+}, 30_000); // the chair's ruling (JOIN-REDS 5, 2026-12-08): this hook's own budget; the file alone ran 8.6, 9.1, 9.3 s against vitest's default 10 s
 
 describe('EM-A1 — the field declarations, their shape law and their existence on the record', () => {
   test('DORMANCY: no module under src/ imports either new leaf, so neither enters any bundle closure', () => {

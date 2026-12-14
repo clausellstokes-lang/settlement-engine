@@ -116,6 +116,76 @@ describe('THE LATCH — the fact outlives the flag that carried it', () => {
   });
 });
 
+describe('THE COLD LOAD — the fact outlives a first render that React throws away (P26)', () => {
+  // ⛔ MEASURED 2026-12-06 on a production build served locally, signed out, 1440 and 390:
+  // `/no-such-page` and `/nowhere?x=1` landed on /create with no element of role alert. The
+  // arms above all mount the hook OUTSIDE any boundary, so none of them could see why. In the
+  // app it renders inside App's `<Suspense>`, beside lazy views: on a cold load the first
+  // render suspends and React discards the whole uncommitted subtree, the hook's state with
+  // it, while App's canonical rewrite (OUTSIDE the boundary) has already replaced the address
+  // with /create. When the views mount for real the router's flag is gone, and nothing
+  // remembers the miss. This arm builds exactly that order on a FRESH module graph, the way a
+  // reader's first visit evaluates the modules at the address they typed.
+  test('a cold load at an unknown address still says so once the lazy view arrives', async () => {
+    window.history.replaceState(null, '', MISSED);
+    vi.resetModules();
+    const { useEffect, lazy, Suspense } = await import('react');
+    const { useRoute, replacePath } = await import('../../src/hooks/useRoute.js');
+    const useMissedPath = (await import('../../src/hooks/useMissedPath.js')).default;
+
+    let arrive;
+    const chunk = new Promise(resolve => { arrive = resolve; });
+    const LazyView = lazy(() => chunk);
+
+    function Views() {
+      const { missedPath } = useMissedPath();
+      return (
+        <div>
+          {missedPath && <span data-testid="missed">{missedPath}</span>}
+          <LazyView />
+        </div>
+      );
+    }
+    function Shell() {
+      // App's canonical-URL upgrade, in App's place: outside the boundary, after commit.
+      const { notFound } = useRoute();
+      useEffect(() => { if (notFound) replacePath('/create'); }, [notFound]);
+      return <Suspense fallback={<span>Loading</span>}><Views /></Suspense>;
+    }
+
+    render(<Shell />);
+    expect(window.location.pathname, 'the rewrite ran while the views were still suspended').toBe('/create');
+    await act(async () => { arrive({ default: () => <span>the create page</span> }); await chunk; });
+    await screen.findByText('the create page');
+    expect(
+      screen.queryByTestId('missed')?.textContent,
+      'the first render was thrown away and the miss with it: /create with no word (P26)',
+    ).toBe(MISSED);
+  });
+
+  test('CONTROL: the same order with nothing to suspend on keeps the miss (the suspension is the cause)', async () => {
+    window.history.replaceState(null, '', MISSED);
+    vi.resetModules();
+    const { useEffect, Suspense } = await import('react');
+    const { useRoute, replacePath } = await import('../../src/hooks/useRoute.js');
+    const useMissedPath = (await import('../../src/hooks/useMissedPath.js')).default;
+
+    function Views() {
+      const { missedPath } = useMissedPath();
+      return <div>{missedPath && <span data-testid="missed">{missedPath}</span>}</div>;
+    }
+    function Shell() {
+      const { notFound } = useRoute();
+      useEffect(() => { if (notFound) replacePath('/create'); }, [notFound]);
+      return <Suspense fallback={<span>Loading</span>}><Views /></Suspense>;
+    }
+
+    render(<Shell />);
+    expect(window.location.pathname).toBe('/create');
+    expect(screen.getByTestId('missed').textContent).toBe(MISSED);
+  });
+});
+
 describe('THE LINE — the address is quoted back, and it can be closed', () => {
   test('the notice names the address the router had no page for', async () => {
     const NotFoundNotice = (await import('../../src/components/NotFoundNotice.jsx')).default;

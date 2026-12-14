@@ -22,7 +22,7 @@
  * full stills journey — the floor serves film-on and film-off alike.
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { flag } from '../../lib/flags.js';
 import { JourneyFilmView } from '../loadingJourney/JourneyFilm.jsx';
 import { useScrollJourney } from '../loadingJourney/useScrollJourney.js';
@@ -36,7 +36,19 @@ export const WELCOME_JOURNEY_FINGERPRINT = '::welcome-journey:v1:';
 export const WELCOME_LEGS = 6;
 
 export default function WelcomeJourneyBackdrop({ rootRef }) {
-  const filmEnabled = flag('welcomeJourneyFilm');
+  // ⛔ THE FILM IS FETCHED WHEN THE VISITOR NEARS IT (site defects B, P31, measured
+  // 2026-12-06: /home at 1440, signed out, no scroll, requested leg 1 and leg 2, 12 MB of
+  // film, while leg 1 is drawn at opacity 0 at the page's top). Ornament loads lazily: the
+  // film arms on the visitor's first scroll, or at once on a page restored already
+  // scrolled. Until then the stills floor is the whole backdrop, as it is film-off.
+  const [neared, setNeared] = useState(() => typeof window !== 'undefined' && window.scrollY > 0);
+  useEffect(() => {
+    if (neared || typeof window === 'undefined') return undefined;
+    const onScroll = () => { if (window.scrollY > 0) setNeared(true); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [neared]);
+  const filmEnabled = flag('welcomeJourneyFilm') && neared;
   const frame = useScrollJourney({ rootRef, legs: WELCOME_LEGS });
 
   // Funnel depth: emit one journey_stop as each new stop is first reached. The

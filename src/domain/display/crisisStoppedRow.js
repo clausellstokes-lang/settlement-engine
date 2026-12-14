@@ -244,14 +244,21 @@ export function stoppingCrisesOf(settlement) {
   return STOPPING_CRISES.filter((kind) => facts.kinds.includes(kind));
 }
 
+/** A SERVICE'S CRISIS MARK IS READ BY ITS STORED NAME, NEVER BY THE NAME THE DOOR PRINTS (the chair's ruling of 09:34 UTC on
+ * 2026-12-14, NAMES ROWS BUILD 8): a row the door printed in the town's culture's words keeps its stored name and line beside
+ * them (`townOffers.js :: cultureWordsOfServices`); any other row is read as it stands. @param {unknown} row */
+const storedNameOf = (row) => { const r = /** @type {{ name?: unknown, storedName?: unknown } | null} */ (row); return typeof r?.storedName === 'string' ? r.storedName : typeof r?.name === 'string' ? r.name : ''; };
+/** @param {unknown} row */
+const storedDescOf = (row) => { const r = /** @type {{ desc?: unknown, storedDesc?: unknown } | null} */ (row); return typeof r?.storedDesc === 'string' ? r.storedDesc : typeof r?.desc === 'string' ? r.desc : ''; };
+
 /**
  * What a service row lives on: the row's own description's line, else its name's, else none.
  * @param {{ name?: unknown, desc?: unknown }} row
  * @returns {ReadonlyArray<string>}
  */
 export function serviceDependenceOf(row) {
-  const name = typeof row?.name === 'string' ? row.name : '';
-  const desc = typeof row?.desc === 'string' ? row.desc : '';
+  const name = storedNameOf(row);
+  const desc = storedDescOf(row);
   const byDesc = Object.prototype.hasOwnProperty.call(SERVICE_DEPENDENCE_BY_DESC, name) ? SERVICE_DEPENDENCE_BY_DESC[name] : null;
   if (byDesc && Object.prototype.hasOwnProperty.call(byDesc, desc)) return byDesc[desc];
   return Object.prototype.hasOwnProperty.call(SERVICE_DEPENDENCE, name) ? SERVICE_DEPENDENCE[name] : NONE;
@@ -290,7 +297,7 @@ export function serviceRowDependence(settlement, row) {
   if (!house || isCustom(house)) return own;
   const houseDeps = houseDependenceIn(settlement, house).filter((d) => d !== IMPORTED_INPUT);
   const id = typeof house.catalogId === 'string' && house.catalogId ? house.catalogId : catalogIdForName(typeof house.name === 'string' ? house.name : null);
-  const name = typeof row?.name === 'string' ? row.name : '';
+  const name = storedNameOf(row);
   const freeOf = id && Object.prototype.hasOwnProperty.call(SERVICE_FREE_OF_HOUSE, id) && Object.prototype.hasOwnProperty.call(SERVICE_FREE_OF_HOUSE[id], name)
     ? SERVICE_FREE_OF_HOUSE[id][name] : NONE;
   const inherited = houseDeps.filter((d) => !own.includes(d) && !freeOf.includes(d));
@@ -498,7 +505,7 @@ export function rowStoppedBy(settlement, kind, row, crises = stoppingCrisesOf(se
   if (!read) return null;
   const deps = read(row, settlement);
   if (deps.length === 0) return kind === 'income' ? incomeHouseKind(settlement, row, crises) : null;
-  const desc = typeof row.desc === 'string' ? row.desc : '';
+  const desc = kind === 'service' ? storedDescOf(row) : typeof row.desc === 'string' ? row.desc : '';
   /** @type {string | null} */
   let curtailed = null;
   for (const crisis of crises) {

@@ -34,6 +34,7 @@ import { describe, test, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, screen, within } from '@testing-library/react';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import HomeLanding from '../../src/components/HomeLanding.jsx';
+import { NAV } from '../../src/lib/routes.js';
 import { landing, tl } from '../../src/copy/landing.js';
 import { fixture } from '../../src/components/home/landingFixture.js';
 import { SAMPLE_SETTLEMENTS } from '../../src/data/sampleSettlements.js';
@@ -85,7 +86,7 @@ describe('HomeLanding — scrollable landing', () => {
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
     const h1s = container.querySelectorAll('h1');
     expect(h1s).toHaveLength(1);
-    expect(h1s[0].textContent).toBe(landing.hero.h1a + landing.hero.h1b);
+    expect(h1s[0].textContent).toBe(landing.hero.h1a);
   });
 
   // Owner walk orders 10/11 (2026-07-22) put the map card in the 02 slot (retitled
@@ -114,8 +115,8 @@ describe('HomeLanding — scrollable landing', () => {
 
     // 01..05 with no gap and no stale 06 — the five survivors renumbered in the
     // same act that removed "02 · The visual".
-    for (const pill of ['01 · Forge', '02 · The voice', '03 · The Realm',
-      '04 · The commons', '05 · Set out']) {
+    for (const pill of ['Forge', 'The voice', 'The Realm',
+      'The commons', 'Set out']) {
       expect(screen.getByText(pill), `waypoint pill missing: ${pill}`).toBeTruthy();
     }
     // anchored: the loop immediately above asserts all FIVE surviving pills are present,
@@ -211,6 +212,34 @@ describe('HomeLanding — scrollable landing', () => {
     expect(hero).toBeTruthy();
     const cta = within(hero).getByRole('button', { name: landing.hero.cta });
     expect(cta.tagName).toBe('BUTTON');
+  });
+
+  // ⛔ P29 (SITE-DEFECTS B, the sixteenth chair, measured 2026-12-06): a free account at
+  // `/` and `/home`, 1440 and 390, met the first-visit hero with "Forge your first
+  // settlement" and nothing that led to what it had already kept. The hero now carries ONE
+  // way to the Library, in the slot Sign in holds for a visitor, named as the header's
+  // station names it. Both widths, because on a phone the hero is the whole page.
+  for (const isMobile of [false, true]) {
+    test(`signed in, ${isMobile ? 'phone' : 'desktop'}: the hero offers one way to the Library (P29)`, () => {
+      const library = NAV.find(n => n.id === 'settlements').label;
+      const onNavigate = vi.fn();
+      const { container } = renderLanding({ signedIn: true, isMobile, onNavigate });
+      const hero = container.querySelector('section[aria-labelledby="sf-hero-title"]');
+      const doors = within(hero).queryAllByRole('button', { name: library });
+      expect(doors, 'a signed-in account meets the first-visit hero with no way to its Library (P29)').toHaveLength(1);
+      doors[0].click();
+      expect(onNavigate).toHaveBeenCalledWith('settlements');
+      // anchored on the same hero: Sign in is not offered to an account that is signed in.
+      expect(within(hero).queryByRole('button', { name: landing.hero.signin })).toBeNull();
+    });
+  }
+
+  test('signed out: the hero keeps Sign in and offers no Library door (P29 control)', () => {
+    const library = NAV.find(n => n.id === 'settlements').label;
+    const { container } = renderLanding({ signedIn: false });
+    const hero = container.querySelector('section[aria-labelledby="sf-hero-title"]');
+    expect(within(hero).getByRole('button', { name: landing.hero.signin })).toBeTruthy();
+    expect(within(hero).queryByRole('button', { name: library })).toBeNull();
   });
 
   // ── W-L2/1 + W-L2/5 — the frozen fixture's shape contract ─────────────────
@@ -476,13 +505,13 @@ describe('HomeLanding — scrollable landing', () => {
  */
 describe('HomeLanding — §934.27: at phone width the hero is the whole page', () => {
   /** The four texts the owner named, read from the registry rather than as literals. */
-  const HERO_TEXTS = () => [landing.hero.h1a + landing.hero.h1b, landing.hero.sub, landing.hero.reassure];
+  const HERO_TEXTS = () => [landing.hero.h1a, landing.hero.sub, landing.hero.reassure];
 
   test("the hero's four texts are all there", () => {
     const { container } = renderLanding({ isMobile: true });
     const h1 = container.querySelectorAll('h1');
     expect(h1).toHaveLength(1);
-    expect(h1[0].textContent).toBe(landing.hero.h1a + landing.hero.h1b);
+    expect(h1[0].textContent).toBe(landing.hero.h1a);
     expect(screen.getByText(landing.hero.sub)).toBeTruthy();
     expect(screen.getByText(landing.hero.reassure)).toBeTruthy();
     // The two actions: the forge CTA and Sign in (the latter only while signed out).
@@ -502,7 +531,7 @@ describe('HomeLanding — §934.27: at phone width the hero is the whole page', 
     expectAbsentWithAnchor(
       rendered,
       landing.closer.h2,
-      landing.hero.h1a + landing.hero.h1b,
+      landing.hero.h1a,
       'the phone landing renders the hero and nothing below the fold',
     );
     for (const id of ['forge', 'voice', 'realm', 'commons', 'closer']) {

@@ -46,7 +46,7 @@ export function FieldLabelBadge({ kind }) {
  *  metrics mature (the edge stamps earlyAccess; absent ⇒ treated as on, fail-honest). */
 export function EarlyAccessBadge({ show = true }) {
   if (!show) return null;
-  return <Badge tone="ai" size="sm">Early access</Badge>;
+  return <Badge tone="ai" size="sm">In testing</Badge>;
 }
 
 /** The BYOK tag — surfaced post-response (the client never sees the key; the edge reports it). */
@@ -198,7 +198,7 @@ export function ReceiptLine({ engineVersion, applied }) {
   const mobile = useIsMobile();
   return (
     <div data-testid="surveyor-receipt" style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, lineHeight: 1.5 }}>
-      <span style={{ color: GREEN }}>◆</span> Reproducible: engine {engineVersion || 'unknown'}
+      <span style={{ color: GREEN }}>◆</span> Reproducible: version {engineVersion || 'unknown'}
       {Number.isFinite(applied) && <span> · {applied} applied</span>}
     </div>
   );

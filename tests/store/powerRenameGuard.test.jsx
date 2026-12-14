@@ -126,7 +126,7 @@ describe('(e) the event composer offers no name a person goes by', () => {
     expect(held).toEqual(all.slice(1));
     // and the composer builds its list through it (its one door for a new power's name)
     const src = readFileSync(resolve(__dirname, '../../src/components/settlement/EventComposer.jsx'), 'utf8');
-    expect(src).toContain('withoutNamesHeld(factionCompendium(settlement, customContent?.factions || []), settlement, { aiSettlement: aiCopy, aiDailyLife: aiDaily })'); // 124e-19 (1): the copy read too
+    expect(src).toContain('withoutNamesHeld(factionCompendium(settlement, library?.factions || []), settlement, { aiSettlement: aiCopy, aiDailyLife: aiDaily })'); // 124e-19 (1): the copy read too
   });
 });
 

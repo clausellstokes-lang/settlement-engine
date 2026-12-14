@@ -1,5 +1,5 @@
-import CardVoice from '../primitives/CardVoice.jsx'; import { cardCategoryShownOf } from '../../domain/display/cardCategoryShown.js'; // AR-4: one line, so no cited line moves
-import { personCardId } from '../../domain/voices/cardIds.js';
+import CardVoice, { CardRoots } from '../primitives/CardVoice.jsx'; import { cardCategoryShownOf } from '../../domain/display/cardCategoryShown.js'; // AR-4: one line, so no cited line moves
+import { personCardId } from '../../domain/voices/cardIds.js'; import { churchLineShown, houseNameShownIn, titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { Fragment, useState, useMemo } from 'react';
 import { FS, MUTED, swatch } from '../theme.js';
 import { edged } from '../../design/edgedBox.js';
@@ -20,7 +20,7 @@ import { useEntityFocus } from '../dossier/useEntityFocus.js';
 import { describeCompromiseConjunction } from '../../domain/display/causeConjunctionContent.js';
 import { npcGoalShownOf, npcInteriority } from '../../domain/display/npcInteriorityRead.js';
 import { cardStandingLine } from '../../domain/display/cardStandingRead.js';
-import { institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
+// the card's house prints through churchLinesElsewhere.js :: houseNameShownIn (SOUTH ASIAN BUILD 2, U1b (3)); one line, so no cited line moves
 import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereaboutsDisplay.js';
 import { cardTieLines } from '../../domain/relationships/cardTies.js';
 import { cardPowerLine, cardPowerNames, cardHouseOf, governingNameOf } from '../../domain/people/cardPowers.js';
@@ -129,14 +129,14 @@ export function NPCCategoryGroup({
 }
 
 
-export function NPCRelCard2({rel, style={color:'#6b5340',bg:'#faf8f4',border:'#e0d0b0'}, settlement=null}) {
+export function NPCRelCard2({rel, style={color:'#6b5340',bg:'#faf8f4',border:'#e0d0b0'}, settlement=null, reader=false}) {
   // R2-CODE-B round 3 (the increment's #pf-717 #pf-718, the chair's ruling): the keeper of an EMPTY seat is styled as the
   // Power tab styles it ("Acting First Magnate"), from the powers lane's one home (people/seatKeeper.js), never by the
   // bare title of the office no one holds. The stored role is read unchanged for everyone else.
-  const keeperSettlement = useStore(s => s.settlement);
+  const keeperSettlement = reader ? null : settlement; // N-16: the card's town is the page's own record on the owner's page and none on a reader's page, never the store's
   const seatKeeper = seatKeeperOf(keeperSettlement);
   const seatKeeperForm = seatKeeper ? keeperFormOf(keeperSettlement) : '';
-  const people = (settlement || keeperSettlement)?.npcs; const roleShown = (/** @type {unknown} */ id, /** @type {unknown} */ stored, /** @type {unknown} */ name) => (seatKeeper && seatKeeperForm && seatKeeper.id && seatKeeper.id === id ? seatKeeperForm : copiedRoleAsHeld(people, { id, name }, stored)); // CULTURE-TRUE 127 (127-33): a tie's copy of a person's role prints through the one door, by the tie's person (the page's own town where the caller passes it: the players' page holds no store town); one line, so no cited line below moves
+  const people = (settlement || keeperSettlement)?.npcs; const roleShown = (/** @type {unknown} */ id, /** @type {unknown} */ stored, /** @type {unknown} */ name) => (seatKeeper && seatKeeperForm && seatKeeper.id && seatKeeper.id === id ? seatKeeperForm : titleShownIn(copiedRoleAsHeld(people, { id, name }, stored), settlement || keeperSettlement, (people || []).find((/** @type {{ id?: unknown, gender?: unknown }} */ p) => p?.id === id)?.gender)); // CULTURE-TRUE 127 (127-33): a tie's copy of a person's role prints through the one door, by the tie's person (the page's own town where the caller passes it: the players' page holds no store town); one line, so no cited line below moves
   const [open,setOpen]=useState(false); const hasBody = !!(rel.description || rel.tension); // CL-5: a tie served without its sentences opens to nothing, so it offers nothing to open
   // THE TWO PHONE FLOORS — the card's two paragraphs take the PROSE floor; the
   // role line beneath the names takes the CHROME floor.
@@ -169,8 +169,8 @@ export function NPCRelCard2({rel, style={color:'#6b5340',bg:'#faf8f4',border:'#e
         </button>
       </div>
       {open&&hasBody&&<div style={{padding:'10px 14px',background:swatch['#FAF8F4'],borderTop:`1px solid ${style.border}`}}>
-        {rel.description&&<p style={{fontSize:proseFontSize(FS.md,mobile),color:swatch.inkMag2,lineHeight:1.6,margin:'0 0 10px'}}><MentionText text={rel.description}/></p>}
-        {rel.tension&&<div style={{background:swatch['#FDF8E8'],border:'1px solid #e0c860',borderLeft:'3px solid #b8860b',padding:'7px 10px',fontSize:proseFontSize(FS.sm,mobile),color:swatch['#5A3A10'],lineHeight:1.5}}><MentionText text={rel.tension}/></div>}
+        {rel.description&&<p style={{fontSize:proseFontSize(FS.md,mobile),color:swatch.inkMag2,lineHeight:1.6,margin:'0 0 10px'}}><MentionText text={churchLineShown(rel.description, settlement)}/></p>}
+        {rel.tension&&<div style={{background:swatch['#FDF8E8'],border:'1px solid #e0c860',borderLeft:'3px solid #b8860b',padding:'7px 10px',fontSize:proseFontSize(FS.sm,mobile),color:swatch['#5A3A10'],lineHeight:1.5}}><MentionText text={churchLineShown(rel.tension, settlement)}/></div>}
       </div>}
     </div>
   );
@@ -249,7 +249,7 @@ export function NPCInlineCard({
   const editMode             = useStore(s => s.editMode);
   const applyUserEditAction  = useStore(s => s.applyUserEditAction);
   const revertUserEditAction = useStore(s => s.revertUserEditAction);
-  const settlement           = useStore(s => s.settlement);
+  const settlement           = reader ? null : placeSettlement; // E-83 point 9 (c), E-70 point 7 (f), N-16: the card's town is the page's own record on the owner's page and none on a reader's page, never the store's
   const savedSettlements     = useStore(s => s.savedSettlements);
   const focusEntity          = useStore(s => s.focusEntity);
   // DESIGN_THE_ROADS §12 — the ONE dossier whereabouts line + short badge (display-read only;
@@ -257,8 +257,8 @@ export function NPCInlineCard({
   // from the saved roster so "Held in Dulwich" reads over a raw id.
   const resolvePlaceName = useMemo(() => {
     const map = new Map((savedSettlements || []).map((s) => [String(s?.id), s?.settlement?.name || s?.name]));
-    return (id) => map.get(String(id)) || null;
-  }, [savedSettlements]);
+    return (id) => (id ? (reader ? null : map.get(String(id))) || 'another settlement' : null); // N-16: no roster on a reader's page; a raw id never prints
+  }, [savedSettlements, reader]);
   const wLine = whereaboutsLine(npc.whereabouts, resolvePlaceName);
   // THE PEOPLE CAR (PEOPLE-4 TIES, R-P7): the card's OWN tie first, then the ties naming it.
   const relationships = settlement?.relationships;
@@ -266,7 +266,7 @@ export function NPCInlineCard({
   const tieLines = useMemo(() => cardTieLines(relationships, npcTieId), [relationships, npcTieId]);
   const wBadge = whereaboutsBadge(npc.whereabouts);
   const npcId = durableNpcId(npc);
-  const resolveNpcIndex = () => uniqueNpcIndex(settlement?.npcs, npcId);
+  const editSettlement = useStore(s => s.settlement); const resolveNpcIndex = () => uniqueNpcIndex(editSettlement?.npcs, npcId); // the edit layer writes the store's record, so its index is resolved there; nothing of it prints
   const authorEditMode = canAuthorNpc && editMode;
   const canEditSecret = authorEditMode && resolveNpcIndex() >= 0;
   const secretText = typeof npc.secret === 'string'
@@ -417,7 +417,7 @@ export function NPCInlineCard({
         <div style={{flex:1,minWidth:0}}>
           <div style={{display:'flex',alignItems:'baseline',gap:6,flexWrap:'wrap'}}>
             <span style={{...serif,fontSize: FS['14'],fontWeight:700,color:swatch.inkMag}}>{npc.name}</span>
-            {!cardDoor && <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED}}>{npc.title}</span>}
+            {!cardDoor && <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:MUTED}}>{titleShownIn(npc.title, placeSettlement || settlement, npc.gender)}</span>}
           </div>
         </div>
         {pinAvailable && (
@@ -457,7 +457,7 @@ export function NPCInlineCard({
         {/* R2-CODE-B item 1: the house by the seam's label, without the catalogue's count range or
             gate ("Merchant guilds (15-40)", "Dream parlors (high magic)"); `verbatim` so a resolved
             link prints this label, not the index's raw catalogue key. */}
-        {cardDoor && <span data-testid="npc-institution-door"><EntityLink id={cardDoor.id} type={cardDoor.type} fallback={institutionHouseLabel(cardDoor.name)} verbatim style={{ color: swatch.inkMag3, fontWeight: 600 }} /></span>}
+        {cardDoor && <span data-testid="npc-institution-door"><EntityLink id={cardDoor.id} type={cardDoor.type} fallback={houseNameShownIn(cardDoor.name, placeSettlement || settlement)} verbatim style={{ color: swatch.inkMag3, fontWeight: 600 }} /></span>}
         {cardDoor && cardPowerTail ? ' · ' : ''}
         {cardPowerTail}
       </div>
@@ -466,10 +466,12 @@ export function NPCInlineCard({
       {houseMark && <div data-testid="npc-house-mark" style={{fontSize:proseFontSize(FS.xs, mobile),color:swatch.inkMag3,fontStyle:'italic'}}>{houseMark}</div>}
       {honorific && <div data-testid="npc-role" style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED}}>{honorific}</div>}
       {/* THE CARD'S ONE QUOTE (S-G1): a line of the person's own, on the visible face; nothing when silent */}
-      <CardVoice kind="person" id={personCardId(npc)} />
+      <CardRoots npc={npc} settlement={placeSettlement} />
+      <CardVoice kind="person" id={personCardId(npc)} settlement={placeSettlement} />
         </div>
       )}
-      {!hasSubline && <CardVoice kind="person" id={personCardId(npc)} inset={12} />}
+      {!hasSubline && <CardRoots npc={npc} settlement={placeSettlement} inset={12} />}
+      {!hasSubline && <CardVoice kind="person" id={personCardId(npc)} settlement={placeSettlement} inset={12} />}
       {open && (
         <div style={{padding:'0 12px 10px',borderTop:`1px solid ${color}15`}}>
           {flag('settlementWorkbench') && canAuthorNpc && npc?.id != null && (

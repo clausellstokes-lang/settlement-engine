@@ -13,7 +13,7 @@
  *      a pending preview no longer bypasses canSubmit.
  *   3. A successful apply on a NARRATED save raises StaleNarrativeModal
  *      (the prose was written against the previous state). Raw saves get
- *      no modal. "Continue with raw simulation" closes without any AI
+ *      no modal. "Continue without narrative" closes without any AI
  *      call and without un-applying; "Regenerate narrative" calls
  *      requestNarrative(activeSaveId). A batch apply fires the modal
  *      ONCE for the whole batch, labelled "N changes".
@@ -22,6 +22,18 @@
 import React from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+
+// The custom content page is closed (src/lib/underDevelopment.js); the Compendium
+// faction arms below open it by the shared helper (tests/helpers/openDoors.js).
+const doors = vi.hoisted(() => ({ open: false }));
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  const opened = (await import('../helpers/openDoors.js')).openDoors(actual);
+  return {
+    ...actual,
+    doorClosed: (name) => (doors.open ? opened.doorClosed(name) : actual.doorClosed(name)),
+  };
+});
 
 import EventComposer from '../../src/components/settlement/EventComposer.jsx';
 import { EVENT_REGISTRY } from '../../src/domain/events/registryFull.js';
@@ -82,6 +94,7 @@ function pickEventType(container, type) {
 afterEach(() => {
   cleanup();
   vi.clearAllMocks();
+  doors.open = false;
 });
 
 describe('EventComposer — Apply without a preview', () => {
@@ -242,7 +255,7 @@ describe('EventComposer — post-apply staleness modal', () => {
     // dialog — "Add NPC" also exists as an <option> in the Event dropdown.)
     expect(within(dialog).getByText('Add NPC')).toBeTruthy();
 
-    fireEvent.click(screen.getByText('Continue with raw simulation'));
+    fireEvent.click(screen.getByText('Continue without narrative'));
     expect(screen.queryByRole('dialog')).toBeNull();
     // No AI call, and the event stays applied (no further store calls).
     expect(state.requestNarrative).not.toHaveBeenCalled();
@@ -352,6 +365,7 @@ describe('EventComposer — ADD_FACTION offers Compendium factions (the FactionE
   // channel to the created faction — event.description → addFaction). If this
   // flow is ever removed, prune those consumers rather than deleting this test.
   test('a Compendium faction is pickable under Custom and prefills Description', () => {
+    doors.open = true;
     state = baseState({
       customContent: {
         factions: [{ id: 'cf1', name: 'The Gilded Quill', description: 'Scribes with sharp knives.' }],
@@ -372,6 +386,7 @@ describe('EventComposer — ADD_FACTION offers Compendium factions (the FactionE
   });
 
   test('a built-in pick leaves a typed Description alone', () => {
+    doors.open = true;
     state = baseState({
       customContent: { factions: [{ id: 'cf1', name: 'The Gilded Quill', description: 'Scribes.' }] },
     });

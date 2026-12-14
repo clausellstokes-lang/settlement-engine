@@ -1,4 +1,4 @@
-import { compareCodepoint } from '../deterministicSort.js';
+import { compareCodepoint } from '../deterministicSort.js'; import { churchLineShown } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { hookPartyRosterOf, hookPartyViolations, hookTruthViolations, settlementHookFacts, speakHookTruthfully } from '../coherence/hookTruth.js';
 import { traditionHook } from '../traditions/prose.js';
 import { factsOf } from '../facts/factsOf.js';
@@ -525,7 +525,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   const onFinal = (/** @type {unknown} */ text, /** @type {{ kind: 'npc' } | { kind: 'event', type: unknown }} */ where) => (gate && typeof text === 'string' ? gate(text, where) : text);
   (settlement.npcs || []).forEach((npc) => {
     (npc.plotHooks || []).forEach((hook) => push(hooks, {
-      text: onFinal(plotHookText(hook), { kind: 'npc' }),
+      text: churchLineShown(onFinal(plotHookText(hook), { kind: 'npc' }), /** @type {never} */ (settlement)), // SOUTH ASIAN BUILD 1, U1: the culture's words
       source: npc.name || 'NPC',
       role: officeAsHeld(npc) || npc.title || '', // 127-33: the office as printed (the one print door)
       sub: [
@@ -601,7 +601,7 @@ export function collectPlotHooks(settlement = {}, options = {}) {
   });
 
   (settlement.economicState?.safetyProfile?.plotHooks || []).forEach((hook) => push(hooks, {
-    text: plotHookText(hook),
+    text: churchLineShown(plotHookText(hook), /** @type {never} */ (settlement)), // SOUTH ASIAN BUILD 1, U1: the culture's words
     source: 'Safety & Crime',
     role: '',
     category: 'safety',

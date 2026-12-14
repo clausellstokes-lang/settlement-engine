@@ -11,7 +11,7 @@
  *
  * @enforced-by tests/lib/unlistedCampaignAdapter.test.js
  */
-import CampaignStatePanel from './CampaignStatePanel.jsx';
+import CampaignStatePanel, { heldDigest, heldNames } from './CampaignStatePanel.jsx';
 import Button from '../primitives/Button.jsx';
 import { BORDER, CARD, CARD_ALT, INK, INK_DEEP, MUTED, SECOND, PARCH, sans, serif_, SP, FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -25,6 +25,8 @@ export default function CampaignPlayerView({ campaign, onBack }) {
   const mobile = useIsMobile();
   if (!campaign || typeof campaign !== 'object') return null;
   const { name, description, realmArcSummary, imageUrl, world } = campaign;
+  // The stored digest by the names this page holds, or not at all (SHARE 3: an id is no name, for any stored row).
+  const digest = heldDigest(realmArcSummary, heldNames(world?.snapshot));
   return (
     <div style={{ fontFamily: sans, display: 'grid', gap: SP.md }} data-testid="campaign-player-view">
       {typeof onBack === 'function' && (
@@ -42,7 +44,7 @@ export default function CampaignPlayerView({ campaign, onBack }) {
           <div style={{ display: 'inline-flex', alignSelf: 'start', fontSize: chromeFontSize(FS.pico, mobile), fontWeight: 700, color: SECOND, background: PARCH, border: `1px solid ${BORDER}`, padding: '1px 6px' }}>
             A shared world, read as its people know it
           </div>
-          {realmArcSummary && <div style={{ fontSize: FS.sm, color: INK, fontStyle: 'italic', lineHeight: 1.5 }}>{realmArcSummary}</div>}
+          {digest && <div style={{ fontSize: FS.sm, color: INK, fontStyle: 'italic', lineHeight: 1.5 }}>{digest}</div>}
           {description && <div style={{ fontSize: FS.sm, color: SECOND, lineHeight: 1.5 }}>{description}</div>}
         </div>
       </div>

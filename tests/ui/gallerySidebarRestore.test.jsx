@@ -32,10 +32,10 @@ describe('GallerySidebar — restored affordances (RESTORATION #14)', () => {
     render(<GallerySidebar filters={{}} onToggleArray={noop} onToggleBool={noop} onClear={noop} isSignedIn={false} />);
 
     // The facet sections are NOT inline — they live behind the sheet trigger.
-    expect(screen.queryByText('Tier')).toBeNull();
+    expect(screen.queryByText('Size')).toBeNull();
     const trigger = screen.getByRole('button', { name: /Filters/i });
     fireEvent.click(trigger);
     // Opening the sheet reveals the shared facet body.
-    expect(screen.getByText('Tier')).toBeTruthy();
+    expect(screen.getByText('Size')).toBeTruthy();
   });
 });

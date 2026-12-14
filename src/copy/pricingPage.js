@@ -21,21 +21,22 @@ export const pricingPage = {
   // one source; this module adds only the new bands' strings.)
   band1: {
     // The no-hidden-fees line (Stripe pattern), rendered under the header.
-    noHiddenFees: 'The price on this page is the price at checkout. No setup fees, no seat math, no surprise renewals.',
+    noHiddenFees: 'The price on this page is the price at checkout, before tax. Prices are in US dollars.',
   },
 
   // ── Band 2 — subscriptions ────────────────────────────────────────────────
   band2: {
     heading: 'Subscriptions',
-    // Cartographer as SERVICE, not unlock (the Forge frame): the fee maps to a
-    // running service in one sentence.
-    serviceLine: 'Cartographer is a service, not a feature key: your realm keeps living (wars resolve, prices move, chronicles write) and every month of simulation is a month of our servers doing it.',
+    // What the fee buys, as the code runs it (P10, 2026-12-06): a living realm is
+    // caught up in the browser when it is opened again, by whole weeks; no server
+    // advances a world (tests/copy/livingWorldClaim.test.js).
+    serviceLine: 'Set a realm to living, and when you come back after a week or a season the time has passed: wars resolved, prices moved, chronicles written.',
     surveyor: {
       name: 'Surveyor',
-      badge: 'AI · early access',
+      badge: 'AI',
       lead: 'The AI workshop, with Cartographer. Each task has its own price.',
-      body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a flat price below. It proposes; only the engine writes canon.',
-      byok: 'Bring your own key: connect your own Anthropic or OpenAI key and pay your provider directly for inference. Tasks then run without touching your credit balance.',
+      body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a set price. It proposes and never writes canon.',
+      byok: 'Bring your own key: connect your own Anthropic key and the Surveyor’s tasks run on it, billed to you by Anthropic. Each task still costs its credits.',
       menuLink: 'See the task menu',
     },
     charter: {
@@ -57,12 +58,11 @@ export const pricingPage = {
       // point; the fallback says what it is actually for, which is that the live
       // count could not be read.
       name: 'The Founder Charter',
-      lead: 'Everything Cartographer runs, for as long as SettlementForge runs. {seats} chairs, all by invitation.',
+      lead: 'The paid Cartographer tier’s features, with no renewal. {seats} chairs, given by invitation.',
       sustainability: 'The Hall is a place in the credits, not a revenue lane.',
-      capNote: 'A chair is given, never sold.',
+      capNote: 'The chairs are not for sale.',
       chairsHeld: '{held} of {seats} chairs held.',
       chairsFallback: 'Chairs held are counted in the Hall.',
-      credits: 'A seated chair carries {credits} credits.',
       cta: 'Request a chair',
     },
   },
@@ -73,18 +73,18 @@ export const pricingPage = {
     // The $2.99 bundle LEADS the lane (the mourned a-la-carte pattern).
     bundle: {
       name: 'The settlement bundle',
-      lead: '{price} buys one settlement’s complete export bundle. Pay for the thing, own the thing.',
-      body: 'The artifact is yours: it downloads, it prints, and it survives cancellation. No account required.',
-      where: 'The buy lives on the settlement itself. Forge a town, and the bundle is one click on its dossier.',
+      lead: '{price} buys one settlement’s dossier as a PDF. Pay for the thing, own the thing.',
+      body: 'No account is needed. If you buy it with an account, you can download it again for as long as the settlement stays in your Library, on any plan.',
+      where: 'You buy it from the settlement’s dossier.',
       cta: 'Forge a settlement',
     },
     packs: {
       heading: 'Credit packs',
-      note: 'Purchased credits never expire.',
+      note: 'Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.',
     },
     taskMenu: {
       heading: 'The task menu',
-      intro: 'Every AI task has a flat price. The engine may take one pass or ten underneath. The price is the price.',
+      intro: 'Every AI task has a set price in credits, however many passes it takes.',
       perTask: '{credits} credits · {approx}',
       // Task display names, keyed by the config's task keys (SURVEYOR_AI_COSTS
       // + the narrative schedule). Names only — costs interpolate from config.
@@ -105,11 +105,11 @@ export const pricingPage = {
         autonomy:            'Compose an autonomous run',
       },
       anchor: 'Credits are {perCredit} each in the starter pack; larger packs cost less per credit.',
-      estimate: 'Dollar figures are estimates at the starter-pack rate. Task prices in credits are flat and do not vary.',
+      estimate: 'Dollar figures are estimates at the starter-pack rate. Each task costs the credits shown; a narration costs fewer on a fast model.',
       // VERIFIED at the edges (creditFlow.ts runCreditedCall; generate-narrative
       // refundPolicy.ts): a failed task refunds automatically. Partial-success
       // nuance carried in the FAQ, not silently dropped.
-      failurePolicy: 'You are never charged for a failed task. A run that produces nothing refunds its credits automatically.',
+      failurePolicy: 'A task that fails refunds its credits automatically, except a daily-life narration that fails after a paragraph has reached you.',
       workedHeading: 'What a month actually costs',
       worked: [
         { persona: 'A weekly-table DM', formula: 'interpret ×4 + brief ×2', tasks: [['interpret', 4], ['brief', 2]] },
@@ -122,11 +122,11 @@ export const pricingPage = {
   // ── Band 4 — the comparison table ─────────────────────────────────────────
   band4: {
     heading: 'What each plan includes',
-    engineNote: 'Every tier runs the same simulation. The engine itself is never tier-gated.',
+    engineNote: 'Every tier runs the same simulator.',
     columns: { feature: 'Capability', free: 'Free', cartographer: 'Cartographer' },
     areas: {
-      'world-generation': 'World generation',
-      'simulation':       'Simulation',
+      'world-generation': 'Settlements',
+      'simulation':       'Simulator',
       // The group key stays 'maps-exports' (the ladder's area id); only the WORDS move.
       // Its eight settlement-map rows left at §725/§726 and the export bundle is all
       // that remains, so a heading reading 'Maps & exports' would advertise a map the
@@ -140,7 +140,7 @@ export const pricingPage = {
       'saves':            'Library saves',
       'custom-content':   'Custom gods, guilds, and goods',
       'gallery-viewing':  'Gallery viewing',
-      'same-engine':      'The full deterministic engine',
+      'same-engine':      'The full simulator',
       'living-realm':     'The living Realm (advance time, neighbours)',
       'map-chains':       'Map chains',
       'interiors':        'Building interiors',
@@ -156,30 +156,30 @@ export const pricingPage = {
     // the Cartographer column and no under the free one (config/entitlementLadder.js; the
     // owner, 2026-11-09: the Surveyor is "Premium only"). A third column would repeat the
     // Cartographer column.
-    surveyorNote: 'Surveyor has no column here because it comes with Cartographer: its AI tasks are priced per task.',
+    surveyorNote: 'Surveyor comes with Cartographer; its AI tasks are priced per task.',
   },
 
   // ── Band 5 — the objection-first FAQ ─────────────────────────────────────
   band5: {
-    heading: 'The questions that matter',
+    heading: 'Questions',
     items: [
       {
         q: 'What happens to my worlds if I cancel?',
         // The honest data-longevity answer (migration 023's actual semantics):
         // over-cap saves get a retention window, not silent survival.
-        a: 'Exports you bought are yours. Downloaded artifacts survive anything we do. Your Library keeps the free tier’s {freeSaves} saves active; settlements beyond that stay retrievable for {retentionMonths} months after downgrade (export them or re-subscribe), then they are removed. Canceling stops the living simulation service, never your ownership of what you exported.',
+        a: 'When a subscription ends, every save is frozen, and you can reactivate up to {freeSaves} of them. The rest can be exported for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.',
       },
       {
         q: 'Do credits expire?',
-        a: 'Purchased pack credits never expire. Monthly Cartographer credits arrive with each cycle.',
+        a: 'Credits bought in a pack do not expire. Monthly Cartographer credits last until the end of the billing period they came with.',
       },
       {
         q: 'Can I buy a Founder chair?',
-        a: 'No. The {seats} chairs of the Founders’ Hall are given by invitation and have never been for sale. A chair is a place in the credits for as long as SettlementForge runs; you can ask for one by letter in the Hall.',
+        a: 'A place in the credits and the paid Cartographer tier’s features, with no renewal. The Founders’ Hall holds {seats} chairs. They are given by invitation and are not for sale. You can ask for one by letter in the Hall.',
       },
       {
         q: 'What if an AI task fails?',
-        a: 'A run that produces nothing refunds its credits automatically. If the core generation succeeds but an optional polish step fails, you keep the result you paid for.',
+        a: 'A task that fails refunds its credits automatically, except a daily-life narration that fails after a paragraph has reached you. If the core generation succeeds but an optional polish step fails, you keep the result you paid for.',
       },
       {
         q: 'Do I need a card to try it?',

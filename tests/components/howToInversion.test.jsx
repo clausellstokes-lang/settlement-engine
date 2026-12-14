@@ -25,15 +25,17 @@ function expandHandbook(container) {
   if (btn && btn.getAttribute('aria-expanded') === 'false') fireEvent.click(btn);
 }
 
-const STEPS_ANCHOR = 'First settlement in 60 seconds';
+const STEPS_ANCHOR = 'Your first settlement';
 // The About-Pricing reconciliation hoisted the living-world thesis ("It generates
 // a town in seconds, then it runs the region for years.") into the single
 // PageHeader subtitle, so that sentence now renders ABOVE the steps. The concept
 // essay is anchored instead on its own opening claim ("Most generators roll on a
 // table"), which is unique to the coda body. The inversion contract (steps lead,
 // essay demoted under "Why it works this way") is unchanged.
-const ESSAY_ANCHOR = /Most generators roll on a table/;
-const ESSAY_TEXT = 'Most generators roll on a table';
+// WORDS-BUILD B (RULED-1 C1, RULED-2 V1 and F5): the essay now opens on the line both
+// registers share, "The town is simulated, so each piece explains the others."
+const ESSAY_ANCHOR = /The town is simulated, so each piece explains the others/;
+const ESSAY_TEXT = 'The town is simulated, so each piece explains the others';
 const CODA_HEADER = 'Why it works this way';
 
 describe('HowToUse — HT-1 Quick Start inversion', () => {

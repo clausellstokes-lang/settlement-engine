@@ -32,7 +32,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 
 import { t } from '../../src/copy/footer.js';
 import LegalRibbonRow, { footerLinks } from '../../src/components/footer/LegalRibbonRow.jsx';
-import { barNav } from '../../src/lib/routes.js';
+import { barNav, viewToPath } from '../../src/lib/routes.js';
 import { landing } from '../../src/copy/landing.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
@@ -223,7 +223,8 @@ describe('the row itself: one copy truth', () => {
     for (const [key, view] of [['footer.guide', 'about-guide'], ['footer.roadmap', 'roadmap']]) {
       const label = t(key);
       expect(label, `${key} must resolve to real copy, never the key string`).not.toBe(key);
-      const button = screen.getByText(label).closest('button');
+      // A link since site defects B, P13 (it was a button with no address).
+      const button = screen.getByText(label).closest('a');
       expect(button, `${label} is not in the footer row`).toBeTruthy();
       button.click();
       expect(onNavigate).toHaveBeenCalledWith(view);
@@ -240,7 +241,8 @@ describe('the row itself: one copy truth', () => {
   test('About is absent from the row at BOTH widths, and its siblings are not', () => {
     for (const [label, isMobile] of [['1440', false], ['375', true]]) {
       const view = render(<LegalRibbonRow isMobile={isMobile} onNavigate={() => {}} />);
-      const labels = [...view.container.querySelectorAll('nav[aria-label="Footer"] button')]
+      // Links and the one button (the page items are links since site defects B, P13).
+      const labels = [...view.container.querySelectorAll('nav[aria-label="Footer"] a, nav[aria-label="Footer"] button')]
         .map((b) => b.textContent.trim());
       // ANCHORED: Pricing is asserted PRESENT in the same collection, so "no About"
       // cannot pass because the row rendered nothing at all.
@@ -279,5 +281,49 @@ describe('the row itself: one copy truth', () => {
     screen.getByText(t('footer.contact')).closest('button').click();
     expect(seen).toHaveBeenCalledTimes(1);
     window.removeEventListener('sf:open-feedback', seen);
+  });
+});
+
+// ── THE ROW'S PAGES ARE REAL LINKS, AND NO BAR IS STRANDED (site defects B, P13) ──────
+// Measured on the parent (2026-12-06): at 1440 and at 390 the six items were <button>s
+// with no address (a reader could not open Pricing in a new tab, and a counter found no
+// link to prices or to help); at 390 the row wrapped onto two lines and left a "|" at the
+// end of the first. Each item that opens a page is now an <a> carrying the page's own
+// address, and a plain click still navigates in place. Feedback & support opens a panel,
+// not a page, and has no address of its own, so it stays the button it is.
+describe('the footer row: real links, and no separator at a line\'s end (P13)', () => {
+  const PAGES = [
+    ['footer.pricing', 'pricing'], ['footer.terms', 'terms'], ['footer.privacy', 'privacy'],
+    ['footer.guide', 'about-guide'], ['footer.roadmap', 'roadmap'],
+  ];
+
+  test('every item that opens a page is a link with that page\'s address, at both widths', () => {
+    for (const isMobile of [false, true]) {
+      const onNavigate = vi.fn();
+      const view = render(<LegalRibbonRow isMobile={isMobile} onNavigate={onNavigate} />);
+      for (const [key, page] of PAGES) {
+        const a = screen.getByText(t(key)).closest('a');
+        expect(a, `${t(key)} is not a link at ${isMobile ? 390 : 1440}`).toBeTruthy();
+        expect(a.getAttribute('href')).toBe(viewToPath(page));
+        // A plain click navigates in place, as the button did.
+        a.click();
+        expect(onNavigate).toHaveBeenLastCalledWith(page);
+      }
+      view.unmount();
+    }
+  });
+
+  test('at phone width, where the row wraps, no separator is drawn; at desk width the bars stand between items', () => {
+    const phone = render(<LegalRibbonRow isMobile onNavigate={() => {}} />);
+    const phoneNav = phone.container.querySelector('nav[aria-label="Footer"]');
+    const phoneParts = [...phoneNav.children].map((n) => n.textContent.trim());
+    expectAbsentWithAnchor(phoneParts, '|', t('footer.pricing'), 'a separator drawn in the wrapping phone row');
+    phone.unmount();
+    const desk = render(<LegalRibbonRow isMobile={false} onNavigate={() => {}} />);
+    const deskParts = [...desk.container.querySelector('nav[aria-label="Footer"]').children].map((n) => n.textContent.trim());
+    // Between every pair, and never at either end.
+    expect(deskParts.filter((x) => x === '|')).toHaveLength(deskParts.filter((x) => x !== '|').length - 1);
+    expect(deskParts[0]).not.toBe('|'); // anchored: deskParts[0] is the row's first item, a label
+    expect(deskParts.at(-1)).not.toBe('|'); // anchored: the row's last item, a label
   });
 });

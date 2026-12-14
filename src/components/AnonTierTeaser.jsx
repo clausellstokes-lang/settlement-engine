@@ -29,6 +29,10 @@ import { GOLD_TXT, INK, BODY, BORDER, sans, serif_, FS, SP, PROSE_MAX } from './
 import Button from './primitives/Button.jsx';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
+// THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a bullet that sells a
+// closed thing wears the two words beside it while its door is closed.
+import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
+import { closedDoorsOf } from './pricing/closedLines.js';
 
 export default function AnonTierTeaser({ onSignIn }) {
   const mobile = useIsMobile();
@@ -109,6 +113,7 @@ export default function AnonTierTeaser({ onSignIn }) {
                 {features.map((f, i) => (
                   <li key={i} style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.4 }}>
                     {'·'} {f}
+                    {closedDoorsOf(f) && <UnderDevelopmentMark doors={closedDoorsOf(f)} />}
                   </li>
                 ))}
               </ul>

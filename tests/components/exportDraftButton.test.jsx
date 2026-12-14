@@ -10,6 +10,11 @@
  * `customTraditions` survived every test; the last case clicks it with a rite in the store and pins the options bag.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+// The custom content page is closed (src/lib/underDevelopment.js). This file pins its pages as they are
+// with it opened, by the shared helper (tests/helpers/openDoors.js); every assertion is held. The closed
+// page is held by tests/components/doorsCuresShownTraditions.test.jsx.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['custom-content']));
 import { render, screen, cleanup, fireEvent, waitFor } from '@testing-library/react';
 
 // The unit is the export call's OPTIONS, not the PDF render (vi.mock intercepts the button's dynamic import too).

@@ -1,0 +1,43 @@
+/**
+ * tests/helpers/doorSites/works.js — DOORS 5's sites (the places where a closed feature
+ * could still be worked or is offered as a next step; src/lib/underDevelopment.js, the
+ * owner's order of 2026-12-06). One row per place changed. The join unions every seat's
+ * table; one walker reads them all.
+ *
+ * Row: { file: a path under src/, doors: registry names, cure: 'withheld'|'marked'|'door'|'draw', what }.
+ */
+export const DOOR_SITES = Object.freeze([
+  {
+    file: 'src/components/surveyor/SurveyorWorkshop.jsx',
+    doors: ['custom-content', 'realm'],
+    cure: 'door',
+    what: "the workshop's Content, Corpus and Run stages, and Build routed to its realm scope",
+  },
+  {
+    file: 'src/components/surveyor/ConstructionPanel.jsx',
+    doors: ['realm'],
+    cure: 'withheld',
+    what: "the Build stage's Realm scope",
+  },
+  { file: 'src/components/settlement/NextActionRail.jsx', doors: ['realm'], cure: 'withheld', what: 'the two Realm steps of the rail' },
+  { file: 'src/components/settlementDetail/useNextActionRailHandlers.js', doors: ['realm'], cure: 'withheld', what: "the rail's way into the Realm" },
+  { file: 'src/components/CommandPalette.jsx', doors: ['realm'], cure: 'withheld', what: 'the eight map lens commands' },
+  { file: 'src/components/generate/nextSteps.js', doors: ['realm'], cure: 'withheld', what: 'the post-generate map step' },
+  { file: 'src/components/settlement/FaithSection.jsx', doors: ['realm'], cure: 'withheld', what: 'the living pantheon upsell and its control' },
+  { file: 'src/components/settlementDetail/CharterRoadCard.jsx', doors: ['realm'], cure: 'withheld', what: 'the charter-road card' },
+  { file: 'src/components/settlementDetail/SettlementDetailLinkNeighbourCard.jsx', doors: ['realm'], cure: 'withheld', what: 'the "Charter a road" tab of the link-a-neighbour card' },
+  { file: 'src/components/account/AccountPreferencesSection.jsx', doors: ['realm'], cure: 'withheld', what: 'the campaign map auto-save control' },
+  { file: 'src/store/settlementRegenAction.js', doors: ['realm'], cure: 'withheld', what: 'the regen burst pricing moment' },
+  { file: 'src/components/screen/DmScreen.jsx', doors: ['realm'], cure: 'withheld', what: "the DM Screen's letter under Session prep, the Auspice and the temper picker (D10, D11, D12), and the empty line's auspices" },
+  { file: 'src/components/new/tabs/RumorsTab.jsx', doors: ['realm'], cure: 'marked', what: "the Rumors teaser: the mark ends its paragraph and the launch pill is not drawn (row 10, E-51 point 5 (a))" },
+  { file: 'src/components/library/LibraryToolbar.jsx', doors: ['realm', 'custom-content'], cure: 'withheld', what: "the Library's chips At war (the Realm) and Has deity (the Realm and custom content), neither drawn nor applied (row 13, E-51 point 5 (d))" },
+  { file: 'src/copy/sectionHelp.js', doors: ['realm'], cure: 'withheld', what: "the Systems Health vintage promises no re-judging while the Realm is closed, where its words are made (X4, N-52 point 4 (a))" },
+  { file: 'src/components/new/tabs/WarTab.jsx', doors: ['realm'], cure: 'marked', what: "the War teaser: the mark ends its paragraph and the launch pill is not drawn (U4, E-51 point 5 (a))" },
+  { file: 'src/pdf/variants.js', doors: ['realm'], cure: 'withheld', what: "the export picker's Campaign State line leaves out the living world, the war front and the pantheon, where its words are made (X6, N-52 point 4 (c))" },
+  { file: 'src/components/gallery/galleryUtils.js', doors: ['realm', 'custom-content'], cure: 'withheld', what: "the Gallery's filter Has patron deity (the Realm and custom content), neither drawn, counted nor sent with the query (U3, E-51 point 5 (d))" },
+  { file: 'src/lib/pricingMoments.js', doors: ['realm'], cure: 'withheld', what: "the two cards that name the paid tier leave the neighbour network and the living realm out (rows 14 and N2, E-51 point 5 (c))" },
+  { file: 'src/lib/seo.js', doors: ['realm', 'share-maps', 'share-campaign'], cure: 'withheld', what: "the three search lines (the Guide's, the Gallery's, every page's default) leave the living world and shared realms out, where they are made and so on every baked page (row 5, (j))" },
+  { file: 'src/components/howto/AboutManifesto.jsx', doors: ['realm'], cure: 'marked', what: "the About page's paragraph on the causal variables and the war layer: the mark ends it (U1, (g))" },
+  { file: 'src/components/new/tabs/DefenseTab.jsx', doors: ['realm'], cure: 'withheld', what: "the threat caption leaves out its clause on re-judging as the campaign goes on, where its words are made (DOORS 27, X3)" },
+  { file: 'src/pdf/sections/DefenseSecurity.jsx', doors: ['realm'], cure: 'withheld', what: "the PDF's threat caption leaves out the same clause, where its words are made (DOORS 27, X3)" },
+]);

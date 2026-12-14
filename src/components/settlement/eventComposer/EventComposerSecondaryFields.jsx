@@ -116,7 +116,7 @@ export function EventComposerSecondaryFields({
           killImp === 'pillar' ? 'Pillar. Death shakes the settlement.' :
           killImp === 'key'    ? 'Key. Meaningful effect on linked entity.' :
           killImp === 'notable'? 'Notable. Small modifier on linked entity.' :
-                                 'Minor. No engine effect.'
+                                 'Minor. Flavor only.'
         }>
           <div style={{
             padding: '4px 8px', border: `1px solid ${BORDER}`,

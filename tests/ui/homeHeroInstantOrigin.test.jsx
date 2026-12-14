@@ -66,8 +66,8 @@ describe('HomeHero — instant generation preserves the (null) instant origin', 
   it('rolling from the hero keeps wizardMode null — it never stamps "basic"', async () => {
     render(<HomeHero onSignIn={() => {}} onNavigate={() => {}} />);
 
-    // The signed-in instant CTA ("Generate a <size>").
-    fireEvent.click(screen.getByRole('button', { name: /generate a /i }));
+    // The signed-in instant CTA ("Forge a <size>").
+    fireEvent.click(screen.getByRole('button', { name: /forge a /i }));
 
     // Origin preserved: the roll ran, but no config-mode was stamped.
     expect(storeState.generateSettlement).toHaveBeenCalledTimes(1);
@@ -75,7 +75,7 @@ describe('HomeHero — instant generation preserves the (null) instant origin', 
     expect(storeState.setWizardMode).not.toHaveBeenCalledWith('basic');
     expect(storeState.setWizardMode).not.toHaveBeenCalledWith('advanced');
     await waitFor(() => {
-      expect(screen.getByRole('button', { name: /generate a /i }).disabled).toBe(false);
+      expect(screen.getByRole('button', { name: /forge a /i }).disabled).toBe(false);
     });
   });
 

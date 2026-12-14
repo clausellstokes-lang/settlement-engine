@@ -1,0 +1,271 @@
+/* siteGrammar.css: THE SITE GRAMMAR, the thirteen devices every rebuilt page is composed from (the sixteenth
+   chair's sample, site-look-research/samples/grammar/site-grammar.css and GRAMMAR.md, brought into the product
+   once by SITE-GROUND 1 under the seventeenth chair's T-25).
+
+   THE LAW OF THIS SHEET (held by tests/design/siteGrammarSheet.test.js; the colour lints and the kill list read
+   only .js/.jsx, so this test is what holds a stylesheet to them):
+     - every rule is under the root class .sg: nothing here reaches a page that does not opt in;
+     - nothing rounded, no shadow, no colour that is not a house token (var() alone, no fallback literal),
+       no !important;
+     - no text under 14 px at desk width, none under 12 px on a phone;
+     - the three widths are the three decided: the working sheet's box 1040 px, the reading sheet's box
+       666 px, the reading line 552 px.
+   The one rule for a page: NOTHING MAY DEPEND ON A SHEET'S EDGE. The sheet (device 1) keeps its box and its
+   padding and has no paper and no hairline of its own: the paper is the wash (src/styles/siteWash.css).
+
+   It is imported by the page that uses it, so it reaches the browser with that page's chunk and never with
+   the landing's first paint.
+
+   Tokens (where the product defines them):
+     tones   --sem-page-bg (#FBF5E6), --parchment-step-card (#F4EAD0): tokens.js emitCssTokens
+     ink     --oc-ink-deepest, --oc-ink-strong, --oc-ink-body, --oc-ink-secondary: styles/organicVars.css
+     rule    --oc-ink-hairline: organicVars.css
+     oxblood --oc-rubric: organicVars.css (structure; danger)
+     gold    --color-gold-500 (the one main action): emitCssTokens; --oc-btn-fill/-ink/-border: organicVars.css
+     focus   --sf-focus: styles/a11y.css (the product's own ring)
+     header  --sf-header-h: components/nav/ArrowHeader.jsx
+     space   --space-1..12 = 4 8 12 16 20 24 32 48 64 96 128 160: emitCssTokens
+   Where this sheet differs from the sample, by the chair's rules for the product: no fallback literal after a
+   var(); every selector under .sg; no !important (the button's colours win by specificity instead); the gold
+   button has no corner of its own (the sample kept Button.jsx's 4 px); the "?" mark is not redrawn here (its
+   ring rests on the legacy CARD colour, which has no CSS token: the product's InfoPill draws it). */
+
+/* ------------------------------------------------------------------ 0. The root ---- */
+.sg {
+  --sg-read: 34.5rem;          /* the reading line, 552 px: Lora 16 px sets about 70 characters (OC 45 to 90) */
+  --sg-sheet-read: 666px;      /* the reading sheet's box */
+  --sg-sheet-work: 1040px;     /* the working sheet's box */
+  color: var(--oc-ink-body);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 16px;             /* type prose-m */
+  line-height: 1.5;
+  font-variant-ligatures: none; /* index.css: Lora's broken f-ligatures */
+}
+.sg *, .sg *::before, .sg *::after { box-sizing: border-box; }
+
+/* ================================================================== 1. THE GROUND: THE SHEET ==========
+   The sheet keeps its box and its padding; it has no paper and no hairline (the wash is the paper). No other
+   device reads the sheet's edge or its padding. */
+.sg {
+  padding: var(--space-10) var(--space-6) var(--space-9); /* painting above the sheet; painting below it, before the footer */
+}
+.sg .sg-sheet {
+  margin: 0 auto;
+  max-width: var(--sg-sheet-work);
+  padding: var(--space-8) var(--space-8) var(--space-9);
+}
+.sg .sg-sheet--reading {
+  max-width: var(--sg-sheet-read);
+  padding-left: calc(var(--space-8) + var(--space-2));   /* 56 px */
+  padding-right: calc(var(--space-8) + var(--space-2));
+}
+.sg .sg-sheet > :first-child { margin-top: 0; }
+@media (max-width: 600px) {
+  .sg { padding: var(--space-9) 0 0; }            /* the band of painting at the head of a phone page */
+  .sg .sg-sheet, .sg .sg-sheet--reading {
+    max-width: none;                               /* edge to edge; it runs on into the footer */
+    padding: var(--space-7) var(--space-5) var(--space-8);
+  }
+}
+/* ================================================================== end of THE GROUND =============== */
+
+/* ------------------------------------------------------------------ 2. THE HEAD ---- */
+.sg .sg-head { margin: 0 0 var(--space-7); max-width: var(--sg-read); }
+.sg .sg-kicker {                /* only where it names the book or part (owner list, item 8) */
+  margin: 0 0 var(--space-2);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 14px;              /* type ui-m size; the 14 px floor */
+  letter-spacing: 0.08em;
+  text-transform: uppercase;    /* capitals, never synthesised small capitals (OC 4) */
+  color: var(--oc-ink-body);
+}
+.sg .sg-kicker a { color: inherit; }
+.sg h1 {
+  margin: 0;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 32px;              /* type display-l */
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--oc-ink-deepest);
+}
+.sg .sg-deck {                  /* the italic serif tagline, a protected delight */
+  margin: var(--space-2) 0 0;
+  font-size: 18px;              /* type prose-l, italic */
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--oc-ink-body);
+}
+@media (max-width: 600px) { .sg h1 { font-size: 28px; } } /* legacy FS 28: the phone scale compresses (OC 4) */
+
+/* ------------------------------------------------------------------ 3. PROSE ------- */
+.sg .sg-prose { max-width: var(--sg-read); }
+.sg .sg-prose p { margin: 0 0 var(--space-4); font-size: 16px; line-height: 1.5; }
+.sg .sg-prose ul { margin: 0 0 var(--space-4); padding-left: var(--space-6); font-size: 16px; line-height: 1.5; }
+.sg .sg-prose li { margin: var(--space-1) 0 0; }
+.sg .sg-prose li:first-child { margin-top: 0; }
+.sg a:not(.sg-btn), .sg a:not(.sg-btn):visited {   /* links: the body's ink, underlined (OC 4) */
+  color: var(--oc-ink-body);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+.sg a:not(.sg-btn):hover { color: var(--oc-ink-deepest); }
+
+/* ------------------------------------------------------------------ 4. RULE AND SECTION HEAD */
+.sg .sg-rule { border: 0; border-top: 1px solid var(--oc-ink-hairline); margin: var(--space-8) 0 var(--space-6); height: 0; }
+.sg h2 {
+  margin: 0 0 var(--space-4);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 22px;              /* type display-m */
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--oc-ink-deepest);
+  scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); /* an anchor lands below the pinned header */
+}
+.sg h3 {
+  margin: 0 0 var(--space-2);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 18px;              /* legacy FS 18 (type prose-l size, upright) */
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--oc-ink-deepest);
+}
+
+/* The shared label voice: columns, field labels, filter headings, group heads. Capitals at the floor size,
+   never small capitals; Nunito, the house's label face. */
+.sg .sg-label, .sg .sg-table thead th, .sg .sg-fields dt, .sg .sg-filters summary, .sg .sg-roll-group, .sg .sg-table .sg-group th {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 14px;              /* type ui-m size: the desk floor */
+  font-weight: 700;
+  letter-spacing: 0.04em;       /* type ui-l */
+  text-transform: uppercase;
+}
+@media (max-width: 600px) {
+  .sg .sg-label, .sg .sg-table thead th, .sg .sg-fields dt, .sg .sg-filters summary, .sg .sg-roll-group, .sg .sg-table .sg-group th { font-size: 12px; } /* PHONE_CHROME_FLOOR */
+}
+
+/* ------------------------------------------------------------------ 5. THE RULED TABLE */
+.sg .sg-table-wrap { overflow-x: auto; }
+.sg .sg-table { border-collapse: collapse; width: 100%; max-width: 44rem; font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; }
+.sg .sg-table th, .sg .sg-table td {
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: 1px solid var(--oc-ink-hairline);   /* hairlines; no vertical rules */
+  text-align: left; vertical-align: baseline; font-weight: 400;
+}
+.sg .sg-table thead th { color: var(--oc-ink-secondary); vertical-align: bottom; }
+.sg .sg-table tbody th { color: var(--oc-ink-strong); }
+.sg .sg-table td { color: var(--oc-ink-body); }
+.sg .sg-table .sg-num { text-align: right; font-variant-numeric: tabular-nums lining-nums; padding-right: 0; padding-left: var(--space-4); }
+.sg .sg-table .sg-group th { color: var(--oc-rubric); padding-top: var(--space-6); } /* oxblood: structure */
+/* The one tick (owner list, item 9): drawn, not a glyph, so it needs no face the site does not load. */
+.sg .sg-tick {
+  display: inline-block; width: 0.45em; height: 0.85em;
+  border-right: 2px solid var(--oc-ink-strong); border-bottom: 2px solid var(--oc-ink-strong);
+  transform: rotate(45deg) translate(-0.08em, -0.12em);
+}
+.sg .sg-key { margin: var(--space-3) 0 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
+.sg .sg-key .sg-tick { margin: 0 0.75em 0 0.25em; }
+.sg .sg-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 600px) {
+  .sg .sg-table { font-size: 14px; }  /* working text floor */
+  .sg .sg-table th, .sg .sg-table td { padding-right: var(--space-2); }
+}
+
+/* ------------------------------------------------------------------ 6. THE FIELD LIST */
+.sg .sg-fields { margin: 0; max-width: 44rem; }
+.sg .sg-fields > div { display: grid; grid-template-columns: 11rem 1fr; column-gap: var(--space-6); padding: var(--space-3) 0; border-bottom: 1px solid var(--oc-ink-hairline); }
+.sg .sg-fields > div:first-child { border-top: 1px solid var(--oc-ink-hairline); }
+.sg .sg-fields dt { color: var(--oc-rubric); padding-top: 0.15em; }   /* rubric: the label is structure */
+.sg .sg-fields dd { margin: 0; font-size: 16px; color: var(--oc-ink-body); }
+@media (max-width: 600px) {
+  .sg .sg-fields > div { grid-template-columns: 1fr; row-gap: var(--space-1); } /* label above value on a phone (roadmap 3.3) */
+}
+
+/* ------------------------------------------------------------------ 7. THE ACTION ROW */
+.sg .sg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin: 0; }
+.sg .sg-btn {                   /* the product's Button, size lg, without a corner (this sheet holds none) */
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: var(--space-3) var(--space-4);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 800;  /* the chair, W-48: the floor of 14 px; the size is the owner's to sign */
+  white-space: nowrap; cursor: pointer; text-decoration: none;
+}
+.sg .sg-btn--main {             /* the ONE gold action on a screen */
+  background: var(--color-gold-500); color: var(--oc-ink-deepest);
+  border: 1px solid var(--color-gold-500);
+}
+.sg .sg-btn--plain {            /* a second action: the instrument face */
+  background: var(--oc-btn-fill); color: var(--oc-btn-ink);
+  border: 1px solid var(--oc-btn-border);
+}
+@media (max-width: 600px) { .sg .sg-actions { flex-direction: column; align-items: stretch; } }
+
+/* ------------------------------------------------------------------ 8. THE FORM FIELD */
+.sg .sg-field { max-width: 28.75rem; }  /* layout.form 460 */
+.sg .sg-field .sg-field-label { display: flex; align-items: center; margin: 0 0 var(--space-2);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; font-weight: 700; color: var(--oc-ink-strong); }
+.sg .sg-field select {
+  display: block; width: 100%; min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; /* index.css: inputs at 16 px */
+  color: var(--oc-ink-strong);
+  background: var(--sem-page-bg);
+  border: 1px solid var(--oc-btn-border);   /* BORDER_STRONG: the interactive boundary, 3:1 */
+  border-radius: 0;
+}
+.sg .sg-help-line { margin: var(--space-2) 0 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-secondary); }
+/* The focus mark is the product's own (a11y.css *:focus-visible, 3 px --sf-focus); the grammar never removes it. */
+.sg :focus-visible { outline: 3px solid var(--sf-focus); outline-offset: 2px; }
+
+/* ------------------------------------------------------------------ 9. FOLDED FILTERS */
+.sg .sg-filters { max-width: 28.75rem; }
+.sg .sg-applied { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-3); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); }
+.sg .sg-linkbtn { padding: 0; border: 0; background: none; font: inherit; color: var(--oc-ink-body);
+  text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; min-height: 24px; }
+.sg .sg-filters details { border-top: 1px solid var(--oc-ink-hairline); }
+.sg .sg-filters details:last-of-type { border-bottom: 1px solid var(--oc-ink-hairline); }
+.sg .sg-filters summary { display: list-item; cursor: pointer; padding: var(--space-3) 0; min-height: 44px; color: var(--oc-ink-strong); }
+.sg .sg-filters ul { list-style: none; margin: 0; padding: 0 0 var(--space-3); columns: 2; column-gap: var(--space-6); }
+.sg .sg-filters li label { display: flex; align-items: center; gap: var(--space-2); min-height: 32px;
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-body); cursor: pointer; }
+.sg .sg-filters input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--oc-ink-strong); } /* never the browser's blue */
+@media (max-width: 600px) { .sg .sg-filters li label, .sg .sg-linkbtn { min-height: 44px; } }
+
+/* ------------------------------------------------------------------ 10. THE PLATE -- */
+.sg .sg-plate { margin: 0; max-width: var(--sg-read); }
+.sg .sg-plate-ring { border: 1px solid var(--oc-ink-hairline); padding: var(--space-1); background: var(--parchment-step-card); } /* the house border ring */
+.sg .sg-plate img { display: block; width: 100%; height: auto; }
+.sg .sg-plate figcaption { margin: var(--space-2) 0 0; font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; line-height: 1.45; color: var(--oc-ink-body); }
+
+/* ------------------------------------------------------------------ 11. THE CARD (+1) */
+.sg .sg-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+.sg .sg-card {
+  background: var(--parchment-step-card);       /* PARCHMENT_STEPS.card, tone +1 */
+  border: 1px solid var(--oc-ink-hairline);
+  padding: var(--space-5);
+}
+.sg .sg-card-meta { margin: 0 0 var(--space-3); font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: var(--oc-ink-secondary); }
+.sg .sg-card p { margin: 0 0 var(--space-3); }
+.sg .sg-card p:last-child { margin-bottom: 0; }
+@media (max-width: 900px) { .sg .sg-cards { grid-template-columns: 1fr; } }
+
+/* ------------------------------------------------------------------ 12. THE RULED LIST WITH ITS INDEX */
+.sg .sg-index { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0 0 var(--space-6);
+  font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; }
+.sg .sg-index a { display: inline-flex; align-items: center; min-height: 32px; }
+.sg .sg-roll { list-style: none; margin: 0 0 var(--space-6); padding: 0; max-width: 44rem; }
+.sg .sg-roll-group { margin: 0 0 var(--space-2); color: var(--oc-rubric); scroll-margin-top: calc(var(--sf-header-h) + var(--space-4)); }
+.sg .sg-roll li { display: flex; justify-content: space-between; gap: var(--space-4); align-items: baseline;
+  padding: var(--space-2) 0; border-bottom: 1px solid var(--oc-ink-hairline); }
+.sg .sg-roll li:first-child { border-top: 1px solid var(--oc-ink-hairline); }
+.sg .sg-roll .sg-num { font-family: 'Nunito', system-ui, sans-serif; font-size: 16px; font-variant-numeric: tabular-nums lining-nums; color: var(--oc-ink-body); }
+@media (max-width: 600px) { .sg .sg-roll li { min-height: 44px; align-items: center; } }
+
+/* ------------------------------------------------------------------ 13. THE NOTICE - */
+.sg .sg-notice { max-width: var(--sg-read); margin: 0 0 var(--space-6); padding: 0 0 var(--space-4);
+  border-bottom: 1px solid var(--oc-ink-hairline); font-size: 16px; color: var(--oc-ink-body); }
+.sg .sg-notice + .sg-rule { display: none; }   /* the notice's own hairline stands for the rule after it */
+
+/* ------------------------------------------------------------------ rhythm --------- */
+.sg .sg-block { margin: 0 0 var(--space-8); }
+.sg .sg-block:last-child { margin-bottom: 0; }

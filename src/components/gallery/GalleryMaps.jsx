@@ -193,15 +193,7 @@ export default function GalleryMaps({ onNavigate }) {
       })()}
 
       {!viewingSlug && (
-      <div className="gallery-main-layout" style={{ display: 'grid', gap: SP.lg, alignItems: 'start' }}>
-      <GalleryMapsSidebar
-        filters={filters}
-        tagVocabulary={tagVocabulary}
-        onToggleArray={toggleArrayFilter}
-        onToggleBool={toggleBoolFilter}
-        onClear={clearFilters}
-      />
-      <main style={{ minWidth: 0 }}>
+      <div className="gallery-main-layout" style={{ display: 'grid', columnGap: SP.lg, rowGap: 0, alignItems: 'start' }}>
       <GalleryTopbar
         search={search}
         setSearch={setSearch}
@@ -213,6 +205,14 @@ export default function GalleryMaps({ onNavigate }) {
         total={items.length}
         loading={loading}
       />
+      <GalleryMapsSidebar
+        filters={filters}
+        tagVocabulary={tagVocabulary}
+        onToggleArray={toggleArrayFilter}
+        onToggleBool={toggleBoolFilter}
+        onClear={clearFilters}
+      />
+      <main style={{ minWidth: 0 }}>
       {loading && <p style={{ color: MUTED, fontSize: FS.sm }}>Unfurling the shared maps…</p>}
       {error && <p style={{ color: swatch.danger || '#9b1c1c', fontSize: FS.sm }}>Couldn’t load maps: {error}. (Needs migration 045 deployed.)</p>}
       {!loading && !error && items.length === 0 && (

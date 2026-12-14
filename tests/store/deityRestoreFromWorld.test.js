@@ -35,6 +35,12 @@ import { setPrimaryDeityImpl, DEITY_WRITE_REFUSAL } from '../../src/store/settle
 import { worldFaithsForSave } from '../../src/domain/deitySnapshot.js';
 import { mintDeityRef } from '../../src/lib/customRegistry.js';
 
+// These pins assign deities from the library, so the custom content page is opened for
+// this file by the shared helper (src/lib/underDevelopment.js); the closed answer is
+// pinned in tests/store/customContentDrawEntries.test.js.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['custom-content']));
+
 /** An authored homebrew deity, as the customContent `deities` bucket stores it. */
 const DEITY = {
   localUid: 'lu_aur',

@@ -19,6 +19,10 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 import FounderBadge from '../primitives/FounderBadge.jsx';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
+// THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): a selling line that
+// names a closed thing wears the two words beside it while its door is closed.
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import { closedDoorsOf } from './closedLines.js';
 
 /**
  * ⭐ THE FEATURE MARK IS A CHECK, AND IT NOW LOOKS LIKE ONE (ODQ §934.63 noticed 4).
@@ -40,8 +44,18 @@ import AvailableAtLaunchPill, { AVAILABLE_AT_LAUNCH } from '../primitives/Availa
  */
 const FEATURE_MARK = '✓';
 
+/** The mark beside a selling line that names a closed thing (pricing/closedLines.js). */
+function LineMark({ line }) {
+  const doors = closedDoorsOf(line);
+  return doors ? <UnderDevelopmentMark doors={doors} /> : null;
+}
+
+/** A line that quotes money, as the comparison table's cells judge it (pricing/PricingBands.jsx). */
+const LINE_QUOTES_MONEY = /[$£€]/;
 function FeatureRow({ children }) {
   const mobile = useIsMobile();
+  // N-110 point 5 (c): a line that quotes a price wears the launch mark while purchases are closed.
+  const launchLocked = !purchasesOpen() && typeof children === 'string' && LINE_QUOTES_MONEY.test(children);
   return (
     <li style={{
       display: 'flex', alignItems: 'flex-start', gap: 8,
@@ -49,7 +63,7 @@ function FeatureRow({ children }) {
       fontFamily: sans, lineHeight: 1.5,
     }}>
       <span aria-hidden="true" style={{ color: 'var(--oc-rubric)', fontWeight: 700, flexShrink: 0 }}>{FEATURE_MARK}</span>
-      <span>{children}</span>
+      <span>{children}<LineMark line={children} />{launchLocked && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}</span>
     </li>
   );
 }
@@ -153,6 +167,7 @@ export function TierCard({ tier, ctaLabel, ctaKind, isPrimaryCta, onCta, loading
         fontFamily: serif_, fontStyle: 'italic', lineHeight: 1.5,
       }}>
         {tagline}
+        <LineMark line={tagline} />
       </p>
 
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
@@ -181,6 +196,7 @@ export function TierCard({ tier, ctaLabel, ctaKind, isPrimaryCta, onCta, loading
           fontFamily: sans, lineHeight: 1.4,
         }}>
           {leadFeature}
+          <LineMark line={leadFeature} />
         </p>
       )}
 

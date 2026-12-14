@@ -24,6 +24,11 @@
  * live value by identity and by key).
  */
 import { describe, test, expect, afterEach, beforeEach, beforeAll, vi } from 'vitest';
+// The custom content page is closed (src/lib/underDevelopment.js). This file pins its pages as they are
+// with it opened, by the shared helper (tests/helpers/openDoors.js); every assertion is held. The closed
+// page is held by tests/components/doorsCuresShownTraditions.test.jsx.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['custom-content']));
 import { render, cleanup, fireEvent, screen, waitFor } from '@testing-library/react';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
@@ -185,8 +190,10 @@ describe('U5: the frozen export carries the DM\'s authored rites, and nothing li
       Object.assign(storeState, baseState(CUSTOM));
       const [settlementArg] = await mountFrozenCardAndExport(save);
       expect(settlementArg).toBe(save);
+      // PLAIN REST 1: the tooltip only repeated the button's label, so it went; the button
+      // carries no sentence at all now, and so none about the traditions.
       expect(screen.getByRole('button', { name: /Export PDF/i }).getAttribute('title'))
-        .toBe('Export this settlement as a PDF, yours to keep even while frozen.');
+        .toBeNull();
     }
     // the fact that made the old clause false: a lit save's export prints none of the DM's rites
     expect(dmRitesChapterVisible({ variant: 'canon_dossier', lit: true, dmRites: CUSTOM.length })).toBe(false);

@@ -13,7 +13,7 @@
  *   - relationships.cross.<i>.description
  *   - relationships.shared.<i>.description
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View, Text } from '@react-pdf/renderer'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import {
   ChapterBand, ChapterHeadline, HairRule,
@@ -73,7 +73,6 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
       {!hasAny && (
         <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
           This settlement is not yet linked to any neighbours, conflicts, or shared NPCs.
-          Use the Settlements panel to build a network.
         </Text>
       )}
 
@@ -257,11 +256,11 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
                   <Text style={{ ...type.body_em, color: palette.ink }}>
                     {tieName(rel)}
                   </Text>
-                  {rel.description ? `  ${rel.description}` : ''}
+                  {rel.description ? `  ${churchLineShown(rel.description, settlement)}` : ''}
                 </Text>
                 {tieTensionLine(rel) ? (
                   <Text style={{ ...type.caption, color: palette.warn, fontSize: pt['8.5'], fontStyle: 'italic', marginTop: 1 }}>
-                    {tieTensionLine(rel)}
+                    {churchLineShown(tieTensionLine(rel), settlement)}
                   </Text>
                 ) : null}
               </View>

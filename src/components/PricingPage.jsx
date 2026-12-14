@@ -38,6 +38,11 @@ import { GOLD, INK, PARCH, sans, serif_, SP, FS, BODY, PROSE_MAX, FORM_MAX } fro
 import { space } from '../design/tokens.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { proseFontSize } from '../design/proseScale.js';
+// THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the page's subtitle
+// ("…Then run the region for years.") and the service line ("…your realm keeps living…")
+// say the Realm runs, so each wears the two words at its end while the Realm's door is closed.
+import UnderDevelopmentMark from './UnderDevelopmentMark.jsx';
+import { DOOR } from '../lib/underDevelopment.js';
 
 // Between-section rhythm: SP tops out at xxl=24, which also appears as
 // within-block spacing — so "looser between clusters" reads the same as
@@ -257,7 +262,7 @@ export default function PricingPage({ onNavigate }) {
       <PageHeader
         eyebrow={t('pricing.eyebrow')}
         title={t('pricing.pageTitle')}
-        subtitle={pageSubtitle}
+        subtitle={<>{pageSubtitle}<UnderDevelopmentMark doors={DOOR.REALM} /></>}
       />
 
       {/* ── Anti-AI positioning ──────────────────────────────────────── */}
@@ -408,6 +413,7 @@ export default function PricingPage({ onNavigate }) {
         fontSize: proseFontSize(FS.sm, mobile), color: BODY, fontFamily: sans, lineHeight: 1.6,
       }}>
         {tp('band2.serviceLine')}
+        <UnderDevelopmentMark doors={DOOR.REALM} />
       </p>
 
       {/* THE FOUNDER CHARTER (brief §3 band 2): live meter + the arithmetic and

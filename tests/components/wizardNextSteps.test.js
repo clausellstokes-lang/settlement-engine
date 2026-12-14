@@ -5,7 +5,11 @@
  * PostGenCoach. Tested here in isolation (no DOM).
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+// THE REALM DOOR (src/lib/underDevelopment.js) is opened for this file by the one helper
+// (tests/helpers/openDoors.js): it pins what the open Realm offers, every assertion held.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 import { buildNextSteps } from '../../src/components/generate/nextSteps.js';
 
 const ids = (g) => g.steps.map(s => s.id);
@@ -23,8 +27,8 @@ describe('buildNextSteps', () => {
     expect(buildNextSteps({ settlement: {} }).headline).toBe('Your settlement is ready.');
   });
 
-  it('returns the four forward-building steps in order; "Generate another" is a detached footer', () => {
-    // "Generate another" discards the dossier rather than building on it, so it
+  it('returns the four forward-building steps in order; "Forge another" is a detached footer', () => {
+    // "Forge another" discards the dossier rather than building on it, so it
     // is intentionally NOT the final recency slot of `steps` — it returns as a
     // separate quiet `footer`.
     const g = buildNextSteps({ settlement: { tier: 'Town' } });
@@ -33,8 +37,8 @@ describe('buildNextSteps', () => {
     for (const s of [...g.steps, g.footer]) {
       expect(typeof s.label).toBe('string');
       expect(s.label.length).toBeGreaterThan(0);
-      expect(typeof s.hint).toBe('string');
-      expect(s.hint.length).toBeGreaterThan(0);
+      // A step bears its label alone (the nineteenth chair's ruling (q)): no hint, but where the library is full.
+      expect(s.hint).toBeUndefined();
     }
   });
 
@@ -48,10 +52,16 @@ describe('buildNextSteps', () => {
     expect(stepById(g, 'save').label).toMatch(/library/i);
   });
 
-  it('signed-in users who cannot save get the cap/upgrade framing', () => {
-    const g = buildNextSteps({ canSave: false, signedIn: true });
-    expect(stepById(g, 'save').label).toMatch(/slot|upgrade/i);
-    expect(stepById(g, 'save').hint).toMatch(/cap/i);
+  // Reached by the count (the nineteenth chair's ruling of 2026-12-14, 01:13 UTC), not by `!canSave`.
+  it('signed-in users whose library is full get the full library as an error with its remedy', () => {
+    const g = buildNextSteps({ canSave: true, signedIn: true, libraryFull: true });
+    expect(stepById(g, 'save').label).toMatch(/library/i);
+    expect(stepById(g, 'save').hint).toBe('Your library is full. Free a slot or upgrade.');
+  });
+
+  it('a full library is not said to a visitor, nor to a signed-in person below the cap', () => {
+    expect(stepById(buildNextSteps({ canSave: false, signedIn: false, libraryFull: true }), 'save').hint).toBeUndefined();
+    expect(stepById(buildNextSteps({ canSave: true, signedIn: true, libraryFull: false }), 'save').hint).toBeUndefined();
   });
 
   it('save framing prefers canSave even if signedIn is unknown', () => {

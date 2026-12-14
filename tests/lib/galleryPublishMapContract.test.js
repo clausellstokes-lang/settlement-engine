@@ -99,8 +99,9 @@ describe('publish_map client↔RPC param parity', () => {
     expect(p.p_image_url).toBe('https://example.com/cover.jpg');
     expect(p.p_image_alt).toBe('the map');
     expect(p.p_share_world).toBe(true);
-    // Unknown section keys are dropped to the bounded allowlist.
-    expect(p.p_world_sections).toEqual(['worldClock', 'chronicle']);
+    // Unknown section keys are dropped to the bounded allowlist; so is the chronicle,
+    // which the server does not store (SHARE 2: the client sends only what it stores).
+    expect(p.p_world_sections).toEqual(['worldClock']);
     expect(p.p_world_snapshot).toEqual({ schemaVersion: 1, clock: {} });
     expect(p.p_realm_arc_summary).toBe('The long war');
     expect(p.p_facets).toEqual({ memberBand: 'small', atWar: true });

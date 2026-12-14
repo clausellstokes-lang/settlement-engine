@@ -166,7 +166,7 @@ describe('BuyThisDossier — the unpurchased pitch is a popup, not a static capt
     };
     render(<BuyThisDossier settlement={{ name: 'Testburg', tier: 'wanderer' }} saveId={null} />);
     // The save-first CTA button is present…
-    expect(screen.getByRole('button', { name: /save this settlement to unlock its exports/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /save this settlement first/i })).toBeTruthy();
     // …but the static save-first export-pitch explainer renders nowhere.
     expect(screen.queryByText(/Export rights attach to a saved settlement/i)).toBeNull();
   });

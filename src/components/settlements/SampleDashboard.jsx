@@ -41,7 +41,7 @@ export function SampleDashboard({ onFork, forkingId, tier }) {
           </div>
           <Button
             variant="ghost" size="sm" icon={<X size={11} />}
-            aria-label="Dismiss the library note"
+            aria-label="Dismiss the note"
             onClick={() => { markGuidanceDismissed(WHISPER_ID); setInvited(false); }}
           />
         </div>
@@ -52,15 +52,14 @@ export function SampleDashboard({ onFork, forkingId, tier }) {
         marginBottom: 10,
         textAlign: 'center',
       }}>
-        Start from a sample. Or roll your own
+        Start from a sample
       </div>
       <p style={{
         margin: '0 auto 14px', maxWidth: 460,
         fontSize: FS.sm, color: SECOND, lineHeight: 1.5,
         textAlign: 'center', fontFamily: sans,
       }}>
-        Three hand-picked seeds you can fork into {isAnon ? 'a draft' : 'your own saves'}. Each forks
-        with a unique character. Same setting, different settlement.
+        Three samples you can fork into {isAnon ? 'a draft' : 'your own saves'}.
       </p>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {SAMPLE_SETTLEMENTS.map(sample => (

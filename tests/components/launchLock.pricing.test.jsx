@@ -189,6 +189,33 @@ describe('launch lock: PricingPage tier cards and credit packs', () => {
       ).toBeNull();
     }
   });
+
+  /**
+   * THE TIER CARDS' LINES THAT QUOTE A PRICE WEAR THE MARK TOO (N-110 point 5 (c), the chair's ruling of
+   * 2026-12-14: "a price line without its launch mark takes the mark"). The free card's "$2.99" line was the
+   * one `$` in a card's list with no mark, while the ladder's same price wore it. Both directions, as above.
+   */
+  test("the tier cards' priced lines wear the mark and only their priced lines", () => {
+    const { container } = render(<PricingPage onNavigate={() => {}} />);
+    const lines = [...container.querySelectorAll('article[aria-labelledby^="tier-"] li')];
+    expect(lines.length, 'the tier cards rendered no lines: the scan broke').toBeGreaterThanOrEqual(8);
+    const priced = lines.filter((li) => /[$£€]/.test(li.textContent || ''));
+    expect(priced.length, 'no card line quotes a figure, so the arm below is vacuous').toBeGreaterThanOrEqual(1);
+    for (const li of priced) {
+      expect(
+        li.querySelector('[data-launch-pill]'),
+        `a tier card's line prints "${li.textContent}" with no lock mark while purchases are closed`,
+      ).toBeTruthy();
+    }
+    const unpriced = lines.filter((li) => !/[$£€]/.test(li.textContent || ''));
+    expect(unpriced.length, 'every card line quotes money: the control has no population').toBeGreaterThanOrEqual(6);
+    for (const li of unpriced) {
+      expect(
+        li.querySelector('[data-launch-pill]'),
+        `a tier card's line that quotes no figure ("${li.textContent}") wears the lock mark anyway`,
+      ).toBeNull();
+    }
+  });
 });
 
 describe('launch lock: PurchaseModal', () => {
@@ -237,7 +264,12 @@ describe('launch lock: PricingMomentCard', () => {
   });
 
   test('the gold Sign in to unlock CTA stays live with no pill', () => {
-    setStore({ activePricingMoment: { headline: 'Headline', body: 'Body', reason: 'signup_unlock' } });
+    // The gold sign-in CTA is drawn for a visitor with no account; a signed-in account is
+    // offered the upgrade instead (site defects B, P5). So this reader is signed out.
+    setStore({
+      auth: { user: null, tier: 'anon', isFounder: false, displayName: '', loading: false },
+      activePricingMoment: { headline: 'Headline', body: 'Body', reason: 'signup_unlock' },
+    });
     render(<PricingMomentCard />);
     // The exact name proves no pill words ride on the sign-in CTA.
     const cta = screen.getByRole('button', { name: /^Sign in to unlock$/ });

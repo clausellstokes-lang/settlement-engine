@@ -8,6 +8,10 @@
  * endpoint. The store is mocked; the real derivation runs.
  */
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
+// THE REALM DOOR (src/lib/underDevelopment.js) is opened for this file by the one helper
+// (tests/helpers/openDoors.js): it pins what the open Realm offers, every assertion held.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 import { render, screen, fireEvent, cleanup, waitFor } from '@testing-library/react';
 
 const { storeRef } = vi.hoisted(() => ({ storeRef: { current: {} } }));

@@ -174,6 +174,11 @@ input, select, textarea {
 
 button {
   touch-action: manipulation;
+  /* A button does not inherit the page's face: the browser's sheet gives it the
+     system's (Arial), so every button no rule names drew in it (site defects B,
+     P22, measured 2026-12-06 on Create's mode cards). The body's face, named here;
+     a button that names its own still wins. */
+  font-family: 'Nunito', sans-serif;
 }
 
 /* The root and the .parchment-bg wrapper let the body's painting show
@@ -539,7 +544,11 @@ button {
   position: fixed;
   left: 0;
   top: 50%;
-  transform: translateY(-50%);
+  /* Centred by `translate`, not `transform` (site defects B, P16b, measured 2026-12-06):
+     the shared press give (.oc-m-press:active, organic.css) sets `transform`, which
+     replaced this centring on mouse-down; the door dropped ~17 px under the pointer and
+     no click fired at desk width. `translate` composes with the press instead. */
+  translate: 0 -50%;
   z-index: 60;
   /* a slim marginalia tab, but never under the 44px hit floor */
   min-width: 44px;
@@ -573,6 +582,32 @@ button {
   left: 12px;
   z-index: 59;
   pointer-events: none;
+}
+/* P42 (2026-12-09): ON A PHONE THE TAB SHOWS ITS OWN WORDS. A phone has no hover, so the
+   flag above never showed there and the tab was an empty box. The phone condition is the
+   product's own (useIsMobile, below 640 px), set by the door as `sf-door-tab--phone`. The
+   label sits inside the tab, which grows to hold it. Tucked under the first-open chat it
+   takes no tap, so there it is not drawn. The desk's rules above are untouched.
+   FORM B (site defects J, 2026-12-14): at rest on the left edge the tab lay over a page's
+   own Back (every compendium section and entry, the gallery's hubs, a made settlement, a
+   saved one), and no place on that edge is free on every page at 360x640, 390x844 and
+   430x932 (the lane's map). So the tab hangs from the header's foot: its top where the
+   header's controls end (44 px), 150 px from the left, its box and its corners as the
+   Button draws them. There it meets no control of any page, and no page's control moves
+   for it. */
+.sf-door-tab.sf-door-tab--phone {
+  top: 44px;
+  left: 150px;
+  translate: none;
+}
+.sf-door-tab.sf-door-tab--phone .sf-door-label {
+  position: static;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.sf-door-tab.sf-door-tab--phone.sf-door-tab--open {
+  visibility: hidden; /* not opacity: the Button writes its opacity inline */
 }
 
 /* The door's prompt slip — docked at the tab's margin position. */

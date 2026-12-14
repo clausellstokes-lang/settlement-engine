@@ -71,8 +71,8 @@ const pdfBlock = (town) => {
   const k = lv.indexOf('FOOD SECURITY');
   const end = lv.findIndex((x, i) => i > k && /^ECONOMIC FLOWS/.test(x));
   const b = k < 0 ? '' : lv.slice(k + 1, end > k ? end : k + 30).join('|');
-  return { b, production: fig(b, /PRODUCED\|(\d+)/), need: fig(b, /NEEDED\|(\d+)/), deficit: fig(b, /DEFICIT\|(\d+)/), cover: fig(b, /imports cover \|(\d+)\|/),
-    provision: fig(b, /provision covers \|(\d+)/) };
+  return { b, production: fig(b, /PRODUCED\|([\d,]+)/), need: fig(b, /NEEDED\|([\d,]+)/), deficit: fig(b, /DEFICIT\|([\d,]+)/), cover: fig(b, /imports cover \|(\d+)\|/),
+    provision: fig(b, /provision covers \|([\d,]+)/) };
 };
 /** The journal's Economics page's Food row. @param {any} town @returns {string | null} */
 const journalFoodRow = (town) => {

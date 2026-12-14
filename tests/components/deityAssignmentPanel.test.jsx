@@ -13,6 +13,20 @@
  *                      only, never config.latentPantheon).
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+
+// The custom content page is closed (src/lib/underDevelopment.js). This file's arms
+// run with it opened by the shared helper (tests/helpers/openDoors.js); an arm that
+// sets `doors.open = false` reads the closed page.
+const doors = vi.hoisted(() => ({ open: true }));
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  const opened = (await import('../helpers/openDoors.js')).openDoors(actual, ['custom-content']);
+  return {
+    ...actual,
+    doorClosed: (name) => (doors.open ? opened.doorClosed(name) : actual.doorClosed(name)),
+  };
+});
+beforeEach(() => { doors.open = true; });
 import { render, screen, cleanup, fireEvent } from '@testing-library/react';
 
 // Purchases OPEN for this file: these pins hold the post-launch behavior of the
@@ -177,5 +191,41 @@ describe('DeityAssignmentPanel — tier matrix', () => {
     // The upsell (latent gives no live embed), and the latent name never leaks.
     expect(screen.getByTestId('deity-assignment-upsell')).toBeTruthy();
     expect(container.textContent).not.toContain(LATENT_NAME);
+  });
+});
+
+describe('DeityAssignmentPanel — while the custom content page is closed', () => {
+  const CARRIED = { primaryDeityRef: 'deity:lu_aur:aurelion', primaryDeitySnapshot: { name: 'Aurelion', alignmentAxis: 'good', rankAxis: 'major', lawAxis: 'lawful', domain: 'sun' } };
+
+  it('closed: premium with nothing carried sees no picker, no empty state and no upgrade line', () => {
+    doors.open = false;
+    useStore.__set({ settlement: { tier: 'town', config: {} }, customContent: { deities: [DEITY] }, canUseCustomContent: () => true });
+    const { container } = render(<DeityAssignmentPanel />);
+    expect(container.firstChild).toBeNull();
+  });
+
+  it('closed: a free account sees no upsell', () => {
+    doors.open = false;
+    useStore.__set({ settlement: { tier: 'town', config: {} }, canUseCustomContent: () => false });
+    const { container } = render(<DeityAssignmentPanel />);
+    expect(container.firstChild).toBeNull();
+  });
+
+  it('closed: what the town carries shows with its remove control, without the renew line; the remove dispatches', () => {
+    doors.open = false;
+    const setPrimaryDeity = vi.fn();
+    useStore.__set({ settlement: { tier: 'town', config: { ...CARRIED } }, customContent: { deities: [DEITY] }, canUseCustomContent: () => true, setPrimaryDeity });
+    const { container } = render(<DeityAssignmentPanel />);
+    expect(container.textContent).toMatch(/Aurelion/);
+    expect(screen.queryByTestId('patron-deity-select')).toBeNull();
+    expect(container.textContent).not.toMatch(/Upgrade to premium/i); // anchored: this same textContent matches /Aurelion/ two lines up, so the panel rendered
+    fireEvent.click(screen.getByTestId('lapsed-clear-patron'));
+    expect(setPrimaryDeity).toHaveBeenCalledWith(null);
+  });
+
+  it('opened: premium carrying a patron gets the write picker back', () => {
+    useStore.__set({ settlement: { tier: 'town', config: { ...CARRIED } }, customContent: { deities: [DEITY] }, canUseCustomContent: () => true });
+    render(<DeityAssignmentPanel />);
+    expect(screen.getByTestId('patron-deity-select')).toBeTruthy();
   });
 });

@@ -1,6 +1,8 @@
 // The world-fact option sets have one home (EM-P3); the gallery reads them
 // through their stable DOMAIN address rather than spelling them again here.
 import { TERRAINS, CULTURES as CANONICAL_CULTURES } from '../../domain/worldFactOptions.js';
+import { CULTURE_PROFILES } from '../../domain/cultureProfiles.js';
+import { formatCount } from '../../domain/formatNumber.js';
 
 // Facet vocabularies aligned to what the engine ACTUALLY persists AND what the
 // server list RPC filters on (migration 063/071). 'capital' is dropped — the
@@ -10,6 +12,22 @@ export const TIER_OPTIONS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metr
 // used display synonyms (coast/river/mountains) that never matched the stored
 // values, so those chips filtered to nothing; the canonical pool is the source.
 export const TERRAIN_OPTIONS = [...TERRAINS];
+// P12 (2026-12-06): a chip names a value as Create names it. Create's terrain words
+// are its own <option> lines (ConfigurationPanel.jsx), held equal to these by
+// tests/design/galleryFilterNames.census.test.jsx; its culture words are the
+// profiles' own labels, read from their one home.
+export const TERRAIN_LABELS = Object.freeze({
+  plains: 'Plains / Farmland',
+  forest: 'Forest / Woodland',
+  hills: 'Rolling Hills',
+  riverside: 'River Valley',
+  coastal: 'Coastal',
+  mountain: 'Mountain',
+  desert: 'Desert / Arid',
+});
+export const CULTURE_LABELS = Object.freeze(Object.fromEntries(
+  CANONICAL_CULTURES.map((key) => [key, CULTURE_PROFILES[key]?.label || key]),
+));
 // getMagicLevel emits exactly these four bands — 'wild'/'forbidden' never persist.
 export const MAGIC_OPTIONS = ['none', 'low', 'medium', 'high'];
 // The canonical 11-culture catalog the generator rolls from.
@@ -28,7 +46,16 @@ export const REPORT_REASON_OPTIONS = [
 export const GALLERY_RESPONSIVE_CSS = `
   .gallery-main-layout {
     grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "side top" "side main";
   }
+
+  /* The search strip is written FIRST in each tab (P11, 2026-12-06: it was keyboard
+     stop 53 of 86, after every filter) and set back in its place by area, so the
+     page looks as it did and the keyboard reaches the search box first. */
+  .gallery-main-layout > .gallery-topbar { grid-area: top; }
+  .gallery-main-layout > main { grid-area: main; }
+  .gallery-main-layout > :not(.gallery-topbar):not(main) { grid-area: side; }
 
   .gallery-sidebar-panel {
     position: sticky;
@@ -57,6 +84,11 @@ export const GALLERY_RESPONSIVE_CSS = `
 
     .gallery-sidebar-panel {
       position: static;
+    }
+
+    .gallery-main-layout {
+      grid-template-rows: auto;
+      grid-template-areas: "top" "side" "main";
     }
   }
 
@@ -87,12 +119,25 @@ export function formatNumber(value) {
   return String(Math.max(0, Math.round(n)));
 }
 
+// P24 (2026-12-06): one form for a population, the dossier's own ("2,392 pop.",
+// DossierHeaderRow.jsx), on the card and the frame alike; and a count of votes in
+// words ("1 vote", "0 votes"), so the vote box says what it counts.
+export function populationLabel(value) {
+  return `${formatCount(value)} pop.`;
+}
+
+export function voteCountLabel(value) {
+  const n = Math.max(0, Number(value) || 0);
+  return `${n} ${n === 1 ? 'vote' : 'votes'}`;
+}
+
 export function fallbackInitial(name) {
   return String(name || '?').trim().charAt(0).toUpperCase() || '?';
 }
 
 export function activeFilterCount(filters = {}) {
-  return Object.values(filters).reduce((sum, value) => {
+  return Object.entries(filters).reduce((sum, [key, value]) => {
+    if (galleryFilterWithheld(key)) return sum;
     if (Array.isArray(value)) return sum + value.length;
     return sum + (value ? 1 : 0);
   }, 0);
@@ -147,3 +192,18 @@ export async function shareGalleryDossier({ slug, name } = {}) {
   }
   return { ok: false, method: null };
 }
+
+/**
+ * THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (d), row U3): a filter whose only road is a closed
+ * door is not drawn, and A FILTER THAT IS NOT DRAWN IS NOT APPLIED. "Has patron deity" while the Realm and custom
+ * content are both closed (DOORS 26's measure (b): no open road gives a town a patron deity). The one question the
+ * sidebar, the count and the listing's query (lib/gallery.js) ask; either door opened, the filter is as before.
+ * @param {string} key a gallery filter's key
+ * @returns {boolean}
+ */
+export function galleryFilterWithheld(key) {
+  return key === 'hasDeity' && doorClosed(DOOR.REALM) && doorClosed(DOOR.CUSTOM_CONTENT);
+}
+
+// DOORS 28 (U3): at the END, so no cited line moves.
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';

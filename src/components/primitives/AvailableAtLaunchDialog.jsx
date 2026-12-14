@@ -31,7 +31,7 @@ import { useDialogFocusTrap } from './useDialogFocusTrap.js';
 import { AVAILABLE_AT_LAUNCH } from './AvailableAtLaunchPill.jsx';
 
 /** The one sentence. The owner may rewrite it; it lives here and nowhere else. */
-export const AVAILABLE_AT_LAUNCH_SENTENCE = 'Exports open when the site launches; your settlement is saved and will be ready.';
+export const AVAILABLE_AT_LAUNCH_SENTENCE = 'Exports open at launch. Your saved work stays in your Library.';
 
 /**
  * @param {{ open: boolean, onClose: () => void, sentence?: string }} props

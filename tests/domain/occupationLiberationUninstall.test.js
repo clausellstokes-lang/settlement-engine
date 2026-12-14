@@ -141,8 +141,10 @@ describe('SEAT-5 — what the lit un-install actually does to the roster', () =>
     const s = conquered();
     const lifted = liftOccupationAuthority(s, { occupationLift: OCCUPATION_LIFT_KIND });
     // `disarmed` names ONE factor (×0.3) and the generator never writes it, so it inverts.
-    expect(byName(s, 'The Town Guard').power).toBe(8);
-    expect(byName(lifted, 'The Town Guard').power).toBe(27);
+    // ENGINE-CURE 21: the conquest takes the roster to a hundred, so the disarmed Guard stands at 5 (8 before) and the lift
+    // inverts the factor on the figure it finds: round(5 / 0.3) is 17 (27 before), beside the merchants' 10 (16 before).
+    expect(byName(s, 'The Town Guard').power).toBe(5);
+    expect(byName(lifted, 'The Town Guard').power).toBe(Math.round(5 / 0.3));
     // `occupied` names TWO factors (×0.6 governing, ×0.82 civic) and the discriminator
     // `isGoverning` is destroyed by the crowning, so the power is deliberately LEFT.
     // Inverting it would fabricate the discriminator and over-restore.

@@ -1,0 +1,5 @@
+/* legalPages.css: Terms and Privacy carry type only (the chair's ruling (a) of 2026-12-08, after the sample the owner
+   accepted and the roadmap: "on Terms and Privacy the sheet carries type only"). No rule is drawn between their
+   sections; a section parts from the one before by 28 px above its heading, as the sample parted them. Paragraphs keep
+   the grammar's 16 px. Every other reading page keeps the grammar's rule. Imported by TermsPage.jsx and PrivacyPage.jsx. */
+.sg .sg-prose.sg-legal { margin-top: 28px; }

@@ -56,6 +56,8 @@ export { NOINDEX_VIEWS };
 export const RETIRED_VIEWS = new Set([
   'compare', 'compare-chatgpt', 'compare-worldographer', 'compare-kanka',
   'howto', 'about',
+  // RULED-4 1.2: the retired Covenant and Bounty pages (redirects).
+  'covenant', 'bounty',
 ]);
 
 // Per-view sitemap hints. Views absent here fall back to DEFAULT_HINT.

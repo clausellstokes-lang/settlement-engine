@@ -122,7 +122,7 @@ function GalleryHubContent({ hub }) {
       <style>{GALLERY_RESPONSIVE_CSS}</style>
       <header style={{ display: 'grid', gap: SP.xs, marginBottom: SP.lg }}>
         <Button variant="ghost" size="sm" onClick={() => navigate('gallery')} style={{ justifySelf: 'start' }}>
-          ← Full gallery
+          {t('gallery.backToList')}
         </Button>
         <h1 style={{ margin: 0, color: INK_DEEP, fontFamily: serif_, fontSize: FS['28'] || FS.xl, fontWeight: 750 }}>
           {hub.title}

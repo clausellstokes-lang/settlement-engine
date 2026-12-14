@@ -185,12 +185,26 @@ function replaceNpc(s, oldN, newN) {
   return { ...s, npcs: [...list.slice(0, idx), newN, ...list.slice(idx + 1)] };
 }
 
+// The kinds whose prefix an event's target may carry ('institution.granary'):
+// the prefixes the code mints for a thing an event targets, and the short forms
+// ('inst', 'fac') that fixtures and the sample town use.
+const TARGET_KINDS = new Set([
+  'institution', 'inst', 'faction', 'fac', 'npc',
+  'stressor', 'resource', 'neighbour', 'tradeRoute',
+]);
+
 /**
+ * The name an event's target stands for. A known kind's prefix is cut and the
+ * rest is the name WHOLE, dots and all: a name picked in the composer ("St.
+ * Mary's Chapel") is never cut at its dot (row F, JOIN CURES 6). '_' is written
+ * as a space, as it always was.
  * @param {MutEntity} targetId
  */
 function labelFromTarget(targetId) {
-  const tail = String(targetId || '').split('.').pop();
-  return (/** @type {MutEntity} */ (tail)).replace(/_/g, ' ');
+  const raw = String(targetId || '');
+  const dot = raw.indexOf('.');
+  const name = dot > 0 && TARGET_KINDS.has(raw.slice(0, dot)) ? raw.slice(dot + 1) : raw;
+  return name.replace(/_/g, ' ');
 }
 
 /**

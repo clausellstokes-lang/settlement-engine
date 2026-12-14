@@ -47,11 +47,11 @@ import { Empty } from '../Primitives';
 import useIsMobile from '../../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../../design/proseScale.js';
 import { literaryTitle, tokenCase } from '../labelLadder.js';
-import { computeChainSets } from '../tabHelpers';
+import { computeChainSets, markWordOf } from '../tabHelpers';
 // The rows can shift with an economy event exactly as the Services tab's do, so the page carries
 // the same freshness note (economyReadModelCoverage: COVERED; chair ruling 5, 2026-10-30).
 import EconomyFreshnessNote from '../EconomyFreshnessNote.jsx';
-import { institutionHouseLabel } from '../../../domain/display/institutionDisplayName.js';
+import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js'; import { houseNameShownIn } from '../../../domain/display/churchLinesElsewhere.js'; // U1b (3)
 import { houseDescriptionLine } from '../../../domain/display/houseDescriptionLine.js';
 import { institutionProvenanceOf } from '../../../domain/provenance/rosterProvenance.js';
 import { isFabricInstitution } from '../../../data/institutionalCatalog.js';
@@ -167,7 +167,7 @@ export function institutionsWithServices(settlement, { audience = 'player' } = {
         // display leaf every surface reads: no catalogue count range, household range, gate or
         // condition ("Dwellings (1-8)" reads "Dwellings"; "Inn (multiple)" reads "Inns"), the in-world
         // qualifiers kept. The raw name stays the join key (`key` above) and the React key.
-        label: institutionHouseLabel(inst),
+        label: houseNameShownIn(inst, settlement), // SOUTH ASIAN BUILD 2, U1b (3) (N-6): the name as this town prints it; the order and the search read it
         services: byInstitution.get(key) || [],
         backs: backers.get(key) || [],
         // PEOPLE-6 LINKS: the house's representative (null for a house with no face)
@@ -187,9 +187,9 @@ export function institutionsWithServices(settlement, { audience = 'player' } = {
 function statusOf(svc, sets) {
   const name = String(svc.name || '');
   const inst = String(svc.institution || '');
-  if (sets.impaired.has(name) || sets.impaired.has(inst)) return { label: 'Impaired', color: '#8b1a1a', rank: 3 };
+  if (sets.impaired.has(name) || sets.impaired.has(inst)) return { label: 'Supply disrupted', color: '#8b1a1a', rank: 3 };
   if (sets.degraded.has(name) || sets.degraded.has(inst)) return { label: 'Reduced', color: swatch['#8A4010'], rank: 2 };
-  if (sets.vulnerable.has(name) || sets.vulnerable.has(inst)) return { label: 'Vulnerable', color: swatch['#7A5010'], rank: 1 };
+  if (sets.vulnerable.has(name) || sets.vulnerable.has(inst)) return { label: markWordOf(sets, inst, name), color: swatch['#7A5010'], rank: 1 }; // W2: the word of the house's needs (R3), never the old word
   return null;
 }
 
@@ -247,9 +247,9 @@ function BacksEditor({ label, powers, selected, authored, onDone, onRevert, onCl
         </Button>
       ))}
       <Button variant="primary" size="sm" onClick={() => onDone(powers.filter((name) => chosen.has(name)))} aria-label={`Done editing who ${label} backs`}>Done</Button>
-      {authored && <Button variant="ghost" size="sm" onClick={onRevert}>As the engine has it</Button>}
+      {authored && <Button variant="ghost" size="sm" onClick={onRevert}>As recorded</Button>}
       <Button variant="ghost" size="sm" onClick={onClose} aria-label={`Stop editing who ${label} backs`}>Cancel</Button>
-      <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, flexBasis: '100%' }}>Who this house stands behind. Your choice replaces the original.</span>
+      <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, flexBasis: '100%' }}>Who this institution stands behind. Your choice replaces the original.</span>
     </div>
   );
 }
@@ -358,7 +358,7 @@ export function InstitutionCard({ inst, category, label, services, sets, backs =
             const entity = serviceEntityOf(svc);
             return (
               <span key={`${entity.id}-${j}`} data-testid="institution-service" style={{ fontSize: FS['12.5'] }}>
-                <EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabel(svc.name)} style={{ color: swatch.inkMag, fontWeight: 600 }} />
+                <EntityLink id={entityIdFor('service', entity)} type="service" fallback={institutionHouseLabelShownIn(svc.name, /** @type {never} */ (settlement))} style={{ color: swatch.inkMag, fontWeight: 600 }} />
                 {(serviceStoppedBy?.get(svc) || (serviceShortBy?.get(svc) && !isVentureMark(serviceShortBy.get(svc)))) && <span data-testid="institution-service-stopped" style={{ color: MUTED, fontStyle: 'italic' }}> ({[serviceStoppedBy?.get(svc) ? STOPPED_WORD[serviceStoppedBy.get(svc)] : null, serviceShortBy?.get(svc) && !isVentureMark(serviceShortBy.get(svc)) ? SHORT_WORD : null].filter(Boolean).join(', ')})</span>}
               </span>
             );
@@ -420,7 +420,7 @@ export default function InstitutionsTab({ settlement, canAuthor = false, publicD
           itself, not a house; its own group at the foot, no Backs line. */}
       {fabric.length > 0 && (
         <section data-testid="institutions-fabric">
-          <div data-testid="institutions-fabric-heading" style={{ ...literaryTitle(FS.sm), color: MUTED, padding: '10px 12px 4px' }}>The fabric of the place</div>
+          <div data-testid="institutions-fabric-heading" style={{ ...literaryTitle(FS.sm), color: MUTED, padding: '10px 12px 4px' }}>The fabric of the settlement</div>
           <div style={FLUSH_STACK}>
             {fabric.map(({ inst, category, label, services }, i) => (
               <InstitutionCard key={`fabric-${i}`} inst={inst} category={category} label={label} services={services} sets={sets} fabric settlement={settlement} crisisMark={markOf(inst)} serviceStoppedBy={serviceStoppedBy} serviceShortBy={serviceShortBy} audience={publicDossier ? 'reader' : 'owner'} />

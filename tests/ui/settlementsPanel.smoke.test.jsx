@@ -129,6 +129,6 @@ describe('SettlementsPanel — decomposition smoke', () => {
     // findByText polls so we assert on the settled UI. Pinning the dashboard's
     // stable heading means a broken extraction (e.g. SampleDashboard →
     // SampleCard import) would surface here.
-    expect(await screen.findByText(/Start from a sample\. Or roll your own/)).toBeTruthy();
+    expect(await screen.findByText(/^Start from a sample$/)).toBeTruthy();
   });
 });

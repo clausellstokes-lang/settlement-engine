@@ -78,7 +78,10 @@ const BARE_LOADING_PIN = 29;
 // LOWERED 38 → 37 on 2026-09-20 by FIX-T2: 1 of the 38 lived in a COMMENT and painted
 // nothing — TurnstileGate.jsx:12, whose header draws the very boundary it is explaining.
 // This is the exact match that reddened FIX-P3's gate and cost that lane a cycle.
-const NULL_FALLBACK_PIN = 37;
+// LOWERED 37 → 36 on 2026-12-06 by SITE-DEFECTS B (the sixteenth chair's ruling): the
+// first-dossier teaching band left (row T) and its silent boundary in OutputContainer.jsx
+// went with it. Measured by this walk: 36.
+const NULL_FALLBACK_PIN = 36;
 
 const bareLoadingRe = () => /['"`>]Loading\b/g;
 const nullFallbackRe = () => /fallback=\{null\}/g;

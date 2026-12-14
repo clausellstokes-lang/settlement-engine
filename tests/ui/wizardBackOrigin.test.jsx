@@ -49,9 +49,9 @@ vi.mock('../../src/components/generate/ExportDraftButton.jsx', () => ({ default:
 // panel + WizardCloseout themselves render for real, their children as markers.
 vi.mock('../../src/components/ConfigurationPanel', () => ({ default: () => <div>config-panel</div> }));
 vi.mock('../../src/components/ConfigurationPanel.jsx', () => ({ default: () => <div>config-panel</div> }));
-vi.mock('../../src/components/InstitutionalGrid.jsx', () => ({ default: () => <div>institutions-panel</div> }));
-vi.mock('../../src/components/ServicesTogglePanel.jsx', () => ({ default: () => <div>services-panel</div> }));
-vi.mock('../../src/components/TradeDynamicsPanel.jsx', () => ({ default: () => <div>trade-panel</div> }));
+vi.mock('../../src/components/InstitutionalGrid.jsx', () => ({ useInstitutionsMatchCount: () => 0, default: () => <div>institutions-panel</div> }));
+vi.mock('../../src/components/ServicesTogglePanel.jsx', () => ({ useServicesMatchCount: () => 0, default: () => <div>services-panel</div> }));
+vi.mock('../../src/components/TradeDynamicsPanel.jsx', () => ({ useGoodsMatchCount: () => 0, default: () => <div>trade-panel</div> }));
 vi.mock('../../src/components/generate/CharacterPresetCard.jsx', () => ({ default: () => <div>character-card</div> }));
 vi.mock('../../src/components/generate/PlaceInRegionCard.jsx', () => ({ default: () => <div>place-in-region</div> }));
 
@@ -138,7 +138,7 @@ describe('GenerateWizard — Back returns to the entry origin', () => {
 
     await renderWizard();
     expect(await screen.findByText('home-hero-instant')).toBeTruthy();
-    expect(screen.getByText('Basic Generate')).toBeTruthy();
+    expect(screen.getByText('Basic')).toBeTruthy();
   });
 
   it('"advanced" origin renders the advanced config surface, NOT the instant hero', async () => {
@@ -147,7 +147,7 @@ describe('GenerateWizard — Back returns to the entry origin', () => {
     storeState.auth = { tier: 'free', role: 'user' };
 
     await renderWizard();
-    expect(await screen.findByText('Generate Draft')).toBeTruthy();
+    expect(await screen.findByText('Forge a draft')).toBeTruthy();
     expect(screen.queryByText('home-hero-instant')).toBeNull();
   });
 });

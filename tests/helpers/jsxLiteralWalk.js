@@ -68,9 +68,25 @@ export function extractJsxProseStrings(src) {
   /** @type {string[]} */
   const out = [];
   const stack = [ast];
+  /** the literal parts of a pattern argument: a string, a template's text (its holes are code, walked), a `+` of those */
+  const skipPattern = (/** @type {any} */ arg) => {
+    if (!arg) return;
+    if (arg.type === 'Literal') return;
+    if (arg.type === 'TemplateLiteral') { for (const x of arg.expressions) stack.push(x); return; }
+    if (arg.type === 'BinaryExpression' && arg.operator === '+') { skipPattern(arg.left); skipPattern(arg.right); return; }
+    stack.push(arg);
+  };
   while (stack.length) {
     const n = /** @type {any} */ (stack.pop());
     if (!n || typeof n !== 'object') continue;
+    // THE PATTERN CLASS (structural), the `.js` reader's E10 (tests/copy/voiceMechanics.test.js :: stringLiteralContents):
+    // the first argument of `RegExp(…)` / `new RegExp(…)` is a pattern, never a word a person reads. Its flags and every
+    // other argument are still read.
+    if ((n.type === 'NewExpression' || n.type === 'CallExpression') && n.callee?.type === 'Identifier' && n.callee.name === 'RegExp' && n.arguments.length) {
+      skipPattern(n.arguments[0]);
+      for (const x of n.arguments.slice(1)) stack.push(x);
+      continue;
+    }
     if (n.type === 'JSXText' && typeof n.value === 'string') out.push(n.value);
     else if (n.type === 'Literal' && typeof n.value === 'string') out.push(n.value);
     else if (n.type === 'TemplateElement' && n.value && typeof n.value.cooked === 'string') out.push(n.value.cooked);

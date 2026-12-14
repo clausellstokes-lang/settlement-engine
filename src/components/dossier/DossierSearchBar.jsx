@@ -17,7 +17,7 @@
  */
 import { FS, INK, BORDER, CARD, PARCH_100, SP, sans } from '../theme.js';
 import IconButton from '../primitives/IconButton.jsx';
-import { useStore } from '../../store/index.js';
+import { useStore } from '../../store/index.js'; import { shownCustomTraditions } from '../../lib/customContentDraw.js';
 import { useDossierEntities } from './DossierEntityContext.jsx';
 import { searchDossier, isSearchActive, SEARCH_RESULTS_ID } from '../../domain/dossier/dossierSearch.js';
 import { printRecordOf } from '../../domain/display/printRecord.js';
@@ -35,7 +35,7 @@ import { printRecordOf } from '../../domain/display/printRecord.js';
  */
 export default function DossierSearchBar({ query, onQueryChange, settlement, tabs, publicDossier = false, playerView = false, onOpenTab }) {
   const { index, navigateToEntity } = useDossierEntities();
-  const customTraditions = useStore((s) => s.customContent?.traditions);
+  const customTraditions = useStore(shownCustomTraditions);
   const active = isSearchActive(query);
 
   // Enter: the best object of the best group. An indexed entity lands on its own card (the

@@ -157,7 +157,7 @@ describe('CompendiumPanel — decomposition smoke', () => {
     const { container } = render(<CompendiumPanel standalone routeSection="institutions" />);
     const back = screen.getByRole('button', { name: 'Back' });
     expect(screen.getByRole('heading', { level: 1, name: 'Institutions' })).toBeTruthy();
-    expect(screen.getByLabelText('Search catalog')).toBeTruthy();
+    expect(screen.getByLabelText('Search this section')).toBeTruthy();
     // Back comes first: before the heading in document order.
     const h1 = screen.getByRole('heading', { level: 1 });
     expect(back.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -188,12 +188,12 @@ describe('CompendiumPanel — decomposition smoke', () => {
     const root = container.querySelector('[data-compendium-filter-root]');
     const visible = () => [...root.querySelectorAll('*')].filter((el) => !el.closest('[data-filter-hidden]')).map((el) => el.textContent).join(' ');
     expect(visible()).toContain('Flavours');
-    fireEvent.change(screen.getByLabelText('Search catalog'), { target: { value: 'FLOOD' } });
+    fireEvent.change(screen.getByLabelText('Search this section'), { target: { value: 'FLOOD' } });
     expect(visible().toLowerCase()).toContain('flood');
     expect(root.querySelectorAll('[data-filter-hidden]').length).toBeGreaterThan(0);
     // Every hidden entry is one that does not contain the string.
     expect([...root.querySelectorAll('[data-filter-hidden]')].filter((el) => el.textContent.toLowerCase().includes('flood'))).toEqual([]);
-    fireEvent.change(screen.getByLabelText('Search catalog'), { target: { value: '' } });
+    fireEvent.change(screen.getByLabelText('Search this section'), { target: { value: '' } });
     expect(root.querySelectorAll('[data-filter-hidden]').length).toBe(0);
   });
 
@@ -209,7 +209,7 @@ describe('CompendiumPanel — decomposition smoke', () => {
     const { container } = render(<CompendiumPanel standalone routeSection="institutions" />);
     const cards = () => [...container.querySelectorAll('[data-compendium-filter-root] [id^="inst-"]')];
     expect(cards()).toHaveLength(282);
-    fireEvent.change(screen.getByLabelText('Search catalog'), { target: { value: 'inn' } });
+    fireEvent.change(screen.getByLabelText('Search this section'), { target: { value: 'inn' } });
     const all = cards();
     const shown = all.filter((c) => !isHidden(c));
     expect(shown.length).toBeGreaterThan(0);
@@ -219,7 +219,7 @@ describe('CompendiumPanel — decomposition smoke', () => {
       expect(c.querySelectorAll('[data-filter-hidden]').length, c.id).toBe(0);
     }
     for (const c of all.filter(isHidden)) expect(c.textContent.toLowerCase().includes('inn'), c.id).toBe(false);
-    fireEvent.change(screen.getByLabelText('Search catalog'), { target: { value: '' } });
+    fireEvent.change(screen.getByLabelText('Search this section'), { target: { value: '' } });
     expect(cards().filter(isHidden)).toHaveLength(0);
     expect(cards()).toHaveLength(282);
   });
@@ -234,11 +234,11 @@ describe('CompendiumPanel — decomposition smoke', () => {
     expect(title).toBeTruthy();
     const ladder = title.parentElement;
     expect(ladder.children.length).toBeGreaterThanOrEqual(5);
-    fireEvent.change(screen.getByLabelText('Search catalog'), { target: { value: 'poor' } });
+    fireEvent.change(screen.getByLabelText('Search this section'), { target: { value: 'poor' } });
     expect(isHidden(ladder)).toBe(false);
     expect(isHidden(title)).toBe(false);
     expect(ladder.querySelectorAll('[data-filter-hidden]').length).toBe(0);
-    fireEvent.change(screen.getByLabelText('Search catalog'), { target: { value: '' } });
+    fireEvent.change(screen.getByLabelText('Search this section'), { target: { value: '' } });
     expect(root.querySelectorAll('[data-filter-hidden]').length).toBe(0);
   });
 });

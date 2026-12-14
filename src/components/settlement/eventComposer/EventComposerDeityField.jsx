@@ -33,6 +33,7 @@ import { Field } from './Field.jsx';
 import { selectStyle } from './EventComposerConstants.js';
 import useIsMobile from '../../../hooks/useIsMobile.js';
 import { proseFontSize } from '../../../design/proseScale.js';
+import { DOOR, doorClosed } from '../../../lib/underDevelopment.js';
 
 function listDeities(customContent) {
   return buildRegistry(customContent || {}).listCustom('deities');
@@ -62,6 +63,9 @@ export function resolveDeityForEvent(customContent, refId) {
  */
 export function canStageDeityEvent({ type, settlement, deityRef, deityMode, cultRemoveRef, customContent, canUseCustom }) {
   if (!canUseCustom) return false;
+  // Nothing from the library is given while the custom content page is closed
+  // (src/lib/underDevelopment.js); removing what the town carries still stages.
+  if (doorClosed(DOOR.CUSTOM_CONTENT) && deityMode !== 'remove') return false;
   const config = settlement?.config || {};
   if (type === 'SET_PRIMARY_DEITY') {
     if (deityMode === 'remove') return !!config.primaryDeitySnapshot; // removing requires a patron to remove
@@ -125,6 +129,9 @@ export function EventComposerDeityField({
   const mobile = useIsMobile();
   const deities = useMemo(() => listDeities(customContent), [customContent]);
   const config = settlement?.config || {};
+  // Withheld while the custom content page is closed (src/lib/underDevelopment.js):
+  // the field, its upgrade line and its empty state alike.
+  if (doorClosed(DOOR.CUSTOM_CONTENT)) return null;
 
   const gate = (
     <UpsellOrEmpty

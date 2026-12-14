@@ -96,11 +96,11 @@ export function WizardOutputToolbar({
         }}
         disabled={generating}
         busy={generating}
-        aria-label="Regenerate draft"
-        title="Roll a fresh draft from the same configuration. The current draft is discarded."
+        aria-label="Forge again"
+        title="The current draft is discarded."
       >
         {!generating && <span aria-hidden="true">↻ </span>}
-        {generating ? 'Regenerating draft…' : 'Regenerate draft'}
+        {generating ? 'Forging…' : 'Forge again'}
       </Button>
       {/* "New Draft" restarts from the Create landing with a clean slate — a quiet
           outline. Save (below the dossier) is the one primary. */}
@@ -108,7 +108,7 @@ export function WizardOutputToolbar({
         variant="secondary"
         size="md"
         onClick={() => { setMenuOpen(false); handleNewSettlement(); }}
-        title="Start a fresh draft from the Create landing. Your current draft is cleared."
+        title="The current draft is cleared."
       >
         New Draft
       </Button>

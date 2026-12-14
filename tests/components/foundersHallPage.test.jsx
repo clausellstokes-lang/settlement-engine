@@ -58,7 +58,28 @@ describe('the pre-launch Hall (fail-closed, and still complete)', () => {
     await renderHall([]);
     expect(screen.getByRole('heading', { name: /The Founders’ Hall/ })).toBeTruthy();
     expect(screen.getByText(`${HALL_CHAIR_COUNT} chairs stand ready`)).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'The covenant' })).toBeTruthy();
+    // One name for one covenant (P36, 2026-12-06): this pinned the Hall's third "covenant".
+    expect(screen.getByRole('heading', { name: 'The Founders’ Covenant' })).toBeTruthy();
+  });
+
+  // RULED-4 row HC4 (a builder's condition): the empty line and the count print only on the
+  // server's own answer. With no answer (no backend, an error, a malformed reply) the Hall
+  // cannot know how many chairs are held, so it prints no count and no "No chair has been
+  // taken yet", and the rest of the Hall still renders.
+  test('with no answer from the server: no count and no empty line, the Hall still renders', async () => {
+    vi.spyOn(hall, 'fetchFounderChairs').mockResolvedValue(null);
+    render(<FoundersHallPage onNavigate={() => {}} />);
+    await act(async () => { await Promise.resolve(); });
+    expect(screen.getByRole('heading', { name: /The Founders’ Hall/ })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'The Founders’ Covenant' })).toBeTruthy();
+    // anchored: the Hall's heading and its covenant are asserted present just above; the next arm asserts the line present on an empty answer
+    expect(document.body.textContent).not.toContain('No chair has been taken yet');
+    expect(document.body.textContent).not.toMatch(/chairs stand ready|chairs held/);  // anchored: the counter is asserted present on an empty answer in the arm above this one's sibling
+  });
+
+  test('with an empty answer from the server: the empty line prints', async () => {
+    await renderHall([]);
+    expect(screen.getByText('No chair has been taken yet.')).toBeTruthy();
   });
 
   test('ZERO UNFILLED CHAIRS reach the DOM — no vacant pedestals, ever', async () => {
@@ -88,8 +109,10 @@ describe('the pre-launch Hall (fail-closed, and still complete)', () => {
     // Non-vacuity: the page HAS text, and it says the things it should.
     expect(text.length).toBeGreaterThan(200);
     expect(text).toContain('by invitation');
-    expect(text).toContain('given, never sold');
-    expect(text).toContain('transferred'); // the DENIAL is present — the pin above is not blind to the word
+    // RULED-4 HC1, HC3: the Hall says a chair is not for sale; the denial of a transfer
+    // went with the pledge words, and the dead sentences above stay absent.
+    expect(text).toContain('are not for sale');
+    expect(text).toContain('Each is held by one founder');
   });
 });
 
@@ -140,12 +163,16 @@ describe('THE DISPLAY LAW, in the DOM', () => {
     expect(names[4]).toContain('This chair is held');
   });
 
-  test('the table rung of the ladder carries the same roll', async () => {
+  test('the roll is one ruled list: the folded table that repeated it is cut (SITE-PAGE FOUNDERS 2)', async () => {
     await renderHall(ledger);
-    const rows = screen.getAllByRole('row');
-    // header + five chairs
-    expect(rows).toHaveLength(6);
-    expect(screen.getByRole('columnheader', { name: 'Chair' })).toBeTruthy();
+    // The chair's ruling: the held chairs are set as the grammar's ruled list, which states every
+    // fact the table did (numeral, name, seated line) in reading order, so the fold is cut.
+    const rows = screen.getAllByRole('listitem');
+    expect(rows).toHaveLength(5);
+    expect(rows[0].closest('ul').className).toBe('sg-roll');
+    expect(rows.map((r) => /Seat [IVXL]+/.test(r.textContent))).toEqual([true, true, true, true, true]);
+    expect(screen.queryAllByRole('row')).toHaveLength(0);
+    expect(screen.queryByText('The roll, as a table')).toBeNull();
   });
 });
 
@@ -245,7 +272,7 @@ describe('THE PRESENCE LAW (§5b) — both arms, one ledger fixture', () => {
   test('held < thirty ⇒ the Request control is PRESENT', async () => {
     await renderHall(fill(29));
     expect(screen.getByRole('heading', { name: 'Request a chair' })).toBeTruthy();
-    expect(screen.getByText(/Every letter is read/)).toBeTruthy();
+    expect(screen.getByText(/A letter may not be answered with a chair/)).toBeTruthy();
     expect(screen.queryByText(/The Hall is full/)).toBeNull();
   });
 
@@ -323,6 +350,6 @@ describe('THE LETTERBOX (§5b) — a letter, never a purchase', () => {
       expect(text.includes(promise), `the letterbox promised "${promise}"`).toBe(false);
     }
     expect(text).toContain('may not be answered with a chair');
-    expect(text).toContain('every letter is read');
+    expect(text, 'RULED-4 HC6 cut this pledge').not.toContain('every letter is read');  // anchored: the letterbox's line is asserted present just above
   });
 });

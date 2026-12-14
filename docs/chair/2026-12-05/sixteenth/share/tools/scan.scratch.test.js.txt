@@ -1,0 +1,105 @@
+/** SHARE unit 1 scratch: the snapshot a share makes, and as served, scanned. Env GEN_IN, SCAN_OUT, SCAN_SERVE (1/0). */
+import { test } from 'vitest';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { mapShareWorldSnapshot } from '../../../src/components/gallery/mapShareSnapshot.js';
+import { buildRealmArcSummary } from '../../../src/domain/display/realmArcSummary.js';
+import { publishMapParams } from '../../../src/lib/gallery.js';
+import { hiddenPowerNamesOf, foldCase } from '../../../src/domain/display/publicSafe.js';
+import { playersRecordAtRest } from '../../../src/domain/display/playersRecordAtRest.js';
+import { institutionDisplayName, institutionHouseLabel } from '../../../src/domain/display/institutionDisplayName.js';
+import { chainDb } from '../migrationChainPglite.js';
+import { servedRoads, SERVED_OWNER } from '../servedRecordPglite.js';
+
+const SECTIONS = ['worldClock', 'chronicle', 'pantheon', 'warNetwork', 'dashboard'];
+const ALL = Object.fromEntries(SECTIONS.map((k) => [k, true]));
+const isRec = (v) => v != null && typeof v === 'object' && !Array.isArray(v);
+const listOf = (v) => (Array.isArray(v) ? v : []);
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const whole = (text, term) => new RegExp(`(?<![\\p{L}\\p{N}])${esc(term)}(?![\\p{L}\\p{N}])`, 'iu').test(text);
+const termOf = (value) => { if (typeof value !== 'string') return null; const t = value.trim().replace(/^the\s+/i, ''); return (t.match(/\p{L}/gu) || []).length >= 5 ? t : null; };
+const printed = (card, key) => !!card && typeof card[key] === 'string' && card[key].trim() !== '';
+const housesOf = (r) => { const dp = isRec(r.defenseProfile) && isRec(r.defenseProfile.institutions) ? r.defenseProfile.institutions : {}; return [...listOf(r.institutions), ...Object.values(dp).flatMap(listOf)].filter(isRec); };
+const canon = (v) => JSON.stringify(v, (k, x) => (isRec(x) ? Object.fromEntries(Object.keys(x).sort().map((q) => [q, x[q]])) : x));
+const UUID = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+
+/** Every hidden thing a member's players' page withholds, by kind. */
+function hiddenOf(save) {
+  const own = save.settlement; const at = playersRecordAtRest(own);
+  const shown = new Set(housesOf(at).map((h) => h.name));
+  const houseForms = [...new Set(housesOf(own).filter((h) => typeof h.name === 'string' && h.name.trim() && !shown.has(h.name)).flatMap((h) => [h.name, institutionDisplayName(h), institutionHouseLabel(h)]).filter((f) => typeof f === 'string' && f.trim()))];
+  const cards = new Map(listOf(at.npcs).map((c) => [c.id, c]));
+  const pagesOwn = new Set(listOf(at.npcs).flatMap((c) => ['role', 'title'].filter((k) => printed(c, k)).map((k) => termOf(c[k])?.toLowerCase())).filter(Boolean));
+  const veiled = []; const titles = [];
+  for (const card of listOf(own.npcs)) {
+    if (!card || typeof card.id !== 'string') continue;
+    let w = false;
+    for (const key of ['role', 'title']) { const term = termOf(card[key]); if (!term || printed(cards.get(card.id), key) || pagesOwn.has(term.toLowerCase())) continue; titles.push(term); w = true; }
+    if (w && typeof card.name === 'string' && card.name.trim()) veiled.push(card.name);
+  }
+  const atNames = new Set(listOf(at.npcs).map((c) => c?.name).filter(Boolean));
+  return { power: hiddenPowerNamesOf(own), house: houseForms, person: [...new Set(veiled)], title: [...new Set(titles)], personPrinted: [...new Set(veiled)].filter((n) => atNames.has(n)) };
+}
+
+function* strings(v, path) {
+  if (typeof v === 'string') { yield [path, v]; return; }
+  if (Array.isArray(v)) { for (const x of v) yield* strings(x, `${path}[]`); return; }
+  if (isRec(v)) for (const [k, x] of Object.entries(v)) yield* strings(x, path ? `${path}.${k}` : k);
+}
+function scan(snapshot, summary, saves, tag, hits, totals) {
+  const hidden = saves.map((s) => ({ key: s.key, ...hiddenOf(s) }));
+  const ids = saves.flatMap((s) => [s.id, s.settlement?.id].filter((x) => typeof x === 'string' && x));
+  const all = [...strings(snapshot || {}, ''), ...(summary ? [['realmArcSummary', summary]] : [])];
+  for (const [path, text] of all) {
+    const section = path.split(/[.[]/)[0];
+    totals[`${tag.road}|${tag.shape}|${section}`] = (totals[`${tag.road}|${tag.shape}|${section}`] || 0) + 1;
+    const ft = foldCase(text);
+    for (const h of hidden) for (const kind of ['power', 'house', 'person', 'title']) for (const name of h[kind]) {
+      if (!ft.includes(foldCase(name))) continue;
+      hits.push({ ...tag, section, path, kind, member: h.key, name, exact: text.includes(name), whole: whole(text, name), printedOnPage: kind === 'person' ? h.personPrinted.includes(name) : undefined, text });
+    }
+    if (ids.some((id) => text.includes(id)) || UUID.test(text)) hits.push({ ...tag, section, path, kind: 'saveId', member: '', name: '', exact: true, whole: true, text });
+  }
+}
+
+test('scan', async () => {
+  const camps = gunzipSync(readFileSync(process.env.GEN_IN)).toString().split('\n').map((l) => JSON.parse(l));
+  const hits = []; const totals = {}; const facts = [];
+  let served = null;
+  if (process.env.SCAN_SERVE === '1') served = await servedRoads((await chainDb()).db);
+  let n = 0;
+  for (const c of camps) {
+    const withId = c.saves.map((s) => ({ id: s.id, name: s.name, tier: s.tier, settlement: s.settlement }));
+    const editor = c.saves.map((s) => ({ name: s.name, tier: s.tier, settlement: s.settlement }));
+    for (const [shape, members] of [['editor', editor], ['withId', withId]]) {
+      const snap = mapShareWorldSnapshot(c.worldState, c.regionalGraph, members, ALL);
+      const summary = buildRealmArcSummary({ worldState: c.worldState, regionalGraph: c.regionalGraph, settlements: members });
+      const p = publishMapParams({ kind: 'map_with_campaign', shareWorld: true, worldSections: SECTIONS, worldSnapshot: snap, realmArcSummary: summary });
+      facts.push({ i: c.i, shape, sieges: p.p_world_snapshot.warNetwork?.sieges?.length, tradeWars: p.p_world_snapshot.warNetwork?.tradeWars?.length, disp: p.p_world_snapshot.warNetwork?.dispositions?.length, channels: p.p_world_snapshot.warNetwork?.channels?.length, pantheon: p.p_world_snapshot.pantheon?.length, chronicleLines: (p.p_world_snapshot.chronicle || []).reduce((a, t) => a + t.headlines.length, 0), arcs: p.p_world_snapshot.dashboard?.realmArcLines?.length, summaryLen: (p.p_realm_arc_summary || '').length, hidden: c.saves.map((s) => { const h = hiddenOf(s); return [h.power.length, h.house.length, h.person.length, h.title.length]; }) });
+      scan(p.p_world_snapshot, p.p_realm_arc_summary, c.saves, { camp: c.i, shape, road: 'made' }, hits, totals);
+      if (!served) continue;
+      n += 1;
+      const slug = `share-u1-${n}`;
+      try {
+        await served.q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug, gallery_share_world, gallery_world_sections, gallery_world_snapshot, gallery_realm_arc_summary, unlisted_slug, visibility)
+          values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, $3, true, $4::jsonb, $5::jsonb, $6, $7, 'unlisted')`,
+        [SERVED_OWNER, JSON.stringify({ campaign: { settlementIds: [] } }), slug, JSON.stringify(p.p_world_sections), JSON.stringify(p.p_world_snapshot), p.p_realm_arc_summary, `${slug}-link`]);
+      } catch (e) {
+        facts.push({ i: c.i, shape, insertError: String(e.message).slice(0, 200) });
+        const four = { ...p.p_world_snapshot }; delete four.chronicle;
+        try {
+          await served.q(`insert into public.saved_maps (user_id, name, share_kind, gallery_share_campaign, map_data, is_public, public_slug, gallery_share_world, gallery_world_sections, gallery_world_snapshot, gallery_realm_arc_summary, unlisted_slug, visibility)
+            values ($1, 'Realm', 'map_with_campaign', true, $2::jsonb, true, $3, true, $4::jsonb, $5::jsonb, $6, $7, 'unlisted')`,
+          [SERVED_OWNER, JSON.stringify({ campaign: { settlementIds: [] } }), slug, JSON.stringify(p.p_world_sections.filter((k) => k !== 'chronicle')), JSON.stringify(four), p.p_realm_arc_summary, `${slug}-link`]);
+          p.p_world_snapshot = four; facts.push({ i: c.i, shape, storedWithoutChronicle: true });
+        } catch (e2) { facts.push({ i: c.i, shape, insertError2: String(e2.message).slice(0, 200) }); continue; }
+      }
+      const g = await served.anon(async () => (await served.q('select public.get_gallery_map($1) as out', [slug]))[0].out);
+      const u = await served.anon(async () => (await served.q('select public.get_unlisted_map($1) as out', [`${slug}-link`]))[0].out);
+      facts.push({ i: c.i, shape, servedEqual: { gallery: canon(g?.world?.snapshot) === canon(p.p_world_snapshot), unlisted: canon(u?.world_snapshot) === canon(p.p_world_snapshot), gSummary: g?.realmArcSummary === p.p_realm_arc_summary, uSummary: u?.realm_arc_summary === p.p_realm_arc_summary } });
+      scan(g?.world?.snapshot, g?.realmArcSummary, c.saves, { camp: c.i, shape, road: 'get_gallery_map' }, hits, totals);
+      scan(u?.world_snapshot, u?.realm_arc_summary, c.saves, { camp: c.i, shape, road: 'get_unlisted_map' }, hits, totals);
+    }
+  }
+  writeFileSync(process.env.SCAN_OUT, JSON.stringify({ hits, totals, facts }));
+}, 3600000);

@@ -36,9 +36,9 @@ import { chromeFontSize } from '../../design/proseScale.js';
 
 /** Why a band-failed bio was refused — plainly, without moralizing or echoing. */
 function refusal(reason) {
-  if (reason === 'short') return `A little more, please: at least ${HALL_BIO_MIN} characters.`;
-  if (reason === 'long') return `A plate is not a blog: keep this under ${HALL_BIO_MAX} characters.`;
-  if (reason === 'blocked') return 'That wording can’t be used here. Think this is wrong? Feedback & support.';
+  if (reason === 'short') return `Write at least ${HALL_BIO_MIN} characters.`;
+  if (reason === 'long') return `Keep this under ${HALL_BIO_MAX} characters.`;
+  if (reason === 'blocked') return 'That wording can’t be used here. If you think this is wrong, write to Customer Support.';
   return null;
 }
 
@@ -108,7 +108,7 @@ export default function FounderChairBio({ civilityGuard = HALL_CIVILITY_GUARD })
         Your line in the Founders&rsquo; Hall
         <span style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 400, color: MUTED, fontFamily: sans }}>
           Optional. It appears on your chair&rsquo;s plate, under the same display consent
-          as your name. Leave it empty and the chair speaks for itself.
+          as your name.
         </span>
         <textarea
           id={fieldId}

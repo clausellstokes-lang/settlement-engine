@@ -278,7 +278,7 @@ export default function ShareToGallery({
 
   async function handlePublish() {
     if (!canonReady) {
-      setError(t('errors.shareCanonFirst', { action: t('canon.startWorldClock') }));
+      setError(t('errors.shareCanonFirst', { action: t('canon.markCanon') }));
       return;
     }
     // Trust gate (feature doc §1b): never publish a dossier whose facts
@@ -506,7 +506,7 @@ export default function ShareToGallery({
           <strong style={{ color: INK }}>Allow others to import this settlement</strong>. Let other DMs clone the public version into their own library. Private DM content (secrets, notes) is never included in an import. Off by default; save details (or re-share) to apply.
           {mode === 'live'
             ? <> A live page is view only: import stays off.</>
-            : <> An import copies the public dossier as the server sends it, which still includes what you hide from visitors. It copies the town as it is today, not the frozen copy.</>}
+            : <> An import copies the public dossier as the server sends it, which still includes what you hide from visitors. It copies the settlement as it is today, not the frozen copy.</>}
         </span>
       </label>
       {/* Per-member (per-NPC) visibility (migration 092/093). Self-hides when the
@@ -602,7 +602,7 @@ export default function ShareToGallery({
   const partyControl = (isUnlisted && unlistedSlug)
     ? <UnlistedShareBar copied={unlistedCopied} busy={busy} error={error} onCopy={handleCopyUnlisted} onRotate={handleRotateUnlisted} onStop={handleStopUnlisted}
       live={partyLive.live} liveBusy={partyLive.busy} liveError={partyLive.error} onLive={partyLive.toggle} />
-    : <Button variant="secondary" size="sm" onClick={handleShareUnlisted} busy={busy} title="Make a private link for your players" icon={<Link2 size={12} />}>Unlisted link</Button>;
+    : <Button variant="secondary" size="sm" onClick={handleShareUnlisted} busy={busy} icon={<Link2 size={12} />}>Unlisted link</Button>;
 
   // Published state — show "Public" badge + copy link + unshare.
   if (isPublic && slug) {
@@ -653,7 +653,7 @@ export default function ShareToGallery({
             time, so their event log is visible retroactively. */}
         <span style={{ flexBasis: '100%', fontSize: chromeFontSize(FS.xs, mobile), color: INK, opacity: 0.75 }}>
           Your settlement's event chronicle (event titles and summaries) is publicly
-          visible on the gallery page. Remove from gallery to take it down. A town can be listed in the gallery and have an unlisted link at the same time.
+          visible on the gallery page. Remove from gallery to take it down. A settlement can be listed in the gallery and have an unlisted link at the same time.
         </span>
         {partyControl}
         {managePanel}
@@ -701,7 +701,7 @@ export default function ShareToGallery({
       }}>
         {canonReady
           ? "Public dossiers appear in the gallery. Your name and email stay private. Your settlement's event chronicle (event titles and summaries) is publicly visible on the gallery page."
-          : `${t('canon.startWorldClock')} before sharing the dossier publicly.`}{' '}An unlisted link is for your players. It stays the same for as long as this settlement exists, and it always shows your latest changes. Rotate it to get a new link. A town can be listed in the gallery and have an unlisted link at the same time.
+          : `${t('canon.markCanon')} before sharing the dossier publicly.`}{' '}An unlisted link is for your players. It stays the same for as long as this settlement exists, and it always shows your latest changes. Rotate it to get a new link. A settlement can be listed in the gallery and have an unlisted link at the same time.
       </span>
       {aiOverlayNote}
       {detailsForm}

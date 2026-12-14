@@ -28,8 +28,9 @@
  *
  * THE DOOR. The realm map draws a relational web; the dossier draws the same web as a tab
  * that works on a phone. When a settlement is loaded the notice ends in an action that
- * opens it — the gate law's "every gate ends in an action" — and when none is, the notice
- * is the sentence alone rather than a control that would go nowhere.
+ * opens it — the gate law's "every gate ends in an action". When none is, it still ends in
+ * one (P25, measured 2026-12-06: at 390, nothing open, the sentence stood with no control):
+ * the Library, where the settlements are kept, named as the header's station names it.
  *
  * @enforced-by tests/components/realmPhoneNotice.test.jsx
  * @enforced-by tests/lint/refusalNoticeCoverage.walker.test.js
@@ -37,6 +38,7 @@
 import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
 import { t } from '../../copy/index.js';
+import { NAV } from '../../lib/routes.js';
 import { REFUSAL_REASONS, refusalOf } from '../../lib/refusalReasons.js';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
 import Button from '../primitives/Button.jsx';
@@ -48,6 +50,9 @@ import { SP } from '../theme.js';
  * the reasoning for why this reuses `focusEntity` instead of minting a store action.
  */
 export const RELATIONSHIPS_TARGET = 'tab:relationships';
+
+/** The Library's name as the header's station prints it: one name for one place. */
+const LIBRARY_LABEL = NAV.find(n => n.id === 'settlements')?.label;
 
 /** The refusal this route raises, built once so the pin and the render agree. */
 export const REALM_PHONE_REFUSAL = refusalOf(REFUSAL_REASONS.REALM_NEEDS_TABLET);
@@ -78,7 +83,11 @@ export default function RealmPhoneNotice() {
           <Button type="button" variant="secondary" size="sm" onClick={openRelationships} style={{ minHeight: 44 }}>
             {t('dossier.relationshipsDoor')}
           </Button>
-        ) : null}
+        ) : (
+          <Button type="button" variant="secondary" size="sm" onClick={() => navigate('settlements')} style={{ minHeight: 44 }}>
+            {LIBRARY_LABEL}
+          </Button>
+        )}
       />
     </div>
   );

@@ -49,11 +49,15 @@ const SECTIONS = ['worldClock', 'chronicle', 'pantheon', 'warNetwork', 'dashboar
 /** The member view the share editor is handed (`MapShareEditorOverlay.jsx`): `{ name, tier, settlement }`. */
 const shareMembers = (saves) => saves.map((s) => ({ name: s.name, tier: s.settlement.tier, settlement: s.settlement }));
 
-/** What a gallery page prints of the snapshot a share publishes, every section on. */
+/**
+ * What a gallery page prints of the snapshot a share publishes, every section on. Since SHARE 2 the client sends no
+ * chronicle section (the server stores none), so the sections a row holding one serves are handed to the page as such:
+ * this file reads the maker's chronicle (the client half a later lane serves) as the page prints it.
+ */
 function pagePrints(saves, worldState, regionalGraph = null) {
   const snapshot = mapShareWorldSnapshot(worldState, regionalGraph, shareMembers(saves), Object.fromEntries(SECTIONS.map((k) => [k, true])));
   const params = publishMapParams({ kind: 'map_with_campaign', shareWorld: true, worldSections: SECTIONS, worldSnapshot: snapshot });
-  const campaign = adaptUnlistedCampaign({ share_kind: params.p_kind, name: 'Realm', slug: 's', world_snapshot: params.p_world_snapshot, world_sections: params.p_world_sections });
+  const campaign = adaptUnlistedCampaign({ share_kind: params.p_kind, name: 'Realm', slug: 's', world_snapshot: params.p_world_snapshot, world_sections: SECTIONS });
   const { container } = render(<CampaignPlayerView campaign={campaign} />);
   const text = container.textContent || '';
   cleanup();

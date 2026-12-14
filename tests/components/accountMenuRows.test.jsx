@@ -157,6 +157,15 @@ describe('(c) the credits row', () => {
     expect(calls.onManageSubscription).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('menu')).toBeNull();
   });
+
+  // RULED-9 AM6: a balance of one reads "1 credit", in the row and in its name.
+  test('a balance of one is singular', () => {
+    const { plate } = renderPlate({ creditBalance: 1 });
+    fireEvent.click(plate);
+    const credits = screen.getByRole('menuitem', { name: 'Manage subscription & credits, 1 credit remaining' });
+    expect(credits.textContent).toContain('1 credit');
+    expectAbsentWithAnchor(credits.textContent, '1 credits', '1 credit', 'RULED-9 AM6: the row prints its balance, in the singular');
+  });
 });
 
 describe('(d) Upgrade: free tier only, and launch-locked', () => {

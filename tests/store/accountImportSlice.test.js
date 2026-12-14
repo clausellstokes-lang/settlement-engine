@@ -37,6 +37,11 @@ vi.mock('../../src/lib/analytics.js', () => ({
   track: vi.fn(),
   EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
+// This file holds the import with custom content OPEN (its archive restore and its pack
+// path); the door closed is held by tests/store/doorsCuresAccountImport.test.js. Opened by
+// the one helper (tests/helpers/openDoors.js), the custom content door only.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['custom-content']));
 
 import { createAccountImportSlice } from '../../src/store/accountImportSlice.js';
 import { buildAccountExport, ACCOUNT_EXPORT_VERSION } from '../../src/lib/accountData.js';
@@ -285,7 +290,7 @@ describe('importAccountData — gating + fail-closed', () => {
     const store = makeStore({ auth: { user: null }, canSave: () => false });
     const res = await store.getState().importAccountData(fileFor({ settlements: [SETTLEMENT()] }));
     expect(res.ok).toBe(false);
-    expect(res.error).toMatch(/sign in or upgrade/i);
+    expect(res.error).toBe('Sign in to import settlements.');
     expect(saveMock).not.toHaveBeenCalled();
   });
 
@@ -564,7 +569,7 @@ describe('importAccountData — campaigns', () => {
     expect(res.ok).toBe(true);
     expect(res.campaignsImported).toBe(0);
     expect(res.campaignsSkipped).toHaveLength(1);
-    expect(res.campaignsSkipped[0].reason).toMatch(/premium/i);
+    expect(res.campaignsSkipped[0].reason).toMatch(/Cartographer/);
   });
 
   test('re-namespaces a valid portable campaign binding and its history', async () => {

@@ -98,7 +98,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       const data = await callAccount({ action: 'list_my_tickets' });
       setTickets(Array.isArray(data?.tickets) ? data.tickets : []);
     } catch (e) {
-      setError(e?.message || 'Failed to load tickets');
+      setError(e?.message || 'Your tickets did not load. Press Refresh.');
     } finally {
       setLoading(false);
     }
@@ -128,7 +128,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       const data = await callAccount({ action: 'list_ticket_thread', ticketId: ticket.id });
       setEvents(Array.isArray(data?.events) ? data.events : []);
     } catch (e) {
-      setError(e?.message || 'Failed to load thread');
+      setError(e?.message || 'This ticket did not load. Go back to tickets and open it again.');
     } finally {
       setLoading(false);
     }
@@ -157,7 +157,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       setView('list');
       await loadTickets();
     } catch (e) {
-      setError(e?.message || 'Failed to create ticket');
+      setError(e?.message || 'Your ticket was not created. Try again.');
     } finally {
       setCreating(false);
     }
@@ -172,7 +172,7 @@ export default function AccountTickets({ operatorMessage = null }) {
       const data = await callAccount({ action: 'list_ticket_thread', ticketId: active.id });
       setEvents(Array.isArray(data?.events) ? data.events : []);
     } catch (e) {
-      setError(e?.message || 'Failed to send reply');
+      setError(e?.message || 'Your reply was not sent. Try again.');
     } finally {
       setReplying(false);
     }
@@ -228,7 +228,7 @@ export default function AccountTickets({ operatorMessage = null }) {
           <div style={{ textAlign: 'center', padding: SP.lg, color: BODY, fontSize: FS.sm }}>Loading…</div>
         ) : tickets.length === 0 ? (
           <div style={{ fontSize: FS.sm, color: SECOND, lineHeight: 1.5 }}>
-            No tickets yet. If the FAQ above did not answer your question, open a new ticket.
+            No tickets yet.
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
@@ -257,7 +257,7 @@ export default function AccountTickets({ operatorMessage = null }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           {linkedOperatorMessageId && (
             <div role="status" style={{ padding: `${SP.sm}px ${SP.md}px`, background: CARD_HDR, border: `1px solid ${BORDER}`, color: BODY, fontSize: FS.sm }}>
-              Replying to a direct message from SettlementForge. This support ticket will stay linked to that notice.
+              This ticket is linked to a direct message from SettlementForge.
             </div>
           )}
           <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: SP.sm }}>
@@ -289,6 +289,9 @@ export default function AccountTickets({ operatorMessage = null }) {
             onClick={submitCreate} disabled={creating || !subject.trim() || !message.trim()}>
             {creating ? 'Creating…' : 'Create ticket'}
           </Button>
+          <span style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, fontFamily: sans }}>
+            The ticket also records which browser and system you use.
+          </span>
         </div>
       )}
 
@@ -305,7 +308,7 @@ export default function AccountTickets({ operatorMessage = null }) {
 
           {active.linked_faq && (
             <div style={{ fontSize: FS.sm, color: SECOND, background: swatch['#FBF5E6'], padding: `${SP.sm}px ${SP.md}px` }}>
-              Support linked a help article that may answer this: <strong>{active.linked_faq}</strong>
+              Support linked a help article: <strong>{active.linked_faq}</strong>
             </div>
           )}
 

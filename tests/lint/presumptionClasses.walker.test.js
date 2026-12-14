@@ -130,6 +130,8 @@ describe('the five arms, planted', () => {
       'src/data/narrativeData.js :: TERRAIN_NARRATIVE_HOOKS :: resource,outside',
       'src/generators/narrative/settlementOriginProse.js :: ORIGIN_POOLS :: outside',
       'src/data/economicData.js :: TRADE_DEPENDENCY_NEEDS :: resource,goods',
+      'src/data/supplyLineTables.js :: UPSTREAM_IMPORT_LABELS :: goods,resource',
+      'src/data/supplyGoods.js :: SUPPLY_GOODS :: goods,resource,outside,plenty',
       'src/generators/structuralValidator.js :: FUNDED_EMBATTLED :: office',
       'src/domain/summary/settlementQuickGuide.js :: scopeAtSize :: size',
     ]);
@@ -163,6 +165,26 @@ describe('the five arms, planted', () => {
     // … and in a named file the exemption is a said or liar line's VERSION text alone: a `text` under no temper is no voice
     expect(planted(V, `export const NOTES = [\n  { text: '${p}' },\n];\n`)).toEqual([`plenty:none :: ${p}`]);
   });
+  // N-27 point 6, the amendment signed by the chair at 10:40 UTC on 2026-12-13 (N-30 point 3): `houseNameBinding.shared.mjs`
+  test('N-27 point 6: the names\' three files are bound to their house, never for size; a size word meets its shelves', () => {
+    const L = 'src/data/houseNameLinesByCulture.js';
+    const lines = (/** @type {string} */ house, /** @type {string} */ text) => `export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({\n  south_asian: Object.freeze([\n    // ${house}\n    twin(/\\bx\\b/g, '${text}'),\n  ]),\n});\n`;
+    const q = 'Stepwells, great tanks, and channels to every quarter';
+    expect(planted(L, lines('Advanced water infrastructure', q))).toEqual([]); // a metropolis's shelf: the band answers
+    expect(planted(L, lines('Multiple water sources', q))).toEqual([`size:band :: ${q}`]); // a village's and a town's: below it
+    expect(planted(L, lines('A house no catalogue holds', q))).toEqual([`size:none :: ${q}`]); // no house: read as today
+    expect(planted('src/data/plantedLines.js', lines('Advanced water infrastructure', q))).toEqual([`size:none :: ${q}`]); // outside the three
+    const N = 'src/data/houseNamesByCulture.js';
+    const cell = (/** @type {string} */ house, /** @type {string} */ text) => `export const HOUSE_NAMES_BY_CULTURE = Object.freeze({\n  '${house}': Object.freeze({ south_asian: '${text}' }),\n});\n`;
+    const g = 'Hall of the silk and spice sellers';
+    expect(planted(N, cell('Opera house', g))).toEqual([]); // a class word in a name's cell: bound
+    expect(planted('src/data/plantedNames.js', cell('Opera house', g))).toEqual([`goods:none :: ${g}`]); // outside the three
+    const R = 'src/data/houseRoleWordsByCulture.js';
+    const role = (/** @type {string} */ title, /** @type {string} */ text) => `export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({\n  south_asian: Object.freeze({\n    '${title}': '${text}',\n  }),\n});\n`;
+    const w = 'the keeper of every quarter';
+    expect(planted(R, role('the madam', w))).toEqual([]); // the madam's houses stand at a town and above
+    expect(planted(R, role('a title no face holds', w))).toEqual([`size:none :: ${w}`]);
+  });
   test('V-4 (G): every file under src/data/voices/ is named, and the walker reads the named files', () => {
     const listing = readdirSync(join(ROOT, VOICE_ROOT)).map((f) => `${VOICE_ROOT}${f}`);
     expect(unnamedVoicesFiles(listing), 'a file under src/data/voices/ that VOICES_FILES does not name').toEqual([]);
@@ -188,8 +210,8 @@ describe('the five arms, planted', () => {
   test('the scope is the four roots, less the surfaces that are no town page (by rule, each present in the tree)', () => {
     expect(ROOTS).toEqual(['src/data', 'src/generators', 'src/domain', 'src/components']);
     expect(NOT_PAGE.map(([p]) => p).filter((p) => !existsSync(join(ROOT, p)))).toEqual([]);
-    expect(NOT_PAGE.length).toBe(21); // 19 -> 20: the closed list of venal secrets, by the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2); 20 -> 21: SURVEY S-C's table of exclusions (data, imported by no file under src; presumedThings' rule-book pin holds that)
-    expect([notPage('src/domain/worldPulse/heraldLines.js'), notPage('src/components/new/tabs/DefenseTab.jsx'), notPage('src/components/HomeHero.jsx')]).toEqual([true, false, true]);
+    expect(NOT_PAGE.length).toBe(22); // 19 -> 20: the closed list of venal secrets, by the chair's ruling of 2026-11-20 16:04 UTC (GOALS-3, R2); 20 -> 21: SURVEY S-C's table of exclusions (data, imported by no file under src; presumedThings' rule-book pin holds that); 21 -> 22: the generation wizard (`GenerateWizard.jsx`), by the seventeenth chair's ruling T-40 of 2026-12-08 (BG1, this one rule)
+    expect([notPage('src/domain/worldPulse/heraldLines.js'), notPage('src/components/new/tabs/DefenseTab.jsx'), notPage('src/components/HomeHero.jsx'), notPage('src/components/GenerateWizard.jsx')]).toEqual([true, false, true, true]);
   });
 });
 

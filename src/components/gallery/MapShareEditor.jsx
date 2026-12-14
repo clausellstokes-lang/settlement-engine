@@ -168,9 +168,11 @@ export default function MapShareEditor({
   // fallback, never a write. The campaign-load SELECT omits the 088 gallery
   // columns, so the prop cannot be trusted as the persisted truth on first mount.
   const [importable, setImportable] = useState(undefined);
-  // The five living-world sections an owner may reveal. Default ALL ON; a saved
-  // share seeds from the persisted enabled-keys (an empty list still means "none
-  // on", so only a null/absent seed falls back to every key).
+  // The four living-world sections an owner may reveal (WORLD_SECTIONS: the ones the
+  // server stores). Default ALL ON; a saved share seeds from the persisted enabled-keys
+  // (an empty list still means "none on", so only a null/absent seed falls back to every
+  // key). A persisted key the editor does not offer (a chronicle saved before SHARE 2) is
+  // inert: every write reads the enabled keys through ALL_SECTION_KEYS.
   const [enabledSections, setEnabledSections] = useState(() => new Set(
     Array.isArray(galleryWorldSections) ? galleryWorldSections : ALL_SECTION_KEYS,
   ));
@@ -289,7 +291,6 @@ export default function MapShareEditor({
     const includeWorld = shareCampaign && anySectionOn;
     const sectionOpts = {
       worldClock: enabledSections.has('worldClock'),
-      chronicle: enabledSections.has('chronicle'),
       pantheon: enabledSections.has('pantheon'),
       warNetwork: enabledSections.has('warNetwork'),
       dashboard: enabledSections.has('dashboard'),

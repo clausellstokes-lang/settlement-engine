@@ -34,8 +34,12 @@ import {
   // `Button` here is the auth-page full-width CTA (its own prop API: always
   // width:100%, variants primary/success/danger/ghost) — kept under an alias so
   // the design-system Button primitive above can own the canonical name.
-  Input, Checkbox, Button as AuthCTAButton, Alert, OAuthButton, OrDivider, GoogleGlyph, DiscordGlyph,
+  Input as PanelInput, Checkbox as PanelCheckbox, Button as PanelCTAButton, Alert as PanelAlert,
+  OAuthButton as PanelOAuthButton, OrDivider as PanelOrDivider, GoogleGlyph, DiscordGlyph,
 } from './authUI.jsx';
+import {
+  SheetInput, SheetCheckbox, SheetButton, SheetPlainButton, SheetAlert, SheetOAuthButton, SheetOrDivider,
+} from './sheetControls.jsx';
 import { chromeFontSize } from '../../design/proseScale.js';
 
 // AuthPanel's internal mode vocabulary → the public route view id its
@@ -43,18 +47,60 @@ import { chromeFontSize } from '../../design/proseScale.js';
 // touches this; the /signin · /register · /reset-password pages use it to
 // turn an onModeChange(mode) callback into a navigate(view). 'verify' is
 // absent on purpose — that transition stays inline ("check your inbox").
+// THE TWO DRAWINGS OF THE ONE FORM (SITE-PAGE SIGNIN 2, 2026-12-08). The panel's (authUI.jsx) for the modal and
+// every page not yet rebuilt; the sheet's (sheetControls.jsx, the site grammar) for a page that passes `sheet`.
+// Each control of one is the other's twin: same element, kind, label, role and handler. Only the drawing differs.
+const PanelPlainButton = ({ onClick, disabled, children }) => (
+  <Button variant="ghost" size="sm" onClick={onClick} disabled={disabled}>{children}</Button>
+);
+const PANEL_UI = Object.freeze({
+  Input: PanelInput, Checkbox: PanelCheckbox, AuthCTAButton: PanelCTAButton, Alert: PanelAlert,
+  OAuthButton: PanelOAuthButton, OrDivider: PanelOrDivider, PlainButton: PanelPlainButton,
+});
+const SHEET_UI = Object.freeze({
+  Input: SheetInput, Checkbox: SheetCheckbox, AuthCTAButton: SheetButton, Alert: SheetAlert,
+  OAuthButton: SheetOAuthButton, OrDivider: SheetOrDivider, PlainButton: SheetPlainButton,
+});
+
 export const AUTH_MODE_VIEW = Object.freeze({
   signin: 'signin',
   signup: 'register',
   reset: 'reset-password',
 });
 
+/**
+ * The site's own line for a failed sign-in (the words ruling RULED-3, 1.3, row S34).
+ * The sign-in service's message never prints: a wrong password, too many attempts
+ * and no network each take the line the copy file already holds for them, and any
+ * other failure takes the catch site's own written fallback. No new words.
+ * Held by tests/ui/authPanelSignInErrorWords.test.jsx.
+ *
+ * @param {any} e the rejection from the store's sign-in action
+ * @param {string} fallbackKey the copy key for a failure of no known kind
+ * @returns {string}
+ */
+function signInErrorLine(e, fallbackKey) {
+  const code = String(e?.code || '');
+  const raw = String(e?.message || '').toLowerCase();
+  if (code === 'invalid_credentials' || raw.includes('invalid login credentials')) return t('auth.error.invalid');
+  // An unconfirmed address is told so (T-29): by the service's code; by its message only when no code came.
+  if (code === 'email_not_confirmed' || (!code && raw.includes('email not confirmed'))) return t('auth.error.emailNotConfirmed');
+  if (e?.status === 429 || code.startsWith('over_') || raw.includes('rate limit')) return t('auth.error.rateLimit');
+  if (e?.name === 'AuthRetryableFetchError' || raw.includes('failed to fetch') || raw.includes('networkerror')) return t('auth.error.network');
+  return t(fallbackKey);
+}
+
 export default function AuthPanel({
   initialMode = 'signin',   // 'signin' | 'signup' | 'reset' | 'verify'
   onAuthed,                 // called after a session is established (password paths)
   onModeChange,             // (mode) => void — pages navigate; modal switches in place
+  onModeShown,              // (mode) => void — told after an in-place switch (the pop-up's heading follows it)
   showTabs = true,          // modal shows the Sign In / Create Account toggle
+  sheet = false,            // a page on the site grammar's sheet: the grammar's drawing (off: the panel's, unchanged)
 }) {
+  const { Input, Checkbox, AuthCTAButton, Alert, OAuthButton, OrDivider, PlainButton } = sheet ? SHEET_UI : PANEL_UI;
+  // On the sheet a wrapper takes the grammar's class in place of its inline drawing; off the sheet, the style as before.
+  const box = (style, className) => (sheet ? { className } : { style });
   const mobile = useIsMobile();
   const authSignUp = useStore(s => s.authSignUp);
   const authSignIn = useStore(s => s.authSignIn);
@@ -91,7 +137,7 @@ export default function AuthPanel({
     setMagicSent(false);
     setConfirmPassword('');
     if (onModeChange) onModeChange(next);
-    else setMode(next);
+    else { setMode(next); onModeShown?.(next); }
   };
 
   // OAuth is a sign-IN affordance only — keep the sign-up tab short (email +
@@ -113,7 +159,7 @@ export default function AuthPanel({
       // `userMessage` is the safe, non-leaky string set by describeOAuthError in
       // lib/auth.js — e.g. a not-yet-enabled provider maps to a calm "sign-in
       // option isn't available" rather than a raw Supabase error.
-      setError(e.userMessage || e.message || 'OAuth sign-in failed');
+      setError(e.userMessage || signInErrorLine(e, 'auth.error.oauthFailed'));
     } finally {
       setLoading(false);
     }
@@ -129,7 +175,7 @@ export default function AuthPanel({
       await authSignIn(email.trim(), password, rememberMe, captchaToken || undefined);
       onAuthed?.();
     } catch (e) {
-      setError(e.message || 'Sign-in failed');
+      setError(signInErrorLine(e, 'auth.error.signInFailed'));
     } finally {
       setLoading(false);
     }
@@ -170,7 +216,7 @@ export default function AuthPanel({
       await authMagicLink(email.trim());
       setMagicSent(true);
     } catch (e) {
-      setError(e.message || 'Could not send sign-in link');
+      setError(signInErrorLine(e, 'auth.error.magicLinkFailed'));
     } finally {
       setLoading(false);
     }
@@ -179,24 +225,25 @@ export default function AuthPanel({
   // Password is the primary inline path: sign-up creates an account, anything
   // else signs in. The email sign-in link is an explicit alternative below.
   const submit = mode === 'signup' ? handleSignUp : handleSignIn;
-  const onEnter = (e) => { if (e.key === 'Enter') submit(); };
+  // While a request waits, Enter sends nothing more, as the disabled button does (SIGNIN 18).
+  const onEnter = (e) => { if (e.key === 'Enter' && !loading) submit(); };
 
   // ── Magic-link sent ("check your inbox") ──────────────────────────────────
   // The email sign-in link's close. An actionable note instead of a flat green
   // strip: resend for a lost/expired link, or step back to fix a typo'd email.
   if (magicSent) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }}>
+      <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }, 'sg-signin-form')}>
         <Alert type="success">
           {t('auth.magic.sent', { email: email.trim() })}
         </Alert>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
-          <Button variant="ghost" size="sm" onClick={handleMagicLink} disabled={loading}>
+        <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.xs }, 'sg-signin-ways')}>
+          <PlainButton full onClick={handleMagicLink} disabled={loading}>
             {loading ? t('auth.button.working') : t('auth.button.resend')}
-          </Button>
-          <Button variant="ghost" size="sm" onClick={() => { setMagicSent(false); setError(null); }}>
+          </PlainButton>
+          <PlainButton full onClick={() => { setMagicSent(false); setError(null); }}>
             {t('auth.button.differentEmail')}
-          </Button>
+          </PlainButton>
         </div>
       </div>
     );
@@ -205,12 +252,12 @@ export default function AuthPanel({
   // ── Email verification (post sign-up "check your inbox") ──────────────────
   if (mode === 'verify') {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }}>
+      <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }, 'sg-signin-form')}>
         <Alert type="success">
-          We sent a confirmation link to <strong>{email}</strong>. Check your inbox and click the link to activate your account.
+          Check <strong>{email}</strong> for a confirmation link.
         </Alert>
         <AuthCTAButton variant="ghost" onClick={() => requestMode('signin')}>
-          Back to Sign In
+          {t('auth.button.backToSignIn')}
         </AuthCTAButton>
       </div>
     );
@@ -222,12 +269,12 @@ export default function AuthPanel({
   // NOT a bare "email me a link". The self-contained flow owns its own steps;
   // decision 8's "security questions + gated recovery" posture, as-shipped.
   if (mode === 'reset') {
-    return <ForgotPasswordFlow onBackToSignIn={() => requestMode('signin')} />;
+    return <ForgotPasswordFlow sheet={sheet} onBackToSignIn={() => requestMode('signin')} />;
   }
 
   // ── Sign-in / Sign-up ─────────────────────────────────────────────────────
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
+    <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.md }, 'sg-signin-form')}>
       {showTabs && (
         <div style={{ display: 'flex', overflow: 'hidden', border: `1px solid ${BORDER}` }}>
           {[['signin', 'Sign In'], ['signup', 'Create Account']].map(([id, label]) => (
@@ -257,21 +304,24 @@ export default function AuthPanel({
         </div>
       )}
 
-      <p style={{ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }}>
-        {mode === 'signup'
-          ? t('auth.signupSubtitle', { tier: getTierDisplayName('free') })
-          : t('auth.signinSubtitle')}
-      </p>
+      {mode === 'signup' && (
+        <p {...box({ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }, 'sg-deck')}>
+          {t('auth.signupSubtitle', { tier: getTierDisplayName('free') })}
+        </p>
+      )}
 
       {error && <Alert type="error">{error}</Alert>}
       {message && <Alert type="success">{message}</Alert>}
 
       {/* Primary path: email then password, always inline. Sign-up adds a
-          confirm-password field directly below. */}
-      <Input type="email" label={t('auth.placeholder.email')} placeholder={t('auth.placeholder.email')} value={email} onChange={setEmail} onKeyDown={onEnter} />
-      <Input type="password" label={t('auth.placeholder.password')} placeholder={t('auth.placeholder.password')} value={password} onChange={setPassword} onKeyDown={onEnter} />
+          confirm-password field directly below. Each field is named ONCE, by its
+          visible label: the placeholder said the label again in the box (section g
+          of the words-by-page digest, 2026-12-06;
+          tests/ui/authLabelPlaceholderContract.test.jsx). */}
+      <Input type="email" label={t('auth.placeholder.email')} value={email} onChange={setEmail} onKeyDown={onEnter} />
+      <Input type="password" label={t('auth.placeholder.password')} value={password} onChange={setPassword} onKeyDown={onEnter} />
       {mode === 'signup' && (
-        <Input type="password" label={t('auth.placeholder.confirmPassword')} placeholder={t('auth.placeholder.confirmPassword')} value={confirmPassword} onChange={setConfirmPassword} onKeyDown={onEnter} />
+        <Input type="password" label={t('auth.placeholder.confirmPassword')} value={confirmPassword} onChange={setConfirmPassword} onKeyDown={onEnter} />
       )}
 
       {mode === 'signin' && (
@@ -292,9 +342,9 @@ export default function AuthPanel({
       {/* Forgot-password, surfaced directly for sign-in (no longer buried in a
           disclosure). Routes to the security-question reset mode. */}
       {mode === 'signin' && (
-        <Button variant="ghost" size="sm" onClick={() => requestMode('reset')}>
+        <PlainButton full onClick={() => requestMode('reset')}>
           {t('auth.password.forgot')}
-        </Button>
+        </PlainButton>
       )}
 
       {/* ── Alternatives ──────────────────────────────────────────────────────
@@ -303,7 +353,7 @@ export default function AuthPanel({
           Sign-up does NOT offer the link — account creation is password-only
           (mirrors OAuth being withheld from sign-up). */}
       {(showDiscord || showGoogle) && (
-        <div data-testid="oauth-section" style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, marginTop: SP.sm }}>
+        <div data-testid="oauth-section" {...box({ display: 'flex', flexDirection: 'column', gap: SP.sm, marginTop: SP.sm }, 'sg-signin-ways')}>
           <OrDivider label={t('auth.oauth.divider')} />
           {showDiscord && (
             <OAuthButton
@@ -330,7 +380,7 @@ export default function AuthPanel({
         // Sign-in only, no OAuth providers enabled: the email sign-in link still
         // needs a home, so it gets its own full-width alternative under the
         // primary CTA.
-        <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm, marginTop: SP.sm }}>
+        <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.sm, marginTop: SP.sm }, 'sg-signin-ways')}>
           <OrDivider label={t('auth.oauth.divider')} />
           <AuthCTAButton variant="ghost" onClick={handleMagicLink} disabled={loading}>
             {t('auth.button.emailLink')}
@@ -339,7 +389,7 @@ export default function AuthPanel({
       )}
 
       {!isConfigured && (
-        <div style={{ textAlign: 'center', fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontStyle: 'italic' }}>
+        <div {...box({ textAlign: 'center', fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontStyle: 'italic' }, 'sg-help-line')}>
           {t('auth.localMode')}
         </div>
       )}

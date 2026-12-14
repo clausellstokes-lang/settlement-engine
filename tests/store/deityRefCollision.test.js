@@ -15,7 +15,7 @@
  *   3. The SAME authored deity keeps ONE identity within an account (shared niche).
  */
 
-import { describe, test, expect } from 'vitest';
+import { describe, test, expect, vi } from 'vitest';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 
@@ -25,6 +25,12 @@ import { createSettlementSlice } from '../../src/store/settlementSlice.js';
 import { deriveSystemState } from '../../src/domain/state/deriveSystemState.js';
 import { mintDeityRef, customRefIdFromItem } from '../../src/lib/customRegistry.js';
 import { deityIdOf } from '../../src/domain/worldPulse/pantheon.js';
+
+// These pins assign deities from the library, so the custom content page is opened for
+// this file by the shared helper (src/lib/underDevelopment.js); the closed answer is
+// pinned in tests/store/customContentDrawEntries.test.js.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['custom-content']));
 
 /** An authored homebrew deity, as the customContent `deities` bucket stores it. */
 const warFather = (localUid) => ({

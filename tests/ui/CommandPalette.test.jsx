@@ -8,6 +8,10 @@
  * owning settlement); and it TRAPS focus / closes on Escape via the shared trap.
  */
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
+// THE REALM DOOR (src/lib/underDevelopment.js) is opened for this file by the one helper
+// (tests/helpers/openDoors.js): it pins what the open Realm offers, every assertion held.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 import { render, cleanup, screen, fireEvent, waitFor } from '@testing-library/react';
 
 let mockState;
@@ -75,10 +79,10 @@ describe('CommandPalette — the jump bar', () => {
     expect(onClose).toHaveBeenCalled();
   });
 
-  it('shows the house-voice empty line when nothing matches', () => {
+  it('shows the empty line when nothing matches', () => {
     render(<CommandPalette onClose={() => {}} />);
     fireEvent.change(screen.getByRole('combobox'), { target: { value: 'zzzznowhere' } });
-    expect(screen.getByText(/Nothing by that name in this realm/)).toBeTruthy();
+    expect(screen.getByText(/No page, settlement or NPC by that name/)).toBeTruthy();
   });
 
   it('closes on Escape through the shared focus trap', () => {

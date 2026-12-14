@@ -697,6 +697,15 @@ describe('E10 voiceMechanics — a pattern is not prose (the declared pattern cl
     ].join('\n');
     expect(stringLiteralContents(src)).toEqual(['g', 'i', 'A sentence that shouts!', 'Hello there!']);
   });
+  it('the .jsx reader skips the same pattern argument; its JSX text, flags, holes and every other literal are read', () => {
+    const src = [
+      "const a = new RegExp(`(?<![\\\\p{L}])${esc(k)}(?![\\\\p{L}])`, 'giu');",
+      "const c = new RegExp('(?!' + 'x' + ')', 'i');",
+      "const e = new RegExp(`${pick('Hello there!')}`);",
+      "export const P = () => <b title=\"Stop!\">Halt!</b>;",
+    ].join('\n');
+    expect([...(extractJsxProseStrings(src) ?? [])].sort()).toEqual(['Halt!', 'Hello there!', 'Stop!', 'giu', 'i']);
+  });
   it('a declared const holds patterns in its own file only, and only that const', () => {
     const src = "const DASH = '\u2014';\nconst LOOK = { re: '(?<!x)y' };\nconst LINE = 'Halt!';";
     const planted = { 'src/planted.js': { DASH: 'a separator class', LOOK: 'a lookaround table' } };

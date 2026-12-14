@@ -115,7 +115,7 @@ describe('PricingPage — the five-band drift contract', () => {
     const charter = container.querySelector('#founder-charter-name').closest('section');
     expect(charter, 'the charter band did not render').toBeTruthy();
     expect(charter.textContent.match(/30 chairs/g) || [], 'the chair cap is stated more than once in the band').toHaveLength(1);
-    expect(charter.textContent.match(/all by invitation/g) || [], 'the invitation is stated more than once in the band').toHaveLength(1);
+    expect(charter.textContent.match(/by invitation/g) || [], 'the invitation is stated more than once in the band').toHaveLength(1);
     // anchored: the line above asserts this same rendered text CONTAINS the charter sustainability sentence, so the page is proven rendered
     expect(text).not.toContain(`$${TIERS.founder.priceCents / 100}`);
     // The failure policy renders verbatim (the verified-refund promise).

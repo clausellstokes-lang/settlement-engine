@@ -113,13 +113,12 @@ export default function ChairDrawer({ chair, onClose }) {
           <p style={covenantProseStyle}>{chair.bio}</p>
         ) : (
           <p style={{ ...covenantProseStyle, color: HALL.faint, fontStyle: 'italic' }}>
-            This founder has not written a line for their plate. The chair speaks for itself.
+            This founder has not written a line for their plate.
           </p>
         )}
 
         <p style={{ ...quietLineStyle(mobile), color: HALL.faint, marginTop: 'auto' }}>
-          A chair is held by one founder, permanently. Nothing on this plate is shown
-          without its holder&rsquo;s consent.
+          Nothing on this plate is shown without its holder&rsquo;s consent.
         </p>
       </div>
     </>

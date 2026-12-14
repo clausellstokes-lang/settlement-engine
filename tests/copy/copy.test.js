@@ -8,6 +8,7 @@
 
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { t, tx, en } from '../../src/copy/index.js';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -42,8 +43,9 @@ describe('t()', () => {
   });
 
   it('does not interpolate when no vars passed (preserves braces)', () => {
-    // footer.copyright = "© {year} SettlementForge"
-    expect(t('footer.copyright')).toBe('© {year} SettlementForge');
+    // footer.copyright = "© {year} SettlementForge." (RULED-1 row F: the mark reads
+    // "© 2026 SettlementForge. Simulated from constraints.")
+    expect(t('footer.copyright')).toBe('© {year} SettlementForge.');
   });
 });
 
@@ -115,13 +117,10 @@ describe('en map shape (drift guards)', () => {
 // toward AI framing on the settlement itself would break the funnel — these
 // tests catch it before it ships.
 describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
-  it('exposes hero.antiAi positioning line', () => {
-    const line = t('hero.antiAi');
-    expect(typeof line).toBe('string');
-    expect(line.length).toBeGreaterThan(20);
-    // Must contain the canonical phrase.
-    expect(line.toLowerCase()).toContain('simulated');
-    expect(line.toLowerCase()).toContain('not ai');
+  // RULE B (the owner's order of 2026-12-06; RULED-1 B3): nothing says "not AI". The unread
+  // `hero.antiAi` key was cut whole so that no later wiring brings the claim back.
+  it('carries no hero.antiAi key (the claim is omitted, rule B)', () => {
+    expectAbsentWithAnchor(Object.keys(en.hero), 'antiAi', 'title', 'en.hero copy block');
   });
 
   it('exposes pricing.antiAi positioning line', () => {
@@ -135,13 +134,18 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     const line = t('footer.antiAi');
     expect(typeof line).toBe('string');
     expect(line.toLowerCase()).toContain('simulated');
+    // RULED-1 row F (RULE B): the footer says how a town is made and nothing about AI.
+    expect(line).toBe('Simulated from constraints.');
+    expect(line).not.toMatch(/\bAI\b/i); // anchored: the toBe above pins this line whole
   });
 
-  it('hero subtitle uses "simulated in seconds" framing (not "generated")', () => {
-    // The headline subtitle is what the first-visitor reads. Keep the
-    // simulator framing front-and-center.
-    expect(t('hero.subtitle').toLowerCase()).toContain('simulated in seconds');
-    expect(t('hero.subtitle').toLowerCase()).not.toContain('generated in seconds');
+  it('hero subtitle is the ruled line: no wait, never "generated"', () => {
+    // The headline subtitle is what the first-visitor reads. Row L2 of the plain surface (the nineteenth chair,
+    // 2026-12-14) took "Simulated in seconds, exported in a click." out: a wait and benefit talk. The eyebrow above it
+    // keeps the simulator framing ("A simulator for Dungeon Masters", the owner's).
+    expect(t('hero.subtitle')).toBe('Every street, every power, every reason the settlement hasn’t collapsed yet.');
+    expect(t('hero.subtitle').toLowerCase()).not.toContain('generated in seconds'); // anchored: the toBe above pins the line whole
+    expect(t('hero.eyebrow').toLowerCase()).toContain('simulator');
   });
 
   it('credit-pack heading is "Narrative Credit Packs" (not "AI Credit Packs")', () => {
@@ -153,8 +157,8 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     expect(t('errors.aiUnavailable')).not.toMatch(/ai features/i);
   });
 
-  it('pipeline.quillLabel says "Narrative refinement", not "AI refinement"', () => {
-    expect(t('pipeline.quillLabel')).toBe('Narrative refinement');
+  it('pipeline.quillLabel says "Written with AI" (the AI disclosure, the nineteenth chair\'s row D4)', () => {
+    expect(t('pipeline.quillLabel')).toBe('Written with AI');
   });
 
   it('tier feature bullets do not say "Pay-per-use AI features"', () => {
@@ -177,12 +181,15 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
 describe('Tier 7.14 migration coverage', () => {
   it('exposes all account card labels', () => {
     expect(t('account.setDisplayName')).toBe('Set display name');
-    expect(t('account.subscriptionHeading')).toBe('Subscription & Credits');
-    expect(t('account.cardCurrentTier')).toBe('Current Tier');
-    expect(t('account.cardCredits')).toBe('Narrative Credits');
-    expect(t('account.cardSaves')).toBe('Saved Settlements');
-    expect(t('account.fullAccess')).toBe('Full Access');
-    expect(t('account.purchaseCreditsLabel')).toContain('Purchase Credits');
+    // Section g (2026-12-06): the heading said 'Subscription & Credits' under the
+    // section list's 'Subscription'; one name now (accountSubscriptionNameContract).
+    expect(t('account.subscriptionHeading')).toBe('Subscription');
+    // RULED-8 SB2 and SB9: sentence case; "Buy credits".
+    expect(t('account.cardCurrentTier')).toBe('Current tier');
+    expect(t('account.cardCredits')).toBe('Narrative credits');
+    expect(t('account.cardSaves')).toBe('Saved settlements');
+    expect(t('account.fullAccess')).toBe('Full access');
+    expect(t('account.purchaseCreditsLabel')).toBe('Buy credits');
   });
 
   it('exposes all gallery surface strings', () => {
@@ -221,14 +228,13 @@ describe('Tier 7.14 migration coverage', () => {
     expect(t('auth.button.differentEmail')).toBe('Use a different email');
     // Magic-link close + alternatives divider + modal title:
     expect(t('auth.magic.sent', { email: 'gm@example.com' })).toContain('gm@example.com');
-    expect(t('auth.oauth.divider')).toBe('or continue with');
+    expect(t('auth.oauth.divider')).toBe('or');
     expect(t('auth.modalTitle')).toBe('Welcome back');
     // Placeholders:
     expect(t('auth.placeholder.email')).toBe('Email address');
     expect(t('auth.placeholder.password')).toBe('Password');
-    // Subtitles + checkbox:
-    expect(t('auth.signinSubtitle')).toContain('Sign in to keep your work');
-    expect(t('auth.signupSubtitle', { tier: 'Wanderer' })).toContain('Wanderer');
+    // Subtitle + checkbox (the sign-in's own subtitle left with the plain surface's S2):
+    expect(t('auth.signupSubtitle', { tier: 'Wanderer' })).toBe('A free Wanderer account saves your work and opens every size.');
     expect(t('auth.rememberMe')).toBe('Remember me on this device');
     expect(t('auth.localMode')).toContain('local mode');
   });

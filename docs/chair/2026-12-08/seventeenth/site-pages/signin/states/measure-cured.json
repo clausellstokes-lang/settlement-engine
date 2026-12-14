@@ -1,0 +1,3126 @@
+{
+ "signin-rest 1440": {
+  "words": "SettlementForgeWelcome backSign in to save your work and forge every settlement size.Email addressPassword◎Remember me on this deviceSign inForgot password?orContinue with DiscordContinue with GoogleEmail me a sign-in linkNew here? Create an account",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "email",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Email address",
+    "placeholder": null,
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Password",
+    "placeholder": null,
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "checkbox",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Remember me on this device",
+    "placeholder": null,
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Sign in",
+    "placeholder": null,
+    "text": "Sign in",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Forgot password?",
+    "placeholder": null,
+    "text": "Forgot password?",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Continue with Discord",
+    "placeholder": null,
+    "text": "Continue with Discord",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Continue with Google",
+    "placeholder": null,
+    "text": "Continue with Google",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Email me a sign-in link",
+    "placeholder": null,
+    "text": "Email me a sign-in link",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Create an account",
+    "placeholder": null,
+    "text": "Create an account",
+    "href": "/register",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   },
+   {
+    "name": "input \"Email address\" #1",
+    "top": 293,
+    "bottom": 337,
+    "whole": true
+   },
+   {
+    "name": "input \"Password\" #2",
+    "top": 370,
+    "bottom": 414,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #3",
+    "top": 370,
+    "bottom": 414,
+    "whole": true
+   },
+   {
+    "name": "input \"Remember me on this device\" #4",
+    "top": 432,
+    "bottom": 456,
+    "whole": true
+   },
+   {
+    "name": "button \"Sign in\" #5",
+    "top": 474,
+    "bottom": 519,
+    "whole": true
+   },
+   {
+    "name": "button \"Forgot password?\" #6",
+    "top": 527,
+    "bottom": 572,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue with Discord\" #7",
+    "top": 609,
+    "bottom": 654,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue with Google\" #8",
+    "top": 662,
+    "bottom": 707,
+    "whole": true
+   },
+   {
+    "name": "button \"Email me a sign-in link\" #9",
+    "top": 715,
+    "bottom": 760,
+    "whole": true
+   },
+   {
+    "name": "a \"Create an account\" #10",
+    "top": 778,
+    "bottom": 800,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   865
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[email] \"\"",
+   "input[password] \"\"",
+   "button[button] \"Show password\"",
+   "input[checkbox] \"Remember me on this device\"",
+   "button[button] \"Sign in\"",
+   "button[button] \"Forgot password?\"",
+   "button[button] \"Continue with Discord\"",
+   "button[button] \"Continue with Google\"",
+   "button[button] \"Email me a sign-in link\"",
+   "a \"Create an account\""
+  ],
+  "reached": true
+ },
+ "signin-rest 390": {
+  "words": "SettlementForgeWelcome backSign in to save your work and forge every settlement size.Email addressPassword◎Remember me on this deviceSign inForgot password?orContinue with DiscordContinue with GoogleEmail me a sign-in linkNew here? Create an account",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "email",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Email address",
+    "placeholder": null,
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Password",
+    "placeholder": null,
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "checkbox",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Remember me on this device",
+    "placeholder": null,
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Sign in",
+    "placeholder": null,
+    "text": "Sign in",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Forgot password?",
+    "placeholder": null,
+    "text": "Forgot password?",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Continue with Discord",
+    "placeholder": null,
+    "text": "Continue with Discord",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Continue with Google",
+    "placeholder": null,
+    "text": "Continue with Google",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Email me a sign-in link",
+    "placeholder": null,
+    "text": "Email me a sign-in link",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Create an account",
+    "placeholder": null,
+    "text": "Create an account",
+    "href": "/register",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   },
+   {
+    "name": "input \"Email address\" #1",
+    "top": 315,
+    "bottom": 359,
+    "whole": true
+   },
+   {
+    "name": "input \"Password\" #2",
+    "top": 392,
+    "bottom": 436,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #3",
+    "top": 392,
+    "bottom": 436,
+    "whole": true
+   },
+   {
+    "name": "input \"Remember me on this device\" #4",
+    "top": 454,
+    "bottom": 478,
+    "whole": true
+   },
+   {
+    "name": "button \"Sign in\" #5",
+    "top": 496,
+    "bottom": 541,
+    "whole": true
+   },
+   {
+    "name": "button \"Forgot password?\" #6",
+    "top": 549,
+    "bottom": 594,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue with Discord\" #7",
+    "top": 628,
+    "bottom": 673,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue with Google\" #8",
+    "top": 681,
+    "bottom": 726,
+    "whole": true
+   },
+   {
+    "name": "button \"Email me a sign-in link\" #9",
+    "top": 734,
+    "bottom": 779,
+    "whole": true
+   },
+   {
+    "name": "a \"Create an account\" #10",
+    "top": 797,
+    "bottom": 819,
+    "whole": false
+   }
+  ],
+  "off": [],
+  "small": [
+   "12px \"or\""
+  ],
+  "minSize": 12,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   868
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[email] \"\"",
+   "input[password] \"\"",
+   "button[button] \"Show password\"",
+   "input[checkbox] \"Remember me on this device\"",
+   "button[button] \"Sign in\"",
+   "button[button] \"Forgot password?\"",
+   "button[button] \"Continue with Discord\"",
+   "button[button] \"Continue with Google\"",
+   "button[button] \"Email me a sign-in link\"",
+   "a \"Create an account\""
+  ],
+  "reached": true
+ },
+ "register-rest 1440": {
+  "words": "SettlementForgeCreate your accountCreate a free Wanderer account to save your work and reach every settlement size.Email addressPassword◎Confirm password◎Create accountAlready have an account? Sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "email",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Email address",
+    "placeholder": null,
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Password",
+    "placeholder": null,
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Confirm password",
+    "placeholder": null,
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Create account",
+    "placeholder": null,
+    "text": "Create account",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Sign in",
+    "placeholder": null,
+    "text": "Sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   },
+   {
+    "name": "input \"Email address\" #1",
+    "top": 293,
+    "bottom": 337,
+    "whole": true
+   },
+   {
+    "name": "input \"Password\" #2",
+    "top": 370,
+    "bottom": 414,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #3",
+    "top": 370,
+    "bottom": 414,
+    "whole": true
+   },
+   {
+    "name": "input \"Confirm password\" #4",
+    "top": 447,
+    "bottom": 491,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #5",
+    "top": 447,
+    "bottom": 491,
+    "whole": true
+   },
+   {
+    "name": "button \"Create account\" #6",
+    "top": 499,
+    "bottom": 544,
+    "whole": true
+   },
+   {
+    "name": "a \"Sign in\" #7",
+    "top": 562,
+    "bottom": 584,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   649
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[email] \"\"",
+   "input[password] \"\"",
+   "button[button] \"Show password\"",
+   "input[password] \"\"",
+   "button[button] \"Show password\"",
+   "button[button] \"Create account\"",
+   "a \"Sign in\""
+  ],
+  "reached": true
+ },
+ "register-rest 390": {
+  "words": "SettlementForgeCreate your accountCreate a free Wanderer account to save your work and reach every settlement size.Email addressPassword◎Confirm password◎Create accountAlready have an account? Sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "email",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Email address",
+    "placeholder": null,
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Password",
+    "placeholder": null,
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Confirm password",
+    "placeholder": null,
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Create account",
+    "placeholder": null,
+    "text": "Create account",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Sign in",
+    "placeholder": null,
+    "text": "Sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   },
+   {
+    "name": "input \"Email address\" #1",
+    "top": 315,
+    "bottom": 359,
+    "whole": true
+   },
+   {
+    "name": "input \"Password\" #2",
+    "top": 392,
+    "bottom": 436,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #3",
+    "top": 392,
+    "bottom": 436,
+    "whole": true
+   },
+   {
+    "name": "input \"Confirm password\" #4",
+    "top": 469,
+    "bottom": 513,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #5",
+    "top": 469,
+    "bottom": 513,
+    "whole": true
+   },
+   {
+    "name": "button \"Create account\" #6",
+    "top": 521,
+    "bottom": 566,
+    "whole": true
+   },
+   {
+    "name": "a \"Sign in\" #7",
+    "top": 584,
+    "bottom": 606,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   655
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[email] \"\"",
+   "input[password] \"\"",
+   "button[button] \"Show password\"",
+   "input[password] \"\"",
+   "button[button] \"Show password\"",
+   "button[button] \"Create account\"",
+   "a \"Sign in\""
+  ],
+  "reached": true
+ },
+ "reset-email 1440": {
+  "words": "SettlementForgeReset your passwordWe will email you a reset link to set a new password.Enter your email address. If it has an account with a security question set, we will ask you that question to confirm it is you.ContinueBack to sign inRemembered it? Back to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "email",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Email address",
+    "placeholder": "Email address",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Continue",
+    "placeholder": null,
+    "text": "Continue",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   },
+   {
+    "name": "input \"Email address\" #1",
+    "top": 321,
+    "bottom": 365,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue\" #2",
+    "top": 373,
+    "bottom": 418,
+    "whole": true
+   },
+   {
+    "name": "button \"Back to sign in\" #3",
+    "top": 426,
+    "bottom": 471,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #4",
+    "top": 489,
+    "bottom": 511,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   576
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[email] \"Email address\"",
+   "button[button] \"Continue\"",
+   "button[button] \"Back to sign in\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "reset-email 390": {
+  "words": "SettlementForgeReset your passwordWe will email you a reset link to set a new password.Enter your email address. If it has an account with a security question set, we will ask you that question to confirm it is you.ContinueBack to sign inRemembered it? Back to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "email",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Email address",
+    "placeholder": "Email address",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Continue",
+    "placeholder": null,
+    "text": "Continue",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   },
+   {
+    "name": "input \"Email address\" #1",
+    "top": 370,
+    "bottom": 414,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue\" #2",
+    "top": 422,
+    "bottom": 467,
+    "whole": true
+   },
+   {
+    "name": "button \"Back to sign in\" #3",
+    "top": 475,
+    "bottom": 520,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #4",
+    "top": 538,
+    "bottom": 560,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   609
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[email] \"Email address\"",
+   "button[button] \"Continue\"",
+   "button[button] \"Back to sign in\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "verify-expired 1440": {
+  "words": "SettlementForgeVerify your emailThis confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a new link.Go to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Go to sign in",
+    "placeholder": null,
+    "text": "Go to sign in",
+    "href": null,
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   },
+   {
+    "name": "button \"Go to sign in\" #1",
+    "top": 279,
+    "bottom": 324,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   388
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "button[button] \"Go to sign in\""
+  ],
+  "reached": true
+ },
+ "verify-expired 390": {
+  "words": "SettlementForgeVerify your emailThis confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a new link.Go to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Go to sign in",
+    "placeholder": null,
+    "text": "Go to sign in",
+    "href": null,
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   },
+   {
+    "name": "button \"Go to sign in\" #1",
+    "top": 325,
+    "bottom": 370,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   418
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "button[button] \"Go to sign in\""
+  ],
+  "reached": true
+ },
+ "confirm-failed 1440": {
+  "words": "SettlementForgeVerify your emailWe could not confirm this link. It may have expired. Return to sign in and request a new one.Go to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Go to sign in",
+    "placeholder": null,
+    "text": "Go to sign in",
+    "href": null,
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   },
+   {
+    "name": "button \"Go to sign in\" #1",
+    "top": 279,
+    "bottom": 324,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   388
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "button[button] \"Go to sign in\""
+  ],
+  "reached": true
+ },
+ "confirm-failed 390": {
+  "words": "SettlementForgeVerify your emailWe could not confirm this link. It may have expired. Return to sign in and request a new one.Go to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Go to sign in",
+    "placeholder": null,
+    "text": "Go to sign in",
+    "href": null,
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   },
+   {
+    "name": "button \"Go to sign in\" #1",
+    "top": 325,
+    "bottom": 370,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   418
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "button[button] \"Go to sign in\""
+  ],
+  "reached": true
+ },
+ "reset-question 1440": {
+  "words": "SettlementForgeReset your passwordWe will email you a reset link to set a new password.Answer your security question to confirm this account is yours.What was the name of the first street you lived on?Verify answerStart over with a different emailRemembered it? Back to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "text",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Your answer",
+    "placeholder": "Your answer",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Verify answer",
+    "placeholder": null,
+    "text": "Verify answer",
+    "href": null,
+    "disabled": true
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Start over with a different email",
+    "placeholder": null,
+    "text": "Start over with a different email",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   },
+   {
+    "name": "input \"Your answer\" #1",
+    "top": 329,
+    "bottom": 373,
+    "whole": true
+   },
+   {
+    "name": "button \"Verify answer\" #2",
+    "top": 381,
+    "bottom": 426,
+    "whole": true
+   },
+   {
+    "name": "button \"Start over with a different email\" #3",
+    "top": 434,
+    "bottom": 479,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #4",
+    "top": 497,
+    "bottom": 519,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   584
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[text] \"Your answer\"",
+   "button[button] \"Start over with a different email\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "reset-question 390": {
+  "words": "SettlementForgeReset your passwordWe will email you a reset link to set a new password.Answer your security question to confirm this account is yours.What was the name of the first street you lived on?Verify answerStart over with a different emailRemembered it? Back to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "text",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Your answer",
+    "placeholder": "Your answer",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Verify answer",
+    "placeholder": null,
+    "text": "Verify answer",
+    "href": null,
+    "disabled": true
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Start over with a different email",
+    "placeholder": null,
+    "text": "Start over with a different email",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   },
+   {
+    "name": "input \"Your answer\" #1",
+    "top": 402,
+    "bottom": 446,
+    "whole": true
+   },
+   {
+    "name": "button \"Verify answer\" #2",
+    "top": 454,
+    "bottom": 499,
+    "whole": true
+   },
+   {
+    "name": "button \"Start over with a different email\" #3",
+    "top": 507,
+    "bottom": 552,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #4",
+    "top": 570,
+    "bottom": 592,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   641
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[text] \"Your answer\"",
+   "button[button] \"Start over with a different email\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "reset-wrong 1440": {
+  "words": "SettlementForgeReset your passwordWe will email you a reset link to set a new password.Answer your security question to confirm this account is yours.That answer did not match. Check it and try again.What was the name of the first street you lived on?Verify answerStart over with a different emailRemembered it? Back to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "text",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Your answer",
+    "placeholder": "Your answer",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Verify answer",
+    "placeholder": null,
+    "text": "Verify answer",
+    "href": null,
+    "disabled": true
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Start over with a different email",
+    "placeholder": null,
+    "text": "Start over with a different email",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   },
+   {
+    "name": "input \"Your answer\" #1",
+    "top": 378,
+    "bottom": 422,
+    "whole": true
+   },
+   {
+    "name": "button \"Verify answer\" #2",
+    "top": 430,
+    "bottom": 475,
+    "whole": true
+   },
+   {
+    "name": "button \"Start over with a different email\" #3",
+    "top": 483,
+    "bottom": 528,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #4",
+    "top": 546,
+    "bottom": 568,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   633
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[text] \"Your answer\"",
+   "button[button] \"Start over with a different email\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "reset-wrong 390": {
+  "words": "SettlementForgeReset your passwordWe will email you a reset link to set a new password.Answer your security question to confirm this account is yours.That answer did not match. Check it and try again.What was the name of the first street you lived on?Verify answerStart over with a different emailRemembered it? Back to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "text",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Your answer",
+    "placeholder": "Your answer",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Verify answer",
+    "placeholder": null,
+    "text": "Verify answer",
+    "href": null,
+    "disabled": true
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Start over with a different email",
+    "placeholder": null,
+    "text": "Start over with a different email",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   },
+   {
+    "name": "input \"Your answer\" #1",
+    "top": 475,
+    "bottom": 519,
+    "whole": true
+   },
+   {
+    "name": "button \"Verify answer\" #2",
+    "top": 527,
+    "bottom": 572,
+    "whole": true
+   },
+   {
+    "name": "button \"Start over with a different email\" #3",
+    "top": 580,
+    "bottom": 625,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #4",
+    "top": 643,
+    "bottom": 665,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   714
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[text] \"Your answer\"",
+   "button[button] \"Start over with a different email\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "reset-sent 1440": {
+  "words": "SettlementForgeReset your passwordWe will email you a reset link to set a new password.That matched. Check your email for a link to set a new password.Back to sign inRemembered it? Back to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   },
+   {
+    "name": "button \"Back to sign in\" #1",
+    "top": 314,
+    "bottom": 359,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #2",
+    "top": 377,
+    "bottom": 399,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   464
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "button[button] \"Back to sign in\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "reset-sent 390": {
+  "words": "SettlementForgeReset your passwordWe will email you a reset link to set a new password.That matched. Check your email for a link to set a new password.Back to sign inRemembered it? Back to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   },
+   {
+    "name": "button \"Back to sign in\" #1",
+    "top": 363,
+    "bottom": 408,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #2",
+    "top": 426,
+    "bottom": 448,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   497
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "button[button] \"Back to sign in\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "setnew-nolink 1440": {
+  "words": "SettlementForgeSet a new passwordThis page completes a password reset. Open it from the link in your reset email, or request a new link below.Send a reset linkBack to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Send a reset link",
+    "placeholder": null,
+    "text": "Send a reset link",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   },
+   {
+    "name": "button \"Send a reset link\" #1",
+    "top": 262,
+    "bottom": 307,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #2",
+    "top": 325,
+    "bottom": 347,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   412
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "button[button] \"Send a reset link\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "setnew-nolink 390": {
+  "words": "SettlementForgeSet a new passwordThis page completes a password reset. Open it from the link in your reset email, or request a new link below.Send a reset linkBack to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Send a reset link",
+    "placeholder": null,
+    "text": "Send a reset link",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   },
+   {
+    "name": "button \"Send a reset link\" #1",
+    "top": 308,
+    "bottom": 353,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #2",
+    "top": 371,
+    "bottom": 393,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   442
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "button[button] \"Send a reset link\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "setnew-form 1440": {
+  "words": "SettlementForgeSet a new passwordChoose a new password for your account. You are signed in through your reset link.◎◎Set new passwordBack to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "New password",
+    "placeholder": "New password",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Confirm new password",
+    "placeholder": "Confirm new password",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Set new password",
+    "placeholder": null,
+    "text": "Set new password",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   },
+   {
+    "name": "input \"New password\" #1",
+    "top": 268,
+    "bottom": 312,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #2",
+    "top": 268,
+    "bottom": 312,
+    "whole": true
+   },
+   {
+    "name": "input \"Confirm new password\" #3",
+    "top": 320,
+    "bottom": 364,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #4",
+    "top": 320,
+    "bottom": 364,
+    "whole": true
+   },
+   {
+    "name": "button \"Set new password\" #5",
+    "top": 372,
+    "bottom": 417,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #6",
+    "top": 435,
+    "bottom": 457,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   522
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[password] \"New password\"",
+   "button[button] \"Show password\"",
+   "input[password] \"Confirm new password\"",
+   "button[button] \"Show password\"",
+   "button[button] \"Set new password\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "setnew-form 390": {
+  "words": "SettlementForgeSet a new passwordChoose a new password for your account. You are signed in through your reset link.◎◎Set new passwordBack to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "New password",
+    "placeholder": "New password",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Confirm new password",
+    "placeholder": "Confirm new password",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Set new password",
+    "placeholder": null,
+    "text": "Set new password",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   },
+   {
+    "name": "input \"New password\" #1",
+    "top": 290,
+    "bottom": 334,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #2",
+    "top": 290,
+    "bottom": 334,
+    "whole": true
+   },
+   {
+    "name": "input \"Confirm new password\" #3",
+    "top": 342,
+    "bottom": 386,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #4",
+    "top": 342,
+    "bottom": 386,
+    "whole": true
+   },
+   {
+    "name": "button \"Set new password\" #5",
+    "top": 394,
+    "bottom": 439,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #6",
+    "top": 457,
+    "bottom": 479,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   528
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[password] \"New password\"",
+   "button[button] \"Show password\"",
+   "input[password] \"Confirm new password\"",
+   "button[button] \"Show password\"",
+   "button[button] \"Set new password\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "setnew-success 1440": {
+  "reached": false
+ },
+ "setnew-success 390": {
+  "reached": false
+ },
+ "setnew-working 1440": {
+  "words": "SettlementForgeSet a new passwordChoose a new password for your account. You are signed in through your reset link.◎◎Working...Back to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "New password",
+    "placeholder": "New password",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Confirm new password",
+    "placeholder": "Confirm new password",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Working...",
+    "placeholder": null,
+    "text": "Working...",
+    "href": null,
+    "disabled": true
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   },
+   {
+    "name": "input \"New password\" #1",
+    "top": 268,
+    "bottom": 312,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #2",
+    "top": 268,
+    "bottom": 312,
+    "whole": true
+   },
+   {
+    "name": "input \"Confirm new password\" #3",
+    "top": 320,
+    "bottom": 364,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #4",
+    "top": 320,
+    "bottom": 364,
+    "whole": true
+   },
+   {
+    "name": "button \"Working...\" #5",
+    "top": 372,
+    "bottom": 417,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #6",
+    "top": 435,
+    "bottom": 457,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   522
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[password] \"New password\"",
+   "button[button] \"Show password\"",
+   "input[password] \"Confirm new password\"",
+   "button[button] \"Show password\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "setnew-working 390": {
+  "words": "SettlementForgeSet a new passwordChoose a new password for your account. You are signed in through your reset link.◎◎Working...Back to sign in",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "New password",
+    "placeholder": "New password",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "input",
+    "type": "password",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Confirm new password",
+    "placeholder": "Confirm new password",
+    "text": null,
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Show password",
+    "placeholder": null,
+    "text": "◎",
+    "href": null,
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Working...",
+    "placeholder": null,
+    "text": "Working...",
+    "href": null,
+    "disabled": true
+   },
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Back to sign in",
+    "placeholder": null,
+    "text": "Back to sign in",
+    "href": "/signin",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   },
+   {
+    "name": "input \"New password\" #1",
+    "top": 290,
+    "bottom": 334,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #2",
+    "top": 290,
+    "bottom": 334,
+    "whole": true
+   },
+   {
+    "name": "input \"Confirm new password\" #3",
+    "top": 342,
+    "bottom": 386,
+    "whole": true
+   },
+   {
+    "name": "button \"Show password\" #4",
+    "top": 342,
+    "bottom": 386,
+    "whole": true
+   },
+   {
+    "name": "button \"Working...\" #5",
+    "top": 394,
+    "bottom": 439,
+    "whole": true
+   },
+   {
+    "name": "a \"Back to sign in\" #6",
+    "top": 457,
+    "bottom": 479,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   528
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "input[password] \"New password\"",
+   "button[button] \"Show password\"",
+   "input[password] \"Confirm new password\"",
+   "button[button] \"Show password\"",
+   "a \"Back to sign in\""
+  ],
+  "reached": true
+ },
+ "verify-confirming 1440": {
+  "words": "SettlementForgeVerify your emailConfirming your email…",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   294
+  ],
+  "focus": [
+   "a \"SettlementForge home\""
+  ],
+  "reached": true
+ },
+ "verify-confirming 390": {
+  "words": "SettlementForgeVerify your emailConfirming your email…",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   300
+  ],
+  "focus": [
+   "a \"SettlementForge home\""
+  ],
+  "reached": true
+ },
+ "verify-confirmed 1440": {
+  "words": "SettlementForgeVerify your emailYour email is confirmed. Taking you to your settlements…Continue",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Continue",
+    "placeholder": null,
+    "text": "Continue",
+    "href": null,
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue\" #1",
+    "top": 255,
+    "bottom": 300,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   364
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "button[button] \"Continue\""
+  ],
+  "reached": true
+ },
+ "verify-confirmed 390": {
+  "words": "SettlementForgeVerify your emailYour email is confirmed. Taking you to your settlements…Continue",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Continue",
+    "placeholder": null,
+    "text": "Continue",
+    "href": null,
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   },
+   {
+    "name": "button \"Continue\" #1",
+    "top": 301,
+    "bottom": 346,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   394
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "button[button] \"Continue\""
+  ],
+  "reached": true
+ },
+ "confirm-confirming 1440": {
+  "words": "SettlementForgeVerify your emailConfirming…",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   294
+  ],
+  "focus": [
+   "a \"SettlementForge home\""
+  ],
+  "reached": true
+ },
+ "confirm-confirming 390": {
+  "words": "SettlementForgeVerify your emailConfirming…",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   300
+  ],
+  "focus": [
+   "a \"SettlementForge home\""
+  ],
+  "reached": true
+ },
+ "confirm-confirmed 1440": {
+  "words": "SettlementForgeEmail confirmedYour email is confirmed. You can close this tab. Your original window is signing you in.Close this tabIf this tab does not close, you can close it yourself.",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Close this tab",
+    "placeholder": null,
+    "text": "Close this tab",
+    "href": null,
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 132,
+    "bottom": 150,
+    "whole": true
+   },
+   {
+    "name": "button \"Close this tab\" #1",
+    "top": 279,
+    "bottom": 324,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   41,
+   849
+  ],
+  "frame": [
+   434,
+   1006,
+   131,
+   417
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "button[button] \"Close this tab\""
+  ],
+  "reached": true
+ },
+ "confirm-confirmed 390": {
+  "words": "SettlementForgeEmail confirmedYour email is confirmed. You can close this tab. Your original window is signing you in.Close this tabIf this tab does not close, you can close it yourself.",
+  "fields": [
+   {
+    "tag": "a",
+    "type": null,
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "SettlementForge home",
+    "placeholder": null,
+    "text": "SettlementForge",
+    "href": "/create",
+    "disabled": null
+   },
+   {
+    "tag": "button",
+    "type": "button",
+    "name": null,
+    "autocomplete": null,
+    "required": null,
+    "accName": "Close this tab",
+    "placeholder": null,
+    "text": "Close this tab",
+    "href": null,
+    "disabled": null
+   }
+  ],
+  "first": [
+   {
+    "name": "a \"SettlementForge home\" #0",
+    "top": 158,
+    "bottom": 176,
+    "whole": true
+   },
+   {
+    "name": "button \"Close this tab\" #1",
+    "top": 301,
+    "bottom": 346,
+    "whole": true
+   }
+  ],
+  "off": [],
+  "small": [],
+  "minSize": 14,
+  "visible": [
+   23,
+   799
+  ],
+  "frame": [
+   0,
+   390,
+   145,
+   422
+  ],
+  "focus": [
+   "a \"SettlementForge home\"",
+   "button[button] \"Close this tab\""
+  ],
+  "reached": true
+ }
+}

@@ -17,12 +17,12 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Zap } from 'lucide-react';
 import { useStore } from '../../store/index.js'; import { withoutNamesHeld } from '../../domain/powerNameHeld.js'; // 124e-10 (3)
-import { customContentForActiveContext } from '../../store/activeCustomContentContext.js';
+import { customContentForActiveContext } from '../../store/activeCustomContentContext.js'; import { customContentMayDraw } from '../../lib/customContentDraw.js';
 import { AFFORDANCE_MANIFEST, authorableVerbs, criminalOrgOptions, vetoProse } from '../../domain/events/affordanceManifest.js';
 import { eventStalenessKey } from '../../domain/events/stalenessKey.js';
 // registryFull = registry + composer prose (description/targetPrompt) — see
 // registryProse.js; registry.js alone carries only the eager pipeline fields.
-import { EVENT_REGISTRY } from '../../domain/events/registryFull.js';
+import { EVENT_REGISTRY, actionLabel } from '../../domain/events/registryFull.js';
 import { rolesForInstitution, importanceForRole } from '../../domain/roles/roleCatalog.js';
 import { factionCompendium } from '../../domain/factions/factionCatalog.js';
 import { buildInstitutionCatalog } from '../../domain/institutions/institutionCatalog.js';
@@ -87,7 +87,7 @@ export default function EventComposer({ onLink = null }) {
   // Boolean selector — the narrative blobs are large and we only need "is
   // there one". Nothing can go stale on a raw (never-narrated) save.
   const narrated = useStore(s => !!(s.aiSettlement || s.aiDailyLife));
-  const customContent = useStore(customContentForActiveContext);
+  const customContent = useStore(customContentForActiveContext); const library = customContentMayDraw() ? customContent : null; // custom content page closed (lib/customContentDraw.js): no library offer; the town's own stay targets
   // Faith seam — premium custom-content entitlement gates the deity field; the
   // pricing-moment seam opens the purchase modal for a free/anon upsell.
   const canUseCustom = useStore(s => (typeof s.canUseCustomContent === 'function' ? s.canUseCustomContent() : false));
@@ -167,8 +167,8 @@ export default function EventComposer({ onLink = null }) {
   // from the full institutional catalog + the user's Compendium, minus what's
   // already here; factions from the descriptor database, grouped + filtered.
   const institutionCatalogItems = useMemo(
-    () => buildInstitutionCatalog(settlement?.institutions || [], customContent?.institutions || []),
-    [settlement?.institutions, customContent?.institutions],
+    () => buildInstitutionCatalog(settlement?.institutions || [], library?.institutions || []),
+    [settlement?.institutions, library?.institutions],
   );
   const institutionCategories = useMemo(
     () => [...new Set(institutionCatalogItems.map(i => i.category).filter(Boolean))].sort(),
@@ -176,14 +176,14 @@ export default function EventComposer({ onLink = null }) {
   );
   // Factions: descriptor database + the user's Compendium factions ('Custom'
   // group) — the merge FactionEventBanner's arrives-through-an-event copy sells.
-  const aiCopy = useStore(s => s.aiSettlement); const aiDaily = useStore(s => s.aiDailyLife); const factionGroups = useMemo(() => withoutNamesHeld(factionCompendium(settlement, customContent?.factions || []), settlement, { aiSettlement: aiCopy, aiDailyLife: aiDaily }), [settlement, customContent?.factions, aiCopy, aiDaily]); // 124e-10 (3), 124e-19 (1): no name the door refuses (the copy is the town's text)
+  const aiCopy = useStore(s => s.aiSettlement); const aiDaily = useStore(s => s.aiDailyLife); const factionGroups = useMemo(() => withoutNamesHeld(factionCompendium(settlement, library?.factions || []), settlement, { aiSettlement: aiCopy, aiDailyLife: aiDaily }), [settlement, library?.factions, aiCopy, aiDaily]); // 124e-10 (3), 124e-19 (1): no name the door refuses (the copy is the town's text)
   // APPLY_STRESSOR — the FULL stressor vocabulary: generation types +
   // campaign-only types (rebellion, market shock, criminal corridor, magical
   // instability, coup d'état) + the user's custom stressors, deduped.
   const stressorPickerItems = useMemo(() => buildStressorPickerItems(
     settlement?.stressors || settlement?.stress || settlement?.stresses || [],
-    customContent?.stressors || [],
-  ), [settlement?.stressors, settlement?.stress, settlement?.stresses, customContent?.stressors]);
+    library?.stressors || [],
+  ), [settlement?.stressors, settlement?.stress, settlement?.stresses, library?.stressors]);
   // CHANGE_RULING_POWER — the manifest's seat gate (wraps governingFactionOf;
   // the same targets transferRulingPower will accept — same-function law).
   const rulingPowerOptions = useMemo(
@@ -356,7 +356,7 @@ export default function EventComposer({ onLink = null }) {
       stressorPick, stressorSeverity, powerCause, reliefMagnitude,
       tradeDirection, tradeEntrepot, swapWithNpcId,
       tierDirection: clampTierDirection(settlement, tierDirection),
-      customContent, deityRef, deityMode, cultRemoveRef,
+      customContent: library, deityRef, deityMode, cultRemoveRef,
       isWarStressor, isInfiltrationStressor, instigatorNeighbour, instigatorRelationship, tradeTarget,
       partyCaused, description,
     });
@@ -426,7 +426,7 @@ export default function EventComposer({ onLink = null }) {
     // settlement only QUEUED the event (entry.queued) — nothing changed yet,
     // so the narrative isn't stale until the next World Pulse resolves it.
     if (entry && !entry.queued && narrated) {
-      setStaleNotice({ label: EVENT_REGISTRY[evType]?.label || evType });
+      setStaleNotice({ label: actionLabel(evType) });
     }
   }
 
@@ -610,7 +610,7 @@ export default function EventComposer({ onLink = null }) {
             importance === 'pillar' ? 'Death creates major consequences' :
             importance === 'key'    ? 'Meaningful effect on linked entity' :
             importance === 'notable'? 'Small modifier on linked entity'   :
-                                      'Flavor only. No engine effect'
+                                      'Flavor only'
           }>
             <select value={importance} onChange={e => setImportance(e.target.value)} style={selectStyle(mobile)}>
               <option value="minor">Minor</option>

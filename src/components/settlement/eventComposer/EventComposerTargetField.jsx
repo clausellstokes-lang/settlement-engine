@@ -23,6 +23,7 @@ import {
 } from './EventComposerConstants.js';
 import useIsMobile from '../../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../../design/proseScale.js';
+import { customContentMayDraw } from '../../../lib/customContentDraw.js';
 
 export function EventComposerTargetField({
   type, target, setTarget, setDesc, spec, settlement,
@@ -39,6 +40,9 @@ export function EventComposerTargetField({
   // same way. Both set the event target to the chosen name — no free
   // typing of names the engine already knows.
   const mobile = useIsMobile();
+  // While the custom content page is closed (lib/customContentDraw.js) nothing here
+  // sells a custom target: the words and the filter that name one are withheld.
+  const mayDraw = customContentMayDraw();
   if (type === 'ADD_INSTITUTION') {
     return (
       <Field label="Institution" hint={target ? `Adding: ${target}` : 'Pick from the catalog'}>
@@ -61,7 +65,7 @@ export function EventComposerTargetField({
   }
   if (type === 'APPLY_STRESSOR') {
     return (
-      <Field label="Stressor" hint={target ? `Applying: ${stressorPick?.name || target}` : 'Pick from the full catalog (incl. custom)'}>
+      <Field label="Stressor" hint={target ? `Applying: ${stressorPick?.name || target}` : (mayDraw ? 'Pick from the full catalog (incl. custom)' : 'Pick from the full catalog')}>
         {target && (
           <div style={pickedChipStyle(mobile)}>
             <span>{stressorPick?.name || target}</span>
@@ -73,7 +77,7 @@ export function EventComposerTargetField({
           items={stressorPickerItems}
           onAdd={(item) => { setTarget(item.key); setStressorPick(item); }}
           placeholder="Search stressors..."
-          categoryFilters={['Settlement', 'Campaign', 'Custom']}
+          categoryFilters={mayDraw ? ['Settlement', 'Campaign', 'Custom'] : ['Settlement', 'Campaign']}
           triggerLabel={target ? 'Pick a different stressor' : undefined}
         />
       </Field>
@@ -120,7 +124,9 @@ export function EventComposerTargetField({
         </select>
         {factionGroups.length === 0 && (
           <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontStyle: 'italic', color: MUTED, opacity: 0.8 }}>
-            Every catalogued power is already present. Author a new one in your Compendium and it appears here.
+            {mayDraw
+              ? 'Every catalogued power is already present. Author a new one in your Compendium and it appears here.'
+              : 'Every catalogued power is already present.'}
           </span>
         )}
       </Field>

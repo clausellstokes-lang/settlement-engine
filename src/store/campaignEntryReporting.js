@@ -10,8 +10,8 @@ export const CAMPAIGN_REPORTING_LEASE = Symbol.for(
   'settlementforge.campaignReportingLease',
 );
 
-const SYNC_FAILURE_MESSAGE = 'Some changes could not be saved to the cloud. '
-  + 'They are applied locally but may not persist: check your connection, then reload to confirm.';
+const SYNC_FAILURE_MESSAGE = 'Some changes could not be saved to your account. '
+  + 'Check your connection, then press Retry.';
 
 /** Clear owner-scoped warning/status together at an account boundary. */
 export function clearCampaignOwnerReporting(state, nextOwnerId) {

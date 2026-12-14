@@ -89,7 +89,7 @@ export function dimensionLinesShown(key, dim, settlement) {
   const outDrivers = drivers.flatMap((d) => (DIVERSIFIED.test(d) ? (shown >= 5 ? [diversifiedExportsLine(shown)] : []) : [d]));
   const outRisks = risks.filter((r) => r !== SINGLE_EXPORT_RISK);
   if (shown === 1) {
-    const slot = outRisks.findIndex((r) => /^\d+ impaired institutions?$/.test(r));
+    const slot = outRisks.findIndex((r) => /^\d+ hampered institutions?$/.test(r));
     outRisks.splice(slot < 0 ? outRisks.length : slot, 0, SINGLE_EXPORT_RISK);
   }
   return { drivers: outDrivers, risks: outRisks };

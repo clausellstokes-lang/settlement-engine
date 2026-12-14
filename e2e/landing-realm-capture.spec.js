@@ -51,6 +51,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { expect, test } from '@playwright/test';
+import { DOOR, openDoors } from './support/openDoors.js';
 import { advanceRegion, buildRegion, committedProvenance } from '../scripts/generate-landing-fixture.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -162,6 +163,9 @@ test('the landing realm map is captured from the running Realm view', async ({ p
     } catch { /* a blocked storage leaves the realm empty and the arms below say so */ }
   }, { campaigns: [campaign], saves: memberSaves });
 
+  // The Realm stands behind its door (src/lib/underDevelopment.js): the capture opens that one
+  // door for its own page, on the dev server only (e2e/support/openDoors.js).
+  await openDoors(page, [DOOR.REALM]);
   await page.goto('/realm');
   await page.waitForFunction(() => !document.querySelector('[data-sf-route-loading]'));
 
@@ -291,7 +295,7 @@ test('the landing realm map is captured from the running Realm view', async ({ p
     bytes,
     tip,
     capturedAt: new Date().toISOString().slice(0, 10),
-    note: 'Not AI art and not a drawing: a screenshot of the product rendering its own realm. Re-cut with `node scripts/capture-landing-realm.mjs`.',
+    note: 'A screenshot of the product rendering its own realm. Re-cut with `node scripts/capture-landing-realm.mjs`.',
   }, null, 2)}\n`);
 
   // Reported rather than asserted at a hard ceiling: the target is 400 kB and the

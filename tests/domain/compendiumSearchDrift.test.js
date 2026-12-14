@@ -25,7 +25,8 @@ describe('compendium search — no retired vocabulary drift (Wave H)', () => {
     const tierEntries = COMPENDIUM_INDEX.filter((e) => e.category === 'Tier');
     expect(tierEntries.length).toBe(CD.tiers.length);
     for (const t of CD.tiers) {
-      const e = tierEntries.find((x) => x.term === t.label);
+      // Found by its own row (P19), not by the printed word: the reader sees SIZE_LABEL (P38).
+      const e = tierEntries.find((x) => x.anchor === `tier-${t.id}`);
       expect(e, `tier "${t.label}" indexed`).toBeTruthy();
       // The metropolis is open (X-46 car 1b, the owner 2026-11-04: "it should not have a cap"):
       // its keyword is `${min}+`, and its `max` (the roll's body) never reads as a ceiling.

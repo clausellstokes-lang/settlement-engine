@@ -58,9 +58,12 @@ afterEach(cleanup);
 
 describe('a players\' page with a silent family renders', () => {
   test('income silent, and powers silent: every tab renders, with no NaN, no undefined, no bare "%", no "0 percent"', () => {
+    // Each plant writes a figure the players' page cannot read (not a finite number at least 0; a fractional figure is read,
+    // the AMEND of 2026-12-06). The income plant writes every income row the players' page prints: a criminal income row
+    // leaves that page before its shares are taken (`galleryVeil.js`), so a plant on one silences nothing.
     const plants = {
-      'income silent': (s) => { for (const r of s.economicState.incomeSources) r.percentage += 0.5; },
-      'powers silent': (s) => { for (const f of s.powerStructure.factions) f.power += 0.5; },
+      'income silent': (s) => { for (const r of s.economicState.incomeSources) if (r.isCriminal !== true) r.percentage = Number.NaN; },
+      'powers silent': (s) => { for (const f of s.powerStructure.factions) f.power = Number.NaN; },
     };
     const bad = [];
     for (const [name, write] of Object.entries(plants)) {

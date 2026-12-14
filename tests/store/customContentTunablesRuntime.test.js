@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { create } from 'zustand';
 import { immer } from 'zustand/middleware/immer';
 import {
@@ -7,6 +7,12 @@ import {
 } from '../../src/domain/content/contentEnvironment.js';
 import { createConfigSlice } from '../../src/store/configSlice.js';
 import { createSettlementSlice } from '../../src/store/settlementSlice.js';
+
+// These pins read a draw on the account's content environment, so the custom content
+// page is opened for this file by the shared helper (src/lib/underDevelopment.js);
+// tests/store/customContentDrawRuntime.test.js holds the closed answer.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['custom-content']));
 
 function runtime(tunables = {}) {
   return {

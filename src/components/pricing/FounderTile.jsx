@@ -157,9 +157,9 @@ export default function FounderTile() {
           fontSize: FS.sm, color: swatch['#C8B098'],
           lineHeight: 1.6, fontFamily: serif_,
         }}>
-          <div>A chair is a place in the credits, for as long as SettlementForge runs.</div>
+          <div>A chair is a place in the credits.</div>
           <div style={{ marginTop: SP.xs, color: GOLD_400 }}>
-            Thirty chairs, given by invitation and never sold.
+            {FOUNDER_SEAT_CAP} chairs, given by invitation.
           </div>
         </div>
         <a

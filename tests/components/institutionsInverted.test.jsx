@@ -170,9 +170,9 @@ void useState;
 describe('5. the house wears one tag; the doors carry none (X-41)', () => {
   it('houseStatus is the worst state across the services, impaired over reduced over vulnerable', () => {
     const sets = { impaired: new Set(['Grain sale']), degraded: new Set(['Root storage']), vulnerable: new Set(['Lodging']) };
-    expect(houseStatus([GRAIN, ROOTS], sets)?.label).toBe('Impaired');
+    expect(houseStatus([GRAIN, ROOTS], sets)?.label).toBe('Supply disrupted'); // W3 (LOOK LEDGER 10)
     expect(houseStatus([ROOTS, LODGING], sets)?.label).toBe('Reduced');
-    expect(houseStatus([LODGING], sets)?.label).toBe('Vulnerable');
+    expect(houseStatus([LODGING], sets)?.label).toBe('Strained');
     expect(houseStatus([], sets)).toBeNull();
     expect(houseStatus([GRAIN], { impaired: new Set(), degraded: new Set(), vulnerable: new Set() })).toBeNull();
   });
@@ -182,9 +182,9 @@ describe('5. the house wears one tag; the doors carry none (X-41)', () => {
     const sets = { impaired: new Set(), degraded: new Set(), vulnerable: new Set(['Grain sale']) };
     const { container } = render(<InstitutionCard {...house} sets={sets} />);
     const tag = container.querySelector('[data-testid="institution-status"]');
-    expect(tag.textContent).toBe('Vulnerable');
+    expect(tag.textContent).toBe('Strained');
     const doors = container.querySelector('[data-testid="institution-services"]');
-    expect(doors.textContent).not.toContain('Vulnerable'); // anchored: the tag above carries the word
+    expect(doors.textContent).not.toContain('Strained'); // anchored: the tag above carries the word
     expect(tag.compareDocumentPosition(doors) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
@@ -245,7 +245,7 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     fireEvent.click(within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who Granary backs' }));
     const editor = cardOf(container, 'Granary').querySelector('[data-testid="institution-backs-editor"]');
     // the editor's hint names what the DM's choice does, without the machinery (SW-9; audit row InstitutionsTab:221)
-    expect(editor.textContent).toContain('Who this house stands behind. Your choice replaces the original.');
+    expect(editor.textContent).toContain('Who this institution stands behind. Your choice replaces the original.');
     expect(editor.textContent).not.toMatch(/the engine derived/); // anchored: the hint is asserted present on the line above
     // the chips are the roster, the derived backer already pressed
     expect(within(editor).getByRole('button', { name: 'Merchant Council' }).getAttribute('aria-pressed')).toBe('true');
@@ -284,7 +284,7 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     // revert
     fireEvent.click(within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who Granary backs' }));
     editor = cardOf(container, 'Granary').querySelector('[data-testid="institution-backs-editor"]');
-    fireEvent.click(within(editor).getByRole('button', { name: 'As the engine has it' }));
+    fireEvent.click(within(editor).getByRole('button', { name: 'As recorded' }));
     expect(useStore.getState().settlement.institutions[0]._userEdits).toBeUndefined();
     line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('Merchant Council');

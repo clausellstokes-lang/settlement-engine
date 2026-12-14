@@ -16,6 +16,7 @@ import { navigate } from './useRoute.js';
 import { useStore } from '../store/index.js';
 import { useEnsureSavedSettlementsLoaded } from './useOwnerScopedSaves.js';
 import usePartyLiveRefresh from './usePartyLiveRefresh.js';
+import { DOOR, doorClosed } from '../lib/underDevelopment.js';
 
 /** LIVE: the players' page's notice after it took the game master's change in place. */
 export const LIVE_UPDATED_NOTICE = 'Updated just now.';
@@ -222,9 +223,19 @@ export function useGalleryPageState(routeSlug = null) {
       // V-25b — a settlement miss may be an unlisted CAMPAIGN party link. Resolve it
       // to its read-only player face before declaring the slug unavailable.
       if (!next) {
+        // THE DOORS (lib/underDevelopment.js): while BOTH share doors are closed the page asks the
+        // server for nothing of a share; it cannot tell a map's link from a campaign's, so it says
+        // both are under development. While either is open the share is asked for, as before.
+        if (doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN)) {
+          setDossier(null);
+          setDossierError('This link is not available. Shared maps and campaigns are under development.');
+          return;
+        }
         const campaign = await fetchUnlistedCampaign(slug);
         if (dossierRequestGenRef.current !== requestGen) return;
-        if (campaign) { setUnlistedCampaign(campaign); setDossier(null); }
+        // THE DOOR (lib/underDevelopment.js): while share campaign is closed, nothing of the
+        // answer is kept but the fact that the address is a campaign.
+        if (campaign) { setUnlistedCampaign(doorClosed(DOOR.SHARE_CAMPAIGN) ? true : campaign); setDossier(null); }
         else { setDossier(null); setDossierError('This settlement is not available.'); }
       } else if (ownsPartyLink(next, useStore.getState().auth?.user?.id, useStore.getState().savedSettlements)) {
         setDossier(null);
@@ -485,7 +496,7 @@ export function useGalleryPageState(routeSlug = null) {
     setActionNotice(null);
     try {
       await reportGalleryDossier(item.id, reason, body);
-      setActionNotice('Report sent to the moderation queue.');
+      setActionNotice('Report sent.');
       return true;
     } catch (err) {
       setActionError(err?.message || 'Report could not be sent.');

@@ -38,10 +38,12 @@ function expandHandbook(container) {
 }
 
 // Register-exclusive anchors (each phrase appears in exactly one voice).
-const PLAIN_ONLY = 'Coherence follows from constraint';
-const VOICED_ONLY = 'Coherence is the reward for constraint';
+// WORDS-BUILD B (RULED-2 V3, F7): both essays now open the paragraph on "Coherence follows
+// from constraint", so each register is anchored on its own example town.
+const PLAIN_ONLY = 'A struggling frontier town';
+const VOICED_ONLY = 'A hungry frontier town';
 // Clarity-mandated surfaces that must survive the flip untouched.
-const STEPS = 'First settlement in 60 seconds';
+const STEPS = 'Your first settlement';
 const LIFELINE = 'Compendium';
 
 describe('HowToUse — V-26b handbook voice (staged dark)', () => {
@@ -54,7 +56,9 @@ describe('HowToUse — V-26b handbook voice (staged dark)', () => {
     const { container } = render(<HowToUse standalone />);
     expandHandbook(container);
     expect(container.textContent).toContain(PLAIN_ONLY);
-    expect(container.textContent).toContain('The practical guide');
+    // RULED-2 F1: the plain eyebrow is cut; the plain essay's own sentence stands in its place.
+    expect(container.textContent).toContain('Every institution, NPC secret');
+    expect(container.textContent).not.toContain('The practical guide');  // anchored: the plain essay's own sentence is asserted present just above
     expect(container.textContent).not.toContain(VOICED_ONLY);
   });
 
@@ -64,7 +68,9 @@ describe('HowToUse — V-26b handbook voice (staged dark)', () => {
     const { container } = render(<HowToUse standalone />);
     expandHandbook(container);
     expect(container.textContent).toContain(VOICED_ONLY);
-    expect(container.textContent).toContain(VOICED_HEADER.eyebrow);
+    // RULED-2 G3: the voiced eyebrow is cut; the voiced essay's own anchor stands in its place.
+    expect(container.textContent).toContain(VOICED_ANCHOR);
+    expect(container.textContent).not.toContain('The keeper’s craft');  // anchored: the voiced anchor is asserted present just above
     expect(container.textContent).not.toContain(PLAIN_ONLY);
   });
 
@@ -149,7 +155,8 @@ describe('§906 — the voiced Handbook is READ on first paint of /about/guide',
     // is the accessible tree, not a text scrape.
     const h1 = screen.getByRole('heading', { level: 1 });
     expect(h1.textContent).toContain(VOICED_HEADER.title);
-    expect(container.textContent).toContain(VOICED_HEADER.eyebrow);
+    // RULED-2 G3: the eyebrow is cut, so no eyebrow is read here; the cut is asserted.
+    expect(container.textContent).not.toContain('The keeper’s craft');  // anchored: the h1's title is asserted present just above
     expect(container.textContent).toContain(VOICED_HEADER.subtitleLead);
     // …and one sentence of the voiced essay itself, five sections down the page.
     expect(container.textContent).toContain(VOICED_ANCHOR);
@@ -194,16 +201,18 @@ describe('§906 — the voiced Handbook is READ on first paint of /about/guide',
     // The anchor is the PLAIN copy at the very same fork (HowToUse.jsx:263 and the
     // header object at :441-447), so it proves the page is live and the register is
     // simply the other one — not that the page failed to render.
+    // RULED-2 G3, F1: both eyebrows are cut and the two headers now read alike, so the
+    // header is no register anchor; the voiced essay's example town is, beside the plain one's.
     expectAbsentWithAnchor(
       container.textContent,
-      VOICED_HEADER.eyebrow,
-      'The practical guide',
-      'handbookVoice OFF ⇒ the voiced eyebrow is dark on first paint of the guide',
+      VOICED_ONLY,
+      PLAIN_ONLY,
+      'handbookVoice OFF ⇒ the voiced example town is dark on first paint of the guide',
     );
     expectAbsentWithAnchor(
       container.textContent,
       VOICED_ANCHOR,
-      'Coherence follows from constraint',
+      'Every institution, NPC secret',
       'handbookVoice OFF ⇒ the voiced essay is dark on first paint of the guide',
     );
   });

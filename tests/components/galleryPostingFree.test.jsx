@@ -105,7 +105,7 @@ describe('the import box says what an import receives (6n, LL-17)', () => {
     render(<ShareToGallery saveId="s1" campaignState={CANON()} settlement={SETTLEMENT()} />);
     const box = screen.getByRole('checkbox', { name: 'Allow others to import this settlement' });
     const words = box.closest('label').textContent.replace(/\s+/g, ' ');
-    expect(words).toContain('An import copies the public dossier as the server sends it, which still includes what you hide from visitors. It copies the town as it is today, not the frozen copy.');
+    expect(words).toContain('An import copies the public dossier as the server sends it, which still includes what you hide from visitors. It copies the settlement as it is today, not the frozen copy.');
   });
 });
 

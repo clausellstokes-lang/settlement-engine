@@ -36,14 +36,14 @@ export default function CampaignSyncBanner() {
   if (!danger && syncing === 0) return null;
 
   const counts = [];
-  if (syncing > 0) counts.push(`${syncing} syncing`);
-  if (failed > 0) counts.push(`${failed} failed`);
-  const countsLabel = counts.join(' · ');
+  if (syncing > 0) counts.push(`${syncing} saving`);
+  if (failed > 0) counts.push(`${failed} not saved`);
+  const countsLabel = counts.join(', ');
 
   const message = loadError?.message || error
     || (danger
-      ? 'Some changes could not be saved to the cloud.'
-      : 'Saving your changes to the cloud…');
+      ? 'Some changes could not be saved to your account.'
+      : 'Saving your changes…');
   const retry = () => {
     const work = [];
     try {
@@ -98,7 +98,7 @@ export default function CampaignSyncBanner() {
       {danger && (
         <IconButton
           Icon={X}
-          label="Dismiss cloud-sync warning"
+          label="Dismiss this warning"
           onClick={clear}
           tone="danger"
           size="sm"

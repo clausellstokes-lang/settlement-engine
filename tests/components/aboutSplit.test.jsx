@@ -66,9 +66,14 @@ const LEGACY_UNITS = [...LEGACY_MANIFESTO_BANDS, ...LEGACY_HANDBOOK_TABS];
 // and before the covenant on What this Is. Not a pre-split unit, so it carries no
 // legacy ?tab= and the legacy census above is unchanged.
 const ADDED_UNITS = ['table'];
-const ALL_UNITS = [...LEGACY_UNITS, ...ADDED_UNITS];
+// ── Sections RETIRED after the split, each by name with its cause ────────────
+// 'covenant' — RULED-4 (1.2, the words pass, 2026-12-06): About's covenant band goes and
+// its facts join the tick's band ('mechanism'). Its address, #the-covenant, is retired
+// with it: an old link lands on the page's head.
+const RETIRED_UNITS = ['covenant'];
+const ALL_UNITS = [...LEGACY_UNITS.filter((u) => !RETIRED_UNITS.includes(u)), ...ADDED_UNITS];
 // What this Is in reading order: the manifesto bands with the added section in its place.
-const WHAT_THIS_IS_ORDER = ['hero', 'premise', 'table', 'covenant', 'mechanism', 'ai', 'close', 'compare'];
+const WHAT_THIS_IS_ORDER = ['hero', 'premise', 'table', 'mechanism', 'ai', 'close', 'compare'];
 
 /**
  * THE INDEPENDENT ANCHOR CONTRACT — the published `#anchor` of every unit, and
@@ -87,7 +92,6 @@ const PUBLISHED_ANCHORS = Object.freeze({
   hero: ['about-what-this-is', 'what-this-is'],
   premise: ['about-what-this-is', 'the-premise'],
   table: ['about-what-this-is', 'for-everyone-at-the-table'],
-  covenant: ['about-what-this-is', 'the-covenant'],
   mechanism: ['about-what-this-is', 'how-it-works'],
   ai: ['about-what-this-is', 'where-the-ai-fits'],
   close: ['about-what-this-is', 'examine-it'],
@@ -180,6 +184,9 @@ describe('About split — pin 2: anchor survival', () => {
       expect(redirectForView(v), `${v} redirect`)
         .toEqual({ view: ABOUT_WHAT_VIEW, hash: `#${anchorFor('compare')}` });
     }
+    // RULED-4 1.2: the retired Covenant lands on the Privacy page, the Bounty on About.
+    expect(redirectForView('covenant')).toEqual({ view: 'privacy', hash: '' });
+    expect(redirectForView('bounty')).toEqual({ view: ABOUT_WHAT_VIEW, hash: '' });
     // A live page must NEVER be treated as retired.
     expect(redirectForView(ABOUT_WHAT_VIEW)).toBe(null);
     expect(redirectForView(ABOUT_GUIDE_VIEW)).toBe(null);
@@ -295,14 +302,35 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
     'src/components/CompendiumPanel.jsx',
     'src/components/GalleryPage.jsx',
     'src/components/SettlementsPanel.jsx',
-    'src/components/about/AboutWhatThisIs.jsx',
-    'src/components/HowToUse.jsx',
+    // AboutWhatThisIs.jsx (What this Is) left this list with SITE-PAGE ABOUT: GRAMMAR_HEAD_PAGES below holds it.
+    // HowToUse.jsx (the Guide) left this list by the seventeenth chair's ruling 3: it is composed in the site
+    // grammar and its head is the grammar's. GRAMMAR_PAGES below holds it.
   ];
+  // THE SITE GRAMMAR (SITE-PAGE ABOUT, the seventeenth chair, 2026-12-08: About ceases to use
+  // primitives/Page and PageHeader, as the legal frame did). What this Is is held instead to the
+  // grammar's head, the one writer of its h1: `.sg-head` with exactly one <h1>, no PageHeader beside it.
+  const GRAMMAR_HEAD_PAGES = ['src/components/about/AboutWhatThisIs.jsx'];
 
   it('every page family consumes primitives/PageHeader', () => {
     for (const f of PAGE_FAMILIES) {
       expect(read(f), `${f} must import PageHeader`).toMatch(/import PageHeader from '[^']*primitives\/PageHeader\.jsx'/);
       expect(read(f), `${f} must render <PageHeader`).toMatch(/<PageHeader\b/);
+    }
+  });
+
+  // RE-CAST BY THE CHAIR'S RULING (the seventeenth chair, 2026-12-08, for every page composed in the grammar): the
+  // page's head is the grammar's (`.sg-head` holds exactly one h1, and the page renders no other h1), and the page
+  // does not render the shared page header.
+  it('What this Is: its head is the grammar\'s (one h1, in .sg-head, no other) and it renders no shared page header', async () => {
+    const { container } = await renderWhatThisIs();
+    const head = container.querySelector('.sg-head');
+    expect(head, 'the grammar\'s head').toBeTruthy();
+    expect(head.querySelectorAll('h1'), '.sg-head holds exactly one h1').toHaveLength(1);
+    expect(container.querySelectorAll('h1'), 'the page renders no other h1').toHaveLength(1);
+    for (const f of GRAMMAR_HEAD_PAGES) {
+      const src = read(f);
+      expect(src, `${f} renders the grammar's head`).toMatch(/className="sg-head"/);
+      expect(src, `${f} does not render the shared page header`).not.toMatch(/primitives\/PageHeader\.jsx|<PageHeader\b/); // anchored: the head is asserted present just above
     }
   });
 
@@ -316,8 +344,8 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
   // vanishes under the same drift. A hardcoded constant the renderer never emits
   // would re-introduce the vacuity one level up, so each anchor is real markup.
   const LIVE_ANCHOR = Object.freeze({
-    'src/components/about/AboutWhatThisIs.jsx': /<PageHeader\b/,
-    'src/components/HowToUse.jsx': /<PageHeader\b/,
+    'src/components/about/AboutWhatThisIs.jsx': /className="sg-head"/,
+    'src/components/HowToUse.jsx': /className="sg-head"/,
     'src/components/about/CompareSection.jsx': /<h2[\s>]/,
     'src/components/howto/AboutManifesto.jsx': /<h2[\s>]/,
   });
@@ -338,7 +366,9 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
     // The projection-as-second-truth class applied to chrome: a hand-rolled <h1>
     // beside the shared header is how a "shared" idiom quietly forks. The pages
     // may render section h2/h3; the h1 belongs to PageHeader alone.
-    for (const f of ['src/components/about/AboutWhatThisIs.jsx', 'src/components/HowToUse.jsx',
+    // What this Is writes its h1 in the grammar's head: the arm above holds it to exactly one.
+    // The Guide writes its h1 in the grammar's head: GRAMMAR_PAGES below holds it to exactly one.
+    for (const f of [
       'src/components/about/CompareSection.jsx', 'src/components/howto/AboutManifesto.jsx']) {
       const src = readLive(f);
       // anchored: readLive() just proved this source renders its own PageHeader/h2 markup, so an absent <h1> is a real exclusion and not an empty read.
@@ -359,6 +389,30 @@ describe('About split — pin 3: header parity (ONE header writer)', () => {
       expect(src, `${f} still renders <Disclosure`).not.toMatch(/<Disclosure\b/);
       // anchored: same readLive() liveness anchor — a drifted or empty source reds there, never silently here.
       expect(src, `${f} still renders a tab strip`).not.toMatch(/role="tab"/);
+    }
+  });
+
+  // THE GRAMMAR'S HEAD (the seventeenth chair's ruling 3, 2026-12-08: one form for every page of the family
+  // composed in the site grammar). Such a page's head is the grammar's: `.sg-head` holds exactly one h1 and the
+  // page renders no other h1; and the page does not render the shared page header (primitives/PageHeader).
+  // One entry per page: its source and its mount.
+  const GRAMMAR_PAGES = Object.freeze({
+    'src/components/HowToUse.jsx': renderGuide,
+  });
+
+  it('a page composed in the grammar: its head is the grammar\'s, and it renders no shared page header', async () => {
+    for (const [f, mount] of Object.entries(GRAMMAR_PAGES)) {
+      const { container, unmount } = await mount();
+      const h1s = [...container.querySelectorAll('h1')];
+      expect(h1s.length, `${f}: the page renders exactly one h1`).toBe(1);
+      expect(container.querySelectorAll('.sg-head h1').length, `${f}: .sg-head holds the one h1`).toBe(1);
+      expect(h1s[0].parentElement.classList.contains('sg-head'), `${f}: the h1 is the grammar head's own`).toBe(true);
+      unmount();
+      const src = readLive(f);
+      // anchored: readLive() proved the source renders the grammar's head, so an absent PageHeader is a real exclusion.
+      expect(src, `${f} still imports PageHeader`).not.toMatch(/^import PageHeader from /m);
+      // anchored: same readLive() liveness anchor.
+      expect(src, `${f} still renders <PageHeader`).not.toMatch(/<PageHeader\b/);
     }
   });
 });
@@ -527,7 +581,6 @@ describe('About split — the anchor landing, on the OTHER page', () => {
     'the-premise': 'howto/AboutManifesto.jsx',
     // ABOUT-CURRENT A1 (2026-11-10), the owner's "for everyone at the table" section.
     'for-everyone-at-the-table': 'howto/AboutManifesto.jsx',
-    'the-covenant': 'howto/AboutManifesto.jsx',
     'how-it-works': 'howto/AboutManifesto.jsx',
     'where-the-ai-fits': 'howto/AboutManifesto.jsx',
     'examine-it': 'howto/AboutManifesto.jsx',
@@ -576,12 +629,14 @@ describe('About split — the anchor landing, on the OTHER page', () => {
 // where a keeper looks a surface up, so these are the doors that were cut. Each arm
 // carries its own non-vacuity control: the page must have rendered real prose.
 describe('About split — the trust pages the About family opens', () => {
-  it('the What this Is page links the covenant and the contradiction bounty', async () => {
+  it('the What this Is page links neither retired trust page (RULED-4, 1.2)', async () => {
+    // /covenant and /bounty are retired by RULED-4; About's band and close no longer point at them.
     const { container } = await renderWhatThisIs();
     expect(container.textContent.length, 'the page rendered almost nothing').toBeGreaterThan(400);
     const hrefs = [...container.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
-    expect(hrefs, 'the portability covenant has no door from the About page').toContain('/covenant');
-    expect(hrefs, 'the contradiction bounty has no door from the About page').toContain('/bounty');
+    expect(hrefs, 'the page lost its link to the operation registry').toContain('/compendium?tab=operations');
+    expect(hrefs).not.toContain('/covenant');  // anchored: the registry link is asserted present in the same list just above
+    expect(hrefs).not.toContain('/bounty');  // anchored: the registry link is asserted present in the same list just above
   });
 
   it('the Practical Guide links the DM Screen and names canon in the living-world section', async () => {

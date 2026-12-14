@@ -34,7 +34,8 @@
  * Mounted nowhere on the OFF path ⇒ byte-identical.
  */
 
-import { normalizeGood } from '../region/goodsCatalog.js';
+// ENGINE STEP 6 unit 2 (a1), the chair's principle (E-141 point 5 (a); N-7): a list's entry is read as its goods, keyed
+import { catalogueGoodsOfEntry, catalogueEntryOfId, keyedGoodId } from '../supply/listEntryGoods.js';
 import { foodLedger } from '../foodLedger.js';
 import { deriveMilitaryCapacity } from './militaryStrength.js';
 import { supplyCompleteness } from './supplyCompleteness.js';
@@ -46,8 +47,7 @@ const codepoint = (/** @type {string} */ a, /** @type {string} */ b) => (a < b ?
 
 /** Canonical good id for a label/object, or null. @param {any} v @returns {string|null} */
 function goodId(v) {
-  const good = normalizeGood(v);
-  return good ? good.id : null;
+  return keyedGoodId(v); // ENGINE STEP 7 (a2) (ii), N-12: one reading at the door; a good's own id is never re-read by its label
 }
 
 // The confirmed trade carriers that count as a "trade tie" — the same set the
@@ -107,7 +107,7 @@ function importedCommodities(snapshot, buyerId) {
     || entryFor(snapshot, buyerId)?.settlement?.economy || {};
   const imports = eco.primaryImports || eco.imports || [];
   const ids = new Set();
-  for (const imp of imports) { const id = goodId(imp); if (id) ids.add(id); }
+  for (const imp of imports) for (const g of catalogueGoodsOfEntry(imp)) ids.add(g.id);
   return [...ids].sort(codepoint);
 }
 
@@ -150,7 +150,7 @@ function suppliersInto(snapshot, buyerId, commodityId) {
 function buyerNeed(snapshot, buyerId, commodityId) {
   const settlement = entryFor(snapshot, buyerId)?.settlement;
   if (!settlement) return 0;
-  const good = normalizeGood(commodityId);
+  const good = catalogueEntryOfId(commodityId);
   const label = String(good?.label || good?.sourceLabel || commodityId || '');
   const isFood = /grain|food|wheat|rice|bread|fish|meat|produce|provision|foodstuff|staple/i.test(label)
     || good?.category === 'food';
@@ -469,7 +469,7 @@ export function deriveSecondaryStatuses(pair, primary) {
   const byStatus = new Map();
   for (const tie of (pair?.ties || [])) {
     if (!tie || !Number.isFinite(tie.salience) || tie.salience <= 0) continue;
-    const good = normalizeGood(tie.commodityId);
+    const good = catalogueEntryOfId(tie.commodityId);
     const label = String(good?.label || good?.sourceLabel || tie.commodityId || '');
     const isMateriel = MATERIEL_STATUS_PATTERN.test(label);
     // The NORMAL status this tie wants.

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { DOOR, openDoors } from './support/openDoors.js';
 
 /**
  * e2e/realm-herald-gate.spec.js: THE HERALD WAITS FOR THE FIRST ADVANCE.
@@ -20,6 +21,9 @@ import { test, expect } from '@playwright/test';
  * Pages load their view lazily after the shell, so every arm waits for
  * [data-sf-route-loading] to be gone before it measures anything (settleRoute in
  * e2e/pinned-footer.spec.js).
+ *
+ * The Realm stands behind its door (src/lib/underDevelopment.js). Every arm here opens that
+ * one door for its own page (e2e/support/openDoors.js); every other door stays closed.
  */
 
 test.skip(({ browserName, isMobile }) => browserName !== 'chromium' || isMobile, 'Desktop Chromium: the Realm workspace is desktop-only');
@@ -144,6 +148,10 @@ async function selectCampaign(page) {
 }
 
 test.describe('the Herald waits for the first advance (owner order 2026-09-17)', () => {
+  test.beforeEach(async ({ page }) => {
+    await openDoors(page, [DOOR.REALM]);
+  });
+
   test('a fresh realm shows Advance Realm but neither the Herald nor its toggle', async ({ page }) => {
     await seed(page, { campaigns: [campaign(null)], saves: [canonSave('herald-a', 'Saltmere'), canonSave('herald-b', 'Oxbridge')] });
     await page.goto('/realm');

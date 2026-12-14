@@ -18,10 +18,13 @@ import { Tag, Card } from './primitives.jsx';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { DOOR } from '../../lib/underDevelopment.js';
+import { shownOperations } from '../../lib/underDevelopmentOperations.js';
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 
 const KLASS_COLOR = { canon: '#8b1a1a', macro: '#3a1a7a', mechanical: '#6b5340' };
 const KLASS_MEANING = {
-  canon: 'writes to your world’s canon (the receipt-bearing, undoable core)',
+  canon: 'writes to your world’s canon',
   macro: 'orchestrates a batch of changes as one intent',
   mechanical: 'moves store or view state without touching canon',
 };
@@ -48,7 +51,13 @@ function ShowKeysToggle({ on, onChange }) {
 
 export function OperationsHub() {
   const mobile = useIsMobile();
-  const ops = CD.operations;
+  // WHILE A DOOR IS SHUT ITS OPERATIONS DO NOT PRINT (N-122 point 5 (b)): the cards, the count and the class counts
+  // read the operations that print; they come back with the door (lib/underDevelopmentOperations.js).
+  const ops = useMemo(() => {
+    const entries = shownOperations(CD.operations.entries);
+    const byKlass = Object.fromEntries(Object.keys(CD.operations.byKlass).map((k) => [k, entries.filter((o) => o.klass === k).length]));
+    return { ...CD.operations, entries, count: entries.length, byKlass };
+  }, []);
   const [klass, setKlass] = useState('all');
   const [showKeys, setShowKeys] = useState(false);
   const filters = ['all', 'canon', 'macro', 'mechanical'];
@@ -59,17 +68,15 @@ export function OperationsHub() {
   return (
     <div id="operations" style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
       <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.65, margin: '0 0 10px', fontFamily: sans, maxWidth: '40em' }}>
-        This is every operation the engine can perform: the complete list of ways your world can
-        change. It is the proof behind the covenant: canon changes flow only through these named
-        operations, each carrying the receipt it leaves and whether it can be undone.
+        Every operation: the complete list of ways your world can change, each with its class and
+        whether it can be undone.
       </p>
       <div style={{ borderLeft: `3px solid ${GOLD}`, paddingLeft: 12, margin: '0 0 12px', maxWidth: '40em' }}>
         <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: 0, fontFamily: sans }}>
-          The AI never appears in this list as an author. It works in three stages: an analyst
+          The AI works in three stages: an analyst
           <strong style={{ color: INK }}> reads </strong> the state, a compiler
-          <strong style={{ color: INK }}> proposes </strong> a plan or prose, and only the
-          deterministic engine <strong style={{ color: INK }}> writes</strong>, through these
-          operations. Read, propose, write: the model narrates, it never decides.
+          <strong style={{ color: INK }}> proposes </strong> a plan or prose, and only these operations
+          <strong style={{ color: INK }}> write</strong>. Read, propose, write.
         </p>
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginBottom: 12 }}>
@@ -145,7 +152,9 @@ export function SystemsHub() {
   return (
     <div id="living-world" style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
       <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: '0 0 14px', fontFamily: sans, maxWidth: '40em' }}>
-        The generator builds a town in seconds; the living world then runs the region for years.
+        {/* The living world runs on the closed Realm (lib/underDevelopment.js): the mark at the sentence's end. */}
+        A settlement is forged; the living world then runs its region for years.
+        <UnderDevelopmentMark doors={DOOR.REALM} />{' '}
         These systems wake once a campaign advances. Each is opt-in and off by default. A
         non-campaign save stays byte-identical.
       </p>
@@ -170,8 +179,8 @@ export function SystemsHub() {
       <div id="pressures" style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
         <Card title={`Pressures: ${pressures.count} axes`} accent="#a0762a">
           Above the variables ride {pressures.count} pressures, scored 0&ndash;1: the directional strain on
-          the settlement, each carrying its own reasons. Pressures are how the engine turns a static state
-          into a settlement about to do something.
+          the settlement, each carrying its own reasons. Pressures turn a static state into a settlement
+          about to do something.
         </Card>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 6, margin: '6px 0 0' }}>
           {pressures.entries.map((p) => (
@@ -188,8 +197,7 @@ export function SystemsHub() {
         The endgame systems
       </div>
       <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUT, margin: '0 0 8px', fontFamily: sans, fontStyle: 'italic' }}>
-        Each is gated by a virtual simulation flag. Preset membership below is rendered from the real
-        preset configs: a preset lights a system when its rules set that flag.
+        A system runs when a preset's rules switch it on.
       </p>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: 6 }}>
         {systems.map((s) => (

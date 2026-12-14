@@ -40,30 +40,30 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     const region = screen.getByRole('status');
     expect(region.getAttribute('aria-live')).toBe('polite');
     // 2 queued + 1 inflight = 3 syncing.
-    expect(region.textContent).toMatch(/3 syncing/);
+    expect(region.textContent).toMatch(/3 saving/);
     expect(screen.queryByText('Retry')).toBeNull();
   });
 
   test('on failure it is an ASSERTIVE alert with the failed count + Retry + Dismiss', () => {
     useStore.setState({
-      campaignSyncError: 'Some changes could not be saved to the cloud. ',
+      campaignSyncError: 'Some changes could not be saved to your account. ',
       outboxStatus: { queued: 0, failed: 2, inflight: 0 },
     });
     render(<CampaignSyncBanner />);
     const region = screen.getByRole('alert');
     expect(region.getAttribute('aria-live')).toBe('assertive');
-    expect(region.textContent).toMatch(/2 failed/);
+    expect(region.textContent).toMatch(/2 not saved/);
     expect(region.textContent).toMatch(/could not be saved/);
     expect(screen.getByText('Retry')).toBeTruthy();
-    expect(screen.getByLabelText('Dismiss cloud-sync warning')).toBeTruthy();
+    expect(screen.getByLabelText('Dismiss this warning')).toBeTruthy();
   });
 
   test('failed count alone (no message) still raises the alert with Retry', () => {
     useStore.setState({ campaignSyncError: null, outboxStatus: { queued: 1, failed: 1, inflight: 0 } });
     render(<CampaignSyncBanner />);
     const region = screen.getByRole('alert');
-    expect(region.textContent).toMatch(/1 syncing/);
-    expect(region.textContent).toMatch(/1 failed/);
+    // RULED-9 CS3: one verb, "save", and plain commas.
+    expect(region.textContent).toContain('(1 saving, 1 not saved)');
     expect(screen.getByText('Retry')).toBeTruthy();
   });
 
@@ -78,7 +78,7 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     });
     render(<CampaignSyncBanner />);
     fireEvent.click(screen.getByText('Retry'));
-    fireEvent.click(screen.getByLabelText('Dismiss cloud-sync warning'));
+    fireEvent.click(screen.getByLabelText('Dismiss this warning'));
     expect(retryOutbox).toHaveBeenCalledTimes(1);
     expect(clearCampaignSyncError).toHaveBeenCalledTimes(1);
   });
@@ -90,7 +90,7 @@ describe('CampaignSyncBanner — outbox status chip', () => {
       campaignSyncError: null,
       campaignLoadError: {
         code: 'campaign_admission_unavailable',
-        message: 'Campaign data could not be safely loaded.',
+        message: 'Your campaigns could not be loaded. Press Retry.',
       },
       outboxStatus: { queued: 0, failed: 0, inflight: 0 },
       loadCampaigns,
@@ -98,7 +98,7 @@ describe('CampaignSyncBanner — outbox status chip', () => {
     });
 
     render(<CampaignSyncBanner />);
-    expect(screen.getByRole('alert').textContent).toMatch(/safely loaded/i);
+    expect(screen.getByRole('alert').textContent).toMatch(/Your campaigns could not be loaded\. Press Retry\./);
     fireEvent.click(screen.getByText('Retry'));
     expect(loadCampaigns).toHaveBeenCalledTimes(1);
     expect(retryOutbox).toHaveBeenCalledTimes(1);

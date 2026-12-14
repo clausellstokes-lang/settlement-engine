@@ -15,7 +15,7 @@ import { GOLD, INK, SECOND as SEC, BORDER as BOR, serif_, sans } from '../theme.
 // The five stations of the loop. Engine derives the dossier; the dossier draws the
 // maps; the AI narrates from (never writes) that state; play feeds new constraints
 // back to the engine — the return arc is the whole point.
-const LOOP = ['Engine', 'Dossier', 'Maps', 'AI', 'Play'];
+const LOOP = ['Simulator', 'Dossier', 'Maps', 'AI', 'Play'];
 
 /**
  * The whole-loop schematic — engine → dossier → maps → AI → play, and play back to
@@ -32,7 +32,7 @@ export function WholeLoopSchematic() {
   const xs = LOOP.map((_, i) => m + i * step);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img"
-      aria-label="The loop: the engine derives the dossier, the dossier draws the maps, the AI narrates from that state, play feeds new constraints back to the engine."
+      aria-label="The loop: the simulator derives the dossier, the dossier draws the maps, the AI narrates from that state, play feeds new constraints back to the simulator."
       style={{ maxWidth: '100%', height: 'auto', display: 'block' }}>
       {/* the spine — medium ink weight */}
       <line x1={xs[0]} y1={cy} x2={xs[n - 1]} y2={cy} stroke={INK} strokeWidth="1.5" />
@@ -74,7 +74,7 @@ export function TickDiagram() {
   const H = 230;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img"
-      aria-label="One deterministic tick: your constraints feed a single kernel; every change lands in the ledger with its receipt; the same seed always yields the same result."
+      aria-label="One deterministic tick: your constraints feed a single kernel, and the same seed gives the same result."
       style={{ maxWidth: '100%', height: 'auto', display: 'block' }}>
       {/* inputs (left) */}
       <text x="86" y="40" textAnchor="middle" fontFamily={sans} fontSize="11" fill={SEC}
@@ -114,9 +114,6 @@ export function TickDiagram() {
           <line x1="582" y1={86 + i * 20} x2="684" y2={86 + i * 20} stroke={BOR} strokeWidth="1" />
         </g>
       ))}
-      <text x="623" y="182" textAnchor="middle" fontFamily={sans} fontSize="11" fill={SEC} fontStyle="italic">
-        every change, its receipt
-      </text>
     </svg>
   );
 }

@@ -48,6 +48,7 @@ import {
   legitimacyBandOf, readinessBandOf, foodSecurityBandOf,
   FOOD_SECURITY_BANDS, LEGITIMACY_BANDS,
 } from '../../data/bandLadders.js';
+import { foodKindsGapOf } from '../../data/foodKindsTerm.js';
 import { defenceHeldOf } from '../institutions/defenseInstitutionBuckets.js';
 import { FLAGS_EVER_TRUE, FLAG_FIELDS } from './recordInvariantFlags.js';
 import { CHECK_META, CHECK_IDS } from './recordInvariantMeta.js';
@@ -198,15 +199,20 @@ const noStrayFlag = (/** @type {RecordCard} */ card, /** @type {'economicState'|
     ? FLAG_FIELDS[side].every((flag) => card[flag] !== true || observed.includes(flag)) : undefined;
 };
 
-/** @returns {Reading} The food label against the set the ladder admits, forgiving one step. */
+/**
+ * @returns {Reading} The food label against the set the ladder admits, forgiving one step. The band reads the gap and the
+ * stored staple's shortfall (STAPLE BUILD 2, unit U4: the producer's own kinds term, `foodKindsGapOf`, by import); a
+ * card with no staple stored is read by its gap alone, as before.
+ */
 const foodBandAdmits = (/** @type {RecordCard} */ card) => {
   const { label, deficitPct: deficit, surplusPct: surplus } = card;
   if (!isStr(label) || !isNum(deficit) || !isNum(surplus) || foodKeyOf(label) === undefined) return undefined;
   const famine = card.hasFamine === true;
+  const kinds = foodKindsGapOf(isObj(card.foodRecord) ? card.foodRecord.staple : undefined);
   const rounded = Number.isInteger(deficit) && Number.isInteger(surplus);
   const steps = rounded ? [[0, 0], [oneStep, 0], [0, oneStep], [oneStep, oneStep]] : [[0, 0]];
   return steps.some(([onDeficit, onSurplus]) => foodSecurityBandOf(
-    famine, deficit + onDeficit, surplus + onSurplus).label === label);
+    famine, deficit + kinds + onDeficit, surplus + onSurplus).label === label);
 };
 
 /**

@@ -13,8 +13,7 @@
  *     offers link (linkIdentity) / unlink (unlinkIdentity) for Google & Discord,
  *     plus an email/magic-link note. Server enforces "keep one provider".
  *   • Sign out everywhere — signOut({ scope: 'global' }) to revoke all sessions.
- *   • Two-factor authentication — a clearly-labeled "coming soon" stub. Future-
- *     ready structure; not implemented.
+ *   (RULED-8 SE11: the two-factor block is cut.)
  */
 import { useEffect, useState } from 'react';
 import { auth as authService } from '../../lib/auth.js';
@@ -22,10 +21,8 @@ import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import {
-  GOLD_TXT, INK, MUTED, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
-import { TINT_GOLD } from './accountTheme.js';
+  INK, SECOND, BODY, BORDER, sans, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
-import Pill from '../primitives/Pill.jsx';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
 const PROVIDER_LABELS = { google: 'Google', discord: 'Discord', email: 'Email & password' };
@@ -268,9 +265,6 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                   Cancel
                 </Button>
               </div>
-              <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>
-                For your security we re-check your current password before changing it.
-              </div>
             </div>
           )}
         </div>
@@ -281,7 +275,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
             Linked accounts
           </div>
           <p style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, margin: `${SP.xs}px 0 ${SP.sm}px`, lineHeight: 1.5 }}>
-            Sign in with any connected provider. You must keep at least one method connected.
+            You must keep at least one method connected.
           </p>
           {identityError && <div style={{ marginBottom: SP.sm }}><ErrorBanner>{identityError}</ErrorBanner></div>}
 
@@ -303,8 +297,7 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
                         <Button
                           variant="ghost" size="md" busy={busy}
                           disabled={onlyOneIdentity}
-                          title={onlyOneIdentity ? 'You must keep at least one method connected' : undefined}
-                                  onClick={() => handleUnlink(linked)}
+                          onClick={() => handleUnlink(linked)}
                         >
                           Unlink
                         </Button>
@@ -319,30 +312,14 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
               })}
               {connectedProviders.has('email') && (
                 <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: BODY, marginTop: SP.xs }}>
-                  {PROVIDER_LABELS.email} is connected. You can also sign in with a one-time magic link from the sign-in screen.
+                  {PROVIDER_LABELS.email} is connected.
                 </div>
               )}
             </div>
           )}
         </div>
 
-        {/* ── Two-factor (coming soon) ──────────────────────────────────── */}
-        <div>
-          <div style={actionRow}>
-            <div style={{ flex: 1 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, fontSize: FS.sm, fontWeight: 700, color: INK }}>
-                Two-factor authentication
-                <Pill bg={TINT_GOLD} color={GOLD_TXT}>Coming soon</Pill>
-              </div>
-              <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, marginTop: 2, lineHeight: 1.45 }}>
-                Add an authenticator-app code on top of your password. We will let you know when it is ready.
-              </div>
-            </div>
-            <Button variant="ghost" size="md" disabled aria-label="Two-factor authentication coming soon">
-              Set up
-            </Button>
-          </div>
-        </div>
+        {/* RULED-8 SE11: the two-factor block is cut. Nothing stored changes. */}
 
         {/* ── Active session + sign out everywhere (§7.4, M-9e) ──────────── */}
         <div>
@@ -357,11 +334,11 @@ export default function AccountSecuritySection({ auth, onSignOut }) {
               </div>
               <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, marginTop: 2, lineHeight: 1.45 }}>
                 Your account allows one active session at a time. Signing in on another device
-                signs this one out. Lost a device? Sign out everywhere to revoke every session.
+                signs this one out.
               </div>
             </div>
             <Button variant="secondary" size="md" busy={globalBusy} onClick={handleSignOutEverywhere}>
-              Sign out all
+              Sign out everywhere
             </Button>
           </div>
         </div>

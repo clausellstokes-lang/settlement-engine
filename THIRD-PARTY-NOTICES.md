@@ -330,6 +330,7 @@ below were read out of each file's own embedded name table.
 |---|---|---|---|
 | Lora | Regular, Italic, Bold, Bold Italic (TTF and WOFF2) | SIL Open Font License 1.1 | `Copyright 2011 The Lora Project Authors (https://github.com/cyrealtype/Lora-Cyrillic), with Reserved Font Name "Lora".` |
 | Nunito | Regular, Italic, Bold, Extra Bold (TTF and WOFF2) | SIL Open Font License 1.1 | `Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito)` |
+| IM FELL English SC | none served: the words "Under development" on the closed pages are drawn as one vector path (`src/components/doorLetteringOutline.js`) set in this face, version 3.00 | SIL Open Font License 1.1 | `Copyright (c) 2007 Igino Marini, with Reserved Font Name "IM FELL English SC".` (read from the npm package `@fontsource/im-fell-english-sc` 5.3.1, not from a font file in this repository; the credit stands in `public/fonts/OFL.txt`) |
 
 The Nunito faces name their licence URL in the font itself
 (`https://scripts.sil.org/OFL`); the Lora faces carry the copyright with the

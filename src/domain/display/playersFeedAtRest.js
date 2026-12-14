@@ -7,7 +7,7 @@
  *   - a power stamped hidden: its name is replaced by the record's own phrase with the record's own
  *     function (`publicSafe.js :: hiddenPowerNamesOf`, `maskText`) in every string the entry carries, at
  *     any depth, over the UNION of every member's hidden powers; its id (`realmEntityWeb.js ::
- *     realmFactionPulseId`) leaves every list that carries it, a field that is it is emptied, and a string
+ *     realmFactionPulseIdOfName`, from the power's own name) leaves every list that carries it, a field that is it is emptied, and a string
  *     that holds it holds the record's phrase instead;
  *   - a house hidden at rest in any member: a line naming it is dropped whole, by the page's own
  *     function (`galleryVeil.js :: veilChronicle`, the line handed to it as its `narrativeSummary`) and,
@@ -21,9 +21,9 @@
 import { hiddenPowerNamesOf, maskText } from './publicSafe.js';
 import { veilChronicle } from './galleryVeil.js';
 import { namesAnyOf } from './veilWithheld.js';
-import { institutionDisplayName, institutionHouseLabel } from './institutionDisplayName.js';
+import { institutionDisplayName, institutionHouseLabel } from './institutionDisplayName.js'; import { houseNameFormsOf } from './churchLinesElsewhere.js'; // THE DOOR'S GUARANTEE
 import { playersRecordAtRest } from './playersRecordAtRest.js';
-import { realmFactionPulseId } from '../dossier/realmEntityWeb.js';
+import { realmFactionPulseIdOfName } from '../dossier/realmEntityWeb.js';
 
 /** @typedef {Record<string, unknown>} Rec */
 
@@ -57,13 +57,13 @@ export function playersFeedAtRest(entries, members) {
     for (const name of hiddenPowerNamesOf(own)) if (!hiddenNames.includes(name)) hiddenNames.push(name);
     const ps = isRec(own.powerStructure) ? own.powerStructure : {};
     listOf(ps.factions).forEach((row, index) => {
-      const id = isRec(row) && row.hidden === true ? realmFactionPulseId(String(member?.id ?? ''), row, index) : '';
+      const id = isRec(row) && row.hidden === true ? realmFactionPulseIdOfName(String(member?.id ?? ''), row.faction, index) : '';
       if (id && !hiddenIds.includes(id)) hiddenIds.push(id);
     });
     const atRest = playersRecordAtRest(own);
     const shown = new Set(housesOf(atRest).map((h) => h.name));
     const forms = housesOf(own).filter((h) => !shown.has(h.name))
-      .flatMap((h) => [institutionDisplayName(h), institutionHouseLabel(h)].filter((form) => form !== h.name));
+      .flatMap((h) => [institutionDisplayName(h), institutionHouseLabel(h), ...houseNameFormsOf(h)].filter((form) => form !== h.name));
     const namesForm = namesAnyOf(forms);
     drops.push((line) => veilChronicle(atRest, [{ narrativeSummary: line }]).length === 0 || namesForm(line));
   }

@@ -19,7 +19,7 @@
  * The render setups (store shapes, props, child stubs) are the ones the components'
  * existing suites use.
  */
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach, onTestFinished } from 'vitest';
 import { render, screen, cleanup, within } from '@testing-library/react';
 
 // ── Shared mocks ─────────────────────────────────────────────────────────────
@@ -42,6 +42,15 @@ vi.mock('../../src/lib/analytics.js', () => ({
   EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 vi.mock('../../src/lib/pricingMoments.js', () => ({ triggerPricingMoment: vi.fn() }));
+// THE DOORS (src/lib/underDevelopment.js): the registry as it stands for every test here,
+// except where a test names doors to open by the one helper (DOORS_OPEN.names) for itself.
+const DOORS_OPEN = vi.hoisted(() => ({ names: null }));
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) => {
+  const actual = await importOriginal();
+  const { openDoors } = await import('../helpers/openDoors.js');
+  return { ...actual, doorClosed: (name) => openDoors(actual, DOORS_OPEN.names || []).doorClosed(name) };
+});
+beforeEach(() => { DOORS_OPEN.names = null; });
 
 // GalleryDetail's heavy children (the galleryDetailRestore stubs).
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false }));
@@ -112,6 +121,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
   });
 
   it('PlaceInRegionCard: the non-premium "Upgrade" teaser CTA', () => {
+    DOORS_OPEN.names = ['realm', 'custom-content'];
     setStore({
       config: {},
       updateConfig: () => {},
@@ -171,6 +181,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
   });
 
   it('DeityAssignmentPanel: the free-tier "Upgrade to premium" upsell', () => {
+    DOORS_OPEN.names = ['realm', 'custom-content'];
     setStore({
       settlement: { tier: 'town', config: {} },
       customContent: { deities: [] },
@@ -185,6 +196,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
   });
 
   it('DeityAssignmentPanel: the lapsed renew "Upgrade to premium" is locked, the SHED Remove stays live', () => {
+    DOORS_OPEN.names = ['realm', 'custom-content'];
     setStore({
       settlement: {
         tier: 'town',
@@ -207,6 +219,7 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
   });
 
   it('EventComposerDeityField: the patron and cult "Upgrade to premium" upsells', () => {
+    DOORS_OPEN.names = ['realm', 'custom-content'];
     const props = {
       settlement: { tier: 'town', config: {} },
       customContent: {},
@@ -227,6 +240,10 @@ describe('launch lock: upsell CTAs are disabled and wear the pill while purchase
   });
 
   it('FaithSection: the free-tier teaser "Awaken the pantheon" CTA', () => {
+    // The CTA is withheld while the realm door is closed (doorsWorksRows.test.jsx pins that);
+    // this pin carries its launch lock with that door opened by the one helper.
+    DOORS_OPEN.names = ['realm'];
+    onTestFinished(() => { DOORS_OPEN.names = null; });
     setStore({
       auth: { tier: 'free' },
       isElevated: () => false,

@@ -17,7 +17,7 @@ import {
   sans,
   serif_,
 } from '../theme.js';
-import { formatDate, formatNumber, human, shareGalleryDossier } from './galleryUtils.js';
+import { formatDate, formatNumber, human, populationLabel, shareGalleryDossier, voteCountLabel } from './galleryUtils.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import AlivenessBadge from './AlivenessBadge.jsx';
 import Button from '../primitives/Button.jsx';
@@ -42,7 +42,7 @@ export default function GalleryCard({ item, onOpen, onVote, voting }) {
   };
   const meta = [
     TIER_LABELS[item.tier] || human(item.tier),
-    item.population ? `${formatNumber(item.population)} pop` : null,
+    item.population ? populationLabel(item.population) : null,
     item.terrain ? human(item.terrain) : null,
   ].filter(Boolean);
   const tags = [
@@ -98,7 +98,7 @@ export default function GalleryCard({ item, onOpen, onVote, voting }) {
               fontSize: chromeFontSize(FS.xxs, mobile),
               fontWeight: 950,
             }}>
-              {Math.max(0, item.netVotes || 0)} votes
+              {voteCountLabel(item.netVotes)}
             </span>
             {item.curated && (
               <span style={{
@@ -165,7 +165,9 @@ export default function GalleryCard({ item, onOpen, onVote, voting }) {
           </h3>
         </Button>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap', color: MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, textTransform: 'capitalize' }}>
-          <span>{meta.join(' / ')}</span>
+          <span>{meta.map((part, i) => (
+            <span key={part}>{i > 0 ? ' / ' : ''}<span style={part === populationLabel(item.population) ? { textTransform: 'none' } : undefined}>{part}</span></span>
+          ))}</span>
           {/* Aliveness (GALLERY-2 phase 2) — renders nothing when un-stamped. */}
           <AlivenessBadge score={item.aliveness} />
         </div>

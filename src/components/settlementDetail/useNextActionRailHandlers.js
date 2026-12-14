@@ -12,11 +12,16 @@
  *     persisted draft→canon transition unconfirmed or skip the moment.
  *   - MAJOR #8: the event + AI rungs enter edit mode and then scroll/focus the
  *     card where the action actually lives, making the rail's JSDoc promise true.
+ *
+ * THE REALM DOOR (lib/underDevelopment.js; the owner's order of 2026-12-06): while it is
+ * closed the rail is handed no way into the Realm (`onPlaceOnMap` is withheld), so neither
+ * of its Realm steps can render or run.
  */
 
 import { useStore } from '../../store/index.js';
 import { triggerPricingMoment } from '../../lib/pricingMoments.js';
 import { navigate } from '../../hooks/useRoute.js';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 // After edit mode flips, the target Workshop/AI node only exists on the NEXT
 // paint — poll a few frames for it, then scroll it into view and focus a control
@@ -115,7 +120,7 @@ export function useNextActionRailHandlers({
     // Export: an entitled owner opens the variant sheet directly; a free/
     // unentitled owner gets the ExportUnlockDialog popup (owner order 2026-07-22).
     onExport: exportAllowed ? openExportSheet : (openExportUnlock || openExportSheet),
-    onPlaceOnMap: () => navigate('realm'),
+    onPlaceOnMap: doorClosed(DOOR.REALM) ? undefined : () => navigate('realm'),
     // Edit: premium → toggle edit mode; free → the upgrade prompt (the rung shows
     // "Edit (Premium)" via NextActionRail's canEdit branch).
     onEdit: canEdit ? toggleEditMode : (setPurchaseModalOpen ? () => setPurchaseModalOpen(true) : undefined),

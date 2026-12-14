@@ -39,9 +39,8 @@ const MOCK_FREE_AUTH = {
 const SAVES_KEY = 'dnd_settlement_saves';
 
 function hero(page) {
-  // Anon label is "Anonymous settlement generator"; the signed-in "Welcome
-  // back" hero is "Welcome back. Instant generator". Both contain "generator".
-  return page.locator('section[aria-label*="generator"]').first();
+  // The hero is "Make a settlement" for a visitor and a signed-in person alike (HomeHero.jsx).
+  return page.locator('section[aria-label="Make a settlement"]').first();
 }
 
 function sizeButton(scope, label) {

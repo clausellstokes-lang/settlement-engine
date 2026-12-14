@@ -87,6 +87,9 @@
  * (`detail.sendToRealmCta` / `detail.sendToRealmHint`) and no advance affordance at all.
  * The locked viewer is the mount's case and the estate has one gate for it already
  * (`src/components/map/RealmLockedGate.jsx`): this page mints no second gate and no upsell.
+ * `realmRung` (default true) is the mount's word on whether that rung is drawn at all: the
+ * shell hands false while the Realm's door is closed (lib/underDevelopment.js), and this page
+ * asks no registry itself (A10 holds its static imports at four).
  */
 import { t } from '../../copy/index.js';
 import { compareCodepoint } from '../../domain/deterministicSort.js';
@@ -217,7 +220,7 @@ const styles = Object.freeze({
 /**
  * @param {{ saveId?: string, decrees?: readonly object[],
  *   verdict?: { guards?: readonly object[], unevaluated?: readonly string[] },
- *   inCampaign?: boolean, advanceControl?: import('react').ReactNode,
+ *   inCampaign?: boolean, advanceControl?: import('react').ReactNode, realmRung?: boolean,
  *   rewindLimit?: number|null,
  *   actions?: Readonly<Record<string, (request: object) => unknown>>|null,
  *   chronicleHref?: ((entry: object) => string|null)|null,
@@ -231,6 +234,7 @@ export default function DecreeRegistryPage({
   verdict = EMPTY_VERDICT,
   inCampaign = false,
   advanceControl = null,
+  realmRung = true,
   rewindLimit = null,
   actions = null,
   chronicleHref = null,
@@ -470,7 +474,7 @@ export default function DecreeRegistryPage({
         advanceControl === null ? null : (
           <div style={styles.controls} data-testid="decree-registry-advance">{advanceControl}</div>
         )
-      ) : (
+      ) : realmRung !== true ? null : (
         <div style={styles.rung} data-testid="decree-registry-realm-rung">
           <span style={styles.rungCta}>{t('detail.sendToRealmCta')}</span>
           <span style={styles.line}>{t('detail.sendToRealmHint')}</span>

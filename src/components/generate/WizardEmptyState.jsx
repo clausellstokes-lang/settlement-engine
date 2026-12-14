@@ -17,7 +17,7 @@
  * Instant World premium card was earlier unmounted the same way (C1r-d).
  */
 
-import { BORDER, CARD, GOLD, INK, BODY, sans, serif_, SP, FS, LANDING_MAX } from '../theme.js';
+import { BORDER, CARD, GOLD, sans, SP, LANDING_MAX } from '../theme.js';
 import HomeHero from '../HomeHero.jsx';
 import { ModeSelector } from './ModeSelector.jsx';
 import PageHeader from '../primitives/PageHeader.jsx';
@@ -41,12 +41,6 @@ export function WizardEmptyState({
   // rendered inside the merged card below the gold divider.
   const modeSection = (
     <>
-      <h2 style={{ margin: 0, fontFamily: serif_, fontWeight: 600, fontSize: FS.xl, color: INK, lineHeight: 1.2 }}>
-        Want full control?
-      </h2>
-      <p style={{ margin: `${SP.xs}px auto 0`, maxWidth: 480, fontFamily: serif_, fontStyle: 'italic', fontSize: FS.sm, color: BODY, lineHeight: 1.55 }}>
-        Use one of the modes below.
-      </p>
       {/* No mode is selected on this landing, so no card is active — ModeSelector
           reads `mode` as undefined. */}
       <ModeSelector mode={undefined} onModeChange={setWizardMode} />
@@ -57,7 +51,7 @@ export function WizardEmptyState({
     <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xl, maxWidth: LANDING_MAX, margin: '0 auto', padding: `${SP.xl}px 0` }}>
       {merged ? (
         <section
-          aria-label="Create a settlement"
+          aria-label="Forge a settlement"
           style={{
             // ONE flat parchment plate holding both sections (the gold rule below
             // the instant-generator hero divides it from the mode picker).
@@ -82,9 +76,7 @@ export function WizardEmptyState({
         // header text bare on the painted page.
         <div style={{ background: CARD, border: `1px solid ${BORDER}`, padding: `${SP.lg}px ${SP.lg}px 0` }}>
           <PageHeader
-            eyebrow="Forge a settlement"
-            title="Create a settlement"
-            subtitle="Choose a generation mode to get started."
+            title="Forge a settlement"
             size="lg"
           />
         </div>

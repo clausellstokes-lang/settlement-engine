@@ -1,5 +1,6 @@
 import Button from '../primitives/Button.jsx';
 import { GOLD_TXT } from '../theme.js';
+import { voteCountLabel } from './galleryUtils.js';
 
 export default function VoteButton({ count = 0, voted = false, disabled = false, isSignedIn = true, onClick }) {
   const votes = Math.max(0, Number(count) || 0);
@@ -15,7 +16,7 @@ export default function VoteButton({ count = 0, voted = false, disabled = false,
       size="sm"
       title={label}
       aria-pressed={voted}
-      aria-label={`${label} (${votes} votes)`}
+      aria-label={`${label} (${voteCountLabel(votes)})`}
       disabled={disabled}
       // Button `sm` is 32px; this named vote control must clear the 44px
       // at-the-table touch floor, so override the undersized primitive here.
@@ -25,7 +26,7 @@ export default function VoteButton({ count = 0, voted = false, disabled = false,
         onClick?.();
       }}
     >
-      <span style={{ color: GOLD_TXT, fontWeight: 700 }}>{votes}</span>
+      <span style={{ color: GOLD_TXT, fontWeight: 700 }}>{voteCountLabel(votes)}</span>
     </Button>
   );
 }

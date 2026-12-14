@@ -39,6 +39,9 @@ import Badge from '../primitives/Badge.jsx';
 import Disclosure from '../primitives/Disclosure.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+// L11 (ruled by message): the clerk's affordance shows only while this is true. Its module imports nothing, so
+// reading it loads no module of the clerk (lib/tableClerk.js stays behind the control's own dynamic import).
+import { TABLE_CLERK_OFFERED } from '../../lib/tableClerkOffered.js';
 
 // House-voice labels for the closed vocabulary (the chronicler's register).
 const KIND_LABELS = {
@@ -155,6 +158,11 @@ export default function TableLedgerPanel() {
   }
 
   const incidentNeedsCanon = kind === 'incident' && phase !== 'canon';
+  // AN ERROR WITH ITS REMEDY IS TRUE FOR THE READER WHO READS IT (the chair, 2026-12-14, the first screens' row 18):
+  // "Canonize" is the first act only of a reader whose settlement is saved. The panel reads no account, so it cannot
+  // tell a visitor (sign in first) from a signed-in reader with an unsaved draft (save first): the line is shown
+  // only where it is true, on a saved settlement.
+  const savedHere = typeof ownerKey === 'string' && ownerKey.startsWith('save:');
   const targetChosen = !spec.needsTarget || !!targetRef;
   const canRecord = targetChosen && !incidentNeedsCanon;
 
@@ -175,10 +183,9 @@ export default function TableLedgerPanel() {
   }
 
   return (
-    <Card title="The Session Ledger" kicker="At the table">
+    <Card title="The Session Ledger">
       <p style={{ fontFamily: sans, fontSize: FS.sm, color: MUTED, margin: `0 0 ${SP.md}px` }}>
-        Record what happened at your table. Each entry becomes a typed, bounded line the world
-        remembers, and your own words are kept, verbatim, on the receipt.
+        Record what happened at your table. Your own words are kept with each entry.
       </p>
 
       <div style={{ marginBottom: SP.md }}>
@@ -222,11 +229,11 @@ export default function TableLedgerPanel() {
           style={{ ...selectStyle, resize: 'vertical', minHeight: 44 }}
         />
         <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: MUTED, margin: `${SP.xs}px 0 0` }}>
-          Kept verbatim on the receipt. Never fed to the engine. Flavor only.
+          Kept verbatim on the receipt. Flavor only.
         </p>
       </div>
 
-      {incidentNeedsCanon && (
+      {incidentNeedsCanon && savedHere && (
         <p style={{ fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile), color: AMBER_DEEP, margin: `0 0 ${SP.sm}px` }}>
           Canonize this settlement to write a chronicle line.
         </p>
@@ -237,7 +244,7 @@ export default function TableLedgerPanel() {
 
       <div style={{ display: 'flex', gap: SP.sm, alignItems: 'center' }}>
         <Button variant="primary" size="sm" onClick={record} disabled={!canRecord}>Record it</Button>
-        <TableClerkAffordance
+        {TABLE_CLERK_OFFERED && <TableClerkAffordance
           // The clerk grounds on the SAME rosters the manual picker offers: canonical
           // stressors (all aliases), the compromised exposure roster, and the
           // institutions/resources the economy verbs act on — so the two paths can
@@ -258,12 +265,12 @@ export default function TableLedgerPanel() {
             'table-event',
             { directive: buildTableEffect(rec), record: rec },
           )}
-        />
+        />}
       </div>
 
       {tableEvents.length > 0 && (
         <div style={{ marginTop: SP.lg, borderTop: `1px solid ${SLATE_BG}`, paddingTop: SP.md }}>
-          <span style={labelStyle(mobile)}>{tableEvents.length} recorded, awaiting the world</span>
+          <span style={labelStyle(mobile)}>{tableEvents.length} to apply</span>
           <ul style={{ listStyle: 'none', margin: `${SP.xs}px 0 ${SP.md}px`, padding: 0, display: 'flex', flexDirection: 'column', gap: SP.xs }}>
             {tableEvents.map((e) => (
               <li key={e.id} style={{ display: 'flex', alignItems: 'center', gap: SP.sm, fontFamily: sans, fontSize: FS.sm, color: INK }}>
@@ -275,7 +282,7 @@ export default function TableLedgerPanel() {
             ))}
           </ul>
           <div style={{ display: 'flex', gap: SP.sm }}>
-            <Button variant="primary" size="sm" onClick={commitTableEvents}>Let the world feel it</Button>
+            <Button variant="primary" size="sm" onClick={commitTableEvents}>Apply them</Button>
             <Button variant="ghost" size="sm" onClick={discardTableEvents} style={{ color: SLATE }}>Discard</Button>
           </div>
         </div>

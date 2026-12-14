@@ -27,6 +27,13 @@ vi.mock('../../src/lib/analytics.js', () => ({
   EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 
+// THE ONE WAY A TEST OPENS A DOOR (tests/helpers/openDoors.js): a module double. The landing's
+// See Cartographer is withheld while the Realm's door is closed (src/lib/underDevelopment.js,
+// the owner's order of 2026-12-06; the closed arm is tests/components/sellingDoors.test.jsx), so
+// this file opens that door and holds every assertion.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
+
 afterEach(cleanup);
 
 function renderLanding(props = {}) {
@@ -88,8 +95,6 @@ describe('THE WELCOME FLOOR — the journey renders from stills, film absent', (
     const named = {
       hero: landing.hero.cta,
       closer: landing.closer.cta,
-      forgeReadOn: landing.forge.readOn,
-      commonsReadOn: landing.commons.readOn,
       realm: landing.realm.cta,
     };
     for (const [role, name] of Object.entries(named)) {
@@ -99,9 +104,12 @@ describe('THE WELCOME FLOOR — the journey renders from stills, film absent', (
     // THE TWO ASKS: the hero's and the closer's, both forging, both real buttons.
     expect(screen.getAllByRole('button', { name: named.hero }).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByRole('button', { name: named.closer }).length).toBeGreaterThanOrEqual(1);
-    // THE HAND-OFFS: read-on links are controls, not decorative spans (§3.8).
-    expect(screen.getAllByRole('button', { name: named.forgeReadOn }).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByRole('button', { name: named.commonsReadOn }).length).toBeGreaterThanOrEqual(1);
+    // THE HAND-OFFS ARE CUT: RULED-1 L7 took both "Read on" signposts ("Read on: the voice",
+    // "Read on: set out") and their controls with them (d68591937d; the chair's ruling T-40).
+    // The arm held that each was a real button; it now holds that the landing shows none.
+    expect(landing.forge.readOn).toBeUndefined();
+    expect(landing.commons.readOn).toBeUndefined();
+    expect(screen.queryAllByRole('button', { name: /^Read on/ })).toHaveLength(0);
     // The one middle ask that survived: it is launch-locked, so it renders as a
     // DISABLED button until purchases open — present, and deliberately inert.
     expect(screen.getAllByRole('button', { name: new RegExp(named.realm) }).length).toBeGreaterThanOrEqual(1);

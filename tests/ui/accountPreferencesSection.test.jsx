@@ -7,6 +7,10 @@
  * setProductPref. Email choices live in the separate durable category section.
  */
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest';
+// THE REALM DOOR (src/lib/underDevelopment.js) is opened for this file by the one helper
+// (tests/helpers/openDoors.js): it pins what the open Realm offers, every assertion held.
+vi.mock('../../src/lib/underDevelopment.js', async (importOriginal) =>
+  (await import('../helpers/openDoors.js')).openDoors(await importOriginal(), ['realm']));
 import { render, cleanup, fireEvent, screen } from '@testing-library/react';
 
 afterEach(cleanup);

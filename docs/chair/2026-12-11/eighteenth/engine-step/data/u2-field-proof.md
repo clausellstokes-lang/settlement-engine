@@ -1,0 +1,93 @@
+# THE PROOF BY FIELD (E-115 point 3 (l))
+
+Old tree `da5fb7befaab339c5369fef7468658fb551f0a4f`; new tree `da5fb7befaab339c5369fef7468658fb551f0a4f` (with uncommitted changes). Tool: `tools/field-proof.mjs` (births by `tools/field-digest.mjs`, 131 s and 127 s).
+
+Births compared: 720 old, 720 new, 0 unmatched. TOWNS IN WHICH ANY FIELD MOVED: 113. FIELDS THAT MOVED: 85.
+
+| Field (top two levels) | thorp | hamlet | village | town | city | metropolis | All |
+|---|---|---|---|---|---|---|---|
+| `simulationTrace` | 0 | 20 | 17 | 18 | 18 | 40 | 113 |
+| `generationCoherenceReceipt` | 0 | 19 | 17 | 18 | 18 | 40 | 112 |
+| `generationCoherenceReceipt.judgments` | 0 | 19 | 17 | 18 | 18 | 40 | 112 |
+| `availableServices` | 0 | 17 | 17 | 18 | 18 | 40 | 110 |
+| `availableServices.equipment` | 0 | 17 | 17 | 18 | 18 | 40 | 110 |
+| `economicState` | 0 | 17 | 17 | 18 | 18 | 40 | 110 |
+| `economicState.compound` | 0 | 17 | 17 | 18 | 18 | 40 | 110 |
+| `economicState.safetyProfile` | 0 | 17 | 17 | 18 | 18 | 40 | 110 |
+| `institutions` | 0 | 17 | 17 | 18 | 18 | 40 | 110 |
+| `npcs` | 0 | 17 | 17 | 18 | 18 | 40 | 110 |
+| `relationships` | 0 | 17 | 17 | 18 | 18 | 40 | 110 |
+| `resourceAnalysis` | 0 | 11 | 11 | 12 | 14 | 27 | 75 |
+| `resourceAnalysis.gaps` | 0 | 9 | 9 | 11 | 13 | 23 | 65 |
+| `powerStructure` | 0 | 6 | 5 | 9 | 14 | 29 | 63 |
+| `resourceAnalysis.imports` | 0 | 8 | 10 | 10 | 13 | 21 | 62 |
+| `economicState.activeChains` | 0 | 5 | 11 | 10 | 13 | 22 | 61 |
+| `prominentRelationship` | 0 | 10 | 6 | 11 | 8 | 22 | 57 |
+| `prominentRelationship.phrasing` | 0 | 10 | 6 | 11 | 8 | 22 | 57 |
+| `conflicts` | 0 | 2 | 5 | 7 | 14 | 28 | 56 |
+| `powerStructure.conflicts` | 0 | 2 | 5 | 7 | 14 | 28 | 56 |
+| `prominentRelationship.full` | 0 | 10 | 6 | 10 | 8 | 22 | 56 |
+| `prominentRelationship.tension` | 0 | 10 | 6 | 10 | 8 | 22 | 56 |
+| `prominentRelationship.npc2` | 0 | 8 | 6 | 9 | 7 | 21 | 51 |
+| `prominentRelationship.npc1` | 0 | 6 | 5 | 6 | 7 | 17 | 41 |
+| `economicViability` | 0 | 2 | 1 | 2 | 10 | 25 | 40 |
+| `availableServices.legal` | 0 | 0 | 1 | 5 | 11 | 20 | 37 |
+| `availableServices.transport` | 0 | 3 | 7 | 5 | 8 | 14 | 37 |
+| `economicState.primaryExports` | 0 | 8 | 8 | 8 | 7 | 4 | 35 |
+| `availableServices.healing` | 0 | 3 | 3 | 5 | 8 | 15 | 34 |
+| `availableServices.information` | 0 | 1 | 0 | 3 | 11 | 19 | 34 |
+| `availableServices.employment` | 0 | 2 | 2 | 4 | 9 | 16 | 33 |
+| `economicState.primaryImports` | 0 | 2 | 8 | 6 | 10 | 7 | 33 |
+| `economicViability.plotHooks` | 0 | 2 | 1 | 2 | 7 | 18 | 30 |
+| `powerStructure.factionRelationships` | 0 | 2 | 1 | 4 | 8 | 13 | 28 |
+| `defenseProfile` | 0 | 5 | 1 | 2 | 7 | 12 | 27 |
+| `pressureSentence` | 0 | 7 | 5 | 4 | 2 | 7 | 25 |
+| `prominentRelationship.type` | 0 | 7 | 4 | 4 | 4 | 6 | 25 |
+| `availableServices.food` | 0 | 1 | 0 | 5 | 8 | 10 | 24 |
+| `availableServices.entertainment` | 0 | 0 | 0 | 4 | 10 | 9 | 23 |
+| `defenseProfile.scores` | 0 | 5 | 1 | 2 | 3 | 8 | 19 |
+| `economicState.localProduction` | 0 | 3 | 3 | 2 | 5 | 5 | 18 |
+| `economicState.tradeDependencies` | 0 | 2 | 0 | 1 | 7 | 8 | 18 |
+| `availableServices.magic` | 0 | 0 | 1 | 0 | 7 | 8 | 16 |
+| `economicState.incomeSources` | 0 | 6 | 1 | 4 | 2 | 3 | 16 |
+| `availableServices.criminal` | 0 | 0 | 0 | 2 | 5 | 7 | 14 |
+| `defenseProfile.institutions` | 0 | 0 | 0 | 0 | 7 | 7 | 14 |
+| `economicState.foodSecurity` | 0 | 4 | 0 | 1 | 3 | 6 | 14 |
+| `arrivalScene` | 0 | 5 | 2 | 0 | 4 | 1 | 12 |
+| `defenseProfile.readiness` | 0 | 5 | 1 | 1 | 2 | 3 | 12 |
+| `economicViability.summary` | 0 | 0 | 1 | 0 | 3 | 8 | 12 |
+| `stress` | 0 | 5 | 1 | 1 | 1 | 4 | 12 |
+| `stress.cast` | 0 | 5 | 1 | 1 | 1 | 4 | 12 |
+| `stressors` | 0 | 5 | 1 | 1 | 1 | 4 | 12 |
+| `stressors.cast` | 0 | 5 | 1 | 1 | 1 | 4 | 12 |
+| `powerStructure.factions` | 0 | 3 | 1 | 1 | 2 | 3 | 10 |
+| `spatialLayout` | 0 | 0 | 0 | 2 | 4 | 4 | 10 |
+| `spatialLayout.quarters` | 0 | 0 | 0 | 2 | 4 | 4 | 10 |
+| `economicState.institutionalServices` | 0 | 0 | 0 | 1 | 6 | 2 | 9 |
+| `economicViability.warnings` | 0 | 0 | 0 | 0 | 4 | 5 | 9 |
+| `history` | 0 | 3 | 2 | 1 | 1 | 2 | 9 |
+| `economicState.prosperityStanding` | 0 | 5 | 1 | 1 | 0 | 1 | 8 |
+| `economicState.prosperity` | 0 | 5 | 1 | 1 | 0 | 0 | 7 |
+| `economicViability.metrics` | 0 | 0 | 0 | 0 | 3 | 4 | 7 |
+| `powerStructure.economyInputFingerprint` | 0 | 5 | 1 | 1 | 0 | 0 | 7 |
+| `powerStructure.publicLegitimacy` | 0 | 5 | 1 | 1 | 0 | 0 | 7 |
+| `resourceAnalysis.priorityNotes` | 0 | 3 | 0 | 1 | 0 | 2 | 6 |
+| `defenseProfile.traditions` | 0 | 0 | 0 | 0 | 0 | 5 | 5 |
+| `generationCoherenceReceipt.repairs` | 0 | 0 | 0 | 0 | 4 | 1 | 5 |
+| `availableServices.lodging` | 0 | 0 | 0 | 3 | 0 | 1 | 4 |
+| `defenseProfile.economicGates` | 0 | 2 | 0 | 1 | 0 | 1 | 4 |
+| `economicViability.issues` | 0 | 0 | 0 | 0 | 1 | 3 | 4 |
+| `history.founding` | 0 | 2 | 1 | 1 | 0 | 0 | 4 |
+| `history.legacyAnnotations` | 0 | 1 | 1 | 0 | 1 | 1 | 4 |
+| `economicState.economicComplexity` | 0 | 2 | 1 | 0 | 0 | 0 | 3 |
+| `history.currentTensions` | 0 | 0 | 0 | 0 | 1 | 2 | 3 |
+| `economicState.situationDesc` | 0 | 1 | 0 | 1 | 0 | 0 | 2 |
+| `economicViability.suggestions` | 0 | 0 | 0 | 0 | 2 | 0 | 2 |
+| `history.eventsTimeline` | 0 | 0 | 0 | 0 | 1 | 1 | 2 |
+| `history.historicalEvents` | 0 | 0 | 0 | 0 | 1 | 1 | 2 |
+| `activeConditions` | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| `history.historicalCharacter` | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| `powerStructure.recentConflict` | 0 | 0 | 1 | 0 | 0 | 0 | 1 |
+| `resourceAnalysis.exploitation` | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| `resourceAnalysis.exports` | 0 | 1 | 0 | 0 | 0 | 0 | 1 |
+| `spatialLayout.layout` | 0 | 0 | 0 | 0 | 1 | 0 | 1 |

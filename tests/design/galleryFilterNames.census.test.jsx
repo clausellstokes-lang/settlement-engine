@@ -1,0 +1,56 @@
+/** @vitest-environment jsdom */
+/**
+ * tests/design/galleryFilterNames.census.test.jsx — P12 of the sixteenth chair's site
+ * defects (section C): a Gallery filter chip names a value as Create names it.
+ *
+ * Measured before the cure (/gallery, signed out, 1440): the Terrain chips read
+ * "Plains", "Forest", "Hills", "Riverside", "Desert" where Create's select reads
+ * "Plains / Farmland", "Forest / Woodland", "Rolling Hills", "River Valley",
+ * "Desert / Arid"; the Culture chips read "Germanic" where Create reads
+ * "Germanic-inspired". One thing, one name: Create's.
+ *
+ * Create's terrain words are read from ConfigurationPanel.jsx's own <option> lines,
+ * so the census holds the two together whichever side moves first. Its culture
+ * words come from CULTURE_PROFILES, the one home both now read. Magic and
+ * Prosperity have no counterpart a reader sets on Create, and are not held here.
+ */
+import { describe, it, expect, afterEach } from 'vitest';
+import { render, cleanup, within } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import GallerySidebar from '../../src/components/gallery/GallerySidebar.jsx';
+import { TERRAIN_OPTIONS, CULTURE_OPTIONS } from '../../src/components/gallery/galleryUtils.js';
+import { CULTURE_PROFILES } from '../../src/domain/cultureProfiles.js';
+
+const noop = () => {};
+
+function createTerrainLabels() {
+  const src = readFileSync(join(process.cwd(), 'src/components/ConfigurationPanel.jsx'), 'utf8');
+  const out = {};
+  for (const m of src.matchAll(/<option value="([a-z_]+)">([^<]+)<\/option>/g)) {
+    if (TERRAIN_OPTIONS.includes(m[1])) out[m[1]] = m[2];
+  }
+  return out;
+}
+
+function chipsUnder(container, heading) {
+  const h = [...container.querySelectorAll('h3')].find((el) => el.textContent.startsWith(heading));
+  return within(h.closest('section')).getAllByRole('button').map((b) => b.textContent);
+}
+
+describe('P12: the Gallery names a filter value as Create names it', () => {
+  afterEach(() => cleanup());
+
+  it('every Terrain chip reads Create’s word for the same terrain', () => {
+    const create = createTerrainLabels();
+    expect(Object.keys(create).sort()).toEqual([...TERRAIN_OPTIONS].sort());
+    const { container } = render(<GallerySidebar filters={{}} onToggleArray={noop} onToggleBool={noop} onClear={noop} isSignedIn={false} />);
+    expect(chipsUnder(container, 'Terrain')).toEqual(TERRAIN_OPTIONS.map((v) => create[v]));
+  });
+
+  it('every Culture chip reads Create’s word for the same tradition', () => {
+    const { container } = render(<GallerySidebar filters={{}} onToggleArray={noop} onToggleBool={noop} onClear={noop} isSignedIn={false} />);
+    expect(chipsUnder(container, 'Culture')).toEqual(CULTURE_OPTIONS.map((v) => CULTURE_PROFILES[v].label));
+  });
+});

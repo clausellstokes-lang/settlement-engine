@@ -33,12 +33,12 @@ function extractKeyLists(sql) {
 describe('gallery reaction vocabulary (GALLERY-2 phase 2)', () => {
   it('has exactly the six owner-approved labels, VERBATIM', () => {
     expect(REACTION_VOCAB.map(r => r.label)).toEqual([
-      'A world worth walking',
-      'Finely wrought',
-      'Steeped in history',
+      'Worth exploring',
+      'Well made',
+      'Good history',
       "I'd run a campaign here",
-      'The map speaks',
-      'True to life',
+      'Good map',
+      'Believable',
     ]);
   });
 

@@ -47,8 +47,8 @@ export default function SettlementDetailActions({
         title={canEdit
           ? (editMode
               ? 'Stop editing. Fields return to read-only display.'
-              : 'Edit dossier prose in place. Edited NPCs survive a reroll; the AI overlay passes them through.')
-          : 'Manual editing is a Cartographer feature. Click to upgrade.'}
+              : 'Edit dossier prose in place. Edited NPCs are kept when NPCs are regenerated.')
+          : 'Cartographer'}
       >
         {!canEdit ? 'Edit (Cartographer)' : (editMode ? 'Stop Editing' : 'Edit Dossier')}
         {editUpsellLocked && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
@@ -72,7 +72,7 @@ export default function SettlementDetailActions({
             size="sm"
             busy={exporting}
             onClick={onOpenExportSheet}
-            title="Choose Draft Brief / Canon Dossier / Timeline Packet."
+            title="Export"
           >
             {exporting ? 'Building PDF…' : 'Export Dossier'}
           </Button>

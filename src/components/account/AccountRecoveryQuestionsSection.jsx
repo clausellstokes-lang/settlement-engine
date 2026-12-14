@@ -15,7 +15,7 @@
  * get_my_security_question_ids, which returns only the question ids, never the
  * hash.
  *
- * Styling note: uses this tree's theme vocabulary (GOLD/BODY/swatch) —
+ * Styling note: uses this tree's theme vocabulary (BODY/swatch),
  * no new raw colors, so the raw-color ratchet is untouched.
  */
 import { useEffect, useState } from 'react';
@@ -23,7 +23,7 @@ import { useStore } from '../../store/index.js';
 import { securityQuestionText } from '../../data/securityQuestions.js';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
-import { GOLD, INK, BODY, MUTED, BORDER, SP, FS, swatch } from '../theme.js';
+import { INK, BODY, MUTED, BORDER, SP, FS, swatch } from '../theme.js';
 import Section from './AccountSection.jsx';
 import SecurityQuestionsFields from '../auth/SecurityQuestionsFields.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
@@ -63,12 +63,18 @@ export default function AccountRecoveryQuestionsSection() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [done, setDone] = useState(false);
+  // RULED-8 RQ2: a failed read is told apart from "none set".
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
     let alive = true;
     Promise.resolve(authGetSecurityQuestionIds?.())
-      .then((list) => { if (alive) setCurrent(Array.isArray(list) ? list : []); })
-      .catch(() => { if (alive) setCurrent([]); });
+      .then((list) => {
+        if (!alive) return;
+        setLoadFailed(!Array.isArray(list));
+        setCurrent(Array.isArray(list) ? list : []);
+      })
+      .catch(() => { if (alive) { setLoadFailed(true); setCurrent([]); } });
     return () => { alive = false; };
   }, [authGetSecurityQuestionIds]);
 
@@ -131,19 +137,6 @@ export default function AccountRecoveryQuestionsSection() {
 
         {done && <OkBanner>{t('auth.security.account.saved')}</OkBanner>}
 
-        {/* Gentle, non-blocking nudge: shown only when no questions are set and
-            the user has not already opened the editor. Calm callout, not a
-            warning — it points to the set control directly below. */}
-        {hasQuestions === false && !editing && !done && (
-          <div style={{
-            padding: `${SP.sm}px ${SP.md}px`, background: swatch['#FAF8F4'],
-            border: `1px solid ${BORDER}`, borderLeft: `3px solid ${GOLD}`,
-            fontSize: FS.sm, color: GOLD, lineHeight: 1.5,
-          }}>
-            {t('auth.security.account.nudge')}
-          </div>
-        )}
-
         {/* Status — set / not set, with the current questions listed when set. */}
         {current === null ? (
           <div style={{ fontSize: FS.sm, color: BODY }}>Loading…</div>
@@ -151,7 +144,9 @@ export default function AccountRecoveryQuestionsSection() {
           <div style={{ fontSize: FS.sm, color: INK, fontWeight: 600 }}>
             {hasQuestions
               ? t('auth.security.account.statusSet')
-              : t('auth.security.account.statusNotSet')}
+              : loadFailed
+                ? t('auth.security.account.statusLoadFailed')
+                : t('auth.security.account.statusNotSet')}
           </div>
         )}
 

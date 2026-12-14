@@ -81,8 +81,7 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
     setRefusal(null);
     const result = destroySavedSettlement?.(save.id, cause.trim() || 'destroyed', { confirmName: typed });
     if (!result || result.ok === false) {
-      setRefusal(result?.userMessage
-        || 'The destruction was not recorded, so nothing about this settlement changed.');
+      setRefusal(result?.userMessage || 'The destruction was not recorded.');
       return;
     }
     onDestroyed?.();
@@ -100,7 +99,7 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
       </div>
       <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5, marginBottom: 8 }}>
         This writes the settlement&rsquo;s destruction into its canon and cannot be undone.
-        The dossier stays in your library, marked destroyed, so the campaign can still read
+        The dossier stays in your Library, marked destroyed, so the campaign can still read
         what was there. Type its exact name to confirm.
       </div>
       <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', marginBottom: 8 }}>

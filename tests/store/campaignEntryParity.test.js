@@ -360,7 +360,7 @@ describe('thin campaign entry parity', () => {
     expect(initSession).toHaveBeenCalledWith(store.get);
     expect(initFailure).toHaveBeenCalledWith(store.get, expect.any(Function));
     expect(initStatus).toHaveBeenCalledWith(store.get, expect.any(Function));
-    expect(store.state.campaignSyncError).toContain('could not be saved to the cloud');
+    expect(store.state.campaignSyncError).toContain('could not be saved to your account');
     expect(store.state.outboxStatus).toEqual({ queued: 3, failed: 1, inflight: 0 });
   });
 

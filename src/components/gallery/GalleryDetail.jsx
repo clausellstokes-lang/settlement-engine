@@ -4,7 +4,7 @@ import { t } from '../../copy/index.js';
 import { TIER_LABELS } from '../new/design.js';
 import {
   BLUE, BLUE_BG, BODY, BORDER, BORDER2, CARD, CARD_ALT, FS, GOLD, GREEN, GREEN_BG, INK, MUTED, PAGE_MAX, RED, RED_BG, SECOND, SP, sans, serif_ } from '../theme.js';
-import { formatDate, formatNumber, GALLERY_RESPONSIVE_CSS, human, shareGalleryDossier } from './galleryUtils.js';
+import { formatDate, formatNumber, GALLERY_RESPONSIVE_CSS, human, populationLabel, shareGalleryDossier } from './galleryUtils.js';
 import { useStore } from '../../store/index.js';
 import { sanitizeGalleryHtml } from '../../lib/sanitizeGalleryHtml.js';
 import { resolveSettlementTerrain } from '../../domain/resolveTerrain.js';
@@ -23,7 +23,7 @@ import GalleryReactionChips from './GalleryReactionChips.jsx';
 import GalleryReportDialog from './GalleryReportDialog.jsx';
 import VoteButton from './VoteButton.jsx';
 import { staffUnlocksPaidFeatures } from '../../lib/staffEntitlements.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { chromeFontSize } from '../../design/proseScale.js';
 
 const PublicDossierView = React.lazy(() => import('../PublicDossierView.jsx'));
 // The players' page (SW-B7 row (b)): a party link renders here, never the gallery's
@@ -149,7 +149,7 @@ export default function GalleryDetail({
 
   const meta = [
     TIER_LABELS[dossier.tier] || human(dossier.tier),
-    dossier.settlement?.population ? `${formatNumber(dossier.settlement.population)} population` : null,
+    dossier.settlement?.population ? populationLabel(dossier.settlement.population) : null,
     // THE ONE terrain read (domain/resolveTerrain.js). R-4 lane P-6, DECLARED
     // DISPLAY SHIFT (measured, vetoable by restoring the old chain on this line):
     // the old chain led with the never-written config.terrain, so this meta line
@@ -185,9 +185,6 @@ export default function GalleryDetail({
           <div style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 950, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Your gallery listing
           </div>
-          <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
-            This is your published settlement. Edit the listing details (image, description, tags, DM-private visibility) or remove it from the gallery. The public dossier always reflects your current saved settlement.
-          </p>
           {/* The listing editor (image crop, description, tags, visibility) is a
               full authoring form, so on mobile it defers to desktop. The public
               dossier below stays fully readable, and Vote/Share/Report stay live,
@@ -195,7 +192,7 @@ export default function GalleryDetail({
           {isMobile ? (
             <DesktopOnlyGate
               title="Edit your listing on a larger screen"
-              message="The listing editor (cover image, description, tags, and visibility) has room to work on desktop. Open this dossier there to change how your settlement appears in the gallery."
+              message={null}
             />
           ) : (
             <ShareToGallery
@@ -239,7 +236,9 @@ export default function GalleryDetail({
               {dossier.name || dossier.settlement?.name || t('gallery.untitled')}
             </h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap', color: MUTED, fontFamily: sans, fontSize: FS.sm, fontWeight: 850, textTransform: 'capitalize' }}>
-              <span>{meta.join(' / ')}</span>
+              <span>{meta.map((part, i) => (
+                <span key={part}>{i > 0 ? ' / ' : ''}<span style={dossier.settlement?.population && part === populationLabel(dossier.settlement.population) ? { textTransform: 'none' } : undefined}>{part}</span></span>
+              ))}</span>
               {/* Aliveness (GALLERY-2 phase 2) — renders nothing when un-stamped. */}
               <AlivenessBadge score={dossier.aliveness} size="md" />
             </div>
@@ -273,7 +272,7 @@ export default function GalleryDetail({
                   disabled={!purchasesAreOpen}
                   style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }}
                   onClick={() => onNavigate?.('pricing')}
-                  title="Importing a settlement into your library is a Cartographer feature"
+                  title="Cartographer can import settlements."
                 >
                   Import (premium)
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
@@ -286,7 +285,6 @@ export default function GalleryDetail({
                   variant="primary"
                   size="md"
                   onClick={() => onNavigate?.('generate')}
-                  title="Forge a settlement of your own"
                 >
                   {t('gallery.forgeYourOwn')}
                 </Button>

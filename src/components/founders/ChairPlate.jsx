@@ -1,9 +1,10 @@
 /**
- * founders/ChairPlate.jsx — A CHAIR IS AN OBJECT, NOT A LIST ROW (§2b).
+ * founders/ChairPlate.jsx — ONE HELD CHAIR, A ROW OF THE HALL'S RULED ROLL (§2b; set in the
+ * site grammar by SITE-PAGE FOUNDERS 2, the chair's ruling: the plate grid became a ruled list).
  *
- * One illuminated plate: the numeral engraved gold-on-dark, the founder's chosen
- * display (or the numeral standing alone, set just as formally), the seating date
- * in the covenant's tense, and — when the founder is also staff — the role ring.
+ * The seat's numeral, the founder's chosen display (or the chair standing alone, set
+ * just as formally), the seating date in the covenant's tense, and, when the founder
+ * is also staff, the role word and its ring.
  *
  * THE PLATE IS A BUTTON. Clicking it opens the bio drawer, so it must be a real
  * button element: keyboard-reachable, Enter/Space activated, focus-ringed. A div
@@ -14,27 +15,44 @@
  *
  * CONSENT (§6): the name renders only because the server projection released it.
  * A chair with no opted-in name is NOT a lesser chair and must never be styled as
- * an absence — it carries the same frame, the same gold, the same weight, and
+ * an absence — it carries the same row, the same rule, the same weight, and
  * reads "Seat XVII is held", which is already grand.
  *
  * THE RING NEVER CARRIES THE FACT ALONE (WCAG 1.4.1): the role is also written
  * beneath the name and spoken in the plate's accessible name.
  */
 import Button from '../primitives/Button.jsx';
-import { HALL, RING_TONE, RING_LABEL, numeralStyle, plateNameStyle, quietLineStyle, plateDelay } from './hallRegister.js';
+import { RING_TONE, RING_LABEL } from './hallRegister.js';
 import { chairNumeral, seatedLabel } from '../../lib/foundersHall.js';
-import { SP, FS, sans } from '../theme.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { SP } from '../theme.js';
+
+/* THE ROW'S CONTROL. The plate's control, as it was: the shared Button, the same accessible name, the same
+   drawer. Set as a row of the grammar's ruled list (SITE-PAGE FOUNDERS 2): no frame, no panel, no rise; the
+   row's words at the reading size, its parts set by the Hall's own stylesheet (src/styles/foundersHall.css).
+   The Button's inline style is the only way to undo its own (a stylesheet cannot outrank it without
+   !important, which the grammar's law forbids). */
+const ROW_CONTROL = Object.freeze({
+  width: '100%',
+  justifyContent: 'space-between',
+  alignItems: 'baseline',
+  gap: SP.lg,
+  textAlign: 'left',
+  whiteSpace: 'normal',
+  padding: `${SP.sm}px 0`,
+  border: 0,
+  borderRadius: 0,
+  color: 'var(--oc-ink-body)',
+  fontFamily: "'Lora', Georgia, serif",
+  fontSize: 16,
+  fontWeight: 400,
+});
 
 /**
  * @param {Object} props
  * @param {import('../../lib/foundersHall.js').HallChair} props.chair
- * @param {number} props.index               position in the rendered roll (reveal stagger only)
  * @param {(chair: object) => void} props.onOpen
  */
-export default function ChairPlate({ chair, index, onOpen }) {
-  const mobile = useIsMobile();
+export default function ChairPlate({ chair, onOpen }) {
   const numeral = chairNumeral(chair.chair);
   const seated = seatedLabel(chair.seatedAt);
   const ring = chair.ringRole || null;
@@ -52,59 +70,25 @@ export default function ChairPlate({ chair, index, onOpen }) {
   ].filter(Boolean).join(' · ');
 
   return (
-    // THE RING IS A BAND OF INK, NOT A SHADOW. The deep-craft idiom expresses
-    // rank through coverage and rules, never through elevation — so a staff
-    // founder's ring is a real 3px band of the role hue that the plate sits
-    // inside, and the ceremonial gold hairline stays untouched on top of it. A
-    // box-shadow ring would have been one line shorter and would have put the
-    // one glowing SaaS artifact in the product on its most formal surface.
-    <li style={{ listStyle: 'none', ...(ringTone ? { padding: 3, background: ringTone } : null) }}>
-      {/* The Button PRIMITIVE, never a bare element: the plate inherits the
-          house's focus ring, press motion, disabled semantics, and tap-target
-          floor for free, and the ceremony is applied as style on top. A bespoke
-          raw button here would have been the one control in the product that
-          quietly opts out of all of that. */}
+    // THE RING IS A BAND OF INK, NOT A SHADOW: a staff founder's row sits inside a
+    // real 3px band of the role hue (the chair's question Q2, its default: the band
+    // stays), the row's control on the paper inside it.
+    <li style={ringTone ? { padding: 3, background: ringTone } : undefined}>
       <Button
         variant="ghost"
         size="lg"
-        className="sf-hall-plate"
         onClick={() => onOpen && onOpen(chair)}
         aria-label={`${spoken}. Open this founder's plate.`}
-        style={{
-          animationDelay: plateDelay(index),
-          width: '100%',
-          textAlign: 'left',
-          whiteSpace: 'normal',
-          background: HALL.panel,
-          // The wax-seal frame: a gold hairline, square-cut. When the founder is
-          // also staff the ring rides OUTSIDE the gold as a second band, so the
-          // ceremonial gold is never replaced by a staff hue (§2).
-          border: `1px solid ${HALL.gold}`,
-          borderRadius: 0,
-          padding: SP.md,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          justifyContent: 'flex-start',
-          gap: SP.xs,
-          minHeight: 118,
-          fontWeight: 400,
-        }}
+        style={ringTone ? { ...ROW_CONTROL, padding: `${SP.sm}px ${SP.md}px`, '--sf-btn-bg': 'var(--sem-page-bg)' } : ROW_CONTROL}
       >
-        <span style={numeralStyle(mobile)}>Seat {numeral}</span>
-        <span style={{ ...plateNameStyle, fontStyle: named ? 'normal' : 'italic' }}>
-          {named ? chair.displayName : 'This chair is held'}
-        </span>
-        {ringLabel && (
-          <span style={{
-            fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700,
-            letterSpacing: '0.08em', textTransform: 'uppercase',
-            color: ringTone,
-          }}>
-            {ringLabel}
+        <span className="sg-hall-chair">
+          <span className="sg-hall-seat">Seat {numeral}</span>
+          <span className={named ? 'sg-hall-name' : 'sg-hall-name sg-hall-name--held'}>
+            {named ? chair.displayName : 'This chair is held'}
           </span>
-        )}
-        {seated && <span style={quietLineStyle(mobile)}>{seated}</span>}
+          {ringLabel && <span className="sg-hall-role">{ringLabel}</span>}
+        </span>
+        {seated && <span className="sg-num">{seated}</span>}
       </Button>
     </li>
   );

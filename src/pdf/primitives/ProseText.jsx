@@ -45,8 +45,9 @@ export function proseToPlainText(text) {
  * @param {object} [props.index]     The dossier entity index (vm.entityIndex).
  * @param {object} [props.style]     Style for the plain-text path / text segments.
  * @param {object} [props.linkStyle] Extra style merged onto each EntityRef.
+ * @param {object | null} [props.record] The print's record, handed to each EntityRef (a house through the door).
  */
-export function ProseText({ text, index, style, linkStyle }) {
+export function ProseText({ text, index, style, linkStyle, record = null }) { // NAMES BUILD 6: `record`, handed to each EntityRef
   const segments = tokenizeProse(text);
   // Token-free prose (every same-seed golden, every pre-token narrative) is a
   // single text segment → render exactly as the pre-wiring version did (one
@@ -66,6 +67,7 @@ export function ProseText({ text, index, style, linkStyle }) {
             fallback={seg.displayText}
             verbatim={seg.verbatim}
             style={linkStyle}
+            record={record}
           />
         ) : (
           <Text key={i} style={style}>{safe(seg.value)}</Text>

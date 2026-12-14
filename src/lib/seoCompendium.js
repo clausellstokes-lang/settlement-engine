@@ -136,7 +136,7 @@ export const COMPENDIUM_SECTION_META = Object.freeze({
   institutions: { title: 'Institutional catalog: SettlementForge Compendium',
                   desc: 'Every institution the simulator can generate, the conditions that select it, what it implies for the settlement, and how it interacts with others.' },
   operations:   { title: 'The operation registry: SettlementForge Compendium',
-                  desc: 'Every operation the engine can perform, with its class (canon / macro / mechanical), scope, the receipt it leaves, and whether it can be undone. The AI never appears as an author.' },
+                  desc: 'Every operation the engine can perform, with its class (canon / macro / mechanical), scope, the receipt it leaves, and whether it can be undone.' },
   calamity:     { title: 'Calamity reference: SettlementForge Compendium',
                   desc: 'The one unified calamity mechanic, its cosmetic terrain flavours, and its severity bands. Honest by design: a flood and a fire differ in the telling, not the maths.' },
   az:           { title: 'A–Z index: SettlementForge Compendium',

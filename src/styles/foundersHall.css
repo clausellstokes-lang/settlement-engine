@@ -1,0 +1,81 @@
+/* foundersHall.css: THE FOUNDERS' HALL'S RULES OF ITS OWN, under the grammar (src/styles/siteGrammar.css), each
+   under `.sg.sg-hall` so they reach no other page (SITE-PAGE FOUNDERS 2, the seventeenth chair's ruling on the Hall,
+   recorded in docs/chair/2026-12-08/seventeenth/site-pages/founders/STATE.md).
+
+   THE LAW OF THIS SHEET is the grammar's (tests/design/siteGrammarSheet.test.js reads this file too): every selector
+   under the root, nothing rounded, no shadow, no colour but a token, no !important, no text under 14 px at desk width
+   nor under 12 px on a phone.
+
+   1. THE PAPER. The Hall keeps its full painting and takes no wash (it has no entry in VIEW_GROUNDS), so the grammar's
+      sheet, which has no paper of its own, is given one here: flat page tone, square, no shadow, at the grammar's
+      measures (the 666 px reading box, the 552 px line). The painting stands round it.
+   2. THE CLAUSES. The covenant's three sentences, numbered by figures this sheet sets (marks, not words: the Hall's
+      words pin holds). They are paragraphs, not list items: the owner's display law is held by a test that counts the
+      page's list items, and only held chairs may be list items (the chair's question Q1, its default).
+   3. THE ROLL'S ROW. A held chair's row: the seat, the name (a held chair with no name in italic, as its plate set
+      it), the role word of a staff founder, and the seated line as the row's figure.
+   4. THE LETTER. The letter's fields at the grammar's measures; its box flat and square. */
+
+/* 1. THE PAPER */
+.sg.sg-hall .sg-sheet { background: var(--sem-page-bg); }
+
+/* The house seal at the head, over the kicker (the shared HouseDevice draws its own size). */
+.sg.sg-hall .sg-head > img { display: block; margin: 0 0 var(--space-2); }
+
+/* 2. THE CLAUSES */
+.sg.sg-hall .sg-clauses { counter-reset: sg-clause; }
+.sg.sg-hall .sg-clauses > p { counter-increment: sg-clause; position: relative; padding-left: var(--space-6); }
+.sg.sg-hall .sg-clauses > p::before {
+  content: counter(sg-clause) ".";
+  position: absolute;
+  left: 0;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--oc-ink-secondary);
+}
+
+/* 3. THE ROLL'S ROW */
+.sg.sg-hall .sg-hall-chair { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-4); min-width: 0; }
+.sg.sg-hall .sg-hall-seat {
+  min-width: 5.5rem;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--oc-rubric);
+}
+.sg.sg-hall .sg-hall-name { color: var(--oc-ink-strong); }
+.sg.sg-hall .sg-hall-name--held { font-style: italic; color: var(--oc-ink-body); }
+.sg.sg-hall .sg-hall-role {
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--oc-ink-secondary);
+}
+.sg.sg-hall .sg-roll .sg-num { white-space: nowrap; }
+@media (max-width: 600px) {
+  .sg.sg-hall .sg-hall-seat, .sg.sg-hall .sg-hall-role { font-size: 12px; } /* PHONE_CHROME_FLOOR */
+  .sg.sg-hall .sg-hall-chair { flex-direction: column; align-items: flex-start; } /* the seat over the name on a phone */
+}
+
+/* 4. THE LETTER */
+.sg.sg-hall .sg-hall-letter { display: flex; flex-direction: column; gap: var(--space-6); }
+.sg.sg-hall .sg-hall-letter .sg-field { display: flex; flex-direction: column; max-width: var(--sg-read); }
+.sg.sg-hall .sg-hall-letter .sg-help-line { margin: 0 0 var(--space-2); }
+.sg.sg-hall .sg-hall-letter textarea {
+  display: block;
+  width: 100%;
+  padding: var(--space-3);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--oc-ink-strong);
+  background: var(--sem-page-bg);
+  border: 1px solid var(--oc-btn-border);
+  border-radius: 0;
+  resize: vertical;
+}
+.sg.sg-hall .sg-hall-letter textarea.is-refused { border-color: var(--oc-rubric); }
+.sg.sg-hall .sg-hall-refusal { color: var(--oc-rubric); }

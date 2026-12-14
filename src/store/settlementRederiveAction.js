@@ -23,6 +23,33 @@
  * importer roster is unmoved by this member.
  */
 import { rederive } from '../domain/edit/dmLayer.js';
+import { REFUSAL_REASONS, refusalOf } from '../lib/refusalReasons.js';
+import { sectionRerollRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
+
+/**
+ * WHAT A REFUSED RE-DERIVATION SAYS (ENGINE-CURE 16, unit B; the second reader's row S1). The
+ * store's one caller (`editSlice.js :: applyRosterDecreesAtTick`) hands its rejection here, the
+ * module it already loads, because its own static import list is pinned exact. Two refusals are
+ * the account's, and each is answered as the forge and the re-roll answer it:
+ *   - a session another device has claimed hands the page to the store's eviction, whose notice
+ *     says why, and records no refusal of its own (ENGINE-CURE 5, B1);
+ *   - an account that is not active is said in the re-roll's own sentence, unkeyed as the re-roll
+ *     records it: the settlement is unchanged (ENGINE-CURE 5, B2).
+ * Every other failure is left as it was: nothing recorded, nothing said. The caller writes nothing
+ * on any of them.
+ * @param {unknown} error the rejection
+ * @param {() => any} get the store's get (its `evictSession`)
+ * @param {(fn: (s: any) => void) => void} set the store's immer set
+ * @returns {void}
+ */
+export function sayRederiveRefusal(error, get, set) {
+  if (engineSessionSuperseded(error)) {
+    get().evictSession?.();
+    return;
+  }
+  if (sectionRerollRefusalOf(error).reason !== REFUSAL_REASONS.ACCOUNT_INACTIVE_REROLL) return;
+  set((s) => { s.lastRefusal = refusalOf(REFUSAL_REASONS.ACCOUNT_INACTIVE_REROLL); });
+}
 
 /** @type {?Promise<{ run: Function, getStepMeta: Function }>} */
 let _enginePromise = null;
