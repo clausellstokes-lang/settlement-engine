@@ -1004,3 +1004,63 @@ for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
     });
   });
 }
+
+/**
+ * SIM-FOCUS (site defects J, 2026-12-14): THE FOCUS COMES BACK TO "HOW THIS WAS SIMULATED" WHEN
+ * ITS PANEL SHUTS. Measured on every face that draws the control (the draft's toolbar, the
+ * Gallery's page, a players' link; the owner's saved dossier draws none), at 1440 and 390: the
+ * keyboard reaches it where the eye reads it (just before "Search this dossier"), a press puts
+ * the focus in its panel, and the panel's close hands it back. One face did not: on a phone the
+ * draft keeps the control in its "More draft actions" menu (WizardOutputToolbar.jsx), whose
+ * Escape listener on the document shut the menu with the panel, so the control was gone and the
+ * focus fell to the page's body. Red at c12f558f45.
+ */
+test.describe('phone layout: the draft\'s "How this was simulated" keeps the focus at 390px', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('SIM-FOCUS: from the draft\'s menu the keyboard opens the panel, and Escape or its close hands the focus back', async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-gm-sim', email: 'gm-sim@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'user',
+          displayName: 'Cartographer',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    await page.getByRole('button', { name: /^(Forge|Generate) a / }).first().click();
+    await page.getByPlaceholder('Search this dossier').first().waitFor({ timeout: 60_000 });
+    const focused = () => page.evaluate(() => {
+      const a = document.activeElement;
+      return a === document.body ? 'the page\'s body' : (a?.getAttribute('aria-label') || a?.textContent || '').trim();
+    });
+    const panel = page.getByRole('dialog', { name: 'How this was simulated' });
+    const menu = page.getByRole('menu', { name: 'Draft actions' });
+
+    await page.getByRole('button', { name: 'More draft actions', exact: true }).focus();
+    await page.keyboard.press('Enter');
+    await expect(menu).toHaveCount(1);
+    // The control is drawn lazily; the walk begins once it stands in the menu.
+    await expect(menu.getByRole('button', { name: 'How this was simulated' })).toBeVisible();
+    await page.keyboard.press('Tab');
+    expect(await focused(), 'the keyboard does not reach the control from the menu').toBe('How this was simulated');
+
+    for (const shut of ['Escape', 'its close']) {
+      await page.keyboard.press('Enter');
+      await expect(panel, 'a press on the control did not open its panel').toHaveCount(1);
+      expect(await page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]')), 'the focus did not enter the panel').toBe(true);
+      if (shut === 'Escape') await page.keyboard.press('Escape');
+      else await panel.getByRole('button', { name: 'Close', exact: true }).press('Enter');
+      await expect(panel, `${shut} did not shut the panel`).toHaveCount(0);
+      expect(await focused(), `when the panel shut by ${shut} the focus did not come back to the control`).toBe('How this was simulated');
+    }
+  });
+});
