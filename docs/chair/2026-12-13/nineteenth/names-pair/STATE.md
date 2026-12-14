@@ -731,7 +731,8 @@ letter). This seat's session: session_01ACmDYZs4rKQgsxwq2xh7T2.
 | unit | what | sha |
 |---|---|---|
 | base | the three gates and the named guards at `2ea35a08f8dc` (below) | no commit |
-| batch 5b | THE CAMPAIGN BOOK: the digest's key people (PAIR); the ties' entries print nowhere and keep today's word | (this commit) |
+| batch 5b | THE CAMPAIGN BOOK: the digest's key people (PAIR); the ties' entries print nowhere and keep today's word | `0865814157fb` |
+| batch 6 | SPEECH AND SENTENCES: MEASURED, the four sites each keep today's word (none can print an own title on the path that reaches it); no line of the product changes | (this commit) |
 
 ## THE BASE (at `2ea35a08f8dc`)
 
@@ -769,11 +770,43 @@ letter). This seat's session: session_01ACmDYZs4rKQgsxwq2xh7T2.
   `playerFilesAtRest` 1), and the new file's 2. The base's own; nothing new.
 - WORDS A VISITOR READS, old beside new: `FOR-THE-OWNER.md` point 8 (the maker's own book).
 
+## BATCH 6: SPEECH AND SENTENCES (face OWN), MEASURED: NO SITE TO FACE
+
+Each of the four files is OUTSIDE the engine's core closure (the probe that mirrors `computeEngineSharedDomain`, checked
+against a file a generator imports directly). Each site was measured over the 66 born towns (18 leaders whose office
+pairs) or, where no born town reaches it, by an appointment staged on the born Germanic town (Ludwig Huber to "Mayor" at
+the seat's house, quality popular, through `runEventPipeline`). Probes lived under `tests/`, deleted after their runs.
+
+- `voices/voicePlan.js:154` (a quote's byline): it prints the card's `title` FIRST and the office only where the card has
+  none. All 18 paired leaders carry a title ("the senior guild master", "the boat-headman"), so the office word never
+  reaches a byline. Today's word stands; a line of the account.
+- `dossier/plotHooks.js:530` (a hook's `role`): PAINTED NOWHERE. The Plot Hooks tab and the printed dossier do not print
+  it; tonight's table's hook card takes `hook.source` (the person's name, always set) before it; its one reader is the
+  maker's search, which matches on it (never in a player view). Facing it would only change what "Mayor" finds. Today's
+  word stands; a line of the account.
+- `entities/npcs.js:340` (the legitimacy line, "Popular new Mayor Ludwig Huber is widely accepted."): STORED on the
+  institution's marks and PRINTED NOWHERE: no surface prints a mark's description (the institution table and the
+  explanation read its type; one rule reads the staffing marks' text). Today's word stands; a line of the account.
+- `events/registry.js:304` (the appointment's narration, "<name> took up Mayor."): printed on the maker's pages (the
+  composer's preview, the archive panel). It is made from the town BEFORE the appointment (`eventPipeline.js:291`,
+  `batch.js:328`), where the appointee does not yet hold the office; the door faces only an office a card holds now
+  (`officeFace.js :: officeWordsOf`), as measured and standing for the people without a place (a former office). Staged:
+  the door gives "Mayor" for the appointee before, "Burgomaster" after. So it prints today's word in every case but one
+  holder appointed again to the office they hold. Today's word stands; a line of the account. THE OTHER HONEST READING,
+  NAMED FOR THE CHAIR AND NOT BUILT: a door that faces an office being taken (the role, the town and the appointee's sex,
+  where the role is the seat's office as today's table writes it), called from the narration.
+- FOUND, NOT MINE, NOT BUILT: the narration names the appointee by the target's id title-cased (`registry.js ::
+  labelOf`), and the successor's prompt sends the person's id, so the preview reads "Npc parish churches 2 5 took up
+  Mayor." on the maker's page. Sent to the chair.
+- NOTHING BORN MOVES; no file of the product changes; the guarantee's head is unchanged (no surface wired).
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
 |---|---|---|---|
 | the campaign book's ties' entries (`generateCampaignPDF.js:461,464`) | the plan: THE PAIR by `copiedRoleInFace` | today's word, a line of the account | measured: both fields are gathered and never painted; the release bar |
+| `voices/voicePlan.js:154`, `dossier/plotHooks.js:530`, `entities/npcs.js:340` | the plan: THE OWN TITLE | today's word, lines of the account | measured: the office never reaches the byline (a title first); the hook's role and the legitimacy line are painted nowhere; the release bar |
+| `events/registry.js:304` (the narration) | the plan: THE OWN TITLE | today's word, a line of the account | measured: made before the appointee holds the office; the door faces only an office held now (the cheaper of two honest readings, N-96 (b)) |
 | `tests/security/officePairWithheld.test.jsx` | its head lists batches 1 to 5a | its head lists batch 5b THE MAKER'S ALONE | a comment line; no case changed |
 
 ## LISTED FOR THE JOIN'S ONE SIGNING
@@ -792,7 +825,8 @@ T-1, T-4 point 10, T-7 point 3, T-12 (point 3 seats the brief), read at 18:36 UT
 ## NAMED, NOT BUILT
 
 - The tie rows of the relationships tab: waiting on the chair's word.
-- Speech and sentences (batch 6), the AI's inputs (batch 7): the RESUME PLAN's order.
+- The AI's inputs (batch 7): the RESUME PLAN's order.
+- Optional, on the chair's word: the narration's face by a door that faces an office being taken (batch 6, above).
 - Units 5, 6, 7, 9 (current to batch 5b) and 10 of START-NAMES-PAIR-1.
 
 ## RESUME PLAN (current at every push; a successor on another account starts here alone)
@@ -802,10 +836,9 @@ T-1, T-4 point 10, T-7 point 3, T-12 (point 3 seats the brief), read at 18:36 UT
    whole; every chair entry newer than T-12 that names this seat or lane. Run by name: the edge guard,
    `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`,
    `tests/domain/people/officeFace*.test.*` (all green at this tip). The base figures above are this tree's (N-96 (d)).
-2. BATCH 5b: BUILT AND PUSHED (this section). The exports are whole.
+2. BATCH 5b: BUILT AND PUSHED. BATCH 6: MEASURED AND PUSHED, no site to face (this section). The exports are whole.
 3. THE TIE ROWS WAIT: as NAMES PAIR 4's RESUME PLAN point 3 words it, on the chair's word naming the join's tip.
-4. NEXT, a batch a commit, pushed after each: (6) SPEECH AND SENTENCES, OWN: `voices/voicePlan.js:154`,
-   `dossier/plotHooks.js:530`, `entities/npcs.js:340`, `events/registry.js:304`. (7) THE AI'S INPUTS: `aiGrounding.js`,
+4. NEXT, a batch a commit, pushed after each: (7) THE AI'S INPUTS: `aiGrounding.js`,
    `ai/personaSlicer.js`, `npc/npcBank.js`, `dossierSearch.js`, `display/warResolve.js`,
    `summary/settlementQuickGuide.js`, `summary/tonightAtTheTable.js`, `traditions/traditionDescription.js`: a face each
    by what it prints, PLAIN where it cannot be told. FOR EACH FILE FIRST: is it in the engine's core closure; a core file

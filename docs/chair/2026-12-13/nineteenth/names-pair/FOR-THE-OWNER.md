@@ -64,8 +64,16 @@ Written by NAMES PAIR 2, NAMES PAIR 3 and NAMES PAIR 4, kept current at every pu
    - Kept as today, measured: the table of contacts between towns gathers each contact's office but prints only the
      names and the towns, so no office word of it reaches the page.
 
+9. WORDS SPOKEN AND SENTENCES (NAMES PAIR 5): measured, each kept as today.
+   - A quote's line under the speaker's name gives the person's calling in the town ("the senior guild master"), never
+     the office, for every leader whose office has a culture's word.
+   - The office kept with a plot hook, and the line "Popular new Mayor ... is widely accepted." kept with an appointment,
+     are printed nowhere in the app.
+   - When you appoint someone, the line "... took up Mayor." is written before the person holds the office, so it keeps
+     the plain word. A later change can give it the culture's word, if you want it.
+
 Not yet built (each prints today's word until its turn): the tie rows of the relationships page (they wait on two other
-lanes that change that page this day), the quotes and rumors.
+lanes that change that page this day), the rumors.
 
 Kept as today, measured (NAMES PAIR 4): the office beside a local person on a neighbour's card (no part of the app writes
 that row today, so no town reaches it); the people without a place (each row says a FORMER office, "former Mayor", and the
