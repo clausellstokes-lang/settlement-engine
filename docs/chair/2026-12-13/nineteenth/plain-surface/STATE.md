@@ -122,3 +122,39 @@ A successor starts here alone, in this order (N-96's order of worth). Estimates 
 9. UNIT 9: the close the start file words, with the twenty rows a visitor meets first, old beside new.
 10. LINE: 350,000 by the seat's own estimate or 600,000 by the harness as the chair tells it. Do not begin a unit you
     cannot finish.
+
+# PLAIN MEASURE 2 (the successor seat; `session_01FbPLbdNZbzHfftKjxo8Fd4`), from 00:04 UTC on 2026-12-14
+
+Seated by the chair's message (N-100 point 7, N-101 point 1); start file `prompts/START-PLAIN-MEASURE-2.txt` (sha256
+`a9c5ec33...9fa2`, matched). Its order of units replaces the RESUME PLAN above; that plan is history from here.
+
+## THE BASE (unit 1), 00:05 to 00:06 UTC
+
+- `lane/plain-surface-2026-12-13` by name at `02e8953194836b3217c802ddab95881338332ccc`, equal to HEAD, clean.
+- `npm ci` exit 0. `census.mjs` once: 48,462 rows, MACHINERY 1,502, UNSURE 18,938, 12,208 on the app's own surfaces;
+  `census.tsv` byte-identical to the predecessor's (only `counts.md`'s tree label differs; not committed). Sent.
+
+## THE UNITS (the start file's order)
+
+| unit | what | state |
+|---|---|---|
+| 1 | the base | DONE, sent 00:06 UTC |
+| 2 | the machinery's words inside a town's content | THE TWENTY SORTS PUSHED (`TOWN-WORDS.md`, the tool `town-words*.mjs`, `town-words.measure.jsx`, `town-words-counts.md`, `town-words.tsv`); the whole table and the mixed surfaces' split next |
+| 3 | the unsure rows marked APP or TOWN | NOT BEGUN |
+| 4 | one word for one thing (a proposal) | NOT BEGUN |
+| 5 | the guard, designed and measured | NOT BEGUN |
+| 6 | what the rendered check did not reach | NOT BEGUN |
+| 7 | the close | NOT BEGUN |
+
+## SIGNED BY THE SEAT (N-96)
+
+- The measure's set of towns: the golden master's 525, born by `birthConfig` (the app's way) rather than by the
+  golden's raw config: the town a person meets. One of two honest readings; the cheaper to explain.
+- The view read: the owner's premium page (the fullest a person sees); the other views named NOT REACHED.
+
+## RESUME PLAN (PLAIN MEASURE 2's, live)
+
+1. Read COMMON, the start file, this section, `TOWN-WORDS.md`.
+2. Rerun if the tree moved: `TW_TREE=<sha> node docs/chair/2026-12-13/nineteenth/plain-surface/town-words.mjs` (about
+   ten minutes): 525 towns, 740,137 lines of the town's content, sort C1 at 94,006 lines on `02e895319483`.
+3. Then the units above in order, from the first NOT DONE.

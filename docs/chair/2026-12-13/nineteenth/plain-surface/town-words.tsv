@@ -1,0 +1,922 @@
+sort	name	towns	wheres	text
+C1	a label and a colon where a sentence belongs (a label of one to three words)	480	export:Defense & Security:480	Military status: Infiltrated
+C1	a label and a colon where a sentence belongs (a label of one to three words)	479	export:Power:479	Stability: Vulnerable \(decisions shaped from outside\)
+C1	a label and a colon where a sentence belongs (a label of one to three words)	472	magic:472	Medical role: absent
+C1	a label and a colon where a sentence belongs (a label of one to three words)	462	export:Overview:462 export:Defense & Security:462	Safety: Moderate
+C1	a label and a colon where a sentence belongs (a label of one to three words)	454	export:Viability Assessment:454	Verdict: Viable
+C1	a label and a colon where a sentence belongs (a label of one to three words)	369	magic:369	Economic role: occasional
+C1	a label and a colon where a sentence belongs (a label of one to three words)	369	magic:369	Infrastructure role: occasional
+C1	a label and a colon where a sentence belongs (a label of one to three words)	369	magic:369	Military role: absent
+C1	a label and a colon where a sentence belongs (a label of one to three words)	328	substrate:328 magic:328	Reliance on magic: None
+C1	a label and a colon where a sentence belongs (a label of one to three words)	310	export:Power:310	Public legitimacy: Tolerated
+C1	a label and a colon where a sentence belongs (a label of one to three words)	298	export:History & Founding:298	Initial challenge: rival claimants to the land
+C1	a label and a colon where a sentence belongs (a label of one to three words)	298	export:Identity & Daily Life:298	Trade access: Road
+C1	a label and a colon where a sentence belongs (a label of one to three words)	267	export:Economics & Trade:267	Food: Secure
+C1	a label and a colon where a sentence belongs (a label of one to three words)	266	export:Crisis:266	Religious Authorities loses: its own people feel the crisis first.
+C1	a label and a colon where a sentence belongs (a label of one to three words)	264	npcs:264	Flaw: vain
+C1	a label and a colon where a sentence belongs (a label of one to three words)	261	export:Defense & Security:261	Readiness: Vulnerable
+C1	a label and a colon where a sentence belongs (a label of one to three words)	244	resources:244	Draws on: forest
+C1	a label and a colon where a sentence belongs (a label of one to three words)	243	npcs:243	Flaw: corrupt
+C1	a label and a colon where a sentence belongs (a label of one to three words)	240	npcs:240 export:NPC page:95	Flaw: lazy
+C1	a label and a colon where a sentence belongs (a label of one to three words)	237	export:NPC page:237	Power: 10
+C1	a label and a colon where a sentence belongs (a label of one to three words)	236	npcs:236	Flaw: cowardly Temperament: intuitive
+C1	a label and a colon where a sentence belongs (a label of one to three words)	235	npcs:235	Secret: Has been meeting with someone whose affiliation they now suspect. They didn't know at the time, and stopping the meetings would confirm they suspect something
+C1	a label and a colon where a sentence belongs (a label of one to three words)	229	npcs:229 export:NPC page:39	Flaw: vindictive
+C1	a label and a colon where a sentence belongs (a label of one to three words)	228	crisis:228 export:Tonight:228	Defence: No walls and no standing force.
+C1	a label and a colon where a sentence belongs (a label of one to three words)	228	npcs:228 export:NPC page:48	Flaw: cold-blooded
+C1	a label and a colon where a sentence belongs (a label of one to three words)	204	export:Institutions:204	Weavers/Textile workers: Cloth-work, more often than not guild-run.
+C1	a label and a colon where a sentence belongs (a label of one to three words)	202	npcs:202	Secret: Has been embezzling from the organisation they oversee for three years
+C1	a label and a colon where a sentence belongs (a label of one to three words)	200	resources:200	Draws on: grazing land
+C1	a label and a colon where a sentence belongs (a label of one to three words)	198	npcs:198	Temperament: candid
+C1	a label and a colon where a sentence belongs (a label of one to three words)	196	npcs:196	Temperament: temperate
+C1	a label and a colon where a sentence belongs (a label of one to three words)	196	npcs:196	Temperament: unflappable
+C1	a label and a colon where a sentence belongs (a label of one to three words)	194	npcs:194	Secret: Knows the settlement's most important legal document was fraudulently created
+C1	a label and a colon where a sentence belongs (a label of one to three words)	193	npcs:193	Secret: Has been keeping back a handful from every sack brought to the mill for grinding, and selling the extra flour on the side
+C1	a label and a colon where a sentence belongs (a label of one to three words)	192	export:NPC page:192	Power: 9
+C1	a label and a colon where a sentence belongs (a label of one to three words)	192	npcs:192	Temperament: prudent
+C1	a label and a colon where a sentence belongs (a label of one to three words)	191	npcs:191	Secret: Their correspondence has been read (by whom, they don't know), but the evidence is there for anyone paying attention
+C1	a label and a colon where a sentence belongs (a label of one to three words)	188	npcs:188 export:NPC page:7	Flaw: self-serving
+C1	a label and a colon where a sentence belongs (a label of one to three words)	187	export:Economics & Trade:187	Food: Pressured
+C1	a label and a colon where a sentence belongs (a label of one to three words)	186	npcs:186	Temperament: dependable
+C1	a label and a colon where a sentence belongs (a label of one to three words)	185	defense:185	Criminal structure: Semi-organized networks
+C1	a label and a colon where a sentence belongs (a label of one to three words)	184	resources:184	Draws on: quarry site
+C1	a label and a colon where a sentence belongs (a label of one to three words)	184	npcs:184	Flaw: suspicious
+C1	a label and a colon where a sentence belongs (a label of one to three words)	184	resources:184	Needs: Stone quarry, Stonemasons' guild
+C1	a label and a colon where a sentence belongs (a label of one to three words)	184	export:Resources & Production:184	Needs: Stone quarry, Stonemasons&#39; guild
+C1	a label and a colon where a sentence belongs (a label of one to three words)	184	export:Overview:184 export:Economics & Trade:184	Prosperity: Comfortable
+C1	a label and a colon where a sentence belongs (a label of one to three words)	183	npcs:183	Flaw: vengeful
+C1	a label and a colon where a sentence belongs (a label of one to three words)	182	npcs:182	Temperament: wise
+C1	a label and a colon where a sentence belongs (a label of one to three words)	181	npcs:181	Secret: Built a roof with green timber to save the cost, and the beams have started to split
+C1	a label and a colon where a sentence belongs (a label of one to three words)	181	npcs:181	Secret: Is the infiltrator, placed by an outside interest before the settlement's current leadership took power
+C1	a label and a colon where a sentence belongs (a label of one to three words)	178	npcs:178	Secret: Used poor wood for a large order of bows and sold them as seasoned yew
+C1	a label and a colon where a sentence belongs (a label of one to three words)	174	npcs:174	Flaw: petty Temperament: level-headed
+C1	a label and a colon where a sentence belongs (a label of one to three words)	173	npcs:173	Temperament: fair-minded
+C1	a label and a colon where a sentence belongs (a label of one to three words)	170	npcs:170	Temperament: humble
+C1	a label and a colon where a sentence belongs (a label of one to three words)	170	npcs:170	Temperament: loyal
+C1	a label and a colon where a sentence belongs (a label of one to three words)	169	relationships:169	At stake: Trust
+C1	a label and a colon where a sentence belongs (a label of one to three words)	169	npcs:169	Secret: Lets the furnace smoke and run-off poison the stream below the smelter, and pays a man to keep quiet
+C1	a label and a colon where a sentence belongs (a label of one to three words)	168	export:Institutions:168	Blacksmiths: Farriers, toolsmiths, and general forges in every quarter.
+C1	a label and a colon where a sentence belongs (a label of one to three words)	168	export:Institutions:168	Carpenters: Builders&#39; carpenters, joiners, and furniture makers, each trade organised under its guild.
+C1	a label and a colon where a sentence belongs (a label of one to three words)	168	export:Institutions:168	City hall: A commanding seat of civic government.
+C1	a label and a colon where a sentence belongs (a label of one to three words)	168	export:Economics & Trade:168	Complexity: Diversified {long-dash} broad institutional economic base
+F1	an app label run into the town's line with no stop (How they deal Gives…)	525	services:525 power:168	Economy Processes
+F1	an app label run into the town's line with no stop (How they deal Gives…)	525	substrate:525	Magical stability Adequate
+F1	an app label run into the town's line with no stop (How they deal Gives…)	525	export:Tonight:525	People to voice
+F1	an app label run into the town's line with no stop (How they deal Gives…)	525	magic:525	Risk moderate
+F1	an app label run into the town's line with no stop (How they deal Gives…)	525	magic:525	Service cost costly
+F1	an app label run into the town's line with no stop (How they deal Gives…)	519	substrate:519	Criminal opportunity Elevated
+F1	an app label run into the town's line with no stop (How they deal Gives…)	491	substrate:491	Social trust Strained
+F1	an app label run into the town's line with no stop (How they deal Gives…)	480	overview:480	Active crisis Infiltrated
+F1	an app label run into the town's line with no stop (How they deal Gives…)	453	magic:453	Legality regulated
+F1	an app label run into the town's line with no stop (How they deal Gives…)	431	plot_hooks:431	Infiltration Fear Event
+F1	an app label run into the town's line with no stop (How they deal Gives…)	381	services:381 power:115	Economy Gates production of
+F1	an app label run into the town's line with no stop (How they deal Gives…)	369	defense:369	Arcane Support None
+F1	an app label run into the town's line with no stop (How they deal Gives…)	369	magic:369	Institutional control unregulated
+F1	an app label run into the town's line with no stop (How they deal Gives…)	357	institutions:357	Backs Religious Authorities
+F1	an app label run into the town's line with no stop (How they deal Gives…)	357	power:357 export:NPC page:357 services:273	Religious Authorities
+F1	an app label run into the town's line with no stop (How they deal Gives…)	354	substrate:354	Housing pressure Adequate
+F1	an app label run into the town's line with no stop (How they deal Gives…)	353	overview:353	Monster Defense Critical
+F1	an app label run into the town's line with no stop (How they deal Gives…)	351	substrate:351	Economic capacity Adequate
+F1	an app label run into the town's line with no stop (How they deal Gives…)	351	traditions:351	Kept in Seedtime, the first week.
+F1	an app label run into the town's line with no stop (How they deal Gives…)	351	substrate:351	Religious authority Strained
+F1	an app label run into the town's line with no stop (How they deal Gives…)	348	npcs:348	How they deal Talks freely about the harvest and who brought what to the mill; it is a good place to hear who is short this year.
+F1	an app label run into the town's line with no stop (How they deal Gives…)	347	substrate:347	Trade connectivity Strained
+F1	an app label run into the town's line with no stop (How they deal Gives…)	346	substrate:346	Strength of the powers Adequate
+F1	an app label run into the town's line with no stop (How they deal Gives…)	345	substrate:345	Labor capacity Adequate
+F1	an app label run into the town's line with no stop (How they deal Gives…)	311	crisis:311 export:Crisis:311	no one yet named
+F1	an app label run into the town's line with no stop (How they deal Gives…)	311	substrate:311	Ruling authority Adequate
+F1	an app label run into the town's line with no stop (How they deal Gives…)	308	substrate:308	Healing capacity Strained
+F1	an app label run into the town's line with no stop (How they deal Gives…)	280	npcs:280	Disposition temperate
+F1	an app label run into the town's line with no stop (How they deal Gives…)	273	institutions:273	Backs Merchant Guilds
+F1	an app label run into the town's line with no stop (How they deal Gives…)	273	services:273 power:108 economics:26	Craft guilds
+F1	an app label run into the town's line with no stop (How they deal Gives…)	273	economics:273	Defence services Weapons training
+F1	an app label run into the town's line with no stop (How they deal Gives…)	273	services:273	Defence Town watch
+F1	an app label run into the town's line with no stop (How they deal Gives…)	268	power:268	Merchant Guilds↔Religious Authorities stable
+F1	an app label run into the town's line with no stop (How they deal Gives…)	267	substrate:267	Food Secure
+F1	an app label run into the town's line with no stop (How they deal Gives…)	267	overview:267	Food Security Secure
+F1	an app label run into the town's line with no stop (How they deal Gives…)	267	npcs:267	How they deal Gives a room and a meal, and keeps an eye on who you sit with and how long you stay.
+F1	an app label run into the town's line with no stop (How they deal Gives…)	266	crisis:266	Religious Authorities loses · its own people feel the crisis first
+F1	an app label run into the town's line with no stop (How they deal Gives…)	265	npcs:265	Disposition equitable
+F1	an app label run into the town's line with no stop (How they deal Gives…)	264	magic:264	Availability moderate
+F1	an app label run into the town's line with no stop (How they deal Gives…)	261	institutions:261	Craft guilds Crafts
+F1	an app label run into the town's line with no stop (How they deal Gives…)	257	npcs:257	Disposition wise
+F1	an app label run into the town's line with no stop (How they deal Gives…)	255	defense:255	Legal Infrastructure None
+F1	an app label run into the town's line with no stop (How they deal Gives…)	253	overview:253	Magical Capability Critical
+F1	an app label run into the town's line with no stop (How they deal Gives…)	252	power:252	Held under this authority
+F1	an app label run into the town's line with no stop (How they deal Gives…)	239	npcs:239	How they deal Gives a price for the job and a date; the price is fair and the date is optimistic.
+F1	an app label run into the town's line with no stop (How they deal Gives…)	238	npcs:238	Disposition intuitive
+F1	an app label run into the town's line with no stop (How they deal Gives…)	233	power:233	Could contend Religious Authorities Religious Minor
+F1	an app label run into the town's line with no stop (How they deal Gives…)	233	npcs:233	Disposition prudent
+F1	an app label run into the town's line with no stop (How they deal Gives…)	232	npcs:232	How they deal Keeps out of trouble by keeping away from you, and sends you to someone else when they can.
+F1	an app label run into the town's line with no stop (How they deal Gives…)	228	substrate:228	Law & order Strained
+F1	an app label run into the town's line with no stop (How they deal Gives…)	223	npcs:223	Disposition courteous
+F1	an app label run into the town's line with no stop (How they deal Gives…)	222	npcs:222	How they deal Asks where you are going before showing any map, and charges more for the places few people go.
+F1	an app label run into the town's line with no stop (How they deal Gives…)	220	npcs:220	Disposition level-headed
+F1	an app label run into the town's line with no stop (How they deal Gives…)	219	plot_hooks:219	Disaster Event
+F1	an app label run into the town's line with no stop (How they deal Gives…)	219	power:219	Seat held by Merchant Guilds holds the governing seat.
+F1	an app label run into the town's line with no stop (How they deal Gives…)	218	npcs:218	Disposition dependable
+F1	an app label run into the town's line with no stop (How they deal Gives…)	217	substrate:217	Healing capacity Adequate
+F1	an app label run into the town's line with no stop (How they deal Gives…)	217	economics:217	Legal Services Service Export○ Operational
+F1	an app label run into the town's line with no stop (How they deal Gives…)	216	plot_hooks:216	Religious Event
+F1	an app label run into the town's line with no stop (How they deal Gives…)	206	substrate:206	Defense readiness Critical
+L1	a line that starts in lower case (a key humanized, or a fragment)	429	crisis:429	instigator: an outside hand, unnamed
+L1	a line that starts in lower case (a key humanized, or a fragment)	357	export:NPC page:357	the miller
+L1	a line that starts in lower case (a key humanized, or a fragment)	356	npcs (title):356	self-serving
+L1	a line that starts in lower case (a key humanized, or a fragment)	311	crisis:311	collaborates: no power gains
+L1	a line that starts in lower case (a key humanized, or a fragment)	311	crisis:311 export:Crisis:311	no one yet named
+L1	a line that starts in lower case (a key humanized, or a fragment)	300	npcs (title):300	cowardly
+L1	a line that starts in lower case (a key humanized, or a fragment)	280	npcs (title):280	temperate
+L1	a line that starts in lower case (a key humanized, or a fragment)	273	export:NPC page:273	the innkeeper
+L1	a line that starts in lower case (a key humanized, or a fragment)	273	export:NPC page:273	the senior craft-guild master
+L1	a line that starts in lower case (a key humanized, or a fragment)	265	npcs (title):265	equitable
+L1	a line that starts in lower case (a key humanized, or a fragment)	264	npcs (title):264	vain
+L1	a line that starts in lower case (a key humanized, or a fragment)	257	npcs (title):257	manipulative
+L1	a line that starts in lower case (a key humanized, or a fragment)	257	npcs (title):257	wise
+L1	a line that starts in lower case (a key humanized, or a fragment)	252	npcs (title):252	lazy
+L1	a line that starts in lower case (a key humanized, or a fragment)	243	npcs (title):243	wrathful
+L1	a line that starts in lower case (a key humanized, or a fragment)	239	export:NPC page:239	the master carpenter
+L1	a line that starts in lower case (a key humanized, or a fragment)	238	npcs (title):238	intuitive
+L1	a line that starts in lower case (a key humanized, or a fragment)	233	npcs (title):233	prudent
+L1	a line that starts in lower case (a key humanized, or a fragment)	229	npcs (title):229	vindictive
+L1	a line that starts in lower case (a key humanized, or a fragment)	228	npcs (title):228	cold-blooded
+L1	a line that starts in lower case (a key humanized, or a fragment)	226	npcs (title):226	domineering
+L1	a line that starts in lower case (a key humanized, or a fragment)	225	npcs (title):225	greedy
+L1	a line that starts in lower case (a key humanized, or a fragment)	223	npcs (title):223 export:NPC page:84	courteous
+L1	a line that starts in lower case (a key humanized, or a fragment)	222	export:NPC page:222	the cartographer
+L1	a line that starts in lower case (a key humanized, or a fragment)	221	npcs (title):221	vengeful
+L1	a line that starts in lower case (a key humanized, or a fragment)	220	npcs (title):220	level-headed
+L1	a line that starts in lower case (a key humanized, or a fragment)	218	npcs (title):218 export:NPC page:18	dependable
+L1	a line that starts in lower case (a key humanized, or a fragment)	211	export:NPC page:211	the bowyer
+L1	a line that starts in lower case (a key humanized, or a fragment)	211	export:NPC page:211	the sawyer
+L1	a line that starts in lower case (a key humanized, or a fragment)	210	export:NPC page:210	the master weaver
+L1	a line that starts in lower case (a key humanized, or a fragment)	201	export:NPC page:201	the apothecary
+L1	a line that starts in lower case (a key humanized, or a fragment)	199	npcs (title):199	unflappable
+L1	a line that starts in lower case (a key humanized, or a fragment)	198	npcs (title):198	candid
+L1	a line that starts in lower case (a key humanized, or a fragment)	198	npcs (title):198	merciful
+L1	a line that starts in lower case (a key humanized, or a fragment)	197	npcs (title):197	petty
+L1	a line that starts in lower case (a key humanized, or a fragment)	195	export:NPC page:195	the master baker
+L1	a line that starts in lower case (a key humanized, or a fragment)	192	export:NPC page:192	the brewer
+L1	a line that starts in lower case (a key humanized, or a fragment)	189	npcs (title):189	humble
+L1	a line that starts in lower case (a key humanized, or a fragment)	189	npcs (title):189	stubborn
+L1	a line that starts in lower case (a key humanized, or a fragment)	186	export:NPC page:186	the master smith
+L1	a line that starts in lower case (a key humanized, or a fragment)	185	npcs (title):185	suspicious
+L1	a line that starts in lower case (a key humanized, or a fragment)	185	export:NPC page:185	the tailor
+L1	a line that starts in lower case (a key humanized, or a fragment)	185	export:NPC page:185	the warehouse factor
+L1	a line that starts in lower case (a key humanized, or a fragment)	184	export:Resources & Production:184	buildings, monuments
+L1	a line that starts in lower case (a key humanized, or a fragment)	184	npcs (title):184	callous
+L1	a line that starts in lower case (a key humanized, or a fragment)	184	npcs (title):184	envious
+L1	a line that starts in lower case (a key humanized, or a fragment)	183	npcs (title):183 export:NPC page:84	compassionate
+L1	a line that starts in lower case (a key humanized, or a fragment)	183	npcs (title):183 export:NPC page:35	pious
+L1	a line that starts in lower case (a key humanized, or a fragment)	182	npcs (title):182	deceitful
+L1	a line that starts in lower case (a key humanized, or a fragment)	182	export:NPC page:182	the senior guild master
+L1	a line that starts in lower case (a key humanized, or a fragment)	182	export:NPC page:182	the smelt master
+L1	a line that starts in lower case (a key humanized, or a fragment)	180	export:NPC page:180	the senior priest
+L1	a line that starts in lower case (a key humanized, or a fragment)	178	npcs (title):178	ruthless
+L1	a line that starts in lower case (a key humanized, or a fragment)	178	export:NPC page:178	the master butcher
+L1	a line that starts in lower case (a key humanized, or a fragment)	177	export:NPC page:177	the bath-keeper
+L1	a line that starts in lower case (a key humanized, or a fragment)	176	npcs (title):176	arrogant
+L1	a line that starts in lower case (a key humanized, or a fragment)	174	npcs (title):174	brave
+L1	a line that starts in lower case (a key humanized, or a fragment)	174	npcs (title):174	fair-minded
+L1	a line that starts in lower case (a key humanized, or a fragment)	174	export:NPC page:174	the garrison commander
+L1	a line that starts in lower case (a key humanized, or a fragment)	172	npcs (title):172	overbearing
+D1	a middle dot joining a name and a state	273	npcs:273	Houses of worship · first of Religious Authorities
+D1	a middle dot joining a name and a state	266	crisis:266	Religious Authorities loses · its own people feel the crisis first
+D1	a middle dot joining a name and a state	192	history (title):192	Disaster - 13y ago · still relevant today
+D1	a middle dot joining a name and a state	178	power:178	Merchant Guilds · a little stronger than its own members make it
+D1	a middle dot joining a name and a state	156	npcs:156	Cartographer's guild · member of Merchant Guilds
+D1	a middle dot joining a name and a state	150	npcs:150	Smelter · member of Merchant Guilds
+D1	a middle dot joining a name and a state	149	economics:149	Inns and taverns (district) · Public bathhouse
+D1	a middle dot joining a name and a state	147	economics:147	Sawmill · Carpenters
+D1	a middle dot joining a name and a state	144	npcs:144	Apothecary district · member of Merchant Guilds
+D1	a middle dot joining a name and a state	143	npcs:143	Front businesses · member of Merchant Guilds
+D1	a middle dot joining a name and a state	138	economics:138	Craft guilds · Bowyers & fletchers (guild)
+D1	a middle dot joining a name and a state	132	npcs:132	Specialized metalworkers · member of Merchant Guilds
+D1	a middle dot joining a name and a state	130	npcs:130	Sawmill · member of Merchant Guilds
+D1	a middle dot joining a name and a state	125	npcs:125	Blacksmiths · member of Merchant Guilds
+D1	a middle dot joining a name and a state	120	crisis:120	Elder Council loses · its own people feel the crisis first
+D1	a middle dot joining a name and a state	113	npcs:113	Chandler · member of Merchant Guilds
+D1	a middle dot joining a name and a state	112	npcs:112	Glassmakers · member of Merchant Guilds
+D1	a middle dot joining a name and a state	110	npcs:110	Dyer · member of Merchant Guilds
+D1	a middle dot joining a name and a state	103	npcs:103	Craft guilds · member of Merchant Guilds
+D1	a middle dot joining a name and a state	102	npcs:102	Furrier's district · member of Merchant Guilds
+D1	a middle dot joining a name and a state	101	npcs:101	Brewery · member of Merchant Guilds
+D1	a middle dot joining a name and a state	101	history (title):101	Infiltration Fear - 34y ago · still relevant today
+D1	a middle dot joining a name and a state	100	npcs:100	Beast trainers · member of Merchant Guilds
+D1	a middle dot joining a name and a state	100	npcs:100	Warehouse district · member of Merchant Guilds
+D1	a middle dot joining a name and a state	98	npcs:98	Midwife · member of Religious Authorities
+D1	a middle dot joining a name and a state	95	economics:95	Terrain cannot produce · Settlement necessity
+D1	a middle dot joining a name and a state	93	npcs:93	Inns and taverns (district) · member of Merchant Guilds
+D1	a middle dot joining a name and a state	85	export:NPC page:85	hospitable · Flaw: ruthless
+D1	a middle dot joining a name and a state	84	economics:84	Beast trainers · Merchant guilds
+D1	a middle dot joining a name and a state	84	economics:84	City hall · Multiple court buildings
+D1	a middle dot joining a name and a state	84	npcs:84	Garrison · first of Military/Guard
+D1	a middle dot joining a name and a state	84	economics:84	Garrison · Professional city watch
+D1	a middle dot joining a name and a state	84	npcs:84	House of worship · first of Religious Authorities
+D1	a middle dot joining a name and a state	84	history (title):84	Infiltration Fear - 31y ago · still relevant today
+D1	a middle dot joining a name and a state	84	export:NPC page:84	methodical · Flaw: corrupt
+D1	a middle dot joining a name and a state	84	economics:84	Multiple courthouses · City hall
+D1	a middle dot joining a name and a state	84	npcs:84	Multiple garrisons · first of Military/Guard
+D1	a middle dot joining a name and a state	84	economics:84	Multiple garrisons · Professional city watch
+D1	a middle dot joining a name and a state	84	economics:84	Multiple theaters · Bardic college
+D1	a middle dot joining a name and a state	84	npcs:84	Noble Houses · first of Noble Houses
+D1	a middle dot joining a name and a state	84	economics:84	Via:professional city watch · multiple garrisons
+D1	a middle dot joining a name and a state	84	npcs:84	Woodcarver · member of Merchant Guilds
+D1	a middle dot joining a name and a state	80	economics:80	Multiple adventurers' guilds · Veteran's lodge
+D1	a middle dot joining a name and a state	80	npcs:80	Veteran's lodge · member of Military/Guard
+D1	a middle dot joining a name and a state	73	npcs:73	Fish market · member of Merchant Guilds
+D1	a middle dot joining a name and a state	73	relationships:73	the potter · substantial · First Magnate
+D1	a middle dot joining a name and a state	72	npcs:72	Hired blades · member of Military/Guard · member of Merchant Guilds
+D1	a middle dot joining a name and a state	72	economics:72	Houses of worship · Grand temple · Major monasteries
+D1	a middle dot joining a name and a state	72	history (title):72	Infiltration Fear - 33y ago · still relevant today
+D1	a middle dot joining a name and a state	72	history (title):72	Infiltration Fear - 59y ago · still relevant today
+D1	a middle dot joining a name and a state	72	history (title):72	Infiltration Fear - 64y ago · still relevant today
+D1	a middle dot joining a name and a state	72	npcs:72	Luxury goods quarter · member of Merchant Guilds
+D1	a middle dot joining a name and a state	72	npcs:72	Major monasteries · second of Religious Authorities
+D1	a middle dot joining a name and a state	72	history (title):72	Political - 70y ago · still relevant today
+D1	a middle dot joining a name and a state	72	history (title):72	Religious - 13y ago · still relevant today
+D1	a middle dot joining a name and a state	72	history (title):72	Religious - 14y ago · still relevant today
+D1	a middle dot joining a name and a state	72	history (title):72	Religious - 18y ago · still relevant today
+D1	a middle dot joining a name and a state	72	economics:72	Specialized metalworkers · Luxury goods quarter
+D1	a middle dot joining a name and a state	72	economics:72	Via:major monasteries · Grand temple
+D1	a middle dot joining a name and a state	71	export:NPC page:71	equitable · Flaw: petty
+B2	a count in brackets after a name	252	services:252	Lodging(1)
+B2	a count in brackets after a name	192	power:192	↔Dependent(3)
+B2	a count in brackets after a name	185	npcs:185	Merchant Guilds (2)
+B2	a count in brackets after a name	182	npcs:182	Religious Authorities (1)
+B2	a count in brackets after a name	173	npcs:173	Military/Guard (3)
+B2	a count in brackets after a name	157	npcs:157	Religious Authorities (3)
+B2	a count in brackets after a name	157	services:157	Transportation(1)
+B2	a count in brackets after a name	156	services:156	Legal & financial(2)
+B2	a count in brackets after a name	156	power:156	The Powers (1)
+B2	a count in brackets after a name	154	power:154	⇌Symbiotic(1)
+B2	a count in brackets after a name	152	relationships:152	Enemies (1)
+B2	a count in brackets after a name	151	services:151	Lodging(3)
+B2	a count in brackets after a name	150	services:150	Healing(3)
+B2	a count in brackets after a name	137	services:137	Food & drink(1)
+B2	a count in brackets after a name	129	power:129	Institutions behind this power (7)
+B2	a count in brackets after a name	122	economics:122	✓ Productive (2)
+B2	a count in brackets after a name	120	services:120	Healing(2)
+B2	a count in brackets after a name	116	economics:98 relationships:18	All (3)
+B2	a count in brackets after a name	107	power:107	Institutions behind this power (8)
+B2	a count in brackets after a name	106	npcs:106	In no power (2)
+B2	a count in brackets after a name	103	relationships:103	Rivals (1)
+B2	a count in brackets after a name	99	npcs:99	In no power (1)
+B2	a count in brackets after a name	97	services:97	Lodging(2)
+B2	a count in brackets after a name	96	services:96	Legal & financial(1)
+B2	a count in brackets after a name	94	power:94	~Tense(1)
+B2	a count in brackets after a name	92	relationships:92	Leverage (1)
+B2	a count in brackets after a name	88	npcs:88	Merchant Guilds (3)
+B2	a count in brackets after a name	87	power:87	The Powers (4)
+B2	a count in brackets after a name	86	economics:86	✓ Productive (4)
+B2	a count in brackets after a name	86	economics:72 relationships:14	All (2)
+B2	a count in brackets after a name	84	power:84	↔Dependent(1)
+B2	a count in brackets after a name	84	npcs:84	Elder Council (1)
+B2	a count in brackets after a name	84	power:84	The Powers (2)
+B2	a count in brackets after a name	84	power:84	The Powers (7)
+B2	a count in brackets after a name	83	services:83	Transportation(2)
+B2	a count in brackets after a name	82	npcs:82	Arcane Orders (2)
+B2	a count in brackets after a name	82	services:82	Food & drink(3)
+B2	a count in brackets after a name	82	relationships:82	Patronage (2)
+B2	a count in brackets after a name	78	power:78	Institutions behind this power (2)
+B2	a count in brackets after a name	74	power:74	↓Subordinate(1)
+B2	a count in brackets after a name	73	npcs:73	Noble Houses (3)
+B2	a count in brackets after a name	66	power:66	Institutions behind this power (9)
+B2	a count in brackets after a name	64	services:64	Food & drink(2)
+B2	a count in brackets after a name	63	services:63	Information(1)
+B2	a count in brackets after a name	61	npcs:61	Town Council (3)
+B2	a count in brackets after a name	60	npcs:60	Household Council (1)
+B2	a count in brackets after a name	59	npcs:59	The Peerage (2)
+B2	a count in brackets after a name	59	services:59	Transportation(3)
+B2	a count in brackets after a name	58	economics:34 relationships:28	All (4)
+B2	a count in brackets after a name	58	services:58	Healing(11)
+B2	a count in brackets after a name	57	relationships:57	Leverage (13)
+B2	a count in brackets after a name	56	power:56	Institutions behind this power (6)
+B2	a count in brackets after a name	53	npcs:53	Craft Guilds (3)
+B2	a count in brackets after a name	51	economics:51	✓ Productive (1)
+B2	a count in brackets after a name	50	economics:50	✓ Productive (3)
+B2	a count in brackets after a name	50	relationships:50	Patronage (1)
+B2	a count in brackets after a name	50	npcs:50	Unranked members (8)
+B2	a count in brackets after a name	49	power:49	↓Subordinate(2)
+B2	a count in brackets after a name	48	services:48	Employment(3)
+B2	a count in brackets after a name	47	services:47	Magical services(5)
+N6	a unit cut short (18y ago, 16 pop., 3d)	264	history:264	13y
+N6	a unit cut short (18y ago, 16 pop., 3d)	264	history:264	13y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	192	history (title):192	Disaster - 13y ago · still relevant today
+N6	a unit cut short (18y ago, 16 pop., 3d)	159	history:159	89y
+N6	a unit cut short (18y ago, 16 pop., 3d)	159	history:159	89y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	108	history:108	99y
+N6	a unit cut short (18y ago, 16 pop., 3d)	108	history:108	99y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	108	history (title):108	Economic - 99y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	104	history:104	148y
+N6	a unit cut short (18y ago, 16 pop., 3d)	104	history:104	148y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	101	history:101	131y
+N6	a unit cut short (18y ago, 16 pop., 3d)	101	history:101	131y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	101	history:101	34y
+N6	a unit cut short (18y ago, 16 pop., 3d)	101	history:101	34y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	101	history (title):101	Infiltration Fear - 34y ago · still relevant today
+N6	a unit cut short (18y ago, 16 pop., 3d)	101	history (title):101	Political - 131y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	92	history (title):92	Religious - 148y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	87	history:87	14y
+N6	a unit cut short (18y ago, 16 pop., 3d)	87	history:87	14y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	87	history:87	95y
+N6	a unit cut short (18y ago, 16 pop., 3d)	87	history:87	95y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	87	history (title):87	Economic - 89y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	117y
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	117y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	132y
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	132y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	150y
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	150y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	170y
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	170y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	18y
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	18y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	215y
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	215y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	221y
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	221y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	251y
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	251y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	31y
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	31y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	348y
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	348y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	387y
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	387y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	418y
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history:84	418y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history (title):84	Demographic - 215y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history (title):84	Disaster - 387y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history (title):84	Economic - 150y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history (title):84	Economic - 221y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history (title):84	Economic - 95y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history (title):84	Infiltration Fear - 31y ago · still relevant today
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history (title):84	Magical - 170y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history (title):84	Occupation Legacy - 251y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history (title):84	Political - 117y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history (title):84	Political - 348y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history (title):84	Political - 418y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	84	history (title):84	Religious - 132y ago
+N6	a unit cut short (18y ago, 16 pop., 3d)	72	history:72	124y
+N6	a unit cut short (18y ago, 16 pop., 3d)	72	history:72	124y ago
+B1	a bracketed cause or condition after an entry's name	525	export:NPC page:525	Secrets (GM only)
+B1	a bracketed cause or condition after an entry's name	479	power:479	Vulnerable (decisions shaped from outside)
+B1	a bracketed cause or condition after an entry's name	273	services:273	Lodging (rooms to let)
+B1	a bracketed cause or condition after an entry's name	273	institutions:273	Services Lodging (rooms to let)
+B1	a bracketed cause or condition after an entry's name	199	services:199 power:6	Bowyers & fletchers (guild)
+B1	a bracketed cause or condition after an entry's name	191	npcs:191	Secret: Their correspondence has been read (by whom, they don't know), but the evidence is there for anyone paying attention
+B1	a bracketed cause or condition after an entry's name	168	services:168	Grain milling (a day away)
+B1	a bracketed cause or condition after an entry's name	168	services:168 economics:19 power:12	Inns and taverns (district)
+B1	a bracketed cause or condition after an entry's name	166	services:166	Rope (standard)
+B1	a bracketed cause or condition after an entry's name	158	services:158	Arcane services (illicit)
+B1	a bracketed cause or condition after an entry's name	156	services:156	Ale (wholesale)
+B1	a bracketed cause or condition after an entry's name	149	economics:149	Inns and taverns (district) · Public bathhouse
+B1	a bracketed cause or condition after an entry's name	144	institutions:144	Services Grain milling (a day away)
+B1	a bracketed cause or condition after an entry's name	138	economics:138	Craft guilds · Bowyers & fletchers (guild)
+B1	a bracketed cause or condition after an entry's name	121	institutions:121	Pottery for the household (plates, jugs, vessels for storage), thrown at the wheel and fired in a small kiln whenever clay can be had.
+B1	a bracketed cause or condition after an entry's name	120	services:120 power:12	Brothel (red light district)
+B1	a bracketed cause or condition after an entry's name	120	services:120	Mint (official)
+B1	a bracketed cause or condition after an entry's name	115	services:115	Cordage (specialty)
+B1	a bracketed cause or condition after an entry's name	115	institutions:115	Services Cordage (specialty)Rope (standard)
+B1	a bracketed cause or condition after an entry's name	111	services:111	Working clothes (bulk)
+B1	a bracketed cause or condition after an entry's name	109	plot_hooks:109	Their predecessor left something behind (in a place where it shouldn't have been), and they haven't reported finding it.
+B1	a bracketed cause or condition after an entry's name	102	services:102 economics:30	Tanner (established)
+B1	a bracketed cause or condition after an entry's name	96	power:96	The power Elder Council (dominant)
+B1	a bracketed cause or condition after an entry's name	95	institutions:95	Services Fine garments Livery and uniforms Working clothes (bulk)
+B1	a bracketed cause or condition after an entry's name	93	npcs:93	Inns and taverns (district) · member of Merchant Guilds
+B1	a bracketed cause or condition after an entry's name	80	services:80	Loans (secured)
+B1	a bracketed cause or condition after an entry's name	68	institutions:68	Services Appraisal Goods purchase Loans (secured)
+B1	a bracketed cause or condition after an entry's name	60	economics:60	Stone quarry (depleted)
+B1	a bracketed cause or condition after an entry's name	60	power:60	The power Household Council (dominant)
+B1	a bracketed cause or condition after an entry's name	57	defense:57	Thieves' Guild (Powerful)
+B1	a bracketed cause or condition after an entry's name	56	power:56	The power Town Council (significant)
+B1	a bracketed cause or condition after an entry's name	51	institutions:51	Services Rope (standard)
+B1	a bracketed cause or condition after an entry's name	41	economics:41	Medical care (basic)
+B1	a bracketed cause or condition after an entry's name	40	economics:40	Spellcasting (minor)Enchanting services Spellcasting (greater)
+B1	a bracketed cause or condition after an entry's name	37	institutions:37	Services Hide processing (short)
+B1	a bracketed cause or condition after an entry's name	36	services:36	Ale (barrel)
+B1	a bracketed cause or condition after an entry's name	36	services:36	Ale (jug)
+B1	a bracketed cause or condition after an entry's name	36	npcs:36	Bowyers & fletchers (guild) · member of Grand Merchant Oligarchy · member of Military/Guard
+B1	a bracketed cause or condition after an entry's name	36	npcs:36	Brothel (red light district) · member of Grand Merchant Oligarchy · member of Merchant Guilds
+B1	a bracketed cause or condition after an entry's name	36	economics:36	Fishing grounds (depleted)
+B1	a bracketed cause or condition after an entry's name	36	npcs:36	Inns and taverns (district) · member of Grand Merchant Oligarchy
+B1	a bracketed cause or condition after an entry's name	36	npcs:36	Mint (official) · member of Grand Merchant Oligarchy
+B1	a bracketed cause or condition after an entry's name	36	npcs:36	Mint (official) · second of City Council
+B1	a bracketed cause or condition after an entry's name	36	economics:36	Salt flats (depleted)
+B1	a bracketed cause or condition after an entry's name	36	institutions:36	Services Ale (jug)
+B1	a bracketed cause or condition after an entry's name	36	npcs:36	Tanner (established) · member of City Council
+B1	a bracketed cause or condition after an entry's name	36	power:36	The power City Council (significant)
+B1	a bracketed cause or condition after an entry's name	36	power:36	The power Feudal Stewardship (dominant)
+B1	a bracketed cause or condition after an entry's name	36	power:36	The power Grand Merchant Oligarchy (significant)
+B1	a bracketed cause or condition after an entry's name	28	institutions:28	Services Fulled cloth (short)
+B1	a bracketed cause or condition after an entry's name	28	economics:28	Wild foraging areas (depleted)
+B1	a bracketed cause or condition after an entry's name	27	npcs:27	Tanner (established) · member of Craft Guilds
+B1	a bracketed cause or condition after an entry's name	26	economics:26	Grain fields (depleted)
+B1	a bracketed cause or condition after an entry's name	26	economics:26	Grazing land (depleted)
+B1	a bracketed cause or condition after an entry's name	25	institutions:25	Short of clay. Pottery for the household (plates, jugs, vessels for storage), thrown at the wheel and fired in a small kiln whenever clay can be had.
+B1	a bracketed cause or condition after an entry's name	25	economics:25	Tanner (established) · Cobbler's guild
+B1	a bracketed cause or condition after an entry's name	24	npcs:24	Bowyers & fletchers (guild) · member of City-State Council · member of Military/Guard
+B1	a bracketed cause or condition after an entry's name	24	npcs:24	Bowyers & fletchers (guild) · member of Merchant Guild Council · member of Military/Guard
+B1	a bracketed cause or condition after an entry's name	24	npcs:24	Bowyers & fletchers (guild) · member of Merchant oligarchy · member of Military/Guard
+B1	a bracketed cause or condition after an entry's name	24	npcs:24	Brothel (red light district) · member of City Council · member of Merchant Guilds
+V1	the app speaks to the reader (you, your, yours)	501	faith:501	The faith’s god and the name of its house of worship are yours to set.
+V1	the app speaks to the reader (you, your, yours)	267	npcs:267	How they deal Gives a room and a meal, and keeps an eye on who you sit with and how long you stay.
+V1	the app speaks to the reader (you, your, yours)	232	npcs:232	How they deal Keeps out of trouble by keeping away from you, and sends you to someone else when they can.
+V1	the app speaks to the reader (you, your, yours)	222	npcs:222	How they deal Asks where you are going before showing any map, and charges more for the places few people go.
+V1	the app speaks to the reader (you, your, yours)	184	npcs:184	How they deal Says little about other customers; asks a little about you.
+V1	the app speaks to the reader (you, your, yours)	181	npcs:181	How they deal Listens to every symptom, names a remedy and a price, and remembers what you bought.
+V1	the app speaks to the reader (you, your, yours)	177	npcs:177	How they deal Makes you welcome, finds you a seat, and helps without counting the cost.
+V1	the app speaks to the reader (you, your, yours)	171	npcs:171	How they deal Gracious in the way of someone doing you a kindness, and expects to be thanked for it.
+V1	the app speaks to the reader (you, your, yours)	168	npcs:168	How they deal Answers briefly and suggests you keep out of trouble.
+V1	the app speaks to the reader (you, your, yours)	159	npcs:159	How they deal Polite, but asks where you are from before taking an order for new shoes.
+V1	the app speaks to the reader (you, your, yours)	158	services:158	Magical practitioners outside guild oversight: identity work, scrying, targeted effects. Available if you know where to ask.
+V1	the app speaks to the reader (you, your, yours)	144	npcs:144	How they deal Says little and wants you gone; if you mention certain names, the shop closes early.
+V1	the app speaks to the reader (you, your, yours)	136	npcs:136	How they deal Holds you to every word of a deal and collects in full, whatever it costs you.
+V1	the app speaks to the reader (you, your, yours)	133	npcs:133	How they deal Offers a reading at a small price, and learns a great deal about you during it.
+V1	the app speaks to the reader (you, your, yours)	121	npcs:121	How they deal Speaks briefly through the grille; asks your business and whether you have business here at all.
+V1	the app speaks to the reader (you, your, yours)	120	npcs:120	How they deal Offers a drink and a seat; asks gently what brings you.
+V1	the app speaks to the reader (you, your, yours)	118	npcs:118	How they deal Shows off the training yard and invites you to the next games.
+V1	the app speaks to the reader (you, your, yours)	109	npcs:109	How they deal Names the price for a hide and wants you gone.
+V1	the app speaks to the reader (you, your, yours)	103	npcs:103	How they deal Warm with you while you stay on their good side, and cold for good once you leave it.
+V1	the app speaks to the reader (you, your, yours)	97	npcs:97	How they deal Agrees quickly, and the terms are never quite what you remember agreeing to.
+V1	the app speaks to the reader (you, your, yours)	96	npcs:96	How they deal Answers what you ask truthfully, and offers nothing beyond it.
+V1	the app speaks to the reader (you, your, yours)	96	npcs:96	How they deal Open with you until your business touches the people they answer for; then they close up.
+V1	the app speaks to the reader (you, your, yours)	87	npcs:87	How they deal Friendly on the surface, but soon asks where you are staying and who sent you.
+V1	the app speaks to the reader (you, your, yours)	86	npcs:86	How they deal Asks where you are bound and what you carry; notes the answer.
+V1	the app speaks to the reader (you, your, yours)	84	war:84	From here you raise Portastagnum's troops, send them out, call them home, and read what they report back.Under development
+V1	the app speaks to the reader (you, your, yours)	84	npcs:84	How they deal Asks who you are and who you know; strangers are tolerated, not welcomed.
+V1	the app speaks to the reader (you, your, yours)	84	npcs:84	How they deal Offers a drink and a seat at a table; watches how you play before offering anything more.
+V1	the app speaks to the reader (you, your, yours)	84	npcs:84	How they deal Says little until it is clear what you can offer.
+V1	the app speaks to the reader (you, your, yours)	84	npcs:84	How they deal Tells you what you want to hear, and the story changes with who else is listening.
+V1	the app speaks to the reader (you, your, yours)	81	npcs:81	How they deal Avoids you to stay clear of trouble, and passes you on to someone else whenever possible.
+V1	the app speaks to the reader (you, your, yours)	80	npcs:80	How they deal Asks where you fought and with whom; generous to veterans, wary of others.
+V1	the app speaks to the reader (you, your, yours)	78	npcs:78	How they deal Answers questions about the cells in as few words as possible; asks who you want to see and why.
+V1	the app speaks to the reader (you, your, yours)	76	services:76	Ask a question that no one will remember you having asked.
+V1	the app speaks to the reader (you, your, yours)	76	npcs:76	How they deal Polite and quick; keeps the talk to the fish and asks nothing about you.
+V1	the app speaks to the reader (you, your, yours)	75	npcs:75	How they deal Asks what you carry and for whom; writes it down.
+V1	the app speaks to the reader (you, your, yours)	73	npcs:73	How they deal Speaks with care and commits to nothing; asks who you represent.
+V1	the app speaks to the reader (you, your, yours)	72	npcs:72	How they deal Asks if you are ill, or visiting, or giving; each gets a different welcome.
+V1	the app speaks to the reader (you, your, yours)	72	npcs:72	How they deal Friendly and curious; remembers everything you say.
+V1	the app speaks to the reader (you, your, yours)	64	npcs:64	How they deal Glad to tell you every piece of news of the week, and some that is older.
+V1	the app speaks to the reader (you, your, yours)	63	npcs:63	How they deal Agreeable to a fault; what they tell you depends on who is in the room.
+V1	the app speaks to the reader (you, your, yours)	63	npcs:63	How they deal Keeps you at a distance, and makes you prove you are worth their time.
+V1	the app speaks to the reader (you, your, yours)	62	npcs:62	How they deal Deals with you as a favour, and lets you know the terms are theirs to set.
+V1	the app speaks to the reader (you, your, yours)	60	npcs:60	How they deal Asks who sent you; newcomers are allowed to watch and bet, not to ask questions.
+V1	the app speaks to the reader (you, your, yours)	60	npcs:60	How they deal Talks only through someone you both know; strangers are told there is nothing for sale.
+V1	the app speaks to the reader (you, your, yours)	60	npcs:60	How they deal Tells you the rules and nothing more; complaints are not their business.
+V1	the app speaks to the reader (you, your, yours)	60	defense:60	You will see the garrison and city watch on the rounds most hours of the day; they catch the careless and miss the careful. Thieves here know that the court sits and the …
+V1	the app speaks to the reader (you, your, yours)	54	war:54	From here you raise Schwarzwalde's troops, send them out, call them home, and read what they report back.Under development
+V1	the app speaks to the reader (you, your, yours)	54	defense:54	You will see the garrison and city watch on the rounds most hours of the day; they catch the careless and miss the careful. Thieves here know that the court sits and the …
+V1	the app speaks to the reader (you, your, yours)	52	npcs:52	How they deal Welcomes you graciously, as a favour granted, and waits for your thanks.
+V1	the app speaks to the reader (you, your, yours)	50	services:50	Be put in front of the one broker who deals in your subject.
+V1	the app speaks to the reader (you, your, yours)	48	npcs:48	How they deal Sends you on your way.
+V1	the app speaks to the reader (you, your, yours)	42	war:42	From here you raise Balburn's troops, send them out, call them home, and read what they report back.Under development
+V1	the app speaks to the reader (you, your, yours)	42	war:42	From here you raise Chinggisnuur's troops, send them out, call them home, and read what they report back.Under development
+V1	the app speaks to the reader (you, your, yours)	42	war:42	From here you raise Goraburg's troops, send them out, call them home, and read what they report back.Under development
+V1	the app speaks to the reader (you, your, yours)	42	war:42	From here you raise Hongcheng's troops, send them out, call them home, and read what they report back.Under development
+V1	the app speaks to the reader (you, your, yours)	42	war:42	From here you raise Katotopia's troops, send them out, call them home, and read what they report back.Under development
+V1	the app speaks to the reader (you, your, yours)	42	war:42	From here you raise Khanqala's troops, send them out, call them home, and read what they report back.Under development
+V1	the app speaks to the reader (you, your, yours)	42	war:42	From here you raise Stormtun's troops, send them out, call them home, and read what they report back.Under development
+V1	the app speaks to the reader (you, your, yours)	42	war:42	From here you raise Suryaganj's troops, send them out, call them home, and read what they report back.Under development
+V1	the app speaks to the reader (you, your, yours)	42	war:42	From here you raise Tenoche's troops, send them out, call them home, and read what they report back.Under development
+S1	a slash between two words	210	services (title):210 power (title):15	View Weavers/Textile workers profile
+S1	a slash between two words	210	services:210 economics:72 power:15	Weavers/Textile workers
+S1	a slash between two words	204	export:Institutions:204	Weavers/Textile workers: Cloth-work, more often than not guild-run.
+S1	a slash between two words	186	services:186	Iron ore → tools, Copper ore → cookware, Gold/silver ore → jewelry, +1 more
+S1	a slash between two words	182	services:182	Iron ore → tools, Copper ore → cookware, Gold/silver ore → jewelry
+S1	a slash between two words	181	power:181	Could contend Military/Guard Military Minor
+S1	a slash between two words	181	services:181 power:181 export:NPC page:181	Military/Guard
+S1	a slash between two words	173	npcs:173	Military/Guard (3)
+S1	a slash between two words	171	services:171	Gold/silver ore → jewelry, Gemstones → jewelry, Fine glass sand → windows, +1 more
+S1	a slash between two words	168	export:NPC page:168	Member of: Military/Guard
+S1	a slash between two words	155	export:NPC page:155	Standing: first of Military/Guard
+S1	a slash between two words	144	services:144	Iron ore → tools, Copper ore → cookware, Gold/silver ore → jewelry, +3 more
+S1	a slash between two words	133	services:133	Settle contract/property issues
+S1	a slash between two words	121	institutions:121	Weavers/Textile workers Crafts
+S1	a slash between two words	93	export:Power:93	Military/Guard: City watch; it answers for keeping order and is growing more sure of its own authority. They are always at the table, but cannot set their own terms. They…
+S1	a slash between two words	84	npcs:84	Garrison · first of Military/Guard
+S1	a slash between two words	84	npcs:84	Multiple garrisons · first of Military/Guard
+S1	a slash between two words	80	npcs:80	Veteran's lodge · member of Military/Guard
+S1	a slash between two words	78	services:78	Palace/government complex
+S1	a slash between two words	78	institutions:78	Palace/government complex Infrastructure
+S1	a slash between two words	78	export:Institutions:78	Palace/government complex: The heart of metropolitan or state rule. A palace with its ministries, audience halls, and clerks&#39; bureaux.
+S1	a slash between two words	78	services (title):78	View Palace/government complex profile
+S1	a slash between two words	75	services:75 power:13	Docks/port facilities
+S1	a slash between two words	75	services (title):75 power (title):13	View Docks/port facilities profile
+S1	a slash between two words	72	overview:72 resources:72	Desert/Arid
+S1	a slash between two words	72	npcs:72	Hired blades · member of Military/Guard · member of Merchant Guilds
+S1	a slash between two words	72	overview:72 history:72	Military/Guard Those who would take the law into their own hands
+S1	a slash between two words	72	export:Overview:72 export:Resources & Production:72	Terrain: Desert/Arid
+S1	a slash between two words	70	npcs:70	Mercenary quarter · member of Military/Guard · member of Merchant Guilds
+S1	a slash between two words	69	export:NPC page:69	First of: Military/Guard, the joint second strongest power here
+S1	a slash between two words	69	npcs:69	Standing first of Military/Guard, the joint second strongest power here
+S1	a slash between two words	69	export:NPC page:69	Standing: member of Merchant Guilds · member of Military/Guard
+S1	a slash between two words	65	institutions:65	Weavers/Textile workers Crafts Trade dependent
+S1	a slash between two words	60	services:60	Colosseum/arena
+S1	a slash between two words	60	institutions:60	Colosseum/arena Entertainment
+S1	a slash between two words	60	export:Institutions:60	Colosseum/arena: Gladiatorial games or monster fights. Massive scale.
+S1	a slash between two words	60	services (title):60	View Colosseum/arena profile
+S1	a slash between two words	58	plot_hooks:58	Merchant Guilds vs Military/Guard
+S1	a slash between two words	58	export:Plot Hooks:58 export:Tonight:27	The promise was made in writing, and the paper is now in the hands of someone who wants a price for it. *(Merchant Guilds vs Military/Guard)*
+S1	a slash between two words	50	relationships:50	High tension Merchant Guilds vs Military/Guard · A broken promise of support
+S1	a slash between two words	50	export:Power:50	Merchant Guilds vs Military/Guard (high): A broken promise of support Stakes: Trust
+S1	a slash between two words	50	overview:50	Merchant Guilds vs Military/Guard High
+S1	a slash between two words	49	resources:49	Draws on: ore deposits, charcoal/fuel
+S1	a slash between two words	48	export:Institutions:48	Docks/port facilities: Where there is coast or river to reach. Bulk trade cannot do without them.
+S1	a slash between two words	48	economics:48	Tailor's guild · Weavers/Textile workers · Fuller · Dyer
+S1	a slash between two words	39	export:NPC page:39	First of: Military/Guard, the second strongest power here
+S1	a slash between two words	39	export:NPC page:39	House: Weavers/Textile workers
+S1	a slash between two words	39	npcs:39	Standing first of Military/Guard, the second strongest power here
+S1	a slash between two words	38	economics:38	Contraband goods Import/export bypass Safe houses
+S1	a slash between two words	38	institutions:38	Docks/port facilities Economy Trade dependent
+S1	a slash between two words	37	institutions:37	Docks/port facilities Economy
+S1	a slash between two words	37	npcs:37	Gladiatorial school · member of Military/Guard · member of Noble Houses
+S1	a slash between two words	36	npcs:36	Bowyers & fletchers (guild) · member of Grand Merchant Oligarchy · member of Military/Guard
+S1	a slash between two words	36	npcs:36	Citadel · third of Military/Guard · member of Grand Merchant Oligarchy
+S1	a slash between two words	36	power:36	City Council⇌Military/Guard stable
+S1	a slash between two words	36	npcs:36	Colosseum/arena · member of Grand Merchant Oligarchy · member of Noble Houses
+S1	a slash between two words	36	economics:36	Harbour master's office · Docks/port facilities · Shipyard
+S1	a slash between two words	36	npcs:36	Massive prison · member of Grand Merchant Oligarchy · member of Military/Guard
+S1	a slash between two words	36	npcs:36	Multiple adventurers' guilds · member of Military/Guard · member of City Council
+S1	a slash between two words	36	npcs:36	Multiple adventurers' guilds · member of Military/Guard · member of Grand Merchant Oligarchy
+C2	two or more labelled fields run into one line	236	npcs:236	Flaw: cowardly Temperament: intuitive
+C2	two or more labelled fields run into one line	174	npcs:174	Flaw: petty Temperament: level-headed
+C2	two or more labelled fields run into one line	168	npcs:168	Flaw: domineering Temperament: generous
+C2	two or more labelled fields run into one line	156	npcs:156	Flaw: callous Temperament: diplomatic
+C2	two or more labelled fields run into one line	144	npcs:144	Flaw: manipulative Temperament: plain-dealing
+C2	two or more labelled fields run into one line	140	npcs:140	Flaw: wrathful Temperament: merciful
+C2	two or more labelled fields run into one line	134	npcs:134	Flaw: arrogant Temperament: tenacious
+C2	two or more labelled fields run into one line	134	npcs:134	Flaw: domineering Temperament: intuitive
+C2	two or more labelled fields run into one line	132	npcs:132	Flaw: self-serving Temperament: patient
+C2	two or more labelled fields run into one line	124	npcs:124	Flaw: arrogant Temperament: equitable
+C2	two or more labelled fields run into one line	124	npcs:124	Flaw: greedy Temperament: courteous
+C2	two or more labelled fields run into one line	120	npcs:120	Flaw: bitter Temperament: optimistic
+C2	two or more labelled fields run into one line	120	npcs:120	Flaw: suspicious Temperament: unflappable
+C2	two or more labelled fields run into one line	117	npcs:117	Flaw: hypocritical Temperament: temperate
+C2	two or more labelled fields run into one line	116	npcs:116	Flaw: domineering Temperament: protective
+C2	two or more labelled fields run into one line	116	npcs:116	Flaw: ruthless Temperament: merciful
+C2	two or more labelled fields run into one line	112	npcs:112	Flaw: vain Temperament: warm-hearted
+C2	two or more labelled fields run into one line	106	npcs:106	Flaw: domineering Temperament: forthright
+C2	two or more labelled fields run into one line	96	npcs:96	Flaw: manipulative Temperament: charismatic
+C2	two or more labelled fields run into one line	86	npcs:86	Flaw: hypocritical Temperament: compassionate
+C2	two or more labelled fields run into one line	85	npcs:85	Flaw: ruthless Temperament: hospitable
+C2	two or more labelled fields run into one line	84	npcs:84	Flaw: arrogant Temperament: gracious
+C2	two or more labelled fields run into one line	84	npcs:84	Flaw: corrupt Temperament: methodical
+C2	two or more labelled fields run into one line	84	npcs:84	Flaw: envious Temperament: conscientious
+C2	two or more labelled fields run into one line	84	npcs:84	Flaw: envious Temperament: dependable
+C2	two or more labelled fields run into one line	84	npcs:84	Flaw: greedy Temperament: level-headed
+C2	two or more labelled fields run into one line	84	npcs:84	Flaw: paranoid Temperament: tenacious
+C2	two or more labelled fields run into one line	84	npcs:84	Flaw: petty Temperament: equitable
+C2	two or more labelled fields run into one line	84	npcs:84	Flaw: self-serving Temperament: temperate
+C2	two or more labelled fields run into one line	84	npcs:84	Flaw: vengeful Temperament: equitable
+C2	two or more labelled fields run into one line	84	npcs:84	Flaw: volatile Temperament: courteous
+C2	two or more labelled fields run into one line	80	npcs:80	Flaw: cruel Temperament: unflappable
+C2	two or more labelled fields run into one line	80	npcs:80	Flaw: overbearing Temperament: diplomatic
+C2	two or more labelled fields run into one line	73	npcs:73	Flaw: hypocritical Temperament: candid
+C2	two or more labelled fields run into one line	73	npcs:73	Flaw: lazy Temperament: candid
+C2	two or more labelled fields run into one line	72	npcs:72	Flaw: hypocritical Temperament: scholarly
+C2	two or more labelled fields run into one line	72	npcs:72	Flaw: reckless Temperament: candid
+C2	two or more labelled fields run into one line	72	npcs:72	Flaw: self-serving Temperament: pious
+C2	two or more labelled fields run into one line	69	npcs:69	Flaw: manipulative Temperament: pious
+C2	two or more labelled fields run into one line	65	npcs:65	Flaw: corrupt Temperament: wise
+C2	two or more labelled fields run into one line	62	npcs:62	Flaw: domineering Temperament: merciful
+C2	two or more labelled fields run into one line	60	npcs:60	Flaw: arrogant Temperament: diligent
+C2	two or more labelled fields run into one line	60	npcs:60	Flaw: callous Temperament: pious
+C2	two or more labelled fields run into one line	60	npcs:60	Flaw: cruel Temperament: level-headed
+C2	two or more labelled fields run into one line	60	crisis:60 export:Tonight:60	Food: Secure. Stores: a granary, about nine months of grain.
+C2	two or more labelled fields run into one line	54	npcs:54	Flaw: deceitful Temperament: conscientious
+C2	two or more labelled fields run into one line	49	npcs:49	Flaw: cruel Temperament: pious
+C2	two or more labelled fields run into one line	49	npcs:49	Flaw: vengeful Temperament: methodical
+C2	two or more labelled fields run into one line	48	npcs:48	Flaw: cowardly Temperament: equitable
+C2	two or more labelled fields run into one line	47	npcs:47	Flaw: paranoid Temperament: equitable
+C2	two or more labelled fields run into one line	43	npcs:43	Flaw: deceitful Temperament: methodical
+C2	two or more labelled fields run into one line	41	npcs:41	Flaw: greedy Temperament: prudent
+C2	two or more labelled fields run into one line	39	npcs:39	Flaw: reckless Temperament: optimistic
+C2	two or more labelled fields run into one line	39	crisis:39 export:Tonight:39	Food: Pressured. Stores: a granary, about 15 months of grain.
+C2	two or more labelled fields run into one line	37	export:Tonight:37 crisis:32	Food: Secure. Stores: a granary, about six months of grain.
+C2	two or more labelled fields run into one line	36	npcs:36	Flaw: domineering Temperament: methodical
+C2	two or more labelled fields run into one line	36	npcs:36	Flaw: mendacious Temperament: principled
+C2	two or more labelled fields run into one line	36	npcs:36	Flaw: overbearing Temperament: wise
+C2	two or more labelled fields run into one line	36	npcs:36	Flaw: ruthless Temperament: pious
+C2	two or more labelled fields run into one line	36	npcs:36	Flaw: vindictive Temperament: hospitable
+N5	a line that is only a figure	458	export:NPC page:458	1
+N5	a line that is only a figure	340	export:NPC page:340	2
+N5	a line that is only a figure	333	export:NPC page:333	3
+N5	a line that is only a figure	264	export:NPC page:264	4
+N5	a line that is only a figure	237	export:NPC page:237 power:34	10
+N5	a line that is only a figure	234	export:NPC page:234	8
+N5	a line that is only a figure	193	export:NPC page:193	9
+N5	a line that is only a figure	184	economics:184	5%
+N5	a line that is only a figure	156	power:156	100
+N5	a line that is only a figure	156	economics:156	100%
+N5	a line that is only a figure	144	economics:144	11%
+N5	a line that is only a figure	142	export:NPC page:142	5
+N5	a line that is only a figure	138	economics:138	10%
+N5	a line that is only a figure	132	economics:132	3%
+N5	a line that is only a figure	129	economics:129	6%
+N5	a line that is only a figure	128	economics:128	4%
+N5	a line that is only a figure	116	power:116	16
+N5	a line that is only a figure	107	economics:107	14%
+N5	a line that is only a figure	106	economics:106	9%
+N5	a line that is only a figure	100	economics:100	8%
+N5	a line that is only a figure	96	power:96	11
+N5	a line that is only a figure	87	export:NPC page:87	6
+N5	a line that is only a figure	85	power:85	26
+N5	a line that is only a figure	83	power:83	12
+N5	a line that is only a figure	82	power:82	15
+N5	a line that is only a figure	81	power:81	18
+N5	a line that is only a figure	80	power:80	33
+N5	a line that is only a figure	80	economics:80	7%
+N5	a line that is only a figure	75	power:75	23
+N5	a line that is only a figure	74	economics:74	13%
+N5	a line that is only a figure	68	economics:68	12%
+N5	a line that is only a figure	66	power:66	29
+N5	a line that is only a figure	60	power:60	13
+N5	a line that is only a figure	60	power:60	45
+N5	a line that is only a figure	57	power:57	17
+N5	a line that is only a figure	54	economics:54	18%
+N5	a line that is only a figure	53	economics:53	29%
+N5	a line that is only a figure	51	power:51	14
+N5	a line that is only a figure	50	economics:50	20%
+N5	a line that is only a figure	49	economics:49	24%
+N5	a line that is only a figure	48	power:48	55
+N5	a line that is only a figure	43	power:43	28
+N5	a line that is only a figure	42	power:42	19
+N5	a line that is only a figure	36	economics:36	16%
+N5	a line that is only a figure	36	economics:36	2%
+N5	a line that is only a figure	33	power:33	25
+N5	a line that is only a figure	30	power:30	24
+N5	a line that is only a figure	27	economics:27	23%
+N5	a line that is only a figure	26	economics:26	26%
+N5	a line that is only a figure	25	economics:25	35%
+N5	a line that is only a figure	24	power:24	27
+N5	a line that is only a figure	24	economics:24	89%
+N5	a line that is only a figure	24	economics:24	90%
+N5	a line that is only a figure	23	economics:23	22%
+N5	a line that is only a figure	23	economics:23	30%
+N5	a line that is only a figure	21	power:21	21
+N5	a line that is only a figure	21	economics:21	34%
+N5	a line that is only a figure	20	power:20	32
+N5	a line that is only a figure	18	economics:18	15%
+N5	a line that is only a figure	18	economics:18	28%
+A1	an arrow standing for a word	525	services:525 power:168	Grain → bread, Grapes → aged wine, Livestock → leather goods, +2 more
+A1	an arrow standing for a word	273	services:273	Oasis and water rights → dried dates
+A1	an arrow standing for a word	251	services:251 power:12	Camel herds → camel leather
+A1	an arrow standing for a word	219	services:219	Medicinal herbs → healing potions, Mineral hot springs → medicines
+A1	an arrow standing for a word	211	services:211	Grain → bread, Grapes → aged wine, Livestock → leather goods, +4 more
+A1	an arrow standing for a word	210	services:210	Wool → clothing, Flax → clothing, Alpine pastures → highland wool
+A1	an arrow standing for a word	186	services:186	Iron ore → tools, Copper ore → cookware, Gold/silver ore → jewelry, +1 more
+A1	an arrow standing for a word	184	resources:184	Stone→cut stone→stone blocks→buildings→monuments
+A1	an arrow standing for a word	182	services:182	Iron ore → tools, Copper ore → cookware, Gold/silver ore → jewelry
+A1	an arrow standing for a word	171	services:171	Gold/silver ore → jewelry, Gemstones → jewelry, Fine glass sand → windows, +1 more
+A1	an arrow standing for a word	163	services:163	Clay → pottery
+A1	an arrow standing for a word	144	services:144	Iron ore → tools, Copper ore → cookware, Gold/silver ore → jewelry, +3 more
+A1	an arrow standing for a word	100	services:100	Livestock → leather goods, Animal hides → boots, Camel herds → camel leather
+A1	an arrow standing for a word	95	resources:95	Timber→lumber→planks
+A1	an arrow standing for a word	71	viability:71	→Establish seasonal access, patronage, or a dependable trade route
+A1	an arrow standing for a word	60	services:60	Mountain timber → building timber
+A1	an arrow standing for a word	56	resources:56	Wool→cloth→dyed fabric
+A1	an arrow standing for a word	48	resources:48	Fine glass sand→glass→coloured glass→blown glass→windows
+A1	an arrow standing for a word	48	resources:48	Fine glass sand→glass→windows→bottles
+A1	an arrow standing for a word	48	resources:48	Timber→lumber→planks→furniture→buildings
+A1	an arrow standing for a word	36	viability:36	→Add reserves only as a temporary buffer, not a permanent food source
+A1	an arrow standing for a word	36	viability:36	→Strengthen the local foodshed or reduce the supported population
+A1	an arrow standing for a word	36	resources:36	Mountain timber→lumber→planks→charcoal→building timber→charcoal fuel
+A1	an arrow standing for a word	36	services:36	Salt pans → table salt
+A1	an arrow standing for a word	35	viability:35	→Strengthen the local foodshed
+A1	an arrow standing for a word	28	services:28	Camel herds → camel leather, Oasis and water rights → dried dates
+A1	an arrow standing for a word	27	resources:27	Alpine pastures→raw wool→washed fleece→cloth
+A1	an arrow standing for a word	25	resources:25	Iron ore→pig iron→iron bars→tools→weapons
+A1	an arrow standing for a word	24	resources:24	Timber→lumber→planks→furniture→ships
+A1	an arrow standing for a word	18	resources:18	Mountain timber→lumber→planks→charcoal
+A1	an arrow standing for a word	12	resources:12	Animal hides→leather→boots→armor
+A1	an arrow standing for a word	12	services:12	Livestock → leather goods, Animal hides → boots
+A1	an arrow standing for a word	2	viability:2	→Protect the support paths that make isolation viable
+A1	an arrow standing for a word	2	resources:2	Animal hides→leather
+A1	an arrow standing for a word	2	services:2	Fine glass sand → windows, Fine glass sand → blown glass
+A1	an arrow standing for a word	2	resources:2	Mineral hot springs→mineral water→salts→therapeutic pools
+A1	an arrow standing for a word	1	services:1	Stone → buildings
+V2	the DM or the players named in a town's line	525	export:NPC page:525	Secrets (GM only)
+V2	the DM or the players named in a town's line	525	export:Tonight:525	What the players test first
+V2	the DM or the players named in a town's line	516	crisis:516	What the players see first
+V2	the DM or the players named in a town's line	102	institutions:102	DM In truth, the accounts hide the criminal house's money passing through.
+V2	the DM or the players named in a town's line	96	services:96	A singer or player for the road or a patron's hall.
+V2	the DM or the players named in a town's line	84	rumors:84	What Portastagnum has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	57	npcs:57	How they deal Sells seats and hires players; talks about money more than art.
+V2	the DM or the players named in a town's line	54	rumors:54	What Schwarzwalde has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	42	rumors:42	What Balburn has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	42	rumors:42	What Chinggisnuur has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	42	rumors:42	What Goraburg has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	42	rumors:42	What Hongcheng has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	42	rumors:42	What Katotopia has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	42	rumors:42	What Khanqala has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	42	rumors:42	What Stormtun has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	42	rumors:42	What Suryaganj has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	42	rumors:42	What Tenoche has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	36	institutions:36	DM In truth, the criminal house's people meet there, often at night.
+V2	the DM or the players named in a town's line	31	institutions:31	DM In truth, a criminal house works the place, and the holder knows it.
+V2	the DM or the players named in a town's line	3	rumors:3	What Flachturm has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	3	rumors:3	What Großthal has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	3	rumors:3	What Oberbrunn has heard from the rest of the realm, true or not, as the news reaches it. Beside each telling, what the DM knows to be true.Under development
+V2	the DM or the players named in a town's line	1	institutions:1	DM In truth, the house takes in more than its trade could earn: money washed through it.
+G2	a built seam: a word doubled	525	services:525 power:417	Services Services offered
+G2	a built seam: a word doubled	119	services:119	General trade Trade dependent
+G2	a built seam: a word doubled	102	history:102	The Occupation Occupation Legacy catastrophic
+G2	a built seam: a word doubled	84	institutions:84	Advanced water infrastructure Infrastructure
+G2	a built seam: a word doubled	83	economics:83	Caravan & Overland Trade Trade & entrepôt Trade dependent
+G2	a built seam: a word doubled	79	history:79	The Occupation Occupation Legacy major
+G2	a built seam: a word doubled	61	institutions:61	Academy of magic Magic Strained
+G2	a built seam: a word doubled	53	institutions:53	Services Table wine Wine wholesale
+G2	a built seam: a word doubled	48	economics:48	medicinal herbs honey Honey and beeswax Foraged goods
+G2	a built seam: a word doubled	41	economics:41	Divine & Magical Healing Healing & medicine✓ Running
+G2	a built seam: a word doubled	38	economics:38	River Tolls Tolls on river traffic, dock fees, and ferry rights.
+G2	a built seam: a word doubled	38	economics:38	Wine & Spirits Trade & entrepôt Entrepôt
+G2	a built seam: a word doubled	36	resources:36	Alpine Pastures wool livestock dairy animal hides Mountain Timber timber Wild Foraging Areas honey medicinal herbs Mountain Pass trade access Stone quarry stone
+G2	a built seam: a word doubled	36	resources:36	Deep Natural Harbour maritime access Coastal Timber timber Ancient Ruins trade access
+G2	a built seam: a word doubled	36	substrate:36	Public legitimacy Legitimacy crisis
+G2	a built seam: a word doubled	34	economics:34	River Toll Trade & entrepôt Entrepôt
+G2	a built seam: a word doubled	26	economics:26	Storage & Logistics Trade & entrepôt Entrepôt
+G2	a built seam: a word doubled	25	economics:25	Harbour Dues Trade & entrepôt Entrepôt
+G2	a built seam: a word doubled	25	economics:25	Spices & Dyes Trade & entrepôt Entrepôt
+G2	a built seam: a word doubled	24	institutions:24	City-state government Government
+G2	a built seam: a word doubled	24	resources:24	Deep Natural Harbour maritime access Coastal Timber timber Ancient Ruins trade access Fishing Grounds fish salt
+G2	a built seam: a word doubled	24	economics:24	honey Honey and beeswax Foraged goods
+G2	a built seam: a word doubled	15	economics:15	Caravan & Overland Trade Trade & entrepôt○ Operational
+G2	a built seam: a word doubled	14	economics:14	Camel Caravan Trade Trade & entrepôt Entrepôt
+G2	a built seam: a word doubled	13	resources:13	Alpine Pastures wool livestock dairy animal hides Mountain Timber timber Wild Foraging Areas honey medicinal herbs Mountain Pass trade access Stone quarry stone Extensive…
+G2	a built seam: a word doubled	12	institutions:12	Academy of magic Magic Supply disrupted
+G2	a built seam: a word doubled	12	economics:12	…ment cloth (bulk)Iron Luxury textiles and exotic goods Salt Wool Wool, dairy, and livestock (local alpine pasture depleted)
+G2	a built seam: a word doubled	12	resources:12	Alpine Pastures wool livestock dairy animal hides Mountain Timber timber Wild Foraging Areas honey medicinal herbs Mountain Pass trade access Stone quarry stone Extensive…
+G2	a built seam: a word doubled	12	institutions:12	Connection: Beastmaster Moderatus Moderatus
+G2	a built seam: a word doubled	12	resources:12	Deep Natural Harbour maritime access Coastal Timber timber
+G2	a built seam: a word doubled	12	economics:12	Divine & Magical Healing Healing & medicine Strained
+G2	a built seam: a word doubled	12	economics:12	fish livestock wool dairy animal hides medicinal herbs honey Honey and beeswax Foraged goods Salted fish Smoked seafood Freshwater catch
+G2	a built seam: a word doubled	12	economics:12	Furs & Pelts Trade & entrepôt Entrepôt
+G2	a built seam: a word doubled	12	plot_hooks:12 npcs:12 export:NPC page:12	Moderatus Moderatus
+G2	a built seam: a word doubled	12	npcs:12	Moderatus Moderatus holds a tie to them: Outstanding Debt
+G2	a built seam: a word doubled	12	export:NPC page:12	Moderatus Moderatus: called by · Outstanding Debt
+G2	a built seam: a word doubled	12	resources:12	Mountain Timber timber Wild Foraging Areas honey medicinal herbs Mountain Pass trade access Stone quarry stone Gemstone Deposits luxury Managed Woodland
+G2	a built seam: a word doubled	12	economics:12	Silk & Luxury Textiles Trade & entrepôt Entrepôt
+G2	a built seam: a word doubled	12	economics:12	Temple Tithes Tithes, offerings, and fees for burial and sacramental services collected by resident clergy.
+G2	a built seam: a word doubled	10	economics:10	…Grain Grapes and must Iron Luxury materials Medicinal herbs Paper Paper materials Precious metal veins Raw hides and animal products Recovered artefacts (local ruins exha…
+G2	a built seam: a word doubled	10	economics:10	dates timber medicinal herbs honey Honey and beeswax Foraged goods Water trade Dates and fruit
+G2	a built seam: a word doubled	6	relationships:6	Moderatus Moderatus Outstanding Debt Cassius Maximus
+G2	a built seam: a word doubled	6	relationships:6	Moderatus Moderatus Outstanding Debt Zona Laevinus
+G2	a built seam: a word doubled	6	export:Plot Hooks:6	Two neighbours have each asked them to stand witness in the same dispute, on opposite sides. *(Moderatus Moderatus)*
+G2	a built seam: a word doubled	4	export:Plot Hooks:4	Their spouse has been making payments to someone every month for years, and will not say who. *(Moderatus Moderatus)*
+G2	a built seam: a word doubled	2	power:2	↳11 members · first Serranus Aquila · second Ursus Macer · third Nerva Nerva
+G2	a built seam: a word doubled	2	power:2	↳24 members · first Zona Laevinus · second Octavius Hostus · third Moderatus Moderatus
+G2	a built seam: a word doubled	2	relationships:2	Antonia Pansa spent seven years at Nerva Nerva's side. Half of the people Antonia Pansa deals with first came through Nerva Nerva's door.
+G2	a built seam: a word doubled	2	relationships:2	Balbus Ravilla and Moderatus Moderatus are allies with separate interests. They meet to coordinate and leave by different doors.
+G2	a built seam: a word doubled	2	relationships:2	Balbus Ravilla Pragmatic Alliance Moderatus Moderatus
+G2	a built seam: a word doubled	2	relationships:2	Cassius Maximus has asked Moderatus Moderatus for a vote against the beast master's own interests. It is the first payment Cassius Maximus has asked for.
+G2	a built seam: a word doubled	2	relationships:2	Cassius Maximus paid Moderatus Moderatus's bail eleven years ago and has never mentioned it. Moderatus Moderatus mentions it to no one.
+G2	a built seam: a word doubled	2	economics:2	…d raw materials Grain Iron Luxury materials Medicinal herbs Paper Paper materials Precious metal veins Raw hides and animal products Recovered artefacts (local ruins exha…
+G2	a built seam: a word doubled	2	institutions:2	Connection: Master Fuller Nerva Nerva
+G2	a built seam: a word doubled	2	economics:2	dates medicinal herbs honey Honey and beeswax Foraged goods Water trade Dates and fruit
+G2	a built seam: a word doubled	2	npcs:2	Genuine Respect Nerva Nerva
+G2	a built seam: a word doubled	2	relationships:2	Iulius Nerva and Moderatus Moderatus each have something to trade and nothing to give away. They meet in private, bargain hard, and keep every bargain.
+G2	a built seam: a word doubled	2	relationships:2	Iulius Nerva Mutual Leverage Moderatus Moderatus
+G2	a built seam: a word doubled	2	relationships:2	Laelia Nerva Outstanding Debt Moderatus Moderatus
+G2	a built seam: a word doubled	2	relationships:2	Moderatus Moderatus has asked Balbus Ravilla to back a candidate the black marketeer distrusts. Refusing would cost the alliance its majority.
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	74	power:74	↓Subordinate(1)
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	49	power:49	↓Subordinate(2)
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	36	power:36	Noble Houses↓Grand Merchant Oligarchy declining
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	25	power:25	Merchant oligarchy↓Military/Guard stable
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	24	power:24	Noble Houses↓City-State Council declining
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	19	power:19	↳1 member · first Felix Brauer
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	14	power:14	↳1 member · first Iovita Maximus
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	14	power:14	↳1 member · first Pompeius Pulvillus
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	13	power:13	Noble Families↓Merchant oligarchy declining
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	12	power:12	City-State Council↓Merchant Guilds
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	12	power:12	Noble Families↓Merchant Guild Council declining
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	12	power:12	Noble Houses↓Democratic assembly declining
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	12	power:12	Noble Houses↓Grand Guild Consortium declining
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	11	power:11	Democratic assembly↓Merchant Guilds stable
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	11	power:11	Grand Merchant Oligarchy↓Merchant Guilds
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	8	power:8	↳9 members · first Tertia Falco · second Drusilla Publicola · third Terentia Albinus
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Bé Bhinn MacCarthy
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Beatrix Schmidt
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Komnenou Akropolites
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Loukas Limniotes
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Lubomír Orlov
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Mansur ibn Battuta
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Miho Wang
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Munkhtuya Borjigin
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Pradeep Pandey
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Samarkand Arlat
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Saraswati Ahuja
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Skadi Eriksson
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Teodora Petrov
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Tormod O'Halloran
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Ulf Kolbeinsson
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Yasmeen al-Din
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Yellow Corn Ahau
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Yum Ucan
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	7	power:7	↳1 member · first Zhu Kobayashi
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	6	power:6	↳1 member · first Helvia Gallus
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	6	power:6	↳1 member · first Hortensia Brutus
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	6	power:6	↳2 members · first Pius Flaccus · second Rutilius Gurges
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	5	power:5	↳2 members · first Kyr Gregoraios · second Sevaste Phokas
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	5	power:5	↳4 members · first Richar Pfeiffer · second Wendelgard Lange · third Volker Becker
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	5	power:5	↳9 members · first Akna Acalan · second Ix Chup Tzuc · third Pixan Zaz
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	5	power:5	↳9 members · first Berta Ihle · second Franziska Moser · third Ulrike Brandt
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	5	power:5	↳9 members · first Edda Karason · second Inga Hrafnsson · third Ljot Hrollasson
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	5	power:5	↳9 members · first Eirene Phokas · second Eleni Lekapenos · third Manuela Palaiolagos
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	5	power:5	↳9 members · first Gayatri Shrivastava · second Indira Nayak · third Pooja Seth
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	5	power:5	↳9 members · first Oghul Uzbek · second Regünjid Önggirad · third Mönkhtsetseg Oirat
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	5	power:5	↳9 members · first Una MacGillivray · second Moira O'Flaherty · third Étaín MacAlister
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	5	power:5	↳9 members · first Xiao Kang · second Zhen Nakamura · third Chae Lee
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	4	power:4	↳1 member · first Akemi Yang
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	4	power:4	↳1 member · first Aurelia Silanus
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	4	power:4	↳1 member · first Blathnaid MacDonald
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	4	power:4	↳1 member · first Domitia Caesar
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	4	power:4	↳1 member · first Josefine Schneider
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	4	power:4	↳1 member · first Kseniya Lebedev
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	4	power:4	↳1 member · first Toragana Tayichi'ud
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	4	power:4	↳2 members · first Horatius Geminus · second Rutilius Mamercus
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	4	power:4	↳2 members · first Pius Flaccus · second Kaninia Geminus
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	4	power:4	↳2 members · first Vibius Aurelius · second Plotina Aurelius
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	4	power:4	↳2 members · first Yohan Jäger · second Wolfger Mayer
+A2	a control's glyph printed in a line (▲ ▼ ▸ ▾ ↳ ↑ ↓)	4	power:4	↳3 members · first Plotina Rufus · second Sabinus Flavius · third Aurelia Silanus
+T1	a list cut short with "+N more"	525	services:525 power:168	Grain → bread, Grapes → aged wine, Livestock → leather goods, +2 more
+T1	a list cut short with "+N more"	211	services:211	Grain → bread, Grapes → aged wine, Livestock → leather goods, +4 more
+T1	a list cut short with "+N more"	186	services:186	Iron ore → tools, Copper ore → cookware, Gold/silver ore → jewelry, +1 more
+T1	a list cut short with "+N more"	171	services:171	Gold/silver ore → jewelry, Gemstones → jewelry, Fine glass sand → windows, +1 more
+T1	a list cut short with "+N more"	144	services:144	Iron ore → tools, Copper ore → cookware, Gold/silver ore → jewelry, +3 more
+M2	the machinery's judgment words (survey, judged, assessed, re-run, recorded, computed)	525	defense:525	Each bar shows how ready the settlement is for that threat, as judged at the first survey. A longer bar is safer.
+M2	the machinery's judgment words (survey, judged, assessed, re-run, recorded, computed)	24	services:24	Business financing with assessed interest rates based on risk.
+V3	a part of the screen named (a tab, section, panel, button, badge, pill, drawer, bar, this page)	525	defense:525	Each bar shows how ready the settlement is for that threat, as judged at the first survey. A longer bar is safer.
+V3	a part of the screen named (a tab, section, panel, button, badge, pill, drawer, bar, this page)	22	npcs:22	Secret: Has sold stolen goods under false papers, and kept the real papers in a locked drawer
+P1	a placeholder for a missing value (a dash, none, unknown, n/a, ?)	512	export:Resources & Production:496 export:NPC page:354	{long-dash}
+O1	an office printed as a membership	156	npcs:156	Cartographer's guild · member of Merchant Guilds
+O1	an office printed as a membership	150	npcs:150	Smelter · member of Merchant Guilds
+O1	an office printed as a membership	144	npcs:144	Apothecary district · member of Merchant Guilds
+O1	an office printed as a membership	143	npcs:143	Front businesses · member of Merchant Guilds
+O1	an office printed as a membership	132	npcs:132	Specialized metalworkers · member of Merchant Guilds
+O1	an office printed as a membership	130	npcs:130	Sawmill · member of Merchant Guilds
+O1	an office printed as a membership	125	npcs:125	Blacksmiths · member of Merchant Guilds
+O1	an office printed as a membership	113	npcs:113	Chandler · member of Merchant Guilds
+O1	an office printed as a membership	112	npcs:112	Glassmakers · member of Merchant Guilds
+O1	an office printed as a membership	110	npcs:110	Dyer · member of Merchant Guilds
+O1	an office printed as a membership	103	npcs:103	Craft guilds · member of Merchant Guilds
+O1	an office printed as a membership	102	npcs:102	Furrier's district · member of Merchant Guilds
+O1	an office printed as a membership	101	npcs:101	Brewery · member of Merchant Guilds
+O1	an office printed as a membership	100	npcs:100	Beast trainers · member of Merchant Guilds
+O1	an office printed as a membership	100	npcs:100	Warehouse district · member of Merchant Guilds
+O1	an office printed as a membership	98	npcs:98	Midwife · member of Religious Authorities
+O1	an office printed as a membership	93	npcs:93	Inns and taverns (district) · member of Merchant Guilds
+O1	an office printed as a membership	84	npcs:84	Woodcarver · member of Merchant Guilds
+O1	an office printed as a membership	80	npcs:80	Veteran's lodge · member of Military/Guard
+O1	an office printed as a membership	73	npcs:73	Fish market · member of Merchant Guilds
+O1	an office printed as a membership	72	npcs:72	Hired blades · member of Military/Guard · member of Merchant Guilds
+O1	an office printed as a membership	72	npcs:72	Luxury goods quarter · member of Merchant Guilds
+O1	an office printed as a membership	70	npcs:70	Mercenary quarter · member of Military/Guard · member of Merchant Guilds
+O1	an office printed as a membership	69	export:NPC page:69	Standing: member of Merchant Guilds · member of Military/Guard
+O1	an office printed as a membership	69	npcs:69	Taverns · member of Merchant Guilds
+O1	an office printed as a membership	63	npcs:63	Gambling district · member of Merchant Guilds
+O1	an office printed as a membership	60	npcs:60	Auction house · member of Merchant Guilds
+O1	an office printed as a membership	60	npcs:60	Black market · member of Merchant Guilds
+O1	an office printed as a membership	60	npcs:60	Charcoal burner · member of Merchant Guilds
+O1	an office printed as a membership	59	npcs:59	Coaching inn · member of Merchant Guilds
+O1	an office printed as a membership	59	npcs:59	Mills · member of Town Council
+O1	an office printed as a membership	58	npcs:58	Carpenters · member of Craft Guilds
+O1	an office printed as a membership	53	npcs:53	Dungeon delving supply district · member of Merchant Guilds
+O1	an office printed as a membership	52	npcs:52	Bakers · member of Craft Guilds
+O1	an office printed as a membership	51	npcs:51	Banking district · member of Merchant Guilds
+O1	an office printed as a membership	50	npcs:50	Fighting pits · member of Merchant Guilds
+O1	an office printed as a membership	50	npcs:50	Mills · member of Noble Houses
+O1	an office printed as a membership	49	npcs:49	Stable district · member of Merchant Guilds
+O1	an office printed as a membership	48	npcs:48	Sawmill · member of Craft Guilds
+O1	an office printed as a membership	44	npcs:44	Smuggling network · member of Merchant Guilds
+O1	an office printed as a membership	43	npcs:43	Multiple theaters · member of Merchant Guilds · member of Noble Houses
+O1	an office printed as a membership	41	npcs:41	Vintner · member of Merchant Guilds · member of Noble Houses
+O1	an office printed as a membership	40	npcs:40	Gambling halls · member of Merchant Guilds
+O1	an office printed as a membership	39	npcs:39	Enchanter's shop · member of Arcane Orders
+O1	an office printed as a membership	39	npcs:39	Opera house · second of Noble Houses · member of Merchant Guilds
+O1	an office printed as a membership	38	npcs:38	Hospital network · member of Religious Authorities
+O1	an office printed as a membership	37	npcs:37	Gladiatorial school · member of Military/Guard · member of Noble Houses
+O1	an office printed as a membership	36	npcs:36	Bowyers & fletchers (guild) · member of Grand Merchant Oligarchy · member of Military/Guard
+O1	an office printed as a membership	36	npcs:36	Brewery · member of Craft Guilds
+O1	an office printed as a membership	36	npcs:36	Brickmaker · member of Grand Merchant Oligarchy
+O1	an office printed as a membership	36	npcs:36	Brothel (red light district) · member of Grand Merchant Oligarchy · member of Merchant Guilds
+O1	an office printed as a membership	36	npcs:36	Butchers · member of City Council
+O1	an office printed as a membership	36	npcs:36	Carpenters · member of City Council
+O1	an office printed as a membership	36	npcs:36	Carpenters · member of Grand Merchant Oligarchy
+O1	an office printed as a membership	36	npcs:36	Citadel · third of Military/Guard · member of Grand Merchant Oligarchy
+O1	an office printed as a membership	36	npcs:36	City granaries · member of City Council
+O1	an office printed as a membership	36	npcs:36	Cobbler's guild · member of Grand Merchant Oligarchy
+O1	an office printed as a membership	36	npcs:36	Colosseum/arena · member of Grand Merchant Oligarchy · member of Noble Houses
+O1	an office printed as a membership	36	npcs:36	Cooper · member of Grand Merchant Oligarchy
+O1	an office printed as a membership	36	npcs:36	Customs house · member of Grand Merchant Oligarchy
+N2	a large figure without its comma	84	export:Overview:84	Population: 21400
+N2	a large figure without its comma	11	export:Viability Assessment:11	*Not viable. Settlement cannot cover \~10727 lbs of food per day \(25% of needs\) and has no dependable trade route.*
+N2	a large figure without its comma	11	viability:11	Settlement cannot cover ~10727 lbs of food per day (25% of needs) and has no dependable trade route.
+N2	a large figure without its comma	11	export:Viability Assessment:11	Uncovered Local Food Deficit (critical): Settlement cannot cover \~10727 lbs of food per day \(25% of needs\) and has no dependable trade route.
+M1	the machinery named (simulation, generator, seed, engine, pipeline, algorithm, reroll, modifier, threshold)	72	services:72	Operations for injuries, tumours, and structural problems. Survival rates variable.
+M1	the machinery named (simulation, generator, seed, engine, pipeline, algorithm, reroll, modifier, threshold)	1	services:1	Dealers who exchange foreign coin and lend at interest, the seed of banking in a growing town.
+M1	the machinery named (simulation, generator, seed, engine, pipeline, algorithm, reroll, modifier, threshold)	1	overview:1	…ranger. A household sets a small offering of flowers at its threshold and lights a pinch of resin beside it.
+N3	a score out of a total (58/100)	12	viability:12	Metropolis has only 72/88 isolation-support capacity. Local food, reserves, seasonal access, patronage, and any functional magical transit do not cover the settlement's n…
+N3	a score out of a total (58/100)	12	viability:12	Town has only 51/52 isolation-support capacity. Local food, reserves, seasonal access, patronage, and any functional magical transit do not cover the settlement's needs.
+N3	a score out of a total (58/100)	8	viability:8	City has only 62/70 isolation-support capacity. Local food, reserves, seasonal access, patronage, and any functional magical transit do not cover the settlement's needs.
+N3	a score out of a total (58/100)	4	viability:4	City has only 58/70 isolation-support capacity. Local food, reserves, seasonal access, patronage, and any functional magical transit do not cover the settlement's needs.
