@@ -1747,31 +1747,41 @@ recalls, a list of exclusion only (no name enters a pool by it).
 | `personRenameAiCopyServerBar` | 49 references at narration | 43 | read with N-132 point 2 (a)'s count, as BUILD 9 read it; the chair may overrule |
 | `nameMaker.js` | (none) | the humble's father is a man's single name; a humble woman's own name of the women's six | the measure's L5; the women's six are thin (named in the RESUME PLAN) |
 
+## PINS BOTH LANES MAY MOVE (NAME FORMS BUILD 10; for the meetings of the four lanes, N-139 point 6)
+
+| holder | rests on | moved by this lane's Latin-inspired row |
+|---|---|---|
+| `personRenameAiCopyBar`, `personRenameAiCopyServerBar` | the bracketed people (every culture) | 190 to 178; the put-back 189 to 177; the references at narration 49 to 43 (re-pinned once more on the merged tree by the one who merges, N-139 point 6 (e)) |
+| `tailCrisisBatch3` KEEP r2r-thorp-1, `tonightConcreteFirst` soak1k-78, `holderTitleForms` KEEP r2r-hamlet-11 | Latin-inspired towns | name pins; no other lane's row moves them |
+| `src/generators/people/nameMaker.js`, `src/data/people/nameFormRows.js` | every lane adds its row here | this lane adds `romanName` (one branch before the shared path) and the row `latin`; FOR THE ONE WHO MERGES: lanes C and D were cut at `a62be841`, before both |
+
+## THE CLOSE (NAME FORMS BUILD 10)
+
+CLOSED AFTER THE LATIN-INSPIRED ROW, its order ended by N-139 point 6 (d) (the five beyond the six pass to NAME FORMS C and D).
+Pushed: unit 1 (`a62be841`), unit 2 (`cf1a37699`), the moved reds' counts and name pins (`1a138ec8f`) and this STATE. HELD FOR
+THE CHAIR, by message at the close: (1) V dp-city-5 ("Messalina Ravilla (the grove elder)"), the premise of
+`personRenameAiCopyServerBar`'s addendum and of `personRenameGuard`'s CUT-3 "NOT refused" case: the row draws no whole name twice,
+so no bracket stands in the born town; the seat's pointer is the precedent of N-137 point 3, the record as saved before the row
+(the birth at `a62be841`). (2) CN2, the one sentence: a woman bearing the family name alone is one word, so her later mention is
+her whole name again ("Vipsania ... among Vipsania's assets"); the seat's pointer: the sentence stands (N-115 point 10 (c)) and
+the case's bound is the chair's, or the one name's later mention takes the pronoun in the line's builder (not this lane's file).
+AT THIS TIP, the 46 holder files by name: the 22 reds of the base, and of the 8 the row moved, 4 remain red (these two questions:
+3 cases in 2 files and CN2).
+
 ## RESUME PLAN (NAME FORMS BUILD 10's, current: a successor starts here alone)
 
 The lane holds the join at merge 24 (`2aeec9fa90fa`). Read COMMON, your start file, this STATE's NAME FORMS BUILD 9 and 10
-parts, N-138 point 4 and every newer entry naming this lane. Scratch is lost: remake a clean worktree outside the repository and,
-for births, a probe through a scratch vitest config, as NAME FORMS BUILD 9's RESUME PLAN words it. THE EDGE GUARD (N-120 point 2
-(b)) before a push that changes an import under `src`: 2 of 3 red at `ffe9153c4`, the same output expected; add no edge.
-1. UNIT 1, THE LATIN-INSPIRED ROW'S FIRST PUSH (the pools as data with their guard), IS BUILT AND PUSHED; no birth moves.
-   UNIT 2, THE ROW WIRED (the second push), IS BUILT AND PUSHED. ITS EIGHT MOVED REDS (the table above) are the next work, one
-   commit a kind: the two bar files' counts by N-132 point 2 (a); the name pin; the premises re-picked by each file's own rule;
-   CN2 to the chair as a surprise. Then the RESUME PLAN's point 3.
-2. (BUILT, as unit 2 above; kept for the record) THE ROW'S SECOND PUSH: the row `latin` in `nameFormRows.js` reading `nameFormPoolsLatin.js`, wired by the maker as N-23 point 4
-   (a) to (j) and N-138 point 4 (a) rule it: a man's forename from the forenames, a woman's "given" the feminine of a family
-   name; nine in ten of the citizen's two names a family name with a third name, one in ten a forename with a family name; of
-   the high outside a noble house half all three; a woman the feminine family name with a feminine third name, one in four the
-   family name alone; the noble standing one pair of the great families a noble house in a town (a man forename, family, branch;
-   a woman the feminines); no other form implies nobility and no non-noble name is a great family's pair; no pair of the guard
-   list is ever made; the humble (the countryfolk and the labourers' share) one single name with "son of" or "daughter of"; THE
-   STANDING `servant` ONE SINGLE NAME ALONE, never "son of", no owner's name; the one name alone of N-18 point 3 (c) for the
-   countryfolk; "the Younger" on about one in twenty-five; no number; no grant form; no trade form. The particles "son of" and
-   "daughter of" are declared already (`nameForms.js :: latin`). The guarantee's cases red first (as `nameRowsNorse.test.js`
-   holds the Norse-inspired), the family's reader (`domain/voices/roots.js :: familyNameOf`) among the readers proven (the
-   family of "Gaius Cornelius Rufus" and of "Cornelia Rufa"), ten people a tier old beside new, the moved reds re-pinned where
-   they are the seat's to sign (Latin names stand in many pins: r2r-hamlet-10's "Antonia Nero", "Macer Varro" among them; grep
-   and run each holder by name, base beside tree), N-132 point 2 (a) for the bar's count. A QUESTION FOR THAT PUSH, the seat's
-   to sign by N-96 (b): the women's single names are six; a humble woman's one name may draw from the women's third names too.
-3. THEN, one culture a commit, only a row that closes whole: the Arabic-, the Steppe- (the Mongols' one list), the
-   South-Asian-, the Mesoamerican-inspired (the Nahua), as start file 9 point 4 words them; where the record leaves a rule open,
-   a STOP by message. NOT THIS LANE'S: the Celtic-, the Slavic- and the Greek-inspired (NAME FORMS B), the East-Asian-inspired.
+parts, N-138 point 4, N-139 point 6 and every newer entry naming this lane. Scratch is lost: remake a clean worktree outside the
+repository and, for births, a probe through a scratch vitest config, as NAME FORMS BUILD 9's RESUME PLAN words it (the probe
+`births.probe.test.js` of this seat: `generateSettlementPipeline` over `nf10-<culture>-<size>-<i>`, each birth's sha256 and its
+cards' ids and names, written to a file). THE EDGE GUARD (N-120 point 2 (b)) before a push that changes an import under `src`: 2
+of 3 red at this tip, the same output as at `a62be841`; add no edge.
+1. THE LATIN-INSPIRED ROW IS BUILT AND PUSHED (units 1 and 2 and the moved reds' counts and pins, above).
+2. THE TWO HELD QUESTIONS (THE CLOSE above), AS THE CHAIR RULES THEM: (1) dp-city-5 in `personRenameAiCopyServerBar` (the
+   addendum) and `personRenameGuard` (CUT-3's "NOT refused" case, the grove elder); if the ruling is the record as saved before
+   the row, build a `savedBefore...` of that town at `a62be841` as `savedBeforeNorseM98` is built, the assertions unchanged
+   letter for letter. (2) CN2 in `namesInSentences.walker`.
+3. NOTHING MORE IS THIS LANE'S ORDER (N-139 point 6 (d)): the Arabic-, the Steppe-, the South-Asian- and the
+   Mesoamerican-inspired rows are NAME FORMS C's and D's; the Celtic-, the Slavic- and the Greek-inspired NAME FORMS B's; the
+   East-Asian-inspired no lane's. Named, not built: the women's single names are six (a humble woman's one name might draw from
+   the women's third names too); the family names, men's and women's third names stand short of the bar as listed.
