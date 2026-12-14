@@ -29,6 +29,9 @@
  *   batch 5b (NAMES PAIR 5): THE MAKER'S ALONE, not read here: the campaign book's key people (`generateCampaignPDF.js ::
  *            buildDigest`), made by its one caller (`CampaignFolder.jsx`) from the owner's record; the book has no players'
  *            face.
+ *   batch 7a (NAMES PAIR 5): not read here: the AI's inputs (`aiGrounding.js`, the grounding's people;
+ *            `summary/tonightAtTheTable.js`, read by the briefs' composers) hand THE PLAIN WORD, one word, never the pair
+ *            nor the own word.
  */
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';

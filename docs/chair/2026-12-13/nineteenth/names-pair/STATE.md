@@ -732,7 +732,8 @@ letter). This seat's session: session_01ACmDYZs4rKQgsxwq2xh7T2.
 |---|---|---|
 | base | the three gates and the named guards at `2ea35a08f8dc` (below) | no commit |
 | batch 5b | THE CAMPAIGN BOOK: the digest's key people (PAIR); the ties' entries print nowhere and keep today's word | `0865814157fb` |
-| batch 6 | SPEECH AND SENTENCES: MEASURED, the four sites each keep today's word (none can print an own title on the path that reaches it); no line of the product changes | (this commit) |
+| batch 6 | SPEECH AND SENTENCES: MEASURED, the four sites each keep today's word (none can print an own title on the path that reaches it); no line of the product changes | `8dd83cd9f6bf` |
+| batch 7a | THE AI'S INPUTS, FIRST PART: the grounding's people and the table's top people hand THE PLAIN WORD; five more files measured, each keeps today's word | (this commit) |
 
 ## THE BASE (at `2ea35a08f8dc`)
 
@@ -800,6 +801,56 @@ the seat's house, quality popular, through `runEventPipeline`). Probes lived und
   Mayor." on the maker's page. Sent to the chair.
 - NOTHING BORN MOVES; no file of the product changes; the guarantee's head is unchanged (no surface wired).
 
+## BATCH 7a: THE AI'S INPUTS, FIRST PART (face PLAIN: what the AI prints cannot be told)
+
+The batch is split (N-96 (b), the order of work): 7a the AI's inputs proper, built or measured here; 7b the dossier search,
+which a reader's page runs and whose tie text touches the ties that wait (below, NAMED, NOT BUILT). All eight files of the
+plan are OUTSIDE the engine's core closure (the probe).
+
+- BUILT, THE PLAIN WORD (the word a card prints first; it moves only where the plain table's word is not today's stored
+  word):
+  - `src/domain/aiGrounding.js :: buildAiGroundingPayload` (line 418): the grounding's people take `officeInFace(card,
+    settlement, OFFICE_FACES.PLAIN, p.role)` where they took `officeAsHeld(card, p.role)`; the import at line 68 is the
+    office's door where `officeAsHeld` was (no other reader of it in the file).
+  - `src/domain/summary/tonightAtTheTable.js` (line 130): the top people's card body opens on
+    `officeInFace(npc, settlement, OFFICE_FACES.PLAIN)` (lower case, as before); the import at the file's end. Its one
+    caller is the briefs' composers (`briefs/composers.js`), an input of the AI.
+- MEASURED, TODAY'S WORD (each a line of the account, signed below):
+  - `ai/personaSlicer.js:100`: `buildPersonaSlice` has no caller under `src` (the parley function under `supabase` keeps
+    its own, not this seat's). Prints nowhere.
+  - `npc/npcBank.js:125`: the role facet is read by the simulator (`worldPulse/warSeatBooks.js`) and by a control that
+    matches it against a fixed list (`NpcLifecycleControls.jsx:172`); facing it would move a simulation read and break
+    the match. A generator's input never.
+  - `display/warResolve.js:234`: the war figures' role is painted nowhere (`WarResolveSection.jsx` prints their names);
+    the map is tabled besides.
+  - `summary/settlementQuickGuide.js:1183`: the guide's people are composed by `composeSettlementQuickGuide`, which no
+    product file calls. Prints nowhere.
+  - `traditions/traditionDescription.js:391`: the presider's title asks the door for the HOUSE's own title, which by the
+    door's own rule (`cardPowers.js :: cardOfficeOf`: a role equal to the house's title is no seat office) is never a seat
+    office, so no face can print there; and a reader's description names no person.
+- RED FIRST: `tests/domain/people/officeFaceAiInputs.test.js` (new), 2 cases over the 66 born towns, the leaders whose
+  plain word moves (8, in 5 of 11 cultures): the Latin-inspired city's Celer Scipio as a literal (stored "Lord Mayor",
+  the grounding "Magistrate", the table "magistrate"); every such leader where each input lists them. Red 2 of 2 on the
+  base (12 misses: 8 in the grounding, 4 at the table), green on the cure. ONE PLANT A SITE, each red 2 of 2, taken out,
+  sha256 equal: the grounding PLAIN made PAIR, `aiGrounding.js` `cd2c971cfd2355dc`; the table PLAIN made OWN,
+  `tonightAtTheTable.js` `a70d20c07599806f`.
+- WHICH SURFACES REACH A READER'S PAGE, MEASURED: none directly; both are inputs of the AI, made from the owner's record.
+  They hand one word, never the pair nor the own word, so no new form reaches any page: THE GUARANTEE'S HEAD lists them,
+  no case of it.
+- THE EDGE GUARD by name on the cure: green, no edge added.
+- THE EDGE BUNDLE: `supabase/functions/_shared/aiGroundingBundle.js` is built from `aiGrounding.js`. It was STALE AT THE
+  BASE (its freshness suite red 2 there: inputs changed since its last build, and a dirty build); this batch changes its
+  source again, and at its rebuild the office's door and its imports enter it. No bundle is rebuilt here (COMMON point 1):
+  for the one who merges, below. No size ceiling reads that bundle (measured: none in its tests).
+- NOTHING BORN MOVES: two print sites of AI inputs changed; no generator, no stored field.
+- NAMED FILES: the 41 test files that name the grounding, the table, the briefs' composers or the office's doors, with the
+  edge guard and the two withheld guarantees: on the cure 21 red cases; the same files on a base worktree at
+  `8dd83cd9f6bf`: the same 21, case for case (`aiCharterBundle.freshness` 1, `aiGroundingBundle.freshness` 2,
+  `edgeSharedBundleReproducibility` 5, `intentAtlasBundle.freshness` 2, `seatWordsOnce` 1,
+  `negativeAssertionAnchor.walker` 1, `observedShapeReaders.walker` 6, `ruinFilterRoster.walker` 2,
+  `playerFilesAtRest` 1), and the new file's 2. The base's own; nothing new.
+- WORDS A VISITOR READS: none on a page; FOR-THE-OWNER point 10 says what the AI is now told.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -807,7 +858,10 @@ the seat's house, quality popular, through `runEventPipeline`). Probes lived und
 | the campaign book's ties' entries (`generateCampaignPDF.js:461,464`) | the plan: THE PAIR by `copiedRoleInFace` | today's word, a line of the account | measured: both fields are gathered and never painted; the release bar |
 | `voices/voicePlan.js:154`, `dossier/plotHooks.js:530`, `entities/npcs.js:340` | the plan: THE OWN TITLE | today's word, lines of the account | measured: the office never reaches the byline (a title first); the hook's role and the legitimacy line are painted nowhere; the release bar |
 | `events/registry.js:304` (the narration) | the plan: THE OWN TITLE | today's word, a line of the account | measured: made before the appointee holds the office; the door faces only an office held now (the cheaper of two honest readings, N-96 (b)) |
-| `tests/security/officePairWithheld.test.jsx` | its head lists batches 1 to 5a | its head lists batch 5b THE MAKER'S ALONE | a comment line; no case changed |
+| `ai/personaSlicer.js:100`, `npc/npcBank.js:125`, `display/warResolve.js:234`, `summary/settlementQuickGuide.js:1183`, `traditions/traditionDescription.js:391` | the plan: a face each | today's word, lines of the account | measured (batch 7a): no caller; a simulator's and a control's read; painted nowhere (and the map tabled); no caller; a house's title the door never faces |
+| the AI's inputs' face | the plan: a face each by what it prints, PLAIN where it cannot be told | PLAIN for both built sites | the AI's prose cannot be told in advance |
+| batch 7 split into 7a and 7b | the plan: one batch | 7a now, 7b (the search) after | the order of work (N-96 (b)): the search reaches a reader's page and its tie text touches the ties that wait |
+| `tests/security/officePairWithheld.test.jsx` | its head lists batches 1 to 5a | its head lists batch 5b THE MAKER'S ALONE and batch 7a's one word | comment lines; no case changed |
 
 ## LISTED FOR THE JOIN'S ONE SIGNING
 
@@ -819,13 +873,19 @@ T-1, T-4 point 10, T-7 point 3, T-12 (point 3 seats the brief), read at 18:36 UT
 
 ## FOR THE ONE WHO MERGES (every file outside docs this seat changed)
 
-- `src/utils/generateCampaignPDF.js` (line 651 and the import at the end).
-- Tests: `tests/domain/people/officeFaceCampaignBook.test.js` (new); `tests/security/officePairWithheld.test.jsx` (its head).
+- `src/utils/generateCampaignPDF.js` (line 651 and the import at the end); `src/domain/aiGrounding.js` (lines 68 and
+  418); `src/domain/summary/tonightAtTheTable.js` (line 130 and the import at the end).
+- THE EDGE BUNDLE `supabase/functions/_shared/aiGroundingBundle.js` (and its meta) is stale against its source, as it
+  was at this lane's base; its rebuild (`npm run build:edge-shared`) and the deploy are the owner's hand.
+- Tests: `tests/domain/people/officeFaceCampaignBook.test.js` and `tests/domain/people/officeFaceAiInputs.test.js` (new); `tests/security/officePairWithheld.test.jsx` (its head).
 
 ## NAMED, NOT BUILT
 
 - The tie rows of the relationships tab: waiting on the chair's word.
-- The AI's inputs (batch 7): the RESUME PLAN's order.
+- BATCH 7b, THE DOSSIER SEARCH (`dossier/dossierSearch.js`): `:276` a person's index text, where the card the result
+  renders prints THE PAIR, so the index could hold the pair to find a person by either word; it runs on a reader's page,
+  so THE GUARANTEE GROWS with it, red first (a reader's search by either word finds no card whose house is withheld).
+  `:360` the ties' index text WAITS WITH THE TIE ROWS (the ties a reader's page serves are what the security lanes change).
 - Optional, on the chair's word: the narration's face by a door that faces an office being taken (batch 6, above).
 - Units 5, 6, 7, 9 (current to batch 5b) and 10 of START-NAMES-PAIR-1.
 
@@ -836,14 +896,11 @@ T-1, T-4 point 10, T-7 point 3, T-12 (point 3 seats the brief), read at 18:36 UT
    whole; every chair entry newer than T-12 that names this seat or lane. Run by name: the edge guard,
    `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`,
    `tests/domain/people/officeFace*.test.*` (all green at this tip). The base figures above are this tree's (N-96 (d)).
-2. BATCH 5b: BUILT AND PUSHED. BATCH 6: MEASURED AND PUSHED, no site to face (this section). The exports are whole.
+2. BATCH 5b: BUILT AND PUSHED. BATCH 6: MEASURED AND PUSHED, no site to face. BATCH 7a: BUILT AND PUSHED (this section).
 3. THE TIE ROWS WAIT: as NAMES PAIR 4's RESUME PLAN point 3 words it, on the chair's word naming the join's tip.
-4. NEXT, a batch a commit, pushed after each: (7) THE AI'S INPUTS: `aiGrounding.js`,
-   `ai/personaSlicer.js`, `npc/npcBank.js`, `dossierSearch.js`, `display/warResolve.js`,
-   `summary/settlementQuickGuide.js`, `summary/tonightAtTheTable.js`, `traditions/traditionDescription.js`: a face each
-   by what it prints, PLAIN where it cannot be told. FOR EACH FILE FIRST: is it in the engine's core closure; a core file
-   keeps today's word unless an option is handed in from outside; a generator never. Then units 5, 6, 7, 9, 10 as
-   START-NAMES-PAIR-1 words them.
+4. NEXT, a batch a commit, pushed after each: (7b) THE DOSSIER SEARCH as NAMED, NOT BUILT words it (read
+   `dossier/dossierSearch.js` whole first; measure what a reader's view holds of a withheld card's office). Then units 5,
+   6, 7, 9, 10 as START-NAMES-PAIR-1 words them.
 5. Scratch to rebuild (never committed): a base worktree OUTSIDE the repository at the previous tip, `node_modules`
    linked; run the named files there and on the cure with `--reporter=json --outputFile=<file>` and diff the failed case
    names; a script outside the repository that mirrors `vite.config.js :: computeEngineSharedDomain` and prints whether

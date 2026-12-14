@@ -72,7 +72,14 @@ Written by NAMES PAIR 2, NAMES PAIR 3 and NAMES PAIR 4, kept current at every pu
    - When you appoint someone, the line "... took up Mayor." is written before the person holds the office, so it keeps
      the plain word. A later change can give it the culture's word, if you want it.
 
-Not yet built (each prints today's word until its turn): the tie rows of the relationships page (they wait on two other
+10. WHAT THE AI IS TOLD (NAMES PAIR 5). When the AI writes about a town, it is told each person's office in the plain word,
+   the word a person's card prints first, so its prose agrees with the card: Celer Scipio in a born Latin-inspired city is
+   now "Magistrate" (was "Lord Mayor"), Kamil Karpov in a born Slavic-inspired town "Elder" (was "Mayor"). Where the card's
+   plain word is already today's word ("Mayor (Burgomaster)" begins with "Mayor"), nothing changes. The AI is not given the
+   culture's own word, since what it writes cannot be told in advance. On the server, this reaches the AI once its shared
+   code is rebuilt and deployed, which is yours to do.
+
+Not yet built (each prints today's word until its turn): the search by an office's word, the tie rows of the relationships page (they wait on two other
 lanes that change that page this day), the rumors.
 
 Kept as today, measured (NAMES PAIR 4): the office beside a local person on a neighbour's card (no part of the app writes

@@ -127,7 +127,7 @@ export function tonightAtTheTable(settlement) {
     return (INFLUENCE_RANK[/** @type {keyof typeof INFLUENCE_RANK} */ (a.influence)] ?? 3) - (INFLUENCE_RANK[/** @type {keyof typeof INFLUENCE_RANK} */ (b.influence)] ?? 3);
   });
   for (const npc of ranked.slice(0, 2)) {
-    const role = (officeAsHeld(npc) || npc.title || '').toLowerCase(); // 127-34: the one print door
+    const role = (officeInFace(npc, settlement, OFFICE_FACES.PLAIN) || npc.title || '').toLowerCase(); // 127-34: the one print door; NAMES PAIR 5: the AI's input, THE PLAIN WORD
     const secret = npcSecretText(npc);
     const want = npc.goal?.short || npc.want || '';
     const trait = secret
@@ -190,5 +190,5 @@ export function tonightAtTheTable(settlement) {
 
   return out.slice(0, MAX_ENTRIES);
 }
-import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office; at the end of the file, so no cited line moves
+import { OFFICE_FACES, officeInFace } from '../people/officeFace.js'; // CULTURE-TRUE 127 (127-34): the one print door of a person's office, in its face (NAMES PAIR 5); at the end of the file, so no cited line moves
 import { npcGoalShownOf } from '../display/npcInteriorityRead.js'; // FAITH-CURE D-3b: a saved town's crossed goal half withheld; at the end, so no cited line moves
