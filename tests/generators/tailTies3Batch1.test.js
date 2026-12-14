@@ -93,7 +93,7 @@ describe('TAIL-TIES-3 batch 1', () => {
     expectNoSeedFailures(failures, 'no contested seat names a rival claimant');
     // RE-PICKED BY THE PREMISE (THE FLIP, 2026-11-23): the faith's card of r2r-village-10 (was Santosh Dubey of r2r-village-48)
     expect(memberOf('religious__contested__dominant', card('r2r-village-10', 'Palnatoke Andersson').structuralPosition), 'the faith\'s contested row').toBe(true); // RE-KEYED BY IDENTITY (PEOPLE-1 B1): the row is pooled
-    expect(card('r2r-town-35', 'Roxane Angelos').structuralPosition).toBe("Heads the crew while many doubt the seat's right and those who keep order look elsewhere.");
+    expect(card('r2r-town-35', 'Nikesipolis Angelos').structuralPosition).toBe("Heads the crew while many doubt the seat's right and those who keep order look elsewhere."); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired women's names (N-124 point 5)
   });
 
   it('INSTEAD (b): the contested seat-holder still holds the seat on the card, in the condition\'s words', () => {
