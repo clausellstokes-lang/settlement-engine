@@ -145,6 +145,77 @@ THE ONE TABLE: THE FIRST PAGE BY CHUNK AT THREE TREES (raw / gzip / Brotli, by `
 The tip beside FIRST PAINT 1's tip (1,307,501 / 411,350 / 344,448): +88 raw, -10 gzip, +26 Brotli, all of it `engine-core`
 (+271 raw) and `index` (-183 raw) as merges 24 to 26 left them; `data` is byte-equal to it.
 
+## UNIT 5, THE CLOSE (07:30 UTC)
+
+THE BUILT APP BOOTS on the merged tree, in all three build modes (the default, `--mode e2e`, the remote engine's). THE
+READING THAT CURED IT: (a), placement, no source line moved. THE FIRST PAGE: 8 chunks by name, the ones it had before merge
+15, 1,307,589 / 411,340 / 344,474 B (raw / gzip / Brotli).
+
+### THE TABLE OF UNITS
+
+| unit | what | state |
+|---|---|---|
+| 1 | the base | BUILT (first message; no commit of its own: the figures are FIRST PAINT 1's) |
+| 2 | the lane meets the join once (`fcc8d6a96`, merge 26 standing); the measure | BUILT `ce846cca9` (the merge), `6b0d71dd1` (the measure) |
+| 3 | the cure, reading (a) | BUILT `cf034bf95` |
+| 4 | the proof | BUILT `96fc95756` |
+| 5 | the close | this commit |
+
+### FOR THE JOINER
+
+- Changed on this lane outside docs, by FIRST PAINT 2: `vite.config.js` alone: line 486, three rows beside
+  `'/src/domain/resolveCulture.js',` on its own line (`display/churchWordCultures.js`, `display/churchLinesElsewhere.js`,
+  `display/institutionDisplayNameShown.js`); one note appended at the file's foot, after FIRST PAINT 1's. A merge keeps both;
+  no other line of the file moves. By FIRST PAINT 1 (already joined at merge 25): line 485's row and its foot note;
+  `tests/build/engineChunkLazy.test.js` and `tests/build/supplyTablesLazy.test.js` (the signed admission). This STATE.
+- THE CHAIR'S RULE SINCE MERGE 24 (N-120 point 2 (b)): after every merge the joiner runs
+  `tests/architecture/engineCoreLazyEdge.test.js` by name (it reads the source and needs no build) and, where it is not
+  green, makes a build and runs the boot's smoke case (`node --max-old-space-size=6144 scripts/boot-smoke.mjs --dist dist`).
+  A builder that changes an import under `src` runs the edge guard by name before its push and adds no edge.
+- THE HOUSE NAMES' LANE: its two files are untouched here. If a later row of theirs gives either file, or
+  `institutionDisplayNameShown.js`, an importer that the first page reaches, the placement no longer holds and the edge guard
+  will not say so (the module would ride the importer's chunk); the boot's smoke case after a build will. Today no module the
+  entry reaches imports any of the three (unit 2).
+
+### LISTED FOR THE JOIN'S ONE SIGNING
+
+| what | figure | the test that holds it |
+|---|---|---|
+| the first-paint raw budget | 1,175,492 against 1,307,589 at this tip (1,223,357 before merge 15) | `tests/build/vendorPdfLazy.test.js` |
+| the first-paint gzip budget | 373,999 against 411,340 (391,386 before merge 15) | the same |
+| the first-paint Brotli budget | 313,994 against 344,474 (328,153 before merge 15) | the same |
+| the supply's rise on the first page (signed by the chair, N-115 point 4 (c)), unchanged | as FIRST PAINT 1 listed it below | `tests/build/engineChunkLazy.test.js`, `tests/build/supplyTablesLazy.test.js` |
+
+### SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| the choice (COMMON point 16 (b)) | reading (a)'s premise read by chunk: `institutionDisplayNameShown.js` rides `engine-core`, a chunk of the first page, and imports `churchLinesElsewhere.js` | read by what the entry reaches (Rollup's `importedIds` from the entry chunk's own modules): no module the first page reaches imports the two files; the importer rides with them, a third row | the cheaper honest reading: placement, no source line; reading (b) would move lines in the house names' two files while their builder runs |
+| the choice (COMMON point 16 (b)) | the base of the build tests run on a build of the merged tree | run on the plant's build, which is the merged tree's config line for line (its first page equal byte for byte, 3,722,752) | one build fewer |
+| the choice (COMMON point 16 (b)) | births compared by towns generated, or the names' field old beside new | births and printed words held by the six worker bundles byte-identical and no source module changed | placement only; the field is reading (b)'s proof, not built |
+| `STATE.md` | unit 3's heading 07:14 UTC, unit 4's 07:33 UTC, each written before a reading of `date -u` | 07:10 UTC and 07:25 UTC, as read | corrected by name (unit 4) and before its commit |
+
+### NAMED, NOT BUILT
+
+- The derivation seeds `engine-core` with display modules no first-page module reaches (these three, and `processorMatch.js`
+  before them): each new import of a pinned module from such a module is the next cycle. A derivation that leaves out what the
+  entry does not reach is named here and not built.
+
+### RESUME PLAN
+
+A successor on another account starts here alone. Read COMMON
+(`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on `lane/chair-2026-11-08`), the start file
+(`prompts/START-FIRST-PAINT-2.txt` there) and this file whole. THE LANE IS CLOSED: `FIRST PAINT 2 BUILT <the close's sha>`,
+sent to the chair. Every unit is BUILT. To read the proof again: check out this lane's remote tip, `npm ci`, `npm run build`,
+`node --max-old-space-size=6144 scripts/boot-smoke.mjs --dist dist` (PASS), `sh scripts/gate-tail.sh npx vitest run
+tests/architecture/engineCoreLazyEdge.test.js` (3 of 3), then the files under `tests/build` by name with `VERIFY_DIST=1`
+(16 red, classed in unit 4). The first page is measured by `vendorPdfLazy.test.js`'s three functions; a scratch copy of
+them, and a build report that wraps the repository's config with one plugin writing each chunk's modules and Rollup's
+`getModuleInfo().importedIds` and `importers`, are each a few dozen lines, rewritten from that description, never
+committed. Left for a successor only what the chair strikes or orders at its reading: the choices under SIGNED BY THE SEAT
+(above all the third row, `institutionDisplayNameShown.js`: if struck, the cure is reading (b) on the house names' files,
+which is a word to the chair first). The rows LISTED FOR THE JOIN'S ONE SIGNING are the joiner's and the owner's.
+
 # FIRST PAINT 1: STATE
 
 A builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB). The lane:
