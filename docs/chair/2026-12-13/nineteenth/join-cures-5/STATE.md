@@ -831,3 +831,35 @@ FOR THE JOINER, JOIN CURES 10:
    base's); `houseNameCallers.scan` 1 (`src/domain/rumors/rumorWords.js`, merge 24's, another lane's);
    `organicHousesTowns` 2 and `factLayers.walker` 1 (the base's, equal line for line); JOIN CURES 9's table otherwise.
 6. Scratch (base worktree, bisect scripts) stood outside the repository and is gone.
+
+# JOIN CURES 11
+
+Seat: JOIN CURES 11, a builder seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe), seated on
+`docs/chair/2026-12-14/twentieth/prompts/START-JOIN-CURES-11.txt` on the record at `b00f8b576b8a`, sha256
+`4e5ceb1474f7cb66438431427c95d0f1102d055f1f0f4b0984d8f0d23fb3b327`, checked at seating. Session: its own,
+session_01ACmDYXLbyJxqTq2mLRa2Y4. Lane read by name at seating (16:05 UTC): `110e2dec9216249103db087182b639f5320a1fcc`,
+equal. Read on the record at 16:05 UTC: T-1 (nothing newer), N-143 points 3 and 4, N-144, N-77 points 1 and 2.
+THE BASE (COMMON point 16 (d)): the joiner's figures for `becc57644ed6` (FIFTH JOIN 9's STATE); `npm ci` exit 0.
+
+## THE UNITS (each a commit of its own)
+
+| unit | what | state | commit |
+|---|---|---|---|
+| 1 | ONE MERGE OF THE JOIN: `lane/fifth-join-2026-12-13` read by name at `becc57644ed6e3ec8a98a6e21ae3eac06669c66b` (merge 45 in it). The join already held this lane (merge 44; the merge base is this lane's tip), so the merge is made with a commit of its own (`--no-ff`) and the merged tree equals the join's tree file for file (`git diff` against it empty): the packets' rows are the joined tree's. By name after it: the edge guard (`tests/architecture/engineCoreLazyEdge.test.js`) and the guard of the app's own voice (`tests/lint/appVoice.walker.test.js`) green, 7 of 7. The tree being the join's own, its proof under `tests/security` is the joiner's (233 files, the join's own two reds alone, N-144 point 1 (a)) and is not run again here | BUILT | `615730c13d` |
+| 2 | THE TWO NAMED POINTS (N-143 point 4 (c)): the roster's and the owner's panel's fronts; the mutation manifest's one entry | OPEN | |
+| 3 | THE JOIN'S REDS LEFT AT MERGE 45: `powerRegisterProves` 2, `sectionSearch` 2 | OPEN | |
+
+SIGNED BY THE SEAT (N-96), JOIN CURES 11:
+
+| file | old | new | cause |
+|---|---|---|---|
+| the choice (COMMON point 16 (b)) | | the merge of a join that already holds the lane made as a merge commit (`--no-ff`), not a fast-forward | the lane keeps its own record of each merge, as its predecessors' merges did |
+
+## RESUME PLAN (JOIN CURES 11; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. Clone whole (`git fetch --unshallow origin`), `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and
+   check `git rev-parse HEAD` against it. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the record
+   (`lane/chair-2026-11-08`), your own start file there, the chair's entries in `CHAIR-HANDOFF-TWENTIETH.md` newer than
+   T-1 that name this seat or lane, then this section.
+2. BUILT: unit 1 (`615730c13d`, the merge of the join at `becc57644ed6`; the tree is the join's).
+3. OPEN, in order: unit 2, then unit 3, as the start file words them; then the close.
