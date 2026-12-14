@@ -79,7 +79,9 @@ person's id: holds (odds 0.25), side, subject. The seat's head and inner circle 
 | Poor | 87 | 96 | 48 |
 | Struggling | 27 | 42 | 39 |
 
-THE THORP REFUTES (g) UNDER (c), BY ANY VALUES: SENT TO THE CHAIR AS A STOP (02:35 UTC). The first proposal (warm .75,
+THE THORP REFUTES (g) UNDER (c), BY ANY VALUES: SENT TO THE CHAIR AS A STOP (02:35 UTC). RULED (A) BY THE CHAIR AT 02:58
+UTC: the bar stands over the quarter in a thorp; the test holds the quarter from the hamlet up and under every prosperity
+there, the thorp's row excused by name; the values stand as sent; no plan widened, nothing tuned for the thorp. The first proposal (warm .75,
 steady .70, drive and firm .50, hot and wary .30) left the hamlet at 4 of 20 (20 per cent).
 
 Subjects chosen by the holders: likes: size 133, route 118, land 116, mix 109, table 58, safety 23; dislikes: size 192,
@@ -106,7 +108,23 @@ ground (about one card in four may pick it), so a test that pins a person card's
 `tests/data/voicesLines.test.js` (+230 lines, +46 pools); `tests/lint/stablePickIds.baseline.json` (+230 ids). Named as
 they red. NAMED FOR THE OWNER, NOT WRITTEN: the tuning register's row for the new values in `voicesTuning.js`.
 
+## UNIT 2: THE PLAN'S CHANGE (03:08 UTC)
+
+- `src/domain/voices/voicesTuning.js`: `VOICES_TUNING.place`, the values of (2) above (the owner's to sign).
+- `src/domain/voices/personGrounds.js`: `placeOf(s)` (the six subjects' states from the record, memoised), `placeGroundOf(s,
+  npc, ofSeatCircle)` (the three keyed draws: holds, side, subject), `temperFamilyOf(npc)` (the self ground's own reading,
+  lifted out unchanged); a person card's grounds gain the place's ground LAST, so a card that holds neither carries the
+  grounds it carried before. No line is in the new pools yet, so no quote moves at this commit.
+- RED FIRST: `tests/domain/voices/voicesPlaceGrounds.test.js` red at the base, 3 of 6 (no card held either ground); green
+  after, 6 of 6 (at most one, never both, about one card in four; the same person in a second birth of the same seed holds
+  the same; the seat's circle never `dislikes`; every place ground of a state the record holds; THE MIX from the hamlet up
+  and under every prosperity there, the thorp excused by name; no reader's page gains a quote).
+- THE PLANT: the circle bar taken out (`const side = false ? ...`): the circle case red ("pv-thorp-1 Dietwald Meyer, of
+  the seat's circle: person.dislikes-safety-beasts"); restored, sha256 `671bd27d...20fe572` before and after.
+- RUNS: the voices' 16 files by name, 211 of 212: the base's red alone.
+
 ## LOG
 
 - 02:28 UTC this STATE, the base.
 - 02:35 UTC unit 1, the measure; the thorp's STOP sent.
+- 03:09 UTC unit 2, the plan's change, red first with one plant.

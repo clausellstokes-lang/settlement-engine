@@ -15,6 +15,12 @@
  *   ruler       the seat's stored state             favour    the stored relation between the seat and their own power
  *   standing    their own power's stored standing   economy   the record's prosperity     stress   the town's stresses
  *   roots       the person's roots (`roots.js`)     memory    an event the history holds within their years
+ *   likes, dislikes   WHAT THEY LIKE OR CANNOT STAND OF THE PLACE (PEOPLE VOICES 2, N-107 point 1): one of the two at
+ *               most, held by about one card in four on keyed draws over the town and the person (`placeGroundOf`); the
+ *               side leans by temperament; the subject (its size, land, road river or sea, safety, table, people's mix)
+ *               by temperament and want, and only where the record holds its state (`placeOf`). The seat's head and
+ *               inner circle hold `likes` alone. A dislike is of a thing or a condition, never of the ruler, a power, the
+ *               economy or a stress, which are grounds of their own.
  * THE TOWN'S TALK (ruler, favour, standing, economy, stress) is never the head of the seat's or its inner circle's (rank one
  * or two in a power of the seat). NO SECRET IS A SUBJECT: a betrayal or an infiltration the town does not know is no
  * stress here, and an event of a hidden hand is no memory. MISSING HOME is a roots pool of one who came grown, and the
@@ -27,6 +33,9 @@ import { firstRankMembershipOf, membersByRank, powerOrderOf, rankIn } from '../p
 import { PERSONALITY_CLUSTER_OF } from '../../data/people/goalFamilies.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { ageLowerOf, rootsOf } from './roots.js';
+import { factsOf } from '../facts/factsOf.js';
+import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
+import { VOICES_TUNING } from './voicesTuning.js';
 
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
@@ -80,7 +89,7 @@ export function spokenNameOf(npc) {
 /**
  * @typedef {object} Ground
  * @property {string} ground the ground's key (work, debt, head, members, tie, self, want, ruler, favour, standing, economy,
- *   stress, roots, memory)
+ *   stress, roots, memory, likes, dislikes)
  * @property {string} pool the SAID_LINES pool
  * @property {Record<string, string>} fill the slots' values the ground gives
  * @property {string | null} tie the tie's id, where the ground speaks of one
@@ -134,9 +143,8 @@ export function personGroundsOf(s, npc, page, work) {
     if (group && spokenNameOf(other)) { add('tie', `person.tie-${group}`, { other: spokenNameOf(other) }, str(t.id)); break; }
   }
   // (5) THEMSELVES, by temperament and by want
-  const p = npc.personality && typeof npc.personality === 'object' ? npc.personality : {};
-  const cluster = [p.flaw, p.dominant, p.modifier].map(str).map((w) => (Object.hasOwn(PERSONALITY_CLUSTER_OF, w) ? PERSONALITY_CLUSTER_OF[/** @type {keyof typeof PERSONALITY_CLUSTER_OF} */ (w)] : '')).find(Boolean);
-  if (cluster && Object.hasOwn(TEMPER_FAMILY, cluster)) add('self', `person.self-${TEMPER_FAMILY[cluster]}`);
+  const temper = temperFamilyOf(npc);
+  if (temper) add('self', `person.self-${temper}`);
   const wantFamily = str(npc.goal?.intent?.short?.family);
   if (Object.hasOwn(WANT_FAMILY, wantFamily)) add('want', `person.want-${WANT_FAMILY[wantFamily]}`);
   // THE TOWN'S TALK, never the seat's head or inner circle
@@ -187,7 +195,105 @@ export function personGroundsOf(s, npc, page, work) {
       }
     }
   }
+  // (13) WHAT THEY LIKE OR CANNOT STAND OF THE PLACE: last, so a card that holds neither carries the grounds it carried before
+  const place = placeGroundOf(s, npc, ofSeatCircle);
+  if (place) add(place.ground, place.pool);
   return out;
+}
+
+/** The family of a person's temperament (`TEMPER_FAMILY`), read from the first of flaw, dominant and modifier that has one, or ''. @param {Record<string, any>} npc @returns {string} */
+export function temperFamilyOf(npc) {
+  const p = npc.personality && typeof npc.personality === 'object' ? npc.personality : {};
+  const cluster = [p.flaw, p.dominant, p.modifier].map(str).map((w) => (Object.hasOwn(PERSONALITY_CLUSTER_OF, w) ? PERSONALITY_CLUSTER_OF[/** @type {keyof typeof PERSONALITY_CLUSTER_OF} */ (w)] : '')).find(Boolean);
+  return cluster && Object.hasOwn(TEMPER_FAMILY, cluster) ? TEMPER_FAMILY[cluster] : '';
+}
+
+/** The place's six subjects, in a fixed order. */
+export const PLACE_SUBJECTS = Object.freeze(['size', 'land', 'route', 'safety', 'table', 'mix']);
+const SMALL_TIERS = Object.freeze(['thorp', 'hamlet', 'village']);
+const LARGE_TIERS = Object.freeze(['town', 'city', 'metropolis']);
+const PLACE_TERRAINS = Object.freeze(['plains', 'hills', 'forest', 'riverside', 'coastal', 'mountain', 'desert']);
+const PLACE_ROUTES = Object.freeze(['road', 'river', 'port', 'crossroads', 'isolated', 'mountain_pass']);
+const PLACE_FOODS = Object.freeze(['fish', 'grain', 'game', 'livestock']);
+
+/**
+ * @typedef {object} PlaceStates the state of each subject a side may speak on, or null where the record holds none for it
+ * @property {Record<string, string | null>} likes
+ * @property {Record<string, string | null>} dislikes
+ */
+/** @type {WeakMap<object, PlaceStates>} */
+const PLACE_MEMO = new WeakMap();
+
+/**
+ * THE PLACE'S SUBJECTS, EACH FROM A STORED FACT (START-PEOPLE-VOICES-2 (d), (e)): what a person may like or dislike of it.
+ *   size    the stored tier: small (thorp, hamlet, village), large (town and up)
+ *   land    the stored terrain              route   the stored trade route (`mountain_pass` read `mountain-pass`)
+ *   safety  a like: `kept`, where nothing reads unsafe, a defence stands (walls, palisade, watch, garrison or militia) and
+ *           the law's band is adequate or better; a dislike: `war` (the threat or unrest family, or a danger coming), else
+ *           `lawless` (the law's band critical or collapsed, or a crime wave), else `beasts` (the page prints them a threat)
+ *   table   the food record's first source; never a like where hunger is on or the shown food band is famine or deficit
+ *   mix     the share of the town's people who came (`roots.js`), `came` at `mixCame` or more, else `old`
+ * Memoised on the record. @param {Record<string, any>} s @returns {PlaceStates}
+ */
+export function placeOf(s) {
+  const held = PLACE_MEMO.get(s);
+  if (held) return held;
+  const f = /** @type {Record<string, any>} */ (factsOf(s));
+  const tier = str(s.tier) || str(s.config?.settType);
+  const size = SMALL_TIERS.includes(tier) ? 'small' : LARGE_TIERS.includes(tier) ? 'large' : null;
+  const land = PLACE_TERRAINS.includes(str(f.terrain)) ? str(f.terrain) : null;
+  const route = PLACE_ROUTES.includes(str(f.route)) ? str(f.route).replace('_', '-') : null;
+  const fams = Array.isArray(f.crisis?.families) ? f.crisis.families : [];
+  const law = str(f.lawBand);
+  const war = fams.includes('threat') || fams.includes('unrest') || f.dangerComing === true;
+  const lawless = law === 'collapsed' || law === 'critical' || f.crimeWave === true;
+  const beasts = f.monsterFrontier === true;
+  const d = f.defence && typeof f.defence === 'object' ? f.defence : {};
+  const kept = !war && !lawless && !beasts && !!(d.walls || d.palisade || d.watch || d.garrison || d.militia) && (law === 'adequate' || law === 'surplus');
+  const first = Array.isArray(f.foodSources) ? str(f.foodSources[0]) : '';
+  const food = PLACE_FOODS.includes(first) ? first : null;
+  const band = str(f.famine?.shownBand ?? f.famine?.band);
+  const hungry = fams.includes('hunger') || band === 'famine' || band === 'deficit';
+  const roots = [...rootsOf(s).values()].filter((r) => r.kind !== 'withheld');
+  const mix = roots.length ? (roots.filter((r) => r.kind.startsWith('came')).length / roots.length >= VOICES_TUNING.place.mixCame ? 'came' : 'old') : null;
+  const out = {
+    likes: { size, land, route, safety: kept ? 'kept' : null, table: food && !hungry ? food : null, mix },
+    dislikes: { size, land, route, safety: war ? 'war' : lawless ? 'lawless' : beasts ? 'beasts' : null, table: food, mix },
+  };
+  PLACE_MEMO.set(s, out);
+  return out;
+}
+
+/** @param {string} what @returns {number} a draw in [0, 1) */
+const placeDraw = (what) => mix32(fnv1a32(what)) / 4294967296;
+
+/**
+ * WHETHER A PERSON HOLDS WHAT THEY LIKE OR CANNOT STAND OF THE PLACE, AND WHICH (START-PEOPLE-VOICES-2 (a) to (c)): three
+ * keyed draws on the town's key and the person's id, so the same person in the same town always says the same: whether
+ * they hold one (`place.odds`); which side, leaning by temperament (`place.likes`; the seat's head and inner circle hold
+ * `likes` alone); which subject, of those the record holds for that side, leaning by temperament and want.
+ * @param {Record<string, any>} s @param {Record<string, any>} npc @param {boolean} ofSeatCircle rank one or two in a power
+ *   of the seat @returns {{ ground: string, pool: string } | null}
+ */
+export function placeGroundOf(s, npc, ofSeatCircle) {
+  const P = VOICES_TUNING.place;
+  const key = `${str(s.id) || str(s._seed) || str(s.name)}::voices.place`;
+  const id = str(npc.id);
+  if (!id || placeDraw(`${key}.holds::${id}`) >= P.odds) return null;
+  const temper = temperFamilyOf(npc) || 'none';
+  const side = ofSeatCircle ? 'likes' : placeDraw(`${key}.side::${id}`) < (Object.hasOwn(P.likes, temper) ? P.likes[temper] : P.likes.none) ? 'likes' : 'dislikes';
+  const states = placeOf(s)[side];
+  const open = PLACE_SUBJECTS.filter((x) => states[x]);
+  if (!open.length) return null;
+  const wantFamily = str(npc.goal?.intent?.short?.family);
+  const want = Object.hasOwn(WANT_FAMILY, wantFamily) ? WANT_FAMILY[wantFamily] : '';
+  const leansT = Object.hasOwn(P.temperLean, temper) ? P.temperLean[temper] : [];
+  const leansW = want && Object.hasOwn(P.wantLean, want) ? P.wantLean[want] : [];
+  const weights = open.map((x) => 1 + (leansT.includes(x) ? P.temperWeight : 0) + (leansW.includes(x) ? P.wantWeight : 0));
+  let u = placeDraw(`${key}.subject::${id}`) * weights.reduce((a, b) => a + b, 0);
+  let subject = open[open.length - 1];
+  for (let i = 0; i < open.length; i += 1) { if (u < weights[i]) { subject = open[i]; break; } u -= weights[i]; }
+  return { ground: side, pool: `person.${side}-${subject}-${states[subject]}` };
 }
 
 /**
