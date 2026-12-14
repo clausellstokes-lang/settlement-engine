@@ -59,3 +59,25 @@ the owner's record stamped by `composePublicProse` through `withPublicProse`; th
    the viability model; the roots give nothing on a record with no seed.
 3. Whatever the chair asks next of a row that does not hold, by message; no cure.
 4. The close: this file whole and `VEIL LENS MEASURE 1 BUILT <sha>` or `STOP <where>`.
+
+# VEIL LENS MEASURE 2 (the successor of VEIL LENS MEASURE 1 on this lane, SECURITY CLASS, a measure seat)
+
+Seated on `docs/chair/2026-12-14/twentieth/prompts/START-VEIL-LENS-MEASURE-2.txt` on the chair's record at
+`3a607ac45b3d52281151d87b37f29d2e6cbef158` (sha256 matched). This seat MEASURES AND CURES NOTHING: no file of source, of
+test or of the chain changes on this lane. Every particular of a measure goes to the chair by message alone.
+
+## STEP 1, THE BASE (written 2026-12-14 20:50 UTC; CONFIRMED by execution here)
+The lane read by name at `1f75b352f32026acb9710909f63320893ee410a0`, the checkout equal to it, clean, history deepened;
+`npm ci` exit 0. The readers' record's own proofs by name, through `scripts/gate-tail.sh` (20:40:56 to 20:50:37 UTC): the
+same eight files as VEIL LENS MEASURE 1's base, 8 of 8 files, 217 of 217 cases, exit 0. Its figures stand (COMMON point 16 (d)).
+
+| label | word |
+| --- | --- |
+| (2) UNDER EACH EYE A MAKER CAN CLOSE | NOT MADE: waits on the chair's wording by message |
+| THE QUICK PASS OVER THE OTHER MAKERS | NOT MADE: waits on the chair's wording by message |
+
+SIGNED BY THE SEAT (N-96): nothing. FOR THE OWNER'S SIGNING: nothing. WORDS FOR THE OWNER'S VETO: none.
+
+## VEIL LENS MEASURE 2: RESUME PLAN (written 2026-12-14 20:50 UTC; supersedes every earlier one)
+A successor on another account starts here alone: VEIL LENS MEASURE 1's RESUME PLAN above stands, its points 1 to 4, with
+this seat's name read for its. The two measures' wording reaches a seat from the chair by message alone: ask the chair for it.
