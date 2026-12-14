@@ -2778,3 +2778,33 @@ Minor or Suppressed.
    readers' census `powerWordReaders.measure.mjs` (BIRTH=1). Expected: the figures above.
 4. Commit by explicit paths (the three source files, the four test files, the two re-picked tests, STATE) and push by the
    refspec; the arms and the cure in one push.
+
+## ENGINE-CURE 19: THE RULING ON THE STOP (the chair, by message, 00:52 UTC on 2026-12-14) AND THE UNIT PUSHED WHOLE
+RULED: the two re-picks SIGNED as bound (5) signed its two; push the unit whole in one push. Built within the ruling's
+bounds:
+- (a) only each control's id moves; the predicate, the assertion and every other case stand letter for letter.
+- (b) HOW EACH WAS CHOSEN (`tools/controlRepick.measure.mjs`, each test's own predicate, each corpus in its own order, made
+  as the test makes it): `houseDescLateReRead` KEEP: `r2r-city-139` is the FIRST (and the only one) of `r2r-city-0` to
+  `r2r-city-199` whose Merchant oligarchy prints "hold exclusive civic power" with no rival of standing.
+  `stressLateReRead` NEVER: `r2s-insurgency-metropolis-3` is the FIRST of `r2s-insurgency-metropolis-0` upward whose
+  insurgency summary is the plain line with no rival of standing (then 5, 15). Both are the power-words lane's own re-picks.
+- (c) ONE PLANT EACH (`tools/plants-ec19.mjs` R-1, R-2), the new control in place: R-1 (the rival fact faulted, every power
+  a rival) reds the KEEP case; R-2 (the strong line printed without a rival) reds the NEVER case (and LOST_IN_RESIZE);
+  `rivalPower.js` and `stressNarrative.js` sha256 equal after.
+- (d) one comment line at each re-pick says why the old control fell.
+- The unit's named tests on the final tree: 12 files, 61 cases, green (the four arms, the four re-aimed or re-picked files,
+  the held-key census, the name-reads register, the F31 ceiling, the conservation's own test).
+`patches/ec19-unit-held.patch` is now history: the unit is on the lane as code.
+
+## ENGINE-CURE 19: CLOSE. `ENGINE-CURE 19 BUILT` (the commit that carries this line)
+### FOR THE OWNER'S SIGNING (all four, old beside new; the chair signed (5)'s two in the brief and the two re-picks at 00:52 UTC)
+| File :: case | Old | New |
+|---|---|---|
+| `tests/components/defenseUnderworldLine.test.jsx` :: the premise | "Minor" (stale; share 18) | "Significant", the band of the share it stores |
+| `tests/domain/facts/seatOutranked.test.js` :: the control | `r2s-under_siege-city-1` | `r2s-under_siege-city-4` |
+| `tests/generators/houseDescLateReRead.test.js` :: KEEP | `r2r-city-29` | `r2r-city-139` |
+| `tests/generators/stressLateReRead.test.js` :: NEVER | `r2s-insurgency-metropolis-1` | `r2s-insurgency-metropolis-3` |
+The owner's table of bound (6) stands above (FOR THE OWNER). The 13 files red alike at base and cure stand as the lane's
+own, named. Named, not built: the 109 noble faces under a risen word (ruled so, point 4).
+### Resume plan
+Nothing of the unit is left. The lane is read once by a reader before it is named to the joiner (not this seat's).

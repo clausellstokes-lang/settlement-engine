@@ -4,6 +4,9 @@
  * `factsOf.js`, `factLayers.js`), and its one declaring line (DS-POW-4 › Holding v3, "no rival yet outweighs"). The real
  * row is the control: the census's r2s-under_siege-city-1, its Ecclesiastical Council (Significant) under a Military/Guard
  * rated Strong, the line printed there at 600b7683a (REVIEW-BAR-5's C38889 is the same shape under an occupation).
+ * ENGINE-CURE 19 (N-58 point 1 (b), bound 5): that town's seat word was stale below its stored share; set to the band of the
+ * share, its seat is Dominant and outranked by none, so the control is chosen again by this test's own predicate in the same
+ * corpus: r2s-under_siege-city-4, its Merchant Guild Council (Minor) under a Military/Guard rated Strong.
  *
  * @enforced-by npx vitest run tests/domain/facts/seatOutranked.test.js
  */
@@ -32,7 +35,7 @@ const declaring = () => {
 };
 
 /** the control: the census's town where the line printed beside an outranked seat at 600b7683a (CENSUS-3's r2s- shape) */
-const CONTROL = 'r2s-under_siege-city-1';
+const CONTROL = 'r2s-under_siege-city-4'; // ENGINE-CURE 19: was 'r2s-under_siege-city-1' (above)
 const DIALS = { tradeRouteAccess: 'random_trade', culture: 'random_culture', monsterThreat: 'random_threat', nearbyResourcesRandom: true, selectedStressesRandom: true, _randomizePriorities: true, magicExists: true, contentProfile: 'grounded' };
 /** @type {any} */ let controlTown = null;
 beforeAll(async () => {
