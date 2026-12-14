@@ -159,7 +159,7 @@ describe('K12-S5: a BRACKET DROPPED runs the cascade (the do-nothing rule fires 
   // to 99 at the line-reds tip (AR-24 and D-4 both in), the only one of 25 bracket drops onto a namesake's base whose no-id leaf
   // holds the dropped name's stripped possessive.
   it('the exemption\'s witness, C dp-city-15: a no-id leaf left AS BORN keeps the dropped name in full and its stripped possessive; every leaf with an id follows', async () => {
-    const DROPPED = 'Panteleimon Nikerites (the college master)'; const BASE = 'Panteleimon Nikerites'; const POSS = 'Panteleimon Nikerites the college master\'s';
+    const DROPPED = 'Meletos Nikerites (the college master)'; const BASE = 'Meletos Nikerites'; const POSS = 'Meletos Nikerites the college master\'s'; // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7: the signed Greek-inspired men's names (N-124 point 5) rename this card
     open(born.city15); const pre = live();
     expect(pre.name).toBe('Makrokastro');
     expect(pre.npcs.some((/** @type {any} */ n) => n.name !== DROPPED && String(n.name).startsWith(`${BASE} (`)), 'the premise: a namesake holds the base').toBe(true);
