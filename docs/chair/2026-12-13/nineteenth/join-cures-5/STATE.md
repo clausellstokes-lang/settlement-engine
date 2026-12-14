@@ -924,6 +924,40 @@ point 16 (d)): the joiner's figures for `b6ea4debd476`; `npm ci` exit 0.
 |---|---|---|---|
 | 1 | ONE MERGE OF THE JOIN: `lane/fifth-join-2026-12-13` read by name at `b6ea4debd4766296b9535f2ce08b6b7854f6f2f6` (merge 48 and one commit of the joiner's STATE upon it). The join already held this lane (merge 48; the merge base is this lane's tip), so the merge is made with a commit of its own (`--no-ff`), as the predecessor's signed choice; the merged tree equals the join's tree file for file (`git diff` against it empty). By name after it: the edge guard and the guard of the app's own voice green, 7 of 7 | BUILT | `bd404d071b05` |
 
+## UNIT 2: THE JOIN'S `tests/lint` REDS, CLASSED WHOLE (on `bd404d071b05`, the join's tree; 25 files, 57 cases and 3 suites that stop, every title equal to the joiner's table)
+
+Run by name on this tree (19:20 UTC): the same 25 files, 57 cases, 3 stopped suites. Classes of the start file: (A) a count, census or golden a signed unit moved, LISTED FOR THE ONE SIGNING; (B) a row of a guard's own table, by the guard's own rule, signed by the seat (N-96 (a)); (C) a rule a lane's code breaks, cured in the code; (D) the container lacks a thing; (E) of what a page withholds or a sentence a reader sees, a STOP for that file alone. NOT MINE: a file of a running lane or of the security folder.
+
+| file (`tests/lint/`) | red | what its case holds | class | brought by | whose |
+|---|---|---|---|---|---|
+| `writerReach.walker` | 9 | the frozen corpus digest; write population 1,758 for 1,746; banked cohort 1,427 for 1,419; eight dark identities unbanked | A | signed units of many lanes (not bisected) | the one signing |
+| `proseWiringCensus.walker` | 9 | the committed census `stale-stamp`; its counts follow (112 for 108, 35 for 33, 110 for 108, 28 for 25, 125 for 131, 47 for 53) | A | as above | the one signing |
+| `tuningRegister.walker` | 6 | the inventory exact both ways; P2 and P3 over; one ceiling; 26 half-united tables; tables with no DRAFT row | A (its DRAFT rows go with the refreeze) | as above | the one signing |
+| `observedShapeReaders.walker` | 6 | reads 2,231 for 2,197; the unreviewed UI cohort 55 for 49; nine inputs drifted; one frozen row gone from the detector (a re-freeze would bank that loss) | A | as above | the one signing |
+| `domainAnyCastBaseline` | 4 | 14 new domain files with 174 any-holes against allowance 0 | C | supply account 1 (`supplyLaws` 54, `supplyAccount` 25, `supplyTownInputs` 4), people voices 1 and 2 (`personGrounds` 15, `bonds` 5, `roots` 5, `cardsOf` 1), SERVER-VEIL 13 (`unseenCaptureIds` 17), look ledger 6 (`supplyLineWord` 6), ENGINE-CURE 20 (`clergyLines` 4), ENGINE STEP 12 (`processorMatch` 1), RUMORS 1 (`townRumors` 23, `rumorWords` 6, `whisper` 4) | this lane, but the three rumors files (the rumors' running lane) |
+| `proseNumerics` | 3 | 27 rows whose line moved, the line unchanged; 1 stale row (`npcComponents.jsx` `{churchLineShown(rel.tension, settlement)}`, gone); the baseline 183 over the reviewed ceiling 181 (banked since `83b9266b91`: `EconomicsLedger.jsx` `{incomeEntry.percentage}` 2 rows, `PowerRegister.jsx` `{r.power}` 1); 2 new rows (`Devices.jsx` `{margin}`, `LookPeople.jsx` `{p.standing}`) | B (the 27 lines and the stale row); A (the ceiling: 181 against 183, 185 with the two new) | the moved lines: many; the banked rows: the look's lanes | this lane (B); the one signing (A) |
+| `proseFamilyContract.walker` | 3 | scalar rows 37,869 for 38,417; 58 identities' digests; the pulse history's twelve records | A | signed units (not bisected) | the one signing |
+| `sovereigntyLightingContract.walker` | 2 | the estate's file count 4,371 for 3,996; the files parked by `each`/`for` 143 for a ceiling of 106 (37 test files, the houses' names' batches first) | A (the count, held by the joiner); C (the parked files) | many lanes; the houses' names lanes among them | the one signing (A); the parked files: their lanes, the running ones first |
+| `proseCorpusBytes` | 2 | six roster files' bytes; four outside the gzip band | A | signed units | the one signing |
+| `newsHeadlineContract.walker` | 1 suite | the introductions 413 for 421 | A | signed units | the one signing |
+| `newsVoiceContract.walker` | 1 suite | the same, 413 for 421 | A | signed units | the one signing |
+| `contractTestAntiVacuity.walker` | 1 | rule 2: an "every" claim over a local literal in `tests/security/simulationRailReadsThePage.test.jsx` | E (a guarantee of what a page draws) | TABS BUILD 1 unit 4 | NOT MINE: the security folder |
+| `factLayers.walker` | 1 | readers' banked lines 112 for 108 (`OverviewTab.jsx`, `churchLinesElsewhere.js`, `townRumors.js`, `stapleOf.js` and others) | A (a banked register that would rise) | signed units of the houses' names and the staples | the one signing |
+| `mutationCoverageManifest` | 1 | TOTALITY: eight proof files of the veil's lane with no row | not mine | merge 45 | the veil's lane, cured there (T-11 point 3 (a)) |
+| `negativeAssertionAnchor.walker` | 1 | `simulationDrawerPresentation` 2 for its frozen 1; `postGenCoach` 2, `wizardNextSteps` 4, `tonightPersonTag` 1; `dossierFrameSwitch` 5 | C | the drawer: PLAIN DOSSIER 1 unit 2 (`b9e2d2e627`, merge 33); the three: merge 42; the frame: merge 47 | this lane: the drawer; the three: the plain surface (PLAIN LAST 4 changes all three, merge 49); the frame's: its successor |
+| `netCurrentExtractorAnchor.walker` | 1 | one unanchored extractor, `tests/security/servedFormerNames.pglite.test.jsx` | C | SERVER-VEIL 18 | NOT MINE: the security folder |
+| `presumptionClasses.walker` | 1 | `ViabilityTab.jsx` "No coherence data available. Forge a settlement first." (goods, by "forge") | C, whose only cure lets a line off the guard (kept stop 5) | PLAIN DOSSIER 2 unit 3 (`c9a792ad13`; "Generate" to "Forge", the chair's word) | named, not cured: the chair's signing, as the nine of JOIN CURES 8 |
+| `proseComposed.walker` | 1 | the shipped corpus 2,326 over 2,103 | A | signed units | the one signing |
+| `proseDrawnAnchors.walker` | 1 | a literal anchor in `tests/security/servedVeilHelperGrants.pglite.test.js` | C | the veil (unit K) | NOT MINE: the security folder |
+| `samenessHideable.walker` | 1 | TOTALITY: `src/data/rumors/rumorLines.js :: RUMOR_LINES` registered nowhere | E (a shared read's withholding of a hideable house) | RUMORS 1 unit 3 | a STOP for that file alone; the rumors' lane |
+| `seedLoopTotality.walker` | 1 | eight files with bare seed loops: five of the voices (23 loops), two of the rumors (14), one of the security folder (1) | C | people voices 1 and 2; RUMORS 1; SERVER-VEIL 18 | this lane: the five voices files; the rumors' lane; the veil |
+| `siteCoherenceRatchet` | 1 | `desert/mountain-flank` ore 14 to 15, iron 2 to 1 | A (a births' inventory) | signed units (not bisected) | the one signing |
+| `styleLaw.walker` | 1 | one dead allowance, `accountFaq.aiOrSim.a` (its answer no longer carries the phrase) | B (the guard's own rule: no dead allowance; JOIN CURES 9's precedent) | PLAIN LAST 3 (`32553d2d32`, merge 43) | this lane |
+| `styleShorthandLonghand.walker` | 1 | the walk's floor: 174 pairs for at least 186 | A (a floor that would fall) | signed units | the one signing |
+| `ledgerCitationIntegrity` | 1 suite | reads the local ref `refs/heads/review-fixes-2026-07-08` | D: needs that local branch (`git fetch origin review-fixes-2026-07-08:review-fixes-2026-07-08`) | | named, not cured |
+
+By class: A 14 files (with the A parts of two more); B 2 files (`proseNumerics`' moved and stale rows, `styleLaw`); C mine: `domainAnyCastBaseline` (11 files of 14), `negativeAssertionAnchor` (the drawer), `seedLoopTotality` (the five voices files); C not mine: 3 files of the security folder, the parked files of running lanes, the rumors' files; C held for a signing: `presumptionClasses`; D 1; E 2 (`contractTestAntiVacuity`'s security file, `samenessHideable`).
+
 ## RESUME PLAN (JOIN CURES 12; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Clone whole (`git fetch --unshallow origin`), `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and
@@ -931,6 +965,6 @@ point 16 (d)): the joiner's figures for `b6ea4debd476`; `npm ci` exit 0.
    (`lane/chair-2026-11-08`), `prompts/START-JOIN-CURES-12.txt` beside it, the chair's entries in
    `CHAIR-HANDOFF-TWENTIETH.md` newer than T-14 that name this seat or lane, then this section.
 2. BUILT: unit 1 (`bd404d071b05`, the merge of the join at `b6ea4debd476`; the tree is the join's).
-3. NEXT: unit 2, the join's 25 red files under `tests/lint` (the joiner's table at `b6ea4debd476`, THE JOIN'S `tests/lint`
-   REDS, A ROW A FILE), each classed (A) to (E) of the start file, one table to the chair by message before any cure; then
-   (B) in one commit, (C) in another. Then unit 3, the share step's opening (T-5 point 6 (b)).
+3. NEXT: unit 2's table above is CLASSED and sent; then (B) in one commit (`proseNumerics`' 27 moved lines and its stale
+   row; `styleLaw`'s dead allowance), then (C) mine in another (the drawer's anchor; the five voices files' seed loops;
+   `domainAnyCastBaseline`'s eleven files). Then unit 3, the share step's opening (T-5 point 6 (b)).
