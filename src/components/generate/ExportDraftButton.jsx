@@ -27,6 +27,7 @@ import { useStore } from '../../store/index.js'; import { shownCustomTraditions 
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
+import { selectCanExportFreely } from '../primitives/exportLaunchGate.js';
 import { sans, FS, SP, swatch } from '../theme.js';
 import { track, EVENTS } from '../../lib/analytics.js';
 
@@ -39,8 +40,7 @@ export default function ExportDraftButton() {
   const settlement = useStore(s => s.settlement);
   // OUR export-access seam: elevated roles or an export-capable tier gate. For a
   // null (unsaved) draft this is the only rung that can export in place.
-  const canExportFreely = useStore(s => (typeof s.isElevated === 'function' && s.isElevated())
-    || (typeof s.canExport === 'function' && s.canExport()));
+  const canExportFreely = useStore(selectCanExportFreely);
 
   const [open, setOpen] = useState(false);
   const [exporting, setExporting] = useState(false);

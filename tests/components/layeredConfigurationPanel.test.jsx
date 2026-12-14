@@ -166,7 +166,7 @@ describe('LayeredConfigurationPanel — Create reorg', () => {
       expect(screen.getByLabelText('Settlement Name (optional)')).toBeTruthy();
       const cards = screen.getAllByTestId('character-preset-card');
       expect(cards.map((c) => c.getAttribute('data-advanced'))).toEqual(['false']);
-      expect(screen.getAllByText('Theocracy')).toHaveLength(1);
+      expect(screen.getAllByText('Devout Community')).toHaveLength(1);
       expect(screen.queryByLabelText('Economy'), 'Basic leaked the Advanced priority sliders').toBeNull();
       expect(screen.queryByTestId('place-in-region-card')).toBeNull();
     });
