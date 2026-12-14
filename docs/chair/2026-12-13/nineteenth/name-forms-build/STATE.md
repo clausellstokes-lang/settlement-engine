@@ -1083,8 +1083,11 @@ DID NOT RUN THE 46 WHOLE: it ran by name only the files each unit touched, base 
 before a push that changes an import under `src`. HOW A LIST'S MOVES ARE FOUND: grep the tests for the old names, run each
 file found by name on the clean worktree and on the tree; the new reds alone are the unit's; a red under `tests/security` is
 a STOP.
-1. THE CHAIR'S WORD ON THE TWO ROWS of `bar3PeopleTies` above (r2r-hamlet-12's slot; KEEP r2r-hamlet-5), each a commit of
-   its own within its ruling.
+1. THE TWO ROWS OF `bar3PeopleTies` ARE RULED, SIGNED BY THE CHAIR (its message of 08:39 UTC, read after this seat's close;
+   N-57 point 4 (a) (2)'s ground): ROW r2r-hamlet-12 and KEEP r2r-hamlet-5 each take THE PICK MADE AGAIN BY THE ROW'S OWN
+   PREDICATE on the tree the signed lists made; nothing dropped, weakened or pinned; a row whose predicate finds no witness
+   on that tree is a STOP with its lines. List both under SIGNED BY THE CHAIR, old witness beside new. NOT BUILT by this
+   seat (its line); a commit of its own, first.
 2. THE ROWS, ONE CULTURE A COMMIT: the Norse-, then the Latin-inspired, then the Celtic-, the Slavic- and the
    Greek-inspired, as start file 6's unit 5 words them, each with its guarantee's cases red first and the family's reader
    (`familyNameOfForms`) among the readers proven; drawn only from the entries `PEOPLES.tsv` (on
@@ -1095,8 +1098,13 @@ a STOP.
    "-u" for a woman's name in "-a"; no "of the Fjords"; "the Poetess" rarely), N-26 point 6 (the ruler a byname, no
    number; the mark rare) and N-27 point 4 (the endings "-endr", "-fredr", "-gautr", "-vardr", "-vidr" take "-ar") amend
    it. Every authored byname searched for a modern derogatory sense first (N-25 point 9: at most 200 searches a turn).
-   THE FIRST RESEARCH LANE'S PEOPLES (N-126 point 4 (c)): built from `b046a89f8cded92e046118a820d4244652ea5582` with that
-   entry's (b) fourteen, each with its culture's row, in this order; the Mongols' wait. The Greek-inspired row carries the
+   THE FIRST RESEARCH LANE'S PEOPLES (N-126; the chair's message of 08:39 UTC): built from
+   `docs/chair/2026-12-13/nineteenth/names-check/FOR-THE-BUILDER.md` on `lane/names-check-2026-12-14` at
+   `b046a89f8cded92e046118a820d4244652ea5582`, people by people, each row's particulars in the research lane's files at
+   `f2be71d8a5702df8d8abbeccc88bd86e54036575`; with them the fourteen OF A TALE the chair confirmed (N-125 point 4): Aslaug;
+   Suad; Vasavadatta, Ratnavali, Malavika, Kadambari, Mahashveta, Patralekha; Xiaoyu, Yingying, Wa, Yinniang; Bodonchar,
+   Alan-Qo'a (where that file says DO NOT BUILD of one of these, the entry is newer). Each with its culture's row, in this
+   order; the Mongols' lists wait for the second file's reading. The Greek-inspired row carries the
    guard's rows (N-124 point 5 (b): the swaps marked POINT 4 in LISTS CHECK 1's file, and the seven whole names of N-41
    point 7 (e)). A row moves dp-thorp-5200 only if it is Germanic-inspired; of the other births that hold unit 3's shape,
    dp-thorp-1163 is Latin-inspired, dp-hamlet-2254 Celtic-inspired, dp-hamlet-3874 Slavic-inspired.
