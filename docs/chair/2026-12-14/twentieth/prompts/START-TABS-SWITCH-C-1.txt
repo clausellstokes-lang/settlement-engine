@@ -1,0 +1,70 @@
+TABS SWITCH C 1: the start file (a BUILDER of the twentieth chair, SECURITY CLASS, on a new lane: THE SWITCH OF ONE
+REBUILT TAB, Economics, IN PLACE, taken from TABS SWITCH A 1 so that the six tabs are switched sooner; then ITS
+PICTURES, old beside new, for the owner; BY POINTER to the start file of the first switch builder; written 22:07 UTC
+on 2026-12-14)
+
+You are TABS SWITCH C 1, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS NEW: `lane/switch-tabs-c-2026-12-14`, which you make at the commit your seating message
+names (the fifth join's tip: merge 50 and its own STATE upon it). You are its one writer. Deepen a shallow checkout
+first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/switch-tabs-c-2026-12-14`, never
+forced, never with --no-verify, only from the repository's root. NO PULL REQUEST.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-A-1.txt` on the record BINDS YOU WORD FOR WORD,
+with your seat's name read for its, your lane for its lane, your folder
+`docs/chair/2026-12-14/twentieth/switch-tabs-c/` for its folder, your close line `TABS SWITCH C 1 BUILT <sha>` or
+`TABS SWITCH C 1 STOP <where>` for its, and YOUR ONE TAB, Economics, for its three: its paragraphs WHY YOU ARE SEATED
+and BY POINTER, THE GUARANTEE, its units as this file orders and shortens them, and its last paragraph. Read in this
+order: COMMON-TWENTIETH.md whole (points 8, 15 and 16 above all); of the chair's file T-19 points 1 to 3, which govern
+wherever a start file differs, then T-21 points 1 and 6 and T-22 point 1; that start file; this file; its pointers.
+
+WHY YOU, AND WHAT IS SHORTENED. The owner's newest words (T-21 point 1 (d)): "finish this first make the switch, then
+do the rest". TABS SWITCH A 1 has measured its three tabs and switches the two cheaper; Economics, the largest, is
+yours so that it is not last. FOUR BUILDERS NOW SWITCH THE SIX TABS, each on a lane of its own: TABS SWITCH A 1
+(People, Resources), TABS SWITCH B 1 (Power, Services), TABS SWITCH C 1 (Economics), TABS SWITCH D 1 (Institutions).
+You touch no tab but yours: not its view file, its sheet or its tests.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+
+1. STEP 1, THE BASE, your first message, which asks nothing: as the pointer's unit 1 words it, FOR YOUR ONE TAB (the
+   three gates once; by name the guards of your tab and every test file that imports its old tab's file). Do not end
+   your turn there.
+
+2. THE MEASURE IS NOT MADE AGAIN WHERE IT REACHES YOU: the first builder's trial of your tab stands as your measure,
+   and the chair sends you its row by message (a security case by message alone). If that message has not reached you
+   when your base is done, make the pointer's trial for your one tab, send its table in one message, and go on in the
+   same turn.
+
+3. THE SWITCH OF YOUR TAB, as the pointer's unit 2 words it, and T-19 point 2 whole. T-21 point 6 (b) signs two form
+   moves in a security arm for you; nothing else of a security file is yours to change, and every line you change
+   there is listed old beside new FOR THE CHAIR'S READ.
+
+4. AFTER IT, as the pointer's unit 3 words it, for your tab: the security folder BY NAME, every file, in batches; the
+   page's own tests by name; `tests/lint` whole against the titles red at your base.
+
+5. THE PICTURES, as the pointer's unit 4 words it, of your one tab, pushed with one line to the chair: the owner is
+   shown them at once.
+
+6. THE CLOSE, as the pointer's unit 6 words it.
+
+WHAT STANDS, measured by the chair on the join's tree at merge 50. YOUR ONE: Economics:
+`src/components/organic/proving/EconomicsLedger.jsx` with `economicsView.js`; the old tab is
+`src/components/new/tabs/EconomicsTab.jsx`; 66 test files import the old tab's file, 1 of them under `tests/security`,
+and eighteen files under `tests/lint` name the old tab. `EconomicsGlance.jsx`, which the rebuilt tab names as its twin
+too, is imported by routed files that are not yours: IT STAYS WHERE IT IS. The old tab's file is imported by
+`src/components/dossier/dossierLazyTabs.js`. The guards of your tab: `tests/ui/economicsLedgerProves.test.jsx`,
+`tests/ui/ledgerLinkForm.test.jsx`, and under `tests/design` the ledger's sample towns. BY THE FIRST BUILDER'S TRIAL:
+37 files and 105 cases red beyond the base, of form for the most part; three to verify as functions the rebuilt tab
+may lack; fourteen of the proving guard's comparing arms, which leave with the old tab (T-19 point 2 (c)); one
+security case.
+
+WHERE YOUR TAB MEETS ANOTHER BUILDER'S. `resourcesView.js` (the Resources' tab's view file, TABS SWITCH A 1's) takes
+one helper from `economicsView.js`: when your view file moves, you re-aim that one import line in the file where it
+stands on your tree and change nothing else of it; the joiner brings the two view files side by side. ONE SECURITY ARM
+IS SHARED by Resources and Economics: the cure of the Economics' row in it is yours (the chair's message gives it);
+the other lane changes that file in the id's form alone, and the joiner keeps one. The samples' registry and the
+walkers and registers that name the six pairs are changed by all four lanes, each in its own rows alone. Name every
+such meeting in FOR THE JOINER, a row a file.
+
+YOUR PICTURES AND YOUR STATE go under `docs/chair/2026-12-14/twentieth/switch-tabs-c/`. YOUR LINE is point 7 of your
+seating message: close whole at it; a tab half switched is never pushed.

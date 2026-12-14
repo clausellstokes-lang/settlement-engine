@@ -1720,3 +1720,76 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     PAUSED UNTIL THE SITE IS IN, and taken up again in the owner's priority order: SERVER-VEIL 36 and the successor of
     PLAYERS GAIN BUILD 4 (security); the successors of VEIL LENS MEASURE 2 and RUMORS REDESIGN 4; JOIN CURES 14; the
     successors of NAME FORMS MEET 2 and NAMES ROWS B 6; NAMES PAIR 7; the cultures.
+- **T-22 THE SWITCH OF THE SIX TABS SPLIT ACROSS FOUR BUILDERS SO THAT IT LANDS SOONER; FIVE BUILDERS OF THE LOOK
+  SEATED AND ONE STOPPED FOR THE SWITCH; THE READER'S FIRST PASS CLOSED; THE FLOATING LIST'S RULE SIGNED WITH ITS
+  CONSEQUENCE; THE FORGING SCREEN'S "Skip" WITHDRAWN AND CORRECTED BY NAME; THE PAUSES' TIPS (written 22:07 UTC on
+  2026-12-14).**
+  - 1. THE SWITCH SPLIT.
+    - (a) MEASURED at 22:02 UTC, an hour after their seating: neither switch builder had pushed a tab. Each had made
+      its base and its trial of three tabs, as its start file orders. By TABS SWITCH A 1's table its three tabs cost,
+      in red cases beyond its base, 25, 40 and 105; the larger of them might have passed its line. The owner's word
+      (T-21 point 1 (d)) puts the switch first.
+    - (b) RULED: THE LARGEST TAB OF EACH BUILDER GOES TO A BUILDER OF ITS OWN, on a new lane made at the join's tip
+      `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328`. TABS SWITCH A 1 keeps People and Resources; TABS SWITCH C 1
+      (`lane/switch-tabs-c-2026-12-14`, `prompts/START-TABS-SWITCH-C-1.txt`) takes Economics. TABS SWITCH B 1 keeps
+      Power and Services; TABS SWITCH D 1 (`lane/switch-tabs-d-2026-12-14`, `prompts/START-TABS-SWITCH-D-1.txt`) takes
+      Institutions. Each new builder is security class, by pointer to the first builder's start file, and its measure
+      is not made again where the first builder's trial row reaches it by the chair's message. T-19 point 2 binds all
+      four, and T-21 point 6 (b) signs its two form moves for all four. The two first builders were told by message to
+      close their measures where they stand and to switch a tab at a time, the cheapest first, each pushed alone with
+      its pictures.
+    - (c) FOR THE JOINER: the four lanes meet in the samples' registry, in the walkers and registers that name the six
+      pairs (each lane its own rows), and in one security arm that two tabs share (each lane changes it in the id's
+      form alone, and the joiner keeps one; the cure of the Economics' row in it is TABS SWITCH C 1's). After the
+      lanes of Resources and of Economics are both in, the resources' view file takes its one helper from the
+      economics' view file beside it; the same holds for any helper a view file takes across two lanes.
+  - 2. THE LOOK'S BUILDERS AND THE COUNT. FIVE of the six of T-21 point 3 (c) were seated between 22:01 and 22:03 UTC:
+    LOOK SUMMARY 1, LOOK CHROME 1, LOOK WORLD A 1, LOOK SYSTEMS 1 and LOOK NOTES 1. T-21 point 9 said ten were to run,
+    all on the site: NINE DID (the tenth place was still held by a pausing builder). LOOK NOTES 1 WAS STOPPED BY THE
+    CHAIR at 22:06 UTC, minutes after its seating and before it had made its lane, so that its place goes to the
+    switch (point 1); its surfaces are seated again, on the same start file, when a place frees. LOOK WORLD B 1 is not
+    seated yet. WITH THE TWO OF POINT 1 (b) TEN ARE TO RUN, AND THE NEXT ENTRY SAYS HOW MANY DID: TABS SWITCH A 1, B
+    1, C 1 and D 1, TABS TWINS CHECK 1 and FIRST SCREEN 1; LOOK SUMMARY 1, LOOK CHROME 1, LOOK WORLD A 1 and LOOK
+    SYSTEMS 1. WAITING, as places free: LOOK NOTES 1 again, LOOK WORLD B 1, the site's other pages, and FIFTH JOIN 11.
+  - 3. THE READER'S FIRST PASS CLOSED (TABS TWINS CHECK 1, at 22:05 UTC; by message alone, a row's label and its word
+    here). With all six rebuilt tabs put in their old tabs' places in its own scratch, every cure of the tabs' lane
+    that has a rebuilt tab STANDS in it, BUT THE TWO ROWS OF T-21 POINT 6 (a), which do not stand until cured. By its
+    second measure (three towns, ten states of a visitor's device, three reader faces, the maker's page its control),
+    THE ONLY DIFFERENCES ON A READER'S FACE ARE THOSE TWO; and over five towns NO STORED ID PRINTS on a reader's page.
+    Its rows go on. ONE FORM NOTE for the People's tab, passed to its builder: a control of the maker's page counts by
+    the old card's marks, which the rebuilt card lacks; the builder carries the old mark into the rebuilt card, as it
+    had planned (T-19 point 2 (d)), and the control is never weakened.
+  - 4. THE FLOATING LIST (T-21 point 2): FIRST SCREEN 1's measure, and its rule SIGNED. MEASURED by it on the join's
+    tree: on a visitor's draft the sheet stands centred and leaves free ground at its left that grows with the window;
+    ON THE MAKER'S SAVED PAGE THE SHEET SPANS THE WINDOW AT EVERY DESK WIDTH, so no free ground stands there. ITS
+    RULE, which is T-21 point 2's, read from the frame's own box and never from the window: open at rest only where
+    the free ground holds the open panel whole; else shut at rest to the ribbon. THE CONSEQUENCE, TAKEN KNOWINGLY AND
+    SHOWN TO THE OWNER, his to strike: THE MAKER'S PAGE RESTS SHUT AT EVERY DESK WIDTH, one press opening the list and
+    the actions over the page; a reader's page with a list stands open only on a wide window. The device's memory is
+    read and written only where the panel can stand open at rest. THE OTHER WAY, if he strikes this one: the panel
+    open at rest on the maker's page, and the page's words moved aside for as long as it stands open. Pictures of each
+    face at rest and opened are owed with the push.
+  - 5. CORRECTED BY NAME (rule 18): THE FORGING SCREEN. T-19 point 6 and T-20 point 7 (b) (ii) ordered a visible
+    "Skip" on the forging screen, "which does what the Escape key does there". THE ESCAPE KEY DOES NOTHING THERE.
+    Measured by FIRST SCREEN 1 on the join's tree: the screen plays to its end whatever is pressed, and the owner's
+    own commit of 2026-06-22 took out both the key's path and a visible "Skip". The chair's walk had not pressed the
+    key. THAT UNIT IS WITHDRAWN: nothing is built there, and the owner's decision stands. The builder's stop was a
+    kept stop (a measure that refutes a start file) and was right. Its third unit, a measure, is made last and only if
+    its line holds it.
+  - 6. THE PAUSES' TIPS (T-21 points 4 and 7), each lane's tip read by name at 22:06 UTC.
+    - (a) PLAYERS GAIN BUILD 4 PAUSED at `ba6130920046573b179b35f05bf9445cad7b0d18`: UNIT 2b IS WHOLE AND PUSHED WITH
+      ITS CURE (five cases, each red first on its own assertion; one plant; its three arms green by name; the door's
+      file unchanged). By its table after the build, over 528 towns: the readers' record and a maker's record that
+      holds no seed deal NONE of the two lines in any row, and the maker's record deals the maker's lines. NOT DONE:
+      the readers after the cure were stopped unread, so the pins that move are not remade; that is its successor's
+      first work, with the rumors' and the whisper's pins listed and left red for the meeting of T-21 point 4. The
+      chair's read of the unit, line by line, is owed. T-16 point 2 (e)'s last sentence stands.
+    - (b) VEIL LENS MEASURE 2 PAUSED at `08fab6169c5b221d3ff1636fd2b3e0b15532284e`: its second measure is made in part
+      (33 of 36 towns; the page's check on one town) and its quick pass is not begun. By its word one row stands whole
+      and is the gravest of its rows, and two are in part; by message alone. T-15 point 2 (c) stands: THE LENS
+      MEASURE'S ROWS ARE NOT ALL RULED, and nothing of the chain's last cure moves.
+    - (c) NAME FORMS MEET 2 PAUSED at `a44b00713b2e5372900194357aaaa4da6378027e`: the fourth meeting is merged, proved
+      and pushed, its pins made again as T-20 point 3 rules; the last meeting is not begun.
+    - (d) NAMES ROWS B 6 PAUSED at `c58f4c6b1712833164c80720376d19cbee0609a0`: "Field of mounds" pushed red first with
+      two plants; by its count 1,333 of 1,340 cases green in 37 files, the 7 reds the base's own. Its other rows are
+      in its RESUME PLAN.
