@@ -11,7 +11,8 @@
  * (c)): a dead wrong rumor may name every person the set may name but the seat's head. THE SECOND STEP (RUMORS REDESIGN 2;
  * T-6 point 3): a trouble of the town and who gains by it, and bad blood between two powers, are each told from one pool at
  * one keyed place by a rumor of every kind, over a field of every culture; a dead wrong one of a trouble speaks of a trouble
- * the town holds and names a power of its roster the record does not give as gaining by it; a dead wrong one of bad blood
+ * the town holds and names a power of its roster the record does not give as gaining by it (its stake in it a loss, or
+ * none); a dead wrong one of bad blood
  * between two powers names two of the roster between which the record holds none; neither names a person.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -53,8 +54,10 @@ const powersOf = (s) => {
   const roster = (s.powerStructure?.factions || []).map((/** @type {any} */ f) => f?.faction).filter(Boolean);
   const stresses = Array.isArray(s.stress) ? s.stress : s.stress ? [s.stress] : [];
   const held = stresses.map((/** @type {any} */ st) => st?.type).filter(Boolean);
+  // NOT GIVEN AS A LOSS: any stake but a loss (one that gains outright, a split that gains and loses, a power the trouble
+  // raised, one with no stake yet): a dead wrong rumor names none of them
   const gains = (/** @type {string} */ type, /** @type {string} */ p) => stresses.some((/** @type {any} */ st) => st?.type === type
-    && (st?.cast?.stakes || []).some((/** @type {any} */ k) => k.factionId === p && k.stake === 'gains'));
+    && (st?.cast?.stakes || []).some((/** @type {any} */ k) => k.factionId === p && k.stake !== 'loses'));
   const cold = (/** @type {string} */ p, /** @type {string} */ q) => (s.powerStructure?.factionRelationships || [])
     .some((/** @type {any} */ x) => Array.isArray(x?.pair) && FAVOUR_OF[x.type] === 'cold' && x.pair.includes(p) && x.pair.includes(q));
   return { roster, held, gains, cold };

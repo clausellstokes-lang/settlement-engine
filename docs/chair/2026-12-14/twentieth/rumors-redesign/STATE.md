@@ -84,6 +84,18 @@ REDESIGN 1 (`styleLaw`, `engineCoreLazyEdge`, `voicesLines`, `dossierDeviceCeili
 `presumedThings`, `presumptionClasses`, `tuningRegister`, `houseChosenClausesOnPlayersPage`, `playerFilesAtRest`): 198
 green, 10 red, each red's text equal line for line to the base's run in a scratch worktree at `c75489fad57d`.
 
+## UNIT 3, A FIND OF THIS SEAT CURED (18:18 to 18:24 UTC; T-6 point 3 (a), (c))
+
+Unit 3's dead wrong trouble passed over a power whose stake was "gains" alone. The record also gives stakes that profit
+under another name (a split that gains and loses at once; a power the trouble raised), so the maker's line "{trouble}
+does not profit {power}." could have been false of one. CURED: a dead wrong rumor of a trouble names only a power whose
+stake in that trouble is a loss, or which holds none (`townRumors.js :: notLosersOf`; the crisis module is not
+imported). HELD BY `rumorsKindBlind.test.js` "A DEAD WRONG RUMOR OF EITHER SUBJECT STAYS WRONG", which now counts any
+stake but a loss as said by chance: RED at `17d331626b67` (one said by chance), green after; PLANT (the cure taken out)
+reds it; taken out, `townRumors.js` `99e022c292fd8f3f` equal. THE MEASURE AFTER: liftable 1,286 (522 true, 443 half
+right, 321 dead wrong); NAMED 106; liftable and tellable 0; tellable by none and refused 0; the opened kinds of trouble
+unchanged. The rumors' six files and `engineCoreLazyEdge` 41 of 41 green.
+
 ## RESUME PLAN (RUMORS REDESIGN 2; kept current at every push)
 
 A successor on another account starts from this file alone:
@@ -91,7 +103,7 @@ A successor on another account starts from this file alone:
    COMMON-TWENTIETH.md, `prompts/START-RUMORS-REDESIGN-2.txt`, and every T entry newer than 17:28 UTC on 2026-12-14
    that names this seat or lane.
 2. DONE: step 1 (the base), step 2 (the measure made again; it reproduces the close's figures), unit 3 (the second
-   step, with the maker's lines for its two subjects).
+   step, with the maker's lines for its two subjects; and this seat's find in it, cured).
 3. NEXT, in order: unit 4 (the maker's lines under a dead wrong debt and dead wrong bad blood between two, T-6 point 3
    (c)); unit 5 (the measure after, by message, by count into this file); unit 6 (the close).
 4. The measure's script stands outside the repository: re-make it from the recipe in RUMORS REDESIGN 1's record below

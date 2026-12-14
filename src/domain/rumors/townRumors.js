@@ -28,7 +28,7 @@
  * rumor of every kind, and its telling is drawn from one pool by one draw whatever its kind (`rumorWords.js`).
  * THE SECOND STEP (RUMORS REDESIGN 2; T-6 point 3): a trouble of the town and who gains by it, and bad blood between two
  * powers (POWER_MATTERS), are opened too. A dead wrong rumor of a trouble speaks of a trouble the town holds and names a
- * power of its roster the record does not give as gaining by it; one of bad blood between two powers names two of the
+ * power of its roster the record does not give as gaining by it (its stake in it a loss, or none); one of bad blood between two powers names two of the
  * roster between which the record holds none. Neither names a person, so the limit of the seat's head (of a person) does
  * not reach them: the seat's own power may be named. Each is drawn on keys alone, reading only the truth of its one matter.
  * THE LIMITS (the guard): no rumor is drawn from a house of crime the voices give no kind (`houseFamily.js ::
@@ -91,9 +91,14 @@ const TROUBLE_SOURCES = Object.freeze(Object.keys(STRESS_FAMILY).filter((k) => k
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 /** @param {Record<string, any>} s @returns {Record<string, any>[]} the town's stresses */
 const stressesOf = (s) => (Array.isArray(s.stress) ? s.stress : s.stress ? [s.stress] : []);
-/** @param {Record<string, any>} s @param {string} type @returns {Set<string>} the powers the record gives as gaining by a trouble */
-const gainersOf = (s, type) => new Set(stressesOf(s).filter((st) => str(st?.type) === type)
-  .flatMap((st) => (Array.isArray(st?.cast?.stakes) ? st.cast.stakes : []).filter((/** @type {any} */ k) => k?.stake === 'gains').map((/** @type {any} */ k) => str(k.factionId))));
+/**
+ * The powers a trouble's stakes give any stake but a loss (one that gains outright, a split that gains and loses, a power
+ * the trouble raised, one with no stake yet): a dead wrong rumor of that trouble names none of them, so "it does not profit"
+ * them is true of every power it names.
+ * @param {Record<string, any>} s @param {string} type @returns {Set<string>}
+ */
+const notLosersOf = (s, type) => new Set(stressesOf(s).filter((st) => str(st?.type) === type)
+  .flatMap((st) => (Array.isArray(st?.cast?.stakes) ? st.cast.stakes : []).filter((/** @type {any} */ k) => k?.stake !== 'loses').map((/** @type {any} */ k) => str(k?.factionId))));
 /** @param {Record<string, any>} s @param {string} p @param {string} q @returns {boolean} the record holds bad blood between two powers */
 const coldBetween = (s, p, q) => (Array.isArray(s.powerStructure?.factionRelationships) ? s.powerStructure.factionRelationships : [])
   .some((/** @type {any} */ r) => Array.isArray(r?.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.map(str).includes(p) && r.pair.map(str).includes(q));
@@ -367,7 +372,7 @@ function composeRumors(s) {
         if (m === 'trouble') {
           const troubles = [...facts.troubles].sort((a, b) => drawOf(`${key}::rumors.false.trouble::${falseAt}::${a}`) - drawOf(`${key}::rumors.false.trouble::${falseAt}::${b}`) || (a < b ? -1 : 1));
           for (const trouble of troubles) {
-            const gains = gainersOf(s, trouble);
+            const gains = notLosersOf(s, trouble);
             const power = keyedPowers('power').find((p) => !gains.has(p));
             if (power) return { trouble, power, card: { kind: /** @type {'power'} */ ('power'), id: power } };
           }
