@@ -756,7 +756,7 @@ describe('EP-0 · the three executed mutants', () => {
 describe('EP-0 · the closure record, re-run rather than transcribed', () => {
   // Each figure states the command that reproduces it. The volume published 68/37/TEN/31/"8";
   // the corrected, executable set is below and every one is asserted here.
-  test('`rngSeed` LINES in src = 73 across 31 files', () => {
+  test('`rngSeed` LINES in src = 74 across 32 files', () => {
     // grep -rn "rngSeed" src --include="*.js" --include="*.jsx" | wc -l
     // ⚠ LINES, not occurrences. The per-OCCURRENCE count (grep -o) is higher, and quoting
     // one number under the other's label is how this figure was reported as "grown by 12"
@@ -793,7 +793,13 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // and the LINE count move by the same one. Verified per file: no existing module's
     // count changed, so this figure and the read-site census above moved together for the
     // same single reason rather than coincidentally.
-    expect({ lines, files: hits.length }).toEqual({ lines: 73, files: 31 });
+    // RE-MEASURED 2026-12-14 BY JOIN CURES 4 (the fifth join, the doors' merge 6): 73/31 -> 74/32, and the delta
+    // decomposes exactly with nothing left over. THE CAUSE IS ONE ADDED FILE and nothing else: src/lib/exportSeedStrip.js
+    // (DOORS 27, 2e17135361: a person's own export files carry no seed) carries exactly ONE `rngSeed` line, at :168, where
+    // it STRIPS the key from a world record (`without(worldState, ['rngSeed'])`): a strip, not a read, which is why the
+    // read-site census above is unmoved. Verified per file against the fourth join's tip cdd43784ba: no other module's
+    // count changed.
+    expect({ lines, files: hits.length }).toEqual({ lines: 74, files: 32 });
   });
 
   test('`createPRNG(` sites: 36 in src/domain, 47 whole-src; `generateSeed()` 9 hits / 6 call sites', () => {
