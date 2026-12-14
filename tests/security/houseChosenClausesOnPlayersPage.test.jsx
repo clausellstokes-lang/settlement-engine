@@ -403,7 +403,7 @@ describe('GUARD-LINE CENSUS: the whole players\' page at rest', () => {
   }, 600000);
 
   test('the shadow-economy block does not render on a players\' page at rest', () => {
-    const SHADOW_HEAD = 'Shadow Economy:';
+    const SHADOW_HEAD = 'Shadow economy:';
     const shownToPlayers = [];
     let ownerShows = 0;
     for (const { seed, s, page } of TOWNS) { // seed-loop: collected
