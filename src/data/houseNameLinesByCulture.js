@@ -128,6 +128,19 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bCentralised or distributed congregation records\b/g, 'Centralised or distributed temple records'),
     // Parish churches (50-100+)
     twin(/\bEvery quarter keeps its own parish\b/g, 'Every quarter keeps its own temple'),
+    // Burial ground
+    twin(/\bA corner of the holding left out of the plough, banked with turf and marked with fieldstones\. No clergy lives near enough to speak over anyone, so the words are said by whoever knew the dead best\. The oldest markers have lost their names to the weather and are kept clear anyway\./g, 'A corner of the holding left out of the plough, banked with turf, its pyre-stones blackened by old fires. No clergy lives near enough to speak over anyone, so the words are said by whoever knew the dead best. The oldest memorial stones have lost their names to the weather and are kept clear anyway.'),
+    twin(/\bA turf-banked corner of the holding, kept out of the plough and marked with fieldstones\. No clergy is near enough to speak, so the words fall to whoever knew the dead best\./g, 'A turf-banked corner of the holding, kept out of the plough, its pyre-stones blackened. No clergy is near enough to speak, so the words fall to whoever knew the dead best.'),
+    twin(/\bFieldstones on a low bank at the edge of the ploughland\. The rites are said by neighbours because there is nobody else to say them, and the weathered markers are kept clear regardless\./g, 'A pyre-place on a low bank at the edge of the ploughland. The rites are said by neighbours because there is nobody else to say them, and the weathered memorial stones are kept clear regardless.'),
+    twin(/\bA walled plot at the edge of the settlement, gated against livestock and kept by the households in turn\. The rite is held when a priest comes through, and the burial itself does not wait for one\. Families lie in rows by household, whatever their standing\. That is the custom here, and has nothing to do with being poor\./g, 'A walled ground at the edge of the settlement, gated against livestock and kept by the households in turn. The rite is held when a priest comes through, and the burning itself does not wait for one. Each household keeps its memorial stones in a row, whatever its standing. That is the custom here, and has nothing to do with being poor.'),
+    twin(/\bA walled plot gated against livestock, kept by the households in turn\. The rite waits for a priest passing through; the burial does not\./g, 'A walled ground gated against livestock, kept by the households in turn. The rite waits for a priest passing through; the burning does not.'),
+    twin(/\bA gated ground at the settlement edge, tended household by household\. Families lie in rows by house, whatever their standing; that is custom here, not want\./g, 'A gated ground at the settlement edge, tended household by household. Each house keeps its stones in a row, whatever its standing; that is custom here, not want.'),
+    twin(/\bDig, inter and close the grave\. Rites where there is someone at hand to say them\./g, 'Build the pyre, burn the dead and gather the ashes. Rites where there is someone at hand to say them.'),
+    twin(/^Grave marking$/g, 'Memorial stone'),
+    // Burial ground; Graveyard; Parish burial grounds; Burial grounds and charnel house; Cemetery network
+    twin(/^Burial$/g, 'Funeral rites'),
+    // Burial ground; Graveyard
+    twin(/^Grave maintenance$/g, 'Ground keeping'),
   ]),
   arabic: Object.freeze([
     // Lord's steward
