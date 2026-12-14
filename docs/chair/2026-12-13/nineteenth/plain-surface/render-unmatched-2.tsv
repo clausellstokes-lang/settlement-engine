@@ -1,0 +1,922 @@
+state	line
+PHONE OUT /create	Village · Mountain
+PHONE OUT /create	Town · Coastal
+PHONE OUT /create	City · Mountain
+PHONE OUT /pricing	The chairs are not for sale. A seated chair carries 30 credits.
+PHONE OUT /pricing	$0.20/ea
+PHONE OUT /pricing	$0.17/ea
+PHONE OUT /pricing	17% OFF
+PHONE OUT /pricing	$0.13/ea
+PHONE OUT /pricing	34% OFF
+PHONE OUT /pricing	Capability Free Cartographer
+PHONE OUT /pricing	Library saves 3 saves unlimited
+PHONE OUT /about	seed
+PHONE OUT /about/guide	To get a specific service such as Remove Curse or Healing, find the institution that provides it in the Compendium's Institutions tab, then force that institution in Advanced mode's Institutions step.
+PHONE OUT /about/guide	47%, ascendant, peaceful and good, legitimacy tenuous
+PHONE OUT /about/guide	36%, established, warlike and evil, legitimacy established
+PHONE OUT /about/guide	Advance time across a realm of your canon settlements, and save as many settlements as you like. $5.99 a month.Under development
+PHONE OUT /about/guide	Dossier tabs: Summary
+PHONE OUT /about/guide	Dossier tabs: Systems
+PHONE OUT /about/what-this-is	seed
+PHONE OUT /how-to	seed
+PHONE OUT /gallery	0 public settlements
+PHONE OUT /account	OR
+PHONE OUT /signin	OR
+PHONE OUT /founders	The First Hundred is a different roll, and an open one: an unpriced thank-you to the first hundred people to make a home here. Read the roll.
+PHONE OUT /first-hundred	The founder chairs are a separate thing, with their own page: the Founders’ Hall.
+PHONE OUT /bounty	seed
+PHONE OUT /compare	seed
+PHONE OUT /compare/chatgpt	seed
+PHONE OUT /compare/kanka	seed
+PHONE OUT /compare/worldographer	seed
+PHONE OUT /workshop	Village · Mountain
+PHONE OUT /workshop	Town · Coastal
+PHONE OUT /workshop	City · Mountain
+PHONE OUT /no-such-page-xyz	Village · Mountain
+PHONE OUT /no-such-page-xyz	Town · Coastal
+PHONE OUT /no-such-page-xyz	City · Mountain
+PHONE OUT /create made	Radhakot
+PHONE OUT /create made	TOWN · POP. 866
+PHONE OUT /create made	· 866 pop.
+PHONE OUT /create made	· Road
+PHONE OUT /create made	· 170 years old
+PHONE OUT /create made	South-Asian-inspired, and it shows: built around the bazaar, in quarters by trade, under temple and guild. Governed by Merchant Council · Stable
+PHONE OUT /create made	"An ordinary place that has outlasted grander neighbours by getting the small things right, year after year"
+PHONE OUT /create made	Acart has stopped half across the road into Radhakot while its driver talks to someone over a fence, and nobody minds going round it. A wall circuit, unremarkable but intact. The clatter of looms follows you through Radhakot, from one shutter to the next. People draw water in an order nobody needs to explain. People here still talk about the years when the caravans stopped coming.
+PHONE OUT /create made	Strong
+PHONE OUT /create made	Visitors find Radhakot's market without asking. A merchant who wants to sell at Radhakot goes first to its merchant guild to learn where, when and for what fee. The town keeps people under arms for its defence.
+PHONE OUT /create made	Merchant Council
+PHONE OUT /create made	Who speaks for the place to outsiders
+PHONE OUT /create made	Merchant Guilds vs Craft Guilds
+PHONE OUT /create made	Prices set on everyday goods
+PHONE OUT /create made	Two rival guilds are contesting control of the main trade route. Neither side will back down and the Merchant Council is avoiding the question.
+PHONE OUT /create made	It stands roadside, where the day is measured in traffic: what arrives before noon, what leaves before dusk, and what stops for the night.
+PHONE OUT dossier Summary/Overview	Radhakot
+PHONE OUT dossier Summary/Overview	TOWN · POP. 866
+PHONE OUT dossier Summary/Overview	· 866 pop.
+PHONE OUT dossier Summary/Overview	· Road
+PHONE OUT dossier Summary/Overview	· 170 years old
+PHONE OUT dossier Summary/Overview	South-Asian-inspired, and it shows: built around the bazaar, in quarters by trade, under temple and guild. Governed by Merchant Council · Stable
+PHONE OUT dossier Summary/Overview	"An ordinary place that has outlasted grander neighbours by getting the small things right, year after year"
+PHONE OUT dossier Summary/Overview	Acart has stopped half across the road into Radhakot while its driver talks to someone over a fence, and nobody minds going round it. A wall circuit, unremarkable but intact. The clatter of looms follows you through Radhakot, from one shutter to the next. People draw water in an order nobody needs to explain. People here still talk about the years when the caravans stopped coming.
+PHONE OUT dossier Summary/Overview	Strong
+PHONE OUT dossier Summary/Overview	Visitors find Radhakot's market without asking. A merchant who wants to sell at Radhakot goes first to its merchant guild to learn where, when and for what fee. The town keeps people under arms for its defence.
+PHONE OUT dossier Summary/Overview	Merchant Council
+PHONE OUT dossier Summary/Overview	Who speaks for the place to outsiders
+PHONE OUT dossier Summary/Overview	Merchant Guilds vs Craft Guilds
+PHONE OUT dossier Summary/Overview	Prices set on everyday goods
+PHONE OUT dossier Summary/Overview	Two rival guilds are contesting control of the main trade route. Neither side will back down and the Merchant Council is avoiding the question.
+PHONE OUT dossier Summary/Overview	It stands roadside, where the day is measured in traffic: what arrives before noon, what leaves before dusk, and what stops for the night.
+PHONE OUT dossier Summary/Foundations	Radhakot
+PHONE OUT dossier Summary/Foundations	TOWN · POP. 866
+PHONE OUT dossier Summary/Foundations	Elevated
+PHONE OUT dossier Summary/Plot Hooks	Radhakot
+PHONE OUT dossier Summary/Plot Hooks	TOWN · POP. 866
+PHONE OUT dossier Summary/Plot Hooks	Bharati Nair
+PHONE OUT dossier Summary/Plot Hooks	Pradeep Kaur
+PHONE OUT dossier Summary/Plot Hooks	Shobha Jain
+PHONE OUT dossier Summary/Plot Hooks	Shobha Jha
+PHONE OUT dossier Summary/Plot Hooks	Kavya Naidu
+PHONE OUT dossier Summary/Plot Hooks	Om Reddy
+PHONE OUT dossier Summary/Plot Hooks	Ram Bhat
+PHONE OUT dossier Summary/Plot Hooks	Sudha Ghosh
+PHONE OUT dossier Summary/Plot Hooks	Siddharth Balan
+PHONE OUT dossier Summary/Plot Hooks	Govind Gupta
+PHONE OUT dossier Summary/Plot Hooks	Prithvi Kapoor
+PHONE OUT dossier Summary/Plot Hooks	Sharada Gupta
+PHONE OUT dossier Summary/Plot Hooks	Yamuna Nair
+PHONE OUT dossier Summary/Plot Hooks	Yamuna Nayak
+PHONE OUT dossier Summary/Plot Hooks	Satyajit Mukherjee
+PHONE OUT dossier Summary/Plot Hooks	Jayanti Naidu
+PHONE OUT dossier Summary/Plot Hooks	Ravi Parekh
+PHONE OUT dossier Summary/Plot Hooks	Ashoka Mehta
+PHONE OUT dossier Summary/Plot Hooks	Rajani Panda
+PHONE OUT dossier Summary/Plot Hooks	Vikram Joshi
+PHONE OUT dossier Summary/Plot Hooks	Murugan Dubey
+PHONE OUT dossier Summary/Plot Hooks	Gayatri Deshpande
+PHONE OUT dossier Summary/Plot Hooks	Each side has been told, in secret, that the other can be made to go away for good. The price is the same for both.
+PHONE OUT dossier Summary/Plot Hooks	Merchant Guilds vs Craft Guilds
+PHONE OUT dossier Summary/Plot Hooks	Someone is offering to resolve the conflict "permanently" for a price. Both powers have received the offer. Neither has refused yet.
+PHONE OUT dossier Summary/Plot Hooks	Corruption Scandal
+PHONE OUT dossier Summary/Plot Hooks	Economic Event
+PHONE OUT dossier Summary/Plot Hooks	Survival Crisis
+PHONE OUT dossier Summary/Plot Hooks	The settlement grows less food than it eats, and a merchant has offered to make up the difference for a price that is not paid in coin.
+PHONE OUT dossier Systems/Institutions	Radhakot
+PHONE OUT dossier Systems/Institutions	TOWN · POP. 866
+PHONE OUT dossier Systems/Institutions	Connection: Master Apothecary Satyajit Mukherjee
+PHONE OUT dossier Systems/Institutions	Craft Guilds
+PHONE OUT dossier Systems/Institutions	Medicines and compounds
+PHONE OUT dossier Systems/Institutions	Sharada Gupta, the bowyer
+PHONE OUT dossier Systems/Institutions	Connection: Bowyer Sharada Gupta
+PHONE OUT dossier Systems/Institutions	Arrow production
+PHONE OUT dossier Systems/Institutions	Military supply
+PHONE OUT dossier Systems/Institutions	Quality bows
+PHONE OUT dossier Systems/Institutions	Connection: Cobbler Ravi Parekh
+PHONE OUT dossier Systems/Institutions	Military boots
+PHONE OUT dossier Systems/Institutions	Shoe repair
+PHONE OUT dossier Systems/Institutions	Standard boots
+PHONE OUT dossier Systems/Institutions	Craft guilds
+PHONE OUT dossier Systems/Institutions	Connection: Guildmaster Pradeep Kaur
+PHONE OUT dossier Systems/Institutions	Connection: Master Dyer Jayanti Naidu
+PHONE OUT dossier Systems/Institutions	Connection: Birth-Attendant Murugan Dubey
+PHONE OUT dossier Systems/Institutions	Merchant Council
+PHONE OUT dossier Systems/Institutions	Birth assistance
+PHONE OUT dossier Systems/Institutions	Connection: Master Miller Siddharth Balan
+PHONE OUT dossier Systems/Institutions	Grain grinding
+PHONE OUT dossier Systems/Institutions	Connection: Master Potter Sudha Ghosh
+PHONE OUT dossier Systems/Institutions	Connection: Master Weaver Ram Bhat
+PHONE OUT dossier Systems/Institutions	Cloth production
+PHONE OUT dossier Systems/Institutions	Connection: Captain Kavya Naidu
+PHONE OUT dossier Systems/Institutions	Military escort
+PHONE OUT dossier Systems/Institutions	Connection: Captain Shobha Jain
+PHONE OUT dossier Systems/Institutions	Gate duty
+PHONE OUT dossier Systems/Institutions	Night patrol
+PHONE OUT dossier Systems/Institutions	Livestock auction
+PHONE OUT dossier Systems/Institutions	Seasonal trading
+PHONE OUT dossier Systems/Institutions	Yamuna Nair, the assayer
+PHONE OUT dossier Systems/Institutions	Connection: Assayer Yamuna Nair
+PHONE OUT dossier Systems/Institutions	Hallmarking
+PHONE OUT dossier Systems/Institutions	Metal purity testing
+PHONE OUT dossier Systems/Institutions	Connection: Collier Govind Gupta
+PHONE OUT dossier Systems/Institutions	Charcoal supply
+PHONE OUT dossier Systems/Institutions	Connection: Master Fishmonger Gayatri Deshpande
+PHONE OUT dossier Systems/Institutions	Wholesale trade
+PHONE OUT dossier Systems/Institutions	Connection: Huntmaster Ashoka Mehta
+PHONE OUT dossier Systems/Institutions	Connection: Host Vikram Joshi
+PHONE OUT dossier Systems/Institutions	Accommodation
+PHONE OUT dossier Systems/Institutions	Trade brokerage
+PHONE OUT dossier Systems/Institutions	“Out of iron ore again.”
+PHONE OUT dossier Systems/Institutions	Connection: Mine-Master Bharati Nair
+PHONE OUT dossier Systems/Institutions	Raw extraction (short)
+PHONE OUT dossier Systems/Institutions	Connection: Pawnmaster Rajani Panda
+PHONE OUT dossier Systems/Institutions	Appraisal
+PHONE OUT dossier Systems/Institutions	Goods purchase
+PHONE OUT dossier Systems/Institutions	Loans (secured)
+PHONE OUT dossier Systems/Institutions	Taverns
+PHONE OUT dossier Systems/Institutions	Connection: Host Yamuna Nayak
+PHONE OUT dossier Systems/Institutions	Short accommodation
+PHONE OUT dossier Systems/Institutions	Drink service
+PHONE OUT dossier Systems/Institutions	Meals
+PHONE OUT dossier Systems/Institutions	Connection: Granary Keeper Prithvi Kapoor
+PHONE OUT dossier Systems/Institutions	General trade
+PHONE OUT dossier Systems/Institutions	Permit applications
+PHONE OUT dossier Systems/Institutions	Tax payment
+PHONE OUT dossier Systems/Institutions	Register of the dead
+PHONE OUT dossier Systems/Institutions	Burial
+PHONE OUT dossier Systems/Institutions	Houses of worship
+PHONE OUT dossier Systems/Institutions	Connection: Senior Priest Om Reddy
+PHONE OUT dossier Systems/Institutions	Life ceremonies
+PHONE OUT dossier Systems/Institutions	Housing
+PHONE OUT dossier Systems/Institutions	Lodging (rooms to let)
+PHONE OUT dossier Systems/Services	Radhakot
+PHONE OUT dossier Systems/Services	TOWN · POP. 866
+PHONE OUT dossier Systems/Services	Untaxed or restricted goods available through back-channel contacts.
+PHONE OUT dossier Systems/Services	Ask around at the right tavern. Someone moves goods without questions.
+PHONE OUT dossier Systems/Services	Hired muscle
+PHONE OUT dossier Systems/Services	Informal, no contract. Violence available for coin to those who know where to ask.
+PHONE OUT dossier Systems/Services	Military escort
+PHONE OUT dossier Systems/Services	Houses of worship
+PHONE OUT dossier Systems/Services	Arrow production
+PHONE OUT dossier Systems/Services	Charcoal supply
+PHONE OUT dossier Systems/Services	Cloth production
+PHONE OUT dossier Systems/Services	General trade
+PHONE OUT dossier Systems/Services	Livestock auction
+PHONE OUT dossier Systems/Services	Military boots
+PHONE OUT dossier Systems/Services	Military supply
+PHONE OUT dossier Systems/Services	Quality bows
+PHONE OUT dossier Systems/Services	Raw extraction
+PHONE OUT dossier Systems/Services	Seasonal trading
+PHONE OUT dossier Systems/Services	Shoe repair
+PHONE OUT dossier Systems/Services	Standard boots
+PHONE OUT dossier Systems/Services	Drink service
+PHONE OUT dossier Systems/Services	Taverns
+PHONE OUT dossier Systems/Services	Grain grinding
+PHONE OUT dossier Systems/Services	Meals
+PHONE OUT dossier Systems/Services	Wholesale trade
+PHONE OUT dossier Systems/Services	Birth assistance
+PHONE OUT dossier Systems/Services	Burial
+PHONE OUT dossier Systems/Services	Life ceremonies
+PHONE OUT dossier Systems/Services	Medicines and compounds
+PHONE OUT dossier Systems/Services	Register of the dead
+PHONE OUT dossier Systems/Services	Appraisal
+PHONE OUT dossier Systems/Services	Gate duty
+PHONE OUT dossier Systems/Services	Goods purchase
+PHONE OUT dossier Systems/Services	Hallmarking
+PHONE OUT dossier Systems/Services	Loans (secured)
+PHONE OUT dossier Systems/Services	Metal purity testing
+PHONE OUT dossier Systems/Services	Night patrol
+PHONE OUT dossier Systems/Services	Permit applications
+PHONE OUT dossier Systems/Services	Craft guilds
+PHONE OUT dossier Systems/Services	Tax payment
+PHONE OUT dossier Systems/Services	Trade brokerage
+PHONE OUT dossier Systems/Services	Accommodation
+PHONE OUT dossier Systems/Services	Lodging (rooms to let)
+PHONE OUT dossier Systems/Services	Housing
+PHONE OUT dossier Systems/Services	Short accommodation
+PHONE OUT dossier Systems/Economics	Radhakot
+PHONE OUT dossier Systems/Economics	TOWN · POP. 866
+PHONE OUT dossier Systems/Economics	Market Taxes Market day stall fees and toll collection on goods entering the market.
+PHONE OUT dossier Systems/Economics	Guild Fees Annual licensing fees and fines levied by guild oversight.
+PHONE OUT dossier Systems/Economics	Gate Tolls Entry and exit tolls collected at the town gates from merchants and travellers.
+PHONE OUT dossier Systems/Economics	Property Rents Ground rents on civic-owned buildings, stalls, and residential plots within the walls.
+PHONE OUT dossier Systems/Economics	Grain Sales Grain purchased from farming regions and resold or processed locally; margin depends on stable supply routes.
+PHONE OUT dossier Systems/Economics	Apothecary & Alchemy Remedies and preparations are made here, but few, while the herbs and reagents they need run short.
+PHONE OUT dossier Systems/Economics	Radhakot's biggest trade earns a real portion of its living, but none of its trades could carry the place alone. Some of Radhakot's work goes only as far as its clay goes, and the country around the place cannot make it go far enough.
+PHONE OUT dossier Systems/Economics	Cotton cloth in bulk
+PHONE OUT dossier Systems/Economics	Herbs and forage (local gathering areas exhausted)
+PHONE OUT dossier Systems/Economics	Iron and steel tools
+PHONE OUT dossier Systems/Economics	Production: 1,358 lbs/day
+PHONE OUT dossier Systems/Economics	+ 354 imported
+PHONE OUT dossier Systems/Economics	Need: 1,732 lbs/day
+PHONE OUT dossier Systems/Economics	Short: 20 lbs/day
+PHONE OUT dossier Systems/Economics	Stores: a granary, about six months of grain.
+PHONE OUT dossier Systems/Economics	All (11)
+PHONE OUT dossier Systems/Economics	✓ Productive (3)
+PHONE OUT dossier Systems/Economics	Normally yields
+PHONE OUT dossier Systems/Economics	Barracks · Town watch
+PHONE OUT dossier Systems/Economics	Taverns
+PHONE OUT dossier Systems/Economics	✓ Running
+PHONE OUT dossier Systems/Economics	Houses of worship
+PHONE OUT dossier Systems/Economics	○ Operational
+PHONE OUT dossier Systems/Resources	Radhakot
+PHONE OUT dossier Systems/Resources	TOWN · POP. 866
+PHONE OUT dossier Systems/Resources	✓ Fur trade
+PHONE OUT dossier Systems/Resources	✓ Hunting
+PHONE OUT dossier Systems/Resources	very high value
+PHONE OUT dossier Systems/Resources	Anyone who looks at Radhakot's position can see why someone would want to hold it. The town has worked out its iron ore deposits, and it will not come back on its own: someone has to put labour and money into it before it yields again.
+PHONE OUT dossier Systems/Power	Radhakot
+PHONE OUT dossier Systems/Power	TOWN · POP. 866
+PHONE OUT dossier Systems/Power	Merchant Council (dominant)merchant sway
+PHONE OUT dossier Systems/Power	Shobha Jha, the senior guild master and Burgomaster, holds the seat of the Merchant Council. The Merchant Council governs Radhakot. The Merchant Council has the approval of Radhakot. Prosperity earned it. Two rival guilds are contesting control of the main trade route. Neither side will back down and the Merchant Council is avoiding the question.
+PHONE OUT dossier Systems/Power	Strong
+PHONE OUT dossier Systems/Power	Craft Guilds
+PHONE OUT dossier Systems/Power	Merchant Council
+PHONE OUT dossier Systems/Power	9 members · first Shobha Jha · second Prithvi Kapoor · third Bharati Nair
+PHONE OUT dossier Systems/Power	6 members · first Shobha Jha · second Ashoka Mehta · third Rajani Panda
+PHONE OUT dossier Systems/Power	4 members · first Kavya Naidu · second Ashoka Mehta · third Sharada Gupta
+PHONE OUT dossier Systems/Power	8 members · first Pradeep Kaur · second Sudha Ghosh · third Ram Bhat
+PHONE OUT dossier Systems/Power	escalating
+PHONE OUT dossier Systems/Power	The Merchant Guilds buy the materials, set the prices and sell the goods; the Craft Guilds only make them, and their masters are becoming hired hands in all but name.
+PHONE OUT dossier Systems/Power	The Guard carries out what the Merchant Council decides. The soldiers enforce the law; they do not make it.
+PHONE OUT dossier Systems/Defense	Radhakot
+PHONE OUT dossier Systems/Defense	TOWN · POP. 866
+PHONE OUT dossier Systems/Defense	The garrison and town watch patrol on a regular round, so petty theft is often caught and planned crime seldom is. Everyone comes and goes by the gates, so smugglers have to get past the garrison and town watch.
+PHONE OUT dossier Systems/Defense	Strong
+PHONE OUT dossier Systems/Defense	People at Radhakot believe the town could be held, and the soldiers on the walls give them good reason to. The trades that feed and equip Radhakot's defenders are not on a sure footing, so the defence is a little weaker than its numbers suggest.
+PHONE OUT dossier Systems/Defense	The town has a wall and arranges its day around the gates without noticing that it does. Whatever reaches Radhakot by road reaches it at a gate, and the gates can be closed against it. The town does not wait to raise its defenders when trouble comes: they are already standing. It retains no specialists. Whatever comes out of the country is met by whoever the town has, whether or not they are the right answer to it. Whatever defence Radhakot keeps, a visitor would find nothing arcane in it.
+PHONE OUT dossier Systems/Magic	Radhakot
+PHONE OUT dossier Systems/Magic	TOWN · POP. 866
+PHONE OUT dossier Systems/Magic	Regulated
+PHONE OUT dossier Systems/Magic	Unregulated
+PHONE OUT dossier Systems/Magic	Costly
+PHONE OUT dossier Systems/Magic	Indifferent
+PHONE OUT dossier Systems/Magic	Economic role: occasional
+PHONE OUT dossier Systems/Magic	Military role: absent
+PHONE OUT dossier Systems/Magic	Medical role: absent
+PHONE OUT dossier Systems/Magic	Infrastructure role: occasional
+PHONE OUT dossier Systems/Outlook	Radhakot
+PHONE OUT dossier Systems/Outlook	TOWN · POP. 866
+PHONE OUT dossier Systems/Outlook	✓ Viable
+PHONE OUT dossier World/NPCs	Radhakot
+PHONE OUT dossier World/NPCs	TOWN · POP. 866
+PHONE OUT dossier World/NPCs	MERCHANT COUNCIL (3)
+PHONE OUT dossier World/NPCs	Bharati Nair
+PHONE OUT dossier World/NPCs	Mine · third of Merchant Council · member of Merchant Guilds
+PHONE OUT dossier World/NPCs	Born and raised here.
+PHONE OUT dossier World/NPCs	Shobha Jha
+PHONE OUT dossier World/NPCs	Merchant guilds · Burgomaster, first of Merchant Council · first of Merchant Guilds
+PHONE OUT dossier World/NPCs	Born here.
+PHONE OUT dossier World/NPCs	Prithvi Kapoor
+PHONE OUT dossier World/NPCs	Town granary · second of Merchant Council
+PHONE OUT dossier World/NPCs	Came by road for a fresh start, eleven years ago.
+PHONE OUT dossier World/NPCs	Ashoka Mehta
+PHONE OUT dossier World/NPCs	Rajani Panda
+PHONE OUT dossier World/NPCs	Pawnbroker · third of Merchant Guilds
+PHONE OUT dossier World/NPCs	Of an old family here.
+PHONE OUT dossier World/NPCs	Kavya Naidu
+PHONE OUT dossier World/NPCs	Barracks · first of Military/Guard
+PHONE OUT dossier World/NPCs	Family here for generations.
+PHONE OUT dossier World/NPCs	Sharada Gupta
+PHONE OUT dossier World/NPCs	Bowyers & fletchers (guild) · third of Military/Guard · member of Craft Guilds
+PHONE OUT dossier World/NPCs	CRAFT GUILDS (3)
+PHONE OUT dossier World/NPCs	Pradeep Kaur
+PHONE OUT dossier World/NPCs	Craft guilds · first of Craft Guilds
+PHONE OUT dossier World/NPCs	“Nobody speaks against Shobha Jha much, for good or ill.”
+PHONE OUT dossier World/NPCs	Ram Bhat
+PHONE OUT dossier World/NPCs	Weavers/Textile workers · third of Craft Guilds · member of Merchant Guilds
+PHONE OUT dossier World/NPCs	Sudha Ghosh
+PHONE OUT dossier World/NPCs	Potter · second of Craft Guilds
+PHONE OUT dossier World/NPCs	Arrived by road five years ago, to leave trouble behind.
+PHONE OUT dossier World/NPCs	UNRANKED MEMBERS (11)
+PHONE OUT dossier World/NPCs	Shobha Jain
+PHONE OUT dossier World/NPCs	Town watch · member of Military/Guard · member of Merchant Council
+PHONE OUT dossier World/NPCs	Govind Gupta
+PHONE OUT dossier World/NPCs	Charcoal burner · member of Craft Guilds
+PHONE OUT dossier World/NPCs	Local born.
+PHONE OUT dossier World/NPCs	Siddharth Balan
+PHONE OUT dossier World/NPCs	Mills · member of Merchant Council
+PHONE OUT dossier World/NPCs	Jayanti Naidu
+PHONE OUT dossier World/NPCs	Dyer · member of Craft Guilds
+PHONE OUT dossier World/NPCs	Ravi Parekh
+PHONE OUT dossier World/NPCs	Cobbler's guild · member of Craft Guilds
+PHONE OUT dossier World/NPCs	Satyajit Mukherjee
+PHONE OUT dossier World/NPCs	Apothecary (established) · member of Craft Guilds
+PHONE OUT dossier World/NPCs	Yamuna Nair
+PHONE OUT dossier World/NPCs	Assay office · member of Merchant Council
+PHONE OUT dossier World/NPCs	Yamuna Nayak
+PHONE OUT dossier World/NPCs	Taverns · member of Merchant Guilds
+PHONE OUT dossier World/NPCs	Gayatri Deshpande
+PHONE OUT dossier World/NPCs	Fish market · member of Merchant Council
+PHONE OUT dossier World/NPCs	Murugan Dubey
+PHONE OUT dossier World/NPCs	Midwife · member of Merchant Council
+PHONE OUT dossier World/NPCs	Came by road for a fresh start, six years ago.
+PHONE OUT dossier World/NPCs	Vikram Joshi
+PHONE OUT dossier World/NPCs	Inns · member of Merchant Council
+PHONE OUT dossier World/NPCs	IN NO POWER (1)
+PHONE OUT dossier World/NPCs	Om Reddy
+PHONE OUT dossier World/NPCs	Houses of worship
+PHONE OUT dossier World/Relationships	Radhakot
+PHONE OUT dossier World/Relationships	TOWN · POP. 866
+PHONE OUT dossier World/Relationships	All (22)
+PHONE OUT dossier World/Relationships	Allies (2)
+PHONE OUT dossier World/Relationships	Rivals (2)
+PHONE OUT dossier World/Relationships	Enemies (2)
+PHONE OUT dossier World/Relationships	Leverage (4)
+PHONE OUT dossier World/Relationships	Shobha Jha
+PHONE OUT dossier World/Relationships	Yamuna Nayak
+PHONE OUT dossier World/Relationships	Kavya Naidu
+PHONE OUT dossier World/Relationships	Sharada Gupta
+PHONE OUT dossier World/Relationships	Pradeep Kaur
+PHONE OUT dossier World/Relationships	Shobha Jain
+PHONE OUT dossier World/Relationships	Bharati Nair
+PHONE OUT dossier World/Relationships	Prithvi Kapoor
+PHONE OUT dossier World/Relationships	Siddharth Balan
+PHONE OUT dossier World/Relationships	Ashoka Mehta
+PHONE OUT dossier World/Relationships	Rajani Panda
+PHONE OUT dossier World/Relationships	Ram Bhat
+PHONE OUT dossier World/Relationships	the bowyer · mortal · the pawnbroker
+PHONE OUT dossier World/Relationships	Ravi Parekh
+PHONE OUT dossier World/Relationships	Sudha Ghosh
+PHONE OUT dossier World/Relationships	the potter · devoted · Burgomaster
+PHONE OUT dossier World/Relationships	Vikram Joshi
+PHONE OUT dossier World/Relationships	Yamuna Nair
+PHONE OUT dossier World/Relationships	Murugan Dubey
+PHONE OUT dossier World/Relationships	the midwife · genuine · the pawnbroker
+PHONE OUT dossier World/Relationships	Gayatri Deshpande
+PHONE OUT dossier World/Relationships	Govind Gupta
+PHONE OUT dossier World/Relationships	Satyajit Mukherjee
+PHONE OUT dossier World/Relationships	Jayanti Naidu
+PHONE OUT dossier World/Relationships	the dyer · bitter · the potter
+PHONE OUT dossier World/Relationships	Om Reddy
+PHONE OUT dossier World/Relationships	Merchant Guilds vs Military/Guard · Who speaks for the place to outsiders
+PHONE OUT dossier World/Relationships	At stake: Outside influence
+PHONE OUT dossier World/Relationships	Merchant Guilds vs Craft Guilds · Prices set on everyday goods
+PHONE OUT dossier World/Relationships	At stake: Livelihoods
+PHONE OUT dossier World/Daily Life	Radhakot
+PHONE OUT dossier World/Daily Life	TOWN · POP. 866
+PHONE OUT dossier World/Traditions	Radhakot
+PHONE OUT dossier World/Traditions	TOWN · POP. 866
+PHONE OUT dossier World/Traditions	The Saffron Contest
+PHONE OUT dossier World/Traditions	A contest that marks the granting of the charter. It is overseen by the Merchant Council. It goes back 170 years, to the founding of Radhakot by merchants recognising economic potential before anyone else did.
+PHONE OUT dossier World/Traditions	The Lantern Contest
+PHONE OUT dossier World/Traditions	The Old Furrow Fair
+PHONE OUT dossier World/History	Radhakot
+PHONE OUT dossier World/History	TOWN · POP. 866
+PHONE OUT dossier World/History	170 years old
+PHONE OUT dossier World/History	"An ordinary place that has outlasted grander neighbours by getting the small things right, year after year"
+PHONE OUT dossier World/History	Ravi Parekh, the cobbler
+PHONE OUT dossier World/History	Corruption scandal
+PHONE OUT dossier World/History	Merchant Council
+PHONE OUT dossier World/History	Founded by:merchants recognising economic potential before anyone else did
+PHONE OUT dossier World/History	Early trial:rival claimants to the land
+PHONE OUT dossier World/History	How survived:by securing an exclusive charter before competitors could react
+PHONE OUT dossier World/Rumors & News	Radhakot
+PHONE OUT dossier World/Rumors & News	TOWN · POP. 866
+PHONE OUT dossier World/War	Radhakot
+PHONE OUT dossier World/War	TOWN · POP. 866
+PHONE OUT dossier World/War	From here you raise Radhakot's troops, send them out, call them home, and read what they report back.Under development
+PHONE OUT dossier World/Faith	Radhakot
+PHONE OUT dossier World/Faith	TOWN · POP. 866
+PHONE OUT dossier Notes/DM Notes	Radhakot
+PHONE OUT dossier Notes/DM Notes	TOWN · POP. 866
+PHONE OUT dossier Notes/AI Notes	Radhakot
+PHONE OUT dossier Notes/AI Notes	TOWN · POP. 866
+PHONE OUT dossier Notes/Chronicle	Radhakot
+PHONE OUT dossier Notes/Chronicle	TOWN · POP. 866
+PHONE IN /create	Welcome back, Wanderer.
+PHONE IN /create	Village · Mountain
+PHONE IN /create	Town · Coastal
+PHONE IN /create	City · Mountain
+PHONE IN /pricing	The chairs are not for sale. A seated chair carries 30 credits.
+PHONE IN /pricing	$0.20/ea
+PHONE IN /pricing	$0.17/ea
+PHONE IN /pricing	17% OFF
+PHONE IN /pricing	$0.13/ea
+PHONE IN /pricing	34% OFF
+PHONE IN /pricing	Capability Free Cartographer
+PHONE IN /pricing	Library saves 3 saves unlimited
+PHONE IN /about	seed
+PHONE IN /about/guide	To get a specific service such as Remove Curse or Healing, find the institution that provides it in the Compendium's Institutions tab, then force that institution in Advanced mode's Institutions step.
+PHONE IN /about/guide	47%, ascendant, peaceful and good, legitimacy tenuous
+PHONE IN /about/guide	36%, established, warlike and evil, legitimacy established
+PHONE IN /about/guide	Advance time across a realm of your canon settlements, and save as many settlements as you like. $5.99 a month.Under development
+PHONE IN /about/guide	Dossier tabs: Summary
+PHONE IN /about/guide	Dossier tabs: Systems
+PHONE IN /about/what-this-is	seed
+PHONE IN /how-to	seed
+PHONE IN /gallery	0 public settlements
+PHONE IN /account	wanderer@example.test
+PHONE IN /signin	Welcome back, Wanderer.
+PHONE IN /signin	Village · Mountain
+PHONE IN /signin	Town · Coastal
+PHONE IN /signin	City · Mountain
+PHONE IN /register	Welcome back, Wanderer.
+PHONE IN /register	Village · Mountain
+PHONE IN /register	Town · Coastal
+PHONE IN /register	City · Mountain
+PHONE IN /reset-password	Welcome back, Wanderer.
+PHONE IN /reset-password	Village · Mountain
+PHONE IN /reset-password	Town · Coastal
+PHONE IN /reset-password	City · Mountain
+PHONE IN /founders	The First Hundred is a different roll, and an open one: an unpriced thank-you to the first hundred people to make a home here. Read the roll.
+PHONE IN /first-hundred	The founder chairs are a separate thing, with their own page: the Founders’ Hall.
+PHONE IN /bounty	seed
+PHONE IN /compare	seed
+PHONE IN /compare/chatgpt	seed
+PHONE IN /compare/kanka	seed
+PHONE IN /compare/worldographer	seed
+PHONE IN /workshop	Welcome back, Wanderer.
+PHONE IN /workshop	Village · Mountain
+PHONE IN /workshop	Town · Coastal
+PHONE IN /workshop	City · Mountain
+PHONE IN /no-such-page-xyz	Welcome back, Wanderer.
+PHONE IN /no-such-page-xyz	Village · Mountain
+PHONE IN /no-such-page-xyz	Town · Coastal
+PHONE IN /no-such-page-xyz	City · Mountain
+PHONE IN /create made	Uxmalmal
+PHONE IN /create made	VILLAGE · POP. 140
+PHONE IN /create made	· 140 pop.
+PHONE IN /create made	· River
+PHONE IN /create made	· 186 years old
+PHONE IN /create made	Mesoamerican-inspired, and it shows: built around a civic-ritual plaza, on tribute and the ritual calendar. Governed by Priestly Guidance · Stable
+PHONE IN /create made	"This place made its name in trade, not war, and the Debt Crisis showed it that money lasts longer here than any military glory"
+PHONE IN /create made	Uxmalmal has its back to the land and its face to the river; the approach by road brings you in the rear way, past the yards and the drying nets, into a settlement that plainly considers the water its front door. Terraces, plastered platforms, and residential compounds step with the terrain. A gutting knife hangs by more than one doorway, its blade worn thin with use. A household sets a small offering of flowers at its threshold and lights a pinch of resin beside it.
+PHONE IN /create made	Relied upon
+PHONE IN /create made	Uxmalmal has no market. Few in Uxmalmal hold an office.
+PHONE IN /create made	It stands on the bank, and the current does the hauling; every trade here is priced against what the water carries for nothing.
+PHONE IN /create made	Rain Balam and Flint Kab are tied by a debt not yet paid. Someone else has learned what favour Rain Balam owes Flint Kab, and now has a hold on her too.
+PHONE IN dossier Summary/Overview	Uxmalmal
+PHONE IN dossier Summary/Overview	VILLAGE · POP. 140
+PHONE IN dossier Summary/Overview	· 140 pop.
+PHONE IN dossier Summary/Overview	· River
+PHONE IN dossier Summary/Overview	· 186 years old
+PHONE IN dossier Summary/Overview	Mesoamerican-inspired, and it shows: built around a civic-ritual plaza, on tribute and the ritual calendar. Governed by Priestly Guidance · Stable
+PHONE IN dossier Summary/Overview	"This place made its name in trade, not war, and the Debt Crisis showed it that money lasts longer here than any military glory"
+PHONE IN dossier Summary/Overview	Uxmalmal has its back to the land and its face to the river; the approach by road brings you in the rear way, past the yards and the drying nets, into a settlement that plainly considers the water its front door. Terraces, plastered platforms, and residential compounds step with the terrain. A gutting knife hangs by more than one doorway, its blade worn thin with use. A household sets a small offering of flowers at its threshold and lights a pinch of resin beside it.
+PHONE IN dossier Summary/Overview	Relied upon
+PHONE IN dossier Summary/Overview	Uxmalmal has no market. Few in Uxmalmal hold an office.
+PHONE IN dossier Summary/Overview	It stands on the bank, and the current does the hauling; every trade here is priced against what the water carries for nothing.
+PHONE IN dossier Summary/Overview	Rain Balam and Flint Kab are tied by a debt not yet paid. Someone else has learned what favour Rain Balam owes Flint Kab, and now has a hold on her too.
+PHONE IN dossier Summary/Foundations	Uxmalmal
+PHONE IN dossier Summary/Foundations	VILLAGE · POP. 140
+PHONE IN dossier Summary/Foundations	Elevated
+PHONE IN dossier Summary/Plot Hooks	Uxmalmal
+PHONE IN dossier Summary/Plot Hooks	VILLAGE · POP. 140
+PHONE IN dossier Summary/Plot Hooks	Chac Ek
+PHONE IN dossier Summary/Plot Hooks	Flint Kab
+PHONE IN dossier Summary/Plot Hooks	Muluc Chi
+PHONE IN dossier Summary/Plot Hooks	Rain Balam
+PHONE IN dossier Summary/Plot Hooks	Yaotl Itza
+PHONE IN dossier Summary/Plot Hooks	Xib Coh
+PHONE IN dossier Summary/Plot Hooks	Economic Event
+PHONE IN dossier Systems/Institutions	Uxmalmal
+PHONE IN dossier Systems/Institutions	VILLAGE · POP. 140
+PHONE IN dossier Systems/Institutions	Connection: Master Cooper Xib Coh
+PHONE IN dossier Systems/Institutions	Priestly Guidance
+PHONE IN dossier Systems/Institutions	Cask repair
+PHONE IN dossier Systems/Institutions	Connection: Master Miller Flint Kab
+PHONE IN dossier Systems/Institutions	Grain milling
+PHONE IN dossier Systems/Institutions	Pasturage
+PHONE IN dossier Systems/Institutions	Grain at harvest
+PHONE IN dossier Systems/Institutions	Connection: Boat-Master Muluc Chi
+PHONE IN dossier Systems/Institutions	Connection: Boatwright Yaotl Itza
+PHONE IN dossier Systems/Institutions	Barge construction
+PHONE IN dossier Systems/Institutions	Connection: Ferry Keeper Rain Balam
+PHONE IN dossier Systems/Institutions	River crossing
+PHONE IN dossier Systems/Institutions	Burial
+PHONE IN dossier Systems/Institutions	Chac Ek, the priest
+PHONE IN dossier Systems/Institutions	Connection: Elder Priest Chac Ek, the priest
+PHONE IN dossier Systems/Institutions	Life ceremonies
+PHONE IN dossier Systems/Institutions	Dwellings
+PHONE IN dossier Systems/Services	Uxmalmal
+PHONE IN dossier Systems/Services	VILLAGE · POP. 140
+PHONE IN dossier Systems/Services	Cask repair
+PHONE IN dossier Systems/Services	Grain at harvest
+PHONE IN dossier Systems/Services	Grain milling
+PHONE IN dossier Systems/Services	Burial
+PHONE IN dossier Systems/Services	Life ceremonies
+PHONE IN dossier Systems/Services	Dwellings
+PHONE IN dossier Systems/Services	Barge construction
+PHONE IN dossier Systems/Services	Pasturage
+PHONE IN dossier Systems/Services	River crossing
+PHONE IN dossier Systems/Economics	Uxmalmal
+PHONE IN dossier Systems/Economics	VILLAGE · POP. 140
+PHONE IN dossier Systems/Economics	Harvest What the households grow and raise on their holdings; the main living at this scale.
+PHONE IN dossier Systems/Economics	Temple Tithes Tithes, offerings, and fees for burial and sacramental services collected by resident clergy.
+PHONE IN dossier Systems/Economics	Fish & Preserved Produce Catch landed and sold fresh or preserved; salt fish are a major regional export commodity.
+PHONE IN dossier Systems/Economics	Ask at Uxmalmal what the place lives on and everyone gives the same answer. Faith carries real weight at Uxmalmal: what the religious houses say is heard in the village's dealings, whatever their own share of its money. The village's need for metals keeps running ahead of what its own country yields.
+PHONE IN dossier Systems/Economics	Copal resin incense
+PHONE IN dossier Systems/Economics	Production: 311 lbs/day
+PHONE IN dossier Systems/Economics	Need: 280 lbs/day
+PHONE IN dossier Systems/Economics	No granary; about two months in household stores.
+PHONE IN dossier Systems/Economics	Its own fields give it grain; beyond that, what it puts on the table itself is the day's catch.
+PHONE IN dossier Systems/Resources	Uxmalmal
+PHONE IN dossier Systems/Resources	VILLAGE · POP. 140
+PHONE IN dossier Systems/Resources	✓ Agriculture
+PHONE IN dossier Systems/Resources	✓ River trade
+PHONE IN dossier Systems/Resources	medium value
+PHONE IN dossier Systems/Resources	Needs: Potter, Brickmaker
+PHONE IN dossier Systems/Resources	Draws on: clay deposits, fuel
+PHONE IN dossier Systems/Resources	Uxmalmal's position is worth watching over: whoever holds the ground holds what the assessment below names. For as long as Uxmalmal has stood, its clay has been there to take, and nobody has found it worth selling beyond the village. The village has worked out its coal or peat deposits, and it will not come back on its own: someone has to put labour and money into it before it yields again.
+PHONE IN dossier Systems/Power	Uxmalmal
+PHONE IN dossier Systems/Power	VILLAGE · POP. 140
+PHONE IN dossier Systems/Power	Priestly Guidance (dominant)church guidance
+PHONE IN dossier Systems/Power	Chac Ek, the priest
+PHONE IN dossier Systems/Power	Chac Ek, the priest, holds the seat of the Priestly Guidance. The Priestly Guidance governs Uxmalmal. Uxmalmal tolerates the Priestly Guidance, and no more. A dispute over water access has run for two seasons, and those on each side of it no longer speak to one another.
+PHONE IN dossier Systems/Power	Priestly Guidance
+PHONE IN dossier Systems/Power	Dominant
+PHONE IN dossier Systems/Power	5 members · first Chac Ek · second Muluc Chi · third Flint Kab
+PHONE IN dossier Systems/Power	Yaotl Itza, the boatwright
+PHONE IN dossier Systems/Power	The Priestly Guidance at Uxmalmal rules by its faith: every decision is checked against doctrine first, and only then against what the village needs.
+PHONE IN dossier Systems/Power	Nobody at Uxmalmal is in a position to take the Priestly Guidance's place: whatever the village thinks of the Priestly Guidance, no contender stands ready to try.
+PHONE IN dossier Systems/Power	Head · Chac Ek, the priest
+PHONE IN dossier Systems/Power	Second · Muluc Chi, the boat-headman
+PHONE IN dossier Systems/Power	Third · Flint Kab, the miller
+PHONE IN dossier Systems/Defense	Uxmalmal
+PHONE IN dossier Systems/Defense	VILLAGE · POP. 140
+PHONE IN dossier Systems/Defense	Uxmalmal has no line and no force. Organized aggression cannot be resisted here; what preserves the village is distance, diplomacy, or being beneath notice.
+PHONE IN dossier Systems/Defense	Uxmalmal is too small to wall and knows it; the village's safety is its neighbours, its distance, and its unimportance.
+PHONE IN dossier Systems/Defense	You can walk into Uxmalmal from any direction and pass nobody on the way in. Nobody at Uxmalmal is responsible for defending the village; ask who is, and nobody can name anyone. The village knows it needs specialists against the creatures, and has none of its own to send. The village keeps no defence against anything it cannot see.
+PHONE IN dossier Systems/Magic	Uxmalmal
+PHONE IN dossier Systems/Magic	VILLAGE · POP. 140
+PHONE IN dossier Systems/Magic	Broad
+PHONE IN dossier Systems/Magic	Regulated
+PHONE IN dossier Systems/Magic	Unregulated
+PHONE IN dossier Systems/Magic	Elevated
+PHONE IN dossier Systems/Magic	Economic role: occasional
+PHONE IN dossier Systems/Magic	Military role: absent
+PHONE IN dossier Systems/Magic	Medical role: occasional
+PHONE IN dossier Systems/Magic	Infrastructure role: occasional
+PHONE IN dossier Systems/Outlook	Uxmalmal
+PHONE IN dossier Systems/Outlook	VILLAGE · POP. 140
+PHONE IN dossier Systems/Outlook	✓ Viable
+PHONE IN dossier World/NPCs	Uxmalmal
+PHONE IN dossier World/NPCs	VILLAGE · POP. 140
+PHONE IN dossier World/NPCs	PRIESTLY GUIDANCE (3)
+PHONE IN dossier World/NPCs	Chac Ek
+PHONE IN dossier World/NPCs	House of worship · Elder Priest, first of Priestly Guidance
+PHONE IN dossier World/NPCs	Of an old family here.
+PHONE IN dossier World/NPCs	Flint Kab
+PHONE IN dossier World/NPCs	Mill · third of Priestly Guidance
+PHONE IN dossier World/NPCs	Muluc Chi
+PHONE IN dossier World/NPCs	Fisher's landing · second of Priestly Guidance
+PHONE IN dossier World/NPCs	Local born.
+PHONE IN dossier World/NPCs	UNRANKED MEMBERS (2)
+PHONE IN dossier World/NPCs	Rain Balam
+PHONE IN dossier World/NPCs	River ferry · member of Priestly Guidance
+PHONE IN dossier World/NPCs	Xib Coh
+PHONE IN dossier World/NPCs	Cooper · member of Priestly Guidance
+PHONE IN dossier World/NPCs	Arrived by the river forty-two years ago, on a posting.
+PHONE IN dossier World/NPCs	IN NO POWER (1)
+PHONE IN dossier World/NPCs	Yaotl Itza
+PHONE IN dossier World/NPCs	Arrived by the river eight years ago, to leave trouble behind.
+PHONE IN dossier World/Relationships	Uxmalmal
+PHONE IN dossier World/Relationships	VILLAGE · POP. 140
+PHONE IN dossier World/Relationships	All (6)
+PHONE IN dossier World/Relationships	Rivals (1)
+PHONE IN dossier World/Relationships	Leverage (4)
+PHONE IN dossier World/Relationships	Chac Ek
+PHONE IN dossier World/Relationships	Rain Balam
+PHONE IN dossier World/Relationships	Muluc Chi
+PHONE IN dossier World/Relationships	Flint Kab
+PHONE IN dossier World/Relationships	Yaotl Itza
+PHONE IN dossier World/Relationships	the miller · professional · the boatwright
+PHONE IN dossier World/Relationships	Xib Coh
+PHONE IN dossier World/Relationships	the cooper · substantial · Elder Priest
+PHONE IN dossier World/Daily Life	Uxmalmal
+PHONE IN dossier World/Daily Life	VILLAGE · POP. 140
+PHONE IN dossier World/Daily Life	The village lives comfortably from year to year, with no money set aside for a bad one.
+PHONE IN dossier World/Traditions	Uxmalmal
+PHONE IN dossier World/Traditions	VILLAGE · POP. 140
+PHONE IN dossier World/Traditions	The Old Landfall Procession
+PHONE IN dossier World/Traditions	First Landing
+PHONE IN dossier World/Traditions	A slow procession that marks the first landing. The Priestly Guidance oversees it. It has been kept since Uxmalmal was founded, 186 years ago, by a community of tradespeople who left a larger settlement under contested circumstances.
+PHONE IN dossier World/Traditions	The Quiet Dead Feast
+PHONE IN dossier World/Traditions	A feast at long tables that remembers those who came before. Its keeping falls to the house of worship; Chac Ek, the priest, presides.
+PHONE IN dossier World/Traditions	Flint Kab, the miller
+PHONE IN dossier World/History	Uxmalmal
+PHONE IN dossier World/History	VILLAGE · POP. 140
+PHONE IN dossier World/History	186 years old
+PHONE IN dossier World/History	"This place made its name in trade, not war, and the Debt Crisis showed it that money lasts longer here than any military glory"
+PHONE IN dossier World/History	Origin:started as a seasonal camp beside a dependable river fishery and became permanent when traders began stopping there
+PHONE IN dossier World/History	Founded by:a community of tradespeople who left a larger settlement under contested circumstances
+PHONE IN dossier World/History	Early trial:river bandits
+PHONE IN dossier World/History	How survived:by making enough right decisions to survive the wrong ones
+PHONE IN dossier World/Rumors & News	Uxmalmal
+PHONE IN dossier World/Rumors & News	VILLAGE · POP. 140
+PHONE IN dossier World/War	Uxmalmal
+PHONE IN dossier World/War	VILLAGE · POP. 140
+PHONE IN dossier World/War	From here you raise Uxmalmal's troops, send them out, call them home, and read what they report back.Under development
+PHONE IN dossier World/Faith	Uxmalmal
+PHONE IN dossier World/Faith	VILLAGE · POP. 140
+PHONE IN dossier World/Faith	A house of worship keeps the faith in the village. The village is governed by the Priestly Guidance. Tithes are collected. Devotion runs deep, and the rites set the rhythm of the week.
+PHONE IN dossier Notes/DM Notes	Uxmalmal
+PHONE IN dossier Notes/DM Notes	VILLAGE · POP. 140
+PHONE IN dossier Notes/AI Notes	Uxmalmal
+PHONE IN dossier Notes/AI Notes	VILLAGE · POP. 140
+PHONE IN dossier Notes/Chronicle	Uxmalmal
+PHONE IN dossier Notes/Chronicle	VILLAGE · POP. 140
+DESK IN /create saved	Warmfeld
+DESK IN /create saved	VILLAGE · POP. 264
+DESK IN /create saved	· 264 pop.
+DESK IN /create saved	· River
+DESK IN /create saved	· 247 years old
+DESK IN /create saved	Germanic-inspired; people here live in a place built in timber and stone. Governed by Elder Council · Stable
+DESK IN /create saved	"The Siege is why this place looks as it does: it stood here before, but what stands today was rebuilt afterwards"
+DESK IN /create saved	Trees lean over the river on the way into Warmfeld, and the first houses stand just above the line where the bank turns to mud. One broad street leading up to the hall organizes the settlement center. Talk in Warmfeld turns to fish sooner or later, whatever it started on. A neighbour turns up unasked to help with a roof, and the household makes a note of it, because the day will be owed back.
+DESK IN /create saved	Relied upon
+DESK IN /create saved	Warmfeld has no market. The village keeps few institutions and needs few.
+DESK IN /create saved	Elder Council vs Religious Authorities
+DESK IN /create saved	Control of a key trade route checkpoint
+DESK IN /create saved	A river settlement. The channel sets the calendar: what floods, what freezes, and what can be moved between the two.
+DESK IN /settlements/:id	Warmfeld
+DESK IN /settlements/:id	Warmfeld✎
+DESK IN /settlements/:id	264 pop.
+DESK IN /settlements/:id	‹ Library
+DESK IN /settlements/:id	· 264 pop.
+DESK IN /settlements/:id	· River
+DESK IN /settlements/:id	· 247 years old
+DESK IN /settlements/:id	Germanic-inspired; people here live in a place built in timber and stone. Governed by Elder Council · Stable
+DESK IN /settlements/:id	"The Siege is why this place looks as it does: it stood here before, but what stands today was rebuilt afterwards"
+DESK IN /settlements/:id	Trees lean over the river on the way into Warmfeld, and the first houses stand just above the line where the bank turns to mud. One broad street leading up to the hall organizes the settlement center. Talk in Warmfeld turns to fish sooner or later, whatever it started on. A neighbour turns up unasked to help with a roof, and the household makes a note of it, because the day will be owed back.
+DESK IN /settlements/:id	Relied upon
+DESK IN /settlements/:id	Warmfeld has no market. The village keeps few institutions and needs few.
+DESK IN /settlements/:id	Elder Council vs Religious Authorities
+DESK IN /settlements/:id	Control of a key trade route checkpoint
+DESK IN /settlements/:id	A river settlement. The channel sets the calendar: what floods, what freezes, and what can be moved between the two.
+DESK IN saved Summary/Overview	Warmfeld
+DESK IN saved Summary/Overview	Warmfeld✎
+DESK IN saved Summary/Overview	264 pop.
+DESK IN saved Summary/Overview	‹ Library
+DESK IN saved Summary/Overview	· 264 pop.
+DESK IN saved Summary/Overview	· River
+DESK IN saved Summary/Overview	· 247 years old
+DESK IN saved Summary/Overview	Germanic-inspired; people here live in a place built in timber and stone. Governed by Elder Council · Stable
+DESK IN saved Summary/Overview	"The Siege is why this place looks as it does: it stood here before, but what stands today was rebuilt afterwards"
+DESK IN saved Summary/Overview	Trees lean over the river on the way into Warmfeld, and the first houses stand just above the line where the bank turns to mud. One broad street leading up to the hall organizes the settlement center. Talk in Warmfeld turns to fish sooner or later, whatever it started on. A neighbour turns up unasked to help with a roof, and the household makes a note of it, because the day will be owed back.
+DESK IN saved Summary/Overview	Relied upon
+DESK IN saved Summary/Overview	Warmfeld has no market. The village keeps few institutions and needs few.
+DESK IN saved Summary/Overview	Elder Council vs Religious Authorities
+DESK IN saved Summary/Overview	Control of a key trade route checkpoint
+DESK IN saved Summary/Overview	A river settlement. The channel sets the calendar: what floods, what freezes, and what can be moved between the two.
+DESK IN saved Summary/Foundations	Warmfeld
+DESK IN saved Summary/Foundations	Warmfeld✎
+DESK IN saved Summary/Foundations	264 pop.
+DESK IN saved Summary/Foundations	‹ Library
+DESK IN saved Summary/Foundations	Contained
+DESK IN saved Summary/Plot Hooks	Warmfeld
+DESK IN saved Summary/Plot Hooks	Warmfeld✎
+DESK IN saved Summary/Plot Hooks	264 pop.
+DESK IN saved Summary/Plot Hooks	‹ Library
+DESK IN saved Summary/Plot Hooks	Philipp Maier
+DESK IN saved Summary/Plot Hooks	Ermintrude Braun
+DESK IN saved Summary/Plot Hooks	Cordula Weber
+DESK IN saved Summary/Plot Hooks	Gisela Braun
+DESK IN saved Summary/Plot Hooks	Irene Krause
+DESK IN saved Summary/Plot Hooks	Leonhard Bauer
+DESK IN saved Summary/Plot Hooks	Adelheid Köhler
+DESK IN saved Summary/Plot Hooks	Cordula Meyer
+DESK IN saved Summary/Plot Hooks	Elder Council vs Religious Authorities
+DESK IN saved Summary/Plot Hooks	The post burned down last week, and both sides want it rebuilt by their own people.
+DESK IN saved Summary/Plot Hooks	Family accounts passed down from that time tell it this way: a collaborator family's wartime fortune was built on betrayals that are finally surfacing
+DESK IN saved Summary/Plot Hooks	Heresy Trial
+DESK IN saved Summary/Plot Hooks	Wild Magic
+DESK IN saved Summary/Plot Hooks	Political Event
+DESK IN saved Summary/Plot Hooks	The agents' handler is someone the village trusts
+DESK IN saved Systems/Institutions	Warmfeld
+DESK IN saved Systems/Institutions	Warmfeld✎
+DESK IN saved Systems/Institutions	264 pop.
+DESK IN saved Systems/Institutions	‹ Library
+DESK IN saved Systems/Institutions	Connection: Master Miller Gisela Braun
+DESK IN saved Systems/Institutions	Elder Council
+DESK IN saved Systems/Institutions	Grain milling
+DESK IN saved Systems/Institutions	Connection: Master Sawyer Cordula Meyer
+DESK IN saved Systems/Institutions	Lumber milling
+DESK IN saved Systems/Institutions	Pasturage
+DESK IN saved Systems/Institutions	Grain at harvest
+DESK IN saved Systems/Institutions	Connection: Elder Philipp Maier, the boat-headman
+DESK IN saved Systems/Institutions	Connection: Fishmonger Adelheid Köhler
+DESK IN saved Systems/Institutions	Connection: Ferryman Leonhard Bauer
+DESK IN saved Systems/Institutions	River crossing
+DESK IN saved Systems/Institutions	Connection: Master Shepherd Cordula Weber
+DESK IN saved Systems/Institutions	Livestock management
+DESK IN saved Systems/Institutions	Connection: Leech Irene Krause
+DESK IN saved Systems/Institutions	Religious Authorities
+DESK IN saved Systems/Institutions	Purify food and water
+DESK IN saved Systems/Institutions	Wound closing
+DESK IN saved Systems/Institutions	Burial
+DESK IN saved Systems/Institutions	Connection: Priestess Ermintrude Braun
+DESK IN saved Systems/Institutions	Life ceremonies
+DESK IN saved Systems/Institutions	Dwellings
+DESK IN saved Systems/Services	Warmfeld
+DESK IN saved Systems/Services	Warmfeld✎
+DESK IN saved Systems/Services	264 pop.
+DESK IN saved Systems/Services	‹ Library
+DESK IN saved Systems/Services	Livestock management
+DESK IN saved Systems/Services	Lumber milling
+DESK IN saved Systems/Services	Grain at harvest
+DESK IN saved Systems/Services	Grain milling
+DESK IN saved Systems/Services	Burial
+DESK IN saved Systems/Services	Life ceremonies
+DESK IN saved Systems/Services	Purify food and water
+DESK IN saved Systems/Services	Wound closing
+DESK IN saved Systems/Services	Dwellings
+DESK IN saved Systems/Services	Pasturage
+DESK IN saved Systems/Services	River crossing
+DESK IN saved Systems/Economics	Warmfeld
+DESK IN saved Systems/Economics	Warmfeld✎
+DESK IN saved Systems/Economics	264 pop.
+DESK IN saved Systems/Economics	‹ Library
+DESK IN saved Systems/Economics	Warmfeld pays its way from year to year, and nobody here calls the village poor.
+DESK IN saved Systems/Economics	Harvest What the households grow and raise on their holdings; the main living at this scale.
+DESK IN saved Systems/Economics	Fish & Preserved Produce Catch landed here and sold fresh or preserved.
+DESK IN saved Systems/Economics	More than half of what Warmfeld earns comes from a single source, and most households depend on it one way or another. No amount of work in the country around Warmfeld brings up enough timber for what the place does with it: the shortfall is in the land, not in the hands.
+DESK IN saved Systems/Economics	Master-crafted plate armour
+DESK IN saved Systems/Economics	Production: 598 lbs/day
+DESK IN saved Systems/Economics	Need: 528 lbs/day
+DESK IN saved Systems/Economics	No granary; about two and a half months in household stores.
+DESK IN saved Systems/Economics	Its own fields give it grain; beyond that, fish from the local waters and the hunters' game anchor the table.
+DESK IN saved Systems/Resources	Warmfeld
+DESK IN saved Systems/Resources	Warmfeld✎
+DESK IN saved Systems/Resources	264 pop.
+DESK IN saved Systems/Resources	‹ Library
+DESK IN saved Systems/Resources	high value
+DESK IN saved Systems/Resources	armor
+DESK IN saved Systems/Resources	Needs: Tannery, Leatherworkers' guild
+DESK IN saved Systems/Resources	Draws on: livestock, game
+DESK IN saved Systems/Resources	The people of Warmfeld know what their ground is worth to others, and know that is reason enough for someone to come for it. Little is left worth taking from the extensive grain fields at Warmfeld this year, and it will be some seasons before there is more.
+DESK IN saved Systems/Resources	Metalwork
+DESK IN saved Systems/Power	Warmfeld
+DESK IN saved Systems/Power	Warmfeld✎
+DESK IN saved Systems/Power	264 pop.
+DESK IN saved Systems/Power	‹ Library
+DESK IN saved Systems/Power	Elder Council (dominant)
+DESK IN saved Systems/Power	Philipp Maier, the boat-headman and Elder
+DESK IN saved Systems/Power	The Elder Council governs Warmfeld. Its seat is held by Philipp Maier, the boat-headman and Elder. The Elder Council has the approval of Warmfeld. Prosperity earned it. Warmfeld has endured for centuries, and its people give the Elder Council some of the credit. A dispute over rights on the marsh and access to water has run for two seasons, and those on each side of it no longer speak to one another.
+DESK IN saved Systems/Power	Elder Council
+DESK IN saved Systems/Power	Dominant
+DESK IN saved Systems/Power	Religious Authorities
+DESK IN saved Systems/Power	5 members · first Philipp Maier · second Adelheid Köhler · third Gisela Braun
+DESK IN saved Systems/Power	Ermintrude Braun, the priestess
+DESK IN saved Systems/Power	2 members · first Ermintrude Braun · second Irene Krause
+DESK IN saved Systems/Power	Head · Philipp Maier, the boat-headman
+DESK IN saved Systems/Power	Second · Adelheid Köhler, the fishmonger
+DESK IN saved Systems/Power	Third · Gisela Braun, the miller
+DESK IN saved Systems/Defense	Warmfeld
+DESK IN saved Systems/Defense	Warmfeld✎
+DESK IN saved Systems/Defense	264 pop.
+DESK IN saved Systems/Defense	‹ Library
+DESK IN saved Systems/Defense	Warmfeld has no line and no force. Organized aggression cannot be resisted here; what preserves the village is distance, diplomacy, or being beneath notice.
+DESK IN saved Systems/Defense	You can walk into Warmfeld from any direction and pass nobody on the way in. If Warmfeld were attacked, its people would fight with no leaders and no plan, each household for itself. Ask at Warmfeld who would answer a threat worked by magic, and the answer is that nobody would.
+DESK IN saved Systems/Magic	Warmfeld
+DESK IN saved Systems/Magic	Warmfeld✎
+DESK IN saved Systems/Magic	264 pop.
+DESK IN saved Systems/Magic	‹ Library
+DESK IN saved Systems/Magic	Regulated
+DESK IN saved Systems/Magic	Fragmented
+DESK IN saved Systems/Magic	Costly
+DESK IN saved Systems/Magic	Economic role: common
+DESK IN saved Systems/Magic	Military role: absent
+DESK IN saved Systems/Magic	Medical role: common
+DESK IN saved Systems/Magic	Infrastructure role: common
+DESK IN saved Systems/Magic	A visitor to Warmfeld soon learns how much the village leans on help beyond ordinary work, and on the people who give it.
+DESK IN saved Systems/Outlook	Warmfeld
+DESK IN saved Systems/Outlook	Warmfeld✎
+DESK IN saved Systems/Outlook	264 pop.
+DESK IN saved Systems/Outlook	‹ Library
+DESK IN saved Systems/Outlook	✓ Viable
+DESK IN saved World/NPCs	Warmfeld
+DESK IN saved World/NPCs	Warmfeld✎
+DESK IN saved World/NPCs	264 pop.
+DESK IN saved World/NPCs	‹ Library
+DESK IN saved World/NPCs	ELDER COUNCIL (3)
+DESK IN saved World/NPCs	Philipp Maier
+DESK IN saved World/NPCs	Fisher's landing · Elder, first of Elder Council
+DESK IN saved World/NPCs	Family here for generations.
+DESK IN saved World/NPCs	Philipp Maier, the boat-headman
+DESK IN saved World/NPCs	Gisela Braun
+DESK IN saved World/NPCs	Mill · third of Elder Council
+DESK IN saved World/NPCs	Local born.
+DESK IN saved World/NPCs	Adelheid Köhler
+DESK IN saved World/NPCs	Fishmonger · second of Elder Council
+DESK IN saved World/NPCs	Born here.
+DESK IN saved World/NPCs	“I'd go to Cordula Weber first if there were trouble.”
+DESK IN saved World/NPCs	Adelheid Köhler, the fishmonger
+DESK IN saved World/NPCs	RELIGIOUS AUTHORITIES (2)
+DESK IN saved World/NPCs	Ermintrude Braun
+DESK IN saved World/NPCs	House of worship · first of Religious Authorities
+DESK IN saved World/NPCs	Irene Krause
+DESK IN saved World/NPCs	Healer · second of Religious Authorities
+DESK IN saved World/NPCs	Of an old family here.
+DESK IN saved World/NPCs	UNRANKED MEMBERS (2)
+DESK IN saved World/NPCs	Cordula Weber
+DESK IN saved World/NPCs	Shepherd · member of Elder Council
+DESK IN saved World/NPCs	Leonhard Bauer
+DESK IN saved World/NPCs	River ferry · member of Elder Council
+DESK IN saved World/NPCs	IN NO POWER (1)
+DESK IN saved World/NPCs	Cordula Meyer
+DESK IN saved World/Relationships	Warmfeld
+DESK IN saved World/Relationships	Warmfeld✎
+DESK IN saved World/Relationships	264 pop.
+DESK IN saved World/Relationships	‹ Library
+DESK IN saved World/Relationships	All (8)
+DESK IN saved World/Relationships	Allies (1)
+DESK IN saved World/Relationships	Rivals (2)
+DESK IN saved World/Relationships	Leverage (1)
+DESK IN saved World/Relationships	Philipp Maier
+DESK IN saved World/Relationships	Gisela Braun
+DESK IN saved World/Relationships	Elder · formal · the miller
+DESK IN saved World/Relationships	Ermintrude Braun
+DESK IN saved World/Relationships	Cordula Meyer
+DESK IN saved World/Relationships	the priestess · crushing · the sawyer
+DESK IN saved World/Relationships	Adelheid Köhler
+DESK IN saved World/Relationships	Cordula Weber
+DESK IN saved World/Relationships	the miller · strong · the fishmonger
+DESK IN saved World/Relationships	Irene Krause
+DESK IN saved World/Relationships	the healer · genuine · the sawyer
+DESK IN saved World/Relationships	Leonhard Bauer
+DESK IN saved World/Relationships	the ferryman · devoted · Elder
+DESK IN saved World/Relationships	the sawyer · bitter · the miller
+DESK IN saved World/Relationships	Elder Council vs Religious Authorities · Control of a key trade route checkpoint
+DESK IN saved World/Relationships	At stake: Economic leverage
+DESK IN saved World/Daily Life	Warmfeld
+DESK IN saved World/Daily Life	Warmfeld✎
+DESK IN saved World/Daily Life	264 pop.
+DESK IN saved World/Daily Life	‹ Library
+DESK IN saved World/Daily Life	The village is plainly comfortable. Its buildings are well kept, though nobody here keeps more in store than the coming season needs.
+DESK IN saved World/Traditions	Warmfeld
+DESK IN saved World/Traditions	Warmfeld✎
+DESK IN saved World/Traditions	264 pop.
+DESK IN saved World/Traditions	‹ Library
+DESK IN saved World/Traditions	The Charter Procession
+DESK IN saved World/Traditions	A procession on foot that marks the granting of the charter. The Elder Council oversees it. It goes back 247 years, to the founding of Warmfeld by a community of tradespeople who left a larger settlement under contested circumstances.
+DESK IN saved World/Traditions	Gisela Braun, the miller
+DESK IN saved World/History	Warmfeld
+DESK IN saved World/History	Warmfeld✎
+DESK IN saved World/History	264 pop.
+DESK IN saved World/History	‹ Library
+DESK IN saved World/History	247 years old
+DESK IN saved World/History	"The Siege is why this place looks as it does: it stood here before, but what stands today was rebuilt afterwards"
+DESK IN saved World/History	Heresy trial
+DESK IN saved World/History	Wild magic
+DESK IN saved World/History	Cordula Meyer, the sawyer
+DESK IN saved World/History	Founded by:a community of tradespeople who left a larger settlement under contested circumstances
+DESK IN saved World/History	Early trial:seasonal flooding that destroyed early buildings
+DESK IN saved World/History	How survived:with help from external allies at a critical moment
+DESK IN saved World/History	Warmfeld still knows why it was first built, and the village has grown well past that since.
+DESK IN saved World/History	When the occupiers left, they left behind a village of former collaborators and former resisters, none of it ever settled
+DESK IN saved World/History	catastrophic
+DESK IN saved World/Rumors & News	Warmfeld
+DESK IN saved World/Rumors & News	Warmfeld✎
+DESK IN saved World/Rumors & News	264 pop.
+DESK IN saved World/Rumors & News	‹ Library
+DESK IN saved World/War	Warmfeld
+DESK IN saved World/War	Warmfeld✎
+DESK IN saved World/War	264 pop.
+DESK IN saved World/War	‹ Library
+DESK IN saved World/War	From here you raise Warmfeld's troops, send them out, call them home, and read what they report back.Under development
+DESK IN saved World/Faith	Warmfeld
+DESK IN saved World/Faith	Warmfeld✎
+DESK IN saved World/Faith	264 pop.
+DESK IN saved World/Faith	‹ Library
+DESK IN saved Notes/DM Notes	Warmfeld
+DESK IN saved Notes/DM Notes	Warmfeld✎
+DESK IN saved Notes/DM Notes	264 pop.
+DESK IN saved Notes/DM Notes	‹ Library
+DESK IN saved Notes/AI Notes	Warmfeld
+DESK IN saved Notes/AI Notes	Warmfeld✎
+DESK IN saved Notes/AI Notes	264 pop.
+DESK IN saved Notes/AI Notes	‹ Library
+DESK IN saved Notes/Chronicle	Warmfeld
+DESK IN saved Notes/Chronicle	Warmfeld✎
+DESK IN saved Notes/Chronicle	264 pop.
+DESK IN saved Notes/Chronicle	‹ Library
+DESK IN saved Notes/Versions	Warmfeld
+DESK IN saved Notes/Versions	Warmfeld✎
+DESK IN saved Notes/Versions	264 pop.
+DESK IN saved Notes/Versions	‹ Library
+DESK IN saved Notes/Versions	1 entry
+DESK IN saved Notes/Versions	Save · Dec 14, 26, 02:30 AM
+DESK IN saved Notes/Versions	culture Germanic-inspired · themes Grounded
+DESK IN saved Notes/Versions	Formal judgments: 8/8 supported
+DESK IN /account	wanderer@example.test
