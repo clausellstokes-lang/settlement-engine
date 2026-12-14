@@ -1432,7 +1432,7 @@ Create page, the landing page, the dossier's pills and the sign-in on a lane of 
 | step | its rows | THE BAR | so |
 |---|---|---|---|
 | 1 | (c) the Gallery half, U3, "Has patron deity" | (b): a control on the public Gallery that can match nothing | BUILT (below) |
-| 2 | (i) rows 14 and N2, the two cards that name the paid tier | (b): row 14 promises "the neighbour network" with a paid tier after a free account's third save; N2 is the same copy and helper | TO BUILD |
+| 2 | (i) rows 14 and N2, the two cards that name the paid tier | (b): row 14 promises "the neighbour network" with a paid tier after a free account's third save; N2 is the same copy and helper | BUILT (below) |
 | 3 | (j) row 5, what a search result and a link preview show | (b): the first thing a stranger reads; the default promises "a world that keeps running" | TO BUILD |
 | 4 | (g) U1, the About paragraph (where /about, /how-to and /compare land) | (b): a first screen that describes the Realm's variables and war layer unmarked | TO BUILD |
 | 4 | (d) U5, one mark moved to the end of a run in the Guide | none: the run is already marked; the move is of form | NAMED, NOT BUILT |
@@ -1542,6 +1542,48 @@ FOR THE JOINER: `src/lib/pricingMoments.js`; `tests/helpers/doorSites/works.js`.
 | `src/pdf/variants.js` (a choice of words) | (the line) | "The snapshot: state and the timeline." | the cheaper of two honest readings: the cut alone, no heading added |
 | `tests/helpers/doorSites/works.js` | 17 rows | 18 rows | one row for `src/components/gallery/galleryUtils.js`, the file unit R step 1's cure makes ask the registry |
 | `tests/lib/gallery.test.js` | the deity facet pinned as sent with the doors closed | that one case opens the Realm by the one helper | the ruled closed state (E-51 point 5 (d)) is held by the arm |
-| unit R's bar (a choice of reading) | DOORS 26's seven steps | steps 1 to 3 and (g) built; (d), (h), (e), (f) and the pictures named | COMMON point 16 (b): the cheaper honest reading of N-77 |
+| unit R's bar (a choice of reading) | DOORS 26's seven steps | steps 1 to 3 and (g) to build (1 and 2 built here); (d), (h), (e), (f) and the pictures named | COMMON point 16 (b): the cheaper honest reading of N-77 |
 | `tests/helpers/doorSites/works.js` | 18 rows | 19 rows | one row for `src/lib/pricingMoments.js`, the file unit R step 2's cure makes ask the registry |
 | `src/lib/pricingMoments.js` (a choice of place) | the cure where the words are made or in the card | in the copy's one reader, cutting from the copy's literal | the cheaper of two equal cures (COMMON point 16 (b)): `en.js` unchanged |
+
+## CLOSE AND RESUME PLAN (DOORS 28)
+
+DOORS 28 CLOSES AT ITS LINE (about 300,000 by its own estimate: step (j) and a close would cross 350,000), the lane
+green at its tip but for the base's reds, nothing half built. Built and pushed: X6 (`ce53ca99e5f9`); unit R step 1, U3
+(arm `3e77a8089d`, cure `5f7196e3daf5`); unit R step 2, rows 14 and N2 (arm `4bb122c8a0`, cure `52eda124611d`); this
+close.
+
+A SUCCESSOR STARTS HERE, alone, in this order (unit R's bar table above rules which steps are built):
+1. (j) ROW 5, THE THREE SEARCH LINES, `src/lib/seo.js` (346 lines; it already asks the registry for the price page's
+   line, the precedent, and has its row in `tests/helpers/doorSites/selling.js`). The ruled closed lines: `'about-guide'`
+   (:89, the Realm) "How to use SettlementForge from a first town on, with a reference and the common questions.";
+   `gallery` (:91, the shared maps and campaigns: closed while both share doors are closed) "Browse settlements shared
+   by the SettlementForge community."; `DEFAULT_DESCRIPTION` (:33, the Realm) "Living tabletop-RPG settlements with
+   economies, factions, NPCs and history." Each is a constant made at module load, as the pricing line is; the arm
+   reads them through `vi.resetModules()` as `tests/components/sellingDoors.test.jsx` row 39 does. WHAT IS BAKED, read
+   here and not yet run: `scripts/prerender-routes.mjs` `renderStatic` writes `headForView(view).description` into every
+   static route but `/` (whose head is `index.html`'s own, a different sentence, not on the table); the bare `/gallery`
+   is a dynamic view and is NOT baked (set at run time); `'about-guide'`'s route and every static view without its own
+   description (the default) ARE baked. Hold it with an arm over `staticRouteViews()` and `renderStatic`, as
+   `tests/build/prerenderRoutes.test.js` builds them: no baked page carries an open line while its door is closed.
+   Tests that pin the open lines: search `tests` for each sentence first. No sentence of the landing page moves.
+2. (g) U1, THE ABOUT PARAGRAPH, `src/components/about/AboutManifesto.jsx:247-253` (or where it now stands): one mark,
+   the mark's own inline form, at the paragraph's end, while the Realm is closed. Arm red first; a table row.
+3. Then close. The steps the bar names (d), (h), (e), (f) and the pictures stay NAMED, NOT BUILT unless the chair rules
+   otherwise.
+
+Standing reds at this tip, all the base's, none cured, none added: DOORS 27's six (`proseNumerics`,
+`playerFilesAtRest` (f), `sourceCitationIntegrity.walker` ARM 2, `phoneChromeFloor.census`, `accountImportSlice`
+"non-premium skips campaigns with a notice", `safetyReaderBytes`); and the two this seat found at its base and on no
+earlier list, both of DOORS 27's X3 cure: `doorSites.walker` (DefenseTab.jsx and DefenseSecurity.jsx with no row; N-98
+point 4 (a) and N-99 point 4 give it to JOIN CURES 3) and `presumedThings.walker` ARM 1's two cases (DefenseTab.jsx's
+famine clause and its banked row).
+
+FOR THE JOINER, all of this seat: `src/pdf/variants.js`; `src/components/gallery/galleryUtils.js`;
+`src/components/gallery/GallerySidebar.jsx`; `src/lib/gallery.js`; `src/lib/pricingMoments.js`;
+`tests/lib/gallery.test.js`; `tests/helpers/doorSites/works.js` (three rows). `tests/ui/safetyReaderBytes.test.jsx`
+pins none of the surfaces this seat changed (the export picker, the Gallery's filters, the pricing cards are no
+town's reader page).
+
+DOORS 28 BUILT, its tip the commit that carries this section; closed at its line by `date -u` 00:19 UTC on 2026-12-14.
+No pull request.
