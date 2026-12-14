@@ -10715,3 +10715,55 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     RULED: it merges that commit into its tip plainly, pushes, and goes on to merge 36. No forced push.
   - 6. THE METER rises faster with ten seats. The owner's line stands as N-113 point 1 (a) words it; from here a place
     is filled only with work that pushes unit by unit.
+
+- **N-135 FIRST SCREENS CURES 1 SEATED; THE LAST PLAIN SEAT'S CLOSE READ, ITS REGISTER SIGNED AND ITS SUCCESSOR
+  BRIEFED; MERGE 35 IN THE JOIN; THE PAIRING'S SEAM RULED (written 10:35 UTC on 2026-12-14).**
+  - 1. SEATED: FIRST SCREENS CURES 1, 10:34 UTC on 2026-12-14, `session_01FbPLbf5Fcm4sKFS7QH2myQ`, on the new lane
+    `lane/first-screens-cures-2026-12-14` at `00f72954dc9a6b5e1a3e31919796aa85172bc835` (the joined tree after merge
+    35, one merge after the tree the reader walked).
+  - 2. PLAIN LAST 1's CLOSE, `7f5cda600c181d44a3320a8e22914be812404313`, READ (its STATE whole, the register row by
+    row).
+    - (a) UNIT 3, THE REFERENCE'S SHUT DOORS: STANDS. Eighty operations (the Realm's sixty-four, custom content's
+      fifteen, shared maps' one) leave the Operations tab, its counts, the A to Z, the search and the About page's
+      count, and come back with each door by one list beside the doors' record; red first, one plant; the sitemap made
+      again by its own command lists eighty addresses fewer, each one of those operations.
+    - (b) UNIT 4, THE PILLS: the nine read, none moves; one case more holds every pill to two sentences. A LIMIT,
+      named by the seat: one pill handed inside a head whose earlier attribute holds a closing mark is not counted by
+      the scan; its words are held by the per-entry arm.
+    - (c) UNIT 6, THE GUARD OF THE APP'S OWN VOICE: STANDS. One new walker over the copy and the components, five
+      rules, each drawn from rows the plain lanes changed (the machinery's names, a forecast of a wait, the app's
+      "we", the old verb for making a settlement, the retired second words), each red by a plant; twelve lines cured.
+    - (d) THE REGISTER'S FIRST ROWS ARE SIGNED BY THE CHAIR: twenty-nine rows, thirty lines, read one by one: the
+      Guide's and its voiced header's six (owed: they leave with the Guide's rewrite); selling's home, five (four
+      lines of the pricing page left to the owner; the landing's one, which leaves by point 3 (c)); four promises of
+      data or money; four sentences of the sign-in; the research setting's three; three of the shut doors; the welcome
+      card's two; one on what a share copies (not touched until the veil's proofs stand); one of the About page's
+      comparison; one only staff read. NO SEAT ADDS A ROW WITHOUT THE CHAIR'S WORD; THE CEILINGS ONLY FALL.
+    - (e) THE STOP ON THE HELPS, RULED: the stored markup baseline that pins the six helps of the page that makes a
+      settlement is TAKEN ONCE, SIGNED BY THE CHAIR, by its own command: the taken file differs from the old in the
+      six helps' titles and texts and in nothing else; one other moved line is a stop.
+    - (f) NOT BUILT, owed to its successor: the Guide's own rewrite.
+  - 3. BRIEFED: PLAIN LAST 2 (`prompts/START-PLAIN-LAST-2.txt`), the successor by pointer on
+    `lane/plain-last-2026-12-14`, under the guard: (a) the helps, each read against its control, in the seat's draft
+    with four wordings of the chair's (the smallest size reads "Thorpe"; the tradition's help in one sentence; no raw
+    key; "Yes" and "No" as the control offers them); (b) the words the first screens' reader found (N-134 point 2 (d),
+    (e), (g), (h)); (c) the landing's sentence that names "the engine" names "the simulator" (N-106 point 4) and its
+    row leaves the register; (d) the Guide's own rewrite, pushed by sections. It is seated once this entry stands, in
+    the tenth place.
+  - 4. THE JOIN: MERGE 35 PUSHED by FIFTH JOIN 8, the joined tree at `00f72954dc9a6b5e1a3e31919796aa85172bc835` (the
+    voices' lane at `344a6acd544c3a0737479943f5637ddd32614443`: the lean, the likes and dislikes, the bonds and the
+    whisper as PEOPLE VOICES 5 and 6 closed them): no conflict; the two generated files equal to what their generators
+    make; the edge guard green, no edge added; the callers' scan cured; thirteen red cases in eight files, every one
+    the first parent's. Merge 36 (the cures' lane) is next.
+  - 5. THE PAIRING: NAMES PAIR 2's BATCH 2 at `453ffd69b` (the short sha its message gives): WITH A NAME, THE OWN
+    TITLE: the house row that names the leader and a keeper on a tie's card; red first, one plant a caller; the
+    guarantee's test grew with the house row (N-133 point 5). Three files of the core's closure keep today's word,
+    since the door there reddens the edge guard. A SEAM THE SEAT NAMED, RULED: batch 2 made the house row name the
+    holder by the culture's word while the seat row beside it keeps the stored word. ONE OFFICE HAS ONE WORD ON ONE
+    PAGE: the seat row and its keeper sentence take the office already in its face from a caller outside the closure
+    (the move made for the card's power line), built next, before another surface is wired; the guarantee's test grows
+    with it.
+  - 6. THE HOUSES' NAMES' SECOND LANE: NAMES ROWS B 1 pushed the Germanic-inspired culture (`2001be6ded`, the short
+    sha its message gives): twenty rows, sixty-one twins, nine role words; over 192 births lines move only in towns of
+    that culture. Two lines more wait, signed by the seat, since they name fighters of the arena with no ruled twin.
+    The Slavic-inspired is next.

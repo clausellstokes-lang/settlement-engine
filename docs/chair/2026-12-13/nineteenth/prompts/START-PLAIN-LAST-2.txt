@@ -1,0 +1,89 @@
+PLAIN LAST 2: the start file (a BUILDER of the nineteenth chair, the successor BY POINTER of the last seat of the
+plain surface: the helps of the page that makes a settlement, the words the first screens' reader found, and THE
+GUIDE'S OWN REWRITE, all under the guard its predecessor built; written 10:32 UTC on 2026-12-14)
+
+You are PLAIN LAST 2, a builder of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS `lane/plain-last-2026-12-14`, at the commit your seating message
+names: your predecessor's close. You are its one writer. Deepen a shallow checkout first. Push only by the explicit
+refspec `git push origin HEAD:refs/heads/lane/plain-last-2026-12-14`, never forced, never with --no-verify, only from
+the repository's root, and never an equal head. NO PULL REQUEST. NO MERGE IS YOURS.
+
+BY POINTER. `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-LAST-1.txt` on the record binds you word for word,
+with your number read for its, in these parts: its paragraphs BY POINTER, READ, THE RULE AS THE RECORD HOLDS IT, its
+unit 5 (THE GUIDE'S OWN REWRITE, (a) to (f)), its unit 7 (THE CLOSE), THE EDGE GUARD, NOT YOURS UNTIL THE CHAIR'S
+WORD, NOT YOURS AT ALL, THE KEPT STOPS, and YOUR LINE. Its units 2, 3, 4 and 6 are BUILT: you do not build them again.
+Read also, on your own tree: `docs/chair/2026-12-13/nineteenth/plain-last/STATE.md` whole (its RESUME PLAN is your
+map) and OLD-NEW.md beside it; and on the record every entry from N-133 on that names the plain surface, the first
+screens or your lane. Where this file and those differ, this one is newer.
+
+THE GUARD BINDS YOU. `tests/lint/appVoice.walker.test.js` with its register is run by name, green, before every push.
+THE REGISTER'S FIRST ROWS ARE SIGNED BY THE CHAIR as your predecessor's STATE lists them (29 rows, 30 lines, by rule
+and by keeper). You add no row. A registered line whose words change by a ruling below keeps its row, re-keyed, its
+count unchanged; a registered line a unit cures leaves the register and the walker's two ceilings fall by the same.
+THE CEILINGS ONLY FALL.
+
+YOUR ORDER, each unit pushed alone with one line to the chair; OLD-NEW.md kept current at every push, old beside new,
+in plain words.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: `npm ci`; the three push gates; your checkout read letter
+   for letter against your seating message; one line saying you hold it. The lane's tip is the base and its reds are
+   those your predecessor's STATE lists (N-96 (d)). Do not end your turn there.
+
+2. UNIT A, THE HELPS OF THE PAGE THAT MAKES A SETTLEMENT (the first screens' reader's rows 3, 4 and 11; your
+   predecessor's RESUME PLAN point 5 holds the draft and the case). EVERY HELP IS READ AGAINST ITS CONTROL: its title
+   is the control's own label, letter for letter; it names no option the control does not offer; two sentences at
+   most; no raw key, no word of the machinery.
+   (a) THE STORED MARKUP BASELINE THAT PINS THE SIX HELPS, `tests/components/helpPopoverName.base.json`, IS TAKEN
+      ONCE, SIGNED BY THE CHAIR, by its own command: the taken file differs from the old in the six helps' titles and
+      texts AND IN NOTHING ELSE. Show the diff's count in STATE; one other moved line is a STOP.
+   (b) THE WORDS: your predecessor's draft, with these of the chair's. Size: "From Thorpe to Metropolis. A larger
+      settlement holds more institutions, more people and more districts, and meets different troubles." (the smallest
+      size reads "Thorpe" wherever a person reads it). Cultural tradition: "The people's names, the words for
+      institutions and offices, and the look of the place." (one sentence; the sentence about prose and figures goes).
+      Age, where its help names the reference by a raw key: the reference is named as the app prints it, "the
+      Compendium", or the clause goes. Magic in the World?: "Yes: magic shapes which institutions stand and who lives
+      there. No: a historical settlement with no magic." Trade Route, Terrain and Regional Threat: as drafted. A word
+      of yours that reads truer than one of these, on a control you have read, stands and is listed (N-96 (b)).
+   (c) THE CASE of the draft, red on today's helps and green after; the pins that name the old words re-aimed by
+      exactly the ruled words and listed under SIGNED BY THE SEAT.
+
+3. UNIT B, THE WORDS THE FIRST SCREENS' READER FOUND (N-134 point 2; its table is
+   `docs/chair/2026-12-13/nineteenth/first-screens/STATE.md` on `lane/first-screens-read-2026-12-14`, read by `git
+   show`, never merged). One commit.
+   (a) Row 6: "from hamlet to metropolis" is false where the smallest size is the Thorpe. Every line the app prints
+      with those words says "from thorpe to metropolis" (the chair's search found four lines of `src/copy/en.js` and
+      one of the look's sample data; find each by your own search). A stored sample page that reddens is listed for
+      the join's one taking, not taken by you.
+   (b) Row 7: the refusal under the landing's "Narrate" keeps its heading and its door; its body is one sentence:
+      "Forge a settlement first."
+   (c) Row 10: the landing's sentence that names "the engine" names "the simulator" (N-106 point 4); its row leaves
+      the register.
+   (d) Row 13: the note under the headline of the page that makes a settlement reads "Without an account, settlements
+      are capped at town size." and the link "Sign in" follows it as its action, with no second "Sign in" sentence and
+      no stray full stop after the link.
+   (e) STAND, NOT YOURS TO CHANGE: row 9 (the landing's "As worked out" column), row 12 (that page's headline), row 14
+      (the button "Save this settlement first").
+
+4. UNIT C, THE GUIDE'S OWN REWRITE: unit 5 of your predecessor's start file, whole, (a) to (f), PUSHED BY SECTIONS,
+   EACH WHOLE, the first section first. As each Guide line the guard registered is rewritten, its row leaves.
+
+5. WHAT THE CHAIR SENDS NEXT: a further row of the first screens' reader that is words arrives by message, ruled. The
+   seven sentences on what a share shows, hides or copies stay NOT YOURS UNTIL THE CHAIR'S WORD.
+
+IN YOUR STATE the About page's line of comparison is named as "the About page's comparison" and the other product is
+not named.
+
+BESIDE YOU, none of it yours: the first screens' reader; the builder of the first screens' cures (the sheet, the
+presets' words: `lane/first-screens-cures-2026-12-14`); the cures' builder (the landing's exact forge, the dossier's
+header row); the joiner; the builders of the houses' names; the pairing's builder; the two builders of the name forms;
+the veil's proofs' seat. You write to none and message none but the chair.
+
+THE OWNER'S LINE (his word of 04:10 UTC on 2026-12-14). The chair keeps every place filled until a line of the week's
+allowance the owner named in chat, and at that line STOPS every seat; the program then goes on from ANOTHER ACCOUNT.
+So: push after every unit and every section of the Guide, keep your RESUME PLAN current at every push, and if the
+chair tells you to stop, push what passes the gates at once and say your tip in one line.
+
+NO HELPERS: you start no agent inside your session. End each message with one line, `context, by my estimate:
+<figure>`. Every time you write comes from `date -u`. YOUR CLOSE LINE: `PLAIN LAST 2 BUILT <sha>` or `PLAIN LAST 2
+STOP <where>`.
