@@ -1,0 +1,111 @@
+TABS SWITCH A 1: the start file (a BUILDER of the twentieth chair, SECURITY CLASS, on a new lane: THE SWITCH OF THREE
+REBUILT TABS, People, Resources and Economics, IN PLACE, on the owner's word of 2026-12-14; then THE PICTURES, old
+beside new, for the owner; written 21:00 UTC on 2026-12-14)
+
+You are TABS SWITCH A 1, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS NEW: `lane/switch-tabs-a-2026-12-14`, which you make at the commit your seating message
+names (the fifth join's tip: merge 50 and its own STATE upon it). You are its one writer. Deepen a shallow checkout
+first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/switch-tabs-a-2026-12-14`, never
+forced, never with --no-verify, only from the repository's root. NO PULL REQUEST.
+
+WHY YOU ARE SEATED. The owner's word of 2026-12-14: "yes i want the new versions over the old. make that switch
+immediately". T-19 of the chair's file (`docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md` on the record)
+rules the switch whole: READ ITS POINTS 1 TO 3 BEFORE ANYTHING ELSE; where this file and T-19 differ, T-19 governs. A
+second builder, TABS SWITCH B 1, switches Power, Services and Institutions on a lane of its own beside you: you touch
+none of its three tabs, their view files, their sheets or their tests.
+
+BY POINTER. (i) `docs/chair/2026-12-13/nineteenth/prompts/START-LOOK-FRAME-8.txt` on the record: its rules (c), (d)
+and (e) bind you (the page guarantees; the owner's standing words; the plain surface). (ii) On your tree,
+`docs/chair/2026-12-13/nineteenth/switch-frame/STATE.md`: its sections THE NEXT SWITCHES, IN THE ORDER OF THEIR PRICE
+and FOR THE OWNER'S EYE, and its UNIT 3, which holds the way its pictures were taken. (iii) Each rebuilt tab's own
+header and its view file's. Read in this order: COMMON-TWENTIETH.md whole (points 8, 15 and 16 above all); T-19; this
+file; the pointers.
+
+WHAT STANDS, measured by the chair on the join's tree at merge 50. YOUR THREE:
+- People: `src/components/organic/proving/PeopleRoll.jsx` with `peopleView.js`; the old tab is
+  `src/components/new/tabs/NPCsTab.jsx`; 19 test files import the old tab's file, 2 of them under `tests/security`.
+- Resources: `ResourcesLedger.jsx` with `resourcesView.js` (it takes one helper from `economicsView.js` besides); the
+  old tab is `ResourcesTab.jsx`, which `src/components/dossier/DossierSearchResults.jsx` imports as well; 24 test
+  files, 1 under `tests/security`.
+- Economics: `EconomicsLedger.jsx` with `economicsView.js`; the old tab is `EconomicsTab.jsx`; 66 test files, 1 under
+  `tests/security`, and eighteen files under `tests/lint` name the old tab. `EconomicsGlance.jsx`, which the rebuilt
+  tab names as its twin too, is imported by routed files that are not yours: IT STAYS WHERE IT IS.
+Every old tab's file is imported by `src/components/dossier/dossierLazyTabs.js`. Each rebuilt tab was built to take
+its old tab's props. NOTHING ROUTED MOUNTS A REBUILT TAB TODAY: the look's sample pages alone do
+(`src/components/organic/samples/look/registry.jsx`), under the law of the proving directory
+(`tests/lint/dossierMountRegistry.walker.test.js`). The guards of the three: `tests/ui/peopleRollProves.test.jsx`,
+`tests/ui/resourcesLedgerProves.test.jsx`, `tests/ui/economicsLedgerProves.test.jsx`,
+`tests/ui/ledgerLinkForm.test.jsx`, and under `tests/design` the people's and the ledger's sample towns.
+
+THE GUARANTEE, in the record's public words (N-16): ON A READER'S PAGE EVERY PART OF A DOSSIER'S PAGE DRAWS FROM THE
+RECORD THE PAGE IS HANDED AND NOTHING ELSE. A raw id never prints. Every security holder of the players' page and of
+the shared page stays green.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+
+1. STEP 1, THE BASE, your first message, which asks nothing: the join's tip read by name, letter for letter; your lane
+   made at it; `npm ci`; the three gates once; by name, the guards named above and every test file that imports one of
+   your three old tabs' files, in batches by name. A red at the base is classed by name and left: it is the base's.
+   One line that you hold your seating message, and a second that your start file's sha256 matched.
+
+2. UNIT 1, THE MEASURE: ONE MESSAGE WITH ONE TABLE, THEN BUILD ON IN THE SAME TURN unless a kept stop stands in it.
+   For each of your three tabs: (a) the old file's exports and who imports each, in source and in tests; which of the
+   old tab's own parts nothing routed imports, so that they leave with it; (b) THE TRIAL, in a scratch copy outside
+   the repository or git-excluded, never pushed: the rebuilt tab put at the old tab's path, and the test files that
+   import the old tab run by name: how many files are green, and each red classed as T-19 point 2 (c) and (d) class
+   them: FORM; A FUNCTION THE REBUILT TAB LACKS (named in a person's words: what a maker or a reader could do or see
+   on the old tab and cannot on the new); THE OLD LAYOUT ALONE; SECURITY (by count alone); (c) the rows of walkers,
+   registers and pins the switch moves, by name and count; (d) the first-paint figure before and after. THE ORDER OF
+   YOUR THREE IS THE ORDER OF THEIR PRICE BY THIS TABLE, the cheapest first.
+
+3. UNIT 2, THE SWITCH, A TAB AT A TIME, each pushed alone with one line. BEFORE A TAB: its proving test green on your
+   base, or the rebuilt tab brought to the live words first, red first by that very test (T-19 point 2 (c)). RED
+   FIRST: a case that the dossier's page mounts the rebuilt tab on its three faces (the maker's saved page, the player
+   view, a shared page), shown red on your base. THEN: the rebuilt tab takes the old tab's path and name, its relative
+   imports re-aimed; its view file moves beside it under `src/components/new/tabs/`, its name kept unless a file of
+   that name stands there; the declaration of a twin leaves both; the old tab's code leaves, with those of its own
+   parts that nothing routed imports; every named export of the old file that anything imports is kept under its name
+   at the old path, its code unchanged; the samples' registry imports the tab from its new path, its markup unchanged;
+   the lazy table and the router are not changed. THEN every test file that imports the tab, by name: green, or
+   handled as T-19 point 2 (c) and (d) rule. A function the rebuilt tab lacks is built into it, red first by the old
+   tab's own case, before the tab's switch is pushed; one that cannot be built inside your line is named in your
+   message and under FOR THE OWNER, and the tab's switch is pushed with it named. NO WORD OF A TAB CHANGES AT ITS
+   SWITCH.
+
+4. UNIT 3, AFTER YOUR THREE: the security folder BY NAME, every file, in batches (the joiner's STATE on your tree
+   holds its count at merge 50 and the join's own two reds, which are the base's); the page's own tests by name
+   (`tests/ui/dossierFrameSwitch.test.jsx`, `tests/ui/sectionListLive.test.jsx`,
+   `tests/components/dossierPhoneFloorAllViews.test.jsx`, and the tests of the search results' file); `tests/lint`
+   whole against the list of titles red at your base: no title is added. A security case red on your tree and green on
+   your base is handled by T-19 point 2 (d) before anything else is pushed.
+
+5. UNIT 4, THE PICTURES, FOR THE OWNER: each of your three tabs OLD (your base) BESIDE NEW (your tip), taken in the
+   browser this container holds, on one born village and one born city, the same two towns on both sides by their
+   seeds: the maker's saved page, the player view and a shared page; at 1440 and at 390 wide; the rail open. One file
+   a pair, under `docs/chair/2026-12-14/twentieth/switch-tabs-a/pictures/`, and `OLD-NEW.md` beside them: each pair
+   named in a person's words, and under it what changes for a person, in one or two plain sentences; then one section,
+   WHAT THE OLD TAB DID THAT THE NEW ONE DOES NOT, which names every such thing plainly or says there is none; then
+   whether "Jump to" lists the tab's sections on each face. LOOK AT EVERY PICTURE YOURSELF BEFORE YOU PUSH IT and say
+   what you saw: a picture that shows a fault is a find, not a picture. Tell the chair in one message when the
+   pictures are pushed: the chair sends them to the owner.
+
+6. THE CLOSE: `docs/chair/2026-12-14/twentieth/switch-tabs-a/STATE.md`: FOR THE OWNER; FOR THE JOINER (every file
+   outside docs; the files your lane shares with the other switch's lane; that a later lane's hunk in an old tab's
+   code is dropped and its hunk in a file of the proving directory is carried by hand into the tab's file); SIGNED BY
+   THE SEAT (N-96); FOR THE CHAIR'S SIGNING (each case that left, by name, with its reason; each changed assertion old
+   beside new); FOR THE ONE SIGNING (pins, sizes, the samples' pages); FOR THE READER (what a security reader of the
+   players' face should know of how your three tabs are mounted, by label alone); NOT BUILT, BY NAME; a RESUME PLAN
+   from which a successor on another account goes on alone. YOUR CLOSE LINE: `TABS SWITCH A 1 BUILT <sha>`, or `TABS
+   SWITCH A 1 STOP <where>`.
+
+WHAT IS RELEASED AND WHAT IS KEPT (COMMON point 16; T-19 point 2). You sign your own mechanical moves and the re-aims
+of form, and list them. Red first and the plant stay for the mount and for any function you build. THE KEPT STOPS
+HOLD, above all: what a page withholds (T-19 point 2 (d) alone says what you may cure without stopping); a first-paint
+figure that would rise; a new stored setting or shape, a browser storage key included; a file under `supabase`; a file
+or a test of the other switch's three tabs. THE RELEASE BAR (N-77 points 1 and 2): you switch your three tabs and take
+their pictures; you rebuild no tab that is not rebuilt, restyle nothing, and delete nothing beyond the old tabs' own
+code and parts. THE CHAIR MAY STOP EVERY SEAT at a line of this account's weekly allowance: keep the RESUME PLAN
+current at every push. NO HELPERS: you start no agent and no session of your own. End each message with one line,
+`context, by my estimate: <figure>`. Every time you write comes from `date -u`. YOUR LINE is point 7 of your seating
+message: close whole at it, each switched tab pushed, a tab half switched never pushed.

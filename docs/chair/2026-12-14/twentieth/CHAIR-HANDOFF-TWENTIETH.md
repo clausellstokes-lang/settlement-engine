@@ -1403,3 +1403,83 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     (`prompts/START-JOIN-CURES-13.txt`). TEN ARE TO RUN THEN, AND THE NEXT ENTRY SAYS HOW MANY DID: SERVER-VEIL 35,
     PLAYERS GAIN BUILD 4, RUMORS REDESIGN 4, VEIL LENS MEASURE 2 and NAMES PAIR 6 (security); FIFTH JOIN 10 and JOIN
     CURES 13 (the join); NAME FORMS C 5, NAME FORMS MEET 2 and NAMES ROWS B 5 (the name forms and the houses' names).
+- **T-19 THE OWNER'S WORD ON THE REBUILT TABS: ALL SIX ARE SWITCHED ON, AT ONCE; THE SWITCH'S FORM RULED AND TWO
+  BUILDERS BRIEFED; TWO CLOSES AND THE COUNT (written 21:00 UTC on 2026-12-14).**
+  - 1. THE OWNER'S WORD, given in chat between 20:47 and 20:51 UTC on 2026-12-14, after the chair told him that the
+    new frame is in the release tree and that the six rebuilt tabs are built and mounted by nothing that ships: "yes i
+    want the new versions over the old. make that switch immediately". N-145 point 9 said that each tab's own switch
+    waited on his word: THAT WORD IS NOW GIVEN, FOR ALL SIX (People, Resources, Economics, Power, Services,
+    Institutions). The chair takes it as naming every rebuilt tab that stands on the tree and nothing that is not
+    built.
+  - 2. THE SWITCH'S FORM, RULED (the chair's; shown to the owner old beside new).
+    - (a) IN PLACE. Each rebuilt tab takes its old tab's path and name under `src/components/new/tabs/`, and the old
+      tab's code leaves. The table of lazy tabs and the page's router do not change. MEASURED BY THE CHAIR on the
+      join's tree at merge 50: by tab (People, Resources, Economics, Power, Services, Institutions) 19, 24, 66, 33, 37
+      and 42 test files import the old tab's file, 14 of those imports under `tests/security`; in source nothing
+      imports an old tab's file but the lazy table, the search results' file and one view file. So every test of an
+      old tab reads the rebuilt tab at once and unedited, and what reddens is the true price.
+    - (b) THE PROVING DIRECTORY EMPTIES: each rebuilt tab's view file moves beside its tab, and the declaration of a
+      twin leaves both files. EVERY NAMED EXPORT OF AN OLD TAB'S FILE THAT ANYTHING IMPORTS IS KEPT UNDER ITS NAME AT
+      THE OLD PATH, its code unchanged. A part of an old tab that anything routed imports stays where it is. The rows
+      of walkers and registers that name a file of the proving directory are re-aimed by the builder as its own
+      mechanical move (COMMON point 16 (a)).
+    - (c) WHAT A RED IS, AND WHO SIGNS. FORM (the old markup's: a class, a test id, a head's shape, an order): the
+      case is re-aimed to the rebuilt tab's form with its guarantee unchanged, signed by the builder, listed old
+      beside new. A FUNCTION THE OLD TAB HAD AND THE REBUILT ONE LACKS (an action, an edit, a control, a link, a
+      state): THE REBUILT TAB GAINS IT, red first by the old tab's own case; one too large to build inside the
+      builder's line is named to the chair and to the owner and is hidden from neither. A CASE WHOSE WHOLE SUBJECT IS
+      THE OLD LAYOUT, with nothing of it true of the rebuilt tab by design, leaves with the old file in a commit of
+      its own, named FOR THE CHAIR'S SIGNING with its reason. THE PROVING TESTS MUST BE GREEN ON THE BASE BEFORE A TAB
+      IS SWITCHED (they hold that the rebuilt tab prints the old tab's words): where one is red, the rebuilt tab is
+      brought to the live words first. AT THE SWITCH THEIR COMPARING ARMS LEAVE WITH THE OLD TAB: the old tab's own
+      tests hold the rebuilt tab from then on; an arm that reads the rebuilt tab alone stays.
+    - (d) SECURITY. A file under `tests/security`, and any case of what a reader's page shows or withholds, IS NEVER
+      RE-AIMED IN WHAT IT ASSERTS AND NEVER LEAVES. Where one is green on the old tab and red on the rebuilt one, the
+      rebuilt tab is cured by carrying the old tab's own cure into it, that case its red first arm, and the builder
+      tells the chair by message alone, a row's label and its word. A red that the old tab's own cure does not cure is
+      a STOP BY MESSAGE ALONE. N-141 point 1 (b) holds at the join.
+    - (e) SIZES. A pin of a tab's own file or of its own lazy chunk that the switch itself moves is taken again by the
+      builder at the measured figure and listed old beside new: SIGNED HERE IN ADVANCE, for these six tabs' files
+      alone. A FIRST-PAINT FIGURE THAT WOULD RISE IS A STOP, with the bytes. The look's sample pages are not minted by
+      a builder: what the switch moves of them is listed for the one signing.
+    - (f) CONDITION (5) (the earlier chairs': a security reader reads the players' face before a switch is live)
+      STANDS, AND IS HELD AT THE RELEASE. The people's rebuilt tab was read by such a reader (N-16); the other five
+      were not. A reader is seated on the switched tree as a place frees. OLD: the frame's lane was read before it was
+      named to the joiner. NEW, for the tabs, by the owner's word "immediately": the two lanes are named to the joiner
+      at their close, and THE ONE SIGNING DOES NOT COME BEFORE THE READER'S ROWS ARE RULED AND ITS FINDS CURED. The
+      joined tree is live for no one before the owner's own checklist is done.
+    - (g) THE OWNER'S STANDING WORDS ON THE LOOK STAND (the frame's start file, its rules (c) to (e)): the page
+      guarantees; the floating scroll buttons stay; no icon that is not a logo; the paper keeps its colour; the card
+      of next steps stays a small floating card; the plain surface. NO WORD OF A TAB CHANGES AT ITS SWITCH.
+  - 3. TWO BUILDERS, on two new lanes made at the join's tip `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328` (merge 50 and
+    its own STATE upon it), so that the six are switched side by side. TABS SWITCH A 1
+    (`prompts/START-TABS-SWITCH-A-1.txt`; `lane/switch-tabs-a-2026-12-14`): People, Resources, Economics. TABS SWITCH
+    B 1 (`prompts/START-TABS-SWITCH-B-1.txt`; `lane/switch-tabs-b-2026-12-14`): Power, Services, Institutions. Each:
+    the base; the measure (one table, then it builds on); the switch, a tab at a time, the cheapest first, each pushed
+    alone; the security folder by name and the page's own tests; the pictures for the owner, old beside new, with a
+    plain list of anything the old tab did that the rebuilt one does not; the close. FOR THE JOINER: the two lanes
+    meet in the samples' registry and in the guards that name both families of tabs (both kept); and after the switch
+    a later lane's hunk in an old tab's code is dropped, while its hunk in a file of the proving directory is carried
+    by hand into the tab's file.
+  - 4. TWO CLOSES, each lane's tip read by name.
+    - (a) FIFTH JOIN 10 MERGED: merge 50 (the print's lane at `5b19d42c9cfb2411ea49ef2ea9e8b9cc539ad38b`), no
+      conflict; the security folder by name green but the join's own two; N-141 point 1 (b) held. It closed at its
+      line, and the join stands at `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328`. HELD FOR THE ONE SIGNING by its
+      account: the thirteen frame pages, the estate's count, the frame lane's re-aims. FIFTH JOIN 11 is seated when a
+      lane is ready to be named.
+    - (b) NAMES PAIR 6 BUILT at `8d2486b5b472362171dafa8b3cd2c5a9f204ae6b`: batch 7b pushed (a person's search text
+      holds the pair; the guarantee's case grew red first, with its plant) and unit 6 measured (over 264 births no two
+      cards of different stored offices in one town's dossier print one word where a culture's word enters; no guard
+      built, the release bar). ITS UNITS 5 AND 7 WERE NOT BEGUN and are its successor's; unit 6 runs again after unit
+      5. The chair's read of batch 7b is owed.
+  - 5. NAMES ROWS B 5 pushed the Mesoamerican-inspired twins at `b28be1307036e455229d2a2959e83185c9a8e556` and holds
+    three rows waiting, none built: the porters' hall; the Steppe-inspired graveyard's smaller rung; and the
+    Steppe-inspired parish burial grounds, where a case of the door's guarantee reddened (a kept stop, its particulars
+    in no file). THE THREE ARE RULED IN THE NEXT ENTRY; the builder builds the rest meanwhile.
+  - 6. THE COUNT. T-18 point 8 said ten were to run: TEN RAN at 20:38 UTC. With the two closes of point 4 EIGHT ran.
+    WITH THE TWO SEATINGS OF POINT 3 TEN ARE TO RUN, AND THE NEXT ENTRY SAYS HOW MANY DID: SERVER-VEIL 35, PLAYERS
+    GAIN BUILD 4, RUMORS REDESIGN 4, VEIL LENS MEASURE 2, TABS SWITCH A 1 and TABS SWITCH B 1 (security); JOIN CURES
+    13; NAME FORMS C 5, NAME FORMS MEET 2 and NAMES ROWS B 5. WAITING FOR A PLACE, in this order: the reader of point
+    2 (f); FIFTH JOIN 11; a builder of the first screen (the frame's empty margin where there is no list, the card of
+    next steps where it covers the page's words, a visible way past the forging screen), each shown to the owner old
+    beside new; NAMES PAIR 7.

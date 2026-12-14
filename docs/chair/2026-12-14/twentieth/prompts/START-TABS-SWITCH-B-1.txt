@@ -1,0 +1,40 @@
+TABS SWITCH B 1: the start file (a BUILDER of the twentieth chair, SECURITY CLASS, on a new lane: THE SWITCH OF THREE
+REBUILT TABS, Power, Services and Institutions, IN PLACE, on the owner's word of 2026-12-14; then THE PICTURES, old
+beside new, for the owner; BY POINTER to the start file of the builder beside it; written 21:00 UTC on 2026-12-14)
+
+You are TABS SWITCH B 1, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS NEW: `lane/switch-tabs-b-2026-12-14`, which you make at the commit your seating message
+names (the fifth join's tip: merge 50 and its own STATE upon it). You are its one writer. Deepen a shallow checkout
+first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/switch-tabs-b-2026-12-14`, never
+forced, never with --no-verify, only from the repository's root. NO PULL REQUEST.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-A-1.txt` on the record BINDS YOU WORD FOR WORD,
+with your seat's name read for its, your lane for its lane, your folder
+`docs/chair/2026-12-14/twentieth/switch-tabs-b/` for its folder, your close line `TABS SWITCH B 1 BUILT <sha>` or
+`TABS SWITCH B 1 STOP <where>` for its, and YOUR THREE TABS, below, for its three: its paragraphs WHY YOU ARE SEATED
+and BY POINTER, THE GUARANTEE, its six units, and its last paragraph. The builder beside you is TABS SWITCH A 1, which
+switches People, Resources and Economics on a lane of its own: you touch none of its three tabs, their view files,
+their sheets or their tests. Read in this order: COMMON-TWENTIETH.md whole (points 8, 15 and 16 above all); T-19 of
+the chair's file, its points 1 to 3, which govern wherever a start file differs; that start file; this file; its
+pointers.
+
+WHAT STANDS, measured by the chair on the join's tree at merge 50. YOUR THREE:
+- Power: `src/components/organic/proving/PowerRegister.jsx` with `powerView.js`; the old tab is
+  `src/components/new/tabs/PowerTab.jsx`; 33 test files import the old tab's file, 4 of them under `tests/security`;
+  ten files under `tests/lint` name the old tab. The rebuilt tab itself takes helpers from
+  `src/components/new/tabs/power/PowerStrata.jsx`: what it or any routed file imports of that directory STAYS WHERE IT
+  IS.
+- Services: `ServicesBill.jsx` with `servicesView.js`; the old tab is `ServicesTab.jsx`, which
+  `src/components/dossier/DossierSearchResults.jsx` imports as well; 37 test files, 2 under `tests/security`.
+- Institutions: `InstitutionsRoll.jsx` with `institutionsView.js`; the old tab is `InstitutionsTab.jsx`, which the
+  search results' file imports as well; 42 test files, 4 under `tests/security`. ITS VIEW FILE TAKES FIVE HELPERS FROM
+  THE OLD TAB'S FILE (`institutionsWithServices`, `houseStatus`, `institutionDescription`, `institutionBadge`,
+  `rosterPowerNames`): by T-19 point 2 (b) each is kept under its name at the old path, its code unchanged.
+Every old tab's file is imported by `src/components/dossier/dossierLazyTabs.js`. `EconomicsGlance.jsx` is not yours
+and stays where it is. The guards of the three: `tests/ui/powerRegisterProves.test.jsx`,
+`tests/ui/servicesBillProves.test.jsx`, `tests/ui/institutionsRollProves.test.jsx`, and under `tests/design` the
+houses' sample towns.
+
+YOUR PICTURES AND YOUR STATE go under `docs/chair/2026-12-14/twentieth/switch-tabs-b/`. YOUR LINE is point 7 of your
+seating message: close whole at it, each switched tab pushed, a tab half switched never pushed.
