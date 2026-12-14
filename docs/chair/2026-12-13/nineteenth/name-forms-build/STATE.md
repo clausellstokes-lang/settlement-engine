@@ -919,19 +919,55 @@ reader of a name's parts (`data/people/nameParts.js :: readNameParts`) for the s
 aside, in place of cutting the string; one line, and a name of today's shape reads as before. The woman's "-in" and the
 father's form are kin's (unit 6), not this cure's. Nothing of what a page withholds was found.
 
+## UNIT 4, THE THREE ROWS OF N-57 POINT 4 (a)
+
+- (1) A1's control digest: WAITS for the join's one signing, untouched.
+- (2) `bar3PeopleTies` KEEP, RE-PICKED BY ITS OWN PREDICATE (`4321a3a20`): r2r-town-20 is the lowest r2r-town of 0 to 199
+  whose mentor tie prints the trade line on a pair whose trades are known and shared (`npcData.js :: pairTradeKnown`,
+  `pairSharesTrade`; both cards of the military category), found by a probe over the test's own birth; the
+  steppe-inspired town is not pinned to step round the forms, it is the predicate's lowest. The file: 3 of 12 red to 2 of
+  12, the two the lane's first base's own (r2r-hamlet-10, r2r-hamlet-3).
+- (3) dp-thorp-109's three files: NOT BUILT, the seat's line (below). Its size, measured: the fixture person is pinned by
+  name in about twenty cases (`personRenameReachesSentences` 2 cases, `personRenameAiCopy` 1, `personRenameAiCopyHomes`
+  15), each by "Gregor Weber", its later mention "Weber", another man's second part "Schneider" and the generator's
+  sentence "...'s seal ...; Weber needs ...". NAME FORMS BUILD 5 found no dp-thorp of 0 to 299 holding the shape.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/generators/bar3PeopleTies.test.js` KEEP | `r2r-town-34`, "Hildegard Goldstein took Norbert Meyer in as an apprentice and taught them the trade" | `r2r-town-20`, "Maghan Urgench took Toghan Tayichi'ud in as an apprentice and taught them the trade" | N-57 point 4 (a) (2): the pick made again by the test's own predicate; the assertion as it was |
+
+## THE CLOSE (NAME FORMS BUILD 6)
+
+CLOSED AT ITS LINE at 07:23 UTC, by its own estimate of about 255,000 against its line of 300,000, after unit 4 (2): row
+(3) whole (a seed found by the files' own rule across the dp- family, then some twenty pinned names re-aimed in three
+files and the two rename bars run, about ten minutes each) would cross it. Pushed: unit 2 (`2a5a7ad5e`, STATE
+`d93894135`), unit 3's measure (`e329d2257`, a STOP by message), A5's re-aim as the chair signed it (`b9b161565`), unit
+4 (2) (`4321a3a20`) and this STATE. The record read at `a91ad4864` before the close (N-121 the newest): no entry rules
+unit 3 yet.
+
 ## RESUME PLAN (NAME FORMS BUILD 6's, current: a successor starts here alone)
 
-The lane holds the join at merge 24 (`2aeec9fa90fa`, merged once in `2a5a7ad5e`); it does not follow the join after. Read
-COMMON, your start file, this STATE whole, N-117, N-119 and every newer entry naming this lane. Scratch is lost: remake
-a clean base worktree and the births tool (NAME FORMS BUILD 5's STEP 1; `--extra` for the 360). THE NAMED FILES are the
-46 and `tests/security/doorFormsWithheld.test.js`; at this tip 17 red, as unit 2 above lists them.
-1. UNIT 3, MEASURED AND SENT (above): THE CHAIR'S WORD ON IT FIRST, read on the record. Its measure, for a successor: what the
-   town's people say (`src/domain/voices`), their bonds and roots (`voices/bonds.js`, `voices/roots.js ::
-   familyNameOf`, read by `voices/personGrounds.js`'s kin), the rumors and the maker's fold (`src/domain/rumors`), the
-   houses' door (`display/churchLinesElsewhere.js :: houseNameShownIn`). One table to the chair, HOLDS or DOES NOT HOLD
-   with the count over Germanic-inspired births, the join's tip beside this tip.
-2. THE THREE ROWS of N-57 point 4 (a): (1) waits; (2) `bar3PeopleTies` KEEP, the pick made again by the test's predicate;
-   (3) dp-thorp-109's three files, a birth that holds the shape, found by the files' own rule. Yours to sign under N-96.
+The lane holds the join at merge 24 (`2aeec9fa90fa`, merged once in `2a5a7ad5e`); it does not follow the join after.
+Read COMMON, your start file, this STATE whole, N-117, N-119, N-120 point 2 (b) and every newer entry naming this lane,
+THE CHAIR'S WORD ON UNIT 3 FIRST. Scratch is lost: remake a clean base worktree outside the repository (`git worktree
+add --detach`, `node_modules` linked) and, for births, a probe test run through a scratch vitest config whose `include`
+names the probe and whose `root` is the tree (the births as `tests/generators/people/nameSeatsByBirth.test.js` makes
+them). THE NAMED FILES are the 46 and `tests/security/doorFormsWithheld.test.js`; at this tip 16 red: unit 2's 17 less
+`bar3PeopleTies`' third (now 2 of 12). `nameHeldThroughAssembly` 1 of 7 (A1, the golden's). THE EDGE GUARD (N-120 point
+2 (b)): a push that changes an import under `src` runs `tests/architecture/engineCoreLazyEdge.test.js` by name first;
+three edges after merge 24 are the first page's builder's; a fourth is a STOP.
+1. UNIT 3, MEASURED AND SENT (above): build what the chair rules of it, if it gives this lane the cure. The cure proposed:
+   `voices/roots.js :: familyNameOf` asks `data/people/nameParts.js :: readNameParts` for the second part, the mark and
+   the number set aside; red first on a made name ("X Y the Younger" beside "Z W the Younger": no kin) with a plant.
+2. UNIT 4 (3), dp-thorp-109's three files (N-57 point 4 (a) (3)): THE PREMISE IS THE SHAPE: a man of two parts whose
+   later mention prints in a tie line ("...'s seal ...; <later> needs ...") beside another man of two parts, the files'
+   own rule (read `personRenameReachesSentences.test.js` near line 60 and 467 first for how dp-thorp-109 was found). Search
+   the dp- family (`birthConfig({ settType })`, seed `dp-<size>-<n>`) under the forms as built, no culture pinned; re-aim
+   each pinned name to the found birth in a commit of its own with a dated note, listed under SIGNED BY THE SEAT (N-96).
+   If no seed of the family holds the shape, a STOP with the counts searched.
 3. THE ROWS, ONE CULTURE A COMMIT: the Norse-, then the Latin-inspired, then the Celtic-, the Slavic- and the
-   Greek-inspired, as start file 6's unit 5 words them, drawn only from the entries `PEOPLES.tsv` (on
-   `lane/peoples-count-2026-12-14`) marks as that people's own.
+   Greek-inspired, as start file 6's unit 5 words them, each with its guarantee's cases red first, drawn only from the
+   entries `PEOPLES.tsv` (on `lane/peoples-count-2026-12-14`) marks as that people's own; ten people a tier old beside new
+   under WORDS A VISITOR WILL READ.
