@@ -3761,14 +3761,51 @@ this unit's.
 SIGNED BY THE SEAT (N-96): `scripts/mutation-coverage-manifest.json`, eight register rows, old none, new one each, the cause:
 this lane's own proof files, as T-2 point 3 (a) rules.
 
+## ROW (2): THE MEASURE OF EVERY LABEL, BY MESSAGE ALONE (written 2026-12-14 17:12 UTC; CONFIRMED where a case ran)
+The list of record: this STATE and the chairs' entries, by label (N-145 point 4). Each case ran by name on the local chain
+(the gallery read, the import, the client twin) in a scratch test, git-excluded and deleted before this push; nothing of a case
+is in any file. The table (whether each still holds, what its cure would touch, whose it is, its size, and a proposal of
+batches so that the chain changes once) WAS SENT TO THE CHAIR BY MESSAGE at 17:15 UTC. Each label, one word:
+| label | word |
+| --- | --- |
+| THE FOLD'S REACH (217's header: what the fold does not reach) | STANDS |
+| LATER ROW (a): a shown power's own name that holds a hidden one | STANDS |
+| LATER ROW (b): the mask's substring reading of a common word | STANDS |
+| LATER ROW (c): LL-7 and LL-11 withholding a shown house's longer name (Q1) | STANDS (by the page's own head note; no case run) |
+| LATER ROW (d): B1 (iii), owner-side | NOT RUN |
+| FORMER's named limit (E-60 point 5 (c)) | STANDS |
+| FORMER's optional follow-up | STANDS |
+| R4 (e), (1), (2): errs toward hiding | STANDS (the standing arm, R4's block of `servedVeilWhole`, 9 of 9) |
+| R4 STALE's named limit | CLOSED BY MEASURE: withdrawn and cured (df1ea1b6b); R4's block of `servedVeilWhole` |
+| THE NUMBER'S TEXT, its range | CLOSED BY MEASURE: left 217's header by an earlier cure; `hiddenPowerAnyCase.pglite` |
+| THE FROZEN COPY's further limit (SERVER-VEIL 20) | NOT MEASURED: its particulars went by message only |
+| C17's default rows, part C (D6, F10, H12) | NOT MEASURED: as above |
+| D6's open part | NOT MEASURED: as above; the owner's (N-20 point 12 (c)) |
+| H5b: a person's id minted before the first kind's cure | STANDS |
+| N-84 point 1 (e), its two lines | NOT MEASURED: by message only |
+| S5's first named line (a form the substitution does not meet) | STANDS |
+| S5's second named line (two records share a served id) | NOT RUN |
+| S5's FIND 1 (a name in another spelling) | STANDS |
+| THE POWERS' WANTS: a town taken from a share lacks the field | STANDS |
+| THE REALM'S FEED | THE OWNER'S: held with the realm's door; not measured |
+| HELD WITH THE COPY'S WRITER | NOT MEASURED: by message only |
+| SERVER-VEIL 29's two lines and SERVER-VEIL 30's one line, by message | NOT MEASURED: by message only |
+| NOT GROWTH (a few roads' fixed cost, SERVER-VEIL 7) | STANDS: a cost, no withholding; `servedReadCost.pglite` green at the base |
+NOTHING IS CURED before the chair rules the batches (T-1 point 3 (c)).
+
 ## SERVER-VEIL 33: RESUME PLAN (written 2026-12-14 16:50 UTC)
 | row | word |
 | --- | --- |
 | (1) THE LANE AT THE JOIN'S TIP, THE BASE | DONE (65c98404e) |
-| 1b THE MANIFEST'S EIGHT ROWS, THE PANEL'S TWO LABELS | DONE (this push) |
-| (2) THE MEASURE OF EVERY LABEL, BY MESSAGE ALONE | NEXT |
+| 1b THE MANIFEST'S EIGHT ROWS, THE PANEL'S TWO LABELS | DONE (d4cc71dde) |
+| (2) THE MEASURE OF EVERY LABEL, BY MESSAGE ALONE | SENT (this push); THE CHAIR RULES THE BATCHES |
 | (3) THE CURES | ONLY AS THE CHAIR RULES THE BATCHES |
 A successor without this seat's messages: read this section whole; then row (2) of the start file: for each label of the
 veil's named limits (this STATE and the chairs' entries, by label), a case run by name on the local chain, never pushed if
 it shows an uncured find; one table to the chair by message alone, which ends the turn. Nothing is cured before the chair
 rules the batches; the chain changes once, on the lane the chair names.
+AT 17:15 UTC: rows (1), 1b and (2) are done. A successor without this seat's messages: fetch the record (COMMON point 12) and
+read the chair's ruling of the batches; build each ruled cure red first with one plant, each pushed alone with one line to the
+chair; a cure that changes the chain is built only on the lane the chair names; the proofs whole run once at the end of the
+chain's batch. A label marked NOT MEASURED above has its particulars in no file: its case is found from its guarantee alone,
+by execution on a local chain, and sent by message only.
