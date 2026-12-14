@@ -1,0 +1,70 @@
+PEOPLE VOICES 4: the start file (a BUILDER seat of the nineteenth chair, the successor of PEOPLE VOICES 3 BY POINTER
+on its lane: the two lines the word-to-thing walker names, and THE LEAN, the one unit the chair rules on the sameness
+table: a person speaks first of what is the town's own; written 05:48 UTC on 2026-12-14)
+
+You are PEOPLE VOICES 4, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/people-voices-2-2026-12-14`, WHICH EXISTS: it stands
+at the commit your seating message names (read it by name first; if its tip is not that commit, that is a STOP). Push
+only by the explicit refspec `git push origin HEAD:refs/heads/lane/people-voices-2-2026-12-14`, never forced, never
+with --no-verify, only from the repository's own checkout, and never an equal head. NO PULL REQUEST, EVER. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you, points 15 and 16 above all.
+
+BY POINTER. `prompts/START-PEOPLE-VOICES-3.txt` in this chair's folder on the record binds you word for word, with
+your number read for its, in these paragraphs: BY POINTER (and through it `prompts/START-PEOPLE-VOICES-2.txt` and
+`prompts/START-PEOPLE-VOICES-1.txt` as it names them: WHAT BINDS EVERY LINE, and the sentence that a line you doubt is
+cut, not softened; WHAT STANDS TODAY); YOU START FROM YOUR PREDECESSOR'S CLOSE AND FROM NOTHING ELSE OF ITS SESSION;
+NOT YOURS; THE OWNER'S LINE; YOUR LINE. Its units 1 to 6 are BUILT and are not yours to touch. YOUR STATE is the
+lane's file in a new last section "# PEOPLE VOICES 4". Your close is `PEOPLE VOICES 4 BUILT <sha>`.
+
+WHAT YOU READ FIRST, AND NO MORE: COMMON whole; this file and the paragraphs it points to; your predecessor's STATE
+(its part on unit 5, the sameness table, with the per-town grounds; SIGNED BY THE SEAT; FOR THE JOINER; its RESUME
+PLAN); `src/domain/voices/voicePlan.js` whole with its head note (the caps, the draw, the order a card's grounds are
+tried in); of the chair's file on the record, N-107 points 1 and 2, N-108 point 1, N-112 point 1, N-115 point 8, the
+entry that seats you, and every entry newer than this file that names your seat or your lane.
+
+YOUR UNITS, in this order, each its own commit, each pushed when it stands.
+
+1. STEP 1, THE BASE, as your predecessor's start file words it for its own, once: the three gates; the voices' and the
+   rumors' test files by name; the lines' generators with their check.
+
+2. THE TWO LINES THE WORD-TO-THING WALKER NAMES (`tests/lint/presumedThings.walker.test.js`, ARM 1): one of the
+   voices' lines of a lawless place (the cautious version of the second line of `person.dislikes-safety-lawless`) and
+   one of the rumors' nouns (`noun.crime.tunnels`). NO REGISTER ROW, in either register. For each, the cheaper of two
+   honest moves, yours to choose (N-96 point 1 (b)): the line DECLARES the fact its ground already stands on, in the
+   walker's own form, where the ground's stored fact is that very thing; or the line is RE-WORDED to name no thing,
+   through its own converter, keeping its meaning and its disposition. The lawless line's meaning stands as the chair
+   ruled it for your predecessor: the stored condition in a person's mouth, naming no one and judging no named power.
+   PROVE: the walker's arm at nought for those two; the generators' check equal; old beside new in STATE. No other
+   line moves.
+
+3. THE LEAN (N-115 point 8 (c); the owner's word of N-112 point 1: words will repeat, and what they carry is the
+   town's own). MEASURE FIRST, in STATE: by what rule a person's card takes its ground today where it could speak on
+   more than one (the order, the draw, the caps), and, over your predecessor's same towns, how often a person's card
+   that printed a line naming nothing of the town held another ground whose line names a person, a power or a house, a
+   good, an event or a crisis of the town. THEN, RED FIRST (it is behaviour): WHERE A PERSON MAY SPEAK ON MORE THAN
+   ONE GROUND, THE GROUND WHOSE LINE NAMES WHAT IS THE TOWN'S OWN IS SPOKEN FIRST. It is ONE tuning weight in the
+   plan's own pick (named in the voices' tuning file and in STATE for the owner's signing), a lean and not a rule: a
+   card still speaks on a ground that names nothing where it holds no other, and no ground is taken from any card.
+   WHAT DOES NOT MOVE: the caps (three a tab, one a person a page; no two people's cards on a page speak on the same
+   ground); who may speak of what; the whisper's bar and every limit of a whisper and a rumor; the peppering of likes,
+   dislikes and bonds as their tuning rows hold them, each said before beside after, and if one leaves its row's
+   bounds the weight is lowered until it does not; the DM's note; nothing stored; no birth moved; NO READER'S PAGE
+   GAINS A QUOTE. PROVE: your predecessor's table turned again on the same towns, before beside after; one test that
+   reddens when the lean is taken out (ONE PLANT); the same person in the same town still says the same thing on every
+   view.
+
+4. THE CLOSE. `LINES-4.md` beside `LINES-3.md`, FOR THE OWNER, in plain words a person outside the program reads: the
+   two lines old beside new; the lean in two sentences with the table before and after and ten example cards (a town
+   and a city), what each said before and what it says now. STATE in your section: the units with their shas; SIGNED
+   BY THE SEAT (N-96); FOR THE OWNER'S SIGNING (the new tuning value); FOR THE JOINER; NAMED, NOT BUILT; a RESUME PLAN
+   from which a successor on another account goes on alone.
+
+NOT YOURS: a deeper pool for any repeat across towns (N-112 point 1 (a)); the table's quotes saying the town's own
+staple by its word; a quote's link to the card of the person it names; a line on a reader's page; anything of what a
+page withholds (a STOP by label and file name alone).
+
+THE OWNER'S LINE and YOUR LINE bind you as the pointer words them: 300,000 by your own estimate OR 600,000 by the
+harness's count as the chair tells it to you, whichever comes first. NO HELPERS: you start no agent inside your
+session. Every time you write comes from `date -u`.

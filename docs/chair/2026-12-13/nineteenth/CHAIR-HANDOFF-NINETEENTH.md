@@ -9418,3 +9418,69 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     left go, as each is briefed, to JOIN CURES 6, to the voices' next builder and to the site's defects by pointer;
     then to the given names' research by people and to the pairing's builder. The veil's next builder takes
     SERVER-VEIL 29's place at its close, by pointer and by guarantee.
+
+- **N-116 FOUR SEATED; THE FRAME'S SWITCH PREPARED AND THE PEOPLES' COUNT CLOSED; THE ORDER OF THE CULTURES' BUILDS
+  RULED; THREE SEATS BRIEFED (written 05:51 UTC on 2026-12-14).**
+  - 1. SEATED at 05:46 UTC, each predecessor idle with nothing unpushed, each lane's tip read by name: PLAIN REST 2,
+    `session_01FbPLbbxNnsT6fRiN7X4gCE`; NAMES ROWS BUILD 6, `session_01FbPLbfKYLi11B4JZGhokjN`; FIFTH JOIN 6,
+    `session_01FbPLbdt6NRi2bHxeQyRnf1`, the house names' lane named to it at seating; FIRST PAINT 1,
+    `session_01FbPLbeWjGdqdYYDn9VaS1b`, its lane made at `728f4b5e7c1866c2048bc5ca046e8668b268dc40`.
+  - 2. THE LOOK. LOOK FRAME 8 CLOSED: `LOOK FRAME 8 BUILT a58a5fe6cdd849bcc4960343cc744ba73ae93a89` (05:40 UTC): the
+    measure, the mount red first with three plants, the pictures, the close. Its closing run: the base's 26 reds, no
+    more and no fewer; the security holders of the readers' pages 341 of 342, the one the base's; first paint not
+    risen. Six re-aims are listed for the one signing, old beside new, for the chair's reading.
+    - (a) THE SHUT RIBBON'S CURE IS NOT BUILT: the chair's ruling reached it at its close. It is its successor's, LOOK
+      FRAME 9 (to brief), as N-115 point 9 words it, with one thing more it named: the rail holds its own copies of
+      two sentences the plain surface's builders re-worded; they take the re-worded form.
+    - (b) CONDITION (5) OF A SWITCH, a reader of the players' face in the new frame, is owed before any switch is
+      named: one reader, to seat.
+    - (c) THE SWITCH STAYS HELD FOR THE OWNER'S WORD. Its eighteen pairs of pictures go to him.
+  - 3. THE CULTURES. PEOPLES COUNT 1 CLOSED: `PEOPLES COUNT 1 MEASURED 61cb1089202685a2cacb8f2892d67d4ed48fe691`
+    (05:48 UTC), the chair's word of 05:42 UTC built in it: every short people listed with its shortfall, 29 rows. Two
+    slips said by the seat, nothing moved by either: two commits made while a push stood in its hook, and one push of
+    an equal head.
+    - (a) THE CENSUS OF PRINT SITES. An office's word prints from one plain table for all eleven cultures and no
+      printing call reads the culture for it; that table holds three titles of one nation's own in every culture,
+      against N-41 point 8 (b). The honorific sites read the town's culture. The titles stored by culture print
+      nowhere. A house's name prints through its door on the names' lane alone.
+    - (b) ON THE NAME FORMS' LANE ONLY THE GERMANIC-INSPIRED ROW IS BUILT; the other ten never were. So on every tree
+      a Norse-inspired woman bears a son's ending and a Slavic-inspired woman a man's.
+    - (c) THE PAIRINGS THAT JAR, by kind: an honorific of one people before another's name in 138 towns of 1,320; a
+      half of the town's own name in 487; a person's two names of two peoples in 816.
+    - (d) THE SIZES, sent to the owner as the seat's own file in plain words: the East-Asian-inspired culture made
+      two, about 400 entries to research (320 for the islands, 80 for the mainland), five places in the code, fifteen
+      test files, 42 golden rows, and every town left to the seed moves; each African-inspired culture about 350
+      entries and 260 for a further people, five places in the code, five food tables.
+    - (e) THE ORDER OF THE CULTURES' BUILDS, RULED as the seat proposes it (N-76 point 3 (4)). (i) THE NAME FORMS GO
+      ON FIRST, on their own lane, people by people, those that stand at the bar first, each as its entries rule it
+      (N-18 to N-33, N-57 point 4), the woman's form with it: NAME FORMS BUILD 6, to brief by pointer. (ii) STRAYS OUT
+      AND ONE PEOPLE A TOWN, on that same lane after the rows, one writer: an entry marked another people's leaves its
+      list or goes to its own (N-76 point 1 (e)); a town draws one people by its seed. (iii) THE SHORTFALLS ARE
+      RESEARCHED BESIDE IT on a lane of words alone, smallest gaps first, each entry with its source's kind and its
+      age, a second reader sampling by search (N-45 point 3); the names' builder builds them in after. (iv) THE
+      OFFICE'S WORDS: the three titles leave the plain table for plain words, one unit, with the pairing's build (N-73
+      point 1 (b)). (v) THE EAST-ASIAN-INSPIRED CULTURE MADE TWO stays last of the eleven's work (N-73 point 1 (d)).
+      (vi) THE TWO AFRICAN-INSPIRED CULTURES stay last of all and ARE NOT ORDERED BUILT: their size is before the
+      owner (N-76 point 2).
+  - 4. THREE SEATS BRIEFED, seated once this entry stands, which makes eight.
+    - (a) JOIN CURES 6 (`prompts/START-JOIN-CURES-6.txt`), by pointer, on its predecessor's lane: one merge of the
+      joined tree first; row F as N-115 point 3 (d) rules it; the inventory rows merges 21 to 23 brought; then what
+      the chair names by message.
+    - (b) PEOPLE VOICES 4 (`prompts/START-PEOPLE-VOICES-4.txt`), by pointer, on the voices' lane: the two lines of
+      N-115 point 8 (d); THE LEAN of N-115 point 8 (c), measured first, red first, one tuning weight for the owner's
+      signing, the caps and every limit unmoved.
+    - (c) SITE-DEFECTS J (`prompts/START-SITE-DEFECTS-J.txt`), the eighteenth chair's brief by pointer, NARROWED BY
+      THE RELEASE BAR, on a new lane at the join's tip. THE SITE-DEFECTS LANE WAS NEVER JOINED
+      (`lane/site-defects-e-2026-12-08` at `202d9709b93196038b7755db4b0c3f3f30bce8a3`, 19 commits, 27 files): it is
+      merged into the new lane first. Then: ON A PHONE THE SURVEYOR'S TAB MEETS NO CONTROL OF ANY PAGE (today a tap on
+      a page's Back opens the chat); the keyboard's reach of one control measured, built only if it is not reached at
+      all; two small faults of the live app, each measured first. NOT BUILT: the lane's owed plants (N-77 point 2);
+      one upkeep line whose words went by message on another account and are on no record.
+  - 5. THE LANES NOT YET IN THE JOIN, measured against it (commits ahead, behind, files): the house names' 56, 783,
+    135 (named); the name forms' 40, 789, 104; the dossier's plain 6, 274, 108; the voices' 10, 130, 13; the join's
+    fifth cures' 12, 27, 23; the site's defects' 19, 1,056, 27 (through SITE-DEFECTS J's lane). Each is named to the
+    joiner after the chair has read its close.
+  - 6. THE PLACES. Five run: SERVER-VEIL 29, PLAIN REST 2, NAMES ROWS BUILD 6, FIFTH JOIN 6, FIRST PAINT 1. Three more
+    once this entry stands. The ninth and tenth go to NAME FORMS BUILD 6 and to LOOK FRAME 9 (both to brief); then to
+    the names' research, to the reader of condition (5) and to the pairing's builder; the veil's next builder takes
+    SERVER-VEIL 29's place at its close.
