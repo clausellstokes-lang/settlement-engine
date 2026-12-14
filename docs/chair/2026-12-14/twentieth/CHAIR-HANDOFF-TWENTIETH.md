@@ -392,3 +392,95 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     CURES 11, NAME FORMS B 4. Next into a free place, in this order: a successor of the rumors' redesign and of the
     join's cures once each is briefed; NAME FORMS MEET 1; NAME FORMS C 3 at its predecessor's close; the two research
     seats' second sittings.
+
+- **T-6 THE RUMORS' REDESIGN READ AND ITS SECOND STEP ORDERED; THE VEIL'S LIMITS MEASURED AND THE BATCHES RULED; MERGE
+  49 NAMED; ONE SEATED, TWO BRIEFED (written 17:28 UTC on 2026-12-14).**
+  - 1. SEATED: NAME FORMS MEET 1 at 17:17 UTC, session_01ACmDYXdwkQvinmAihBeMdc, on `lane/name-forms-build-2026-12-13`
+    at `7ae9263bb3c332c2c162544932977a86821794c1`, read by name in the same step, on its start file at the record's
+    `6fc65b58c868`. The second lane is named to it in its seating message at
+    `f185919a9a081bc567902a9acc7bb58c9dd1e1ee`; the third and the fourth are named as each closes.
+  - 2. THE RUMORS' REDESIGN IS CLOSED AND READ: RUMORS REDESIGN 1 at `c75489fad57ded29ca41e8f23faf819872b05768`. After
+    its unit 4 it built T-2 point 5 (b) and (c), each red first with one plant.
+    - (a) POINT 5 (b) AS BUILT: the record gives a secret to almost every person, so a dead wrong rumor of a secret
+      was said by chance. A SECRET IS NO DEAD WRONG RUMOR'S MATTER AGAIN, AND SO NO RUMOR OF A SECRET IS LIFTABLE (T-1
+      point 3 (a)). The dead wrong draw reads the truth of the one matter it would speak of and passes over what the
+      record holds; measured at none. TWO SUBJECTS STAND OPENED: bad blood between two, and a debt.
+    - (b) POINT 5 (c) AS BUILT, KEPT: the dead wrong draw takes the distrusted first, then every other person the set
+      may name but the head of a power of the seat. The field's smallest places, which held fewer dead wrong rumors
+      than their count asked, now reach their count: 31 rumors more over the field, 26 of another kind. No birth,
+      golden or stored figure moves.
+    - (c) THE MEASURE AFTER, over 528 towns: 2,811 rumors; LIFTABLE 991 (400 true, 371 half right, 220 dead wrong);
+      liftable and tellable by any class of the measure, none. OLD BESIDE NEW FOR THE OWNER: under N-127 point 4 (d),
+      1,487 of 2,753 and none dead wrong; at unit 4, 781; now 991 of 2,811, of every kind.
+    - (d) READ BY THE CHAIR, line by line: the predicate and the frame (`rumorWords.js`), the draw and the guard
+      (`townRumors.js`), the whisper's hunk, the proof's two files, every line of the table that is new or moved. THEY
+      STAND. The predicate reads the town's own rumor by its id and fails closed. No page calls it yet: the players'
+      gain's unit 3 is its one caller.
+    - (e) NAMED TO PLAYERS GAIN BUILD 2 BY SHA, as its start file's amendment 2 asks:
+      `lane/rumors-redesign-2026-12-14` at `c75489fad57ded29ca41e8f23faf819872b05768`. RULE (k) OF ITS POINTER IS READ
+      BY ITS GUARANTEE: A LIFTED RUMOR NAMES NOTHING THE PAGE WITHHOLDS. The judge at the save reads every thing the
+      rumor names (each person, each power, a trouble, the house where it is heard) and refuses the lift where the
+      page withholds any of them, or where it meets a field or a subject it does not know.
+    - (f) THE FIND SENT BY MESSAGE IS RULED: it stands as it is and nothing is built for it; the successor sends the
+      same figures again after its build, by message alone.
+  - 3. THE SECOND STEP IS ORDERED (T-2 point 5 (d)), a successor's: `prompts/START-RUMORS-REDESIGN-2.txt`.
+    - (a) TWO SUBJECTS MORE ARE OPENED TO EVERY KIND: a trouble of the town and who gains by it; bad blood between two
+      powers. A SUBJECT IS OPENED ONLY WHERE THE MEASURE SHOWS NONE TELLABLE. A dead wrong rumor of a trouble speaks
+      of a trouble the town holds, never of one it does not.
+    - (b) RULED, the seat's question: THE LIMIT OF THE SEAT'S HEAD IS OF A PERSON. The seat's own power may be named
+      by a rumor of any kind in these two subjects; the head of a power of the seat is never the one a dead wrong
+      rumor accuses. NOT OPENED, as before: a violent crime, the bonds, the wants, a secret, either kind of a house of
+      crime the record does not name.
+    - (c) THE MAKER'S LINES UNDER A DEAD WRONG RUMOR, SIGNED, on the maker's page alone, old beside new. TODAY, under
+      every dead wrong rumor: "Not this. What <name> does keep is on their card." or "Nothing stands against <name>."
+      NEW: under a dead wrong debt, "<name> owes nobody."; under dead wrong bad blood, "<name> and <other> are not at
+      odds."; under a dead wrong trouble, "<trouble> does not profit <power>."; under dead wrong bad blood between
+      powers, "There is no bad blood between <power> and <other power>." Every other dead wrong rumor keeps the two
+      lines it has.
+    - (d) WHY NOW: a town's rumors are drawn when the page is read and nothing is stored, so a change of the draw
+      after release would move the rumors of towns already made. The draw is settled before release.
+  - 4. THE VEIL'S NAMED LIMITS ARE MEASURED (N-145 point 4 (b)): SERVER-VEIL 33 at
+    `b4ccbfd7483ccbd0116e8141d887984d2f2ac5b6`; its STATE is the list of record. TWENTY-THREE LABELS: thirteen stand,
+    two are closed by their measure, eight are not yet measured (their particulars went by message alone, to an
+    account that is gone). THE BATCHES, RULED BY LABEL; the particulars by message alone.
+    - (a) THE CHAIN'S ONE CHANGE, one new migration of the veil's lane; the earlier one stands as the owner's
+      checklist names it. LATER ROW (a); LATER ROW (b); FORMER's optional follow-up; H5b; S5's first named line; S5's
+      second named line if its measure shows it holds; THE FOLD'S REACH, last, to the bound a standard fold reaches
+      when applied alike on both roads. Each cure red first, one plant, read once by the chair; the proofs whole once,
+      at the batch's end. NOT BEGUN BEFORE THE LANES MEET: the players' gain's unit 1 also changes the chain. The
+      veil's lane merges that lane at the tip the chair names and numbers its own file after it, so the proofs whole
+      run over both changes together.
+    - (b) A KEPT STOP INSIDE THE BATCH: A CURE THAT WOULD SERVE ANYTHING THE CHAIN WITHHOLDS TODAY IS NOT BUILT ON THE
+      SEAT'S READING. Its plan comes to the chair by message first.
+    - (c) PAGE CODE, no chain: LATER ROW (c); THE POWERS' WANTS; LATER ROW (d) if its measure shows it holds.
+    - (d) NOT BUILT, SAID TO THE OWNER BY NAME (N-145 point 4 (d)): FORMER's named limit (nothing has shipped that it
+      touches); R4 (e) (it errs toward hiding, and its cure needs a new stored shape, which the chair does not sign
+      under the release bar); S5's FIND 1 (no bound exists); THE REALM'S FEED (held with the realm's door, his); NOT
+      GROWTH (a cost, no withholding; its pin stands).
+    - (e) MEASURED NEXT, each from its guarantee alone, by message alone: S5's second named line; LATER ROW (d); THE
+      FROZEN COPY's further limit; C17's default rows, part C; D6's open part (N-145 orders both with the rest, so
+      N-20 point 12 (c) no longer keeps them from the measure); N-84 point 1 (e), its two lines; HELD WITH THE COPY'S
+      WRITER; SERVER-VEIL 29's two lines and SERVER-VEIL 30's one; ROW K's one limit, which the table does not hold by
+      that name. A LABEL WHOSE CASE CANNOT BE FOUND FROM ITS GUARANTEE IS CLOSED AS NOT FOUND.
+    - (f) SERVER-VEIL 33's unit 1b (`d4cc71dde07906b15a7ea6e7179a767e51a1dfec`) is READ BY THE CHAIR and stands: the
+      curation panel's two labels as ruled; eight rows of the mutation manifest, each with its rationale, none let
+      off, the baseline unmoved.
+  - 5. PLAIN LAST 4 CLOSED at `24cce430d0aea05de85a473867edf281db9792ec`, at its line. READ BY THE CHAIR: its old
+    beside new whole and every source hunk line by line (the coach's step and its predicate; the frozen row's Delete
+    and its line). IT STANDS. NAMED TO THE JOINER AS MERGE 49. THE SHARE STEP LANDS ON THE SAVE'S PAGE WITH THE
+    SHARING PANEL SHUT: the opening (T-5 point 6 (b)) is handed on in its RESUME PLAN point 3 and goes to the join's
+    next cures. NAMED FOR THE CLOSING READ, NOT REWORDED: the players' link has two names on the product's pages
+    ("Unlisted link", "Party link").
+  - 6. NAME FORMS D 2 CLOSED at `ff2447b812de1bdbe635752f57712137a398472b`: units 1 to 4; THE WIRING NOT BEGUN. The
+    re-ruling of T-5 point 5 (a) is carried into its RESUME PLAN. Its one search: "Yaocihuatl" LEAVES (a term for
+    figures of the cosmology; the search found no woman of the age who bore it). EVERYONE'S WOMEN ARE SIXTEEN. READ BY
+    THE CHAIR, the data's commit `b23cddf1c` whole: everyone's 27 men and 16 women; the high-born's 26 and 13; the
+    five birth-order names; the six declared forms of the lords' ending; the fifteen that leave, each with its cause.
+    IT STANDS. ITS SUCCESSOR: `prompts/START-NAME-FORMS-D-3.txt`.
+  - 7. NAMES PAIR 4's base equals its predecessor's figures. It measured that no file writes the neighbour row's local
+    office, so that row keeps today's word, signed by the seat.
+  - 8. THE COUNT as this entry is written: EIGHT RUN (PLAYERS GAIN BUILD 2, SERVER-VEIL 33, FIFTH JOIN 10, NAME FORMS
+    C 2, NAMES ROWS B 3, NAMES PAIR 4, PRINTED MEASURE 1, NAME FORMS MEET 1). CLOSED since T-5: RUMORS REDESIGN 1,
+    PLAIN LAST 4, NAME FORMS D 2. NAME FORMS D 3 AND RUMORS REDESIGN 2 ARE SEATED ONCE THIS ENTRY STANDS. Next into a
+    free place: SERVER-VEIL 34 at its predecessor's close; NAME FORMS C 3 at its predecessor's close; the join's next
+    cures once the joiner's list and merge 49 stand; the two research seats' second sittings.
