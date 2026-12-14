@@ -43,7 +43,8 @@ again.
 2. MADE AND PUSHED: merge 40 (the first screens' words at `e885f708ca2d`); merge 41 (the cures' lane at `7f8887f1f57b`);
    merge 42 (the first screens' cures at `f1ab29696aba`); merge 43 (the last plain seat's lane at `a8ca838bf000`, N-142
    point 2).
-3. NEXT: what the chair names by sha, each measured by `git merge-tree` against the tree it meets, each pushed as its
+3. NEXT, BY THE CHAIR'S MESSAGE OF 13:03 UTC: the join's cures' lane (`lane/join-cures-5-2026-12-14`, JOIN CURES 10 writing
+   it; merge 41 took `7f8887f1f57b`), at the sha the chair names, never at the lane's tip; then what the chair names by sha, each measured by `git merge-tree` against the tree it meets, each pushed as its
    checks are green: the two that read every test file, the edge guard, the app's own voice, and the test files the merge
    changes, by name; reds classed as this STATE's rows class them. THE JOIN'S REDS AT THIS TIP, by the runs of merges 40 to
    43 (none of the meeting; merge 43 cured the rows its row names): the base's as merges 35 to 39 left them, with `sectionSearch` 2 (the Institutions filter);
