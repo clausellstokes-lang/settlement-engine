@@ -29,6 +29,8 @@ no name of its own.
 | Arab, women (row B) | `f2be71d8` | 31 | 17 (11 KNOWN, 6 SEEN) | 16 | 1 (Suad) | 0 | 0 of 6 | SOUND |
 | Gaels (row C) | `f2be71d8` | 42 (16 men, 26 women) | 22 (12 KNOWN, 10 SEEN) | 18 | 4 (Moninne, Cranat, Ruadnat, Damnat) | 0 | 0 of 10 | SOUND |
 | Indo-Aryan (row D) | `f2be71d8` | 48 (17 men, 24 women, 7 second) | 24 (13 KNOWN, 11 SEEN) | 16 | 8 | 1 (Hammira) | 0 of 11 | SOUND |
+| Chinese (row E) | `f2be71d8` | 60 (18 men, 22 women, 20 family) | 32 (19 KNOWN, 13 SEEN) | 30 | 1 (Xiaoyu) | 1 (Hongfu) | 1 of 13 | SOUND |
+| Rus' (row F) | `f2be71d8` | 54 (25 men, 29 women) | 32 (21 KNOWN, 11 SEEN) | 25 (3 as corrected) | 6 | 1 (Dobrodeia) | 0 of 11 | SOUND |
 
 - NORSE: 23 of the 24 new women's names stand; Aslaug is not found as an ordinary woman's name of the age (only the
   legendary queen and a later Norwegian use). With Iðunn kept from row A, the fill stands at 23 against the 16 the
@@ -50,6 +52,20 @@ no name of its own.
   ballad's bride; Kamalavati not at all. Every searched `SEEN` row stands, so the list is sound by the rule; but of the
   women's twelve `KNOWN` rows only four stand. Yashovati (a `SEEN` row out of the sample) is a queen of the chronicle's
   legendary books: read by eye only.
+- CHINESE: all 18 men and all 20 family names stand, against 16 and 17 lacked. Of the 22 women 20 stand, against 34
+  lacked: THE WOMEN STAY 14 SHORT (the report said 12 before this reading). Hongfu is STRUCK: "Red Whisk" is a byname,
+  and the tale names its bearer Zhang Chuchen. Xiaoyu is NOT FOUND: the row's woman is the tale's fictional
+  courtesan, and the one real Liang Xiaoyu shown is of a century the search did not give. Three rows out of the
+  sample are the same kind as Xiaoyu, heroines of the Tang tales with no real bearer in their notes: Yingying, Wa,
+  Yinniang. They stay as read by eye; the chair may strike them with Xiaoyu. Ruoxin is also read Ruoshen; both readings
+  are scholars'. By eye: no name repeats today's list in the same list.
+- RUS': all 25 men stand, against 22 lacked. Of the 29 women 22 stand, three in a corrected form (Khristina for
+  Kristina, Pelageia for Pelageya, Akulina for Akilina, each as the birchbark letters' survey gives it), against 47
+  lacked by the name: THE WOMEN STAY 25 SHORT (the report said 18). Dobrodeia is STRUCK: a scholars' database of the
+  princesses calls that name a later historians' assignment. Not found in the age: Sbyslava; and of the eight
+  church-calendar rows, Paraskeva, Vasilisa, Feodora and Anisia (not in the letters' list as the search showed it) and
+  Domna (shown only in the 14th century); Feodosia, Pelageia and Akulina stand by letters of the 12th century. Every
+  searched `SEEN` row stands. By eye: no name repeats today's list (Ulita and today's Uljana are two names).
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -57,12 +73,16 @@ no name of its own.
   readings of "one in three" (the other rounds up to 6).
 - A work named wrongly but a name found in another work of the same age is `STANDS` with a note, not `STANDS-AS`,
   since `STANDS-AS` corrects only a spelling or a sex.
+- A woman of a tale or a play stands only where the search shows a real woman of the age bearing the name (N-123
+  point 6 (c) takes a tale's person out of a pool). A heroine's name with no real bearer shown is `NOT FOUND`.
+- Searches were made in groups of names where one work or one list holds them; a name a group did not reach was
+  searched again alone before any `NOT FOUND`.
 
 ## RESUME PLAN
 
 A successor (on any account) starts from this file alone. Read COMMON-NINETEENTH and the start file on the chair's
-record, the chair's entries newer than N-123 that name this seat, then this file. DONE: the Norse women, the Arab, the Gaels, the Indo-Aryan. NEXT, in
-order: the Chinese, the Rus', the Mongols, on `lane/names-research-2026-12-14`
+record, the chair's entries newer than N-123 that name this seat, then this file. DONE: the Norse women, the Arab, the Gaels, the Indo-Aryan, the Chinese, the Rus'. NEXT, in
+order: the Mongols, on `lane/names-research-2026-12-14`
 under `docs/chair/2026-12-13/nineteenth/names-research/` (each `.tsv` and `.md`); then the Nahua, the Maya, the Greek
 of the polis and the Japanese on `lane/names-research-b-2026-12-14` under `names-research-b/`, as each is pushed. For
 each: fetch the lane by name, write the commit read, read as above, write `CHECK-<people>.tsv` (row, name, list,

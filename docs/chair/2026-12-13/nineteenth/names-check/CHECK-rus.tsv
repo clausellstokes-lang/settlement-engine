@@ -1,0 +1,55 @@
+row	name	list	verdict	shown_by	note
+2	Igor	given-m	BY EYE		
+3	Rurik	given-m	BY EYE		
+4	Askold	given-m	STANDS	an encyclopedia's account drawn from the chronicles	killed by Oleg, 882 by the chronicle; SEEN row, searched (every third SEEN row)
+5	Dir	given-m	BY EYE		
+6	Sviatopolk	given-m	BY EYE		
+7	Iziaslav	given-m	STANDS	an encyclopedia's account drawn from the chronicles	shown as the father's name of Sviatopolk II Iziaslavich and as Iziaslav Iaroslavich; SEEN row, searched
+8	Yaropolk	given-m	BY EYE		
+9	Mstislav	given-m	BY EYE		
+10	Davyd	given-m	STANDS	an encyclopedia's account drawn from the chronicles	Davyd Igorevich of Volhynia, 1097; SEEN row, searched
+11	Rogvolod	given-m	BY EYE		
+12	Dobrynya	given-m	BY EYE		
+13	Putyata	given-m	STANDS	an encyclopedia's account drawn from the chronicles	Vladimir's tysyatsky at the baptism of Novgorod; SEEN row, searched
+14	Vyshata	given-m	BY EYE		
+15	Yan	given-m	BY EYE		
+16	Ostromir	given-m	STANDS	an encyclopedia's account drawn from the chronicles	posadnik of Novgorod 1054 to 1057; SEEN row, searched
+17	Nestor	given-m	BY EYE		
+18	Tverdislav	given-m	BY EYE		
+19	Miroshka	given-m	STANDS	a Russian biographical dictionary; a scholar's article on the birchbark letters	Miroshka Nezdinich, posadnik 1189 to 1203; SEEN row, searched
+20	Volodar	given-m	STANDS	an encyclopedia's account drawn from the chronicles	Volodar Rostislavich, 1098
+21	Vasilko	given-m	STANDS	an encyclopedia's account drawn from the chronicles	blinded in 1097
+22	Ratibor	given-m	STANDS	a Russian biographical dictionary	boyar of Pereiaslavl, tysyatsky of Kiev
+23	Sveneld	given-m	STANDS	an encyclopedia's account drawn from the chronicles	voivode, 10th century
+24	Onfim	given-m	STANDS	an encyclopedia's account of the birchbark letters	the boy of the letters, 13th century
+25	Zavid	given-m	STANDS	a scholar's study of the boyars of Novgorod	Zavid Dmitrovich, posadnik 1118
+26	Yakun	given-m	STANDS	an encyclopedia's account drawn from the chronicles	Yakun the Blind, 1024
+27	Rogneda	given-f	BY EYE		
+28	Predslava	given-f	BY EYE		
+29	Malusha	given-f	STANDS	a scholars' database of the medieval princesses	Vladimir's mother; SEEN row, searched
+30	Malfrida	given-f	BY EYE		
+31	Lyubava	given-f	BY EYE		
+32	Gostyata	given-f	STANDS	a scholar's survey of the personal names of the Novgorod birchbark letters	12th century; SEEN row, searched
+33	Milusha	given-f	BY EYE		
+34	Marena	given-f	BY EYE		
+35	Ulita	given-f	STANDS	a scholar's survey of the personal names of the Novgorod birchbark letters	SEEN row, searched
+36	Maria	given-f	BY EYE		
+37	Evdokia	given-f	BY EYE		
+38	Melania	given-f	STANDS	a scholar's survey of the personal names of the Novgorod birchbark letters	SEEN row, searched
+39	Evfimia	given-f	BY EYE		
+40	Evfrosinia	given-f	BY EYE		
+41	Evpraksia	given-f	STANDS	an encyclopedia's account; a scholars' database of the medieval princesses	Evpraksia Vsevolodovna, died 1109; SEEN row, searched
+42	Verkhuslava	given-f	STANDS	an encyclopedia's account	Verkhuslava Vsevolodovna, died 1222
+43	Sbyslava	given-f	NOT FOUND	three searches: nothing	
+44	Dobrodeia	given-f	STRUCK	a scholars' database of the medieval princesses	not the age's name: the database calls the name Dobrodeia a later historians' assignment; she bore the name Irina in Byzantium
+45	Kristina	given-f	STANDS-AS Khristina	a review of the studies of the birchbark letters' names	the row's bearer is a Swedish princess; the name stands as Rus' by the letters' women, in the form Khristina
+46	Fevronia	given-f	STANDS	a scholar's survey of the personal names of the Novgorod birchbark letters	Fevroniia in a letter of the 12th century
+47	Feodosia	given-f	STANDS	a scholar's survey of the personal names of the Novgorod birchbark letters	Feodosiia in a letter of the 12th century
+48	Agafia	given-f	STANDS	a scholars' database of the medieval princesses	Agafia, daughter of Vladimir Monomakh
+49	Pelageya	given-f	STANDS-AS Pelageia	a scholar's survey of the personal names of the Novgorod birchbark letters	Pelageia in a letter of the 12th century; the list's -ia ending
+50	Paraskeva	given-f	NOT FOUND	two searches: not in the excerpts of the letters' list	
+51	Akilina	given-f	STANDS-AS Akulina	a scholar's survey of the personal names of the Novgorod birchbark letters	Akulina in a letter of the 12th century
+52	Vasilisa	given-f	NOT FOUND	two searches: not in the excerpts of the letters' list	
+53	Domna	given-f	NOT FOUND	a scholar's survey of the personal names of the Novgorod birchbark letters	shown only in a letter of the 14th century, after the age
+54	Feodora	given-f	NOT FOUND	two searches: not in the excerpts of the letters' list	
+55	Anisia	given-f	NOT FOUND	two searches: not in the excerpts of the letters' list	

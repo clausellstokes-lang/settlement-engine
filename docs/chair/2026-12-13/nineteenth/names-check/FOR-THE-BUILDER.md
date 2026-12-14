@@ -72,3 +72,45 @@ FROM `indo-aryan.md`, under its head FOR THE BUILDER, unchanged:
 - Keep one spelling: Sanskrit forms with the final -a kept in compounds (as the list's Ratnakara), "sh" for the sibilants (as Shakuntala).
 - The seven second names are royal houses: best borne at the noble-aligned houses (N-15's word on nobility).
 - Pair of one name in today's clean list: Sharda and Sharada.
+
+## Chinese (from `names-research/chinese.tsv` and `chinese.md`, read at `f2be71d8`)
+
+THE ENTRIES THAT STAND, 58.
+
+- `given-m`, 18: Shimin, Anshi, Zhongyan, Jiuling, Juyi, Xingjian, Xing, Guang, Xiu, Zongyuan, Fu, Shi, Fei, Qiji,
+  Zhenqing, Renjie, Shangyin, Tingjian.
+- `given-f`, 20: Tao, Xuanji, Ye, Caichun, Wan'er, Hui, Qingzhao, Shuzhen, Ruoxin, Ruozhao, Yingying, Wa, Yinniang,
+  Yuhuan, Hongyu, Panpan, Taotao, Ruolun, Ruoxian, Wan. (Yingying, Wa and Yinniang are heroines of tales, read by eye
+  only: build them unless the chair strikes them.)
+- `second`, 20: Kong, Yan, Jiang, Zou, Dou, Yun, Su, Ge, Xi, Fan, Miao, Jin, Tao, Peng, Fang, Qin, Meng, Cui, Du, Zeng.
+
+DO NOT BUILD: Hongfu (STRUCK: a byname); Xiaoyu (NOT FOUND as a real woman's name of the age). The women stay 14
+short.
+
+FROM `chinese.md`, under its head FOR THE BUILDER, unchanged:
+
+- Keep one spelling: pinyin without tone marks, two syllables as one word; Wan'er keeps its apostrophe.
+- Today's men's list holds family names of the age as given names (Chen, Li, Wu, Zhou, Zhu, Han, Yang, Lin, Guo, Xu): they read wrong as a man's given name.
+- Jin, Tao, Peng and Fang are entered as family names and also stand as given names in today's lists; the age used the syllable both ways.
+- THE WOMEN'S LIST STANDS 12 SHORT, listed with its shortfall (the chair's ruling of 07:38 UTC on 2026-12-14).
+
+## Rus' (from `names-research/rus.tsv` and `rus.md`, read at `f2be71d8`)
+
+THE ENTRIES THAT STAND, 47.
+
+- `given-m`, 25: Igor, Rurik, Askold, Dir, Sviatopolk, Iziaslav, Yaropolk, Mstislav, Davyd, Rogvolod, Dobrynya,
+  Putyata, Vyshata, Yan, Ostromir, Nestor, Tverdislav, Miroshka, Volodar, Vasilko, Ratibor, Sveneld, Onfim, Zavid,
+  Yakun.
+- `given-f`, 22: Rogneda, Predslava, Malusha, Malfrida, Lyubava, Gostyata, Milusha, Marena, Ulita, Maria, Evdokia,
+  Melania, Evfimia, Evfrosinia, Evpraksia, Verkhuslava, Khristina (the row's Kristina, corrected), Fevronia,
+  Feodosia, Agafia, Pelageia (the row's Pelageya, corrected), Akulina (the row's Akilina, corrected).
+
+DO NOT BUILD: Dobrodeia (STRUCK: a later historians' name); Sbyslava, Paraskeva, Vasilisa, Domna, Feodora, Anisia
+(NOT FOUND in the age). The women stay 25 short of the shortfall read by the name.
+
+FROM `rus.md`, under its head FOR THE BUILDER, unchanged:
+
+- Keep one spelling: modern English transliteration, "-ia" for the women's ending (as Sofia, Daria).
+- Today's clean men's list holds modern forms of church names (Aleksander, Dimitri, Nikolai, Sergei, Evgeny, Maxim, Vadim, Egor, Denis).
+- Pair of one name in today's clean list: Daria and Darya.
+- THE WOMEN'S LIST STANDS 18 SHORT, listed with its shortfall (the chair's ruling of 07:38 UTC on 2026-12-14); the eight church-calendar names are KNOWN, with a note.
