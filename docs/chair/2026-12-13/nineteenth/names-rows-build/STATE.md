@@ -1619,6 +1619,27 @@ Every file outside docs changed since `74c59770ab3a` (merge 37): by the merge of
 `src/data/houseRoleWordsByCulture.js`, `tests/domain/display/houseNameCells.data.js`,
 `tests/domain/display/churchLinesElsewhere.test.js`, `tests/pdf/houseNamesPrintBatchA.test.jsx`. No import under `src` changed.
 
+## N-138 POINT 5, MEASURED: A STOP, SENT TO THE CHAIR AFTER THIS PUSH
+
+N-138 point 5 (written 11:25 UTC, read before 11:42 UTC by `date -u`, after the Greek-inspired was built and pushed) names to this seat the
+join's red `tests/components/bar3ServicesRows.test.jsx` CURTAILED on `r2r-metropolis-14`, read as "the mark of a curtailed
+service is lost on a house whose row the rungs re-name". RED ON THIS LANE TOO (1 of 8). MEASURED: THE MARK IS NOT LOST. The
+house is the South-Asian-inspired Cemetery network (rung 5, "Cremation and burial grounds"); its Institutions tab prints
+"Curtailed by the siege." followed by the house's line through the door, rung 5's signed twin ("The pyres and the graves have
+left the walls entirely: ..."); the case expects the STORED line after the mark ("Burial has left the walls entirely: ...")
+because it reads `institutionDescription(inst)`. The case's PDF check is handed that stored line by the case itself; the
+Journal prints the stored line, not the door's (the Journal does not read the door for this line). So the cure the entry
+presumes (a product behaviour, kin of the stopped mark's cure) is refuted by the measure; the cheapest honest cure is the
+case's form (the tab's expected line read as the town prints it, `churchLineShown(desc, town)`), in a file that is not this
+lane's (KEPT (7) and (8)): THE CHAIR'S TO RULE. Nothing built.
+
+## THE CLOSE (NAMES ROWS BUILD 9)
+
+`NAMES ROWS BUILD 9 STOP` at N-138 point 5 (above), with the merge, the Latin-inspired postmaster and the Greek-inspired built
+and pushed. THE NORSE-INSPIRED IS NOT BEGUN: measured during the push begun at 11:37 UTC, 50 cells move, 68 lines stuck in 25 houses (about 130
+twins with both cases, among them old words the walkers watch: stone, towers, walls); by my estimate it would not close whole
+inside my line (about 225,000 of 300,000 at the close), so by the start file it is not begun.
+
 ## RESUME PLAN (NAMES ROWS BUILD 9; a successor on any account starts here alone)
 
 Pushed: STEP 1; the merge (`1c2ecd0600`); the Latin-inspired postmaster (`fff5080256`); the Greek-inspired (`ca7980eddd`); this
@@ -1627,7 +1648,9 @@ STATE. Read the remote against the head before anything.
 1. From the repository root on this branch: deepen a shallow checkout; `npm ci`. Read COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-8
    and -9 and your own on the record, this STATE (BUILD 6's RESUME PLAN item 2, BUILD 7's item 2, BUILD 8's item 2, this seat's
    sections), and every chair entry newer than N-137 that names this seat or lane. Base figures: this close's (N-96 (d)).
-2. THE NORSE-INSPIRED, THEN THE CELTIC-INSPIRED, one culture a commit, a push after each (N-136 point 5 (c) (iii)). The
+2. FIRST, THE CHAIR'S RULING OF N-138 POINT 5 AS MEASURED ABOVE (the STOP sent after this close's push): read the record for it and build
+   what it rules before any culture, red first.
+3. THE NORSE-INSPIRED, THEN THE CELTIC-INSPIRED, one culture a commit, a push after each (N-136 point 5 (c) (iii)). The
    Germanic- and Slavic-inspired are built. For each: the cells (`node` over `HOUSE_NAME_CELLS`, the name against
    `institutionHouseLabel(stored)`, less `WAITING`); the old words and in-place words of HOUSE NAMES MEASURE 4 at `189d737e49bc`
    (`tools/hn4-norse.mjs :: NORSE_OLD` and `FACES`, `tools/hn4-celtic.mjs`, `LINES-2.tsv` by culture), as amended by N-38 point 3
@@ -1638,5 +1661,9 @@ STATE. Read the remote against the head before anything.
    a batch test's pin of the culture re-aimed by exactly its ruled cell (`houseNamesPrintBatchA` and the like). Red first at the
    previous data, two plants, the 33 files and the crisis mark's test, the field (`mkplan` 192 births and `sab-render.mjs` from a
    worktree of the previous tip outside the repository and from the repository; a multiset compare both ways by culture) with
-   0 lines in any other culture.
-3. Then BUILD 7's RESUME PLAN items 3 and 4 (units 6 to 8: the five's twins, the goal's site, the plain column).
+   0 lines in any other culture. THE NORSE MEASURE AT THIS CLOSE: 50 cells move (`Coaching inn`, `Vintner`, `Village scribe`,
+   `Almshouse` wait as before); 68 stuck lines in 25 houses by `NORSE_OLD`. A TRAP: the measure's `oldFor(house, 'norse')`
+   falls back to the Germanic-inspired row for the church's houses ("houses of worship"), which reads the leaf's own plain
+   twin as stuck; for the Norse-inspired the church's houses take the gate's church words, as the Latin-inspired's
+   `LINE_OLD_WORDS` has them.
+4. Then BUILD 7's RESUME PLAN items 3 and 4 (units 6 to 8: the five's twins, the goal's site, the plain column).
