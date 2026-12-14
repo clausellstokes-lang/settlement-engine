@@ -958,3 +958,30 @@ entry that seats this seat; none newer).
   GREEK-INSPIRED AND THE BLEND: 0. Ten examples a culture, old beside new, in `LINES-5.md`.
 - A HOUSE OF A FAITH AND A HOUSE OF CRIME print what the door holds for them: plain words ("the prayer hall", "the
   temple"; the criminal Rookery "the message loft"), no culture's own term.
+
+## UNIT 4: A RUMOR NAMES NO HOUSE THE ROSTER'S FILTER TAKES OUT
+
+### THE MEASURE, FIRST (written 07:51 UTC, on unit 3's tip `ae41a6f462a7`)
+
+- WHAT THE FILTER TAKES OUT, AND WHY (`src/domain/institutions/institutionRoster.js :: isLiveInstitution`, the walker's
+  one accessor): a house stamped `_worldPulseInactive`, or one whose status is `ruined`, `removed`, `destroyed` or
+  `remnant`. A calamity, an abandonment or an economic close leaves such a house in the roster, never spliced out, so a
+  reader that treats the roster as what stands must pass it through `liveInstitutions`. `impaired` stays live.
+- WHERE THE RUMORS READ THE RAW ROSTER: `townRumors.js :: rumorFactsOf` (the limits: the houses of crime with no kind and
+  the catalogue's slave entries, with their people; and the places where talk is heard) and `mattersOf` (each house of
+  crime a rumor may speak of, and through the places, the front a half right rumor names); `rumorWords.js :: houseOf` (a
+  house's printed name, by its catalogue id or name).
+- OVER THE SAMPLE, 384 births (twelve cultures, village to metropolis, `pv5-<culture>-<tier>-<0..7>`): NO HOUSE IS TAKEN
+  OUT AT BIRTH (0 of 384 towns), so 0 of 2,688 rumors name one: the filter's houses are made as the world turns. THE
+  PLANT, as the voices' own (V-7): every house a town's rumors name, ruined by the world pulse's stamp: 2,688 of 2,688
+  rumors still name a ruined house, since every rumor says where it is heard. Five examples (the planted town):
+  - Warmholz, a Germanic-inspired town, a true rumor of crime: "There is more under the public bathhouse than cellars,
+    they say." with the underground network ruined and the bathhouse ruined.
+  - Breitengrund, a city, a half right rumor of crime: "There is more behind the inns and taverns than the sign says;
+    the trade in protection, folk say.", heard "at the apothecary district", all three houses ruined.
+  - Breitbrunn, a metropolis, a true rumor of a trouble: heard "at the enchanter's shop", the shop ruined.
+  - Pianopagus, a Latin-inspired village, a cold tie: "A pilgrim at the temple tells it.", the parish church ruined.
+  - Kaltenbrunn, a village, a false rumor: "Going round the cartographer's workshop; a copyist passed it on.", the
+    workshop ruined.
+- A RUMOR ABOUT A RUIN AS A RUIN: NONE. No line of the rumors' table speaks of a ruin, a burning, an abandonment or a
+  closing (searched; the one hit is "an empty cart", of a good). So no stop.
