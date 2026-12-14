@@ -1055,11 +1055,131 @@ moved (the Economics tab's houses, the Daily Life lines, the Magic tab's supplie
 Economics chapters). The plan holds no blend and no record of no culture; the rows test's blend and no-culture cases are
 green.
 
-## RESUME PLAN (NAMES ROWS BUILD 6, kept current at every push)
+## UNIT 3, THE LATIN-INSPIRED (built 06:06 to 06:27 UTC)
 
-Pushed: STEP 1; unit 2 (the merge). Next, in order: unit 3 (the six's rows, Latin-inspired first, as BUILD 5's RESUME PLAN
-item 2 words it), unit 4 (the five's twins from `TWINS-PROPOSAL.md`), unit 5 (the goal's site, as NAMES BUILD 6's RESUME
-PLAN item 2 words it), unit 6 (the plain column), unit 7 (the cremation rungs in one message to the chair). THE FIELD'S
-TOOLS: `mkplan.mjs` as BUILD 5's RESUME PLAN item 1 words it (192 rows); `sab-render.mjs <plan> <out> 4` from a worktree of
-the old tip outside the repository (`node_modules` linked) and from the repository; compare every view of every seed as a
-multiset of lines, both ways, by culture.
+`3b83015524`: the Latin-inspired out of `NOT_YET_BUILT`; 34 rows in `src/data/houseNamesByCulture.js`, 60 line twins under
+their houses' headers in `src/data/houseNameLinesByCulture.js` (HOUSE NAMES MEASURE 5's in-place words, `hn5-proposals.mjs ::
+LINE_WORDS.latin` at `59659c914610`, both cases of the first letter), 9 role words (`FACES.latin` of the same tool, each
+following a built house); `LINE_OLD_WORDS.latin` from the same tool's word patterns; `ROLE_WORDS_SHOWN.latin`.
+
+WAITING (Latin-inspired), each with its reason: Almshouse (N-43 point 9 (d), as before); Access to parish church and Parish
+churches (10-30) (`LEAF_PINS`: the leaf's test pins a line of each as stored in the six, "Funeral rites, said by the parish
+priest" and "Every parish served"; not this lane's file, and the sentences are no ruling of the chair's); Major hospital and
+Hospital network (`WALKER_TEMPLE`: presumedThings ARM 1 refuses the thing temple for "Great healing temple" and for the
+network's twins "healing temples"; Small hospital's "Healing temple" passes). Faces not built: the horse-coper and the
+castellan (no renamed house in the culture).
+
+Twins re-worded where a walker named a word: "laid in" (a plenty word) as "placed in"; "travellers by carriage" (an outside
+word) cut to "by carriage: fresh horses stabled"; "musicians" (a house's thing) as "members".
+
+Red first: the new test data at the previous src data, 7 red of 428 (the rows test 3, the cells test 1, the leaf's test 3).
+Plants: a twin out ("along the coaching route") 1 red; a role word out ("the doge") 1 red; both out, sha256 equal
+(`8e6a7e4b1bcde989`, `0591e637ffbeea28`), and lint-staged changed neither at the commit. The ten named files 542 of 542 (the
+nine at one run, the leaf's test 23 of 23 after its last re-aim). The walkers' hits outside the names' three files 5429,
+digest `e310859953ddb71a`; inside 0. THE DOOR'S GUARANTEE rides with every built row (the rows test's generated cases, in the
+culture and in a blend).
+
+THE FIELD, `fbdf378d9552` against `3b83015524`, 192 births: 414 lines in 8 of 12 Latin-inspired towns (city-coastal 30,
+city-plains 64, metropolis-coastal 133, metropolis-plains 107, town-coastal 34, town-plains 22, village-coastal 9,
+village-plains 15); 0 lines in any other culture. Every line sampled is a built house's name (cards, the roster, the print's
+chapters, a stored sentence through the door's twin: "It is kept at the forums"), a face ("the labour-house master", "the
+chief physician") or the house's own line ("Fresh relay horses for carriages and dispatch riders.").
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/domain/display/churchLinesElsewhere.test.js` (the leaf's test, not this lane's file) | "Druid Circle" prints the seam's label in the six; the door's row holds the five's cells and the plain column; the six print every traced line as stored | a culture of the six whose row is built (`GROVE_BUILT_IN_SIX`, the Latin-inspired alone) prints "Grove Circle", the row holds its cell, and the house's own line "Druids gathered in a circle and rooted to the country around them." prints "Grove keepers gathered in a circle and rooted to the country around them." | pins re-aimed to the chair's rulings (N-39 point 3 (e); N-19 point 6 (a)), COMMON point 16 (a). THE CHAIR MAY OVERRULE: if it reads this as a file not mine (KEPT (7)), the Latin-inspired Druid Circle goes to `WAITING` and the cells test's seam rule must then admit a wait, which is the chair's to sign |
+| `src/domain/display/churchLinesElsewhere.js`, the door's comment | the six print the label as today | a culture with no cell for the house prints the label as today | START-NAMES-ROWS-BUILD-6 point 2 |
+| a choice between two honest readings | the two church rows built with twins that move the leaf's pinned lines | the two rows wait (`LEAF_PINS`) | the cheaper reading: the pinned sentences are not the chair's, so no re-aim is released for them |
+
+## FOR THE OWNER (the Latin-inspired, old beside new, his to strike)
+
+Houses: Market square to Forum; Multiple market squares to Forums; International trade center to Emporium; Alehouse and Ale
+house to Wine house; Coaching inn to Relay inn; Public bathhouse to Public baths; Printing house to Copying house;
+Cartographer's workshop to Surveyor's workshop; Cartographer's guild to Surveyors' guild; House of worship to Temple;
+Houses of worship to Temples; Burial grounds and charnel house to Great burial grounds; Small hospital to Healing temple;
+Druid Circle to Grove Circle; Mayor and council to Magistrates and council; City-state government to Republic; Democratic
+assembly to People's assembly; Aqueduct or water system to Aqueduct; Advanced water infrastructure to Aqueducts; Town hall to
+Council hall; City hall to Great council hall; Palace/government complex to Palace; Workhouse to Labour house; Sewage system
+to Sewers; Professional city watch to Cohorts of the watch; Free company hall to Mercenary hall; Rookery to Message loft;
+Opera house to Hall of music; Bardic college to College of music; Brothel (red light district) to Brothels; Red light
+district to Brothel quarter; Colosseum/arena to Amphitheatre.
+
+Role words: the alewife to the wine seller; the cartographer to the surveyor; the coaching-inn keeper to the relay-inn
+keeper; the doge to the first citizen; the hospital's master to the chief physician; the impresario to the master of the
+hall; the mayor to the first magistrate; the rookery boss to the loft boss; the workhouse master to the labour-house master.
+
+Lines (the phrase as stored to the phrase as printed): "Home-brewed ale sold from" to "Wine kept and sold from"; "Ale brewed at
+home and sold out of a back room" to "Wine kept at home and sold out of a back room"; "a barrel of home brew" to "a jar of
+wine"; "Ale brewed in the house" to "Wine kept in the house"; "Ale is brewed and sold" to "Wine is kept and sold"; "The ale is
+brewed at home" to "The wine is kept at home"; "Ale, cider, and common spirits. Often home-brewed" to "Wine and common spirits.
+Often the house's own"; "with the ale" to "with the wine"; "scheduled coach departures" to "scheduled carriage departures";
+"coaches on a schedule" to "carriages on a schedule"; "by coach: fresh horses stabled" to "by carriage: fresh horses
+stabled"; "for coaches and dispatch riders" to "for carriages and dispatch riders"; "the coaching route" to "the relay
+route"; "A public bathhouse with hot water" to "Public baths with hot water"; "in the bathhouse" to "in the baths"; "professional
+cartographers" to "professional surveyors"; "congregation records" to "temple records"; "its own parish" to "its own temple";
+"their bones stacked (in the charnel house) to make room" to "their bones placed in the tombs to make room"; "the charnel house
+holds" to "the tombs hold"; "Lifting and ossuary" to "Lifting and entombment"; "stacked in the charnel house" to "placed in the
+tombs"; "druids" to "grove keepers" (three lines); "A mayor and council" to "Magistrates and a council"; "within city-state
+territory" to "within the republic's territory"; "one officer for every hundred" to "one watchman for every hundred"; "Bards
+travel everywhere" to "Its members travel everywhere".
+
+## FOR THE JOINER (every file outside docs changed since unit 2's merge)
+
+`src/data/houseNamesByCulture.js`, `src/data/houseNameLinesByCulture.js`, `src/data/houseRoleWordsByCulture.js`,
+`src/domain/display/churchLinesElsewhere.js` (its comment alone), `tests/domain/display/houseNameCells.data.js`,
+`tests/domain/display/churchLinesElsewhere.test.js`. WHERE THE LANE MEETS THE JOIN: the cultures' lane takes the
+Latin-inspired out of the church's words list (N-53 point 4); the rows test's `noCellIn` and the leaf's test's `SIX` read the
+six by that list or by name, and in the joined tree the church's own phrases then also read the Latin-inspired lines after
+this lane's twins. The two church rows that wait here on the leaf's pins may then build. The joiner reads both together.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES ROWS BUILD 6)
+
+The record at `67b78e19cb8b` (06:08 UTC) and `0a66faff99d9` (read before 06:27 UTC): N-116 and after record my seating, my unit 2 and the
+join's merge 24 stop; none rules a unit of this seat's.
+
+## THE FIGURES AT THE CLOSE (NAMES ROWS BUILD 6)
+
+The push gates at each push: exit 0 (167, 1113, 0 errors). The ten named files 542 of 542. The walkers' hits outside the
+names' three files 5429, digest `e310859953ddb71a`; inside 0. THE FIELD at the close: `fbdf378d9552` (the merge) against
+`3b83015524`, the Latin-inspired 414 lines in 8 towns and 0 elsewhere; the merge against the lane before it, the five as in
+unit 2 and the six 0.
+
+## THE CLOSE (NAMES ROWS BUILD 6)
+
+Closed by my own estimate near my line (about 250,000 of 300,000): the next culture would cross it. Built and pushed: STEP 1;
+unit 2, the merge; unit 3, the Latin-inspired. NOT BUILT: the five other cultures of the six; unit 4 (the five's twins);
+unit 5 (the goal's site); unit 6 (the plain column); unit 7 (the cremation rungs' message).
+
+## RESUME PLAN (NAMES ROWS BUILD 6, written at the close; a successor on any account starts here alone)
+
+Pushed at the close: STEP 1; unit 2 (`fbdf378d9552`, the merge); unit 3, the Latin-inspired (`3b83015524`); this STATE. The
+remote equals the head; nothing is unpushed.
+
+1. From the repository root on this branch: deepen a shallow checkout; `npm ci`. Read COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-4,
+   -5 and -6 and your own on the record, this STATE (BUILD 5's RESUME PLAN item 2 and this seat's unit 3 above all), and every
+   chair entry newer than N-116 that names this seat or lane (an overrule of SIGNED BY THE SEAT above all). The base figures
+   are this close's (N-96 (d)). THE TOOLS (scratch, outside the repository, rebuilt in minutes): `mkplan.mjs` (BUILD 5's item
+   1); `sab-render.mjs <plan> <out> 4` from a worktree of the old tip outside the repository (`node_modules` linked) and from the
+   repository; a compare of every view of every seed as a multiset of lines, by culture; THE STUCK LINES of a culture: every
+   NEW or RULED cell whose name is not today's label, every line of its house (the rows test's `linesOf`) through
+   `churchLineShown` in a town of the culture, tested against `LINE_WORDS[culture]` of `hn5-proposals.mjs` (Latin, Greek,
+   Slavic, at `59659c914610`) or the house-names-measure-4 tables (Norse, Celtic, Germanic, at `189d737e49bc`); the walkers'
+   hits by `scanTree(root, { keepAdmitted: true })`, split by the names' three files, sha256 of the sorted `file|thing|text`
+   lines, first 16.
+2. THE SIX'S ROWS, ONE CULTURE A COMMIT, next the Greek-inspired, then the Norse-, Celtic-, Germanic- and Slavic-inspired, each
+   as unit 3 built the Latin-inspired: out of `NOT_YET_BUILT`; the cells; `LINE_OLD_WORDS` from the measure's word patterns;
+   twins for the stuck lines in the measure's in-place words (or a row waits ON ITS LINES); the faces as BUILD 5's item 2 lists
+   them for that culture; then the ten named files. EXPECT, as for the Latin-inspired: (a) the leaf's test pins "Druid Circle"
+   and its traced lines in the six: add the culture to `GROVE_BUILT_IN_SIX` (the Greek-, Norse-, Germanic- and
+   Slavic-inspired; never the Celtic-inspired), and a traced line of a built house that prints the ruled word goes into the
+   re-aimed case's map, named in SIGNED BY THE SEAT; a traced line the chair never ruled makes its row wait (`LEAF_PINS`);
+   (b) the walkers name a new literal's word: re-word it within the measure's words, or the row waits with the walker's
+   reason (`WALKER_TEMPLE` is the model); (c) about 25 minutes and 50,000 of context a culture. The Greek-inspired
+   "Coaching inn" waits by its entry (N-38 point 3 (b)); the Germanic-inspired 13 HELD words wait; red first at the previous
+   data, two plants, the field old beside new with 0 lines in any other culture.
+3. Then, as START-NAMES-ROWS-BUILD-6 orders: unit 4 (the five's twins from `TWINS-PROPOSAL.md`, one culture a commit, each row
+   out of `WAITING` only when every line reads true); unit 5 (the goal's site, NAMES BUILD 6's RESUME PLAN item 2); unit 6 (the
+   plain column, BUILD 2's RESUME PLAN item 4); unit 7 (the cremation rungs said in one message to the chair). Then stop.
+4. OPTIONAL FOLLOW-UP, named, not built: a twin test over every string literal under `src`.
