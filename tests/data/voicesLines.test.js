@@ -9,6 +9,7 @@
 import { describe, expect, it } from 'vitest';
 import { SAID_LINES } from '../../src/data/voices/saidLines.js';
 import { LIAR_LINES } from '../../src/data/voices/liarLines.js';
+import { RUMOR_LINES } from '../../src/data/rumors/rumorLines.js';
 import { assertDeclarable } from '../../src/domain/facts/factVocabulary.js';
 import { CARD_WORDS } from '../../src/domain/voices/cardWords.js';
 import { CELL_READING, CHANGED_WORDS, CLASS_ANSWERS, NEEDS_ATOM, routeOf, NOUN_DECLARATION, SPEAKER_KEY, TEMPERS, needsTermsOf, liarGroupOf, nounDeclarationOf } from '../../scripts/gen-voices-lines.mjs';
@@ -130,6 +131,31 @@ describe('the said lines (the first load, 197 lines, and the second writers\' 65
     const own = said.filter(({ row }) => row.speaker.length === 1 && row.speaker[0] === 'own-person');
     expect(own.length).toBeGreaterThan(0);
     const found = own.flatMap(({ row }) => TEMPERS.filter((t) => ARTICLE_BEFORE.test(row.versions[t].text) || ADJECTIVE_BEFORE_ARTICLED.test(row.versions[t].text)).map((t) => `${row.id} ${t}`));
+    expect(found).toEqual([]);
+  });
+
+  // PEOPLE VOICES 6 (N-125 point 9): a power's or a house's name is singular or plural as the town holds it ("the Town
+  // Council", "the Merchant Guilds"), so NOTHING AGREES WITH ITS SLOT IN NUMBER: no such slot stands as a subject before a
+  // verb of the short list, or "it"/"its" later in its clause; and none takes a contraction or a possessive ("{seat}'s"),
+  // wherever it stands. A slot after a preposition is no subject ("a word from {power} goes"). Held over every said line,
+  // the liar's and the rumors'.
+  it('agrees nothing in number with a power\'s or a house\'s name: no "{power} has", "{seat}\'s" or "{power} ... its"', () => {
+    const SLOT = /\{(?:power|seat|otherPower|rightPower|house|wrongHouse|where|place)\}/g;
+    const PREP = /\b(?:of|from|to|with|by|at|for|about|near|under|behind|through|around|round|between|like|on|in|into|over|against|without|than)\s+$/i;
+    const VERB = "(?:is|isn't|was|wasn't|has|hasn't|does|doesn't|wants|keeps|holds|runs|needs|likes|makes|gets|gives|counts|matters|carries|looks|goes|earns|asks|plans|pays|seems|says|answers)";
+    const AGREES = new RegExp(`^(?:(?:\\s+(?:still|also|only|always|never|just|now|even|already))?\\s+${VERB}\\b|[^,;:.?!]*\\bits?\\b)`, 'i');
+    const texts = [
+      ...said.flatMap(({ row }) => TEMPERS.map((t) => [`${row.id} ${t}`, row.versions[t].text])),
+      ...liar.flatMap(({ row }) => [...TEMPERS.map((t) => [`${row.id} ${t}`, row.versions[t].text]), [`${row.id} inTruth`, row.inTruth]]),
+      ...Object.values(RUMOR_LINES).flatMap((rows) => rows.map((r) => [r.id, r.text])),
+    ];
+    const HAS_SLOT = new RegExp(SLOT.source);
+    const slotted = texts.filter(([, text]) => HAS_SLOT.test(text));
+    expect(slotted.length).toBeGreaterThan(150);
+    const found = slotted.filter(([, text]) => [...text.matchAll(SLOT)].some((m) => {
+      const after = text.slice(m.index + m[0].length);
+      return after.startsWith("'s") || (!PREP.test(text.slice(0, m.index)) && AGREES.test(after));
+    }));
     expect(found).toEqual([]);
   });
 

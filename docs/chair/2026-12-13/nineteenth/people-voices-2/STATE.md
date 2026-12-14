@@ -1104,3 +1104,107 @@ HEAD:refs/heads/lane/people-voices-2-2026-12-14`, never an equal head, no pull r
 - 07:41 U3 (`ae41a6f462`); one line sent.
 - 07:51 U4, its measure (`cf574261eb`) and its cure (`ae86c5654f`); one line sent.
 - 07:56 U5 measured: a stop. The close at the line, this section; the stop sent with the close.
+
+# PEOPLE VOICES 6
+
+Seat: PEOPLE VOICES 6, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the successor of
+PEOPLE VOICES 5 on this lane, for ONE SMALL UNIT (its RESUME PLAN's point 2) and the close. Start file
+`docs/chair/2026-12-13/nineteenth/prompts/START-PEOPLE-VOICES-6.txt` on the record at `9f8ce805b977`, sha256
+`c5e5da36...d057d2e`, matched. The lane read by name at seating: `1205771217d9b00b424c6cf6d9267f1c6f5795a9`, equal to
+the checkout. Read: COMMON whole; the start file and what it points to (PEOPLE VOICES 5's start file in its named parts,
+and through it the earlier start files' WHAT BINDS EVERY LINE); PEOPLE VOICES 5's part of this file; N-112 point 1, N-113
+point 1 (a), N-125 (the entry that seats this seat; none newer names it).
+
+## STEP 1: THE BASE (08:28 UTC)
+
+- `npm ci` exit 0. The three push gates: type ratchet 167 of 167; domain strict 1113 of 1113; lint 0 errors, 40
+  warnings. All three exit 0. The base figures are PEOPLE VOICES 5's close's (N-96 (d)). The first message sent.
+- A SLIP, SAID: the seat's run of the 32 named files began at 08:28 and was still running when the tables changed
+  (08:29, by the table's own change time), so its figures are void as a base. They read, by name, as the base's 13 reds (the list below), and the base
+  stands as PEOPLE VOICES 5 left it.
+
+## UNIT 1: A POWER'S OR A HOUSE'S NAME AGREES WITH NO VERB
+
+- THE GUARANTEE: NO LINE A PERSON SAYS, NO RUMOR AND NO NOTE UNDER A RUMOR PUTS A VERB, A CONTRACTION, A POSSESSIVE OR A
+  PRONOUN THAT AGREES IN NUMBER AFTER A SLOT THAT HOLDS A POWER'S OR A HOUSE'S NAME, so a plural name ("the Merchant
+  Guilds") prints as well as a singular one.
+- THE SLOTS COUNTED: a power's name `{power}`, `{seat}`, `{otherPower}`, `{rightPower}` (each `powerNameWithArticle`); a
+  house's `{house}`, `{wrongHouse}`, `{where}`, `{place}` (each the door's noun). `{ruler}` and every other name slot
+  hold a person. NO SLOT HOLDS A PEOPLE'S NAME.
+- THE COUNT, over the five tables (`people-voices/P1-person-lines.tsv`, `people-voices-2/P2-place-lines.tsv`,
+  `people-voices-2/P2-hearth-lines.tsv`, `rumors/R1-rumor-lines.tsv`, `rumors/R2-whisper-lines.tsv`), 157 versions that
+  hold such a slot, each read: 51 AGREE. 50 in `P1-person-lines.tsv`, in 29 rows of the ruler, favour and standing pools
+  (12 welcoming, 17 transactional, 15 cautious, 6 dismissive; by the first fault a version holds, 44 a verb after the
+  slot, 4 a contraction or possessive alone, 2 a pronoun alone), and 1 in `R1-rumor-lines.tsv`: the maker's note `so.half.crime`, "nothing ties {wrongHouse} to it",
+  whose "it" is `{house}`. The place, hearth, rumor and whisper lines hold none: there every house's or power's slot
+  follows a preposition, or stands as an object, a compound subject ("{power} and {otherPower} are") or before a modal.
+  The first load's power lines outside the converter's block hold no such slot before a verb (five `{seat}`s, each an
+  object).
+- THE CURE, through the tables alone: each of the 51 re-worded so nothing agrees with the slot (the slot after a
+  preposition, as an object, or before "can", "will", "must"), its meaning and its disposition kept; no line added or
+  cut. Then `convert-person-lines.mjs` (106 pools, 530 rows), `node scripts/gen-rumor-lines.mjs` (70 pools, 194 lines;
+  `--check` exit 0), `node scripts/stable-pick-ids-door.mjs --write` (0 added, 0 retired, 29 re-worded; then the
+  baseline matches, 162 scopes, 1731 ids). THE GENERATED SAID FILE MOVED IN TEXT ALONE: with each text masked, every
+  changed version's shape (needs, excludes, card words) is the same before and after (50 versions). No import changed;
+  no file under `src/domain` changed.
+- ONE TEST, `tests/data/voicesLines.test.js` "agrees nothing in number with a power's or a house's name": over every
+  said line, the liar's (with its "in truth") and the rumors', no such slot stands as a subject before a verb of a short
+  named list or before "it"/"its" in its clause, and none takes "'s" wherever it stands; a slot after a preposition is
+  no subject. On the base's generated files it reds, 1 of 16, by 50 versions (the 51st, "I stay with {power} because I
+  believe in it", is a pronoun after a preposition: re-worded by reading, beyond the test's form). On the cure, 16 of
+  16. ONE PLANT: `standing-middle.5` welcoming put back as "{power} has friends here..." in the generated file: red by
+  that one version; out, the file's sha256 equal.
+- OLD BESIDE NEW, EVERY LINE, in `LINES-5.md` part 4 (replacing its "not yet done").
+- THE 32 FILES OF PEOPLE VOICES 4's RESUME PLAN, BY NAME, after the cure (08:45 UTC): 28 of 32 files green, 478 of 491
+  tests (one more than the base: the new arm). THE 13 REDS ARE THE BASE'S, by name and by message, equal to the void run
+  line for line: `voicePlan.test.js` dp-metropolis-10's liar (1); `presumedThings.walker` ARM 2 (1);
+  `tuningRegister.walker` (6); `ui/peopleRollProves` (5, the join's own). No other file touched by this unit's lines
+  moved. The edge guard is not owed: no import under `src` changed.
+
+## SIGNED BY THE SEAT (N-96), PEOPLE VOICES 6
+
+| file | old | new | cause |
+|---|---|---|---|
+| the count's reading (N-96 (b)) | | a contraction or a possessive after the slot ("{seat}'s in charge", "{power}'s word") counted as agreeing | the cheaper of two honest readings: "the Merchant Guilds's word" is the same fault, and its re-wording costs nothing more |
+| `R1-rumor-lines.tsv` `so.half.crime` | "... nothing ties {wrongHouse} to it." | "... nothing ties {wrongHouse} to the crime." | the cheaper cure: a `{crime}` slot there would change the generator's slot list |
+| `tests/data/voicesLines.test.js` | | one arm (the test's form, N-96 (b)): verbs and "it"/"its" after a slot that is no preposition's; "'s" after any slot | the start file's one test; a pronoun after a preposition ("believe in it") is held by reading alone |
+| `tests/lint/stablePickIds.baseline.json` | 29 rows' digests | re-banked by the door's own `--write` | the register's rows of the 29 re-worded lines; ids unchanged, none added or retired |
+
+## FOR THE OWNER'S SIGNING (PEOPLE VOICES 6)
+
+- 51 RE-WORDED VISIBLE LINES, every one old beside new in `LINES-5.md` part 4, for the owner's veto. They print on the
+  maker's own page alone (a person's quote, and the maker's note under a rumor). No tuning value, no size, no golden.
+
+## FOR THE JOINER (PEOPLE VOICES 6)
+
+- FILES THIS SEAT CHANGED after `1205771217d9` (PEOPLE VOICES 5's close, named to the joiner as merge 35):
+  `docs/chair/2026-12-13/nineteenth/people-voices/P1-person-lines.tsv`, `docs/chair/2026-12-13/nineteenth/rumors/R1-rumor-lines.tsv`,
+  `src/data/voices/saidLines.js` and `src/data/rumors/rumorLines.js` (GENERATED from those tables: on a conflict, never
+  merge them by hand; run `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs` and `node
+  scripts/gen-rumor-lines.mjs`, then `node scripts/stable-pick-ids-door.mjs --write`), `tests/data/voicesLines.test.js`,
+  `tests/lint/stablePickIds.baseline.json`, this STATE and `LINES-5.md`. NO FILE UNDER `src/domain` OR `src/components`;
+  no import; no count of lines or pools moved.
+- REDS BY NAME AT THIS TIP: PEOPLE VOICES 5's FOR THE JOINER, unchanged.
+
+## NAMED, NOT BUILT (PEOPLE VOICES 6)
+
+- A pronoun that agrees with a slot standing after a preposition ("I stay with {power} because I believe in it") is out
+  of the one test's reach; none stands now, by reading. A wider test would parse a clause, beyond the release bar.
+
+## RESUME PLAN (PEOPLE VOICES 6)
+
+THE BRIEF IS BUILT WHOLE: the one unit and the close. NOTHING IS LEFT OF THIS SEAT'S UNIT. A successor on any account
+starts from this file alone: read `COMMON-NINETEENTH.md` whole on the chair's record (`lane/chair-2026-11-08`) and the
+chair's entries in `CHAIR-HANDOFF-NINETEENTH.md` newer than N-125 that name this seat or lane; a further unit reaches it
+only so. HOW A LINE CHANGES and THE FILES TO RUN BY NAME: as PEOPLE VOICES 4's RESUME PLAN words them, with
+`tests/data/voicesLines.test.js` now holding the number arm; the 13 reds above are this tip's base. Push only by `git
+push origin HEAD:refs/heads/lane/people-voices-2-2026-12-14`, never an equal head, no pull request.
+
+## LOG (PEOPLE VOICES 6) (UTC, from `date -u`)
+
+- 08:24 (the first `date -u` read) seated; the lane read by name at `1205771217d9`, equal; COMMON, the start file (sha256 matched), the pointed
+  parts and N-112, N-113, N-125 read.
+- 08:28 STEP 1 the base; the first message sent (asks nothing).
+- 08:29 to 08:37 the 51 re-worded through the tables; generators and the door run; the test written, red on the base files, one
+  plant.
+- 08:45 the 32 files by name after the cure; this STATE; the close.

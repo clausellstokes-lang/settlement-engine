@@ -1,4 +1,4 @@
-# LINES 5: FOR THE OWNER (PEOPLE VOICES 5)
+# LINES 5: FOR THE OWNER (PEOPLE VOICES 5; part 4 PEOPLE VOICES 6)
 
 What changed in the town's rumors and in what people say, in plain words. Nothing here reaches a player's page: the
 rumors and the quotes are on your own page alone.
@@ -121,7 +121,70 @@ The one place a card reads which powers a town's tension names was measured: it 
 powers it names, and already only those that stand on the town's roster. Nothing a card says changes. A bookkeeping
 question about it is with the chair.
 
-## 4. NOT YET DONE: "THE MERCHANT GUILDS HAS FRIENDS HERE"
+## 4. A POWER'S NAME NO LONGER TAKES A VERB OF ONE NUMBER (PEOPLE VOICES 6)
 
-A few of a person's lines put a single verb after a power's name, so a plural name reads wrong ("The Merchant Guilds
-has friends here"). They are counted and re-worded by the next seat; no line has changed yet.
+A power's name may be one thing or many ("the Town Council", "the Merchant Guilds"), and a house's too. Some of a
+person's lines put a verb, an "its" or an "'s" straight after such a name, so a plural name read wrong: "The Merchant
+Guilds has friends here". Every such line is re-worded so that nothing in it depends on whether the name is one or
+many: the name moves after a word like "to", "by", "under" or "for", or takes "can", "will" or "must", which read the
+same either way. Each line keeps its meaning and its manner. No line was added or cut, and no rule of when a line is
+said has changed. The name in braces is where the town's own name prints.
+
+Counted over every table of what people say and every rumor table: 51 lines, 50 of them in a person's lines about who
+rules and about their own power, and one in the note under a rumor that only you see. The rumors themselves, the place
+lines and the hearth lines had none: there a house's or a power's name always follows "at", "near", "behind" or
+"between", or stands with another name before "are". No line holds a people's name.
+
+| line | manner | before | now |
+|---|---|---|---|
+| ruler-secure.3 | welcoming | {seat} has kept things steady here, and that counts. | Things have stayed steady here under {seat}, and that counts. |
+| ruler-secure.3 | counting the cost | {seat} runs things, and the dues come in on time. | With {seat} running things, the dues come in on time. |
+| ruler-secure.3 | curt | {seat}'s in charge. | Ruled by {seat}. That's that. |
+| ruler-contested.3 | welcoming | {seat} still holds the seat, but others want it. | The seat is still with {seat}, but others want it. |
+| ruler-captured.2 | welcoming | I'd like to think {seat} still answers to us. | I'd like to think {seat} will still answer to us. |
+| ruler-captured.5 | guarded | {seat} holds the seat, but someone else holds {seat}. | The seat is with {seat}, but someone else holds {seat}. |
+| favour-close.1 | counting the cost | {power} has the seat's ear, and that's worth a great deal. | The seat listens to {power}, and that's worth a great deal. |
+| favour-close.1 | guarded | {power} is close to the seat, perhaps closer than some like. | The seat keeps {power} close, perhaps closer than some like. |
+| favour-close.2 | curt | {seat} likes us. | We suit {seat}. |
+| favour-close.3 | counting the cost | {seat} needs {power}, and {power} needs {seat}. | {seat} and {power} need each other; that's the trade. |
+| favour-close.4 | welcoming | It's good to know the seat values what {power} does. | It's good to know the seat values the work of {power}. |
+| favour-close.5 | counting the cost | {power} has done well out of {seat}'s good will. | The good will of {seat} has paid {power} well. |
+| favour-close.5 | guarded | Everyone knows {power} has the seat's ear, and some don't like it. | Everyone knows the seat listens to {power}, and some don't like it. |
+| favour-cold.1 | counting the cost | {seat} doesn't make life easy for {power}. | For {power}, nothing comes easy from {seat}. |
+| favour-cold.1 | guarded | {seat} keeps a close eye on {power}. | Under {seat}, there's a close eye on every move of {power}. |
+| favour-cold.1 | curt | {seat}'s no friend of ours. | No friend of ours, {seat}. |
+| favour-cold.2 | counting the cost | Every deal {power} makes, {seat} seems to tax twice. | Under {seat}, the tax falls twice on every deal of {power}. |
+| favour-cold.2 | guarded | {power} has to be careful what it says about the seat. | {power} must be careful what gets said about the seat. |
+| favour-cold.3 | counting the cost | {power} gets less from the seat than it gives. | The seat takes more from {power} than it gives back. |
+| favour-cold.4 | welcoming | {power} still does good here, whatever the seat thinks. | {power} will keep doing good here, whatever the seat thinks. |
+| favour-cold.5 | counting the cost | {power} has learned to work around {seat}. | {power} learned long ago to work around {seat}. |
+| favour-cold.5 | guarded | {seat} would like {power} smaller than it is. | {seat} would like {power} made smaller. |
+| standing-high.1 | welcoming | {power} has done a great deal for this place. | This place owes a great deal to {power}. |
+| standing-high.1 | counting the cost | {power} counts for a great deal here, and we know it. | Here a great deal turns on {power}, and we know it. |
+| standing-high.1 | guarded | When you stand as high as {power} does, people watch you. | When you stand as high as {power}, people watch you. |
+| standing-high.1 | curt | {power} matters. Plainly. | Weight here? {power}. Plainly. |
+| standing-high.2 | guarded | Some here resent how much weight {power} carries. | Some here resent all the weight behind {power}. |
+| standing-high.3 | welcoming | {power} looks after this place, and people know it. | This place is looked after by {power}, and people know it. |
+| standing-high.4 | counting the cost | {power}'s word goes a long way in these parts. | In these parts, people listen when word comes from {power}. |
+| standing-high.4 | curt | {power} runs half of it. | Half of it is run by {power}. |
+| standing-high.5 | guarded | Power like {power}'s has to be used carefully. | Power like that of {power} must be used carefully. |
+| standing-middle.1 | welcoming | {power} does steady good here, without much fuss. | Steady good is done here by {power}, without much fuss. |
+| standing-middle.1 | counting the cost | {power} holds its own, and that's enough for now. | {power} can hold steady, and that's enough for now. |
+| standing-middle.1 | guarded | {power} is careful not to overreach. | {power} will take care not to overreach. |
+| standing-middle.1 | curt | {power} gets by. | {power} will get by. |
+| standing-middle.2 | welcoming | {power} has its place here, and a good one. | There's a place here for {power}, and a good one. |
+| standing-middle.2 | guarded | {power} has to mind the stronger ones. | {power} must mind the stronger ones. |
+| standing-middle.3 | counting the cost | {power} earns its keep and asks little. | {power} will earn every coin and ask for little. |
+| standing-middle.4 | counting the cost | {power} has room to grow, and plans to. | There's room for {power} to grow, and a plan for it. |
+| standing-middle.4 | guarded | {power} has learned to keep its head down. | {power} learned to keep out of sight. |
+| standing-middle.5 | welcoming | {power} has friends here, and that's worth a lot. | There are friends here for {power}, and that's worth a lot. |
+| standing-middle.5 | counting the cost | {power} makes a decent living out of being reliable. | Being reliable earns {power} a decent living. |
+| standing-low.1 | counting the cost | {power} has to fight for every scrap here. | {power} must fight for every scrap here. |
+| standing-low.1 | guarded | {power} has few friends here, and we know it. | Few here are friends to {power}, and we know it. |
+| standing-low.2 | counting the cost | {power} gets the leftovers, when there are any. | The leftovers go to {power}, when there are any. |
+| standing-low.3 | welcoming | {power} is small, but our hearts are in the right place. | {power} may be small, but our hearts are in the right place. |
+| standing-low.3 | counting the cost | {power} pays more and gets less than the big ones. | The big ones pay less and get more than {power}. |
+| standing-low.4 | welcoming | I stay with {power} because I believe in it. | I stay with {power} because I believe in what we do. |
+| standing-low.4 | guarded | {power} has to be careful who it upsets. | {power} must be careful not to upset the wrong people. |
+| standing-low.5 | guarded | {power} has been pushed aside before. | Others have pushed {power} aside before. |
+| the note under a half-true rumor of crime (`so.half.crime`) | | The town holds {house}; nothing ties {wrongHouse} to it. | The town holds {house}; nothing ties {wrongHouse} to the crime. |
