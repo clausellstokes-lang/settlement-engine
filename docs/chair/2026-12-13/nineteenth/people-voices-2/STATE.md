@@ -882,3 +882,25 @@ HEAD:refs/heads/lane/people-voices-2-2026-12-14`, never an equal head, no pull r
 - 06:29 U3 (`d464ac258`); one line sent.
 - 06:31 N-117 and N-118 read on the record: N-118 point 5's three anchors found already built on this lane.
 - 06:35 the close: `LINES-4.md` and this section.
+
+# PEOPLE VOICES 5
+
+Seat: PEOPLE VOICES 5, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the successor of
+PEOPLE VOICES 4 on this lane. Start file `docs/chair/2026-12-13/nineteenth/prompts/START-PEOPLE-VOICES-5.txt` on the
+record at `76a249eb0466`, sha256 `df1acdcd...cd276`, matched. The lane read by name at seating:
+`b9c598414bd588ccf971d1e912091a596350a0bc`, equal to the checkout. Read: COMMON whole; the start file and the
+paragraphs it points to (PEOPLE VOICES 4's, 3's, 2's and 1's start files); PEOPLE VOICES 4's part of this file; N-73
+point 1 (c), N-77 points 1 and 2, N-96, N-107 point 2, N-108 point 2, N-112 point 1, N-117 point 3, N-119, N-120 (the
+entry that seats this seat; none newer).
+
+## UNIT 1: THE BASE (07:12 UTC on 2026-12-14)
+
+- `npm ci` exit 0. The three push gates: type ratchet 167 of 167; domain strict 1113 of 1113; lint 0 errors, 40
+  warnings. All three exit 0.
+- THE GENERATORS WITH THEIR CHECK: `node scripts/gen-rumor-lines.mjs --check` exit 0; the person lines' converter
+  (106 pools, 530 rows) leaves `saidLines.js` byte for byte; `node scripts/stable-pick-ids-door.mjs`: the baseline
+  matches the tree (162 scopes, 1731 ids).
+- THE 32 FILES OF PEOPLE VOICES 4's RESUME PLAN, BY NAME: 28 of 32 files green, 475 of 484 tests. THE NINE REDS, EACH
+  THE BASE'S AS PEOPLE VOICES 4's FOR THE JOINER NAMES IT: `voicePlan.test.js` dp-metropolis-10's liar (1);
+  `ui/peopleRollProves` "every state the module names is run on each town" (1); `presumedThings.walker` ARM 2 (1, the
+  mill lines, the staple's); `tuningRegister.walker` (6, `VOICES_TUNING`'s row unbanked). Nothing moved.
