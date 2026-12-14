@@ -2967,3 +2967,26 @@ gates.
 
 SIGNIN 18 BUILT: unit 1 (arm `ea389eae3`, cure `3ce64739d`), unit 2 (arm `04c95bf07`), unit 3 (arm `c81a0e231`, cure
 `27a6b8e56`), unit 4 (arm `980e5c621`, cure `4897e615b`). The close's commit is the one that carries this line.
+
+## SIGNIN 19
+
+`git rev-parse HEAD` at seating: **`f86a2b73278d20967688b24e978bd7fc634403d6`** (the expected tip, equal to the remote's,
+read by name; the checkout deepened). Seat: SIGNIN 19, a builder seat of the nineteenth chair (the start file
+`docs/chair/2026-12-13/nineteenth/prompts/START-SIGNIN-19.txt` on `lane/chair-2026-11-08` at `976f726266d6`, its sha256
+matched). Units: (1) the app's own check narrowed by one condition (the owner's order of 23:35 UTC on 2026-12-13, N-100
+point 2), its particulars by message alone; (2) the joined tree merged into the lane (the lane's unit 6). Setup run by
+this seat: `npm ci`; the browser arms through a scratch config outside the repository (the configured server on :5174,
+the container's browser, traces off; never committed). The base's figures are SIGNIN 18's at this same tip (COMMON
+point 16 (d)).
+
+### UNIT 1, THE CHECK NARROWED BY ONE CONDITION
+
+THE GUARANTEE: a person is only ever sent on to a page of this site, BY THE APP'S OWN CHECK: the check
+(`src/lib/routes.js`, `isSafeNextPath`) refuses a `next` whose path is not already in its plainest form, and such a link
+lands where a refused link lands (/create), never on the site's error screen.
+MEASURED FIRST (00:08 UTC on 2026-12-14), one table sent to the chair by message: none of the arms' or the holder's
+values hold the class and pass at the base, so no stop. The class, made exact by the measure, went by message alone.
+THE ARM, alone, red at the base `f86a2b73278d`: `e2e/signin-one-container.spec.js`, the describe `SIGNIN 19 unit 1`
+(appended), two cases over generated values (a member arriving; a person signing in): both RED at the base; and
+`tests/lib/routes.test.js`, the describe `routes — isSafeNextPath refuses a path not in its plainest form (SIGNIN 19
+unit 1)` (appended), two cases: "refuses each generated value" RED at the base, "still passes every plain page" green.

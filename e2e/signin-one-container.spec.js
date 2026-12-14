@@ -1218,3 +1218,48 @@ test.describe('SIGNIN 18 unit 4: while a request waits, a second press sends not
     ctl.release();
   });
 });
+
+// ── SIGNIN 19 UNIT 1 (the owner's order of 23:35 UTC on 2026-12-13; N-100 point 2): THE APP'S OWN CHECK REFUSES A `next`
+// WHOSE PATH IS NOT ALREADY IN ITS PLAINEST FORM, so that A PERSON IS ONLY EVER SENT ON TO A PAGE OF THIS SITE rests on the
+// check itself, and such a link lands where a refused link lands (/create), never on the site's error screen. The values
+// are generated, each set into a path of this site; the check is asked directly in `tests/lib/routes.test.js`.
+const NOT_PLAIN = (() => {
+  const seps = ['/', '\\'];
+  const dots = ['.', '..', '%2e', '%2E%2e', '.%2e', '%2e.'];
+  const out = [];
+  for (const s of seps) {
+    for (const d of dots) out.push(`/${d}${s}settlements`, `/settlements${s}${d}`, `/settlements${s}${d}${s}founders`);
+    for (const t of seps) out.push(`/settlements${s}${t}`, `/founders${s}${t}settlements`);
+  }
+  return out;
+})();
+
+test.describe('SIGNIN 19 unit 1: a next not in its plainest form is refused by the check and lands where a refused link lands', () => {
+  test('a member arriving at a sign-in address', async ({ page }) => {
+    test.setTimeout(240000);
+    await wireSession(page, true);
+    await page.goto('/create');
+    await expect(headerSignIn(page), 'signed in').toHaveCount(0, { timeout: 10000 });
+    for (const next of NOT_PLAIN) {
+      await moveInSite(page, `/signin?next=${encodeURIComponent(next)}`);
+      await landsOnCreate(page, next);
+    }
+    // anchored: a plain page of this site is still sent on to.
+    await moveInSite(page, `/signin?next=${encodeURIComponent('/founders')}`);
+    await expect.poll(() => pathOf(page), { timeout: 8000 }).toBe('/founders');
+  });
+
+  test('a person signing in at the sign-in address', async ({ page }) => {
+    test.setTimeout(240000);
+    await wireSession(page);
+    for (const next of NOT_PLAIN.filter((v, i) => i % 4 === 0)) {
+      await page.goto('/create');
+      await page.evaluate(() => { try { localStorage.removeItem('sb-mock-auth-token'); } catch { /* none */ } });
+      await page.goto(`/signin?next=${encodeURIComponent(next)}`);
+      const d = page.getByRole('dialog');
+      await expect(d).toBeVisible();
+      await signInFrom(d);
+      await landsOnCreate(page, next);
+    }
+  });
+});
