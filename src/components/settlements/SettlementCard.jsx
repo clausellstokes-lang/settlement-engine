@@ -364,7 +364,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
             <LivingWorldSignalRow model={signals} />
             {!active && (
               <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:GOLD_TXT, background:GOLD_BG, padding:'2px 6px', display:'inline-flex', alignItems:'center', gap:4, fontWeight:700, alignSelf:'flex-start' }}>
-                Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}. Reactivate or export.
+                Frozen{retentionUntil ? ` until ${retentionUntil}` : ''}. Reactivate, export or delete.
               </div>
             )}
             {/* AUDIT-2.2 — a failed read-only export is surfaced here (not silent). */}

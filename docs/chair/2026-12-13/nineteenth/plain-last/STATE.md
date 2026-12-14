@@ -100,6 +100,15 @@ scratch worktree outside the tree. The guard green.
   without a new address needs one option more in `navigate` (a `state` handed to `pushState`), a file outside the
   grant. STOP BY MESSAGE, nothing built; THE FIRST READING STANDS (the step opens the save's Library page).
 
+### THE CHAIR'S MESSAGE OF 17:06 UTC (both open points ruled)
+
+- POINT 1, the share step's panel open on arrival: as T-3 point 4; it waits on the chair's word on the STOP above
+  (the router's `state` option). Not built.
+- POINT 2, BUILT (words only, N-96 (c)): the frozen row's state line reads "Frozen until <date>. Reactivate, export or
+  delete." (was "... Reactivate or export."). No test pinned the old words, so none was re-aimed; the card's
+  neighbours and the guard green (24 of 24). The email template's own line ("Reactivate or export a retained
+  settlement from your library") is another surface, not ruled, not touched.
+
 ### FOR THE OWNER'S CHECKLIST, PLAIN LAST 4 (by the repository alone; nothing hosted was touched)
 
 - THE DELETE ON A FROZEN SAVE (unit 5) RESTS ON MIGRATION `supabase/migrations/179_owner_confirmed_privacy_deletes.sql`
@@ -146,8 +155,8 @@ No stored picture, sample page, golden or figure is known to redden by these cha
    above (the share panel opened on arrival needs a `state` option in `navigate`, `src/hooks/useRoute.js`). If granted:
    `navigate` passes `opts.state` to `pushState`; the coach's share action passes a passing state naming the share
    panel; `SettlementDetail.jsx` starts `shareOpen` from `window.history.state` on mount; red first (the step's press
-   lands with the panel open, a plain visit with it closed), one plant; run the holders of both files by name. Also
-   open for the chair's word: whether the frozen row's state line should name Delete.
+   lands with the panel open, a plain visit with it closed), one plant; run the holders of both files by name. The
+   frozen row's line is BUILT (the chair's 17:06 point 2).
 
 ## PLAIN LAST 3 (the successor by pointer of PLAIN LAST 2; this part is newer than everything below it)
 
