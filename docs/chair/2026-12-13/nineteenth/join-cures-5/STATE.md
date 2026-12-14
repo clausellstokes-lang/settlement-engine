@@ -1150,7 +1150,19 @@ a reader sees changed.
    T-18 that name this seat or lane, then this section.
 2. BUILT: units 1 and 2; unit 3's table; unit 4's measure; unit 5 parts 1 and 2 (`clergyLines`, `processorMatch`,
    `supplyLineWord`, `supplyTownInputs` hold no hole); unit 6 (a), (b) and (c) (above).
-3. OWED: unit 4's lines, built ONLY once the chair signs them (measured and sent: the section above);
+3. OWED, FIRST: UNIT 7, THE SHARING PANEL'S LINES, SIGNED (T-20 point 5 on the record at `409936cddce6`; the chair's
+   message of 21:29 UTC), a unit of its own, pushed alone, one line to the chair. NOT BEGUN: this seat stood at its line.
+   (a) In `src/components/ShareToGallery.jsx :: handleShareUnlisted`, the five lines letter for letter, by case:
+   "Your account is not active, so no link was made." (the hosted side's `account is not active`); "You are signed out.
+   Sign in again to make the link." (`not authenticated`); "This settlement is no longer saved to your account, so no
+   link was made." (`Not found or not owned by caller`); "The link could not be made. Try again." (any other failure,
+   the network's included); "The link could not be made." (`Supabase not configured`, the build with no hosted side).
+   NO LINE SENDS A PERSON TO SUPPORT (ruled). The hosted side's own words never print to a person.
+   (b) The panel's rotate (`handleRotateUnlisted`) and stop (`handleStopUnlisted`) take the same cases, worded by the
+   seat on this pattern under COMMON point 16 (e), and shown old beside new at its close.
+   (c) Red first, one plant a family (making, rotate, stop). Nothing of what the hosted side serves changes; no file under
+   `supabase` is opened; the page's words alone. Every changed visible line goes old beside new into STATE.
+   THEN: unit 4 is done by unit 7;
    unit 5's 79 holes left: `supplyLaws` 54 and `supplyAccount` 25. Each hole a real type (the domain's idiom: a local typedef of the fields read, each
    narrowed where read; the account's output has no typedef yet, so `supplyLaws`' `account` holes wait on one written
    in `supplyAccount.js` from what `supplyAccount` returns); no row added to the baseline or the ledger; after it both
