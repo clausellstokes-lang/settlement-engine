@@ -1730,6 +1730,7 @@ a built house through the door ("kept by the school of arms").
 
 ## FOR THE OWNER (NAMES ROWS BUILD 10, his to strike)
 
+The Latin-inspired (unit 4): "the printer" to "the bookseller"; "Books and broadsheets." to "Books, copied by hand for sale.".
 The Norse-inspired: every name and role word in the unit's commit message, old beside new; and the lines, stored fragment to
 the line a town of the Norse-inspired prints:
 
@@ -1775,27 +1776,62 @@ Town walls twins ("Stone fortifications with gates" to "Earth and timber fortifi
 "Gated earth and timber defences"; "Masonry walls pierced by gates" to "Earth and timber ramparts pierced by gates") are the set;
 (e) `houseNameRowsFive.test.js`'s guarantee case (SIGNED BY THE SEAT above), a part over every culture.
 
+## UNIT 3, THE SURFACES OUTSIDE THE TABS, MEASURED (from 12:18 UTC; no build)
+
+A probe of the page census's walk (scratch, outside the repository): four births (the Norse-inspired city and metropolis, the
+Greek- and South-Asian-inspired metropolis), every house whose name or line the door moves, searched in each surface's text.
+A FIRST TABLE, SENT BY MESSAGE, IS WITHDRAWN BY NAME: its probe built the journal from the raw record, where the app hands the
+module export the print record (`SettlementDetail.jsx`, the one caller: `printRecordOf(settlement, { audience: 'owner' })`).
+Measured again as the app builds it, and sent to the chair:
+
+| surface | the house's NAME through the door | its LINE through the door |
+|---|---|---|
+| the print: Institutions chapter; Defense & Security | yes | yes |
+| the print: Services, Economics & Trade, Tonight, Notable NPCs, Identity | yes | no line printed |
+| the journal (module export): Institutions page; Defense & Security page | yes, save one house below | yes |
+| the journal: Tonight, Crisis, the NPC pages | yes | no line printed |
+| the players' page (the dossier in the player view, over the players' record at rest): Institutions, Defense | yes | yes |
+| the players' page: Services, Power, Economics, Magic, NPCs | yes | no line printed |
+
+NO SURFACE prints the door's name beside the stored line: nothing to build under the chair's ruling. NAMED FOR THE CHAIR, NOT
+BUILT: (a) a mix in reverse: the journal's Institutions page names a house by the view model's DISPLAY label, which the door
+cannot key where it differs from the stored name ("Parish churches (50-100+)" prints "Houses of worship" beside the door's
+line, where the print and the players' page print "Temples"); the cheapest cure, if ruled, names the house by the record's own
+house, which the page's `descOf` already reads (`src/foundry/journalPages.js`, not this lane's file); (b) a person's title
+"Master of the Workhouse" beside "Labour house" (a title, not the door); (c) "Standing Garrison" is an income's name, not a
+house.
+
+## UNIT 4, THE LATIN-INSPIRED PRINTER (N-43 point 9 (b)), ended 12:28 UTC by `date -u`
+
+The Latin-inspired row gains the face "the printer" to "the bookseller" and the line "Books and broadsheets." to "Books, copied
+by hand for sale.", as the Greek-inspired row has them (the house already prints "Copying house"). Red first: the test data
+(`LINE_OLD_WORDS.latin['Printing house']`, `ROLE_WORDS_SHOWN.latin['the printer']`) at the previous src data, 2 of 604 red;
+green after, 604 of 604. Plant: the twin out, 1 red; taken out, sha256 equal (`da6811ed591c2dba`). The 33 files: 1108 of
+1113, the 5 reds the base's own, the walkers' lists equal. THE FIELD: the plan's 192 births hold no Latin-inspired printing
+house; 16 births (the twelve Latin-inspired, two Greek- and two Norse-inspired metropolises) move 0 lines; twelve more
+Latin-inspired cities and metropolises (`nr4x-latin-<size>-<n>`, a scratch plan) hold it in 3: 30 lines move, every one the
+printer's face ("Varro Strabo, the bookseller (Copying house)") or its line; 0 else.
+
 ## FOR THE JOINER (NAMES ROWS BUILD 10)
 
 Since `f8511c1264fc`: `tests/components/bar3ServicesRows.test.jsx` (unit 1: the case CURTAILED re-aimed, signed by the chair;
 the join's red of N-138 point 5 is cured by it); `src/data/houseNamesByCulture.js`, `src/data/houseNameLinesByCulture.js`,
 `src/data/houseRoleWordsByCulture.js`, `tests/domain/display/houseNameCells.data.js`,
 `tests/domain/display/churchLinesElsewhere.test.js`, `tests/components/houseNamesSummaryRoster.test.jsx`,
-`tests/domain/display/houseNameRowsFive.test.js` (unit 2). No import under `src` changed.
+`tests/domain/display/houseNameRowsFive.test.js` (unit 2); `src/data/houseNameLinesByCulture.js`,
+`src/data/houseRoleWordsByCulture.js`, `tests/domain/display/houseNameCells.data.js` (unit 4). No import under `src` changed.
 
 ## RESUME PLAN (NAMES ROWS BUILD 10, current at every push; a successor on any account starts here alone)
 
-1. As BUILD 9's RESUME PLAN item 1, with this seat's sections read too. Unit 1 (the curtailed case) and unit 2 (the
-   Norse-inspired) are BUILT. The base figures are this seat's last push (N-96 (d)). THE TOOLS: the 33 files are every
-   `houseName*` test, the leaf's, the six surfaces', both walkers (presumedThings, negativeAssertionAnchor), the door's
-   guarantee, the crisis mark's and the chain's word (`find tests -name "houseName*" -o ...`, data files out); `mkplan` (192
-   births: 42 `sa1r-<size>-<terrain>`, 24 `sa1s-<crisis>-<size>`, 48 `sab-<culture>-<size>-<plains|coastal>`, 6
-   `sab-germanic-<size>`, 72 `nr4-<culture>-<size>-<plains|coastal>`); `sab-render.mjs <plan> <out> 4` from a worktree of the
-   old tip outside the repository and from the repository, never editing `src` while either renders.
-2. THE CELTIC-INSPIRED IS NOT THIS LANE'S: the second lane builds it (the chair's order at BUILD 10's seating).
-3. A SHORT MEASURE, NO BUILD: for each surface that prints a house outside the dossier's tabs (each section of the printed
-   dossier that names a house or prints its line, the journal the module export writes, the players' page), one row: does the
-   house's NAME go through the door, does its LINE. Sent to the chair. A surface that prints the door's name beside the stored
-   line is a finding; its line follows the door (red first), built if the line allows. A surface plain in both halves is
-   named, not built.
-4. The Latin-inspired printer and its line of books (N-43 point 9 (b)), if the line allows.
+1. As BUILD 9's RESUME PLAN item 1, with this seat's sections read too. Units 1 to 4 are BUILT or MEASURED: the curtailed
+   case, the Norse-inspired rows, the measure of the surfaces outside the tabs (nothing to build; one mix in reverse named for
+   the chair), the Latin-inspired printer. The base figures are this seat's last push (N-96 (d)). THE TOOLS: the 33 files are
+   every `houseName*` test, the leaf's, the six surfaces', both walkers (presumedThings, negativeAssertionAnchor), the door's
+   guarantee, the crisis mark's and the chain's word (data files out); `mkplan` (192 births: 42 `sa1r-<size>-<terrain>`, 24
+   `sa1s-<crisis>-<size>`, 48 `sab-<culture>-<size>-<plains|coastal>`, 6 `sab-germanic-<size>`, 72
+   `nr4-<culture>-<size>-<plains|coastal>`); `sab-render.mjs <plan> <out> 4` from a worktree of the old tip outside the
+   repository and from the repository, never editing `src` while either renders. A probe of a surface builds it AS THE APP
+   DOES (the module export and the print take `printRecordOf(..., { audience: 'owner' })`).
+2. THE CELTIC-INSPIRED IS NOT THIS LANE'S: the second lane builds it.
+3. FIRST, the chair's ruling on unit 3's mix in reverse (the record's entries newer than N-140 that name this lane), if any.
+4. Then, by N-140 point 5 (c): the five's twins, the goal's site, the plain column (BUILD 7's RESUME PLAN items 3 and 4).
