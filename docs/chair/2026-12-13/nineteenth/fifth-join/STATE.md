@@ -1,5 +1,55 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 10: STATE (kept current at every push; FIFTH JOIN 9's and earlier sections below are left as they were)
+
+`git rev-parse HEAD` at seating: becc57644ed6e3ec8a98a6e21ae3eac06669c66b, equal letter for letter to the lane read by name.
+Seat: FIFTH JOIN 10, the joiner seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe).
+Session: session_01ACmDYa7tLBF2Hr9wHXQHRb. Seated at 16:00 UTC on 2026-12-14 (T-1 point 4 (4)).
+Start file: `docs/chair/2026-12-14/twentieth/prompts/START-FIFTH-JOIN-10.txt` on the record at `b00f8b576b8a`, sha256
+`bd0a788880b57e72ef885efa3db8fafb5a022c92b5631cc48817dc361fd3ec74`, checked at seating. NAMED AT SEATING (T-1 point 3 (g)):
+merge 46, the second rows lane of the houses' names at `43076bb4665e`; merge 47, THE NEW FRAME'S SWITCH at `6bfa8ecf4393`,
+on the owner's word (N-145 point 9); each tab's own switch stays held. This seat cures nothing.
+
+## STEP 1, THE BASE (16:06 to 16:08 UTC)
+
+The checkout unshallowed whole; `npm ci` exit 0. By COMMON point 16 (d) the base is FIFTH JOIN 9's. Both lanes read by name at
+16:07 UTC, each equal to the sha named; `git merge-tree` against the join's tip: NO CONFLICT for either.
+
+## THE TABLE OF MERGES (FIFTH JOIN 10)
+
+| n | lane | sha merged | merge commit | conflicts | the lane's own tests | the hook's gates |
+|---|---|---|---|---|---|---|
+| 46 | NAMES ROWS B 2's, `lane/names-rows-b-2026-12-14` (STOPPED at the owner's line, read by the chair at its close: it stands, N-143 point 5; named at seating, T-1 point 3 (g)) | `43076bb4665e98f01866b104093dc7cab44731ad` (read by name at 16:07 UTC: equal) | `f4e545c125661de22b5d580dd3ced11d14aa9404` | NONE; merge base `74c59770ab3a`; 25 ahead, 15 files; one file both sides change, `tests/domain/display/houseNameCallers.scan.test.js`, merged by git; the tree equals git's own merge (`15d6fec71215`); the lock file equal. Its RESUME PLAN read (the eleven cultures' house names; the Celtic-inspired rows, the meeting with the first rows lane at `fb9a00235b06`, the Dwellings, the twins re-worded by the chair's orders) | EVERY TEST FILE UNDER `tests/security` BY NAME, before the push (233 files): 230 green, 1 skipped, 2 red, 2,891 of 2,894 cases green: the join's own two (`houseDescReadCensus` 1; `playerFilesAtRest` 1, red on purpose), as at merge 45. NO SECURITY CASE GREEN IN THE JOIN IS RED ON THIS TREE. 17 files by name besides: the edge guard, the app's own voice, the two that read every test file, `presumptionClasses.walker`, `presumedThings.walker`, the two that read the cells' data (`houseNameCellsWhole`, `houseNameTwinsOwnHouse`) and the 9 test files the merge changes: 13 green, 4 red (4 cases of 930). THE EDGE GUARD GREEN: NO EDGE ADDED. THE APP'S OWN VOICE GREEN: IT REFUSES NO LINE. The 4 red run alone at the first parent `becc57644e` in a scratch worktree: the same four cases red there, bodies equal: THE BASE'S (`mutationCoverageManifest` TOTALITY, 8 security files of the veil's lane with no entry; the anchors walker 4 files, `simulationDrawerPresentation` the base's and merge 42's three; `presumptionClasses` 1 row, `ViabilityTab.jsx` "Forge a settlement first."; `houseNameRowsFive` 1, see the next line). A RED OF MERGE 45 THAT ITS RUN DID NOT REACH (a file outside `tests/security`): `houseNameRowsFive` › "the control: the house shown, the line stands at rest", GREEN at merge 44's tip `90da5d3b66` and at this lane's sha, RED at merge 45's tip and here: the players' record at rest no longer carries the control's line. Named to the chair; nothing cured. NO RED OF THE LANE, NONE OF THE MEETING. Births move by the lane's signed units alone (its STATE's field: the Celtic- and Norse-inspired house lines, every other culture 0) | at the push of this commit |
+
+## HELD FOR THE ONE SIGNING (FIFTH JOIN 10), none taken
+
+None yet (merge 46 brings none).
+
+## RESUME PLAN (FIFTH JOIN 10; kept current)
+
+1. A full clone (`git fetch --unshallow origin`), `npm ci`. This tip's figures are the successor's base (COMMON point 16 (d)).
+2. MADE AND PUSHED: merge 46 (the second rows lane of the houses' names at `43076bb4665e`).
+3. NEXT: MERGE 47, THE NEW FRAME'S SWITCH, `lane/switch-frame-2026-12-14` at `6bfa8ecf4393036ea74b37f837010f144c658fac`
+   (N-145 point 9, T-1 point 3 (g)); measured on merge 46's tree by `git merge-tree`: NO CONFLICT (tree `382d283953cb`), the
+   lock file equal. Mint nothing, re-record nothing, re-aim nothing: its one minting (13 sample pages, `organicSamples`) and
+   its re-aims are held for the join's one signing; each red it brings goes under HELD FOR THE ONE SIGNING with old and new. Its
+   account FOR THE JOINER omits `src/components/organic/dossierRail.css` and `e2e/frame-ribbon-shut.spec.js`. EACH TAB'S
+   OWN SWITCH STAYS HELD.
+4. BEFORE THE PUSH OF EVERY MERGE: every test file under `tests/security` by name (233 files, about 26 minutes, in the
+   background with its exit code in its own log, waited in the foreground under ten minutes a wait); the join's own two
+   reds alone are allowed (`houseDescReadCensus` 1, `playerFilesAtRest` 1); a case green in the join and red on the merged
+   tree is a STOP: nothing pushed, the file and its count alone to the chair. AFTER EVERY MERGE: the edge guard
+   (`tests/architecture/engineCoreLazyEdge.test.js`) and the app's own voice (`tests/lint/appVoice.walker.test.js`) by name,
+   the two that read every test file (`mutationCoverageManifest`, `negativeAssertionAnchor.walker`), and the test files the
+   merge changes; reds classed at the first parent in a scratch worktree outside the repository.
+5. THE JOIN'S REDS AT THIS TIP (outside `tests/security`): `mutationCoverageManifest` TOTALITY (8 veil files), the anchors
+   walker 4 files, `presumptionClasses` 1 row (`ViabilityTab.jsx`), `houseNameRowsFive` the control (merge 45's), besides the
+   earlier rows of FIFTH JOIN 9's RESUME PLAN point 3 not run here.
+6. NOT NAMED until the chair names it by sha: the plain surface's lane again; the join's cures' lane again; the players'
+   gain's lane; the rumors' redesign's lane; the pairing's lane; the name forms' lanes (N-117 point 7 (d)). Each tab's switch.
+7. THE CHAIR MAY STOP EVERY SEAT at the week's line: push what passes the gates, say the tip in one line; a merge half made is
+   abandoned, never pushed. A successor on another account starts from this STATE alone.
+
 # FIFTH JOIN 9: STATE (kept current at every push; FIFTH JOIN 8's and earlier sections below are left as they were)
 
 `git rev-parse HEAD` at seating: a8a9a9eb4e5812d1e02bf61496fc5876c54301c8, equal letter for letter to the lane read by name.
