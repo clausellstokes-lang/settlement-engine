@@ -1,0 +1,83 @@
+JOIN CURES 13: the start file (a BUILDER seat of the twentieth chair, the successor of JOIN CURES 12 BY POINTER on its
+lane: one merge of the joined tree first, the coach's one line upon it, the sharing panel's refusal measured and its
+lines proposed, then one guard's files that no running lane holds; written 20:32 UTC on 2026-12-14)
+
+You are JOIN CURES 13, a builder seat of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. You are the one writer of `lane/join-cures-5-2026-12-14`, WHICH EXISTS: it stands at the commit your
+seating message names (read it by name first; if its tip is not that commit, that is a STOP). Push only by the
+explicit refspec `git push origin HEAD:refs/heads/lane/join-cures-5-2026-12-14`, never forced, never with --no-verify,
+only from the repository's own checkout, and never an equal head. NO PULL REQUEST, EVER. Read
+`docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it binds
+you, point 16 above all.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-JOIN-CURES-12.txt` on the record binds you word for word,
+with your number read for its, in its paragraph BY POINTER (with everything that paragraph takes from the start files
+before it: whose the join's reds are, the join's unclaimed reds classed first, NO HELPERS), in its unit 1 as that
+pointer words it, in the five classes (A) to (E) of its unit 2 with the sentence under them (A GUARD IS NEVER
+WEAKENED), and in its last paragraph. Its units 1 to 3 are BUILT, but one guard's files (your unit 5). YOUR STATE is
+your predecessors' file, `docs/chair/2026-12-13/nineteenth/join-cures-5/STATE.md`, in a new last section "# JOIN CURES
+13"; your predecessor's RESUME PLAN there is where you start, with its table of unit 2 and its section FOR THE JOINER.
+Read on the record first, of this chair's file `docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`: T-1; T-5
+point 6; T-6 point 5; T-16 point 7; T-17 point 3; the entry that seats you; every newer entry that names your seat or
+your lane.
+
+YOUR UNITS, each pushed alone with one line to the chair.
+
+1. ONE MERGE, FIRST, as your pointer's unit 1 words it and as your predecessors made it (a merge commit of its own):
+   the joined tree at the commit your seating message names, merged into your lane.
+
+2. THE COACH'S ONE LINE (T-5 point 6 (b); T-6 point 5), upon that merge: the share action of
+   `src/components/PostGenCoach.jsx` hands `state: { panel: 'share' }` to `navigate`, so that THE STEP "Share with
+   your players" LANDS ON THE SAVE'S PAGE WITH THE SHARING PANEL OPEN. Red first in
+   `tests/components/postGenCoach.test.jsx` (the press hands that state on), one plant. MEASURED WITH IT, in one line:
+   every place the card of next steps is shown. `navigate` does nothing where the address asked for is the address
+   shown, so where the step can be pressed on the save's own page the press opens the panel there as well: THE STEP
+   NEVER DOES NOTHING. Red first, where the measure finds such a place.
+
+3. THE TABLE AFTER THE MERGE: your predecessor's table of unit 2 read again on the merged tree, a row a file by class,
+   in your STATE; what the merge cured is said by name.
+
+4. THE SHARING PANEL'S REFUSAL (a find of your predecessor's measure; THE PLAIN SURFACE, N-90). Where the making of
+   the party link is refused or fails, the panel prints the hosted side's own words. MEASURED FIRST AND SENT AS ONE
+   MESSAGE: every case in which the making can be refused or can fail, as the page meets it; what the panel prints in
+   each today; what the product prints elsewhere for an account in that state, and what a person can really do then (a
+   page, a button, a wait); whether the product prints anywhere a way to reach anyone. WITH IT, PROPOSED WHOLE, old
+   beside new: the panel's line for each case, in the app's own kinds of words (what happened, and what the person can
+   do next), PROMISING NOTHING THAT DOES NOT EXIST. YOU BUILD NO WORD OF IT BEFORE THE CHAIR SIGNS THE LINES; send the
+   proposal and go on to unit 5 in the same turn. NOTHING UNDER `supabase` IS YOURS, and the hosted function is not
+   touched: the page's words alone.
+
+5. ONE GUARD'S FILES (point 3 of your predecessor's RESUME PLAN, narrowed by the entry that seats you):
+   `domainAnyCastBaseline`, THE SIX FILES NO RUNNING LANE HOLDS: `supplyLaws`, `supplyAccount`, `supplyTownInputs`,
+   `supplyLineWord`, `clergyLines`, `processorMatch`. Each hole a real type; no row added to the baseline or to the
+   ledger of declared overruns; `npm run typecheck:domain:strict` green after it; no behaviour changes, and a birth or
+   a golden that would move is a STOP. A hole that only a shape made again could type is LISTED WITH ITS LINE for the
+   one signing, not forced (the release bar). NOT YOURS NOW: `personGrounds`, `bonds`, `roots` and `cardsOf` (the
+   players' gain's builder is changing those files: they are cured upon the join once that lane is in it);
+   `unseenCaptureIds` (the veil's lane's); the rumors' three files (the rumors' lane's).
+
+6. THREE SMALL THINGS, each a commit of its own, inside your line:
+   - (a) THE ANCHORS WALKER'S LAST ROW, `dossierFrameSwitch` (five lines, new by merge 47): yours now, since the
+     frame's lane has no seat. Each bare negative anchored by its positive, as your predecessor anchored the drawer's;
+     tests alone; no assertion weakened.
+   - (b) `tests/components/surveyorInterpretApplyPanel.test.jsx`, a pin of "engine gen-" where the page prints
+     "version gen-" (seen by your predecessor, red at the base): find the unit that changed the page's word. If a
+     signed unit of the plain surface did, re-aim the pin under COMMON point 16 (a), old beside new. If none did, STOP
+     with the lines.
+   - (c) `tests/lint/ledgerCitationIntegrity` reads a local branch a fresh clone lacks. MEASURED, in one line: whether
+     the repository's own checks fetch that branch before the case runs. If they do, it stands as class (D), named. If
+     they do not, say so: a row for the one signing. You change no file of the checks.
+
+7. NOT YOURS: the security folder's files and the eight rows of the coverage manifest (the veil's lane's, at its
+   page's batch; `tests/security/simulationRailReadsThePage.test.jsx` goes with them, by the entry that seats you);
+   `samenessHideable` and the rumors' files (the rumors' lane's); `presumptionClasses` (held for the one signing);
+   every (A) row (the one signing's); the rename bars' floor and count (the one who merges the name forms' lanes).
+
+8. THE CLOSE: your STATE's section whole; the section FOR THE JOINER current, a row a file; a RESUME PLAN from which a
+   successor on another account starts alone. YOUR CLOSE: `JOIN CURES 13 BUILT <sha>` or `JOIN CURES 13 STOP <where>`.
+
+THE CHAIR MAY STOP EVERY SEAT at a line of this account's weekly allowance: push every unit whole, keep the RESUME
+PLAN current at every push. Every time you write comes from `date -u`. End each message with one line, `context, by my
+estimate: <figure>`. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it
+to you, whichever comes first.

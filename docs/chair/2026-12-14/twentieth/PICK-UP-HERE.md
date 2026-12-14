@@ -13,18 +13,18 @@ by itself; the next chair rules on each step.
 4. Read every lane's tip by name before you rely on it, and each lane's STATE, whose RESUME PLAN stands at its foot. A
    seat of another account cannot be reached.
 
-## The seats; the newest entry of the handoff says where each stands (this table as T-17 stands)
+## The seats; the newest entry of the handoff says where each stands (this table as T-18 stands)
 
 RUNNING, or briefed and taking a place as one frees:
 
 | seat | lane | start file |
 |---|---|---|
 | PLAYERS GAIN BUILD 4 (security: the two lines' own draws under T-13 point 2 (a); THE LIFTING OF A RUMOR WAITS ON THE CHAIR'S WORD) | `lane/players-gain-build-2026-12-14` | `START-PLAYERS-GAIN-BUILD-4.txt`, with T-16 point 2 |
-| SERVER-VEIL 35 (security: the meeting at the tip of T-16 point 2 (d), the chain's one change, the proofs, the page's batch; THE MINT'S LENGTH IS BUILT, T-16 point 1 (a)) | `lane/server-veil-2026-12-06` | `START-SERVER-VEIL-35.txt`, with T-15 and T-16 points 1 (a), 2 (d), 4 and 5 |
-| VEIL LENS MEASURE 1 (security: three measures before the chain's change is closed; it cures nothing) | `lane/veil-lens-measure-2026-12-14` | `START-VEIL-LENS-MEASURE-1.txt`, with T-15 point 2 (c) and T-16 point 4 (b) |
-| RUMORS REDESIGN 3 (security: THE KEY'S REACH on the rumors through the one door; the measure again) | `lane/rumors-redesign-2026-12-14` | `START-RUMORS-REDESIGN-3.txt`, with T-16 point 3 |
-| JOIN CURES 12 (the join's red lint cases classed, its own cured by class; the share step's opening) | `lane/join-cures-5-2026-12-14` | `START-JOIN-CURES-12.txt`, with T-16 point 7 |
-| FIFTH JOIN 10 (the joiner; merge 49, the plain surface's last lane, being proved; merge 50 the print's lane, T-14 point 2) | `lane/fifth-join-2026-12-13` | `START-FIFTH-JOIN-10.txt` |
+| SERVER-VEIL 35 (security: the meeting at the tip of T-16 point 2 (d); ONE PLAN FIRST for the three rows of T-18 point 3 (a); the chain's one change, the proofs, the page's batch with T-18 point 3 (d); THE MINT'S LENGTH IS BUILT, T-16 point 1 (a)) | `lane/server-veil-2026-12-06` | `START-SERVER-VEIL-35.txt`, with T-15, T-16 points 1 (a), 2 (d), 4 and 5, T-17 points 4 and 5 and T-18 point 3 |
+| VEIL LENS MEASURE 2 (security: the measure under each eye a maker can close and one quick pass, before the chain's change is closed; it cures nothing) | `lane/veil-lens-measure-2026-12-14` | `START-VEIL-LENS-MEASURE-2.txt`, with T-15 point 2 (c) and T-18 point 3 |
+| RUMORS REDESIGN 4 (security: the rumors' draws moved onto the one door, T-18 point 2; the measure again; the join's three finds in its files; twenty rumors old beside new) | `lane/rumors-redesign-2026-12-14` | `START-RUMORS-REDESIGN-4.txt`, with T-18 point 2 |
+| JOIN CURES 13 (one merge of the join; the coach's one line; the sharing panel's refusal measured and its lines proposed; one guard's six files) | `lane/join-cures-5-2026-12-14` | `START-JOIN-CURES-13.txt`, with T-18 point 7 |
+| FIFTH JOIN 10 (the joiner; merge 49 pushed, T-17 point 3; merge 50, the print's lane, being proved) | `lane/fifth-join-2026-12-13` | `START-FIFTH-JOIN-10.txt` |
 | NAMES ROWS B 5 (the houses' names: the Mesoamerican-inspired twins first, the Steppe-inspired, the six siege lines of T-16 point 6 (c), then its predecessor's order) | `lane/names-rows-b-2026-12-14` | `START-NAMES-ROWS-B-5.txt`, with T-17 points 2 (a) and 6 |
 | NAME FORMS C 5 (the third lane's seven held reds) | `lane/name-forms-c-2026-12-14` | `START-NAME-FORMS-C-5.txt` |
 | NAME FORMS MEET 2 (the last two meetings of the name forms' lanes; the rename bars set at the last) | `lane/name-forms-build-2026-12-13` | `START-NAME-FORMS-MEET-2.txt` |
@@ -37,9 +37,10 @@ PLAYERS GAIN BUILD 2 (T-10 point 1; T-11 point 1); SERVER-VEIL 33 (T-11 point 3)
 NAMES PAIR 4 (T-12 point 3); NAME FORMS C 3 (T-12 point 4); RUMORS REDESIGN 2, NAMES ROWS B 3, NAME FORMS D 3 and
 PRINTED MEASURE 2 (T-14 points 2 and 3); SERVER-VEIL 34, NAME FORMS MEET 1, NAME FORMS C 4, NAME FORMS D 4, NAMES PAIR
 5 and PLAYERS GAIN BUILD 3 (T-16 point 1); NAMES ROWS B 4, AFRICA WEST RESEARCH 2 and AFRICA EAST RESEARCH 2 (T-17
-point 2).
+point 2); RUMORS REDESIGN 3, JOIN CURES 12 and VEIL LENS MEASURE 1 (T-18 point 1).
 
-OWED, NOT YET SEATED OR BRIEFED: the chair's ruling of the two research lanes' rows, and the owner shown them (T-17
-point 2 (b)); the join's cures' next seat (one guard's eleven files, T-17 point 3); the name forms' strays and one
-people a town, after the last meeting; the East-Asian-inspired culture made two (it picks K12-S7's two cases again,
-T-16 point 1 (d)); the two African-inspired cultures, last.
+OWED, NOT YET SEATED OR BRIEFED: the owner shown the two research lanes' rows as T-18 point 6 rules them; one short
+third sitting of the West's research for one women's list (T-18 point 6 (b)); the four voices files of one guard, upon
+the join once the players' gain's lane is in it (T-18 point 7 (b)); the name forms' strays and one people a town,
+after the last meeting; the East-Asian-inspired culture made two (it picks K12-S7's two cases again, T-16 point 1
+(d)); the two African-inspired cultures, last.

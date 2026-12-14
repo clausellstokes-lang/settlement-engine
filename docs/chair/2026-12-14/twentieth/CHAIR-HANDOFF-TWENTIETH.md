@@ -1289,3 +1289,117 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
   - 7. A CORRECTION BY NAME (rule 29): two of the chair's messages of this stretch, to VEIL LENS MEASURE 1 and to JOIN
     CURES 12, carried a time for which the clock was not read. Both were sent between 20:01 and 20:03 UTC, and no
     ruling rests on either time.
+- **T-18 THREE CLOSES AT THEIR LINES AND THE COUNT CORRECTED BY NAME; THE RUMORS' DRAWS RULED ONTO THE ONE DOOR; THE
+  LENS MEASURE'S THIRD TABLE RULED AND A SECOND ROW ADDED TO THE CHAIN'S ONE CHANGE; THE READER'S SEARCH MEASURED; THE
+  RESEARCH ROWS RULED; THREE SUCCESSORS BRIEFED (written 20:32 UTC on 2026-12-14).**
+  - 1. THE CLOSES, each lane's tip read by name at 20:22 UTC.
+    - (a) RUMORS REDESIGN 3 STOPPED AT ITS LINE, its lane at `17f07ad6cefd16c1fec832c02da8b2a7ae9e562a`. Its unit 3
+      (the owed cure of T-7 point 2, and the cure of the chair's find: a dead wrong rumor of a debt passes over one
+      whose own card says they owe, so that the maker's line under it says nothing that card contradicts) READ BY THE
+      CHAIR line by line: IT STANDS. Its unit 4 was pushed at `ebc192d3b01b0bdfd44ea00536b41d53fc1531a9` ON A
+      CONSTRUCTION OF ITS OWN: the chair's two messages that named the one door reached it only after that push, since
+      a message is read when a turn ends. The fault is the chair's order of work, which left a ruling in messages
+      alone while a seat built; it is not the seat's. UNIT 4'S CONSTRUCTION IS NOT SIGNED, AND THE RUMORS' LANE IS
+      NAMED TO THE JOINER AT NEITHER TIP.
+    - (b) JOIN CURES 12 BUILT at `70885285b0d441cbf0734870d3b931c3f14f5b88` and then stopped at its line at
+      `7c863e42e8c50acf6bddb6e98ef96867ec8c56ba` (its STATE alone upon the first). READ BY THE CHAIR: the share step's
+      opening, line by line (one option, `state`, handed on by `navigate` with the address unchanged; the save's page
+      starts its sharing panel open where the history's state names it): IT STANDS, with one thing its successor
+      measures (point 7 (a)). Its two classes of the lint guards' rows (the guards' own rows re-aimed; five test
+      files' seed loops and one anchor) stand as its table gives them; no guard is weakened and no file is let off
+      one.
+    - (c) VEIL LENS MEASURE 1 MEASURED at `1f75b352f32026acb9710909f63320893ee410a0`, closed at its line: its first
+      and third measures made and ruled; its second and one quick pass owed to its successor. CHECKED BY THE CHAIR:
+      against its base the lane differs by its own STATE alone.
+    - (d) A CORRECTION BY NAME (rule 18): T-17 point 6 says TEN RUN THEN. They did not. When that entry was pushed and
+      NAMES ROWS B 5 seated, RUMORS REDESIGN 3 and JOIN CURES 12 had closed: EIGHT ran, and seven after the measure
+      seat's close.
+  - 2. THE RUMORS, RULED.
+    - (a) THE LANE DOES NOT GO BACK. RUMORS REDESIGN 4 moves the rumors' draws onto the one door
+      (`src/domain/display/seedDraw.js`, T-16 point 2), taken byte for byte. CORRECTED BY NAME: the chair's message of
+      19:48 UTC to RUMORS REDESIGN 3 said that a draw which only chooses the app's words stays as it is. RULED NOW: IN
+      THE RUMORS EVERY DRAW STANDS ON THE DOOR WHERE THE RECORD HOLDS A SEED, none sorted out; the mark in a rumor's
+      id comes from the door as well; NO HASH IN THE RUMORS' FILES TAKES THE SEED BUT THE DOOR'S, AND THE STORED SEED
+      IS READ THERE BY THE DOOR ALONE. T-15 point 2 (a) stands for every other lane as written; here the chair orders
+      more than that rule asks, and its reason goes by message.
+    - (b) A RECORD THAT HOLDS NO SEED, SIGNED as built: its rumors are dealt on the maker's page as today AND NONE CAN
+      BE LIFTED; a mark of lifting that names no rumor the record now deals lifts nothing (T-15 point 2 (f)).
+    - (c) THE SEAT'S TWO STOPS. The whisper's floor: THE FLOOR AND THE CEILING STAND; if the case is red after the
+      move, its field widens to the smallest of the wide fields measured on which it holds with three deviations of
+      its count to spare, signed here in advance, old beside new in the lane's STATE. The mix of kinds: the start
+      file's words mean EACH TOWN'S COUNT AND ITS QUOTAS, WHICH STAND; which kind a place falls to when the record
+      cannot fill its own moves with the key: SIGNED.
+    - (d) THE MEASURE AFTER, by count alone as the lane's STATE holds it: over 528 towns 1,299 rumors can be lifted
+      (505 true, 459 half right, 335 dead wrong), and by the lane's own measure none of them is of the class it calls
+      tellable. The key's reach before and after is with the chair by message; one class it leaves is classed by the
+      successor as the chair's message words it.
+    - (e) FOR THE JOINER, when the rumors' lane is named: `tests/domain/voices/voicesWhisper.test.js` meets hunks of
+      two lanes (the cures' lane's seed loops, the rumors' lane's births re-aimed): both are kept. The same holds for
+      the roots' and the bonds' test files between the cures' lane and the players' gain's lane.
+  - 3. THE VEIL.
+    - (a) THE LENS MEASURE'S THIRD TABLE (the readers' chronicle, T-16 point 4 (b)), RULED. The guarantee holds on the
+      readers' page and on the page's twin; ON THE HOSTED SIDE IT IS NOT YET HELD. ONE ROW MORE FOR THE CHAIN'S ONE
+      CHANGE, by its label and its word: THE HOUSE HIDDEN WHOLE. THE HOSTED SIDE SERVES NO HOUSE THAT THE READERS'
+      PAGE HIDES WHOLE, IN THE RECORD OR IN A LINE OF THE CHRONICLE. It takes T-16 point 4 (b)'s row into itself.
+      SERVER-VEIL 35's, with the row of T-17 point 5 and with a person's name in an event's line (T-16 point 4 (c)),
+      which may now be planned with them: ONE PLAN BY MESSAGE, THREE ROWS, AND NOTHING OF IT BUILT BEFORE THE CHAIR
+      RULES THE PLAN. IF A ROW CANNOT BE BUILT SOUNDLY INSIDE THE RELEASE BAR, IT IS TOLD TO THE OWNER PLAINLY AS A
+      NAMED LIMIT, AND THE PRODUCT'S SENTENCE ON HIDING STAYS AS IT STANDS: A CLAIM OF PROTECTION IS NOT MADE BEFORE
+      IT IS TRUE.
+    - (b) THE ROWS OF THE LENS MEASURE ARE STILL NOT ALL RULED: the measure under each eye a maker can close and the
+      quick pass are VEIL LENS MEASURE 2's. THE CHAIN'S LAST CURE IS NOT PUSHED AND THE PROOFS ARE NOT STARTED (T-15
+      point 2 (c)).
+    - (c) T-14 point 1 (b) closed some labels as NOT FOUND. The third table may stand on the ground of one of them:
+      SERVER-VEIL 35 is asked to say, and if it does, that closure is corrected by name in the entry that rules its
+      plan.
+    - (d) THE SECURITY FOLDER'S RED CASES UNDER THE LINT GUARDS, as JOIN CURES 12's table lists them (three files of
+      the veil's, one seed loop, the eight rows of the coverage manifest, and
+      `tests/security/simulationRailReadsThePage.test.jsx`, which a closed lane brought), ARE THE VEIL'S LANE'S, AT
+      ITS PAGE'S BATCH: a security seat cures each by a stronger case or by the guard's own row, never by a case
+      weakened.
+  - 4. THE READER'S SEARCH, MEASURED by NAMES PAIR 6 (its batch 7b (a)) over 66 born towns, as born and again with
+    each paired leader's house veiled: THE READER'S SEARCH INDEX HOLDS NOTHING THE READERS' RECORD WITHHOLDS, neither
+    a card, nor a field of a card, nor a word of an office. HOLDS; no row. Its note on the maker's own preview is read
+    and nothing is ordered of it: that matter is closed by the owner's word in the nineteenth chair's record.
+  - 5. THE NAME FORMS AND THE HOUSES' NAMES: NAME FORMS C 5, NAME FORMS MEET 2 and NAMES ROWS B 5 each confirmed its
+    base and its start file's sha256. NAME FORMS C 5 pushed its first re-pick at
+    `08194e101da50c4b4f797fd14dc2a2779c1d6abb`, tests alone. The one who merges is merging the fourth lane.
+  - 6. THE RESEARCH, RULED (T-17 point 2 (b)), both lanes' files read whole by the chair. NO ROW IS WIRED BEFORE THE
+    OWNER IS SHOWN THEM.
+    - (a) ADMITTED, by T-8 point 2 (a)'s count: the Hausa lists, the first people of the West-African-inspired
+      culture; the highland lists, the first people of the East-African-inspired culture. The highland's count stands
+      by the window's letter (T-2 point 7 (b)): five of its women's names, written within two centuries after the age,
+      are names of the age.
+    - (b) CANDIDATES, NOT BUILT: the Yoruba lists, the women's six short: ONE SHORT THIRD SITTING aimed at the women's
+      list alone, when a place is free. The Mande and the Nile lists, short: no further sitting is ordered. The coast
+      stays as T-8 point 2 (e) left it.
+    - (c) NAMES. The kings' bynames stay (T-8 point 2 (c)). A name under four letters leaves ("Gaa"), as the
+      Mesoamerican-inspired lists were ruled. "Diane" leaves. The names of the eighteenth century stand by the window.
+      "Bawa" stays out, as its lane's file says. "Zama" and "Zenabu" both stay. "Triban" stands. The famous names stay
+      apart.
+    - (d) PLACES. The half "Igbo-" stays out. A whole town name equal to a real town's is barred by a list the build
+      makes; the lanes' files name the halves that would make one. The East's halves taken from a gazetteer's glosses
+      stand.
+    - (e) HOUSES AND TITLES. "Wells and cisterns" stands as the chair's plain coinage for the water house; the second
+      water house's word is ruled at the build. Two-word titles stand. The Nile's titles are ruled only if the Nile is
+      built. Where a stored house name carries a word that the five other cultures' rows replace, the new culture
+      takes a row too, proposed whole by the build's builder, signed by the chair and shown to the owner.
+    - (f) THE OWNER IS SHOWN both lanes' files for him with these rulings beside them. The build is seated last, after
+      the East-Asian-inspired culture is made two (N-145 point 7).
+  - 7. THE JOIN AND ITS CURES.
+    - (a) A FIND OF JOIN CURES 12's MEASURE, THE PLAIN SURFACE'S (N-90): where the making of the party link is refused
+      or fails, the sharing panel prints the hosted side's own words. JOIN CURES 13 measures every such case and
+      proposes whole lines, old beside new, promising nothing that does not exist; the chair signs them and the owner
+      is shown them. With its first unit it measures every place the card of next steps is shown, so that THE STEP
+      "Share with your players" NEVER DOES NOTHING.
+    - (b) THE TABLE'S ROWS, ROUTED: the drawer's anchor is cured on the cures' lane and leaves the join's list when
+      that lane is merged; the frame's five anchors go to JOIN CURES 13, the frame's lane having no seat; of one
+      guard's eleven files, the six no running lane holds are JOIN CURES 13's, the four of the voices are cured upon
+      the join once the players' gain's lane is in it, and one is the veil's; one case that reads a branch a fresh
+      clone lacks is measured against the repository's own checks.
+    - (c) FIFTH JOIN 10 is proving merge 50, the print's lane.
+  - 8. BRIEFED, AND SEATED WHEN THIS ENTRY IS PUSHED: RUMORS REDESIGN 4 (`prompts/START-RUMORS-REDESIGN-4.txt`,
+    security), VEIL LENS MEASURE 2 (`prompts/START-VEIL-LENS-MEASURE-2.txt`, security, a measure) and JOIN CURES 13
+    (`prompts/START-JOIN-CURES-13.txt`). TEN ARE TO RUN THEN, AND THE NEXT ENTRY SAYS HOW MANY DID: SERVER-VEIL 35,
+    PLAYERS GAIN BUILD 4, RUMORS REDESIGN 4, VEIL LENS MEASURE 2 and NAMES PAIR 6 (security); FIFTH JOIN 10 and JOIN
+    CURES 13 (the join); NAME FORMS C 5, NAME FORMS MEET 2 and NAMES ROWS B 5 (the name forms and the houses' names).
