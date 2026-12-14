@@ -392,3 +392,42 @@ voices' 13 files under `tests/domain/voices/`, `tests/data/voicesLines`, `tests/
 - 03:56 UTC unit 6, the close: LINES.md, this STATE whole.
 - 03:58 UTC the chair's entry of 03:43 UTC, point 1 (c), read on the record: named in the RESUME PLAN as the unit not built.
 - 04:03 UTC the chair's messages of 03:18 and 03:35 UTC, read at 04:02 after the close: three units named in the RESUME PLAN (U7, U8, U9), not built.
+
+# PEOPLE VOICES 3
+
+Seat: PEOPLE VOICES 3, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the successor of
+PEOPLE VOICES 2 on this lane. Start file `docs/chair/2026-12-13/nineteenth/prompts/START-PEOPLE-VOICES-3.txt` on the
+record at `946aada02cf2`, sha256 `6f90758a...b53d734`, matched. The lane read by name at seating:
+`c648ca694a8dc8502a5b8c7dece04b2fc156ae97`, equal to the checkout. The base's figures are PEOPLE VOICES 2's above
+(COMMON point 16 (d)); only the files a unit touches are run.
+
+## THE MERGE OF THE RUMORS' LANE (04:36 UTC on 2026-12-14)
+
+`lane/rumors-2026-12-14` merged ONCE, at `16922e6e1fba9f93c80a2e716304d09005325edc` exactly (RUMORS 1's close), as the
+seating message orders: no conflict. The tree now holds the whisper and the town's rumors; the counts this seat moves are
+that lane's (520 rows in 104 pools in the converter's block; 848 lines in 158 pools in the data test). Nothing of the
+rumors' files is this seat's (`src/domain/rumors`, `src/data/rumors`, its tab, its tables, its tests).
+
+## UNIT 1: ONE LINE RE-WORDED (04:41 UTC)
+
+`dislikes-safety-lawless`, cautious, the fifth: "The law here looks the other way." becomes "You learn to settle your
+own troubles here." (the chair's wording, taken as given). The other thirteen of PEOPLE VOICES 2's list stand as
+written. Through the converter (only that line of `saidLines.js` moved) and the door (`1 re-worded`, no id added or
+retired). RUN BY NAME: `data/voicesLines`, `domain/voices/voicesPlaceGrounds`, `lint/stablePickIds.walker`,
+`lint/styleLaw.walker`, `lint/presumptionClasses.walker`: 5 of 5 files, 96 of 96.
+
+## RESUME PLAN (PEOPLE VOICES 3)
+
+A successor (on any account) starts from this file alone. Read COMMON-NINETEENTH whole, the start file named above, and
+the chair's entries on the record newer than N-113 that name this seat or lane. Units in order, each pushed alone:
+- U1 BUILT (above).
+- U2: re-word `SAID.person.standing-high.3` cautious ("A strong {power} draws envy as well as respect." becomes
+  "Strength like {power}'s draws envy as well as respect.") in `docs/chair/2026-12-13/nineteenth/people-voices/
+  P1-person-lines.tsv`; the guard arm in `tests/data/voicesLines.test.js` over the four tables the converter reads
+  (the whisper's included), red before the re-wording and green after.
+- U3: the two named hearth pools and the plan's change (start file, UNIT 3), red first with one plant.
+- U4: three anchors in `tests/domain/voices/voicesBonds.test.js` (start file, UNIT 4).
+- U5: the sameness table, turned (PEOPLE VOICES 2's RESUME PLAN, U9), a measure only.
+- The close: `LINES-3.md` beside `LINES.md`; this section whole; `PEOPLE VOICES 3 BUILT <sha>` to the chair.
+Every line change: edit the table, then `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`,
+then `node scripts/stable-pick-ids-door.mjs --write`; never by hand.

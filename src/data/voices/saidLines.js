@@ -5350,7 +5350,7 @@ export const SAID_LINES = deepFreeze({
       versions: {
         welcoming: { text: 'Nobody here should have to sleep with one eye open.' },
         transactional: { text: 'Half my trouble here is guarding what I have.' },
-        cautious: { text: 'The law here looks the other way.' },
+        cautious: { text: 'You learn to settle your own troubles here.' },
         dismissive: { text: 'Bad streets.', needs: ['tier: ≥ village'] },
       } },
   ],
