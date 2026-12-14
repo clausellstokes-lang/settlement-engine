@@ -1,0 +1,114 @@
+# JOIN CURES 5: STATE (kept current at every push)
+
+Seat: JOIN CURES 5, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), among the ten
+(N-113 point 8; N-114 point 1). Session: session_01FbPLbc4B3FXGF7qpkjQhEX.
+Lane: `lane/join-cures-5-2026-12-14`, made at `8ec7518da6831b1956fff5b8b96bb2272e0cbcde` (the fifth join's tip after its
+merge 20, read by name at seating, letter for letter; an ancestor of that lane's tip). Start file:
+`docs/chair/2026-12-13/nineteenth/prompts/START-JOIN-CURES-5.txt` on the record at `946aada02cf2`, sha256
+`b806270ffca509759e3479fabfd83db1aa03154c0c30e2eba9b25ad832e0fae6`, checked at seating; bound by pointer to
+`START-JOIN-CURES-4.txt` and through it to the earlier start files, narrowed by the release bar (N-77 points 1 and 2) and
+by COMMON point 16. This lane merges nothing and records nothing again.
+
+## STEP 1, THE BASE (04:37 to 04:58 UTC on 2026-12-14)
+
+The checkout unshallowed whole; `npm ci` exit 0. By COMMON point 16 (d) the base's gates are the joiner's (ratchet 167 /
+167, strict 1,113 / 1,113, lint 0 errors and 40 warnings); they run again in the hook at this lane's first push. EVERY ROW
+run by name on the base in one run (11 files, 04:37 to 04:39 UTC): all 11 red, 16 tests. Measures in a scratch worktree
+outside the repository, the lock file equal. Sent to the chair at 04:58 UTC.
+
+| row | the test | today | class | the move |
+|---|---|---|---|---|
+| A1 | `tests/build/engineChunkLazy.test.js` (1), `tests/build/supplyTablesLazy.test.js` (2) | red | KEPT STOP | MEASURED: a pin cannot take the two files off the first paint. The chain, by the test's own spelling: `main.jsx` > `store/index.js` > `store/settlementSlice.js` > `domain/events/canonRelationshipLinkage.js` > `domain/region/graph.js` > `domain/region/deriveRegionalState.js` > `domain/supply/listEntryGoods.js` > `supplyLaws.js` > `supplyAccount.js` > `data/supplyRecipes.js`; `listEntryGoods.js` imports `data/supplyGoods.js` itself. The edge `deriveRegionalState` > `listEntryGoods` is the engine's (ENGINE STEP 9, `3ec4002d73`), met at merge 15 with JOIN CURES 1's excision (merge 8). Nothing built; the chair's word |
+| A2 | `tests/ui/chainCardNoHouse.test.jsx` (2, the ledger's) | red | (1), on the chair's word | MEASURED: the staple's guard reads a line whose label text is `Via`; the joined kit prints every capitals label with the owner's colon (`Devices.jsx :: labelWords`, look ledger 9, `6f45ad2b14`), so the ledger prints `Via:` and the guard reads none. The one re-aim: the label compared to `Via:` and its value read after that label. Not built before the chair's word |
+| B | `tests/foundry/journalChainStateIsTheCards.test.js` (1) | red | (1), signed in advance | `r2r-hamlet-18` holds no river mill chain (merge 15). Re-keyed to `r2r-hamlet-29`, unit 4 |
+| C | `tests/lint/mutationCoverageManifest.test.js` TOTALITY (14 files) | red | (1) | unit 1 |
+| C | `tests/lint/negativeAssertionAnchor.walker.test.js` (27 sites in 13 files; the quarantine) | red | (1) | unit 2 for 24 in 12; `domain/voices/voicesBonds` 3, THE VOICES' BUILDER'S |
+| C | `tests/lint/entropyRootCensus.walker.test.js` (1): 47 whole-src against 46 | red | KEPT STOP | MEASURED: the staple lane's own census at its tip (`lane/staple-build-2026-12-12` at `03777e34ba70`) still says 46 and is RED AT THAT TIP, 47 against 46: the staple's own site, `src/generators/steps/assembleInstitutions.js:1083` (`createPRNG(...staple.keep...)`), is held by no figure of that lane. As the start file rules, a STOP; nothing built |
+| C | `tests/lint/sourceCitationIntegrity.walker.test.js` ARM 2 (2) | red | (1), signed in advance | unit 3 |
+| D | `tests/lint/noLegacyFactionReaders.walker.test.js` (1) | red | KEPT STOP by the start file | MEASURED: NOT A NEW READ. `applyDensityLaw.js:550` (`home: String(npc.factionAffiliation \|\| '')`, in `assignRoster`) is the very site of the list's DEAD row `applyDensityLaw.js:516`, the line byte-identical, moved 34 lines by the engine cure's insertions above it (ENGINE-CURE 18 and 19); the row at 516 is stale. The honest move is a re-key by identity, 516 to 550 (a COMMON point 16 (a) move); not built before the chair's word, as the start file says |
+| E1 | `tests/components/generatorPresentationTranslation.test.jsx` (2) | red | (1) | unit 5 |
+| E2 | `tests/lint/presumedThings.walker.test.js` ARM 2 (12 lines) | red | THE CHAIR'S WORD | MEASURED below |
+| | `tests/lint/presumedThings.walker.test.js` ARM 1 (1): `src/data/voices/saidLines.js :: law :: "There's no law worth the name here."` | red | (4) | THE VOICES': red the same at the voices' lane's tip `337d9c7784` (merge 20 brought it); green after merge 19 |
+
+### E2, MEASURED (the walker run by name on the trees of merges 14 to 20)
+
+Green at merge 14's tree `b595eb48f1` (44 / 44); red at merge 15's `ded32978d8`, merge 16's `d8839e87df`, merge 17's
+`132b668794` and merge 19's parent `b2bf5a1fbb`: MERGE 15 BROUGHT IT (the staple, a grain mill only on need). By a scratch
+reading of the 360 births with the walker's own functions, 24 hits of 12 lines, and IN EVERY ONE THE TOWN HOLDS THE HOUSE THE
+LINE NAMES: the saw mill's own description on a town holding `Sawmill (commercial)`; the fuller's goals on a town holding
+`Fuller`; the mill and lumber district's events on a town holding a Sawmill. What is gone is the grain `Mill`, which the word
+`mill` of the vocabulary answers (`src/domain/facts/institutions.js`: "a sawmill is not one"). The lines are true of their
+towns. ARM 2 asks a declaration of the thing on the line, or a row of the register; the register says "a row is never added to
+absorb a new line" and the matcher "is never loosened to pass a line". The two honest moves are a register row (a row that
+lets lines off a guard: a kept stop) or the product's own `mill` pattern or the lines' declarations (the product's words and
+births). NEITHER IS THIS SEAT'S: the chair's word.
+
+## THE UNITS (each a commit of its own; each named test red at the base, green after, run by name)
+
+| unit | test | class | state | commit |
+|---|---|---|---|---|
+| 1 | `mutationCoverageManifest` TOTALITY | (1) | BUILT: fourteen rows, every one a `tests/generators` file, each on the tree's admitted ref as its 211 neighbours are (the ref's claim re-derived per member every run): the staple's eleven (merge 15: `foodShareOneHome`, `stapleForcedRowStands`, `stapleKindsTerm`, `stapleMillBakersByBread`, `stapleMillOnNeed`, `stapleOf`, `stapleRecord`, `stapleWetGroundAndBlend`, `stapleWithheldKeepsDraws`, `stapleWithheldPageReads`, `stapleWithheldTraceLine`), the engine cure's two (merge 16: `claimsReadAfterConserve`, `powerWordBandOfStoredShare`), the staple's guard (merge 18: `stapleTableNamesItsGrain`). 10 / 10 green | `520764bb7c` |
+| 2 | `negativeAssertionAnchor.walker` | (1) | BUILT: twenty-four negatives anchored in twelve files, every negative kept, each marker on its own line; nine positive lines added where none stood. Merge 15's fifteen (`domain/display/priceListNames` 2, `generators/foodShareOneHome` 1, `stapleKindsTerm` 1, `stapleMillOnNeed` 1, `stapleRecord` 1, `stapleWithheldPageReads` 7, `joins/listEntryGoodsKeyed` 2), merge 16's eight (`lib/engineRemoteRegenSectionSaid` 3, `store/evictedSaveGiveBack` 1, `ui/evictedSaveLibraryAcross` 2, `ui/sessionEvictedBannerOneSentence` 2), merge 18's one (`stapleTableNamesItsGrain`). The quarantine EXACT again. The walker's one red left: `voicesBonds` 3, the voices' builder's | `e2cc059885` |
+| 3 | `sourceCitationIntegrity.walker` ARM 2 | (1), signed in advance | BUILT: JOIN CURES 4's STATE line 93: `WizardCloseout.jsx` to the file alone (the lines gone), `CharacterPresetCard.jsx:186` (its old line 234; `<PrioritySliders` today). 18 / 18 | `3daf4df768` |
+| 4 | `journalChainStateIsTheCards` | (1), signed in advance | BUILT: `r2r-hamlet-18` to `r2r-hamlet-29`, the nearest of the family meeting the case's own two anchored premises (scanned 17, 19, 16, 20 and outward; 7, at the same distance below, holds no chain). 3 / 3 | `115437f974` |
+| 5 | `generatorPresentationTranslation` (2) | (1) | BUILT: each case re-aimed to what the region prints with Random on (its label, its pressed Random switch) and the cut sentence's ruled absence, anchored; the formula negatives and the file's frozen count unchanged. 13 / 13 with the walker but for `voicesBonds` | `c7b0ecef2d` |
+
+No plant is owed for any of them: no line of the product moved (N-77 point 2 (a); COMMON point 16 (c)).
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `scripts/mutation-coverage-manifest.json` | no entry for 14 generator test files | 14 rows on `generators-tree-admitted-subject-coupled-2026-08-30` | unit 1 |
+| twelve test files (unit 2) | 24 bare negatives | each with its `// anchored:` marker; nine positive lines | unit 2 |
+| `docs/chair/2026-12-13/nineteenth/join-cures-4/STATE.md:93` | `WizardCloseout.jsx:241-252`, `CharacterPresetCard.jsx:234` | the file alone; `CharacterPresetCard.jsx:186` | citations past their files' ends |
+| `tests/components/generatorPresentationTranslation.test.jsx` | the two cut sentences asserted present | the region's label and switch present; the cut sentences' absence anchored; two case titles re-worded to say so | the plain surface's cut (N-90) |
+| the choice (COMMON point 16 (b)) | | unit 1's rows take the tree's shared ref, as the 211 generator rows do, not a written rationale each; the lanes are named here | |
+| the choice (COMMON point 16 (b)) | | merge 15's anchors and manifest rows, on no list of the start file, classed (1) and built with merges 16 and 18's | |
+| the choice (COMMON point 16 (b)) | | unit 4's "nearest": the lower first on a tie of distance | |
+
+## LISTED FOR THE CHAIR'S ONE SIGNING
+
+### ROWS A BIRTH MOVED, RE-KEYED AS SIGNED IN ADVANCE (beside JOIN CURES 4's)
+
+| test | old | new | the lane |
+|---|---|---|---|
+| `tests/foundry/journalChainStateIsTheCards.test.js` (the River Mill case) | `r2r-hamlet-18` | `r2r-hamlet-29` | the economy's (merge 15) |
+
+## THE STOPS AND THE WORDS ASKED (sent to the chair at 04:58 UTC; nothing of them built)
+
+A1 (the chain above); A2 (the re-aim above); D (the re-key above); E2 (above); and the census row of C (the staple lane's own
+figure red at its own tip), found after that message: sent at this push.
+
+## FOR THE OWNER'S SIGNING
+
+Nothing: no golden, picture, stored figure, size or census of births moved; no sentence a person reads changed.
+
+## FOR THE JOINER
+
+Every file this lane changes (none of the product's; `src` is untouched), and what a merge must keep:
+
+| unit | file | what a merge must keep |
+|---|---|---|
+| 1 | `scripts/mutation-coverage-manifest.json` | the fourteen rows after `tests/security/unaffiliatesOnAReadersPage.test.jsx`; a merge keeps both sides' rows |
+| 2 | the twelve files of unit 2 | each `// anchored:` marker ON THE ASSERTION'S OWN LINE, and the positive lines |
+| 3 | `docs/chair/2026-12-13/nineteenth/join-cures-4/STATE.md` | line 93 as rewritten |
+| 4 | `tests/foundry/journalChainStateIsTheCards.test.js` | `r2r-hamlet-29`; a later birth may re-key it again by the same scan |
+| 5 | `tests/components/generatorPresentationTranslation.test.jsx` | each new negative BELOW the old one (a marker anchors the line under it too) |
+
+## RESUME PLAN (kept current; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
+   it. Read COMMON-NINETEENTH.md, `prompts/START-JOIN-CURES-5.txt` and the paragraphs it points to, the chair's entries newer
+   than N-114 naming this seat or lane, then this file. The base figures are the joiner's (COMMON point 16 (d)).
+2. BUILT: units 1 to 5. Nothing of them is owed.
+3. WAITING ON THE CHAIR'S WORD, each measured above, each built only as ruled: A1 (no pin takes the supply files off the first
+   paint; the engine's eager edge); A2 (the ledger guard's re-aim to `Via:`); D (re-key 516 to 550 by identity); E2 (12
+   "mill" lines, true of their towns); C's census (the staple lane's own figure red at its own tip). Look for the ruling on
+   the record (`git fetch --depth 1 origin lane/chair-2026-11-08`, the hand-off's entries naming JOIN CURES 5).
+4. NOT THIS LANE'S: `voicesBonds` 3 and ARM 1's `saidLines.js` row (the voices' builder); the rows HELD FOR THE JOIN'S ONE
+   SIGNING by the joiner's table (`phoneChromeFloor.census`, the golden master, `voicePlan`, the births and stored figures);
+   another lane's (`voiceMechanics`, `guidanceRegistry.walker`, `proseNumerics`); the veil's.
+5. Scratch worktrees used for measures stood outside the repository and are not part of the lane.
+
+CLOSE: `JOIN CURES 5 BUILT <sha>`, said to the chair by message, when every row has its end.
