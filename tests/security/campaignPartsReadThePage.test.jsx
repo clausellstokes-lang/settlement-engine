@@ -105,12 +105,13 @@ describe('the steadings, the Economics, Rumors & News and War tabs and their tea
     const own = <OutputContainer settlement={page} readOnly saveId={SID} />;
     const empty = await shown(own, {});
     const world = await shown(own, STATES[1][1]);
+    expect(empty.length, 'anti-vacuity: the empty store\'s page prints').toBeGreaterThan(0);
     for (const line of ['Steadings (1)', 'Mossford Steading', 'founded by decree', 'a charter awaits', 'Concerning this settlement', 'Word from the wider realm', 'fully mobilized']) {
-      expect(empty, line).not.toContain(line);
+      expect(empty, line).not.toContain(line); // anchored: empty is asserted to print above, and the next line prints the line in a fuller store
       expect(world, line).toContain(line);
     }
     const trading = await shown(own, STATES[2][1]);
-    expect(empty, 'the live trade flow').not.toContain('Live Trade Flow');
+    expect(empty, 'the live trade flow').not.toContain('Live Trade Flow'); // anchored: empty is asserted to print above, and the next line prints it in a fuller store
     expect(trading, 'the live trade flow').toContain('Live Trade Flow');
   }, 900000);
 });
