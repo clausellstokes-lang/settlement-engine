@@ -1046,6 +1046,39 @@ point 6, T-6 point 5, T-16 point 7, T-17 point 3, T-18 (the entry that seats thi
 | 1 | ONE MERGE OF THE JOIN: `lane/fifth-join-2026-12-13` at `a0e86455f4bd09a54730da10eeb88b6959e53ac9` (merge 49, PLAIN LAST 4, and the joiner's STATE), as the seating message names it (the join's lane had moved on to `499b5ef1dc85`; not merged). No conflict, `--no-ff`. The merged tree is the join's tree with this lane's own rows since merge 48 upon it (the twelve files of FOR THE JOINER, JOIN CURES 12) and nothing else. By name after it: the edge guard and the guard of the app's own voice green, 7 of 7 | BUILT | `c713eb666` |
 | 2 | THE COACH'S ONE LINE: `src/components/PostGenCoach.jsx`'s share action hands `state: { panel: 'share' }` to `navigate`, so the step "Share with your players" lands on the save's page with the sharing panel open (JOIN CURES 12 unit 3 reads it on mount). Red first in `tests/components/postGenCoach.test.jsx` (`expected null to deeply equal { panel: 'share' }`), green 42 of 42; plant `{ panel: 'shares' }` red, taken out, sha256 `6657132b1111e3aa5d01edffa5842c81de1cbc6b4fced4a49d88c8bcafabbe83` equal. MEASURED: the card of next steps has one host, `PostGenCoach` (mounted in the shell, `src/App.jsx` `<PostGenCoach key={view} />`), and its whisper's origin is `['generate']` alone (`src/domain/display/guidanceRegistry.js`), so it shows on `/create` and nowhere else (the page-of-origin case pins it absent on `/settlements/:id`); the step's address is always `/settlements/:id`, so `navigate` never meets an equal address and THE STEP NEVER DOES NOTHING. No such place; no second red owed | BUILT | this commit |
 
+## UNIT 3: THE TABLE AFTER THE MERGE (on `c713eb666`'s tree with unit 2 upon it; run by name 20:53 to 20:57 UTC)
+
+The predecessor's 25 files run by name: 24 red, 56 cases (the predecessor's 57 less `styleLaw`'s 1), every other file's
+count equal. Classes as JOIN CURES 12's table words them; a row whose class or whose did not move is said in one line.
+
+| file (`tests/lint/`) | red | class | moved since JOIN CURES 12's table |
+|---|---|---|---|
+| `writerReach.walker` | 9 | A | no |
+| `proseWiringCensus.walker` | 9 | A | no |
+| `tuningRegister.walker` | 6 | A | no |
+| `observedShapeReaders.walker` | 6 | A | no |
+| `domainAnyCastBaseline` | 4 | C | no: the same 14 files; this lane's six are unit 5; the voices' four (`personGrounds`, `bonds`, `roots`, `cardsOf`) upon the join once the players' gain's lane is in it; `unseenCaptureIds` the veil's; the rumors' three the rumors' lane's |
+| `proseNumerics` | 3 | A alone | CURED BY THIS LANE (JOIN CURES 12 (B)): the 27 moved lines and the stale row; left: the ceiling 181 against 183, and the two new rows (`Devices.jsx` `{margin}`, `LookPeople.jsx` `{p.standing}`) |
+| `proseFamilyContract.walker` | 3 | A | no |
+| `sovereigntyLightingContract.walker` | 2 | A and C (parked files, their lanes) | no |
+| `proseCorpusBytes` | 2 | A | no |
+| `newsHeadlineContract.walker` | 1 | A | no |
+| `newsVoiceContract.walker` | 1 | A | no |
+| `contractTestAntiVacuity.walker` | 1 | E, the security folder | no (the veil's lane, T-18 point 3 (d)) |
+| `factLayers.walker` | 1 | A | no |
+| `mutationCoverageManifest` | 1 | the veil's eight | no |
+| `negativeAssertionAnchor.walker` | 1 | C | CURED: the drawer (this lane, JOIN CURES 12 (C)) and, BY MERGE 49, `postGenCoach`, `wizardNextSteps`, `tonightPersonTag`; left: `dossierFrameSwitch` 5 (lines 97, 101, 108, 109, 110), this seat's unit 6 (a) |
+| `netCurrentExtractorAnchor.walker` | 1 | C, the security folder | no |
+| `presumptionClasses.walker` | 1 | C, held for the one signing | no |
+| `proseComposed.walker` | 1 | A | no |
+| `proseDrawnAnchors.walker` | 1 | C, the security folder | no |
+| `samenessHideable.walker` | 1 | E, the rumors' lane | no |
+| `seedLoopTotality.walker` | 1 | C | CURED BY THIS LANE (JOIN CURES 12 (C)): the five voices files; left: `rumorWords.test.js` 4 and `townRumors.test.js` 10 (the rumors' lane), `servedFormerNames.pglite.test.jsx` 1 (the veil's) |
+| `siteCoherenceRatchet` | 1 | A | no |
+| `styleLaw.walker` | 0 | | CURED BY THIS LANE (JOIN CURES 12 (B)) |
+| `styleShorthandLonghand.walker` | 1 | A | no |
+| `ledgerCitationIntegrity` | 1 | D | no (unit 6 (c)) |
+
 ## UNIT 4: THE SHARING PANEL'S REFUSAL, MEASURED AND PROPOSED (sent by message; NO WORD BUILT before the chair signs)
 
 The making: `src/components/ShareToGallery.jsx :: handleShareUnlisted` calls `src/lib/galleryUnlisted.js ::
@@ -1074,7 +1107,7 @@ NAMED, NOT PROPOSED: the panel's rotate and stop print the hosted side's words t
    check `git rev-parse HEAD` against it. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the record
    (`lane/chair-2026-11-08`), your own start file there, the chair's entries in `CHAIR-HANDOFF-TWENTIETH.md` newer than
    T-18 that name this seat or lane, then this section.
-2. BUILT: units 1 and 2 (above).
-3. OWED, in this order (START-JOIN-CURES-13 units 3, 5, 6): the table after the merge; unit 4's lines, built ONLY once the chair
+2. BUILT: units 1 and 2; unit 3's table and unit 4's measure (above).
+3. OWED, in this order (START-JOIN-CURES-13 units 5, 6): unit 4's lines, built ONLY once the chair
    signs them (measured and sent: the section above); `domainAnyCastBaseline`'s six files (`supplyLaws`,
    `supplyAccount`, `supplyTownInputs`, `supplyLineWord`, `clergyLines`, `processorMatch`); the three small things.
