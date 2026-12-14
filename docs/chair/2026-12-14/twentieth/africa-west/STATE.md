@@ -7,7 +7,7 @@ A words seat of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe), THE SECO
 under this folder alone; changes no file of the product. Aim: THE FLOOR (T-8 point 2 (a)): 53 men's names and 30
 women's a people, a row SEEN counts, FROM KNOWLEDGE counts up to the SEEN of its list, a row listed apart never.
 
-Last written 19:47 UTC on 2026-12-14.
+Last written 19:49 UTC on 2026-12-14.
 
 ## PROGRESS BY THE START FILE'S ORDER
 
@@ -39,16 +39,20 @@ Last written 19:47 UTC on 2026-12-14.
    counterparts not shown now print the stored name (wells and cisterns twice, beer houses four times, the caravan
    camp, the canoe company, the sandal-maker, the leatherworkers' guild); the Hall of music and the Praise-singers'
    school stand by the chair's T-8 point 2 (c).
-6. THE MEN, THEN THE CLANS: not begun.
+6. THE MEN, THEN THE CLANS: HAUSA MEN AT THE FLOOR, 54: fourteen new SEEN from the kings and officers of Kano, Katsina
+   and Zazzau (Burja, Karofi, Kado, Guli, Kumbari, Kabe, Alwali, Kumayau, Sanau, Maje, Karya, Tsagarana, Wari,
+   Karama). YORUBA MEN AT THE FLOOR, 56: fifteen new SEEN from the king lists of Oyo and Ife and Oyo's council
+   (Amuniwaiye, Onisile, Majeogbe, Awole, Makua, Jambu, Gaa, Lajamisan, Lajodogun, Lafogido, Osinkola, Ogboru, Giesi,
+   Ojigidiri, Akinmoyero), and Abiodun SEEN. THE MANDE MEN AND THE CLANS: in hand.
 7. THE CLOSE: not begun.
 
 ## COUNTS AGAINST THE FLOOR AND THE BAR (counted as T-8 point 2 (a))
 
 | List | SEEN | FROM KNOWLEDGE | Counted | Floor | Short of floor | Bar | Short of bar |
 |---|---|---|---|---|---|---|---|
-| Hausa men | 30 | 10 | 40 | 53 | 13 | 70 | 30 |
+| Hausa men | 44 | 10 | 54 | 53 | AT THE FLOOR | 70 | 16 |
 | Hausa women | 26 | 7 | 33 | 30 | AT THE FLOOR | 70 | 37 |
-| Yoruba men | 28 | 13 | 41 | 53 | 12 | 70 | 29 |
+| Yoruba men | 44 | 12 | 56 | 53 | AT THE FLOOR | 70 | 14 |
 | Yoruba women | 12 | 12 | 24 | 30 | 6 | 70 | 46 |
 | Mande men | 11 | 6 | 17 | 53 | 36 | 70 | 53 |
 | Mande women | 11 | 6 | 17 | 30 | 13 | 70 | 53 |
@@ -63,6 +67,11 @@ Last written 19:47 UTC on 2026-12-14.
   stored name, as four of the five do.
 - (b) "Zama" and "Zenabu", the two readings of one king's mother's name, are entered as two women's names: each is a
   woman's name the record gives in the age. Strike "Zenabu" and the Hausa women stand at 32, still at the floor.
+- (b) A ruler's byname borne as his name in the king lists ("Karya", "Tsagarana", "Maje", "Burja", "Kado", "Karofi")
+  is entered as a given name, as the first sitting entered "Zaki"; each is marked for the chair's eye where it is a
+  byname. "Bawa", a Katsina king's name, is not entered: in plain letters it reads as the word for a servant.
+- (b) An 18th-century name of a king list counts as of the age, "just after the age", by N-125 point 4's window, as the
+  first sitting entered Sharefa.
 - (b) "Nana Triban" of the epic is entered as "Triban": "Nana" is a form of address, and a given name prints as one word.
 - (b) A mother of a Kano king is SEEN where a search showed her name in the reference lists of the kings built from
   Palmer's translation, as the first sitting counted its rows; the Chronicle's own page was not opened.
