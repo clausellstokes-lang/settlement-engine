@@ -636,6 +636,41 @@ artifact, or the button says why not.
   the exact replay. The red case and the argument were taken out of the tree again, the landing file's sha256 equal to its
   base (`c78b5778cf4c`): an arm is not pushed without its cure.
 
+## POINT 3, RULED AT 10:24 UTC AND BUILT (`24bc5facff`)
+
+RULED by the chair (10:24 UTC), a narrow form of (A), neither (B) nor (C): THE EXACT REPLAY ROLLS WHAT ITS BIRTH ROLLED.
+Built: `src/lib/generationIntent.js` declares one option under the sample fork's intent, `FORK_PRIORITIES_ROLLED`, with its
+reader `forkPrioritiesRolled`, which fails closed; `src/store/settlementGenerateAction.js` rolls a sample fork's priorities
+only where its caller says so (an ordinary generation as before), N5b narrowed by name in the head note; the landing's
+button and the Guide's demo pass the intent and the option from `fixture.forge.randomSliderMode`, never a literal. The
+landing's two notes that said the replay meets the daily count with no special case are corrected (a curated fork, exempt
+as the other samples are). The fixture script's note says only "the same store forge action" and stays true: not changed;
+`landingFixture.js` not touched.
+
+PROOF: `tests/ui/homeLanding.test.jsx`, two cases on the real store and the real lane (the landing's button; the Guide's
+demo), each for a visitor with no account and a signed-in reader: name, tier, population and the artifact's people with
+their goals equal the frozen artifact. Red first, both (the landing: Cnocby a town of 348; the Guide: Campourbs, a village
+of 235, whose people are not the artifact's). Green after. ONE PLANT, the option dropped at the lane, reds both (Campourbs);
+taken out, the lane file's sha256 equal. 51 holders by name (every test naming a changed file, the walkers that read lines,
+the edge guard): 44 green, among them the edge guard, `sampleForkPriorities`, `foundingWorlds`, `foundingWorldsForkRefusal`,
+`anonPreGenLocked`, `aboutManifesto`, `landingFixtureForgeRoad`; 7 red, each red the same at the base (`0703b20a29`, a
+scratch worktree): `proseNumerics` 4 (3 the base's, 1 the founding's row, point 1), `observedShapeReaders` 6,
+`sovereigntyLightingContract` 2, the anchors walker (merge 24's houseNames files and `simulationDrawerPresentation` 2
+against a ceiling of 1), `institutionTable` 1 (1,821 service rows against a pinned 1,837), `presumedThings` ARM 1 (three
+literals: "Forge a settlement to see available services." in `ServicesTab.jsx` and `organic/proving/ServicesBill.jsx`, "No
+coherence data available. Forge a settlement first." in `ViabilityTab.jsx`), `landingFixtureFreshness` 2 (the stored
+fixture does not match a fresh derivation byte for byte, at the base as after). `landingFixtureFreshness` WAS RUN (it needs
+no build here). Those not yet classed are point 4's classing, after the second merge.
+
+SIGNED BY THE CHAIR (point 3): the option and the line, no new intent, no new stored setting, no new stored shape.
+
+SIGNED BY THE SEAT (N-96), point 3:
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/ui/aboutManifesto.test.jsx` | the demo is called with `{ intent: GENERATION_INTENT_SAMPLE_FORK }` | `{ intent: GENERATION_INTENT_SAMPLE_FORK, forkPriorities: FORK_PRIORITIES_ROLLED }`, with the fixture's recorded mode asserted true | the ruled call |
+| the choice (COMMON point 16 (b)) | | the option's name `forkPriorities` with the one value `'rolled'`; the two proving cases in `homeLanding.test.jsx` (real store), since `aboutManifesto.test.jsx` mocks the store | the ruling left the name to the seat |
+
 ## RESUME PLAN (JOIN CURES 9; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
@@ -644,8 +679,7 @@ artifact, or the button says why not.
    10:14 UTC above), then this section.
 2. BUILT: unit 1 (the merge of the join after merge 33, `e5267ecde3`), unit 2 (`5b56898931`), unit 3 (classed; none other
    unclaimed). Gates at `e5c5f08e28`: 167 / 167, 1,113 / 1,113, lint 0 errors and 40 warnings.
-3. OPEN, IN THE CHAIR'S ORDER: (i) POINT 3: rebuild the red case as described above, then the cure the chair picks; one plant
-   (the intent taken off, or the chosen cure undone) reds it; push alone, first. (ii) POINT 1: take the HistoryFounding row
+3. OPEN, IN THE CHAIR'S ORDER: (i) POINT 3: BUILT (`24bc5facff`), nothing owed. (ii) POINT 1: take the HistoryFounding row
    out of `tests/lint/.prose-numerics-baseline.json` (184 to 183), run `tests/lint/proseNumerics.test.js` by name (the
    identity case green, the other three the base's), list it SIGNED BY THE CHAIR. (iii) POINT 2: the live head's word, the
    PENDING row struck, pins re-aimed, listed FOR THE OWNER and FOR THE JOINER; the edge guard by name before the push.
