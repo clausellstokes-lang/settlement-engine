@@ -671,6 +671,48 @@ SIGNED BY THE SEAT (N-96), point 3:
 | `tests/ui/aboutManifesto.test.jsx` | the demo is called with `{ intent: GENERATION_INTENT_SAMPLE_FORK }` | `{ intent: GENERATION_INTENT_SAMPLE_FORK, forkPriorities: FORK_PRIORITIES_ROLLED }`, with the fixture's recorded mode asserted true | the ruled call |
 | the choice (COMMON point 16 (b)) | | the option's name `forkPriorities` with the one value `'rolled'`; the two proving cases in `homeLanding.test.jsx` (real store), since `aboutManifesto.test.jsx` mocks the store | the ruling left the name to the seat |
 
+## POINTS 1 AND 2, BUILT (`fb362ac049`; `44f68fbb81`)
+
+POINT 1 (signed by the chair, its message of 10:10 UTC; N-133 point 3): the row `src/pdf/sections/HistoryFounding.jsx:392`
+of `tests/lint/.prose-numerics-baseline.json` leaves, 184 rows to 183, no row added. The identity case green; the file's
+other three reds are the base's.
+
+POINT 2 (the chair's message of 10:10 UTC; N-133 point 3; and N-134 point 2 (f), row 8, given to this seat as "the
+dossier's header"): the live head `src/components/dossier/DossierHeaderRow.jsx` prints "population 8,770"; the PENDING row
+of `dossierBarLive` struck (the file byte for byte as before unit 2; 19 of 19). ROW 8 MEASURED FIRST: the reader's "Aberwick
+Thorp · population 14" is the Overview's identity line (`src/components/new/tabs/OverviewTab.jsx`, the raw size token
+capitalized); the dark bar already printed "Thorpe" through `TIER_LABELS`. The line now prints `TIER_LABELS[r.tier] ||
+r.tier`, as the Summary does, the import at the end of the file so no cited line moves. No pin read the old forms. Holders,
+145 files by name: 125 green (the edge guard among them), 20 red, each red the same at the base by name (the eleven not
+already classed run at the base worktree, 31 cases equal; `dossierPhoneFloorAllViews` 2 equal).
+
+SIGNED BY THE CHAIR (points 1 and 2):
+
+| file | old | new | the chair's word |
+|---|---|---|---|
+| `tests/lint/.prose-numerics-baseline.json` | the row `HistoryFounding.jsx:392`, floatInterpolation, `{Math.round(min + span * p)}` | gone (183 rows) | its message of 10:10 UTC, point 1 |
+| `src/components/dossier/DossierHeaderRow.jsx` | "8,770 pop." | "population 8,770" | its message of 10:10 UTC, point 2 (N-110 point 5 (b)) |
+
+SIGNED BY THE SEAT (N-96), point 2: the choice (COMMON point 16 (b)): row 8's "dossier's header" read as the line the reader
+quoted, the Overview's identity line in `OverviewTab.jsx`, since the dark bar already printed "Thorpe"; named to the chair.
+
+FOR THE OWNER'S SIGNING, JOIN CURES 9 (words a reader sees, old beside new, his to veto):
+
+| where | old | new |
+|---|---|---|
+| the dossier's head, under the name | 8,770 pop. | population 8,770 |
+| the Overview's identity line, a thorp | Thorp | Thorpe |
+
+FOR THE JOINER, points 1 to 3:
+
+| file | what a merge must keep |
+|---|---|
+| `src/lib/generationIntent.js`; `src/store/settlementGenerateAction.js` | `FORK_PRIORITIES_ROLLED`, `forkPrioritiesRolled`; the line that rolls a sample fork's priorities only on that word, and the option in the action's typed options |
+| `src/components/home/LandingArtifacts.jsx`; `src/components/howto/ForgeExactDemo.jsx` | each call passes the intent and the option from `fixture.forge.randomSliderMode` |
+| `tests/ui/homeLanding.test.jsx`; `tests/ui/aboutManifesto.test.jsx` | the two exact forge cases; the demo's call pin with the option |
+| `tests/lint/.prose-numerics-baseline.json` | 183 rows, the Economics row at 664 |
+| `src/components/dossier/DossierHeaderRow.jsx`; `src/components/new/tabs/OverviewTab.jsx`; `tests/ui/dossierBarLive.test.jsx` | "population " before the figure; the size through `TIER_LABELS`; no PENDING row for the population |
+
 ## RESUME PLAN (JOIN CURES 9; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
@@ -679,11 +721,7 @@ SIGNED BY THE SEAT (N-96), point 3:
    10:14 UTC above), then this section.
 2. BUILT: unit 1 (the merge of the join after merge 33, `e5267ecde3`), unit 2 (`5b56898931`), unit 3 (classed; none other
    unclaimed). Gates at `e5c5f08e28`: 167 / 167, 1,113 / 1,113, lint 0 errors and 40 warnings.
-3. OPEN, IN THE CHAIR'S ORDER: (i) POINT 3: BUILT (`24bc5facff`, `21f2f4349a`), nothing owed. (ii) POINT 1: take the HistoryFounding row
-   out of `tests/lint/.prose-numerics-baseline.json` (184 to 183), run `tests/lint/proseNumerics.test.js` by name (the
-   identity case green, the other three the base's), list it SIGNED BY THE CHAIR. (iii) POINT 2: the live head's word, the
-   PENDING row struck, pins re-aimed, listed FOR THE OWNER and FOR THE JOINER; the edge guard by name before the push.
-   (iv) POINT 4: the second merge of the join at `70ef5a9c2096`, then `powerRegisterProves` classed.
+3. OPEN, IN THE CHAIR'S ORDER: (i) POINT 3: BUILT (`24bc5facff`, `21f2f4349a`), nothing owed. (ii) POINT 1: BUILT (`fb362ac049`). (iii) POINT 2: BUILT (`44f68fbb81`). (iv) POINT 4: the second merge of the join at `70ef5a9c2096`, then `powerRegisterProves` classed.
 4. This lane holds the join at `efa3ccd37ad7` (merge 33). LEFT RED ON THIS TREE AND NOT THIS LANE'S: the rows of the one
    table above marked the base's, held, or another lane's.
 5. The scratch files used for measures stood outside the repository and are not part of the lane.
