@@ -307,3 +307,221 @@ This lane holds the join at `2aeec9fa90fa` (merge 24; unit 1 took `728f4b5e7c18`
    (3) THE EDGE GUARD IS A RULE (N-120 point 2 (b)): a builder that changes an import under `src` runs
        `tests/architecture/engineCoreLazyEdge.test.js` by name before its push and adds no edge.
 4. JOIN CURES 6 CLOSED at its line, at the tip that carries this line.
+
+# JOIN CURES 7
+
+Seat: JOIN CURES 7, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), seated by N-121
+point 5. Session: session_01FbPLbd4xwqnZBpscG4L8Cr. Lane: this one, `lane/join-cures-5-2026-12-14`, read by name at seating
+at `4f66941325fe32c787bfeb76715cb19d8706a0f7`, equal. Start file: `prompts/START-JOIN-CURES-7.txt` on the record at
+`a91ad4864329`, sha256 `5ab380ebf1acceb210cdb19fb6f0bc36a88e3b3b31231f0b896b41a29858c55a`, checked at seating; bound by
+pointer to `START-JOIN-CURES-6.txt` and through it to the earlier start files, narrowed by the release bar (N-77 points 1 and
+2) and by COMMON point 16. No entry of the record newer than N-121 names this seat (read at 07:16 UTC).
+
+## STEP 1, THE BASE (07:17 to 07:42 UTC on 2026-12-14)
+
+The checkout unshallowed whole; `npm ci` exit 0. Unit 1's merge first (below). The packet validator on the merged tree: exit
+0, 257 packets. The hook's three gates run at unit 1's push. Ten files by name on the merged tree (07:19 to 07:28 UTC): 2
+green (`presumedThings.walker`, `sourceCitationIntegrity.walker`), 8 red (11 cases). Each red classed by runs alone on the
+join's own trees in scratch worktrees outside the repository (the lock file equal at each): the fifth join's base
+`c1c205e7c6`, merge 14 `b595eb48f1`, the staple lane's tip `fe0d2ea972` (merge 15's second parent), merge 15 `ded32978d8`,
+merge 16 `d8839e87df`, merge 18 `f047e10a84`, merge 19 `b2bf5a1fbb`, merge 20 `8ec7518da6`, merge 23 `728f4b5e7c`, merge
+24 `2aeec9fa90`.
+
+| test | today | brought by | class | whose, the move |
+|---|---|---|---|---|
+| `lint/mutationCoverageManifest` TOTALITY | red 2: `domain/display/houseNameCallers.scan`, `security/doorFormsWithheld` | merge 24 | (1) | THE HOUSE NAMES' ROWS' BUILDER'S (the start file): not built here |
+| `lint/negativeAssertionAnchor.walker` | red: 10 in 7 files, every one a `houseNames*` batch test | merge 24 | (1) | THE HOUSE NAMES' ROWS' BUILDER'S: not built here |
+| `architecture/engineCoreLazyEdge` | red 2 (both graphs: the three edges from the door's leaf) | merge 24 | | THE FIRST PAGE'S BUILDER'S (N-120 point 2): this lane adds no edge |
+| `components/institutionProvenanceBadges` | red 1: the pill's key asked for ("you or a dependency") | merge 19 (green at `f047e10a84`, red at `b2bf5a1fbb`): PLAIN BUILD 1 (`c5a100957d`) made the pill one generic line on the owner's word (N-90) | (1), an old word where a ruled word stands | ROW J, unit 2 |
+| `store/personRenameGuardWide` | red 1 (K12-S32 ONE LIST: the premise, an edge of his holds the possessive) | merge 15 (red the same at the staple lane's tip): dp-town-2's ties re-dealt; the factor's possessive left his edge's `description` for its `tension` | (1), a premise read in one field of the edge | ROW J, unit 2 |
+| `store/personRenameHeldForms` | red 2: K12-S2 "C dp-hamlet-8" (line 108) | the fifth join's base (red at `c1c205e7c6`) | THE BASE'S | HELD FOR THE JOIN'S ONE SIGNING |
+| the same file | K12-S5 step 1 (line 152) | merge 15 (red the same at the staple lane's tip) | A RULING'S WIDTH | unit 4: MEASURED below; the chair's word |
+| `store/personRenameAiCopyServerBar` | red 2: the bracketed people 259 against 263; the put-back 258 against 262 | merge 15: 263 at `b595eb48f1`, 259 at `ded32978d8` and on this tree, by a probe of the two corpora with the test's own seeds and pattern | (2)-like: a pinned count of births | LISTED FOR THE ONE SIGNING (unit 4) |
+| `generators/people/handlerPoolAdmits` | red 1: the re-deals pinned by name | merge 15 (red the same at the staple lane's tip) | a pinned name | LISTED FOR THE ONE SIGNING (unit 4) |
+| `lint/presumedThings.walker`, `lint/sourceCitationIntegrity.walker` | green | | | struck |
+| `lint/proseNumerics` (merge 26) | red 1 at merge 26: `StructuredCampaignReconciliation.jsx` | merge 26 | (4) | THE PLAIN SURFACE'S: cured on PLAIN REST 3's lane (N-123 point 4 (b)); N-122 point 3's line giving it here withdrawn |
+| `lint/phoneChromeFloor.census` (merge 26) | red 2 at merge 26 | merge 26 | a census figure | HELD FOR THE ONE SIGNING (N-122 point 2) |
+| merge 27's | none new: every red body one the joiner's earlier runs showed (its table) | | | nothing to class |
+
+## THE UNITS (each a commit of its own)
+
+| unit | what | state | commit |
+|---|---|---|---|
+| 1 | ONE MERGE: `lane/fifth-join-2026-12-13` at `6d23faec95cccbb63b9c56ccea9fe3201bc2b094` (the join after merge 28, the joiner closed), read by name at 07:17 UTC. No conflict. The two files both sides touched keep both: the mutation manifest holds this lane's rows and the join's; the presumed-things register is the join's with this lane's sawmill row out (unit 8). The merge stages the packet manifest: the validator at exit 0; DOM-4's signed member stands on the tip; EM-R4's two are owed by no tree without the name forms' lane, so none is added. The merged tree differs from the join's tip only in this lane's own files | BUILT | `9282e43250` |
+| 2 | ROW J. `components/institutionProvenanceBadges` (merge 19): the case asks the pill's line as the joined tree prints it ("who it backs, what it offers"), PLAIN BUILD 1 having taken the key out of the pill on the owner's word (N-90); its title and one comment say so; every mark assertion and the anchored negative kept. `store/personRenameGuardWide` K12-S32 ONE LIST (merge 15): the premise and the comparison read the edge's two sentences (`description` and `tension`), since the staple's births moved the factor's possessive into his edge's `tension` (Saburo Lin's); the possessive arm keeps its witness. Red at the base, 42 of 42 green after; no line of the product moves, so no plant is owed (N-77 point 2 (a)) | BUILT | `e7b4de70b2` |
+| 3 | THE INVENTORY ROWS OF MERGES 24 TO 28: NONE IS THIS LANE'S. Merge 24's (TOTALITY 2, anchors 10 in 7 files) are the house names' rows' builder's by the start file; merges 25 to 28 add none (the joiner's table: every row equal to merge 24's; merge 28 cured `voicesBonds` 3) | EMPTY | |
+| 4 | THE JOIN'S UNCLAIMED REDS, each classed first (none reddens a gate of the push hook; no walker names them): `personRenameAiCopyServerBar` 2 and `handlerPoolAdmits` 1, pins of births: LISTED FOR THE ONE SIGNING below, nothing taken again; `personRenameHeldForms` K12-S2 "C dp-hamlet-8": THE BASE'S (red at `c1c205e7c6`), held; `personRenameHeldForms` K12-S5 step 1: a stop sent to the chair (below), RULED by its message of 08:07 UTC (N-125 point 1): READING (A), the exemption is the leaf's, not the form's; the exempt set widens to the leaves born holding the stripped possessive, a count keeps the keyed arm (2 leaves at birth, 1 after), the brewer's fingerprint unchanged, the reason in the case's own note; no product line. Red at the base, green after (19 of 20, the one red the base's K12-S2) | LISTED; K12-S5 BUILT | `c335eb88b9` |
+| 5 | THE CHAIR'S ROW, SIGNED (N-125 point 2): `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs`, the key `src/domain/voices/cardsOf.js:419` re-keyed by identity to `:420` (the tension's own `t.factions` read, moved one line by RUMORS 1 unit 4, `8f7a798314`, merge 21), its reason unchanged, a note in the row's re-key chain. `noLegacyFactionReaders.walker` red at the base by that line alone (run in a scratch worktree at `e7b4de70b2`), 4 of 4 green after (this lane already holds `applyDensityLaw.js:550`) | BUILT | `66785af891` |
+
+### UNIT 4, MEASURED
+
+THE SERVER BAR'S FIGURES, the file's own corpus run whole on this tree (a scratch copy that writes its counts out, 07:47 to
+07:55 UTC): bracketed people 259 (pinned 263); the put-back byte for byte 258 (pinned 262); every other figure as pinned:
+the name references at narration 63, no reference left wrong, the two left by another's name equal to the pinned list, the
+one not put back V dp-city-143's, no old name after a free name, none in a reference, no bracket doubled, the agreed leaves
+over 10,000. THE FOUR WHO LEFT, by a probe of the corpus's births at merge 14 and merge 15 with the test's own seeds and
+pattern: two pairs of twins, each with a master baker (C dp-city-135 Storm Zaz, the master baker and the watch commander;
+V dp-town-148 Anand Bhatt, the keeper of the house and the master baker): the staple's births drew no whole name twice there.
+
+THE STOP, K12-S5 STEP 1 (`tests/store/personRenameHeldForms.test.js:152`, merge 15, red the same at the staple lane's tip).
+On dp-town-2 the factor's stripped possessive ("Masao Deng the warehouse factor's") is born in two leaves of one sentence:
+his edge's `tension` (a keyed home) and the town's `pressureSentence` (no id); at merge 14 it was born in his edge's
+`description` and the pressure sentence named him in full. Through the store (a probe with the test's own helpers), the
+bracket's drop moves the keyed `tension` and leaves the no-id `pressureSentence` as born, as K12-S7 leaves a no-id leaf.
+The case's exemption ("a leaf left as born") is the set of leaves born naming him IN FULL, so the no-id leaf born with the
+possessive alone is outside it and the case reds. The ruling it cites (K12-S5 (a), the fifteenth chair: "the same exemption
+as the full name's, no wider") reads two ways: the exemption is a no-id leaf left as born, whichever form it holds (a re-aim
+of the test's set, the keyed arm held by a count); or it is only a leaf that also names him in full (then the product's drop
+owes this leaf a rewrite). The width of a ruled exemption is the chair's. RULED (A) at 08:07 UTC: built as unit 4's row says.
+
+## LISTED FOR THE CHAIR'S ONE SIGNING, JOIN CURES 7
+
+| test | old | new | the cause |
+|---|---|---|---|
+| `tests/store/personRenameAiCopyServerBar.test.js` (1) and (4) | 263 bracketed people; 262 put back byte for byte | 259; 258 | the staple's births (merge 15): four bracketed people fewer, every guarantee of the file holding |
+| `tests/generators/people/handlerPoolAdmits.test.js` (the re-deals by name, Uaxachuitz) | Zac Chel: Acamapichtli Tut; Iztli Cohuoh: Owl Nauat; Akna Tzuc: Ek Hau; Tecpatl Kakupacal: Owl Nauat; Huana Coh: Acamapichtli Tut; Atl Ox: Oc Ixim | Zac Chel: Acamapichtli Tut; Akna Tzuc: Owl Nauat; Tecpatl Kakupacal: Oc Ixim; Huana Coh: Acamapichtli Tut; Atl Ox: Ek Hau (Iztli Cohuoh deals no more) | the staple's births (merge 15); the guarantee case (no handler crosses, every agent handled) green |
+| `tests/store/personRenameHeldForms.test.js` K12-S2 "C dp-hamlet-8" | | | THE BASE'S (red at the fifth join's base `c1c205e7c6`): its premise sentence is born no more |
+
+NOTE: the name forms' lane re-pins the same holders on its own lane (N-43 point 4 (h): the server bar 263 to 245,
+`handlerPoolAdmits` by name); the one signing takes the figure of the tree it signs.
+
+## SIGNED BY THE SEAT (N-96), JOIN CURES 7
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/institutionProvenanceBadges.test.jsx` | the pill asked for "you or a dependency"; the title "the key lives in the page's ? pill" | "who it backs, what it offers"; the title says the pill's one generic line | row J: the plain surface's cut (N-90), merge 19 |
+| `tests/store/personRenameGuardWide.test.js` | K12-S32 ONE LIST reads each edge's `description` | each edge's `description` and `tension` | row J: merge 15's births moved the possessive into the edge's `tension` |
+| the choice (COMMON point 16 (b)) | | row J's provenance case asks the line's words as printed, not the copy module's entry, as JOIN CURES 4's re-aim did | |
+
+## SIGNED BY THE CHAIR, JOIN CURES 7
+
+| file | old | new | the chair's word |
+|---|---|---|---|
+| `tests/store/personRenameHeldForms.test.js` (K12-S5 step 1) | the possessive exempt only in a leaf born naming him in full | exempt in a leaf born holding the possessive; a count that the keyed homes moved | its message of 08:07 UTC (N-125 point 1), reading (A): "no wider" holds, a leaf with an id that keeps the possessive reds by the count |
+| `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs` | `src/domain/voices/cardsOf.js:419` | `:420`, reason unchanged | its message of 08:07 UTC (N-125 point 2): a row that lets a file off a guard, re-keyed and not widened |
+
+## FOR THE OWNER'S SIGNING, JOIN CURES 7
+
+Nothing: no golden, picture, stored figure, size or census of births moved by this lane; no sentence a person reads changed.
+
+## FOR THE JOINER, JOIN CURES 7
+
+This lane holds the join at `6d23faec95cc` (merge 28). What a merge must keep:
+
+| unit | file | what a merge must keep |
+|---|---|---|
+| 1 | the merge | nothing of its own: the join's tree with this lane's files |
+| 2 | `tests/components/institutionProvenanceBadges.test.jsx` | the case asks "who it backs, what it offers" |
+| 2 | `tests/store/personRenameGuardWide.test.js` | the ONE LIST case reads `said(e)`, the edge's two sentences |
+| 4 | `tests/store/personRenameHeldForms.test.js` | K12-S5 step 1's `possOf` set and its count |
+| 5 | `tests/lint/legacyFactionReaders/noLegacyFactionReaders.core.mjs` | the key `cardsOf.js:420`; a later move of lines re-keys it by identity, the read `t.factions` in the tension loop |
+
+## RESUME PLAN (JOIN CURES 7; CLOSED; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
+   it. Read COMMON-NINETEENTH.md, the successor's own start file on the record and the paragraphs it points to, the
+   chair's entries newer than N-124 naming this seat or lane (N-125 records the two rulings of 08:07 UTC), then this
+   section. The base figures are step 1's above (gates at every push of this seat: ratchet 167 / 167, strict 1,113 /
+   1,113, lint 0 errors and 40 warnings).
+2. BUILT AND CLOSED: unit 1 (the merge of the join after merge 28, `9282e43250`), unit 2 (row J, `e7b4de70b2`), unit 3
+   (none this lane's), unit 4 (two pins listed for the one signing; the base's K12-S2 held; K12-S5 as ruled,
+   `c335eb88b9`), unit 5 (the chair's row, `66785af891`). Nothing of them is owed.
+3. This lane holds the join at `6d23faec95cc` (merge 28). A second merge of the join is a successor's, only as its start
+   file names it. LEFT RED ON THIS TREE AND NOT THIS LANE'S: TOTALITY 2 and the anchors walker's 10 (the rows' builder's);
+   the edge guard 2 (the first page's builder's; the joined app boots from merge 29, N-124); the two listed pins and the
+   base's K12-S2 (held for the one signing).
+4. The scratch worktrees used for measures stood outside the repository and are not part of the lane.
+
+JOIN CURES 7 CLOSED at the tip that carries this line.
+
+# JOIN CURES 8
+
+Seat: JOIN CURES 8, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), seated by N-126
+point 6. Session: session_01FbPLbd7zFxLzGyd2TY6tXE. Lane: this one, `lane/join-cures-5-2026-12-14`, read by name at seating
+at `f07326204ed8696c0c93de6c472f1c8f9b5856a0`, equal. Start file: `prompts/START-JOIN-CURES-8.txt` on the record at
+`b0f61920cbf6`, sha256 `ead51d9fb3b54960bb10d63151eb7d8dc3f4f86186e163399f3b02c47f4b76a3`, checked at seating; bound by
+pointer to `START-JOIN-CURES-7.txt` and through it to the earlier start files, narrowed by the release bar (N-77 points 1 and
+2) and by COMMON point 16. No entry of the record newer than N-126 (read at 08:57 UTC).
+
+## STEP 1, THE BASE (08:40 to 08:57 UTC on 2026-12-14)
+
+The checkout unshallowed whole; `npm ci` exit 0. Unit 1's merge first (below). On the merged tree, by name (08:43 UTC): THE
+EDGE GUARD (`tests/architecture/engineCoreLazyEdge.test.js`) GREEN, 3 of 3; `tests/scripts/implementationPackets.test.js`
+GREEN; `presumedThings.walker` red 1 (ARM 1, the nine literals: unit 2); `mutationCoverageManifest` TOTALITY red 2 and
+`negativeAssertionAnchor.walker` red (7 files, every one a `houseNames*` batch test): merge 24's rows, the house names' rows'
+builder's, joining with merge 34. The gates (by COMMON point 16 (d), JOIN CURES 7's figures stand as the base) are run in the
+hook at this seat's push: at `0648c7ffec`, ratchet 167 / 167, strict 1,113 / 1,113, lint 0 errors and 40 warnings, equal to
+the base.
+
+THE ONE TABLE OF THE JOIN'S REDS OF MERGES 29 TO 32 (the tip merged, `97f42cac3ad0`), each classed by the merge that brought
+it, from the joiner's table (its rows of merges 29 to 32) and this seat's runs on the merged tree (08:55 UTC, seven files by
+name: 2 green, 5 red, 15 cases, the joiner's merge-31 figures for those files exactly):
+
+| test | today | brought by | whose, the end |
+|---|---|---|---|
+| `lint/presumedThings.walker` ARM 1, nine literals of the Compendium's made file | red 9, then green | merge 31 (PLAIN REST 3, unit 4; red the same at that lane's tip, by the joiner) | THIS SEAT'S: unit 2, CURED `09a0c34597` |
+| `lint/proseNumerics` 3 | red: 185 rows against a baseline of 184; the ceilings 181, 123, 42 exceeded | before merge 29 (the joiner: merge 31 cured merge 26's row, the rest the base's own rows) | THE BASE'S: none of merges 29 to 32 |
+| `components/phoneChromeFloor.census` 2 | red | merge 26 | HELD FOR THE ONE SIGNING (N-122 point 2) |
+| `copy/voiceMechanics` 2 | red | the base's (the joiner's earlier tables) | not merges 29 to 32 |
+| `lint/observedShapeReaders.walker` 6, `lint/sovereigntyLightingContract.walker` 2 | red | the base's (equal bodies at merge 31's first parent, by the joiner) | not merges 29 to 32 |
+| `lint/noLegacyFactionReaders.walker`, `lint/sourceCitationIntegrity.walker` | green | | struck |
+| TOTALITY 2, the anchors walker's 7 files | red | merge 24 | the house names' rows' builder's (merge 34) |
+| `tests/build`, sixteen cases with `VERIFY_DIST=1` (the first-paint budgets 3, the engine chunk's and the generation worker's ceilings, `tableClerkLazy` anti-vacuity 1, the committed edge bundle 8, `landingFixtureFreshness` 2) | not run by this seat (each needs a build) | before merge 29: the joiner's run at merge 29 shows them EXACTLY FIRST PAINT 2's 16 at its cure, on the tree before the merge; merge 29 cured ten and brought none | HELD FOR THE ONE SIGNING (ceilings and budgets), or a stored bundle no seat rebuilds (COMMON point 1): not merges 29 to 32 |
+| merge 32's | none new (the joiner: every red body one merge 31's run showed) | | nothing to class |
+
+## THE UNITS (each a commit of its own)
+
+| unit | what | state | commit |
+|---|---|---|---|
+| 1 | ONE MERGE: `lane/fifth-join-2026-12-13` at `97f42cac3ad0aaa94c1f4bd0a4d103c3afcbecfe` (the join after merge 32, merge 33 measured and stopped on the joiner's side), read by name at 08:40 UTC. No conflict. The merge does not stage the packet manifest, so no member is owed. The merged tree differs from the join's tip only in this lane's own five files (this STATE; row J's two tests; K12-S5's case; the voices' tension row) | BUILT | `90196a46f6` |
+| 2 | THE NINE LITERALS MERGE 31 BROUGHT (N-126 points 4 and 6). MEASURED: the walker reads `src/data`, `src/generators`, `src/domain` and `src/components`; the same words pass today in `src/components` by rows of the widened register under its two named reasons, `after-base: site-verb-2026-12` (HomeHero's "forge a settlement", GenerateWizard's "Forge a draft") and `after-base: site-library-2026-12` (HowToUse's "In the Library"), each banked by hand with the words lanes' tool (`docs/chair/2026-12-08/seventeenth/words-build/tools/presumedHandBankC.mjs`), since the door's `--bank` takes only a literal that stood at the widening's base. THE CURE, THE SAME WAY: eight rows under the verb's reason ("smith") and one under the Library's ("house: library"), each list line matching exactly one fresh hit; the made file's other rows untouched, no file let off. No word of the product changed. Red 9 at the base; 47 of 47 green after; ONE PLANT, a literal naming a town's smith appended to the same made file, reds ARM 1 by its own line alone, taken out, the file's sha256 equal (`2efc3818ae69`) | BUILT | `09a0c34597` |
+| 3 | THE JOIN'S UNCLAIMED REDS OF MERGES 29 TO 32: classed in the one table above. NONE IS UNCLAIMED but the nine of unit 2: every other red is of an earlier merge, held, or another lane's | EMPTY | |
+
+## SIGNED BY THE CHAIR, JOIN CURES 8
+
+| file | old | new | the chair's word |
+|---|---|---|---|
+| `tests/lint/presumedThings.widened.register.json` | no row for the nine literals of `src/domain/compendium/generated/compendiumData.generated.js` | eight rows `smith` under `after-base: site-verb-2026-12` ("Forge a settlement"; "Forges a new settlement from the current settings."; "Changes the forge's settings, such as size, sliders, and options."; "Turns one institution on or off in the forge's settings."; "Turns a whole institution category on or off in the forge's settings."; "Turns one trade good on or off in the forge's settings."; "Turns one service on or off in the forge's settings."; "Restores all of the forge's choices to their defaults."), one row `house: library` under `after-base: site-library-2026-12` ("Saves one imported campaign whole, and adds it to the library only after the save is confirmed.") | N-126 point 6, signed in advance for these nine and no other (a line let off a guard) |
+
+## SIGNED BY THE SEAT (N-96), JOIN CURES 8
+
+| file | old | new | cause |
+|---|---|---|---|
+| the choice (COMMON point 16 (b)) | | the nine rows went in by the words lanes' hand-bank tool, the form every other row under the two reasons took; the door's own `--bank` refuses a literal that did not stand at the widening's base, by design | which of two equal forms |
+
+## LISTED FOR THE CHAIR'S ONE SIGNING, JOIN CURES 8
+
+Nothing new: the rows JOIN CURES 7 listed stand as listed.
+
+## FOR THE OWNER'S SIGNING, JOIN CURES 8
+
+Nothing: no golden, picture, stored figure, size or census of births moved by this lane; no sentence a person reads changed.
+
+## FOR THE JOINER, JOIN CURES 8
+
+This lane holds the join at `97f42cac3ad0` (merge 32). What a merge must keep:
+
+| unit | file | what a merge must keep |
+|---|---|---|
+| 1 | the merge | nothing of its own: the join's tree with this lane's files |
+| 2 | `tests/lint/presumedThings.widened.register.json` | the nine rows under the made file's entry; a later change of those operations' words re-banks the changed literal by the same tool under the same reason, or the walker reds (the old row reds as stale) |
+
+JOIN CURES 7's rows of this part stand as written.
+
+## RESUME PLAN (JOIN CURES 8; CLOSED; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
+   it. Read COMMON-NINETEENTH.md, the successor's own start file on the record and the paragraphs it points to, the
+   chair's entries newer than N-126 naming this seat or lane, then this section.
+2. BUILT: unit 1 (the merge of the join after merge 32, `90196a46f6`), unit 2 (the nine literals, `09a0c34597`), unit 3
+   (classed; none other unclaimed). Nothing of them is owed.
+3. This lane holds the join at `97f42cac3ad0` (merge 32). A second merge of the join is a successor's, only on the chair's
+   word. LEFT RED ON THIS TREE AND NOT THIS LANE'S: TOTALITY 2 and the anchors walker's 7 files (the house names' rows,
+   merge 34); `proseNumerics` 3, `voiceMechanics` 2, `observedShapeReaders.walker` 6, `sovereigntyLightingContract.walker`
+   2 (the base's); `phoneChromeFloor.census` 2 and the build tests' ceilings and budgets (held for the one signing); the
+   two pins and the base's K12-S2 JOIN CURES 7 listed.
+4. Unit 4 of the pointer (what the chair names by message after a later merge) is open: nothing named yet.
+   A unit named after this close binds a successor as its start file does.
+5. The scratch files used for measures stood outside the repository and are not part of the lane.
+
+JOIN CURES 8 CLOSED at the tip that carries this line.
