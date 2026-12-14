@@ -352,3 +352,22 @@ export function housesNotWithheld(names, withheld, roster, worksStaple) {
   const grains = new Set(withheld.map((row) => worksStaple(String(row?.name ?? ''))).filter(Boolean));
   return names.filter((name) => live.has(String(name)) || !(own.has(String(name)) || grains.has(worksStaple(String(name)))));
 }
+
+/**
+ * THE BAKERS' BREAD WHERE BREAD GRAIN IS NOT THE FIRST GRAIN (STAPLE BUILD 13; the nineteenth chair's N-106 point 5 (b);
+ * VETOABLE wording, the owner's): the "Fresh bread" line loses the sentence that calls bread the staple food of most
+ * people, and nothing else of it moves. Keyed by the line's own text, so a maker's own line is never touched.
+ */
+export const BREAD_NOT_FIRST_LINES = Object.freeze({
+  'Daily bread. The staple food of most people. Quality and price vary.': 'Daily bread. Quality and price vary.',
+});
+
+/**
+ * A service's line as the place's staple lets it stand: its `BREAD_NOT_FIRST_LINES` twin where bread grain is not the
+ * first grain (`breadIsFirst`: a tie at the top keeps bread), else the line as it came.
+ * @param {unknown} desc @param {StapleMix} mix @returns {unknown}
+ */
+export function breadLineOf(desc, mix) {
+  if (typeof desc !== 'string' || breadIsFirst(mix)) return desc;
+  return BREAD_NOT_FIRST_LINES[/** @type {keyof typeof BREAD_NOT_FIRST_LINES} */ (desc)] ?? desc;
+}
