@@ -40,7 +40,15 @@ switch measures its own).
   `dossierDeviceCeilings` (FOR THE ONE SIGNING below) and `institutionsInverted` case 4 (re-aimed, green after; the run predates it).
   The walkers that name the proving directory green (`dossierMountRegistry`, `economyReadModelCoverage`, `nameListColumns`
   after its rows, `chartProportionCensus`, `institutionLabelSeam`, `houseNameCallers`).
-- NO SECURITY FILE CHANGED for Services. The security folder by name is Unit 3 (NOT RUN YET).
+- UNIT 3, THE SECURITY FOLDER BY NAME on 973edf4579 (CONFIRMED, 23:03 to 23:46 UTC): 234 files, 228 green, 6 red, 13 cases of
+  2,897 (1 skipped): the join's own two (`houseDescReadCensus` 1, `playerFilesAtRest` 1), and FOUR PAGE-WIDE ARMS RED BY THE
+  SWITCH, green on the base (run alone there): `campaignPartsReadThePage` 3, `cardFocusReadsThePage` 3,
+  `dailyLifeReadsThePage` 3, `sessionNoticesReadThePage` 2. THE CAUSE, MEASURED: the bill's parts print ids in the
+  framework's newer form (`_r_N_`), which those arms' print comparison did not strip; on a scratch copy with that form
+  stripped beside the old ones the arms are green, nothing else differing. CURED BY T-21 point 6 (b) (i) in commit
+  9c6854eaeb, each file's one line, OLD `h.replace(/[:«»]r[0-9a-z]+[:«»]/g, '·id·')` NEW the same followed by
+  `.replace(/_r_[0-9a-z]+_/g, '·id·')`: the four files green on the lane. No assertion moved. NOT MADE: a plant for this
+  move (it is a form move of the strip, not a cure of behaviour).
 
 ## FOR THE CHAIR'S SIGNING
 - CASE THAT LEFT (T-19 point 2 (c)), its own commit 984b6b52fd: `tests/components/dossierFlush.test.jsx` › "the Services page
