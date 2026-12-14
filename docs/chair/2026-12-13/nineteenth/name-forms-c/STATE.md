@@ -1,0 +1,114 @@
+# NAME FORMS C 1: STATE (the third lane, `lane/name-forms-c-2026-12-14`)
+
+A builder seat of the nineteenth chair, seated at 12:16 UTC on 2026-12-14 (N-140 point 6 (a)), session
+`session_01FbPLbcc2StdMqBJrAdAvYZ`. Its order: THE ARABIC-INSPIRED ROW, THEN THE STEPPE-INSPIRED (the Mongols' one list with
+it), each in two pushes (the pools as data with their guard, no birth moved; then the row wired into the maker). Start file
+`prompts/START-NAME-FORMS-C-1.txt` on the record at `9b404b6abe27`, its sha256 `d5563eea...cf56` matched. THE BASE: a new
+branch at `cf1a376991c1f2341c5e062fe1fa026fbe426ea0`, a commit of `lane/name-forms-build-2026-12-13` (the Latin-inspired row
+wired), read by name at seating and equal letter for letter (the seating message's point (i) names it over N-140 point 6 (c)'s
+`a62be841be2e`). The eight moved reds that lane's STATE lists for the Latin-inspired row are that lane's to cure: here they are
+the base's reds.
+
+Read: COMMON whole; start files C-1, B-1, BUILD-8, BUILD-9; N-19 points 8 and 9; N-20 points 2 to 6; N-32 point 5; N-34 point
+3; N-138 point 4; N-139 point 2; N-140 point 6; NAME FORMS MEASURE 2's report, its Arabic-inspired section
+(`lane/name-forms-measure-2-2026-12-13` at `f42d32e1c9d8`); NAME FORMS CHECK 2's Arabic-inspired section and its row for the
+chair (`lane/name-forms-check-2026-12-13` at `3363b6486707`); `PEOPLES.tsv`'s Arabic-inspired rows (`lane/peoples-count-2026-12-14`
+at `61cb10892026`); the first research lane's Arab women (`names-check/FOR-THE-BUILDER.md` on `lane/names-check-2026-12-14` at
+`b046a89f8cde`); the name forms' own lane's STATE, NAME FORMS BUILD 10's part.
+
+## STEP 1, THE BASE (by message at 12:21 UTC, asking nothing)
+
+- Deepened; `npm ci` exit 0. The base figures are NAME FORMS BUILD 10's close (N-96 (d)); this seat runs by name only the files
+  its units touch.
+- ONE READING, SIGNED BY THE SEAT (N-96 (b)), sent to the chair: N-20 point 6 (g) gave the two cultures' authored lists to a
+  reader's unit before a builder. This seat reads that as released by N-96 (e) and by its start file ("no second reader is
+  seated for a row"; recall may propose and only search admits), and authors them itself, each row grounded by its own search.
+
+## UNIT 1, THE ARABIC-INSPIRED ROW, ITS FIRST PUSH: THE POOLS AS DATA WITH THEIR GUARD (no birth moves)
+
+- `src/data/people/nameFormPoolsArabic.js` (new): the row's pools. NOTHING READS IT YET: the only importer is its guard; no
+  import under `src` changes (the edge guard is not touched).
+- `tests/generators/people/nameRowsArabic.test.js` (new): THE GUARD, 12 cases. Each pool holds its own kind (no word twice; the
+  given names meet the bar of 70 a sex; every name of belonging, title and trade's word one word after "al-", an honorific in
+  "al-Dawla", a nickname plain English after "the" with no colour word; a home elsewhere a town half of the lists made
+  "al-<half>i"). THE CLOSED LIST HOLDS NONE OF THE KINDS THAT LEAVE (N-20 point 3 (d)): the measure's 54 that leave and the
+  dynasties and sacred lineages the seat recalls, written in the test; no title of reign a name of God; no family's, tribe's or
+  house's name a given name with "al-" (none made by rule); the guard list of a sultan's whole name. No authored word without its
+  ground; nothing marked stands; every unmarked given name of the lists stands (nothing dropped unsaid).
+- RED FIRST: the guard is new with its data. Its first run gave two reds, each the guard's own reading, cured in the guard: a
+  title of reign is no name of belonging ("al-Kamil" beside the given name "Kamil" is the title's shape, so the case reads the
+  families', tribes' and houses' names alone); a home elsewhere is made by the device's rule and needs no ground. THREE PLANTS,
+  each red in its own case alone (1 of 12): "al-Baghdadi" among the tribes (a real city); "al-Sakhawi" among the families (no
+  ground); "al-Haddad" among the families (a trade's word in two lists). Taken out, the data file's sha256 `3a38b2fd7e16bd3a`
+  before and after. 12 of 12 on the tree.
+
+### THE POOLS (counts) AND THE BAR (N-115: 70 given names a sex; the measure's own asks for the second parts)
+
+| pool | count | from | the bar or the ask | shortfall, listed and not filled |
+|---|---|---|---|---|
+| men's given names | 90 | the list's 95 unmarked Arab, less 5 second spellings, "Ra'id", "Dhul-Nun"; with "Ahmad", "Zafar" | 70 | none |
+| women's given names | 72 | the list's 44 unmarked less 2 second spellings; the research lane's 30 | 70 | none |
+| A2 own trade (faces) | 15 faces, 12 words | searched | the measure's about 70 faces | about 55 faces: they take another form |
+| A3 parent's trade | 15 | the own trade's 12 and "al-Hallaj", "al-Bazzaz", "al-Baqqal" | about 20 | 5 |
+| A4 home elsewhere | 8 | the town halves by the device's rule | about 12 | 4 |
+| A5 family | 3 | the lists' "al-Jabiri", "al-Karimi", "al-Nuri" | (no count) | |
+| A6 tribe | 7 | "al-Tamimi" of the lists and 6 searched | about 10 | 3 |
+| A9, A12 house | 5 | searched (the patrician houses of Nishapur) | one a noble power of a town | |
+| A10 title of reign | 6, and "al-Malika" | searched; the chair's ruling | about 7 | 1 |
+| A11 honorific | 8 | searched | about 8 | none |
+| A7 nickname | 3 | searched | 10 to 15 | 7 to 12 |
+
+### THE AUTHORED WORDS AND THEIR GROUNDS (N-138 point 4 (a) (ii); web content read as data; 17 searches this sitting)
+
+Each ground stands in the data file's `ARABIC_GROUNDS`, in a few words. Trades: al-Khayyat (tailor), al-Najjar (carpenter),
+al-Haddad (smith), al-Hallaj (cotton dresser), al-Dabbagh (tanner), al-Qassab (butcher), al-Khabbaz (baker), al-Attar
+(perfumer, spice dealer), al-Sayrafi (money changer), al-Sabbagh (dyer), al-Fakhkhar (potter; the source's "al-Fajjar" in the
+one spelling), al-Bazzaz (cloth seller), al-Baqqal (grocer); "al-Tahhan" and "al-Warraq" on the chair's rulings (N-20 point 3,
+N-19 point 10). Tribes: al-Azdi, al-Asadi, al-Sulami, al-Thaqafi, al-Hudhali, al-Juhani. Houses: al-Bahiri, al-Balawi,
+al-Nasihi, al-Mahmi, al-Harashi (Bulliet's patrician families of Nishapur). Titles of reign: al-Mansur, al-Muzaffar, al-Ashraf,
+al-Muayyad, al-Kamil, al-Mujahid; "al-Malika" (N-34 point 3 (b)). Honorifics: Amin, Amid, Makin, Alam, Afif, Mamun, Wajih and
+Humam al-Dawla. Nicknames: the Lame, the Tall, the One-Eyed.
+
+SEARCHED AND NOT ADMITTED (each leaves): al-Saffar, al-Zajjaj, al-Sammak, al-Jazzar, al-Kayyal, al-Hammami, al-Shamma,
+al-Ghazzal (no gloss found); al-Ghatafani, al-Kinani, al-Bajali, al-Muzani (no nisba found, or Kinana the sacred lineage's
+parent); Thiqat, Sana, Sadid, Nafis, Zayn al-Dawla (not found or tentative); the Short, the Deaf, the Squint-Eyed, the Bald,
+the Mute (not found, or a later bearer only); "the Hunchback" (found; a modern reader takes it as dismissive); al-Sahli's
+fellows al-Bahri (a dynasty's name made so) and al-Sharqi, al-Gharbi, al-Qibli (no half of the lists).
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `nameFormPoolsArabic.js` | (none) | one spelling a name: "Dawud", "Hasan", "Umar", "Zayd", "Malik", "Jamila", "Maryam" kept; "Daud", "Hassan", "Omar", "Zaid", "Maalik", "Jamilah", "Mariam" held out; the list's "Ahmed" as "Ahmad" | start file 8 point 3 (e): the seat's choice; the research file's convention (plain letters, "-a") |
+| `nameFormPoolsArabic.js` | (none) | "Ra'id" and "Dhul-Nun" held out | written with no mark the first is an English word; the second is a prophet's epithet worn as a name (N-34 point 3 (e)); the cheaper reading |
+| `nameFormPoolsArabic.js` | (none) | "Zafar" kept, "Yasmin" held out (both marked shared) | the count gives the first to the Arab people, the second to the Persian |
+| `nameFormPoolsArabic.js` | (none) | "al-Rashidi" held out of the families | the name of a dynasty and of the first caliphs in another shape (N-20 point 3 (d)); the cheaper reading |
+| `nameFormPoolsArabic.js` | (none) | a tribe's name serves | a tribe is kin, as the Steppe-inspired clans serve (N-20 point 4 (e)); not "a living people" |
+| `nameFormPoolsArabic.js` | (none) | the houses a list of their own, disjoint from the families | the measure gives a house the shape of any family's; one list each keeps a family's name from marking a house |
+| `nameFormPoolsArabic.js` | (none) | the titles of reign: "al-Nasir", "al-Adil", "al-Zahir", "al-Muizz" not made | each is, or is near, a name of God (N-20 point 3; the measure's DATA line) |
+| `nameFormPoolsArabic.js` | (none) | the home elsewhere: 8 town halves by the device's rule | N-34 point 3 (c) keeps the device; the halves that are a real city, a faith's house, a title or a dynasty's name made so are not made |
+
+## FOR THE ONE WHO MERGES THE LANES (N-140 point 6; start file B-1's (d))
+
+- FILES OUTSIDE DOCS CHANGED ON THIS LANE: `src/data/people/nameFormPoolsArabic.js` (new),
+  `tests/generators/people/nameRowsArabic.test.js` (new). NO HUNK YET IN A SHARED FILE.
+- PINS BOTH LANES MAY MOVE: none yet (no birth moves).
+
+## RESUME PLAN (NAME FORMS C 1's, current: a successor on another account starts here alone)
+
+Read COMMON, the start file C-1 (and what it takes by pointer), this STATE whole, N-140 point 6 and every newer entry naming the
+name forms; the name forms' own lane's STATE (its newest part) before each row. Remake a clean worktree outside the repository
+and, for births, a probe through a scratch vitest config, as NAME FORMS BUILD 9's RESUME PLAN words it. THE EDGE GUARD (N-120
+point 2 (b)) before a push that changes an import under `src`.
+1. UNIT 1, THE ARABIC-INSPIRED ROW'S FIRST PUSH (the pools above), IS BUILT AND PUSHED; no birth moves.
+2. NEXT, THE ROW'S SECOND PUSH: the row `arabic` in `nameFormRows.js` reading `nameFormPoolsArabic.js` (one import line and one
+   row, in the form the Latin-inspired row has there), and the maker's branch for its forms (`nameMaker.js`, the fewest lines),
+   with the particles declared in `nameForms.js` ("ibn", "bint" reads 'father'; "Abu", "Umm" before the given name; "the" a
+   byname, plain). The forms and weights: NAME FORMS MEASURE 2's table (A1 to A12, the standings' rows) as N-20 point 3 (b), (c)
+   and N-34 point 3 rule them: no one name alone; the kunya double for women; a sovereign a title of reign before the name, a
+   woman who rules "al-Malika"; the house's name its kin's, six in ten of its servants', a fifth of the high; a fifth of the high
+   men an honorific; no pair of `ARABIC_PAIRS_OF_HISTORY`; a woman's "-iyya" and "bint"; the later mention and the possessive as
+   N-20 point 6 (c) and (d) column them. A face with no trade's word takes the father's form in its place. Red first, plants,
+   ten people a tier old beside new, the moved reds run by name base beside tree.
+3. THEN THE STEPPE-INSPIRED ROW (the Mongols' one list, `names-check-b/FOR-THE-BUILDER.md` on `lane/names-check-b-2026-12-14`),
+   two pushes the same way; N-20 point 4 and N-34 point 3 (b) rule it.
