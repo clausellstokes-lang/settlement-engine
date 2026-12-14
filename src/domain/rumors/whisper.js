@@ -66,9 +66,11 @@ export function whisperGroundOf(s, npc) {
   const r = options.reduce((best, x) => (drawOf(`${facts.key}::rumors.whisper.which::${id}::${x.id}`) > drawOf(`${facts.key}::rumors.whisper.which::${id}::${best.id}`) ? x : best));
   if (r.kind === 'false') {
     const other = spokenNameOf(facts.people.get(str(r.target)));
-    // the tab's own "what is so", in the form the card prints it ("In truth, <note>."): its first letter lowered, its stop off
+    // the tab's own "what is so", in the form the card prints it ("In truth, <note>."): its first letter lowered, its stop off;
+    // a line that opens with the one named keeps the name as it is spoken (RUMORS REDESIGN 2: "{target} owes nobody.")
     const so = str(townRumorWordsOf(s).find((w) => w.id === r.id)?.so);
-    const note = so ? `${so.charAt(0).toLowerCase()}${so.slice(1).replace(/\.$/, '')}` : null;
+    const first = other && so.startsWith(other) ? so.charAt(0) : so.charAt(0).toLowerCase();
+    const note = so ? `${first}${so.slice(1).replace(/\.$/, '')}` : null;
     return other ? { ground: 'whisper', pool: `person.whisper-${WHISPER_POOL[r.matter]}`, fill: { other }, tie: `whisper:${r.id}`, rumor: r.id, note } : null;
   }
   const other = spokenNameOf(facts.people.get(str(r.person)));

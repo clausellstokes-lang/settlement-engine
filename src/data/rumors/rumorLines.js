@@ -349,6 +349,12 @@ export const RUMOR_LINES = deepFreeze({
   "so.false.nothing": [
     { id: "RUM.so.false.nothing.1", text: "Nothing stands against {target}." },
   ],
+  "so.false.debt": [
+    { id: "RUM.so.false.debt.1", text: "{target} owes nobody." },
+  ],
+  "so.false.cold-tie": [
+    { id: "RUM.so.false.cold-tie.1", text: "{target} and {other} are not at odds." },
+  ],
   "so.false.trouble": [
     { id: "RUM.so.false.trouble.1", text: "{trouble} does not profit {power}." },
   ],

@@ -17,6 +17,7 @@ import { townRumorsOf, rumorFactsOf } from '../../../src/domain/rumors/townRumor
 import { townRumorWordsOf } from '../../../src/domain/rumors/rumorWords.js';
 import { firstRankMembershipOf, powerOrderOf } from '../../../src/domain/people/membership.js';
 import { cardHouseOf } from '../../../src/domain/people/cardPowers.js';
+import { spokenNameOf } from '../../../src/domain/voices/personGrounds.js';
 
 const TIERS = Object.freeze(['village', 'town', 'city', 'metropolis']);
 /** @type {Array<{ seed: string, s: Record<string, any> }>} */ const born = [];
@@ -33,6 +34,9 @@ beforeAll(async () => {
   // a birth whose page quotes a whisper (measured: one person quote in about a hundred is a whisper; re-aimed from
   // hxd-town-6 by RUMORS REDESIGN 1, whose dead wrong matters moved: hxd-town-34 quotes one, of a favour bought)
   born.push({ seed: 'hxd-town-34', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'hxd-town-34', customContent: {} }) });
+  // a birth whose page quotes a whisper of a dead wrong debt, whose maker's line opens with the one named (RUMORS REDESIGN
+  // 2: measured, the first of wd-<tier>-0 to -284 to quote one)
+  born.push({ seed: 'wd-town-284', s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town' }), null, { seed: 'wd-town-284', customContent: {} }) });
 }, 240_000);
 
 const COLD_TIES = ['rival', 'enemy', 'political'];
@@ -102,7 +106,11 @@ describe('the whisper on a card', () => {
         const card = plan.cards.find((c) => c.kind === 'person' && c.id === q.id);
         const g = card.grounds.find((x) => x.ground === 'whisper');
         const r = /** @type {any} */ (rumors.get(g.rumor));
-        if (r.kind === 'false') expect(`In truth, ${q.liar?.inTruth}.`, `${seed} ${q.id}`).toBe(`In truth, ${String(words.get(r.id)?.so).charAt(0).toLowerCase()}${String(words.get(r.id)?.so).slice(1)}`);
+        // the note opens lower-case, but a line that opens with the one named keeps the name as it is spoken (RUMORS
+        // REDESIGN 2: "{target} owes nobody.")
+        const so = String(words.get(r.id)?.so);
+        const keep = so.startsWith(spokenNameOf(s.npcs.find((n) => n.id === r.target)));
+        if (r.kind === 'false') expect(`In truth, ${q.liar?.inTruth}.`, `${seed} ${q.id}`).toBe(`In truth, ${keep ? so.charAt(0) : so.charAt(0).toLowerCase()}${so.slice(1)}`);
         else expect(q.liar, `${seed} ${q.id}`).toBeNull();
       }
     }

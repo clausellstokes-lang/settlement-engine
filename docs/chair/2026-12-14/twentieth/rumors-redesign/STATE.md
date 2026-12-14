@@ -96,6 +96,24 @@ reds it; taken out, `townRumors.js` `99e022c292fd8f3f` equal. THE MEASURE AFTER:
 right, 321 dead wrong); NAMED 106; liftable and tellable 0; tellable by none and refused 0; the opened kinds of trouble
 unchanged. The rumors' six files and `engineCoreLazyEdge` 41 of 41 green.
 
+## UNIT 4, THE MAKER'S LINES UNDER A DEAD WRONG RUMOR (18:26 to 18:36 UTC; T-6 point 3 (c); start file (f))
+
+- THE LINES, signed by the chair, in the table and generated (`so.false.<matter>`, read before the two lines every other
+  dead wrong rumor keeps): under a dead wrong debt "{target} owes nobody."; under dead wrong bad blood between two
+  "{target} and {other} are not at odds."; under a dead wrong trouble "{trouble} does not profit {power}." and under dead
+  wrong bad blood between two powers "There is no bad blood between {power} and {otherPower}." (these two built in unit
+  3). EACH IS TRUE BY THE DRAW'S OWN READING OF THE RECORD: the dead wrong draw passes over a debt the one named owes, bad
+  blood between the two named, a power whose stake in the trouble is anything but a loss (the find of this seat, cured
+  above), and a pair of powers with bad blood. HELD BY `rumorWords.test.js` "THE MAKER'S LINE UNDER A DEAD WRONG RUMOR"
+  (words: red first released, N-96 (c)). `src/data/rumors/rumorLines.js` GENERATED: 73 pools, 198 lines.
+- THE WHISPER'S NOTE: a whisper of a dead wrong debt carries the maker's line as its note, its first letter lowered;
+  under "{target} owes nobody." that lowered a person's name ("In truth, ioannes Melissenos owes nobody.", measured on
+  `wd-town-284`). CURED: a line that opens with the one named keeps the name as it is spoken (`whisper.js`). HELD BY
+  `voicesWhisper.test.js` (the birth `wd-town-284` added; its expectation reads the same rule): RED before the cure,
+  green after; PLANT (the cure taken out) reds it; taken out, `whisper.js` `47c2d134645f7ebd` equal.
+- By name after the unit: the rumors' six files 39 of 39 green (the Rumors tab's own `rumorsTabFaces` among them). The
+  ten holders: 198 green, 10 red, each red's text equal line for line to the base's.
+
 ## RESUME PLAN (RUMORS REDESIGN 2; kept current at every push)
 
 A successor on another account starts from this file alone:
@@ -104,8 +122,8 @@ A successor on another account starts from this file alone:
    that names this seat or lane.
 2. DONE: step 1 (the base), step 2 (the measure made again; it reproduces the close's figures), unit 3 (the second
    step, with the maker's lines for its two subjects; and this seat's find in it, cured).
-3. NEXT, in order: unit 4 (the maker's lines under a dead wrong debt and dead wrong bad blood between two, T-6 point 3
-   (c)); unit 5 (the measure after, by message, by count into this file); unit 6 (the close).
+   Unit 4 (the maker's lines) is built.
+3. NEXT, in order: unit 5 (the measure after, by message, by count into this file); unit 6 (the close).
 4. The measure's script stands outside the repository: re-make it from the recipe in RUMORS REDESIGN 1's record below
    and the class labels above, each class read from the guarantee's own words in `rumorWords.js :: rumorLiftable`.
 

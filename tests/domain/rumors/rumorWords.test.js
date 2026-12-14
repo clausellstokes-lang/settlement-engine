@@ -7,7 +7,8 @@
  * names the wrong one in its telling and the right one in what is so; every rumor says where it is heard, and names no
  * person there; the maker's fold holds its kind, what is so and the card that holds the matter. A HOUSE IS NAMED THROUGH THE
  * ONE DOOR (PEOPLE VOICES 5, unit 3): in a town of a culture whose house names' row is built, where it is heard and the card
- * that holds the matter say the door's name for that town.
+ * that holds the matter say the door's name for that town. THE MAKER'S LINE UNDER A DEAD WRONG RUMOR (RUMORS REDESIGN 2;
+ * T-6 point 3 (c)): a debt, bad blood between two, a trouble and bad blood between two powers each read their own line.
  */
 import { execFileSync } from 'node:child_process';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -17,6 +18,7 @@ import { RUMOR_LINES } from '../../../src/data/rumors/rumorLines.js';
 import { institutionSentenceNoun } from '../../../src/domain/display/institutionSentenceNoun.js';
 import { powerNameWithArticle } from '../../../src/domain/display/powerSentenceName.js';
 import { institutionDisplayNameShownIn } from '../../../src/domain/display/institutionDisplayNameShown.js';
+import { spokenNameOf } from '../../../src/domain/voices/personGrounds.js';
 
 const TIERS = Object.freeze(['hamlet', 'village', 'town', 'city', 'metropolis']);
 /** @type {Array<{ seed: string, s: Record<string, any> }>} */ const born = [];
@@ -126,5 +128,28 @@ describe('the town\'s own rumors, in words', () => {
     for (const [pool, lines] of Object.entries(RUMOR_LINES)) {
       if (/^(tell|true|half|false|heard|teller)\b/.test(pool)) expect(lines.length, pool).toBeGreaterThanOrEqual(5);
     }
+  });
+  it('THE MAKER\'S LINE UNDER A DEAD WRONG RUMOR (T-6 point 3 (c)): a debt, bad blood between two, a trouble and bad blood between two powers each read their own line; every other keeps its two', () => {
+    const LINES = /** @type {Record<string, (r: any, n: (id: string) => string, p: (x: string) => string, t: (x: string) => string) => string>} */ ({
+      debt: (r, n) => `${n(r.target)} owes nobody.`,
+      'cold-tie': (r, n) => `${n(r.target)} and ${n(r.other)} are not at odds.`,
+      trouble: (r, n, p, t) => `${t(r.trouble)} does not profit ${p(r.power)}.`,
+      'cold-power': (r, n, p) => `There is no bad blood between ${p(r.power)} and ${p(r.otherPower)}.`,
+    });
+    /** @type {Record<string, number>} */ const seen = {};
+    for (const { seed, s } of born) {
+      const words = new Map(townRumorWordsOf(s).map((w) => [w.id, w]));
+      const n = (/** @type {string} */ id) => spokenNameOf(s.npcs.find((/** @type {any} */ x) => x.id === id));
+      const p = (/** @type {string} */ x) => powerNameWithArticle(x, false);
+      const t = (/** @type {string} */ x) => { const l = String(RUMOR_LINES[`noun.trouble.${x}`]?.[0]?.text); return `${l.charAt(0).toUpperCase()}${l.slice(1)}`; };
+      for (const r of /** @type {any[]} */ (townRumorsOf(s).filter((x) => x.kind === 'false'))) {
+        const so = String(words.get(r.id)?.so);
+        const where = `${seed} ${r.id} ${r.matter}`;
+        if (Object.hasOwn(LINES, r.matter)) expect(so, where).toBe(LINES[r.matter](r, n, p, t));
+        else expect([`Not this. What ${n(r.target)} does keep is on their card.`, `Nothing stands against ${n(r.target)}.`], where).toContain(so);
+        seen[Object.hasOwn(LINES, r.matter) ? r.matter : 'other'] = (seen[Object.hasOwn(LINES, r.matter) ? r.matter : 'other'] || 0) + 1;
+      }
+    }
+    for (const m of ['debt', 'cold-tie', 'other']) expect(seen[m], m).toBeGreaterThan(0);
   });
 });

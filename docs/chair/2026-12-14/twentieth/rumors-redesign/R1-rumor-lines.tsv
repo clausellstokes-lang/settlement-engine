@@ -193,5 +193,7 @@ so.true.bond	{person} and {other} are a pair.
 so.true.want	The town wants {good}.
 so.false.something	Not this. What {target} does keep is on their card.
 so.false.nothing	Nothing stands against {target}.
+so.false.debt	{target} owes nobody.
+so.false.cold-tie	{target} and {other} are not at odds.
 so.false.trouble	{trouble} does not profit {power}.
 so.false.cold-power	There is no bad blood between {power} and {otherPower}.

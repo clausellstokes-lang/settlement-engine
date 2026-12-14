@@ -31,6 +31,7 @@ const SLOTS = Object.freeze({
   'so.half.cold-tie': ['person', 'other', 'wrong'], 'so.true.cold-power': ['power', 'otherPower'], 'so.half.cold-power': ['power', 'rightPower', 'otherPower'],
   'so.true.debt': ['person', 'other'], 'so.half.debt': ['person', 'other'], 'so.true.want': ['good'], 'so.true.bond': ['person', 'other'], 'so.false': ['target'],
   // the maker's line under a dead wrong rumor of a matter with a line of its own (RUMORS REDESIGN 2; T-6 point 3 (c))
+  'so.false.debt': ['target'], 'so.false.cold-tie': ['target', 'other'],
   'so.false.trouble': ['trouble', 'power'], 'so.false.cold-power': ['power', 'otherPower'],
 });
 /** A label pool holds one line; every other pool five at the least. */
