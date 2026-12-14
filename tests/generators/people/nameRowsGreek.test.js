@@ -2,11 +2,19 @@
  * THE GREEK-INSPIRED ROW (NAME FORMS B 3), ITS POOLS AS DATA (`src/data/people/nameFormPoolsGreek.js`): the given names the
  * row's own, the culture's lists as signed (N-41 point 7, N-43 point 10), what no search admitted staying out (N-138 point 4
  * (ii)); the guard's rows, never drawn alone (N-41 point 7 (e), N-43 point 10 (d)); the twenty kindreds of GR-K2 (N-34
- * point 4); the weights tabled once the trade's form and the house's name have left (N-29 point 4).
+ * point 4); the weights tabled once the trade's form and the house's name have left (N-29 point 4). THE GUARANTEE on the row
+ * the maker reads (NAME FORMS B 4, the row wired): the given name the pool's own; "son of" and "daughter of"; "of" and a city of
+ * the culture's own halves, never the card's own town; the kindred the noble's and the sovereign's alone, one per noble power;
+ * no name of the guard's rows ever alone, one name alone the countryfolk's alone; no trade, no mark; every name read back
+ * through the one reader of a name's parts and the family's reader.
  */
 import { describe, expect, it } from 'vitest';
 import { GREEK_KINDREDS, GREEK_NEVER_ALONE, GREEK_POOLS, GREEK_WEIGHTS } from '../../../src/data/people/nameFormPoolsGreek.js';
 import { NAMING_DATA } from '../../../src/data/namingData.js';
+import * as maker from '../../../src/generators/people/nameMaker.js';
+import { readNameParts } from '../../../src/data/people/nameParts.js';
+import { familyNameOf } from '../../../src/domain/voices/roots.js';
+import { laterMentionWords } from '../../../src/data/people/personMention.js';
 
 /** The record's words, written here and not read from the data. */
 const NOT_FOUND_WOMEN = ['Drosida', 'Melane', 'Melanthi', 'Sophia', 'Xenodoche', 'Zosime'];
@@ -94,5 +102,89 @@ describe('the weights, tabled (N-29 point 4 (d) to (g))', () => {
       else { expect(weights).not.toHaveProperty('kindred'); expect(Object.values(weights).reduce((a, b) => a + b, 0)).toBe(100); }
     }
     expect(alone).toEqual({ thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 });
+  });
+});
+
+/** THE GUARANTEE (NAME FORMS B 4, the row wired): the maker on the product's table. */
+const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'greek', gender: 'male', given: 'Kallias', second: 'Today', value: 0.5, id: 'npc_x', tier: 'town', birth: 'b0', townName: 'Neapolis', ...over });
+const value = (/** @type {number} */ i) => ((i * 7919) % 10007) / 10007;
+const KINDREDS = GREEK_KINDREDS.map(([, k]) => k);
+const HALVES = { prefixes: NAMING_DATA.greek.settlementPrefixes, suffixes: NAMING_DATA.greek.settlementSuffixes };
+const isCity = (/** @type {string} */ c) => HALVES.prefixes.some((p) => c.startsWith(p) && HALVES.suffixes.includes(c.slice(p.length)));
+const TITLES = ['the miller', 'the guild master', 'the potter', 'the abbot', 'the bishop', 'the smith'];
+const TIERS = ['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis'];
+
+describe('the Greek-inspired row: the guarantee (the row wired)', () => {
+  it('the given name the pool\'s own; "son of" a man, "daughter of" a woman, the father of the men\'s pool; "of" a city of the culture\'s own halves, never the card\'s own town', () => {
+    const seen = new Set();
+    for (let i = 0; i < 4000; i += 1) {
+      const gender = i % 2 ? 'female' : 'male';
+      const { name, form } = make({ id: `g${i}`, value: value(i), gender, title: TITLES[i % 6], tier: TIERS[i % 6] });
+      const parts = readNameParts(name);
+      expect(GREEK_POOLS.givens[gender], name).toContain(parts.given);
+      seen.add(`${gender}-${form}`);
+      if (form === 'father') {
+        expect(parts.particle, name).toBe(gender === 'male' ? 'son of' : 'daughter of');
+        expect(GREEK_POOLS.givens.male, name).toContain(parts.second);
+      }
+      if (form === 'origin') {
+        expect(parts.particle, name).toBe('of');
+        expect(isCity(String(parts.second)), name).toBe(true);
+        expect(parts.second).not.toBe('Neapolis');
+      }
+    }
+    expect([...seen]).toEqual(expect.arrayContaining(['male-father', 'female-father', 'male-origin', 'female-origin', 'male-alone', 'female-alone']));
+  });
+
+  it('no name of the guard\'s rows is ever drawn alone; one name alone the countryfolk\'s alone, by the tier\'s share', () => {
+    const share = (/** @type {string} */ tier, title = 'the potter') => {
+      let alone = 0;
+      for (let i = 0; i < 6000; i += 1) {
+        const gender = i % 2 ? 'female' : 'male';
+        const { name, form } = make({ id: `a${i}`, value: value(i), tier, title, gender });
+        if (form === 'alone') { alone += 1; expect(GREEK_NEVER_ALONE[gender], name).not.toContain(name); expect(name).toMatch(/^\S+$/); }
+      }
+      return alone / 6000;
+    };
+    expect(share('thorp')).toBeGreaterThan(0.3); expect(share('thorp')).toBeLessThan(0.5);
+    expect(share('city')).toBeGreaterThan(0.04); expect(share('city')).toBeLessThan(0.12);
+    expect(share('town', 'the guild master')).toBe(0);
+  });
+
+  it('the kindred, "X son of Y of the Z", the noble\'s and the sovereign\'s alone, one per noble power; no trade, no house, no mark', () => {
+    for (let i = 0; i < 300; i += 1) {
+      const gender = i % 2 ? 'female' : 'male';
+      const lord = make({ id: `l${i}`, value: value(i), gender, houseKey: 'Noble governor', title: 'the governor', noblePower: 'Noble Governorship', seat: 'Sostratids' });
+      expect(lord.name, lord.name).toMatch(new RegExp(`^\\S+ ${gender === 'male' ? 'son' : 'daughter'} of \\S+ of the Sostratids$`));
+      const ruler = make({ id: `r${i}`, value: value(i), gender, houseKey: 'Royal seat', title: 'the monarch' });
+      expect(KINDREDS, ruler.name).toContain(readNameParts(ruler.name).second);
+    }
+    for (let b = 0; b < 200; b += 1) {
+      const seats = maker.seatsFor('greek', ['Noble Governorship', 'Feudal Stewardship'], undefined, new Set(), `seat-${b}`);
+      const [first, second] = [...seats.values()];
+      expect(first).not.toBe(second);
+      for (const seat of seats.values()) expect(KINDREDS).toContain(seat);
+    }
+    for (let i = 0; i < 4000; i += 1) {
+      const { name, form } = make({ id: `n${i}`, value: value(i), gender: i % 2 ? 'female' : 'male', title: TITLES[i % 6], tier: TIERS[i % 6] });
+      expect(['father', 'origin', 'alone'], name).toContain(form);
+      expect(name, name).not.toMatch(/ of the | the (?:Younger|Elder)$|^\S+ the /);
+    }
+  });
+
+  it('every name reads back: the given name, the family by the family\'s reader (the kindred, not the father), a later mention the given name alone or the one name itself', () => {
+    for (let i = 0; i < 4000; i += 1) {
+      const gender = i % 2 ? 'female' : 'male';
+      const noble = i % 5 === 0;
+      const { name, form } = make({ id: `b${i}`, value: value(i), gender, title: noble ? 'the governor' : TITLES[i % 6], tier: TIERS[i % 6],
+        ...(noble ? { houseKey: 'Noble governor', noblePower: 'Noble Governorship', seat: KINDREDS[i % 20] } : {}) });
+      const parts = readNameParts(name);
+      expect(name.startsWith(`${parts.given} `) || name === parts.given, name).toBe(true);
+      if (form === 'alone') { expect(parts.second).toBeNull(); expect(familyNameOf(name)).toBe(''); expect(laterMentionWords(name)).toEqual([]); continue; }
+      expect(laterMentionWords(name), name).toEqual([parts.given]);
+      if (form === 'father') expect(familyNameOf(name), name).toBe(parts.second);
+      if (form === 'origin') expect(familyNameOf(name), name).toBe('');
+      if (form === 'kindred') { expect(parts.reads, name).toBe('house'); expect(familyNameOf(name), name).toBe(KINDREDS[i % 20]); }
+    }
   });
 });

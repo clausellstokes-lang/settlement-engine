@@ -581,3 +581,177 @@ FORMS B 2's RESUME PLAN says (a base worktree at the lane's tip outside the repo
      alone; ten people a tier old beside new for the owner; the moved pins re-aimed and listed (N-96 (a)), the named files (NAME
      FORMS B 2's 51 and `nameRowsGreek`) run on the tree, at the base only those red on the tree.
 3. Never the Norse- or the Latin-inspired rows, the strays' unit, one people a town, or the culture to be made two.
+
+# NAME FORMS B 4: STATE, CARRIED ON
+
+A builder seat of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe), the successor of NAME FORMS B 3 by pointer, seated
+16:00 UTC on 2026-12-14 on another account. Its lane read by name at `84dbb44458883bfb4c778cbf35381376674ddb3e`, equal to the
+checkout. COMMON-TWENTIETH at the record's `b00f8b576b8a` read whole; start file `prompts/START-NAME-FORMS-B-4.txt`, its sha256
+`b14f2f9b...11d8` matched. Read: the start file B-2 by its pointer, this STATE's NAME FORMS B 2 and B 3 parts and the RESUME PLAN,
+N-77, N-132, N-137 point 3, N-141 point 4, N-143 point 6 (d) and 7 (d), T-1.
+
+## STEP 1, THE BASE (by message at 16:08 UTC, asking nothing)
+
+`npm ci` exit 0. The base figures are NAME FORMS B 3's close (COMMON point 16 (d)): ratchet 167, strict domain 1113, lint 0. A base
+worktree at `84dbb4445` outside the repository, `node_modules` linked.
+
+## UNIT 3 (ii), THE GREEK-INSPIRED ROW WIRED INTO THE MAKER
+
+THE ROW (`nameFormRows.js` `GREEK`, reading `GREEK_POOLS` and `GREEK_WEIGHTS` as NAME FORMS B 3 tabled them, read by the chair and
+standing): GR1 "X son of Y", a woman "X daughter of Y", the father's given name of the men's pool; GR2 "X of <city>", the city one
+prefix and one suffix of the culture's own town halves (`NAMING_DATA.greek.settlementPrefixes` and `settlementSuffixes`), never the
+card's own town; THE KINDRED, the father's form then "of the" and a kindred ("Kallias son of Hipponikos of the Sostratids"), the
+noble's and the sovereign's alone, one per noble power (a house's form whose seat is the kindred: `seatPrefixes` the twenty
+kindreds, `seatEndings` ['']). No trade's form, no other house, no mark, no number. One name alone by N-18 point 3 (c)'s shares, the
+countryfolk alone; the guard's rows (`GREEK_NEVER_ALONE`, 49 names) and any name shorter than four letters never alone. A later
+mention prints the given name alone.
+THE MAKER (`nameMaker.js`), two hunks, each a no-op on every other row: the origin prints the place itself where the pools say
+`originBare` (the others keep their "-er"); a house's column with a particle bears the father's form before the house (no other
+row's house column has a particle).
+THE ONE READER OF A NAME'S PARTS (`nameParts.js`), FOR THE CHAIR'S LINE BY LINE READ (N-141 point 4 (d)): header lines 13 and 14
+(rule 5's sentence); line 99 (rule 5 passes over a particle declared `after`); lines 105 to 114 (rule 5a: inside a father's second
+part, a particle declared `after: 'father'` opens the house: `reads` 'house', `particle` 'of the', `second` the kindred; `later`
+stays the father's form's, the given name alone). `nameForms.js`: the type's `after?: 'father'` (line 20), its sentence (line 12),
+and for `greek` the particle `{ words: 'of the', reads: 'house', plain: true, after: 'father' }` (lines 72 and 73). WHY `after`:
+declared plainly, "of the" was read at the head of a second part and moved the Norse case "Grim of the Fjords" (a place) to a
+house; that red is cured by it, and a plant (rule 5 reading the `after` particle again) reds it.
+
+RED FIRST (`nameRowsGreek.test.js`, 4 new cases, 10 in all): 4 of 4 red at `84dbb4445`, 10 of 10 on the tree. THE CASES: the given
+name the pool's own, "son of" and "daughter of" with a father of the men's pool, "of" and a city of the halves never the card's
+own town; no guarded name alone, one name alone the countryfolk's by the tier's share; the kindred "X son of Y of the Z", the
+noble's and the sovereign's alone, one per noble power, no trade, house or mark on any other; every name read back (the given
+name; `familyNameOf` the father for the father's form, none for a city, THE KINDRED for the kindred's; `laterMentionWords` the
+given name alone, and for one name alone none: the name itself prints). FIVE PLANTS, each red and taken out, sha256 equal before
+and after: rule 5a off (2 red; `nameParts.js` `e84af0682e65beef` at that step); `originBare` off (1; `nameMaker.js`
+`61975c1dc9afc46a`); the father's form before the house off (2; the same); the guard's rows emptied (1; `nameFormRows.js`
+`974a849261b2ff59`); rule 5 reading the `after` particle (1, `nameParts.test.js` "Grim of the Fjords"; `nameParts.js`
+`2666c314de0e6eb2`, its final form).
+
+THE PROOFS BY EXECUTION (the births probe, plain node, base `84dbb4445` beside the tree: the census's banked 720 and five fresh a
+culture and size, 1,050 births, 4,006,067 strings):
+- EVERY OTHER CULTURE'S BIRTHS STAY BYTE FOR BYTE, 953 of 953 (each banked birth's culture read from its record's
+  `config.culture`). EVERY GREEK-INSPIRED BIRTH MOVES, 97 of 97, each with the same count of cards; 18,441 strings move.
+- Of the 97: 3,133 cards: a given name not the row's own 0; a whole name twice in a town 0; a guarded name alone 0. THE FORMS
+  read back: "son of" 1,263, "daughter of" 1,201, "of" a city 570, one name alone 71, the kindred 28 (every town's kindreds
+  distinct).
+- The tree re-probed after the reader's `after` cure: 1,050 of 1,050 births equal to the first tree probe.
+THE EDGE GUARD (N-120 point 2 (b)) by name: 2 of 3 red at the base and the same 2 on the tree, the same four edges: NO EDGE ADDED
+(`nameFormRows.js` now imports `nameFormPoolsGreek.js` and `namingData.js`, inside the data).
+
+THE NAMED FILES (53: NAME FORMS BUILD 4's 45, `nameSeatsByBirth`, `doorFormsWithheld`, `familyNameOfForms`,
+`namingSignedSwaps`, `nameRowsCeltic`, `nameRowsSlavic`, `nameRowsGreek`, `storedTitleHonorific127`) ON THE TREE before the cures:
+16 files, 42 cases red; AT THE BASE the 16 files: 38 cases red. THE ROW MOVED 4 CASES, cured; after them the tree's reds are the
+base's 38, case for case:
+- `nameParts.test.js` "Grim of the Fjords": this seat's own declaration, cured in the reader (above), not a born name.
+- `bar3People2Rows` r2r-city-3 (a Greek-inspired town): the same card (the city's luxury merchant, the 43rd card) renamed by the
+  row: RE-PINNED, "Xenodoche Kataphloron" to "Theodora of Filopchorio" (N-96 (a)).
+- `personRenameAiCopyBar` K12-S15's floor after the lost card: 181 people, was more than 200: FALLS TO 150 (N-132 point 2 (a),
+  signed by the chair in advance within its bound).
+- `personRenameHeldForms` C dp-city-15 (Makrokastro, a Greek-inspired town): no namesake holds the college master's base any more:
+  THE RECORD AS SAVED BEFORE THE ROW (N-137 point 3 (a), N-141 point 4 (e) (1)), `savedBeforeGreekCity15`: the five cards' names,
+  the three ties' lines and the prominent tie of the birth at `84dbb4445`, written from that birth's own record (the same ids,
+  types and ends); the assertions unchanged.
+FIGURES THAT MOVE INSIDE CASES RED AT THE BASE (held red by the same case, as NAME FORMS B 1 and B 2 held them; made again on the
+merged tree): `personRenameAiCopyBar` and `personRenameAiCopyServerBar` "the 245": 214 at the base, 185 on the tree;
+`personRenameAiCopyServerBar` the put-back "244": 213 to 184; `goalSentencesOnceInTown` (u) holdings moved: hamlet 51 to 56, town
+204 to 208, city 336 to 343, metropolis 931 to 934. The goldens and the manifests red by the same cases.
+GATES: lint 0 errors on the eight changed files; the hook's three gates at the push.
+
+## WORDS A VISITOR WILL READ (COMMON point 9; the owner's to strike): TEN PEOPLE A TIER, old beside new
+
+The first Greek-inspired fresh birth of each tier (a thorp has one card, a hamlet one); the first ten cards, old | new. In plain
+words: the free are named by their father ("son of", "daughter of"), about one in six by the city they came from ("of"), a few
+countryfolk by one name alone, and the lords and the ruler by father and kindred ("of the Hipponicids").
+
+thorp (nfb4-greek-thorp-0, 1 cards), old | new
+| Lysimache Angelos | Timandra daughter of Xenophon |
+hamlet (nfb4-greek-hamlet-0, 1 cards), old | new
+| Herpyllis Botaneiates | Mnesarete |
+village (nfb4-greek-village-0, 6 cards), old | new
+| Pheretime Exazenos | Plangon daughter of Meletos |
+| Eukrates Argyros | Andronikos son of Tolmides |
+| Axiothea Comnenus | Phrasikleia daughter of Lykon |
+| Sophia Chortasmenos | Nikarete daughter of Thrasyllos |
+| Aristokleia Kamytzes | Myia daughter of Charmides |
+| Kleonike Gabalas | Pythias |
+town (nfb4-greek-town-0, 24 cards), old | new
+| Dionysios Komnenos | Lysimachos son of Kallias |
+| Demainete Kyriadotes | Theano daughter of Ariston of the Hipponicids |
+| Hipparchia Alexios | Chrysis daughter of Kephalos |
+| Periktione Chrysoberges | Lastheneia of Achilpolis |
+| Sophanes Niketas | Aristoteles son of Agathon |
+| Kleitophon Gregoraios | Nikomachos son of Leokrates |
+| Kallippe Melas | Theodosia daughter of Pythodoros |
+| Nikomachos Bryennios | Hermippos son of Ameinias |
+| Leontios Kamytzes | Glaukon son of Gylippos |
+| Aristokleia Melas | Philinna daughter of Kallistratos |
+city (nfb4-greek-city-0, 58 cards), old | new
+| Theano Angelos | Pythias daughter of Aristokles |
+| Akoumenos Kontostephanos | Hierotheos son of Leontios |
+| Aristarchos Makrembolites | Dionysios of Gerasrema |
+| Dexileos Skleros | Androtion son of Androkles |
+| Glaukon Kantakouzenos | Kynegeiros son of Ariston |
+| Bacchis Skleraina | Plangon daughter of Thrasyboulos |
+| Hippokrates Bryennios | Demetrios son of Lykon |
+| Sophia Mosele | Kleis daughter of Philon |
+| Androtion Alexios | Aristarchos son of Nikolaos |
+| Apollodoros Nikerites | Diogenes son of Eryximachos |
+metropolis (nfb4-greek-metropolis-0, 80 cards), old | new
+| Theano Zonoras | Stratonike daughter of Ameinias |
+| Archippe Laskaris | Kleoboulina daughter of Lamachos |
+| Mnesarete Exazenos | Melitta daughter of Hermippos |
+| Kriton Kontostephanos | Glaukon son of Aristarchos |
+| Eirene Muzalon | Chrysis of Anotion |
+| Sophanes Limniotes | Diodotos son of Aristoteles |
+| Pythodoros Skleraina | Kephalos son of Eukrates |
+| Kynegeiros Palaiologos | Hippokrates son of Nikolaos |
+| Pythionike Laskaris | Kleoboule daughter of Hermippos |
+| Deinomache Photeinopoulos | Ladike daughter of Kriton |
+
+## SIGNED BY THE SEAT (N-96) (NAME FORMS B 4)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `bar3People2Rows` r2r-city-3 | "Xenodoche Kataphloron" | "Theodora of Filopchorio" | the same card renamed by the row alone (N-96 (a)) |
+| `personRenameAiCopyBar` K12-S15 floor | more than 200 | more than 150 (181) | N-132 point 2 (a), the chair's in advance, within its bound |
+| `personRenameHeldForms` C dp-city-15 | the birth | the birth as saved before the row | N-137 point 3 (a): the record's source moves, the assertions do not |
+| the kindred's form (b) | | a house's form keyed `kindred`, its seat the kindred; the father's form before it | the cheaper of two readings: the maker's seats give one per power already |
+| the kindred's later mention (b) | | the given name alone; the family the kindred | the father's form leads the name (N-29 point 4 (b)); "Sostratids" names no one person |
+| "of the" in the reader (b) | | declared `after: 'father'`, read only inside a father's second part | declared plainly it misread "Grim of the Fjords" |
+| the father's pool (b) | | the men's whole pool, the guard's rows too | a father's name is never a name alone (N-41 point 7 (e) guards the name alone) |
+| the counts red at the base (b) | | held red by the same case, their figures listed | as NAME FORMS B 1 and B 2 held them |
+| `nameForms.js` greek "the Younger", "the" (b) | | left declared, never asked by the row | NAME FORMS B 3 left it to the one who wires: no reading moves |
+
+## NAMED, NOT BUILT
+
+- THE TOWN HALVES the city of GR2 is made from are the culture's list as it stands: it holds "burg" and the later empire's "Agios",
+  "Agii", "Hagio" and "Ioanno", so a person may be "of Hagiopolis" or "of Neaburg" (the town itself may bear such a name today).
+  The lists are the cultures' builder's; one line here.
+- NAME FORMS B 2's: a later mention's check that no other person of the sentence bears the same word compares one word.
+
+## FOR THE ONE WHO MERGES THE LANES, NAME FORMS B 4's (NAME FORMS B 2's and B 3's sections above stand)
+
+FILES OUTSIDE DOCS CHANGED BY THIS UNIT: `src/data/people/nameFormRows.js`; `src/data/people/nameForms.js`;
+`src/data/people/nameParts.js`; `src/generators/people/nameMaker.js`; `tests/generators/people/nameRowsGreek.test.js` (this lane's
+own); `tests/generators/bar3People2Rows.test.js`; `tests/store/personRenameAiCopyBar.test.js`;
+`tests/store/personRenameHeldForms.test.js`.
+HUNKS IN FILES THE OTHER LANES MAY CHANGE:
+- `nameFormRows.js`: two imports (`nameFormPoolsGreek.js`, `namingData.js`) after the Slavic one; the block `GREEK` before "THE
+  ROWS, BY CULTURE"; `NAME_FORM_ROWS` takes `greek: GREEK`. Keep every lane's rows.
+- `nameMaker.js`: in `secondOf`'s origin, `p.originBare ? place :` and its comment line; in `makeName`'s house branch, `sired` and
+  `named` with their two comment lines. Each is a no-op on a row that does not ask for it: keep both lanes'.
+- `nameForms.js`: the `NameParticle` type's `after?: 'father'`, its sentence in the header, and the greek "of the" with its comment.
+- `nameParts.js`: rule 5's sentence; rule 5's `if (p.after) return false;`; rule 5a (ten lines). The third lane's declared
+  leading part (N-141 point 4 (d)) touches the same function: keep both.
+- `bar3People2Rows` r2r-city-3, `personRenameAiCopyBar` the floor, `personRenameHeldForms` `savedBeforeGreekCity15`: made again on
+  the merged tree; the other lane fell the same floor to 150 in the same form (186 there).
+
+## RESUME PLAN (NAME FORMS B 4's, current: a successor on another account starts here alone)
+
+Read COMMON-TWENTIETH, the start file B-4 (and by its pointer B-2 and what it names), this STATE's B 2, B 3 and B 4 parts, and every
+chair entry newer than T-1 naming this lane. Remake scratch as NAME FORMS B 2's RESUME PLAN says (a base worktree at the lane's tip
+outside the repository; the births probe, plain node; a banked birth's culture is its record's `config.culture`).
+1. UNITS 1 AND 2 (NAME FORMS B 2), UNIT 3 (i) (NAME FORMS B 3) AND UNIT 3 (ii), THE GREEK-INSPIRED ROW WIRED (NAME FORMS B 4), ARE
+   BUILT AND PUSHED. The lane's start-file order is whole.
+2. NEXT: only what the chair rules on this close (its read of the reader's hunk, the ten people a tier shown to the owner).
+3. Never the Norse- or the Latin-inspired rows, the strays' unit, one people a town, or the culture to be made two.

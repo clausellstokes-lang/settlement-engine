@@ -54,7 +54,8 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
 /** P6: [town, card, the honorific refused, the honorific it takes] */
 const HONORIFICS = /** @type {Array<[string, string, string, string]>} */ ([
   ['r2r-hamlet-2', 'Zipna Caan', 'Dairyman', 'Dairy Farmer'],
-  ['r2r-city-3', 'Xenodoche Kataphloron', 'Merchant Prince', 'Merchant Princess'],
+  // NAME FORMS B 4: the same card (the city's luxury merchant) renamed by the Greek-inspired row (was "Xenodoche Kataphloron")
+  ['r2r-city-3', 'Theodora of Filopchorio', 'Merchant Prince', 'Merchant Princess'],
 ]);
 /** P7: [town, card, the flaw (it stands), the temperament refused, the temperament it holds] */
 const TEMPERAMENTS = /** @type {Array<[string, string, string, string, string]>} */ ([

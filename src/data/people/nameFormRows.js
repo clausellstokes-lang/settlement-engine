@@ -20,6 +20,8 @@
 import { GERMANIC_POOLS } from './nameFormPoolsGermanic.js';
 import { CELTIC_POOLS } from './nameFormPoolsCeltic.js';
 import { SLAVIC_ENDINGS, SLAVIC_POOLS } from './nameFormPoolsSlavic.js';
+import { GREEK_KINDREDS, GREEK_NEVER_ALONE, GREEK_POOLS, GREEK_WEIGHTS } from './nameFormPoolsGreek.js';
+import { NAMING_DATA } from '../namingData.js';
 
 /** The houses whose face is a SOVEREIGN (NAME FORMS MEASURE 1's standings: the ruler of a Royal seat or a Palace). */
 export const SOVEREIGN_HOUSES = Object.freeze(['Royal seat', 'Palace/government complex']);
@@ -216,7 +218,34 @@ const SLAVIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ 
 })));
 
 /**
+ * THE GREEK-INSPIRED ROW (NAME FORMS B 4; its pools NAME FORMS B 3's, read by the chair and standing, N-143 point 6 (d)): N-29
+ * point 4 as `GREEK_WEIGHTS` tables it, one age, the polis. GR1 the free man "X son of Y", a woman "X daughter of Y", the father's
+ * given name of the men's pool; GR2 a home elsewhere, "X of <city>", the city one prefix and one suffix of the culture's own town
+ * halves, never the card's own town; THE KINDRED, the father's form and then "of the" and a kindred's name, one per noble power,
+ * the sovereign too, no number (a house's form: its seat is the kindred). No form implies nobility but the kindred, no trade's
+ * form, no mark of a generation. One name alone by N-18 point 3 (c)'s shares, the countryfolk alone; a name of the guard's rows
+ * never alone. A later mention prints the given name alone.
+ */
+const GREEK = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  forms: {
+    alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
+    father: { kind: 'father', kin: 'none', later: 'given', before: false, particle: 'son of', womanParticle: 'daughter of' },
+    origin: { kind: 'origin', kin: 'none', later: 'given', before: false, particle: 'of' },
+    kindred: { kind: 'house', kin: 'house', later: 'given', before: false, particle: 'son of', womanParticle: 'daughter of' },
+  },
+  standings: GREEK_WEIGHTS.standings,
+  alone: GREEK_WEIGHTS.alone,
+  womanEnding: 0,
+  marks: [],
+  numbers: { words: [], share: 0 },
+  pools: Object.freeze({ ...GREEK_POOLS, fathers: GREEK_POOLS.givens.male, fatherGenitive: 0, tradeOf: Object.freeze({}), officeOf: Object.freeze({}),
+    originPrefixes: NAMING_DATA.greek.settlementPrefixes, originEndings: NAMING_DATA.greek.settlementSuffixes, originBare: true,
+    houseParticle: 'of the', seatPrefixes: Object.freeze(GREEK_KINDREDS.map(([, kindred]) => kindred)), seatEndings: Object.freeze(['']) }),
+  guard: { shorterThan: 4, words: [...GREEK_NEVER_ALONE.male, ...GREEK_NEVER_ALONE.female] },
+})));
+
+/**
  * THE ROWS, BY CULTURE. A culture with no row here is named by today's rule (`npcGenerator.js :: pickFirst`).
  * @type {Readonly<Record<string, NameFormRow>>}
  */
-export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, celtic: CELTIC, slavic: SLAVIC });
+export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, celtic: CELTIC, slavic: SLAVIC, greek: GREEK });

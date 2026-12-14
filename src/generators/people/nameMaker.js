@@ -193,7 +193,8 @@ function secondOf(row, kind, input, k) {
       for (let j = 0; j < 8; j += 1) {
         const prefix = pickAt(p.originPrefixes, at(`origin-a:${j}`)); const ending = pickAt(p.originEndings, at(`origin-b:${j}`));
         const place = `${prefix}${ending}`;
-        if (isFormed(p, prefix, ending) && place.toLowerCase() !== town) return /e$/.test(place) ? `${place}r` : `${place}er`;
+        // the Greek-inspired prints the place itself after "of" (`originBare`, NAME FORMS B 4); the others its "-er"
+        if (isFormed(p, prefix, ending) && place.toLowerCase() !== town) return p.originBare ? place : /e$/.test(place) ? `${place}r` : `${place}er`;
       }
       return null;
     }
@@ -276,7 +277,10 @@ export function makeName(input, rows = NAME_FORM_ROWS, retry = 0) {
     const seatKey = String(input.id);
     const seat = (standing !== 'servant' && input.seat) || seatsFor(input.culture, [seatKey], rows, input.heldSeats, input.birth).get(seatKey);
     const house = ending ? womans(String(seat)) : seat;
-    const named = whole(row.pools.houseParticle ? `${row.pools.houseParticle} ${house}` : String(house));
+    // a house's column with a particle bears the father's form before the house (the Greek-inspired kindred, NAME FORMS B 4:
+    // "Kallias son of Hipponikos of the Sostratids"); a column with none, as before
+    const sired = lead ? `${lead} ${secondOf(row, 'father', { ...input, given }, 0)} ` : '';
+    const named = whole(`${sired}${row.pools.houseParticle ? `${row.pools.houseParticle} ${house}` : String(house)}`);
     return again(named) ? makeName(input, rows, retry + 1) : { name: named, form };
   }
   // NO WHOLE NAME TWICE AT THE DRAW: a second pick within the form's own pool, keyed by the card's id

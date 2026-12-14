@@ -9,7 +9,7 @@
  *       'father' (a father's or a mother's name: never a later mention's word), 'place' (a home elsewhere: never a later
  *       mention's word), 'byname' (a nickname or a trade in plain English: never a later mention's word), 'house' (a noble
  *       house's seat or name: the later mention prints the house without its particle). `plain: true` marks a phrase in
- *       plain English (N-19 point 8 (i) and (j)).
+ *       plain English (N-19 point 8 (i) and (j)). `after: 'father'` marks a particle read only inside a father's second part.
  *   - `marks`: a mark of a generation, after the whole name ("the Younger"); a Roman number after a mark is part of it.
  *   - `numbers`: whether a ruler's number (a Roman numeral) may follow the given name.
  *   - `compoundGiven`: given names of more than one word in that culture's lists.
@@ -17,7 +17,7 @@
  * already follow a name.
  */
 
-/** @typedef {{ words: string, reads: 'father' | 'place' | 'byname' | 'house', plain?: boolean }} NameParticle */
+/** @typedef {{ words: string, reads: 'father' | 'place' | 'byname' | 'house', plain?: boolean, after?: 'father' }} NameParticle */
 /** @typedef {{ particles?: ReadonlyArray<NameParticle>, marks?: ReadonlyArray<string>, numbers?: boolean, compoundGiven?: ReadonlyArray<string> }} NameDeclarations */
 
 /** @type {Readonly<Record<string, NameDeclarations>>} */
@@ -69,6 +69,8 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       Object.freeze({ words: 'daughter of', reads: 'father', plain: true }),
       Object.freeze({ words: 'of', reads: 'place', plain: true }),
       Object.freeze({ words: 'the', reads: 'byname', plain: true }),
+      // NAME FORMS B 4: the kindred, read only after the father's form ("son of Hipponikos of the Sostratids", N-29 point 4 (c))
+      Object.freeze({ words: 'of the', reads: 'house', plain: true, after: 'father' }),
     ]),
     marks: Object.freeze(['the Younger']),
   }),

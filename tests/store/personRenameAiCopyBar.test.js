@@ -160,7 +160,9 @@ describe('K12-S15 (F2): a copy narrated before the record lost a card: the shiel
   it('plan C', async () => { await lostCard('C'); }, 1_800_000);
   it('plan V', async () => { await lostCard('V'); }, 1_800_000);
   it('every leaf both hold that agreed before an act agrees after it (0 added disagreement)', () => {
-    expect(LOST.people, 'the bracketed people after the lost card (anti-vacuity)').toBeGreaterThan(200);
+    // THE FLOOR FALLS WITH THE COUNT (2026-12-14, NAME FORMS B 4; SIGNED BY THE CHAIR IN ADVANCE WITHIN A BOUND, N-132 point 2 (a):
+    // the round fifty next below the tree's count, never thirty or under): 181 people after the lost card, was more than 200
+    expect(LOST.people, 'the bracketed people after the lost card (anti-vacuity)').toBeGreaterThan(150);
     expect(Object.fromEntries(Object.entries(LOST.added).map(([a, l]) => [a, l.length])), 'added disagreement, by act').toEqual({});
   });
 });
