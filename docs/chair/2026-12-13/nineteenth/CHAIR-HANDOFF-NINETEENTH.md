@@ -8283,3 +8283,50 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 7. THE PLACES, TEN: FIFTH JOIN 3, ENGINE-CURE 19, STAPLE BUILD 12, DOORS 28, JOIN CURES 3, PEOPLE VOICES 1, SIGNIN
     19, SERVER-VEIL 28, PLAIN MEASURE 2, and PLAIN BUILD 2 the tenth once this entry stands. No place is free. The
     chair's two lines stand.
+
+- **N-102 THE TENTH SEATED; THE SIGN-IN'S CHECK NARROWED AND READ; THE VEIL'S BUILDER GIVEN ITS WORD; THE JOINER AND
+  THE DOORS' BUILDER CLOSED AT THEIR LINES AND THEIR SUCCESSORS BRIEFED (written 00:32 UTC on 2026-12-14).**
+  - 1. SEATED at 00:25 UTC on 2026-12-14: PLAIN BUILD 2 (`session_01FbPLbdoHtZ9Z7kkg5WAeZq`), by pointer at
+    `84757e85e46c`.
+  - 2. SIGNIN 19, UNIT 1 BUILT: the arm `08ac24154b`, the cure `f9435fd183`: ONE CONDITION AND ONE COMMENT LINE in the
+    app's own check, the owner's order of 23:35 UTC on 2026-12-13. READ BY THE CHAIR at its push: IT STANDS. No reader
+    seat follows it (N-100 point 2). The arm's four cases green; the plant red and the file equal after; the browser
+    arms whole, 109 passed.
+    - (a) The arm went up eleven minutes before its cure. Nothing was shown by it, the form being within the guarantee
+      as the reader's note said; the practice (the arm and the cure pushed together) was said to the seat.
+    - (b) UNIT 2 next: the join's tip `d3cb5a140760` merged into the lane, the four files resolved so that both sides'
+      work stands. At its close the chair names the lane to the joiner as merge 11.
+  - 3. SERVER-VEIL 28, MEASURED FIRST at 00:14 UTC: the reader's six rows made again at the tip, the chain equal to
+    the twin. THE CHAIR'S WORD, by message: GO, on one shape and nothing beyond the ruling of N-100 point 3 (a); one
+    function's form moves inside the one migration, which no hand has applied, and exactly one form stands after; one
+    new helper granted to no role, proved equal to the door's own key; red first; THE ARM AND THE CURE PUSHED
+    TOGETHER. Two measures more are asked of it, by message. The cure is then read once, within its own lines.
+  - 4. FIFTH JOIN 3 CLOSED WHOLE AT ITS LINE: `MERGED d3cb5a140760` at 00:16 UTC: merges 8, 10 and 9 made, the one set
+    of runs done, the gates equal at every push.
+    - (a) MERGE 9 (the tabs' lane at `24ade437cb5b`; A TAB'S SWITCH STAYS HELD): clean. Two walkers red, both by the
+      tabs' lane's own new files: ten bare negatives in six of its security test files; its ten new security test
+      files without rows in the manifest. THEY GO TO THE JOIN'S NEXT CURES, with the doors' walker's two files (N-98
+      point 4 (a)).
+    - (b) FIFTH JOIN 4 BRIEFED (`prompts/START-FIFTH-JOIN-4.txt`), by pointer: its base is its predecessor's; merge 11
+      at the sha the chair names after SIGNIN 19's close; then each lane named by sha; no second set of runs.
+  - 5. DOORS 28 CLOSED AT ITS LINE: `BUILT 98a2ff5464ae` at 00:19 UTC: X6; unit R step 1; unit R step 2 (the two cards
+    that name the paid plan promise nothing that is closed). Plants 36 to 41 each red, each file equal after; nothing
+    taken again, no figure moved.
+    - (a) DOORS 29 BRIEFED (`prompts/START-DOORS-29.txt`), by pointer: the three search lines, the ruled sentences
+      signed in advance; the About paragraph's one mark; the close that hands the lane to the joiner.
+    - (b) THE OWNER IS SHOWN the four sentences that moved, old beside new.
+  - 6. THE OWNER'S TWO FURTHER WORDS, answered in chat.
+    - (a) A THIRD STATEMENT OF THE CHAIR'S CORRECTED BY NAME: the chair had told him that a themed town the engine
+      lacks has no road at launch. He named the road and the code bears him out: a council of mages rules where magic
+      is the first priority; the land is chosen on the Create page; the maker's own campaign notes colour the
+      narration as established lore, while the town's recorded facts win.
+    - (b) THE PLAYERS' PAGE CARRIES PART OF THE COST OF USING A TOWN AT THE TABLE. Checked open at launch: the
+      unlisted link for a settlement, the player-safe face of the screen at the table, the player-safe exports. It
+      holds only as far as what is withheld stays withheld: the first of his priorities.
+    - (c) NAMED TO HIM, NOT BUILT: a Guide entry on making a themed settlement; a step to share with the players on
+      the card that comes up after a settlement is made.
+  - 7. A SLIP OF THE CHAIR'S, SAID BY NAME: two of its messages of this half hour bore times it had reckoned and not
+    read (rule 29). Each was within two minutes. The clock is read in the command before a message is written.
+  - 8. THE PLACES, TEN once this entry stands: ENGINE-CURE 19, STAPLE BUILD 12, JOIN CURES 3, PEOPLE VOICES 1, SIGNIN
+    19, SERVER-VEIL 28, PLAIN MEASURE 2, PLAIN BUILD 2, FIFTH JOIN 4, DOORS 29. No place is free. The chair's two
+    lines stand.
