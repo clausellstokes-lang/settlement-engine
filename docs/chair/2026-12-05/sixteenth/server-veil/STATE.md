@@ -3431,6 +3431,79 @@ THE MAKER'S OWN SCREEN: the maker's own view reads the record itself and does no
 the players' page, and moves with it.
 NAMED, NOT BUILT: one line more was sent to the chair by message only.
 
+## THE CHAIR'S WORD ON ROW T (written 2026-12-14 08:31 UTC)
+- ROW T (a0b5aa5ed): READ BY THE CHAIR LINE BY LINE: IT STANDS. The six re-aims and the signed pin stand. There is no further reader.
+- HELD WITH THE COPY'S WRITER: NAMED, NOT BUILT (the chair's ruling).
+
+## UNIT 2, TIES OF DEBT AND OF LEVERAGE AND EVERY TENSION LINE: BUILT (its own commit; written 2026-12-14 08:31 UTC; CONFIRMED)
+THE GUARANTEE (the owner's word of 2026-12-14, N-121 point 1 (a)): A TIE OF DEBT OR OF LEVERAGE, AND EVERY TIE'S LINE OF
+TENSION, REACH NO READER BY DEFAULT, ON THE CHAIN AND ON ITS CLIENT TWIN ALIKE, BY ANY ROAD; EACH COMES BACK WHOLE WHEN THE
+MAKER LIFTS IT. THE SECOND EXCEPTION TO THE EXISTENCE FLOOR (the chair's ruling): such a tie may be hidden whole and is by
+default. NOT A NEW STORED SETTING AND NOT A NEW STORED SHAPE: SIGNED BY THE CHAIR.
+THE MEASURE, sent to the chair by message (07:45 UTC), with a STOP the chair's brief named: the grammar hid a tie's depth, never
+the tie. The chair ruled the switch as sized (07:42 UTC).
+BUILT: the page (`galleryVeil.js`): the head note's second exception beside X-21e; `isHideableTie`; `isHideable` admits a tie's
+card address only where the data puts the tie in the class, `applyVeil` re-checks it and removes the tie whole, with the lead
+where the lead is that tie (its names in order and its kind word); a card hide on any other tie reads as its depth; two default
+rules; the curate page draws the whole eye. The twin (`unseenCaptureIds.js :: veilFieldsOf`) and the chain (217 (21),
+`_gallery_veil_fields`'s body alone): the two rows on every share, marked or not, beside part B's; the card's removal and the
+lead's. What the record composes from a removed text leaves by the rule that stood (the lead's lines, the pressure sentence).
+THE LIFT is the existing delta, tie by tie; a lifted tie's tension follows the tension's switch and its own eye. The veil's
+defaults hold on a Reveal DM share as on every share; the maker's lifts bring every tie back whole there.
+THE ARMS (`servedVeilWhole.pglite.test.jsx`, the block 'UNIT 2: ...', five cases: the class; the lift; ROW T outranks the eye; a
+hide stored before withholds more; the twin, the curate eye, Reveal DM and the maker's own record): RED FIRST at a0b5aa5ed, 5 of
+5; green here. PLANTS, each run on the block by name, red, the file restored: U SERVER (the chain's tension row out: 3 red); U
+SERVER WHOLE (the chain's tie row out: 5 red); U PAGE (the page's tie rule out: 1 red); U TWIN (the twin's tie row out: 1 red).
+Restored: 217 sha256 95f94d2e5a6a7580e01836462759eba2f8eed8b9377d69212c077e0a1cce700d; `unseenCaptureIds.js`
+0c68480426ab7d3e4714a8b594cb2bdeb1d0f57020dc048bbfd6462713e92da4; `galleryVeil.js`, its plant run before its lines were
+compressed under its ceiling, the block green after.
+TESTS WHOSE TEXT THIS SEAT EDITED FOR UNIT 2, each re-aimed to the owner's default, no assertion of a withheld thing taken out:
+| test | old | new |
+| --- | --- | --- |
+| ROW T, 'what is served is the open ties alone' | each open tie with its tension | each open tie without it (the default) |
+| ROW T, 'the lift' | Reveal DM alone | Reveal DM with the maker's lifts of the two defaults |
+| R4's twin, 'the default set alone' | a criminal power makes the default set | that, or a tie with a tension or of the class |
+| C17's control | every word served | every word but the tie's tension served; the tension withheld |
+| D2, 'the class' | the words not hidden, the tie's tension among them | the tie's tension among the hidden |
+| `closeHead214` CL-5 | the server's open tie keeps its tension | the gallery read withholds it; the client projection keeps it |
+| CL-5c | its towns at rest | its towns with the maker's lift of the tension lines; the anchor (26) and draws unchanged |
+GATES: 231 files by name (the first row's and every reader of the veil's twin, the edge guard among them): 3,920 of 3,934 at
+the cure, the 13 red the base reds (8) and the five re-aims above; then those three files, the cost row and the edge guard
+green, 122 of 122. The cost row: its pin NOT MOVED. `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed
+files exit 0, `galleryVeil.js` within its line ceiling (no ceiling raised).
+FOR THE OWNER'S TABLE: the body of `_gallery_veil_fields` changes; nothing is new and nothing leaves.
+NAMED, NOT BUILT: one switch that lifts every tie of debt or of leverage at once.
+
+## FOR THE OWNER (in plain words; written 2026-12-14 08:31 UTC)
+What a players' page showed of a tie whose person sits in a house the page hides: the tie's kind and both names, without its
+sentences. Now: nothing of it. Ties of debt and of leverage, and every tie's line of tension, are now hidden by default. The
+DM shows one debt on the curate page by opening that tie's eye; every tension line by the "Tension lines" switch, or one tie's
+by its own eye. A reader's Overview prints no lead line by default. Ties a reader sees by default, the lane's 240 towns:
+| size | today | after ROW T | after unit 2 |
+| --- | --- | --- | --- |
+| thorp | 15 | 11 | 9 |
+| hamlet | 107 | 90 | 59 |
+| village | 327 | 324 | 184 |
+| town | 1,009 | 919 | 588 |
+| city | 2,349 | 2,057 | 1,305 |
+| metropolis | 3,297 | 2,749 | 1,786 |
+| all | 7,104 | 6,150 | 3,931 |
+One town (a born town, Temürshari): 24 ties today, 18 after ROW T, 11 after unit 2; none with a tension line.
+
+## SERVER-VEIL 30 CLOSES AT ITS LINE: BUILT (written 2026-12-14 08:31 UTC)
+| label | word |
+| --- | --- |
+| ROW T, A TIE'S KIND | CURED BEFORE RELEASE (a0b5aa5ed); read by the chair: STANDS |
+| HELD WITH THE COPY'S WRITER | NAMED, NOT BUILT |
+| UNIT 2 | BUILT (this commit); THE CHAIR READS IT |
+| THE PROOFS FOR BOTH | NOT RUN: the next seat's |
+RESUME PLAN (supersedes the one below): a successor without this seat's messages starts here. Read this section whole. Wait
+for the chair's word on UNIT 2 on the record (COMMON point 12). Then THE PROOFS ONCE FOR BOTH CURES, as the plan below words
+them, from 1c9673230 to this lane's tip: what differs must be exactly the ties with a withheld end, the ties of debt or of
+leverage, every tie's line of tension, the lead of either, and what the record composed from a removed line (the lead's lines,
+the pressure sentence), counted town by town and field by field; anything else is a STOP. The owner's table: the bodies of
+`_gallery_sanitize_public_json` and `_gallery_veil_fields` alone move. Then the cost row and its pin. The owner's row is above.
+
 ## SERVER-VEIL 30: RESUME PLAN (written 2026-12-14 07:28 UTC)
 | label | word |
 | --- | --- |

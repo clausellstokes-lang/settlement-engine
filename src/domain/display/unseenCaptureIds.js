@@ -18,7 +18,7 @@ import { stablePart } from '../worldPulse/stablePart.js';
 import { slugify } from '../../kernel/slugify.js';
 import { deepClone } from '../clone.js';
 import { doorSpeltNames, foldCase, hiddenPowerNamesOf, longestFirst, maskText } from './publicSafe.js';
-import { CARD_KINDS } from './galleryVeil.js';
+import { CARD_KINDS, isHideableTie } from './galleryVeil.js';
 import { keptEntityIdsOf, unwrapUnkeptRefs } from './keptEntityRefs.js';
 import { factionDisplayNameOf } from '../factionRefs.js';
 
@@ -480,6 +480,17 @@ export function veilFieldsOf(served, stored, overrides, frozen = false) {
       }
     }
   }
+  // N-121 (1)(a) (galleryVeil.js :: defaultVeilFor, its two ties' rows), on every share, marked or not: a tie of debt or of
+  // leverage hidden whole; every tie's line of tension
+  const tl = listAt(served, ['relationships']);
+  const ties = Array.isArray(tl) ? tl.filter(isRec) : [];
+  /** @param {string} id */
+  const tieInClass = (id) => ties.some((x) => String(veilCardId('relationship', x)) === id && isHideableTie(x));
+  for (const x of ties.filter(isHideableTie)) {
+    const t = `card:relationship:${veilCardId('relationship', x)}`;
+    if (t.length <= 300) hid = [...hid.filter((y) => y !== t), t];
+  }
+  if (ties.some((x) => x.tension != null)) hid = [...hid.filter((y) => y !== 'class:relationship:tension'), 'class:relationship:tension'];
   /** @type {Record<string, any>} */
   const ov = isRec(overrides) ? overrides : {};
   /** @type {[string, boolean][]} */
@@ -501,7 +512,7 @@ export function veilFieldsOf(served, stored, overrides, frozen = false) {
     if (addr.startsWith('card:')) {
       if (!Object.hasOwn(kinds, kind)) continue;
       const id = addr.slice(`card:${kind}:`.length);
-      targets = kind === 'institution' ? [addr] : Object.keys(kinds[kind].fields).map((f) => `field:${kind}:${id}:${f}`);
+      targets = kind === 'institution' || (kind === 'relationship' && tieInClass(id)) ? [addr] : Object.keys(kinds[kind].fields).map((f) => `field:${kind}:${id}:${f}`);
     } else targets = [addr];
     for (const t of targets) {
       let ok = true;
@@ -521,9 +532,12 @@ export function veilFieldsOf(served, stored, overrides, frozen = false) {
   const classes = {};
   /** @type {Record<string, Record<string, string[]>>} */
   const byId = {};
+  /** @type {string[]} the ties hidden whole (N-121 (1)(a)) */
+  const goneTies = [];
   for (const t of hid) {
     const kind = t.split(':')[1];
     if (t.startsWith('class:')) { (classes[kind] ||= []).push(t.slice(`class:${kind}:`.length)); continue; }
+    if (t.startsWith('card:relationship:')) { goneTies.push(t.slice('card:relationship:'.length)); continue; }
     let id; let targets;
     if (t.startsWith('card:')) { id = t.slice('card:institution:'.length); targets = ['description', 'function', 'services', 'people']; }
     else { const fld = t.slice(t.lastIndexOf(':') + 1); id = t.slice(`field:${kind}:`.length, t.length - fld.length - 1); targets = [fld]; }
@@ -538,6 +552,17 @@ export function veilFieldsOf(served, stored, overrides, frozen = false) {
   const fc = [...new Set(Object.entries(byId.event || {}).filter(([k]) => /^event\.legacy-/.test(k) && !storedKeys.has(k) && !servedKeys.has(k)).flatMap(([, f]) => f))];
   /** @type {any} */
   const out = deepClone(served); // (SERVER-VEIL 25, D8) the page's own copy (galleryVeil.js :: applyVeil), so the two sides agree
+  /** @type {string[]} */
+  const removed = [];
+  // N-121 (1)(a): a tie of debt or of leverage hidden whole leaves, and the lead where the lead is that tie (galleryVeil.js :: applyVeil)
+  const gone = Array.isArray(out.relationships) ? out.relationships.filter((/** @type {unknown} */ x) => isRec(x) && isHideableTie(x) && goneTies.includes(String(veilCardId('relationship', x)))) : [];
+  if (gone.length) {
+    for (const x of gone) for (const k of Object.values(kinds.relationship.fields).flat()) textsOf(x[k], removed, anyFloor);
+    const lead = out.prominentRelationship;
+    const str = (/** @type {unknown} */ v) => (typeof v === 'string' ? v : '');
+    if (isRec(lead) && str(lead.npc1) && gone.some((/** @type {any} */ x) => str(x.npc1Name) === str(lead.npc1) && str(x.npc2Name) === str(lead.npc2) && str(x.typeName) === str(lead.type))) delete out.prominentRelationship;
+    out.relationships = out.relationships.filter((/** @type {unknown} */ x) => !gone.includes(x));
+  }
   const factionsAt = (/** @type {string[]} */ p) => { const l = listAt(out, p); return Array.isArray(l) ? l : []; };
   const buckets = listAt(out, ['defenseProfile', 'institutions']);
   /** @type {[string, string[]][]} */
@@ -548,8 +573,6 @@ export function veilFieldsOf(served, stored, overrides, frozen = false) {
     ...(isRec(buckets) ? Object.keys(buckets) : []).map((b) => /** @type {[string, string[]]} */ (['institution', ['defenseProfile', 'institutions', b]])),
     ['faction', ['powerStructure', 'factions']], ['faction', ['factions']], ['event', ['history', 'historicalEvents']], ['event', ['history', 'eventsTimeline']],
     ['tension', ['history', 'currentTensions']], ['conflict', ['conflicts']], ['conflict', ['powerStructure', 'conflicts']], ['relationship', ['relationships']]];
-  /** @type {string[]} */
-  const removed = [];
   /** @type {string[]} */
   const svc = [];
   /** @type {string[]} */

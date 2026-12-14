@@ -189,6 +189,13 @@
 --       cut such a tie's sentences and CL-5b the lead's prose, leaves the tie out of `relationships` and the lead out of the
 --       record; every other tie is served as before. Reveal DM serves them whole, as before. Client twin: publicSafe.js ::
 --       publicVeilPass.
+--   (21) (SERVER-VEIL 30, the owner's word of 2026-12-14, N-121 point 1 (a)) THE SECOND EXCEPTION TO THE EXISTENCE FLOOR: A
+--       TIE OF DEBT OR OF LEVERAGE, AND EVERY TIE'S LINE OF TENSION, REACH NO READER BY DEFAULT, ON EVERY ROAD; EACH COMES
+--       BACK WHOLE WHEN THE MAKER LIFTS IT, TIE BY TIE. public._gallery_veil_fields reads the default set's two ties' rows on
+--       every share, marked or not, beside part B's; a tie of that class named by a card address leaves whole, with the lead
+--       where the lead is that tie; a card address on any other tie reads as its depth. No grant, signature, rights or
+--       search path moves; no stored shape is added. Client twin: unseenCaptureIds.js :: veilFieldsOf; the page:
+--       galleryVeil.js :: defaultVeilFor, isHideable, resolveVeil and applyVeil.
 -- NOTHING ELSE: no table, column, policy, row or stored data, no grant but (8) and no revoke but those named; every reader of the sanitizer, of the log's
 --   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
@@ -245,7 +252,7 @@
 --   the stored row; the writers; the twin).
 --   tests/security/servedVeilWhole.pglite.test.jsx (SERVER-VEIL 19 and 20: R1, R2 FROZEN, R3 NARRATED, R13, each on every
 --   road and the production door beside its control; SERVER-VEIL 29, (19): the block 'THE POWERS' WANTS'; (19b): the block 'THE DOOR'S SPELLING'; SERVER-VEIL 30, (20): the block
---   'ROW T').
+--   'ROW T'; (21): the block 'UNIT 2').
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
@@ -2192,6 +2199,7 @@ declare
   removed text[] := '{}';
   texts text[];
   texts2 text[];
+  gone_ties text[] := '{}';
 begin
   if jsonb_typeof(served) is distinct from 'object' then
     return served;
@@ -2216,6 +2224,22 @@ begin
       hid := array_append(array_remove(hid, t), t);
     end loop;
   end loop;
+  -- (21; SERVER-VEIL 30, N-121 point 1 (a)) the default set's two ties' rows (galleryVeil.js :: defaultVeilFor), on every
+  -- share, marked or not: a tie of debt or of leverage hidden whole; every tie's line of tension
+  for c in
+    select r.v from jsonb_array_elements(case when jsonb_typeof(served -> 'relationships') = 'array' then served -> 'relationships' else '[]'::jsonb end)
+           with ordinality as r(v, ord)
+     where jsonb_typeof(r.v) = 'object' and (r.v -> 'type') = any(array['"debtor_creditor"'::jsonb, '"political"'::jsonb])
+     order by r.ord
+  loop
+    t := 'card:relationship:' || public._gallery_veil_card_id('relationship', c);
+    continue when t is null or char_length(t) + (select count(*) from regexp_split_to_table(t, '') as ch(v) where ascii(ch.v) > 65535) > 300;
+    hid := array_append(array_remove(hid, t), t);
+  end loop;
+  if exists (select 1 from jsonb_array_elements(case when jsonb_typeof(served -> 'relationships') = 'array' then served -> 'relationships' else '[]'::jsonb end) as r(v)
+              where jsonb_typeof(r.v) = 'object' and coalesce(jsonb_typeof(r.v -> 'tension') <> 'null', false)) then
+    hid := array_append(array_remove(hid, 'class:relationship:tension'), 'class:relationship:tension');
+  end if;
   if jsonb_typeof(overrides) is distinct from 'object' then
     overrides := '{}'::jsonb;
   end if;
@@ -2244,7 +2268,9 @@ begin
     if addr like 'card:%' then
       continue when not kinds ? kind;
       id := substr(addr, char_length('card:' || kind || ':') + 1);
-      targets := case when kind = 'institution' then array[addr]
+      targets := case when kind = 'institution' or (kind = 'relationship' and exists (
+                        select 1 from jsonb_array_elements(case when jsonb_typeof(served -> 'relationships') = 'array' then served -> 'relationships' else '[]'::jsonb end) as r(v)
+                         where jsonb_typeof(r.v) = 'object' and (r.v -> 'type') = any(array['"debtor_creditor"'::jsonb, '"political"'::jsonb]) and public._gallery_veil_card_id('relationship', r.v) = id)) then array[addr]
                       else array(select 'field:' || kind || ':' || id || ':' || f from jsonb_object_keys(kinds -> kind -> 'fields') as f) end;
     else
       targets := array[addr];
@@ -2275,6 +2301,10 @@ begin
   -- the hidden set by kind: class switches; each card's fields (a house's card hide is its depth)
   foreach t in array hid loop
     kind := split_part(t, ':', 2);
+    if t like 'card:relationship:%' then -- (21): a tie hidden whole
+      gone_ties := gone_ties || substr(t, char_length('card:relationship:') + 1);
+      continue;
+    end if;
     if t like 'class:%' then
       fld := substr(t, char_length('class:' || kind || ':') + 1);
       classes := jsonb_set(classes, array[kind], coalesce(classes -> kind, '[]'::jsonb) || to_jsonb(fld));
@@ -2309,6 +2339,34 @@ begin
                                  where jsonb_typeof(e) = 'object' and not coalesce(jsonb_typeof(e -> 'id') = 'string' and (e ->> 'id') <> '', false)
                                    and public._gallery_js_or(e, array['name', 'title', 'label']) is null
                                    and public._gallery_event_legacy_id(e) = b.key));
+  -- (21): a tie of debt or of leverage hidden whole leaves, its words among those removed, and the lead where the lead is
+  -- that tie (its names in order and its kind word; galleryVeil.js :: applyVeil)
+  if cardinality(gone_ties) > 0 and jsonb_typeof(out -> 'relationships') = 'array' then
+    removed := removed || array(
+      with recursive w(v) as (
+        select r.v -> k.k from jsonb_array_elements(out -> 'relationships') as r(v) cross join unnest(array['tension', 'description', 'plotHooks']) as k(k)
+         where jsonb_typeof(r.v) = 'object' and (r.v -> 'type') = any(array['"debtor_creditor"'::jsonb, '"political"'::jsonb]) and public._gallery_veil_card_id('relationship', r.v) = any(gone_ties) and r.v ? k.k
+        union all
+        select y.v from w cross join lateral (
+          select a.el as v from jsonb_array_elements(case when jsonb_typeof(w.v) = 'array' then w.v else '[]'::jsonb end) as a(el)
+           where jsonb_typeof(a.el) is distinct from 'object'
+          union all
+          select o.value from jsonb_each(case when jsonb_typeof(w.v) = 'object' then w.v else '{}'::jsonb end) as o
+           where not (o.key = any(any_floor))) as y
+      )
+      select w.v #>> '{}' from w where jsonb_typeof(w.v) = 'string');
+    if jsonb_typeof(out -> 'prominentRelationship') = 'object' and coalesce(case when jsonb_typeof(out #> '{prominentRelationship,npc1}') = 'string' then out #> '{prominentRelationship,npc1}' #>> '{}' end, '') <> ''
+       and exists (select 1 from jsonb_array_elements(out -> 'relationships') as r(v)
+                    where jsonb_typeof(r.v) = 'object' and (r.v -> 'type') = any(array['"debtor_creditor"'::jsonb, '"political"'::jsonb]) and public._gallery_veil_card_id('relationship', r.v) = any(gone_ties)
+                      and coalesce(case when jsonb_typeof(r.v -> 'npc1Name') = 'string' then r.v -> 'npc1Name' #>> '{}' end, '') = coalesce(case when jsonb_typeof(out #> '{prominentRelationship,npc1}') = 'string' then out #> '{prominentRelationship,npc1}' #>> '{}' end, '')
+                      and coalesce(case when jsonb_typeof(r.v -> 'npc2Name') = 'string' then r.v -> 'npc2Name' #>> '{}' end, '') = coalesce(case when jsonb_typeof(out #> '{prominentRelationship,npc2}') = 'string' then out #> '{prominentRelationship,npc2}' #>> '{}' end, '')
+                      and coalesce(case when jsonb_typeof(r.v -> 'typeName') = 'string' then r.v -> 'typeName' #>> '{}' end, '') = coalesce(case when jsonb_typeof(out #> '{prominentRelationship,type}') = 'string' then out #> '{prominentRelationship,type}' #>> '{}' end, '')) then
+      out := out - 'prominentRelationship';
+    end if;
+    out := jsonb_set(out, '{relationships}', (
+      select coalesce(jsonb_agg(r.v order by r.o), '[]'::jsonb) from jsonb_array_elements(out -> 'relationships') with ordinality as r(v, o)
+       where not coalesce(jsonb_typeof(r.v) = 'object' and (r.v -> 'type') = any(array['"debtor_creditor"'::jsonb, '"political"'::jsonb]) and public._gallery_veil_card_id('relationship', r.v) = any(gone_ties), false)));
+  end if;
   -- every home of every kind, in the page's order of kinds
   for kind, p in
     select h.kind, h.path from (

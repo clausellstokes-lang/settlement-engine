@@ -253,7 +253,7 @@ describe('214 on the whole chain, as anon (the chain cut at 213 as the control)'
     for (const [served, side] of [[after, 'server'], [client, 'client']]) {
       expect(served.relationships.map((r) => r.id), side).toEqual(['tie_n1']);
       expect(served.relationships[0].description, side).toBe(TOWN.relationships[0].description);
-      expect(served.relationships[0].tension, side).toBe(TOWN.relationships[0].tension);
+      expect(served.relationships[0].tension, side).toBe(side === 'server' ? undefined : TOWN.relationships[0].tension); // the gallery read: a tie's tension by UNIT 2's default
     }
   });
 

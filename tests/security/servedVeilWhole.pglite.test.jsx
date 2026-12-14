@@ -28,7 +28,7 @@ import { chainDb } from './migrationChainPglite.js';
 import { servedRoads, SERVED_OWNER } from './servedRecordPglite.js';
 import { stablePart } from '../../src/domain/worldPulse/stablePart.js';
 import { slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
-import { CARD_KINDS, curateModelFor, galleryPayloadFor, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
+import { CARD_KINDS, curateModelFor, galleryPayloadFor, isHideableTie, projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { withFactionRenamed } from '../../src/components/settlements/helpers.js';
 import { foldCase, galleryMemberKey, toPublicSafe } from '../../src/domain/display/publicSafe.js';
 import { lowerGaps, unseenCaptureIds, unseenVeilAddresses, veilDrawnOf, veilFieldsOf } from '../../src/domain/display/unseenCaptureIds.js';
@@ -456,7 +456,8 @@ describe('R4: an event without an id or a name', () => {
           .toEqual(unseenVeilAddresses(clone(ov), rec, pub));
       }
       expect(await sql('select public._gallery_veil_fields($1::jsonb, $2::jsonb, $3::jsonb, false) as r', [JSON.stringify(pub), JSON.stringify(rec), JSON.stringify({ npc_9: { revealDm: true } })]), 'a share with no veil: the default set alone')
-        .toEqual((pub.powerStructure?.factions || []).some((f) => String(f.category).toLowerCase() === 'criminal') ? veilFieldsOf(pub, rec, { npc_9: { revealDm: true } }) : pub);
+        .toEqual((pub.powerStructure?.factions || []).some((f) => String(f.category).toLowerCase() === 'criminal')
+          || (pub.relationships || []).some((r) => r && (r.tension != null || isHideableTie(r))) ? veilFieldsOf(pub, rec, { npc_9: { revealDm: true } }) : pub); // UNIT 2: the ties' two rows are of the default set
     }
   }, 600_000);
 });
@@ -520,7 +521,9 @@ describe('C17: a field the maker hid on a card is not served, whatever road the 
       const f = await serve(rec, EYES(rec, () => true, { mode: 'snapshot', at: AT, snapshot: galleryPayloadFor(rec, { shareDm: false }) }));
       expect(said(f.gallery.gallery_member_overrides?.$veil?.snapshot, C17WORDS), 'the frozen copy').toEqual([]);
       const c = await serve(rec, writeShareVeil({}, []));
-      expect(allRoads(c).map(([l, v]) => [l, said(v, C17WORDS).length]), 'the control').toEqual(allRoads(c).map(([l]) => [l, C17WORDS.length]));
+      const byDefault = ['november fourteen']; // a tie's line of tension: UNIT 2's default
+      expect(allRoads(c).map(([l, v]) => [l, said(v, C17WORDS.filter((w) => !byDefault.includes(w))).length]), 'the control').toEqual(allRoads(c).map(([l]) => [l, C17WORDS.length - byDefault.length]));
+      expect(allRoads(c).map(([l, v]) => [l, said(v, byDefault)]).filter(([, w]) => w.length), 'the control: by default').toEqual([]);
     }
   }, 600_000);
 
@@ -760,9 +763,10 @@ describe('D2: a field the maker hid on a card is not served, whatever road the m
   it('D2, the class: no road serves the hidden words, a frozen copy included, nor either page; the words not hidden are served', async () => {
     const pub = D2TOWN(false);
     for (const [writer, { words, write }] of Object.entries(D2WRITERS)) {
-      const rest = D2ALL.filter((w) => !words.includes(w));
+      const byDefault = ['bravo twentyeight']; // a tie's line of tension: UNIT 2's default
+      const rest = D2ALL.filter((w) => !words.includes(w) && !byDefault.includes(w));
       const s = await serve(D2TOWN(true), write(pub));
-      expect(d2Roads(s).map(([l, v]) => [l, said(v, words)]).filter(([, w]) => w.length), `${writer}: the hidden words`).toEqual([]);
+      expect(d2Roads(s).map(([l, v]) => [l, said(v, [...words, ...byDefault])]).filter(([, w]) => w.length), `${writer}: the hidden words`).toEqual([]);
       expect(d2Roads(s).map(([l, v]) => [l, said(v, rest).length]), `${writer}: the words not hidden`).toEqual(d2Roads(s).map(([l]) => [l, rest.length]));
       const f = await serve(D2TOWN(true), write(pub, { mode: 'snapshot', at: AT, snapshot: galleryPayloadFor(pub, { shareDm: false }) }));
       expect(said([f.gallery.gallery_member_overrides?.$veil?.snapshot, f.pages[0]], words), `${writer}: the frozen copy and its page`).toEqual([]);
@@ -1580,7 +1584,7 @@ describe('ROW T: a tie with a withheld end is withheld whole, on the chain and o
           if (!d) continue;
           const ids = (d.relationships || []).map((r) => r.id);
           if (JSON.stringify(ids) !== JSON.stringify(OPEN)) differ.push(`${lead}: ${label}: ${road}: ${JSON.stringify(ids)}`);
-          for (const r of d.relationships || []) if (r.description !== `${r.id} said` || r.tension !== `${r.id} strain`) differ.push(`${lead}: ${label}: ${road}: ${r.id} as served`);
+          for (const r of d.relationships || []) if (r.description !== `${r.id} said` || 'tension' in r) differ.push(`${lead}: ${label}: ${road}: ${r.id} as served`); // its tension by UNIT 2's default
           const pr = d.prominentRelationship;
           if (lead === 'open' && !(pr && pr.full === 'the lead said' && pr.type === 'rival')) differ.push(`${lead}: ${label}: ${road}: the lead`);
         }
@@ -1591,7 +1595,8 @@ describe('ROW T: a tie with a withheld end is withheld whole, on the chain and o
 
   it('the lift: the maker\'s Reveal DM serves every tie whole, a withheld end\'s included, with the lead, on the roads it serves', async () => {
     const rec = TTOWN();
-    const s = await serve(rec, writeShareVeil({}, []), { dm: true });
+    // UNIT 2's defaults are the veil's own, on every share: lifted here by the maker's curation, so the lift read is ROW T's
+    const s = await serve(rec, writeShareVeil({}, [{ address: 'class:relationship:tension', hidden: false }, { address: 'card:relationship:t4', hidden: false }]), { dm: true });
     for (const [road, v] of [['the gallery read', s.gallery.data], ['the import', s.imported?.data], ['the gallery page', s.pages[0]]]) {
       const d = recOf(v);
       expect((d.relationships || []).map((r) => r.id), road).toEqual(['t1', 't2', 't3', 't4', 't5', 't6', 't7']);
@@ -1620,5 +1625,101 @@ describe('ROW T: a tie with a withheld end is withheld whole, on the chain and o
       }
     }
     expect(found, 'by lead and record').toEqual([]);
+  }, 600_000);
+});
+
+// ── UNIT 2 (SERVER-VEIL 30; the owner's word of 2026-12-14, N-121 point 1 (a)): A TIE OF DEBT OR OF LEVERAGE, AND EVERY TIE'S LINE
+// OF TENSION, REACH NO READER BY DEFAULT, ON THE CHAIN AND ON ITS CLIENT TWIN ALIKE, BY ANY ROAD; EACH COMES BACK WHOLE WHEN THE
+// MAKER LIFTS IT ────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+describe('UNIT 2: a tie of debt or of leverage, and every tie\'s line of tension, reach no reader by default', () => {
+  const words = (id) => ({ description: `${id} is what passes between them at the market`, tension: `${id} strains every market day of the year` });
+  const tie = (id, from, to, type, typeName, extra = {}) => ({ id, from, to, type, typeName, strength: 2,
+    npc1Name: from === 'npc_1' ? 'Mara Quell' : 'Tob Lark', npc2Name: to === 'npc_1' ? 'Mara Quell' : 'Tob Lark', ...words(id), ...extra });
+  /** an open town: a tie of debt, of leverage, of rivalry and of mentoring; one of debt with a withheld end; the lead and the pressure sentence */
+  const UTOWN = (lead = 'u1') => ({
+    ...TOWN(false),
+    npcs: [{ id: 'npc_1', name: 'Mara Quell', role: 'Reeve' }, { id: 'npc_2', name: 'Tob Lark', role: 'Miller' },
+      { id: 'npc_3', name: 'Vel Cray', role: 'agent', institution: { kind: 'house', key: 'Black market', veiled: true } }],
+    relationships: [tie('u1', 'npc_1', 'npc_2', 'debtor_creditor', 'Outstanding Debt'), tie('u2', 'npc_2', 'npc_1', 'political', 'Mutual Leverage'),
+      tie('u3', 'npc_1', 'npc_2', 'rival', 'Professional Rivalry'), tie('u4', 'npc_2', 'npc_1', 'mentor_student', 'Mentor and Successor'),
+      { ...tie('u5', 'npc_3', 'npc_1', 'debtor_creditor', 'Outstanding Debt'), npc1Name: 'Vel Cray' }],
+    prominentRelationship: lead === 'u1'
+      ? { npc1: 'Mara Quell', npc2: 'Tob Lark', type: 'Outstanding Debt', full: words('u1').description, phrasing: words('u1').tension, tension: words('u1').tension }
+      : { npc1: 'Mara Quell', npc2: 'Tob Lark', type: 'Professional Rivalry', full: words('u3').description, phrasing: words('u3').tension, tension: words('u3').tension },
+    pressureSentence: words('u3').tension,
+  });
+  const UFORMS = (rec, deltas = []) => [
+    ['plain', rec, {}], ['a marked share', rec, writeShareVeil({}, deltas)],
+    ['a share\'s frozen copy', rec, writeShareVeil({}, deltas, { mode: 'snapshot', at: AT, snapshot: galleryPayloadFor(rec, { shareDm: false }) })],
+    ['a narrated copy', rec, writeShareVeil({}, deltas), { narrated: rec }],
+    ['a person revealed', rec, writeShareVeil({ npc_1: { revealDm: true } }, deltas)],
+  ].filter(([label]) => !deltas.length || label !== 'plain');
+  const recOf = (v) => (v && !Array.isArray(v.relationships) && v.settlement ? v.settlement : v);
+  const uRoads = (s) => [...allRoads(s), ['the gallery page', s.pages[0]], ['the link page', s.pages[1]]];
+  /** what a road serves of the ties: each tie's id and whether it carries its tension; the lead's keys; the pressure sentence */
+  const tiesOf = (v) => { const d = recOf(v); return d && { ties: (d.relationships || []).map((r) => `${r.id}${r.tension ? '+tension' : ''}`),
+    lead: d.prominentRelationship ? Object.keys(d.prominentRelationship).sort().join(',') : null, pressure: 'pressureSentence' in d }; };
+  /** each form on every road, against what it must serve */
+  const expectServed = async (rec, deltas, want, dm) => {
+    const found = [];
+    for (const [label, r, ov, opts] of UFORMS(rec, deltas)) {
+      const s = await serve(r, ov, { ...opts, dm });
+      for (const [road, v] of uRoads(s)) { const got = tiesOf(v); if (JSON.stringify(got) !== JSON.stringify(want)) found.push(`${label}: ${road}: ${JSON.stringify(got)}`); }
+    }
+    return found;
+  };
+
+  it('the class: every road and both pages, in every form: no tie of debt or of leverage, no tie\'s line of tension, nor a lead or a pressure sentence that holds them; every other tie served', async () => {
+    expect(await expectServed(UTOWN(), [], { ties: ['u3', 'u4'], lead: null, pressure: false }), 'the lead a tie of debt').toEqual([]);
+    expect(await expectServed(UTOWN('u3'), [], { ties: ['u3', 'u4'], lead: 'full,npc1,npc2,type', pressure: false }), 'the lead a rivalry').toEqual([]);
+  }, 600_000);
+
+  it('the lift, tie by tie: a tie of debt comes back without its tension; its tension by its own eye; the master switch lifts every served tie\'s tension and brings back no hidden tie', async () => {
+    const found = [
+      ...await expectServed(UTOWN('u3'), [{ address: 'card:relationship:u1', hidden: false }], { ties: ['u1', 'u3', 'u4'], lead: 'full,npc1,npc2,type', pressure: false }),
+      ...await expectServed(UTOWN('u3'), [{ address: 'card:relationship:u1', hidden: false }, { address: 'field:relationship:u1:tension', hidden: false }],
+        { ties: ['u1+tension', 'u3', 'u4'], lead: 'full,npc1,npc2,type', pressure: false }),
+      ...await expectServed(UTOWN('u3'), [{ address: 'class:relationship:tension', hidden: false }],
+        { ties: ['u3+tension', 'u4+tension'], lead: 'full,npc1,npc2,phrasing,tension,type', pressure: true }),
+    ];
+    expect(found, 'by lift, form and road').toEqual([]);
+  }, 600_000);
+
+  it('ROW T outranks the eye: a tie with a withheld end stays withheld whatever its own eye says', async () => {
+    const lifts = [{ address: 'card:relationship:u5', hidden: false }, { address: 'field:relationship:u5:tension', hidden: false }, { address: 'class:relationship:tension', hidden: false }];
+    expect(await expectServed(UTOWN('u3'), lifts, { ties: ['u3+tension', 'u4+tension'], lead: 'full,npc1,npc2,phrasing,tension,type', pressure: true })).toEqual([]);
+  }, 600_000);
+
+  it('a hide stored before on such a tie withholds more, never less: the tie leaves whole; on any other tie a card hide reads as its depth', async () => {
+    const found = [
+      ...await expectServed(UTOWN('u3'), [{ address: 'class:relationship:tension', hidden: false }, { address: 'card:relationship:u1', hidden: true }],
+        { ties: ['u3+tension', 'u4+tension'], lead: 'full,npc1,npc2,phrasing,tension,type', pressure: true }),
+      ...await expectServed(UTOWN('u3'), [{ address: 'class:relationship:tension', hidden: false }, { address: 'card:relationship:u4', hidden: true }],
+        { ties: ['u3+tension', 'u4'], lead: 'full,npc1,npc2,phrasing,tension,type', pressure: true }),
+    ];
+    expect(found).toEqual([]);
+  }, 600_000);
+
+  it('the twin: the client\'s served copy is the chain\'s, by default and on each lift; the curate page draws the whole eye; Reveal DM and the maker\'s own record keep every tie', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    for (const deltas of [[], [{ address: 'card:relationship:u1', hidden: false }], [{ address: 'class:relationship:tension', hidden: false }, { address: 'field:relationship:u3:tension', hidden: true }]]) {
+      for (const lead of ['u1', 'u3']) {
+        const rec = UTOWN(lead); const ov = writeShareVeil({}, deltas);
+        const chainOut = await sql('select public._gallery_veil_fields(public._gallery_sanitize_public_json($1::jsonb), $1::jsonb, $2::jsonb, false) as r', [JSON.stringify(rec), JSON.stringify(ov)]);
+        const twinOut = veilFieldsOf(toPublicSafe(clone(rec)), clone(rec), ov);
+        const page = projectShareVeil(toPublicSafe(clone(rec)), ov);
+        expect(tiesOf(twinOut), `${lead} ${JSON.stringify(deltas)}: the twin`).toEqual(tiesOf(chainOut));
+        expect(tiesOf(page), `${lead} ${JSON.stringify(deltas)}: the page`).toEqual(tiesOf(chainOut));
+      }
+    }
+    const model = curateModelFor(toPublicSafe(clone(UTOWN())), []);
+    const ties = model.sections.find((x) => x.id === 'relationships').cards;
+    expect(ties.filter((c) => c.whole).map((c) => [c.id, c.whole.hidden, c.whole.defaultHidden]), 'the whole eye').toEqual([['u1', true, true], ['u2', true, true]]);
+    const dm = await serve(UTOWN(), writeShareVeil({}, []), { dm: true });
+    expect(tiesOf(dm.gallery.data).ties, 'Reveal DM: the veil\'s defaults hold, as on every share').toEqual(['u3', 'u4']);
+    const lifted = await serve(UTOWN(), writeShareVeil({}, ['u1', 'u2', 'u5'].map((id) => ({ address: `card:relationship:${id}`, hidden: false }))
+      .concat([{ address: 'class:relationship:tension', hidden: false }])), { dm: true });
+    for (const v of [lifted.gallery.data, lifted.pages[0]]) expect(tiesOf(v).ties, 'Reveal DM, each lifted by the maker').toEqual(['u1+tension', 'u2+tension', 'u3+tension', 'u4+tension', 'u5+tension']);
+    expect(UTOWN().relationships.map((r) => r.id), 'the maker\'s own record').toEqual(['u1', 'u2', 'u3', 'u4', 'u5']);
   }, 600_000);
 });

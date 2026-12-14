@@ -42,6 +42,13 @@
  * the floor yields for those references and nowhere else. A card delta on any
  * other house (and on every other kind) still reads as its depth, never the card.
  *
+ * ── THE SECOND EXCEPTION TO THE EXISTENCE FLOOR (the owner's word of 2026-12-14, N-121 point 1 (a)) ──
+ * A TIE OF DEBT OR OF LEVERAGE may be hidden WHOLE, and is BY DEFAULT: for that class only (`isHideableTie`),
+ * `card:relationship:<id>` is admitted (`isHideable(address, settlement)` checks the data; `applyVeil` re-checks it).
+ * Hiding it removes the tie, and the relationship the page leads with where the lead is that tie. EVERY TIE'S LINE OF
+ * TENSION is hidden by default (`class:relationship:tension`). Each comes back whole when the maker lifts it, tie by
+ * tie. A card delta on any other tie still reads as its depth, never the card.
+ *
  * ── THE VEIL ONLY REMOVES (X-21 (d)) ────────────────────────────────────────────────
  * `applyVeil` takes an ALREADY-PROJECTED public settlement (toPublicSafe's output) and
  * only deletes from it. It never reads a source record, so no veil entry, delta or
@@ -448,6 +455,7 @@ export function isHideable(address, settlement) {
     return true;
   }
   if (p.type === 'card') {
+    if (p.kind === 'relationship') return settlement === undefined || cardsOf(isRec(settlement) ? settlement : {}, 'relationship').some(t => CARD_KINDS.relationship.idOf(t) === p.id && isHideableTie(t)); // N-121 (1)(a)
     if (p.kind !== 'institution') return false;
     if (settlement === undefined) return true;
     const s = isRec(settlement) ? settlement : {};
@@ -455,6 +463,12 @@ export function isHideable(address, settlement) {
   }
   return typeof address === 'string' && Object.prototype.hasOwnProperty.call(GROUPING_REMOVERS, address);
 }
+
+/**
+ * THE SECOND EXCEPTION TO THE EXISTENCE FLOOR (N-121 point 1 (a)): a tie of debt or of leverage.
+ * @param {unknown} tie @returns {boolean}
+ */
+export const isHideableTie = (/** @type {unknown} */ tie) => isRec(tie) && (tie.type === 'debtor_creditor' || tie.type === 'political');
 
 /** @param {string} kind @param {string} id @returns {string[]} */
 function cardDepthAddresses(kind, id) {
@@ -545,6 +559,8 @@ export const DEFAULT_VEIL_RULES = Object.freeze([
       .filter(kind => CARD_KINDS[kind].fields.hooks && cardsOf(s, kind).some(c => c.plotHooks != null))
       .map(kind => `class:${kind}:hooks`),
   },
+  { cls: 'tie-debt-leverage', reason: 'N-121 (1)(a): a tie of debt or of leverage, hidden whole', select: (s) => cardsOf(s, 'relationship').filter(isHideableTie).map(t => `card:relationship:${CARD_KINDS.relationship.idOf(t)}`) },
+  { cls: 'tie-tension', reason: 'N-121 (1)(a): every tie\'s line of tension', select: (s) => (cardsOf(s, 'relationship').some(t => t.tension != null) ? ['class:relationship:tension'] : []) },
 ]);
 
 /**
@@ -600,7 +616,7 @@ export function resolveVeil(defaults, shareDeltas) {
     if (!p) continue;
     // X-21e: an institution card stays a card address (applyVeil checks its class);
     // every other card delta reads as the card's depth.
-    const targets = p.type === 'card' && p.kind !== 'institution' ? cardDepthAddresses(p.kind, p.id) : [delta.address];
+    const targets = p.type === 'card' && p.kind !== 'institution' && p.kind !== 'relationship' ? cardDepthAddresses(p.kind, p.id) : [delta.address];
     for (const t of targets) {
       if (!isHideable(t)) continue;
       const isField = t.startsWith('field:');
@@ -669,6 +685,8 @@ export function applyVeil(publicSettlement, veil) {
     .filter(a => isHideable(a)));
   /** @type {Set<string>} institution ids named by a card address (X-21e) */
   const cardHides = new Set();
+  /** @type {Set<string>} tie ids named by a card address (N-121 (1)(a)) */
+  const tieHides = new Set();
   /** @type {string[]} */
   const groupings = [];
   /** @type {Map<string, Set<string>>} kind -> fields hidden on every card */
@@ -679,7 +697,7 @@ export function applyVeil(publicSettlement, veil) {
     const p = parseVeilAddress(a);
     if (!p) continue;
     if (p.type === 'tab' || p.type === 'block') { groupings.push(a); continue; }
-    if (p.type === 'card') { cardHides.add(p.id); continue; }
+    if (p.type === 'card') { (p.kind === 'relationship' ? tieHides : cardHides).add(p.id); continue; }
     if (p.type === 'class') {
       if (!classes.has(p.kind)) classes.set(p.kind, new Set());
       /** @type {Set<string>} */ (classes.get(p.kind)).add(p.field);
@@ -721,6 +739,17 @@ export function applyVeil(publicSettlement, veil) {
       if (!byId.has(id)) byId.set(id, new Set());
       for (const f of Object.keys(instKind.fields)) /** @type {Set<string>} */ (byId.get(id)).add(f);
     }
+  }
+
+  // N-121 (1)(a): a card-hidden tie goes whole only when the data puts it in the class; any other tie, its depth.
+  /** @type {Set<Rec>} */
+  const goneTies = new Set();
+  for (const tie of tieHides.size ? cardsOf(s, 'relationship') : []) {
+    const id = CARD_KINDS.relationship.idOf(tie);
+    if (!tieHides.has(id)) continue;
+    if (isHideableTie(tie)) { goneTies.add(tie); continue; }
+    const byId = /** @type {Map<string, Set<string>>} */ (fields.get('relationship') || fields.set('relationship', new Map()).get('relationship'));
+    byId.set(id, new Set([...(byId.get(id) || []), ...Object.keys(CARD_KINDS.relationship.fields)]));
   }
 
   // Virtual institution eyes, read BEFORE any card is touched (ids derive from names).
@@ -795,6 +824,14 @@ export function applyVeil(publicSettlement, veil) {
         npc.linkedInstitutionIds = npc.linkedInstitutionIds.filter(v => !(goneIds.has(str(v)) || goneHouses.has(str(v))));
       }
     }
+  }
+
+  // N-121 (1)(a): a tie hidden whole leaves, and the lead where the lead is that tie (its names in order and its kind word)
+  if (goneTies.size) {
+    for (const tie of goneTies) for (const key of Object.values(CARD_KINDS.relationship.fields).flat()) textsOf(tie[key], removedTexts);
+    const lead = recAt(s, 'prominentRelationship');
+    if (lead && str(lead.npc1) && [...goneTies].some(t => str(t.npc1Name) === str(lead.npc1) && str(t.npc2Name) === str(lead.npc2) && str(t.typeName) === str(lead.type))) delete s.prominentRelationship;
+    if (Array.isArray(s.relationships)) s.relationships = s.relationships.filter(t => !goneTies.has(/** @type {Rec} */ (t)));
   }
 
   // What the record ALSO states of what was just hidden (LL-8, LL-7, LL-11; veilWithheld.js).
@@ -1284,7 +1321,8 @@ export function curateModelFor(publicSettlement, deltas) {
         if (!id || seen.has(id)) return [];
         seen.add(id);
         const name = cardName(card, kind) || id;
-        const whole = kind === 'institution' && isHideableHouse(card) ? eye(`card:institution:${id}`) : null;
+        const whole = kind === 'institution' && isHideableHouse(card) ? eye(`card:institution:${id}`)
+          : kind === 'relationship' && isHideableTie(card) ? eye(`card:relationship:${id}`) : null; // N-121 (1)(a)
         const eyes = Object.keys(k.fields).flatMap((field) => {
           if (GROUPING_OWNED_FIELDS.has(`${kind}:${field}`)) return [];
           const v = valueOf(card, kind, field);
