@@ -1,3 +1,203 @@
+# PLAIN REST 3: STATE (kept current at every push; PLAIN REST 2's and PLAIN REST 1's STATE below are left as they were)
+
+The seat: PLAIN REST 3, a builder of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the second successor on
+this lane. The brief: `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-REST-3.txt` on the record at
+`493b3662f340` (sha256 `1d58166f...cce24d`, matched), and through it START-PLAIN-REST-2's parts it names; N-119 point 4
+seats it. Seated on 2026-12-14 (the lane read by `date -u` at 06:46 UTC) at `f71b4ea1281345f3cc7d3cbffaf51cd8b9c22149`, equal to the lane read by
+name. NO HELPERS: no agent is started inside this session.
+
+## UNITS
+
+| unit | what | state |
+|---|---|---|
+| 1 | the base | DONE 06:50 UTC: deepened; `npm ci` exit 0; ratchet 167 / 167, strict exit 0, lint 0 errors and 40 warnings |
+| 2 | the pricing page's one clause (N-119: the words lose "or deleted"), and the same promise wherever else a person reads it | DONE `5dda4f209` |
+| 3 | the four rows of N-112 point 3 (b) (iii) | DONE `0c7e3394b` |
+| 4 | the Compendium's operations | DONE `bdb9065f8` |
+| 5 | the close | DONE `a776e52e8` (`PLAIN REST 3 BUILT a776e52e8`) |
+| 6 | after the close, the chair's message of 07:14 UTC: (1) the lane's own `proseNumerics` row; (2) the heading "We couldn't verify this dossier" | DONE (this commit); the close stands again at this commit |
+
+## UNIT 2: A FROZEN SAVE IS EXPORTED, NOT DELETED (N-119 point 4 (c))
+
+- MEASURED FIRST, every place in the app's own files that tells a person what becomes of a save when a plan ends: the
+  pricing page's answer ("exported or deleted": CURED); the Privacy page's sentence PLAIN REST 1 made true ("Export or
+  delete them during that window": CURED, the same cure, a cure of truth on a legal page, for the owner's lawyer); the
+  frozen card in the Library ("Frozen until {date}. Reactivate or export.": TRUE, untouched); a frozen campaign's row
+  ("Frozen until {date}": a state, untouched); the account's count ("{n} inactive retained": a state, untouched); the
+  Guide's answer on cancelling (says nothing of a frozen save: untouched); the reactivation errors (true, untouched).
+  UNDER `supabase`, read and not moved: the retention warning mail says "Reactivate or export a retained settlement"
+  (true; its client twin in `src/lib/emailTemplates.js` the same). No hosted line says a frozen save can be deleted:
+  NO STOP.
+- NAMED, NOT BUILT (a legal page beyond the ruled clause, N-112 point 3 (b) (i)): the Privacy page's "Deleting your
+  data" opens "You can delete settlements ... from your account at any time; that removes them immediately." A frozen
+  save has no Delete, so for a frozen save that sentence reads further than the code goes. For the owner's lawyer's
+  reading; sent to the chair in the push line.
+- NO CODE GIVES A FROZEN SAVE A DELETE (N-119): NAMED to the owner as an optional follow-up, NOT BUILT.
+- TESTS BY NAME after the change (17 files: `sellingDoors`, `legalTextPin`, `privacyPolicyParity`,
+  `sellingDoorsPricingPage`, `pricingPageBands`, `pricingPageVariant`, `pricingPageHydrationGate`,
+  `launchLock.pricing`, `copyRawKeyRender`, `voiceMechanics`, `landingClaimsParity`, `certificationClaimsParity`,
+  `legalLinkInk`, `livingWorldClaim`, `founderPurchasePathAbsent`, `entitlementLadder.enforcement`,
+  `copyKeyResolution.walker`): 15 green; `voiceMechanics` 2 red, THE SAME ALONE AT THE BASE `f71b4ea12` in a scratch
+  worktree (the JSX debt 6 over its budget 0: the base's); `legalLinkInk` 1 red, ALSO RED AT THE BASE: its sha256 of
+  the Privacy page's text was taken before PLAIN REST 1's ruled sentence and never moved. The only text that moved
+  since it was taken (by `git log` on the page and its pin) is PLAIN REST 1's ruled sentence and this unit's ruled
+  clause, so it is re-aimed (SIGNED BY THE SEAT below); after: `legalLinkInk`, `legalTextPin`, `sellingDoors` 29 of 29.
+- Words: red first released (N-96 (c)); the sentence and its pins move in one commit.
+
+## UNIT 3: THE FOUR ROWS OF N-112 POINT 3 (b) (iii) (words; red first released, N-96 (c))
+
+- THE OLD VERB (N-105 point 6 (b): making one is to FORGE): the free card's tagline and first line, in both of the
+  page's wordings (the flag `pricingSimulationCopy` picks one; both print): "Generate any size" to "Forge any size".
+  The comparison's head over every size and the saves: "World generation" to "Settlements" (a label: the thing made,
+  N-105 point 6 (a); chosen over "Forging" as the plainer of two honest readings, N-96 (b)).
+- "FLAT" (one word for one thing, the menu's word): the Surveyor's card "Every task has a flat price." to "Every task
+  has a set price.", the task menu's own "a set price in credits". True of the Surveyor's tasks (one typed price each).
+- THE PAGE AFTER A PAYMENT (`SingleDossierSuccessPage.jsx`), by COMMON point 15 and PLAIN REST 1's ruling (a): the
+  support card keeps its remedy and loses "so the purchase can be recovered safely" (a reassurance); the still
+  confirming card loses "Your dossier is safe. This usually clears in a few seconds." (a reassurance and a forecast;
+  `FOR-THE-OWNER-HOSTED.md` named it) and its default cause "We hit a temporary snag confirming the payment." (the
+  app's "we" and a forecast) becomes "The payment could not be confirmed yet."; Try again stands below it as the
+  remedy. No pin held any of these sentences. NAMED, NOT BUILT (not among the four rows): the support card's heading
+  "We couldn't verify this dossier" (the app's "we", also the tab's title by `stateTitle`); "Checking the paid Stripe
+  session before preparing the PDF."; "Thanks for backing the work."
+- DEAD COPY LEFT (not a row of this unit; PLAIN BUILD 4's RESUME PLAN): `authBlurb.freeBody` "Generate any size ..."
+  prints nowhere.
+- en.js is read in its pricing blocks (the tiers, the variant, the comparison), not whole: the file is the whole app's
+  copy and only those blocks move.
+- TESTS BY NAME after (19 files: the success page's four, the pricing page's seven, `tierFacts.contract`,
+  `entitlementLadder.enforcement`, `copyKeyResolution.walker`, `styleLaw.walker`, `localeParity`, `wordsBuildC.pins`,
+  `pricingP9`, `presumedThings.walker`, `worldGenerationClockSeam.walker`, `voiceMechanics`): 17 green;
+  `presumedThings.walker` 2 red (ARM 2's twelve "mill" lines of a town's content), THE SAME ALONE AT THE BASE
+  `f71b4ea12` (2 of 44, the same twelve); `voiceMechanics` 2 red, the base's (unit 2).
+
+## UNIT 4: THE COMPENDIUM'S OPERATIONS (N-106 point 4 (a); one sitting, N-96 (e))
+
+- WHERE THEY PRINT, FOUND FIRST: every operation's name and description prints on the Compendium's Operations tab
+  (`RegistryHubs.jsx` `OperationsHub`, from the generated `compendiumData.generated.js`), open to every visitor; the
+  name also in the Compendium's A to Z. So all 158 are a person's (PLAIN REST 1 counted 152 at its tree), none an
+  operator's only.
+- THE COUNT, 158: BUILT 27 operations (27 descriptions and one name); STAND 51 (a rule of what an operation does, none of the
+  faults); NOT BUILT, BEHIND A CLOSED DOOR, 80 (the Realm, its map, the world pulse and the living world; custom
+  content; shared maps). Ruling (c) of START-PLAIN-REST-1: they print on a reachable page and name closed things with
+  no mark; LISTED TO THE CHAIR in the push line, not built.
+- THE RULE, SAID ONCE (old beside new for every row in OLD-NEW): the machinery's names go ("the store" nine times,
+  "the pipeline", "the command plane", "the session boundary", a field's name, a parameter's name `confirmName`); the
+  seed no person is shown goes; the old verb goes (N-105 point 6: making one is to FORGE, a part made again is
+  REGENERATED, so "Generate a settlement" is "Forge a settlement" and "the generation settings" are "the forge's
+  settings"); a sentence about the screen goes ("shown collapsed in the list" is "Folds or unfolds a campaign").
+  TEN EXAMPLES: "Runs the full generation pipeline to build a new settlement from the current configuration and seed,
+  and records it in the pipeline history." to "Forges a new settlement from the current settings."; "... from the
+  seed, recording the change as a regeneration delta." to "Regenerates one section ... and records the change.";
+  "Removes all saved settlements from the store." to "Clears the loaded list of saved settlements."; "Removes a
+  campaign and its membership from the store." to "Deletes a campaign and its membership." (read against
+  `campaignSlice.deleteCampaign`: it deletes); "... it requires the settlement's exact name as confirmName to
+  proceed." to "... it asks for the settlement's exact name before it proceeds."; "Executes one reviewed settlement
+  create-or-attach draft through the durable application command plane." to "Carries out one reviewed import step
+  that creates a settlement or attaches it to an existing one."; "Stages a target-first intent for the event composer,
+  writing only the transient composer-intent field." to "Chooses the target the event composer opens on; nothing else
+  changes."; "Advances the campaign session boundary ..." to "Stops campaign work in progress when the signed-in
+  account changes, so work begun before the change is never saved after it."; "... the raw generated text" to "...
+  the original text"; "Turns one institution on or off in the generation settings." to "... in the forge's settings."
+- THE TEN ONE-WORD WORDS PLAIN REST 1 named inside them: "pipeline" (built); "generation" of a settlement (built,
+  six); "engine" and "rerolls" stand only in the Realm's closed operations (not built); "figure" there is a person
+  (another sense); "generate" of a narrative stands (another sense).
+- THE GENERATED FILE made again by `npm run gen:compendium-data` (the registry-render law): its diff is the 27
+  operations' lines and nothing else. The label's move needed NO new row in the presumed-things register (PLAIN REST
+  1's worry was for its own wording); the two register rows on operation lines (a famine stressor, the legacy content
+  binding) sit on closed operations, untouched.
+- TESTS BY NAME after (17 files: `operationRegistry.walker`, `compendiumDataFreshness`, `deadOperationRatchet`,
+  `operations`, `advertisedUndoArming.walker`, `pulseUndoAdvertising`, `toggleSlice.scope`, `covenantClaimsParity`,
+  `compendiumHubs`, `aboutManifesto`, `presumedThings.walker`, `styleLaw.walker`, `copyKeyResolution.walker`,
+  `voiceMechanics`, `sessionEvictionLifecycle.pin`, `lifecycleRoundTrip`, `safetySurvivalLineListed`): 15 green;
+  `presumedThings.walker` 2 of 44 and `voiceMechanics` 2, the base's, THE SAME FAILURE BODIES as alone at `f71b4ea12`.
+- THE CLOSED DOORS' OPERATIONS, NOT BUILT (80): `charterUserRoute`, `importGalleryMapWithCampaign`, `instantWorld`, `rebuildCampaignRegionalGraph`, `injectCampaignStressor`, `resolveCampaignStressor`, `undoCampaignStressorBridge`, `applyQueuedRegionalImpact`, `resolveRegionalImpact`, `applyCustomContentCommand`, `applyReviewedSupplyChainCommand`, `importCustomContentArchive`, `loadCustomContentFromCloud`, `migrateLocalCustomContentToCloud`, `canonizeCampaignWorld`, `canonizeCampaignWorldSpatial`, `updateCampaignSimulationRules`, `advanceCampaignWorld`, `catchUpCampaignWorld`, `applyCampaignContentBindingMigration`, `resolveIntervalMajors`, `applyWorldPulseProposal`, `recordPartyImpact`, `recordCanonRelationshipRipple`, `reverseCanonRelationshipRipple`, `dismissWorldPulseProposal`, `stageRealmVerb`, `undoLastPulse`, `assignNpc`, `killNpc`, `pardonNpc`, `undoLastNpcVerb`, `setRealmMagicChoice`, `setInstantKnobPin`, `setAdvanceAutoResolve`, `saveCampaignMap`, `clearCampaignMap`, `appendCampaignChronicle`, `markCampaignLettersRead`, `importTableEvents`, `queueSettlementEvent`, `cancelQueuedEvent`, `updateQueuedEvent`, `setRegionalChannelStatus`, `setCampaignRegionalGraph`, `setRegionalImpactStatus`, `listCustomContentRevisions`, `loadArchivedCustomContent`, `loadCustomContentEnvironments`, `rollbackCustomContentEnvironment`, `pinLegacyCampaignContentBindings`, `clearCloudCustomContent`, `stageCorpusCandidates`, `reviewCorpusCandidate`, `removeCorpusCandidate`, `addPlacement`, `removePlacementLocal`, `updatePlacement`, `clearAllPlacementsLocal`, `applyAutoplacement`, `addLabel`, `updateLabel`, `deleteLabel`, `addMarker`, `updateMarker`, `deleteMarker`, `addForest`, `updateForest`, `deleteForest`, `setMapSnapshot`, `setMapBackdrop`, `clearMapBackdrop`, `bumpGeometryVersion`, `replaceMapState`, `resetMapState`, `pushMapUndo`, `mapUndo`, `mapRedo`, `clearNeighbour`, `undoLastProposalApply`.
+
+## THE CLOSE (unit 5)
+
+- OLD-NEW.md holds this seat's rows whole under its own head (units 2, 3 and 4), in plain words, without a file's name.
+- SIGNED BY THE SEAT: the table above (three re-aimed pins, unit 2). Units 3 and 4 moved no pin.
+- STORED PICTURES THAT RED: none known; no picture run was made, none taken. Any stored picture of the pricing page
+  (the free card, the Surveyor's card, the comparison's head, the Questions), of the Privacy page, of the page after a
+  payment, or of the Compendium's Operations tab prints old lines: the joiner's whole runs name them.
+- WHAT WAS NOT BUILT, WITH WHY:
+  - a Delete on a frozen save: N-119 named it to the owner as an optional follow-up;
+  - the Privacy page's "You can delete settlements ... at any time": a legal page beyond the ruled clause (N-112
+    point 3 (b) (i)), for the owner's lawyer;
+  - the page after a payment: "Checking the paid Stripe session before preparing the PDF.", "Thanks for backing the
+    work.": not among the four rows (its heading was built after the close, by the chair's word);
+  - the 80 closed doors' operations in the Compendium: ruling (c), listed to the chair;
+  - the dead `authBlurb.freeBody` ("Generate any size ..."): dead copy, PLAIN BUILD 4's RESUME PLAN;
+  - THE SEVEN SENTENCES ON WHAT A SHARE SHOWS, HIDES OR COPIES: the chair's word did not reach this seat.
+- THE BASE REDS THIS LANE CARRIES, each the same alone at `f71b4ea12`: `voiceMechanics` (the JSX debt, 6 over 0);
+  `presumedThings.walker` ARM 2 (twelve "mill" lines of a town's content) and its second case. `legalLinkInk`'s red at
+  the base is cured on this lane (unit 2).
+- THE EDGE GUARD (N-120 point 2 (b)): no import under `src` moved in any unit (`git diff f71b4ea12` holds no import
+  line). Run once by name all the same: `engineCoreLazyEdge` 2 of 3 red, THE SAME BODIES ALONE AT `f71b4ea12`; this
+  lane adds no edge.
+- READ ON THE RECORD at the close (07:20 UTC, `a91ad4864`): N-121 point 6 reads unit 2: IT STANDS; the Privacy page's
+  "delete at any time" goes to the owner with his lawyer's list.
+
+## AFTER THE CLOSE: THE CHAIR'S MESSAGES OF 07:05 AND 07:14 UTC (read at 07:23 UTC, after the close), BUILT
+
+- 07:05 UTC: unit 2 STANDS (the Privacy sentence and the hash's re-aim); the Privacy page's "delete at any time" goes
+  to the owner with his lawyer's list: nothing more of that page is touched. The edge guard is a rule (N-120 point 2
+  (b)). Asked nothing.
+- 07:14 UTC point 1, THE LANE'S OWN `proseNumerics` ROW, CLASSED FIRST: `StructuredCampaignReconciliation.jsx` line
+  402 printed the import's limit as `{Math.round(MAX_IMPORT_BYTES / (1024 * 1024))}` (PLAIN REST 1's unit 5,
+  `48f75e3439`): the guard classes a rounding call as a float interpolation (`proseNumericsWalk.js`,
+  `isNumericFormattingCall`). THE GUARD'S OWN FORM ADMITS a bare named constant: the figure is now a module constant
+  of the same file, `MAX_IMPORT_MEGABYTES`, drawn from `MAX_IMPORT_BYTES`, and the line prints
+  `{MAX_IMPORT_MEGABYTES}`. No import moved; no register row moved; the printed line is the same ("up to 32 MB").
+  RED FIRST: the row present at `a776e52e8` (live 188, floatInterpolation 129); after, the row gone (187, 128). The
+  rest of `proseNumerics`' red (the rows of `Devices.jsx` and `LookPeople.jsx`, the shifted lines, and the committed
+  baseline's 184 against its ceiling 181) is the join's, not this lane's. `campaignImportPanel`, `wordsBuildC.pins`,
+  `proseMoveGrammar.walker` green; the edge guard the base's 2 of 3, no edge added.
+- 07:14 UTC point 2, THE HEADING: "We couldn’t verify this dossier" (the app's "we") to "This dossier could not be
+  verified", in the heading and the tab's title alike (each state's heading is its title); the support card below
+  keeps the remedy. Its pin in `tests/ui/checkoutTitleContract.test.jsx` re-aimed (SIGNED BY THE SEAT). The success
+  page's holders by name: 31 of 31 after the re-aim, `styleLaw.walker` among them.
+
+## SIGNED BY THE SEAT (N-96), PLAIN REST 3
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/sellingDoors.test.jsx` | TODAY: "... The rest can be exported or deleted for {retentionMonths} months ..." | "... The rest can be exported for {retentionMonths} months ..." | unit 2: the sentence the chair ruled (N-119 point 4 (c)) |
+| `tests/copy/pins/legal-privacy.txt` | line 28: "... Export or delete them during that window ..." | "... Export them during that window ..." | unit 2: the same cure, the same promise |
+| `tests/ui/checkoutTitleContract.test.jsx` | the heading 'We couldn’t verify this dossier' | 'This dossier could not be verified' | the chair's message of 07:14 UTC point 2 |
+| `src/components/settlements/StructuredCampaignReconciliation.jsx` | the limit printed by `Math.round(...)` (a `proseNumerics` row) | a named constant of the file, the same figure | the chair's message of 07:14 UTC point 1: the guard's own form |
+| `tests/design/legalLinkInk.test.jsx` | Privacy's text hash `bafdeb5d...cc45` (red at the base) | `e341d1c2...ad69`, with a note naming both ruled sentences | a pin of the legal text re-aimed to the two sentences the chair ruled (PLAIN REST 1's of 04:05 UTC; N-119's); no other character moved since the hash was taken |
+
+## FOR THE JOINER, BY FILE (every file outside docs this seat changed)
+
+| file | this lane's hunk |
+|---|---|
+| `src/copy/pricingPage.js` | band5's first answer: "or deleted" out |
+| `src/components/legal/PrivacyPage.jsx` | "Export or delete them" to "Export them" |
+| `tests/components/sellingDoors.test.jsx`, `tests/copy/pins/legal-privacy.txt`, `tests/design/legalLinkInk.test.jsx` | re-aimed (SIGNED BY THE SEAT) |
+| `src/copy/en.js` | the free card's tagline and first line (both wordings): "Forge any size" |
+| `src/copy/pricingPage.js` (again) | the Surveyor's card "a set price"; the comparison's head "Settlements" |
+| `src/components/SingleDossierSuccessPage.jsx` | the support card's remedy; the still confirming card's sentence |
+| `src/store/operationRegistry.js` | 27 operations' words (27 descriptions, one name) |
+| `src/domain/compendium/generated/compendiumData.generated.js` | made again from the registry: the same 27 lines |
+| `src/components/settlements/StructuredCampaignReconciliation.jsx` | the import's limit read from a named constant of the file |
+| `src/components/SingleDossierSuccessPage.jsx` (again), `tests/ui/checkoutTitleContract.test.jsx` | the heading and its pin |
+
+## RESUME PLAN (PLAIN REST 3; kept current; for a successor on another account, from this file alone)
+
+1. A full clone; `npm ci`; read COMMON (`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the record,
+   `lane/chair-2026-11-08`), `prompts/START-PLAIN-REST-3.txt` there and the parts of START-PLAIN-REST-2 it names, the
+   chair's entries from N-119 on that name this seat or lane, and this file. This lane's tip is the base: the gates'
+   figures above stand for it (COMMON point 16 (d)).
+2. Units 1 to 5 are built and the seat is CLOSED; nothing of its brief is left but what waits on the chair's word.
+3. WAITING ON THE CHAIR'S WORD, each built only when it comes: THE SEVEN SENTENCES ON WHAT A SHARE SHOWS, HIDES OR
+   COPIES (PLAIN REST 1's STATE lists them, untouched; propose each old beside new BY MESSAGE first, each keeping its
+   meaning, build only what the chair signs); the 80 closed doors' operations in the Compendium (wait for their doors);
+   a Delete on a frozen save (the owner's optional follow-up, N-119 point 4; with it the Privacy page's "delete at any
+   time" is true).
+4. The base reds above are the base's; none is this lane's to cure.
+
+---
+
 # PLAIN REST 2: STATE (kept current at every push; PLAIN REST 1's STATE below is left as it was)
 
 The seat: PLAIN REST 2, a builder of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the successor on this

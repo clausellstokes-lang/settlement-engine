@@ -50,6 +50,9 @@ import {
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
+/** The import's own limit in megabytes, read from the one constant (N-107 point 5). */
+const MAX_IMPORT_MEGABYTES = Math.round(MAX_IMPORT_BYTES / (1024 * 1024));
+
 function readFileText(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -398,8 +401,7 @@ export default function StructuredCampaignReconciliation({
             style={{ position: 'absolute', width: 1, height: 1, opacity: 0 }}
           />
           <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile) }}>
-            {/* The figure is the import's own limit, read from the one constant (N-107 point 5). */}
-            Structured SettlementForge JSON only, up to {Math.round(MAX_IMPORT_BYTES / (1024 * 1024))} MB.
+            Structured SettlementForge JSON only, up to {MAX_IMPORT_MEGABYTES} MB.
             Campaign prose is never turned into events or facts.
           </p>
         </>

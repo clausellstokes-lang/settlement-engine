@@ -35,7 +35,7 @@ export const pricingPage = {
       name: 'Surveyor',
       badge: 'AI',
       lead: 'The AI workshop, with Cartographer. Each task has its own price.',
-      body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a flat price. It proposes and never writes canon.',
+      body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a set price. It proposes and never writes canon.',
       byok: 'Bring your own key: connect your own Anthropic key and the Surveyor’s tasks run on it, billed to you by Anthropic. Each task still costs its credits.',
       menuLink: 'See the task menu',
     },
@@ -125,7 +125,7 @@ export const pricingPage = {
     engineNote: 'Every tier runs the same simulator.',
     columns: { feature: 'Capability', free: 'Free', cartographer: 'Cartographer' },
     areas: {
-      'world-generation': 'World generation',
+      'world-generation': 'Settlements',
       'simulation':       'Simulator',
       // The group key stays 'maps-exports' (the ladder's area id); only the WORDS move.
       // Its eight settlement-map rows left at §725/§726 and the export bundle is all
@@ -167,7 +167,7 @@ export const pricingPage = {
         q: 'What happens to my worlds if I cancel?',
         // The honest data-longevity answer (migration 023's actual semantics):
         // over-cap saves get a retention window, not silent survival.
-        a: 'When a subscription ends, every save is frozen, and you can reactivate up to {freeSaves} of them. The rest can be exported or deleted for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.',
+        a: 'When a subscription ends, every save is frozen, and you can reactivate up to {freeSaves} of them. The rest can be exported for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.',
       },
       {
         q: 'Do credits expire?',
