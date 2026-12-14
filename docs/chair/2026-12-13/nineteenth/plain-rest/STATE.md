@@ -13,8 +13,8 @@ name. NO HELPERS: no agent is started inside this session.
 | 1 | the base | DONE 06:50 UTC: deepened; `npm ci` exit 0; ratchet 167 / 167, strict exit 0, lint 0 errors and 40 warnings |
 | 2 | the pricing page's one clause (N-119: the words lose "or deleted"), and the same promise wherever else a person reads it | DONE `5dda4f209` |
 | 3 | the four rows of N-112 point 3 (b) (iii) | DONE `0c7e3394b` |
-| 4 | the Compendium's operations | DONE (this commit) |
-| 5 | the close | NOT BEGUN |
+| 4 | the Compendium's operations | DONE `bdb9065f8` |
+| 5 | the close | DONE (this commit): `PLAIN REST 3 BUILT`, its tip the commit that carries this line |
 
 ## UNIT 2: A FROZEN SAVE IS EXPORTED, NOT DELETED (N-119 point 4 (c))
 
@@ -111,6 +111,31 @@ name. NO HELPERS: no agent is started inside this session.
   `presumedThings.walker` 2 of 44 and `voiceMechanics` 2, the base's, THE SAME FAILURE BODIES as alone at `f71b4ea12`.
 - THE CLOSED DOORS' OPERATIONS, NOT BUILT (80): `charterUserRoute`, `importGalleryMapWithCampaign`, `instantWorld`, `rebuildCampaignRegionalGraph`, `injectCampaignStressor`, `resolveCampaignStressor`, `undoCampaignStressorBridge`, `applyQueuedRegionalImpact`, `resolveRegionalImpact`, `applyCustomContentCommand`, `applyReviewedSupplyChainCommand`, `importCustomContentArchive`, `loadCustomContentFromCloud`, `migrateLocalCustomContentToCloud`, `canonizeCampaignWorld`, `canonizeCampaignWorldSpatial`, `updateCampaignSimulationRules`, `advanceCampaignWorld`, `catchUpCampaignWorld`, `applyCampaignContentBindingMigration`, `resolveIntervalMajors`, `applyWorldPulseProposal`, `recordPartyImpact`, `recordCanonRelationshipRipple`, `reverseCanonRelationshipRipple`, `dismissWorldPulseProposal`, `stageRealmVerb`, `undoLastPulse`, `assignNpc`, `killNpc`, `pardonNpc`, `undoLastNpcVerb`, `setRealmMagicChoice`, `setInstantKnobPin`, `setAdvanceAutoResolve`, `saveCampaignMap`, `clearCampaignMap`, `appendCampaignChronicle`, `markCampaignLettersRead`, `importTableEvents`, `queueSettlementEvent`, `cancelQueuedEvent`, `updateQueuedEvent`, `setRegionalChannelStatus`, `setCampaignRegionalGraph`, `setRegionalImpactStatus`, `listCustomContentRevisions`, `loadArchivedCustomContent`, `loadCustomContentEnvironments`, `rollbackCustomContentEnvironment`, `pinLegacyCampaignContentBindings`, `clearCloudCustomContent`, `stageCorpusCandidates`, `reviewCorpusCandidate`, `removeCorpusCandidate`, `addPlacement`, `removePlacementLocal`, `updatePlacement`, `clearAllPlacementsLocal`, `applyAutoplacement`, `addLabel`, `updateLabel`, `deleteLabel`, `addMarker`, `updateMarker`, `deleteMarker`, `addForest`, `updateForest`, `deleteForest`, `setMapSnapshot`, `setMapBackdrop`, `clearMapBackdrop`, `bumpGeometryVersion`, `replaceMapState`, `resetMapState`, `pushMapUndo`, `mapUndo`, `mapRedo`, `clearNeighbour`, `undoLastProposalApply`.
 
+## THE CLOSE (unit 5)
+
+- OLD-NEW.md holds this seat's rows whole under its own head (units 2, 3 and 4), in plain words, without a file's name.
+- SIGNED BY THE SEAT: the table above (three re-aimed pins, unit 2). Units 3 and 4 moved no pin.
+- STORED PICTURES THAT RED: none known; no picture run was made, none taken. Any stored picture of the pricing page
+  (the free card, the Surveyor's card, the comparison's head, the Questions), of the Privacy page, of the page after a
+  payment, or of the Compendium's Operations tab prints old lines: the joiner's whole runs name them.
+- WHAT WAS NOT BUILT, WITH WHY:
+  - a Delete on a frozen save: N-119 named it to the owner as an optional follow-up;
+  - the Privacy page's "You can delete settlements ... at any time": a legal page beyond the ruled clause (N-112
+    point 3 (b) (i)), for the owner's lawyer;
+  - the page after a payment: its heading "We couldn't verify this dossier", "Checking the paid Stripe session before
+    preparing the PDF.", "Thanks for backing the work.": not among the four rows;
+  - the 80 closed doors' operations in the Compendium: ruling (c), listed to the chair;
+  - the dead `authBlurb.freeBody` ("Generate any size ..."): dead copy, PLAIN BUILD 4's RESUME PLAN;
+  - THE SEVEN SENTENCES ON WHAT A SHARE SHOWS, HIDES OR COPIES: the chair's word did not reach this seat.
+- THE BASE REDS THIS LANE CARRIES, each the same alone at `f71b4ea12`: `voiceMechanics` (the JSX debt, 6 over 0);
+  `presumedThings.walker` ARM 2 (twelve "mill" lines of a town's content) and its second case. `legalLinkInk`'s red at
+  the base is cured on this lane (unit 2).
+- THE EDGE GUARD (N-120 point 2 (b)): no import under `src` moved in any unit (`git diff f71b4ea12` holds no import
+  line). Run once by name all the same: `engineCoreLazyEdge` 2 of 3 red, THE SAME BODIES ALONE AT `f71b4ea12`; this
+  lane adds no edge.
+- READ ON THE RECORD at the close (07:20 UTC, `a91ad4864`): N-121 point 6 reads unit 2: IT STANDS; the Privacy page's
+  "delete at any time" goes to the owner with his lawyer's list.
+
 ## SIGNED BY THE SEAT (N-96), PLAIN REST 3
 
 | file | old | new | cause |
@@ -138,8 +163,13 @@ name. NO HELPERS: no agent is started inside this session.
    `lane/chair-2026-11-08`), `prompts/START-PLAIN-REST-3.txt` there and the parts of START-PLAIN-REST-2 it names, the
    chair's entries from N-119 on that name this seat or lane, and this file. This lane's tip is the base: the gates'
    figures above stand for it (COMMON point 16 (d)).
-2. Units 1 to 4 are built; not made again. The 80 closed doors' operations wait for their doors (the chair's).
-3. Then the close as START-PLAIN-REST-2's unit 8. The seven sentences on what a share shows stay the chair's.
+2. Units 1 to 5 are built and the seat is CLOSED; nothing of its brief is left but what waits on the chair's word.
+3. WAITING ON THE CHAIR'S WORD, each built only when it comes: THE SEVEN SENTENCES ON WHAT A SHARE SHOWS, HIDES OR
+   COPIES (PLAIN REST 1's STATE lists them, untouched; propose each old beside new BY MESSAGE first, each keeping its
+   meaning, build only what the chair signs); the 80 closed doors' operations in the Compendium (wait for their doors);
+   a Delete on a frozen save (the owner's optional follow-up, N-119 point 4; with it the Privacy page's "delete at any
+   time" is true).
+4. The base reds above are the base's; none is this lane's to cure.
 
 ---
 
