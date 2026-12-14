@@ -14,6 +14,7 @@ import {
 } from '../../domain/content/customContentSemanticAuthority.js';
 import { availableNativeResourceKeys } from '../../domain/resourceSemantics.js';
 import { ENTREPOT_LINE } from './incomeLineSiblings.js';
+import { stapleOfLand } from '../foodLand.js';
 
 
 // deriveLocalCommodities
@@ -51,7 +52,7 @@ const getCommoditiesForResources = (resources = []) => {
 
 
 // deriveNecessityImports
-const deriveNecessityImports = (tier, route, localProduction, institutions = [], nearbyResources = []) => {
+const deriveNecessityImports = (tier, route, localProduction, institutions = [], nearbyResources = [], stapleNeed = 'farmed') => {
   // Isolated settlements cannot import anything — they are self-contained by definition.
   // Return empty to avoid showing imports that contradict the "no external trade" description.
   if (route === 'isolated') return [];
@@ -72,6 +73,7 @@ const deriveNecessityImports = (tier, route, localProduction, institutions = [],
   )
     needed.push('Iron');
   if (
+    stapleNeed !== 'substitute' && // STAPLE BUILD 1 U3: a place that lives on a substitute its land gives is not asked for grain
     !localProduction.includes('grain') &&
     (isPort || ['city', 'metropolis'].includes(tier)) &&
     !instNames.some((n) => n.includes('farm') || n.includes('granar'))
@@ -119,6 +121,7 @@ export const generateTradeIncomeStreams = (tier, institutions = [], route = 'roa
     localProduction,
     institutions,
     nativeResources,
+    stapleOfLand(tier, institutions, config, route).need, // STAPLE BUILD 1 U3: the staple's need, read of the land as the food writer reads it
   );
   const isEntrepot = deriveIsEntrepot(route, institutions);
   const hasSaltLocal = necessityImports.some((i) => i.toLowerCase() === 'salt');

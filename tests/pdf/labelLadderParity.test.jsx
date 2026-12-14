@@ -874,7 +874,7 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
     const both = chapter(['impaired', 'degraded', 'vulnerable', 'healthy']);
     const bothWords = both.map((leaf) => rendered(leaf));
 
-    for (const word of ['Impaired', 'Degraded', 'Vulnerable']) {
+    for (const word of ['Hampered', 'Degraded', 'Vulnerable']) { // W3 (LOOK LEDGER 10): the pill of a house's own status 'impaired' says Hampered
       expect(
         countOf(bothWords, word),
         `"${word}" should reach this page ONCE — as a card status pill (rung 3), and NOT as a`
@@ -885,7 +885,7 @@ describe('one fact, two surfaces, two rungs — the per-site arms', () => {
     // THE COUNT REGISTER, and REDUCED's only home. 'Degraded' names the column; the tag
     // beside it renames the same number 'reduced' for a reader, in lower case inside a
     // phrase. Both spellings are deliberate and neither is the other's drift.
-    for (const tag of ['impaired', 'reduced', 'vulnerable']) {
+    for (const tag of ['hampered', 'reduced', 'vulnerable']) { // W3: "1 hampered"
       expect(
         countOf(bothWords, tag),
         `the category header's "${tag}" count tag is gone — REDUCED in particular lives`

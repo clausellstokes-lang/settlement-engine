@@ -94,7 +94,7 @@ export default function ExportDraftButton() {
           variant="secondary"
           size="lg"
           onClick={() => { setError(null); setOpen(true); }}
-          title="Export this draft as a PDF without saving it"
+          title="PDF without saving"
         >
           Export PDF
         </Button>

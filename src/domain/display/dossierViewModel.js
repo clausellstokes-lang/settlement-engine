@@ -413,7 +413,7 @@ export function deriveBlockadeRelief(settlement) {
     display = bypass === 'teleport'
       ? "Supplies arrive by teleportation circle despite the siege: up to the circle's throughput."
       : bypass === 'airship'
-        ? 'Airships run the blockade. Imports continue, impaired by siege countermeasures.'
+        ? 'Airships run the blockade. Imports continue, hampered by siege countermeasures.'
         : 'The blockade is biting: no magical channel runs it, and the import share of need goes unmet.';
   }
   return { available: true, blockaded, bypass, display };

@@ -18,7 +18,9 @@ import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { collectSeedFailures, expectNoSeedFailures } from '../../helpers/seedFailures.js';
 
 /** C's towns where the plant meets the limit (the builder's probe at 90c8662d7). */
-const TOWNS = /** @type {const} */ ([['dp-city-59', 'city'], ['dp-town-40', 'town'], ['dp-village-5', 'village'], ['dp-city-11', 'city']]);
+// PEOPLE VOICES 1: a person's card now passes to another of its grounds where its trade's line is taken, so fewer cards
+// are passed over; C's dp-city-32 is added so the case keeps its teeth (the floor of four unchanged)
+const TOWNS = /** @type {const} */ ([['dp-city-59', 'city'], ['dp-town-40', 'town'], ['dp-village-5', 'village'], ['dp-city-11', 'city'], ['dp-city-32', 'city']]);
 /** @type {Map<string, Record<string, any>>} */ const born = new Map();
 beforeAll(async () => {
   const pipe = await import('../../../src/generators/generateSettlementPipeline.js');

@@ -1020,7 +1020,7 @@ function normalizeGalleryFilters(filters = {}) {
   if (filters.hasComments) out.hasComments = true;
   if (filters.curatedOnly) out.curatedOnly = true;
   // Patron-deity presence facet (gallery_facet_deity, migration 063).
-  if (filters.hasDeity) out.hasDeity = true;
+  if (filters.hasDeity && !galleryFilterWithheld('hasDeity')) out.hasDeity = true;
   // At-war facet (gallery_facet_at_war, migration 063). The server honored it
   // all along; forwarded since GALLERY-2 phase 2 (the /gallery/at-war hub).
   if (filters.atWar) out.atWar = true;
@@ -1405,3 +1405,7 @@ export async function updateMapGalleryMetadata(campaignId, metadata = {}) {
   if (error) throw new Error(error.message || 'Map gallery metadata update failed');
   return patch;
 }
+
+// DOORS 28 (U3, the chair's ruling E-51 point 5 (d)): a withheld filter is not sent with the listing's query; the one
+// question is the sidebar's (components/gallery/galleryUtils.js). At the END, so no cited line moves.
+import { galleryFilterWithheld } from '../components/gallery/galleryUtils.js';

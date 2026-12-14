@@ -29,6 +29,8 @@ const ALLOWED = /** @type {ReadonlyArray<[string, string, string]>} */ ([
   ['src/components/new/SupplyChainsPanel.jsx', 'const outputs = (chain.outputs || def.outputs || [])', 'the compendium manager\'s ChainRow (ruled allowed)'],
   ['src/components/new/SupplyChainsPanel.jsx', '(primaryExports || []).some(ex => {', 'the compendium manager\'s ChainRow (ruled allowed)'],
   ['src/components/new/tabs/EconomicsTab.jsx', '...((c.outputs||[]).slice(0,3))', 'custom chains print as their author defined them'],
+  // JOIN CURES 4 (2026-12-14): the proving twin of EconomicsTab.jsx (the look's ledger) prints the same custom chain's nodes
+  ['src/components/organic/proving/EconomicsLedger.jsx', '...((c.outputs || []).slice(0, 3))', 'custom chains print as their author defined them (the proving twin of EconomicsTab.jsx)'],
   ['src/pdf/sections/EconomicsTrade.jsx', '...(c.outputs || [])]', 'custom chains print as their author defined them'],
   ['src/pdf/sections/SupplyChainFlow.jsx', '(town ? chainOutputsOnCard(chain, town) : (chain.outputs', 'NO TOWN, NO PAGE: the card\'s outputs need the town; the one product caller (EconomicsTrade) always hands it, so only a bare chain fixture reaches this (and its mark prints nothing: MS-1 ROUTES 2)'],
   ['src/pdf/lib/viewModelBodySlices.js', 'outputs: c?.outputs || [],', 'a CARRIER, not a print: the killswitch rows print the card\'s outputs (EconomicsTrade.jsx :: outsShown)'],

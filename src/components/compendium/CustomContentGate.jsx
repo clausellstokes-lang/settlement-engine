@@ -16,6 +16,7 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 // ── Premium upsell card (shown to free / anon users in the Custom tab) ─────
 export function CustomContentUpsell({ existingCount, isAnon }) {
   const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
   // Purchases stay closed until launch (lib/launchGate.js): the upgrade CTA is
   // disabled and wears the Available at launch pill.
   const purchasesAreOpen = purchasesOpen();
@@ -65,7 +66,7 @@ export function CustomContentUpsell({ existingCount, isAnon }) {
         // purchases open (lib/launchGate.js). The tier word comes from the pricing
         // catalog, never hand-typed.
         <div style={{ display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Button variant="ai" size="lg" onClick={() => navigate('signin')}>
+          <Button variant="ai" size="lg" onClick={() => setAuthModalOpen(true)}>
             Sign in
           </Button>
           <Button

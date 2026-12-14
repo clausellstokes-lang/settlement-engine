@@ -14,7 +14,7 @@ import { DEVICE_CHOICES, headIn, orderParticulars, accentOf, boxesFor, TOTAL_WOR
  * Every style is a class in src/styles/organicDevices.css (prefix `lk-`, the ledger kit), on five sizes of writing
  * (--lk-t1 title · --lk-t2 head · --lk-t3 reading · --lk-t4 detail · --lk-t5 label), Lora for what is read as a sentence
  * and Nunito for labels and controls. A device sets no colour or size of its own and adds no word: every string is passed
- * in. The owner's open choices are PROPS whose defaults live in design/organic/deviceChoices.js :: DEVICE_CHOICES.
+ * in (the one mark a device adds is the owner's colon after a label, labelWords below). The owner's open choices are PROPS whose defaults live in design/organic/deviceChoices.js :: DEVICE_CHOICES.
  * Lazy: nothing in the eager first-paint graph imports this module or its stylesheet (tests/design/organicVars.test.js).
  */
 
@@ -193,12 +193,29 @@ export function Entry({ id, name, href, particulars: givenParts = null, word = n
         {children && <div className="lk-entry__desc">{children}</div>}
         {lines.map((l, i) => (
           <p className="lk-entry__line" key={i}>
-            <span className="lk-entry__label">{l.label}</span> {l.value}
+            <span className="lk-entry__label">{labelWords(l.label)}</span> {l.value}
           </p>
         ))}
       </div>
     </section>
   );
+}
+
+/**
+ * THE OWNER'S COLON (his word of 2026-12-12, ruled by the eighteenth chair, E-124 point 4; it reverses the sixteenth
+ * chair's unit 5). A capitals label that its value follows on the same line ends in ONE colon, set against its last letter
+ * in the label's own type, then one space, then the value ("Wants: ...", "Temperament: Patient"). It is part of the
+ * printed words, so a copied card, a print and a reader of the screen all carry it. Written here and nowhere else: the
+ * entry's lines, the field list and the situation register print their labels through it, and every other look site that
+ * prints such a label calls it. A label alone on its line takes none (a group's label, a head, a margin key, the clerk's
+ * word, a fold's label: those devices never call it). NO WORD IS EXEMPT: the ledger's "Via" takes its colon as "From" and
+ * "Outputs" beside it do (the chair's correction of 18:36 UTC). A colon already ending the words is not doubled; an empty
+ * label stays empty.
+ */
+export function labelWords(label) {
+  if (typeof label !== 'string') return label;
+  const words = label.replace(/\s*:\s*$/, '');
+  return words.trim() === '' ? words : `${words}:`;
 }
 
 /** 9 · THE CLERK'S WORD. A status said once, as a rubric word beside the name. */
@@ -212,7 +229,7 @@ export function FieldList({ rows }) {
     <dl className="lk-fields">
       {rows.map((r, i) => (
         <div className="lk-fields__row" key={i}>
-          <dt className="lk-fields__label">{r.label}</dt>
+          <dt className="lk-fields__label">{labelWords(r.label)}</dt>
           <dd className="lk-fields__value">{r.value}{r.note && <span className="lk-fields__note">{r.note}</span>}</dd>
         </div>
       ))}
@@ -448,7 +465,7 @@ export function SituationRegister({ rows, measure = DEVICE_CHOICES.measure }) {
       <tbody>
         {rows.map((r) => (
           <tr key={r.label}>
-            <th scope="row">{r.label}</th>
+            <th scope="row">{labelWords(r.label)}</th>
             <td><Rating word={r.word} level={r.level ?? null} measure={measure} /></td>
             <td className="lk-situation__note">{r.note}</td>
           </tr>
@@ -501,9 +518,8 @@ export function Fold({ summary, children, open = false }) {
  * A SECTION FOLD (F2, the proving Economics tab, 2026-12-05): a section whose head is its own control, kept where the live
  * page folds a section (its "▲/▼" header button). A <details> whose summary is the section head at the head size, the
  * "?" pill beside it when the live page prints one; `open` is the live section's first-paint state (the live
- * `defaultOpen`), open unless told otherwise. The marker is drawn by a sheet, never printed: by its first adopter's sheet
- * (src/styles/organicEconomicsLedger.css) until organicDevices.css is re-minted, since the look pages inline that sheet
- * whole and are held byte-identical.
+ * `defaultOpen`), open unless told otherwise. The marker is drawn by a sheet, never printed: by the kit's own sheet
+ * (src/styles/organicDevices.css) since unit K5, with the fold's rule, its room and its 44 px target.
  */
 export function SectionFold({ head, pill = null, open = true, id, headCase = DEVICE_CHOICES.headCase, children }) {
   return (
@@ -515,6 +531,27 @@ export function SectionFold({ head, pill = null, open = true, id, headCase = DEV
       <div className="lk-secfold__body">{children}</div>
     </details>
   );
+}
+
+/**
+ * A HINT'S PANEL STAYS INSIDE THE WINDOW (unit K6, E-71 point 5 (c)): when a verb's hint is shown (a pointer in, the focus
+ * in), it is placed by the "?"'s own measure (`pillTipPlace`, its horizontal part): as wide as its words or the window less
+ * 8 px a side, moved left or right so that the whole panel lies 8 px inside the window. Where it fits as it stands it keeps
+ * no offset and its own width, so the sheet's own values hold (`left: 0`, `max-width: 18rem`). The main verb's hint, static
+ * under the verb, is never placed.
+ * @param {{ currentTarget: HTMLElement }} event
+ */
+function placeHint(event) {
+  const line = event.currentTarget;
+  const tip = line && line.querySelector(':scope > .lk-verb__hint');
+  if (!tip || typeof window === 'undefined') return;
+  tip.style.removeProperty('--lk-hint-width');
+  tip.style.removeProperty('--lk-hint-x');
+  const q = line.getBoundingClientRect();
+  const r = tip.getBoundingClientRect();
+  const at = pillTipPlace(q, { width: r.width, height: r.height }, { width: window.innerWidth, height: window.innerHeight });
+  if (at.width < r.width) tip.style.setProperty('--lk-hint-width', `${at.width}px`);
+  if (at.left !== q.left) tip.style.setProperty('--lk-hint-x', `${at.left - q.left}px`);
 }
 
 /**
@@ -541,7 +578,8 @@ export function Verb({ children, launch = false, href = '#', onAction = null, id
   );
   if (!parts.length) return button;
   return (
-    <span className={cx('lk-verbline', main && 'lk-verbline--main')}>
+    <span className={cx('lk-verbline', main && 'lk-verbline--main')} onPointerEnter={hint && !main ? placeHint : undefined}
+      onFocus={hint && !main ? placeHint : undefined}>
       {button}
       {parts.map(([k, v]) => <span key={k} id={`${name}-${k}`} className={`lk-verb__${k}`}>{v}</span>)}
     </span>

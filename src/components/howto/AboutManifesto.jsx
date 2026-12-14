@@ -252,6 +252,8 @@ export default function AboutManifesto() {
           the deployment or the famine driving it. Advance time and they shift together: a war drains
           economic capacity, which lowers the settlement&rsquo;s strength, which feeds the drive back
           toward peace. That loop is why the war layer ends its own wars.
+          {/* The Realm is closed (lib/underDevelopment.js): the mark at the paragraph's end. */}
+          <UnderDevelopmentMark doors={DOOR.REALM} />
         </Mechanism>
         <Mechanism title="Every change carries a why-trace">
           Each tick writes a before-and-after diff over the causal variables, with the reasons the

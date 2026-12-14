@@ -1,0 +1,331 @@
+diff --git a/src/domain/region/deriveRegionalState.js b/src/domain/region/deriveRegionalState.js
+index 750387c93..8a0ffc6d7 100644
+--- a/src/domain/region/deriveRegionalState.js
++++ b/src/domain/region/deriveRegionalState.js
+@@ -14,4 +14,6 @@ import {
+ } from '../content/customContentSemanticAuthority.js';
+ import { normalizeGood, normalizeGoodsList } from './goodsCatalog.js';
++// ENGINE STEP 7 unit 2 (a2) (i), N-7: a trade list's entry is read as its goods, keyed
++import { catalogueGoodsOfList } from '../supply/listEntryGoods.js';
+ import { TIER_ORDER } from '../../data/constants.js';
+ 
+@@ -288,6 +290,6 @@ export function deriveRegionalState(input) {
+     tier: settlement.tier || input?.tier || null,
+     population: Math.max(0, Math.round(Number(settlement.population) || 0)),
+-    exports: normalizeGoodsList(exportLabels(settlement)),
+-    imports: normalizeGoodsList(importLabels(settlement)),
++    exports: catalogueGoodsOfList(exportLabels(settlement)),
++    imports: catalogueGoodsOfList(importLabels(settlement)),
+     localProduction: normalizeGoodsList(localProductionLabels(settlement)),
+     activeChains: deriveAllSupplyChainStates(/** @type {import('../supplyChainState.js').ChainsSettlementSource} */ (settlement)),
+diff --git a/src/domain/region/discoverDependencyCandidates.js b/src/domain/region/discoverDependencyCandidates.js
+index b6a8686ab..0a6f53808 100644
+--- a/src/domain/region/discoverDependencyCandidates.js
++++ b/src/domain/region/discoverDependencyCandidates.js
+@@ -10,5 +10,7 @@ import { deriveRegionalState, settlementFromSave } from './deriveRegionalState.j
+ import { liveInstitutions } from '../institutions/institutionRoster.js';
+ import { addRegionalChannels, deriveRegionalGraphFromSaves, normalizeChannel } from './graph.js';
+-import { goodCriticality, goodsIntersect } from './goodsCatalog.js';
++import { goodCriticality } from './goodsCatalog.js';
++// ENGINE STEP 7 unit 2 (a2) (i), N-12: the node's keyed goods are matched at the door, a good's own id never re-read by its label
++import { catalogueGoodsIntersect } from '../supply/listEntryGoods.js';
+ import { canonicalEdgeForLink, canonicalRelationshipLabel } from '../relationships/canonicalRelationship.js';
+ import { NO_TRADE_RELATIONSHIPS } from './tradeLinks.js';
+@@ -320,5 +322,5 @@ export function discoverDependencyCandidates(sourceSave, targetSave, options = {
+   const out = [];
+ 
+-  const sourceExportsTargetImports = goodsIntersect(source.exports, target.imports);
++  const sourceExportsTargetImports = catalogueGoodsIntersect(source.exports, target.imports);
+   if (!tradeBlocked && sourceExportsTargetImports.length) {
+     out.push(candidate({
+@@ -350,5 +352,5 @@ export function discoverDependencyCandidates(sourceSave, targetSave, options = {
+   }
+ 
+-  const targetExportsSourceImports = goodsIntersect(target.exports, source.imports);
++  const targetExportsSourceImports = catalogueGoodsIntersect(target.exports, source.imports);
+   if (!tradeBlocked && targetExportsSourceImports.length) {
+     out.push(candidate({
+diff --git a/src/domain/supply/listEntryGoods.js b/src/domain/supply/listEntryGoods.js
+index eb8e1ede5..1cde6bbe0 100644
+--- a/src/domain/supply/listEntryGoods.js
++++ b/src/domain/supply/listEntryGoods.js
+@@ -56,4 +56,31 @@ export function catalogueEntryOfId(id) {
+ }
+ 
++/**
++ * ONE READING OF A VALUE THAT CARRIES A GOOD'S OWN ID (ENGINE STEP 7, unit 2 (a2) (ii); the chair's ruling of 05:00 UTC on
++ * 2026-12-13, N-12): a string `supply.<key>`, or an object whose `id` is one (a keyed reader's node or channel good), is
++ * its good by its key, and its label is never matched. Any other value answers null.
++ * @param {unknown} value @returns {EntryGood | null}
++ */
++export function ownGoodOf(value) {
++  const id = typeof value === 'string' ? value : (value && typeof value === 'object' ? /** @type {{ id?: unknown }} */ (value).id : null);
++  if (typeof id !== 'string' || !id.startsWith(OWN_GOOD_ID_PREFIX)) return null;
++  const own = ownGoodOfKey(id.slice(OWN_GOOD_ID_PREFIX.length));
++  if (!own || typeof value === 'string') return own;
++  const v = /** @type {{ label?: unknown, name?: unknown }} */ (value);
++  return { ...own, sourceLabel: String(v.label || v.name || own.label) };
++}
++
++/**
++ * A good's id as a reader compares it: a value carrying a good's own id is that id, never re-read by its label; any other
++ * value as the catalogue reads it today. The one `goodId` of the world pulse's readers (N-12 (ii)).
++ * @param {unknown} value @returns {string | null}
++ */
++export function keyedGoodId(value) {
++  const id = typeof value === 'string' ? value : (value && typeof value === 'object' ? /** @type {{ id?: unknown }} */ (value).id : null);
++  if (typeof id === 'string' && id.startsWith(OWN_GOOD_ID_PREFIX)) return id;
++  const good = normalizeGood(/** @type {GoodInput} */ (value));
++  return good ? good.id : null;
++}
++
+ /**
+  * The catalogue's goods an entry of a trade list means: one per good it names, keyed, in the order the goods' table
+@@ -62,4 +89,6 @@ export function catalogueEntryOfId(id) {
+  */
+ export function catalogueGoodsOfEntry(value) {
++  const own = ownGoodOf(value);
++  if (own) return [own];
+   const goods = typeof value === 'string' ? goodsOfListName(value) : null;
+   if (!goods) {
+diff --git a/src/domain/worldPulse/beliefAxisSubjects.js b/src/domain/worldPulse/beliefAxisSubjects.js
+index bf08a0500..4de5203d7 100644
+--- a/src/domain/worldPulse/beliefAxisSubjects.js
++++ b/src/domain/worldPulse/beliefAxisSubjects.js
+@@ -75,4 +75,6 @@
+ import { TIER_ORDER, prosperityRank } from '../../data/constants.js';
+ import { normalizeGoodsList, REGIONAL_GOOD_CATEGORIES } from '../region/goodsCatalog.js';
++// ENGINE STEP 7 unit 2 (a2) (i), N-7: a trade list's entry is read as its goods, keyed
++import { catalogueGoodsOfList } from '../supply/listEntryGoods.js';
+ 
+ // ── The band vocabularies (the SP seam-6 closed contract) ─────────────────────
+@@ -231,10 +233,11 @@ function goodsByCategory(settlement) {
+   if (cached) return cached;
+   const economy = asRecord(settlement.economicState);
+-  const collect = (/** @type {unknown[]} */ lists) => {
++  const collect = (/** @type {unknown[]} */ lists, /** @type {unknown[]} */ local = []) => {
+     /** @type {Set<string>} */
+     const out = new Set();
+     // The catalog takes labels, objects or ids and normalises all three; the domain-strict
+-    // cast is the honest spelling of "these are whatever the generator wrote".
+-    for (const good of normalizeGoodsList(/** @type {Parameters<typeof normalizeGoodsList>[0]} */ (lists))) {
++    // cast is the honest spelling of "these are whatever the generator wrote". A trade list's
++    // entry is read keyed at the door (N-7); local production stays the catalogue's read.
++    for (const good of [...normalizeGoodsList(/** @type {Parameters<typeof normalizeGoodsList>[0]} */ (local)), ...catalogueGoodsOfList(/** @type {Parameters<typeof catalogueGoodsOfList>[0]} */ (lists))]) {
+       const category = String(asRecord(good).category || 'other');
+       out.add(category);
+@@ -243,5 +246,5 @@ function goodsByCategory(settlement) {
+   };
+   const derived = {
+-    produced: collect([...asArray(economy.localProduction), ...asArray(economy.primaryExports)]),
++    produced: collect([...asArray(economy.primaryExports)], [...asArray(economy.localProduction)]),
+     imported: collect([...asArray(economy.primaryImports)]),
+     needed: collect([...asArray(economy.necessityImports)]),
+diff --git a/src/domain/worldPulse/magicSubstitutionReagents.js b/src/domain/worldPulse/magicSubstitutionReagents.js
+index d631a6fd2..ff6ef5057 100644
+--- a/src/domain/worldPulse/magicSubstitutionReagents.js
++++ b/src/domain/worldPulse/magicSubstitutionReagents.js
+@@ -60,4 +60,6 @@ import { clamp01 } from '../../kernel/math.js';
+ import { REAGENT_CHAIN_SPINE, REAGENT_STAPLE_LABEL } from '../../data/goods/chains.js';
+ import { normalizeGood } from '../region/goodsCatalog.js';
++// ENGINE STEP 7 unit 2 (a2) (i), N-7 and N-12: a list's entry is read as its goods, keyed; a handed-on id read at the door
++import { catalogueGoodsOfEntry, keyedGoodId } from '../supply/listEntryGoods.js';
+ import { canonExports, canonImports } from '../canonicalAccessors.js';
+ import { liveInstitutions } from '../institutions/institutionRoster.js';
+@@ -250,6 +252,5 @@ export function reagentExportsOf(settlement) {
+   const out = new Set();
+   for (const raw of asArray(canonExports(/** @type {never} */ (settlement)))) {
+-    const id = reagentGoodId(/** @type {never} */ (raw));
+-    if (id) out.add(id);
++    for (const good of catalogueGoodsOfEntry(/** @type {never} */ (raw))) if (good.id) out.add(String(good.id));
+   }
+   return out;
+@@ -289,6 +290,5 @@ export function reagentPosture(input) {
+     const record = asRecord(shipments[key]);
+     if (asId(record.settlementId) !== cid) continue;
+-    const good = normalizeGood(/** @type {never} */ (record.input));
+-    const goodId = good && good.id ? String(good.id) : '';
++    const goodId = String(keyedGoodId(record.input) || '');
+     if (!goodId || !hunger.has(goodId)) continue;
+     if (record.starving === true) { starved.add(goodId); continue; }
+@@ -316,5 +316,5 @@ export function reagentPosture(input) {
+   // owns it.
+   const declared = asArray(canonImports(/** @type {never} */ (settlement)))
+-    .map((entry) => reagentGoodId(/** @type {never} */ (entry)));
++    .flatMap((entry) => catalogueGoodsOfEntry(/** @type {never} */ (entry)).map((good) => String(good.id)));
+   if (declared.some((goodId) => hunger.has(goodId))) {
+     return { posture: 'declared', supply01: factors.declared, hunger: hungerIds, starvedGoods: Object.freeze([]) };
+diff --git a/src/domain/worldPulse/routeNetworkFlows.js b/src/domain/worldPulse/routeNetworkFlows.js
+index c913bb808..9d78d2c27 100644
+--- a/src/domain/worldPulse/routeNetworkFlows.js
++++ b/src/domain/worldPulse/routeNetworkFlows.js
+@@ -42,5 +42,6 @@
+  */
+ 
+-import { normalizeGood } from '../region/goodsCatalog.js';
++// ENGINE STEP 7 unit 2 (a2) (i), N-12: a shipment's input, a handed-on id, is read at the door
++import { keyedGoodId } from '../supply/listEntryGoods.js';
+ import { genesisCandidatePairs } from './routeNetworkGenesis.js';
+ import { buildMaterialIndex, connectedSuppliers } from './routeNetworkFlowsMaterial.js';
+@@ -448,8 +449,8 @@ function starvedGoodsBySettlement(worldState) {
+     const settlementId = asId(record.settlementId);
+     if (!settlementId) continue;
+-    const good = normalizeGood(/** @type {never} */ (record.input));
+-    if (!good || !good.id) continue;
++    const goodId = keyedGoodId(record.input);
++    if (!goodId) continue;
+     const set = out.get(settlementId) || new Set();
+-    set.add(String(good.id));
++    set.add(String(goodId));
+     out.set(settlementId, set);
+   }
+@@ -504,7 +505,7 @@ export function goodsTraversals(input) {
+     const sourceId = asId(record.sourceId);
+     if (!sourceId) continue;
+-    const good = normalizeGood(/** @type {never} */ (record.input));
++    const goodId = keyedGoodId(record.input);
+     pushTraversal(out, 'shipment', sourceId, asId(record.settlementId), weights.shipment,
+-      good && good.id ? String(good.id) : null, input.memberIds);
++      goodId ? String(goodId) : null, input.memberIds);
+   }
+ 
+diff --git a/src/domain/worldPulse/supplyCompleteness.js b/src/domain/worldPulse/supplyCompleteness.js
+index d9df2fc98..a3434c3d8 100644
+--- a/src/domain/worldPulse/supplyCompleteness.js
++++ b/src/domain/worldPulse/supplyCompleteness.js
+@@ -22,5 +22,6 @@
+  */
+ 
+-import { normalizeGood } from '../region/goodsCatalog.js';
++// ENGINE STEP 7 unit 2 (a2) (ii), N-12: a value carrying a good's own id is read at the door
++import { keyedGoodId, catalogueGoodsOfEntry } from '../supply/listEntryGoods.js';
+ import { deriveAllSupplyChainStates } from '../supplyChainState.js';
+ 
+@@ -80,6 +81,5 @@ function clamp01(value) {
+  */
+ function goodId(value) {
+-  const good = normalizeGood(value);
+-  return good ? good.id : null;
++  return keyedGoodId(value); // ENGINE STEP 7 (a2) (ii), N-12: one reading at the door; a good's own id is never re-read by its label
+ }
+ 
+@@ -92,5 +92,5 @@ function listMatchesCommodity(list, commodityId) {
+   if (!commodityId) return false;
+   for (const entry of list || []) {
+-    if (goodId(entry) === commodityId) return true;
++    if (catalogueGoodsOfEntry(entry).some((g) => g.id === commodityId)) return true; // (a2) (i): the entry's goods, keyed
+   }
+   return false;
+diff --git a/src/domain/worldPulse/supplyKernel.js b/src/domain/worldPulse/supplyKernel.js
+index d68076365..99e8f7c2a 100644
+--- a/src/domain/worldPulse/supplyKernel.js
++++ b/src/domain/worldPulse/supplyKernel.js
+@@ -29,4 +29,6 @@
+ import { canonExports, canonImports } from '../canonicalAccessors.js';
+ import { normalizeGood } from '../region/goodsCatalog.js';
++// ENGINE STEP 7 unit 2 (a2) (i), N-7 and N-12: a list's entry is read as its goods, keyed; a handed-on id read back at the door
++import { catalogueGoodsOfEntry, catalogueEntryOfId } from '../supply/listEntryGoods.js';
+ import { warFrontsInto, warFrontsFrom } from './warFrontReads.js';
+ import { withImpairment, withoutEventImpairments } from '../entities/status.js';
+@@ -99,8 +101,9 @@ export function buildProducerIndex(snapshot) {
+     const id = String(item.id);
+     for (const label of canonExports(item.settlement) || []) {
+-      const g = normalizeGood(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (label));
+-      if (!g || !isShippableInput(g)) continue;
+-      const list = producers.get(g.id) || (producers.set(g.id, []), producers.get(g.id));
+-      if (list && !list.includes(id)) list.push(id);
++      for (const g of catalogueGoodsOfEntry(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (label))) {
++        if (!isShippableInput(g)) continue;
++        const list = producers.get(g.id) || (producers.set(g.id, []), producers.get(g.id));
++        if (list && !list.includes(id)) list.push(id);
++      }
+     }
+   }
+@@ -158,7 +161,6 @@ export function deriveConsumingLinks(settlement, settlementId, producers, digest
+   const links = [];
+   const seen = new Set();
+-  for (const label of canonImports(settlement) || []) {
+-    const g = normalizeGood(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (label));
+-    if (!g || !isShippableInput(g) || seen.has(g.id)) continue;
++  for (const g of canonImports(settlement)?.flatMap((/** @type {import('../region/goodsCatalog.js').GoodInput} */ label) => catalogueGoodsOfEntry(label)) || []) {
++    if (!isShippableInput(g) || seen.has(g.id)) continue;
+     seen.add(g.id);
+     const producerIds = (producers.get(g.id) || []).filter((pid) => pid !== settlementId);
+@@ -378,11 +380,12 @@ export function buildProducers(snapshot, localSettlements) {
+     if (!settlement) continue;
+     for (const label of canonExports(settlement) || []) {
+-      const g = normalizeGood(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (label));
+-      if (!g || !isShippableInput(g)) continue;
+-      const pk = `${sid}:${g.id}`;
+-      if (seen.has(pk)) continue;
+-      seen.add(pk);
+-      const rate = productionRateFor({ producingChainCount: countProducingChains(settlement, g.id) });
+-      producers.push({ settlementId: sid, good: g.id, rate, cap: originStockCap(rate) });
++      for (const g of catalogueGoodsOfEntry(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (label))) {
++        if (!isShippableInput(g)) continue;
++        const pk = `${sid}:${g.id}`;
++        if (seen.has(pk)) continue;
++        seen.add(pk);
++        const rate = productionRateFor({ producingChainCount: countProducingChains(settlement, g.id) });
++        producers.push({ settlementId: sid, good: g.id, rate, cap: originStockCap(rate) });
++      }
+     }
+   }
+@@ -724,5 +727,5 @@ function buildSmuggleContext({ worldState, itemById, localSettlements }) {
+   const contrabandCatOf = (/** @type {string} */ goodId) => {
+     if (contrabandCatMemo.has(goodId)) return /** @type {string|null} */ (contrabandCatMemo.get(goodId));
+-    const cat = String(normalizeGood(goodId)?.category || 'other');
++    const cat = String(catalogueEntryOfId(goodId)?.category || 'other');
+     const c = contrabandCategoryOf(cat, goodId);
+     contrabandCatMemo.set(goodId, c);
+@@ -756,5 +759,5 @@ function buildSmuggleContext({ worldState, itemById, localSettlements }) {
+     }),
+     // The resistance category: the contraband category (slaves/military/…) or the catalog category.
+-    categoryOf: (goodId) => contrabandCatOf(String(goodId)) || String(normalizeGood(goodId)?.category || 'other'),
++    categoryOf: (goodId) => contrabandCatOf(String(goodId)) || String(catalogueEntryOfId(goodId)?.category || 'other'),
+   };
+ }
+diff --git a/src/domain/worldPulse/tradeSalience.js b/src/domain/worldPulse/tradeSalience.js
+index 51268bf24..6849e686c 100644
+--- a/src/domain/worldPulse/tradeSalience.js
++++ b/src/domain/worldPulse/tradeSalience.js
+@@ -35,7 +35,6 @@
+  */
+ 
+-import { normalizeGood } from '../region/goodsCatalog.js';
+ // ENGINE STEP 6 unit 2 (a1), the chair's principle (E-141 point 5 (a); N-7): a list's entry is read as its goods, keyed
+-import { catalogueGoodsOfEntry, catalogueEntryOfId, OWN_GOOD_ID_PREFIX } from '../supply/listEntryGoods.js';
++import { catalogueGoodsOfEntry, catalogueEntryOfId, keyedGoodId } from '../supply/listEntryGoods.js';
+ import { foodLedger } from '../foodLedger.js';
+ import { deriveMilitaryCapacity } from './militaryStrength.js';
+@@ -49,7 +48,5 @@ const codepoint = (/** @type {string} */ a, /** @type {string} */ b) => (a < b ?
+ /** Canonical good id for a label/object, or null. @param {any} v @returns {string|null} */
+ function goodId(v) {
+-  if (typeof v === 'string' && v.startsWith(OWN_GOOD_ID_PREFIX)) return v; // a good's own id (N-7) is already its key
+-  const good = normalizeGood(v);
+-  return good ? good.id : null;
++  return keyedGoodId(v); // ENGINE STEP 7 (a2) (ii), N-12: one reading at the door; a good's own id is never re-read by its label
+ }
+ 
+diff --git a/src/domain/worldPulse/tradeWar.js b/src/domain/worldPulse/tradeWar.js
+index 32265f32b..129f54a7f 100644
+--- a/src/domain/worldPulse/tradeWar.js
++++ b/src/domain/worldPulse/tradeWar.js
+@@ -44,7 +44,6 @@
+ import { contestOverThirdParty } from '../region/contestOverThirdParty.js';
+ import { mintDirectedChannel } from '../region/graph.js';
+-import { normalizeGood } from '../region/goodsCatalog.js';
+ // ENGINE STEP 6 unit 2 (a1), the chair's principle (E-141 point 5 (a); N-7): a list's entry is read as its goods, keyed
+-import { catalogueGoodsOfEntry, catalogueEntryOfId, OWN_GOOD_ID_PREFIX } from '../supply/listEntryGoods.js';
++import { catalogueGoodsOfEntry, catalogueEntryOfId, keyedGoodId } from '../supply/listEntryGoods.js';
+ import { clamp01 } from '../region/contestMath.js';
+ import { supplyCompleteness } from './supplyCompleteness.js';
+@@ -138,7 +137,5 @@ const WINDDOWN_SUMMARY = Object.freeze([
+  */
+ function goodId(value) {
+-  if (typeof value === 'string' && value.startsWith(OWN_GOOD_ID_PREFIX)) return value; // a good's own id (N-7) is already its key
+-  const good = normalizeGood(value);
+-  return good ? good.id : null;
++  return keyedGoodId(value); // ENGINE STEP 7 (a2) (ii), N-12: one reading at the door; a good's own id is never re-read by its label
+ }
+ 

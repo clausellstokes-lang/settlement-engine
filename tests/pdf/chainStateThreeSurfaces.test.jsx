@@ -27,7 +27,7 @@ import { Services } from '../../src/pdf/sections/Services.jsx';
 import { EconomicsTrade } from '../../src/pdf/sections/EconomicsTrade.jsx';
 import { StatusCard } from '../../src/pdf/primitives/Visuals.jsx';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
-import { CHAIN_STATE_WORDS } from '../../src/pdf/lib/chainStateOnPage.js';
+import { CHAIN_STATE_WORDS } from '../../src/pdf/lib/chainStateOnPage.js'; import { supplyLineWord } from '../../src/domain/display/supplyLineWord.js'; // W2 (LOOK LEDGER 7): a line's state by cause prints the one function's word
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
 import { chainAsShown } from '../../src/domain/display/chainStateShown.js';
 import { chainPrintName } from '../../src/domain/display/chainPrintName.js';
@@ -73,12 +73,12 @@ const tabCard = (c, town) => chainCardUnderSiege(town, c, chainAsShown(c, town))
 const disagreements = (town) => {
   const vm = buildViewModel({ settlement: town });
   const chains = town.economicState.activeChains;
-  const tab = chains.map((/** @type {any} */ c) => ({ label: chainPrintName(c, town).label, key: String(tabCard(c, town).status ?? ''), need: c.needKey || 'other', raw: c.status }));
+  const tab = chains.map((/** @type {any} */ c) => ({ label: chainPrintName(c, town).label, key: String(tabCard(c, town).status ?? ''), need: c.needKey || 'other', raw: c.status, word: tabCard(c, town).status === 'vulnerable' ? supplyLineWord(tabCard(c, town), town).word : tabWord(String(tabCard(c, town).status ?? '')) }));
   const byLabel = new Map(tab.map((/** @type {any} */ t) => [t.label, t]));
   /** @type {string[]} */ const out = [];
   for (const card of find(Services({ settlement: town, narrativeMode: false, vm, stateProse: null }), (n) => n.type === StatusCard)) {
     const t = byLabel.get(card.props.name); if (!t) continue;
-    if ((card.props.statusLabel || '') !== tabWord(t.key)) out.push(`card ${card.props.name}: ${card.props.statusLabel} / ${tabWord(t.key)}`);
+    if ((card.props.statusLabel || '') !== t.word) out.push(`card ${card.props.name}: ${card.props.statusLabel} / ${t.word}`);
   }
   const et = EconomicsTrade({ settlement: town, narrativeMode: false, vm, stateProse: null });
   for (const row of find(et, (n) => typeof n.type === 'function' && n.type.name === 'ChainRow')) {
@@ -86,13 +86,13 @@ const disagreements = (town) => {
     if (String(row.props.chain.status ?? '') !== t.key) out.push(`flow ${t.label}: ${row.props.chain.status} / ${t.key}`);
   }
   for (const g of find(et, (n) => typeof n.type === 'function' && n.type.name === 'CategoryGroup')) {
-    const printed = +(leaves(g).join(' ').match(/· (\d+) impaired/)?.[1] ?? 0);
+    const printed = +(leaves(g).join(' ').match(/· (\d+) disrupted/)?.[1] ?? 0);
     const want = tab.filter((/** @type {any} */ t) => t.need === g.props.needKey && t.raw !== 'unexploited' && t.key === 'impaired').length;
-    if (printed !== want) out.push(`header ${g.props.needKey}: ${printed} impaired / ${want}`);
+    if (printed !== want) out.push(`header ${g.props.needKey}: ${printed} disrupted / ${want}`);
   }
   const md = buildJournalPages(vm, { settlement: town }).find((p) => p.name === 'Economics & Trade')?.markdown || '';
   const lines = (md.split('## Supply chains')[1] || '').split('\n').filter((l) => l.startsWith('- **'));
-  lines.forEach((l, i) => { const st = l.match(/^- \*\*.*?\*\*(?: \*\((.*?)\)\*)?/)?.[1] ?? ''; if (st !== tabWord(tab[i].key).toLowerCase()) out.push(`journal #${i}: ${st} / ${tabWord(tab[i].key)}`); });
+  lines.forEach((l, i) => { const st = l.match(/^- \*\*.*?\*\*(?: \*\((.*?)\)\*)?/)?.[1] ?? ''; if (st !== tab[i].word.toLowerCase()) out.push(`journal #${i}: ${st} / ${tab[i].word}`); });
   return out;
 };
 /** SURFACES-1 item 2: every output a PDF chain row or card prints that the tab's card does not (its first three), as
@@ -127,15 +127,15 @@ describe('a chain\'s state is one fact on the tab, the PDF and the journal (SURF
 
   test('the PDF\'s words are the tab\'s chip words, every state', () => {
     for (const [key, word] of Object.entries(CHAIN_STATE_WORDS)) expect(word, key).toBe(tabWord(key));
-    expect(Object.keys(CHAIN_STATE_WORDS).sort()).toEqual(Object.keys(FLOW_STATUS).sort());
+    expect(Object.keys(CHAIN_STATE_WORDS).sort()).toEqual(Object.keys(FLOW_STATUS).filter((k) => /** @type {any} */ (FLOW_STATUS)[k].label).sort()); // W2: the state by cause keeps its colour and no word in either table
   });
 
-  test('under a siege the card, the flow and the journal say Impaired where the tab does (r2r-hamlet-0, r2r-metropolis-14)', () => {
+  test('under a siege the card, the flow and the journal say Supply disrupted where the tab does (r2r-hamlet-0, r2r-metropolis-14)', () => {
     const rows = ['r2r-hamlet-0', 'r2r-metropolis-14'].map((seed) => ({ seed, out: disagreements(birth720(seed)) }));
     const hamlet = birth720('r2r-hamlet-0');
     const grain = hamlet.economicState.activeChains.find((/** @type {any} */ c) => chainPrintName(c, hamlet).label === 'Grain & Bread');
     expect(grain?.status, 'anchored: the record stores the calm state').toBe('running');
-    expect(cardOf(hamlet, 'Grain & Bread')?.statusLabel).toBe('Impaired');
+    expect(cardOf(hamlet, 'Grain & Bread')?.statusLabel).toBe('Supply disrupted');
     expect(rows).toEqual([{ seed: 'r2r-hamlet-0', out: [] }, { seed: 'r2r-metropolis-14', out: [] }]);
   }, 180000);
 

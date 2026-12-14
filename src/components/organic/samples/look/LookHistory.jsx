@@ -50,7 +50,7 @@ function foundingOf(rs) {
   const lines = [];
   for (let j = 0; j < rs.length; j++) {
     const r = rs[j];
-    // UNIT 5 (the sixteenth chair, 2026-12-06): the label's colon run is read and not printed (one form for a label).
+    // The label's colon run is read here; the field list prints the owner's colon through the kit (E-124 point 4).
     if (hasFlag(r, 'b') && rs[j + 1]?.[0] === ':') { rows.push({ label: r[0], value: rs[j + 2][0] }); j += 2; continue; }
     if (hasFlag(r, 'i')) lines.push(r[0]);
   }

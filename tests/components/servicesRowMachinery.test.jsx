@@ -5,7 +5,7 @@
  * #865 "Needs Timber … · covers Timber, Trade access + grain, Iron"; #85 #246 "(arcane underground)",
  * "(smuggling)" printed as a row's provider line).
  *
- * A Services row prints its name, its status in a word (Impaired / Reduced / Vulnerable), its
+ * A Services row prints its name, its status in a word (Supply disrupted / Reduced / Vulnerable), its
  * description, the house that offers it, and its own need. It never prints the chain depth the
  * model computed, the list of dependency keys an impact sentence was grouped over, or a stress or
  * crime tag standing in the provider slot (institutionRename.js :: SERVICE_PROVENANCE_SENTINELS).
@@ -30,7 +30,7 @@ describe('a service row prints facts, never the machinery', () => {
     const { container } = render(<ServiceItem svc={svc} impaired={new Set(['Night patrol'])} chainDepth={2}
       depReasons={new Map([['Night patrol', { resource: 'Timber', impact: 'Supply route severed.', inst: 'Town watch' }]])} />);
     const text = container.textContent || '';
-    expect(text).toContain('Impaired');
+    expect(text).toContain('Supply disrupted'); // W3 (LOOK LEDGER 10)
     expect(text).toContain('Needs Timber');
     // anchored: the same text holds the row's status and need, asserted present just above
     expect(text).not.toMatch(/order chain/);

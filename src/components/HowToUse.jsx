@@ -279,6 +279,21 @@ function PowerUser() {
           High Criminal with low Military enables shadow governance. Think of sliders as describing what the
           settlement <em>cares about</em>.
         </p>
+        <p>
+          An archetype sets the five sliders for you. Random rolls them fresh for each settlement; Custom leaves them to you.
+        </p>
+        <p>
+          Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure.
+        </p>
+        <p>
+          With Random on, the nearby resources are picked to suit the route and terrain, and some may begin depleted.
+          Turn Random off to set each one yourself.
+        </p>
+        <p>
+          An isolated town or larger is supported first by local food, its hinterland, reserves, seasonal access and
+          patronage. A gap that remains is kept and shown as part of the design; where magic exists, it may fill the gap
+          as a last resort.
+        </p>
         <ol className="guide-steps">
         <Step n={1}>In Advanced mode's <strong>Institutions</strong> step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size. A hermit kingdom excludes all trade infrastructure.</Step>
         <Step n={2}>Apply <strong>Stress Conditions</strong> (Famine, Plague, Siege, Political Fracture, etc.) to shift the entire output. Stresses are not cosmetic. They modify institution probabilities, NPC goals, power tensions, and safety profiles.</Step>
@@ -458,7 +473,11 @@ function Reference() {
       // had no inbound link anywhere outside lib/routes.js. It stays noindex, which
       // is a crawler posture, not a verdict on who it is for: it reads whatever
       // settlement is open, so there is nothing stable for an index to point at.
-      ['DM Screen', <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>],
+      // THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (b), row 1): while the Realm is closed the
+      // screen withholds the letter and the Auspice, so the row leaves both out; opened, the row is as before.
+      ['DM Screen', doorClosed(DOOR.REALM)
+        ? <>At-the-table view of whatever you have open: the dossier at a glance and the session ledger, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>
+        : <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>],
     ]},
     ...DOSSIER_TAB_SECTIONS,
     { heading: 'In the Library', rows: [

@@ -44,6 +44,8 @@ const CENSUS = Object.freeze({
   'src/pdf/lib/viewModelBodySlices.js BARE': { count: 1, why: 'the PDF, the owner\'s document, which has no players\' version' },
   'src/components/compendium/CatalogTabs.jsx BARE': { count: 3, why: 'the compendium prints the catalogue\'s entries, not a settlement\'s house; it has no share' },
   'src/components/settlement/CatalogPicker.jsx BARE': { count: 1, why: 'the catalogue picker\'s search filter, before a settlement exists; it prints nothing of a house' },
+  // ── LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11), authorised by the eighteenth chair's E-21 ──
+  'src/components/organic/proving/institutionsView.js institutionDescription': { count: 1, why: 'the proving twin of the house card, routed by nothing: the live tab\'s own wrapper of the shared reader, with the page\'s audience (the live row `InstitutionsTab.jsx institutionDescription`)' },
 });
 
 const walk = (dir) => readdirSync(dir).flatMap((name) => {
@@ -75,6 +77,9 @@ describe('every read of a house\'s description for printing is through the share
     expect(unlisted, 'a new place reads a house\'s description: route it through houseDescriptionLine.js or list it here with its reason').toEqual([]);
     const moved = Object.entries(CENSUS).filter(([k, row]) => (rows[k] || 0) !== row.count).map(([k, row]) => `${k}: pinned ${row.count}, found ${rows[k] || 0}`);
     expect(moved).toEqual([]);
+  });
+
+  it('the census\'s pinned total, a recorded figure the owner signs', () => {
     expect(Object.values(CENSUS).reduce((n, row) => n + row.count, 0)).toBe(19);
   });
 });

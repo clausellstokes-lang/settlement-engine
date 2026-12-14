@@ -59,6 +59,8 @@
 import { clamp01 } from '../../kernel/math.js';
 import { REAGENT_CHAIN_SPINE, REAGENT_STAPLE_LABEL } from '../../data/goods/chains.js';
 import { normalizeGood } from '../region/goodsCatalog.js';
+// ENGINE STEP 7 unit 2 (a2) (i), N-7 and N-12: a list's entry is read as its goods, keyed; a handed-on id read at the door
+import { catalogueGoodsOfEntry, keyedGoodId } from '../supply/listEntryGoods.js';
 import { canonExports, canonImports } from '../canonicalAccessors.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { mkImpairment, withImpairment } from '../entities/status.js';
@@ -249,8 +251,7 @@ export function reagentExportsOf(settlement) {
   /** @type {Set<string>} */
   const out = new Set();
   for (const raw of asArray(canonExports(/** @type {never} */ (settlement)))) {
-    const id = reagentGoodId(/** @type {never} */ (raw));
-    if (id) out.add(id);
+    for (const good of catalogueGoodsOfEntry(/** @type {never} */ (raw))) if (good.id) out.add(String(good.id));
   }
   return out;
 }
@@ -288,8 +289,7 @@ export function reagentPosture(input) {
   for (const key of Object.keys(shipments).sort()) {
     const record = asRecord(shipments[key]);
     if (asId(record.settlementId) !== cid) continue;
-    const good = normalizeGood(/** @type {never} */ (record.input));
-    const goodId = good && good.id ? String(good.id) : '';
+    const goodId = String(keyedGoodId(record.input) || '');
     if (!goodId || !hunger.has(goodId)) continue;
     if (record.starving === true) { starved.add(goodId); continue; }
     if (asId(record.sourceId)) liveInbound = true;
@@ -315,7 +315,7 @@ export function reagentPosture(input) {
   // fallback: that fallback has exactly one correct spelling and canonicalAccessors
   // owns it.
   const declared = asArray(canonImports(/** @type {never} */ (settlement)))
-    .map((entry) => reagentGoodId(/** @type {never} */ (entry)));
+    .flatMap((entry) => catalogueGoodsOfEntry(/** @type {never} */ (entry)).map((good) => String(good.id)));
   if (declared.some((goodId) => hunger.has(goodId))) {
     return { posture: 'declared', supply01: factors.declared, hunger: hungerIds, starvedGoods: Object.freeze([]) };
   }

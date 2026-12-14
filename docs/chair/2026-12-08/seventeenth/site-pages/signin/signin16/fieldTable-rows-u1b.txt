@@ -1,0 +1,11 @@
+EQUAL  pages.modal.controls (140 lines)
+EQUAL  pages.modal.tabOrder (68 lines)
+EQUAL  presses.modal (156 lines)
+DIFFER signinWays
+EQUAL  signinLeads (6 lines)
+EQUAL  pages.set-new-password (43 lines)
+EQUAL  pages.verify-email (43 lines)
+EQUAL  pages.confirm-email (43 lines)
+DIFFER presses.set-new-password
+DIFFER presses.verify-email
+DIFFER presses.confirm-email

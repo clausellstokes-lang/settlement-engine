@@ -77,7 +77,8 @@ describe('the births', () => {
   }
   for (const [seed, house] of Object.entries(NAMED)) {
     test(`${seed}: no ${house} stands where the record names none of its grounds`, () => {
-      expect(names(born(seed))).not.toContain(house);
+      expect(names(born(seed)).length, 'the town is born with its houses').toBeGreaterThan(0);
+      expect(names(born(seed))).not.toContain(house); // anchored: the line above proves the born town's houses are there to be searched
     });
   }
   for (const [seed, house] of Object.entries(CONTROLS)) {

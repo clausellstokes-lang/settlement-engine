@@ -184,6 +184,14 @@
     }
    ]
   },
+  "src/components/organic/proving/PowerRegister.jsx": {
+   "crime": [
+    {
+     "line": "drawnAtMount('power.criminalUnderside', deskProse.operationReading), drawnAtMount('power.criminalUnderside', deskProse.gmAdvisory)].map((d) => d?.sentence).filter(Boolean);",
+     "reason": "another sense of the word (JOIN CURES 2, read at the fifth join): the houses' proving twin of the Power tab names its mount id, 'power.criminalUnderside', and filters out the absent sentences; it tests no name of the town's crime fact (the shape of DefenseTab.jsx's banked mount line)"
+    }
+   ]
+  },
   "src/components/organic/proving/economicsView.js": {
    "crime": [
     {

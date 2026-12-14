@@ -79,7 +79,7 @@ const SCALAR_LABELS = Object.freeze({
 /** @type {Readonly<Record<string, string>>} */
 const RESULT_LABELS = Object.freeze({
   derived: 'Derived',
-  impaired: 'Impaired',
+  impaired: 'Supply disrupted',
   present: 'Present',
   present_but_depleted: 'Present, but depleted',
   rolled: 'Chosen from eligible options',

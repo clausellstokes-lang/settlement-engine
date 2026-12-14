@@ -17,7 +17,9 @@
  *   6. the exports' sort by value then good (`vOrder`) and the value's colour (`valColor`): exportsOf, valColor.
  */
 import { swatch } from '../../../design/tokens.js';
-import { RESOURCE_DISPLAY_LABELS } from '../../../domain/display/resourceDisplayName.js';
+import { RESOURCE_DISPLAY_LABELS, resourceDisplayName } from '../../../domain/display/resourceDisplayName.js';
+import { plainGoodName } from '../../../domain/display/tradeListDisplay.js';
+import { orderByName } from '../../../design/organic/lookOrder.js';
 import { exploitationGroupsShown } from '../../../domain/display/validationOnPage.js';
 import { tradeStoppedHere } from '../../../domain/display/chainStateShown.js';
 import { impliedGroundsOnPage } from '../../../domain/facts/houseInputAtHand.js';
@@ -32,12 +34,14 @@ export const valColor = (v) => (v === 'high' ? swatch['#1A5A28'] : v === 'medium
 /** @param {any} r */
 export function exploitationOf(r) {
   const shown = exploitationGroupsShown(r);
-  const byRes = (a, b) => (a.card.rawResource || '').localeCompare(b.card.rawResource || '');
+  // THE STAGES KEEP THEIR SEQUENCE, A to Z by the name each card prints inside a stage (the owner's word of 2026-12-12;
+  // E-71 point 2 (e), E-73 point 2 (e)); the live tab orders a stage by the record's key.
+  const byName = (list) => orderByName(list, (x) => plainGoodName(resourceDisplayName(x.card.rawResource)));
   return {
-    unexploited: [...shown.unexploited].sort(byRes),
-    partial: [...shown.partial].sort(byRes),
-    full: [...shown.full].sort(byRes),
-    failed: [...shown.failed].sort(byRes),
+    unexploited: byName(shown.unexploited),
+    partial: byName(shown.partial),
+    full: byName(shown.full),
+    failed: byName(shown.failed),
   };
 }
 
@@ -58,7 +62,7 @@ export function cardStripeOf(stage, besieged = false) {
 
 // ── 3 · the strengths (the terrain head's sort) ──
 /** @param {any} res @returns {string[]} */
-export const strengthsOf = (res) => (res.economicStrengths?.length > 0 ? [...res.economicStrengths].sort((a, b) => (a || '').localeCompare(b || '')) : []);
+export const strengthsOf = (res) => (res.economicStrengths?.length > 0 ? orderByName(res.economicStrengths, (x) => String(x || '')) : []); // A to Z (the owner's word of 2026-12-12)
 
 // ── 4 · the grounds (the Nearby Resources IIFE, unchanged) ──
 /** @param {any} r */
@@ -74,7 +78,8 @@ export function groundsOf(r) {
   const fmtKey = (rk) => ((!customSet.has(rk) && Object.hasOwn(RESOURCE_DISPLAY_LABELS, rk)) ? RESOURCE_DISPLAY_LABELS[rk] : rk.replace(/_/g, ' ').replace(/\b./g, (c) => c.toUpperCase()));
   const besieged = tradeStoppedHere(r);
   const proven = implied.there.filter((rk) => !allRes.includes(rk)).sort();
-  return { shown, depleted, abundant, proven, besieged, custom: customSet, fmtKey };
+  // Each roll A to Z by the name it prints (the owner's word of 2026-12-12); the live tab orders them by the record's key.
+  return { shown, depleted: orderByName(depleted, fmtKey), abundant: orderByName(abundant, fmtKey), proven: orderByName(proven, fmtKey), besieged, custom: customSet, fmtKey };
 }
 
 // ── 5 · the gap's colour (ResourcesTab :: gc) ──
@@ -85,6 +90,6 @@ export const gapStripeOf = (sev) => (sev === 'high' ? swatch['#8B1A1A'] : sev ==
 /** @param {any} res */
 export function exportsOf(res) {
   if (!(res.exports?.length > 0)) return [];
-  const vOrder = { ['very high']: 0, high: 1, medium: 2, low: 3 };
-  return [...res.exports].sort((a, b) => (vOrder[a.value || 'medium'] ?? 2) - (vOrder[b.value || 'medium'] ?? 2) || (a.good || '').localeCompare(b.good || ''));
+  // A to Z by the name each entry prints (the owner's word of 2026-12-12): the page prints no value (E-71 point 2 (e)).
+  return orderByName(res.exports, (e) => String(e.product || e.good || e.name || ''));
 }

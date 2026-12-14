@@ -473,13 +473,13 @@ export async function handleAuthRecovery(
                 "You (or someone who answered your security question) asked to reset",
                 "your SettlementForge password.",
                 "",
-                "Open this link to choose a new password. It expires shortly:",
+                "Open this link to choose a new password:",
                 "",
                 `  ${actionLink}`,
                 "",
-                "If this wasn't you, ignore this email — your password is unchanged.",
+                "If this wasn't you, ignore this email. Your password is unchanged.",
                 "",
-                "— SettlementForge",
+                "SettlementForge",
               ].join("\n"),
             );
           }

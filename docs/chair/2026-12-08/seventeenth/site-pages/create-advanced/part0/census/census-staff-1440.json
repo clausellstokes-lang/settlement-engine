@@ -1,0 +1,3230 @@
+{
+ "who": "staff",
+ "width": 1440,
+ "outside": 0,
+ "closed": {
+  "items": [
+   {
+    "k": "ctl",
+    "label": "Create, change mode",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Basic",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Advanced",
+    "kind": "button",
+    "disabled": false,
+    "pressed": true
+   },
+   {
+    "k": "head",
+    "tag": "h2",
+    "text": "Forge a settlement"
+   },
+   {
+    "k": "ctl",
+    "label": "✓ Random",
+    "kind": "button",
+    "disabled": false,
+    "pressed": true
+   },
+   {
+    "k": "ctl",
+    "label": "Balanced",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Merchant Republic",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Trade Crossroads",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Mining Colony",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Military Fortress",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Frontier Outpost",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Besieged Holdout",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Embattled: Creature Threat",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Theocracy",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Holy Sanctuary",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Crusader Chapter",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Mage City",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Arcane Academy",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Monster Hunters' Lodge",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Lawless Frontier",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Criminal Haven",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Safe Province Capital",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Custom",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Economy",
+    "kind": "input:range",
+    "disabled": false,
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "vt": "Economy priority: Medium, setting 50"
+   },
+   {
+    "k": "ctl",
+    "label": "Military",
+    "kind": "input:range",
+    "disabled": false,
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "vt": "Military priority: Medium, setting 50"
+   },
+   {
+    "k": "ctl",
+    "label": "Magic",
+    "kind": "input:range",
+    "disabled": false,
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "vt": "Magic priority: Medium, setting 50"
+   },
+   {
+    "k": "ctl",
+    "label": "Religion",
+    "kind": "input:range",
+    "disabled": false,
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "vt": "Religion priority: Medium, setting 50"
+   },
+   {
+    "k": "ctl",
+    "label": "Criminal",
+    "kind": "input:range",
+    "disabled": false,
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "vt": "Criminal priority: Medium, setting 50"
+   },
+   {
+    "k": "head",
+    "tag": "span",
+    "text": "Foundations"
+   },
+   {
+    "k": "ctl",
+    "label": "Settlement Name (optional)",
+    "kind": "input:text",
+    "disabled": false,
+    "value": ""
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Settlement size",
+    "kind": "fold",
+    "disabled": false,
+    "open": false
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Thorpe (5–30)",
+     "Hamlet (20–100)",
+     "Village (75–400)",
+     "Town (300–2,500)",
+     "City (2,000–15,000)",
+     "Metropolis (15,000+)",
+     "Custom…"
+    ],
+    "value": "Random"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Trade Route",
+    "kind": "fold",
+    "disabled": false,
+    "open": false
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Road",
+     "River",
+     "Port",
+     "Crossroads",
+     "Isolated",
+     "Mountain Pass"
+    ],
+    "value": "Random"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Terrain",
+    "kind": "fold",
+    "disabled": false,
+    "open": false
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Auto (from route)",
+     "Plains / Farmland",
+     "Forest / Woodland",
+     "Rolling Hills",
+     "River Valley",
+     "Coastal",
+     "Mountain",
+     "Desert / Arid"
+    ],
+    "value": "Auto (from route)"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Culture",
+    "kind": "fold",
+    "disabled": false,
+    "open": false
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Mixed",
+     "Germanic-inspired",
+     "Latin-inspired",
+     "Celtic-inspired",
+     "Arabic-inspired",
+     "Norse-inspired",
+     "Slavic-inspired",
+     "East-Asian-inspired",
+     "Mesoamerican-inspired",
+     "South-Asian-inspired",
+     "Steppe-inspired",
+     "Greek-inspired"
+    ],
+    "value": "Random"
+   },
+   {
+    "k": "ctl",
+    "label": "Generated themes",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Heroic",
+     "Grounded",
+     "Grim",
+     "Custom boundaries"
+    ],
+    "value": "Grounded"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: settlement-age",
+    "kind": "fold",
+    "disabled": false,
+    "open": false
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Newly founded",
+     "Custom years"
+    ],
+    "value": "Random"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Monster Threat",
+    "kind": "fold",
+    "disabled": false,
+    "open": false
+   },
+   {
+    "k": "ctl",
+    "label": "Regional Threat",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Safe Heartland",
+     "Active Frontier",
+     "Embattled Region"
+    ],
+    "value": "Random"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Magic Level",
+    "kind": "fold",
+    "disabled": false,
+    "open": false
+   },
+   {
+    "k": "ctl",
+    "label": "Magic in the World",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Yes. Magic exists",
+     "○ No. Historical mode"
+    ],
+    "value": "Yes. Magic exists"
+   },
+   {
+    "k": "ctl",
+    "label": "▸ FINE-TUNE: RESOURCES AND STRESS Optional",
+    "kind": "fold",
+    "disabled": false,
+    "open": false
+   },
+   {
+    "k": "head",
+    "tag": "span",
+    "text": "Institutions, services and trade"
+   },
+   {
+    "k": "ctl",
+    "label": "Clear all",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "▸ INSTITUTIONS Force or forbid",
+    "kind": "fold",
+    "disabled": false,
+    "open": false
+   },
+   {
+    "k": "ctl",
+    "label": "▸ AVAILABLE SERVICES Guarantee or forbid",
+    "kind": "fold",
+    "disabled": false,
+    "open": false
+   },
+   {
+    "k": "ctl",
+    "label": "▸ TRADE DYNAMICS Exports & imports",
+    "kind": "fold",
+    "disabled": false,
+    "open": false
+   },
+   {
+    "k": "ctl",
+    "label": "CAMPAIGN / REGION Unassigned (keep it standalone) No campaigns yet. Create one in the Library, then return here.",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Unassigned (keep it standalone)"
+    ],
+    "value": "Unassigned (keep it standalone)"
+   },
+   {
+    "k": "ctl",
+    "label": "Forge a draft",
+    "kind": "button",
+    "disabled": false
+   }
+  ],
+  "screens": 2.79,
+  "serviceRows": 0,
+  "colWidth": 1200,
+  "colLeft": 120
+ },
+ "open": {
+  "items": [
+   {
+    "k": "ctl",
+    "label": "Create, change mode",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Basic",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Advanced",
+    "kind": "button",
+    "disabled": false,
+    "pressed": true
+   },
+   {
+    "k": "head",
+    "tag": "h2",
+    "text": "Forge a settlement"
+   },
+   {
+    "k": "ctl",
+    "label": "✓ Random",
+    "kind": "button",
+    "disabled": false,
+    "pressed": true
+   },
+   {
+    "k": "ctl",
+    "label": "Balanced",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Merchant Republic",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Trade Crossroads",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Mining Colony",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Military Fortress",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Frontier Outpost",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Besieged Holdout",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Embattled: Creature Threat",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Theocracy",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Holy Sanctuary",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Crusader Chapter",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Mage City",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Arcane Academy",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Monster Hunters' Lodge",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Lawless Frontier",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Criminal Haven",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Safe Province Capital",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Custom",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Economy",
+    "kind": "input:range",
+    "disabled": false,
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "vt": "Economy priority: Medium, setting 50"
+   },
+   {
+    "k": "ctl",
+    "label": "Military",
+    "kind": "input:range",
+    "disabled": false,
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "vt": "Military priority: Medium, setting 50"
+   },
+   {
+    "k": "ctl",
+    "label": "Magic",
+    "kind": "input:range",
+    "disabled": false,
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "vt": "Magic priority: Medium, setting 50"
+   },
+   {
+    "k": "ctl",
+    "label": "Religion",
+    "kind": "input:range",
+    "disabled": false,
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "vt": "Religion priority: Medium, setting 50"
+   },
+   {
+    "k": "ctl",
+    "label": "Criminal",
+    "kind": "input:range",
+    "disabled": false,
+    "value": "50",
+    "min": "5",
+    "max": "95",
+    "vt": "Criminal priority: Medium, setting 50"
+   },
+   {
+    "k": "head",
+    "tag": "span",
+    "text": "Foundations"
+   },
+   {
+    "k": "ctl",
+    "label": "Settlement Name (optional)",
+    "kind": "input:text",
+    "disabled": false,
+    "value": ""
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Settlement size",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Thorpe (5–30)",
+     "Hamlet (20–100)",
+     "Village (75–400)",
+     "Town (300–2,500)",
+     "City (2,000–15,000)",
+     "Metropolis (15,000+)",
+     "Custom…"
+    ],
+    "value": "Random"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Trade Route",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Road",
+     "River",
+     "Port",
+     "Crossroads",
+     "Isolated",
+     "Mountain Pass"
+    ],
+    "value": "Random"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Terrain",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Auto (from route)",
+     "Plains / Farmland",
+     "Forest / Woodland",
+     "Rolling Hills",
+     "River Valley",
+     "Coastal",
+     "Mountain",
+     "Desert / Arid"
+    ],
+    "value": "Auto (from route)"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Culture",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Mixed",
+     "Germanic-inspired",
+     "Latin-inspired",
+     "Celtic-inspired",
+     "Arabic-inspired",
+     "Norse-inspired",
+     "Slavic-inspired",
+     "East-Asian-inspired",
+     "Mesoamerican-inspired",
+     "South-Asian-inspired",
+     "Steppe-inspired",
+     "Greek-inspired"
+    ],
+    "value": "Random"
+   },
+   {
+    "k": "ctl",
+    "label": "Generated themes",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Heroic",
+     "Grounded",
+     "Grim",
+     "Custom boundaries"
+    ],
+    "value": "Grounded"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: settlement-age",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Newly founded",
+     "Custom years"
+    ],
+    "value": "Random"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Monster Threat",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Regional Threat",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Random",
+     "Safe Heartland",
+     "Active Frontier",
+     "Embattled Region"
+    ],
+    "value": "Random"
+   },
+   {
+    "k": "ctl",
+    "label": "Help: Magic Level",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Magic in the World",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Yes. Magic exists",
+     "○ No. Historical mode"
+    ],
+    "value": "Yes. Magic exists"
+   },
+   {
+    "k": "ctl",
+    "label": "▾ FINE-TUNE: RESOURCES AND STRESS",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Random",
+    "kind": "button",
+    "disabled": false,
+    "pressed": true
+   },
+   {
+    "k": "ctl",
+    "label": "alpine pasture",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "camel herds",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "river clay",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "shipbuilding timber",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "date palms",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "grain fields",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "fertile floodplain",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "hunting grounds",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "managed forest",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "marshlands",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "mountain timber",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "grazing land",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "salt flats",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "foraging areas",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "ancient grove",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "ancient ruins",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "hot springs",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "magical node",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "hot springs mineral",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "defended pass",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "oasis water",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "crossroads position",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "coal deposits",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "glass sand",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "gemstone deposits",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "iron deposits",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "precious metals",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "desert salt",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "stone quarry",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "deep harbour",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "fishing grounds",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "river mills",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "river fish",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "Random",
+    "kind": "button",
+    "disabled": false,
+    "pressed": true
+   },
+   {
+    "k": "head",
+    "tag": "span",
+    "text": "Institutions, services and trade"
+   },
+   {
+    "k": "ctl",
+    "label": "Clear all",
+    "kind": "button",
+    "disabled": true
+   },
+   {
+    "k": "ctl",
+    "label": "▾ INSTITUTIONS",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Search institutions…",
+    "kind": "input:text",
+    "disabled": false,
+    "value": ""
+   },
+   {
+    "k": "ctl",
+    "label": "Force All",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Reset",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Exclude All",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Expand All",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Collapse All",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "All",
+    "kind": "button",
+    "disabled": false,
+    "pressed": true
+   },
+   {
+    "k": "ctl",
+    "label": "Forced (0)",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Excluded (0)",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Adventuring 6 allowed ▼",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Crafts 55 allowed ▼",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Criminal 22 allowed ▼",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Defense 19 allowed ▼",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Economy 80 allowed ▼",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Entertainment 16 allowed ▼",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Exotic 7 allowed ▼",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Government 20 allowed ▼",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Infrastructure 22 allowed ▼",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Magic 11 allowed ▼",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Religious 24 allowed ▼",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "▾ AVAILABLE SERVICES",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Search services…",
+    "kind": "input:text",
+    "disabled": false,
+    "value": ""
+   },
+   {
+    "k": "ctl",
+    "label": "Force All",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Reset",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Exclude All",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Expand All",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Collapse All",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "All",
+    "kind": "button",
+    "disabled": false,
+    "pressed": true
+   },
+   {
+    "k": "ctl",
+    "label": "Forced (0)",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Excluded (0)",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Academy of magic services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Access to external mill services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Access to parish church services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Advanced water infrastructure services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Adventurers' charter hall services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Airship docking (high magic) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Alchemist quarter services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Alchemist shop services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Ale house services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Almshouse services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Annual fair services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Apothecary services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Apothecary (established) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Apothecary district services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Aqueduct or water system services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Assassins' guild services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Assay office services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Auction house services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Bakers (5-15) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Bandit affiliate services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Banking district services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Banking houses services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Bardic college services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Barge and river transport company services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Barracks services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Beast trainers services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Beekeeper services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Black market services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Black market bazaar services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Blacksmith services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Blacksmiths (3-10) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Bowyer & fletcher services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Bowyers & fletchers (guild) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Brewer services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Brewery services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Brickmaker services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Brothel services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Brothel (red light district) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Burial ground services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Burial grounds and charnel house services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Butchers (3-8) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Caravanserai services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Caravaneer's post services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Carpenter services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Carpenter (part-time) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Carpenters (5-15) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Carriers' guild services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Carriers' hiring hall services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Cartographer's guild services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Cartographer's workshop services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Cathedral (10,000+ only) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Cemetery network services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Chandler services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Charcoal burner services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Charlatan fortune tellers services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Chroniclers' exchange services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Citadel services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Citizen militia services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "City administration services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "City granaries services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "City hall services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "City walls and gates services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "City-state government services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Coaching inn services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Cobbler services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Cobbler's guild services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Colosseum/arena services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Common grazing land services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Contract killer services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Cooper services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Courthouse services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Craft guilds (100-150+) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Craft guilds (30-80) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Craft guilds (5-15) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Customs house services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Daily markets services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Dairy farmer services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Democratic assembly services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Docks/port facilities services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Dragon resident services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Dream parlors (high magic) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Druid Circle services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Dungeon delving supply district services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Dwellings (1-8) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Dwellings (15-100) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Dwellings (5-25) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Dyer services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Elder Grove Council services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Enchanter's shop services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Farmland services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Fence (word of mouth) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Fighting pits services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Fishing community services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Fisher's landing services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Fishmonger services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Foundling home services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Free company hall services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Front businesses services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Fuller services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Furrier's district services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Gambling den services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Gambling district services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Gambling halls services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Garrison services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Gates (if walled) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Gladiatorial school services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Glassblower services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Glassmakers services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Golem workforce services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Graveyard services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Great cathedral services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Great library services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Guild consortium services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Guild governance services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Merchant guilds (50-100+) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Harbour master's office services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Head-of-household consensus services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Healer (divine, 1st level) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Hedge wizard services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Hired blades services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Hireling hall services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Hospital network services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Household elder services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Housing (3500+ households) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Housing (500-4000 households) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Housing (75-650 households) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Human trafficking network services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Hunter's lodge services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Informal elder consensus services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Inn (multiple) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Wayside inn services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Inns and taverns (district) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Jeweller services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Kidnapping ring services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Large prison services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Listening post services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Local fence services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Lord's reeve services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Lord's steward services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Luxury goods quarter services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Mages' district services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Mages' guild services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Major annual fairs services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Major hospital services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Major monasteries (5-10) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Maltster services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Periodic market services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Market square services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Massive prison services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Massive walls and fortifications services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Mayor and council services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Mercenary quarter services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Merchant guilds (15-40) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Merchant guilds (3-8) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Merchant oligarchy services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Merchant warehouses services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Message network (high magic) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Midwife services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Mill services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Mills (2-5) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Mine (open cast) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Mint services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Mint (official) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Monastery or friary services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Money changers services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Multiple adventurers' guilds services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Multiple court buildings services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Multiple criminal factions services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Multiple garrisons services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Multiple market squares services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Multiple monasteries services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Multiple theaters services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Noble governor services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Opera house services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Outlaw shelter services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Pack animal trader services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Palace/government complex services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Palisade services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Parish burial grounds services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Parish church services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Parish churches (10-30) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Parish churches (2-5) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Parish churches (50-100+) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Pawnbroker services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Peat cutter services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Planar embassy services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Planar traders services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Post relay station services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Potter services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Priest (resident) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Printing house services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Professional city watch services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Public bathhouse services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Red light district services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Resident smith (part-time) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "River boatyard services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "River ferry services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Rookery services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Ropemaker services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Royal seat services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Sage's quarter services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Salt works services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Sawmill services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Scroll scribe services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Shepherd collective services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Shipyard services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Slave market services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Slave market district services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Small hospital services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Small prison/stocks services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Smelter services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Smuggling network services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Smuggling operation services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Smuggling waypoint services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Specialized metalworkers services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Stable district services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Stable master services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Stable yard services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "State granary complex services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Stone quarry services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Street gang services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Subsistence farming services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Tailor services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Tailor's guild services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Tanner (established) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Tanners services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Tannery services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Taverns (5-20) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Teleportation circle services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Thatcher services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Theaters services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Thieves' guild (powerful) services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Thieves' guild chapter services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Toll bridge services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Town council services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Town crier services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Town granary services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Town hall services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Town walls services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Town watch services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Travelers' inn services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Traveling hedge wizard services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Traveling performers services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Undead labor services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Underground city services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Underground network services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Veteran's lodge services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Village elder services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Village headman services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Village musician services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Village reeve services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Village scribe services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Village watch services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Vintner services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Warden's Lodge services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Warehouse district services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Wayside shrine services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Waystation services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Weavers/Textile workers services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Weekly market services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Whisper market services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Wildfowler services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Wizard's tower services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Woodcarver services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Workhouse services, collapse",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "▾ TRADE DYNAMICS",
+    "kind": "fold",
+    "disabled": false,
+    "open": true
+   },
+   {
+    "k": "ctl",
+    "label": "Search goods…",
+    "kind": "input:text",
+    "disabled": false,
+    "value": ""
+   },
+   {
+    "k": "ctl",
+    "label": "Force All",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Reset",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Exclude All",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Expand All",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Collapse All",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "All",
+    "kind": "button",
+    "disabled": false,
+    "pressed": true
+   },
+   {
+    "k": "ctl",
+    "label": "Forced (0)",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Excluded (0)",
+    "kind": "button",
+    "disabled": false,
+    "pressed": false
+   },
+   {
+    "k": "ctl",
+    "label": "Export Goods 57 allowed ▼",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "Import Goods 57 allowed ▼",
+    "kind": "button",
+    "disabled": false
+   },
+   {
+    "k": "ctl",
+    "label": "CAMPAIGN / REGION Unassigned (keep it standalone) No campaigns yet. Create one in the Library, then return here.",
+    "kind": "select",
+    "disabled": false,
+    "choices": [
+     "Unassigned (keep it standalone)"
+    ],
+    "value": "Unassigned (keep it standalone)"
+   },
+   {
+    "k": "ctl",
+    "label": "Forge a draft",
+    "kind": "button",
+    "disabled": false
+   }
+  ],
+  "screens": 57,
+  "serviceRows": 0,
+  "colWidth": 1200,
+  "colLeft": 120
+ }
+}

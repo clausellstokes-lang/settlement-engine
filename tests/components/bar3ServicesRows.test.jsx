@@ -259,7 +259,7 @@ const KEEP_FIELD = [
   ['r2r-village-3', 'mine', null],
   ['r2s-plague_onset-village-0', 'farmland', null],
   ['r2s-famine-village-0', 'farmland', 'Scarce in the famine.'],
-  ['r2r-thorp-45', 'access_to_external_mill', SIEGE],
+  ['r2s-under_siege-thorp-1', 'access_to_external_mill', SIEGE],
   // SV8b: the record cannot tell (no chain on the water; no game on the food record): "Stopped by the siege." stands
   ['r2s-under_siege-thorp-0', 'fishing_community', SIEGE],
   ['r2s-under_siege-town-4', 'hunter_s_lodge', SIEGE], // B1(i) (CLOSE-7 BATCH; R24e (2)): re-anchored by the census family's own order: town-1 is a DESERT town with no game, whose Hunter's lodge the land now withholds (the very fault B1(i) cures); town-4 (coastal) is the family's first non-desert birth whose lodge prints the plain stop (town-0's adds "Short of game.")

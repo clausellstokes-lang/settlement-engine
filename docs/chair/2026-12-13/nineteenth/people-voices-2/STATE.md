@@ -1,0 +1,370 @@
+# PEOPLE VOICES 2: STATE
+
+Seat: PEOPLE VOICES 2, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB). Lane:
+`lane/people-voices-2-2026-12-14`, cut at the fifth join's tip `b595eb48f196594e7da9848bd68eec07cd4ecbe8` (merge 14).
+Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-PEOPLE-VOICES-2.txt` on the record at `96132528c0bf`,
+sha256 `fb9d0f30...f7d811`, matched.
+
+## THE BASE (STEP 1, 02:27 UTC on 2026-12-14)
+
+The base read by name: `git rev-parse HEAD` = `b595eb48f196594e7da9848bd68eec07cd4ecbe8`, the tip of
+`origin/lane/fifth-join-2026-12-13` at seating. npm ci exit 0. Push gates: type ratchet 167 of 167; domain strict 1113
+of 1113; lint 0 errors, 40 warnings. The voices' tests by name, 15 files (`tests/domain/voices/` its 11 files,
+`tests/data/voicesLines`, `tests/security/voicesVeil`, `tests/components/voicesShareSilent`,
+`tests/components/cardRootsOwnerOnly`): 14 green, 1 red, 205 of 206 tests. THE RED is the one PEOPLE VOICES 1 classed
+the base's own: `voicePlan.test.js`, "dp-metropolis-10: the liar speaks an office line" (a pin of a born town, held for
+the join's one signing). Not touched.
+
+## UNIT 1: THE MEASURE OF LIKES AND DISLIKES (02:34 UTC)
+
+THE SET: PEOPLE VOICES 1's own, 180 births: `generateSettlementPipeline(birthConfig({ settType, tradeRouteAccess }),
+null, { seed })`, seeds `pv-<tier>-<0..29>` for thorp, hamlet, village, town, city and metropolis, the route cycled
+road, river, port, isolated, crossroads by the seed's number. A card is a person card the plan holds and does not
+silence (4,933 cards: thorp 32, hamlet 81, village 234, town 690, city 1,588, metropolis 2,308).
+
+### (1) The six subjects: the stored field, its values, towns holding each, the door
+
+| subject | stored field (the one reader) | values over the 180 | pools keyed on |
+|---|---|---|---|
+| size | `tier` | small (thorp, hamlet, village) 90; large (town, city, metropolis) 90 | small, large |
+| land | `config.terrainType` (`factsOf().terrain`) | plains 72, coastal 36, forest 36, riverside 36 (the births never make hills, mountain or desert; a maker may) | each of the seven terrains |
+| road, river or sea | `config.tradeRouteAccess` (`factsOf().route`) | road, river, port, isolated, crossroads, 36 each (mountain_pass: a maker may) | each of the six routes |
+| how safe | the crisis families (threat, unrest), `dangerComing`, `monsterFrontier`, `lawBand`, `crimeWave`; for a like also `defence` (walls, palisade, watch, garrison or militia) | unsafe 134 (the beasts printed a threat 105, law critical or collapsed 30, crime wave 28, danger coming 10, unrest 7, threat 1); kept 33 (nothing unsafe, a defence stands, law adequate or better); neither 13 | a like: kept; a dislike: war (threat, unrest, danger coming) first, then lawless (law critical or collapsed, a crime wave), then beasts |
+| its table | `economicState.foodSecurity.foodRecord.foodSources`, the first the staple; a like never where hunger is on or the shown food band is famine or deficit | fish 46, livestock 26, grain 21, game 10; none 77 (no subject there); hungry 4 (no like there) | fish, grain, game, livestock |
+| its people's mix | `roots.js :: rootsOf`, the share who came (grown, young or as a child) | came (a share of 0.35 or more) 83; old 97 | old, came |
+
+NO NEW NEEDS WORD IS OWED. The plan decides each subject's state from the record before a line is asked, as PEOPLE
+VOICES 1's grounds do; a line's own nouns go through the one door as today (`walls`, `river`, `docks`, `fish` and the rest
+are atoms already).
+
+### (2) The table of leanings (proposed; tuning values, the owner's to sign)
+
+| temperament family | P(likes), of one who holds a place's ground | subjects it leans to (weight +2) |
+|---|---|---|
+| warm | 0.65 | its people's mix |
+| steady | 0.60 | land; table |
+| drive | 0.50 | road, river or sea; size (what the place offers) |
+| firm | 0.50 | none |
+| hot | 0.25 | size (its crowding and noise, or its smallness) |
+| wary | 0.25 | how safe |
+| no family read | 0.50 | none |
+
+| want family | subjects it leans to (weight +1) |
+|---|---|
+| standing | size |
+| trade | road, river or sea; table |
+| people | its people's mix |
+| self | land |
+
+Every subject the town holds for that side has weight 1 and the leanings add. Three keyed draws on the town's key and the
+person's id: holds (odds 0.25), side, subject. The seat's head and inner circle (rank 1 or 2 in a power of the seat) hold
+`likes` alone.
+
+### (3) THE MIX (holders of a place's ground, by side)
+
+| tier | likes | dislikes | dislikes share |
+|---|---|---|---|
+| thorp | 10 | 0 | 0 per cent (every speaker of a thorp, 32 of 32, is of the seat's circle) |
+| hamlet | 15 | 5 | 25 |
+| village | 29 | 31 | 52 |
+| town | 86 | 92 | 52 |
+| city | 176 | 215 | 55 |
+| metropolis | 241 | 312 | 56 |
+
+| prosperity | likes | dislikes | likes share |
+|---|---|---|---|
+| Prosperous | 172 | 191 | 47 |
+| Comfortable | 217 | 277 | 44 |
+| Moderate | 54 | 49 | 52 |
+| Poor | 87 | 96 | 48 |
+| Struggling | 27 | 42 | 39 |
+
+THE THORP REFUTES (g) UNDER (c), BY ANY VALUES: SENT TO THE CHAIR AS A STOP (02:35 UTC). RULED (A) BY THE CHAIR AT 02:58
+UTC: the bar stands over the quarter in a thorp; the test holds the quarter from the hamlet up and under every prosperity
+there, the thorp's row excused by name; the values stand as sent; no plan widened, nothing tuned for the thorp. The first proposal (warm .75,
+steady .70, drive and firm .50, hot and wary .30) left the hamlet at 4 of 20 (20 per cent).
+
+Subjects chosen by the holders: likes: size 133, route 118, land 116, mix 109, table 58, safety 23; dislikes: size 192,
+mix 117, route 116, land 94, table 72, safety 64.
+
+### (4) The pools: 46 pools, 5 lines each, 230 lines, 920 versions
+
+`person.{likes,dislikes}-size-{small,large}` (4); `person.{likes,dislikes}-land-{plains,hills,forest,riverside,coastal,
+mountain,desert}` (14); `person.{likes,dislikes}-route-{road,river,port,crossroads,isolated,mountain-pass}` (12);
+`person.likes-safety-kept`, `person.dislikes-safety-{war,lawless,beasts}` (4); `person.{likes,dislikes}-table-{fish,grain,
+game,livestock}` (8); `person.{likes,dislikes}-mix-{old,came}` (4).
+
+### (5) Each ground's share of all quotes planned over the set, today
+
+928 quotes: cards not of a person 674 (institution 209, power 194, tradition 148, tension 93, crisis 30); a person's 254:
+self 42, work 31, roots 28, memory 25, tie 25, want 25, ruler 16, standing 14, debt 13, economy 10, members 9, head 8,
+favour 5, stress 3. WITH THE TWO GROUNDS IN: measured at the lines' push (a ground with no line is never picked), named
+here so the order is plain.
+
+### (6) What moves
+
+No birth moves (view time, nothing stored). Moves: which ground and line a person's card speaks where it holds a place's
+ground (about one card in four may pick it), so a test that pins a person card's line id may move; the lines' count in
+`tests/data/voicesLines.test.js` (+230 lines, +46 pools); `tests/lint/stablePickIds.baseline.json` (+230 ids). Named as
+they red. NAMED FOR THE OWNER, NOT WRITTEN: the tuning register's row for the new values in `voicesTuning.js`.
+
+## UNIT 2: THE PLAN'S CHANGE (03:04 UTC)
+
+- `src/domain/voices/voicesTuning.js`: `VOICES_TUNING.place`, the values of (2) above (the owner's to sign).
+- `src/domain/voices/personGrounds.js`: `placeOf(s)` (the six subjects' states from the record, memoised), `placeGroundOf(s,
+  npc, ofSeatCircle)` (the three keyed draws: holds, side, subject), `temperFamilyOf(npc)` (the self ground's own reading,
+  lifted out unchanged); a person card's grounds gain the place's ground LAST, so a card that holds neither carries the
+  grounds it carried before. No line is in the new pools yet, so no quote moves at this commit.
+- RED FIRST: `tests/domain/voices/voicesPlaceGrounds.test.js` red at the base, 3 of 6 (no card held either ground); green
+  after, 6 of 6 (at most one, never both, about one card in four; the same person in a second birth of the same seed holds
+  the same; the seat's circle never `dislikes`; every place ground of a state the record holds; THE MIX from the hamlet up
+  and under every prosperity there, the thorp excused by name; no reader's page gains a quote).
+- THE PLANT: the circle bar taken out (`const side = false ? ...`): the circle case red ("pv-thorp-1 Dietwald Meyer, of
+  the seat's circle: person.dislikes-safety-beasts"); restored, sha256 `671bd27d...20fe572` before and after.
+- RUNS: the voices' 16 files by name, 211 of 212: the base's red alone.
+
+## UNIT 3: THE LINES OF THE PLACE (03:26 UTC)
+
+- THE TABLE: `P2-place-lines.tsv` beside this file, 225 lines in 45 pools, four versions each, written into
+  `src/data/voices/saidLines.js` by PEOPLE VOICES 1's converter (`../people-voices/convert-person-lines.mjs`), which now
+  reads both tables into its one block, and takes an optional sixth cell: atoms every version of a line needs (used here
+  for the pool's own state, `route: road` and the like on the four route pools whose lines speak of traffic, and
+  `livestock` on the two herd pools: the presumption walker's outside and resource classes). The ids banked by the door
+  (`scripts/stable-pick-ids-door.mjs --write`: +225, and re-wordings in place).
+- A READING TAKEN, NAMED (N-96 (b)): `dislikes` of safety keeps `lawless` and `beasts` and drops `war`: a war or an
+  unrest is a stress, a ground of its own, which (f) bars from the dislike. 45 pools, not 46.
+- A READING TAKEN, NAMED (N-96 (b)), BEHAVIOUR, RED FIRST: with the lines in and the page's ground pick as it stood, the
+  two grounds took 4 of 928 quotes over the set (likes 3, dislikes 1): a holder's place ground ranked among ten or more.
+  THE CHEAPER CURE: one who holds a place ground speaks on it first where no card of the page has yet spoken on that side
+  (`voicePlan.js`, the ground pick; the page's rule holds, so a page bears one of each at most). The case red at the
+  prior code ("pv-thorp-1 Dietwald Meyer: holds person.likes-route-river, fresh on the page, said 'Everything's damp.'"),
+  green after; THE PLANT (the preference matched to no ground) red; restored, sha256 `aa3f7696...0544414` equal.
+- THE STYLE LAW (the chair's message of 02:36 UTC): `styleLaw.walker` green; "a stranger" in `saidLines.js` 2 before, 0
+  after. The two lines of PEOPLE VOICES 1, re-worded in its table: `SAID.person.roots-came-posted.4` welcoming "The people
+  here made a stranger on duty feel at home." -> "The people here made a newcomer on duty feel at home.";
+  `SAID.person.self-wary.2` cautious "It's wiser not to say too much to a stranger." -> "It's wiser not to say too much to
+  someone you've only just met." No line added raises a count.
+- READ: every one of the 57 place quotes the set plans, beside its card. CUT AND RE-WORDED on that reading: "street" where
+  a hamlet may hear it (four lines to "lane"; one road line to "the place"); "No road, no trade, no choice." in an
+  isolated town that may hold roads ("Nothing passes through here, so we make do."); the false reads of the walker
+  ("hides" the verb, "salt fish", "carts roll", "furrow").
+- TESTS: `voicesPlaceGrounds.test.js` 8 cases (adds: every pool five deep, at least three admitted per temper in every
+  town that holds its state, 1,000 and more pool-towns checked; the holder speaks first). RUNS BY NAME: the voices' 16
+  files and the line guards (`stablePickIds.walker`, `presumptionClasses.walker`, `styleLaw.walker`,
+  `voicesLinesImporters`, `voicesOnlyInTheSlot`): 293 of 294, the base's red alone; the card's surfaces (`CardVoice`,
+  `cardVoiceSites`, `cardVoiceSession`, `cardVoiceSessionPlan`, `voicesFollowRiteEdit`, `pdf/cardVoicePdf`,
+  `pdf/cardVoicePdfSample`, `ui/peopleRollProves`): 44 of 45, the red PEOPLE VOICES 1 classed the base's own ("the live
+  card reads the store's town").
+
+### (5) THE SHARES, WITH THE TWO GROUNDS IN (the same 180 births, 928 quotes; the cards not a person's do not move)
+
+| ground | today | with |
+|---|---|---|
+| self | 42 | 30 |
+| work | 31 | 21 |
+| roots | 28 | 22 |
+| tie | 25 | 22 |
+| want | 25 | 21 |
+| memory | 25 | 17 |
+| ruler | 16 | 12 |
+| standing | 14 | 12 |
+| debt | 13 | 12 |
+| economy | 10 | 6 |
+| members | 9 | 9 |
+| head | 8 | 6 |
+| favour | 5 | 4 |
+| stress | 3 | 3 |
+| likes | 0 | 28 |
+| dislikes | 0 | 29 |
+
+57 of the 254 person quotes (22 per cent; 6 per cent of all 928), drawn from 27 of the 45 pools.
+
+## UNIT 4: THE BONDS AND THE CARD'S LINE (03:41 UTC)
+
+- `src/domain/voices/bonds.js`, THE BONDS' ONE DOOR. ITS FACE, for RUMORS 1 and every reader: `bondsOf(settlement)` ->
+  Map of person id -> `{ present, past }`, only those who hold a bond; each `{ kind, other }`, present kinds `wed`,
+  `courting`, past kinds `former`, `late`; `other` the other's id on the roster, or null (a late spouse is never on it).
+  `bondLineOf(settlement, npc)` the card's line or null; `secretIsOfHeart(npc)`; `BONDS_TUNING` (the owner's to sign).
+  Keyed on the town's key over facts fixed at birth (id, name, stored age band, stored gender, stored secret, stored
+  ties); nothing stored; no birth moves (the test holds the record byte for byte through every read).
+- THE BOUNDS, all held over the test's 48 births: both grown (the age band's lower year 16 or more); no family name in
+  common; NO STORED `family` TIE between them (the births do make such ties: a measure of this seat; PEOPLE VOICES 1's
+  "no birth makes a tie of family" no longer holds at this tree); a present pair holds no rival or enemy tie; a former
+  pair may; two bonds of one person are with two people; one whose stored secret speaks of the heart or the family holds
+  none (`HEART_SECRET`, read wide: a spouse, a lover, a child, a parent, a sibling, a family, an heir, a foundling).
+- `roots.js`: `familyNameOf` exported (its one reading of a family's name, unchanged).
+- THE CARD'S LINE (`CardVoice.jsx :: CardRoots`, under the roots line, `data-testid="card-bond"`): the same audience gate
+  and the same lazy module (`voicePlan.js` re-exports `bondLineOf` at its end), so the live card and its proving twin
+  carry it with no change to either site. Wordings: "Married to Tobin." / "Married." / "Courting Mara." / "Courting." /
+  "Widowed." / "Formerly married to Hale." / "Formerly married."; with a present bond, a late one reads "Widowed once."
+  and an unnamed former one "Divorced once.". NAMED, NOT BUILT: the line on a reader's page and in the printed dossier.
+- RED FIRST: `tests/domain/voices/voicesBonds.test.js` red at `14b229e6` in a scratch worktree (no door), green after, 5
+  of 5. THE PLANT: the other's half of a present pair not written; "the other agrees" red; restored, sha256
+  `8b2a762f...28c838` equal. `tests/components/cardBondOwnerOnly.test.jsx`: the owner's page prints the line, none for
+  one who holds no bond; a reader's page and no provider print none, for every person. RUNS: those two, the roots' own,
+  `CardVoice`, `cardVoiceSites`, `voicesLinesImporters`, `security/voicesVeil`, `voicesShareSilent`,
+  `ui/peopleRollProves`: 53 of 54, the base's red alone.
+
+### THE BONDS OVER THE 180 BIRTHS
+
+| tier | people | any bond | wed (named) | courting (named) | former (named) | late | both present and past | named pairs a town |
+|---|---|---|---|---|---|---|---|---|
+| thorp | 41 | 5 | 2 (0) | 1 (0) | 3 (0) | 0 | 1 | 0 |
+| hamlet | 88 | 18 | 10 (4) | 2 (2) | 4 (0) | 4 | 2 | 0.1 |
+| village | 237 | 48 | 25 (14) | 12 (8) | 10 (6) | 9 | 8 | 0.5 |
+| town | 708 | 189 | 103 (62) | 42 (28) | 26 (16) | 28 | 10 | 1.8 |
+| city | 1,673 | 422 | 227 (148) | 76 (54) | 91 (54) | 59 | 31 | 4.3 |
+| metropolis | 2,473 | 644 | 381 (270) | 110 (72) | 107 (72) | 87 | 41 | 6.9 |
+
+Named pairs of one gender: 34 of 405 (8 per cent). The age table (`BONDS_TUNING.bands`, by the age band's lower year):
+to 24, present 0.14 (courting 0.7), past 0.01; 25 to 39, 0.18 (0.2), 0.05 (late 0.25); 40 to 54, 0.17 (0.06), 0.09
+(0.45); 55 and over, 0.12 (0.03), 0.15 (0.75); named 0.5; one gender 0.1.
+
+## UNIT 5: THE HEARTH (03:50 UTC)
+
+- `personGrounds.js :: hearthGroundOf`: one who holds a bond, or kin on the roster (one of the same family name as the
+  roots read a family; neither's secret of the heart or the family; neither's roots withheld), may hold the hearth, on a
+  keyed draw (`VOICES_TUNING.hearth.odds` 0.3 of those, about one card in eight of all); which of theirs, keyed: the
+  present bond (`wed`, `wed-named` where the spouse is of the roster and a keyed draw under `wedNamed` 0.6, `courting`),
+  the past (`former`, `late`), or one kin. The ground's tie is the bond's pair or the kin's, so one side speaks of it on a
+  page (the plan's own tie rule).
+- A READING TAKEN, NAMED (N-96 (b)), BEHAVIOUR: ranked among a card's grounds, the hearth spoke 1 time in the test's 48
+  births. `voicePlan.js`: where the hearth is fresh on the page and no place ground is, its holder speaks of it first on a
+  keyed draw (`hearth.first`, 0.5): rarer than the place's grounds, by the owner's "more rare".
+- THE LINES: `P2-hearth-lines.tsv` beside this file, 30 lines in 6 pools (`person.hearth-{wed,wed-named,courting,former,
+  late,kin}`), through the same converter (it reads the three tables). No word presumes a gender ("the one I married",
+  "they"). Of a former spouse: fond (welcoming), dry (transactional), guarded (cautious), curt (dismissive); never a slur
+  or an accusation. Read: every hearth quote of the 180 births beside its card (16).
+- RED FIRST: the two hearth cases of `voicesBonds.test.js` red before the code (no card held the hearth), green after, 7 of
+  7. THE PLANT: the hearth's odds not drawn; "about one card in eight" red (712 of 1,311 cards held it); restored,
+  sha256 `36f0c32e...f2a3d` equal. RUNS BY NAME: the voices' 17 files, both card lines, the line guards: all green but the
+  base's red (the data test's count moved by the hearth's rows, below).
+
+### THE SHARES WITH THE THREE GROUNDS IN (the same 180 births, 928 quotes)
+
+| ground | today | with the place | with the place and the hearth |
+|---|---|---|---|
+| likes / dislikes | 0 / 0 | 28 / 29 | 28 / 29 |
+| hearth | 0 | 0 | 16 |
+| self | 42 | 30 | 24 |
+| roots | 28 | 22 | 22 |
+| tie | 25 | 22 | 21 |
+| work | 31 | 21 | 20 |
+| memory / want | 25 / 25 | 17 / 21 | 17 / 17 |
+| standing / debt / ruler | 14 / 13 / 16 | 12 / 12 / 12 | 12 / 12 / 11 |
+| members / head / economy / favour / stress | 9 / 8 / 10 / 5 / 3 | 9 / 6 / 6 / 4 / 3 | 8 / 6 / 5 / 4 / 2 |
+
+The hearth's 16: kin 8, wed 3, courting 2, late 2, wed by name 1.
+
+### THE SAMENESS FIGURE (the owner's question of 2026-12-14)
+
+Five towns of a tier, made as a person makes them (`birthConfig({ settType })`, seeds `same-<tier>-<0..4>`), every
+quote of the owner's page; at the base `b595eb48` and at this tip:
+
+| tier | quotes | distinct | lines met twice or more | of them a person's |
+|---|---|---|---|---|
+| village, base / tip | 17 / 17 | 17 / 17 | 0 / 0 | 0 / 0 |
+| town, base / tip | 35 / 35 | 34 / 34 | 1 / 1 | 0 / 0 |
+| city, base / tip | 37 / 37 | 37 / 37 | 0 / 0 | 0 / 0 |
+
+The person quotes' words part between base and tip (their texts' digests differ), but no line is met twice either way:
+by the line, the five towns are not the same; the sameness the owner meets is of the form, which the web of people cures
+and the pools' depth does not (N-108 point 3).
+
+### A FINDING, NAMED, NOT BUILT (not of this brief)
+
+PEOPLE VOICES 1's `SAID.person.standing-high.3`, its cautious version "A strong {power} draws envy as well as respect.",
+prints "A strong the Town Council draws envy as well as respect." where the power's name carries its article (met in
+`same-town-*`; it stands so at the base). The cure is one re-wording in `P1-person-lines.tsv`; the chair's to order.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/data/voicesLines.test.js` | 563 lines in 101 pools | 818 in 152 (`+ 225 + 30`, `+ 45 + 6`) | the rows this seat adds: the place's 225, the hearth's 30 |
+| `tests/lint/stablePickIds.baseline.json` | | 255 ids added by the door; 2 of PEOPLE VOICES 1's re-worded in place | the same rows; the style law's two lines |
+
+## FOR THE OWNER'S SIGNING
+
+- `bonds.js :: BONDS_TUNING` (above): the bonds' odds by age, the named share, the one-gender share. Its register row NAMED, not written.
+- `voicesTuning.js :: VOICES_TUNING.hearth`: odds 0.3 of those who hold a bond or kin, `wedNamed` 0.6, `first` 0.5.
+- `voicesTuning.js :: VOICES_TUNING.place`: the odds (0.25), the lean by temperament, the subjects' leanings, the mix's
+  share (0.35). Its row in the tuning register NAMED, not written.
+- In the smallest settlements nobody speaks ill of the place, because the only people who speak are its head and those
+  right under them (the chair's ruling of 02:58 UTC).
+- NEW VISIBLE LINES on the owner's page alone: the 225 of `P2-place-lines.tsv`; the 30 of `P2-hearth-lines.tsv`; the bond's line of a card; the two re-worded of PEOPLE VOICES 1.
+
+## UNIT 6: THE CLOSE (03:55 UTC)
+
+`LINES.md` beside this file, FOR THE OWNER: every line of the place and the hearth by subject, side and disposition (255
+lines, written from the two tables); the bond's line and its wordings; the two re-worded lines old beside new; twelve
+sample cards of three towns (pv-town-6, pv-town-8, pv-town-12, each a like and a dislike on one page, and one card more
+that carries a bond's line); six more that carry a bond's line, two hearth quotes and one person who holds a spouse and a
+former spouse among them; the thorp's plain line.
+
+## FOR THE JOINER
+
+- The lane is cut at `b595eb48` (the fifth join's tip after merge 14) and merges once, whole. Files it touches beyond its
+  own docs: `src/domain/voices/{personGrounds,voicePlan,voicesTuning,roots,bonds}.js` (`bonds.js` new),
+  `src/data/voices/saidLines.js` (the converter's block, from its marker to the end: re-run the converter after a merge
+  rather than hand-merging that block), `src/components/primitives/CardVoice.jsx` (`CardRoots` alone),
+  `tests/data/voicesLines.test.js` (its counts), `tests/lint/stablePickIds.baseline.json` (re-bank by the door after a
+  merge: `node scripts/stable-pick-ids-door.mjs --write`), the new tests `tests/domain/voices/voicesPlaceGrounds.test.js`,
+  `tests/domain/voices/voicesBonds.test.js`, `tests/components/cardBondOwnerOnly.test.jsx`, and PEOPLE VOICES 1's
+  `P1-person-lines.tsv` (two lines) and `convert-person-lines.mjs` (reads three tables, a sixth cell of needs).
+- THE BASE'S TWO REDS stand unchanged: `voicePlan.test.js` dp-metropolis-10's liar; `ui/peopleRollProves` "the live card
+  reads the store's town". No other red of the files run by name.
+- Quotes of a person's card move (by design: the place, the hearth, the preference). No birth moves.
+
+## FOR RUMORS 1: THE BONDS' ONE DOOR
+
+`import { bondsOf } from 'src/domain/voices/bonds.js'`. `bondsOf(settlement)` is a `Map` of person id to `{ present,
+past }`, only for those who hold a bond (a missing id holds none); each is null or `{ kind, other }`: present `wed` or
+`courting` (open, so true talk of it may be told), past `former` or `late`; `other` is the other's id on the roster or null
+(never for `late`). Memoised on the record; pure; the other agrees (a named bond is on both ids). One whose stored secret is
+of the heart or the family holds none: their secret stays a secret. A former pair may hold a cold tie; a present pair holds
+no rival or enemy tie. The kin the hearth reads is one of the same family name (`roots.js :: familyNameOf`), the family the
+roots read.
+
+## NAMED, NOT BUILT (the release bar)
+
+- The bond's line on a reader's page and in the printed dossier (N-108 point 1 (b)).
+- The tuning register's rows for `VOICES_TUNING.place`, `VOICES_TUNING.hearth` and `BONDS_TUNING`: the owner's.
+- PEOPLE VOICES 1's `SAID.person.standing-high.3`, cautious: "A strong the Town Council ..." (above): one re-wording.
+- The land pools of hills, mountain and desert and the route pool of the mountain pass were read against their facts, not
+  against three born towns: the births of the set never make those (a maker may choose them). The depth test reaches them
+  only where a town holds them.
+- The cautious kin line "I keep an eye on {other}; family does." fell three times in the hearth's eight kin quotes over
+  the set: a pool deeper than five would spread it.
+
+## RESUME PLAN
+
+THE BRIEF IS BUILT WHOLE: units 1 to 6. ONE UNIT NOT BUILT, CLOSED BEFORE AT THE SEAT'S LINE (about 340,000 by its own
+estimate): THE CHAIR'S ENTRY OF 03:43 UTC, POINT 1 (c) (sent at 03:35 UTC; read on the record at 03:57 UTC, after the
+lines were built): "EVERY NEW LINE ... NAMES WHAT IS THE TOWN'S OWN wherever its ground holds it: a person by the one name
+door, a house by its door, a good, a feature the record holds". AS BUILT: the hearth's named pools name the person
+(`{other}`); the table's pools name the good (fish, grain, game, the herds); the land and route pools name the kind of
+place (the sea, the hills, the road, the pass) and no house, good or feature of the record; the size, safety and mix pools
+name nothing of the town's own. THE UNIT: per pool, where the record holds a thing to name (a house of the town by its
+door, the town's export or first good, a feature of the record), re-word or add lines with a slot the plan fills from the
+record, a line refused where the slot cannot fill (`filled()` already refuses), each pool keeping five lines and three
+admitted per temper; through the tables and the converter; words, so no red first (N-96 (c)). A successor, if one is
+seated: (1) read the chair's entries newer than N-108 that name this lane; (2) strike or re-word any line the owner strikes, in `P2-place-lines.tsv`, `P2-hearth-lines.tsv` (or
+PEOPLE VOICES 1's table), then `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`, then
+`node scripts/stable-pick-ids-door.mjs --write`, and move the counts in `tests/data/voicesLines.test.js` by the rows cut;
+a pool must keep five lines and three admitted per temper (`voicesPlaceGrounds.test.js` holds it); (3) run by name: the
+voices' 13 files under `tests/domain/voices/`, `tests/data/voicesLines`, `tests/security/voicesVeil`,
+`tests/components/{voicesShareSilent,cardRootsOwnerOnly,cardBondOwnerOnly,voicesOnlyInTheSlot,CardVoice,cardVoiceSites}`,
+`tests/lint/{stablePickIds.walker,presumptionClasses.walker,styleLaw.walker,voicesLinesImporters}`,
+`tests/ui/peopleRollProves`. The base's figures stand here (N-96 point 1 (d)).
+
+## LOG
+
+- 02:28 UTC this STATE, the base.
+- 02:35 UTC unit 1, the measure; the thorp's STOP sent.
+- 03:04 UTC `ac1f9dac` unit 2, the plan's change, red first with one plant.
+- 03:27 UTC unit 3, the lines of the place, and the holder's preference, red first with one plant.
+- 03:41 UTC unit 4, the bonds and the card's line, red first with one plant.
+- 03:51 UTC unit 5, the hearth, red first with one plant; the sameness figure.
+- 03:56 UTC unit 6, the close: LINES.md, this STATE whole.
+- 03:58 UTC the chair's entry of 03:43 UTC, point 1 (c), read on the record: named in the RESUME PLAN as the unit not built.

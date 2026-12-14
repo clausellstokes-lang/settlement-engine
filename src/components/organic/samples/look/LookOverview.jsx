@@ -1,5 +1,5 @@
 import { LookPage, SampleSheet, SampleNote, Forms, SheetHead, SectionHead, Entry, ClerksWord, CommaLine,
-  IndexTabs, Verb, LookRule , SituationRegister, Quotation} from './LookPrimitives.jsx';
+  IndexTabs, Verb, LookRule , SituationRegister, Quotation, labelWords} from './LookPrimitives.jsx';
 import { TOWNS, nodeOf, ownRuns, runsOf, wordsOf, hasFlag } from './townWords.js';
 import { landing } from '../../../../copy/landing.js';
 
@@ -86,7 +86,7 @@ function tensionItems(body) {
 function Head({ o, order }) {
   const kind = <span className="lk-cap">{o.kind}</span>;
   const [pop, ...rest] = o.facts;
-  const gov = <><span className="lk-head__label">{o.governedBy}</span>{o.government}</>;
+  const gov = <><span className="lk-head__label">{labelWords(o.governedBy)}</span>{o.government}</>;
   const parts = { kind, population: pop, government: gov, rest: rest.map((f) => <span className="lk-cap">{f}</span>) };
   const lines = (
     <>
