@@ -1,0 +1,20 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicSystems.css: THE SYSTEMS GROUP'S THREE TABS IN THE NEW LOOK (LOOK SYSTEMS 1,
+   the twentieth chair, 2026-12-14): the Outlook (tabs/ViabilityTab.jsx), Defense and
+   Magic, rebuilt in place and drawn with the kit (organicDevices.css). The rules here are
+   these surfaces' own, beside the six rebuilt tabs' sheets; the kit's shared sheet is
+   not changed. No colour, size or face of its own: the kit's inks and five sizes alone.
+   NOT EAGER: imported by the tabs themselves, inside their lazy chunks.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── The Outlook ───────────────────────────────────────────────────────────── */
+.lk-outlook-verdict { padding: 0.2rem 0 1.1rem; max-width: var(--lk-measure); }
+.lk-outlook-verdict > p + p { margin-top: 0.5rem; }
+.lk-outlook-verdict__word .lk-rating__word { font-size: var(--lk-t2); line-height: 1.2; }
+.lk-outlook-desk { max-width: var(--lk-measure); }
+.lk-outlook-line { padding: 1.5rem 0; color: var(--_ink-secondary); }
+.lk-outlook-fixes { margin-top: 0.35rem; }
+.lk-outlook-fix { display: flex; gap: 0.4rem; }
+.lk-outlook-fix__mark { flex-shrink: 0; color: var(--_ink-secondary); }
+.lk-outlook-staff { padding: 0.2rem 0; }
+.lk-outlook-staff > span, .lk-outlook-staff > strong { margin-right: 0.35rem; }
