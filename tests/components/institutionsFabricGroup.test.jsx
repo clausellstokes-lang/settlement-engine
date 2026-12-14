@@ -66,7 +66,8 @@ describe('X-46 car 3 — the fabric of the place, its own group at the foot of t
   it('prints no fabric group for a roster with no fabric rows', () => {
     const housesOnly = { ...village, institutions: village.institutions.filter((i) => !isFabricInstitution(i)) };
     const { container } = render(<InstitutionsTab settlement={housesOnly} />);
-    expect(container.querySelector('[data-testid="institutions-stack"]')).toBeTruthy();
-    expect(container.querySelector('[data-testid="institutions-fabric"]')).toBeNull();
+    // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's houses, and no group label (the fabric's head) on the page
+    expect(container.querySelectorAll('[data-testid="institution-card"]').length).toBeGreaterThan(0);
+    expect(container.querySelector('h3.lk-group')).toBeNull();
   });
 });

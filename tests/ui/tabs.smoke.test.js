@@ -32,6 +32,7 @@ import { ViabilityTab }     from '../../src/components/new/tabs/ViabilityTab.jsx
 import InstitutionsTab, { institutionsWithServices } from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import DMCompassTab         from '../../src/components/new/tabs/DMCompassTab.jsx';
 import { staffValidationRows } from '../../src/domain/display/validationOnPage.js';
+import { entityAnchor } from '../../src/domain/dossier/entityLinks.js';
 
 const e = React.createElement;
 const SEED = 'smoke-test-seed-2026-05';
@@ -186,18 +187,20 @@ describe('InstitutionsTab shape (owner addendum T1-14, inverted by X-35 on 2026-
     expect(cards.length).toBe(houses.length);
     const withRows = houses.findIndex((h) => h.services.length > 0);
     expect(withRows, 'no house in the fixture provides a service row').toBeGreaterThanOrEqual(0);
-    const doors = cards[withRows].querySelectorAll('[data-testid="institution-service"]');
+    // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's entry by its house's own address; a door is the roll's name wrapper
+    const card = [...cards].find((c) => c.id === entityAnchor('institution', houses[withRows].inst));
+    const doors = card.querySelectorAll('[data-testid="institution-services"] .lk-houses-name');
     expect(doors.length).toBe(houses[withRows].services.length);
     // Each door sits under the house its row's own `institution` field names.
     for (const svc of houses[withRows].services) expect(svc.institution).toBe(houses[withRows].inst.name);
     // What the house is comes first: a generated house carries the catalogue's own line.
-    const desc = cards[withRows].querySelector('[data-testid="institution-desc"]');
+    const desc = card.querySelector('[data-testid="institution-desc"]');
     expect(desc, 'the house leads with no description').toBeTruthy();
     expect(desc.textContent.length).toBeGreaterThan(10);
-    expect(desc.compareDocumentPosition(cards[withRows].querySelector('[data-testid="institution-services"]')) & 4).toBeTruthy();
+    expect(desc.compareDocumentPosition(card.querySelector('[data-testid="institution-services"]')) & 4).toBeTruthy();
     // X-38/X-42: the legend row is gone; the page's ? pill carries the badge key.
     expect(container.textContent).not.toContain('= Historically required'); // anchored: the pill that replaced the legend is asserted present one line below
-    expect(container.querySelector('[data-testid="institutions-header"] [data-testid="info-pill"]')).toBeTruthy();
+    expect(container.querySelector('.lk-houses-head .lk-pill')).toBeTruthy(); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the kit's pill on the roll's head
   });
 
   test('a house with no service row still appears, with its description line', () => {
