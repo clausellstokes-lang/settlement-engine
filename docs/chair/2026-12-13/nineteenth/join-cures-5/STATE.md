@@ -846,7 +846,7 @@ THE BASE (COMMON point 16 (d)): the joiner's figures for `becc57644ed6` (FIFTH J
 | unit | what | state | commit |
 |---|---|---|---|
 | 1 | ONE MERGE OF THE JOIN: `lane/fifth-join-2026-12-13` read by name at `becc57644ed6e3ec8a98a6e21ae3eac06669c66b` (merge 45 in it). The join already held this lane (merge 44; the merge base is this lane's tip), so the merge is made with a commit of its own (`--no-ff`) and the merged tree equals the join's tree file for file (`git diff` against it empty): the packets' rows are the joined tree's. By name after it: the edge guard (`tests/architecture/engineCoreLazyEdge.test.js`) and the guard of the app's own voice (`tests/lint/appVoice.walker.test.js`) green, 7 of 7. The tree being the join's own, its proof under `tests/security` is the joiner's (233 files, the join's own two reds alone, N-144 point 1 (a)) and is not run again here | BUILT | `615730c13d` |
-| 2 | THE TWO NAMED POINTS (N-143 point 4 (c)): the roster's and the owner's panel's fronts; the mutation manifest's one entry | OPEN | |
+| 2 | THE TWO NAMED POINTS (N-143 point 4 (c)). (a) THE CAUSE: `powerView.js :: rosterShownOf` and `panelShownOf`'s fronts sorted by the stored label (`institutionHouseLabel`) while the register prints each house through the door (`InstitutionLink` at `PowerRegister.jsx:190`; `institutionHouseLabelShownIn` at :311). THE CURE: both take the record the page is handed and sort by `institutionHouseLabelShownIn` (one helper, `houseNameShownOf`, which the houses behind a power now share); `PowerRegister.jsx` hands `settlement` to the roster (:179), to the ladder's read of the roster (:333, so the ladder still follows the roster as the page shows it) and to the panel (:272); the seam's import leaves `powerView.js`. RED FIRST: a new describe at the end of `tests/ui/powerRegisterProves.test.jsx`, (l) THE PRINTED NAME SORTS, two cases on a town of the Arabic-inspired culture (the door prints "Grove Circle" for the Druid Circle, "Foreign merchants' hall" for the International trade center, so the stored labels and the printed names sort the two the other way round): at the merged base 2 red; after, 2 green. ONE PLANT, the record withheld from both sort keys: 2 red; taken out, `powerView.js`'s sha256 equal (`fbb84fe0ee37`). The whole file after: 20 of 22, the 2 red the base's (unit 3). (b) THE MANIFEST'S ENTRY `names-rows-callers-scan-plant-executed-2026-12-14`: RE-AIMED. `powerView.js` now reads the door at every sort key, so its NAMED row in `houseNameCallers.scan.test.js` left the list (the file classes as one that reads the door); the plant is now the NAMED row of `institutionsView.js` (imports the seam, does not read the door), EXECUTED: taken out, the scan reds, unclassed 0 to 1; restored, sha256 equal. HOLDERS by name: the edge guard green, no edge added; `houseNameCallers.scan` 9 of 9 (its old `rumorWords.js` red is cured on the join); `houseNamesProvingBatch` green; `mutationCoverageManifest` 1 red, TOTALITY, 8 files under `tests/security` all brought by merge 45 (the veil's lane's; not named by the joiner's STATE; SENT TO THE CHAIR at 16:15 UTC as a surprise, not cured here) | BUILT | this commit |
 | 3 | THE JOIN'S REDS LEFT AT MERGE 45: `powerRegisterProves` 2, `sectionSearch` 2 | OPEN | |
 
 SIGNED BY THE SEAT (N-96), JOIN CURES 11:
@@ -854,6 +854,19 @@ SIGNED BY THE SEAT (N-96), JOIN CURES 11:
 | file | old | new | cause |
 |---|---|---|---|
 | the choice (COMMON point 16 (b)) | | the merge of a join that already holds the lane made as a merge commit (`--no-ff`), not a fast-forward | the lane keeps its own record of each merge, as its predecessors' merges did |
+| `tests/domain/display/houseNameCallers.scan.test.js` (NAMED) | the row of `src/components/organic/proving/powerView.js` ("the seam is the sort key of the roster and of the fronts ...") | no row; a comment under the look's two views says why | unit 2: the file reads the door at every sort key and no longer imports the seam's own module; its reason would be false |
+| `scripts/mutation-coverage-manifest.json` (`names-rows-callers-scan-plant-executed-2026-12-14`) | the plant is `powerView.js`'s NAMED row | the plant is `institutionsView.js`'s NAMED row, executed (0 to 1 unclassed) | N-143 point 4 (c): the old plant no longer reddens |
+| the choice (COMMON point 16 (b)) | | the red-first cases placed in `powerRegisterProves.test.jsx` as (l), pure calls of the view on hand-built inputs, not a new file | the guard the view's own head names; no new file's rows |
+
+FOR THE JOINER, JOIN CURES 11:
+
+| unit | file | what a merge must keep |
+|---|---|---|
+| 2 | `src/components/organic/proving/powerView.js` | `rosterShownOf(roster, record)`, `panelShownOf(view, record)`, the helper `houseNameShownOf`, and no import of `institutionDisplayName.js` |
+| 2 | `src/components/organic/proving/PowerRegister.jsx` | `settlement` handed at :179, :272 and :333 |
+| 2 | `tests/ui/powerRegisterProves.test.jsx` | the import of line 66 and the last describe, (l) |
+| 2 | `tests/domain/display/houseNameCallers.scan.test.js` | no row for `powerView.js`; the comment under the look's two views |
+| 2 | `scripts/mutation-coverage-manifest.json` | the entry's re-aimed text |
 
 ## RESUME PLAN (JOIN CURES 11; a successor ON ANOTHER ACCOUNT starts here alone)
 
@@ -861,5 +874,11 @@ SIGNED BY THE SEAT (N-96), JOIN CURES 11:
    check `git rev-parse HEAD` against it. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the record
    (`lane/chair-2026-11-08`), your own start file there, the chair's entries in `CHAIR-HANDOFF-TWENTIETH.md` newer than
    T-1 that name this seat or lane, then this section.
-2. BUILT: unit 1 (`615730c13d`, the merge of the join at `becc57644ed6`; the tree is the join's).
-3. OPEN, in order: unit 2, then unit 3, as the start file words them; then the close.
+2. BUILT: unit 1 (`615730c13d`, the merge of the join at `becc57644ed6`; the tree is the join's); unit 2 (the commit that
+   carries this line: the roster, the ladder and the fronts sort by the printed name; the manifest's plant re-aimed).
+3. OPEN, in order: unit 3, as the start file words it (`powerRegisterProves` 2: (j) THE TWO STATES on the corpus' town
+   births and THE PATTERN'S GUARD on the corpus' town births, red at the base and after unit 2; `sectionSearch` 2: cure (c)
+   and cures (f) and (j), Institutions, each looking for the button "Excluded (1)" after a row is pressed twice, where the
+   panel draws "Excluded (0)"); each classed first by the merge that brought it (a bisect over the join's first parents);
+   then the close.
+4. NOT THIS LANE'S, SENT: `mutationCoverageManifest` TOTALITY, 8 veil files of merge 45 (the chair's to route).

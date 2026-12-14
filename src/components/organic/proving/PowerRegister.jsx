@@ -176,7 +176,7 @@ function TheFactions({ settlement, roster, reader, audience, rowRefs }) {
   return (
     <div className="lk-power-roster">
       <SectionFold head={`The Powers (${roster.length})${reader && roster.some(shareKnown) ? PRINTED_FIGURE_WORDS.powersTitleTail : ''}`}>
-        {rosterShownOf(roster).map(({ row, at: i }) => {
+        {rosterShownOf(roster, settlement).map(({ row, at: i }) => {
           const r = shareKnown(row) ? row : { ...row, power: '' }; const f = r.faction || {};
           const members = membersByRank(settlement?.npcs || [], r.name);
           const memberCount = members.length;
@@ -269,7 +269,7 @@ function Face({ face }) {
   return <EntityLink id={entityIdFor('npc', face, face.name)} type="npc" fallback={face.name} style={LOOK_LINK_STYLE} />;
 }
 function WhoRunsThisTown({ settlement }) {
-  const view = panelShownOf(dmPowerViewOf(settlement));
+  const view = panelShownOf(dmPowerViewOf(settlement), settlement);
   if (!view) return null;
   return (
     <div className="lk-power-dm">
@@ -330,7 +330,7 @@ function WhoRunsThisTown({ settlement }) {
 /** PowerTab's ladder: per power its name, its churn word, its desk line, and its rungs as a schedule. */
 function TheLadder({ settlement, factions, roster, publicDossier, playerView }) {
   if (!hasLadder(settlement)) return null;
-  const rows = ladderShownOf(powerLadderRowsOf(settlement, factions), rosterShownOf(roster));
+  const rows = ladderShownOf(powerLadderRowsOf(settlement, factions), rosterShownOf(roster, settlement));
   if (!rows.length) return null;
   const columns = [{ key: 'rank', label: '' }, { key: 'name', label: '' }, { key: 'measure', label: '' }];
   return (

@@ -50,9 +50,9 @@ const NAMED = Object.freeze({
   'src/pdf/sections/EconomicsTrade.jsx': 'prints no house\'s name: its two `chainHousesOf` calls hand an empty roster, so they name no house, and its seam reads a custom chain\'s flow of goods',
   // NAMES ROWS BUILD 7, unit 3 (the meeting with the join, merge 24; signed by the chair in START-NAMES-ROWS-BUILD-7 point 3
   // for a file that prints no house's name): the new look's two views that only ORDER. Their pages print through the door
-  // (held by `tests/components/houseNamesProvingBatch.test.jsx`).
+  // (held by `tests/components/houseNamesProvingBatch.test.jsx`). JOIN CURES 11, unit 2: `powerView.js` left this list; every
+  // sort key of it reads the door, as its register prints (held by `tests/ui/powerRegisterProves.test.jsx` (l)).
   'src/components/organic/proving/institutionsView.js': 'prints no house\'s name: the seam is the sort key of a house\'s services (A to Z); the roll prints each service through the door',
-  'src/components/organic/proving/powerView.js': 'prints no house\'s name: the seam is the sort key of the roster and of the fronts, the door the sort key of the houses behind a power; the register prints each house through the door or `InstitutionLink`',
 });
 
 /** The print sites not yet moved to the door; this list only shrinks. */

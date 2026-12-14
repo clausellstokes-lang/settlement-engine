@@ -63,6 +63,7 @@ import { dmPowerViewOf } from '../../src/domain/people/patronage.js';
 import { orderByName } from '../../src/design/organic/lookOrder.js';
 import PowerTab from '../../src/components/new/tabs/PowerTab.jsx';
 import PowerRegister from '../../src/components/organic/proving/PowerRegister.jsx';
+import { rosterShownOf, ladderShownOf, panelShownOf } from '../../src/components/organic/proving/powerView.js';
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
 import {
@@ -1058,5 +1059,28 @@ describe('(k) THE CONTROLS\' NAMES: each fold\'s words name its power; the jump 
     expect(now['look-city / owner'].toggles, 'NON-VACUITY: the city\'s cards and rows fold').toBeGreaterThan(3);
     expect(now['look-city / owner'].jumps, 'NON-VACUITY: the city\'s powers jump').toBeGreaterThan(1);
     expect(Object.entries(now).flatMap(([at, r]) => r.misses.map((m) => `${at}: ${m}`))).toEqual([]);
+  });
+});
+
+/**
+ * (l) THE PRINTED NAME SORTS (JOIN CURES 11, unit 2; N-143 point 4 (c)): the roster and the owner's panel's fronts print each
+ * house through the door (InstitutionLink; `institutionHouseLabelShownIn`), so each sorts by the name it prints, as the
+ * houses behind a power do since JOIN CURES 10's unit 2. A town of the Arabic-inspired culture, where the door prints
+ * "Grove Circle" for the Druid Circle and "Foreign merchants' hall" for the International trade center: the stored labels
+ * and the printed names sort the two the other way round. The ladder's powers follow the roster as it stands on the page.
+ */
+describe('(l) THE PRINTED NAME SORTS: the roster, the ladder and the owner\'s fronts by the name the door prints', () => {
+  const record = { config: { culture: 'arabic' } };
+  test('the roster at equal shares, and the ladder after it, by the printed name', () => {
+    const roster = [{ name: 'Druid Circle', faction: { power: 5 } }, { name: 'International trade center', faction: { power: 5 } }];
+    const shown = rosterShownOf(roster, record);
+    expect(shown.map((x) => x.row.name)).toEqual(['International trade center', 'Druid Circle']);
+    expect(shown.map((x) => x.at)).toEqual([1, 0]);
+    const ladder = ladderShownOf([{ f: { faction: 'Druid Circle' } }, { f: { faction: 'International trade center' } }], shown);
+    expect(ladder.map((r) => r.f.faction)).toEqual(['International trade center', 'Druid Circle']);
+  });
+  test('the owner\'s fronts by the printed name of the house', () => {
+    const view = { rulingThree: [], answers: [], boosts: [], fronts: [{ house: 'Druid Circle', name: 'Ada' }, { house: 'International trade center', name: 'Bel' }] };
+    expect(panelShownOf(view, record).fronts.map((f) => f.house)).toEqual(['International trade center', 'Druid Circle']);
   });
 });
