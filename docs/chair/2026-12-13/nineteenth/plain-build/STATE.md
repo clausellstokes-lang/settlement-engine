@@ -399,3 +399,97 @@ specs are not run here (a browser run is the joiner's): FOR THE JOINER, the four
 name.
 
 THE PHONE'S FLOOR (ruling (w)): unit 3 changes no size; `phoneChromeFloor.census` red as before, not taken again.
+
+## PLAIN BUILD 2: THE CLOSE (01:16 UTC on 2026-12-14), AT MY LINE, WITH UNIT 4 NOT BEGUN
+
+By my own estimate the seat stands near 250,000; unit 4 (a dossier's page, 25 rows in some 25 files, two promises to
+read against the code) would cross 350,000, so by the start file the seat closes before it (YOUR LINE IS READ BOTH
+WAYS). `OLD-NEW.md` is whole in this commit, in the order a visitor meets the sentences (six sections: the landing, the
+page that makes a settlement, the rail, the card, a settlement's page, the Guide); every row of it stands as it stood,
+only moved into that order.
+
+### UNITS (PLAIN BUILD 2)
+
+| # | unit | state |
+|---|---|---|
+| 1 | the base | read at `84757e85e`; the three gates exit 0 (message only) |
+| 2 (p) | the four citations | `67202332e` |
+| 2 (q) to (v) | the words unit 4 left | `2159b66b4` |
+| 2, N-103 | the institutions' pill | `68828496a` |
+| 2, the stop ruled | (A), F2, the save button measured | `aa4ffbbcc` |
+| 3 | the landing page (L2 to L19) | `9cba35711` |
+| 4 | a dossier's page (D1 to D25) | NOT BEGUN: the RESUME PLAN |
+| 5 | the sign-in (S1 to S27) | NOT BEGUN: no entry says the sign-in's lane stands in the join |
+| 6 | the close | THIS COMMIT |
+
+### WHAT WAS NOT BUILT, BY ROW, WITH WHY
+
+- D1 to D25: the line (above). D26 is not this lane's.
+- S1 to S27: no entry of the chair's says the sign-in's lane stands in the join (N-100 point 2 (a): merge 11 waits for
+  SIGNIN 19's close).
+- L1, L17: ruling (c). L3, L4, L13 to L16: STAYS as proposed. L5: unit 2 of PLAIN BUILD 1 (row 0.4).
+- The save button's words for a signed-in person at the cap: measured, no defect (above). The card's full-library
+  step is reached by no signed-in person: named, not built.
+- The Guide's "Every institution, house by house, ...": the Guide's own rewrite is not this lane's (the chair's word:
+  the plain surface's measure reads "institution" into its proposal).
+- DEAD COPY NAMED, NOT TAKEN OUT: `landing.brief.h2` and `landing.brief.body` (L7, L8, no reader); the size lines
+  (C37, PLAIN BUILD 1); the rest of `generate.quickMode` and `generate.advancedMode` (PLAIN BUILD 1); the legacy
+  dismissal aliases of the three removed whispers in `src/lib/guidance.js` (still read by the migration pin);
+  `tracePresentation.js` (PLAIN BUILD 1).
+
+### STORED PICTURES NOT TAKEN AGAIN (for the pictures' one taking), PLAIN BUILD 2's
+
+- The minted look pages under `docs/samples/organic-craft/` and the two frozen sample towns
+  (`src/components/organic/samples/towns/{city,thorp}.town.json`) that print the institutions' pill: its sentence
+  moved ("Each house" to "Each institution", N-103).
+- The sameness census's register row for the institutions' pill names the old sentence as its label: no test reads
+  it; for the census's next measure.
+- Any stored picture of the landing (the hero's subtitle, the voice's lead, tag and note, the replay's subline, the
+  line beside "Forge this exact town") and of the card at the corner: none was found by name in this lane's runs;
+  the joiner's whole runs name any.
+
+### FOR THE JOINER
+
+- Four e2e specs (`flow-a`, `flow-b`, `flow-c`, `mobile-pointer-targets`) find the hero by its new name "Make a
+  settlement", and `e2e/support/pageProof.js` waits for "SettlementForge has been updated": run in a browser by none
+  of this lane's seats.
+- Base reds named in no STATE before this seat, each the same at `84757e85e`: `sovereigntyLightingContract.walker`
+  (two arms), `samenessCensus.walker` (the unread-source arm, two `.png` files), `proseNumerics` (three arms). The
+  chair holds the first two for the join's one signing (its message of 00:57 UTC).
+- Conflicts to expect in a merge: `src/copy/en.js`, `src/copy/landing.js`, `src/copy/sectionHelp.js`,
+  `src/domain/display/guidanceRegistry.js`, `tests/lint/presumedThings.widened.register.json` (two rows in, four out
+  for `generate/nextSteps.js`), `scripts/lib/style-law-scan.mjs` (two allowances out).
+
+### THE BASE REDS THIS LANE CARRIES at its tip, each the same at `84757e85e`
+
+PLAIN BUILD 1's list (the step 1 two; `negativeAssertionAnchor.walker`, eight files; `presumedThings.walker`, the
+Defense tab; `observedShapeReaders.walker`; `guidanceRegistry.walker`'s title= census, 502; `deepCraftKillList`;
+`phoneChromeFloor.census`; `docCounts`'s migration count; `mutationCoverageManifest`), and the three above.
+
+### RESUME PLAN (a successor starts from this file alone, at this lane's tip)
+
+1. FIRST: read COMMON, the start file `START-PLAIN-BUILD-2.txt` (its rulings (p) to (x) stand built but for the
+   units below), this file's PLAIN BUILD 2 sections, and the chair's entries newer than N-104 that name this seat or
+   lane (the chair's message of 00:57 UTC on 2026-12-14 is built whole: (A), F2, the save button measured).
+2. UNIT 4, A DOSSIER'S PAGE: rows D1 to D25 of `FIRST-SCREENS.md` (`lane/plain-surface-2026-12-13` at `250ce563de9d`),
+   with ruling (b) (D2: the second line GOES, nothing in its place) and ruling (m) (D8, D11: the promises read against
+   the code once: a credit's price; a promise the code does not keep is a STOP). D1 and D2 are the rail's heading and
+   subline (`pipeline.title`, `pipeline.subtitle`, `SimulationDrawer.jsx`); D16 stays for staff only (confirm it
+   never prints to a person who is not staff). D17 stays (the town's own content). Any "house" meaning an institution
+   in the dossier's own app sentences moves to "institution" (N-103 point 2 (a)); a town's own "house" does not.
+3. HOW: find each row's holders by a fixed-string search of the old lines and of their keys in `tests`, `e2e` and
+   `scripts`; a sentence and its pin move in one commit (COMMON 16 (c)); a dead style-law allowance leaves with its
+   phrase; a new literal of three or more words under `src/components` that names a registered thing reds
+   `presumedThings.walker` and its register is shrink-only: a STOP unless the register's named reason
+   `after-base: site-library-2026-12` (the site's own Library) or another of its named reasons is true of it and the
+   chair signs. Run after the unit, besides its holders: `styleLaw.walker`, `presumedThings.walker`,
+   `sourceCitationIntegrity.walker` (a shortened file can push an old record's citation past its end; never quote a
+   citation in STATE as `file:line`, write "line N"), `phoneChromeFloor.census`, `localeParity`,
+   `negativeAssertionAnchor.walker`, `proseNumerics` (its baseline holds line numbers: a line taken out above a row
+   moves it). A scratch worktree at the base, outside the repository, with `node_modules` linked, answers "red at the
+   base?" in seconds.
+4. UNIT 5, THE SIGN-IN: NOT BEGUN until an entry says the sign-in's lane stands in the join; then one merge of the
+   join's tip the entry names, before the rows (rulings (i), (j), (m) for S3 and S17).
+5. THE CLOSE: `OLD-NEW.md` whole (add a section between 4 and 5, or within 5, for the dossier's rows; the sign-in's
+   rows before section 1, as a visitor meets the sign-in where the page asks for it); the list SIGNED BY THE SEAT;
+   the pictures; what was not built.

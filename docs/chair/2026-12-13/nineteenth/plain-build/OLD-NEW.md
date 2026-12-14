@@ -1,18 +1,10 @@
-# PLAIN BUILD 1: OLD BESIDE NEW (the owner's list)
+# PLAIN BUILD 1 AND 2: OLD BESIDE NEW (the owner's list)
 
-Every sentence this lane changes, in the order a visitor meets it. Each line is the owner's to strike.
+Every sentence this lane changes, in the order a visitor meets it. Each line is the owner's to strike. The owner's two
+named sentences are the landing's sample footer (section 1) and the line under the button that makes a settlement
+(section 2). Rows marked "printed nowhere" change copy no page draws today.
 
-## The owner's two sentences and the waits
-
-| where | old | new |
-|---|---|---|
-| the landing page, under the sample settlement | A whole settlement from the simulator. Yours is forged in about eight seconds. | A whole settlement. |
-| under the button that makes a settlement | Roughly 10 to 20 seconds. Watch the pipeline as it runs. | (nothing) |
-| the ? beside a settlement's houses, the Realm closed | Each house: what it is, who it backs, what it offers. The badge says who put it here: you or a dependency. | Each institution: what it is, who it backs, what it offers. (N-103: "house" moved to "institution") |
-| the same, the Realm open | Each house: what it is, who it backs, what it offers. The badge says who put it here: you, the living world, or a dependency. | Each institution: what it is, who it backs, what it offers. (N-103: "house" moved to "institution") |
-| the ? beside a settlement's systems | Safety, viability and defense, read side by side. As judged at the first survey. | Safety, viability and defense. As judged at the first survey. |
-
-## The landing page (PLAIN BUILD 2)
+## 1. The landing page
 
 The eyebrow ("A simulator for Dungeon Masters") and the Founder's "Early access to new simulators" are not touched
 (ruling (c)): the owner's.
@@ -24,6 +16,7 @@ The eyebrow ("A simulator for Dungeon Masters") and the Founder's "Early access 
 | the hero, under the headline | Every street, every power, every reason the place hasn't collapsed yet. Simulated in seconds, exported in a click. | Every street, every power, every reason the place hasn't collapsed yet. |
 | the sample's heading (printed nowhere today) | Read the Summary tab. That's your session prep. | The Summary is your session prep. |
 | the sample's lead (printed nowhere today) | This is Cnocby: eighty-two people, a mountain village the road reaches. The Summary tab is your session prep. Systems, powers and history sit one tab deeper, for when the party starts digging. | This is Cnocby: eighty-two people, a mountain village the road reaches. Its systems, powers and history are there for when the party starts digging. |
+| the landing page, under the sample settlement | A whole settlement from the simulator. Yours is forged in about eight seconds. | A whole settlement. |
 | beside "Forge this exact town" | The same seed makes the same town every time. | (nothing) |
 | the voice, its lead | Left is what the engine derived about Cnocby: the road it rolled, the timber it marked out, the blacksmith it seated. Right is the same three facts for the table. Everything it needs is already in the brief. | Three facts about Cnocby, as worked out and as told at the table. |
 | the voice, the first column's tag | what the engine derived | As worked out |
@@ -31,14 +24,7 @@ The eyebrow ("A simulator for Dungeon Masters") and the Founder's "Early access 
 | the replay, under its heading | One campaign, advanced four months. No account, the same read-outs the simulation produces. | One campaign, advanced four months. |
 | a page left open across an update | SettlementForge was updated while this page was open. Reload the page to forge with the new version. | SettlementForge has been updated. Reload to continue. |
 
-## The rail (how a settlement was made), a step opened
-
-| where | old | new |
-|---|---|---|
-| under a step's name and summary | each decision of the step, up to eight: what was decided and its result, "Because of ..." with its reason, "What this shaped: ..." | (nothing: the step's name, its summary and its description stand) |
-| after the eighth decision | + N more decisions in this step | (nothing) |
-
-## The page that makes a settlement
+## 2. The page that makes a settlement
 
 | where | old | new |
 |---|---|---|
@@ -78,6 +64,7 @@ The eyebrow ("A simulator for Dungeon Masters") and the Founder's "Early access 
 | an archetype | The guild IS the government | The guild is the government |
 | Your settings, nothing steered | Fully procedural / The simulator decides everything. Steer it with the controls above. | Nothing set |
 | Your settings, a foundation alone | Forging from your chosen foundations below. | (nothing) |
+| under the button that makes a settlement | Roughly 10 to 20 seconds. Watch the pipeline as it runs. | (nothing) |
 | while a settlement is made | resolving constraints... / collapsing duplicates... / cascading tensions... / walking outliers... / mirroring the neighbours... | (not shown) |
 | the same | sourcing resources... / sourcing institutions... / casting NPCs... | reading the land... / founding the institutions... / casting the people... |
 | a failed forge | The simulator hit a snag. We're looking at it. Try again in a moment. | That settlement could not be made. Try again. |
@@ -89,7 +76,14 @@ The eyebrow ("A simulator for Dungeon Masters") and the Founder's "Early access 
 | leaving a draft | This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again. | This draft is not saved and will be lost. |
 | the size lines (no reader found: printed nowhere today) | A few households at a crossroads. Barely a dot on the map. / A handful of families. One inn, if you're lucky. / Politics. Districts. Things that go wrong at scale. | A few households at a crossroads. / A handful of families. / Politics. Districts. |
 
-## After a settlement is made: the card at the corner (PLAIN BUILD 2)
+## 3. While a settlement is made, and after: the rail (how it was made), a step opened
+
+| where | old | new |
+|---|---|---|
+| under a step's name and summary | each decision of the step, up to eight: what was decided and its result, "Because of ..." with its reason, "What this shaped: ..." | (nothing: the step's name, its summary and its description stand) |
+| after the eighth decision | + N more decisions in this step | (nothing) |
+
+## 4. After a settlement is made: the card at the corner
 
 The card stays (the owner's order of 2026-10-30); its words are cut. Its headline ("{name} is ready.") and its count
 of steps stand.
@@ -110,13 +104,16 @@ of steps stand.
 | (printed nowhere: the welcome-back card's registered line) | Pick up your last settlement, or forge a follow-up. | (gone) |
 | (printed nowhere: the trailing "forge another" line) | Same settings for a new draft, or switch modes to start over. | (gone) |
 
-## A settlement's page (PLAIN BUILD 2)
+## 5. A settlement's page
 
 | where | old | new |
 |---|---|---|
+| the ? beside a settlement's houses, the Realm closed | Each house: what it is, who it backs, what it offers. The badge says who put it here: you or a dependency. | Each institution: what it is, who it backs, what it offers. (N-103: "house" moved to "institution") |
+| the same, the Realm open | Each house: what it is, who it backs, what it offers. The badge says who put it here: you, the living world, or a dependency. | Each institution: what it is, who it backs, what it offers. (N-103: "house" moved to "institution") |
+| the ? beside a settlement's systems | Safety, viability and defense, read side by side. As judged at the first survey. | Safety, viability and defense. As judged at the first survey. |
 | a draft, beside the act that makes it part of the campaign world | Marks this town as part of your campaign world. Future changes become events on a timeline. | Future changes become events on a timeline. |
 
-## The Guide (Power user), added
+## 6. The Guide (Power user), added
 
 | where | new |
 |---|---|
