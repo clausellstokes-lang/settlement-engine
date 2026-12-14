@@ -1,0 +1,59 @@
+NAMES ROWS B 1: the start file (a builder seat of the nineteenth chair, ON A SECOND LANE BESIDE THE HOUSES' NAMES'
+ROWS' OWN, so that two cultures' house names are built at once: the Germanic-inspired, then the Slavic-inspired, one
+culture a commit; written 09:55 UTC on 2026-12-14)
+
+You are NAMES ROWS B 1, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS `lane/names-rows-b-2026-12-14`, a NEW branch at the commit your
+seating message names: a commit of `lane/names-rows-2026-12-13`, the houses' names' rows' own lane, WHICH ANOTHER
+BUILDER GOES ON WRITING. You are your branch's one writer and you write to no other. Deepen a shallow checkout first.
+Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/names-rows-b-2026-12-14`, never forced, never
+with --no-verify, only from the repository's own checkout, where the hook runs, and never an equal head. NO PULL
+REQUEST, EVER. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you, its point 16 (the released process, N-96) above all.
+
+BY POINTER. `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-BUILD-8.txt` on the record binds you word for
+word, with your seat's name read for its, in these parts: its paragraph BY POINTER, with everything that paragraph
+takes from the start files before it (NOT YOURS, THE OWNER'S LINE and NO HELPERS among it); THE EDGE GUARD; THE
+OWNER'S LINE; NO HELPERS. ITS ORDER IS NOT YOURS: yours is below. Read on the record first: N-128 point 5 (b), N-129
+point 4, and every newer entry that names the houses' names' rows.
+
+YOUR ORDER.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: your branch made at the commit you were given; `npm ci`;
+   the three push gates; the base figures are those the STATE on your base gives, NAMES ROWS BUILD 7's close's with
+   what NAMES ROWS BUILD 8 lists since (N-96 (d)); your base may stand before the crisis mark's cure and rung 2, which
+   the other lane builds and the meeting brings: that is no stop; one line saying you hold your seating message, and
+   whether you expect to close both cultures. Do not end your turn there.
+
+2. YOUR CULTURES, ONE CULTURE A COMMIT, in this order: THE GERMANIC-INSPIRED, THEN THE SLAVIC-INSPIRED, each as NAMES
+   ROWS BUILD 7's RESUME PLAN point 2 words a culture in `docs/chair/2026-12-13/nineteenth/names-rows-build/STATE.md`
+   on your tree (the tools named there and in NAMES ROWS BUILD 6's RESUME PLAN; the ruled table's cells for that
+   culture and no word of your own; the pins of the names' batch tests, each moved by exactly its ruled cell and
+   listed; the constant that gains each built culture), with the field old beside new (lines moving only in towns of
+   that culture) and the culture's names old beside new for the owner, in plain words, his to strike. PUSH AFTER EACH
+   CULTURE. A culture you cannot close whole inside your line is not begun: close first. After each culture, by name
+   and green: `tests/security/doorFormsWithheld.test.js` (its case stands as built; no security test's construction is
+   changed; a red there is a STOP, sent by message with nothing of how), the twins' test, and the test of the crisis
+   mark's cure where your base holds it.
+
+NEVER YOURS: the Greek-, the Norse- and the Celtic-inspired cultures, the cremation rungs, the twins' proposal, the
+goal's site, the plain column, the crisis mark's cure itself, and every file the other lane's order names and yours
+does not.
+
+TWO LANES, ONE MEETING LATER. A later seat merges your lane into the houses' names' rows' own; you merge nothing and
+the other builder merges nothing. The four rules (a) to (d) of the paragraph of that name in
+`docs/chair/2026-12-13/nineteenth/prompts/START-NAME-FORMS-B-1.txt` on the record bind you, with the houses' names'
+two lanes read for the name forms' and your STATE at `docs/chair/2026-12-13/nineteenth/names-rows-b/STATE.md`: before
+each culture read the other lane's newest STATE part by `git show`; keep your changes to your cultures' own rows,
+cells and tests; make the smallest change in a part both lanes share (the constant of point 2, a pin over every
+culture, the cells' data file's shared head) and LIST it; keep a section FOR THE ONE WHO MERGES THE TWO LANES current
+at every push.
+
+YOUR LANE IS NOT NAMED TO THE JOINER: it reaches the join only through the houses' names' rows' own lane.
+
+YOUR CLOSE: `NAMES ROWS B 1 BUILT <sha>` (which cultures are pushed) or `NAMES ROWS B 1 STOP <where>`, the remote
+equal to the head, nothing unpushed, the STATE ending with a RESUME PLAN from which a successor on another account
+starts alone. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you,
+whichever comes first. End each message with one line, `context, by my estimate: <figure>`. Every time you write comes
+from `date -u`.

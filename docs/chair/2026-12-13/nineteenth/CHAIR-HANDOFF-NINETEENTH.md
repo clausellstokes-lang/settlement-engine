@@ -10535,3 +10535,25 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 6. THE PLACES. NINE RUN at 09:52 UTC: FIFTH JOIN 7, NAMES ROWS BUILD 8, SERVER-VEIL 31, NAMES PAIR 2, NAME FORMS
     BUILD 8, PLAIN LAST 1, FIRST SCREENS READ 1, NAME FORMS B 1, JOIN CURES 9. FIFTH JOIN 8 takes the joiner's place
     at its close. The tenth is kept for PLAYERS GAIN BUILD 1 or for a successor at a line.
+
+- **N-131 A SECOND LANE FOR THE HOUSES' NAMES; THE TENTH PLACE IS NOT HELD EMPTY; ONE TIME LABEL CORRECTED (written
+  09:55 UTC on 2026-12-14).**
+  - 1. RULED: THE HOUSES' NAMES OF TWO CULTURES MAY BE BUILT AT ONCE ON TWO LANES, EACH WITH ONE WRITER. Five cultures
+    of the six remain and one builder closes about one in a sitting; the owner's order puts the houses' names before
+    the cultures' own work. THE COST, NAMED: one meeting more, made by a later seat of the first lane; each lane lists
+    what it changes in a part both share. The second lane is not named to the joiner: it reaches the join through the
+    first.
+  - 2. BRIEFED.
+    - (a) NAMES ROWS B 1 (`prompts/START-NAMES-ROWS-B-1.txt`), a builder on `lane/names-rows-b-2026-12-14`, a new
+      branch at a commit of the houses' names' rows' own lane: the Germanic-inspired, then the Slavic-inspired, one
+      culture a commit; the door's guarantee by name after each; never the other three cultures, the rungs or the
+      crisis mark's cure.
+    - (b) NAMES ROWS BUILD 9 (`prompts/START-NAMES-ROWS-BUILD-9.txt`), by pointer, for the first lane at its builder's
+      close: what the RESUME PLAN leaves of rung 2 and of the cure; then the Greek-, the Norse- and the
+      Celtic-inspired; the other two cultures never its.
+  - 3. THE TENTH PLACE IS NOT HELD EMPTY. PLAYERS GAIN BUILD 1 waits on the veil's joining, which waits on the proofs,
+    on the meeting's measure and on a merge; by the owner's word the places stay filled meanwhile (N-113 point 1 (a)).
+    NAMES ROWS B 1 takes the tenth place now; the players' page's builder is seated in the first place free once the
+    veil is joined, by this chair or by the next account's.
+  - 4. CORRECTED BY NAME: N-130 point 6 says nine ran "at 09:52 UTC"; the clock gave 09:50 when it was written. The
+    figure nine stands.
