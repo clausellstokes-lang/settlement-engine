@@ -15,7 +15,15 @@ This seat writes only under `docs/chair/2026-12-13/nineteenth/names-research/` a
 | C | Gaels (Irish and Scottish) | `gaels.tsv`, `gaels.md` | 16 men, 26 women | 10 men (12), 17 women (23) | 30 | 12 | `f20e0d879` |
 | D | Indo-Aryan | `indo-aryan.tsv`, `indo-aryan.md` | 17 men, 24 women, 7 second names | 13 men, 21 women (22), 5 second | 35 | 13 | `a2437bd07` |
 | E | Chinese | `chinese.tsv`, `chinese.md` | 18 men, 22 women, 20 family names | 16 men, 34 women, 17 family | 41 | 19 | `099105b40` |
-| F | Rus' | `rus.tsv`, `rus.md` | 25 men, 29 women | 22 men, 46 women (47) | 33 | 21 | this push |
+| F | Rus' | `rus.tsv`, `rus.md` | 25 men, 29 women | 22 men, 46 women (47) | 33 | 21 | `858b79f9e` |
+| G | Mongols | `mongols.tsv`, `mongols.md` | 29 men, 18 women | 24 men (28), 49 women | 24 | 23 | this push |
+
+THE CLOSE: rows A to G done whole; H (Nahua), I (Maya), J (Greek of the polis), K (Japanese) not begun. `FOR-THE-OWNER.md`
+is the owner's plain account of all seven. Closed at the seat's own line estimate (about 250,000 of 300,000), with
+room kept for a clean close rather than a half-done people.
+
+THREE PEOPLES CANNOT REACH THE WOMEN'S BAR FROM THE AGE'S OWN RECORD (a measure against the start file, said to the
+chair): Chinese women 12 short, Rus' women 18 short, Mongol women about 31 short. Each `.md` says where the stock ends.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -23,6 +31,14 @@ This seat writes only under `docs/chair/2026-12-13/nineteenth/names-research/` a
   Hild and Hildr, Unn and Unnr each one name; four valkyries and giantesses not counted), so 16 lacked, not 11; the
   fill is sized to 16. The cheaper reading would have entered 13. The same reading for every people after (row B:
   Jamila and Jamilah, Mariam and Maryam are one name each, so 28 lacked, not 26).
+- Row C, spelling: the early medieval standard forms with accents, where today's list mixes them with modern Irish
+  forms; the age's own spelling was taken over the list's modern half.
+- Row E: Lü and Han were left out of the family names (Lü would print as the list's Lu; Han is in today's family list
+  as a Korean entry); Meng and Zeng were entered in their place.
+- Row G: taken up by the start file's own word (no second words seat on the record at F's close). Spelling: names of
+  two words joined by a hyphen, as the list's Altan-Gua.
+- The church-calendar names of row F are entered KNOWN with a note, not left out: the cheaper of two honest readings of
+  rule 5 (the age did form women's names so; their bearers in the age were not found).
 
 ## FOR THE SECOND READER
 
@@ -40,6 +56,9 @@ This seat writes only under `docs/chair/2026-12-13/nineteenth/names-research/` a
   `chinese.md`).
 - `rus.tsv`: KNOWN rows Volodar, Vasilko, Ratibor, Sveneld, Onfim, Zavid, Yakun; Verkhuslava, Sbyslava, Dobrodeia,
   Kristina, Fevronia, and eight church-calendar names marked so in their notes (their bearers in the age unfound).
+- `mongols.tsv`: KNOWN rows Qorchi, Jürchedei, Quyildar, Daritai, Quchar, Tarqutai, Mönglik, Bodonchar, Qabul,
+  Ambaqai, Nogai, Shigi-Qutuqu, Tayang, Buiruq; Ebegei, Abiqa, Begtütmish, Gürbesü, Qojin, Tümelün, Kököchin, Qutui,
+  Kelmish. Güyük is entered as a man's name (today's women's list holds it, marked).
 - EVERY PEOPLE: SEEN means a search showed the person by name in a scholar's list or account drawn from the work named;
   the work itself was not opened. A reader samples the SEEN rows against such lists.
 - `norse.md` row A: Iðunn stands (SEEN); Nanna and Skuld were searched and leave; the eleven other goddesses leave by
@@ -47,6 +66,8 @@ This seat writes only under `docs/chair/2026-12-13/nineteenth/names-research/` a
 
 ## FOR THE NAMES' BUILDER
 
+- Mongols: the scholars' romanisation with q, ü, ö (as Qubilai, Höelün); the apostrophe between vowels (Bo'orchu); two
+  words hyphenated. THE WOMEN STAY ABOUT 31 SHORT (see `mongols.md`).
 - Arab: plain letters, no mark for ayn or hamza, the ending -a (as Ruqayya, Safiya).
 - Rus': modern English transliteration, "-ia" for the women's ending (as Sofia, Daria). THE WOMEN STAY 18 SHORT;
   the church calendar's names could fill them if the owner takes the calendar as the age's stock (see `rus.md`).
@@ -63,8 +84,14 @@ This seat writes only under `docs/chair/2026-12-13/nineteenth/names-research/` a
 ## RESUME PLAN
 
 A successor (on any account) starts from this file alone. Read COMMON-NINETEENTH and the start file on the chair's
-record, then this STATE. Rows done are in the table above, each whole. Next row in order: G (Mongols), taken up since no second words seat was on the record at F's close; then H to K
-only if no second words seat is seated. For each
-people: `<people>.tsv` (7 columns: name, list, source_kind, source, age, held, note) and `<people>.md`; check no row
-duplicates the list with a duplicate check against `../peoples-count/PEOPLES.tsv` (normalise accents and case); push
-after each people by `git push origin HEAD:refs/heads/lane/names-research-2026-12-14`; one short message to the chair.
+record (`docs/chair/2026-12-13/nineteenth/`), the chair's entries newer than N-121 that name this seat or a second words
+seat, then this STATE. Rows A to G are done whole (table above). NEXT: H (Nahua: men 35, women 56), then I (Maya: men
+51, women 39, lineage names 10; say so and stop if the old given names cannot reach the bar), J (Greek of the polis: men
+55, women 46), K (Japanese: men 57, women 63; of clan names only the age's rule and how many are attested), UNLESS a
+second words seat holds them on the record. Read today's entries of the people first (`../peoples-count/PEOPLES.tsv`,
+by culture and people), read the shortfall by the name (doubles in two spellings count once) and add one in ten. For
+each people: `<people>.tsv` (7 columns: name, list, source_kind, source, age, held, note) and `<people>.md`; SEEN only
+where a search of the sitting showed the name, at least half SEEN; check no row repeats today's list (normalise accents
+and case; for a people whose given and family syllables overlap, check list by list); add the people to
+`FOR-THE-OWNER.md`; push after each people by `git push origin HEAD:refs/heads/lane/names-research-2026-12-14` (never
+while a push is in its hook; never an equal head); one short message to the chair.
