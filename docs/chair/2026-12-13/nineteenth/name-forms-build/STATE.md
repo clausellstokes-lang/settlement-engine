@@ -1564,3 +1564,116 @@ output as at `ffe9153c4`; add no edge.
 3. THEN, one culture a commit, only a row that closes whole: the Arabic-, the Steppe- (the Mongols' one list), the
    South-Asian-, the Mesoamerican-inspired (the Nahua), as start file 9 point 4 words them; where the record leaves a rule open,
    a STOP by message. NOT THIS LANE'S: the Celtic-, the Slavic- and the Greek-inspired (NAME FORMS B), the East-Asian-inspired.
+
+# NAME FORMS BUILD 10: STATE, CARRIED ON
+
+A builder seat of the nineteenth chair, seated at about 11:30 UTC on 2026-12-14 (N-138 point 4 (c)), session
+`session_01FbPLbczmBng1mnRPXRh8W2`, the successor of NAME FORMS BUILD 9 by pointer. Its lane read by name at seating:
+`5f012b43e038`, equal to HEAD letter for letter. Start file `prompts/START-NAME-FORMS-BUILD-10.txt` on the record at
+`ac6412a944ea`, its sha256 `d9f8fb69...3e3857` matched. Read: COMMON whole, start files 10 and 9, this STATE's NAME FORMS
+BUILD 9 part and its RESUME PLAN, N-138 point 4, N-132, N-23 point 4, N-18 points 3 and 5, N-115's bar, NAME FORMS MEASURE 1's
+Latin-inspired section (its report lines 559 to 631 and its tool's list of the 22 famous men), NAME FORMS CHECK 1's
+LATIN-INSPIRED table, `PEOPLES.tsv`'s Latin-inspired rows.
+
+## STEP 1, THE BASE (by message at 11:40 UTC, asking nothing)
+
+- Deepened; `npm ci` exit 0; the three push gates exit 0 (40 lint warnings, no error). Base figures NAME FORMS BUILD 9's (N-96 (d)).
+
+## UNIT 1, THE LATIN-INSPIRED ROW, ITS FIRST PUSH: THE POOLS AS DATA WITH THEIR GUARD (no birth moves)
+
+- `src/data/people/nameFormPoolsLatin.js` (new): the row's pools, sorted from `namingData.js :: latin` each to its kind and
+  authored as N-138 point 4 (a) (ii) rules. NOTHING READS IT YET: the only importer is its guard; no import under `src` changes
+  (the edge guard is not touched).
+- `tests/generators/people/nameRowsLatin.test.js` (new): THE GUARD, 11 cases. Each pool holds its own kind (no name twice, no
+  name in two pools; the forenames about eighteen and none of "Hostus", "Mamercus", "Vibius"; every family name in "-ius", no
+  third name and no man's single name in "-ius", no woman's third name in "-ia"; no man's "-a" third name a woman's; the twelve
+  great families each a family name of the pool with one branch of the men's third names, the woman's branch its "-us" made "-a"
+  or none). No pair of history (the check's five, written in the test, stand in the guard list; no great family's pair, a man's
+  or a woman's, is on it; none of the measure's 22 famous men stands in a pool). No authored name without its ground (every name
+  the lists do not hold is a name in its other gender or has its search's ground; every ground names such a name); nothing the
+  record marks stands in a pool.
+- RED FIRST: the guard is new with its data. THREE PLANTS, each red in its own case alone (1 of 11): a great family made
+  "Licinius Calvus" (a pair of history); "Tullianus" added to the third names (an authored name with no ground); "Cicero" added
+  (a famous man). Taken out, the data file's sha256 `711d848a0b4e8494` before and after. Two reds of the guard's first run were
+  the data's own and were cured in the data: "Pius" (in "-ius") held out like "Statius"; "Tertia" stands, since a woman's single
+  name stands alone and "-ia" marks a family only after it (the case narrowed to the women's third names, named below).
+
+### THE POOLS (counts) AND THE BAR (N-138 point 4 (a) (iii): read on the family names and the third names)
+
+| pool | count | from | the bar | shortfall, listed and not filled |
+|---|---|---|---|---|
+| forenames | 16 | the list's 7 and 9 searched | what the age held, about eighteen | none (ruled) |
+| family names (men's; a woman's "-ia") | 59 | the men's list's 23 and the women's list's 36 more made masculine | 60 | 1 |
+| men's third names | 63 | the men's and the second-name lists less the 22 famous, the marked, "Statius" and "Pius" | 70 | 7 |
+| women's third names | 50 | the women's list's 16 and 34 made from a men's "-us" third name | 70 | 20 |
+| great families | 12 | a pool's family name with a pool's third name as its branch, paired by the seat | (the measure's "about 12") | none |
+| men's single names | 12 | the lists' Felix, Zosimus, Zoilus and 9 searched | (no bar) | |
+| women's single names | 6 | the list's Vita, Prima, Tertia, Secunda, Decima, Felicia | (no bar) | |
+
+THE SEARCH FOR MORE FAMILY NAMES found no name by name (a frequency for one city's "Iulius"; lists by title only): none added.
+
+### THE AUTHORED NAMES THAT NEEDED A SEARCH, EACH WITH ITS GROUND (N-138 point 4 (a) (ii); web content read as data)
+
+| name | kind | ground (the search's summary, this sitting) |
+|---|---|---|
+| Aulus, Appius, Manius, Numerius, Publius, Servius, Sextus, Spurius, Tiberius | forenames | among the about eighteen forenames of the first century BC, on the standard lists and in Chase's count of the inscriptions (an encyclopaedia's "Praenomen", a guide to Roman names); Servius "a favourite of the Cornelii and the Sulpicii" |
+| Agilis, Amandus, Auctus, Communis, Donatus, Faustus | men's single names | "commonly servile" among the freedmen of the early Empire (Duff, as a review in the Bryn Mawr Classical Review quotes him) |
+| Hilarus | men's single name | Quintus Decius Hilarus, a freedman, in a notice at Pompeii (Mau's "Pompeii", 1899) |
+| Onesimus, Philippus | men's single names | public slaves or freedmen of Rome in the city's inscriptions (a list of the public slaves and freedmen of Rome) |
+
+NAMES IN THEIR OTHER GENDER (no search, N-138 point 4 (a) (i)): 36 family names made masculine from the women's list (Livius,
+Julius, Cornelius, Domitius, Junius, Valerius, Clodius, Fulvius, Galerius, Hortensius, Licinius, Lucretius, Maesius, Minucius,
+Munatius, Nonius, Postumius, Sempronius, Servilius, Sulpicius, Titius, Tullius, Accius, Baebius, Caecilius, Decimius, Florius,
+Helvius, Laelius, Manlius, Nasidius, Oppius, Rabirius, Gratidius, Hostidius, Laberius); 34 women's third names made from a men's
+"-us" third name (Rufa, Severa, Drusa, Corva, Crispa, Galla, Lentula, Paulla, Saturnina, Valentina, Bassa, Calva, Corda,
+Juliana, Laterana, Moderata, Planca, Pulvilla, Serrana, Tuberta, Ursa, Balba, Dentata, Gemina, Jucunda, Laevina, Vara, Maxima,
+Silana, Calvina, Figula, Hispalla, Imperiosa, Laeva). Not made: "Vetus" (not of that kind), "Hostus", "Mamercus".
+
+HELD OUT OF EVERY POOL: the 22 famous men (Caesar, Cicero, Cato, Brutus, Nero, Scipio, Tacitus, Varro, Nerva, Geta, Lepidus,
+Publicola, Torquatus, Corvinus, Metellus, Piso, Dolabella, Regulus, Strabo, Fronto, Flaccus, Naso); the count's marks (Quartica,
+Zona invented; Walpurga, Xenia, Yelena, Orestes, Perdix another culture's; Portia another age; Eques a rank; Quirinus a god);
+Perenna (a goddess), Egeria (a nymph), Kaninia (an odd spelling), Iulius and Iulia (second spellings: one spelling, "J"),
+Hadrian and Tertullian (English forms), Incitatus (an emperor's horse), Seianus (a famous man), Jovianus, Trebonianus and
+Valerianus (emperors after the age), Lucia (a forename's feminine), Lavinia (of legend), Iovita (outside the one spelling),
+Zenobia (a queen of Palmyra), Isidora (a Greek name of no Roman third-name kind), Statius and Pius (in "-ius").
+
+THE TWELVE GREAT FAMILIES (paired by the seat, N-96 (b); none on the guard list of pairs of history): Aemilius Calvus (Aemilia
+Calva), Valerius Ursus (Valeria Ursa), Cornelius Geminus (Cornelia Gemina), Fabius Celer, Julius Laevus (Julia Laeva), Claudius
+Corvus (Claudia Corva), Sulpicius Falco, Caecilius Pansa, Servilius Macer, Junius Capito, Sempronius Varus (Sempronia Vara),
+Postumius Cordus (Postumia Corda). THE GUARD LIST OF PAIRS OF HISTORY: the check's five and 64 houses and famous people the seat
+recalls, a list of exclusion only (no name enters a pool by it).
+
+## SIGNED BY THE SEAT (N-96) (NAME FORMS BUILD 10)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `nameFormPoolsLatin.js` | (none) | the pools above | the sort and the held-out names are the seat's readings of the record's marks (N-96 (b)); the chair may strike any |
+| `nameFormPoolsLatin.js` | (none) | the twelve great families' pairs | authored pairs of pooled names, none of history by the guard list (N-96 (b)) |
+| `nameFormPoolsLatin.js` | (none) | "Statius" and "Pius" held out | in "-ius" each reads as a family name; the cheaper of two honest readings |
+| `nameRowsLatin.test.js` | (none) | the "-ia" rule on the women's third names alone | a woman's single name ("Tertia") stands alone, where "-ia" marks no family |
+
+## RESUME PLAN (NAME FORMS BUILD 10's, current: a successor starts here alone)
+
+The lane holds the join at merge 24 (`2aeec9fa90fa`). Read COMMON, your start file, this STATE's NAME FORMS BUILD 9 and 10
+parts, N-138 point 4 and every newer entry naming this lane. Scratch is lost: remake a clean worktree outside the repository and,
+for births, a probe through a scratch vitest config, as NAME FORMS BUILD 9's RESUME PLAN words it. THE EDGE GUARD (N-120 point 2
+(b)) before a push that changes an import under `src`: 2 of 3 red at `ffe9153c4`, the same output expected; add no edge.
+1. UNIT 1, THE LATIN-INSPIRED ROW'S FIRST PUSH (the pools as data with their guard), IS BUILT AND PUSHED; no birth moves.
+2. THE ROW'S SECOND PUSH: the row `latin` in `nameFormRows.js` reading `nameFormPoolsLatin.js`, wired by the maker as N-23 point 4
+   (a) to (j) and N-138 point 4 (a) rule it: a man's forename from the forenames, a woman's "given" the feminine of a family
+   name; nine in ten of the citizen's two names a family name with a third name, one in ten a forename with a family name; of
+   the high outside a noble house half all three; a woman the feminine family name with a feminine third name, one in four the
+   family name alone; the noble standing one pair of the great families a noble house in a town (a man forename, family, branch;
+   a woman the feminines); no other form implies nobility and no non-noble name is a great family's pair; no pair of the guard
+   list is ever made; the humble (the countryfolk and the labourers' share) one single name with "son of" or "daughter of"; THE
+   STANDING `servant` ONE SINGLE NAME ALONE, never "son of", no owner's name; the one name alone of N-18 point 3 (c) for the
+   countryfolk; "the Younger" on about one in twenty-five; no number; no grant form; no trade form. The particles "son of" and
+   "daughter of" are declared already (`nameForms.js :: latin`). The guarantee's cases red first (as `nameRowsNorse.test.js`
+   holds the Norse-inspired), the family's reader (`domain/voices/roots.js :: familyNameOf`) among the readers proven (the
+   family of "Gaius Cornelius Rufus" and of "Cornelia Rufa"), ten people a tier old beside new, the moved reds re-pinned where
+   they are the seat's to sign (Latin names stand in many pins: r2r-hamlet-10's "Antonia Nero", "Macer Varro" among them; grep
+   and run each holder by name, base beside tree), N-132 point 2 (a) for the bar's count. A QUESTION FOR THAT PUSH, the seat's
+   to sign by N-96 (b): the women's single names are six; a humble woman's one name may draw from the women's third names too.
+3. THEN, one culture a commit, only a row that closes whole: the Arabic-, the Steppe- (the Mongols' one list), the
+   South-Asian-, the Mesoamerican-inspired (the Nahua), as start file 9 point 4 words them; where the record leaves a rule open,
+   a STOP by message. NOT THIS LANE'S: the Celtic-, the Slavic- and the Greek-inspired (NAME FORMS B), the East-Asian-inspired.
