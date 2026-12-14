@@ -2643,3 +2643,138 @@ proof over the 525 found only rises and only two readings, both after the pass).
    control, for signing) and the two coherence laws (the descriptions settled against the earlier word), which a
    wider cure would have to carry (the claim settlers read again after the conservation) if the chair orders it.
 4. The base reds (golden master, x46, writerReach) are the lane's own and are not this unit's.
+
+## ENGINE-CURE 19: seat started (2026-12-13 23:09 UTC)
+Seated by the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB) for N-58 point 1 (the unit widened), N-97 point 1. The
+lane read by name at `00ede09b525ff1acd6708cbc48998df1507df991`, equal to HEAD; unshallowed; `npm ci` exit 0; the start
+file's sha256 matched (`fea59e02...a5ed1`); the record read at `9421196dc0`, again at `80ca196b48` before this close.
+ENGINE-CURE 18's base figures taken as this seat's (COMMON point 16 (d); N-98 point 3).
+
+## ENGINE-CURE 19: THE UNIT, THE WORD AND THE CLAIMS SETTLED TO IT. BUILT IN THE TREE AND HELD, NOT PUSHED AS CODE (A STOP: BOUND (7) FAILED ON TWO MORE STALE-WORD CONTROLS)
+The whole unit (ENGINE-CURE 18's arm and reset, the second reading, its arm, the two pins of bound (5)) is kept as
+`patches/ec19-unit-held.patch` (sha256 `462e2f48...ddbc708`; `git apply` clean on `00ede09b5`). The lane's source is
+unchanged. Every figure below was executed on the cure in the tree.
+THE GUARANTEE (N-58 point 1 (a)): in every town, however it is made, every power's stored strength word is the band of its
+stored share by the one band table, the one-Dominant rule after, and every stored sentence settled to a power's word is
+settled to the word the town stores.
+THE CURE. (1) ENGINE-CURE 18's reset, as held (`applyDensityLaw.js :: conservePower`). (2) THE SECOND READING:
+`applyDensityLaw.js :: conserveSeatPower`, where the conservation moved the roster, hands each seat whose word moved
+(matched by position: the renormaliser keeps the roster's order) to `claimStanding.js :: settleClaimsToFinalLabel`, which
+runs the power step's own two label rules from the word as stored: the rungs (`settleRungsToLabel`, the loop
+`settleClaimsToLabel` ran, factored out unchanged and called by it as before) on each moved seat, and the underworld's claim
+under a stronger seat (`settleUnderworldToSeat`, likewise factored out) on each moved seat, or on every seat where the seat
+of government's own word moved. The house names are the power step's (`nativeSemanticNames` over the native houses). The
+assembly step hands `tier` and `institutions` to the call it already makes (`assembleSettlement.js`, one line, no line
+moves). No new sentence, no draw (claimStanding takes no stream), nothing read where no word moved.
+### The settlers, found by measure (`tools/powerWordReaders.measure.mjs`, the 525 through the boundary, base and cure)
+Every reader of a power's word that runs BEFORE the conservation, its predicate read on the roster just before and just
+after it, and what stands stale on the cured town:
+| Reader (writes) | Runs | Towns whose answer moves across the conservation | Stale on the cured town | Ruling here |
+|---|---|---|---|---|
+| `power/claimStanding.js :: settleClaimsToLabel` (a power's description) | power step | 235 | the two laws' rows | READ AGAIN (the cure) |
+| the same file's underworld rule (a power's description) | power step | (inside the above) | 0 in the corpora; arm only | READ AGAIN (the cure) |
+| `safetyLineTruth.js :: settleTheocraticFlag` (the theocratic-economy flag) | assembly, line 330 | 37 | 0 (stored flag against the final roster, base 0, cure 0) | none needed, by measure |
+| `facts/criminalStructureKey.js` (the crime lines) | assembly, line 330 | 0 | 0 | none needed |
+| `facts/seatOutranked.js` (declared lines) | settled record only | 0 | 0 | none needed |
+| `facts/rivalPower.js`: the declared lines written before the conservation (`npcStructureVariants` constraint, `tensionCauses`; 14 lines) | coherence seam | 92 | 0 refused by the final facts (1 line matched in the 525, admitted; base 0, cure 0) | none needed, by measure |
+| `people/castPowers.js :: nobleFacesAtStanding` (a person's influence band and figure, via `raiseToBand`) | coherence seam | 269 | 109 cards whose band is below the band of the risen word (base 0) | NOT A SENTENCE: named, not built (below) |
+The settlers after the conservation already read the stored word: `settleClergyToFinalRoster` (the tail), the late
+re-reads (stress, houses), `storeTrueHooksOnly`, the label close, the standing and narrative settles.
+### Red first, the plants (CONFIRMED; `tools/plants-ec19.mjs`)
+| Arm | Base `00ede09b5` | Held patch alone | Cure | Plant red | Planted file's sha256 after |
+|---|---|---|---|---|---|
+| `tests/generators/powerWordBandOfStoredShare.test.js` (ENGINE-CURE 18's arm, as held) | RED (168 powers, 59 of 105 towns: ENGINE-CURE 18's figure) | green | green | E-89, the reset taken out | `applyDensityLaw.js` `836d4253...` equal |
+| `tests/generators/powerDescClaimLabel.test.js` (unchanged) | green | RED (2 of 7: `p8-city-calm-1`, `p8-city-calm-2`) | green | P-1 (reading not called), P-2 (rungs not read) | equal |
+| `tests/domain/bar5PowersStanding.test.js` (unchanged) | green | RED (3 of 80: `r2r-city-36`, `r2r-metropolis-3`, `bar0-metropolis-calm-rand-101`) | green | P-1, P-2 | equal |
+| `tests/generators/claimsReadAfterConserve.test.js` (new: a constructed roster) | red (no such function) | red | green | P-2 (rungs), P-3 (underworld), P-4 (an unmoved row read) | `claimStanding.js` `6801c894...` equal |
+Every law red at the held patch is a word the conservation LOWERED (often on a power the resize had just minted at a higher
+word), beside a claim settled at the earlier word; all five are the claim rungs.
+### The tool again (`tools/powerWord.measure.mjs`, unedited), both modes, base and cure (CONFIRMED)
+| Mode | Rows | DISAGREE base | cure | One-Dominant rule base, cure | Towns off | Output |
+|---|---|---|---|---|---|---|
+| through `birthConfig` | 1,844 | 847 | 0 | 60, 60 | 296 to 0 | the Power page's model: roster 847 to 0, ruler's card 209 to 0 |
+| as the golden master runs | 3,066 | 0 | 0 | 96, 96 | 0 to 0 | the tool's output file byte-identical base and cure |
+Every stored share, name and order equal to the digit base and cure: 1,844 + 3,066 rows of the 525, 563 rows of the laws'
+corpora.
+### The field proof, leaf by leaf (CONFIRMED; `powerWordFields.measure.mjs`, `lawCorpora.measure.mjs`, `powerWordFields.diff.mjs`)
+- As the golden master runs: the 525 towns' dump byte-identical base and cure (sha256 `f8a32fcc...` both).
+- Through the boundary, the 525: 296 towns move; `powerLabel` 847, `factions[].desc` 17 (the tail's clergy settler on a
+  risen word), `institutions[].desc` 24 (the late re-read: `rival power` became true): ENGINE-CURE 18's figures exactly.
+  No word falls in the 525, so the second reading moves nothing there.
+- The two laws' own corpora (99 towns, made as the tests make them, seeds read from the test files): 75 towns move;
+  `powerLabel` 127 (45 Minor to Suppressed, 19 Significant to Minor, 16 Minor to Significant, 14 Significant to Strong,
+  13 Strong to Dominant, 8 Suppressed to Minor, 5 Strong to Minor, 3 Strong to Significant, and 1 each Significant to
+  Suppressed, Dominant to Strong, Significant to Dominant, Minor to Strong); `factions[].desc` 27: 25 the second reading's
+  rungs on fallen words (held patch beside cure: exactly these 25, in 21 towns), 2 the tail's clergy settler on risen
+  words. One of the 25 is the militarised nobles' rung on the seat-holder's own card, which the tail's existing
+  `withholdAdvisoryFromHolder` then takes off, leaving that card's seat-holder line. No other path.
+- The second reading's placement was moved once (from the assembly step to `conserveSeatPower`, to keep the assembly
+  step's held-key roster and the name-reads register as they stand); the births of all three corpora are byte-identical
+  across the move.
+### THE STOP: bound (7), the named tests, base beside cure (CONFIRMED)
+ENGINE-CURE 18's 38 files are not listed by name in its STATE; this seat rebuilt the set by its rule: every test naming a
+touched file or `settleClaimsToLabel` / `conserveSeatPower`, and every test made through `birthConfig` that reads
+`powerLabel`: 129 files, one run on the cure; its 17 red files and every source guard of the set run again on the final
+placement and on the base worktree, case by case, failure text compared.
+| File :: case | Base | Cure | Reading |
+|---|---|---|---|
+| `tests/generators/houseDescLateReRead.test.js` :: KEEP, `r2r-city-29` (Merchant oligarchy, "hold exclusive civic power") | green | RED (red with the held patch alone) | a CONTROL WHOSE PREMISE WAS THE STALE WORD: "no rival of standing" held only while a power's word stood a band below its share; with the true word a rival of standing stands and the late re-read rightly refuses the original. Not named in bound (5). |
+| `tests/generators/stressLateReRead.test.js` :: NEVER, `r2s-insurgency-metropolis-1` | green | RED (held patch alone too) | the same: "never held a rival of standing" was the stale word; the town now prints the strong line, rightly |
+| the other 13 red files (golden master, x46, writerReach, generationForkCensus, nameHeldThroughAssembly, pipelinePinnedChoosers, editCorpusRatchet, espionageDormancyFence, proseNumerics, proseWiringCensus, governmentNameClassifiers127, mergeLadderHeldKeys, worldFactRederive) | RED | RED, the same failure text | the lane's own, not cured |
+THE RE-PICK, READY FOR SIGNING (each the power-words lane's own, `81446f65f` on `lane/power-words-2026-12-05`, checked on
+this cure through scratch copies of the two tests, both files 12 of 12 green, the copies deleted): `houseDescLateReRead`
+KEEP `r2r-city-29` to `r2r-city-139`; `stressLateReRead` NEVER `r2s-insurgency-metropolis-1` to
+`r2s-insurgency-metropolis-3`.
+### FOR THE OWNER'S SIGNING (bound (5), in the patch, old beside new)
+| File | Old | New |
+|---|---|---|
+| `tests/components/defenseUnderworldLine.test.jsx` :: the premise | `powerLabel` "Minor" (the stale word, share 18) | "Significant", the band of the share it stores; the case's title "a criminal faction whose stored label is off its own figure" to "a criminal faction with a stored figure and the band of that figure" |
+| `tests/domain/facts/seatOutranked.test.js` :: the control | `r2s-under_siege-city-1` (its seat's word stale; true word Dominant, outranked by none) | `r2s-under_siege-city-4`, the nearest town of the same stress and tier holding the test's own predicate: its Merchant Guild Council (Minor) under a Military/Guard rated Strong |
+No golden, pin or ceiling taken again in the patch beyond these two.
+### FOR THE OWNER (old beside new; each his to strike)
+ENGINE-CURE 18's rows stand as they were (the words by pair: 349, 284, 173, 29, 12; the clergy line 17; the merchants'
+civic line 24). THE WIDENING ADDS, all lines the engine already writes for a power of that word, over the laws' corpora
+(none in the 525, where no word falls): 25 descriptions, among them "Dominant commercial class; ..." becoming "Merchants
+with local reach; ..." (6), "Church holds substantial temporal power; ..." becoming "Clergy are present but operate at the
+margins of civic life; ..." (4 under Minor, 1 under Suppressed), and the rest one to three each, every one a rung for
+Minor or Suppressed.
+| Town | Power | Share | Old word | New word | Description before | after |
+|---|---|---|---|---|---|---|
+| hamlet, germanic, forest, isolated (golden-master-v3, through the boundary) | Feudal Stewardship (the ruler) | 100 | Strong | Dominant | "A lord's steward administers the settlement; ..." | the same |
+| city, germanic, plains, road (golden-master-v3, through the boundary) | Religious Authorities | 18 | Minor | Significant | "Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited." | "The faith holds no office in the hall, but its moral authority is real and its word carries political weight here." |
+| metropolis, `r2r-metropolis-3` (the bar5 law's corpus): A WORD FALLS | Religious Authorities | 17 | Significant | Minor | "Church holds substantial temporal power; tithes fund civic works and the clergy's opinion on appointments carries decisive weight." | "Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited." |
+### THE POWER-WORDS LANE (`lane/power-words-2026-12-05` at `66388e72d0`, read first, nothing merged, N-60 point 5 (c))
+| Of that lane | Taken | Left, and why |
+|---|---|---|
+| the claims settled again after the words move (`powerWordsAtBirth.js` calls `settleClaimsToLabel`) | the idea, and the house names as it derives them (`nativeSemanticNames` over the native houses) | its call re-runs the whole settler, whose seat, warehouse and holder rules read no word and would move descriptions no word moved; here only the two label rules, only on moved seats |
+| the conserve moved ahead of the readers (`conserveAheadOfReaders`) | nothing | it moves where every reader before the conservation reads, beyond the seven bounds; the measure above shows none of those readers stands stale but the noble faces |
+| `powerWordsOfShares` / `withPowerWordsOfShares` (a second home for the relabel; loads, events, the players' page) | nothing | the one-table reset as held is the unit; loads, events and the printed figures are outside it |
+| the two control re-picks of `81446f65f` | the seeds, offered for signing (above) | a re-pick is not this seat's to sign under bound (7) |
+| the old save shape, the figures lane's guard, the held-key census row | nothing | outside the unit |
+### SIGNED BY THE SEAT (N-96)
+- (b) the second reading's home: `conserveSeatPower`, not the assembly step (two equal cures; this one adds no import to the
+  assembly step and no name read). `assembleSettlement.js` changes one line, line count unchanged.
+- (b) a rung written at a lower word stays beside a word that ROSE: the settler's own rule refuses only a claim a low word
+  denies and never raises a rung; the original claim is not stored, so a raise is not the settler's to make. In the 525 the
+  tail's clergy settler already lifts the one line it governs (17).
+- (b) `seatOutranked`'s new control: the nearest seed of the same corpus, stress and tier.
+### Named, not built (optional follow-ups)
+- `castPowers.js :: nobleFacesAtStanding` raises a noble body's face to the band of the power's word at the coherence seam,
+  before the conservation: 109 cards of the 525 now stand a band below their power's risen word. It moves a person's stored
+  influence and figure, not a sentence: outside N-58 point 1 (a) as worded; a second reading there moves people's figures.
+- A rung written at a lower word beside a word that rose (above).
+- `economyReconciliation.powerLabelFor`, `neighbourFactions.powerLabelFor`: second spellings of the one table (ENGINE-CURE 18).
+
+## ENGINE-CURE 19: CLOSE. HELD (no code pushed; the documents, the measures and the unit as a patch pushed)
+### Resume plan, for a successor starting alone
+1. Read the chair's ruling on this STOP (the record, entries naming ENGINE-CURE 19 or this lane).
+2. `git apply docs/chair/2026-12-05/sixteenth/engine-cure/patches/ec19-unit-held.patch` on the lane's tip gives the whole
+   unit. If the ruling signs the two re-picks, edit only `tests/generators/houseDescLateReRead.test.js` (KEEP
+   `r2r-city-29` to `r2r-city-139`) and `tests/generators/stressLateReRead.test.js` (NEVER
+   `r2s-insurgency-metropolis-1` to `r2s-insurgency-metropolis-3`), each with a line naming the ruling, and run both.
+3. Run, one at a time: the four arms (table above); `node docs/chair/2026-12-05/sixteenth/engine-cure/tools/plants-ec19.mjs`
+   (five plants, each red, files equal after); the tool both modes; the field proofs (both modes of
+   `powerWordFields.measure.mjs`, and `lawCorpora.measure.mjs`, base and cure, then `powerWordFields.diff.mjs`); the
+   readers' census `powerWordReaders.measure.mjs` (BIRTH=1). Expected: the figures above.
+4. Commit by explicit paths (the three source files, the four test files, the two re-picked tests, STATE) and push by the
+   refspec; the arms and the cure in one push.
