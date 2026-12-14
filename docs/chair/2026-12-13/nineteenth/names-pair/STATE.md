@@ -10,7 +10,8 @@ matched at seating). Lane `lane/names-pair-2026-12-14`, cut at the joined tree's
 | unit | what | sha |
 |---|---|---|
 | 1 | THE BASE, measured (below) | no commit |
-| 2 | THE THREE TITLES LEAVE THE PLAIN TABLE | the commit that carries this line |
+| 2 | THE THREE TITLES LEAVE THE PLAIN TABLE | `77398bb33d` |
+| 3 | THE CULTURE'S OWN TITLE OF AN OFFICE, and the latent cells | the commit that carries this line |
 
 ## UNIT 1: THE BASE (at `388a09122bca`)
 
@@ -55,6 +56,61 @@ worktree at `388a09122bca`):
 
 The named files on the cure: the same 7 reds in the same 6 files as the base, case for case; nothing new.
 
+## UNIT 3: THE CULTURE'S OWN TITLE OF AN OFFICE (N-72 with N-73 point 1 (b) replacing its point 2 (a); N-72 points 3 and 4)
+
+`src/data/cultureOfficeTitles.js` now holds TWO tables of one shape. `CULTURE_OFFICE_TITLES`: the office's OWN title in a
+culture, only where family C's reading grades it searched and right (a stored word the reading left standing; a word "own
+of the age" set beside a plain one with a search grade). `CULTURE_PLAIN_OFFICE_TITLES` (new): the reading's plain word
+where it differs from the fallback. Readers: `officeOwnTitleOf` (new), `officePlainTitleOf` (new), and `officeTitleOf` as
+before ("the culture's word": the own, else the plain, else the base ladder; null where today's title stands).
+
+THE CELLS THAT MOVED (every other cell stands as it was):
+
+| culture | office (sizes) | old | plain word | own word |
+|---|---|---|---|---|
+| Latin | sovereign (metropolis) | Imperator / Imperatrix | Emperor / Empress (the base) | Imperator / Augusta |
+| Latin | council (town to metropolis) | Consul, First Consul | Magistrate | Duumvir |
+| Latin | merchant (metropolis) | (none) | Magistrate | Duumvir (addendum Q1) |
+| Latin | military (city, metropolis) | Dux | Prefect | none |
+| Latin | arcane (city, metropolis) | Archmagister | today's (struck) | none |
+| Celtic | sovereign (town; metropolis) | Chieftain; High King / High Queen | King / Queen; High King / High Queen | none |
+| Celtic | headman (village, town) | Chieftain | Chief | none |
+| Celtic | council (town to metropolis) | Vergobret | today's (struck, as ruled) | none |
+| Arabic | sovereign (metropolis), a woman | Sultana | Empress (the base) | none (a man: Sultan stands) |
+| Arabic | headman (thorp to village) | Mukhtar | Headman / Chief | none |
+| Arabic | merchant (town to metropolis) | Shahbandar | Chief Merchant | none |
+| Norse | sovereign (city; metropolis) | King / Queen; High King / High Queen | the same, as plain words | none |
+| Norse | headman (village to metropolis) | Jarl | today's (struck, N-73 point 1 (b) (v)) | none |
+| Slavic | council (town to metropolis) | Golova | Elder | none |
+| Slavic | merchant (town to metropolis) | Gost | today's (struck) | none |
+| East-Asian | all eight stored words (N-73 point 1 (d) (v)) | Daimyo, Daikan, Bugyo, Nanushi, Toshiyori, Tairo, Kumigashira, Obangashira | Lord / Lady; Steward (struck); Magistrate, Prefect; Headman / Chief, Ward Head; Councillor, Grand Councillor; Elder; Captain, Guard Captain | none |
+| Mesoamerican | sovereign; appointed; headman; elders; military | Tlatoani, Huey Tlatoani; Calpixqui; Calpullec; Huehue / Ilama; Tlacateccatl | Ruler, King / Queen; Steward; Headman / Chief; Elder; Commander | none |
+| South-Asian | appointed (town to metropolis) | Faujdar, Subahdar | Governor (the base) | Vishayapati |
+| South-Asian | headman (thorp to village) | Mukhiya | today's (struck) | none |
+| South-Asian | council (village, town) | Sarpanch | today's (struck) | none |
+| South-Asian | elders (thorp to town) | Sarpanch | today's (struck) | Mahattara |
+| South-Asian | merchant; guild (town to metropolis) | Nagarsheth; Jetthaka | today's (struck) | Shreshthin (both) |
+| Steppe | headman; elders | Beg / Begim; Biy | today's (struck) | none |
+| Steppe | council (town to metropolis) | Biy | today's (struck) | Ulus Beg |
+
+Germanic and Greek: every cell stands ("Burgomaster" is the Germanic-inspired culture's own word, headman and council,
+town to metropolis, and no other culture's).
+
+THE LATENT CELLS (N-72 point 3, `src/data/namingData.js` `titles`, which print nowhere): 37 cells graded searched take
+the plain key word as tabled: Arabic 10 (mayor, council, lord, lady, guild master, inquisitor, priest, harbor master,
+smuggler, tax collector); South-Asian 1 (priest); East-Asian 1 (banker); Mesoamerican 3 (lord, sage, master); Steppe 9
+(lord, guild, captain, overseer, magistrate, tax collector, council, wizard, sage); Latin 4 (archmage, smuggler, tax
+collector, guild master); Greek 5 (mayor, priest, master, tax collector, fence); Norse 3 (mayor, lord, lady); Celtic 1
+(archmage). Cells graded recalled, not reached, silent or with nothing found are NOT BUILT: rows for WORDS CHECK 2.
+
+NOTHING PRINTED OR BORN MOVES: no reader hands these tables a culture today, and no draw reads a latent word. Proven: the
+golden corpus's 525 and the 360 random births, made on unit 2's tree and on this one: 885 of 885 digests equal.
+
+NOT BUILT, NAMED: the addendum's Norse council names ("Town Assembly", "City Assembly", "Assembly", "Free Men's
+Assembly") are a government's names, not an office's title: no cell of this file holds them.
+
+The named files (the 22, `seatTransfer`, the four naming files): the same 7 reds as the base, case for case.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -62,16 +118,25 @@ The named files on the cure: the same 7 reds in the same 6 files as the base, ca
 | `tests/helpers/dualHatOracle.js` | Merchant Council 'Burgomaster', Merchant City Council 'Lord Burgomaster', Grand Merchant Senate 'Doge' | 'First Magnate' each | the oracle's literals follow the ruled table (unit 2) |
 | `tests/data/cultureOfficeTitles.test.js` (the fallback pin) | Grand Merchant Senate falls back to 'Doge' | 'First Magnate' | unit 2 |
 | `tests/data/cultureOfficeTitles.test.js` (the reverse read) | `officeWordInfo('Doge')` is a merchant word | `officeWordInfo('First Magnate')`, the same expectation | 'Doge' is no longer written by any table |
+| `tests/data/cultureOfficeTitles.test.js` (unit 3) | the TITLES-1, -2 and -3 pins of the cells family C moved (Jarl as the Norse headman; Daimyo; Sultana; Golova, Gost; the East-Asian four rows; Tlacateccatl; Sarpanch; Jetthaka; Beg, Begim, Biy; Chieftain as the Celtic headman; Calpullec; Huehue, Ilama; their reverse reads) | the ruled cells (the table above); the CELLS list and the shape laws read both tables; one cell may hold a man's word with no woman's form, pinned to that cell alone | unit 3 |
+| unit 3's shape | one table | the own table and the plain table, `officeTitleOf` unchanged in meaning | the cheaper of two honest shapes: most pins stand |
+| unit 3, Arabic sovereign metropolis, a woman | Sultana | her plain word alone, the base's Empress | the reading's "Queen" beside a man's "Emperor (Sultan)" reads as two ranks; the base pair is the cheaper honest reading |
+| unit 3, Latin council at a metropolis | First Consul | Magistrate (Duumvir) | N-72 point 2 (g): "as in a town and a city", whose own term the reading gives |
+| unit 3, the plain "Headman" | a single word | the pair Headman / Chief | the table's own law (a word that names a sex is a pair); the pair is the base honorific pool's, ruled (TAIL-TITLES-2 KT1) |
+| unit 3, readings marked "(the base)" or "falls back" | a plain word | the cell struck to today's title | the reading names the fallback itself |
+| unit 3, own words not taken | panchakula (South-Asian council: the board, not its head); the zemsky starosta (Slavic council: an explanation, not set as "own of the age"); the merchants' starosta (Slavic: "nearest own") | none | not an own title for the office as tabled |
 | unit 2's word | three rungs | First Magnate | a choice between two honest readings (the merchant seat's own plain word, or the size's civic "Mayor" / "Lord Mayor"): the merchant seat's, which the readers' own plain reading ("the first of the merchants") also names |
 
 ## LISTED FOR THE JOIN'S ONE SIGNING
 
-- Nothing from unit 2: no golden row, no stored figure moves.
+- Nothing from unit 2 or unit 3: no golden row, no stored figure moves.
 
 ## FOR THE JOINER
 
-- `src/data/officeTitles.js`, `tests/helpers/dualHatOracle.js`, `tests/data/cultureOfficeTitles.test.js`: no other lane
-  is known to write them at this tip.
+- `src/data/officeTitles.js`, `tests/helpers/dualHatOracle.js`, `tests/data/cultureOfficeTitles.test.js`,
+  `src/data/cultureOfficeTitles.js`, `src/data/namingData.js` (the `titles` blocks only): no other lane is known to write
+  them at this tip. The name forms' builder writes name lists in `namingData.js`: the two meet line by line, no line in
+  common expected.
 
 ## RESUME PLAN (current at every push; a successor on another account starts here alone)
 
@@ -79,6 +144,11 @@ The named files on the cure: the same 7 reds in the same 6 files as the base, ca
    tip; `npm ci`. Read COMMON-NINETEENTH and the start file on the record (`lane/chair-2026-11-08`), this STATE whole, and
    every chair entry newer than N-122 that names this seat or lane.
 2. The base figures above are this tree's (N-96 (d)): take them; run only the files a unit touches.
-3. Next: unit 3 (the culture's own title of an office, `src/data/cultureOfficeTitles.js`, cell by cell from family C's
-   table on `lane/words-check-2026-12-13` at `19618035001c`, N-72 with N-73 point 1 (b) replacing its point 2 (a)), then
-   units 4 to 10 of the start file in order.
+3. Units 2 and 3 are built. Next: unit 4, THE DOOR KNOWS ITS FACE: give `src/data/officeHolderForms.js :: officeAsHeld`
+   (or a sibling in that zero-import leaf) the three faces, reading the town's culture as `cardDoor.js` reads it, and the
+   holder's family and size; the plain word from the stored role (or `officePlainTitleOf` where the culture sets one), the
+   own word from `officeOwnTitleOf`; then each of the 37 callers (the census, `peoples-count/UNIT-7.md` on
+   `lane/peoples-count-2026-12-14` at `61cb1089`) names its face. Then units 5 to 10 of the start file in order.
+4. Scratch proofs (never committed): `gen.mjs` (the golden corpus) and `gen2.mjs` (360 random births, seeds
+   `np2-<tier>-<n>`) write each town's digest and its gzipped record; `compare.mjs` walks every differing leaf. Rebuild
+   them from this STATE's words if a later unit moves births.

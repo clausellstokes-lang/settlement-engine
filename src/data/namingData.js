@@ -789,7 +789,7 @@ export const NAMING_DATA = {
       inquisitor: "Inquisitor",
       master: "Magister",
       captain: "Tribunus",
-      archmage: "Archmagus",
+      archmage: "Archmage", // N-72 point 3 (family C, searched)
       templar: "Miles Templi",
       harbor_master: "Praefectus Portus",
       overseer: "Procurator",
@@ -797,10 +797,10 @@ export const NAMING_DATA = {
       clerk: "Scriba",
       healer: "Medicus",
       banker: "Argentarius",
-      guild_master: "Decurio",
-      tax_collector: "Exactator",
+      guild_master: "Guild Master", // N-72 point 3 (family C, searched)
+      tax_collector: "Tax Collector", // N-72 point 3 (family C, searched)
       fence: "Receptor",
-      smuggler: "Contrabandista",
+      smuggler: "Smuggler", // N-72 point 3 (family C, searched)
       council: "Senator",
       alchemist: "Alchymista",
       sorcerer: "Haruspex"
@@ -1154,7 +1154,7 @@ export const NAMING_DATA = {
       inquisitor: "Witchfinder",
       master: "Craftmaster",
       captain: "Warlord",
-      archmage: "Archdruid",
+      archmage: "Archmage", // N-72 point 3 (family C, searched)
       templar: "Knight",
       harbor_master: "Harbormaster",
       overseer: "Steward",
@@ -1511,31 +1511,31 @@ export const NAMING_DATA = {
       "ibn Umar"
     ],
     titles: {
-      mayor: "Emir",
+      mayor: "Mayor", // N-72 point 3 (family C, searched)
       guild: "Shaykh",
-      priest: "Imam",
+      priest: "Priest", // N-72 point 3 (family C, searched)
       guard: "Qaid",
-      lord: "Sultan",
-      lady: "Sultana",
+      lord: "Lord", // N-72 point 3 (family C, searched)
+      lady: "Lady", // N-72 point 3 (family C, searched)
       merchant: "Tajir",
       sage: "Hakim",
       wizard: "Sahir",
-      inquisitor: "Muhtasib",
+      inquisitor: "Inquisitor", // N-72 point 3 (family C, searched)
       master: "Ustadh",
       captain: "Naqib",
       archmage: "Archsahir",
       templar: "Faris",
-      harbor_master: "Shahbandar",
+      harbor_master: "Harbor Master", // N-72 point 3 (family C, searched)
       overseer: "Nazir",
       magistrate: "Qadi",
       clerk: "Katib",
       healer: "Tabib",
       banker: "Sarraf",
-      guild_master: "Rais",
-      tax_collector: "Amildar",
+      guild_master: "Guild Master", // N-72 point 3 (family C, searched)
+      tax_collector: "Tax Collector", // N-72 point 3 (family C, searched)
       fence: "Simsaar",
-      smuggler: "Muharrib",
-      council: "Wali",
+      smuggler: "Smuggler", // N-72 point 3 (family C, searched)
+      council: "Council", // N-72 point 3 (family C, searched)
       alchemist: "Kimiyagar",
       sorcerer: "Sahir"
     }
@@ -1867,12 +1867,12 @@ export const NAMING_DATA = {
       "Vifilsson"
     ],
     titles: {
-      mayor: "Jarl",
+      mayor: "Mayor", // N-72 point 3 (family C, searched)
       guild: "Guildmeister",
       priest: "Godi",
       guard: "Huskarl",
-      lord: "Konungr",
-      lady: "Drottning",
+      lord: "Lord", // N-72 point 3 (family C, searched)
+      lady: "Lady", // N-72 point 3 (family C, searched)
       merchant: "Kjopmadr",
       sage: "Skald",
       wizard: "Völva",
@@ -2660,7 +2660,7 @@ export const NAMING_DATA = {
       magistrate: "Pansidian",
       clerk: "Shudi",
       healer: "Yishi",
-      banker: "Qianzhuang",
+      banker: "Banker", // N-72 point 3 (family C, searched)
       guild_master: "Gonghuizhang",
       tax_collector: "Shuishou",
       fence: "Zhongjianren",
@@ -2969,13 +2969,13 @@ export const NAMING_DATA = {
       guild: "Pochtecatl",
       priest: "Tlamacazqui",
       guard: "Cuachic",
-      lord: "Huey Tlatoani",
+      lord: "Lord", // N-72 point 3 (family C, searched)
       lady: "Cihuapilli",
       merchant: "Oztomecatl",
-      sage: "Toltec",
+      sage: "Sage", // N-72 point 3 (family C, searched)
       wizard: "Nahualli",
       inquisitor: "Teohuatzin",
-      master: "Huehue",
+      master: "Master", // N-72 point 3 (family C, searched)
       captain: "Yaotequihua",
       archmage: "Tlacatecolotl",
       templar: "Cuauhpilli",
@@ -3342,7 +3342,7 @@ export const NAMING_DATA = {
     titles: {
       mayor: "Prabandha",
       guild: "Shreni Mukhya",
-      priest: "Purohit",
+      priest: "Priest", // N-72 point 3 (family C, searched)
       guard: "Senani",
       lord: "Raja",
       lady: "Rani",
@@ -3664,30 +3664,30 @@ export const NAMING_DATA = {
     ],
     titles: {
       mayor: "Darugachi",
-      guild: "Baskak",
+      guild: "Guild", // N-72 point 3 (family C, searched)
       priest: "Shaman",
       guard: "Kheshig",
-      lord: "Khan",
+      lord: "Lord", // N-72 point 3 (family C, searched)
       lady: "Khatun",
       merchant: "Ortaq",
-      sage: "Bakhshi",
-      wizard: "Böge",
+      sage: "Sage", // N-72 point 3 (family C, searched)
+      wizard: "Wizard", // N-72 point 3 (family C, searched)
       inquisitor: "Yarguchi",
       master: "Noyan",
-      captain: "Minghan",
+      captain: "Captain", // N-72 point 3 (family C, searched)
       archmage: "Ongon Böge",
       templar: "Baghatur",
       harbor_master: "Süin Darugachi",
-      overseer: "Jarghuchi",
-      magistrate: "Bitikchi",
+      overseer: "Overseer", // N-72 point 3 (family C, searched)
+      magistrate: "Magistrate", // N-72 point 3 (family C, searched)
       clerk: "Bicheachi",
       healer: "Otachi",
       banker: "Baliqchi",
       guild_master: "Ortaq Bashi",
-      tax_collector: "Qubchuri",
+      tax_collector: "Tax Collector", // N-72 point 3 (family C, searched)
       fence: "Dulat",
       smuggler: "Qara Bazar",
-      council: "Kurultai",
+      council: "Council", // N-72 point 3 (family C, searched)
       alchemist: "Kimiya",
       sorcerer: "Boo Mörgöl"
     }
@@ -4005,9 +4005,9 @@ export const NAMING_DATA = {
       "Zotikos"
     ],
     titles: {
-      mayor: "Exarchos",
+      mayor: "Mayor", // N-72 point 3 (family C, searched)
       guild: "Protosynephoros",
-      priest: "Hieromonachos",
+      priest: "Priest", // N-72 point 3 (family C, searched)
       guard: "Strategos",
       lord: "Despotes",
       lady: "Despoina",
@@ -4015,7 +4015,7 @@ export const NAMING_DATA = {
       sage: "Philosophos",
       wizard: "Magos",
       inquisitor: "Exetastes",
-      master: "Protospatharos",
+      master: "Master", // N-72 point 3 (family C, searched)
       captain: "Taxiarchos",
       archmage: "Archamagos",
       templar: "Akrites",
@@ -4026,8 +4026,8 @@ export const NAMING_DATA = {
       healer: "Iatros",
       banker: "Trapezites",
       guild_master: "Protokometes",
-      tax_collector: "Koiaistor",
-      fence: "Agyrtes",
+      tax_collector: "Tax Collector", // N-72 point 3 (family C, searched)
+      fence: "Fence", // N-72 point 3 (family C, searched)
       smuggler: "Lathremporikos",
       council: "Symvoulios",
       alchemist: "Alchemikos",

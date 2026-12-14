@@ -6,8 +6,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
-  BASE_OFFICE_TITLES, CRIME_BOSSES_HEADING, crimeBossesHeading, CULTURE_OFFICE_TITLES, CULTURE_OFFICE_WORDS,
-  GOVERNMENT_FAMILY, OFFICE_FAMILIES, OFFICE_TIERS, officeFamilyOfForm, officeTitleIn, officeTitleOf, officeWordInfo,
+  BASE_OFFICE_TITLES, CRIME_BOSSES_HEADING, crimeBossesHeading, CULTURE_OFFICE_TITLES, CULTURE_OFFICE_WORDS, CULTURE_PLAIN_OFFICE_TITLES,
+  GOVERNMENT_FAMILY, OFFICE_FAMILIES, OFFICE_TIERS, officeFamilyOfForm, officeOwnTitleOf, officePlainTitleOf, officeTitleIn, officeTitleOf, officeWordInfo,
   TODAY_FAMILIES, todayOfficeTitle,
 } from '../../src/data/cultureOfficeTitles.js';
 import { OFFICE_TITLES } from '../../src/data/officeTitles.js';
@@ -21,6 +21,9 @@ const CELLS = [
   ...Object.entries(BASE_OFFICE_TITLES).flatMap(([family, rungs]) => Object.entries(rungs).map(([tier, cell]) => ({ culture: 'base', family, tier, cell }))),
   ...Object.entries(CULTURE_OFFICE_TITLES).flatMap(([culture, rows]) => Object.entries(rows).flatMap(([family, rungs]) =>
     Object.entries(rungs).map(([tier, cell]) => ({ culture, family, tier, cell })))),
+  // NAMES PAIR 1 (unit 3): the cultures' plain words, read by every law the own words are
+  ...Object.entries(CULTURE_PLAIN_OFFICE_TITLES).flatMap(([culture, rows]) => Object.entries(rows).flatMap(([family, rungs]) =>
+    Object.entries(rungs).map(([tier, cell]) => ({ culture: `${culture} (plain)`, family, tier, cell })))),
 ];
 /** @param {any} cell */
 const formsOf = (cell) => (typeof cell === 'string' ? [cell] : [cell.male, cell.female]);
@@ -41,6 +44,7 @@ const ENGINE_NAMES = [...new Set([
 describe('TITLES-1 · the table\'s shape', () => {
   it('every culture is a culture the engine names, every family one of the thirteen, every size one of the six', () => {
     for (const culture of Object.keys(CULTURE_OFFICE_TITLES)) expect(CULTURE_PROFILE_KEYS).toContain(culture);
+    for (const culture of Object.keys(CULTURE_PLAIN_OFFICE_TITLES)) expect(CULTURE_PROFILE_KEYS).toContain(culture);
     expect(Object.keys(CULTURE_OFFICE_TITLES).sort()).toEqual([...CULTURE_PROFILE_KEYS].sort());
     for (const { family, tier } of CELLS) {
       expect(OFFICE_FAMILIES).toContain(family);
@@ -51,8 +55,12 @@ describe('TITLES-1 · the table\'s shape', () => {
   });
 
   it('every cell is a plain word a DM can say: a non-empty trimmed string, or a pair of two different ones', () => {
+    // NAMES PAIR 1 (unit 3): one cell holds a man's own word with no searched woman's form beside it (family C: the
+    // woman's Sultana does not stand), and only that one
+    expect(CELLS.filter(({ cell }) => typeof cell !== 'string' && cell.female === '').map(({ culture, family, tier }) => `${culture}.${family}.${tier}`))
+      .toEqual(['arabic.sovereign.metropolis']);
     for (const { cell } of CELLS) {
-      for (const form of formsOf(cell)) {
+      for (const form of formsOf(cell).filter((f, i) => !(i === 1 && f === '' && cell.male === 'Sultan'))) {
         expect(typeof form).toBe('string');
         expect(form).toBe(form.trim());
         expect(form.length).toBeGreaterThan(1);
@@ -64,7 +72,8 @@ describe('TITLES-1 · the table\'s shape', () => {
 
   it('no culture holds a faith row (CT4) or a criminal row (the chair\'s hold pending the owner)', () => {
     expect(Object.keys(CULTURE_OFFICE_TITLES)).toHaveLength(11);
-    for (const rows of Object.values(CULTURE_OFFICE_TITLES)) {
+    for (const [culture, ownRows] of Object.entries(CULTURE_OFFICE_TITLES)) {
+      const rows = { ...ownRows, ...(CULTURE_PLAIN_OFFICE_TITLES[culture] || {}) }; // NAMES PAIR 1 (unit 3): the own and the plain words together
       expect(Object.keys(rows)).toContain('sovereign');
       expect(Object.keys(rows)).not.toContain('faith'); // anchored: the same keys hold 'sovereign' (asserted above), for all eleven cultures
       expect(Object.keys(rows)).not.toContain('underboss'); // anchored: the same keys hold 'sovereign' (asserted above), for all eleven cultures
@@ -101,7 +110,7 @@ describe('TITLES-1 · CT3, a crown word belongs to the ruler who answers to no o
   });
   it('the sovereign switch is read for the headman alone: a council\'s first or a ruler sent by another never takes it', () => {
     expect(officeTitleOf({ family: 'headman', tier: 'city', culture: 'norse', sovereign: true, sex: 'male' })).toBe('King');
-    expect(officeTitleOf({ family: 'headman', tier: 'city', culture: 'norse', sovereign: false })).toBe('Jarl');
+    expect(officeTitleOf({ family: 'headman', tier: 'city', culture: 'norse', sovereign: false })).toBeNull(); // N-73 point 1 (b) (v): the great lord's word left the headman's cell
     expect(officeTitleOf({ family: 'council', tier: 'city', culture: 'norse', sovereign: true })).toBe('Lawspeaker');
     expect(officeTitleOf({ family: 'appointed', tier: 'city', culture: 'norse', sovereign: true })).toBe('Jarl');
     expect(officeTitleOf({ family: 'appointed', tier: 'city', culture: 'latin', sovereign: true })).toBe('Legate');
@@ -124,7 +133,8 @@ describe('TITLES-1 · CT1, a cell the table does not hold falls back to today\'s
         for (const tier of OFFICE_TIERS) {
           const got = officeTitleIn({ family, tier, culture, government: name });
           expect(got.length).toBeGreaterThan(0);
-          const own = culture && Object.hasOwn(CULTURE_OFFICE_TITLES, culture) ? CULTURE_OFFICE_TITLES[culture][family]?.[tier] : undefined;
+          const cellIn = (/** @type {any} */ t) => (culture && Object.hasOwn(t, culture) ? t[culture][family]?.[tier] : undefined);
+          const own = cellIn(CULTURE_OFFICE_TITLES) || cellIn(CULTURE_PLAIN_OFFICE_TITLES); // NAMES PAIR 1 (unit 3): the own word, else the plain
           if (own) expect(got).toBe(typeof own === 'string' ? own : own.male);
           else { expect(got, `${culture} ${name} ${tier}`).toBe(officeTitleFor(name, tier)); fellBack += 1; }
         }
@@ -147,7 +157,7 @@ describe('TITLES-1 · CT1, a cell the table does not hold falls back to today\'s
   it('a culture without a word reads the base ladder, never another culture\'s word', () => {
     expect(officeTitleOf({ family: 'appointed', tier: 'town', culture: 'norse' })).toBe('Governor');
     expect(officeTitleOf({ family: 'sovereign', tier: 'hamlet', culture: 'arabic' })).toBe('Chieftain');
-    expect(officeTitleOf({ family: 'sovereign', tier: 'town', culture: 'east_asian' })).toBe('Daimyo');
+    expect(officeTitleOf({ family: 'sovereign', tier: 'town', culture: 'east_asian' })).toBe('Lord'); // N-73 point 1 (d) (v)
     expect(officeTitleOf({ family: 'sovereign', tier: 'metropolis', culture: 'east_asian', sex: 'female' })).toBe('Empress');
   });
 });
@@ -180,11 +190,12 @@ describe('TITLES-1 · CT4, the words', () => {
     }
   });
   it('the holder\'s form: a woman the female word, a man or an unstated sex the male', () => {
-    expect(officeTitleOf({ family: 'sovereign', tier: 'metropolis', culture: 'arabic', sex: 'female' })).toBe('Sultana');
+    expect(officeTitleOf({ family: 'sovereign', tier: 'metropolis', culture: 'arabic', sex: 'female' })).toBe('Empress'); // family C: Sultana does not stand
+    expect(officeOwnTitleOf({ family: 'sovereign', tier: 'metropolis', culture: 'arabic', sex: 'female' })).toBeNull();
     expect(officeTitleOf({ family: 'sovereign', tier: 'metropolis', culture: 'arabic', sex: 'male' })).toBe('Sultan');
     expect(officeTitleOf({ family: 'sovereign', tier: 'metropolis', culture: 'arabic' })).toBe('Sultan');
     expect(officeTitleOf({ family: 'elders', tier: 'village', culture: 'arabic', sex: 'female' })).toBe('Sheikha');
-    expect(officeTitleOf({ family: 'headman', tier: 'village', culture: 'norse', sex: 'female' })).toBe('Jarl');
+    expect(officeTitleOf({ family: 'sovereign', tier: 'village', culture: 'norse', sex: 'female' })).toBe('Jarl'); // NAMES PAIR 1: the headman's cell is struck
   });
 });
 
@@ -236,18 +247,19 @@ describe('TITLES-2 · the cells filled by research (each word\'s gloss and sourc
     ['arabic', 'military', [null, null, 'Qaid', 'Qaid', 'Amir al-Juyush', 'Amir al-Juyush']],
     ['norse', 'military', [null, null, 'Hersir', 'Hersir', 'Stallari', 'Stallari']],
     ['slavic', 'appointed', ['Tiun', 'Tiun', 'Tiun', 'Namestnik', 'Namestnik', 'Namestnik']],
-    ['slavic', 'council', [null, null, null, 'Golova', 'Golova', 'Golova']],
-    ['slavic', 'merchant', [null, null, null, 'Gost', 'Gost', 'Gost']],
-    ['east_asian', 'headman', ['Nanushi', 'Nanushi', 'Nanushi', 'Toshiyori', 'Toshiyori', 'Toshiyori']],
-    ['east_asian', 'council', [null, null, null, 'Toshiyori', 'Toshiyori', 'Tairo']],
-    ['east_asian', 'elders', [null, null, null, 'Toshiyori', 'Toshiyori', 'Toshiyori']],
-    ['east_asian', 'military', [null, null, 'Kumigashira', 'Obangashira', 'Obangashira', 'Obangashira']],
-    ['mesoamerican', 'military', [null, null, null, 'Tlacateccatl', 'Tlacateccatl', 'Tlacateccatl']],
-    ['south_asian', 'elders', ['Sarpanch', 'Sarpanch', 'Sarpanch', 'Sarpanch', null, null]],
-    ['south_asian', 'guild', [null, null, null, 'Jetthaka', 'Jetthaka', 'Jetthaka']],
-    ['steppe', 'headman', [null, null, 'Beg', 'Beg', 'Beg', 'Beg']],
-    ['steppe', 'council', [null, null, null, 'Biy', 'Biy', 'Biy']],
-    ['steppe', 'elders', ['Biy', 'Biy', 'Biy', 'Biy', 'Biy', 'Biy']],
+    // NAMES PAIR 1 (unit 3): the rows family C moved, as N-72 and N-73 point 1 (b) rule them
+    ['slavic', 'council', [null, null, null, 'Elder', 'Elder', 'Elder']],
+    ['slavic', 'merchant', [null, null, null, null, null, null]],
+    ['east_asian', 'headman', ['Headman', 'Headman', 'Headman', 'Ward Head', 'Ward Head', 'Ward Head']],
+    ['east_asian', 'council', [null, null, null, 'Councillor', 'Councillor', 'Grand Councillor']],
+    ['east_asian', 'elders', [null, null, null, 'Elder', 'Elder', 'Elder']],
+    ['east_asian', 'military', [null, null, 'Captain', 'Guard Captain', 'Guard Captain', 'Guard Captain']],
+    ['mesoamerican', 'military', [null, null, null, 'Commander', 'Commander', 'Commander']],
+    ['south_asian', 'elders', ['Mahattara', 'Mahattara', 'Mahattara', 'Mahattara', null, null]],
+    ['south_asian', 'guild', [null, null, null, 'Shreshthin', 'Shreshthin', 'Shreshthin']],
+    ['steppe', 'headman', [null, null, null, null, null, null]],
+    ['steppe', 'council', [null, null, null, 'Ulus Beg', 'Ulus Beg', 'Ulus Beg']],
+    ['steppe', 'elders', [null, null, null, null, null, null]],
   ];
 
   it('each filled row reads its words at its sizes, and a size left open reads the fallback (today\'s title or the base ladder)', () => {
@@ -266,13 +278,14 @@ describe('TITLES-2 · the cells filled by research (each word\'s gloss and sourc
 
   it('the forms by sex, and the reverse read of the new words for SEAT-1', () => {
     expect(officeTitleOf({ family: 'appointed', tier: 'hamlet', culture: 'latin', sex: 'female' })).toBe('Vilica');
-    expect(officeTitleOf({ family: 'headman', tier: 'town', culture: 'steppe', sex: 'female' })).toBe('Begim');
-    expect(officeTitleOf({ family: 'headman', tier: 'town', culture: 'steppe' })).toBe('Beg');
+    expect(officeTitleOf({ family: 'headman', tier: 'town', culture: 'steppe', sex: 'female' })).toBeNull(); // family C: the headman falls back
+    expect(officeTitleOf({ family: 'headman', tier: 'town', culture: 'steppe' })).toBeNull();
     expect(officeTitleOf({ family: 'headman', tier: 'city', culture: 'steppe', sovereign: true, sex: 'female' })).toBe('Khatun');
     expect(officeWordInfo("Ra'is")).toEqual({ families: ['council', 'headman'], sovereign: false, crown: false, sex: null });
-    expect(officeWordInfo('Toshiyori')).toEqual({ families: ['council', 'elders', 'headman'], sovereign: false, crown: false, sex: null });
-    expect(officeWordInfo('Biy')).toEqual({ families: ['council', 'elders'], sovereign: false, crown: false, sex: null });
-    expect(officeWordInfo('Begim')).toEqual({ families: ['headman'], sovereign: false, crown: false, sex: 'female' });
+    expect(officeWordInfo('Toshiyori')).toBeNull(); // NAMES PAIR 1 (unit 3): words family C took out are written by no table
+    expect(officeWordInfo('Biy')).toBeNull();
+    expect(officeWordInfo('Begim')).toBeNull();
+    expect(officeWordInfo('Ward Head')).toEqual({ families: ['headman'], sovereign: false, crown: false, sex: null });
     expect(officeWordInfo('Vilicus')).toEqual({ families: ['appointed'], sovereign: false, crown: false, sex: 'male' });
     expect(officeWordInfo('Amir al-Juyush')).toEqual({ families: ['military'], sovereign: false, crown: false, sex: null });
     expect(officeWordInfo('praetor')).toEqual({ families: ['headman'], sovereign: false, crown: false, sex: null });
@@ -285,9 +298,9 @@ describe('TITLES-3 · the small places\' elders and headman (each word\'s gloss 
   const PINNED = [
     ['germanic', 'headman', ['Bauermeister', 'Bauermeister', 'Schultheiss', 'Burgomaster', 'Burgomaster', 'Burgomaster']],
     ['greek', 'headman', ['Komarch', 'Komarch', 'Demarch', 'Demarch', 'Demarch', 'Demarch']],
-    ['celtic', 'headman', ['Pencenedl', 'Pencenedl', 'Chieftain', 'Chieftain', null, null]],
-    ['mesoamerican', 'headman', ['Calpullec', 'Calpullec', 'Calpullec', 'Calpullec', null, null]],
-    ['mesoamerican', 'elders', ['Huehue', 'Huehue', 'Huehue', 'Huehue', null, null]],
+    ['celtic', 'headman', ['Pencenedl', 'Pencenedl', 'Chief', 'Chief', null, null]], // NAMES PAIR 1 (unit 3): family C's plain words
+    ['mesoamerican', 'headman', ['Headman', 'Headman', 'Headman', 'Headman', null, null]],
+    ['mesoamerican', 'elders', ['Elder', 'Elder', 'Elder', 'Elder', null, null]],
   ];
   /** the target cells left on the fallback on purpose (TITLES-3-HANDBACK.md §3 says what would settle each) */
   const LEFT = [
@@ -312,20 +325,42 @@ describe('TITLES-3 · the small places\' elders and headman (each word\'s gloss 
     expect(officeTitleIn({ family: 'elders', tier: 'hamlet', culture: 'norse', government: 'Elder Council' })).toBe('Elder');
     expect(officeTitleIn({ family: 'headman', tier: 'thorp', culture: 'norse', government: "Headman's Authority" })).toBe('Headman');
     expect(officeTitleIn({ family: 'headman', tier: 'hamlet', culture: 'greek', government: 'Elected Reeve' })).toBe('Komarch');
-    expect(officeTitleIn({ family: 'elders', tier: 'thorp', culture: 'mesoamerican', government: 'Household Council' })).toBe('Huehue');
+    expect(officeTitleIn({ family: 'elders', tier: 'thorp', culture: 'mesoamerican', government: 'Household Council' })).toBe('Elder');
   });
 
   it('the forms by sex, and the reverse read of the new words for SEAT-1', () => {
-    expect(officeTitleOf({ family: 'elders', tier: 'village', culture: 'mesoamerican', sex: 'female' })).toBe('Ilama');
-    expect(officeTitleOf({ family: 'elders', tier: 'village', culture: 'mesoamerican' })).toBe('Huehue');
+    expect(officeTitleOf({ family: 'elders', tier: 'village', culture: 'mesoamerican', sex: 'female' })).toBe('Elder'); // NAMES PAIR 1 (unit 3)
+    expect(officeTitleOf({ family: 'elders', tier: 'village', culture: 'mesoamerican' })).toBe('Elder');
     expect(officeTitleOf({ family: 'headman', tier: 'hamlet', culture: 'germanic', sex: 'female' })).toBe('Bauermeister');
     expect(officeTitleOf({ family: 'headman', tier: 'hamlet', culture: 'greek', sovereign: true })).toBe('Chieftain');
-    expect(officeWordInfo('Huehue')).toEqual({ families: ['elders'], sovereign: false, crown: false, sex: 'male' });
-    expect(officeWordInfo('Ilama')).toEqual({ families: ['elders'], sovereign: false, crown: false, sex: 'female' });
-    expect(officeWordInfo('Calpullec')).toEqual({ families: ['headman'], sovereign: false, crown: false, sex: null });
+    expect(officeWordInfo('Huehue')).toBeNull(); // NAMES PAIR 1 (unit 3): written by no table now
+    expect(officeWordInfo('Ilama')).toBeNull();
+    expect(officeWordInfo('Calpullec')).toBeNull();
     expect(officeWordInfo('komarch')).toEqual({ families: ['headman'], sovereign: false, crown: false, sex: null });
     expect(officeWordInfo('Bauermeister')).toEqual({ families: ['headman'], sovereign: false, crown: false, sex: null });
     expect(officeWordInfo('Pencenedl')).toEqual({ families: ['headman'], sovereign: false, crown: false, sex: null });
     expect(officeWordInfo('Geron')).toBeNull();
+  });
+});
+
+describe('NAMES PAIR 1 (unit 3) · the own word and the plain word, from family C as N-72 and N-73 point 1 (b) rule them', () => {
+  const both = (/** @type {any} */ a) => [officePlainTitleOf(a), officeOwnTitleOf(a)];
+  it('a standing own word keeps its cell and the plain word falls back; a moved cell sets its plain word and its searched own word', () => {
+    expect(both({ family: 'council', tier: 'town', culture: 'germanic' })).toEqual([null, 'Burgomaster']);
+    expect(both({ family: 'sovereign', tier: 'city', culture: 'germanic', sex: 'female' })).toEqual(['Queen', 'Königin']);
+    expect(both({ family: 'council', tier: 'metropolis', culture: 'latin' })).toEqual(['Magistrate', 'Duumvir']);
+    expect(both({ family: 'merchant', tier: 'metropolis', culture: 'latin' })).toEqual(['Magistrate', 'Duumvir']);
+    expect(both({ family: 'sovereign', tier: 'metropolis', culture: 'latin', sex: 'female' })).toEqual(['Empress', 'Augusta']);
+    expect(both({ family: 'appointed', tier: 'city', culture: 'south_asian' })).toEqual(['Governor', 'Vishayapati']);
+    expect(both({ family: 'merchant', tier: 'town', culture: 'arabic' })).toEqual(['Chief Merchant', null]);
+    expect(both({ family: 'sovereign', tier: 'metropolis', culture: 'celtic', sex: 'female' })).toEqual(['High Queen', null]);
+  });
+  it('the East-Asian- and Mesoamerican-inspired cultures hold no own word; the faith and the criminal side hold none anywhere', () => {
+    for (const culture of ['east_asian', 'mesoamerican']) expect(Object.keys(CULTURE_OFFICE_TITLES[culture])).toEqual([]);
+    for (const culture of CULTURE_PROFILE_KEYS) for (const family of ['faith', 'underboss', 'crime_boss']) for (const tier of OFFICE_TIERS) {
+      expect(officeOwnTitleOf({ family, tier, culture }), `${culture}.${family}.${tier}`).toBeNull();
+    }
+    expect(officeOwnTitleOf({ family: 'headman', tier: 'town', culture: 'mixed' })).toBeNull();
+    expect(officeOwnTitleOf({ family: 'no such family', tier: 'town', culture: 'germanic' })).toBeNull();
   });
 });
