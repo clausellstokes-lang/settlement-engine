@@ -274,6 +274,7 @@ describe('the lane records a reason for every gate it closes', () => {
     const said = screen.getByRole('alert').textContent;
     expect(said).toContain(phrase);
     // PLAIN REST 1 (ruling a): the machinery's name and the reassurance left the sentence.
+    // anchored: `said` carries the unsupported sentence (the toContain of `phrase` above), so the absence is read on it.
     expect(said).not.toMatch(/build|no settlement was made/i);
     // anchored: `said` carries the unsupported sentence; the generic stall must not ride with it.
     expect(said).not.toContain(t('errors.forgeStart'));

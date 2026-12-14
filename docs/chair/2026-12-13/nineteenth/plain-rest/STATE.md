@@ -25,9 +25,9 @@ SPEAK OF ITSELF (COMMON point 15; N-90, N-91, N-96), carried to the rest of the 
 | 2 | LIBRARY, ERRORS+NOTFOUND | DONE `c1df73832314`; one STOP sent (row 7929) |
 | 3 | GALLERY+SHARE, and the one-word rows of units 2 and 3 | DONE `097be56c0545` |
 | 4 | ACCOUNT | DONE `90cce8e108` |
-| 5 | STATE-LAYER, DM-SCREEN, SCREENS | DONE (this commit) |
-| 6 | one merge of the fifth join's tip at `b595eb48f196` (the chair's message of 01:47 UTC) | next |
-| 7 | SHELL+NAV | |
+| 5 | STATE-LAYER, DM-SCREEN, SCREENS | DONE `261d33e864` |
+| 6 | one merge of the fifth join's tip at `b595eb48f196` (the chair's message of 01:47 UTC) | DONE (this push) |
+| 7 | SHELL+NAV | next |
 | 8 | ABOUT, FOOTER, FOUNDERS, ROADMAP, OUTSIDE-SITE, LIB+CONFIG rows a person reads | |
 | 9 | EMAILS, SERVER-REPLIES: listed in `FOR-THE-OWNER-HOSTED.md`, not built | DONE (this commit), out of order: a list alone, made beside unit 4 |
 | 10 | the close | |
@@ -160,6 +160,17 @@ line undeclared, its old row stale), found in unit 5 and cured in unit 5's commi
 - TESTS, each alone before and after: `dmScreenEmptyLibraryLink` 2; `wordsBuildC.pins` 187 to 193; `galleryPage` 6;
   `accountImportSlice` 27; `presumedThings.walker` red at this unit's base by the About's row, green after;
   `operationRegistry.walker`, `compendiumDataFreshness` green. Red as at unit 4: the censuses and walkers named there.
+
+## UNIT 6: ONE MERGE (`lane/fifth-join-2026-12-13` at `b595eb48f196594e7da9848bd68eec07cd4ecbe8`)
+
+- NO CONFLICT. The merge commit's tree equals git's own merge of the two parents (`git merge-tree`: `9f9df0cae55f`);
+  the lock file unchanged. Three files both sides touched (`src/App.jsx`, `src/components/SettlementsPanel.jsx`,
+  `src/copy/en.js`), each merged by git with both sides standing.
+- ON THE MERGED TREE, each alone: the 21 test files this lane changed, and `copy`, `localeParity`: all green. The
+  anchors' walker red: one row of this lane's (`refusalNotice.test.jsx` line 277, unit 3's absence pin without its
+  anchor marker), CURED in the commit after the merge by the marker on its line; seven rows not this lane's (the tabs'
+  lane's six `tests/security/*ReadsThePage` files, as the joiner classed them, and the merged sign-in's
+  `tests/ui/authModalAskedForm.test.jsx` lines 72 to 74): named, not this seat's.
 
 ## SIGNED BY THE SEAT (N-96)
 
