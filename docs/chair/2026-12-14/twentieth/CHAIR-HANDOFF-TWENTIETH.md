@@ -975,3 +975,93 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
   - 6. THE COUNT: SIX RUN at this writing (PLAYERS GAIN BUILD 3, SERVER-VEIL 34, FIFTH JOIN 10, NAME FORMS MEET 1,
     NAME FORMS C 4, NAMES PAIR 5). TEN when the four of this entry are seated. THEN IN THE QUEUE: the two research
     seats' second sittings; a successor for the lifting of a rumor when the rumors' lane holds T-13 point 2's rule.
+- **T-15 FOUR SEATED AND TEN RAN; THE VEIL'S SEAT CLOSED AT ITS LINE; THE KEY'S REACH RULED FURTHER AND ITS RULE
+  CORRECTED BY NAME; THE MINT'S LENGTH RULED BUILT; S5's SECOND LINE SIGNED; TWO SECURITY SEATS BRIEFED (written 19:18
+  UTC on 2026-12-14).**
+  - 1. SEATED at 19:07 UTC, on the record at `a40092a4746934a4edb25ad1b946fe63ab20a180`: RUMORS REDESIGN 3, NAMES ROWS
+    B 4, NAME FORMS D 4 and JOIN CURES 12, each by pointer, each start file's sha256 in its seating message. JOIN
+    CURES 12 merges the joined tree once at `b6ea4debd4766296b9535f2ce08b6b7854f6f2f6`: merge 48, and upon it the
+    joiner's table of the red lint cases a row a file (25 files; 57 cases and 3 suites that stop; by the joiner's
+    one-word classes, read from each red's own message: 13 files of moved pins, 10 of a walker's totality, 1 stale
+    census, 1 that a fresh clone cannot load). It starts from that table and gives its own classes. NAMED TO THE
+    JOINER BY MESSAGE: merge 50 (T-14 point 2), after merge 49.
+  - 2. THE KEY'S REACH, RULED FURTHER. SERVER-VEIL 34's table of the chair's two rows came by message. Its STATE
+    stands at `93a92e1fce7be03d865ca143da2871a0ff71e157` by label and word, and IT CLOSED AT ITS LINE there, with no
+    file of source, of test or of the chain changed.
+    - (a) A CORRECTION BY NAME (rule 18). T-13 point 2 (a) was worded too wide by this chair. AS IT STOOD: "A DRAW
+      WHOSE OUTCOME A READER'S PAGE MAY WITHHOLD STANDS ON A KEY THE SERVED RECORD DOES NOT CARRY." AS IT STANDS: A
+      DRAW THAT DECIDES A FACT OF THE TOWN WHICH A READER'S PAGE MAY WITHHOLD (who, what, which, where, how many, or
+      whether a thing is true) STANDS ON A KEY THE SERVED RECORD DOES NOT CARRY. A DRAW THAT ONLY CHOOSES THE APP'S
+      OWN WORDS FOR FACTS THE READER IS SERVED IS NOT UNDER THE RULE: the app's lines are public, and a key would hide
+      only which of them was chosen. T-13 point 2 (b) to (f) stand as written. The roots' line and the town's rumors
+      are under the rule as before, and nothing built or briefed on T-13 point 2 changes.
+    - (b) THE LINES MADE FOR THE MAKER ALONE ON THE SEVEN TABS OF A TOWN are of the second kind wherever they rest on
+      facts the reader is served: NOT CURED BY A KEY; no draw of theirs moves; no id on any road changes. A NAMED
+      LIMIT, FOR THE OWNER, in plain words: what the app says to a maker about facts his players are shown is not a
+      secret of his town; what is protected is the facts he hides.
+    - (c) WHAT IS GUARANTEED IN ITS PLACE, AND MEASURED BEFORE THE CHAIN'S ONE CHANGE IS CLOSED: THE READERS' RECORD
+      CARRIES NOTHING FROM WHICH A LINE MADE FOR THE MAKER ALONE STATES A FACT OF THE TOWN THAT THE READER'S PAGE DOES
+      NOT PRINT. Two measures, under the resting veil and under each eye a maker can close (the second is point 1 of
+      SERVER-VEIL 34's RESUME PLAN), by a seat of its own on a lane of its own, VEIL LENS MEASURE 1
+      (`prompts/START-VEIL-LENS-MEASURE-1.txt`): it measures and cures nothing, and every particular goes by message
+      alone. A ROW IT FINDS IS A ROW OF THE CHAIN'S ONE CHANGE BY THE CHAIR'S WORD, its plan first. THE LAST CURE OF
+      THE CHAIN IS NOT PUSHED, AND THE PROOFS ARE NOT STARTED, BEFORE AN ENTRY HERE SAYS THOSE ROWS ARE RULED.
+    - (d) THE STORED SEED IS SERVED ON NO ROAD: MEASURED, HOLDS.
+    - (e) THE SEEDLESS RECORD, RULED (T-13 point 2 (e) is answered): A RECORD BROUGHT IN WITH NO SEED (a copy of a
+      share, a copy from the gallery, a file brought in) TAKES A SEED OF ITS OWN AND AN ID OF ITS OWN AT THAT STEP.
+      NOTHING OF THE ORIGINAL'S SEED IS ON IT. IT IS DEALT ITS DRAWN LINES AFRESH, ITS PEOPLE'S ROOTS AND ITS RUMORS
+      AMONG THEM, AND IT REGENERATES TO A TOWN OF ITS OWN, NEVER THE ORIGINAL. Built in the page's batch as one unit
+      with THE COPY'S KEY (T-11 point 4), every road measured first; a road that writes a copy on the hosted side is a
+      STOP. A pin that says the original's seed is not on a copy STAYS; a pin that says a copy holds no seed at all
+      TURNS, each named to the chair at its push. FOR THE OWNER, old beside new. OLD: a town copied, or brought in
+      from a file, holds no seed and keeps the id it came with. NEW: it takes both afresh at that step. UNTIL THAT
+      UNIT IS BUILT a town with no seed shows no roots' line and lifts no rumor (T-13 point 2 (a)).
+    - (f) THE RUMORS: the same table carries their measure by count, by message, and it confirms the need of RUMORS
+      REDESIGN 3's unit 4, whose wording went to that seat by message. ADDED TO ITS GUARANTEES: A MARK OF LIFTING THAT
+      NAMES NO RUMOR THE RECORD NOW DEALS LIFTS NOTHING.
+  - 3. THE MINT'S LENGTH (T-13 point 3): MEASURED, HOLDS; RULED BUILT, on the veil's lane, outside the chain and
+    before the meeting, to the guarantee: A MINTED SEED IS LONGER THAN ITS ID CAN TELL.
+    - (a) One stored figure of the mint changes and nothing born moves, since a birth made from a given seed mints
+      nothing. A NAMED LIMIT, FOR THE OWNER: a town already minted keeps the seed it has.
+    - (b) THE HOSTED BUNDLES ARE REBUILT ONCE, ON THE JOINED TREE, AT THE ONE SIGNING, by the repository's own script,
+      as `docs/DEPLOY.md` orders before a deploy, and on no lane before: a bundle built on a lane carries that lane's
+      source alone. A ROW OF THE ONE SIGNING, and of the owner's checklist before his deploy. The deploy stays the
+      owner's.
+    - (c) LOCATED: `docs/chair/2026-12-13/nineteenth/hosted-words/DEPLOY.md`, which this chair's handover could not
+      find on the record's branch, stands on the joined tree and on the lanes that merged it. The owner's checklist
+      names it there.
+  - 4. S5's SECOND NAMED LINE: ITS PLAN CAME BY MESSAGE AND IS SIGNED. It is built in the chain's one change, in the
+    place T-6 point 4 (a) gives it, to four guarantees: NO TWO RECORDS OF ONE KIND ON A SERVED RECORD SHARE AN ID; THE
+    MARK THAT TELLS THEM APART IS MADE FROM NOTHING THE PAGE WITHHOLDS AND STANDS THE SAME AT EVERY SAVE; A HIDE THE
+    MAKER SET ON ONE CARD WITHHOLDS THAT CARD'S FIELD AND NO OTHER CARD'S, AND EVERY FIELD A HIDE NAMES IS STILL
+    WITHHELD; THE CHAIN AND ITS TWIN DO IT ALIKE. Each red first, both ways. FOR THE OWNER, old beside new. OLD: where
+    two such cards stand in one town, a hide set on one also keeps the other's same field off the players' page, and a
+    link to the second opens the first. NEW: the hide keeps back the one card he hid, and each link opens its own
+    card.
+  - 5. THE NAME FORMS.
+    - (a) NAME FORMS D 3's WIRING AND ITS HUNK IN THE SHARED READER ARE READ BY THE CHAIR line by line AND STAND
+      (`69f0b55699976de9a23dce66e755550be96387fa`). A day name is read as one given name of two words only where a
+      declared number word is followed by a declared day sign, and no other culture's rows declare either, so no other
+      name is read otherwise; the block of a town is read from its birth by a keyed hash and nothing is stored; a pool
+      used up gives the next person a day name, and a namesake only when both are used up. T-14 point 3 (c)'s owed
+      read is done. `MESOAMERICAN-OWNER.md` on that lane is shown to the owner.
+    - (b) NAME FORMS C 4 pushed its unit 1 at `8b900f2666ba`: THE STEPPE-INSPIRED ROW IS WIRED. By its count: red
+      first ten of ten; the other ten cultures' births byte for byte; one town's name moves by the ruled yield. Signed
+      by the seat, the chair's to overrule at its read: the office's weight to the father's form; the kin phrase read
+      as a father's; three endings a town's reader of a home cannot read back left out. NAMED BY IT, NOT BUILT: the
+      lord's clan in a town a council governs. THE CHAIR'S READ IS OWED AT ITS CLOSE.
+    - (c) NAME FORMS MEET 1 measured its unit 5 and built nothing: over 742 births of the six wired rows, no sentence
+      opens with a lower-case part of a person's name; T-4 point 4 (c)'s case is the Arabic-inspired row's own. IT IS
+      ORDERED TO CLOSE: lanes D and C are both being built on and neither is at its close. A successor makes the later
+      meetings.
+  - 6. NAMES PAIR 5 pushed its base, batch 5b (`0865814157fb`: the campaign book's key people, the pair, the maker's
+    alone) and batch 6 (`8dd83cd9f6bf`: four sites of speech and sentences measured, each kept at today's word and
+    signed by the seat, the cheaper reading). FOUND BY IT, NOT ITS OWN: on the maker's page the preview of an
+    appointment prints a record's id in the place of a person's name. ORDERED CURED BY IT as a unit of its own:
+    measured first, red first, the name by the one door.
+  - 7. THE COUNT: of the ten of T-14 point 6, SERVER-VEIL 34 is closed and NAME FORMS MEET 1 closes: EIGHT RUN
+    (PLAYERS GAIN BUILD 3, RUMORS REDESIGN 3, FIFTH JOIN 10, JOIN CURES 12, NAME FORMS C 4, NAME FORMS D 4, NAMES PAIR
+    5, NAMES ROWS B 4). BRIEFED IN THIS ENTRY, SEATED WHEN IT IS PUSHED: SERVER-VEIL 35
+    (`prompts/START-SERVER-VEIL-35.txt`) and VEIL LENS MEASURE 1. THE MEETING STILL WAITS on the players' lane's next
+    push. IN THE QUEUE: the two research seats' second sittings; the one who merges the name forms' lanes; a successor
+    for the lifting of a rumor.
