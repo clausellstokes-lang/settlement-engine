@@ -33,7 +33,10 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the workhouse master': 'the labour-house master',
   }),
   south_asian: Object.freeze({
+    'the alewife': 'the palm-wine seller', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 3)
+    'the coaching-inn keeper': 'the relay-inn keeper', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 3)
     'the impresario': 'the master of the hall',
+    'the lanista': 'the school\'s master', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 3)
     'the mayor': 'the head of the five',
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',

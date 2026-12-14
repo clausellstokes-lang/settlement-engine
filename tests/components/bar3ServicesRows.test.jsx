@@ -305,7 +305,10 @@ describe('BAR3-SERVICES-3 batch 3 (SV8, SV7b): the land worked under a siege is 
       if (!inst) { failures.push(`${seed}: no ${name} on the roster`); continue; }
       const desc = String(institutionDescription(inst) || '').trim();
       const tab = await institutionsText(seed);
-      if (!tab.includes(`${CURTAILED} ${desc}`)) failures.push(`${seed}: the Institutions tab does not print "${CURTAILED} ${desc}"`);
+      // NAMES ROWS B 3 (N-96 (a); the chair's signing of the CURTAILED case above, N-138 point 5): the tab prints the house's line as the
+      // town prints it, through the door (the South-Asian-inspired Relay inn's signed twin, T-3 point 3); the PDF's and the Journal's stand
+      const tabDesc = String(institutionDescription(inst, town(seed), { audience: 'owner' }) || '').trim();
+      if (!tab.includes(`${CURTAILED} ${tabDesc}`)) failures.push(`${seed}: the Institutions tab does not print "${CURTAILED} ${tabDesc}"`);
       if (!tab.includes('Lodging') || tab.includes('Lodging (stopped)')) failures.push(`${seed}: "Lodging" does not print on offer`);
       if (markedOnPage(town(seed), 'house', inst, desc) !== `${CURTAILED} ${desc}`) failures.push(`${seed}: the PDF does not print "${CURTAILED}"`);
       if (!journalInstitutions(seed).includes(`${CURTAILED} ${desc}`)) failures.push(`${seed}: the Journal does not print "${CURTAILED}"`);

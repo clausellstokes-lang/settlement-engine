@@ -398,16 +398,7 @@ export const WAITING = Object.freeze({
     'Black market bazaar': WALKER_AFTER,
   }),
   south_asian: Object.freeze({
-    'Alehouse': LINES,
-    'Ale house': LINES,
     'Burial grounds and charnel house': CREMATION,
-    'Market square': LINES,
-    'Multiple market squares': LINES,
-    'Coaching inn': LINES,
-    'Vintner': LINES,
-    'Bardic college': LINES,
-    'Gladiatorial school': LINES,
-    'Colosseum/arena': LINES,
   }),
   arabic: Object.freeze({
     'Alehouse': LINES,
@@ -516,6 +507,15 @@ export const BUILT_AT_SEAM = Object.freeze(['Druid Circle']);
  * the house, as a town of that culture prints it, carries it. @type {Readonly<Record<string, Readonly<Record<string, RegExp>>>>} */
 export const LINE_OLD_WORDS = Object.freeze({
   south_asian: Object.freeze({
+    'Alehouse': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i, // the five's twins, T-3 point 3 (NAMES ROWS B 3)
+    'Ale house': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
+    'Market square': /\bsquares?\b/i,
+    'Multiple market squares': /\bsquares?\b/i,
+    'Coaching inn': /\bcoach\w*/i,
+    'Vintner': /\b(grapes?|must|press(es|ed)?)\b/i,
+    'Bardic college': /\b(bard\w*|amphitheat\w*)\b/i,
+    'Gladiatorial school': /\b(gladiat\w*|lanista)\b/i,
+    'Colosseum/arena': /\b(gladiat\w*|colosseum)\b/i,
     'Daily markets': /\bsquares?\b/i,
     'District markets (5-10)': /\bsquares?\b/i,
     'International trade center': /\binternational\b/i,
@@ -846,7 +846,10 @@ export const LINE_OLD_WORDS = Object.freeze({
  * accepts and amends them). @type {Readonly<Record<string, Readonly<Record<string, string>>>>} */
 export const ROLE_WORDS_SHOWN = Object.freeze({
   south_asian: Object.freeze({
+    'the alewife': 'the palm-wine seller', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 3)
+    'the coaching-inn keeper': 'the relay-inn keeper', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 3)
     'the impresario': 'the master of the hall',
+    'the lanista': 'the school\'s master', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 3)
     'the mayor': 'the head of the five',
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',

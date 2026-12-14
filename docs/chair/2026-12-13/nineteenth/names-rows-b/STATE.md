@@ -643,6 +643,19 @@ the new.").
 that names the walls, the siege or the carts (the stored lines declare them); so each signed line is built as twins of
 its changed words alone, and prints exactly as signed (T-8 G's form). No stop: named for the chair.
 
+### THE SOUTH-ASIAN-INSPIRED (18:22 to 18:34 UTC)
+
+Built, with T-8: Palm-wine house (Alehouse, Ale house), Bazaar, Bazaars, Relay inn, Palm-wine maker, College of music
+("Its members"), Wrestling school, Great arena; faces "the palm-wine seller", "the relay-inn keeper", "the school's
+master". The burial grounds wait as before (the cremation rungs, not this unit's). Red first at `4adebe1d0`'s src data:
+3 of 721 red. Plants: a twin out ("Ferments palm wine ...") 1 red; a door cell out (Bazaar) 1 red; both out, sha256 equal
+(`8e1e3e6d26a92a6f`, `ddb80c3495dd811c`). THE 37 FILES: the base's 7 reds and one more, `bar3ServicesRows`'s ON_OFFER
+case, which pinned the stored Coaching inn line on the Institutions tab of a South-Asian-inspired birth (`r2r-metropolis-14`)
+that now prints the signed "cart": RE-AIMED as the chair signed the CURTAILED case beside it (N-138 point 5; N-96 (a)): the
+tab's expectation reads the house's line as the town prints it, the PDF's and the Journal's stand; the file 8 of 8. THE
+FIELD against `4adebe1d0`'s render: the South-Asian-inspired 1,254 lines gone and 1,254 come in 39 of 66 towns, every
+one a built row's name, line or face, or a stored sentence that names the house through the door; EVERY OTHER CULTURE 0.
+
 ## SIGNED BY THE SEAT (NAMES ROWS B 3, N-96)
 
 - `src/data/houseNameLinesByCulture.js`, each Relay inn: the signed line "A house made for travellers on the relay road"
@@ -657,6 +670,8 @@ its changed words alone, and prints exactly as signed (T-8 G's form). No stop: n
   before: the Vintner "grapes, must, presses"; the Cathedral "bishop, cathedral"; the Great cathedral "cathedral,
   prelate, great church"; the Shipyard its ships, docks, lofts, ironworks and fittings; the Pack animal trader its beasts
   and their tack; the Steppe-inspired Graveyard and Parish burial grounds the church's and the sexton's words.
+- `tests/components/bar3ServicesRows.test.jsx`, the ON_OFFER case: its tab expectation re-aimed to the house's line as the
+  town prints it (the South-Asian-inspired Relay inn's signed twin), as the chair signed the CURTAILED case (N-138 point 5).
 
 ## NAMED, NOT BUILT (NAMES ROWS B 3, one line each, for the chair)
 
@@ -673,8 +688,8 @@ its changed words alone, and prints exactly as signed (T-8 G's form). No stop: n
 ## FOR THE ONE WHO MERGES (NAMES ROWS B 3)
 
 Every file outside docs since `43076bb4665e`: `src/data/houseNamesByCulture.js`, `src/data/houseNameLinesByCulture.js`,
-`src/data/houseRoleWordsByCulture.js`, `tests/domain/display/houseNameCells.data.js` (the East-Asian-inspired). No pin
-moved; no import under `src` changed; no security test's construction changed; the last describe of
+`src/data/houseRoleWordsByCulture.js`, `tests/domain/display/houseNameCells.data.js` (the East- and South-Asian-inspired),
+`tests/components/bar3ServicesRows.test.jsx` (the ON_OFFER case's tab expectation, re-aimed). No other pin moved; no import under `src` changed; no security test's construction changed; the last describe of
 `houseNameRowsFive.test.js` untouched.
 
 ## RESUME PLAN (NAMES ROWS B 3, current at every push; a successor on another account starts here alone)
@@ -689,9 +704,8 @@ moved; no import under `src` changed; no security test's construction changed; t
    (the culture's drink, market word, cleric, house, fighter word, members or singers; whole lines and changed words); a
    door-cell writer; a role-word writer over the src file and `ROLE_WORDS_SHOWN`; the owner's list (each built row's lines
    and face through the leaf, old tip against new).
-3. WHAT IS LEFT OF UNIT 2, one culture a commit, as the East-Asian-inspired: the South-Asian- (Palm-wine house, Bazaar,
-   Bazaars, Relay inn, Palm-wine maker, College of music, Wrestling school, Great arena; faces "the palm-wine seller", "the
-   relay-inn keeper", "the school's master"; the burial grounds are the cremation rungs', not this unit's), the Arabic-
+3. WHAT IS LEFT OF UNIT 2, one culture a commit, as the East- and South-Asian-inspired (the tools of point 2; the
+   37 files; a stored line a test pins moves only by the CURTAILED re-aim's form): the Arabic-
    (Date-wine house, Covered market(s), Relay inn, Great burial grounds, Great and Grand prayer hall, Town head and
    notables with the face "the town head", College of music, School of arms, Great arena; faces), the Mesoamerican-
    (Agave-wine house, Market plaza(s), Agave-wine maker, Great burial grounds, House of song, Warriors' school, Great
@@ -700,3 +714,11 @@ moved; no import under `src` changed; no security test's construction changed; t
    and Grand sanctuary, College of music, Wrestling school, Great arena; faces).
 4. Then unit 3, the goal's site (NAMES BUILD 6's RESUME PLAN item 2 in `docs/chair/2026-12-13/nineteenth/names-build/STATE.md`),
    and unit 4, the plain column (N-25 point 7; NAMES ROWS BUILD 2's RESUME PLAN item 4 in the first lane's STATE).
+5. THE STOP OF T-8 H (the siege twins' own words of the burial grounds) waits on the chair's word; build it only as ruled.
+
+## THE CLOSE (NAMES ROWS B 3, at its context line)
+
+`NAMES ROWS B 3 BUILT` at the push of this STATE: unit 1 (the base); of unit 2 the East-Asian-inspired (`8a4fe203b`, its
+T-8 rows `4adebe1d0`) and the South-Asian-inspired (this push). Not begun: the Arabic-, Mesoamerican- and Steppe-inspired
+twins, the goal's site, the plain column (the RESUME PLAN above, points 3 and 4). The gates at each push: exit 0 (167, 1113,
+0 errors, 40 warnings).
