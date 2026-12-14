@@ -892,3 +892,20 @@ point 1, N-115 point 10, N-116 point 3, N-117.
 - `nameHeldThroughAssembly` A5 pins the mint's expression letter for letter, as EM-R4's row did; the row is retired by
   the chair's word, the test is not. Not mine to sign under N-96 (a) (a row this seat did not build moved it). WHAT COULD
   STAND: the pin re-aimed at the line as `1db60411f` wrote it, the assertion's sense kept. The chair's to rule.
+
+## RESUME PLAN (NAME FORMS BUILD 6's, current: a successor starts here alone)
+
+The lane holds the join at merge 24 (`2aeec9fa90fa`, merged once in `2a5a7ad5e`); it does not follow the join after. Read
+COMMON, your start file, this STATE whole, N-117, N-119 and every newer entry naming this lane. Scratch is lost: remake
+a clean base worktree and the births tool (NAME FORMS BUILD 5's STEP 1; `--extra` for the 360). THE NAMED FILES are the
+46 and `tests/security/doorFormsWithheld.test.js`; at this tip 17 red, as unit 2 above lists them.
+1. UNIT 3, THE READERS OF A NAME THE JOIN BROUGHT, MEASURED FIRST, BY MESSAGE, A STOP (start file 6, unit 3): what the
+   town's people say (`src/domain/voices`), their bonds and roots (`voices/bonds.js`, `voices/roots.js ::
+   familyNameOf`, read by `voices/personGrounds.js`'s kin), the rumors and the maker's fold (`src/domain/rumors`), the
+   houses' door (`display/churchLinesElsewhere.js :: houseNameShownIn`). One table to the chair, HOLDS or DOES NOT HOLD
+   with the count over Germanic-inspired births, the join's tip beside this tip.
+2. THE THREE ROWS of N-57 point 4 (a): (1) waits; (2) `bar3PeopleTies` KEEP, the pick made again by the test's predicate;
+   (3) dp-thorp-109's three files, a birth that holds the shape, found by the files' own rule. Yours to sign under N-96.
+3. THE ROWS, ONE CULTURE A COMMIT: the Norse-, then the Latin-inspired, then the Celtic-, the Slavic- and the
+   Greek-inspired, as start file 6's unit 5 words them, drawn only from the entries `PEOPLES.tsv` (on
+   `lane/peoples-count-2026-12-14`) marks as that people's own.
