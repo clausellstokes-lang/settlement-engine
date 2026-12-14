@@ -11,10 +11,10 @@ no test and no table of the product, and proposes no new name. Everything it wri
 |---|---|---|---|
 | 1 | the tables of a culture | DONE: `UNIT-1.md`, `UNIT-1-TABLES.tsv` | `a14357831` |
 | 2 | the peoples, `UNIT-2.md`, `PEOPLES.tsv`, `PEOPLES-BY-CULTURE.tsv` | DONE: all eleven sorted whole (germanic `a14357831`; latin, celtic, arabic `9c87c2365`; norse, slavic, east_asian, mesoamerican `b4f17f1a4`; south_asian, steppe, greek and the report this push) | this push |
-| 3 | the bar, measured | DONE: `UNIT-3.md`, `UNIT-3-ROSTERS.tsv`, `UNIT-3-COLLISIONS.tsv`; proposed 70 given names a sex, 60 family names or bynames where drawn from a list | this push |
-| 4 | each people against the bar | NOT BEGUN | |
-| 5 | the pairings that jar | NOT BEGUN | |
-| 6 | the size of one culture | NOT BEGUN (one finding already noted in `UNIT-1.md`: a town left to the seed draws its culture by `rng.pick(CULTURES)`, `src/generators/steps/resolveConfig.js:166`) | |
+| 3 | the bar, measured | DONE: `UNIT-3.md`, `UNIT-3-ROSTERS.tsv`, `UNIT-3-COLLISIONS.tsv`; proposed 70 given names a sex, 60 family names or bynames where drawn from a list | `715757a6b` |
+| 4 | each people against the bar | DONE: `UNIT-4.md`, `UNIT-4-COUNTS.tsv`: 3 stand, 10 short | this push |
+| 5 | the pairings that jar | DONE: `UNIT-5.md`, `UNIT-5-PAIRINGS.tsv`: 1,001 of 1,320 towns | this push |
+| 6 | the size of one culture | DONE: `UNIT-6.md` | this push |
 | 7 | the census of print sites | NOT BEGUN | |
 
 ## THE SCRIPTS (run from the repository root, after `npm ci`)
@@ -56,6 +56,7 @@ Nothing.
 
 1. `git fetch origin lane/peoples-count-2026-12-14` and check out its tip; `npm ci`. Read COMMON, the start file and
    this file whole.
-2. Units 1 and 2 are done. `node .../scripts/build-peoples.mjs` rebuilds both tsv files from the sort files;
+2. Units 1 to 6 are done (unit 4 by `node .../scripts/unit4-against-bar.mjs > UNIT-4-COUNTS.tsv`; unit 5 by
+   `node .../scripts/unit5-pairings.mjs 20 > UNIT-5-PAIRINGS.tsv`, about 5 minutes). `node .../scripts/build-peoples.mjs` rebuilds both tsv files from the sort files;
    `node .../scripts/pivot-peoples.mjs` prints unit 2's last table.
-3. Then units 3 to 7 in order, each with its message to the chair.
+3. Then unit 7 (the census of print sites), its message to the chair, and the close (`FOR-THE-OWNER.md`).
