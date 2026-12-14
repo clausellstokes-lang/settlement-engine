@@ -19,17 +19,18 @@ import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
  * The save step's label is the words the page's own save control bears; it carries a line only where the library is
  * full, as an error with its remedy (the nineteenth chair's ruling (q), N-101 point 2 (b)).
  */
-export function saveStep({ canSave, signedIn }) {
-  if (canSave) {
-    return { id: 'save', label: 'Save to Library' };
-  }
-  if (signedIn) {
-    // Signed in but blocked → almost always the per-tier save cap.
+export function saveStep({ canSave, signedIn, libraryFull = false }) {
+  // A signed-in person whose library is at its cap (the active count against maxSaves(), read by the caller): the
+  // nineteenth chair's ruling of 2026-12-14, 01:13 UTC, in place of `!canSave`, which no signed-in person meets.
+  if (signedIn && libraryFull) {
     return {
       id: 'save',
       label: 'Save to Library',
       hint: 'Your library is full. Free a slot or upgrade.',
     };
+  }
+  if (canSave || signedIn) {
+    return { id: 'save', label: 'Save to Library' };
   }
   return { id: 'save', label: 'Save with a free account' };
 }
@@ -52,17 +53,18 @@ export function saveStep({ canSave, signedIn }) {
  * @param {Object}  [args.settlement] — the generated settlement (name + tier).
  * @param {boolean} [args.canSave]    — store `canSave()` result.
  * @param {boolean} [args.signedIn]   — whether the user is authenticated (non-wanderer).
+ * @param {boolean} [args.libraryFull]: whether the active count stands at maxSaves() (src/lib/saveAccess.js).
  * @param {boolean} [args.saved]      : whether THIS settlement is already in the library (no step reads it since the
  *   map step lost its line, ruling (q)).
  * @returns {{ headline: string, steps: Array<{id: string, label: string, hint?: string}>, footer: {id: string, label: string} }}
  */
-export function buildNextSteps({ settlement, canSave = false, signedIn = false, saved: _saved = false } = {}) {
+export function buildNextSteps({ settlement, canSave = false, signedIn = false, libraryFull = false, saved: _saved = false } = {}) {
   const tier = settlement?.tier || 'settlement';
   const name = settlement?.name;
   return {
     headline: name ? `${name} is ready.` : `Your ${tier} is ready.`,
     steps: [
-      saveStep({ canSave, signedIn }),
+      saveStep({ canSave, signedIn, libraryFull }),
       { id: 'export', label: 'Export PDF' },
       { id: 'refine', label: 'Refine the details' },
       // Offered only while the realm door is open.

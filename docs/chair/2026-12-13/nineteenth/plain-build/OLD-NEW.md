@@ -72,6 +72,7 @@ The eyebrow ("A simulator for Dungeon Masters") and the Founder's "Early access 
 | Export a draft, on hover | Export this draft as a PDF without saving it | PDF without saving |
 | Save, a visitor | Save this {settlement}. Free account → | Save with a free account |
 | Save, a visitor, on hover | We'll save your dossier as soon as you're in. | Saves once you sign in. |
+| Save, a signed-in person whose library is full, after the press | Couldn't save. Your work is still on screen. Try once more. | Your library is full. Free a slot or upgrade. |
 | after a forge, the new-settlement card | Or start a new settlement / Pick a mode to forge another. | Start a new settlement |
 | leaving a draft | This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again. | This draft is not saved and will be lost. |
 | the size lines (no reader found: printed nowhere today) | A few households at a crossroads. Barely a dot on the map. / A handful of families. One inn, if you're lucky. / Politics. Districts. Things that go wrong at scale. | A few households at a crossroads. / A handful of families. / Politics. Districts. |
@@ -91,7 +92,7 @@ of steps stand.
 | where | old | new |
 |---|---|---|
 | the save step, a person who can save | Save it to your library / Keep it for campaigns, inline editing, and export. | Save to Library |
-| the save step, the library full | Save it. Free up a slot or upgrade / You've reached your library's save cap. | Save to Library / Your library is full. Free a slot or upgrade. |
+| the save step, the library full (now shown when the library is at its cap; before, to no one) | Save it. Free up a slot or upgrade / You've reached your library's save cap. | Save to Library / Your library is full. Free a slot or upgrade. |
 | the save step, a visitor | Save it. Create a free account / A free account keeps your settlements and reaches every size up to metropolis. | Save with a free account |
 | the export step | Export a PDF / A print-ready dossier for the table. | Export PDF |
 | the refine step | Refine the details / Rename or tweak fields inline, then re-roll anything that misses. | Refine the details |

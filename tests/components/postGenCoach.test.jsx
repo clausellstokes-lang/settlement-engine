@@ -177,6 +177,17 @@ describe('PostGenCoach — what\'s-next steps', () => {
     expect(screen.getByText(/Save to Library/i)).toBeTruthy();
   });
 
+  it('a signed-in person whose library is full reads the full library on the save step (the count is the fact)', () => {
+    // The nineteenth chair's ruling of 2026-12-14, 01:13 UTC: the step is reached by the active count against
+    // maxSaves(), in place of `!canSave`, which no signed-in person meets.
+    const rows = [1, 2, 3].map((n) => ({ id: `s${n}`, name: `Town ${n}`, settlement: { name: `Town ${n}` } }));
+    useStore.__set({ canSave: () => true, auth: { tier: 'free' }, savedSettlements: rows, maxSaves: () => 3 });
+    render(<PostGenCoach />);
+    expect(screen.getByText('Save to Library')).toBeTruthy();
+    expect(screen.getByText('Your library is full. Free a slot or upgrade.')).toBeTruthy();
+    useStore.__set({ savedSettlements: [], maxSaves: undefined });
+  });
+
   it('"Done" on the final step dismisses the coach and persists via the unified key', () => {
     const first = render(<PostGenCoach />);
     let guard = 0;

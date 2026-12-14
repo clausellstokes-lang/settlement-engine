@@ -1104,6 +1104,7 @@ export const en = Object.freeze({
   // ── Errors (user-facing only — internal logs stay in console) ────────────
   errors: {
     saveFailed:   'Couldn’t save. Your work is still on screen. Try once more.',
+    libraryFull:  'Your library is full. Free a slot or upgrade.',
     loadFailed:   'Couldn’t load that dossier. Refresh and try again.',
     networkOff:   'You’re offline. Reconnect and we’ll retry.',
     generateFail: 'That settlement could not be made. Try again.',

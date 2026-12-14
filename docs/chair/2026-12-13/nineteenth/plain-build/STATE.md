@@ -493,3 +493,41 @@ Defense tab; `observedShapeReaders.walker`; `guidanceRegistry.walker`'s title= c
 5. THE CLOSE: `OLD-NEW.md` whole (add a section between 4 and 5, or within 5, for the dossier's rows; the sign-in's
    rows before section 1, as a visitor meets the sign-in where the page asks for it); the list SIGNED BY THE SEAT;
    the pictures; what was not built.
+
+## AFTER THE CLOSE: A FULL LIBRARY IS SAID AS A FULL LIBRARY (the chair's message of 01:13 UTC on 2026-12-14), BUILT
+
+Reached the seat after its close (COMMON point 12: it binds as the start file does); built before unit 4, within
+the line (the seat stands near 300,000 after it).
+
+- MEASURED FIRST: the files give both facts. THE COUNT: `activeSaveCount` (`src/lib/saveAccess.js`) against the
+  store's `maxSaves()`, as the gallery's import reads it before its press. THE SERVER'S REFUSAL: migration 014
+  raises "save limit reached: ...", and the save service throws the error as the database gives it, so its message
+  reaches the button's catch unchanged. Taken: the count, and the refusal's own message where the library is not
+  loaded (an empty or unhydrated list counts 0). The save service is not changed; the cap does not move; nothing is
+  stored; nothing under `supabase`.
+- THE BUTTON (`generate/SaveToLibraryButton.jsx`): a failed press at the cap (by the count, or by the refusal) reads
+  `errors.libraryFull`, "Your library is full. Free a slot or upgrade.", the ruled line (a new key beside
+  `errors.saveFailed`); every other failure keeps `errors.saveFailed` word for word. What the press does is not
+  changed: it still asks the server, which refuses.
+- THE CARD: `nextSteps.js`'s `saveStep` takes `libraryFull` and reaches the full-library step by it (a signed-in
+  person at the cap), in place of `!canSave`; a signed-in person below the cap and a visitor are not told it.
+  `PostGenCoach.jsx` reads the same count.
+- RED FIRST: `tests/components/saveToLibraryFullLibrary.test.jsx`, new, three cases (at the cap by the count; the
+  library not loaded, by the refusal; any other failure keeps its words): the first two red at `2b635bf11`, the third
+  green there as it must be; one case in `postGenCoach.test.jsx` (the card at the cap), red there. All green after
+  (54 cases of the five save and card files). THE PLANT: the button's choice put back to `errors.saveFailed`
+  always: two of three red; taken out, sha256 equal.
+- RUNS BY NAME (01:20 to 01:25 UTC): 23 files (the save button's, the card's, the quota's, the walkers', the locales).
+  Red, each the base's: `phoneChromeFloor.census`, `guidanceRegistry.walker`'s title= census, `negativeAssertionAnchor`
+  (its ten names, as before), `observedShapeReaders.walker` (five), `presumedThings.walker`'s Defense tab,
+  `proseNumerics`.
+
+SIGNED BY THE SEAT (N-96), this unit:
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/store/phantomQuota.test.js` | the quota counter's exact roster of ten readers | twelve: `PostGenCoach.jsx` and `generate/SaveToLibraryButton.jsx` now measure the library against the cap through it | the full library, 01:13 UTC |
+| `tests/components/wizardNextSteps.test.js` | the full-library step reached by `canSave: false, signedIn: true` | by `libraryFull: true`; one case more: a visitor and a person below the cap are not told it | the full library |
+
+THE RESUME PLAN ABOVE STANDS: unit 4, a dossier's page, is the next unit; then unit 5 when an entry says the join
+holds the sign-in's lane (the chair's message of 01:13 UTC: merge 11, with the doors' as merge 13).

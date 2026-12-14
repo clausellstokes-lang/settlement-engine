@@ -52,10 +52,16 @@ describe('buildNextSteps', () => {
     expect(stepById(g, 'save').label).toMatch(/library/i);
   });
 
-  it('signed-in users who cannot save get the full library as an error with its remedy', () => {
-    const g = buildNextSteps({ canSave: false, signedIn: true });
+  // Reached by the count (the nineteenth chair's ruling of 2026-12-14, 01:13 UTC), not by `!canSave`.
+  it('signed-in users whose library is full get the full library as an error with its remedy', () => {
+    const g = buildNextSteps({ canSave: true, signedIn: true, libraryFull: true });
     expect(stepById(g, 'save').label).toMatch(/library/i);
     expect(stepById(g, 'save').hint).toBe('Your library is full. Free a slot or upgrade.');
+  });
+
+  it('a full library is not said to a visitor, nor to a signed-in person below the cap', () => {
+    expect(stepById(buildNextSteps({ canSave: false, signedIn: false, libraryFull: true }), 'save').hint).toBeUndefined();
+    expect(stepById(buildNextSteps({ canSave: true, signedIn: true, libraryFull: false }), 'save').hint).toBeUndefined();
   });
 
   it('save framing prefers canSave even if signedIn is unknown', () => {
