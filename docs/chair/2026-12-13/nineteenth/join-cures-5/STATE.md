@@ -71,6 +71,12 @@ Units 1 to 5 owe no plant: no line of the product moved (N-77 point 2 (a); COMMO
 | the choice (COMMON point 16 (b)) | | merge 15's anchors and manifest rows, on no list of the start file, classed (1) and built with merges 16 and 18's | |
 | the choice (COMMON point 16 (b)) | | unit 4's "nearest": the lower first on a tie of distance | |
 
+## SIGNED BY THE CHAIR, FOR THE ONE SIGNING
+
+| file | old | new | the chair's word |
+|---|---|---|---|
+| `tests/lint/entropyRootCensus.walker.test.js` (unit 9) | `createPRNG(` whole-src 46; the title "36 in src/domain, 47 whole-src" | 47, src/domain unmoved at 35; the title "35 in src/domain, 47 whole-src"; the note beside it | its message of 05:18 UTC: one site, `assembleInstitutions.js :: stapleWithholdsRow`'s root (the staple's keep), proven the only file moved by the per-file count at `b595eb48f1` beside this tree (0 to 1); the read-site census and COMPOSITIONS green |
+
 ## LISTED FOR THE CHAIR'S ONE SIGNING
 
 ### ROWS A BIRTH MOVED, RE-KEYED AS SIGNED IN ADVANCE (beside JOIN CURES 4's)
@@ -126,7 +132,7 @@ Every file this lane changes (none of the product's; `src` is untouched), and wh
    than N-114 naming this seat or lane, then this file. The base figures are the joiner's (COMMON point 16 (d)).
 2. BUILT: units 1 to 5. Nothing of them is owed.
 3. BUILT SINCE: units 6 to 8 (D, A2, E2), as the chair ruled at 05:01 UTC. WAITING ON THE CHAIR'S WORD: A1 (case (3), no
-   cut, with its bytes, and the first-paint find above); C's census (the staple lane's own figure red at its own tip).
+   cut, with its bytes, and the first-paint find above). C's census is BUILT as unit 9, signed by the chair at 05:18 UTC.
    OWED, RULED BY THE CHAIR AT 05:01 UTC, NOT BEGUN: ROW F, a Compendium name with a dot stored cut at its last dot
    (`src/domain/events/mutateHelpers.js :: labelFromTarget`; callers in `mutateEntities.js`; the composer in
    `EventComposerTargetField.jsx`, sent by `buildEvent.js`). The ruling, whole: (i) measure every shape of target the
