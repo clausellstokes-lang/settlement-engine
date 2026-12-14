@@ -1691,19 +1691,111 @@ is the call the tab makes); the PDF's and the Journal's expectations stand as th
 product moves. RED BEFORE, by name: 1 of 1 (`r2r-metropolis-14`, the Cemetery network: the tab does not print "Curtailed by
 the siege. Burial has left the walls entirely: ..."). GREEN AFTER: the file 8 of 8.
 
+Pushed at `adcf17024` (12:00 UTC).
+
+## UNIT 2, THE NORSE-INSPIRED (12:00 to 12:14 UTC)
+
+44 rows, 147 line twins (both cases of the first letter; a whole line once), 14 role words; the names old beside new in the
+commit's message and in FOR THE OWNER below. The two lanes' rule read first: the second lane at `f69da3557` (NAMES ROWS B 2,
+the lane brought forward to `f8511c1264fc`; it builds the Celtic-inspired). WAITING (Norse-inspired): Coaching inn, Vintner,
+Village scribe, Almshouse as before; Access to parish church and Parish churches (10-30) (`LEAF_PINS`), as the Latin- and
+Greek-inspired. THE TRAP of BUILD 9's RESUME PLAN taken: the church's houses take the gate's church words (the Latin-inspired's
+pattern), not the measure's fallback.
+
+| check | figure |
+|---|---|
+| red first: the test data at the previous src data, the 33 files by name | 16 red in 6 files beside the base's own |
+| the stuck lines by the measure's `NORSE_OLD` (and the shared houses' patterns), through `churchLineShown` | 80 in 30 houses before, 0 after |
+| plants, `houseNameRowsFive` by name | a twin out ("Towered stone walls...") 1 red; a role word out ("the mayor") 1 red; sha256 equal (`fdcd34898196b771`, `ab3b19de50a35078`) |
+| the 33 files by name | 1108 of 1113; the 5 reds the base's own, each list equal to the red run's: the callers' scan (`rumorWords.js`); presumedThings ARM 1 (2 hits) and ARM 2 (sha256 of the sorted list equal); the negative-assertion walker's two (16 files of other lanes, the list equal) |
+| `institutionProfile`, `institutionDescChurchTwins`, the edge guard, by name | 13 of 15, the 2 reds the edge guard's base cases; no import changed |
+| THE FIELD, `adcf17024` (a worktree outside the repository) against this tree, 192 births (BUILD 5's plan, rebuilt), 507,228 lines | THE NORSE-INSPIRED 1,130 lines in 12 of 12 towns (thorp 32, hamlet 16, village 78, town 198, city 336, metropolis 470); EVERY OTHER CULTURE 0 |
+
+Every moved line read by its kind: a built house's name (cards, the roster, the powers' members, the defences' line, the
+culture's line "built around the Assembly ground"), its own line through a twin ("Earth and timber ramparts. Several gatehouses
+along their length."), a face ("the keeper of the stronghold", "the warband leader", "the school's master") or a sentence naming
+a built house through the door ("kept by the school of arms").
+
+## SIGNED BY THE SEAT (NAMES ROWS BUILD 10, N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/domain/display/churchLinesElsewhere.test.js` | `GROVE_BUILT_IN_SIX = ['latin', 'germanic', 'slavic', 'greek']` | `[..., 'norse']` | the constant that gains each built culture |
+| `tests/components/houseNamesSummaryRoster.test.jsx` | `['norse', ['Druid Circle', 'Ferry shrine'], 'Grove Circle']` | `['norse', ['Ferry shrine', 'Grove Circle'], 'Druid Circle']` | a pin moved by exactly its ruled cell (N-39 point 3 (e)) |
+| `tests/domain/display/houseNameRowsFive.test.js` | the guarantee case withholds the one house | it also withholds a house of the town that prints the same name | the case's own premise ("one house withheld, none shown beside it"): the three Dwellings rungs print one name, "Longhouses", and the born village holds the (15-100) rung, shown; N-96 (b), a test's form; the guarantee asserted is unchanged |
+| `src/data/houseNameLinesByCulture.js` | the Graveyard's twins "beside the temple", "ringing the temple" | "among the mounds", "ringing the mounds" | the walker's ARM 1 names the thing temple, which "Graveyard" does not answer for; re-worded within the measure's own words (the mounds) |
+| `src/data/houseNameLinesByCulture.js` | the charnel house's twins (the Latin-inspired "placed in the tombs") | "laid in the mounds", "Lifting and mound burial" | the measure gives no Norse words for that house; the mounds are its words for that world's burial |
+| `src/data/houseNameLinesByCulture.js` | "the goði" (the measure's twin) | "the godi" | the overlay's own spelling of the honorific (Godi), plain letters |
+| `src/data/houseNameLinesByCulture.js` | the School of arms' gladiator lines | the Slavic-inspired's twins ("Fighter training", "Fighter hire", "trained fighters") | the same ruled house name in both |
+
+## FOR THE OWNER (NAMES ROWS BUILD 10, his to strike)
+
+The Norse-inspired: every name and role word in the unit's commit message, old beside new; and the lines, stored fragment to
+the line a town of the Norse-inspired prints:
+
+- International trade center: "Hub for international merchant representatives" to "Hub for foreign merchants' representatives"
+- Docks/port facilities: "River or coastal dock" to "River or coastal landing"; "A dock on river or coast" to "A landing on river or coast"; "Coastal or riverside wharfage" to "Coastal or riverside landing"; "Berth assignment and dock fees" to "Berth assignment and landing fees"
+- Parish churches (2-5): "Centralised or distributed congregation records" to "Centralised or distributed temple records"
+- Parish churches (50-100+): "Every quarter keeps its own parish" to "Every quarter keeps its own temple"
+- Graveyard: "Consecrated ground beside the house of worship, on its own plot, with a resident priest to close it" to "Hallowed ground among the mounds, on its own plot, with the godi to close it"; "Consecrated earth ringing the church." to "Hallowed earth ringing the mounds."
+- Parish burial grounds: "Each congregation keeps its own burial ground" to "Each household keeps its own burial ground"; "The sexton holds the register of who lies where" to "The keeper of the graves holds the register of who lies where"; "A ground for each congregation" to "A ground for each household"; "The sexton's register of who lies where" to "The grave keeper's register of who lies where"; "Each congregation buries its own, and the sexton keeps the roll" to "Each household buries its own, and the keeper of the graves keeps the roll"; "Interment in the congregation's ground, with the rite that congregation keeps" to "Interment in the household's ground, with the rite that household keeps"; "The sexton records who lies where" to "The keeper of the graves records who lies where"
+- Burial grounds and charnel house: "Their bones stacked in the charnel house to make room for the next" to "Their bones laid in the mounds to make room for the next"; "Their bones stacked to make room" to "Their bones laid in the mounds to make room"; "The charnel house holds what the old plots gave up" to "The mounds hold what the old plots gave up"; "Lifting and ossuary" to "Lifting and mound burial"; "Once the term is up and stacked in the charnel house" to "Once the term is up and laid in the mounds"
+- Druid Circle: "A circle of druids tied to the land" to "A circle of grove keepers tied to the land"; "A circle of druids bound to the land" to "A circle of grove keepers bound to the land"; "Druids gathered in a circle" to "Grove keepers gathered in a circle"
+- Noble governor: "A royal or ducal appointee" to "The king's appointee"; "As a noble fief" to "As the king's land"; "As a noble's fief" to "As the king's land"
+- Mayor and council: "Elected or appointed town leadership." to "Town leadership, chosen at the assembly or appointed."; "Whether elected or named to office" to "Whether chosen at the assembly or named to office"; "A mayor and council, come to office" to "A chieftain and an assembly, come to office"; "Civic council with full administrative apparatus" to "Civic assembly with full administrative apparatus"; "A civic council backed by a complete administrative staff" to "A civic assembly backed by a complete administrative staff"; "A civic council with the full apparatus of office" to "A civic assembly with the full apparatus of office"
+- Guild consortium: "A consortium of guild masters" to "A council of guild masters"; "Banded into a consortium" to "Banded into a council"
+- City-state government: "Within city-state territory" to "Within the free city's territory"
+- Democratic assembly: "Eligible voters debate and vote on major ordinances" to "The free men debate and vote on major laws"; "Those entitled to vote argue and decide the major ordinances" to "Those entitled to vote argue and decide the major laws"; "Its eligible voters debating and settling the larger ordinances" to "Its free men debating and settling the larger laws"
+- Royal seat: "The crown's own seat" to "The king's own seat"; "In the crown's name" to "In the king's name"; "The crown governs" to "The king governs"
+- Advanced water infrastructure: "Multiple aqueducts, cisterns, and distributed fountains" to "Multiple wells, cisterns, and troughs"; "Aqueducts, cisterns, and fountains throughout" to "Wells, cisterns, and troughs throughout"; "Several aqueducts feed cisterns and fountains spread across the districts" to "Wells, cisterns, and troughs spread across the districts"
+- Town hall: "Meeting place and administrative center." to "Meeting place, and the seat of the assembly's business."
+- City hall: "Impressive civic building." to "An impressive assembly hall."
+- Palace/government complex: "Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux." to "Seat of metropolitan or state government: the great hall, its audience halls, and the hall's men."; "A palace with its ministries, audience halls, and clerks' bureaux" to "A great hall with its audience halls and the hall's men"; "Palace, ministries, halls of audience, and offices without number" to "The great hall, its halls of audience, and the hall's men"
+- Town walls: "Stone fortifications with gates" to "Earth and timber fortifications with gates"; "Gated stone defences" to "Gated earth and timber defences"; "Masonry walls pierced by gates" to "Earth and timber ramparts pierced by gates"
+- City walls and gates: "Masonry walls with towers. Multiple gatehouses" to "Earth and timber ramparts. Multiple gatehouses"; "Towered stone walls. Several gatehouses" to "Earth and timber ramparts. Several gatehouses"; "Masonry ramparts studded with towers and pierced by many gates" to "Earth and timber ramparts pierced by many gates"; "Manned towers and wall walks patrol for threats" to "Manned gates and rampart walks patrol for threats"
+- Massive walls and fortifications: "Layered wall systems: an outer wall and an inner wall" to "Layered ramparts: an outer rampart and an inner rampart"; "Walls within walls" to "Ramparts within ramparts"; "An outer wall and an inner wall, with gatehouses throughout" to "An outer rampart and an inner rampart, with gatehouses throughout"
+- Barracks: "Housing for guards or small garrison" to "Housing for guards or a small warband"; "Quarters for the guard or a small garrison" to "Quarters for the guard or a small warband"; "Lodging for guardsmen, or a modest garrison" to "Lodging for guardsmen, or a modest warband"
+- Multiple garrisons: "Garrison forces distributed across quarters. No single barracks can secure" to "Warbands distributed across quarters. No single warriors' hall can secure"; "Garrisons spread through the quarters; no single barracks could secure" to "Warbands spread through the quarters; no single warriors' hall could secure"; "Far too large for one garrison" to "Far too large for one warband"; "Multiple garrison points" to "Multiple warband posts"; "Garrison facilities used" to "Warband halls used"
+- Hedge wizard: "Hedge medicine" to "Seer's medicine"
+- Opera house: "Commission an original operatic work." to "Commission a new poem."
+- Bardic college: "Bards travel everywhere and hear everything" to "Its members travel everywhere and hear everything"
+- Gladiatorial school: "Gladiator training" to "Fighter training"; "Gladiator hire" to "Fighter hire"; "Rent trained gladiators for arena performances" to "Rent trained fighters for arena performances"
+- Colosseum/arena: "Gladiatorial games or monster fights" to "Armed bouts or monster fights"; "Gladiators, or beasts set to fight" to "Armed fighters, or beasts set to fight"; "Games of the arena, gladiatorial bouts or monster fights" to "Games of the great arena, armed bouts or monster fights"; "Scheduled gladiatorial fights" to "Scheduled armed bouts"
+- Colosseum/arena; Arena: "Gladiatorial combat" to "Armed combat"
+
+## FOR THE ONE WHO MERGES THE TWO LANES (NAMES ROWS BUILD 10)
+
+The second lane builds the Celtic-inspired from `f8511c1264fc`. Parts both lanes touch, each the smallest change: (a)
+`NOT_YET_BUILT` here `['celtic']`, there presumably `['norse']`: the merged value is `[]`; (b) the door's table rows that gain
+`, norse: ...` here and `, celtic: ...` there on the same lines, and the new rows appended at the table's end (here
+Dwellings' three, the three walls' rungs, Barracks, the two seers); keep both cells of each; (c) `LINE_OLD_WORDS`,
+`ROLE_WORDS_SHOWN`, `WAITING`, the lines' and role words' files: each culture's block appended at the end, keep both; (d)
+N-38 point 3 (c): "Town walls" prints "Earthen ramparts" in both cultures, which SHARE ONE SET OF THE LINES' TWINS: this lane's
+Town walls twins ("Stone fortifications with gates" to "Earth and timber fortifications with gates"; "Gated stone defences" to
+"Gated earth and timber defences"; "Masonry walls pierced by gates" to "Earth and timber ramparts pierced by gates") are the set;
+(e) `houseNameRowsFive.test.js`'s guarantee case (SIGNED BY THE SEAT above), a part over every culture.
+
 ## FOR THE JOINER (NAMES ROWS BUILD 10)
 
-Since `f8511c1264fc`: `tests/components/bar3ServicesRows.test.jsx` (the case CURTAILED re-aimed, signed by the chair; the
-join's red of N-138 point 5 is cured by it).
+Since `f8511c1264fc`: `tests/components/bar3ServicesRows.test.jsx` (unit 1: the case CURTAILED re-aimed, signed by the chair;
+the join's red of N-138 point 5 is cured by it); `src/data/houseNamesByCulture.js`, `src/data/houseNameLinesByCulture.js`,
+`src/data/houseRoleWordsByCulture.js`, `tests/domain/display/houseNameCells.data.js`,
+`tests/domain/display/churchLinesElsewhere.test.js`, `tests/components/houseNamesSummaryRoster.test.jsx`,
+`tests/domain/display/houseNameRowsFive.test.js` (unit 2). No import under `src` changed.
 
 ## RESUME PLAN (NAMES ROWS BUILD 10, current at every push; a successor on any account starts here alone)
 
-1. As BUILD 9's RESUME PLAN item 1, with this seat's sections read too. Unit 1 (the curtailed case) is BUILT.
-2. THE NORSE-INSPIRED, as BUILD 9's RESUME PLAN item 3 words it (its trap included). THE CELTIC-INSPIRED IS NOT THIS LANE'S:
-   the second lane builds it (the chair's order at BUILD 10's seating).
-3. A SHORT MEASURE, NO BUILD, after the Norse-inspired is pushed: for each surface that prints a house outside the dossier's
-   tabs (each section of the printed dossier that names a house or prints its line, the journal the module export writes,
-   the players' page), one row: does the house's NAME go through the door, does its LINE. Sent to the chair. A surface
-   that prints the door's name beside the stored line is a finding; its line follows the door (red first), built if the
-   line allows. A surface plain in both halves is named, not built.
+1. As BUILD 9's RESUME PLAN item 1, with this seat's sections read too. Unit 1 (the curtailed case) and unit 2 (the
+   Norse-inspired) are BUILT. The base figures are this seat's last push (N-96 (d)). THE TOOLS: the 33 files are every
+   `houseName*` test, the leaf's, the six surfaces', both walkers (presumedThings, negativeAssertionAnchor), the door's
+   guarantee, the crisis mark's and the chain's word (`find tests -name "houseName*" -o ...`, data files out); `mkplan` (192
+   births: 42 `sa1r-<size>-<terrain>`, 24 `sa1s-<crisis>-<size>`, 48 `sab-<culture>-<size>-<plains|coastal>`, 6
+   `sab-germanic-<size>`, 72 `nr4-<culture>-<size>-<plains|coastal>`); `sab-render.mjs <plan> <out> 4` from a worktree of the
+   old tip outside the repository and from the repository, never editing `src` while either renders.
+2. THE CELTIC-INSPIRED IS NOT THIS LANE'S: the second lane builds it (the chair's order at BUILD 10's seating).
+3. A SHORT MEASURE, NO BUILD: for each surface that prints a house outside the dossier's tabs (each section of the printed
+   dossier that names a house or prints its line, the journal the module export writes, the players' page), one row: does the
+   house's NAME go through the door, does its LINE. Sent to the chair. A surface that prints the door's name beside the stored
+   line is a finding; its line follows the door (red first), built if the line allows. A surface plain in both halves is
+   named, not built.
 4. The Latin-inspired printer and its line of books (N-43 point 9 (b)), if the line allows.
