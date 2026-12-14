@@ -928,10 +928,21 @@ gladiatorial fights") 1 red; a door cell out (Grand sanctuary) 1 red; each taken
 name, line or face; every other culture 0. Every changed line, old beside new, is in `TWINS-BUILT.md`. THE 37 FILES: 1331 of
 1338, the 7 reds the base's own, none naming a file of this unit.
 
+## UNIT 4, THE THREE OLDER CULTURES' SIEGE LINES (T-16 point 6 (c); 20:46 to 20:55 UTC)
+
+MEASURED FIRST: in a town under siege the Latin-, Greek- and Norse-inspired Great burial grounds' two siege lines print
+today as T-16 point 6 (c) supposes, but for "and the newly dead wait in the charnel house" and "it now holds"; no line
+prints otherwise. BUILT as twins of the changed words alone ("wait in the tombs", "wait at the mounds"; "they now hold"),
+under each culture's header. The rows test's siege case takes the three cultures with their own signed lines.
+Red first: the case at `e2b7de116`'s src data, 1 of 784 red (six lines). The plant: the Norse-inspired first twin out, 1
+red; taken out, sha256 equal (`06fe462bb827ae87`). THE FIELD, `e2b7de116` against this unit: 6 changes, the two siege
+lines in each of the three cultures; every other line of every culture 0. THE 37 FILES: 1331 of 1338, the 7 reds
+the base's own, none naming a file of this unit.
+
 ## FOR THE OWNER (NAMES ROWS B 5, old beside new, his to strike)
 
 The Mesoamerican-inspired: every changed line, its names and its faces, old beside new, in `TWINS-BUILT.md` beside this
-file (10 names, 52 lines, 3 faces). The Steppe-inspired likewise (9 names, 45 lines, 3 faces).
+file (10 names, 52 lines, 3 faces). The Steppe-inspired likewise (9 names, 45 lines, 3 faces); the three older cultures' siege lines likewise (6 lines).
 
 ## SIGNED BY THE SEAT (NAMES ROWS B 5, N-96)
 
@@ -957,7 +968,8 @@ file (10 names, 52 lines, 3 faces). The Steppe-inspired likewise (9 names, 45 li
 
 Every file outside docs since `225f194878`: `src/data/houseNameLinesByCulture.js`, `src/data/houseNamesByCulture.js` (the
 Mesoamerican-inspired cells; one key added at the end, `Shipyard`), `src/data/houseRoleWordsByCulture.js`,
-`tests/domain/display/houseNameCells.data.js`. No pin moved; no import under `src` changed; no security test changed.
+`tests/domain/display/houseNameCells.data.js`, `tests/domain/display/houseNameRowsFive.test.js` (the siege case takes
+the Latin-, Greek- and Norse-inspired lines). No pin moved; no import under `src` changed; no security test changed.
 
 ## RESUME PLAN (NAMES ROWS B 5, current at every push; a successor on another account starts here alone)
 
@@ -969,9 +981,17 @@ Mesoamerican-inspired cells; one key added at the end, `Shipyard`), `src/data/ho
    of "Burial mounds" (this push).
 3. WAITING ON THE CHAIR, each built only as ruled, as its own commit: the Porters' hall; the Graveyard's "Burial mounds";
    the Parish burial grounds' "Burial mounds" (a STOP of what a page withholds: nothing of it is built before the ruling).
-4. NEXT: the three older cultures' siege lines (T-16 point 6 (c)), measured first against what they print today. The
+4. DONE: the three older cultures' siege lines (this push). NEXT: T-12 point 2 (b), (c), (d), each measured first, the
+   three in one message. MEASURED SO FAR (not yet sent): (b) the popover's identity line takes the road
+   `InstitutionCard` -> `houseDescriptionLine(inst, settlement, { line: 'identity' })` -> `identityForInstitution(inst)`
+   (`institutionVocabulary.js`, keyed by the stored name, no culture read); either honest cure (the leaf's
+   `churchLineShown` at that road, or a culture's line read from the door's table there) opens
+   `houseDescriptionLine.js` or `institutionVocabulary.js`, neither this lane's file: a stop by the brief. (c) the forms of
+   address are written at birth (`generators/people/ties.js :: styledTitleOf`, `data/faceHonorifics.js`: "the alewife"
+   ("Brewster", "Alewife"), "the lanista" ("Lanista"), "the arena master" ("Arena Master", "Master of the Games")), and the
+   man's "the brewster" by `data/holderTitleForms.js` (`'the alewife': { male: 'the brewster' }`); the count of born cards
+   of the five that print one is not yet made (a birth census). (d) not begun. The
    tools of this seat (scratch, about forty lines each, none committed): a lister of every line of a house through the
    leaf in a town of a culture; the field (every catalogue house's lines with siege and crisis siblings, names, faces by
    sex, eleven cultures and a blend) run on a detached worktree of the previous tip and on the tree, compared line by
-   line. Then T-12 point 2 (b), (c), (d), each measured first; then the goal's site and the plain column where the line
-   allows.
+   line. Then the goal's site and the plain column where the line allows.

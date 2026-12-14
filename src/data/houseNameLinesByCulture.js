@@ -1062,6 +1062,10 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/^Lifting and ossuary$/g, 'Lifting and entombment'),
     twin(/\bonce the term is up and stacked in the charnel house\b/g, 'once the term is up and placed in the tombs'),
     twin(/\bOnce the term is up and stacked in the charnel house\b/g, 'Once the term is up and placed in the tombs'),
+    twin(/\band the newly dead wait in the charnel house\./g, 'and the newly dead wait in the tombs.'), // T-16 point 6 (c), the changed words alone (NAMES ROWS B 5)
+    twin(/\bAnd the newly dead wait in the charnel house\./g, 'And the newly dead wait in the tombs.'),
+    twin(/\bwith the roads cut it now holds the newly dead as well\./g, 'with the roads cut they now hold the newly dead as well.'),
+    twin(/\bWith the roads cut it now holds the newly dead as well\./g, 'With the roads cut they now hold the newly dead as well.'),
     // Druid Circle
     twin(/\bA circle of druids tied to the land\b/g, 'A circle of grove keepers tied to the land'),
     twin(/\ba circle of druids tied to the land\b/g, 'a circle of grove keepers tied to the land'),
@@ -1246,6 +1250,10 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/^Lifting and ossuary$/g, 'Lifting and entombment'),
     twin(/\bonce the term is up and stacked in the charnel house\b/g, 'once the term is up and placed in the tombs'),
     twin(/\bOnce the term is up and stacked in the charnel house\b/g, 'Once the term is up and placed in the tombs'),
+    twin(/\band the newly dead wait in the charnel house\./g, 'and the newly dead wait in the tombs.'), // T-16 point 6 (c), the changed words alone (NAMES ROWS B 5)
+    twin(/\bAnd the newly dead wait in the charnel house\./g, 'And the newly dead wait in the tombs.'),
+    twin(/\bwith the roads cut it now holds the newly dead as well\./g, 'with the roads cut they now hold the newly dead as well.'),
+    twin(/\bWith the roads cut it now holds the newly dead as well\./g, 'With the roads cut they now hold the newly dead as well.'),
     // Druid Circle
     twin(/\bA circle of druids tied to the land\b/g, 'A circle of grove keepers tied to the land'),
     twin(/\ba circle of druids tied to the land\b/g, 'a circle of grove keepers tied to the land'),
@@ -1324,6 +1332,10 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/^Lifting and ossuary$/g, 'Lifting and mound burial'),
     twin(/\bOnce the term is up and stacked in the charnel house\b/g, 'Once the term is up and reburied'),
     twin(/\bonce the term is up and stacked in the charnel house\b/g, 'once the term is up and reburied'),
+    twin(/\band the newly dead wait in the charnel house\./g, 'and the newly dead wait at the mounds.'), // T-16 point 6 (c), the changed words alone (NAMES ROWS B 5)
+    twin(/\bAnd the newly dead wait in the charnel house\./g, 'And the newly dead wait at the mounds.'),
+    twin(/\bwith the roads cut it now holds the newly dead as well\./g, 'with the roads cut they now hold the newly dead as well.'),
+    twin(/\bWith the roads cut it now holds the newly dead as well\./g, 'With the roads cut they now hold the newly dead as well.'),
     // Druid Circle
     twin(/\bA circle of druids tied to the land\b/g, 'A circle of grove keepers tied to the land'),
     twin(/\ba circle of druids tied to the land\b/g, 'a circle of grove keepers tied to the land'),

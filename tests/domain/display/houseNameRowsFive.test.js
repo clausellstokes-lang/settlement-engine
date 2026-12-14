@@ -136,6 +136,21 @@ const SIEGE_SIGNED = Object.freeze([
   'The old grounds filled generations ago and take none now but the families who hold ground there. Since the siege closed the roads, no cart goes out to the new ground, and the newly dead are laid wherever the old grounds can find room. Who lies in the old ground and who in the new is settled by what a family endowed.',
   'The old plots are full, and with the roads cut the newly dead are laid wherever room can be found among them. What a family endowed decides who lies in the old ground and who in the new.',
 ]);
+// T-16 point 6 (c) (NAMES ROWS B 5): the three cultures built earlier, each with its own two signed siege lines.
+const SIEGE_SIGNED_OLDER = Object.freeze({
+  latin: Object.freeze([
+    'The old grounds filled generations ago, so the dead are lifted once their term is up and their bones placed in the tombs to make room for the next. Since the siege closed the roads, no cart goes out to the new ground, and the newly dead wait in the tombs. Who is lifted and who is left where they lie is settled by what a family endowed.',
+    'The tombs hold what the old plots gave up, and with the roads cut they now hold the newly dead as well. What a family endowed decides who is lifted and who is left.',
+  ]),
+  greek: Object.freeze([
+    'The old grounds filled generations ago, so the dead are lifted once their term is up and their bones placed in the tombs to make room for the next. Since the siege closed the roads, no cart goes out to the new ground, and the newly dead wait in the tombs. Who is lifted and who is left where they lie is settled by what a family endowed.',
+    'The tombs hold what the old plots gave up, and with the roads cut they now hold the newly dead as well. What a family endowed decides who is lifted and who is left.',
+  ]),
+  norse: Object.freeze([
+    'The old grounds filled generations ago, so the dead are lifted once their term is up and their bones reburied to make room for the next. Since the siege closed the roads, no cart goes out to the new ground, and the newly dead wait at the mounds. Who is lifted and who is left where they lie is settled by what a family endowed.',
+    'The mounds hold what the old plots gave up, and with the roads cut they now hold the newly dead as well. What a family endowed decides who is lifted and who is left.',
+  ]),
+});
 test('T-12 point 2 (a): the Great burial grounds\' two siege lines print as signed in each of the four cultures built with the row', () => {
   const own = linesOf('Burial grounds and charnel house');
   const siege = own.flatMap((line) => (DESC_VARIANT_SIBLINGS[line] || []).filter((sib) => sib.crisis?.includes('under_siege')).map((sib) => sib.text));
@@ -144,6 +159,7 @@ test('T-12 point 2 (a): the Great burial grounds\' two siege lines print as sign
   expect(four.length).toBeGreaterThan(0);
   const wrong = [];
   for (const culture of four) siege.forEach((text, i) => { const shown = String(churchLineShown(text, town(culture))); if (shown !== SIEGE_SIGNED[i]) wrong.push(`${culture}: "${shown}"`); });
+  for (const [culture, signed] of Object.entries(SIEGE_SIGNED_OLDER)) siege.forEach((text, i) => { const shown = String(churchLineShown(text, town(culture))); if (shown !== signed[i]) wrong.push(`${culture}: "${shown}"`); });
   expect(wrong).toEqual([]);
 });
 
