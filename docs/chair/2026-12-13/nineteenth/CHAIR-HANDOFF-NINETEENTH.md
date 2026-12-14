@@ -10638,3 +10638,80 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     end falls later than N-128 point 1 (e) said. Nothing of the veil is named to the joiner before they stand.
   - 8. THE PLACES. TEN RUN: FIFTH JOIN 8, NAMES ROWS BUILD 8 (closing), SERVER-VEIL 31, NAMES PAIR 2, PLAIN LAST 1,
     FIRST SCREENS READ 1, NAME FORMS B 1, NAME FORMS BUILD 9, JOIN CURES 9, NAMES ROWS B 1.
+
+- **N-134 THE FIRST SCREENS' READER'S FIFTEEN ROWS RULED; THE LANDING'S EXACT FORGE RULED AGAIN ON ITS BUILDER'S STOP;
+  TWO SEATS CLOSED; A BUILDER OF THE FIRST SCREENS' CURES BRIEFED (written 10:30 UTC on 2026-12-14).**
+  - 1. THE LANDING'S EXACT FORGE (N-133 point 2 (a)), ON JOIN CURES 9's STOP: the caller's argument alone does not
+    keep the promise. Measured by the seat on the real store: with the fork's intent the button forges a third town,
+    because the fork never rolls its priorities (the ruling the lane's head note calls N5b, for the Founding Worlds,
+    whose cards state theirs) while the landing's sample was born with its priorities rolled from its seed. A SECOND
+    FALSE PROMISE OF THE SAME CAUSE: the Guide's demo of the same sample forges another town for every reader, signed
+    in or not. RULED, after reading the line, the intent's file, the sample's stored inputs and the Founding Worlds'
+    caller:
+    - (a) THE EXACT REPLAY ROLLS WHAT ITS BIRTH ROLLED. The word comes from the caller as an argument that dies with
+      the call, never a config key: one option under the existing intent, read fail-closed. An ordinary generation
+      rolls where the visitor's mode is on, as today; A SAMPLE FORK ROLLS ONLY WHERE ITS CALLER SAYS THE FROZEN BIRTH
+      ROLLED; a fork that says nothing keeps its stated priorities.
+    - (b) N5b IS NARROWED BY NAME: it stands letter for letter for every fork that states its priorities (the Founding
+      Worlds, the Library's samples: nothing of theirs moves). The two callers that replay the stored sample whole
+      pass the option from the sample's own recorded mode: the landing's button and the Guide's demo.
+    - (c) NO NEW INTENT, NO NEW STORED SETTING, NO NEW STORED SHAPE: SIGNED BY THE CHAIR. A visitor with no account
+      gains nothing the ordinary forge does not give; the cap's and the floor's exemption are the fork's own; the
+      ceiling holds. The landing's sample is NOT taken again.
+    - (d) THE GUARANTEE: FOR A VISITOR WITH NO ACCOUNT AND FOR A SIGNED-IN READER ALIKE THE BUTTON'S OUTPUT EQUALS THE
+      FROZEN ARTIFACT, OR THE BUTTON SAYS WHY NOT; THE GUIDE'S DEMO ALIKE. Red first by both; one plant; the comments
+      that turn false corrected in the same commit.
+  - 2. FIRST SCREENS READ 1, UNIT 2, at `3b355d9323bee0fea23b3824416f8d15a3d856de`: the built app walked in two
+    windows with no account (the sizes a visitor cannot reach through the suite's own local double, marked so):
+    FIFTEEN ROWS, seven false, one broken, seven noise; thirteen pictures; no console error on any first screen. The
+    chair read the table whole, four pictures, and the code behind each row it rules a change. RULED, row by row:
+    - (a) Row 1, the landing's exact forge: point 1. Rows 3, 4 and 11, the helps of the page that makes a settlement:
+      the last plain seat's, as N-133 point 2 (b) ruled (raw keys and the machinery's words leave with the false
+      ones).
+    - (b) ROW 2, BROKEN: THE SHEET "Open Tonight" OPENS IS NOT PINNED TO THE SCREEN. Read in the code: the wrapper the
+      page that makes a settlement lays its dossier in asks the browser for a moving layer, so a layer opened fixed
+      from inside it is laid against the wrapper and rides with the page (on the desk its foot is off the screen; on a
+      phone it sits under the pinned bar). THE GUARANTEE: A LAYER THE DOSSIER OPENS OVER THE PAGE TAKES THE SCREEN AND
+      STAYS ON IT, IN BOTH WINDOWS, WHEREVER THE DOSSIER IS MOUNTED. The class is measured first (every layer opened
+      fixed from inside that wrapper); the proof is in the real browser, red first. FIRST SCREENS CURES 1's unit 1.
+    - (c) ROW 5, FALSE: THE PRESET "Theocracy" ("Church controls civic life") gives a ruler of the church in four of
+      ten forges. Read in the code: a preset writes five priorities and a threat; who governs follows the house of
+      government the town drew, and a council takes the top priority's name only where a council rules. RULED: THE
+      WORDS MOVE, THE BIRTHS DO NOT: every preset whose name or line says who governs is measured at every size and
+      its line rewritten to what holds at every size; no generator and no value changes. NAMED, NOT BUILT: a preset
+      that also fixes the form of government. FIRST SCREENS CURES 1's unit 3.
+    - (d) Row 6, FALSE: "from hamlet to metropolis" where the smallest size is the Thorpe: the words say "from thorpe
+      to metropolis" wherever the app prints them (four lines of the copy and the look's sample page, by the chair's
+      search). The last plain seat's successor's.
+    - (e) Row 7, the landing's "Narrate" under the sample: NOT FALSE: a refusal with its remedy, as the owner's ruling
+      on refusals ordered it; its body is cut to one sentence, "Forge a settlement first." NAMED, NOT BUILT: the
+      button reading "Forge a settlement" until a settlement is in hand.
+    - (f) Row 8, one word for one thing: the smallest size reads "Thorpe" on the dossier's header (the cures' builder,
+      who holds that file for "population") and on the sheet (FIRST SCREENS CURES 1).
+    - (g) Row 9, the landing's "As worked out" column: STANDS. It is the section's exhibit (the record beside the
+      voice), on a page where selling lives, and an owner's veto point already; named to his eye. Row 10: "the engine"
+      there becomes "the simulator", the one name (N-106 point 4).
+    - (h) Row 12, the headline of the page that makes a settlement: STANDS: the page's one headline, in the owner's
+      own word. Row 13: the note under it loses its second sentence and the stray full stop; the link "Sign in" is its
+      action. Row 14, the button "Save this settlement first": STANDS, by the owner's order of 2026-07-22 (the
+      button's label carries the meaning). Row 15: prints only in a build with no hosted key; not a release find.
+  - 3. BRIEFED: FIRST SCREENS CURES 1 (`prompts/START-FIRST-SCREENS-CURES-1.txt`), a builder on the new lane
+    `lane/first-screens-cures-2026-12-14` at the joined tree: the sheet pinned, the size's word on the sheet, the
+    presets' words, then what the reader finds next and the chair rules its own. It is seated once this entry stands,
+    BEFORE the houses' names' next builder, by the owner's order of work (the first screens stand above the houses'
+    names).
+  - 4. TWO SEATS CLOSED AT THEIR LINES.
+    - (a) `NAMES ROWS BUILD 8 BUILT 74c59770ab3a130dd69d6e8453d39c73b01abdc2`: rungs 1, 2, 3 and 5 and the crisis
+      mark's cure pushed. The chair's reading is owed before the lane is named again and before NAMES ROWS BUILD 9 is
+      seated on it.
+    - (b) `PLAIN LAST 1 BUILT 7f5cda600c181d44a3320a8e22914be812404313`: the reference no longer lists the shut doors'
+      operations (eighty rows, back with each door); the nine pills read, none moves; the guard of the app's own voice
+      built (a new walker, five rules, each red by a plant; twelve lines cured). NOT BUILT: the Guide's own rewrite. A
+      STOP on the helps: their markup is pinned by a stored baseline the seat may not take again. The chair's reading,
+      the register's signing and the baseline's ruling are owed, and a successor is briefed next.
+  - 5. THE JOIN. FIFTH JOIN 7, woken after its close by a late message of the chair's, pushed one commit more,
+    `9af889f4a22d5cd9ea7f1e1d08d134d6932a7880` (its STATE alone, read by the compare). FIFTH JOIN 8 stopped on it
+    rightly, with merge 35 made and not pushed (no conflict; the edge guard green; every red the first parent's).
+    RULED: it merges that commit into its tip plainly, pushes, and goes on to merge 36. No forced push.
+  - 6. THE METER rises faster with ten seats. The owner's line stands as N-113 point 1 (a) words it; from here a place
+    is filled only with work that pushes unit by unit.
