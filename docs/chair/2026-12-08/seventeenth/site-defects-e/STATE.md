@@ -439,3 +439,38 @@ NOT BUILT, AND SAID: no cure, no red-first case, no plant P42-2, no standing gua
 COUNTS THAT MOVED: none. Nothing re-recorded.
 
 SITE-DEFECTS I STOP <unit 2, no one place is free on the tab's edge>
+
+# SITE-DEFECTS J
+
+Tip at seating: `git rev-parse HEAD` = 728f4b5e7c1866c2048bc5ca046e8668b268dc40 (the fifth join's tip, `lane/fifth-join-2026-12-13` after its merge 23, named by the nineteenth chair's seating message; local branch made there, remote branch absent at seating). Branch `lane/site-defects-j-2026-12-14`, one writer. Seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), start file `docs/chair/2026-12-13/nineteenth/prompts/START-SITE-DEFECTS-J.txt` on the record (sha256 5d160ff6...1bfc, matched), which binds the eighteenth chair's brief of the same name by pointer, narrowed by the release bar (N-77). Units, in order: 1 the merge; 2 form B; 3 the keyboard and "How this was simulated", measured; 4 two small faults; 5 the close.
+
+## UNIT 1, THE MERGE (2026-12-14T05:59Z)
+
+`lane/site-defects-e-2026-12-08` at 202d9709b93196038b7755db4b0c3f3f30bce8a3 (SITE-DEFECTS A to I: 19 commits, 27 files) merged into 728f4b5e7 in its own commit, 428c104c3d. NO CONFLICT: the merge base is 36da4bddd50f, and since it the join side changed none of the lane's seven source and test files (`src/components/surveyor/SurveyorDoor.jsx`, `src/components/surveyor/SurveyorTextIntentShell.jsx`, `src/index.css`, `src/styles/surveyorChat.css`, `tests/components/surveyorDoor.test.jsx`, `tests/lint/bottomAnchoredChrome.walker.test.js`, `e2e/phone-horizontal-overflow.spec.js`; `git diff --stat 36da4bddd50f 728f4b5e7 -- <those>` is empty), so both sides' work stands as each left it.
+
+THE THREE GATES on the merged tree, each through `sh scripts/gate-tail.sh`: `npm run typecheck:ratchet` exit 0; `npm run typecheck:domain:strict` exit 0; `npm run lint` exit 0.
+
+THE LANE'S TABLE (under "SITE-DEFECTS H: THE CLOSE"), each by name on the merged tree:
+
+| test | file | class |
+|---|---|---|
+| P41 | `e2e/phone-horizontal-overflow.spec.js` | GREEN |
+| P41b | `e2e/phone-horizontal-overflow.spec.js` | GREEN |
+| P43 | `e2e/phone-horizontal-overflow.spec.js` | GREEN |
+| P44 | `e2e/phone-horizontal-overflow.spec.js` | GREEN |
+| P42 | `e2e/phone-horizontal-overflow.spec.js` | GREEN |
+| the walker (its doc comment) | `tests/lint/bottomAnchoredChrome.walker.test.js` | GREEN |
+| the phone's first-open buttons | `tests/components/surveyorDoor.test.jsx` | GREEN |
+
+The five browser cases: `-g "P41|P43|P44|P42"`, project chromium, 5 passed, under a scratch config outside the tree (the repository's `playwright.config.js` imported unchanged, adding only the container's Chromium at `/opt/pw-browsers/chromium`, an absolute testDir, the default server's cwd, traces off; never committed). The two vitest files: 2 files, 58 tests, passed. No red of the base, none of the meeting.
+
+THE LANE'S TOOLS ON THE MERGED TREE, AND A SURPRISE SENT TO THE CHAIR (06:09 UTC): a production build of the fifth join's tip 728f4b5e (in a worktree; `vite build` plain and `--mode e2e`, each served by `vite preview`) renders a blank page on every route: `#root` stays empty and the page throws `ReferenceError: Cannot access 'Oc' before initialization` in the chunk `coherence-lazy-BEURvQ_V.js`, the same chunk and hash as the merged tree's build, so it is the base's and not the merge's. Read in the chunk: `src/domain/facts/crisisKind.js` builds the inverse of `GEN_TO_PULSE_TYPE` (`src/domain/stressorPicker.js`) when it loads, and the two land in chunks that import each other. The chunk split is `vite.config.js`'s, not this lane's: nothing of it is touched here. The dev server is not affected. So the lane's map and the pictures run on the dev server (`vite --mode e2e`), the instrument the browser cases use; struck if the chair rules otherwise.
+
+## RESUME PLAN (current at every push)
+
+A successor on another account starts from this file alone. Read COMMON-NINETEENTH and `prompts/START-SITE-DEFECTS-J.txt` on the record (`lane/chair-2026-11-08`), and the eighteenth chair's brief of the same name it binds by pointer; then the chair's file entries newer than N-116 that name SITE-DEFECTS J. `git fetch origin lane/site-defects-j-2026-12-14`, check out its tip, `npm ci`. Browser runs need a scratch Playwright config outside the tree (the repository's config imported unchanged, plus `launchOptions.executablePath: /opt/pw-browsers/chromium`, an absolute testDir, the default webServer's cwd, traces off). The lane's map: `tools/sd-free-map.cjs` (two runs: `PD_PATHS=out/sd-i-paths.json SD_ONLY=paths,made,saved` and `PD_PATHS=out/sd-i-paths-subpages.json SD_DIRECT=1 SD_ONLY=paths`, each with `PD_TIP_URL` at a served tree), digest `tools/sd-free-map-digest.cjs`.
+- UNIT 1: DONE (428c104c3d, this STATE).
+- UNIT 2 (form B): next. The map at the base first, then the arm red, the cure in `src/index.css` (the phone tab's rule: top at the header's foot, left 150 px, rounded corners at the bottom), plant P42-2, the map whole at the tip, the pictures alone.
+- UNIT 3: the measure of "How this was simulated" (one table), built only if the keyboard does not reach it at all or focus is lost when its panel shuts.
+- UNIT 4: (a) `src/components/new/Primitives.jsx` PlotHook prints `❆` as six characters (JSX text reads no escapes): measured standing; (b) `src/components/settlement/AIInlineCard.jsx` prints "Costs 1 credit" by its default while its one caller (`SettlementDetail.jsx`) hands it no price: measured standing.
+- UNIT 5: the close, `SITE-DEFECTS J BUILT <sha>`.
