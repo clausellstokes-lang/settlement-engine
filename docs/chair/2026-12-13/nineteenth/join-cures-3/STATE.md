@@ -22,8 +22,8 @@ joiner's. Sent to the chair at 23:41 UTC.
 |---|---|---|
 | 1, the pills worn twice | BUILT | `f3e4cebf51` |
 | 2, two door sites with no row | BUILT | `3f9a02ef2a` |
-| 3, the meetings' reds | UNIT 3: A KEPT STOP: A FIELD ON A READER'S ROAD: RULED BY MESSAGE, MEASURED FIRST (the stop sent 23:55 UTC on 2026-12-13) | `e455734324` (STATE alone) |
-| 4, what the joiner's table names beside these | NOT BEGUN | |
+| 3, the meetings' reds | UNIT 3: A KEPT STOP: A FIELD ON A READER'S ROAD: RULED BY MESSAGE, MEASURED FIRST (the stop sent 23:55 UTC on 2026-12-13). UNIT 3: BUILT: NO READER'S RECORD CARRIES THE POWERS' WANTS | the guard `47657a81ef`, the cure `a4d415a6c2` |
+| 4, what the joiner's table names beside these | NOT BEGUN: sized at 01:01 UTC on 2026-12-14, past this seat's line; listed by file and cause in the RESUME PLAN | |
 
 ### UNIT 1: THE PILLS WORN TWICE
 
@@ -74,7 +74,27 @@ the players' record. The thorp's stored states keep no `economicState`.
 |---|---|---|
 | the people's lane (LOOK PEOPLE 3, `823248e580`, the city frozen at 16:20 UTC on 2026-12-12, merge 4) and the trunk (supply's list P, `25d5194d79`, 19:00 UTC on 2026-12-12, merge 1 `430b203cbf`) | `src/generators/steps/economyReconcilePass.js:183` writes `economicState.factionWants`; the players' road hands `economicState` whole | the sample taken again by its own tool (`LOOK_PEOPLE_TOWNS=1`), A STORED SAMPLE: THE CHAIR'S WORD. Whether a players' record should hold the field is of what a page withholds: THE CHAIR'S, not measured further |
 
-No stored sample is taken again; no file but this STATE moves for this unit.
+No stored sample is taken again.
+
+UNIT 3: BUILT: NO READER'S RECORD CARRIES THE POWERS' WANTS (`a4d415a6c2`, its guard `47657a81ef`, pushed together).
+- THE GUARD, `tests/security/readerRecordCarriesNoPowersWants.test.jsx`: on two births whose powers want goods, the maker's
+  own record keeps the field; every reader state of the pattern's table, on every face, through the product's own roads;
+  both branches of the share's one projection, with the veil's mark and without, Reveal DM content included; the players'
+  record at rest and a campaign member's page at rest. RED at its base on every road (3 of 4 cases: 38 faces, 8
+  projections, 4 records at rest); GREEN with the cure (4 of 4).
+- THE CURE, in the one place the chair gave this seat (`src/domain/display/galleryVeil.js :: projectShareVeil`, both its
+  lines changed in place; the helper `withoutPowersWants` at the file's end, so no cited line moves). Nothing in
+  `publicSafe.js`, nothing in `gallery.js`, nothing under `supabase`. The maker's record and the stored one keep the field.
+- THE PLANT: the drop taken out of both lines: the guard RED (3 of 4); put back: GREEN; the file's sha256 equal after,
+  `b805f36f58c5adf0eea740eca6c2b763dde19df7e2e6365328e6dc703a119333`.
+- `tests/design/organicPeopleTowns.test.jsx`: 9 of 9, NO SAMPLE TAKEN AGAIN.
+- THE NEIGHBOURS, by name in one run (00:18 to 00:59 UTC): 88 files, every test file that names the projection, the
+  players' record at rest or the field: 82 green; 6 red, each red at this base in the joiner's table with the same count
+  (`faultsBirth`, `dossierDeviceCeilings`, `dossierWordsHold`, `playerFilesAtRest` (f), `publicProseEquality` soak1k-5,
+  `pdfCureIncomeMixServed` (2)). `mutationCoverageManifest` TOTALITY: the base's own 11 (cured on JOIN CURES 2's lane),
+  this seat's guard holding its row.
+- NAMED, NOT BUILT: a town taken from a share lacks the field; its one reader has no caller today.
+- THE SERVED SIDE is not this seat's (the chair's word: a measure put to the veil's builder).
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -83,6 +103,11 @@ No stored sample is taken again; no file but this STATE moves for this unit.
 | `tests/copy/sectionHelp.test.js` | one header per pill, counted by occurrence | one face per pill, a proving twin read as its live tab; each file still once | the ruling in advance of unit 1 |
 | `tests/helpers/doorSites/works.js` | 16 rows | 18 rows: `DefenseTab.jsx`, `DefenseSecurity.jsx` | unit 2: two files that ask the Realm's door, signed in advance |
 | the choice of table (COMMON point 16 (b)) | | `works.js`, beside the Institutions help's row | of the four tables, the one that holds a tab's words withheld where they are made |
+| `scripts/mutation-coverage-manifest.json` | 1,351 invariants | 1,352: `tests/security/readerRecordCarriesNoPowersWants.test.jsx`, a rationale row | unit 3: the guard this unit adds |
+
+## FOR THE OWNER'S SIGNING
+
+Nothing: no golden, picture, stored figure, size or census moved; no sentence a person reads changed.
 
 ## FOR THE JOINER
 
@@ -90,13 +115,53 @@ No stored sample is taken again; no file but this STATE moves for this unit.
 |---|---|---|
 | 1 | `tests/copy/sectionHelp.test.js` | `PROVING_TWIN_OF` and the arm's rule; the plain surface's lane moves `src/copy/sectionHelp.js`, not this file |
 | 2 | `tests/helpers/doorSites/works.js` | the two rows at the table's end; the doors' lane may add rows at the same end: keep both sides' rows |
+| 3 | `src/domain/display/galleryVeil.js` | the two lines of `projectShareVeil` with `withoutPowersWants(...)`, and the helper at the file's end; the veil's lane does not change this file at `213be6d7a0` |
+| 3 | `tests/security/readerRecordCarriesNoPowersWants.test.jsx`; `scripts/mutation-coverage-manifest.json` | the guard; its row, beside JOIN CURES 2's eleven (a merge keeps both sides' rows) |
 
-## RESUME PLAN (a successor starts here alone)
+## RESUME PLAN (JOIN CURES 3 CLOSED AT ITS LINE after unit 3, 2026-12-14; a successor starts here alone)
 
-1. Clone whole, `npm ci`, check out `lane/join-cures-3-2026-12-13` at its remote tip. Read COMMON-NINETEENTH.md, the start
-   file and the paragraphs it points to, then the chair's entries naming this seat or lane, then this file.
-2. Units in order: the table above. Unit 3's `organicPeopleTowns` is a KEPT STOP sent to the chair at 23:55 UTC on
-   2026-12-13, RULED BY MESSAGE (00:04 UTC on 2026-12-14): THE STORED CITY IS NOT TAKEN AGAIN. The rest of the ruling and
-   its measure are by message alone; ask the chair for them before any move of this unit.
-   Unit 3's further files and unit 4 wait on the joiner's table of runs (FIFTH JOIN 3's STATE): read it again when each
-   begins.
+1. Clone whole, `npm ci`, check out `lane/join-cures-3-2026-12-13` at its remote tip and check `git rev-parse HEAD`
+   against it. Read COMMON-NINETEENTH.md, `prompts/START-JOIN-CURES-3.txt` and the paragraphs it points to, the chair's
+   entries newer than N-99 naming this seat or lane, then this file. By COMMON point 16 (d), this STATE's base figures
+   are the successor's own: the three gates ratchet 167 / 167, strict 1,113 / 1,113, lint 0 errors and 40 warnings.
+2. BUILT: units 1, 2 and 3 (the table above). Nothing of them is owed. Unit 3's ruling was by message: ask the chair
+   for its particulars before any move of it.
+3. OWED: UNIT 4, as the start file words it: the reds of FIFTH JOIN 3's table (`lane/fifth-join-2026-12-13` at
+   `32881c5643`, its STATE, "NAMED BY NO TABLE, ONE LINE EACH") that no entry holds for the join's one signing and no lane
+   owns, each by the cheapest honest move, each measured first; anything of a kept stop is one message. As this seat read
+   them (the cause is the joiner's one line, not measured again here):
+   - `tests/lint/entropyRootCensus.walker.test.js`: the `rngSeed` census one more line and file (the doors', merge 6,
+     `src/lib/exportSeedStrip.js`).
+   - `tests/lint/moduleScopeCwdRatchet.test.js`: `tests/build` one more module-scope working-directory root (JOIN CURES
+     1's `tests/build/supplyTablesLazy.test.js`, line 28).
+   - `tests/lint/noLegacyFactionReaders.walker.test.js` arm 1: three legacy faction reads in
+     `src/components/organic/proving/PowerRegister.jsx` (the houses'; JOIN CURES 2's unit 4b may already hold it: read
+     its lane first).
+   - `tests/security/playerFilesAtRest.test.js` (f): the census of feeds names one file it does not account for (a
+     glance does not tell; particulars by message, if any are owed).
+   - `tests/security/tieTextNamesNoWithheldTitle.test.jsx`: its not-vacuous floor 9 against 10, over births.
+   - `tests/architecture/printedTradeListsRoute.test.js`: one raw read of the trade lists at
+     `src/components/organic/proving/EconomicsLedger.jsx:372` (the look's).
+   - `tests/copy/voiceMechanics.test.js` (2): JSX debt with no baseline row in `LookSectionList.jsx` (5) and
+     `LookRailMount.jsx` (1).
+   - `tests/design/organicVoice.test.jsx`: the frame's sample `look-frame-rail-under-city` prints one voice its list does
+     not expect.
+   - `tests/foundry/journalChainStateIsTheCards.test.js` and `tests/domain/display/dossierViewModel.test.js`: "supply
+     disrupted" where the case asks "impaired" (f2's word; JOIN CURES 1's unit 5 re-aimed a sibling).
+   - `tests/ui/verbLineTarget.test.js` (4): `look-rail.css` sets a verb's height outside the kit's sheet (the frame's
+     sheet with f2's rule).
+   - `tests/pdf/whoRunsThisTownDm.test.jsx`, `tests/components/whoRunsThisTownPanel.test.jsx` (2): the DM layer's panel
+     reads false where its premise asks true.
+   - `tests/components/institutionProvenanceBadges.test.jsx`: a pill's old sentence asked for (the doors' sentence; N-90
+     point 3 (a) rewords that pill again: the plain surface's file, not this lane's).
+   - `tests/components/publicProseEquality.test.jsx`: soak1k-5, one tie line on the owner's player view not on the shared
+     page (of what a page shows a reader: measure, and a stop if it is of the veil).
+   - `tests/components/dossierPhoneFloorAllViews.test.jsx` (2), `phoneChromeFloor.census.test.js` (2).
+   - `tests/domain/guidanceRegistry.walker.test.js`: the census of native `title=` 503 against 486 (a ceiling: a stop if
+     it would rise).
+   - `tests/domain/titleKeyDoor127.test.js`: one read of printed words outside the door,
+     `src/components/organic/proving/peopleView.js` (the people's).
+   - `tests/domain/editWorldFactResources.test.js` (2), `mergeLadderHeldKeys.test.js` (4), `worldFactRederive.test.js`.
+   - `tests/lib/instantWorld/mundaneRealmAcceptance.test.js`, `tests/pdf/pdfCureChainVenture.test.jsx`: births (held).
+   NOT A SEAT'S: the births that moved (held for the join's one signing); `voicePlan` (the voices' builder);
+   `sectionHelp` and `doorSites.walker` (BUILT here).
