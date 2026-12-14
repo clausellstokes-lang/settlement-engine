@@ -33,4 +33,9 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/components/library/LibraryToolbar.jsx', doors: ['realm', 'custom-content'], cure: 'withheld', what: "the Library's chips At war (the Realm) and Has deity (the Realm and custom content), neither drawn nor applied (row 13, E-51 point 5 (d))" },
   { file: 'src/copy/sectionHelp.js', doors: ['realm'], cure: 'withheld', what: "the Institutions help leaves the living world out, where its words are made (row 8, E-51 point 5 (b))" },
   { file: 'src/components/new/tabs/WarTab.jsx', doors: ['realm'], cure: 'marked', what: "the War teaser: the mark ends its paragraph and the launch pill is not drawn (U4, E-51 point 5 (a))" },
+  { file: 'src/pdf/variants.js', doors: ['realm'], cure: 'withheld', what: "the export picker's Campaign State line leaves out the living world, the war front and the pantheon, where its words are made (X6, N-52 point 4 (c))" },
+  { file: 'src/components/gallery/galleryUtils.js', doors: ['realm', 'custom-content'], cure: 'withheld', what: "the Gallery's filter Has patron deity (the Realm and custom content), neither drawn, counted nor sent with the query (U3, E-51 point 5 (d))" },
+  { file: 'src/lib/pricingMoments.js', doors: ['realm'], cure: 'withheld', what: "the two cards that name the paid tier leave the neighbour network and the living realm out (rows 14 and N2, E-51 point 5 (c))" },
+  { file: 'src/lib/seo.js', doors: ['realm', 'share-maps', 'share-campaign'], cure: 'withheld', what: "the three search lines (the Guide's, the Gallery's, every page's default) leave the living world and shared realms out, where they are made and so on every baked page (row 5, (j))" },
+  { file: 'src/components/howto/AboutManifesto.jsx', doors: ['realm'], cure: 'marked', what: "the About page's paragraph on the causal variables and the war layer: the mark ends it (U1, (g))" },
 ]);

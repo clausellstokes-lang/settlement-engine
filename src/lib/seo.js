@@ -30,7 +30,7 @@ export const SITE_NAME = 'SettlementForge';
 // 116 characters (RULED-10 N8; 152 before, 162 before that), and Google truncates a SERP snippet past ~155, so
 // the tail ("for game masters") was cut on the one string that stands in for
 // every route without its own. The sentence is the same claim, shorter.
-export const DEFAULT_DESCRIPTION = 'Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running.';
+export const DEFAULT_DESCRIPTION = doorClosed(DOOR.REALM) ? 'Living tabletop-RPG settlements with economies, factions, NPCs and history.' : 'Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running.';
 
 // The site-default unfurl card (1200×630 PNG). Raster, because Facebook, X,
 // LinkedIn, Slack, Discord et al. do not rasterize SVG.
@@ -86,9 +86,9 @@ export const VIEW_DESCRIPTIONS = {
   // the content); the Practical Guide gets its own, task-shaped one. `howto`
   // stays keyed for the retired route's one pre-redirect frame.
   'about-what-this-is': 'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
-  'about-guide': 'How to use SettlementForge, from a first town to the living world, with a reference and the common questions.',
+  'about-guide': doorClosed(DOOR.REALM) ? 'How to use SettlementForge from a first town on, with a reference and the common questions.' : 'How to use SettlementForge, from a first town to the living world, with a reference and the common questions.',
   howto:      'Why SettlementForge can be trusted: a deterministic world simulator built by one person, with the AI caged by mechanism.',
-  gallery:    'Browse settlements and realms shared by the SettlementForge community.',
+  gallery:    doorClosed(DOOR.SHARE_MAPS) && doorClosed(DOOR.SHARE_CAMPAIGN) ? 'Browse settlements shared by the SettlementForge community.' : 'Browse settlements and realms shared by the SettlementForge community.',
   // The Hall is an invitation, never an offer — the description must not read as
   // a sales blurb for something that cannot be bought (DESIGN_FOUNDERS_HALL §1).
   founders:   "The Founders' Hall: thirty chairs, given by invitation, to the people who carried SettlementForge before it could carry itself.",
