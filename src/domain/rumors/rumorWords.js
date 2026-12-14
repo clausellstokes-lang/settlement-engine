@@ -3,6 +3,7 @@
  *
  *   townRumorWordsOf(settlement)   every rumor of the town's one set, told: { id, telling, heard, kind, so, card }
  *   rumorFrameOf(settlement, rumor) the pool a rumor's telling is drawn from, and the line's keyed place in it
+ *   rumorLiftable(settlement, id)   THE ONE PREDICATE OF WHAT A MAKER MAY LIFT (RUMORS REDESIGN 1)
  *
  * THE TELLING is a line of its pool (`data/rumors/rumorLines.js`, generated from the table), chosen on the town's key and
  * the rumor's place in the set. THE WORDS ARE BLIND TO THE KIND (RUMORS REDESIGN 1; T-1 point 3 (a)): a rumor of an
@@ -22,7 +23,7 @@
  */
 import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
 import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
-import { townRumorsOf, rumorFactsOf, OPEN_MATTERS } from './townRumors.js';
+import { townRumorsOf, rumorFactsOf, rumorAdmitted, deadWrongDrawOf, OPEN_MATTERS, RUMOR_KINDS } from './townRumors.js';
 import { spokenNameOf } from '../voices/personGrounds.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
@@ -83,6 +84,33 @@ export function rumorFrameOf(settlement, r) {
   const lines = RUMOR_LINES[pool] || [];
   if (!lines.length) return null;
   return { pool, at: Math.floor(drawOf(`${rumorFactsOf(settlement).key}::rumors.line::${str(r.id)}`) * lines.length) };
+}
+
+/**
+ * THE ONE PREDICATE OF WHAT A MAKER MAY LIFT (RUMORS REDESIGN 1; the twentieth chair's T-1 point 3 (a), N-145 point 2):
+ * A LIFTED RUMOR'S WORDS DO NOT TELL ITS KIND. A rumor of the town's own set is liftable only where neither its frame nor
+ * its subject tells its kind: it is told from a frame every kind takes at one place, its subject is one every kind takes,
+ * and every person it names is one a rumor of every kind may name. It reads the town's own rumor by its id, never the
+ * fields a caller hands it, and FAILS CLOSED: a town, a rumor or an id it does not know is refused. NOT JUDGED HERE, and
+ * judged at the save by the players' page's own builder: one that names a veiled card, a hidden power or a house the page
+ * withholds; one whose matter is the powers' wants. The maker's own page keeps every rumor, lifted or not.
+ * @param {Record<string, any> | null | undefined} settlement
+ * @param {string | { id?: unknown } | null | undefined} rumorId the rumor's id (a rumor of the set is read by its id alone)
+ * @returns {boolean}
+ * @enforced-by tests/domain/rumors/rumorLiftable.test.js
+ */
+export function rumorLiftable(settlement, rumorId) {
+  if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return false;
+  const id = typeof rumorId === 'string' ? str(rumorId) : rumorId && typeof rumorId === 'object' ? str(rumorId.id) : '';
+  const r = /** @type {Record<string, any> | undefined} */ (id ? townRumorsOf(settlement).find((x) => x.id === id) : undefined);
+  if (!r || !rumorAdmitted(r, rumorFactsOf(settlement)) || !OPEN_MATTERS.includes(str(r.matter))) return false;
+  const frame = rumorFrameOf(settlement, r);
+  if (!frame || !RUMOR_KINDS.every((kind) => JSON.stringify(rumorFrameOf(settlement, { ...r, kind })) === JSON.stringify(frame))) return false;
+  const named = (r.kind === 'false' ? [r.target, r.other] : r.kind === 'half' && r.matter === 'secret' ? [r.wrong]
+    : r.kind === 'half' && r.matter === 'cold-tie' ? [r.person, r.wrong] : [r.person, r.other]).map(str).filter(Boolean);
+  const mayName = new Set(deadWrongDrawOf(settlement));
+  if (!named.length || !named.every((p) => mayName.has(p))) return false;
+  return townRumorWordsOf(settlement).some((w) => w.id === id);
 }
 
 /**
