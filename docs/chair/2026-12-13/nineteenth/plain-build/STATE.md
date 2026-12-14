@@ -826,3 +826,66 @@ engine writes canon."
 THE ROWS HELD FOR THE CHAIR (no word of them moves): P14, P16, P17, P19, P24, P25. Each is listed by sentence and the
 line that breaks it above. Named for the chair, not stops: P3 (a price line with no launch mark), P13 (kept by an
 unapplied migration), P23's staff tool.
+
+## THE CHAIR'S MESSAGE OF 02:58 UTC (four rows from other seats), READ IN THE CODE
+
+1. (a) WHERE EACH FIGURE THE PAGE PRINTS COMES FROM, beside the source the charge reads. Every figure agrees with its
+   twin today; none but the narrations' credit costs is read from the source the charge reads.
+
+   | figure | the page reads | the charge or the grant reads | one source? |
+   |---|---|---|---|
+   | $5.99 a month, the packs' prices, $2.99, the price per credit, every "about $" | typed: `copy/en.js` (`pricing.tiers.*.priceLabel`), `config/pricing.js` (packs, `SINGLE_DOSSIER`) | the owner's Stripe prices, by an id from the environment (`create-checkout`) | NO (typed twice; the charge's figure is not readable here) |
+   | the narrations' credits (5, 4, 6) | the server's pricing row (`get_ai_pricing`), typed figures as fallback | the server's cost row and table (`192`) | YES when the row loads |
+   | the Surveyor tasks' credits (3 to 8) | typed: `SURVEYOR_AI_COSTS` | typed in SQL (`192`) | NO |
+   | 30 credits a month | typed in the card's line (`en.js`) | typed in `stripe-webhook` (`credits: 30`) | NO |
+   | a chair's 30 credits | typed: `TIERS.founder.oneTimeCredits` | typed in `stripe-webhook`, granted on no road open today (row P24) | NO |
+   | 30 chairs; chairs held | typed: `FOUNDER_SEAT_CAP`; the held count read from the server | the seats' table (1 to 30, typed in SQL) | the cap NO; the count YES |
+   | 3 free saves | typed: `FREE_SAVE_LIMIT` | typed in the save trigger (`033`) | NO |
+   | 3 months kept | typed: `RETENTION_MONTHS` | typed in `024` | NO |
+   | 25, 60, 150 credits a pack | typed: `config/pricing.js` | typed in `create-checkout`'s grant table | NO |
+
+   (b) THE DISCORD INVITE "on your account page": AGREED, no such invite is there. The sentence stands in the Founder's
+   welcome e-mail (`src/lib/emailTemplates.js` line 132, and its twin under `supabase/functions/send-email`), which is
+   not this seat's (the e-mails; `supabase` is never changed): NAMED FOR THE CHAIR. On the pricing page the Founder's
+   card is never drawn, so its "Direct line to the dev (Discord)" lines print nowhere: they go as dead copy (unit 4).
+2. `pricing.singleDossier` (its e-mailed PDF): read by no screen; one test reads its price only (the locked-price
+   census). Unit 4, dead copy.
+3. THE PURCHASE RUNG'S "Save this settlement to unlock its exports": BUILT, as "Save this settlement first" (see unit 2
+   below). After a save, a free account is offered the purchase, so "to export it" would say more than the code does.
+4. "Forging <name>..." stands (a state). Not touched.
+
+## UNIT 2, SECOND PART: THE PRICING PAGE'S WORDS, BUILT (03:04 UTC on 2026-12-14)
+
+Built on the rows that are true. No word of a held row moved (P14, P16, P17, P19, P24, P25), nor the task menu's
+"Every AI task has a flat price ..." (it carries P16's promise). Every line under a door's mark stands letter for
+letter: the page's subtitle, the service line, the Cartographer's marked lines and pitch lines. Old beside new:
+`OLD-NEW.md`, sections 7 and 8.
+
+- THE COUNT'S PRICING ROWS, MACHINERY and UNSURE: 9499 (the Surveyor's card: "below", a part of the screen, and the
+  machinery's name go); 9519 (the task menu's intro: HELD with P16); 9555 (the comparison's row); 9563 (the note under
+  the table, a sentence about a part of the screen); 900 (the purchase page's error: the machinery goes, the remedy
+  after it stands). STAY: 9493 (a promise, P1, true); 9495 (under the Realm's mark).
+- THE ONE-WORD ROWS on PRICING, 16: built 8664, 9172, 9174, 9499, 9543, 9548, 9555. NOT TOUCHED, under a door's
+  mark: 8663, 8707, 8714, 9176. HELD with P16: 9519. DEAD COPY, unit 4: 8725 (the Founder's variant tagline, printed
+  nowhere). The four rows counted twice (by word) are the same lines.
+- THE STYLE LAW, READ: its phrase `the-engine` strikes "the simulator" too, and the anti-AI line is not on its
+  allow-list. Adding the key would let a file off a guard (a kept stop), so the name left that sentence and its twin
+  on the Surveyor's card instead: "... and none writes canon." / "It proposes and never writes canon." N-106 point 4
+  (d) allows a sentence that reads as well without the name to lose it.
+- NOT ROWS, NAMED: the free card's own "Generate any size from hamlet to metropolis, free" (tagline and first line)
+  and "World generation" (a group's head) carry the old verb and are in no row of the count on this surface.
+
+RUNS BY NAME (03:00 to 03:06 UTC): 55 files (every test that renders the pricing page, the buy rung or the purchase
+page, or pins one of their keys; the walkers of the RESUME PLAN). Red, each the same as the base: `phoneChromeFloor`
+(1,933), `deepCraftKillList` (78, 60), `proseNumerics`, `negativeAssertionAnchor.walker` (the join's seven files),
+`styleLaw.walker` (`saidLines.js` only, after the reword above), `sourceCitationIntegrity` ARM 2 (the join's two
+rows), `voiceMechanics` (the two look samples). Every other file green; the six holders of the two reworded lines
+rerun green.
+
+SIGNED BY THE SEAT (N-96), PLAIN BUILD 4:
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/launchLock.dossier.test.jsx`, `actionsPanelRelocation.test.jsx`, `buyThisDossierRungAdvance.test.jsx` (twice), `buyThisDossierSaveFirst.test.jsx` | the button found by "save this settlement to unlock its exports" | "save this settlement first" | the chair's row A1 |
+| the rung's words (COMMON 16 (b)) | the chair's example "Save this settlement to export it." | "Save this settlement first" | the cheaper true reading: a free account still pays after the save |
+| the anti-AI line and the Surveyor's card (COMMON 16 (b)) | "only the simulator writes canon" | the name left the sentence | the style law strikes "the simulator" off its allow-list |

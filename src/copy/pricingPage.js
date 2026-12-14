@@ -35,7 +35,7 @@ export const pricingPage = {
       name: 'Surveyor',
       badge: 'AI',
       lead: 'The AI workshop, with Cartographer. Each task has its own price.',
-      body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a flat price below. It proposes; only the engine writes canon.',
+      body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a flat price. It proposes and never writes canon.',
       byok: 'Bring your own key: connect your own Anthropic or OpenAI key and pay your provider directly for inference. Tasks then run without touching your credit balance.',
       menuLink: 'See the task menu',
     },
@@ -123,11 +123,11 @@ export const pricingPage = {
   // ── Band 4 — the comparison table ─────────────────────────────────────────
   band4: {
     heading: 'What each plan includes',
-    engineNote: 'Every tier runs the same simulation.',
+    engineNote: 'Every tier runs the same simulator.',
     columns: { feature: 'Capability', free: 'Free', cartographer: 'Cartographer' },
     areas: {
       'world-generation': 'World generation',
-      'simulation':       'Simulation',
+      'simulation':       'Simulator',
       // The group key stays 'maps-exports' (the ladder's area id); only the WORDS move.
       // Its eight settlement-map rows left at §725/§726 and the export bundle is all
       // that remains, so a heading reading 'Maps & exports' would advertise a map the
@@ -141,7 +141,7 @@ export const pricingPage = {
       'saves':            'Library saves',
       'custom-content':   'Custom gods, guilds, and goods',
       'gallery-viewing':  'Gallery viewing',
-      'same-engine':      'The full deterministic engine',
+      'same-engine':      'The full simulator',
       'living-realm':     'The living Realm (advance time, neighbours)',
       'map-chains':       'Map chains',
       'interiors':        'Building interiors',
@@ -157,7 +157,7 @@ export const pricingPage = {
     // the Cartographer column and no under the free one (config/entitlementLadder.js; the
     // owner, 2026-11-09: the Surveyor is "Premium only"). A third column would repeat the
     // Cartographer column.
-    surveyorNote: 'Surveyor has no column here because it comes with Cartographer: its AI tasks are priced per task.',
+    surveyorNote: 'Surveyor comes with Cartographer; its AI tasks are priced per task.',
   },
 
   // ── Band 5 — the objection-first FAQ ─────────────────────────────────────

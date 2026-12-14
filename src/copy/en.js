@@ -546,7 +546,7 @@ export const en = Object.freeze({
     // W-DOC reconcile: "only the Narrative Layer" was a stale claim once the
     // Surveyor workshop shipped — evolved to the schema-wall promise (every AI
     // feature reads and proposes; only the deterministic engine writes canon).
-    antiAi:       'Settlements are simulated from constraints. Every optional AI feature reads and proposes; only the deterministic engine writes canon.',
+    antiAi:       'Settlements are simulated from constraints. Every optional AI feature reads and proposes, and none writes canon.',
     tiers: {
       heading:     'Subscription tiers',
       wanderer: {
@@ -1484,9 +1484,9 @@ export const en = Object.freeze({
   // sells size/metropolis/capital as premium. Premium is the simulation.
   pricingPitch: {
     wanderer: {
-      lineNew:          'Generate any size, free. Find out if it works for you.',
+      lineNew:          'Forge any size, free. Find out if it works for you.',
       lineIntermediate: 'Any size, free. See if a session a week calls for more.',
-      lineWorldbuilder: 'Try the engine, full size. Three saves is enough to see if the coherence holds.',
+      lineWorldbuilder: 'Try the simulator, full size. Three saves is enough to see if the coherence holds.',
     },
     cartographer: {
       lineNew:          'When you’re ready for a campaign instead of an evening: advance time and watch the region run.',
@@ -1577,7 +1577,7 @@ export const en = Object.freeze({
     // Free account, dossier NOT saved yet. Export rights attach to a save, so the
     // honest path is to save first.
     saveFirst: {
-      cta:      'Save this settlement to unlock its exports',
+      cta:      'Save this settlement first',
       // `subline` (the static save-first export pitch) was removed per owner order
       // (2026-07-22, order-6 extension): no static export-pitch copy renders on the
       // dossier; the button label carries the meaning. `atCap` is a save-limit

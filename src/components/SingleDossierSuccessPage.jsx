@@ -119,7 +119,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
         if (!resolved) {
           setVerification({
             status: 'failed',
-            error: 'Your payment was confirmed, but this device no longer has the dossier and the server copy could not be found.',
+            error: 'Your payment was confirmed, but the dossier could not be found.',
           });
           return;
         }

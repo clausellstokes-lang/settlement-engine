@@ -179,3 +179,26 @@ of steps stand.
 | the same | Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure. |
 | the same | With Random on, the nearby resources are picked to suit the route and terrain, and some may begin depleted. Turn Random off to set each one yourself. |
 | the same | An isolated town or larger is supported first by local food, its hinterland, reserves, seasonal access and patronage. A gap that remains is kept and shown as part of the design; where magic exists, it may fill the gap as a last resort. |
+
+## 7. The pricing page (PLAIN BUILD 4)
+
+The page's promises were read against the code first (STATE, PLAIN BUILD 4, unit 2). Six promise rows are held for the
+chair and do not move here. The lines under an "Under development" mark stand letter for letter.
+
+| where | old | new |
+|---|---|---|
+| the line under the head | Settlements are simulated from constraints. Every optional AI feature reads and proposes; only the deterministic engine writes canon. | Settlements are simulated from constraints. Every optional AI feature reads and proposes, and none writes canon. |
+| the free card, for a returning worldbuilder | Try the engine, full size. Three saves is enough to see if the coherence holds. | Try the simulator, full size. Three saves is enough to see if the coherence holds. |
+| the free card, the fallback line (printed where no reader's line is chosen) | Generate any size, free. Find out if it works for you. | Forge any size, free. Find out if it works for you. |
+| the Surveyor card | ... for Cartographer accounts. Every task has a flat price below. It proposes; only the engine writes canon. | ... for Cartographer accounts. Every task has a flat price. It proposes and never writes canon. |
+| the comparison, under its head | Every tier runs the same simulation. | Every tier runs the same simulator. |
+| the comparison, a group's head | Simulation | Simulator |
+| the comparison, a row | The full deterministic engine | The full simulator |
+| the comparison, under the table | Surveyor has no column here because it comes with Cartographer: its AI tasks are priced per task. | Surveyor comes with Cartographer; its AI tasks are priced per task. |
+
+## 8. Buying a dossier (PLAIN BUILD 4)
+
+| where | old | new |
+|---|---|---|
+| a settlement's page, the export rung, a free account's unsaved settlement (the chair's row, A1) | Save this settlement to unlock its exports | Save this settlement first |
+| after paying, when the dossier is found nowhere | Your payment was confirmed, but this device no longer has the dossier and the server copy could not be found. | Your payment was confirmed, but the dossier could not be found. |
