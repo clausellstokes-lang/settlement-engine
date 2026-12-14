@@ -91,4 +91,13 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the mayor': 'the burgomaster',
     'the workhouse master': 'the labour-house master',
   }),
+  slavic: Object.freeze({
+    'the coaching-inn keeper': 'the relay-inn keeper',
+    'the doge': 'the mayor',
+    'the impresario': 'the master of the hall',
+    'the lanista': 'the school\'s master',
+    'the postmaster': 'the relay keeper',
+    'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
 });
