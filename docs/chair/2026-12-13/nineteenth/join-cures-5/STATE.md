@@ -740,6 +740,14 @@ name, as the live card does; behaviour, red first on the rows, one plant.
 2. BUILT: unit 1 (the merge of the join after merge 33, `e5267ecde3`), unit 2 (`5b56898931`), unit 3 (classed; none other
    unclaimed). Gates at `e5c5f08e28`: 167 / 167, 1,113 / 1,113, lint 0 errors and 40 warnings.
 3. OPEN, IN THE CHAIR'S ORDER: (i) POINT 3: BUILT (`24bc5facff`, `21f2f4349a`), nothing owed. (ii) POINT 1: BUILT (`fb362ac049`). (iii) POINT 2: BUILT (`44f68fbb81`). (iv) POINT 4: the merge BUILT (`381a7560b0`); `powerRegisterProves`' 512 rows CLASSED and LISTED (above), the twin's order named as its cure, not built. (v) The reds point 3's holders showed for classing: `presumedThings` ARM 1, three "Forge a settlement" literals (`ServicesTab.jsx`, `ViabilityTab.jsx`, `organic/proving/ServicesBill.jsx`), and `institutionTable` 1 (1,821 service rows against a pinned 1,837): red the same at the base; NOT YET CLASSED BY MERGE; a successor classes them (run each at merge 33's two parents).
+   (vi) OWED BY THE CHAIR'S TWO MESSAGES THAT REACHED THIS SEAT AFTER ITS CLOSE (10:35 and 10:58 UTC; N-134 point 2 (f); N-136
+   point 1: point 3 READ BY THE CHAIR, IT STANDS AS BUILT): (a) ONE CASE beside the "population" one, pinning that the
+   smallest size reads "Thorpe" on the dossier's head (the dark bar `DossierHeaderRow.jsx` and the Overview's identity line,
+   both through `TIER_LABELS` of `src/components/new/design.js`, no second table), a thorp birth; words, so red first is
+   released. The sheet "Open Tonight" opens is NOT this lane's (FIRST SCREENS CURES 1). (b) THE TWO REDS OF (v), BY THE
+   CHAIR'S WORD: `presumedThings` ARM 1's three rows are merge 33's own; `institutionTable` 1 (1,821 against 1,837). Each by
+   the cheapest honest move; a pin that falls because rows left by a signed unit is re-pinned and listed; anything else is a
+   stop. (c) The joiner's merge 36 took this lane at `1eab5248f7d0`; the commits after it are a later merge of the join's.
 4. This lane holds the join at `70ef5a9c2096` (merge 34). LEFT RED ON THIS TREE AND NOT THIS LANE'S: the rows of the one
    table above marked the base's, held, or another lane's.
 5. The scratch files used for measures stood outside the repository and are not part of the lane.
