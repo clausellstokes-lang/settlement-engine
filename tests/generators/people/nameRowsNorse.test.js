@@ -1,0 +1,113 @@
+/**
+ * THE NORSE-INSPIRED ROW (NAME FORMS BUILD 8), read on the PRODUCT's table: NAME FORMS MEASURE 1's Norse-inspired table as the
+ * nineteenth chair's N-18 point 5 accepted it and N-25 point 4, N-26 point 6 and N-27 point 4 amend it. THE GUARANTEE'S CASES
+ * (start file 6, unit 5): A WOMAN'S SECOND PART TAKES THE WOMAN'S FORM ("-dottir", never "-son"); SOME BEAR ONE NAME ALONE, at
+ * every standing but the ruler's; NO FORM IMPLIES NOBILITY (the title does), so no name of the row bears a house or a seat; the
+ * ruler bears a byname and never a number; a veiled card bears no word of its own trade; every name reads back to its given name,
+ * and the family's reader reads the new forms as it reads today's. The given names are the row's own, the people's.
+ */
+import { describe, expect, it } from 'vitest';
+import * as maker from '../../../src/generators/people/nameMaker.js';
+import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
+import { readNameParts } from '../../../src/data/people/nameParts.js';
+import { familyNameOf } from '../../../src/domain/voices/roots.js';
+
+const ROW = NAME_FORM_ROWS.norse;
+/** the record's marks, written here and not read from the data: entries that are no person's name of the age */
+const HELD_OUT = ['Freya', 'Frigg', 'Sif', 'Idun', 'Iðunn', 'Lofn', 'Nanna', 'Skadi', 'Mist', 'Göndul', 'Járnsaxa', 'Menja', 'Yrsa',
+  'Drifa', 'Domaldr', 'Jarl', 'Drengr', 'Walpurga', 'Oswald', 'Knud', 'Mimir', 'Jorvik', 'Hildr', 'Unnr', 'Torvald'];
+const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'norse', gender: 'male', given: 'Ragnar', second: 'Today', value: 0.5, id: 'npc_x', tier: 'town', ...over });
+const many = (/** @type {number} */ n, /** @type {(i: number) => Record<string, any>} */ over) => Array.from({ length: n }, (_, i) => make({ id: `n${i}`, value: (i * 7919) % 10007 / 10007, ...over(i) }));
+
+describe('the Norse-inspired row: the father\'s name and the woman\'s form', () => {
+  it('the possessive by the ruled rule and its table: "-a" for "-i", "-is" for "-ir", "-ar" by name and by ending, "-u" for a woman\'s "-a"', () => {
+    const g = ROW.pools.genitive;
+    for (const [name, sex, out] of [['Snorri', 'male', 'Snorra'], ['Thorir', 'male', 'Thoris'], ['Hakon', 'male', 'Hakonar'],
+      ['Asmund', 'male', 'Asmundar'], ['Bjorn', 'male', 'Bjarnar'], ['Arnbjorn', 'male', 'Arnbjarnar'], ['Asgaut', 'male', 'Asgautar'],
+      ['Eirik', 'male', 'Eiriks'], ['Magnus', 'male', 'Magnus'], ['Thora', 'female', 'Thoru'], ['Sigrid', 'female', 'Sigridar']]) {
+      expect(maker.genitiveOf(name, /** @type {'male' | 'female'} */ (sex), g), name).toBe(out);
+    }
+  });
+  it('a man bears "-son" and a woman "-dottir", of a father or a mother; never "-son" on a woman', () => {
+    let women = 0;
+    for (const [i, { name, form }] of many(4000, (j) => ({ gender: j % 2 ? 'female' : 'male', title: 'the guild master', tier: 'city' })).entries()) {
+      const second = String(readNameParts(name).second);
+      const woman = i % 2 === 1;
+      if (form === 'father' || form === 'mother') {
+        expect(second, name).toMatch(woman ? /dottir$/ : /son$/);
+        if (woman) women += 1;
+      }
+    }
+    expect(women).toBeGreaterThan(1000);
+  });
+});
+
+describe("the Norse-inspired row's own rules", () => {
+  it('the given name is the row\'s own: of the people\'s pool for the bearer\'s sex, never an entry the record holds out', () => {
+    for (const { name } of many(3000, (i) => ({ gender: i % 2 ? 'female' : 'male', given: i % 2 ? 'Freya' : 'Mimir' }))) {
+      const given = readNameParts(name).given;
+      expect(HELD_OUT).not.toContain(given);
+      expect([...ROW.pools.givens.male, ...ROW.pools.givens.female]).toContain(given);
+    }
+  });
+  it('one name alone at every standing but the ruler\'s: the countryfolk by the town\'s size, every other one in five; never a guarded name', () => {
+    const share = (/** @type {Record<string, any>} */ over, n = 4000) => many(n, () => over).filter((r) => r.form === 'alone').length / n;
+    expect(share({ title: 'the potter', tier: 'thorp' })).toBeCloseTo(0.5, 1);
+    expect(share({ title: 'the potter', tier: 'town' })).toBeCloseTo(0.2, 1);
+    expect(share({ title: 'the potter', tier: 'city' })).toBeCloseTo(0.1, 1);
+    expect(share({ title: 'the guild master', tier: 'town' })).toBeCloseTo(0.2, 1);
+    expect(share({ title: 'the bishop', tier: 'town' })).toBeCloseTo(0.2, 1);
+    expect(share({ noblePower: 'Feudal Stewardship', tier: 'town' })).toBeCloseTo(0.2, 1);
+    expect(share({ houseKey: 'Royal seat', title: 'the monarch' })).toBe(0);
+    for (const r of many(4000, () => ({ title: 'the potter', tier: 'thorp' }))) if (r.form === 'alone') expect(r.name.length >= 4 && !['Bard', 'Finn', 'Pall', 'Aslaug'].includes(r.name), r.name).toBe(true);
+  });
+  it('no form implies nobility: the noble bears the father\'s name or a byname, about one in four a byname; no house, no seat', () => {
+    const nobles = many(4000, () => ({ noblePower: 'Feudal Stewardship', seat: 'Hohenburg', tier: 'city' }));
+    const withSecond = nobles.filter((r) => r.form !== 'alone');
+    const bynames = withSecond.filter((r) => r.form === 'byname').length / withSecond.length;
+    expect(bynames).toBeGreaterThan(0.2); expect(bynames).toBeLessThan(0.3);
+    for (const r of nobles) { expect(['alone', 'father', 'byname']).toContain(r.form); expect(r.name).not.toMatch(/Hohenburg|\bvon\b/); }
+  });
+  it('the ruler bears a ruler\'s byname, never a number, king and queen alike', () => {
+    for (const r of many(600, (i) => ({ houseKey: 'Royal seat', title: 'the monarch', gender: i % 2 ? 'female' : 'male' }))) {
+      expect(r.form).toBe('sovereign');
+      expect(ROW.pools.rulerBynames).toContain(`the ${readNameParts(r.name).second}`);
+      expect(r.name).not.toMatch(/\b[IVX]+$/);
+    }
+  });
+  it('the trade by the face\'s own title, a home elsewhere, the Skald for a man and rarely; a veiled card bears no word of its own trade', () => {
+    let trades = 0; let skalds = 0;
+    for (const r of many(6000, (i) => ({ title: 'the smith', gender: i % 2 ? 'female' : 'male' }))) {
+      if (r.form !== 'tradeOrigin') continue;
+      const second = String(readNameParts(r.name).second);
+      if (second === 'Smith') trades += 1;
+      if (second === 'Skald') { skalds += 1; expect(ROW.pools.givens.male).toContain(readNameParts(r.name).given); }
+    }
+    expect(trades).toBeGreaterThan(300); expect(skalds).toBe(0);
+    const potter = many(8000, (i) => ({ title: 'the abbot', gender: i % 2 ? 'female' : 'male' })).filter((r) => r.form === 'tradeOrigin');
+    const skaldShare = potter.filter((r) => /the Skald$/.test(r.name)).length / potter.length;
+    expect(skaldShare).toBeGreaterThan(0.01); expect(skaldShare).toBeLessThan(0.05);
+    for (const r of potter) expect(r.name).toMatch(/ the (Skald|Easterner|Westerner|Southerner|Islander)$/);
+    for (const r of many(3000, () => ({ title: 'the smith', veiled: true }))) expect(r.name).not.toMatch(/the Smith/);
+  });
+  it('the mark "the Young" only on a man of the middling or the noble whose father\'s name is his own', () => {
+    let marked = 0;
+    for (const r of many(20000, (i) => ({ title: 'the guild master', gender: i % 3 ? 'male' : 'female' }))) {
+      if (!/ the Young$/.test(r.name)) continue;
+      marked += 1;
+      const p = readNameParts(r.name);
+      expect(p.mark).toBe('the Young');
+      expect(p.second).toBe(`${maker.genitiveOf(p.given, 'male', ROW.pools.genitive)}son`);
+    }
+    expect(marked).toBeGreaterThan(0);
+  });
+  it('every name reads back to its given name; the family\'s reader: a byname, a trade, a home and a ruler\'s byname are no family, a father\'s form its second part', () => {
+    for (const r of many(6000, (i) => ({ gender: i % 2 ? 'female' : 'male', title: i % 3 ? 'the smith' : 'the guild master', houseKey: i % 50 ? null : 'Royal seat' }))) {
+      const p = readNameParts(r.name);
+      expect(r.name.startsWith(`${p.given}`)).toBe(true);
+      expect([...ROW.pools.givens.male, ...ROW.pools.givens.female]).toContain(p.given);
+      if (['byname', 'tradeOrigin', 'sovereign', 'alone'].includes(String(r.form))) expect(familyNameOf(r.name), r.name).toBe('');
+      if (r.form === 'father' || r.form === 'mother') expect(familyNameOf(r.name.replace(/ the Young$/, '')), r.name).toBe(p.second);
+    }
+  });
+});

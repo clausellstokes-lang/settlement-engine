@@ -127,6 +127,7 @@ export function seatsFor(culture, powers, rows = NAME_FORM_ROWS, heldSeats = new
   /** @type {Map<string, string>} */ const out = new Map();
   if (!row) return out;
   const all = formedCompounds(row.pools, 'seat');
+  if (!all.length) return out; // a row with no seat words (the Norse-inspired: no form implies nobility) gives no seat
   const held = new Set(heldSeats);
   for (const power of powers) {
     if (out.has(power)) continue;
@@ -138,6 +139,23 @@ export function seatsFor(culture, powers, rows = NAME_FORM_ROWS, heldSeats = new
     out.set(power, seat);
   }
   return out;
+}
+
+/**
+ * A NAME IN THE POSSESSIVE, BEFORE "-son" OR "-dottir" (the Norse-inspired row, N-25 point 4 (d), N-27 point 4): a man's name in
+ * "-bjorn" takes "-bjarnar"; a name of the table's "-ar" names or endings takes "-ar"; "-ir" takes "-is"; "-i" takes "-a"; a
+ * woman's name in "-a" takes "-u", any other woman's name "-ar"; else "-s", never doubled.
+ * @param {string} name @param {'male' | 'female'} sex @param {{ arNames: ReadonlyArray<string>, arEndings: ReadonlyArray<string> }} table
+ * @returns {string}
+ */
+export function genitiveOf(name, sex, table) {
+  const low = name.toLowerCase();
+  if (sex === 'female') return /a$/.test(low) ? `${name.slice(0, -1)}u` : `${name}ar`;
+  if (low.endsWith('bjorn')) return `${name.slice(0, -5)}${name.length === 5 ? 'B' : 'b'}jarnar`;
+  if (table.arNames.includes(name) || table.arEndings.some((e) => low.endsWith(e))) return `${name}ar`;
+  if (/ir$/.test(low)) return `${name.slice(0, -1)}s`;
+  if (/i$/.test(low)) return `${name.slice(0, -1)}a`;
+  return /[sxz]$/.test(low) ? name : `${name}s`;
 }
 
 /**
@@ -153,6 +171,7 @@ function secondOf(row, kind, input, k) {
     case 'tradeInherited': return pickAt(p.trades, at('trade'));
     case 'father': {
       const father = pickAt(p.fathers, at('father'));
+      if (p.patronymic) return `${genitiveOf(father, 'male', p.genitive)}${p.patronymic[input.gender === 'female' ? 'female' : 'male']}`;
       return keyed(input.value, input.id, 'genitive') < p.fatherGenitive && !/[sxz]$/.test(father) ? `${father}s` : father;
     }
     case 'origin': {
@@ -163,6 +182,15 @@ function secondOf(row, kind, input, k) {
         if (isFormed(p, prefix, ending) && place.toLowerCase() !== town) return /e$/.test(place) ? `${place}r` : `${place}er`;
       }
       return null;
+    }
+    case 'mother': return `${genitiveOf(pickAt(p.mothers, at('mother')), 'female', p.genitive)}${p.patronymic[input.gender === 'female' ? 'female' : 'male']}`;
+    case 'byname': return pickAt(input.gender === 'female' ? p.bynamesWomen : p.bynames, at('byname'));
+    case 'tradeOrigin': {
+      // N4: the face's own trade (never on a veiled card), else rarely the Skald for a man, else a home elsewhere
+      const own = input.veiled ? null : p.tradeBynameOf[String(input.title || '')];
+      if (!k && own) return own;
+      if (!k && input.gender !== 'female' && keyed(input.value, input.id, 'skald') < p.skald.share) return p.skald.byname;
+      return pickAt(p.origins, at('home'));
     }
     case 'dwelling': return pickAt(p.dwellings, at('dwelling'));
     case 'nickname': return pickAt(p.nicknames, at('nickname'));
@@ -184,14 +212,16 @@ export function makeName(input, rows = NAME_FORM_ROWS) {
   const at = (/** @type {string} */ label) => keyed(input.value, input.id, label);
   const standing = standingOf(input);
   const female = input.gender === 'female';
+  // THE ROW'S OWN GIVEN NAMES (the Norse-inspired): re-picked from the people's pool by the keyed hash, no draw
+  const given = row.pools.givens ? pickAt(row.pools.givens[female ? 'female' : 'male'], at('given')) : input.given;
   const weights = weightsOf(row, standing, tier);
   // a veiled card never bears its own trade's or its office's word (what a served page withholds, N-20 point 9 (b))
   if (input.veiled) { weights.tradeInherited = (weights.tradeInherited || 0) + (weights.tradeOwn || 0) + (weights.office || 0); delete weights.tradeOwn; delete weights.office; delete weights.house; }
   if (weights.tradeOwn && !row.pools.tradeOf[String(input.title || '')]) { weights.tradeInherited = (weights.tradeInherited || 0) + weights.tradeOwn; delete weights.tradeOwn; }
   // ONE NAME ALONE (N-18 point 3 (c), N-21 point 3 (a)): the countryfolk's row, under the guard and the condition
-  const share = standing === 'country' ? Number(row.alone[tier] || 0) : 0;
-  const guarded = input.given.length < row.guard.shorterThan || row.guard.words.includes(input.given) || /\s/.test(input.given);
-  if (share > 0 && !guarded && !input.takenGivens?.has(input.given)) {
+  const share = standing === 'country' ? Number(row.alone[tier] || 0) : standing === 'sovereign' ? 0 : Number(row.aloneElse || 0);
+  const guarded = given.length < row.guard.shorterThan || row.guard.words.includes(given) || /\s/.test(given);
+  if (share > 0 && !guarded && !input.takenGivens?.has(given)) {
     const total = Object.values(weights).reduce((a, b) => a + b, 0);
     for (const key of Object.keys(weights)) weights[key] *= 1 - share;
     weights.alone = total * share;
@@ -203,16 +233,19 @@ export function makeName(input, rows = NAME_FORM_ROWS) {
   for (const [key, v] of entries) { if (roll < v) { form = key; break; } roll -= v; }
   const columns = row.forms[form];
   const kind = columns.kind;
-  if (kind === 'alone') return { name: input.given, form };
+  if (kind === 'alone') return { name: given, form };
   if (kind === 'sovereign') {
+    if (row.pools.rulerBynames) return { name: `${given} ${pickAt(row.pools.rulerBynames, at('ruler'))}`, form };
     const numbered = !female && at('number') < row.numbers.share;
-    return { name: numbered ? `${input.given} ${pickAt(row.numbers.words, at('number-word'))}` : input.given, form };
+    return { name: numbered ? `${given} ${pickAt(row.numbers.words, at('number-word'))}` : given, form };
   }
   const taken = input.takenNames || new Set();
   const ending = female && columns.woman === 'in' && at('woman') < row.womanEnding;
-  const mark = row.marks.find((m) => m.standings.includes(standing) && (m.sex === 'any' || m.sex === input.gender)
-    && (!m.old || /sixties|seventies/.test(String(input.age || ''))) && at(`mark:${m.mark}`) < m.share);
-  const whole = (/** @type {string} */ second) => `${input.given} ${second}${mark ? ` ${mark.mark}` : ''}`;
+  // a mark that asks the father's name be the bearer's own is read against the second part drawn (`own`, the father's form alone)
+  const own = kind === 'father' && row.pools.patronymic ? `${genitiveOf(given, 'male', row.pools.genitive)}${row.pools.patronymic[female ? 'female' : 'male']}` : null;
+  const markOf = (/** @type {string} */ second) => row.marks.find((m) => m.standings.includes(standing) && (m.sex === 'any' || m.sex === input.gender)
+    && (!m.old || /sixties|seventies/.test(String(input.age || ''))) && (!m.sameFather || second === own) && at(`mark:${m.mark}`) < m.share);
+  const whole = (/** @type {string} */ second) => { const mark = markOf(second); return `${given} ${second}${mark ? ` ${mark.mark}` : ''}`; };
   if (kind === 'house') {
     // a noble power's card bears its power's seat (handed); any other bearer (a knightly servant, a great house's younger
     // child) a seat of its own, keyed by its id, that no power of the town and no earlier card bears

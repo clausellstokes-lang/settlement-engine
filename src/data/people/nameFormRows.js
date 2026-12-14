@@ -18,6 +18,7 @@
  *   - `pools`: the words each form draws from (see the culture's own file).
  */
 import { GERMANIC_POOLS } from './nameFormPoolsGermanic.js';
+import { NORSE_POOLS } from './nameFormPoolsNorse.js';
 
 /** The houses whose face is a SOVEREIGN (NAME FORMS MEASURE 1's standings: the ruler of a Royal seat or a Palace). */
 export const SOVEREIGN_HOUSES = Object.freeze(['Royal seat', 'Palace/government complex']);
@@ -45,12 +46,15 @@ export const VILLAGE_LAND = Object.freeze([...LAND_AND_LOW_CRAFTS, 'the head she
   'the wildfowler', 'the thatcher', 'the peat-reeve', 'the carpenter', 'the smith', 'the maltster', 'the alewife',
   'the fishmonger', 'the boat-headman', 'the camp foreman', 'the headman', 'the village elder', 'the eldest']);
 
-/** @typedef {'alone' | 'tradeOwn' | 'tradeInherited' | 'father' | 'origin' | 'dwelling' | 'nickname' | 'house' | 'sovereign' | 'office'} FormKind */
+/** @typedef {'alone' | 'tradeOwn' | 'tradeInherited' | 'father' | 'mother' | 'origin' | 'dwelling' | 'nickname' | 'byname' | 'tradeOrigin' | 'house' | 'sovereign' | 'office'} FormKind */
 /** @typedef {{ kind: FormKind, kin: 'second' | 'stem' | 'house' | 'none', later: 'second' | 'house' | 'given' | 'whole', before: boolean, woman?: 'in' }} FormColumns */
 /** @typedef {Record<string, number> & { mix?: string, house?: number, houseTiers?: string[] }} StandingWeights */
 /**
+ * `aloneElse`: the share of the one name alone at every standing but the countryfolk's and the sovereign's (the Norse-inspired,
+ * N-25 point 4 (a)). A mark's `sameFather`: borne only where the father's name the form draws is the bearer's own.
  * @typedef {{ forms: Record<string, FormColumns>, standings: Record<string, StandingWeights>, alone: Record<string, number>,
- *   womanEnding: number, marks: Array<{ mark: string, share: number, standings: string[], sex: 'male' | 'female' | 'any', old?: boolean }>,
+ *   aloneElse?: number,
+ *   womanEnding: number, marks: Array<{ mark: string, share: number, standings: string[], sex: 'male' | 'female' | 'any', old?: boolean, sameFather?: boolean }>,
  *   numbers: { words: string[], share: number }, pools: Record<string, any>, guard: { shorterThan: number, words: string[] } }} NameFormRow
  */
 
@@ -96,7 +100,44 @@ const GERMANIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} *
 })));
 
 /**
+ * THE NORSE-INSPIRED ROW (NAME FORMS BUILD 8): NAME FORMS MEASURE 1's table as N-18 point 5 accepted it and N-25 point 4, N-26
+ * point 6 and N-27 point 4 amend it. N1 the father's name with "-son" or "-dottir", kept in marriage; N2 a byname in plain
+ * English; N3 the mother's name, one in a hundred (N-25 point 4 (c)); N4 the trade or a home elsewhere; N5 the ruler's byname, no
+ * number. No form implies nobility: the noble's byname one in four of those with a second part (N-25 point 4 (b)). THE ONE NAME
+ * ALONE at every standing (N-25 point 4 (a)): the countryfolk by the town's size, as N-18 point 3 (c) words it; every other
+ * standing one in five; the ruler keeps the ruler's form. THE MARK "the Young" only where the father's name is his own, a man of
+ * the middling or the noble (NAME FORMS MEASURE 1; N-26 point 6 (a): rare). The given names are the row's own (the pools).
+ */
+const NORSE_MIDDLING = Object.freeze({ father: 74, byname: 13, mother: 1, tradeOrigin: 12 });
+const NORSE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  forms: {
+    alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
+    father: { kind: 'father', kin: 'none', later: 'second', before: false },
+    mother: { kind: 'mother', kin: 'none', later: 'second', before: false },
+    byname: { kind: 'byname', kin: 'none', later: 'given', before: false },
+    tradeOrigin: { kind: 'tradeOrigin', kin: 'none', later: 'given', before: false },
+    sovereign: { kind: 'sovereign', kin: 'none', later: 'given', before: false },
+  },
+  standings: {
+    sovereign: { sovereign: 1 },
+    noble: { father: 75, byname: 25 },
+    servant: NORSE_MIDDLING,
+    high: NORSE_MIDDLING,
+    bishop: NORSE_MIDDLING,
+    middling: NORSE_MIDDLING,
+    country: { father: 79, byname: 12, mother: 1, tradeOrigin: 8 },
+  },
+  alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 },
+  aloneElse: 1 / 5,
+  womanEnding: 0,
+  marks: [{ mark: 'the Young', share: 1, standings: ['middling', 'noble'], sex: 'male', sameFather: true }],
+  numbers: { words: [], share: 0 },
+  pools: NORSE_POOLS,
+  guard: { shorterThan: 4, words: ['Bard', 'Finn', 'Pall', 'Aslaug'] },
+})));
+
+/**
  * THE ROWS, BY CULTURE. A culture with no row here is named by today's rule (`npcGenerator.js :: pickFirst`).
  * @type {Readonly<Record<string, NameFormRow>>}
  */
-export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC });
+export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE });
