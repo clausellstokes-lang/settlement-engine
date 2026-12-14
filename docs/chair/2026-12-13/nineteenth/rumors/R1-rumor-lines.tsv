@@ -53,7 +53,7 @@ true.cold-power	{power} and {otherPower} smile at each other in public and schem
 true.cold-power	There is no love lost between {power} and {otherPower}.
 true.cold-power	{power} would like to see {otherPower} brought down a peg.
 true.cold-power	Folk say {power} and {otherPower} are close to an open quarrel.
-true.cold-power	Whatever {otherPower} wants, {power} will stand against it.
+true.cold-power	{power} will stand against anything {otherPower} might want.
 true.debt	{person} owes {other}, and has owed for a long while.
 true.debt	{other} has a hold on {person}: there is money owing.
 true.debt	{person} still has not paid {other} back.
@@ -71,7 +71,7 @@ true.bond	Where you find {person}, you will find {other} before long.
 true.bond	{person} and {other} make a match most folk are glad of.
 half.crime	They say {crime} runs through {house}.
 half.crime	If you want to know about {crime}, ask at {house}, but quietly.
-half.crime	There is more behind {house} than its sign says; {crime}, folk say.
+half.crime	There is more behind {house} than the sign says; {crime}, folk say.
 half.crime	Folk say {crime} is run from {house}.
 half.crime	{crime} goes on behind {house}, or so it is told.
 false.short-weight	{target} gives short weight, if you do not watch the scales.
@@ -124,7 +124,7 @@ teller.market	a porter
 teller.market	a basket-carrier
 teller.market	a hawker
 teller.market	a weigher
-teller.temple	a sexton
+teller.temple	a caretaker
 teller.temple	a pilgrim
 teller.temple	a bell-ringer
 teller.temple	a candle-seller
@@ -162,14 +162,14 @@ noun.crime.extortion	the trade in protection
 noun.crime.tunnels	the traffic underground
 noun.trouble.plague_onset	the sickness
 noun.trouble.famine	the famine
-noun.trouble.indebted	the town's debts
+noun.trouble.indebted	the town's debt
 noun.trouble.wartime	the war
 noun.trouble.under_siege	the siege
 noun.trouble.insurgency	the unrest
 noun.trouble.occupied	the occupation
 noun.trouble.succession_void	the question of who comes next
-noun.trouble.politically_fractured	the quarrels at the top
-noun.trouble.mass_migration	the crowds on the road
+noun.trouble.politically_fractured	the feud at the top
+noun.trouble.mass_migration	the crush on the roads
 kind.true	True
 kind.half	Half right
 kind.false	False

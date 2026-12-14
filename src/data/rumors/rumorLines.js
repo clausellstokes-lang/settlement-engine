@@ -92,7 +92,7 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.true.cold-power.2", text: "There is no love lost between {power} and {otherPower}." },
     { id: "RUM.true.cold-power.3", text: "{power} would like to see {otherPower} brought down a peg." },
     { id: "RUM.true.cold-power.4", text: "Folk say {power} and {otherPower} are close to an open quarrel." },
-    { id: "RUM.true.cold-power.5", text: "Whatever {otherPower} wants, {power} will stand against it." },
+    { id: "RUM.true.cold-power.5", text: "{power} will stand against anything {otherPower} might want." },
   ],
   "true.debt": [
     { id: "RUM.true.debt.1", text: "{person} owes {other}, and has owed for a long while." },
@@ -118,7 +118,7 @@ export const RUMOR_LINES = deepFreeze({
   "half.crime": [
     { id: "RUM.half.crime.1", text: "They say {crime} runs through {house}." },
     { id: "RUM.half.crime.2", text: "If you want to know about {crime}, ask at {house}, but quietly." },
-    { id: "RUM.half.crime.3", text: "There is more behind {house} than its sign says; {crime}, folk say." },
+    { id: "RUM.half.crime.3", text: "There is more behind {house} than the sign says; {crime}, folk say." },
     { id: "RUM.half.crime.4", text: "Folk say {crime} is run from {house}." },
     { id: "RUM.half.crime.5", text: "{crime} goes on behind {house}, or so it is told." },
   ],
@@ -193,7 +193,7 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.teller.market.5", text: "a weigher" },
   ],
   "teller.temple": [
-    { id: "RUM.teller.temple.1", text: "a sexton" },
+    { id: "RUM.teller.temple.1", text: "a caretaker" },
     { id: "RUM.teller.temple.2", text: "a pilgrim" },
     { id: "RUM.teller.temple.3", text: "a bell-ringer" },
     { id: "RUM.teller.temple.4", text: "a candle-seller" },
@@ -259,7 +259,7 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.noun.trouble.famine.1", text: "the famine" },
   ],
   "noun.trouble.indebted": [
-    { id: "RUM.noun.trouble.indebted.1", text: "the town's debts" },
+    { id: "RUM.noun.trouble.indebted.1", text: "the town's debt" },
   ],
   "noun.trouble.wartime": [
     { id: "RUM.noun.trouble.wartime.1", text: "the war" },
@@ -277,10 +277,10 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.noun.trouble.succession_void.1", text: "the question of who comes next" },
   ],
   "noun.trouble.politically_fractured": [
-    { id: "RUM.noun.trouble.politically_fractured.1", text: "the quarrels at the top" },
+    { id: "RUM.noun.trouble.politically_fractured.1", text: "the feud at the top" },
   ],
   "noun.trouble.mass_migration": [
-    { id: "RUM.noun.trouble.mass_migration.1", text: "the crowds on the road" },
+    { id: "RUM.noun.trouble.mass_migration.1", text: "the crush on the roads" },
   ],
   "kind.true": [
     { id: "RUM.kind.true.1", text: "True" },

@@ -467,6 +467,26 @@ retired). RUN BY NAME: `data/voicesLines`, `domain/voices/voicesPlaceGrounds`, `
   of 27 files, 341 of 343; the two reds are the base's two (dp-metropolis-10's liar; "the live card reads the store's
   town"), as PEOPLE VOICES 2's STATE classes them.
 
+## UNIT 6: THE RUMORS' FOUR (N-114 point 2 (c), read on the record at 05:05 UTC; the message of 04:40 UTC had not reached the seat)
+
+Through the rumors' own converter (`node scripts/gen-rumor-lines.mjs`, then `--check` equal; the door: the baseline
+matches, no pick id moves), in RUMORS 1's table `docs/chair/2026-12-13/nineteenth/rumors/R1-rumor-lines.tsv`, the one
+change of the rumors' files this seat may make (N-114 point 1):
+
+| row | old | new |
+|---|---|---|
+| `noun.trouble.indebted` | the town's debts | the town's debt |
+| `noun.trouble.politically_fractured` | the quarrels at the top | the feud at the top |
+| `noun.trouble.mass_migration` | the crowds on the road | the crush on the roads |
+| `true.cold-power`, the fifth | Whatever {otherPower} wants, {power} will stand against it. | {power} will stand against anything {otherPower} might want. |
+| `half.crime`, the third | There is more behind {house} than its sign says; {crime}, folk say. | There is more behind {house} than the sign says; {crime}, folk say. |
+| `teller.temple` | a sexton | a caretaker |
+
+READINGS TAKEN (N-96 (b)): "a caretaker" replaces "a sexton", the one teller of the temple's that is a faith's own
+office. RUN BY NAME: `domain/rumors/{rumorWords,townRumors}`, `domain/voices/voicesWhisper`,
+`components/rumorsTabFaces`, `lint/{styleLaw,presumptionClasses,stablePickIds}.walker`, `domain/viabilityTruePage`: 8
+of 8 files, 163 of 163.
+
 ## SIGNED BY THE SEAT (N-96), PEOPLE VOICES 3
 
 | file | old | new | cause |
@@ -491,6 +511,7 @@ the chair's entries on the record newer than N-113 that name this seat or lane. 
 - U1 BUILT (above).
 - U2 BUILT (above).
 - U3 BUILT (above).
+- U6 BUILT (above; N-114 point 2 (c), built before U4 as a ruling on the record).
 - U4: three anchors in `tests/domain/voices/voicesBonds.test.js` (start file, UNIT 4).
 - U5: the sameness table, turned (PEOPLE VOICES 2's RESUME PLAN, U9), a measure only.
 - The close: `LINES-3.md` beside `LINES.md`; this section whole; `PEOPLE VOICES 3 BUILT <sha>` to the chair.
