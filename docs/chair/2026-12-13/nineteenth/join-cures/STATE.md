@@ -117,8 +117,8 @@ retires its twin.
 
 | document | was | now |
 |---|---|---|
-| `docs/chair/2026-12-08/seventeenth/site-pages/create-advanced/STATE.md:45` | `WizardCloseout.jsx:241-252 (GOLD_BG chips)` | STRUCK to the file: the chips left it at SITE-PAGE CREATE V row 3 (`993b63854`) |
-| `docs/chair/2026-12-08/seventeenth/words-build/STATE-A.md:245` | `CharacterPresetCard.jsx:234` | `CharacterPresetCard.jsx:191` (line 234 at that tip), where `<PrioritySliders` is mounted now |
+| `docs/chair/2026-12-08/seventeenth/site-pages/create-advanced/STATE.md:45` | `WizardCloseout.jsx`, its old lines 241 to 252 (GOLD_BG chips) | STRUCK to the file: the chips left it at SITE-PAGE CREATE V row 3 (`993b63854`) |
+| `docs/chair/2026-12-08/seventeenth/words-build/STATE-A.md:245` | `CharacterPresetCard.jsx`, its old line 234 | `CharacterPresetCard.jsx:191` (line 234 at that tip), where `<PrioritySliders` is mounted now |
 
 `sourceCitationIntegrity.walker`: red 1 at the base, GREEN 18 of 18 after.
 
