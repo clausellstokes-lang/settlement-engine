@@ -49,8 +49,8 @@ beforeAll(async () => {
       }
     }
   }
-  // two births of the measure's field that hold a liftable half right and dead wrong trouble (measured: over 528 towns the
-  // opened kinds of trouble give 19 true, 4 half right and 4 dead wrong liftable rumors)
+  // two births of the measure's field that hold a liftable half right and dead wrong trouble (measured after T-7 point 2:
+  // over 528 towns the opened kind of trouble gives 8 true, 2 half right and 3 dead wrong liftable rumors)
   for (const [seed, tier, culture] of [['rr-arabic-metropolis-2', 'metropolis', 'arabic'], ['rr-norse-city-0', 'city', 'norse']]) {
     second.push({ seed, s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: tier, culture }), null, { seed, customContent: {} }) });
   }
@@ -138,6 +138,7 @@ describe('the one predicate of what a maker may lift', () => {
   });
   it('THE SECOND STEP: over a field of every culture, a trouble and who gains by it, and bad blood between two powers, are lifted of every kind (T-6 point 3 (a))', () => {
     /** @type {Record<string, Set<string>>} */ const kinds = Object.fromEntries(SECOND.map((m) => [m, new Set()]));
+    /** @type {Record<string, Set<string>>} the kinds that lift each kind of trouble */ const byTrouble = {};
     for (const { seed, s } of [...born, ...second]) {
       const facts = rumorFactsOf(s);
       for (const r of /** @type {any[]} */ (townRumorsOf(s).filter((x) => SECOND.includes(x.matter) && rumorLiftable(s, x.id)))) {
@@ -149,6 +150,7 @@ describe('the one predicate of what a maker may lift', () => {
         if (r.matter === 'trouble') {
           expect([r.power, r.rightPower].filter((p) => facts.seatNames.has(p)), where).toEqual([]);
           expect(OPEN_TROUBLES, where).toContain(r.trouble);
+          (byTrouble[r.trouble] ||= new Set()).add(r.kind);
         } else {
           expect(facts.roster.length, where).toBeGreaterThan(2);
         }
@@ -156,6 +158,9 @@ describe('the one predicate of what a maker may lift', () => {
       }
     }
     for (const m of SECOND) expect([...kinds[m]].sort(), m).toEqual([...RUMOR_KINDS].sort());
+    // A KIND OF TROUBLE STAYS OPENED ONLY WHERE ALL THREE KINDS STILL TAKE IT (RUMORS REDESIGN 3; T-7 point 2): every kind of
+    // trouble lifted over the field is lifted of every kind
+    for (const [trouble, held] of Object.entries(byTrouble)) expect([...held].sort(), trouble).toEqual([...RUMOR_KINDS].sort());
   });
 
   it('FAILS CLOSED ON A FIELD, A SUBJECT OR A THING NAMED IT DOES NOT KNOW: each planted into a town\'s set is refused', () => {

@@ -60,9 +60,10 @@ const label = (pool) => str(RUMOR_LINES[pool]?.[0]?.text);
 /**
  * THE KINDS OF TROUBLE THE MEASURE OPENED (RUMORS REDESIGN 2; start file point 3 (iv)): each shown taken by a rumor of
  * every kind over the measure's field of 528 towns, among the rumors liftable once every other class is closed. A trouble
- * of any other kind stays the maker's alone.
+ * of any other kind stays the maker's alone. MEASURED AGAIN after T-7 point 2 (RUMORS REDESIGN 3): a kind of trouble stays
+ * opened only where all three kinds still take it; the war no longer does.
  */
-export const OPEN_TROUBLES = Object.freeze(['indebted', 'wartime']);
+export const OPEN_TROUBLES = Object.freeze(['indebted']);
 /** The fields every rumor of the set carries, whatever its subject. */
 const COMMON_FIELDS = Object.freeze(['id', 'kind', 'source', 'matter', 'wrongIs', 'place', 'so', 'card']);
 /** The fields an opened subject's rumor may carry beside them (RUMORS REDESIGN 2): what it names, and the tie it reads. */

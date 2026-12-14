@@ -1,6 +1,98 @@
-# RUMORS REDESIGN: STATE (RUMORS REDESIGN 2 above; RUMORS REDESIGN 1's record below, as it closed)
+# RUMORS REDESIGN: STATE (RUMORS REDESIGN 3 first; then RUMORS REDESIGN 2's and RUMORS REDESIGN 1's records, as they closed)
 
-# RUMORS REDESIGN 2
+# RUMORS REDESIGN 3
+
+Seat: RUMORS REDESIGN 3, a builder of the twentieth chair, SECURITY CLASS, the successor of RUMORS REDESIGN 2 by pointer
+on this lane: the owed cure of T-7 point 2, then THE KEY'S REACH on the rumors (T-13 point 2), measured first, then the
+measure again. Start file `docs/chair/2026-12-14/twentieth/prompts/START-RUMORS-REDESIGN-3.txt` on the record at
+`a40092a4746934a4`, sha256 `de228952...5ec2`, matched at seating. Branch `lane/rumors-redesign-2026-12-14`, read by name
+at seating at `d6aa6da2b4161bed89a8e4af04e7328d95c9ce17`, equal to the checkout letter for letter.
+
+CLOSE LINE: not yet (unit 4 waits on the chair's wording of the key's reach measure, by message).
+
+## STEP 1, THE BASE (19:09 to 19:13 UTC on 2026-12-14; sent to the chair)
+
+- The tip read by name, letter for letter: `d6aa6da2b416`; the checkout deepened; the worktree clean.
+- `npm ci` exit 0. The three push gates: `typecheck:ratchet` 0; `typecheck:domain:strict` 0; `lint` 0.
+- By name, the rumors' six files: 39 of 39 green. The base figures are the predecessor's close's (COMMON point 16 (d)).
+
+## STEP 2, THE MEASURE MADE AGAIN (19:14 to 19:17 UTC)
+
+The script stands outside the repository, made from RUMORS REDESIGN 1's recipe (11 cultures x 6 tiers x 8 seeds, 528
+towns) and RUMORS REDESIGN 2's class labels: FRAME, SUBJECT, HEAD, AIM, POWERS, NAMED. NAMED is read as the predecessor read
+it: the classes of what a rumor of the powers names (a trouble by its kind; each power named, the half right one's right
+power among them, by its role, the seat's own or another, within its subject), among the rumors no other class tells, to a
+fixed point; with bad blood in a town of two powers. At the base it gives, equal to the predecessor's last figures: 2,811
+rumors (1,138, 834, 839); HEAD 342; AIM 342; POWERS 0; NAMED 106; tellable by none 1,286; LIFTABLE 1,286 (522, 443, 321);
+liftable and tellable 0; tellable by none and refused 0; the kinds of trouble left open: the town's debt, the war. FRAME
+and SUBJECT read 1,176 (the predecessor's 1,175 was written before its own find's cure, which moved one dead wrong trouble to
+a small matter; its figures after that cure do not restate FRAME).
+
+## UNIT 3, THE OWED CURE (T-7 point 2; built 19:17 to 19:24 UTC)
+
+WHAT IS GUARANTEED, each red first with one plant, each plant taken out and its file's sha256 shown equal:
+- A DEAD WRONG RUMOR OF A TROUBLE NAMES A POWER THE RECORD GIVES AS NEITHER GAINING NOR LOSING BY THAT TROUBLE: its stake in
+  it is the record's "no stake yet" (a split whose reason is `crisisCast.js :: STAKE_REASONS.untouched`), or it holds none.
+  Where no power of the roster is so, that trouble is passed over, and with no trouble left the draw takes the list's next
+  matter, as before. `townRumors.js :: NO_STAKE_YET`, `stakedOf` (the crisis module is not imported; the test pins the
+  rumors' reading equal to `STAKE_REASONS.untouched`). HELD BY `rumorsKindBlind.test.js` "A DEAD WRONG RUMOR OF EITHER
+  SUBJECT STAYS WRONG", whose helper now counts any stake but "no stake yet" as said by chance, a loss among them: RED at
+  `d6aa6da2b416` (3 said by chance); green after; PLANT (the stakes read as before the cure) reds it (3); taken out,
+  `townRumors.js` `42c419905ff2` equal.
+- THE MAKER'S LINE "{trouble} does not profit {power}." STAYS TRUE BY THE DRAW'S OWN READING: the power named has no stake
+  yet in that trouble.
+- A KIND OF TROUBLE STAYS OPENED ONLY WHERE ALL THREE KINDS STILL TAKE IT. MEASURED: after the cure no dead wrong rumor of
+  the war is drawn over the field, so the fixed point leaves the town's debt alone open, and the war, still opened, gave 13
+  rumors liftable and tellable. RESULT, BY LABEL: THE WAR IS CLOSED (`rumorWords.js :: OPEN_TROUBLES` is the town's debt
+  alone). HELD BY `rumorLiftable.test.js` "THE SECOND STEP: ... lifted of every kind", which now reads that every kind of
+  trouble lifted over its field is lifted of every kind: RED before the closure (the war lifted true and dead wrong only);
+  green after; PLANT (the war opened again) reds it; taken out, `rumorWords.js` `f1a75100be9c` equal.
+
+WHAT MOVES IN A BORN TOWN (over the field): of 2,811 rumors, 17 in 15 towns take another matter, every one a dead wrong
+rumor (16 that were of a trouble now of a small matter or of bad blood between two powers; 1 of a small matter now of a
+trouble); NO KIND MOVES AND NO COUNT MOVES; no true or half right rumor changes; no birth, golden or stored figure moves.
+
+THE MEASURE AFTER THIS UNIT, the same field: 2,811 rumors (1,138, 834, 839); FRAME 1,183; SUBJECT 1,183; HEAD 342; AIM
+342; POWERS 0; NAMED 108; tellable by none 1,277; LIFTABLE 1,277: 511 true, 441 half right, 325 dead wrong; liftable and
+tellable 0; tellable by none and refused 0; the kind of trouble left open: the town's debt.
+
+By name after the unit: the rumors' six files and `engineCoreLazyEdge`, 42 of 42 green.
+
+## FOR THE PLAYERS' GAIN'S BUILDER (RUMORS REDESIGN 3)
+
+- THE CALL DOES NOT CHANGE: `rumorLiftable(settlement, rumorId)` from `src/domain/rumors/rumorWords.js`.
+- WHAT A LIFTABLE RUMOR MAY NAME: as RUMORS REDESIGN 2 says below, but a trouble's kind is now the town's debt alone.
+- A merge keeps: `NO_STAKE_YET` and `stakedOf` in `townRumors.js`; `OPEN_TROUBLES` as it stands.
+
+## SIGNED BY THE SEAT (N-96)
+
+- `tests/domain/rumors/rumorLiftable.test.js`, the comment over the two births of the measure's field: its measured figure
+  re-aimed (19 true, 4 half right, 4 dead wrong -> 8 true, 2 half right, 3 dead wrong), the births unchanged.
+- READING (N-96 (b)), step 2: NAMED holds bad blood in a town of two powers (the predecessor's 106 is 68 by the fixed point
+  and 38 of that class).
+- READING (N-96 (b)), unit 3: "neither gaining nor losing" is the record's "no stake yet" alone, as the predecessor's
+  RESUME PLAN words it; a split whose reason is another (a power the trouble raised) is a stake, and is passed over.
+
+## NAMED, NOT BUILT (RUMORS REDESIGN 3)
+
+- The war, closed by this measure, and every other kind of trouble stay the maker's alone; a larger field could open more.
+
+## RESUME PLAN (RUMORS REDESIGN 3; kept current at every push)
+
+A successor on another account starts from this file alone:
+1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`); read
+   COMMON-TWENTIETH.md, `prompts/START-RUMORS-REDESIGN-3.txt`, and every T entry newer than 18:58 UTC on 2026-12-14
+   that names this seat or lane.
+2. DONE: step 1, step 2 (the measure made again reproduces), unit 3 (T-7 point 2, and the war closed by the measure).
+3. NEXT: unit 4, THE KEY'S REACH ON THE RUMORS (T-13 point 2), MEASURED FIRST: the chair words the measure BY MESSAGE, and
+   nothing of it is in any file. A successor asks the chair for that wording by message before it measures. Its
+   particulars and table go BY MESSAGE ALONE. The guarantees to build, where the measure shows a kind told, are (a) to (c)
+   of the start file's point 4, each red first with its plant.
+4. Then unit 5 (the measure after, the same field), unit 6 (the close).
+5. The measure's script stands outside the repository: re-make it from RUMORS REDESIGN 1's recipe below and the class
+   definitions in STEP 2 above; at this lane's tip after unit 3 it must give the figures of THE MEASURE AFTER THIS UNIT.
+
+# RUMORS REDESIGN 2 (its record, as it closed)
 
 Seat: RUMORS REDESIGN 2, a builder of the twentieth chair, SECURITY CLASS, the successor of RUMORS REDESIGN 1 by pointer
 on this lane: THE SECOND STEP (T-6 point 3): two subjects more opened to every kind on the measure's word alone (a trouble

@@ -11,16 +11,18 @@
  * (c)): a dead wrong rumor may name every person the set may name but the seat's head. THE SECOND STEP (RUMORS REDESIGN 2;
  * T-6 point 3): a trouble of the town and who gains by it, and bad blood between two powers, are each told from one pool at
  * one keyed place by a rumor of every kind, over a field of every culture; a dead wrong one of a trouble speaks of a trouble
- * the town holds and names a power of its roster the record does not give as gaining by it (its stake in it a loss, or
- * none); a dead wrong one of bad blood
+ * the town holds and names a power of its roster THE RECORD GIVES AS NEITHER GAINING NOR LOSING BY IT (T-7 point 2: its
+ * stake in it the record's "no stake yet", `crisisCast.js :: STAKE_REASONS.untouched`, or none; one that named a loser would
+ * be half right by chance); a dead wrong one of bad blood
  * between two powers names two of the roster between which the record holds none; neither names a person.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { townRumorsOf, deadWrongDrawOf, rumorFactsOf, OPEN_MATTERS, RUMOR_KINDS } from '../../../src/domain/rumors/townRumors.js';
+import { townRumorsOf, deadWrongDrawOf, rumorFactsOf, OPEN_MATTERS, RUMOR_KINDS, NO_STAKE_YET } from '../../../src/domain/rumors/townRumors.js';
 import { FAVOUR_OF, TIE_GROUP } from '../../../src/domain/voices/personGrounds.js';
 import { CULTURES } from '../../../src/data/worldFactOptions.js';
 import { rumorFrameOf, townRumorWordsOf } from '../../../src/domain/rumors/rumorWords.js';
 import { RUMOR_LINES } from '../../../src/data/rumors/rumorLines.js';
+import { STAKE_REASONS } from '../../../src/domain/crisis/crisisCast.js';
 
 const TIERS = Object.freeze(['hamlet', 'village', 'town', 'city', 'metropolis']);
 const PER_TIER = 4;
@@ -54,10 +56,10 @@ const powersOf = (s) => {
   const roster = (s.powerStructure?.factions || []).map((/** @type {any} */ f) => f?.faction).filter(Boolean);
   const stresses = Array.isArray(s.stress) ? s.stress : s.stress ? [s.stress] : [];
   const held = stresses.map((/** @type {any} */ st) => st?.type).filter(Boolean);
-  // NOT GIVEN AS A LOSS: any stake but a loss (one that gains outright, a split that gains and loses, a power the trouble
-  // raised, one with no stake yet): a dead wrong rumor names none of them
+  // SAID BY CHANCE (T-7 point 2): any stake but the record's "no stake yet" (one that gains outright, a loss, a split that
+  // gains and loses, a power the trouble raised): a dead wrong rumor names none of them
   const gains = (/** @type {string} */ type, /** @type {string} */ p) => stresses.some((/** @type {any} */ st) => st?.type === type
-    && (st?.cast?.stakes || []).some((/** @type {any} */ k) => k.factionId === p && k.stake !== 'loses'));
+    && (st?.cast?.stakes || []).some((/** @type {any} */ k) => k.factionId === p && !(k.stake === 'split' && k.reason === STAKE_REASONS.untouched)));
   const cold = (/** @type {string} */ p, /** @type {string} */ q) => (s.powerStructure?.factionRelationships || [])
     .some((/** @type {any} */ x) => Array.isArray(x?.pair) && FAVOUR_OF[x.type] === 'cold' && x.pair.includes(p) && x.pair.includes(q));
   return { roster, held, gains, cold };
@@ -136,7 +138,9 @@ describe('the words are blind to the kind', () => {
     for (const m of SECOND) expect([...kinds[m]].sort(), m).toEqual([...RUMOR_KINDS].sort());
   });
 
-  it('A DEAD WRONG RUMOR OF EITHER SUBJECT STAYS WRONG: a trouble the town holds and a power that does not gain by it; two powers with no bad blood between them; no person named (T-6 point 3 (a))', () => {
+  it('A DEAD WRONG RUMOR OF EITHER SUBJECT STAYS WRONG: a trouble the town holds and a power the record gives as neither gaining nor losing by it; two powers with no bad blood between them; no person named (T-6 point 3 (a); T-7 point 2)', () => {
+    // the rumors' own reading of "no stake yet" is the crisis module's, letter for letter
+    expect(NO_STAKE_YET).toBe(STAKE_REASONS.untouched);
     /** @type {Record<string, number>} */ const seen = { trouble: 0, 'cold-power': 0 };
     let said = 0;
     for (const { seed, s } of second) {

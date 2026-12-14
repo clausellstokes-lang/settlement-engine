@@ -28,7 +28,8 @@
  * rumor of every kind, and its telling is drawn from one pool by one draw whatever its kind (`rumorWords.js`).
  * THE SECOND STEP (RUMORS REDESIGN 2; T-6 point 3): a trouble of the town and who gains by it, and bad blood between two
  * powers (POWER_MATTERS), are opened too. A dead wrong rumor of a trouble speaks of a trouble the town holds and names a
- * power of its roster the record does not give as gaining by it (its stake in it a loss, or none); one of bad blood between two powers names two of the
+ * power of its roster THE RECORD GIVES AS NEITHER GAINING NOR LOSING BY IT (T-7 point 2: its stake "no stake yet", or none;
+ * one that named a loser would be half right by chance); one of bad blood between two powers names two of the
  * roster between which the record holds none. Neither names a person, so the limit of the seat's head (of a person) does
  * not reach them: the seat's own power may be named. Each is drawn on keys alone, reading only the truth of its one matter.
  * THE LIMITS (the guard): no rumor is drawn from a house of crime the voices give no kind (`houseFamily.js ::
@@ -92,13 +93,20 @@ const str = (v) => (typeof v === 'string' ? v.trim() : '');
 /** @param {Record<string, any>} s @returns {Record<string, any>[]} the town's stresses */
 const stressesOf = (s) => (Array.isArray(s.stress) ? s.stress : s.stress ? [s.stress] : []);
 /**
- * The powers a trouble's stakes give any stake but a loss (one that gains outright, a split that gains and loses, a power
- * the trouble raised, one with no stake yet): a dead wrong rumor of that trouble names none of them, so "it does not profit"
- * them is true of every power it names.
+ * THE RECORD'S "NO STAKE YET" (T-7 point 2): the reason a trouble's stakes give a power that neither gains nor loses by it,
+ * read as the crisis module writes it (`crisisCast.js :: STAKE_REASONS.untouched`, pinned equal by the test; that module is
+ * outside the rumors' imports).
+ */
+export const NO_STAKE_YET = 'it could side with either camp';
+/**
+ * The powers a trouble's stakes give ANY STAKE BUT "NO STAKE YET" (one that gains outright, a loss, a split that gains and
+ * loses, a power the trouble raised): a dead wrong rumor of that trouble names none of them, so it names a power the record
+ * gives as neither gaining nor losing by it (T-7 point 2), and "it does not profit" that power is true.
  * @param {Record<string, any>} s @param {string} type @returns {Set<string>}
  */
-const notLosersOf = (s, type) => new Set(stressesOf(s).filter((st) => str(st?.type) === type)
-  .flatMap((st) => (Array.isArray(st?.cast?.stakes) ? st.cast.stakes : []).filter((/** @type {any} */ k) => k?.stake !== 'loses').map((/** @type {any} */ k) => str(k?.factionId))));
+const stakedOf = (s, type) => new Set(stressesOf(s).filter((st) => str(st?.type) === type)
+  .flatMap((st) => (Array.isArray(st?.cast?.stakes) ? st.cast.stakes : [])
+    .filter((/** @type {any} */ k) => !(k?.stake === 'split' && str(k?.reason) === NO_STAKE_YET)).map((/** @type {any} */ k) => str(k?.factionId))));
 /** @param {Record<string, any>} s @param {string} p @param {string} q @returns {boolean} the record holds bad blood between two powers */
 const coldBetween = (s, p, q) => (Array.isArray(s.powerStructure?.factionRelationships) ? s.powerStructure.factionRelationships : [])
   .some((/** @type {any} */ r) => Array.isArray(r?.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.map(str).includes(p) && r.pair.map(str).includes(q));
@@ -364,7 +372,7 @@ function composeRumors(s) {
       const holds = (/** @type {string} */ m) => (m === 'debt' && ties.some((t) => str(t?.type) === 'debtor_creditor' && str(t.from) === target))
         || (m === 'cold-tie' && ties.some((t) => TIE_GROUP[str(t?.type)] === 'rival' && [str(t.from), str(t.to)].includes(target) && [str(t.from), str(t.to)].includes(other)));
       // THE SECOND STEP: the powers and the trouble a dead wrong rumor of the town's powers names, drawn on keys alone; the
-      // truth of its one matter is read (does this power gain by this trouble; is there bad blood between these two), and
+      // truth of its one matter is read (has this power a stake in this trouble; is there bad blood between these two), and
       // what the record holds is passed over
       const keyedPowers = (/** @type {string} */ what) => [...facts.roster]
         .sort((a, b) => drawOf(`${key}::rumors.false.${what}::${falseAt}::${a}`) - drawOf(`${key}::rumors.false.${what}::${falseAt}::${b}`) || (a < b ? -1 : 1));
@@ -372,8 +380,8 @@ function composeRumors(s) {
         if (m === 'trouble') {
           const troubles = [...facts.troubles].sort((a, b) => drawOf(`${key}::rumors.false.trouble::${falseAt}::${a}`) - drawOf(`${key}::rumors.false.trouble::${falseAt}::${b}`) || (a < b ? -1 : 1));
           for (const trouble of troubles) {
-            const gains = notLosersOf(s, trouble);
-            const power = keyedPowers('power').find((p) => !gains.has(p));
+            const staked = stakedOf(s, trouble);
+            const power = keyedPowers('power').find((p) => !staked.has(p));
             if (power) return { trouble, power, card: { kind: /** @type {'power'} */ ('power'), id: power } };
           }
           return null;
