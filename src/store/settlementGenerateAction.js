@@ -201,7 +201,7 @@ async function inThreadGeneration(request, onStep) {
  * @param {(fn: (draft: any) => void) => void} set
  * @param {() => any} get
  * @param {string} [seedOverride]
- * @param {{ intent?: string, at?: string, promote?: string|number }} [options] `promote`
+ * @param {{ intent?: string, at?: string, promote?: string|number, forkPriorities?: string }} [options] `promote`
  *   names a SAVED ROW this forge lands on instead of a fresh draft — the phantom
  *   promotion of design §2.8, resolved and gated below. `intent` names WHO is asking
  *   (lib/generationIntent.js); only the anonymous daily cap reads it, and only to
@@ -209,7 +209,9 @@ async function inThreadGeneration(request, onStep) {
  *   lib/refusalReasons.js): it changes nothing about the generation and is stamped on
  *   any refusal this call records, so one page's two controls stop announcing one
  *   refusal twice. Omitting it leaves the record unkeyed and said by every surface,
- *   which is the behaviour every caller had before the field existed.
+ *   which is the behaviour every caller had before the field existed. `forkPriorities`
+ *   is read only under the sample fork's intent: `FORK_PRIORITIES_ROLLED` says the fork's
+ *   frozen birth rolled its priorities, so they are rolled again (lib/generationIntent.js).
  * @returns {Promise<any>} the activated settlement, or null when a gate refused
  */
 export async function generateSettlementAction(set, get, seedOverride, options) {
