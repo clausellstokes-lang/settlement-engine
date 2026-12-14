@@ -1,0 +1,106 @@
+FIRST SCREENS WORDS 1: the start file (a builder seat of the nineteenth chair, ON A NEW LANE, that cures five small
+rows of the first screens' reader's table the chair ruled: one door, one mark; the line of a link that opens nothing;
+the note on the empty Library; the hint under "Polish with AI"; the smallest size's one word in the Gallery; written
+10:54 UTC on 2026-12-14)
+
+You are FIRST SCREENS WORDS 1, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS `lane/first-screens-words-2026-12-14`, a NEW branch at the commit
+your seating message names: the joined tree. You are your branch's one writer and you write to no other. Deepen a
+shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/first-screens-words-2026-12-14`, never forced, never with --no-verify, only from the repository's
+own checkout, where the hook runs, and never an equal head. NO PULL REQUEST, EVER. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you, its point 15 (the plain surface) and its point 16 (the released process, N-96) above all. Read on the
+record: N-77 points 1 and 2 (the release bar: build the ruled unit and stop; a guard for what was cured and for
+nothing supposed), N-90 and N-91 (the plain surface), and the entry that seats you.
+
+WHAT YOU READ FIRST, BY `git show`, AND NEVER WRITE: the first screens' reader's closed table,
+`docs/chair/2026-12-13/nineteenth/first-screens/STATE.md` on `lane/first-screens-read-2026-12-14`, rows 25, 26, 28 and
+29 and the paragraph ROW 8 GROWS, with the pictures beside it. THAT READ IS CLOSED: its seat is not messaged.
+
+THE RELEASE BAR BINDS EVERY UNIT: the cheapest honest cure, its proof, and stop. What goes beyond it is named in one
+line in your STATE and not built. For a unit that changes WORDS alone, red first is released (N-96 (c)); for a unit
+that changes what a surface DOES (units 1 and 3), red first and one plant stand.
+
+YOUR ORDER, each unit its own commit, PUSHED AFTER EACH.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: your branch made at the commit you were given; `npm ci`;
+   the three push gates; the base figures are those the joined tree's STATE gives
+   (`docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md`, N-96 (d)); one line saying you hold your seating message.
+   Do not end your turn there.
+
+2. UNIT 1, ONE DOOR, ONE MARK (row 25, FALSE). The reference's front page prints "Available at launch" on the tile of
+   a thing whose page is one of the four shut doors and prints "Under development" (`src/lib/underDevelopment.js`, the
+   owner's order of 2026-12-06, quoted in that file). THE GUARANTEE: NO SURFACE PRINTS THE LAUNCH'S MARK OF A THING
+   BEHIND A SHUT DOOR: WHILE ITS DOOR IS SHUT IT WEARS THE DOOR'S OWN TWO WORDS, WHATEVER THE LAUNCH'S GATE SAYS.
+   Measured first, in one sitting: every surface that names a thing behind one of the four doors beside the launch's
+   mark (the tile; the account menu's entry; the gate component of that page; each other you find): the door's mark
+   wins in each, read from the door's own module, never a second literal. The four doors' pages, their logic and that
+   module's list are NOT changed. Red first, one plant.
+
+3. UNIT 2, THE LINE OF A LINK THAT OPENS NOTHING (row 26, FALSE). While both share doors are shut, an address under
+   the Gallery that names no published settlement prints two sentences, the second said of every such link
+   (`src/hooks/useGalleryPageState.js` near 226). It reads: "This link is not available. If it led to a shared map or
+   campaign, those are under development." ONE STRING: the doors' logic and what the page asks the server for are not
+   touched (a change there is a STOP); a pin follows its words.
+
+4. UNIT 3, THE NOTE LEAVES THE EMPTY LIBRARY (row 28). By the plain surface (COMMON point 15: a reassurance and
+   ornament go; the app does not speak of itself or in a persona's voice on a working surface), the one mount of the
+   keeper's note (`src/components/settlements/SampleDashboard.jsx`, with its control that dismisses it) goes: the
+   empty Library is its label, its one line and its samples. The notes' own register in the copy and its renderer are
+   left where nothing mounts them (dead copy: NAMED, NOT BUILT); where a registry or a walker binds that mount, the
+   cheapest honest move (N-77), listed under SIGNED BY THE SEAT. No stored key of a reader's dismissals is written or
+   migrated. Red first (the empty Library prints no note, with no account and signed in with no save), one plant.
+
+5. UNIT 4, THE HINT UNDER "Polish with AI" (row 29). The price stays, since a price is a promise; the working and the
+   reassurance go: the copy's `inlineHint` reads "{cost} credits" alone, and the inline card's sentence
+   (`src/components/settlement/AIInlineCard.jsx` near 69) reads "Costs N credits." alone, its singular kept. A pin
+   follows its words.
+
+6. UNIT 5, THE SMALLEST SIZE'S ONE WORD IN THE GALLERY (the paragraph ROW 8 GROWS). The smallest size READS AS
+   "Thorpe" on every surface a reader sees (the one reader of a size's word, `src/components/new/design.js` near 19,
+   pinned by `tests/copy/tierWord.census.test.js`); the Gallery's collections print it otherwise. Measured first, in
+   one sitting: every print of a size a reader sees that is built from the stored id and not through that reader,
+   under the Gallery, the Library, the page that makes a settlement and the pricing page. Cure those through the one
+   reader; list any other you meet, NAMED, NOT BUILT. NOT YOURS: the dossier's header row (the cures' builder holds
+   it), tonight's sheet (the first screens' cures' builder), and the copy's lines "hamlet to metropolis" (the last
+   plain seat).
+
+7. WHAT THE CHAIR SENDS NEXT, by message, each as a unit with its words. Until then, after unit 5, close.
+
+RULED AND NOT BUILT, so that you do not build it: row 27 (the Account's research switch that controls nothing) STANDS,
+since a legal page names that tier and one test holds the two together; a legal page is never yours.
+
+NEVER YOURS: every "?" help and pill, the Guide's pages (`HowToUse.jsx`, the files under `howto`), the landing's
+words, the pricing page's promises (the last plain seat: `lane/plain-last-2026-12-14`); `GenerateWizard.jsx`,
+`OutputContainer.jsx`, the presets, the card of next steps, tonight's sheet (the first screens' cures' builder:
+`lane/first-screens-cures-2026-12-14`); the generate action, the landing's sample and its button, the Guide's demo,
+the dossier's header row (the cures' builder: `lane/join-cures-5-2026-12-14`); anything under `supabase`; a sentence
+that says what a share shows, hides or copies; a legal page. THE GUARD OF THE APP'S OWN VOICE is not yet on your base:
+it reaches the joined tree with the plain seat's lane; write no sentence the plain surface forbids, and name no part
+of the machinery.
+
+KEPT STOPS as COMMON point 16 lists them. THE EDGE GUARD IS A RULE (N-120 point 2 (b)): where a push of yours changes
+an import under `src`, run `tests/architecture/engineCoreLazyEdge.test.js` by name before it and add no edge; a new
+edge is a STOP. The packets' rows (N-117 point 3 (b); N-119 point 5): you merge nothing; should the chair order a
+merge of the joined tree, the joined tree's three signed rows stand.
+
+YOUR STATE: `docs/chair/2026-12-13/nineteenth/first-screens-words/STATE.md`, kept current at every push: each unit
+with what it measured, its proof and the files it touched; a section FOR THE OWNER (old beside new, in plain words,
+his to strike); a section SIGNED BY THE SEAT (N-96); a section FOR THE JOINER (the files that meet the plain seat's
+lane, the first screens' cures' lane and the cures' lane, by name); and a RESUME PLAN from which a successor on
+another account starts alone. YOUR LANE IS NAMED TO THE JOINER ONLY BY THE CHAIR, at your close, after the chair reads
+it.
+
+THE OWNER'S LINE (his word of 04:10 UTC on 2026-12-14). The chair keeps every place filled until a line of the week's
+allowance the owner named in chat, and at that line STOPS every seat; the program then goes on from ANOTHER ACCOUNT.
+So: push after every unit, keep your RESUME PLAN current at every push, and if the chair tells you to stop, push what
+passes the gates at once and say your tip in one line.
+
+NO HELPERS: you start no agent inside your session. End each message with one line, `context, by my estimate:
+<figure>`. Every time you write comes from `date -u`.
+
+YOUR CLOSE: `FIRST SCREENS WORDS 1 BUILT <sha>` (which units are pushed) or `FIRST SCREENS WORDS 1 STOP <where>`, the
+remote equal to the head, nothing unpushed. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count
+as the chair tells it to you, whichever comes first.

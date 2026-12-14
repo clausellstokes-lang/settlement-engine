@@ -10767,3 +10767,105 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     sha its message gives): twenty rows, sixty-one twins, nine role words; over 192 births lines move only in towns of
     that culture. Two lines more wait, signed by the seat, since they name fighters of the arena with no ruled twin.
     The Slavic-inspired is next.
+
+- **N-136 THE LANDING'S EXACT FORGE READ: IT STANDS. THE FIRST SCREENS' READ CLOSED AT THIRTY ROWS: ROWS 16 TO 30
+  RULED. TWO LANES OF THE HOUSES' NAMES CLOSED AND READ. MERGES 35 AND 36 PUSHED; 37 AND 38 NAMED. TWO SEATS BRIEFED
+  FOR THE TWO PLACES FREE (written 10:56 UTC on 2026-12-14).**
+  - 1. THE LANDING'S EXACT FORGE (N-134 point 1). JOIN CURES 9 built it as ruled and pushed it
+    (`2bc60c21ed82a65942ece09d77e4ee0dc0741af9`; the unit `24bc5facff`, the typed option `21f2f4349a`). READ BY THE
+    CHAIR LINE BY LINE, since it touches the gate a visitor with no account meets: IT STANDS AS BUILT.
+    - (a) The word a caller passes (`forkPriorities`, the value `rolled`) is an argument, never a stored key; its
+      reader fails closed; the lane reads it ONLY under the curated fork's intent, so a caller that is no fork and
+      passes it changes nothing, and a fork that says nothing keeps its stated priorities, as N5b had it. Every other
+      forge is as it was.
+    - (b) The two callers, the landing's button and the Guide's demo, pass it from the fixture's own recorded mode,
+      never a literal. The landing's button now asks the curated fork's intent as its sister did: no daily count, the
+      floor passed, the ceiling held. Nothing else of the gate moved.
+    - (c) The proof runs on the real store and the real lane, with no account and signed in, on both surfaces: the
+      town's name, its size, its population and the two people the artifact prints, each with their goal. Red first on
+      both by the seat's account; one plant reddens both. The About page's call pin re-aimed, signed by the seat:
+      read.
+  - 2. THE FIRST SCREENS' READ IS CLOSED: `FIRST SCREENS READ 1 READ ac6ee44f4f87b1b50f2c97b0aad57d2b3de00eba`. One
+    table, worst first: thirty rows (twelve FALSE, row 7 among them and ruled not false; three BROKEN; fifteen NOISE),
+    twenty-four pictures. THE FIRST HALF OF THE CLOSING READ (N-129 point 1 (a)) IS MADE, BUT FOR ONE PART: THE
+    PLAYERS' PAGE AS A PLAYER OPENS IT WAS NOT REACHED, since the build the reader walked has no hosted side; the
+    maker's own player face was read and nothing false or broken was seen on it. That part is NAMED for the second
+    half. The four shut doors are confirmed as the owner ordered them. The account's file of one's own data downloads
+    and opens; no export a person can start without paying makes an empty file.
+    - (a) Rows 16 to 23 were ruled by message at 10:40 UTC and are recorded here. Row 16, the card of next steps names
+      an export to a reader for whom it is shut: THE GUARANTEE: EVERY STEP THAT CARD NAMES HAS AN ACTION ITS READER
+      CAN TAKE NOW; FIRST SCREENS CURES 1's unit 4. NAMED, NOT BUILT: a step that names tonight's sheet. Row 17, the
+      card lies over a part of the dossier until closed: STANDS, by the owner's order of 2026-10-30 that it float and
+      move; NAMED, NOT BUILT: the card yielding when the drawer opens. Rows 18 (its second half), 19, 20 and 21: the
+      last plain seat's, typed after point 10 of its seating: the Session Ledger's line made true for the reader who
+      reads it; "Judged at the first survey."; the label "ENVELOPE" a plain one; the AI Notes in two sentences. Row
+      22, a power printed with a slash in its name: NAMED for the second half's eye. Row 23, the sheet's doubled role:
+      FIRST SCREENS CURES 1's unit 5.
+    - (b) Row 24, FALSE: the Guide promises two exports "in the detail view". The chair searched the tree: the words
+      stand in the Guide's own two files and nothing builds either. RULED: THE GUIDE PROMISES NO CONTROL THE APP DOES
+      NOT HOLD; the last plain seat's, in the Guide's rewrite.
+    - (c) Row 25, FALSE: the reference's front page prints the launch's mark on the tile of a thing whose page is a
+      shut door. RULED: ONE DOOR, ONE MARK. THE GUARANTEE: NO SURFACE PRINTS THE LAUNCH'S MARK OF A THING BEHIND A
+      SHUT DOOR: WHILE ITS DOOR IS SHUT IT WEARS THE DOOR'S OWN TWO WORDS. The doors, their pages and their list are
+      not changed. FIRST SCREENS WORDS 1's unit 1.
+    - (d) Row 26, FALSE: while both share doors are shut, an address under the Gallery that opens nothing says of
+      every such link that shared maps and campaigns are under development. The chair read the code: the page then
+      asks the server for nothing of a share and cannot tell which the link was. RULED, one string, the doors' logic
+      untouched: "This link is not available. If it led to a shared map or campaign, those are under development."
+      Unit 2.
+    - (e) Row 27, BROKEN by its own words: the Account's research switch that is off and controls nothing. The chair
+      read the code before ruling: the Privacy page names that tier as off and collecting nothing, and one test holds
+      the page and the switches together. IT STANDS, NOT BUILT: a legal page is not touched. NAMED for the owner's
+      lawyer's list: the switch and its sentence on that page, removed together.
+    - (f) Row 28: the empty Library greets its reader with a note in a keeper's voice. By the plain surface (N-90: a
+      reassurance and ornament go; on a working surface the app does not speak in a persona's voice) THE NOTE LEAVES
+      THE EMPTY LIBRARY: its one mount, with the control that dismisses it. The chair searched the tree: nothing else
+      mounts a note of that register, so the rest of the register is dead copy: NAMED, NOT BUILT. The owner's to
+      strike. Unit 3.
+    - (g) Row 29: under "Polish with AI" the price stays, since a price is a promise; the working and the reassurance
+      beside it go. Unit 4.
+    - (h) Row 30: N-106 point 4 stands. The reference's head and the About page's line name "the simulator": THEY
+      STAND. The Guide's other names for the machinery go in its rewrite.
+    - (i) Row 8 grows: the Gallery's collections print the smallest size otherwise than its one word. Unit 5.
+    - (j) THE READER'S OWN JUDGEMENT, recorded and not a find: one who has never seen the app forges a town and
+      reaches tonight's sheet from the screens alone, with no account, in three acts and about twelve seconds, in
+      either window; the stall is after the forge, where the button that opens the sheet is small and the card of next
+      steps never names it; the sheet itself serves the table. NAMED, NOT BUILT, the owner's to order: that card
+      naming the sheet; a door to the screen at the table from the dossier or the sheet.
+  - 3. BRIEFED. (a) FIRST SCREENS WORDS 1 (`prompts/START-FIRST-SCREENS-WORDS-1.txt`), a builder on the NEW lane
+    `lane/first-screens-words-2026-12-14` at the joined tree: the five units of point 2 (c), (d), (f), (g) and (i),
+    one commit each, old beside new for the owner. It takes a place once this entry stands. (b) FIFTH JOIN 9
+    (`prompts/START-FIFTH-JOIN-9.txt`), the joiner's successor by pointer, for the chair that seats it, this one or
+    the next account's: NOT SEATED, since the joiner goes on (point 4).
+  - 4. THE JOIN. FIFTH JOIN 8 pushed merges 35 and 36: the joined tree stands at
+    `ef03d86db95b8fe7e3c3c1f4a7d28b0367469e44` (its lane's tip `94a279342d8d3f34d66b0d67d9d77609cdbab209`, a note in
+    its STATE alone). Merge 36 took the join's cures' lane at `1eab5248f7d0`: no conflict, the edge guard green, the
+    three gates as before. It greened `noLegacyFactionReaders` and one case of `personRenameHeldForms`, and left
+    `presumedThings` ARM 1 at three rows, merge 33's own, and `institutionTable` at one: the cures' builder classes
+    both. MERGE 37 IS NAMED (10:40 UTC): the houses' names' rows' lane at `74c59770ab3a130dd69d6e8453d39c73b01abdc2`,
+    after the chair read its builder's close and the crisis mark's cure line by line
+    (`6a41f28d1bff9e322af20dfd030c31215b4a3e76`): THE CURE STANDS: a moved row carries its stored name beside the name
+    the door prints, and the mark reads the stored; nothing withheld is carried, the stored name being the catalogue's
+    plain one. MERGE 38 IS NAMED: the last plain seat's lane at PLAIN LAST 1's close,
+    `7f5cda600c181d44a3320a8e22914be812404313` (read in N-135 point 2); from it on the joiner runs the guard of the
+    app's own voice by name after every merge, lists what it refuses for the plain seat, adds no row to its register
+    and re-words nothing.
+  - 5. THE HOUSES' NAMES.
+    - (a) NAMES ROWS BUILD 8 closed at its line: `NAMES ROWS BUILD 8 BUILT 74c59770ab3a130dd69d6e8453d39c73b01abdc2`,
+      idle with nothing unpushed.
+    - (b) NAMES ROWS B 1 closed with both its cultures: `NAMES ROWS B 1 BUILT
+      eca22eb1c2422c2987a2d54935995ba55bc42722` (the Germanic-inspired `5f1756a912`; the Slavic-inspired
+      `be38c43f97`). READ BY THE CHAIR, both lists old beside new, whole: THEY STAND, each word the measures' or an
+      earlier ruled cell's. The seat's signed readings stand, among them: in the Slavic-inspired the doge prints "the
+      mayor" and the postmaster "the relay keeper" though their houses keep their names (N-40 point 3 (a); N-43 point
+      9 (c): a nation's own title never prints outside its own culture, whether or not its house moved); the two
+      arenas wait on their lines.
+    - (c) NAMES ROWS BUILD 9 takes a place once this entry stands. BY THE CHAIR'S WORD, after its base and what the
+      RESUME PLAN leaves: IT MERGES THE SECOND LANE INTO THE FIRST, `lane/names-rows-b-2026-12-14` at the sha of (b),
+      as that lane's STATE words the meeting (the list of the not yet built holds only what neither lane built; the
+      constant of the grove holds every built culture of the six, never the Celtic-inspired); then the Latin-inspired
+      face of N-43 point 9 (c) where its row lacks it; then the Greek-, the Norse- and the Celtic-inspired. NAMED for
+      a later eye: one face of the Slavic-inspired that keeps the old house's word beside the house's new name.
+  - 6. THE COUNT. FIRST SCREENS READ 1 and NAMES ROWS B 1 closed; the last plain seat's successor was seated at 10:39
+    UTC. EIGHT RUN; the two places free are point 3 (a)'s and point 5 (c)'s. THE METER rises more slowly than N-134
+    point 6 reckoned; the owner is told the new reckoning in chat.
