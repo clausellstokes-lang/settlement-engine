@@ -151,12 +151,21 @@ No stored picture, sample page, golden or figure is known to redden by these cha
    `prompts/START-PLAIN-LAST-4.txt` beside it with what it takes by pointer, and `CHAIR-HANDOFF-TWENTIETH.md` from T-1
    on; then this part of this file and OLD-NEW.md.
 2. The lane's tip is the base; its reds are those under THE CLOSE above (each another lane's).
-3. EVERY UNIT OF THIS SEAT IS BUILT OR CLOSED AND PUSHED, THE CLOSE WITH THEM. OPEN: the chair's word on the STOP
-   above (the share panel opened on arrival needs a `state` option in `navigate`, `src/hooks/useRoute.js`). If granted:
-   `navigate` passes `opts.state` to `pushState`; the coach's share action passes a passing state naming the share
-   panel; `SettlementDetail.jsx` starts `shareOpen` from `window.history.state` on mount; red first (the step's press
-   lands with the panel open, a plain visit with it closed), one plant; run the holders of both files by name. The
-   frozen row's line is BUILT (the chair's 17:06 point 2).
+3. EVERY UNIT OF THIS SEAT IS BUILT OR CLOSED AND PUSHED, THE CLOSE WITH THEM, BUT ONE, OWED TO A SUCCESSOR (the chair's
+   message after 17:02 UTC on 2026-12-14; not begun here, by its point 2: the seat stood at its line):
+   THE SHARE STEP LANDS WITH THE SHARING PANEL OPEN (T-3 point 4), RULED WORD FOR WORD:
+   "1. GRANTED: ONE OPTION IN `src/hooks/useRoute.js :: navigate`, a `state` handed to `history.pushState`, DEFAULT
+   NULL, the address unchanged, every other caller as today. Red first there too: one case that a call without the
+   option hands null as today, one that a call with it hands the state. No other line of that file moves. The rest as
+   you worded it: the coach's share action passes the state that names the sharing panel; `SettlementDetail.jsx` starts
+   `shareOpen` from `window.history.state` on mount; nothing stored; red first (the step's press lands with the panel
+   open; a plain visit lands with it closed); one plant; the holders of the three files by name."
+   The seam in `src/components/SettlementDetail.jsx` is granted for this alone (T-3 point 4 (b)). The coach's action is
+   in `src/components/PostGenCoach.jsx` (`actions.share`, which today calls `navigate('settlements', { params: { id:
+   activeSaveId } })`). The panel is the `shareOpen` state of `SettlementDetail.jsx` (it starts `false`). Then OLD-NEW's
+   note under the share step changes from "Not built yet" to built, and the seat closes again.
+4. THE FROZEN ROW'S LINE of the chair's 17:06 message ("Frozen until <date>. Reactivate, export or delete.") IS BUILT
+   AND PUSHED (`cd96627f7`): nothing owed there.
 
 ## PLAIN LAST 3 (the successor by pointer of PLAIN LAST 2; this part is newer than everything below it)
 
