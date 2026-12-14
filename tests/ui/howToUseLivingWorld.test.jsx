@@ -21,6 +21,7 @@
 
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
 afterEach(cleanup);
 
@@ -104,7 +105,7 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     // handbookClaimsParity holds to the live engine) stayed on the guide.
     expect(text).toContain('the five sliders compete for institutional probability');
     // The Tip on a Rival, a Patron and a Cold War was cut (the chair, 11:22 UTC, 2026-12-14): what a link makes stands.
-    expect(text).not.toContain('cold war seeds clandestine intelligence powers');
+    expectAbsentWithAnchor(text, 'cold war seeds clandestine intelligence powers', 'gives both npc contacts and conflicts that suit the relationship type', 'the Tip cut, what a link makes stands');
     expect(text).toContain('gives both npc contacts and conflicts that suit the relationship type');
   });
 });
