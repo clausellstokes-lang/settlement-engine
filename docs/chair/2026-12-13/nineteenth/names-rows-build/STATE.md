@@ -1519,8 +1519,9 @@ they are not begun. Built and pushed: STEP 1; the guard; rungs 1, 2, 3 and 5 (ru
    to -8 and your own on the record, this STATE (BUILD 6's RESUME PLAN items 1 and 2, BUILD 7's item 2, and this seat's
    sections), and every chair entry newer than N-127 that names this seat or lane. Base figures: this close's (N-96 (d)).
    Before a push that changes an import under `src`, run `tests/architecture/engineCoreLazyEdge.test.js` by name.
-2. THE FIVE REMAINING OF THE SIX, ONE CULTURE A COMMIT, the Greek-inspired first, then the Norse-, Celtic-, Germanic- and
-   Slavic-inspired, as BUILD 6's RESUME PLAN item 2 and BUILD 7's item 2 word them. NEW AT THIS SEAT: a line several houses
+2. BY N-131 POINT 2 (read at 10:09 UTC): THIS LANE builds the Greek-, then the Norse- and the Celtic-inspired, one culture a
+   commit, as BUILD 6's RESUME PLAN item 2 and BUILD 7's item 2 word them; the Germanic- and the Slavic-inspired are NAMES ROWS
+   B 1's on `lane/names-rows-b-2026-12-14`, never this lane's. Rung 2 and the mark's cure are BUILT at this close. NEW AT THIS SEAT: a line several houses
    hold takes one twin under a header naming every holder (`// A; B`); a twin whose literal repeats a stored word the walkers
    let its stored line off for takes the changed words alone; a moved service name keeps its crisis mark by the stored name
    (`crisisMarkStoredName`). The field's tools: `mkplan` (192 births, BUILD 5's item 1), `sab-render.mjs` from a base worktree
