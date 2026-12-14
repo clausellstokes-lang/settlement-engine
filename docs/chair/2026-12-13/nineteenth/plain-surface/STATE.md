@@ -140,7 +140,7 @@ Seated by the chair's message (N-100 point 7, N-101 point 1); start file `prompt
 |---|---|---|
 | 1 | the base | DONE, sent 00:06 UTC |
 | 2 | the machinery's words inside a town's content | DONE: the twenty sorts pushed `5365c8c52` (sent 00:41 UTC); the whole table by sort and place and the mixed surfaces' split (`census-mixed-split.tsv`: 6,520 of 34,234 rows printed in a town) pushed with this line |
-| 3 | the unsure rows marked APP or TOWN | NOT BEGUN |
+| 3 | the unsure rows marked APP or TOWN | DONE: all 2,087 UNSURE rows on the app's own surfaces marked (\`unsure-marks.mjs\`, \`unsure-marks.tsv\`, \`unsure-marks.md\`): APP 1,821, TOWN 265, DEV 1; LEFT UNSURE: 0 in every file. By rule 1,867 (the towns' print 62, the town's files 146, the copy keys 154, the server 141, the app's surfaces 930, read by file 582 with each file's first row read), by hand 72 |
 | 4 | one word for one thing (a proposal) | NOT BEGUN |
 | 5 | the guard, designed and measured | NOT BEGUN |
 | 6 | what the rendered check did not reach | NOT BEGUN |
@@ -157,4 +157,7 @@ Seated by the chair's message (N-100 point 7, N-101 point 1); start file `prompt
 1. Read COMMON, the start file, this section, `TOWN-WORDS.md`.
 2. Rerun if the tree moved: `TW_TREE=<sha> node docs/chair/2026-12-13/nineteenth/plain-surface/town-words.mjs` (about
    ten minutes): 525 towns, 740,137 lines of the town's content, sort C1 at 94,006 lines on `02e895319483`.
-3. Then the units above in order, from the first NOT DONE.
+3. Rerun unit 3's marks after a census or a town-words run: \`UM_TREE=<sha> node
+   docs/chair/2026-12-13/nineteenth/plain-surface/unsure-marks.mjs --lines <town-words out>\`: 2,087 rows, UNSURE 0
+   on \`3914dfa93\`. Its rule A5 (582 rows, read by file) is the one a builder samples first.
+4. Then the units above in order, from the first NOT DONE.
