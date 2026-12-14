@@ -15,6 +15,98 @@ of 1113; lint 0 errors, 40 warnings. The voices' tests by name, 15 files (`tests
 the base's own: `voicePlan.test.js`, "dp-metropolis-10: the liar speaks an office line" (a pin of a born town, held for
 the join's one signing). Not touched.
 
+## UNIT 1: THE MEASURE OF LIKES AND DISLIKES (02:34 UTC)
+
+THE SET: PEOPLE VOICES 1's own, 180 births: `generateSettlementPipeline(birthConfig({ settType, tradeRouteAccess }),
+null, { seed })`, seeds `pv-<tier>-<0..29>` for thorp, hamlet, village, town, city and metropolis, the route cycled
+road, river, port, isolated, crossroads by the seed's number. A card is a person card the plan holds and does not
+silence (4,933 cards: thorp 32, hamlet 81, village 234, town 690, city 1,588, metropolis 2,308).
+
+### (1) The six subjects: the stored field, its values, towns holding each, the door
+
+| subject | stored field (the one reader) | values over the 180 | pools keyed on |
+|---|---|---|---|
+| size | `tier` | small (thorp, hamlet, village) 90; large (town, city, metropolis) 90 | small, large |
+| land | `config.terrainType` (`factsOf().terrain`) | plains 72, coastal 36, forest 36, riverside 36 (the births never make hills, mountain or desert; a maker may) | each of the seven terrains |
+| road, river or sea | `config.tradeRouteAccess` (`factsOf().route`) | road, river, port, isolated, crossroads, 36 each (mountain_pass: a maker may) | each of the six routes |
+| how safe | the crisis families (threat, unrest), `dangerComing`, `monsterFrontier`, `lawBand`, `crimeWave`; for a like also `defence` (walls, palisade, watch, garrison or militia) | unsafe 134 (the beasts printed a threat 105, law critical or collapsed 30, crime wave 28, danger coming 10, unrest 7, threat 1); kept 33 (nothing unsafe, a defence stands, law adequate or better); neither 13 | a like: kept; a dislike: war (threat, unrest, danger coming) first, then lawless (law critical or collapsed, a crime wave), then beasts |
+| its table | `economicState.foodSecurity.foodRecord.foodSources`, the first the staple; a like never where hunger is on or the shown food band is famine or deficit | fish 46, livestock 26, grain 21, game 10; none 77 (no subject there); hungry 4 (no like there) | fish, grain, game, livestock |
+| its people's mix | `roots.js :: rootsOf`, the share who came (grown, young or as a child) | came (a share of 0.35 or more) 83; old 97 | old, came |
+
+NO NEW NEEDS WORD IS OWED. The plan decides each subject's state from the record before a line is asked, as PEOPLE
+VOICES 1's grounds do; a line's own nouns go through the one door as today (`walls`, `river`, `docks`, `fish` and the rest
+are atoms already).
+
+### (2) The table of leanings (proposed; tuning values, the owner's to sign)
+
+| temperament family | P(likes), of one who holds a place's ground | subjects it leans to (weight +2) |
+|---|---|---|
+| warm | 0.65 | its people's mix |
+| steady | 0.60 | land; table |
+| drive | 0.50 | road, river or sea; size (what the place offers) |
+| firm | 0.50 | none |
+| hot | 0.25 | size (its crowding and noise, or its smallness) |
+| wary | 0.25 | how safe |
+| no family read | 0.50 | none |
+
+| want family | subjects it leans to (weight +1) |
+|---|---|
+| standing | size |
+| trade | road, river or sea; table |
+| people | its people's mix |
+| self | land |
+
+Every subject the town holds for that side has weight 1 and the leanings add. Three keyed draws on the town's key and the
+person's id: holds (odds 0.25), side, subject. The seat's head and inner circle (rank 1 or 2 in a power of the seat) hold
+`likes` alone.
+
+### (3) THE MIX (holders of a place's ground, by side)
+
+| tier | likes | dislikes | dislikes share |
+|---|---|---|---|
+| thorp | 10 | 0 | 0 per cent (every speaker of a thorp, 32 of 32, is of the seat's circle) |
+| hamlet | 15 | 5 | 25 |
+| village | 29 | 31 | 52 |
+| town | 86 | 92 | 52 |
+| city | 176 | 215 | 55 |
+| metropolis | 241 | 312 | 56 |
+
+| prosperity | likes | dislikes | likes share |
+|---|---|---|---|
+| Prosperous | 172 | 191 | 47 |
+| Comfortable | 217 | 277 | 44 |
+| Moderate | 54 | 49 | 52 |
+| Poor | 87 | 96 | 48 |
+| Struggling | 27 | 42 | 39 |
+
+THE THORP REFUTES (g) UNDER (c), BY ANY VALUES: SENT TO THE CHAIR AS A STOP (02:35 UTC). The first proposal (warm .75,
+steady .70, drive and firm .50, hot and wary .30) left the hamlet at 4 of 20 (20 per cent).
+
+Subjects chosen by the holders: likes: size 133, route 118, land 116, mix 109, table 58, safety 23; dislikes: size 192,
+mix 117, route 116, land 94, table 72, safety 64.
+
+### (4) The pools: 46 pools, 5 lines each, 230 lines, 920 versions
+
+`person.{likes,dislikes}-size-{small,large}` (4); `person.{likes,dislikes}-land-{plains,hills,forest,riverside,coastal,
+mountain,desert}` (14); `person.{likes,dislikes}-route-{road,river,port,crossroads,isolated,mountain-pass}` (12);
+`person.likes-safety-kept`, `person.dislikes-safety-{war,lawless,beasts}` (4); `person.{likes,dislikes}-table-{fish,grain,
+game,livestock}` (8); `person.{likes,dislikes}-mix-{old,came}` (4).
+
+### (5) Each ground's share of all quotes planned over the set, today
+
+928 quotes: cards not of a person 674 (institution 209, power 194, tradition 148, tension 93, crisis 30); a person's 254:
+self 42, work 31, roots 28, memory 25, tie 25, want 25, ruler 16, standing 14, debt 13, economy 10, members 9, head 8,
+favour 5, stress 3. WITH THE TWO GROUNDS IN: measured at the lines' push (a ground with no line is never picked), named
+here so the order is plain.
+
+### (6) What moves
+
+No birth moves (view time, nothing stored). Moves: which ground and line a person's card speaks where it holds a place's
+ground (about one card in four may pick it), so a test that pins a person card's line id may move; the lines' count in
+`tests/data/voicesLines.test.js` (+230 lines, +46 pools); `tests/lint/stablePickIds.baseline.json` (+230 ids). Named as
+they red. NAMED FOR THE OWNER, NOT WRITTEN: the tuning register's row for the new values in `voicesTuning.js`.
+
 ## LOG
 
 - 02:28 UTC this STATE, the base.
+- 02:35 UTC unit 1, the measure; the thorp's STOP sent.
