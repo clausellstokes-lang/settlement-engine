@@ -56,12 +56,15 @@ beforeAll(async () => {
 const powersOf = (town) => [...new Set((town.powerStructure?.factions || []).map((/** @type {any} */ f) => String(f?.faction || f?.name || '').trim()).filter(Boolean))];
 /**
  * The town's people by the name a sentence carries: a card's name with its trailing qualifier struck ("Sujin Sasaki (the
- * grove elder)" is "Sujin Sasaki" in prose), a full name of two words or more.
+ * grove elder)" is "Sujin Sasaki" in prose). A person of one name alone ("Hrolf") is a person too (2026-12-14, NAME FORMS
+ * BUILD 9, SIGNED BY THE CHAIR, N-132 point 2 (b): the name forms' guarantee, what holds for a name of today's shape holds for
+ * every new form; the filter that kept names of two words or more leaves). NAMED, NOT BUILT: where one person's whole name is
+ * another's given name in the same town, the walker cannot tell a half name from the one name.
  * @param {any} town @returns {Array<{ name: string, gender: unknown }>}
  */
 const peopleOf = (town) => (town.npcs || []).filter((/** @type {any} */ n) => typeof n?.name === 'string')
   .map((/** @type {any} */ n) => ({ name: n.name.replace(/\s*\([^)]*\)\s*$/, '').trim(), gender: n.gender }))
-  .filter((p) => p.name.split(/\s+/).length >= 2);
+  .filter((p) => p.name.length > 0);
 /** @param {string} name @returns {string[]} every spelling of a power a sentence can carry */
 const formsOf = (name) => [...new Set([name, powerSentenceName(name), powerNameAfterArticle(name)])].filter(Boolean);
 
