@@ -47,6 +47,18 @@ git rev-parse HEAD at seating: 3bfea9798ec80d9ef250cb97edc79da2c62ea9fe
   at the merge: 9 red, the base's 9 by file.
 - THE THREE GATES: the push's hook.
 
+## THE HULLER, THE FOURTH CUT, A MEASURE FIRST (item 4): MEASURED, NOTHING BUILT (`U12-HULLER-MEASURE.md`)
+
+- Over the 1,245 at `c7453b01a` (`tools/u12-huller-read.mjs`): 257 births hold rice, 100 with rice first (0.8 rice, 0.2
+  bread grain in each); NONE IS RICE WHOLE, so every mill a rice town keeps grinds a grain it grows; no line names a missing
+  huller; the imports' "Grain" is true whichever grain falls short.
+- THE ANSWER: THE HULLER CURES NOTHING THAT PRINTS FALSE TODAY. By the bar: named, not built, unless the chair rules
+  otherwise.
+- NEARBY, NOT THE HULLER'S: 9 rice-first births (2 golden) whose foodways line puts bread (4) or the mill's flour (5) at the
+  head of the table (`foodways.js`'s grain and mill phrases read no staple); 6 rice-first births whose Bakers print "Daily
+  bread. The staple food of most people." Three examples, old beside the cut's print and a draft of the words, in the
+  measure. Sent to the chair for its ruling.
+
 ## SIGNED BY THE SEAT (N-96)
 
 - One reading taken (COMMON point 16 (b)): the pins and stored figures that ride in with the engine's signed units (the
@@ -65,6 +77,19 @@ git rev-parse HEAD at seating: 3bfea9798ec80d9ef250cb97edc79da2c62ea9fe
   `resourceGenerator.js` (the import lines 29 to 30: the engine's `listEntryGoods` import, then this lane's widened import
   line). STAPLE BUILD 10's FOR THE JOIN and ENGINE STEP 16's stand otherwise.
 - `tuningRegister.walker`'s bare decimal in `listEntryGoods.js` (above): the engine's red, carried.
+
+## RESUME PLAN (STAPLE BUILD 12, written at the huller's push)
+
+A successor starts here alone: COMMON, its own start file, this section, STAPLE BUILD 11's RESUME PLAN below (its point 0,
+the 203 files' recipe, stands), and the record's entries newer than N-100 that name the staple.
+0. DONE AND PUSHED: the base; the engine's lane merged at `2c9697ada116` and measured (no birth, no golden row moves; the 203
+   at 2821 passed, 52 failed, 33 skipped, the base's 51 by file and the engine's bare decimal); the huller measured, nothing
+   built. THE 81 ENGINE FILES outside the 203 (the 26, the 50 holders, the readers' 38, less the 203): 1505 passed, 16 failed,
+   the 16 by title in this seat's scratch (the base's 16).
+1. NEXT, THE CHAIR'S RULING OF THE HULLER'S TABLE: build only what it rules, as it words it. If it places the foodways
+   words or the Bakers' line with another seat, nothing here.
+2. TOOLS: `tools/u12-merge-moves.mjs` (dump, compare), `tools/u12-huller-read.mjs`. Scratch worktrees outside the
+   repository, `node_modules` linked; one dump of the 1,245 takes about 3.5 minutes; the 203 files about 35 minutes.
 
 ---
 
