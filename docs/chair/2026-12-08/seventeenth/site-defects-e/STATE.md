@@ -488,11 +488,39 @@ THE PICTURES (8098722af2, `sd-j-pictures/`, with a README in a person's words): 
 
 COUNTS THAT MOVED: none. Nothing re-recorded, no ceiling raised, no census row moved.
 
+## UNIT 3, THE KEYBOARD AND "HOW THIS WAS SIMULATED" (measured and built, 2026-12-14T07:06Z)
+
+- de85867902: THE ARM, red. 7fd64d7d65: THE CURE. This commit: STATE.
+
+THE MEASURE (Chromium on the dev server, the faces opened as `e2e/support/pageProof.js` opens them: the owner's saved dossier at `/settlements/proof-save-1` with the `save` seed, the draft by "Forge a ..." on /create, both signed in through the mock seam; the Gallery's page `/gallery/dunham` and a players' link `/gallery/party-dunham` on a configured dev server with the backend answered from the fixed data, no account). Each page waited for until "Search this dossier" stands; the walk starts at the skip link and presses Tab until three stops past the search. THE CAMPAIGN'S PAGE is closed in this release (`src/lib/underDevelopment.js`): not walked.
+
+| face | width | drawn? | reached by Tab | its place in the stops | the eye's place | a press: focus | shut by Escape: focus | shut by its close: focus |
+|---|---|---|---|---|---|---|---|---|
+| the owner's saved dossier | 1440, 390 | NO: the read-only Library face mounts no action band (`OutputContainer.jsx`, `{!readOnly && <DossierActionBand ...>}`) | | | | | | |
+| the draft | 1440 | yes, the wizard's toolbar (`WizardOutputToolbar.jsx`) | yes | after "Back", before "Forge again" | the same row, left to right | into the panel ("Close") | back to the control | back to the control |
+| the draft | 390 | yes, in the "More draft actions" menu | yes, once drawn (Tab from the menu's button) | the menu's first item | the menu's first item | into the panel | LOST: the menu shut with the panel, the focus on the page's body | back to the control |
+| the Gallery's page | 1440 | yes (`PublicSimulationBand.jsx`) | yes | after the host's reactions, just before "Search this dossier" | the same (y 608, the search 644) | into the panel | back to the control | back to the control |
+| the Gallery's page | 390 | yes | yes | the same | the same (y 976, the search 1024) | into the panel | back | back |
+| a players' link | 1440 | yes | yes | after the header, just before "Search this dossier" | the same (y 310, the search 346) | into the panel | back | back |
+| a players' link | 390 | yes | yes | the same (the phone's bottom bar is earlier in the stops, as on every page) | the same (y 277, the search 325) | into the panel | back | back |
+
+THE OTHER SEAT'S WALK IS NOT CONFIRMED on this tree: on both visitor's faces the keyboard reaches the control where the eye reads it. A CAUSE THAT FITS (PLAUSIBLE, not proven): the control is lazily drawn (`PublicSimulationBand.jsx` and the drawer are lazy, behind the frame's own wait); this measure's first pass, taken before the page had settled, also saw the walk pass from the host's controls to the strips with no stop at the control, and the search box itself arrived late. A walk made before the band's code arrives misses it.
+
+THE FAULT, AND WHY: on a phone the draft's menu (`WizardOutputToolbar.jsx`) shuts on any Escape the document hears (its listener on `document`); the panel's trap answers Escape on `window`, after it. So one Escape shut the menu first, which took the control away, and the trap's return of the focus landed on nothing. THE CURE (`src/components/dossier/SimulationDrawer.jsx`, the control's own file): while the panel is open, a native keydown listener on its node answers Escape (shuts the panel) and stops the event there, so neither the menu nor the trap hears it; the trap's return of the focus then finds the control, still in the open menu. A JSX handler on the panel was refused by the linter (jsx-a11y, a key handler on a non-interactive element), so the listener is native.
+
+THE ARM, `SIM-FOCUS: from the draft's menu the keyboard opens the panel, and Escape or its close hands the focus back`, `e2e/phone-horizontal-overflow.spec.js`, 390x844, touch, a signed-in owner: the menu opened by Enter; once the control stands in it, one Tab reaches it; Enter opens the panel and the focus enters it; shut by Escape, then (opened again) by its close, the focus is the control each time. RED at c12f558f45: "when the panel shut by Escape the focus did not come back to the control", received "the page's body". GREEN at 7fd64d7d65. PLANT (the cure's `e.stopPropagation();` taken out): RED, the same message; taken out, the file byte-equal, sha256 aa0e0427c325bb9270fdf26717e02929ce2b37b2b13a28ef51fe7a0889d049ab before and after.
+
+THE ARM'S FORM, A CHOICE NAMED (N-96 point 1 (b), N-77 point 2 (a)): the pointer's brief asks a case on the two visitor's faces and one of the owner's. The visitor's faces hold no fault (green at the base), so the guard is written for what was cured alone: the owner's draft on a phone. The chair's to overrule.
+
+WHAT MUST NOT MOVE, MEASURED AT THE TIP: the walk again on every face, the same figures in every cell but the one cured; a pointer on the scrim still shuts the panel and the focus comes back; the panel's words unchanged (the diff touches no string). GATES: the six test files that read the drawer (`createWorkflowRail`, `pdfCureRoutes3`, `simulationDrawerPresentation`, `a11yNavigationWiring`, `wizardOutputToolbar`, `bottomAnchoredChrome.walker`): 45 of 45; `uiA11yContract.walker` green; the two base-red walkers the same eight by name; `eslint` on the drawer and the spec: clean.
+
+NAMED, NOT BUILT: (1) the control is drawn lazily, so on the menu's first open a Tab pressed before its code arrives passes it (the arm waits for it to stand); (2) a phone's Tab order meets the bottom bar before the page, on every page, unlike the eye: an order that differs while every stop is reached is named, not built (the start file's unit 3).
+
 ## RESUME PLAN (current at every push)
 
 A successor on another account starts from this file alone. Read COMMON-NINETEENTH and `prompts/START-SITE-DEFECTS-J.txt` on the record (`lane/chair-2026-11-08`), and the eighteenth chair's brief of the same name it binds by pointer; then the chair's file entries newer than N-116 that name SITE-DEFECTS J. `git fetch origin lane/site-defects-j-2026-12-14`, check out its tip, `npm ci`. Browser runs need a scratch Playwright config outside the tree (the repository's config imported unchanged, plus `launchOptions.executablePath: /opt/pw-browsers/chromium`, an absolute testDir, the default webServer's cwd, traces off). The lane's map: `tools/sd-free-map.cjs` (two runs: `PD_PATHS=out/sd-i-paths.json SD_ONLY=paths,made,saved` and `PD_PATHS=out/sd-i-paths-subpages.json SD_DIRECT=1 SD_ONLY=paths`, each with `PD_TIP_URL` at a served tree), digest `tools/sd-free-map-digest.cjs`.
 - UNIT 1: DONE (428c104c3d, this STATE).
 - UNIT 2 (form B): DONE (99da4a85e2 arm, c12f558f45 cure, 8098722af2 pictures, and this STATE).
-- UNIT 3: the measure of "How this was simulated" (one table), built only if the keyboard does not reach it at all or focus is lost when its panel shuts.
+- UNIT 3: DONE (de85867902 arm, 7fd64d7d65 cure, and this STATE).
 - UNIT 4: (a) `src/components/new/Primitives.jsx` PlotHook prints `❆` as six characters (JSX text reads no escapes): measured standing; (b) `src/components/settlement/AIInlineCard.jsx` prints "Costs 1 credit" by its default while its one caller (`SettlementDetail.jsx`) hands it no price: measured standing.
 - UNIT 5: the close, `SITE-DEFECTS J BUILT <sha>`.
