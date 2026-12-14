@@ -2990,3 +2990,19 @@ THE ARM, alone, red at the base `f86a2b73278d`: `e2e/signin-one-container.spec.j
 (appended), two cases over generated values (a member arriving; a person signing in): both RED at the base; and
 `tests/lib/routes.test.js`, the describe `routes — isSafeNextPath refuses a path not in its plainest form (SIGNIN 19
 unit 1)` (appended), two cases: "refuses each generated value" RED at the base, "still passes every plain page" green.
+THE CHANGE: `src/lib/routes.js`, `isSafeNextPath`: one condition added and one line of its comment. Nothing else; no
+caller changed; no word, nothing stored, no request.
+| case | base `f86a2b73278d` (arm `08ac24154`) | cure | plant `out` (the added condition taken out) |
+|---|---|---|---|
+| browser: a member arriving at a sign-in address | RED | green | RED |
+| browser: a person signing in at the sign-in address | RED | green | RED |
+| holder: refuses each generated value | RED | green | RED |
+| holder: still passes every plain page | green | green | green |
+The plant restored: `src/lib/routes.js` sha256 `7b2b6b03f0093d33...ac5c953878` before and after, equal. BOUND (a): the
+condition is one more `&&`, so it narrows and widens nothing; by the seat's own measure, every value of the arms and
+the holder that passed at the base still passes and lands as before, and every value refused stays refused.
+GATES BY NAME at the cure: the lane's browser arms whole: **109 passed** (SIGNIN 18's 107 and these 2); every unit file
+that names `isSafeNextPath`, `lib/routes`, `signinAddress` or `useRoute` (69 files run): 784 passed, 6 skipped, 3 failed,
+each the base's own, red the same in a scratch worktree of the base: `tests/docs/architectureFreshness.test.js` (its two
+migration-count cases, as SIGNIN 18 named) and `tests/components/phoneChromeFloor.census.test.js` (its route baseline
+row, which counts pages' sizes, not the check); `npx eslint` of the three files: clean.

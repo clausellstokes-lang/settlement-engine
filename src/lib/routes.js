@@ -485,6 +485,7 @@ export const SIGNIN_ADDRESS_MODE = Object.freeze({ signin: 'signin', register: '
  * (the `?next=` param). Blocks protocol-relative (//evil.com) and absolute
  * (http://…) URLs so the redirect can't be used as an open redirect.
  * SIGNIN 18: and a link this refuses lands where a refused link lands, never on the error screen.
+ * SIGNIN 19: and a path not already in its plainest form is refused, so this check alone keeps a person on this site.
  */
 export function isSafeNextPath(path) {
   return (
@@ -492,6 +493,7 @@ export function isSafeNextPath(path) {
     path.startsWith('/') &&
     !path.startsWith('//') &&
     !path.startsWith('/\\') &&
-    ![...path].some((ch) => ch.charCodeAt(0) < 0x20 || ch.charCodeAt(0) === 0x7f)
+    ![...path].some((ch) => ch.charCodeAt(0) < 0x20 || ch.charCodeAt(0) === 0x7f) &&
+    !/^[^?#]*?(?:[\\/](?:\.|%2e){1,2}(?=[\\/?#]|$)|[^?#][\\/]{2})/i.test(path)
   );
 }
