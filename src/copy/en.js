@@ -630,7 +630,7 @@ export const en = Object.freeze({
     },
     creditPacks: {
       heading:  'Narrative Credit Packs',
-      subhead:  'A credit refines one settlement\'s data into narrated prose. Buy in bulk for a deeper discount. Credits bought in a pack do not expire.',
+      subhead:  'Credits pay for narrations and AI tasks, each at its price in the task menu. Buy in bulk for a deeper discount. Credits bought in a pack do not expire.',
       pack:     '{credits} credits',
       perEach:  '{price}/ea',
       best:     'Best value',

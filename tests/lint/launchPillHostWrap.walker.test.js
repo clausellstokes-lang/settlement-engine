@@ -108,6 +108,7 @@ const OTHER_HOSTS = Object.freeze({
   // drops `whiteSpace: 'nowrap'` to `'normal'` exactly where the pill joins the figure,
   // so the pill takes its own line inside a narrow column instead of spilling out of one.
   'src/components/pricing/PricingBands.jsx': 2, // the ladder's free + cartographer <td> cells
+  'src/components/pricing/PricingTierCards.jsx': 1, // a tier card's priced line: an inline <span> in a list line that wraps (N-110 5 (c))
   // TWO TEASER CARDS, LOOKED AT (cure lane T10, 2026-10-30; owner addendum X-7a..c, landed
   // by T3's 252530c3). The War and Rumors tabs' launch teasers carry the pill bare, as the
   // first child of a block <div> card (`war-teaser`, `rumors-teaser`) the full width of the

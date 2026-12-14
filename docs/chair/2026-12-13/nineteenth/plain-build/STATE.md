@@ -889,3 +889,36 @@ SIGNED BY THE SEAT (N-96), PLAIN BUILD 4:
 | `tests/components/launchLock.dossier.test.jsx`, `actionsPanelRelocation.test.jsx`, `buyThisDossierRungAdvance.test.jsx` (twice), `buyThisDossierSaveFirst.test.jsx` | the button found by "save this settlement to unlock its exports" | "save this settlement first" | the chair's row A1 |
 | the rung's words (COMMON 16 (b)) | the chair's example "Save this settlement to export it." | "Save this settlement first" | the cheaper true reading: a free account still pays after the save |
 | the anti-AI line and the Surveyor's card (COMMON 16 (b)) | "only the simulator writes canon" | the name left the sentence | the style law strikes "the simulator" off its allow-list |
+
+## UNIT 2, THIRD PART: THE SIX PROMISES CUT TO THE TRUTH, AND THE PRICE LINE'S MARK (N-110 point 5 (c); 03:13 UTC)
+
+Read on the record after the push of `db6a525f1`: N-110 point 5 (c) rules the six held rows: EACH IS CUT TO WHAT THE CODE DOES TODAY,
+exact where it speaks of money, never vaguer; no code changed; one list for the owner apart; a price line without its
+launch mark takes the mark. BUILT:
+
+- THE SIX (P14, P16, P17, P19, P24, P25) and the task menu's head (it carried P16's promise): each old beside new in
+  `OLD-NEW.md` section 7b, and the owner's list `PROMISES-CUT-TO-THE-TRUTH.md` (old, new, what decides it, what the
+  code would have to do for the old line to stand). P24's sentence goes with its key and its element (the charter's
+  line, the space before it, and the import it alone used).
+- THE PRICE LINE'S MARK (P3), BEHAVIOUR, RED FIRST: `tests/components/launchLock.pricing.test.jsx`, one case: a tier
+  card's line that quotes a currency mark wears the launch mark while purchases are closed, and no other line does.
+  RED at the base on "Keep any dossier's PDF for $2.99, yours to re-download"; the cure in
+  `pricing/PricingTierCards.jsx` `FeatureRow` (the ladder's own currency test); GREEN 11 of 11; THE PLANT (the
+  currency test made to match nothing) reds the case on the same line; taken out, the file's sha256 equal
+  (`de4edd1dfdf5ff93`).
+- NAMED, NOT BUILT (not this seat's): the privacy page says the same as old P25 (the legal pages are the owner's); the
+  Founder's welcome e-mail promises a Discord invite on the account page (the e-mails, the hosted lane).
+
+RUNS BY NAME (03:10 to 03:13 UTC): the same 55 files and the launch lock's. Red, each the same as the base, by its
+figure: `phoneChromeFloor` (1,933), `deepCraftKillList` (78, 60), `proseNumerics`, `negativeAssertionAnchor.walker`
+(the join's seven files), `styleLaw.walker` (`saidLines.js` only), `sourceCitationIntegrity` ARM 2 (the join's two
+rows), `voiceMechanics` (the two look samples). One red of this unit's, cured by its register's row below:
+`launchPillHostWrap.walker`. Lint on the changed files: exit 0.
+
+SIGNED BY THE SEAT (N-96), unit 2, third part:
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/sellingDoors.test.jsx` | the FAQ's answer "the free tier's {freeSaves} saves stay active" | "every save is frozen, and you can reactivate up to {freeSaves} of them" | P25, ruled |
+| `tests/lint/launchPillHostWrap.walker.test.js` | `OTHER_HOSTS` without `PricingTierCards.jsx` | `PricingTierCards.jsx`: 1, a tier card's priced line, an inline span in a list line that wraps | the mark this unit adds (a pill outside a Button, which the rule does not judge) |
+| the six's words (COMMON 16 (b)) | the cheapest exact form of each | as in `OLD-NEW.md` 7b | P24 cut whole (a chair carries no credits today) rather than a sentence saying so |

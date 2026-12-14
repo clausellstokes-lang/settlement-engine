@@ -36,7 +36,7 @@ export const pricingPage = {
       badge: 'AI',
       lead: 'The AI workshop, with Cartographer. Each task has its own price.',
       body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a flat price. It proposes and never writes canon.',
-      byok: 'Bring your own key: connect your own Anthropic or OpenAI key and pay your provider directly for inference. Tasks then run without touching your credit balance.',
+      byok: 'Bring your own key: connect your own Anthropic key and the Surveyor’s tasks run on it, billed to you by Anthropic. Each task still costs its credits.',
       menuLink: 'See the task menu',
     },
     charter: {
@@ -63,7 +63,6 @@ export const pricingPage = {
       capNote: 'The chairs are not for sale.',
       chairsHeld: '{held} of {seats} chairs held.',
       chairsFallback: 'Chairs held are counted in the Hall.',
-      credits: 'A seated chair carries {credits} credits.',
       cta: 'Request a chair',
     },
   },
@@ -85,7 +84,7 @@ export const pricingPage = {
     },
     taskMenu: {
       heading: 'The task menu',
-      intro: 'Every AI task has a flat price. The engine may take one pass or ten underneath. The price is the price.',
+      intro: 'Every AI task has a set price in credits, however many passes it takes.',
       perTask: '{credits} credits · {approx}',
       // Task display names, keyed by the config's task keys (SURVEYOR_AI_COSTS
       // + the narrative schedule). Names only — costs interpolate from config.
@@ -106,11 +105,11 @@ export const pricingPage = {
         autonomy:            'Compose an autonomous run',
       },
       anchor: 'Credits are {perCredit} each in the starter pack; larger packs cost less per credit.',
-      estimate: 'Dollar figures are estimates at the starter-pack rate. Task prices in credits are flat and do not vary.',
+      estimate: 'Dollar figures are estimates at the starter-pack rate. Each task costs the credits shown; a narration costs fewer on a fast model.',
       // VERIFIED at the edges (creditFlow.ts runCreditedCall; generate-narrative
       // refundPolicy.ts): a failed task refunds automatically. Partial-success
       // nuance carried in the FAQ, not silently dropped.
-      failurePolicy: 'A task that fails refunds its credits automatically.',
+      failurePolicy: 'A task that fails before it gives you anything refunds its credits automatically.',
       workedHeading: 'What a month actually costs',
       worked: [
         { persona: 'A weekly-table DM', formula: 'interpret ×4 + brief ×2', tasks: [['interpret', 4], ['brief', 2]] },
@@ -168,7 +167,7 @@ export const pricingPage = {
         q: 'What happens to my worlds if I cancel?',
         // The honest data-longevity answer (migration 023's actual semantics):
         // over-cap saves get a retention window, not silent survival.
-        a: 'When a subscription ends, the free tier’s {freeSaves} saves stay active. The rest can be exported or deleted for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.',
+        a: 'When a subscription ends, every save is frozen, and you can reactivate up to {freeSaves} of them. The rest can be exported or deleted for {retentionMonths} months and are then removed. A settlement whose PDF you bought is kept.',
       },
       {
         q: 'Do credits expire?',
@@ -180,7 +179,7 @@ export const pricingPage = {
       },
       {
         q: 'What if an AI task fails?',
-        a: 'A task that fails refunds its credits automatically. If the core generation succeeds but an optional polish step fails, you keep the result you paid for.',
+        a: 'A task that fails before it gives you anything refunds its credits automatically. If the core generation succeeds but an optional polish step fails, you keep the result you paid for.',
       },
       {
         q: 'Do I need a card to try it?',
