@@ -770,7 +770,13 @@ THE BASE (the order's (i); COMMON point 16 (d)): JOIN CURES 9's figures; `npm ci
 |---|---|---|---|
 | 1 | THE ONE PINNING CASE (RESUME PLAN item 3 (vi) (a)): at the end of `tests/ui/dossierBarLive.test.jsx`, the guard where the head's "population" word is held, one case on a thorp birth (`look-thorp`, the file's own fixture seed): the live dark bar (`DossierHeaderRow.jsx`, mounted as a visitor's face) prints "Thorpe" and "population <figure>"; the Overview's identity line prints the name, then "Thorpe"; `TIER_LABELS.thorp` is "Thorpe", the one table both read. Words, so red first is released (COMMON point 16 (c)); a bite check made anyway: the Overview line put back to the raw token reds the case ("thorp"), and taken out the file's sha256 equal. The file 20 of 20 by name | BUILT | `6623446c7` |
 | 2 | THE TWIN'S ORDER (JOIN CURES 9's RESUME PLAN item 3 (iv)). No cure stood on `lane/names-rows-2026-12-13` at `f8511c1264fc` nor on `lane/names-pair-2026-12-14` at `261771aef5bc` (read 11:52 UTC; their hunks of `PowerRegister.jsx` are the door's import, the heading at line 108 and the owner's panel at 293 to 311). THE CAUSE: `powerView.js :: supportShownOf` ordered the houses behind a card by the stored label (`institutionHouseLabel`) while the card prints each through the door (`InstitutionLink`, `institutionHouseLabelShownIn`). THE CURE: `supportShownOf(groups, record)` orders by `institutionHouseLabelShownIn(e.name, record) \|\| 'Institution'`, what the card prints; `PowerRegister.jsx:138` hands it the settlement (one line, apart from line 90). RED FIRST, `ui/powerRegisterProves` by name at `6623446c7`: 10 red, 512 rows "the houses behind card N". AFTER: 2 red, 0 such rows; the 2 left (the town births' table, 80 rows; THE TWO STATES of the town births, 32 rows) are first-paint letter counts on four town births, no house among them, red the same at the base (the base's: JOIN CURES 9's "ten red at the base"). ONE PLANT, the key put back to the stored label: "THE TWO STATES" by `-t`, 5 red and 72 house rows back; taken out, `powerView.js`'s sha256 equal. HOLDERS by name: the edge guard GREEN; `houseNameCallers.scan` 8 of 9, its one red `src/domain/rumors/rumorWords.js` unclassed, the base's (merge 24; another lane's); `houseNamesProvingBatch`, `houseDescReader.walker`, `sectionHelp`, `noLegacyFactionReaders.walker` green; `organicHousesTowns` 2 and `factLayers.walker` 1 red, each list equal line for line at the base worktree (`6623446c7`) | BUILT | `eb76cd9cb` |
-| 3 | THE TWO REDS, each classed by merge first. (a) `lint/institutionTable.walker` 1 (1,821 against 1,837): BISECTED by the walk's own sum over the first parents from master `813e14228b` (green, 1,837) to this lane: `729fde6502` engine step 1, unit 2, deposit houses withheld (E-115 point 3 (g), ruled (A)) 1,837 to 1,819; `b9753626b5` engine step 2's merge of the supply account's lane at `e9cab506d6` (lists G and W, the chair's 16:48 and 17:10 UTC; that lane reads 1,837 at each of its five commits) 1,819 to 1,822, the two composed; `7c69673d78` STAPLE BUILD 1, U3, the mill on need (merge 15 of the fifth join, `efcb252b1e`) 1,822 to 1,821. Every move a signed unit's; RE-PINNED to 1,821 with its cause in the file's own chain (SIGNED BY THE CHAIR IN ADVANCE, the seating's order (iv)); 20 of 20. (b) `lint/presumedThings` ARM 1, three hits: merge 33's own, PLAIN DOSSIER 2 unit 3 (`c9a792ad1`), which wrote the site's verb "Forge" for "Generate" in `ServicesTab.jsx:134`, `organic/proving/ServicesBill.jsx:144` and `ViabilityTab.jsx:73`; the walker reads "Forge" as the thing `smith`; the register has no row for those files. The literals stand on the join at `a8a9a9eb4e58` (read 12:00 UTC). The cheapest cure is three rows in `presumedThings.widened.register.json` under the reason it already holds for this class (`after-base: site-verb-2026-12`, the same text hash's rows of `WizardEmptyState.jsx`, `RoadmapPage.jsx`, `PricingSample.jsx`): rows that let files off a guard, a kept STOP (COMMON point 16, kept (5)), not within the advance signing. SENT TO THE CHAIR; NOT BUILT | (a) BUILT; (b) A STOP | this commit |
+| 3 | THE TWO REDS, each classed by merge first. (a) `lint/institutionTable.walker` 1 (1,821 against 1,837): BISECTED by the walk's own sum over the first parents from master `813e14228b` (green, 1,837) to this lane: `729fde6502` engine step 1, unit 2, deposit houses withheld (E-115 point 3 (g), ruled (A)) 1,837 to 1,819; `b9753626b5` engine step 2's merge of the supply account's lane at `e9cab506d6` (lists G and W, the chair's 16:48 and 17:10 UTC; that lane reads 1,837 at each of its five commits) 1,819 to 1,822, the two composed; `7c69673d78` STAPLE BUILD 1, U3, the mill on need (merge 15 of the fifth join, `efcb252b1e`) 1,822 to 1,821. Every move a signed unit's; RE-PINNED to 1,821 with its cause in the file's own chain (SIGNED BY THE CHAIR IN ADVANCE, the seating's order (iv)); 20 of 20. (b) `lint/presumedThings` ARM 1, three hits: merge 33's own, PLAIN DOSSIER 2 unit 3 (`c9a792ad1`), which wrote the site's verb "Forge" for "Generate" in `ServicesTab.jsx:134`, `organic/proving/ServicesBill.jsx:144` and `ViabilityTab.jsx:73`; the walker reads "Forge" as the thing `smith`; the register has no row for those files. The literals stand on the join at `a8a9a9eb4e58` (read 12:00 UTC). The cheapest cure is three rows in `presumedThings.widened.register.json` under the reason it already holds for this class (`after-base: site-verb-2026-12`, the same text hash's rows of `WizardEmptyState.jsx`, `RoadmapPage.jsx`, `PricingSample.jsx`): rows that let files off a guard, a kept STOP (COMMON point 16, kept (5)), not within the advance signing. SENT TO THE CHAIR at 12:50 UTC; RULED (A) by the chair's message after 12:56 UTC: the three rows banked under `after-base: site-verb-2026-12`, each with its literal's hash (`bffce3c33dfc5808` for the two services lines, `a84e75cc65a62eb7` for the viability line); the signing holds these three rows alone | (a) BUILT `d06405470a`; (b) BUILT | (b) this commit |
+
+SIGNED BY THE CHAIR (its message after 12:56 UTC, ruling (A)), JOIN CURES 10:
+
+| file | old | new | the chair's word |
+|---|---|---|---|
+| `tests/lint/presumedThings.widened.register.json` (arm1) | no row for `ServicesTab.jsx`, `organic/proving/ServicesBill.jsx`, `ViabilityTab.jsx` | one row each: `smith`, `after-base: site-verb-2026-12`, the literal, its hash | the site's verb the owner's word made "Forge" (N-105 point 6); these three rows alone |
 
 SIGNED BY THE CHAIR IN ADVANCE (the seating's order (iv)), JOIN CURES 10:
 
@@ -799,12 +805,29 @@ FOR THE JOINER, JOIN CURES 10:
 
 ## RESUME PLAN (JOIN CURES 10; a successor ON ANOTHER ACCOUNT starts here alone)
 
-1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
-   it. Read COMMON-NINETEENTH.md, the start file and the chair's entries newer than N-138 naming this seat or lane, then
-   JOIN CURES 9's RESUME PLAN and this section.
-2. BUILT: unit 1 (`6623446c7`), unit 2 (`eb76cd9cb`), unit 3 (a) (the institution table's pin). A STOP SENT on unit 3 (b).
-3. OPEN: (i) unit 3 (b), the three "Forge a settlement" hits of `presumedThings` ARM 1: build what the chair rules on the
-   STOP (read the record first); (ii) unit 4, only if the line allows: the merge of the join at its tip read by name (the
-   packets' rows as the start file words them; the edge guard by name; `tests/lint/appVoice.walker.test.js` by name, each
-   line it refuses listed, none re-worded), then the join's reds newer than merge 34 that no lane holds, each classed first.
-4. A scratch worktree for base runs stood outside the repository (removed at the close); the bisect scripts with it.
+1. Clone whole (unshallow: `git fetch --unshallow origin`), `npm ci`, check out `lane/join-cures-5-2026-12-14` at its
+   remote tip and check `git rev-parse HEAD` against it. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on
+   the chair's record (`lane/chair-2026-11-08`), your own start file there, the chair's entries in
+   `CHAIR-HANDOFF-NINETEENTH.md` newer than N-141 that name this seat or lane, then this section.
+2. BUILT by JOIN CURES 10: unit 1 `6623446c7` (the "Thorpe" case), unit 2 `eb76cd9cb` (the twin's order), unit 3 (a)
+   `d06405470a` (the institution table's pin), unit 3 (b) the commit that carries this plan (the three rows as ruled).
+   THE BASE'S FIGURES are JOIN CURES 9's; no gate was run whole here beyond the push hooks (each green at push).
+3. OPEN, FIRST: UNIT 4, THE MERGE OF THE JOIN, NOT BEGUN (the chair's word: begun only if it can be had whole; the owner's
+   line came first). Read `lane/fifth-join-2026-12-13` by name (it stood at `a8a9a9eb4e58` at 12:00 UTC; its merges 40 to 42
+   are named to FIFTH JOIN 9, merge 41 takes this lane at `7f8887f1f57b`); merge it at its tip, no rebase; the packets'
+   rows as the start file words them (where the merge meets the three rows the chair signed, the joined tree's rows
+   stand); THE EDGE GUARD `tests/architecture/engineCoreLazyEdge.test.js` by name; `tests/lint/appVoice.walker.test.js`
+   by name, each line it refuses listed, none re-worded; the push hook's three gates. A merge half made is never pushed.
+   Then the join's reds newer than merge 34 that no lane holds, each classed first (by the merge that brought it; a
+   bisect by the walk's own figure, as unit 3 (a) did, settles a figure's cause).
+4. NAMED FOR THE NEXT ACCOUNT, NOT BUILT (the chair's word after 12:56 UTC, point 4): (a) in
+   `src/components/organic/proving/powerView.js`, `rosterShownOf` (the roster) and `panelShownOf`'s fronts still sort by
+   the stored label (`institutionHouseLabel`) while the register prints through the door: the class unit 2 cured for the
+   houses behind a card; no guard row reds on them on this tree. (b) `scripts/mutation-coverage-manifest.json`'s entry
+   `names-rows-callers-scan-plant-executed-2026-12-14` plants `powerView.js`'s NAMED row of
+   `tests/domain/display/houseNameCallers.scan.test.js`; since unit 2 that file reads the door, so taking its row out no
+   longer reds the scan: the entry wants another planted row (the house names' rows' lane's).
+5. LEFT RED ON THIS TREE AND NOT THIS LANE'S: `powerRegisterProves` 2 (first-paint letter counts on four town births, the
+   base's); `houseNameCallers.scan` 1 (`src/domain/rumors/rumorWords.js`, merge 24's, another lane's);
+   `organicHousesTowns` 2 and `factLayers.walker` 1 (the base's, equal line for line); JOIN CURES 9's table otherwise.
+6. Scratch (base worktree, bisect scripts) stood outside the repository and is gone.
