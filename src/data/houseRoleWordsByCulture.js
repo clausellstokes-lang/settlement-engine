@@ -78,6 +78,7 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the impresario': 'the master of the hall',
     'the mayor': 'the first magistrate',
     'the postmaster': 'the relay keeper', // N-43 point 9 (c)
+    'the printer': 'the bookseller', // N-43 point 9 (b)
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),
@@ -113,6 +114,22 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the printer': 'the bookseller', // N-43 point 9 (b)
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
+  }),
+  norse: Object.freeze({
+    'the castellan': 'the keeper of the stronghold',
+    'the consortium speaker': 'the speaker of the guilds',
+    'the doge': 'the first citizen', // N-136 point 5 (b)
+    'the garrison commander': 'the warband leader',
+    'the hedge wizard': 'the seer',
+    'the impresario': 'the chief skald',
+    'the jeweller': 'the silversmith',
+    'the lanista': 'the school\'s master', // N-38 point 3 (c)
+    'the lord\'s appointee': 'the jarl\'s appointee',
+    'the mayor': 'the chieftain', // N-42 point 6 (c)
+    'the postmaster': 'the relay keeper', // N-43 point 9 (c)
+    'the speaker of the assembly': 'the lawspeaker', // N-42 point 6 (d)
+    'the wharfinger': 'the landing master',
+    'the workhouse master': 'the labour-house master', // N-38 point 3 (c)
   }),
   celtic: Object.freeze({
     'the castellan': 'the keeper of the hillfort',

@@ -380,7 +380,7 @@ export const SIX_RULED_BY = Object.freeze({
 
 /** The cultures whose NEW and RULED cells wait whole: built one culture a commit, the five first (START-NAMES-BUILD-2 step
  * 5 (b)), then the six in N-38 point 3 (d)'s order: Latin-, Greek-, Norse-, Celtic-, Germanic-, Slavic-inspired. */
-export const NOT_YET_BUILT = Object.freeze(['norse']);
+export const NOT_YET_BUILT = Object.freeze([]);
 
 const CREMATION = "the South Asian cremation rungs: the names' builder's step 6 (START-NAMES-ROWS-BUILD-1 point 5)";
 const WALKER_AFTER = "presumedThings.walker, ARM 1, after the walkers' amendment (N-31 point 6): its twin \"a permanent underground market\" names the thing market, which its house's stored name does not answer for the books";
@@ -479,6 +479,8 @@ export const WAITING = Object.freeze({
     'Vintner': 'N-23 point 2 (c): "Wine merchant" waits on its lines',
     'Village scribe': 'N-23 point 2 (c): "Rune carver" waits on its lines',
     'Almshouse': ALMS,
+    'Access to parish church': LEAF_PINS,
+    'Parish churches (10-30)': LEAF_PINS,
   }),
   celtic: Object.freeze({
     'Coaching inn': 'N-43 point 9 (a): "Crossroads hostel" waits on its lines (a line of coaches or of a relay of horses takes a twin or is withheld)',
@@ -665,6 +667,7 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Alehouse': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
     'Ale house': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
     'Coaching inn': /\bcoach\w*/i,
+    'Printing house': /^Books and broadsheets\.$/, // N-43 point 9 (b)
     'Public bathhouse': /\bbathhouses?\b/i,
     'Cartographer\'s workshop': /\bcartograph\w*/i,
     'Cartographer\'s guild': /\bcartograph\w*/i,
@@ -761,6 +764,48 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Workhouse': /\bworkhouses?\b/i,
     'Rookery': /\brook\w*\b/i,
     'Bardic college': /\bbard\w*/i,
+    'Gladiatorial school': /\b(gladiat\w*|lanista)\b/i,
+    'Colosseum/arena': /\b(gladiat\w*|colosseum)\b/i,
+  }),
+  norse: Object.freeze({
+    'Shepherd collective': /\bcollective\b/i,
+    'International trade center': /\b(international|trade cent\w*)\b/i,
+    'Docks/port facilities': /\b(docks?|wharf\w*|quays?)\b/i,
+    'Jeweller': /\bjewell?ers?\b/i,
+    'Access to parish church': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish church': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (2-5)': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (10-30)': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (50-100+)': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Graveyard': /\b(graveyard|consecrated|house of worship|resident priest)\b/i,
+    'Parish burial grounds': /\b(congregation|house of worship|sexton|parish)\b/i,
+    'Burial grounds and charnel house': /\b(charnel|ossuary|bones? stacked)\b/i,
+    'Druid Circle': /\bdruid\w*/i,
+    'Noble governor': /\b(ducal|fief)\b/i,
+    'Mayor and council': /\b(mayor\w*|council\w*|elected)\b/i,
+    'Guild consortium': /\bconsorti\w*/i,
+    'City-state government': /\b(city-state|doge)\b/i,
+    'Democratic assembly': /\b(democra\w*|voters?|ordinances?)\b/i,
+    'Royal seat': /\b(crown\w*|palace)\b/i,
+    'Advanced water infrastructure': /\b(aqueducts?|fountains?|infrastructure)\b/i,
+    'Town hall': /\b(administrative|bureau\w*|clerks?|town hall)\b/i,
+    'City hall': /\b(administrative|bureau\w*|clerks?|city hall|civic building)\b/i,
+    'Palace/government complex': /\b(government complex|ministr\w+|bureau\w*|palace)\b/i,
+    'Workhouse': /\bworkhouses?\b/i,
+    'Town walls': /\b(stone|masonry|towers?)\b/i,
+    'City walls and gates': /\b(stone|masonry|towers?)\b/i,
+    'Massive walls and fortifications': /\b(stone|masonry|towers?|walls?)\b/i,
+    'Barracks': /\b(barracks|garrisons?)\b/i,
+    'Garrison': /\b(garrisons?|barracks)\b/i,
+    'Multiple garrisons': /\b(garrisons?|barracks)\b/i,
+    'Citadel': /\b(citadel\w*|castle\w*)\b/i,
+    'Free company hall': /\bfree compan\w*/i,
+    'Traveling hedge wizard': /\b(wizard\w*|hedge)\b/i,
+    'Hedge wizard': /\b(wizard\w*|hedge)\b/i,
+    'Opera house': /\bopera\w*/i,
+    'Bardic college': /\bbard\w*/i,
+    'Brothel (red light district)': /\bred[- ]light\b/i,
+    'Red light district': /\bred[- ]light\b/i,
     'Gladiatorial school': /\b(gladiat\w*|lanista)\b/i,
     'Colosseum/arena': /\b(gladiat\w*|colosseum)\b/i,
   }),
@@ -864,6 +909,7 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the postmaster': 'the relay keeper', // N-43 point 9 (c)
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
+    'the printer': 'the bookseller', // N-43 point 9 (b)
   }),
   germanic: Object.freeze({
     'the caravanserai keeper': 'the merchants\' innkeeper',
@@ -896,6 +942,22 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the postmaster': 'the relay keeper',
     'the printer': 'the bookseller',
     'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
+  norse: Object.freeze({
+    'the castellan': 'the keeper of the stronghold',
+    'the consortium speaker': 'the speaker of the guilds',
+    'the doge': 'the first citizen',
+    'the garrison commander': 'the warband leader',
+    'the hedge wizard': 'the seer',
+    'the impresario': 'the chief skald',
+    'the jeweller': 'the silversmith',
+    'the lanista': 'the school\'s master',
+    'the lord\'s appointee': 'the jarl\'s appointee',
+    'the mayor': 'the chieftain',
+    'the postmaster': 'the relay keeper',
+    'the speaker of the assembly': 'the lawspeaker',
+    'the wharfinger': 'the landing master',
     'the workhouse master': 'the labour-house master',
   }),
   celtic: Object.freeze({
