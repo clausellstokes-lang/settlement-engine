@@ -41,7 +41,9 @@ of that tip, is merged.
 2. MADE: merge 35, the voices' lane at `344a6acd544c`; then FIFTH JOIN 7's last STATE commit `9af889f4a22d`, taken by a plain merge as the chair ruled; merge 36, the join's cures' lane at `1eab5248f7d0`.
 3. NEXT: NOTHING IS NAMED. Each lane the chair names by sha, in the order named, each measured by `git merge-tree` first.
    NOT NAMED until the chair says so: the cures' lane beyond `1eab5248f7d0` (JOIN CURES 9; at its close); the houses' names'
-   rows' lane beyond merge 34 and its second lane; the pairing's lane; the last plain seat's lane; the name forms' two
+   rows' lane beyond merge 34 (its builder closed at `74c59770ab3a130dd69d6e8453d39c73b01abdc2`, the rungs and the crisis
+   mark's cure, which merge together: NOT TAKEN until the chair, having read that close, names it; its message of 10:30 UTC)
+   and its second lane; the pairing's lane; the last plain seat's lane; the name forms' two
    lanes; the veil's lane; the frame's switch (only by an entry that says the owner gave his word). N-117 point 3 (b) and
    N-119 point 5 hold the members signed for the packet manifest's three rows, letter for letter.
    THE JOIN'S REDS AT THIS TIP, by the runs of merges 35 and 36 (none of the meeting): `tuningRegister.walker` 6, `voicePlan`
