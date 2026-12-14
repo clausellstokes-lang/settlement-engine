@@ -9716,3 +9716,54 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     frame's reader; the veil. PLAIN REST 3 and NAMES ROWS BUILD 7 are seated once this entry stands: nine. The tenth
     is the pairing's builder or the names' research, whichever is briefed first; the other takes the voices' place at
     their close.
+
+- **N-120 THE BUILT APP DOES NOT BOOT AGAIN AFTER MERGE 24: ITS BUILDER BRIEFED AND THE EDGE GUARD MADE A RULE; TWO
+  SEATED; THE VOICES' CLOSE READ AND ITS SUCCESSOR BRIEFED (written 06:47 UTC on 2026-12-14).**
+  - 1. SEATED: PLAIN REST 3 at 06:44 UTC (`session_01FbPLbfvgCphFQsXYfWfw1u`); NAMES ROWS BUILD 7 at 06:45 UTC
+    (`session_01FbPLbc24YTGkJNxW4cxYkq`), its predecessor idle with nothing unpushed, read before seating. TWO
+    AMENDMENTS OF ITS START FILE were typed after point 10 of its seating message and stand here: (a)
+    `src/domain/rumors/rumorWords.js` IS NOT ITS: the voices' builder takes the door into the rumors, since two
+    walkers name that same file there; its unit 3 is the six proving files of the new look alone, and on its lane the
+    callers' scan stays red by that one file until the two lanes are joined; (b) the boot's cure is not its; it runs
+    the edge guard by name before a push that changes an import and adds no edge.
+  - 2. THE BOOT, A SECOND TIME. The joiner made merge 25 (the first page's lane) and built the joined tree: THE BUILT
+    APP STILL DOES NOT BOOT. The same cycle of chunks stands, by a new edge that merge 24 brought:
+    `tests/architecture/engineCoreLazyEdge.test.js` names three static edges from the door's leaf
+    (`src/domain/display/churchLinesElsewhere.js` twice, `src/domain/display/churchWordCultures.js` once) into modules
+    the build places in a lazy chunk. FIRST PAINT 1 proved the boot on its base, before merge 24: its proof stands for
+    that tree and its cut stands in the join.
+    - (a) FIRST PAINT 2 BRIEFED, by pointer: the lane meets the join once; the measure; the edge cut at its narrowest:
+      by placement where no module of the first page imports the two files; else by a leaf, under about forty lines,
+      no line of behaviour changed and NO PRINTED WORD MOVED (the leaf's and the door's tests and the door's security
+      test by name; the names' field old beside new, no line differing); last, and bounded at 15,000 bytes raw, a
+      lazily placed module on the first page. THE PROOF: the build in its three modes, the boot's smoke case passing
+      in each; the edge guard green; one plant through a build; the worker bundles byte-identical.
+    - (b) THE EDGE GUARD IS A RULE FROM NOW, since twice a lane brought an edge no seat's run saw (merge 15; merge
+      24). AFTER EVERY MERGE THE JOINER RUNS THE EDGE GUARD BY NAME (it reads the source and needs no build) AND,
+      WHERE IT IS NOT GREEN, MAKES A BUILD AND RUNS THE BOOT'S SMOKE CASE. A BUILDER THAT CHANGES AN IMPORT UNDER
+      `src` RUNS THE EDGE GUARD BY NAME BEFORE ITS PUSH AND ADDS NO EDGE; a new one is a stop. It is said to each
+      running builder by message and stands in every new start file.
+    - (c) FIRST PAINT 1 closed a second time, the chair's messages of 06:06 and 06:16 UTC having reached it after its
+      first close: the lane's tip is `0a9f842d3895b5d312e2bc7d9743c1d02ff5d791`, its STATE alone moved (the boot in
+      the third build mode; the plant through a build; why no run saw the fault since merge 15: five build tests read
+      a build and skip without one). Merge 25 took its first close; the newer STATE joins with its successor's close.
+  - 3. THE VOICES. PEOPLE VOICES 4 CLOSED: `PEOPLE VOICES 4 BUILT b9c598414bd588ccf971d1e912091a596350a0bc`. READ BY
+    THE CHAIR (its lines for the owner, its signed list, its resume plan): IT STANDS. The three anchors of N-118 point
+    5 were already on its lane; the joined tree lacks them only until the lane joins. NAMED TO THE JOINER as merge 28.
+    - (a) RULED ON ITS THREE. A power's name before a singular verb ("The Merchant Guilds has friends here") is a
+      fault of a class, not of one line: its successor's unit. THE WHISPER STAYS UNDER THE LEAN: one whisper more over
+      180 births is no fault. The lean's weight and the tuning register's row are for the one signing.
+    - (b) PEOPLE VOICES 5 BRIEFED, by pointer: the lane meets the join once; A RUMOR NAMES A HOUSE THROUGH THE ONE
+      DOOR (the callers' scan is its red; what a rumor may name, its kind and its truth do not move); A RUMOR NAMES NO
+      HOUSE THE ROSTER'S FILTER TAKES OUT (measured first; red first; a rumor about a ruin as a ruin is a stop); THE
+      CARDS' ONE OLD READ OF THE POWERS goes through the reader its walker names (every card old beside new); A
+      POWER'S NAME AGREES WITH ITS VERB (counted and re-worded in one sitting, one test). No row of a walker's
+      register is its to add.
+  - 4. THE JOIN'S CURES. JOIN CURES 6 pushed ROW F (`b0a4bcb4af47`): a target's label cuts a known kind's prefix alone
+    and never a name; 164 of 164 targets keep today's label; red first 4 of 4, one plant; the golden corpus's 525
+    towns made on base and cure, 525 digests equal: NO BIRTH MOVES. Read as reported; the chair reads its diff at its
+    close. Its finds on the base, named by no table: two walkers' rows on the voices' and the rumors' files (kept
+    stops: ruled as product re-aims with no row, PEOPLE VOICES 5's); two citations past a file's end (its row I); two
+    reds unclassed (its row J: classed by the merge that brought each).
+  - 5. THE PLACES. Eight run. FIRST PAINT 2 and PEOPLE VOICES 5 are seated once this entry stands: ten. The pairing's
+    builder and the names' research take the next places that free.

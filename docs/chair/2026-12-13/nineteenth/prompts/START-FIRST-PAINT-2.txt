@@ -1,0 +1,92 @@
+FIRST PAINT 2: the start file (a BUILDER seat of the nineteenth chair, the successor on the first page's lane: after
+merge 24 the built app of the joined tree does not boot again, by a new edge the house names' lane brought; the lane
+meets the join once, the edge is cut at its narrowest, and THE BUILT APP BOOTS is proven on the joined tree in every
+build mode; written 06:45 UTC on 2026-12-14)
+
+You are FIRST PAINT 2, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the successor of FIRST PAINT 1 (CLOSED AT ITS LINE) and the one writer of
+`lane/first-paint-2026-12-14`, which stands at the commit your seating message names (read your lane by name first; if
+its tip is not that commit, that is a STOP). Deepen a shallow checkout first. Push only by the explicit refspec `git
+push origin HEAD:refs/heads/lane/first-paint-2026-12-14`, never forced, never with --no-verify, only from the
+repository's own checkout, and never an equal head. NO PULL REQUEST, EVER. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you, point 16 above all.
+
+BY POINTER. `prompts/START-FIRST-PAINT-1.txt` in this chair's folder on the record binds you word for word, with your
+name read for its, in these parts: its paragraph BY POINTER, with everything that paragraph takes from
+`prompts/START-JOIN-CURES-5.txt`; WHAT YOU READ FIRST, AND NO MORE (for JOIN CURES 5's STATE read your own lane's
+STATE, FIRST PAINT 1's, whole: its measure, its unit 3 with the three readings it measured, how it makes a build and
+runs the boot's smoke case, its RESUME PLAN); the NEVERs and the PROVE of its unit 3; NOT YOURS; THE OWNER'S LINE and
+YOUR LINE, with NO HELPERS. Its units are done. Your STATE is a new section at the head of
+`docs/chair/2026-12-13/nineteenth/first-paint/STATE.md`. Your close is `FIRST PAINT 2 BUILT <sha>`.
+
+WHAT THE JOINER REPORTED (06:39 UTC on 2026-12-14; yours to refute by a build, and a measure that refutes it is a STOP
+by one message). Merge 25 (your lane at FIRST PAINT 1's first close) is made on the joined tree, which holds merge 24
+(the house names' lane) under it. On the default build the boot's smoke case FAILS: a cycle of four chunks (the
+engine's core, `coherence-lazy`, `data-lazy`, and `fortune-merits` with them), 158 of 620 chunks initialised, the
+shell not mounted, the same error as before in `coherence-lazy`. `tests/architecture/engineCoreLazyEdge.test.js` names
+three edges, on both graphs: `src/domain/display/churchLinesElsewhere.js` into `src/domain/resolveCulture.js`;
+`src/domain/display/churchLinesElsewhere.js` into `src/domain/facts/factsOf.js`;
+`src/domain/display/churchWordCultures.js` into `src/domain/resolveCulture.js`; each imported module is placed in
+`coherence-lazy`. Both importing files are the house names' lane's, merged at 24. Also red there: the boot's smoke
+test 1, and `engineChunkLazy` 2 (`fortune-law` and `fortune-merits` inside the entry's closure).
+
+YOUR UNITS, in this order, each its own commit, each pushed when it stands.
+
+1. STEP 1, THE BASE, as the pointer words it, once: your first message, which asks nothing.
+
+2. THE LANE MEETS THE JOIN, ONE MERGE: `lane/fifth-join-2026-12-13` at the tip you read by name when you begin this
+   unit, in a commit of its own (it holds merge 24 and merge 25; later merges may stand above them: take the tip as it
+   stands, once). No conflict is expected: your lane changed `vite.config.js`, two files under `tests/build` and its
+   own STATE. One you cannot resolve with both sides standing is a STOP. THE PACKETS' ROWS: if the pre-commit hook
+   refuses the merge commit on a row of the packet manifest, the rows signed already are DOM-4's (N-117 point 3 (b))
+   and EM-R4's two (N-119 point 5): where the tip you merge does not hold a signed member, add it letter for letter
+   from the entry in your merge commit and name it in the commit's message; a row of any other packet is a STOP. THEN
+   THE MEASURE, written into STATE before any line moves: one build of the merged tree; the boot's smoke case; the
+   edge guard; every static edge from a chunk of the first page into a lazy chunk, by importing module and imported
+   module; for each of the two importing files, EVERY module that imports it and the chunk that module rides (is any
+   of them on the first page?); the first page's chunks by name with their bytes.
+
+3. THE CURE, at the narrowest edge, by the config's own conventions. THE GUARANTEE is FIRST PAINT 1's, whole: NO CHUNK
+   OF THE FIRST PAGE IMPORTS `coherence-lazy` OR `data-lazy` STATICALLY; THE FIRST PAGE'S CHUNKS ARE BY NAME THE ONES
+   IT HAD BEFORE MERGE 15; THE BUILT APP BOOTS. The readings, cheapest first; take the first that holds and say the
+   bytes of each you measured:
+(a) PLACEMENT: if no module of the first page imports the two files, they are placed with the modules they read, as
+   FIRST PAINT 1 placed `processorMatch.js`: no source line moves.
+(b) THE LEAF: if a module of the first page does import them, the one thing each takes from a lazily placed module (a
+   helper, a constant, a list) moves to a leaf that imports no table and nothing lazy, and both sides read the leaf;
+   or the caller hands the value in. Signed in advance under about forty lines moved in all, NO LINE OF BEHAVIOUR
+   CHANGED AND NO PRINTED WORD MOVED. These two files are the door's leaf: what they print is the house names' lanes'
+   ruled work. PROVE THAT NOTHING PRINTED MOVES: the leaf's test, the door's tests and
+   `tests/security/doorFormsWithheld.test.js` by name, green and equal in count; and the names' field over the towns
+   the house names' lane's STATE uses, old beside new: no line differs.
+(c) A LAZILY PLACED MODULE RIDES THE FIRST PAGE: the last reading. Measured first; if it puts more than 15,000 bytes
+   raw on the first page, or brings a table, it is a STOP with the figures.
+NEVER a dynamic import where a path reads at once. NEVER a budget, a ceiling or a pin raised or taken again. NEVER an
+excision without its pin. If the cure must move more than an import line or a leaf in a file of the house names' lane,
+that is a STOP: its builder runs beside you on its own lane.
+
+4. THE PROOF, on the merged tree: the build in its three modes (the default; `--mode e2e`; the remote engine's), the
+   boot's smoke case PASSING in each; the edge guard green; the tests under `tests/build` by name, each red classed
+   (yours; the supply's, already admitted; another's); ONE PLANT THROUGH A BUILD (the cut edge put back: the boot's
+   smoke case fails and the edge guard reddens; then the file's sum equal again); the worker bundles byte-identical,
+   base beside cure (no birth moves); the three gates equal; the one table of bytes by chunk: before merge 15, the
+   join's tip you merged, your tip.
+
+5. THE CLOSE: STATE whole; FOR THE JOINER (every file outside docs you changed); LISTED FOR THE JOIN'S ONE SIGNING;
+   SIGNED BY THE SEAT (N-96); NAMED, NOT BUILT; a RESUME PLAN from which a successor on another account goes on alone.
+   Say in your closing message, in one line each: that the built app boots, in which modes; which reading cured it;
+   the first page's bytes.
+
+THE CHAIR'S RULE SINCE MERGE 24 (N-120), for your STATE's FOR THE JOINER: after every merge the joiner runs the edge
+guard by name, and where it is not green makes a build and runs the boot's smoke case; a builder that changes an
+import under `src` runs the edge guard by name before its push.
+
+BESIDE YOU, none of it yours: the joiner; the join's cures' builder; the house names' rows' builder (its lane holds
+the two files; it is told not to change their imports without a word to the chair); the name forms' builder; the plain
+surface's builder; the voices' builder; the site's defects' builder; the veil's builder; a reader of the dossier's new
+frame. You write to none and message none but the chair.
+
+YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+comes first. NO HELPERS: you start no agent inside your session. Every time you write comes from `date -u`.
