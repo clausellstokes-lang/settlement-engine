@@ -196,7 +196,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
               Bring your campaign
             </h2>
             <p style={{ margin: `${SP.xs}px 0 0`, color: BODY, fontFamily: sans, fontSize: FS.sm, lineHeight: 1.45 }}>
-              Paste what your table already remembers. We propose a shape for each event; you confirm each one before it enters the chronicle. Nothing is written until you say so.
+              Nothing is written until you say so.
             </p>
           </div>
           <IconButton Icon={X} label="Close import" onClick={onClose} tone="ghost" size="sm" />
@@ -209,7 +209,6 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
                 Your campaign notes
               </span>
               <textarea aria-label="Your campaign notes" value={notes} onChange={e => setNotes(e.target.value)} rows={8}
-                placeholder={'One event per line works best. For example:\nThe famine struck Ashford in the third winter.\nThe party bought grain and saved the granary.\nThe steward was exposed as corrupt.'}
                 style={{ ...fieldStyle(mobile), minHeight: 160, fontFamily: serif_, fontSize: FS.sm, resize: 'vertical' }} />
               <div style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', alignItems: 'center' }}>
                 <Button variant="primary" size="sm" icon={<ScrollText size={12} />} onClick={readNotes} disabled={!notes.trim()}>
@@ -221,7 +220,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
                 <input ref={fileRef} type="file" accept=".txt,.md,text/plain,text/markdown" onChange={onFile}
                   style={{ position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }} aria-hidden="true" tabIndex={-1} />
                 <Button variant="ghost" size="sm" icon={<Plus size={12} />} onClick={startManual}>
-                  Or add events by hand
+                  Add events by hand
                 </Button>
               </div>
               <div style={{
@@ -233,7 +232,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
                 gap: SP.sm,
               }}>
                 <span style={{ color: INK, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 900 }}>
-                  Already have a SettlementForge export?
+                  SettlementForge export
                 </span>
                 <span style={{
                   color: MUTED,
@@ -300,7 +299,7 @@ export default function CampaignImportPanel({ campaign, settlements = [], onClos
           {step === 'done' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md, alignItems: 'flex-start' }}>
               <p style={{ margin: 0, color: INK, fontFamily: serif_, fontSize: FS.md, lineHeight: 1.5 }}>
-                {committed} event{committed === 1 ? '' : 's'} joined your chronicle. They now read as your table's own history, marked as authored at the table.
+                {committed} event{committed === 1 ? '' : 's'} joined your chronicle, marked as authored at the table.
               </p>
               <Button variant="primary" size="sm" onClick={onClose}>Done</Button>
             </div>

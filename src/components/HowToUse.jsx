@@ -467,6 +467,11 @@ function Reference() {
     ...DOSSIER_TAB_SECTIONS,
     { heading: 'In the Library', rows: [
       ['Campaigns',`With Cartographer, create named campaign folders in the ${LIBRARY} tab to group settlements together. Move settlements between campaigns using the arrow button. Export a whole campaign as PDF from its folder header.`],
+      // PLAIN REST 1 (ruling n): the matter of the instructions that left the Library's own surface (the filter
+      // chips' tooltips, the Canonize tooltip, the import panel's lead and placeholder) stands here instead.
+      ['Search and filters',`Search matches the names of settlements, NPCs and powers. Under Filters, Pending edits shows settlements edited since they were canonized, Has neighbours those linked to a neighbour, and In crisis those in a vulnerable or critical health band.`],
+      ['Canonize',`Canonize a draft from its More actions menu in the ${LIBRARY}. Canon locks its NPC and power names and starts its campaign timeline.`],
+      ['Import',`In a campaign folder's Books and export menu, Import reads notes you paste or upload, an event to a line, and proposes an event for each; you confirm each one before it joins the chronicle. It also compares settlements from an earlier SettlementForge export with the campaign, and you choose what happens to each one before anything is applied.`],
       // ABOUT-CURRENT A2 (2026-11-10): sharing with the table, in the share panel's own
       // sentences (ShareToGallery.jsx, its private-state note; the button label is
       // SettlementDetailActions.jsx's). tests/components/aboutCurrent.test.jsx pins each

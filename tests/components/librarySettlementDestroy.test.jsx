@@ -203,7 +203,7 @@ describe('the control drives the real confirm-gated action', () => {
     fireEvent.change(screen.getByLabelText(/^Type Ashford to confirm/), { target: { value: 'Ashford' } });
     fireEvent.click(screen.getByRole('button', { name: 'Record the destruction' }));
 
-    expect(screen.getByRole('alert').textContent).toMatch(/nothing about this settlement changed/i);
+    expect(screen.getByRole('alert').textContent).toBe('The destruction was not recorded.');
     expect(useStore.getState().savedSettlements[0].settlement.status).toBeUndefined();
   });
 });

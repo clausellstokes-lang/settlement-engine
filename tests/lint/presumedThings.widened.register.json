@@ -1349,20 +1349,6 @@
     "fe1ffd9e6115b12f"
    ]
   ],
-  "src/components/settlements/CampaignImportPanel.jsx": [
-   [
-    "granary",
-    "root",
-    "One event per line works best. For example:\nThe famine struck Ashford in the third winter.\nThe party bought grain and sa",
-    "da5a086b1afccc76"
-   ],
-   [
-    "famine",
-    "word",
-    "One event per line works best. For example:\nThe famine struck Ashford in the third winter.\nThe party bought grain and sa",
-    "da5a086b1afccc76"
-   ]
-  ],
   "src/components/settlements/DestroySettlementControl.jsx": [
    [
     "house: library",

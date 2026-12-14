@@ -550,7 +550,7 @@ export const en = Object.freeze({
     // mistyped it or whether the link they followed has rotted.
     pageNotFound: {
       rubric: 'No such page',
-      body:   'There is no page at {path}, so this is the Create page instead. The address may be mistyped, or the link may have gone stale.',
+      body:   'There is no page at {path}. The address may be mistyped, or the link may have gone stale.',
     },
   },
 

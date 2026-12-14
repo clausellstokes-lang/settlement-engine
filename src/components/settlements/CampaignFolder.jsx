@@ -41,8 +41,9 @@ const SR_ONLY = { position:'absolute', width:1, height:1, padding:0, margin:-1, 
 const HIDDEN_TH = { padding:0, border:0, height:0, lineHeight:0 };
 
 /** One row in the "Books and export" disclosure — a label over a one-line
- *  description, so each export door's purpose reads on the surface instead of in
- *  a code comment. A ghost menuitem Button (native focus + keyboard). */
+ *  description where the row has one (Import has none: its label is its word), so
+ *  each export door's purpose reads on the surface instead of in a code comment. A
+ *  ghost menuitem Button (native focus + keyboard). */
 function ExportItem({ Icon, label, desc, disabled, onClick, launch = false, ...rest }) {
   const mobile = useIsMobile();
   // `launch` (LaunchGatedExport, X-53): the row wears the launch skin, so its words take the
@@ -60,7 +61,7 @@ function ExportItem({ Icon, label, desc, disabled, onClick, launch = false, ...r
     >
       <span style={{ display:'flex', flexDirection:'column', minWidth:0 }}>
         <span style={{ fontSize:FS.sm, color:launch ? undefined : INK, fontWeight:600 }}>{label}</span>
-        <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:launch ? undefined : MUTED, fontWeight:400 }}>{desc}</span>
+        {desc && <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:launch ? undefined : MUTED, fontWeight:400 }}>{desc}</span>}
       </span>
     </Button>
   );
@@ -285,7 +286,6 @@ export function CampaignFolder({
                   <ExportItem
                     Icon={ScrollText}
                     label="Import"
-                    desc="bring an existing chronicle in"
                     disabled={false}
                     onClick={(e) => { e.stopPropagation(); setExportOpen(false); setImportOpen(true); }} />
                 </div>
@@ -349,7 +349,7 @@ export function CampaignFolder({
         <div style={{ padding:'6px 8px 8px' }}>
           {settlements.length === 0 ? (
             <div style={{ padding:'10px 8px', fontSize:chromeFontSize(FS.xs, mobile), color:MUTED, textAlign:'center', fontStyle:'italic' }}>
-              No settlements in this campaign yet. Use the arrow button to move settlements here.
+              No settlements in this campaign yet.
             </div>
           ) : (
           <div style={{ overflowX:'auto', maxWidth:PROSE_MAX }}>

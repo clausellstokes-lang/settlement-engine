@@ -129,7 +129,7 @@ function deletionRefusalText(reason) {
     return 'Wait for the campaign advance to finish before deleting this settlement.';
   }
   if (reason === 'settlement_deletion_in_flight') {
-    return 'Another deletion is still updating this campaign. Try again in a moment.';
+    return 'Another deletion is still updating this campaign. Try again when it finishes.';
   }
   return null;
 }

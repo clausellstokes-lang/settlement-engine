@@ -166,7 +166,7 @@ describe('CampaignImportPanel', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Preview exact changes/i }));
     expect(screen.getByText(/No changes have been written yet/i)).toBeTruthy();
-    expect(screen.getByText(/command adapter is not installed/i)).toBeTruthy();
+    expect(screen.getByText(/Applying a reconciliation is not available/i)).toBeTruthy();
     expect(screen.getByRole('button', { name: /Apply this reconciliation/i }).disabled)
       .toBe(true);
     expect(importTableEvents).not.toHaveBeenCalled();

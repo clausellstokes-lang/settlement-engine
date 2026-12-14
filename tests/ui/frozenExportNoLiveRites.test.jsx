@@ -190,8 +190,10 @@ describe('U5: the frozen export carries the DM\'s authored rites, and nothing li
       Object.assign(storeState, baseState(CUSTOM));
       const [settlementArg] = await mountFrozenCardAndExport(save);
       expect(settlementArg).toBe(save);
+      // PLAIN REST 1: the tooltip only repeated the button's label, so it went; the button
+      // carries no sentence at all now, and so none about the traditions.
       expect(screen.getByRole('button', { name: /Export PDF/i }).getAttribute('title'))
-        .toBe('Export this settlement as a PDF.');
+        .toBeNull();
     }
     // the fact that made the old clause false: a lit save's export prints none of the DM's rites
     expect(dmRitesChapterVisible({ variant: 'canon_dossier', lit: true, dmRites: CUSTOM.length })).toBe(false);

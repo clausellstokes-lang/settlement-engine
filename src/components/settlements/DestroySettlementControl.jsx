@@ -81,8 +81,7 @@ export default function DestroySettlementControl({ save, onCancel, onDestroyed }
     setRefusal(null);
     const result = destroySavedSettlement?.(save.id, cause.trim() || 'destroyed', { confirmName: typed });
     if (!result || result.ok === false) {
-      setRefusal(result?.userMessage
-        || 'The destruction was not recorded, so nothing about this settlement changed.');
+      setRefusal(result?.userMessage || 'The destruction was not recorded.');
       return;
     }
     onDestroyed?.();

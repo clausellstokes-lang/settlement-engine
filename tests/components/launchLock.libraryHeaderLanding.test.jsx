@@ -9,7 +9,8 @@
  *
  * The controls this file holds, each rendered in the state that shows it:
  *   1. SaveQuotaMeter's free-tier Upgrade (its anon Sign in sibling stays live);
- *   2. SettlementCard's "Free a slot or upgrade" recovery button on a frozen row;
+ *   2. SettlementCard's "Upgrade" recovery button on a frozen row (was "Free a slot or upgrade"
+ *      until PLAIN REST 1, ruling (b): at a limit, one action whose label says where it leads);
  *   3. SettlementCard's kebab-menu row "Run campaigns. Upgrade" (was "Advance time and run
  *      campaigns. Upgrade" until the owner took advancing out of the Library, 2026-11-10:
  *      "No longer does it advance time." The same row, re-keyed by its new words);
@@ -218,7 +219,7 @@ function renderCard(props) {
   return render(<table><tbody><SettlementCard {...cardProps} {...props} /></tbody></table>);
 }
 
-const FREE_A_SLOT = 'Free a slot or upgrade';
+const FREE_A_SLOT = 'Upgrade';
 
 /** Open the header's account plate and return its Upgrade row (still a `header button`). */
 async function headerUpgrade() {
@@ -252,7 +253,7 @@ describe('closed (the default build): every purchase control here is locked and 
     expect(onSignIn).toHaveBeenCalledTimes(1);
   });
 
-  test('SettlementCard: "Free a slot or upgrade" on a frozen row is disabled with the pill', () => {
+  test('SettlementCard: the recovery "Upgrade" on a frozen row is disabled with the pill', () => {
     const onNavigate = vi.fn();
     renderCard({ s: frozenSave, canReactivate: false, onReactivate: vi.fn(), onNavigate });
     const recovery = screen.getByText(FREE_A_SLOT, { selector: 'button' });
@@ -310,7 +311,7 @@ describe('open (VITE_PURCHASES_OPEN=true): every control behaves exactly as befo
     expect(onUpgrade).toHaveBeenCalledTimes(1);
   });
 
-  test('SettlementCard: "Free a slot or upgrade" is enabled, pill-free, and routes to pricing', () => {
+  test('SettlementCard: the recovery "Upgrade" is enabled, pill-free, and routes to pricing', () => {
     openPurchases();
     const onNavigate = vi.fn();
     renderCard({ s: frozenSave, canReactivate: false, onReactivate: vi.fn(), onNavigate });

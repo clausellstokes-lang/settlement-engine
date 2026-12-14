@@ -172,7 +172,7 @@ export default function StructuredCampaignReconciliation({
               nextReceipt = recovery.receipt;
               nextPhase = 'result';
             } else if (recovery.receipt) {
-              notice += ' The saved receipt belongs to an older membership plan, so it was not attached to this new review.';
+              notice += ' The saved receipt belongs to an older membership plan, so it was not attached.';
             }
           }
         }
@@ -376,8 +376,8 @@ export default function StructuredCampaignReconciliation({
               fontSize: proseFontSize(FS.xs, mobile),
               lineHeight: 1.5,
             }}>
-              Compare settlements from an earlier export with this campaign. The file is
-              reviewed locally first; nothing is created, replaced, or attached on upload.
+              The file is reviewed locally first; nothing is created, replaced, or attached
+              on upload.
             </p>
           </div>
           <Button
@@ -439,7 +439,7 @@ export default function StructuredCampaignReconciliation({
         <>
           <div role="status" style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
             {decisionSummary.total - decisionSummary.undecided} of {decisionSummary.total}
-            {' '}settlements decided. Every row needs an explicit choice.
+            {' '}settlements decided.
           </div>
           <ul style={{ margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: SP.sm }}>
             {session.proposals.map(proposal => (
@@ -458,14 +458,14 @@ export default function StructuredCampaignReconciliation({
           </ul>
           {session.proposals.length === 0 && (
             <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile) }}>
-              No readable settlement records were found in the selected source scope.
+              No readable settlement records were found.
             </p>
           )}
           {session.unsupported.length > 0 && (
             <details style={{ color: BODY, fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile) }}>
               <summary>
                 {session.unsupported.length} item
-                {session.unsupported.length === 1 ? '' : 's'} not applied by this pass
+                {session.unsupported.length === 1 ? '' : 's'} not applied
               </summary>
               <ul>
                 {session.unsupported.map(issue => (
@@ -499,7 +499,6 @@ export default function StructuredCampaignReconciliation({
               fontSize: proseFontSize(FS.xs, mobile),
               lineHeight: 1.5,
             }}>
-              This is a bounded plan from your structured choices, not a simulation.
               No changes have been written yet.
             </p>
           </div>
@@ -516,9 +515,8 @@ export default function StructuredCampaignReconciliation({
               lineHeight: 1.45,
             }}>
               {typeof executeDraft !== 'function'
-                ? 'Applying structured reconciliation is not available in this build because the command adapter is not installed.'
-                : 'Sign in to apply this owner-scoped reconciliation.'}
-              {' '}Your campaign has not changed.
+                ? 'Applying a reconciliation is not available.'
+                : 'Sign in to apply this reconciliation.'}
             </div>
           )}
           <Button
@@ -545,8 +543,7 @@ export default function StructuredCampaignReconciliation({
           </h3>
           <p style={{ margin: 0, color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xs, mobile) }}>
             {receipt.commandReceipts.filter(item => item.ok).length} of
-            {' '}{receipt.commandReceipts.length} command drafts completed. The receipt
-            retains every completed and pending draft for safe recovery.
+            {' '}{receipt.commandReceipts.length} changes completed.
           </p>
           {session && ownerId && (
             <p style={{ margin: 0, color: MUTED, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile) }}>
@@ -564,7 +561,7 @@ export default function StructuredCampaignReconciliation({
             }}>
               Durable journal: {journalSummary.applied} applied,
               {' '}{journalSummary.unresolved} unresolved,
-              {' '}{journalSummary.found} found for this recovered plan.
+              {' '}{journalSummary.found} found.
             </p>
           )}
           {journalSummary?.unavailable && (
