@@ -390,21 +390,16 @@ const LEAF_PINS = "the leaf's test, churchLinesElsewhere.test.js (not this lane'
 const WALKER_TEMPLE = "presumedThings.walker, ARM 1: its cell or its lines' twins name the thing temple, which its house's stored name does not answer for the books (NAMES ROWS BUILD 6)";
 const WALKER_DRUID = "presumedThings.walker, ARM 1: its measure's in-place word for the resident priest, \"the druid\", names the thing druid, which its house's stored name does not answer for the books (NAMES ROWS B 2)";
 const LINES = 'its lines: a line carries the word the new name leaves, and no ruled phrase makes it true (START-NAMES-BUILD-2 step 5 (b); twins proposed to the chair)';
+const WALKER_MUSICIAN = 'presumedThings.walker, ARM 1: the signed twin "Its musicians travel everywhere and hear everything." names the thing musician, which its house\'s stored name does not answer for the books: a STOP for that line, sent to the chair (NAMES ROWS B 3)';
+const LIFTING = 'T-3 point 3 (c): no line speaks of lifting or moving the dead; four lines of the house still do with the signed twins ("the dead are lifted", "who is lifted", "Lifting and ossuary", "Ground bought against lifting"): a STOP for those lines, sent to the chair (NAMES ROWS B 3)';
 
 /** A NEW or RULED cell that waits, by culture and stored name, with its reason. It prints as today.
  * @type {Readonly<Record<string, Readonly<Record<string, string>>>>} */
 export const WAITING = Object.freeze({
   east_asian: Object.freeze({
-    'Alehouse': LINES,
-    'Ale house': LINES,
-    'Market square': LINES,
-    'Multiple market squares': LINES,
-    'Coaching inn': LINES,
-    'Burial grounds and charnel house': LINES,
+    'Burial grounds and charnel house': LIFTING,
     'Black market bazaar': WALKER_AFTER,
-    'Bardic college': LINES,
-    'Gladiatorial school': LINES,
-    'Colosseum/arena': LINES,
+    'Bardic college': WALKER_MUSICIAN,
   }),
   south_asian: Object.freeze({
     'Alehouse': LINES,
@@ -552,6 +547,13 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Cemetery network': /^Burial\b/, // the cremation rungs, N-125 point 2
   }),
   east_asian: Object.freeze({
+    'Alehouse': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i, // the five's twins, T-3 point 3 (NAMES ROWS B 3)
+    'Ale house': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
+    'Market square': /\bsquares?\b/i,
+    'Multiple market squares': /\bsquares?\b/i,
+    'Coaching inn': /\bcoach\w*/i,
+    'Gladiatorial school': /\b(gladiat\w*|lanista)\b/i,
+    'Colosseum/arena': /\b(gladiat\w*|colosseum)\b/i,
     'Weekly market': /\bweek\w*/i,
     'International trade center': /\binternational\b/i,
     'Taverns (5-20)': /\btavern\w*/i,

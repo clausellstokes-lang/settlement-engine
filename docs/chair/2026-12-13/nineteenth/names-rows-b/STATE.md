@@ -564,3 +564,99 @@ half made. The earlier RESUME PLAN (at the close after the meeting) stands, with
 cured. Base figures: the 36 files 1216 of 1221, the 5 reds the base's own (the callers' scan by `rumorWords.js`;
 presumedThings ARM 1 2 hits, ARM 2 12; the edge guard's three edges from the leaf, two cases); the gates 167, 1113, 0 errors.
 What follows, in order: the five's twins, the goal's site, the plain column, the measure of the surfaces outside the tabs.
+
+# NAMES ROWS B 3: STATE (carried on from NAMES ROWS B 2 above; seated by the twentieth chair, T-3 point 2)
+
+Start file `docs/chair/2026-12-14/twentieth/prompts/START-NAMES-ROWS-B-3.txt` on the record at `ad1f535d405131dd` (its
+sha256 `ea41ac444c4086bc...142b2` matched). The order: the five's twins as T-3 point 3 signs them, one culture a commit;
+the goal's site; the plain column; the close.
+
+## STEP 1, THE BASE (16:50 to 17:00 UTC)
+
+The lane read by name at `43076bb4665e98f01866b104093dc7cab44731ad`, the checkout equal; deepened; `npm ci` exit 0; the
+three push gates exit 0 (167, 1113, 0 errors, 40 warnings). The base figures are B 2's last RESUME PLAN's (N-96 (d)).
+THE PROOF SET of this seat is 37 files by name (every `houseName*` test anywhere, the leaf's, `crisisMarkStoredName`,
+`bar3ServicesRows`, `displayEconCrisisMarks`, the edge guard, the three walkers `presumedThings`, `presumptionClasses`,
+`negativeAssertionAnchor`, `institutionProfile`, `institutionDescChurchTwins`, the door's guarantee
+`tests/security/doorFormsWithheld.test.js`). Its reds that are the base's own, none in a file of this lane: the callers'
+scan (`rumorWords.js`), presumedThings ARM 1 (2 hits: `rumorLines.js`, `saidLines.js`) and ARM 2 (12 hits, the mills),
+the edge guard (2 cases), and `negativeAssertionAnchor` (2 cases: test files of the rumors, voices and staples).
+
+## UNIT 2, THE FIVE'S TWINS
+
+HOW EACH CULTURE IS BUILT: the door's cell (`src/data/houseNamesByCulture.js`), the twins under each house's header
+(`src/data/houseNameLinesByCulture.js`, in both cases of the first letter), a face's role word where T-3 signs one
+(`src/data/houseRoleWordsByCulture.js`); in the test's data the row leaves `WAITING` and its old words join
+`LINE_OLD_WORDS`. Red first: the test's data at the previous src data reds the rows test; two plants (a twin out, a
+door cell out) red it; each taken out and the files' sha256 shown equal. The field: 192 births (the plan of B 1's RESUME
+PLAN point 2), rendered at `43076bb4665e` and after the culture, every view a multiset of lines, by culture. FOR THE OWNER:
+every changed line old beside new in `TWINS-BUILT.md` beside this file.
+
+THE STOPS, one line each, a STOP for those lines alone (the row waits, its reason in `WAITING`; sent to the chair):
+(a) THE GREAT BURIAL GROUNDS (East-Asian, Arabic, Mesoamerican, Steppe): T-3 point 3 (c) has no line speak of lifting or
+moving the dead, and four lines of the house still do with the signed twins: "so the dead are lifted once their term is
+up and ..." (two descriptions), "What a family endowed decides who is lifted and who is left.", the service "Lifting and
+ossuary" (its old word "ossuary" has no twin), and "Ground bought against lifting, held for as long as the endowment
+holds." (b) THE COLLEGE OF MUSIC (East-Asian, South-Asian, Arabic, Steppe): the signed twin "Its musicians travel
+everywhere and hear everything." names the thing musician, which `presumedThings.walker` ARM 1 refuses (no register row
+is added: a kept stop); the four cultures built before print "Its members travel everywhere and hear everything." The
+Mesoamerican-inspired "Its singers" passes the walker.
+
+### THE EAST-ASIAN-INSPIRED (17:00 to 17:37 UTC)
+
+Built: Wine house (Alehouse, Ale house), Market ward, Market wards, Relay inn, Martial school, Great arena. Waiting: the
+Great burial grounds (stop (a)), the College of music (stop (b)), the Black market quarter (the walker, as before).
+Red first at `43076bb4665e`'s src data: 2 of 699 red. Plants: a twin out ("public notices read in the square.") 1 red;
+a door cell out (Great arena) 1 red; both out, sha256 equal (`2561ff68ba4de408`, `07161858e39c3257`). THE FIELD, 505,812
+lines of the earlier render: the East-Asian-inspired 118 lines gone and 118 come in 7 of 12 towns, every one a built
+row's name or line (and the stored evening sentence that names the alehouse through the door); EVERY OTHER CULTURE 0.
+
+## SIGNED BY THE SEAT (NAMES ROWS B 3, N-96)
+
+- `src/data/houseNameLinesByCulture.js`, each Relay inn: the signed line "A house made for travellers on the relay road"
+  is written as a twin of the changed words alone (`by coach: fresh horses stabled` to `on the relay road: fresh horses
+  stabled`), since `presumptionClasses` reads a twin's own text and refuses "travellers" there (the stored line is let off
+  for it); the printed line is the signed one. As the Latin-inspired twin of the same line (`by carriage`).
+- the same file, each Great arena and the Great ballcourt: the twin of the service "Gladiatorial combat" stands under the
+  header `// Colosseum/arena; Arena`, since the house "Arena" holds the same service line (the twins' guard's rule; the
+  Norse- and Celtic-inspired precedent): in a town of the culture an Arena's service prints the same signed word.
+- `tests/domain/display/houseNameCells.data.js`: each built row's old words in `LINE_OLD_WORDS` are the built cultures'
+  own for the same house where one stands (the ale, the coach, the bard, the gladiator, the colosseum, the charnel house),
+  "squares?" as the South-Asian-inspired markets', and for the rows no culture built before: the Vintner "grapes, must,
+  presses"; the Cathedral "bishop, cathedral"; the Great cathedral "cathedral, prelate, great church".
+
+## NAMED, NOT BUILT (NAMES ROWS B 3, one line each, for the chair)
+
+- THE FACES of the built rows, which no signing words for these cultures: "the alewife" (Alehouse, Ale house), "the
+  coaching-inn keeper" (Relay inn), "the lanista" (the school), "the arena master" (the Great ballcourt). The cultures built
+  before print "the wine seller", "the relay-inn keeper" and "the school's master".
+- the East-Asian-inspired Market ward keeps "Central plaza for weekly markets and fairs." where its Five-day market
+  speaks of the five-day round.
+
+## FOR THE ONE WHO MERGES (NAMES ROWS B 3)
+
+Every file outside docs since `43076bb4665e`: `src/data/houseNamesByCulture.js`, `src/data/houseNameLinesByCulture.js`,
+`tests/domain/display/houseNameCells.data.js` (the East-Asian-inspired). No pin moved; no import under `src` changed; no
+security test's construction changed.
+
+## RESUME PLAN (NAMES ROWS B 3, current at every push; a successor on another account starts here alone)
+
+1. From the repository root on `lane/names-rows-b-2026-12-14`: deepen a shallow checkout; `npm ci`. Read
+   COMMON-TWENTIETH and START-NAMES-ROWS-B-3 on the record (`lane/chair-2026-11-08`), T-3 point 3 there, this STATE's B 3
+   sections, `TWINS-BUILT.md`, and every T entry newer than T-3 that names this seat or lane. Base figures: this seat's
+   last push (N-96 (d)).
+2. THE TOOLS (scratch, outside the repository, about fifteen minutes to rebuild): the 192-birth plan (B 1's RESUME PLAN
+   point 2); `sab-render.mjs` from a detached worktree of `43076bb4665e` (`node_modules` linked) and from the repository;
+   a compare of every view of every seed as a multiset of lines by culture; a twins' generator from T-3's table (the
+   culture's drink, market word, cleric, house, fighter word); a door-cell writer; the owner's list (each built row's
+   lines through `churchLineShown`, old tip against new).
+3. WHAT IS LEFT OF UNIT 2, one culture a commit, as the East-Asian-inspired above: the South-Asian- (Palm-wine house,
+   Bazaar, Bazaars, Relay inn, Palm-wine maker, Wrestling school, Great arena; the College of music waits, stop (b)), the
+   Arabic- (Date-wine house, Covered market(s), Relay inn, Great and Grand prayer hall, Town head and notables with the
+   face "the town head", School of arms, Great arena; waits: stops (a), (b)), the Mesoamerican- (Agave-wine house, Market
+   plaza(s), Agave-wine maker, House of song, Warriors' school, Great ballcourt; waits: stop (a), the Canoe yard on two lines
+   with no signed twin, the Porters' hall on two lines with beasts), the Steppe-inspired (Mare's-milk house, Relay inn,
+   Great and Grand sanctuary, Wrestling school, Great arena; waits: stops (a), (b), the Burial mounds' two rungs on one
+   line each with no signed twin).
+4. Then unit 3, the goal's site (NAMES BUILD 6's RESUME PLAN item 2 in `docs/chair/2026-12-13/nineteenth/names-build/STATE.md`),
+   and unit 4, the plain column (N-25 point 7; NAMES ROWS BUILD 2's RESUME PLAN item 4 in the first lane's STATE).
