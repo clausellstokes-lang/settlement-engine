@@ -2149,3 +2149,108 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     TEN RUN: TABS SWITCH A 1, B 1, C 1 and F 1; FIFTH JOIN 11; LOOK SUMMARY 1, LOOK CHROME 1, LOOK WORLD A 1 and LOOK
     SYSTEMS 1; FIRST SCREEN 2. THE NEXT PLACES: TABS SWITCH D 2 at the next close (TABS SWITCH B 1's); TABS SWITCH C 2
     at its builder's close; then the order of T-25 point 5.
+- **T-29 PEOPLE, THE THIRD OF THE SIX TABS, IS READ, SIGNED AND NAMED; ITS BUILDER CLOSED AND TABS SWITCH A 2 IS
+  BRIEFED FOR RESOURCES, THE LAST OF THE SIX TO BE BEGUN; TABS SWITCH D 2 SEATED; THE OVERVIEW READ, ITS TWO STOPS
+  SIGNED, SHOWN TO THE OWNER; MAGIC READ AND NAMED WITHOUT ITS PICTURES; THREE LOOK BUILDERS CLOSE AT THEIR LINES AND
+  THEIR SUCCESSORS ARE BRIEFED (written 23:31 UTC on 2026-12-14).**
+  - 1. PEOPLE. TABS SWITCH A 1 pushed the switch at `2a0529a51f1b79504f76b7ff728efd7b0f3924c1` (one commit) and closed
+    at its line at `e3b62bf38f9104a59539bcff48845a461a8b88fd` (its STATE upon it). Read by the chair, every changed
+    test line, against the join's old tip `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328`.
+    - (a) NO FILE UNDER `tests/security` CHANGED (the diff under the folder is empty). By the builder's account the
+      people's case there was cured in the tab, the old card's marker carried.
+    - (b) SIGNED, TWO CHANGED READINGS. `tests/components/voicesOnlyInTheSlot.test.jsx`: OLD every said text stands in
+      its slot and is signed; NEW every said text stands in its slot, and is signed except on a person's own card in
+      the People tab. THE GROUND is the owner's own earlier order that a person's own quote prints no byline (the
+      sixteenth chair's record of `lane/one-name-2026-12-06`, accepted as built; the eighteenth's E-40 point 3); the
+      builder cites another entry's number for it, and the ground is as said here. OWED TO THE CHECK ON THE JOINED
+      TREE: that a person's card prints no other person's words in that slot.
+      `tests/components/seatHolderOnThePage.test.jsx`: that a seat's holder stands "first of" its power is read from
+      the card's lead or from its Standing line, since a card says a thing once (E-70 point 7 (d)); the assertion
+      stands.
+    - (c) SIGNED, THE COMPARING ARMS of `tests/ui/peopleRollProves.test.jsx` left with the old tab (T-27 point 1 (b)):
+      the two blocks of the pattern's guard and, in its part (f), the old page's mount with its three comparisons. The
+      arms that read the tab alone stay. They are not in a commit of their own (the switch is one commit); the chair
+      read them in it.
+    - (d) FORM AND ROWS: heads in sentence case; a card opened by the kit's fold, with a control that it found one;
+      the lock's rows read by the kit's marks; the rows of `titleKeyDoor127`, `goalPrintSites` and `nameListColumns`
+      (five rows for the tab's list sites) move with the files; `lucideTotality`'s row of the old tab left, banked;
+      the twin's row of `sectionHelp` left; new `tests/ui/dossierTabsSwitchA.test.jsx` holds the mount on the three
+      faces.
+    - (e) THE FIRST PAINT: raw up by 24 bytes, both compressed figures down: signed by T-25 point 3. Four falls of the
+      device record on the People tab are listed for the one signing.
+    - (f) NAMED TO THE JOINER at `e3b62bf38f9104a59539bcff48845a461a8b88fd`, the third tab, ahead of any merge not
+      begun. A MEETING FOR IT: `tests/components/npcRowLockToggle.test.jsx` is changed by this lane and by the History
+      lane; this lane's reading governs the People rows.
+  - 2. TABS SWITCH A 1 CLOSED; TABS SWITCH A 2 BRIEFED; TABS SWITCH D 2 SEATED.
+    - (a) `prompts/START-TABS-SWITCH-A-2.txt`, security class, by pointer: THE SWITCH OF RESOURCES FIRST, then the
+      pictures of People and of Resources, then the security folder by name and the lint folder. Its predecessor's
+      RESUME PLAN puts People's pictures first; THE OWNER'S WORD IS THE SWITCH FIRST, and the start file governs.
+    - (b) RULED, THE "NEEDS" LINE OF A RESOURCE'S CARD. The predecessor names one possible difference of words: the
+      old card and the rebuilt ledger name a house through two different doors. NO WORD OF A TAB CHANGES AT ITS SWITCH
+      (T-19): measured first; where one word differs THE LEDGER TAKES THE DOOR THE OLD CARD USES, red first by a case
+      that holds the old words, listed old beside new; a difference on a players' page or a shared page is said by
+      message alone.
+    - (c) TABS SWITCH D 2 was seated at 23:23 UTC in the place TABS SWITCH A 1's close freed, on
+      `lane/switch-tabs-d-2026-12-14` at `c9c3b2e5f0ffad2abb3eacf9272eeb42badce0bd`, as T-28 point 1 briefs it. TABS
+      SWITCH A 2 is seated after this entry's push.
+  - 3. THE OVERVIEW. LOOK SUMMARY 1 pushed `lane/look-summary-2026-12-14` at
+    `a3ee09a3997914e5ad9ee19439f2e5ebdaa9a86d` (the rebuild `c4203669aa`; one case of the old layout out in a commit
+    of its own), with its pictures. Read by the chair, every changed test line.
+    - (a) UNDER THE SECURITY FOLDER, FIVE LINES, ONE IN EACH OF FIVE FILES, THE SAME LINE: the normaliser of generated
+      ids gains the newer form of such an id. THAT IS T-21 POINT 6 (b) (i) EXACTLY, and nothing else of those files
+      moves. The files: `campaignPartsReadThePage`, `cardFocusReadsThePage`, `dailyLifeReadsThePage`,
+      `openingPanelsReadThePage`, `sessionNoticesReadThePage`. The cause: the Overview now prints four heads, so the
+      list of sections stands on it with an id of its own.
+    - (b) SIGNED: the Overview's case of `dossierFlush` leaves (the old layout alone; new
+      `tests/ui/overviewLook.test.jsx` holds that no old box is drawn). `tests/pdf/foodWordEverySurface.test.jsx`, the
+      Overview's arm: OLD the word equals the band and its colour equals the band's colour; NEW the word equals the
+      band and no element of the row carries a colour of its own that could disagree. The row of
+      `noClampOnDossierText` leaves with the inline rule it excused; the sheet's rule is held by
+      `overviewIdentityRow`. The rest is form: the register's rows, the heads in sentence case, the fold.
+    - (c) STOP 1, THE CHART CENSUS, SIGNED AS PROPOSED, ON FOUR CONDITIONS. The Overview's two drawn proportions are
+      the kit's rating now, and the census's detector reads geometry alone; taking their rows out would let the file
+      off the guard. THE CENSUS READS THE KIT'S REGISTER ROW AS A DRAWN PROPORTION: (1) that form alone: an object
+      literal that hands a COMPUTED level beside its word; a literal level is no chart; (2) the guard's own
+      anti-vacuity arm gains both plants; (3) the two rows are re-keyed there, the reported one STAYS REPORTED,
+      nothing is re-classed as agreement and the frozen set does not move; (4) the lane's STATE says how many such
+      sites the widened detector finds beyond the two, and the form of a row. FOR EVERY BUILDER OF THE LOOK AND FOR
+      THE JOINER: a surface that draws a proportion through the kit's rating is censused in that form when it arrives;
+      A ROW IS NEVER TAKEN OUT TO GET GREEN.
+    - (d) STOP 2, THE CITATIONS, SIGNED: two set rows of the baseline, for this cause only. Two records of earlier
+      chairs cite lines past the rebuilt file's new end; a record is not rewritten, and its address was true of the
+      file as it stood.
+    - (e) SHOWN TO THE OWNER, the maker's pair and the players' pair at the desk's width, looked at by the chair
+      first, with two things named as his to strike: THE PAGE IS ABOUT TWICE AS LONG (each system a line of its own,
+      where five cards stood in a row), and THE COLOURS OF THE STATUS WORDS AND OF THE BARS HAVE LEFT (ink alone). The
+      builder's own list of marks is in its STATE: heads in sentence case; the register's labels with the owner's
+      colon; "GOVERNED BY:"; a conflict's grade as the clerk's word; the two glyph marks before a tension and before a
+      note left.
+    - (f) LOOK SUMMARY 1 cures the two stops and CLOSES at its line. The Overview is named to the joiner when the
+      cures are pushed and read. `prompts/START-LOOK-SUMMARY-2.txt` briefs its successor: Plot Hooks, then the rest of
+      its list.
+  - 4. MAGIC. LOOK SYSTEMS 1 pushed Magic at `63a5b851216d53e05f5ff7299c842fc7486d48d9`, WITHOUT ITS PICTURES: its two
+    picture servers died in the pause of T-27 point 3 and its container refused to start them again. A FAULT OF THE
+    CHAIR'S: a builder was paused in the middle of a surface for a place, and the pause cost that surface's pictures
+    and a builder's time. The builder worked around nothing, rightly. Read by the chair: no file under the security
+    folder; one re-aim of form (`bar3LabelWords2`: the look's colon after a facet's label); three walker rows move to
+    `magicView.js` with the reads they name, the reads unchanged; the mount's test gains Magic and a case that its
+    sections are heads the list reads. SIGNED, and named to the joiner at that tip. LOOK SYSTEMS 1 CLOSES at its line.
+    `prompts/START-LOOK-SYSTEMS-2.txt` briefs its successor: MAGIC'S PICTURES FIRST, then Defense. The owner is shown
+    Magic when its pictures exist.
+  - 5. HISTORY'S TIP MOVED, AND ITS BUILDER CLOSED. LOOK WORLD A 1 closed at
+    `6713ed029404df3b959cecb63dd13e4d5313d653`, one commit upon the tip T-26 point 5 names. Read by the chair: four
+    lint reds of its own rebuild cured, no file under the security folder: an event's sentence is handed under another
+    name, since a guard of house descriptions keys on the name (no read of a house's description is added or hidden:
+    the sentence is the event's own); a comment's two addresses reworded; the exact count of raw colours banked; one
+    dated row of a live queue re-addressed without a line. The joiner takes the lane at this tip. THE EXACT COUNT OF
+    RAW COLOURS is moved by every look lane (two lanes set the same figure by their own measures): IN THE JOINED TREE
+    THE JOINER'S OWN MEASURE IS THE FIGURE, set at each such merge and listed for the one signing. Daily Life,
+    Traditions and Relationships are not begun. `prompts/START-LOOK-WORLD-A-2.txt` briefs the successor; Daily Life
+    mounts a part that stands in a file of the old Economics tab's, which is the switch's and is not changed: the
+    block is drawn from the kit in the surface.
+  - 6. THE PLACES. Running at this entry: TABS SWITCH B 1 (Services' leftovers), C 1 (Economics, not pushed), D 2 and
+    F 1 (Power, not pushed); FIFTH JOIN 11 (at its base still, its first merge in hand); FIRST SCREEN 2 (the
+    bookmarks); LOOK CHROME 1 (the foot); LOOK SUMMARY 1 and LOOK SYSTEMS 1, each closing. TABS SWITCH A 2 takes the
+    tenth place after this push. THEN, EACH AS A PLACE FREES: TABS SWITCH C 2 the moment its builder closes (a tab of
+    the six goes ahead of any other successor); LOOK SYSTEMS 2; LOOK WORLD A 2; LOOK SUMMARY 2; then the builders T-21
+    briefs and has not seated.

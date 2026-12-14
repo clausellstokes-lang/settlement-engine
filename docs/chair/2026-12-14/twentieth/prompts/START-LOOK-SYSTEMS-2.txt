@@ -1,0 +1,40 @@
+LOOK SYSTEMS 2: the start file (a BUILDER of the twentieth chair, the successor on `lane/look-systems-2026-12-14`: the
+Outlook and Magic are rebuilt and pushed; you take MAGIC'S PICTURES for the owner, then rebuild DEFENSE; BY POINTER;
+written 23:31 UTC on 2026-12-14)
+
+You are LOOK SYSTEMS 2, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH EXISTS: `lane/look-systems-2026-12-14`. LOOK SYSTEMS 1 closed at its line and you are the
+lane's one writer now; you go on at its tip, which your seating message names. Deepen a shallow checkout first. Push
+only by the explicit refspec `git push origin HEAD:refs/heads/lane/look-systems-2026-12-14`, never forced, never with
+--no-verify, only from the repository's root. NO PULL REQUEST.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SYSTEMS-1.txt` on the record BINDS YOU WORD FOR WORD,
+with your seat's name read for its and your close line `LOOK SYSTEMS 2 BUILT <sha>` or `LOOK SYSTEMS 2 STOP <where>`
+for its; so does the common file of the new look that it names, WHOLE: it is your method. Read in this order:
+COMMON-TWENTIETH.md whole (points 8, 15 and 16 above all); `LOOK-ALL-COMMON.txt` whole; of the chair's file T-21
+points 1 to 3 and 6 (b), T-25 point 2, T-27 point 5 and T-29 points 3 and 4; that start file; this file; then your
+lane's `docs/chair/2026-12-14/twentieth/look-systems/STATE.md`, whose RESUME PLAN you take up as this file orders it.
+
+WHAT STANDS. The Outlook is pushed with its pictures, read by the chair and named to the joiner. Magic is rebuilt and
+pushed WITHOUT ITS PICTURES: your predecessor's two picture servers died in a pause and its container would not start
+them again. The chair reads Magic's changed test lines itself. NEITHER SURFACE IS YOURS TO CHANGE, but where a picture
+of yours shows a fault of Magic: that is a find, said in one message, then cured red first in a commit of its own.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE, short, your first message, which asks nothing: your lane's tip read by name and equal to your seating
+   message; `npm ci`; the three gates once; the two rebuilt surfaces' own tests by name. Do not end your turn there.
+2. MAGIC'S PICTURES, FIRST, FOR THE OWNER, who is shown them at once: Magic OLD (the join's old tip
+   `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328`, a second checkout of it) BESIDE NEW (your tip), one file a pair, old at
+   the left, the faces and widths the Outlook's pairs on your lane have (the maker's page and the players' page, at
+   1366 and at 390 wide), beside them under `docs/chair/2026-12-14/twentieth/look-systems/pictures/`, the lane's
+   `OLD-NEW.md` carried on, each pair named in a person's words, each LOOKED AT BY YOU before the push. PUSH THEM THE
+   MOMENT THEY ARE MADE and say the sha in one line.
+3. DEFENSE (`src/components/new/tabs/DefenseTab.jsx`), rebuilt in place as the common file words it, your
+   predecessor's measure of it taken as a start and checked, with its pictures, in a commit of its own; its message
+   carries the measure in a few lines, the reds by name, and every changed line under the security folder old beside
+   new. THE CHART CENSUS (T-29 point 3): where Defense draws a proportion through the kit's rating, the census's rows
+   for it follow the form that entry signs; a row is never taken out to get green.
+4. THE CLOSE, as the common file words it, your predecessor's STATE going on as yours.
+
+YOUR LINE is point 7 of your seating message: close whole at it, what is not built listed by name.

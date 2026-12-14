@@ -1,0 +1,66 @@
+TABS SWITCH A 2: the start file (a BUILDER of the twentieth chair, SECURITY CLASS, the successor on
+`lane/switch-tabs-a-2026-12-14`: People is switched, pushed, read by the chair and named to the joiner; you make THE
+SWITCH OF RESOURCES, the last of the six tabs to be begun, then THE PICTURES of both tabs for the owner; BY POINTER;
+written 23:31 UTC on 2026-12-14)
+
+You are TABS SWITCH A 2, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH EXISTS: `lane/switch-tabs-a-2026-12-14`. TABS SWITCH A 1 closed at its line and you are the
+lane's one writer now; you go on at its tip, which your seating message names. Deepen a shallow checkout first. Push
+only by the explicit refspec `git push origin HEAD:refs/heads/lane/switch-tabs-a-2026-12-14`, never forced, never with
+--no-verify, only from the repository's root. NO PULL REQUEST.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-A-1.txt` on the record BINDS YOU WORD FOR WORD,
+with your seat's name read for its, your close line `TABS SWITCH A 2 BUILT <sha>` or `TABS SWITCH A 2 STOP <where>`
+for its, and YOUR ONE TAB TO SWITCH, Resources, for its three (People is switched; Economics is another builder's, on
+a lane of its own): its paragraph THE GUARANTEE, its units as this file orders and shortens them, and its last
+paragraph. Read in this order: COMMON-TWENTIETH.md whole (points 8, 15 and 16 above all); of the chair's file T-19
+points 1 to 3, which govern wherever a start file differs, then T-21 point 6, T-25 points 2 and 3, T-27 point 1, T-28
+point 2 and T-29 points 1 and 2; that start file; this file; then your lane's
+`docs/chair/2026-12-14/twentieth/switch-tabs-a/STATE.md`, whose RESUME PLAN you take up AS THIS FILE ORDERS IT: where
+the two differ, this file governs.
+
+WHAT STANDS. People is switched (`2a0529a51f1b`); the chair read every changed test line against the join's old tip,
+signed its two changed readings and the leaving of its guard's comparing arms, and named the lane to the joiner (T-29
+point 1). THE PEOPLE SWITCH IS NOT YOURS TO CHANGE: a red that only a change of the switched People tab cures is ONE
+MESSAGE to the chair, and you go on with the units it does not hold.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE, short, your first message, which asks nothing: your lane's tip read by name and equal to your seating
+   message; `npm ci`; the three gates once; by name the Resources guards (`tests/ui/resourcesLedgerProves.test.jsx`,
+   `tests/ui/ledgerLinkForm.test.jsx`, `tests/ui/dossierTabsSwitchA.test.jsx`) and the test files that import the old
+   Resources tab's file, in batches. Do not end your turn there.
+2. THE SWITCH OF RESOURCES, FIRST OF ALL: THE OWNER IS WAITING ON THE SIXTH TAB. As the pointer's unit 2 words it and
+   as your predecessor's RESUME PLAN lays it out: red first by a Resources row of the mount's test on the three faces;
+   the rebuilt ledger takes the old tab's path and name; every named export of the old file that anything imports is
+   kept under its name at the old path, its code unchanged, and the search results' file keeps what it imports; the
+   view file moves beside the tab, its one helper imported from the economics' view file WHERE THAT FILE STANDS ON
+   YOUR LANE (the joiner brings the view files together); the comparing arms of the tab's own guard leave in a commit
+   of their own, listed for the chair's read (T-27 point 1 (b)), and the arms that read the tab alone stay. THE
+   "NEEDS" LINE, RULED: NO WORD OF A TAB CHANGES AT ITS SWITCH. Measure first whether, on any town of the tab's own
+   guard, on the look's two towns, or on one hand-built house whose shown name differs from its plain name, the ledger
+   names a house on that line in other words than the old card does, on each face. Where one word differs, THE LEDGER
+   NAMES THE HOUSE THROUGH THE DOOR THE OLD CARD USES, red first by a case that holds the old words, and the
+   difference is listed old beside new; a difference on a players' page or a shared page is said BY MESSAGE ALONE,
+   with no particular in any file. THE MOMENT THE SWITCH IS PUSHED AND YOUR LANE'S REDS ARE THE BASE'S ALONE: one line
+   to the chair with the sha, the reds by name, every changed line under the security folder old beside new, and the
+   first paint's three figures old and new (T-25 point 3: a raw rise of under a hundred bytes that comes of names
+   alone is signed where both compressed figures fall or stand; a rise of a compressed figure is a stop). THE TAB IS
+   NAMED TO THE JOINER THEN.
+3. THE PICTURES, FOR THE OWNER, of BOTH tabs, People first: OLD (the join's old tip
+   `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328`, a second checkout of it) BESIDE NEW (your tip), one file a pair, old at
+   the left: the maker's page and the players' page, at 1366 and at 390 wide, a person's card open on People, a chain
+   open on Resources; under `docs/chair/2026-12-14/twentieth/switch-tabs-a/pictures/` with `OLD-NEW.md` beside them,
+   each pair named in a person's words, each LOOKED AT BY YOU before the push: a picture that shows a fault is a find,
+   not a picture. Push People's pairs the moment they are made, with one line and the sha, then Resources'. This
+   shortens the pointer's unit 5: these faces and widths and no more.
+4. AFTER THEM, as the pointer's unit 4 words it, for your two tabs: the security folder BY NAME, every file, in
+   batches; the page's own tests by name; `tests/lint` whole against the titles red at the base. A red beyond the base
+   is classed by name: a move of form is re-aimed by you (in a security arm only under T-21 point 6 (b) and T-25 point
+   2, on their conditions, every changed line listed old beside new FOR THE CHAIR'S READ); a case of what a page shows
+   or withholds that is red and is not form is A STOP BY MESSAGE ALONE.
+5. THE CLOSE, as the pointer's unit 6 words it, your predecessor's STATE going on as yours.
+
+A HAZARD YOUR PREDECESSOR NAMES: stage every path whole before a commit; the pre-commit hook's backup drops the
+unstaged part of a file that is partly staged. YOUR LINE is point 7 of your seating message: close whole at it, what
+is not built listed by name.
