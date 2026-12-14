@@ -81,7 +81,7 @@
 import { nameHoldsRole } from '../people/nameHoldsRole.js'; // point 124c K10: a name that already holds its role
 import { rankRendezvous } from '../../kernel/proseHash.js';
 import { powerNameInProse } from '../display/governanceAccount.js';
-import { institutionHouseLabel } from '../display/institutionDisplayName.js';
+import { institutionHouseLabelShownIn } from '../display/institutionDisplayNameShown.js';
 import { houseSentenceName } from '../../data/houseSentenceName.js';
 import { powerVerb } from '../../data/people/powerSentenceName.js';
 import { factionArchetype, FACTION_ARCHETYPES } from '../factionArchetypes.js';
@@ -338,16 +338,18 @@ function wantedPower(rec, element, act, core) {
 
 /**
  * A house in a sentence, with its article: the house's prose form (data/houseSentenceName.js :: houseSentenceName over
- * its display label, institutionDisplayName.js :: institutionHouseLabel), so "Colosseum/arena" reads "the arena". The
+ * its display label as this town prints it, institutionDisplayNameShown.js :: institutionHouseLabelShownIn: the door's
+ * cell where the names' table holds one, else institutionDisplayName.js :: institutionHouseLabel; NAMES BUILD 3, unit 2),
+ * so "Colosseum/arena" reads "the arena". The
  * helper covers the slash labels; two strips it does not cover stay, each for its own reason:
  *   - a leading count word ("Multiple market squares", "Major monasteries (5-10)" → "Major monasteries"):
  *     institutionHouseLabel keeps it as the roster's label, and the frame's article reads "the multiple market squares";
  *   - a trailing qualifier in brackets that is not catalogue machinery ("Priest (resident)", "Resident smith
  *     (part-time)"): institutionHouseLabel strips only machinery brackets, and a bracket inside a sentence is a gloss.
- * @param {Rec} inst @returns {string}
+ * @param {Rec} inst @param {Rec} record the record the description is composed for @returns {string}
  */
-function houseInProse(inst) {
-  const label = houseSentenceName(institutionHouseLabel(inst)).replace(/^(multiple|major)\s+/i, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
+function houseInProse(inst, record) {
+  const label = houseSentenceName(institutionHouseLabelShownIn(inst, record)).replace(/^(multiple|major)\s+/i, '').replace(/\s*\([^)]*\)\s*$/, '').trim();
   if (!label) return '';
   const words = label.split(' ');
   const proper = words.length > 1 && words.every((w) => /^[A-Z]/.test(w));
@@ -367,7 +369,7 @@ function houseFor(rows, settlement, reader) {
   for (const row of rows || []) {
     for (const id of row.ids) {
       const inst = houses.find((i) => idOf(i) === id && !(reader && isHideableHouse(i)));
-      const prose = inst ? houseInProse(inst) : '';
+      const prose = inst ? houseInProse(inst, settlement) : '';
       if (inst && prose) return { inst, name: str(inst.name), row, prose };
     }
   }
@@ -376,7 +378,7 @@ function houseFor(rows, settlement, reader) {
 
 /**
  * The person who presides: the first card whose house is this one and which carries the house's title, as the card holds it.
- * @param {string} houseName @param {Rec} settlement @param {boolean} reader @returns {{ name: string, title: string }|null}
+ * @param {string} houseName @param {Rec} settlement @param {boolean} reader @returns {{ name: string, title: string, gender: unknown }|null}
  */
 function presiderOf(houseName, settlement, reader) {
   // THE READER NAMES NO PERSON. A card's tie to its house (`institution`) is a field the DM may hide card by card
@@ -386,7 +388,7 @@ function presiderOf(houseName, settlement, reader) {
   for (const card of listOf(settlement.npcs).map(recordOf)) {
     const house = recordOf(card.institution);
     if (str(house.key) !== houseName || !str(house.title) || !str(card.name)) continue;
-    return { name: str(card.name), title: str(card.role) && str(card.role) === str(card.title) ? str(card.title) : str(officeAsHeld(card, str(house.title))) }; // 127-40 N5: the FACE's place (the line printed `house.title`): her stored role where it is her title (M-1b's older forms), else the face through the door (127's pairs only; a DM's free title, another face's form: the face)
+    return { name: str(card.name), title: str(card.role) && str(card.role) === str(card.title) ? str(card.title) : str(officeAsHeld(card, str(house.title))), gender: card.gender }; // 127-40 N5: the FACE's place (the line printed `house.title`): her stored role where it is her title (M-1b's older forms), else the face through the door (127's pairs only; a DM's free title, another face's form: the face)
   }
   return null;
 }
@@ -437,7 +439,7 @@ function ownerFor(rec, settlement, reader) {
   if (kind === 'institution') {
     const inst = liveInstitutions(/** @type {Parameters<typeof liveInstitutions>[0]} */ (settlement)).map(recordOf).find((i) => str(i.name) === label);
     if (!inst || (reader && isHideableHouse(inst))) return null;
-    const prose = houseInProse(inst);
+    const prose = houseInProse(inst, settlement);
     return prose ? { prose, name: label, power: false } : null;
   }
   return null;
@@ -545,7 +547,7 @@ function compose(recIn, settlementIn, audience, taken) {
       // frame's ", {title}," clause is left out (every person frame holds it so: traditionDescriptionTable.js HOUSE_FRAMES)
       const holdsTitle = !!person && nameHoldsRole(person.name, person.title);
       s2 = drawTurn(HOUSE_FRAMES[key], seed, `${id}#house`, `house.${key}`, facts, (x) => fill(holdsTitle ? x.replace(', {title},', '') : x, {
-        house: house.prose, House: cap(house.prose), person: person ? person.name : '', title: person ? person.title : '',
+        house: house.prose, House: cap(house.prose), person: person ? person.name : '', title: person ? String(titleShownIn(person.title, settlement, person.gender)) : '', // SOUTH ASIAN BUILD 2, U1b (3): the role word in the culture's words
         power: power ? powerNameInProse(power) : '',
       }), taken, true, KEEPER_FRAMES_TOO[key]) ?? '';
       if (s2) {
@@ -634,3 +636,4 @@ function compose(recIn, settlementIn, audience, taken) {
   return { text: [s1, s2, s3].filter(Boolean).join(' '), named, parts };
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-40 N5): the one print door; at the end of the file, so no cited line moves
+import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the presider's title in a town of the five

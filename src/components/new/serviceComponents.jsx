@@ -4,7 +4,7 @@ import InstitutionLink from '../primitives/InstitutionLink.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
 
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; import { houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3)
 import { resourceDisplayName } from '../../domain/display/resourceDisplayName.js';
 // R2-CODE-B item 1: a row whose `institution` is a provenance word ("(smuggling)") names no house.
 import { SERVICE_PROVENANCE_SENTINELS } from '../../domain/institutionRename.js';
@@ -54,7 +54,8 @@ export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDep
   // key because it is a LOOKUP below — impaired/degraded/vulnerable sets and depReasons are
   // all keyed by the engine's spelling. `displayName` is the only one that reaches the page.
   const name  = typeof svc === 'string' ? svc : svc?.name || '';
-  const displayName = institutionDisplayName(name);
+  // NAMES BUILD 1, unit 2 (CN-4): the printed name reads the door, handed the settlement the row is handed.
+  const displayName = institutionDisplayNameShownIn(name, settlement);
   const desc  = typeof svc === 'object' ? (svc.desc || '') : '';
   // The row's provider, attributed as the record has it: RS-19 is kept in the RECORD (lane
   // REVIEW-INTAKE unit 2), so a row's institution is always the house that really offers it.
@@ -103,7 +104,7 @@ export function ServiceItem({ svc, accent='#6b5340', isCriminal=false, _tradeDep
             honest element for a line whose child may open a dialog. The two paragraphs above
             keep their `<p>`: their children are inline-only.
             @enforced-by tests/components/servicesInstitutionCardNesting.test.jsx */}
-        {provider&&<div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:isCriminal?'#7a4040':'#9c8068',margin:'1px 0 0',fontStyle:'italic'}}><InstitutionLink name={provider} settlement={settlement} audience={audience} /></div>}
+        {provider&&<div style={{fontSize:chromeFontSize(FS.xxs, mobile),color:isCriminal?'#7a4040':'#9c8068',margin:'1px 0 0',fontStyle:'italic'}}><InstitutionLink name={provider} settlement={settlement} audience={audience}>{houseNameShownIn(provider, settlement)}</InstitutionLink></div>}
         {(()=>{
           const r=serviceImpactReason(svc, { impaired, degraded, depReasons });
           if (!r) return null;

@@ -30,6 +30,7 @@ import { derivePowerStrata, KIND_CLAIM_LINES, powerDescShownOf } from '../../src
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { FactionRow } from '../../src/components/new/tabs/power/PowerStrata.jsx';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { churchWordsHeld } from '../../src/domain/display/churchWordCultures.js';
 
 afterEach(cleanup);
 
@@ -47,6 +48,12 @@ const MAGES = 'Mages govern, and their magic is their claim to rule.';
 const SENATE = 'A senate of senior mages governs; the stronger the mage, the louder the voice.';
 const MERCHANTS = 'Wealthy merchants hold exclusive power; political office is effectively purchased through commercial success.';
 const OUTPACED = 'The craft guilds are present but outpaced';
+/** SOUTH ASIAN BUILD 2, U1b (E-157 point 3, signed): in a town of the five cultures that are not European (one of the four
+ * here), the church power's description prints the culture's words, as U1's table prints them in that town
+ * (`churchLinesElsewhere.js`); the six keep the line as written. */
+const CULTURE_WORDS = Object.freeze([["Church holds substantial temporal power; tithes fund civic works and the clergy's opinion", 'The faith holds substantial temporal power; offerings fund civic works and its opinion']]);
+/** @param {any} t @param {unknown} desc */
+const asWrittenIn = (t, desc) => churchWordsHeld(t) ? String(desc || '') : CULTURE_WORDS.reduce((s, [stored, shown]) => s.replace(stored, shown), String(desc || ''));
 
 /** @param {any} t */
 const gov = (t) => t.powerStructure.factions.find((/** @type {any} */ f) => f.isGoverning);
@@ -99,7 +106,7 @@ describe('D-1: a one-kind governing line is withheld where the ruling three seat
 
   it('the record keeps its line; every other power\'s description is as written', () => {
     for (const t of Object.values(town)) {
-      for (const f of t.powerStructure.factions.filter((/** @type {any} */ x) => !x.isGoverning)) expect(powerDescShownOf(t, f, f.desc)).toBe(String(f.desc || ''));
+      for (const f of t.powerStructure.factions.filter((/** @type {any} */ x) => !x.isGoverning)) expect(powerDescShownOf(t, f, f.desc)).toBe(asWrittenIn(t, f.desc));
     }
     expect(gov(town.tarkhankol).desc.startsWith(MERCHANTS)).toBe(true);
   });
