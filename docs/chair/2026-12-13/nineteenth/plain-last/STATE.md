@@ -12,7 +12,7 @@ Seated 2026-12-14 by the twentieth chair (`session_01ACmDYYYmz4JBoaSY4q4gBe`). S
 | 2 | the checkbox's sentence on Share to Gallery | BUILT: the two wordings of the share note, the rest letter for letter; no test pinned the old words, so no pin was re-aimed |
 | 3 | the curation panel's labels | CLOSED, nothing built (the chair's T-2): the labels are in the veil's file `src/domain/display/galleryVeil.js`, given to the veil's builder; the chair's signed words are below |
 | 4 | the step "Share with your players"; the anchors walker's seven lines | BUILT: red first, one plant (below) |
-| 5 | the Delete on a frozen save, measured first | open |
+| 5 | the Delete on a frozen save, measured first | BUILT: measured and sent by message; no rule under `supabase` must change; red first, one plant (below) |
 | 6 | THE CLOSE | open |
 
 ### UNIT 3, RULED BY THE CHAIR (T-2), FOR THE OWNER'S LIST
@@ -22,6 +22,30 @@ The curation panel's section labels live in `CURATE_SECTIONS` of `src/domain/dis
 builder (SERVER-VEIL 33). The chair's signed words: "Engine housekeeping" reads "Checks and records"; "The generation
 receipt" reads "Generation receipt" (the Versions tab's own word, no bracket); "Structural issues", "Coherence notes",
 "First-survey warnings" and "Pending decrees" stand.
+
+### UNIT 5: THE DELETE ON A FROZEN SAVE (measured first, by message; behaviour: red first, one plant)
+
+- MEASURED, SENT TO THE CHAIR BY MESSAGE: the Library card of a plan-frozen save (`settlements/SettlementCard.jsx`)
+  swapped its whole action cluster for Reactivate and Export PDF, so it had no Delete; any other inactive save showed
+  Delete shut (`!active`). The delete road (`libraryDeleteHandlers.js`, the batch persist, the RPC
+  `mutate_settlement_batch`) holds no frozen check on the client. THE HOSTED SIDE, READ ONLY: migration 179
+  (`179_owner_confirmed_privacy_deletes.sql`) already lets an active owner erase any retained row (its delete policy
+  has no `access_state` term; its batch delete is "valid for active, inactive_plan, and pending_delete rows"); the 059
+  trigger asks the account's status alone. NO RULE UNDER `supabase` MUST CHANGE: built, by the chair's ruling in
+  advance. Nothing written under `supabase`.
+- BUILT: the card's Delete is one control (`deleteControl`), shown in the frozen branch beside Reactivate and Export
+  PDF, open where the save is active or plan-frozen (`canDelete`), with the same one confirming question ("Delete
+  "<name>"?", "Yes, delete permanently"). Nothing else of a frozen save changes: it still does not open, select or
+  edit, and Reactivate and Export stay. An active save's Delete is unchanged; a save inactive for another reason keeps
+  its Delete shut.
+- RED FIRST: `libraryRowDateAndDelete` gains the case "a frozen save has the same Delete, with its one confirming
+  question, and keeps Reactivate and Export", red on the base, green after. ONE PLANT: `canDelete` back to `active`
+  alone reds it; taken out, the file's sha256 equal (`12bb8c01...0ec22`).
+- HOLDERS BY NAME (24 files: every test naming the card, the guard, the anchors walker): 3 red, NONE MINE:
+  `deepCraftKillList` 2 (borderRadius, boxShadow ceilings), red the same at `8bc00aa75` in a scratch worktree outside
+  the tree; the anchors walker's one residue `simulationDrawerPresentation` 2 (another lane's). Lint of the two files 0.
+- NAMED, NOT CHANGED (nothing else of a frozen save changes): the frozen row's state line "Frozen until <date>.
+  Reactivate or export." does not name Delete; the chair's to word, if at all.
 
 ### UNIT 4: THE STEP "Share with your players" (behaviour: red first, one plant)
 

@@ -262,6 +262,24 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
   // exists only in select mode: [tally?] settlement · tier · phase · standing · actions.
   const colCount = (selectMode ? 1 : 0) + (mobile ? 2 : 4) + 1;
 
+  // Destructive: quiet, separated by a scale-based gap. Named by its WORD (site defects B, section G, measured
+  // 2026-12-06: a bin drawn alone, its word only in the aria-label; no icon stands alone), in the danger ink the menu's
+  // "Record its destruction" wears. A FROZEN SAVE HAS IT TOO (the owner's order of 2026-12-14, N-145 point 7): the
+  // same control and its one confirming question; the hosted side lets its owner erase it (migration 179).
+  const canDelete = active || planInactive;
+  const deleteControl = (
+    <span style={{ marginLeft:SP.sm, display:'inline-flex', flexShrink:0 }}>
+      <Button variant="ghost" size="sm"
+        aria-label={`Delete ${s.name}`}
+        aria-pressed={deleteId === s.id}
+        disabled={!canDelete || mutationBlocks.deletion}
+        onClick={() => canDelete && setDeleteId(deleteId === s.id ? null : s.id)}
+        style={{ color:swatch.danger }}>
+        Delete
+      </Button>
+    </span>
+  );
+
   return (
     <>
       {/* Mouse-only convenience: keyboard/SR users open via the explicit "Open"
@@ -520,6 +538,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   {exportBusy ? 'Exporting…' : 'Export PDF'}
                 </Button>
               </LaunchGatedExport>
+              {deleteControl}
             </>
           ) : (
             <>
@@ -645,20 +664,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 </div>
               )}
 
-              {/* Destructive: quiet, separated by a scale-based gap. Named by its WORD
-                  (site defects B, section G, measured 2026-12-06: a bin drawn alone, its
-                  word only in the aria-label; no icon stands alone), in the danger ink the
-                  menu's "Record its destruction" wears. */}
-              <span style={{ marginLeft:SP.sm, display:'inline-flex', flexShrink:0 }}>
-                <Button variant="ghost" size="sm"
-                  aria-label={`Delete ${s.name}`}
-                  aria-pressed={deleteId === s.id}
-                  disabled={!active || mutationBlocks.deletion}
-                  onClick={() => active && setDeleteId(deleteId === s.id ? null : s.id)}
-                  style={{ color:swatch.danger }}>
-                  Delete
-                </Button>
-              </span>
+              {deleteControl}
             </>
           )}
           </div>

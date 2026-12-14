@@ -18,6 +18,12 @@ The two wordings follow the share note beside it (the chair's N-142 point 3); th
 |---|---|---|
 | a new step, second, shown only to a signed-in person whose settlement is saved and not frozen | (none) | Share with your players (the label is the action: it opens the settlement's own page in the Library) |
 
+### The Library: a frozen save
+
+| where | old | new |
+|---|---|---|
+| the row of a save frozen by its plan, beside Reactivate and Export PDF | (no Delete) | Delete, with its one confirming question, as every other save has it |
+
 ### The curation panel (ruled by the chair; built on the veil's lane, not here)
 
 | where | old | new |
