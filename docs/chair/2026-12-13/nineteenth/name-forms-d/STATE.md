@@ -57,7 +57,19 @@ NAMED, NOT BUILT (for the chair at the close): (a) THE RESEARCH'S SEVEN SECOND P
 ONE RELIGIOUS NAME: the record gives no list; recall proposes only famous monks' whole names, which the guard of N-34 point 3
 (d) keeps from being drawn alone. Its pool is not in this push.
 
-## UNIT 2, THE SOUTH-ASIAN-INSPIRED ROW, ITS SECOND PUSH: THE ROW WIRED INTO THE MAKER
+## THE CHAIR'S WORD SINCE SEATING: N-142 POINT 4 (written 12:48 UTC), AND THE WIRING TAKEN OUT
+
+N-142 point 4 (b) and (c): for the five beyond the six THE CHAIR RULES THE ROWS AND THE OWNER IS SHOWN THEM BEFORE A BUILDER
+WIRES THEM; the second push waits for the chair's word; this seat "goes on to the Mesoamerican-inspired row's first push; it
+wires nothing". Ruled there too: the seven royal houses stay out; the cloistered's religious name is named, not built; "wife
+of" is not built; "of" keeps the shared reader's one reading. THE SEAT READ THE RECORD LAST AT ABOUT 12:37 UTC AND PUSHED THE
+WIRING AT 13:10 (`7a6c61542`; its message to the chair said 13:12, the clock not read: corrected here by name) WITHOUT READING IT AGAIN BEFORE THAT UNIT: a breach of COMMON point 12, told to the chair. THE
+CURE: one revert commit takes the wiring out of the code. The four files outside docs are again byte for byte as at
+`10888ade24fd` (each sha256 compared); the guard 9 of 9; no birth moves at the tip. UNIT 2 BELOW STANDS IN THE LANE'S HISTORY
+AT `7a6c61542`, BUILT AND MEASURED, for the seat that wires the row once the chair has ruled it: `git revert` of the revert
+commit restores it whole, its ten moved reds with it.
+
+## UNIT 2, THE SOUTH-ASIAN-INSPIRED ROW, ITS SECOND PUSH: THE ROW WIRED INTO THE MAKER (AT `7a6c61542`, TAKEN OUT BY THE REVERT; KEPT FOR THE RECORD)
 
 - `nameFormRows.js`: THE ROW `south_asian` (forms `father`, `trade`, `from`, `house`, `alone`) and one import line. Weights as
   NAME FORMS MEASURE 3 tables them: the noble and the ruler `house` (SA5) all; the lord's servants `father` 70, `from` 30; the
@@ -164,13 +176,12 @@ kind), none cured in this push:
 
 - FILES OUTSIDE DOCS: `src/data/people/nameFormPoolsSouthAsian.js` (new, this lane's alone);
   `tests/generators/people/nameRowsSouthAsian.test.js` (new, this lane's alone).
-- FILES OUTSIDE DOCS AT THE SECOND PUSH: `src/data/people/nameFormRows.js`, `src/data/people/nameForms.js`,
-  `src/generators/people/nameMaker.js` (shared); the two new files above (this lane's alone).
-- HUNKS IN FILES THE LANES SHARE, each in the Latin-inspired row's form: `nameFormRows.js`: one import line after the Latin
-  import; the block `SOUTH_ASIAN_HIGH` and `SOUTH_ASIAN` before "THE ROWS, BY CULTURE"; `south_asian: SOUTH_ASIAN` added to
-  `NAME_FORM_ROWS`. `nameForms.js`: the block `south_asian` before `greek`. `nameMaker.js`: one line after the Latin branch's
-  line in `makeName` (`if (row.pools.devi) return plainName(...)`); the function `plainName` before `townNamesOf`.
-- PINS BOTH LANES MAY MOVE: none moved. The ten new reds above rest on this culture's towns alone.
+- AT THIS TIP NO FILE THE LANES SHARE IS CHANGED: the wiring was taken out (above). WHEN IT IS RESTORED, its hunks, each in the
+  Latin-inspired row's form: `nameFormRows.js`: one import line after the Latin import; the block `SOUTH_ASIAN_HIGH` and
+  `SOUTH_ASIAN` before "THE ROWS, BY CULTURE"; `south_asian: SOUTH_ASIAN` added to `NAME_FORM_ROWS`. `nameForms.js`: the block
+  `south_asian` before `greek`. `nameMaker.js`: one line after the Latin branch's line in `makeName`; the function `plainName`
+  before `townNamesOf`.
+- PINS BOTH LANES MAY MOVE: none at this tip.
 - NAMED, NOT BUILT: the noble house's seat reads as no family (the shared "of" is a place); a culture's own reading of "of"
   needs a reader that knows the culture, which the one reader of the string does not.
 
@@ -179,17 +190,17 @@ kind), none cured in this push:
 Read COMMON, the start file D-1 and what it names, this STATE, and every entry of the record newer than N-140 that names this
 seat or lane. Scratch is lost: `npm ci`; run tests by name through `sh scripts/gate-tail.sh`.
 1. UNIT 1, THE SOUTH-ASIAN-INSPIRED ROW'S FIRST PUSH (the pools as data with their guard), IS BUILT AND PUSHED; no birth moves.
-   UNIT 2, THE ROW WIRED (the second push), IS BUILT AND PUSHED. ITS TEN MOVED REDS (the table above) ARE THE NEXT WORK, one
-   commit a kind: the two name pins of a KEEP line (`faceHonorificsHolder` KT1, `bar2People2Trade` r2r-hamlet-33) and the
-   council's seats (`councilSeatsOfTheKind` D-4 (b)), each the same card by id, signed under N-96 (a) if the line is otherwise
-   unchanged; the premises of V dp-village-99 in `personRenameHeldForms` and `personRenameReachesSentences` re-picked by each
-   file's own rule (as N-137 point 3 ruled `savedBeforeNorseM98`), or held for the chair with their lines. Run the six files by
-   name at the tree and at `10888ade24fd` first. The probe of births: a scratch vitest config (`mergeConfig` of the tree's
-   `vite.config.js` by path; `test.dir` the probe's folder; `setupFiles: []`) whose probe imports the tree by a root path and
-   writes `nfd1-<culture>-<size>-<i>` births to a file.
-2. THEN THE MESOAMERICAN-INSPIRED ROW (the Nahua), in two pushes the same way: N-19 point 8 (c) and (e), N-34 point 3 (d),
-   NAME FORMS MEASURE 3's Mesoamerican section, NAMES CHECK B's Nahua list (`lane/names-check-b-2026-12-14`); one block a town,
-   read from what the town stores (N-19 point 8 (c): if nothing stored can carry it, a STOP before building). The Maya are not
-   built (N-125 point 1 (d)).
-3. FOR THE CHAIR AT THE CLOSE: the named-not-built of unit 1 (the seven royal houses; SA6) and of unit 2 ("wife of"; the seat no
-   family). NOT THIS LANE'S: every other culture's row.
+   THE WIRING (`7a6c61542`) IS BUILT AND MEASURED BUT TAKEN OUT BY A REVERT, as N-142 point 4 (b) and (c) rule: IT WAITS FOR
+   THE CHAIR'S WORD ON THE ROWS AND FOR THE OWNER TO BE SHOWN THEM. Once the chair rules, the wiring seat restores it by
+   `git revert` of the revert commit, re-runs the guard, the edge guard and the probe of births, and cures its ten moved reds
+   (the table above), one commit a kind. The probe: a scratch vitest config (`mergeConfig` of the tree's `vite.config.js` by
+   path; `test.dir` the probe's folder; `setupFiles: []`) whose probe imports the tree by a root path and writes
+   `nfd1-<culture>-<size>-<i>` births to a file. THE RECORD IS READ BEFORE EACH UNIT (COMMON point 12).
+2. NEXT ON THIS LANE: THE MESOAMERICAN-INSPIRED ROW'S FIRST PUSH ALONE (its lists as data with their guard; no birth moved;
+   nothing reads the file), as N-142 point 4 (b) releases it: the builder authors the lists itself, each row with its plain
+   meaning and its ground from its own search in the same sitting, checked against N-20 point 3 (d)'s kinds; a row the search
+   does not admit leaves and is listed; N-8 point 4 (e) holds. Read: N-19 point 8 (c) and (e), N-34 point 3 (d), NAME FORMS
+   MEASURE 3's Mesoamerican section, NAMES CHECK B's Nahua list (`lane/names-check-b-2026-12-14`), the peoples' count's
+   Mesoamerican rows. The Maya are not built (N-125 point 1 (d)). It wires nothing.
+3. FOR THE CHAIR: the rows of unit 1 to be read and ruled; the named-not-built (the seven royal houses and SA6, ruled in N-142;
+   "wife of" and the seat read as no family). NOT THIS LANE'S: every other culture's row.
