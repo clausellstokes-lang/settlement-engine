@@ -12,6 +12,8 @@ import { getTierDisplayName } from '../../config/pricing.js';
 import Button from '../primitives/Button.jsx';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
+import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
 // ── Premium upsell card (shown to free / anon users in the Custom tab) ─────
 export function CustomContentUpsell({ existingCount, isAnon }) {
@@ -20,6 +22,11 @@ export function CustomContentUpsell({ existingCount, isAnon }) {
   // Purchases stay closed until launch (lib/launchGate.js): the upgrade CTA is
   // disabled and wears the Available at launch pill.
   const purchasesAreOpen = purchasesOpen();
+  // ONE DOOR, ONE MARK (the chair's N-136 point 2 (c)): while the custom content door is
+  // shut (lib/underDevelopment.js) the card wears the door's own two words beside its name
+  // and no launch pill, whatever the launch's gate says.
+  const doorShut = doorClosed(DOOR.CUSTOM_CONTENT);
+  const launchPill = !purchasesAreOpen && !doorShut;
   return (
     <div style={{
       padding: '24px 20px', textAlign: 'center',
@@ -36,6 +43,7 @@ export function CustomContentUpsell({ existingCount, isAnon }) {
         fontSize: FS['18'], fontWeight: 700, fontFamily: serif_, color: INK, marginBottom: 4,
       }}>
         Custom Compendium (Cartographer)
+        <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />
       </div>
       <div style={{
         fontSize: FS.md, color: SEC, lineHeight: 1.55, marginBottom: 16,
@@ -76,13 +84,13 @@ export function CustomContentUpsell({ existingCount, isAnon }) {
             onClick={() => navigate('pricing')}
           >
             See {getTierDisplayName('premium')}
-            {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
+            {launchPill && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
           </Button>
         </div>
       ) : (
         <Button variant="ai" size="lg" disabled={!purchasesAreOpen} style={purchasesAreOpen ? undefined : { flexWrap: 'wrap' }} onClick={() => setPurchaseModalOpen(true)}>
           Upgrade to Premium
-          {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
+          {launchPill && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
         </Button>
       )}
     </div>

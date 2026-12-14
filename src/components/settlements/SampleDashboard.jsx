@@ -1,18 +1,8 @@
-import { useState } from 'react';
-import { X } from 'lucide-react';
-import { MUTED, SECOND, BORDER, sans, FS, SP } from '../theme.js';
+import { MUTED, SECOND, BORDER, sans, FS } from '../theme.js';
 import { SAMPLE_SETTLEMENTS } from '../../data/sampleSettlements.js';
 import { SampleCard } from './SampleCard.jsx';
-import SurveyorNote from '../guidance/SurveyorNote.jsx';
-import Button from '../primitives/Button.jsx';
-import { isGuidanceDismissed, markGuidanceDismissed } from '../../lib/guidance.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
-
-// content-immersion-r2-3: the registered library_empty_invitation whisper — its
-// dismissal now rides the unified sf:guidance store (a mount-site concern per
-// SurveyorNote's contract), so a keeper who hides it stays un-nagged.
-const WHISPER_ID = 'library_empty_invitation';
 
 /**
  * @param {{ onFork?: Function, forkingId?: string|null, tier?: string }} props
@@ -23,7 +13,6 @@ const WHISPER_ID = 'library_empty_invitation';
  */
 export function SampleDashboard({ onFork, forkingId, tier }) {
   const mobile = useIsMobile();
-  const [invited, setInvited] = useState(() => !isGuidanceDismissed(WHISPER_ID));
   const isAnon = tier === 'anon';
   return (
     <div style={{
@@ -31,21 +20,9 @@ export function SampleDashboard({ onFork, forkingId, tier }) {
       background: 'rgba(255,251,245,0.96)',
       border: `1px solid ${BORDER}`,
     }}>
-      {/* W-GUIDE-2 §8: the empty library greets the keeper in the Surveyor's
-          note register (registered whisper library_empty_invitation). A margin
-          rest-point invitation — it never blocks or floats. */}
-      {invited && (
-        <div style={{ marginBottom: SP.md, display: 'flex', alignItems: 'flex-start', gap: 4 }}>
-          <div style={{ flex: 1 }}>
-            <SurveyorNote topic="library" moment="empty" id="library-empty-invitation" compact />
-          </div>
-          <Button
-            variant="ghost" size="sm" icon={<X size={11} />}
-            aria-label="Dismiss the note"
-            onClick={() => { markGuidanceDismissed(WHISPER_ID); setInvited(false); }}
-          />
-        </div>
-      )}
+      {/* THE NOTE LEFT THE EMPTY LIBRARY (the chair's N-136 point 2 (f); COMMON point 15, the
+          plain surface): the empty Library is its label, its one line and its samples, and
+          prints no note in a keeper's voice (tests/components/emptyLibraryNoNote.test.jsx). */}
       <div style={{
         fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, color: MUTED,
         textTransform: 'uppercase', letterSpacing: '0.06em',

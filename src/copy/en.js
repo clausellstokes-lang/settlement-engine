@@ -761,7 +761,9 @@ export const en = Object.freeze({
     // Cost is interpolated at call time. Follows the house convention (see
     // ai.narrative.button / ai.insufficient) of always pluralizing "credits" —
     // the narrative cost is 3 (fast 2), so the singular case never renders.
-    inlineHint:   '{cost} credits · streams section by section · partial failures keep your raw draft intact',
+    // The price alone (the chair's N-136 point 2 (g)): a price is a promise; the working and the
+    // reassurance that stood beside it went.
+    inlineHint:   '{cost} credits',
     // Regenerate verbs (migrated from copy/strings.js `ai.*`).
     regenerateCta:  'Regenerate narrative',
     regenerateHint: '{cost} credits · replaces the current prose with a fresh pass',

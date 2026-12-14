@@ -216,7 +216,10 @@ describe('leave and it goes, return and it comes back', () => {
   it('the wizard-postgen coach is on /create and nowhere else (the order\'s own case)', () => {
     const ids = (route) => whispersForRoute(route).map((w) => w.id);
     expect(ids('generate')).toContain('wizard_next_steps');
-    for (const elsewhere of ['settlements', 'gallery', 'home', 'realm']) {
+    // The Library carries no whisper at all since its note left it (the chair's N-136 point 2
+    // (f)): nothing there can anchor an absence, so it is held empty, which is stronger.
+    expect(ids('settlements'), 'the Library carries no whisper').toEqual([]);
+    for (const elsewhere of ['gallery', 'home', 'realm']) {
       expectAbsentWithAnchor(
         ids(elsewhere),
         'wizard_next_steps',
