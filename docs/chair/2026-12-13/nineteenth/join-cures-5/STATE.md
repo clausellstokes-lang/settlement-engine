@@ -1046,6 +1046,28 @@ point 6, T-6 point 5, T-16 point 7, T-17 point 3, T-18 (the entry that seats thi
 | 1 | ONE MERGE OF THE JOIN: `lane/fifth-join-2026-12-13` at `a0e86455f4bd09a54730da10eeb88b6959e53ac9` (merge 49, PLAIN LAST 4, and the joiner's STATE), as the seating message names it (the join's lane had moved on to `499b5ef1dc85`; not merged). No conflict, `--no-ff`. The merged tree is the join's tree with this lane's own rows since merge 48 upon it (the twelve files of FOR THE JOINER, JOIN CURES 12) and nothing else. By name after it: the edge guard and the guard of the app's own voice green, 7 of 7 | BUILT | `c713eb666` |
 | 2 | THE COACH'S ONE LINE: `src/components/PostGenCoach.jsx`'s share action hands `state: { panel: 'share' }` to `navigate`, so the step "Share with your players" lands on the save's page with the sharing panel open (JOIN CURES 12 unit 3 reads it on mount). Red first in `tests/components/postGenCoach.test.jsx` (`expected null to deeply equal { panel: 'share' }`), green 42 of 42; plant `{ panel: 'shares' }` red, taken out, sha256 `6657132b1111e3aa5d01edffa5842c81de1cbc6b4fced4a49d88c8bcafabbe83` equal. MEASURED: the card of next steps has one host, `PostGenCoach` (mounted in the shell, `src/App.jsx` `<PostGenCoach key={view} />`), and its whisper's origin is `['generate']` alone (`src/domain/display/guidanceRegistry.js`), so it shows on `/create` and nowhere else (the page-of-origin case pins it absent on `/settlements/:id`); the step's address is always `/settlements/:id`, so `navigate` never meets an equal address and THE STEP NEVER DOES NOTHING. No such place; no second red owed | BUILT | this commit |
 
+## UNIT 4: THE SHARING PANEL'S REFUSAL, MEASURED AND PROPOSED (sent by message; NO WORD BUILT before the chair signs)
+
+The making: `src/components/ShareToGallery.jsx :: handleShareUnlisted` calls `src/lib/galleryUnlisted.js ::
+shareSettlementUnlisted`, which calls the hosted function and throws the hosted side's own message, or "Could not create
+the unlisted link" where the message is empty; the panel prints `e.message` beside an alert mark, in both its states
+(listed and not). The panel is drawn only for a signed-in person on a saved row. Every case, as the page meets it:
+
+| case | when | the panel prints today | what a person can really do | proposed line (old beside new) |
+|---|---|---|---|---|
+| 1 | the account is not active (a profile marked banned, disabled or deleted, or no profile) | "account is not active" | nothing in the app; a retry meets the same refusal. Elsewhere the forge says "Account not active" / "The forge needs an active account, so no settlement was made." | "Your account is not active, so no link was made." |
+| 2 | the session is gone (the hosted side sees no signed-in person) | "not authenticated" | sign in again (the header's sign-in) | "You are signed out. Sign in again to make the link." |
+| 3 | the row is not this person's or is gone (deleted from another device) | "Not found or not owned by caller" | open the Library again; nothing on this page mends it | "This settlement is no longer saved to your account, so no link was made." |
+| 4 | the call fails (network, server) | the library's own words, e.g. "TypeError: Failed to fetch"; "Could not create the unlisted link" only where a failure carries no message | try again | "The link could not be made. Try again." |
+| 5 | a build with no hosted side (the mock sign-in; never the shipped build) | "Supabase not configured" | nothing | "The link could not be made." |
+
+A WAY TO REACH ANYONE IS PRINTED by the product: the Account page's Customer Support section (a ticket, and the support
+inbox by address), the footer's "Feedback & support" panel, and the legal pages' Contact sections. No proposed line
+promises it, since whether a ticket can be written by an account that is not active is not measured here; the chair may
+add "Write to support from the Account page." to line 1 (the inbox address there works for any account).
+NAMED, NOT PROPOSED: the panel's rotate and stop print the hosted side's words the same way ("Could not rotate the link",
+"Could not stop the unlisted share" as their fallbacks); the start file names the making alone.
+
 ## RESUME PLAN (JOIN CURES 13; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Clone whole (`git fetch --unshallow origin`), `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and
@@ -1053,6 +1075,6 @@ point 6, T-6 point 5, T-16 point 7, T-17 point 3, T-18 (the entry that seats thi
    (`lane/chair-2026-11-08`), your own start file there, the chair's entries in `CHAIR-HANDOFF-TWENTIETH.md` newer than
    T-18 that name this seat or lane, then this section.
 2. BUILT: units 1 and 2 (above).
-3. OWED, in this order (START-JOIN-CURES-13 units 3 to 6): the table after the merge; the sharing panel's refusal measured and its lines
-   proposed by message (no word built before the chair signs); `domainAnyCastBaseline`'s six files (`supplyLaws`,
+3. OWED, in this order (START-JOIN-CURES-13 units 3, 5, 6): the table after the merge; unit 4's lines, built ONLY once the chair
+   signs them (measured and sent: the section above); `domainAnyCastBaseline`'s six files (`supplyLaws`,
    `supplyAccount`, `supplyTownInputs`, `supplyLineWord`, `clergyLines`, `processorMatch`); the three small things.
