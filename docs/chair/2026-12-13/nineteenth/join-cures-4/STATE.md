@@ -59,6 +59,11 @@ push. EVERY ROW OF THE LIST run by name on the base in one run (35 files, 01:49 
 | 9 | `entropyRootCensus.walker` | (1) | BUILT: the record 73 / 31 -> 74 / 32 with its cause, verified per file against `cdd43784ba` | `b5adee334e` |
 | 10 | `architectureFreshness` (2), `docCounts` (1) | (1) | BUILT: `ARCHITECTURE.md` and `docs/CURRENT_STATE.md`, 215 -> 217, eleven -> thirteen ahead of the applied head 204; the train's list names 216 and 217 by their commits' subjects. No script keeps these figures | `948c68f5f4` |
 | 11 | `moduleScopeCwdRatchet` | (2) | BUILT, PAID: `tests/build/supplyTablesLazy.test.js:28`, the root from the file's own URL; the ceiling unmoved | `601ccfd6fd` |
+| 12 | `tieTextNamesNoWithheldTitle` | (3), RULED (the chair's message of 02:35 UTC) | BUILT: THE FLOOR STAYS TEN; the set gains the next seed in the file's own order that meets its premise, `veil-cure-2-hamlet-crim-2` (one tie; measured by a diagnostic in place, taken out, sha256 equal); every seed stays | `413305ff52` |
+| 13 | `whoRunsThisTownPanel` (2), `whoRunsThisTownDm` | (3), RULED | BUILT: each fixture re-keyed to the first seed of its own scan (`birth(0..599)`) meeting its premise whole: the panel's metropolis `birth(167)`, the PDF's `birth(100)`; the premise asserted beside the cases that read it | `4fd049cfdd` |
+| 14 | `institutionProvenanceBadges` | (4), now this seat's | BUILT: the pill's sentence as the join's tree prints it, the Realm's door closed: "you or a dependency" | `5cc2c69ae7` |
+| 15 | `implementationPackets` | (4), now this seat's | BUILT: DOM-3's `requiredSymbols` row re-aimed to `capNote: 'The chairs are not for sale.',` (WORDS-BUILD A) | `e626f0356b` |
+| 16 | `sourceCitationIntegrity.walker` ARM 2 | (1), named by PLAIN BUILD 3 | BUILT: JOIN CURES 2's STATE lines 120 and 121 write the two old addresses as old lines, not citations; the walker unchanged | `977e0d5fe8` |
 
 No plant is owed for any of them: no line of the product moved (N-77 point 2 (a); COMMON point 16 (c)). Each unit's test
 and every file it touched run by name after it, green: unit 2's seven files (51 tests), unit 11's arm (10, 2 dist arms
@@ -82,6 +87,9 @@ plain surface moved. The plain surface's (class (4)).
 | `tests/domain/display/dossierViewModel.test.js` | `/impaired/` | `/hampered/` | the ruled word (W3) |
 | `tests/lint/entropyRootCensus.walker.test.js` | 73 lines in 31 files | 74 in 32 | the doors' strip, one line, one file |
 | `ARCHITECTURE.md`, `docs/CURRENT_STATE.md` | 215; eleven | 217; thirteen | the tree's own migration count |
+| `tests/components/institutionProvenanceBadges.test.jsx` | `'you, the living world, or a dependency'` | `'you or a dependency'` | the sentence as printed, the door closed |
+| `docs/implementation/PACKET_MANIFEST.json` (DOM-3) | `capNote: 'A chair is given, never sold.',` | `capNote: 'The chairs are not for sale.',` | the line as it now reads |
+| `docs/chair/2026-12-13/nineteenth/join-cures/STATE.md:120,121` | `WizardCloseout.jsx:241-252`, `CharacterPresetCard.jsx:234` | the same said as old lines | not live citations |
 | the choice (COMMON point 16 (b)) | | unit 9 classed (1), a census lacking a true row, not (2): the record is exact both ways and its own notes re-measure it by cause | |
 
 ## LISTED FOR THE CHAIR'S ONE SIGNING (class (2): THE CEILING DOES NOT RISE BY THIS SEAT'S HAND)
@@ -109,6 +117,18 @@ alone on the fourth join), each in a scratch worktree outside the repository, th
 | `tests/components/whoRunsThisTownPanel.test.jsx` (2), `tests/pdf/whoRunsThisTownDm.test.jsx` | green | RED | the trunk's births: the fixture town no longer meets the file's premise (the DM layer's view); its third case, the player and public faces, stays green over a thinner premise | a birth; the DM layer's withholding |
 | `editWorldFactResources` (2), `mergeLadderHeldKeys` (4), `worldFactRederive`, `mundaneRealmAcceptance`, `pdfCureChainVenture`, `dossierProseManifest` (3), `proseCorpusBytes` (2) | not run again | | as the joiner classed them: births and stored figures of prose, HELD FOR THE JOIN'S ONE SIGNING | births; stored figures |
 
+### ROWS A BIRTH MOVED, CURED BY THE CHAIR'S WORD AND LISTED FOR THE ONE SIGNING
+
+| test | old | new |
+|---|---|---|
+| `tests/security/tieTextNamesNoWithheldTitle.test.jsx` | 14 seeds; 9 naming ties against the floor 10 | 15 seeds (`veil-cure-2-hamlet-crim-2`); 10 against 10 |
+| `tests/components/whoRunsThisTownPanel.test.jsx` | `birth(5)` | `birth(167)` |
+| `tests/pdf/whoRunsThisTownDm.test.jsx` | `birth(5)` | `birth(100)` |
+
+THE CHAIR'S RULINGS OF 02:35 UTC ON THE REST: `playerFilesAtRest` (f) HELD WITH THE REALM'S DOOR (listed for the one signing
+under that label; one measure by message); `publicProseEquality` a measure by message, nothing built; the births and stored
+figures of prose HELD FOR THE JOIN'S ONE SIGNING.
+
 ## FOR THE OWNER'S SIGNING
 
 Nothing: no golden, picture, stored figure, size or census of births moved; no sentence a person reads changed.
@@ -130,13 +150,19 @@ Every file this lane changes (none of the product's; `src` is untouched), and wh
 | 9 | `tests/lint/entropyRootCensus.walker.test.js` | 74 / 32 with its note |
 | 10 | `ARCHITECTURE.md`, `docs/CURRENT_STATE.md` | 217 and thirteen; a lane that adds a migration moves both again |
 | 11 | `tests/build/supplyTablesLazy.test.js` | the root from the file's own URL |
+| 12 | `tests/security/tieTextNamesNoWithheldTitle.test.jsx` | `MORE` and its loop; the record count's sum |
+| 13 | `tests/components/whoRunsThisTownPanel.test.jsx`, `tests/pdf/whoRunsThisTownDm.test.jsx` | `birth(167)`, `birth(100)` and the premise lines; a later birth may re-key them again by the same scan |
+| 14 | `tests/components/institutionProvenanceBadges.test.jsx` | the closed door's sentence; when the Realm opens the pill prints the other and this line follows |
+| 15 | `docs/implementation/PACKET_MANIFEST.json` | DOM-3's re-aimed symbol |
+| 16 | `docs/chair/2026-12-13/nineteenth/join-cures/STATE.md` | the two cells as rewritten |
 
 ## RESUME PLAN (a successor starts here alone)
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-4-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
    it. Read COMMON-NINETEENTH.md, `prompts/START-JOIN-CURES-4.txt` and the paragraphs it points to, the chair's entries
    newer than N-106 naming this seat or lane, then this file. By COMMON point 16 (d) the base figures are this file's.
-2. BUILT: units 1 to 11 (the table above): class (1) whole and the one class (2) debt that could be paid.
+2. BUILT: units 1 to 11 (the table above): class (1) whole and the one class (2) debt that could be paid; units 12 to 16 by
+   the chair's word of 02:35 UTC (rows 2 and 4 of class (3), class (4), the citation's two lines).
 3. LISTED for the chair's one signing: the seven class (2) rows above. Nothing of them is built.
 4. SENT: class (3), one message to the chair, by label and file name alone (THE KEPT STOPS above). NEXT: whatever the
    chair rules of it, read on the record (its entries newer than N-106 naming this seat), before any other unit. Class (4): `institutionProvenanceBadges` (and `implementationPackets`), the plain surface's.
