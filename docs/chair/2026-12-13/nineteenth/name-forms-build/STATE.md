@@ -1024,6 +1024,25 @@ HEAD letter for letter. Start file `prompts/START-NAME-FORMS-BUILD-7.txt` on the
   fixtures that also say "Gregor Weber" (the fail-closed case, R9, R15's contract, a rename that moves nothing) are not the
   birth's and stand as they were.
 
+## N-124 POINT 5, THE THREE SIGNED LISTS NEVER BUILT (the chair's entry of 07:57 UTC, read after unit 3's push)
+
+Built from LISTS CHECK 1's `FOR-THE-BUILDER.md` at `f91673f4037f`, each cell swapped at its own index, the list's length
+kept; every cell's old name read against `namingData.js` first: all the table's own (no STOP). One pin of the cells after,
+NEW `tests/data/namingSignedSwaps.test.js` (one case a list). WHAT MOVES was found by grepping the tests for the old names
+and running each file found by name, a clean worktree at `0bc06a20f` beside the tree: only the reds new at the tree are
+this unit's.
+- `south_asian.settlementSuffixes`, 15 of 30 (`583159f33`). Nine files run; four cases moved, each a town's name alone,
+  re-aimed (`e9b012e5a`, below). Every other red of the nine is the base's own.
+- `greek.maleNames`, 72 of 89 (`68cf7b441`). Eleven files run; four cases moved. TWO ARE NAMES, re-aimed (`e1c63e552`).
+  TWO ARE PREMISES GONE IN THEIR TOWN, ROWS FOR THE CHAIR, nothing dropped, weakened or pinned:
+  1. `bar3PeopleTies` ROW r2r-hamlet-12 (the refused "The friendship is warm and public" and its twin in the same slot):
+     the tie now draws another line ("<the two> joined against a threat that has since passed, ..."), so neither the
+     refused claim nor its twin stands there. WHAT COULD STAND: the pick made again by the row's own predicate.
+  2. `bar3PeopleTies` KEEP r2r-hamlet-5 ("Panteleimon Akropolites voted against Dionysios Chomatenos ..."): the vote
+     line no longer prints in that town. WHAT COULD STAND: the same.
+  The file: 2 of 12 red at the base (r2r-hamlet-10, r2r-hamlet-3), 4 of 12 here.
+- `greek.femaleNames`: next.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -1031,6 +1050,12 @@ HEAD letter for letter. Start file `prompts/START-NAME-FORMS-BUILD-7.txt` on the
 | `tests/domain/personRenameReachesSentences.test.js` (3 cases and the birth's line) | `dp-thorp-109`, "Gregor Weber", "; Weber needs the fence" | `dp-thorp-5200`, "Megingoz Clemens", "; Clemens needs the fence" | N-57 point 4 (a) (3): the shape found by the files' own rule under the forms as built |
 | `tests/store/personRenameAiCopy.test.js` (1 case and the birth's line) | `dp-thorp-109`, "Gregor Weber" renamed "Schneider" | `dp-thorp-5200`, "Megingoz Clemens" renamed "Müller" | the same |
 | `tests/store/personRenameAiCopyHomes.test.js` (15 cases and the birth's line) | `dp-thorp-109`, "Gregor Weber", "; Weber", "Florentin Schneider" | `dp-thorp-5200`, "Megingoz Clemens", "; Clemens", "Karl Müller" | the same |
+| `handlerPoolAdmits` (the births' names), `handlerNotCrossed` (ar28-create-239) | "Nandahalli" | "Nandakudi" | N-124 point 5: the signed place word at index 11 |
+| `councilSeatsOfTheKind` (ar28-create-9) | "Aryahalli" | "Aryakudi" | the same |
+| `noCrossedTieOrGoal` (the nine births, index 581) | "Purigram" | "Purigrama" | the place word at index 29 |
+| `npcCardAllegianceHandler` (rr2s-city-under_siege+famine-rand-1) | "Pavlos Kyriadotes" | "Anytos Kyriadotes" | N-124 point 5: the signed men's name at index 44 |
+| `personRenameHeldForms` (the exemption's witness, dp-city-15) | "Panteleimon Nikerites" (the twins) | "Meletos Nikerites" (the twins stand) | the men's name at index 43 |
+| `tests/data/namingSignedSwaps.test.js` (new, this seat's own) | | the cells after, a case a list | N-124 point 5 (a): one pin of the cells after |
 
 ## RESUME PLAN (NAME FORMS BUILD 7's, current: a successor starts here alone)
 
@@ -1041,6 +1066,11 @@ births, a probe run through a scratch vitest config (`mergeConfig` of the tree's
 and `doorFormsWithheld`; at this tip 13 red (NAME FORMS BUILD 6's 16 less the three files above, now whole). THE EDGE GUARD
 (N-120 point 2 (b)) before a push that changes an import under `src`.
 1. UNITS 2 AND 3 ARE BUILT. The three rows of N-57 point 4 (a): (1) waits for the join's one signing; (2) and (3) built.
+1a. N-124 POINT 5: `south_asian.settlementSuffixes` and `greek.maleNames` built; `greek.femaleNames` next if not marked built
+   above (72 cells: 69 swaps and the three spares at 40, 46, 72; index 17 stands), the same way: a clean worktree at the
+   last pushed tip beside the tree, the test files that name the old names run by name on both, the new reds alone
+   re-aimed or named. THE CHAIR'S WORD ON THE TWO ROWS ABOVE first, if given. The guard's rows (N-124 point 5 (b)) ride
+   with the Greek-inspired row of the name forms.
 2. THE ROWS, ONE CULTURE A COMMIT: the Norse-, then the Latin-inspired, then the Celtic-, the Slavic- and the Greek-inspired,
    as start file 6's unit 5 words them, each with its guarantee's cases red first, the family's reader
    (`familyNameOfForms`) among the readers proven; drawn only from the entries `PEOPLES.tsv` (on
