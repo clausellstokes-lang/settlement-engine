@@ -93,7 +93,7 @@ base, 2 cases, on exactly `processorMatch.js -> institutionCategory.js [coherenc
 THE RED-FIRST ARM OF UNIT 3 is the first class above with `engineCoreLazyEdge.test.js`; of unit 4, the second class. No new
 guard is written where these redden.
 
-## UNIT 3, THE TWO LAZY CHUNKS LEAVE THE FIRST PAGE (06:16 UTC)
+## UNIT 3, THE TWO LAZY CHUNKS LEAVE THE FIRST PAGE (06:15 UTC)
 
 THE GUARANTEE: NO CHUNK OF THE FIRST PAGE IMPORTS `coherence-lazy` OR `data-lazy` STATICALLY, AND THE FIRST PAGE'S CHUNKS
 ARE BY NAME THE ONES IT HAD BEFORE MERGE 15 (index, engine-core, data, vendor-react, vendor-state, kernel,
@@ -144,7 +144,7 @@ against 313,994. The tree before merge 15 already stood over the raw budget (1,2
 `data` +75,325 raw (the supply's tables, about 64,600 of it, are unit 4's), `engine-core` +4,665, `index` +4,154; every
 other chunk equal. No ceiling is raised or taken again: the rest is HELD FOR THE JOIN'S ONE SIGNING, listed below.
 
-## UNIT 4, THE SUPPLY'S TABLES ON THE FIRST PAGE (row A1; 06:31 UTC)
+## UNIT 4, THE SUPPLY'S TABLES ON THE FIRST PAGE (row A1; 06:23 UTC)
 
 ONE BUILD AND ONE READING, after unit 3 stood (the build report of that tree, the same scratch plugin):
 
@@ -180,6 +180,53 @@ after (`51e0260100a722c2db8219d7ff88bb264dbe76998747205d4cfb3df30252e386`). No l
 `tests/lint/negativeAssertionAnchor.walker.test.js` names neither changed file; its two reds name other lanes' test files
 (ANOTHER'S, one line).
 
+## UNIT 5, THE CLOSE (06:28 UTC)
+
+CORRECTED BY NAME: two time labels of this file were written without a reading of `date -u`: unit 3's heading said 06:16
+UTC (its commit was made at 06:15), unit 4's said 06:31 UTC (its commit was made at 06:23). Both now read as made.
+
+### THE ONE TABLE: THE FIRST PAGE BY CHUNK AT THREE TREES (raw / gzip / Brotli, by `vendorPdfLazy.test.js`'s three functions)
+
+| chunk | before merge 15 (`b595eb48f196`) | the base (`728f4b5e7c18`) | the tip (this lane, units 3 and 4) |
+|---|---|---|---|
+| index (the entry) | 491,151 / 156,871 / 130,157 | 496,060 / 158,367 / 131,211 | 495,305 / 158,294 / 131,160 |
+| engine-core | 341,930 / 110,286 / 92,573 | 347,018 / 111,886 / 94,062 | 346,595 / 111,760 / 93,929 |
+| data | 165,465 / 49,750 / 40,801 | 240,790 / 66,817 / 54,737 | 240,790 / 66,817 / 54,737 |
+| vendor-react | 193,176 / 60,454 / 52,076 | 193,176 / 60,454 / 52,076 | 193,176 / 60,454 / 52,076 |
+| vendor-state | 17,046 / 7,106 / 6,420 | 17,046 / 7,106 / 6,420 | 17,046 / 7,106 / 6,420 |
+| kernel | 5,648 / 2,837 / 2,563 | 5,648 / 2,837 / 2,563 | 5,648 / 2,837 / 2,563 |
+| content-identity | 5,362 / 2,610 / 2,244 | 5,362 / 2,610 / 2,244 | 5,362 / 2,610 / 2,244 |
+| vendor-icons | 3,579 / 1,472 / 1,319 | 3,579 / 1,472 / 1,319 | 3,579 / 1,472 / 1,319 |
+| coherence-lazy | | 333,057 / 113,290 / 95,998 | |
+| data-lazy | | 2,066,185 / 532,789 / 417,859 | |
+| fortune-merits | | 2,256 / 1,093 / 989 | |
+| fortune-law | | 1,850 / 834 / 734 | |
+| **total** | **8: 1,223,357 / 391,386 / 328,153** | **12: 3,712,027 / 1,059,555 / 860,212** | **8: 1,307,501 / 411,350 / 344,448** |
+
+The tip's page beside the tree before merge 15: the same eight chunks by name; `data` +75,325 raw (the supply's signed rise,
+about 64,600 of it), `engine-core` +4,665, `index` +4,154; the rest equal.
+
+### THE GUARANTEE, PROVED BY NAME AFTER A BUILD (N-115 point 4; the chair's line added at 06:06 UTC: THE BUILT APP BOOTS)
+
+- No chunk of the first page imports `coherence-lazy` or `data-lazy` statically, and the first page's chunks are by name
+  the eight it had before merge 15 (the table above).
+- THE BUILT APP BOOTS IN BOTH BUILD MODES: `scripts/boot-smoke.mjs --dist` on the tip's own build: stage 1 acyclic (9,586
+  static chunk edges), 621 of 621 chunks initialised, the shell mounted (18,552 B under `#root`), PASS; on a build with
+  `VITE_ENGINE_REMOTE=true` (the engine resolved away; a scratch output directory outside the repository): acyclic
+  (9,101 edges), 618 of 618 initialised, the shell mounted, PASS. `tests/build/bootSmoke.test.js`: red at the base,
+  green at the tip.
+- `tests/architecture/engineCoreLazyEdge.test.js`: red at the base on exactly this edge (2), green at the tip; the plant
+  of unit 3 reddens it again.
+- The build tests (all 79 files by name, `VERIFY_DIST=1`): unit 3's seven greens; unit 4's four (the orphan arm, the
+  three of `supplyTablesLazy`).
+
+THE PAIR SITE-DEFECTS J NAMED (`facts/crisisKind.js` and `stressorPicker.js`; N-118 point 4, as data): AT THE BASE IT SAT ON
+THE CYCLE THIS CUT ENDS. By the build reports: `facts/crisisKind.js` rides `coherence-lazy` and imports
+`domain/stressorPicker.js`, which rides `engine-core`; with `processorMatch.js` in `engine-core` importing
+`coherence-lazy`, those two chunks imported each other, and the value read too early was that pair's. At the tip
+`engine-core` imports no `coherence-lazy` module (only `kernel`, `data`, `content-identity` remain on its import list),
+so the pair's edge runs lazy to eager alone. NO SECOND CYCLE: boot-smoke's stage 1 finds none in either mode.
+
 ## THE TABLE OF UNITS
 
 | unit | what | state |
@@ -187,8 +234,8 @@ after (`51e0260100a722c2db8219d7ff88bb264dbe76998747205d4cfb3df30252e386`). No l
 | 1 | the base | BUILT `911cb8013` |
 | 2 | the measure | BUILT `bebc0e05c` |
 | 3 | the two lazy chunks leave the first page | BUILT `bdea4f4f8` |
-| 4 | the supply's tables (row A1) | this commit |
-| 5 | the close | |
+| 4 | the supply's tables (row A1) | BUILT `c85f92bc9` |
+| 5 | the close | this commit |
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -228,6 +275,7 @@ this file. Make the checkout at this lane's remote tip, `npm ci`, `npm run build
 that is not BUILT. The first page is measured by `vendorPdfLazy.test.js`'s three functions; a scratch copy of them, and
 a build report that wraps the repository's config with one plugin writing each chunk's modules and Rollup's
 `getModuleInfo().importedIds`, are each a few dozen lines and are rewritten from that description (never committed).
-UNIT 5 NEXT, THE CLOSE: read the record for entries newer than the seating that name this seat; write this file whole
-(the one table of bytes by chunk at three trees: before merge 15, the base, the tip); push; send
-`FIRST PAINT 1 BUILT <sha>` to the chair.
+THE LANE IS CLOSED: `FIRST PAINT 1 BUILT <the close's sha>`, sent to the chair. Left for a successor only what the chair
+strikes or orders at its reading: the choices under SIGNED BY THE SEAT (above all the two table rows of the admission in
+`supplyTablesLazy.test.js`, two lines to take out if struck, then both tests run by name after a build); the rows LISTED
+FOR THE JOIN'S ONE SIGNING are the joiner's and the owner's, not a successor's.
