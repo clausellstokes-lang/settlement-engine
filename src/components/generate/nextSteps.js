@@ -64,15 +64,19 @@ export function saveStep({ canSave, signedIn, libraryFull = false }) {
  *   (the dossier's rerolls and its change dock, each asked through the one authoring gate, lib/viewerAuthority.js
  *   `viewerCanAuthor`; the caller asks it). The refine step is named only where it is true. Fails closed: a caller
  *   that says nothing names no refine step.
+ * @param {boolean} [args.canShareNow]: whether THIS reader can make the players' link for this settlement now: signed in,
+ *   and the settlement is an active save of theirs (the caller reads both). The step "Share with your players" (the
+ *   owner's order of 2026-12-14, N-145 point 6) is named only where it is true; it bears its label alone. Fails closed.
  * @returns {{ headline: string, steps: Array<{id: string, label: string, hint?: string}>, footer: {id: string, label: string} }}
  */
-export function buildNextSteps({ settlement, canSave = false, signedIn = false, libraryFull = false, saved: _saved = false, canExportNow = false, canRefineNow = false } = {}) {
+export function buildNextSteps({ settlement, canSave = false, signedIn = false, libraryFull = false, saved: _saved = false, canExportNow = false, canRefineNow = false, canShareNow = false } = {}) {
   const tier = settlement?.tier || 'settlement';
   const name = settlement?.name;
   return {
     headline: name ? `${name} is ready.` : `Your ${tier} is ready.`,
     steps: [
       saveStep({ canSave, signedIn, libraryFull }),
+      ...(canShareNow === true ? [{ id: 'share', label: 'Share with your players' }] : []),
       ...(canExportNow === true ? [{ id: 'export', label: 'Export PDF' }] : []),
       ...(canRefineNow === true ? [{ id: 'refine', label: 'Refine the details' }] : []),
       // Offered only while the realm door is open.

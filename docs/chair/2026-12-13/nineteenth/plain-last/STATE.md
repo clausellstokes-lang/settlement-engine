@@ -1,5 +1,172 @@
 # PLAIN LAST: STATE (kept current at every push)
 
+## PLAIN LAST 4 (the twentieth chair's seat, successor by pointer of PLAIN LAST 3; this part is newer than everything below it)
+
+Seated 2026-12-14 by the twentieth chair (`session_01ACmDYYYmz4JBoaSY4q4gBe`). Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-PLAIN-LAST-4.txt` on the record at `b00f8b576b8a`, sha256
+`d0467505...e45a2`, matched. The lane's tip read by name at `a8ca838bf000`, equal to the checkout.
+
+| unit | what | state |
+|---|---|---|
+| 1 | THE BASE AND THE MEETING WITH THE JOIN | DONE 16:11 UTC: `npm ci` 0; the join's tip `becc57644ed6` merged by git's own fast-forward; the three push gates 0 (lint 0 errors, 40 warnings) |
+| 2 | the checkbox's sentence on Share to Gallery | BUILT: the two wordings of the share note, the rest letter for letter; no test pinned the old words, so no pin was re-aimed |
+| 3 | the curation panel's labels | CLOSED, nothing built (the chair's T-2): the labels are in the veil's file `src/domain/display/galleryVeil.js`, given to the veil's builder; the chair's signed words are below |
+| 4 | the step "Share with your players"; the anchors walker's seven lines | BUILT: red first, one plant (below) |
+| 5 | the Delete on a frozen save, measured first | BUILT: measured and sent by message; no rule under `supabase` must change; red first, one plant (below) |
+| 6 | THE CLOSE | DONE, the last push |
+
+### UNIT 3, RULED BY THE CHAIR (T-2), FOR THE OWNER'S LIST
+
+The curation panel's section labels live in `CURATE_SECTIONS` of `src/domain/display/galleryVeil.js`, not in
+`CurateMode.jsx` (which prints `section.label`). The file is the veil's: NOT BUILT HERE; the words go to the veil's
+builder (SERVER-VEIL 33). The chair's signed words: "Engine housekeeping" reads "Checks and records"; "The generation
+receipt" reads "Generation receipt" (the Versions tab's own word, no bracket); "Structural issues", "Coherence notes",
+"First-survey warnings" and "Pending decrees" stand.
+
+### UNIT 5: THE DELETE ON A FROZEN SAVE (measured first, by message; behaviour: red first, one plant)
+
+- MEASURED, SENT TO THE CHAIR BY MESSAGE: the Library card of a plan-frozen save (`settlements/SettlementCard.jsx`)
+  swapped its whole action cluster for Reactivate and Export PDF, so it had no Delete; any other inactive save showed
+  Delete shut (`!active`). The delete road (`libraryDeleteHandlers.js`, the batch persist, the RPC
+  `mutate_settlement_batch`) holds no frozen check on the client. THE HOSTED SIDE, READ ONLY: migration 179
+  (`179_owner_confirmed_privacy_deletes.sql`) already lets an active owner erase any retained row (its delete policy
+  has no `access_state` term; its batch delete is "valid for active, inactive_plan, and pending_delete rows"); the 059
+  trigger asks the account's status alone. NO RULE UNDER `supabase` MUST CHANGE: built, by the chair's ruling in
+  advance. Nothing written under `supabase`.
+- BUILT: the card's Delete is one control (`deleteControl`), shown in the frozen branch beside Reactivate and Export
+  PDF, open where the save is active or plan-frozen (`canDelete`), with the same one confirming question ("Delete
+  "<name>"?", "Yes, delete permanently"). Nothing else of a frozen save changes: it still does not open, select or
+  edit, and Reactivate and Export stay. An active save's Delete is unchanged; a save inactive for another reason keeps
+  its Delete shut.
+- RED FIRST: `libraryRowDateAndDelete` gains the case "a frozen save has the same Delete, with its one confirming
+  question, and keeps Reactivate and Export", red on the base, green after. ONE PLANT: `canDelete` back to `active`
+  alone reds it; taken out, the file's sha256 equal (`12bb8c01...0ec22`).
+- HOLDERS BY NAME (24 files: every test naming the card, the guard, the anchors walker): 3 red, NONE MINE:
+  `deepCraftKillList` 2 (borderRadius, boxShadow ceilings), red the same at `8bc00aa75` in a scratch worktree outside
+  the tree; the anchors walker's one residue `simulationDrawerPresentation` 2 (another lane's). Lint of the two files 0.
+- NAMED, NOT CHANGED (nothing else of a frozen save changes): the frozen row's state line "Frozen until <date>.
+  Reactivate or export." does not name Delete; the chair's to word, if at all.
+
+### UNIT 4: THE STEP "Share with your players" (behaviour: red first, one plant)
+
+- MEASURED: on the page that makes a settlement the share controls are not mounted (the wizard's action band is
+  embedded and collapses). The players' link is made from a saved settlement's own page in the Library
+  (`/settlements/:id`, its "Share to Gallery" panel, then "Unlisted link"); the server makes it for a signed-in, active
+  account that owns the saved row, with no tier asked; the Library opens only an active save.
+- BUILT: `buildNextSteps` takes `canShareNow` (fails closed) and names one step, id `share`, label "Share with your
+  players", right after the save step, with no line beside it. The coach passes it for a signed-in reader whose
+  settlement is an active save of theirs (`activeSaveId` found in the library and `isSaveActive`); on that step the
+  label itself is the action (a control in the heading's place) and opens the save's own page in the Library by the
+  router's own `navigate('settlements', { params: { id } })`. No new road, no stored key, no new import edge (both
+  imports are from modules the coach already read).
+- A READING TAKEN (N-96 (b)), the chair's to overrule: "opens the sharing the app already holds" is read as opening
+  the save's own Library page, where the sharing stands behind its "Share to Gallery" button; opening that panel
+  itself on arrival would need a new seam in `SettlementDetail.jsx`, a file outside this unit, so it is not built.
+- RED FIRST: the builder's case (`wizardNextSteps`) and the coach's case (`postGenCoach`, a signed-in owner reads it
+  second and its label opens `/settlements/s1`) red on the base, green after. ONE PLANT: the frozen-save check
+  dropped from the coach (`|| true`) reds "a visitor, an unsaved settlement and a frozen save are never offered the
+  step"; taken out, the file's sha256 equal (`39149a9d...f9df2`).
+- THE ANCHORS WALKER'S SEVEN LINES, cured by the helper `expectAbsentWithAnchor`, no ceiling raised, no row added:
+  `wizardNextSteps` 4 (anchor: the save step, always named), `postGenCoach` 2 (anchor: the walk's other steps),
+  `tonightPersonTag` 1 (anchor: `personTagOf(p)`, which the same file asserts present). The walker's one residue is
+  `simulationDrawerPresentation` 2, another lane's, red the same at the base.
+- HOLDERS BY NAME (16 files: every test naming the coach or the builder, the guard, the edge guard, the guidance and
+  bottom-anchored walkers): all green.
+- NAMED, NOT BUILT: a check that the account is active (the server asks it; the client holds no such flag).
+
+### SIGNED BY THE SEAT (N-96), PLAIN LAST 4
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/wizardNextSteps.test.js` | 4 bare `not.toContain` (export, refine) | `expectAbsentWithAnchor`, anchored on the save step | unit 4: the anchors walker's lines (T-1 3 (d)) |
+| `tests/components/postGenCoach.test.jsx` | 2 bare `not.toContain` (export, refine) | `expectAbsentWithAnchor`, anchored on the walk's other steps | the same |
+| `tests/domain/tonightPersonTag.test.js` | 1 bare `not.toContain('why[p.why]')` | `expectAbsentWithAnchor`, anchored on `personTagOf(p)` | the same |
+| (a reading, N-96 (b)) | "opens the sharing" | opens the save's own Library page | unit 4, above |
+
+### HOLDERS BY NAME, UNIT 2
+
+27 files (every test naming `ShareToGallery`, and the guard `tests/lint/appVoice.walker.test.js`): 3 red in 2 files, NONE
+MINE: `playerFilesAtRest` (f) 1 and `phoneChromeFloor.census` 2, red the same by name at `8bc00aa75` (the base) in a
+scratch worktree outside the tree. The guard green.
+
+### THE CHAIR'S MESSAGE AFTER THE CLOSE (unit 4 overruled in one point; unit 5's migration named)
+
+- UNIT 4: the press must land on the save's page WITH THE SHARING PANEL OPEN, carried by the router's own passing
+  state, nothing stored, no new shape of address; the seam in `src/components/SettlementDetail.jsx` granted for that
+  alone; if the router cannot carry a passing state without a new address parameter, a STOP by message, the first
+  reading standing meanwhile.
+- MEASURED: the router (`src/hooks/useRoute.js`) cannot. `navigate(view, opts)` takes `params`, `replace`, `search`,
+  `hash`, `scroll` and always pushes `history.pushState(null, ...)`: no passing state reaches the page. Carrying one
+  without a new address needs one option more in `navigate` (a `state` handed to `pushState`), a file outside the
+  grant. STOP BY MESSAGE, nothing built; THE FIRST READING STANDS (the step opens the save's Library page).
+
+### THE CHAIR'S MESSAGE OF 17:06 UTC (both open points ruled)
+
+- POINT 1, the share step's panel open on arrival: as T-3 point 4; it waits on the chair's word on the STOP above
+  (the router's `state` option). Not built.
+- POINT 2, BUILT (words only, N-96 (c)): the frozen row's state line reads "Frozen until <date>. Reactivate, export or
+  delete." (was "... Reactivate or export."). No test pinned the old words, so none was re-aimed; the card's
+  neighbours and the guard green (24 of 24). The email template's own line ("Reactivate or export a retained
+  settlement from your library") is another surface, not ruled, not touched.
+
+### FOR THE OWNER'S CHECKLIST, PLAIN LAST 4 (by the repository alone; nothing hosted was touched)
+
+- THE DELETE ON A FROZEN SAVE (unit 5) RESTS ON MIGRATION `supabase/migrations/179_owner_confirmed_privacy_deletes.sql`
+  (its delete policy "Users delete active own settlements" without the `access_state` term, and the batch delete of
+  `mutate_settlement_batch` that admits `inactive_plan` rows). The Delete is not deployed before that migration is
+  applied: without it the server answers a frozen save's delete with zero rows and the Library reports the delete as
+  failed.
+
+### FOR THE JOINER, PLAIN LAST 4
+
+| file | hunk |
+|---|---|
+| `src/components/ShareToGallery.jsx` | unit 2: the checkbox's sentence |
+| `src/components/generate/nextSteps.js`, `src/components/PostGenCoach.jsx` | unit 4: the share step, its gate and its action |
+| `tests/components/wizardNextSteps.test.js`, `tests/components/postGenCoach.test.jsx`, `tests/domain/tonightPersonTag.test.js` | unit 4: the new cases; the seven anchored lines |
+| `src/components/settlements/SettlementCard.jsx`, `tests/components/libraryRowDateAndDelete.test.jsx` | unit 5: the frozen save's Delete |
+
+No stored picture, sample page, golden or figure is known to redden by these changes; none was taken.
+
+### THE CLOSE OF PLAIN LAST 4 (written 16:45 UTC on 2026-12-14)
+
+- BUILT, each pushed: unit 1 `8bc00aa75`; unit 2 `0976e2f35`; unit 4 `49006ddc7`; unit 5 `052c17a1b`; this close, the
+  push after it. Unit 3 CLOSED with nothing built (the chair's T-2 point 6: the veil's file, given to SERVER-VEIL 33).
+- FOR THE CHAIR'S SIGNING: none owed (SIGNED BY THE SEAT above, for the chair's one read at the close).
+- FOR THE OWNER'S SIGNING: none (no figure, size, golden or picture taken). OLD-NEW.md holds every visible line, old
+  beside new: the checkbox's sentence; the step "Share with your players"; the frozen save's Delete; the curation
+  panel's two labels as signed (built on the veil's lane).
+- THE GUARD: `tests/lint/appVoice.walker.test.js` green at every push; its register untouched (no row added, none
+  left).
+- REDS SEEN, NONE MINE, each red the same at the base: `playerFilesAtRest` (f) 1, `phoneChromeFloor.census` 2,
+  `deepCraftKillList` 2 (borderRadius, boxShadow), the anchors walker's `simulationDrawerPresentation` 2.
+- WHAT WAS NOT BUILT, BY ROW: the share step opens the save's Library page and not its share panel itself (a reading
+  taken, N-96 (b): the panel's own opening would need a seam in `SettlementDetail.jsx`, outside the unit); the
+  client holds no check that the account is active (the server asks it); the frozen row's state line ("Frozen until
+  <date>. Reactivate or export.") does not name Delete; the curation panel's labels (the veil's lane).
+
+### RESUME PLAN, PLAIN LAST 4 (for a successor on another account, from this file alone)
+
+1. A full clone; `npm ci`; read on the record (`lane/chair-2026-11-08`) `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md`,
+   `prompts/START-PLAIN-LAST-4.txt` beside it with what it takes by pointer, and `CHAIR-HANDOFF-TWENTIETH.md` from T-1
+   on; then this part of this file and OLD-NEW.md.
+2. The lane's tip is the base; its reds are those under THE CLOSE above (each another lane's).
+3. EVERY UNIT OF THIS SEAT IS BUILT OR CLOSED AND PUSHED, THE CLOSE WITH THEM, BUT ONE, OWED TO A SUCCESSOR (the chair's
+   message after 17:02 UTC on 2026-12-14; not begun here, by its point 2: the seat stood at its line):
+   THE SHARE STEP LANDS WITH THE SHARING PANEL OPEN (T-3 point 4), RULED WORD FOR WORD:
+   "1. GRANTED: ONE OPTION IN `src/hooks/useRoute.js :: navigate`, a `state` handed to `history.pushState`, DEFAULT
+   NULL, the address unchanged, every other caller as today. Red first there too: one case that a call without the
+   option hands null as today, one that a call with it hands the state. No other line of that file moves. The rest as
+   you worded it: the coach's share action passes the state that names the sharing panel; `SettlementDetail.jsx` starts
+   `shareOpen` from `window.history.state` on mount; nothing stored; red first (the step's press lands with the panel
+   open; a plain visit lands with it closed); one plant; the holders of the three files by name."
+   The seam in `src/components/SettlementDetail.jsx` is granted for this alone (T-3 point 4 (b)). The coach's action is
+   in `src/components/PostGenCoach.jsx` (`actions.share`, which today calls `navigate('settlements', { params: { id:
+   activeSaveId } })`). The panel is the `shareOpen` state of `SettlementDetail.jsx` (it starts `false`). Then OLD-NEW's
+   note under the share step changes from "Not built yet" to built, and the seat closes again.
+4. THE FROZEN ROW'S LINE of the chair's 17:06 message ("Frozen until <date>. Reactivate, export or delete.") IS BUILT
+   AND PUSHED (`cd96627f7`): nothing owed there.
+
 ## PLAIN LAST 3 (the successor by pointer of PLAIN LAST 2; this part is newer than everything below it)
 
 Seated 11:32 UTC on 2026-12-14 by the nineteenth chair (`session_01FbPLbd8Yzbwhf42pzargjB`). Start file

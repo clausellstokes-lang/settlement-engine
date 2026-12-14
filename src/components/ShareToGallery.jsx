@@ -464,7 +464,7 @@ export default function ShareToGallery({
             style={{ marginTop: 2, flexShrink: 0 }}
           />
           <span style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.45 }}>
-            <strong style={{ color: INK }}>Publish the AI-narrated version</strong> instead of the raw simulation. Viewers see your refined prose; DM-private content is stripped unless you enable the option below. Save details (or re-share) to apply.
+            <strong style={{ color: INK }}>Publish the AI-narrated version</strong> instead of the settlement as simulated. Visitors see your narrated prose; DM-private content is stripped unless you enable the option below. Save details (or re-share) to apply.
           </span>
         </label>
       )}

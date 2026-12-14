@@ -2,6 +2,38 @@
 
 Plain words, no file's name. Each row is the owner's to strike.
 
+## PLAIN LAST 4
+
+### Share to Gallery: the box to publish the narrated version (shown when the settlement has narration)
+
+| where | old | new |
+|---|---|---|
+| beside the box "Publish the AI-narrated version" | ... instead of the raw simulation. Viewers see your refined prose; DM-private content is stripped unless you enable the option below. Save details (or re-share) to apply. | ... instead of the settlement as simulated. Visitors see your narrated prose; DM-private content is stripped unless you enable the option below. Save details (or re-share) to apply. |
+
+The two wordings follow the share note beside it (the chair's N-142 point 3); the rest of the sentence is letter for letter.
+
+### The card of next steps after a settlement is forged
+
+| where | old | new |
+|---|---|---|
+| a new step, second, shown only to a signed-in person whose settlement is saved and not frozen | (none) | Share with your players (the label is the action: it opens the settlement's own page in the Library) |
+
+OVERRULED BY THE CHAIR in one point (T-3 point 4): the press is to land on that page WITH THE SHARING PANEL OPEN. Not built yet: it waits on the chair's word on the router (see STATE); until then it opens the page alone.
+
+### The Library: a frozen save
+
+| where | old | new |
+|---|---|---|
+| the row of a save frozen by its plan, beside Reactivate and Export PDF | (no Delete) | Delete, with its one confirming question, as every other save has it |
+| the frozen row's state line | Frozen until <date>. Reactivate or export. | Frozen until <date>. Reactivate, export or delete. (the chair's words) |
+
+### The curation panel (ruled by the chair; built on the veil's lane, not here)
+
+| where | old | new |
+|---|---|---|
+| the last section's heading | Engine housekeeping | Checks and records |
+| a row under it | The generation receipt | Generation receipt |
+
 ## UNIT 2: THE SMALL ROWS THE PLAIN LANES LEFT
 
 ### The page after a payment
