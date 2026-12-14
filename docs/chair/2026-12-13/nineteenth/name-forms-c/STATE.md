@@ -94,6 +94,18 @@ fellows al-Bahri (a dynasty's name made so) and al-Sharqi, al-Gharbi, al-Qibli (
   `tests/generators/people/nameRowsArabic.test.js` (new). NO HUNK YET IN A SHARED FILE.
 - PINS BOTH LANES MAY MOVE: none yet (no birth moves).
 
+## THE STOP (NAME FORMS C 1), by message to the chair at 12:33 UTC: the Arabic-inspired row's second push
+
+Unit 1 pushed at `9791fea4ae7f`. THE SECOND PUSH IS NOT BEGUN. Three of the row's twelve forms put a part BEFORE the given name:
+A8 the kunya ("Abu Ali Yusuf", "Umm Ali Layla"), A10 the title of reign ("al-Mansur Yusuf", "al-Malika Layla"), A11 the court's
+honorific ("Amin al-Dawla Yusuf"). The one reader of a name's parts (`nameParts.js`) takes the first word as the given name, so
+it would read "Abu", "al-Mansur", "Amin" as the given name (the later mention, the possessive, the one-name guard and the
+town's ledger of given names all read it). N-21 point 2 (d): "What the reader does not yet read is the five's: a tag in plain
+English after a name, a part before the given name. They join as rows by the chair's later word." No later entry gives that
+word. ASKED: may the reader take a part before the given name as declared data (the culture's closed words before the name,
+"Abu" and "Umm" with the son's name after them, the titles of reign and the honorifics), a hunk in the shared reader? Or are
+the three forms held and the row built with the nine?
+
 ## RESUME PLAN (NAME FORMS C 1's, current: a successor on another account starts here alone)
 
 Read COMMON, the start file C-1 (and what it takes by pointer), this STATE whole, N-140 point 6 and every newer entry naming the
@@ -101,7 +113,7 @@ name forms; the name forms' own lane's STATE (its newest part) before each row. 
 and, for births, a probe through a scratch vitest config, as NAME FORMS BUILD 9's RESUME PLAN words it. THE EDGE GUARD (N-120
 point 2 (b)) before a push that changes an import under `src`.
 1. UNIT 1, THE ARABIC-INSPIRED ROW'S FIRST PUSH (the pools above), IS BUILT AND PUSHED; no birth moves.
-2. NEXT, THE ROW'S SECOND PUSH: the row `arabic` in `nameFormRows.js` reading `nameFormPoolsArabic.js` (one import line and one
+2. NEXT, THE ROW'S SECOND PUSH, ONLY ON THE CHAIR'S WORD ON THE STOP ABOVE (read the record first): the row `arabic` in `nameFormRows.js` reading `nameFormPoolsArabic.js` (one import line and one
    row, in the form the Latin-inspired row has there), and the maker's branch for its forms (`nameMaker.js`, the fewest lines),
    with the particles declared in `nameForms.js` ("ibn", "bint" reads 'father'; "Abu", "Umm" before the given name; "the" a
    byname, plain). The forms and weights: NAME FORMS MEASURE 2's table (A1 to A12, the standings' rows) as N-20 point 3 (b), (c)
@@ -111,4 +123,11 @@ point 2 (b)) before a push that changes an import under `src`.
    N-20 point 6 (c) and (d) column them. A face with no trade's word takes the father's form in its place. Red first, plants,
    ten people a tier old beside new, the moved reds run by name base beside tree.
 3. THEN THE STEPPE-INSPIRED ROW (the Mongols' one list, `names-check-b/FOR-THE-BUILDER.md` on `lane/names-check-b-2026-12-14`),
-   two pushes the same way; N-20 point 4 and N-34 point 3 (b) rule it.
+   two pushes the same way; N-20 point 4 and N-34 point 3 (b) rule it. WHILE THE STOP WAITS its FIRST push (pools only, no
+   birth moved) may go first, the order of work being the seat's to choose (N-96 (b)). Its sources, read at this seat: the
+   lists' `steppe` entries the peoples' count leaves unmarked (the men's 49, the women's 22, the clans' 21 Mongol clans with
+   Barlas, Kereit, Naiman and Ongut; "Borjigin" becomes "of the Golden Kin"; the second spellings Tayichi'ud, Ongirad and
+   Önggirad, and the list's own doubles Khubilai/Qubilai, Mongke/Möngke, Ügedei/Ögedei, Yesukhei/Yisugei, one kept each); the
+   Mongols' 88 that stand; the measure's T1 to T8 and its DATA line (traits, office words and consort clans to author, each by
+   search). OPEN FOR THAT ROW'S WIRING: a given name that is one famous person's own ("Chinggis", a title; "Temüjin", "Tolui",
+   "Güyük") drawn as one name alone would print a famous whole name (N-34 point 3 (d)).
