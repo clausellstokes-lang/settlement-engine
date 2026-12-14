@@ -3895,7 +3895,19 @@ this push; nothing of a case is in any file. THE TABLE WAS SENT TO THE CHAIR BY 
 | SERVER-VEIL 29's two lines and SERVER-VEIL 30's one line | NOT FOUND (as above) |
 A label marked NOT FOUND is reopened only if the chair's tables carry its particulars by message.
 
-## SERVER-VEIL 34: RESUME PLAN (written 2026-12-14 18:40 UTC)
+## ROW (2), CONTINUED: THE CHAIR'S TABLES AND ITS TWO ROWS (reached this seat at 18:48 UTC; written 2026-12-14 18:53 UTC; CONFIRMED where a case ran)
+The chair's tables reached this seat by message and carry no particulars for the rows marked NOT FOUND above: each stays CLOSED
+AS NOT FOUND, by label. The chair's two rows, each measured by execution (a field of 30 made towns on the twin; one served
+record of each road on the local chain; the mint's search on a short made case outside the repository), nothing cured, the
+table SENT TO THE CHAIR BY MESSAGE:
+| label | word |
+| --- | --- |
+| THE KEY'S REACH, (i) every other pick a page makes when it opens | HOLDS |
+| THE KEY'S REACH, (ii) the seedless copy taking a seed of its own | MEASURED; no build before the chair's word |
+| THE KEY'S REACH, (iii) the stored seed on any road | DOES NOT HOLD (no road serves it) |
+| THE MINT'S LENGTH | HOLDS; no cure before the chair's word |
+
+## SERVER-VEIL 34: RESUME PLAN (written 2026-12-14 18:40 UTC; at 18:53 UTC: (2) is whole and SENT, the chair rules THE KEY'S REACH and THE MINT'S LENGTH)
 A successor on another account starts here alone, in the start file's order: (2) is SENT and asks the chair's word on THE KEY'S
 REACH, whose cure no batch of T-6 point 4 holds; read the chair's ruling on the record (COMMON point 12) before (3). Then (3) THE
 MEETING: merge `lane/players-gain-build-2026-12-14` at the newest sha the chair's record names for it, by git's own merge, and run
