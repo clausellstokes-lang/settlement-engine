@@ -16,7 +16,7 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
 | 11:54 | the chair's message: the stop's two rows SIGNED; merge 39's rows of this lane (the anchors walker, the census) | BUILT, the second push (its first commit) |
 | section 4 | Reference | BUILT, the second push (its second commit) |
 | section 5 | Frequently asked questions | BUILT, the second push (its second commit, with section 4: one file holds both) |
-| section 3 | The living world, hidden whole behind its shut door, its anchor unpublished (seating (iii)) | LEFT |
+| section 3 | The living world, hidden whole behind its shut door, its anchor unpublished (seating (iii)) | BUILT, the third push |
 | (b) | the share's sentences in the chair's signed words | LEFT |
 
 ### (iv) AND (ii): ONE SMALL COMMIT
@@ -103,6 +103,34 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
   `presumptionClasses.walker` 1, `presumedThings.walker` 1 (arm 1: the compendium's made file and three tabs) and
   `negativeAssertionAnchor.walker` 1 (house names' and the plain dossier's files): each now names only other lanes' files.
 
+### SECTION 3, THE LIVING WORLD (behaviour, the seating message's (iii), SIGNED BY THE CHAIR: red first, one plant)
+
+- THE ONE QUESTION: `isPublished(id)` in `src/lib/aboutMapping.js`, the About manifest's own module: a unit may name the
+  door its whole section stands behind (`door`, a new optional field; only `living` names one, `DOOR.REALM`), and its
+  anchor is published only while that door is open, read from `doorClosed` (the doors' one record,
+  `src/lib/underDevelopment.js`, a leaf). `publishedUnitsForView(view)` is the list of published anchors. The manifest
+  `ABOUT_UNITS` stays whole (the split's totality pins and the blurb table read it unchanged).
+- READERS: the Guide's index reads `publishedUnitsForView` (the line goes with the section); the section is drawn under
+  `isPublished('living')`, its block mark gone (it marked a section now never drawn shut); `destinationForLegacyTab`, the
+  one writer of a link from another address to a Guide anchor (`/how-to?tab=living`, via `routes.js`), sends an
+  unpublished anchor to its page's top. No other page links to `#the-living-world` (searched `src`).
+- THE EDGE GUARD: `aboutMapping.js` (read by `routes.js`, the first page) now imports `underDevelopment.js`, a leaf that
+  imports nothing; `tests/architecture/engineCoreLazyEdge.test.js` by name: GREEN (3 of 3). No other import moved.
+- RED FIRST: `doorsGuideHowToUse`, a new case (shut: no `#the-living-world`, no h2, no index link, all anchored;
+  `isPublished('living')` false; the legacy link to the Guide's top, `power`'s kept) and the opened case (all return, the
+  section's canon sentence with it); marks 4 to 1 (the Navigation's Realm line alone). RED on the base, 4 of 5. GREEN on
+  the cure. PLANT: `isPublished` made to ignore the door (`true ||`): the three shut cases RED; taken out, sha256 equal.
+- `aboutSplit` (SIGNED BY THE CHAIR, (iii)): the pin that every published anchor renders keeps its assertion letter for
+  letter, its loop reading `isPublished`; the DOM pins (the index's list, its count, its labels, the scroll margins on
+  each and across both pages) read `publishedUnitsForView`; the legacy link's pin expects the page's top for an
+  unpublished anchor; the canon sentence's pin expects the section absent while shut (asserted with the door opened in
+  `doorsGuideHowToUse`). `guideGrammar` arm 3 and `howToUseLivingWorld`'s two (the heading by the door; the section's
+  content read from `LivingWorldTab` itself, which the Guide mounts as it stands) re-aimed the same way (SIGNED, N-96).
+- HOLDERS BY NAME (34 files: section 5's, every test naming the About manifest, the living world's component or its
+  anchor, the edge guard): green but the same other lanes' and base's reds as section 5's list.
+- NOT REWRITTEN, by the ruling: the section's words and its index line stand behind the door as they were (the index's
+  "The premium layer" with them); they are read when the Realm opens.
+
 ### SIGNED BY THE SEAT (N-96), PLAIN LAST 3
 
 | file | old | new | cause |
@@ -114,6 +142,7 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
 | `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js` | the Reference's row; CEILING 23, CEILING_LINES 24 | (row out); 22, 23 | section 4: the line cured |
 | `tests/components/doorsGuideHowToUse.test.jsx` | custom content as plain words with a mark; the Realm's map heading with its mark; marks 6 and 5 | both absent while shut (anchored); 4 and 4; the group returns when opened | section 4: 5 (e) |
 | `tests/components/aboutCurrent.test.jsx` | anchors `${library} tab` / `{LIBRARY} tab` | `In the ${library}` / `In the {LIBRARY}` | section 4: the Campaigns row left |
+| `tests/components/guideGrammar.test.jsx`, `tests/ui/howToUseLivingWorld.test.jsx` | arm 3 over every manifest unit; the living world's heading and content read from the Guide | arm 3 over the published units; the heading by the door; the content from `LivingWorldTab` | section 3: (iii) |
 | (a reading, N-96 (b)) | sections 4 and 5 each pushed alone | one commit, with the 11:54 rows in a commit of their own, one push | one file holds both sections' lines; the owner's line near |
 
 ### FOR THE JOINER, PLAIN LAST 3
@@ -126,6 +155,7 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
 | `tests/lint/presumedThings.widened.register.json` | 8 stale rows out; two rows banked (the chair's 11:54 signing) |
 | `tests/components/handbookClaimsParity.test.js`, `tests/ui/howToUseLivingWorld.test.jsx` | anchored negatives (merge 39 (a)) |
 | `src/components/HowToUse.jsx`, `src/copy/en.js`, `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js`, `tests/components/doorsGuideHowToUse.test.jsx`, `tests/components/aboutCurrent.test.jsx` | sections 4 and 5 |
+| `src/lib/aboutMapping.js`, `src/components/HowToUse.jsx`, `tests/components/doorsGuideHowToUse.test.jsx`, `tests/components/aboutSplit.test.jsx`, `tests/components/guideGrammar.test.jsx`, `tests/ui/howToUseLivingWorld.test.jsx` | section 3 |
 
 ### RESUME PLAN, PLAIN LAST 3 (for a successor on another account, from this file alone)
 
@@ -133,11 +163,11 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
    `lane/chair-2026-11-08`), `prompts/START-PLAIN-LAST-3.txt` there with what it takes by pointer, the chair's entries
    from N-136 on that name PLAIN LAST or this lane, this part of this file and OLD-NEW.md.
 2. The lane's tip is the base; its reds are those named under section 5's HOLDERS above (each other lanes').
-3. Sections 4 and 5 are BUILT. OWED, in order: SECTION 3, The living
+3. Sections 4, 5 and 3 are BUILT. OWED: ruling (b) of the start file, one commit. (Section 3 as built: The living
    world, as the seating message's point (iii) rules it (hidden whole while the Realm is shut, by the doors' one
    record, with its index line; its anchor unpublished while shut: the list of published anchors reads the doors'
    record; `aboutSplit`'s pin keeps its assertion letter for letter; a link to the anchor from another page drawn on the
-   same condition; red first, one plant); then ruling (b) of the start file, one commit.
+   same condition; red first, one plant).
 4. FOR THE JOIN'S ONE SIGNING: the sameness census's three slots of "Judged at the first survey" (above).
 
 ## PLAIN LAST 2 (the successor by pointer; this part is newer than everything below it)

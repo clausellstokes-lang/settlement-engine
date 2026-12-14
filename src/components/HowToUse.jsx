@@ -38,7 +38,7 @@ import { GOLD, ANCHOR_OFFSET, FS, swatch } from './theme.js';
 import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE, FOUNDER_SEATS } from '../config/tierFacts.js';
 import { useFlag } from '../lib/flags.js';
 import LivingWorldTab from './howto/LivingWorldTab.jsx';
-import { anchorFor, unitsForView, ABOUT_GUIDE_VIEW } from '../lib/aboutMapping.js';
+import { anchorFor, publishedUnitsForView, isPublished, ABOUT_GUIDE_VIEW } from '../lib/aboutMapping.js';
 import { NAV } from '../lib/routes.js';
 import { t } from '../copy/index.js';
 import useAboutHashScroll from './about/useAboutHashScroll.js';
@@ -144,7 +144,7 @@ function SectionNav() {
       {/* RULED-2 row N6 (the roadmap's 4.I2, add 1): the index's three words, the one wording this page adds. */}
       <p className="guide-index-head">In this guide</p>
       <ul className="sg-roll guide-roll">
-        {unitsForView(ABOUT_GUIDE_VIEW).map((u) => (
+        {publishedUnitsForView(ABOUT_GUIDE_VIEW).map((u) => (
           <li key={u.id}>
             <a href={`#${u.anchor}`}>
               <span>{u.heading}</span>
@@ -592,9 +592,10 @@ export default function HowToUse() {
           content, so de-collapsing preserves it exactly (design §3). */}
       <GuideSection unit="quick" heading="Quick start"><QuickStart /></GuideSection>
       <GuideSection unit="power" heading="Power user"><PowerUser /></GuideSection>
+      {/* PLAIN LAST 3, section 3 (the chair's ruling (iii)): the living world stands whole behind the Realm's door, so it
+          is drawn, with its index line and its anchor, only while that door is open (lib/aboutMapping.js isPublished). */}
+      {isPublished('living') && (
       <GuideSection unit="living" heading="The living world">
-        {/* The living world runs on the closed Realm (lib/underDevelopment.js). */}
-        <UnderDevelopmentMark doors={DOOR.REALM} block />
         {/* THE WORD THE GUIDE NEVER SAID (2026-09-18). Everything downstream of
             here — the Realm, the chronicle, advancing time — acts on CANON
             settlements, and the guide described all of it without once naming the
@@ -607,6 +608,7 @@ export default function HowToUse() {
         </p>
         <LivingWorldTab />
       </GuideSection>
+      )}
       <GuideSection unit="ref" heading="Reference"><Reference /></GuideSection>
       <GuideSection unit="faq" heading="Frequently asked questions"><Faq /></GuideSection>
       </div>

@@ -34,6 +34,7 @@ vi.mock('../../src/store/index.js', () => {
 
 import HowToUse, { SHARE_ENTRY_SENTENCES, NAV_DESCRIPTIONS } from '../../src/components/HowToUse.jsx';
 import { DOOR } from '../../src/lib/underDevelopment.js';
+import * as aboutMapping from '../../src/lib/aboutMapping.js';
 import { t } from '../../src/copy/index.js';
 
 const M = 'Under development';
@@ -42,7 +43,6 @@ const marks = (c) => [...c.querySelectorAll('[data-under-development-mark]')];
 function markAfter(c, tail) {
   return marks(c).find((m) => (m.previousSibling?.textContent || '').endsWith(tail)) || null;
 }
-const heading = (c, tag, text) => [...c.querySelectorAll(tag)].find((h) => h.textContent === text);
 const CANON = `${t('canon.markCanon')} before sharing the dossier publicly.`;
 const shareEntry = (c) => [...c.querySelectorAll('span')].find((s) => s.textContent === 'Share to Gallery').nextElementSibling;
 
@@ -73,16 +73,28 @@ describe('the Guide, the doors closed', () => {
     expect(shareEntry(container).querySelector('[data-under-development-mark]')).toBeNull();
     expectAbsentWithAnchor(container.textContent, 'World Clock before sharing', CANON, 'the sharing entry');
     // row 44, RULED AGAIN (PLAIN LAST 3, section 4): the Reference's group on the Realm's map is not drawn while the
-    // Realm is shut (a group whole behind a shut door); row 46: the living world's heading carries the mark as its line
+    // Realm is shut (a group whole behind a shut door). Row 46 RULED AGAIN (section 3, the seating message's (iii)):
+    // the living world is not drawn at all while the Realm is shut (the next case).
     const h3s = [...container.querySelectorAll('h3')].map((h) => h.textContent);
     expectAbsentWithAnchor(h3s, 'The Realm\'s map', 'On the Account page', 'the Reference, the Realm shut');
-    for (const [tag, text] of [['h2', 'The living world']]) { // RULED-2 N3: sentence case
-      const m = heading(container, tag, text).nextElementSibling;
-      expect(m?.getAttribute('data-under-development-mark'), text).toBe('');
-      expect(m.style.display).toBe('block');
-    }
-    // two of the Realm (the Navigation line, the living world's heading), two of the Living World tab (its own test)
-    expect(marks(container).length).toBe(4);
+    // one of the Realm: the Navigation line on the world map
+    expect(marks(container).length).toBe(1);
+  });
+
+  test('the living world is not published while the Realm is shut: its section, its index line, its anchor, a link to it', () => {
+    // PLAIN LAST 3, section 3 (the seating message's (iii), SIGNED BY THE CHAIR): THE ANCHOR OF A SECTION BEHIND A SHUT
+    // DOOR IS NOT PUBLISHED WHILE THE DOOR IS SHUT, by the doors' one record.
+    const { container } = render(<HowToUse />);
+    expect(container.querySelector('#the-living-world')).toBeNull();
+    expect(container.querySelector('#power-user')).toBeTruthy();
+    const h2s = [...container.querySelectorAll('h2')].map((h) => h.textContent);
+    expectAbsentWithAnchor(h2s, 'The living world', 'Power user', 'the Guide, the Realm shut');
+    const index = [...container.querySelectorAll('nav a')].map((a) => a.getAttribute('href'));
+    expectAbsentWithAnchor(index, '#the-living-world', '#power-user', 'the Guide\'s index, the Realm shut');
+    expect(aboutMapping.isPublished?.('living')).toBe(false);
+    expect(aboutMapping.isPublished?.('power')).toBe(true);
+    expect(aboutMapping.destinationForLegacyTab('living')).toEqual({ view: aboutMapping.ABOUT_GUIDE_VIEW, hash: '' });
+    expect(aboutMapping.destinationForLegacyTab('power')).toEqual({ view: aboutMapping.ABOUT_GUIDE_VIEW, hash: '#power-user' });
   });
 });
 
@@ -100,12 +112,20 @@ describe('the Guide, the doors opened by the double', () => {
     expect(container.textContent).toContain('Drag any saved settlement onto the embedded fantasy map to place it geographically.');
     // The Reference's group on the Realm's map returns with the Realm's door.
     expect([...container.querySelectorAll('h3')].map((h) => h.textContent)).toContain('The Realm\'s map');
+    // The living world returns with it: its section, its index line, its anchor, a link to it.
+    expect(container.querySelector('#the-living-world')?.querySelector('h2')?.textContent).toBe('The living world');
+    // its sentence naming canon, asserted here since the section is drawn only with the door open (aboutSplit's pin)
+    expect(container.querySelector('#the-living-world').textContent).toMatch(/canon/);
+    expect(container.querySelector('#the-living-world').textContent).toMatch(/Library/);
+    expect([...container.querySelectorAll('nav a')].map((a) => a.getAttribute('href'))).toContain('#the-living-world');
+    expect(aboutMapping.isPublished('living')).toBe(true);
+    expect(aboutMapping.destinationForLegacyTab('living')).toEqual({ view: aboutMapping.ABOUT_GUIDE_VIEW, hash: '#the-living-world' });
   });
 
   test('custom content opened alone: its link returns while the Realm\'s marks stay', () => {
     H.open = [DOOR.CUSTOM_CONTENT];
     const { container } = render(<HowToUse />);
     expect(container.querySelector('a[href="/compendium?mode=custom"]')).toBeTruthy();
-    expect(marks(container).length).toBe(4);
+    expect(marks(container).length).toBe(1);
   });
 });

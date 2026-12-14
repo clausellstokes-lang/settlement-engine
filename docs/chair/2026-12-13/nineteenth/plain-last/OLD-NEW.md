@@ -224,3 +224,11 @@ The last row by the chair's ruling of 11:22 UTC: the old line told of effects no
 |---|---|---|
 | "Does SettlementForge use AI to write my settlement?" | ... Optional Narrative Refinement spends credits to turn the simulation into prose. You can keep the raw output and skip the LLM entirely. | ... Optional Narrative Refinement spends credits to turn the simulated settlement into prose. You can keep the settlement as simulated and skip the AI entirely. |
 | the line after the questions | Customer Support is on your Account page. | (gone: the refund answer and the Reference's "Customer Support" row say it) |
+
+## PLAIN LAST 3, THE GUIDE, SECTION 3, THE LIVING WORLD (behaviour; no word changed)
+
+| where | old | new |
+|---|---|---|
+| the Guide's index, "In this guide" | The living world: The premium layer: how a whole region keeps moving between sessions. | (not drawn while the Realm is shut; it returns with that door, its words as they were) |
+| the section "The living world", whole (its mark, its canon sentence, its content) | (shown, marked under development) | (not drawn while the Realm is shut; it returns with that door, as it was) |
+| an old link to the section (`/how-to?tab=living`) | lands on the section | lands on the Guide's top while the Realm is shut |
