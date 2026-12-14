@@ -133,3 +133,42 @@ FROM FILE 2's `mongols.md` (at `8fa3caa1aa`), under its head "Doubtful entries t
   this seat knows). Toragana reads as Töregene, so Töregene was not entered.
 
 THIS SEAT'S NOTE ON THAT LINE: if today's Altan-Gua is Alan-Gua, it is one name with file 1's Alan-Qo'a: keep one.
+
+### Japanese (from `names-research-b/japanese.tsv` and `japanese.md`, read at `abec4726`)
+
+THE ENTRIES THAT STAND, 92: every row the research entered.
+
+- `given-m`, 65: Naozane, Atsumori, Naoie, Kojiro, Yoichi, Yoshitsune, Yoshinaka, Kiyomori, Shigemori, Munemori,
+  Tomomori, Tadanori, Tadamori, Yoshitomo, Tameyoshi, Noriyori, Yoritomo, Yoriie, Sanetomo, Tokimasa, Yoshitoki,
+  Yasutoki, Tokiyori, Tokimune, Sadatoki, Takatoki, Moritoki, Sukenari, Takauji, Yoshisada, Yoshimitsu, Motonari,
+  Yoshimoto, Nagamasa, Mitsuhide, Toshiie, Nobunaga, Hideyoshi, Masamune, Taro, Shiro, Goro, Rokuro, Shichiro,
+  Hachiro, Kuro, Juro, Shigetada, Yoshimori, Kagetoki, Takatsuna, Kanehira, Tametomo, Yorimasa, Koremori, Shigehira,
+  Yoshiie, Masashige, Masatsura, Tadayoshi, Yoshimochi, Yoshinori, Yoshimasa, Katsuie, Ieyasu.
+- `given-f`, 27: Gio, Tomoe, Shizuka, Tora, Oichi, Hatsu, Go, Nene, Matsu, Acha, Aguri, Ako, Ishi, Amachiyo, Inucho,
+  En, Fuku, Masako, Ohime, Tokiwa, Senju, Tokuko, Sadako, Akiko, Tomiko, Shigeko, Chacha.
+- MARK `(OF A TALE)`: Gio, Tomoe and Tora are women of the war tales (the Heike, the Soga), read by eye only: give
+  them the mark, so the guard keeps each from being drawn alone (N-125 point 4).
+
+DO NOT BUILD: none.
+
+THE SHORTFALLS: the men lacked 57 by the name and 65 stand: NONE SHORT (and none if the eight doubtful entries of today
+leave, which make it 65). The women lacked 63 by the name and 27 stand, 34 with today's 7: THE WOMEN STAND SHORT BY 36
+(39 if today's three doubtful leave), at what the record gives (N-123 point 6 (b)).
+
+FROM `japanese.md`, under its head FOR THE BUILDER, unchanged:
+
+- ENTRIES THE COUNT HELD CLEAN THAT ARE OF ANOTHER AGE, read by the name: men Daisuke, Kenji, Takeshi, Hiroshi,
+  Satoshi, Isamu and Noboru are names of the modern kind, rare or absent in the age's records; Uto is placed by no work
+  this seat knows. Women Isako (a -ko name of the modern kind) and Midori (modern); Ukon is a court lady's sobriquet
+  from an office, not a name. Genji, already marked, is a clan and a hero of the tales.
+- NO ENTRY IS A DEITY'S OR A TALE'S PERSON among today's clean ones.
+- FAMILY NAMES HELD AS GIVEN NAMES: none.
+- THE GUARD (a famous person's name alone, N-23 point 4 (b)): Yoritomo, Yoshitsune, Kiyomori, Takauji, Masashige,
+  Nobunaga, Hideyoshi and Ieyasu are each one famous man's, marked so in their notes.
+- THE CALLING NAMES (Taro to Juro, Kojiro, Yoichi) are birth-order names; by N-34 point 3 (d) no sovereign bears one.
+
+AND FROM THAT SEAT'S STATE, the spelling: no long marks (Saburo, Gio, Juro, Inucho).
+
+THIS SEAT'S NOTE FOR THE EYE: the empresses' names Sadako, Akiko and Tokuko are the scholars' readings of the
+characters the age wrote (also read Teishi, Shoshi, Tokushi); Ohime is an eldest daughter's calling, as Taro is an
+eldest son's.

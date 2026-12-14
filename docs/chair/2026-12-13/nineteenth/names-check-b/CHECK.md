@@ -34,6 +34,7 @@ the Japanese; the Maya last, as the line allows. NAMES CHECK 1's re-marked rows 
 |---|---|---|---|---|---|---|---|---|
 | Nahua (row H) | `abec4726` | 62 (40 men, 22 women) | 39 (28 KNOWN, 11 SEEN) | 38 of 39 searched; 61 of 62 in all | 1 (Michin) | 0 | 0 of 11 | SOUND |
 | Mongols, file 2 (row G again) | `8fa3caa1` | 90 (40 men, 50 women): 38 one row with file 1, 52 new | 36 of the new (29 KNOWN, 7 SEEN) | 30 of 36 searched; 46 of 52 new | 6 (Güchü, Tolun, Qorijin, Quurchin, Mertei, Bayaujin) | 0 | 0 of 7 | SOUND |
+| Japanese (row K) | `abec4726` | 92 (65 men, 27 women) | 54 (36 KNOWN, 18 SEEN) | 54 of 54 searched; 92 of 92 in all | 0 | 0 | 0 of 18 | SOUND |
 
 - NAHUA: 39 of the 40 men stand, against 36 lacked by the name: THE MEN ARE NOT SHORT (one short if the four doubtful
   entries of today's list leave). All 22 women stand, against 61 lacked: THE WOMEN STAND SHORT BY 39, as the research
@@ -63,6 +64,17 @@ the Japanese; the Maya last, as the line allows. NAMES CHECK 1's re-marked rows 
   Chinggis's stepfather), and by this seat's own knowledge, not searched, both are persons of that work, Mönglik
   written Münglig by many. NAMES CHECK 1's NOT FOUND there may be a miss of spelling. Not re-read; named for the chair.
 
+- JAPANESE: every row stands. The men, 65 against 57 lacked by the name: NONE SHORT. The women, 27 entered and 7 today,
+  34 against 70: THE WOMEN STAND SHORT BY 36, as the research said. All 36 `KNOWN` rows stand: the calling names Taro to
+  Juro by a reference on the age's birth-order names; the warriors, shoguns and noblewomen by accounts of each. Five
+  rows name a work that is not the bearer's (the shoguns Yoshimochi, Yoshinori and Yoshimasa are after the Taiheiki's
+  span; Hino Tomiko and Hino Shigeko are before the Shincho Koki's); each name stands by the age's record. By eye: no
+  god's name, no title, no slur. Gio, Tomoe and Tora are women of the war tales, read by eye only: they stand under
+  N-125 point 4 and take the mark `(OF A TALE)`. Ohime is an eldest daughter's calling, as Taro is an eldest son's:
+  it stands as the calling names do. Sadako, Akiko and Tokuko are the scholars' readings of characters the age wrote
+  (Teishi, Shoshi, Tokushi): kept, and said for the eye; Sadako is of the 10th century's last years, at the edge of the
+  age held.
+
 ## SIGNED BY THE SEAT (N-96)
 
 - The sample's rule: every third SEEN row in the file's order, as NAMES CHECK 1 read it.
@@ -76,6 +88,8 @@ the Japanese; the Maya last, as the line allows. NAMES CHECK 1's re-marked rows 
 - MONGOLS: the sample of file 2 is taken over its 23 new `SEEN` rows (every third: 7), since its rows that file 1
   holds are not read again.
 - MONGOLS: the spelling of one list (apostrophes, hyphens) is named for the builder and not decided here.
+- JAPANESE: Gio, Tomoe and Tora, read by eye only, are given the mark `(OF A TALE)` for the guard, the safer of two
+  readings; a search would show whether each is also a real woman of the record.
 
 ## RESUME PLAN
 
@@ -85,9 +99,9 @@ that name this seat, then this file. Branch `lane/names-check-b-2026-12-14`; pus
 HEAD:refs/heads/lane/names-check-b-2026-12-14`, never forced, never `--no-verify`, NO PULL REQUEST.
 
 DONE: the re-marking of NAMES CHECK 1's rows (`FOR-THE-BUILDER.md`, part one); the Nahua (pushed at `019bd1fb`); the
-Mongols as one list.
+Mongols as one list (`323009c3`); the Japanese (this push).
 NEXT, IN THIS ORDER:
-1. THE JAPANESE (`names-research-b/japanese.tsv`, `japanese.md`).
-2. THE MAYA, as the line allows (`maya.tsv`, `maya.md`): not admitted as a people of their own (N-125 point 1 (d));
+1. THE MAYA, as the line allows (`maya.tsv`, `maya.md`): not admitted as a people of their own (N-125 point 1 (d));
    read what was entered.
-Push after each. Close as `NAMES CHECK 2 READ <sha>`. Messages to the chair so far: one, after the Mongols' push (the re-marking, the Nahua, the Mongols).
+Push after each. Close as `NAMES CHECK 2 READ <sha>`. Messages to the chair so far: one, after the Mongols' push (the re-marking, the Nahua, the Mongols); one after the
+Japanese.
