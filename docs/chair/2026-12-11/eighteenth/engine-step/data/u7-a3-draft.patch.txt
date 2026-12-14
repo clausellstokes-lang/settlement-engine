@@ -1,0 +1,32 @@
+diff --git a/src/lib/structuralFingerprint.js b/src/lib/structuralFingerprint.js
+index 889bca98f..42c5eb6d2 100644
+--- a/src/lib/structuralFingerprint.js
++++ b/src/lib/structuralFingerprint.js
+@@ -20,7 +20,7 @@
+  */
+ 
+ import { deriveCausalState, SYSTEM_VARIABLES } from '../domain/causalState.js';
+-import { normalizeGood } from '../domain/region/goodsCatalog.js';
++import { catalogueGoodsOfEntry } from '../domain/supply/listEntryGoods.js';
+ import { collectPlotHooks } from '../domain/dossier/plotHooks.js';
+ import { allegianceOf } from '../domain/people/allegiance.js'; // ALLEGIANCE-CAR1: the hidden allegiance's one reader (J-1)
+ import { TITLE_ORDER } from '../data/people/titleSecretsPresentations.js'; // ALLEGIANCE-CAR4: the 147 fallback titles (item 15), counted, never copied
+@@ -164,11 +164,13 @@ function tradeGoodIdList(list) {
+   const seen = new Set();
+   let customCount = 0;
+   for (const item of arr(list)) {
+-    let good;
+-    try { good = normalizeGood(item); } catch { good = null; }
+-    if (!good) continue;
+-    if (good.custom) { customCount += 1; continue; }
+-    if (!seen.has(good.id)) { seen.add(good.id); ids.push(good.id); }
++    let goods;
++    try { goods = catalogueGoodsOfEntry(item); } catch { goods = []; }
++    if (!goods.length) continue;
++    if (goods.every((good) => good.custom)) { customCount += 1; continue; }
++    for (const good of goods) {
++      if (!good.custom && !seen.has(good.id)) { seen.add(good.id); ids.push(good.id); }
++    }
+   }
+   return { ids, customCount };
+ }

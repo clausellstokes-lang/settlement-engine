@@ -37,7 +37,8 @@
  * PURE, TOTAL, DETERMINISTIC: no clock, no RNG, no I/O, no store, no mutation.
  */
 
-import { normalizeGood } from '../region/goodsCatalog.js';
+// ENGINE STEP 7 unit 2 (a2) (ii), N-12: a value carrying a good's own id is read at the door
+import { keyedGoodId } from '../supply/listEntryGoods.js';
 import { livedNeighbours } from './routeNetworkConsumers.js';
 import { routeLifecycleActive } from './routeNetworkLedger.js';
 
@@ -84,8 +85,8 @@ function count(value) {
  * @returns {string}
  */
 export function arteryGoodId(value) {
-  const good = normalizeGood(/** @type {never} */ (value));
-  return good && good.id ? String(good.id) : '';
+  const id = keyedGoodId(value);
+  return id ? String(id) : '';
 }
 
 /**

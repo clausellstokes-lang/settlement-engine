@@ -154,6 +154,10 @@ const CULTURE_READERS = Object.freeze([
   'src/generators/aiLayer.js',
   'src/generators/computeActiveChains.js',
   'src/generators/demandProfile.js',
+  // 2026-12-13 (STAPLE BUILD 5, U5's second cut): economy/economicState.js JOINED the set as a REAL reader: it hands a
+  // blend's two culture keys (`cultureKeys`, the economy step's `culturalIdentity.sourceKeys`) to the food writer whose
+  // record is stored, so a culture change moves the staple's mix there.
+  'src/generators/economy/economicState.js',
   'src/generators/economy/foodBalance.js',
   // 2026-11-18 (CLOSE-SWEEP S4 item 1; DEBT-1 part C 4f57f0c46, JOIN-17 point 31): economy/foodBaseNumbers.js JOINED the set
   // through the word "agriculture" (`agricultureCapacity`, in grownShareOf's doc), its hunk moved verbatim out of
@@ -187,6 +191,10 @@ const CULTURE_READERS = Object.freeze([
   // terrain's strength as TERRAIN_DATA spells it, now a key of STRENGTH_SUPPORT; it reads no culture (the foodLand.js
   // precedent: reported, not filtered).
   'src/generators/resourceGenerator.js',
+  // 2026-12-13 (STAPLE BUILD 1 U1, c139d6af47; E-155 point 4 (a)): stapleOf.js JOINED the set as a REAL reader: the staple's
+  // leaning is read by culture key (`STAPLE_LEANINGS`, `stapleMixOf`), so a culture change moves the staple's leaning and
+  // so its mix of bread grain, rice and maize.
+  'src/generators/stapleOf.js',
   'src/generators/steps/assembleSettlement.js',
   'src/generators/steps/buildGenerationContext.js',
   'src/generators/steps/economyReconcilePass.js',

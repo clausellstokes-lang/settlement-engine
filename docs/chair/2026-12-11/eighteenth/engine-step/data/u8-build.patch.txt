@@ -1,0 +1,256 @@
+diff --git a/src/domain/worldPulse/supplyKernel.js b/src/domain/worldPulse/supplyKernel.js
+index 95eea3b62..81f8ccc77 100644
+--- a/src/domain/worldPulse/supplyKernel.js
++++ b/src/domain/worldPulse/supplyKernel.js
+@@ -29,6 +29,8 @@
+ import { canonExports, canonImports } from '../canonicalAccessors.js';
+ // ENGINE STEP 7 unit 2 (a2) (i), N-7 and N-12: a list's entry is read as its goods, keyed; a handed-on id read back at the door
+ import { catalogueGoodsOfEntry, catalogueEntryOfId } from '../supply/listEntryGoods.js';
++// ENGINE STEP 11 (N-29 point 7 (d) to (f), signed 11:40 UTC on 2026-12-13): the export writer's own gate, one read
++import { exportWritingHouses, institutionMatchesProcessor } from '../../generators/computeActiveChains.js';
+ import { warFrontsInto, warFrontsFrom } from './warFrontReads.js';
+ import { withImpairment, withoutEventImpairments } from '../entities/status.js';
+ import {
+@@ -371,6 +373,29 @@ export function countProducingChains(settlement, goodId) {
+   return n;
+ }
+ 
++/**
++ * THE HOUSES THAT WRITE AN EXPORT ENTRY, EACH COUNTED AS ITS OWN CHAIN (ENGINE STEP 11; N-29 point 7 (d) to (f), signed by
++ * the chair at 11:40 UTC on 2026-12-13): an entry the export writer writes on a house's standing holds that house's own
++ * chain, once for each such house of the town, unless a chain of that house already counts for the good. The houses are
++ * the writer's own (`computeActiveChains.js :: exportWritingHouses`, the gates it reads to write the entry), read
++ * through the same function and the same matching; the kernel keeps no copy of a gate. A good is one producer however
++ * many of the town's entries name it, so the houses are those of every such entry, each house once.
++ * @param {SupplySettlement} settlement @param {string} goodId @returns {number}
++ */
++export function countWritingHouses(settlement, goodId) {
++  const config = /** @type {{ config?: { nearbyResourcesNative?: unknown, nearbyResources?: unknown } }} */ (settlement)?.config || {};
++  const nearby = /** @type {string[]} */ (Array.isArray(config.nearbyResourcesNative) ? config.nearbyResourcesNative
++    : Array.isArray(config.nearbyResources) ? config.nearbyResources : []);
++  const houses = new Set();
++  for (const entry of canonExports(settlement) || []) {
++    if (!catalogueGoodsOfEntry(/** @type {import('../region/goodsCatalog.js').GoodInput} */ (entry)).some((g) => g.id === goodId)) continue;
++    for (const house of exportWritingHouses(entry, settlement?.institutions || [], nearby)) houses.add(house);
++  }
++  if (!houses.size) return 0;
++  const counting = (settlement?.economicState?.activeChains || []).filter((chain) => countProducingChains({ economicState: { activeChains: [chain] } }, goodId) > 0);
++  return [...houses].filter((house) => !counting.some((chain) => (chain?.processingInstitutions || []).some((p) => institutionMatchesProcessor(house, p)))).length;
++}
++
+ /**
+  * The sparse producer sources: each (settlement, good) that EXPORTS a shippable good,
+  * with a finite production RATE derived from its activeChains + the warehouse cap. A
+@@ -392,7 +417,7 @@ export function buildProducers(snapshot, localSettlements) {
+         const pk = `${sid}:${g.id}`;
+         if (seen.has(pk)) continue;
+         seen.add(pk);
+-        const rate = productionRateFor({ producingChainCount: countProducingChains(settlement, g.id) });
++        const rate = productionRateFor({ producingChainCount: countProducingChains(settlement, g.id) + countWritingHouses(settlement, g.id) });
+         producers.push({ settlementId: sid, good: g.id, rate, cap: originStockCap(rate) });
+       }
+     }
+diff --git a/src/generators/computeActiveChains.js b/src/generators/computeActiveChains.js
+index b9e20e347..139778ae8 100644
+--- a/src/generators/computeActiveChains.js
++++ b/src/generators/computeActiveChains.js
+@@ -771,6 +771,55 @@ export function strikeExcludedGood(list, key, val) {
+   return name && val.allow === false ? list.filter(e => !e.toLowerCase().includes(name.toLowerCase())) : list;
+ }
+ 
++/**
++ * THE GATE OF A LAND'S GOOD, ONE READ (ENGINE STEP 11; N-29 point 7 (d) to (f), signed by the chair at 11:40 UTC on
++ * 2026-12-13): the gates the export writer asks of a town's houses before it sells the good `good` of the ground `rk`,
++ * each read here and nowhere else: the ground's extraction gate (`RESOURCE_EXTRACTION_GATES`), the good's processing
++ * gate (`RESOURCE_GOOD_INST_GATES`), and the houses that work the good (`GOOD_WORKING_HOUSES`, the town's houses but its
++ * fabric; never on the defended pass, whose toll is its own house). `open`: every gate has a house of the town that
++ * matches it (the writer's question). `houses`: each house of the town that ALONE matches every gate, so that the entry
++ * is written on its standing; none where the good asks no gate (the land alone writes it).
++ * @param {string} rk @param {string} good @param {ReadonlyArray<any>} [institutions]
++ * @returns {{ open: boolean, houses: any[] }}
++ */
++export function landGoodGate(rk, good, institutions = []) {
++  const insts = institutions || [];
++  const housed = insts.filter(i => i && !isFabricInstitution(i));
++  /** @type {{ kws: readonly string[], among: ReadonlyArray<any> }[]} */
++  const gates = [];
++  const extraction = /** @type {Record<string, string[]>} */ (RESOURCE_EXTRACTION_GATES)[rk]; if (extraction) gates.push({ kws: extraction, among: insts });
++  const processing = /** @type {Record<string, Record<string, string>>} */ (RESOURCE_GOOD_INST_GATES)[rk]?.[good]; if (processing) gates.push({ kws: [processing], among: insts });
++  const working = rk !== 'defended_pass' ? /** @type {Record<string, readonly string[]>} */ (GOOD_WORKING_HOUSES)[good] : null; if (working) gates.push({ kws: working, among: housed });
++  const opens = (/** @type {any} */ i, /** @type {{ kws: readonly string[], among: ReadonlyArray<any> }} */ g) => g.among.includes(i) && g.kws.some(kw => institutionMatchesGate(i, kw));
++  return {
++    open: gates.every(g => g.among.some(i => opens(i, g))),
++    houses: gates.length ? insts.filter(i => gates.every(g => opens(i, g))) : [],
++  };
++}
++
++/**
++ * THE HOUSES ON WHOSE STANDING THE EXPORT WRITER WRITES AN ENTRY (ENGINE STEP 11; the chair's signing of 11:40 UTC on
++ * 2026-12-13): every house of the town that alone opens the gate of a land's good the entry names (`landGoodGate`, over
++ * the town's grounds that give it), and every house the service map's row matches whose export the entry is (the rows
++ * `deriveInstitutionalServices` walks). Its trailing marks of occupation and siege are peeled; a transit entry is a
++ * chain's, and no house writes it here. The world pulse's producers read it (`supplyKernel.js :: buildProducers`).
++ * @param {unknown} entry @param {ReadonlyArray<any>} [institutions] @param {ReadonlyArray<string>} [nearbyResources]
++ * @returns {any[]}
++ */
++export function exportWritingHouses(entry, institutions = [], nearbyResources = []) {
++  let base = String(entry ?? '');
++  if (/ \(transit\)/.test(base)) return [];
++  for (let again = true; again;) {
++    again = false;
++    for (const mark of [' (taxed by occupation)', ' (naval route only)']) if (base.endsWith(mark)) { base = base.slice(0, -mark.length); again = true; }
++  }
++  const insts = institutions || [];
++  const out = new Set();
++  for (const rk of nearbyResources || []) if ((RESOURCE_DATA[rk]?.tradeGoods || []).includes(base)) landGoodGate(rk, base, insts).houses.forEach(h => out.add(h));
++  for (const row of institutionalServiceRows(insts)) if (row.service.exportable && row.service.exportLabel === base) row.houses.forEach(h => out.add(h));
++  return [...out];
++}
++
+ export function deriveExportsFromChains(
+   activeChains,
+   nearbyResources,
+@@ -821,20 +870,14 @@ export function deriveExportsFromChains(
+     if (depletedKeys.has(rk)) return; // depleted: no surplus to export
+     const rd = RESOURCE_DATA[rk];
+     if (!rd?.tradeGoods) return;
+-    // Extraction gate: some resources require an institution to access at commercial scale.
+-    // Without a mine you can't export iron ore; without a sawmill/woodcutter you can't export timber.
+-    const extractionKws = RESOURCE_EXTRACTION_GATES[rk];
+-    if (extractionKws && !extractionKws.some(kw => _hasInstForGate(kw))) return;
+-    // Processing gate: finished goods within this resource require specific institutions.
+-    const gatesForResource = RESOURCE_GOOD_INST_GATES[rk] || {};
+     // FOOD-EXPORTS: the land's food goods are offered as a surplus only when the food
+     // record says the place grows more than it eats (foodBalance.js :: offersFoodSurplus).
+     // F3 unit 2b: its own-food processed goods (cheese, dried fruit, dairy) only on a surplus too.
+     ownFoodGoodsHeldByFoodRecord(goodsHeldByFoodRecord(rd.tradeGoods, foodRecord), rk, foodRecord).forEach(g => {
+-      const requiredInst = gatesForResource[g];
+-      if (requiredInst && !_hasInstForGate(requiredInst)) return; // institution not present
++      // The gates of the land's good (the extraction gate, the good's processing gate, the houses that work it), read
++      // once by `landGoodGate`, which the world pulse's producers read too (ENGINE STEP 11).
++      if (!landGoodGate(rk, g, institutions).open) return; // institution not present
+       if (refusedOnly.has(g.toLowerCase())) return; // the card says the chain does not yield it now
+-      if (rk !== 'defended_pass' && !goodWorkedHere(g, housedHere)) return; // C1-E: no house here works it (the pass is its toll's house)
+       exports.add(g);
+     });
+   });
+@@ -1187,7 +1230,17 @@ const WATER_WORKING_HOUSES = ['ferry', 'barge', 'shipyard', 'boatyard', 'fisher'
+ const AIRSHIP_FREIGHT_OUTPUT = 'Airship freight services';
+ const AIRSHIP_FREIGHT_EXPORT = 'Airship freight services (cargo, mooring)';
+ export function deriveInstitutionalServices(institutions = []) {
+-  const services = [];
++  return institutionalServiceRows(institutions).map(row => row.service);
++}
++
++/**
++ * The service map walked once (ENGINE STEP 11): each service the town's houses give, with the houses its row matches,
++ * the one walk `deriveInstitutionalServices` and `exportWritingHouses` read.
++ * @param {ReadonlyArray<any>} institutions @returns {{ houses: any[], service: any }[]}
++ */
++function institutionalServiceRows(institutions = []) {
++  /** @type {{ houses: any[], service: any }[]} */
++  const rows = [];
+   const usedLabels = new Set();
+ 
+   INSTITUTIONAL_SERVICE_MAP.forEach(def => {
+@@ -1195,9 +1248,9 @@ export function deriveInstitutionalServices(institutions = []) {
+     // substring fallback for unstamped — matched[] still reports display names.
+     // id-match === substring-match for catalog institutions by construction, so
+     // the derived services are byte-identical for generated rosters.
+-    const matched = institutions
+-      .filter(i => def.patterns.some(p => institutionMatchesKeyword(i, p)))
+-      .map(i => (i.name || '').toLowerCase());
++    const houses = institutions
++      .filter(i => def.patterns.some(p => institutionMatchesKeyword(i, p)));
++    const matched = houses.map(i => (i.name || '').toLowerCase());
+     if (matched.length === 0) return;
+     if (def.requiresAny && !institutions.some(i => def.requiresAny.some(p => institutionMatchesKeyword(i, p)))) return;
+     if (usedLabels.has(def.incomeLabel)) return;
+@@ -1213,7 +1266,7 @@ export function deriveInstitutionalServices(institutions = []) {
+       && institutions.some(i => institutionMatchesKeyword(i, 'airship docking'))
+       && !institutions.some(i => WATER_WORKING_HOUSES.some(p => institutionMatchesKeyword(i, p)));
+ 
+-    services.push({
++    rows.push({ houses, service: {
+       type: 'institutional_service',
+       label: def.incomeLabel,
+       icon: def.icon,
+@@ -1225,10 +1278,10 @@ export function deriveInstitutionalServices(institutions = []) {
+       exportable: def.exportable,
+       institutions: matched.slice(0, 2),
+       status: 'operational', // services don't impair unless institution itself is gone
+-    });
++    } });
+   });
+ 
+-  return services;
++  return rows;
+ }
+ 
+ /**
+diff --git a/tests/joins/listEntryGoodsKeyed.test.js b/tests/joins/listEntryGoodsKeyed.test.js
+index 354b4ff4e..faa201fa1 100644
+--- a/tests/joins/listEntryGoodsKeyed.test.js
++++ b/tests/joins/listEntryGoodsKeyed.test.js
+@@ -186,6 +186,61 @@ describe('(a2) (i): the world pulse\'s other readers and the regional state read
+     const settlement = { ...town('a', [entry]), economicState: { primaryExports: [entry], activeChains: [{ outputs: ['Contraband goods'] }] } };
+     expect(buildProducers({ settlements: [{ id: 'a', settlement: /** @type {never} */ (settlement) }] }, new Map()).map((p) => [p.good, p.rate])).toEqual([['supply.contraband', productionRateFor({ producingChainCount: 1 })]]);
+   });
++  // ENGINE STEP 11 (N-29 point 7 (d) to (f); the chair's signing of 11:40 UTC on 2026-12-13): AN ENTRY A HOUSE WRITES
++  // HOLDS THAT HOUSE'S OWN CHAIN, once for each such house of the town, read through the export writer's own gate.
++  const house = (/** @type {string} */ name, /** @type {string} */ catalogId) => ({ name, catalogId });
++  const madeTown = (/** @type {string} */ entry, /** @type {object[]} */ institutions, /** @type {string[]} */ nearbyResources, /** @type {object[]} */ activeChains = []) => ({
++    ...town('a', [entry]), tier: 'town', institutions, config: { nearbyResources }, economicState: { primaryExports: [entry], activeChains },
++  });
++  const rateOf = async (/** @type {object} */ settlement) => {
++    const { buildProducers } = await import('../../src/domain/worldPulse/supplyKernel.js');
++    return buildProducers({ settlements: [{ id: 'a', settlement: /** @type {never} */ (settlement) }] }, new Map()).map((p) => [p.good, p.rate]);
++  };
++  const MADE = {
++    // the land's good gate (the good's processing gate): foraging areas give "Alchemical reagents" by an alchemist
++    reagents: madeTown('Alchemical reagents', [house('Alchemist shop', 'alchemist_shop')], ['foraging_areas']),
++    // the extraction gate: the precious-metal deposit is opened by a mine or a smelter, each alone
++    metals: madeTown('Precious metals', [house('Mine', 'mine'), house('Smelter', 'smelter')], ['precious_metals']),
++    // the service map's row: the planar traders and the planar embassy, each its own house
++    planar: madeTown('Planar trade access', [house('Planar traders', 'planar_traders'), house('Planar embassy', 'planar_embassy')], []),
++  };
++  test('the land\'s good gate: "Alchemical reagents" written on the Alchemist shop\'s standing holds its chain, one chain\'s rate (ENGINE STEP 11)', async () => {
++    const { productionRateFor } = await import('../../src/domain/spatial/commodityFlow.js');
++    expect(await rateOf(MADE.reagents)).toEqual([['arcane_reagents', productionRateFor({ producingChainCount: 1 })]]);
++  });
++  test('the extraction gate: "Precious metals" written on a Mine\'s and a Smelter\'s standing holds two chains, each house once (ENGINE STEP 11)', async () => {
++    const { productionRateFor } = await import('../../src/domain/spatial/commodityFlow.js');
++    expect(await rateOf(MADE.metals)).toEqual([['supply.precious_metals', productionRateFor({ producingChainCount: 2 })]]);
++  });
++  test('the service map\'s row: "Planar trade access" given by the Planar traders and the Planar embassy holds two chains (ENGINE STEP 11)', async () => {
++    const { productionRateFor } = await import('../../src/domain/spatial/commodityFlow.js');
++    expect(await rateOf(MADE.planar)).toEqual([['supply.planar_access', productionRateFor({ producingChainCount: 2 })]]);
++  });
++  test('a house whose own chain already counts for the good is not counted again; the land alone writes no house\'s chain (ENGINE STEP 11)', async () => {
++    const { productionRateFor } = await import('../../src/domain/spatial/commodityFlow.js');
++    const counted = madeTown('Precious metals', [house('Mine', 'mine')], ['precious_metals'], [{ outputs: ['Precious metals'], processingInstitutions: ['Mine'] }]);
++    expect(await rateOf(counted)).toEqual([['supply.precious_metals', productionRateFor({ producingChainCount: 1 })]]);
++    const grove = madeTown('Sacred wood', [house('Beekeeper', 'beekeeper')], ['ancient_grove']);
++    expect(await rateOf(grove)).toEqual([['supply.sacred_wood', productionRateFor({ producingChainCount: 0 })]]);
++  });
++  test('a good is one producer however many entries name it: "Alchemical reagents" after the grove\'s "Ritual components" (the same good) still holds the Alchemist quarter\'s chain (ENGINE STEP 11)', async () => {
++    const { productionRateFor } = await import('../../src/domain/spatial/commodityFlow.js');
++    const both = { ...madeTown('Ritual components', [house('Alchemist quarter', 'alchemist_quarter')], ['ancient_grove', 'foraging_areas']) };
++    both.economicState = { primaryExports: ['Ritual components', 'Alchemical reagents'], activeChains: [] };
++    expect(await rateOf(both)).toEqual([['arcane_reagents', productionRateFor({ producingChainCount: 1 })]]);
++  });
++  test('THE WRITER AND THE KERNEL CANNOT PART: the kernel counts exactly the houses each of which alone makes the export writer write the entry (ENGINE STEP 11)', async () => {
++    const { countWritingHouses } = await import('../../src/domain/worldPulse/supplyKernel.js');
++    const CAC = await import('../../src/generators/computeActiveChains.js');
++    for (const s of Object.values(MADE)) {
++      const entry = s.economicState.primaryExports[0];
++      const writes = (/** @type {object} */ h) => CAC.deriveExportsFromChains([], s.config.nearbyResources, 'town', 'road', [], {}, [], [h]).includes(entry)
++        || CAC.deriveServiceExports(CAC.deriveInstitutionalServices([h])).includes(entry);
++      const byWriter = s.institutions.filter(writes).length;
++      expect(byWriter).toBeGreaterThan(0);
++      for (const g of catalogueGoodsOfEntry(entry)) expect([entry, countWritingHouses(/** @type {never} */ (s), g.id)]).toEqual([entry, byWriter]);
++    }
++  });
+   test('the research fingerprint reads its trade lists through the door: "Sacred wood" is copied as its own good, not fuel; "Incense and votive candles" is copied, not counted; a custom entry is still counted (N-7 point 4 (1) (a3))', async () => {
+     const { extractSettlementFingerprint } = await import('../../src/lib/structuralFingerprint.js');
+     const fp = extractSettlementFingerprint({ tier: 'town', economicState: { primaryExports: ['Sacred wood', 'Salt', 'Voss family heirloom daggers'], primaryImports: ['Incense and votive candles', 'Grain'] } });

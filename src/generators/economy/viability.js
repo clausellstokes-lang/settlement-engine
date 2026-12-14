@@ -24,7 +24,7 @@ import {
 import { isTradeRouteDisconnected } from '../../domain/tradeRouteSemantics.js';
 import { minorRoutesReach } from '../../domain/facts/tradeReach.js'; // BAR6-RECORD (c): isolated with a minor route is a poor road
 import { waterOf } from '../../domain/facts/water.js'; import { factsOf } from '../../domain/facts/factsOf.js'; // CENSUS-1f: one line
-import { hasMarketInstitution } from '../../domain/facts/market.js';
+import { hasMarketInstitution } from '../../domain/facts/market.js'; import { storedStapleOf } from '../stapleOf.js'; // STAPLE BUILD 10, K5
 import { defenseTraditionNamesOf } from '../../domain/institutions/defenseInstitutionBuckets.js'; import { craftsAbsentFrom, namesBankOrMoneyHouse } from '../../domain/facts/institutions.js'; import { namesAlchemistHouse } from '../../domain/facts/magic.js'; // TAIL-CLOSE-SRC-4: one line
 
 const SUPPLY_CHAIN_GROUPS = /** @type {Array<{ chains: Array<any> }>} */ (Object.values(SUPPLY_CHAIN_NEEDS));
@@ -467,7 +467,7 @@ export const generateEconomicViability = (settlement, terrainType = null, nearby
   const suggestions = [];
   const plotHooks = [];
 
-  const { population, institutions: insts, config, economicState } = settlement;
+  const { population, institutions: insts, config, economicState, stapleWithheld } = settlement; // STAPLE BUILD 8, K1: `stapleWithheld`, the rows the staple withheld (generateNarratives.js)
   const tier = settlement.tier || config?.tier || config?.settType || 'village';
   const cfg = { ...(config || {}), tier };
   const terrain = terrainType ? TERRAIN_DATA[terrainType] : null;
@@ -475,7 +475,7 @@ export const generateEconomicViability = (settlement, terrainType = null, nearby
   // Food/supply viability. Thread the canonical economicState.foodSecurity so the
   // viability foodBalance is a VIEW of the single-writer food model, not a second
   // independent derivation that can disagree on the deficit sign (generators-domain-4).
-  const foodAnalysis = deriveFoodBalanceAnalysis(population, terrain, insts, cfg, economicState?.foodSecurity || null);
+  const foodAnalysis = deriveFoodBalanceAnalysis(population, terrain, insts, cfg, economicState?.foodSecurity || null, stapleWithheld || []);
   issues.push(...foodAnalysis.issues);
   warnings.push(...foodAnalysis.warnings);
   plotHooks.push(...foodAnalysis.plotHooks);
@@ -495,7 +495,7 @@ export const generateEconomicViability = (settlement, terrainType = null, nearby
   suggestions.push(...(waterAnalysis.suggestions || []));
 
   // Food balance plot hooks
-  const stabilityAnalysis = deriveSupplyRiskAnalysis(population, terrain, insts, cfg, foodAnalysis.foodBalance, () => factsOf({ institutions: insts, config: cfg, tier, economicState, stressors: birthStressorsOf(cfg) })); // CENSUS-1f: the outlook hooks resolve (the fields at hand only, R-Z)
+  const stabilityAnalysis = deriveSupplyRiskAnalysis(population, terrain, insts, cfg, foodAnalysis.foodBalance, () => factsOf({ institutions: insts, config: cfg, tier, economicState, stressors: birthStressorsOf(cfg) }), /** @type {{ need?: string }} */ (storedStapleOf(economicState?.foodSecurity?.foodRecord)).need === 'substitute' ? [] : (stapleWithheld || [])); // STAPLE BUILD 10, K5: handed as K3's rows are // CENSUS-1f: the outlook hooks resolve (the fields at hand only, R-Z)
   issues.push(...stabilityAnalysis.issues);
   warnings.push(...stabilityAnalysis.warnings);
   plotHooks.push(...stabilityAnalysis.plotHooks);

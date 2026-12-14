@@ -13,9 +13,10 @@ import { TERRAIN_DATA } from '../data/geographyData.js';
 import { customDeps } from '../lib/dependencyEngine.js';
 import { nativeSemanticNames } from '../domain/content/customContentSemanticAuthority.js';
 import { availableNativeResourceKeys } from '../domain/resourceSemantics.js';
-import { waterAccessKind } from '../domain/tradeRouteSemantics.js';
+import { hasTradeRouteConnection, waterAccessKind } from '../domain/tradeRouteSemantics.js';
 import { hasMarketInstitution } from '../domain/facts/market.js';
 import { grownShareOf, hasImportProcessor, hinterlandShareOf } from './economy/foodBalance.js';
+import { stapleOf } from './stapleOf.js';
 
 // Registered custom food effects are deliberately small and bounded. These
 // constants live beside the canonical food writer so generation, prosperity,
@@ -206,4 +207,30 @@ export function foodLandOf(tier, institutions, config, landRoute) {
     customFoodImpact, customProducerCapacityBonus, customConsumerNeedBonus,
     hinterlandShare, grownShareOfNeed,
   };
+}
+
+/**
+ * THE STAPLE OF THIS LAND (STAPLE BUILD 1, unit U3): the one reader (stapleOf.js) asked with this file's own land read,
+ * so the food writer that stores it and the roster step that keeps or withdraws the mill row ask one question of one
+ * figure. Pure, as foodLandOf is; no draw.
+ * @param {string} tier @param {Array<any>} institutions @param {Record<string, any>} config
+ * @param {string=} landRoute the route, where the caller holds it apart from the config
+ * @param {number=} normalImportPct the food record's import share, where the caller holds it (a town's bought staple)
+ * @param {string=} tradeRoute the route trade travels, where the caller holds it apart from the land's: the food writer
+ *   hands the route a siege leaves (isolated), so a besieged place buys nothing by route (E-158 point 4 (a))
+ * @param {ReadonlyArray<string>=} sourceKeys a blend's two culture keys (`culturalIdentity.sourceKeys`), where the caller
+ *   holds them; the config stores the blend's own key alone (STAPLE BUILD 5, U5's second cut)
+ */
+export function stapleOfLand(tier, institutions, config, landRoute, normalImportPct = 0, tradeRoute = undefined, sourceKeys = undefined) {
+  const land = foodLandOf(tier, institutions, config, landRoute);
+  return stapleOf({
+    tier,
+    foodSources: land.foodSources,
+    grownShareOfNeed: land.grownShareOfNeed,
+    land: { terrain: land.terrain, agricultureCapacity: land.terrainAgri, available: availableNativeResourceKeys(config) },
+    culture: { key: config.cultureProfileKey, sourceKeys },
+    routeConnected: hasTradeRouteConnection(tradeRoute || landRoute || config.tradeRouteAccess || 'road'),
+    normalImportPct,
+    roster: nativeSemanticNames(institutions || []),
+  });
 }

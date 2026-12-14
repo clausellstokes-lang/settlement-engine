@@ -1,0 +1,158 @@
+APPLY THE FIRST PART WITH: git apply --unidiff-zero (it ends at the first === line); copy the two new files out below it.
+diff --git a/src/domain/region/tradeLinks.js b/src/domain/region/tradeLinks.js
+index aa458220b..a76ae67c7 100644
+--- a/src/domain/region/tradeLinks.js
++++ b/src/domain/region/tradeLinks.js
+@@ -16 +16,2 @@
+-import { goodsIntersect } from './goodsCatalog.js';
++// ENGINE STEP 6 unit 2 (a), the chair's principle (E-141 point 5 (a)): an entry that names a good is read as its goods, keyed
++import { catalogueGoodsIntersect } from '../supply/listEntryGoods.js';
+@@ -63,2 +64,2 @@ export function deriveTradeLinks(exportsList, importsList, neighbourProfile, opt
+-  for (const m of goodsIntersect(importsList || [], np.primaryExports || [])) push(m.sourceLabel, m.id, 'import', false);
+-  for (const m of goodsIntersect(exportsList || [], np.primaryImports || [])) push(m.sourceLabel, m.id, 'export', false);
++  for (const m of catalogueGoodsIntersect(importsList || [], np.primaryExports || [])) push(m.sourceLabel, m.id, 'import', false);
++  for (const m of catalogueGoodsIntersect(exportsList || [], np.primaryImports || [])) push(m.sourceLabel, m.id, 'export', false);
+=== NEW FILE src/domain/supply/listEntryGoods.js
+/**
+ * domain/supply/listEntryGoods.js: A TRADE LIST'S ENTRY READ AS ITS GOODS, KEYED, BY THE CATALOGUE (ENGINE STEP 6, unit 2
+ * (a); the chair's principle of 22:06 UTC on 2026-12-12, E-141 point 5 (a)).
+ *
+ * EVERY READER OF A TRADE LIST READS AN ENTRY AS ITS GOODS, KEYED, THROUGH `goodsOfListName`, WHERE THE ENTRY NAMES A
+ * GOOD. For the goods catalogue's canonicaliser (`region/goodsCatalog.js :: normalizeGood`) that reads:
+ *   - an entry that names goods is read as those goods, each by the catalogue id of its row in the goods' buckets
+ *     (`data/goodBuckets.js`, the `catalogueId` column);
+ *   - a good whose row has no id is read by its PRINTED NAME (`SUPPLY_GOODS[k].name`), as the catalogue reads a name
+ *     today, never by the entry's label;
+ *   - an entry that names no good (a stored town's unresolved label) is read as the catalogue reads it today.
+ * The catalogue's file is not edited: its readers of a trade list call this door in its place. A label and its written
+ * names resolve to the same goods, so writing a list whole moves nothing here.
+ */
+import { SUPPLY_GOODS } from '../../data/supplyGoods.js';
+import { GOOD_BUCKETS } from '../../data/goodBuckets.js';
+import { goodsOfListName } from './supplyLaws.js';
+import { normalizeGood } from '../region/goodsCatalog.js';
+
+/** @typedef {import('../region/goodsCatalog.js').GoodInput} GoodInput */
+/** @typedef {NonNullable<ReturnType<typeof normalizeGood>>} EntryGood */
+
+/** @param {string} k a goods' table key @param {string} label the entry as written @returns {EntryGood | null} */
+function catalogueGoodOfKey(k, label) {
+  const id = Object.prototype.hasOwnProperty.call(GOOD_BUCKETS, k) ? GOOD_BUCKETS[/** @type {keyof typeof GOOD_BUCKETS} */ (k)].catalogueId : null;
+  if (id) return normalizeGood({ id, label });
+  const name = Object.prototype.hasOwnProperty.call(SUPPLY_GOODS, k) ? SUPPLY_GOODS[/** @type {keyof typeof SUPPLY_GOODS} */ (k)].name : '';
+  const good = name ? normalizeGood(name) : null;
+  return good ? { ...good, sourceLabel: label } : null;
+}
+
+/**
+ * The catalogue's goods an entry of a trade list means: one per good it names, keyed, in the order the goods' table
+ * resolves them, no id twice; an entry that names no good, as the catalogue reads it today.
+ * @param {GoodInput} value @returns {EntryGood[]}
+ */
+export function catalogueGoodsOfEntry(value) {
+  const goods = typeof value === 'string' ? goodsOfListName(value) : null;
+  if (!goods) {
+    const good = normalizeGood(value);
+    return good ? [good] : [];
+  }
+  /** @type {EntryGood[]} */
+  const out = [];
+  for (const k of goods) {
+    const good = catalogueGoodOfKey(k, /** @type {string} */ (value));
+    if (good && !out.some((g) => g.id === good.id)) out.push(good);
+  }
+  return out;
+}
+
+/**
+ * The first of an entry's catalogue goods, for a reader that takes one good an entry (`normalizeGood`'s own shape).
+ * @param {GoodInput} value @returns {EntryGood | null}
+ */
+export function catalogueGoodOfEntry(value) {
+  return catalogueGoodsOfEntry(value)[0] ?? null;
+}
+
+/**
+ * A trade list read keyed, as `normalizeGoodsList` reads it: every entry's goods, no id twice.
+ * @param {GoodInput | GoodInput[]} [values] @returns {EntryGood[]}
+ */
+export function catalogueGoodsOfList(values = []) {
+  const list = Array.isArray(values) ? values : [values];
+  /** @type {EntryGood[]} */
+  const out = [];
+  const seen = new Set();
+  for (const value of list) {
+    for (const good of catalogueGoodsOfEntry(value)) {
+      if (seen.has(good.id)) continue;
+      seen.add(good.id);
+      out.push(good);
+    }
+  }
+  return out;
+}
+
+/**
+ * Two trade lists' goods in common, read keyed, as `goodsIntersect` reads them.
+ * @param {GoodInput[]} [left] @param {GoodInput[]} [right]
+ * @returns {Array<EntryGood & { matchedLabel: unknown }>}
+ */
+export function catalogueGoodsIntersect(left = [], right = []) {
+  const rightById = new Map(catalogueGoodsOfList(right).map((g) => [g.id, g]));
+  /** @type {Array<EntryGood & { matchedLabel: unknown }>} */
+  const matches = [];
+  for (const good of catalogueGoodsOfList(left)) {
+    const other = rightById.get(good.id);
+    if (other) matches.push({ ...good, matchedLabel: other.sourceLabel });
+  }
+  return matches;
+}
+
+=== NEW FILE tests/joins/listEntryGoodsKeyed.test.js
+/**
+ * ENGINE STEP 6, unit 2 (a): THE CATALOGUE'S CANONICALISER READ KEYED (the chair's principle of 22:06 UTC on 2026-12-12,
+ * E-141 point 5 (a)). An entry of a trade list that names a good is read as its goods, each by its row's catalogue id
+ * (`data/goodBuckets.js`); a good with no id by its printed name, never by the label; an entry that names no good as the
+ * catalogue reads it today. The links follow that reading.
+ */
+import { describe, expect, test } from 'vitest';
+import { catalogueGoodsOfEntry, catalogueGoodsIntersect } from '../../src/domain/supply/listEntryGoods.js';
+import { normalizeGood } from '../../src/domain/region/goodsCatalog.js';
+import { deriveTradeLinks } from '../../src/domain/region/tradeLinks.js';
+
+const ids = (/** @type {string} */ e) => catalogueGoodsOfEntry(e).map((g) => g.id);
+const neighbour = (/** @type {string[]} */ exports, /** @type {string[]} */ imports = []) => ({
+  name: 'Nearby', relationshipType: 'trade_partner', primaryExports: exports, primaryImports: imports, dynamics: { economyMode: 'dependent' },
+});
+
+describe('an entry that names a good reads by its row\'s catalogue id', () => {
+  test('"table salt" is salt, "Peat blocks" fuel, "Raw gemstones" luxury goods', () => {
+    expect(ids('table salt')).toEqual(['salt']);
+    expect(ids('Peat blocks')).toEqual(['fuel']);
+    expect(ids('Raw gemstones')).toEqual(['luxury_goods']);
+  });
+  test('an entry naming two goods reads as both', () => {
+    expect(ids('Raw hides and animal products')).toEqual(['textiles', 'livestock']);
+  });
+  test('a good with no id is read by its printed name, never by the label: "Metal tools" is no iron', () => {
+    expect(normalizeGood('Metal tools')?.id).toBe('iron');
+    expect(ids('Metal tools')).not.toContain('iron');
+    expect(ids('Metal tools')).toEqual([normalizeGood('Tools')?.id]);
+  });
+  test('an entry that names no good reads as the catalogue reads it today', () => {
+    for (const e of ['Dragonbone', 'Raw dragonbone']) expect(ids(e)).toEqual([normalizeGood(e)?.id]);
+  });
+  test('the entry is kept as the match\'s label', () => {
+    expect(catalogueGoodsIntersect(['table salt'], ['Salt'])).toEqual([expect.objectContaining({ id: 'salt', sourceLabel: 'table salt', matchedLabel: 'Salt' })]);
+  });
+});
+
+describe('the links follow the keyed reading', () => {
+  test('our "table salt" is the neighbour\'s salt, not its fish', () => {
+    const links = deriveTradeLinks([], ['table salt'], neighbour(['Salt', 'Fish']));
+    expect(links.filter((l) => !l.viaCategory).map((l) => [l.good, l.goodId])).toEqual([['table salt', 'salt']]);
+  });
+  test('our "Metal tools" is not the neighbour\'s iron ore', () => {
+    const links = deriveTradeLinks([], ['Metal tools'], neighbour(['Iron ore']));
+    expect(links.filter((l) => !l.viaCategory)).toEqual([]);
+  });
+});

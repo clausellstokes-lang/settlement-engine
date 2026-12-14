@@ -119,10 +119,13 @@ describe('(c) the bound (R24d): the printed band bounds the fare, production pla
 
 describe('(d) G6 #8: under a printed "Pressured" no fare line says nobody goes hungry or without', () => {
   const NONE_SHORT = FOOD_CULTURE.adequate.filter((l) => ['A7', 'A16'].includes(l.id)).map((l) => formOf(l.text));
-  for (const [corpus, seed] of [['C', 'dp-city-73'], ['V', 'dp-hamlet-144'], ['V', 'dp-village-31']]) {
+  // 2026-12-13 (STAPLE BUILD 3; the staple's U4 at 8a002f4e11, its holder signed as moved by the nineteenth chair, N-9
+  // point 4 (d)): V dp-village-31 printed Pressured; the kinds term (5 points of gap a missing kind) now prints it
+  // Import-Dependent, the next band below, and its fare holds no "nobody goes short" line there either.
+  for (const [corpus, seed, band] of [['C', 'dp-city-73', 'pressured'], ['V', 'dp-hamlet-144', 'pressured'], ['V', 'dp-village-31', 'importDependent']]) {
     it(`${corpus} ${seed}`, () => {
       const s = birth(seed, /** @type {any} */ (corpus));
-      expect(atomHolds('food: = pressured', factsOf(s))).toBe(true);
+      expect(atomHolds(`food: = ${band}`, factsOf(s))).toBe(true);
       const text = Object.values(deriveDailyLife(s).slots).map((x) => x.text).join(' ');
       expect(text.length).toBeGreaterThan(0);
       expect(NONE_SHORT.filter((re) => re.test(text)).map(String)).toEqual([]);

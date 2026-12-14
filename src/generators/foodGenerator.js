@@ -21,7 +21,8 @@ import { factsOf } from '../domain/facts/factsOf.js';
 import { getActiveRng } from '../kernel/rngContext.js';
 import { migrationDirectionOfConfig } from '../domain/migrationDirection.js';
 import { FOOD_IMPORT_RATES, SIEGE_PRODUCTION_KEPT } from '../data/foodImportRates.js';
-import { FOOD_SECURITY_CUTS, foodSecurityBandOf, foodSecurityFlagsOf } from '../data/bandLadders.js';
+import { FOOD_SECURITY_BANDS, FOOD_SECURITY_CUTS, foodSecurityFlagsOf } from '../data/bandLadders.js';
+import { foodKindsGapOf } from '../data/foodKindsTerm.js';
 import { deriveFoodRecord, grownShareOf, hinterlandShareOf } from './economy/foodBalance.js';
 import { deriveIsolationSupport, isolationFoodImportShareOf } from './isolationSupport.js';
 import { CULTURE_PROFILES } from '../data/cultureProfiles.js';
@@ -32,7 +33,7 @@ import {
   isTradeRouteDisconnected,
   SEASONAL_ROUTE_FOOD_IMPORT_RATE,
 } from '../domain/tradeRouteSemantics.js';
-import { NO_FOOD_CHAINS_LINE, OWN_PLOTS_LINE, foodLandOf } from './foodLand.js';
+import { NO_FOOD_CHAINS_LINE, OWN_PLOTS_LINE, foodLandOf, stapleOfLand } from './foodLand.js';
 
 // ── THE BASE NUMBERS (FOOD-2, chair ruling 2, 2026-11-03; fix shape E) ──────────────
 // Per capita and per tier, so the arithmetic holds under any headcount scale. Every place
@@ -78,12 +79,29 @@ export function famineStoresLeft(stored, gapPct, months) {
   return st;
 }
 
+/**
+ * THE WHOLE POUNDS THE WRITER PUBLISHES (STAPLE BUILD 4; N-11 point 7 (b) (i)): each figure rounded, and where the
+ * place grows less than it needs the four add up to the need: the pounds uncovered are the true gap rounded, and
+ * what rounding leaves over goes into the largest source (production, then imports, then magic, on a tie). Pure.
+ * @param {number} need @param {number} production @param {number} imported @param {number} magic
+ * @param {number} uncovered the true gap, in pounds
+ * @returns {{ need: number, production: number, imported: number, magic: number, uncovered: number }}
+ */
+export function wholePoundsOf(need, production, imported, magic, uncovered) {
+  const lb = { need: Math.round(need), production: Math.round(production), imported: Math.round(imported), magic: Math.round(magic), uncovered: Math.round(uncovered) };
+  if (!(production < need)) return lb;
+  const left = lb.need - lb.uncovered - lb.production - lb.imported - lb.magic;
+  const largest = production >= imported && production >= magic ? 'production' : imported >= magic ? 'imported' : 'magic';
+  lb[largest] += left;
+  return lb;
+}
+
 // `foodLandOf` and the four custom-content food constants live in the leaf `./foodLand.js` (GREEN-TIP,
 // 2026-11-10): isolationSupport.js reads the same figure, and importing it from this file closed the
 // foodGenerator <-> isolationSupport import cycle (46459cb16). Re-exported so every caller keeps its import.
 export { foodLandOf } from './foodLand.js';
 
-export function generateFoodSecurity(tier, institutions, config, storesShare = 1) {
+export function generateFoodSecurity(tier, institutions, config, storesShare = 1, cultureKeys = undefined, stapleWithheld = undefined) { // STAPLE BUILD 8, K9: `stapleWithheld`, the rows the staple withheld (in `institutions`, the roster as drawn), read by the foodways sentence alone; // STAPLE BUILD 5, U5's second cut: `cultureKeys`, a blend's two culture keys (`culturalIdentity.sourceKeys`), read by the staple's mix alone
   // Native catalog names remain a compatibility vocabulary for old saves.
   // Current custom names are presentation-only and must not impersonate a
   // granary, mill, market, magical transit node, or religious food anchor.
@@ -321,6 +339,14 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   // prosperity modifier and the food record all read this one figure. No floor.
   const deficitPct    = Math.round(dailyNeed) > 0 ? Math.round(deficit) / Math.round(dailyNeed) * 100 : 0;
   const surplusPct    = dailyNeed > 0 ? Math.max(0, rawSurplus / dailyNeed * 100) : 0;
+  // ⛔ THE ONE HOME OF THE FOOD SHARE (STAPLE BUILD 4; the nineteenth chair's N-11 point 7 (b)). The writer publishes
+  // whole pounds that add up (the need, each source, and the pounds uncovered, which are its true gap rounded; what
+  // rounding leaves over goes into the largest source, never into the uncovered row), and makes the share ONCE from
+  // them, at least one where a whole pound is uncovered. The record stores it; the food view prints it and the summary
+  // is handed it (they made it again, three makers in 87 of 1,245 places). The band, the flags, the prosperity modifier
+  // and the famine's stores still read `deficitPct` above, as they did.
+  const pounds   = wholePoundsOf(dailyNeed, dailyProduction, importCoverage, magicOffset, deficit);
+  const gapShare = pounds.uncovered > 0 ? Math.max(1, Math.round(pounds.uncovered / pounds.need * 100)) : 0;
 
   // ── THE STORES A FAMINE LEAVES (lane RUNG2-F13, 2026-11-04; the chair's ruling on rung 2 §3c,
   // soak1k-3605: "Food Deficit — Active Famine. Stores: a granary, 15 months of grain.") ──────
@@ -339,8 +365,8 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   const magicRatio    = magicOffset / Math.max(1, dailyNeed);
   const foodRatio     = Math.min(2.0, localRatio + importedRatio + magicRatio);
 
-  // ── Food security label ───────────────────────────────────────────────────
-  const { label, color, bg } = foodSecurityBandOf(stressFamine, deficitPct, surplusPct);
+  // ── Food security label: read from the food record's band, below (STAPLE BUILD 2, unit U4: the band reads the
+  // gap and the staple's shortfall, so the label, the flags and the record are cut from one number) ──────
 
   // ── Prosperity modifier ───────────────────────────────────────────────────
   // Food security floors or caps prosperity before other modifiers apply
@@ -379,7 +405,7 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   // `normalImportPct` reads it. It was `importDependency` x 100, a route-capacity figure that disagreed with the
   // record's share on 415 of the golden 525 (a thorp at 0% beside its record's 7%; a town 20% "imported" while
   // growing a surplus).
-  const importPct = Math.round(dailyNeed) > 0 ? Math.round(Math.max(0, importCoverage) / Math.round(dailyNeed) * 100) : 0;
+  const importPct = pounds.need > 0 ? Math.round(Math.max(0, pounds.imported) / pounds.need * 100) : 0;
   const importNote = importPct >= 40 ? `${importPct}% import-dependent: trade disruption = immediate crisis`
                    : importPct >= 20 ? `${importPct}% imported: meaningful external dependency`
                    : importPct >= 5  ? `${importPct}% supplemented by imports`
@@ -390,29 +416,40 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   // as the gap's is (deficitPct above): the record is handed the rounded `magicOffset` this writer publishes, so 0.4 lb
   // of a 32 lb need, published as 0 lb, is no longer a 1 % share "provided by spell or by prayer" beside a reliance of none.
   const foodRecord = deriveFoodRecord({
-    dailyNeed: Math.round(dailyNeed), dailyProduction: Math.round(dailyProduction),
-    importCoverage, normalImportPct: importPct, magicOffset: Math.round(magicOffset), deficitPct, surplusPct, stressFamine, storageMonths,
+    dailyNeed: pounds.need, dailyProduction: pounds.production,
+    importCoverage: pounds.imported, normalImportPct: importPct, magicOffset: pounds.magic, deficitPct, gapPct: gapShare, surplusPct, stressFamine, storageMonths,
     hasGranary: hasAnyGranary,
     foodSources,
     failedSource,
     famineCutPct: stressFamine ? Math.round((1 - famineKeeps) * 100) : 0,
     foodwaysLine: composeFoodwaysLine({
-      sources: sourcesAFamineLeaves(foodSources, failedSource), // UPKEEP-16 (n): the table does not rest on the source the famine failed
+      sources: sourcesAFamineLeaves(stapleWithheld?.length ? ((live) => foodSources.filter((source) => live.includes(source)))(foodLandOf(tier, institutions.filter((row) => !stapleWithheld.includes(row)), config, route).foodSources) : foodSources, failedSource), // STAPLE BUILD 8, K9 (N-33 point 2 (i)): THE PRINTED SENTENCE NAMES NO WITHHELD HOUSE, composed from the sources less the withheld rows' (the record's sources stay as drawn); UPKEEP-16 (n): the table does not rest on the source the famine failed
       cultureLines: cultureFoodwaysOf(config.cultureProfileKey, { tier, population, institutions, config }), // UPKEEP-9: a declared row is kept only where it holds
       identity: `${tier}|${population}|${terrain}|${route}|${config.cultureProfileKey || ''}`,
       market: hasMarket, // COHERENCE-AGREE-3 (F6): the market home (facts/market.js), read by foodLandOf
     }),
+    // THE STAPLE (STAPLE BUILD 1, unit U2): the one reader's output, from this writer's own land read (foodLand.js ::
+    // stapleOfLand, which the roster step asks too). No import list is handed to it: the lists this writer could see
+    // are the stage lists the chains (which read this record) replace, so bought kinds here are a town's hinterland
+    // share alone. Trade buys by the route a siege leaves (`effectiveRoute`, isolated under a siege), as the hinterland's
+    // carts read it: under a siege nothing is bought by route (E-158 point 4 (a)).
+    staple: stapleOfLand(tier, institutions, config, route, importPct, effectiveRoute, cultureKeys),
   });
+  // THE KINDS TERM (STAPLE BUILD 2, unit U4; E-143 point 5 (C)): a place short of the kinds of food its size expects
+  // has its band read 5 points of gap lower for each kind it lacks (data/foodKindsTerm.js :: foodKindsGapOf). The label
+  // and the flags read the record's band; the pounds and `deficitPct` stand.
+  const bandGapPct = deficitPct + foodKindsGapOf(foodRecord.staple);
+  const { label, color, bg } = FOOD_SECURITY_BANDS[foodRecord.band];
 
   return {
     label, color, bg,
 
     // Core metrics
     foodRatio:       Math.round(foodRatio * 100) / 100,
-    deficitPct:      Math.round(deficitPct),
+    deficitPct:      gapShare, // the one share (N-11 point 7 (b)), as the record stores it
     surplusPct:      Math.round(surplusPct),
-    dailyNeed:       Math.round(dailyNeed),
-    dailyProduction: Math.round(dailyProduction),
+    dailyNeed:       pounds.need,
+    dailyProduction: pounds.production,
 
     // ── The gap and how it is carried, in lb/day ──────────────────────────────
     // The viability foodBalance (generators/economy/foodBalance.js) is a VIEW of
@@ -424,10 +461,12 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
     // connected route whose local model read a surplus, the whole covered portion
     // was credited to magic and the import channel vanished from the dossier.
     // The writer publishes its own split instead of being guessed at.
-    rawDeficit:      Math.round(rawDeficit),
-    importCoverage:  Math.round(importCoverage),
-    magicOffset:     Math.round(magicOffset),
-    deficit:         Math.round(deficit),
+    // N-11 point 7 (b) (i): the published pounds add up: need = production + imports + magic + deficit, where the place
+    // grows less than it needs, and the raw deficit is the need less the production.
+    rawDeficit:      Math.max(0, pounds.need - pounds.production),
+    importCoverage:  pounds.imported,
+    magicOffset:     pounds.magic,
+    deficit:         pounds.uncovered,
     // The multiplier dailyProduction was actually computed with: terrain capacity
     // + the resource/institution bonus + any registered custom producers, capped
     // at 2.0. NOT geographyData's agricultureCapacity, which the view reported
@@ -459,7 +498,7 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
     magicNote,
 
     // Stress flags
-    ...foodSecurityFlagsOf(stressFamine, deficitPct, surplusPct),
+    ...foodSecurityFlagsOf(stressFamine, bandGapPct, surplusPct),
     hasFamine:        stressFamine,
     hasSiege:         stressSiege,
 

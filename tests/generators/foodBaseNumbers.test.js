@@ -63,7 +63,9 @@ describe('FOOD-2 — the food base numbers', () => {
     const isolated = at('isolated');
     expect(isolated.importPct, 'seasonal access 4/52 of need').toBe(8);
     expect(isolated.foodRecord.normalImportPct).toBe(8);
-    expect(isolated.foodRecord.band, 'the band follows the gap, not a hinterland the receipt does not hold').toBe('pressured');
+    // 2026-12-13 (STAPLE BUILD 3; the staple's U4 at 8a002f4e11, signed as moved by the nineteenth chair, N-9 point 4 (d)):
+    // was 'pressured'. The band also reads the kinds term: with no route the town buys no animal food it lacks.
+    expect(isolated.foodRecord.band, 'the band follows the gap, not a hinterland the receipt does not hold').toBe('importDependent');
     expect(at('road').importPct, 'anchored: the same town on a road draws its hinterland').toBe(20);
   });
 

@@ -41,7 +41,8 @@
  * and never of the order a Map happened to enumerate.
  */
 
-import { normalizeGood } from '../region/goodsCatalog.js';
+// ENGINE STEP 7 unit 2 (a2) (i), N-12: a shipment's input, a handed-on id, is read at the door
+import { keyedGoodId } from '../supply/listEntryGoods.js';
 import { genesisCandidatePairs } from './routeNetworkGenesis.js';
 import { buildMaterialIndex, connectedSuppliers } from './routeNetworkFlowsMaterial.js';
 import {
@@ -447,10 +448,10 @@ function starvedGoodsBySettlement(worldState) {
     if (record.starving !== true) continue;
     const settlementId = asId(record.settlementId);
     if (!settlementId) continue;
-    const good = normalizeGood(/** @type {never} */ (record.input));
-    if (!good || !good.id) continue;
+    const goodId = keyedGoodId(record.input);
+    if (!goodId) continue;
     const set = out.get(settlementId) || new Set();
-    set.add(String(good.id));
+    set.add(String(goodId));
     out.set(settlementId, set);
   }
   return out;
@@ -503,9 +504,9 @@ export function goodsTraversals(input) {
     const record = asRecord(shipments[key]);
     const sourceId = asId(record.sourceId);
     if (!sourceId) continue;
-    const good = normalizeGood(/** @type {never} */ (record.input));
+    const goodId = keyedGoodId(record.input);
     pushTraversal(out, 'shipment', sourceId, asId(record.settlementId), weights.shipment,
-      good && good.id ? String(good.id) : null, input.memberIds);
+      goodId ? String(goodId) : null, input.memberIds);
   }
 
   const starved = starvedGoodsBySettlement(input.worldState);

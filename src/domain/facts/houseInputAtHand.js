@@ -38,6 +38,7 @@ import { institutionHasAnyTag } from '../../lib/entities.js';
 import { nativeSemanticNames } from '../content/customContentSemanticAuthority.js';
 import { liveInstitutions } from '../institutions/institutionRoster.js';
 import { canonStressors } from '../canonicalAccessors.js'; // EG1: the war read import-free of the lazily pinned crisisKind.js
+import { entryMeetsName, goodsOfEntryName, listHoldsGoodsOf } from '../supply/listEntryGoods.js';
 import { institutionMatchesKeyword } from '../institutions/institutionCategory.js';
 import { catalogIdForName } from '../../data/institutionalCatalog.js';
 import { resourceShortageImport } from '../resourceSemantics.js';
@@ -111,6 +112,7 @@ const ONE_GOOD_BOUGHT = Object.freeze({ hides: Object.freeze(['livestock']), liv
  * exhausted)": that word brings the medicinal herbs (a chain key -> the words). RULING BR21 (the sixth chair, 2026-11-17):
  * RITUAL HERBS ARE NOT AN APOTHECARY'S OR AN ALCHEMIST'S STOCK: "Ritual wood and herbs (ancient grove damaged)" feeds no house
  * of medicine, so the word is the brief's own, not "herbs" alone. @type {Readonly<Record<string, ReadonlyArray<string>>>}
+ * (2026-12-13, N-93 point 1: the keyed reading leaves this key to its ruled words, for a house of medicine: `herbsOfMedicine`.)
  */
 const KEY_IMPORT_WORDS = Object.freeze({ herbs: Object.freeze(['herbs and forage']) });
 /**
@@ -153,6 +155,27 @@ const holds = (text, word) => text.includes(norm(word)) || text.includes(norm(`$
 const sing = (x) => x.replace(/([a-z]{3,}[^su\s])s(?= )/g, '$1');
 /** @param {string} a @param {string} b @returns {boolean} one names the other whole ("Iron ore (mines exhausted)" and "iron ore") */
 const wholeTokens = (a, b) => { const x = sing(norm(a)), y = sing(norm(b)); return x.trim() !== '' && y.trim() !== '' && (x.includes(y) || y.includes(x)); };
+/**
+ * Whether an import brings a good of this name (ENGINE STEP 15, (b); ENGINE STEP 5's start file item 2 (b); the chair's ruling
+ * of 20:15 UTC on 2026-12-13, N-78 point 5, the reading (ii)): READ THROUGH THE GOODS' TABLE FIRST, A KEY THAT MEETS COUNTS
+ * (`listEntryGoods.js :: entryMeetsName`); WHERE NONE MEETS, THE WORDS DECIDE AS BEFORE (a worked import meets no raw need;
+ * the name whole in the import). No feed the words gave is lost. SAVE THE HERBS OF A HOUSE OF MEDICINE (`herbsOfMedicine`).
+ * @param {string} imp an import as written @param {string} name @param {unknown} [house] the house the good is asked for
+ * @returns {boolean}
+ */
+const importBrings = (imp, name, house) => (!herbsOfMedicine(name, house) && entryMeetsName(imp, name) === true) || (!WORKED_GOOD.test(imp.replace(/\([^)]*\)/g, ' ')) && wholeTokens(imp, name));
+
+/** The houses of medicine of RULING BR21 (above `KEY_IMPORT_WORDS`): an apothecary's and an alchemist's, by catalogue id. */
+const MEDICINE_HOUSES = Object.freeze(['apothecary', 'apothecary_established', 'alchemist_shop']);
+/**
+ * RULING BR21 STANDS (the chair's correction of 21:50 UTC on 2026-12-13, N-93 point 1 (b) and (c)): WHERE A HOUSE OF MEDICINE
+ * ASKS FOR HERBS, THE WORDS DECIDE AS AT `5981d8dc8eae`, never the goods' table: the table reads "Ritual wood and herbs (ancient
+ * grove damaged)" as herbs, and a grove's ritual herbs are no medicine shop's stock. Whether a name names herbs is the goods'
+ * table's own reading of the name; every other house and every other good is read keyed.
+ * @param {unknown} name a good's name or a list's word @param {unknown} house the house it is asked for @returns {boolean}
+ */
+export const herbsOfMedicine = (name, house) => !!house && MEDICINE_HOUSES.includes(idOfHouse(/** @type {{ name?: unknown }} */ (house)))
+  && (goodsOfEntryName(String(name ?? '')) ?? []).includes('herbs');
 
 /**
  * Whether the record's own need list (the terrain's critical imports, `resourceAnalysis.imports.critical`: the goods the land
@@ -263,11 +286,11 @@ function inputAtHandCore(record, chainKey, house, chain) {
   const runsOnBought = Object.prototype.hasOwnProperty.call(RUNS_ON_BOUGHT, idOfHouse(/** @type {{ name?: unknown }} */ (house)));
   const fed = sourceHouse && !runsOnBought && gapSaysMissing(record, house) ? imports.filter((imp) => !BUYER_IMPORT_WORDS.has(imp)) : imports;
   const bought = boughtNamesOf(chainKey, /** @type {string[]} */ (names), house);
-  if (fed.some((imp) => !WORKED_GOOD.test(imp.replace(/\([^)]*\)/g, ' ')) && bought.some((n) => wholeTokens(imp, n)))) return 'imported';
+  if (fed.some((imp) => bought.some((n) => importBrings(imp, n, house)))) return 'imported';
   // BIRTH-3 (AMENDMENT 1 (2)): ONE GOOD, BOUGHT UNDER EITHER WORD: the trade's catalog holds the hides and the beasts one good
   // ("Raw hides and animal products" is an alias of livestock, `goodsCatalog.js`), and the birth writes no second word of it
   const oneGood = Object.prototype.hasOwnProperty.call(ONE_GOOD_BOUGHT, chainKey) ? ONE_GOOD_BOUGHT[chainKey] : [];
-  if (oneGood.length && fed.some((imp) => !WORKED_GOOD.test(imp.replace(/\([^)]*\)/g, ' ')) && oneGood.some((n) => wholeTokens(imp, n)))) return 'imported';
+  if (oneGood.length && fed.some((imp) => oneGood.some((n) => importBrings(imp, n, house)))) return 'imported';
   const food = es.foodSecurity?.foodRecord;
   if (spec?.food && arr(food?.foodSources).some((x) => spec.food?.includes(str(x)))) return 'imported';
   if (spec?.staple && (Number(food?.normalImportPct) > 0 || Number(es.foodSecurity?.importPct) > 0)) return 'imported';
@@ -360,8 +383,8 @@ function spentGroundReading(settlement) {
     // import that brings the ground's yield by its own name ("Medicinal herbs" feeds the apothecary on spent foraging
     // grounds: the birth writes no second herb import beside it, `resourceGenerator.js :: importsBroughtAtBirth`)
     const allSpent = own.every((c) => spent.has(/** @type {string} */ (c.resourceKey)) && c.status !== 'magically_sustained'
-      && (works || (!imports.has(String(resourceShortageImport(/** @type {string} */ (c.resourceKey)) ?? ''))
-        && !yieldImported([...imports], /** @type {string} */ (c.resourceKey)))));
+      && (works || (!shortageImported([...imports], String(resourceShortageImport(/** @type {string} */ (c.resourceKey)) ?? ''), { name: house })
+        && !yieldImported([...imports], /** @type {string} */ (c.resourceKey), { name: house }))));
     if (!allSpent) continue;
     const key = /** @type {string} */ (own[0].resourceKey);
     out.set(house, Object.prototype.hasOwnProperty.call(SPENT_GROUND_YIELD, key) ? SPENT_GROUND_YIELD[key] : 'its materials');
@@ -383,11 +406,22 @@ function spentGroundReading(settlement) {
 
 /**
  * Whether an import brings a spent ground's yield (`SPENT_GROUND_YIELD`) by its own name, a worked good meeting none.
- * @param {ReadonlyArray<string>} imports @param {string} key the ground
+ * @param {ReadonlyArray<string>} imports @param {string} key the ground @param {unknown} [house] the house on it (`herbsOfMedicine`)
  */
-function yieldImported(imports, key) {
+function yieldImported(imports, key, house) {
   const good = Object.prototype.hasOwnProperty.call(SPENT_GROUND_YIELD, key) ? SPENT_GROUND_YIELD[key] : '';
-  return !!good && imports.some((imp) => !WORKED_GOOD.test(imp.replace(/\([^)]*\)/g, ' ')) && wholeTokens(imp.replace(/\([^)]*\)/g, ' '), good));
+  return !!good && imports.some((imp) => (!herbsOfMedicine(good, house) && entryMeetsName(imp, good) === true) || (!WORKED_GOOD.test(imp.replace(/\([^)]*\)/g, ' ')) && wholeTokens(imp.replace(/\([^)]*\)/g, ' '), good)));
+}
+
+/**
+ * Whether the imports hold a ground's shortage import (ENGINE STEP 15, (b); N-78 point 5): the word letter for letter, or the
+ * imports holding EVERY good the word names, by key (`listEntryGoods.js :: listHoldsGoodsOf`): one good of a word of several
+ * is not the word ("Medicinal herbs" is not "Reeds, peat, and marsh herbs"). The herbs of a house of medicine, the word alone.
+ * @param {ReadonlyArray<string>} imports @param {string} word @param {unknown} [house] the house on the ground (`herbsOfMedicine`)
+ */
+function shortageImported(imports, word, house) {
+  if (!word) return false;
+  return imports.includes(word) || (!herbsOfMedicine(word, house) && listHoldsGoodsOf(imports, word) === true);
 }
 
 /**
@@ -623,7 +657,7 @@ const SPENT_READ_HELD = Object.freeze(['sawmill', 'sawmill_commercial', 'smelter
 function importsBring(record, key) {
   const spec = CHAIN_INPUTS[key], raw = CHAIN_RAW_INPUT[key] ?? '';
   const names = boughtNamesOf(key, /** @type {string[]} */ ([raw, spec?.raw, spec?.noun, ...terrainSynonymsFor(raw)].filter((x) => typeof x === 'string' && x !== '')));
-  return arr(record?.economicState?.primaryImports).map(str).some((imp) => !WORKED_GOOD.test(imp.replace(/\([^)]*\)/g, ' ')) && names.some((n) => wholeTokens(imp, n)));
+  return arr(record?.economicState?.primaryImports).map(str).some((imp) => names.some((n) => importBrings(imp, n)));
 }
 
 /**
