@@ -40,11 +40,19 @@ const V_CONFIG = Object.freeze({ settType: 'city', population: 1500, tradeRouteA
  * card whose surname's possessive prints later in a line that names it): dp-city 0-599, dp-town 0-199 and dp-metropolis 0-199
  * at V_CONFIG; r2r-city 0-299, r2r-town 0-299 and r2r-metropolis 0-149 at the reader's dials (five hits, each another person
  * of the same surname). Before D-4 dp-city 0-149 held only dp-city-78.
+ * THE NAMES TOO (2026-12-14, NAME FORMS D 4, in the form N-137 point 3 (a) signed for `savedBeforeNorseM98` below): the
+ * Mesoamerican-inspired row names every card of Uxmalucan anew and draws no whole name twice, so no bracket stands; a town saved
+ * before D-4 is saved before the row too, and holds the three cards' names below (the birth at ff2447b81: the same ids) and the
+ * tie's two name keys.
  * @param {any} t @returns {any}
  */
 function savedBeforeD4V78(t) {
+  const named = { npc_power_noble_families: 'Dzuna Moo', npc_merchant_guilds_15_40: 'Chac Chel Koh (the senior guild master)', npc_brewery: 'Chac Chel Koh (the brewer)' };
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
   const tie = t.relationships.find((/** @type {any} */ r) => r.id === 'tie_npc_power_noble_families' && r.from === 'npc_power_noble_families' && r.to === 'npc_merchant_guilds_15_40');
   Object.assign(tie, {
+    npc1Name: 'Dzuna Moo',
+    npc2Name: 'Chac Chel Koh (the senior guild master)',
     description: 'Dzuna Moo once told a full room that Chac Chel Koh (the senior guild master) was the best pupil they had taught. Dzuna Moo has not said it since.',
     tension: "Chac Chel Koh (the senior guild master) has begun teaching Dzuna Moo's methods as Koh's own.",
     proseVariant: 7,
