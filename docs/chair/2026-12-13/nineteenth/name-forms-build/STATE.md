@@ -840,3 +840,55 @@ about 17 minutes; the two rename bars about 10 of them.
 4. THE FIVE'S ROWS, when the chair's word gives them to this lane (N-34 point 3 first).
 NAMED, NOT THIS LANE'S: today's town rule still names Bergberg (`nfx-germanic-hamlet-39`) and Waldwalde
 (`nfx-germanic-village-49`), at find 2's base and tip alike.
+
+# NAME FORMS BUILD 6: STATE, CARRIED ON
+
+A builder seat of the nineteenth chair, seated about 06:15 UTC on 2026-12-14, session `session_01FbPLbbeai8cttHg8V4RCgC`,
+the successor of NAME FORMS BUILD 5 by pointer and by guarantee. Its lane read by name at seating: `51cb5a82bdaf`, equal to
+HEAD letter for letter. Start file `prompts/START-NAME-FORMS-BUILD-6.txt` on the record at `e941d08fa3f7`, its sha256
+`8583a96b...87de2` matched. Read: COMMON whole, the start files 6, 5 and 4, this STATE, N-57 point 4, N-76, N-77, N-113
+point 1, N-115 point 10, N-116 point 3, N-117.
+
+## STEP 1, THE BASE (by message at 06:20 UTC, asking nothing)
+
+- Deepened; `npm ci` exit 0. THE BASE FIGURES TAKEN FROM NAME FORMS BUILD 5's STATE by N-96 (d) (the tip is the one it
+  names). Said plainly: the step 1 message bore the label "06:21 UTC"; the clock read 06:19 before it and 06:20 after it.
+
+## UNIT 2, THE LANE MEETS THE JOIN (`2a5a7ad5e`, one merge of `lane/fifth-join-2026-12-13` at `2aeec9fa90fa`, merge 24)
+
+- MEASURED FIRST at the join's tip of 06:20 UTC, `728f4b5e7c18` (merge 24 not yet there): two conflicts, the two merge
+  24's ruling names (`npcComponents.jsx`, `voicePlan.js`), each resolvable as a union with both sides standing; no
+  conflict under `src/domain/display` or `tests/security`. THE STOP (06:22 UTC): beside DOM-4's row, two rows of packet
+  EM-R4 red the hook, the lane's own since NAME FORMS BUILD 3's `1db60411f` (N-33 point 4): requiredSymbols[0], the
+  mint's line in `assembleSettlement.js`, and [6], the mint's declaration in `npcGenerator.js`. Red at the lane's base too
+  (a clean worktree); never seen, since no lane commit staged the manifest.
+- THE CHAIR'S WORD (its message of 06:34 UTC, N-119 on the record): the two rows retired by the same path as DOM-4's, each
+  one member `retiredBy`, letter for letter as the chair wrote them, signed by the chair; nothing else of EM-R4 moves. A
+  further row of this kind on the lane (a pinned line a ruled unit rewrote in place, its subject standing) is signed in
+  advance with the same member; a row whose subject does not stand is a STOP. The two unions stand.
+- MERGE 24 WAS ON THE JOIN when read again at 06:34 UTC (`2aeec9fa90fa`): the staged merge was given up and the merge made
+  on that tip, once. No conflict there (merge 24 had made the same two unions). The three members ride in the merge
+  commit, named in its message.
+- PROVEN: `validate:packets` exit 0 (257 packets); `tests/scripts/implementationPackets.test.js` 21 of 21. A PLANT: the
+  section sign taken out of EM-R4 [6]'s member (every sign; a first plant took out only the leading one, and the member
+  still cited "§731.3", so it stayed green, said plainly): the validator refuses it, the test 1 of 21 red; restored, the
+  manifest's sha256 `585ca310ffacff3d` before and after.
+- `tests/generators/nameHeldThroughAssembly.test.js`, once on the merged tree, as the chair asked: 2 of 7 red, THE SAME
+  TWO AT THE LANE'S BASE `51cb5a82b` (a clean worktree): A1 (41 golden rows moved with no pin bag: the Germanic-inspired
+  rows' move of the golden, which waits for the join's one signing) and A5 (the source must hold the pinned mint
+  expression letter for letter; `1db60411f` rewrote it under N-33 point 4). A5's sense (the mint runs behind the custom
+  name, so a held name survives) stands in the line as rewritten; its letters are a holder for the chair, below.
+- THE GATES on the merged tree: ratchet 167 (ceiling 167), strict domain 1113, lint 0 errors (40 warnings), each exit 0.
+- THE NAMED FILES, the 46 and `tests/security/doorFormsWithheld.test.js`: 584 tests, 529 green, 55 red, 17 files red.
+  `doorFormsWithheld` WHOLE. The RESUME PLAN's 13 reds case for case. FOUR DIFFER, EACH THE JOIN'S OWN, run by name at the
+  join's tip `2aeec9fa90fa` (a clean worktree), the same tests red there:
+  `personRenameAiCopyServerBar` 2 of 8 (the join takes 4 bracketed people off: 263 to 259 at the join's tip, 245 to 241
+  here; the put-back 262 to 258, 244 to 240); `personRenameGuardWide` 1 of 35 (a premise: an edge holding the possessive
+  form); `personRenameHeldForms` 2 of 20 (the base's one, and dp-hamlet-8's premise "Vasili Petrov"); `handlerPoolAdmits`
+  1 of 3 (a re-deal of Mesoamerican-inspired names, no culture of this lane's).
+
+## FOR THE CHAIR (NAME FORMS BUILD 6)
+
+- `nameHeldThroughAssembly` A5 pins the mint's expression letter for letter, as EM-R4's row did; the row is retired by
+  the chair's word, the test is not. Not mine to sign under N-96 (a) (a row this seat did not build moved it). WHAT COULD
+  STAND: the pin re-aimed at the line as `1db60411f` wrote it, the assertion's sense kept. The chair's to rule.
