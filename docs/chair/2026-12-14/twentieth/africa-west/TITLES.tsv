@@ -3,11 +3,11 @@ family	sovereign	town to metropolis	Hausa	Sarki		the Kano Chronicle (Palmer, 190
 family	sovereign	town to metropolis	Yoruba	Oba		the scholars' accounts of the Oyo empire's government (Johnson, 1921; Akintoye, A History of the Yoruba People)	SEEN	town and up; a crowned head (oba), against an uncrowned head (baale); the throne's own title names a real town whole and leaves
 family	sovereign	town to metropolis	Mande	Mansa		the Mande titles in the scholars' accounts of the Mali empire (Ibn Battuta; Ibn Khaldun; the epic)	SEEN	town and up; the word is a king's
 family	appointed	thorp to metropolis	Hausa		today's or the base ladder's word			none searched: plain
-family	appointed	village to metropolis	Yoruba	Ajele		the resident agents of Oyo in its subject towns (Johnson, 1921)	KNOWN	for the reader to search before it is built
+family	appointed	village to metropolis	Yoruba	Ajele		the resident agents of Oyo in its subject towns (Johnson, 1921); the scholars of the Oyo empire's provincial government (searched, second sitting)	SEEN	the resident agent in a subject town
 family	appointed	village to metropolis	Mande	Farba		the Mande titles in the scholars' accounts of the Mali empire (Ibn Battuta; Ibn Khaldun; the epic)	SEEN	a governor the mansa appointed; also farin
-family	headman	village to metropolis	Hausa	Mai gari		Bargery, A Hausa-English Dictionary (1934)	KNOWN	the town's head; for the reader
+family	headman	village to metropolis	Hausa		today's or the base ladder's word	Bargery, A Hausa-English Dictionary (1934)	FROM KNOWLEDGE	"Mai gari" searched once, not shown: THE PLAIN WORD PRINTS (second sitting)
 family	headman	village to metropolis	Yoruba	Baale		the scholars' accounts of the Oyo empire's government (Johnson, 1921; Akintoye, A History of the Yoruba People)	SEEN	the head of a town not entitled to a crown
-family	headman	village to metropolis	Mande	Dugutigi		Delafosse (1912)	KNOWN	the master of the village; the search met it on a weak page only
+family	headman	village to metropolis	Mande		today's or the base ladder's word	Delafosse (1912)	FROM KNOWLEDGE	"Dugutigi" searched once, not shown: THE PLAIN WORD PRINTS (second sitting)
 family	council	village to metropolis	Hausa	Galadima		the Kano Chronicle (Palmer, 1908); the order of the Kano council in the scholars' accounts	SEEN	first in the Kano council's order; the Chronicle dates the office to the 11th century
 family	council	village to metropolis	Yoruba	Bashorun		the scholars' accounts of the Oyo empire's government (Johnson, 1921; Akintoye, A History of the Yoruba People)	SEEN	head of the Oyo Mesi, the king's council
 family	council	thorp to metropolis	Mande		today's or the base ladder's word			none searched: plain
@@ -18,7 +18,7 @@ family	elders	thorp to metropolis	Hausa		today's or the base ladder's word			pla
 family	elders	thorp to metropolis	Yoruba		today's or the base ladder's word			plain: the elders' council of the age was sworn to a faith; plain word
 family	elders	thorp to metropolis	Mande		today's or the base ladder's word			plain
 family	merchant	thorp to metropolis	Hausa		today's or the base ladder's word			plain
-family	merchant	village to metropolis	Yoruba	Iyaloja		the scholars of the Yoruba markets	KNOWN	the head of the market's women; a woman's office; for the reader
+family	merchant	village to metropolis	Yoruba		today's or the base ladder's word	the scholars of the Yoruba markets	FROM KNOWLEDGE	"Iyaloja" searched once, not shown: THE PLAIN WORD PRINTS (second sitting)
 family	merchant	thorp to metropolis	Mande		today's or the base ladder's word			plain
 family	guild	thorp to metropolis	Hausa		today's or the base ladder's word			plain: the head of a craft bore 'sarkin' and the craft's name (KNOWN), not built
 family	guild	thorp to metropolis	Yoruba		today's or the base ladder's word			plain
@@ -44,11 +44,11 @@ face honorific	the lord	every size	Mande	Mansa		the Mande titles in the scholars
 face honorific	the monarch	every size	Hausa	Sarki		the Kano Chronicle (Palmer, 1908); the order of the Kano council in the scholars' accounts	SEEN	
 face honorific	the monarch	every size	Yoruba	Oba		the scholars' accounts of the Oyo empire's government (Johnson, 1921; Akintoye, A History of the Yoruba People)	SEEN	
 face honorific	the monarch	every size	Mande	Mansa		the Mande titles in the scholars' accounts of the Mali empire (Ibn Battuta; Ibn Khaldun; the epic)	SEEN	
-face honorific	the headman	every size	Hausa	Mai gari		Bargery (1934)	KNOWN	
+face honorific	the headman	every size	Hausa		today's or the base ladder's word	Bargery (1934)	FROM KNOWLEDGE	"Mai gari" searched once, not shown: THE PLAIN WORD PRINTS (second sitting)
 face honorific	the headman	every size	Yoruba	Baale		the scholars' accounts of the Oyo empire's government (Johnson, 1921; Akintoye, A History of the Yoruba People)	SEEN	
-face honorific	the headman	every size	Mande	Dugutigi		Delafosse (1912)	KNOWN	
+face honorific	the headman	every size	Mande		today's or the base ladder's word	Delafosse (1912)	FROM KNOWLEDGE	"Dugutigi" searched once, not shown: THE PLAIN WORD PRINTS (second sitting)
 face honorific	the governor	every size	Mande	Farba		the Mande titles in the scholars' accounts of the Mali empire (Ibn Battuta; Ibn Khaldun; the epic)	SEEN	
-face honorific	the governor	every size	Yoruba	Ajele		Johnson (1921)	KNOWN	
+face honorific	the governor	every size	Yoruba	Ajele		Johnson (1921); the scholars of the Oyo empire's provincial government (searched, second sitting)	SEEN	the resident agent in a subject town
 face honorific	the royal governor	every size	Mande	Farba		the Mande titles in the scholars' accounts of the Mali empire (Ibn Battuta; Ibn Khaldun; the epic)	SEEN	
 face honorific	the war-leader	every size	Mande	Tontigi		the Mande titles in the scholars' accounts of the Mali empire (Ibn Battuta; Ibn Khaldun; the epic)	SEEN	
 face honorific	the commander	every size	Mande	Tontigi		the Mande titles in the scholars' accounts of the Mali empire (Ibn Battuta; Ibn Khaldun; the epic)	SEEN	
@@ -60,7 +60,7 @@ role title (namingData titles)	council	every size	Hausa	Galadima		as the family 
 role title (namingData titles)	council	every size	Yoruba	Bashorun		as the family row above	as above	
 role title (namingData titles)	captain	every size	Mande	Tontigi		as the family row above	as above	
 role title (namingData titles)	overseer	every size	Mande	Farba		as the family row above	as above	
-role title (namingData titles)	mayor	every size	Hausa	Mai gari		as the family row above	as above	
+role title (namingData titles)	mayor	every size	Hausa		the plain English word	as the family row above	as above	"Mai gari" searched once, not shown: the plain word
 role title (namingData titles)	mayor	every size	Yoruba	Baale		as the family row above	as above	
-role title (namingData titles)	mayor	every size	Mande	Dugutigi		as the family row above	as above	
+role title (namingData titles)	mayor	every size	Mande		the plain English word	as the family row above	as above	"Dugutigi" searched once, not shown: the plain word
 role title (namingData titles)	the other 22 role keys	every size	all three		the plain English word			priest, templar, inquisitor: a faith's or a crusade's word is not borne; magistrate: plain 'Judge' (the Hausa 'Alkali' is a faith's law's judge and leaves)

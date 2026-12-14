@@ -7,7 +7,7 @@ A words seat of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe), THE SECO
 under this folder alone; changes no file of the product. Aim: THE FLOOR (T-8 point 2 (a)): 53 men's names and 30
 women's a people, a row SEEN counts, FROM KNOWLEDGE counts up to the SEEN of its list, a row listed apart never.
 
-Last written 19:44 UTC on 2026-12-14.
+Last written 19:47 UTC on 2026-12-14.
 
 ## PROGRESS BY THE START FILE'S ORDER
 
@@ -30,7 +30,15 @@ Last written 19:44 UTC on 2026-12-14.
    MANDE 5 suffixes (1 SEEN, "-dugu"). "Igbo-" LEFT: in plain letters it spells a living people's name. Two searches
    each for the Mande and the Yoruba added nothing further: left at that level. `KNOWN` in PLACES.tsv now reads `FROM
    KNOWLEDGE`.
-5. THE ROWS FROM KNOWLEDGE: not begun.
+5. THE ROWS FROM KNOWLEDGE, EACH SEARCHED ONCE (seven searches), DONE. NAMES: Danladi, Danasabe, Ladi, Jummai, Asabe
+   SEEN (Murtalah's study of Hausa personal names, 2023); Dada SEEN (Folami and Akande, 2024); Mamadu and Mariama SEEN,
+   and Siaka new and SEEN (the Mandinka names Turner recorded, in a study of the Mandinka legacy in the Americas); every
+   other such row is marked "searched once at the second sitting, not shown". TITLES: Ajele SEEN; Mai gari, Dugutigi
+   and Iyaloja not shown, so THE PLAIN WORD PRINTS for the headman (Hausa, Mande), the merchant (Yoruba) and their face
+   and role rows. HOUSES: the foreign merchants' quarter, the house of manuscripts and the copying house SEEN; ten
+   counterparts not shown now print the stored name (wells and cisterns twice, beer houses four times, the caravan
+   camp, the canoe company, the sandal-maker, the leatherworkers' guild); the Hall of music and the Praise-singers'
+   school stand by the chair's T-8 point 2 (c).
 6. THE MEN, THEN THE CLANS: not begun.
 7. THE CLOSE: not begun.
 
@@ -38,12 +46,12 @@ Last written 19:44 UTC on 2026-12-14.
 
 | List | SEEN | FROM KNOWLEDGE | Counted | Floor | Short of floor | Bar | Short of bar |
 |---|---|---|---|---|---|---|---|
-| Hausa men | 28 | 12 | 40 | 53 | 13 | 70 | 30 |
-| Hausa women | 23 | 10 | 33 | 30 | AT THE FLOOR | 70 | 37 |
-| Yoruba men | 27 | 14 | 41 | 53 | 12 | 70 | 29 |
+| Hausa men | 30 | 10 | 40 | 53 | 13 | 70 | 30 |
+| Hausa women | 26 | 7 | 33 | 30 | AT THE FLOOR | 70 | 37 |
+| Yoruba men | 28 | 13 | 41 | 53 | 12 | 70 | 29 |
 | Yoruba women | 12 | 12 | 24 | 30 | 6 | 70 | 46 |
-| Mande men | 9 | 7 | 16 | 53 | 37 | 70 | 54 |
-| Mande women | 10 | 7 | 17 | 30 | 13 | 70 | 53 |
+| Mande men | 11 | 6 | 17 | 53 | 36 | 70 | 53 |
+| Mande women | 11 | 6 | 17 | 30 | 13 | 70 | 53 |
 | Mande clans | 10 | 10 | 20 | none | | 60 | 40 |
 
 ## SIGNED BY THE SEAT (N-96), THE SECOND SITTING
@@ -58,6 +66,12 @@ Last written 19:44 UTC on 2026-12-14.
 - (b) "Nana Triban" of the epic is entered as "Triban": "Nana" is a form of address, and a given name prints as one word.
 - (b) A mother of a Kano king is SEEN where a search showed her name in the reference lists of the kings built from
   Palmer's translation, as the first sitting counted its rows; the Chronicle's own page was not opened.
+
+## FOR THE CHAIR'S RULING (the second sitting)
+
+- Two houses read false in the plain word, and the start file's rule gives them it all the same: "Aqueduct or water
+  system" and "Advanced water infrastructure" (no aqueduct in the age). The chair may rule the first sitting's "Wells and
+  cisterns" back as a plain coinage, as it ruled "Praise-singers' school".
 
 ## RESUME PLAN (the second sitting)
 
