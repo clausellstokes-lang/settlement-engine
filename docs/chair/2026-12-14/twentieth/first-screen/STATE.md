@@ -105,9 +105,16 @@ free, so the column would need no clearance.
    points 4 and 5 in `CHAIR-HANDOFF-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`), then any newer entry naming
    FIRST SCREEN: the chair's ruling on the two finds of unit 1 (the card's clip; the panel resting shut on every face) is there.
 2. Fetch this lane by name, deepen it, `npm ci`. Base figures above are this tree's (COMMON point 16 (d)).
-3. UNIT 3, THE MEASURE THAT BUILDS NOTHING (only if the chair still wants it), by message, one table: as a signed-out visitor at
+3. FIRST, THE CHAIR'S CURE OF 22:30 UTC (not begun; the seat's line reached): `overflow: 'clip'` as an inline style is dropped
+   whole by a browser that does not know the value, so the card would clip nothing there. Give the card a class instead of the
+   inline word, its rule in a sheet the first paint already loads holding `overflow: hidden; overflow: clip;` (hidden first), NO
+   LINE ADDED to `src/components/OutputContainer.jsx` (the card is its line 841) and no first-paint figure risen (a rise is a
+   stop: measure the eager sheet's size pin first). One case red first in `tests/ui/frameFloatingPanel.test.jsx` (the rule holds
+   both declarations, hidden first), one plant. Push it alone and send its sha in one line: the joiner (FIFTH JOIN 11) takes the
+   lane when it is pushed and read. Then rerun `e2e/frame-floating-panel.spec.js` (its pin case must stay green).
+4. UNIT 3, THE MEASURE THAT BUILDS NOTHING (only if the chair still wants it), by message, one table: as a signed-out visitor at
    390 wide, the front page, the forging and the town's first page (what is cut off, what overlaps, what cannot be reached by
    touch); the sign-in step from "Save with a free account"; a second forging and a reroll; the screen at the day's limit and
    what it tells a person to do. Each fault in a person's words with the file that draws it; nothing cured without the chair's
    word. The way: `npx vite --mode e2e --port 5173` in the background and a scratch Playwright script outside the repository.
-4. Close: this file whole; the line `FIRST SCREEN 1 BUILT <sha>`.
+5. Close: this file whole; the line `FIRST SCREEN 1 BUILT <sha>`.
