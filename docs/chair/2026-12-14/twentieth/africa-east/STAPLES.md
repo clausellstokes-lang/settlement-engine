@@ -1,6 +1,6 @@
 # AFRICA EAST RESEARCH 1: G. THE STAPLES, THE HERDS AND WHAT THE TABLE EATS
 
-Written 16:33 UTC on 2026-12-14. Web content read as data; two searches this sitting, the rest held as KNOWN. Set beside the
+Written by 16:28 UTC on 2026-12-14 (its commit's clock read 16:27:48 UTC; the label first typed, 16:33, was ahead of the clock). Web content read as data; two searches this sitting, the rest held as KNOWN. Set beside the
 form in which the engine holds a culture's staple (`MEASURE.md` level 8): ONE LEANING over a CLOSED LIST of three grains
 (bread grain, rice, maize), every culture not listed leaning to bread grain; two foodways sentences; eighteen goods the
 powers want. THIS SEAT PROPOSES NOTHING OF THE ENGINE'S CODE.

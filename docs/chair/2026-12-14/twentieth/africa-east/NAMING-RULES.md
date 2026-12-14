@@ -1,6 +1,6 @@
 # AFRICA EAST RESEARCH 1: C. EACH PEOPLE'S RULES AND REASONS OF NAMING, IN ITS AGE
 
-Written 16:27 UTC on 2026-12-14. Rules, never a list made by a rule. Each rule is set in the columns of the table of forms
+Written by 16:28 UTC on 2026-12-14 (its commit's clock read 16:27:48 UTC; the label first typed, 16:27, was not read from the clock). Rules, never a list made by a rule. Each rule is set in the columns of the table of forms
 (`MEASURE.md` level 3: the forms with what kin share, what a later mention prints, whether a part stands before the given
 name; the standings; the one name alone; the marks; the numbers). THE FAMILY'S, THE CLAN'S AND THE HOUSE'S NAMES ARE AN
 AUTHORED, CLOSED LIST: neither people here bears one, so none is entered.

@@ -1,6 +1,6 @@
 # AFRICA EAST RESEARCH 1: THE PROFILE'S GROUNDS (level 9 of the measure)
 
-Written 16:34 UTC on 2026-12-14. SIGNED BY THE SEAT (N-96 (b)): grounds a field and a candidate where the grounds carry
+Written by 16:28 UTC on 2026-12-14 (its commit's clock read 16:27:48 UTC; the label first typed, 16:34, was ahead of the clock). SIGNED BY THE SEAT (N-96 (b)): grounds a field and a candidate where the grounds carry
 one. Every candidate is the chair's to rule and the owner's to strike; none is this seat's to wire. Held as KNOWN unless
 marked: the works named are where a researcher finds each fact. The fields are the culture's row's own
 (`cultureProfiles.js`); the label is ruled already: "East-African-inspired" (N-145 point 8 (c)).
