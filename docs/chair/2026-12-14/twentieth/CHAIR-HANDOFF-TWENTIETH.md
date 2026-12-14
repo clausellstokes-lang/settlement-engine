@@ -1909,3 +1909,64 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
   - 6. A FAULT OF THE CHAIR'S (rule 29): its message to FIRST SCREEN 1 was headed 22:30 UTC without the clock read
     first; the clock, read just after the message was sent, gave 22:28. The heading stood ahead of the clock. This
     entry's times are from the clock.
+- **T-25 THE SECOND SWITCH BUILDER'S MEASURE: POWER IS THE DEAREST TAB AND GOES TO A BUILDER OF ITS OWN (TABS SWITCH F
+  1); A THIRD FORM MOVE IN A SECURITY ARM SIGNED, WITH FOUR CONDITIONS; A FEW RAW BYTES OF THE FIRST PAINT SIGNED
+  WHERE WHAT IS SERVED FALLS; THE FLOATING LIST CLOSED, SHOWN TO THE OWNER AND NAMED TO THE JOINER AS MERGE 51
+  (written 22:39 UTC on 2026-12-14).**
+  - 1. THE MEASURE, AND THE SPLIT AGAIN. TABS SWITCH B 1's table reached the chair at 22:33 UTC. With its three tabs
+    switched in scratch, beyond its base: Services 6 red files (form; one of the old layout's alone; none of security;
+    the first paint equal); Institutions 14 files, about 35 cases (two files of security, four cases, by form; one
+    census pin from 19 to 20); POWER 20 FILES, ABOUT 65 CASES: about fourteen files of form, three of the old layout's
+    alone, the three test files of the old tab's maker's panel, two files of security (nine cases) by form and one
+    case of the reader's row. AND TWO THINGS THE REBUILT POWER TAB LACKS: the reader's row of T-21 point 6 (a), and
+    ONE SENTENCE PRINTED TWICE (in 2 of 60 born towns).
+    - (a) RULED: TABS SWITCH B 1 builds Services, which it had begun as the cheapest, AND CLOSES AFTER IT.
+    - (b) RULED: POWER GOES TO A BUILDER OF ITS OWN, TABS SWITCH F 1 (`lane/switch-tabs-f-2026-12-14`, new at the
+      join's tip, `prompts/START-TABS-SWITCH-F-1.txt`, security class, by pointer as the third and the fourth), seated
+      in the place FIRST SCREEN 1 freed (point 4). The sentence printed twice is printed once, as the old tab prints
+      it, by a case red first; no word changes. What the old tab's maker's panel does for a maker, the rebuilt tab
+      does in its own form, or it is built (T-19 point 2 (c)).
+    - (c) TABS SWITCH E 1's BRIEF (T-24 point 3 (a)) IS WITHDRAWN UNSEATED. It stood on the chair's reading, at 22:15
+      UTC, that the second builder was in Power first; ITS MEASURE REFUTES THAT: it builds the cheapest first, as it
+      was told. The file `prompts/START-TABS-SWITCH-E-1.txt` stands on the record, seats no one and binds no one.
+    - (d) FIVE BUILDERS SWITCH THE SIX TABS: A (People, Resources), B (Services), C (Economics), D (Institutions), F
+      (Power). FOR THE JOINER: T-22 point 1 (c) holds for five lanes as for four.
+  - 2. A THIRD FORM MOVE IN A SECURITY ARM, SIGNED FOR EVERY BUILDER OF THE SWITCH (after T-21 point 6 (b) (i) and
+    (ii)). THE STOP, kept and right (TABS SWITCH B 1): security cases that are red on the rebuilt Institutions and
+    Power tabs BECAUSE THEY READ THE OLD TAB'S FORM, and no leak: a test id on a card, a control's accessible name, a
+    figure found by its inline style, a heading's text run together. The old tab's own cure does not cure them (T-19
+    point 2 (d)).
+    - (a) RULED, FIRST: WHERE THE HOOK IS NO WORD A PERSON MEETS (a test id), THE REBUILT TAB CARRIES THE OLD HOOK,
+      and the case is not touched.
+    - (b) RULED, ELSE (the hook is an accessible name, a style, or the run of a heading's text): THE CASE'S SELECTOR,
+      OR ITS READING OF THE TEXT, IS RE-AIMED to the rebuilt tab's own form of the same thing, ITS ASSERTION
+      UNCHANGED, on four conditions, each shown in the message that carries the push. (1) A POSITIVE CONTROL IN THE
+      SAME FILE: on a page where the thing must be found (the maker's page, or the case's own positive arm) the
+      re-aimed reading finds it; a negative that could pass by finding nothing is a STOP. (2) A PLANT: the withheld
+      thing put back on the reader's page reddens the re-aimed case; the plant is then taken out and the file's sha256
+      shown equal. (3) Every line changed under the security folder is listed old beside new FOR THE CHAIR'S READ, and
+      the chair reads it before the tab is named to the joiner (T-23 point 3). (4) Nothing else of the case moves: not
+      its towns, its faces, its count of cases or what it asserts.
+    - (c) A RED THAT IS NOT FORM (the rebuilt tab prints on a reader's face what the old tab withheld) IS A FIND:
+      cured by carrying the old tab's own cure, or a STOP BY MESSAGE ALONE, as before. A CONTROL THAT PROVES THE
+      POSITIVE IS NEVER WEAKENED.
+  - 3. THE FIRST PAINT'S RAW BYTES. Two builders measured, with their tabs switched, a rise of a few raw bytes of the
+    first paint (24 for the first builder's three tabs, 6 for the second's), each with both compressed figures
+    FALLING: the name of an export gained in a shared chunk's list. T-19 made a first-paint rise a stop, and both
+    stopped. RULED: WHAT A PERSON DOWNLOADS IS THE COMPRESSED FIGURE. A raw rise of under a hundred bytes that comes
+    of names alone, WITH BOTH COMPRESSED FIGURES FALLING OR EQUAL, IS SIGNED for the six tabs' switch; each builder
+    says its three figures old and new at its tab's push and names the tab that brings the rise. A pin of the raw
+    figure that reddens is listed old and new for the one signing and is not taken again by a builder. A RISE OF A
+    COMPRESSED FIGURE STAYS A STOP.
+  - 4. THE FLOATING LIST: FIRST SCREEN 1 BUILT `08be1b48cdd3f4b8533ce92fdfcfba8ea28bc9a9`, CLOSED AT ITS LINE (its
+    measure at a phone's width not made; its steps in its RESUME PLAN). Its nine pairs of pictures, old beside new,
+    were looked at by the chair and SHOWN TO THE OWNER at 22:36 UTC, T-22 point 4's other way still his to choose.
+    NAMED TO FIFTH JOIN 11 AS MERGE 51 at that sha, at 22:38 UTC. THE ONE CURE OF T-24 POINT 2 (c) WAS NOT BUILT (the
+    builder closed before the chair's message reached it). IT IS OWED; IT DOES NOT HOLD THE MERGE; IT HOLDS THE
+    RELEASE: it is built on the join's tip after merge 51, as the first small unit of LOOK PANELS 1 (T-24 point 3
+    (b)), which is seated at that tip.
+  - 5. THE COUNT AND THE PLACES. With TABS SWITCH F 1 seated after this entry's push, TEN RUN: TABS SWITCH A 1, B 1, C
+    1, D 1 and F 1; FIFTH JOIN 11; LOOK SUMMARY 1, LOOK CHROME 1, LOOK SYSTEMS 1 and LOOK WORLD A 1. THE PLACES AS
+    THEY FREE (T-24 point 4, its first line struck by point 1 (c) here): LOOK NOTES 1 again; LOOK WORLD B 1; LOOK
+    PANELS 1; LOOK SITE 1; a successor where a builder closes at its line with a surface unbuilt; TABS TWINS CHECK 2
+    once the six tabs are in the joined tree.
