@@ -605,16 +605,51 @@ This lane holds the join at `efa3ccd37ad7` (merge 33). What a merge must keep:
 
 JOIN CURES 7's and 8's rows of this part stand as written.
 
+## THE CHAIR'S WORD OF 10:10 UTC, AND THE STOP ON ITS POINT 3 (10:14 UTC)
+
+The chair's message of 10:10 UTC, in its order: point 3 first; then 1 (SIGNED: the `proseNumerics` baseline row
+`src/pdf/sections/HistoryFounding.jsx:392` leaves, 184 to 183, no row added); then 2 (the live head
+`src/components/dossier/DossierHeaderRow.jsx:75` prints "population 8,770" as the part does, the PENDING row of
+`dossierBarLive` struck, pins of the old form re-aimed and listed old beside new); then 4 (a second merge of the join, at
+merge 34, `70ef5a9c20969d01295aa7f899184c132b7a87cc`, after point 3 is pushed; `powerRegisterProves`' new body rows classed).
+
+POINT 3, THE LANDING'S EXACT FORGE (the first screens' reader's find): RULED, the landing's button asks the curated fork's
+intent as its sister on the Guide does; the guarantee: for a visitor with no account the button's output equals the frozen
+artifact, or the button says why not.
+
+- RED FIRST, BUILT AND NOT PUSHED: a case at the end of `tests/ui/homeLanding.test.jsx` mounts `MiniDossierCard` on the real
+  store (the visitor with no account: `auth.user` null, `auth.tier` "anon", localStorage cleared), clicks the button by its
+  name (`landing.brief.forgeExact`), waits for `onNavigate('generate')` (up to 170 s), and asks: no `lastRefusal`; the
+  forged settlement's name, tier and population equal `fixture.town`'s; each NPC hook's person (the lead before ", ") is
+  among `settlement.npcs` with the goal the hook prints. Red at the base: Cnocby, a TOWN of 348, against a village of 82.
+- THE ONE ARGUMENT (`{ intent: GENERATION_INTENT_SAMPLE_FORK, at: ... }` in `LandingArtifacts.jsx :: forgeExact`, the import
+  from `src/lib/generationIntent.js`, a zero-import leaf): STILL RED, Campourbs, a village of 235.
+- THE CAUSE, by a probe of the store (10:13 UTC): a free account without the intent forges Cnocby, a village of 82, as the
+  fixture script does (the fixture is fresh); WITH the intent any account forges Campourbs. The lane drops
+  `_randomizePriorities` for every sample fork (`src/store/settlementGenerateAction.js:535`, the chair's N5b, so a Founding
+  World keeps its stated priorities); the landing fixture was born with `randomSliderMode: true`, its priorities rolled.
+  The Guide's `src/components/howto/ForgeExactDemo.jsx` already passes the intent on the same fixture, so it forges Campourbs
+  for every reader: the same false promise.
+- A STOP SENT AT 10:14 UTC (the start of the cure needs more than the caller's argument; the gate is a kept stop): three
+  cures named, each the chair's or the owner's: (A) the lane rolls a fork's priorities when its replayed mode is random;
+  (B) the landing fixture re-made on the fork's road (new words on the landing, the owner's); (C) a distinct intent for
+  the exact replay. The red case and the argument were taken out of the tree again, the landing file's sha256 equal to its
+  base (`c78b5778cf4c`): an arm is not pushed without its cure.
+
 ## RESUME PLAN (JOIN CURES 9; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
    it. Read COMMON-NINETEENTH.md, the successor's own start file on the record and the paragraphs it points to, the
-   chair's entries newer than N-130 naming this seat or lane, then this section.
+   chair's entries newer than N-130 naming this seat or lane (the chair's word of 10:10 UTC and its answer to the STOP of
+   10:14 UTC above), then this section.
 2. BUILT: unit 1 (the merge of the join after merge 33, `e5267ecde3`), unit 2 (`5b56898931`), unit 3 (classed; none other
-   unclaimed). OPEN: the founding's row of `proseNumerics` (LISTED FOR THE CHAIR above): on the chair's word that it
-   leaves, take that one row out of the baseline (184 to 183 rows), run `tests/lint/proseNumerics.test.js` by name: the
-   identity case goes green, the other three stay the base's.
-3. This lane holds the join at `efa3ccd37ad7` (merge 33). A second merge of the join is a successor's, only on the chair's
-   word. LEFT RED ON THIS TREE AND NOT THIS LANE'S: the rows of the one table above marked the base's, held, or another
-   lane's.
-4. The scratch files used for measures stood outside the repository and are not part of the lane.
+   unclaimed). Gates at `e5c5f08e28`: 167 / 167, 1,113 / 1,113, lint 0 errors and 40 warnings.
+3. OPEN, IN THE CHAIR'S ORDER: (i) POINT 3: rebuild the red case as described above, then the cure the chair picks; one plant
+   (the intent taken off, or the chosen cure undone) reds it; push alone, first. (ii) POINT 1: take the HistoryFounding row
+   out of `tests/lint/.prose-numerics-baseline.json` (184 to 183), run `tests/lint/proseNumerics.test.js` by name (the
+   identity case green, the other three the base's), list it SIGNED BY THE CHAIR. (iii) POINT 2: the live head's word, the
+   PENDING row struck, pins re-aimed, listed FOR THE OWNER and FOR THE JOINER; the edge guard by name before the push.
+   (iv) POINT 4: the second merge of the join at `70ef5a9c2096`, then `powerRegisterProves` classed.
+4. This lane holds the join at `efa3ccd37ad7` (merge 33). LEFT RED ON THIS TREE AND NOT THIS LANE'S: the rows of the one
+   table above marked the base's, held, or another lane's.
+5. The scratch files used for measures stood outside the repository and are not part of the lane.
