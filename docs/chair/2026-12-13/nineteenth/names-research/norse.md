@@ -42,7 +42,9 @@ below is sized to that, with one in ten over.
 17 SEEN, 7 KNOWN. The works: the runestones of Uppland, Södermanland, Östergötland and Hadeland (11th century);
 Landnámabók; Laxdæla saga; Eyrbyggja saga; the Saga of the Greenlanders and Eirik the Red's saga; Njal's saga; the
 kings' sagas. The search grounded most of the saga names through one list of Viking-age women's names that cites a
-saga or a stone for each; the runestone names through the same list and reports of the stones.
+saga or a stone for each; the runestone names through the same list and reports of the stones. HOW "SEEN" WAS MET
+HERE: a search showed each SEEN woman by name in such a list or a scholar's account drawn from the work named; the
+search did not open the work itself.
 
 ## Spelling
 
