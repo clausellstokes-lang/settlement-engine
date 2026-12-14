@@ -21,8 +21,9 @@ LOOKED FOR AND NOT FOUND: an ordinary woman's or man's name of the age outside t
 Hausa names that searches showed (the day names were met only on name-meaning sites, which are no source: they stand
 `KNOWN`).
 
-FOR AN EYE: the kings' names are rare, each one man's (not famous, so kept); "Hausatu" holds the people's own name;
-"Auta" means the youngest child; "Goro" is also the kola nut. LEFT: a dynasty's name, the most famous king, a word the
+FOR AN EYE: the kings' names are rare, each one man's (not famous, so kept, T-8 point 2 (c)); "Auta" means the youngest
+child; "Goro" is also the kola nut. "Hausatu" LEFT by the chair's ruling (T-8 point 2 (c)): it holds a living people's
+name. LEFT: a dynasty's name, the most famous king, a word the
 rules write nowhere.
 
 ## COUNTS BY MARK (the chair's T-2, marked after the close)

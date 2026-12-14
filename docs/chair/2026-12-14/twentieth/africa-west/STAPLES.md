@@ -38,3 +38,9 @@ sentences; and the goods each faction wants. This seat proposes nothing of the e
 ## WHAT COULD NOT BE FOUND
 
 The age of yam farming by hard evidence; any share of millet against sorghum by land beyond the sites named.
+
+## THE CHAIR'S LEANING (T-8 point 2 (f)), for the owner to strike
+
+THE STAPLES ARE RULED WITH THE BUILD. For the West one new leaning, THE DRY MARGIN'S GRAIN (millet and sorghum read as
+one), is measured first by the build's seat, every reader of the closed list by file, and built only on the chair's word.
+Maize for neither culture. This seat proposes nothing of the engine's code.

@@ -24,8 +24,10 @@ styles, as the searches quoted them.)
   them. N-15 point 4 (a) (ii) pairs the noble-aligned houses with H3.
 - A LATER MENTION prints the given name, or the title and the name together.
 - WHO BEARS ONE NAME ALONE: anyone, in speech; the servant (N-138 point 4 (a) (i)).
-- REASONS: the Chronicle is the one written source of the age; it names people so. The game prints "son of" only where
-  "dan" would want a gloss: "dan" is short and a table reads it with the card's kin line.
+- REASONS: the Chronicle is the one written source of the age; it names people so.
+- THE SECOND PART PRINTS IN PLAIN ENGLISH (ruled, T-8 point 2 (d)): "Kisoki, son of Abdulahi"; "Lamis, daughter of
+  Tamma". The people's own two words are not printed: one reads as an English given name and the other opens with a mark
+  a table stumbles on.
 
 ## YORUBA
 
@@ -63,8 +65,9 @@ another clan). The clan tells the station: a griots' clan, a clerics' clan, a sm
 - WHO BEARS ONE NAME ALONE: the servant (N-138); a griot may be named by his office and given name.
 - REASONS: the clan is the frame of Mande society in the age, as the epic and Ibn Battuta's court show it.
 
-## FOR THE CHAIR'S RULING
+## RULED BY THE CHAIR (T-8 point 2)
 
-- Whether a West-African-inspired town draws one people (N-76 point 1) when none of the three is admitted at the bar.
-- The game's English for "dan" and "'yar" (Hausa), or the plain "son of" and "daughter of" as the Latin- and Greek-inspired
-  rows print it.
+- ONE TOWN, ONE PEOPLE: where more than one people is admitted, a town draws its people by the town's seed, nothing
+  stored (T-8 point 2 (b)). A people is admitted at the second sitting's close at or above the floor (53 men's names, 30
+  women's), counted as T-8 point 2 (a) says.
+- THE HAUSA SECOND PART: "son of" and "daughter of" in plain English (T-8 point 2 (d)).

@@ -1,4 +1,58 @@
-# AFRICA WEST RESEARCH 1: STATE
+# AFRICA WEST RESEARCH 2: STATE (the second sitting)
+
+A words seat of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe), THE SECOND SITTING on this lane, seated at
+`3c89b509c337d2bad942cd9054d6524dacadd93b` (read by name, equal). Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-AFRICA-RESEARCH-2.txt` on the record at `18d60d28e4e9`, sha256
+`42505ac321fe49cc955f3cbf2d1b18a294821c896383c21dbbd01da541949ddf`, by pointer to the first sitting's start file. Writes
+under this folder alone; changes no file of the product. Aim: THE FLOOR (T-8 point 2 (a)): 53 men's names and 30
+women's a people, a row SEEN counts, FROM KNOWLEDGE counts up to the SEEN of its list, a row listed apart never.
+
+Last written 19:39 UTC on 2026-12-14.
+
+## PROGRESS BY THE START FILE'S ORDER
+
+1. STEP 1 sent 19:37 UTC: the counts below as they stood at seating.
+2. THE CHAIR'S RULINGS OF ROWS (T-8 point 2 (c) to (g)) applied: "Hausatu" left `hausa.tsv`; "Are Ona Kakanfo" gives way
+   to the plain word (`TITLES.tsv`); the Bardic college reads "Praise-singers' school" (`HOUSES.tsv`); the faith's houses
+   read "Temple", "Temples", "Access to a temple" (`HOUSES.tsv`, T-8 (e)); the Hausa second part prints "son of" and
+   "daughter of" (`NAMING-RULES.md`); the staples' leaning noted (`STAPLES.md`). Tiramakhan and Fakoli stay apart;
+   Obalokun and Sharefa stay; the king lists' rare names stay. The article stood already.
+3. THE WOMEN: not begun.
+4. THE PLACE HALVES: not begun.
+5. THE ROWS FROM KNOWLEDGE: not begun.
+6. THE MEN, THEN THE CLANS: not begun.
+7. THE CLOSE: not begun.
+
+## COUNTS AGAINST THE FLOOR AND THE BAR (counted as T-8 point 2 (a))
+
+| List | SEEN | FROM KNOWLEDGE | Counted | Floor | Short of floor | Bar | Short of bar |
+|---|---|---|---|---|---|---|---|
+| Hausa men | 28 | 12 | 40 | 53 | 13 | 70 | 30 |
+| Hausa women | 15 | 10 | 25 | 30 | 5 | 70 | 45 |
+| Yoruba men | 27 | 14 | 41 | 53 | 12 | 70 | 29 |
+| Yoruba women | 10 | 10 | 20 | 30 | 10 | 70 | 50 |
+| Mande men | 9 | 7 | 16 | 53 | 37 | 70 | 54 |
+| Mande women | 7 | 7 | 14 | 30 | 16 | 70 | 56 |
+| Mande clans | 10 | 10 | 20 | none | | 60 | 40 |
+
+## SIGNED BY THE SEAT (N-96), THE SECOND SITTING
+
+- (b) T-8 point 2 (e), "the neutral words the five non-European cultures print", read as the words the door's table gives
+  most of the five today: "Temple", "Temples", "Access to a temple" (`src/data/houseNamesByCulture.js`, read only), in
+  place of the first sitting's "Shrine". The other honest reading, "Prayer hall" as the Arabic-inspired row prints, was
+  not taken: one cell a culture, and the forest's faith was not a hall of prayer. The monasteries' three rows print the
+  stored name, as four of the five do.
+
+## RESUME PLAN (the second sitting)
+
+A successor starts here alone: read COMMON-TWENTIETH.md, START-AFRICA-RESEARCH-2.txt and START-AFRICA-RESEARCH-1.txt on
+the record, the chair's T-2 point 7, T-3 point 1 and T-8 point 2 and every newer entry naming this seat, then this STATE.
+Go on from the first step above not marked done, in the start file's order. Search by the work, several rows a search;
+a row is SEEN only where a search of that sitting showed it. The first sitting's own record follows, as history.
+
+---
+
+# AFRICA WEST RESEARCH 1: STATE (the first sitting, history)
 
 A words seat of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe). Lane `lane/africa-west-research-2026-12-14`,
 made at `becc57644ed6e3ec8a98a6e21ae3eac06669c66b` (the join's tip, `lane/fifth-join-2026-12-13`), read by name at
