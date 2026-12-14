@@ -93,7 +93,7 @@ export type ProviderKeyOutcome = ResolvedKey | VaultUnavailable;
 
 /** House copy for the refusal. Names the boundary, the non-charge, and the retry. */
 export const BYOK_VAULT_UNAVAILABLE_MESSAGE =
-  'Your own provider key could not be read just now, so this request was not sent and nothing was charged. Your key is never swapped for ours. Try again in a moment.';
+  'Your own provider key could not be read, so this request was not sent and nothing was charged. Your key is never swapped for ours. Try again.';
 
 const VAULT_UNAVAILABLE: VaultUnavailable = Object.freeze({
   vaultUnavailable: true,

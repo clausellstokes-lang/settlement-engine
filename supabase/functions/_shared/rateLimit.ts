@@ -219,8 +219,8 @@ export async function aiIpRateGuard(
   if (r.ok) return null;
   const status = r.reason === 'over' ? 429 : 503;
   const error = r.reason === 'over'
-    ? 'Too many AI requests from your network right now. Please wait a moment and try again.'
-    : 'The AI service is briefly unavailable. Please try again in a moment. No credits were charged.';
+    ? 'Too many AI requests from your network. Try again later.'
+    : 'AI answers are unavailable. Try again later. No credits were charged.';
   return new Response(
     JSON.stringify({ error }),
     { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },

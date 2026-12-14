@@ -43,7 +43,7 @@ export function killSwitchRefusal(stage: string): StageRefusal {
   return {
     refused: true,
     stage: name,
-    message: `This Surveyor capability (${name}) is paused right now, so nothing was charged. It will be back shortly — in the meantime you can still ask the analyst, which reads the same world.`,
+    message: 'This is paused, so nothing was charged. Ask the analyst instead.',
     doors: ['ask_readonly', 'retry_later'],
     refusalClass: 'stage_disabled',
   };

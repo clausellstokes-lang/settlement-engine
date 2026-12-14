@@ -50,9 +50,9 @@ export function renderOperatorMessageEmail(
         "This notice is also available in Account > Messages:",
         accountUrl,
         "",
-        "Reply through Feedback & support from your account if you need help.",
+        "For help, open Feedback & support.",
         "",
-        "— SettlementForge",
+        "SettlementForge",
       ].join("\n"),
     };
   }
@@ -77,7 +77,7 @@ export function renderOperatorMessageEmail(
       "Manage email preferences from your account, or unsubscribe from product updates:",
       unsubscribeUrl,
       "",
-      "— SettlementForge",
+      "SettlementForge",
     ].join("\n"),
     headers: {
       "List-Unsubscribe": `<${unsubscribeUrl}>`,
