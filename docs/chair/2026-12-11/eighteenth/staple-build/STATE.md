@@ -109,6 +109,15 @@ git rev-parse HEAD at seating: fe0d2ea97266d449ff77ce80b95fb2ac5ba066b1
   `city|south_asian|riverside|river|civilized|golden-master-v3`. No other stored figure moves. Every red of the touched
   files is the base's own, by title and by message.
 
+## THE CLOSE (03:33 UTC on 2026-12-14)
+
+- STAPLE BUILD 13 BUILT `f9bd13bee` (the unit: the arm and the cure `92fa39ad5`, the type ratchet's one error `f9bd13bee`)
+  and this close's commit; nothing unpushed once it is on the remote. The record read before the unit and before this close
+  (to `0f736cca0e1b`, N-111): no entry newer than the seating rules this lane.
+- NOTHING IS LEFT of the unit, so no RESUME PLAN. What is named and not built stands above. A later unit on this lane starts
+  from this STATE and STAPLE BUILD 12's RESUME PLAN point 3 (the tools), with this seat's base figures: the gates 167, 1113,
+  lint 0 errors; the 106 touched files 1471 passed, 32 failed (the base's own, by title and message), 35 skipped.
+
 ---
 
 # STAPLE BUILD 12
