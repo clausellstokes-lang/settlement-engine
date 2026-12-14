@@ -163,6 +163,14 @@ code; registers whose rows name the proving pair. TO VERIFY as possible FUNCTION
 (a head line "A row marked short is ..."), `displayEconShadowFloor` KEEP row ("Off-book", which the ledger prints once
 by the chair's choice), `customSupplyChainActivationPresentation` (the fold found as a button).
 
+## CLOSED AT THE LINE (23:31 UTC)
+
+TABS SWITCH C 1 STOP at the pictures: `a119942b6652c5538b68e7f7aee000bd3b8ea0f6` pushed. THE PICTURES WERE NOT MADE.
+The reds not handled are the list above BY NAME, less the five files cured before the push (`economicsLedgerProves`,
+`chainCardNoHouse`, `houseNamesNewBatchC`, `houseNameCallers.scan`, `houseChosenClausesOnPlayersPage`); each class is
+as far as its first failure line was read, and none was re-run after the push. The chair signs the 14 comparing arms at
+its read of the push (its message of 23:09 UTC).
+
 ## RESUME PLAN (for a successor on another account, alone)
 
 0. Fetch the record; read COMMON-TWENTIETH.md, the start files (C 1, then A 1 by pointer), T-19, T-21 point 6, T-22
@@ -170,8 +178,10 @@ by the chair's choice), `customSupplyChainActivationPresentation` (the fold foun
    `npm ci`. If the tip is not pushed (only local), the work is lost: start again from the start file.
 1. (DONE: the security arms, and the switch pushed with this STATE.) Owed at once: THE PICTURES (step 7), which the
    joiner waits on with the push.
-2. `EconomicsGlance.jsx`: take out its default component and `EconomicsCampaignTiles` (the old tab's parts nothing
-   routed imports), keep `DeskLines`; then the mount walker, `economicsTabFlow`, `phoneChromeFloor.census`,
+2. `EconomicsGlance.jsx` (NOT the tab's own file): its default component (`EconomicsGlance`, the old tab's head) and
+   `EconomicsCampaignTiles` spell the three ids; nothing routed imports either (only `DeskLines` is imported, by
+   ServicesTab, ResourcesTab and DailyLifeTab). ASK THE CHAIR'S WORD FIRST (the chair's message of 23:09 UTC: no file
+   that is not the tab's own is changed without it); on that word, take the two out, keep `DeskLines`; then the mount walker, `economicsTabFlow`, `phoneChromeFloor.census`,
    `proseNumerics` and `economyReadModelCoverage` by name, rows re-aimed as mechanical moves.
 3. The registers and walkers that name the proving pair or the old tab's lines: `factLayers` (the old tab's banked rows
    leave; the view's LOOK-TWIN MIRROR rows move to the new path under the old tab's own reasons, and the mirror arm,
