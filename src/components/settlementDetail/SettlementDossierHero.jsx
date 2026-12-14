@@ -1,14 +1,8 @@
 /**
- * SettlementDossierHero — the library settlement view's dossier body + its
- * phase-aware NextActionRail (RESTORED @ S2r-a, owner's BASE RULING 2026-07-18).
- *
- * Read mode renders master's two-column dossier hero: the read-only dossier body
- * on the LEFT (OutputContainer readOnly, flex 1 1 520px) beside the sticky
- * NextActionRail aside on the RIGHT (flex 0 1 248px, shown for a saved record); it
- * reflows to one column on narrow (flexWrap). Edit mode keeps the composite's
- * single full-width column below the edit chrome — the rail's guided actions are
- * redundant while the editor is open (master mounts the read panel, not the rail,
- * beneath the editor).
+ * SettlementDossierHero: the library settlement view's dossier body. Since the frame's switch (LOOK FRAME 8, the
+ * nineteenth chair, 2026-12-14) the actions stand in the dossier's own rail at its left (organic/DossierRail.jsx, which
+ * OutputContainer mounts round the tab's page); this hero hands that rail the save, the handlers, the realm's clock and the
+ * edit mode, and keeps the confirms the handlers open. Edit mode keeps its single centred column.
  *
  * Extracted from SettlementDetail (behavior-preserving) to keep that surface
  * under the component-size ratchet. Every rail handler maps to an action
@@ -20,12 +14,10 @@
 import { lazy, Suspense, useState } from 'react';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import DetailErrorBoundary from './DetailErrorBoundary.jsx';
-import NextActionRail from '../settlement/NextActionRail.jsx';
 import { useNextActionRailHandlers } from './useNextActionRailHandlers.js';
 import ExportUnlockDialog from '../dossier/ExportUnlockDialog.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
 import { useStore } from '../../store/index.js';
-import { MUTED, PAGE_MAX, CHROME, ARROW_CLEAR, ARROW_BARB_CLEAR } from '../theme';
+import { MUTED, PAGE_MAX } from '../theme';
 
 // Lazy exactly as in SettlementDetail: the PDF-dragging OutputContainer loads only
 // when its surface renders, never on first paint (tests/build/vendorPdfLazy.test.js).
@@ -52,7 +44,6 @@ export default function SettlementDossierHero({
   // settlement, decoupled from the premium canEdit gate that governs manual
   // editing / canonize (pinned in nextActionRailNarrateGate.test.jsx).
   const canNarrate = !!saveId && authTier != null && authTier !== 'anon';
-  const isMobile = useIsMobile();
   const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   const [confirmCanonizeOpen, setConfirmCanonizeOpen] = useState(false);
   // The free-tier export-unlock popup (owner order 2026-07-22) — the rail's Export
@@ -69,8 +60,12 @@ export default function SettlementDossierHero({
 
   if (!settlement) return null;
 
-  // In read mode the rail owns the paid Narrate/Regenerate CTAs, so the read dossier
-  // suppresses its own (the free raw/narrated toggle stays); edit mode (no rail) keeps them.
+  // THE FRAME'S SWITCH (LOOK FRAME 8, the nineteenth chair, 2026-12-14): the dossier's own rail (organic/DossierRail.jsx,
+  // mounted by OutputContainer round the tab's page) carries the actions in read mode and edit mode's two paid verbs in
+  // edit mode, by the handlers this hero hands it; no panel stands beside the dossier.
+  const rail = saveId ? {
+    save: detail.saveData || detail, handlers: railHandlers, simulated, canEdit, galleryPublished, editMode,
+  } : null;
   const body = (
     <div style={{ marginBottom: 12 }}>
       <DetailErrorBoundary>
@@ -79,7 +74,7 @@ export default function SettlementDossierHero({
             settlement={settlement} readOnly saveId={saveId}
             canAuthorNpc={canAuthorNpc}
             suppressNarrativeCta={!editMode} onRenameSettlement={onRenameSettlement}
-            mapCanEdit={canEdit}
+            mapCanEdit={canEdit} rail={rail}
           />
         </Suspense>
       </DetailErrorBoundary>
@@ -88,32 +83,9 @@ export default function SettlementDossierHero({
 
   return (
     <>
-      {editMode ? (
-        <div style={{ maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' }}>
-          {body}
-        </div>
-      ) : (
-        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'flex-start', marginBottom: 24, position: 'relative' }}>
-          {/* STRIP-1 (owner ruling, ODQ §725): THE LIVING BACKDROP — the last-viewed
-              town map rendered as an ink wash behind the dossier plates + rail — is
-              REMOVED with the rest of the legacy settlement map. */}
-          <div style={{ flex: '1 1 520px', minWidth: 0, position: 'relative', zIndex: 1 }}>
-            {body}
-          </div>
-          {saveId && (
-            <aside style={{ flex: '0 1 248px', minWidth: 0, position: 'sticky', top: `calc(${isMobile ? ARROW_CLEAR : ARROW_BARB_CLEAR} + ${CHROME.stickyTop}px)`, alignSelf: 'flex-start', zIndex: 1 }}>
-              <NextActionRail
-                settlement={settlement}
-                save={detail.saveData || detail}
-                simulated={simulated}
-                handlers={railHandlers}
-                canEdit={canEdit}
-                galleryPublished={galleryPublished}
-              />
-            </aside>
-          )}
-        </div>
-      )}
+      <div style={editMode ? { maxWidth: PAGE_MAX, margin: '0 auto', width: '100%' } : { marginBottom: 24 }}>
+        {body}
+      </div>
 
       {/* Shared canonize confirm — opened by the rail's Canonize rung;
           confirmCanonize() runs canonize() + the first_canonize pricing moment. */}
