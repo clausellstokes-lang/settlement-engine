@@ -235,6 +235,28 @@ const TEMPLATES: Record<string, { subject: string; text: string }> = {
 // path AND a placeholder rule set of its own.
 const ANON_OK_TEMPLATES = new Set(["cap_warning"]);
 
+// THE SIGNED-IN PATH SENDS ONLY WHAT THE APP SENDS. Today the app sends one
+// template on it, the welcome (src/store/authSlice.js, on a first sign-in). Any
+// other template's name on this path is refused; each gets its way in when its
+// sender is built, with its own rule. On this path the render receives the
+// greeting alone, every other key of the payload dropped, and the send consumes
+// the same limiter as the open path (by the caller's address and the account's
+// own address), failing closed as it does.
+const SESSION_TEMPLATES = new Set(["welcome"]);
+
+// A greeting's name: trimmed, at most the app's own bound for a display name
+// (64 characters, update_display_name in migration 195), no line break or
+// control character, no "://", no "@", no "www.". Null when it is anything else.
+const GREETING_MAX = 64;
+function asGreetingName(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  if (/[\p{Cc}\u2028\u2029]/u.test(value)) return null;
+  const name = value.trim();
+  if (!name || [...name].length > GREETING_MAX) return null;
+  if (/:\/\/|@|www\./i.test(name)) return null;
+  return name;
+}
+
 // Rate-limit defaults for the anonymous path. Kept in the function (not the DB
 // signature defaults) so the policy is visible at the call site; passed
 // explicitly to consume_email_rate_limit.
@@ -411,6 +433,13 @@ async function consumeAnonRateLimit(
   return { ok: true };
 }
 
+/** The signed-in caller's own client: its session decides who the caller is. */
+function defaultUserClient(authHeader: string) {
+  return createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
+    global: { headers: { Authorization: authHeader } },
+  });
+}
+
 /**
  * Exported handler with an injectable `deps` seam (production passes nothing)
  * so the anonymous-path trust boundary — bot reject, recipient plausibility,
@@ -422,9 +451,11 @@ export async function handleSendEmail(
   deps: {
     consumeRateLimit?: typeof consumeAnonRateLimit;
     dispatch?: typeof sendViaResend;
+    userClient?: (authHeader: string) => ReturnType<typeof createClient>;
   } = {},
 ): Promise<Response> {
   const consumeRateLimit = deps.consumeRateLimit ?? consumeAnonRateLimit;
+  const makeUserClient = deps.userClient ?? defaultUserClient;
   const dispatch = deps.dispatch ?? sendViaResend;
 
   const corsHeaders = corsHeadersFor(req);
@@ -530,6 +561,12 @@ export async function handleSendEmail(
       to = recipient;
     } else {
       // Authenticated path: read email + display_name from auth.uid()
+      if (!SESSION_TEMPLATES.has(template)) {
+        return new Response(
+          JSON.stringify({ ok: false, reason: "template_not_admitted" }),
+          { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
       const authHeader = req.headers.get("Authorization");
       if (!authHeader) {
         return new Response(
@@ -537,11 +574,7 @@ export async function handleSendEmail(
           { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
-      const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-      const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-      const userClient = createClient(supabaseUrl, supabaseAnonKey, {
-        global: { headers: { Authorization: authHeader } },
-      });
+      const userClient = makeUserClient(authHeader);
       const { data: { user }, error: userErr } = await userClient.auth.getUser();
       if (userErr || !user) {
         return new Response(
@@ -550,11 +583,23 @@ export async function handleSendEmail(
         );
       }
       to = user.email ?? null;
-      displayName = user.user_metadata?.display_name ?? null;
+      // The greeting, in today's order: the request's name, else the account's
+      // own, else "there"; each held to a name's shape before it is used.
+      displayName =
+        asGreetingName((payload as Record<string, unknown> | null)?.displayName) ??
+        asGreetingName(user.user_metadata?.display_name);
       if (!to) {
         return new Response(
           JSON.stringify({ ok: false, reason: "no_email_on_account" }),
           { status: 400, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+        );
+      }
+      const limit = await consumeRateLimit(ip, to);
+      if (!limit.ok) {
+        const status = limit.reason === "rate_limited" ? 429 : 503;
+        return new Response(
+          JSON.stringify({ ok: false, reason: limit.reason }),
+          { status, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }
     }
@@ -577,16 +622,16 @@ export async function handleSendEmail(
     const fromEmail = mailer.from;
     const apiKey = mailer.token;
 
-    // Render. Inject displayName from auth if not supplied.
-    // For the anonymous path only the schema-validated payload (digit-only
-    // counters for cap_warning) reaches the renderer — the raw caller payload
-    // never does. Authenticated paths trust the values they assemble from
-    // auth state, so their behavior is unchanged.
+    // Render. For the anonymous path only the schema-validated payload
+    // (digit-only counters for cap_warning) reaches the renderer; the raw
+    // caller payload never does. The sweep's way in passes its one validated
+    // date. The signed-in path passes nothing of the payload: the greeting
+    // alone, already held to a name's shape above.
     const safePayload = template === SWEEP_TEMPLATE
       ? sweepPayload!
       : ANON_OK_TEMPLATES.has(template)
       ? anonPayload!
-      : payload;
+      : {};
     const fullPayload = { displayName: displayName || "there", ...safePayload };
     const tmpl = TEMPLATES[template];
     const subject = interpolate(tmpl.subject, fullPayload);

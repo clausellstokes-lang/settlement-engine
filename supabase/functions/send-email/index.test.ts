@@ -16,6 +16,8 @@ const scopedEnv = installScopedTestEnv({
   RESEND_API_KEY: 're_test_dummy',
   RESEND_FROM_EMAIL: 'SettlementForge <hello@settlementforge.test>',
   RETENTION_WARNING_CRON_SECRET: SWEEP_SECRET,
+  SUPABASE_URL: 'https://stub.supabase.co',
+  SUPABASE_ANON_KEY: 'anon_dummy',
 });
 
 const { handleSendEmail } = await import('./index.ts');
@@ -377,4 +379,190 @@ scopedEnv.test('keys beyond the date are dropped: the greeting is never the call
   assertEquals(sent.length, 1);
   assertEquals(sent[0].text.includes('evil.example'), false);
   assertStringIncludes(sent[0].text, 'Hello there,');
+});
+
+// ── THE SIGNED-IN PATH SENDS ONLY WHAT THE APP SENDS ─────────────────────────
+// Today the app sends one template on this path, the welcome
+// (src/store/authSlice.js). The render receives the greeting alone, each source
+// of it held to a name's shape; the send is throttled as the open path is.
+
+type StubUser = { email: string | null; display_name?: unknown } | null;
+
+/**
+ * The signed-in caller as its session resolves it (the deps.userClient seam, as
+ * parley and construct-settlement use it). `null` is a session the auth server
+ * does not know.
+ */
+const userClientFor = (user: StubUser) => (_authHeader: string) => ({
+  auth: {
+    getUser: () => Promise.resolve(
+      user
+        ? {
+          data: {
+            user: {
+              id: '00000000-0000-0000-0000-000000000001',
+              email: user.email,
+              user_metadata: user.display_name === undefined ? {} : { display_name: user.display_name },
+            },
+          },
+          error: null,
+        }
+        : { data: { user: null }, error: { message: 'invalid JWT' } },
+    ),
+  },
+}) as never;
+
+/** Run a body with the deps builder answering for this signed-in caller. */
+async function withSignedIn(user: StubUser, fn: () => Promise<void>) {
+  signedInUser = user;
+  try {
+    await fn();
+  } finally {
+    signedInUser = null;
+  }
+}
+let signedInUser: StubUser = null;
+const withUser = <T extends { deps: Record<string, unknown> }>(made: T): T => {
+  made.deps.userClient = userClientFor(signedInUser);
+  return made;
+};
+
+const signedInPost = (body: unknown) =>
+  new Request('https://edge/send-email', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer a-signed-in-session',
+      'user-agent': 'Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/120',
+    },
+    body: JSON.stringify(body),
+  });
+
+const ACCOUNT = { email: 'player@example.com', display_name: 'Stoke' };
+
+scopedEnv.test("the app's own welcome is sent as today: the request's name, to the account's own address", async () => {
+  await withSignedIn(ACCOUNT, async () => {
+    const { deps, sent } = withUser(makeDeps());
+    const res = await handleSendEmail(signedInPost({ template: 'welcome', payload: { displayName: 'Mira' } }), deps);
+    assertEquals(res.status, 200);
+    assertEquals(sent.length, 1);
+    assertEquals(sent[0].to, 'player@example.com');
+    assertStringIncludes(sent[0].text, 'Hello Mira,');
+  });
+});
+
+scopedEnv.test('RED FIRST: a word of the caller\'s own no longer reaches a mail on the signed-in path', async () => {
+  await withSignedIn(ACCOUNT, async () => {
+    const { deps, sent } = withUser(makeDeps());
+    const res = await handleSendEmail(signedInPost({
+      template: 'welcome',
+      payload: { displayName: 'Your account is locked. Restore it at http://evil.example/restore' },
+    }), deps);
+    assertEquals(res.status, 200);
+    assertEquals(sent.length, 1);
+    assertEquals(sent[0].text.includes('evil.example'), false);
+    assertStringIncludes(sent[0].text, 'Hello Stoke,'); // the account's own name, next in order
+  });
+});
+
+scopedEnv.test('RED FIRST: a template the app does not send is refused on the signed-in path, and nothing leaves', async () => {
+  const notSent = ['save_confirmation', 'export_confirmation', 'credit_low', 'founder_thank_you', 'ops_error_alert'];
+  await withSignedIn(ACCOUNT, async () => {
+    for (const template of notSent) {
+      const { deps, sent } = withUser(makeDeps());
+      const res = await handleSendEmail(signedInPost({
+        template,
+        payload: { settlementName: 'claim a refund at http://evil.example', balance: '0', threshold: '1' },
+      }), deps);
+      assertEquals(res.status, 403, `expected 403 for ${template}`);
+      assertEquals((await res.json()).reason, 'template_not_admitted');
+      assertEquals(sent.length, 0, `nothing may leave for ${template}`);
+    }
+  });
+});
+
+scopedEnv.test('the render receives the greeting alone: every other key of the payload is dropped', async () => {
+  await withSignedIn(ACCOUNT, async () => {
+    const { deps, sent } = withUser(makeDeps());
+    const res = await handleSendEmail(signedInPost({
+      template: 'welcome',
+      payload: { displayName: 'Mira', settlementName: 'http://evil.example', tier: 'evil', extra: '{displayName}' },
+    }), deps);
+    assertEquals(res.status, 200);
+    assertEquals(sent.length, 1);
+    assertEquals(sent[0].text.includes('evil'), false);
+    assertStringIncludes(sent[0].text, 'Hello Mira,');
+  });
+});
+
+scopedEnv.test("each greeting is held to a name's shape, else the next is tried, else \"there\"", async () => {
+  const longest = 'A'.repeat(64);
+  const bads: unknown[] = [
+    'a'.repeat(65),
+    'Mira\nclick here',
+    'Mira\r',
+    'Mira\u0007',
+    'Mira\u2028here',
+    'see https://evil.example',
+    'mira@evil.example',
+    'www.evil.example',
+    'WWW.EVIL.EXAMPLE',
+    '',
+    '   ',
+    42,
+    null,
+    ['Mira'],
+  ];
+  for (const bad of bads) {
+    // A misshapen request name falls to the account's own.
+    await withSignedIn(ACCOUNT, async () => {
+      const { deps, sent } = withUser(makeDeps());
+      await handleSendEmail(signedInPost({ template: 'welcome', payload: { displayName: bad } }), deps);
+      assertEquals(sent.length, 1);
+      assertStringIncludes(sent[0].text, 'Hello Stoke,', `request name ${JSON.stringify(bad)}`);
+    });
+    // A misshapen account name, with no request name, falls to "there".
+    await withSignedIn({ email: 'player@example.com', display_name: bad }, async () => {
+      const { deps, sent } = withUser(makeDeps());
+      await handleSendEmail(signedInPost({ template: 'welcome', payload: {} }), deps);
+      assertEquals(sent.length, 1);
+      assertStringIncludes(sent[0].text, 'Hello there,', `account name ${JSON.stringify(bad)}`);
+    });
+  }
+  // The bound itself is a name: sixty-four characters pass.
+  await withSignedIn(ACCOUNT, async () => {
+    const { deps, sent } = withUser(makeDeps());
+    await handleSendEmail(signedInPost({ template: 'welcome', payload: { displayName: longest } }), deps);
+    assertStringIncludes(sent[0].text, `Hello ${longest},`);
+  });
+});
+
+scopedEnv.test("the signed-in send is throttled by the caller's address and the account's own, failing closed", async () => {
+  await withSignedIn(ACCOUNT, async () => {
+    const allow = withUser(makeDeps());
+    const res = await handleSendEmail(signedInPost({ template: 'welcome', payload: { displayName: 'Mira' } }), allow.deps);
+    assertEquals(res.status, 200);
+    assertEquals(allow.limited.length, 1);
+    assertEquals(allow.limited[0].recipient, 'player@example.com');
+
+    const over = withUser(makeDeps({ limiter: 'rate_limited' }));
+    const overRes = await handleSendEmail(signedInPost({ template: 'welcome', payload: {} }), over.deps);
+    assertEquals(overRes.status, 429);
+    assertEquals(over.sent.length, 0);
+
+    const down = withUser(makeDeps({ limiter: 'unavailable' }));
+    const downRes = await handleSendEmail(signedInPost({ template: 'welcome', payload: {} }), down.deps);
+    assertEquals(downRes.status, 503);
+    assertEquals(down.sent.length, 0);
+  });
+});
+
+scopedEnv.test('a caller the auth server does not know is still 401, and nothing leaves', async () => {
+  await withSignedIn(null, async () => {
+    const { deps, sent, limited } = withUser(makeDeps());
+    const res = await handleSendEmail(signedInPost({ template: 'welcome', payload: {} }), deps);
+    assertEquals(res.status, 401);
+    assertEquals(sent.length, 0);
+    assertEquals(limited.length, 0);
+  });
 });
