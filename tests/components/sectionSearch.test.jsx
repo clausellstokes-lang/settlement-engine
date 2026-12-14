@@ -478,7 +478,7 @@ describe('SITE-PAGE CREATE Q, cure (a): the return holds however the fold was sh
 // pressed filter hides every match stands open, its filters in view with the pressed one marked.
 const shownRows = (c, id) => { pressIn(c, id, 'Expand All'); return rowsOf(id, foldOf(c, id)).length; };
 const firstRows = (c, id) => [...foldOf(c, id).querySelectorAll(id === 'services' ? '.svc-card-row' : id === 'trade' ? '.cr-good' : '[role="button"][title]')]
-  .filter((r) => !/^(Required|Out-of-tier)/.test(r.getAttribute('title') || ''));   // required and out-of-tier houses cycle otherwise
+  .filter((r) => !/^(Required|Out of tier)/.test(r.getAttribute('title') || ''));   // required and out-of-tier houses cycle otherwise
 describe('SITE-PAGE CREATE Q, cure (c): the count is of what the fold shows; a filter never shuts the fold', () => {
   for (const id of FOLDS) {
     test(`${LABEL[id]}: "guild", one row forced and one excluded: under each filter the line equals the rows shown`, () => {

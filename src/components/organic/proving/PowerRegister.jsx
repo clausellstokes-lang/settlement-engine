@@ -19,6 +19,7 @@ import { entityIdFor } from '../../../domain/dossier/entityLinks.js';
 import { powerNameInProse } from '../../../domain/display/governanceAccount.js';
 import { powerCardId } from '../../../domain/voices/cardIds.js';
 import { institutionHouseLabelShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
+import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js';
 import { dmPowerViewOf } from '../../../domain/people/patronage.js';
 import { boostWords, rulingHeadOf } from '../../../data/people/dmPowerLines.js';
 import { PRINTED_FIGURE_WORDS } from '../../../data/printedFigureWords.js';
@@ -396,7 +397,9 @@ export function PowerRegister({ powerStructure: r, settlement: s, narrativeNote,
   const reader = publicDossier || playerView;
   const audience = publicDossier ? 'reader' : 'owner';
   const { powers, roster } = derivePowerStrata(s);
-  const groups = groupRelationships(r?.factionRelationships);
+  // PowerStrata :: the web's ties, each narrative read through the door as the live tab reads it (SOUTH ASIAN BUILD 1, U1;
+  // mirrored by JOIN CURES 11, unit 3).
+  const groups = groupRelationships((Array.isArray(r?.factionRelationships) ? r.factionRelationships : []).map((t) => (t && typeof t === 'object' ? { ...t, narrative: churchLineShown(t.narrative, s) } : t)));
   const factionSupport = deriveFactionSupport(s);
 
   const standing = [{ label: 'Stability', value: m }];
