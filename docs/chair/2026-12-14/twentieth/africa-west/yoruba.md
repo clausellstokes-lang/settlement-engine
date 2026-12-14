@@ -33,3 +33,14 @@ point 3 (f)). LEFT: the founder's name, two kings' names that are gods' names.
 | given-f | 0 | 20 | 0 | 20 | 70 |
 
 FAMOUS, listed apart and not counted: Oranyan. `FROM KNOWLEDGE` replaces `KNOWN`: a second reader searches every such row.
+
+## THE SECOND SITTING (AFRICA WEST RESEARCH 2), COUNTED AS THE CHAIR'S T-8 POINT 2 (a) SAYS
+
+A row SEEN counts; a row FROM KNOWLEDGE counts up to the number of SEEN rows of its list; a row listed apart never counts.
+Every FROM KNOWLEDGE row was searched once at the second sitting; the rows it showed now read SEEN, the rest say so in
+their note. New rows carry "second sitting" in their note.
+
+| List | Rows | SEEN | FROM KNOWLEDGE | Counted | Floor | Bar | AGE | TRADITIONAL | FAITH, OWN FORM |
+|---|---|---|---|---|---|---|---|---|---|
+| given-m | 56 | 44 | 12 | 56 | 53 (at or above) | 70 (14 short) | 12 | 44 | 0 |
+| given-f | 24 | 12 | 12 | 24 | 30 (6 short) | 70 (46 short) | 0 | 24 | 0 |

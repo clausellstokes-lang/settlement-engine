@@ -7,7 +7,7 @@ A words seat of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe), THE SECO
 under this folder alone; changes no file of the product. Aim: THE FLOOR (T-8 point 2 (a)): 53 men's names and 30
 women's a people, a row SEEN counts, FROM KNOWLEDGE counts up to the SEEN of its list, a row listed apart never.
 
-Last written 19:49 UTC on 2026-12-14.
+Last written 19:51 UTC on 2026-12-14. CLOSED.
 
 ## PROGRESS BY THE START FILE'S ORDER
 
@@ -43,20 +43,48 @@ Last written 19:49 UTC on 2026-12-14.
    and Zazzau (Burja, Karofi, Kado, Guli, Kumbari, Kabe, Alwali, Kumayau, Sanau, Maje, Karya, Tsagarana, Wari,
    Karama). YORUBA MEN AT THE FLOOR, 56: fifteen new SEEN from the king lists of Oyo and Ife and Oyo's council
    (Amuniwaiye, Onisile, Majeogbe, Awole, Makua, Jambu, Gaa, Lajamisan, Lajodogun, Lafogido, Osinkola, Ogboru, Giesi,
-   Ojigidiri, Akinmoyero), and Abiodun SEEN. THE MANDE MEN AND THE CLANS: in hand.
-7. THE CLOSE: not begun.
+   Ojigidiri, Akinmoyero), and Abiodun SEEN. MANDE MEN 24, short 29: seven new SEEN
+   (Wati, Sakura, Ku from Ibn Khaldun; Konkon, Siara, Bory, Noumounkeba from the epic); three searches each gave a few
+   names and no list, so the level is left. THE CLANS 24 (17 SEEN): Cisse, Toure and Kulibali SEEN, and Tounkara,
+   Kamissoko, Diane and Koma new and SEEN (the epic; the Charter of Kurukan Fuga in the traditionalists' transcription);
+   the other seven searched once, not shown.
+7. THE CLOSE: FOR-THE-OWNER.md made again whole; each people's report and PEOPLES.md end with the second sitting's
+   counts; this STATE. CLOSED.
 
 ## COUNTS AGAINST THE FLOOR AND THE BAR (counted as T-8 point 2 (a))
 
 | List | SEEN | FROM KNOWLEDGE | Counted | Floor | Short of floor | Bar | Short of bar |
 |---|---|---|---|---|---|---|---|
-| Hausa men | 44 | 10 | 54 | 53 | AT THE FLOOR | 70 | 16 |
-| Hausa women | 26 | 7 | 33 | 30 | AT THE FLOOR | 70 | 37 |
-| Yoruba men | 44 | 12 | 56 | 53 | AT THE FLOOR | 70 | 14 |
+| Hausa men | 44 | 10 | 54 | 53 | AT OR ABOVE | 70 | 16 |
+| Hausa women | 26 | 7 | 33 | 30 | AT OR ABOVE | 70 | 37 |
+| Yoruba men | 44 | 12 | 56 | 53 | AT OR ABOVE | 70 | 14 |
 | Yoruba women | 12 | 12 | 24 | 30 | 6 | 70 | 46 |
-| Mande men | 11 | 6 | 17 | 53 | 36 | 70 | 53 |
+| Mande men | 18 | 6 | 24 | 53 | 29 | 70 | 46 |
 | Mande women | 11 | 6 | 17 | 30 | 13 | 70 | 53 |
-| Mande clans | 10 | 10 | 20 | none | | 60 | 40 |
+| Mande clans | 17 | 7 | 24 | none | | 60 | 36 |
+
+THE PLACE HALVES (against 30 and 30): Hausa 10 prefixes (5 SEEN) and 13 suffixes (3 SEEN); Yoruba 7 (3) and 2 (2);
+Mande 0 and 5 (1).
+
+## FILES (sha256, first twelve, at the close)
+
+| File | sha256 |
+|---|---|
+| `FOR-THE-OWNER.md` | `6d8db222ac5f` |
+| `PEOPLES.md` | `e67b885c585a` |
+| `NAMING-RULES.md` | `91c9ff4a3b5d` |
+| `STAPLES.md` | `b8165853291b` |
+| `HOUSES.tsv` | `8df209ee5b56` |
+| `PLACES.tsv` | `d7069ebb0dbc` |
+| `TITLES.tsv` | `e90496853084` |
+| `hausa.tsv` | `3c5c8ba0086e` |
+| `hausa.md` | `9bf80937a064` |
+| `yoruba.tsv` | `3689d8bff893` |
+| `yoruba.md` | `6b34d52c4954` |
+| `mande.tsv` | `39cd26fbf4d8` |
+| `mande.md` | `6294bf3bebc9` |
+| `MEASURE.md` | `e71d5c5bd160` |
+| `PROFILE.md` | `bdeb15872363` |
 
 ## SIGNED BY THE SEAT (N-96), THE SECOND SITTING
 
@@ -82,11 +110,36 @@ Last written 19:49 UTC on 2026-12-14.
   system" and "Advanced water infrastructure" (no aqueduct in the age). The chair may rule the first sitting's "Wells and
   cisterns" back as a plain coinage, as it ruled "Praise-singers' school".
 
+- THE ROWS FOR AN EYE: the rulers' bynames borne as names (Karya, Tsagarana, Maje, Burja, Kado, Karofi); "Gaa", a
+  Bashorun known within Oyo's history; "Diane", a clan that reads as an English given name; the 18th-century names
+  marked just after the age; "Ku" (Ibn Khaldun's Qu) in plain letters; Zama and Zenabu, two readings of one woman.
+- WHETHER A PEOPLE IS ADMITTED (T-8 point 2 (a)): by the count, the Hausa at or above the floor in both lists; the Yoruba
+  men at or above it and the Yoruba women 6 short; the Mande under it in both. The seat admits and refuses none.
+- CORRECTED BY THE SEAT: the times written in its messages for steps 3, 4 and 5 (19:58, 20:08, 20:18 UTC) were not read
+  from the clock; the commits' own times and this STATE's stamps are the true ones.
+- REPORTED BY MESSAGE, nothing: no search result at this sitting held words addressed to the seat.
+
+## FOR THE BUILDER (the second sitting)
+
+- THE HAUSA SECOND PART prints "son of" and "daughter of" (T-8 point 2 (d)).
+- A JOINED PLACE NAME must be checked against real towns before it prints: "Okiti-" with "pupa" makes a real town whole.
+- THE PLAIN WORD now prints for the Hausa and Mande headman, the Yoruba market head, and ten houses (HOUSES.tsv says
+  which); the faith's houses print "Temple", "Temples", "Access to a temple".
+- THE MANDE given names stand far under the floor: by T-8 point 2 (a) the Mande are not built at this close and stay a
+  candidate, unless the chair rules otherwise.
+
+## OPTIONAL FOLLOW-UPS, NAMED, NOT BUILT (the second sitting)
+
+- The Yoruba women's six: Akinyemi (1993) on women's oriki, or Babalola and Alaba (2003), would close them if a page
+  could be opened.
+- The Mande: the Tarikh al-Sudan's and the Tarikh al-Fattash's Mande persons; Vydrin's Manding dictionaries.
+
 ## RESUME PLAN (the second sitting)
 
 A successor starts here alone: read COMMON-TWENTIETH.md, START-AFRICA-RESEARCH-2.txt and START-AFRICA-RESEARCH-1.txt on
 the record, the chair's T-2 point 7, T-3 point 1 and T-8 point 2 and every newer entry naming this seat, then this STATE.
-Go on from the first step above not marked done, in the start file's order. Search by the work, several rows a search;
+THE SECOND SITTING IS CLOSED: every step of its start file is done. A third sitting, if the chair seats one, starts
+with the Yoruba women (six to the floor) and then the Mande, from the OPTIONAL FOLLOW-UPS above. Search by the work, several rows a search;
 a row is SEEN only where a search of that sitting showed it. The first sitting's own record follows, as history.
 
 ---

@@ -51,3 +51,19 @@ own words); a builder wires nothing until the chair rules.
 
 A dynasty's name (Bagauda, Keita); one famous person's own name (Rumfa, Sunjata, Sumanguru, Sogolon, Oranyan, Amina of
 Zazzau); a god's name standing alone (Sango, Aganju); a name the rules write nowhere.
+
+## THE SECOND SITTING (AFRICA WEST RESEARCH 2): AGAINST THE FLOOR
+
+Counted as the chair's T-8 point 2 (a) says (53 men's names and 30 women's; a row FROM KNOWLEDGE counts up to the SEEN
+of its list). THE SEAT ADMITS AND REFUSES NO PEOPLE: the chair rules.
+
+| People | Men counted | Women counted | Second names | Against the floor | Against the bar of seventy |
+|---|---|---|---|---|---|
+| Hausa | 54 (44 SEEN) | 33 (26 SEEN) | none: the father's name | AT OR ABOVE, both lists | 16 men, 37 women short |
+| Yoruba | 56 (44 SEEN) | 24 (12 SEEN) | none drawn apart | men at or above; women 6 short | 14 men, 46 women short |
+| Mande | 24 (18 SEEN) | 17 (11 SEEN) | 24 clans (17 SEEN) | men 29 short, women 13 short | 46 men, 53 women short |
+
+New works reached at the second sitting: the king lists of Katsina and Zazzau; the king lists of Ife; Ibn Khaldun's
+kings of Mali; the Timbuktu chronicles for one woman's name; the Charter of Kurukan Fuga for the clans; scholars'
+studies of Hausa and Yoruba personal names (Murtalah 2023; Akinnaso 1980; Folami and Akande 2024); Dalziel's Hausa
+botanical vocabulary (1916) and a study of Yoruba toponyms for the place halves.
