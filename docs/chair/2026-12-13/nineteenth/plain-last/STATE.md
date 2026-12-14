@@ -12,9 +12,10 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
 | unit | what | state |
 |---|---|---|
 | 1 | THE BASE | DONE 11:43 UTC: `npm ci` 0; the three push gates 0 (strict 1113 of 1113, lint 0 errors 40 warnings, the base's) |
-| (iv)+(ii) | the walker's manifest entry; the account preference's line; Quick start's two words of the chair | BUILT, the first push |
-| section 4 | Reference | LEFT |
-| section 5 | Frequently asked questions | LEFT |
+| (iv)+(ii) | the walker's manifest entry; the account preference's line; Quick start's two words of the chair | BUILT, pushed `c129abd43` |
+| 11:54 | the chair's message: the stop's two rows SIGNED; merge 39's rows of this lane (the anchors walker, the census) | BUILT, the second push (its first commit) |
+| section 4 | Reference | BUILT, the second push (its second commit) |
+| section 5 | Frequently asked questions | BUILT, the second push (its second commit, with section 4: one file holds both) |
 | section 3 | The living world, hidden whole behind its shut door, its anchor unpublished (seating (iii)) | LEFT |
 | (b) | the share's sentences in the chair's signed words | LEFT |
 
@@ -37,14 +38,70 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
   `tests/lint/presumedThings.widened.register.json` stale (lines of the old Guide that are gone), red in
   `presumedThings.walker`'s "no stale row". Removed through the register's own door
   (`node scripts/presumed-things-door.mjs --shrink`: "removed 8 stale rows"), the register only shrinking. Green after.
-- A STOP ON TWO ROWS (sent to the chair): the same walker's arm 1 reds on two lines PLAIN LAST 2's Quick start added,
+- A STOP ON TWO ROWS (sent 11:52 UTC): the same walker's arm 1 reds on two lines PLAIN LAST 2's Quick start added,
   each a control's printed label: "Forge a draft" (read as the smith) and "Save to Library" (read as the library house).
-  A row that lets a line off the guard is the chair's (N-96, kept); the label must be named letter for letter, so no
-  rewording cures it. They stand red until the word.
+  SIGNED BY THE CHAIR at 11:54 UTC, these two lines alone; built below.
 - HOLDERS BY NAME (31 files: every test reading the Guide's two files or the account's section, the four walkers named
   above): green but `deepCraftKillList` 2 (the base's), `mutationCoverageManifest` 1 and `presumptionClasses.walker` 1
   (each only other lanes' files now), `presumedThings.walker` 1 (the compendium's made file and three tabs, other lanes';
   and the two rows of the stop above).
+
+### THE CHAIR'S MESSAGE OF 11:54 UTC (the stop ruled; merge 39's rows of this lane)
+
+- THE TWO ROWS, SIGNED BY THE CHAIR: banked BY HAND in `tests/lint/presumedThings.widened.register.json` (the door's
+  `--bank` refuses a line not at the widening's base, as its rows `after-base: *` were banked by hand before), each under
+  a reason of its own in the chair's words: `after-base: guide-label-forge` ("Forge a draft", smith, `476fc65f72a0e16b`)
+  and `after-base: guide-label-library` ("Save to Library", house: library, `d8e0a9cad5af7690`), the hashes the door's
+  `--check` printed. The door's check then names nothing in the Guide.
+- MERGE 39 (a), THE ANCHORS WALKER (`negativeAssertionAnchor.walker`): the absence pins PLAIN LAST 2 re-aimed for the cut
+  Tip were bare negatives: `handbookClaimsParity` 5 bare at a ceiling of 2, `howToUseLivingWorld` 3 at 2. CURED, the
+  ceilings unmoved: the three new ones in `handbookClaimsParity` and the one in `howToUseLivingWorld` go through
+  `expectAbsentWithAnchor`, anchored on the sentence that stands in the Tip's place ("A link adds each settlement to the
+  other" in the source; "gives both npc contacts and conflicts that suit the relationship type" rendered). Both files
+  now at their ceilings (2 and 2); the walker names neither (its other rows are other lanes' files).
+- MERGE 39 (b): the two rows above, and the eight stale rows (first push).
+- MERGE 39 (c), THE SAMENESS CENSUS (`scripts/census/sameness-census.register.json`, three slots whose stored sentence is
+  "Judged at the first survey; not re-run since."): NOT MOVED, LISTED FOR THE JOIN'S ONE SIGNING. The census's walker is
+  green as it stands; the stored sentence is read only by the census's own render (`node scripts/sameness-census.mjs
+  --check`, about 900 forges), its file is never edited by hand, and its `--write` would move every slot the tree moved,
+  not this one alone. Explained whole by PLAIN LAST 2's unit B row 19 (the caption now "Judged at the first survey.").
+
+### SECTION 4, REFERENCE (words, and two things through shut doors: red first, one plant)
+
+- READ IN THE CODE: the Compendium's tab labels (`CompendiumPanel.jsx`), "More actions", "Pending edits", "Has
+  neighbours", "In crisis", "Books and export", "Manage gallery", "Session Mode", "Sign out everywhere", "Save &
+  verify", "Customer Support", "Subscription": each printed today.
+- "Every catalog the engine uses is in the Compendium. Go straight to a section:" is "Every catalog the simulator uses is
+  in the Compendium." (row 30's rule; the second sentence spoke of the list below it). Its register row left
+  `tests/lint/appVoice.register.json`; CEILING 23 to 22, CEILING_LINES 24 to 23.
+- THE LIBRARY'S "CAMPAIGNS" ROW CUT: Power user's "Campaigns and names" says it once; its "arrow button" and "folder
+  header" were parts of the screen. `aboutCurrent`'s pin whose anchor was that row's "Library tab" re-aimed to "In the
+  Library" (Quick start's step 7), both forms (SIGNED).
+- WHILE A DOOR IS SHUT THE GUIDE HOLDS NO STEP THROUGH IT (5 (e), N-138 (a)): the paragraph that sends a reader to My
+  Custom Content is drawn only while that door is open (its words as they were, the name a link again); the group "The
+  Realm's map" is drawn only while the Realm is open (its rows as they were), each by `doorClosed`, the doors' one
+  record. RED FIRST: `doorsGuideHowToUse` re-aimed (SIGNED): shut, the paragraph's words and the group's heading absent
+  (anchored), marks 6 to 4 and, custom content opened alone, 5 to 4; opened, the group's heading prints. RED on the base,
+  3 of 4. GREEN on the cure. PLANT: both gates opened (`true &&`, `false ?`): the two shut cases RED on the exclusion;
+  taken out, sha256 equal.
+- KEPT, read and true: the Navigation rows, the DM Screen row (its door-aware form), the dossier's tabs, Search and
+  filters, Canonize, Import, the share entry (NOT TOUCHED, (f)), Gallery listing, Reports, Export PDF, Session Mode, the
+  Account page's rows.
+
+### SECTION 5, FREQUENTLY ASKED QUESTIONS (words; the keys are the Account page's FAQ too)
+
+- READ: "Subscription", "Manage subscription", "Customer Support", "Founders' Hall", "Share to Gallery", "Export to
+  gallery" printed today; the faster models' lower price is `FAST_AI_COSTS` (`src/config/pricing.js`).
+- "Does SettlementForge use AI ...": "the simulation" and "the raw output" take the chair's words for the same thing in
+  ruling (b) 3 ("the settlement as simulated"); "the LLM" (the machinery's own name) is "the AI".
+- CUT: the closing line "Customer Support is on your Account page." (said in the refund answer and in the Reference's
+  "Customer Support" row).
+- NOT TOUCHED: "Is my settlement private when I save it?" (a sentence of what a share shows, (f)); the prices and the
+  refund's terms (promises read, kept).
+- HOLDERS BY NAME (32 files: every test reading the Guide's files or the FAQ's keys, the four walkers, the anchors walker,
+  the two re-anchored files): green but `deepCraftKillList` 2 (the base's), `mutationCoverageManifest` 1,
+  `presumptionClasses.walker` 1, `presumedThings.walker` 1 (arm 1: the compendium's made file and three tabs) and
+  `negativeAssertionAnchor.walker` 1 (house names' and the plain dossier's files): each now names only other lanes' files.
 
 ### SIGNED BY THE SEAT (N-96), PLAIN LAST 3
 
@@ -53,6 +110,11 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
 | `scripts/mutation-coverage-manifest.json` | no entry for `tests/lint/appVoice.walker.test.js` | one `rationale` entry | the chair's (iv), N-96 (a) |
 | `tests/lint/presumedThings.widened.register.json` | 8 rows of the old Guide's lines | (rows out, by the door's `--shrink`) | the lines are gone (PLAIN LAST 2's sections 1 and 2) |
 | (a reading, N-96 (b)) | the Constraint sentence loses "neighbours" | its house-voice twin loses "the temper of its neighbours" too | the same reason, the same sentence in the other voice |
+| `tests/components/handbookClaimsParity.test.js`, `tests/ui/howToUseLivingWorld.test.jsx` | four bare `not.toMatch` / `not.toContain` of the cut Tip | `expectAbsentWithAnchor`, anchored on the sentence in its place | merge 39 (a): the anchors walker's ceilings held |
+| `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js` | the Reference's row; CEILING 23, CEILING_LINES 24 | (row out); 22, 23 | section 4: the line cured |
+| `tests/components/doorsGuideHowToUse.test.jsx` | custom content as plain words with a mark; the Realm's map heading with its mark; marks 6 and 5 | both absent while shut (anchored); 4 and 4; the group returns when opened | section 4: 5 (e) |
+| `tests/components/aboutCurrent.test.jsx` | anchors `${library} tab` / `{LIBRARY} tab` | `In the ${library}` / `In the {LIBRARY}` | section 4: the Campaigns row left |
+| (a reading, N-96 (b)) | sections 4 and 5 each pushed alone | one commit, with the 11:54 rows in a commit of their own, one push | one file holds both sections' lines; the owner's line near |
 
 ### FOR THE JOINER, PLAIN LAST 3
 
@@ -61,23 +123,22 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
 | `scripts/mutation-coverage-manifest.json` | one entry (iv) |
 | `src/components/account/AccountPreferencesSection.jsx` | one description gone (iv) |
 | `src/components/HowToUse.jsx`, `src/components/howto/HandbookVoiced.jsx` | Quick start step 5; the Constraint sentence in both voices (ii) |
-| `tests/lint/presumedThings.widened.register.json` | 8 stale rows out |
+| `tests/lint/presumedThings.widened.register.json` | 8 stale rows out; two rows banked (the chair's 11:54 signing) |
+| `tests/components/handbookClaimsParity.test.js`, `tests/ui/howToUseLivingWorld.test.jsx` | anchored negatives (merge 39 (a)) |
+| `src/components/HowToUse.jsx`, `src/copy/en.js`, `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js`, `tests/components/doorsGuideHowToUse.test.jsx`, `tests/components/aboutCurrent.test.jsx` | sections 4 and 5 |
 
 ### RESUME PLAN, PLAIN LAST 3 (for a successor on another account, from this file alone)
 
 1. A full clone; `npm ci`; read COMMON (`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the record
    `lane/chair-2026-11-08`), `prompts/START-PLAIN-LAST-3.txt` there with what it takes by pointer, the chair's entries
    from N-136 on that name PLAIN LAST or this lane, this part of this file and OLD-NEW.md.
-2. The lane's tip is the base; its reds are those named under HOLDERS above (all other lanes' but the stop's two rows).
-3. OWED, in order: SECTION 4, Reference (`Reference()` in `src/components/HowToUse.jsx`: the register row "Every catalog
-   the engine uses is in the"; the Library's "Campaigns" row says what section 2 says; the custom content paragraph and
-   the Realm's map group run through shut doors: drawn only while open, red first, one plant; the share entry's
-   sentences NOT TOUCHED); SECTION 5, FAQ (the account FAQ's keys, shared with the Account page); SECTION 3, The living
+2. The lane's tip is the base; its reds are those named under section 5's HOLDERS above (each other lanes').
+3. Sections 4 and 5 are BUILT. OWED, in order: SECTION 3, The living
    world, as the seating message's point (iii) rules it (hidden whole while the Realm is shut, by the doors' one
    record, with its index line; its anchor unpublished while shut: the list of published anchors reads the doors'
    record; `aboutSplit`'s pin keeps its assertion letter for letter; a link to the anchor from another page drawn on the
    same condition; red first, one plant); then ruling (b) of the start file, one commit.
-4. THE STOP ON TWO ROWS (above) waits on the chair's word; build only what it signs.
+4. FOR THE JOIN'S ONE SIGNING: the sameness census's three slots of "Judged at the first survey" (above).
 
 ## PLAIN LAST 2 (the successor by pointer; this part is newer than everything below it)
 

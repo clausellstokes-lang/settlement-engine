@@ -50,14 +50,13 @@ beforeEach(() => { H.open = null; });
 afterEach(cleanup);
 
 describe('the Guide, the doors closed', () => {
-  test('the custom content link is withheld to plain words; the mark ends its sentence', () => {
+  test('the custom content paragraph is not drawn while its door is shut', () => {
+    // PLAIN LAST 3, the Guide's section 4 (START-PLAIN-LAST-1 5 (e), N-138 (a)): WHILE A DOOR IS SHUT THE GUIDE HOLDS NO
+    // STEP THROUGH IT. The paragraph that sends a reader to My Custom Content is drawn only while that door is open.
     const { container } = render(<HowToUse />);
     expect(container.querySelector('a[href="/compendium?mode=custom"]')).toBeNull();
-    const p = [...container.querySelectorAll('p')].find((x) => x.textContent.includes('presets under'));
-    expect(p.querySelector('a,button')).toBeNull();
-    expect(p.textContent).toBe(`With Cartographer, build your own institutions, resources, stressors, and presets under My Custom Content.${M} Custom items appear in the Settlement Editor catalog and sync to your account.`);
-    const m = p.querySelector('[data-under-development-mark]');
-    expect(m.previousSibling.textContent).toBe('.');
+    expectAbsentWithAnchor(container.textContent, 'My Custom Content', 'Every catalog the simulator uses is in the Compendium.', 'the Guide, custom content shut');
+    expectAbsentWithAnchor(container.textContent, 'Custom items appear', 'Every catalog the simulator uses is in the Compendium.', 'the Guide, custom content shut');
   });
 
   test('the Realm\'s sentences carry the mark at their end, the two headings carry it as a line', () => {
@@ -73,14 +72,17 @@ describe('the Guide, the doors closed', () => {
     expect(shareEntry(container).textContent).toBe(SHARE_ENTRY_SENTENCES.join(' '));
     expect(shareEntry(container).querySelector('[data-under-development-mark]')).toBeNull();
     expectAbsentWithAnchor(container.textContent, 'World Clock before sharing', CANON, 'the sharing entry');
-    // rows 44, 46: directly under each heading, as its own line
-    for (const [tag, text] of [['h3', 'The Realm\'s map'], ['h2', 'The living world']]) { // RULED-2 N3: sentence case
+    // row 44, RULED AGAIN (PLAIN LAST 3, section 4): the Reference's group on the Realm's map is not drawn while the
+    // Realm is shut (a group whole behind a shut door); row 46: the living world's heading carries the mark as its line
+    const h3s = [...container.querySelectorAll('h3')].map((h) => h.textContent);
+    expectAbsentWithAnchor(h3s, 'The Realm\'s map', 'On the Account page', 'the Reference, the Realm shut');
+    for (const [tag, text] of [['h2', 'The living world']]) { // RULED-2 N3: sentence case
       const m = heading(container, tag, text).nextElementSibling;
       expect(m?.getAttribute('data-under-development-mark'), text).toBe('');
       expect(m.style.display).toBe('block');
     }
-    // three of the Realm, one of custom content, two of the Living World tab (its own test)
-    expect(marks(container).length).toBe(6);
+    // two of the Realm (the Navigation line, the living world's heading), two of the Living World tab (its own test)
+    expect(marks(container).length).toBe(4);
   });
 });
 
@@ -96,12 +98,14 @@ describe('the Guide, the doors opened by the double', () => {
     expect(shareEntry(container).textContent).toBe(SHARE_ENTRY_SENTENCES.join(' '));
     // The World Map's step returns with the Realm's door, its words as they were.
     expect(container.textContent).toContain('Drag any saved settlement onto the embedded fantasy map to place it geographically.');
+    // The Reference's group on the Realm's map returns with the Realm's door.
+    expect([...container.querySelectorAll('h3')].map((h) => h.textContent)).toContain('The Realm\'s map');
   });
 
   test('custom content opened alone: its link returns while the Realm\'s marks stay', () => {
     H.open = [DOOR.CUSTOM_CONTENT];
     const { container } = render(<HowToUse />);
     expect(container.querySelector('a[href="/compendium?mode=custom"]')).toBeTruthy();
-    expect(marks(container).length).toBe(5);
+    expect(marks(container).length).toBe(4);
   });
 });

@@ -460,7 +460,6 @@ function Reference() {
     ]},
     ...DOSSIER_TAB_SECTIONS,
     { heading: 'In the Library', rows: [
-      ['Campaigns',`With Cartographer, create named campaign folders in the ${LIBRARY} tab to group settlements together. Move settlements between campaigns using the arrow button. Export a whole campaign as PDF from its folder header.`],
       // PLAIN REST 1 (ruling n): the matter of the instructions that left the Library's own surface (the filter
       // chips' tooltips, the Canonize tooltip, the import panel's lead and placeholder) stands here instead.
       ['Search and filters',`Search matches the names of settlements, NPCs and powers. Under Filters, Pending edits shows settlements edited since they were canonized, Has neighbours those linked to a neighbour, and In crisis those in a vulnerable or critical health band.`],
@@ -492,12 +491,14 @@ function Reference() {
       // PLAIN REST 1, unit 8 (ruling n): the matter of the key hint's tail ("You can still save and verify it.").
       ['AI provider and keys','A key that does not start with sk-ant- can still be saved. Save & verify checks it.'],
     ]},
-    { heading: 'The Realm\'s map', mark: <UnderDevelopmentMark doors={DOOR.REALM} block />, rows: [
+    // PLAIN LAST 3, section 4 (START-PLAIN-LAST-1 5 (e)): a group whole behind the Realm's door is drawn only while it is
+    // open, by the doors' one record, and comes back with it, its rows as they were.
+    ...(doorClosed(DOOR.REALM) ? [] : [{ heading: 'The Realm\'s map', rows: [
       ['Place a settlement','Drag a saved settlement\'s card onto the map. A new burg is made at that point, linked to your settlement.'],
       ['Open a placed settlement',`Click its burg to see its settlement and open it in the ${LIBRARY}.`],
       ['Relationships','In Layers, turn on Relationships to draw colored lines between linked settlements. A line\'s color gives the relationship type.'],
       ['Supply chains','In Layers, turn on Supply chains to draw the routes between exporters and importers among your saved settlements. Cartographer only.'],
-    ]},
+    ]}]),
   ];
   return (
     <>
@@ -505,21 +506,20 @@ function Reference() {
       <div className="guide-group">
         <SubHead>Look it up in the Compendium</SubHead>
         <p>
-          Every catalog the engine uses is in the <a href="/compendium">Compendium</a>.
-          Go straight to a section:
+          Every catalog the simulator uses is in the <a href="/compendium">Compendium</a>.
         </p>
         <ul className="sg-roll guide-links">
           {COMPENDIUM_TABS.map(([tab, label, desc]) => <CompendiumLink key={tab} tab={tab} label={label} desc={desc} />)}
         </ul>
-        <p>
-          With Cartographer, build your own institutions, resources, stressors, and presets under{' '}
-          {/* The custom content page is closed (lib/underDevelopment.js): its words stay as plain text. */}
-          {doorClosed(DOOR.CUSTOM_CONTENT)
-            ? 'My Custom Content'
-            : <a href="/compendium?mode=custom">My Custom Content</a>}.
-          <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />{' '}
-          Custom items appear in the Settlement Editor catalog and sync to your account.
-        </p>
+        {/* PLAIN LAST 3, section 4 (START-PLAIN-LAST-1 5 (e)): the custom content page runs through its door
+            (lib/underDevelopment.js), so its paragraph is drawn only while that door is open, its words as they were. */}
+        {!doorClosed(DOOR.CUSTOM_CONTENT) && (
+          <p>
+            With Cartographer, build your own institutions, resources, stressors, and presets under{' '}
+            <a href="/compendium?mode=custom">My Custom Content</a>.{' '}
+            Custom items appear in the Settlement Editor catalog and sync to your account.
+          </p>
+        )}
       </div>
       {sections.map(s => <RefSection key={s.heading} heading={s.heading} rows={s.rows} mark={s.mark} />)}
     </>
@@ -554,7 +554,6 @@ function Faq() {
           </div>
         );
       })}
-      <p className="guide-aside">Customer Support is on your Account page.</p>
     </>
   );
 }

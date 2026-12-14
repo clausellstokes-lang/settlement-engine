@@ -10,13 +10,6 @@
     },
     {
       "rule": "machinery",
-      "file": "src/components/HowToUse.jsx",
-      "text": "Every catalog the engine uses is in the",
-      "count": 1,
-      "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
-    },
-    {
-      "rule": "machinery",
       "file": "src/components/PrivacySettings.jsx",
       "text": "help improve the generator. Your own campaign text and notes are not collected for this. Research is off by default and pseudonymous; you can change it at any time.",
       "count": 1,

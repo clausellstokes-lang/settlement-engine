@@ -208,3 +208,19 @@ The last row by the chair's ruling of 11:22 UTC: the old line told of effects no
 | the Guide, Quick start, "Why it works this way", Constraint | You set what is possible (priorities, stress conditions, forced institutions, terrain, neighbours), and the settlement satisfies all of it at once. | You set what is possible (priorities, stress conditions, forced institutions, terrain), and the settlement satisfies all of it at once. |
 | the same paragraph, in the house voice | ... a slider, a stress, a forced institution, the terrain at its gates, the temper of its neighbours. The settlement that emerges ... | ... a slider, a stress, a forced institution, the terrain at its gates. The settlement that emerges ... |
 | the Account page, Product Preferences, under "Narrate new settlements by default (uses credits)" | Pre-check the narrated prose pass on the forge. | (gone: the label says it) |
+
+## PLAIN LAST 3, THE GUIDE, SECTION 4, REFERENCE
+
+| where | old | new |
+|---|---|---|
+| "Look it up in the Compendium", its lead | Every catalog the engine uses is in the Compendium. Go straight to a section: | Every catalog the simulator uses is in the Compendium. |
+| the paragraph after the Compendium's list | With Cartographer, build your own institutions, resources, stressors, and presets under My Custom Content. (Under development) Custom items appear in the Settlement Editor catalog and sync to your account. | (not drawn while the custom content page is shut; it returns with that door, its words as they were, the name a link again) |
+| "In the Library", the row "Campaigns" | With Cartographer, create named campaign folders in the Library tab to group settlements together. Move settlements between campaigns using the arrow button. Export a whole campaign as PDF from its folder header. | (gone: Power user's "Campaigns and names" says it once) |
+| the group "The Realm's map" (Place a settlement, Open a placed settlement, Relationships, Supply chains), with its mark | (shown, marked under development) | (not drawn while the Realm is shut; it returns with that door, its rows as they were) |
+
+## PLAIN LAST 3, THE GUIDE, SECTION 5, FREQUENTLY ASKED QUESTIONS (the Account page's FAQ reads the same words)
+
+| where | old | new |
+|---|---|---|
+| "Does SettlementForge use AI to write my settlement?" | ... Optional Narrative Refinement spends credits to turn the simulation into prose. You can keep the raw output and skip the LLM entirely. | ... Optional Narrative Refinement spends credits to turn the simulated settlement into prose. You can keep the settlement as simulated and skip the AI entirely. |
+| the line after the questions | Customer Support is on your Account page. | (gone: the refund answer and the Reference's "Customer Support" row say it) |
