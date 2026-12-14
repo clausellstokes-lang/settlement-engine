@@ -50,7 +50,11 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // shared: `npcData.js :: pairTradeKnown`, `pairSharesTrade`), never the line's words (was r2r-town-14, Hassan al-Basri and Badr ibn Khaldun)
   // RE-KEYED BY THE WRITTEN ORDER (PDF-CURE AR-24, 3079fdeecc): the same tie and the same trade line, written elder first
   // (Hildegard Goldstein, late forties, taught Norbert Meyer, mid-twenties; was "Norbert Meyer took Hildegard Goldstein …")
-  ['r2r-town-34', 'Hildegard Goldstein took Norbert Meyer in as an apprentice and taught them the trade'], // the pair shares a trade
+  // RE-PICKED BY THE PREMISE AGAIN (2026-12-14, NAME FORMS BUILD 6, the nineteenth chair's N-57 point 4 (a) (2)): under the
+  // Germanic-inspired name forms r2r-town-34's mentor pair prints the twin, so no trade line stands there; r2r-town-20 is the
+  // lowest r2r-town holding the case by the same predicate (the trade line printed on a pair whose trades are known and
+  // shared, `pairTradeKnown` and `pairSharesTrade`: both of the military category) (was r2r-town-34, Hildegard Goldstein)
+  ['r2r-town-20', "Maghan Urgench took Toghan Tayichi'ud in as an apprentice and taught them the trade"], // the pair shares a trade
 ]);
 
 /** @type {Record<string, string>} */
