@@ -872,3 +872,44 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     2, FIFTH JOIN 10, NAME FORMS MEET 1, NAME FORMS D 3, NAMES ROWS B 3). TEN when NAMES PAIR 5 and NAME FORMS C 4 are
     seated. NEXT IN THE QUEUE, in this order: the join's cures when the joiner's list stands in its STATE; the houses'
     names' next seat at NAMES ROWS B 3's close; the two research seats' second sittings.
+- **T-13 TEN RUN; THE KEY'S REACH RULED BY ITS GUARANTEE; THE LIFTING OF A RUMOR HELD ON THE CHAIR'S WORD; ONE ROW
+  ADDED TO THE VEIL'S MEASURE (written 18:47 UTC on 2026-12-14).**
+  - 1. SEATED at 18:36 UTC, both by pointer, each start file's sha256 read from the record at
+    `eb359af2390dc89d5c466ba134669c2f8f9e04ef`: NAMES PAIR 5 on `lane/names-pair-2026-12-14` at
+    `2ea35a08f8dcc73fb9287695d841a6539b60c206`; NAME FORMS C 4 on `lane/name-forms-c-2026-12-14` at
+    `61df4752136a3ba901174705fb6f4bd9fba2bd74`. TEN RUN. NAMES ROWS B 3 was sent T-12 point 2 after the record held
+    it.
+  - 2. THE KEY'S REACH (T-11 point 4 (d)) IS RULED BY ITS GUARANTEE, every particular by message alone: NOTHING A
+    READER'S PAGE WITHHOLDS FOLLOWS FROM WHAT A READER IS SERVED.
+    - (a) THE RULE: A DRAW WHOSE OUTCOME A READER'S PAGE MAY WITHHOLD STANDS ON A KEY THE SERVED RECORD DOES NOT
+      CARRY. THE RECORD'S STORED SEED IS THAT KEY, AND NO NEW STORED THING IS MADE. A RECORD THAT HOLDS NO SEED GIVES
+      A READER NOTHING BY SUCH A DRAW: it fails closed.
+    - (b) THE SECOND GUARANTEE, of the draw itself: FROM ALL THE OUTCOMES A READER SEES ON ONE RECORD, NO OUTCOME THE
+      PAGE WITHHOLDS CAN BE TOLD BY A SEARCH SMALLER THAN THE SEED'S OWN. Its proof is an arm, pushed only with its
+      cure.
+    - (c) PLAYERS GAIN BUILD 3 met the first case in its unit 2, by its own measure, and built on the rule of (a)
+      before the chair worded it. That choice STANDS IN PRINCIPLE; it is read line by line at its push, with (b). The
+      chair's word went to it by message first, since it is building; this entry is the record of it.
+    - (d) UNIT 3 OF THE PLAYERS' GAIN, THE LIFTING OF A RUMOR, WAITS ON THE CHAIR'S WORD AND IS NOT BEGUN, and the
+      rumors' lane is not merged into the players' lane yet. START-PLAYERS-GAIN-BUILD-3's point 4 is held by this
+      entry, which is newer. The lift is built only where (a) and (b) hold of every draw of a rumor that may be
+      lifted. The measure is ordered of the rumors' lane by message alone; the cure, where the measure asks one, is
+      that lane's next seat's, on the chair's word.
+    - (e) A TOWN THAT HOLDS NO SEED (a copy taken from a share or from the gallery keeps none): by (a) it gives its
+      players no such line and lifts no rumor. MEASURED BEFORE IT IS RULED FURTHER, by the veil's lane with THE COPY'S
+      KEY (T-11 point 4): whether a copy may take a seed of its own where it is taken, and what that would move.
+    - (f) FOR THE OWNER, old beside new. Old: the lines a page picks when it opens, a rumor's among them, were dealt
+      from the town's id, on the maker's page and wherever a reader's page showed them. New: what a reader's page may
+      hold back is dealt from the town's stored seed, which no reader is served; a town that holds none shows its
+      players nothing of that kind until (e) is ruled. Where a draw moves to the seed, the maker's page deals that
+      line once anew; which draws move is said when the measures are in.
+  - 3. A ROW ADDED TO THE VEIL'S MEASURE BY THE CHAIR'S WORD, by label alone: THE MINT'S LENGTH. Measured first, by
+    message alone; its word follows its measure.
+  - 4. RUMORS REDESIGN 2's unit 3 and its own cure, pushed at `e8edd558e0ed75db5875702e287b19879bc92693`. THE
+    SENTENCES ARE READ BY THE CHAIR AND STAND: two pools take the name of the telling with their words unchanged, and
+    the maker's two new lines read "{trouble} does not profit {power}." and "There is no bad blood between {power} and
+    {otherPower}." The predicate's second step and the dead wrong draws are read. THE CHAIR'S VERDICT ON THE UNIT
+    WHOLE WAITS ON THE MEASURE OF POINT 2 (d); its tests are read at its close.
+  - 5. THE COUNT: TEN RUN (PLAYERS GAIN BUILD 3, SERVER-VEIL 34, PRINTED MEASURE 2, RUMORS REDESIGN 2, FIFTH JOIN 10,
+    NAME FORMS MEET 1, NAME FORMS C 4, NAME FORMS D 3, NAMES ROWS B 3, NAMES PAIR 5). NEXT IN THE QUEUE as T-12 point
+    6 orders it; before them, where the measure of point 2 (d) asks a cure, the rumors' lane's next seat.
