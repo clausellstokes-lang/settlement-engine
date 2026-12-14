@@ -98,3 +98,20 @@ person cannot do without at that very spot (the instructions the plain lanes too
 | Power | Who holds power and how firmly. |
 | Relationships | The settlement's ties, inside and with its neighbours. |
 | NPCs | The people worth knowing and what each one holds. |
+
+## UNIT 6: THE LINES THE GUARD FOUND THAT NO RULING KEEPS (cured)
+
+| where | old | new |
+|---|---|---|
+| a section that cannot be made again, its title | Too large to reroll | Too large to regenerate |
+| the same, its line | This settlement is too large for the forge to reroll, so it is unchanged. A second reroll meets the same limit. | This settlement is too large for the forge to regenerate, so it is unchanged. A second try meets the same limit. |
+| a section that could not be made again | The forge could not reroll that section, so the settlement is unchanged. Try once more. | The forge could not regenerate that section, so the settlement is unchanged. Try once more. |
+| Guidance, a dossier's first note | You are reading the engine's own reasoning here, ... | You are reading the simulator's own reasoning here, ... |
+| Guidance, a dossier's later note | ... see what the engine weighed. | ... see what the simulator weighed. |
+| Guidance, the simulation's later note | ... trust the pressures the engine raises, ... | ... trust the pressures the simulator raises, ... |
+| the card after many regenerations, its headline | You're pushing the engine. | You're pushing the forge. |
+| Account, deleting every settlement, a partial failure | {n} of {m} settlements could not be deleted from the server. ... | {n} of {m} settlements could not be deleted. ... |
+| Account, deleting every campaign, a partial failure | {n} of {m} campaigns could not be deleted from the server. ... | {n} of {m} campaigns could not be deleted. ... |
+| Preferences, "Narrate new settlements by default", its line | Pre-check the narrated prose pass on the generator. | Pre-check the narrated prose pass on the forge. |
+| an edited line's mark, its tooltip | ... An edited NPC survives an NPC reroll; ... | ... An edited NPC is kept when NPCs are regenerated; ... |
+| the research setting, when the account could not be reached | Saved on this device, but we could not reach your account just now, so your other devices still have the old setting. ... | Saved on this device, but your account could not be reached, so your other devices still have the old setting. ... |

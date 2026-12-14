@@ -232,7 +232,6 @@ export const ALLOW = Object.freeze({
       'guidance.notes.dossier.first.a',
       'guidance.notes.dossier.onward.a',
       'guidance.notes.simulation.onward.a',
-      'moments.regen_burst.headline',
       'pricingPitch.wanderer.lineWorldbuilder',
       'aboutLiving.headerEyebrow',
       'aboutLiving.systems.chronicle.coherence',

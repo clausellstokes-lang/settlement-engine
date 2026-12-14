@@ -472,15 +472,15 @@ export const en = Object.freeze({
     // happened, that the settlement is unchanged, and that a second re-roll meets the same limit.
     // No figure and no code. The owner's to veto.
     rerollTooLarge: {
-      rubric: 'Too large to reroll',
-      body:   'This settlement is too large for the forge to reroll, so it is unchanged. A second reroll meets the same limit.',
+      rubric: 'Too large to regenerate',
+      body:   'This settlement is too large for the forge to regenerate, so it is unchanged. A second try meets the same limit.',
     },
     // Any other failure of a section re-roll through the engine service (ENGINE-CURE 3): another
     // refusal, a reply that could not be read. Before this the re-roll said nothing at all. The
     // settlement is unchanged (the lane writes nothing before the reply is in hand).
     rerollFailed: {
       rubric: 'Reroll failed',
-      body:   'The forge could not reroll that section, so the settlement is unchanged. Try once more.',
+      body:   'The forge could not regenerate that section, so the settlement is unchanged. Try once more.',
     },
     // No price: the admin panel is not sold, so this sentence must not read as an
     // upgrade prompt. It says whose page it is; StaffOnlyPage ends it with one link
@@ -908,11 +908,11 @@ export const en = Object.freeze({
           b: 'Your dossier stays unwritten until you generate; the moment you do, everything on it will have been decided for reasons you can inspect.',
         },
         first: {
-          a: 'You are reading the engine’s own reasoning here, not a tale told at you; every line was decided before you arrived.',
+          a: 'You are reading the simulator’s own reasoning here, not a tale told at you; every line was decided before you arrived.',
           b: 'You will find no invented facts in your dossier. Each figure was reasoned from the last, and you can trace any of them home.',
         },
         onward: {
-          a: 'You have read enough dossiers to argue with one; when a figure surprises you, follow it back and see what the engine weighed.',
+          a: 'You have read enough dossiers to argue with one; when a figure surprises you, follow it back and see what the simulator weighed.',
           b: 'Your eye has learned this page. Look now for what the place is quietly straining under, and you will see its next year coming.',
         },
       },
@@ -926,7 +926,7 @@ export const en = Object.freeze({
           b: 'Your realm has taken its first breath without you; return often, for the country keeps its own calendar whether you watch or not.',
         },
         onward: {
-          a: 'You have watched a few seasons turn; trust the pressures the engine raises, for they read the year better than a hunch of yours will.',
+          a: 'You have watched a few seasons turn; trust the pressures the simulator raises, for they read the year better than a hunch of yours will.',
           b: 'Your world has a memory now. What you let pass last season is quietly shaping the trouble you will meet in this one.',
         },
       },
@@ -1449,7 +1449,7 @@ export const en = Object.freeze({
       body:     'Wanderer caps at 3 saves. Cartographer unlocks unlimited saves, the neighbour network, and full export.',
     },
     regen_burst: {
-      headline: 'You’re pushing the engine.',
+      headline: 'You’re pushing the forge.',
       // "Locks" left this line when the owner ordered the padlocks removed (2026-09-17).
       body:     'Drift and the chronicle: Cartographer hands you the worldbuilder controls.',
     },

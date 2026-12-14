@@ -12,9 +12,9 @@ The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbw
 | 1 | THE BASE | DONE 09:37 UTC: `npm ci` 0; the three push gates 0 (lint 0 errors, 40 warnings, the base's) |
 | 2 | THE SMALL ROWS (a) to (g) | BUILT, pushed `98f77f90ea` |
 | 3 | THE REFERENCE'S SHUT DOORS | BUILT, pushed `30b52d6536` |
-| 4 | THE PILLS (9 entries in `src/copy/sectionHelp.js`) | BUILT, this push (no line moved; one case more) |
-| 5 | THE GUIDE'S OWN REWRITE (5 sections, 8 sub-heads, 20 steps, the living world's file) | owed |
-| 6 | THE GUARD | owed; built before the line whatever else is not |
+| 4 | THE PILLS (9 entries in `src/copy/sectionHelp.js`) | BUILT, pushed `2dae715697` (no line moved; one case more) |
+| 5 | THE GUIDE'S OWN REWRITE (5 sections, 8 sub-heads, 20 steps, the living world's file) | NOT BUILT: at 205,000 by my estimate, with unit 5 not begun, the start file's 6 (f) put the guard first; the Guide's lines the guard meets are register rows, OWED |
+| 6 | THE GUARD | BUILT, this push |
 
 ## UNIT 2: THE SMALL ROWS (words; red first released, N-96 (c))
 
@@ -90,6 +90,61 @@ The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbw
   earlier attribute holds a `>` is not counted (one today, the Economics tab's supply chains head, handed
   `SECTION_HELP.supplyChains`); the per-entry cap still holds its words.
 
+## UNIT 6: THE GUARD (behaviour: red first)
+
+- (a) MEASURED FIRST, what holds the app's voice today: `voiceMechanics` holds punctuation (em dash, bang) by a per-file
+  ratchet; `styleLaw.walker` holds struck phrases over the DOSSIER'S WRITERS (its roots are the generators, the data,
+  the domain's prose and the dossier's components: a town's own voice among them, the app's copy and pages mostly not);
+  `firstDossierNoTeachingCard` holds one card; `sectionHelp` holds the pills; the walker of presumed things holds a
+  town's presumed facts. NONE reads the app's own surfaces for these rules without changing its reach, so ONE NEW
+  WALKER: `tests/lint/appVoice.walker.test.js`, reading text as the style walker does (its `extractUnits`: strings,
+  templates, JSX text, never a comment).
+- (b) ITS FIVE RULES, each drawn from the three lanes' OLD-NEW rows (counted by script: a row whose old cell meets the
+  rule and whose new cell does not): (i) the machinery's names, a closed list (engine, pipeline, generator, command
+  plane, session boundary, "the server"), 48 rows; (ii) a forecast of a wait, a figure of seconds or minutes (a time
+  past is a state), 1 row; (iii) the app's "we" (we, we're, we've, we'll, we'd, our, ours, us; the case kept), 23 rows;
+  (iv) the old verb for making a settlement ("generate" a settlement, a size, a town...; "generation settings"), 13
+  rows; (v) the retired second words ("reroll", "GM"), 6 rows. "The simulator" is no rule's word.
+- (c) ITS REACH: `src/copy` and `src/components` (501 files), less the legal pages, the admin's and staff's pages, the
+  Realm's map (a shut door's own page), a developer's page and the look's samples. Not read: the generators, the data,
+  the domain's writers (a town's voice), `supabase` (never). A LIMIT, named: the Compendium's operations stand in
+  `src/store/operationRegistry.js`, outside the reach (their words are made plain when a door opens, N-122 5 (b)).
+- (d) RED FIRST, ONE PLANT A RULE, each a line the lanes retired, appended to `src/copy/support.js`: "Roughly 10 to 20
+  seconds." (wait-forecast), "Watch the pipeline as it runs." (machinery), "We couldn't verify this dossier" (app-we),
+  "Generate any size, from hamlet to metropolis, and save your work." (old-verb), "Edit dossier prose. Edited NPCs
+  survive a reroll." (retired-word): EACH RED, naming its own rule and the file; taken out, sha256 equal
+  (`f7776016...a2ba16`). The plants also run in memory in the walker on every run, with the cured forms green.
+- (e) WHAT THE TREE HELD AGAINST A RULE: 12 lines CURED (OLD-NEW, unit 6), each read where it prints; 30 lines in 29
+  rows STAND IN THE REGISTER `tests/lint/appVoice.register.json`, each naming its keeper; the walker reds on a loose
+  line, a row met more or less often than its count, a row with no keeper, or rows past the ceiling (29 rows, 30
+  lines; the ceiling only falls).
+- HOLDERS BY NAME (the walker, every test naming a file the cures touched, the style walker, `voiceMechanics`, 34
+  files): green but the base's reds, each the same by case at `efa3ccd37`: `voiceMechanics` 2, `styleLaw.walker` 1
+  (back to the base's two dead allowances once this seat's own dead one left: see SIGNED), `deepCraftKillList` 2
+  (borderRadius 78, boxShadow 60, the same at the base). No import under `src` moved in this unit.
+
+## FOR THE CHAIR'S SIGNING: THE REGISTER'S FIRST ROWS (by rule, by keeper; 29 rows, 30 lines)
+
+| rule | lines |
+|---|---|
+| machinery | 13 |
+| app-we | 10 |
+| old-verb | 6 |
+| retired-word | 1 |
+
+| keeper | lines |
+|---|---|
+| OWED: the Guide's own rewrite (unit 5, not built): the Guide's "generator" once and "engine" three times; the voiced header's "generator" and its paragraph on the narrative | 6 |
+| selling's home, a line N-96 point 6 left to the owner (N-105 6 (d)): the pricing subtitle and tagline ("Generate a town in seconds") 4, the landing's Realm stop 1 | 5 |
+| a promise about data or money stands (ruling (e)): the feedback note, the card reload, the provider key "read only on the server", the purchase card "We'll generate, export, and email you" | 4 |
+| the sign-in's sentences, not this seat's (four "We could not ...") | 4 |
+| the research setting's consent (ruling (e)) | 3 |
+| a shut door's sentence, the doors' lane's (ruling (c)): custom content 2, the Realm 1 | 3 |
+| the welcome card's own line ("on us", twice) | 2 |
+| what a share copies, not touched (ruling (d)) | 1 |
+| another product's act, another sense (N-105 6 (h)): the About comparison's "does not generate settlements" of Kanka | 1 |
+| a line only staff read (ruling (f)) | 1 |
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -102,6 +157,9 @@ The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbw
 | `tests/ui/compendiumHubs.test.jsx` | three pins `String(CD.operations.count)` (158) | the count a person reads, `shownOperations(...).length` (78) | unit 3: moves by exactly the 80 rows named in `underDevelopmentOperations.js` |
 | `tests/lib/doorsCuresSearchLines.test.js` | anchor "the build bakes its pages" `> 300` | `> 200` | unit 3: the baked pages fall by exactly the 80 operations' pages (311 to 231) |
 | `public/sitemap.xml` | 312 URLs | 232 URLs (made by its own command) | unit 3: the 80 operations' URLs, each named |
+| `tests/ui/accountDataPrivacySection.test.jsx` | the fixture's "could not be deleted from the server." and its match | "could not be deleted." | unit 6: the cured error |
+| `tests/ui/privacySettings.test.jsx` | two matches `/could not reach your account/i` | `/your account could not be reached/i` | unit 6: the cured state |
+| `scripts/lib/style-law-scan.mjs` | ALLOW `the-engine`: `moments.regen_burst.headline` | (gone: the line no longer carries the phrase) | unit 6: a dead allowance this seat's cure made; the list shrinks |
 | (a reading, N-96 (b)) | the card of 2 (c): what "keeps its label, its action and its price" leaves | the instruction and the reassurance go with the forecast | the cheaper of two honest readings |
 | (a reading, N-96 (b)) | the page after a payment: "no provider is named on that page" | the failed card's "Stripe receipt" is "payment receipt" too | the brief's own rule for the page |
 | (a reading, N-96 (b)) | E13: "the need names a template composes" | the tag chips; the catalogue's flag `essential` not printed | what the print shows; no template exists |
@@ -109,10 +167,6 @@ The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbw
 ## FOR THE OWNER'S SIGNING
 
 (none yet)
-
-## FOR THE CHAIR'S SIGNING
-
-(the guard's register, at unit 6)
 
 ## FOR THE JOINER, BY FILE (every file outside docs this lane changed)
 
@@ -127,6 +181,7 @@ The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbw
 | `src/pdf/lib/format.js`, `src/pdf/sections/Overview.jsx`, `src/pdf/sections/EconomicsTrade.jsx`, `tests/pdf/foodFiguresEverySurface.test.jsx`, `tests/lint/chartProportionCensus.walker.test.js` | E9 |
 | `src/pdf/sections/Institutions.jsx` | E13 |
 | `tests/copy/sectionHelp.test.js` | unit 4: one case |
+| `tests/lint/appVoice.walker.test.js` (new), `tests/lint/appVoice.register.json` (new), `scripts/lib/style-law-scan.mjs`, `src/copy/en.js`, `src/components/AccountPage.jsx`, `src/components/account/AccountPreferencesSection.jsx`, `src/components/primitives/EditableText.jsx`, `src/components/PrivacySettings.jsx`, `tests/ui/accountDataPrivacySection.test.jsx`, `tests/ui/privacySettings.test.jsx` | unit 6 |
 | `src/lib/underDevelopmentOperations.js` (new), `src/components/compendium/RegistryHubs.jsx`, `src/components/compendium/CompendiumDashboard.jsx`, `src/domain/compendium/searchIndex.js`, `src/components/howto/AboutManifesto.jsx`, `public/sitemap.xml`, `tests/components/compendiumShutDoorOperations.test.jsx` (new), `tests/ui/compendiumHubs.test.jsx`, `tests/lib/doorsCuresSearchLines.test.js` | unit 3 |
 | `src/components/settlement/eventComposer/EventComposerCorruptionFields.jsx`, `EventComposerRelationshipExtras.jsx`, `applyOutcome.js` | 2 (g) |
 
@@ -152,6 +207,10 @@ page names "How it was made" (PLAIN DOSSIER's row; not changed by this seat): fo
    `lane/chair-2026-11-08`), `prompts/START-PLAIN-LAST-1.txt` there with what it takes by pointer, the chair's entries
    from N-128 on that name PLAIN LAST or this lane, this file and OLD-NEW.md.
 2. The lane's tip is the base; the base's reds are listed under unit 2 (COMMON point 16 (d)).
-3. Units 2, 3 and 4 are built. Next: 5 (the Guide), 6 (the guard), as the start file has them; unit 6 before the
-   line whatever else is not.
-4. NOT YOURS UNTIL THE CHAIR'S WORD: the seven sentences on what a share shows, hides or copies (PLAIN REST 1's STATE).
+3. Units 2, 3, 4 and 6 are built. OWED: UNIT 5, THE GUIDE'S OWN REWRITE (`src/components/HowToUse.jsx`, its
+   `howto/` files, the voiced header `howto/HandbookVoiced.jsx`), whole as the start file's unit 5 words it, (a) to
+   (f). Push it by sections, each whole. As each Guide line the guard registered is rewritten, its row leaves
+   `tests/lint/appVoice.register.json` and the walker's CEILING and CEILING_LINES fall by the same (the six OWED rows).
+4. The register's first rows wait for the chair's signing (FOR THE CHAIR'S SIGNING above). No seat adds a row
+   without the chair's word.
+5. NOT YOURS UNTIL THE CHAIR'S WORD: the seven sentences on what a share shows, hides or copies (PLAIN REST 1's STATE).
