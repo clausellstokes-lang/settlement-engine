@@ -1,4 +1,4 @@
-# JOIN CURES 4: STATE (kept current at every push)
+# JOIN CURES 4: STATE (CLOSED, 2026-12-14; the close line at its end)
 
 Seat: JOIN CURES 4, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), among the ten
 (N-106 point 8). Session: session_01FbPLbfvTojpcvgp4E13m2k.
@@ -64,6 +64,7 @@ push. EVERY ROW OF THE LIST run by name on the base in one run (35 files, 01:49 
 | 14 | `institutionProvenanceBadges` | (4), now this seat's | BUILT: the pill's sentence as the join's tree prints it, the Realm's door closed: "you or a dependency" | `5cc2c69ae7` |
 | 15 | `implementationPackets` | (4), now this seat's | BUILT: DOM-3's `requiredSymbols` row re-aimed to `capNote: 'The chairs are not for sale.',` (WORDS-BUILD A) | `e626f0356b` |
 | 16 | `sourceCitationIntegrity.walker` ARM 2 | (1), named by PLAIN BUILD 3 | BUILT: JOIN CURES 2's STATE lines 120 and 121 write the two old addresses as old lines, not citations; the walker unchanged | `977e0d5fe8` |
+| 17 | `publicProseEquality` | (3), RULED (the chair's message of 02:58 UTC) | BUILT: THE SHARED PAGE IS RIGHT, CL-5b stands; one narrow row in the test's `VEILED.overview`: the line is the owner's lead tie's phrasing AND one of its two people is a veiled card by the projection's own test (`cardInstitutionVeilOf`); it lets no other line pass | `3f4ae88676` |
 
 No plant is owed for any of them: no line of the product moved (N-77 point 2 (a); COMMON point 16 (c)). Each unit's test
 and every file it touched run by name after it, green: unit 2's seven files (51 tests), unit 11's arm (10, 2 dist arms
@@ -125,9 +126,14 @@ alone on the fourth join), each in a scratch worktree outside the repository, th
 | `tests/components/whoRunsThisTownPanel.test.jsx` | `birth(5)` | `birth(167)` |
 | `tests/pdf/whoRunsThisTownDm.test.jsx` | `birth(5)` | `birth(100)` |
 
-THE CHAIR'S RULINGS OF 02:35 UTC ON THE REST: `playerFilesAtRest` (f) HELD WITH THE REALM'S DOOR (listed for the one signing
-under that label; one measure by message); `publicProseEquality` a measure by message, nothing built; the births and stored
-figures of prose HELD FOR THE JOIN'S ONE SIGNING.
+THE CHAIR'S RULINGS OF 02:35 AND 02:58 UTC ON THE REST: `playerFilesAtRest` (f) HELD WITH THE REALM'S DOOR, red on purpose,
+listed for the join's one signing under that label (its measure, by reading: no road open at launch makes what the players'
+briefs read of the realm's politics; sent by message); `publicProseEquality` CURED in the test alone (unit 17); the births
+and stored figures of prose HELD FOR THE JOIN'S ONE SIGNING.
+
+NAMED, NOT BUILT (the release bar): `src/components/new/tabs/OverviewTab.jsx`'s player face dropping the lead tie's phrasing
+itself where an end is withheld. No road of the product reaches that face with an owner's record (the chair's reading of
+02:58 UTC).
 
 ## FOR THE OWNER'S SIGNING
 
@@ -155,14 +161,34 @@ Every file this lane changes (none of the product's; `src` is untouched), and wh
 | 14 | `tests/components/institutionProvenanceBadges.test.jsx` | the closed door's sentence; when the Realm opens the pill prints the other and this line follows |
 | 15 | `docs/implementation/PACKET_MANIFEST.json` | DOM-3's re-aimed symbol |
 | 16 | `docs/chair/2026-12-13/nineteenth/join-cures/STATE.md` | the two cells as rewritten |
+| 17 | `tests/components/publicProseEquality.test.jsx` | the import of `cardInstitutionVeilOf`, `leadTieWithWithheldEnd`, `VEILED.overview`'s second clause and the reader's `veiled(line, owner)` |
 
-## RESUME PLAN (a successor starts here alone)
+EVERY ROW OF THE BASE'S TABLE, ITS END (for the joiner's merge 17 at this lane's close sha):
+
+| row | end |
+|---|---|
+| `mutationCoverageManifest`, `negativeAssertionAnchor.walker`, `noLegacyFactionReaders.walker` arm 1, `printedTradeListsRoute`, `titleKeyDoor127`, `organicVoice`, `journalChainStateIsTheCards`, `dossierViewModel`, `entropyRootCensus.walker`, `architectureFreshness`, `docCounts` | CURED, units 1 to 10 (a row, an anchor, a re-key, a ruled word, a record, a figure) |
+| `moduleScopeCwdRatchet` | CURED, unit 11 (the debt paid in its own line) |
+| `tieTextNamesNoWithheldTitle` | RE-KEYED, unit 12 (one seed more; the floor stays ten); for the one signing as a row a birth moved |
+| `whoRunsThisTownPanel`, `whoRunsThisTownDm` | RE-KEYED, unit 13 (birth(167), birth(100)); for the one signing as rows a birth moved |
+| `institutionProvenanceBadges`, `implementationPackets` | CURED, units 14 and 15 (the sentence and the symbol as they now read) |
+| `sourceCitationIntegrity.walker` ARM 2 | CURED, unit 16 |
+| `publicProseEquality` | CURED, unit 17 (CL-5b's row in the test) |
+| `voiceMechanics`, `deepCraftKillList`, `proseNumerics`, `guidanceRegistry.walker`, `dossierPhoneFloorAllViews`, `phoneChromeFloor.census`, `verbLineTarget` | HELD, LISTED FOR THE ONE SIGNING: a ceiling or a pin that does not rise by a seat's hand, or a cure a person would see |
+| `playerFilesAtRest` (f) | HELD WITH THE REALM'S DOOR: red on purpose until the briefs' politics read is proven or routed through the players' feed |
+| `editWorldFactResources`, `mergeLadderHeldKeys`, `worldFactRederive`, `mundaneRealmAcceptance`, `pdfCureChainVenture`, `dossierProseManifest`, `proseCorpusBytes` | HELD FOR THE ONE SIGNING: births and stored figures of prose |
+| `presumedThings.walker`, `signinSheet`, `authModalAskedForm` | GREEN at the base, struck |
+| `style law` on `src/data/voices/saidLines.js` | NOT THIS SEAT'S: the voices' builder (the chair's word) |
+
+## RESUME PLAN (JOIN CURES 4 CLOSED WHOLE; a successor starts here alone)
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-4-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
    it. Read COMMON-NINETEENTH.md, `prompts/START-JOIN-CURES-4.txt` and the paragraphs it points to, the chair's entries
-   newer than N-106 naming this seat or lane, then this file. By COMMON point 16 (d) the base figures are this file's.
-2. BUILT: units 1 to 11 (the table above): class (1) whole and the one class (2) debt that could be paid; units 12 to 16 by
-   the chair's word of 02:35 UTC (rows 2 and 4 of class (3), class (4), the citation's two lines).
-3. LISTED for the chair's one signing: the seven class (2) rows above. Nothing of them is built.
-4. SENT: class (3), one message to the chair, by label and file name alone (THE KEPT STOPS above). NEXT: whatever the
-   chair rules of it, read on the record (its entries newer than N-106 naming this seat), before any other unit. Class (4): `institutionProvenanceBadges` (and `implementationPackets`), the plain surface's.
+   newer than N-109 naming this seat or lane, then this file. By COMMON point 16 (d) the base figures are this file's:
+   ratchet 167 / 167, strict 1,113 / 1,113, lint 0 errors and 40 warnings.
+2. BUILT: units 1 to 17 (THE UNITS above). Nothing of them is owed.
+3. OWED BY NO SEAT OF THIS LANE: the rows HELD above wait on the join's one signing or on the Realm's door. The lane is
+   merged by the joiner's successor after the engine's (merge 17), at the close sha.
+4. Scratch worktrees used for measures stood outside the repository and are not part of the lane.
+
+CLOSE: `JOIN CURES 4 BUILT <sha>`, the sha being the lane's tip that carries this line, said to the chair by message.
