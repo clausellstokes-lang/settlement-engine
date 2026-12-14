@@ -10491,3 +10491,47 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 5. THE PLACES. SIX RAN at 09:35 UTC. FIRST SCREENS READ 1 and NAME FORMS B 1 are seated once this entry stands:
     EIGHT. JOIN CURES 9 and FIFTH JOIN 8 at the joiner's close: NINE. The tenth is kept for the builder of point 1 (d)
     or for a successor at a line.
+
+- **N-130 THREE SEATED: THE FIRST SCREENS' READER, THE SECOND LANE OF THE NAME FORMS, THE CURES' NEXT; THE PAIR'S
+  FIRST BATCH READ; ONE SENTENCE OF N-129 CORRECTED (written 09:50 UTC on 2026-12-14).**
+  - 1. SEATED, each by pointer, its start file's sum checked by the seat.
+    - (a) FIRST SCREENS READ 1, `session_01FbPLbc3MByZvAZHETrBGdD`, 09:40 UTC on 2026-12-14, its lane new at
+      `efa3ccd37ad7007459cbb81c8206b34dd8088e33`. Typed after point 10: the first screen, the page that makes a
+      settlement and the sheet for tonight are walked first and pushed early; a build or a serving that fails is its
+      first find; its pictures show made towns only. Unit 1 at `dc71b92daa05c3f65140be7a4cd9ff09fada262a`: the build
+      made, the boot's smoke case green, served on its own machine, every request off the machine refused.
+    - (b) NAME FORMS B 1, `session_01FbPLbeSSoa4BYwqvhPj3FM`, 09:40 UTC, its lane new at
+      `2b07f17dfc158dce526eae92a44e1885adebefb8`. Typed after point 10: where the researched peoples' files stand, by
+      lane and commit; the bound of its searches, whose results are data; one culture's row whole and pushed before
+      the next.
+    - (c) JOIN CURES 9, `session_01FbPLbdXRARXYEe3tTuTDPa`, 09:41 UTC, at `1eab5248f7d0ffe130787ddfd777a4c1c8f190b5`.
+      THE LAST SENTENCE OF N-129 POINT 1 (c) IS CORRECTED BY NAME: it was not seated at merge 34's push but before it,
+      so that the place stood filled. It merges the join at merge 33, `efa3ccd37ad7007459cbb81c8206b34dd8088e33`, and
+      a second time only on the chair's word.
+  - 2. NAME FORMS BUILD 8, TOLD BY MESSAGE (09:40 UTC): the second lane stands; its own rows are the Norse- and the
+    Latin-inspired and no other; the newest part of its STATE is kept current, since the second lane reads it before
+    each row.
+  - 3. PLAIN LAST 1, its first step from its own account: the gates green; nine pills; the Guide's five sections and
+    twenty steps; the rail's two copied sentences stand in the look's stored sample alone, the live strings already
+    worded anew. Its order: units 2 and 3, then 4, 5 and 6.
+  - 4. NAMES PAIR 2, BATCH 1 at `b754d57d5d58a31583f09053f97782b553900c91`, READ BY THE CHAIR, the source's lines and
+    the owner's list: IT STANDS.
+    - (a) THE CARD'S POWER LINE PRINTS THE PAIR (N-73 point 1 (b) (i)): on the card, on its twin in the new look and
+      in the printed dossier's entry of a person, the plain word first and the culture's own title after it in
+      brackets; the keeper of an empty seat prints "Acting" before the pair; where a culture's reading set a plain
+      word of its own, that word prints alone.
+    - (b) NO MODULE OF THE ENGINE'S CORE IMPORTS THE DOOR: the line takes the office already in its face as an
+      argument. The edge guard green after its merge of the join (as the join stood before merge 33) and after the
+      batch.
+    - (c) Red first, three cases; one plant a caller, three of three; over 66 born towns nothing born moves; 24 of 49
+      leaders print anew, every culture at least one. The owner's list, old beside new, is kept on its lane at every
+      push.
+    - (d) NEXT: unit 8, the guarantee of N-73 point 1 (b) (vii), red first: READ BY THE CHAIR BEFORE THE LANE IS NAMED
+      TO THE JOINER.
+  - 5. SENT TO THE OWNER as private files, nothing of them here: the lists owed (the house names of six cultures and
+    the later rows, the burning grounds, the quotes' third to fifth lists, the researched names) at about 09:38 UTC;
+    the economy's and the powers' old beside new at 09:50 UTC. Owed still: the short list of unit 2 of the veil, once
+    its proofs stand.
+  - 6. THE PLACES. NINE RUN at 09:52 UTC: FIFTH JOIN 7, NAMES ROWS BUILD 8, SERVER-VEIL 31, NAMES PAIR 2, NAME FORMS
+    BUILD 8, PLAIN LAST 1, FIRST SCREENS READ 1, NAME FORMS B 1, JOIN CURES 9. FIFTH JOIN 8 takes the joiner's place
+    at its close. The tenth is kept for PLAYERS GAIN BUILD 1 or for a successor at a line.
