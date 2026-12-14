@@ -103,7 +103,7 @@ export const ROWS = [
   ['RULED-7', 'L2', 'src/components/tableLedger/TableLedgerPanel.jsx', 'typed, bounded line the world', 'Record what happened at your table. Your own words are kept with each entry.'],
   ['RULED-7', 'L9', 'src/components/tableLedger/TableLedgerPanel.jsx', 'recorded, awaiting the world', '{tableEvents.length} to apply</span>'],
   ['RULED-7', 'L10', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Let the world feel it', 'onClick={commitTableEvents}>Apply them</Button>'],
-  ['RULED-4', 'DS4', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Never fed to the engine.', 'Kept verbatim on the receipt. Flavor only: the engine does not read it.'],
+  ['RULED-4', 'DS4', 'src/components/tableLedger/TableLedgerPanel.jsx', 'Never fed to the engine.', 'Kept verbatim on the receipt. Flavor only.'],
   ['RULED-6', 'X2', 'src/components/account/AccountDataPrivacySection.jsx', 'They will become unassigned', "{confirmWipe === 'campaigns' && ' The settlements in them stay in your Library.'}"],
   // The rows ruled by message: the privacy panel, Preferences, Profile, Support.
   ['BY-MESSAGE', 'P5', 'src/components/PrivacySettings.jsx', 'NPC secrets, and notes are never collected', 'Your own campaign text\n        and notes are not collected for this.'],

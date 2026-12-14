@@ -80,6 +80,31 @@ describe('the ? pills say one plain thing each', () => {
     expect(wrong).toEqual([]);
   });
 
+  // NO PILL HOLDS MORE THAN TWO SENTENCES (PLAIN LAST 1, unit 4, 2026-12-14; the owner's word of 2026-11-02 as N-90 (b)
+  // holds it): the cap above reaches every pill a person can open, because every pill is handed one of the nine. A
+  // pill's text is read where it is handed: `<InfoPill text={...}>`, and the `pill`/`help` a section's head passes on
+  // to it (organic/Devices.jsx SectionHead and SectionFold, new/Primitives.jsx Section). The look's sample pages are
+  // not a person's and are left out.
+  it('no pill holds more than two sentences: every pill a person can open is handed one of the nine', () => {
+    const WRAPPERS = new Set(['src/components/organic/Devices.jsx', 'src/components/new/Primitives.jsx']);
+    const HANDED = /<InfoPill\b[^>]*?\btext=\{([^}]*)\}|<InfoPill\b[^>]*?\btext=("[^"]*"|'[^']*')|<(?:SectionHead|SectionFold|Section)\b[^>]*?\b(?:pill|help)=(\{[^}]*\}|"[^"]*"|'[^']*')/g;
+    const handed = [];
+    const wrong = [];
+    for (const file of walk(join(ROOT, 'src'))) {
+      const rel = relative(ROOT, file).split(sep).join('/');
+      if (rel.includes('/organic/samples/')) continue;
+      const src = readFileSync(file, 'utf8');
+      for (const m of src.matchAll(HANDED)) {
+        const value = (m[1] ?? m[2] ?? m[3]).replace(/^\{|\}$/g, '').trim();
+        handed.push(`${rel}: ${value}`);
+        const passedOn = WRAPPERS.has(rel) && /^(?:pill|help)$/.test(value);
+        if (!/^SECTION_HELP\.[A-Za-z]+$/.test(value) && !passedOn) wrong.push(`${rel}: ${value}`);
+      }
+    }
+    expect(handed.length, 'anti-vacuity: the pills are found where they are handed').toBeGreaterThanOrEqual(entries.length);
+    expect(wrong, 'a pill handed words that are not one of the nine').toEqual([]);
+  });
+
   it('the Systems Health pill carries the vintage sentence the document prints (the G5 twin)', () => {
     expect(SECTION_HELP.systemsHealth.endsWith(SYSTEMS_HEALTH_VINTAGE)).toBe(true);
     expect(readFileSync(join(ROOT, 'src/pdf/sections/Overview.jsx'), 'utf8')).toContain('SYSTEMS_HEALTH_VINTAGE');

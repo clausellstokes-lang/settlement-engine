@@ -59,17 +59,19 @@ export default function AIInlineCard({ settlement, onPolish, creditCost }) {
         />
       }
     >
-      <p style={{
-        margin: '0 0 8px',
-        fontSize: FS.sm, lineHeight: 1.5,
-        fontFamily: 'system-ui, -apple-system, sans-serif',
-        color: swatch.inkMag,
-      }}>
-        Polish this draft with AI.{creditCost
-          ? ` Costs ${creditCost} credit${creditCost === '1' ? '' : 's'}, streams section by section.`
-          : ' Streams section by section.'} Partial failures keep your raw draft intact, and you can
-        revert to raw any time.
-      </p>
+      {/* THE CARD KEEPS ITS LABEL, ITS ACTION AND THE PRICE IT IS HANDED (PLAIN LAST 1, 2026-12-14, row 2 (c)): the
+          lines on how a narration arrives (a forecast and the machinery's work) and the reassurance after them are
+          gone; handed no price, no paragraph is drawn. */}
+      {creditCost && (
+        <p style={{
+          margin: '0 0 8px',
+          fontSize: FS.sm, lineHeight: 1.5,
+          fontFamily: 'system-ui, -apple-system, sans-serif',
+          color: swatch.inkMag,
+        }}>
+          {`Costs ${creditCost} credit${creditCost === '1' ? '' : 's'}.`}
+        </p>
+      )}
       <Button
         type="button"
         variant="primary"

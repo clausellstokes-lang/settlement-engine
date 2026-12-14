@@ -1,0 +1,237 @@
+# PLAIN LAST 1: STATE (kept current at every push)
+
+The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbwhf42pzargjB`). Start file:
+`docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-LAST-1.txt` on the record (`lane/chair-2026-11-08` at
+`63449ed44c99`), sha256 `3432c29b...81da73`. Lane `lane/plain-last-2026-12-14`, made at
+`efa3ccd37ad7007459cbb81c8206b34dd8088e33` (the join after merge 33). OLD-NEW.md beside this file is the owner's list.
+
+## UNITS
+
+| unit | what | state |
+|---|---|---|
+| 1 | THE BASE | DONE 09:37 UTC: `npm ci` 0; the three push gates 0 (lint 0 errors, 40 warnings, the base's) |
+| 2 | THE SMALL ROWS (a) to (g) | BUILT, pushed `98f77f90ea` |
+| 3 | THE REFERENCE'S SHUT DOORS | BUILT, pushed `30b52d6536` |
+| 4 | THE PILLS (9 entries in `src/copy/sectionHelp.js`) | BUILT, pushed `2dae715697` (no line moved; one case more) |
+| 5 | THE GUIDE'S OWN REWRITE (5 sections, 8 sub-heads, 20 steps, the living world's file) | NOT BUILT: at 205,000 by my estimate, with unit 5 not begun, the start file's 6 (f) put the guard first; the Guide's lines the guard meets are register rows, OWED |
+| 6 | THE GUARD | BUILT, pushed `b9dfa8f981` |
+| close | 10:30 UTC at my line; the chair's ruling on the Create page's helps taken back at a stop (RESUME PLAN 5) | CLOSED |
+
+## UNIT 2: THE SMALL ROWS (words; red first released, N-96 (c))
+
+- (a) THE PAGE AFTER A PAYMENT: "Checking the payment."; "Thank you."; and, by the brief's own rule that no provider is
+  named on that page, the failed card's remedy says "payment receipt" for "Stripe receipt". No pin held these lines.
+- (b) THE DEAD KEY `authBlurb.freeBody`: no reader in `src` (searched, a key built from pieces included: the whole
+  `authBlurb` namespace has no reader in `src`; only `freeBody` is this row's). The key left; its one pin, the case
+  "free blurb is where full-size generation lives" in `tests/copy/pricingP9.test.js`, asserted on the key alone and left
+  with it (SIGNED BY THE SEAT). `copyKeyResolution.walker` green.
+- (c) THE CARD UNDER AN UNNARRATED SETTLEMENT'S TITLE (`AIInlineCard`, edit mode): the card keeps its label, its button
+  and the price it is handed; the sentence on how a narration arrives, the instruction before it and the reassurance
+  after it are gone; handed no price, no paragraph is drawn. The price holder `liveFaultsMarkAndPrice` keeps its
+  guarantee (no price unhanded; the handed price printed), its three matches re-aimed (SIGNED BY THE SEAT).
+- (d) THE SESSION LEDGER: "Kept verbatim on the receipt. Flavor only." (N-125); its pin in `wordsBuildC.pins` re-aimed.
+- (e) THE NEW FRAME'S RAIL: the look's sample rail (`samples/look/LookRail.jsx`) held two copies the live page re-worded
+  ("Edited NPCs survive a reroll."; "How this was simulated"): each takes its original's form. No stored sample page holds
+  either line (searched); `sectionListLive`, `dossierRailLive` green; `dossierBarLive` 7 red, THE BASE'S SEVEN by name.
+- (f) THE PRINTED DOSSIER: E9: the food figures of the Overview's food bar and of Economics and Trade print through
+  `foodFigure` (`src/pdf/lib/format.js`, new): from a thousand up the product's `formatCount`, below it `smart` as
+  before. The tab's row already printed through `formatCount`; the parity holder `foodFiguresEverySurface` reads the
+  PDF's figures with grouping now (its four PDF patterns `(\d+)` to `([\d,]+)`; the figure compared is the same number,
+  the commas stripped as the tab's side already did): GREEN, the parity held both ways. `chartProportionCensus` ARM 2:
+  four rows' `figure` re-aimed from `smart(...)` to `foodFigure(...)`, the drawn run and the figure still one source
+  (SIGNED BY THE SEAT). E13, FOUND BY THE PRINT'S OWN READ (the census's `exports-read.tsv`, pages 7 and 8: "Essential
+  Religious Church", "Essential Housing", "Essential Water"): no template composes them; they are a house's tag chips
+  printed side by side, and "Essential" is the catalogue's own flag `essential` (a house the catalogue requires), a key.
+  The flag is no longer printed; every other tag stands as a word; a house whose only tag is the flag prints no tag row.
+- (g) THE EVENT COMPOSER, read by group: three rows built (a patron "above"; a level "below"; "Try again in a moment"
+  twice). Every other hint stands (a choice's label, what a choice does in the town, a state). The refusal of a power's
+  rename STANDS: it names no machinery, no part of the screen, sells nothing, forecasts nothing.
+- HOLDERS BY NAME (every test naming a changed file, 82 files in two runs): green but for the base's reds, each the
+  same by case name at `efa3ccd37` in a scratch worktree: `voiceMechanics` 2 (the JSX debt of two sample files, the same
+  body), `styleLaw.walker` 1 (two dead allowances of `the-engine`, the same body), `dossierBarLive` 7,
+  `houseNameCallers.scan` 1, `safetyReaderBytes` 1 (3300 of 3300 moved at the base too).
+- THE EDGE GUARD (N-120 point 2 (b)): one import added under `src` (`src/pdf/lib/format.js` reads
+  `src/domain/formatNumber.js`, a leaf with no imports, already read by the PDF's Overview): `engineCoreLazyEdge` run by
+  name, GREEN. No edge added.
+
+## UNIT 3: THE REFERENCE'S SHUT DOORS (behaviour: red first, one plant)
+
+- WHICH DOOR AN OPERATION IS OF, SAID ONCE, beside the doors' record: `src/lib/underDevelopmentOperations.js` (new; a
+  leaf but for `underDevelopment.js`): the 80 by door (the Realm 64, custom content 15, shared maps 1), the same 80
+  names as PLAIN REST 3's STATE (compared by script: equal), each present in the Compendium's data. The smaller honest
+  move: one list, no change to the operations' registry and so none to the generated file.
+- THE READERS, each through `operationShown` / `shownOperations`: the Operations tab (cards, count, class counts), the
+  front page's tile count, the A to Z (the loop's form kept, a guard line inside it, so the label walker still reads
+  it), the Compendium's search index, and the About page's count (its sentence would else have said "lists all 158"
+  over a list of 78). No word of an operation changed.
+- RED FIRST: `tests/components/compendiumShutDoorOperations.test.jsx` (new), 4 cases: anti-vacuity (80, each in the
+  data); doors shut, none of the 80 on the tab or in the A to Z and each of the 78 on both, the tab's count 78; the
+  search finds none of the 80 and finds an open one; custom content opened by the one helper, its 15 back and the 65
+  still out, the count 93. RED at the base tree with the new file alone: 3 of 4 (the anti-vacuity green). GREEN after.
+  PLANT: the A to Z's guard line taken out: 2 red; put back, sha256 equal (`fb83355e...bc3dc`).
+- THE GENERATED SITEMAP made again by its own command (`node scripts/generate-sitemap.mjs`): 80 URLs out, each an
+  operation of a shut door, nothing else (312 to 232 URLs). The baked pages fall by the same 80 (311 to 231).
+- HOLDERS BY NAME (every test naming a changed file, 30 files): green but `layerBoundaries` (the base's cycle red, the
+  same body line for line at `efa3ccd37`). The edge guard `engineCoreLazyEdge` GREEN; the search index is read by the
+  Compendium's lazy pages only (`seoCompendium.js` does not import it): no first-paint byte moves.
+
+## UNIT 4: THE PILLS (words; one sitting)
+
+- THE COUNT: every pill a person can open is an `InfoPill`, handed its text at 18 places in `src` (outside the look's
+  samples): 14 hand a `SECTION_HELP.<key>` directly, and 4 are the two wrappers passing on the `pill`/`help` a section
+  head is handed. All read one of the nine entries of `src/copy/sectionHelp.js`. The landing's "waypoint" labels are not pills (no "?", no text to open).
+- READ, EACH: none speaks of the page, a part of the screen or the machinery (the test's own word list green); none is
+  over two sentences; none only repeats its heading ("Who holds power and how firmly." under "Who runs this
+  settlement?" adds "how firmly"; the rest add more). NONE MOVES; none goes; none is added (OLD-NEW, unit 4).
+- ONE CASE MORE in `tests/copy/sectionHelp.test.js`: NO PILL HOLDS MORE THAN TWO SENTENCES, read where a pill is handed
+  its words: every `InfoPill` text and every `pill`/`help` a section head passes is one of the nine (whose two-sentence
+  cap the per-entry arm holds), or the two wrappers' own pass-through. Green, 13 of 13. RED BY A PLANT: the Power tab's
+  pill handed "Who holds power. How firmly they hold it. And who would take it.": red; taken out, sha256 equal
+  (`46fd7944...d8f8`). A LIMIT, named: the scan reads a JSX tag up to its first `>`, so a pill handed inside a head whose
+  earlier attribute holds a `>` is not counted (one today, the Economics tab's supply chains head, handed
+  `SECTION_HELP.supplyChains`); the per-entry cap still holds its words.
+
+## UNIT 6: THE GUARD (behaviour: red first)
+
+- (a) MEASURED FIRST, what holds the app's voice today: `voiceMechanics` holds punctuation (em dash, bang) by a per-file
+  ratchet; `styleLaw.walker` holds struck phrases over the DOSSIER'S WRITERS (its roots are the generators, the data,
+  the domain's prose and the dossier's components: a town's own voice among them, the app's copy and pages mostly not);
+  `firstDossierNoTeachingCard` holds one card; `sectionHelp` holds the pills; the walker of presumed things holds a
+  town's presumed facts. NONE reads the app's own surfaces for these rules without changing its reach, so ONE NEW
+  WALKER: `tests/lint/appVoice.walker.test.js`, reading text as the style walker does (its `extractUnits`: strings,
+  templates, JSX text, never a comment).
+- (b) ITS FIVE RULES, each drawn from the three lanes' OLD-NEW rows (counted by script: a row whose old cell meets the
+  rule and whose new cell does not): (i) the machinery's names, a closed list (engine, pipeline, generator, command
+  plane, session boundary, "the server"), 48 rows; (ii) a forecast of a wait, a figure of seconds or minutes (a time
+  past is a state), 1 row; (iii) the app's "we" (we, we're, we've, we'll, we'd, our, ours, us; the case kept), 23 rows;
+  (iv) the old verb for making a settlement ("generate" a settlement, a size, a town...; "generation settings"), 13
+  rows; (v) the retired second words ("reroll", "GM"), 6 rows. "The simulator" is no rule's word.
+- (c) ITS REACH: `src/copy` and `src/components` (501 files), less the legal pages, the admin's and staff's pages, the
+  Realm's map (a shut door's own page), a developer's page and the look's samples. Not read: the generators, the data,
+  the domain's writers (a town's voice), `supabase` (never). A LIMIT, named: the Compendium's operations stand in
+  `src/store/operationRegistry.js`, outside the reach (their words are made plain when a door opens, N-122 5 (b)).
+- (d) RED FIRST, ONE PLANT A RULE, each a line the lanes retired, appended to `src/copy/support.js`: "Roughly 10 to 20
+  seconds." (wait-forecast), "Watch the pipeline as it runs." (machinery), "We couldn't verify this dossier" (app-we),
+  "Generate any size, from hamlet to metropolis, and save your work." (old-verb), "Edit dossier prose. Edited NPCs
+  survive a reroll." (retired-word): EACH RED, naming its own rule and the file; taken out, sha256 equal
+  (`f7776016...a2ba16`). The plants also run in memory in the walker on every run, with the cured forms green.
+- (e) WHAT THE TREE HELD AGAINST A RULE: 12 lines CURED (OLD-NEW, unit 6), each read where it prints; 30 lines in 29
+  rows STAND IN THE REGISTER `tests/lint/appVoice.register.json`, each naming its keeper; the walker reds on a loose
+  line, a row met more or less often than its count, a row with no keeper, or rows past the ceiling (29 rows, 30
+  lines; the ceiling only falls).
+- HOLDERS BY NAME (the walker, every test naming a file the cures touched, the style walker, `voiceMechanics`, 34
+  files): green but the base's reds, each the same by case at `efa3ccd37`: `voiceMechanics` 2, `styleLaw.walker` 1
+  (back to the base's two dead allowances once this seat's own dead one left: see SIGNED), `deepCraftKillList` 2
+  (borderRadius 78, boxShadow 60, the same at the base). No import under `src` moved in this unit.
+
+## FOR THE CHAIR'S SIGNING: THE REGISTER'S FIRST ROWS (by rule, by keeper; 29 rows, 30 lines)
+
+| rule | lines |
+|---|---|
+| machinery | 13 |
+| app-we | 10 |
+| old-verb | 6 |
+| retired-word | 1 |
+
+| keeper | lines |
+|---|---|
+| OWED: the Guide's own rewrite (unit 5, not built): the Guide's "generator" once and "engine" three times; the voiced header's "generator" and its paragraph on the narrative | 6 |
+| selling's home, a line N-96 point 6 left to the owner (N-105 6 (d)): the pricing subtitle and tagline ("Generate a town in seconds") 4, the landing's Realm stop 1 | 5 |
+| a promise about data or money stands (ruling (e)): the feedback note, the card reload, the provider key "read only on the server", the purchase card "We'll generate, export, and email you" | 4 |
+| the sign-in's sentences, not this seat's (four "We could not ...") | 4 |
+| the research setting's consent (ruling (e)) | 3 |
+| a shut door's sentence, the doors' lane's (ruling (c)): custom content 2, the Realm 1 | 3 |
+| the welcome card's own line ("on us", twice) | 2 |
+| what a share copies, not touched (ruling (d)) | 1 |
+| another product's act, another sense (N-105 6 (h)): the About comparison's "does not generate settlements" of Kanka | 1 |
+| a line only staff read (ruling (f)) | 1 |
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/copy/pricingP9.test.js` | the case "free blurb is where full-size generation lives" (asserts on `authBlurb.freeBody`) | (gone with the key) | row 2 (b): the brief orders the dead key out; the case pinned the key alone |
+| `tests/components/liveFaultsMarkAndPrice.test.jsx` | anti-vacuity `/Polish this draft with AI\./`; `/Costs 5 credits,/`; `/Costs 1 credit,/` | `/Polish with AI/` (the card's button); `/Costs 5 credits\./`; `/Costs 1 credit\./` | row 2 (c): the sentence ruled by the brief; the price guarantee unchanged |
+| `tests/copy/wordsBuildC.pins.test.js` | DS4: "Kept verbatim on the receipt. Flavor only: the engine does not read it." | "Kept verbatim on the receipt. Flavor only." | row 2 (d): N-125 |
+| `tests/pdf/foodFiguresEverySurface.test.jsx` | the PDF's four patterns `PRODUCED\|(\d+)`, `NEEDED`, `DEFICIT`, `provision covers` | `([\d,]+)` | row 2 (f) E9: the figure printed grouped; the number compared unchanged |
+| `tests/lint/chartProportionCensus.walker.test.js` | four rows' figure `smart(prod)`, `smart(need)` (Overview, Economics and Trade) | `foodFigure(prod)`, `foodFigure(need)` | row 2 (f) E9: the same variable through the new helper; the pair still one source |
+| `tests/ui/compendiumHubs.test.jsx` | three pins `String(CD.operations.count)` (158) | the count a person reads, `shownOperations(...).length` (78) | unit 3: moves by exactly the 80 rows named in `underDevelopmentOperations.js` |
+| `tests/lib/doorsCuresSearchLines.test.js` | anchor "the build bakes its pages" `> 300` | `> 200` | unit 3: the baked pages fall by exactly the 80 operations' pages (311 to 231) |
+| `public/sitemap.xml` | 312 URLs | 232 URLs (made by its own command) | unit 3: the 80 operations' URLs, each named |
+| `tests/ui/accountDataPrivacySection.test.jsx` | the fixture's "could not be deleted from the server." and its match | "could not be deleted." | unit 6: the cured error |
+| `tests/ui/privacySettings.test.jsx` | two matches `/could not reach your account/i` | `/your account could not be reached/i` | unit 6: the cured state |
+| `scripts/lib/style-law-scan.mjs` | ALLOW `the-engine`: `moments.regen_burst.headline` | (gone: the line no longer carries the phrase) | unit 6: a dead allowance this seat's cure made; the list shrinks |
+| (a reading, N-96 (b)) | the card of 2 (c): what "keeps its label, its action and its price" leaves | the instruction and the reassurance go with the forecast | the cheaper of two honest readings |
+| (a reading, N-96 (b)) | the page after a payment: "no provider is named on that page" | the failed card's "Stripe receipt" is "payment receipt" too | the brief's own rule for the page |
+| (a reading, N-96 (b)) | E13: "the need names a template composes" | the tag chips; the catalogue's flag `essential` not printed | what the print shows; no template exists |
+
+## FOR THE OWNER'S SIGNING
+
+(none yet)
+
+## FOR THE JOINER, BY FILE (every file outside docs this lane changed)
+
+| file | hunk |
+|---|---|
+| `src/components/SingleDossierSuccessPage.jsx` | three lines (2 (a)) |
+| `src/copy/en.js` | `authBlurb.freeBody` out (2 (b)) |
+| `tests/copy/pricingP9.test.js` | one case out (2 (b)) |
+| `src/components/settlement/AIInlineCard.jsx`, `tests/components/liveFaultsMarkAndPrice.test.jsx` | the card's paragraph (2 (c)) |
+| `src/components/tableLedger/TableLedgerPanel.jsx`, `tests/copy/wordsBuildC.pins.test.js` | one line (2 (d)) |
+| `src/components/organic/samples/look/LookRail.jsx` | two copies (2 (e)) |
+| `src/pdf/lib/format.js`, `src/pdf/sections/Overview.jsx`, `src/pdf/sections/EconomicsTrade.jsx`, `tests/pdf/foodFiguresEverySurface.test.jsx`, `tests/lint/chartProportionCensus.walker.test.js` | E9 |
+| `src/pdf/sections/Institutions.jsx` | E13 |
+| `tests/copy/sectionHelp.test.js` | unit 4: one case |
+| `tests/lint/appVoice.walker.test.js` (new), `tests/lint/appVoice.register.json` (new), `scripts/lib/style-law-scan.mjs`, `src/copy/en.js`, `src/components/AccountPage.jsx`, `src/components/account/AccountPreferencesSection.jsx`, `src/components/primitives/EditableText.jsx`, `src/components/PrivacySettings.jsx`, `tests/ui/accountDataPrivacySection.test.jsx`, `tests/ui/privacySettings.test.jsx` | unit 6 |
+| `src/lib/underDevelopmentOperations.js` (new), `src/components/compendium/RegistryHubs.jsx`, `src/components/compendium/CompendiumDashboard.jsx`, `src/domain/compendium/searchIndex.js`, `src/components/howto/AboutManifesto.jsx`, `public/sitemap.xml`, `tests/components/compendiumShutDoorOperations.test.jsx` (new), `tests/ui/compendiumHubs.test.jsx`, `tests/lib/doorsCuresSearchLines.test.js` | unit 3 |
+| `src/components/settlement/eventComposer/EventComposerCorruptionFields.jsx`, `EventComposerRelationshipExtras.jsx`, `applyOutcome.js` | 2 (g) |
+
+STORED PICTURES THAT MAY RED (none run, none taken): any picture of the Compendium's Operations tab, its front page or
+its A to Z (unit 3); any picture of the page after a payment, of the edit mode's inline
+card, of the Session Ledger's form, of the printed dossier's Overview, Economics and Trade or Institutions pages. A
+stale e2e name: `e2e/phone-horizontal-overflow.spec.js` asks for the control "How this was simulated", which the live
+page names "How it was made" (PLAIN DOSSIER's row; not changed by this seat): for the join's browser run.
+
+## A SLIP, SAID
+
+- The message for unit 2's push gave its time as 10:10 UTC without reading the clock; `date -u` read 10:08 after it.
+  Labels only; nothing moved.
+
+## WHAT WAS NOT BUILT, BY ROW
+
+- `authBlurb`'s other three keys have no reader either: not this row's (the brief names one key); named.
+- The refusal of a power's rename: read, stands (2 (g)).
+
+## RESUME PLAN (for a successor on another account, from this file alone)
+
+1. A full clone; `npm ci`; read COMMON (`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the record
+   `lane/chair-2026-11-08`), `prompts/START-PLAIN-LAST-1.txt` there with what it takes by pointer, the chair's entries
+   from N-128 on that name PLAIN LAST or this lane, this file and OLD-NEW.md.
+2. The lane's tip is the base; the base's reds are listed under unit 2 (COMMON point 16 (d)).
+3. Units 2, 3, 4 and 6 are built. OWED: UNIT 5, THE GUIDE'S OWN REWRITE (`src/components/HowToUse.jsx`, its
+   `howto/` files, the voiced header `howto/HandbookVoiced.jsx`), whole as the start file's unit 5 words it, (a) to
+   (f). Push it by sections, each whole. As each Guide line the guard registered is rewritten, its row leaves
+   `tests/lint/appVoice.register.json` and the walker's CEILING and CEILING_LINES fall by the same (the six OWED rows).
+4. The register's first rows wait for the chair's signing (FOR THE CHAIR'S SIGNING above). No seat adds a row
+   without the chair's word.
+5. THE CHAIR'S RULING OF 10:12 UTC (the entry after N-132, point 2 (b)), FOR THIS SEAT, BEFORE THE GUIDE: EVERY HELP ON
+   THE PAGE THAT MAKES A SETTLEMENT IS READ AGAINST ITS CONTROL (title = the control's label; no option the control
+   does not offer; two sentences at most); one case more in the pills' test. READ AND DRAFTED, TAKEN BACK, A STOP ON
+   THIS ROW ALONE: the six helps (`guidance.compendium.*` in `src/copy/en.js`, worn by `ConfigurationPanel.jsx`'s
+   `Lbl topic`) are pinned by a STORED MARKUP BASELINE, `tests/components/helpPopoverName.base.json` (12 cases red on
+   the draft), which a seat may not take again (COMMON point 1; point 16 kept (2)). THE DRAFT, for the successor once
+   the baseline's one taking is ruled: Size / "Thorp through metropolis. Each size sets how many institutions, NPCs,
+   and districts a settlement holds, and which stressors are likely."; Trade Route / "How goods, news, and trouble
+   move through the settlement. A crossroads brings variety, a river brings food, and an isolated place has thin
+   services and deep secrets."; Terrain / "What the settlement can produce, defend, and rely on. Coastal towns import
+   grain; mountain holds export stone."; Cultural tradition / "Names, naming patterns, the flavor of institutions,
+   and the kinds of power. It shapes the prose of the place more than its figures."; Regional Threat / "In a Safe
+   Heartland monsters are rumor; on an Active Frontier patrols are out. In an Embattled Region the militia is the most
+   important institution and people lock their doors at dusk."; Magic in the World? / "Yes: magic shapes which
+   institutions stand and which NPCs appear. No: a historical settlement, with no magic." THE CASE: in
+   `tests/copy/sectionHelp.test.js`, for each `<Lbl topic="x">Label</Lbl>` of ConfigurationPanel whose
+   `guidance.compendium.<camel x>` is registered, the title equals the label and the body holds two sentences at most
+   (anti-vacuity: six read); red on today's helps (four titles differ; four bodies run past two sentences), green on
+   the draft. Pins to re-aim with it: `compendiumFaith`, `compendiumPowerExtras`, `compendiumMonsterThreat`,
+   `vocabularyTotality.walker`, `safetySeverity` name the old words (run them by name).
+6. NOT YOURS UNTIL THE CHAIR'S WORD: the seven sentences on what a share shows, hides or copies (PLAIN REST 1's STATE).

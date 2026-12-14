@@ -18,6 +18,7 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { color } from '../../design/tokens.js';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
+import { operationShown, shownOperations } from '../../lib/underDevelopmentOperations.js';
 
 // Real, crawlable URL for a hub/entry — the A–Z is an HTML sitemap, so its links
 // are true hrefs (SEO + open-in-new-tab); onClick does the smooth in-page nav.
@@ -33,7 +34,7 @@ const BOX_COUNTS = {
   tiers:        CD.tiers.length,
   power:        CD.archetypes.count,
   institutions: CD.institutions.distinctNames,
-  operations:   CD.operations.count,
+  operations:   shownOperations(CD.operations.entries).length, // a shut door's operations are not counted (N-122 point 5 (b))
   living:       CD.systems.length,
   calamity:     CD.calamity.flavors.length,
   neighbour:    CD.relationships.count,
@@ -121,7 +122,10 @@ function buildIndexEntries() {
   for (const a of CD.archetypes.entries) out.push({ term:a.name, tab:'power', anchor:'archetypes', kind:'Archetype' });
   // The A–Z entry shows the operation's authored, human label (not the raw camelCase
   // opType); the anchor stays op-<slug(opType)> so existing deep-links survive.
-  for (const o of CD.operations.entries) out.push({ term:o.label, tab:'operations', anchor:`op-${slug(o.opType)}`, kind:'Operation' });
+  for (const o of CD.operations.entries) {
+    if (!operationShown(o.opType)) continue; // a shut door's operation is not in the A to Z (N-122 point 5 (b))
+    out.push({ term:o.label, tab:'operations', anchor:`op-${slug(o.opType)}`, kind:'Operation' });
+  }
   for (const s of CD.systems) out.push({ term:s.label, tab:'living', anchor:`system-${slug(s.id)}`, kind:'System' });
   for (const r of CD.relationships.entries) out.push({ term:r.label, tab:'neighbour', anchor:'neighbours', kind:'Relationship' });
   for (const t of CD.tiers) out.push({ term:SIZE_LABEL[t.id] || t.label, tab:'tiers', anchor:`tier-${t.id}`, kind:'Tier' });

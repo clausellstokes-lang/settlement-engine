@@ -48,14 +48,14 @@ describe('(b) the inline card states a price only where it is handed one', () =>
   test('handed no price, the card prints none', () => {
     const { container } = render(<AIInlineCard settlement={{ name: 'Home' }} onPolish={() => {}} />);
     const text = container.textContent;
-    expect(text, 'anti-vacuity: the card is drawn').toMatch(/Polish this draft with AI\./);
+    expect(text, 'anti-vacuity: the card is drawn').toMatch(/Polish with AI/);
     expect(text.match(/credits?\b/g), 'handed no price, the card states one').toBeNull();
   });
   test('handed a price, the card prints that price', () => {
     const { container } = render(<AIInlineCard settlement={{ name: 'Home' }} onPolish={() => {}} creditCost="5" />);
-    expect(container.textContent).toMatch(/Costs 5 credits,/);
+    expect(container.textContent).toMatch(/Costs 5 credits\./);
     cleanup();
     const one = render(<AIInlineCard settlement={{ name: 'Home' }} onPolish={() => {}} creditCost="1" />);
-    expect(one.container.textContent).toMatch(/Costs 1 credit,/);
+    expect(one.container.textContent).toMatch(/Costs 1 credit\./);
   });
 });
