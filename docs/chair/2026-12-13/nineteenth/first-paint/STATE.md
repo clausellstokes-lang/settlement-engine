@@ -73,6 +73,26 @@ moves, and neither file of the house names' lane is touched. `institutionDisplay
 it rides with them because it imports `churchLinesElsewhere.js`, and left in `engine-core` it would be the next
 `engine-core -> coherence-lazy` edge (named under SIGNED BY THE SEAT).
 
+## UNIT 3, THE CURE (07:14 UTC): READING (a), PLACEMENT
+
+THE GUARANTEE (FIRST PAINT 1's, whole): NO CHUNK OF THE FIRST PAGE IMPORTS `coherence-lazy` OR `data-lazy` STATICALLY; THE
+FIRST PAGE'S CHUNKS ARE BY NAME THE ONES IT HAD BEFORE MERGE 15; THE BUILT APP BOOTS.
+
+THE CURE, `vite.config.js` alone: three rows join `FIRSTPAINT2_LAZY_DOMAIN` on `resolveCulture.js`'s own line (line 486, so
+no cited line of the file moves): `display/churchWordCultures.js`, `display/churchLinesElsewhere.js` and
+`display/institutionDisplayNameShown.js`, excised from the derived engine-core grouping and pinned to `coherence-lazy`
+beside `resolveCulture.js` and `facts/factsOf.js`, the modules they read; one note appended at the file's foot says why.
+Placement only: no source module changed; neither file of the house names' lane is touched, so the door's leaf prints what
+it printed (no printed word can move: the code is the same bytes).
+
+READINGS MEASURED: (a) alone, since it held; (b) and (c) were not needed and not built. The first page after the cure, the
+default build: 8 chunks, 1,307,589 / 411,340 / 344,474 B (raw / gzip / Brotli), against FIRST PAINT 1's tip 1,307,501 /
+411,350 / 344,448 and the merged tree's 12 chunks, 3,722,752 / 1,062,716 / 862,529.
+
+PROVED at this commit: `tests/architecture/engineCoreLazyEdge.test.js` by name, 3 of 3 (2 red on the merged tree); the
+default build's boot (`scripts/boot-smoke.mjs --dist dist`): stage 1 acyclic (9,555 static chunk edges), 620 of 620 chunks
+initialised, the shell mounted (18,552 B under `#root`), PASS. The rest of the proof is unit 4's.
+
 # FIRST PAINT 1: STATE
 
 A builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB). The lane:
