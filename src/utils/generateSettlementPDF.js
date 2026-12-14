@@ -56,7 +56,7 @@ import { normalizeSettlement } from '../domain/normalizeSettlement.js';
 import { buildPrintProse } from '../domain/display/stateProse/printProse.js';
 // THE CARDS' QUOTES (S-G1, G1-5), the same: the voices' plan and its lines load with this module (itself reached only by
 // dynamic import, so never on the first paint: tests/build/voicesLinesLazy.test.js), and the worker gets strings.
-import { printedQuotesOf } from '../domain/voices/voicePlan.js';
+import { printedQuotesOf, rootsLineOf, bondLineOf } from '../domain/voices/voicePlan.js'; import { personCardId } from '../domain/voices/cardIds.js'; // PRINTED MEASURE 1: the two lines
 import { printRecordOf } from '../domain/display/printRecord.js'; // SURVEY S-A-2
 import { governanceStressTypesOf } from '../domain/display/governanceAccount.js';
 import { resolvePrimaryStress } from '../generators/stressPriority.js';
@@ -252,6 +252,23 @@ function customRitesForPrint(customTraditions) {
   return rows.length ? rows : null;
 }
 
+/**
+ * THE PERSON CARDS' TWO LINES, as the maker's page prints them (`CardRoots`): the person card's id to its roots' line and its
+ * bond's line, each a string or null; a person with neither has no entry. Plain data for the worker.
+ * @param {any} s the record the document prints @returns {Record<string, { roots: string | null, bond: string | null }>}
+ */
+function printedCardLinesOf(s) {
+  /** @type {Record<string, { roots: string | null, bond: string | null }>} */ const out = {};
+  for (const npc of Array.isArray(s?.npcs) ? s.npcs : []) {
+    const id = personCardId(npc);
+    if (!id || !npc || typeof npc !== 'object') continue;
+    const roots = rootsLineOf(s, npc) || null;
+    const bond = bondLineOf(s, npc) || null;
+    if (roots || bond) out[id] = { roots, bond };
+  }
+  return out;
+}
+
 export async function generateSettlementPDF(settlement, options = {}) {
   const {
     aiSettlement = null,
@@ -325,6 +342,16 @@ export async function generateSettlementPDF(settlement, options = {}) {
     voiceQuotes = null;
   }
 
+  // THE PERSON CARDS' TWO LINES (the owner's order of 2026-12-14, N-145 point 5 (a); PRINTED MEASURE 1): the roots' line
+  // and the bond's line the maker's page prints for each person, built HERE with the page's own functions and handed to
+  // the worker as plain strings, as the quotes are. A line that throws is not printed; the export never fails for it.
+  let cardLines;
+  try {
+    cardLines = printedCardLinesOf(normalizedSettlement);
+  } catch {
+    cardLines = null;
+  }
+
   const props = {
     settlement: normalizedSettlement,
     aiSettlement,
@@ -351,6 +378,7 @@ export async function generateSettlementPDF(settlement, options = {}) {
     // The governance paragraph's primary stress, ranked here (src/pdf may not reach the generators' ranking).
     primaryStress: resolvePrimaryStress(governanceStressTypesOf(normalizedSettlement)),
     voiceQuotes,
+    cardLines,
     // THE DM'S RITES FOR THE TRADITIONS CHAPTER (POINT 128 U3 (b)): in an unlit town the chapter prints ONLY these, the
     // same library the quotes plan with above. Plain rows (structured-cloneable for the worker); null when none.
     customTraditions: customRitesForPrint(customTraditions),
