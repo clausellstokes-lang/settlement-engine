@@ -297,7 +297,8 @@ function PowerUser() {
         <Step n={2}>Choose a relationship type: Trade Partner, Allied, Patron, Client, Rival, Cold War, or Hostile. The relationship is bidirectional and both settlements update immediately.</Step>
         <Step n={3}>Open either settlement&rsquo;s <strong>Relationships</strong> tab for the relationship, its NPC contacts and its active engagements.</Step>
         </ol>
-        <Tip>A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers. A Patron creates dependency chains in the client's economy. A Cold War seeds clandestine intelligence powers (deep-cover operatives, commercial fronts) on both sides.</Tip>
+        {/* The chair's ruling of 11:22 UTC, 2026-12-14: what a link makes, read in SettlementsPanel's handleLink alone. */}
+        <Tip>A link adds each settlement to the other&rsquo;s neighbour network and gives both NPC contacts and conflicts that suit the relationship type.</Tip>
       </div>
 
       <div className="guide-group">

@@ -125,7 +125,7 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
   modifies the economic engine, power weights, and institution probabilities." Linking two saved settlements
   (`SettlementsPanel.jsx` handleLink) writes each side's neighbour network, NPC contacts and conflicts; it does not touch
   economy, power weights or institution odds. Two register rows left; CEILING 25 to 23, CEILING_LINES 26 to 24.
-- A STOP ON ONE ROW, NOT CHANGED: the Tip "A Rival crowds into the same export markets, hardens the military posture, and
+- A STOP ON ONE ROW (since RULED CUT by the chair at 11:22 UTC and built; see THE CLOSE): the Tip "A Rival crowds into the same export markets, hardens the military posture, and
   seeds embedded agents and saboteur powers. A Patron creates dependency chains ... A Cold War seeds clandestine
   intelligence powers ...". `handbookClaimsParity` holds it to the generator's neighbour seam, which no control reaches
   (above); after a link the effects it names are not made. Sent to the chair; it stands as it was until the word.
@@ -190,8 +190,10 @@ three slots (its file says nothing edits it by hand; `--write` at the join).
 
 THE GUIDE'S SECTIONS, ONE BY ONE:
 - 1, Quick start (with the nav's line and the house-voice essay): DONE, `b9d80ce2c8`.
-- 2, Power user: DONE, `da572caadd`, but its Tip on a Rival, a Patron and a Cold War, a STOP on that row alone, sent
-  11:18 UTC: the effects it names come from the generator's neighbour seam, which no control reaches; a link makes none.
+- 2, Power user: DONE, `da572caadd`; its Tip on a Rival, a Patron and a Cold War (a STOP sent 11:18 UTC) CUT by the
+  chair's ruling of 11:22 UTC, signed, in the last push: one sentence from `handleLink` alone in its place;
+  `handbookClaimsParity`'s three pins and `howToUseLivingWorld`'s one re-aimed to its absence (SIGNED BY THE CHAIR), the
+  new sentence pinned; the six files green.
 - 3, The living world (`howto/LivingWorldTab.jsx` and the section's lead; the nav's line "The premium layer"): LEFT.
   Read first: the whole section stands behind the shut Realm door (its block mark), and 5 (e) hides a section whole
   behind a shut door by the doors' one record; `aboutSplit` pins that every published anchor renders, so the hiding
@@ -199,6 +201,9 @@ THE GUIDE'S SECTIONS, ONE BY ONE:
 - 4, Reference (register row "Every catalog the engine uses is in the"; the "Campaigns" row says what section 2 now
   says; the Realm's map group behind its door; the share entry's sentences NOT TOUCHED): LEFT.
 - 5, Frequently asked questions (the account FAQ's keys, shared with the Account page): LEFT.
+
+THE REGISTER AS IT STANDS: 23 rows, 24 lines (`tests/lint/appVoice.register.json`); the walker's CEILING 23 and
+CEILING_LINES 24. The Guide's rows still in it: "Every catalog the engine uses is in the" (section 4).
 
 FOR THE OWNER'S SIGNING: none.
 
@@ -214,8 +219,8 @@ FOR THE OWNER'S SIGNING: none.
    `LookNotes.jsx` if it holds a copy).
 4. UNIT C, the Guide by sections (PLAIN LAST 1's start file, unit 5 (a) to (f)), with the chair's rows 24 (no control the
    app does not hold; list each cut) and 30 (the machinery's names take "the simulator" or go). SECTION 1 (Quick start)
-   AND SECTION 2 (Power user) ARE BUILT, and unit B's row 21; section 2's Tip on what a Rival, a Patron and a Cold War do WAITS ON THE CHAIR'S
-   WORD (a promise the code does not keep after a link; `handbookClaimsParity` pins it). OWED, in order: SECTION 3, The living world (`howto/LivingWorldTab.jsx`; the nav's
+   AND SECTION 2 (Power user) ARE BUILT, and unit B's row 21, and section 2's Tip cut by the chair's ruling. OWED, in
+   order: SECTION 3, The living world (`howto/LivingWorldTab.jsx`; the nav's
    line "The premium layer"); SECTION 4, Reference (register row "Every catalog the engine uses"; the share entry's
    sentences NOT TOUCHED); SECTION 5, FAQ (the account FAQ's keys, shared with the Account page). Each Guide line the
    register holds leaves as it is rewritten, the ceilings falling by the same. NOT YOURS (the chair, 10:58 UTC): the

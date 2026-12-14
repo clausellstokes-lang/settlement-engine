@@ -103,7 +103,9 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     // The Power User section's slider + neighbour claims (the ones
     // handbookClaimsParity holds to the live engine) stayed on the guide.
     expect(text).toContain('the five sliders compete for institutional probability');
-    expect(text).toContain('cold war seeds clandestine intelligence powers');
+    // The Tip on a Rival, a Patron and a Cold War was cut (the chair, 11:22 UTC, 2026-12-14): what a link makes stands.
+    expect(text).not.toContain('cold war seeds clandestine intelligence powers');
+    expect(text).toContain('gives both npc contacts and conflicts that suit the relationship type');
   });
 });
 
