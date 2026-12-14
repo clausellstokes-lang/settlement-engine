@@ -158,6 +158,39 @@ kind), none cured in this push:
 | `personRenameReachesSentences` | K12, V dp-village-99; K12-S1, the reader's 36 renames | "two people of one base" not found; 44 renames for 36 | the premise re-picked by the file's own rule; the count re-pinned where it is the seat's to sign |
 | `councilSeatsOfTheKind` | D-4 (b), one seat changes | the seated names moved ("Priya Basu" among them) | a name pin of the same seats by id (N-96 (a)) |
 
+## UNIT 3, THE MESOAMERICAN-INSPIRED ROW, ITS FIRST PUSH: THE POOLS AS DATA WITH THEIR GUARD (no birth moves; it wires nothing)
+
+- `src/data/people/nameFormPoolsMesoamerican.js` (new): the Nahua-inspired block's names, drawn only from the entries the
+  peoples' count marks Nahua with no mark of a faith, another age or invention, with NAMES CHECK 2's Nahua entries that stand
+  (`998a946cc7e4`); the day name's thirteen numbers and twenty signs in plain English (both blocks: the Nahua's rare, the
+  Zapotec's everyone's). The Maya are not built. NOTHING READS IT; no import under `src` changes.
+- `tests/generators/people/nameRowsMesoamerican.test.js` (new): THE GUARD, 6 cases: each pool its own kind ("Xochitl" alone
+  both a man's and a woman's, a day sign); no authored name (the second reading's lists written in the test); nothing the record
+  marks stands in a pool; every entry of the second reading never drawn alone; a day name of one to thirteen and the twenty
+  signs; nothing reads the pools.
+- RED FIRST: the guard is new with its data. THREE PLANTS, each red in its own case alone (1 of 6): "Xipe" among the men (a
+  god); "Citlalxochitl" among the women (an authored name); "Owl" among the signs. Taken out, the data file's sha256
+  `fb3bf04805941568` before and after. 6 of 6 on the tree.
+
+| pool | count | shortfall at 70 |
+|---|---|---|
+| Nahua men's names | 67 (the count's 28, the second reading's 39) | 3 |
+| Nahua women's names | 30 (the count's 8, the second reading's 22) | 40 |
+| never drawn alone | 70 (the count's nine rulers, every entry of the second reading) | |
+| day numbers / day signs | 13 / 20 | |
+
+THE DAY SIGNS' GROUND (N-142 point 4 (b), this sitting's own search, web content read as data): the 260-day count pairs a
+number of one to thirteen with twenty signs, Crocodile, Wind, House, Lizard, Serpent, Death, Deer, Rabbit, Water, Dog,
+Monkey, Grass, Reed, Jaguar, Eagle, Vulture, Movement, Flint, Rain, Flower (World History Encyclopedia, "The Aztec Calendar";
+the encyclopaedia's "Tonalpohualli"). One source glosses Grass "Dead Grass" and Movement "Earthquake": the plainer word stands.
+HELD OUT: the count's FAITH (Xolotl, Xipe, Ehecatl, Tlazolteotl, Coatlicue, Itzpapalotl, Xochiquetzal, Metztli); "Quetzal"
+(the Spanish form of "Quetzalli"); the research's four doubtful (Xipe, Metztli, Xiuhcoatl, Yohualli); "Malinalxochitl" (the
+research names her a tale's person, a god's sister: the chair may restore her by N-125 point 4 (a)); "Michin"; every Maya,
+Mixtec, Spanish and plain-English entry (the plain ones the count marks invented).
+FOR THE WIRING, OPEN ON THE RECORD (a STOP for that seat, not this push): the Maya-inspired block's two fifths of the towns
+when the Maya are not built (N-19 point 8 (c) beside N-125 point 1 (d)); the Nahua one name alone where the guard keeps a
+famous whole name and a name under four letters from standing alone (N-19 point 8 (h), N-34 point 3 (d)).
+
 ## SIGNED BY THE SEAT (N-96) (NAME FORMS D 1)
 
 | file | old | new | cause |
@@ -171,11 +204,13 @@ kind), none cured in this push:
 | `nameForms.js` | (none) | "of" read as a place, as the shared reader already reads it | the one reading that changes no other culture's particle; the noble's seat is then no family to the family's reader (named below) |
 | `nameMaker.js` | (none) | "wife of" not built | the maker is handed no husband's card; N-19 point 8 (g) prints it only where he is one |
 | `nameRowsSouthAsian.test.js` | "nothing reads the pools yet" | "the row alone reads the pools" | the row's second push, as the first push's plan named |
+| `nameFormPoolsMesoamerican.js` | (none) | "own" read as the count's Nahua with no mark of a faith, another age or invention | the reading of unit 1 in the same form |
+| `nameFormPoolsMesoamerican.js` | (none) | every entry of the second reading never drawn alone | the same reading as unit 1's; the wiring seat may narrow it on the research's rows |
 
 ## FOR THE ONE WHO MERGES THE LANES (start file B-1's (d), read for this lane), current at this push
 
-- FILES OUTSIDE DOCS: `src/data/people/nameFormPoolsSouthAsian.js` (new, this lane's alone);
-  `tests/generators/people/nameRowsSouthAsian.test.js` (new, this lane's alone).
+- FILES OUTSIDE DOCS: `src/data/people/nameFormPoolsSouthAsian.js` and `src/data/people/nameFormPoolsMesoamerican.js` (new, this lane's alone);
+  `tests/generators/people/nameRowsSouthAsian.test.js` and `tests/generators/people/nameRowsMesoamerican.test.js` (new, this lane's alone).
 - AT THIS TIP NO FILE THE LANES SHARE IS CHANGED: the wiring was taken out (above). WHEN IT IS RESTORED, its hunks, each in the
   Latin-inspired row's form: `nameFormRows.js`: one import line after the Latin import; the block `SOUTH_ASIAN_HIGH` and
   `SOUTH_ASIAN` before "THE ROWS, BY CULTURE"; `south_asian: SOUTH_ASIAN` added to `NAME_FORM_ROWS`. `nameForms.js`: the block
@@ -196,11 +231,12 @@ seat or lane. Scratch is lost: `npm ci`; run tests by name through `sh scripts/g
    (the table above), one commit a kind. The probe: a scratch vitest config (`mergeConfig` of the tree's `vite.config.js` by
    path; `test.dir` the probe's folder; `setupFiles: []`) whose probe imports the tree by a root path and writes
    `nfd1-<culture>-<size>-<i>` births to a file. THE RECORD IS READ BEFORE EACH UNIT (COMMON point 12).
-2. NEXT ON THIS LANE: THE MESOAMERICAN-INSPIRED ROW'S FIRST PUSH ALONE (its lists as data with their guard; no birth moved;
+2. BUILT AND PUSHED (unit 3): THE MESOAMERICAN-INSPIRED ROW'S FIRST PUSH ALONE (its lists as data with their guard; no birth moved;
    nothing reads the file), as N-142 point 4 (b) releases it: the builder authors the lists itself, each row with its plain
    meaning and its ground from its own search in the same sitting, checked against N-20 point 3 (d)'s kinds; a row the search
    does not admit leaves and is listed; N-8 point 4 (e) holds. Read: N-19 point 8 (c) and (e), N-34 point 3 (d), NAME FORMS
    MEASURE 3's Mesoamerican section, NAMES CHECK B's Nahua list (`lane/names-check-b-2026-12-14`), the peoples' count's
-   Mesoamerican rows. The Maya are not built (N-125 point 1 (d)). It wires nothing.
+   Mesoamerican rows. The Maya are not built (N-125 point 1 (d)). It wires nothing. ITS WIRING WAITS FOR THE CHAIR'S WORD,
+   with the two questions unit 3 names open on the record. NOTHING MORE IS THIS LANE'S UNTIL THE CHAIR RULES THE ROWS.
 3. FOR THE CHAIR: the rows of unit 1 to be read and ruled; the named-not-built (the seven royal houses and SA6, ruled in N-142;
    "wife of" and the seat read as no family). NOT THIS LANE'S: every other culture's row.
