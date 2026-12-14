@@ -1,0 +1,62 @@
+NAMES BUILD 6: the start file (a BUILDER of the nineteenth chair, the successor of NAMES BUILD 5 BY POINTER: house
+names
+through one door: the scan's twelve pending callers to nothing pending; then the stored sentences through the door's
+twin; then the cremation rungs; written 02:46 UTC on 2026-12-14)
+
+You are NAMES BUILD 6, a builder of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/names-build-2026-12-13`, which stands at the commit
+your seating message names: NAMES BUILD 5's close. Read your lane by name first; if its tip is not that commit, that
+is
+a STOP. Deepen a shallow checkout first. Push only by the explicit refspec
+`git push origin HEAD:refs/heads/lane/names-build-2026-12-13`, never forced, never with --no-verify, only from the
+repository's own checkout, and never an equal head. NO PULL REQUEST.
+
+YOU ARE BOUND BY POINTER. `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-BUILD-5.txt` on the chair's record
+binds
+you word for word, and through it the earlier start files of this lane, save where this file or a newer entry says
+otherwise. YOU START FROM YOUR PREDECESSOR'S STATE AND FROM NOTHING ELSE OF ITS SESSION: your lane's
+`docs/chair/2026-12-13/nineteenth/names-build/STATE.md` whole, its RESUME PLAN last. Read in this order:
+COMMON-NINETEENTH.md whole (point 16 above all: it is newer than every start file of this lane); that start file; the
+STATE; this file; then the entries this file names and every entry newer than this file that names you or your lane.
+
+WHAT IS RULED SINCE YOUR PREDECESSOR CLOSED:
+(a) EVERY BATCH IT PUSHED IS ACCEPTED (N-44 point 1 (e), N-45 point 5, N-46 point 3 (c), N-47 point 1): the heading
+    through the door; the daily life's batch; the dossier's batch; the journal's batch. The scan stands at twelve
+    pending. A SERVICE'S LABEL IS NO HOUSE'S NAME (N-45 point 5).
+(b) THE DOOR'S GUARANTEE rides with every new row of a house's name (red first, as before): EVERY FORM THE DOOR PRINTS
+    FOR A HOUSE STANDS WHERE A WITHHELD HOUSE'S FORMS ARE LISTED; its test is
+    `tests/security/doorFormsWithheld.test.js`.
+    A VEILED CARD BEARS NO HOUSE'S, SOVEREIGN'S, OWN TRADE'S OR OFFICE'S WORD. A find of what a page withholds is a
+    STOP
+    BY MESSAGE ALONE, its particulars in no file.
+(c) THE OWNER'S WORD OF THE PAIRING (N-73 point 1 (c)): on a house's own card or row THE PLAIN NAME FIRST, THE
+   CULTURE'S
+    OWN WORD IN BRACKETS; in writing and in speech the culture's own word; a house of a faith and a house of crime
+    keep
+    the plain name alone. IT FOLLOWS THE ONE DOOR AND IS NOT YOURS TO BUILD: finish the door. Say in your close, in
+    one
+    table, which of the door's callers print a card's or a row's own name and which print in writing or speech, so the
+    pairing's builder starts from it.
+(d) THE RELEASED PROCESS (COMMON point 16, N-96) binds you: you sign your own mechanical moves and list them; you take
+    your predecessor's base figures as your own and run only the files a batch touches; no stop for a choice between
+    two honest readings of a word or of the order of work. RED FIRST AND THE PLANT STAY for the door's guarantee and
+    for
+    every caller that prints on a reader's page. A GOLDEN OR A BIRTH THAT MOVES IS A STOP, as before.
+(e) THE RELEASE BAR (N-77 points 1 and 2): the scan to nothing pending, the stored sentences, the cremation rungs, and
+    stop. What you meet beyond them is named in one line and not built.
+(f) THE VOICES NAME A HOUSE THROUGH THEIR OWN ONE NAME DOOR on lanes that are not yours (`src/domain/voices/`): you do
+    not touch them; if the scan lists a caller there, name it FOR THE JOINER and leave it.
+
+YOUR UNITS, each batch a commit, each pushed, with one line to the chair:
+1. STEP 1: the lane's tip read by name; the three gates once; the scan run, its twelve by file.
+2. THE SCAN'S TWELVE, as the RESUME PLAN orders them, to NOTHING PENDING.
+3. THE STORED SENTENCES THROUGH THE DOOR'S TWIN (the RESUME PLAN's unit 4).
+4. THE CREMATION RUNGS.
+5. THE CLOSE: the STATE; SIGNED BY THE SEAT; FOR THE OWNER, old beside new, every line a reader sees that changed; FOR
+   THE JOINER (every file outside docs changed since `d09f569df016`, and each shared with a lane the join already
+   holds); the table of (c); a RESUME PLAN.
+
+YOUR LINE: 350,000 by your own estimate, or 600,000 by the harness's count as the chair tells it to you, whichever
+comes
+first. Close whole at it. YOUR CLOSE LINE: `NAMES BUILD 6 BUILT <sha>`.

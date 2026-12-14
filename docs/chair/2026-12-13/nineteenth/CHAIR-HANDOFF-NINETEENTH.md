@@ -8839,3 +8839,89 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     PEOPLE VOICES 2, STAPLE BUILD 13, ENGINE-CURE 20, FIFTH JOIN 4, JOIN CURES 4, PLAIN REST 1, PLAIN MEASURE 3.
     SEATED ONCE THIS ENTRY STANDS: PLAIN BUILD 4 and PLAIN DOSSIER 2: ten of ten. THE NEXT PLACES THAT FREE, in this
     order: JOIN CURES 5 (after merge 16), LOOK FRAME 8, NAMES BUILD 6, RUMORS 1; each is to brief.
+
+- **N-110 THE JOINER CLOSES AND ITS SUCCESSOR IS BRIEFED; THREE STOPS RULED; SIX PROMISES OF THE PRICING PAGE ARE CUT
+  TO THE TRUTH; A WARNING BEFORE A PURGE THAT NEVER ARRIVES; FOUR START FILES (written 03:03 UTC on 2026-12-14).**
+  - 1. TWO SEATS SEATED at 02:43 UTC, as N-109 named: PLAIN BUILD 4, `session_01FbPLbg3dfNCQtXVcfkZG1m`, at
+    `f8ba87cb843408822bcc38aeff83fd97bbe093d5`; PLAIN DOSSIER 2, `session_01FbPLbd3k2hNG6VvignAs4c`, at
+    `55b53530f1c3721b53c4dd9852a099d0299c6289`. Their start files' sums on the record:
+    `30188c92ade3ffa2fece05774b3c20087ca73ce6936f7a96a68b86359679ff6c` and
+    `2c64db6143cf0fd75c58737320bc1d1083e6eaf091e9bd1147ce71ca4ec1884d`.
+  - 2. THE JOIN. FIFTH JOIN 4 CLOSED AT ITS LINE at 02:40 UTC: `MERGED 0d66a34b710461685c9a1481e874a1d380e4a368`. In
+    its sitting: merges 12 (the voices), 11 (the sign-in), 13 (the doors), 14 (the join's third cures), 15 (the
+    economy).
+    - (a) MERGE 16 IS MEASURED, NOT BEGUN: the engine cure's lane at `43fdbb56194d62747fe8f0836352e47b4cf7b3c5`
+      exactly: 57 commits, no conflict, the lock file equal, five files both sides change, named in its STATE.
+    - (b) FIFTH JOIN 5 IS BRIEFED (`prompts/START-FIFTH-JOIN-5.txt`), by pointer, and takes the joiner's place once
+      this entry stands: merge 16 first, then merge 17, the join's fourth cures' lane at its close, then each lane the
+      chair names. Where two lanes meet in one sentence, the plain surface's wording stands and the other side's
+      meaning is kept; where both cannot be kept, a stop.
+  - 3. JOIN CURES 4. The ruled units are BUILT (`eeb8d67679`): five units, no line of the product moved, the gates
+    equal. TWO MEASURES, by message alone, RULED at 02:58 UTC:
+    - (a) `playerFilesAtRest` (f): NO OPEN ROAD AT LAUNCH. The row stays red on purpose, HELD WITH THE REALM'S DOOR.
+    - (b) `publicProseEquality`: THE SHARED PAGE IS RIGHT, and the test's case is no road of the product: the chair
+      read every caller that mounts a dossier in the player view, and each is handed a served record. CURED BY ONE ROW
+      OF THE TEST; no line of the product moves. One thing NAMED, NOT BUILT, by the release bar. Then its close; its
+      lane is merge 17.
+  - 4. THE PEOPLE'S VOICES. PEOPLE VOICES 2's measure of what people like and dislike is pushed (`b07d8dd6`): 46
+    pools, 230 lines; a liking's odds run by temperament from one in four to about two in three; one card in four
+    holds either. ONE STOP, RULED at 02:58 UTC: in a thorp every speaker the plan holds is the seat's head or one
+    right under it, so the bar on them and the quarter cannot both hold there. THE BAR STANDS OVER THE QUARTER IN A
+    THORP: the bar follows the owner's own word, the quarter is the chair's measure. The thorp's row is excused by
+    name; the quarter is held in every tier from the hamlet up; no plan is widened.
+  - 5. THE PLAIN SURFACE.
+    - (a) PLAIN MEASURE 3 CLOSED: `MEASURED a9b79b893b33`. 156 exports made and none failed, 99,071 lines read; 60
+      readers' faces; 145 rendered states. Rows no table held: 17, 6 and 6, given to the builders by lane, by message
+      at 02:58 UTC. NOT REACHED, named and carried: seven states that need the suite's other servers, and the faces at
+      a phone's width.
+    - (b) RULED ON ITS ROWS: the War tab's sentence beside its mark GOES and the mark stands alone, and the Rumors
+      tab's sentence with it, by that tab's own builder so that one lane alone writes the file; this takes the War
+      tab's sentence off the list of optional things. A year is written out. The head writes no short form of a word.
+      The pencil is not read into the name. The players' heads that say what their figures are shares of STAND: an
+      earlier ruling, on the owner's list to strike. The line after a forge about exports is worded as its condition
+      alone, without selling's word.
+    - (c) PLAIN BUILD 4, THE PRICING PAGE'S PROMISES READ AGAINST THE CODE (`efac06cb4`): 27 rows; 18 are true; the
+      closed doors' lines are each marked; SIX ARE NOT KEPT BY THE CODE. RULED at 03:00 UTC: EACH IS CUT TO WHAT THE
+      CODE DOES TODAY, exact where it speaks of money, never vaguer than the code. No code is changed: what money buys
+      and the code under `supabase` are the owner's. ONE LIST FOR THE OWNER, APART, "PROMISES CUT TO THE TRUTH": the
+      old sentence, the new, the code that decides it, and what the code would have to do for the old sentence to
+      stand. He decides each. The six, by label: a brought key; flat prices; a failed task's refund; one credit for
+      one narration; a chair's credits; what stays active when a subscription ends. Three more are named: a price line
+      without its launch mark takes the mark; a tier's reach that waits on a migration not yet applied goes with the
+      owner's checklist; a staff tool is the operator's.
+    - (d) PLAIN REST 1: the account's unit is built (`90cce8e108`: 80 of 102 rows; every consent and money promise
+      read against the code and kept) and the hosted words are LISTED, not built (`a3b673c2d5`,
+      `plain-rest/FOR-THE-OWNER-HOSTED.md`). ITS STOP IS RULED: NOT A STOP OF ITS WORK. Owed by it: for each hosted
+      promise the code does not keep, where and the smallest change; and one table of the app's own sentences that
+      make the same promises. A sentence the app's own code makes false is made true now; one whose truth hangs on the
+      hosted side stands and is listed.
+  - 6. THE HOSTED PROMISES, told to the owner in plain words at 03:01 UTC.
+    - (a) THE CHAIR CONFIRMED THE FIRST IN THE CODE: THE WARNING BEFORE A PURGE IS NEVER DELIVERED, AND THE PURGE
+      RUNS. The mail function takes one template alone from a caller without a session, and the nightly sweep's own
+      head says it is inert until that is finished; the purge is scheduled on its own. Nothing has shipped, so no one
+      was harmed; it does not launch so.
+    - (b) The others: a deletion is cancelled by hand alone; an invite is promised where none is; a reset's hour is
+      worded wrong; two figures are typed by hand.
+    - (c) N-91'S RULE ON THE HOSTED WORDS IS REPLACED, by the chair's judgement, the owner's to strike: THE HOSTED
+      WORDS AND THE WARNING'S CURE ARE WRITTEN INTO THE REPOSITORY'S FILES BY ONE BUILDER ON A LANE OF ITS OWN (HOSTED
+      1, to brief), READ BY THE CHAIR LINE BY LINE, AND DEPLOYED BY THE OWNER'S HANDS ALONE. His part is the deploy,
+      and it goes on his checklist with the migrations. The cure: the warning is taken from the nightly sweep's own
+      secret alone, never from a caller at large, red first. Nothing is deployed by a seat; no hosted database is
+      touched; the `supabase` command is not run.
+  - 7. THE ENGINE'S CURES. ENGINE-CURE 20's base holds. A MEASURE BESIDE ITS SECOND UNIT: after a change of ruling
+    power the stored shares no longer total a hundred (106 after a coup; up to 139 after an election that reshapes the
+    form), and the maker's page and the printed dossier print them so. RULED at 02:58 UTC: first one line, whether a
+    maker reaches it at launch. If only behind the Realm's door: named, not built. If reached: A THIRD UNIT, cured at
+    the source by the rule the players' relabel uses, red first, no print file touched.
+  - 8. FOUR START FILES ON THE RECORD WITH THIS ENTRY: `prompts/START-FIFTH-JOIN-5.txt`; `prompts/START-RUMORS-1.txt`
+    (THE TOWN'S OWN RUMORS, N-108 point 2: a builder on a new lane, the set red first, the words in one sitting, the
+    lifting measured and not built); `prompts/START-LOOK-FRAME-8.txt` (the frame's switch prepared on a branch of its
+    own, with pictures old beside new for the owner's word; nothing of the join's tree switches);
+    `prompts/START-NAMES-BUILD-6.txt` (the scan's twelve to nothing pending, the stored sentences through the door's
+    twin, the cremation rungs).
+  - 9. THE PLACES AND THE METER. CLOSED SINCE N-109: FIFTH JOIN 4, PLAIN MEASURE 3. RUNNING EIGHT: SERVER-VEIL 29,
+    PEOPLE VOICES 2, STAPLE BUILD 13, ENGINE-CURE 20, JOIN CURES 4, PLAIN REST 1, PLAIN BUILD 4, PLAIN DOSSIER 2.
+    SEATED ONCE THIS ENTRY STANDS: FIFTH JOIN 5 and RUMORS 1, as the owner was told at 02:45 UTC: ten of ten. THE NEXT
+    PLACES THAT FREE, in this order: HOSTED 1 (to brief; the owner's fourth part), JOIN CURES 5 (to brief, after merge
+    16), LOOK FRAME 8, NAMES BUILD 6. The week's meter stood at about a third at 02:57 UTC; at this pace the chair's
+    line for seating successors is met at about 10:00 UTC on 2026-12-14.
