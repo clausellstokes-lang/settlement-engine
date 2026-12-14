@@ -94,10 +94,12 @@ describe('THE FRAME\'S SWITCH: a settlement\'s page mounts the frame\'s parts', 
   test('THE OVERLAY\'S ONE CONDITION: a first narration on the maker\'s page stands over the tab\'s content with its progress words', async () => {
     const c = await mount(<OutputContainer settlement={town} readOnly saveId={SAVE} suppressNarrativeCta />);
     await waitFor(() => expect(c.querySelector('[role="tabpanel"]')).not.toBeNull());
+    // anchored: the same content is asserted to hold these words three lines below, once a narration starts
     expect(contentOf(c).textContent).not.toContain(PROGRESS);
     act(() => { useStore.setState({ aiLoading: true, aiRegenerating: false, aiProgress: PROGRESS }); });
     const content = contentOf(c);
     expect(content.textContent).toContain(PROGRESS);
+    // anchored: the words are asserted in the content just above, so their absence is the tab panel's own
     expect(c.querySelector('[role="tabpanel"]').textContent).not.toContain(PROGRESS);
   }, 120000);
 
@@ -105,9 +107,10 @@ describe('THE FRAME\'S SWITCH: a settlement\'s page mounts the frame\'s parts', 
     test(`A READER'S PAGE draws no overlay from the store's narration: ${face}`, async () => {
       act(() => { useStore.setState({ aiLoading: true, aiRegenerating: true, aiProgress: PROGRESS }); });
       const c = await visitorPage(shareDm);
-      expect(c.textContent).not.toContain(PROGRESS);
-      expect(c.textContent).not.toContain('Regenerating…');
-      expect(c.textContent).not.toContain('Weaving…');
+      expect(c.querySelector('.lk-dr-frame [role="tabpanel"]').textContent.length, 'the reader\'s page drew its tab').toBeGreaterThan(0);
+      expect(c.textContent).not.toContain(PROGRESS); // anchored: the reader's page is asserted to have drawn its tab just above
+      expect(c.textContent).not.toContain('Regenerating…'); // anchored: the reader's page is asserted to have drawn its tab above
+      expect(c.textContent).not.toContain('Weaving…'); // anchored: the reader's page is asserted to have drawn its tab above
     }, 120000);
   }
 });
