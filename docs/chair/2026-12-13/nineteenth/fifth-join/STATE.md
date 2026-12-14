@@ -21,6 +21,8 @@ errors and 40 warnings, each exit 0 and equal to FIFTH JOIN 2's. Sent to the cha
 |---|---|---|---|---|---|---|
 | 8 | JOIN CURES 1's, `lane/join-cures-2026-12-13` (BUILT 20:02 UTC, N-78 point 3) | `4b18dda21e6e8ce6e3bfe162cc8056c52ce70031` (read by name at 20:31 UTC: equal) | `2c7db3c30fd17ff3188a27d3f8b5f19f2b2e3fd2` | NONE; the tree equals git's own merge of the two parents (`git merge-tree`); the lock file unchanged. Its FOR THE JOINER rows all stand on the merged tree: no side of a later lane overwrote them | 19 files by name, 20:32 to 20:35 UTC: the 7 test files the merge changes, the units' named neighbours (`supplyTownInputs`, `supplyLaws`, `supplyAtSeam`, `magicRelianceSource`, `bar5MagicReliance`, `magicAbsentReliance`), `tests/architecture/` `factHomesLazy` and `engineCoreLazyEdge`, the four walkers its units bear on: 15 green, 4 red (632 of 639 tests green, 2 skipped); below | at the push |
 
+| 10 | JOIN CURES 2's, `lane/join-cures-2-2026-12-13` (N-96 points 3 and 4) | `02eb03e6b021d1d83eaec3ca7cc689f7c544ae7a` (read by name at 23:51 UTC: equal) | `3ea9737dd2` | NONE; the tree equals git's own merge; the lock file unchanged. Made before merge 9, the cheaper first (N-96 point 4) | 18 files by name, 23:52 to 00:07 UTC: the 11 test files the merge changes and the seven walkers its registers feed: 16 green, 2 red (322 of 324 tests green). GREEN NOW, each red in the runs: the anchors' walker (29), the manifest (11), `poolDominance`, `noLegacyFactionReaders` (both arms), `presumedThings`, `economyReadModelCoverage`, `ruinFilterRoster`, `samenessCensus`, the park-debt arm. Red, as classed: `factLayers` (`ConfigurationPanel.jsx` alone, the look's held row; `PowerRegister.jsx` gone), the lighting census (4,248, held) | at the push |
+
 ### Merge 8: the four red files, classed by the tables (nothing measured again)
 
 | file | the failing case | class |
@@ -161,7 +163,7 @@ again; the budgets stay red as at the base, for the one signing.
 2. MADE: merge 8 (JOIN CURES 1's lane), pushed `739d33936a` at 20:39 UTC; JOIN CURES 2 is cut there (N-85, N-87).
 3. MADE: THE ONE SET OF RUNS, every directory FIFTH JOIN 2's plan lists and `tests/architecture/`, the table above.
    Nothing recorded again; nothing cured.
-4. NEXT, NAMED TO THE JOINER BY SHA (read on the record at `707119f5e4` at 23:50 UTC): MERGE 9,
+4. MERGE 10 MADE (above). NEXT, NAMED TO THE JOINER BY SHA (read on the record at `707119f5e4` at 23:50 UTC): MERGE 9,
    `lane/tabs-build-2026-12-13` at `24ade437cb5b8ae2c0528929d21be0539f32df2a`, and MERGE 10,
    `lane/join-cures-2-2026-12-13` at `02eb03e6b021d1d83eaec3ca7cc689f7c544ae7a`, in the order the joiner finds cheaper
    (N-96 point 4; A TAB'S SWITCH STAYS HELD); MERGE 11, `lane/site-page-signin-2026-12-08` at
