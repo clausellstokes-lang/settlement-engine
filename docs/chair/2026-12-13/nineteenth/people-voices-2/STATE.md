@@ -416,15 +416,46 @@ written. Through the converter (only that line of `saidLines.js` moved) and the 
 retired). RUN BY NAME: `data/voicesLines`, `domain/voices/voicesPlaceGrounds`, `lint/stablePickIds.walker`,
 `lint/styleLaw.walker`, `lint/presumptionClasses.walker`: 5 of 5 files, 96 of 96.
 
+## UNIT 2: ONE LINE OF PEOPLE VOICES 1's AND ITS CLASS (04:48 UTC)
+
+- `SAID.person.standing-high.3`, cautious: "A strong {power} draws envy as well as respect." (printed "A strong the Town
+  Council ...") becomes "Strength like that of {power} draws envy as well as respect.". A READING TAKEN (N-96 (b)): the
+  chair's "Strength like {power}'s ..." puts a possessive after a power's name, and some powers' names are plural ("the
+  Crown Creditors", "the Neutrals", "Monster Hunters"), which would print "Creditors's"; "like that of" carries no
+  possessive and agrees with any name.
+- THE SCAN, ONCE, over every table the converter reads (`P1-person-lines.tsv`, `P2-place-lines.tsv`,
+  `P2-hearth-lines.tsv`, and RUMORS 1's `R2-whisper-lines.tsv`): every word standing before a slot a power's, a house's or
+  a person's name fills (`{power}`, `{seat}`, `{ruler}`, `{other}`, `{partner}`; no `{house}` slot stands in them). FOUND:
+  TWO. (1) The line above, re-worded. (2) RUMORS 1's `SAID.person.whisper-debt-dodged.1`, welcoming, "Poor {other} owes
+  half the town, they say; I hope it comes right.": an adjective before a person's name, which prints no article twice
+  (a person's name from the door carries none): it STANDS, not this seat's to change (the seating message, point 5), and
+  is said to the chair in one line.
+- THE GUARD (`tests/data/voicesLines.test.js`, one arm, "prints no article twice"): over every line a person says of
+  their own card (the converter's 520 rows and the power's face's 5): no article directly before a name slot; no article
+  and one word before one; no adjective of a short list before a slot a power's or a house's name fills (those names
+  carry their own article). A READING TAKEN (N-96 (b)): the adjective's arm holds the slots whose names carry an article,
+  so that the whisper's "Poor {other}", which prints right, is not held red. RED before the re-wording: 1 found
+  (`SAID.person.standing-high.3 cautious`); GREEN after: 0.
+- Through the converter (that one line of `saidLines.js` moved) and the door (`1 re-worded`). RUN BY NAME:
+  `data/voicesLines` 15 of 15; `lint/stablePickIds.walker`, `lint/styleLaw.walker`, `lint/presumptionClasses.walker`,
+  `domain/voices/voicePlan`: green but the base's one red (`voicePlan.test.js` dp-metropolis-10's liar, red at
+  `c648ca694` and at `16922e6e1` alike, as PEOPLE VOICES 2's STATE classes it).
+
+## SIGNED BY THE SEAT (N-96), PEOPLE VOICES 3
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/lint/stablePickIds.baseline.json` | 2 digests | 2 digests re-worded in place by the door | units 1 and 2's two re-worded lines; no id added or retired |
+| `P2-place-lines.tsv` (unit 1) | the chair's wording | taken as given | |
+| `P1-person-lines.tsv` (unit 2) | the chair's "Strength like {power}'s ..." | "Strength like that of {power} ..." | a plural power's name would print "Creditors's" (N-96 (b)) |
+| `tests/data/voicesLines.test.js` (unit 2's arm) | the brief's class: no article, no adjective | the adjective's arm on the slots whose names carry an article | the whisper's "Poor {other}" prints right (N-96 (b)) |
+
 ## RESUME PLAN (PEOPLE VOICES 3)
 
 A successor (on any account) starts from this file alone. Read COMMON-NINETEENTH whole, the start file named above, and
 the chair's entries on the record newer than N-113 that name this seat or lane. Units in order, each pushed alone:
 - U1 BUILT (above).
-- U2: re-word `SAID.person.standing-high.3` cautious ("A strong {power} draws envy as well as respect." becomes
-  "Strength like {power}'s draws envy as well as respect.") in `docs/chair/2026-12-13/nineteenth/people-voices/
-  P1-person-lines.tsv`; the guard arm in `tests/data/voicesLines.test.js` over the four tables the converter reads
-  (the whisper's included), red before the re-wording and green after.
+- U2 BUILT (above).
 - U3: the two named hearth pools and the plan's change (start file, UNIT 3), red first with one plant.
 - U4: three anchors in `tests/domain/voices/voicesBonds.test.js` (start file, UNIT 4).
 - U5: the sameness table, turned (PEOPLE VOICES 2's RESUME PLAN, U9), a measure only.

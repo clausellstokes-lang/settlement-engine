@@ -3782,7 +3782,7 @@ export const SAID_LINES = deepFreeze({
       versions: {
         welcoming: { text: '{power} looks after this place, and people know it.' },
         transactional: { text: 'Not much happens here without {power} having a say.' },
-        cautious: { text: 'A strong {power} draws envy as well as respect.' },
+        cautious: { text: 'Strength like that of {power} draws envy as well as respect.' },
         dismissive: { text: 'We\'re strong. Ask anyone.' },
       } },
     { id: 'SAID.person.standing-high.4', speaker: ['own-person'], slots: ['power'],

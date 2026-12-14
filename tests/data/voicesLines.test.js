@@ -119,6 +119,20 @@ describe('the said lines (the first load, 197 lines, and the second writers\' 65
     expect(v.transactional.cardNot, 'T names no delivery: "Without {good}, the work is worse and sells for less."').toBeUndefined();
   });
 
+  // PEOPLE VOICES 3, unit 2: a name slot prints the name the door gives, and a power's or a house's name carries its own
+  // article ("the Town Council"), so no article stands before a name slot, nor an article and one word ("A strong {power}"
+  // printed "A strong the Town Council"), nor an adjective before a slot that a power's or a house's name fills. Held over
+  // every line a person says of their own card (the converter's tables, the whisper's among them, and the power's face).
+  it('prints no article twice: nothing of an article\'s or an adjective\'s stands before a name slot (the converter\'s tables)', () => {
+    const NAME = '\\{(?:power|seat|house|ruler|other|partner)\\}';
+    const ARTICLE_BEFORE = new RegExp(`\\b(?:a|an|the)\\s+(?:[\\w'-]+\\s+)?${NAME}`, 'i');
+    const ADJECTIVE_BEFORE_ARTICLED = /\b(?:strong|great|mighty|proud|rich|poor|old|young|good|dear|little|small|big|new)\s+\{(?:power|seat|house)\}/i;
+    const own = said.filter(({ row }) => row.speaker.length === 1 && row.speaker[0] === 'own-person');
+    expect(own.length).toBeGreaterThan(0);
+    const found = own.flatMap(({ row }) => TEMPERS.filter((t) => ARTICLE_BEFORE.test(row.versions[t].text) || ADJECTIVE_BEFORE_ARTICLED.test(row.versions[t].text)).map((t) => `${row.id} ${t}`));
+    expect(found).toEqual([]);
+  });
+
   it('reads the writer\'s needs cell: a word, its gloss, and the tempers that need it', () => {
     expect(needsTermsOf('clerks (a hall with a staff) (W); candles (T)')).toEqual([
       { word: 'clerks', tempers: ['welcoming'] }, { word: 'candles', tempers: ['transactional'] },
