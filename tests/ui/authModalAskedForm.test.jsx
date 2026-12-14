@@ -69,8 +69,9 @@ describe('SIGNIN 15 P7 G14: the form asked for, held beside the open flag', () =
   test('(d) nothing is stored: the persist\'s allowlist carries neither the open flag nor the form', () => {
     useStore.getState().setAuthModalOpen(true, 'signup');
     const persisted = partializeStoreState(useStore.getState());
-    expect(Object.keys(persisted)).not.toContain('authModalForm');
-    expect(Object.keys(persisted)).not.toContain('authModalOpen');
-    expect(JSON.stringify(persisted)).not.toContain('signup');
+    expect(Object.keys(persisted).length, 'anti-vacuity: the allowlist carries keys').toBeGreaterThan(0);
+    expect(Object.keys(persisted)).not.toContain('authModalForm'); // anchored: the line above proves the subject is there to be searched
+    expect(Object.keys(persisted)).not.toContain('authModalOpen'); // anchored: the keys are asserted present two lines above
+    expect(JSON.stringify(persisted)).not.toContain('signup'); // anchored: the keys are asserted present three lines above
   });
 });

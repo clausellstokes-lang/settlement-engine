@@ -28,6 +28,13 @@ import { ensureRegionalGraph } from '../../src/domain/region/index.js';
 
 const SIZES = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const RUNS = Object.freeze([['city', 'veil-cure-2-run-city'], ['metropolis', 'veil-cure-2-run-metropolis']]);
+/**
+ * THE NEXT SEEDS (JOIN CURES 4, 2026-12-14, the chair's word: THE FLOOR STAYS TEN). The trunk's engine step moved the births
+ * and the set's naming ties fell from ten to nine. The set gains the next seed, in the file's own order (the sizes in order,
+ * plain then criminal, each seed's second round `-2`), whose owner's ties name a withheld title that is served: the
+ * hamlet's criminal second (one tie; the five before it name none). Every seed above stays; no assertion and no floor moved.
+ */
+const MORE = Object.freeze([['hamlet', 80, 'veil-cure-2-hamlet-crim-2']]);
 const TEXT_KEYS = Object.freeze(['description', 'tension']);
 const NOW = '2026-01-01T00:00:00.000Z';
 const json = (v) => JSON.parse(JSON.stringify(v));
@@ -131,6 +138,9 @@ beforeAll(async () => {
       owners.push({ seed, owner: json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, ...(dial ? { priorityCriminal: dial } : {}) }), null, { seed, customContent: {} })) });
     }
   }
+  for (const [settType, dial, seed] of MORE) {
+    owners.push({ seed, owner: json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, ...(dial ? { priorityCriminal: dial } : {}) }), null, { seed, customContent: {} })) });
+  }
   for (const [settType, seed] of RUNS) {
     const born = json(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType, priorityCriminal: 80, selectedStressesRandom: false, selectedStresses: ['infiltrated'] }), null, { seed, customContent: {} }));
     const { owner, applied } = runForward(born);
@@ -147,7 +157,7 @@ beforeAll(async () => {
 
 describe('a tie\'s text on the players\' record at rest names no role or title the record withholds from its own people', () => {
   it('GUARANTEE: no served tie\'s description or tension names a withheld title of its own end, in any letter case', () => {
-    expect(RECORDS.length).toBe((SIZES.length * 2 + RUNS.length) * 2);
+    expect(RECORDS.length).toBe((SIZES.length * 2 + MORE.length + RUNS.length) * 2);
     expect(RECORDS.flatMap((r) => faultsOf(r.label, r.owner, r.players))).toEqual([]);
   });
 

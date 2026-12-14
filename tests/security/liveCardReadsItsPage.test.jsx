@@ -246,8 +246,8 @@ describe("a whereabouts place: no roster on a reader's page; a raw id never prin
       act(() => { useStore.setState({ ...STORE_EMPTY, savedSettlements: roster }); });
       const text = card(true);
       expect(text).toContain('Held in another settlement.');
-      expect(text).not.toContain('Dulwich');
-      expect(text).not.toContain(PLACE);
+      expect(text).not.toContain('Dulwich'); // anchored: the line above proves text holds the card's place line
+      expect(text).not.toContain(PLACE); // anchored: the card's place line is asserted two lines above
     }
   });
   test("on the owner's own page the roster names the place, and with no name the place reads \"another settlement\"", () => {
@@ -256,6 +256,6 @@ describe("a whereabouts place: no roster on a reader's page; a raw id never prin
     act(() => { useStore.setState({ ...STORE_EMPTY, savedSettlements: [] }); });
     const text = card(false);
     expect(text).toContain('Held in another settlement.');
-    expect(text).not.toContain(PLACE);
+    expect(text).not.toContain(PLACE); // anchored: the line above proves the subject is there to be searched
   });
 });

@@ -38,7 +38,7 @@ describe('the simulation rail handed a page\'s record draws from that record and
   test('handed the page\'s record: what prints in every state of the store is what an empty store prints', () => {
     const empty = shown(<PipelineRail compact={false} settlement={page} />, {});
     expect(empty.length, 'anti-vacuity: the rail prints the page\'s own spine').toBeGreaterThan(0);
-    expect(empty).not.toContain(VIEWER_STEP);
+    expect(empty).not.toContain(VIEWER_STEP); // anchored: the line above proves the subject is there to be searched
     for (const [state, store] of [['a pipeline history', { pipelineHistory: HISTORY }], ['a pipeline history and another town', { pipelineHistory: HISTORY, settlement: other }]]) {
       expect(shown(<PipelineRail compact={false} settlement={page} />, store), state).toBe(empty);
     }
