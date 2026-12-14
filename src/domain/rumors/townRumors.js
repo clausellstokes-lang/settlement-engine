@@ -47,8 +47,14 @@ export const RUMOR_KINDS = Object.freeze(['true', 'half', 'false']);
 export const FALSE_MATTERS = Object.freeze(['short-weight', 'debt-dodged', 'night-goods', 'favour-bought', 'sweetheart']);
 /** The matters that are of violence: never the matter of a rumor that accuses one the record does not. */
 export const VIOLENT_MATTERS = Object.freeze(['crime.killing']);
-/** The sources, in the order a place tries them. */
+/** The sources. */
 export const RUMOR_SOURCES = Object.freeze(['secret', 'crime', 'trouble', 'cold-tie', 'cold-power', 'debt', 'want']);
+/**
+ * THE CUT LEADS WITH WHAT FEW TOWNS HOLD (N-112 point 1 (e)): a place of the set
+ * tries these sources first, in a keyed order; then a cold tie and a want; a secret of the everyday kind last.
+ */
+export const RARE_SOURCES = Object.freeze(['trouble', 'cold-power', 'crime', 'debt']);
+const SOURCE_TIERS = Object.freeze([RARE_SOURCES, Object.freeze(['cold-tie', 'want']), Object.freeze(['secret'])]);
 /** The families of house where talk is heard (a workshop, a pit or a show is often named for its trade's person). */
 const PLACE_FAMILIES = Object.freeze(['inn', 'market', 'temple', 'water', 'grain', 'watch', 'care', 'learning']);
 /** A catalogue id the set never draws from. */
@@ -251,6 +257,14 @@ function mattersOf(facts) {
 }
 
 /**
+ * Every matter the record holds, by source (the set's own reading; a test reads it to hold the cut's order).
+ * @param {Record<string, any>} s @returns {Record<string, Array<{ key: string }>>}
+ */
+export function rumorMattersOf(s) {
+  return mattersOf(rumorFactsOf(s));
+}
+
+/**
  * THE TOWN'S ONE SET OF RUMORS.
  * @param {Record<string, any> | null | undefined} settlement @returns {ReadonlyArray<Rumor>}
  */
@@ -286,7 +300,7 @@ function composeRumors(s) {
       falseAt += 1;
       return { source: 'false', matter, target, wrongIs: null, card: { kind: 'person', id: target } };
     }
-    const order = [...RUMOR_SOURCES].sort((a, b) => drawOf(`${key}::rumors.source::${i}::${a}`) - drawOf(`${key}::rumors.source::${i}::${b}`));
+    const order = SOURCE_TIERS.flatMap((tier) => [...tier].sort((a, b) => drawOf(`${key}::rumors.source::${i}::${a}`) - drawOf(`${key}::rumors.source::${i}::${b}`)));
     for (const src of order) {
       if ((bySource[src] || 0) >= cap) continue;
       const m = matters[src].find((x) => !used.has(x.key) && (kind === 'true' || x.half));

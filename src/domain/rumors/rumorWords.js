@@ -28,6 +28,15 @@ const str = (v) => (typeof v === 'string' ? v.trim() : '');
 const drawOf = (key) => mix32(fnv1a32(key)) / 4294967296;
 /** @param {string} t @returns {string} */
 const capital = (t) => (t ? `${t.charAt(0).toUpperCase()}${t.slice(1)}` : t);
+/**
+ * A line with its slots filled, its first letter raised; empty where a slot has no value.
+ * @param {string} text @param {Record<string, string>} values @returns {string}
+ */
+const put = (text, values) => {
+  let missing = false;
+  const out = text.replace(/\{([^}]*)\}/g, (_, k) => { const v = values[k] || ''; if (!v) missing = true; return v; });
+  return missing ? '' : capital(out);
+};
 /** @param {string} pool @returns {string} the one line of a label pool */
 const label = (pool) => str(RUMOR_LINES[pool]?.[0]?.text);
 
@@ -50,19 +59,32 @@ export function townRumorWordsOf(settlement) {
   if (!settlement || typeof settlement !== 'object') return Object.freeze([]);
   const held = MEMO.get(settlement);
   if (held) return held;
-  const out = Object.freeze(townRumorsOf(settlement).map((r) => tell(settlement, /** @type {any} */ (r))).filter((w) => w !== null));
+  /** @type {Set<string>} WITHIN ONE TOWN NO SENTENCE PRINTS TWICE (N-112 point 1) */
+  const said = new Set();
+  const out = Object.freeze(townRumorsOf(settlement).map((r) => tell(settlement, /** @type {any} */ (r), said)).filter((w) => w !== null));
   MEMO.set(settlement, /** @type {ReadonlyArray<RumorWords>} */ (out));
   return /** @type {ReadonlyArray<RumorWords>} */ (out);
 }
 
 /**
- * @param {Record<string, any>} s @param {Record<string, any>} r @returns {RumorWords | null}
+ * @param {Record<string, any>} s @param {Record<string, any>} r @param {Set<string>} said the town's sentences so far
+ * @returns {RumorWords | null}
  */
-function tell(s, r) {
+function tell(s, r, said) {
   const facts = rumorFactsOf(s);
   const pick = (/** @type {string} */ pool, /** @type {string} */ what) => {
     const lines = RUMOR_LINES[pool] || [];
     return lines.length ? lines[Math.floor(drawOf(`${facts.key}::rumors.${what}::${r.id}`) * lines.length)].text : '';
+  };
+  /** a line of the pool, from its keyed place on, whose words the town has not yet said @returns {string} */
+  const fresh = (/** @type {string} */ pool, /** @type {string} */ what, /** @type {Record<string, string>} */ values) => {
+    const lines = RUMOR_LINES[pool] || [];
+    const at = Math.floor(drawOf(`${facts.key}::rumors.${what}::${r.id}`) * lines.length);
+    for (let k = 0; k < lines.length; k += 1) {
+      const text = put(lines[(at + k) % lines.length].text, values);
+      if (text && !said.has(text)) { said.add(text); return text; }
+    }
+    return '';
   };
   const person = (/** @type {unknown} */ id) => spokenNameOf(facts.people.get(str(id)));
   const power = (/** @type {unknown} */ name) => powerNameWithArticle(str(name), false);
@@ -77,23 +99,20 @@ function tell(s, r) {
     trouble: label(`noun.trouble.${str(r.trouble)}`), crime: crime ? label(`noun.crime.${crime}`) : '', good,
     house: r.house ? institutionSentenceNoun(str(houseOf(r.house)?.name) || str(r.house)) : '',
     wrongHouse: r.wrongHouse ? institutionSentenceNoun(str(r.wrongHouse)) : '',
+    // the place by its kind: where the rumor is heard, else the town by its name
+    where: r.place && str(r.place.name) ? `the ${institutionSentenceNoun(str(r.place.name))}` : str(s.name),
   };
   // THE TELLING: a half right rumor of a person speaks of the wrong one in the true pool's words
-  const said = { ...fill, ...(r.kind === 'half' && matter === 'secret' ? { person: fill.wrong } : {}),
+  const told = { ...fill, ...(r.kind === 'half' && matter === 'secret' ? { person: fill.wrong } : {}),
     ...(r.kind === 'half' && matter === 'cold-tie' ? { other: fill.wrong } : {}),
     ...(r.kind === 'half' && crime ? { house: fill.wrongHouse } : {}) };
   const pool = r.kind === 'false' ? `false.${matter}` : r.kind === 'half' && crime ? 'half.crime' : `true.${matter}`;
-  const put = (/** @type {string} */ text, /** @type {Record<string, string>} */ values) => {
-    let missing = false;
-    const out = text.replace(/\{([^}]*)\}/g, (_, k) => { const v = values[k] || ''; if (!v) missing = true; return v; });
-    return missing ? '' : capital(out);
-  };
-  const telling = put(pick(pool, 'line'), said);
+  const telling = fresh(pool, 'line', told);
   if (!telling) return null;
   // WHERE IT IS HEARD
   const place = r.place && str(r.place.name) ? r.place : null;
   const tellers = place ? `teller.${str(place.family)}` : 'teller.none';
-  const heard = put(pick(place ? 'heard' : 'heard.none', 'heard'), { place: place ? institutionSentenceNoun(str(place.name)) : '', teller: pick(tellers, 'teller') });
+  const heard = fresh(place ? 'heard' : 'heard.none', 'heard', { place: place ? institutionSentenceNoun(str(place.name)) : '', teller: pick(tellers, 'teller') });
   // THE MAKER'S FOLD
   const soPool = r.kind === 'false' ? `so.false.${r.so === 'something' ? 'something' : 'nothing'}` : `so.${r.kind}.${crime ? 'crime' : matter}`;
   const so = put(label(soPool), fill);

@@ -10,7 +10,7 @@
  * here by their catalogue ids alone.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { townRumorsOf, deadWrongDrawOf, rumorAdmitted, rumorFactsOf, FALSE_MATTERS } from '../../../src/domain/rumors/townRumors.js';
+import { townRumorsOf, deadWrongDrawOf, rumorAdmitted, rumorFactsOf, rumorMattersOf, FALSE_MATTERS, RARE_SOURCES } from '../../../src/domain/rumors/townRumors.js';
 import { RUMORS_TUNING } from '../../../src/domain/rumors/rumorsTuning.js';
 import { secretIsPast } from '../../../src/domain/voices/roots.js';
 import { CRIMINAL_KINDS } from '../../../src/domain/voices/houseFamily.js';
@@ -163,6 +163,25 @@ describe('the town\'s own rumors: the set', () => {
         expect(r.so, `${seed} ${r.id}`).toBe(npc.secret || debtor ? 'something' : 'nothing');
       }
     }
+  });
+
+  it('a town\'s rumors lead with what few towns hold (N-112 point 1 (e)): no true rumor of a secret while a rare source stands unused', () => {
+    let secrets = 0;
+    for (const { seed, tier, s } of born) {
+      const matters = rumorMattersOf(s);
+      const count = RUMORS_TUNING.countByTier[/** @type {keyof typeof RUMORS_TUNING.countByTier} */ (tier)];
+      const cap = Math.max(1, Math.ceil(count * RUMORS_TUNING.sourceShare));
+      const set = townRumorsOf(s);
+      set.forEach((r, i) => {
+        if (r.kind !== 'true' || r.source !== 'secret') return;
+        secrets += 1;
+        for (const src of RARE_SOURCES) {
+          const before = set.slice(0, i).filter((x) => x.source === src).length;
+          expect(before, `${seed} ${r.id}: ${src}`).toBeGreaterThanOrEqual(Math.min(matters[src].length, cap));
+        }
+      });
+    }
+    expect(secrets).toBeGreaterThan(0);
   });
 
   it('nothing is written to the record', () => {

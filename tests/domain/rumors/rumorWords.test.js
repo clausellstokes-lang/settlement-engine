@@ -12,6 +12,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { townRumorWordsOf } from '../../../src/domain/rumors/rumorWords.js';
 import { townRumorsOf } from '../../../src/domain/rumors/townRumors.js';
 import { RUMOR_LINES } from '../../../src/data/rumors/rumorLines.js';
+import { institutionSentenceNoun } from '../../../src/domain/display/institutionSentenceNoun.js';
+import { powerNameWithArticle } from '../../../src/domain/display/powerSentenceName.js';
 
 const TIERS = Object.freeze(['hamlet', 'village', 'town', 'city', 'metropolis']);
 /** @type {Array<{ seed: string, s: Record<string, any> }>} */ const born = [];
@@ -68,6 +70,27 @@ describe('the town\'s own rumors, in words', () => {
       }
     }
     expect(seen).toBeGreaterThan(0);
+  });
+
+  it('within one town no telling and no hearing prints twice (N-112 point 1)', () => {
+    for (const { seed, s } of born) {
+      const words = townRumorWordsOf(s);
+      for (const field of /** @type {const} */ (['telling', 'heard'])) {
+        const seen = words.map((w) => w[field]);
+        expect(new Set(seen).size, `${seed} ${field}: ${seen.join(' | ')}`).toBe(seen.length);
+      }
+    }
+  });
+
+  it('every telling names what is the town\'s own: a person, a power, a house, a good or the town (N-112 point 1 (c))', () => {
+    for (const { seed, s } of born) {
+      const own = [s.name, ...s.npcs.map((/** @type {any} */ n) => n.name), ...s.powerStructure.factions.flatMap((/** @type {any} */ f) => [f.faction, powerNameWithArticle(f.faction, false)]),
+        ...s.institutions.map((/** @type {any} */ i) => institutionSentenceNoun(i.name)), ...(s.economicState?.factionWants || [])]
+        .filter((/** @type {unknown} */ x) => typeof x === 'string' && x.length > 2).map((/** @type {string} */ x) => x.toLowerCase());
+      for (const w of townRumorWordsOf(s)) {
+        expect(own.some((x) => w.telling.toLowerCase().includes(x)), `${seed} ${w.id}: ${w.telling}`).toBe(true);
+      }
+    }
   });
 
   it('every rumor pool holds five lines at the least', () => {

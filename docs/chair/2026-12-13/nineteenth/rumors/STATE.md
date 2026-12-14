@@ -92,7 +92,7 @@ READINGS TAKEN (N-96 (b)), each the cheaper honest one:
   `dossierWordsHold`) BUT ONE, which is mine and a kept stop: THE DEVICE CEILING, below. The style walker shows no count of
   mine; my lines were reworded until `presumedThings` ARM 1 named none of them, and until no sentence repeats on a tab.
 
-THE KEPT STOP, SENT TO THE CHAIR BY MESSAGE: `tests/design/dossierDeviceCeilings.test.jsx` (the dossier's devices only
+THE KEPT STOP, SENT TO THE CHAIR BY MESSAGE AT 03:49 UTC (awaiting its ruling): `tests/design/dossierDeviceCeilings.test.jsx` (the dossier's devices only
 ever fall) rises on the maker's Rumors tab: look-city / owner / rumors: boxes 1 to 16, sizes 2 to 3, new sizes under 12px
 10; look-thorp / owner / rumors: boxes 1 to 2, sizes 2 to 3, new sizes under 12px 10. The cause: the ruled cards, drawn
 as the tab's own card is (a box and a fold each). The readers' faces fall (players stamped at rest / rumors: boxes 1 to 0,
@@ -104,6 +104,21 @@ OLD BESIDE NEW, every visible line changed (the owner's to strike):
 - Added, the maker's face alone: the heading "Rumors in <name>"; each card's telling, where it is heard, the fold
   "DM truth" (as the tab's card has it), the kind ("True", "Half right", "False"), what is so, "<tab>: <name>". Every line
   is in the table; FOUR SAMPLE TOWNS follow at the close in `RUMORS.md`.
+
+## N-112 POINT 1, BUILT (the chair's message of 03:35 UTC; the owner's word on repetition)
+
+- THE CUT LEADS WITH WHAT FEW TOWNS HOLD: a place of the set tries, in a keyed order, a trouble and the power that gains
+  by it, a cold power, a house of crime, a debt (`townRumors.js :: RARE_SOURCES`); then a cold tie and a want; a secret
+  last. Each source keeps its share's cap, and the mix of the three kinds stands as ruled. So where the set is cut to
+  its count the rare matters come first, and two towns of one size draw different sources in different orders.
+- EVERY TELLING NAMES WHAT IS THE TOWN'S OWN: the 35 tellings of a house of crime, which named nothing, now name the
+  place by its kind (`{where}`: the house where the rumor is heard, else the town by its name); every other pool
+  already names a person, a power, a good or a house.
+- WITHIN ONE TOWN NO TELLING AND NO HEARING PRINTS TWICE: a line already said in the town is passed for the pool's next.
+  No repeat across towns is a defect, and nothing is built to avoid one.
+- RED FIRST: two tests (`townRumors.test.js`, the cut's order; `rumorWords.test.js`, the town's own names) red before the
+  change, green after; one plant (the old keyed order of sources) reds the first, taken out, the sha256 equal. The test
+  of no repeat was green at the base's births and holds the guarantee now built.
 
 ## FOR THE OWNER'S SIGNING
 
