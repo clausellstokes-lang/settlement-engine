@@ -577,7 +577,10 @@ describe('ruin-filter roster ratchet (structural-prevention Pattern 2)', () => {
     // JOIN CURES 2 (2026-12-13, the nineteenth chair's N-96 (c), SIGNED): 120 -> 121, src/domain/supply/supplyTownInputs.js (the
     // supply account's adapter, through the trunk at the fifth join), EXEMPT above (birth seam only). Read from this arm's own
     // failure at the join's tip ("expected 121 to be 120").
-    expect(readers.length).toBe(121);
+    // PEOPLE VOICES 5, unit 4 (2026-12-14, N-96 (a), SIGNED BY THE SEAT): 121 -> 122, src/domain/rumors/townRumors.js (the town's
+    // rumors, joined at merge 21), COMPLIANT (liveInstitutions for every house a rumor names; its limits read the whole roster);
+    // src/domain/rumors/rumorWords.js no longer reads the raw roster. Read from this arm's own failure ("expected 122 to be 121").
+    expect(readers.length).toBe(122);
   });
 
   test('exempt honesty: every exempt entry still reads .institutions and is not already compliant', () => {

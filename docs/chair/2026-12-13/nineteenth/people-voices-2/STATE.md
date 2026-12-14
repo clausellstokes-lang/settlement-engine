@@ -985,3 +985,26 @@ entry that seats this seat; none newer).
     workshop ruined.
 - A RUMOR ABOUT A RUIN AS A RUIN: NONE. No line of the rumors' table speaks of a ruin, a burning, an abandonment or a
   closing (searched; the one hit is "an empty cart", of a good). So no stop.
+
+### THE CURE (written 07:51 UTC)
+
+- THE GUARANTEE: A RUMOR NAMES NO HOUSE THE ROSTER'S FILTER TAKES OUT, and its limits still read the whole roster.
+- `townRumors.js`: the places where talk is heard (and so the fronts) and the houses of crime a rumor may speak of are
+  drawn from `liveInstitutions(s)`; the limits (the houses of crime with no kind, the slave entries, and their people)
+  are read over the whole roster as before, so a ruined such house's people stay excluded. One head-note sentence.
+  `rumorWords.js :: houseOf` looks a house up in `liveInstitutions(s)`, so it no longer reads the raw roster. What a
+  rumor names among standing houses, its kind, its truth, the whisper's and the false rumor's draw: untouched (the false
+  draw reads no house). No row added to the walker.
+- RED FIRST: one arm of `tests/domain/rumors/townRumors.test.js` (every house a town's rumors name, ruined two ways, the
+  world pulse's stamp and a closed status alone, with every kindless house of crime ruined too: no rumor names one, and
+  the excluded people are the same): red at the base ("rm-thorp-0 rumor.1 names Wayside shrine"), with the walker's 2.
+  CURED: the arm green; the walker green 12 of 12 with its readers' pin moved by one named row (SIGNED BY THE SEAT below).
+  ONE PLANT: the places drawn from the raw roster again: the arm red; the file's sha256 equal once out (`c986ed3b809e`).
+- THE FIELD AFTER, the same 384 births: EVERY BORN TOWN'S RUMORS IDENTICAL (384 of 384, every telling, place and note):
+  NO BIRTH MOVED, nothing stored. Under the plant: 0 of 2,688 name a ruined house. THE COUNT BY TIER, its tuning row
+  (`RUMORS_TUNING.countByTier`), before beside after, born and planted alike: village 4 a town, town 6, city 8,
+  metropolis 10 (384, 576, 768, 960 over 96 towns each): unmoved.
+- THE TESTS BY NAME: `rumorWords` 7 of 7, `townRumors` 12 of 12, `voicesWhisper`, `rumorsTabFaces`, `ruinFilterRoster`
+  green; the edge guard red by merge 24's three edges alone (each rumor file imports `institutionRoster.js`, a leaf the
+  graph already held: no new edge); the anchors walker's rumor rows are the join's cures' builder's (`rumorWords.test.js`'s
+  one row moved from line 67 to 74 by this seat's arm of unit 3, the same assertion).

@@ -23,6 +23,7 @@ import { spokenNameOf } from '../voices/personGrounds.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
 import { institutionDisplayNameShownIn } from '../display/institutionDisplayNameShown.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
@@ -100,7 +101,7 @@ function tell(s, r, said) {
   };
   const person = (/** @type {unknown} */ id) => spokenNameOf(facts.people.get(str(id)));
   const power = (/** @type {unknown} */ name) => powerNameWithArticle(str(name), false);
-  const houseOf = (/** @type {unknown} */ id) => (Array.isArray(s.institutions) ? s.institutions : []).find((/** @type {any} */ i) => str(i?.catalogId) === str(id) || str(i?.name) === str(id));
+  const houseOf = (/** @type {unknown} */ id) => liveInstitutions(s).find((/** @type {any} */ i) => str(i?.catalogId) === str(id) || str(i?.name) === str(id));
   const matter = str(r.matter);
   const crime = matter.startsWith('crime.') ? matter.slice('crime.'.length) : '';
   const good = str(r.want) ? `${str(r.want).charAt(0).toLowerCase()}${str(r.want).slice(1)}` : '';

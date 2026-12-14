@@ -5,7 +5,8 @@
  * Over born towns of every tier: the same town always holds the same set; the count follows the size and is never filled
  * with a rumor the record cannot hold; the mix by kind stays within its bounds; every limit holds, each with one plant the
  * guard refuses; a true rumor's matter is in the record and no rumor holds a secret's text; a dead wrong rumor's target is
- * drawn before the truth is read (the note alone reads it); nothing is written to the record.
+ * drawn before the truth is read (the note alone reads it); nothing is written to the record. A RUMOR NAMES NO HOUSE THE
+ * ROSTER'S FILTER TAKES OUT (PEOPLE VOICES 5, unit 4): every house a town's rumors name, ruined two ways, is named by none.
  * The houses of crime the record does not name, and the catalogue's entries that hold `slave` or `enslaved`, are named
  * here by their catalogue ids alone.
  */
@@ -182,6 +183,31 @@ describe('the town\'s own rumors: the set', () => {
       });
     }
     expect(secrets).toBeGreaterThan(0);
+  });
+
+  it('a rumor names no house the roster\'s filter takes out, and the limits still read the whole roster (PEOPLE VOICES 5, unit 4)', () => {
+    const refsOf = (/** @type {any} */ r) => [r.house, r.wrongHouse, r.place && r.place.name].filter(Boolean);
+    const RUINS = /** @type {const} */ ([
+      ['the world pulse stamp', (/** @type {any} */ i) => ({ ...i, _worldPulseInactive: true, status: 'ruined' })],
+      ['a closed status alone', (/** @type {any} */ i) => ({ ...i, status: 'removed' })],
+    ]);
+    for (const [how, ruin] of RUINS) {
+      let ruined = 0; let told = 0;
+      for (const { seed, s } of born) {
+        const named = new Set(townRumorsOf(s).flatMap(refsOf));
+        const kindless = (/** @type {any} */ i) => i.category === 'Criminal' && !Object.hasOwn(CRIMINAL_KINDS, String(i.catalogId || ''));
+        const r = clone(s);
+        r.institutions = (r.institutions || []).map((/** @type {any} */ i) => (named.has(i.name) || named.has(i.catalogId) || kindless(i) ? ruin(i) : i));
+        ruined += r.institutions.filter((/** @type {any} */ i) => named.has(i.name) || named.has(i.catalogId)).length;
+        for (const x of townRumorsOf(r)) {
+          for (const k of refsOf(x)) expect(named.has(k), `${seed} (${how}) ${x.id} names ${k}`).toBe(false);
+          told += 1;
+        }
+        expect([...rumorFactsOf(r).excludedPeople].sort(), `${seed} (${how})`).toEqual([...rumorFactsOf(s).excludedPeople].sort());
+      }
+      expect(ruined, how).toBeGreaterThan(0);
+      expect(told, how).toBeGreaterThan(0);
+    }
   });
 
   it('nothing is written to the record', () => {
