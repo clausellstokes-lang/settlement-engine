@@ -90,7 +90,7 @@ describe('Entity Inspector', () => {
     renderWorkbench(npc);
 
     expect(screen.getByRole('heading', { name: 'Mara' })).toBeTruthy();
-    expect(screen.getByText(/No recorded cause is attached/i)).toBeTruthy();
+    expect(screen.getByText('No recorded cause.')).toBeTruthy();
     expect(screen.getByText('River Guild')).toBeTruthy();
   });
 

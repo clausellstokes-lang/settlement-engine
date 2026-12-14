@@ -142,7 +142,7 @@ export default function SurveyorDoor({ visible = true }) {
     const res = await proposals.compile(q);
     if (res.error) return { from: 'surveyor', text: res.error };
     const ops = res.interpretation?.ops || [];
-    if (ops.length === 0) return { from: 'surveyor', text: 'Nothing in that recap is a change the engine records.' };
+    if (ops.length === 0) return { from: 'surveyor', text: 'Nothing in that recap can be recorded.' };
     pendingRef.current = res;
     const costLine = firstCost(getSurveyorAiCost('interpret'), 'recap');
     return { from: 'surveyor', node: <ProposalMessage ops={ops} costLine={costLine} /> };

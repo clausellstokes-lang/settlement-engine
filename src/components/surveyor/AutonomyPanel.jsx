@@ -270,7 +270,7 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
 
       {unsupported.length > 0 && (
         <div data-testid="autonomy-unsupported" style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-          <Eyebrow>Asked for, but the engine cannot express it</Eyebrow>
+          <Eyebrow>Asked for, but not supported</Eyebrow>
           {unsupported.map((u, i) => (
             <span key={i} style={{ fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans }}>◇ {u.requested}: {u.reason}</span>
           ))}
@@ -279,7 +279,7 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
 
       {nudges.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
-          <Eyebrow>Proposed nudges: raise conditions, the simulator decides</Eyebrow>
+          <Eyebrow>Proposed nudges</Eyebrow>
           <ProposalSlipLine />
           {nudges.map((n, i) => (
             <div key={i} data-testid={`autonomy-nudge-${i}`} style={{

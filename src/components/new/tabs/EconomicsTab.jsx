@@ -69,9 +69,6 @@ function LiveTradeFlowSection({ drift, rung = null }) {
           <span><span style={{color:MUTED,marginRight:4}}>Inbound:</span><strong style={{textTransform:'capitalize',color:swatch.inkMag}}>{drift.inbound}</strong></span>
           <span><span style={{color:MUTED,marginRight:4}}>Outbound:</span><strong style={{textTransform:'capitalize',color:swatch.inkMag}}>{drift.outbound}</strong></span>
         </div>
-        <p style={{fontSize:proseFontSize(FS.xxs, mobile),color:MUTED,fontStyle:'italic',margin:'8px 0 0',lineHeight:1.4}}>
-          Live movement on the trade roads: a drift on top of the settlement's founding trade profile, not a replacement for it.
-        </p>
       </div>
     </Section>
   );

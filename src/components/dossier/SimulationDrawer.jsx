@@ -26,8 +26,6 @@ import { Funnel, EVENTS } from '../../lib/analytics.js';
 import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 const PipelineRail = lazy(() => import('../PipelineRail.jsx'));
 
@@ -51,7 +49,6 @@ export default function SimulationDrawer({ variant = 'inline', settlement = null
   // default, byte-identical to the pre-variant render for existing mounts.
   // 'toolbar' = the dark sticky wizard toolbar, where the trigger joins Back /
   // Regenerate / New as a matching secondary button.
-  const mobile = useIsMobile();
   const toolbar = variant === 'toolbar';
   const [open, setOpen] = useState(false);
   const firedRef = useRef(false);
@@ -127,16 +124,9 @@ export default function SimulationDrawer({ variant = 'inline', settlement = null
             }}>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{
-                  fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: GOLD,
-                  letterSpacing: '0.14em', textTransform: 'uppercase',
-                  fontFamily: sans,
-                }}>
-                  Behind the curtain
-                </div>
-                <div style={{
                   fontFamily: '"Crimson Text", Georgia, serif',
                   fontSize: FS['18'], fontWeight: 600, color: INK,
-                  marginTop: 2, lineHeight: 1.2,
+                  lineHeight: 1.2,
                 }}>
                   How it was made
                 </div>

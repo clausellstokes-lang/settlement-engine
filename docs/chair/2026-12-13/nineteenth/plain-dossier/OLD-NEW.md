@@ -106,3 +106,70 @@ commit.
 | 15 | Power tab, a power's member line (and its new-look twin) | ↳ 1 member · first Felix Brauer | ↳ 1 member · Felix Brauer, first in standing |
 | 16 | an institution's card, a list cut short | ..., Livestock → leather goods, +2 more | ..., Livestock into leather goods, and two more |
 | 20 | the Foundry export, Overview | Population: 21400 | Population: 21,400 |
+
+## PLAIN DOSSIER 2, UNIT 2: THE REST OF A SETTLEMENT'S PAGE (part A)
+
+### The bar above a settlement, and its narrative
+
+| where | old | new |
+|---|---|---|
+| the view switch, its tooltip (both ways) | Switch to the raw generated data (no AI polish). No credits used. / Switch to the AI-refined view. No credits used. | No credits used. |
+| the first-save gift card, under its head | It turns this town's facts into prose your players can hear, the difference between a sheet and a session. | (gone) |
+| How it was made, the drawer's eyebrow | Behind the curtain | (gone; the head "How it was made" stands alone) |
+
+### A saved settlement's page
+
+| where | old | new |
+|---|---|---|
+| the export sheet, the two choices | Raw Simulation / AI-Enhanced | Without narrative / With narrative |
+| the export sheet, under the choices | Exports the raw simulation. Your AI narrative stays out of this file. / Exports the narrated dossier. Canonical facts are preserved. | (gone: the choice's own label says it) |
+| the export sheet, under "Foundry VTT Module" | A module zip: the dossier as journal pages. Extract into Foundry's Data/modules and enable. The journals import on first load. | A module zip: the dossier as journal pages. (the steps stand in the module's own README, ruled their home) |
+| what changed after an event, when nothing moved | The causal substrate held steady. No variable moved. | Nothing changed. |
+| the chronicle, the "Full" chip's tooltip | Full snapshot retained. Open Read full to re-read the whole narrative. | Full snapshot retained. |
+| the chronicle, the "Summary" chip's tooltip | Thesis kept, the full snapshot rotated out. Summaries hold the through-line, not the full prose. | Thesis kept, the full snapshot rotated out. |
+
+### The tabs
+
+| where | old | new |
+|---|---|---|
+| Economics, under the trade roads' movement | Live movement on the trade roads: a drift on top of the settlement's founding trade profile, not a replacement for it. | (gone; the block's own label "measured now" stands) |
+
+### The workbench and its changes
+
+| where | old | new |
+|---|---|---|
+| a record with no cause | No recorded cause is attached to this dossier record. SettlementForge will not infer one from correlation. | No recorded cause. |
+| a power renamed, once queued | Queued for review. Commit it from the Change Dock. | Queued for review. |
+| a text edited, once queued | Queued for review. Commit it from the pending changes bar. | Queued for review. |
+| a pending change's preview, the full kind | Bounded projection. This uses the queued intents and current read model; commit has not run. | Preview. Not yet applied. |
+
+### An in-world event
+
+| where | old | new |
+|---|---|---|
+| adding an NPC, "Minor", its hint | Flavor only. No engine effect | Flavor only |
+| a death, a minor NPC's importance, its hint | Minor. No engine effect. | Minor. Flavor only. |
+
+### The Interview
+
+| where | old | new |
+|---|---|---|
+| the question box, after a first answer | Ask a follow-up… (it remembers what you already asked) | Ask a follow-up… |
+
+### The Surveyor (its workshop on a settlement's page)
+
+| where | old | new |
+|---|---|---|
+| custom content, what was asked and cannot be made | Asked for, but the engine has no registered rule | Asked for, but not supported |
+| an autonomous run, the same | Asked for, but the engine cannot express it | Asked for, but not supported |
+| an autonomous run, the nudges' head | Proposed nudges: raise conditions, the simulator decides | Proposed nudges |
+| a recap with no change in it | Nothing in that recap is a change the engine records. | Nothing in that recap can be recorded. |
+
+### Read, and stand
+
+- The Viability tab's "isolation-support capacity": read where it stands; the tab already prints the person's label
+  "Supply in isolation" and the corpus's sentence. Nothing to build.
+- The Session Ledger's "Kept verbatim on the receipt. Flavor only: the engine does not read it." is a ruled line
+  (RULED-4, DS4, the seventeenth chair's words wave): it stands.
+- The pricing ladder's "plus the living simulation" is the product's own name on a promise with a price, on selling's
+  ground: it stands, named for the plain build's lane.

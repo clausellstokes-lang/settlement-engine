@@ -154,7 +154,7 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
             </div>
             {format === 'foundry' && (
               <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: swatch.inkMag3, fontStyle: 'italic', lineHeight: 1.4, marginTop: 6 }}>
-                A module zip: the dossier as journal pages. Extract into Foundry&apos;s Data/modules and enable. The journals import on first load.
+                A module zip: the dossier as journal pages.
               </div>
             )}
           </div>
@@ -164,7 +164,7 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
           <div style={{ padding: '0 12px 4px' }}>
             <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: swatch.inkMag3, textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 6 }}>Source</div>
             <div style={{ display: 'flex', gap: 6 }}>
-              {[{ ai: false, label: 'Raw Simulation' }, { ai: true, label: 'AI-Enhanced' }].map(opt => (
+              {[{ ai: false, label: 'Without narrative' }, { ai: true, label: 'With narrative' }].map(opt => (
                 <Button
                   key={opt.label}
                   variant={useAi === opt.ai ? 'secondary' : 'ghost'}
@@ -176,11 +176,6 @@ export default function ExportSheet({ open, onClose, onExport, onExportFoundry, 
                   {opt.label}
                 </Button>
               ))}
-            </div>
-            <div style={{ fontSize: proseFontSize(FS.xxs, mobile), color: swatch.inkMag3, fontStyle: 'italic', lineHeight: 1.4, marginTop: 6 }}>
-              {useAi
-                ? 'Exports the narrated dossier. Canonical facts are preserved.'
-                : 'Exports the raw simulation. Your AI narrative stays out of this file.'}
             </div>
           </div>
         )}

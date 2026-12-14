@@ -98,9 +98,7 @@ export default function DossierNarrativeButtons({
           size="sm"
           onClick={() => setShowNarrative(!inNarrativeView)}
           disabled={regenerating}
-          title={inNarrativeView
-            ? 'Switch to the raw generated data (no AI polish). No credits used.'
-            : 'Switch to the AI-refined view. No credits used.'}
+          title="No credits used."
         >
           {inNarrativeView ? 'View without narrative' : 'View Narrative'}
         </Button>

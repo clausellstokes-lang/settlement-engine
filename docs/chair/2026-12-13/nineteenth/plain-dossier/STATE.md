@@ -1,3 +1,44 @@
+# PLAIN DOSSIER 2: STATE (in progress; the successor of PLAIN DOSSIER 1 on this lane)
+
+Seat: PLAIN DOSSIER 2, a builder of the nineteenth chair, seated at `55b53530f1c3721b53c4dd9852a099d0299c6289`
+(the lane's tip read by name, matched letter for letter). Start file
+`docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-DOSSIER-2.txt` on the record at `3a69e784d0ed`, its sha256
+`2c64db6143cf0fd75c58737320bc1d1083e6eaf091e9bd1147ce71ca4ec1884d`, matched. The exports' list read is
+`EXPORTS-READ.md` on `lane/plain-surface-2026-12-13` at `d53ad82c198f`, by `git show`, never merged.
+
+## PLAIN DOSSIER 2'S UNITS
+
+1. STEP 1 (02:45 UTC): `npm ci` exit 0; the three push gates through `scripts/gate-tail.sh`, each exit 0
+   (`typecheck:ratchet`, `typecheck:domain:strict`, `lint`). The base's figures are PLAIN DOSSIER 1's (below).
+2. THE REST OF THE DOSSIER'S ROWS: BUILT, words only (old beside new in `OLD-NEW.md`, "PLAIN DOSSIER 2, UNIT 2").
+   - Holders by name: every test file naming a changed file, 172 files: 18 red; 16 red IDENTICALLY on the base (a
+     scratch worktree of the base outside the repository, the same failing cases by name); the other 2 were this
+     unit's own pins, re-aimed (below), then green. `tests/lint/presumedThings.walker.test.js` green after its one
+     stale row was shrunk through its door. The one security holder that names a changed file: green.
+   - Reds identical on the base, beyond PLAIN DOSSIER 1's list: `tests/lint/proseNumerics.test.js` (3),
+     `tests/lint/observedShapeReaders.walker.test.js` (5), `tests/property/dossierProseManifest.test.js` (3),
+     `tests/domain/display/dossierViewModel.test.js` (1), `tests/components/pdfCureIncomeMixServed.test.jsx` (2),
+     `tests/components/dossierPhoneFloorAllViews.test.jsx` (2), `tests/architecture/printedTradeListsRoute.test.js`
+     (1), `tests/lint/styleShorthandLonghand.walker.test.js` (1), `tests/lint/sourceCitationIntegrity.walker.test.js`
+     (1; the same findings, a declared line's number moved in two), `tests/components/displayEconStoresFacetTimber.test.jsx` (1).
+3. ONE WORD FOR ONE THING ON THE DOSSIER: next.
+4. THE EXPORTS: to come.
+5. THE CLOSE: to come.
+
+## SIGNED BY THE SEAT (PLAIN DOSSIER 2, N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/settlementWorkbench.test.jsx` | /No recorded cause is attached/ | "No recorded cause." | unit 2, the workbench's cause line |
+| `tests/ui/cascadePreviewHonesty.test.jsx` | /commit has not run/ | "Preview. Not yet applied." | unit 2, the preview's full kind (the guarantee, that it is not yet applied, kept) |
+| `tests/lint/presumedThings.widened.register.json` | the row of "Queued for review. Commit it from the Change Dock." | (shrunk by `--shrink`: the line no longer names a thing) | unit 2 |
+
+Choices between two honest readings (N-96 (b)): the Foundry choice keeps its label and drops its install steps,
+whose home is the module's own README by ruling (c)(ii) (the Guide is the plain rest's lane); the view switch's
+tooltip keeps only its promise, "No credits used.", since the button's own label says the rest.
+
+---
+
 # PLAIN DOSSIER 1: STATE (closed at its line, 02:10 UTC on 2026-12-14)
 
 Seat: PLAIN DOSSIER 1, a builder of the nineteenth chair. Lane `lane/plain-dossier-2026-12-14`, cut at

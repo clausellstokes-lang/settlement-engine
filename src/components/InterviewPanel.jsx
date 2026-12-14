@@ -281,7 +281,7 @@ export default function InterviewPanel({ open = false, onClose, initialQuestion 
         aria-label={hasThread ? 'Your follow-up for the Interview' : 'Your question for the Interview'}
         placeholder={
           hasThread
-            ? 'Ask a follow-up… (it remembers what you already asked)'
+            ? 'Ask a follow-up…'
             : (audience === 'player' ? 'Ask a question…' : 'Why does the temple hate the guild? Is the road safe? …')
         }
         rows={2}

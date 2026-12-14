@@ -23,7 +23,7 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
-import { sans, serif_, FS, SP, swatch, BODY } from '../theme.js';
+import { sans, FS, SP, swatch, BODY } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -160,13 +160,6 @@ export default function WelcomeCreditCard({ saveId = null, onVisibilityChange })
           </div>
         </div>
       </div>
-      <p style={{
-        margin: `${SP.sm}px 0 0`, fontSize: FS.sm, color: BODY,
-        lineHeight: 1.55, fontFamily: serif_, fontStyle: 'italic',
-      }}>
-        It turns this town's facts into prose your players can hear,
-        the difference between a sheet and a session.
-      </p>
       <div style={{
         marginTop: SP.lg, display: 'flex',
         alignItems: 'center', gap: SP.sm,

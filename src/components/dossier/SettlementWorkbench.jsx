@@ -101,7 +101,7 @@ function recordedWhy(entry) {
   }
   return {
     available: false,
-    text: 'No recorded cause is attached to this dossier record. SettlementForge will not infer one from correlation.',
+    text: 'No recorded cause.',
   };
 }
 

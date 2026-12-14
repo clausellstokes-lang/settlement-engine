@@ -66,7 +66,7 @@ describe('CascadePreviewPanel preview honesty', () => {
     expect(screen.getByText('Known scope')).toBeTruthy();
     expect(screen.getAllByText('Expected change')).toHaveLength(2);
     expect(screen.getByRole('dialog').getAttribute('data-preview-class')).toBe('bounded_projection');
-    expect(screen.getByText(/commit has not run/i)).toBeTruthy();
+    expect(screen.getByText('Preview. Not yet applied.')).toBeTruthy();
     expect(screen.queryByText(/No structural effect is projected/i)).toBeNull();
   });
 
