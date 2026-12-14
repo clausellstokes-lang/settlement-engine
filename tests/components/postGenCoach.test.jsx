@@ -142,6 +142,30 @@ describe('PostGenCoach — what\'s-next steps', () => {
     expect(seen).not.toContain('export');
   });
 
+  it('every step names an action its reader can take now: "Refine the details" only for a reader who holds a control that changes the details (N-136 point 2 (a))', () => {
+    const walk = () => {
+      const seen = [];
+      for (let i = 0; i < 10; i += 1) {
+        seen.push(screen.queryByText('Refine the details') ? 'refine' : 'other');
+        const next = screen.queryByRole('button', { name: 'Next' });
+        if (!next) break;
+        fireEvent.click(next);
+      }
+      cleanup();
+      return seen;
+    };
+    // A visitor and a signed-in free reader hold no such control (measured over every tab and sub-tab).
+    for (const tier of ['anon', 'free']) {
+      useStore.__set({ auth: { tier } });
+      render(<PostGenCoach />);
+      expect(walk(), `a ${tier} reader`).not.toContain('refine');
+    }
+    // A paid reader holds the dossier's rerolls, through the one authoring gate.
+    useStore.__set({ auth: { tier: 'premium' } });
+    render(<PostGenCoach />);
+    expect(walk(), 'a premium reader').toContain('refine');
+  });
+
   it('renders nothing when there is no settlement', () => {
     useStore.__set({ settlement: null });
     const { container } = render(<PostGenCoach />);
@@ -488,8 +512,9 @@ describe('PostGenCoach — the corner card (the owner, 2026-10-30)', () => {
     expect(screen.queryByRole('button', { name: 'Done' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     expect(screen.getByRole('button', { name: 'Back' })).toBeTruthy();
-    // The second step for this reader, a visitor whose export is shut (N-136 point 2 (a)).
-    expect(screen.getByText('Refine the details')).toBeTruthy();
+    // The second step for this reader, a visitor whose export is shut and who holds no control that changes the
+    // details (N-136 point 2 (a)): the map's, with the realm door opened for this file.
+    expect(screen.getByText('Place it on your world map')).toBeTruthy();
   });
 
   it('a click on the header folds it to a one-line pill, and the pill unfolds it', () => {

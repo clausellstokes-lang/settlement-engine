@@ -258,6 +258,59 @@ characterPresetLines.test.js` (one case), `tests/components/characterPresetCard.
 `tests/components/layeredConfigurationPanel.test.jsx` (one pin), `tests/components/createBasicCensus.expected.json`
 and `createAdvancedCensus.expected.json` (the two names wherever they stand), this STATE.
 
+## UNIT 7, THE REFINE STEP (N-136 point 2 (a); N-139 point 4 (b)) (11:58 to 12:02 UTC)
+
+THE GUARANTEE: every step the card of next steps names has an action its reader can take now. "Refine the details" is
+named only where its reader holds at least one control now that changes the settlement's details, asked through the
+controls' own gate; it fails closed.
+
+THE MEASURE, IN THE REAL BROWSER (the dev server in its e2e mode, the container's own chromium, every request off the
+machine aborted; desk 1440x900): a fresh town forged on the page that makes a settlement (the coach's one page), then
+every top tab (Summary, Systems, World, Notes) and every sub-tab (25: Overview, Crisis, Foundations, Plot Hooks;
+Institutions, Services, Economics, Resources, Power, Defense, Magic, Outlook; NPCs, Relationships, Daily Life,
+Traditions, History, Rumors & News, War, Faith; DM Notes, AI Notes, Chronicle) opened, and every visible control read.
+
+| reader | controls that change the details (edit, rename, reroll, regenerate) | the gate they ask |
+|---|---|---|
+| a visitor with no account | NONE | |
+| a signed-in reader on the free plan (the suite's local session double) | NONE | |
+| a signed-in reader on the paid plan (the same double, tier premium) | "↺ Regenerate" on NPCs and on History | `npcAuthoringAllowed` in `OutputContainer.jsx`, which on this page is `viewerCanAuthor` (`src/lib/viewerAuthority.js`) |
+
+READ IN THE CODE, BESIDE THE WALK: every lever on this page that changes the details asks the same one gate: the two
+rerolls (`npcAuthoringAllowed`), the change dock and its inspector (`SettlementWorkbenchMount.jsx`, `canAuthor =
+viewerCanAuthor`), a crisis's and a house's "Edit who ..." (`canAuthor && editMode`). The settlement's own rename is
+not on this page (its header row is hidden here; the rename lives on a saved dossier's page). NOT COUNTED as changing
+the details, SIGNED BY THE SEAT (N-96 (b)): the DM Notes and Campaign Context boxes (the reader's own notes beside the
+town), "Forge again" and "New Draft" (a new town), "Ask the Surveyor" (a question), the disclosures and the "Go to"
+links.
+
+THE CURE: `src/components/generate/nextSteps.js` takes `canRefineNow` (fails closed: a caller that says nothing names
+no refine step) and names the refine step only where it is true. `src/components/PostGenCoach.jsx` asks
+`useStore(viewerCanAuthor)`, the one authoring gate the levers ask: no second table. OLD BESIDE NEW, the coach's steps
+(the owner's to veto), the realm door closed as it ships: a visitor, before: Save with a free account, Refine the
+details; after: Save with a free account (one step). A free reader, before: Save to Library, Refine the details;
+after: Save to Library. A paid reader or staff: unchanged. No sentence changes.
+
+THE PROOF, RED FIRST: `tests/components/wizardNextSteps.test.js` one case (the refine step only where the reader holds
+such a control; a caller that says nothing names none) and `tests/components/postGenCoach.test.jsx` one case (a
+visitor's and a free reader's walk through every step never reads "Refine the details"; a paid reader's does). ON THE
+BASE (both source files at the base's bytes): 4 red (the two new cases and the two re-aimed pins below). WITH THE
+CURE: 68 green in the three files. THE PLANT, the coach ignoring the gate (`useStore(viewerCanAuthor) || true`): 2 red
+(the coach's walk and the re-aimed panel pin). Restored; sha256 of both files equal to the cured bytes. THE EDGE GUARD
+`tests/architecture/engineCoreLazyEdge.test.js` by name: GREEN, NO EDGE ADDED (the coach's new import is
+`../lib/viewerAuthority.js`, which imports nothing). The tests that read the coach, the steps or the authoring gate, by
+name (17 files with the guard: `premiumGateSingleSource`, `guidanceRegistry.walker`, `settlementWorkbenchMount`,
+`staffUnlockEntitlements` among them): all green but one case, `settlementWorkbenchMount` M1, RED THE SAME run alone
+at the base `47058f7` in a scratch worktree: the base's.
+
+FILES: `src/components/generate/nextSteps.js`, `src/components/PostGenCoach.jsx`, `tests/components/
+wizardNextSteps.test.js`, `tests/components/postGenCoach.test.jsx`, `tests/components/doorsWorksRows.test.jsx`, this
+STATE.
+
+SEEN, NOT BUILT (one line, for the chair): on this page a paid reader is shown the draft's "Export PDF" control while
+the coach, by unit 4's gate (exports open to staff alone until launch), names no export to that reader; which of the two
+is right is unit 4's gate, not this unit's.
+
 ## POINT 5: THE READER'S ROWS NO BUILDER HOLDS (the table at `ac6ee44f4f`, read 11:14 UTC)
 
 FALSE or BROKEN rows of the reader's table that no builder named in N-133, N-134 or N-135 holds, each with the file
@@ -301,6 +354,15 @@ question.
   count moves (37 and 43 stand). `characterPresetCard.test.jsx` (two `getByText`) and
   `layeredConfigurationPanel.test.jsx` (one `getAllByText`) re-aimed the same way.
 
+- Unit 7 (N-96 (a)): `tests/components/wizardNextSteps.test.js` "defends against missing args" `toHaveLength(3)` to
+  `(2)`, cause: the refine step fails closed (unit 7 takes out exactly that row); the four-step order case passes
+  `canRefineNow: true`. `tests/components/doorsWorksRows.test.jsx` (two pins of the map door) pass `canRefineNow:
+  true`, so their lists stand as they were. `tests/components/postGenCoach.test.jsx` "one idea per panel" re-aimed
+  from "Refine the details" to "Place it on your world map", the second step for its reader (a visitor, the realm
+  door opened for that file); "renders each forward move" stands (its staff reader holds the authoring gate).
+- Unit 7 (N-96 (b)): what "changes the details" counts: an edit, a rename, a reroll, a regenerate; the reader's own
+  notes, a new town and a question do not.
+
 ## FOR THE OWNER'S SIGNING
 
 Nothing.
@@ -331,6 +393,9 @@ Nothing.
   `desc` values), `tests/components/characterPresetLines.test.js`, `characterPresetCard.test.jsx`,
   `layeredConfigurationPanel.test.jsx`, `createBasicCensus.expected.json`, `createAdvancedCensus.expected.json`: if
   another lane moves a Create control, its census lines meet these by line.
+- Unit 7: `src/components/generate/nextSteps.js` and `src/components/PostGenCoach.jsx` again (one parameter and one
+  step; one import and one gate read), with `tests/components/wizardNextSteps.test.js`, `postGenCoach.test.jsx`,
+  `doorsWorksRows.test.jsx` again.
 - None of these is a file of the cures' lane, the last plain seat's lane or the pairing's lane, by this seat's
   knowledge at 10:50 UTC.
 
@@ -340,11 +405,8 @@ Nothing.
 2. Read COMMON-NINETEENTH.md and the start file on `lane/chair-2026-11-08`, then the chair's entries after N-134 that
    name this seat.
 3. Units 1 to 5 are pushed (FIRST SCREENS CURES 1), units 4 and 5 brought to the chair's brief of 10:40 UTC. FIRST
-   SCREENS CURES 2: unit 6 (two presets' names) pushed. NEXT: UNIT 7, THE REFINE STEP: "Refine the details" is
-   named only where its reader holds at least one control now that changes the settlement's details, asked through
-   the controls' own gate (one helper, no second table), failing closed as unit 4 does; measure first (a visitor and
-   a signed-in free reader, every tab and sub-tab, each control that edits, renames, rerolls or regenerates, with its
-   gate); behaviour, so red first and one plant; if no reader holds such a control, STOP and say so. Then close with
-   `FIRST SCREENS CURES 2 BUILT <sha>`. Owed at the close: the close-out's "Religion-led" STANDS (ruled).
+   SCREENS CURES 2: unit 6 (two presets' names) and unit 7 (the refine step) pushed; the seat CLOSED BUILT. Next:
+   only what the chair rules after N-139 for this lane (by message or on the record). Named for the chair, not
+   built: the paid reader's "Export PDF" control against the coach's silence on export (unit 7, SEEN, NOT BUILT).
 4. A browser case runs through a scratch config (never committed) pointing at `/opt/pw-browsers/chromium`, with
    `npm run dev -- --mode e2e` on 5173.

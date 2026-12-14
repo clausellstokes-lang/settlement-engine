@@ -105,6 +105,7 @@ import { useDialogDismiss } from './primitives/useDialogFocusTrap.js';
 import { buildNextSteps } from './generate/nextSteps.js';
 import { exportsOpenFor, selectCanExportFreely, selectExportStaff } from './primitives/exportLaunchGate.js';
 import { activeSaveCount } from '../lib/saveAccess.js';
+import { viewerCanAuthor } from '../lib/viewerAuthority.js';
 import { isGuidanceDismissed, markGuidanceDismissed, guidanceDismissalKey } from '../lib/guidance.js';
 import {
   selectPageWhisper, deriveGuidanceFirst, deriveGuidanceNewborn,
@@ -145,6 +146,10 @@ export default function PostGenCoach() {
   const exportStaff = useStore(selectExportStaff);
   const canExportFreely = useStore(selectCanExportFreely);
   const canExportNow = exportsOpenFor({ staff: exportStaff }) && canExportFreely;
+  // The refine step names an action only where this reader holds a control now that changes the settlement's details:
+  // the dossier's rerolls and its change dock each ask the one authoring gate, and the coach asks the same (N-136
+  // point 2 (a)). A visitor and a free reader hold none.
+  const canRefineNow = useStore(viewerCanAuthor);
   // ⭐ THE FORGE'S OWN COMPLETION SIGNAL (see THE COACH WAITS FOR THE FORGE above). The
   // generate action arms this the moment the engine returns; PipelineReveal is its only
   // consumer and clears it through dismissPipelineReveal() when playback reaches the
@@ -232,7 +237,7 @@ export default function PostGenCoach() {
         && savedSettlements.some(e => e?.name === settlement.name && e?.tier === settlement.tier));
   const max = typeof maxSaves === 'function' ? maxSaves() : Infinity;
   const libraryFull = Number.isFinite(max) && activeSaveCount(savedSettlements) >= max;
-  const guide = buildNextSteps({ settlement, canSave, signedIn, libraryFull, saved, canExportNow });
+  const guide = buildNextSteps({ settlement, canSave, signedIn, libraryFull, saved, canExportNow, canRefineNow });
   const panels = guide.steps.map((s2, i) => ({ label: s2.label, hint: s2.hint, primary: i === 0 }));
   const total = panels.length;
   const safeStep = Math.min(step, total - 1);
