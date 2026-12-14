@@ -339,16 +339,39 @@ roots read.
 
 ## RESUME PLAN
 
-THE BRIEF IS BUILT WHOLE: units 1 to 6. ONE UNIT NOT BUILT, CLOSED BEFORE AT THE SEAT'S LINE (about 340,000 by its own
-estimate): THE CHAIR'S ENTRY OF 03:43 UTC, POINT 1 (c) (sent at 03:35 UTC; read on the record at 03:57 UTC, after the
-lines were built): "EVERY NEW LINE ... NAMES WHAT IS THE TOWN'S OWN wherever its ground holds it: a person by the one name
-door, a house by its door, a good, a feature the record holds". AS BUILT: the hearth's named pools name the person
-(`{other}`); the table's pools name the good (fish, grain, game, the herds); the land and route pools name the kind of
-place (the sea, the hills, the road, the pass) and no house, good or feature of the record; the size, safety and mix pools
-name nothing of the town's own. THE UNIT: per pool, where the record holds a thing to name (a house of the town by its
-door, the town's export or first good, a feature of the record), re-word or add lines with a slot the plan fills from the
-record, a line refused where the slot cannot fill (`filled()` already refuses), each pool keeping five lines and three
-admitted per temper; through the tables and the converter; words, so no red first (N-96 (c)). A successor, if one is
+THE BRIEF IS BUILT WHOLE: units 1 to 6. THREE UNITS NOT BUILT, CLOSED BEFORE AT THE SEAT'S LINE (about 350,000 by its
+own estimate), from the chair's two messages of 03:18 and 03:35 UTC that reached the seat only at 04:02 UTC, after its
+close. Each binds a successor as a start file does; in this order:
+- (U7) THE CHAIR'S 03:18 CAUTIONS, WORDS (no red first, N-96 (c)): a dislike of safety speaks of NOT FEELING SAFE (a bar
+  on the door, not walking home after dark, the herd brought in at dusk), never of the trouble as such, and names or
+  judges no ruler, power, watch, lord or blame; a line of the mix is of the CONDITION, never of a sort of person, and a
+  like of the mix praises the place, not one sort over another. THE SEAT'S OWN READING OF ITS LINES THAT CROSS, for the
+  successor to confirm and re-word through the converter (the count to the chair in one line):
+  `dislikes-safety-lawless` T1 "Things go missing here, and nobody answers for it.", C1 "Nobody keeps order here any
+  more.", C2 "There's no law worth the name here.", C3 "Wrongs here go unpunished.", T4 "When no one keeps order,
+  everything costs more.", C5 "The law here looks the other way.", D2 "Lawless place.", D3 "No order.";
+  `dislikes-safety-beasts` T5 "The beasts cost us more than the weather does.";
+  `likes-mix-came` T1 "People who came here brought their skills with them.", T4 "New people bring new trades.";
+  `likes-mix-old` C1 "Old families keep the old ways, and that keeps us steady.", T4 "Old families settle their quarrels
+  before they cost anything.". Fourteen by this reading.
+- (U8) THE HEARTH NAMES THE OTHER IN EVERY VERSION (03:35 point 2 (b)): "a line of a bond that names no one is not
+  written". So: CUT the pools `person.hearth-wed`, `person.hearth-courting`, `person.hearth-former` (no name) and
+  `person.hearth-late` (a late spouse is never on the roster); WRITE `person.hearth-courting-named` and
+  `person.hearth-former-named`, five lines each, `{other}` in all four versions (a former: fond, dry, guarded, curt;
+  never a slur or an accusation); `wed-named` and `kin` stand. In `personGrounds.js :: hearthGroundOf` offer only a
+  named present or former bond (and kin); `wedNamed` falls away (every named wed speaks by name). This moves behaviour:
+  red first with one plant (a hearth ground with no `{other}` in its fill). Re-bank by the door (a cut line is retired),
+  move the counts. The likes and dislikes STAND AS WRITTEN under this rule (03:35 point 2 (b)): the seat's earlier
+  reading that they were owed the town's own names is WITHDRAWN.
+- (U9) THE SAMENESS FIGURE, TURNED (03:35 point 3), A MEASURE ONLY: for village, town and city, five towns of the tier
+  made as a person makes them (`birthConfig({ settType })`, seeds `same-<tier>-<0..4>`), one small table a tier: for each
+  town, how many cards speak on each ground, how many hold a roots line and a bond line; of all the quotes a reader of
+  the five meets, how many NAME something of their town (a person, a house, a good, a feature the record holds) and how
+  many name nothing; how many lines the reader meets twice, a plain figure with no bar. The unit the chair rules on it is
+  NOT a successor's to begin. (The seat's unit 5 figure above stands as history.)
+- Also (03:35 point 1 (2)): the holder's preference STANDS FOR NOW, read again on U9's table, tuned by one value on the
+  chair's word if so.
+A successor, if one is
 seated: (1) read the chair's entries newer than N-108 that name this lane; (2) strike or re-word any line the owner strikes, in `P2-place-lines.tsv`, `P2-hearth-lines.tsv` (or
 PEOPLE VOICES 1's table), then `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`, then
 `node scripts/stable-pick-ids-door.mjs --write`, and move the counts in `tests/data/voicesLines.test.js` by the rows cut;
@@ -368,3 +391,494 @@ voices' 13 files under `tests/domain/voices/`, `tests/data/voicesLines`, `tests/
 - 03:51 UTC unit 5, the hearth, red first with one plant; the sameness figure.
 - 03:56 UTC unit 6, the close: LINES.md, this STATE whole.
 - 03:58 UTC the chair's entry of 03:43 UTC, point 1 (c), read on the record: named in the RESUME PLAN as the unit not built.
+- 04:03 UTC the chair's messages of 03:18 and 03:35 UTC, read at 04:02 after the close: three units named in the RESUME PLAN (U7, U8, U9), not built.
+
+# PEOPLE VOICES 3
+
+Seat: PEOPLE VOICES 3, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the successor of
+PEOPLE VOICES 2 on this lane. Start file `docs/chair/2026-12-13/nineteenth/prompts/START-PEOPLE-VOICES-3.txt` on the
+record at `946aada02cf2`, sha256 `6f90758a...b53d734`, matched. The lane read by name at seating:
+`c648ca694a8dc8502a5b8c7dece04b2fc156ae97`, equal to the checkout. The base's figures are PEOPLE VOICES 2's above
+(COMMON point 16 (d)); only the files a unit touches are run.
+
+## THE MERGE OF THE RUMORS' LANE (04:36 UTC on 2026-12-14)
+
+`lane/rumors-2026-12-14` merged ONCE, at `16922e6e1fba9f93c80a2e716304d09005325edc` exactly (RUMORS 1's close), as the
+seating message orders: no conflict. The tree now holds the whisper and the town's rumors; the counts this seat moves are
+that lane's (520 rows in 104 pools in the converter's block; 848 lines in 158 pools in the data test). Nothing of the
+rumors' files is this seat's (`src/domain/rumors`, `src/data/rumors`, its tab, its tables, its tests).
+
+## UNIT 1: ONE LINE RE-WORDED (04:41 UTC)
+
+`dislikes-safety-lawless`, cautious, the fifth: "The law here looks the other way." becomes "You learn to settle your
+own troubles here." (the chair's wording, taken as given). The other thirteen of PEOPLE VOICES 2's list stand as
+written. Through the converter (only that line of `saidLines.js` moved) and the door (`1 re-worded`, no id added or
+retired). RUN BY NAME: `data/voicesLines`, `domain/voices/voicesPlaceGrounds`, `lint/stablePickIds.walker`,
+`lint/styleLaw.walker`, `lint/presumptionClasses.walker`: 5 of 5 files, 96 of 96.
+
+## UNIT 2: ONE LINE OF PEOPLE VOICES 1's AND ITS CLASS (04:48 UTC)
+
+- `SAID.person.standing-high.3`, cautious: "A strong {power} draws envy as well as respect." (printed "A strong the Town
+  Council ...") becomes "Strength like that of {power} draws envy as well as respect.". A READING TAKEN (N-96 (b)): the
+  chair's "Strength like {power}'s ..." puts a possessive after a power's name, and some powers' names are plural ("the
+  Crown Creditors", "the Neutrals", "Monster Hunters"), which would print "Creditors's"; "like that of" carries no
+  possessive and agrees with any name.
+- THE SCAN, ONCE, over every table the converter reads (`P1-person-lines.tsv`, `P2-place-lines.tsv`,
+  `P2-hearth-lines.tsv`, and RUMORS 1's `R2-whisper-lines.tsv`): every word standing before a slot a power's, a house's or
+  a person's name fills (`{power}`, `{seat}`, `{ruler}`, `{other}`, `{partner}`; no `{house}` slot stands in them). FOUND:
+  TWO. (1) The line above, re-worded. (2) RUMORS 1's `SAID.person.whisper-debt-dodged.1`, welcoming, "Poor {other} owes
+  half the town, they say; I hope it comes right.": an adjective before a person's name, which prints no article twice
+  (a person's name from the door carries none): it STANDS, not this seat's to change (the seating message, point 5), and
+  is said to the chair in one line.
+- THE GUARD (`tests/data/voicesLines.test.js`, one arm, "prints no article twice"): over every line a person says of
+  their own card (the converter's 520 rows and the power's face's 5): no article directly before a name slot; no article
+  and one word before one; no adjective of a short list before a slot a power's or a house's name fills (those names
+  carry their own article). A READING TAKEN (N-96 (b)): the adjective's arm holds the slots whose names carry an article,
+  so that the whisper's "Poor {other}", which prints right, is not held red. RED before the re-wording: 1 found
+  (`SAID.person.standing-high.3 cautious`); GREEN after: 0.
+- Through the converter (that one line of `saidLines.js` moved) and the door (`1 re-worded`). RUN BY NAME:
+  `data/voicesLines` 15 of 15; `lint/stablePickIds.walker`, `lint/styleLaw.walker`, `lint/presumptionClasses.walker`,
+  `domain/voices/voicePlan`: green but the base's one red (`voicePlan.test.js` dp-metropolis-10's liar, red at
+  `c648ca694` and at `16922e6e1` alike, as PEOPLE VOICES 2's STATE classes it).
+
+## UNIT 3: THE HEARTH NAMES THE OTHER WHERE THE OTHER HAS A CARD (05:04 UTC)
+
+- TWO POOLS WRITTEN in `P2-hearth-lines.tsv`, five lines each, `{other}` through the one name door in all four versions:
+  `person.hearth-courting-named` and `person.hearth-former-named` (of a former spouse: fond, dry, guarded, curt; never a
+  slur, never an accusation, nothing of why it ended). One version re-worded before the build: the noun reader took
+  "mine" for a mine, so former-named.5 T reads "{other} and I each took our own share; fair enough.". No line declares a
+  need: every one is admitted wherever its bond stands.
+- THE PLAN (`personGrounds.js :: hearthGroundOf`, its `bondOption`): a present or past bond whose other has a card (on
+  the roster, with a name the door prints) ALWAYS speaks the named pool of its kind (`wed-named`, `courting-named`,
+  `former-named`); a bond whose other has no card speaks `hearth-wed`, `hearth-courting` or `hearth-former`; a late
+  spouse is never on the roster and speaks `hearth-late`. NOTHING IS CUT. `VOICES_TUNING.hearth.wedNamed` (0.6) FALLS
+  AWAY as a value (for the owner's signing, below). The options a holder has are as many as before, so the keyed draws of
+  which and whether move nothing else; no birth moves (the bonds test holds the record byte for byte), nothing is stored.
+- RED FIRST: `voicesBonds.test.js`, "the hearth names the other wherever the other has a card", red before the code
+  (`pv-village-0 Ottmar Schäfer person.hearth-wed: expected 'person.hearth-wed-named'`), green after. THE PLANT: a former
+  spouse with a card spoken of by the unnamed pool; red (`pv-village-0 Yolanda Klein person.hearth-former`); restored,
+  `personGrounds.js` sha256 `08833e50...c29a70` equal. After the plant, one type annotation on `bondOption` alone (the domain-strict gate refused the push without it;
+  no behaviour moves; the bonds test green again, 8 of 8).
+- Through the converter (530 rows in 106 pools in its block) and the door (`+10 added`, no id retired or re-worded). The
+  data test's counts move by the ten rows and two pools (signed below).
+- RUN BY NAME: the voices' 14 files under `tests/domain/voices/`, `data/voicesLines`, `security/voicesVeil`,
+  `components/{voicesShareSilent,cardRootsOwnerOnly,cardBondOwnerOnly,voicesOnlyInTheSlot,CardVoice,cardVoiceSites}`,
+  `lint/{stablePickIds.walker,presumptionClasses.walker,styleLaw.walker,voicesLinesImporters}`, `ui/peopleRollProves`: 25
+  of 27 files, 341 of 343; the two reds are the base's two (dp-metropolis-10's liar; "the live card reads the store's
+  town"), as PEOPLE VOICES 2's STATE classes them.
+
+## UNIT 6: THE RUMORS' FOUR (N-114 point 2 (c), read on the record at 05:05 UTC; the message of 04:40 UTC had not reached the seat)
+
+Through the rumors' own converter (`node scripts/gen-rumor-lines.mjs`, then `--check` equal; the door: the baseline
+matches, no pick id moves), in RUMORS 1's table `docs/chair/2026-12-13/nineteenth/rumors/R1-rumor-lines.tsv`, the one
+change of the rumors' files this seat may make (N-114 point 1):
+
+| row | old | new |
+|---|---|---|
+| `noun.trouble.indebted` | the town's debts | the town's debt |
+| `noun.trouble.politically_fractured` | the quarrels at the top | the feud at the top |
+| `noun.trouble.mass_migration` | the crowds on the road | the crush on the roads |
+| `true.cold-power`, the fifth | Whatever {otherPower} wants, {power} will stand against it. | {power} will stand against anything {otherPower} might want. |
+| `half.crime`, the third | There is more behind {house} than its sign says; {crime}, folk say. | There is more behind {house} than the sign says; {crime}, folk say. |
+| `teller.temple` | a sexton | a caretaker |
+| `so.false.something` (the chair's message of 05:02 UTC, a fifth row) | Not this, but there is something against {target}. | Not this. What {target} does keep is on their card. |
+
+THE FIFTH ROW (the chair's message of 05:02 UTC, read after the close): a stored secret is not always a thing against its keeper, so the maker is sent to the card. The whisper's note joins it as a sentence (`whisper.js` lowers its first letter and drops its last stop): read on born towns, "DM In truth, not this. What Bertha Ritter does keep is on their card.". Run again by name after it: the rumors' two, `voicesWhisper`, `rumorsTabFaces`, `styleLaw`, `presumptionClasses`, `stablePickIds`: 7 of 7 files, 99 of 99. No rumors' test pinned a moved word. READINGS TAKEN (N-96 (b)): "a caretaker" replaces "a sexton", the one teller of the temple's that is a faith's own
+office. RUN BY NAME: `domain/rumors/{rumorWords,townRumors}`, `domain/voices/voicesWhisper`,
+`components/rumorsTabFaces`, `lint/{styleLaw,presumptionClasses,stablePickIds}.walker`, `domain/viabilityTruePage`: 8
+of 8 files, 163 of 163.
+
+## UNIT 4: THREE ANCHORS (signed in advance)
+
+`tests/domain/voices/voicesBonds.test.js`, "every bound of a named pair holds": its three bare negatives (no `family`
+tie; a present pair, no `rival`; no `enemy`) each gain the positive form of the same assertion in the same test: for
+each kind, where a pair of the births holds it, the same `tiesOf` answers `toContain(kind)`, and the births are held to
+meet each kind (family, rival and enemy are all met over the 48). Each negative carries its one-line `// anchored:`
+marker. Nothing else of the file changes. THE WALKER (`tests/lint/negativeAssertionAnchor.walker.test.js`): before, it
+names this file with 3 sites (18 files in all); after, not at all (17). Its other rows are other lanes' (the rumors' tab
+and words, the whisper's one, the staple's, the joins', the security and ui files), and its second red ("the
+generation-facing quarantine") is the staple's rows: not this seat's. The bonds test 8 of 8.
+
+## UNIT 5: THE SAMENESS TABLE, TURNED (05:25 UTC), A MEASURE ONLY
+
+On this lane's tip after unit 4 (`a817b8f34`): five towns a tier made as a person makes them (`birthConfig({ settType
+})`, seeds `same-<tier>-<0..4>`), the owner's page (`voicePlanOf(s, { audience: OWNER_AUDIENCE })`), from a scratch
+measure outside the repository (nothing committed). THE CLASSES of a quote, by the words of the version it prints: BY
+NAME, a slot the town fills (a person, a power or house, a good, an event, a crisis); A STORED FEATURE BY ITS KIND, no
+slot but the line declares the record's fact it stands on (its needs, card words, crisis or power words; or a like or
+dislike of the place, keyed on the stored tier, land, route, safety, table or mix); NOTHING, neither. A card's own
+quote stands on that card (a house's, a power's, a tradition's), so a line that names nothing in its words is still
+read beside the thing it is of. "Lines met twice": one line's one version met on two or more of the five pages.
+
+**village** (seeds `same-village-0..4`)
+
+| town | person cards | quotes | grounds spoken (a person's ground, or the card's kind in brackets) | roots lines | bond lines |
+|---|---|---|---|---|---|
+| Gründorf | 8 | 5 | likes 1, (power) 2, (tension) 1, (tradition) 1 | 8 | 2 |
+| Uxmaltitlan | 9 | 2 | likes 1, (tension) 1 | 9 | 3 |
+| Eleftpolis | 8 | 3 | memory 1, (power) 1, (tension) 1 | 8 | 0 |
+| Kripavaram | 14 | 4 | debt 1, likes 1, (power) 1, (tradition) 1 | 14 | 7 |
+| Stormholm | 8 | 3 | (institution) 2, (tradition) 1 | 8 | 2 |
+
+Of the 17 quotes a reader of the five meets: 2 name something of their town by name, 3 name a stored feature by its kind, 12 name nothing in their words (of the person cards' 5: 2, 3, 0). Lines met twice: 0.
+
+**town** (seeds `same-town-0..4`)
+
+| town | person cards | quotes | grounds spoken (a person's ground, or the card's kind in brackets) | roots lines | bond lines |
+|---|---|---|---|---|---|
+| Linzhou | 19 | 8 | memory 1, self 1, work 1, (power) 2, (tension) 1, (tradition) 2 | 19 | 8 |
+| Grünhausen | 33 | 9 | economy 1, roots 1, (crisis) 1, (institution) 2, (power) 2, (tension) 1, (tradition) 1 | 33 | 9 |
+| Knockmere | 25 | 5 | favour 1, work 1, (institution) 1, (tension) 1, (tradition) 1 | 24 | 7 |
+| Ulandavan | 28 | 8 | hearth 1, work 1, (institution) 2, (power) 3, (tension) 1 | 28 | 9 |
+| Petentzal | 20 | 5 | self 1, standing 1, tie 1, (power) 1, (tension) 1 | 20 | 1 |
+
+Of the 35 quotes a reader of the five meets: 6 name something of their town by name, 5 name a stored feature by its kind, 24 name nothing in their words (of the person cards' 12: 5, 0, 7). Lines met twice: 1 (SAID.power.lesser-contender.1 welcoming x2).
+
+**city** (seeds `same-city-0..4`)
+
+| town | person cards | quotes | grounds spoken (a person's ground, or the card's kind in brackets) | roots lines | bond lines |
+|---|---|---|---|---|---|
+| Qasrdarya | 57 | 8 | debt 1, dislikes 1, hearth 1, (power) 2, (tension) 2, (tradition) 1 | 56 | 11 |
+| Linling | 62 | 5 | self 1, standing 1, (institution) 3 | 61 | 13 |
+| Izamxochitl | 41 | 9 | economy 1, memory 1, roots 1, (institution) 3, (power) 1, (tradition) 2 | 40 | 9 |
+| Wutian | 66 | 7 | want 1, (institution) 3, (power) 2, (tension) 1 | 65 | 24 |
+| Weißstift | 78 | 10 | dislikes 1, favour 1, likes 1, (institution) 2, (power) 1, (tension) 3, (tradition) 1 | 76 | 16 |
+
+Of the 39 quotes a reader of the five meets: 6 name something of their town by name, 4 name a stored feature by its kind, 29 name nothing in their words (of the person cards' 12: 5, 3, 4). Lines met twice: 0.
+
+WHAT THEY SHOW, one sentence each: the person cards speak on many grounds and no two towns of a tier speak on the same
+set; nearly every person card carries a roots line, and about a quarter to a third of them a bond line, so the fact
+beside the words differs town to town; of all the quotes, those that name the town's own are a sixth to a fifth, and
+most quotes that name nothing by their words are the cards' own (a house's, a power's, a tradition's, a tension's),
+while a person's quotes mostly name a person, an event or the place; the reader of five towns meets one line twice in
+the towns and none in the villages or the cities. THE CHAIR RULES ONE UNIT ON THIS; it is not this seat's.
+
+## SIGNED BY THE SEAT (N-96), PEOPLE VOICES 3
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/lint/stablePickIds.baseline.json` | 2 digests | 2 digests re-worded in place by the door | units 1 and 2's two re-worded lines; no id added or retired |
+| `P2-place-lines.tsv` (unit 1) | the chair's wording | taken as given | |
+| `P1-person-lines.tsv` (unit 2) | the chair's "Strength like {power}'s ..." | "Strength like that of {power} ..." | a plural power's name would print "Creditors's" (N-96 (b)) |
+| `tests/data/voicesLines.test.js` (unit 3) | 848 lines in 158 pools | 858 in 160 (`+ 10`, `+ 2`) | the hearth's two named pools |
+| `tests/lint/stablePickIds.baseline.json` (unit 3) | | 10 ids added by the door | the same rows |
+| `tests/data/voicesLines.test.js` (unit 2's arm) | the brief's class: no article, no adjective | the adjective's arm on the slots whose names carry an article | the whisper's "Poor {other}" prints right (N-96 (b)) |
+
+## FOR THE OWNER'S SIGNING (PEOPLE VOICES 3)
+
+- `voicesTuning.js :: VOICES_TUNING.hearth.wedNamed` (0.6) FELL AWAY as a value (unit 3): one whose other has a card
+  names them always. Old `{ odds: 0.3, wedNamed: 0.6, first: 0.5 }`, new `{ odds: 0.3, first: 0.5 }`.
+- NEW AND RE-WORDED VISIBLE LINES on the owner's page alone: unit 1's one, unit 2's one, unit 3's ten (`LINES-3.md` at the close).
+
+## THE CLOSE
+
+`LINES-3.md` beside `LINES.md`, FOR THE OWNER, in plain words: the ten new lines by pool and disposition; every
+re-worded line old beside new (units 1, 2 and 6); unit 5's tables with one sentence each. Units in order of building,
+with their commits: the merge `ef1a4fabe`; U1 `8ab94751e`; U2 `56b5fc48f`; U3 `6da2e3056`; U6 `58da5596e`; U4 `a817b8f34`;
+U5 `92ebf65db`; the close, the commit that carries this section.
+
+## FOR THE JOINER (PEOPLE VOICES 3)
+
+- THIS LANE HOLDS THE RUMORS' LANE at `16922e6e1fba9f93c80a2e716304d09005325edc` exactly (RUMORS 1's close; merged once,
+  `ef1a4fabe`, no conflict). The join's merge 21 is that same commit, so the voices' lane after it meets no conflict of
+  the rumors' files but those below.
+- FILES THIS SEAT CHANGED after `337d9c77847f` (merge 20), beyond the rumors' merge (PEOPLE VOICES 2's `c648ca694`
+  changed this STATE alone): `src/domain/voices/personGrounds.js` (`hearthGroundOf` alone), `src/domain/voices/voicesTuning.js`
+  (`hearth` alone), `src/data/voices/saidLines.js` (the converter's block), `src/data/rumors/rumorLines.js` (the rumors'
+  converter's whole file), `tests/data/voicesLines.test.js` (its counts and one arm), `tests/domain/voices/voicesBonds.test.js`,
+  `tests/lint/stablePickIds.baseline.json`, and the tables `P1-person-lines.tsv`, `P2-place-lines.tsv`,
+  `P2-hearth-lines.tsv`, `rumors/R1-rumor-lines.tsv`, with this STATE and `LINES-3.md`.
+- GENERATED, NEVER MERGED BY HAND: `saidLines.js` by `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`
+  (it reads the person, place, hearth and whisper tables); `rumorLines.js` by `node scripts/gen-rumor-lines.mjs` (`--check`
+  compares); the pick ids' baseline by `node scripts/stable-pick-ids-door.mjs --write`. After a merge, re-run the three.
+- THE COUNTS AT THIS TIP: the converter's block 530 rows in 106 pools; the data test 858 lines in 160 pools; the
+  rumors' data 70 pools, 194 lines; the door's baseline 162 scopes, 1731 ids.
+- REDS BY NAME AT THIS TIP, EACH THE BASE'S (red at `c648ca694` or at `6da2e3056` before the unit that would touch it):
+  `voicePlan.test.js` dp-metropolis-10's liar; `ui/peopleRollProves` "the live card reads the store's town";
+  `lint/presumedThings.walker` ARM 1 (PEOPLE VOICES 2's "There's no law worth the name here." and the rumors' "the
+  traffic underground") and ARM 2 (the mills: the staple's); `lint/negativeAssertionAnchor.walker` (other lanes' files;
+  this lane's `voicesBonds.test.js` is off its list). NO BIRTH MOVES; nothing is stored.
+
+## NAMED, NOT BUILT (PEOPLE VOICES 3)
+
+- `presumedThings` ARM 1 names PEOPLE VOICES 2's "There's no law worth the name here." (`dislikes-safety-lawless.2`,
+  cautious), which the chair's reading let stand as written: the guard wants the line to declare the law it names. Not
+  of this brief; the chair's to rule.
+- The guard's adjective arm holds the slots whose names carry an article; an adjective before a person's name ("Poor
+  {other}") prints right and is not held.
+
+## RESUME PLAN (PEOPLE VOICES 3)
+
+THE BRIEF IS BUILT WHOLE: U1 to U5 of the start file and U6 of N-114 point 2 (c) with the fifth row of the chair's message of 05:02 UTC, and the close. NOTHING IS LEFT OF
+THIS SEAT'S UNITS. A successor (on any account) starts from this file alone: read COMMON-NINETEENTH whole, the start
+file named at the head of this section, and the chair's entries on the record newer than N-114 that name this seat or
+lane; a further unit reaches it only by such an entry or a message of the chair's, and binds it as a start file does.
+The chair's ruling on unit 5's table is NOT a successor's to begin unless an entry gives it. Every line change: edit
+the table, then the converter (`convert-person-lines.mjs` for a person's lines; `scripts/gen-rumor-lines.mjs` for the
+rumors'), then `node scripts/stable-pick-ids-door.mjs --write`; never by hand; move `tests/data/voicesLines.test.js`'s
+counts by the rows added or cut. Run by name: the voices' 14 files under `tests/domain/voices/`, `data/voicesLines`,
+`security/voicesVeil`, `components/{voicesShareSilent,cardRootsOwnerOnly,cardBondOwnerOnly,voicesOnlyInTheSlot,CardVoice,cardVoiceSites}`,
+`lint/{stablePickIds.walker,presumptionClasses.walker,styleLaw.walker,voicesLinesImporters}`, `ui/peopleRollProves`; for
+the rumors' table `domain/rumors/{rumorWords,townRumors}`, `domain/voices/voicesWhisper`, `components/rumorsTabFaces`.
+The reds above are the base's.
+
+## LOG (PEOPLE VOICES 3) (the times are the commits' own clock, UTC)
+
+- 04:38 the rumors' lane merged once at `16922e6e1fba` (`ef1a4fabe`), after the lane read by name at `c648ca694` and
+  COMMON, the start file (sha256 matched) and N-107, N-108, N-112, N-113 read.
+- 04:41 U1 (`8ab94751e`). 04:49 U2 (`56b5fc48f`); the scan's count sent.
+- 05:05 N-114 read on the record: U6 (the rumors' four) named for this seat.
+- 05:08 U3 (`6da2e3056`; its first push refused by the domain-strict gate: one type annotation added, the commit amended
+  before any push of it).
+- 05:19 U6 (`58da5596e`) and U4 (`a817b8f34`). 05:25 U5 (`92ebf65db`); its table sent.
+- The close: LINES-3.md and this STATE whole, the commit after U5.
+- 05:35 U6's fifth row (`so.false.something`, the chair's message of 05:02 UTC, which reached the seat at 05:32 with the one of 04:40 UTC that words the four as N-114 does), the commit after the close.
+
+# PEOPLE VOICES 4
+
+Seat: PEOPLE VOICES 4, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the successor of
+PEOPLE VOICES 3 on this lane. Start file `docs/chair/2026-12-13/nineteenth/prompts/START-PEOPLE-VOICES-4.txt` on the
+record at `67b78e19cb8b`, sha256 `dc012953...11704`, matched. The lane read by name at seating:
+`bfe3132a5e81dc8237a15d830f4cc5c1506b6093`, equal to the checkout. Read: COMMON whole; the start file and the paragraphs
+it points to (PEOPLE VOICES 3's, 2's and 1's start files); N-107 points 1 and 2, N-108 point 1, N-112 point 1, N-115
+point 8, N-116 (the last entry at seating; none newer names this seat).
+
+## UNIT 1: THE BASE (06:08 UTC on 2026-12-14)
+
+- `npm ci` exit 0. The three push gates: type ratchet 167 of 167; domain strict 1113 of 1113; lint 0 errors, 40
+  warnings. All three exit 0.
+- THE GENERATORS WITH THEIR CHECK: `node scripts/gen-rumor-lines.mjs --check` exit 0 (the rumors' file is what its table
+  makes); `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs` (106 pools, 530 rows) leaves
+  `saidLines.js` byte for byte (no diff); `node scripts/stable-pick-ids-door.mjs`: the baseline matches the tree (162
+  scopes, 1731 ids).
+- THE VOICES' AND THE RUMORS' TEST FILES BY NAME, 31 files: `tests/domain/voices/` its 14, `domain/rumors/{rumorWords,townRumors}`,
+  `data/voicesLines`, `security/voicesVeil`, `components/{voicesShareSilent,cardRootsOwnerOnly,cardBondOwnerOnly,voicesOnlyInTheSlot,CardVoice,cardVoiceSites,rumorsTabFaces}`,
+  `lint/{stablePickIds.walker,presumptionClasses.walker,styleLaw.walker,voicesLinesImporters,presumedThings.walker}`,
+  `ui/peopleRollProves`: 28 of 31 files green, 403 of 407 tests. THE FOUR REDS, each the base's as PEOPLE VOICES 3's FOR
+  THE JOINER names it: `voicePlan.test.js` dp-metropolis-10's liar; `ui/peopleRollProves` "every state the module names
+  is run on each town"; `presumedThings.walker` ARM 1 (two: `saidLines.js :: law :: "There's no law worth the name
+  here."` and `rumorLines.js :: openTrade :: "the traffic underground"`, THIS SEAT'S UNIT 2); ARM 2 (twelve lines of a
+  mill: the staple's, not this lane's).
+
+## UNIT 2: THE TWO LINES THE WORD-TO-THING WALKER NAMES (06:15 UTC; the label first pushed read 06:27, a slip: the clock read 06:15)
+
+NO REGISTER ROW, in either register. THE MOVE TAKEN, of the two honest ones (N-96 point 1 (b)): RE-WORDED, both. Neither
+ground's stored fact is the thing the walker reads, so to declare it would claim a fact the ground does not stand on.
+The lawless ground stands on the law's band or a crime wave, not on a missing watch or garrison (the walker's `law` reads
+those two). The rumor's noun stands on a house of crime of its kind, not on open trade (the walker's `openTrade` reads
+"traffic").
+
+| line | old | new |
+|---|---|---|
+| `SAID.person.dislikes-safety-lawless.2`, cautious (`P2-place-lines.tsv`) | There's no law worth the name here. | There's no order worth the name here. |
+| `RUM.noun.crime.tunnels.1` (`rumors/R1-rumor-lines.tsv`) | the traffic underground | the business underground |
+
+- The lawless line keeps the meaning the chair ruled for PEOPLE VOICES 3: the stored condition in a person's mouth,
+  naming no one and judging no named power. It also keeps its cautious disposition. The rumor's noun stays singular, so
+  the five `half.crime` frames that carry it ("{crime} runs through {house}", "{crime} goes on behind {house}") still
+  agree. It also avoids a fifth "trade" beside its four neighbours (the under-the-counter trade, the trade in stolen
+  goods, in secrets, in protection).
+- THROUGH THE CONVERTERS: `convert-person-lines.mjs` (106 pools, 530 rows; that one line of `saidLines.js` moved);
+  `gen-rumor-lines.mjs` then `--check` equal (70 pools, 194 lines); the door `--write`: `+0 added | 0 retired | 1
+  re-worded`. No other line moved.
+- PROVED, RUN BY NAME: `lint/presumedThings.walker` ARM 1 GREEN (at the base it was red with exactly these two; now at
+  nought); its ARM 2 red with the base's twelve mill lines alone, no more and no fewer. Also green:
+  `data/voicesLines`, `domain/rumors/{rumorWords,townRumors}`, `domain/voices/{voicesPlaceGrounds,voicesWhisper}`,
+  `components/rumorsTabFaces`, `lint/{stablePickIds,styleLaw,presumptionClasses}.walker`. In all, 9 of 10 files and 165
+  of 166 tests; the one red is ARM 2's base red.
+
+## UNIT 3: THE LEAN (06:29 UTC)
+
+### MEASURE FIRST: BY WHAT RULE A PERSON'S CARD TAKES ITS GROUND TODAY
+
+`voicePlan.js :: chooseLine`, for a card with grounds (`personGrounds.js`), at the lane's tip after unit 2 (`0cef77e89`):
+1. THE DOMAIN: every line of every ground's pool this speaker may say (their mouth, their temper's version, its card
+   words, its slots filled), less a line barred on the page (a tie already spoken of; missing home said once).
+2. OPEN: the domain's lines not yet printed on the page and admitted by the one door (the record's needs and excludes).
+3. FRESH: the open grounds no card of the page has spoken on.
+4. THE ORDER: (i) a place ground (`likes` or `dislikes`) that is fresh is spoken first; (ii) else, the hearth where it is
+   fresh, on a keyed draw under `hearth.first` (0.5); (iii) ELSE THE FRESH GROUNDS (or, where none is fresh, all the open
+   ones) ARE RANKED BY A RENDEZVOUS RANK on the town's key and the card's id, and the first is taken. Nothing in this rank
+   looks at what a line names. Then the line is drawn from that ground alone by the door's ranked mode.
+5. THE CAPS: three quotes a tab, one a person a page; no two person cards on one ground while another stood open; one
+   side of a tie; a line prints once a town. The draws are keyed, so the same card in the same town picks the same.
+
+THE CLASSES of a printed quote, by the version it prints (PEOPLE VOICES 3's): NAMES the town's own where the version
+carries a slot the town fills; across all the pools the slots are `{other}` and `{partner}` (a person), `{power}` and
+`{seat}` (a power or house), `{ruler}`, `{event}`, `{good}`, `{crisisNoun}`, each the town's own. A STORED FEATURE BY ITS
+KIND where there is no slot but the line declares a fact (needs, card, crisis or power words) or is of the place. NOTHING
+where neither holds. "HELD ANOTHER GROUND THAT NAMES": among the card's other grounds, a line this speaker may say, not
+printed elsewhere on the page, admitted by the door, whose version carries a slot.
+
+From a scratch measure outside the repository (nothing committed); the five towns a size reproduce PEOPLE VOICES 3's
+table exactly:
+
+| set | person quotes | name nothing | of those, held another ground that names |
+|---|---|---|---|
+| five villages (`same-village-0..4`) | 5 | 0 | 0 |
+| five towns (`same-town-0..4`) | 12 | 7 | 7 |
+| five cities (`same-city-0..4`) | 12 | 4 | 4 |
+| PEOPLE VOICES 1's 180 births (`pv-<tier>-0..29`) | 255 | 95 | 92 |
+
+So nearly every card that named nothing could have named the town's own: the rank in step (iii) does not weigh it.
+
+### THE BUILD, RED FIRST
+
+- ONE TUNING WEIGHT: `voicesTuning.js :: VOICES_TUNING.lean.ownFirst` = 0.75, named in its head note. It is the owner's
+  to sign, and its register row is NAMED, not written (below).
+- THE PICK (`voicePlan.js`): each line of the domain carries `names` (its version holds a slot). At step (iii) only, where
+  the grounds to rank hold a ground with an open line that names beside a ground with none, a keyed draw
+  (`voices.lean::<card>`, under `ownFirst`) ranks the grounds that name alone, and the line is drawn from their lines that
+  name. Otherwise the grounds rank as before. Steps (i) and (ii) go before it unchanged. A card that holds no ground that
+  names speaks on what it holds. No ground is taken from any card: the lean changes which ground comes first, never which
+  grounds a card holds. The head note's third decision says so in one sentence.
+- RED FIRST: `tests/domain/voices/voicesPersonGrounds.test.js`, a new arm, "the lean: a card that could speak on what is
+  the town's own mostly does". Over its eight born towns it takes the person quotes on a ground the lean governs (not the
+  place, not the hearth) whose card held a free line that names; at least three in four of those quotes must name. RED
+  BEFORE THE CODE: `4 of 12 name what is the town's own` (0.33). GREEN AFTER, 5 of 5 tests in the file.
+- THE PLANT, ONE: the lean's condition made `false &&` in `voicePlan.js`; the arm went red (`4 of 12`). Restored, and
+  `voicePlan.js` sha256 `d941d3866cdf...3108b387` is equal before and after.
+
+### WHAT DOES NOT MOVE, SAID BEFORE BESIDE AFTER (the 180 births)
+
+| what | before | after |
+|---|---|---|
+| person quotes (the caps: no card gains or loses a quote) | 255 | 255 |
+| spoken on `likes` | 28 | 28 |
+| spoken on `dislikes` | 30 | 30 |
+| spoken on `hearth` | 16 | 16 |
+| spoken on `whisper` | 1 | 2 |
+| who holds a place, a hearth or a bond (`personGrounds.js`, `bonds.js`, untouched) | as their rows | the same |
+| the cards' own quotes (a house's, a power's, a tradition's, a tension's), by class, town by town | | the same |
+| lines a reader of five towns meets twice (village, town, city) | 0, 1, 1 | 0, 1, 1 |
+
+The PEPPERING holds. Who holds a like, a dislike, a hearth or a bond is drawn in files this unit does not touch, and the
+three spoken counts do not move, so no row's bounds are left and the weight stands at 0.75. ONE MORE WHISPER is spoken
+(a whisper names a person, so the lean may reach it). The whisper's bar, who may hold one, and every limit of a whisper
+and a rumor are untouched: it is said here, not cured. The DM's note rides every whisper as before. Nothing is stored and
+no birth moves: the plan is made at view time from the born record, and the bonds test holds the record byte for byte.
+NO READER'S PAGE GAINS A QUOTE: `voicesPersonGrounds` "no reader's page gains a quote", `security/voicesVeil` and
+`components/voicesShareSilent` are green. THE SAME PERSON IN THE SAME TOWN SAYS THE SAME ON EVERY VIEW: the measure run
+twice, in two processes, over all 195 births, gives byte-equal output.
+
+### THE SAMENESS TABLE, TURNED AGAIN (the same towns, before beside after)
+
+| set | person quotes | name the town's own | a stored feature | name nothing |
+|---|---|---|---|---|
+| five villages | 5 | 2, 2 | 3, 3 | 0, 0 |
+| five towns | 12 | 5, 11 | 0, 0 | 7, 1 |
+| five cities | 12 | 5, 9 | 3, 3 | 4, 0 |
+| the 180 births | 255 | 99, 162 | 61, 58 | 95, 35 |
+
+The grounds spoken, town by town, after: Linzhou memory, standing, ruler; Grünhausen favour, memory; Knockmere work,
+favour; Ulandavan hearth, standing; Petentzal tie, memory, standing; Qasrdarya debt, dislikes, hearth; Linling standing,
+ruler; Izamxochitl memory, tie, ruler; Wutian members; Weißstift favour, likes, dislikes. The villages do not move. Over
+the 180 births the grounds that name gain (memory 17 to 31, ruler 11 to 19, tie 20 to 27, debt 12 to 21, members 8 to
+15) and those that name nothing give way (self 24 to 8, roots 21 to 9, work 21 to 8, want 17 to 4, economy 5 to 0).
+The one person quote of the towns that still names nothing (Isolde Murray, Knockmere, on their work) fell outside the
+weight's share. The cards' own quotes (houses, powers, traditions, tensions) do not move.
+
+### RUN BY NAME (after the build)
+
+The base's 31 files and `lint/tuningRegister.walker`: 28 of 32 files, 475 of 484 tests. THE NINE REDS: the base's four
+(the dp-metropolis-10 liar; `peopleRollProves`; `presumedThings` ARM 2's twelve mill lines; ARM 1 is now green, unit 2)
+and `tuningRegister.walker`'s six. Those six are red at `0cef77e89` alike, run there in a scratch worktree: the inventory
+pins `VOICES_TUNING` at its first nine leaves and never banked PEOPLE VOICES 2's `place` and `hearth`. This unit adds
+two lines to them, `keys 5 -> 8` (it read `5 -> 7`) and `lean.ownFirst has no unit`: the register row NAMED for the
+owner's signing, not written by this seat.
+
+## N-118 POINT 5, READ ON THE RECORD BEFORE THE CLOSE (06:31 UTC)
+
+The chair names three bare negatives "in the voices' bonds' test file" on the joined tree as this seat's (its message of
+06:16 UTC, which has not reached the seat). ON THIS LANE THEY ARE ALREADY ANCHORED: PEOPLE VOICES 3's unit 4
+(`a817b8f34`) gave each its positive form and its marker. The joined tree lacks them only because this lane has not
+joined since merge 20. RUN HERE: `lint/negativeAssertionAnchor.walker` does not name
+`tests/domain/voices/voicesBonds.test.js` (nor this seat's new arm in `voicesPersonGrounds.test.js`). It names only
+RUMORS 1's files (`components/rumorsTabFaces` 4, `domain/rumors/rumorWords` 1, `domain/voices/voicesWhisper` 1), as
+PEOPLE VOICES 3's STATE says. They are not of this ruling, and NOTHING IS BUILT FOR IT: the three join with this lane.
+
+## THE CLOSE (06:35 UTC)
+
+`LINES-4.md` beside this file, FOR THE OWNER, in plain words: the two lines old beside new; the lean in two sentences;
+the table before and after; the ten cards whose quote moved on the five towns and five cities, before and now.
+
+THE UNITS, with their commits: U1 the base `c0b01848e`; U2 the two lines `0cef77e89`; U3 the lean `d464ac258`; U4 the
+close, the commit that carries this section.
+
+## SIGNED BY THE SEAT (N-96), PEOPLE VOICES 4
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/lint/stablePickIds.baseline.json` (U2) | 1 digest | the same id, re-worded in place by the door | the lawless line's one version; no id added or retired (the rumors' ids are not in the door's scopes) |
+| `P2-place-lines.tsv`, `R1-rumor-lines.tsv` (U2) | to declare the thing, or to re-word | re-worded, both | neither ground stands on the walker's thing (N-96 (b)) |
+| `voicePlan.js` (U3) | the lean's form | a keyed draw under one weight at the rank step, after the place and the hearth; the leaned ground's lines that name | the cheaper of two equal forms (a weighted rank was the other), and the place's and hearth's counts stay as they are (N-96 (b)) |
+| `voicesTuning.js` (U3) | | `lean.ownFirst` 0.75 | three in four, a lean and not a rule; no row's bounds left, so not lowered |
+| `voicesPersonGrounds.test.js` (U3) | | one arm; the bar at three in four | red 4 of 12 (0.33) before, green after |
+| `voicePlan.js` head note (U3) | | one sentence in the third decision | nothing cites this file by line (searched) |
+
+## FOR THE OWNER'S SIGNING (PEOPLE VOICES 4)
+
+- NEW: `voicesTuning.js :: VOICES_TUNING.lean.ownFirst` = 0.75 (old: none). Its unit is a probability. ITS REGISTER ROW
+  IS NAMED, NOT WRITTEN: `tests/lint/.tuning-register.json` and `.tuning-inventory.json` hold `VOICES_TUNING` at its
+  first nine leaves (keys 5). Merges since have made it 7 keys; this makes it 8, with `place`, `hearth` and `lean`
+  unbanked. Held by `tests/lint/tuningRegister.walker.test.js` (red at the base for the same row) and, for the lean's
+  effect, by `voicesPersonGrounds.test.js`'s arm.
+- RE-WORDED VISIBLE LINES on the owner's page alone: unit 2's two (above and in `LINES-4.md`). The lean changes which line
+  a card says, never a line's words: the ten cards in `LINES-4.md`.
+
+## FOR THE JOINER (PEOPLE VOICES 4)
+
+- FILES THIS SEAT CHANGED after `bfe3132a5e81` (PEOPLE VOICES 3's close): `src/domain/voices/voicePlan.js` (`domainOf`'s
+  `names`; `chooseLine`'s rank step; one head-note sentence), `src/domain/voices/voicesTuning.js` (`lean`),
+  `tests/domain/voices/voicesPersonGrounds.test.js` (one arm, its imports, its head note),
+  `src/data/voices/saidLines.js` and `src/data/rumors/rumorLines.js` (GENERATED: re-run the converters after a merge,
+  never merge by hand), `tests/lint/stablePickIds.baseline.json` (the door, `--write`), the tables
+  `people-voices-2/P2-place-lines.tsv` and `rumors/R1-rumor-lines.tsv` (one row each), and this STATE with `LINES-4.md`.
+- THE COUNTS AT THIS TIP, unmoved: the converter's block 530 rows in 106 pools; the data test 858 lines in 160 pools; the
+  rumors' data 70 pools, 194 lines; the door's baseline 162 scopes, 1731 ids.
+- REDS BY NAME AT THIS TIP, EACH THE BASE'S: `voicePlan.test.js` dp-metropolis-10's liar; `ui/peopleRollProves` "every state
+  the module names is run on each town"; `presumedThings.walker` ARM 2 (the twelve mill lines, the staple's; ARM 1 is
+  GREEN); `tuningRegister.walker` six (`VOICES_TUNING`'s row unbanked since PEOPLE VOICES 2; this seat adds `keys 5 -> 8`
+  and `lean.ownFirst has no unit`); `negativeAssertionAnchor.walker` (the rumors' files only).
+- QUOTES OF A PERSON'S CARD MOVE by design (the lean). No birth moves; nothing is stored; no reader's page gains a quote.
+
+## NAMED, NOT BUILT (PEOPLE VOICES 4)
+
+- `SAID.person.standing-middle.5`, warm: "{power} has friends here, and that's worth a lot." takes a singular verb, so a
+  plural power's name prints "The Merchant Guilds has friends here". The lean now speaks it more often (Linzhou, in
+  `LINES-4.md`). PEOPLE VOICES 3's scan held articles and adjectives before a slot, not a verb's number after one. Not of
+  this brief: one re-wording for the chair to rule.
+- One more whisper spoken over the 180 births (1, then 2): the lean reaches a whisper because it names a person. If the
+  chair wants the whisper outside the lean, that is one clause in `chooseLine`, not built.
+- The tuning register's row for `VOICES_TUNING` (`place`, `hearth`, `lean`): the owner's.
+- History files of the rumors' and PEOPLE VOICES 2's seats (`rumors/RUMORS.md`, `rumors/STATE.md`, `LINES.md`) still quote
+  the two old wordings, as the record of what was.
+
+## RESUME PLAN (PEOPLE VOICES 4)
+
+THE BRIEF IS BUILT WHOLE: units 1 to 4 of the start file. N-118 point 5's three anchors are already on this lane
+(above). NOTHING IS LEFT OF THIS SEAT'S UNITS. A successor on any account starts from this file alone. Read
+`COMMON-NINETEENTH.md` whole on the chair's record (`lane/chair-2026-11-08`), the start file named at the head of this
+section, and the chair's entries in `CHAIR-HANDOFF-NINETEENTH.md` newer than N-118 that name this seat or lane. A further
+unit reaches a successor only by such an entry or a message of the chair's, and binds it as a start file does. The base
+figures stand here (COMMON point 16 (d)): run by name only the files a unit touches. HOW A LINE CHANGES: edit its table,
+then `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs` (a person's lines) or `node
+scripts/gen-rumor-lines.mjs` (the rumors'), then `node scripts/stable-pick-ids-door.mjs --write`; never by hand; move
+`tests/data/voicesLines.test.js`'s counts by the rows added or cut. HOW THE LEAN IS TUNED: `VOICES_TUNING.lean.ownFirst`
+alone, then run `domain/voices/voicesPersonGrounds` (its arm holds three in four at 0.75; a lower value may need the bar
+moved, which is the owner's to sign). THE FILES TO RUN BY NAME: the 14 under `tests/domain/voices/`,
+`domain/rumors/{rumorWords,townRumors}`, `data/voicesLines`, `security/voicesVeil`,
+`components/{voicesShareSilent,cardRootsOwnerOnly,cardBondOwnerOnly,voicesOnlyInTheSlot,CardVoice,cardVoiceSites,rumorsTabFaces}`,
+`lint/{stablePickIds.walker,presumptionClasses.walker,styleLaw.walker,voicesLinesImporters,presumedThings.walker,tuningRegister.walker}`,
+`ui/peopleRollProves`. The reds above are the base's. Push only by `git push origin
+HEAD:refs/heads/lane/people-voices-2-2026-12-14`, never an equal head, no pull request.
+
+## LOG (PEOPLE VOICES 4) (UTC, from `date -u`)
+
+- 05:56 seated; the lane read by name at `bfe3132a5e81`, equal; COMMON, the start file (sha256 matched), the pointed
+  paragraphs and N-107, N-108, N-112, N-115, N-116 read.
+- 06:08 U1 the base (`c0b01848e`); the first message sent.
+- 06:15 U2 (`0cef77e89`). Its header first read 06:27, a slip, corrected in U3's commit.
+- 06:29 U3 (`d464ac258`); one line sent.
+- 06:31 N-117 and N-118 read on the record: N-118 point 5's three anchors found already built on this lane.
+- 06:35 the close: `LINES-4.md` and this section.
