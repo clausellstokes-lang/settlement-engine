@@ -1,0 +1,48 @@
+/**
+ * domain/display/tieClassSwitch.js : THE ONE SWITCH FOR THE TIES OF DEBT AND OF LEVERAGE (PLAYERS GAIN BUILD 2, unit 1b;
+ * the owner's order of 2026-12-14, N-145 point 3; T-1 point 3 (b)).
+ *
+ * THE GUARANTEE: ONE CONTROL OF THE MAKER'S LIFTS EVERY TIE OF DEBT OR OF LEVERAGE AT ONCE AND HIDES THEM ALL AGAIN. It is a
+ * control over the veil's own grammar: it writes, or clears, only each such tie's own address (`card:relationship:<id>`,
+ * the card form the stored share already holds), so NO NEW STORED SETTING AND NO NEW STORED SHAPE; the control's own key
+ * below is never stored. ROW T OUTRANKS IT (a tie with a withheld end stays withheld whole, on the chain and on its client
+ * twin, whatever its address says). THE DEFAULT STAYS HIDDEN (no delta). THE MAKER'S EYE STILL WORKS TIE BY TIE AFTER IT.
+ * A named limit: it lifts the ties the town holds when pressed; a tie born later stays hidden by default.
+ * Guarded by tests/security/tieClassSwitch.pglite.test.jsx.
+ */
+import { CARD_KINDS, clampVeilDeltas, defaultVeilFor, isAddressHidden, isHideableTie, resolveVeil } from './galleryVeil.js';
+
+/** The control's key on the curate screen: not an address, never written into a share. */
+export const TIE_CLASS_SWITCH = 'switch:ties-debt-leverage';
+
+/** @param {unknown} payload @returns {string[]} the address of every tie of the class the visitor's copy carries */
+function classAddressesOf(payload) {
+  const ties = payload && typeof payload === 'object' && Array.isArray(/** @type {any} */ (payload).relationships) ? /** @type {any} */ (payload).relationships : [];
+  return [...new Set(ties.filter(isHideableTie).map((/** @type {Record<string, unknown>} */ t) => `card:relationship:${CARD_KINDS.relationship.idOf(t)}`))];
+}
+
+/**
+ * The control as the curate screen draws it, or null where the copy carries no tie of the class. Hidden while any such tie
+ * is hidden; so a press lifts every one.
+ * @param {unknown} payload galleryPayloadFor's output (before the veil)
+ * @param {ReadonlyArray<{ address: string, hidden: boolean }>|null|undefined} deltas
+ */
+export function tieClassSwitchOf(payload, deltas) {
+  const addresses = classAddressesOf(payload);
+  if (!addresses.length) return null;
+  const now = resolveVeil(defaultVeilFor(payload), deltas);
+  return { address: TIE_CLASS_SWITCH, label: 'Debts and leverage', hidden: addresses.some((a) => isAddressHidden(now, a)), defaultHidden: true };
+}
+
+/**
+ * Press the control: where any tie of the class is hidden, every one is lifted by its own address; where none is, every
+ * such address is cleared, and the default hides them all again. Every other delta is kept as it was.
+ * @param {ReadonlyArray<{ address: string, hidden: boolean }>|null|undefined} deltas
+ * @param {unknown} payload galleryPayloadFor's output (before the veil)
+ * @returns {Array<{ address: string, hidden: boolean }>}
+ */
+export function toggleTieClass(deltas, payload) {
+  const addresses = new Set(classAddressesOf(payload));
+  const rest = clampVeilDeltas(deltas).filter((d) => !addresses.has(d.address));
+  return tieClassSwitchOf(payload, deltas)?.hidden ? [...rest, ...[...addresses].map((address) => ({ address, hidden: false }))] : rest;
+}

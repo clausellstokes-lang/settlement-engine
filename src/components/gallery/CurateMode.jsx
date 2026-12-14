@@ -20,6 +20,7 @@
 import { useMemo, useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import { curateModelFor, toggleVeilDelta } from '../../domain/display/galleryVeil.js';
+import { TIE_CLASS_SWITCH, tieClassSwitchOf, toggleTieClass } from '../../domain/display/tieClassSwitch.js';
 import { BORDER2, CARD, CARD_ALT, INK, BODY, MUTED, RED, sans, SP, FS } from '../theme.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
@@ -130,7 +131,10 @@ export default function CurateMode({ payload, deltas, onDone, onCancel }) {
   const [draft, setDraft] = useState(() => [...(deltas || [])]);
   const [preview, setPreview] = useState(false);
   const model = useMemo(() => curateModelFor(payload, draft), [payload, draft]);
-  const toggle = (address) => setDraft(d => toggleVeilDelta(d, address, model.defaults));
+  // PLAYERS GAIN BUILD 2, unit 1b (N-145 point 3): the one switch for the ties of debt and of leverage, first among the
+  // Relationships section's switches; it writes each such tie's own address (tieClassSwitch.js)
+  const tieSwitch = useMemo(() => tieClassSwitchOf(payload, draft), [payload, draft]);
+  const toggle = (address) => setDraft(d => (address === TIE_CLASS_SWITCH ? toggleTieClass(d, payload) : toggleVeilDelta(d, address, model.defaults)));
 
   return (
     <div role="region" aria-label="Curate for visitors" style={{
@@ -155,7 +159,7 @@ export default function CurateMode({ payload, deltas, onDone, onCancel }) {
         {t('gallery.hidingIsNotProtection')}
       </p>
       {model.sections.map(sec => (
-        <SectionBlock key={sec.id} section={sec} preview={preview} onToggle={toggle} mobile={mobile} />
+        <SectionBlock key={sec.id} section={tieSwitch && sec.id === 'relationships' ? { ...sec, switches: [tieSwitch, ...sec.switches] } : sec} preview={preview} onToggle={toggle} mobile={mobile} />
       ))}
     </div>
   );
