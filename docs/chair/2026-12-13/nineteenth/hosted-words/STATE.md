@@ -19,7 +19,7 @@ The nightly sweep's call to the mail function was refused, so no warning reached
 fault: the sweep sent the date under a name the template does not read. One finding of a caller at large was sent to
 the chair by message alone.
 
-## UNIT 2, THE CURE: BUILT on the chair's word of 03:28 UTC
+## UNIT 2, THE CURE: BUILT on the chair's word of 03:28 UTC at `29e062a5a314`; READ BY THE CHAIR, IT STANDS (04:01 UTC)
 
 THE GUARANTEE: the warning is sent only for a caller that proves the nightly sweep's own secret; no caller at large
 can have a mail sent to an address of its choosing; no word of the caller's choosing reaches a mail.
@@ -50,26 +50,36 @@ can have a mail sent to an address of its choosing; no word of the caller's choo
   (five bundles' hashes), `negativeAssertionAnchor.walker` (files under `tests/generators` and
   `tests/domain/display`). None is this lane's.
 
+## UNIT 2b: THE SIGNED-IN PATH, RULED BY MESSAGE; BUILT `95ce36cf53`
+
 ## SIGNED BY THE SEAT (N-96)
 
 - (b) A test's form: the sweep and the mail function are not imported into one Deno test file, because each binds
   the same port at import. The sweep's suite pins its exact request; the mail function's suite admits exactly that
   request; the vitest guard holds the two files' names to each other. Cheaper than silencing a second server.
 - `retention-warning-cron/index.test.ts`, the happy path: `payload.count` is 2 becomes the payload is exactly
-  `{ retentionUntil: "2026-07-10" }`. The cause: the cure itself (the template reads no count). FOR THE CHAIR'S
-  READING with the cure.
+  `{ retentionUntil: "2026-07-10" }`. The cause: the cure itself (the template reads no count). SIGNED BY THE CHAIR
+  at 04:01 UTC, with the test's form above.
+- (b) A test's form, unit 2b: the mail function gains the `deps.userClient` seam that `parley`,
+  `construct-settlement` and `generate-narrative` already carry (production passes nothing), because a real client
+  leaves a timer that Deno's leak check reds. The red-first run was the base plus that seam alone.
 
 ## NAMED, NOT BUILT
 
 - `src/lib/emailLifecycle.js` `notifyRetentionWarning` has no caller and now meets a refusal: optional follow-up,
   its removal.
 - The `count` the sweep still tallies per group is no longer sent: harmless, left.
+- The provider's error text returned in the mail function's answer (`detail`): named by the chair, not built.
 
 ## RESUME PLAN
 
-1. The chair reads unit 2 line by line; build nothing further until its word.
+1. The chair reads unit 2b line by line; build nothing further until its word.
 2. Then UNIT 3, THE WORDS, in one sitting: read the list again at `lane/plain-rest-2026-12-14`'s tip of the moment
    (`docs/chair/2026-12-13/nineteenth/plain-rest/FOR-THE-OWNER-HOSTED.md`, last read at `48f75e34`), say which commit,
    take the newer rows; first `git diff` the twin `src/lib/emailTemplates.js` against that lane. Rows in the list's
    order: the mails, the server's replies, the one-word rows.
 3. THE CLOSE: this file whole, `OLD-NEW.md` and `DEPLOY.md` beside it; close line `HOSTED 1 BUILT <sha>`.
+   `DEPLOY.md` OWES, by the chair's word of 04:01 UTC, names only and no value: both functions deployed as
+   `supabase/config.toml` declares them; the one secret set once, read by both, equal to the stored config's; how
+   the owner sees it worked (the sweep's own answer counts what was sent and what failed); and one checklist line of
+   the hosted sign-in settings, in the words of the chair's message, with nothing of why.
