@@ -463,6 +463,8 @@ function Reference() {
       ['DM Screen', doorClosed(DOOR.REALM)
         ? <>At-the-table view of whatever you have open: the dossier at a glance and the session ledger, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>
         : <>At-the-table view of whatever you have open: the Chronicler&rsquo;s Letter, the dossier at a glance, the session ledger, and the auspice, with a player-safe face you can turn around. <a href="/screen">Open the DM Screen</a>.</>],
+      // PLAIN REST 1 (ruling n): the matter of the feedback panel's own lead line stands here instead.
+      ['Feedback & support', 'Opens from the footer and sends the team a note about something you found, or a question.'],
     ]},
     ...DOSSIER_TAB_SECTIONS,
     { heading: 'In the Library', rows: [

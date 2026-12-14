@@ -148,6 +148,27 @@ THE GUIDE, "In the Library", one row added (ruling (n)):
 |---|---|
 | Session Mode | Among a saved settlement's actions, Session Mode shows its dossier for play at the table. Esc returns to the dossier. |
 
+## THE SHELL (unit 7)
+
+| where | old | new |
+|---|---|---|
+| The command palette, its search box (the label a screen reader reads) | Jump to a page, a settlement, or a figure | Jump to a page, a settlement, or an NPC |
+| The command palette, its search box (the placeholder) | Jump to a page, a settlement, or a figure… | Jump to a page, a settlement, or an NPC… |
+| The command palette, when nothing matches | Nothing by that name in this realm. Try a page, a settlement, or a figure within one. | No page, settlement or NPC by that name. |
+| Feedback & support, the panel's lead line | Tell us what you found, or ask a question. | (gone; said in the Guide) |
+| Feedback & support, after a note is sent | Thank you. Your note was sent. | Your note was sent. |
+| A forge refused because the page is older than the forge it calls | The generator on the server has moved on from this page; reload to continue. | This page is out of date. Reload the page. |
+| The card after a first save, its headline | Save it. Come back tomorrow. | Saved to your Library. |
+| The card after a first save, its line | Your dossier is yours to keep. Free tier holds 3 saves, plenty for a campaign’s first arc. | Free tier holds 3 saves. |
+| Back from checkout, the purchase not yet landed | Payment received. Your purchase is still processing. Refresh in a minute (ref …). | Payment received. Your purchase is still processing. Reload the page later (ref …). |
+| The admin address, for anyone not on the team | The developer admin panel is open to the team only. Nothing is missing from your account; this page simply is not part of it. | The developer admin panel is open to the team only. |
+
+THE GUIDE, Reference, Navigation (ruling (n)):
+
+| row | new |
+|---|---|
+| Feedback & support | Opens from the footer and sends the team a note about something you found, or a question. |
+
 ## THE ABOUT PAGES (unit 8, one row moved ahead by the chair's message of 02:41 UTC)
 
 | where | old | new |

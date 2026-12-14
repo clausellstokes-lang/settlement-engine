@@ -219,7 +219,7 @@ describe('the lane records a reason for every gate it closes', () => {
     expect(screen.getByRole('alert').textContent).toMatch(/reload/i);
   });
 
-  test('ENGINE VERSION RETIRED: the service\'s typed refusal says one plain sentence, not the generic failure', async () => {
+  test('ENGINE VERSION RETIRED: the service\'s typed refusal says its own error and the reload, not the generic failure', async () => {
     // ENGINE-3 unit 3: the remote transport rejects with `engine_version_retired`
     // (lib/engineRemote.js :: ENGINE_VERSION_RETIRED_CODE) when the service no longer serves
     // the engine this page pinned. "Try once more" is false advice there; reloading is the cure.
@@ -232,7 +232,7 @@ describe('the lane records a reason for every gate it closes', () => {
     expect(store.state.lastRefusal.reason).toBe(REFUSAL_REASONS.ENGINE_VERSION_RETIRED);
     render(<RefusalNotice refusal={store.state.lastRefusal} />);
     const said = screen.getByRole('alert').textContent;
-    expect(said).toContain('The generator on the server has moved on from this page; reload to continue.');
+    expect(said).toContain('This page is out of date. Reload the page.');
     // anchored: `said` is proven above to carry the retired sentence; the generic one must not ride with it.
     expect(said).not.toContain(t('errors.forgeStart'));
   });

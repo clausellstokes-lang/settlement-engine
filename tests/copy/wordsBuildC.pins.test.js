@@ -19,8 +19,8 @@ export const ROWS = [
   ['RULED-1', 'F', 'src/copy/footer.js', "'Simulated, not AI-generated.'", "'Simulated from constraints.'"],
   // RULED-9: the frame.
   ['RULED-9', 'AM6', 'src/components/AccountMenu.jsx', '{creditBalance} credits</span>', "{creditBalance === 1 ? 'credit' : 'credits'}"],
-  ['RULED-9', 'FW2', 'src/components/FeedbackWidget.jsx', 'Feedback, questions, comments, concerns, or troubleshooting. It goes straight to the team.', 'Tell us what you found, or ask a question.'],
-  ['RULED-9', 'FW3', 'src/components/FeedbackWidget.jsx', 'Thank you. Your note reached the team.', 'Thank you. Your note was sent.'],
+  ['RULED-9', 'FW2', 'src/components/FeedbackWidget.jsx', 'Feedback, questions, comments, concerns, or troubleshooting. It goes straight to the team.', null],
+  ['RULED-9', 'FW3', 'src/components/FeedbackWidget.jsx', 'Thank you. Your note reached the team.', 'Your note was sent.'],
   ['RULED-9', 'FW8', 'src/components/FeedbackWidget.jsx', 'Sent from your account, so we can follow up.', "Sent with your account's ID and email address."],
   ['RULED-9', 'RB2', 'src/App.jsx', 'Reload to pull the latest, or try again.', 'Reload the page, or try again.'],
   ['RULED-9', 'FE1', 'src/components/FeatureErrorBoundary.jsx', "'This page would not open.'", "'This could not be shown.'"],
@@ -227,6 +227,18 @@ export const ROWS = [
   ['PLAIN-REST-1', '46889', 'src/store/accountImportBody.js', 'Sign in or upgrade to import your data.', "error: 'Sign in to import settlements.'"],
   ['PLAIN-REST-1', '46939', 'src/store/accountImportBody.js', 'The durable campaign import service is unavailable.', "reason: 'It could not be imported.',"],
   ['PLAIN-REST-1', '46940', 'src/store/accountImportBody.js', 'Campaign persistence was not confirmed.', "|| 'Its save to your account was not confirmed.',"],
+  // PLAIN REST 1, unit 7 (the shell): the two lines above that this lane ruled again (FW2 and FW3 re-aimed), and the
+  // unit's other lines, by the census row's id.
+  ['PLAIN-REST-1', '400', 'src/components/FeedbackWidget.jsx', 'Thank you. Your note was sent.', 'Your note was sent.'],
+  ['PLAIN-REST-1', '402', 'src/components/FeedbackWidget.jsx', 'Tell us what you found, or ask a question.', null],
+  ['PLAIN-REST-1', '7', 'src/App.jsx', 'Refresh in a minute', 'Your purchase is still processing. Reload the page later'],
+  ['PLAIN-REST-1', '8637', 'src/copy/en.js', 'The generator on the server has moved on from this page', "body:   'This page is out of date. Reload the page.',"],
+  ['PLAIN-REST-1', '8648', 'src/copy/en.js', 'Nothing is missing from your account', "body:   'The developer admin panel is open to the team only.',"],
+  ['PLAIN-REST-1', '9057', 'src/copy/en.js', "inputLabel:   'Jump to a page, a settlement, or a figure'", "inputLabel:   'Jump to a page, a settlement, or an NPC',"],
+  ['PLAIN-REST-1', '9058', 'src/copy/en.js', "placeholder:  'Jump to a page, a settlement, or a figure…'", "placeholder:  'Jump to a page, a settlement, or an NPC…',"],
+  ['PLAIN-REST-1', '9062', 'src/copy/en.js', 'Nothing by that name in this realm.', "emptyNoMatch: 'No page, settlement or NPC by that name.',"],
+  ['PLAIN-REST-1', '9146', 'src/copy/en.js', 'Save it. Come back tomorrow.', "headline: 'Saved to your Library.',"],
+  ['PLAIN-REST-1', '9147', 'src/copy/en.js', 'plenty for a campaign’s first arc', "body:     'Free tier holds 3 saves.',"],
 ];
 
 const read = (/** @type {string} */ f) => readFileSync(join(ROOT, f), 'utf8');

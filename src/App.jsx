@@ -312,7 +312,7 @@ export default function App() {
         } else if (outcome.outcome === OUTCOME.PROCESSING) {
           const ref = (result.sessionId || '').slice(0, 12);
           setCheckoutToast({
-            text: `Payment received. Your purchase is still processing. Refresh in a minute${ref ? ` (ref ${ref})` : ''}.`,
+            text: `Payment received. Your purchase is still processing. Reload the page later${ref ? ` (ref ${ref})` : ''}.`,
             persistent: true,
           });
         } else {

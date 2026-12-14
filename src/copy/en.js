@@ -466,10 +466,10 @@ export const en = Object.freeze({
       bodyRef: 'errors.forgeUpdated',
     },
     // The engine service answered `engine_version_retired`: this page pinned an engine the
-    // server no longer serves. One plain sentence, and the cure is the only door (ENGINE-3).
+    // server no longer serves. The error and its one cure, the reload (ENGINE-3).
     engineVersionRetired: {
       rubric: 'Generation failed',
-      body:   'The generator on the server has moved on from this page; reload to continue.',
+      body:   'This page is out of date. Reload the page.',
     },
     // The engine service's rate guard answered 429 (remote-path R3). A limit, not a fault:
     // waiting cures it, and no clock time is promised (the client cannot tell which window).
@@ -507,7 +507,7 @@ export const en = Object.freeze({
     // onward to Create (the chair's ruling on P27, 2026-12-06).
     staffOnly: {
       rubric: 'Not this account',
-      body:   'The developer admin panel is open to the team only. Nothing is missing from your account; this page simply is not part of it.',
+      body:   'The developer admin panel is open to the team only.',
     },
     // ⛔ THE PRE-GENERATION OPTIONS ARE AN ACCOUNT'S (the owner, §934.34: "only hamlet,
     // village, and town can be accessed without signing in and only with everything on
@@ -1296,12 +1296,12 @@ export const en = Object.freeze({
   // ── Command palette (V-H R-20; SB5 routed its strings off inline literals) ──
   palette: {
     dialogLabel:  'Command palette',
-    inputLabel:   'Jump to a page, a settlement, or a figure',
-    placeholder:  'Jump to a page, a settlement, or a figure…',
+    inputLabel:   'Jump to a page, a settlement, or an NPC',
+    placeholder:  'Jump to a page, a settlement, or an NPC…',
     resultsLabel: 'Results',
     pageHint:     'Page',
     goTo:         'Go to {label}',
-    emptyNoMatch: 'Nothing by that name in this realm. Try a page, a settlement, or a figure within one.',
+    emptyNoMatch: 'No page, settlement or NPC by that name.',
     emptyPrompt:  'Type to search your pages, settlements, and the figures within them.',
   },
 
@@ -1474,8 +1474,8 @@ export const en = Object.freeze({
       body:     'Upgrade unlocks unlimited exports.',
     },
     first_save: {
-      headline: 'Save it. Come back tomorrow.',
-      body:     'Your dossier is yours to keep. Free tier holds 3 saves, plenty for a campaign’s first arc.',
+      headline: 'Saved to your Library.',
+      body:     'Free tier holds 3 saves.',
     },
     anon_cap_hit: {
       headline: 'You’ve forged today’s free towns.',

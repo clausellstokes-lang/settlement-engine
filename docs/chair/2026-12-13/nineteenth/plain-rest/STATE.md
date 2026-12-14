@@ -26,9 +26,9 @@ SPEAK OF ITSELF (COMMON point 15; N-90, N-91, N-96), carried to the rest of the 
 | 3 | GALLERY+SHARE, and the one-word rows of units 2 and 3 | DONE `097be56c0545` |
 | 4 | ACCOUNT | DONE `90cce8e108` |
 | 5 | STATE-LAYER, DM-SCREEN, SCREENS | DONE `261d33e864` |
-| 6 | one merge of the fifth join's tip at `b595eb48f196` (the chair's message of 01:47 UTC) | DONE (this push) |
-| 7 | SHELL+NAV | next |
-| 8 | ABOUT, FOOTER, FOUNDERS, ROADMAP, OUTSIDE-SITE, LIB+CONFIG rows a person reads | |
+| 6 | one merge of the fifth join's tip at `b595eb48f196` (the chair's message of 01:47 UTC) | DONE `e15abc98e3` |
+| 7 | SHELL+NAV | DONE (this commit) |
+| 8 | ABOUT, FOOTER, FOUNDERS, ROADMAP, OUTSIDE-SITE, LIB+CONFIG rows a person reads | next |
 | 9 | EMAILS, SERVER-REPLIES: listed in `FOR-THE-OWNER-HOSTED.md`, not built | DONE (this commit), out of order: a list alone, made beside unit 4 |
 | 10 | the close | |
 
@@ -180,6 +180,21 @@ line undeclared, its old row stale), found in unit 5 and cured in unit 5's commi
   lane's six `tests/security/*ReadsThePage` files, as the joiner classed them, and the merged sign-in's
   `tests/ui/authModalAskedForm.test.jsx` lines 72 to 74): named, not this seat's.
 
+## UNIT 7: THE SHELL (79 rows; 22 one-word rows)
+
+- Decisions, 79 rows: STAYS 6; STAYS with one word moved (i) 2; SHORTENED 3; CUT 4; GOES 1; UNTOUCHED consent or money (e) 3; ALREADY GONE 1 (row 16, the lane's own earlier change); NOT BUILT closed door 13; NOT BUILT prints nowhere 15; NOT MINE (k) 29; STOP 2.
+- One-word rows, 22: 1 moved (8637, "the generator"); the palette's "figure" moved to NPC in rows 9057, 9058, 9062; the rest left, each with its reason (closed door 3, others' surfaces (k) 8, prints nowhere 5, not a row in that sense 4, STOP 1).
+- Closed door (13): 391 (the custom content editor, behind CompendiumPanel.jsx:365 doorClosed(DOOR.CUSTOM_CONTENT)); 11 Realm moments (map_clicked App.jsx:584, regen_burst settlementRegenAction.js:180, FaithSection.jsx:341, and every WorldMap mount behind AppViews.jsx:189 doorClosed(DOOR.REALM)); 9153 third_save, the door's own marked form (REALM_CLAUSE, pricingMoments.js).
+- Prints nowhere (15): first_canonize and first_canon_export (their openers drop the words and open the purchase dialog); anon_cap_hit, weekly_user, founder_eligible (no trigger anywhere); "Welcome aboard, Founder." (founder_lifetime abolished, create-checkout ABOLISHED_PRODUCTS); DesktopOnlyGate's defaults (every mount passes its own); pricing.faqLink and account.purchaseErrorTitle (no reader); the palette's empty prompt (unreachable: an empty query lists the pages). Left in place, not removed.
+- Not mine (k), 29: the dossier's (AiOverlayViolations, EditableText, RegenerationDeltaCard, StateBadge, 14), the Create page's generate.* (10, all with no reader), the sign-in's auth.* and refusals.authRequired (5).
+- STOP, 2: 9168/9169, the welcome_credit card ("Your first Narrative is on us."), fired at OutputContainer.jsx:786-789 only after a credit error, when the free Narrative is normally spent; the card's button opens the purchase dialog. Not built.
+- Promises read against the code, kept: 2 (the PDF right ends with the save: 108_dossier_entitlements.sql:74 on delete cascade); 407 and 408 (the insert carries generation_ref, user_id and email, FeedbackWidget.jsx:91-98); 6909 (exports closed touch no save); 9147 (FREE_SAVE_LIMIT 3, tierFacts.js:237); 7's "Payment received" kept as written (Stripe's success return; reading in the report).
+- Guide rows (n): one, Reference, Navigation: "Feedback & support" (for row 402).
+- Tests changed, alone before and after: feedbackWidget 5/5 to 5/5; wordsBuildC.pins 193/193 to 203/203; CommandPalette 13/13 to 13/13; refusalNotice 23/23 to 23/23.
+- Run before and after, unchanged, green: staffOnlyRoute 8, aboutCurrent 8, guideGrammar 4, howToInversion 2, doorsGuideHowToUse 4, handbookClaimsParity 6, doorsCuresPricingMoments 5, pricingMoments 14, copy 26, localeParity 10, presumedThings.walker 44, guidanceRegistry.walker 23, proseLeak 19, errorCopyBaseline 2, refusalNoticeCoverage.walker 13, signInUnlocks 8.
+- Reds before and after, the same, not mine: voiceMechanics 2 (LookRailMount.jsx, LookSectionList.jsx), deepCraftKillList 2 (borderRadius 78, boxShadow 60), sourceCitationIntegrity.walker 1 (past-EOF citations in src/domain). No snapshot touched. eslint 0 errors.
+- THE STOP, by N-107 point 5 (d) holding its own row alone: sent to the chair by message; the row is not built.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -210,6 +225,14 @@ line undeclared, its old row stale), found in unit 5 and cured in unit 5's commi
 | `tests/store/accountImportSlice.test.js` | /sign in or upgrade/i | 'Sign in to import settlements.' | unit 5 |
 | `tests/lint/presumedThings.widened.register.json` | the row for "Sign in or upgrade to import settlements into your library." | removed | its sentence moved (unit 4) |
 | `tests/lint/presumedThings.widened.register.json` | two rows for GalleryDetail's two cut tooltips | removed | their sentences are gone (unit 3) |
+| tests/components/feedbackWidget.test.jsx | getByText('Tell us what you found, or ask a question.') | getByLabelText(/your feedback/i) present; queryByText('Tell us what you found, or ask a question.') null | 402, the lead line went (unit 7) |
+| tests/components/feedbackWidget.test.jsx | findByText('Thank you. Your note was sent.') | findByText('Your note was sent.') | 400 cut (unit 7) |
+| tests/components/feedbackWidget.test.jsx | queryByText('Thank you. Your note was sent.') null | queryByText('Your note was sent.') null | 400 cut (unit 7) |
+| tests/ui/CommandPalette.test.jsx | /Nothing by that name in this realm/ | /No page, settlement or NPC by that name/ | 9062 (unit 7) |
+| tests/components/refusalNotice.test.jsx | 'The generator on the server has moved on from this page; reload to continue.' | 'This page is out of date. Reload the page.' | 8637 (unit 7) |
+| tests/copy/wordsBuildC.pins.test.js | RULED-9 FW2 new 'Tell us what you found, or ask a question.' | null | 402 (unit 7) |
+| tests/copy/wordsBuildC.pins.test.js | RULED-9 FW3 new 'Thank you. Your note was sent.' | 'Your note was sent.' | 400 (unit 7) |
+| tests/copy/wordsBuildC.pins.test.js | (none) | PLAIN-REST-1 rows 400, 402, 7, 8637, 8648, 9057, 9058, 9062, 9146, 9147 | the unit's lines held at their new state (unit 7) |
 
 ## FOR THE OWNER'S SIGNING
 

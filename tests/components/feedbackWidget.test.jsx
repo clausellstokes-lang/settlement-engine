@@ -6,7 +6,7 @@
  * footer's 'Feedback & support' control, which dispatches an app-wide
  * 'sf:open-feedback' event. These tests pin:
  *   · no floating button — nothing renders until the event opens the panel;
- *   · the owner's phrasing carries verbatim in the panel intro;
+ *   · the panel opens on its heading and its note field, with no lead line (PLAIN REST 1, row 402);
  *   · a signed-in submission discloses the account attach AND posts the account's
  *     unique id (auth.user.id → support_messages.user_id) server-honest;
  *   · an anonymous submission still works (email field, no account id/disclosure).
@@ -51,14 +51,14 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
     expect(screen.queryByRole('button', { name: /^feedback$/i })).toBeNull();
   });
 
-  test('the sf:open-feedback event opens the panel with the owner phrasing', async () => {
+  test('the sf:open-feedback event opens the panel on its heading and its note field, no lead line', async () => {
     render(<FeedbackWidget />);
     openPanel();
     expect(await screen.findByRole('dialog')).toBeTruthy();
     expect(screen.getByText('Feedback & support')).toBeTruthy();
-    expect(
-      screen.getByText('Tell us what you found, or ask a question.'),
-    ).toBeTruthy();
+    // anchored: the dialog and its heading are proven above; the lead's matter stands in the Guide (ruling n).
+    expect(screen.getByLabelText(/your feedback/i)).toBeTruthy();
+    expect(screen.queryByText('Tell us what you found, or ask a question.')).toBeNull();
   });
 
   test('anonymous: an email field shows and there is no account disclosure', async () => {
@@ -86,11 +86,11 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
       user_id: 'acct-123',
       email: 'keeper@example.com',
     });
-    expect(await screen.findByText('Thank you. Your note was sent.')).toBeTruthy();
+    expect(await screen.findByText('Your note was sent.')).toBeTruthy();
   });
 
-  // RULED-9 FW3's condition: the thank-you follows only a write that did not fail.
-  test('with no server set up nothing is written, so no thank-you prints', async () => {
+  // RULED-9 FW3's condition: the sent line follows only a write that did not fail.
+  test('with no server set up nothing is written, so no sent line prints', async () => {
     mocks.configured = false;
     mocks.state.auth = { user: { id: 'acct-123', email: 'keeper@example.com' } };
     render(<FeedbackWidget />);
@@ -99,7 +99,7 @@ describe('FeedbackWidget — footer-triggered panel (W2-a-REVISED)', () => {
     fireEvent.change(screen.getByLabelText(/your feedback/i), { target: { value: 'Great tool' } });
     fireEvent.click(screen.getByRole('button', { name: /send feedback/i }));
     expect(await screen.findByText('Could not send your feedback. Please try again.')).toBeTruthy();
-    expect(screen.queryByText('Thank you. Your note was sent.')).toBeNull();
+    expect(screen.queryByText('Your note was sent.')).toBeNull();
     expect(mocks.insert).not.toHaveBeenCalled();
   });
 });
