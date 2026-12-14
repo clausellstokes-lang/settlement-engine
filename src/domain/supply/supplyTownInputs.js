@@ -46,19 +46,30 @@ export const MAGICAL_TRADE_IDS = Object.freeze(['airship_docking_high_magic', 'p
 /** The bands of the food record where a gap remains. */
 const GAP_BANDS = Object.freeze(['famine', 'deficit', 'importDependent', 'pressured']);
 
-/** @param {unknown} v @returns {any[]} */
+/**
+ * The fields of a stored town this adapter reads, each as loose as the record keeps it and narrowed where it is read.
+ * @typedef {{
+ *   tier?: unknown, institutions?: unknown, terrain?: unknown, tradeRouteAccess?: unknown,
+ *   config?: Record<string, unknown> | null, economicState?: Record<string, unknown> | null,
+ *   resourceAnalysis?: { terrain?: unknown } | null,
+ * }} StoredTown
+ */
+
+/** @param {unknown} v @returns {unknown[]} */
 const arr = (v) => (Array.isArray(v) ? v : []);
 /** @param {string} x @param {string} y */
 const byCode = (x, y) => (x < y ? -1 : x > y ? 1 : 0);
 
 /**
  * The account's input, read from a stored town.
- * @param {any} record a settlement record as stored
+ * @param {unknown} record a settlement record as stored
  * @returns {{ input: import('./supplyAccount.js').SupplyTownInput, unresolved: string[] }}
  */
 export function supplyTownInputs(record) {
-  const r = record && typeof record === 'object' ? record : {};
+  const r = /** @type {StoredTown} */ (record && typeof record === 'object' ? record : {});
+  /** @type {Record<string, unknown>} */
   const config = r.config && typeof r.config === 'object' ? r.config : {};
+  /** @type {Record<string, unknown>} */
   const econ = r.economicState && typeof r.economicState === 'object' ? r.economicState : {};
   const tier = /** @type {import('./supplyAccount.js').Tier} */ (String(r.tier ?? ''));
 
@@ -68,8 +79,9 @@ export function supplyTownInputs(record) {
   const unresolved = [];
   for (const row of arr(r.institutions)) {
     if (!row || typeof row !== 'object') continue;
-    const name = String(row.name ?? '');
-    const resolved = (typeof row.catalogId === 'string' && row.catalogId) || catalogIdForName(name);
+    const rec = /** @type {{ name?: unknown, catalogId?: unknown }} */ (row);
+    const name = String(rec.name ?? '');
+    const resolved = (typeof rec.catalogId === 'string' && rec.catalogId) || catalogIdForName(name);
     const id = resolved || `unresolved:${name}`;
     if (!resolved) unresolved.push(name);
     const stopped = effectiveStatus(row) !== STATUS_ACTIVE || houseStoppedBySiege(r, row);
@@ -77,7 +89,7 @@ export function supplyTownInputs(record) {
   }
   const houses = [...at.keys()].sort(byCode).map((id) => ({ id, at: /** @type {'work' | 'stopped'} */ (at.get(id)) }));
 
-  const lines = arr(econ.activeChains).filter((l) => l && typeof l === 'object');
+  const lines = /** @type {Array<Record<string, unknown>>} */ (arr(econ.activeChains).filter((l) => l && typeof l === 'object'));
   const grounds = nativeResourceConditionRecords(config).map((g) => {
     if (g.condition !== 'depleted') return { key: g.key, state: /** @type {const} */ ('sound') };
     const magic = lines.filter((l) => l.resourceKey === g.key && l.magicNote);
@@ -101,12 +113,13 @@ export function supplyTownInputs(record) {
   else if (siege) road = route === 'port' ? 'open' : 'closed';
   else if (isTradeRouteDisconnected(route)) road = minorRoutesReach({ route, tier, siege }) ? 'open' : 'closed';
 
-  const fr = econ.foodSecurity && typeof econ.foodSecurity === 'object' ? econ.foodSecurity.foodRecord : null;
+  const fr = econ.foodSecurity && typeof econ.foodSecurity === 'object' ? /** @type {Record<string, unknown>} */ (econ.foodSecurity).foodRecord : null;
   // THE FOOD RECORD IS REQUIRED (the chair's ruling of 07:58 UTC, point 6: no record of the 722 lacks one), as the account requires `food`.
   if (!fr || typeof fr !== 'object') throw new Error('supplyTownInputs: the record keeps no food record (economicState.foodSecurity.foodRecord)');
   let food = /** @type {'over' | 'short' | 'fed'} */ ('fed');
-  if (offersFoodSurplus(fr)) food = 'over';
-  else if (GAP_BANDS.includes(String(fr.band)) || Number(fr.normalImportPct) > 0) food = 'short';
+  const foodRecord = /** @type {{ growsMoreThanEats?: boolean, band?: string, normalImportPct?: unknown }} */ (fr);
+  if (offersFoodSurplus(foodRecord)) food = 'over';
+  else if (GAP_BANDS.includes(String(foodRecord.band)) || Number(foodRecord.normalImportPct) > 0) food = 'short';
 
   /** @type {Set<string>} */
   const listed = new Set();
