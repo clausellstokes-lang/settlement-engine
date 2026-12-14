@@ -16,6 +16,12 @@ under `docs/chair/2026-12-14/twentieth/africa-east/`. Start file
 | `highland.tsv`, `highland.md` | B: men 76 (SEEN 17), women 10 (SEEN 6); women short by 60 | the second push |
 | `nile.tsv`, `nile.md` | B: men 25 (SEEN 12), women 9 (SEEN 8); short in both | the second push |
 | `coast.md` | B: why there is no coast list | the second push |
+| `NAMING-RULES.md` | C: the highland and the Nile rules in the table of forms' columns; the coast's for the chair | the third push |
+| `TITLES.tsv` | D: 13 families and 21 faces, three peoples' columns; 6 own titles (Negus, Negest, Negusa Nagast, Shum, Azmach; Eparch, Domestikos; Fumo, Mwana, Mwinyi); a faith's office plain | the third push |
+| `HOUSES.tsv` | E: all 282 houses: 14 counterparts, 16 as the five others, 24 faith and 22 crime plain, 206 plain stands | the third push |
+| `PLACES.tsv` | F: 6 first halves, 8 second, against a frame of 30 and 30 | the third push |
+| `STAPLES.md` | G: by land; the closed list holds none of the age's grains; maize wrong for the age; 18 goods | the third push |
+| `PROFILE.md` | level 9: grounds and candidates a field | the third push |
 
 ## SIGNED BY THE SEAT (N-96)
 
