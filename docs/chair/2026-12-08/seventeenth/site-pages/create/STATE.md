@@ -780,7 +780,7 @@ by this: the build is layout; the scroll proof is unit 4's.
    text: re-record those rows only, old beside new.
    (b) Foundations' band (LayeredConfigurationPanel.jsx, the `advancedOnDesktop` branch): use the sheet branch for
    both (`<ConfigurationPanel showFineTune={advancedOnDesktop} sheet />`); "○ No. Historical mode" loses its ring
-   there (ConfigurationPanel.jsx:510 already prints the sheet's word). Fine-tune is wrapped `cr-wide` already; its
+   there (ConfigurationPanel.jsx:478 already prints the sheet's word). Fine-tune is wrapped `cr-wide` already; its
    insides (ConfigurationPanel.jsx:88-260: the resources' PARCHMENT box line 176, FS.xs lines, gold stress chips
    line 104, dashed chips lines 202-240) need the sheet's chips and help lines.
    (c) Disclosure (src/components/primitives/Disclosure.jsx) is shared site-wide: give it an opt-in prop (default

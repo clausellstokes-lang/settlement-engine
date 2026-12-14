@@ -1,3 +1,74 @@
+# PLAIN REST 2: STATE (kept current at every push; PLAIN REST 1's STATE below is left as it was)
+
+The seat: PLAIN REST 2, a builder of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the successor on this
+lane. The brief: `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-REST-2.txt` on the record at `f361addf0556`
+(sha256 `8da8dc47...eead9`, matched). Seated at 05:47 UTC on 2026-12-14 at `96023924bf3d`, equal to the lane read by
+name. N-115 point 7 (b) briefs it; NO HELPERS: no agent is started inside this session.
+
+## UNITS
+
+| unit | what | state |
+|---|---|---|
+| 1 | the base | DONE 05:51 UTC: `npm ci` exit 0; ratchet 167 / 167, strict exit 0, lint 0 errors and 40 warnings |
+| 2 | one merge of `lane/fifth-join-2026-12-13` at `728f4b5e7c1866c2048bc5ca046e8668b268dc40` | DONE (this commit) |
+| 3 | the hosted leftovers: (a) "not on record"; (b) the narrative's error; (c) the reset mail's line put back; (d) DEPLOY.md | NEXT |
+| 4 | the recovery after a credit error | to do |
+| 5 | the pricing page's answer on a plan that ends | to do |
+| 6 | the four rows of N-112 point 3 (b) (iii) | to do |
+| 7 | the Compendium's operations | to do |
+| 8 | the close | to do |
+
+## UNIT 2: ONE MERGE (`728f4b5e7c18`, FIFTH JOIN 5's close, merge 23)
+
+- TWO CONFLICTS, each resolved so that both sides stand; no sentence was changed by both sides.
+  - `src/copy/en.js`, the errors block: this lane removed the dead `networkOff` and shortened `aiUnavailable`; the join
+    (the first plain lane) reworded `generateFail`. Merged: `networkOff` gone, the join's `generateFail`, this lane's
+    `aiUnavailable`.
+  - `src/copy/en.js`, the save block: this lane removed three dead hints (`afterAuthHint`, `successTpl`,
+    `limitReached`; no reader on either side, searched at both parents); the join reworded `signupButton`. Merged: the
+    join's `signupButton`, the three hints gone.
+  - `e2e/support/pageProof.js`, the stale-deploy wait: this lane waits for the notice's new line ("SettlementForge was
+    updated. Save anything ..."); the join waits for the reworded `errors.forgeUpdated` ("SettlementForge has been
+    updated"). Both sentences stand in the merged source, so the wait takes either:
+    `/SettlementForge (was|has been) updated/`. Not run (no e2e here).
+- Auto-merged by git, both sides standing: `HowToUse.jsx`, `SettlementsPanel.jsx`, `wordsBuildC.pins.test.js`,
+  `presumedThings.widened.register.json`, `accountRecoveryQuestionsSection.test.jsx`.
+- ON THE MERGED TREE, 20 files by name (the copy pins, the tests PLAIN REST 1's STATE names for the files where the two
+  meet, the refusal and the regenerate refusal that read the moved keys, and the two walkers that read every test file):
+  17 green, 3 red (438 of 443). THE THREE RED (`negativeAssertionAnchor.walker` 2, `mutationCoverageManifest` TOTALITY
+  1, `presumedThings.walker` ARM 1 and ARM 2) WERE RUN ALONE AT `728f4b5e7c18` in a scratch worktree: THE SAME FAILURE
+  BODIES, line for line. They are the joiner's base (its RESUME PLAN point 3), none this lane's.
+- The lock file is unchanged by the merge.
+- THE HOOK REFUSED THE FIRST COMMIT (STOP sent 05:59 UTC): the join's change of `docs/implementation/PACKET_MANIFEST.json`
+  stages it, and the pre-commit hook's packet validator reddened on DOM-4's row for the onboarding coach's sentence,
+  which PLAIN BUILD 1 took out (`84757e85e`, joined at merge 19). The join's own red:
+  `tests/scripts/implementationPackets.test.js` 1 of 21 red alone at `728f4b5e7c18`, the same text. RULED BY THE CHAIR
+  (its message of 06:06 UTC): way A, the row annotated `retiredBy` in this merge commit, SIGNED BY THE CHAIR below.
+  PROVED on the merged tree: the validator exits 0 (257 packets); `implementationPackets` 21 of 21. ONE PLANT: the
+  member taken out, the validator reddens on DOM-4's row by name; put back, the manifest's sha256 equal. No further row
+  named.
+
+## SIGNED BY THE CHAIR (its message of 06:06 UTC), PLAIN REST 2
+
+| file | old | new | rule |
+|---|---|---|---|
+| `docs/implementation/PACKET_MANIFEST.json`, DOM-4, the `requiredSymbols` row for `src/copy/en.js` "The rail on the right shows the steps the engine took." | path and symbol alone | the same, with `retiredBy`: "§934.105 (rule 39 addendum, judgment 269; §731.3's idiom): the owner's word of 2026-12-13 on the plain surface, recorded by the nineteenth chair at N-90 and N-91 (...), took the onboarding coach's sentences out of the app: PLAIN BUILD 1 (84757e85e), joined at merge 19" | rule 39 addendum (judgment 269); nothing else of the packet moved |
+
+## SIGNED BY THE SEAT (N-96), PLAIN REST 2
+
+| file | old | new | cause |
+|---|---|---|---|
+| `e2e/support/pageProof.js` | two sides: 'SettlementForge was updated. Save anything you want to keep' / 'SettlementForge has been updated' | `/SettlementForge (was\|has been) updated/` | the merge: both lines stand in the merged source |
+
+## RESUME PLAN (PLAIN REST 2; kept current)
+
+1. A full clone; `npm ci`; read COMMON, the start file, the chair's entries from N-115 on that name this seat or lane,
+   and this file. The lane's tip is the base: the gates' figures above stand for it (COMMON point 16 (d)).
+2. Build the units marked to do, in order, each pushed alone, by the start file. The merge of unit 2 is not made again.
+
+
+---
+
 # PLAIN REST 1: STATE
 
 The seat: PLAIN REST 1, a builder of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB). The brief:

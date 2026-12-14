@@ -28,7 +28,7 @@ export const ROWS = [
   ['RULED-9', 'RT1', 'src/main.jsx', '<h2>Render Error</h2>', '<h2>This page could not be shown.</h2>'],
   ['RULED-9', 'RT3', 'src/main.jsx', '<h2>This page could not be shown.</h2>\n          <pre>', '<p>Reload the page to try again.</p>'],
   ['RULED-9', 'LD2', 'src/components/primitives/AvailableAtLaunchDialog.jsx', 'your settlement is saved and will be ready', "'Exports open at launch. Your saved work stays in your Library.'"],
-  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'another device. Your work is saved.', 'another device. Your work on this page is kept.'],
+  ['RULED-9', 'SE1', 'src/components/SessionEvictedBanner.jsx', 'another device. Your work is saved.', 'Anything on this page that is not\n        saved yet is kept only while this page stays open.'], // re-pointed by ENGINE-CURE 8 (B3-1): the owner's new row beside SE1
   ['RULED-9', 'CS1', 'src/components/CampaignSyncBanner.jsx', "'Saving your changes to the cloud…'", "'Saving your changes…'"],
   ['RULED-9', 'CS2', 'src/components/CampaignSyncBanner.jsx', "'Some changes could not be saved to the cloud.'", "'Some changes could not be saved to your account.'"],
   ['RULED-9', 'CS3', 'src/components/CampaignSyncBanner.jsx', '`${syncing} syncing`', '`${failed} not saved`'],
@@ -93,7 +93,7 @@ export const ROWS = [
   ['RULED-6', 'P16', 'src/components/PrivacySettings.jsx', 'note="Not used yet."', null],
   ['RULED-6', 'ID3', 'src/components/account/AccountIdentitySection.jsx', 'never leaves this browser', 'anything your camera recorded in it, stays in this browser.'],
   ['RULED-6', 'ID4', 'src/components/account/AccountIdentitySection.jsx', 'which is a perfectly good way to appear', 'Without an image you keep your initial.'],
-  ['RULED-6', 'SQ2', 'src/copy/en.js', 'We will ask one of them at random', "'Pick two questions and answer them. When you recover your account, you are asked one of them, chosen at random.'"],
+  ['RULED-6', 'SQ2', 'src/copy/en.js', 'We will ask one of them at random', "'One of these is asked if you lose your password.'"],
   ['RULED-6', 'SQ7', 'src/copy/en.js', 'we will ask one of them at random', "'Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours.'"],
   ['RULED-6', 'EP3', 'src/components/account/AccountEmailPreferencesSection.jsx', 'No consent setting was assumed.', "'Email preferences did not load. Press Retry.'"],
   ['RULED-6', 'EP6', 'src/lib/emailPreferences.js', 'Rare, never a newsletter.', "description: 'Notes when a new feature ships.',"],

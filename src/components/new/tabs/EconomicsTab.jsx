@@ -197,10 +197,10 @@ function EconomicFlowsSection({ chains: chainsAsRead, institutionalServices = []
                     {[facts.resource&&`${facts.resource}${facts.resourceDepleted?' (depleted)':''}`, ...facts.importedUpstream.map(imp=>`Import: ${imp}`)].filter(Boolean).join(' · ')}
                   </div>
                 </div>}
-                <div style={{flex:'1 1 140px'}}>
+                {facts.institutions.length > 0 && <div style={{flex:'1 1 140px'}}>{/* STAPLE BUILD 9 (N-43): a card that names no house prints no "Via" line */}
                   <div style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:700,color:MUTED,marginBottom:2}}>Via</div>
                   <div data-sf-chrome="" style={{fontSize:chromeFontSize(FS.xs, mobile),color:swatch.inkMag2,lineHeight:1.3}}>{facts.institutions.map(inst=>`${institutionDisplayName(inst.name)}${inst.present?'':' (missing)'}`).join(' · ')}</div>
-                </div>
+                </div>}
                 {outs.length > 0 && <div style={{flex:'1 1 140px'}}>
                   <div style={{fontSize:chromeFontSize(FS.micro, mobile),fontWeight:700,color:MUTED,marginBottom:2}}>{chainYieldRefused(chain) ? NORMALLY_YIELDS : 'Outputs'}</div>
                   <div style={{display:'flex',flexWrap:'wrap',gap:2}}>

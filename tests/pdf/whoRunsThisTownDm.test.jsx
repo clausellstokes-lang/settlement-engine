@@ -20,7 +20,10 @@ let s;
 // ruling three, and Silberbach (785) no longer carries a hidden boost (0 at the lane's tip; 1 at the base). Scanned
 // birth(0..) in order for a town whose DM view holds a hidden boost AND a ruling-three face that answers to a guild (what
 // the three titles read): 5 (Suryanagar, a Grand Merchant Oligarchy, 1 hidden), 100, 167; 5 is the first.
-beforeAll(async () => { await ensureLaws(); s = birth(5).settlement; });
+// RE-KEYED BY ITS PREMISE birth(5) -> birth(100) (JOIN CURES 4, 2026-12-14, the chair's word): the trunk's engine step moved
+// the births and 5 no longer meets the premise. Scanned birth(0..599) in the same order: 100 (Bhagagiri), 167, 178; 100 is
+// the first. The premise is asserted in the cases that read it, so a later birth reddens it by name.
+beforeAll(async () => { await ensureLaws(); s = birth(100).settlement; });
 
 describe('the DM view in the PDF, never the Foundry journal', () => {
   it('the view model carries `dm` only on the DM layer', () => {
@@ -37,6 +40,7 @@ describe('the DM view in the PDF, never the Foundry journal', () => {
 
   it('the Foundry journal carries none of the DM rows', () => {
     const view = dmPowerViewOf(s);
+    expect(view.rulingThree.some((f) => f.answersTo), 'the premise: a ruling-three face that answers to a guild').toBe(true);
     const secrets = [
       ...view.boosts.map((b) => b.line),
       ...view.rulingThree.filter((f) => f.answersTo).map((f) => `answers to ${f.answersTo.guild}`),

@@ -174,7 +174,7 @@ describe('the scanner\'s rules, EXECUTED on planted source', () => {
   });
 
   test('an allow-listed en.js key is not counted; the same words under another key are', () => {
-    const en = "export const en = { generate: { subtitle: 'The rest is up to the simulator.' }, other: { x: 'up to the simulator' } };";
+    const en = "export const en = { surveyorDoor: { proposed: 'The rest is up to the simulator.' }, other: { x: 'up to the simulator' } };";
     expect(count(en, 'src/copy/en.js')).toEqual({ 'the-engine': 1 });
   });
 

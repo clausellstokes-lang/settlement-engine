@@ -1782,8 +1782,8 @@ export async function handleAdminActions(
         let notified = false;
         const NOTIFY_STATES: Record<string, string> = {
           assigned: "An agent is now looking at your ticket.",
-          waiting_on_user: "We need a bit more information to continue.",
-          resolved: "We've marked your ticket as resolved.",
+          waiting_on_user: "Support needs more information from you.",
+          resolved: "Your ticket is resolved.",
           closed: "Your ticket has been closed.",
           reopened: "Your ticket has been reopened.",
         };
@@ -1796,7 +1796,7 @@ export async function handleAdminActions(
               ownerId,
               `Update on your support ticket ${ticketRow?.ticket_number ?? ""}`,
               `${NOTIFY_STATES[status]}${auditReason ? `\n\nNote: ${auditReason}` : ""}\n\n` +
-              `You can view and reply from the Support section of your account.`,
+              `View and reply in Account > Support.`,
             );
           }
         }
@@ -1827,8 +1827,7 @@ export async function handleAdminActions(
             notified = await notifyTargetEmail(
               ownerId,
               `New reply on your support ticket ${ticketRow?.ticket_number ?? ""}`,
-              `Support has replied to your ticket.\n\nView and reply from the Support ` +
-              `section of your account.`,
+              `Support replied to your ticket.\n\nView and reply in Account > Support.`,
             );
           }
         }

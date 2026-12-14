@@ -40,6 +40,7 @@ import { PowerTab } from '../../src/components/new/tabs/PowerTab.jsx';
 import FaithTab from '../../src/components/new/tabs/FaithTab.jsx';
 import MagicTab from '../../src/components/new/tabs/MagicTab.jsx';
 import { magicDeskRead } from '../../src/components/new/magicDeskRead.js';
+import { cardInstitutionVeilOf } from '../../src/domain/people/cardPowers.js';
 import { isolationDeskRead } from '../../src/components/new/viabilityDeskRead.js';
 import SteadingsSection from '../../src/components/new/tabs/SteadingsSection.jsx';
 import { faithDeskReadings, warFaithDeskRungs } from '../../src/components/new/tabs/WarFaithDesk.jsx';
@@ -86,11 +87,22 @@ const COMPLETE = ['economics', 'services', 'resources', 'daily_life', 'history',
  * THE VEILED ROWS, per tab: lines the owner's player view prints that the projection strips by
  * law, so the shared page's silence there is the veil, not a gap. The crisis card's "Hook:" rows
  * read `crisisHook` (the `hook` denylist token; §6.3 finding 3, ruled veiled).
- * @type {Record<string, (line: string) => boolean>}
+ * CL-5b (the chair's ruling of 02:58 UTC on 2026-12-14, JOIN CURES 4): the lead tie's phrasing, and only it, where one of
+ * the lead's two people is a veiled card of the owner's record (`cardInstitutionVeilOf`, the projection's own test of a
+ * withheld end): the shared page serves that tie without its prose (src/domain/display/publicSafe.js, CL-5b).
+ * @type {Record<string, (line: string, owner: any) => boolean>}
  */
 const VEILED = {
-  overview: (line) => line.startsWith('Hook: '),
+  overview: (line, owner) => line.startsWith('Hook: ') || leadTieWithWithheldEnd(line, owner),
 };
+
+/** CL-5b: the line is the owner's lead tie's phrasing and one of its two people is a veiled card. */
+function leadTieWithWithheldEnd(line, owner) {
+  const lead = owner?.prominentRelationship;
+  if (!lead || typeof lead.phrasing !== 'string' || line !== lead.phrasing.replace(/\s+/g, ' ').trim()) return false;
+  const veiled = new Set((owner.npcs || []).filter((c) => c && cardInstitutionVeilOf(c) === 'veiled').map((c) => c.name));
+  return veiled.has(lead.npc1) || veiled.has(lead.npc2);
+}
 
 /**
  * PDF-CURE D-13b (the fifteenth chair's ruling, 2026-12-05): the income-mix line (DS-ECO-12) on the shared page is counted
@@ -165,7 +177,7 @@ describe('the shared page prints the owner\'s player view, line for line', () =>
     it.each(TOWNS)(`${tab}, soak1k-%i: every owner player-view line is on the shared page`, (i) => {
       const { owner, shared } = towns[i];
       const veiled = VEILED[tab] ?? (() => false);
-      const a = proseLines(TABS[tab](owner, { playerView: true })).filter((line) => !veiled(line));
+      const a = proseLines(TABS[tab](owner, { playerView: true })).filter((line) => !veiled(line, owner));
       const b = new Set(proseLines(TABS[tab](shared, { publicDossier: true, playerView: true })));
       expect(a.length).toBeGreaterThan(0);
       const counted = incomeMixCountedOnThePage(owner, shared); // D-13b: the line counted from the page's own rows

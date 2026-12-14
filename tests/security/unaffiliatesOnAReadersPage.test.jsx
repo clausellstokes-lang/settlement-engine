@@ -54,8 +54,8 @@ describe("the People page's section of people without a place draws nothing on a
       test(`${face}, the store holding ${state}: no rubric and no row`, () => {
         const got = drawn(props, store);
         expect(got.section).toBe(0);
-        expect(got.text).not.toContain('Without a place here');
-        expect(got.text).not.toContain(PERSON.name);
+        expect(got.text).not.toContain('Without a place here'); // anchored: the owner's control below proves drawn() reads this rubric where the section prints
+        expect(got.text).not.toContain(PERSON.name); // anchored: the owner's control below proves drawn() reads this name where the section prints
       });
     }
   }

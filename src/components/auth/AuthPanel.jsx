@@ -254,7 +254,7 @@ export default function AuthPanel({
     return (
       <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }, 'sg-signin-form')}>
         <Alert type="success">
-          We sent a confirmation link to <strong>{email}</strong>. Check your inbox and click the link to activate your account.
+          Check <strong>{email}</strong> for a confirmation link.
         </Alert>
         <AuthCTAButton variant="ghost" onClick={() => requestMode('signin')}>
           {t('auth.button.backToSignIn')}
@@ -304,11 +304,11 @@ export default function AuthPanel({
         </div>
       )}
 
-      <p {...box({ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }, 'sg-deck')}>
-        {mode === 'signup'
-          ? t('auth.signupSubtitle', { tier: getTierDisplayName('free') })
-          : t('auth.signinSubtitle')}
-      </p>
+      {mode === 'signup' && (
+        <p {...box({ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }, 'sg-deck')}>
+          {t('auth.signupSubtitle', { tier: getTierDisplayName('free') })}
+        </p>
+      )}
 
       {error && <Alert type="error">{error}</Alert>}
       {message && <Alert type="success">{message}</Alert>}

@@ -34,6 +34,7 @@ import {
 } from '../../src/domain/edit/recordInvariantFlags.js';
 import { RECORD_CLASSES } from '../../src/domain/edit/recordRegister.js';
 import { FOOD_SECURITY_BANDS, FOOD_SECURITY_CUTS, LEGITIMACY_BANDS, legitimacyBandOf } from '../../src/data/bandLadders.js';
+import { foodKindsGapOf } from '../../src/data/foodKindsTerm.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const LEAF = 'src/domain/edit/recordInvariants.js';
@@ -327,10 +328,11 @@ describe('EM-R0b — recordInvariants: the town\'s own invariants as a module', 
     const disagreements = [];
     for (const row of rows) {
       const card = row.record.economicState?.foodSecurity;
-      const derived = Boolean(card) && card.deficitPct > FOOD_SECURITY_CUTS.importDependent;
+      // STAPLE BUILD 2, unit U4: the flag cuts the band's number, the gap and the staple's kinds term (data/foodKindsTerm.js).
+      const derived = Boolean(card) && card.deficitPct + foodKindsGapOf(card.foodRecord?.staple) > FOOD_SECURITY_CUTS.importDependent;
       // The published share is ROUNDED; the flag was cut from the raw share, so only a row
       // more than half a point from the cut is a real disagreement.
-      const clearOfCut = card && Math.abs(card.deficitPct - FOOD_SECURITY_CUTS.importDependent) > 0.5;
+      const clearOfCut = card && Math.abs(card.deficitPct + foodKindsGapOf(card.foodRecord?.staple) - FOOD_SECURITY_CUTS.importDependent) > 0.5;
       if (card && clearOfCut && derived !== card.isDeficit) disagreements.push(`${row.key} -> the record says ${card.isDeficit}`);
     }
     // FOOD-1 (chair ruling 1, 2026-11-03): the flags cut where the band cuts, so the base's

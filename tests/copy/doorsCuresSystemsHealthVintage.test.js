@@ -12,7 +12,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest';
 
 const OPEN = 'As judged at the first survey · Food Security is re-judged as your campaign goes on.';
 const CLOSED = 'As judged at the first survey.';
-const LEAD = 'Safety, viability and defense, read side by side.';
+const LEAD = 'Safety, viability and defense.';
 
 afterEach(() => {
   vi.doUnmock('../../src/lib/underDevelopment.js');

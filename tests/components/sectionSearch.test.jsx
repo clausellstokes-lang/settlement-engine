@@ -114,7 +114,7 @@ describe('commit 2b, point (1): one field on the section\'s line', () => {
   test('on a phone (ruling (a)): the notice as today, no field', () => {
     view.mobile = true;
     drawSection();
-    expect(screen.getByText('Hard constraints are best set on desktop')).toBeTruthy();
+    expect(screen.getByText('Open on a wider screen to force or forbid.')).toBeTruthy();
     expect(screen.queryByRole('textbox', { name: FIELD })).toBeNull();
     expect(document.querySelector('.cr-search')).toBeNull();
   });

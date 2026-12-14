@@ -1,0 +1,92 @@
+diff --git a/src/data/people/titleSecretsPresentations.js b/src/data/people/titleSecretsPresentations.js
+index 01bb2adf0..df5f5e882 100644
+--- a/src/data/people/titleSecretsPresentations.js
++++ b/src/data/people/titleSecretsPresentations.js
+@@ -2383,9 +2383,18 @@ export const TITLE_LINE_DECLARATIONS = Object.freeze({
+  * no draw (`people/poolMap.js :: settleTitleLines`). The master fishmonger's welcoming row talks of the boats and the catch;
+  * where no catch is landed in the town (the fish is bought in, or none comes: `trade at work: fish taken here` false, the
+  * fish story's own fact, answered at the settling step from the roster and the grounds), it talks of what fish can be had.
+- * @type {Readonly<{ presentation: Readonly<Record<string, Readonly<{ needs?: readonly string[], excludes?: readonly string[], behaviour: string }>>> }>}
++ * STAPLE BUILD 10, K8 (N-41 point 3 (f); the chair's signing, the owner's to strike): the miller's flour secret names the
++ * bakers in its stakes; where the town holds no house of the bakers' trade, whatever the cause (N-73 point 5, reading
++ * (A)), the secret keeps its slot and prints the twin's `stakes` in place of its own, text only, the draw unmoved.
++ * @type {Readonly<{ presentation: Readonly<Record<string, Readonly<{ needs?: readonly string[], excludes?: readonly string[], behaviour: string }>>>, secret: Readonly<Record<string, Readonly<{ needs?: readonly string[], excludes?: readonly string[], stakes: string }>>> }>}
+  */
+ export const TITLE_LINE_TWINS = Object.freeze({
++  secret: Object.freeze({
++    'Mixes ground chalk and bean meal into the flour in the lean months to make it go further': Object.freeze({
++      needs: Object.freeze(['institution: bakery']),
++      stakes: 'The households who buy the flour would turn on the miller at once, and none of them would forgive it',
++    }),
++  }),
+   presentation: Object.freeze({
+     'Cheerful in the cold and the stink of the market. Knows every regular by name and by order.': Object.freeze({
+       needs: Object.freeze(['trade at work: fish taken here']),
+diff --git a/src/generators/people/poolMap.js b/src/generators/people/poolMap.js
+index fcf2e0ce9..ae967e2c6 100644
+--- a/src/generators/people/poolMap.js
++++ b/src/generators/people/poolMap.js
+@@ -411,5 +411,7 @@ export function settleTitleLines(card, title, town) {
+   const tAt = lines.presentations.findIndex((r) => r.impression === card.presentation?.impression);
+   const twin = tAt >= 0 ? TITLE_LINE_TWINS.presentation[lines.presentations[tAt].impression] : undefined;
+   if (twin && card.presentation?.behaviour === lines.presentations[tAt].behaviour && !admits(twin)) card.presentation = { ...card.presentation, behaviour: twin.behaviour };
++  const wAt = lines.secrets.findIndex((r) => r.secret === card.secret?.what); const sTwin = wAt >= 0 ? TITLE_LINE_TWINS.secret[lines.secrets[wAt].secret] : undefined; // STAPLE BUILD 10, K8 (N-41 point 3 (f)): a secret's twin, the same way
++  if (sTwin && card.secret?.stakes === lines.secrets[wAt].stakes && !admits(sTwin)) card.secret = { ...card.secret, stakes: sTwin.stakes };
+   return card;
+ }
+diff --git a/tests/generators/stapleWithheldPageReads.test.js b/tests/generators/stapleWithheldPageReads.test.js
+index f6adb236b..7651fc36c 100644
+--- a/tests/generators/stapleWithheldPageReads.test.js
++++ b/tests/generators/stapleWithheldPageReads.test.js
+@@ -41,6 +41,11 @@
+  * count of a chain's supporters reads the roster as drawn for the chain of the place's own substitute staple, and the
+  * roster as it stands for every other (the fish beside herds keeps its move, the truer reading). 29 births (livestock 27,
+  * fish 2) read their own staple partly worked. Red on `8ae6e6626`.
++ *
++ * K8 (N-41 point 3 (f), its reach ruled by N-73 point 5, STAPLE BUILD 11): THE MILLER'S FLOUR SECRET TAKES A TWIN WHERE
++ * THE ROSTER HOLDS NO HOUSE OF THE BAKERS' TRADE: the secret keeps its slot and prints the twin's stakes, text only, the
++ * draw unmoved. 92 births of the 1,245 printed the bakers where the town holds none: 7 whose staple withheld the Bakers
++ * (`r2r-city-42` among them) and 85 that never drew them (`r2r-village-4` among them). Red on `baa8eed3a`.
+  */
+ import { beforeAll, describe, expect, it } from 'vitest';
+ import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
+@@ -54,6 +59,8 @@ import { worksStapleOf } from '../../src/data/institutionalCatalog.js';
+ import { computeActiveChains } from '../../src/generators/computeActiveChains.js';
+ import { foodwaysLineOf, sourcesNamedIn } from '../../src/domain/foodways.js';
+ import { goldenCorpus, keyOf } from '../helpers/goldenMasterCorpus.js';
++import { settleTitleLines } from '../../src/generators/people/poolMap.js';
++import { TITLE_SECRETS } from '../../src/data/people/titleSecretsPresentations.js';
+ 
+ const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
+ const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
+@@ -232,3 +239,30 @@ describe('K6: a place that lives on a substitute reads its own staple worked as
+     expect(stage(s, 'fish')).toBe('partiallyExploited');
+   }, 60_000);
+ });
++
++describe('K8: the miller\'s flour secret takes its twin where the roster holds no house of the bakers\' trade', () => {
++  const FLOUR = 'Mixes ground chalk and bean meal into the flour in the lean months to make it go further';
++  const OWN = 'The bakers would turn on the miller at once, and the people who ate the bread would not forgive it';
++  const TWIN = 'The households who buy the flour would turn on the miller at once, and none of them would forgive it';
++  const BAKERS = /\bbak(?:er|ers|ery|eries|ehouse)\b/i;
++  const millerOf = (s) => (s.npcs || []).filter((n) => n.secret?.what === FLOUR);
++  it.each([
++    ['r2r-city-42', 'its staple withheld the Bakers', TWIN],
++    ['r2r-village-4', 'it never drew Bakers', TWIN],
++    ['r2r-town-24', 'its Bakers stand', OWN],
++  ])('%s (%s): the secret keeps its slot; the stakes as the roster reads', (seed, _why, stakes) => {
++    const s = birth(seed);
++    expect((s.institutions || []).some((i) => BAKERS.test(i.name))).toBe(stakes === OWN);
++    const faces = millerOf(s);
++    expect(faces).toHaveLength(1);
++    expect(faces[0].secret).toEqual({ what: FLOUR, stakes });
++  }, 60_000);
++  it('the settle step on a made card: the twin where no bakery stands, its own where one does; the other secrets untouched', () => {
++    const town = (bakery) => ({ facts: /** @type {any} */ ({ hasInstitution: (k) => (k === 'bakery' ? bakery : false) }), boundaries: {}, held: null });
++    expect(settleTitleLines({ secret: { what: FLOUR, stakes: OWN } }, 'the miller', town(false)).secret).toEqual({ what: FLOUR, stakes: TWIN });
++    expect(settleTitleLines({ secret: { what: FLOUR, stakes: OWN } }, 'the miller', town(true)).secret).toEqual({ what: FLOUR, stakes: OWN });
++    for (const row of TITLE_SECRETS['the miller'].filter((r) => r.secret !== FLOUR)) {
++      expect(settleTitleLines({ secret: { what: row.secret, stakes: row.stakes } }, 'the miller', town(false)).secret).toEqual({ what: row.secret, stakes: row.stakes });
++    }
++  });
++});

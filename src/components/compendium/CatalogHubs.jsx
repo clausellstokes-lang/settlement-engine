@@ -31,8 +31,8 @@ export function CalamityHub() {
     <div id="calamity" style={{ scrollMarginTop: ANCHOR_SCROLL_MARGIN }}>
       <p style={{ fontSize: FS.sm, color: SEC, lineHeight: 1.6, margin: '0 0 12px', fontFamily: sans, maxWidth: '40em' }}>
         There is one calamity mechanic: the Great Calamity. Its <em>type</em> is cosmetic flavour
-        chosen from the terrain; the mechanics are the same underneath. Honest by design: a flood and
-        a fire differ in the telling, not in the maths.
+        chosen from the terrain; the mechanics are the same underneath. A flood and a fire differ in
+        the telling, not in the maths.
       </p>
       <div style={{ fontFamily: serif_, fontSize: FS['14'], fontWeight: 600, color: INK, margin: '4px 0 8px' }}>Flavours</div>
       {calamity.flavors.map((f) => (

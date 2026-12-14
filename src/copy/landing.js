@@ -39,10 +39,10 @@ export const landing = {
     // four nouns and ended on "Then it simulates how they change" — the
     // MECHANISM. "The town answers for it" is the thing the four stops below
     // actually demonstrate, in order, about one town: Cnocby.
-    sub:       'Forge a town and it comes with its economy, its people and the quarrel it is having this week. Then time runs, and the town answers for it.',
+    sub:       'Forge a settlement and it comes with its economy, its people and the quarrel it is having this week. Then time runs, and the settlement answers for it.',
     cta:       'Forge your first settlement',
     signin:    'Sign in',
-    reassure:  'Free. No account needed to forge your first town.',
+    reassure:  'Free. No account needed to forge your first settlement.',
     scrollCue: 'Follow the road',
   },
 
@@ -61,7 +61,7 @@ export const landing = {
     // Re-grounded 2026-11-04 at the rung-1 landing: the travellers' inn gave way to a blacksmith
     // lifted by the nearby resources and terrain. An OWNER VETO POINT.)
     body:  'Everything after the size is worked out from the place: where the road goes, which smith the hills make worth seating, which power is owed a favour, what was cut down a generation ago and never grew back. Open the Advanced panel and set terrain, age, wealth and trouble yourself.',
-    axiom: 'Every dossier answers the same question: given these constraints, what must this place be?',
+    axiom: 'Every dossier answers the same question: given these constraints, what must this settlement be?',
     // ⛔ THE SECTION-LEVEL ASK IS GONE (owner, 2026-09-19, taking the draft's
     // recommendation): ONE ask at the top and ONE at the end. `cta` ("Forge a
     // settlement") is DELETED rather than left unrendered — an unused copy key
@@ -99,14 +99,14 @@ export const landing = {
   brief: {
     // STRIP-1: `waypoint` ('02 · The visual') is REMOVED — it pilled the settlement-map
     // section, which is gone. The rest of this block feeds §01's MiniDossierCard.
-    h2:      'Read the Summary tab. That’s your session prep.',
+    h2:      'The Summary is your session prep.',
     // ⚑ FIXTURE-GROUNDED: the population (town.population 82) is quoted from the
     // frozen fixture, and the eyebrow's two dials (town.eyebrow "road village ·
     // mountain") are what "a mountain village the road reaches" says.
     // tests/copy/landingProseGrounding.test.js reds when a regenerated fixture
     // leaves this sentence behind. (The bakehouse clause was CUT on 2026-11-10,
     // FOUNDING-WORLDS / the chair's ruling N2: town.prose no longer carries one.)
-    body:    'This is Cnocby: eighty-two people, a mountain village the road reaches. The Summary tab is your session prep. Systems, powers and history sit one tab deeper, for when the party starts digging.',
+    body:    'This is Cnocby: eighty-two people, a mountain village the road reaches. Its systems, powers and history are there for when the party starts digging.',
     library: 'Sign in free to keep your settlements in your Library.',
     // ⛔ `cta` ('Forge a settlement') and `link` ('Read on: the voice') ARE
     // DELETED. Neither was rendered anywhere — the brief block feeds §01's
@@ -121,8 +121,9 @@ export const landing = {
     // The one interactive artifact control (owner addition W-L2/5): replays the
     // fixture's exact seed + config through the SAME forge action as every
     // other generation — same anon cap, no special path. Determinism, quietly.
-    forgeExact:    'Forge this exact town',
-    deterministic: 'The same seed makes the same town every time.',
+    forgeExact:    'Forge this exact settlement',
+    // `deterministic` ('The same seed makes the same town every time.') went with its line (the nineteenth chair's
+    // ruling (b), N-96 point 6): with the seed shown to no one it is false as a person meets it.
   },
 
   // ── 03 · The voice ──────────────────────────────────────────────────────────
@@ -133,7 +134,7 @@ export const landing = {
     waypoint: 'The voice',
     // "The same TOWN", not "the same facts": one word, and it is what ties this
     // stop to the one above instead of restarting the pitch.
-    h2:     'The same town, in a voice for the table.',
+    h2:     'The same settlement, in a voice for the table.',
     // "The Narrative Layer never invents facts." was cut (RULED-4 LN1, 2026-12-08); the
     // aiNote below carries the disclosure. ⚑ The four named
     // receipts are voice.receipts[0], [1] and [2], in the order the card prints
@@ -142,15 +143,15 @@ export const landing = {
     // 2026-11-04 at the rung-1 landing: the Religious Authorities and the blacksmith; re-grounded
     // 2026-11-07 at the people car's landing: the conflict receipt left with the faction grouping, so three
     // facts remain — the road, the timber, the blacksmith. An OWNER VETO POINT.)
-    body:   'Left is what the engine derived about Cnocby: the road it rolled, the timber it marked out, the blacksmith it seated. Right is the same three facts for the table. Everything it needs is already in the brief.',
+    body:   'Three facts about Cnocby, as worked out and as told at the table.',
     // Owner directive: disclose the AI up front (not prominent). The Narrative
     // Layer is no longer the ONLY AI surface (the Surveyor workshop is another),
     // so this line evolved (W-DOC reconcile, brief §4) from the stale "only AI
     // feature" claim to the SCHEMA-WALL promise: every AI feature reads and
     // proposes; only the deterministic engine writes canon (structural, not
     // policy). The promise is true of the Narrative Layer and every AI surface.
-    aiNote: 'The Narrative Layer is powered by AI. Every AI feature here reads and proposes; only the deterministic engine writes canon.',
-    rawTag: 'what the engine derived',
+    aiNote: 'The Narrative Layer uses AI. It proposes; it does not change the town.',
+    rawTag: 'As worked out',
     credit:      '5 credits',
     cta:         'Narrate',
     // ⛔ THE DOOR OUT OF THE NARRATE REFUSAL (REVIEW-P F4, ODQ §934.24(c)). The CTA
@@ -242,12 +243,12 @@ export const landing = {
     waypoint: 'The commons',
     // Owner amendment: was 'Towns other DMs have forged.' — softened to not
     // gatekeep the audience, keeping the knowing/dry voice.
-    h2:   'Towns others have forged.',
+    h2:   'Settlements others have forged.',
     // "You have just read one town" is the only line on the page that explicitly
     // hands the baton from the previous stop, which is what makes this an account
     // rather than a fifth pitch. ⚑ The last clause is true only because Cnocby is
     // now a curated sample (src/data/sampleSettlements.js, ODQ §934.30 item 5).
-    body: 'You have just read one town. Walk the Gallery and take one that has already lived a little; admire and share freely, and fork one into your own Library with Cartographer. Cnocby is there to fork too, if you want to start from a place you already know.',
+    body: 'You have just read one settlement. Walk the Gallery and take one that has already lived a little; admire and share freely, and fork one into your own Library with Cartographer. Cnocby is there to fork too, if you want to start from a place you already know.',
     // ⛔ The section ask ('Browse the gallery') is DELETED with the other two. The
     // gallery is still one click from this very section: every real published row
     // in the strip carries its own 'Open' button (commons.open, below).

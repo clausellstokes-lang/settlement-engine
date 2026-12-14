@@ -139,10 +139,6 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
     updateConfig(patch);
   };
 
-  const explainer = advanced
-    ? 'Pick an archetype to shape the five priorities, choose Random to roll them for each settlement, or set Custom and tune the sliders yourself.'
-    : 'Pick an archetype to shape the settlement. The simulator rolls the finer priorities for you.';
-
   // ON THE SHEET (SITE-PAGE CREATE C, 2026-12-08; Advanced at a desk SITE-PAGE CREATE G, 2026-12-09): both paths are a
   // section of Create's working sheet: the grammar's h2 over its two lines, each group under the grammar's label, the
   // archetypes as the page's square chips (src/components/generate/crChip.js; the chosen one inked AND heavier,
@@ -159,12 +155,11 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
   return (
     <section className="cr-section" aria-labelledby="cr-character">
       <h2 id="cr-character">Character</h2>
-      <p className="sg-help-line">Pick a settlement archetype to shape it in one tap</p>
-      <p className="sg-help-line cr-explainer">{explainer}</p>
+      <p className="sg-help-line">Archetype</p>
       {advanced && (
         <div className="cr-groupbox">
           <div className="cr-chips">
-            {chip(RANDOM_KEY, active === RANDOM_KEY, chooseRandom, 'Roll all five priorities fresh for each settlement', 'Random')}
+            {chip(RANDOM_KEY, active === RANDOM_KEY, chooseRandom, undefined, 'Random')}
           </div>
         </div>
       )}
@@ -183,7 +178,7 @@ export default function CharacterPresetCard({ advanced = false } = {}) {
       {advanced && (
         <div className="cr-groupbox">
           <div className="cr-chips">
-            {chip(CUSTOM_KEY, active === CUSTOM_KEY, chooseCustom, 'Tune the sliders yourself from the current values', 'Custom')}
+            {chip(CUSTOM_KEY, active === CUSTOM_KEY, chooseCustom, undefined, 'Custom')}
           </div>
         </div>
       )}

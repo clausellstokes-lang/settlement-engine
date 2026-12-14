@@ -90,7 +90,9 @@ describe('MS-1, the rule: a magical good is named only where the town offers it'
     expectAbsentWithAnchor(summaryCopy(t), potion, 'Medicinal herbs', 'the Summary\'s copied text');
     const lists = tradeListsAsPrinted(t);
     const quotes = deriveMarketPrices({ economicState: t.economicState, worldState: null, settlementId: 'x', exportsShown: lists.exports, importsShown: lists.imports }).exports.map((q) => q.label);
-    expectAbsentWithAnchor(quotes, 'Alchemical goods', 'Wild honey', 'the price list (the potion\'s catalogue good)');
+    // RE-AIMED 2026-12-13 (ENGINE STEP 14, (a4); N-57 point 5): the price list reads its entries keyed, so the anchor
+    // entry "Wild honey" prices as its good, Honey; the anchor is that row, by its new name.
+    expectAbsentWithAnchor(quotes, 'Alchemical goods', 'Honey', 'the price list (the potion\'s catalogue good)');
     // the chain card, the PDF's chain flow (the default) and its fallback table
     const herbalism = chainOf(t, 'herbalism');
     expect(chainOutputsShown(herbalism, t, { magicRule: false }), 'the chain makes it (non-vacuity)').toContain(potion);

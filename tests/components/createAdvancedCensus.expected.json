@@ -181,7 +181,7 @@
     "kind": "input:text",
     "name": "Settlement Name (optional)",
     "value": "",
-    "placeholder": "Leave blank for a random name",
+    "placeholder": "Random name",
     "maxLength": 25
    },
    {
@@ -554,7 +554,7 @@
     "kind": "input:text",
     "name": "Settlement Name (optional)",
     "value": "",
-    "placeholder": "Leave blank for a random name",
+    "placeholder": "Random name",
     "maxLength": 25
    },
    {
@@ -28100,7 +28100,7 @@
     "kind": "input:text",
     "name": "Settlement Name (optional)",
     "value": "",
-    "placeholder": "Leave blank for a random name",
+    "placeholder": "Random name",
     "maxLength": 25
    },
    {
@@ -28481,7 +28481,7 @@
     "kind": "input:text",
     "name": "Settlement Name (optional)",
     "value": "",
-    "placeholder": "Leave blank for a random name",
+    "placeholder": "Random name",
     "maxLength": 25
    },
    {

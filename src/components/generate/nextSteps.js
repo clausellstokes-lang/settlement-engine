@@ -15,28 +15,24 @@
 
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
 
-/** The save step's framing depends on whether the user can save yet. */
-export function saveStep({ canSave, signedIn }) {
-  if (canSave) {
+/**
+ * The save step's label is the words the page's own save control bears; it carries a line only where the library is
+ * full, as an error with its remedy (the nineteenth chair's ruling (q), N-101 point 2 (b)).
+ */
+export function saveStep({ canSave, signedIn, libraryFull = false }) {
+  // A signed-in person whose library is at its cap (the active count against maxSaves(), read by the caller): the
+  // nineteenth chair's ruling of 2026-12-14, 01:13 UTC, in place of `!canSave`, which no signed-in person meets.
+  if (signedIn && libraryFull) {
     return {
       id: 'save',
-      label: 'Save it to your library',
-      hint: 'Keep it for campaigns, inline editing, and export.',
+      label: 'Save to Library',
+      hint: 'Your library is full. Free a slot or upgrade.',
     };
   }
-  if (signedIn) {
-    // Signed in but blocked → almost always the per-tier save cap.
-    return {
-      id: 'save',
-      label: 'Save it. Free up a slot or upgrade',
-      hint: "You've reached your library's save cap.",
-    };
+  if (canSave || signedIn) {
+    return { id: 'save', label: 'Save to Library' };
   }
-  return {
-    id: 'save',
-    label: 'Save it. Create a free account',
-    hint: 'A free account keeps your settlements and reaches every size up to metropolis.',
-  };
+  return { id: 'save', label: 'Save with a free account' };
 }
 
 /**
@@ -57,46 +53,23 @@ export function saveStep({ canSave, signedIn }) {
  * @param {Object}  [args.settlement] — the generated settlement (name + tier).
  * @param {boolean} [args.canSave]    — store `canSave()` result.
  * @param {boolean} [args.signedIn]   — whether the user is authenticated (non-wanderer).
- * @param {boolean} [args.saved]      — whether THIS settlement is already in the library.
- * @returns {{ headline: string, steps: Array<{id,label,hint}>, footer: {id,label,hint} }}
+ * @param {boolean} [args.libraryFull]: whether the active count stands at maxSaves() (src/lib/saveAccess.js).
+ * @param {boolean} [args.saved]      : whether THIS settlement is already in the library (no step reads it since the
+ *   map step lost its line, ruling (q)).
+ * @returns {{ headline: string, steps: Array<{id: string, label: string, hint?: string}>, footer: {id: string, label: string} }}
  */
-export function buildNextSteps({ settlement, canSave = false, signedIn = false, saved = false } = {}) {
+export function buildNextSteps({ settlement, canSave = false, signedIn = false, libraryFull = false, saved: _saved = false } = {}) {
   const tier = settlement?.tier || 'settlement';
   const name = settlement?.name;
   return {
     headline: name ? `${name} is ready.` : `Your ${tier} is ready.`,
     steps: [
-      saveStep({ canSave, signedIn }),
-      {
-        id: 'export',
-        label: 'Export a PDF',
-        hint: 'A print-ready dossier for the table.',
-      },
-      {
-        id: 'refine',
-        label: 'Refine the details',
-        hint: 'Rename or tweak fields inline, then re-roll anything that misses.',
-      },
-      // State-aware: only instruct "drag from library" once the settlement is
-      // actually saved — an unsaved draft isn't in the library yet, so the drag
-      // has nothing to grab. For the unsaved case, point at the prerequisite.
+      saveStep({ canSave, signedIn, libraryFull }),
+      { id: 'export', label: 'Export PDF' },
+      { id: 'refine', label: 'Refine the details' },
       // Offered only while the realm door is open.
-      ...(doorClosed(DOOR.REALM) ? [] : [saved
-        ? {
-            id: 'map',
-            label: 'Place it on your world map',
-            hint: 'Drag it from your library onto the map to link trade and neighbours.',
-          }
-        : {
-            id: 'map',
-            label: 'Place it on your world map',
-            hint: 'Save it first, then drag it from your library to link trade and neighbours.',
-          }]),
+      ...(doorClosed(DOOR.REALM) ? [] : [{ id: 'map', label: 'Place it on your world map' }]),
     ],
-    footer: {
-      id: 'another',
-      label: 'Forge another',
-      hint: 'Same settings for a new draft, or switch modes to start over.',
-    },
+    footer: { id: 'another', label: 'Forge another' },
   };
 }

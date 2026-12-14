@@ -27,7 +27,7 @@ Labels today's goods' table resolves: 632; goods: 214.
 | Kind | Verdict | Count | Names (where it does not resolve to itself) |
 |---|---|---|---|
 | carried | resolves to itself | 144 |  |
-| carried | resolves to nothing | 34 | "Food", "Fruit", "Fuel", "Game", "Herbs", "Precious ore", "Farm produce", "Rags", "Reeds", "Sand", "Copper", "Linen", "Paper", "Reagents", "Rope", "Ale", "Arms", "Arrows", "Baskets", "Books", "Bows", "Candles", "Coin", "Contraband", "Enslaved people", "Fine arms", "Fine cloth", "Healing waters", "Incense", "Livery", "Maps", "Religious supplies", "Soap", "Spices" |
+| carried | resolves to nothing | 34 | "Food", "Fruit", "Fuel", "Game", "Herbs", "Precious ore", "Farm produce", "Rags", "Reeds", "Sand", "Copper", "Linen", "Paper", "Reagents", "Rope", "Ale", "Arms", "Arrows", "Baskets", "Books", "Bows", "Candles", "Coin", "Contraband", `enslaved_people`, "Fine arms", "Fine cloth", "Healing waters", "Incense", "Livery", "Maps", "Religious supplies", "Soap", "Spices" |
 | condition | resolves to itself | 9 |  |
 | condition | resolves to nothing | 9 | "Divine favour", "Harbour", "Hot springs", "Ley line", "Mountain pass", "Pasture", "Planar access", "Sea access", "Strategic position" |
 | service | resolves to nothing | 18 | "Adventuring", "Building", "Commerce", "Crime", "Defence", "Entertainment", "Finance", "Governance", "Healing", "Hospitality", "Information", "Justice", "Labour", "Magic", "Teaching", "Tolls", "Transport", "Worship" |

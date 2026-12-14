@@ -376,8 +376,8 @@ function composePlan(s, options) {
     const temper = temperOf(npc);
     // PEOPLE VOICES 1: a person's card reads its GROUNDS, each a pool with its own fill (its trade's pools the first); every
     // other card its pools, as before
-    const sources = card.grounds ? card.grounds.map((g) => ({ pool: g.pool, ground: g.ground, tie: g.tie, fill: { ...card.fill, ...g.fill } }))
-      : card.pools.map((p) => ({ pool: p, ground: '', tie: null, fill: card.fill }));
+    const sources = card.grounds ? card.grounds.map((g) => ({ pool: g.pool, ground: g.ground, tie: g.tie, fill: { ...card.fill, ...g.fill }, note: /** @type {{ note?: string | null }} */ (g).note || null }))
+      : card.pools.map((p) => ({ pool: p, ground: '', tie: null, fill: card.fill, note: null }));
     return sources.flatMap((src) => /** @type {VoiceLine[]} */ (/** @type {Record<string, unknown>} */ (SAID_LINES)[src.pool] || []).flatMap((l) => {
       if (!speakerAdmits(l.speaker || [], npc, card, ctx, tier0)) return [];
       const v = l.versions[temper];
@@ -388,7 +388,7 @@ function composePlan(s, options) {
       if (raw === null) return [];
       // a person ground's line may open on a power's slot, which prints its article in lower case: the head takes a capital
       const text = card.grounds ? raw.charAt(0).toUpperCase() + raw.slice(1) : raw;
-      return [{ id: str(l.id), text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [], ground: src.ground, tie: src.tie, pool: src.pool }];
+      return [{ id: str(l.id), text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [], ground: src.ground, tie: src.tie, pool: src.pool, note: src.note }];
     }));
   };
   // THE PAGE'S GROUNDS (N-78 point 1 (d), N-82 point 1 (d)): the grounds the person cards have spoken on, the ties spoken of
@@ -428,7 +428,12 @@ function composePlan(s, options) {
       const open = domain.filter((d) => !taken.has(d.id) && declarationAdmits(declarationOf(d), now).admitted);
       const grounds = [...new Set(open.map((d) => d.ground))];
       const fresh = grounds.filter((g) => !pageGrounds.has(g));
-      const ranked = rankRendezvous(fresh.length ? fresh : grounds, `${identity}::voices.ground::${card.kind}:${card.id}`, (g) => g);
+      // PEOPLE VOICES 2: one who holds what they like or cannot stand of the place speaks on it first, where no card of the
+      // page has yet spoken on that side (so a page bears one of each at most, by the rule above)
+      // and, rarer, one who holds the hearth speaks of it first on a keyed draw (`hearth.first`) where it is fresh and no place is
+      const place = fresh.find((g) => g === 'likes' || g === 'dislikes')
+        || (fresh.includes('hearth') && drawOf(identity, `voices.hearth.first::${card.kind}:${card.id}`) < T.hearth.first ? 'hearth' : undefined);
+      const ranked = place ? [place] : rankRendezvous(fresh.length ? fresh : grounds, `${identity}::voices.ground::${card.kind}:${card.id}`, (g) => g);
       if (ranked.length) domain = domain.filter((d) => d.ground === ranked[0]);
     }
     const drawn = drawDeclared(domain, { rankKey: `${identity}::voices.line::${card.kind}:${card.id}`, key: `${identity}::voices.line::${card.kind}:${card.id}`, taken, facts, poolId: 'voices.said', surface: 'voices' });
@@ -439,7 +444,7 @@ function composePlan(s, options) {
       if (d.tie) pageTies.add(d.tie);
       if (d.pool === MISSING_HOME_POOL) homeSaid = true;
     }
-    return { kind: card.kind, id: card.id, tab: card.tab, lineId: drawn.line.id, text: /** @type {string} */ (drawn.text), speaker: speakerOf(npc), liar: null };
+    const note = /** @type {{ note?: string | null }} */ (/** @type {unknown} */ (drawn.line)).note; /* RUMORS 1: a whisper's suspicion carries the maker's note (N-107 point 2 (f)) */ return { kind: card.kind, id: card.id, tab: card.tab, lineId: drawn.line.id, text: /** @type {string} */ (drawn.text), speaker: speakerOf(npc), liar: note ? { inTruth: note } : null };
   };
 
   /** @param {VoiceCard} card @param {Set<string>} tempers @returns {boolean} the card won a speaker (the cap counts it) */
@@ -510,3 +515,4 @@ function composePlan(s, options) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 export { rootsLineOf } from './roots.js'; // PEOPLE VOICES 1 (N-96 point 2): the card's roots line rides the quote's own lazy import; at the end of the file, so no cited line moves
+export { bondLineOf } from './bonds.js'; // PEOPLE VOICES 2 (N-108 point 1 (b)): the card's bond line rides the same lazy import

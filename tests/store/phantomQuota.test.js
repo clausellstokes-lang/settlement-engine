@@ -307,9 +307,13 @@ describe('EM-F1b — the discriminant, the roster and the boundary', () => {
       + ' EM-F1c added the last three: the slot pre-flights that used to count a raw length')
       .toEqual([
         'src/components/AccountPage.jsx',
+        // The card's full-library step and the save button's full-library line (the nineteenth chair's ruling of
+        // 2026-12-14, 01:13 UTC): each measures the library against maxSaves() through this counter.
+        'src/components/PostGenCoach.jsx',
         'src/components/SettlementsPanel.jsx',
         'src/components/account/AccountDataPrivacySection.jsx',
         'src/lib/saves.js',
+        'src/components/generate/SaveToLibraryButton.jsx',
         'src/store/accountImportBody.js',
         'src/store/galleryImportMap.js',
         'src/store/galleryImportSettlement.js',

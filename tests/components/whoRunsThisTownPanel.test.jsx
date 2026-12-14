@@ -23,9 +23,14 @@ afterEach(cleanup);
  * the third seat (F11, db6f17dc5): the dual hat re-deals Silberbach's ruling three and it carries no answering face. Scanned
  * birth(0..) in order for a metropolis meeting this file's premise (an answering face in the ruling three, a hidden boost,
  * a handler): 5, 167, 209, 491; 5 is the first. Its assertions unchanged.
+ * RE-KEYED BY ITS PREMISE birth(5) -> birth(167) (JOIN CURES 4, 2026-12-14, the chair's word): the trunk's engine step moved
+ * the births and soak1k-5 no longer meets the premise. Scanned birth(0..599) in the same order for a metropolis meeting it
+ * whole (an answering face in the ruling three, a hidden boost, a handler): 167 (Nishitian), 209; 167 is the first. The
+ * premise is asserted in the fixture's own case and, for the faces' case, beside its secrets, so a later birth reddens it by
+ * name. Its assertions unchanged.
  */
 let s;
-beforeAll(async () => { await ensureLaws(); s = birth(5).settlement; });
+beforeAll(async () => { await ensureLaws(); s = birth(167).settlement; });
 
 const tab = (props) => render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} {...props} />).container;
 
@@ -63,6 +68,7 @@ describe('who really runs this town — the DM layer only', () => {
       ...v.rulingThree.filter((f) => f.answersTo).map((f) => `answers to ${f.answersTo.guild}`),
       'Who really runs this',
     ];
+    expect(secrets.length, 'the premise whole: a hidden boost and an answering face beside the title').toBeGreaterThanOrEqual(3);
     for (const props of [{ playerView: true }, { publicDossier: true }, { playerView: true, publicDossier: true }]) {
       const c = tab(props);
       expect(c.querySelector('[data-testid="who-runs-this-town"]'), JSON.stringify(props)).toBeNull();

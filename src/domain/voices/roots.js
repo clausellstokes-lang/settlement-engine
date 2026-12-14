@@ -102,7 +102,7 @@ export function secretIsPast(npc) {
 }
 
 /** @param {string} name @returns {string} the family's name: the name's last word, a bracket set aside */
-const familyNameOf = (name) => { const words = name.replace(/\s*\(.*\)\s*$/, '').split(/\s+/).filter(Boolean); return words.length > 1 ? words[words.length - 1] : ''; };
+export const familyNameOf = (name) => { const words = name.replace(/\s*\(.*\)\s*$/, '').split(/\s+/).filter(Boolean); return words.length > 1 ? words[words.length - 1] : ''; };
 
 /**
  * @typedef {object} Roots

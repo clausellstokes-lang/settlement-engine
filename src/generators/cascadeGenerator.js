@@ -79,7 +79,7 @@ function applyCascadeInstitutions(institutions, tier, opts = {}) {
     worldLaw = null,
     population = null,
     density: settlementFactor = null,
-    nearbyResources = null,
+    nearbyResources = null, stapleWithholds = null, onStapleWithheld = null, // U5's third cut (STAPLE BUILD 6, N-21 point 4): does the staple withhold a drawn row, and where a withheld row is kept as drawn
   } = opts;
   const TIER_ORD  = ['thorp','hamlet','village','town','city','metropolis'];
   const tierIdx   = TIER_ORD.indexOf(tier);
@@ -210,7 +210,7 @@ function applyCascadeInstitutions(institutions, tier, opts = {}) {
         if (taken >= cascadeCap) return; // cap reached
         if (_rng() < cascadeChance) {
           taken++;
-          if (landWithholdsHouse({ terrainType, tradeRoute, nearbyResources }, name) || depositWithholdsHouse({ nearbyResources }, name)) { // ENGINE STEP 1 unit 2: a deposit house with no ground of its own named is withheld after its draw, its place under the cap taken
+          const landHolds = landWithholdsHouse({ terrainType, tradeRoute, nearbyResources }, name) || depositWithholdsHouse({ nearbyResources }, name); const stapleHolds = !landHolds && stapleWithholds !== null && stapleWithholds(name); if (stapleHolds && onStapleWithheld) onStapleWithheld({ name, category: cat, tier: t, ...data, required: false, source: 'cascade', cascadeAdded: true, cascadeBoost: boost }); if (landHolds || stapleHolds) { // U5's third cut: a row the staple withholds is withdrawn after its draw, as the land withholds a house, and kept as drawn // ENGINE STEP 1 unit 2: a deposit house with no ground of its own named is withheld after its draw, its place under the cap taken
             existingMKs.add(nameMK);
             existingNames.add(name);
             if (data.exclusiveGroup) takenGroups.add(data.exclusiveGroup);
