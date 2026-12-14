@@ -147,3 +147,31 @@ The "?" of each is also spoken by its new title where no other name is handed ("
 
 In the create page's row, "Sign in" is the link. ROW 21, the AI Notes' line, is not built: a stop on that row alone
 (its words hold a sentence on what a share shows).
+
+## PLAIN LAST 2, UNIT C: THE GUIDE, SECTION 1, QUICK START
+
+| where | old | new |
+|---|---|---|
+| the Guide's index, Quick start's line | The sixty-second path to a first settlement, and the idea underneath it. | A first settlement, step by step, and the idea underneath it. |
+| Your first settlement, step 1 | Signed in, pick a mode on the Create tab: Basic for minimal config (size, route, threat, terrain) or Advanced for the full step-by-step wizard with priority sliders, institution toggles, services, and trade dynamics. | Open Create and choose Basic or Advanced. |
+| step 2 | Pick a tier. Hamlet or Village for a small roadside settlement, Town for a proper community. Without an account you forge a Town only; sign in free for every size. | Choose a Size. Without an account, every settlement is a Town. |
+| step 3 | Pick a trade route. Road is the safe default. Port and Crossroads produce richer economies. Pick a nearby terrain. Forests, mountains, and coastlines affect what resources appear and which supply chains are viable. | Choose a Trade Route and a Terrain. |
+| step 3's aside | To get a specific service such as Remove Curse or Healing, find the institution that provides it in the Compendium's Institutions tab, then force that institution in Advanced mode's Institutions step. | (a line after the steps) For a particular service, such as Remove Curse, find the institution that provides it in the Compendium's Institutions tab and force it in Advanced's Institutions step. |
+| step 4 | Hit Generate. Read the Overview tab first. | Press Forge a draft. |
+| step 5 | Browse the NPCs and Power tabs to build your session picture. Daily Life is for mid-session quick reference. | Before the session, read Overview, NPCs and Power; at the table, keep Daily Life open. |
+| step 6 | Save to the Library tab to keep it for future sessions. You can also Export a print-ready PDF briefing (unlimited with Cartographer; on a free account, $2.99 keeps a saved settlement's PDF), or copy the Narrative AI Prompt for any AI assistant. | Press Save to Library. |
+| step 7 (new, from step 6) | (in step 6) | In the Library, press Export PDF on the saved settlement (with Cartographer; on a free account, $2.99 keeps a saved settlement's PDF). |
+| after the steps | You don't need to read every section before the session starts. The Overview and Daily Life are designed for the table. The other tabs are for prep and immersion. | (gone; step 5 holds which tabs serve the table) |
+| Why it works this way, the title line | A generator that keeps a world inside your bounds. | (gone) |
+| the first paragraph | ... Every institution, NPC secret, power tension and export emerges from the mechanical relationships that governed real historical settlements. | ... Every institution, NPC secret, power tension and export follows from the pressures that governed real historical settlements. |
+| Constraint | Constraint-driven is the core principle. You constrain what's possible: sliders, stress conditions, forced institutions, terrain, neighbour relationships. The settlement that comes out satisfies all your constraints at once. That's meaningfully different from rolling tables or selecting from a list. | Constraint is the method. You set what is possible (priorities, stress conditions, forced institutions, terrain, neighbours), and the settlement satisfies all of it at once. |
+| Coherence | ... because all those outputs are derived from the same constraint set. | ... because all of them come from the same constraints. |
+| the Narrative Refinement Layer | ... is powered by AI. You can optionally refine the simulator's output into table-ready prose. Hit the purple button in any saved settlement and the layer synthesizes the full settlement state into narrative. Power tensions, economic pressures, historical character, and daily texture become a coherent voice grounded in what was actually simulated. | ... is powered by AI. On a saved settlement, Polish with AI turns what the simulator holds into table-ready prose. |
+| Narrative AI Prompt | Narrative AI Prompt is for deeper work. The export button packages the full settlement brief ... Hand it to any AI assistant and ask it anything about the settlement. | (gone: no such control in the app) |
+
+The house-voice twin of the essay (shown only where its setting is on): its title line "A generator that keeps a world
+inside your bounds." gone; "That is a different act from rolling dice or choosing from a list." gone; the narration
+paragraph "... is powered by AI, and it waits under a single button. When you want table-ready prose, the layer gathers
+... into one voice that says only what the engine already holds." now "... is powered by AI. When you want table-ready
+prose, Polish with AI gathers ... into one voice that says only what the simulator already holds."; its Narrative AI
+Prompt paragraph gone.

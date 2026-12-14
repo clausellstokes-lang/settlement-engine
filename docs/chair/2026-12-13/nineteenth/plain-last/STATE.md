@@ -11,8 +11,8 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
 |---|---|---|
 | 1 | THE BASE | DONE 10:44 UTC: `npm ci` 0; the three push gates 0 (types 167 of 167, strict 1113 of 1113, lint 0 errors 40 warnings, the base's) |
 | A | THE HELPS OF THE PAGE THAT MAKES A SETTLEMENT (the first screens' rows 3, 4, 11) | BUILT, pushed `fe73909eb8` |
-| B | THE WORDS THE FIRST SCREENS' READER FOUND (rows 6, 7, 10, 13; and rows 18 to 21 by the seating message) | BUILT (this push) but ROW 21, A STOP ON THAT ROW ALONE |
-| C | THE GUIDE'S OWN REWRITE, by sections | OWED |
+| B | THE WORDS THE FIRST SCREENS' READER FOUND (rows 6, 7, 10, 13; and rows 18 to 21 by the seating message) | BUILT, pushed `a2dd0893a5`, but ROW 21, A STOP ON THAT ROW ALONE (sent 11:05 UTC) |
+| C | THE GUIDE'S OWN REWRITE, by sections, with the first screens' rows 24 and 30 (the chair's message of 10:58 UTC; N-136 2 (b), (h)) | SECTION 1, QUICK START: BUILT (this push). Sections 2 to 5 OWED |
 
 ### UNIT A: THE HELPS (words; red first released, N-96 (c); the baseline's one taking signed by the chair, N-135 2 (e))
 
@@ -79,6 +79,35 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
   two rows this unit re-worded (4 base rows fell away). FOR THE JOIN'S ONE TAKING, not taken by me. No import under
   `src` moved.
 
+### UNIT C, SECTION 1: QUICK START (words; one sitting; `HowToUse.jsx` QuickStart, `howto/HandbookVoiced.jsx`, the nav's line)
+
+- THE STEPS, one act a line, each control by the label the app prints today, read in the code: "Create" (the route's nav
+  label), "Basic" / "Advanced" (`generate/ModeSelector.jsx`), "Size", "Trade Route", "Terrain" (`ConfigurationPanel.jsx`),
+  "Forge a draft" (`GenerateWizard.jsx`), "Save to Library" (`generate/SaveToLibraryButton.jsx`), "Export PDF"
+  (`settlements/SettlementCard.jsx`), "Polish with AI" (`ai.polishCta`), the Advanced step "Institutions"
+  (`generate/LayeredConfigurationPanel.jsx`), the Compendium's "Institutions" tab, the dossier's tabs Overview, NPCs,
+  Power, Daily Life. Old names gone: "mode", "tier", "Generate", "Export", "the purple button".
+- ROW 24 (the chair's message, N-136 2 (b)): CUT, nothing in their place: the plain essay's paragraph on the "Narrative AI
+  Prompt" export, its voiced twin, and step 6's "or copy the Narrative AI Prompt for any AI assistant". The tree builds no
+  such control (searched: no file outside the Guide's two names it). Sections 2 to 5 hold two more ("Narrative AI
+  Prompt and Map AI Prompt exports", Power user step 4): OWED with section 2.
+- ROW 30 and the guard: "A generator that keeps a world inside your bounds." (plain and voiced) gone with its title line;
+  "what the engine already holds" is "what the simulator already holds". Three register rows left
+  (`tests/lint/appVoice.register.json`); CEILING 28 to 25, CEILING_LINES 29 to 26.
+- CUT AS (b) RULES: a reassurance and a sentence on the screen (the Tip "You don't need to read every section ..."; its one
+  instruction, which tabs are for the table, is step 5); the comparison with rolling tables or a list (plain and voiced:
+  selling outside its homes); "sixty-second" in the nav's line (a forecast).
+- KEPT, a pin holds each and each is still true: "Your first settlement", "Why it works this way", "The town is
+  simulated, so each piece explains the others.", "Every institution, NPC secret", "A struggling frontier town ..."
+  (the flagship claim `flagshipCoherence` forges), the voiced "Every institution, every guarded secret" and "A hungry
+  frontier town". The forced-institution aside became a Tip of one line (nothing lost).
+- (d) PROMISES READ: "on a free account, {price} keeps a saved settlement's PDF" is the old step's promise, kept as it
+  stood (the price comes from `tierFacts.js`).
+- HOLDERS BY NAME (19 files: every test that reads the Guide's two files, the guard, its neighbours): green but the base's
+  six by name and body (`voiceMechanics` 2, `deepCraftKillList` 2, `presumptionClasses.walker` 1, `styleLaw.walker` 1).
+  Lint 0 errors on the two files (the import of `serif_`, unused once its title line left, taken out). No import under
+  `src` added.
+
 ### SIGNED BY THE SEAT (N-96), PLAIN LAST 2
 
 | file | old | new | cause |
@@ -90,6 +119,7 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
 | `tests/components/g5FirstSurveyCopy.test.js`, `g5FirstSurveyPdfTwins.test.js`, `viabilityTabAdjudication.test.jsx` (3), `tests/ui/defenseTabFlow.test.js`, `tests/pdf/labelLadderParity.test.jsx` | "Judged at the first survey; not re-run since." | "Judged at the first survey." | unit B row 19: the ruled sentence |
 | (a reading, N-96 (b)) | row 20 "Access and law, or a truer plain label" | "Standing" | the heading stands over six rows, three of which are not access or law |
 | (a reading, N-96 (b)) | row 18 "show the line only where it is true" | shown on a saved draft only | the panel reads the save, not the account |
+| `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js` | the Guide's and the voiced essay's three rows; CEILING 28, CEILING_LINES 29 | (rows out); 25, 26 | unit C section 1: the lines rewritten |
 
 ### FOR THE JOINER, PLAIN LAST 2
 
@@ -105,6 +135,7 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
 | `src/components/new/tabs/ViabilityTab.jsx`, `src/pdf/sections/ViabilityAssessment.jsx` and the five pins | row 19 (unit B) |
 | `src/components/new/tabs/MagicTab.jsx` | row 20 (unit B) |
 | `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js`, `tests/components/landingNarrateRefusal.test.jsx` | unit B |
+| `src/components/HowToUse.jsx`, `src/components/howto/HandbookVoiced.jsx`, `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js` | unit C, section 1 |
 
 STORED PICTURES THAT MAY RED (none run, none taken): any picture of the page that makes a settlement with a "?" opened
 (unit A); of the pricing page, the at-cap panel, the landing's Narrate refusal or Realm, the create page's note, the
@@ -122,8 +153,15 @@ three slots (its file says nothing edits it by hand; `--write` at the join).
    WORD: its sentence holds "including shared narration if you publish it; otherwise it stays DM-private", a sentence
    on what a share shows; build only the words the chair signs, in the same way as rows 18 to 20 (and the look's
    `LookNotes.jsx` if it holds a copy).
-4. THEN UNIT C, the Guide by sections, the first first (PLAIN LAST 1's start file, unit 5 (a) to (f)); each Guide line
-   the register holds leaves as it is rewritten, the ceilings falling by the same.
+4. UNIT C, the Guide by sections (PLAIN LAST 1's start file, unit 5 (a) to (f)), with the chair's rows 24 (no control the
+   app does not hold; list each cut) and 30 (the machinery's names take "the simulator" or go). SECTION 1 (Quick start)
+   IS BUILT. OWED, in order: SECTION 2, Power user (register rows: "the economic engine" and "the engine adjusts"; row
+   24's "Narrative AI Prompt and Map AI Prompt" step); SECTION 3, The living world (`howto/LivingWorldTab.jsx`; the nav's
+   line "The premium layer"); SECTION 4, Reference (register row "Every catalog the engine uses"; the share entry's
+   sentences NOT TOUCHED); SECTION 5, FAQ (the account FAQ's keys, shared with the Account page). Each Guide line the
+   register holds leaves as it is rewritten, the ceilings falling by the same. NOT YOURS (the chair, 10:58 UTC): the
+   reference's "My Custom Content" tile, the Gallery's line for a link that opens nothing, the empty Library's note, the
+   hint under "Polish with AI", the Gallery collections' size word.
 5. NOT YOURS UNTIL THE CHAIR'S WORD: the seven sentences on what a share shows, hides or copies.
 
 ## PLAIN LAST 1 (history: the predecessor's state at its close, `7f5cda600c18`)

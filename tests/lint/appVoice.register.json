@@ -11,13 +11,6 @@
     {
       "rule": "machinery",
       "file": "src/components/HowToUse.jsx",
-      "text": "A generator that keeps a world inside your bounds.",
-      "count": 1,
-      "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
-    },
-    {
-      "rule": "machinery",
-      "file": "src/components/HowToUse.jsx",
       "text": "Forge settlements that know about each other. The relationship type modifies the economic engine, power weights, and institution probabilities. All linking is done from the",
       "count": 1,
       "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
@@ -98,20 +91,6 @@
       "text": "Reviewed definition. Runtime status is evaluated per generated settlement; this card does not claim the chain is running.",
       "count": 1,
       "keeps": "a sentence only the custom content door reaches is the doors' lane's, not built (START-PLAIN-REST-1 ruling (c))"
-    },
-    {
-      "rule": "machinery",
-      "file": "src/components/howto/HandbookVoiced.jsx",
-      "text": "A generator that keeps a world inside your bounds.",
-      "count": 1,
-      "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
-    },
-    {
-      "rule": "machinery",
-      "file": "src/components/howto/HandbookVoiced.jsx",
-      "text": "is powered by AI, and it waits under a single button. When you want table-ready prose, the layer gathers the whole simulated state (the power tensions, the strain on the purse, the character earned by its history, the texture of a working day) into one voice that says only what the engine already holds.",
-      "count": 1,
-      "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
     },
     {
       "rule": "retired-word",
