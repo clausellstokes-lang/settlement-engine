@@ -57,7 +57,7 @@ beforeAll(async () => {
   born.C = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
   born.V99 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} }); // the bare base (the chair's BUILD, 03:09)
   born.V98 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-98', customContent: {} }); // K12-S1 (READER 124d's stopper)
-  born.C109 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-109', customContent: {} }); // K12-S3 (READER 124d's F2)
+  born.T5200 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-5200', customContent: {} }); // K12-S3 (READER 124d's F2). RE-AIMED 2026-12-14 by NAME FORMS BUILD 7 (N-57 point 4 (a) (3)): the name forms left no dp-thorp of 0 to 999 holding the shape; dp-thorp-5200 holds it under the forms as built (dp-thorp-1163 does too, in a culture whose row is not yet built, so it is passed over)
   born.C87 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-87', customContent: {} }); // K12-S3
   born.V78 = savedBeforeD4V78(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'city' }), null, { seed: 'dp-city-78', customContent: {} })); // K12-S3 (a bracketed later possessive), as saved before D-4
   born.C_M98 = generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-98', customContent: {} }); // K12-S3 (a first mention in the stripped possessive)
@@ -464,25 +464,25 @@ describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirtee
   // (`data/people/personMention.js :: secondMentions`). Where the generator's own function reproduces the sentence from the
   // full name, the later mention takes the form that function gives the NEW name; anywhere else the sentence is left to the rule.
   /** @param {any} s @param {string} needle */ const lineWith = (s, needle) => strings(s).find((t) => t.includes(needle));
-  it('C dp-thorp-109: "... Gregor Weber\'s seal ...; Weber needs ..." follows: "... Odalric Venn\'s seal ...; Venn needs ..."; back byte for byte', () => {
-    const s = born.C109; const line = lineWith(s, '; Weber needs the fence');
+  it('C dp-thorp-5200: "... Megingoz Clemens\'s seal ...; Clemens needs ..." follows: "... Odalric Venn\'s seal ...; Venn needs ..."; back byte for byte', () => {
+    const s = born.T5200; const line = lineWith(s, '; Clemens needs the fence');
     expect(line, 'the premise: the later mention').toBeTruthy();
-    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Gregor Weber', NEW);
-    expect(lineWith(rec, 'needs the fence')).toBe(String(line).replace('Gregor Weber\'s', `${NEW}'s`).replace('; Weber needs', '; Venn needs'));
-    applyNpcRenameToSettlement(rec, NEW, 'Gregor Weber');
+    const rec = clone(s); applyNpcRenameToSettlement(rec, 'Megingoz Clemens', NEW);
+    expect(lineWith(rec, 'needs the fence')).toBe(String(line).replace('Megingoz Clemens\'s', `${NEW}'s`).replace('; Clemens needs', '; Venn needs'));
+    applyNpcRenameToSettlement(rec, NEW, 'Megingoz Clemens');
     expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(s));
   });
   it('K12-S10 (READER 124d\'s N9): a later mention OUTSIDE an edge (the pressure sentence, the prominent tie) follows by the sentence rule; back byte for byte', () => {
     // The reader counted 36 later mentions in those homes on its sample (31 in the prominent tie, 5 in the pressure sentence); since
-    // K12-S6 every other tested one rode an edge's rule. C dp-thorp-109's own sentence, set in the two homes that hold no id.
-    const s = born.C109; const line = String(lineWith(s, '; Weber needs the fence'));
+    // K12-S6 every other tested one rode an edge's rule. C dp-thorp-5200's own sentence, set in the two homes that hold no id.
+    const s = born.T5200; const line = String(lineWith(s, '; Clemens needs the fence'));
     const rec0 = clone(s); rec0.relationships = []; rec0.pressureSentence = line;
-    rec0.prominentRelationship = { npc1: 'Gregor Weber', npc2: 'Someone Else', full: line, phrasing: line, tension: line };
-    const rec = clone(rec0); applyNpcRenameToSettlement(rec, 'Gregor Weber', NEW);
-    const want = line.replace('Gregor Weber\'s', `${NEW}'s`).replace('; Weber needs', '; Venn needs');
+    rec0.prominentRelationship = { npc1: 'Megingoz Clemens', npc2: 'Someone Else', full: line, phrasing: line, tension: line };
+    const rec = clone(rec0); applyNpcRenameToSettlement(rec, 'Megingoz Clemens', NEW);
+    const want = line.replace('Megingoz Clemens\'s', `${NEW}'s`).replace('; Clemens needs', '; Venn needs');
     expect(rec.pressureSentence, 'the pressure sentence').toBe(want);
     expect([rec.prominentRelationship.full, rec.prominentRelationship.phrasing, rec.prominentRelationship.tension], 'the prominent tie').toEqual([want, want, want]);
-    applyNpcRenameToSettlement(rec, NEW, 'Gregor Weber');
+    applyNpcRenameToSettlement(rec, NEW, 'Megingoz Clemens');
     expect(JSON.stringify(rec), 'and back, byte for byte').toBe(JSON.stringify(rec0));
   });
   it('C dp-thorp-87: "... a hold on Ragnarsson too." follows the rename to "... a hold on Venn too."; back byte for byte', () => {
@@ -495,10 +495,10 @@ describe('K12-S3: THE GENERATOR\'s LATER MENTION FOLLOWS THE RENAME (the thirtee
     expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
   });
   it('a ONE-WORD new name: the later mention is the name in full (the generator has no shorter word), and back byte for byte', () => {
-    const s = born.C109; const rec = clone(s);
-    applyNpcRenameToSettlement(rec, 'Gregor Weber', 'Bjorn');
-    expect(lineWith(rec, 'needs the fence')).toBe(String(lineWith(s, '; Weber needs the fence')).replace('Gregor Weber\'s', 'Bjorn\'s').replace('; Weber needs', '; Bjorn needs'));
-    applyNpcRenameToSettlement(rec, 'Bjorn', 'Gregor Weber');
+    const s = born.T5200; const rec = clone(s);
+    applyNpcRenameToSettlement(rec, 'Megingoz Clemens', 'Bjorn');
+    expect(lineWith(rec, 'needs the fence')).toBe(String(lineWith(s, '; Clemens needs the fence')).replace('Megingoz Clemens\'s', 'Bjorn\'s').replace('; Clemens needs', '; Bjorn needs'));
+    applyNpcRenameToSettlement(rec, 'Bjorn', 'Megingoz Clemens');
     expect(JSON.stringify(rec)).toBe(JSON.stringify(s));
   });
   it('V dp-city-78: a BRACKETED name\'s later possessive ("as Koh\'s own") follows, and back byte for byte (the full name, never its stripped possessive, rides to the generator)', () => {

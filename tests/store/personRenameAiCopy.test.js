@@ -27,7 +27,7 @@ const NEW = 'Odalric Venn';
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.town2 = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
-  born.thorp109 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-109', customContent: {} });
+  born.thorp5200 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-5200', customContent: {} }); // RE-AIMED 2026-12-14 by NAME FORMS BUILD 7 (N-57 point 4 (a) (3)): dp-thorp-109 under the name forms holds the shape no more
 }, 120_000);
 
 /** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -86,13 +86,13 @@ describe('K12-S9: the AI copy follows every act of a person\'s rename (the card 
     expect(edges(copy(), NEW, BREWER, false), 'as the record\'s, sentence for sentence').toEqual(recMine);
     expect(edges(copy(), NEW, BREWER, true), 'an edge holding both: as it stood').toEqual(both0);
   });
-  it('C dp-thorp-109: "Gregor Weber" renamed "Schneider" (another man\'s surname alone): the copy\'s card follows, as the record\'s does; then back, byte for byte', async () => {
-    open(born.thorp109); const pre = record(); const who = pre.npcs.find((/** @type {any} */ n) => n.name === 'Gregor Weber');
-    expect(who && pre.npcs.some((/** @type {any} */ n) => n.name !== 'Gregor Weber' && / Schneider$/.test(n.name)), 'the premise: another man\'s surname is Schneider').toBe(true);
+  it('C dp-thorp-5200: "Megingoz Clemens" renamed "Müller" (another man\'s surname alone): the copy\'s card follows, as the record\'s does; then back, byte for byte', async () => {
+    open(born.thorp5200); const pre = record(); const who = pre.npcs.find((/** @type {any} */ n) => n.name === 'Megingoz Clemens');
+    expect(who && pre.npcs.some((/** @type {any} */ n) => n.name !== 'Megingoz Clemens' && / Müller$/.test(n.name)), 'the premise: another man\'s surname is Müller').toBe(true);
     const copy0 = copy();
-    await refusedThenAsTheLine(useStore, idx(pre, 'Gregor Weber'), 'Schneider'); await settle();
-    expect(cardName(record(), who.id), 'the record\'s card').toBe('Schneider');
-    expect(cardName(copy(), who.id), 'the copy\'s card').toBe('Schneider');
+    await refusedThenAsTheLine(useStore, idx(pre, 'Megingoz Clemens'), 'Müller'); await settle();
+    expect(cardName(record(), who.id), 'the record\'s card').toBe('Müller');
+    expect(cardName(copy(), who.id), 'the copy\'s card').toBe('Müller');
     // K12-S13 (the copy a second target of the record's rule set) narrows K12-S9's "no sentence moved": a goal KEYED BY ID to him
     // follows, in the copy as in the record (the id says whom it means); every other sentence stays as it stood, and the copy
     // equals the record leaf for leaf.
@@ -101,7 +101,7 @@ describe('K12-S9: the AI copy follows every act of a person\'s rename (the card 
     expect(sentences(notKeyed(copy())), 'no other sentence of the copy written under the other man\'s surname').toEqual(sentences(notKeyed(copy0)));
     expect(keyedToHim(copy()), 'the goals keyed by id to him, as the record\'s').toEqual(keyedToHim(record()));
     expect(copy(), 'the copy equals the record').toEqual(record());
-    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Schneider'), 'Gregor Weber'); await settle();
+    await renameAsTheLineWhereRefused(useStore, idx(record(), 'Müller'), 'Megingoz Clemens'); await settle();
     expect(copy(), 'back, byte for byte').toEqual(copy0);
   });
 });
