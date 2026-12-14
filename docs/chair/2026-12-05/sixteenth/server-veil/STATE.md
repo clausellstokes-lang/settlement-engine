@@ -3334,35 +3334,39 @@ MEASURED, NOT BUILT (the chair's bound (d)): two lines sent to the chair by mess
 - THE REALM'S FEED: NAMED, NOT BUILT (held with the realm's door).
 - THE PROOFS WHOLE: the chair's word is given (04:58 UTC), at 1c967323090a.
 
-## RESUME PLAN (written 2026-12-14 04:58 UTC; a successor on another account runs it alone from this file)
-1. Rows (1) and (2) are built, pushed and read by the chair: both stand. Nothing is left to cure.
-2. THE PROOFS WHOLE, ONCE, the lane's last code tip 1c967323090acac7db75de75c3986b7b39f99ac7 against the last proven tree
-   213be6d7a010d5553e3296c0724161426447127d (SERVER-VEIL 28's seating tip; the proofs last ran whole at 18d6d9076, and no function
-   of the migration moved between it and 213be6d7a: STATE alone):
-   (a) Setup. `npm ci` in the checkout. Pick a scratch dir S OUTSIDE the tree. Worktrees:
-       `git worktree add --detach $S/base 213be6d7a010d5553e3296c0724161426447127d`, `git worktree add --detach $S/tip
-       1c967323090acac7db75de75c3986b7b39f99ac7`, and in each `ln -s <checkout>/node_modules node_modules`.
-   (b) Records, from the checkout root: `M=docs/chair/2026-12-05/sixteenth/server-veil/measure; node --import ./$M/env-register.mjs
-       $M/gen-records.mjs $S/rec-lane lane` and the same with `$S/rec-reader reader` (240 and 570 files; deterministic).
-   (c) The hash run: `mkdir -p $S/out; S=$S sh $M/jobs.sh base tip` in the background (116 jobs, 3 at a time, about 80 minutes;
-       `$S/jobs.done` gets one line per job and ALLDONE at the end; a finished job is skipped on a rerun). Keep the turn with
-       foreground waits under ten minutes (COMMON point 14).
-   (d) The compare: `S=$S python3 $M/compare.py base tip` (each road, each chain, each set: same or differ).
-       WHAT MAY DIFFER, AND NOTHING ELSE: records an S5 id moves (an id that is the maker's door's key of its own record's name,
-       eb6beb168); records that carry `economicState.factionWants` (75146e594); records whose withheld name holds '_' (1c9673230).
-       Each difference is named by its cause and counted. ANY OTHER DIFFERENCE IS A STOP, its measure to the chair by message only.
-   (e) The owner's table: in each worktree, `node --import <checkout>/$M/env-register.mjs <checkout>/$M/catalog.mjs <out>
-       hosted` and `... nodefaults`; base against tip, on each chain, these rows and no other: S5 (`_gallery_unseen_capture_ids`
-       in the form `(jsonb,text[],jsonb)`, the two-argument form gone; `_gallery_minted_key(text)` NEW; the bodies of
-       `_gallery_sanitize_public_json`, `_gallery_unseen_veil_addresses` and `_gallery_dm_full_unseen` by their call); (19) the
-       bodies of `_gallery_sanitize_public_json` and `_gallery_dm_full_json`; (19b) `_gallery_door_spelt_names(text[])` NEW
-       (NOBODY), the bodies of `_gallery_sanitize_public_json`, `_gallery_dm_full_unseen` and `_gallery_veil_one_rule_at`.
-       Grants, rights and search paths as stated; every new helper executed by its owner alone (service_role too with the
-       hosted defaults, as every helper of the lane).
-   (f) The cost row: `sh scripts/gate-tail.sh npx vitest run tests/security/servedReadCost.pglite.test.js` at the tip, 6 of 6;
-       THE PIN IS NOT MOVED (a figure over it is a STOP).
-   (g) Push STATE with the figures; send the chair the tip and the figures.
-3. The gate files (215, listed by `grep -rlE "publicSafe|217_hidden_power_any_case|functionGrantClasses|migrationChainPglite|
-   servedRecordPglite|supabase/migrations" tests --include=*.test.js --include=*.test.jsx`): 3,772 of 3,781 green at 1c9673230;
-   8 red, the base reds of THE BASE; 1 skipped (`customContentLockOrder.postgres.test.js`: it runs only against a real Postgres).
-4. The migration stays off the owner's checklist until the proofs stand; it is applied by the owner's hands alone.
+## THE PROOFS WHOLE, AT 1c967323090a (written 2026-12-14 06:07 UTC; CONFIRMED)
+THE HASH RUN: from 213be6d7a (the last proven tree: the proofs last ran whole at 18d6d9076, and no function moved between it and
+213be6d7a) to 1c9673230 (the lane's last code tip), both chains, the lane's 240 and the reader's 570 records by
+`measure/gen-records.mjs`; worktrees in this seat's scratch with node_modules linked; `sh measure/jobs.sh base tip`, 05:02 to
+06:05 UTC, 116 of 116 jobs exit 0, no restart; then `python3 measure/compare.py base tip`. Keys: lane 2,522, reader 5,878, on each
+chain, none missing.
+THE COMPARE, each chain alike: 11 of 11 roads with no difference, on the lane's records and the reader's (44 of 44 lines
+`differ 0`). NO RECORD DIFFERS. None of these records holds a cause of the three cures (an S5 id; the powers' wants; a withheld
+name holding '_'), so nothing may differ, and nothing does. The cures' own records are their arms' (above).
+THE OWNER'S TABLE, CHECKED WHOLE: `measure/catalog.mjs <out> hosted|nodefaults` in 213be6d7a and 1c9673230; md5 of each body; 13
+failures on each chain in each tree, as before. Every row alike on both chains. Base to tip, these and no other:
+  _gallery_sanitize_public_json(jsonb,text[])            90d08df81cd5964d38059eeae0cd0350  ->  e867759194998ece21843f122b293917  (S5, (19), (19b))
+  _gallery_dm_full_json(jsonb)                           c00e2c725b1a2bf63c61e45270459a4f  ->  0cecae720d526bc44c71a2335dc946e4  ((19))
+  _gallery_dm_full_unseen(jsonb)                         2ac73ff4ea7c4b84c58a73caf5179f69  ->  fab116658447bd1a5c3c5d0b2de71056  (S5, (19b))
+  _gallery_veil_one_rule_at(jsonb,jsonb,jsonb)           6285acd51e64494125dff20839fffa60  ->  eceec7c0c79a1dbd15c0a05e1db98775  (S5, (19b))
+  GONE _gallery_unseen_capture_ids(jsonb,text[])         27ee36a57e1240cdd833f44101b89c1e  (S5: the old form leaves)
+  NEW  _gallery_unseen_capture_ids(jsonb,text[],jsonb)   d3e96050f4898be69c38900f538ca58a  (S5)
+  NEW  _gallery_minted_key(text)                         fe5d7fa55aa188f2ebf378a3b018cfa5  (S5)
+  NEW  _gallery_door_spelt_names(text[])                 e8cd7624c4af4bb079df4696ee6702c3  ((19b))
+Each changed body: its body alone moves (grant, rights and search path equal). Each new function: executed by its owner alone
+(with the hosted defaults, service_role too, as every helper of the lane); invoker's rights; search path `public, pg_temp`.
+READ BY ITS BODY: S5's call change lies in `_gallery_veil_one_rule_at`, the body of the one rule `_gallery_unseen_veil_addresses`
+calls; the latter's own body does not move (SERVER-VEIL 28's section names the caller).
+THE COST ARM: `tests/security/servedReadCost.pglite.test.js` in the tip's worktree, 6 of 6; its cases unedited. THE PIN IS NOT
+MOVED. FOR THE OWNER'S SIGNING from the cost: nothing.
+
+## SERVER-VEIL 29 CLOSES: BUILT (written 2026-12-14 06:07 UTC)
+| label | word |
+| --- | --- |
+| THE POWERS' WANTS, THE SERVED SIDE | CURED BEFORE RELEASE (75146e594); read by the chair: STANDS |
+| S5's FIND 1 | OF THE NAMED LIMIT, NOT BUILT |
+| S5's FIND 2 | CURED (1c9673230); read by the chair: STANDS. S5 STANDS |
+| THE REALM'S FEED | NAMED, NOT BUILT |
+| THE PROOFS WHOLE | RUN ONCE AT 1c9673230: NO RECORD DIFFERS; THE TABLE EXACTLY THE THREE CURES' ROWS; THE COST ARM GREEN, ITS PIN UNMOVED |
+RESUME PLAN: nothing of this lane is left to build or to prove. The migration stays off the owner's checklist until the chair
+says otherwise; it is applied by the owner's hands alone. A successor without this seat's messages needs none.
