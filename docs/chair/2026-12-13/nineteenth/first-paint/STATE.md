@@ -73,7 +73,7 @@ moves, and neither file of the house names' lane is touched. `institutionDisplay
 it rides with them because it imports `churchLinesElsewhere.js`, and left in `engine-core` it would be the next
 `engine-core -> coherence-lazy` edge (named under SIGNED BY THE SEAT).
 
-## UNIT 3, THE CURE (07:14 UTC): READING (a), PLACEMENT
+## UNIT 3, THE CURE (07:10 UTC): READING (a), PLACEMENT
 
 THE GUARANTEE (FIRST PAINT 1's, whole): NO CHUNK OF THE FIRST PAGE IMPORTS `coherence-lazy` OR `data-lazy` STATICALLY; THE
 FIRST PAGE'S CHUNKS ARE BY NAME THE ONES IT HAD BEFORE MERGE 15; THE BUILT APP BOOTS.
@@ -92,6 +92,58 @@ default build: 8 chunks, 1,307,589 / 411,340 / 344,474 B (raw / gzip / Brotli), 
 PROVED at this commit: `tests/architecture/engineCoreLazyEdge.test.js` by name, 3 of 3 (2 red on the merged tree); the
 default build's boot (`scripts/boot-smoke.mjs --dist dist`): stage 1 acyclic (9,555 static chunk edges), 620 of 620 chunks
 initialised, the shell mounted (18,552 B under `#root`), PASS. The rest of the proof is unit 4's.
+
+## UNIT 4, THE PROOF (07:25 UTC), on the merged tree
+
+CORRECTED BY NAME: unit 3's heading first said 07:14 UTC, written without a reading of `date -u`; its commit was made at
+07:10 UTC, and the heading now reads so.
+
+- THE BUILD IN ITS THREE MODES, the boot's smoke case (`node --max-old-space-size=6144 scripts/boot-smoke.mjs --dist <dir>`)
+  PASSING in each: the default (`npm run build`, into `dist/`): acyclic, 9,555 static chunk edges, 620 of 620 chunks
+  initialised, the shell mounted (18,552 B under `#root`); `--mode e2e` (a scratch output directory): acyclic, 9,555 edges,
+  620 of 620, mounted; the remote engine's (`VITE_ENGINE_REMOTE=true`, a scratch output directory): acyclic, 9,070 edges,
+  617 of 617, mounted. On the merged tree before the cure the default build FAILED (unit 2).
+- THE EDGE GUARD (`tests/architecture/engineCoreLazyEdge.test.js`, by name): 3 of 3 at the cure; 2 red on the merged tree.
+- THE TESTS UNDER `tests/build`, all 79 files by name with `VERIFY_DIST=1`, each after a build of its own tree: 24 red cases
+  on the merged tree (the plant's build, below, which equals the merged tree's config line for line and its first page byte
+  for byte); 16 at the cure. THE 8 GONE, each OF THE TWO LAZY CHUNKS (mine): `bootSmoke` (1), `accountGalleryLazy` (1),
+  `cultureProfilesLazy` (1), `engineChunkLazy` FORTUNE U5c and U6 (2), `vendorPdfLazy` ARCH car 2 (2) and WEAVE ST-2's roster
+  (1: `facts/houseInputAtHand.js` declared lazy, read eager while the cycle stood). THE 16 LEFT, none mine and none the
+  supply's (its admission holds: no supply case is red): the first-paint budgets (3: raw, gzip, Brotli), HELD FOR THE JOIN'S
+  ONE SIGNING (below); ANOTHER'S, each as FIRST PAINT 1 classed it: the engine chunk's ceiling (`vendorPdfLazy`, 1), the
+  generation worker's ceiling (`generationWorkerLazy`, 1), the clerk's anti-vacuity arm (`tableClerkLazy`, 1), the committed
+  edge bundle (`engineBundleReplay` 3, `engineServiceCore` 1, `engineServiceStoreParity` 4), the landing fixture
+  (`landingFixtureFreshness`, 2).
+- ONE PLANT THROUGH A BUILD: the three rows taken back off line 486 (the cut edges put back): the edge guard reddens, 2 cases,
+  on exactly the three edges; `npm run build`; the first page 12 chunks, 3,722,752 B raw, the merged tree's to the byte; the
+  boot's smoke case FAILS (stage 1, a cycle of 4 chunks; 158 of 620 initialised). The file's sha256 equal again after:
+  `4aaee5478fd725c6f2461cbf714349346bfea0b411f09da86317120efbe0f5b9` before the plant and after.
+- THE WORKER BUNDLES BYTE-IDENTICAL, base (the plant's build) beside cure, by sha256, same file names: `generation.worker`,
+  `customContentPreview.worker`, `advanceInterval.worker`, `advanceWorkerClient`, `pdfRender.worker`, `pdfWorkerShim`. The app
+  generates through those bytes and no source module changed: no birth moves.
+- THE THREE GATES (typecheck:ratchet, typecheck:domain:strict, lint): in the hook at each push of this lane, passed at
+  `6b0d71dd1` (the merged tree) and at `cf034bf95` (the cure): equal.
+
+THE ONE TABLE: THE FIRST PAGE BY CHUNK AT THREE TREES (raw / gzip / Brotli, by `vendorPdfLazy.test.js`'s three functions)
+
+| chunk | before merge 15 (`b595eb48f196`) | the join's tip merged (`fcc8d6a967bb`) | this lane's tip (the cure) |
+|---|---|---|---|
+| index (the entry) | 491,151 / 156,871 / 130,157 | 495,870 / 158,269 / 131,126 | 495,122 / 158,239 / 131,112 |
+| engine-core | 341,930 / 110,286 / 92,573 | 355,983 / 114,768 / 96,168 | 346,866 / 111,805 / 94,003 |
+| data | 165,465 / 49,750 / 40,801 | 399,287 / 115,059 / 90,731 | 240,790 / 66,817 / 54,737 |
+| vendor-react | 193,176 / 60,454 / 52,076 | 193,176 / 60,454 / 52,076 | 193,176 / 60,454 / 52,076 |
+| vendor-state | 17,046 / 7,106 / 6,420 | 17,046 / 7,106 / 6,420 | 17,046 / 7,106 / 6,420 |
+| kernel | 5,648 / 2,837 / 2,563 | 5,648 / 2,837 / 2,563 | 5,648 / 2,837 / 2,563 |
+| content-identity | 5,362 / 2,610 / 2,244 | 5,362 / 2,610 / 2,244 | 5,362 / 2,610 / 2,244 |
+| vendor-icons | 3,579 / 1,472 / 1,319 | 3,579 / 1,472 / 1,319 | 3,579 / 1,472 / 1,319 |
+| coherence-lazy | | 334,081 / 113,689 / 96,138 | |
+| data-lazy | | 1,908,583 / 484,514 / 382,011 | |
+| fortune-merits | | 2,287 / 1,104 / 999 | |
+| fortune-law | | 1,850 / 834 / 734 | |
+| **total** | **8: 1,223,357 / 391,386 / 328,153** | **12: 3,722,752 / 1,062,716 / 862,529** | **8: 1,307,589 / 411,340 / 344,474** |
+
+The tip beside FIRST PAINT 1's tip (1,307,501 / 411,350 / 344,448): +88 raw, -10 gzip, +26 Brotli, all of it `engine-core`
+(+271 raw) and `index` (-183 raw) as merges 24 to 26 left them; `data` is byte-equal to it.
 
 # FIRST PAINT 1: STATE
 
