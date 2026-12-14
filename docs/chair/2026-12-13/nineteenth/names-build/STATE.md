@@ -903,3 +903,19 @@ VISIBLE WORDS: the print's and the journal's defence headline (the wall, the for
 place's houses), a resource row's "Needs", and the print's institution card's title where a house's display name differs from
 its stored name, in a town of the five or a blend, name a house by the door's cell where the table holds one; a culture with no
 cell prints as today.
+
+## UNIT 2, BATCH `src/pdf/primitives/EntityRef.jsx` (04:22 to 04:40 UTC)
+
+The print's `EntityRef` names a linked house through the door (`institutionHouseLabelShownIn`), handed the print's record by
+a new optional prop `record`; handed none, the label as before; a link of another kind never reads the door. Its one road
+to a house (a live narrative's entity token, read by `ProseText`, which takes and hands on `record`) is the print's major
+figure's motivation row (`NotableNPCs.jsx`: `FullCard` takes `town`, its motivation `TextRow` hands it as `record`). Test
+`tests/pdf/houseNamesEntityRefBatch.test.jsx` (the planted table; a planted index): red at the pushed head's files (each
+sha256 equal to the head's, run on a worktree there) 6 of 12, green 12 of 12; a plant (the motivation row not handed the
+record) reds 3, taken out, sha256 equal (`25e2795d...a2720ceaf`). The scan 4 to 3. The 68 test files that name the link, the
+prose, the NPC chapter or the print, with the scan and the census: 15 red cases in 5 files, each among the seating head's
+reds above, the bodies of `writerReach.walker` and `storedTitleHonorific127` equal line for line. `ProseText.jsx` gains two
+lines (a prop and its JSDoc), `EntityRef.jsx` one (its JSDoc); no line of either is cited elsewhere.
+
+VISIBLE WORDS: a printed link to a house in a live narrative (a major figure's motivation), in a town of the five or a blend,
+names the house by the door's cell where the table holds one; a culture with no cell prints as today.

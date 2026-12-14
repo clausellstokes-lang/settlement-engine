@@ -52,7 +52,6 @@ const NAMED = Object.freeze({
 /** The print sites not yet moved to the door; this list only shrinks. */
 const PENDING = Object.freeze([
   'src/components/new/tabs/ViabilityTab.jsx',
-  'src/pdf/primitives/EntityRef.jsx',
   'src/pdf/sections/HistoryFounding.jsx',
   'src/pdf/sections/ViabilityAssessment.jsx',
 ]);
@@ -74,7 +73,9 @@ const PENDING_BEYOND = Object.freeze({
 // NPC's house, SOUTH ASIAN BUILD 1), their other seam reads keys or a SERVICE's own label (N-45 point 5); two NAMED. 12 to 6.
 // NAMES BUILD 6, batch `src/pdf/lib`, 2026-12-14: the defence and institutions headlines and a resource row's "Needs" read
 // the door (held by `tests/pdf/houseNamesPrintLibBatch.test.jsx`); the slice's own `name` stays the display name, a join key. 6 to 4.
-const PENDING_FIGURE = 4;
+// NAMES BUILD 6, batch `src/pdf/primitives/EntityRef.jsx`, 2026-12-14: a printed link to a house reads the door, handed the
+// print's record by its one road (held by `tests/pdf/houseNamesEntityRefBatch.test.jsx`). 4 to 3.
+const PENDING_FIGURE = 3;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);

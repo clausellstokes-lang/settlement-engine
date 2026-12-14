@@ -34,12 +34,13 @@
  * @param {boolean} [props.verbatim] Render `fallback` verbatim (a pronoun link)
  *                                   rather than the resolved current name.
  * @param {object} [props.style]     Extra style merged onto the rendered node.
+ * @param {object | null} [props.record] The print's record: a house's name reads the door (NAMES BUILD 6).
  * @returns {object|null}
  */
 import { Link, Text } from '@react-pdf/renderer';
 import { palette } from '../theme.js';
 import { safe } from '../lib/format.js';
-import { institutionHouseLabel } from '../../domain/display/institutionDisplayName.js';
+import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a house through the door
 
 // Gold-accent link styling — mirrors EntityLink's on-screen treatment (the
 // `palette.gold` accent, bold weight) so a printed cross-reference reads as the
@@ -67,12 +68,12 @@ export function anchorTarget(index, id) {
   return entry?.anchor || undefined;
 }
 
-export function EntityRef({ id, index, type, fallback = '', verbatim = false, style }) {
+export function EntityRef({ id, index, type, fallback = '', verbatim = false, style, record = null }) { // NAMES BUILD 6: `record`, the print's, optional
   const entry = id && index?.resolve ? index.resolve(id) : null;
   // ROUND THREE, ruling (a): a reference to a HOUSE prints the house's label, the one display leaf
   // the page's EntityLink reads too (no catalogue count range, household range, gate or condition).
   const house = (entry?.type || type) === 'institution';
-  const printed = (/** @type {string} */ t) => (house && t ? institutionHouseLabel(t) : t);
+  const printed = (/** @type {string} */ t) => (house && t ? institutionHouseLabelShownIn(t, /** @type {never} */ (record)) : t);
 
   // Broken / unresolved id -> plain text, never a dead anchor.
   if (!entry) {
