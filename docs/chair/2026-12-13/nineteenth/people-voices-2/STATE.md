@@ -904,3 +904,31 @@ entry that seats this seat; none newer).
   THE BASE'S AS PEOPLE VOICES 4's FOR THE JOINER NAMES IT: `voicePlan.test.js` dp-metropolis-10's liar (1);
   `ui/peopleRollProves` "every state the module names is run on each town" (1); `presumedThings.walker` ARM 2 (1, the
   mill lines, the staple's); `tuningRegister.walker` (6, `VOICES_TUNING`'s row unbanked). Nothing moved.
+
+## UNIT 2: THE LANE MEETS THE JOIN, ONE MERGE (07:31 UTC)
+
+- THE JOIN READ BY NAME at 07:14 UTC: `lane/fifth-join-2026-12-13` at `1794a457beb11f24288fa7dc38c3ddbffd3ae650` (merge
+  27 and its STATE; merge 28, this lane at `b9c598414bd5`, not yet made). Merged as it stood, once: `ff34b2c90c59`.
+- MEASURED FIRST (`git merge-tree`): NO CONFLICT. Merge base `16922e6e1fba`; the join 267 commits ahead, the lane 15.
+  ONE FILE CHANGED BY BOTH SIDES: `src/domain/voices/voicePlan.js`, merged by git: the join's two-argument
+  `speakerOf(npc, s)` stands with the lane's lean; searched, no one-argument call is left. Nothing under `tests/security`
+  or `src/domain/display` conflicts. The packet manifest is the join's alone: the hook took the commit, no row added.
+- THE GENERATED FILES: untouched by the merge. Run again: the rumors' `--check` exit 0; the person lines' converter
+  (106 pools, 530 rows) leaves `saidLines.js` byte for byte; the door: 162 scopes, 1731 ids, matches.
+- AFTER THE MERGE, 38 FILES BY NAME: the 32 of the RESUME PLAN, the callers' scan, the two walkers
+  that read every test file (the anchors walker, the mutation manifest's TOTALITY), the edge guard, and the two walkers
+  units 4 and 5 name: 28 green, 10 red (512 of 535). Each red classed, the join's own files run alone at the join's tip
+  in a scratch worktree (`peopleRollProves`, the two walkers and the two units' walkers):
+  - THIS LANE'S BASE, unchanged: `voicePlan.test.js` the liar (1); `presumedThings.walker` ARM 2 (1, the mill lines;
+    ARM 1 green); `tuningRegister.walker` (6).
+  - THE JOIN'S OWN, red the same at its tip: `ui/peopleRollProves` 5 (the four corpus tiers, "the players' roll prints
+    more", and the fixture case); one body line's count moves by one letter in both columns (metropolis-1 "I": 98/99 to
+    99/100), the lane's quotes differing, the fault the same. `engineCoreLazyEdge` 2 (merge 24's three edges: the boot's
+    cure, FIRST PAINT 2's). The anchors walker and TOTALITY: the join's rows as its STATE classes them. CURED BY THE
+    MERGE: the anchors walker's `voicesBonds.test.js` 3 (this lane's anchors, PEOPLE VOICES 3's unit 4).
+  - THIS SEAT'S, BY ITS START FILE: `houseNameCallers.scan` 1 (of its seven, `src/domain/rumors/rumorWords.js` alone;
+    the six proving files are NAMES ROWS BUILD 7's): UNIT 3. `ruinFilterRoster.walker` 2 (`rumorWords.js`,
+    `townRumors.js`; the readers' pin 121 against 123): UNIT 4. `noLegacyFactionReaders.walker`: `cardsOf.js:420
+    factions`: UNIT 5; its other row, `applyDensityLaw.js:550 factionAffiliation`, is merge 16's (JOIN CURES 4's table).
+  - NOT THIS SEAT'S, by its start file: the anchors walker's rows on the rumors' test files (`rumorsTabFaces` 4,
+    `rumorWords` 1, `voicesWhisper` 1): the join's cures' builder's.
