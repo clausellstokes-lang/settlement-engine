@@ -11121,3 +11121,107 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     3, JOIN CURES 10, FIRST SCREENS CURES 2, NAMES ROWS BUILD 10, NAMES ROWS B 2. CLOSED SINCE N-138: FIRST SCREENS
     WORDS 1, JOIN CURES 9, FIRST SCREENS CURES 1, PLAIN LAST 2, and NAMES ROWS BUILD 9 at its line. No place is held
     for the players' gain's builder (N-131 point 3).
+
+- **N-140 THE VEIL'S LANE IS WITH THE JOINER; MERGE 39 AND TWO JOINERS; THREE CLOSES READ; ONE POINT RULED; THE NAME
+  FORMS ON FOUR LANES (written 12:11 UTC on 2026-12-14).**
+  - 1. SECURITY.
+    - (a) SERVER-VEIL 31 CLOSED at `b5b3c5d5d3eb23ccfb7d59e7d37958fd28284395`: one commit over `537113bc496d`, read by
+      the chair by compare: it changes the lane's STATE alone. Its measure of a scratch merge with the join at an
+      earlier tip: 0 conflicts; 28 of 28 files and 569 of 569 cases under `tests/security` by name; the linter green,
+      the veil's page at 793 lines of 800; the packets valid; the lane's own arms 552 of 552. Its RESUME PLAN is
+      current. Idle, nothing unpushed: it is not messaged.
+    - (b) THE VEIL'S LANE IS NAMED TO THE JOINER AS FIFTH JOIN 9's FIRST MERGE, at that tip (message of 12:07 UTC).
+      After the merge the joiner runs every file under `tests/security` by name, the linter on the veil's page, the
+      packets' check, the edge guard and the voice guard. A RED IN A SECURITY FILE IS A STOP, REPORTED BY THE FILE'S
+      NAME AND ITS COUNT ALONE. The joiner makes no proof run.
+    - (c) PLAYERS GAIN BUILD 1 IS NOT SEATED BEFORE THE OWNER'S LINE: its first unit changes the chain and runs the
+      proofs whole, which no sitting before the line can close, and a security change half built is not pushed. It is
+      the next account's first security seat, seated once the joiner's merge of the veil's lane is read green. Its
+      start file stands on the record.
+  - 2. THE JOIN.
+    - (a) MERGE 39 PUSHED (`a634a7c66e5b1478741998fcbef06a185972fd01`): the plain-last lane at `b478e693a86a`; no
+      conflict; no file changed by both sides; the edge guard GREEN 3 of 3, no edge added; the voice guard GREEN 4 of
+      4, it refuses no line; the gates 167 of 167, 1,113 of 1,113, the linter at 0 errors and 40 warnings. Of 99 files
+      11 are red (17 cases); every body is equal at the first parent but three files', all the plain lane's own and
+      given to PLAIN LAST 3 (point 4). The base's reds no table had named, equal at the first parent, are held for the
+      one signing: `presumptionClasses` 1, `dossierDeviceCeilings` 1, `magicMeasuresApart` 1.
+    - (b) FIFTH JOIN 8 CLOSED at `a8a9a9eb4e5812d1e02bf61496fc5876c54301c8` (merges 35 to 39). It is not messaged.
+    - (c) FIFTH JOIN 9 SEATED 11:56 UTC at that commit, on `prompts/START-FIFTH-JOIN-9.txt`: the veil's lane first;
+      then merge 40, the first screens' words at `e885f708ca2d` (three files both sides hold: a conflict there is a
+      stop); merge 41, the cures' lane at `7f8887f1f57b`; merge 42, the first screens' cures, NOW at `f1ab29696aba`
+      (point 3; named again by the message of 12:07 UTC, since its tip moved).
+  - 3. FIRST SCREENS CURES 2 CLOSED at `f1ab29696abacb41aafc62ab8e3519739369768e`. READ BY THE CHAIR: ITS TWO UNITS
+    STAND.
+    - (a) UNIT 6 (`3e91ce2aa8`), the two names, old beside new: "Theocracy", "Devout Community"; "Merchant Republic",
+      "Merchants' Haven". The keys do not move. Only the chip reads a preset's name: no birth, no id and no stored
+      thing moves. The Compendium's catalogue of archetypes and the domain's names of governments keep their words:
+      they name what the simulator derives, not a preset. The census pins and three chip pins are re-aimed, signed by
+      the seat. One guard case more: no preset's name states a form of government.
+    - (b) UNIT 7 (`f1ab29696a`), the refine step, MEASURED FIRST on the Create page (4 top tabs, 25 sub-tabs, every
+      control read): a visitor and a free reader hold no control that changes a settlement's details; a paid reader
+      holds "Regenerate" on NPCs and on History, through the one authoring gate. The coach asks that gate and names
+      "Refine the details" only where it is true; a caller that says nothing names no such step. Old beside new: a
+      visitor's card loses that step and keeps the step that saves; a free reader's card keeps "Save to Library"
+      alone; a paid reader's and the staff's are unchanged. No sentence changes. Red first 4, one plant; the edge
+      guard green, no edge added. Signed by the seat: the reader's own notes, a new draft, forging again and a
+      question do not count as changing the details.
+    - (c) ITS ONE POINT, RULED: BOTH STAND AND NOTHING IS BUILT. Before launch a paid reader is shown the draft's
+      "Export PDF" control while the coach names no export to that reader. The control is the launch teaser the owner
+      ordered (his order stands word for word in `src/components/primitives/exportLaunchGate.js`: until launch an
+      export outside the gallery does not work and says so in the launch skin; `ExportDraftButton.jsx` draws it
+      through `LaunchGatedExport`). The coach names only what its reader can do now (N-136 point 2 (a)). Both read the
+      one launch switch and open together.
+  - 4. THE PLAIN SURFACE: PLAIN LAST 3.
+    - (a) ITS STOP ON TWO ROWS, RULED by message at 11:53 UTC: TWO ROWS ARE SIGNED BY THE CHAIR in
+      `tests/lint/presumedThings.widened.register.json`, for "Forge a draft" and "Save to Library" in the Guide's
+      steps: the printed labels of the app's own controls, named letter for letter. The signing holds those two lines
+      alone. Merge 39's reds of its lane were given to it with that message: the anchors walker's rows are cured where
+      they arise and no ceiling rises; the sameness census's stored figure moves only where one signed unit explains
+      it whole.
+    - (b) ITS PUSHES `c129abd43243` AND `32553d2d3262`, EVERY SENTENCE READ BY THE CHAIR IN THE LANE'S OLD-NEW: THEY
+      STAND. The two rows banked by hand under reasons in the chair's words; merge 39's anchors cured with the
+      ceilings unmoved; the Guide's section 4: "Every catalog the simulator uses is in the Compendium."; the Library's
+      Campaigns row cut (Power user says it once); the custom content paragraph and the group "The Realm's map" drawn
+      only while their doors are open (red first, one plant); section 5: "...to turn the simulated settlement into
+      prose. You can keep the settlement as simulated and skip the AI entirely."; the closing line on Customer Support
+      cut (said twice elsewhere); the Account page's line under the narration preference gone (the label says it).
+    - (c) THE SAMENESS CENSUS'S THREE SLOTS for "Judged at the first survey" ARE NOT MOVED BY HAND: the census's own
+      render of 900 forges writes them, and its writer moves every slot. HELD FOR THE JOIN'S ONE SIGNING.
+    - (d) Next for it: the Guide's section 3, then the share sentences.
+  - 5. THE HOUSES' NAMES.
+    - (a) THE GREEK-INSPIRED LIST (`ca7980eddd`: 26 rows, 53 line twins, 11 role words) IS READ BY THE CHAIR: IT
+      STANDS. For the owner in the wording list of this hour. Named for the closing read: "Wrestler hire" beside the
+      Great arena's "armed bouts".
+    - (b) NAMES ROWS BUILD 10: unit 1, the curtailed case re-aimed, pushed
+      (`adcf170243e6d87f3386d8cdd4baff7b94293cc7`). NAMES ROWS B 2: its lane brought forward by git's own merge of the
+      first lane at `f8511c1264fc`, no conflict, the merged tree equal to that commit byte for byte
+      (`f69da35576bb1aaa45d0f54c9447c4257fbb9d6c`); the Celtic-inspired measured at 45 rows and 78 lines before twins,
+      its church houses counted by the gate's church words as the Latin-inspired's were.
+    - (c) WITH THE NORSE- AND THE CELTIC-INSPIRED, THE HOUSES' NAMES OF THE ELEVEN CULTURES ARE BUILT. What follows on
+      the first lane: the five's twins, the goal's site, the plain column, the measure of the surfaces outside the
+      tabs.
+  - 6. THE NAME FORMS ON FOUR LANES. N-129 point 1 (b) IS AMENDED, by the chair's judgement and the owner's word that
+    every place is filled until his line: THE ROWS OF FOUR CULTURES MAY BE BUILT AT ONCE ON FOUR LANES, EACH WITH ONE
+    WRITER.
+    - (a) A THIRD LANE, `lane/name-forms-c-2026-12-14`: the Arabic-inspired row, then the Steppe-inspired with the
+      Mongols' one list. NAME FORMS C 1, on `prompts/START-NAME-FORMS-C-1.txt`.
+    - (b) A FOURTH LANE, `lane/name-forms-d-2026-12-14`: the South-Asian-inspired row, then the Mesoamerican-inspired
+      with the Nahua. NAME FORMS D 1, on `prompts/START-NAME-FORMS-D-1.txt`.
+    - (c) Each is a new branch at the name forms' own lane's tip `a62be841be2e4f9ddcaca0d18ed079670b54f769`, under the
+      four rules of TWO LANES, ONE MEETING LATER read for every lane, with its own section for the one who merges. A
+      row that needs pools of its own goes in two pushes, the first moving no birth, since the line may fall in the
+      sitting.
+    - (d) THE FIVE BEYOND THE SIX LEAVE THE NAME FORMS' OWN LANE'S ORDER: NAME FORMS BUILD 10's order ends with the
+      Latin-inspired row (told by message). The East-Asian-inspired row stays no lane's: that culture is made two,
+      last.
+    - (e) WHY: the first lane expected to close the Latin-inspired alone before the line, and four rows waited behind
+      it. The rows stand apart by culture; what the lanes share (a count over every culture, a floor, a witness) is
+      re-pinned once, on the merged tree, by the one who merges.
+    - (f) NAME FORMS B 2: its base holds; a given name of two words read whole is built on its tree (2 cases red at
+      the base, one plant), the lane at `81fca1b730abecf21c1721992306a4f58baf40c8`.
+  - 7. CORRECTED BY NAME (rule 29): the chair's message to PLAIN LAST 3 bore the label "11:54 UTC"; the clock read
+    11:53 when it was sent. No ruling changes by it.
+  - 8. THE HANDOVER for the next account was refreshed and sent to the owner at 11:57 UTC; a last one goes to him at
+    his line.
+  - 9. THE COUNT: FIFTH JOIN 8, SERVER-VEIL 31 and FIRST SCREENS CURES 2 CLOSED; FIFTH JOIN 9 SEATED, NAME FORMS C 1
+    and NAME FORMS D 1 SEATED with this entry's push: TEN RUN.
