@@ -893,13 +893,33 @@ point 1, N-115 point 10, N-116 point 3, N-117.
   the chair's word, the test is not. Not mine to sign under N-96 (a) (a row this seat did not build moved it). WHAT COULD
   STAND: the pin re-aimed at the line as `1db60411f` wrote it, the assertion's sense kept. The chair's to rule.
 
+## UNIT 3, THE READERS OF A NAME THE JOIN BROUGHT, MEASURED (by message, a STOP; 07:15 UTC)
+
+Read by search over the join's changed sources (every reader that cuts a name into words, every slot a person's name
+fills) and by execution over 60 Germanic-inspired births (`nf6-germanic-<size>-<i>`, ten a tier), the join's tip
+`2aeec9fa90fa` (a clean worktree) beside this tip: the same 60 casts by id, 1,734 of 1,745 names moved, none of today's.
+
+| reader | what it presumes | HOLDS or DOES NOT HOLD |
+|---|---|---|
+| `voices/roots.js :: familyNameOf` (the family is the name's last word), read by the roots (a family draws once, kin agree), `voices/personGrounds.js` (the hearth's kin line, "{other} is family") and `voices/bonds.js` (no bond between two of one family) | a shared last part for kin | DOES NOT HOLD: a mark reads as a family. 51 cards of 1,745 read "Younger" or "Elder" as their family (old 0); 39 pairs of strangers joined by it as kin (old 0), so they share one root draw, may say "{other} is family" and never bond. A ruler's number reads the same way by construction ("Konrad III": family "III"); none born in the 60. A woman's "-in" beside its stem in one town: 39 (old 0), read as two families. A father's name, a trade's own name or a nickname shared by strangers reads as kin, as today's drawn surnames shared by strangers did: kin pairs by the last word 660 old, 272 new |
+| the same, on one name alone | a part to say alone | HOLDS: no second word, no family, a root of its own (45 cards) |
+| the same, on a house's form ("von Hartburg") | kin share the house | HOLDS: the seat is the house's, keyed by the birth; no two powers share one |
+| the voices' quotes and their bylines (`voices/voicePlan.js :: speakerOf`, `personGrounds.js :: spokenNameOf`) | the whole name | HOLDS: the whole name as stored, its possessive the whole's |
+| the town's rumors and the maker's fold (`rumors/rumorWords.js`, `{person}`, `{other}`, `{wrong}`, `{target}`) | the whole name | HOLDS: through `spokenNameOf` |
+| the houses' door (`display/churchLinesElsewhere.js :: houseNameShownIn`) | none: an institution's name | HOLDS: it reads no person's name |
+
+THE CURE THIS SEAT PROPOSES, the chair's to rule and to place (the files are the voices' lane's): `familyNameOf` asks the
+reader of a name's parts (`data/people/nameParts.js :: readNameParts`) for the second part, the mark and the number set
+aside, in place of cutting the string; one line, and a name of today's shape reads as before. The woman's "-in" and the
+father's form are kin's (unit 6), not this cure's. Nothing of what a page withholds was found.
+
 ## RESUME PLAN (NAME FORMS BUILD 6's, current: a successor starts here alone)
 
 The lane holds the join at merge 24 (`2aeec9fa90fa`, merged once in `2a5a7ad5e`); it does not follow the join after. Read
 COMMON, your start file, this STATE whole, N-117, N-119 and every newer entry naming this lane. Scratch is lost: remake
 a clean base worktree and the births tool (NAME FORMS BUILD 5's STEP 1; `--extra` for the 360). THE NAMED FILES are the
 46 and `tests/security/doorFormsWithheld.test.js`; at this tip 17 red, as unit 2 above lists them.
-1. UNIT 3, THE READERS OF A NAME THE JOIN BROUGHT, MEASURED FIRST, BY MESSAGE, A STOP (start file 6, unit 3): what the
+1. UNIT 3, MEASURED AND SENT (above): THE CHAIR'S WORD ON IT FIRST, read on the record. Its measure, for a successor: what the
    town's people say (`src/domain/voices`), their bonds and roots (`voices/bonds.js`, `voices/roots.js ::
    familyNameOf`, read by `voices/personGrounds.js`'s kin), the rumors and the maker's fold (`src/domain/rumors`), the
    houses' door (`display/churchLinesElsewhere.js :: houseNameShownIn`). One table to the chair, HOLDS or DOES NOT HOLD
