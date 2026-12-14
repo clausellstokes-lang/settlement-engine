@@ -43,6 +43,15 @@ RULED by the chair's message of 06:05 UTC: make the merge with the four unions a
 - AFTER MERGE 25 THE BUILT APP STILL DOES NOT BOOT (merge 25's row): the cut of FIRST PAINT 1 holds, and a second edge,
   the house names' lane's (merge 24), closes the same cycle. Not cured here.
 
+## HELD FOR THE ONE SIGNING (FIFTH JOIN 6), none taken again
+
+- Merge 28, by its lane's part FOR THE JOINER and the chair's message of 07:04 UTC: the digest of
+  `tests/lint/stablePickIds.baseline.json` the lane's door moved (`--write`, merged with the lane; the door re-run here
+  writes nothing); the tuning register's `VOICES_TUNING` row (keys 5 to 8, `lean.ownFirst` with no unit), red in
+  `tuningRegister.walker` by the lane's own count (six), not run by this seat. A person's quotes move by design (the lean).
+- THE EDGE GUARD (the chair's message of 07:04 UTC, point 2): run by name after merges 25, 27 and 28 (merge 27's tree holds
+  merge 26): the same three edges each time, merge 24's. NO MERGE AFTER 24 ADDED AN EDGE.
+
 ## RESUME PLAN (FIFTH JOIN 6; kept current)
 
 1. A full clone (`git fetch --unshallow origin`), `npm ci`. This tip's gates are the successor's base.
