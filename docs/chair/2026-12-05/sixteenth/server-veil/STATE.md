@@ -3368,5 +3368,6 @@ MOVED. FOR THE OWNER'S SIGNING from the cost: nothing.
 | S5's FIND 2 | CURED (1c9673230); read by the chair: STANDS. S5 STANDS |
 | THE REALM'S FEED | NAMED, NOT BUILT |
 | THE PROOFS WHOLE | RUN ONCE AT 1c9673230: NO RECORD DIFFERS; THE TABLE EXACTLY THE THREE CURES' ROWS; THE COST ARM GREEN, ITS PIN UNMOVED |
-RESUME PLAN: nothing of this lane is left to build or to prove. The migration stays off the owner's checklist until the chair
+RESUME PLAN: ROW T, A TIE'S KIND: OPEN (the chair's, by message; a successor builds it after the proofs, on the chair's word).
+Nothing else of this lane is left to build or to prove. The migration stays off the owner's checklist until the chair
 says otherwise; it is applied by the owner's hands alone. A successor without this seat's messages needs none.
