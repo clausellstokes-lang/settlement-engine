@@ -14,7 +14,8 @@ The last seat of the plain surface (the nineteenth chair, `session_01FbPLbd8Yzbw
 | 3 | THE REFERENCE'S SHUT DOORS | BUILT, pushed `30b52d6536` |
 | 4 | THE PILLS (9 entries in `src/copy/sectionHelp.js`) | BUILT, pushed `2dae715697` (no line moved; one case more) |
 | 5 | THE GUIDE'S OWN REWRITE (5 sections, 8 sub-heads, 20 steps, the living world's file) | NOT BUILT: at 205,000 by my estimate, with unit 5 not begun, the start file's 6 (f) put the guard first; the Guide's lines the guard meets are register rows, OWED |
-| 6 | THE GUARD | BUILT, this push |
+| 6 | THE GUARD | BUILT, pushed `b9dfa8f981` |
+| close | 10:30 UTC at my line; the chair's ruling on the Create page's helps taken back at a stop (RESUME PLAN 5) | CLOSED |
 
 ## UNIT 2: THE SMALL ROWS (words; red first released, N-96 (c))
 
@@ -213,4 +214,24 @@ page names "How it was made" (PLAIN DOSSIER's row; not changed by this seat): fo
    `tests/lint/appVoice.register.json` and the walker's CEILING and CEILING_LINES fall by the same (the six OWED rows).
 4. The register's first rows wait for the chair's signing (FOR THE CHAIR'S SIGNING above). No seat adds a row
    without the chair's word.
-5. NOT YOURS UNTIL THE CHAIR'S WORD: the seven sentences on what a share shows, hides or copies (PLAIN REST 1's STATE).
+5. THE CHAIR'S RULING OF 10:12 UTC (the entry after N-132, point 2 (b)), FOR THIS SEAT, BEFORE THE GUIDE: EVERY HELP ON
+   THE PAGE THAT MAKES A SETTLEMENT IS READ AGAINST ITS CONTROL (title = the control's label; no option the control
+   does not offer; two sentences at most); one case more in the pills' test. READ AND DRAFTED, TAKEN BACK, A STOP ON
+   THIS ROW ALONE: the six helps (`guidance.compendium.*` in `src/copy/en.js`, worn by `ConfigurationPanel.jsx`'s
+   `Lbl topic`) are pinned by a STORED MARKUP BASELINE, `tests/components/helpPopoverName.base.json` (12 cases red on
+   the draft), which a seat may not take again (COMMON point 1; point 16 kept (2)). THE DRAFT, for the successor once
+   the baseline's one taking is ruled: Size / "Thorp through metropolis. Each size sets how many institutions, NPCs,
+   and districts a settlement holds, and which stressors are likely."; Trade Route / "How goods, news, and trouble
+   move through the settlement. A crossroads brings variety, a river brings food, and an isolated place has thin
+   services and deep secrets."; Terrain / "What the settlement can produce, defend, and rely on. Coastal towns import
+   grain; mountain holds export stone."; Cultural tradition / "Names, naming patterns, the flavor of institutions,
+   and the kinds of power. It shapes the prose of the place more than its figures."; Regional Threat / "In a Safe
+   Heartland monsters are rumor; on an Active Frontier patrols are out. In an Embattled Region the militia is the most
+   important institution and people lock their doors at dusk."; Magic in the World? / "Yes: magic shapes which
+   institutions stand and which NPCs appear. No: a historical settlement, with no magic." THE CASE: in
+   `tests/copy/sectionHelp.test.js`, for each `<Lbl topic="x">Label</Lbl>` of ConfigurationPanel whose
+   `guidance.compendium.<camel x>` is registered, the title equals the label and the body holds two sentences at most
+   (anti-vacuity: six read); red on today's helps (four titles differ; four bodies run past two sentences), green on
+   the draft. Pins to re-aim with it: `compendiumFaith`, `compendiumPowerExtras`, `compendiumMonsterThreat`,
+   `vocabularyTotality.walker`, `safetySeverity` name the old words (run them by name).
+6. NOT YOURS UNTIL THE CHAIR'S WORD: the seven sentences on what a share shows, hides or copies (PLAIN REST 1's STATE).
