@@ -11,9 +11,9 @@ name. N-115 point 7 (b) briefs it; NO HELPERS: no agent is started inside this s
 |---|---|---|
 | 1 | the base | DONE 05:51 UTC: `npm ci` exit 0; ratchet 167 / 167, strict exit 0, lint 0 errors and 40 warnings |
 | 2 | one merge of `lane/fifth-join-2026-12-13` at `728f4b5e7c1866c2048bc5ca046e8668b268dc40` | DONE `11a304a2780e` |
-| 3 | the hosted leftovers: (a) "not on record"; (b) the narrative's error; (c) the reset mail's line put back; (d) DEPLOY.md | DONE: (a) `8be903d86`; (b) to (d) this commit |
-| 4 | the recovery after a credit error | NEXT |
-| 5 | the pricing page's answer on a plan that ends | to do |
+| 3 | the hosted leftovers: (a) "not on record"; (b) the narrative's error; (c) the reset mail's line put back; (d) DEPLOY.md | DONE: (a) `8be903d86`; (b) to (d) `c3f6b1606` |
+| 4 | the recovery after a credit error | DONE (this commit) |
+| 5 | the pricing page's answer on a plan that ends | NEXT |
 | 6 | the four rows of N-112 point 3 (b) (iii) | to do |
 | 7 | the Compendium's operations | to do |
 | 8 | the close | to do |
@@ -78,6 +78,26 @@ name. N-115 point 7 (b) briefs it; NO HELPERS: no agent is started inside this s
   `auth-recovery/index.test.ts` 12 of 12. The vitest readers of those two files (`pricing`, `modelRegistryAgreement`,
   `entityRefProducerConsumer.contract`, `aiGroundingContract`, `powerRenameWalkBar`, `errorCopyBaseline`) 182 of 182.
 
+## UNIT 4: THE RECOVERY AFTER A CREDIT ERROR (behaviour: red first, one plant)
+
+- THE GUARANTEE: THE RECOVERY AFTER A CREDIT ERROR OPENS NO CARD THAT PROMISES A FREE NARRATIVE. `OutputContainer.jsx`'s
+  recovery ("View plans" on the credit error's notice) fired the welcome_credit pricing moment ("Your first Narrative
+  is on us."); it now opens the purchase dialog itself, where that card's own button led a signed-in person. The
+  welcome's words stand where its own card shows them (`WelcomeCreditCard.jsx`, untouched; the moment's copy
+  untouched). The pricing-moment import and selector the recovery alone used left with it.
+- WHILE PURCHASES ARE CLOSED: the closed door prints a disabled "View plans" with the Available at launch pill and opens
+  nothing (`DossierSessionNotices.jsx`, untouched; held by `launchLock.dossier`, green). Kept as it prints.
+- THE TEST, `tests/components/creditsRecoveryOpensNoFreeNarrative.test.jsx` (renders the dossier with a credit error and
+  the door open, presses "View plans"): RED on `c3f6b1606` (the purchase dialog not opened); GREEN after; ONE PLANT (the
+  recovery opens the dialog and the welcome card as well): red on the free-Narrative arm; restored, sha256 equal
+  (`2404571e9fe3...f741`).
+- NEIGHBOURS, after: `launchLock.dossier`, `pricingMoments`, `doorsCuresPricingMoments`, `dossierRegenerateRefusal`,
+  `settlementDossierHeroLiveState`, `createWorkflowRail` green; the two walkers that read every test file: the base's
+  bodies, the new file named by neither. `copy/firstDossierNoTeachingCard` 1 red ("the copy file holds Overview", its
+  anchor; the coach's "Start with Overview" left with the first plain lane's cut): RED THE SAME ALONE AT
+  `728f4b5e7c18`, the join's own, named by no table: FOR THE JOIN'S CURES.
+- NO SENTENCE MOVED.
+
 ## SIGNED BY THE CHAIR (its message of 06:06 UTC), PLAIN REST 2
 
 | file | old | new | rule |
@@ -98,7 +118,7 @@ name. N-115 point 7 (b) briefs it; NO HELPERS: no agent is started inside this s
 
 1. A full clone; `npm ci`; read COMMON, the start file, the chair's entries from N-115 on that name this seat or lane,
    and this file. The lane's tip is the base: the gates' figures above stand for it (COMMON point 16 (d)).
-2. Build the units marked NEXT and to do, in order, each pushed alone, by the start file. Units 2 and 3 are not made again.
+2. Build the units marked NEXT and to do, in order, each pushed alone, by the start file. Units 2 to 4 are not made again.
 3. Deno for the functions' tests: `npm install deno@2.5.6` in a scratch folder outside the repository; from
    `supabase/functions`, `deno test --allow-env --allow-net --no-check --frozen <files>`.
 

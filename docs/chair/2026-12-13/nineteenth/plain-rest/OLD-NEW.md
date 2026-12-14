@@ -275,3 +275,8 @@ The successor's rows, in the same form; PLAIN REST 1's rows above are not change
 |---|---|---|
 | a narrative that fails before it is written | Thesis generation failed. | The narrative could not be written. Try again. |
 | the reset mail (security questions), the line above the link | Open this link to choose a new password: | Open this link to choose a new password. It expires shortly: (put back as it stood before the hosted words) |
+
+## THE RECOVERY AFTER A CREDIT ERROR (unit 4)
+
+No sentence moved. "View plans" on the credit error now opens the purchase dialog; it no longer opens the card that says
+"Your first Narrative is on us." That card still shows where the welcome shows it.
