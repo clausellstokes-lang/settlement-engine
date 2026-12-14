@@ -158,6 +158,8 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
   expect(added).toEqual([
     '-- (H; SERVER-VEIL 10): the ids of the entities the served record keeps',
     'kept_ids text[];',
+    "-- (S5): the record as it stands before the mask, which (10) reads a record's own name in",
+    'unmasked jsonb;',
     "-- 217 (SERVER-VEIL): the names by the one helper the log's mask reads (216's, re-created above: each hidden row's",
     '-- name by _gallery_power_name; an empty name masks nothing), so the record and the log mask the same names',
     'hidden_names := public._gallery_hidden_power_names(value);',
@@ -180,10 +182,11 @@ it('PRESENCE: 214 exists and is the net-current body of the sanitizer and of the
     "-- SERVER-VEIL 3 (B0): a stake's power is read as a power's name is (_gallery_power_name)",
     "where not coalesce(jsonb_typeof(st) = 'object' and public._gallery_power_name(jsonb_build_object('faction', st -> 'factionId')) = any(hidden_names), false)));",
     "where not coalesce(jsonb_typeof(st) = 'object' and public._gallery_power_name(jsonb_build_object('faction', st -> 'factionId')) = any(hidden_names), false)))",
+    'unmasked := out;',
     '-- 217 (SERVER-VEIL): each name in ANY LETTER CASE, by the one text mask (_gallery_mask_text)',
     'masked := public._gallery_mask_text(leaf_text, hidden_names);',
     "-- (10): last, a captured hidden power's minted ids (parsed whole) read as an unseen interest's",
-    'out := public._gallery_unseen_capture_ids(out, hidden_names);',
+    'out := public._gallery_unseen_capture_ids(out, hidden_names, unmasked);',
   ]);
   expect(at214.filter((l) => !at217.includes(l)).length, "214's lines 217 does not carry: the changes' old lines").toBe(19);
   expect(kept.length).toBe(at217.length - added.length);

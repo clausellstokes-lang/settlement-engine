@@ -3141,3 +3141,76 @@ Each cure within its own lines, by its arm and its parent commit (`tests/securit
 | H3, the arm widened (no product line) | 18d6d9076 | beec851fa | 'H3: ...' / 'H3, the arm widened: ...' |
 ONE LINE, as the chair asked: the served-side rule reads a house's and a power's minted ids only; a person's id minted before the
 first kind's cure is not covered by it and stays as minted (a town made before the cure is the owner's own; nothing has shipped).
+
+# SERVER-VEIL 28 (seat of the nineteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating 213be6d7a010d5553e3296c0724161426447127d, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name, no fast-forward needed; opened 2026-12-14, its first measure at 00:14 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee in the cures' reader's place (CURES CHECK 2, closed).
+This seat's rows, in the chair's order: S5's one find, cured before release; then Part D, measured by message only; then the
+proofs whole. Every particular goes to the chair by message only (COMMON point 7). CONFIRMED = executed here, on LOCAL PGlite
+chains in this container.
+
+## THE BASE (written 2026-12-14 01:34 UTC)
+SERVER-VEIL 27's figures taken as this seat's (N-96 (d)): the tip is the one its STATE names, two commits of STATE alone after
+its close. Known reds carried by name: the observed-shape check on the RATCHET block's identities; `foundryWorldModule` (1 of
+12); `pdfCureIncomeMixServed` (2 of 5); H8's two holders.
+
+## S5: THE RULE OF N-84 MADE EXACT, CURED BEFORE RELEASE (its own commit; written 2026-12-14 01:34 UTC; CONFIRMED)
+THE GUARANTEE (the chair's, 00:02 and 00:31 UTC on 2026-12-14): A RECORD'S NAME IS MASKED EXACTLY WHERE ITS ID IS; no field of a
+served record carries a form of a name the page withholds.
+THE ROW: the cures' reader's S5, one find; its six cases made again here on one road and the twin, the class measured, the table
+sent to the chair by message only; the shape ruled by the chair (00:31 UTC).
+BUILT, chain (217 (10)): `_gallery_minted_key(text)` NEW, the maker's door's key of a name (immutable, strict, invoker's rights,
+search path `public, pg_temp`, closed to every client role: the grants' register NOBODY). `_gallery_unseen_capture_ids` takes a
+third argument, the value as it stood before the caller's mask (default null: the value itself); ONE function of that name stands
+in the file, `(jsonb, text[], jsonb)`. An id that is the door's key of its own record's name, read there, is decided once for its
+value: it is served as the door's key of that name as served. Every other minted id keeps the present substitution; every string
+whose whole value is an id follows its new value, as before. Client twin: `unseenCaptureIds.js` (`mintedKey` NEW, the kernel's
+slugify with '_' between, the door's own; `unseenCaptureIds(value, hiddenNames, before)`), the same rule in the same order. No
+sentence a person reads moves. Where the door's key of a served name is empty, the id is served as the door mints it: its kind's
+prefix alone.
+THE CALLERS, each with what it passes: the sanitizer's root, the record before its mask (its dropped rows gone, its unkept tokens
+unwrapped); `_gallery_unseen_veil_addresses`, each card as stored; `_gallery_dm_full_unseen`, the DM projection before its mask;
+`_gallery_public_chronicle_json` passes nothing: a chronicle entry is projected to its own id, its times, summary and cause and
+its event's id, type and cause, so no record with a name beside its id reaches it. The twin's callers alike: `publicVeilPass`
+(the record before its mask), `toPublicSafe`'s revealed persons (their source before its mask), the veil's cards (each card),
+`maskChronicleHiddenNames` (nothing).
+THE ROW, by label and word: S5 holds.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'S5: a record's name is masked exactly where its id is',
+new), run by name:
+- 'S5, the class: ...': the reader's six cases, each on every road, both pages and the twin. RED FIRST at 213be6d7a: 87 by case
+  and road; green here.
+- 'S5, the pointers: ...': on a record the rule touches, a hide at its true id resolves on every road and a pointer by the whole
+  id meets its card, chain and twin alike. Red at 213be6d7a (the rule's new form does not stand there); green here.
+- 'S5, the door's key on the chain: ...': `_gallery_minted_key` equal to the door's own key on every input: every code point whose
+  lower case lands in a to z or 0 to 9 (U+0130 and U+212A the only two beyond Basic Latin), the separators, a name past 80, an
+  empty name, a name with no Latin letter. Red at 213be6d7a (no such helper); green here.
+PLANTS, each run on the S5 arms by name, red, the file restored: S5 SERVER (the chain's one reading taken out, the old
+substitution back): the class and the pointers red, every case; S5 CLIENT (the twin's taken out): the class (the twin, every
+case) and the pointers red. Restored: 217 sha256 6710c77f9f4e6dbf4334ecf4598379e60bac120f8b415f13e8e9917feaea6ea7,
+`unseenCaptureIds.js` 26833b1222287d9dcb1fd453ec0a636cc60e59fa31d5a7effe3dfbfc40e09ee6, each equal before and after.
+TESTS WHOSE TEXT THIS SEAT EDITED: the arm file (the block above, new, at its end); `tests/security/functionGrantClasses.js` (the
+rule's row in its new form; one row, `"_gallery_minted_key(text)": 'NOBODY',`); `tests/security/migrationChainPglite.js` (the
+sanitizer's helpers by name: `_gallery_minted_key` beside its siblings); and the two below. No existing case's title or
+assertion changed.
+SIGNED BY THE SEAT (N-96):
+| file | old | new | cause |
+| --- | --- | --- | --- |
+| `tests/security/closeHead214.pglite.test.js` (PRESENCE: the sanitizer's lines 217 adds to 214's) | the list as it stood | three lines added by name (`-- (S5): the record as it stands before the mask, ...`, `unmasked jsonb;`, `unmasked := out;`) and the rule's call re-aimed to `(out, hidden_names, unmasked)` | this seat's own lines, each named |
+| `tests/security/capturedHiddenPowerIds.pglite.test.jsx` (the control's stub of the rule) | `(value jsonb, hidden_names text[])` | `(value jsonb, hidden_names text[], before jsonb default null)` | the rule's one form, so that the control still serves without it |
+GATES at the cure: every test file that reads the twin, the migration, the grants' register or the chain's harness, 166 files,
+3,102 of 3,107; the 5 red these and no other: `closeHead214` 1 (its pin, above; then green, 20 of 20 with
+`capturedHiddenPowerIds`); the known base reds `pdfCureIncomeMixServed` 2 and H8's two holders 1 each. The arm file whole, 57
+of 57. `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed files exit 0.
+EQUAL BY HASH WHERE NO SUCH ID STANDS (the chair's bound (b)): 60 generated towns (five tiers, twelve seeds each), each power
+hidden in turn, 261 records; no id of either minted form stands at `id` in any. Each served on the gallery read, the link and the
+twin, in a worktree at 213be6d7a and here: 261 of 261 byte-equal on each road (the link's row identity and its author's drawn
+pseudonym blanked, which differ between any two writes of one record).
+FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_unseen_capture_ids` takes the new form `(jsonb, text[], jsonb)` (the
+old form leaves); `_gallery_minted_key` new; the bodies of `_gallery_sanitize_public_json`, `_gallery_unseen_veil_addresses` and
+`_gallery_dm_full_unseen` change by their call alone.
+THE COST ROW: `tests/security/servedReadCost.pglite.test.js` green among the 166 files; its cases unedited, THE PIN IS NOT MOVED.
+NAMED, NOT BUILT (the chair's word, one line each):
+- an id that is not the door's key of a name beside it and holds a form the present substitution does not meet;
+- two records share a served id exactly where their served names key alike; rows of S5's kind may add to it (over-withholding, no
+  leak);
+- a person's id minted before the first kind's cure.

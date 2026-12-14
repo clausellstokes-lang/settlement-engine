@@ -1278,3 +1278,100 @@ describe('H3: the chain\'s key of a card is the page\'s (G2\'s arm, widened)', (
     expect(raws.length, 'the cases').toBe(25);
   }, 600_000);
 });
+
+describe('S5: a record\'s name is masked exactly where its id is', () => {
+  const S5LONG = 'Old Grand Concord of the Most Ancient and Honorable Free Traders of the Western Marches';
+  // [row, the hidden power, the door, the name the maker types, the hidden name as that name spells it (rows the mask reaches)]
+  const S5ROWS = [
+    ['1', 'Vesper Cartel', 'institution', 'Vesper-Cartel Hall', null],
+    ['2', 'Vesper Cartel', 'faction', 'Vesper  Cartel Exiles', null],
+    ['3', 'Кровавый Круг', 'institution', 'Unknown Soldier Shrine', null],
+    ['4', 'Iron Hand', 'institution', 'İRON HAND HALL', 'İRON HAND'],
+    ['5', 'Iron Hand', 'institution', 'ıron hand mill', 'ıron hand'],
+    ['6', S5LONG, 'institution', `${S5LONG} Hall`, S5LONG],
+  ];
+  const s5Town = (power) => ({ ...H5BTOWN(), powerStructure: { factions: [{ faction: 'Town Council', category: 'civic', power: 60, isGoverning: true }, { faction: power, category: 'criminal', power: 20 }] } });
+  const s5Made = (power, kind, name) => h5bMade(s5Town(power), [[kind === 'institution' ? 'ADD_INSTITUTION' : 'ADD_FACTION', `${kind}.${name}`, kind === 'institution' ? { category: 'civic' } : {}]], [power]);
+  /** the record the door added, as a road serves it */
+  const s5Card = (v, kind, power) => {
+    const d = v?.settlement || v;
+    return kind === 'institution' ? (d?.institutions || []).find((i) => i?.name !== 'Salt Exchange')
+      : [...(d?.powerStructure?.factions || []), ...(d?.factions || [])].find((f) => f?.faction !== 'Town Council' && f?.faction !== power);
+  };
+  const MASK = 'an unseen interest';
+  const MARK = 'an_unseen_interest';
+
+  it('S5, the class: each record the maker\'s door adds, a power hidden after: on every road, both pages and the twin, its name is masked exactly where its id is, no form of the hidden name stays in its id, and the page\'s key of its served name is its served id', async () => {
+    const { slugify } = await import('../../src/kernel/slugify.js');
+    const { idOf, factionIdFromName } = await import('../../src/lib/entities.js');
+    const found = [];
+    for (const [row, power, kind, name, spelt] of S5ROWS) {
+      const rec = await s5Made(power, kind, name);
+      const s = await serve(rec, {});
+      const roads = [...d2Roads(s), ['the twin', toPublicSafe(clone(rec))]];
+      // the words of the hidden name as the stored id spells them
+      const words = spelt === null ? [] : slugify(spelt, { sep: '_' }).split('_').filter((w) => w.length > 3);
+      for (const [l, v] of roads) {
+        const c = s5Card(v, kind, power);
+        // a page that draws no power of the town serves none of its records: no form of the hidden name, then
+        const none = kind === 'faction' && /page/.test(l) && !(v?.settlement?.powerStructure?.factions || []).length;
+        if (none) { if (said(v, h5bForms(power)).length) found.push(`row ${row}: ${l}: a form`); continue; }
+        if (!c || typeof c.id !== 'string') { found.push(`row ${row}: ${l}: the record`); continue; }
+        const label = kind === 'institution' ? c.name : (c.faction || c.name);
+        const masked = label.includes(MASK);
+        const marked = c.id.includes(MARK);
+        if (masked !== marked) found.push(`row ${row}: ${l}: name masked ${masked}, id marked ${marked}`);
+        if (masked !== (spelt !== null)) found.push(`row ${row}: ${l}: name masked ${masked}`);
+        const left = words.filter((w) => c.id.includes(w));
+        if (left.length) found.push(`row ${row}: ${l}: the id holds ${left.join(',')}`);
+        const key = kind === 'institution' ? idOf({ name: label }, 'institution') : factionIdFromName(label);
+        if (key !== c.id) found.push(`row ${row}: ${l}: the page's key ${key}, the served id ${c.id}`);
+      }
+    }
+    expect(found, 'by row and road').toEqual([]);
+  }, 600_000);
+
+  it('S5, the pointers: on a record the rule touches, a hide at its true id resolves on every road and a pointer by the whole id meets its card, chain and twin alike', async () => {
+    const found = [];
+    for (const [row, power, kind, name] of S5ROWS) {
+      const rec = await s5Made(power, kind, name);
+      const card = kind === 'institution' ? rec.institutions.find((i) => i.name === name) : rec.powerStructure.factions.find((f) => f.faction === name);
+      const words = `s5 row ${row} kilo`;
+      card.description = words;
+      const s = await serve(rec, writeShareVeil({}, [{ address: `field:${kind}:${card.id}:description`, hidden: true }]));
+      for (const [l, v] of d2Roads(s)) if (said(v, [words]).length) found.push(`row ${row}: ${l}: the hidden words`);
+      // a pointer by the whole id, through the one rule on the chain (the value before the mask beside it) and the twin
+      const value = { ...rec, pointers: { a: card.id, b: [card.id, `${card.id} `] } };
+      const hidden = [power];
+      const masked = await served.q('select public._gallery_mask_strings($1::jsonb, $2::text[]) as r', [JSON.stringify(value), hidden]);
+      const chainOut = (await served.q('select public._gallery_unseen_capture_ids($1::jsonb, $2::text[], $3::jsonb) as r', [JSON.stringify(masked[0].r), hidden, JSON.stringify(value)]))[0].r;
+      const twinOut = unseenCaptureIds(clone(masked[0].r), hidden, clone(value));
+      if (JSON.stringify(chainOut) !== JSON.stringify(twinOut)) found.push(`row ${row}: the twin differs`);
+      const out = kind === 'institution' ? chainOut.institutions.find((i) => i.name !== 'Salt Exchange') : chainOut.powerStructure.factions.find((f) => f.faction !== 'Town Council' && f.hidden !== true);
+      if (chainOut.pointers.a !== out.id || chainOut.pointers.b[0] !== out.id) found.push(`row ${row}: a pointer`);
+      if (chainOut.pointers.b[1] !== `${card.id} `) found.push(`row ${row}: a string not the whole id`);
+    }
+    expect(found, 'by row and road').toEqual([]);
+  }, 600_000);
+
+  it('S5, the door\'s key on the chain: equal to the door\'s own key on every input', async () => {
+    const { slugify } = await import('../../src/kernel/slugify.js');
+    const door = (t) => slugify(t, { sep: '_' }); // events/mutateHelpers.js :: slugify, the door's own
+    const lands = [];
+    for (let c = 0; c <= 0x10ffff; c++) {
+      if (c >= 0xd800 && c <= 0xdfff) continue;
+      const ch = String.fromCodePoint(c);
+      if (/[a-z0-9]/.test(ch.toLowerCase())) lands.push(ch);
+    }
+    expect(lands.filter((ch) => !/^[A-Za-z0-9]$/.test(ch)).map((ch) => ch.codePointAt(0).toString(16)), 'beyond Basic Latin').toEqual(['130', '212a']);
+    const names = [
+      ...lands, ...lands.map((ch) => `a${ch}b`), ...lands.map((ch) => `${ch} ${ch}`),
+      ' ', '_', '-', '.', '\t', ' ', '  a  b  ', '__a__', '-a-', 'a.b', 'a　b', 'Ab\u2014Cd', 'x'.repeat(200), `${S5LONG} Hall`,
+      '', 'Кровавый Круг', '中文', 'ıı', 'İİ', 'K K',
+    ];
+    const chain = (await served.q('select coalesce(array_agg(public._gallery_minted_key(t) order by o), \'{}\') as r from unnest($1::text[]) with ordinality as u(t, o)', [names]))[0].r;
+    const off = names.map((t, i) => [t, chain[i], door(t)]).filter(([, a, b]) => a !== b);
+    expect(off, 'the chain against the door').toEqual([]);
+    expect(names.length).toBeGreaterThan(180);
+  }, 600_000);
+});

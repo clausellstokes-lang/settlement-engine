@@ -15,6 +15,7 @@
  * publicVeilPass` after its mask and at the end of `maskChronicleHiddenNames`; on served data it finds nothing.
  */
 import { stablePart } from '../worldPulse/stablePart.js';
+import { slugify } from '../../kernel/slugify.js';
 import { deepClone } from '../clone.js';
 import { foldCase, hiddenPowerNamesOf, longestFirst, maskText } from './publicSafe.js';
 import { CARD_KINDS } from './galleryVeil.js';
@@ -56,6 +57,40 @@ export function unseenMintedId(id, stableParts) {
   return words === m[2] ? null : `${m[1]}${words}`;
 }
 
+/**
+ * (S5) The maker's door's key of a name (events/mutateHelpers.js :: slugify, the kernel's slugify with '_' between; 217 ::
+ * `_gallery_minted_key`). @param {string} name @returns {string}
+ */
+export const mintedKey = (name) => slugify(name, { sep: '_' });
+
+/**
+ * (S5) Each id that is the door's key of ITS OWN RECORD'S name (a house's `name`; a power's `faction`, else its `name`), read
+ * in `before`, to the door's key of that name as served (the name masked); decided once for the id's value (the least by
+ * code point where records part). @param {unknown} before @param {ReadonlyArray<string>} hiddenNames
+ * @returns {Map<string, string>}
+ */
+function namedIds(before, hiddenNames) {
+  /** @type {Map<string, string>} */
+  const named = new Map();
+  /** @param {unknown} v */
+  const visit = (v) => {
+    if (Array.isArray(v)) { v.forEach(visit); return; }
+    if (!v || typeof v !== 'object') return;
+    const o = /** @type {Record<string, unknown>} */ (v);
+    const m = typeof o.id === 'string' ? MINTED_ID.exec(o.id) : null;
+    const name = m && m[1] === 'faction.' && typeof o.faction === 'string' && o.faction !== '' ? o.faction
+      : m && typeof o.name === 'string' ? o.name : null;
+    if (m && name !== null && m[2] === mintedKey(name)) {
+      const next = `${m[1]}${mintedKey(maskText(name, [...hiddenNames]))}`;
+      const was = named.get(m[0]);
+      named.set(m[0], was !== undefined && was < next ? was : next);
+    }
+    Object.values(o).forEach(visit);
+  };
+  visit(before);
+  return named;
+}
+
 /** @param {unknown} v @param {(key: string, s: string) => void} visit @param {string} key */
 function eachString(v, visit, key = '') {
   if (typeof v === 'string') visit(key, v);
@@ -73,22 +108,28 @@ function withIds(v, ids) {
 
 /**
  * The value with each capture id of a hidden power (a string at a key `campaignEventId` or `id`) read as an unseen
- * interest's, and (H5b) each house's or power's minted id (a string at a key `id`) likewise, and every string whose whole
- * value is such an id likewise. The value itself where none stands.
- * @template T @param {T} value @param {ReadonlyArray<string>} hiddenNames @returns {T}
+ * interest's; (S5) each id that is the door's key of its own record's name, read in `before` (the value as it stood before
+ * the caller's mask; the value itself where none is given), as the door's key of that name as served; (H5b) every other
+ * house's or power's minted id (a string at a key `id`) as before; and every string whose whole value is such an id
+ * likewise. The value itself where none stands.
+ * @template T @param {T} value @param {ReadonlyArray<string>} hiddenNames @param {unknown} [before] @returns {T}
  */
-export function unseenCaptureIds(value, hiddenNames) {
+export function unseenCaptureIds(value, hiddenNames, before = null) {
   if (!hiddenNames.length || value === null || value === undefined) return value;
   const parts = hiddenNames.map(stablePart);
+  const from = before ?? value;
+  const fromText = JSON.stringify(from);
+  const named = fromText.includes('"institution.') || fromText.includes('"faction.') ? namedIds(from, hiddenNames) : new Map();
   const text = JSON.stringify(value);
-  if (!text.includes('faction_capture') && !parts.some((p) => text.includes(p))) return value;
+  if (!named.size && !text.includes('faction_capture') && !parts.some((p) => text.includes(p))) return value;
   /** @type {Map<string, string>} */
   const ids = new Map();
   eachString(value, (key, s) => {
     if (key !== 'campaignEventId' && key !== 'id') return;
-    const next = unseenCaptureId(s, parts) ?? (key === 'id' ? unseenMintedId(s, parts) : null);
+    const next = unseenCaptureId(s, parts) ?? (key === 'id' && !named.has(s) ? unseenMintedId(s, parts) : null);
     if (next !== null) ids.set(s, next);
   });
+  for (const [old, next] of named) if (next !== old) ids.set(old, next);
   return ids.size ? /** @type {T} */ (withIds(value, ids)) : value;
 }
 
@@ -184,7 +225,7 @@ function oneRuleAt(overrides, record, served) {
       if (t === null) continue;
       const servedWords = unseenCaptureIds(Object.fromEntries(Object.entries(card).map(([k, v]) => [k,
         typeof v === 'string' ? (k === 'id' ? unwrapUnkeptRefs(v, kept) : words(v))
-          : Array.isArray(v) ? v.map((el) => (typeof el === 'string' ? words(el) : el)) : v])), hidden);
+          : Array.isArray(v) ? v.map((el) => (typeof el === 'string' ? words(el) : el)) : v])), hidden, card);
       cards.push({ k: kind, t, s: veilCardId(kind, servedWords) });
     }
   }

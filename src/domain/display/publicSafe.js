@@ -543,7 +543,7 @@ function publicVeilPass(pub, hiddenNames, veiledIds) {
     if (Array.isArray(pub[key])) pub[key] = pub[key].map(dropStakes);
     else if (isRow(pub[key])) pub[key] = dropStakes(pub[key]);
   }
-  return /** @type {Record<string, unknown>} */ (unseenCaptureIds(maskHiddenNames(pub, hiddenNames, true), hiddenNames)); // 217 (10): last, a captured hidden power's minted ids
+  return /** @type {Record<string, unknown>} */ (unseenCaptureIds(maskHiddenNames(pub, hiddenNames, true), hiddenNames, pub)); // 217 (10): last, a captured hidden power's minted ids
 }
 
 /**
@@ -790,7 +790,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
     const hiddenNames = reveals ? hiddenPowerNamesOf(srcObj) : [];
     /** @type {Record<string, unknown>[]} */
     const fullSource = /** @type {Record<string, unknown>[]} */ (hiddenNames.length
-      ? unseenCaptureIds(maskHiddenNames(deepClone(srcNpcs), hiddenNames), hiddenNames) : deepClone(srcNpcs));
+      ? unseenCaptureIds(maskHiddenNames(deepClone(srcNpcs), hiddenNames), hiddenNames, srcNpcs) : deepClone(srcNpcs));
     /** @type {Map<string, Record<string, unknown>>} */
     const fullByKey = new Map();
     for (const npc of fullSource) fullByKey.set(galleryMemberKey(npc), npc);

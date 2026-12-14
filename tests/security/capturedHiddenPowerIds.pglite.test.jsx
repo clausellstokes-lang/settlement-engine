@@ -113,7 +113,7 @@ async function serve(rec, { eventLog = [], overrides = null } = {}) {
 async function serveWithoutCure(rec, opts) {
   await db.exec('begin');
   try {
-    await db.exec(`create or replace function public._gallery_unseen_capture_ids(value jsonb, hidden_names text[]) returns jsonb language sql immutable as $$ select value $$;
+    await db.exec(`create or replace function public._gallery_unseen_capture_ids(value jsonb, hidden_names text[], before jsonb default null) returns jsonb language sql immutable as $$ select value $$;
       create or replace function public._gallery_unseen_veil_addresses(overrides jsonb, record jsonb, served jsonb) returns jsonb language sql immutable as $$ select overrides $$;`);
     return await serve(rec, opts);
   } finally { await db.exec('rollback'); }
