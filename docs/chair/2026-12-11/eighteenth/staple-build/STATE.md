@@ -58,6 +58,13 @@ git rev-parse HEAD at seating: 3bfea9798ec80d9ef250cb97edc79da2c62ea9fe
   head of the table (`foodways.js`'s grain and mill phrases read no staple); 6 rice-first births whose Bakers print "Daily
   bread. The staple food of most people." Three examples, old beside the cut's print and a draft of the words, in the
   measure. Sent to the chair for its ruling.
+- RULED (the chair's message of 01:25 UTC on 2026-12-14): THE HULLER IS NAMED, NOT BUILT (the bar's (e)); it cures nothing
+  that prints false today. NAMED, NOT BUILT beside it (the chair's message of 01:35 UTC, point 3): in a rice-first town the
+  mill still prints flour, which names no grain and stands (`r2s-politically_fractured-city-1`,
+  `r2s-recently_betrayed-town-1`, `r2s-mass_migration-metropolis-0`, `r2s-famine-city-0`).
+- THE NINE AND THE SIX, RULED FOR THIS LANE (01:25 UTC; my STOP at 01:30 UTC on the four fish-and-mill births, whose record
+  holds no grain, so a rice word would be false there and would raise `source_not_held` in `foodWordsFindings.js`; RULED
+  at 01:35 UTC by option (1), narrowed): NOT BUILT BY THIS SEAT, AT ITS LINE. The unit as ruled is the RESUME PLAN's point 1.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -78,17 +85,63 @@ git rev-parse HEAD at seating: 3bfea9798ec80d9ef250cb97edc79da2c62ea9fe
   line). STAPLE BUILD 10's FOR THE JOIN and ENGINE STEP 16's stand otherwise.
 - `tuningRegister.walker`'s bare decimal in `listEntryGoods.js` (above): the engine's red, carried.
 
-## RESUME PLAN (STAPLE BUILD 12, written at the huller's push)
+## FOR THE JOINER (STAPLE BUILD 12, at the close)
 
-A successor starts here alone: COMMON, its own start file, this section, STAPLE BUILD 11's RESUME PLAN below (its point 0,
-the 203 files' recipe, stands), and the record's entries newer than N-100 that name the staple.
-0. DONE AND PUSHED: the base; the engine's lane merged at `2c9697ada116` and measured (no birth, no golden row moves; the 203
-   at 2821 passed, 52 failed, 33 skipped, the base's 51 by file and the engine's bare decimal); the huller measured, nothing
-   built. THE 81 ENGINE FILES outside the 203 (the 26, the 50 holders, the readers' 38, less the 203): 1505 passed, 16 failed,
-   the 16 by title in this seat's scratch (the base's 16).
-1. NEXT, THE CHAIR'S RULING OF THE HULLER'S TABLE: build only what it rules, as it words it. If it places the foodways
-   words or the Bakers' line with another seat, nothing here.
-2. TOOLS: `tools/u12-merge-moves.mjs` (dump, compare), `tools/u12-huller-read.mjs`. Scratch worktrees outside the
+- THIS LANE HOLDS THE ENGINE'S LANE WHOLE, merged at `2c9697ada116` (`d24484a28`): the economy's one lane. A merge into the
+  join must keep both sides where they met: `computeActiveChains.js` (this lane's lines 174, 302, 371 with the engine's) and
+  `resourceGenerator.js` (the engine's `listEntryGoods` import, then this lane's widened import line); ENGINE STEP 16's
+  FOR THE JOIN and STAPLE BUILD 10's stand otherwise.
+- MEASURED AGAINST THE JOIN'S TIP AFTER MERGE 14, `b595eb48f196` (01:36 UTC on 2026-12-14; nothing against `f744bf6a6b86`):
+  merge base `c96026e7cf8e`; `git merge-tree` of this lane's tip with it: CLEAN, no conflict. Of the files both sides change
+  since the base, outside `docs/`: `src/components/new/tabs/EconomicsTab.jsx` and
+  `src/components/organic/proving/EconomicsLedger.jsx`, both taken by the merge's own three-way reading; the joiner reads
+  them and runs their host files on the joined tree. No test was run on a joined tree by this seat.
+- REDS THIS LANE CARRIES: the 203 files' 52 (the base's 51 by file; `tuningRegister.walker` "bare decimals",
+  `listEntryGoods.js` 0 to 1, the engine's own since `d7e691f80`); the engine's 81 other named files' 16 (the staple base's
+  16 by title). First paint: the engine's 599 bytes (N-98 point 2 (b)). The golden manifest: red in all 525 rows before the
+  cut, taken once at the join's signing (N-94 point 2 (d)); the merge moves none of it.
+
+## THE CLOSE (01:37 UTC on 2026-12-14)
+
+- At my line, by my own estimate (about 290,000; the rice unit and a whole close would reach 350,000), by the chair's message
+  of 01:35 UTC point 5: the base; the engine's lane merged and measured (`c7453b01a`); the huller measured and ruled named,
+  not built (`9dbc5ac9d`); the rice unit's STOP sent and ruled; this close. STAPLE BUILD 12 BUILT `9dbc5ac9d` and this
+  close's commit; nothing unpushed once it is on the remote.
+
+## RESUME PLAN (STAPLE BUILD 12, written at its close, 01:37 UTC on 2026-12-14)
+
+A successor starts here alone: COMMON, its own start file, this section, STAPLE BUILD 11's RESUME PLAN below (point 0, the
+203 files' recipe), and the record's entries newer than N-105 that name the staple (the chair's messages of 01:25 and 01:35
+UTC on 2026-12-14 will stand there).
+0. DONE AND PUSHED: as THE CLOSE lists. Base figures at this tip (COMMON point 16 (d)): gates 167, 1113, lint 0; the 203
+   files 2821 passed, 52 failed, 33 skipped; the engine's other 81 named files 1505 passed, 16 failed, 14 skipped.
+1. NEXT, THE RICE UNIT, AS RULED (the chair, 01:25 UTC, narrowed at 01:35 UTC). THE GUARANTEE: THE TABLE NAMES NO GRAIN BUT
+   THE ONE THE TOWN EATS FIRST.
+   (a) In `src/domain/foodways.js`, ONLY THE GRAIN SOURCE'S PHRASES take the first staple's word where the first grain is
+   rice (`stapleOf.js :: firstGrainOf` of the stored staple's mix): "bread from the home fields" to "rice from the home
+   fields"; "porridge and bread of the local grain" to "rice and porridge of the local grain". The phrase is drawn as today
+   (no draw moves) and its rice twin written in its place; the sentence's shape and every other clause stand letter for
+   letter. THE MILL'S TWO PHRASES DO NOT MOVE in any town. `readOwnSentence` (and the one-source frames' readers) must read
+   a twin back as its phrase, so the famine and fished-out lines keep working. The composer is called from
+   `src/generators/foodGenerator.js` line 425; the stored line is copied to `culturalIdentity.foodways`.
+   "the field grain" names no grain: by COMMON point 16 (b) it stands, so `r2r-village-39` (its other phrase the mill's)
+   prints as today, and the foodways lines that move are FOUR (`r2r-village-4`, `r2r-city-42`, and the golden east_asian
+   and south_asian riverside river civilized cities), not the five the chair's 01:35 message counts from my STOP; say so
+   by cause. Count first how many rice-first births hold "the field grain".
+   (b) The Bakers' "Fresh bread" service (`src/data/institutionServices.js` line 1474, "Daily bread. The staple food of
+   most people. Quality and price vary."): where bread grain is not the town's first staple, the second sentence goes;
+   nothing else moves. Six rice-first births (`r2r-town-45`, `r2r-town-49`, `r2r-city-2`, `r2r-city-13`,
+   `r2s-insurgency-metropolis-3`, `r2s-wartime-metropolis-3`; no maize-first birth prints it).
+   (c) WORDS ALONE: no draw, figure, house or good moves; a bread-first town prints exactly as today. PROOF by
+   `tools/u12-merge-moves.mjs` over the 1,245: exactly those births differ, each old beside new in one table FOR THE OWNER;
+   any other birth that moves is a STOP. (d) The golden rows that move (the two cities) LISTED for the join's one signing,
+   not taken again. (e) ONE GUARD with one plant: a rice-first town's table names rice and its Bakers do not call bread the
+   staple of most people. (f) The first grains this lane holds: bread grain, rice, maize (`STAPLE_GRAINS`). Maize-first
+   towns keep their words: 4 of the 97 print a bread or mill phrase (named, not built). (g) `foodWordsFindings.js` and
+   `SOURCE_WORDS` are not touched; a grain draft that raises a finding in a town that holds grain is a STOP.
+   Run, before and after, the test files naming `foodways`, `composeFoodwaysLine`, `foodwaysLineOf` or `Fresh bread`.
+2. THEN CLOSE: this lane is named to the joiner at the close.
+3. TOOLS: `tools/u12-merge-moves.mjs` (dump, compare), `tools/u12-huller-read.mjs`. Scratch worktrees outside the
    repository, `node_modules` linked; one dump of the 1,245 takes about 3.5 minutes; the 203 files about 35 minutes.
 
 ---
