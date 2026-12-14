@@ -196,6 +196,12 @@
 --       where the lead is that tie; a card address on any other tie reads as its depth. No grant, signature, rights or
 --       search path moves; no stored shape is added. Client twin: unseenCaptureIds.js :: veilFieldsOf; the page:
 --       galleryVeil.js :: defaultVeilFor, isHideable, resolveVeil and applyVeil.
+--   (22) (PLAYERS GAIN BUILD 2, N-126 point 3 (f)) THE LINES' HIDES AT SERVE TIME: A LINE THE SHARE HIDES REACHES NO
+--       READER'S RECORD. public._gallery_veil_kinds() gains the npc kind's two part names `roots` and `bond` (no card key);
+--       public._gallery_veil_fields withholds from the stamp's site `people:lines` each line whose card's part is hidden, and
+--       a bond's line where the part of any card it names is hidden (D-PAIR). Their bodies alone move: no grant, signature,
+--       rights or search path; no stored shape is added. Client twin: unseenCaptureIds.js :: veilFieldsOf; the page:
+--       galleryVeil.js :: CARD_KINDS and applyVeil, with peopleLines.js.
 -- NOTHING ELSE: no table, column, policy, row or stored data, no grant but (8) and no revoke but those named; every reader of the sanitizer, of the log's
 --   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
@@ -226,6 +232,8 @@
 --   drop function if exists public._gallery_veil_fields(jsonb, jsonb, jsonb, boolean), public._gallery_veil_kinds().
 --   (16): re-apply this file's (10) body and _gallery_veil_card_id without their lines marked (16), then drop function if
 --   exists public._gallery_event_legacy_id(jsonb, boolean).
+--   (22): re-apply this file's bodies of _gallery_veil_kinds and _gallery_veil_fields without the parts marked (22) (the two
+--   part names `roots` and `bond`, and the block of the lines' hides).
 --   Nothing is destroyed on reversal: no function holds state and no row was written.
 --   (8) and (9): none (a revoke stands; no client calls them), and do NOT revoke (8)'s grant on reversal: on a hosted project the same grant stood before this file by the
 --   default privileges, and a revoke would refuse every owner's save of a map.
@@ -2137,7 +2145,7 @@ as $$
     "npc": {"floor": ["id", "name", "role", "title", "category", "gender", "presentation", "memberships", "influence"],
             "fields": {"personality": ["personality"], "physical": ["physical"], "goals": ["goal", "goals"], "constraint": ["activeConstraint"],
                        "whereabouts": ["whereabouts", "location", "currentLocation"], "secret": ["secret"],
-                       "ties": ["relationships", "institution", "linkedInstitutionIds"], "hooks": ["plotHooks"],
+                       "ties": ["relationships", "institution", "linkedInstitutionIds"], "hooks": ["plotHooks"], "roots": [], "bond": [],
                        "corruption": ["allegiance", "corrupt", "corruptionVector", "corruptTies"]}},
     "institution": {"floor": ["id", "name", "category", "priorityCategory", "catalogId", "tier"],
                     "fields": {"description": ["desc", "description"], "function": ["tags", "facets", "serviceKeys"], "services": [], "people": []}},
@@ -2366,6 +2374,26 @@ begin
     out := jsonb_set(out, '{relationships}', (
       select coalesce(jsonb_agg(r.v order by r.o), '[]'::jsonb) from jsonb_array_elements(out -> 'relationships') with ordinality as r(v, o)
        where not coalesce(jsonb_typeof(r.v) = 'object' and (r.v -> 'type') = any(array['"debtor_creditor"'::jsonb, '"political"'::jsonb]) and public._gallery_veil_card_id('relationship', r.v) = any(gone_ties), false)));
+  end if;
+  -- (22; PLAYERS GAIN BUILD 2, N-126 point 3 (f)) THE LINES' HIDES: an entry of the stamp's site `people:lines` loses its
+  -- roots' line where that card's `roots` part is hidden, and its bond's line with `with` where that card's `bond` part is
+  -- hidden or the `bond` part of any card it names is (D-PAIR); an entry left with neither leaves (galleryVeil.js ::
+  -- applyVeil and peopleLines.js :: withholdPeopleLines; the client twin unseenCaptureIds.js :: veilFieldsOf)
+  if jsonb_typeof(out #> '{publicProse,blocks,people:lines}') = 'array' then
+    out := jsonb_set(out, '{publicProse,blocks,people:lines}', (
+      select coalesce(jsonb_agg(q.e order by q.o), '[]'::jsonb)
+        from (select l.o,
+                     l.e - case when (coalesce(classes -> 'npc', '[]'::jsonb) ? 'roots' and not ('field:npc:' || l.id || ':roots') = any(exc))
+                                     or coalesce(by_id #> array['npc', l.id], '[]'::jsonb) ? 'roots' then array['roots'] else '{}'::text[] end
+                         - case when exists (
+                                  select 1 from unnest(array[l.id] || array(select jsonb_array_elements_text(case when jsonb_typeof(l.e -> 'with') = 'array' then l.e -> 'with' else '[]'::jsonb end))) as w(id)
+                                   where coalesce((coalesce(classes -> 'npc', '[]'::jsonb) ? 'bond' and not ('field:npc:' || w.id || ':bond') = any(exc))
+                                                  or coalesce(by_id #> array['npc', w.id], '[]'::jsonb) ? 'bond', false))
+                                then array['bond', 'with'] else '{}'::text[] end as e
+                from (select x.e, x.o, coalesce(x.e ->> 'id', '') as id
+                        from jsonb_array_elements(out #> '{publicProse,blocks,people:lines}') with ordinality as x(e, o)
+                       where jsonb_typeof(x.e) = 'object') as l) as q
+       where q.e ? 'roots' or q.e ? 'bond'));
   end if;
   -- every home of every kind, in the page's order of kinds
   for kind, p in

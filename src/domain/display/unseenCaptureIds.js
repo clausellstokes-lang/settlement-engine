@@ -563,6 +563,19 @@ export function veilFieldsOf(served, stored, overrides, frozen = false) {
     if (isRec(lead) && str(lead.npc1) && gone.some((/** @type {any} */ x) => str(x.npc1Name) === str(lead.npc1) && str(x.npc2Name) === str(lead.npc2) && str(x.typeName) === str(lead.type))) delete out.prominentRelationship;
     out.relationships = out.relationships.filter((/** @type {unknown} */ x) => !gone.includes(x));
   }
+  // PLAYERS GAIN BUILD 2 (N-126 point 3 (f); 217 :: `_gallery_veil_fields` (22), the same): an entry of the stamp's site
+  // `people:lines` loses its roots' line where that card's `roots` part is hidden, and its bond's line with `with` where that
+  // card's `bond` part is hidden or the `bond` part of any card it names is (D-PAIR); an entry left with neither leaves
+  const lineHid = (/** @type {string} */ id, /** @type {string} */ f) => ((classes.npc || []).includes(f) && !exc.includes(`field:npc:${id}:${f}`)) || ((byId.npc || {})[id] || []).includes(f);
+  const pp = isRec(out.publicProse) && isRec(out.publicProse.blocks) ? out.publicProse.blocks : null;
+  if (pp && Array.isArray(pp['people:lines'])) {
+    pp['people:lines'] = pp['people:lines'].filter(isRec).map((/** @type {Record<string, any>} */ e) => {
+      const id = String(e.id ?? ''); const x = { ...e };
+      if (lineHid(id, 'roots')) delete x.roots;
+      if (lineHid(id, 'bond') || (Array.isArray(e.with) && e.with.some((/** @type {unknown} */ w) => lineHid(String(w), 'bond')))) { delete x.bond; delete x.with; }
+      return x;
+    }).filter((/** @type {Record<string, any>} */ x) => 'roots' in x || 'bond' in x);
+  }
   const factionsAt = (/** @type {string[]} */ p) => { const l = listAt(out, p); return Array.isArray(l) ? l : []; };
   const buckets = listAt(out, ['defenseProfile', 'institutions']);
   /** @type {[string, string[]][]} */

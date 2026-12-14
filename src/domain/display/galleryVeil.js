@@ -178,7 +178,9 @@ export const CARD_KINDS = Object.freeze({
       whereabouts: ['whereabouts', 'location', 'currentLocation'],
       secret: ['secret'],
       ties: ['relationships', 'institution', 'linkedInstitutionIds'],
-      hooks: ['plotHooks'],
+      // PLAYERS GAIN BUILD 2 (N-126 point 3 (f)): the roots' line and the bond's line, two part names whose removal acts on
+      // the stamp's site `people:lines` (peopleLines.js), not on a key of the card, as `services` acts on the services' rows.
+      hooks: ['plotHooks'], roots: [], bond: [],
       // ALLEGIANCE-CAR1 (2026-11-08, design §8): + `allegiance`, the hidden allegiance; the retired mark's three keys
       // stay listed so a save the v2 -> v3 migration could not map (it keeps them, reported) is still veiled.
       corruption: ['allegiance', 'corrupt', 'corruptionVector', 'corruptTies'],
@@ -781,6 +783,8 @@ export function applyVeil(publicSettlement, veil) {
       for (const f of own || []) dropField(card, kind, f, removedTexts);
     }
   }
+  // PLAYERS GAIN BUILD 2: the lines' hides, each card's two eyes and D-PAIR (peopleLines.js), by the hidden set as resolved
+  withholdPeopleLines(s, (id, f) => !!(fields.get('npc')?.get(id)?.has(f) || (classes.get('npc')?.has(f) && !exceptions.has(`field:npc:${id}:${f}`))));
 
   // An institution's services: the rows in availableServices it offers.
   const av = recAt(s, 'availableServices');
@@ -1198,7 +1202,7 @@ const FIELD_LABELS = Object.freeze({
   personality: 'Personality', physical: 'Appearance', goals: 'Goals', constraint: 'Constraint', whereabouts: 'Whereabouts',
   secret: 'Secret', ties: 'Ties', hooks: 'Hooks', corruption: 'Corruption', description: 'Description', function: 'Function',
   services: 'Services', people: 'People', conflicts: 'Conflicts', members: 'Members', capture: 'Capture',
-  lastingEffects: 'Lasting effects', stakes: 'Stakes', tension: 'Tension',
+  lastingEffects: 'Lasting effects', stakes: 'Stakes', tension: 'Tension', roots: 'Origin', bond: 'Marriage', // PLAYERS GAIN BUILD 3
 });
 
 /**
@@ -1285,10 +1289,12 @@ export function curateModelFor(publicSettlement, deltas) {
   const services = recAt(s, 'availableServices') || {};
   const offered = new Set(Object.values(services).flatMap(rows => recs(rows).map(r => str(r.institution))).filter(Boolean));
   const staffed = new Set(recs(s.npcs).map(n => str(n.institution)).filter(Boolean));
+  const peopleLines = peopleLinesById(s); // PLAYERS GAIN BUILD 3: a person's two lines, read from the stamp's site by the card's id
   /** @param {Rec} card @param {string} kind @param {string} field @returns {unknown} */
   const valueOf = (card, kind, field) => {
     if (kind === 'institution' && field === 'services') return offered.has(str(card.name)) ? 'Its rows on the Services tab' : undefined;
     if (kind === 'institution' && field === 'people') return staffed.has(str(card.name)) ? 'Its people on their cards' : undefined;
+    if (kind === 'npc' && (field === 'roots' || field === 'bond')) { const v = peopleLines.get(CARD_KINDS.npc.idOf(card))?.[field]; return typeof v === 'string' && v ? v : undefined; }
     for (const key of CARD_KINDS[kind].fields[field] || []) {
       const v = card[key];
       if (v != null && !(Array.isArray(v) && !v.length) && v !== '') return v;
@@ -1370,6 +1376,7 @@ function withVeilMarksOf(from, to) {
   if (houses) VEILED_HOUSES.set(to, houses);
   return to; }
 import { withholdStringsNamingHiddenHouses } from './veilWithheld.js'; // VEIL-CURE: at the end, so no cited line moves
+import { peopleLinesById, withholdPeopleLines } from './peopleLines.js'; // PLAYERS GAIN BUILD 2 (and 3: the eyes): at the end, so no cited line moves
 import { institutionHouseLabel } from './institutionDisplayName.js'; import { houseNameFormsOf } from './churchLinesElsewhere.js'; // VEIL-CURE, likewise; THE DOOR'S GUARANTEE
 
 /**
