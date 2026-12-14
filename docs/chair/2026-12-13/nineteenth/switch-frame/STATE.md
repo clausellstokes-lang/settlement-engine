@@ -147,9 +147,101 @@ did not change a byte).
 | (a choice of reading, N-96 (b)) | edit mode's paid verbs: the hero's handlers or the dossier's own `runNarrativeLayer` | the hero's handlers, as the read mode's rungs | one path; the cheaper reading |
 | (a choice of reading, N-96 (b)) | the overlay's dimming of the content | left on the regeneration alone; the overlay box alone takes a first narration | the condition the start file names is the overlay's |
 
-## RESUME PLAN (written at unit 3's push; replaced at each unit)
-1. Read COMMON-NINETEENTH.md, the start file, this file, and every entry of the chair's handoff newer than N-112 that names this seat.
-2. THE CLOSE, as the start file words it: the 132 files and the guard run whole once more; STATE whole (FOR THE OWNER, FOR THE
-   JOINER, what was not built, THE NEXT SWITCHES); the close line.
-3. If the chair rules the ribbon's cure this seat's: one unit, red first in a browser case (the ribbon's box against the text boxes
-   of the first panel at 1200, 1440, 1920), the cure in `dossierRail.css` alone, a plant.
+## FOR THE OWNER (old beside new, in a person's words; the pictures are `pictures/`, read with `pictures/OLD-NEW.md`)
+| Where | Old | New |
+|---|---|---|
+| Your dossier's actions | a boxed panel at the right of the dossier, the sixth action under "Show 1 more", each action's line of help under it | a quiet list at the dossier's left under "Actions", all six shown, the first one's help under it, the others' help spoken, not drawn; "Hide" shuts it to your ribbon |
+| Your dossier's width | about 520 px beside the panel | the page's whole width |
+| The way back and the five steps | a pale band under the dark bar | inside the dark bar, the step you stand on in gold |
+| Narrated or raw | one button, "View Raw Simulation" or "View Narrative" | a choice, "Narrated" and "Raw", at the bar's right |
+| A first narration running | a spinning star and the progress words in the bar | the running action's line in the list shows the progress words, and the same words stand over the tab |
+| Edit mode's paid actions | "Generate Narrative" or "Regenerate" with the cost, in the bar | the same words and cost, in the list |
+| On a phone | the panel at the foot of the page | one "Actions" at the right of a row over the tab |
+| The players' page and a shared page | the dark bar | the same dark bar in the new form, nothing of yours on it; on a wide screen an empty margin at the dossier's left |
+| Your rail shut | (none) | your ribbon at the dossier's left edge; A FAULT: it lies over the first letter of the town's name (the find of unit 3) |
+NO WORD WAS WRITTEN BY THIS SEAT: every line the new parts print is the parts' own (built and listed by the frame's earlier seats) or
+read from the same place the old chrome read it.
+
+## THE PLAIN SURFACE: lines of the live chrome the parts print, kept as the base holds them (for the joiner; N-110 points 5 and 8)
+| Line | Where the base holds it | Printed now by |
+|---|---|---|
+| "‹ Library" | the lifecycle band in `OutputContainer.jsx` | `DossierBar.jsx`, its own literal |
+| the five steps' labels and hints | `lifecycle.labels`, `lifecycle.hints` in the copy | `DossierBar.jsx`, read from the same copy |
+| every action's label and help | `computeItems` in `NextActionRail.jsx` | `DossierRail.jsx`, by the same function |
+| "Available at launch" | `AVAILABLE_AT_LAUNCH` | the same constant |
+| the regenerate confirm: "Regenerate the narrative?", its body, "Regenerate" | `NextActionRail.jsx` | `DossierRail.jsx`, ITS OWN COPY: a lane that rewords the panel's confirm must reword the rail's |
+| "Generate Narrative", "Regenerate", the cost, "Weaving…", "Regenerating…" | `DossierNarrativeButtons.jsx` | `DossierRail.jsx`, ITS OWN COPY, in edit mode |
+| "Narrated", "Raw" | `state.badges` in the copy | `DossierBar.jsx`, from the same copy |
+| "View Narrative", "View Raw Simulation" | `DossierNarrativeButtons.jsx` | no longer printed on the dossier's bar (the action band of the wizard's draft keeps them) |
+A lane of the plain surface that rewords a line of `DossierHeaderRow.jsx` or of the lifecycle band reaches no page after this lane
+merges: the bar must take its wording.
+
+## FOR THE JOINER
+FILES OUTSIDE `docs/`: `src/components/OutputContainer.jsx` (the bar and the rail mounted, a new prop `rail`, the overlay's one
+condition; the header row, the band, `LifecycleSpine` and `Button` imports out); `src/components/settlementDetail/
+SettlementDossierHero.jsx` (the panel's aside out; the rail's props handed); `tests/ui/dossierFrameSwitch.test.jsx` (new);
+`tests/ui/dossierBarLive.test.jsx`, `tests/ui/dossierRailLive.test.jsx`, `tests/ui/dossierNarrativeNavGate.test.jsx` (re-aimed,
+FOR THE ONE SIGNING); `tests/lint/.prose-numerics-baseline.json` (one row's line). No part's file changed a byte.
+WHAT THE MERGE MOVES: every lane that edits `OutputContainer.jsx` near the header, the band or the tab's Suspense meets this one; its
+line addresses in the line-keyed registers move (the numerics row is re-aimed here; `observedShapeReaders.walker` is red at the base
+and its reds are the same after); the file stands at 582 effective lines of its 600. The retired files (`DossierHeaderRow.jsx`,
+`LifecycleSpine.jsx`, `NextActionRail.jsx`'s panel) stay: the bar's guard reads the retired row and toggle as its reference, and
+the rail reads the panel's `computeItems`. THE LANE IS MERGED ONLY ON THE CHAIR'S NAMING AFTER THE OWNER'S WORD (start file rule
+(a)): it is the switch.
+
+## NOT BUILT, BY NAME (the release bar; none is this seat's)
+The index tabs as a part; the search's slip; the foot; the rename primitive (`EditableInline.jsx`); the hero's own sticky top under
+the site's header (the rail pins itself); the cure of the ribbon's find (the rail's sheet); the overlay's words for a first
+narration with no progress words (the store's words run from the start; "Regenerating…" stands as the base holds it); the deletion
+of the three retired files. OPTIONAL FOLLOW-UP, named and not built: on a reader's page with no list the kept margin could fall away.
+
+## THE NEXT SWITCHES, IN THE ORDER OF THEIR PRICE
+Each rebuilt tab's twin under `src/components/organic/proving/` is mounted by the sample pages alone (`dossierMountRegistry`: a
+routed import is the switch, and the directory empties at it). Its switch moves: the router's one case in `renderTab` to the twin,
+the twin out of `proving/`, and the tests that read the live tab. PRICE, read by this seat: the tests that name the live tab, then
+the twin's lines.
+| Order | Twin | Live tab | Tests naming the live tab | Twin's lines | Its guards (red at the base) | (1) players' page | (3), (4) |
+|---|---|---|---|---|---|---|---|
+| 1 | `PeopleRoll` | NPCs | 21 | 262 | `peopleRollProves` (1 red), `organicPeopleTowns` (2 red), `organicPeopleRollColon` | drawn in its guard's players' faces | by the parts; its page prints section heads by its source |
+| 2 | `ResourcesLedger` | Resources | 24 | 191 | `resourcesLedgerProves`, `ledgerLinkForm` | drawn in its guard | by the parts; no heads, group labels or runs by its source: no list |
+| 3 | `PowerRegister` | Power | 37 | 435 | `powerRegisterProves`, `organicHousesTowns` (2 red) | drawn in its guard | by the parts; heads and group labels by its source |
+| 4 | `ServicesBill` | Services | 41 | 213 | `servicesBillProves`, `organicHousesTowns` (2 red) | drawn in its guard | by the parts; no heads by its source |
+| 5 | `InstitutionsRoll` | Institutions | 48 | 198 | `institutionsRollProves`, `organicHousesTowns` (2 red) | drawn in its guard | by the parts; the houses' runs (R12) |
+| 6 | `EconomicsLedger` | Economics | 81 | 417 | `economicsLedgerProves`, `organicLedgerTowns`, eleven walkers and registers | drawn in its guard | by the parts; group labels |
+Condition (2) is the bar's and holds; condition (5), a security reader of each twin's players' face, is the chair's to order before
+each is live.
+
+## CLOSE (written 05:37 UTC 2026-12-14)
+THE CLOSE RUN (CONFIRMED, 05:13 to 05:37 UTC, at 51be850e7d with this STATE's text unchanged in code): the 132 files and the switch's
+guard, 1822 tests: THE BASE'S 26 REDS IN 14 FILES, NO MORE AND NO FEWER (the nine the mount moved are cured by their re-aims). The
+record read at 05:37 UTC: no entry newer than N-112 rules this seat or its lane (N-113 point 1 (a), THE OWNER'S LINE, binds every
+seat and is held by the RESUME PLAN below).
+PUSHED WHOLE, EACH WITH ITS SHA:
+| Unit | Commits |
+|---|---|
+| Step 1 and unit 1, the base and the measure | b17fdc566f |
+| Unit 2, the mount, red first | 58b9ae07ea (the guard alone, red 4 of 6 at the base), 54caf6cd34 (the mount, green 6 of 6, three plants) |
+| Unit 3, the pictures | 51be850e7d (18 pairs, OLD-NEW.md, the find's picture) |
+| The close | this commit |
+WHAT A SUCCESSOR FINDS: on this lane a settlement's page mounts the bar and the rail on every face; nothing of the join's tree
+switches until the chair names this lane after the owner's word. Open for the chair: the ribbon's find (unit 3); the security
+reader of the players' face (condition (5)); its eye on the re-aims (FOR THE ONE SIGNING).
+CLOSE LINE: `LOOK FRAME 8 BUILT` with this commit's sha.
+
+## RESUME PLAN (written at the close; a successor, on this account or another, starts here alone)
+1. Read COMMON-NINETEENTH.md whole (points 15 and 16 above all), this lane's start file (START-LOOK-FRAME-8.txt on the record), this
+   file whole, and every entry of the chair's handoff newer than N-113 that names LOOK FRAME, this lane or the ribbon.
+2. `git fetch origin lane/switch-frame-2026-12-14`; the tip must be this close's commit; `npm ci`. Take this file's base figures as
+   your own (N-96 (d)): the base's 26 reds are listed in STEP 1. Run by name only what your unit touches; the switch's guard is
+   `tests/ui/dossierFrameSwitch.test.jsx` (6 tests, about 40 s); the parts' guards `dossierBarLive` (about 180 s), `dossierRailLive`,
+   `sectionListLive`.
+3. IF THE CHAIR RULES THE RIBBON'S CURE YOURS: one unit, red first in a browser case (a scratch config pointed at
+   `/opt/pw-browsers/chromium`, never committed, as COMMON point 5 says): on the maker's page with the rail shut, the ribbon's box
+   against every text box of the tab's first panel at 1200, 1440 and 1920 px; the cure in `src/components/organic/dossierRail.css`
+   alone; a plant (the old offset) red; the pictures 17 and 18 taken again old beside new. The harness that took the pictures is lost
+   with this container: it was a Vite config outside the repository that took the repository's own config, served a page mounting
+   `SettlementDossierHero` and `PublicDossierView` with the real store over `generateSettlementPipeline` births ('frame-village',
+   'frame-city'), the hosted client stood in by a stub whose `isConfigured` is true, the device's key `sf:dossier:rail` set to `shut`
+   for the shut pages; a successor rebuilds it in a few lines from this.
+4. Otherwise the lane waits for the chair's naming; nothing else is this seat's.
+
