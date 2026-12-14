@@ -586,3 +586,68 @@ SIGNED BY THE SEAT (N-96), PLAIN BUILD 3:
 |---|---|---|---|
 | `tests/copy/copy.test.js` | the hero's subtitle contains "simulated in seconds" | the subtitle is the ruled line whole; never "generated in seconds"; the eyebrow says "simulator" | L2, ruled; the pin PLAIN BUILD 2 missed |
 | `tests/lint/negativeAssertionAnchor.walker.test.js` | the frozen row `tests/copy/copy.test.js`: 3 | 2 | one site anchored by the pin above |
+
+## UNIT 3: THE SIGN-IN (rows S1 to S27), BUILT (02:10 UTC on 2026-12-14)
+
+Read on the record before the unit (02:02 UTC): no entry newer than N-106. Each row found by a fixed-string search of
+its old line and of its key, not by its line number. Every sentence old beside new is in `OLD-NEW.md`, section 0.
+
+BUILT: S2 (the sign-in's line under its head and its element: the paragraph now stands for account creation alone,
+under the same condition as before); S3; S8 (the paragraph); S10 and S7's second line by ruling (j) ("Check your email
+for a reset link."); S11 by (j), one sentence for both errors, each still shown where and when it was; S12; S13; S14
+(the deck: the page passes none); S15; S16, both; S17 by (j); S18 by (j), on the line the panel prints itself; S20;
+S21; S22 (see below); S25 (five errors shortened in their places, none merged, none split: each keeps its own words).
+
+DEAD COPY UNDER RULING (o), each key's reader searched for by name, by pieces and by namespace, and none found: S1
+(`auth.title`), S27 (`auth.subtitle`, with the comment that annotated it), S4 (`auth.resetPageSubtitle`, by (j)),
+S5's forecast (`auth.discord.placeholder`), S6 (`auth.email.sent`), S7 (`auth.reset.*`, both lines), S18's key
+(`auth.verify.sent`: the panel prints its own line), S19 (`auth.verify.polling`, `.pollingTimedOut`).
+
+READ AS THE CHEAPER OF TWO HONEST READINGS (COMMON 16 (b)):
+- S5, RULING (i): no forecast is printed anywhere (its key has no reader). The Discord button shown on the sign-in is
+  the live one: its flag is on by default since `47f983b2f` ("OAuth live"), and an unconfigured provider answers with
+  the sign-in's own error line. Whether the hosted provider is configured is the owner's step and is not readable here.
+  So nothing is hidden, no condition moves (ruling (cc)), and the dead forecast leaves. FOR THE CHAIR: if (i) meant the
+  live button, that is a change of what the sign-in shows and is a stop of its own.
+- S9: the paragraph goes; the key stays, since it is also what the question's place prints where a question's text
+  cannot be shown (`securityQuestionText` unknown). Shown there exactly as before.
+- S22: the proposal's new line dropped "Your original window is signing you in."; ruling (j) keeps the sign-in's
+  meaning, so only the first sentence is shortened. The note under "Close this tab" goes as proposed.
+- S25's five: "X failed. Try again." where the act has a short name ("Sign-in failed. Try again."); the Google or
+  Discord failure keeps a line of its own ("The sign-in did not complete. Try again."), so two errors do not read as one.
+
+PROMISES READ AGAINST WHAT KEEPS THEM (ruling (m)), each TRUE:
+- S3, "A free Wanderer account saves your work and opens every size.": `src/config/tierFacts.js`, the free row:
+  `saveLimit` 3 and `maxSizeLabel` Metropolis, every size (the anonymous ceiling is Town).
+- S17, "It works for one hour.": `supabase/config.toml`, `otp_expiry = 3600` (read, not run; nothing changed there).
+
+STAYS: S23 (a consent's label), S24 (a developer's build only).
+
+NOT BUILT: S26 (`authBlurb.*`): no reader in `src/`, but `tests/copy/pricingP9.test.js` still pins both bodies: held
+for unit 7 (dead copy). NAMED, NOT BUILT (not rows of the count): the sign-in's other "We could not ..." lines
+(`auth.recovery.noAccount`, `auth.setNew.failed`, `auth.confirm.failed`, `auth.security.account.saveError`); the
+OAuth failure's "isn't available right now" (`lib/auth.js`); the unread `auth.email.label`, `auth.discord.label`,
+`auth.google.label`.
+
+RUNS BY NAME (02:04 to 02:08 UTC): 51 files (every test that renders a sign-in file or pins one of its keys or old
+lines, the mailed links' names, the walkers, the two floors' censuses, the error copy's baseline). After the three
+re-aims below: green but the reds unit 2 classed, each the same: `phoneChromeFloor.census`, `proseNumerics`,
+`negativeAssertionAnchor.walker` (the join's seven files), `styleLaw.walker` (the join's), `sourceCitationIntegrity`
+ARM 2 (the join's two rows). THE SWEEP'S PLANT re-aimed (the line it named left with S4): planted by hand, the mailed
+links' test reds on `auth.recovery.sent`; taken out, `en.js` sha256 equal (`0d3725886673efd4`).
+
+FOR THE JOINER: `e2e/signin-escape-and-new-password.spec.js` and `e2e/signin-one-container.spec.js` wait for "Password
+set." and the new-password page's "Set a new password"; run in a browser by no seat of this lane.
+
+SIGNED BY THE SEAT (N-96), unit 3:
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/copy/copy.test.js` | the sign-in's subtitle contains "Sign in to save your work"; account creation's contains its tier | the sign-in's gone; account creation's line whole | S2, S3 |
+| `tests/ui/authMobileReflow.test.jsx` | /signin and /register each print their subtitle once | /register's, the one left | S2 |
+| `tests/copy/wordsBuildC.pins.test.js` | SQ2's ruled line "Pick two questions ..." | "One of these is asked if you lose your password." | S20 |
+| `tests/design/signinSheet.test.jsx` | the new-password deck; "Your password is set."; the confirmed phases' anchors | no deck (anchored by the h1); "Password set."; "Email confirmed." twice | S14, S16, S22 |
+| `tests/ui/accountRecoveryQuestionsSection.test.jsx` | the fields found by "Answer to the first/second question" | "First answer", "Second answer" | S21 |
+| `tests/ui/forgotPasswordFlow.test.jsx`, `tests/ui/setNewPasswordPage.test.jsx` | "check your email for a link", "your password is set" | "check your email for a reset link", "Password set." whole | S10, S16 |
+| `e2e/signin-escape-and-new-password.spec.js`, `e2e/signin-one-container.spec.js` | "Your password is set. Taking you to sign in", "Choose a new password" | "Password set.", "Set a new password" | S16, S14 |
+| `scripts/mutation-sweep.sh` | the plant on the reset page's old line | the plant on the recovery's close | S4 |

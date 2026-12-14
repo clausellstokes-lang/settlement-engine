@@ -203,19 +203,9 @@ export const en = Object.freeze({
   // ── Auth modal ────────────────────────────────────────────────────────────
   auth: {
     modalTitle: 'Welcome back',
-    title:    'Sign in to keep your work',
-    // THE SYSTEM IS CALLED THE NEIGHBOUR SYSTEM everywhere it is documented: the
-    // Compendium tab (CompendiumPanel.jsx), its search category, and the Practical
-    // Guide's reference row. Only these auth strings and the checklist said
-    // "Neighbourhood System", which is a different phrase for the same feature on
-    // the two surfaces a new account meets first.
-    subtitle: 'Saves and every settlement size.',
-    signinSubtitle: 'Sign in to save your work and forge every settlement size.',
-    signupSubtitle: 'Create a free {tier} account to save your work and reach every settlement size.',
-    resetPageSubtitle: 'We will email you a reset link to set a new password.',
+    signupSubtitle: 'A free {tier} account saves your work and opens every size.',
     discord: {
       label:       'Continue with Discord',
-      placeholder: 'Coming soon. We’re finishing the OAuth review.',
     },
     google:  { label: 'Continue with Google' },
     oauth: {
@@ -230,7 +220,6 @@ export const en = Object.freeze({
     email: {
       label:       'Send a magic link',
       placeholder: 'you@example.com',
-      sent:        'Check your inbox. The link signs you in.',
     },
     password: {
       label:    'Sign in with a password',
@@ -248,43 +237,35 @@ export const en = Object.freeze({
       differentEmail: 'Use a different email',
       backToSignIn:   'Back to sign in',
     },
-    // Password-reset request: the prose intro and the post-send confirmation.
-    // Formal register, no contractions (auth/security copy).
-    reset: {
-      prose: 'Enter your email address and we will send a link to reset your password.',
-      sent:  'Check your email for a password reset link.',
-    },
     // Forgot-password challenge flow (the multi-step reset mode). Step 1 looks
     // the email up; step 2 asks ONE of the account's two security questions at
     // random; a correct answer mails the reset link. The user chose to reveal
     // whether an account exists, so `noAccount` is an honest miss. Formal
     // register, no contractions (auth/security copy).
     recovery: {
-      lookupProse:   'Enter your email address. If it has an account with a security question set, we will ask you that question to confirm it is you.',
       lookupCta:     'Continue',
       noAccount:     'We could not find an account for that email address. Check the spelling, or create a new account.',
       noQuestion:    'This account does not have a security question set, so it cannot be recovered this way. Try an email sign-in link instead.',
       questionProse: 'Answer your security question to confirm this account is yours.',
       answerLabel:   'Your answer',
       verifyCta:     'Verify answer',
-      sent:          'That matched. Check your email for a link to set a new password.',
+      sent:          'Check your email for a reset link.',
       wrongAnswer:   'That answer did not match. Check it and try again.',
-      tooMany:       'Too many attempts. Wait a few minutes, then try again.',
-      unavailable:   'Account recovery is unavailable right now. Please try again shortly.',
-      startOver:     'Start over with a different email',
+      tooMany:       'Too many attempts. Try again in a few minutes.',
+      unavailable:   'Account recovery is unavailable. Try again later.',
+      startOver:     'Use a different email',
     },
     // Set-new-password page (the recovery-link landing). When a recovery session
     // is active the form below completes the reset; otherwise the page falls back
     // to the request form. Formal register, no contractions (auth/security copy).
     setNew: {
       title:        'Set a new password',
-      prose:        'Choose a new password for your account. You are signed in through your reset link.',
-      requestProse: 'This page completes a password reset. Open it from the link in your reset email, or request a new link below.',
+      requestProse: 'This reset link is missing or expired.',
       newLabel:     'New password',
       confirmLabel: 'Confirm new password',
       submit:       'Set new password',
       // SITE-PAGE SIGNIN 9 (the owner, 2026-12-09): the page now ends the reset link's session and goes to the sign-in.
-      success:      'Your password is set. Taking you to sign in…',
+      success:      'Password set.',
       signInNotice: 'Your password is set. Sign in with your new password.',
       failed:       'We could not set your password. The reset link may have expired. Request a new one.',
       requestLink:  'Send a reset link',
@@ -292,26 +273,19 @@ export const en = Object.freeze({
     // Magic-link "check your inbox" close. {email} is interpolated; the link
     // window is a scannable spec, so a digit is acceptable there.
     magic: {
-      sent: 'Check {email} for a sign-in link. The link works for 1 hour.',
+      sent: 'Check {email} for a sign-in link. It works for one hour.',
     },
     // Post sign-up email verification close. {email} is interpolated.
-    // `sent` is AuthPanel's inline close; the rest power the /verify-email
-    // link-landing page, a thin status surface over auth state (loading /
-    // confirmed / expired). Supabase confirms via the emailed link, so there
-    // is no code field here.
+    // These power the /verify-email link-landing page, a thin status surface
+    // over auth state (loading / confirmed / expired). Supabase confirms via the
+    // emailed link, so there is no code field here.
     verify: {
-      sent:       'We sent a confirmation link to {email}. Check your inbox and click the link to activate your account.',
       title:      'Verify your email',
       confirming: 'Confirming your email…',
-      confirmed:  'Your email is confirmed. Taking you to your settlements…',
+      confirmed:  'Email confirmed.',
       expired:    'This confirmation link is invalid or has expired. Try signing in. If your account is not active yet, request a new link.',
       continue:   'Continue',
       goSignIn:   'Go to sign in',
-      // The post-signup "check your inbox" screen now waits for the confirmation
-      // link and signs the original window in automatically. These lines explain
-      // that wait, calmly, with no countdown drama.
-      polling:    'Keep this window open. The moment you confirm your email, here or on any device, we will sign you in automatically.',
-      pollingTimedOut: 'We are still waiting on your confirmation. Once you have clicked the link, you can sign in directly.',
     },
     // Security questions, captured at sign-up (email/password accounts only).
     // The answers are hashed on the server and never reach the client; these
@@ -319,11 +293,11 @@ export const en = Object.freeze({
     // contractions (auth/security copy).
     security: {
       heading:     'Security questions',
-      prose:       'Pick two questions and answer them. When you recover your account, you are asked one of them, chosen at random.',
+      prose:       'One of these is asked if you lose your password.',
       question1:   'First question',
       question2:   'Second question',
-      answer1:      'Answer to the first question',
-      answer2:      'Answer to the second question',
+      answer1:      'First answer',
+      answer2:      'Second answer',
       choosePrompt: 'Choose a question',
       error: {
         bothRequired: 'Choose both questions and answer each one.',
@@ -361,11 +335,8 @@ export const en = Object.freeze({
     confirm: {
       title:       'Email confirmed',
       confirming:  'Confirming…',
-      confirmed:   'Your email is confirmed. You can close this tab. Your original window is signing you in.',
-      // Browsers block scripts from closing tabs the user opened, so the close
-      // button is best-effort and we say so plainly.
+      confirmed:   'Email confirmed. You can close this tab. Your original window is signing you in.',
       closeTab:    'Close this tab',
-      closeNote:   'If this tab does not close, you can close it yourself.',
       failed:      'We could not confirm this link. It may have expired. Return to sign in and request a new one.',
       goSignIn:    'Go to sign in',
     },
@@ -379,7 +350,7 @@ export const en = Object.freeze({
     error: {
       generic:    'Something went wrong. Try again.',
       invalid:    'That email or password did not work.',
-      rateLimit:  'Too many attempts. Try again in a minute.',
+      rateLimit:  'Too many attempts. Try again in a few minutes.',
       network:    'No network. Check your connection.',
       // A sign-in refused because the address is not yet confirmed (RULED-3 S34, T-29).
       emailNotConfirmed: 'Your email address is not confirmed yet. Check your inbox for the confirmation link.',
@@ -392,11 +363,11 @@ export const en = Object.freeze({
       passwordMismatch: 'Those passwords do not match.',
       passwordRequired: 'Enter a new password to continue.',
       emailRequired:    'Enter your email address to continue.',
-      signInFailed:     'We could not sign you in. Please try again.',
-      signUpFailed:     'We could not create your account. Please try again.',
-      resetFailed:      'We could not send the password reset link. Please try again.',
-      magicLinkFailed:  'We could not send the sign-in link. Please try again.',
-      oauthFailed:      'We could not complete the sign-in. Please try again.',
+      signInFailed:     'Sign-in failed. Try again.',
+      signUpFailed:     'Creating the account failed. Try again.',
+      resetFailed:      'Sending the reset link failed. Try again.',
+      magicLinkFailed:  'Sending the sign-in link failed. Try again.',
+      oauthFailed:      'The sign-in did not complete. Try again.',
     },
     legal: 'By continuing you agree to the Terms and Privacy Policy.',
   },

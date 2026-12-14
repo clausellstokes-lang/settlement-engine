@@ -56,7 +56,7 @@ export default function ConfirmEmailPage() {
     // THE SITE GRAMMAR'S SHEET (SITE-PAGE SIGNIN 6, the plate Sign in took, 2026-12-08): SignInSheet in AuthPageShell's
     // place, the heading by the phase as before; the page is no one else's, so each control is its twin in
     // sheetControls.jsx (the notice SheetAlert, the gold "Close this tab" SheetButton, the ghost "Go to sign in"
-    // SheetButton's ghost); the note under the close button is the grammar's help line. Words, order and presses as before.
+    // SheetButton's ghost). Order and presses as before; the note under the close button left with the plain surface's S22.
     <SignInSheet title={confirmed ? t('auth.confirm.title') : t('auth.verify.title')}>
       <div className="sg-signin-form">
         {authLoading ? (
@@ -73,9 +73,6 @@ export default function ConfirmEmailPage() {
             <Button onClick={closeTab}>
               {t('auth.confirm.closeTab')}
             </Button>
-            <p className="sg-help-line">
-              {t('auth.confirm.closeNote')}
-            </p>
           </>
         ) : (
           <>

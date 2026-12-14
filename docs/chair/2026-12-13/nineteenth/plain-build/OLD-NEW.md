@@ -1,8 +1,46 @@
 # PLAIN BUILD 1 AND 2: OLD BESIDE NEW (the owner's list)
 
+PLAIN BUILD 3 adds section 0, the sign-in, and the sections after the Guide.
+
 Every sentence this lane changes, in the order a visitor meets it. Each line is the owner's to strike. The owner's two
 named sentences are the landing's sample footer (section 1) and the line under the button that makes a settlement
 (section 2). Rows marked "printed nowhere" change copy no page draws today.
+
+## 0. The sign-in (PLAIN BUILD 3), wherever a page first asks for it
+
+The sign-in's lines that change, in the order a person meets them: the pop-up and its pages, then the forgotten
+password, the pages a mailed link opens, the security questions, the errors. "Remember me on this device" and the
+developer's local-mode lines stand. Rows marked "printed nowhere" change copy no page draws today.
+
+| where | old | new |
+|---|---|---|
+| the sign-in, under its head | Sign in to save your work and forge every settlement size. | (nothing) |
+| creating an account, under its head | Create a free Wanderer account to save your work and reach every settlement size. | A free Wanderer account saves your work and opens every size. |
+| after "Email me a sign-in link" | Check {email} for a sign-in link. The link works for 1 hour. | Check {email} for a sign-in link. It works for one hour. |
+| after creating an account | We sent a confirmation link to {email}. Check your inbox and click the link to activate your account. | Check {email} for a confirmation link. |
+| the forgotten password, over the email field | Enter your email address. If it has an account with a security question set, we will ask you that question to confirm it is you. | (nothing) |
+| the forgotten password, over the question | Answer your security question to confirm this account is yours. | (nothing: the question itself stands; the line is kept only where a question's text cannot be shown) |
+| the forgotten password, after a right answer | That matched. Check your email for a link to set a new password. | Check your email for a reset link. |
+| the forgotten password, too many tries | Too many attempts. Wait a few minutes, then try again. | Too many attempts. Try again in a few minutes. |
+| the sign-in, too many tries | Too many attempts. Try again in a minute. | Too many attempts. Try again in a few minutes. |
+| the forgotten password, the service down | Account recovery is unavailable right now. Please try again shortly. | Account recovery is unavailable. Try again later. |
+| the forgotten password, the button back to the start | Start over with a different email | Use a different email |
+| setting a new password, under its head | Choose a new password for your account. You are signed in through your reset link. | (nothing) |
+| setting a new password, opened without a reset link | This page completes a password reset. Open it from the link in your reset email, or request a new link below. | This reset link is missing or expired. |
+| setting a new password, done | Your password is set. Taking you to sign in… | Password set. |
+| the page that checks an email address, once confirmed | Your email is confirmed. Taking you to your settlements… | Email confirmed. |
+| the page a confirmation link opens, once confirmed | Your email is confirmed. You can close this tab. Your original window is signing you in. | Email confirmed. You can close this tab. Your original window is signing you in. |
+| the same, under "Close this tab" | If this tab does not close, you can close it yourself. | (nothing) |
+| creating an account, over the security questions | Pick two questions and answer them. When you recover your account, you are asked one of them, chosen at random. | One of these is asked if you lose your password. |
+| the security questions, the answer fields | Answer to the first question / Answer to the second question | First answer / Second answer |
+| a failed sign-in | We could not sign you in. Please try again. | Sign-in failed. Try again. |
+| a failed account creation | We could not create your account. Please try again. | Creating the account failed. Try again. |
+| a reset link not sent | We could not send the password reset link. Please try again. | Sending the reset link failed. Try again. |
+| a sign-in link not sent | We could not send the sign-in link. Please try again. | Sending the sign-in link failed. Try again. |
+| a Google or Discord sign-in not completed | We could not complete the sign-in. Please try again. | The sign-in did not complete. Try again. |
+| (printed nowhere: the old dialog's head and its line) | Sign in to keep your work / Saves and every settlement size. | (gone) |
+| (printed nowhere: the reset page's old line, the Discord forecast, two old sent notes, the old reset request) | We will email you a reset link to set a new password. / Coming soon. We're finishing the OAuth review. / Check your inbox. The link signs you in. / Enter your email address and we will send a link to reset your password. / Check your email for a password reset link. | (gone) |
+| (printed nowhere: the old wait after creating an account) | Keep this window open. The moment you confirm your email, here or on any device, we will sign you in automatically. / We are still waiting on your confirmation. Once you have clicked the link, you can sign in directly. | (gone) |
 
 ## 1. The landing page
 

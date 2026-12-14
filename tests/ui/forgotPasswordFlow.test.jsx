@@ -72,7 +72,7 @@ describe('ForgotPasswordFlow', () => {
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: /verify answer/i })); });
 
     expect(authRecoveryVerify).toHaveBeenCalledWith({ email: 'gm@example.com', slot: 1, answer: 'Rex' });
-    expect(await screen.findByText(/check your email for a link/i)).toBeTruthy();
+    expect(await screen.findByText(/check your email for a reset link/i)).toBeTruthy();
   });
 
   it('shows a calm "did not match" notice and keeps the field on a wrong answer', async () => {

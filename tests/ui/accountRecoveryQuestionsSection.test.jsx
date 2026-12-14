@@ -78,8 +78,8 @@ describe('AccountRecoveryQuestionsSection — saving', () => {
     // Two question pickers appear (labelled by SecurityQuestionsFields).
     fireEvent.change(screen.getByLabelText('First question'), { target: { value: 'first_pet' } });
     fireEvent.change(screen.getByLabelText('Second question'), { target: { value: 'birth_city' } });
-    fireEvent.change(screen.getByLabelText('Answer to the first question'), { target: { value: '  Rex ' } });
-    fireEvent.change(screen.getByLabelText('Answer to the second question'), { target: { value: 'Leeds' } });
+    fireEvent.change(screen.getByLabelText('First answer'), { target: { value: '  Rex ' } });
+    fireEvent.change(screen.getByLabelText('Second answer'), { target: { value: 'Leeds' } });
 
     // After a successful save the section re-reads status as already-set.
     authGetSecurityQuestionIds.mockResolvedValue([

@@ -93,7 +93,7 @@ export const ROWS = [
   ['RULED-6', 'P16', 'src/components/PrivacySettings.jsx', 'note="Not used yet."', null],
   ['RULED-6', 'ID3', 'src/components/account/AccountIdentitySection.jsx', 'never leaves this browser', 'anything your camera recorded in it, stays in this browser.'],
   ['RULED-6', 'ID4', 'src/components/account/AccountIdentitySection.jsx', 'which is a perfectly good way to appear', 'Without an image you keep your initial.'],
-  ['RULED-6', 'SQ2', 'src/copy/en.js', 'We will ask one of them at random', "'Pick two questions and answer them. When you recover your account, you are asked one of them, chosen at random.'"],
+  ['RULED-6', 'SQ2', 'src/copy/en.js', 'We will ask one of them at random', "'One of these is asked if you lose your password.'"],
   ['RULED-6', 'SQ7', 'src/copy/en.js', 'we will ask one of them at random', "'Set two questions and answers. If you forget your password, you are asked one of them, chosen at random, to confirm the account is yours.'"],
   ['RULED-6', 'EP3', 'src/components/account/AccountEmailPreferencesSection.jsx', 'No consent setting was assumed.', "'Email preferences did not load. Nothing was changed; press Retry.'"],
   ['RULED-6', 'EP6', 'src/lib/emailPreferences.js', 'Rare, never a newsletter.', "description: 'Notes when a new feature ships.',"],
