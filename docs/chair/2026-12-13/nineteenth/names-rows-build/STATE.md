@@ -1363,3 +1363,48 @@ Pushed at the close: STEP 1; unit 2 (`f52323647`, the merge of the join at `5b3d
    rungs only as the chair signs them (`CREMATION-RUNGS.md`, its last section says what a signing builds); the close.
 4. OPTIONAL FOLLOW-UPS, named, not built: a twin test over every string literal under `src`; the new look's two views sorting by
    the door's name (unit 3).
+
+# NAMES ROWS BUILD 8: STATE (carried on from NAMES ROWS BUILD 7 above)
+
+- **Seat:** NAMES ROWS BUILD 8, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB),
+  the one writer of `lane/names-rows-2026-12-13` from `fc133b689f1a`. Start file:
+  `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-ROWS-BUILD-8.txt` on the record at `9f8ce805b977`, its sha256
+  `0325b5d0...9205` matched. COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-7 (the parts it points to), this STATE (BUILD 6's
+  and BUILD 7's sections), `CREMATION-RUNGS.md` and N-125 read.
+
+## STEP 1, THE BASE (08:23 to 08:27 UTC)
+
+| check | figure |
+|---|---|
+| the lane read by name | `fc133b689f1a` letter for letter; the checkout unshallowed |
+| `npm ci` | exit 0 |
+| `typecheck:ratchet`, `typecheck:domain:strict`, `lint` | exit 0: 167, 1113, 0 errors (40 warnings) |
+
+The other base figures are BUILD 7's at its close (N-96 (d)).
+
+## UNIT 2, THE CREMATION RUNGS: A STOP (the measure refutes the signed build path for two lines)
+
+THE MEASURE. The twins' file is keyed by culture alone: the leaf's `churchLineShown(line, record)` takes no house, so a
+twin reads every line a South-Asian-inspired town prints. `houseNameTwinsOwnHouse.test.js` (N-29 point 3 (c)) reds a twin
+that reads a line another house holds. Two signed lines are such lines:
+
+| stored line | held by | the signing asks |
+|---|---|---|
+| "Burial" (a service's name; also a key of `crisisDependence.js` and `serviceCategoryTables.js`) | all five burial houses | "Cremation" in rungs 1, 2 and 3; "Cremation and burial" in rung 5; "Burial" in rung 4 (struck, N-125 point 2 (b)) |
+| "Grave maintenance" (a service's name) | Burial ground, Graveyard | "Ground keeping" in rungs 1 and 2 |
+
+Every other line of rungs 1, 2, 3 and 5 is held by its own house alone. EXECUTED: the two twins under `// Burial ground`
+with its cell out of `WAITING`: the test 1 red of 20, "Burial ground: /^Burial$/g reads "Burial" (Graveyard, Parish burial
+grounds, Burial grounds and charnel house, Cemetery network, (no house: crisisDependence.js))" and ".../^Grave
+maintenance$/g reads "Grave maintenance" (Graveyard)". Taken out, sha256 equal (`8e6a7e4b1bcde989`, `8535311ae996cdda`).
+
+No culture-keyed twin can print "Cremation" for rungs 1 to 3, "Cremation and burial" for rung 5 and "Burial" for rung 4
+at once. A row leaves `WAITING` only when every line reads true, so no rung builds. SENT TO THE CHAIR as a STOP; NOTHING
+BUILT. The door is not this lane's file.
+
+## RESUME PLAN (NAMES ROWS BUILD 8, written at the STOP; a successor on any account starts here alone)
+
+1. As BUILD 7's RESUME PLAN item 1, reading every chair entry newer than N-125 that names this seat or lane: the ruling
+   on this STOP above all.
+2. THE RUNGS, only as the chair rules the STOP: its tools are `CREMATION-RUNGS.md` (the lines) and the twins' header form.
+3. Then BUILD 7's RESUME PLAN items 2 to 4 (the five remaining of the six, the Greek-inspired first; then units 6 to 8).
