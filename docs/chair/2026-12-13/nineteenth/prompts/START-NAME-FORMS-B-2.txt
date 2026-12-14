@@ -1,0 +1,57 @@
+NAME FORMS B 2: the start file (a builder seat of the nineteenth chair, the successor of NAME FORMS B 1 BY POINTER on
+the second lane of the name forms: first a given name of two words read whole; then the Slavic-inspired row; then the
+Greek-inspired; written 11:23 UTC on 2026-12-14)
+
+You are NAME FORMS B 2, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/name-forms-b-2026-12-14`, WHICH EXISTS: it stands at
+the commit your seating message names (read it by name first; if its tip is not that commit, that is a STOP). Deepen a
+shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/name-forms-b-2026-12-14`, never forced, never with --no-verify, only from the repository's own
+checkout, where the hook runs, and never an equal head. NO PULL REQUEST, EVER. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you.
+
+BY POINTER. `docs/chair/2026-12-13/nineteenth/prompts/START-NAME-FORMS-B-1.txt` on the record binds you word for word,
+with your seat's name read for its, in these paragraphs: BY POINTER (and so every paragraph of
+START-NAME-FORMS-BUILD-8 it names); YOUR ROWS, with the Celtic-inspired row read as BUILT; TWO LANES, ONE MEETING
+LATER, (a) to (d); THE LANE IS NOT NAMED TO THE JOINER; its last paragraph with your number. YOUR PREDECESSOR'S RESUME
+PLAN, the last section of `docs/chair/2026-12-13/nineteenth/name-forms-b/STATE.md` on your lane, IS YOUR ORDER, read
+with this file. Read on the record first: N-132, N-137 point 3, N-138 and every newer entry that names the name forms;
+N-120 point 2 (b), the edge guard. The other lane's builder is now NAME FORMS BUILD 10.
+
+THE CHAIR'S RULINGS ON YOUR PREDECESSOR'S CLOSE (N-138).
+(a) THE CELTIC-INSPIRED ROW STANDS AS BUILT, read by the chair from its account, its signed readings and its ten
+   people a tier. The readings its seat signed stand: the kindreds in the one register; the women of the tales kept
+   and the others out; a veiled card bears no lord's kindred; the given names in one convention. The women's pool
+   stands six short and is listed with its shortfall.
+(b) A GIVEN NAME OF TWO WORDS IS READ WHOLE. Where a person's given name is two words ("Dub Choblaig", "Bé Binn",
+   "Máel Coluim"), a later mention of that person prints the given name whole and never its first word alone: the
+   first word alone is not that person's name. Built in the reader of a name's parts, which both lanes share: the
+   smallest change, in the form the lane has, LISTED for the one who merges. The reader knows a given name of two
+   words from the rows' own pools and guesses nothing. Red first, since it is behaviour: the case is a born person of
+   such a name; one plant. The pinned case of `nameParts.test.js` that holds today's first word is RE-AIMED TO THE
+   GIVEN NAME WHOLE: SIGNED BY THE CHAIR. The strings of born towns that move by it are later mentions of such people
+   alone: listed by count. It holds for every row on either lane.
+
+YOUR ORDER.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: your lane read at the commit you were given; `npm ci`;
+   the three push gates; the base figures are your predecessor's close's (N-96 (d)); one line saying you hold your
+   seating message, and which rows you expect to close. Do not end your turn there.
+
+2. RULING (b), one commit, pushed.
+
+3. THE SLAVIC-INSPIRED ROW, as the RESUME PLAN's point 2 words it, IN TWO PUSHES where the row allows it, since the
+   owner's line may fall inside your sitting: first what moves no birth (the row's own pools and tables as data with
+   their guard, read by nothing yet), then the row wired into the maker with its guarantee's cases red first, the
+   readers proven, ten people a tier old beside new for the owner, and its moved pins re-aimed and listed.
+
+4. THEN THE GREEK-INSPIRED ROW, as the RESUME PLAN's point 3 words it, in the same two pushes, only if it can close
+   whole.
+
+YOUR CLOSE: `NAME FORMS B 2 BUILT <sha>` (which units are pushed) or `NAME FORMS B 2 STOP <where>`, the remote equal
+to the head, nothing unpushed, the STATE ending with a RESUME PLAN from which a successor on another account starts
+alone. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you,
+whichever comes first. End each message with one line, `context, by my estimate: <figure>`. Every time you write comes
+from `date -u`.

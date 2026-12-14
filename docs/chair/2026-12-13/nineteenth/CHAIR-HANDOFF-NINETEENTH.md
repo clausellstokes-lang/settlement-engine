@@ -10941,3 +10941,81 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     `74c59770ab3a130dd69d6e8453d39c73b01abdc2`), with the chair's word of N-136 point 5 (c) typed after point 10;
     FIRST SCREENS WORDS 1 (11:01 UTC, a new lane at the joined tree `94a279342d8d3f34d66b0d67d9d77609cdbab209`). NINE
     RUN; NAMES PAIR 3 takes the tenth place.
+
+- **N-138 THE VEIL'S MEETING WITH THE JOIN IS MEASURED: TWO REDS RULED, CURED ON THE LANE FIRST. TWO NAME FORMS' SEATS
+  CLOSED: THEIR ROWS READ, THEIR QUESTIONS RULED, THEIR SUCCESSORS BRIEFED. THE SHARE'S SENTENCES RULED. THE PAIRING'S
+  SUCCESSOR SEATED (written 11:25 UTC on 2026-12-14).**
+  - 1. THE VEIL. SERVER-VEIL 31's second row, pushed at `4d0427fce3840ca9e5a20a0f8ebb838b639c98d5` (its STATE alone):
+    THE MEETING WITH THE JOINED TREE, MEASURED AND NOT MADE. READ BY THE CHAIR. The join at `94a279342d8d` with the
+    lane at `831ebd56696d`: five files changed by both sides, no conflict, no migration from the join, the packets'
+    manifest valid; on the merged scratch tree, by name, 568 of 569.
+    - (a) RED 1, one case of one arm: a test's assumption meets a standing cure of this lane; nothing withheld is
+      served. RULED by message at 11:20 UTC: THE CASE IS RE-AIMED TO THAT CURE'S GUARANTEE, as the seat words it, with
+      one line more that states the cure's half in the same case. SIGNED BY THE CHAIR: no weakening; the case's own
+      subject is untouched. Its particulars by message alone.
+    - (b) RED 2: one file of both sides stands three lines over its ceiling after the merge. THE CEILING IS NOT
+      RAISED. RULED: a change of line breaks and of spaces between tokens alone, on the lane, PROVEN BY FORM: the file
+      parses to the same tree before and after, positions left out. THE PROOFS WHOLE ARE NOT RUN AGAIN for a change so
+      proven: SIGNED BY THE CHAIR, which repeats the parse itself.
+    - (c) BOTH ARE CURED ON THE VEIL'S LANE FIRST, by its one writer; the joiner cures nothing of them. The lane is
+      named to the joiner after the chair has read that push.
+    - (d) THE CURATION PANEL'S SENTENCE, which unit 2 made incomplete, is changed on the veil's lane, where it turns
+      true. OLD: "Names, roles and categories always show. A criminal or clandestine house is the exception: it can be
+      hidden whole." NEW, SIGNED, the owner's to strike: "Names, roles and categories always show. A criminal or
+      clandestine institution and a relationship of debt or leverage start hidden; you can show either."
+  - 2. THE SHARE'S OTHER SENTENCES, RULED (N-137 point 1 (f)), the owner's to strike. The chair read each in the code
+    and signs the words itself; they are built by the last plain seat's successor (`prompts/START-PLAIN-LAST-3.txt`,
+    ruling (b), old beside new). In short: the players' link's line and the sentence of what a link hides name "the
+    settlement" and "institutions"; "visitors" is the one word for those who read a share; the gallery "shows the
+    settlement as simulated"; THE IMPORT'S WARNING STAYS WHOLE and loses only the machinery's name; the live line
+    names the save alone. STAND: the promise that open pages follow within a few seconds; the sentence that hiding is
+    not protection (N-137 point 1 (f)).
+  - 3. THE PLAIN SURFACE. PLAIN LAST 2 pushed its unit B (`a2dd0893a53858c41659f948453fd14d7ccd9394`) and the Guide's
+    first two sections (`b9d80ce2c8d4f914756157c9c0207ebd2d1df7fd`, `da572caaddc94aad29103dbe1dad59e5550ed505`).
+    - (a) ITS STOP ON ROW 21 WAS RIGHT: the reader's quote had cut a clause that says what a share shows. SIGNED: the
+      seat's proposal, that clause letter for letter. The chair's own words for row 21 in N-136 point 2 (a) are
+      WITHDRAWN BY NAME.
+    - (b) ITS STOP ON ONE TIP OF THE GUIDE: the tip tells of effects no control of the app reaches. RULED: CUT, its
+      parity pin re-aimed to its absence: SIGNED BY THE CHAIR. One sentence of what a link makes may stand in its
+      place, from the code the seat read and from nothing else.
+    - (c) The chair's reading of unit B's and the two sections' sentences is OWED and is made before the lane is named
+      again to the joiner.
+    - (d) BRIEFED: PLAIN LAST 3, by pointer: the Guide's sections left, then point 2's sentences. NAMED for its STATE,
+      not built: the curation panel's section labels that name the machinery.
+  - 4. THE NAME FORMS.
+    - (a) NAME FORMS BUILD 9 closed: `NAME FORMS BUILD 9 BUILT 5f012b43e038f6363fce26e59ede3de7f9743b79`. The
+      Norse-inspired row's ten moved reds are cured, the two of N-137 point 3 as ruled (`c8c60eb80`, `c2d94203a`). The
+      Latin-inspired row is not begun. ITS TWO QUESTIONS, RULED. (i) NO ONE IS MARKED UNFREE: no standing is added to
+      the maker, nothing is stored and no page says it; the last sentence of N-23 point 4 (h) is built so: THE
+      STANDING `servant` BEARS ONE NAME ALONE. (ii) THE AUTHORED NAMES: a name in its other gender is not an invented
+      name; FOR EVERY OTHER AUTHORED NAME RECALL MAY PROPOSE AND ONLY SEARCH ADMITS, by the builder's own search in
+      the same sitting, each listed with its ground; no second reader for this row (THE RELEASE BAR). (iii) THE BAR IS
+      READ ON WHAT A CARD'S NAME IS MADE OF: for this culture the family names and the third names; the forenames
+      stand at what the age held, the people's own small pool, and no shortfall.
+    - (b) NAME FORMS B 1 closed: `NAME FORMS B 1 BUILT 009a1e649d0da1a694aeead60fe642b228486e09`: THE CELTIC-INSPIRED
+      ROW. READ BY THE CHAIR from its account, its signed readings and its ten people a tier: IT STANDS. Over 1,080
+      births every other culture's are byte for byte the same and the 91 Celtic-inspired move, the same cards. Its
+      signed readings stand: the kindreds in the one register; the women of the tales kept and the others out; a
+      veiled card bears no lord's kindred; the given names in one convention. The women's pool stands six short of the
+      bar and is listed. RULED on its one question: A GIVEN NAME OF TWO WORDS IS READ WHOLE in a later mention, since
+      its first word alone is not that person's name; the one pinned case is re-aimed: SIGNED BY THE CHAIR. It holds
+      for every row on either lane.
+    - (c) BRIEFED: NAME FORMS BUILD 10 (`prompts/START-NAME-FORMS-BUILD-10.txt`) and NAME FORMS B 2
+      (`prompts/START-NAME-FORMS-B-2.txt`), each by pointer, each row in two pushes, the first of which moves no
+      birth, since the owner's line may fall inside their sittings.
+  - 5. THE JOIN. FIFTH JOIN 8 pushed merge 37: `FIFTH JOIN 8 MERGED f020d6ca497cda7b36e5c64bb0d389a252c05ecc` (the
+    rows' lane at `74c59770ab3a`; no conflict; the edge guard green; the chair's four green; the three gates as
+    before). ONE RED IS THAT LANE'S OWN: the mark of a curtailed service is lost on a house whose row the rungs
+    re-name, kin of the stopped mark's cure. NAMED TO NAMES ROWS BUILD 9, on its lane, red first, before its next
+    culture. Merge 38 runs.
+  - 6. THE FIRST SCREENS. FIRST SCREENS CURES 1 pushed its unit 3 (`37c7dcd846e998856f91800dfcde4b835a6631c5`): nine
+    presets' lines rewritten, each to what the preset sets; no value, threat or birth moves over 510 forges; a guard
+    holds each line to its preset's own values. THE NINE LINES READ BY THE CHAIR: THEY STAND, the owner's to strike.
+    Three presets' NAMES still promise a form of government: proposals at its close. FIRST SCREENS WORDS 1 holds its
+    base. N-136 point 2 (g) and that seat's start file's unit 4 are CORRECTED BY NAME: the inline card's sentence was
+    already cured on the last plain seat's lane, so that unit is the copy's hint alone (by message at 11:05 UTC). THE
+    LESSON, kept: before a place is given to a new lane, every running lane is searched for a cure already made, not
+    the join alone.
+  - 7. THE COUNT. NAMES PAIR 3 SEATED (11:16 UTC, at `261771aef5bcc3c9bb3b2edd8609343c4b7e51e8`). NAME FORMS BUILD 9
+    and NAME FORMS B 1 closed. EIGHT RUN; the two places free are point 4 (c)'s. One time label of the chair's is
+    corrected by name: its second message to the last plain seat bore 11:22 UTC where the clock read 11:20.

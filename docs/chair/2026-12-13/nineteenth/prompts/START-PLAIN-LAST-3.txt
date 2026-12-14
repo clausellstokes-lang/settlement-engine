@@ -1,0 +1,77 @@
+PLAIN LAST 3: the start file (a BUILDER of the nineteenth chair, the successor BY POINTER of PLAIN LAST 2: the Guide's
+sections its predecessor left, then the sentences of what a share shows, hides or copies in the chair's signed words;
+written 11:24 UTC on 2026-12-14)
+
+You are PLAIN LAST 3, a builder of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS `lane/plain-last-2026-12-14`, at the commit your seating message
+names: your predecessor's close. You are its one writer. Deepen a shallow checkout first. Push only by the explicit
+refspec `git push origin HEAD:refs/heads/lane/plain-last-2026-12-14`, never forced, never with --no-verify, only from
+the repository's root, and never an equal head. NO PULL REQUEST. NO MERGE IS YOURS.
+
+BY POINTER. `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-LAST-2.txt` on the record binds you word for word,
+with your number read for its, in these parts: BY POINTER (and so the paragraphs of START-PLAIN-LAST-1 it names); THE
+GUARD BINDS YOU, with the register's rows and the walker's two ceilings read as your predecessor's STATE gives them at
+its close (THE CEILINGS ONLY FALL; you add no row); its unit C; IN YOUR STATE; THE OWNER'S LINE; NO HELPERS. Its units
+A and B are BUILT. YOUR PREDECESSOR'S RESUME PLAN in `docs/chair/2026-12-13/nineteenth/plain-last/STATE.md` on your
+tree IS YOUR ORDER for the Guide: the sections it names as left, one by one. Read on the record first: N-136 point 2,
+N-137 points 1 (f) and 4 (c), N-138 and every newer entry that names the plain surface or your lane.
+
+THE CHAIR'S RULINGS (N-138).
+(a) THE GUIDE PROMISES NO CONTROL THE APP DOES NOT HOLD (N-136 point 2 (b)). A step whose control the app does not
+   hold is cut. A step that runs through a shut door is drawn only while that door is open, as your predecessor built
+   it for one step, or is cut. A sentence that tells of an effect no control of the app reaches is cut, and the parity
+   pin that holds it is re-aimed to its absence: signed by the chair for the Tip of the Power user section, and the
+   same ruling holds for each such sentence you find. List each, old beside new.
+(b) THE SENTENCES OF WHAT A SHARE SHOWS, HIDES OR COPIES: THE CHAIR'S SIGNED WORDS, one commit, after the Guide's
+   sections.
+   1. `src/components/PartyLinkView.jsx` near line 43: "This link is private; the town is not listed in the gallery
+      through it." becomes "This link is private; the settlement is not listed in the gallery through it." Its twin in
+      the look's sample registry follows letter for letter; a stored sample page that reddens is listed for the join's
+      one taking and not taken by you.
+   2. `src/components/gallery/UnlistedShareBar.jsx` near line 68: "Players who open this link do not see the houses
+      the town hides by default, such as criminal houses." becomes "Players who open this link do not see what the
+      settlement hides by default, such as criminal institutions." The sentences before it stand.
+   3. `src/components/ShareToGallery.jsx` near line 258: "Viewers see the refined prose" becomes "Visitors see the
+      narrated prose", the rest of that sentence letter for letter; and "The gallery shows the raw simulation."
+      becomes "The gallery shows the settlement as simulated.", the sentence after it letter for letter.
+   4. `src/components/ShareToGallery.jsx` near line 509: "An import copies the public dossier as the server sends it,
+      which still includes what you hide from visitors." becomes "An import copies the public dossier, which still
+      includes what you hide from visitors." THE WARNING STAYS WHOLE; the sentence after it stands letter for letter.
+   5. `src/components/gallery/ManageGallery.jsx` near line 45: "Live: the gallery page follows every save and every
+      advance." becomes "Live: the gallery page follows every save."
+   6. STAND, NOT YOURS TO CHANGE: the line "Update open pages live. Players with the link open see your changes within
+      a few seconds."; the copy's sentence `hidingIsNotProtection`; `src/components/gallery/MapShareEditor.jsx`, a
+      shut door's editor; the curation panel's sentence in `src/components/gallery/CurateMode.jsx`, which the veil's
+      lane changes: YOU DO NOT TOUCH THAT FILE.
+   Words alone: no red first. The pins that hold the old words are re-aimed to exactly the signed words and listed
+   under SIGNED BY THE SEAT; a registered line keeps its row, re-keyed, its count unchanged.
+(c) NAMED FOR YOUR STATE, NOT BUILT BY YOU: the curation panel's section labels that name the machinery ("Engine
+   housekeeping" and the rows under it) live in a file the veil's lane holds. List them for the seat that follows the
+   veil's joining.
+
+YOUR ORDER, each unit pushed alone with one line to the chair; OLD-NEW.md kept current at every push, old beside new,
+in plain words.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: `npm ci`; the three push gates; your checkout read letter
+   for letter against your seating message; one line saying you hold it. The lane's tip is the base and its reds are
+   those your predecessor's STATE lists (N-96 (d)). Do not end your turn there.
+
+2. THE GUIDE'S SECTIONS LEFT, each whole, each pushed alone, in the RESUME PLAN's order, under (a). As each Guide line
+   the guard registered is rewritten, its row leaves and the ceilings fall by the same.
+
+3. RULING (b), one commit, pushed.
+
+4. THE CLOSE: unit 7 of START-PLAIN-LAST-1.
+
+BESIDE YOU, none of it yours: the builder of the first screens' words (`lane/first-screens-words-2026-12-14`: the
+custom content tile's mark, the line of a link that opens nothing, the note in the empty Library, the copy's hint
+under "Polish with AI" and the Gallery's word for the smallest size are its, not yours); the builder of the first
+screens' cures (the sheet, the presets' words, the card of next steps); the cures' builder; the joiner; the builder of
+the houses' names; the pairing's builder; the two builders of the name forms; the veil's seat. You write to none and
+message none but the chair.
+
+NO HELPERS: you start no agent inside your session. End each message with one line, `context, by my estimate:
+<figure>`. Every time you write comes from `date -u`. YOUR LINE: 300,000 by your own estimate OR 600,000 by the
+harness's count as the chair tells it to you, whichever comes first. YOUR CLOSE LINE: `PLAIN LAST 3 BUILT <sha>` or
+`PLAIN LAST 3 STOP <where>`.
