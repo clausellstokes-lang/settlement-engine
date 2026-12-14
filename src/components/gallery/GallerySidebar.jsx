@@ -4,7 +4,7 @@ import { TIER_LABELS } from '../new/design.js';
 import Button from '../primitives/Button.jsx';
 import { FS, INK, sans } from '../theme.js';
 import {
-  activeFilterCount,
+  activeFilterCount, galleryFilterWithheld,
   CULTURE_LABELS,
   CULTURE_OPTIONS,
   human,
@@ -96,7 +96,7 @@ function FilterBody({ filters, onToggleArray, onToggleBool, isSignedIn }) {
       <SidebarSection title="Surface">
         <div style={{ display: 'grid', gap: 8 }}>
           <ToggleRow checked={filters.importable} label="Importable" onChange={value => onToggleBool('importable', value)} />
-          <ToggleRow checked={filters.hasDeity} label="Has patron deity" onChange={value => onToggleBool('hasDeity', value)} />
+          {!galleryFilterWithheld('hasDeity') && <ToggleRow checked={filters.hasDeity} label="Has patron deity" onChange={value => onToggleBool('hasDeity', value)} />}
           <ToggleRow checked={filters.hasImage} label="Has image" onChange={value => onToggleBool('hasImage', value)} />
           <ToggleRow checked={filters.hasComments} label="Has comments" onChange={value => onToggleBool('hasComments', value)} />
           <ToggleRow checked={filters.curatedOnly} label="Curated only" onChange={value => onToggleBool('curatedOnly', value)} />

@@ -1422,9 +1422,88 @@ COMMON POINT 15: the line is a promise (what an export holds), one of the five k
 FOR THE JOINER: `src/pdf/variants.js`; `tests/helpers/doorSites/works.js`.
 `tests/ui/safetyReaderBytes.test.jsx` pins no export picker (its surfaces are a town's reader pages): not touched.
 
+## UNIT R: DOORS 26's RESUME PLAN UNDER THE RELEASE BAR (N-77 points 1 and 2)
+
+Each step by the bar's four kinds: (a) nothing withheld reaches a reader; (b) nothing on a first screen or in an export
+is false or broken; (c) a town reads coherent; (d) the joined tree's gates and the owner's checklist. A step that serves
+none is NAMED in one line and NOT BUILT (the seating message). The plain surface's builder moves sentences of the
+Create page, the landing page, the dossier's pills and the sign-in on a lane of its own: no step below moves one.
+
+| step | its rows | THE BAR | so |
+|---|---|---|---|
+| 1 | (c) the Gallery half, U3, "Has patron deity" | (b): a control on the public Gallery that can match nothing | BUILT (below) |
+| 2 | (i) rows 14 and N2, the two cards that name the paid tier | (b): row 14 promises "the neighbour network" with a paid tier after a free account's third save; N2 is the same copy and helper | TO BUILD |
+| 3 | (j) row 5, what a search result and a link preview show | (b): the first thing a stranger reads; the default promises "a world that keeps running" | TO BUILD |
+| 4 | (g) U1, the About paragraph (where /about, /how-to and /compare land) | (b): a first screen that describes the Realm's variables and war layer unmarked | TO BUILD |
+| 4 | (d) U5, one mark moved to the end of a run in the Guide | none: the run is already marked; the move is of form | NAMED, NOT BUILT |
+| 4 | (h) row 4, the Guide's index line under "The living world" | none: the Guide is no first screen and the section it points to is marked | NAMED, NOT BUILT |
+| 5 | (e) row 7, the mark beside the band's step 4 | none: the band states no false thing (a step not reached), and its two browser measures go beyond the bar | NAMED, NOT BUILT |
+| 6 | (f) row 9, "advance the realm to apply" | none of the four by the letter: reached only in a campaign folder with confirmed channels and an applied event, no first screen | NAMED, NOT BUILT; the chair may rule it under (b) |
+| 7 | the pictures | none: the moved sentences go to the owner old beside new in words (N-96 point 1 (e)) | NAMED, NOT BUILT |
+
+## UNIT R STEP 1, (c) THE GALLERY HALF, U3: BUILT
+
+WHAT THE GALLERY KEEPS OF A FILTER'S STATE (DOORS 26 said it; read again here): the page's memory only
+(`useGalleryPageState.js`, `EMPTY_GALLERY_FILTERS`, `hasDeity` false at the start and on Clear); the address carries
+only a dossier's slug; the listing's query (`fetchPublicGallery` through `normalizeGalleryFilters`, `src/lib/gallery.js`)
+sends it to the server.
+
+THE GUARANTEE: WHILE THE REALM AND CUSTOM CONTENT ARE BOTH CLOSED THE GALLERY DOES NOT DRAW "Has patron deity", AND A
+FILTER THAT IS NOT DRAWN IS NOT APPLIED: a state naming it is not counted as an active filter (the count the sidebar's
+Clear and the list's "filtered" state read) and is not sent with the listing's query. Either door opened by the one
+helper: drawn, counted and sent as today.
+
+THE CURE: one question, `galleryFilterWithheld(key)` in `src/components/gallery/galleryUtils.js` (read whole), asked by
+the sidebar (`GallerySidebar.jsx`, read whole: the toggle is not drawn), by the count (`activeFilterCount`, same file:
+a withheld key is skipped) and by the query (`normalizeGalleryFilters`, `src/lib/gallery.js`, read whole: a withheld
+key is not sent). The imports stand at each file's end, or on an existing line, so no cited line moves. `src/lib`
+already reads `galleryUtils.js` (`galleryHubs.js`); `layerBoundaries` green. TABLE ROW: `tests/helpers/doorSites/works.js`,
+cure `withheld`.
+
+THE ARM: `tests/components/doorsCuresGalleryFilters.test.jsx` (new), four rows: both doors closed, the toggles drawn
+(the five others, exactly); both closed, a state naming the filter counted as none, no Clear offered for it alone
+(anchored on the sidebar's head), and the query sends only the other filter; custom content opened, and the Realm
+opened, each drawn, counted, Clear offered, and sent. RED FIRST (CONFIRMED): at the arm's commit 3e77a8089d, before
+the cure, 2 failed (the closed rows), 2 passed (the opened rows). AT THE TIP: 4 of 4.
+
+THE PLANTS (CONFIRMED), each put into the working tree, the arm run by name, taken out, the file equal by sha256:
+
+| plant | what | result | the file, as planted against and after |
+|---|---|---|---|
+| PLANT 36 | the toggle drawn while withheld | RED 1 of 4 | `GallerySidebar.jsx` edefa1b295f1a80f, equal |
+| PLANT 37 | a withheld filter counted | RED 1 of 4 | `galleryUtils.js` 2262c23b1af7fe30, equal |
+| PLANT 38 | a withheld filter sent with the query | RED 1 of 4 | `gallery.js` 5955d3eef4fa2212, equal |
+| PLANT 39 | withheld on the Realm alone | RED 1 of 4 | `galleryUtils.js` 2262c23b1af7fe30, equal |
+
+THE RUNS, by name: the arm; `doorSites.walker`; `underDevelopmentDoors`; `presumedThings.walker`;
+`negativeAssertionAnchor.walker`; `doorMounts.walker`; `presumptionClasses.walker`; `layerBoundaries`; and every test
+that reads `galleryUtils`, `GallerySidebar` or `lib/gallery.js` by search (103 files, among them `gallery`,
+`galleryFilterParity`, `gallerySidebarRestore`, `galleryFilterNames.census`, the gallery's security and privacy
+cases). 110 files, 1,053 passed, 6 skipped (skips the files carry themselves; none added by this seat), 5 failed before the re-aim:
+four are the base's (`playerFilesAtRest` (f), `composers.js` unlisted; `presumedThings.walker` ARM 1's two cases;
+`doorSites.walker`, still exactly DefenseTab.jsx and DefenseSecurity.jsx), and one was the pin re-aimed below, green
+after it (`gallery.test.js` 50 of 50 with the arm). eslint on the six changed files: clean.
+
+TEST RE-AIMED, SIGNED BY THE SEAT (N-96): `tests/lib/gallery.test.js`, the case "forwards the bounded-vocab + boolean
+facets ... to the RPC", pinned the deity facet sent with the doors closed. It now opens the Realm by the one helper
+for that case alone (a door double at the file's head, closed for every other case) and is otherwise unchanged; the
+closed state is held by the arm. Nothing skipped or weakened.
+
+FOR THE OWNER, the visible change (while the Realm and custom content are closed; either opened, the old returns):
+
+| where | old | new |
+|---|---|---|
+| the Gallery, Filters, Surface | toggles "Importable", "Has patron deity", "Has image", "Has comments", "Curated only", "Featured only" | the same without "Has patron deity" |
+
+FOR THE JOINER: `src/components/gallery/galleryUtils.js`; `src/components/gallery/GallerySidebar.jsx`;
+`src/lib/gallery.js`; `tests/lib/gallery.test.js`; `tests/helpers/doorSites/works.js`.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
 |---|---|---|---|
 | `tests/helpers/doorSites/works.js` | 16 rows | 17 rows | one row for `src/pdf/variants.js`, the file this unit's cure makes ask the registry |
 | `src/pdf/variants.js` (a choice of words) | (the line) | "The snapshot: state and the timeline." | the cheaper of two honest readings: the cut alone, no heading added |
+| `tests/helpers/doorSites/works.js` | 17 rows | 18 rows | one row for `src/components/gallery/galleryUtils.js`, the file unit R step 1's cure makes ask the registry |
+| `tests/lib/gallery.test.js` | the deity facet pinned as sent with the doors closed | that one case opens the Realm by the one helper | the ruled closed state (E-51 point 5 (d)) is held by the arm |
+| unit R's bar (a choice of reading) | DOORS 26's seven steps | steps 1 to 3 and (g) built; (d), (h), (e), (f) and the pictures named | COMMON point 16 (b): the cheaper honest reading of N-77 |

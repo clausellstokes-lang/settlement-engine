@@ -34,4 +34,5 @@ export const DOOR_SITES = Object.freeze([
   { file: 'src/copy/sectionHelp.js', doors: ['realm'], cure: 'withheld', what: "the Institutions help leaves the living world out, where its words are made (row 8, E-51 point 5 (b))" },
   { file: 'src/components/new/tabs/WarTab.jsx', doors: ['realm'], cure: 'marked', what: "the War teaser: the mark ends its paragraph and the launch pill is not drawn (U4, E-51 point 5 (a))" },
   { file: 'src/pdf/variants.js', doors: ['realm'], cure: 'withheld', what: "the export picker's Campaign State line leaves out the living world, the war front and the pantheon, where its words are made (X6, N-52 point 4 (c))" },
+  { file: 'src/components/gallery/galleryUtils.js', doors: ['realm', 'custom-content'], cure: 'withheld', what: "the Gallery's filter Has patron deity (the Realm and custom content), neither drawn, counted nor sent with the query (U3, E-51 point 5 (d))" },
 ]);
