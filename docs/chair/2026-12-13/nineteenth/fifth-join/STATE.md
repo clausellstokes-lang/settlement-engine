@@ -113,9 +113,11 @@ ahead, 31 files, 3 shared and differing; 35: 7 ahead, 22 files, 2 shared and dif
    conflicts as the chair ruled. Merge 34, the rows' lane at `fc133b689f1a`.
 3. NEXT, IN THIS ORDER, each at the sha named on the record and never at the lane's tip (N-125 point 5, N-126 point 2
    (d)): merge 35, `lane/people-voices-2-2026-12-14`
-   at `1205771217d9b00b424c6cf6d9267f1c6f5795a9` (it meets merge 34: the callers' scan is red by `rumorWords.js` alone until it is in); merge 36,
-   `lane/join-cures-5-2026-12-14` at `f07326204ed8696c0c93de6c472f1c8f9b5856a0` (JOIN CURES 7's close; its STATE's part FOR
-   THE JOINER, JOIN CURES 7). Each is measured by `git merge-tree` before it is begun.
+   at `344a6acd544c3a0737479943f5637ddd32614443` (PEOPLE VOICES 6's close, by the chair's message of 09:10 UTC, NOT
+   `1205771217d9`: measure it again first; a conflict in a generated file is made again by its generator, the person
+   lines' converter, `scripts/gen-rumor-lines.mjs`, then `scripts/stable-pick-ids-door.mjs --write`, never by hand) (it meets merge 34: the callers' scan is red by `rumorWords.js` alone until it is in); merge 36,
+   `lane/join-cures-5-2026-12-14` at `1eab5248f7d0ffe130787ddfd777a4c1c8f190b5` (JOIN CURES 8's close, by the chair's
+   message of 09:10 UTC, NOT `f07326204ed8`; after it `presumedThings.walker` should be whole: say so with its count). Each is measured by `git merge-tree` before it is begun.
    NOT NAMED until the chair says so: the pairing's and the join's cures' lanes at their closes; the frame's lane only by an entry that says the owner gave his word (its account FOR
    THE JOINER omits `src/components/organic/dossierRail.css` and `e2e/frame-ribbon-shut.spec.js` and one owed minting
    of the sample pages, N-121 point 4); the veil's lanes; the name forms' lane (N-117 point 3 (b) and N-119 point 5 hold
