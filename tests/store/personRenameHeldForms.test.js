@@ -31,7 +31,7 @@ beforeAll(async () => {
   born.hamlet139 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-139', customContent: {} });
   born.hamlet118 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-118', customContent: {} });
   born.hamlet8 = generateSettlementPipeline(birthConfig({ settType: 'hamlet' }), null, { seed: 'dp-hamlet-8', customContent: {} });
-  born.village99 = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-village-99', customContent: {} });
+  born.village99 = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-village-99', customContent: {} }); // RE-AIMED 2026-12-14 by NAME FORMS D 2: the South-Asian-inspired row names the same card anew, by id (npc_healer_divine_1st_level; was Tukaram Kapoor)
 }, 120_000);
 
 /** @param {any} v */ const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -91,15 +91,15 @@ describe('K12-S2: the shield knows another name by every form the generator prin
     await renameAsTheLineWhereRefused(useStore, idx(live(), 'Fang Sun'), NEW);
     expect(keyedTo(live(), farmer.id), 'every goal keyed to the dairy farmer').toEqual(farmersGoals);
   });
-  it('V dp-village-99: a power the DM named "The Tukaram Kapoor Company", then Tukaram Kapoor renamed: the power\'s name moves in NO form', async () => {
+  it('V dp-village-99: a power the DM named "The Dev son of Prithvi Company", then Dev son of Prithvi renamed: the power\'s name moves in NO form', async () => {
     open(born.village99);
     const fi = live().powerStructure.factions.findIndex((/** @type {any} */ f) => f.faction === 'Elder Council');
-    expect(fi >= 0 && idx(live(), 'Tukaram Kapoor') >= 0, 'the premise: the Elder Council and Tukaram Kapoor').toBe(true);
-    await S().renameFaction(fi, 'The Tukaram Kapoor Company');
-    expect(strings(live()).some((t) => t.includes('the Tukaram Kapoor Company')), 'the premise: a sentence prints the power\'s article form').toBe(true);
-    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Tukaram Kapoor'), NEW);
+    expect(fi >= 0 && idx(live(), 'Dev son of Prithvi') >= 0, 'the premise: the Elder Council and Dev son of Prithvi').toBe(true);
+    await S().renameFaction(fi, 'The Dev son of Prithvi Company');
+    expect(strings(live()).some((t) => t.includes('the Dev son of Prithvi Company')), 'the premise: a sentence prints the power\'s article form').toBe(true);
+    await renameAsTheLineWhereRefused(useStore, idx(live(), 'Dev son of Prithvi'), NEW);
     const after = live();
-    expect(after.powerStructure.factions[fi].faction).toBe('The Tukaram Kapoor Company');
+    expect(after.powerStructure.factions[fi].faction).toBe('The Dev son of Prithvi Company');
     expect(strings(after).filter((t) => t.includes(`${NEW} Company`)), 'the power\'s name, in any form').toEqual([]);
   });
   it('C dp-hamlet-8: a person renamed "Petrov" (another man\'s later mention), then renamed again: Vasili Petrov\'s later mention never moves', async () => {
@@ -117,7 +117,7 @@ describe('K12-S4 (row 8): a rename to a name another stored entity holds runs no
   for (const what of ['house', 'power', 'power\'s article form', 'town']) {
     it(`V dp-village-99: a person renamed to the ${what}'s name, and back`, async () => {
       open(born.village99);
-      const pre = live(); const who = 'Tukaram Kapoor'; const i = idx(pre, who);
+      const pre = live(); const who = 'Dev son of Prithvi'; const i = idx(pre, who);
       const target = what === 'house' ? pre.institutions[0].name : what === 'power' ? pre.powerStructure.factions[0].faction : what === 'town' ? pre.name : `The ${pre.powerStructure.factions[0].faction.replace(/^The\s+/, '')}`;
       expect(strings(pre).filter((t) => t !== who && t.includes(who)).length, 'the premise: sentences name the person').toBeGreaterThan(0);
       await renameAsTheLineWhereRefused(useStore, i, target);

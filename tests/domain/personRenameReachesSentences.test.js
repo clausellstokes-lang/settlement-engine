@@ -72,11 +72,28 @@ function savedBeforeNorseM98(t) {
   });
   return t;
 }
+/**
+ * K12's V dp-village-99 AS SAVED BEFORE THE SOUTH-ASIAN-INSPIRED ROW (2026-12-14, NAME FORMS D 2, in the form N-137 point 3 (a)
+ * signed for `savedBeforeNorseM98` above: the record's source moves, the assertion is unchanged). The row draws no whole name
+ * twice in a town, so the militia captain and the boat-headman no longer share a base and no bracket stands; a town saved before
+ * the row (the birth at aea99e6b2) holds the two cards' names and the healer's keyed goal below (the same ids and intent). NO
+ * BORN CARRIER of the case exists on the tree: no plan-V village of 0 to 199 holds two people of one base with a goal keyed by id
+ * to one of them that names the bare base.
+ * @param {any} t @returns {any}
+ */
+function savedBeforeSouthAsianV99(t) {
+  const named = { npc_citizen_militia: 'Pradeep Kapur (the militia captain)', npc_fisher_s_landing: 'Pradeep Kapur (the boat-headman)' };
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
+  const healer = t.npcs.find((/** @type {any} */ c) => c.id === 'npc_healer_divine_1st_level');
+  healer.goal.long = 'Clear the debt to Pradeep Kapur without anyone ever learning there was one.';
+  return t;
+}
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.V = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} });
   born.C = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
   born.V99 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} }); // the bare base (the chair's BUILD, 03:09)
+  born.V99S = savedBeforeSouthAsianV99(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} })); // K12's measured case, as saved before the South-Asian-inspired row
   born.V98 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-98', customContent: {} }); // K12-S1 (READER 124d's stopper)
   born.T5200 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-5200', customContent: {} }); // K12-S3 (READER 124d's F2). RE-AIMED 2026-12-14 by NAME FORMS BUILD 7 (N-57 point 4 (a) (3)): the name forms left no dp-thorp of 0 to 999 holding the shape; dp-thorp-5200 holds it under the forms as built (dp-thorp-1163 does too, in a culture whose row is not yet built, so it is passed over)
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS BUILD 9): under the Norse-inspired row (N-132 point 1) dp-thorp-87 prints no
@@ -329,7 +346,7 @@ describe('K12: THE BARE BASE IN A KEYED GOAL (the chair\'s ruling of 03:09 UTC o
     expect(getOriginalValue(rec.npcs[2], 'goal.long')).toBe(`Clear the debt to ${NEW} without anyone ever learning there was one.`);
   });
   it('V dp-village-99 (the measured case): the militia captain\'s keyed goal moves; the boat-headman\'s keyed goals do not; back byte for byte', () => {
-    const s = born.V99; const who = 'Pradeep Kapur (the militia captain)';
+    const s = born.V99S; const who = 'Pradeep Kapur (the militia captain)'; // as saved before the South-Asian-inspired row (NAME FORMS D 2)
     const person = s.npcs.find((/** @type {any} */ n) => n.name === who);
     expect(person && s.npcs.some((/** @type {any} */ n) => n.name === 'Pradeep Kapur (the boat-headman)'), 'the premise: two people of one base').toBeTruthy();
     /** @param {any} r @param {(id: string) => boolean} pick */
@@ -413,7 +430,10 @@ describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old 
         }
       }
     }
-    expect(renames, 'the premise: the reader\'s 36 renames').toBe(36);
+    // RE-PINNED 2026-12-14 by NAME FORMS D 2 (N-96 (a)): the South-Asian-inspired row names dp-village-99's two Pradeep Kapurs anew
+    // with no bracket, so both join the class: "Gopal from Padmaagam" (the boat-headman) and "Mohan son of Ravi" (the militia
+    // captain), four shapes each (was 36)
+    expect(renames, 'the premise: the reader\'s 44 renames').toBe(44);
     expect(faults).toEqual([]);
   });
   it('THE CLASS on a BRACKETED old name with a keyed goal (the bare base, the stripped possessive, the full name in one text): each shape written once, and back byte for byte', () => {
