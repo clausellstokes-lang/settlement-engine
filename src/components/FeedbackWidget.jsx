@@ -85,7 +85,7 @@ export default function FeedbackWidget({ visible = true }) {
     setSending(true);
     setError(null);
     try {
-      // RULED-9 FW3: the thank-you follows only a write that did not fail. With no
+      // RULED-9 FW3: the sent line follows only a write that did not fail. With no
       // server set up there is no write, so the panel says the note was not sent.
       if (!isConfigured || !supabase) throw new Error('');
       const { error: insErr } = await supabase.from('support_messages').insert({
@@ -160,16 +160,12 @@ export default function FeedbackWidget({ visible = true }) {
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: SP.sm, padding: SP.md }}>
           <Check size={28} color={swatch.success} />
           <div style={{ fontSize: FS.sm, color: BODY, textAlign: 'center', lineHeight: 1.5 }}>
-            Thank you. Your note was sent.
+            Your note was sent.
           </div>
           <Button variant="secondary" size="sm" onClick={reset}>Send another</Button>
         </div>
       ) : (
         <>
-          <p style={{ fontSize: FS.sm, color: BODY, margin: 0, lineHeight: 1.5 }}>
-            Tell us what you found, or ask a question.
-          </p>
-
           {error && (
             <div role="alert" style={{ padding: `${SP.sm}px ${SP.md}px`, background: swatch['#FAF8F4'], borderLeft: `3px solid ${swatch.danger}`, fontSize: FS.sm, color: swatch.danger }}>
               {error}

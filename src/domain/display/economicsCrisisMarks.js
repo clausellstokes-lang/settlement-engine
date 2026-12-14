@@ -242,7 +242,7 @@ export function incomeDescShown(town, src, ordinaryOf = null) {
   // live in the generator, which this layer does not import, `tests/build/domainGeneratorsBoundary.test.js`)
   // LEFT-CHAIN L7: the caller is told whether the share's working houses stand idle beside a mine at work (`forgeIdleHere`)
   const ordinary = mark === null && ordinaryOf ? ordinaryOf(src?.desc, town, { forgeIdle: forgeIdleHere(town, src) }) : null;
-  return markedDescription(mark, ordinary ?? src?.desc);
+  return churchLineShown(markedDescription(mark, ordinary ?? src?.desc), /** @type {never} */ (town)); // SOUTH ASIAN BUILD 1, U1: the culture's words
 }
 
 /** The metal share's title (`crisisDependence.js :: INCOME_TRADE_HOUSES`). */
@@ -406,7 +406,7 @@ function outputNamesService(output, row) {
   return name.length >= 6 && ` ${folded(output)} `.includes(` ${name} `);
 }
 import { chainOutputsShown } from './tradeListDisplay.js';
-import { chainYieldRefused } from '../chainYield.js';
+import { chainYieldRefused } from '../chainYield.js'; import { churchLineShown } from './churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 
 /** The empty export column's line of ordinary times. VETOABLE. */
 export const NO_EXPORTS_LINE = 'No significant exports.';

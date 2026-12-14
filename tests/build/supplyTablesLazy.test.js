@@ -22,10 +22,11 @@
 
 import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { EAGER_FIRST_PAINT_MODULES } from '../../vite.config.js';
 
-const ROOT = process.cwd();
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const distDir = resolve(ROOT, 'dist');
 const assetsDir = join(distDir, 'assets');
 const distExists = existsSync(distDir) && existsSync(assetsDir);
@@ -38,6 +39,18 @@ const READERS = [
   'src/domain/supply/supplyLaws.js',
   'src/domain/supply/supplyTownInputs.js',
 ];
+// SIGNED BY THE NINETEENTH CHAIR, 2026-12-14 (N-115 point 4 (c); FIRST PAINT 1, unit 4). Two readers and the two tables
+// they read reach the first page: the region's readers (deriveRegionalState.js, tradeLinks.js) and a generator read
+// domain/supply/listEntryGoods.js, whose helpers read supplyLaws.js and the goods' table at once, and supplyLaws.js reads
+// supplyAccount.js. No cut without making a path wait. The rise: about 64,600 B raw (14,700 gzip, 11,800 Brotli) on the
+// eager `data` chunk and about 2,500 B on engine-core, LISTED FOR THE JOIN'S ONE SIGNING
+// (docs/chair/2026-12-13/nineteenth/first-paint/STATE.md). These four alone; a third reader on the first page still reddens.
+const ADMITTED = new Set([
+  'src/domain/supply/supplyLaws.js',
+  'src/domain/supply/supplyAccount.js',
+  'src/data/supplyGoods.js',
+  'src/data/supplyRecipes.js',
+]);
 // An eager table: the anchor that proves the derivation is live and reads src/data.
 const EAGER_ANCHOR = 'src/data/constants.js';
 
@@ -87,11 +100,11 @@ describe('JOIN CURES 1 unit 1: the supply tables stay off the first page (source
   });
 
   it('the build\'s own eager graph holds neither supply table', () => {
-    expect(TABLES.filter((t) => eagerRel.has(t)), 'supply tables the build files into the first-paint `data` chunk').toEqual([]);
+    expect(TABLES.filter((t) => eagerRel.has(t) && !ADMITTED.has(t)), 'supply tables the build files into the first-paint `data` chunk').toEqual([]);
   });
 
   it('the build\'s own eager graph holds none of the four supply readers', () => {
-    expect(READERS.filter((r) => eagerRel.has(r)), 'supply readers in the eager graph (an eager reader drags its tables into `data`)').toEqual([]);
+    expect(READERS.filter((r) => eagerRel.has(r) && !ADMITTED.has(r)), 'supply readers in the eager graph (an eager reader drags its tables into `data`)').toEqual([]);
   });
 
   it('each fingerprint is minted in exactly its own table', () => {
@@ -108,6 +121,7 @@ describe.runIf(distExists)('JOIN CURES 1 unit 1: the supply tables stay off the 
     expect(closure.length, 'the entry closure is empty: the walk is broken').toBeGreaterThan(1);
     const leaked = [];
     for (const [table, fp] of Object.entries(FINGERPRINTS)) {
+      if (ADMITTED.has(table)) continue;
       for (const f of closure) if (readFileSync(join(assetsDir, f), 'utf-8').includes(fp)) leaked.push(`${table} in ${f}`);
     }
     expect(leaked, 'supply tables in a first-paint chunk').toEqual([]);

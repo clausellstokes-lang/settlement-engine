@@ -36,7 +36,8 @@ import { CAST_REASONS, STAND_IN_ROLE, STAND_IN_ROLE_FALLBACK, effectiveCastOf, r
 import { resolveDeclared, resolveSibling, lineText } from '../facts/drawDeclared.js'; // S-E-3-a: resolveSibling, the print-only gate
 import { factsOf } from '../facts/factsOf.js';
 import { firstRankMembershipOf, powerOrderOf } from '../people/membership.js';
-import { institutionHouseLabel } from '../display/institutionDisplayName.js';
+// NAMES BUILD 2, unit 2 (CN-4): a house a hook names reads the door, handed the record the hooks are composed for.
+import { institutionHouseLabelShownIn } from '../display/institutionDisplayNameShown.js';
 import { pluralPowerName } from '../display/governanceAccount.js';
 import { powerSentenceName } from '../display/powerSentenceName.js';
 
@@ -65,13 +66,14 @@ const PLURAL_NOUNS = Object.freeze(new Set(['raids']));
  * (district)", "the Professional city watch"): the setting-neutral label (`institutionDisplayName`), without the
  * roster's count or district tag, and lower-led where the catalogue's sentence case would put a capital mid-
  * sentence. A name with a capital past its first letter (a DM's own "Stormwatch Keep") keeps its case.
- * @param {string} name @returns {string}
+ * @param {string} name @param {unknown} [record] the record the hooks are composed for (the door's culture); none: the label
+ * @returns {string}
  */
-export function houseInProse(name) {
+export function houseInProse(name, record) {
   // ROUND THREE, ruling (a): the house's label first (the one display leaf: no count range, household
   // range or floor, gate or condition; "(50-100+)" was missed by this function's own pattern), then the
   // district tag a sentence does not speak.
-  const label = institutionHouseLabel(name).replace(/\s*\(district\)\s*$/i, '').trim();
+  const label = institutionHouseLabelShownIn(name, /** @type {never} */ (record)).replace(/\s*\(district\)\s*$/i, '').trim();
   return /^[A-Z][^A-Z]*$/.test(label) ? label[0].toLowerCase() + label.slice(1) : label;
 }
 
@@ -141,7 +143,7 @@ function holderWords(s, row) {
     return house ? `${row.name} of ${powerSentenceName(house)}` : row.name;
   }
   // ROUND THREE item 4 (the chair's ruling): a hook names a house through houseInProse, never raw.
-  return row.kind === 'institution' ? `the ${houseInProse(row.name)}` : row.name;
+  return row.kind === 'institution' ? `the ${houseInProse(row.name, s)}` : row.name;
 }
 
 /**
@@ -149,11 +151,11 @@ function holderWords(s, row) {
  * LINE_ROLE_CLAUSE verb is singular, so a house whose label is a plural ("Houses of worship", "Inns and taverns") holds
  * no clause: the cast hook is not written for it (the lever hook is unchanged). The head is the label before " of ", and a
  * pair joined by "and" is plural; the head word's plural is the powers' own reader (`pluralPowerName`). No draw.
- * @param {CastRow} row @returns {boolean}
+ * @param {CastRow} row @param {HookSettlement} s the record the hooks are composed for @returns {boolean}
  */
-function pluralHouseHolder(row) {
+function pluralHouseHolder(row, s) {
   if (row.kind !== 'institution') return false;
-  const head = houseInProse(row.name).split(/\s+of\s+/i)[0];
+  const head = houseInProse(row.name, s).split(/\s+of\s+/i)[0];
   return /\sand\s/i.test(head) || pluralPowerName(head);
 }
 
@@ -219,12 +221,13 @@ function castSentenceOf(noun, clauseOf, words, holder) {
 /**
  * The lever hook's sentence for a noun. PROPOSAL L1 (with a loser) and L2 (none loses).
  * @param {string} noun @param {string} house @param {string} holder @param {import('./crisisCast.js').CastStake | null} loser
+ * @param {HookSettlement} s the record the hooks are composed for
  */
-function leverSentence(noun, house, holder, loser) {
+function leverSentence(noun, house, holder, loser, s) {
   const run = holder ? `, run by ${holder}` : '';
   // SW-6 CRISIS-SURFACES (W4 rows 266, 267; B3): the verb agrees with a plural noun, and the house reads as prose.
   const [turns, goes] = PLURAL_NOUNS.has(noun) ? ['turn', 'go'] : ['turns', 'goes'];
-  const place = houseInProse(house);
+  const place = houseInProse(house, s);
   // W7 HOOKS (rows 263, 271): what the crisis turns on and who loses, in plain words; "the players can push
   // on" was machinery (the DM decides what the players push on).
   return loser
@@ -286,14 +289,14 @@ export function crisisHooksOf(settlement, entry, facts = settlementHookFacts(set
       facts: () => factsOf(settlement), poolId: `LINE_ROLE_CLAUSE.${holder.role}`, surface: 'crisis',
     }).line)
     : null;
-  if (holder && clauseOf && str(holder.reason) && !pluralHouseHolder(holder)) {
+  if (holder && clauseOf && str(holder.reason) && !pluralHouseHolder(holder, s)) {
     const text = speakTrue((n) => castSentenceOf(n, clauseOf, holderWords(s, holder), holder), noun, facts);
     if (text) out.push({ text, bound: 'cast', link: linkOf(holder) });
   }
 
   const { lever, loser } = leverAndLoserOf(cast);
   if (lever) {
-    const text = speakTrue((n) => leverSentence(n, lever.institution, str(lever.holderName), loser), noun, facts);
+    const text = speakTrue((n) => leverSentence(n, lever.institution, str(lever.holderName), loser, s), noun, facts);
     if (text) {
       out.push({ text, bound: 'lever', link: loser ? { kind: 'faction', id: loser.factionId, label: loser.factionId } : null });
     }

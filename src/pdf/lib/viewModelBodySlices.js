@@ -22,7 +22,7 @@ import { isViabilityItem } from '../../domain/display/viabilityFilter.js';
 import { entityIdFor } from '../../domain/dossier/entityLinks.js';
 import { customSupplyChainViewModel } from './customSupplyChains.js';
 import { stressArray, foodCore, avgScore } from './viewModelPrimitives.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayName, institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): "Needs" through the door; the slice's `name` stays the display name, a join key
 import { resourceGapLines, exploitationGroupsShown, housesStillNeeded } from '../../domain/display/validationOnPage.js';
 import { crisisSummaryForSurface } from '../../domain/crisis/crisisSummaryVantage.js'; import { pickKeyOf } from '../../domain/display/pickKey.js';
 import { deriveProsperityPosture } from '../../domain/display/dossierViewModel.js'; import { outputInWords } from '../../domain/display/outputInWords.js';
@@ -356,7 +356,7 @@ export function resourcesSlice(active) {
           // under the tab's own word "Needs:" (the PDF and the journal both print this string), and the first two goods
           // the tab's card shows. Guard: tests/pdf/resourceChainsLikeTheTab.test.jsx.
           processing: which === 'unexploited'
-            ? (needsLine(housesStillNeeded(s, houses).map((n) => institutionDisplayName(n) || n)))
+            ? (needsLine(housesStillNeeded(s, houses).map((n) => institutionDisplayNameShownIn(n, s) || n)))
             : null,
           output: which === 'unexploited'
             ? ((item?.finalProducts || item?.outputs || []).slice(0, 2).join(', ') || null)

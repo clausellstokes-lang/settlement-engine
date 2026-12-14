@@ -193,9 +193,6 @@ export function RedeemBlock({ onNavigatePricing }) {
         background: TINT_VIOLET, padding: SP.lg,
         display: 'flex', flexDirection: 'column', gap: SP.sm,
       }}>
-        <span style={{ fontSize: proseFontSize(FS.xs, mobile), color: SECOND, lineHeight: 1.5 }}>
-          {t('account.redeemHint')}
-        </span>
         <form onSubmit={apply} style={{ display: 'flex', gap: SP.sm, flexWrap: 'wrap', alignItems: 'center' }}>
           <input
             aria-label={t('account.redeemLabel')}

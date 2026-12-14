@@ -366,5 +366,12 @@ export async function runRemoteRegenSection({ section, settlement, config, locks
   if (!reply.parts || typeof reply.parts !== 'object' || Array.isArray(reply.parts)) {
     throw engineRemoteError('engine_reply_invalid', 'The engine service answered without the regenerated section.');
   }
+  // THE PARTS MUST CARRY THE SECTION ASKED FOR, in its own shape (ENGINE-CURE 3 part 4, the chair's ruling on
+  // T-3): the roster as an array for 'npcs', the history as an object for 'history'. A reply without it is a
+  // reply that cannot be read; before this check the re-roll's lane WROTE it (history saved as undefined).
+  const carried = section === 'npcs' ? reply.parts.npcs : reply.parts.history;
+  if (section === 'npcs' ? !Array.isArray(carried) : (!carried || typeof carried !== 'object' || Array.isArray(carried))) {
+    throw engineRemoteError('engine_reply_invalid', 'The engine service answered without the section it was asked for.');
+  }
   return /** @type {Record<string, unknown>} */ (reply.parts);
 }

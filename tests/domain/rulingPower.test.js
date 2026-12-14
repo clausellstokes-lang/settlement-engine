@@ -165,7 +165,9 @@ describe('transferRulingPower', () => {
     expect(seat.isGoverning).toBe(true);
     // The authoritative power ascends behind the seat.
     const garrison = ps.factions.find(f => f.faction === 'The Garrison');
-    expect(garrison.power).toBe(36);
+    // ENGINE-CURE 21: the +6 (30 to 36) is the transfer's figure, and the roster is then taken to a hundred by the largest
+    // remainder: 36 of the roster's 144 is 25.
+    expect(garrison.power).toBe(25);
     expect(garrison.modifiers).toContain('ascendant');
     // Old-label relationships re-keyed; the new edges exist.
     expect(ps.factionRelationships.some(r => r.pair.includes('Town Council'))).toBe(false);
@@ -182,7 +184,9 @@ describe('transferRulingPower', () => {
       f.faction === 'The Garrison' ? { ...f, power: 97 } : f);
     const { settlement } = transferRulingPower(s, 'The Garrison', { cause: 'coup' });
     const garrison = settlement.powerStructure.factions.find(f => f.faction === 'The Garrison');
-    expect(garrison.power).toBe(100);
+    // ENGINE-CURE 21: clamped to 100 (not 103), then the roster (24, 100, 26, 18, 40) taken to a hundred: 100 of 208 is 48
+    // (103 would read 49), so the clamp still shows.
+    expect(garrison.power).toBe(48);
     expect(garrison.modifiers).toContain('ascendant');
   });
 

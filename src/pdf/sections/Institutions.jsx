@@ -9,7 +9,7 @@
  * Institutions keeps each chapter focused — Services is the player-facing
  * "what can I buy" page, Institutions is the DM-facing "who's in charge" page.
  */
-import CardVoice from '../primitives/CardVoice.jsx';
+import CardVoice from '../primitives/CardVoice.jsx'; import { churchTagsShown, houseNameShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { institutionCardId } from '../../domain/voices/cardIds.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
@@ -75,7 +75,7 @@ export function Institutions({ settlement, narrativeMode, vm, voices = null }) {
       />
 
       <ChapterHeadline tone="gold">
-        {servicesHeadline(s)}
+        {servicesHeadline(s, settlement)}
       </ChapterHeadline>
       {ordinaryLine && (
         <Text style={{ ...type.italic, color: palette.second, fontSize: pt['8.5'], marginBottom: space.xs }}>{ordinaryLine}</Text>
@@ -229,7 +229,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
         <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
           <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'] }}>
             {/* ROUND THREE, ruling (a): the card's title is the house's label, the one display leaf. */}
-            {institutionHouseLabel(inst)}
+            {houseNameShownIn(raw || inst, town) /* NAMES BUILD 6 (CN-4): the door reads the record's own house, the stored name */}
           </Text>
           {isCustom && (
             <Text style={{ color: palette.gold, fontSize: pt['9'], marginLeft: 3 }}>*</Text>
@@ -241,7 +241,7 @@ function InstitutionCard({ inst, idx, entityIndex, services = [], backs = [], to
       {/* Tags */}
       {inst.tags?.length > 0 && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: 2 }}>
-          {inst.tags.slice(0, 4).map((t, i) => (
+          {churchTagsShown(inst.tags, town).slice(0, 4).map((t, i) => ( /* SOUTH ASIAN BUILD 1, U1: the bare tag "church" by the culture */
             <Tag key={`tg-${idx}-${i}`} tone="muted">{label(t) || humanize(String(t))}</Tag>
           ))}
         </View>

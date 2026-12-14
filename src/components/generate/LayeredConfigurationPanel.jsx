@@ -61,9 +61,9 @@ import { SP } from '../theme.js';
 // the bare "Optional" — a paying GM scanning the panel needs to see that this is
 // the expert depth, not fine print (P1 progressive-disclosure-WITH-scent).
 const DEEP_SECTIONS = [
-  { id: 'institutions', label: 'Institutions', hint: 'Force or exclude specific institutions as hard constraints.', collapsedHint: 'Force or forbid', Panel: InstitutionalGrid },
-  { id: 'services', label: 'Available Services', hint: 'Guarantee or forbid a service. Force one in, and the simulator adds whatever institution it takes to provide it.', collapsedHint: 'Guarantee or forbid', Panel: ServicesTogglePanel },
-  { id: 'trade', label: 'Trade Dynamics', hint: 'Control which goods leave and which arrive. This feeds supply chains and trade between settlements.', collapsedHint: 'Exports & imports', Panel: TradeDynamicsPanel },
+  { id: 'institutions', label: 'Institutions', collapsedHint: 'Force or forbid', Panel: InstitutionalGrid },
+  { id: 'services', label: 'Available Services', hint: 'A forced service brings its institution.', collapsedHint: 'Guarantee or forbid', Panel: ServicesTogglePanel },
+  { id: 'trade', label: 'Trade Dynamics', hint: 'Goods that leave and goods that arrive.', collapsedHint: 'Exports & imports', Panel: TradeDynamicsPanel },
 ];
 
 /**
@@ -90,7 +90,7 @@ function DeepSection({ id, label, hint, collapsedHint, Panel, open, onOpenChange
         title={label} hint={collapsedHint} onFirstOpen={onFirstOpen} sheet
         open={open} onOpenChange={onOpenChange} actions={query ? matchWords(count) : null}
       >
-        <p className="sg-help-line">{hint}</p>
+        {hint && <p className="sg-help-line">{hint}</p>}
         <FoldState.Provider value={memory}><Panel query={query} /></FoldState.Provider>
       </Disclosure>
     </div>
@@ -313,8 +313,8 @@ export default function LayeredConfigurationPanel({ mode = 'advanced', showPlace
       {advanced && mobile && (
         <div style={{ marginTop: SP.md }} data-testid="deep-constraints-mobile-gate">
           <DesktopOnlyGate
-            title="Hard constraints are best set on desktop"
-            message="Forcing or forbidding specific institutions, services, and trade goods needs the full constraint console, which has room to work on a larger screen. On your phone you can pick a character, set the foundations, and generate a draft. The simulator rolls these constraints from working defaults until you refine them on desktop."
+            title="Open on a wider screen to force or forbid."
+            message={null}
           />
         </div>
       )}

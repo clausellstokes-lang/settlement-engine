@@ -192,7 +192,7 @@ export function Overview({ settlement, narrativeMode, vm, stateProse, historyPri
           )}
           {o.foodBalance && (o.foodBalance.production != null || o.foodBalance.deficit != null) && (
             <View style={{ marginBottom: 6 }}>
-              <FoodBalanceBar fb={settlement ? foodBlockShown(settlement, o.foodBalance) : o.foodBalance} />{/* TAIL-EXPORTS-PDF batch 1 (ruling E1): the tab's food row (foodCarrier.js), as the Economics chapter's block */}
+              <FoodBalanceBar fb={settlement ? foodBlockShown(settlement, o.foodBalance) : o.foodBalance} settlement={settlement} />{/* TAIL-EXPORTS-PDF batch 1 (ruling E1): the tab's food row (foodCarrier.js), as the Economics chapter's block */}
             </View>
           )}
           {o.viabilityVerdict && (
@@ -512,7 +512,7 @@ function verdictTone(v) {
   return 'muted';
 }
 
-function FoodBalanceBar({ fb }) {
+function FoodBalanceBar({ fb, settlement = null }) {
   const prod = finite(fb?.production, 0);
   const need = finite(fb?.need, 0);
   const rawKnown = prod > 0 || need > 0;
@@ -551,7 +551,7 @@ function FoodBalanceBar({ fb }) {
               the coverage clause above is frozen byte-for-byte by the prose-numerics
               baseline, and this clause carries no numeral of its own — the offset
               prints through `smart`, the lb/day idiom the Deficit figure already uses. */}
-          {fb.magicOffset != null ? ` · ${fb.magicChannel} provision covers ${smart(fb.magicOffset)}` : ''}
+          {fb.magicOffset != null ? ` · ${churchLineShown(fb.magicChannel, settlement)} provision covers ${smart(fb.magicOffset)}` : ''}
         </Text>
       )}
       {fb?.surplus > 0 && (
@@ -586,4 +586,4 @@ export function enforcementWords(ratio, guarded = true, criminals = true) {
   return 'The criminals outmatch those who keep order.';
 }
 import { criminalsStandHere } from '../../domain/display/shadowEconomyShown.js'; // TAIL-EXPORTS-PDF batch 1
-import { foodBlockShown } from '../../domain/display/foodCarrier.js'; // TAIL-EXPORTS-PDF batch 1 (ruling E1): one home for the food row
+import { foodBlockShown } from '../../domain/display/foodCarrier.js'; import { churchLineShown } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3): the druid's channel word by culture; // TAIL-EXPORTS-PDF batch 1 (ruling E1): one home for the food row

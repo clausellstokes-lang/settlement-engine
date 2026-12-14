@@ -26,7 +26,7 @@ import { STALE_DEPLOY_EVENT, isStaleDeployNoticeShown } from '../lib/staleDeploy
 
 /** The notice's words (literals: see the header). No em dash. */
 export const STALE_DEPLOY_COPY = Object.freeze({
-  message: 'SettlementForge was updated while this page was open. Save anything you want to keep, then reload to continue.',
+  message: 'SettlementForge was updated. Save anything you want to keep, then reload.',
   reload: 'Reload',
   dismiss: 'Dismiss',
 });

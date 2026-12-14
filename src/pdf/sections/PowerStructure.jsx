@@ -164,7 +164,7 @@ export function PowerStructure({ settlement, narrativeMode, vm, stateProse, prim
       <RuleAndSuccession lineage={p.lineage} occupied={vm?.liveWorld?.occupied || null} />
 
       {/* ── Who really runs this town (the DM view, car 3; self-gating on vm.dm) ── */}
-      <WhoRunsThisTown dm={vm?.dm} />
+      <WhoRunsThisTown dm={vm?.dm} settlement={settlement} />
     </PageChrome>
   );
 }

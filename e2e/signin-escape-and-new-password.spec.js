@@ -149,7 +149,7 @@ test.describe('SIGNIN 9 unit 2: New password says so, then takes the person to t
     const sent = await wire(page, { put: PLANT === 'stuck' ? 'hold' : 'ok' });
     await page.goto(RECOVERY);
     const t0 = await setPassword(page);
-    const success = page.locator('main#main-content [role=status]', { hasText: 'Your password is set. Taking you to sign in' });
+    const success = page.locator('main#main-content [role=status]', { hasText: 'Password set.' });
     await expect(success, 'the success line, in a polite status region').toBeVisible({ timeout: 1500 });
     const tSuccess = Date.now();
     await page.waitForURL((u) => u.pathname === '/signin', { timeout: 2500 });

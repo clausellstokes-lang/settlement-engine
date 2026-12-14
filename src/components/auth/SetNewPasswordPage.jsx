@@ -126,11 +126,10 @@ export default function SetNewPasswordPage() {
 
   return (
     // THE SITE GRAMMAR'S SHEET (SITE-PAGE SIGNIN 5, the plate Sign in took, 2026-12-08): SignInSheet in AuthPageShell's
-    // place, the ready phase's line its deck, each control by its twin in sheetControls.jsx (the gold action SheetButton;
+    // place, no deck (the plain surface's S14), each control by its twin in sheetControls.jsx (the gold action SheetButton;
     // the ghost "request a new link" SheetButton's ghost, as AuthPanel pairs it). Words, fields, order, presses as before.
     <SignInSheet
       title={t('auth.setNew.title')}
-      subtitle={phase === 'ready' ? t('auth.setNew.prose') : undefined}
       footer={
         <FooterLink
           href={viewToPath('signin')}

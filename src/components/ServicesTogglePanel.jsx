@@ -206,7 +206,7 @@ export default function ServicesTogglePanel({ query = '' } = {}) {
     return (
       <EmptyState
         heading="No services at this size."
-        body="Larger settlements sustain more trades. Raise the size, or widen the filters above, and the services return to the roster."
+        body="Raise the size to see more services."
       />
     );
   }

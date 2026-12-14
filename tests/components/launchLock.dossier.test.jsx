@@ -153,7 +153,7 @@ describe('launch lock (dossier): BuyThisDossier', () => {
   it('the save-first rung is a save, not a purchase: it stays live with no pill', () => {
     storeRef.current = freeOwnerStore();
     render(<BuyThisDossier settlement={{ name: 'Testburg', tier: 'wanderer' }} saveId={null} />);
-    expectLiveWithoutPill(screen.getByRole('button', { name: /save this settlement to unlock its exports/i }));
+    expectLiveWithoutPill(screen.getByRole('button', { name: /save this settlement first/i }));
   });
 });
 

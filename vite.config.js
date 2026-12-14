@@ -482,7 +482,7 @@ export const FIRSTPAINT2_LAZY_DOMAIN = [
   '/src/domain/facts/terrain.js',
   '/src/domain/facts/warState.js',
   '/src/domain/facts/water.js',
-  '/src/domain/institutions/institutionCategory.js',
+  '/src/domain/institutions/institutionCategory.js', '/src/domain/institutions/processorMatch.js', // FIRST PAINT 1 (2026-12-14): processorMatch.js rides with institutionCategory.js (the note at this file's foot; both rows on the one line)
   '/src/domain/resolveCulture.js',
   '/src/domain/roles/roleClass.js',
   '/src/domain/worldPulse/warFrontReads.js',
@@ -1672,3 +1672,22 @@ export default defineConfig({
 // @guarded-by tests/build/engineChunkLazy.test.js (no first-paint-reachable excision is left unpinned),
 //   tests/build/personRenameLazy.test.js (the person's rules in no eager module) and tests/build/vendorPdfLazy.test.js (the
 //   first-paint byte budget).
+
+// ── FIRST PAINT 1 (the nineteenth chair's N-115 point 4): domain/institutions/processorMatch.js in FIRSTPAINT2_LAZY_DOMAIN ──
+// Written here, below every cited line of this file, so that no `vite.config.js:<line>` the repository cites moves; the row
+// itself shares institutionCategory.js's line above. WHY: processorMatch.js (the chain-processor join, moved whole out of
+// generators/computeActiveChains.js by ENGINE STEP 12, 3d62facda) imports ALL_CATALOG_NAMES from institutionCategory.js,
+// which this list pins to coherence-lazy. The ESD derivation seeds processorMatch.js (a generator imports it), so it rode
+// EAGER engine-core, and its one import made engine-core import coherence-lazy statically: coherence-lazy, data-lazy,
+// fortune-law and fortune-merits entered the first page (8 chunks and 1,223,357 B raw before merge 15; 12 chunks and
+// 3,712,027 B at the fifth join's tip after merge 23), and engine-core > coherence-lazy > data-lazy > engine-core closed a
+// chunk CYCLE whose TDZ throw stopped the shell mounting (tests/build/bootSmoke.test.js). NO module of the first page
+// imports processorMatch.js: its two importers in src, generators/computeActiveChains.js (`resource-chains`) and
+// domain/worldPulse/supplyKernel.js (`convergence`), sit in lazy chunks that already import coherence-lazy, so no chunk gains
+// an edge. Its imports: data/institutionalCatalog.js (eager `data`), institutionCategory.js (this chunk) and
+// content/customContentSemanticAuthority.js (engine-core): lazy -> eager, the safe direction. Placement only; no source line
+// moves. The two readings the brief named first, measured (docs/chair/2026-12-13/nineteenth/first-paint/STATE.md, unit 3),
+// each put more bytes on the first page: ALL_CATALOG_NAMES moved to a leaf both sides read, or institutionCategory.js taken
+// off this list to ride engine-core.
+// @guarded-by tests/architecture/engineCoreLazyEdge.test.js (no engine-core module statically imports a lazily pinned one),
+//   tests/build/bootSmoke.test.js (the acyclic chunk graph) and tests/build/vendorPdfLazy.test.js (the first-paint budget).

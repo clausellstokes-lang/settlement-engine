@@ -2,7 +2,7 @@
 /**
  * createModeAsksBeforeDiscard.test.jsx — P39 (seventeenth chair, T-37).
  *
- * Under "Or start a new settlement" (the branch drawn when a settlement is on the
+ * Under "Start a new settlement" (the branch drawn when a settlement is on the
  * page and the dossier is not shown), a click on a mode used to call
  * clearSettlement() at once: an unsaved draft was discarded with no question. The
  * New control of the same page asks first ("Leave this draft?"). The guarantee:
@@ -88,7 +88,7 @@ function resetStore() {
 /**
  * Reach the branch under test the way a person does: the dossier is on the page,
  * Back is pressed (answered "Discard and go back" when New's test asks), and the
- * page draws "Or start a new settlement". The mocked store keeps the settlement, so
+ * page draws "Start a new settlement". The mocked store keeps the settlement, so
  * that branch is what renders. Mocks are cleared after, so every later call is the
  * mode click's own.
  */
@@ -97,7 +97,7 @@ async function reachStartNewBranch() {
   fireEvent.click(screen.getByRole('button', { name: 'Back' }));
   const asked = screen.queryByRole('button', { name: 'Discard and go back' });
   if (asked) fireEvent.click(asked);
-  expect(screen.getByText('Or start a new settlement')).toBeTruthy();
+  expect(screen.getByText('Start a new settlement')).toBeTruthy();
   expect(screen.queryByText('Leave this draft?')).toBeNull();
   vi.clearAllMocks();
 }
@@ -114,7 +114,7 @@ function expectStartedNew(mode) {
   expect(storeState.setWizardStep).toHaveBeenCalledWith(0);
 }
 
-describe('P39 — a mode click under "Or start a new settlement" asks before it discards an unsaved draft', () => {
+describe('P39 — a mode click under "Start a new settlement" asks before it discards an unsaved draft', () => {
   beforeEach(resetStore);
   afterEach(cleanup);
 
@@ -129,7 +129,7 @@ describe('P39 — a mode click under "Or start a new settlement" asks before it 
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByText('Leave this draft?')).toBeTruthy();
     expect(within(dialog).getByText(
-      "This draft isn't saved, and the same result won't come back. Your configuration is kept, so you can forge again.",
+      "This draft is not saved and will be lost.",
     )).toBeTruthy();
     // The same buttons as New: Cancel, and New's own confirm label.
     expect(within(dialog).getByRole('button', { name: 'Cancel' })).toBeTruthy();
@@ -140,7 +140,7 @@ describe('P39 — a mode click under "Or start a new settlement" asks before it 
     // Cancelled: nothing changes, the branch is still drawn.
     fireEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
     expect(screen.queryByText('Leave this draft?')).toBeNull();
-    expect(screen.getByText('Or start a new settlement')).toBeTruthy();
+    expect(screen.getByText('Start a new settlement')).toBeTruthy();
     expectNothingDiscarded();
 
     // Confirmed: the click's own effect, with the mode that was clicked.

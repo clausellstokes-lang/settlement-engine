@@ -101,8 +101,8 @@ describe('the sign-in addresses render the shared subtitle exactly once', () => 
   // the lighting census's each/for park debt is shrink-only and a new `each` call
   // raises it (tests/lint/sovereigntyLightingContract.walker.test.js).
   test('/signin and /register each print their subtitle once', async () => {
+    // The sign-in's own subtitle left with the plain surface's S2 (2026-12-14): /register's is the one left.
     const routes = [
-      ['signin', 'auth.signinSubtitle', undefined],
       ['register', 'auth.signupSubtitle', { tier: 'Wanderer' }],
     ];
     for (const [address, key, vars] of routes) {

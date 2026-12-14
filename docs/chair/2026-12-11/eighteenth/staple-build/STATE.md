@@ -1,3 +1,125 @@
+# STAPLE BUILD 13
+
+git rev-parse HEAD at seating: fe0d2ea97266d449ff77ce80b95fb2ac5ba066b1
+
+## SEATING
+
+- Seat: STAPLE BUILD 13, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), successor of STAPLE
+  BUILD 12 on this lane by pointer, seated at 02:11 UTC on 2026-12-14 (N-107 point 4 (b), N-108 point 7). Merge 15 took this lane at `fe0d2ea97266`
+  (N-109 point 3, `ded32978d81a`).
+- Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-STAPLE-BUILD-13.txt` on the record at `9b04e60344df`, sha256
+  `7f6d0713ca8d1e33e1c847f92d54b6cfa076861d89827a580bcd8bad5432a986`, matched; with `COMMON-NINETEENTH.md`,
+  `START-STAPLE-BUILD-12.txt` (its paragraphs WHAT YOU DO NOT SIGN, BESIDE YOU, YOUR LINE IS READ BOTH WAYS), N-77 points 1
+  and 2, N-96, N-106 point 5, N-107 point 4.
+- The tip read by name at seating: `fe0d2ea97266`, equal letter for letter; the checkout deepened.
+
+## THE BASE (STEP 1, 02:16 UTC)
+
+- `npm ci` exit 0. Push gates at `fe0d2ea97266`, each exit 0: type ratchet 167 (ceiling 167), strict domain 1113 (ceiling
+  1113), lint 0 errors (40 warnings). STAPLE BUILD 12's base figures stand as mine (COMMON point 16 (d)); no whole run
+  again. Sent to the chair at 02:16 UTC; it asked nothing.
+
+## THE UNIT: THE TABLE NAMES NO GRAIN BUT THE ONE THE TOWN EATS FIRST (N-106 point 5 (b), N-107 point 4 (a)): BUILT
+
+- THE COUNT FIRST, at the base over the 1,245: rice first 100, maize first 97, no tie. The foodways lines that move are FOUR
+  (two "bread from the home fields", two "porridge and bread of the local grain"); rice-first births that hold "the field
+  grain", which stands: SIX (five, and `r2r-village-39` at a sentence's head). The Bakers' lines: SIX, every one
+  rice-first. `U13-RICE-PROOF.md`.
+- THE CURE, words alone. `src/domain/foodways.js`: the grain source's two bread phrases have rice twins, written in the
+  drawn phrase's place where the composer is handed `firstGrain` rice (the draw unmoved: the without-replacement walk
+  compares the drawn text); the read-back (`readOwnSentence`) reads a twin as its source's phrase, so the famine's and
+  the fished-out water's readings still find the line's slots. `src/generators/foodGenerator.js`: the staple is read once,
+  before the record, and its first grain handed to the composer (the stored `staple` is the same value). The mill's
+  phrases and "the field grain" are not touched. `src/generators/stapleOf.js`: `BREAD_NOT_FIRST_LINES` and
+  `breadLineOf`; `src/generators/steps/economyReconcilePass.js`: after the services are drawn, where bread grain is not
+  the stored staple's first grain (`breadIsFirst`, a tie keeps bread), the Bakers' line takes its twin. Both new imports
+  sit on an existing import line, so no cited line moves.
+- THE PROOF over the 1,245: exactly the four and the six differ, each old beside new in `U13-RICE-PROOF.md`; the whole
+  record moves in those ten births alone (2 golden), on three paths; the food records of the four, the line set aside,
+  are identical. No other birth moves.
+- THE GUARD, `tests/generators/stapleTableNamesItsGrain.test.js`: red at the base (2 of 2), green with the cure, ONE PLANT
+  (the rice twin switched off reds the first case; the file's sha256 equal after, `0937e49f9a2e`, the file as pushed).
+- THE FILES THE UNIT TOUCHES (every test file naming `foodways`, `composeFoodwaysLine`, `foodwaysLineOf` or `Fresh bread`;
+  every one naming `stapleOf.js`, `economyReconcilePass` or `foodGenerator`; the walkers of the registers that hold
+  `foodways.js`; `labelJoins`, `writerReach.walker`, `poolDominance.walker`, `samenessHideable.walker`): 105 at the base,
+  1469 passed, 32 failed, 35 skipped, 16 files red (21 minutes); with the cure, 106 with the guard, 1471 passed, 32 failed,
+  35 skipped: EVERY CASE OF THE 105 THE SAME STATUS, the 32 reds equal by title, and 30 of the 32 with the same message.
+- THE TWO OTHER MESSAGES, ONE CAUSE, CURED BEFORE THE PUSH: `writerReach.walker` (red at the base, 1427 dark against the
+  bank's 1419, not this unit's) judged the banked dark member `grain on reasons` LIT with the first cut, because the cut
+  read `SOURCE_PHRASES.grain` and the walker takes any `.grain` read for a reader of that key. No reader of that record
+  was added, so the cheapest honest move: the cut spells it `SOURCE_PHRASES[source]`, as the file already does, and the
+  bank is not touched. With that spelling (the file as pushed) the guard is green, the plant reds it, and the files that
+  read the foodways line or name the walker were run again: see THE RUN AGAIN below.
+
+## FOR THE OWNER (STAPLE BUILD 13): OLD BESIDE NEW, each the owner's to veto
+
+| Town (birth) | Old | New |
+|---|---|---|
+| Huaji, a village (`r2r-village-4`) | The table is bread from the home fields, with cheese and smoked meat from the grazing herds beside it. | The table is rice from the home fields, with cheese and smoked meat from the grazing herds beside it. |
+| Mingjin, a city (`r2r-city-42`) | The table is bread from the home fields, with the day's catch beside it. | The table is rice from the home fields, with the day's catch beside it. |
+| Hongcheng, a city (golden east_asian riverside) | The table is porridge and bread of the local grain and meat and milk from the herds, and the day's catch carries it through the lean months. | The table is rice and porridge of the local grain and meat and milk from the herds, and the day's catch carries it through the lean months. |
+| Suryaganj, a city (golden south_asian riverside) | The table is porridge and bread of the local grain and meat and milk from the herds, and the day's catch carries it through the lean months. | The table is rice and porridge of the local grain and meat and milk from the herds, and the day's catch carries it through the lean months. |
+| The Bakers' "Fresh bread" in Varanand, Kashithal, Xinxian, Gangapur, Yuling, Nanwan | Daily bread. The staple food of most people. Quality and price vary. | Daily bread. Quality and price vary. |
+
+## FOR THE OWNER'S SIGNING (STAPLE BUILD 13)
+
+- THE GOLDEN ROWS THAT MOVE, LISTED for the join's one signing, not taken again on this lane:
+  `city|east_asian|riverside|river|civilized|golden-master-v3`, `city|south_asian|riverside|river|civilized|golden-master-v3`.
+  No other stored figure, size or pin moves; no stored key is added.
+
+## SIGNED BY THE SEAT (N-96)
+
+- Readings taken (COMMON point 16 (b)): (1) "where bread grain is not the town's first staple" is read as the lane's own
+  `breadIsFirst` (a tie at the top keeps bread), the reading the Bakers' withdrawal already uses; on the 1,245 it is the
+  six rice-first births. (2) The Bakers' twin is written after the services are drawn, keyed by the line's own text, and
+  not as a declared twin of the services' sibling table, which would need a fact of the staple the vocabulary does not
+  hold. (3) The guard's two births are the measured `r2r-city-42` and `r2r-town-45`.
+- No mechanical move of a pin, a register or a line number was needed.
+
+## NAMED, NOT BUILT (the release bar's (e))
+
+- A maize-first town keeps its words: 4 of the 97 print a bread or mill phrase (STAPLE BUILD 12's count).
+- In a rice-first town the mill still prints flour (N-106 point 5 (c)).
+
+## THE FIRST PUSH REFUSED BY ITS HOOK (03:28 UTC), CURED
+
+- The type ratchet: `economyReconcilePass.js` +1 (`storedStapleOf` is typed to return an object). Cured by the cast the
+  four other readers of `storedStapleOf` use; no behaviour moves. The three gates again: 167, 1113, lint clean on the
+  touched files; the guard green.
+
+## THE RUN AGAIN (the file as pushed, 03:26 UTC)
+
+- The 24 of those files that read the foodways line or the staple, or are a walker of a register that holds
+  `foodways.js`, `writerReach.walker` among them: 340 cases, 328 passed, 12 failed; 338 the same status AND the same message
+  as at the base, the other two the guard's, green. `tools/u13-rice-lines.mjs` over the 1,245 again: identical to the first
+  cut's dump in every birth, so the four and the six stand.
+
+## FOR THE JOINER (STAPLE BUILD 13)
+
+- The joiner merges this lane at STAPLE BUILD 12's close, `fe0d2ea97266` (merge 15, N-107 point 4 (c)). WHAT THIS SEAT
+  CHANGED AFTER THAT COMMIT, for a second, small merge:
+  - `src/domain/foodways.js` (the rice twins, the composer's `firstGrain`, the read-back);
+  - `src/generators/foodGenerator.js` (the staple read once before the record; `firstGrain` handed; the import on line 36);
+  - `src/generators/stapleOf.js` (`BREAD_NOT_FIRST_LINES`, `breadLineOf`, at the file's end);
+  - `src/generators/steps/economyReconcilePass.js` (the Bakers' twin after the services are drawn; the import on line 43);
+  - `tests/generators/stapleTableNamesItsGrain.test.js` (new, the guard);
+  - under `docs/chair/2026-12-11/eighteenth/staple-build/`: `STATE.md`, `U13-RICE-PROOF.md`, `tools/u13-rice-lines.mjs`,
+    `tools/u13-foodrecord.mjs` (new).
+- THE GOLDEN ROWS THIS MOVES (listed for the one signing): `city|east_asian|riverside|river|civilized|golden-master-v3`,
+  `city|south_asian|riverside|river|civilized|golden-master-v3`. No other stored figure moves. Every red of the touched
+  files is the base's own, by title and by message.
+
+## THE CLOSE (03:33 UTC on 2026-12-14)
+
+- STAPLE BUILD 13 BUILT `f9bd13bee` (the unit: the arm and the cure `92fa39ad5`, the type ratchet's one error `f9bd13bee`)
+  and this close's commit; nothing unpushed once it is on the remote. The record read before the unit and before this close
+  (to `0f736cca0e1b`, N-111): no entry newer than the seating rules this lane.
+- NOTHING IS LEFT of the unit, so no RESUME PLAN. What is named and not built stands above. A later unit on this lane starts
+  from this STATE and STAPLE BUILD 12's RESUME PLAN point 3 (the tools), with this seat's base figures: the gates 167, 1113,
+  lint 0 errors; the 106 touched files 1471 passed, 32 failed (the base's own, by title and message), 35 skipped.
+
+---
+
 # STAPLE BUILD 12
 
 git rev-parse HEAD at seating: 3bfea9798ec80d9ef250cb97edc79da2c62ea9fe

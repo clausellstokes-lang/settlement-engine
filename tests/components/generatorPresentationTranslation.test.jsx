@@ -1,13 +1,17 @@
 /** @vitest-environment jsdom */
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import PrioritySliders from '../../src/components/generate/PrioritySliders.jsx';
 import {
   NearbyResourcesPanel,
   StressPanel,
 } from '../../src/components/ConfigurationPanel.jsx';
-import { StepRow } from '../../src/components/PipelineRail.jsx';
+import {
+  traceResultLabel,
+  traceTargetLabel,
+  traceTokenLabel,
+} from '../../src/domain/display/tracePresentation.js';
 
 afterEach(cleanup);
 
@@ -64,37 +68,35 @@ describe('Create controls — meaning before numeric precision', () => {
   });
 });
 
-describe('Pipeline trace — rendered receipts contain no machine vocabulary', () => {
-  it('translates target, result, source, and downstream target on expansion', () => {
-    const { container } = render(
-      <ol>
-        <StepRow
-          entry={{ id: 'resolveConfig', summary: 'Resolved the starting choices.' }}
-          isLast
-          traces={[{
-            targetType: 'condition',
-            targetId: 'tradeRoute.crossroads',
-            result: 'present_but_depleted',
-            causes: [{
-              source: 'config.tradeRouteAccess=random_trade',
-              effect: 'trade_access_input',
-              reason: 'The route was chosen from the eligible options.',
-            }],
-            downstreamEffects: [{
-              target: 'economicViability',
-              effect: 'trade_access_input',
-            }],
-          }]}
-        />
-      </ol>,
-    );
-
-    fireEvent.click(screen.getByRole('button'));
-    expect(container.textContent).toMatch(/Trade access: Crossroads/);
-    expect(container.textContent).toMatch(/Present, but depleted/);
-    expect(container.textContent).toMatch(/Because of Your trade access choice: Random/);
-    expect(container.textContent).toMatch(/What this shaped: Economic viability/);
-    expect(container.textContent).not.toMatch(
+// THE RAIL PRINTS NO LINE OF A TRACE (N-96 point 6, candidate (A); tests/components/pipelineRailNoTrace.test.jsx),
+// so this describe holds the translation where it is made: a trace's words, translated, carry no machine vocabulary.
+describe('Pipeline trace: its translated words contain no machine vocabulary', () => {
+  it('translates target, result, source, and downstream target', () => {
+    const trace = {
+      targetType: 'condition',
+      targetId: 'tradeRoute.crossroads',
+      result: 'present_but_depleted',
+      causes: [{
+        source: 'config.tradeRouteAccess=random_trade',
+        effect: 'trade_access_input',
+        reason: 'The route was chosen from the eligible options.',
+      }],
+      downstreamEffects: [{
+        target: 'economicViability',
+        effect: 'trade_access_input',
+      }],
+    };
+    const words = [
+      traceTargetLabel(trace),
+      traceResultLabel(trace.result),
+      traceTokenLabel(trace.causes[0].source),
+      traceTargetLabel({ targetId: trace.downstreamEffects[0].target }),
+    ].join(' | ');
+    expect(words).toMatch(/Trade access: Crossroads/);
+    expect(words).toMatch(/Present, but depleted/);
+    expect(words).toMatch(/Your trade access choice: Random/);
+    expect(words).toMatch(/Economic viability/);
+    expect(words).not.toMatch(
       /tradeRoute|present_but_depleted|tradeRouteAccess|economicViability|trade_access_input/,
     );
   });

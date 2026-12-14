@@ -157,9 +157,9 @@ describe('the configuration before generation: no bare text on the painting', ()
     // anchored: the walk reached the headers this rule is about.
     for (const must of [
       'Forge a settlement',
-      'Character', 'Pick a settlement archetype to shape it in one tap',
+      'Character', 'Archetype',
       'Foundations', 'size, route, culture: the essentials',
-      'Institutions, services and trade', 'force or forbid specifics', 'nothing forced or forbidden yet',
+      'Institutions, services and trade', 'force or forbid specifics', 'Nothing forced or forbidden',
       'Place in Region', 'Your settings',
     ]) {
       expect(visited, `the render never drew "${must}"`).toContain(must);
@@ -177,7 +177,7 @@ describe('the configuration before generation: no bare text on the painting', ()
       const { visited, bare } = bareTexts(container.firstElementChild, 'basic');
       for (const must of [
         'Forge a settlement',
-        'Character', 'Pick a settlement archetype to shape it in one tap',
+        'Character', 'Archetype',
         'Foundations', 'size, route, culture: the essentials',
         'Settlement Name (optional)', 'Size', 'Cultural tradition', 'Generated themes', 'Forge a draft',
       ]) {
@@ -189,13 +189,12 @@ describe('the configuration before generation: no bare text on the painting', ()
     }
   });
 
-  test('Founding Worlds: the heading and its lead stand on a plate', () => {
+  test('Founding Worlds: the heading stands on a plate', () => {
     S.state = baseState();
     const { container } = render(<FoundingWorlds onNavigate={() => {}} />);
     const { visited, bare } = bareTexts(container.firstElementChild);
     expect(visited).toContain('Founding Worlds');
-    expect(visited.some((t) => t.startsWith('Fork one of these curated settlements'))).toBe(true);
-    // anchored: the two lines above are proven visited on this render.
+    // anchored: the line above is proven visited on this render.
     expect(bare, 'text stands bare on the painted page').toEqual([]);
   });
 });

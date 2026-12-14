@@ -146,8 +146,7 @@ export function AtoZIndex({ onNavigate }) {
   return (
     <div id="az">
       <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 14px', fontFamily:sans, maxWidth:'42em' }}>
-        Every named entry in the Compendium ({total} in all) in one alphabetical index. Each is a
-        stable link into its catalog.
+        Every named entry in the Compendium ({total} in all) in one alphabetical index.
       </p>
       {groups.map(([letter, list]) => (
         <section key={letter} style={{ marginBottom:14 }}>

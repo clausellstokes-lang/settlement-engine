@@ -17,6 +17,11 @@
  *   The rail reads pipelineHistory from the store (populated by
  *   settlementSlice's generate() handler). Each entry has { id, ts,
  *   summary }; presentationForStep maps the id to a human label + description.
+ *   A step prints its name, its one summary line and, opened, its description:
+ *   NO LINE OF THE STEP'S STORED TRACE (the nineteenth chair's ruling N-96
+ *   point 6, candidate (A); tests/components/pipelineRailNoTrace.test.jsx).
+ *   The trace is a log in order, so a page that printed part of it could show
+ *   a house's draw without the later line that takes the house back.
  *
  *   Procedural steps render with a cog icon (bronze). AI refinement
  *   passes — when the user runs the AI features — render with a quill
@@ -31,14 +36,7 @@ import { useState } from 'react';
 import { FS, swatch, sans, serif_ } from './theme.js';
 import { useStore } from '../store/index.js';
 import { presentationForStep } from '../generators/steps/stepMetadata.js';
-import { tracesByStep } from '../domain/trace.js';
 import { simulationSpineRows } from '../domain/simulationSpine.js';
-import {
-  traceEffectLabel,
-  traceResultLabel,
-  traceTargetLabel,
-  traceTokenLabel,
-} from '../domain/display/tracePresentation.js';
 import { t } from '../copy/index.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize, proseFontSize } from '../design/proseScale.js';
@@ -52,7 +50,7 @@ const INK = swatch['#1B1408'];
 const BODY = swatch['#4A3B22'];           // ink-600 (WCAG-passing)
 const MUTED = swatch['#6B5340'];
 
-export function StepRow({ entry, isLast, traces }) {
+export function StepRow({ entry, isLast }) {
   const mobile = useIsMobile();
   const [open, setOpen] = useState(false);
   // The rail's words only. `metaForStep` is the WORKER's half of stepMetadata.js and
@@ -61,7 +59,6 @@ export function StepRow({ entry, isLast, traces }) {
   const meta = presentationForStep(entry.id);
   const isAi = entry.kind === 'ai';
   const color = isAi ? QUILL_COLOR : COG_COLOR;
-  const stepTraces = Array.isArray(traces) ? traces : [];
 
   return (
     <li style={{
@@ -119,68 +116,6 @@ export function StepRow({ entry, isLast, traces }) {
             lineHeight: 1.55,
           }}>
             {meta.description}
-          </div>
-        )}
-        {/* Trace decisions — only rendered when the step has emitted
-            structured traces. Today only assembleInstitutions
-            emits these; the rest of the pipeline will adopt incrementally.
-            Each trace is rendered as a small block: "what was decided"
-            on top, then the bullet causes, then downstream effects. */}
-        {open && stepTraces.length > 0 && (
-          <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 6 }}>
-            {stepTraces.slice(0, 8).map((trace, i) => (
-              <div key={i} style={{
-                padding: '6px 8px',
-                background: swatch.white,
-                border: `1px solid ${RAIL_BORDER}`,
-                fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.5,
-              }}>
-                <div style={{ fontWeight: 600, color: INK }}>
-                  {traceTargetLabel(trace)}{' '}
-                  <span style={{ color: MUTED, fontWeight: 400 }}>
-                    ({traceResultLabel(trace.result)})
-                  </span>
-                </div>
-                {Array.isArray(trace.causes) && trace.causes.length > 0 && (
-                  <ul style={{ margin: '3px 0 0', paddingLeft: 14, listStyle: 'square' }}>
-                    {trace.causes.map((c, j) => (
-                      <li key={j} style={{ marginTop: 2 }}>
-                        <span style={{ color: INK }}>Because of {traceTokenLabel(c.source)}</span>
-                        {c.effect ? <span style={{ color: MUTED }}> · {traceEffectLabel(c.effect)}</span> : null}
-                        {c.reason ? (
-                          <div style={{
-                            fontSize: chromeFontSize(FS['10.5'], mobile), fontStyle: 'italic',
-                            color: MUTED, marginTop: 1,
-                            fontFamily: serif_,
-                          }}>
-                            {c.reason}
-                          </div>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-                {Array.isArray(trace.downstreamEffects) && trace.downstreamEffects.length > 0 && (
-                  <div style={{ marginTop: 4, fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED }}>
-                    What this shaped:{' '}
-                    {trace.downstreamEffects.map((d, k) => (
-                      <span key={k}>
-                        {k > 0 ? ', ' : ''}
-                        <span style={{ color: INK }}>
-                          {traceTargetLabel({ targetId: d.target })}
-                        </span>
-                        {d.effect ? ` (${traceEffectLabel(d.effect)})` : ''}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-            {stepTraces.length > 8 && (
-              <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, fontStyle: 'italic' }}>
-                + {stepTraces.length - 8} more decisions in this step
-              </div>
-            )}
           </div>
         )}
       </button>
@@ -325,7 +260,6 @@ export default function PipelineRail({ compact = false, settlement: settlementPr
               key={`${entry.id}-${i}`}
               entry={entry}
               isLast={i === history.length - 1}
-              traces={tracesByStep(settlement, entry.id)}
             />
           ))}
         </ol>

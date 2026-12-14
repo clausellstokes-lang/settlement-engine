@@ -31,8 +31,7 @@ export default function AccountSupportSection({ auth: _auth, operatorMessage = n
             Frequently asked questions
           </div>
           <div style={{ fontSize: FS.sm, color: SECOND, lineHeight: 1.5, marginBottom: SP.md }}>
-            Most questions are answered below. If yours is not, open a ticket. Replies appear
-            here and are sent to you by email. You can also write to{' '}
+            Replies to a ticket are sent to you by email. You can also write to{' '}
             <a href={supportMailto()} style={{ color: GOLD_TXT, fontWeight: 600 }}>
               {SUPPORT_EMAIL}
             </a>.

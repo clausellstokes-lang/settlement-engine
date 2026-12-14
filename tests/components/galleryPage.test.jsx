@@ -222,7 +222,7 @@ describe('GalleryPage', () => {
 
     await waitFor(() => {
       expect(mocks.galleryApi.reportGalleryDossier).toHaveBeenCalledWith('settlement-1', 'unsafe_content', 'Needs review');
-      expect(screen.getByText('Report sent to the moderation queue.')).toBeTruthy();
+      expect(screen.getByText('Report sent.')).toBeTruthy();
     });
   });
 });

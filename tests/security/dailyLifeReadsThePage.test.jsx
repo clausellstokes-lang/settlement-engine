@@ -102,8 +102,9 @@ describe('the Daily Life tab draws from the record a page is handed and nothing 
     const own = <OutputContainer settlement={page} readOnly saveId={SID} />;
     const empty = await shown(own);
     const narrated = await shown(own, STATES[0][1]());
+    expect(empty.length, 'anti-vacuity: the empty store\'s page prints').toBeGreaterThan(0);
     for (const line of Object.values(ACCOUNT)) {
-      expect(empty, line).not.toContain(line);
+      expect(empty, line).not.toContain(line); // anchored: empty is asserted to print above, and the next line prints the line in a fuller store
       expect(narrated, line).toContain(line);
     }
   }, 900000);

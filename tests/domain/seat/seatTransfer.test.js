@@ -356,23 +356,26 @@ describe('(7) the old law is byte-identical for every cause (recorded from the p
     return transferRulingPower({ ...base, config: { ...base.config, ...config } }, WINNER[key], { cause, tick: 7, losers: ['Noble Houses', 'The Garrison', 'Temple of the Dawn'] });
   };
 
+  // ENGINE-CURE 21 (N-110 point 7; the start file's grant, SIGNED BY THE SEAT): every row re-recorded by this arm's own `digest` on
+  // the cure. The transfer now takes its roster's shares to a hundred, and the only leaves that moved, measured base beside cure
+  // over every result this file digests, are the rows' `power` (and the pulse's causal shift that reads the seat's figure).
   // RECORDED at base 6e697f5db (the module before U5), by this arm's own `digest`, before rulingPower.js was edited.
   const RECORDED = {
-    'cityKept:coup': '4240d923837065622bbbc16c7f74eaa0606c7bdced08ea7a520c0af65f5192a9',
-    'cityKept:election': '25530c2826fd7a504a3018b880ed9909893d8d3b5e9f2d2d27cf175c47cf91d9',
-    'cityKept:succession': 'ec3d8664266de537416195436a3ed47a83675bc23e816ca6557e7106a9a3013f',
-    'cityKept:conquest': 'a6aab1fb9f4de87ac10ffea51fc61bca3130297d2a358652d5a362e45b6ae0f4',
-    'cityKept:appointment': '8b9b69ddc04909155e74e154f7cd776ef0fdd65c206bee74ba11d20dbd742ab2',
-    'register7:coup': '4240d923837065622bbbc16c7f74eaa0606c7bdced08ea7a520c0af65f5192a9',
-    'register7:election': '5b1174f31103ab256fcb1ee757761a2165d9640929c184b4b2aa9aca04196b58',
-    'register7:succession': 'ed7960182f5006cc4bf75a78f2786d10fbbd5c68e9759f56574ff2777a4d84a5',
-    'register7:conquest': 'a6aab1fb9f4de87ac10ffea51fc61bca3130297d2a358652d5a362e45b6ae0f4',
-    'register7:appointment': 'c18296c9bd204e209108e57587dac76b6427b0084829d10be091b93a629ad393',
-    'townNone:coup': 'cb5e4e9cf8cb01fa373e449cb55b4212d32cc249b5871ac12cd6bf24204ec950',
-    'townNone:election': '5867536815074b039358e9f9bc40c7741d3c47a83407f4bbdb52fc25ff13ca0c',
-    'townNone:succession': '1e35ee830c8679e45fe000fad83d1a67fa37c96fff3bac03e50ad02e7cdc2e5a',
-    'townNone:conquest': '4cd9ad32d46bab6f4393379d561ef47064886f751966f59c0190b002573fa827',
-    'townNone:appointment': '12cd234874b28288015cc3790af5608161dd0a766971aed20acb5e4de78619cd',
+    'cityKept:coup': 'f87650f5010065eda28e1d696a227765dfbe2f41bea9365de5a9407d17163d4b',
+    'cityKept:election': 'c287a3477c635b08fdadee4c8d276b4aecb9e07d3bb82964498eac3802823f4f',
+    'cityKept:succession': '3cd11c4bce953784c2680eeb77178d1b1b854416235207236e919b3f3e10e7a2',
+    'cityKept:conquest': 'b2e839dd0f08699d780a69d82de0bd9f80a8a0422d72a37d4a90cb57f3c363e8',
+    'cityKept:appointment': 'db556dbeb62ef6a3d8780156d4ac72b6231aec3be8f2c244fe27c4d50385031a',
+    'register7:coup': 'f87650f5010065eda28e1d696a227765dfbe2f41bea9365de5a9407d17163d4b',
+    'register7:election': '6969064e6004d8f3d05c3f37e26300b6103d9fdc9e41e15aec29471977b5e2b0',
+    'register7:succession': 'e57a61133da859d2c7cce04cd856da77bc4f6d393d2faabda730466e5b041c80',
+    'register7:conquest': 'b2e839dd0f08699d780a69d82de0bd9f80a8a0422d72a37d4a90cb57f3c363e8',
+    'register7:appointment': '02f6cd5e13eafe8ae481c4f1325a98982107970640a63114f90f94394fa0fe74',
+    'townNone:coup': 'fbfabf306f13dbf496ae6006cff73dfe18dd41e431fa6eac901b07c6e5868fdd',
+    'townNone:election': 'f3ba7edecd517833ec4f465d64d79504b5009f48662988763b9bb7accc41e3bd',
+    'townNone:succession': '4c6112070c6c33a8473b23f36aaaea991bcb05af63f64d6439a372ae4dbe77a2',
+    'townNone:conquest': 'ef1ae4baf437563c7971336214ddf8d01b5697ab546e9fb0241ee4baef08ba55',
+    'townNone:appointment': '08c483a8421c8bd21e27d4fc30d2d82f52bc440c806c543746adebe57e0bfaef',
   };
 
   test('no law key, `_seatLawVersion: 1`, and the string \'2\' (a foreign value) all read the recorded output', () => {
@@ -607,32 +610,35 @@ describe('(12) U5-CURE (b): THE LAW DARK, the three paths are byte-identical at 
   /** Both fixtures dark: the crown city (licensed) and a civic town (kept under the law). */
   const FIXTURES = { crown: () => crownTown(), civic: () => place({ tier: 'town', government: 'Town Council' }) };
 
+  // ENGINE-CURE 21 (N-110 point 7; the start file's grant, SIGNED BY THE SEAT): every row re-recorded by this arm's own `digest` on
+  // the cure. The transfer now takes its roster's shares to a hundred, and the only leaves that moved, measured base beside cure
+  // over every result this file digests, are the rows' `power` (and the pulse's causal shift that reads the seat's figure).
   // RECORDED at 9a05215bc (the callers before U5-CURE), by this arm's own `digest`, before any caller was edited. The
   // two rosterChange rows were re-recorded the same way (this file run in a `git archive` tree of 9a05215bc) when the
   // fixture's summary left a state-prose wording (proseDrawnAnchors.walker); the other 20 rows read equal there.
   const RECORDED = {
-    'civic:eventChange:appointment': '2a2319a200081990518ee5187f523d0b970280e658b9630a6ae7231cc7874a9e',
-    'civic:eventChange:conquest': 'a2c423eb8c3bb76fc02af3e7a52caee9e5be9e527ed82784fbdd672f6fa9a7cd',
-    'civic:eventChange:coup': '0824ce77a34014d03878d71ba563c81af76239db386d45786f72b4c5410c75d5',
-    'civic:eventChange:election': '370bd3a117ff568eeaae3a8366e95e732069dad97a034f4d81670cf4d59fa991',
-    'civic:eventChange:succession': 'b3c44df47fae89bc7df42a5a0577eea32310b5d784b896055ef562e685a7c8e9',
-    'civic:pulseTransfer:appointment': 'b0867ad8f261299307479cb44c35d1b302b004433c84a7077f43767a8125ae5b',
-    'civic:pulseTransfer:conquest': '2e445617e6a1c7b655f78180c8a03d1b93ddf11fc17f6dbe6919a20a719aa3c6',
-    'civic:pulseTransfer:coup': 'd63b15b884b2e7eea63f5f405339268d954cb55ffad5028e5da031a046278b7d',
-    'civic:pulseTransfer:election': '0459ffabb43a8ec0ae91572e71586e96d8ef62515606d1eac965253cdd322e1b',
-    'civic:pulseTransfer:succession': 'dca96502b76cbe76efcb751bdd00beef6ac9d988bbf7f2ee96cbae87c1525d10',
-    'civic:rosterChange:appointment': '61cd36cdaf56a24c2c76685032a8012255e29ef5abbc829c83171124a6acdde2',
-    'crown:eventChange:appointment': 'c506372f380686044559b50787b38472084d7bb0b53353da7691499444bf8188',
-    'crown:eventChange:conquest': '70a7aed68c0876aa038bb3c82fdd16b628fdf5104b4f445408698975fab2634f',
-    'crown:eventChange:coup': '98e3e1068d18c91cda7d859c8a066be149c995663f702a544b440639eda57801',
-    'crown:eventChange:election': 'e9cf5fc2ce337755a83f2bcff2a299c9c73df13860d90000e7e56c7cd7f4c0c2',
-    'crown:eventChange:succession': 'ee712da208196701c0ff3ce1900f4d56feca297f2fe1899bb74a3d1a987a7582',
-    'crown:pulseTransfer:appointment': '89f9a7962135cecfe858fef3211979e91ab11c6021d8b864e7403fc13ca09c28',
-    'crown:pulseTransfer:conquest': 'a9020767af0044afba2826a4decbdcbb32481f24429301cd877ee6977d25c78d',
-    'crown:pulseTransfer:coup': '256f7092c533c247994fefdb1dd86414422e5bbb19857184264edb5617a7e8c1',
-    'crown:pulseTransfer:election': '185326cc5cb66d2de70e92bfeafa333518c9e8b114910640534cdc1ca15bdeeb',
-    'crown:pulseTransfer:succession': 'babe5d415740772bd062b8735d68c2798e146d7d6fe7849852dc75f3a58621a7',
-    'crown:rosterChange:appointment': 'c184d3a992ab8b5aeb838d8b654603c0e2af7f5d32fb52908993dc4e0fe99829',
+    'civic:eventChange:appointment': '03e7e3ef197b7f16824bf526aa3d793df1e666a46beee2c6eaf4a030bc7c44b9',
+    'civic:eventChange:conquest': '9922fc23eabcc16153ee6505db32e3fe4f7efef3c33f2ec21d5e5e962aab6fd3',
+    'civic:eventChange:coup': '418623e131efb6175e0f406673be0327b4e244d47a1b9d834805dc1d545d3f87',
+    'civic:eventChange:election': '9a68d83de3035c7b9f818afba5ecdf9c187def0c55debad21b359602c66d8146',
+    'civic:eventChange:succession': '39199ce4bafb9def1cabbe40b5d336d97d339616af06ac49f1bbbe51ea0bc914',
+    'civic:pulseTransfer:appointment': '22a3553f3eed8b2ad93d375cef9b8bd6fcf255d4d0a4e0de03f5ab9aa7678a7c',
+    'civic:pulseTransfer:conquest': '2a875a47f2f2b6eea10eb69f4f300d781b6f61d2b4c1d744652340dffb3699db',
+    'civic:pulseTransfer:coup': '26ebfc1456b36e5080b8509f450ce2bcf0dcb2fd39be29cde97bb2cc4338162a',
+    'civic:pulseTransfer:election': '6108484d8b5c6c934a1332c7fc4560cc51183032d1575a3fc63fee134d718721',
+    'civic:pulseTransfer:succession': 'dce42ae18200bfbea5b967a6c0813629cee96db8e3ffce068b1c58cc775329b7',
+    'civic:rosterChange:appointment': 'ff71347ece70bc85c781bae4ba1de00dbe35ed3b1907d21c6bfb206093a22bbe',
+    'crown:eventChange:appointment': 'a0cf6bdedb923f5820eb14b15eb03549658bf3e7bf12e6bd83e4826ca1ce2a54',
+    'crown:eventChange:conquest': 'f51194824f1b9fa8b246cd985b5251aec520fa8732ac9f0df0efb03586e89127',
+    'crown:eventChange:coup': '17351c2b13e948ff9c46ab79761c19828bc04a322e7e4cf7fcba79a8100624ad',
+    'crown:eventChange:election': 'e923325a0b0612e31042ecc1384fe4e30da2e49847b0225cb69c8bb2b64622cf',
+    'crown:eventChange:succession': 'd3530e3e6393d570533478302bb217a6c3e16d6a62a07f33aaef94f6177c2a10',
+    'crown:pulseTransfer:appointment': '0c7e8e754ef49c86d13c597d0d35900c40764e4b584224fc2d10312601489059',
+    'crown:pulseTransfer:conquest': 'e477cc14d4608266ff650557e624308dd84cccd24483a0392cb6d0abfe2a0c8d',
+    'crown:pulseTransfer:coup': '7a47d61c1b5e74019c07c6e1beefa45767e372541a3974c345d377d7f0a154e5',
+    'crown:pulseTransfer:election': '2214baadd305a937033605684d9bc9a8365e2c7a493aaaa2994323853da46bad',
+    'crown:pulseTransfer:succession': 'ec4d7540c6e92c93772ba78b0c70a2587808304a5f35c26d2943f3dd74c18611',
+    'crown:rosterChange:appointment': '8e72ac3b6c24e7980f2c9a636c1479bdb6ea1f2b076bf6123ffff4d3c2404ad4',
   };
 
   const runAll = (config) => {

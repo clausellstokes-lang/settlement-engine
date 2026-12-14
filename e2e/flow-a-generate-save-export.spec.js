@@ -24,7 +24,7 @@ import { test, expect } from '@playwright/test';
 // doesn't mount on the test environment we want to fail loudly so the
 // regression surfaces.
 async function waitForHero(page) {
-  await page.waitForSelector('[aria-label="Anonymous settlement generator"]', { timeout: 10_000 });
+  await page.waitForSelector('[aria-label="Make a settlement"]', { timeout: 10_000 });
 }
 
 async function waitForDossier(page) {
@@ -59,7 +59,7 @@ async function seedAnonCapAndRerender(page) {
       localStorage.setItem('sf.anon.gens', JSON.stringify({ date, full: 99, reroll: 99 }));
     } catch { /* private mode */ }
   });
-  const hero = page.getByLabel('Anonymous settlement generator');
+  const hero = page.getByLabel('Make a settlement');
   await sizeButton(hero, 'Town').click();
 }
 
@@ -88,7 +88,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('homepage renders the HomeHero with eyebrow / title / subtitle', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Anonymous settlement generator');
+    const hero = page.getByLabel('Make a settlement');
     await expect(hero).toBeVisible();
     await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
     await expect(hero.getByRole('heading', { level: 1 })).toContainText(/Forge a settlement|The town is simulated/i);
@@ -97,7 +97,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('hero exposes one anonymous size, Town, and no other', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Anonymous settlement generator');
+    const hero = page.getByLabel('Make a settlement');
     await expect(sizeButton(hero, 'Town')).toBeVisible();
     // anchored: the Town station is proven visible above, so these absences are real.
     await expect(sizeButton(hero, 'Hamlet')).toHaveCount(0);
@@ -107,13 +107,13 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('the fixed size is Town, pressed from the start (aria-pressed)', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Anonymous settlement generator');
+    const hero = page.getByLabel('Make a settlement');
     await expect(sizeButton(hero, 'Town')).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('clicking the Town station keeps it pressed (there is nothing else to pick)', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Anonymous settlement generator');
+    const hero = page.getByLabel('Make a settlement');
     await sizeButton(hero, 'Town').click();
     await expect(sizeButton(hero, 'Town')).toHaveAttribute('aria-pressed', 'true');
     await expect(hero.locator('button[data-settlement-size]')).toHaveCount(1);
@@ -121,7 +121,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('"Begin a settlement" button is enabled before generation', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Anonymous settlement generator');
+    const hero = page.getByLabel('Make a settlement');
     const begin = primaryHeroCta(hero);
     await expect(begin).toBeVisible();
     await expect(begin).toBeEnabled();
@@ -129,7 +129,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('generation produces a dossier with name + tier + population', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Anonymous settlement generator');
+    const hero = page.getByLabel('Make a settlement');
     await sizeButton(hero, 'Town').click();
     await primaryHeroCta(hero).click();
 
@@ -140,7 +140,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('anon counter is bumped in localStorage after a generation', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Anonymous settlement generator');
+    const hero = page.getByLabel('Make a settlement');
     await sizeButton(hero, 'Town').click();
     await primaryHeroCta(hero).click();
     await waitForDossier(page);
@@ -157,7 +157,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('pipeline rail is visible after generation (How this was simulated)', async ({ page }) => {
     await waitForHero(page);
-    await primaryHeroCta(page.getByLabel('Anonymous settlement generator')).click();
+    await primaryHeroCta(page.getByLabel('Make a settlement')).click();
     await waitForDossier(page);
 
     // The rail shows step labels — anything that mentions "simulated"
@@ -169,7 +169,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('"New" button after generation returns to a fresh state', async ({ page }) => {
     await waitForHero(page);
-    await primaryHeroCta(page.getByLabel('Anonymous settlement generator')).click();
+    await primaryHeroCta(page.getByLabel('Make a settlement')).click();
     await waitForDossier(page);
 
     // The wizard's "New Draft" button (the toolbar utility control). Be
@@ -185,7 +185,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
       // Fresh state: either hero re-mounts OR wizard mode picker shows.
       await expect.poll(async () => {
         const heroVisible = await page
-          .getByLabel('Anonymous settlement generator')
+          .getByLabel('Make a settlement')
           .isVisible()
           .catch(() => false);
         const configVisible = await page
@@ -205,7 +205,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('anonymous user does NOT see the inline Save button (auth-gated)', async ({ page }) => {
     await waitForHero(page);
-    await primaryHeroCta(page.getByLabel('Anonymous settlement generator')).click();
+    await primaryHeroCta(page.getByLabel('Make a settlement')).click();
     await waitForDossier(page);
 
     // The inline `Save` button (title="Save settlement") only renders
@@ -226,7 +226,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
 
   test('returning to the page preserves generated settlement (state persistence)', async ({ page }) => {
     await waitForHero(page);
-    const hero = page.getByLabel('Anonymous settlement generator');
+    const hero = page.getByLabel('Make a settlement');
     await sizeButton(hero, 'Town').click();
     await primaryHeroCta(hero).click();
     await waitForDossier(page);
@@ -253,7 +253,7 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
     });
 
     await waitForHero(page);
-    const hero = page.getByLabel('Anonymous settlement generator');
+    const hero = page.getByLabel('Make a settlement');
     await sizeButton(hero, 'Town').click();
     await primaryHeroCta(hero).click();
     await waitForDossier(page);

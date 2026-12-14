@@ -67,7 +67,7 @@ describe("the tab a reader's page opens on is the page's own choice and the read
       const empty = await opened(make(), {});
       const control = standing(empty.container);
       expect(control, 'anti-vacuity: the page stands on a tab').toMatch(/sf-group-.+ \/ sf-tab-.+/);
-      expect(control).not.toContain(`sf-tab-${person.tab}`);
+      expect(control).not.toContain(`sf-tab-${person.tab}`); // anchored: the line above proves the subject is there to be searched
       empty.unmount();
       const held = await opened(make(), target());
       expect(standing(held.container), 'a focus target the page did not set').toBe(control);

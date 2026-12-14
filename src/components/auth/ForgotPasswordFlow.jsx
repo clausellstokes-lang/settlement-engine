@@ -157,9 +157,6 @@ export default function ForgotPasswordFlow({ onBackToSignIn, sheet = false }) {
     const questionText = securityQuestionText(questionId) || t('auth.recovery.questionProse');
     return (
       <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg }, 'sg-signin-form')}>
-        <p {...box(PROSE, 'sg-signin-prose')}>
-          {t('auth.recovery.questionProse')}
-        </p>
         {error && <Alert type="error">{error}</Alert>}
         {notice && <Alert type="info">{notice}</Alert>}
         <p {...box({ ...PROSE, fontWeight: 600 }, 'sg-signin-prose sg-signin-question')}>
@@ -185,9 +182,6 @@ export default function ForgotPasswordFlow({ onBackToSignIn, sheet = false }) {
   // ── Step 1: enter an email ──────────────────────────────────────────────────
   return (
     <div {...box({ display: 'flex', flexDirection: 'column', gap: SP.lg }, 'sg-signin-form')}>
-      <p {...box(PROSE, 'sg-signin-prose')}>
-        {t('auth.recovery.lookupProse')}
-      </p>
       {error && <Alert type="error">{error}</Alert>}
       {notice && <Alert type="info">{notice}</Alert>}
       <Input

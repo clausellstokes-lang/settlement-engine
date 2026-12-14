@@ -139,7 +139,7 @@ describe('GenerateWizard — Phase 6 layered Create flow', () => {
     const button = screen.getByRole('button', { name: 'Forge a draft' });
     fireEvent.click(button);
 
-    expect((await screen.findByRole('alert')).textContent).toMatch(/simulator hit a snag/i);
+    expect((await screen.findByRole('alert')).textContent).toMatch(/That settlement could not be made\. Try again\./);
     expect(clearLoadedFromSave).not.toHaveBeenCalled();
     expect(button.disabled).toBe(false);
     consoleError.mockRestore();

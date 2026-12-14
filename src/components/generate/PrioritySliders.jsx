@@ -45,11 +45,6 @@ export default function PrioritySliders({ config, updateConfig, muted = false, m
   return (
     <div className="cr-sliders" data-muted={muted ? '' : undefined}>
       <p className="sg-label">Priorities</p>
-      {muted && (
-        <p className="sg-help-line">
-          Random rolls these five priorities fresh for each settlement. Drag a slider or pick an archetype to set them yourself.
-        </p>
-      )}
       {PRIORITIES.map(({ key, label }) => {
         // Hide the magic slider entirely when magic does not exist in this world.
         if (key === 'priorityMagic' && magicExists === false) return null;

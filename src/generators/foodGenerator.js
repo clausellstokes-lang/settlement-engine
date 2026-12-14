@@ -33,7 +33,7 @@ import {
   isTradeRouteDisconnected,
   SEASONAL_ROUTE_FOOD_IMPORT_RATE,
 } from '../domain/tradeRouteSemantics.js';
-import { NO_FOOD_CHAINS_LINE, OWN_PLOTS_LINE, foodLandOf, stapleOfLand } from './foodLand.js';
+import { NO_FOOD_CHAINS_LINE, OWN_PLOTS_LINE, foodLandOf, stapleOfLand } from './foodLand.js'; import { firstGrainOf } from './stapleOf.js'; // STAPLE BUILD 13: on this line, so no cited line moves
 
 // ── THE BASE NUMBERS (FOOD-2, chair ruling 2, 2026-11-03; fix shape E) ──────────────
 // Per capita and per tier, so the arithmetic holds under any headcount scale. Every place
@@ -415,6 +415,7 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
   // THE MAGIC SHARE IS THE SHARE OF THE POUNDS PUBLISHED (RECORD-MEASURE-3 row 4, the chair's ruling R4, candidate c4a),
   // as the gap's is (deficitPct above): the record is handed the rounded `magicOffset` this writer publishes, so 0.4 lb
   // of a 32 lb need, published as 0 lb, is no longer a 1 % share "provided by spell or by prayer" beside a reliance of none.
+  const staple = stapleOfLand(tier, institutions, config, route, importPct, effectiveRoute, cultureKeys); // STAPLE BUILD 13: read once, before the foodways line, which names its first grain (THE STAPLE, below)
   const foodRecord = deriveFoodRecord({
     dailyNeed: pounds.need, dailyProduction: pounds.production,
     importCoverage: pounds.imported, normalImportPct: importPct, magicOffset: pounds.magic, deficitPct, gapPct: gapShare, surplusPct, stressFamine, storageMonths,
@@ -427,13 +428,14 @@ export function generateFoodSecurity(tier, institutions, config, storesShare = 1
       cultureLines: cultureFoodwaysOf(config.cultureProfileKey, { tier, population, institutions, config }), // UPKEEP-9: a declared row is kept only where it holds
       identity: `${tier}|${population}|${terrain}|${route}|${config.cultureProfileKey || ''}`,
       market: hasMarket, // COHERENCE-AGREE-3 (F6): the market home (facts/market.js), read by foodLandOf
+      firstGrain: firstGrainOf(staple.mix), // STAPLE BUILD 13 (N-106 point 5 (b)): THE TABLE NAMES NO GRAIN BUT THE ONE THE TOWN EATS FIRST
     }),
     // THE STAPLE (STAPLE BUILD 1, unit U2): the one reader's output, from this writer's own land read (foodLand.js ::
     // stapleOfLand, which the roster step asks too). No import list is handed to it: the lists this writer could see
     // are the stage lists the chains (which read this record) replace, so bought kinds here are a town's hinterland
     // share alone. Trade buys by the route a siege leaves (`effectiveRoute`, isolated under a siege), as the hinterland's
     // carts read it: under a siege nothing is bought by route (E-158 point 4 (a)).
-    staple: stapleOfLand(tier, institutions, config, route, importPct, effectiveRoute, cultureKeys),
+    staple,
   });
   // THE KINDS TERM (STAPLE BUILD 2, unit U4; E-143 point 5 (C)): a place short of the kinds of food its size expects
   // has its band read 5 points of gap lower for each kind it lacks (data/foodKindsTerm.js :: foodKindsGapOf). The label

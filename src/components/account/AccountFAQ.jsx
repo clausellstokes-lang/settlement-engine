@@ -17,14 +17,11 @@
  */
 
 // Use shared theme tokens (no private palette that can silently diverge):
-// BODY/MUTED/sans are the canonical parchment-theme values; SP spaces the stack.
-import { BODY, MUTED, sans, FS, SP } from '../theme.js';
+// BODY/sans are the canonical parchment-theme values; SP spaces the stack.
+import { BODY, sans, FS, SP } from '../theme.js';
 import { t } from '../../copy/index.js';
 import { FOUNDER_SEATS } from '../../config/tierFacts.js';
 import Disclosure from '../primitives/Disclosure.jsx';
-import Button from '../primitives/Button.jsx';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
 
 // THE ANSWERS' SLOTS (ABOUT-CURRENT A4, the chair's ruling S8, 2026-11-10): a count an
 // answer states renders from its constant, so the FAQ cannot drift from the Founders' Hall.
@@ -42,13 +39,9 @@ const Q_KEYS = [
   'aiOrSim',
 ];
 
-// `linkAccount` gates the closing self-help line's destination. On the public
-// About > FAQ tab the reader is off the Account page, so "your Account page"
-// renders as a ghost Button that routes there via onNavigate('account'). On the
-// Account page itself (the default), that link would point at the page the
-// reader is already on — a decoy — so the phrase stays plain text.
-export default function AccountFAQ({ linkAccount = false, onNavigate } = {}) {
-  const mobile = useIsMobile();
+// PLAIN REST 1 (the owner's point 15): the closing line that named the Account page printed on that page's own
+// Customer Support section, so it left; its linked form for the public FAQ had no caller.
+export default function AccountFAQ() {
   return (
     <div style={{
       display: 'flex', flexDirection: 'column', gap: SP.sm,
@@ -71,21 +64,6 @@ export default function AccountFAQ({ linkAccount = false, onNavigate } = {}) {
           </Disclosure>
         );
       })}
-      <div style={{
-        marginTop: 4, fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontStyle: 'italic',
-        fontFamily: sans,
-      }}>
-        {linkAccount
-          // Off the Account page (public About > FAQ): make the destination a
-          // real control so the first click lands instead of dead-ending in
-          // text. Ghost keeps it a low-stakes inline link, not a second CTA.
-          ? <>Customer Support is on{' '}
-              <Button variant="ghost" size="sm" onClick={() => onNavigate?.('account')}>
-                your Account page
-              </Button>.
-            </>
-          : 'Customer Support is on your Account page.'}
-      </div>
     </div>
   );
 }
