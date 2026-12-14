@@ -1719,3 +1719,74 @@ FOR THE OWNER, old beside new (while the Realm is closed; opened, the old return
 
 FOR THE JOINER: `src/components/howto/AboutManifesto.jsx`; `tests/components/doorsGuideAboutManifesto.test.jsx`;
 `tests/helpers/doorSites/works.js`.
+
+## SIGNED BY THE SEAT (N-96), DOORS 29
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/helpers/doorSites/works.js` | 19 rows | 20 rows | one row for `src/lib/seo.js`'s three search lines ((j)); the file's row in `selling.js` stands |
+| `tests/helpers/doorSites/works.js` | 20 rows | 21 rows | one row for `src/components/howto/AboutManifesto.jsx`'s Realm mark ((g)); the file's row in `guide.js` stands |
+| `tests/components/doorsGuideAboutManifesto.test.jsx` | the custom content mark is the page's only mark; with custom content opened, no mark on the page | the page's marks are exactly that mark and the Realm's; with custom content opened, exactly the Realm's | a count that moves by exactly the one mark (g) adds |
+| `src/components/howto/AboutManifesto.jsx` (a choice of form) | the mark on the last sentence's line, no comment | the mark on its own line under one comment line, as the page's custom content mark stands; lines after :254 move by two | the page's own precedent; no citation of those lines stands outside history |
+| (j)'s scope (a choice of reading) | the three ruled lines, or those and the server's own Gallery sentence | the three ruled lines only; the server's sentence (`api/_metaShell.js:84`) named and sent to the chair | the start file's "you add no word of your own" |
+
+## FOR THE OWNER'S SIGNING (DOORS 29)
+
+| what | old | new | the test that holds it |
+|---|---|---|---|
+| the first-paint closure, by `src/lib/seo.js` alone (this seat's estimate, minified as the build does, no build run) | raw 5,466, gzip 2,355, Brotli 1,993 | raw 5,759 (+293), gzip 2,405 (+50), Brotli 2,038 (+45) | `tests/build/vendorPdfLazy.test.js`, its first-paint budgets, on a fresh build of the joined tree (VERIFY_DIST) |
+
+## CLOSE (DOORS 29)
+
+DOORS 29 CLOSES WHOLE, its start file's order done: step 1 (the base); (j) row 5, the three search lines (arm
+`b8b13cde7d`, cure `97119ea27006`); (g) U1, the About paragraph's mark (arm `b3c3489247`, cure `2162620f8ec5`); this
+close. Plants 42 to 47 each red, each file equal after. Nothing taken again; no golden, no stored figure, no stored
+setting, no test skipped or weakened.
+
+THE LANE'S STANDING REDS AT THIS TIP, all the base's, none cured, none added (DOORS 28's eight, taken as named and not
+run again but where this seat's runs read them): `proseNumerics`; `playerFilesAtRest` (f); `sourceCitationIntegrity.walker`
+ARM 2; `phoneChromeFloor.census`; `accountImportSlice` "non-premium skips campaigns with a notice";
+`safetyReaderBytes`; `doorSites.walker` (DefenseTab.jsx and DefenseSecurity.jsx with no row; read again here, still
+exactly those two; JOIN CURES 3's lane carries their rows); `presumedThings.walker` ARM 1's two cases (DefenseTab.jsx's
+famine clause and its banked row; read again here, unchanged). `tests/ui/safetyReaderBytes.test.jsx` pins none of the
+surfaces this seat changed (a page's head, the About page are no town's reader page).
+
+FOR THE JOINER. The join merged this lane at `bda96c8b2d84`. Since then, DOORS 28 and DOORS 29 changed, outside
+`docs/`: `src/pdf/variants.js`; `src/components/gallery/galleryUtils.js`; `src/components/gallery/GallerySidebar.jsx`;
+`src/lib/gallery.js`; `src/lib/pricingMoments.js`; `src/lib/seo.js`; `src/components/howto/AboutManifesto.jsx`;
+`tests/helpers/doorSites/works.js` (five rows); `tests/lib/gallery.test.js`;
+`tests/components/doorsGuideAboutManifesto.test.jsx`; and six new arms (`doorsCuresExportPicker`,
+`doorsCuresGalleryFilters`, `doorsCuresPricingMoments`, `doorsCuresSearchLines`, `doorsCuresAboutCausal`, each
+`tests/...` by its name). MEASURED with `git merge-tree` against each seated lane's tip between 00:52 and 00:56 UTC (fetched by name):
+
+| lane | files this lane also changes | the merge | how to resolve |
+|---|---|---|---|
+| `lane/join-cures-3-2026-12-13` at `1fe1457400ff` | `tests/helpers/doorSites/works.js` | CONFLICT: both add rows at the table's end | keep every row of both sides, each once (its two rows, DefenseTab.jsx and DefenseSecurity.jsx; this lane's five); the order of rows does not matter to the walker |
+| `lane/plain-build-2026-12-13` at `68828496affd` | `tests/helpers/doorSites/works.js` (it re-words the `sectionHelp.js` row) | clean | take its row as it stands |
+| `lane/server-veil-2026-12-06` at `213be6d7a010` | `src/lib/gallery.js`, `tests/lib/gallery.test.js` | clean (other hunks: the veil's at the sanitizer and one import; this lane's at the filters' query and the door double) | keep both |
+| `lane/fifth-join-2026-12-13` at `d3cb5a140760`, and the engine-cure, engine-step, staple, people voices, plain surface, sign-in and tabs lanes | none | clean | |
+
+PLAIN BUILD 2 also moves the `institutions` pill of `src/copy/sectionHelp.js` (N-103 point 2 (a)), a file DOORS 26
+changed for row 8 and already in the join: not this lane's since the join's merge.
+
+FOR THE OWNER: EVERY SENTENCE THAT MOVED ON THIS LANE SINCE DOORS 27's CLOSE, in a person's words. Each holds while its
+door is closed; when the door opens, the old returns.
+
+| where a person meets it | old | new |
+|---|---|---|
+| a saved town's Export sheet: the Campaign State card's line, and its tip | "The living-world snapshot: state, the war front & pantheon, and the timeline." | "The snapshot: state and the timeline." |
+| the Gallery's filters, Surface | the switches "Importable", "Has patron deity", "Has image", "Has comments", "Curated only", "Featured only" | the same without "Has patron deity" |
+| the card after a free account's third save | "Wanderer caps at 3 saves. Cartographer unlocks unlimited saves, the neighbour network, and full export." | "Wanderer caps at 3 saves. Cartographer unlocks unlimited saves and full export." |
+| the card after a town is first made canon | "Cartographer adds editing after generation, the living realm, and unlimited export. Everything else works the same on the free tier." | "Cartographer adds editing after generation and unlimited export. Everything else works the same on the free tier." |
+| a search result or link preview for the Guide | "How to use SettlementForge, from a first town to the living world, with a reference and the common questions." | "How to use SettlementForge from a first town on, with a reference and the common questions." |
+| a search result or link preview for the Gallery, as the app sets it | "Browse settlements and realms shared by the SettlementForge community." | "Browse settlements shared by the SettlementForge community." |
+| every page without its own line, and the site's description that search engines read on every page | "Living tabletop-RPG settlements with economies, factions, NPCs and history, simulated as a world that keeps running." | "Living tabletop-RPG settlements with economies, factions, NPCs and history." |
+| the About page, the paragraph "The causal variables" (ending "That loop is why the war layer ends its own wars.") | no mark | the same words, then "Under development" in gold italic |
+
+RESUME PLAN (for a successor, alone): the start file's order is done. NAMED, NOT BUILT, unless the chair rules
+otherwise: (d) U5, (h) row 4, (e) row 7, (f) row 9 (N-101 point 5: it stays named), the pictures; and the server's own
+Gallery sentence for a scraper (`api/_metaShell.js:84`), sent to the chair, on no table. A successor builds only a unit
+the chair names, from this tip.
+
+DOORS 29 BUILT, its tip the commit that carries this section; closed by `date -u` 00:57 UTC on 2026-12-14. No pull
+request.
