@@ -14,6 +14,9 @@
  *            keeper on a reader's page) and `keeperFormInFace` where only the maker's page hands it a town.
  *   the seam (NAMES PAIR 3, N-135 point 5): the Power tab's seat row and its twin's, the holder's hats and the keeper
  *            sentence, as `rulingChainOf` reads them with the words the two pages hand in (`seatRowFacesOf`).
+ *   batch 3 (NAMES PAIR 3): THE MAKER'S ALONE, not read here: the powers' view's steward's place (`patronage.js ::
+ *            dmPowerViewOf`), mounted only off the public and player views (`PowerTab.jsx`, its twin), and in the printed
+ *            dossier only with `dmView`.
  */
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';

@@ -6,6 +6,8 @@
  * the office's door (`officeFace.js`), on the card (`npcComponents.jsx`), on the look's twin (`peopleView.js :: powerTailOf`)
  * and on the printed dossier's card (`pdf/lib/viewModel.js`, its `powerLine`). Where no own title is searched and right, the
  * plain word alone. The keeper of an empty seat holds the office in the caretaker's form of the pair. Over one born town of every culture at every size; every anchor a literal.
+ * NAMES PAIR 3, batch 3: the powers' view (`patronage.js :: dmPowerViewOf`, the ruling three's steward's place) prints the
+ * keeper's caretaker form of the pair, as a table does.
  */
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';
@@ -20,6 +22,7 @@ import { CULTURE_PROFILE_KEYS } from '../../../src/data/cultureProfiles.js';
 import { cardOfficeOf, cardPowerLine, governingNameOf } from '../../../src/domain/people/cardPowers.js';
 import { OFFICE_FACES, officeInFace, seatOfficeInFace } from '../../../src/domain/people/officeFace.js';
 import { seatKeeperOf } from '../../../src/domain/people/seatKeeper.js';
+import { dmPowerViewOf } from '../../../src/domain/people/patronage.js';
 
 afterEach(cleanup);
 
@@ -94,5 +97,12 @@ describe('NAMES PAIR 2 · the card\'s power line prints the office as the pair',
     expect(seatOfficeInFace(keeper, townOf('norse', 'town', 'Town Mayor'), OFFICE_FACES.PAIR, true)).toBe('Acting Mayor');
     expect(cardPowerLine(keeper, [], 'Town Council', true, seatOfficeInFace(keeper, townOf('germanic', 'town', 'Town Council'), OFFICE_FACES.PAIR, true))).toBe('Acting Mayor (Burgomaster), first of Town Council');
     expect(cardPowerLine(keeper, [], 'Town Council', true), 'the core\'s line without a face: as today').toBe('Acting Mayor, first of Town Council');
+  });
+
+  test('the powers\' view (NAMES PAIR 3, batch 3): the steward\'s place, the keeper\'s caretaker form of the pair', () => {
+    const l = LEADERS.find((x) => x.culture === 'latin' && x.size === 'metropolis');
+    expect(l && seatKeeperOf(l.town)?.id, 'the born Latin metropolis: its leader keeps the empty seat').toBe(l?.leader.id);
+    const steward = (dmPowerViewOf(l?.town).rulingThree || []).find((/** @type {any} */ r) => r.rank === 'steward');
+    expect(steward?.place, 'a table of the powers: the pair, in the caretaker\'s form').toBe('Acting Magistrate (Duumvir)');
   });
 });

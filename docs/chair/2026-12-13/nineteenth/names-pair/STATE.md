@@ -400,7 +400,8 @@ letter). This seat's session: session_01FbPLbd2MS4JwCBMTWaGoEM.
 | unit | what | sha |
 |---|---|---|
 | base | the three gates and the named guards at `261771aef5bc` (below) | no commit |
-| the seam | ONE OFFICE HAS ONE WORD ON ONE PAGE: the Power tab's seat row and its twin's take the office in its face from outside the core | (this commit) |
+| the seam | ONE OFFICE HAS ONE WORD ON ONE PAGE: the Power tab's seat row and its twin's take the office in its face from outside the core | `23cad2eac440` |
+| batch 3 | THE POWERS' VIEW: the steward's place, the keeper's caretaker form of the pair (the maker's alone) | (this commit) |
 
 ## THE BASE (at `261771aef5bc`)
 
@@ -449,6 +450,23 @@ letter). This seat's session: session_01FbPLbd2MS4JwCBMTWaGoEM.
   `dossierWordsHold` 1, `powerRegisterProves` 10), plus the 3 new cases red first. The base's own; nothing new.
 - WORDS A VISITOR READS, old beside new: `FOR-THE-OWNER.md` point 3 and its table (22 of the 66 born towns change).
 
+## BATCH 3: THE POWERS' VIEW (face PAIR; NAMES PAIR 2's RESUME PLAN point 3, rebuilt exactly)
+
+- `src/domain/people/patronage.js`: the import line of `keeperFormOf` gains, on the same line, `keeperFormInFace` and
+  `OFFICE_FACES`; the ruling three's steward's place is `keeperFormInFace(s, OFFICE_FACES.PAIR)` (a table of the powers:
+  the pair). No cited line moves.
+- RED FIRST: `tests/domain/people/officeFacePowerLine.test.jsx`, a fourth case: the born Latin metropolis's steward has
+  place "Acting Magistrate (Duumvir)"; red on the seam's tip ("Acting First Councillor"), green on the cure. THE PLANT
+  (PAIR made OWN): red; taken out, `patronage.js` sha256 `b498bb37072313bd` before and after.
+- THE GUARANTEE'S HEAD lists it THE MAKER'S ALONE, not a case of it: the panel mounts only off the public and player
+  views (`PowerTab.jsx:448`, its twin `PowerRegister.jsx:422`); the printed dossier's chapter only with `dmView`
+  (`pdf/lib/viewModel.js:193`).
+- THE EDGE GUARD by name with the import: green, no edge added.
+- NAMED FILES: the 28 test files that import `patronage.js`, the panel, the printed panel or the batch's test: on the cure
+  179 passed, 19 red cases; the same 28 on a base worktree at the seam's tip `23cad2eac440`: the same 19 red, case for case
+  (`powerRegisterProves` 10, `bar2PeoplePowers` 3, `handlerNotCrossed` 2, `phoneChromeFloor.census` 2,
+  `storedTitleHonorific127` 2). The base's own; nothing new.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -472,7 +490,7 @@ N-137 (seats me; its point 2). No entry newer than N-137 at 11:22 UTC.
    `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`,
    `tests/domain/people/officeFace*.test.*` (all green at this tip). The base figures above are this tree's (N-96 (d)).
 2. THE SEAM: BUILT AND PUSHED (this section).
-3. NEXT: BATCH 3, the powers' view's keeper place, THE PAIR (NAMES PAIR 2's RESUME PLAN point 3, rebuild exactly): in
+3. BATCH 3: BUILT AND PUSHED (this section). As it was written out, for the record: the powers' view's keeper place, THE PAIR (NAMES PAIR 2's RESUME PLAN point 3, rebuild exactly): in
    `src/domain/people/patronage.js` the import line `import { keeperFormOf } from './seatKeeper.js';` gains, on the same
    line, `import { keeperFormInFace } from './seatKeeperDisplay.js'; import { OFFICE_FACES } from './officeFace.js';`
    with a trailing comment, and the steward's place `{ place: keeperFormOf(s) }` becomes `{ place: keeperFormInFace(s,
@@ -482,7 +500,7 @@ N-137 (seats me; its point 2). No entry newer than N-137 at 11:22 UTC.
    panel mounts only off the public and player views, `PowerTab.jsx:448`; the twin says the owner's page alone; the
    dossier's chapter only with `dmView`). CHECK FIRST that `patronage.js` is outside the engine core's closure (the edge
    guard by name after the import).
-4. THEN, in this order, a batch a commit, pushed after each (NAMES PAIR 2's RESUME PLAN point 4 holds the file list):
+4. NEXT, in this order, a batch a commit, pushed after each (NAMES PAIR 2's RESUME PLAN point 4 holds the file list):
    lists and tables (PAIR); exports (an entry of a person PAIR, a sentence OWN); speech and sentences (OWN); the AI's
    inputs (a face each by what it prints, PLAIN where it cannot be told). Each batch: red first over the born towns, one
    plant a caller, THE GUARANTEE'S TEST GROWS with every surface that can reach a reader's page (red first), the edge

@@ -30,7 +30,7 @@ import { factsOf } from '../facts/factsOf.js';
 import { membershipsOf } from './membership.js';
 import { allegianceOf, criminalPowersOf, handlerNameableOf, hiddenMembershipOf, isCriminalPower } from './allegiance.js';
 import { CAPTURE_LINES, CAPTURE_RUNG_LABELS, PATRONAGE_LINES } from '../../data/people/dmPowerLines.js';
-import { keeperFormOf } from './seatKeeper.js';
+import { keeperFormOf } from './seatKeeper.js'; import { keeperFormInFace } from './seatKeeperDisplay.js'; import { OFFICE_FACES } from './officeFace.js'; // NAMES PAIR 2 (rebuilt by NAMES PAIR 3): the steward's place, the pair
 import { styledTitleOf } from '../../data/faceHonorifics.js';
 import { honorificSexOf } from '../../data/holderTitleForms.js'; import { titleShownIn } from '../display/churchLinesElsewhere.js'; // CULTURE-TRUE 127 (127-18): the sex from the stored title; SOUTH ASIAN BUILD 2, U1b (3): the patron line's role word
 
@@ -268,7 +268,7 @@ export function dmPowerViewOf(settlement) {
     return {
       rank, ...faceOf(card, s),
       // COHERENCE-POWERS-5 (N7): the keeper of an empty seat is labelled in the seat row's caretaker form (seatKeeper.js)
-      ...(rank === 'steward' && keeperFormOf(s) ? { place: keeperFormOf(s) } : {}),
+      ...(rank === 'steward' && keeperFormOf(s) ? { place: keeperFormInFace(s, OFFICE_FACES.PAIR) } : {}),
       openPowers: membershipsOf(card).filter((m) => m.power !== ruler).map((m) => ({ powerName: m.power, rank: m.rank })),
       answersTo: a ? { guild: a.power || a.house, handler: handler ? String(handler.name ?? '') : null } : null,
       lends,

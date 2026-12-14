@@ -29,7 +29,11 @@ Written by NAMES PAIR 2 and NAMES PAIR 3, kept current at every push. Plain word
    meanwhile." (was "Acting First Councillor ..."). Before this, one page could say "Mayor (Burgomaster)" on the card
    and "Mayor" on the seat row.
 
-Not yet built (each prints today's word until its turn): the powers' view, the lists and tables of people, the sheet for tonight, the
+4. YOUR OWN VIEW OF WHO RUNS THE TOWN (the panel on the Power page that players never see). Where the seat stands empty,
+   the ruling three's first place names its keeper as a table does, the pair in the caretaker's form: "Acting
+   Magistrate (Duumvir)" (was "Acting First Councillor"), in the born Latin-inspired metropolis.
+
+Not yet built (each prints today's word until its turn): the lists and tables of people, the sheet for tonight, the
 world book, the campaign book, the quotes and rumors.
 
 Kept as today, by the app's own build rule (these files load with the town's maker and cannot reach the culture's table
