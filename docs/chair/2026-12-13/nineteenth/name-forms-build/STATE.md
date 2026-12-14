@@ -1139,17 +1139,246 @@ HEAD letter for letter. Start file `prompts/START-NAME-FORMS-BUILD-8.txt` on the
 Named: r2r-hamlet-21 is a town of the Slavic-inspired culture, whose row this lane builds fourth; that row moves this pin
 (a name alone, the seat's to sign under N-96).
 
+
+## UNIT 2, THE NORSE-INSPIRED ROW (`c066874d6`)
+
+- NEW `src/data/people/nameFormPoolsNorse.js`: THE GIVEN NAMES ARE THE ROW'S OWN (the seat's reading, N-128 point 2 (c): it
+  stands): men 77, the list's 100 less the 19 `PEOPLES.tsv` marks, Domald of legend (N-26 point 6 (c)) and three second
+  spellings (Torvald, Sigmundr, Yngvar); women 76, the list's 51 own (its 86 less 27 marked and 8 held out: Mist, Gondul,
+  Jarnsaxa, Menja, the research's valkyries and giantesses; Yrsa and Drifa, N-26 point 6 (c); Hildr and Unnr, second
+  spellings), Idunn (the research's row A), the second reading's 23 (`names-check/FOR-THE-BUILDER.md` at `b046a89f8cde`)
+  and Aslaug, of a tale (N-126 point 2 (b)). ONE SPELLING, SIGNED BY THE SEAT (N-127 point 2 (f)): plain letters, "th" for
+  the thorn, "d" for the eth, the nominative "-r" dropped: Audr to Aud, Isgerdr to Isgerd, Thorbjorg, Alfdis, Bodvildr to
+  Bodvild, Hlif, Kraka, Thrudr to Thrud, Geirthrudr to Geirthrud; Jormundr to Jormund, Kolbeinn to Kolbein, Ulfhedinn to
+  Ulfhedin, Refr to Ref. The naming lists are untouched. The possessive's table (N-25 point 4 (d), N-27 point 4); 40 bynames,
+  9 trades and the Skald, 4 homes elsewhere, 6 rulers' bynames, every one "the X".
+- CHANGED `src/data/people/nameFormRows.js`: `NAME_FORM_ROWS.norse`, the weights as N-25 point 4 amends the measure's
+  table (middling and high: father 74, byname 13, mother 1, trade or home 12; countryfolk 79, 12, 1, 8; noble father 75,
+  byname 25; the ruler's byname), the one name alone (countryfolk by tier, 1/2, 1/2, 1/3, 1/5, 1/10, 1/10; every other
+  standing but the ruler's 1/5), the mark "the Young" only where the father's name is the bearer's own, the guard (shorter
+  than four letters; Bard, Finn, Pall, Aslaug).
+- CHANGED `src/generators/people/nameMaker.js`: `genitiveOf`; the given name re-picked from a row's own pools by the
+  keyed hash (no draw); the kinds `mother`, `byname`, `tradeOrigin`; the ruler's byname; `aloneElse`; a mark's
+  `sameFather`; `seatsFor` gives no seat where a row has no seat words. A row without these fields reads as before.
+- NEW `tests/generators/people/nameRowsNorse.test.js`, 9 cases: RED FIRST 8 of 9 with the row landed and the maker at its
+  base; 9 of 9 after. FIVE PLANTS, each 1 of 9 red and taken out (the given not re-picked; a woman bears "-son"; no one
+  alone but the countryfolk; a veiled card bears its trade; the mark on any man); `nameMaker.js` sha256 `b34e155af3697983`
+  before and after. SAID PLAINLY: a sixth plant (the mark's own father read as "-son" always) stayed green and proves
+  nothing, since the mark is a man's alone.
+- THE NAMED FILES OF THE READERS, 15 (the maker's seven, the reader's, the family's, the voices' six): 223 of 226 green on
+  both trees, the same 3 red (voicePlan 2, voicesBonds 1, the base's own). THE EDGE GUARD: the same four edges on both
+  trees; no edge of this row.
+- OVER 180 BIRTHS (`nf8-<culture>-<size>-<i>`, every culture pinned, base `2b07f17df` beside the tree): every other
+  culture's 120 BYTE FOR BYTE; all 60 Norse-inspired births move, the same 1,750 cards by id; no town's name moves; WOMEN
+  BEARING "-son" 870 TO 0; a whole name twice in a town 0; a held-out given name borne 0; "the Young" 9 cards. SAID
+  PLAINLY: the base and the tree ran at once, against COMMON point 5's one heavy run.
+- BYNAMES SEARCHED, 71 searches (N-25 point 9; N-128 point 2 (d) narrowed it after they ran): 60 stand, 10 struck, 1 held.
+
+| byname | verdict | the search found |
+|---|---|---|
+| the Stubborn | STANDS | plain senses only (dictionary.com, merriam-webster) |
+| the Red | STRUCK | an ethnic slur's sense (Wikipedia "Red (slur)"), a political slur's (dictionary.com) |
+| the White | STRUCK | a racial sense beside "Whitey" (vocabulary.com); held out by caution |
+| the Tall | STANDS | plain sense only |
+| the Little | STANDS | no sense found for the byname ("the little woman" a different phrase) |
+| the Quiet | STANDS | no derogatory sense found |
+| the Strong | STANDS | no derogatory sense found |
+| the Fair | STANDS | no sense found for the byname ("fair sex" a different phrase) |
+| the Bald | STRUCK | "baldy" is marked disparaging (dictionary.com); held out by caution |
+| the Stately | STANDS | no sense found |
+| the Lucky | STANDS | affectionate or plain senses only (Green's) |
+| the Grey | STRUCK | a racial slang sense (Green's, Wiktionary) |
+| the Learned | STANDS | no sense found |
+| the Far-Travelled | STANDS | a byname's rendering of the age (the Old Norse "farmadr" beside it) |
+| the Bold | STRUCK | a Polari sense and a teen sense (Green's) |
+| the Bearded | STANDS | the noun "beard" carries a slang sense; the byname none found |
+| the Broad | STRUCK | "broad" a sexist word for a woman (merriam-webster) |
+| the Wise | STANDS | "wise guy" a different phrase with slang senses; the byname none found |
+| the Wealthy | STANDS | no sense found |
+| the Eloquent | STANDS | no sense found |
+| the Cheerful | STANDS | no sense found |
+| the Hardy | STANDS | no sense found |
+| the Sharp | STRUCK | "a sharp" a swindler (Green's, dictionary.com) |
+| the Bright | STRUCK | a colorism sense (Green's) |
+| the Handsome | STANDS | affectionate or plain senses only |
+| the Slender | STANDS | no sense found |
+| the Sly | STANDS | the plain sense alone (dictionary.com) |
+| the Brave | STRUCK | the noun "brave" marked sometimes offensive (dictionary.com) |
+| the Steadfast | STANDS | no sense found |
+| the Mild | STANDS | no sense found |
+| the Well-liked | STANDS | no sense found |
+| the Shrewd | STANDS | plain or archaic senses only |
+| the Calm | STANDS | approving slang senses only (Green's) |
+| the Swift | STANDS | no sense found for the byname |
+| the Hasty | STANDS | the plain sense alone |
+| the Proud | STANDS | no sense found |
+| the Gentle | STANDS | no sense found |
+| the Fierce | STANDS | intensifier senses only (Green's) |
+| the Keen | STANDS | approving senses only |
+| the Unruly | STANDS | the plain sense alone |
+| the Merry | STANDS | the plain sense; a compound "merry-begotten" a different word |
+| the Faithful | STANDS | no sense found |
+| the Truthful | STANDS | no sense found |
+| the Patient | STANDS | no sense found for the byname |
+| the Watchful | STANDS | no sense found |
+| the Thrifty | STANDS | the complimentary word (dictionary.com) |
+| the Sturdy | STANDS | no sense found |
+| the Restless | STANDS | no sense found |
+| the Fearless | STANDS | no sense found |
+| the Smith | STANDS | the trade's sense alone |
+| the Shipwright | STANDS | the trade's sense alone |
+| the Carpenter | STANDS | occupational nicknames only, none derogatory (Green's) |
+| the Potter | STANDS | no sense found outside a fandom's puns on a book's hero |
+| the Brewer | STANDS | compounds only ("brewer's droop"), not the word |
+| the Weaver | STANDS | a local drivers' sense only (Green's) |
+| the Ferryman | STANDS | the trade's sense alone |
+| the Shepherd | STANDS | no sense found |
+| the Carver | STANDS | a knife's slang sense only (Green's), no sense of a person |
+| the Fisher | STRUCK | a toady's campus sense (Green's); held out by caution |
+| the Skald | STANDS | historical sense only |
+| the Poetess | HELD FOR THE CHAIR | sources call the word dismissive or offensive (an encyclopedia entry, a poetry guide); ruled at N-25 point 4 (e); held out until the chair rules |
+| the Easterner | STANDS | neutral (merriam-webster) |
+| the Westerner | STANDS | neutral (merriam-webster) |
+| the Southerner | STANDS | no slur sense of the word itself; slurs for Southerners are other words |
+| the Islander | STANDS | neutral; a slur on "island" is another word |
+| the Mighty | STANDS | no sense found (a ruler's) |
+| the Good | STANDS | no sense found (a ruler's) |
+| the Generous | STANDS | no sense found (a ruler's) |
+| the Peaceful | STANDS | no sense found (a ruler's) |
+| the Stern | STANDS | the plain sense alone (a ruler's) |
+| the Just | STANDS | no sense found (a ruler's) |
+
+### THE POSSESSIVE, THE WHOLE LIST'S ENDINGS (N-25 point 4 (d): the proof; NAME FORMS CHECK 1 reads it name by name)
+
+MEN (as fathers): Bjorn Bjarnarson; Gunnar Gunnarsson; Harald Haraldsson; Ivar Ivarsson; Knut Knutsson; Leif Leifsson; Magnus Magnusson; Olaf Olafsson; Ragnar Ragnarsson; Sigurd Sigurdarson; Thorvald Thorvaldsson; Vidar Vidarsson; Rorik Roriksson; Hakon Hakonarson; Brynjar Brynjarsson; Birger Birgersson; Dag Dagsson; Egil Egilsson; Finn Finnsson; Gorm Gormsson; Halfdan Halfdanarson; Ingvar Ingvarsson; Ketil Ketilsson; Ljot Ljotsson; Mord Mordsson; Njal Njalsson; Orm Ormsson; Palnatoke Palnatokesson; Rognvald Rognvaldsson; Sigvald Sigvaldsson; Snorri Snorrason; Ulf Ulfsson; Asmund Asmundarson; Bard Bardarson; Eindride Eindridesson; Floki Flokason; Grettir Grettisson; Heidrek Heidreksson; Hrafn Hrafnsson; Inge Ingesson; Jormund Jormundarson; Kolbein Kolbeinsson; Leidolf Leidolfsson; Nori Norason; Randver Randversson; Sigmund Sigmundarson; Styrkar Styrkarsson; Thorir Thorisson; Asgaut Asgautarson; Bodvar Bodvarsson; Eirik Eiriksson; Folki Folkason; Gudmund Gudmundarson; Helgi Helgason; Lodmund Lodmundarson; Nidud Nidudsson; Pall Pallsson; Ref Refsson; Thorkel Thorkelsson; Ubbi Ubbason; Vagn Vagnsson; Amleth Amlethsson; Birkir Birkisson; Eyjolf Eyjolfsson; Frodi Frodason; Gisli Gislason; Hrolf Hrolfsson; Illugi Illugason; Jokull Jokullsson; Kari Karason; Myrkjartan Myrkjartansson; Ogmund Ogmundarson; Raud Raudsson; Thorstein Thorsteinsson; Ulfhedin Ulfhedinsson; Vifil Vifilsson; Yngvi Yngvason
+WOMEN (as mothers): Astrid Astridarson; Brynhild Brynhildarson; Gudrun Gudrunarson; Helga Helguson; Ingrid Ingridarson; Sigrid Sigridarson; Thyra Thyruson; Ragnhild Ragnhildarson; Asa Asuson; Bodil Bodilarson; Estrid Estridarson; Alfhild Alfhildarson; Bergljot Bergljotarson; Dalla Dalluson; Geira Geiruson; Hild Hildarson; Inga Inguson; Jora Joruson; Katla Katluson; Magnhild Magnhildarson; Oddny Oddnyarson; Ranveig Ranveigarson; Thordis Thordisarson; Unn Unnarson; Vigdis Vigdisarson; Asdis Asdisarson; Bera Beruson; Dagny Dagnyarson; Hallgerd Hallgerdarson; Hildigunn Hildigunnarson; Jorunn Jorunnarson; Kolfinna Kolfinnuson; Ljot Ljotarson; Olof Olofarson; Ragna Ragnuson; Tofa Tofuson; Valdis Valdisarson; Aud Audarson; Borgny Borgnyarson; Dyrfinna Dyrfinnuson; Grima Grimuson; Hervor Hervorarson; Isgerd Isgerdarson; Kjara Kjaruson; Thorbjorg Thorbjorgarson; Alfdis Alfdisarson; Bodvild Bodvildarson; Hlif Hlifarson; Kraka Krakuson; Thrud Thrudarson; Geirthrud Geirthrudarson; Idunn Idunnarson; Ingirun Ingirunarson; Gunnvor Gunnvorarson; Ragnfrid Ragnfridarson; Holmfrid Holmfridarson; Thorgerd Thorgerdarson; Hallveig Hallveigarson; Hrefna Hrefnuson; Thorgunna Thorgunnuson; Geirrid Geirridarson; Gudrid Gudridarson; Gunnhild Gunnhildarson; Halla Halluson; Thorunn Thorunnarson; Thurid Thuridarson; Thorhalla Thorhalluson; Thorhild Thorhildarson; Freydis Freydisarson; Gyda Gyduson; Signy Signyarson; Groa Grouson; Thora Thoruson; Bergthora Bergthoruson; Steinunn Steinunnarson; Aslaug Aslaugarson
+
+Forms the rule as ruled prints that a reader may want to look at (built as ruled, named only): Jokullsson (the age wrote
+Jokulsson), Pallsson (Palsson), the "-e" names (Ingesson, Eindridesson, Palnatokesson), Mordsson (the age's Mord took
+"-ar" with a changed vowel), the women's "-ny" names (Oddnyarson).
+
+### WHAT THE ROW MOVES: TEN NEW REDS IN EIGHT FILES, base beside tree (the 16 files that hold a Norse surname, by name)
+
+At the base 6 red of 214; at the tree 16. NONE RE-PINNED by this seat (its line). Each, classed:
+
+| file | case | class |
+|---|---|---|
+| `bar3PeopleTies` | ROW r2r-village-0 ("Mord Bjarnarson and Dag Magnusson ...") | a name pin: the pair's names alone move; the seat's to sign (N-96) |
+| `bar3People2Rows` | KEEP r2r-village-29 ("Lofn Halfdarson paid Thorstein Ljotsson's bail ...") | a name pin, the same |
+| `councilSeatsOfTheKind` | the scholar town's seats ("Kolbeinn Amlethsson" to "Eindride") | a name pin, the same |
+| `tailCrisisBatch3` | r2s-indebted-thorp-1 ("Eir Ragnarsson of Household Council, who holds the seat ...") | a name pin, the same |
+| `tailTies3Batch1` | NOT (b): "Cannot read properties of undefined (reading 'structuralPosition')" | read first: a card found by its old name, by its look |
+| `personRenameReachesSentences` | C dp-thorp-87 ("a hold on Ragnarsson too"), C dp-metropolis-98 ("Hildigunn Illugason ...") | THE PREMISE: the later mention of a father's form in its town; the pick made again by the file's own rule, or a row |
+| `personRenameAiCopyBar` | the anti-vacuity counts: the bracketed people 245 to 190; after the lost card, more than 200 to 186 | FOR THE CHAIR: fewer namesakes are bracketed, since no whole name stands twice; a floor that would have to fall |
+| `namesInSentences.walker` | CN3ii twice, r2s-recently_betrayed-metropolis-0: "Hrolf" read as half of a man's name; "she" and "his" read as unnamed | FOR THE CHAIR: the walker's own `peopleOf` keeps names of two words or more, so a person of one name alone ("Hrolf", "Geirrid") is invisible to it; THE FORMS HOLD (the prose names the person whole). A guard's logic, not the seat's to sign |
+
+### HELD FOR THE CHAIR
+
+- "the Poetess" (N-25 point 4 (e)): the search finds the word called dismissive or offensive (an encyclopedia's entry, a
+  poetry guide). Held out; a woman bears no skald's byname until the chair rules.
+
+## WORDS A VISITOR WILL READ (NAME FORMS BUILD 8): ten people a tier, old beside new (the first Norse-inspired birth of each tier; a thorp has one card, a hamlet three)
+
+**nf8-norse-thorp-0**
+
+| title | old | new |
+|---|---|---|
+| the household elder | Böðvildr Bjornsson | Asa Randversdottir |
+
+**nf8-norse-hamlet-0**
+
+| title | old | new |
+|---|---|---|
+| the boat-headman | Bard Magnusson | Thorkel Ingvarsson |
+| the quarry master | Járnsaxa Andersson | Estrid |
+| the dairy farmer | Þorbjörg Ragnarsson | Geira |
+
+**nf8-norse-village-0**
+
+| title | old | new |
+|---|---|---|
+| the mine captain | Jörunnaek Magnusson | Signy the Southerner |
+| the priestess | Hallgerd Mordsson | Geirrid Folkadottir |
+| the bowyer | Sigurd Mordsson | Kolbein Snorrason |
+| the boat-master | Ranveig Olafsson | Olof |
+| the midwife | Asger Bjornsson | Vidar |
+| the waystation keeper | Rind Thorsson | Ljot |
+| the dairy farmer | Kolbeinn Magnusson | Floki the Watchful |
+| the ferryman | Pall Haraldsson | Gunnar the Ferryman |
+| the toll-keeper | Ivar Thorsson | Lodmund Ogmundarson |
+| the miller | Dagny Gunnarsson | Alfhild Ingvarsdottir |
+
+**nf8-norse-town-0**
+
+| title | old | new |
+|---|---|---|
+| the mayor | Thorstein Flokason | Hrafn |
+| the senior guild master | Vifil Ketilsson | Palnatoke |
+| the senior priest | Knud Asgersson | Inge Hallgerdarson |
+| the smuggler | Vidar Asgersson | Egil the Westerner |
+| the granary keeper | Lodmund Rognvaldsson | Myrkjartan Kolbeinsson |
+| the miller | Sif Njálsson | Hild Ljotsdottir |
+| the carriers' master | Gisli Kolbeinsson | Ivar the Easterner |
+| the sawyer | Egil Torvaldsson | Ulf Gunnarsson |
+| the almoner | Knud Torvaldsson | Hrolf Magnusson |
+| the foundling-keeper | Ubbi Bodvarsson | Rognvald |
+
+**nf8-norse-city-0**
+
+| title | old | new |
+|---|---|---|
+| the governor | Rind Ubbason | Estrid the Keen |
+| the senior guild master | Jarl Ragnarsson | Sigmund the Cheerful |
+| the watch commander | Egil Thorsson | Folki Roriksson |
+| the garrison commander | Vifil Egilsson | Myrkjartan Ulfsson |
+| the innkeeper | Eyjolf Hrollasson | Raud Gudmundarson |
+| the chief magistrate | Eyjolf Ulfsson | Ulf Pallsson |
+| the company captain | Ragna Ubbason | Asdis Vifilsdottir |
+| the blade captain | Bodil Sigurðarson | Ragnhild |
+| the collier | Astrid Gunnarsson | Bodil the Learned |
+| the wharfinger | Alfhild Grettisson | Thrud Bardardottir |
+
+**nf8-norse-metropolis-0**
+
+| title | old | new |
+|---|---|---|
+| the monarch | Lifolf Bjarnarson | Jormund the Generous |
+| the senior priest | Gudmund Ubbason | Hrolf Rognvaldsson |
+| the chancellor | Ulfhéðinn Sigmundsson | Ubbi the Calm |
+| the lady | Dalla Yngvarsson | Bodil Raudsdottir |
+| the lady | Unnr Haraldsson | Estrid Yngvadottir |
+| the exchange master | Rognvald Haraldsson | Asmund Jokullsson |
+| the network's head | Brynhild Yngvarsson | Thorgunna Asmundardottir |
+| the guild archmage | Geirþrúðr Gislason | Astrid |
+| the lord | Vidar Knarrarsson | Ketil |
+| the watch commander | Randver Ragnarsson | Dag Sigmundarson |
+
+## SIGNED BY THE SEAT (N-96) (NAME FORMS BUILD 8)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `nameFormPoolsNorse.js` | the list's two spellings of a name | one spelling, the plain convention (above) | N-127 point 2 (f) |
+
+## THE CLOSE (NAME FORMS BUILD 8)
+
+CLOSED AT ITS LINE, by its own estimate, after the Norse-inspired row: the ten moved reds' re-pins and rows (one probe and a
+ten-minute run base beside tree each) would cross it. Pushed: unit 1 (`94f3a1936`), the row (`c066874d6`) and this STATE.
+
 ## RESUME PLAN (NAME FORMS BUILD 8's, current: a successor starts here alone)
 
 The lane holds the join at merge 24 (`2aeec9fa90fa`). Read COMMON, your start file, this STATE whole (NAME FORMS BUILD 7's
-RESUME PLAN above is the ground of this one), N-122 point 4, N-123 to N-127 and every newer entry naming this lane. Scratch
-is lost: remake the probe as NAME FORMS BUILD 7's RESUME PLAN says. THE EDGE GUARD (N-120 point 2 (b)) before a push that
-changes an import under `src`.
-1. UNIT 1 IS BUILT (`94f3a1936`): the two signed rows of `bar3PeopleTies`, 2 of 12 red by name (hamlet-10, hamlet-3).
-2. THE ROWS, ONE CULTURE A COMMIT, exactly as NAME FORMS BUILD 7's RESUME PLAN item 2 words them, the Norse-inspired first,
-   then the Latin-inspired, then the Celtic-, the Slavic- and the Greek-inspired; the researched peoples built in with each
-   row (N-126 point 2 (c): the first lane's peoples from `names-check/FOR-THE-BUILDER.md` at `b046a89f8cde` with N-125 point
-   4's fourteen of a tale); the second lane's Mongols with the Steppe-inspired row and the Nahua with the
-   Mesoamerican-inspired row (N-127 point 2 (f), `names-check-b/FOR-THE-BUILDER.md` on `lane/names-check-b-2026-12-14` at
-   `998a946cc7e4`); the Japanese not this lane's; the Maya not built. One spelling a name and one convention through a
-   people's whole list, signed by the seat. A short list stands at what the record gives, with its shortfall.
+RESUME PLAN above is the ground of this one), N-122 point 4, N-123 to N-128 and every newer entry naming this lane. Scratch
+is lost: remake a clean base worktree outside the repository at the lane's tip and the probe as NAME FORMS BUILD 7's RESUME
+PLAN says. Sixteen files run by name take about ten minutes a tree: run them in the background, one tree at a time. THE EDGE
+GUARD (N-120 point 2 (b)) before a push that changes an import under `src`: four edges, none of this lane's.
+1. UNIT 1 AND THE NORSE-INSPIRED ROW ARE BUILT. Its guard: `tests/generators/people/nameRowsNorse.test.js`, 9 of 9.
+2. FIRST: THE ROW'S TEN MOVED REDS, the table above. The four name pins re-aimed by the seat under N-96 (a), each the same
+   case in its own town with its new names, in a commit of its own; `tailTies3Batch1` read, then re-aimed if it is a name;
+   `personRenameReachesSentences`' two premises found again by the file's own rule (a father's form's later mention, read
+   at lines near 490 and 516) or a STOP with the counts; `personRenameAiCopyBar`'s floor and the walker's `peopleOf` are THE
+   CHAIR'S, by message; "the Poetess", the chair's.
+3. THEN THE ROWS, ONE CULTURE A COMMIT: the Latin-inspired, then the Celtic-, the Slavic- and the Greek-inspired, as NAME
+   FORMS BUILD 7's RESUME PLAN item 2 words them; each draws its given names from pools of its own as the Norse-inspired
+   does (N-128 point 2 (c)); the Slavic-inspired row moves `bar3PeopleTies` KEEP r2r-hamlet-21 (a name pin, the seat's).
+   The Mongols (from `names-check-b/FOR-THE-BUILDER.md` at `998a946cc7e4`, N-128 point 5 (a)) with the Steppe-inspired row;
+   the Nahua with the Mesoamerican-inspired; the Japanese not this lane's; the Maya not built.
