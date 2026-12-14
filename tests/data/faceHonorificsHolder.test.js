@@ -59,10 +59,13 @@ const MOVE = Object.freeze([
 const KEEP = Object.freeze([
   ['r2r-town-11', 'Patrick MacNamara', 'male', 'the front man', 'Frontman Patrick MacNamara'],
   ['r2r-village-5', 'Jassim al-Farabi', 'male', 'the ferryman', 'Ferryman Jassim al-Farabi'],
-  ['r2r-thorp-0', 'Cosij Chan', 'male', 'the boat-headman', 'Headman Cosij Chan'],
-  ['r2r-thorp-0', 'Cuauhtli Ahau', 'male', 'the camp foreman', 'Foreman Cuauhtli Ahau'],
+  // the same cards by id (`npc_fishing_community`, `npc_woodcutter_s_camp`), renamed by the Mesoamerican-inspired row's day-name
+  // block (NAME FORMS D 3, N-96 (a))
+  ['r2r-thorp-0', 'Eight Lizard', 'male', 'the boat-headman', 'Headman Eight Lizard'],
+  ['r2r-thorp-0', 'One Deer', 'male', 'the camp foreman', 'Foreman One Deer'],
   ['r2r-town-10', 'Tamara al-Hassan', 'female', 'the foundling-mother', 'Mother Tamara al-Hassan'],
-  ['r2r-hamlet-43', 'Indira Chatterjee', 'female', 'the headman', 'Mukhiya Indira Chatterjee'], // the culture's own word, unsexed
+  // the same card by id (`npc_village_headman`), renamed by the South-Asian-inspired row's forms (NAME FORMS D 2, N-96 (a))
+  ['r2r-hamlet-43', 'Yashodhadevi from Aryagiri', 'female', 'the headman', 'Mukhiya Yashodhadevi from Aryagiri'], // the culture's own word, unsexed
 ]);
 
 describe('TAIL-TITLES-2 KT1 · the honorific takes the holder\'s word (one face, one word)', () => {

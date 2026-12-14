@@ -36,7 +36,9 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
   // RE-PICKED 2026-11-23 (THE FLIP, both birth laws lit): r2r-town-15's rivalry lit no longer draws the shared-trade line; the lowest r2r-town whose rival pair draws it
   // is town-95 (95 125 129 144 151 171 of 200)
   ['r2r-town-95', 'Every client Lei Tang wins is one Yang Dong lost'], // the pair shares a trade
-  ['r2r-hamlet-33', 'Chitragupta Acharya and Jyoti Chaudhary trained together and have competed ever since.'], // a shared past: any pair
+  // RE-PICKED (NAME FORMS D 2, the South-Asian-inspired row's forms): r2r-hamlet-33's rival pair no longer draws the shared past's
+  // line; the lowest r2r-hamlet whose rival pair draws it is hamlet-47 (47 54 56 of 0 to 59)
+  ['r2r-hamlet-47', 'Amandus son of Zoilus and Secunda trained together and have competed ever since.'], // a shared past: any pair
   ['r2r-hamlet-18', "Daigh O'Connor has hired away Rian Fitzgerald's best assistant."], // the draw is not moved: the same index's tension
   ['r2r-hamlet-23', 'Cassius Severus and Egeria Calvus will both present proposals at the next council session.'], // likewise
 ]);

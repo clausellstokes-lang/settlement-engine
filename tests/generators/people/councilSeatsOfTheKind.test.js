@@ -78,7 +78,9 @@ describe('D-4 (b): a one-kind governing power seats its own members of that kind
     // RE-AIMED 2026-12-14 by NAME FORMS MEET 1 (the second lane met, N-96 (a)): the Celtic-inspired row names the same three seats
     // anew, by card id (was Líadan O'Mahony, Scáthach Tobin, Blathnaid MacCulloch)
     expect(seatsOf(town.cnocham)).toEqual({ 1: 'Isolde ferch Gwrtheyrn', 2: 'Gormlaith Ní Dwyer', 3: 'Dub Choblaig NicGowan' });
-    expect(seatsOf(town.aryahalli)).toEqual({ 1: 'Priya Basu', 2: 'Manish Patil', 3: 'Shanti Mukhopadhyay' });
+    // RE-AIMED 2026-12-14 by NAME FORMS D 2: the South-Asian-inspired row names the same three seats anew, by card id
+    // (npc_citadel, npc_town_granary, npc_town_watch; was Priya Basu, Manish Patil, Shanti Mukhopadhyay)
+    expect(seatsOf(town.aryahalli)).toEqual({ 1: 'Girijadevi daughter of Lakshmana', 2: 'Chandrasekhar son of Nagendra', 3: 'Malavikadevi daughter of Anangapala' });
   });
 
   it('each town is dealt once: importance reads the new seats, and the DM view\'s ruling three are the seats', () => {

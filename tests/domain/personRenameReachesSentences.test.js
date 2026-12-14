@@ -40,11 +40,19 @@ const V_CONFIG = Object.freeze({ settType: 'city', population: 1500, tradeRouteA
  * card whose surname's possessive prints later in a line that names it): dp-city 0-599, dp-town 0-199 and dp-metropolis 0-199
  * at V_CONFIG; r2r-city 0-299, r2r-town 0-299 and r2r-metropolis 0-149 at the reader's dials (five hits, each another person
  * of the same surname). Before D-4 dp-city 0-149 held only dp-city-78.
+ * THE NAMES TOO (2026-12-14, NAME FORMS D 4, in the form N-137 point 3 (a) signed for `savedBeforeNorseM98` below): the
+ * Mesoamerican-inspired row names every card of Uxmalucan anew and draws no whole name twice, so no bracket stands; a town saved
+ * before D-4 is saved before the row too, and holds the three cards' names below (the birth at ff2447b81: the same ids) and the
+ * tie's two name keys.
  * @param {any} t @returns {any}
  */
 function savedBeforeD4V78(t) {
+  const named = { npc_power_noble_families: 'Dzuna Moo', npc_merchant_guilds_15_40: 'Chac Chel Koh (the senior guild master)', npc_brewery: 'Chac Chel Koh (the brewer)' };
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
   const tie = t.relationships.find((/** @type {any} */ r) => r.id === 'tie_npc_power_noble_families' && r.from === 'npc_power_noble_families' && r.to === 'npc_merchant_guilds_15_40');
   Object.assign(tie, {
+    npc1Name: 'Dzuna Moo',
+    npc2Name: 'Chac Chel Koh (the senior guild master)',
     description: 'Dzuna Moo once told a full room that Chac Chel Koh (the senior guild master) was the best pupil they had taught. Dzuna Moo has not said it since.',
     tension: "Chac Chel Koh (the senior guild master) has begun teaching Dzuna Moo's methods as Koh's own.",
     proseVariant: 7,
@@ -72,11 +80,28 @@ function savedBeforeNorseM98(t) {
   });
   return t;
 }
+/**
+ * K12's V dp-village-99 AS SAVED BEFORE THE SOUTH-ASIAN-INSPIRED ROW (2026-12-14, NAME FORMS D 2, in the form N-137 point 3 (a)
+ * signed for `savedBeforeNorseM98` above: the record's source moves, the assertion is unchanged). The row draws no whole name
+ * twice in a town, so the militia captain and the boat-headman no longer share a base and no bracket stands; a town saved before
+ * the row (the birth at aea99e6b2) holds the two cards' names and the healer's keyed goal below (the same ids and intent). NO
+ * BORN CARRIER of the case exists on the tree: no plan-V village of 0 to 199 holds two people of one base with a goal keyed by id
+ * to one of them that names the bare base.
+ * @param {any} t @returns {any}
+ */
+function savedBeforeSouthAsianV99(t) {
+  const named = { npc_citizen_militia: 'Pradeep Kapur (the militia captain)', npc_fisher_s_landing: 'Pradeep Kapur (the boat-headman)' };
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
+  const healer = t.npcs.find((/** @type {any} */ c) => c.id === 'npc_healer_divine_1st_level');
+  healer.goal.long = 'Clear the debt to Pradeep Kapur without anyone ever learning there was one.';
+  return t;
+}
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.V = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} });
   born.C = generateSettlementPipeline(birthConfig({ settType: 'town' }), null, { seed: 'dp-town-2', customContent: {} });
   born.V99 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} }); // the bare base (the chair's BUILD, 03:09)
+  born.V99S = savedBeforeSouthAsianV99(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-99', customContent: {} })); // K12's measured case, as saved before the South-Asian-inspired row
   born.V98 = generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'village' }), null, { seed: 'dp-village-98', customContent: {} }); // K12-S1 (READER 124d's stopper)
   born.T5200 = generateSettlementPipeline(birthConfig({ settType: 'thorp' }), null, { seed: 'dp-thorp-5200', customContent: {} }); // K12-S3 (READER 124d's F2). RE-AIMED 2026-12-14 by NAME FORMS BUILD 7 (N-57 point 4 (a) (3)): the name forms left no dp-thorp of 0 to 999 holding the shape; dp-thorp-5200 holds it under the forms as built (dp-thorp-1163 does too, in a culture whose row is not yet built, so it is passed over)
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS BUILD 9): under the Norse-inspired row (N-132 point 1) dp-thorp-87 prints no
@@ -333,7 +358,7 @@ describe('K12: THE BARE BASE IN A KEYED GOAL (the chair\'s ruling of 03:09 UTC o
     expect(getOriginalValue(rec.npcs[2], 'goal.long')).toBe(`Clear the debt to ${NEW} without anyone ever learning there was one.`);
   });
   it('V dp-village-99 (the measured case): the militia captain\'s keyed goal moves; the boat-headman\'s keyed goals do not; back byte for byte', () => {
-    const s = born.V99; const who = 'Pradeep Kapur (the militia captain)';
+    const s = born.V99S; const who = 'Pradeep Kapur (the militia captain)'; // as saved before the South-Asian-inspired row (NAME FORMS D 2)
     const person = s.npcs.find((/** @type {any} */ n) => n.name === who);
     expect(person && s.npcs.some((/** @type {any} */ n) => n.name === 'Pradeep Kapur (the boat-headman)'), 'the premise: two people of one base').toBeTruthy();
     /** @param {any} r @param {(id: string) => boolean} pick */
@@ -417,7 +442,10 @@ describe('K12-S1: A NEW NAME THAT HOLDS THE OLD ONE writes each form of the old 
         }
       }
     }
-    expect(renames, 'the premise: the reader\'s 36 renames').toBe(36);
+    // RE-PINNED 2026-12-14 by NAME FORMS D 2 (N-96 (a)): the South-Asian-inspired row names dp-village-99's two Pradeep Kapurs anew
+    // with no bracket, so both join the class: "Gopal from Padmaagam" (the boat-headman) and "Mohan son of Ravi" (the militia
+    // captain), four shapes each (was 36)
+    expect(renames, 'the premise: the reader\'s 44 renames').toBe(44);
     expect(faults).toEqual([]);
   });
   it('THE CLASS on a BRACKETED old name with a keyed goal (the bare base, the stripped possessive, the full name in one text): each shape written once, and back byte for byte', () => {
