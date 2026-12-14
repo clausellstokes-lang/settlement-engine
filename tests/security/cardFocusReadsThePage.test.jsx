@@ -32,7 +32,7 @@ const EMPTY = { campaigns: [], savedSettlements: [], settlement: null, aiSettlem
 const groups = (/** @type {Element} */ c) => [...c.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
 const subs = (/** @type {Element} */ c) => [...c.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')];
 const settle = () => act(async () => { await new Promise((r) => setTimeout(r, 250)); });
-const norm = (/** @type {string} */ h) => h.replace(/[:«»]r[0-9a-z]+[:«»]/g, '·id·');
+const norm = (/** @type {string} */ h) => h.replace(/[:«»]r[0-9a-z]+[:«»]/g, '·id·').replace(/_r_[0-9a-z]+_/g, '·id·') /* T-21 6 (b) (i): the framework's newer id form */;
 
 /** The page's lines and attributes, every group and tab, and the scrolls asked, as one string. @param {Element} container */
 async function walked(container) {
