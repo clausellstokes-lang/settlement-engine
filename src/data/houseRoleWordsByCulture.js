@@ -114,4 +114,14 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),
+  celtic: Object.freeze({
+    'the castellan': 'the keeper of the hillfort',
+    'the consortium speaker': 'the speaker of the guilds',
+    'the doge': 'the first citizen',
+    'the impresario': 'the chief harper',
+    'the jeweller': 'the goldsmith',
+    'the mayor': 'the first of the council', // N-39 point 4 (a)
+    'the postmaster': 'the relay keeper', // N-43 point 9 (c)
+    'the workhouse master': 'the labour-house master', // N-39 point 4 (a)
+  }),
 });

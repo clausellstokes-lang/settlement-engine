@@ -380,7 +380,7 @@ export const SIX_RULED_BY = Object.freeze({
 
 /** The cultures whose NEW and RULED cells wait whole: built one culture a commit, the five first (START-NAMES-BUILD-2 step
  * 5 (b)), then the six in N-38 point 3 (d)'s order: Latin-, Greek-, Norse-, Celtic-, Germanic-, Slavic-inspired. */
-export const NOT_YET_BUILT = Object.freeze(['norse', 'celtic']);
+export const NOT_YET_BUILT = Object.freeze(['norse']);
 
 const CREMATION = "the South Asian cremation rungs: the names' builder's step 6 (START-NAMES-ROWS-BUILD-1 point 5)";
 const WALKER_AFTER = "presumedThings.walker, ARM 1, after the walkers' amendment (N-31 point 6): its twin \"a permanent underground market\" names the thing market, which its house's stored name does not answer for the books";
@@ -388,6 +388,8 @@ const ALMS = 'N-43 point 9 (d): "Poor house" waits on its lines where a line say
 const HELD = "the church's and the manor's stored words, held for the owner (N-22 point 2 (b), N-39 point 4 (b); START-NAMES-ROWS-BUILD-4 (f)): no cell of the rows' builder touches them";
 const LEAF_PINS = "the leaf's test, churchLinesElsewhere.test.js (not this lane's file): its cases pin a house of the six, or a line of its house, as stored; named for the chair (NAMES ROWS BUILD 6)";
 const WALKER_TEMPLE = "presumedThings.walker, ARM 1: its cell or its lines' twins name the thing temple, which its house's stored name does not answer for the books (NAMES ROWS BUILD 6)";
+const WALKER_DRUID = "presumedThings.walker, ARM 1: its measure's in-place word for the resident priest, \"the druid\", names the thing druid, which its house's stored name does not answer for the books (NAMES ROWS B 2)";
+const FAMILY_TIERS = "the door's guarantee's case (houseNameRowsFive.test.js): its born village holds Dwellings (15-100), which prints the same name as the withheld rung beside it (N-129 point 4 (c), HELD WITH A FAMILY'S TIERS, named and not built); the three rungs wait together (NAMES ROWS B 2)";
 const LINES = 'its lines: a line carries the word the new name leaves, and no ruled phrase makes it true (START-NAMES-BUILD-2 step 5 (b); twins proposed to the chair)';
 
 /** A NEW or RULED cell that waits, by culture and stored name, with its reason. It prints as today.
@@ -482,6 +484,15 @@ export const WAITING = Object.freeze({
     'Coaching inn': 'N-43 point 9 (a): "Crossroads hostel" waits on its lines (a line of coaches or of a relay of horses takes a twin or is withheld)',
     'Vintner': 'HOUSE NAMES CHECK 2: "Wine merchant" waits on its lines',
     'Almshouse': ALMS,
+    'Access to parish church': LEAF_PINS,
+    'Parish churches (10-30)': LEAF_PINS,
+    'Burial grounds and charnel house': LINES,
+    'Gladiatorial school': LINES,
+    'Colosseum/arena': LINES,
+    'Graveyard': WALKER_DRUID,
+    'Dwellings (1-8)': FAMILY_TIERS,
+    'Dwellings (5-25)': FAMILY_TIERS,
+    'Dwellings (15-100)': FAMILY_TIERS,
   }),
   germanic: Object.freeze({
     'International trade center': 'N-39 point 4 (b): "Merchants\' hall" waits on its lines where a line says exchange',
@@ -753,6 +764,41 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Gladiatorial school': /\b(gladiat\w*|lanista)\b/i,
     'Colosseum/arena': /\b(gladiat\w*|colosseum)\b/i,
   }),
+  celtic: Object.freeze({
+    'Shepherd collective': /\bcollective\b/i,
+    'International trade center': /\b(international|trade cent\w*)\b/i,
+    'Wayside inn': /\binns?\b/i,
+    'Travelers\' inn': /\binns?\b/i,
+    'Inn (multiple)': /\binns?\b/i,
+    'Docks/port facilities': /\bfacilit\w*/i,
+    'Jeweller': /\bjewell?ers?\b/i,
+    'Wayside shrine': /\b(road\w*|wayside)\b/i,
+    'Parish church': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (2-5)': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (50-100+)': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish burial grounds': /\b(congregation|house of worship|sexton|parish)\b/i,
+    'Village headman': /\bheadman\b/i,
+    'Mayor and council': /\b(mayor\w*|elected)\b/i,
+    'Guild consortium': /\bconsorti\w*/i,
+    'City-state government': /\b(city-state|doge)\b/i,
+    'Democratic assembly': /\b(democra\w*|voters?|ordinances?)\b/i,
+    'Advanced water infrastructure': /\b(aqueducts?|fountains?|infrastructure)\b/i,
+    'Town hall': /\b(administrative|bureau\w*|clerks?|town hall)\b/i,
+    'City hall': /\b(administrative|bureau\w*|clerks?|city hall|civic building)\b/i,
+    'Palace/government complex': /\b(government complex|ministr\w+|bureau\w*|palace)\b/i,
+    'Workhouse': /\bworkhouses?\b/i,
+    'Town walls': /\b(stone|masonry|towers?)\b/i,
+    'City walls and gates': /\b(stone|masonry|towers?)\b/i,
+    'Massive walls and fortifications': /\b(stone|masonry|towers?|walls?)\b/i,
+    'Barracks': /\b(barracks|garrisons?)\b/i,
+    'Garrison': /\b(garrisons?|barracks)\b/i,
+    'Multiple garrisons': /\b(garrisons?|barracks)\b/i,
+    'Citadel': /\b(citadel\w*|castle\w*)\b/i,
+    'Free company hall': /\bfree compan\w*/i,
+    'Opera house': /\b(opera\w*|impresario)\b/i,
+    'Brothel (red light district)': /\bred[- ]light\b/i,
+    'Red light district': /\bred[- ]light\b/i,
+  }),
 });
 
 /** A face's role word that follows a built row, by culture and the stored title (the readers' faces as N-20 point 11
@@ -850,6 +896,16 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the postmaster': 'the relay keeper',
     'the printer': 'the bookseller',
     'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
+  celtic: Object.freeze({
+    'the castellan': 'the keeper of the hillfort',
+    'the consortium speaker': 'the speaker of the guilds',
+    'the doge': 'the first citizen',
+    'the impresario': 'the chief harper',
+    'the jeweller': 'the goldsmith',
+    'the mayor': 'the first of the council',
+    'the postmaster': 'the relay keeper',
     'the workhouse master': 'the labour-house master',
   }),
 });
