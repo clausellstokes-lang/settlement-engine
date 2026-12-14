@@ -1025,3 +1025,14 @@ Compendium's catalogs, operations and Living World prints old lines: the joiner'
 4. THE CLOSE: OLD-NEW whole; SIGNED BY THE SEAT; the pictures; what was not built; FOR THE JOINER.
 
 PLAIN BUILD 4 BUILT, its tip the commit that carries this line. No pull request.
+
+## AFTER THE CLOSE: THE CHAIR'S MESSAGE OF 03:00 UTC, READ AT 03:29 UTC (it reached this seat after the close), BUILT
+
+The six were built from N-110 on the record; this message words three of them more exactly, and binds as the start
+file does. BUILT (03:30 UTC): P17 says its one exception plainly ("A task that fails refunds its credits
+automatically, except a daily-life narration that fails after a paragraph has reached you.", the task menu and the
+FAQ); P19 gives the true price ("A settlement's narration costs five credits, or two on a fast model.", in words, so
+the numerals' ratchet does not rise; TYPED in the copy, not read from the charge's table, and listed so); the owner's
+list names each deciding file and line. P14, P16, P24, P25, P3 stand as built at `50ba8b65c` (each within the
+message's words). RUNS BY NAME: the pricing bands, `sellingDoors`, the launch lock's pricing file, `localeParity`:
+green; `proseNumerics` and `styleLaw` red as classed, by the same figures. No test moved.

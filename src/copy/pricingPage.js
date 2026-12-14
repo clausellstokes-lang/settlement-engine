@@ -109,7 +109,7 @@ export const pricingPage = {
       // VERIFIED at the edges (creditFlow.ts runCreditedCall; generate-narrative
       // refundPolicy.ts): a failed task refunds automatically. Partial-success
       // nuance carried in the FAQ, not silently dropped.
-      failurePolicy: 'A task that fails before it gives you anything refunds its credits automatically.',
+      failurePolicy: 'A task that fails refunds its credits automatically, except a daily-life narration that fails after a paragraph has reached you.',
       workedHeading: 'What a month actually costs',
       worked: [
         { persona: 'A weekly-table DM', formula: 'interpret ×4 + brief ×2', tasks: [['interpret', 4], ['brief', 2]] },
@@ -179,7 +179,7 @@ export const pricingPage = {
       },
       {
         q: 'What if an AI task fails?',
-        a: 'A task that fails before it gives you anything refunds its credits automatically. If the core generation succeeds but an optional polish step fails, you keep the result you paid for.',
+        a: 'A task that fails refunds its credits automatically, except a daily-life narration that fails after a paragraph has reached you. If the core generation succeeds but an optional polish step fails, you keep the result you paid for.',
       },
       {
         q: 'Do I need a card to try it?',

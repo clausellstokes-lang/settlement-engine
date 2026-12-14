@@ -213,10 +213,10 @@ have to do for each old line to stand, is `PROMISES-CUT-TO-THE-TRUTH.md` beside 
 | the free card, the dossier's price line | Keep any dossier's PDF for $2.99, yours to re-download | (the same words, now with "Available at launch" beside them while purchases are closed) |
 | the Surveyor card | Bring your own key: connect your own Anthropic or OpenAI key and pay your provider directly for inference. Tasks then run without touching your credit balance. | Bring your own key: connect your own Anthropic key and the Surveyor's tasks run on it, billed to you by Anthropic. Each task still costs its credits. |
 | the Founder charter | A seated chair carries 30 credits. | (gone) |
-| the credit packs' head | A credit refines one settlement's data into narrated prose. Buy in bulk for a deeper discount. Credits bought in a pack do not expire. | Credits pay for narrations and AI tasks, each at its price in the task menu. Buy in bulk for a deeper discount. Credits bought in a pack do not expire. |
+| the credit packs' head | A credit refines one settlement's data into narrated prose. Buy in bulk for a deeper discount. Credits bought in a pack do not expire. | A settlement's narration costs five credits, or two on a fast model. Buy in bulk for a deeper discount. Credits bought in a pack do not expire. |
 | the task menu's head | Every AI task has a flat price. The engine may take one pass or ten underneath. The price is the price. | Every AI task has a set price in credits, however many passes it takes. |
 | the task menu, under the table | Dollar figures are estimates at the starter-pack rate. Task prices in credits are flat and do not vary. | Dollar figures are estimates at the starter-pack rate. Each task costs the credits shown; a narration costs fewer on a fast model. |
-| the task menu, its last line; the FAQ "What if an AI task fails?" | A task that fails refunds its credits automatically. | A task that fails before it gives you anything refunds its credits automatically. |
+| the task menu, its last line; the FAQ "What if an AI task fails?" | A task that fails refunds its credits automatically. | A task that fails refunds its credits automatically, except a daily-life narration that fails after a paragraph has reached you. |
 | the FAQ "What happens to my worlds if I cancel?" | When a subscription ends, the free tier's 3 saves stay active. The rest ... | When a subscription ends, every save is frozen, and you can reactivate up to 3 of them. The rest ... |
 
 ## 9. The Compendium (PLAIN BUILD 4, by ruling (y))
