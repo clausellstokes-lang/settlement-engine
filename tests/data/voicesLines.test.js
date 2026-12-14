@@ -18,9 +18,9 @@ const liar = Object.entries(LIAR_LINES).flatMap(([group, rows]) => rows.map((row
 
 describe('the said lines (the first load, 197 lines, and the second writers\' 65, 48, 5 and A3\'s 6, B3\'s 5, and the chair\'s 2, appended: 328 in 54 pools; and PEOPLE VOICES 1\'s 235 in 47 pools of a person\'s card: 563 in 101; and PEOPLE VOICES 2\'s 225 in 45 pools of the place and 30 in 6 of the hearth: 818 in 152)', () => {
   it('holds every line of the writer once, filed by its kind and state', () => {
-    expect(said).toHaveLength(197 + 65 + 48 + 5 + 6 + 5 + 2 + 235 + 225 + 30 + 30); /* RUMORS 1: the whisper's 30 in 6 pools (`docs/chair/2026-12-13/nineteenth/rumors/R2-whisper-lines.tsv`) */ // PEOPLE VOICES 2: what a person likes and cannot stand of the place, and the hearth (`docs/chair/2026-12-13/nineteenth/people-voices-2/P2-place-lines.tsv`, `P2-hearth-lines.tsv`); PEOPLE VOICES 1: the twelve grounds' lines, the roots' 50 and the memory's 15 among them (`docs/chair/2026-12-13/nineteenth/people-voices/P1-person-lines.tsv`); and writer A's five for the infiltrated crisis's own pool (V-3 (A)); A3's six, B3's five; the chair's crisis.rising.6 (V-9 (3)) and inn-ordinary.9 (V-9 (4))
-    expect(Object.keys(SAID_LINES)).toHaveLength(54 + 47 + 45 + 6 + 6);
-    expect(new Set(said.map(({ row }) => row.id)).size).toBe(328 + 235 + 225 + 30 + 30);
+    expect(said).toHaveLength(197 + 65 + 48 + 5 + 6 + 5 + 2 + 235 + 225 + 30 + 30 + 10); /* PEOPLE VOICES 3: the hearth's two named pools, 10 lines (`P2-hearth-lines.tsv`) */ /* RUMORS 1: the whisper's 30 in 6 pools (`docs/chair/2026-12-13/nineteenth/rumors/R2-whisper-lines.tsv`) */ // PEOPLE VOICES 2: what a person likes and cannot stand of the place, and the hearth (`docs/chair/2026-12-13/nineteenth/people-voices-2/P2-place-lines.tsv`, `P2-hearth-lines.tsv`); PEOPLE VOICES 1: the twelve grounds' lines, the roots' 50 and the memory's 15 among them (`docs/chair/2026-12-13/nineteenth/people-voices/P1-person-lines.tsv`); and writer A's five for the infiltrated crisis's own pool (V-3 (A)); A3's six, B3's five; the chair's crisis.rising.6 (V-9 (3)) and inn-ordinary.9 (V-9 (4))
+    expect(Object.keys(SAID_LINES)).toHaveLength(54 + 47 + 45 + 6 + 6 + 2);
+    expect(new Set(said.map(({ row }) => row.id)).size).toBe(328 + 235 + 225 + 30 + 30 + 10);
     const ABBR = { inst: 'institution', trad: 'tradition' };
     for (const { pool, row } of said) {
       const [, kind, state] = /^SAID\.(\w+)\.([\w-]+)\.\d+$/.exec(row.id) || [];

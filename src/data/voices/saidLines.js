@@ -5946,6 +5946,43 @@ export const SAID_LINES = deepFreeze({
         dismissive: { text: 'None of your business.' },
       } },
   ],
+  'person.hearth-courting-named': [
+    { id: 'SAID.person.hearth-courting-named.1', speaker: ['own-person'], slots: ['other'],
+      versions: {
+        welcoming: { text: '{other} and I are courting, and I\'m happier than I\'ve been in years.' },
+        transactional: { text: 'If {other} and I go on as we are, there\'ll be a wedding to pay for.' },
+        cautious: { text: '{other} and I are courting; it\'s early days, so I\'ll say no more.' },
+        dismissive: { text: 'Courting {other}. Don\'t ask.' },
+      } },
+    { id: 'SAID.person.hearth-courting-named.2', speaker: ['own-person'], slots: ['other'],
+      versions: {
+        welcoming: { text: 'Most evenings I find some excuse to pass {other}\'s way.' },
+        transactional: { text: '{other} and I are putting a little by, in case.' },
+        cautious: { text: 'Everyone knows about {other} and me; I\'ll leave it at that.' },
+        dismissive: { text: '{other}? We\'re courting. That\'s all.' },
+      } },
+    { id: 'SAID.person.hearth-courting-named.3', speaker: ['own-person'], slots: ['other'],
+      versions: {
+        welcoming: { text: '{other} makes this whole place look brighter.' },
+        transactional: { text: 'A match with {other} is worth taking slowly.' },
+        cautious: { text: '{other} and I are taking our time, and that\'s how we like it.' },
+        dismissive: { text: 'Ask {other}, not me.' },
+      } },
+    { id: 'SAID.person.hearth-courting-named.4', speaker: ['own-person'], slots: ['other'],
+      versions: {
+        welcoming: { text: 'I\'ve {other} to look forward to, and it shows, I\'m told.' },
+        transactional: { text: 'When {other} and I marry, we\'ll do it properly.' },
+        cautious: { text: 'Courting {other} is a careful business, and we\'re careful.' },
+        dismissive: { text: 'Yes, {other}. Early days.' },
+      } },
+    { id: 'SAID.person.hearth-courting-named.5', speaker: ['own-person'], slots: ['other'],
+      versions: {
+        welcoming: { text: '{other} and I walk out most evenings, and I\'d not miss it.' },
+        transactional: { text: '{other} has a good head, and I like that in a match.' },
+        cautious: { text: '{other} and I keep our courting to ourselves.' },
+        dismissive: { text: '{other} and me. None of your business.' },
+      } },
+  ],
   'person.hearth-former': [
     { id: 'SAID.person.hearth-former.1', speaker: ['own-person'],
       versions: {
@@ -5981,6 +6018,43 @@ export const SAID_LINES = deepFreeze({
         transactional: { text: 'A clean parting is a cheap parting.' },
         cautious: { text: 'Old wounds heal slowly; I don\'t pick at them.' },
         dismissive: { text: 'Done with that.' },
+      } },
+  ],
+  'person.hearth-former-named': [
+    { id: 'SAID.person.hearth-former-named.1', speaker: ['own-person'], slots: ['other'],
+      versions: {
+        welcoming: { text: '{other} and I were married once; we parted kindly, and I still wish them well.' },
+        transactional: { text: '{other} and I split everything fairly when we parted.' },
+        cautious: { text: '{other} and I were married once. That\'s all I\'ll say.' },
+        dismissive: { text: '{other}? Was married to them. Over.' },
+      } },
+    { id: 'SAID.person.hearth-former-named.2', speaker: ['own-person'], slots: ['other'],
+      versions: {
+        welcoming: { text: '{other} and I get on better now than we did married.' },
+        transactional: { text: '{other} and I settled it plainly and went our ways.' },
+        cautious: { text: 'What was between {other} and me is past, and I leave it there.' },
+        dismissive: { text: 'Was married to {other}. Done.' },
+      } },
+    { id: 'SAID.person.hearth-former-named.3', speaker: ['own-person'], slots: ['other'],
+      versions: {
+        welcoming: { text: 'I still smile when I pass {other}.' },
+        transactional: { text: '{other} and I parted with nothing owed either way.' },
+        cautious: { text: '{other} and I keep a polite distance, and it suits us both.' },
+        dismissive: { text: '{other}. Old news.' },
+      } },
+    { id: 'SAID.person.hearth-former-named.4', speaker: ['own-person'], slots: ['other'],
+      versions: {
+        welcoming: { text: '{other} and I had good years, and I don\'t forget them.' },
+        transactional: { text: '{other} and I still deal fairly with each other.' },
+        cautious: { text: 'I don\'t talk about my marriage to {other}.' },
+        dismissive: { text: '{other}? Not my business now.' },
+      } },
+    { id: 'SAID.person.hearth-former-named.5', speaker: ['own-person'], slots: ['other'],
+      versions: {
+        welcoming: { text: 'I\'ll always think well of {other}.' },
+        transactional: { text: '{other} and I each took our own share; fair enough.' },
+        cautious: { text: '{other} and I nod when we pass, and that\'s enough.' },
+        dismissive: { text: '{other}. That\'s done with.' },
       } },
   ],
   'person.hearth-late': [

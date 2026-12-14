@@ -331,14 +331,15 @@ export function hearthGroundOf(s, npc, page) {
   const byId = new Map(page.npcs.map((n) => [str(n.id), n]));
   const b = bondsOf(s).get(id);
   /** @type {Array<{ pool: string, fill: Record<string, string>, tie: string }>} */ const options = [];
-  if (b?.present) {
-    const other = b.present.other ? byId.get(b.present.other) : null;
-    const tie = b.present.other ? pair('bond', b.present.other) : `bond:${id}`;
-    if (b.present.kind === 'courting') options.push({ pool: 'person.hearth-courting', fill: {}, tie });
-    else if (other && spokenNameOf(other) && placeDraw(`${key}.named::${id}`) < VOICES_TUNING.hearth.wedNamed) options.push({ pool: 'person.hearth-wed-named', fill: { other: spokenNameOf(other) }, tie });
-    else options.push({ pool: 'person.hearth-wed', fill: {}, tie });
-  }
-  if (b?.past) options.push({ pool: `person.hearth-${b.past.kind}`, fill: {}, tie: b.past.other ? pair('bond', b.past.other) : `bond:${id}:past` });
+  // WHERE THE OTHER HAS A CARD THE HOLDER NAMES THEM, always (PEOPLE VOICES 3, unit 3): the bond's named pool, the other
+  // through the one name door; a bond whose other has no card (and a late spouse, never on the roster) speaks its own pool
+  /** @type {(bond: { kind: string, other: string | null }, tie: string) => { pool: string, fill: Record<string, string>, tie: string }} */
+  const bondOption = (bond, tie) => {
+    const name = bond.other ? spokenNameOf(byId.get(bond.other)) : '';
+    return name ? { pool: `person.hearth-${bond.kind}-named`, fill: { other: name }, tie } : { pool: `person.hearth-${bond.kind}`, fill: {}, tie };
+  };
+  if (b?.present) options.push(bondOption(b.present, b.present.other ? pair('bond', b.present.other) : `bond:${id}`));
+  if (b?.past) options.push(bondOption(b.past, b.past.other ? pair('bond', b.past.other) : `bond:${id}:past`));
   const family = familyNameOf(str(npc.name));
   const roots = rootsOf(s);
   if (family && roots.get(id)?.kind !== 'withheld') {

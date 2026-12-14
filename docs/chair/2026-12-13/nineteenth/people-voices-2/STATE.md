@@ -441,6 +441,32 @@ retired). RUN BY NAME: `data/voicesLines`, `domain/voices/voicesPlaceGrounds`, `
   `domain/voices/voicePlan`: green but the base's one red (`voicePlan.test.js` dp-metropolis-10's liar, red at
   `c648ca694` and at `16922e6e1` alike, as PEOPLE VOICES 2's STATE classes it).
 
+## UNIT 3: THE HEARTH NAMES THE OTHER WHERE THE OTHER HAS A CARD (05:04 UTC)
+
+- TWO POOLS WRITTEN in `P2-hearth-lines.tsv`, five lines each, `{other}` through the one name door in all four versions:
+  `person.hearth-courting-named` and `person.hearth-former-named` (of a former spouse: fond, dry, guarded, curt; never a
+  slur, never an accusation, nothing of why it ended). One version re-worded before the build: the noun reader took
+  "mine" for a mine, so former-named.5 T reads "{other} and I each took our own share; fair enough.". No line declares a
+  need: every one is admitted wherever its bond stands.
+- THE PLAN (`personGrounds.js :: hearthGroundOf`, its `bondOption`): a present or past bond whose other has a card (on
+  the roster, with a name the door prints) ALWAYS speaks the named pool of its kind (`wed-named`, `courting-named`,
+  `former-named`); a bond whose other has no card speaks `hearth-wed`, `hearth-courting` or `hearth-former`; a late
+  spouse is never on the roster and speaks `hearth-late`. NOTHING IS CUT. `VOICES_TUNING.hearth.wedNamed` (0.6) FALLS
+  AWAY as a value (for the owner's signing, below). The options a holder has are as many as before, so the keyed draws of
+  which and whether move nothing else; no birth moves (the bonds test holds the record byte for byte), nothing is stored.
+- RED FIRST: `voicesBonds.test.js`, "the hearth names the other wherever the other has a card", red before the code
+  (`pv-village-0 Ottmar Schäfer person.hearth-wed: expected 'person.hearth-wed-named'`), green after. THE PLANT: a former
+  spouse with a card spoken of by the unnamed pool; red (`pv-village-0 Yolanda Klein person.hearth-former`); restored,
+  `personGrounds.js` sha256 `08833e50...c29a70` equal. After the plant, one type annotation on `bondOption` alone (the domain-strict gate refused the push without it;
+  no behaviour moves; the bonds test green again, 8 of 8).
+- Through the converter (530 rows in 106 pools in its block) and the door (`+10 added`, no id retired or re-worded). The
+  data test's counts move by the ten rows and two pools (signed below).
+- RUN BY NAME: the voices' 14 files under `tests/domain/voices/`, `data/voicesLines`, `security/voicesVeil`,
+  `components/{voicesShareSilent,cardRootsOwnerOnly,cardBondOwnerOnly,voicesOnlyInTheSlot,CardVoice,cardVoiceSites}`,
+  `lint/{stablePickIds.walker,presumptionClasses.walker,styleLaw.walker,voicesLinesImporters}`, `ui/peopleRollProves`: 25
+  of 27 files, 341 of 343; the two reds are the base's two (dp-metropolis-10's liar; "the live card reads the store's
+  town"), as PEOPLE VOICES 2's STATE classes them.
+
 ## SIGNED BY THE SEAT (N-96), PEOPLE VOICES 3
 
 | file | old | new | cause |
@@ -448,7 +474,15 @@ retired). RUN BY NAME: `data/voicesLines`, `domain/voices/voicesPlaceGrounds`, `
 | `tests/lint/stablePickIds.baseline.json` | 2 digests | 2 digests re-worded in place by the door | units 1 and 2's two re-worded lines; no id added or retired |
 | `P2-place-lines.tsv` (unit 1) | the chair's wording | taken as given | |
 | `P1-person-lines.tsv` (unit 2) | the chair's "Strength like {power}'s ..." | "Strength like that of {power} ..." | a plural power's name would print "Creditors's" (N-96 (b)) |
+| `tests/data/voicesLines.test.js` (unit 3) | 848 lines in 158 pools | 858 in 160 (`+ 10`, `+ 2`) | the hearth's two named pools |
+| `tests/lint/stablePickIds.baseline.json` (unit 3) | | 10 ids added by the door | the same rows |
 | `tests/data/voicesLines.test.js` (unit 2's arm) | the brief's class: no article, no adjective | the adjective's arm on the slots whose names carry an article | the whisper's "Poor {other}" prints right (N-96 (b)) |
+
+## FOR THE OWNER'S SIGNING (PEOPLE VOICES 3)
+
+- `voicesTuning.js :: VOICES_TUNING.hearth.wedNamed` (0.6) FELL AWAY as a value (unit 3): one whose other has a card
+  names them always. Old `{ odds: 0.3, wedNamed: 0.6, first: 0.5 }`, new `{ odds: 0.3, first: 0.5 }`.
+- NEW AND RE-WORDED VISIBLE LINES on the owner's page alone: unit 1's one, unit 2's one, unit 3's ten (`LINES-3.md` at the close).
 
 ## RESUME PLAN (PEOPLE VOICES 3)
 
@@ -456,7 +490,7 @@ A successor (on any account) starts from this file alone. Read COMMON-NINETEENTH
 the chair's entries on the record newer than N-113 that name this seat or lane. Units in order, each pushed alone:
 - U1 BUILT (above).
 - U2 BUILT (above).
-- U3: the two named hearth pools and the plan's change (start file, UNIT 3), red first with one plant.
+- U3 BUILT (above).
 - U4: three anchors in `tests/domain/voices/voicesBonds.test.js` (start file, UNIT 4).
 - U5: the sameness table, turned (PEOPLE VOICES 2's RESUME PLAN, U9), a measure only.
 - The close: `LINES-3.md` beside `LINES.md`; this section whole; `PEOPLE VOICES 3 BUILT <sha>` to the chair.

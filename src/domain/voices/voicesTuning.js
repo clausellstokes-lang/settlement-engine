@@ -23,7 +23,6 @@
  *     mixCame     the share of a town's people who came at which its people's mix reads "came", else "old"
  *   hearth      THE HEARTH (PEOPLE VOICES 2, START-PEOPLE-VOICES-2 (p), the owner's to sign):
  *     odds        of one who holds a bond or kin, how many hold the hearth (about one card in eight of all)
- *     wedNamed    of one wed to a person of the roster, how many speak of them by name
  *     first       of the hearth's holders whose card speaks while the hearth is fresh on the page and no place ground is,
  *                 how many speak of it first (the rest rank it among their grounds as before): rarer than the place's
  *
@@ -50,5 +49,5 @@ export const VOICES_TUNING = Object.freeze({
     wantWeight: 1,
     mixCame: 0.35,
   }),
-  hearth: Object.freeze({ odds: 0.3, wedNamed: 0.6, first: 0.5 }),
+  hearth: Object.freeze({ odds: 0.3, first: 0.5 }), // `wedNamed` fell away (PEOPLE VOICES 3, unit 3): one whose other has a card names them always
 });
