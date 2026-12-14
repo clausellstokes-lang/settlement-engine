@@ -189,7 +189,9 @@ the merged tree (05:59 UTC), equal to the joiner's table (its RESUME PLAN point 
 | unit | what | state | commit |
 |---|---|---|---|
 | 1 | ONE MERGE: `lane/fifth-join-2026-12-13` at `728f4b5e7c1866c2048bc5ca046e8668b268dc40` (the join after merge 23). No conflict. The one file both sides changed, `tests/lint/presumedThings.widened.register.json`, keeps both: this lane's sawmill row out (unit 8), the joiner's clergy row moved from `claimStanding.js` to `clergyLines.js`; it parses | BUILT, pushed | `a829063187` |
-| 2 | ROW F: A NAME PICKED FOR AN EVENT IS STORED WHOLE | BUILT (below) | this push |
+| 2 | ROW F: A NAME PICKED FOR AN EVENT IS STORED WHOLE | BUILT (below), pushed | `b0a4bcb4af` |
+| 3a | TOTALITY: two rows in `scripts/mutation-coverage-manifest.json`: `generators/claimsReadInHallForm` (merge 23) on the tree's admitted ref; `edgeFunctions/retentionWarningPlaceholders.contract` (merge 22) with a written rationale in its neighbours' form, citing the hosted lane's STATE for its red first and plant. TOTALITY green | BUILT | `430117c83e` |
+| 3b | THE ANCHORS WALKER: merge 21's six, each an `// anchored:` marker on the assertion's own line, every negative kept: `components/rumorsTabFaces` 4 (the tab's cards hold every telling and heard; a reader's face is exactly the mark), `domain/rumors/rumorWords` 1 (the same telling holds the wrong name), `domain/voices/voicesWhisper` 1 (named is the rumor's own people). The walker's one red left: `voicesBonds` 3, PEOPLE VOICES 4's (N-118 point 5). The three files green | BUILT | this push |
 
 ### ROW F, MEASURED AND BUILT
 
@@ -232,17 +234,36 @@ the rumors' files, merge 21), each a row that would let a file off a guard or a 
 `printedFigures.js` past its end since merge 23 shortened it, one in the veil's own STATE of the fifteenth chair and one in
 the eighteenth chair's engine step data: other seats' files, not edited here; named to the chair.
 
+## SIGNED BY THE SEAT (N-96), JOIN CURES 6
+
+| file | old | new | cause |
+|---|---|---|---|
+| `scripts/mutation-coverage-manifest.json` | no entry for 2 test files | 2 rows (unit 3a) | merges 22 and 23's new files |
+| three test files (unit 3b) | 6 bare negatives | each with its `// anchored:` marker on its own line | merge 21's new files |
+| the choice (COMMON point 16 (b)) | | row F's known kinds are the prefixes the code mints for a thing an event targets, with `inst` and `fac` (a fixture's and the sample town's short forms), so that every target the tests hand it keeps its label | |
+| the choice (COMMON point 16 (b)) | | unit 3b by markers alone, no positive line added: each negative's anchor already stands in the same test | |
+
+## FOR THE OWNER'S SIGNING, JOIN CURES 6
+
+Nothing: no golden, picture, stored figure, size or census of births moved; no sentence a person reads changed.
+
+## FOR THE JOINER, JOIN CURES 6
+
+This lane holds the join at `728f4b5e7c18` (unit 1). What a merge must keep:
+
+| unit | file | what a merge must keep |
+|---|---|---|
+| 2 | `src/domain/events/mutateHelpers.js` | `TARGET_KINDS` and `labelFromTarget` as written, after line 188 (the faction readers' rows at 52, 167, 168 and 170 unmoved) |
+| 2 | `tests/domain/events/pickedNameStoredWhole.test.js` | new; no manifest row owed (outside the enforcer dirs, no invariant token) |
+| 3a | `scripts/mutation-coverage-manifest.json` | the two rows after `stapleWithheldTraceLine`; a merge keeps both sides' rows |
+| 3b | the three test files | each marker ON THE ASSERTION'S OWN LINE |
+
 ## RESUME PLAN (JOIN CURES 6; kept current; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
    it. Read COMMON-NINETEENTH.md and `prompts/START-JOIN-CURES-6.txt` on the record and the paragraphs it points to, the
    chair's entries newer than N-116 naming this seat or lane, then this section. The base figures are step 1's above.
-2. BUILT: unit 1 (the merge, `a829063187`) and unit 2 (row F). Nothing of them is owed; the lane does not follow the join.
-3. NEXT, unit 3 (class (1), signed in advance): TOTALITY's two rows in `scripts/mutation-coverage-manifest.json`, each in
-   the form of its neighbours (`tests/generators/claimsReadInHallForm.test.js` on the tree's admitted ref, as unit 1 of
-   JOIN CURES 5 did; `tests/edgeFunctions/retentionWarningPlaceholders.contract.test.js` as its `edgeFunctions` neighbours
-   are), and the six anchors of merge 21 (`rumorsTabFaces` 4 at lines 51, 52, 63, 66; `rumorWords` 1 at 67;
-   `voicesWhisper` 1 at 55), each the positive form of the same assertion in the same test, true of the code, or an
-   `// anchored:` marker on the assertion's own line. NOT this lane's: `voicesBonds` 3 and ARM 1's two lines (PEOPLE
-   VOICES 4).
+2. BUILT: unit 1 (the merge, `a829063187`), unit 2 (row F, `b0a4bcb4af`), unit 3 (3a `430117c83e`, 3b). Nothing of
+   them is owed; the lane does not follow the join.
+3. SENT TO THE CHAIR, NOT THIS LANE'S unless it rules so: the reds found red the same on the base (row F's run above).
 4. Then unit 4: only what the chair names by message. Then the close: `JOIN CURES 6 BUILT <sha>`.

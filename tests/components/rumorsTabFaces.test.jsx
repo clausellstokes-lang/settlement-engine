@@ -48,8 +48,8 @@ describe('the Rumors tab: the maker\'s own page', () => {
       expect(card.querySelector('details')?.textContent).toContain(`${words[i].card.tab}: ${words[i].card.name}`);
     });
     expect(screen.getByTestId('rumors-teaser').textContent).toBe(MARK);
-    expect(tab.textContent).not.toContain(sentence());
-    expect(tab.textContent).not.toContain(DM);
+    expect(tab.textContent).not.toContain(sentence()); // anchored: the same tab holds every card's telling and heard, asserted just above
+    expect(tab.textContent).not.toContain(DM); // anchored: the same tab holds every card's telling and heard, asserted just above
   });
 });
 
@@ -60,10 +60,10 @@ describe('the Rumors tab: a reader\'s face loses the sentence and gains nothing'
       // node for node: the tab, the teaser, its one paragraph, the mark
       expect(outline(/** @type {Element} */ (container.firstElementChild))).toBe('div[rumors-tab](div[rumors-teaser](p(span[mark]())))');
       expect(container.textContent).toBe(MARK);
-      expect(container.textContent).not.toContain(sentence());
+      expect(container.textContent).not.toContain(sentence()); // anchored: the face's whole text is the mark, asserted on the line above
       expect(screen.queryByTestId('town-rumors')).toBeNull();
       for (const w of townRumorWordsOf(town)) {
-        for (const t of [w.telling, w.heard, w.so]) expect(container.textContent).not.toContain(t);
+        for (const t of [w.telling, w.heard, w.so]) expect(container.textContent).not.toContain(t); // anchored: the face's whole text is the mark, asserted above
       }
     });
   }
