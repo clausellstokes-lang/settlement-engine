@@ -44,6 +44,9 @@ const NAMED = Object.freeze({
   'src/domain/display/impairedListShown.js': 'a MATCHER: finds a roster house by the name the stored siege line (`viability.js`, written at birth) carries; the names it prints are that stored sentence\'s, read at print by unit 4 (CN-5)',
   // NAMES BUILD 5 (batch `src/domain/dossier`; N-33 point 3 (d): a service's label that is no house's name is NAMED with why)
   'src/domain/dossier/entityLinks.js': 'a SERVICE\'s label (`readCurrentName` and the services\' link targets): a service\'s own name, no house\'s; two service names equal house stored names ("Weekly market", "Black market bazaar") and are the service, not the house',
+  // NAMES BUILD 6 (batch `src/pdf/sections` (b))
+  'src/pdf/sections/SupplyChainFlow.jsx': 'its nodes print the houses `chainHousesOf` names, which reads the door handed the card\'s town (NAMES BUILD 4, batch `src/domain/display` (a)); the seam at the node reads that printed name; held by `tests/pdf/houseNamesPrintBatchB.test.jsx`',
+  'src/pdf/sections/EconomicsTrade.jsx': 'prints no house\'s name: its two `chainHousesOf` calls hand an empty roster, so they name no house, and its seam reads a custom chain\'s flow of goods',
 });
 
 /** The print sites not yet moved to the door; this list only shrinks. */
@@ -52,13 +55,7 @@ const PENDING = Object.freeze([
   'src/pdf/lib/headlines.js',
   'src/pdf/lib/viewModelBodySlices.js',
   'src/pdf/primitives/EntityRef.jsx',
-  'src/pdf/sections/DefenseSecurity.jsx',
-  'src/pdf/sections/EconomicsTrade.jsx',
   'src/pdf/sections/HistoryFounding.jsx',
-  'src/pdf/sections/Institutions.jsx',
-  'src/pdf/sections/NotableNPCs.jsx',
-  'src/pdf/sections/Services.jsx',
-  'src/pdf/sections/SupplyChainFlow.jsx',
   'src/pdf/sections/ViabilityAssessment.jsx',
 ]);
 
@@ -74,7 +71,10 @@ const PENDING_BEYOND = Object.freeze({
 });
 
 /** THE PENDING FIGURE, exact: both lists together; lowered by each batch that moves a file. */
-const PENDING_FIGURE = 12;
+// NAMES BUILD 6, batch `src/pdf/sections` (b), 2026-12-14: `DefenseSecurity.jsx` and `Services.jsx` moved (held by
+// `tests/pdf/houseNamesPrintBatchB.test.jsx`); `Institutions.jsx` and `NotableNPCs.jsx` already read the door (the card title, the
+// NPC's house, SOUTH ASIAN BUILD 1), their other seam reads keys or a SERVICE's own label (N-45 point 5); two NAMED. 12 to 6.
+const PENDING_FIGURE = 6;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);

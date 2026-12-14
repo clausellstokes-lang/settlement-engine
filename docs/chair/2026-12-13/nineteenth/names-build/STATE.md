@@ -836,3 +836,44 @@ and in each batch, each red at the head before it, case for case.
    list's matcher, `impairedListShown.js`, finding its houses where a twin rewrites that stored line), and the
    South-Asian-inspired cremation rungs said rung by rung in one message first (N-12 point 4 (f)). The joining only on
    the chair's word, with the proofs NAMES BUILD 2's FOR THE JOIN names; this seat's FOR THE JOIN adds the stale bundle.
+
+# NAMES BUILD 6: STATE (carried on from NAMES BUILD 5's, above)
+
+- **Seat:** NAMES BUILD 6, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the one
+  writer of `lane/names-build-2026-12-13`, seated at `d09f569df016c1255dfb75d3329c969c99cd8779` (read by name, equal to the
+  checkout). Start file `prompts/START-NAMES-BUILD-6.txt` on the record at `0f736cca0e1b`, its sha256 `1e4aaed8...cc819`
+  matched; COMMON-NINETEENTH, START-NAMES-BUILD-5, this STATE, N-77 points 1 and 2, N-45 point 5 and N-110 point 8 read.
+  N-112 was not on the record at seating (no stop, by the seating message).
+
+## STEP 1, THE BASE (03:41 to 03:45 UTC)
+
+`npm ci` exit 0; `typecheck:ratchet` 167, ceiling 167; `typecheck:domain:strict` 1113, ceiling 1113; `lint` 0 errors, 40
+warnings. The scan: 12 pending, by file: `tabs/ViabilityTab.jsx`; `src/pdf/lib/headlines.js`, `viewModelBodySlices.js`;
+`src/pdf/primitives/EntityRef.jsx`; `src/pdf/sections/` `DefenseSecurity`, `EconomicsTrade`, `HistoryFounding`,
+`Institutions`, `NotableNPCs`, `Services`, `SupplyChainFlow`, `ViabilityAssessment`. The base's other figures are NAMES
+BUILD 5's, taken as mine (N-96 (d)).
+
+## UNIT 2, BATCH `src/pdf/sections` (b) (03:45 to 03:57 UTC)
+
+The print's defence chapter names a force's house (`institutionDisplayNameShownIn`) and a criminal operation's house
+(`institutionHouseLabelShownIn`) through the door, handed the chapter's record; the Services chapter's pill for a service
+with no name of its own names its house through the door (`svcLabel(svc, town)`), the service's own name kept as stored (N-45
+point 5). Every edit on its own line (385 and 336 lines before and after). ROWS OUT WITHOUT A MOVE: `Institutions.jsx`
+(the card title reads the door since SOUTH ASIAN BUILD 1; its other seam reads are keys and, at line 291, a SERVICE's own
+label) and `NotableNPCs.jsx` (the NPC's house reads the door at line 67; line 210 labels that printed name). NAMED:
+`SupplyChainFlow.jsx` (its nodes are `chainHousesOf`'s, through the door with the card's town; held by an arm of the batch's
+test) and `EconomicsTrade.jsx` (its two `chainHousesOf` calls hand an empty roster, so they name no house). Test
+`tests/pdf/houseNamesPrintBatchB.test.jsx` (the planted table): red at the pushed head's files 6 of 18, green 18 of 18; a
+plant (the force's house not handed the record) reds 3, taken out, sha256 equal (`87b34f44...beffa374`). The scan 12 to 6.
+The 76 test files that name either chapter or the print: 17 red cases in 7 files, the same 17 at the pushed head by a run on
+a worktree there, the bodies of `layerBoundaries` and `writerReach.walker` equal line for line (`layerBoundaries`,
+`vendorPdfLazy`, `proseNumerics` 3, `writerReach.walker` 9, `pdfCureChainVenture`, `whoRunsThisTownDm` (the base's one),
+`safetyReaderBytes`).
+
+VISIBLE WORDS: the print's defence chapter (a force, a criminal operation) and a nameless service's pill, in a town of the
+five or a blend, name a house by the door's cell where the table holds one; a culture with no cell prints as today.
+
+NAMED BEYOND THE BAR (one line each, not built): `EconomicsTrade.jsx`'s PROC row and a custom chain's houses never print, the
+roster handed to `chainHousesOf` being empty. The Institutions tab's service door (`InstitutionsTab.jsx:361`, NAMES BUILD 2's
+batch (c)) hands a SERVICE's own name to the door, which N-45 point 5 says no service's label passes through; no row of the
+table equals a service's name today, so nothing prints differently.

@@ -25,7 +25,7 @@ import { cap, smart, label } from '../lib/format.js';
 import { StateProse } from '../primitives/StateProse.jsx';
 import { scoreBand } from '../../domain/display/defenseScoreBands.js';
 import { foodEnduranceLine } from '../../domain/display/defenseDisplay.js';
-import { institutionDisplayName } from '../../domain/display/institutionDisplayName.js';
+import { institutionDisplayNameShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // NAMES BUILD 6 (CN-4): a force's house through the door
 // ⛔ A SECOND `statusCase` import (from `components/new/labelLadder.js`) sat on THIS line: a duplicate of line 23, and `src/pdf` may not reach into `src/components`. Removed; the line is kept so the prose-numerics ratchet's frozen path:line identities below do not shift.
 
 // Armed-forces groups in render order, mirroring the web Defense tab.
@@ -192,7 +192,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Text style={{ ...type.body_em, fontSize: pt['9.5'], color: palette.ink, flex: 1, marginRight: 6 }}>
                       {/* UPKEEP-14 (the chair's row (1)): the label the roster prints ("Town gates"), never the catalogue key */}
-                      {institutionDisplayName(force.name) || force.name}
+                      {institutionDisplayNameShownIn(force.name, settlement) || force.name}
                     </Text>
                     {/* ⛔ NO "REQ" / "FORCED" BADGE (COHERENCE-UPKEEP-7, item 3; the round-three cut's class (b)): the
                         generator's provenance is not a fact of the town. */}
@@ -277,7 +277,7 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
                     {/* TAIL-EXPORTS-PDF-2 (the chair's ruling E18): the house by its label, the one display leaf
                         (institutionDisplayName.js :: institutionHouseLabel): no catalogue grade ("(Powerful)") beside
                         a power the record calls Minor or Suppressed. */}
-                    {typeof op?.name === 'string' ? institutionHouseLabel(op.name) : label(op)}
+                    {typeof op?.name === 'string' ? institutionHouseLabelShownIn(op.name, settlement) : label(op)}
                   </Text>
                   {/* SEAM-PDF item 1: the house's own mark, said before its note, as the Defense tab says it */}
                   {op?.mark && (
@@ -382,4 +382,4 @@ export function DefenseSecurity({ settlement, narrativeMode, vm, stateProse }) {
 
 export default DefenseSecurity;
 import { NO_FORCE_LEAD, NO_FORCE_REST } from '../../domain/display/noForceLine.js'; // TAIL-EXPORTS-PDF batch 1 (ruling E1)
-import { institutionHouseLabel } from '../../domain/display/institutionDisplayName.js'; // TAIL-EXPORTS-PDF-2 (E18)
+import { institutionHouseLabelShownIn } from '../../domain/display/institutionDisplayNameShown.js'; // TAIL-EXPORTS-PDF-2 (E18); NAMES BUILD 6 (CN-4): through the door
