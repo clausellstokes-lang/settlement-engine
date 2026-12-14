@@ -32,7 +32,9 @@ page's own switches. A raw id never prints. The maker's own page, not a shared o
   (a shared page with its switch on and off, the players' link) and the maker's own page as the control; each tab walked with
   every fold's body in the page.
 - The case set: 3 towns (a thorp, a town, a metropolis) x 4 faces x 11 store states, the six tabs read in each (the size alone);
-  a further 90 reader pages (5 towns, 3 faces, 6 tabs) searched for every id the records store.
+  a further 90 reader pages (5 towns, 3 faces, 6 tabs) searched for every id the records store; and a pass of the page's own
+  in-tab switches (2 towns x 3 reader faces x 6 store states, every press and search a reader can make read after it), proved
+  not vacuous by a run that lists each switch state read.
 
 ## THE ROWS
 | Row | Word |
@@ -47,10 +49,21 @@ page's own switches. A raw id never prints. The maker's own page, not a shared o
 | V1 unit 11 | NOT READ: no product line |
 | V2 Economics | DOES NOT STAND on my cases: the V1 unit 6 find, no other |
 | V3 Power | DOES NOT STAND on my cases: the V1 unit 9 find, no other |
-| V4 Institutions, V5 Services, V6 Resources | STAND on my cases, step (i); the page's own in-tab switches next |
-| V7 People, what changed since its reader | STANDS on my cases, step (i); the in-tab switches next |
+| V4 Institutions | STANDS on my cases (it offers a reader no press) |
+| V5 Services | STANDS on my cases, its searches read |
+| V6 Resources | STANDS on my cases (it offers a reader no press) |
+| V7 People, what changed since its reader | STANDS on my cases, its searches read |
+| THE PAGE'S OWN IN-TAB SWITCHES (V2 to V7) | read: every press and search a reader can make inside the six tabs, each read after it, a full store against an empty one on two towns; the only differences are the two finds, which persist under them |
 | A raw id never prints | STANDS: no stored id on any reader page read |
-| V8 | at the chair's word, when a switch's lane closes |
+| V8 | NOT READ: at the chair's word, when a switch's lane closes |
+
+THE CHAIR'S RULINGS MET (COMMON point 13). T-21 point 6 (b), the two form moves, is sound as worded. T-22 point 3 carries my
+form note on the People arm, and it is right that the control is never weakened. Nothing I met is wrong.
+
+## NOT READ, BY NAME
+- V8, until the chair's word. A phone's width. The maker's player view as a face of its own (its print reads the players'
+  face's switch; not walked as a fifth face). Units 3, 4, 8 and 11 (no rebuilt tab, or no product line). Step (ii) of each tab
+  beyond the arms of the tabs' lane (no other test of the rebuilt tabs was run by this seat).
 
 ## FAULTS OF THIS SEAT
 - The Power find's message was headed 21:41 UTC without `date -u` read before it; `date -u` read just after gave 21:39:20 UTC, so
@@ -62,5 +75,10 @@ page's own switches. A raw id never prints. The maker's own page, not a shared o
 2. Rebuild the harness from METHOD above: the old tab's module answering with the rebuilt tab (by a thin wrapper loaded before
    the cases, since a rebuilt view imports its old tab's file), the page mounted whole, each reader face against an empty store,
    the maker's own page the control, the same case unswitched as a second control.
-3. Go on at the first row above whose word is not final, in the table's order: the page's own in-tab switches of V4 to V7 (each
-   control a reader can press inside a tab, pressed, in a full store against an empty one); then V8 at the chair's word.
+3. Every row but V8 is closed. V8 waits on the chair's word: when a switch's lane closes, on that lane's tip, read what the
+   switch itself changed of the mounting and of the tab, by the builder's list FOR THE READER, with the harness's mock taken out
+   (the tab is then switched in the tree itself), each reader face against an empty store, the maker's page the control. The two
+   finds are read first there: each must stand cured, its arm green, its plant red.
+
+## THE CLOSE (22:14 UTC)
+FOR THE BUILDER went to the chair by message at 22:13 UTC, complete in itself. The close message carries this file's last sha.
