@@ -195,7 +195,7 @@ const storedNameOf = (instOrName) => (typeof instOrName === 'string' ? instOrNam
  * THE DOOR: A HOUSE'S NAME AS THIS TOWN PRINTS IT (SOUTH ASIAN BUILD 2; the chair's rulings N-6 point 3, N-8 point 4, N-11
  * point 2): the table's cell for the house's stored name and the town's culture (`plain` in a blend), else the seam's own
  * label (`institutionDisplayName.js :: institutionHouseLabel`, which takes no record). A record that names no culture, and
- * the six European-inspired cultures, print the label as today. Ids, keys and anchors stay on the stored name. Display only.
+ * a culture with no cell for the house, print the label as today. Ids, keys and anchors stay on the stored name. Display only.
  * @param {unknown} instOrName the house, or its raw name @param {Parameters<typeof resolveSettlementCulture>[0]} record
  * @returns {string}
  */

@@ -69,4 +69,15 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the speaker of the assembly': 'the speaker of the great assembly',
     'the workhouse master': 'the labour-house master',
   }),
+  latin: Object.freeze({
+    'the alewife': 'the wine seller',
+    'the cartographer': 'the surveyor',
+    'the coaching-inn keeper': 'the relay-inn keeper',
+    'the doge': 'the first citizen',
+    'the hospital\'s master': 'the chief physician',
+    'the impresario': 'the master of the hall',
+    'the mayor': 'the first magistrate',
+    'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
 });

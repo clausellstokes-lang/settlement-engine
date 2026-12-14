@@ -380,12 +380,14 @@ export const SIX_RULED_BY = Object.freeze({
 
 /** The cultures whose NEW and RULED cells wait whole: built one culture a commit, the five first (START-NAMES-BUILD-2 step
  * 5 (b)), then the six in N-38 point 3 (d)'s order: Latin-, Greek-, Norse-, Celtic-, Germanic-, Slavic-inspired. */
-export const NOT_YET_BUILT = Object.freeze(['latin', 'greek', 'norse', 'celtic', 'germanic', 'slavic']);
+export const NOT_YET_BUILT = Object.freeze(['greek', 'norse', 'celtic', 'germanic', 'slavic']);
 
 const CREMATION = "the South Asian cremation rungs: the names' builder's step 6 (START-NAMES-ROWS-BUILD-1 point 5)";
 const WALKER_AFTER = "presumedThings.walker, ARM 1, after the walkers' amendment (N-31 point 6): its twin \"a permanent underground market\" names the thing market, which its house's stored name does not answer for the books";
 const ALMS = 'N-43 point 9 (d): "Poor house" waits on its lines where a line says alms';
 const HELD = "the church's and the manor's stored words, held for the owner (N-22 point 2 (b), N-39 point 4 (b); START-NAMES-ROWS-BUILD-4 (f)): no cell of the rows' builder touches them";
+const LEAF_PINS = "the leaf's test, churchLinesElsewhere.test.js (not this lane's file): its cases pin a house of the six, or a line of its house, as stored; named for the chair (NAMES ROWS BUILD 6)";
+const WALKER_TEMPLE = "presumedThings.walker, ARM 1: its cell or its lines' twins name the thing temple, which its house's stored name does not answer for the books (NAMES ROWS BUILD 6)";
 const LINES = 'its lines: a line carries the word the new name leaves, and no ruled phrase makes it true (START-NAMES-BUILD-2 step 5 (b); twins proposed to the chair)';
 
 /** A NEW or RULED cell that waits, by culture and stored name, with its reason. It prints as today.
@@ -461,6 +463,10 @@ export const WAITING = Object.freeze({
   }),
   latin: Object.freeze({
     'Almshouse': ALMS,
+    'Access to parish church': LEAF_PINS,
+    'Parish churches (10-30)': LEAF_PINS,
+    'Major hospital': WALKER_TEMPLE,
+    'Hospital network': WALKER_TEMPLE,
   }),
   greek: Object.freeze({
     'Coaching inn': 'N-38 point 3 (b): "Guest house" waits on its lines (a line of coaches or of a relay of horses takes a twin or is withheld)',
@@ -635,6 +641,40 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Brothel (red light district)': /\bred[- ]light\b/i,
     'Red light district': /\bred[- ]light\b/i,
   }),
+  latin: Object.freeze({
+    'International trade center': /\b(international trade cent\w*|trade cent\w*)\b/i,
+    'Alehouse': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
+    'Ale house': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
+    'Coaching inn': /\bcoach\w*/i,
+    'Public bathhouse': /\bbathhouses?\b/i,
+    'Cartographer\'s workshop': /\bcartograph\w*/i,
+    'Cartographer\'s guild': /\bcartograph\w*/i,
+    'Access to parish church': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish church': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (2-5)': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (10-30)': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Parish churches (50-100+)': /\b(church|churches|parish|cathedral|chapel|bishop|sacrament|consecrated|congregation)\b/i,
+    'Burial grounds and charnel house': /\b(charnel|ossuary|bones? stacked)\b/i,
+    'Small hospital': /\b(hospitals?|infirmar\w*)\b/i,
+    'Major hospital': /\b(hospitals?|infirmar\w*)\b/i,
+    'Hospital network': /\b(hospitals?|infirmar\w*)\b/i,
+    'Druid Circle': /\bdruid\w*/i,
+    'Mayor and council': /\bmayor\w*/i,
+    'City-state government': /\b(city-state|doge)\b/i,
+    'Democratic assembly': /\bdemocra\w*/i,
+    'Town hall': /\btown hall\b/i,
+    'City hall': /\bcity hall\b/i,
+    'Palace/government complex': /\bgovernment complex\b/i,
+    'Free company hall': /\bfree compan\w*/i,
+    'Professional city watch': /\b(constables?|officers?)\b/i,
+    'Red light district': /\bred[- ]light\b/i,
+    'Brothel (red light district)': /\bred[- ]light\b/i,
+    'Workhouse': /\bworkhouses?\b/i,
+    'Rookery': /\brook\w*\b/i,
+    'Opera house': /\b(opera|impresario)\b/i,
+    'Bardic college': /\bbard\w*/i,
+    'Colosseum/arena': /\bcolosseum\b/i,
+  }),
 });
 
 /** A face's role word that follows a built row, by culture and the stored title (the readers' faces as N-20 point 11
@@ -687,6 +727,17 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the magistrate': 'the judge',
     'the rookery boss': 'the loft boss',
     'the speaker of the assembly': 'the speaker of the great assembly',
+    'the workhouse master': 'the labour-house master',
+  }),
+  latin: Object.freeze({
+    'the alewife': 'the wine seller',
+    'the cartographer': 'the surveyor',
+    'the coaching-inn keeper': 'the relay-inn keeper',
+    'the doge': 'the first citizen',
+    'the hospital\'s master': 'the chief physician',
+    'the impresario': 'the master of the hall',
+    'the mayor': 'the first magistrate',
+    'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),
 });
