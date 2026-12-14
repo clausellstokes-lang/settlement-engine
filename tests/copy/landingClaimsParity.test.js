@@ -122,9 +122,9 @@ describe('landing copy — claims-vs-enforcement parity (bar 13)', () => {
 
   // The seed's sentence left (the nineteenth chair's ruling (b), N-96 point 6): with the seed shown to no one it was
   // false as a person met it. The control that replays the fixture's own seed stands, and the golden master backs it.
-  it("'Forge this exact town' is backed by the golden master, and the seed's sentence is gone", () => {
+  it("'Forge this exact settlement' is backed by the golden master, and the seed's sentence is gone", () => {
     expect(landing.brief.deterministic).toBeUndefined();
-    expect(landing.brief.forgeExact).toBe('Forge this exact town');
+    expect(landing.brief.forgeExact).toBe('Forge this exact settlement');
     expect(has('tests/property/generatorGoldenMaster.test.js'), 'golden-master suite missing — the determinism claim is no longer proven').toBe(true);
     expect(has('tests/fixtures/generator-golden-master.json'), 'golden-master fixture missing').toBe(true);
   });

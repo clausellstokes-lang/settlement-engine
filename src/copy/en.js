@@ -63,7 +63,7 @@ export const en = Object.freeze({
   hero: {
     eyebrow:    'A simulator for Dungeon Masters',
     title:      'Forge a settlement worth running a campaign in.',
-    subtitle:   'Every street, every power, every reason the place hasn’t collapsed yet.',
+    subtitle:   'Every street, every power, every reason the settlement hasn’t collapsed yet.',
     cta:        'Begin a settlement',
     // ⚠ THE PROMISE IS SCOPED TO WHAT THE CODE ACTUALLY DOES (2026-09-18). It read
     // "Your first dossier is yours to keep", which claims durable ownership, and
@@ -73,7 +73,7 @@ export const en = Object.freeze({
     // a later visit in the same browser finds it (store/persistProjection.js). The
     // sibling `note` below carries the sign-in step, so this line does not have to.
     ctaSubline: 'No account needed. Your first dossier stays in this browser.',
-    note:       'Free anonymous generations are capped at town size. Sign in to push further.',
+    note:       'Without an account, settlements are capped at town size. Sign in to push further.',
     // ── Two-voice rewrite ───────────────────────────────────────────────
     v2: {
       headline:     'The town is simulated, so each piece explains the others.',
@@ -1627,7 +1627,7 @@ export const en = Object.freeze({
     callouts: {
       newDm: {
         eyebrow: 'For the new DM',
-        body:    'Captain Velda Marsh is corrupt because the wall-fund collapsed to pay for the salt-road garrison. Towns hang together when their problems explain each other.',
+        body:    'Captain Velda Marsh is corrupt because the wall-fund collapsed to pay for the salt-road garrison. Settlements hang together when their problems explain each other.',
       },
       worldbuilder: {
         eyebrow: 'For the worldbuilder',

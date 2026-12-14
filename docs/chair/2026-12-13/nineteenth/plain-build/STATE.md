@@ -651,3 +651,115 @@ SIGNED BY THE SEAT (N-96), unit 3:
 | `tests/ui/forgotPasswordFlow.test.jsx`, `tests/ui/setNewPasswordPage.test.jsx` | "check your email for a link", "your password is set" | "check your email for a reset link", "Password set." whole | S10, S16 |
 | `e2e/signin-escape-and-new-password.spec.js`, `e2e/signin-one-container.spec.js` | "Your password is set. Taking you to sign in", "Choose a new password" | "Password set.", "Set a new password" | S16, S14 |
 | `scripts/mutation-sweep.sh` | the plant on the reset page's old line | the plant on the recovery's close | S4 |
+
+## UNIT 4: ONE WORD FOR ONE THING (N-105 point 6), BUILT IN PART: THE LANDING (02:28 UTC on 2026-12-14)
+
+THE MEASURE: `one-word.tsv` (at `dec089fbe2a4`) holds 96 rows on this unit's six surfaces: LANDING 33, CREATE 21,
+COMPENDIUM 19, PRICING 16, FIRST-RUN 6, SIGN-IN 1. Read against the tree as it stands (each row's text searched in its
+file; the count's line numbers have drifted): 33 no longer stand (moved by units 2 to 4 of PLAIN BUILD 1 and 2, or by
+the join), 63 stand.
+
+BUILT, THE LANDING (each old beside new in `OLD-NEW.md`, section 1b): the place made is a settlement, by rule (a), in
+ten lines: the hero's subtitle (after L2) and its note; the opening's sub and its reassurance; the sample's callout;
+the forge stop's axiom; "Forge this exact settlement"; the voice's heading; the commons' heading and its first
+sentence. Each pin moved with its line (below).
+
+NOT ROWS OR NOT TOUCHED, BY ROW, WITH WHY:
+- The owner's lines (ruling (bb)): the eyebrow, "The town is simulated, so each piece explains the others." (L3).
+- A word in another sense (N-105 6 (h)): "Town" and "TOWN" as a size (the size picker, the sample's header, "forge a
+  Town", "capped at town size"); "You've forged today's free towns." (twice): the anonymous cap names its size set,
+  as `tests/copy/signInUnlocks.test.js` holds (the line must name each anonymous size); "worked out from the place:
+  where the road goes" (the site, not the settlement); "a bench beside a house" (a dwelling, the town's own voice).
+- The Realm's stop (`realm.body1`, `realm.body2`, "a record the engine wrote", "the towns around it"): it stands under
+  the doors' block mark (ruling (aa)): letter for letter.
+- The Cartographer card's "The living simulation: the Realm, ...": a part's own name, behind the same closed door.
+- The hero gauge's "rerolls" (`hero.v2.subline`, `sublineRerolls`): what a reroll is in the anonymous quota is
+  behaviour to read before a word moves; NAMED, NOT BUILT.
+- THE ABOUT PAGE PRINTS ITS OWN "Forge this exact town" (`howto/ForgeExactDemo.jsx`), PLAIN REST 1's surface: not
+  touched; so until that lane moves it, the landing's button and the About's say two words for one act. FOR THE
+  JOINER AND PLAIN REST 1.
+- CREATE: "Forge again" is already the one word; "Simulation spine" (a screen reader's label of the rail's card) is in
+  `PipelineRail.jsx`, whose head and label are row D1, PLAIN DOSSIER 1's (one writer for the file): named, not built.
+  FIRST-RUN: every row already moved. SIGN-IN: its one row is `authBlurb` (dead copy, unit 7).
+- NOT REACHED (the line): THE PRICING PAGE's 16 rows and THE COMPENDIUM's 19 (they go with units 6 and 5, on the
+  same files).
+
+RUNS BY NAME (02:17 to 02:27 UTC): 62 files (every test that imports the landing's copy, the hero, the landing's
+components, the sample, the About page; the walkers; the census). Red, each classed before: `phoneChromeFloor.census`,
+`proseNumerics`, `docCounts`'s migration count, `negativeAssertionAnchor.walker`, `styleLaw.walker`,
+`sourceCitationIntegrity` ARM 2 (the join's), and `voiceMechanics` (two look samples' files, RED THE SAME AT THE
+JOIN'S TIP: the join's). After the two size lines went back and the About's pin was left: every other file green.
+
+SIGNED BY THE SEAT (N-96), unit 4:
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/copy/copy.test.js` | the hero's subtitle "... the place hasn't collapsed yet." | "... the settlement hasn't collapsed yet." | rule (a) |
+| `tests/copy/landingClaimsParity.test.js` | "Forge this exact town" | "Forge this exact settlement" | rule (a) |
+
+## PLAIN BUILD 3: THE CLOSE (02:30 UTC on 2026-12-14), AT MY LINE
+
+By my own estimate the seat stands near 300,000; the pricing page (a promise table and 16 one-word rows), the
+Compendium (19 one-word rows and its MACHINERY and UNSURE rows) and dead copy would cross 350,000. So the seat closes
+here (YOUR LINE IS READ BOTH WAYS). `OLD-NEW.md` stands whole in the order a visitor meets the sentences: section 0
+(the sign-in), 1 and 1b (the landing), 2 to 6 as before.
+
+### UNITS (PLAIN BUILD 3)
+
+| # | unit | state |
+|---|---|---|
+| 1 | the base | read at `2c8ecbe3b045`; the three gates exit 0 (message only) |
+| 2 | the one merge of the join's tip `b595eb48f196` | `488eaee5f` (the merge), `d46d10b8f` (read; the hero's missed pin) |
+| 3 | the sign-in (S1 to S27) | `3752a228a` |
+| 4 | one word for one thing | THIS COMMIT, IN PART: the landing; Create, first run and sign-in have nothing left; pricing and Compendium not reached |
+| 5 | the Compendium | NOT BEGUN |
+| 6 | the pricing page | NOT BEGUN |
+| 7 | dead copy | NOT BEGUN |
+
+### STORED PICTURES NOT TAKEN AGAIN (for the pictures' one taking)
+
+None was named red by this seat's runs. Any stored picture of the sign-in's pop-up or pages, of the landing's hero,
+opening, brief, voice and commons prints old lines: the joiner's whole runs name them.
+
+### FOR THE JOINER
+
+- THE MERGE (unit 2): `b595eb48f196` is in this lane. The join's own reds carried in, each red the same at that tip:
+  `negativeAssertionAnchor.walker` (seven files), `styleLaw.walker` (`saidLines.js`), `voiceMechanics` (two look
+  samples' files), `sourceCitationIntegrity.walker` ARM 2 (two lines of `join-cures/STATE.md` quoting old addresses).
+- e2e specs run in a browser by no seat of this lane: `signin-escape-and-new-password.spec.js`,
+  `signin-one-container.spec.js` ("Password set.", "Set a new password"), and PLAIN BUILD 2's four.
+- FILES SHARED: with `lane/plain-rest-2026-12-14`: `src/copy/en.js` (the shell's "free towns" at `moments.anon_cap_hit`
+  left to it), `src/copy/landing.js` (the About page prints its own "Forge this exact town" in
+  `howto/ForgeExactDemo.jsx`); with `lane/plain-dossier-2026-12-14`: `src/copy/en.js`, `src/components/PipelineRail.jsx`
+  (not touched by this seat).
+
+### RESUME PLAN (a successor starts from this file alone, at this lane's tip)
+
+1. FIRST: COMMON, `START-PLAIN-BUILD-3.txt` (its rulings (y) to (cc) stand; its units 4 to 8 below), this file's
+   PLAIN BUILD 3 sections, and the chair's entries newer than N-106 that name this seat or lane (one reading was sent
+   for the chair at unit 3: S5, the Discord button; and the base reds the join carried in).
+2. UNIT 6, THE PRICING PAGE (the cheaper first, its table owed by name): by ruling (z), every sentence of what a plan or
+   purchase gives and every promise of money read ONCE against the code or setting that keeps it (`src/config/`
+   `pricing.js`, `tierFacts.js`, `entitlementLadder.js`, `src/copy/pricingPage.js`, the purchase and refund code;
+   `supabase` may be read, never changed or run). One table in this file: sentence, kept by, true or not, pushed and
+   sent BEFORE its words. A promise not kept, or kept only behind a closed door with no mark, is a STOP. Then its
+   words: the census's PRICING rows marked MACHINERY by COMMON point 15, and the 16 one-word rows (`one-word.tsv`,
+   surface PRICING): "engine", "simulation" as the name of what makes a settlement become "the simulator" /
+   "simulated" (N-106 4 (d)); "generate" becomes "forge"; "town" of a place not of that size becomes "settlement".
+   L17 is the owner's. A part's own name stands.
+3. UNIT 5, THE COMPENDIUM: the census's rows with surface COMPENDIUM and kind MACHINERY or UNSURE, by ruling (y) and
+   (aa), and the 19 one-word rows there (several are "character" meaning a letter of text: another sense, not rows).
+4. UNIT 7, DEAD COPY: `authBlurb.*` (no reader; `tests/copy/pricingP9.test.js` pins both bodies: a test that pins only
+   dead copy is the start file's to rule before it moves), `landing.brief.h2`, `.body` (PLAIN BUILD 2), the size lines
+   (C37), the rest of `generate.quickMode` and `.advancedMode`, `auth.email.label`, `auth.discord.label`,
+   `auth.google.label`; each after your own search.
+5. HOW: find each row's holders by a fixed-string search of the old lines and keys in `tests`, `e2e`, `scripts`; a
+   sentence and its pin move in one commit; a word in another sense is not a row (the anonymous cap's "free towns"
+   names its sizes); a sentence under a doors' mark is not touched. Run after each unit, besides its holders:
+   `styleLaw.walker`, `presumedThings.walker`, `sourceCitationIntegrity.walker`, `localeParity`,
+   `negativeAssertionAnchor.walker`, `proseNumerics`, `phoneChromeFloor.census`, `voiceMechanics`. The classed reds
+   are listed under unit 2 and FOR THE JOINER above.
+6. THE CLOSE: OLD-NEW whole (the Compendium and the pricing page after the Guide, section 6); SIGNED BY THE SEAT; the
+   pictures; what was not built, by row; FOR THE JOINER.
+
+PLAIN BUILD 3 BUILT, its tip the commit that carries this line. No pull request.

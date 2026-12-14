@@ -62,6 +62,25 @@ The eyebrow ("A simulator for Dungeon Masters") and the Founder's "Early access 
 | the replay, under its heading | One campaign, advanced four months. No account, the same read-outs the simulation produces. | One campaign, advanced four months. |
 | a page left open across an update | SettlementForge was updated while this page was open. Reload the page to forge with the new version. | SettlementForge has been updated. Reload to continue. |
 
+### 1b. The landing page: one word for one thing (PLAIN BUILD 3; N-105 point 6: the place made is a settlement)
+
+The owner's lines stand ("A simulator for Dungeon Masters", "The town is simulated, so each piece explains the
+others.", the Founder's line). "Town" where it names the size stands. The Realm's stop, behind its marked door, is
+not touched.
+
+| where | old | new |
+|---|---|---|
+| the hero, under the headline (after L2 above) | Every street, every power, every reason the place hasn't collapsed yet. | Every street, every power, every reason the settlement hasn't collapsed yet. |
+| the hero, the note under its button | Free anonymous generations are capped at town size. Sign in to push further. | Without an account, settlements are capped at town size. Sign in to push further. |
+| the landing's opening, under its headline | Forge a town and it comes with its economy, its people and the quarrel it is having this week. Then time runs, and the town answers for it. | Forge a settlement and it comes with its economy, its people and the quarrel it is having this week. Then time runs, and the settlement answers for it. |
+| the same, under its button | Free. No account needed to forge your first town. | Free. No account needed to forge your first settlement. |
+| the sample settlement, a callout | ... Towns hang together when their problems explain each other. | ... Settlements hang together when their problems explain each other. |
+| the forge stop, its last line | Every dossier answers the same question: given these constraints, what must this place be? | Every dossier answers the same question: given these constraints, what must this settlement be? |
+| the brief, its button | Forge this exact town | Forge this exact settlement |
+| the voice, its heading | The same town, in a voice for the table. | The same settlement, in a voice for the table. |
+| the commons, its heading | Towns others have forged. | Settlements others have forged. |
+| the commons, its first sentence | You have just read one town. | You have just read one settlement. |
+
 ## 2. The page that makes a settlement
 
 | where | old | new |

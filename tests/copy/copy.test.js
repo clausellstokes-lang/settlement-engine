@@ -143,7 +143,7 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     // The headline subtitle is what the first-visitor reads. Row L2 of the plain surface (the nineteenth chair,
     // 2026-12-14) took "Simulated in seconds, exported in a click." out: a wait and benefit talk. The eyebrow above it
     // keeps the simulator framing ("A simulator for Dungeon Masters", the owner's).
-    expect(t('hero.subtitle')).toBe('Every street, every power, every reason the place hasn’t collapsed yet.');
+    expect(t('hero.subtitle')).toBe('Every street, every power, every reason the settlement hasn’t collapsed yet.');
     expect(t('hero.subtitle').toLowerCase()).not.toContain('generated in seconds'); // anchored: the toBe above pins the line whole
     expect(t('hero.eyebrow').toLowerCase()).toContain('simulator');
   });
