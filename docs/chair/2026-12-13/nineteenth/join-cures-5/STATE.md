@@ -241,7 +241,8 @@ the eighteenth chair's engine step data: other seats' files, not edited here; na
 | merge | `lane/fifth-join-2026-12-13` at `2aeec9fa90fa002ebbebfd23976e99a8b1d812cf` (merge 24), once. No conflict; no file changed by both sides since `728f4b5e7c18`; the tree is the join's tip plus this lane's own changes, nothing else | BUILT | `b5c296d4d4` |
 | G | `tests/copy/firstDossierNoTeachingCard` 1: the anchor `Overview` left the copy file with the coach's sentences (merge 19). Re-aimed to the copy file's own `errors.dossierSection`, which `OutputContainer.jsx` reads (`t('errors.dossierSection')`); no sentence put back. 2 / 2 | BUILT | `024df168a5` |
 | H | `displayEconStoresFacetTimber` KEEP 1: MEASURED: `r2s-under_siege-metropolis-3`'s record holds no druid note at all (the tab prints what it holds). Green at `53e295e5af`, red at the fifth join's base `c1c205e7c6`; BISECTED (14 steps, scratch worktree) to `729fde6502`, ENGINE STEP 1 unit 2, the deposit withholding (E-115 point 3 (g), ruled (A), its moved set the roster's). The line is not wrong as a person reads it. The pin follows the ruling: re-keyed to `r2s-under_siege-metropolis-25`, the nearest of the family that prints the same line by the test's own predicate (0 to 24 print none). 4 / 4 | BUILT | `3d55683306` |
-| I | `sourceCitationIntegrity` ARM 2: on this tree 2 rows, not 4 (JOIN CURES 4's two were corrected on this lane at `3daf4df768`; the join's tip lacks that commit). `engine-step/data/m2-readers.md:227` re-aimed from lines 101 and 102 of `printedFigures.js` to lines 77 and 78, the same two lines (`withPrintedFigures`'s read of `incomeSources`). THE FOURTH, A STOP SENT TO THE CHAIR: `docs/chair/2026-12-04/fifteenth/veil-guard/STATE.md:99` cites line 91 of `printedFigures.js`, a read of the root `factions` roster (`powersWithShares(record.factions)`), taken by `2fa8e0a811` (2026-12-06, "the players' figures read no retired grouping"); the veil's own file; not edited | 1 BUILT, 1 STOPPED | `b3a4d6789c` |
+| I | `sourceCitationIntegrity` ARM 2: on this tree 2 rows, not 4 (JOIN CURES 4's two were corrected on this lane at `3daf4df768`; the join's tip lacks that commit). `engine-step/data/m2-readers.md:227` re-aimed from lines 101 and 102 of `printedFigures.js` to lines 77 and 78, the same two lines (`withPrintedFigures`'s read of `incomeSources`). THE FOURTH, A STOP SENT TO THE CHAIR: `docs/chair/2026-12-04/fifteenth/veil-guard/STATE.md:99` cites line 91 of `printedFigures.js`, a read of the root `factions` roster (`powersWithShares(record.factions)`), taken by `2fa8e0a811` (2026-12-06, "the players' figures read no retired grouping"); the veil's own file; not edited | 1 BUILT, 1 STOPPED, then RULED | `b3a4d6789c` |
+| I, the stop | RULED by the chair (its message of 07:04 UTC): the veil-guard STATE's line 99 cites the file alone, one line, no other character of that file. `sourceCitationIntegrity.walker` 18 / 18 | BUILT | the close's commit |
 
 ## SIGNED BY THE SEAT (N-96), JOIN CURES 6
 
@@ -253,6 +254,12 @@ the eighteenth chair's engine step data: other seats' files, not edited here; na
 | `tests/copy/firstDossierNoTeachingCard.test.jsx` | anchor `'Overview'` | anchor `errors.dossierSection`'s words | row G, the chair's message |
 | `docs/chair/2026-12-11/eighteenth/engine-step/data/m2-readers.md:227` | lines 101 and 102 of `printedFigures.js` | lines 77 and 78 | row I, a line re-aimed where the line read is unchanged |
 | the choice (COMMON point 16 (b)) | | unit 3b by markers alone, no positive line added: each negative's anchor already stands in the same test | |
+
+## SIGNED BY THE CHAIR, JOIN CURES 6
+
+| file | old | new | the chair's word |
+|---|---|---|---|
+| `docs/chair/2026-12-04/fifteenth/veil-guard/STATE.md`, line 99 | the citation of `printedFigures.js` at line 91 (a read taken by `2fa8e0a811`) | the file alone | its message of 07:04 UTC: a closed seat's account, which no running lane writes |
 
 ## LISTED FOR THE CHAIR'S ONE SIGNING, JOIN CURES 6
 
@@ -285,9 +292,18 @@ This lane holds the join at `2aeec9fa90fa` (merge 24; unit 1 took `728f4b5e7c18`
 1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
    it. Read COMMON-NINETEENTH.md and `prompts/START-JOIN-CURES-6.txt` on the record and the paragraphs it points to, the
    chair's entries newer than N-116 naming this seat or lane, then this section. The base figures are step 1's above.
-2. BUILT: unit 1 (the merge, `a829063187`), unit 2 (row F, `b0a4bcb4af`), unit 3 (3a `430117c83e`, 3b `61ce41930b`),
-   unit 4 (the merge of merge 24 `b5c296d4d4`; rows G `024df168a5`, H `3d55683306`, I `b3a4d6789c`). Nothing of them is
-   owed. The lane does not follow the join again unless the chair rules it.
-3. WAITING ON THE CHAIR'S WORD: row I's fourth citation (the veil's STATE:99, its thing gone, a STOP sent). SENT, NOT
-   THIS LANE'S unless ruled: the reds found red the same on the base (row F's run above).
-4. Then only what the chair names by message. The close: `JOIN CURES 6 BUILT <sha>` by message, at the chair's word on 3.
+2. BUILT AND CLOSED: unit 1 (the merge, `a829063187`), unit 2 (row F, `b0a4bcb4af`), unit 3 (3a `430117c83e`, 3b
+   `61ce41930b`), unit 4 (the merge of merge 24 `b5c296d4d4`; rows G `024df168a5`, H `3d55683306`, I `b3a4d6789c` and its
+   ruled row in the close's commit). Nothing of them is owed. This lane holds the join at `2aeec9fa90fa` (merge 24); A
+   SECOND MERGE OF THE JOIN'S TIP IS NOT THIS SEAT'S: JOIN CURES 7 takes the join's tip at its own base.
+3. FOR JOIN CURES 7, named by the chair (its message of 07:04 UTC):
+   (1) ROW J, NOT BEGUN: `components/institutionProvenanceBadges` 1 and `store/personRenameGuardWide` 1 (K12-S32), red at
+       merge 25's tip (`5b3d845e3de8837f75a1b75b638192e9d1eca486`). Class each by the merge that brought it (run it alone at
+       both parents); a mechanical defect of a test's form is cured by the cheapest honest move; anything else is a stop.
+   (2) NOT THE CURES' LANE'S, so that no successor chases it: `houseNameCallers.scan`'s six proving files and the house
+       names' walker rows (the rows' builder); `rumorWords.js` through the door, the ruin filter's roster and `cardsOf.js`'s
+       old read of the powers (the voices' builder); the built app's boot and the build tests' reds of that edge (the first
+       page's builder); `implementationPackets` (the chair's three rows, N-117 point 3 (b) and N-119 point 5).
+   (3) THE EDGE GUARD IS A RULE (N-120 point 2 (b)): a builder that changes an import under `src` runs
+       `tests/architecture/engineCoreLazyEdge.test.js` by name before its push and adds no edge.
+4. JOIN CURES 6 CLOSED at its line, at the tip that carries this line.
