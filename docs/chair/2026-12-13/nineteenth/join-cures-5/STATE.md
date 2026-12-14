@@ -1028,3 +1028,33 @@ THE ONE SIGNING as the table gives them. No sentence a reader sees changed.
 6. THE BASE FOR A SUCCESSOR (COMMON point 16 (d)): the joiner's figures for `b6ea4debd476`, with these changes by name:
    `styleLaw` green; `proseNumerics` 3 red by its (A) part alone; `negativeAssertionAnchor` and `seedLoopTotality` red only
    by other lanes' files; the five voices files, the drawer and `settlementdetail.smoke` green.
+
+# JOIN CURES 13
+
+Seat: JOIN CURES 13, a builder seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe), seated on
+`docs/chair/2026-12-14/twentieth/prompts/START-JOIN-CURES-13.txt` on the record at `3a607ac45b3d52281151d87b37f29d2e6cbef158`,
+sha256 `62641a181af1ad33082093ca6fb5a469f434dc4c60a949e3ca3652517408f078`, checked at seating. Session: its own,
+session_01ACmDYYDj123pYBKNaS4RJK. Lane read by name at seating (before 20:40 UTC, the first time read): `7c863e42e8c50acf6bddb6e98ef96867ec8c56ba`,
+equal. Read on the record: COMMON-TWENTIETH whole; the start files by pointer (JOIN CURES 12, 11, 9, 8, 7, 6); T-1, T-5
+point 6, T-6 point 5, T-16 point 7, T-17 point 3, T-18 (the entry that seats this seat); N-77 points 1 and 2. THE BASE
+(COMMON point 16 (d)): the joiner's figures and JOIN CURES 12's point 6 below; `npm ci` exit 0.
+
+## THE UNITS (each a commit of its own)
+
+| unit | what | state | commit |
+|---|---|---|---|
+| 1 | ONE MERGE OF THE JOIN: `lane/fifth-join-2026-12-13` at `a0e86455f4bd09a54730da10eeb88b6959e53ac9` (merge 49, PLAIN LAST 4, and the joiner's STATE), as the seating message names it (the join's lane had moved on to `499b5ef1dc85`; not merged). No conflict, `--no-ff`. The merged tree is the join's tree with this lane's own rows since merge 48 upon it (the twelve files of FOR THE JOINER, JOIN CURES 12) and nothing else. By name after it: the edge guard and the guard of the app's own voice green, 7 of 7 | BUILT | `c713eb666` |
+
+## RESUME PLAN (JOIN CURES 13; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. Clone whole (`git fetch --unshallow origin`), `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and
+   check `git rev-parse HEAD` against it. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the record
+   (`lane/chair-2026-11-08`), your own start file there, the chair's entries in `CHAIR-HANDOFF-TWENTIETH.md` newer than
+   T-18 that name this seat or lane, then this section.
+2. BUILT: unit 1 (above).
+3. OWED, in this order (START-JOIN-CURES-13 units 2 to 6): the coach's one line (`src/components/PostGenCoach.jsx`'s share
+   action hands `state: { panel: 'share' }` to `navigate`; red first in `tests/components/postGenCoach.test.jsx`; one plant;
+   every place the card of next steps is shown measured, and where the step can be pressed on the save's own page the
+   press opens the panel there too); the table after the merge; the sharing panel's refusal measured and its lines
+   proposed by message (no word built before the chair signs); `domainAnyCastBaseline`'s six files (`supplyLaws`,
+   `supplyAccount`, `supplyTownInputs`, `supplyLineWord`, `clergyLines`, `processorMatch`); the three small things.
