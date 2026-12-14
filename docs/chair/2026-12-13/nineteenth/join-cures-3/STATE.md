@@ -1,7 +1,7 @@
 # JOIN CURES 3: STATE (kept current at every push)
 
 Seat: JOIN CURES 3, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the seventh
-place (the owner's word of 23:36 UTC on 2026-12-13). Session: session_01FbPLbbZH9LihLG39ZxgZVbVH.
+place (the owner's word of 23:36 UTC on 2026-12-13). Session: session_01FbPLbbU2ihLG39ZxgZVbVH (CORRECTED BY NAME: the three commits `f3e4cebf51`, `3f9a02ef2a` and `e455734324` carry a mistyped session in their trailers, `..._01FbPLbbZH9LihLG39ZxgZVbVH`; they are this seat's, and are not rewritten).
 Lane: `lane/join-cures-3-2026-12-13`, made at `739d33936a9d26600a18f8fdbccc1af6ecf67aa5` (the fifth join's tip after merge
 8, read by name at seating, letter for letter). Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-JOIN-CURES-3.txt`
 on the record at `707119f5e481`, sha256 `3b18ab9db536d68c751bf7ff498cd447847054f52c64855a5ca7d93289913070`, checked at
@@ -22,7 +22,7 @@ joiner's. Sent to the chair at 23:41 UTC.
 |---|---|---|
 | 1, the pills worn twice | BUILT | `f3e4cebf51` |
 | 2, two door sites with no row | BUILT | `3f9a02ef2a` |
-| 3, the meetings' reds | MEASURED: `organicPeopleTowns` A KEPT STOP, sent 23:52 UTC; the joiner's table not yet standing (read 23:48 UTC) | this commit (STATE alone) |
+| 3, the meetings' reds | UNIT 3: A KEPT STOP: A FIELD ON A READER'S ROAD: RULED BY MESSAGE, MEASURED FIRST (the stop sent 23:55 UTC on 2026-12-13) | `e455734324` (STATE alone) |
 | 4, what the joiner's table names beside these | NOT BEGUN | |
 
 ### UNIT 1: THE PILLS WORN TWICE
@@ -58,7 +58,7 @@ neighbour row for the Institutions help ("leaves the living world out, where its
 `src/components/new/tabs/DefenseTab.jsx` and `src/pdf/sections/DefenseSecurity.jsx`. Red at the base (1 of 4, these two
 files); green after (4 of 4). No other test reads `works.js`. No product file moves; no plant.
 
-### UNIT 3: THE MEETINGS' REDS (A KEPT STOP, COMMON point 16 kept 1 and 2)
+### UNIT 3: A KEPT STOP: A FIELD ON A READER'S ROAD: RULED BY MESSAGE, MEASURED FIRST
 
 THE JOINER'S TABLE OF RUNS was not on `lane/fifth-join-2026-12-13` when this unit began (read 23:48 UTC: the lane at
 `739d33936a`, its STATE unchanged): `organicPeopleTowns` alone is measured here.
@@ -95,7 +95,8 @@ No stored sample is taken again; no file but this STATE moves for this unit.
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-3-2026-12-13` at its remote tip. Read COMMON-NINETEENTH.md, the start
    file and the paragraphs it points to, then the chair's entries naming this seat or lane, then this file.
-2. Units in order: the table above. Unit 3's `organicPeopleTowns` is a KEPT STOP sent to the chair at 23:52 UTC: read
-   the chair's ruling on the record (an N entry newer than N-99 naming this seat) before any move of the stored city.
+2. Units in order: the table above. Unit 3's `organicPeopleTowns` is a KEPT STOP sent to the chair at 23:55 UTC on
+   2026-12-13, RULED BY MESSAGE (00:04 UTC on 2026-12-14): THE STORED CITY IS NOT TAKEN AGAIN. The rest of the ruling and
+   its measure are by message alone; ask the chair for them before any move of this unit.
    Unit 3's further files and unit 4 wait on the joiner's table of runs (FIFTH JOIN 3's STATE): read it again when each
    begins.
