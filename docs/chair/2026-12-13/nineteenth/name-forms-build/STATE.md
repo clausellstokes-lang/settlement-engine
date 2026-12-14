@@ -1505,6 +1505,20 @@ NOT RETAKEN (named for the join, as N-57 point 4 (a) left it): the rename bar's 
 2. `namesInSentences.walker` CN2: the one sentence above. Either the helper counts a name only where no longer name of the town
    covers it (a change beyond "nothing else of the walker changes"), or the chair rules another way. NOT BUILT; the case stays red.
 
+## THE CHAIR'S WORD ON THE STOP (its message of 10:58 UTC), BUILT
+
+1. C dp-metropolis-98 (`c8c60eb80`): the record AS SAVED BEFORE THE ROW is its fixture (`savedBeforeNorseM98`: the three cards'
+   names and tie_npc_stone_quarry's lines as the birth at `2b07f17df` held them; the same ids, type and variant); the assertion
+   unchanged letter for letter. No birth of the tree holds the premise any longer: plan-C metropolis 0 to 199, city 0 to 599 and
+   town 0 to 199 probed. 37 of 37.
+2. CN2 (`c2d94203a`): `repeatedNamesIn` counts a name's mention only where no longer name of a person of the town covers it. Red
+   first: CN2 red at the tip, 13 of 13 after. ONE PLANT: the one name alone twice in a stored sentence ("Bergthora sends difficult
+   cases to Bergthora.", r2r-hamlet-20) reds CN2; the same whole name twice reds as before (the CONTROLS' case). Taken out, the
+   walker's and the helper's sha256 (`3c7f859eebc034dd`, `b4c99ac60a505138`) before and after. The sentence itself stands
+   (N-115 point 10 (c)); telling a half name from a one-word whole name in one town stays NAMED, NOT BUILT.
+3. THE SEAT'S THREE SIGNED READINGS STAND (the references at narration 57 to 49; the Skald's gate out and the bound re-centred;
+   the two re-picks, the goals figure not retaken).
+
 ## RESUME PLAN (NAME FORMS BUILD 9's, current: a successor starts here alone)
 
 The lane holds the join at merge 24 (`2aeec9fa90fa`). Read COMMON, your start file, this STATE's NAME FORMS BUILD 7, 8 and 9
@@ -1514,9 +1528,10 @@ tree's `vite.config.js` imported by path, `mergeConfig` from `node_modules/vite/
 folder, `test.include` the probe's file, `setupFiles: []`; the probe imports the tree by a root path it is given and writes to a
 file). THE EDGE GUARD (N-120 point 2 (b)) before a push that changes an import under `src`: 2 of 3 red at this tip, the same
 output as at `ffe9153c4`; add no edge.
-1. UNIT 1 (the ten moved reds, (b), (c), (d)) IS BUILT AND PUSHED save the two of THE STOP. At this tip the files run by name:
-   the eight of the reds, `personRenameAiCopyServerBar` and `nameRowsNorse`: 8 red of 109, of them 4 the base's own (above), the
-   goals figure (119, not retaken), and THE STOP's two (C dp-metropolis-98; CN2). Build what the chair rules on THE STOP first.
+1. UNIT 1 (the ten moved reds, (b), (c), (d) and THE STOP's two as the chair ruled them) IS BUILT AND PUSHED. At this tip the
+   files run by name (the eight of the reds, `personRenameAiCopyServerBar`, `nameRowsNorse`): 4 red of 109, all the base's own
+   (bar3PeopleTies r2r-hamlet-10 and r2r-hamlet-3; bar3People2Rows r2s-religious_conversion-village-0; `personRenameAiCopyBar`'s
+   goals figure, 119 at this tip against its pin of 163, not retaken).
 2. THEN THE LATIN-INSPIRED ROW (N-129 point 1 (b); start file 9 point 3): N-18 point 5 as N-23 point 4 amends it, one Rome of
    the Empire's first two centuries: (b) a noble house is a family name with its branch name, borne by every member, one pair a
    noble house in a town, no pair a house or a famous man of history bore (the check's five and the first reader's in the
