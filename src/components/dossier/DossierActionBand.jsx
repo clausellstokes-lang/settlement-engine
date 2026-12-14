@@ -3,7 +3,7 @@ import { FS, SP, swatch } from '../theme.js';
 import ShareToGallery from '../ShareToGallery.jsx';
 import BuyThisDossier from '../BuyThisDossier.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { chromeFontSize } from '../../design/proseScale.js';
 
 // Simulation drawer trigger — lazy so its chunk only loads when opened.
 const SimulationDrawer = lazy(() => import('./SimulationDrawer.jsx'));
@@ -68,7 +68,6 @@ export default function DossierActionBand({
       {showNarrativePitch && (
         <div style={{ flex: 1, minWidth: 200 }}>
           <div style={{ fontSize: chromeFontSize(FS.xs, mobile), fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', color: swatch['#5A6E82'] }}>Narrative Layer</div>
-          <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: swatch['#4A3B22'], marginTop: 2, lineHeight: 1.4 }}>Turns the simulated dossier into prose your players will hear at the table.</div>
         </div>
       )}
       {showNarrativePitch && narrativeButtons}

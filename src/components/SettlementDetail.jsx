@@ -499,8 +499,8 @@ export default function SettlementDetail({
             kind={narrated ? 'narrated' : 'raw'}
             size="sm"
             tooltip={narrated
-              ? 'This save has a narrative refinement or daily-life prose layer atop the simulated facts.'
-              : 'This save has no narrative layer. The raw simulator output is shown.'}
+              ? 'Narrative added'
+              : 'No narrative'}
           />
           {editMode && narrated && (
             <Button
@@ -508,7 +508,7 @@ export default function SettlementDetail({
               size="sm"
               icon={<RotateCcw size={12}/>}
               onClick={handleRevertToRaw}
-              title="Clear the narrative refinement and daily-life prose on this save, returning it to the raw simulator output. Chronicle history is preserved."
+              title="Removes the narrative."
             >
               Revert to Raw
             </Button>

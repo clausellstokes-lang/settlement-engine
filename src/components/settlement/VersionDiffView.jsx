@@ -196,8 +196,7 @@ export default function VersionDiffView({ earlier, later, onClose }) {
       <div style={{ padding: `${SP.sm}px ${SP.md}px ${SP.md}px` }}>
         {missingPayload ? (
           <p style={{ margin: 0, fontSize: FS.sm, color: MUTED, fontStyle: 'italic' }}>
-            One of these entries carries no stored settlement, so there is nothing to compare.
-            Snapshots taken from this tab always carry one.
+            No stored settlement to compare.
           </p>
         ) : (
           <>

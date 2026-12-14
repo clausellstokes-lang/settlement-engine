@@ -17,7 +17,7 @@ import { ConfirmDialog } from '../primitives/Dialog.jsx';
 export function toFriendlyAiError(e) {
   const raw = (e && typeof e.message === 'string' ? e.message : String(e || '')).toLowerCase();
   if (/network|fetch|timeout|connection|offline|failed to fetch/.test(raw)) {
-    return 'The simulator could not be reached. Check your connection and try again.';
+    return 'Could not connect. Check your connection and try again.';
   }
   return 'The narrative layer could not be generated. Try again.';
 }

@@ -878,7 +878,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             THE ONE BOUNDARY FOR THIS CHUNK, and it NARRATES (the witnessed-wait
             ratchet): PublicSimulationBand deliberately carries no Suspense of its
             own, so this fallback covers both its lazy import and the drawer's. */}
-        {publicDossier && <Suspense fallback={<div role="status" style={{ padding: `${SP.sm}px ${SP.lg}px 0`, color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening the simulation record…</div>}><PublicSimulationBand settlement={rawSettlement} /></Suspense>}
+        {publicDossier && <Suspense fallback={<div role="status" style={{ padding: `${SP.sm}px ${SP.lg}px 0`, color: MUTED, fontFamily: sans, fontSize: FS.sm }}>Opening…</div>}><PublicSimulationBand settlement={rawSettlement} /></Suspense>}
         {/* P121 — Single chrome band below the header — collapses the old violet
             narrative-layer strip + owner/visitor actions strip into one calm row
             (see DossierActionBand). Skipped in readOnly (public viewer), where
@@ -1056,7 +1056,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
       <DossierAiConfirms
         pendingAiAction={pendingAiAction} onConfirmContext={confirmGuidedAiAction} onCancelContext={() => setPendingAiAction(null)}
         pendingRegenerate={pendingRegenerate} onConfirmRegenerate={confirmRegenerate} onCancelRegenerate={() => setPendingRegenerate(false)}
-        regenerateBody={`This discards the current narrative prose and generates a new one${isConfigured ? `, spending ${getCost('narrative')} credits` : ''}. The raw simulation is unchanged.`}
+        regenerateBody={`This replaces the current narrative${isConfigured ? `, for ${getCost('narrative')} credits` : ''}.`}
       />
      </RealmEntityContext.Provider>
     </DossierEntityContext.Provider>

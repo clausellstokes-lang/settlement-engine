@@ -114,7 +114,7 @@ function DimensionRow({ dimKey, dim, settlement, isOpen, onToggle }) {
           onToggle();
         }
       }}
-      title={`${meta.label}: ${dim.band}. Click for details.`}
+      title={`${meta.label}: ${dim.band}`}
       style={{
         cursor: 'pointer',
         padding: SP.xs,

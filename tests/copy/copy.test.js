@@ -155,8 +155,8 @@ describe('anti-AI positioning (Tier 7.12 + 7.13)', () => {
     expect(t('errors.aiUnavailable')).not.toMatch(/ai features/i);
   });
 
-  it('pipeline.quillLabel says "Narrative refinement", not "AI refinement"', () => {
-    expect(t('pipeline.quillLabel')).toBe('Narrative refinement');
+  it('pipeline.quillLabel says "Written with AI" (the AI disclosure, the nineteenth chair\'s row D4)', () => {
+    expect(t('pipeline.quillLabel')).toBe('Written with AI');
   });
 
   it('tier feature bullets do not say "Pay-per-use AI features"', () => {

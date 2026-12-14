@@ -260,7 +260,7 @@ export default function PipelineRail({ compact = false, settlement: settlementPr
 
   return (
     <aside
-      aria-label="How this was simulated"
+      aria-label="How it was made"
       style={{
         background: RAIL_BG,
         border: `1px solid ${RAIL_BORDER}`,
@@ -276,14 +276,6 @@ export default function PipelineRail({ compact = false, settlement: settlementPr
         }}>
           {t('pipeline.title')}
         </h3>
-        <p style={{
-          margin: '4px 0 0',
-          fontSize: FS.sm, fontStyle: 'italic', color: BODY,
-          fontFamily: serif_,
-          lineHeight: 1.5,
-        }}>
-          {t('pipeline.subtitle')}
-        </p>
         {/* Visual legend — explains the cog vs quill grammar exactly
             once, at the top, so the meaning is set before the user
             reads any step. Viewer mode has no step list, so no legend. */}

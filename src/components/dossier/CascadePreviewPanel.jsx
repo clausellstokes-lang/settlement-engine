@@ -224,7 +224,7 @@ export default function CascadePreviewPanel({ onClose, onCommit }) {
               previewClass === 'unavailable'
                 ? 'Unavailable. No effect claim is made.'
                 : previewClass === 'partial_projection'
-                  ? 'Partial projection. Known queued changes are shown, but some consequences are not simulated.'
+                  ? 'Partial preview.'
                   : 'Bounded projection. This uses the queued intents and current read model; commit has not run.'
             }
           />

@@ -115,7 +115,7 @@ export default function PendingIntentions() {
                       LAPSED: needs your attention
                     </span>
                     <span style={{ display: 'block', fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, marginTop: 2 }}>
-                      {lapsed} Left as-is, the tick will refuse it visibly.
+                      {lapsed}
                     </span>
                   </>
                 )}

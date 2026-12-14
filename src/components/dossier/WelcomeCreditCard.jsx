@@ -23,7 +23,7 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '../../store/index.js';
 import { Funnel, EVENTS } from '../../lib/analytics.js';
-import { INK, sans, serif_, FS, SP, swatch, BODY } from '../theme.js';
+import { sans, serif_, FS, SP, swatch, BODY } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -156,13 +156,7 @@ export default function WelcomeCreditCard({ saveId = null, onVisibilityChange })
             fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, letterSpacing: '0.14em',
             textTransform: 'uppercase', color: SLATE,
           }}>
-            Welcome credit · on us
-          </div>
-          <div style={{
-            fontFamily: serif_, fontSize: FS.lg, fontWeight: 600,
-            color: INK, marginTop: 2,
-          }}>
-            Try the Narrative Layer once.
+            One free narrative
           </div>
         </div>
       </div>

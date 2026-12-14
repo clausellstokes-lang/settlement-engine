@@ -282,7 +282,7 @@ export default function InterviewPanel({ open = false, onClose, initialQuestion 
         placeholder={
           hasThread
             ? 'Ask a follow-up… (it remembers what you already asked)'
-            : (audience === 'player' ? 'Ask something safe to share with the party…' : 'Why does the temple hate the guild? Is the road safe? …')
+            : (audience === 'player' ? 'Ask a question…' : 'Why does the temple hate the guild? Is the road safe? …')
         }
         rows={2}
         style={{

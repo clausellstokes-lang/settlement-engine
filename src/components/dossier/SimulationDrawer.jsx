@@ -27,13 +27,12 @@ import Button from '../primitives/Button.jsx';
 import IconButton from '../primitives/IconButton.jsx';
 import { useDialogFocusTrap } from '../primitives/useDialogFocusTrap.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
+import { chromeFontSize } from '../../design/proseScale.js';
 
 const PipelineRail = lazy(() => import('../PipelineRail.jsx'));
 
 const GOLD = swatch['#8C6F32'];
 const INK = swatch['#1B1408'];
-const BODY = swatch['#3A2F18'];
 const MUTED = swatch['#9C8068'];
 const PARCH = swatch['#FBF5E6'];
 const BORDER = swatch['#E8D9B0'];
@@ -75,14 +74,14 @@ export default function SimulationDrawer({ variant = 'inline', settlement = null
         variant={toolbar ? 'secondary' : 'ghost'}
         size={toolbar ? 'md' : 'sm'}
         onClick={() => setOpen(true)}
-        title="See the stages and decisions that built this settlement"
+        title="How it was made"
         icon={toolbar ? undefined : <span style={{ color: GOLD }}>✦</span>}
         style={toolbar ? undefined : {
           border: `1px solid ${BORDER}`,
           color: MUTED,
         }}
       >
-        How this was simulated
+        How it was made
       </Button>
 
       {open && (
@@ -108,7 +107,7 @@ export default function SimulationDrawer({ variant = 'inline', settlement = null
             ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label="How this was simulated"
+            aria-label="How it was made"
             style={{
               position: 'fixed', top: 0, right: 0, bottom: 0,
               width: 'min(520px, 92vw)',
@@ -139,14 +138,7 @@ export default function SimulationDrawer({ variant = 'inline', settlement = null
                   fontSize: FS['18'], fontWeight: 600, color: INK,
                   marginTop: 2, lineHeight: 1.2,
                 }}>
-                  How this was simulated
-                </div>
-                <div style={{
-                  marginTop: 4, fontSize: proseFontSize(FS['11.5'], mobile), color: BODY,
-                  lineHeight: 1.5, fontFamily: sans,
-                }}>
-                  The same choices and seed rebuild the same settlement.
-                  Open a stage to see what it decided and why.
+                  How it was made
                 </div>
               </div>
               <IconButton
@@ -165,7 +157,7 @@ export default function SimulationDrawer({ variant = 'inline', settlement = null
                   padding: 16, color: MUTED, fontSize: FS.sm,
                   fontFamily: sans, textAlign: 'center',
                 }}>
-                  Loading simulation record…
+                  Opening…
                 </div>
               }>
                 <PipelineRail compact={false} settlement={settlement} />

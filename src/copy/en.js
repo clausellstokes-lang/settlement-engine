@@ -196,10 +196,9 @@ export const en = Object.freeze({
 
   // ── Pipeline rail ("How this was simulated") ──────────────────────────────
   pipeline: {
-    title:    'How this was simulated',
-    subtitle: 'Every stage leaves a record. Open one to see what it decided and why.',
-    cogLabel:    'Procedural step',
-    quillLabel:  'Narrative refinement',
+    title:    'How it was made',
+    cogLabel:    'Worked out',
+    quillLabel:  'Written with AI',
     stepRunning: 'Running…',
     stepDone:    'Done',
     stepFailed:  'Failed',
@@ -796,7 +795,7 @@ export const en = Object.freeze({
     openAnalyst:  'Open the analyst',
     openInterview: 'Ask the world',
     openWorkshop: 'Open the workshop',
-    proposed:     'PROPOSED: the engine writes canon',
+    proposed:     'PROPOSED',
     analystFrom:  'The analyst replies',
     youAsked:     'You asked',
   },
@@ -1111,8 +1110,8 @@ export const en = Object.freeze({
     body:            'Your change is applied. The prose on this save was written against the previous state, so it does not yet know what just happened. If this save carries a settlement narrative, the version that stood before each event is stamped into the save’s archive, which holds only the last 10.',
     regenerateTitle: 'Regenerate narrative',
     regenerateBody:  'Re-run the narrative against the new state. Spends {cost} credits.',
-    continueTitle:   'Continue with raw simulation',
-    continueBody:    'No credits spent. The dossier shows the raw simulation until you regenerate later.',
+    continueTitle:   'Continue without narrative',
+    continueBody:    'No credits spent.',
     ariaClose:       'Close',
   },
 
@@ -1608,7 +1607,7 @@ export const en = Object.freeze({
       world:    'Where this town sits in the campaign',
       hooks:    'What I can run next session',
     },
-    howThisWasBuilt: 'How this was simulated',
+    howThisWasBuilt: 'How it was made',
     backToList:      'Back to settlements',
     // THE PHONE'S DOOR OUT OF THE REALM (ODQ §934.26). The realm map does not open on a
     // phone, but the relational web it draws is also a dossier tab that does, so the

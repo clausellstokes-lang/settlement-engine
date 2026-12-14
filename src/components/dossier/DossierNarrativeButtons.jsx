@@ -55,7 +55,7 @@ export default function DossierNarrativeButtons({
             variant="launch"
             size="sm"
             onClick={runNarrativeLayer}
-            title="Narrative Refinement Layer. Turns the simulator output into prose that feels specific to this settlement. Uses credits."
+            title="Narrative Layer. Uses credits."
             icon={<span style={{ fontSize: chromeFontSize(FS.xs, mobile) }}>{'\u2726'}</span>}
           >
             {`Generate Narrative${costLabel}`}
@@ -102,7 +102,7 @@ export default function DossierNarrativeButtons({
             ? 'Switch to the raw generated data (no AI polish). No credits used.'
             : 'Switch to the AI-refined view. No credits used.'}
         >
-          {inNarrativeView ? 'View Raw Simulation' : 'View Narrative'}
+          {inNarrativeView ? 'View without narrative' : 'View Narrative'}
         </Button>
         {/* Regenerate button — spends credits. Suppressed in read mode (the
             rail owns the paid Regenerate rung); the free view toggle stays. */}
@@ -113,7 +113,7 @@ export default function DossierNarrativeButtons({
           onClick={runNarrativeLayer}
           disabled={regenerating}
           busy={regenerating}
-          title={`Regenerate the Narrative Layer from the simulator output. Spends ${getCost('narrative')} credits.`}
+          title={`Regenerate the narrative: ${getCost('narrative')} credits.`}
         >
           {regenerating ? (displayProgress || 'Regenerating\u2026') : `Regenerate${costLabel}`}
         </Button>

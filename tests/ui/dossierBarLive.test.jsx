@@ -197,7 +197,7 @@ const constant = (name, value) => name === 'class' && value.split(' ').every((c)
  *  - THE ONE WAY BACK AND THE FIVE STEPS stand in the bar: the band's way back and its steps, their words and the current
  *    step's announcement as the live band prints them (read each as its own run of words).
  *  - THE CHOICE'S TWO WORDS, "Narrated" and "Raw" (the chip's own), where the live head prints the one flipping button
- *    "View Narrative" / "View Raw Simulation"; one group named by the view shown, each word saying whether it is pressed.
+ *    "View Narrative" / "View without narrative"; one group named by the view shown, each word saying whether it is pressed.
  *  - THE PROGRESS OF A NARRATION AND EDIT MODE'S PAID VERBS are the rail's, never the bar's: none of their words is drawn.
  *  - "Back to list", the phase chip and the "Narrated"/"Raw" chip are the host's strip (SettlementDetail.jsx), not the live
  *    row's: not drawn, and not read here.
@@ -367,7 +367,7 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
     expect(code).toContain('const regenerating = aiLoading && aiRegenerating;');
     // the words a screen reader hears of the rename and the steps are the live parts', read against them by arm (5)
     expect(WAY_BACK).toBe('\u2039 Library');
-    expect(TOGGLE_WORDS).toEqual(['View Raw Simulation', 'View Narrative']);
+    expect(TOGGLE_WORDS).toEqual(['View without narrative', 'View Narrative']);
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
   });

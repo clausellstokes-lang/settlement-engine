@@ -285,6 +285,7 @@ function PowerUser() {
         <Step n={3}>Multiple stresses <strong>compound</strong>. Famine with Political Fracture means food distribution contested by powers. The Overview's crisis card carries each active stress.</Step>
         </ol>
         <Tip>Forces and exclusions persist through regeneration.</Tip>
+        <Tip>A forced institution is placed unless the world's rules refuse it, and one forced below its usual size keeps its own description. The settlement's other text may not mention it, and two institutions that normally exclude each other both stay.</Tip>
       </div>
 
       <div className="guide-group">

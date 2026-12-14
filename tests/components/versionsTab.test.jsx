@@ -228,7 +228,7 @@ describe('VersionsTab — side-by-side comparison (queue #18)', () => {
   beforeEach(() => { flagMock.mockReturnValue(true); });
   afterEach(() => cleanup());
 
-  it('asks for a second pick, then renders the comparison of the two chosen snapshots', async () => {
+  it('compares nothing on one pick, then renders the comparison of the two chosen snapshots', async () => {
     useStore.__set(paidStore());
     render(<VersionsTab save={savedWith([SNAP_EARLY, SNAP_LATE])} />);
 
@@ -236,7 +236,7 @@ describe('VersionsTab — side-by-side comparison (queue #18)', () => {
     expect(compareButtons).toHaveLength(2);
 
     fireEvent.click(compareButtons[0]);
-    expect(screen.getByText(/Pick a second snapshot to compare/i)).toBeTruthy();
+    expect(screen.queryByText('Comparing two snapshots')).toBeNull();
 
     fireEvent.click(screen.getAllByRole('button', { name: 'Compare' })[0]);
     // The view is a lazy leaf, so it resolves asynchronously.

@@ -112,7 +112,7 @@ function makeState(overrides = {}) {
 }
 
 const NO_RAIL = () =>
-  expect(screen.queryByRole('complementary', { name: 'How this was simulated' })).toBeNull();
+  expect(screen.queryByRole('complementary', { name: 'How it was made' })).toBeNull();
 
 beforeEach(() => { H.state = makeState(); });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
@@ -198,7 +198,7 @@ describe('PipelineRail viewer mode — §807(b)', () => {
     H.state = makeState({ pipelineHistory: [], settlement: null });
     const { default: PipelineRail } = await import('../../src/components/PipelineRail.jsx');
     render(<PipelineRail settlement={SETTLEMENT} />);
-    const block = await screen.findByRole('complementary', { name: 'How this was simulated' });
+    const block = await screen.findByRole('complementary', { name: 'How it was made' });
     expect(block).toBeTruthy();
     // No fabricated step receipts: the registry labels of a generating session
     // are absent (anchored: the block itself rendered above).

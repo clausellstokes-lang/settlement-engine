@@ -213,7 +213,7 @@ function GenerationReceipt({ settlement }) {
       </div>
       <div style={{ fontSize: proseFontSize(FS.xs, mobile), color: BODY, lineHeight: 1.45, marginTop: 4 }}>
         {(receipt.checks || []).filter(item => item.status === 'pass').length}/{(receipt.checks || []).length} checks passed
-        {(receipt.repairs || []).length > 0 && ` · ${(receipt.repairs || []).length} deterministic repair${receipt.repairs.length === 1 ? '' : 's'} recorded`}
+        {(receipt.repairs || []).length > 0 && ` · ${(receipt.repairs || []).length} repair${receipt.repairs.length === 1 ? '' : 's'}`}
         {(receipt.authoredTensions || []).length > 0 && ` · ${(receipt.authoredTensions || []).length} explicit tension${receipt.authoredTensions.length === 1 ? '' : 's'} preserved`}
       </div>
       {judgments.length > 0 && (
@@ -411,11 +411,6 @@ function VersionsTimeline({ save }) {
 
       {/* The comparison. Rendered above the timeline so the answer sits where
           the reader is looking after picking the second snapshot. */}
-      {compareIds.length === 1 && (
-        <div style={{ marginBottom: SP.sm, fontSize: chromeFontSize(FS.xs, mobile), color: MUTED }}>
-          Pick a second snapshot to compare.
-        </div>
-      )}
       {comparePair && (
         <Suspense fallback={
           <div style={{ marginBottom: SP.md, fontSize: chromeFontSize(FS.xs, mobile), color: MUTED, fontStyle: 'italic' }}>

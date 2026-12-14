@@ -91,7 +91,7 @@ describe('SystemStateGrid — the band word matches the pressure it sits beside'
   it('the tooltip repeats the same word, so hover and glance cannot disagree', () => {
     const { container } = render(<SystemStateGrid systemState={deriveSystemState(CRISIS)} />);
     expect(tileFor(container, 'Volatility').getAttribute('title')).toBe(
-      'Volatility: Critical. Click for details.',
+      'Volatility: Critical',
     );
   });
 

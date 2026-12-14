@@ -28,7 +28,7 @@ import { chromeFontSize, proseFontSize } from '../../design/proseScale.js';
  * tests/ui/networkEffectsAdvisoryPin.test.jsx pins in both directions.
  */
 export const NETWORK_EFFECTS_ADVISORY =
-  'These figures inform your reading. The simulation does not apply them.';
+  'For reading only.';
 
 export default function NetworkEffectsPanel({ settlementId, saves, relColors }) {
   // Co-campaign settlements are implicit Neutral neighbours by default (owner

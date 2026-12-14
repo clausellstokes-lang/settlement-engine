@@ -155,15 +155,13 @@ test.describe('Tier 3.7 Flow A — anonymous generate / preview / save / export'
     expect(parsed.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  test('pipeline rail is visible after generation (How this was simulated)', async ({ page }) => {
+  test('pipeline rail is visible after generation (How it was made)', async ({ page }) => {
     await waitForHero(page);
     await primaryHeroCta(page.getByLabel('Anonymous settlement generator')).click();
     await waitForDossier(page);
 
-    // The rail shows step labels — anything that mentions "simulated"
-    // or the rail header should be visible. Be flexible because the
-    // exact copy can vary.
-    const railSignal = page.locator('text=/simulated|how this was|pipeline/i').first();
+    // The drawer's trigger names it: "How it was made" (the nineteenth chair's row D1).
+    const railSignal = page.locator('text=/how it was made/i').first();
     await expect(railSignal).toBeVisible({ timeout: 15_000 });
   });
 

@@ -230,7 +230,7 @@ export function computeItems({
         ? (phase === 'canon'
             ? 'Authorial correction outside the timeline.'
             : 'Edit dossier prose. Edited NPCs survive a reroll.')
-        : 'Manual editing is a Cartographer feature. Click to upgrade.',
+        : 'Cartographer',
       onClick: handlers.onEdit,
     };
     // Only the non-subscriber "Edit (Cartographer)" upsell is a purchase.

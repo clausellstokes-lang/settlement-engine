@@ -61,7 +61,7 @@ export default function SettlementDetailEditNames({
         {editNamesOpen&&<div style={{padding:'10px 14px',background:CARD}}>
         {isCanonLocked ? (
           <div style={{fontSize:proseFontSize(FS.xs, mobile),color:BODY,fontStyle:'italic',lineHeight:1.6}}>
-            Names of people and powers are locked once this settlement is canonized. Reset it to draft (Phase badge above) if you need to rename them.
+            Names are locked in canon. Return it to draft to rename.
           </div>
         ) : (<>
 
@@ -164,10 +164,6 @@ export default function SettlementDetailEditNames({
             </div>
           )}
 
-          <p style={{fontSize:proseFontSize(FS.xs, mobile),color:BODY,margin:'10px 0 0',fontStyle:'italic',lineHeight:1.5}}>
-            Renaming updates this settlement's JSON export and any linked neighbour references.
-            Press Enter or click Save to confirm. Escape to cancel.
-          </p>
         </>
         )}
         </div>}

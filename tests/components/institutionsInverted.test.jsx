@@ -284,7 +284,7 @@ describe('7. the backs editor (X-45): the DM adds, removes or changes who a hous
     // revert
     fireEvent.click(within(cardOf(container, 'Granary')).getByRole('button', { name: 'Edit who Granary backs' }));
     editor = cardOf(container, 'Granary').querySelector('[data-testid="institution-backs-editor"]');
-    fireEvent.click(within(editor).getByRole('button', { name: 'As the engine has it' }));
+    fireEvent.click(within(editor).getByRole('button', { name: 'As recorded' }));
     expect(useStore.getState().settlement.institutions[0]._userEdits).toBeUndefined();
     line = lineOf(container, 'Granary');
     expect(line.textContent).toContain('Merchant Council');

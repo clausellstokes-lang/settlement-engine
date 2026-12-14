@@ -77,7 +77,7 @@ function RollBacksEditor({ label, powers, selected, authored, onDone, onRevert, 
         <Button key={name} type="button" variant="ghost" className="lk-houses-verb" style={AS_WORDS} aria-pressed={chosen.has(name)} onClick={() => toggle(name)}>{name}</Button>
       ))}
       <Button type="button" variant="ghost" className="lk-houses-verb" style={AS_WORDS} onClick={() => onDone(powers.filter((name) => chosen.has(name)))} aria-label={`Done editing who ${label} backs`}>Done</Button>
-      {authored && <Button type="button" variant="ghost" className="lk-houses-verb" style={AS_WORDS} onClick={onRevert}>As the engine has it</Button>}
+      {authored && <Button type="button" variant="ghost" className="lk-houses-verb" style={AS_WORDS} onClick={onRevert}>As recorded</Button>}
       <Button type="button" variant="ghost" className="lk-houses-verb" style={AS_WORDS} onClick={onClose} aria-label={`Stop editing who ${label} backs`}>Cancel</Button>
       <span className="lk-houses-hint">Who this house stands behind. Your choice replaces the original.</span>
     </p>

@@ -184,7 +184,7 @@ describe('Create-view sticky chrome: occlusion root-cause guards', () => {
 });
 
 describe('WizardOutputToolbar mobile compaction (order W2-f)', () => {
-  // On mobile the three utilities (How this was simulated / Regenerate / New Draft)
+  // On mobile the three utilities (How it was made / Regenerate / New Draft)
   // collapse into one "⋯" overflow menu so Back + name + trigger fit a single row,
   // instead of a full-width third row wrapping under the name. Desktop is unchanged.
   test('desktop shows the utilities inline, with no overflow menu', () => {
