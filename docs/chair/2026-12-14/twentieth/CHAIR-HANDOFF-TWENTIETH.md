@@ -1582,3 +1582,141 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     REDESIGN 4, VEIL LENS MEASURE 2, TABS SWITCH A 1, TABS SWITCH B 1 and TABS TWINS CHECK 1 (security); JOIN CURES
     13; FIRST SCREEN 1; NAME FORMS MEET 2. WAITING FOR A PLACE, in this order: FIFTH JOIN 11, when a lane is ready to
     be named; NAMES ROWS B 6; NAMES PAIR 7, whose tie rows the chair rules first.
+- **T-21 THE OWNER'S FOUR ORDERS OF ONE HOUR: NO COLUMN BUT A FLOATING LIST; THE NEW LOOK ON ALL SURFACES; EVERYTHING
+  ELSE PAUSED UNTIL THE SITE IS DONE; THE SWITCH FIRST, THEN THE REST. THE LOOK'S METHOD AND SIX BUILDERS BRIEFED; THE
+  READER'S FIRST TWO FINDS AND TWO FORM MOVES SIGNED; THREE CLOSES, FOUR PAUSES AND THE COUNT CORRECTED BY NAME
+  (written 21:56 UTC on 2026-12-14).**
+  - 1. THE OWNER'S ORDERS, given in chat on 2026-12-14, each verbatim, in the order he gave them. (a) After 21:36 UTC:
+    "that left blank column should not be a column at all but a floating section list( its a section list with actions
+    for the DM use view. and should just be a section list (of what is shown) for the public and player view." (b)
+    Minutes later: "new look please" and "get rid of the old look now in favor for the new look on all surfaces". (c)
+    At about 21:45 UTC: "then pause everything and focus on getting the sites done first!" (d) At about 21:53 UTC:
+    "finish this first make the switch, then do the rest". THE CHAIR'S READING, told to him in chat, his to strike:
+    the old look goes and the new look stands on every surface: a settlement's page first (its tabs, its index of
+    tabs, its search, its foot), then the site's other pages. EVERY PLACE GOES TO THAT WORK UNTIL IT IS IN THE JOINED
+    TREE; every other lane pauses where it stands, whole, and is taken up after it. HIS ORDER OF EIGHT (N-145) AND HIS
+    PRIORITY ORDER ARE NOT STRUCK: they wait behind the site by his word, and nothing of them leaves the release. The
+    old look leaves a surface when its new one is built and checked, never before.
+  - 2. THE FLOATING LIST, RULED (order (a)). THE LIST'S LAW R3 IS STRUCK BY THE OWNER, AND T-20 POINT 7 (b) (i) IS
+    WITHDRAWN: no margin and no column is kept on any face. OLD: at a desk's width the frame keeps a margin at the
+    sheet's left, the list and the rail's actions pinned in it, empty where a tab has no list. NEW: the sheet takes
+    the frame's whole width, and ONE FLOATING PANEL stands pinned under the site's header at the frame's left, over
+    the page. On the maker's page it holds the head line, the list of the page's sections, a hairline and the actions.
+    On a reader's page (public, shared, the players' link, the maker's player view) it holds the list alone, of what
+    that page prints (R2), and no action; where such a page has no list (R9, the rule of four, stands) nothing floats
+    there. It stands open where the free ground at the sheet's left holds it whole; where it does not, it rests shut
+    as the ribbon and opens over the page, and a pick, a press outside or the Escape key shuts it. "Hide" and the
+    device's memory stand. Narrower than the desk's width the docked row is unchanged. Red first on each face;
+    pictures at three widths. FIRST SCREEN 1's first unit is re-aimed to this by message; its other units stand. TOLD
+    TO THE OWNER, his to strike: the rule of four is kept, so a tab of fewer than four sections shows no list.
+  - 3. THE NEW LOOK ON ALL SURFACES (orders (b) to (d)).
+    - (a) MEASURED BY THE CHAIR on the join's tree at merge 50. BUILT IN THE NEW LOOK: the frame (merge 47) and six
+      tabs, which are being switched in (T-19). NOT BUILT: nineteen tabs of a settlement's page (the Overview, the
+      Crisis, Foundations, Plot Hooks, Guidance; Defense, Magic, the Outlook; Relationships, Daily Life, Traditions,
+      History, Rumors and News, War, Faith; the two Notes tabs, the Chronicle, Versions); the index of tabs, which
+      draws an icon a row; the search; the foot; and the site's other pages, which hold the paper's materials and none
+      of the kit's devices. The look's samples exist for the Overview, History, the Notes, the Library, the Compendium
+      and Pricing.
+    - (b) THE METHOD is one file that binds every builder of the look: `prompts/LOOK-ALL-COMMON.txt`. In short: a
+      surface is rebuilt IN PLACE at its own path, drawn with the kit's devices in the forms that exist; NO WORD
+      CHANGES AND NO FUNCTION IS LOST; NO FORM IS INVENTED (where no device fits, a stop with one proposal); WHAT A
+      PAGE WITHHOLDS STAYS WITHHELD (a security case that mounts the surface is never re-aimed in what it asserts and
+      never leaves); red first; sizes signed in advance for the surface's own lazy chunk, a first-paint rise a stop;
+      pictures old beside new at two widths on the maker's page and on a reader's, with a plain list of anything the
+      old one did that the new one does not.
+    - (c) SIX BUILDERS, each on a new lane made at the join's tip `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328` (merge 50
+      and its own STATE upon it), seated when this entry is pushed. LOOK SUMMARY 1 (`lane/look-summary-2026-12-14`):
+      the Overview first, then Plot Hooks, Foundations, the Crisis, Guidance. LOOK CHROME 1
+      (`lane/look-chrome-2026-12-14`): the index of tabs in words alone, the search, the foot. LOOK SYSTEMS 1
+      (`lane/look-systems-2026-12-14`): the Outlook, Defense, Magic. LOOK WORLD A 1 (`lane/look-world-a-2026-12-14`):
+      History, Daily Life, Traditions, Relationships. LOOK NOTES 1 (`lane/look-notes-2026-12-14`): the two Notes tabs,
+      the Chronicle, Versions. LOOK WORLD B 1 (`lane/look-world-b-2026-12-14`), SECURITY CLASS, by guarantee: Faith,
+      War, then Rumors and News, which is not begun before the record says that the rumors' lane and the players'
+      gain's lane have been named to the joiner.
+    - (d) CONDITION (5) HOLDS FOR EVERY REBUILT SURFACE as T-19 point 2 (f) words it for the tabs: a security reader
+      reads each rebuilt surface's readers' faces, and THE ONE SIGNING DOES NOT COME BEFORE THAT READER'S ROWS ARE
+      RULED AND ITS FINDS CURED. TABS TWINS CHECK 1 KEEPS ITS PLACE under order (c), told to the owner and his to
+      strike: its finds are faults of the new look's own tabs (point 6).
+    - (e) THE SITE'S OTHER PAGES take each place as a builder of (c) or of the switch closes; their measure and start
+      files are the next entry's. FIFTH JOIN 11 is seated when the first lane of the look is ready to be named: THE
+      SWITCH IS MADE IN THE JOINED TREE, lane by lane, as each closes.
+    - (f) WHAT STAYS, by the owner's earlier rulings: the dark header bar and the launch skin; the floating scroll
+      buttons; the card of next steps; the paper's colour; no icon that is not a logo; the map untouched.
+  - 4. THE PLAYERS' TWO LINES, UNIT 2b (T-16 point 2 (e)). PLAYERS GAIN BUILD 4's plan was RULED BY MESSAGE at about
+    21:31 UTC, by label: the plan builds that point as it is worded, and what moves, moves on the maker's page alone;
+    an arm red first with one plant, a case of the source and one named case; a pin that moves is remade on the same
+    card by id. FOR THE JOINER, SIGNED IN ADVANCE: the printed dossier's pins of the two lines are remade on the same
+    cards by id when the players' lane joins; THE RUMORS' MEASURE IS RUN AGAIN WHERE THE RUMORS' LANE AND THE PLAYERS'
+    LANE MEET, and "none both liftable and tellable" holds there or the meeting stops; the rumors' lane takes the
+    players' lane's tip after this unit before it is named to the joiner. T-16 point 2 (e)'s last sentence stands: the
+    two lines are not released before this unit is in the joined tree. PAUSED BY ORDER (c): the builder was told at
+    21:51 UTC to stop at its nearest whole point (an arm goes with its cure and never before; a half cure is not
+    committed). The next entry names its tip and what stands.
+  - 5. THE VEIL. SERVER-VEIL 35 BUILT at `83df839514e3639a3fc00a2b860dc1c8e82b380f`; its lane stands at
+    `ded841f6cfee2e2d684015b8cfe35d5caea14ae5` (STATE alone upon it). ITS ROW (3), THE MEETING with the players'
+    gain's lane at `723dd2202ffa2afa02defbc6cea06f4a2d375cbb`, is pushed at
+    `f500ae08b56a80d78c737cba281934ee999b2c6b`. By its count: 332 files, 4,440 of 4,460 cases green, 19 red in 13
+    files and 1 skipped, THE SAME 19 BY NAME at its own base, at the players' lane's tip and at that lane's base. NO
+    RED BELONGS TO THE MEETING, and the two security reds among them are the join's own two. Its measure of T-17 point
+    4 (b) is made in part (the first part holds by execution; the rest is its successor's, by execution). THE ONE PLAN
+    for the chain's added rows is NOT MADE. The chair's message of 20:15 UTC reached it after its close, and nothing
+    of that message was begun. SERVER-VEIL 36 IS BRIEFED (`prompts/START-SERVER-VEIL-36.txt`) AND NOT SEATED: paused
+    by order (c). VEIL LENS MEASURE 2 is paused the same way. T-15 point 2 (c) stands, so nothing of the chain's last
+    cure moves meanwhile.
+  - 6. THE READER'S FIRST TWO FINDS AND TWO FORM MOVES (TABS TWINS CHECK 1; by message alone, a row's label and its
+    word here).
+    - (a) ECONOMICS, one row of N-16's guarantee (a reader's page draws from the record it is handed and from nothing
+      else): DOES NOT STAND in the rebuilt tab; the old tab holds it by a cure of its own. POWER, one row of the same
+      guarantee: DOES NOT STAND in the rebuilt tab; the old tab holds it by a cure of its own. Each is passed to its
+      switch builder, and T-19 point 2 (d) applies as written: the old tab's own cure is carried into the rebuilt tab,
+      the old tab's own security arm its red first arm. OWED BY EACH SWITCH BUILDER in its measure, for all three of
+      its tabs: every such read in an old tab beside the same read in its rebuilt tab.
+    - (b) TWO FORM MOVES IN A SECURITY ARM, SIGNED BY THE CHAIR. T-19 point 2 (d) forbids a re-aim of WHAT a security
+      case asserts; neither of these is one. (i) An arm that compares two prints of a page may strip the framework's
+      generated ids in their newer form beside the forms it strips today: that form exactly, and nothing wider. (ii)
+      Where an arm finds "this row is open" by the old tab's markup, the selector may be re-aimed to the rebuilt row's
+      own form, ON CONDITION that a control on the maker's page in the same arm proves that the selector finds an open
+      row where one is truly open. If a reader's own press does not open the rebuilt row, that is a function lost and
+      is built; a spoken name the old row carried is carried by the rebuilt row. A CONTROL THAT PROVES THE POSITIVE IS
+      NEVER WEAKENED. Every line changed under the security folder is listed old beside new FOR THE CHAIR'S READ.
+  - 7. THREE CLOSES AND FOUR PAUSES, each lane's tip read by name at 21:52 UTC.
+    - (a) RUMORS REDESIGN 4 BUILT at `280d22487b37c9a2e346943cab8e68d226061bf0`: its units 3 to 6 as T-20 point 2
+      rules them (the door byte for byte; the draws and the id's mark on the door; five cases of the key's reach, each
+      red first with its own plant; the debt closed by label; the whisper's field eighteen a tier). By its measure
+      after the build, over 528 towns: 1,276 liftable, NONE BOTH LIFTABLE AND TELLABLE; the class WHAT THE PAGE ITSELF
+      SHOWS counted, and none by the record or by chance. By its read no line that a maker sees at a lift stands on
+      its tree, so none promises more than the guarantee. Twenty rumors old beside new stand in its STATE for the
+      owner. ITS UNIT 7 (the join's three finds in its files) IS NOT BEGUN and is its successor's. The chair's reads
+      are owed.
+    - (b) JOIN CURES 13 STOPPED AT ITS LINE at `046cbdb2c3d0ed1aafaa414f27f57be107b987b8` (STATE alone upon
+      `021c82727dd99ff2076bd821df7276b99e1e37dd`): its units 1 to 3 and 6 are built; of one guard's files two are
+      owed; THE SHARING PANEL'S LINES ARE NOT BUILT. READ BY THE CHAIR AND STANDING: the coach's one line (the step
+      opens the save's page with its sharing panel open; red first) and the five negatives of its unit 6 (a), each
+      anchored by a positive, none weakened. FOR THE ONE SIGNING by its account: one stored figure of a supply line's
+      words moves by one. JOIN CURES 14 IS BRIEFED (`prompts/START-JOIN-CURES-14.txt`) AND NOT SEATED: paused by order
+      (c).
+    - (c) NAMES ROWS B 6, seated at 21:32 UTC in the place JOIN CURES 13 freed, measured the door's reddened case
+      first: THE CAUSE IS ONE FORM BORNE BY TWO HOUSES, so "Field of mounds" is built as T-20 point 4 signs it, and
+      the door is not changed. STOPPED AT THE CHAIR'S WORD at about 21:42 UTC, and told to push that one cure whole.
+    - (d) PAUSED BY ORDER (c), each told at 21:51 UTC to stop at its nearest whole point with a RESUME PLAN: PLAYERS
+      GAIN BUILD 4, VEIL LENS MEASURE 2, NAME FORMS MEET 2. The next entry names each tip.
+    - (e) THE COUNT CORRECTED BY NAME (rule 18). T-20 point 8 said ten were to run when it was pushed. NINE DID: JOIN
+      CURES 13 had stopped at its line between 21:15 and 21:19 UTC. TABS TWINS CHECK 1 and FIRST SCREEN 1 were seated
+      at 21:27 UTC and NAMES ROWS B 6 at 21:32 UTC. ALSO CORRECTED: T-20 point 8 said that the chair rules NAMES PAIR
+      7's tie rows first. IT DOES NOT: by that lane's own STATE the tie rows wait until the join holds the veil's and
+      the players' gain's lanes, and nothing there is the chair's to rule now.
+  - 8. FOR THE JOINER, measured by the chair: each unjoined lane's own changes against the join's tip. ONLY THE NAMES
+    PAIR'S LANE TOUCHES A TAB'S FILE: one hunk in the old Power tab's file, one in the rebuilt Power tab's file, one
+    in the rebuilt People tab's view file, and one in a file of the save's page that no lane of the look holds. After
+    the switch the first is dropped and the next two are carried by hand into the tabs' files at their new paths (T-19
+    point 3). No other unjoined lane changes a file under the tabs' directory, the page's router, the dossier's
+    furniture, the kit or the sheets. A later lane's test that mounts a tab meets the rebuilt tab: a red of form is
+    re-aimed by the join's cures' builder, and a security red stops the merge (N-141 point 1 (b)). THE LOOK'S LANES
+    MEET in the kit's sheets, the registry of mounts, the size pins and the page's router: each is kept whole from
+    both sides.
+  - 9. THE COUNT. At this entry's push FOUR hold places on the site (TABS SWITCH A 1, TABS SWITCH B 1, TABS TWINS
+    CHECK 1, FIRST SCREEN 1) and the paused four are closing. WITH THE SIX OF POINT 3 (c) TEN ARE TO RUN, ALL ON THE
+    SITE, AND THE NEXT ENTRY SAYS HOW MANY DID. WAITING, as places free: the site's other pages, and FIFTH JOIN 11.
+    PAUSED UNTIL THE SITE IS IN, and taken up again in the owner's priority order: SERVER-VEIL 36 and the successor of
+    PLAYERS GAIN BUILD 4 (security); the successors of VEIL LENS MEASURE 2 and RUMORS REDESIGN 4; JOIN CURES 14; the
+    successors of NAME FORMS MEET 2 and NAMES ROWS B 6; NAMES PAIR 7; the cultures.

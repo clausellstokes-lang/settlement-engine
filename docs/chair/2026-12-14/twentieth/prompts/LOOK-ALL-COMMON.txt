@@ -1,0 +1,85 @@
+LOOK ALL, THE COMMON FILE: the method that binds every builder of the new look of the twentieth chair (the owner's
+order of 2026-12-14, T-21 point 1: the old look goes, the new look stands on all surfaces; written 21:56 UTC on
+2026-12-14). A builder's own start file names its lane and its surfaces and points here. Where a start file and this
+file differ, the start file stands.
+
+A. WHAT THE OWNER ORDERED, verbatim, in chat on 2026-12-14: "new look please" and "get rid of the old look now in
+   favor for the new look on all surfaces". THE NEW LOOK is the look of the frame (merge 47) and of the six rebuilt
+   tabs under `src/components/organic/proving/`, drawn with the kit's devices (`src/components/organic/Devices.jsx`,
+   `Manuscript.jsx`, `src/styles/organicDevices.css`). THE OLD LOOK is every surface that still draws its own boxes,
+   pills, icons and colours. Two other builders, TABS SWITCH A 1 and TABS SWITCH B 1, are putting the six rebuilt tabs
+   in their old tabs' places on lanes of their own; a reader reads them. YOU REBUILD THE SURFACES NO ONE HAS REBUILT.
+
+B. IN PLACE. A surface is rebuilt AT ITS OWN PATH AND UNDER ITS OWN NAME: the router, the lazy table and every caller
+   stay as they are, and every named export of the file that anything imports is kept under its name. Its derivations
+   move UNCHANGED into a view file beside it (the pattern of `proving/servicesView.js`), so that the surface reads
+   what it read, through the same helpers, field by field, and draws it with the kit. NOTHING IS BUILT UNDER
+   `src/components/organic/proving/` (that directory's law stands and it empties at the switch). No stored thing, no
+   setting, no route and no browser storage key is added.
+
+C. NO WORD CHANGES AND NO FUNCTION IS LOST. Every word the old surface prints, the new one prints, on every face, in
+   the old order unless a device's own form orders its parts (then say so). Every control, link, address of a card,
+   fold's state, edit, search mark and message stays and does what it did. A word that only labelled a box the kit
+   does not draw may leave: each such word is LISTED, old beside new. A function the kit cannot carry is a STOP by
+   name, never a silent loss.
+
+D. NO FORM IS INVENTED. Each block takes the form the nearest block already has in the six rebuilt tabs or in the
+   look's sample of that surface where one exists (`src/components/organic/samples/look/`: the Overview, History and
+   Notes samples; `samples/`: the Library, Compendium and Pricing samples): a section is a section head the list reads
+   (`SectionHead`, an `h2.lk-sechead__text` with an address) or a section fold; a card is an entry; a table of figures
+   an account or a schedule; a rating a rating; a quote a quotation; a group a group label; an action a verb. Where no
+   device fits a block, STOP with the block named and your one proposal: the chair rules it. THE LOOK'S LAWS, the
+   owner's standing words: NO ICON THAT IS NOT A LOGO; no filled box, stripe, pill, rounded corner or shadow; no new
+   colour (the page's inks and the kit's own hues alone); the paper keeps its colour; the floating scroll buttons and
+   the card of next steps are not touched; the map is not touched. The design tests under `tests/design/organic*` and
+   the style guards hold them: a guard is never weakened and no file is let off one.
+
+E. WHAT A PAGE WITHHOLDS STAYS WITHHELD. On a reader's page (public, shared, the players' link, the maker's player
+   view) the rebuilt surface draws from the record it is handed and nothing else (N-16), reads no field the old
+   surface did not read there, and prints no raw id. EVERY CASE UNDER `tests/security` THAT MOUNTS YOUR SURFACE IS RUN
+   BY NAME AT YOUR BASE AND AFTER EACH SURFACE: such a case is NEVER re-aimed and NEVER leaves. If one reddens, the
+   rebuilt surface is cured by carrying the old surface's own cure; if you cannot, STOP BY MESSAGE ALONE, the
+   particulars in no file. A security reader reads each rebuilt surface's readers' faces before the one signing: your
+   STATE lists FOR THE READER what each surface reads on a reader's page.
+
+F. THE TESTS. RED FIRST, a guard of the mount in a test file of your own: on each of its faces the page draws the
+   surface in the kit's devices (a section head the list can read where the surface has sections; none of the old
+   surface's own boxes), with one plant. Then the tests that mount or name the surface, run by name: a red of FORM (an
+   old box's test id, a pill, a layout) is re-aimed by you to the same fact in the new form, listed old beside new
+   (COMMON point 16 (a)); a case that asserts only the old layout leaves in a commit of its own, listed for the
+   chair's signing; a red of a FUNCTION means the function is missing and is built. No test is skipped or weakened; a
+   negative keeps its anchor. `tests/lint` and `tests/design` are run whole at your close: a red of yours is cured by
+   the guard's own rule; a line-keyed register that only moved is re-aimed.
+
+G. SIZES. A surface's own lazy chunk pin is taken again at the measured figure, old beside new, signed in advance for
+   these surfaces. A FIRST-PAINT FIGURE THAT WOULD RISE IS A STOP. The kit's sheets are imported by the surface's own
+   lazy chunk, never by a file of the first paint.
+
+H. THE LIST. Each section of a rebuilt tab prints a head the frame's list reads, so that the floating list lists what
+   the page shows (the list's law R2). The list's and the rail's files are FIRST SCREEN 1's and are not yours.
+
+I. THE ORDER OF A SITTING. 1. STEP 1, THE BASE, your first message, which asks nothing: your lane made or read at the
+   commit your seating message names; `npm ci`; the three gates once; by name the tests that mount or name your
+   surfaces and the security cases of point E; one line that you hold your seating message and a second that your
+   start file's sha256 matched. 2. A SURFACE AT A TIME, in your start file's order, each a commit of its own, pushed
+   alone with one line to the chair: the measure in a few lines (its blocks, each with the device it takes; its faces;
+   the tests that name it, counted), then red first, then the rebuild, then its tests. A surface you cannot close
+   whole inside your line is not begun. 3. THE PICTURES, FOR THE OWNER, after each surface: old (your base) beside new
+   (your tip) on one born town, the same town in both, at 1366 and at 390 wide, on the maker's page and on a reader's
+   page; one file a pair under `docs/chair/2026-12-14/twentieth/<your folder>/pictures/`, and `OLD-NEW.md` beside
+   them: each pair named in a person's words, what changes for a person in one or two plain sentences, and a section
+   WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT (none, or each by name). LOOK AT EVERY PICTURE YOURSELF BEFORE YOU
+   PUSH IT and say what you saw: a picture that shows a fault is a find, not a picture. Tell the chair in one message
+   when a surface's pictures are pushed: the owner is shown them at once and strikes what he does not want. 4. THE
+   CLOSE: `STATE.md` in your folder: FOR THE OWNER; FOR THE JOINER (every file outside docs, a row a file; every other
+   lane's file you met); FOR THE READER; SIGNED BY THE SEAT (N-96); FOR THE ONE SIGNING (each pin, size and sample
+   that moved); NOT BUILT, BY NAME; a RESUME PLAN from which a successor on another account goes on alone, kept
+   current at every push.
+
+J. WHAT IS NOT YOURS: the six tabs the switch's builders hold and their view files, sheets and tests; the frame's bar,
+   list and rail; a file under `supabase`; a hosted function; a file of another lane. THE KEPT STOPS HOLD
+   (COMMON-TWENTIETH point 16), and of its released rules (a) to (e) are yours. THE RELEASE BAR (N-77 points 1 and 2):
+   the surface rebuilt in the forms that exist, every word and function kept, and no more. THE CHAIR MAY STOP EVERY
+   SEAT at a line of this account's weekly allowance: push every surface whole. NO HELPERS: you start no agent and no
+   session of your own. Every time you write comes from `date -u`. End each message with one line, `context, by my
+   estimate: <figure>`.

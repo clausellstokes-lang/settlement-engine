@@ -13,23 +13,34 @@ by itself; the next chair rules on each step.
 4. Read every lane's tip by name before you rely on it, and each lane's STATE, whose RESUME PLAN stands at its foot. A
    seat of another account cannot be reached.
 
-## The seats; the newest entry of the handoff says where each stands (this table as T-20 stands)
+## The seats; the newest entry of the handoff says where each stands (this table as T-21 stands)
 
-RUNNING, or briefed and taking a place as one frees:
+THE OWNER'S ORDERS OF T-21 POINT 1 RULE THIS TABLE: the new look goes in on every surface first, and every other lane
+is paused until it is in the joined tree.
+
+RUNNING ON THE SITE, or briefed and taking a place as one frees:
 
 | seat | lane | start file |
 |---|---|---|
-| PLAYERS GAIN BUILD 4 (security: the two lines' own draws under T-13 point 2 (a); THE LIFTING OF A RUMOR WAITS ON THE CHAIR'S WORD) | `lane/players-gain-build-2026-12-14` | `START-PLAYERS-GAIN-BUILD-4.txt`, with T-16 point 2 |
-| SERVER-VEIL 35 (security: the meeting at the tip of T-16 point 2 (d); ONE PLAN FIRST for the three rows of T-18 point 3 (a); the chain's one change, the proofs, the page's batch with T-18 point 3 (d); THE MINT'S LENGTH IS BUILT, T-16 point 1 (a)) | `lane/server-veil-2026-12-06` | `START-SERVER-VEIL-35.txt`, with T-15, T-16 points 1 (a), 2 (d), 4 and 5, T-17 points 4 and 5 and T-18 point 3 |
-| VEIL LENS MEASURE 2 (security: the measure under each eye a maker can close and one quick pass, before the chain's change is closed; it cures nothing) | `lane/veil-lens-measure-2026-12-14` | `START-VEIL-LENS-MEASURE-2.txt`, with T-15 point 2 (c) and T-18 point 3 |
-| RUMORS REDESIGN 4 (security: the rumors' draws moved onto the one door, T-18 point 2; the measure again; the join's three finds in its files; twenty rumors old beside new) | `lane/rumors-redesign-2026-12-14` | `START-RUMORS-REDESIGN-4.txt`, with T-18 point 2 |
-| JOIN CURES 13 (one merge of the join; the coach's one line; the sharing panel's refusal measured and its lines proposed; one guard's six files) | `lane/join-cures-5-2026-12-14` | `START-JOIN-CURES-13.txt`, with T-18 point 7 |
-| TABS SWITCH A 1 (security: the owner's word of T-19 point 1; People, Resources and Economics switched in place; the pictures old beside new) | `lane/switch-tabs-a-2026-12-14`, new at the join's tip | `START-TABS-SWITCH-A-1.txt` |
+| TABS SWITCH A 1 (security: the owner's word of T-19 point 1; People, Resources and Economics switched in place; the reader's row of T-21 point 6; the pictures old beside new) | `lane/switch-tabs-a-2026-12-14`, new at the join's tip | `START-TABS-SWITCH-A-1.txt`, with T-21 point 6 |
+| TABS SWITCH B 1 (security: the owner's word of T-19 point 1; Power, Services and Institutions switched in place; the reader's row of T-21 point 6; the pictures old beside new) | `lane/switch-tabs-b-2026-12-14`, new at the join's tip | `START-TABS-SWITCH-B-1.txt`, by pointer to the first, with T-21 point 6 |
 | TABS TWINS CHECK 1 (security, a READER: the five rebuilt tabs no reader has read and the tabs' lane's cures as they stand in them, while the switch is built; T-20 point 7 (a)) | `lane/tabs-twins-check-2026-12-14`, new at the join's tip | `START-TABS-TWINS-CHECK-1.txt` |
-| FIRST SCREEN 1 (the frame's empty margin on a page with no actions, a visible way past the forging screen, one measure of the first visit at a phone's width; T-20 point 7 (b)) | `lane/first-screen-2026-12-14`, new at the join's tip | `START-FIRST-SCREEN-1.txt` |
-| NAMES ROWS B 6 (security: BRIEFED, NOT SEATED, taking a place as one frees: the door's reddened case measured first, the three waiting rows as T-20 point 4 rules them, then its predecessor's order) | `lane/names-rows-b-2026-12-14` | `START-NAMES-ROWS-B-6.txt` |
-| NAME FORMS MEET 2 (the last two meetings of the name forms' lanes; the rename bars set at the last) | `lane/name-forms-build-2026-12-13` | `START-NAME-FORMS-MEET-2.txt` |
-| TABS SWITCH B 1 (security: the owner's word of T-19 point 1; Power, Services and Institutions switched in place; the pictures old beside new) | `lane/switch-tabs-b-2026-12-14`, new at the join's tip | `START-TABS-SWITCH-B-1.txt`, by pointer to the first |
+| FIRST SCREEN 1 (ITS FIRST UNIT RE-AIMED: the floating list of T-21 point 2 in place of the margin; then a visible way past the forging screen and one measure of the first visit at a phone's width) | `lane/first-screen-2026-12-14` | `START-FIRST-SCREEN-1.txt`, with T-21 point 2 |
+| LOOK SUMMARY 1 (the new look: the Overview first, then Plot Hooks, Foundations, the Crisis, Guidance) | `lane/look-summary-2026-12-14`, new at the join's tip | `START-LOOK-SUMMARY-1.txt`, by pointer to `LOOK-ALL-COMMON.txt` |
+| LOOK CHROME 1 (the new look: the index of tabs in words alone, the search, the foot) | `lane/look-chrome-2026-12-14`, new at the join's tip | `START-LOOK-CHROME-1.txt`, by pointer to `LOOK-ALL-COMMON.txt` |
+| LOOK SYSTEMS 1 (the new look: the Outlook, Defense, Magic) | `lane/look-systems-2026-12-14`, new at the join's tip | `START-LOOK-SYSTEMS-1.txt`, by pointer to `LOOK-ALL-COMMON.txt` |
+| LOOK WORLD A 1 (the new look: History, Daily Life, Traditions, Relationships) | `lane/look-world-a-2026-12-14`, new at the join's tip | `START-LOOK-WORLD-A-1.txt`, by pointer to `LOOK-ALL-COMMON.txt` |
+| LOOK NOTES 1 (the new look: the two Notes tabs, the Chronicle, Versions) | `lane/look-notes-2026-12-14`, new at the join's tip | `START-LOOK-NOTES-1.txt`, by pointer to `LOOK-ALL-COMMON.txt` |
+| LOOK WORLD B 1 (security, the new look by guarantee: Faith, War, then Rumors and News, which waits as T-21 point 3 (c) words it) | `lane/look-world-b-2026-12-14`, new at the join's tip | `START-LOOK-WORLD-B-1.txt`, by pointer to `LOOK-ALL-COMMON.txt` |
+
+PAUSED BY THE OWNER'S ORDER (T-21 point 1 (c)) UNTIL THE SITE IS IN THE JOINED TREE, each lane at the tip the newest
+entry names, each taken up again in his priority order: PLAYERS GAIN BUILD 4 (security; unit 2b ruled, T-21 point 4;
+its successor builds from its RESUME PLAN); SERVER-VEIL 36 (security; BRIEFED, NOT SEATED: `START-SERVER-VEIL-36.txt`,
+with T-21 points 4 and 5); VEIL LENS MEASURE 2 (security, a measure; its successor measures the rows it left); the
+successor of RUMORS REDESIGN 4 (security; its unit 7, the join's three finds in its files; the meeting of T-21 point
+4); JOIN CURES 14 (BRIEFED, NOT SEATED: `START-JOIN-CURES-14.txt`, with T-20 point 5); NAME FORMS MEET 2 (the last
+meeting, T-20 point 3); NAMES ROWS B 6 (`START-NAMES-ROWS-B-6.txt`, with T-20 point 4; one cure built); NAMES PAIR 7
+(its predecessor's units 5, 6 again and 7; the tie rows wait on the join, T-21 point 7 (e)).
 
 CLOSED, each lane at the tip the handoff names: RUMORS REDESIGN 1 (T-6 point 2); JOIN CURES 11 (T-5 point 2; merge
 48); PLAIN LAST 4 (T-6 point 5; merge 49); NAME FORMS B 4 (T-5 point 3; the second lane whole); NAME FORMS C 2 (T-7
@@ -40,13 +51,15 @@ PRINTED MEASURE 2 (T-14 points 2 and 3); SERVER-VEIL 34, NAME FORMS MEET 1, NAME
 5 and PLAYERS GAIN BUILD 3 (T-16 point 1); NAMES ROWS B 4, AFRICA WEST RESEARCH 2 and AFRICA EAST RESEARCH 2 (T-17
 point 2); RUMORS REDESIGN 3, JOIN CURES 12 and VEIL LENS MEASURE 1 (T-18 point 1); FIFTH JOIN 10 (merge 50; the join
 at the tip T-19 point 4 (a) names) and NAMES PAIR 6 (T-19 point 4 (b)); NAME FORMS C 5 and NAMES ROWS B 5 (T-20 point
-1).
+1); RUMORS REDESIGN 4, JOIN CURES 13 and SERVER-VEIL 35 (T-21 points 5 and 7).
 
-OWED, NOT YET SEATED OR BRIEFED: in this order as places free (T-20 point 8), FIFTH JOIN 11 when a lane is ready to be
-named, NAMES ROWS B 6 (briefed), and NAMES PAIR 7 (its predecessor's units 5, 6 again and 7), whose tie rows the chair
-rules first; the reader's row on each switch lane's tip at its close (T-20 point 7 (a)); the chair's reads owed by
-T-20 points 1 (b), 2 (d) and 5; the owner shown the two research lanes' rows as T-18 point 6 rules them; one short
-third sitting of the West's research for one women's list (T-18 point 6 (b)); the four voices files of one guard, upon
-the join once the players' gain's lane is in it (T-18 point 7 (b)); the name forms' strays and one people a town,
-after the last meeting; the East-Asian-inspired culture made two (it picks K12-S7's two cases again, T-16 point 1
-(d)); the two African-inspired cultures, last.
+OWED, NOT YET SEATED OR BRIEFED: on the site, as places free (T-21 points 3 (e) and 9): the site's other pages in the
+new look, measured and briefed in the next entry; FIFTH JOIN 11 when the first lane of the look is ready to be named;
+a reader for each rebuilt surface before the one signing (T-21 point 3 (d)). AFTER THE SITE IS IN: the paused list
+above; the reader's row on each switch lane's tip at its close (T-20 point 7 (a)); the chair's reads owed by T-20
+points 1 (b), 2 (d) and 5 and by T-21 points 6 (b) and 7 (a); the owner shown the two research lanes' rows as T-18
+point 6 rules them, and the twenty rumors old beside new of T-21 point 7 (a); one short third sitting of the West's
+research for one women's list (T-18 point 6 (b)); the four voices files of one guard, upon the join once the players'
+gain's lane is in it (T-18 point 7 (b)); the name forms' strays and one people a town, after the last meeting; the
+East-Asian-inspired culture made two (it picks K12-S7's two cases again, T-16 point 1 (d)); the two African-inspired
+cultures, last.

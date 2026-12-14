@@ -1,0 +1,40 @@
+LOOK CHROME 1: the start file (a BUILDER of the twentieth chair on a new lane, BY POINTER to the common file of the
+new look: the furniture of a settlement's page that the frame's own builder named as not built: the index of tabs, the
+search, the foot; written 21:56 UTC on 2026-12-14)
+
+You are LOOK CHROME 1, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS NEW: `lane/look-chrome-2026-12-14`, which you make at the commit your seating message
+names (the fifth join's tip: merge 50 and its own STATE upon it). You are its one writer. Deepen a shallow checkout
+first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/look-chrome-2026-12-14`, never forced,
+never with --no-verify, only from the repository's root. NO PULL REQUEST. Read on the chair's record, in this order:
+`docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` whole (points 8, 15 and 16 above all);
+`docs/chair/2026-12-14/twentieth/prompts/LOOK-ALL-COMMON.txt` WHOLE: IT IS YOUR METHOD AND BINDS YOU WORD FOR WORD;
+T-21 points 1 to 3 of the chair's file; then this file.
+
+YOUR SURFACES, IN THIS ORDER, each rebuilt in place as the common file words it, each a commit of its own with its
+pictures:
+1. THE INDEX OF TABS (`src/components/dossier/DossierGroupTabStrip.jsx`, `DossierTabStrip.jsx`, and the `Icon` of each
+   row of the tabs' table in `src/components/OutputContainer.jsx`): the group buttons and the tab strip take the kit's
+   device `IndexTabs` (`src/components/organic/Devices.jsx`), as the Overview's sample draws it: WORDS ALONE, NO ICON.
+   Every label, the order, the groups, the launch tones and their note, the crisis tab's mark, the keyboard's reach,
+   the strip's scroll at a phone's width and what a press does stay. The icons that only the strip drew leave: say
+   what leaves the first paint, in bytes; a first-paint figure that would RISE is a STOP.
+2. THE SEARCH (`DossierSearchBar.jsx`, `DossierSearchResults.jsx`): the field in the kit's ruled slip, as the rebuilt
+   Services tab keeps its own; each found card an entry. What a reader's search finds does not change by a letter:
+   `tests/security` cases of the search are run by name before and after, never re-aimed.
+3. THE FOOT of a settlement's page (the house colophon and the foot's two verbs, as the Overview's sample draws them).
+NOT YOURS, BY THE OWNER'S EARLIER RULINGS, WHICH STAND: the dark header bar and the launch skin stay as they are; the
+frame's bar, list and rail are not yours (FIRST SCREEN 1 holds the list and the rail now). `OutputContainer.jsx`
+stands near its ceiling of lines: you take lines out of it and add none beyond what the index's mount needs; a ceiling
+that would rise is a STOP.
+
+A PART YOUR SURFACE MOUNTS THAT ANOTHER SURFACE ALSO MOUNTS (a shared block under `src/components/new/` or
+`src/components/primitives/`): where the other surface is one of the six tabs the switch holds, or another look
+builder's, you do not change the part's file. You draw the block from the kit in your own surface and leave the part
+as it is, named in FOR THE JOINER. A part your surfaces alone mount is yours with them.
+
+YOUR FOLDER: `docs/chair/2026-12-14/twentieth/look-chrome/`. YOUR CLOSE LINE: `LOOK CHROME 1 BUILT <sha>` (which
+surfaces are pushed) or `LOOK CHROME 1 STOP <where>`. THE OWNER WANTS THIS NOW: the measure of a surface is a few
+lines in the message that carries its push, never a wait. YOUR LINE is point 7 of your seating message: close whole at
+it.

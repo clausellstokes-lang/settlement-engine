@@ -1,0 +1,30 @@
+LOOK SYSTEMS 1: the start file (a BUILDER of the twentieth chair on a new lane, BY POINTER to the common file of the
+new look: the Systems group's three tabs that no one has rebuilt; written 21:56 UTC on 2026-12-14)
+
+You are LOOK SYSTEMS 1, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS NEW: `lane/look-systems-2026-12-14`, which you make at the commit your seating message
+names (the fifth join's tip: merge 50 and its own STATE upon it). You are its one writer. Deepen a shallow checkout
+first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/look-systems-2026-12-14`, never forced,
+never with --no-verify, only from the repository's root. NO PULL REQUEST. Read on the chair's record, in this order:
+`docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` whole (points 8, 15 and 16 above all);
+`docs/chair/2026-12-14/twentieth/prompts/LOOK-ALL-COMMON.txt` WHOLE: IT IS YOUR METHOD AND BINDS YOU WORD FOR WORD;
+T-21 points 1 to 3 of the chair's file; then this file.
+
+YOUR SURFACES, IN THIS ORDER, each rebuilt in place as the common file words it, each a commit of its own with its
+pictures:
+1. THE OUTLOOK (`src/components/new/tabs/ViabilityTab.jsx`), the group's verdict.
+2. DEFENSE (`DefenseTab.jsx`).
+3. MAGIC (`MagicTab.jsx`).
+The group's other five tabs are the switch's builders' and are not yours; the rebuilt Economics and Power tabs under
+`src/components/organic/proving/` are your nearest models for a ledger and for a register.
+
+A PART YOUR SURFACE MOUNTS THAT ANOTHER SURFACE ALSO MOUNTS (a shared block under `src/components/new/` or
+`src/components/primitives/`): where the other surface is one of the six tabs the switch holds, or another look
+builder's, you do not change the part's file. You draw the block from the kit in your own surface and leave the part
+as it is, named in FOR THE JOINER. A part your surfaces alone mount is yours with them.
+
+YOUR FOLDER: `docs/chair/2026-12-14/twentieth/look-systems/`. YOUR CLOSE LINE: `LOOK SYSTEMS 1 BUILT <sha>` (which
+surfaces are pushed) or `LOOK SYSTEMS 1 STOP <where>`. THE OWNER WANTS THIS NOW: the measure of a surface is a few
+lines in the message that carries its push, never a wait. YOUR LINE is point 7 of your seating message: close whole at
+it.
