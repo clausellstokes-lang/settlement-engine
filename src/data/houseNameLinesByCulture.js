@@ -137,6 +137,9 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bA gated ground at the settlement edge, tended household by household\. Families lie in rows by house, whatever their standing; that is custom here, not want\./g, 'A gated ground at the settlement edge, tended household by household. Each house keeps its stones in a row, whatever its standing; that is custom here, not want.'),
     twin(/\bDig, inter and close the grave\. Rites where there is someone at hand to say them\./g, 'Build the pyre, burn the dead and gather the ashes. Rites where there is someone at hand to say them.'),
     twin(/^Grave marking$/g, 'Memorial stone'),
+    // Cemetery network
+    twin(/\bBurial has left\b/g, 'The pyres and the graves have left'),
+    twin(/\bInterment in the ground the ward is assigned to, reached by the burial roads\./g, 'Cremation or interment in the ground the ward is assigned to, reached by the burial roads.'),
     // Burial ground; Graveyard; Parish burial grounds; Burial grounds and charnel house; Cemetery network
     twin(/^Burial$/g, 'Funeral rites'),
     // Burial ground; Graveyard
