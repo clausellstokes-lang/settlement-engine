@@ -287,13 +287,13 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
       publicDossier: false, playerView: false, worldState: null,
     }));
     const text = container.textContent || '';
-    expectAbsentWithAnchor(text, 'The ground and the company it keeps', 'The place', 'the old site title is back');
+    expectAbsentWithAnchor(text, 'The ground and the company it keeps', 'The settlement', 'the old site title is back');
     // The arrival scene prints ONCE, verbatim, and before the site lines.
     expect(text.split(ARRIVAL).length - 1, 'the arrival scene prints once').toBe(1);
     const desk = generalDeskLines(town, { publicDossier: false, stresses: [] }).overview;
     const firstSite = onPage(siteClause(MARKET), desk.siteLines, town);
     expect(text.indexOf(ARRIVAL)).toBeLessThan(text.indexOf(firstSite));
-    expect(text.indexOf('The place')).toBeLessThan(text.indexOf(ARRIVAL));
+    expect(text.indexOf('The settlement')).toBeLessThan(text.indexOf(ARRIVAL));
     // Each site line is its first clause only: the aphorism after `;` or a joined clause is cut.
     expect(desk.siteLines.length, 'the site lines drew').toBe(2);
     for (const line of desk.siteLines) expect(siteClause(line), 'a site line keeps a second clause').toBe(line);
@@ -317,7 +317,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
       publicDossier: false, playerView: false, worldState: null,
     }));
     const place = getByTestId('overview-place');
-    expect(place.textContent, 'The place is its title and the arrival scene alone').toBe(`The place${ARRIVAL}`);
+    expect(place.textContent, 'The place is its title and the arrival scene alone').toBe(`The settlement${ARRIVAL}`);
     const desk = generalDeskLines(town, { publicDossier: false, stresses: [] }).overview;
     const firstSite = onPage(siteClause(MARKET), desk.siteLines, town);
     const block = getByTestId('overview-site-lines');
@@ -486,7 +486,7 @@ describe('THE GENERAL DESK DRAWS ON THE OVERVIEW TAB — and is silent for a fre
       expect(text.split(town.pressureSentence).length - 1, `${town.name}: the pressure sentence prints once`).toBe(1);
       expect(container.querySelector('[data-testid="overview-crisis-pressure"]')?.textContent).toBe(town.pressureSentence);
       // The conditions merge into the card: the standalone block is gone under a crisis.
-      expectAbsentWithAnchor(text, 'What the town is living through', 'Active crisis', `${town.name}: the conditions block stands beside the card`);
+      expectAbsentWithAnchor(text, 'What the settlement is living through', 'Active crisis', `${town.name}: the conditions block stands beside the card`);
       // DS-STR-1's per-banner rung is cut: no member of the banner's pool reaches the page.
       for (const v of stresses) {
         const poolKey = crisisBannerPoolKey(v.type);
@@ -1223,7 +1223,7 @@ describe('DS-POP-3 DRAWS ON THE OVERVIEW TAB — and is silent for a free viewer
     const pub = renderPop(COUNTED, true);
     expectPresentThenAbsent(priv, pub, DIRECTION, 'DS-POP-3 (overview.populationDirection)');
     // The DATUM survives: the head count and the access word above it keep their own words.
-    expect(pub).toContain('pop.');
+    expect(pub).toContain('population ');
     expect(pub).toContain('road');
   });
 

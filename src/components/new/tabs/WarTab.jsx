@@ -122,13 +122,14 @@ function WarLaunchTeaser({ name }) {
   const mobile = useIsMobile();
   // THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (a)): while the Realm
   // is closed the pill is not drawn and the mark ends the paragraph; the paragraph then keeps
-  // no gap for the pill. Opened, the teaser is as before.
+  // no gap for the pill. Opened, the teaser is as before. While closed the mark stands alone
+  // in the paragraph (N-110 point 5 (b): the sentence beside the mark goes).
   const realmClosed = doorClosed(DOOR.REALM);
   return (
     <div data-testid="war-teaser" style={{ background: CARD, border: `1px solid ${BORDER}`, padding: '14px 16px', ...FLUSH }}>
       {!realmClosed && <AvailableAtLaunchPill />}
       <p style={{ margin: realmClosed ? 0 : '8px 0 0', color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.sm, mobile), lineHeight: 1.6 }}>
-        {`From here you raise ${name}'s troops, send them out, call them home, and read what they report back.`}
+        {!realmClosed && `From here you raise ${name}'s troops, send them out, call them home, and read what they report back.`}
         <UnderDevelopmentMark doors={DOOR.REALM} />
       </p>
     </div>

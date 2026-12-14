@@ -191,10 +191,9 @@ export const en = Object.freeze({
 
   // ── Pipeline rail ("How this was simulated") ──────────────────────────────
   pipeline: {
-    title:    'How this was simulated',
-    subtitle: 'Every stage leaves a record. Open one to see what it decided and why.',
-    cogLabel:    'Procedural step',
-    quillLabel:  'Narrative refinement',
+    title:    'How it was made',
+    cogLabel:    'Worked out',
+    quillLabel:  'Written with AI',
     stepRunning: 'Running…',
     stepDone:    'Done',
     stepFailed:  'Failed',
@@ -784,7 +783,7 @@ export const en = Object.freeze({
     openAnalyst:  'Open the analyst',
     openInterview: 'Ask the world',
     openWorkshop: 'Open the workshop',
-    proposed:     'PROPOSED: the engine writes canon',
+    proposed:     'PROPOSED',
     analystFrom:  'The analyst replies',
     youAsked:     'You asked',
   },
@@ -1060,8 +1059,8 @@ export const en = Object.freeze({
     body:            'Your change is applied. The prose on this save was written against the previous state, so it does not yet know what just happened. If this save carries a settlement narrative, the version that stood before each event is stamped into the save’s archive, which holds only the last 10.',
     regenerateTitle: 'Regenerate narrative',
     regenerateBody:  'Re-run the narrative against the new state. Spends {cost} credits.',
-    continueTitle:   'Continue with raw simulation',
-    continueBody:    'No credits spent. The dossier shows the raw simulation until you regenerate later.',
+    continueTitle:   'Continue without narrative',
+    continueBody:    'No credits spent.',
     ariaClose:       'Close',
   },
 
@@ -1548,7 +1547,7 @@ export const en = Object.freeze({
       world:    'Where this town sits in the campaign',
       hooks:    'What I can run next session',
     },
-    howThisWasBuilt: 'How this was simulated',
+    howThisWasBuilt: 'How it was made',
     backToList:      'Back to settlements',
     // THE PHONE'S DOOR OUT OF THE REALM (ODQ §934.26). The realm map does not open on a
     // phone, but the relational web it draws is also a dossier tab that does, so the
@@ -1794,13 +1793,13 @@ export const en = Object.freeze({
       // CUT-3 (point 124d, K12-S21): a person's new name another entity of the town already goes by; `{who}` is one of
       // `nameHolder` below, `{holder}` that entity's own name. ON THE OWNER's VETO LIST (words to his users).
       refusalNameHeld:         '{name} is already the name of {who}, so {field} is unchanged.',
-      refusalNameForm:         '{name} is already how this town names {holder}, so {field} is unchanged.',
+      refusalNameForm:         '{name} is already how this settlement names {holder}, so {field} is unchanged.',
       // CUT-3 (K12-S22 (3)): the same refusal at a door that names a NEW person (the add-person decree; an event adding one).
       namingRefusedHeld:       '{name} is already the name of {who}, so the new person needs another name.',
-      namingRefusedForm:       '{name} is already how this town names {holder}, so the new person needs another name.',
+      namingRefusedForm:       '{name} is already how this settlement names {holder}, so the new person needs another name.',
       // K12-S26: a name (or one of its forms) the town's text already uses, held by no entity the sentences above can name
-      refusalNameText:         '{name} already appears in this town\'s text, so {field} is unchanged.',
-      namingRefusedText:       '{name} already appears in this town\'s text, so the new person needs another name.',
+      refusalNameText:         '{name} already appears in this settlement\'s text, so {field} is unchanged.',
+      namingRefusedText:       '{name} already appears in this settlement\'s text, so the new person needs another name.',
       // K12-S27: the reverse door: another person's name is a form of the new one ("Peiyun Yang" is "Peiyun Yang (the smith)"'s base)
       refusalNameReadsAs:      '{holder} would also read as {name}, so {field} is unchanged.',
       namingRefusedReadsAs:    '{holder} would also read as {name}, so the new person needs another name.',
@@ -1809,7 +1808,7 @@ export const en = Object.freeze({
         institution: 'an institution here',
         power:       'a power here',
         quarter:     'a quarter here',
-        town:        'this town',
+        town:        'this settlement',
       },
       refusalUndeclaredField:  '{field} is not declared for this card.',
       refusalUnknownTarget:    'The record this card names could not be found, so {field} is unchanged.',
@@ -1949,7 +1948,7 @@ export const en = Object.freeze({
         addReason: 'This settlement is not saved yet, so the plus stays closed.',
         forge:    'Forge this counterparty',
         none:     'No counterparty is named here yet.',
-        note:     'A counterparty off-stage is a name the table keeps, never a world the simulation carries.',
+        note:     'An off-stage counterparty is a name only, not a settlement.',
         offStage: 'Off-stage',
         real:     'On the map',
       },

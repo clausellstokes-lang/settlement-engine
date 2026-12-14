@@ -149,7 +149,7 @@ function SummaryTab({ settlement:r }) {
   const copyText=()=>{
     const lines=[
       `# ${name}`,
-      `*${tierLabel} · Pop. ${formatCount(pop)} · ${tradeAccess} · ${hist?.age||'?'} years old*`,
+      `*${tierLabel} · Population ${formatCount(pop)} · ${tradeAccess} · ${hist?.age||'?'} years old*`,
       stresses.length?'\n**Active Crisis:** '+stresses.map(v=>`${v.label} - ${crisisHookFor(r,v)}`).join(' | '):'',
       r.arrivalScene?`\n> ${r.arrivalScene}`:'',
       `\n**${characterSentence(r)}**`,
@@ -190,7 +190,7 @@ function SummaryTab({ settlement:r }) {
         <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',gap:10,marginBottom:8}}>
           <div style={{minWidth:0,flex:1}}>
             <div style={{...serif,fontSize:isMobile?22:28,fontWeight:600,color:swatch['#C49A3C'],lineHeight:1.1,marginBottom:4}}>{name}</div>
-            <div style={{fontSize:chromeFontSize(FS.xs, isMobile),color:swatch.inkMag3,letterSpacing:'0.02em'}}>{tierLabel} · {formatCount(pop)} pop. · {tradeAccess} · est. {hist?.age?`~${hist.age} yrs ago`:'unknown'}</div>
+            <div style={{fontSize:chromeFontSize(FS.xs, isMobile),color:swatch.inkMag3,letterSpacing:'0.02em'}}>{tierLabel} · population {formatCount(pop)} · {tradeAccess} · est. {hist?.age?`~${hist.age} yrs ago`:'unknown'}</div>
           </div>
           <Button variant="gold" size="md" onClick={copyText} style={{flexShrink:0}}>
             {copied?'✓ Copied':'Copy'}

@@ -326,8 +326,8 @@ function EntryCard({ entry, onOpen }) {
         <Chip
           color={isFull ? '#6a2a9a' : MUTED}
           title={isFull
-            ? 'Full snapshot retained. Open Read full to re-read the whole narrative.'
-            : 'Thesis kept, the full snapshot rotated out. Summaries hold the through-line, not the full prose.'}
+            ? 'Full snapshot retained.'
+            : 'Thesis kept, the full snapshot rotated out.'}
         >{isFull ? 'Full' : 'Summary'}</Chip>
         <span style={{ fontSize: chromeFontSize(FS['10.5'], mobile), color: MUTED, fontFamily: 'Nunito, sans-serif' }} title={absoluteTime(entry.createdAt)}>
           {relativeTime(entry.createdAt)}

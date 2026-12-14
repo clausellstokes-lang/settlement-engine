@@ -114,7 +114,7 @@ function RulingChainBlock({ settlement, reader = false }) {
       {/* the title and its ? pill are separate elements, so the pill's sentence never
           joins the title's line (the phone floor reads a line by its element) */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-        <span style={{...literaryTitle(FS.sm),color:swatch.inkMag}}>Who runs this place?</span>
+        <span style={{...literaryTitle(FS.sm),color:swatch.inkMag}}>Who runs this settlement?</span>
         <InfoPill text={SECTION_HELP.rulers} />
       </div>
       {chain.power && (

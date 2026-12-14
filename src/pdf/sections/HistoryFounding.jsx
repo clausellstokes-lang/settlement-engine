@@ -65,7 +65,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
         eyebrow="17"
         title="History & Founding"
         accent={narrativeMode ? palette.ai : palette.gold}
-        sub={h.age != null ? `${h.age}y old` : null}
+        sub={h.age != null ? `${h.age} ${h.age === 1 ? 'year' : 'years'} old` : null}
       />
 
       <ChapterHeadline tone="gold">
@@ -199,7 +199,7 @@ export function HistoryFounding({ settlement, narrativeMode, vm, stateProse, voi
 
 function EventRow({ ev, idx }) {
   const sevTone = severityTone(ev.severity);
-  const yearLabel = ev.yearsAgo != null ? `${ev.yearsAgo}y AGO` : (ev.recencyLabel || 'PAST');
+  const yearLabel = ev.yearsAgo != null ? `${ev.yearsAgo} ${ev.yearsAgo === 1 ? 'year' : 'years'} ago` : (ev.recencyLabel || 'PAST');
   return (
     <View
       style={{
@@ -349,7 +349,7 @@ function Timeline({ events, age }) {
     <View style={{ marginBottom: 8 }} wrap={false}>
       {/* Axis with end labels */}
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 2 }}>
-        <Text style={{ ...type.caption, fontSize: pt['7'], color: palette.muted }}>Founding (-{age}y)</Text>
+        <Text style={{ ...type.caption, fontSize: pt['7'], color: palette.muted }}>Founding ({age} {age === 1 ? 'year' : 'years'} ago)</Text>
         <Text style={{ ...type.caption, fontSize: pt['7'], color: palette.muted }}>Now</Text>
       </View>
       <View style={{ position: 'relative', height: 24 }}>
@@ -389,7 +389,7 @@ function Timeline({ events, age }) {
             key={`tick-${p}`}
             style={{ ...type.caption, fontSize: pt['6.5'], color: palette.faint }}
           >
-            {Math.round(min + span * p)}y after founding
+            {((y) => `${y} ${y === 1 ? 'year' : 'years'} after founding`)(Math.round(min + span * p))}
           </Text>
         ))}
       </View>

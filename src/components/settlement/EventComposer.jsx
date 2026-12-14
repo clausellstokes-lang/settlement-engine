@@ -610,7 +610,7 @@ export default function EventComposer({ onLink = null }) {
             importance === 'pillar' ? 'Death creates major consequences' :
             importance === 'key'    ? 'Meaningful effect on linked entity' :
             importance === 'notable'? 'Small modifier on linked entity'   :
-                                      'Flavor only. No engine effect'
+                                      'Flavor only'
           }>
             <select value={importance} onChange={e => setImportance(e.target.value)} style={selectStyle(mobile)}>
               <option value="minor">Minor</option>

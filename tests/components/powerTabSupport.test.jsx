@@ -209,7 +209,7 @@ describe('PowerTab — every house backs a power (X-45)', () => {
 });
 
 // ── §815 — THE RULING CHAIN: power → faction → named NPC, honest absence ─────
-describe('PowerTab — the §815 ruling chain ("Who runs this place?")', () => {
+describe('PowerTab — the §815 ruling chain ("Who runs this settlement?")', () => {
   const base = () => ({
     id: 'settlement.chainburg',
     name: 'Chainburg',
@@ -231,7 +231,7 @@ describe('PowerTab — the §815 ruling chain ("Who runs this place?")', () => {
     ];
     render(<PowerTab powerStructure={s.powerStructure} settlement={s} narrativeNote={null} />);
     const chain = screen.getByTestId('ruling-chain');
-    expect(chain.textContent).toContain('Who runs this place?');
+    expect(chain.textContent).toContain('Who runs this settlement?');
     expect(chain.textContent).toContain('Merchant Guild');
     expect(chain.textContent).toContain('Town Council');
     expect(screen.getByTestId('ruling-chain-npc').textContent).toBe('Aldric Vane');
