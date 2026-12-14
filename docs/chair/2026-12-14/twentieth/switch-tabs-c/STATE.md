@@ -3,14 +3,14 @@
 Lane `lane/switch-tabs-c-2026-12-14`, made at `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328` (the fifth join's tip, merge
 50 and its own STATE upon it). Seated by the twentieth chair (T-22 point 1 (b)); start file
 `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-1.txt` on the record, by pointer to
-`START-TABS-SWITCH-A-1.txt`. Written 23:05 UTC on 2026-12-14 (`date -u`).
+`START-TABS-SWITCH-A-1.txt`. Written 23:05 UTC on 2026-12-14, brought up to date at 23:26 UTC (`date -u`).
 
 ## WHERE IT STANDS
 
-THE SWITCH IS MADE IN THE TREE AND COMMITTED; IT IS NOT YET PUSHED. One security arm
-(`tests/security/houseChosenClausesOnPlayersPage.test.jsx`) holds a control that counts the maker's page by the old
-head's spelling: a FORM move in a security file that was not among the two signed for this seat, so it is put to the
-chair by message (its label and its word only here). Nothing is pushed until that arm is green (T-19 point 2 (d)).
+THE SWITCH IS PUSHED with this STATE. The tab's own tests and every security file that mounts the page or the tab are
+green by name (below), the join's own red on purpose aside. The control of
+`tests/security/houseChosenClausesOnPlayersPage.test.jsx` read the old head's spelling; it is re-aimed under T-25 point
+2 (b) (the chair's third form move, signed for every switch builder), its four conditions shown below.
 
 ## THE BASE (run once, by name)
 
@@ -65,7 +65,23 @@ chair by message (its label and its word only here). Nothing is pushed until tha
   empty store's page does not print it, the trading store's prints it). LOCALIZED: the switched tab's fold prints its
   head in sentence case (`SectionFold` through `headIn`), so the old spelling was red on the maker's page alone.
 
-`tests/security/houseChosenClausesOnPlayersPage.test.jsx`: UNCHANGED; its one red is put to the chair (above).
+`tests/security/houseChosenClausesOnPlayersPage.test.jsx`, line 406, T-25 point 2 (b) (the run of a heading's text):
+OLD `const SHADOW_HEAD = 'Shadow Economy:';`, NEW `const SHADOW_HEAD = 'Shadow economy:';` (the switched head is in
+sentence case). Its four conditions: (1) THE POSITIVE CONTROL in the same case (the maker's page shows the block in at
+least one corpus town) passes with the re-aimed reading; under the old spelling it was red, and the players' arm vacuous.
+(2) THE PLANT: the players' page handed back the record's safety profile (the withheld block's source) reds the players'
+arm (18 towns); taken out, the file's sha256 equal (`771e73e3...`). (3) This list. (4) Nothing else of the case moved:
+its towns, its faces, its count of cases and what it asserts are as they were. The file whole: 15 of 15 green.
+
+`tests/security/cardFocusReadsThePage.test.jsx` line 35, `dailyLifeReadsThePage.test.jsx` line 36,
+`sessionNoticesReadThePage.test.jsx` line 36, T-21 point 6 (b) (i) (signed for every switch builder by T-22 point 1
+(b)): OLD `h.replace(/[:«»]r[0-9a-z]+[:«»]/g, '·id·')`, NEW `h.replace(/[:«»]r[0-9a-z]+[:«»]|_r_[0-9a-z]+_/g, '·id·')`.
+Red on the switched tree on their reader faces, green with this form alone (7, 4 and 3 cases): the switched tab's
+section list prints the newer generated id, and it differs by mount; nothing else differed.
+
+THE SECURITY FILES THAT MOUNT THE PAGE OR THE TAB, BY NAME, on the pushed tree: 23 files (every file under
+`tests/security` that names the page's faces, the lazy table or the tab): all green but `playerFilesAtRest` (1 case, the
+join's own, red on purpose).
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -96,8 +112,9 @@ arms (b), (c), (d), (e) and the transit key read the switched tab alone and stay
 
 ## FOR THE ONE SIGNING
 
-Nothing measured yet: the first-paint figure and the tab's lazy chunk are not yet taken at the switch (the RESUME PLAN,
-step 4). A rise is a STOP with the bytes.
+THE FIRST PAINT (the entry script and every module and sheet `dist/index.html` loads eagerly, 9 files; a production
+build of the base and of the tip, the same measure): raw 1,327,920 equal; gzip 416,514 old, 416,487 new; Brotli
+349,049 old, 349,025 new. Nothing rises. The tab's lazy chunk is not taken (T-19 point 2 (e) signs its pin in advance).
 
 ## FOR THE JOINER
 
@@ -151,9 +168,8 @@ by the chair's choice), `customSupplyChainActivationPresentation` (the fold foun
 0. Fetch the record; read COMMON-TWENTIETH.md, the start files (C 1, then A 1 by pointer), T-19, T-21 point 6, T-22
    point 1, and the chair's entries newer than T-22 that name TABS SWITCH C. Check out this lane at its remote tip;
    `npm ci`. If the tip is not pushed (only local), the work is lost: start again from the start file.
-1. THE SECURITY ARM: when the chair rules `houseChosenClausesOnPlayersPage`'s control (its head's spelling), apply
-   exactly what it signs, run the file by name, list the line old beside new above, and push the switch with this
-   STATE (the push's hook runs the three gates; compare `git ls-remote` with HEAD first; explicit refspec).
+1. (DONE: the security arms, and the switch pushed with this STATE.) Owed at once: THE PICTURES (step 7), which the
+   joiner waits on with the push.
 2. `EconomicsGlance.jsx`: take out its default component and `EconomicsCampaignTiles` (the old tab's parts nothing
    routed imports), keep `DeskLines`; then the mount walker, `economicsTabFlow`, `phoneChromeFloor.census`,
    `proseNumerics` and `economyReadModelCoverage` by name, rows re-aimed as mechanical moves.
@@ -163,7 +179,7 @@ by the chair's choice), `customSupplyChainActivationPresentation` (the fold foun
    `chainPrintSites`, `chartProportionCensus`, `noClampOnDossierText`, `resourceLabelSeam`, `printedTradeListsRoute`,
    `organicOneForm` (it reads the deleted path), `.prose-numerics-baseline.json`, `scripts/mutation-sweep.sh` and
    `scripts/mutation-coverage-manifest.json` (rows naming the proving ledger).
-4. The first-paint figure and the tab's lazy chunk at the switch, against the base (`npm run build`); a rise is a STOP.
+4. (DONE at the push: the first paint, above.)
 5. The rest of the list above, by name, a file at a time: FORM re-aimed and listed; the three to verify read first; a
    function lacked is built red first by the old tab's own case.
 6. The security folder by name, every file, in batches; the page's own tests by name; `tests/lint` whole against the 57
