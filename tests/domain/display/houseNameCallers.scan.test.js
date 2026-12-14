@@ -6,6 +6,7 @@
  * the seam read through the door (`domain/display/institutionDisplayNameShown.js`). Each such file is one of three:
  *   - IT READS THE DOOR: it calls `houseNameShownIn`, `institutionHouseLabelShownIn`, `institutionDisplayNameShownIn` or
  *     `institutionStoredNameShownIn` (a site that printed the stored name raw),
+ *     or `houseLabelsInTextShownIn` (a stored sentence read at print, the door's twin of `houseLabelsInText`; NAMES BUILD 6),
  *     and is in neither list below;
  *   - NAMED: it prints no house's name to a reader of a town, or is not this lane's to write, and the reason stands beside
  *     it; it never moves;
@@ -51,9 +52,6 @@ const NAMED = Object.freeze({
 
 /** The print sites not yet moved to the door; this list only shrinks. */
 const PENDING = Object.freeze([
-  'src/components/new/tabs/ViabilityTab.jsx',
-  'src/pdf/sections/HistoryFounding.jsx',
-  'src/pdf/sections/ViabilityAssessment.jsx',
 ]);
 
 /** THE PENDING FIGURE, exact: lowered by each batch that moves a file. */
@@ -75,13 +73,15 @@ const PENDING_BEYOND = Object.freeze({
 // the door (held by `tests/pdf/houseNamesPrintLibBatch.test.jsx`); the slice's own `name` stays the display name, a join key. 6 to 4.
 // NAMES BUILD 6, batch `src/pdf/primitives/EntityRef.jsx`, 2026-12-14: a printed link to a house reads the door, handed the
 // print's record by its one road (held by `tests/pdf/houseNamesEntityRefBatch.test.jsx`). 4 to 3.
-const PENDING_FIGURE = 3;
+// NAMES BUILD 6, unit 4 (CN-5), 2026-12-14: the stored sentences read at print through the door's twin
+// (`houseLabelsInTextShownIn`; held by `tests/domain/display/houseNamesStoredSentences.test.jsx`). 3 to 0: NOTHING PENDING.
+const PENDING_FIGURE = 0;
 
 /** Does this file's text import the seam, or the seam through the door? @param {string} source @returns {boolean} */
 export const importsTheSeam = (source) => /from\s+['"][^'"]*\/(?:institutionDisplayName|institutionDisplayNameShown)(?:\.js)?['"]/.test(source);
 
 /** Does this file's text call the door? @param {string} source @returns {boolean} */
-export const readsTheDoor = (source) => /\b(?:houseNameShownIn|institutionHouseLabelShownIn|institutionDisplayNameShownIn|institutionStoredNameShownIn)\s*\(/.test(source);
+export const readsTheDoor = (source) => /\b(?:houseNameShownIn|institutionHouseLabelShownIn|institutionDisplayNameShownIn|institutionStoredNameShownIn|houseLabelsInTextShownIn)\s*\(/.test(source);
 
 /** @param {string} dir @returns {string[]} every .js and .jsx file under it, relative to the root */
 function walk(dir) {

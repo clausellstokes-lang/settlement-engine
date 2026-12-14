@@ -904,7 +904,7 @@ place's houses), a resource row's "Needs", and the print's institution card's ti
 its stored name, in a town of the five or a blend, name a house by the door's cell where the table holds one; a culture with no
 cell prints as today.
 
-## UNIT 2, BATCH `src/pdf/primitives/EntityRef.jsx` (04:22 to 04:40 UTC)
+## UNIT 2, BATCH `src/pdf/primitives/EntityRef.jsx` (04:22 to 04:34 UTC; corrected from "04:40", a label written ahead of the clock)
 
 The print's `EntityRef` names a linked house through the door (`institutionHouseLabelShownIn`), handed the print's record by
 a new optional prop `record`; handed none, the label as before; a link of another kind never reads the door. Its one road
@@ -919,3 +919,36 @@ lines (a prop and its JSDoc), `EntityRef.jsx` one (its JSDoc); no line of either
 
 VISIBLE WORDS: a printed link to a house in a live narrative (a major figure's motivation), in a town of the five or a blend,
 names the house by the door's cell where the table holds one; a culture with no cell prints as today.
+
+## THE FIELD AT `7e2bfb0e2` (the three batches above; 04:42 to 04:47 UTC)
+
+The plan of 120 births (NAMES BUILD 3's RESUME PLAN point 3), base `eff5c5af3e` against the pushed head `7e2bfb0e2`, rendered
+from worktrees outside the repository: 317,618 printed lines, ONE moved (NAMES BUILD 4's ruled Magic tab line in
+`sab-steppe-village-coastal`, "supplied by Druid Circle" to "supplied by Grove Circle"), and no other.
+
+## UNIT 4, THE STORED SENTENCES THROUGH THE DOOR'S TWIN (04:35 to 04:58 UTC)
+
+`institutionDisplayNameShown.js :: houseLabelsInTextShownIn(text, houses, record)`, new: the seam's reading of a stored
+sentence (`houseLabelsInText`, unchanged) and then each held house whose door prints another name than its label read as the
+door's name where that label stands whole (no letter or digit beside it); with no cell, byte for byte the seam's reading. The
+record keeps its bytes; the siege list's matcher (`impairedListShown.js`) reads the stored line before it and finds its houses
+as before. Its sites, each handed the record its page is handed: the Viability tab's issues, stress effects and warnings
+(`ViabilityTab.jsx`, four sites); the print's Viability chapter (its issues, and an issue's own house through
+`institutionHouseLabelShownIn`) and its history's tensions (`ViabilityAssessment.jsx`, `HistoryFounding.jsx`); the Foundry
+journal's tensions and issues (`journalPages.js`: `powerPage` and `viabilityPage` take `settlement = vm.raw`, handed it by
+their caller). The scan's detector counts the twin as reading the door (one word added to `readsTheDoor` and its header).
+Test `tests/domain/display/houseNamesStoredSentences.test.jsx` (the planted table; planted towns; the journal on one town born
+once): red at the pushed head's files with only the twin's module copied in 12 of 30 (every site in the five and the blend),
+green 30 of 30; a plant (the history's tensions not handed the record) reds 3, taken out, sha256 equal
+(`2a26daf8...b29e390a`). THE SCAN 3 TO 0: NOTHING PENDING. The 133 test files that name the sites, the twin, the matcher, the
+print or the journal, with the scan and the census: every red case red at the pushed head too, by a run on a worktree there,
+the bodies equal line for line (the five not met before in this seat: `publicProseEquality`, `dossierDeviceCeilings`,
+`ruinFilterRoster.walker` 2, `styleShorthandLonghand.walker`, `dossierWordsHold`).
+
+VISIBLE WORDS: a stored sentence that names a held house (the Viability tab's and chapter's issues and stress effects, the
+siege list among them; the history's and the journal's tensions; the journal's issues), in a town of the five or a blend,
+names it by the door's cell where the table holds one; a culture with no cell prints as today.
+
+NOT YET BUILT, NEXT: the goal's "the druid circle" (`people/goals.js :: houseFill`, a lower-cased noun read at print through
+the one goal door, `npcInteriorityRead.js :: npcGoalShownOf`, whose "the card itself, the same object" property is pinned in
+`tests/components/goalNotCrossed.test.jsx`).

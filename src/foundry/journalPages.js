@@ -38,7 +38,7 @@ import { stakeLines, unprintedFacts } from '../pdf/lib/crisisPrint.js';
 // TAIL-CRISIS-7 (K26): a stake row is a sentence; its power takes its name from the one leaf ("The Guard split").
 import { powerSentenceName } from '../domain/display/powerSentenceName.js';
 // ROUND THREE, ruling (a): every house this journal prints is printed by its label, the one display leaf.
-import { houseLabelsInText, institutionHouseLabelShownIn, institutionStoredNameShownIn } from '../domain/display/institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 5, unit 2)
+import { houseLabelsInTextShownIn, institutionHouseLabelShownIn, institutionStoredNameShownIn } from '../domain/display/institutionDisplayNameShown.js'; // the seam, read through the door (NAMES BUILD 5, unit 2)
 import { tradeListsAsPrinted, revenuesOffTheLists, plainGoodName } from '../domain/display/tradeListDisplay.js';
 import { resourceDisplayName } from '../domain/display/resourceDisplayName.js'; // TAIL-EXPORTS-JOURNAL batch 2 (E1): the tab's resource name
 import { foodwaysLineOf } from '../domain/foodways.js';
@@ -262,7 +262,7 @@ function plotHooksPage(vm) {
   );
 }
 
-function powerPage(vm, houses = []) {
+function powerPage(vm, houses = [], settlement = vm.raw) {
   const p = vm.power;
   return md(
     lede(powerHeadline(p, vm.identity)),
@@ -276,7 +276,7 @@ function powerPage(vm, houses = []) {
       `- **${esc(f.name)}**${f.isGoverning ? ' *(governing)*' : ''}${f.description ? `: ${esc(f.description)}` : ''}`)) : null,
     p.tensions.length ? md('', '## Tensions', p.tensions.map(tn =>
       // The tension's key in words ("Resource scarcity"), no severity range ("minor / major").
-      `- **${esc(tn.label ? cap(humanize(tn.label)) : 'Tension')}**${tn.description ? `: ${esc(houseLabelsInText(tn.description, houses))}` : ''}`)) : null,
+      `- **${esc(tn.label ? cap(humanize(tn.label)) : 'Tension')}**${tn.description ? `: ${esc(houseLabelsInTextShownIn(tn.description, houses, settlement))}` : ''}`)) : null,
     p.conflicts.length ? md('', '## Conflicts', p.conflicts.map(c =>
       `- **${esc((c.parties || []).join(' vs '))}**${c.intensity ? ` (${esc(c.intensity)})` : ''}${c.issue ? `: ${esc(c.issue)}` : ''}${c.stakes ? ` Stakes: ${esc(c.stakes)}` : ''}`)) : null,
   );
@@ -465,7 +465,7 @@ function historyPage(vm) {
   );
 }
 
-function viabilityPage(vm, houses = []) {
+function viabilityPage(vm, houses = [], settlement = vm.raw) {
   const v = vm.viability;
   return md(
     lede(viabilityHeadline(v)),
@@ -474,7 +474,7 @@ function viabilityPage(vm, houses = []) {
     // The summary without its opening verdict token: the Verdict row above is the label (W7 HOOKS).
     v.summary ? md('', esc(stripViabilityToken(v.summary))) : null,
     (v.issues || []).length ? md('', '## Issues', v.issues.map(i =>
-      `- **${esc(i.title || 'Issue')}**${i.severity ? ` (${esc(i.severity)})` : ''}${i.description ? `: ${esc(houseLabelsInText(i.description, houses))}` : ''}`)) : null,
+      `- **${esc(i.title || 'Issue')}**${i.severity ? ` (${esc(i.severity)})` : ''}${i.description ? `: ${esc(houseLabelsInTextShownIn(i.description, houses, settlement))}` : ''}`)) : null,
   );
 }
 
@@ -599,7 +599,7 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
     }
   }
   if (inc('plotHooks'))           push('Plot Hooks', plotHooksPage(vm));
-  if (inc('powerStructure'))      push('Power', powerPage(vm, settlement?.institutions));
+  if (inc('powerStructure'))      push('Power', powerPage(vm, settlement?.institutions, settlement));
   if (inc('identityDailyLife'))   push('Identity & Daily Life', identityPage(vm, settlement));
   if (inc('services'))            push('Services', servicesPage(vm, settlement));
   if (inc('institutions'))        push('Institutions', institutionsPage(vm, settlement));
@@ -607,7 +607,7 @@ export function buildJournalPages(vm, { variant = 'canon_dossier', faithUnlocked
   if (inc('resourcesProduction')) push('Resources & Production', resourcesPage(vm));
   if (inc('defenseSecurity'))     push('Defense & Security', defensePage(vm, settlement));
   if (inc('historyFounding'))     push('History & Founding', historyPage(vm));
-  if (inc('viabilityAssessment')) push('Viability Assessment', viabilityPage(vm, settlement?.institutions));
+  if (inc('viabilityAssessment')) push('Viability Assessment', viabilityPage(vm, settlement?.institutions, settlement));
   if (inc('relationships'))       push('Relationships & Neighbours', relationshipsPage(vm));
   if (inc('timeline'))            push('Timeline', timelinePage(vm, { faithUnlocked }));
 

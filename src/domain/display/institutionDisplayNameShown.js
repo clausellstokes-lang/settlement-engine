@@ -56,3 +56,35 @@ export function institutionStoredNameShownIn(storedName, record) {
   const shown = houseNameShownIn(storedName, record);
   return shown !== institutionHouseLabel(storedName) ? shown : storedName;
 }
+
+/** @param {string} s @returns {string} the text, every RegExp metacharacter escaped */
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * THE DOOR'S TWIN OF `houseLabelsInText` (NAMES BUILD 6, unit 4; CULTURE NAMES MEASURE 1's CN-5): A STORED SENTENCE THAT NAMES
+ * A HOUSE, read at print with each held house's name AS THIS TOWN PRINTS IT. The seam's reading first (every raw or display
+ * spelling of a held house to its label, `houseLabelsInText`, unchanged), then each held house whose door prints another name
+ * than its label has that label, standing whole (no letter or digit beside it), read as the door's name. So a town of the six,
+ * and a record that names no culture, print byte for byte what `houseLabelsInText` prints. The record keeps its bytes; every
+ * matcher of a stored sentence (the siege list's, `impairedListShown.js`) reads the stored line before this. Pure.
+ * @param {unknown} text the stored sentence
+ * @param {ReadonlyArray<unknown>} houses the settlement's institutions (objects or raw names)
+ * @param {Parameters<typeof houseNameShownIn>[1]} record the record the page is handed
+ * @returns {string}
+ */
+export function houseLabelsInTextShownIn(text, houses, record) {
+  const labelled = houseLabelsInText(text, houses);
+  if (!labelled) return labelled;
+  /** @type {Map<string, string>} */
+  const swaps = new Map();
+  for (const h of Array.isArray(houses) ? houses : []) {
+    const raw = typeof h === 'string' ? h : (h && typeof h === 'object' ? /** @type {{ name?: unknown }} */ (h).name : null);
+    if (typeof raw !== 'string' || !raw) continue;
+    const label = institutionHouseLabel(raw);
+    const shown = houseNameShownIn(raw, record);
+    if (label && shown && shown !== label && !swaps.has(label)) swaps.set(label, shown);
+  }
+  if (!swaps.size) return labelled;
+  const pattern = new RegExp(`(?<![\\p{L}\\p{N}])(?:${[...swaps.keys()].sort((a, b) => b.length - a.length).map(escapeRe).join('|')})(?![\\p{L}\\p{N}])`, 'gu');
+  return labelled.replace(pattern, (m) => swaps.get(m) ?? m);
+}
