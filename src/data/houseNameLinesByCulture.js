@@ -859,12 +859,12 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bWithin city-state territory\b/g, 'Within the free city\'s territory'),
     twin(/\bwithin city-state territory\b/g, 'within the free city\'s territory'),
     // Democratic assembly
-    twin(/\bEligible voters debate and vote on major ordinances\b/g, 'The free men debate and vote on major laws'),
-    twin(/\beligible voters debate and vote on major ordinances\b/g, 'the free men debate and vote on major laws'),
+    twin(/\bEligible voters debate and vote on major ordinances\b/g, 'The householders debate and vote on major laws'),
+    twin(/\beligible voters debate and vote on major ordinances\b/g, 'the householders debate and vote on major laws'),
     twin(/\bThose entitled to vote argue and decide the major ordinances\b/g, 'Those entitled to vote argue and decide the major laws'),
     twin(/\bthose entitled to vote argue and decide the major ordinances\b/g, 'those entitled to vote argue and decide the major laws'),
-    twin(/\bIts eligible voters debating and settling the larger ordinances\b/g, 'Its free men debating and settling the larger laws'),
-    twin(/\bits eligible voters debating and settling the larger ordinances\b/g, 'its free men debating and settling the larger laws'),
+    twin(/\bIts eligible voters debating and settling the larger ordinances\b/g, 'Its householders debating and settling the larger laws'),
+    twin(/\bits eligible voters debating and settling the larger ordinances\b/g, 'its householders debating and settling the larger laws'),
     // Royal seat
     twin(/\bThe crown's own seat\b/g, 'The king\'s own seat'),
     twin(/\bthe crown's own seat\b/g, 'the king\'s own seat'),
@@ -884,11 +884,11 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // City hall
     twin(/^Impressive civic building\.$/g, 'An impressive assembly hall.'),
     // Palace/government complex
-    twin(/^Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux\.$/g, 'Seat of metropolitan or state government: the great hall, its audience halls, and the hall\'s men.'),
-    twin(/\bA palace with its ministries, audience halls, and clerks' bureaux\b/g, 'A great hall with its audience halls and the hall\'s men'),
-    twin(/\ba palace with its ministries, audience halls, and clerks' bureaux\b/g, 'a great hall with its audience halls and the hall\'s men'),
-    twin(/\bPalace, ministries, halls of audience, and offices without number\b/g, 'The great hall, its halls of audience, and the hall\'s men'),
-    twin(/\bpalace, ministries, halls of audience, and offices without number\b/g, 'the great hall, its halls of audience, and the hall\'s men'),
+    twin(/^Seat of metropolitan or state government: palace, ministries, audience halls, administrative bureaux\.$/g, 'Seat of metropolitan or state government: the great hall, its audience halls, and the hall\'s household.'),
+    twin(/\bA palace with its ministries, audience halls, and clerks' bureaux\b/g, 'A great hall with its audience halls and the hall\'s household'),
+    twin(/\ba palace with its ministries, audience halls, and clerks' bureaux\b/g, 'a great hall with its audience halls and the hall\'s household'),
+    twin(/\bPalace, ministries, halls of audience, and offices without number\b/g, 'The great hall, its halls of audience, and the hall\'s household'),
+    twin(/\bpalace, ministries, halls of audience, and offices without number\b/g, 'the great hall, its halls of audience, and the hall\'s household'),
     // Town walls
     twin(/\bStone fortifications with gates\b/g, 'Earth and timber fortifications with gates'),
     twin(/\bstone fortifications with gates\b/g, 'earth and timber fortifications with gates'),

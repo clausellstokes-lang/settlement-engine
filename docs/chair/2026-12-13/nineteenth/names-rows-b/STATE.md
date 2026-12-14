@@ -545,3 +545,22 @@ hall, its halls of audience, and the hall's household". No cell of the test's da
 files 1216 of 1221, the base's own 5 red with the same hits. The message reached this seat after the ten hits' push
 (`846cb28266`), so this is a push of its own. NAMED, NOT CHANGED: the Norse-inspired twins carry the same "free men" and
 "the hall's men" phrases; the order named the Celtic-inspired alone.
+
+## THE NORSE-INSPIRED TWINS FOLLOW THE CELTIC-INSPIRED RE-WORDING (the chair's order after 13:41 UTC; pushed at its stop)
+
+Nine twin rows, both cases where a twin has two (the palace's seat line is anchored and has one). FOR THE OWNER, old beside
+new: "the free men debate and vote on major laws" to "the householders debate and vote on major laws"; "its free men
+debating and settling the larger laws" to "its householders debating and settling the larger laws"; "the great hall, its
+audience halls, and the hall's men" to "the great hall, its audience halls, and the hall's household" (the seat line); "a
+great hall with its audience halls and the hall's men" to "a great hall with its audience halls and the hall's household";
+"the great hall, its halls of audience, and the hall's men" to "the great hall, its halls of audience, and the hall's
+household". Every sentence carried the word as it stands; no cell of the test's data held it. The 36 files (presumptionClasses
+among them, green) 1216 of 1221, the base's own 5 red with the same hits.
+
+## RESUME PLAN AT THE OWNER'S LINE (NAMES ROWS B 2, stopped by the chair after 13:45 UTC; a successor starts here alone)
+
+THIS LANE HOLDS THE ELEVEN CULTURES' HOUSE NAMES and is the one the joiner is given. Everything ordered is pushed; nothing is
+half made. The earlier RESUME PLAN (at the close after the meeting) stands, with its point 4's presumptionClasses red
+cured. Base figures: the 36 files 1216 of 1221, the 5 reds the base's own (the callers' scan by `rumorWords.js`;
+presumedThings ARM 1 2 hits, ARM 2 12; the edge guard's three edges from the leaf, two cases); the gates 167, 1113, 0 errors.
+What follows, in order: the five's twins, the goal's site, the plain column, the measure of the surfaces outside the tabs.
