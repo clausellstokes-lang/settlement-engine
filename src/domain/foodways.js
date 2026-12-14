@@ -33,6 +33,20 @@ const SOURCE_PHRASES = Object.freeze({
   game: Object.freeze(['game from the woods', 'the hunters\' game']),
 });
 
+/**
+ * THE TABLE NAMES NO GRAIN BUT THE ONE THE TOWN EATS FIRST (STAPLE BUILD 13; the nineteenth chair's N-106 point 5 (b),
+ * N-107 point 4 (a); VETOABLE wording, the owner's). The grain source's phrases that name bread, and their twins written
+ * in their place where the town's first grain is rice (`composeFoodwaysLine`'s `firstGrain`). The phrase is drawn as
+ * before, so no draw moves; "the field grain" and the mill's phrases name no grain and stand in every town.
+ */
+const RICE_TWINS = Object.freeze({
+  'bread from the home fields': 'rice from the home fields',
+  'porridge and bread of the local grain': 'rice and porridge of the local grain',
+});
+
+/** A source's phrases as a stored line may hold them: grain's with their rice twins. @param {FoodSource} source @returns {ReadonlyArray<string>} */
+const storedPhrasesOf = (source) => (source === 'grain' ? [...SOURCE_PHRASES[source], ...Object.values(RICE_TWINS)] : SOURCE_PHRASES[source]);
+
 /** The sentence frames, by how many sources the place has. */
 const FRAMES = Object.freeze({
   // BAR3-PLACES-2 (C36357's measure, 2026-11-15): a place's one source of its own is not "most meals" nor what "the table
@@ -99,8 +113,10 @@ export function sourcesNamedIn(sentence) {
  * the same library, comparing texts) and resolved through `drawDeclared`, noted in the ledger as
  * `FOODWAYS.FRAMES.<one|two|more>` / `FOODWAYS.SOURCE_PHRASES.<source>`. `input.facts` answers a
  * declared line (a birth in progress hands `birthFactsOf`; none = a declared line is refused).
+ * STAPLE BUILD 13: `firstGrain`, the stored staple's first grain (`stapleOf.js :: firstGrainOf`); where it is rice the
+ * grain phrase drawn is written as its rice twin (`RICE_TWINS`), the draw unmoved.
  * @param {{ sources: ReadonlyArray<string>, cultureLines?: ReadonlyArray<string> | null, identity: string,
- *   facts?: object|null|(() => object|null), market?: boolean }} input the market home's answer in `market`
+ *   facts?: object|null|(() => object|null), market?: boolean, firstGrain?: string | null }} input the market home's answer in `market`
  * @returns {string}
  */
 export function composeFoodwaysLine(input) {
@@ -142,7 +158,7 @@ export function composeFoodwaysLine(input) {
     });
     const phrase = drawn.line == null ? '' : String(lineText(drawn.line));
     used.add(phrase);
-    return phrase;
+    return source === 'grain' && input.firstGrain === 'rice' ? RICE_TWINS[/** @type {keyof typeof RICE_TWINS} */ (phrase)] ?? phrase : phrase;
   });
   const own = frame.replace('{A}', phrases[0] || '').replace('{B}', phrases[1] || '').replace('{C}', phrases[2] || '');
   const line = capital(own);
@@ -174,7 +190,7 @@ function readOwnSentence(line, sources) {
   const frames = FRAMES[slots.length === 1 ? 'one' : slots.length === 2 ? 'two' : 'more'];
   /** @type {string[][]} */
   let combos = [[]];
-  for (const source of slots) combos = combos.flatMap((c) => SOURCE_PHRASES[source].filter((p) => !c.includes(p)).map((p) => [...c, p]));
+  for (const source of slots) combos = combos.flatMap((c) => storedPhrasesOf(source).filter((p) => !c.includes(p)).map((p) => [...c, p]));
   for (let frameIndex = 0; frameIndex < frames.length; frameIndex += 1) {
     for (const phrases of combos) {
       const own = capital(frames[frameIndex].replace('{A}', phrases[0] || '').replace('{B}', phrases[1] || '').replace('{C}', phrases[2] || ''));
