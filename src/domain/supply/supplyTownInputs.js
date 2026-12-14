@@ -60,7 +60,7 @@ export function supplyTownInputs(record) {
   const r = record && typeof record === 'object' ? record : {};
   const config = r.config && typeof r.config === 'object' ? r.config : {};
   const econ = r.economicState && typeof r.economicState === 'object' ? r.economicState : {};
-  const tier = /** @type {any} */ (String(r.tier ?? ''));
+  const tier = /** @type {import('./supplyAccount.js').Tier} */ (String(r.tier ?? ''));
 
   /** @type {Map<string, 'work' | 'stopped'>} */
   const at = new Map();
@@ -113,7 +113,7 @@ export function supplyTownInputs(record) {
   for (const n of arr(econ.primaryExports)) {
     if (typeof n !== 'string') continue;
     for (const k of goodsOfListName(n) || []) {
-      const g = /** @type {any} */ (SUPPLY_GOODS)[k];
+      const g = SUPPLY_GOODS[k];
       if (g && g.class !== true && CARRIED_KINDS.includes(g.kind)) listed.add(k);
     }
   }

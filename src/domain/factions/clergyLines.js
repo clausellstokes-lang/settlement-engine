@@ -17,7 +17,7 @@ export const LABEL_RANK = Object.freeze({ Suppressed: 0, Minor: 1, Significant: 
  * density law resizes the roster after it; read once on the final roster (beside keepOneDominant), a non-governing card that
  * stands at or above the seat's power, or holds a label of Significant or above, takes CLERGY_WITH_WEIGHT. Draw-free; mutates
  * the descriptions in place, as settleClaimsToLabel does.
- * @param {Array<Record<string, any>> | undefined} factions
+ * @param {Array<Record<string, unknown>> | undefined} factions
  */
 export function settleClergyToFinalRoster(factions) {
   if (!Array.isArray(factions)) return;
@@ -34,8 +34,8 @@ export function settleClergyToFinalRoster(factions) {
  * end, the settler above reads them (and, ENGINE-CURE 21, its way back where a word fell), and then neither line is printed on the card of the power that holds the seat
  * (`claimStanding.js :: withholdAdvisoryFromHolder`, whose list holds both, cut in its own form). A transfer names that power
  * itself: its winner, handed as its row (no name is read). Draw-free; mutates the rows it is handed.
- * @param {Array<Record<string, any>>} factions the roster after the transfer @param {ReadonlySet<Record<string, any>>} moved
- * @param {Record<string, any> | undefined} holder the winner's row in that roster
+ * @param {Array<Record<string, unknown>>} factions the roster after the transfer @param {ReadonlySet<Record<string, unknown>>} moved
+ * @param {Record<string, unknown> | undefined} holder the winner's row in that roster
  */
 export function settleClergyAfterTransfer(factions, moved, holder) {
   if (!moved.size) return;

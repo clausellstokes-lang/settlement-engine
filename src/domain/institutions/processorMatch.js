@@ -49,10 +49,12 @@ export function processorPatternIdSet(pattern) {
  * Id-first when the institution is stamped; legacy fuzzy name match otherwise.
  * The shared join for every chain-processor site (institutionLifecycle's
  * PROCESSOR_MATCH included) — new joins must use this, not name.includes().
- * @param {any} inst @param {unknown} pattern @returns {boolean}
+ * @param {unknown} inst a row of a roster (a catalogue id and a name are read) @param {unknown} pattern @returns {boolean}
  */
 export function institutionMatchesProcessor(inst, pattern) {
-  if (inst?.catalogId) return processorPatternIdSet(pattern).has(inst.catalogId);
+  const row = /** @type {{ catalogId?: unknown, name?: unknown } | null | undefined} */ (inst);
+  // The id-set holds strings alone, so a stamp that is not a string matches nothing, as before.
+  if (row?.catalogId) return typeof row.catalogId === 'string' && processorPatternIdSet(pattern).has(row.catalogId);
   if (isMaterializedCustomContent(inst)) return false;
-  return fuzzyProcessorMatch(String(inst?.name || '').toLowerCase(), pattern);
+  return fuzzyProcessorMatch(String(row?.name || '').toLowerCase(), pattern);
 }

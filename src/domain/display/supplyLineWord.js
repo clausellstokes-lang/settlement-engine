@@ -41,6 +41,8 @@ export const LINE_WORD_ORDER = Object.freeze(['feederImpaired', 'feederMissing',
 /** The stored state the words stand for. */
 export const STATE_BY_CAUSE = 'vulnerable';
 
+/** A line, or a town, as the record keeps it: every field read is narrowed where it is read. @typedef {Record<string, unknown>} LineRecord */
+
 /** @param {unknown} v @returns {unknown[]} */
 const listOf = (v) => (Array.isArray(v) ? v : []);
 
@@ -71,8 +73,8 @@ export function needsWord(needs) {
 
 /**
  * The key of the word for a line that stores the state, by the precedence above.
- * @param {any} line @param {Map<string, any>} byId the town's own lines by id @param {Set<string>} imports the import
- * list, lower case @param {Set<string>} seen the lines already asked, one step on
+ * @param {LineRecord} line @param {Map<unknown, LineRecord>} byId the town's own lines by id @param {Set<string>} imports the
+ * import list, lower case @param {Set<LineRecord>} seen the lines already asked, one step on
  * @returns {keyof typeof LINE_WORDS}
  */
 function causeKeyOf(line, byId, imports, seen) {
@@ -85,13 +87,13 @@ function causeKeyOf(line, byId, imports, seen) {
   if (line.substituteActive === true) return 'substitute';
   const weak = listOf(line.upstreamWeak);
   if (weak.length > 0) {
-    const feeders = weak.map((id) => byId.get(/** @type {string} */ (id))).filter(Boolean);
+    const feeders = weak.map((id) => byId.get(id)).filter((f) => f !== undefined);
     if (feeders.some((f) => f.status === 'impaired')) return 'feederImpaired';
     const held = feeders.find((f) => f.status === STATE_BY_CAUSE && !seen.has(f));
     if (held) return causeKeyOf(held, byId, imports, new Set([...seen, held]));
     return 'feederImpaired';
   }
-  const tableLowered = Object.prototype.hasOwnProperty.call(CHAIN_DEPS, line.chainId)
+  const tableLowered = Object.prototype.hasOwnProperty.call(CHAIN_DEPS, /** @type {PropertyKey} */ (line.chainId))
     && typeof line.upstreamNote === 'string' && line.upstreamNote !== ''
     && !line.dependency && missing.length === 0 && line.substituteActive !== true && !line.magicNote;
   if (tableLowered) return 'feederImpaired';
@@ -108,11 +110,14 @@ function causeKeyOf(line, byId, imports, seen) {
  *   other state, the state itself and the surface's word for it (null where the surface's table holds none)
  */
 export function supplyLineWord(line, town, surfaceWords = {}) {
-  const l = /** @type {any} */ (line && typeof line === 'object' ? line : {});
+  const l = /** @type {LineRecord} */ (line && typeof line === 'object' ? line : {});
   const state = String(l.status ?? '');
   if (state !== STATE_BY_CAUSE) return { key: state, word: Object.prototype.hasOwnProperty.call(surfaceWords, state) ? surfaceWords[state] : null };
-  const es = /** @type {any} */ (town && typeof town === 'object' ? /** @type {any} */ (town).economicState : null) || {};
-  const byId = new Map(listOf(es.activeChains).filter((c) => c && typeof c === 'object').map((c) => [/** @type {any} */ (c).chainId, c]));
+  const es = /** @type {LineRecord} */ ((town && typeof town === 'object' ? /** @type {LineRecord} */ (town).economicState : null) || {});
+  const byId = new Map(listOf(es.activeChains).filter((c) => c && typeof c === 'object').map((c) => {
+    const row = /** @type {LineRecord} */ (c);
+    return /** @type {[unknown, LineRecord]} */ ([row.chainId, row]);
+  }));
   const imports = new Set(listOf(es.primaryImports).filter((g) => typeof g === 'string').map((g) => /** @type {string} */ (g).toLowerCase()));
   const key = causeKeyOf(l, byId, imports, new Set([l]));
   return { key, word: LINE_WORDS[key] };
