@@ -8511,3 +8511,73 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     SEATED ONCE THIS ENTRY STANDS, two: ENGINE-CURE CHECK 1 and PLAIN DOSSIER 1. FREE, three, kept in this order: the
     one reading of the veil's cure when it is pushed; JOIN CURES 4; the look's and the names' builders as they are
     briefed. The chair's two lines stand.
+
+- **N-106 TWO SEATS SEATED; THE JOIN HOLDS THE SIGN-IN, THE DOORS AND THE THIRD CURES; A FULL LIBRARY READ AND
+  STANDING; THE TABLE'S GRAIN RULED AND A WORD OF THE CHAIR'S TAKEN BACK; THREE SEATS BRIEFED (written 01:40 UTC on
+  2026-12-14).**
+  - 1. TWO SEATS SEATED at 01:24 UTC on 2026-12-14. ENGINE-CURE CHECK 1, `session_01FbPLbeg2N7nBCCwAoKrexK`, a reader
+    on the new `lane/engine-cure-check-2026-12-14`, cut at `43fdbb56194d`. PLAIN DOSSIER 1,
+    `session_01FbPLbeGF8S5MAKByey7Q1K`, a builder on the new `lane/plain-dossier-2026-12-14`, cut at `f744bf6a6b86`;
+    its base holds (`2ce3c82ebb84`).
+  - 2. THE JOIN, FIFTH JOIN 4: MERGES 11, 13 AND 14 PUSHED.
+    - (a) Merge 11, the sign-in's lane, `c518bcf1b987`. One row no table named: `tests/design/signinSheet.test.jsx`
+      has no entry in the coverage manifest. It goes to JOIN CURES 4.
+    - (b) Merge 13, the doors' lane, `f744bf6a6b86`.
+    - (c) Merge 14, the join's third cures, `b595eb48f196`. One conflict, `tests/helpers/doorSites/works.js`, resolved
+      as ruled ahead: 23 rows, none twice. The three gates equal. Of unit 3 the joiner's STATE holds a label and two
+      file names.
+    - (d) THE SIGN-IN'S LANE STANDS IN THE JOIN. THE TIP FOR A BUILDER'S ONE MERGE is
+      `b595eb48f196594e7da9848bd68eec07cd4ecbe8`. PLAIN REST 1 was named `f744bf6a6b86` by message at 01:25 UTC:
+      either stands, since merge 14 added the third cures alone.
+  - 3. PLAIN BUILD 2.
+    - (a) CLOSED AT ITS LINE at `2b635bf11dc2`: units 2 and 3 built, the landing page among them; its unit for the
+      sign-in not begun. Its OLD-NEW list is whole in six parts.
+    - (b) WOKEN AFTER ITS CLOSE by a message of the chair's sent at 01:13 UTC, it built A FULL LIBRARY IS SAID AS A
+      FULL LIBRARY and closed again, `BUILT 2c8ecbe3b045`. READ BY THE CHAIR line by line: IT STANDS. The press is
+      unchanged and still asks the server. The fact is the product's one counter against the plan's cap, or the
+      server's own refusal where the library is not loaded. Every other failure keeps its sentence. A visitor is not
+      told it. Three cases red first, one plant. SIGNED BY THE SEAT and read: the counter's roster gains its two new
+      readers; the card's test is re-aimed to the count.
+    - (c) NAMED, LEFT: the card also says the library is full beside a settlement already saved at the cap. It is
+      true.
+    - (d) A PRACTICE: a message sent to a seat near its line wakes it after its close. Before a late order goes to a
+      seat, its context is read.
+  - 4. PLAIN BUILD 3 BRIEFED (`prompts/START-PLAIN-BUILD-3.txt`), the successor on the plain-build lane: one merge of
+    the join's tip; the sign-in's words; one word for one thing on the first screens, the pricing page and the
+    Compendium. Three rulings, each the owner's to strike.
+    - (a) THE COMPENDIUM IS THE PRODUCT'S REFERENCE: a sentence that states a rule a settlement is made by stands
+      there. What goes: the app's "we", a sentence about a part of the screen, an instruction, a sentence false as a
+      person meets it.
+    - (b) ON THE PRICING PAGE SELLING STANDS, AND EVERY PROMISE IS READ ONCE AGAINST THE CODE THAT KEEPS IT: what a
+      plan or a purchase gives, a price, a refund, a renewal, a cancellation. One the code does not keep is a STOP.
+    - (c) IN THE SIGN-IN, WORDS ALONE: no condition under which a sentence shows moves.
+    - (d) N-105 point 6 (d) MADE EXACT: where what makes a settlement is named at all (selling's homes, the About
+      pages, the Compendium, the Guide), ITS ONE NAME IS THE OWNER'S OWN, "the simulator", and a settlement is
+      "simulated". A part's own name stands.
+    - (e) NOT ITS: the Guide's own rewrite and the pills. They are a later seat's, with the guard, after the three
+      plain lanes are joined.
+  - 5. STAPLE BUILD 12.
+    - (a) THE HULLER: measured, NAMED, NOT BUILT (the release bar's (e)). It cures nothing that prints false today.
+    - (b) ITS LAST UNIT, RULED: THE TABLE NAMES NO GRAIN BUT THE ONE THE TOWN EATS FIRST. In a town whose first staple
+      is rice the foodways line's grain phrase says rice, and the Bakers' line loses the sentence that calls bread the
+      staple of most people. Words alone: no draw, no figure, no institution and no good moves. Exactly the measured
+      births move, five foodways lines and six Bakers' lines of the 1,245. The golden rows that move are listed for
+      the join's one signing. One guard, one plant.
+    - (c) A WORD OF THE CHAIR'S TAKEN BACK BY NAME (rule 18): its message of 01:25 UTC said the line would say rice
+      where it said the mill's flour. The seat's stop showed four births that hold fish and a mill and no fields.
+      "Flour from the mill" names no grain and is not false there. THE MILL'S PHRASES DO NOT MOVE, and no check is
+      touched. NAMED, NOT BUILT: in a rice-first town the mill still prints flour.
+  - 6. TWO MORE SEATS BRIEFED.
+    - (a) JOIN CURES 4 (`prompts/START-JOIN-CURES-4.txt`): a builder on a new lane cut at the join's tip
+      `b595eb48f196`. Every red the merges name, run by name in one table, each of four classes: a test's form (signed
+      in advance); a debt's ceiling (it does not rise by the seat's hand); what a page shows or withholds, a record, a
+      picture, a birth (a kept stop); another seated lane's.
+    - (b) PLAIN MEASURE 3 (`prompts/START-PLAIN-MEASURE-3.txt`): a measure on the plain-surface lane. The printed
+      dossier and the exports read as a person reads them; the readers' faces, words alone; what the rendered check
+      did not reach.
+  - 7. THE OWNER WAS SENT at 01:26 UTC on 2026-12-14 the hour's changes old beside new, in six parts, and told the
+    meter's reading in chat.
+  - 8. THE PLACES. RUNNING SIX: SERVER-VEIL 28 (its cure not yet pushed), FIFTH JOIN 4, STAPLE BUILD 12, PLAIN REST 1,
+    ENGINE-CURE CHECK 1, PLAIN DOSSIER 1. SEATED ONCE THIS ENTRY STANDS: JOIN CURES 4, PLAIN MEASURE 3, PLAIN BUILD 3:
+    nine of ten. THE TENTH is kept for the one reading of the veil's cure. LOOK FRAME 8 and NAMES BUILD 6 take the
+    next places that free.

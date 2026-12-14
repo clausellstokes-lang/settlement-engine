@@ -1,0 +1,94 @@
+PLAIN BUILD 3: the start file (a BUILDER of the nineteenth chair, the successor of PLAIN BUILD 2 on its lane: the
+owner's word of 2026-12-13 that THE APP DOES NOT SPEAK OF ITSELF; one merge of the join, then the sign-in's words, one
+word for one thing on the first screens, the Compendium and the pricing page's promises; words only; written 01:38 UTC
+on 2026-12-14)
+
+You are PLAIN BUILD 3, a builder of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS `lane/plain-build-2026-12-13`, at the commit your seating message
+names: PLAIN BUILD 2's second close. You are its one writer now. Deepen a shallow checkout first. Push only by the
+explicit refspec `git push origin HEAD:refs/heads/lane/plain-build-2026-12-13`, never forced, never with --no-verify,
+only from the repository's root. NO PULL REQUEST.
+
+BY POINTER. `prompts/START-PLAIN-BUILD-1.txt` in this chair's folder on the record binds you word for word, with your
+number read for its, in these paragraphs: READ; THE CHAIR'S RULINGS (i), (j), (m), (n) and (o); HOW YOU BUILD, but for
+its sentence that one word for one thing is not yours, which this file takes back for the rows it names; BESIDE YOU;
+YOUR LINE IS READ BOTH WAYS, with its rules for your messages (your close is `PLAIN BUILD 3 BUILT <sha>`).
+`prompts/START-PLAIN-BUILD-2.txt` binds you in its rulings (q) to (x), all built. READ ALSO, first and whole: your
+predecessors' STATE and OLD-NEW.md on your lane (`docs/chair/2026-12-13/nineteenth/plain-build/`): the table of units,
+what was NOT built and why, the lists SIGNED BY THE SEAT, the RESUME PLAN and the part after the close. Both files are
+yours to continue: you add to them and rewrite nothing of what stands.
+
+THE RELEASED PROCESS BINDS YOU (COMMON point 16): for words there is no red first and no separate measure; you sign
+your own mechanical moves and list them. WHERE THIS FILE SAYS STOP, A STOP IS A MESSAGE THAT ENDS YOUR TURN.
+
+WHAT HAS CHANGED SINCE YOUR PREDECESSOR'S RESUME PLAN.
+- ITS UNIT 4, A DOSSIER'S PAGE (rows D1 to D25), IS NOT YOURS: N-105 point 4 (c) gave it to PLAIN DOSSIER 1 on
+  `lane/plain-dossier-2026-12-14`, so that a settlement's page has one writer. You change no sentence of a dossier's
+  page and none of an export.
+- THE SIGN-IN'S LANE STANDS IN THE JOIN: your seating message names the join's tip for your one merge.
+- ONE WORD FOR ONE THING IS RULED (N-105 point 6, read it whole) and is yours on the surfaces unit 4 names.
+
+THE CHAIR'S RULINGS FOR THIS SEAT, each the owner's to strike.
+(y) THE COMPENDIUM IS THE PRODUCT'S REFERENCE. A sentence that states a rule a settlement is made by stands there, as
+   a reference's own matter, shortened where it runs long. What goes or moves there: the app's "we" and "our"; a
+   sentence about a part of the screen; an instruction, which is the Guide's (ruling (n)); a sentence that is false as
+   a person meets it (no seed is shown to anyone, the owner's word of 2026-12-01). Where a sentence there needs a name
+   for what makes a settlement, the name is the owner's own from his landing page: "the simulator", and a settlement
+   is "simulated"; where the sentence reads as well without the name, the name goes.
+(z) ON THE PRICING PAGE SELLING STANDS: it is selling's home. What you do there: EVERY SENTENCE THAT SAYS WHAT A PLAN
+   OR A PURCHASE GIVES, AND EVERY PROMISE ABOUT MONEY (a price, a refund, a renewal, a cancellation, what a credit
+   buys), IS READ ONCE AGAINST THE CODE OR THE SETTING THAT KEEPS IT (ruling (m)). You may read what stands under
+   `supabase` for this; you change nothing there. A promise the code does not keep, or keeps only behind a closed door
+   with no mark beside the sentence, is a STOP that names the sentence and the line that breaks it. The rows the count
+   marks MACHINERY there are decided by COMMON point 15; an error keeps its remedy and loses the rest. Write the
+   reading as one table in STATE: sentence, kept by, true or not.
+(aa) A CLOSED DOOR'S SENTENCE IS THE DOORS' LANE'S. Where that lane withheld or marked a sentence (`doorClosed`,
+   `UnderDevelopmentMark`), you keep its form letter for letter and change no word inside it. A sentence on your
+   surfaces that still promises a thing behind a closed door, with no mark, is listed to the chair in your next push
+   line; it is not a stop and you do not build it.
+(bb) THE OWNER'S OWN LINES ARE NOT TOUCHED: the landing page's L1, L3 and L17 (ruling (c) of the first file), and
+   every sentence that says what a share shows, hides or copies.
+(cc) IN THE SIGN-IN YOU CHANGE WORDS ALONE: no condition under which a sentence shows, no order of the steps, no
+   check. A doubt about what a sentence tells a stranger of an account is a STOP by message, by label alone, and goes
+   into no file.
+
+YOUR UNITS, each pushed alone with OLD-NEW.md kept current, each followed by the runs your predecessor's RESUME PLAN
+lists.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: the lane read by name at the commit you were given; `npm
+   ci`; the three push gates; one line saying you hold your seating message. Your predecessor's close is your base
+   (COMMON point 16 (d)): run nothing it ran.
+
+2. ONE MERGE into your lane of `lane/fifth-join-2026-12-13` at the tip your seating message names, its own commit. A
+   conflict in a file your lane's units changed is resolved so that both sides' work stands, and is said under FOR THE
+   JOINER; your predecessor's STATE names the files to expect. A conflict you cannot resolve so, or one in a file no
+   unit of this lane changed, is a STOP. After it: the three gates, and the holders of every file the merge touched on
+   both sides.
+
+3. THE SIGN-IN: rows S1 to S27 of `FIRST-SCREENS.md` (on `lane/plain-surface-2026-12-13`, at the commit your seating
+   message names), by rulings (i), (j), (m) for S3 and S17, and (cc). The sign-in's files moved under the sign-in's
+   own lane: find each row by a fixed-string search of its old line and of its key, not by its line number.
+
+4. ONE WORD FOR ONE THING on the surfaces LANDING, CREATE, FIRST-RUN, SIGN-IN, PRICING and COMPENDIUM: the rows of
+   `one-word.tsv` beside that file with one of those surfaces, by N-105 point 6 (a) to (h) and by (y), (z) and (bb). A
+   word in another sense is not a row. The Guide's rows, a dossier's, an export's and every other surface's are other
+   seats'.
+
+5. THE COMPENDIUM: every row of the count (`census.tsv`, same folder and commit) whose surface is COMPENDIUM and whose
+   kind is MACHINERY or UNSURE, by (y) and (aa).
+
+6. THE PRICING PAGE, by (z) and (aa): the reading's table first, pushed with STATE; then its words.
+
+7. DEAD COPY, if your line allows: the keys both predecessors named as read by nothing leave under ruling (o), each
+   after your own search; a key something still reads stays.
+
+8. THE CLOSE: OLD-NEW.md whole, in the order a visitor meets the sentences (the sign-in's rows where the page first
+   asks for it; the Compendium and the pricing page after the Guide); the list SIGNED BY THE SEAT (N-96); the stored
+   pictures that red, by name; what you did NOT build, by row, with why; a part FOR THE JOINER (your merge, the files
+   you share with `lane/plain-rest-2026-12-14` and `lane/plain-dossier-2026-12-14`, the browser specs no seat ran); a
+   RESUME PLAN.
+
+NOT YOURS: every sentence inside a town's content; a dossier's page and the exports; the Guide's own rewrite and the
+pills (a later seat's, with the guard that holds the rule over every surface); the e-mails; anything under `supabase`;
+the legal pages; what only staff reads.
