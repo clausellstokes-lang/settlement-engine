@@ -46,7 +46,7 @@ import {
 import { backingRowFor } from '../../data/institutionBacking.js';
 import { governingFactionOf, nameOf } from '../../domain/rulingPower.js';
 import { drawPersonHook, generateSingleNPC } from '../npcGenerator.js';
-import { governingSeatOf, townNameLedger } from './nameMaker.js'; import { NOBLE_GOVERNING_POWERS, NOBLE_HOUSES } from '../../data/people/nameFormRows.js'; // NAME FORMS BUILD 2 (unit 4)
+import { governingSeatOf, lordSeatOf, townNameLedger } from './nameMaker.js'; import { NOBLE_GOVERNING_POWERS, NOBLE_HOUSES } from '../../data/people/nameFormRows.js'; // NAME FORMS BUILD 2 (unit 4)
 import { NPC_FACTION_LOYALTY, NPC_HOOK_SIBLINGS } from '../../data/npcData.js';
 import { lineText, resolveDeclared, resolveSibling } from '../../domain/facts/drawDeclared.js';
 import { birthFactsOf, factsOf } from '../../domain/facts/factsOf.js';
@@ -508,7 +508,7 @@ export function generateRepresentatives(settlement, culture = 'germanic', config
   const birth = (id, pool, title, institution, hookPool, seatCard = false) => {
     const category = pool.category === 'magic' && !magicFunctions ? 'other' : pool.category;
     const noble = !!governingName && (seatCard || NOBLE_HOUSES.includes(institution.key)) && NOBLE_GOVERNING_POWERS.includes(governingName);
-    const naming = { id, houseKey: institution.kind === 'house' ? institution.key : null, veiled: !!institution.veiled, noblePower: noble ? governingName : null, seat: noble ? govSeat : null,
+    const naming = { id, houseKey: institution.kind === 'house' ? institution.key : null, veiled: !!institution.veiled, noblePower: noble ? governingName : null, seat: noble ? govSeat : null, lordSeat: lordSeatOf(governingName, govSeat), /* NAME FORMS B 1: the town's lord's kindred */
       takenNames: townNames.takenNames, takenGivens: townNames.takenGivens, heldSeats: townNames.heldSeats, birth: veil.seed };
     const card = onStream(faces.fork(id), () => generateSingleNPC(
       pool.role, pool.titleKey, category, culture, tier, npcConfig, institutions, hookRegistry, worldLaw, { hook: false, title, heldDealing: heldTitleRows, naming }, // ITEM 15 (ALLEGIANCE-CAR4): the face's title keys its secret and presentation (poolMap.js :: titleLinesFor)

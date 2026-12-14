@@ -18,6 +18,7 @@
  *   - `pools`: the words each form draws from (see the culture's own file).
  */
 import { GERMANIC_POOLS } from './nameFormPoolsGermanic.js';
+import { CELTIC_POOLS } from './nameFormPoolsCeltic.js';
 
 /** The houses whose face is a SOVEREIGN (NAME FORMS MEASURE 1's standings: the ruler of a Royal seat or a Palace). */
 export const SOVEREIGN_HOUSES = Object.freeze(['Royal seat', 'Palace/government complex']);
@@ -45,8 +46,12 @@ export const VILLAGE_LAND = Object.freeze([...LAND_AND_LOW_CRAFTS, 'the head she
   'the wildfowler', 'the thatcher', 'the peat-reeve', 'the carpenter', 'the smith', 'the maltster', 'the alewife',
   'the fishmonger', 'the boat-headman', 'the camp foreman', 'the headman', 'the village elder', 'the eldest']);
 
-/** @typedef {'alone' | 'tradeOwn' | 'tradeInherited' | 'father' | 'origin' | 'dwelling' | 'nickname' | 'house' | 'sovereign' | 'office'} FormKind */
-/** @typedef {{ kind: FormKind, kin: 'second' | 'stem' | 'house' | 'none', later: 'second' | 'house' | 'given' | 'whole', before: boolean, woman?: 'in' }} FormColumns */
+/** @typedef {'alone' | 'tradeOwn' | 'tradeInherited' | 'father' | 'origin' | 'dwelling' | 'nickname' | 'house' | 'sovereign' | 'office' | 'kindred' | 'lordsKin'} FormKind */
+/**
+ * `particle` and `womanParticle` stand before the second part ("mac", a woman's "ingen"); `woman: 'daughter'` is a kindred's
+ * daughter's form ("O'Reilly", "Ní Reilly"; "MacQuarrie", "NicQuarrie"; NAME FORMS B 1, N-27 point 3 (a)).
+ * @typedef {{ kind: FormKind, kin: 'second' | 'stem' | 'house' | 'none', later: 'second' | 'house' | 'given' | 'whole', before: boolean, woman?: 'in' | 'daughter', particle?: string, womanParticle?: string }} FormColumns
+ */
 /** @typedef {Record<string, number> & { mix?: string, house?: number, houseTiers?: string[] }} StandingWeights */
 /**
  * @typedef {{ forms: Record<string, FormColumns>, standings: Record<string, StandingWeights>, alone: Record<string, number>,
@@ -96,7 +101,45 @@ const GERMANIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} *
 })));
 
 /**
+ * THE CELTIC-INSPIRED ROW (NAME FORMS B 1): NAME FORMS MEASURE 1's table as N-18 point 5 accepted it and N-27 point 3 (a) to (e)
+ * amends it (N-28 point 4). C1 the father's name ("mac", a woman's "ingen"; the Welsh-named "ap" and "ferch", the row's
+ * `pools.brittonic`), C2 a kindred's name of descent, C3 the town's lord's kindred borne by his poorer kin (only where the town
+ * holds a noble lord), C4 the card's own trade as a byname in plain English and else a craft's kindred, C5 an epithet in plain
+ * English, C6 a great kindred, one per noble power (the sovereign too, with no number). A woman of a kindred bears the daughter's
+ * form and keeps it. The one name alone by N-18 point 3 (c)'s shares, of the countryfolk alone (N-27 point 3 (d)). The bishop is
+ * of the high (N-21 point 3 (b) amends the Germanic-inspired alone). The lord's servant is not of his blood: the middling row
+ * without the lord's kindred. "The Younger" on about one man in twenty-five (N-18 point 5 (e)).
+ */
+const CELTIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  forms: {
+    alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
+    father: { kind: 'father', kin: 'none', later: 'given', before: false, particle: 'mac', womanParticle: 'ingen' },
+    kindred: { kind: 'kindred', kin: 'second', later: 'second', before: false, woman: 'daughter' },
+    lordsKin: { kind: 'lordsKin', kin: 'house', later: 'second', before: false, woman: 'daughter' },
+    tradeOwn: { kind: 'tradeOwn', kin: 'none', later: 'given', before: false },
+    tradeInherited: { kind: 'tradeInherited', kin: 'second', later: 'second', before: false, woman: 'daughter' },
+    nickname: { kind: 'nickname', kin: 'none', later: 'given', before: false },
+    house: { kind: 'house', kin: 'house', later: 'second', before: false, woman: 'daughter' },
+  },
+  standings: {
+    sovereign: { house: 1 },
+    noble: { house: 1 },
+    servant: { father: 35, kindred: 35, tradeOwn: 10, nickname: 12 },
+    high: { mix: 'middling', house: 0.25 },
+    bishop: { mix: 'middling', house: 0.25 },
+    middling: { father: 35, kindred: 35, lordsKin: 8, tradeOwn: 10, nickname: 12 },
+    country: { father: 45, kindred: 20, lordsKin: 10, tradeOwn: 10, nickname: 15 },
+  },
+  alone: { thorp: 1 / 2, hamlet: 1 / 2, village: 1 / 3, town: 1 / 5, city: 1 / 10, metropolis: 1 / 10 },
+  womanEnding: 1,
+  marks: [{ mark: 'the Younger', share: 1 / 25, standings: ['noble', 'servant', 'high', 'bishop', 'middling', 'country'], sex: 'male' }],
+  numbers: { words: [], share: 0 },
+  pools: CELTIC_POOLS,
+  guard: { shorterThan: 4, words: ['Finn', 'Ness', 'Flann', 'Lann', 'Uasal', 'Mór'] },
+})));
+
+/**
  * THE ROWS, BY CULTURE. A culture with no row here is named by today's rule (`npcGenerator.js :: pickFirst`).
  * @type {Readonly<Record<string, NameFormRow>>}
  */
-export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC });
+export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, celtic: CELTIC });

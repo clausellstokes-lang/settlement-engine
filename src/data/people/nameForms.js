@@ -44,7 +44,8 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       Object.freeze({ words: 'the', reads: 'byname', plain: true }),
     ]),
     marks: Object.freeze(['the Younger']),
-    compoundGiven: Object.freeze(['Bé Bhinn']),
+    // NAME FORMS B 1: the Celtic-inspired row's own given names of two words, in its one convention
+    compoundGiven: Object.freeze(['Bé Bhinn', 'Bé Binn', 'Bé Fáil', 'Dub Choblaig', 'Máel Coluim', 'Máel Sechnaill', 'Máel Muire', 'Gilla Críst', 'Mac Bethad']),
   }),
   slavic: Object.freeze({ marks: Object.freeze(['the Younger']) }),
   latin: Object.freeze({
