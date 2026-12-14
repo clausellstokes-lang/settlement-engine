@@ -160,11 +160,11 @@ export function SettlementPDF({
   // in document order, so the ToC numbers match the rendered chapter headings. Since the
   // group-order move (BUILD-W2-BLOCKLAW) the eyebrows themselves run 01..20 in that order.
   const tocEntries = [
-    inc('overview')            && { no: '01', title: 'Overview', note: useAi ? 'narrative + raw' : 'systems' },
+    inc('overview')            && { no: '01', title: 'Overview', note: useAi ? 'with narrative' : 'at a glance' },
     inc('tonightAtTheTable')   && { no: '02', title: TONIGHT_COPY.title, note: 'quick prep' },
-    showState                  && { no: '03', title: 'Current State', note: stateCausalDetail ? 'state + substrate' : '4-dim snapshot' },
+    showState                  && { no: '03', title: 'Current State', note: stateCausalDetail ? 'state in full' : 'four measures' },
     inc('plotHooks')           && { no: '04', title: 'Plot Hooks & Quests' },
-    inc('services')            && { no: '05', title: 'Services', note: 'what players can buy' },
+    inc('services')            && { no: '05', title: 'Services', note: 'what can be bought' },
     inc('institutions')        && { no: '06', title: 'Institutions', note: 'who runs what' },
     inc('economicsTrade')      && { no: '07', title: 'Economics & Trade' },
     inc('resourcesProduction') && { no: '08', title: 'Resources & Production' },

@@ -99,7 +99,7 @@ export function NPCQuickRef({ settlement, narrativeMode, vm }) {
       />
 
       <ChapterHeadline tone="gold">
-        Everyone named in the dossier, on one page; the number beside each name is how much power they hold, and the warmer its colour, the more. Full sheets in chapter 13.
+        Number: power held. Warmer colour: more power. Full sheets: chapter 13.
       </ChapterHeadline>
 
       {all.length === 0 && (
@@ -125,7 +125,7 @@ export function NPCQuickRef({ settlement, narrativeMode, vm }) {
             <Text style={{ ...type.label, color: palette.gold, fontSize: pt['7'] }}>MEMBER OF · NOTES</Text>
           </View>
           <View style={{ width: 38, alignItems: 'flex-end' }}>
-            <Text style={{ ...type.label, color: palette.gold, fontSize: pt['7'] }}>PWR</Text>
+            <Text style={{ ...type.label, color: palette.gold, fontSize: pt['7'] }}>POWER</Text>
           </View>
         </View>
       )}

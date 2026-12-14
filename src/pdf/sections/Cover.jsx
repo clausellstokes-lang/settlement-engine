@@ -373,7 +373,7 @@ export function Cover({ settlement, narrativeMode = false, vm, isFounder = false
                 style={{ ...type.cover_meta, color: palette.muted }}
               />
             </View>
-            <Text style={{ ...type.cover_meta, color: palette.faint, marginLeft: 12, marginRight: 6 }}>DATE</Text>
+            <Text style={{ ...type.cover_meta, color: palette.faint, marginLeft: 12, marginRight: 6 }}>PRINTED</Text>
             <Text style={{ ...type.cover_meta, color: palette.faint }}>{date}</Text>
           </View>
         </View>

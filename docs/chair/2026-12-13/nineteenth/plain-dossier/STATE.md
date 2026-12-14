@@ -1,4 +1,4 @@
-# PLAIN DOSSIER 2: STATE (in progress; the successor of PLAIN DOSSIER 1 on this lane)
+# PLAIN DOSSIER 2: STATE (closed at its line; the successor of PLAIN DOSSIER 1 on this lane)
 
 Seat: PLAIN DOSSIER 2, a builder of the nineteenth chair, seated at `55b53530f1c3721b53c4dd9852a099d0299c6289`
 (the lane's tip read by name, matched letter for letter). Start file
@@ -33,9 +33,24 @@ Seat: PLAIN DOSSIER 2, a builder of the nineteenth chair, seated at `55b53530f1c
    - Holders by name: 360 files (every test naming a changed file or pinning an old word): 48 red; run again after
      the twins and the re-aims, with the four security holders that name a changed file (all four green): every red
      identical on the base case for case (31 files; `base-red3`), but for the look's stored samples below.
-4. THE EXPORTS: next.
-4. THE EXPORTS: to come.
-5. THE CLOSE: to come.
+4. THE EXPORTS (part C with part D): BUILT by the start file's (b) to (f), words and print-time templates only (old
+   beside new in `OLD-NEW.md`, "PLAIN DOSSIER 2, UNIT 4"): E5, E6, E7, E8, E10, E11, E12, E15; F1, F4, F6 (the
+   README curt, every step kept: install, the fallback by hand, importing again); the PDF's "The place" head.
+   - E4 STANDS in the DM's own PDF: its holder is `tests/components/faithTabChurch.test.jsx`, which keeps the line at
+     the print position `faith.hint` under the ruling SW-6 R5.
+   - E10: the column is 38pt wide at 7pt; "POWER" fits it (about 24pt in the face's capitals). No table breaks.
+   - E15 MEASURED: the product passes no date, so the cover prints the day the file is made, by the clock, in the
+     month's own name ("December 14, 2026"); its label "DATE" read as the campaign's. It reads "PRINTED".
+   - E13: "NEED" stands as a label; "Essential Religious" and its kin NOT LOCATED (composed; no source line found):
+     named, not built.
+   - E9 TAKEN BACK, named: the PDF's food figures through the number format reddened the parity holder
+     `tests/pdf/foodFiguresEverySurface.test.jsx` (the PDF prints the tab row's figure, and the tab prints it bare).
+     To build it, the tab's row and the PDF's go together; not this seat's to widen.
+   - Holders by name: 259 files (every test naming a changed file or pinning an old word): 24 red; 21 red identically
+     on the base, case for case; the other 3 were E9's parity holder (taken back), one pin of the PDF's head
+     (re-aimed) and `tests/ui/sectionListLive.test.jsx`, whose unit-3 re-aim read the look's stored samples (restored
+     to the base's words). All three green after.
+5. THE CLOSE: this file and `OLD-NEW.md` whole. The seat closed at its line after unit 4.
 
 ## SIGNED BY THE SEAT (PLAIN DOSSIER 2, N-96)
 
@@ -45,7 +60,12 @@ Seat: PLAIN DOSSIER 2, a builder of the nineteenth chair, seated at `55b53530f1c
 | `tests/ui/cascadePreviewHonesty.test.jsx` | /commit has not run/ | "Preview. Not yet applied." | unit 2, the preview's full kind (the guarantee, that it is not yet applied, kept) |
 | `tests/lint/presumedThings.widened.register.json` | the row of "Queued for review. Commit it from the Change Dock." | (shrunk by `--shrink`: the line no longer names a thing) | unit 2 |
 
-| 22 test files of unit 3 (`personNamingRefusal`, `personRenameRefusalLine`, `settlementWorkbench`, `personRenameGuardWide`; `sectionRerollBoundary`, `npcRowLockToggle`, `peopleRollProves`; `playersCardCategoryWithheld`, `npcCardStanding`, `peopleRowsApart`; `powerTabSupport`; `heraldWanderersRegister`; `institutionsInverted`; `institutionsFabricGroup`, `sectionListLive`; `generalDeskTabFlow`; `doorsCuresTeasers`, `dossierDepthTabs`) | the old words: "how this town names", "in this town's text", "↺ Reroll", "Key Figures", "Who runs this place?", "one house or another", "Who this house stands behind", "The fabric of the place", "What the town is living through", "The place", "pop.", the War sentence | the new words, each as built; the War teaser's anchors re-aimed to its mark, which prints in the same paragraph | unit 3 |
+| 22 test files of unit 3 (`personNamingRefusal`, `personRenameRefusalLine`, `settlementWorkbench`, `personRenameGuardWide`; `sectionRerollBoundary`, `npcRowLockToggle`, `peopleRollProves`; `playersCardCategoryWithheld`, `npcCardStanding`, `peopleRowsApart`; `powerTabSupport`; `heraldWanderersRegister`; `institutionsInverted`; `institutionsFabricGroup`; `generalDeskTabFlow`; `doorsCuresTeasers`, `dossierDepthTabs`) | the old words: "how this town names", "in this town's text", "↺ Reroll", "Key Figures", "Who runs this place?", "one house or another", "Who this house stands behind", "The fabric of the place", "What the town is living through", "The place", "pop.", the War sentence | the new words, each as built; the War teaser's anchors re-aimed to its mark, which prints in the same paragraph | unit 3 |
+
+| `tests/pdf/statePrintParity.test.jsx` | the PDF head "The place" | "The settlement" | unit 4, the PDF's twin of the Overview's head |
+
+`tests/ui/sectionListLive.test.jsx`, re-aimed in unit 3, is RESTORED to the base's words in the close's commit: its
+cases read the look's stored samples.
 
 STORED PICTURES THAT RED, NOT TAKEN AGAIN (for the join's one taking): none red. The look's stored sample pages
 (`src/components/organic/samples/look/`, read by `tests/design/organicSectionList.test.jsx`) still carry the old heads
@@ -58,6 +78,47 @@ tooltip keeps only its promise, "No credits used.", since the button's own label
 rename refusals reads "this settlement" (the refusal speaks of any size); the event's "Generate" and the summary's
 "pop." read "Forge" and "population"; the printed dossier's year label takes the tab's lower case ("13 years ago"),
 which its 60pt column holds.
+
+## WHAT WAS NOT BUILT, BY ROW (PLAIN DOSSIER 2)
+
+- Sorts 11, 15, 17 and 19 and the Power tab's boost line: named, not built (N-108 point 8; N-109). OLD-NEW now marks
+  the three that PLAIN DOSSIER 1 took back.
+- The census's other UNSURE rows on a settlement's page (about 330 marked APP): READ BY GROUP, not each built. Built:
+  the rows that named the machinery, spoke of a part of the screen, sold, or forecast. Stand, read: labels, states,
+  errors with a remedy, promises with a price. NOT REACHED one by one: the event composer's hints (most are a
+  choice's label), the Surveyor's workshop beyond its four lines, the decree registry (the Realm's door), the Session
+  Ledger (ruled lines).
+- E13's "Essential Religious" (not located). The Rumors tab's sentence (its own builder's, by N-110 5 (b)).
+- The power rename's refusal "is already written in this town's text": not on the one-word list; named.
+- The plain file (ruling (c)(i)).
+
+## WHAT A SHARE SHOWS, HIDES OR COPIES (stands, not touched)
+
+None of the rows built is a share's promise. The players' heads that say what their figures are shares of stand
+(N-110 5 (b)).
+
+## FOR THE JOINER (PLAIN DOSSIER 2)
+
+- Files outside docs: every file of `1b40eeae1`, `c9a792ad1` and the close's commit (`git diff --stat
+  55b53530f..` names them).
+- SHARED WITH ANOTHER PLAIN LANE, by hunk: `src/copy/en.js`, this seat's hunks alone: the rename refusals
+  (`refusalNameForm`, `namingRefusedForm`, `refusalNameText`, `namingRefusedText`, `nameHolder.town`, one hunk near
+  "CUT-3 (point 124d)") and `edit.shell.counterparty.note` (one line). `src/components/HowToUse.jsx` and
+  `src/components/PipelineRail.jsx`: not touched by this seat (PLAIN DOSSIER 1's hunks stand as its part says).
+- `tests/lint/presumedThings.widened.register.json`: one row shrunk through its door.
+- The look's stored sample pages (`src/components/organic/samples/look/`) carry the old heads: their one re-taking
+  is the join's.
+
+## RESUME PLAN (for a successor, alone)
+
+1. Read COMMON, START-PLAIN-DOSSIER-2 and START-PLAIN-DOSSIER-1, this file and `OLD-NEW.md`; fetch the record and read
+   every entry newer than this close that names PLAIN DOSSIER or this lane.
+2. The base's figures are this file's (the reds identical on the base, listed above and in PLAIN DOSSIER 1's part).
+3. What is left, only if the chair names it: E13's composed need names (the template that writes "Essential" before
+   a category, on the printed dossier's pages 7 and 8); the census's UNSURE rows not reached one by one (the event
+   composer first); the power rename's "this town's text".
+4. For every red of a holder: run the same files on a scratch worktree of the base outside the repository, and
+   compare the failing cases by name.
 
 ---
 

@@ -931,7 +931,7 @@ describe('SILENCE — no corpus, no Callout', () => {
     const [kickerNode, proseNode] = React.Children.toArray(callouts[0].props.children);
     // "The place" since the chair's ruling T1-2 (2026-10-30). OWNER-WORDS-DOSSIER item 2b proposed
     // "Trade and the houses"; the owner vetoed it (2026-11-09 03:5x, "No."), so the prior label returns.
-    expect(kickerNode.props.children).toBe('The place');
+    expect(kickerNode.props.children).toBe('The settlement');
     expect(kickerNode.props.style.textTransform, 'the page would shout a heading the screen speaks')
       .toBe('none');
     expect(proseNode.props.children).toBe('The village keeps to itself.');

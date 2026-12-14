@@ -230,7 +230,7 @@ function notableNpcPage(n) {
     n.blurb ? md('', esc(n.blurb)) : null,
     n.personality ? md('', '## Personality', esc(n.personality)) : null,
     n.motivation ? md('', '## Wants', esc(resourceKeysInLine(n.motivation))) : null, // PDF-CURE AR-25a: a raw resource key prints as its label
-    n.secrets.length ? md('', '## Secrets (GM only)', n.secrets.map(s =>
+    n.secrets.length ? md('', '## Secrets (DM only)', n.secrets.map(s =>
       bullet(typeof s === 'string' ? s : (s.text || s.description || s.what || '')))) : null,
     // ⛔ An NPC's hooks print on the Plot Hooks page only, under People (the PDF's VERIFIER N6 rule
     // and STYLE-0 §3's keep-on rule; STYLE-RULINGS-2 B4, 2026-11-09).

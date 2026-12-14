@@ -73,35 +73,29 @@ Hooks.once('ready', async () => {
     ui.notifications?.info(data.title + ': journal import complete.');
   } catch (err) {
     console.error('SettlementForge | journal import failed:', err);
-    ui.notifications?.error('SettlementForge: journal import failed - see console.');
+    ui.notifications?.error('SettlementForge: the journal import failed. Reload the world to try again.');
   }
 });
 `;
 
 function buildReadme({ name, moduleId, journalFile }) {
   return [
-    `# SettlementForge — ${name}`,
+    `# SettlementForge: ${name}`,
     '',
-    'A Foundry VTT module carrying this settlement\'s dossier as a multi-page',
-    'journal entry, exported from SettlementForge.',
+    'This settlement\'s dossier as Foundry VTT journal pages.',
     '',
     '## Install',
-    `1. Extract this zip into your Foundry \`Data/modules/\` directory (it contains the \`${moduleId}/\` folder).`,
+    `1. Extract this zip into Foundry's \`Data/modules/\` folder (it holds the \`${moduleId}/\` folder).`,
     '2. Enable the module in your world (Game Settings → Manage Modules).',
-    '3. As GM, confirm the one-time journal import prompt.',
+    '3. Open the world as the DM and confirm the import prompt.',
     '',
-    '## Manual fallback (no module install)',
-    'Create a Journal Entry in your world, right-click it in the sidebar →',
-    `**Import Data**, and select \`data/${journalFile}\` from this archive.`,
+    '## Without the module',
+    `In your world, create a Journal Entry, right-click it in the sidebar → **Import Data**, and select \`data/${journalFile}\` from this zip.`,
     '',
-    '## Re-exporting after the world changes',
-    'The loader skips the import while journals from this module exist in the',
-    'world. To re-import a fresh export of the same settlement and variant,',
-    'delete the previously imported journal entry (or its folder) first, then',
-    'reload the world.',
+    '## Importing again after a change',
+    'Delete the journal entry this module imported (or its folder), then reload the world.',
     '',
-    'Compatible with Foundry VTT v11–v13. Content is plain journal pages',
-    '(markdown): no game-system dependency.',
+    'Foundry VTT v11 to v13. Plain journal pages; no game system needed.',
     '',
   ].join('\n');
 }

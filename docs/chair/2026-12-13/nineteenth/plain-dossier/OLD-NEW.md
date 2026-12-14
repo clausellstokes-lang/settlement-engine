@@ -95,15 +95,15 @@ commit.
 | 3 | Crisis tab, a role row | instigator: an outside hand, unnamed / collaborates: no power gains | Instigator: an outside hand, unnamed / Collaborates: no power gains |
 | 3 | the Foundry export, a person's page | Role: the miller | Role: The miller |
 | 4 | Crisis tab, a power's stake | Religious Authorities loses · its own people feel the crisis first | Religious Authorities loses: its own people feel the crisis first |
-| 4 | Power tab, under "who runs", a boost (and its new-look twin) | Merchant Guilds · a little stronger than its own members make it | Merchant Guilds, a little stronger than its own members make it |
+| 4 (TAKEN BACK, not built) | Power tab, under "who runs", a boost (and its new-look twin) | Merchant Guilds · a little stronger than its own members make it | Merchant Guilds, a little stronger than its own members make it |
 | 6 | History tab, an event's age | 13y ago / 1y ago | 13 years ago / 1 year ago |
 | 6 | History tab, a dot's tooltip on the timeline | Disaster - 13y ago · still relevant today | Disaster, 13 years ago, still relevant today |
 | 8 | Faith tab, under the faith's line (every view of the page) | The faith's god and the name of its house of worship are yours to set. | (gone from the page; the DM's PDF keeps it; nothing added to the Guide, since setting a god stands behind the closed custom content page) |
-| 11 | Power tab, a power's row (and its new-look twin) | 100 | Power 100 |
+| 11 (TAKEN BACK, not built) | Power tab, a power's row (and its new-look twin) | 100 | Power 100 |
 | 12 | an institution's card, "Processes" | Grain → bread, Grapes → aged wine, Livestock → leather goods | Grain into bread, Grapes into aged wine, Livestock into leather goods |
 | 14 | an institution's card, a chip beside its head | SERVICES Services offered | Services offered |
 | 14 | History tab, the type beside an event's name | The Occupation Occupation | The Occupation |
-| 15 | Power tab, a power's member line (and its new-look twin) | ↳ 1 member · first Felix Brauer | ↳ 1 member · Felix Brauer, first in standing |
+| 15 (TAKEN BACK, not built) | Power tab, a power's member line (and its new-look twin) | ↳ 1 member · first Felix Brauer | ↳ 1 member · Felix Brauer, first in standing |
 | 16 | an institution's card, a list cut short | ..., Livestock → leather goods, +2 more | ..., Livestock into leather goods, and two more |
 | 20 | the Foundry export, Overview | Population: 21400 | Population: 21,400 |
 
@@ -224,7 +224,7 @@ commit.
 - The pricing ladder's "living simulation": the product's name on a promise, on selling's ground. It stands.
 - The Library's "your towns" (the campaign folder): the plain rest's lane.
 
-## PLAIN DOSSIER 2, UNIT 4: THE EXPORTS (part C with part D), each row by the ruling its tab took (NOT YET BUILT at the push of unit 3)
+## PLAIN DOSSIER 2, UNIT 4: THE EXPORTS (part C with part D), each row by the ruling its tab took
 
 ### The printed dossier
 
@@ -234,7 +234,7 @@ commit.
 | E6 | NPC Quick Reference, its legend | Everyone named in the dossier, on one page; the number beside each name is how much power they hold, and the warmer its colour, the more. Full sheets in chapter 13. | Number: power held. Warmer colour: more power. Full sheets: chapter 13. |
 | E7 | Timeline, its head line | What has happened here since your campaign began. | What has happened here since the campaign began. |
 | E8 | History & Founding, the age, an event's age, the axis | 299y old / 13y AGO / Founding (-299y) / 0y after founding | 299 years old / 13 years ago / Founding (299 years ago) / 0 years after founding (one year reads "1 year") |
-| E9 | Overview's food bar and Economics & Trade (a city, a metropolis) | Needed 15128 / Produced 7834 | Needed 15,128 / Produced 7,834 (through the product's own number format, as the header prints a count) |
+| E9 (TAKEN BACK, not built) | Overview's food bar and Economics & Trade (a city, a metropolis) | Needed 15128 / Produced 7834 | (unchanged: the parity holder `foodFiguresEverySurface` holds the PDF's figure equal to the tab's, which prints it bare; built only with the tab's row together) |
 | E10 | NPC Quick Reference's column head; Notable NPCs' pills | PWR / PWR 10 | POWER / Power 10 (the column, 38pt wide at 7pt, holds the word) |
 | E11 | the contents page, a chapter's note | systems / narrative + raw / state + substrate / 4-dim snapshot / what players can buy | at a glance / with narrative / state in full / four measures / what can be bought |
 | E12 | Resources & Production | Commodities available · processed/refined in this settlement | Commodities available · processed or refined in this settlement |
@@ -247,6 +247,12 @@ commit.
 | F1 | a person's page | Secrets (GM only) | Secrets (DM only) |
 | F4 | Foundry's notice when the import fails | SettlementForge: journal import failed - see console. | SettlementForge: the journal import failed. Reload the world to try again. (the console's own line stands) |
 | F6 | the module's README, whole | # SettlementForge (a long dash) {name} / A Foundry VTT module carrying this settlement's dossier as a multi-page journal entry, exported from SettlementForge. / Install: 1. Extract this zip into your Foundry `Data/modules/` directory (it contains the `{id}/` folder). 2. Enable the module in your world (Game Settings → Manage Modules). 3. As GM, confirm the one-time journal import prompt. / Manual fallback (no module install): Create a Journal Entry in your world, right-click it in the sidebar → Import Data, and select `data/{file}` from this archive. / Re-exporting after the world changes: The loader skips the import while journals from this module exist in the world. To re-import a fresh export of the same settlement and variant, delete the previously imported journal entry (or its folder) first, then reload the world. / Compatible with Foundry VTT v11 (a dash) v13. Content is plain journal pages (markdown): no game-system dependency. | # SettlementForge: {name} / This settlement's dossier as Foundry VTT journal pages. / Install: 1. Extract this zip into Foundry's `Data/modules/` folder (it holds the `{id}/` folder). 2. Enable the module in your world (Game Settings → Manage Modules). 3. Open the world as the DM and confirm the import prompt. / Without the module: In your world, create a Journal Entry, right-click it in the sidebar → Import Data, and select `data/{file}` from this zip. / Importing again after a change: Delete the journal entry this module imported (or its folder), then reload the world. / Foundry VTT v11 to v13. Plain journal pages; no game system needed. |
+
+### The printed dossier, one word (part D)
+
+| where | old | new |
+|---|---|---|
+| Overview, the woven block's head | The place | The settlement |
 
 ### Stand, by ruling or by holder
 

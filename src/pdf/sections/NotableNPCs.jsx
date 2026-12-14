@@ -185,7 +185,7 @@ function FullCard({ npc, index, voices = null }) {
             </Pill>
           )}
           <View style={{ width: 4 }} />
-          <Pill tone="gold">PWR {npc.power}</Pill>
+          <Pill tone="gold">Power {npc.power}</Pill>
         </View>
       </View>
       {/* THE CARD'S ONE QUOTE (S-G1), as the screen's person card carries it */}
@@ -388,7 +388,7 @@ function CompactCard({ npc, index, voices = null }) {
         <Text style={{ ...type.body_em, color: palette.ink, fontSize: pt['10'], flex: 1 }}>
           {name}
         </Text>
-        <Pill tone="gold">PWR {npc.power}</Pill>
+        <Pill tone="gold">Power {npc.power}</Pill>
       </View>
       {(title || npc.factionLabel) && (
         <View style={{ flexDirection: 'row', alignItems: 'baseline', marginTop: 1 }}>
