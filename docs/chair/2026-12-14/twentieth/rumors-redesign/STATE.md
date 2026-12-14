@@ -1,4 +1,50 @@
-# RUMORS REDESIGN 1: STATE
+# RUMORS REDESIGN: STATE (RUMORS REDESIGN 2 above; RUMORS REDESIGN 1's record below, as it closed)
+
+# RUMORS REDESIGN 2
+
+Seat: RUMORS REDESIGN 2, a builder of the twentieth chair, SECURITY CLASS, the successor of RUMORS REDESIGN 1 by pointer
+on this lane: THE SECOND STEP (T-6 point 3): two subjects more opened to every kind on the measure's word alone (a trouble
+of the town and who gains by it; bad blood between two powers), and the maker's lines under a dead wrong rumor. Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-RUMORS-REDESIGN-2.txt` on the record at `47d1b4a11e0e`, sha256
+`81f24bba...9c9`, matched at seating. Branch `lane/rumors-redesign-2026-12-14`, read by name at seating at
+`c75489fad57ded29ca41e8f23faf819872b05768`, equal to the checkout letter for letter.
+
+CLOSE LINE: not yet (see RESUME PLAN).
+
+## STEP 1, THE BASE (17:34 to 17:38 UTC on 2026-12-14)
+
+- The tip read by name, letter for letter: `c75489fad57d`; the checkout deepened; the worktree clean.
+- `npm ci` exit 0. The three push gates: `typecheck:ratchet` 0; `typecheck:domain:strict` 0; `lint` 0.
+- By name, the rumors' six files (`townRumors`, `rumorWords`, `rumorsKindBlind`, `rumorLiftable`, `voicesWhisper`,
+  `rumorsTabFaces`): 34 of 34 green. The base figures are the predecessor's close's (COMMON point 16 (d)).
+
+## STEP 2, THE MEASURE MADE AGAIN (17:38 to 17:43 UTC)
+
+The script stands outside the repository (the recipe of RUMORS REDESIGN 1's STATE below: 11 cultures x 6 tiers x 8
+seeds, 528 towns). Its classes, by label: FRAME (a telling not drawn from a pool every kind takes at one place), SUBJECT
+(a matter the field shows fewer than three kinds taking), HEAD and AIM (a person named that a rumor of every kind may not
+name), and one class added by this seat for the second step, POWERS (a power or a trouble named that a rumor of every
+kind may not name). At the base it gives, equal to the predecessor's close: 2,811 rumors (1,138 true, 834 half right,
+839 dead wrong); FRAME 1,577; SUBJECT 1,577; HEAD 342; AIM 342; POWERS 0; tellable by none 991; LIFTABLE 991 (400, 371,
+220); liftable and tellable 0; tellable by none and refused 0. The find's figures by subject and the second step's
+figures sent by the chair's message reproduce, but for one side figure whose reading is not on the record (named to the
+chair by message).
+
+## RESUME PLAN (RUMORS REDESIGN 2; kept current at every push)
+
+A successor on another account starts from this file alone:
+1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`); read
+   COMMON-TWENTIETH.md, `prompts/START-RUMORS-REDESIGN-2.txt`, and every T entry newer than 17:28 UTC on 2026-12-14
+   that names this seat or lane.
+2. DONE: step 1 (the base), step 2 (the measure made again; it reproduces the close's figures).
+3. NEXT, in order: unit 3 (the second step: a trouble and who gains by it, bad blood between two powers, each told from
+   one pool `tell.<matter>` at one keyed place; the dead wrong draw for both, staying wrong; the predicate reads every
+   power and trouble named; red first, one plant); unit 4 (the maker's lines under a dead wrong rumor, T-6 point 3 (c));
+   unit 5 (the measure after, by message, by count into this file); unit 6 (the close).
+4. The measure's script stands outside the repository: re-make it from the recipe in RUMORS REDESIGN 1's record below
+   and the class labels above, each class read from the guarantee's own words in `rumorWords.js :: rumorLiftable`.
+
+# RUMORS REDESIGN 1 (its record, as it closed)
 
 Seat: RUMORS REDESIGN 1, a builder of the twentieth chair, SECURITY CLASS (the owner's order of 2026-12-14 that a rumor
 of every kind may be lifted to the players, kept by the redesign: N-145 point 2; T-1 point 3 (a)). Start file
