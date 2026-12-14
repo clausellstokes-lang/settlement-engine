@@ -12,8 +12,8 @@ name. NO HELPERS: no agent is started inside this session.
 |---|---|---|
 | 1 | the base | DONE 06:50 UTC: deepened; `npm ci` exit 0; ratchet 167 / 167, strict exit 0, lint 0 errors and 40 warnings |
 | 2 | the pricing page's one clause (N-119: the words lose "or deleted"), and the same promise wherever else a person reads it | DONE `5dda4f209` |
-| 3 | the four rows of N-112 point 3 (b) (iii) | DONE (this commit) |
-| 4 | the Compendium's operations | NOT BEGUN |
+| 3 | the four rows of N-112 point 3 (b) (iii) | DONE `0c7e3394b` |
+| 4 | the Compendium's operations | DONE (this commit) |
 | 5 | the close | NOT BEGUN |
 
 ## UNIT 2: A FROZEN SAVE IS EXPORTED, NOT DELETED (N-119 point 4 (c))
@@ -69,6 +69,48 @@ name. NO HELPERS: no agent is started inside this session.
   `presumedThings.walker` 2 red (ARM 2's twelve "mill" lines of a town's content), THE SAME ALONE AT THE BASE
   `f71b4ea12` (2 of 44, the same twelve); `voiceMechanics` 2 red, the base's (unit 2).
 
+## UNIT 4: THE COMPENDIUM'S OPERATIONS (N-106 point 4 (a); one sitting, N-96 (e))
+
+- WHERE THEY PRINT, FOUND FIRST: every operation's name and description prints on the Compendium's Operations tab
+  (`RegistryHubs.jsx` `OperationsHub`, from the generated `compendiumData.generated.js`), open to every visitor; the
+  name also in the Compendium's A to Z. So all 158 are a person's (PLAIN REST 1 counted 152 at its tree), none an
+  operator's only.
+- THE COUNT, 158: BUILT 27 operations (27 descriptions and one name); STAND 51 (a rule of what an operation does, none of the
+  faults); NOT BUILT, BEHIND A CLOSED DOOR, 80 (the Realm, its map, the world pulse and the living world; custom
+  content; shared maps). Ruling (c) of START-PLAIN-REST-1: they print on a reachable page and name closed things with
+  no mark; LISTED TO THE CHAIR in the push line, not built.
+- THE RULE, SAID ONCE (old beside new for every row in OLD-NEW): the machinery's names go ("the store" nine times,
+  "the pipeline", "the command plane", "the session boundary", a field's name, a parameter's name `confirmName`); the
+  seed no person is shown goes; the old verb goes (N-105 point 6: making one is to FORGE, a part made again is
+  REGENERATED, so "Generate a settlement" is "Forge a settlement" and "the generation settings" are "the forge's
+  settings"); a sentence about the screen goes ("shown collapsed in the list" is "Folds or unfolds a campaign").
+  TEN EXAMPLES: "Runs the full generation pipeline to build a new settlement from the current configuration and seed,
+  and records it in the pipeline history." to "Forges a new settlement from the current settings."; "... from the
+  seed, recording the change as a regeneration delta." to "Regenerates one section ... and records the change.";
+  "Removes all saved settlements from the store." to "Clears the loaded list of saved settlements."; "Removes a
+  campaign and its membership from the store." to "Deletes a campaign and its membership." (read against
+  `campaignSlice.deleteCampaign`: it deletes); "... it requires the settlement's exact name as confirmName to
+  proceed." to "... it asks for the settlement's exact name before it proceeds."; "Executes one reviewed settlement
+  create-or-attach draft through the durable application command plane." to "Carries out one reviewed import step
+  that creates a settlement or attaches it to an existing one."; "Stages a target-first intent for the event composer,
+  writing only the transient composer-intent field." to "Chooses the target the event composer opens on; nothing else
+  changes."; "Advances the campaign session boundary ..." to "Stops campaign work in progress when the signed-in
+  account changes, so work begun before the change is never saved after it."; "... the raw generated text" to "...
+  the original text"; "Turns one institution on or off in the generation settings." to "... in the forge's settings."
+- THE TEN ONE-WORD WORDS PLAIN REST 1 named inside them: "pipeline" (built); "generation" of a settlement (built,
+  six); "engine" and "rerolls" stand only in the Realm's closed operations (not built); "figure" there is a person
+  (another sense); "generate" of a narrative stands (another sense).
+- THE GENERATED FILE made again by `npm run gen:compendium-data` (the registry-render law): its diff is the 27
+  operations' lines and nothing else. The label's move needed NO new row in the presumed-things register (PLAIN REST
+  1's worry was for its own wording); the two register rows on operation lines (a famine stressor, the legacy content
+  binding) sit on closed operations, untouched.
+- TESTS BY NAME after (17 files: `operationRegistry.walker`, `compendiumDataFreshness`, `deadOperationRatchet`,
+  `operations`, `advertisedUndoArming.walker`, `pulseUndoAdvertising`, `toggleSlice.scope`, `covenantClaimsParity`,
+  `compendiumHubs`, `aboutManifesto`, `presumedThings.walker`, `styleLaw.walker`, `copyKeyResolution.walker`,
+  `voiceMechanics`, `sessionEvictionLifecycle.pin`, `lifecycleRoundTrip`, `safetySurvivalLineListed`): 15 green;
+  `presumedThings.walker` 2 of 44 and `voiceMechanics` 2, the base's, THE SAME FAILURE BODIES as alone at `f71b4ea12`.
+- THE CLOSED DOORS' OPERATIONS, NOT BUILT (80): `charterUserRoute`, `importGalleryMapWithCampaign`, `instantWorld`, `rebuildCampaignRegionalGraph`, `injectCampaignStressor`, `resolveCampaignStressor`, `undoCampaignStressorBridge`, `applyQueuedRegionalImpact`, `resolveRegionalImpact`, `applyCustomContentCommand`, `applyReviewedSupplyChainCommand`, `importCustomContentArchive`, `loadCustomContentFromCloud`, `migrateLocalCustomContentToCloud`, `canonizeCampaignWorld`, `canonizeCampaignWorldSpatial`, `updateCampaignSimulationRules`, `advanceCampaignWorld`, `catchUpCampaignWorld`, `applyCampaignContentBindingMigration`, `resolveIntervalMajors`, `applyWorldPulseProposal`, `recordPartyImpact`, `recordCanonRelationshipRipple`, `reverseCanonRelationshipRipple`, `dismissWorldPulseProposal`, `stageRealmVerb`, `undoLastPulse`, `assignNpc`, `killNpc`, `pardonNpc`, `undoLastNpcVerb`, `setRealmMagicChoice`, `setInstantKnobPin`, `setAdvanceAutoResolve`, `saveCampaignMap`, `clearCampaignMap`, `appendCampaignChronicle`, `markCampaignLettersRead`, `importTableEvents`, `queueSettlementEvent`, `cancelQueuedEvent`, `updateQueuedEvent`, `setRegionalChannelStatus`, `setCampaignRegionalGraph`, `setRegionalImpactStatus`, `listCustomContentRevisions`, `loadArchivedCustomContent`, `loadCustomContentEnvironments`, `rollbackCustomContentEnvironment`, `pinLegacyCampaignContentBindings`, `clearCloudCustomContent`, `stageCorpusCandidates`, `reviewCorpusCandidate`, `removeCorpusCandidate`, `addPlacement`, `removePlacementLocal`, `updatePlacement`, `clearAllPlacementsLocal`, `applyAutoplacement`, `addLabel`, `updateLabel`, `deleteLabel`, `addMarker`, `updateMarker`, `deleteMarker`, `addForest`, `updateForest`, `deleteForest`, `setMapSnapshot`, `setMapBackdrop`, `clearMapBackdrop`, `bumpGeometryVersion`, `replaceMapState`, `resetMapState`, `pushMapUndo`, `mapUndo`, `mapRedo`, `clearNeighbour`, `undoLastProposalApply`.
+
 ## SIGNED BY THE SEAT (N-96), PLAIN REST 3
 
 | file | old | new | cause |
@@ -87,6 +129,8 @@ name. NO HELPERS: no agent is started inside this session.
 | `src/copy/en.js` | the free card's tagline and first line (both wordings): "Forge any size" |
 | `src/copy/pricingPage.js` (again) | the Surveyor's card "a set price"; the comparison's head "Settlements" |
 | `src/components/SingleDossierSuccessPage.jsx` | the support card's remedy; the still confirming card's sentence |
+| `src/store/operationRegistry.js` | 27 operations' words (27 descriptions, one name) |
+| `src/domain/compendium/generated/compendiumData.generated.js` | made again from the registry: the same 27 lines |
 
 ## RESUME PLAN (PLAIN REST 3; kept current; for a successor on another account, from this file alone)
 
@@ -94,13 +138,8 @@ name. NO HELPERS: no agent is started inside this session.
    `lane/chair-2026-11-08`), `prompts/START-PLAIN-REST-3.txt` there and the parts of START-PLAIN-REST-2 it names, the
    chair's entries from N-119 on that name this seat or lane, and this file. This lane's tip is the base: the gates'
    figures above stand for it (COMMON point 16 (d)).
-2. Units 1 to 3 are built; not made again.
-3. UNIT 4: the Compendium's operations (152 descriptions by PLAIN REST 1's count, the label "Generate a settlement",
-   ten one-word words). Find where each prints first; an operator's or a developer's is counted, not built; the rule
-   of N-106 point 4 (a); one sitting, old beside new, the rule said once with ten examples. The label's line has a row
-   in `tests/lint/presumedThings.widened.register.json`: moving it re-keys that row. The style law strikes "the
-   simulator" (`the-engine`): word around it, never add an allow-list row.
-4. Then the close as START-PLAIN-REST-2's unit 8. The seven sentences on what a share shows stay the chair's.
+2. Units 1 to 4 are built; not made again. The 80 closed doors' operations wait for their doors (the chair's).
+3. Then the close as START-PLAIN-REST-2's unit 8. The seven sentences on what a share shows stay the chair's.
 
 ---
 

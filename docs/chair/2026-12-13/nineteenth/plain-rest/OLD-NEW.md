@@ -310,3 +310,38 @@ The second successor's rows, in the same form; the rows above are not changed. E
 | the dossier could not be verified, after the cause | Check your Stripe receipt for the session ID and send it to support so the purchase can be recovered safely. | Check your Stripe receipt for the session ID and send it to support. |
 | still confirming the purchase, above Try again (when no cause is given) | We hit a temporary snag confirming the payment. Your dossier is safe. This usually clears in a few seconds. | The payment could not be confirmed yet. |
 | still confirming the purchase, after a given cause | {the cause} Your dossier is safe. This usually clears in a few seconds. | {the cause} |
+
+## THE COMPENDIUM, OPERATIONS (unit 4; N-106 point 4 (a), N-105 point 6)
+
+Each card shows an operation's name and one plain sentence of what it does. What went: the machinery's names ("the store", "the pipeline", a field's or a parameter's name), the seed no one is shown, a sentence about a part of the screen, the old verb (making one is to forge, making a part again is to regenerate). The 80 operations of the closed doors (the Realm and its map, custom content, shared maps) are not touched.
+
+| the operation | old | new |
+|---|---|---|
+| (its name) | Generate a settlement | Forge a settlement |
+| Forge a settlement | Runs the full generation pipeline to build a new settlement from the current configuration and seed, and records it in the pipeline history. | Forges a new settlement from the current settings. |
+| Regenerate a section | Rebuilds one section of the settlement (for example its power structure or economy) from the seed, recording the change as a regeneration delta. | Regenerates one section of the settlement (for example its power structure or economy) and records the change. |
+| Destroy a saved settlement | Marks a saved settlement as destroyed, recording a destroy entry in canon. This is a one-way canon act; it requires the settlement's exact name as confirmName to proceed. | Marks a saved settlement as destroyed, recording a destroy entry in canon. This is a one-way canon act; it asks for the settlement's exact name before it proceeds. |
+| Review pending edits again | Revalidates retained pending edits against the active save and current world without applying them. | Checks the pending edits against the settlement as it now stands, without applying them. |
+| Import account data | Imports a full account export of campaigns, saves, and custom content into the store, recording a gallery-imported entry. | Imports a full account export of campaigns, saves, and custom content, recording a gallery-imported entry. |
+| Request narrative refinement | Sends the settlement for AI narrative refinement and records the result to the chronicle. It can be reverted to the raw generated text. | Sends the settlement for AI narrative refinement and records the result to the chronicle. It can be reverted to the original text. |
+| Revert to the raw text | Discards the AI-refined narrative for the current settlement and restores the raw generated text, recording a chronicle entry. | Discards the AI-refined narrative for the current settlement and restores the original text, recording a chronicle entry. |
+| Set the settlement | Replaces the active settlement in the store with a given settlement. | Replaces the active settlement with a given settlement. |
+| Clear the settlement | Clears the currently loaded settlement from the store. | Clears the currently loaded settlement. |
+| Set the saved settlements | Replaces the full list of saved settlements in the store. | Replaces the full list of saved settlements. |
+| Clear saved settlements | Removes all saved settlements from the store. | Clears the loaded list of saved settlements. |
+| Load state from a save | Rebuilds the working settlement state from a saved settlement. | Loads a saved settlement to work on. |
+| Load campaigns | Loads the account's campaigns into the store. | Loads the account's campaigns. |
+| Clear campaigns | Removes all campaigns from the store. | Clears the loaded list of campaigns. |
+| Invalidate the campaign session | Advances the campaign session boundary and clears in-flight campaign locks so stale asynchronous work cannot commit after credentials change. | Stops campaign work in progress when the signed-in account changes, so work begun before the change is never saved after it. |
+| Create an imported campaign | Persists one complete remapped campaign envelope and publishes it locally only after the selected authority confirms the insert. | Saves one imported campaign whole, and adds it to the library only after the save is confirmed. |
+| Delete a campaign | Removes a campaign and its membership from the store. | Deletes a campaign and its membership. |
+| Collapse or expand a campaign | Toggles whether a campaign is shown collapsed in the list. | Folds or unfolds a campaign. |
+| Guard a settlement deletion | Serializes settlement deletion against campaign advances and membership changes. | Keeps a settlement's deletion from running at the same time as a campaign's advance or a change of its members. |
+| Apply an import reconciliation command | Executes one reviewed settlement create-or-attach draft through the durable application command plane. | Carries out one reviewed import step that creates a settlement or attaches it to an existing one. |
+| Stage a composer intent | Stages a target-first intent for the event composer, writing only the transient composer-intent field. | Chooses the target the event composer opens on; nothing else changes. |
+| Update the generation settings | Changes the settlement generation settings, such as size, sliders, and options. | Changes the forge's settings, such as size, sliders, and options. |
+| Toggle an institution | Turns one institution on or off in the generation settings. | Turns one institution on or off in the forge's settings. |
+| Toggle a category | Turns a whole institution category on or off in the generation settings. | Turns a whole institution category on or off in the forge's settings. |
+| Toggle a trade good | Turns one trade good on or off in the generation settings. | Turns one trade good on or off in the forge's settings. |
+| Toggle a service | Turns one service on or off in the generation settings. | Turns one service on or off in the forge's settings. |
+| Reset every toggle | Restores all generation choices to their defaults. | Restores all of the forge's choices to their defaults. |
