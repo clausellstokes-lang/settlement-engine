@@ -69,6 +69,17 @@ export default function SimulationDrawer({ variant = 'inline', settlement = null
   // Escape (stack-aware — subsumes the old bespoke window keydown listener).
   const dialogRef = useDialogFocusTrap(open, () => setOpen(false));
 
+  // The panel answers its own Escape and stops it there (site defects J, 2026-12-14): on a
+  // phone the draft keeps this trigger in a menu that shuts on any Escape the document hears,
+  // which took the trigger away and left the focus on nothing when the panel shut.
+  useEffect(() => {
+    const node = open ? dialogRef.current : null;
+    if (!node) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); } };
+    node.addEventListener('keydown', onKey);
+    return () => node.removeEventListener('keydown', onKey);
+  }, [open, dialogRef]);
+
   return (
     <>
       <Button
