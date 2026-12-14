@@ -125,9 +125,11 @@ const RULED = Object.freeze({
     + 'heard-how-long-ago tail.',
   'src/components/new/tabs/WarTab.jsx :: doc.successionLines':
     'prose — the treaty\'s open-question line, a full sentence inside the document card.',
-  'src/components/new/tabs/ServicesTab.jsx :: searchResults':
-    'prose — a ServiceItem (its own description sentence and impairment reason) with the '
-    + 'category word beneath it.',
+  'src/components/new/tabs/ServicesTab.jsx :: results':
+    'prose — a service entry (its own description sentence and impairment reason) with the '
+    + 'category word beside it (the search\'s hits; the old tab\'s `searchResults`, renamed at the switch, T-19).',
+  'src/components/new/tabs/ServicesTab.jsx :: segments':
+    'prose — the words of one desk paragraph, each mention a link inside the sentence (BillMentions).',
 
   // ── CARDS AND DISCLOSURES: THE ROW HAS ITS OWN INSIDE ──────────────────────
   'src/components/new/tabs/DefenseTab.jsx :: walls':
@@ -165,6 +167,8 @@ const RULED = Object.freeze({
     'card — a TensionRow: the tension kind, its severities, the description and its factions.',
   'src/components/new/tabs/HistoryTab.jsx :: sortedEvents':
     'card — a HistoryEventCard: name, type, description and age, with a lasting-effects fold.',
+  'src/components/new/tabs/ServicesTab.jsx :: b.catOrder':
+    'card — a category fold: its head, then the service entries of that category inside it (the switch, T-19).',
   'src/components/new/tabs/InstitutionsTab.jsx :: houses':
     'card — an InstitutionCard: the house, its badge and category, what it is, and the doors to its services beneath (X-35).',
   'src/components/new/tabs/PlotHooksTab.jsx :: groups':

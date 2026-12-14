@@ -1,15 +1,9 @@
 /**
- * proving/servicesView.js: THE PROVING SERVICES TAB'S VIEW (LOOK HOUSES 2, 2026-12-11). What the live Services tab prints,
- * read through the same exported helpers the live tab calls, for the bill beside it (ServicesBill.jsx). It computes nothing
- * new: every value is a record field, an exported helper's answer, or one of the live tab's own inline derivations mirrored
- * here UNCHANGED.
- *
- * THE DOUBLING EXISTS UNTIL THE SWITCH (the fifteenth chair's ruling on F2, 2026-12-05, item 4, with Services in Economics'
- * place). The live tab keeps its own copy of each mirrored derivation; the words guard (tests/ui/servicesBillProves.test.jsx)
- * holds the printed result equal on the fixture towns and a sixty-birth corpus. The mirrored derivations, each named by the
- * live symbol it mirrors in src/components/new/tabs/ServicesTab.jsx (and, for a row, serviceComponents.jsx :: ServiceItem):
+ * servicesView.js: THE SERVICES TAB'S VIEW (LOOK HOUSES 2, 2026-12-11; moved beside the tab at its switch, T-19 of the
+ * twentieth chair). What the Services tab (ServicesTab.jsx) prints, read through the exported helpers the old tab called;
+ * each derivation below is the old tab's own, carried unchanged but for the owner's order:
  *   1. `services` (servicesShownOf by audience): servicesOf;
- *   2. `institutionOf`: institutionOf (the live `serviceOrder` is NOT mirrored: see THE OWNER'S ORDER below);
+ *   2. `institutionOf`: institutionOf;
  *   3. the chain sets (setsWithMarkedHousesWorse over computeChainSets), `allServices`, the crisis marks (`stoppedBy`,
  *      `shortBy`, `shown`, `ordinaryLine`), `missing`, `hasCustom`, `catStats`, `catOrder`, `impairedInstitution` and
  *      `impairedRow`: billOf;
@@ -25,22 +19,20 @@
  * to Z. A line the live tab prints on the first row that carries it (a shared impact, the impaired house's desk line) stands
  * on the first such row of this order.
  */
-import { computeChainSets, markWordOf } from '../../new/tabHelpers';
-import { J0, Ts } from '../../new/tabConstants';
-import { tokenCase } from '../../new/labelLadder.js';
+import { computeChainSets, markWordOf } from '../tabHelpers';
+import { J0, Ts } from '../tabConstants';
+import { tokenCase } from '../labelLadder.js';
 import { compareNames, orderByName } from '../../../design/organic/lookOrder.js';
-import { serviceImpactReason } from '../../new/serviceComponents';
+import { serviceImpactReason } from '../serviceComponents';
 import { truncateAtWord } from '../../../lib/text.js';
 import { resourceDisplayName } from '../../../domain/display/resourceDisplayName.js';
 import { institutionDisplayName } from '../../../domain/display/institutionDisplayName.js';
 import { institutionDisplayNameShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 import { SERVICE_PROVENANCE_SENTINELS } from '../../../domain/institutionRename.js';
 import { servicesShownOf } from '../../../domain/display/townOffers.js';
-import { impairedInstitutionOf } from '../../new/deskHostArgs.js';
+import { impairedInstitutionOf } from '../deskHostArgs.js';
 import { stoppingCrisesOf, rowStoppedBy, rowShortOf, rowMarkText, markedDescription, ordinaryTimesLine, setsWithMarkedHousesWorse } from '../../../domain/display/crisisStoppedRow.js';
 
-/** The live twin this view proves against (the mount walker's PROVING TWIN arm reads it). */
-export const PROVING_TWIN = Object.freeze(['src/components/new/tabs/ServicesTab.jsx']);
 
 // ── 1 · the rows this audience is handed (ServicesTab :: services) ──
 /** @param {any} settlement @param {any} stored @param {'owner'|'player'} audience */

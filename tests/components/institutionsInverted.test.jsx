@@ -149,17 +149,20 @@ describe('3. a door opens the Services tab on the row', () => {
 describe('4. a folded category opens for its focused row', () => {
   it('fold "Lodging", focus its row, and the row is back', () => {
     const { container } = render(<ServicesTab services={SETTLEMENT.availableServices} settlement={SETTLEMENT} narrativeNote={null} />);
+    // T-19 (TABS SWITCH B 1): re-aimed at the switch to the tab's own fold, a <details> whose rows stay in the page's text
+    // when it is folded; "the row is back" reads as its category open. The reader folds by the fold's own head.
+    const fold = () => [...container.querySelectorAll('details')].find((d) => /^Lodging/.test(d.querySelector('summary')?.textContent || ''));
     expect(container.textContent).toContain('A bed above the taproom.');
-    const toggle = screen.getByRole('button', { name: /^Lodging/ });
-    fireEvent.click(toggle);
-    expect(container.textContent).not.toContain('A bed above the taproom.'); // anchored: the same row text is asserted present after a focus in this test
+    expect(fold()?.open, 'anchored: the Lodging fold stands open at first paint').toBe(true);
+    fireEvent.click(fold().querySelector('summary'));
+    expect(fold().open).toBe(false); // anchored: the same fold is asserted open after a focus in this test
     act(() => { useStore.getState().focusEntity(entityIdFor('service', serviceEntityOf(LODGING))); });
-    expect(container.textContent).toContain('A bed above the taproom.');
+    expect(fold().open).toBe(true);
     // an unrelated focus does not reopen a category the reader folded (anchored on the reopen above)
-    fireEvent.click(screen.getByRole('button', { name: /^Lodging/ }));
-    expect(container.textContent).not.toContain('A bed above the taproom.'); // anchored: the same row text is asserted present after a focus in this test
+    fireEvent.click(fold().querySelector('summary'));
+    expect(fold().open).toBe(false); // anchored: the same fold is asserted open after a focus in this test
     act(() => { useStore.getState().focusEntity(entityIdFor('service', serviceEntityOf(GRAIN))); });
-    expect(container.textContent).not.toContain('A bed above the taproom.'); // anchored: the same row text is asserted present after a focus in this test
+    expect(fold().open).toBe(false); // anchored: the same fold is asserted open after a focus in this test
   });
 });
 
