@@ -47,12 +47,14 @@ describe('unit 2, src/pdf/sections (a): a house\'s name through the door, in the
   test.each(CASES)('the DM block\'s three houses, in a town of culture %s, print "%s" three times and never "%s"', (culture, word, not) => {
     const text = textOf(WhoRunsThisTown({ dm: /** @type {never} */ (DM), settlement: townOf(culture) }));
     expect(count(text, word)).toBe(3);
+    // anchored: the line above proves the same text holds the door's word three times, so the collection is the live print
     expect(text).not.toContain(not);
   });
 
   test.each(CASES)('the crisis page\'s cast and levers, in a town of culture %s, print "%s" three times and never "%s"', (culture, word, not) => {
     const text = textOf(CrisisSections({ settlement: townOf(culture) }));
     expect(count(text, word)).toBe(3);
+    // anchored: the line above proves the same text holds the door's word three times, so the collection is the live print
     expect(text).not.toContain(not);
   });
 });

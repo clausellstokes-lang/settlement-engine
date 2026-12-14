@@ -60,6 +60,7 @@ describe('unit 2, batch src/domain/display (b): the Magic tab\'s supplier reads 
   test.each(CASES)('the houses that supply the magic (culture %s, door %s)', (culture, door) => {
     const { supply } = deriveMagicSupplyView(/** @type {any} */ (town(culture)));
     expect(supply, 'the supplier is named').toBeTruthy();
+    // anchored: the line above proves the supplier is named, so the collection is the live print
     expect(String(supply)).not.toMatch(/\(/);
     expect(String(supply).split(/, | and /).filter((n) => DOOR.test(n)).length).toBe(door ? 2 : 0);
   });

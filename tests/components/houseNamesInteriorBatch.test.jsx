@@ -40,6 +40,7 @@ describe('unit 2, batch src/components/interior: the interior names its house th
     const settlement = { name: 'Ashford', tier: 'town', ...(culture ? { config: { culture } } : {}) };
     const html = renderToStaticMarkup(<InteriorView institution={{ name: 'Parish church' }} settlement={settlement} />);
     expect(html).toMatch(door ? /ZZ Parish church/ : /House of worship/);
+    // anchored: the line above proves the same markup prints the house's name, so the collection is the live print
     if (!door) expect(html).not.toMatch(/ZZ/);
   });
 });

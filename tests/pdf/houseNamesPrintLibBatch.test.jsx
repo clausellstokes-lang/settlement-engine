@@ -67,6 +67,7 @@ describe('unit 2, src/pdf/lib: a house\'s name through the door, on its stored n
     const line = String(servicesHeadline(/** @type {never} */ (servicesSlice(town)), town));
     expect(line.includes('ZZ Parish churches')).toBe(door);
     expect(line.includes('ZZ Druid Circle')).toBe(door);
+    // anchored: the lines above read the same headline for the door's forms, so the collection is the live print
     expect(line).not.toContain('ZZ Houses of worship');
   });
 
@@ -82,6 +83,7 @@ describe('unit 2, src/pdf/lib: a house\'s name through the door, on its stored n
     const town = townOf(culture);
     const text = textOf(Institutions({ settlement: town, narrativeMode: false, vm: /** @type {never} */ ({ services: servicesSlice(town), entityIndex: null }) }));
     expect(text.includes('ZZ Parish churches (2-5)')).toBe(door);
+    // anchored: the line above reads the same text for the door's form, so the collection is the live print
     expect(text).not.toContain('ZZ Houses of worship');
   });
 });

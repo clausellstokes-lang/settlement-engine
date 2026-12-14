@@ -39,6 +39,7 @@ describe('unit 2, src/components/new (b): the Summary roster and landmarks throu
     const word = order.find((w) => /Circle/.test(w));
     expect(container.textContent).toContain(`The Grove`);
     expect((container.textContent || '').split(/** @type {string} */ (word)).length - 1).toBe(2);
+    // anchored: the lines above prove the same text holds the roster's words, so the collection is the live print
     expect(container.textContent).not.toContain(not);
   });
 });

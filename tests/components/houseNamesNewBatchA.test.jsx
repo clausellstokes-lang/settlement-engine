@@ -37,12 +37,14 @@ describe('unit 2, src/components/new (a): a house\'s name through the door', () 
   test.each(CASES)('the service row\'s name, in a town of culture %s, prints "%s" and never "%s"', (culture, word, not) => {
     const { container } = render(<ServiceItem svc={{ name: 'Druid Circle', desc: '' }} settlement={townOf(culture)} />);
     expect(container.textContent).toContain(word);
+    // anchored: the line above proves the same text holds the door's word, so the collection is the live print
     expect(container.textContent).not.toContain(not);
   });
 
   test.each(CASES)('the DM panel\'s three houses, in a town of culture %s, print "%s" and never "%s"', (culture, word, not) => {
     const { container } = render(<WhoRunsThisTownPanel settlement={townOf(culture)} />);
     expect(count(container.textContent || '', word)).toBe(3);
+    // anchored: the line above proves the same text holds the door's word three times, so the collection is the live print
     expect(container.textContent).not.toContain(not);
   });
 });
