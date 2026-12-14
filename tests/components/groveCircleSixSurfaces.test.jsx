@@ -6,7 +6,8 @@
  *
  * REDS WHEN: on any of the six surfaces (Systems: Institutions, Services, Power; World: NPCs; Print: Institutions, Notable
  * NPCs) a South-Asian-inspired town that holds the house prints "Druid Circle", or prints no "Grove Circle"; or the same
- * town read as a European one (the control: its record's culture set to the Germanic-inspired) prints "Grove Circle", or
+ * town read as a European one (the control: its record's culture set to the Celtic-inspired, the one of the six that keeps
+ * "Druid Circle" by N-39 point 3 (e); the Germanic-inspired until NAMES ROWS B 1 built its row) prints "Grove Circle", or
  * no "Druid Circle".
  *
  * The town is the proof render's own birth `sa1r-village-hills` (SOUTH ASIAN BUILD 1's plan), rendered through the real
@@ -96,7 +97,9 @@ describe('U1b (3), N-6: "Druid Circle" prints "Grove Circle" in a town of the fi
   }, 300000);
 
   test('the control, the same town read as a European one: each of the six prints "Druid Circle" and never "Grove Circle"', async () => {
-    const german = { ...born, config: { ...born.config, culture: 'germanic' } };
+    // RE-AIMED 2026-12-14 by NAMES ROWS B 1 (N-96 (b)): the control's culture moved from the Germanic-inspired, whose row is
+    // now built, to the Celtic-inspired, which keeps "Druid Circle" (N-39 point 3 (e)); the control's property is unchanged.
+    const german = { ...born, config: { ...born.config, culture: 'celtic' } };
     const town = withPublicProse(german, composePublicProse(german));
     const views = await viewsOf(town);
     expect(SIX.filter((v) => !prints(views, v, 'Druid Circle')), 'surfaces that print no "Druid Circle"').toEqual([]);

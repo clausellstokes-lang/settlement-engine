@@ -80,4 +80,15 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the rookery boss': 'the loft boss',
     'the workhouse master': 'the labour-house master',
   }),
+  germanic: Object.freeze({
+    'the caravanserai keeper': 'the merchants\' innkeeper',
+    'the coaching-inn keeper': 'the relay-inn keeper',
+    'the consortium speaker': 'the speaker of the guilds',
+    'the doge': 'the burgomaster',
+    'the impresario': 'the master of the hall',
+    'the jeweller': 'the goldsmith',
+    'the lord\'s appointee': 'the lord\'s bailiff',
+    'the mayor': 'the burgomaster',
+    'the workhouse master': 'the labour-house master',
+  }),
 });
