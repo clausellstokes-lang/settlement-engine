@@ -12,7 +12,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { nounDeclarationOf, TEMPERS } from '../../../../../scripts/gen-voices-lines.mjs';
 
 // PEOPLE VOICES 2: its tables beside its STATE are read after this lane's own, into the same block
-const TSVS = [new URL('./P1-person-lines.tsv', import.meta.url), new URL('../people-voices-2/P2-place-lines.tsv', import.meta.url), new URL('../people-voices-2/P2-hearth-lines.tsv', import.meta.url)];
+const TSVS = [new URL('./P1-person-lines.tsv', import.meta.url), new URL('../people-voices-2/P2-place-lines.tsv', import.meta.url), new URL('../people-voices-2/P2-hearth-lines.tsv', import.meta.url),
+  // RUMORS 1 (unit 4): the whisper's lines, beside its STATE
+  new URL('../rumors/R2-whisper-lines.tsv', import.meta.url)];
 const OUT = 'src/data/voices/saidLines.js';
 const MARK = '  // PEOPLE VOICES 1: THE GROUNDS OF A PERSON\'S CARD (`docs/chair/2026-12-13/nineteenth/people-voices/P1-person-lines.tsv`)';
 const q = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;

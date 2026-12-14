@@ -17,17 +17,18 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { installScopedTestEnv } from "../_shared/scopedTestEnv.ts";
 
+const SECRET = "correct-horse-battery-staple";
+
 const scopedEnv = installScopedTestEnv({
   SUPABASE_URL: "https://stub.supabase.co",
   SUPABASE_SERVICE_ROLE_KEY: "service_role_dummy",
+  RETENTION_WARNING_CRON_SECRET: SECRET,
 });
 
 const { handleRetentionWarningCron } = await import("./index.ts");
 // The import above has read the stubs at module scope; hand the ambient environment
 // back so nothing this suite supplied is visible while any OTHER suite runs.
 scopedEnv.release();
-
-const SECRET = "correct-horse-battery-staple";
 
 interface AssetRow { user_id: string; retention_expires_at: string }
 
@@ -174,7 +175,8 @@ scopedEnv.test("happy path — sweeps, groups, claims, sends once", async () => 
   assertEquals(body.sent, 1);
   assertEquals(sends.length, 1);
   assertEquals(sends[0].to, "dm@example.com");
-  assertEquals(sends[0].payload.count, 2); // both assets counted
+  // Exactly the one placeholder the template reads, and nothing of the caller's beyond it.
+  assertEquals(sends[0].payload, { retentionUntil: "2026-07-10" });
   // an audit row + a last-run summary were written
   assertEquals(audits.length, 1);
   assertEquals(upserts.some((u) => u.rows[0].key === "retention_warning_last_run"), true);
@@ -217,4 +219,91 @@ scopedEnv.test("send failure releases the claim (retry next night)", async () =>
   assertEquals(body.sent, 0);
   assertEquals(deletes.length, 1); // the claim was released
   assertEquals(deletes[0].account, "u2");
+});
+
+/**
+ * Record the sweep's real request to the mail function and answer it as given. The
+ * mail function's own suite (send-email/index.test.ts, "the sweep's own call is
+ * admitted") admits exactly the request pinned here; the two functions are not
+ * imported into one test file because each binds the same port at import.
+ */
+async function withRecordedFetch(
+  fn: (calls: Array<{ url: string; method: string; headers: Headers; body: unknown }>) => Promise<void>,
+  answer: () => Response = () => new Response(JSON.stringify({ ok: true, id: "email_test" }), { status: 200 }),
+) {
+  const calls: Array<{ url: string; method: string; headers: Headers; body: unknown }> = [];
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (input: Request | URL | string, init?: RequestInit) => {
+    const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+    calls.push({
+      url,
+      method: init?.method ?? "GET",
+      headers: new Headers(init?.headers),
+      body: JSON.parse(String(init?.body ?? "null")),
+    });
+    return Promise.resolve(answer());
+  };
+  try {
+    await fn(calls);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+}
+
+scopedEnv.test("THE CURE: the sweep's own request proves its secret and carries the date alone", async () => {
+  const { client, deletes } = makeAdminClient({
+    cfg: enabledCfg,
+    assets: { settlements: [{ user_id: "u1", retention_expires_at: "2026-07-10T00:00:00Z" }] },
+  });
+  await withRecordedFetch(async (calls) => {
+    const res = await handleRetentionWarningCron(req(), {
+      envSecret: () => SECRET,
+      adminClient: () => client,
+      now: NOW,
+      resolveEmail: () => Promise.resolve("dm@example.com"),
+    });
+    const body = await res.json();
+    assertEquals(body.sent, 1);
+    assertEquals(deletes.length, 0); // the claim stands: warned once
+    assertEquals(calls.length, 1);
+    assertEquals(calls[0].url, "https://stub.supabase.co/functions/v1/send-email");
+    assertEquals(calls[0].method, "POST");
+    assertEquals(calls[0].headers.get("x-cron-secret"), SECRET);
+    // The secret alone: no bearer and no service key leave the sweep.
+    assertEquals(calls[0].headers.get("authorization"), null);
+    assertEquals(calls[0].headers.get("apikey"), null);
+    assertEquals(calls[0].body, {
+      template: "retention_warning",
+      recipient: "dm@example.com",
+      payload: { retentionUntil: "2026-07-10" },
+    });
+  });
+});
+
+scopedEnv.test("a warning is counted as sent only where the mail function answers ok: true", async () => {
+  const answers: Array<[string, () => Response]> = [
+    ["200 ok:false (no provider)", () => new Response(JSON.stringify({ ok: false, reason: "unconfigured" }), { status: 200 })],
+    ["200 ok:false (provider error)", () => new Response(JSON.stringify({ ok: false, reason: "provider_error" }), { status: 200 })],
+    ["200 with no ok", () => new Response(JSON.stringify({ id: "x" }), { status: 200 })],
+    ["200 not JSON", () => new Response("ok", { status: 200 })],
+    ["403", () => new Response(JSON.stringify({ ok: false, reason: "forbidden" }), { status: 403 })],
+  ];
+  for (const [label, answer] of answers) {
+    const { client, deletes } = makeAdminClient({
+      cfg: enabledCfg,
+      assets: { settlements: [{ user_id: "u3", retention_expires_at: "2026-07-12T00:00:00Z" }] },
+    });
+    await withRecordedFetch(async () => {
+      const res = await handleRetentionWarningCron(req(), {
+        envSecret: () => SECRET,
+        adminClient: () => client,
+        now: NOW,
+        resolveEmail: () => Promise.resolve("dm@example.com"),
+      });
+      const body = await res.json();
+      assertEquals(body.sent, 0, label);
+      assertEquals(body.failed, 1, label);
+      assertEquals(deletes.length, 1, `${label}: the claim is released for a retry`);
+    }, answer);
+  }
 });

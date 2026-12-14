@@ -376,8 +376,8 @@ function composePlan(s, options) {
     const temper = temperOf(npc);
     // PEOPLE VOICES 1: a person's card reads its GROUNDS, each a pool with its own fill (its trade's pools the first); every
     // other card its pools, as before
-    const sources = card.grounds ? card.grounds.map((g) => ({ pool: g.pool, ground: g.ground, tie: g.tie, fill: { ...card.fill, ...g.fill } }))
-      : card.pools.map((p) => ({ pool: p, ground: '', tie: null, fill: card.fill }));
+    const sources = card.grounds ? card.grounds.map((g) => ({ pool: g.pool, ground: g.ground, tie: g.tie, fill: { ...card.fill, ...g.fill }, note: /** @type {{ note?: string | null }} */ (g).note || null }))
+      : card.pools.map((p) => ({ pool: p, ground: '', tie: null, fill: card.fill, note: null }));
     return sources.flatMap((src) => /** @type {VoiceLine[]} */ (/** @type {Record<string, unknown>} */ (SAID_LINES)[src.pool] || []).flatMap((l) => {
       if (!speakerAdmits(l.speaker || [], npc, card, ctx, tier0)) return [];
       const v = l.versions[temper];
@@ -388,7 +388,7 @@ function composePlan(s, options) {
       if (raw === null) return [];
       // a person ground's line may open on a power's slot, which prints its article in lower case: the head takes a capital
       const text = card.grounds ? raw.charAt(0).toUpperCase() + raw.slice(1) : raw;
-      return [{ id: str(l.id), text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [], ground: src.ground, tie: src.tie, pool: src.pool }];
+      return [{ id: str(l.id), text, needs: v.needs || [], excludes: v.excludes || [], crisis: v.crisis || [], ground: src.ground, tie: src.tie, pool: src.pool, note: src.note }];
     }));
   };
   // THE PAGE'S GROUNDS (N-78 point 1 (d), N-82 point 1 (d)): the grounds the person cards have spoken on, the ties spoken of
@@ -444,7 +444,7 @@ function composePlan(s, options) {
       if (d.tie) pageTies.add(d.tie);
       if (d.pool === MISSING_HOME_POOL) homeSaid = true;
     }
-    return { kind: card.kind, id: card.id, tab: card.tab, lineId: drawn.line.id, text: /** @type {string} */ (drawn.text), speaker: speakerOf(npc), liar: null };
+    const note = /** @type {{ note?: string | null }} */ (/** @type {unknown} */ (drawn.line)).note; /* RUMORS 1: a whisper's suspicion carries the maker's note (N-107 point 2 (f)) */ return { kind: card.kind, id: card.id, tab: card.tab, lineId: drawn.line.id, text: /** @type {string} */ (drawn.text), speaker: speakerOf(npc), liar: note ? { inTruth: note } : null };
   };
 
   /** @param {VoiceCard} card @param {Set<string>} tempers @returns {boolean} the card won a speaker (the cap counts it) */

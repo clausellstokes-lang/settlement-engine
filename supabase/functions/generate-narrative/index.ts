@@ -559,7 +559,7 @@ export function progressionAffectedKeys(
 
 function withTimeout(ms: number): { signal: AbortSignal; cancel: () => void } {
   const ctrl = new AbortController();
-  const id = setTimeout(() => ctrl.abort(new DOMException(`provider fetch timed out after ${ms}ms`, 'TimeoutError')), ms);
+  const id = setTimeout(() => ctrl.abort(new DOMException('The narrative did not finish. Try again.', 'TimeoutError')), ms);
   return { signal: ctrl.signal, cancel: () => clearTimeout(id) };
 }
 

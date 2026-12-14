@@ -47,3 +47,39 @@ describe('ENGINE-CURE 19: the claims read again on the words the conservation mo
     expect(JSON.stringify(roster)).toBe(before);
   });
 });
+
+// ENGINE-CURE 20 (the nineteenth chair's N-107 point 7 (a)): THE SECOND READING MEETS A CLAIM IN EVERY FORM THE POWER STEP LEAVES
+// IT IN. Under a seat that is no council the power step puts a claim's "council" in its "hall" form after the rungs read it, cuts
+// the warehouse where none stands and the access clause on the holder's row; a word the conservation lowers then stands beside
+// the claim in that form (r2r-metropolis-35, -22, -43: the reader's three). Each form is read as the claim it is.
+describe('ENGINE-CURE 20: the claims read again in the form the power step left them', () => {
+  /** a roster under a seat that is no council, one moved row @param {string} desc @param {string} word */
+  const underHall = (desc, word) => {
+    const seat = { faction: 'Royal Authority', isGoverning: true, power: 40, powerLabel: 'Dominant', desc: 'The crown governs.' };
+    const row = { faction: 'The Guild Alliance', category: 'economy', power: word === 'Minor' ? 12 : 6, powerLabel: word, desc };
+    settleClaimsToFinalLabel([seat, row], new Set([row]), 'metropolis', []);
+    return row.desc;
+  };
+  it('the merchants at a trade nexus, in the hall form, beside Minor', () => {
+    expect(underHall('Dominant commercial class at a trade nexus; they set prices, control warehousing, and fund the hall.', 'Minor'))
+      .toBe('Merchants with local reach; a consistent civic presence, though other powers set the course here.');
+  });
+  it('the same claim with no warehouse standing, in the hall form, beside Minor', () => {
+    expect(underHall('Dominant commercial class at a trade nexus; they set prices and fund the hall. A coda stays.', 'Minor'))
+      .toBe('Merchants with local reach; a consistent civic presence, though other powers set the course here. A coda stays.');
+  });
+  it('the landed claim in the hall form, beside Minor', () => {
+    expect(underHall('Hereditary landowners whose land rights and military obligations are structurally embedded in governance here; the hall works alongside them, not over them.', 'Minor'))
+      .toBe('Hereditary landowners with genuine but not dominant feudal claims; they shape decisions at the margins more than they command them.');
+  });
+  it('the established merchants in the hall form, and with the access clause cut, beside Suppressed', () => {
+    expect(underHall('Established merchant community; fund civic works and expect access to the hall in return.', 'Suppressed'))
+      .toBe('Merchants with local reach; they trade here, but have little say in how the place is run.');
+    expect(underHall('Established merchant community; fund civic works.', 'Suppressed'))
+      .toBe('Merchants with local reach; they trade here, but have little say in how the place is run.');
+  });
+  it('a claim in its hall form beside a word that does not deny it is left', () => {
+    const line = 'Established merchant community; fund civic works and expect access to the hall in return.';
+    expect(underHall(line, 'Minor')).toBe(line);
+  });
+});

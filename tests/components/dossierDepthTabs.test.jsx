@@ -662,25 +662,18 @@ describe('MagicTab — 10-facet posture + magic-free dormancy', () => {
   });
 });
 
-describe('RumorsTab — the launch teaser (X-7b); the DM-truth sentence keeps its gate', () => {
-  it('with no rumor ledger: one paragraph, the mark ending it while the Realm is closed; the DM sentence only on the owner view', () => {
+describe('RumorsTab — the launch teaser (X-7b); the mark stands alone on every face (N-110 point 5 (b))', () => {
+  it('with no rumor ledger: one paragraph holding the mark alone, on the owner view, the shared page and the player view', () => {
     useStore.__set({ auth: { tier: 'premium' }, campaigns: [], savedSettlements: [] });
-    const priv = render(<RumorsTab settlement={{ id: 'quiet', name: 'Stillwater' }} saveId="quiet" />);
-    const teaser = screen.getByTestId('rumors-teaser').textContent;
-    expect(teaser).toContain('Under development');
-    expect(teaser).toContain('What Stillwater has heard from the rest of the realm, true or not, as the news reaches it.');
-    const dm = 'Beside each telling, what the DM knows to be true.';
-    expect(teaser).toContain(dm);
+    render(<RumorsTab settlement={{ id: 'quiet', name: 'Stillwater' }} saveId="quiet" />);
+    expect(screen.getByTestId('rumors-teaser').textContent).toBe('Under development');
     expect(screen.getByTestId('rumors-teaser').querySelectorAll('button, a, [role="button"]')).toHaveLength(0);
-    const privText = priv.container.textContent;
     cleanup();
     for (const props of [{ publicDossier: true }, { playerView: true }]) {
       useStore.__set({ auth: { tier: 'premium' }, campaigns: [], savedSettlements: [] });
       const { container } = render(<RumorsTab settlement={{ id: 'quiet', name: 'Stillwater' }} saveId="quiet" {...props} />);
-      expectPresentThenAbsent(privText, container.textContent, dm, `the DM sentence under ${Object.keys(props)[0]}`);
-      expect(container.textContent).toContain('What Stillwater has heard');
+      expect(container.textContent).toBe('Under development');
       cleanup();
     }
-    expectAbsentWithAnchor(privText, 'the moment it happens', 'What Stillwater has heard', 'U3 contradiction');
   });
 });
