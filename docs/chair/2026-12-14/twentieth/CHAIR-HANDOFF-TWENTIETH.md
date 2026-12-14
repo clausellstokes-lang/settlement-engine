@@ -688,3 +688,33 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     lane's own, with T-6 point 4 (b)'s kept stop; the proofs whole once over both changes; FOR THE OWNER'S HAND at its
     close. Seated at SERVER-VEIL 33's close; its predecessor's tables reach it from the chair by message alone.
   - 4. THE COUNT: TEN RUN, the same ten as T-7.
+- **T-10 PLAYERS GAIN BUILD 2 CLOSED AT ITS LINE AND ITS SUCCESSOR BRIEFED; THE PRINTED DOSSIER'S CHAPTER READ
+  (written 18:02 UTC on 2026-12-14).**
+  - 1. `PLAYERS GAIN BUILD 2 STOP` at its line, the lane at `54743c8b420a851415321733468e76ba5235de34`, nothing
+    unpushed by its own account: units 1 and 1b and the one switch's third state; unit 2 not begun, since half a
+    security unit is not pushed.
+    - (a) THE THIRD STATE IS READ BY THE CHAIR and stands in what it says: where some ties of the class are lifted and
+      some not, the row's note reads "Some shown, by you" and its button "Some shown", read from the ties themselves
+      each time the row is drawn.
+    - (b) ONE THING IS STILL OWED: as built, a press from the third state lifts every one. T-9 point 1 (c)'s ruling,
+      sent a minute before its close, did not reach it. A PRESS FROM THE THIRD STATE HIDES THEM ALL AGAIN: it is its
+      successor's first unit.
+    - (c) THE SEAT'S READING STANDS: THE VEIL'S PROOFS WHOLE RUN ONCE, ON THE VEIL'S OWN LANE, over both changes of
+      the chain, after that lane merges this one; this lane does not run them. The start file's line that had the seat
+      start them is overruled by T-6 point 4 (a), as the seat read it.
+    - (d) By its own count: the 124 test files that read the veil's table stand as at its base (the same 14 cases red
+      in the same 11 files, none this lane's); the edge guard and the voice guard green, no edge added.
+  - 2. BRIEFED: PLAYERS GAIN BUILD 3 (`prompts/START-PLAYERS-GAIN-BUILD-3.txt`), SECURITY CLASS, BY POINTER: the press
+    from the third state; the two lines on a reader's card with T-9 point 1 (d)'s three guarantees; the lifting of a
+    rumor on the rumors' lane's first close. A unit that would change the chain again is a stop by message. IT TAKES
+    THE FREED PLACE AT ONCE: security first.
+  - 3. PRINTED MEASURE 1's second unit at `d9d7e0dd939571a4ebf10ac9b5562f2fe6e04f4c` is READ BY THE CHAIR and stands:
+    the maker's two prints that carry the person cards gain the chapter "Rumors in <town>" after History & Founding, a
+    rumor a card as the tab holds it (the telling, where it is heard, and under the label "DM truth" its kind, what is
+    so and the card), the tab's own words letter for letter, handed to the render worker as plain strings. The
+    chapter's head is the page's own label and no sentence of the app's stands in it. The two other variants declare
+    it off, and a variant that does not name it prints none. Three later chapters take the next number. Its third
+    unit, the guarantee of the print for readers, is next.
+  - 4. TOLD BY TWO SEATS, for the join's cures: the writers' reach walker under `tests/lint` is red on the join's
+    base, the same on the printed lane's tip; it is in the joiner's list of T-9 point 2 (a).
+  - 5. THE COUNT: NINE RUN; TEN when PLAYERS GAIN BUILD 3 is seated.
