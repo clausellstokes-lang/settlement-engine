@@ -641,3 +641,50 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     - (d) NAME FORMS C 3's base: the tip holds both rules of T-4 point 4, built by its predecessor; it goes on to the
       eight moved reds and then the Steppe-inspired row.
   - 4. THE COUNT: TEN RUN, the same ten as T-7. No place is free; the queue is T-7 point 7's.
+- **T-9 THE PLAYERS' GAIN'S FIRST TWO UNITS READ, ONE THING OWED ON THE ONE SWITCH; THE CHAIR'S CORRECTION OF T-6
+  POINT 4 (a); MERGE 47 AND THE JOIN'S LINT LIST; THE VEIL'S SUCCESSOR BRIEFED (written 17:59 UTC on 2026-12-14).**
+  - 1. PLAYERS GAIN BUILD 2 pushed its units 1 and 1b at `9af462991d24351ad69c7389cf3b60d2cc7e3bca`, the lane's first
+    push. READ BY THE CHAIR line by line: the page's hunks and `src/domain/display/peopleLines.js` whole, the client
+    twin's hunk, the chain's block (its one removed line masked), both arms' cases,
+    `src/domain/display/tieClassSwitch.js` whole and the curate screen's hunk.
+    - (a) UNIT 1 STANDS. THE GUARANTEE: A LINE THE SHARE HIDES REACHES NO READER'S RECORD; each of a person's two
+      lines has its own eye; A CARD'S BOND'S LINE IS WITHHELD WHERE ITS OWN EYE IS CLOSED OR THE EYE OF ANY CARD IT
+      NAMES IS CLOSED; an entry left with neither line is not served; shown by default (N-126 point 3 (f)); a share
+      stored before the build reads as before; on the chain, on its client twin and on the page in the same words.
+      Four forms on six roads; red first three of four at its base; three plants, each out again.
+    - (b) CORRECTED BY NAME, the chair's own: T-6 point 4 (a) said the veil's earlier migration "stands as the owner's
+      checklist names it". It does not: this unit changes the chain INSIDE that migration, as the seat's start file
+      ordered by its pointer, and the chair wrote T-6 without reading its own start file again. THE OWNER'S CHECKLIST
+      NAMES THAT FILE AS IT STANDS ON THE RELEASE TREE AT THE END, by its sha256, and after it the veil's lane's own
+      new file; the order of applying is said with them, at the close of the veil's successor.
+    - (c) UNIT 1b, THE ONE SWITCH, stands in what it writes: each such tie's own address and nothing else, nothing new
+      stored, the chain unchanged for it, a tie with a withheld end still withheld whole, a tie born later hidden
+      until pressed again (T-2 point 4 (a)). ONE THING IS OWED: T-2 point 4 (b)'s third state was not built, so that
+      where the maker has lifted some of those ties one by one the row reads hidden by default while some are shown.
+      RULED AGAIN, by message sent after 17:56 UTC: THE THIRD STATE reads "Some shown, by you", its button "Some
+      shown"; A PRESS FROM IT HIDES THEM ALL AGAIN, the safer side; only where every one is hidden does a press lift
+      every one. Red first, as its unit 1c, before its unit 2.
+    - (d) FOR ITS UNIT 2, BY GUARANTEE, each with its arm red first: A LINE IS COMPOSED ONLY FOR A PERSON THE READERS'
+      RECORD HOLDS. A BOND'S LINE THAT NAMES A PERSON THE READERS' RECORD DOES NOT HOLD IS NOT COMPOSED. EVERY PERSON
+      A BOND'S LINE NAMES STANDS IN THE ENTRY'S OWN LIST OF THE NAMED.
+    - (e) ITS UNIT 3 merges the rumors' lane at the first close's sha (T-6 point 3 (e)), not at that lane's tip: the
+      predicate's door does not move by the second step, which reaches the join by its own road.
+    - (f) FOR THE OWNER, old beside new: the screen where a maker curates a share gains, under Relationships, the row
+      "Debts and leverage, for everyone", with the state words every such row has and the third state of (c).
+  - 2. FIFTH JOIN 10 made MERGE 47, the lane at `5c8a82e82daafbbf62eb1ca4a86d980afc443739`: the new dossier frame's
+    switch (`lane/switch-frame-2026-12-14` at `6bfa8ecf4393`), no conflict; every security file by name, 2,891 of
+    2,894, the join's own two reds alone. THE LAST ITEM OF THE ORDER OF EIGHT IS IN THE JOIN; each tab's own switch
+    still waits on the owner's word.
+    - (a) `tests/lint` WHOLE ON THE JOINED TREE: 57 cases red in 25 files, every one red alike at merge 45's tip, so
+      none is of merges 46 or 47. RULED: the list goes into the joiner's STATE at merge 48's push, made again on that
+      tree, a row a file with its count and one word of its class: PIN (a count or a list grown by a lane's own honest
+      work, waiting for the one signing), STALE (a stored sample or picture to be made again), WALKER (lines a walker
+      asks of a new file), REAL (the tree is wrong). IT IS THE NEXT CURES SEAT'S BRIEF.
+    - (b) THE ONE SIGNING is the chair's, in one entry, when the joined tree holds every lane. The joiner moves no
+      pin, takes no golden and makes no sample again; it lists them. Listed for merge 47: thirteen pages of the look's
+      frame to be made again; the estate's file count; five lines of the anchors walker for the switch's own test.
+  - 3. BRIEFED: `prompts/START-SERVER-VEIL-34.txt`, BY POINTER AND BY GUARANTEE: the page's batch first; the lane's
+    meeting with the players' gain's lane at the tip the chair names; the chain's one change in a file of the veil's
+    lane's own, with T-6 point 4 (b)'s kept stop; the proofs whole once over both changes; FOR THE OWNER'S HAND at its
+    close. Seated at SERVER-VEIL 33's close; its predecessor's tables reach it from the chair by message alone.
+  - 4. THE COUNT: TEN RUN, the same ten as T-7.
