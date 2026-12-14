@@ -26,6 +26,11 @@
  *            else 'nothing'.
  * THE WORDS ARE BLIND TO THE KIND (RUMORS REDESIGN 1; T-1 point 3 (a)): an OPENED subject (OPEN_MATTERS) is taken by a
  * rumor of every kind, and its telling is drawn from one pool by one draw whatever its kind (`rumorWords.js`).
+ * THE SECOND STEP (RUMORS REDESIGN 2; T-6 point 3): a trouble of the town and who gains by it, and bad blood between two
+ * powers (POWER_MATTERS), are opened too. A dead wrong rumor of a trouble speaks of a trouble the town holds and names a
+ * power of its roster the record does not give as gaining by it; one of bad blood between two powers names two of the
+ * roster between which the record holds none. Neither names a person, so the limit of the seat's head (of a person) does
+ * not reach them: the seat's own power may be named. Each is drawn on keys alone, reading only the truth of its one matter.
  * THE LIMITS (the guard): no rumor is drawn from a house of crime the voices give no kind (`houseFamily.js ::
  * CRIMINAL_KINDS`, by catalogue id, never by a word), nor of a person of such a house, nor from a catalogue entry whose id
  * holds `slave` or `enslaved`; a rumor that accuses one the record does not never names a violent matter and never the
@@ -58,9 +63,11 @@ export const RUMOR_KINDS = Object.freeze(['true', 'half', 'false']);
  * every kind takes (RUMORS REDESIGN 1: "a debt dodged" is a debt; bad blood between two). A secret is no dead wrong
  * rumor's matter: the record gives a secret to almost everyone, so it would be said by chance (T-2 point 5 (b)).
  */
-export const FALSE_MATTERS = Object.freeze(['short-weight', 'debt', 'night-goods', 'favour-bought', 'sweetheart', 'cold-tie']);
+export const FALSE_MATTERS = Object.freeze(['short-weight', 'debt', 'night-goods', 'favour-bought', 'sweetheart', 'cold-tie', 'trouble', 'cold-power']);
 /** THE OPENED SUBJECTS: each taken by a rumor of every kind, and told from one pool by one draw whatever the kind. */
-export const OPEN_MATTERS = Object.freeze(['cold-tie', 'debt']);
+export const OPEN_MATTERS = Object.freeze(['cold-tie', 'debt', 'trouble', 'cold-power']);
+/** The opened subjects of the town's powers (RUMORS REDESIGN 2): they name powers and a trouble, never a person. */
+export const POWER_MATTERS = Object.freeze(['trouble', 'cold-power']);
 /** The opened subjects that name two persons: a dead wrong one draws its second from the same aim. */
 const TWO_NAMED = Object.freeze(['cold-tie', 'debt']);
 /** The matters that are of violence: never the matter of a rumor that accuses one the record does not. */
@@ -82,6 +89,14 @@ const TROUBLE_SOURCES = Object.freeze(Object.keys(STRESS_FAMILY).filter((k) => k
 
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
+/** @param {Record<string, any>} s @returns {Record<string, any>[]} the town's stresses */
+const stressesOf = (s) => (Array.isArray(s.stress) ? s.stress : s.stress ? [s.stress] : []);
+/** @param {Record<string, any>} s @param {string} type @returns {Set<string>} the powers the record gives as gaining by a trouble */
+const gainersOf = (s, type) => new Set(stressesOf(s).filter((st) => str(st?.type) === type)
+  .flatMap((st) => (Array.isArray(st?.cast?.stakes) ? st.cast.stakes : []).filter((/** @type {any} */ k) => k?.stake === 'gains').map((/** @type {any} */ k) => str(k.factionId))));
+/** @param {Record<string, any>} s @param {string} p @param {string} q @returns {boolean} the record holds bad blood between two powers */
+const coldBetween = (s, p, q) => (Array.isArray(s.powerStructure?.factionRelationships) ? s.powerStructure.factionRelationships : [])
+  .some((/** @type {any} */ r) => Array.isArray(r?.pair) && FAVOUR_OF[str(r.type)] === 'cold' && r.pair.map(str).includes(p) && r.pair.map(str).includes(q));
 /** @param {string} key @returns {number} a draw in [0, 1) */
 const drawOf = (key) => mix32(fnv1a32(key)) / 4294967296;
 const UNAVAILABLE = new Set([...NPC_UNAVAILABLE_STATUSES, 'missing']);
@@ -96,6 +111,8 @@ const UNAVAILABLE = new Set([...NPC_UNAVAILABLE_STATUSES, 'missing']);
  * @property {Set<string>} seatHeads the head of each power of the seat
  * @property {Set<string>} seatNames
  * @property {Array<{ name: string, family: string }>} places the houses where talk is heard
+ * @property {string[]} roster the town's powers, by name, in the record's order
+ * @property {string[]} troubles the troubles the town holds that a rumor may speak of, in the record's order
  * @property {Record<string, any>} s the record
  */
 
@@ -131,7 +148,9 @@ export function rumorFactsOf(s) {
     .filter((i) => !excludedHouses.has(str(i.catalogId) || str(i.name)))
     .map((i) => ({ name: str(i.name), family: houseFamilyOf(i) || '' }))
     .filter((p) => p.name && PLACE_FAMILIES.includes(p.family));
-  const facts = { key: str(s.id) || str(s._seed) || str(s.name), tier: str(s.tier) || str(config.settType), people, excludedPeople, excludedHouses, seatHeads, seatNames, places, s };
+  const roster = [...new Set((Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : []).map((/** @type {any} */ f) => str(f?.faction)).filter(Boolean))];
+  const troubles = [...new Set(stressesOf(s).map((st) => str(st?.type)).filter((type) => TROUBLE_SOURCES.includes(type)))];
+  const facts = { key: str(s.id) || str(s._seed) || str(s.name), tier: str(s.tier) || str(config.settType), people, excludedPeople, excludedHouses, seatHeads, seatNames, places, roster, troubles, s };
   FACTS.set(s, facts);
   return facts;
 }
@@ -168,7 +187,14 @@ export function rumorAdmitted(r, facts) {
   for (const id of [r.person, r.other, r.target, r.wrong].map(str).filter(Boolean)) {
     if (facts.excludedPeople.has(id) || !facts.people.has(id)) return false;
   }
-  const accuses = r.kind === 'false' || (r.kind === 'half' && r.wrongIs === 'person');
+  // THE SECOND STEP'S SUBJECTS: every power named of the town's roster, a trouble one the town holds, and no person named
+  if (POWER_MATTERS.includes(str(r.matter))) {
+    const powers = [r.power, r.otherPower, r.rightPower].map(str).filter(Boolean);
+    if (!powers.length || !powers.every((p) => facts.roster.includes(p))) return false;
+    if (str(r.matter) === 'trouble' && !facts.troubles.includes(str(r.trouble))) return false;
+    if (r.kind === 'false' && [r.person, r.other, r.target, r.wrong].some((x) => str(x))) return false;
+  }
+  const accuses = (r.kind === 'false' && !POWER_MATTERS.includes(str(r.matter))) || (r.kind === 'half' && r.wrongIs === 'person');
   if (accuses) {
     if (VIOLENT_MATTERS.includes(str(r.matter))) return false;
     const accused = r.kind === 'false' ? str(r.target) : str(r.wrong);
@@ -231,7 +257,7 @@ function mattersOf(facts) {
     out.crime.push({ key: `crime::${cid}`, true: { matter, house: cid, card: { kind: 'house', id: cid } },
       half: front ? { matter, house: cid, wrongHouse: front.name, wrongIs: 'house', card: { kind: 'house', id: cid } } : null });
   }
-  const stresses = Array.isArray(s.stress) ? s.stress : s.stress ? [s.stress] : [];
+  const stresses = stressesOf(s);
   const roster = new Set((Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : []).map((/** @type {any} */ f) => str(f?.faction)).filter(Boolean));
   for (const st of stresses) {
     const type = str(st?.type);
@@ -332,10 +358,41 @@ function composeRumors(s) {
       const ties = /** @type {Record<string, any>[]} */ (Array.isArray(s.relationships) ? s.relationships : []);
       const holds = (/** @type {string} */ m) => (m === 'debt' && ties.some((t) => str(t?.type) === 'debtor_creditor' && str(t.from) === target))
         || (m === 'cold-tie' && ties.some((t) => TIE_GROUP[str(t?.type)] === 'rival' && [str(t.from), str(t.to)].includes(target) && [str(t.from), str(t.to)].includes(other)));
-      const matter = /** @type {string} */ (Array.from(FALSE_MATTERS, (_, k) => FALSE_MATTERS[(at + k) % FALSE_MATTERS.length])
-        .find((m) => (other || !TWO_NAMED.includes(m)) && !holds(m)));
-      falseAt += 1;
-      return { source: 'false', matter, target, ...(TWO_NAMED.includes(matter) ? { other } : {}), wrongIs: null, card: { kind: 'person', id: target } };
+      // THE SECOND STEP: the powers and the trouble a dead wrong rumor of the town's powers names, drawn on keys alone; the
+      // truth of its one matter is read (does this power gain by this trouble; is there bad blood between these two), and
+      // what the record holds is passed over
+      const keyedPowers = (/** @type {string} */ what) => [...facts.roster]
+        .sort((a, b) => drawOf(`${key}::rumors.false.${what}::${falseAt}::${a}`) - drawOf(`${key}::rumors.false.${what}::${falseAt}::${b}`) || (a < b ? -1 : 1));
+      const powersOf = (/** @type {string} */ m) => {
+        if (m === 'trouble') {
+          const troubles = [...facts.troubles].sort((a, b) => drawOf(`${key}::rumors.false.trouble::${falseAt}::${a}`) - drawOf(`${key}::rumors.false.trouble::${falseAt}::${b}`) || (a < b ? -1 : 1));
+          for (const trouble of troubles) {
+            const gains = gainersOf(s, trouble);
+            const power = keyedPowers('power').find((p) => !gains.has(p));
+            if (power) return { trouble, power, card: { kind: /** @type {'power'} */ ('power'), id: power } };
+          }
+          return null;
+        }
+        const seconds = keyedPowers('other-power');
+        for (const power of keyedPowers('power')) {
+          const otherPower = seconds.find((q) => q !== power && !coldBetween(s, power, q));
+          if (otherPower) return { power, otherPower, card: { kind: /** @type {'power'} */ ('power'), id: power } };
+        }
+        return null;
+      };
+      for (let k = 0; k < FALSE_MATTERS.length; k += 1) {
+        const matter = FALSE_MATTERS[(at + k) % FALSE_MATTERS.length];
+        if (POWER_MATTERS.includes(matter)) {
+          const named = powersOf(matter);
+          if (!named) continue;
+          falseAt += 1;
+          return { source: 'false', matter, wrongIs: null, ...named };
+        }
+        if ((!other && TWO_NAMED.includes(matter)) || holds(matter)) continue;
+        falseAt += 1;
+        return { source: 'false', matter, target, ...(TWO_NAMED.includes(matter) ? { other } : {}), wrongIs: null, card: { kind: 'person', id: target } };
+      }
+      return null;
     }
     const order = SOURCE_TIERS.flatMap((tier) => [...tier].sort((a, b) => drawOf(`${key}::rumors.source::${i}::${a}`) - drawOf(`${key}::rumors.source::${i}::${b}`)));
     for (const src of order) {
@@ -365,7 +422,7 @@ function composeRumors(s) {
     const place = facts.places.length ? facts.places[Math.floor(drawOf(`${key}::rumors.place::${i}`) * facts.places.length)] : null;
     const target = body.target;
     /** @type {any} */ const r = { id: `rumor.${out.length + 1}`, kind, place, so: null, ...body };
-    if (kind === 'false') {
+    if (kind === 'false' && target) {
       const npc = facts.people.get(/** @type {string} */ (target));
       const debtor = (Array.isArray(s.relationships) ? s.relationships : []).some((/** @type {any} */ t) => t?.type === 'debtor_creditor' && str(t.from) === target);
       r.so = npc?.secret || debtor ? 'something' : 'nothing';

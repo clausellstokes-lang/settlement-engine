@@ -23,7 +23,7 @@
  */
 import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
 import { RUMOR_LINES } from '../../data/rumors/rumorLines.js';
-import { townRumorsOf, rumorFactsOf, rumorAdmitted, deadWrongDrawOf, OPEN_MATTERS, RUMOR_KINDS } from './townRumors.js';
+import { townRumorsOf, rumorFactsOf, rumorAdmitted, deadWrongDrawOf, OPEN_MATTERS, POWER_MATTERS, RUMOR_KINDS } from './townRumors.js';
 import { spokenNameOf } from '../voices/personGrounds.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
@@ -57,6 +57,19 @@ const houseNamed = (name, s) => {
 };
 /** @param {string} pool @returns {string} the one line of a label pool */
 const label = (pool) => str(RUMOR_LINES[pool]?.[0]?.text);
+/**
+ * THE KINDS OF TROUBLE THE MEASURE OPENED (RUMORS REDESIGN 2; start file point 3 (iv)): each shown taken by a rumor of
+ * every kind over the measure's field of 528 towns, among the rumors liftable once every other class is closed. A trouble
+ * of any other kind stays the maker's alone.
+ */
+export const OPEN_TROUBLES = Object.freeze(['indebted', 'wartime']);
+/** The fields every rumor of the set carries, whatever its subject. */
+const COMMON_FIELDS = Object.freeze(['id', 'kind', 'source', 'matter', 'wrongIs', 'place', 'so', 'card']);
+/** The fields an opened subject's rumor may carry beside them (RUMORS REDESIGN 2): what it names, and the tie it reads. */
+const SUBJECT_FIELDS = Object.freeze(/** @type {Record<string, readonly string[]>} */ ({
+  'cold-tie': ['person', 'other', 'target', 'wrong', 'tie'], debt: ['person', 'other', 'target', 'wrong', 'tie'],
+  trouble: ['trouble', 'power', 'rightPower'], 'cold-power': ['power', 'otherPower', 'rightPower'],
+}));
 
 /**
  * @typedef {object} RumorWords
@@ -90,8 +103,12 @@ export function rumorFrameOf(settlement, r) {
  * THE ONE PREDICATE OF WHAT A MAKER MAY LIFT (RUMORS REDESIGN 1; the twentieth chair's T-1 point 3 (a), N-145 point 2):
  * A LIFTED RUMOR'S WORDS DO NOT TELL ITS KIND. A rumor of the town's own set is liftable only where neither its frame nor
  * its subject tells its kind: it is told from a frame every kind takes at one place, its subject is one every kind takes,
- * and every person it names is one a rumor of every kind may name. It reads the town's own rumor by its id, never the
- * fields a caller hands it, and FAILS CLOSED: a town, a rumor or an id it does not know is refused. NOT JUDGED HERE, and
+ * and every person it names is one a rumor of every kind may name. THE SECOND STEP (RUMORS REDESIGN 2): it reads every
+ * thing a rumor names as it reads its persons: each power and the trouble it names is one a rumor of every kind may name
+ * (a power of the town's roster, the seat's own included; a trouble the town holds), and a rumor of the town's powers
+ * names no person; and the classes its measure found telling stay closed: a trouble that names the seat's own power, a
+ * trouble of a kind not in OPEN_TROUBLES, bad blood in a town of two powers. It reads the town's own rumor by its id, never the fields a caller hands it, and FAILS CLOSED: a town,
+ * a rumor, an id, a subject or a field it does not know is refused. NOT JUDGED HERE, and
  * judged at the save by the players' page's own builder: one that names a veiled card, a hidden power or a house the page
  * withholds; one whose matter is the powers' wants. The maker's own page keeps every rumor, lifted or not.
  * @param {Record<string, any> | null | undefined} settlement
@@ -103,13 +120,31 @@ export function rumorLiftable(settlement, rumorId) {
   if (!settlement || typeof settlement !== 'object' || Array.isArray(settlement)) return false;
   const id = typeof rumorId === 'string' ? str(rumorId) : rumorId && typeof rumorId === 'object' ? str(rumorId.id) : '';
   const r = /** @type {Record<string, any> | undefined} */ (id ? townRumorsOf(settlement).find((x) => x.id === id) : undefined);
-  if (!r || !rumorAdmitted(r, rumorFactsOf(settlement)) || !OPEN_MATTERS.includes(str(r.matter))) return false;
+  const facts = rumorFactsOf(settlement);
+  if (!r || !rumorAdmitted(r, facts) || !OPEN_MATTERS.includes(str(r.matter))) return false;
+  // A FIELD IT DOES NOT KNOW, OR ONE OF ANOTHER SUBJECT, IS REFUSED (RUMORS REDESIGN 2)
+  const known = [...COMMON_FIELDS, ...(SUBJECT_FIELDS[str(r.matter)] || [])];
+  if (Object.keys(r).some((k) => !known.includes(k) && r[k] !== undefined && r[k] !== null && r[k] !== '')) return false;
   const frame = rumorFrameOf(settlement, r);
   if (!frame || !RUMOR_KINDS.every((kind) => JSON.stringify(rumorFrameOf(settlement, { ...r, kind })) === JSON.stringify(frame))) return false;
-  const named = (r.kind === 'false' ? [r.target, r.other] : r.kind === 'half' && r.matter === 'secret' ? [r.wrong]
-    : r.kind === 'half' && r.matter === 'cold-tie' ? [r.person, r.wrong] : [r.person, r.other]).map(str).filter(Boolean);
-  const mayName = new Set(deadWrongDrawOf(settlement));
-  if (!named.length || !named.every((p) => mayName.has(p))) return false;
+  if (POWER_MATTERS.includes(str(r.matter))) {
+    // EVERY THING IT NAMES, READ AS ITS PERSONS ARE: no person; each power one of the town's roster, which a rumor of
+    // every kind may name (the seat's own included); the trouble one the town holds
+    if ([r.person, r.other, r.target, r.wrong].some((x) => str(x))) return false;
+    const powers = [r.power, r.otherPower, r.rightPower].map(str).filter(Boolean);
+    if (!powers.length || !powers.every((p) => facts.roster.includes(p))) return false;
+    if (str(r.matter) === 'trouble' ? !facts.troubles.includes(str(r.trouble)) : str(r.trouble)) return false;
+    // THE CLASSES THE MEASURE CLOSED (start file point 3 (iv)): a trouble that names the seat's own power (no true rumor
+    // names it over the field); a trouble of a kind the measure did not open; bad blood in a town of two powers (no half
+    // right rumor can speak of it: it names a third power)
+    if (str(r.matter) === 'trouble' && (powers.some((p) => facts.seatNames.has(p)) || !OPEN_TROUBLES.includes(str(r.trouble)))) return false;
+    if (str(r.matter) === 'cold-power' && facts.roster.length < 3) return false;
+  } else {
+    const named = (r.kind === 'false' ? [r.target, r.other] : r.kind === 'half' && r.matter === 'secret' ? [r.wrong]
+      : r.kind === 'half' && r.matter === 'cold-tie' ? [r.person, r.wrong] : [r.person, r.other]).map(str).filter(Boolean);
+    const mayName = new Set(deadWrongDrawOf(settlement));
+    if (!named.length || !named.every((p) => mayName.has(p))) return false;
+  }
   return townRumorWordsOf(settlement).some((w) => w.id === id);
 }
 
@@ -165,7 +200,7 @@ function tell(s, r, said) {
   };
   // THE TELLING: a half right rumor of a person speaks of the wrong one in the true pool's words; a dead wrong one of an
   // opened subject names whom it is aimed at in the subject's own slot
-  const told = { ...fill, ...(r.kind === 'false' && OPEN_MATTERS.includes(matter) ? { person: fill.target } : {}),
+  const told = { ...fill, ...(r.kind === 'false' && OPEN_MATTERS.includes(matter) && !POWER_MATTERS.includes(matter) ? { person: fill.target } : {}),
     ...(r.kind === 'half' && matter === 'secret' ? { person: fill.wrong } : {}),
     ...(r.kind === 'half' && matter === 'cold-tie' ? { other: fill.wrong } : {}),
     ...(r.kind === 'half' && crime ? { house: fill.wrongHouse } : {}) };
@@ -177,7 +212,9 @@ function tell(s, r, said) {
   const tellers = place ? `teller.${str(place.family)}` : 'teller.none';
   const heard = fresh(place ? 'heard' : 'heard.none', 'heard', { place: place ? houseNamed(str(place.name), s) : '', teller: pick(tellers, 'teller') });
   // THE MAKER'S FOLD
-  const soPool = r.kind === 'false' ? `so.false.${r.so === 'something' ? 'something' : 'nothing'}` : `so.${r.kind}.${crime ? 'crime' : matter}`;
+  // a dead wrong rumor of a matter with a line of its own says what is so of that matter (RUMORS REDESIGN 2; T-6 point 3 (c))
+  const soPool = r.kind === 'false' ? (label(`so.false.${matter}`) ? `so.false.${matter}` : `so.false.${r.so === 'something' ? 'something' : 'nothing'}`)
+    : `so.${r.kind}.${crime ? 'crime' : matter}`;
   const so = put(label(soPool), fill);
   const card = /** @type {{ kind: string, id: string }} */ (r.card);
   const cardName = card.kind === 'person' ? person(card.id) : card.kind === 'power' ? str(card.id)

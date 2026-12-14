@@ -30,17 +30,70 @@ kind may not name). At the base it gives, equal to the predecessor's close: 2,81
 figures sent by the chair's message reproduce, but for one side figure whose reading is not on the record (named to the
 chair by message).
 
+## UNIT 3, THE SECOND STEP (built 17:48 to 18:12 UTC; T-6 point 3 (a), (b); start file point 3)
+
+WHAT IS GUARANTEED, each red first with one plant, each plant taken out and its file's sha256 shown equal:
+- (i) A TROUBLE OF THE TOWN AND WHO GAINS BY IT, AND BAD BLOOD BETWEEN TWO POWERS, ARE EACH TOLD FROM ONE POOL AT ONE
+  KEYED PLACE, whatever the rumor's kind (`townRumors.js :: OPEN_MATTERS`, `POWER_MATTERS`; `rumorWords.js ::
+  rumorFrameOf`): the pools `tell.trouble` and `tell.cold-power` hold the lines of `true.trouble` and `true.cold-power`,
+  their words unchanged. Over the field both subjects are taken by all three kinds. HELD BY
+  `rumorsKindBlind.test.js` "THE SECOND STEP: ... told from one pool at one keyed place by a rumor of every kind". RED at
+  the base; PLANT (the place drawn with the kind in its key, for these subjects) reds it and the first case; taken out,
+  `rumorWords.js` `fbad7c78334a79a1` equal.
+- (ii) A DEAD WRONG RUMOR OF EITHER SUBJECT STAYS WRONG: one of a trouble speaks of a trouble the town holds and names a
+  power of its roster the record does not give as gaining by it; one of bad blood between two powers names two of the
+  roster between which the record holds none; neither names a person (the limit of the seat's head is of a person,
+  T-6 point 3 (b): the seat's own power may be named). Drawn on keys alone; the truth of its one matter is read and what
+  the record holds passed over; measured at none. The guard (`rumorAdmitted`) refuses a rumor of either subject naming a
+  power off the roster or a trouble the town does not hold, and a dead wrong one naming a person. HELD BY
+  `rumorsKindBlind.test.js` "A DEAD WRONG RUMOR OF EITHER SUBJECT STAYS WRONG". RED at the base (none drawn); PLANT (the
+  draw no longer passing over a gaining power or a pair with bad blood) reds it; taken out, `townRumors.js`
+  `4ca2bf98b94d21d5` equal.
+- (iii) THE PREDICATE READS EVERY THING A RUMOR NAMES AS IT READS ITS PERSONS (`rumorLiftable`, its call unchanged): each
+  power named is of the town's roster, the trouble one the town holds, a rumor of the town's powers names no person; it
+  FAILS CLOSED on a subject or a field it does not know, or a field of another subject. HELD BY `rumorLiftable.test.js`
+  "FAILS CLOSED ON A FIELD, A SUBJECT OR A THING NAMED IT DOES NOT KNOW" (six plants into a town's set for each subject,
+  beside a control that is lifted) and the field case, which now reads powers and the trouble. RED at the base; PLANT
+  (the field check taken out) reds it; taken out, `rumorWords.js` `fbad7c78334a79a1` equal.
+- (iv) A SUBJECT OR A CLASS IS OPENED ONLY WHERE THE MEASURE SHOWS NONE TELLABLE. RESULT, BY LABEL: bad blood between two
+  powers OPENS, but in a town of two powers (no half right rumor can speak of it), which STAYS CLOSED. A trouble and who
+  gains by it OPENS NARROWLY: a trouble that names the seat's own power STAYS CLOSED (no true rumor names it over the
+  field), and among what is then liftable only two kinds of trouble are taken by all three kinds (`rumorWords.js ::
+  OPEN_TROUBLES`: the town's debt, the war); every other kind of trouble STAYS CLOSED. HELD BY `rumorLiftable.test.js`
+  "THE SECOND STEP: ... lifted of every kind", which reads the closed classes. RED before the closure; PLANT (the seat's
+  power no longer refused) reds it; taken out, `rumorWords.js` `9eee8a0bb242e775` equal.
+- (v) THE COUNT A TOWN HOLDS AND THE MIX OF ITS KINDS STAND in every town; the tuning stands. (vi) THE WHISPER takes no
+  dead wrong rumor of either subject: NAMED, NOT BUILT.
+
+WHAT MOVES IN A BORN TOWN (over the field, counted as RUMORS REDESIGN 1 counted it): of 2,811 rumors, 618 are told in
+other words, in 384 of the 528 towns; every one of them a dead wrong rumor whose matter is drawn anew over eight (173 now
+of bad blood between two powers, 31 of a trouble); NO KIND MOVES AND NO COUNT MOVES; no true or half right rumor changes a
+word; no birth, golden or stored figure moves. 204 dead wrong rumors (those of the two subjects) carry the maker's new
+line of point (f).
+
+THE MAKER'S LINES OF (f) FOR THE TWO NEW SUBJECTS are built in this unit, so no dead wrong rumor of them stands without
+its line: "{trouble} does not profit {power}." and "There is no bad blood between {power} and {otherPower}." (table and
+generated file; `so.false.<matter>` read before the two lines every other dead wrong rumor keeps).
+
+THE MEASURE AFTER THIS UNIT, the same field: 2,811 rumors (1,138, 834, 839); FRAME 1,175; SUBJECT 1,175; HEAD 342; AIM
+342; POWERS 0; NAMED (the classes of what a rumor of the powers names, to a fixed point) 108; tellable by none 1,285;
+LIFTABLE 1,285: 522 true, 443 half right, 320 dead wrong; liftable and tellable 0; tellable by none and refused 0.
+
+By name after the unit: the rumors' six files and `engineCoreLazyEdge` 41 of 41 green. The ten holders of RUMORS
+REDESIGN 1 (`styleLaw`, `engineCoreLazyEdge`, `voicesLines`, `dossierDeviceCeilings`, `tabSentencesOnce`,
+`presumedThings`, `presumptionClasses`, `tuningRegister`, `houseChosenClausesOnPlayersPage`, `playerFilesAtRest`): 198
+green, 10 red, each red's text equal line for line to the base's run in a scratch worktree at `c75489fad57d`.
+
 ## RESUME PLAN (RUMORS REDESIGN 2; kept current at every push)
 
 A successor on another account starts from this file alone:
 1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`); read
    COMMON-TWENTIETH.md, `prompts/START-RUMORS-REDESIGN-2.txt`, and every T entry newer than 17:28 UTC on 2026-12-14
    that names this seat or lane.
-2. DONE: step 1 (the base), step 2 (the measure made again; it reproduces the close's figures).
-3. NEXT, in order: unit 3 (the second step: a trouble and who gains by it, bad blood between two powers, each told from
-   one pool `tell.<matter>` at one keyed place; the dead wrong draw for both, staying wrong; the predicate reads every
-   power and trouble named; red first, one plant); unit 4 (the maker's lines under a dead wrong rumor, T-6 point 3 (c));
-   unit 5 (the measure after, by message, by count into this file); unit 6 (the close).
+2. DONE: step 1 (the base), step 2 (the measure made again; it reproduces the close's figures), unit 3 (the second
+   step, with the maker's lines for its two subjects).
+3. NEXT, in order: unit 4 (the maker's lines under a dead wrong debt and dead wrong bad blood between two, T-6 point 3
+   (c)); unit 5 (the measure after, by message, by count into this file); unit 6 (the close).
 4. The measure's script stands outside the repository: re-make it from the recipe in RUMORS REDESIGN 1's record below
    and the class labels above, each class read from the guarantee's own words in `rumorWords.js :: rumorLiftable`.
 

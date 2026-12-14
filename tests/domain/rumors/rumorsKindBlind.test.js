@@ -8,17 +8,26 @@
  * rumor of every kind. Nothing is written to the record; the maker's page keeps its three kinds and their mix
  * (`townRumors.test.js`). A DEAD WRONG RUMOR STAYS WRONG (T-2 point 5 (b)): it never says by chance what the record
  * holds of the one it names, measured at none over born towns. ITS AIM IS WIDENED WHEREVER NO LIMIT FORBIDS IT (T-2 point 5
- * (c)): a dead wrong rumor may name every person the set may name but the seat's head.
+ * (c)): a dead wrong rumor may name every person the set may name but the seat's head. THE SECOND STEP (RUMORS REDESIGN 2;
+ * T-6 point 3): a trouble of the town and who gains by it, and bad blood between two powers, are each told from one pool at
+ * one keyed place by a rumor of every kind, over a field of every culture; a dead wrong one of a trouble speaks of a trouble
+ * the town holds and names a power of its roster the record does not give as gaining by it; a dead wrong one of bad blood
+ * between two powers names two of the roster between which the record holds none; neither names a person.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { townRumorsOf, deadWrongDrawOf, rumorFactsOf, OPEN_MATTERS, RUMOR_KINDS } from '../../../src/domain/rumors/townRumors.js';
-import { TIE_GROUP } from '../../../src/domain/voices/personGrounds.js';
+import { FAVOUR_OF, TIE_GROUP } from '../../../src/domain/voices/personGrounds.js';
+import { CULTURES } from '../../../src/data/worldFactOptions.js';
 import { rumorFrameOf, townRumorWordsOf } from '../../../src/domain/rumors/rumorWords.js';
 import { RUMOR_LINES } from '../../../src/data/rumors/rumorLines.js';
 
 const TIERS = Object.freeze(['hamlet', 'village', 'town', 'city', 'metropolis']);
 const PER_TIER = 4;
 /** @type {Array<{ seed: string, s: Record<string, any> }>} */ const born = [];
+/** THE SECOND STEP'S FIELD: every culture, the tiers that hold the most of a town's troubles and powers. */
+/** @type {Array<{ seed: string, s: Record<string, any> }>} */ const second = [];
+/** The two subjects the second step opens (T-6 point 3 (a)). */
+const SECOND = Object.freeze(['trouble', 'cold-power']);
 beforeAll(async () => {
   const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
   const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
@@ -29,7 +38,27 @@ beforeAll(async () => {
       born.push({ seed, s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: tier }), null, { seed, customContent: {} }) });
     }
   }
+  for (const culture of CULTURES) {
+    for (const tier of ['town', 'city', 'metropolis']) {
+      for (let i = 0; i < 2; i += 1) {
+        const seed = `ss-${culture}-${tier}-${i}`;
+        second.push({ seed, s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: tier, culture }), null, { seed, customContent: {} }) });
+      }
+    }
+  }
 }, 240_000);
+
+/** @param {Record<string, any>} s the town's roster, the troubles it holds, who gains by each, and the bad blood between two */
+const powersOf = (s) => {
+  const roster = (s.powerStructure?.factions || []).map((/** @type {any} */ f) => f?.faction).filter(Boolean);
+  const stresses = Array.isArray(s.stress) ? s.stress : s.stress ? [s.stress] : [];
+  const held = stresses.map((/** @type {any} */ st) => st?.type).filter(Boolean);
+  const gains = (/** @type {string} */ type, /** @type {string} */ p) => stresses.some((/** @type {any} */ st) => st?.type === type
+    && (st?.cast?.stakes || []).some((/** @type {any} */ k) => k.factionId === p && k.stake === 'gains'));
+  const cold = (/** @type {string} */ p, /** @type {string} */ q) => (s.powerStructure?.factionRelationships || [])
+    .some((/** @type {any} */ x) => Array.isArray(x?.pair) && FAVOUR_OF[x.type] === 'cold' && x.pair.includes(p) && x.pair.includes(q));
+  return { roster, held, gains, cold };
+};
 
 describe('the words are blind to the kind', () => {
   it('a rumor of an opened subject draws its frame from one pool and one keyed place, whatever its kind', () => {
@@ -86,5 +115,46 @@ describe('the words are blind to the kind', () => {
       people += may.length;
     }
     expect(people).toBeGreaterThan(100);
+  });
+  it('THE SECOND STEP: a trouble and who gains by it, and bad blood between two powers, are each told from one pool at one keyed place by a rumor of every kind (T-6 point 3 (a))', () => {
+    /** @type {Record<string, Set<string>>} */ const kinds = Object.fromEntries(SECOND.map((m) => [m, new Set()]));
+    for (const { seed, s } of second) {
+      const words = new Map(townRumorWordsOf(s).map((w) => [w.id, w]));
+      for (const r of townRumorsOf(s).filter((x) => SECOND.includes(x.matter))) {
+        kinds[r.matter].add(r.kind);
+        const frame = rumorFrameOf(s, r);
+        expect(frame?.pool, `${seed} ${r.id} ${r.kind}`).toBe(`tell.${r.matter}`);
+        for (const kind of RUMOR_KINDS) expect(rumorFrameOf(s, { ...r, kind }), `${seed} ${r.id} as ${kind}`).toEqual(frame);
+        const telling = String(words.get(r.id)?.telling);
+        const shapes = RUMOR_LINES[`tell.${r.matter}`].map((l) => new RegExp(`^${l.text.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{[^}]*\}/g, '.+')}$`, 'i'));
+        expect(shapes.some((re) => re.test(telling)), `${seed} ${r.id} ${r.kind}: ${telling}`).toBe(true);
+      }
+    }
+    for (const m of SECOND) expect([...kinds[m]].sort(), m).toEqual([...RUMOR_KINDS].sort());
+  });
+
+  it('A DEAD WRONG RUMOR OF EITHER SUBJECT STAYS WRONG: a trouble the town holds and a power that does not gain by it; two powers with no bad blood between them; no person named (T-6 point 3 (a))', () => {
+    /** @type {Record<string, number>} */ const seen = { trouble: 0, 'cold-power': 0 };
+    let said = 0;
+    for (const { seed, s } of second) {
+      const { roster, held, gains, cold } = powersOf(s);
+      for (const r of /** @type {any[]} */ (townRumorsOf(s).filter((x) => x.kind === 'false' && SECOND.includes(x.matter)))) {
+        const where = `${seed} ${r.id} ${r.matter}`;
+        expect([r.person, r.other, r.target, r.wrong].filter(Boolean), where).toEqual([]);
+        if (r.matter === 'trouble') {
+          expect(held, where).toContain(r.trouble);
+          expect(roster, where).toContain(r.power);
+          if (gains(r.trouble, r.power)) said += 1;
+        } else {
+          expect(roster, where).toContain(r.power);
+          expect(roster, where).toContain(r.otherPower);
+          expect(r.otherPower, where).not.toBe(r.power);
+          if (cold(r.power, r.otherPower)) said += 1;
+        }
+        seen[r.matter] += 1;
+      }
+    }
+    expect(said).toBe(0);
+    for (const m of SECOND) expect(seen[m], m).toBeGreaterThan(1);
   });
 });

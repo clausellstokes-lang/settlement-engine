@@ -21,14 +21,17 @@ const tsv = args.find((a) => !a.startsWith('--')) || 'docs/chair/2026-12-14/twen
 const SLOTS = Object.freeze({
   // an opened subject's pool, taken by a rumor of every kind by the same draw (RUMORS REDESIGN 1; T-1 point 3 (a))
   'tell.cold-tie': ['person', 'other'], 'tell.debt': ['person', 'other'],
-  'true.secret': ['person'], 'true.crime': ['where'], 'true.trouble': ['power', 'trouble'],
-  'true.cold-power': ['power', 'otherPower'], 'true.want': ['good'], 'true.bond': ['person', 'other'],
+  // the second step's two subjects (RUMORS REDESIGN 2; T-6 point 3 (a))
+  'tell.trouble': ['power', 'trouble'], 'tell.cold-power': ['power', 'otherPower'],
+  'true.secret': ['person'], 'true.crime': ['where'], 'true.want': ['good'], 'true.bond': ['person', 'other'],
   'half.crime': ['crime', 'house'], false: ['target'], heard: ['place', 'teller'], 'heard.none': ['teller'], teller: [],
   noun: [], kind: [], card: [],
   'so.true.secret': ['person'], 'so.half.secret': ['person', 'wrong'], 'so.true.crime': ['house'], 'so.half.crime': ['house', 'wrongHouse'],
   'so.true.trouble': ['power', 'trouble'], 'so.half.trouble': ['rightPower', 'power', 'trouble'], 'so.true.cold-tie': ['person', 'other'],
   'so.half.cold-tie': ['person', 'other', 'wrong'], 'so.true.cold-power': ['power', 'otherPower'], 'so.half.cold-power': ['power', 'rightPower', 'otherPower'],
   'so.true.debt': ['person', 'other'], 'so.half.debt': ['person', 'other'], 'so.true.want': ['good'], 'so.true.bond': ['person', 'other'], 'so.false': ['target'],
+  // the maker's line under a dead wrong rumor of a matter with a line of its own (RUMORS REDESIGN 2; T-6 point 3 (c))
+  'so.false.trouble': ['trouble', 'power'], 'so.false.cold-power': ['power', 'otherPower'],
 });
 /** A label pool holds one line; every other pool five at the least. */
 const ONE = (pool) => /^(noun|kind|card|so)\./.test(pool);

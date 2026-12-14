@@ -73,12 +73,12 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.true.crime.tunnels.4", text: "Ask at {where} about the old ways underground and see who stops talking." },
     { id: "RUM.true.crime.tunnels.5", text: "People come and go near {where} without using any door you can see." },
   ],
-  "true.trouble": [
-    { id: "RUM.true.trouble.1", text: "Say what you like about {trouble}, it has done {power} no harm." },
-    { id: "RUM.true.trouble.2", text: "{trouble} has not cost {power} a penny; quite the reverse." },
-    { id: "RUM.true.trouble.3", text: "Watch who smiles about {trouble}: {power}, for one." },
-    { id: "RUM.true.trouble.4", text: "Everyone is worse off for {trouble} except {power}." },
-    { id: "RUM.true.trouble.5", text: "{trouble} has been a good season for {power}, they say." },
+  "tell.trouble": [
+    { id: "RUM.tell.trouble.1", text: "Say what you like about {trouble}, it has done {power} no harm." },
+    { id: "RUM.tell.trouble.2", text: "{trouble} has not cost {power} a penny; quite the reverse." },
+    { id: "RUM.tell.trouble.3", text: "Watch who smiles about {trouble}: {power}, for one." },
+    { id: "RUM.tell.trouble.4", text: "Everyone is worse off for {trouble} except {power}." },
+    { id: "RUM.tell.trouble.5", text: "{trouble} has been a good season for {power}, they say." },
   ],
   "tell.cold-tie": [
     { id: "RUM.tell.cold-tie.1", text: "{person} and {other} cannot stand each other, whatever they say in company." },
@@ -87,12 +87,12 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.tell.cold-tie.4", text: "{person} would not lend {other} a cup of water." },
     { id: "RUM.tell.cold-tie.5", text: "Mention {other} to {person} and watch the face change." },
   ],
-  "true.cold-power": [
-    { id: "RUM.true.cold-power.1", text: "{power} and {otherPower} smile at each other in public and scheme in private." },
-    { id: "RUM.true.cold-power.2", text: "There is no love lost between {power} and {otherPower}." },
-    { id: "RUM.true.cold-power.3", text: "{power} would like to see {otherPower} brought down a peg." },
-    { id: "RUM.true.cold-power.4", text: "Folk say {power} and {otherPower} are close to an open quarrel." },
-    { id: "RUM.true.cold-power.5", text: "{power} will stand against anything {otherPower} might want." },
+  "tell.cold-power": [
+    { id: "RUM.tell.cold-power.1", text: "{power} and {otherPower} smile at each other in public and scheme in private." },
+    { id: "RUM.tell.cold-power.2", text: "There is no love lost between {power} and {otherPower}." },
+    { id: "RUM.tell.cold-power.3", text: "{power} would like to see {otherPower} brought down a peg." },
+    { id: "RUM.tell.cold-power.4", text: "Folk say {power} and {otherPower} are close to an open quarrel." },
+    { id: "RUM.tell.cold-power.5", text: "{power} will stand against anything {otherPower} might want." },
   ],
   "tell.debt": [
     { id: "RUM.tell.debt.1", text: "{person} owes {other}, and has owed for a long while." },
@@ -348,5 +348,11 @@ export const RUMOR_LINES = deepFreeze({
   ],
   "so.false.nothing": [
     { id: "RUM.so.false.nothing.1", text: "Nothing stands against {target}." },
+  ],
+  "so.false.trouble": [
+    { id: "RUM.so.false.trouble.1", text: "{trouble} does not profit {power}." },
+  ],
+  "so.false.cold-power": [
+    { id: "RUM.so.false.cold-power.1", text: "There is no bad blood between {power} and {otherPower}." },
   ],
 });

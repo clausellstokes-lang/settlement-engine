@@ -144,7 +144,9 @@ describe('the town\'s own rumors: the set', () => {
     let seen = 0;
     for (const { seed, s } of born) {
       const draw = deadWrongDrawOf(s);
-      const targets = townRumorsOf(s).filter((r) => r.kind === 'false').map((r) => r.target);
+      // each dead wrong rumor takes the draw's next place; one of the town's powers names no person (RUMORS REDESIGN 2)
+      const falses = townRumorsOf(s).filter((r) => r.kind === 'false');
+      const targets = falses.map((r, k) => (r.target ? r.target : draw[k]));
       expect(draw.slice(0, targets.length), seed).toEqual(targets);
       // the plant: every secret that is not of a past taken away, every debt turned round
       const planted = clone(s);
@@ -159,6 +161,7 @@ describe('the town\'s own rumors: the set', () => {
   it('the note of a dead wrong rumor reads the truth: something in it where the record holds a matter of the one named', () => {
     for (const { seed, s } of born) {
       for (const r of townRumorsOf(s).filter((x) => x.kind === 'false')) {
+        if (!r.target) { expect(r.so, `${seed} ${r.id}: a rumor of the town's powers holds no person's note`).toBeNull(); continue; }
         const npc = s.npcs.find((/** @type {any} */ n) => n.id === r.target);
         const debtor = s.relationships.some((/** @type {any} */ t) => t.type === 'debtor_creditor' && t.from === r.target);
         expect(r.so, `${seed} ${r.id}`).toBe(npc.secret || debtor ? 'something' : 'nothing');

@@ -39,21 +39,21 @@ true.crime.tunnels	Folk at {where} say you can cross half the town without seein
 true.crime.tunnels	Some cellars near {where} go a long way further than they should.
 true.crime.tunnels	Ask at {where} about the old ways underground and see who stops talking.
 true.crime.tunnels	People come and go near {where} without using any door you can see.
-true.trouble	Say what you like about {trouble}, it has done {power} no harm.
-true.trouble	{trouble} has not cost {power} a penny; quite the reverse.
-true.trouble	Watch who smiles about {trouble}: {power}, for one.
-true.trouble	Everyone is worse off for {trouble} except {power}.
-true.trouble	{trouble} has been a good season for {power}, they say.
+tell.trouble	Say what you like about {trouble}, it has done {power} no harm.
+tell.trouble	{trouble} has not cost {power} a penny; quite the reverse.
+tell.trouble	Watch who smiles about {trouble}: {power}, for one.
+tell.trouble	Everyone is worse off for {trouble} except {power}.
+tell.trouble	{trouble} has been a good season for {power}, they say.
 tell.cold-tie	{person} and {other} cannot stand each other, whatever they say in company.
 tell.cold-tie	Keep {person} and {other} at different tables.
 tell.cold-tie	There is bad blood between {person} and {other}.
 tell.cold-tie	{person} would not lend {other} a cup of water.
 tell.cold-tie	Mention {other} to {person} and watch the face change.
-true.cold-power	{power} and {otherPower} smile at each other in public and scheme in private.
-true.cold-power	There is no love lost between {power} and {otherPower}.
-true.cold-power	{power} would like to see {otherPower} brought down a peg.
-true.cold-power	Folk say {power} and {otherPower} are close to an open quarrel.
-true.cold-power	{power} will stand against anything {otherPower} might want.
+tell.cold-power	{power} and {otherPower} smile at each other in public and scheme in private.
+tell.cold-power	There is no love lost between {power} and {otherPower}.
+tell.cold-power	{power} would like to see {otherPower} brought down a peg.
+tell.cold-power	Folk say {power} and {otherPower} are close to an open quarrel.
+tell.cold-power	{power} will stand against anything {otherPower} might want.
 tell.debt	{person} owes {other}, and has owed for a long while.
 tell.debt	{other} has a hold on {person}: there is money owing.
 tell.debt	{person} still has not paid {other} back.
@@ -193,3 +193,5 @@ so.true.bond	{person} and {other} are a pair.
 so.true.want	The town wants {good}.
 so.false.something	Not this. What {target} does keep is on their card.
 so.false.nothing	Nothing stands against {target}.
+so.false.trouble	{trouble} does not profit {power}.
+so.false.cold-power	There is no bad blood between {power} and {otherPower}.
