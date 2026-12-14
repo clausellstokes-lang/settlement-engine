@@ -10,7 +10,7 @@ inscriptions of Faras; the Database of Medieval Nubian Texts (Warsaw), named and
 | list | entered | the bar | short | SEEN | KNOWN |
 |---|---|---|---|---|---|
 | given-m | 3 (AGE 3) | 70 | 67 | 3 | 0 |
-| given-f | 5 (AGE 2; FAITH, OWN FORM 3) | 70 | 65 | 5 | 0 |
+| given-f | 14 (AGE 10; FAITH, OWN FORM 4) | 70 | 56 (the floor of 30: short by 16) | 14 | 0 |
 | second | none owed: the second part is the father's name, "son of" or "daughter of" (`NAMING-RULES.md`) | | | | |
 
 RE-COUNTED BY THE CHAIR'S RULING T-2 (d): A NAME IN ITS GREEK FORM IS NOT ENTERED. 26 rows left the list (the Greek forms of the inscriptions and the kings' lists: Merkurios, Zacharias, Kyriakos, Georgios, Markos, Simon, Abram, Marianos, Theophil, Ioannes, Petros, Paulos, Iesou, Kollouthos, Mena, Michael, Stephanos, Raphael, Solomon, David, Moses, Daniel, Anthelia, Mariam, Christina, Martha). What stands is Old Nubian: three men's names, two women's, and three women's names built in Old Nubian on a revered name.
@@ -31,3 +31,14 @@ the record holds thousands of persons.
 
 THE KINDS THAT LEFT: "Abdallah Barshanbu" (a king of 1316, a Muslim of the Arabic-inspired stock, one famous person) and the
 Mamluk-era rulers' Arabic names and titles; the royal title "Kanz al-Dawla" (a title, and of another people).
+
+## THE SECOND SITTING'S WOMEN (19:43 UTC on 2026-12-14, read from the clock)
+
+NINE WOMEN'S ROWS ADDED, ALL SEEN, by four searches: the Warsaw database's index of names reached through the search's
+summaries (Enakissil, Persil, Paimeno, Pajaji, Marasta), the Old Nubian deeds of sale from Gebel Adda (three women who
+sell land), and the inscriptions of Qasr Ibrim (Marianta). The list stands at 14 against the floor of 30.
+
+WHERE IT ENDS: the last two searches (the database's women by kind; the deeds' parties) added no woman: the summaries
+give names of no marked sex (Tittiko, Migiti, Sewami, Newari, Kassa) and names of other peoples or in Greek form (Hatia,
+Protokia, Thekla, Theognosta). By the release bar this level is left here. "Ngonnen" ("queen mother") is a title and was
+not entered; "-ngal" names (son of) stay out as before.

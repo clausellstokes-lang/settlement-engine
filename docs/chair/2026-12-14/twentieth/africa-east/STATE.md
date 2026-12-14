@@ -14,7 +14,7 @@ PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-res
 | highland men | 76 | 17 | 59 | 34 | 53 | 19 | 36 |
 | highland women | 31 | 29 | 2 | 31 | 30 | 0 | 39 |
 | Nile men | 3 | 3 | 0 | 3 | 53 | 50 | 67 |
-| Nile women | 5 | 5 | 0 | 5 | 30 | 25 | 65 |
+| Nile women | 14 | 14 | 0 | 14 | 30 | 16 | 56 |
 
 ## DONE THIS SITTING
 
@@ -28,6 +28,8 @@ PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-res
 
 - STEP 3, THE WOMEN FIRST: the highland women 10 rows to 31 counted (29 SEEN, 2 FROM KNOWLEDGE), the floor met;
   `highland.md`'s second sitting's section says how. Eight searches.
+- STEP 3, THE NILE WOMEN: 5 to 14 (all SEEN), short of the floor by 16; two searches added nothing, so the level is
+  left (`nile.md`). Four searches.
 
 ## SIGNED BY THE SEAT (N-96), THIS SITTING
 
@@ -42,7 +44,7 @@ PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-res
 1. Read COMMON-TWENTIETH.md and START-AFRICA-RESEARCH-2.txt (and by pointer START-AFRICA-RESEARCH-1.txt) on the
    record whole, CHAIR-HANDOFF-TWENTIETH.md's T-2 point 7, T-3 point 1, T-8 point 2 and every newer entry naming this
    seat; then this file whole and the names' files.
-2. THE ORDER LEFT (the start file's): 3 the women first (the highland's DONE at 31; the Nile's next); 4 the place
+2. THE ORDER LEFT (the start file's): 3 the women first (DONE: the highland 31, the Nile 14 and left); 4 the place
    halves toward 30 and 30; 5 every row FROM KNOWLEDGE searched once, the men first, then the titles and the houses'
    counterparts (none shown: the plain word); 6 the men to the floor; one more try for the Nile's own names; 7 the close.
 3. HOW A ROW IS COUNTED: the table above; `count.py`'s rule is in T-8 point 2 (a): SEEN + min(SEEN, FROM KNOWLEDGE).
