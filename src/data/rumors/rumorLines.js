@@ -313,7 +313,7 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.so.true.crime.1", text: "The town holds {house}." },
   ],
   "so.half.crime": [
-    { id: "RUM.so.half.crime.1", text: "The town holds {house}; nothing ties {wrongHouse} to it." },
+    { id: "RUM.so.half.crime.1", text: "The town holds {house}; nothing ties {wrongHouse} to the crime." },
   ],
   "so.true.trouble": [
     { id: "RUM.so.true.trouble.1", text: "{trouble} profits {power}." },

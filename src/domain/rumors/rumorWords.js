@@ -9,7 +9,9 @@
  * the town holds, never a name. THE MAKER'S FOLD (`kind`, `so`, `card`) holds labels and the town's facts alone: its
  * kind in a word or two; what is so, said as a fact, restating no secret; and the card that holds the matter, by its
  * printed name. A person is named through the voices' one name door (`personGrounds.js :: spokenNameOf`), a power by its
- * sentence name, a house by its sentence noun.
+ * sentence name, a house by its sentence noun. A HOUSE'S NAME IS READ THROUGH THE ONE DOOR, handed the town's own record
+ * (PEOPLE VOICES 5, unit 3; N-73 point 1 (c)): where the door holds the town's culture's own word for a house, the rumor
+ * speaks it; a house of a faith and a house of crime keep the plain name, as the door holds them.
  *
  * Pure: no randomness, no clock, no write. Read by the Rumors tab on the maker's own page alone.
  * @enforced-by tests/domain/rumors/rumorWords.test.js
@@ -20,7 +22,8 @@ import { townRumorsOf, rumorFactsOf } from './townRumors.js';
 import { spokenNameOf } from '../voices/personGrounds.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
 import { institutionSentenceNoun } from '../display/institutionSentenceNoun.js';
-import { institutionDisplayName } from '../display/institutionDisplayName.js';
+import { institutionDisplayNameShownIn } from '../display/institutionDisplayNameShown.js';
+import { liveInstitutions } from '../institutions/institutionRoster.js';
 
 /** @param {unknown} v @returns {string} */
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
@@ -39,11 +42,12 @@ const put = (text, values) => {
 };
 /**
  * A HOUSE BY ITS DOOR, WITH ITS OWN ARTICLE (the chair's caution of 04:05 UTC: no article stands before a slot a house's
- * name fills, since a name may carry its own): the sentence noun, "the" put before it only where it holds none.
- * @param {string} name @returns {string}
+ * name fills, since a name may carry its own): the sentence noun, "the" put before it only where it holds none. The noun is
+ * read through the door, handed the town's record.
+ * @param {string} name @param {Record<string, any>} s the town's record @returns {string}
  */
-const houseNamed = (name) => {
-  const noun = institutionSentenceNoun(name);
+const houseNamed = (name, s) => {
+  const noun = institutionSentenceNoun(name, s);
   return !noun ? '' : /^(?:the|a|an)\s/i.test(noun) ? noun : `the ${noun}`;
 };
 /** @param {string} pool @returns {string} the one line of a label pool */
@@ -97,7 +101,7 @@ function tell(s, r, said) {
   };
   const person = (/** @type {unknown} */ id) => spokenNameOf(facts.people.get(str(id)));
   const power = (/** @type {unknown} */ name) => powerNameWithArticle(str(name), false);
-  const houseOf = (/** @type {unknown} */ id) => (Array.isArray(s.institutions) ? s.institutions : []).find((/** @type {any} */ i) => str(i?.catalogId) === str(id) || str(i?.name) === str(id));
+  const houseOf = (/** @type {unknown} */ id) => liveInstitutions(s).find((/** @type {any} */ i) => str(i?.catalogId) === str(id) || str(i?.name) === str(id));
   const matter = str(r.matter);
   const crime = matter.startsWith('crime.') ? matter.slice('crime.'.length) : '';
   const good = str(r.want) ? `${str(r.want).charAt(0).toLowerCase()}${str(r.want).slice(1)}` : '';
@@ -106,10 +110,10 @@ function tell(s, r, said) {
     person: person(r.person), other: person(r.other), wrong: person(r.wrong), target: person(r.target),
     power: power(r.power), otherPower: power(r.otherPower), rightPower: power(r.rightPower),
     trouble: label(`noun.trouble.${str(r.trouble)}`), crime: crime ? label(`noun.crime.${crime}`) : '', good,
-    house: r.house ? houseNamed(str(houseOf(r.house)?.name) || str(r.house)) : '',
-    wrongHouse: r.wrongHouse ? houseNamed(str(r.wrongHouse)) : '',
+    house: r.house ? houseNamed(str(houseOf(r.house)?.name) || str(r.house), s) : '',
+    wrongHouse: r.wrongHouse ? houseNamed(str(r.wrongHouse), s) : '',
     // the place by its kind: where the rumor is heard, else the town by its name
-    where: r.place && str(r.place.name) ? houseNamed(str(r.place.name)) : str(s.name),
+    where: r.place && str(r.place.name) ? houseNamed(str(r.place.name), s) : str(s.name),
   };
   // THE TELLING: a half right rumor of a person speaks of the wrong one in the true pool's words
   const told = { ...fill, ...(r.kind === 'half' && matter === 'secret' ? { person: fill.wrong } : {}),
@@ -121,12 +125,12 @@ function tell(s, r, said) {
   // WHERE IT IS HEARD
   const place = r.place && str(r.place.name) ? r.place : null;
   const tellers = place ? `teller.${str(place.family)}` : 'teller.none';
-  const heard = fresh(place ? 'heard' : 'heard.none', 'heard', { place: place ? houseNamed(str(place.name)) : '', teller: pick(tellers, 'teller') });
+  const heard = fresh(place ? 'heard' : 'heard.none', 'heard', { place: place ? houseNamed(str(place.name), s) : '', teller: pick(tellers, 'teller') });
   // THE MAKER'S FOLD
   const soPool = r.kind === 'false' ? `so.false.${r.so === 'something' ? 'something' : 'nothing'}` : `so.${r.kind}.${crime ? 'crime' : matter}`;
   const so = put(label(soPool), fill);
   const card = /** @type {{ kind: string, id: string }} */ (r.card);
   const cardName = card.kind === 'person' ? person(card.id) : card.kind === 'power' ? str(card.id)
-    : card.kind === 'house' ? institutionDisplayName(houseOf(card.id) || str(card.id)) : capital(good);
+    : card.kind === 'house' ? institutionDisplayNameShownIn(houseOf(card.id) || str(card.id), s) : capital(good);
   return { id: str(r.id), telling, heard, kind: label(`kind.${r.kind}`), so, card: { tab: label(`card.${card.kind}`), name: str(cardName) } };
 }
