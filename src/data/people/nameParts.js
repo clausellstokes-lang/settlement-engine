@@ -7,7 +7,8 @@
  * every culture's rows together; a row that joins there is read here with no change of code):
  *   1. a bracketed qualifier at the end ("(the miller)") is set aside; a name that opens "The " is a description;
  *   2. a mark of a generation at the end ("the Younger", "the Younger II") is set aside as the mark;
- *   3. the given name is the first word, or a declared given name of more words where the name opens with one;
+ *   3. the given name is the first word, or a declared given name of more words where the name opens with one, or a declared
+ *      day name (a number word then a day sign, "Six Deer");
  *   4. a Roman number straight after the given name is a ruler's number;
  *   5. a declared particle after that ("von", "mac", "son of", "of", "the") opens the second part and says what it is;
  *      with none, the rest of the name is the second part;
@@ -41,7 +42,11 @@ function closedSetsOf(table) {
   /** @type {Map<string, NameParticle>} */ const particles = new Map();
   /** @type {Set<string>} */ const marks = new Set();
   /** @type {Set<string>} */ const compounds = new Set();
+  /** @type {Set<string>} */ const dayNumbers = new Set();
+  /** @type {Set<string>} */ const daySigns = new Set();
   for (const row of Object.values(table)) {
+    for (const w of row.dayNames?.numbers || []) dayNumbers.add(w);
+    for (const w of row.dayNames?.signs || []) daySigns.add(w);
     for (const p of row.particles || []) if (!particles.has(p.words)) particles.set(p.words, p);
     for (const m of row.marks || []) marks.add(m);
     for (const g of row.compoundGiven || []) compounds.add(g);
@@ -51,6 +56,8 @@ function closedSetsOf(table) {
     particles: [...particles.values()].sort((a, b) => byLength(a.words, b.words)),
     marks: [...marks].sort(byLength),
     compounds: [...compounds].sort(byLength),
+    dayNumbers,
+    daySigns,
   };
 }
 
@@ -86,7 +93,8 @@ export function readNameParts(name, table) {
   }
   // 3. the given name
   const compound = sets.compounds.find((g) => { const gw = g.split(' '); return gw.length < words.length + 1 && gw.every((w, i) => words[i] === w); });
-  const givenLength = compound ? compound.split(' ').length : 1;
+  const day = words.length > 1 && sets.dayNumbers.has(words[0]) && sets.daySigns.has(words[1]); // a day name is one given name
+  const givenLength = day ? 2 : compound ? compound.split(' ').length : 1;
   out.given = words.slice(0, givenLength).join(' ');
   let rest = words.slice(givenLength);
   // 4. a ruler's number

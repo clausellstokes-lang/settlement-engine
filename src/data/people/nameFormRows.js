@@ -21,6 +21,7 @@ import { GERMANIC_POOLS } from './nameFormPoolsGermanic.js';
 import { NORSE_POOLS } from './nameFormPoolsNorse.js';
 import { LATIN_POOLS } from './nameFormPoolsLatin.js';
 import { SOUTH_ASIAN_POOLS } from './nameFormPoolsSouthAsian.js';
+import { MESOAMERICAN_POOLS } from './nameFormPoolsMesoamerican.js';
 
 /** The houses whose face is a SOVEREIGN (NAME FORMS MEASURE 1's standings: the ruler of a Royal seat or a Palace). */
 export const SOVEREIGN_HOUSES = Object.freeze(['Royal seat', 'Palace/government complex']);
@@ -214,7 +215,50 @@ const SOUTH_ASIAN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown
 })));
 
 /**
+ * THE MESOAMERICAN-INSPIRED ROW (NAME FORMS D 3): NAME FORMS MEASURE 3's table as N-19 point 8 (c) and (e) accepted it, N-34
+ * point 3 (d) amends it and the twentieth chair's T-2 point 8 and T-5 point 5 (a) rule it. Its forms are the row's own
+ * (`nameMaker.js :: mesoamericanName`), one name and no family name, each read whole at a later mention: `alone` one name of
+ * everyone's pool (MN1, a woman's birth-order name MN3 seven in ten of the draw first); `lord` a name of the high-born's or of
+ * everyone's with "-tzin" (MN4), the lords and their kin and a quarter of the high, never the countryfolk; `day` the numbered
+ * day name in plain English (MN2, about one man in twenty below the lords; MZ1, everyone in the day-name block). ONE BLOCK A
+ * TOWN by the birth, one in five the day-name block (a tuning value, the owner's to change); the Maya-inspired block is not
+ * built (N-125 point 1 (d)). "the Younger" on a man, one in ten of the lords and the high, one in forty elsewhere. No seat, no
+ * place, no number. A POOL USED UP: the next person takes the numbered day name; a namesake only when both are used up.
+ */
+const MESOAMERICAN_HIGH = Object.freeze({ lord: 25, alone: 75 });
+const MESOAMERICAN_ONE = Object.freeze({ alone: 1 });
+const MESOAMERICAN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  forms: {
+    alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
+    lord: { kind: 'alone', kin: 'none', later: 'whole', before: false },
+    day: { kind: 'alone', kin: 'none', later: 'whole', before: false },
+  },
+  standings: {
+    sovereign: { lord: 1 },
+    noble: { lord: 1 },
+    servant: MESOAMERICAN_ONE,
+    high: MESOAMERICAN_HIGH,
+    bishop: MESOAMERICAN_HIGH,
+    middling: MESOAMERICAN_ONE,
+    country: MESOAMERICAN_ONE,
+  },
+  alone: {},
+  womanEnding: 0,
+  marks: [
+    { mark: 'the Younger', share: 1 / 10, standings: ['sovereign', 'noble', 'high', 'bishop'], sex: 'male' },
+    { mark: 'the Younger', share: 1 / 40, standings: ['servant', 'middling', 'country'], sex: 'male' },
+  ],
+  numbers: { words: [], share: 0 },
+  pools: Object.freeze({
+    ...MESOAMERICAN_POOLS,
+    shares: Object.freeze({ dayBlock: 1 / 5, dayName: 1 / 20, birthOrder: 7 / 10 }),
+    seatPrefixes: [], seatEndings: [], originPrefixes: [], originEndings: [],
+  }),
+  guard: { shorterThan: 0, words: [] },
+})));
+
+/**
  * THE ROWS, BY CULTURE. A culture with no row here is named by today's rule (`npcGenerator.js :: pickFirst`).
  * @type {Readonly<Record<string, NameFormRow>>}
  */
-export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE, latin: LATIN, south_asian: SOUTH_ASIAN });
+export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE, latin: LATIN, south_asian: SOUTH_ASIAN, mesoamerican: MESOAMERICAN });

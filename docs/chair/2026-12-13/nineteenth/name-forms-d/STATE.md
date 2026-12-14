@@ -352,7 +352,7 @@ Elder", "the Younger"; `npcDisplayNames.js`). T-2 point 8 (e) rules each case in
   `tests/domain/personRenameReachesSentences.test.js` (the function `savedBeforeSouthAsianV99` before `beforeAll`, one birth
   line `born.V99S`, the measured case reading it, the count 36 to 44). A lane that moves these births again re-aims these lines.
 
-## RESUME PLAN (NAME FORMS D 2's, current at its close: a successor on another account starts here alone)
+## RESUME PLAN (NAME FORMS D 2's; SUPERSEDED by NAME FORMS D 3's at the end of this file)
 
 Read COMMON-TWENTIETH, START-NAME-FORMS-D-2 and what it names, this STATE whole, and every entry of the chair's file newer than
 T-3 that names this seat or lane. Scratch is lost: `npm ci`; tests by name through `sh scripts/gate-tail.sh`; the probe as in
@@ -385,3 +385,129 @@ unit 2 (and unit 3's `vi.mock` wrapper to record the maker's calls).
    born name cured as N-132 and N-137 point 3 rule (else a STOP); the edge guard (`tests/architecture/engineCoreLazyEdge.test.js`)
    run by name before the push (2 of 3 red at the base, the same two). (f) STATE: the hunks in the shared files by their lines.
 3. THEN THE CLOSE (START-D-2 point 6).
+
+# NAME FORMS D 3
+
+A builder seat of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe), seated at about 17:32 UTC on 2026-12-14, session
+`session_01ACmDYXzQof7SRcDZAjsoxv`. The lane read by name at `ff2447b812de1bdbe635752f57712137a398472b`, equal to the checkout.
+Start file `docs/chair/2026-12-14/twentieth/prompts/START-NAME-FORMS-D-3.txt` on the record at `47d1b4a11e0e`, its sha256
+`b79b5f00...1748` matched. Read: COMMON-TWENTIETH whole, START-D-3, START-D-2, START-D-1, this STATE, T-1, T-2 point 8, T-5 point
+5, T-6 point 6 and the newer entries naming the name forms, N-19 point 8, N-34 point 3, NAME FORMS MEASURE 3's Mesoamerican section.
+
+## UNIT 1, THE BASE (17:37 UTC)
+
+`npm ci` passed; the three push gates pass at the tip (exit 0; the lint 0 errors, 40 warnings). The base figures are NAME FORMS
+D 2's close's (N-96 (d)).
+
+## UNIT 2, THE MESOAMERICAN-INSPIRED ROW WIRED INTO THE MAKER (START-D-2 unit 5, T-5 point 5 (a) to (c))
+
+- `nameFormRows.js`: THE ROW `mesoamerican` (forms `alone`, `lord`, `day`, each one name read whole) and one import line. The
+  lords and the ruler `lord` all; the high and the bishop `lord` 25, `alone` 75 (a lord's younger kin); every other standing
+  `alone`. In the pools: the shares (the day-name block one town in five, the day name one man in twenty, the birth-order names
+  seven in ten of a woman's draw) and empty seat and place lists (the row names no seat and no place). "the Younger" on a man,
+  one in ten of the lords and the high, one in forty elsewhere.
+- `nameMaker.js`: ONE BRANCH, `mesoamericanName`, taken where the row's pools carry `nahua`; no other culture's path changes.
+  `mesoamericanBlockOf(birth)`: the block by a keyed hash of the record's seed, nothing stored; no birth handed, the
+  Nahua-inspired. Every list is walked whole from a keyed start, past every name a card of the town bears whole or as its given
+  name: so no whole name twice while a pool or a day name is free; everyone's used up, the numbered day name (a man or a woman,
+  T-5 point 5 (a)); a namesake (the first keyed pick) only when both are used up. A woman: the birth-order names first seven in
+  ten of the draw, then the rest of everyone's, then the day name; the other three in ten the rest first, then the birth-order
+  names. A lord: "-tzin" on a name of the high-born's or everyone's, walked as one list; the declared forms as the chronicles
+  write them; "Tlacotzin" as stored.
+- `nameForms.js :: mesoamerican`: the mark "the Younger" and THE DAY NAMES AS DATA (`dayNames`: the thirteen number words and
+  the twenty signs, equal to the pools', the guard holds it). `nameParts.js`: a declared number word then a declared sign is
+  ONE given name of two words, so a day name reads whole at a later mention and the family's reader reads no family.
+- THE GUARANTEE'S CASES (`nameRowsMesoamerican.test.js`, 10 new and the pools' last case re-aimed, 19 in all). RED FIRST at
+  `ff2447b81` (the tree's file, nothing wired): 11 of 19 red, the 10 new and the re-aimed one. 19 of 19 on the tree. THREE
+  PLANTS: the walk cut to one pick reds the used-up case alone; the reader's day name taken out reds the later mention's case
+  alone; every standing given the high's lord share reds four cases (the "-tzin", the one-name, the birth-order and the
+  "the Younger" cases). Taken out, `nameMaker.js` sha256 `4a4f405a6f7fd702` and `nameParts.js` `16d8bfec714ef8c4` before and
+  after. The other ten name files (`nameParts`, `nameFormsGuarantee`, `nameMaker`, `nameMakerWiring`, `nameOriginNotTown`, the
+  four other rows', `nameSeatsByBirth`, `nameTownYields`) 121 of 121 on the tree.
+- THE READERS PROVEN: for one name alone and for a day name `readNameParts` gives the whole name as the given name and no
+  second part, `laterMentionWords` none (the name prints whole), `familyNameOf` none; "Tochtli the Younger" reads "Tochtli" with
+  the mark.
+- BIRTHS (`nfd1-<culture>-<size>-<0..2>`, 198, eleven cultures; the probe of D 2's unit 2): the other ten cultures' 180 byte for
+  byte; the 18 Mesoamerican-inspired move by name alone, the same cards by id, no town's name moves; every card of a day-name
+  town a day name. Over their 459 cards: whole-name namesakes 1 before, none after.
+- THE EDGE GUARD (an import under `src` added): 2 of 3 red, the same output as at `ff2447b81`; no edge added.
+- FOR THE OWNER: `MESOAMERICAN-OWNER.md` beside this file: ten people a tier old beside new, and one metropolis's roster whole.
+
+### THE DAY NAME'S SHARE (T-5 point 5 (b)), over D 2's sixty births `nfd2-meso-<tier>-<0..9>` made again on the tree
+
+| tier | Nahua-inspired towns | men's cards with a day name | women's cards with a day name | the most in one town (of all its cards) |
+|---|---|---|---|---|
+| city | 9 of 10 | 32 of 248 (13%) | 107 of 249 (43%) | 42% |
+| metropolis | 8 of 10 | 72 of 287 (25%) | 203 of 334 (61%) | 49% |
+
+NO TOWN'S DAY NAMES PASS HALF ITS CARDS; of a metropolis's women, three in five bear one. No whole-name namesake in the sixty (1
+at the base).
+
+### THE MOVED REDS (93 holder files run by name, the base `ff2447b81` beside the tree): 21 red at the base, the base's own; 20 NEW in 11 files
+
+The holders: every test file that names the culture or holds a name of today's Mesoamerican second names, and the name forms'
+own. Each new red read rests on a Mesoamerican-inspired birth's old name. HELD, THE NEXT WORK (one commit a kind), none cured in
+this push:
+
+| file | case(s) | what rests on the old names |
+|---|---|---|
+| `goalNotCrossed` (jsx) | D-3b, three cases | a born Mesoamerican-inspired city's crossed pair is no longer drawn (`.goal` of undefined) |
+| `handlerNotCrossed` (jsx) | AR-28, "Uaxachuitz, the PDF twin" | the fixture town's rows moved with the names |
+| `faceHonorificsHolder` | KT1 KEEP | a KEEP row's printed name no longer born |
+| `personRenameReachesSentences` | K12-S3, V dp-city-78 | a bracketed name's premise not found |
+| `powerRenameTensionKeyed` | (a), C dp-thorp-24 | a power renamed "Kisin Caan", an old name |
+| `tailCrisisBatch3` | "no FALSE words", r2r-thorp-22 | "Akna Balam" no longer born (the KEEP sibling's red, r2r-thorp-1, is the base's) |
+| `journalPrintsTheTabsLeaf` | E5, two r2r-city-16 rows | "Tao Hau", "Muluc Zuyua" no longer born |
+| `bar3People2Rows` | r2r-hamlet-2 | "Zipna Caan" no longer born |
+| `bar3PeopleTies` | r2r-hamlet-14, r2r-hamlet-2, r2r-thorp-0 | "Chan Chan", "Muluc Balam", "Cuauhtli Ahau", "Cosij Chan" no longer born |
+| `personRenameAiCopyBar` | K12-S15, the floor | the bracketed people after the lost card 131, under the floor 150: the namesakes of the culture are gone (K12-S13's pin 190 is red at the base, 132 on the tree) |
+| `personRenameGuardWide` | three cases, C dp-hamlet-118 | "Jade Ahau" no longer born |
+| `personRenameHeldForms` | K12-S7, two cases, C dp-hamlet-118 | "Itzel Hau (the innkeeper)" no longer born |
+
+A STRAY RUN, said plainly: one run of the holders at the tree took the runner with no file named (a list emptied by my own
+script) for about ten minutes before I stopped it; it changed nothing in the tree. Every figure above is from the runs by name.
+
+## SIGNED BY THE SEAT (N-96) (NAME FORMS D 3)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `nameRowsMesoamerican.test.js` | "nothing reads the pools" | "the row alone reads the pools" | the row's second push, as the first push's plan named |
+| `nameMaker.js` | (none) | a lord's "-tzin" walks the high-born's and everyone's as one list | T-2 point 8 (b): "a noble may also draw an everyone's name under the ending"; the cheaper of two honest readings |
+| `nameMaker.js` | (none) | a woman's other three in ten: the rest of everyone's first, then the birth-order names | the measure's MN1 for a woman, "the rarer women's names"; the share bends to supply both ways |
+| `nameMaker.js` | (none) | a name is free where no card bears it whole or as its given name | so "Tochtli" and "Tochtli the Younger" are not two people of one name while a name is free |
+| `nameMaker.js` | (none) | the lords' list used up, the day name; "the Younger" never on a day name | T-2 point 8 (e) read for the lords as for everyone; the mark is a forebear's name's |
+| `nameFormRows.js` | (none) | "the Younger" one in ten of the ruler as well as the lords and the high | the measure's example of the mark is a ruler's |
+| `nameFormRows.js` | (none) | "the Elder" not built | START-D-2 names "the Younger" alone; named, not built |
+| `nameForms.js`, `nameParts.js` | (none) | the day names declared as two lists the reader reads, not 260 given names of two words | one reading in three lines, with no cost on every name read |
+
+## FOR THE ONE WHO MERGES (NAME FORMS D 3's additions)
+
+- THIS LANE'S OWN FILES CHANGED: `tests/generators/people/nameRowsMesoamerican.test.js` (the guarantee; the pools' last case re-aimed).
+- HUNKS IN FILES THE LANES SHARE, BY LINE AT THIS PUSH, each for the chair to read: `src/data/people/nameFormRows.js`: line 24
+  (the import, after the South-Asian one); lines 217 to 259 (the block `MESOAMERICAN_HIGH`, `MESOAMERICAN_ONE`, `MESOAMERICAN`,
+  before "THE ROWS, BY CULTURE"); line 264 (`mesoamerican: MESOAMERICAN` added to `NAME_FORM_ROWS`).
+  `src/generators/people/nameMaker.js`: line 216 (the branch, after the South-Asian line in `makeName`); lines 407 to 468
+  (`mesoamericanBlockOf` and `mesoamericanName`, before `townNamesOf`). `src/data/people/nameForms.js`: lines 16 and 17 (the
+  header's `dayNames`), 23 and 24 (the typedef), 69 to 77 (the block `mesoamerican` before `greek`).
+  `src/data/people/nameParts.js`: lines 10 and 11 (rule 3's words), 45 to 46 and 48 to 49 (the day sets gathered), 59 to 60 (the
+  sets returned), 96 to 97 (the day name read as one given name).
+- PINS MOVED: none. The twenty held reds above rest on this culture's births alone.
+
+## RESUME PLAN (NAME FORMS D 3's, current at this push: a successor on another account starts here alone)
+
+Read COMMON-TWENTIETH, START-NAME-FORMS-D-3 and what it names, this STATE whole, and every entry of the chair's file newer than
+T-6 that names this seat or lane. Scratch is lost: `npm ci`; tests by name through `sh scripts/gate-tail.sh`. THE PROBE OF BIRTHS:
+a scratch vitest config that `mergeConfig`s the tree's `vite.config.js` (vite imported from the tree's `node_modules` by path),
+`test.dir` the probe's folder, `setupFiles: []`; the probe imports the tree (or a base worktree with `node_modules` linked) by a
+root path, calls `loadGenerationLawPayloads()`, births `generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, culture,
+settType }), null, { seed, customContent: {} })` and writes each card's id, name, gender, title and role to a file. A HOLDER RUN
+NAMES ITS FILES: check the list is not empty before the runner starts.
+1. DONE AND PUSHED: unit 1 (the base) and unit 2's wiring (the row, the maker, the reader's day name, the guarantee, the births,
+   the measure, the owner's file).
+2. NEXT: THE TWENTY HELD REDS (the table above), one commit a kind, each file run by name at the tree and at `ff2447b81` first.
+   A name pin of the same card by id where the line is otherwise unchanged (N-96 (a)); a premise re-picked by the file's own
+   rule, or the town as saved before the row, as N-137 point 3 (a) signed `savedBeforeNorseM98` and D 2 built
+   `savedBeforeSouthAsianV99`. `personRenameAiCopyBar`'s floor (150, the round fifty below the count) falls with the count only by
+   the chair's word: it is a guard's floor, held for the chair. A red that rests on anything but a Mesoamerican-inspired born name
+   is a STOP.
+3. THEN THE CLOSE (START-D-3 point 3): STATE whole, `NAME FORMS D 3 BUILT <sha>` or `STOP <where>`.

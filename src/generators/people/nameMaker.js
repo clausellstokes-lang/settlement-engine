@@ -213,6 +213,7 @@ export function makeName(input, rows = NAME_FORM_ROWS) {
   const standing = standingOf(input);
   if (row.pools.roman) return romanName(row, input, standing, tier, rows); // the Latin-inspired row's own forms (NAME FORMS BUILD 10)
   if (row.pools.devi) return plainName(row, input, standing, tier, rows); // the South-Asian-inspired row's own forms (NAME FORMS D 1)
+  if (row.pools.nahua) return mesoamericanName(row, input, standing); // the Mesoamerican-inspired row's own forms (NAME FORMS D 3)
   const female = input.gender === 'female';
   // THE ROW'S OWN GIVEN NAMES (the Norse-inspired): re-picked from the people's pool by the keyed hash, no draw
   const given = row.pools.givens ? pickAt(row.pools.givens[female ? 'female' : 'male'], at('given')) : input.given;
@@ -401,6 +402,68 @@ function plainName(row, input, standing, tier, rows) {
     if (!taken.has(name.toLowerCase())) return { name, form };
   }
   return { name: first || todaysName(input), form };
+}
+
+/**
+ * THE MESOAMERICAN-INSPIRED ROW'S BLOCK (N-19 point 8 (c), T-2 point 8 (a)): ONE BLOCK A TOWN, read from the record's seed by a
+ * keyed hash and nothing stored; one town in five the day-name block (the row's tuning value), four in five the Nahua-inspired.
+ * Where no birth is handed (a handed row's test), the Nahua-inspired.
+ * @param {unknown} birth the record's seed @param {Readonly<Record<string, NameFormRow>>} [rows]
+ * @returns {'day' | 'nahua'}
+ */
+export function mesoamericanBlockOf(birth, rows = NAME_FORM_ROWS) {
+  const salt = birthKey(birth);
+  const share = Number(rows.mesoamerican?.pools.shares?.dayBlock || 0);
+  return salt !== null && mixed(`block|${salt}`) / 4294967296 < share ? 'day' : 'nahua';
+}
+
+/**
+ * THE MESOAMERICAN-INSPIRED ROW'S NAME (NAME FORMS D 3; N-19 point 8 (c), (e) and (i), N-34 point 3 (d), T-2 point 8, T-5 point 5
+ * (a)): ONE NAME and no family name. THE DAY-NAME BLOCK: every person a number word and a day sign in plain English ("Six Deer").
+ * THE NAHUA-INSPIRED BLOCK: a man a name of everyone's pool, about one in twenty below the lords the numbered day name; a woman
+ * one of everyone's, seven in ten of the draw a birth-order name first; the lords and their kin and a quarter of the high a name
+ * of the high-born's or of everyone's with "-tzin" (the chronicles' own form where an entry declares one), never the countryfolk;
+ * "the Younger" on a man, rarely. NO WHOLE NAME TWICE IN A TOWN while a pool or a day name is free: each list is walked whole from
+ * a keyed start, past every name a card of the town bears whole or as its given name; everyone's used up, the next person takes
+ * the numbered day name, a man or a woman; a namesake (the first keyed pick) only when both are used up.
+ * @param {NameFormRow} row @param {NameInput} input @param {string} standing
+ * @returns {{ name: string, form: string }}
+ */
+function mesoamericanName(row, input, standing) {
+  const at = (/** @type {string} */ label) => keyed(input.value, input.id, label);
+  const p = row.pools;
+  const sex = input.gender === 'female' ? 'female' : 'male';
+  const taken = input.takenNames || new Set();
+  const free = (/** @type {string} */ name) => !taken.has(name.toLowerCase()) && !input.takenGivens?.has(name);
+  /** the first free name of a list walked whole from a keyed start, or null @param {ReadonlyArray<string>} list @param {string} label */
+  const walk = (list, label) => {
+    const start = Math.floor(at(label) * list.length) % list.length;
+    for (let k = 0; k < list.length; k += 1) { const name = list[(start + k) % list.length]; if (free(name)) return name; }
+    return null;
+  };
+  const days = p.dayNumbers.flatMap((/** @type {string} */ n) => p.daySigns.map((/** @type {string} */ s) => `${n} ${s}`));
+  const day = () => ({ name: walk(days, 'day') || pickAt(days, at('day')), form: 'day' });
+  if (mesoamericanBlockOf(input.birth, { mesoamerican: row }) === 'day') return day();
+  const mark = sex === 'male' && row.marks.find((m) => m.standings.includes(standing) && at(`mark:${m.mark}`) < m.share);
+  const marked = (/** @type {string} */ name) => (mark ? `${name} ${mark.mark}` : name);
+  const n = p.nahua;
+  const everyone = n.everyone[sex];
+  const weights = row.standings[standing] || row.standings.middling;
+  const lordShare = Number(weights.lord || 0) / Object.values(weights).reduce((a, b) => a + Number(b), 0);
+  if (lordShare > 0 && at('form') < lordShare) {
+    const tzin = (/** @type {string} */ g) => n.tzin.declared[g] || (n.tzin.asStored.includes(g) ? g : `${g.replace(/(tli|tl|li)$/, '')}${n.tzin.ending}`);
+    const name = walk([...new Set([...n.highBorn[sex], ...everyone].map(tzin))], 'lord');
+    return name ? { name: marked(name), form: 'lord' } : day();
+  }
+  if (sex === 'male') {
+    if (at('day-name') < p.shares.dayName) return day();
+    const name = walk(everyone, 'one');
+    return name ? { name: marked(name), form: 'alone' } : day();
+  }
+  const rest = everyone.filter((/** @type {string} */ g) => !n.birthOrder.includes(g));
+  const lists = at('birth-order') < p.shares.birthOrder ? [n.birthOrder, rest] : [rest, n.birthOrder];
+  for (const [i, list] of lists.entries()) { const name = walk(list, `one:${i}`); if (name) return { name, form: 'alone' }; }
+  return day();
 }
 
 /**
