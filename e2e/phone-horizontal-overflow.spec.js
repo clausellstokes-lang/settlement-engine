@@ -552,3 +552,313 @@ test.describe('phone layout — every route reaches its last control at 375px', 
     ).toBe(clean.pageControls + 3);
   });
 });
+
+/**
+ * P41 (site defects E, 2026-12-08): ON A PHONE, A TAP ON THE CHAT'S SEND CONTROL REACHES
+ * THE SEND CONTROL. The Surveyor chat's composer is a sheet on the phone's bottom edge
+ * (src/styles/surveyorChat.css, .sf-door-panel--sheet), and its one send glyph is drawn
+ * only below 640 px. Measured at the base 36da4bddd: the sheet sat at `bottom: 0`, z 60,
+ * UNDER the fixed bottom bar (z 100), so a tap at the glyph's centre met the bar's Gallery
+ * seat on every route. The door renders only for a Surveyor-entitled session, so this case
+ * seeds the suite's mock session (role admin, an elevated role the door admits); the sweep
+ * above runs anonymous and never sees the chat.
+ */
+test.describe('phone layout: the Surveyor chat\'s send control takes its own tap at 390px', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('P41: the element at the send control\'s centre and inset corners is the send control', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p41', email: 'staff-p41@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    await page.getByRole('button', { name: 'Ask the Surveyor', exact: true }).click();
+    const box = page.getByRole('textbox', { name: 'Ask the Surveyor about this page, or tell it what to make' });
+    await expect(box).toBeVisible();
+
+    const read = () => page.evaluate((attr) => {
+      const send = document.querySelector('.sf-door-chat-composer button[aria-label="Send"]');
+      if (!send) return { found: false };
+      const r = send.getBoundingClientRect();
+      const at = (x, y) => {
+        const el = document.elementFromPoint(x, y);
+        if (el && (el === send || send.contains(el))) return 'send';
+        const ctl = el && (el.closest('button, a, [role="button"]') || el);
+        return ctl ? `${ctl.tagName.toLowerCase()} "${(ctl.getAttribute('aria-label') || ctl.textContent || '').trim().slice(0, 30)}"` : 'nothing';
+      };
+      return {
+        found: true,
+        barFound: !!document.querySelector(`[${attr}]`),
+        hits: {
+          centre: at(r.left + r.width / 2, r.top + r.height / 2),
+          topLeft: at(r.left + 2, r.top + 2),
+          topRight: at(r.right - 2, r.top + 2),
+          bottomLeft: at(r.left + 2, r.bottom - 2),
+          bottomRight: at(r.right - 2, r.bottom - 2),
+        },
+      };
+    }, BOTTOM_NAV_ATTR);
+    const OWN = { centre: 'send', topLeft: 'send', topRight: 'send', bottomLeft: 'send', bottomRight: 'send' };
+
+    // At rest (empty; the glyph is drawn, disabled) and with text typed (the tap that sends).
+    const rest = await read();
+    expect(rest.found, 'the phone composer drew no send control').toBe(true);
+    expect(rest.barFound, `the bottom bar carries no ${BOTTOM_NAV_ATTR} hook: nothing here could cover the glyph, so the case means nothing`).toBe(true);
+    expect(rest.hits, 'at rest, another control takes a tap on the send glyph').toEqual(OWN);
+    await box.fill('Who rules here?');
+    const typed = await read();
+    expect(typed.hits, 'with text typed, another control takes a tap on the send glyph').toEqual(OWN);
+  });
+
+  /**
+   * P41b (site defects F, 2026-12-09): WITH THE KEYBOARD UP THE SHEET STANDS ON THE
+   * KEYBOARD'S EDGE, NOT THE BAR'S HEIGHT ABOVE IT. The shell writes the keyboard's lift
+   * as the inline `--sf-door-kbd-inset` on the sheet (SurveyorTextIntentShell.jsx, from
+   * visualViewport) and the sheet rule spends it as padding; P41 stood the sheet's box on
+   * the bar, and the bar lies under a keyboard, so the two added: measured at e96f83bc6,
+   * the grown log's composer row stood 62 px above a simulated keyboard where it stood 17
+   * at P41's parent. A headless browser draws no keyboard, so the lift is set here exactly
+   * as the shell sets it; the keyboard's upper edge is then `innerHeight - lift`.
+   */
+  test('P41b: with a keyboard lift the grown log stands on the keyboard\'s edge (the greater of bar and lift, not their sum)', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p41b', email: 'staff-p41b@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    await page.getByRole('button', { name: 'Ask the Surveyor', exact: true }).click();
+    const box = page.getByRole('textbox', { name: 'Ask the Surveyor about this page, or tell it what to make' });
+    await box.fill('Who rules here?');
+    await page.locator('.sf-door-chat-composer button[aria-label="Send"]').click();
+    await expect(page.locator('.sf-door-panel--chat.sf-door-panel--sheet')).toBeVisible();
+
+    const at = (lift) => page.evaluate(({ lift, attr }) => {
+      const sheet = document.querySelector('.sf-door-panel--chat.sf-door-panel--sheet');
+      sheet.style.setProperty('--sf-door-kbd-inset', `${lift}px`);
+      const foot = sheet.querySelector('.sf-door-chat-composer').getBoundingClientRect().bottom;
+      const bar = document.querySelector(`[${attr}]`);
+      return { foot, barTop: bar ? bar.getBoundingClientRect().top : null, kbdTop: window.innerHeight - lift };
+    }, { lift, attr: BOTTOM_NAV_ATTR });
+
+    const rest = await at(0);
+    expect(rest.barTop, `the bottom bar carries no ${BOTTOM_NAV_ATTR} hook: there is no bar for the lift to add to, so the case means nothing`).not.toBeNull();
+    expect(rest.foot, 'P41: with no keyboard the composer row stands on the bar, never under it').toBeLessThanOrEqual(rest.barTop);
+    const standOff = rest.barTop - rest.foot;
+    const short = await at(30);
+    expect(short.foot, 'a lift shorter than the bar leaves the row on the bar').toBe(rest.foot);
+    for (const lift of [150, 300]) {
+      const kbd = await at(lift);
+      expect(kbd.kbdTop - kbd.foot, `at a ${lift}px keyboard the row stands as far above the keyboard as it stands above the bar with none (${standOff}px); the bar's height must not be added`).toBe(standOff);
+    }
+    await at(0);
+  });
+
+  /**
+   * P43 (site defects G, 2026-12-09): WITH THE KEYBOARD UP, THE FIRST-OPEN ROW STANDS ABOVE
+   * THE KEYBOARD'S EDGE, AS THE GROWN LOG'S DOES. The first-open composer is the same sheet
+   * (`sf-door-composer` with `sf-door-panel--sheet` on a phone), but its own `padding: 8px`
+   * came later than the sheet's lifted padding at equal specificity and won: measured at
+   * d417ad267 its row's foot stood at 790 at every lift, so 96 px under a 150 px keyboard
+   * and 246 px under a 300 px one. The lift is set here exactly as the shell sets it.
+   */
+  test('P43: with a keyboard lift the first-open composer row stands on the keyboard\'s edge (the greater of bar and lift, not their sum)', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p43', email: 'staff-p43@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    await page.getByRole('button', { name: 'Ask the Surveyor', exact: true }).click();
+    const first = page.locator('.sf-door-panel.sf-door-composer.sf-door-panel--sheet');
+    await expect(first, 'the first open on a phone is the composer sheet, before any send').toBeVisible();
+
+    const at = (lift) => page.evaluate(({ lift, attr }) => {
+      const sheet = document.querySelector('.sf-door-panel.sf-door-composer.sf-door-panel--sheet');
+      sheet.style.setProperty('--sf-door-kbd-inset', `${lift}px`);
+      const foot = sheet.querySelector('.sf-door-chat-composer').getBoundingClientRect().bottom;
+      const bar = document.querySelector(`[${attr}]`);
+      return { foot, barTop: bar ? bar.getBoundingClientRect().top : null, kbdTop: window.innerHeight - lift };
+    }, { lift, attr: BOTTOM_NAV_ATTR });
+
+    const rest = await at(0);
+    expect(rest.barTop, `the bottom bar carries no ${BOTTOM_NAV_ATTR} hook: there is no bar for the lift to add to, so the case means nothing`).not.toBeNull();
+    expect(rest.foot, 'P41: with no keyboard the first-open row stands on the bar, never under it').toBeLessThanOrEqual(rest.barTop);
+    const standOff = rest.barTop - rest.foot;
+    const short = await at(30);
+    expect(short.foot, 'a lift shorter than the bar leaves the first-open row on the bar').toBe(rest.foot);
+    for (const lift of [150, 300]) {
+      const kbd = await at(lift);
+      expect(kbd.kbdTop - kbd.foot, `at a ${lift}px keyboard the first-open row stands as far above the keyboard as it stands above the bar with none (${standOff}px), never under it`).toBe(standOff);
+    }
+    await at(0);
+  });
+});
+
+/**
+ * P44 (site defects H, 2026-12-09): ON A PHONE, A CHAT OPENED BY TOUCH CAN BE CLOSED BY
+ * TOUCH. Measured at 45f34448d: the first-open chat (the composer sheet, before any send)
+ * drew one control, Send, and closed by Escape alone (useDialogDismiss listens to keydown,
+ * and no outside press closes it at any width), so on a phone only an attached keyboard
+ * could close it. The grown log's own close, "Close the Surveyor", is drawn there too on a
+ * phone; it runs the same close, which keeps the typed draft, as Escape does at a desk.
+ * Touch taps (hasTouch), the suite's mock session (role admin).
+ */
+test.describe('phone layout: the Surveyor chat closes by touch at 390px', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('P44: the chat opened by touch closes by touch, and the page beneath takes a tap again', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p44', email: 'staff-p44@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    await page.goto('/create');
+    await settle(page, '/create');
+    const tab = page.getByRole('button', { name: 'Ask the Surveyor', exact: true });
+    await tab.tap();
+    const first = page.locator('.sf-door-panel.sf-door-composer.sf-door-panel--sheet');
+    await expect(first, 'the first open on a phone is the composer sheet, before any send').toBeVisible();
+    const box = page.getByRole('textbox', { name: 'Ask the Surveyor about this page, or tell it what to make' });
+    await box.fill('half a thought');
+    const sheet = await first.boundingBox();
+
+    const close = page.getByRole('button', { name: 'Close the Surveyor', exact: true });
+    await expect(close, 'the first-open chat on a phone draws no control that closes it').toBeVisible();
+    const size = await close.boundingBox();
+    expect(Math.min(size.width, size.height), 'the close is under the 44 px touch floor').toBeGreaterThanOrEqual(44);
+    await close.tap();
+    await expect(page.getByRole('dialog', { name: 'The Surveyor' }), 'a tap on the close left the chat open').toHaveCount(0);
+
+    // The page beneath takes a tap again: where the sheet stood is the page's own ground,
+    // and the tab (inert while tucked) opens the chat again, the typed draft kept.
+    const beneath = await page.evaluate(({ x, y }) => {
+      const el = document.elementFromPoint(x, y);
+      return !!el && !el.closest('[role="dialog"], .sf-door-chat-card');
+    }, { x: sheet.x + sheet.width / 2, y: sheet.y + sheet.height / 2 });
+    expect(beneath, 'where the sheet stood, the door still takes the tap').toBe(true);
+    await tab.tap();
+    await expect(first, 'the tab, tapped after the close, did not open the chat again').toBeVisible();
+    await expect(box, 'the close lost the typed draft (a desk\'s Escape keeps it)').toHaveValue('half a thought');
+  });
+});
+
+/**
+ * P42 (site defects H, 2026-12-09): ON A PHONE THE SURVEYOR'S TAB SHOWS WHAT IT IS. Its
+ * only child is its label, "Ask the Surveyor", a flag shown on hover or keyboard focus (the
+ * C13 ruling, for the desk); a phone has no hover, so measured at 45f34448d the tab was an
+ * empty pale box at every route, its words never shown, and at rest it lay over the corners
+ * of two cards of /about/guide at 390x844. On a phone (useIsMobile, below 640 px) the label
+ * now sits inside the tab, the tab rests where it covers no page control at rest, and while
+ * the first-open chat tucks it (inert, a tap passes through) it is not drawn.
+ */
+test.describe('phone layout: the Surveyor tab shows its own words at 390px', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('P42: at rest the tab shows its label inside itself, tucked it is not drawn, and it covers no card of the guide', async ({ page }) => {
+    await page.addInitScript(() => {
+      try {
+        localStorage.setItem('settlement_mock_auth', JSON.stringify({
+          user: { id: 'mock-staff-p42', email: 'staff-p42@example.test', user_metadata: {} },
+          session: { access_token: 'mock-token' },
+          tier: 'premium',
+          role: 'admin',
+          displayName: 'Staff',
+          isFounder: false,
+          needsVerification: false,
+          emailNotifications: true,
+        }));
+      } catch { /* private mode */ }
+    });
+    const readTab = () => page.evaluate(() => {
+      const tab = document.querySelector('button.sf-door-tab');
+      if (!tab) return null;
+      const label = tab.querySelector('.sf-door-label');
+      const t = tab.getBoundingClientRect();
+      const l = label.getBoundingClientRect();
+      const at = document.elementFromPoint(t.left + t.width / 2, t.top + t.height / 2);
+      return {
+        drawn: getComputedStyle(tab).visibility !== 'hidden' && getComputedStyle(tab).opacity !== '0',
+        labelOpacity: getComputedStyle(label).opacity,
+        labelInside: l.left >= t.left && l.right <= t.right && l.top >= t.top && l.bottom <= t.bottom && l.width > 0,
+        height: t.height,
+        centreIsTab: !!at && (at === tab || tab.contains(at)),
+      };
+    });
+
+    await page.goto('/create');
+    await settle(page, '/create');
+    const rest = await readTab();
+    expect(rest, 'the door drew no tab for an admitted session').not.toBeNull();
+    expect(rest.labelOpacity, 'at rest on a phone the tab\'s label is not shown: an empty box').toBe('1');
+    expect(rest.labelInside, 'the label spills out of the tab\'s own box').toBe(true);
+    expect(rest.height, 'the tab is under the 44 px touch floor').toBeGreaterThanOrEqual(44);
+    expect(rest.centreIsTab, 'at rest a tap at the tab\'s centre does not reach the tab').toBe(true);
+
+    await page.getByRole('button', { name: 'Ask the Surveyor', exact: true }).tap();
+    await expect(page.locator('.sf-door-panel.sf-door-composer.sf-door-panel--sheet')).toBeVisible();
+    const tucked = await readTab();
+    expect(tucked.drawn, 'tucked under the first-open chat the tab takes no tap, so it must not be drawn').toBe(false);
+    expect(tucked.centreIsTab, 'tucked, a tap at the tab\'s place reaches a dead box').toBe(false);
+
+    // The guide's cards measured under the tab at rest: each card's four inset corners are its own.
+    await page.goto('/about/guide');
+    await settle(page, '/about/guide');
+    const cards = await page.evaluate(() => {
+      const out = {};
+      for (const a of document.querySelectorAll('a')) {
+        const name = (a.textContent || '').trim();
+        const key = ['Quick start', 'Power user'].find((k) => name.startsWith(k));
+        if (!key || out[key]) continue;
+        const r = a.getBoundingClientRect();
+        const own = (x, y) => { const el = document.elementFromPoint(x, y); return !!el && (el === a || a.contains(el)); };
+        out[key] = [own(r.left + 2, r.top + 2), own(r.right - 2, r.top + 2), own(r.left + 2, r.bottom - 2), own(r.right - 2, r.bottom - 2)];
+      }
+      return out;
+    });
+    expect(Object.keys(cards).sort(), 'the guide no longer draws the two cards the tab lay over').toEqual(['Power user', 'Quick start']);
+    for (const [key, corners] of Object.entries(cards)) {
+      expect(corners, `a corner of the guide's "${key}" card is under the tab`).toEqual([true, true, true, true]);
+    }
+  });
+});
