@@ -893,7 +893,7 @@ point 1, N-115 point 10, N-116 point 3, N-117.
   the chair's word, the test is not. Not mine to sign under N-96 (a) (a row this seat did not build moved it). WHAT COULD
   STAND: the pin re-aimed at the line as `1db60411f` wrote it, the assertion's sense kept. The chair's to rule.
 
-## UNIT 3, THE READERS OF A NAME THE JOIN BROUGHT, MEASURED (by message, a STOP; 07:15 UTC)
+## UNIT 3, THE READERS OF A NAME THE JOIN BROUGHT, MEASURED (by message, a STOP; 07:13 UTC)
 
 Read by search over the join's changed sources (every reader that cuts a name into words, every slot a person's name
 fills) and by execution over 60 Germanic-inspired births (`nf6-germanic-<size>-<i>`, ten a tier), the join's tip
