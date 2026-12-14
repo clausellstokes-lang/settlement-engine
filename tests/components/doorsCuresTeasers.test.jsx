@@ -5,8 +5,8 @@
  *
  * Guaranteed: WHILE THE REALM IS CLOSED, THE RUMORS TEASER AND THE WAR TEASER EACH SAY "UNDER
  * DEVELOPMENT" ONCE, BY THE MARK, AND NEITHER SAYS "AVAILABLE AT LAUNCH". The mark ends the
- * teaser's paragraph, in the line, after its last sentence (on the owner's view of Rumors,
- * after the sentence on what the DM knows); the pill is not drawn, and the paragraph keeps no
+ * teaser's paragraph, in the line, after its last sentence (on every view of Rumors the mark
+ * stands alone: N-110 point 5 (b)); the pill is not drawn, and the paragraph keeps no
  * gap for it. With the Realm opened by the one helper (tests/helpers/openDoors.js): today's
  * teaser, the pill and all, and no mark.
  */
@@ -25,8 +25,6 @@ import RumorsTab from '../../src/components/new/tabs/RumorsTab.jsx';
 import WarTab from '../../src/components/new/tabs/WarTab.jsx';
 
 const TOWN = { id: 'quiet', name: 'Stillwater' };
-const RUMOR = 'What Stillwater has heard from the rest of the realm, true or not, as the news reaches it.';
-const DM = 'Beside each telling, what the DM knows to be true.';
 const WAR = "From here you raise Stillwater's troops, send them out, call them home, and read what they report back.";
 const PILL = 'Available at launch';
 const MARK = 'Under development';
@@ -42,9 +40,10 @@ function teaser(testId) {
 }
 
 const FACES = [
-  { name: 'Rumors, the owner view', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" />, words: RUMOR + ' ' + DM, last: DM },
-  { name: 'Rumors, the player view', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" playerView />, words: RUMOR, last: RUMOR },
-  { name: 'Rumors, a public dossier', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" publicDossier />, words: RUMOR, last: RUMOR },
+  // N-110 point 5 (b): the Rumors tab's sentence about the realm's news goes on every face and the mark stands alone
+  { name: 'Rumors, the owner view', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" />, words: '', last: '' },
+  { name: 'Rumors, the player view', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" playerView />, words: '', last: '' },
+  { name: 'Rumors, a public dossier', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" publicDossier />, words: '', last: '' },
   { name: 'War, the owner view', id: 'war-teaser', el: () => <WarTab settlement={TOWN} saveId="quiet" />, words: WAR, last: WAR },
   { name: 'War, the player view', id: 'war-teaser', el: () => <WarTab settlement={TOWN} saveId="quiet" playerView />, words: WAR, last: WAR },
 ];

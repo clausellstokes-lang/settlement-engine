@@ -149,6 +149,8 @@ const RULED = Object.freeze({
     'card — a ConflictCard: parties, issue, stakes and hooks under one head.',
   'src/components/new/tabs/RumorsTab.jsx :: rumors':
     'card — a RumorCard carries the rumour, its provenance chain and its truth state.',
+  'src/components/new/tabs/RumorsTab.jsx :: words':
+    'card — a TownRumorCard carries one of the town\'s own rumors, where it is heard and the maker\'s fold.',
   'src/components/new/tabs/TraditionsTab.jsx :: traditions':
     'card — a TraditionRow: the motif, the window it is kept in, its owner and its last outcome.',
   'src/components/new/tabs/UnaffiliatesSection.jsx :: rows.roaming':
