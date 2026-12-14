@@ -6,8 +6,6 @@ import { MapPin, Coins, Building2, Shield, Swords, Users, History, Package, Circ
 import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 import { isConfigured } from '../lib/supabase.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
-import LifecycleSpine from './primitives/LifecycleSpine.jsx';
-import Button from './primitives/Button.jsx';
 import MobileTabStrip from './primitives/MobileTabStrip.jsx';
 import { LAUNCH_TONE } from '../domain/dossier/launchTeasers.js';
 import useLaunchTones from './dossier/useLaunchTones.js';
@@ -55,7 +53,7 @@ const DossierSearchResults = lazy(() => import('./dossier/DossierSearchResults.j
 // edit through the pending-edits drawer (E-2). The editable name now
 // lives inside DossierHeaderRow, which imports EditableInline directly.
 import DossierNarrativeButtons from './dossier/DossierNarrativeButtons.jsx';
-import DossierHeaderRow from './dossier/DossierHeaderRow.jsx';
+import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; // THE FRAME'S SWITCH (LOOK FRAME 8)
 import DossierNarrativeBanner from './dossier/DossierNarrativeBanner.jsx';
 import DossierTabStrip from './dossier/DossierTabStrip.jsx';
 import DossierGroupTabStrip from './dossier/DossierGroupTabStrip.jsx';
@@ -217,7 +215,7 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
   return feed;
 }
 
-export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false }) {
+export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null }) {
   const storeSettlement = useStore(s => s.settlement);
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
@@ -839,39 +837,13 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           dossier card itself is the default landing surface and the simulation
           detail is one tap away rather than always-on chrome above the fold. */}
       <div style={{ background: swatch['#FFFBF5'], border: '1px solid #c8b89a', overflow: 'hidden' }}>
-        {/* Header — suppressed via hideHeader in the embedded generate-flow view,
-            where the wizard's own sticky toolbar already shows name/tier/pop, so
-            the two dark identity bars collapse into one. */}
+        {/* THE FRAME'S SWITCH (LOOK FRAME 8, 2026-12-14): the dossier's bar (organic/DossierBar.jsx) stands where the identity
+            header and the lifecycle band stood, handed what they were; the hideHeader host (the wizard's draft) mounts none. */}
         {hideHeader ? null : (
-          <DossierHeaderRow
-            readOnly={readOnly}
-            queueEdit={queueEdit}
-            settlement={settlement}
-            saveId={saveId}
-            stressObj={stressObj}
-            narrativeButtons={(!flag('narrativeLayerStrip') || readOnly) && renderNarrativeButtons()}
-            // The owner's saved dossier (readOnly + saveId) opts into inline
-            // settlement rename; the public gallery view (readOnly, no saveId)
-            // never does. The callback threads from SettlementDetail, which owns
-            // the persist (renameSettlement) + the detail-view sync.
-            allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'}
-            onRenameSettlement={onRenameSettlement}
-          />
-        )}
-        {/* Lifecycle secondary bar — a thin parchment band under the identity
-            header: a Library back-link plus the lifecycle breadcrumb showing how
-            far this dossier has travelled (draft → shared). The spine is
-            read-only (no onStep): the in-card steps don't map cleanly across the
-            Realm/Gallery routes, so only the explicit Library link navigates. It
-            shares one continuous parchment field with the action band below (no
-            bottom divider). Gated to owner surfaces where the header renders; the
-            extra !publicDossier keeps it off an anonymous gallery visitor's view —
-            they have no Library to return to and no saveId (a false 'Draft'). */}
-        {!playerView && !hideHeader && !publicDossier && (
-          <div style={{ padding: `${SP.sm}px ${SP.lg}px 0`, background: swatch['#FAF8F4'], display: 'flex', alignItems: 'center', gap: SP.md, overflowX: 'auto' }}>
-            <Button variant="ghost" size="sm" onClick={() => navigate('settlements')} style={{ flexShrink: 0, padding: 0, color: swatch.inkMag3, whiteSpace: 'nowrap' }}>{'‹ Library'}</Button>
-            <LifecycleSpine stage={lifecycleStage} />
-          </div>
+          <DossierBar settlement={settlement} stressObj={stressObj} readOnly={readOnly} queueEdit={queueEdit} saveId={saveId}
+            allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement}
+            playerView={playerView} stage={lifecycleStage} onBack={() => navigate('settlements')} narrativeEnabled={narrativeEnabled}
+            aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} />
         )}
         {/* §807(b) — a shared world shows its machinery proudly: the read-only
             public dossier keeps the "How this was simulated" drawer trigger.
@@ -975,7 +947,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
             onDismissRegenDelta={clearLastRegenerationDelta}
           />}
           {/* Regenerate overlay — floats progress above the dimmed existing content */}
-          {aiRegenerating && (
+          {(aiRegenerating || (aiLoading && !playerView && !publicDossier)) && ( /* the overlay also takes a first narration (LOOK FRAME 8) */
             <div
               style={{
                 position: 'absolute', top: 10, left: '50%', transform: 'translateX(-50%)',
@@ -989,6 +961,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               {displayProgress || 'Regenerating\u2026'}
             </div>
           )}
+          {/* THE RAIL (organic/DossierRail.jsx) round the tab's page: its sections and, on the owner's page, the actions. */}
+          <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} aiLoading={aiLoading}
+            aiRegenerating={aiRegenerating} displayProgress={displayProgress} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost}>
           <Suspense
             fallback={
               // Lightweight skeleton matching a tab's rough shape (a heading bar
@@ -1031,6 +1006,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               </div>
             </FeatureErrorBoundary>
           </Suspense>
+          </DossierRail>
           {/* The dossier foot's house seal + counterseal (HouseColophon) was
               removed from the dossier surface per owner order (2026-07-21): the
               identity mark and its motto caption no longer close the on-screen

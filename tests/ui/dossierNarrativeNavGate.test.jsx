@@ -33,9 +33,10 @@ vi.mock('../../src/lib/analytics.js', () => ({
   EVENTS: new Proxy({}, { get: (_t, k) => String(k) }),
 }));
 
-// Flags off → narrative buttons render in the action band (legacy chrome path).
+// THE FRAME'S SWITCH (LOOK FRAME 8, 2026-12-14): the paid narrative verb no longer stands in the bar; it stands in the
+// action band, whose pitch shows under the narrativeLayerStrip flag. Every other flag off.
 vi.mock('../../src/lib/flags.js', () => ({
-  flag: vi.fn(() => false),
+  flag: vi.fn((k) => k === 'narrativeLayerStrip'),
 }));
 
 const SAVE_ID = 'save-1';

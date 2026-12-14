@@ -5,7 +5,7 @@
  * on the pattern's module (tests/ui/lookPatternGuard.js) with the ten conditions of E-34. The part
  * (src/components/organic/DossierBar.jsx, its sheet dossierBar.css) is the dossier's dark bar as the look rules it (E-40
  * point 3, E-54 point 4), built for what a VISITOR'S FACE is handed; the owner's face joins it later (unit C2). It is
- * MOUNTED BY NOTHING. It is read against the live bar (src/components/dossier/DossierHeaderRow.jsx), mounted here with
+ * MOUNTED BY THE PAGE ALONE since the frame's switch (LOOK FRAME 8). It is read against the retired bar (src/components/dossier/DossierHeaderRow.jsx), mounted here with
  * exactly the props OutputContainer hands it on a visitor's face (OutputContainer.jsx:283, 287, 449, 768, 846-859).
  *
  * THE TEN CONDITIONS, and where each is held:
@@ -110,8 +110,9 @@ function LiveBar({ settlement }) {
 // ── THE LIVE HEAD ON THE OWNER'S SAVED FACE, as SettlementDossierHero mounts OutputContainer ────────────────────────
 const OC = read('src/components/OutputContainer.jsx');
 const NB = read('src/components/dossier/DossierNarrativeButtons.jsx');
-/** The live band's way back, its words read from the host's own source (OutputContainer.jsx, the lifecycle band). */
-const WAY_BACK = (OC.match(/onClick=\{\(\) => navigate\('settlements'\)\}[^>]*>\{'([^']+)'\}<\/Button>/) || [])[1];
+/** The way back's words. THE FRAME'S SWITCH (LOOK FRAME 8, 2026-12-14) retired the host's lifecycle band: the words are read from
+ * the part's own way back, and pinned to the band's words by arm (2). */
+const WAY_BACK = (SOURCE.match(/<Verb onAction=\{\(\) => onBack\?\.\(\)\}>\{'([^']+)'\}<\/Verb>/) || [])[1];
 /** The live toggle's two words (DossierNarrativeButtons.jsx), the one flipping button the choice replaces. */
 const TOGGLE_WORDS = (NB.match(/>\s*\{inNarrativeView \? '([^']+)' : '([^']+)'\}\s*<\/Button>/) || []).slice(1);
 const CHOICE_WORDS = ['narrated', 'raw'].map((v) => t(`state.badges.${v}`)); // the chip's own words (E-58 point 4 (c))
@@ -359,7 +360,10 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
     expect(commit(code), 'the commit, as the live row commits').toBe(commit(live));
     const PUBLIC = 'const publicDossier = readOnly && !saveId;';
     expect(OC).toContain(PUBLIC);
-    expect(OC).toContain('{!playerView && !hideHeader && !publicDossier && (');
+    // THE FRAME'S SWITCH (LOOK FRAME 8): the band's gate `!playerView && !hideHeader && !publicDossier` is now the host's mount
+    // (the hideHeader host mounts no bar) and the part's own expression below, the host handing it the face and the way back
+    expect(OC).toContain('{hideHeader ? null : (');
+    expect(OC).toMatch(/<DossierBar [\s\S]*?playerView=\{playerView\}[\s\S]*?onBack=\{\(\) => navigate\('settlements'\)\}[\s\S]*?\/>/);
     expect(code).toContain(PUBLIC);
     expect(code, 'the way back and the steps, by the band\'s gate (hideHeader is the host\'s: it mounts no bar)').toContain('const band = !playerView && !publicDossier;');
     for (const s of ['if (!narrativeEnabled) return null;', 'if (!aiSettlement && !aiLoading) {', 'if (aiLoading && !aiRegenerating) {', 'const regenerating = aiLoading && aiRegenerating;', 'disabled={regenerating}']) expect(NB).toContain(s);
@@ -605,7 +609,7 @@ describe('THE BAR, LIVE: (4) THE CORPUS, sixty births, every visitor\'s state an
   }, 900000 * CORPUS_SIZES.length);
 });
 
-describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
+describe('THE BAR, LIVE: its sheet, and MOUNTED BY THE PAGE ALONE', () => {
   test('its sheet: every selector under .lk-db; no colour but the bar\'s four, declared once with the samples\' own values', () => {
     expect(rules.length).toBeGreaterThan(0);
     const selectors = [...rules.matchAll(/(^|\})\s*([^{}@]+?)\s*\{/g)].map((m) => m[2].trim()).filter((s) => !/^(from|to|\d)/.test(s));
@@ -624,13 +628,13 @@ describe('THE BAR, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     // anchored: the four tones asserted above prove rules is the bar's sheet
     expect(rules).not.toMatch(/lk-rail|lk-bar\b|lk-f3|lk-sl/);
   });
-  test('MOUNTED BY NOTHING: no file of the app imports the part or its sheet, and the part imports no sample', () => {
+  test('MOUNTED BY THE PAGE ALONE (THE FRAME\'S SWITCH, LOOK FRAME 8): OutputContainer is the one file of the app that imports the part or its sheet, and the part imports no sample', () => {
     // the samples are not the app (nothing of the app imports them: tests/design/organicFixtureLeak.test.js); they mount the
     // part for condition (9), the arm below
     const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? (f === 'samples' ? [] : walk(p)) : [p]; });
     const users = walk(resolve(ROOT, 'src')).filter((p) => /\.(jsx?|mjs|tsx?)$/.test(p) && !p.endsWith(join('organic', 'DossierBar.jsx')))
       .filter((p) => /DossierBar(\.jsx)?['"]|dossierBar\.css/.test(readFileSync(p, 'utf-8')));
-    expect(users).toEqual([]);
+    expect(users).toEqual([resolve(ROOT, 'src/components/OutputContainer.jsx')]);
     expect(SOURCE.length).toBeGreaterThan(0);
     // anchored: the line above proves SOURCE, of which code is the stripped text, is built
     expect(code).not.toMatch(/samples\/|LookRail|lk-rail/);

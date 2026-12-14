@@ -6,7 +6,7 @@
  * (src/components/organic/DossierRail.jsx, its sheet dossierRail.css) is the rail as the look rules it: the head line (a native
  * disclosure, "Jump to" or "Actions", and "Hide"); the section list (organic/SectionList.jsx) moved into it as it is; one hairline;
  * the actions, one line each and no box, by the kit's verb; the pin, the rail's; the phone's docked row with "Jump to" and one
- * control "Actions"; a rail that stands for the actions where a tab has fewer than four heads. MOUNTED BY NOTHING.
+ * control "Actions"; a rail that stands for the actions where a tab has fewer than four heads. MOUNTED BY THE PAGE ALONE (LOOK FRAME 8).
  * THE ACTIONS ARE THE LIVE RUNGS: word for word, hint for hint, in the live order, each acting, the disabled and the launch states
  * as live, by the live `computeItems` (src/components/settlement/NextActionRail.jsx) over the same props and the same store
  * reads, and never by a list of the rail's own; every action drawn (nothing folds after five, E-81 point 4 (iv)). ON A
@@ -282,7 +282,7 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
   }, 120000);
 });
 
-describe('THE RAIL, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
+describe('THE RAIL, LIVE: its sheet, and MOUNTED BY THE PAGE ALONE', () => {
   test('THE RAIL ASKS ITS OWN CONTAINER, NEVER THE WINDOW; it holds the pin; no box, no colour of its own', () => {
     expect(rules.length).toBeGreaterThan(0);
     expect(rules).toMatch(/container: lkdr \/ inline-size;/);
@@ -293,10 +293,10 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY NOTHING', () => {
     // anchored: the line above proves rules holds the rail's pin
     expect(rules).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|box-shadow|border-radius: (?!0)|url\(/i);
   });
-  test('MOUNTED BY NOTHING: no file of the app imports the part or its sheet; the list is imported by the rail alone', () => {
+  test('MOUNTED BY THE PAGE ALONE (THE FRAME\'S SWITCH, LOOK FRAME 8): OutputContainer is the one file of the app that imports the part or its sheet; the list is imported by the rail alone', () => {
     const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? (f === 'samples' ? [] : walk(p)) : [p]; });
     const files = walk(resolve(ROOT, 'src')).filter((p) => /\.(jsx?|mjs|tsx?)$/.test(p));
-    expect(files.filter((p) => !p.endsWith(join('organic', 'DossierRail.jsx')) && /DossierRail(\.jsx)?['"]|dossierRail\.css/.test(readFileSync(p, 'utf-8')))).toEqual([]);
+    expect(files.filter((p) => !p.endsWith(join('organic', 'DossierRail.jsx')) && /DossierRail(\.jsx)?['"]|dossierRail\.css/.test(readFileSync(p, 'utf-8')))).toEqual([resolve(ROOT, 'src/components/OutputContainer.jsx')]);
     expect(SOURCE.length, 'the part is built').toBeGreaterThan(0);
     // anchored: the line above proves SOURCE, of which code is the stripped text, is built
     expect(code).not.toMatch(/samples\/|LookRail|lk-rail/);

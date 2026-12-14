@@ -73,9 +73,57 @@ Brotli 854,393 to 854,295. Every asset `index.html` names: 13 files, raw 3,702,8
 (`OutputContainer-*.js` 73,725 to 87,425 bytes raw, 24,351 to 29,574 gzip; a new sheet beside it, 28,941 raw, 5,760 gzip). NO
 FIRST-PAINT CEILING RISES; no kept stop stands in the measure.
 
-## RESUME PLAN (written at the measure's push; replaced at each unit)
+## UNIT 2, THE MOUNT, RED FIRST (CONFIRMED, 04:05 to 04:57 UTC)
+THE GUARD, ALONE AND RED (58b9ae07ea): `tests/ui/dossierFrameSwitch.test.jsx`, the whole page with the real store and a configured
+build: (i) THE MAKER'S PAGE (SettlementDossierHero as the Library mounts it) mounts one bar and one rail frame round the tab's
+panel, its actions in the rail, every aside of the page the rail's, the way back in the bar; (ii) THE PLAYER VIEW and (iii) A SHARED
+PAGE (PublicDossierView, `shareDm` false and true) mount one bar and one rail frame round the panel, and hold none of the owner's
+verbs (every verb the parts draw on the owner's page read off it; on the visitor's no verb list, no row's menu, no steps, no rename,
+and none of those words among its verbs and buttons); (iv) THE OVERLAY'S ONE CONDITION: a first narration on the maker's page
+stands over the tab's content with the store's progress words, outside the panel; (v), (vi) a reader's page (each face) draws no
+overlay from the store's narration. RED AT d8839e87df, in a clean worktree: 4 of 6, (i) to (iv), each by its own assertion (no bar;
+no overlay); (v), (vi) green, the guard of the condition's reader half.
+THE MOUNT (this commit): `src/components/OutputContainer.jsx`: the bar where the header row and the lifecycle band stood, handed
+the row's and the band's props (the hideHeader host mounts none); the rail round the tab's Suspense, named by the tab's label,
+handed the hero's `rail` (save, handlers, clock, `canEdit`, gallery state, edit mode) and the narration's state and edit mode's
+cost; the overlay's one condition; a new prop `rail` (null on every host but the hero). `src/components/settlementDetail/
+SettlementDossierHero.jsx`: the panel's aside and the two-column layout out; the rail's props handed; edit mode keeps its centred
+column. GREEN: 6 of 6.
+PLANTS, each restored and its file's sha256 read equal: P1 the bar's owner gate opened to every face (`const band = true;` in
+`DossierBar.jsx`): red (ii), (iii). P2 the overlay's reader gate dropped (`(aiRegenerating || aiLoading)`): red (v), (vi). P3 a
+second product file importing both parts (`PublicDossierView.jsx`): red both re-aimed mount arms.
+THE RE-AIMS (each the mount makes false; old beside new under FOR THE ONE SIGNING): the two mount arms; the bar guard's band reads;
+the narrative navigation gate; one numerics row. A first draft that added a fallback word to the overlay ("Weaving…" for a first
+narration with no progress words) was taken out: the store's progress words run from the start, the line stands as the base holds
+it, and its row is re-addressed only.
+GATES (CONFIRMED, by name): `dossierBarLive`, `dossierRailLive`, `sectionListLive`, `dossierNarrativeNavGate`, `dossierFrameSwitch`,
+`organicFixtureLeak`, `organicSamples` 76 of 76; `proseNumerics` the base's three reds and no other (its diff equal to the base's,
+line for line); the 132 files and the guard: the base's 26 reds and the 9 above, which the re-aims cure (run again whole at the
+close); the 30 security holders 341 of 342 (the base's one); eslint clean on every changed file; the build exit 0.
+
+## FOR THE ONE SIGNING (old beside new; each moved by the mount itself, none taken further)
+| File | Old | New | Why |
+|---|---|---|---|
+| `tests/ui/dossierBarLive.test.jsx`, the mount arm | MOUNTED BY NOTHING: no file of the app imports the part or its sheet | MOUNTED BY THE PAGE ALONE: OutputContainer.jsx is the one file that does | the page mounts the bar; any other importer still reds it (P3) |
+| `tests/ui/dossierRailLive.test.jsx`, the mount arm | the same, for the rail | the same, for the rail; the list still imported by the rail alone | the page mounts the rail (P3) |
+| `tests/ui/dossierBarLive.test.jsx` arm (2) | the host's source holds `{!playerView && !hideHeader && !publicDossier && (` | the host's source holds `{hideHeader ? null : (` and mounts the bar handed `playerView` and `onBack={() => navigate('settlements')}`; the part's own `band` expression unchanged and still pinned | the band is retired; its gate is now the host's mount and the part's expression |
+| `tests/ui/dossierBarLive.test.jsx`, `WAY_BACK` | the words read from the band's button in the host's source | the words read from the part's own way back; still pinned to "‹ Library" by arm (2) | the band is retired; arms (3), (4), (5) read the words through it |
+| `tests/ui/dossierNarrativeNavGate.test.jsx`, its flag stub | every flag off: the paid verb in the header row | `narrativeLayerStrip` on, every other off: the paid verb in the action band; the assertion unchanged | the bar carries no paid verb; the face it pressed (not read-only, with a header) is mounted by no host |
+| `tests/lint/.prose-numerics-baseline.json`, the OutputContainer row | line 989 | line 961 | its line unchanged, moved up by the mount (signed by the seat, N-96 (a)) |
+No pin, floor, golden, census figure or stored picture else moves. The stored pictures of the sample pages do not move (the parts
+did not change a byte).
+
+## SIGNED BY THE SEAT (N-96)
+| File | Old | New | Cause |
+|---|---|---|---|
+| `tests/lint/.prose-numerics-baseline.json` | OutputContainer.jsx line 989 | line 961 | the line unchanged, moved by the mount |
+| (a choice of reading, N-96 (b)) | edit mode's paid verbs: the hero's handlers or the dossier's own `runNarrativeLayer` | the hero's handlers, as the read mode's rungs | one path; the cheaper reading |
+| (a choice of reading, N-96 (b)) | the overlay's dimming of the content | left on the regeneration alone; the overlay box alone takes a first narration | the condition the start file names is the overlay's |
+
+## RESUME PLAN (written at unit 2's push; replaced at each unit)
 1. Read COMMON-NINETEENTH.md, the start file, this file, and every entry of the chair's handoff newer than N-112 that names this seat.
-2. UNIT 2, THE MOUNT: the guard `tests/ui/dossierFrameSwitch.test.jsx` (red at the base, 4 of 6), then the mount in
-   `OutputContainer.jsx` and `SettlementDossierHero.jsx`, the re-aims of the table above, two plants (the bar's owner gate opened to
-   visitors; the overlay's reader gate dropped) and one for the re-aimed mount arms (a second importer).
-3. UNIT 3, THE PICTURES; 4. THE CLOSE, as the start file words them.
+2. UNIT 3, THE PICTURES: a scratch harness (never committed) served by each tree's own Vite: the real hero and the real visitor's
+   view mounted with the real store over a generated village and city, in the page's width (1200); OLD at d8839e87df, NEW at this
+   lane's tip; 1440 and 390; the maker's page (a saved draft, a narrated one), the player view, a shared page; the rail shut by the
+   device's key. One file a pair under `docs/chair/2026-12-13/nineteenth/switch-frame/pictures/`, OLD-NEW.md beside them.
+3. THE CLOSE, as the start file words it.
