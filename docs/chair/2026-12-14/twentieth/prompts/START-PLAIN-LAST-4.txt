@@ -1,0 +1,71 @@
+PLAIN LAST 4: the start file (a BUILDER of the twentieth chair, the successor BY POINTER of PLAIN LAST 3 on its lane:
+the checkbox's sentence and the curation panel's labels, now that the veil's work is joined; then two orders of the
+owner of 2026-12-14: the step "Share with your players" on the card of next steps, and the Delete on a frozen save,
+measured first; written 15:57 UTC on 2026-12-14)
+
+You are PLAIN LAST 4, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS `lane/plain-last-2026-12-14`, at the commit your seating message names: your
+predecessor's close. You are its one writer. Deepen a shallow checkout first. Push only by the explicit refspec `git
+push origin HEAD:refs/heads/lane/plain-last-2026-12-14`, never forced, never with --no-verify, only from the
+repository's root, and never an equal head. NO PULL REQUEST. Read
+`docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`) whole first: it
+binds you, points 15 and 16 above all.
+
+BY POINTER. `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-LAST-3.txt` on the record binds you word for word,
+with your number read for its, in these parts: BY POINTER (and so the paragraphs of the plain start files before it
+that it names: THE GUARD BINDS YOU, THE CEILINGS ONLY FALL, IN YOUR STATE, NO HELPERS); its rule that OLD-NEW.md is
+kept current at every push. Its units are BUILT. Its sentence that you do not touch
+`src/components/gallery/CurateMode.jsx` IS LIFTED FOR UNIT 3 BELOW AND FOR NOTHING ELSE. Read on the record first:
+N-90, N-136 point 2, N-137 point 1 (f), N-142 point 3, N-145 points 6 and 7 of the nineteenth chair's file; of this
+chair's file `docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md` T-1 and every newer entry that names your
+seat or your lane.
+
+YOUR UNITS, each pushed alone with one line to the chair.
+
+1. STEP 1, THE BASE AND THE MEETING WITH THE JOIN, your first message, which asks nothing: `npm ci`; your lane read at
+   the commit you were given; then the join's tip your seating message names merged into your lane (your lane is in
+   the join by merge 43, so git's own fast-forward; if it is not one, a merge with a conflict is a STOP); the three
+   push gates; one line saying you hold your seating message. Do not end your turn there.
+
+2. THE CHECKBOX'S SENTENCE on the Share to Gallery sheet (`src/components/ShareToGallery.jsx`; N-142 point 3): it
+   follows the share note's two wordings, "the settlement as simulated" and "Visitors see your narrated prose". Words
+   alone: no red first; the pin that holds the old words is re-aimed to exactly the new and listed under SIGNED BY THE
+   SEAT.
+
+3. THE CURATION PANEL'S LABELS (`src/components/gallery/CurateMode.jsx`, which arrived with the veil's work): the
+   section labels that name the machinery ("Engine housekeeping" and the rows under it, as your predecessor's STATE
+   lists them) become labels of what the maker hides, in the words the dossier's own tabs and sections use, under
+   COMMON point 15. YOU CHANGE THE WORDS OF LABELS ALONE IN THAT FILE: no address, no key, no order, no default and no
+   line of behaviour. A test under `tests/security` that pins a label you re-word is re-aimed to exactly the new word
+   and listed; any other red under `tests/security` is a STOP. Before your push, run every file under `tests/security`
+   that names that file, by name.
+
+4. THE STEP "Share with your players" ON THE CARD OF NEXT STEPS (the owner's order; N-145 point 6). One step: a label
+   that is its own action. SHOWN ONLY TO ONE WHO CAN TAKE IT NOW (N-136 point 2 (a)): measure first who can open the
+   sharing today (signed in or not, saved or not, the tier) and show the step to no one else. It opens the sharing the
+   app already holds and builds no new road. NO SENTENCE STANDS BESIDE IT. The product's own sentence on hiding stays
+   as it is. Behaviour: red first, one plant. IN THE SAME FILES, the anchors walker's seven lines new by merge 42
+   (`postGenCoach` 2 lines, `wizardNextSteps` 4, `tonightPersonTag` 1, each against a ceiling of none) ARE YOURS TO
+   CURE, the cheapest honest move, the ceiling not raised and no row added.
+
+5. THE DELETE ON A FROZEN SAVE (the owner's order; N-145 point 7). MEASURED FIRST, sent BY MESSAGE: where the Library
+   withholds Delete from a frozen save and why; and whether the hosted side, as the rules under `supabase` read (YOU
+   ONLY READ THERE), lets its owner delete a frozen save today. THE CHAIR RULES IN ADVANCE: if no rule under
+   `supabase` must change, build it and go on: the Library gives a frozen save the Delete every other save has, with
+   its one confirming question, and nothing else of a frozen save changes; red first, one plant. IF A RULE UNDER
+   `supabase` MUST CHANGE, THAT IS A STOP: you write nothing there before the chair's word, and the change reaches the
+   owner's hand.
+
+6. THE CLOSE: unit 7 of START-PLAIN-LAST-1, with a RESUME PLAN from which a successor on another account starts alone.
+   YOUR CLOSE LINE: `PLAIN LAST 4 BUILT <sha>` or `PLAIN LAST 4 STOP <where>`.
+
+BESIDE YOU, none of it yours: the joiner; the join's cures' builder (the anchors walker's seven lines were named for
+it and are now yours, as unit 4 says; its other reds are its own); the players' gain's builder and the veil's seat
+(everything of what a page withholds but the labels of unit 3); the rumors' redesign; the name forms' builders; two
+research seats. You write to none and message none but the chair.
+
+THE CHAIR MAY STOP EVERY SEAT at a line of this account's weekly allowance: push every unit whole, keep the RESUME
+PLAN current at every push. NO HELPERS: you start no agent inside your session. End each message with one line,
+`context, by my estimate: <figure>`. Every time you write comes from `date -u`. YOUR LINE: 300,000 by your own
+estimate OR 600,000 by the harness's count as the chair tells it to you, whichever comes first.

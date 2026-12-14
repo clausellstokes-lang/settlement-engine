@@ -3,6 +3,12 @@
 The next chair starts from this file if this session ends before the work does. Nothing below is a coding assignment
 by itself; the next chair rules on each step.
 
+## THE TWENTIETH CHAIR SITS (2026-12-14)
+
+The chair passed to another account and the program runs again. The twentieth chair's record is
+`docs/chair/2026-12-14/twentieth/`: start from its PICK-UP-HERE.md and its handoff (T-1 and after). What follows here is
+the nineteenth chair's, kept as it stood at the pause; its lines 7 and 7a to 7h and its foot still hold.
+
 ## THE PROGRAM IS PAUSED (N-143, 13:50 UTC on 2026-12-14)
 
 The owner's line was reached and every seat of the nineteenth chair was stopped. The joiner, left to wait on the one

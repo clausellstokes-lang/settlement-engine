@@ -1,0 +1,83 @@
+RUMORS REDESIGN 1: the start file (a BUILDER of the twentieth chair, SECURITY CLASS, on a new lane: the owner's order
+of 2026-12-14 that a rumor of every kind may be lifted to the players, kept by the redesign: no rumor a maker can lift
+tells its kind by its words or by its subject; FIRST A MEASURE BY MESSAGE ALONE, then the words and the predicate, red
+first; written 15:57 UTC on 2026-12-14)
+
+You are RUMORS REDESIGN 1, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS NEW: `lane/rumors-redesign-2026-12-14`, which you make at the commit your seating
+message names (the join's tip, with the veil's work in it). You are its one writer. Deepen a shallow checkout first.
+Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/rumors-redesign-2026-12-14`, never forced,
+never with --no-verify, only from the repository's root, and never an equal head. NO PULL REQUEST. NO MERGE IS YOURS.
+
+READ, in this order: `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole, points 7, 15 and 16 above all; this file; of the nineteenth chair's file
+`docs/chair/2026-12-13/nineteenth/CHAIR-HANDOFF-NINETEENTH.md`: N-108 point 2, N-112 point 1, N-127 point 4, N-128
+points 1 and 7, N-145 point 2; `docs/chair/2026-12-13/nineteenth/prompts/START-RUMORS-1.txt` (what was built and under
+which limits); of this chair's file `docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md` T-1 and every newer
+entry that names your seat, your lane or the rumors; on your own tree, the rumors' builder's STATE and every file of
+the town's own rumors (`townRumorsOf` and what it reads), each read whole once.
+
+WHAT STANDS. A town holds one set of rumors, of three kinds (true, half right, dead wrong), drawn at view time from
+stored facts, nothing stored; the maker reads under each its kind, what is so and the card. No reader's page holds a
+rumor today. The nineteenth chair's measure found that a part of the rumors can be told by kind from their words or
+their subject by one who reads the product's public word lists, and ruled that only those that cannot may be lifted.
+THE OWNER HAS ORDERED THE REDESIGN.
+
+THE GUARANTEE YOU BUILD (N-127 point 4 (d) unchanged, N-145 point 2): A LIFTED RUMOR'S WORDS DO NOT TELL ITS KIND. So:
+NO RUMOR A MAKER CAN LIFT TELLS ITS KIND BY ITS WORDING OR BY ITS SUBJECT, TO ONE WHO READS EVERY WORD LIST OF THE
+PRODUCT; MEASURED AT NONE OVER YOUR MEASURE'S OWN FIELD, AND PROVEN OVER EVERY LINE THE PRODUCT CAN SAY.
+
+THE CHAIR'S RULINGS FOR THE REDESIGN, the owner's to strike.
+(a) THE WORDS ARE MADE BLIND TO THE KIND. A telling's frame is drawn with no regard to its kind: every frame a rumor
+   of one kind may take, a rumor of each other kind may take, by the same draw. Where a frame today belongs to one
+   kind alone, it is opened to all three or it leaves.
+(b) THE LIMITS OF N-108 POINT 2 (h) STAND FOR EVERY RUMOR, LETTER FOR LETTER: you loosen none of them to make a
+   subject even.
+(c) WHERE A SUBJECT ITSELF TELLS A KIND BECAUSE A LIMIT KEEPS ONE KIND FROM IT (a matter a false rumor never names), A
+   RUMOR OF THAT SUBJECT IS NOT LIFTABLE and stays the maker's alone. So the maker's own page keeps its whole range,
+   and the guarantee is kept by ONE PREDICATE, exported under one name for the players' gain's builder: liftable only
+   where neither frame nor subject tells a kind. It fails closed: what it does not know it refuses.
+(d) NOT LIFTABLE AS BEFORE, whatever the predicate says, and not yours to build: one that names a veiled card, a
+   hidden power or a house the page withholds; and one whose matter is the powers' wants, never. Those are judged at
+   the save by the players' gain's builder.
+(e) ON THE MAKER'S PAGE the three kinds, their mix and what stands under each do not change. NOTHING IS STORED, NO
+   BIRTH MOVES, NO GOLDEN MOVES. WITHIN ONE TOWN A LINE PRINTS ONCE, and every rumor names what is the town's own
+   wherever its ground holds it (N-112 point 1). A rumor is the town's own voice: COMMON point 15 does not bind its
+   words, and every limit of N-108 does.
+(f) YOU TOUCH NOTHING OF THE VEIL, OF A SERVED RECORD OR OF THE CHAIN, and you write no rumor to any reader's page:
+   the lifting is the players' gain's builder's unit 3, which waits for your close.
+
+YOUR UNITS.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: `npm ci`; the three push gates; your checkout read letter
+   for letter; a field of towns of every culture at every size, by a recipe written into STATE; one line saying you
+   hold your seating message. Do not end your turn there.
+
+2. THE MEASURE, BY MESSAGE ALONE: over the field, every rumor: how many can be told by kind, counted by the class of
+   what tells it (the frame; the subject; another class you name). In STATE only the counts by class. In one message
+   to the chair, the particulars and your plan under (a) to (c): which frames are opened and which leave, which
+   subjects the predicate must refuse, and how many of the field's rumors stay liftable. Then GO ON WITHOUT WAITING
+   where your plan is inside (a) to (c); where it is not, that is a STOP.
+
+3. THE WORDS AND THE DRAW, under (a): words move with the test that pins them in one commit; the draw is behaviour and
+   goes red first with one plant. The rumors that move in a born town are listed by count, and twenty of them old
+   beside new for the owner, in plain words.
+
+4. THE PREDICATE AND ITS PROOF, red first, one plant: the one exported predicate of (c), and the guard that proves the
+   guarantee OVER EVERY LINE THE PRODUCT CAN SAY and over the field: among the rumors the predicate admits, none is
+   tellable by kind. The pushed test says WHAT is guaranteed; how a kind could be told goes into no file.
+
+5. THE CLOSE: STATE whole (`docs/chair/2026-12-14/twentieth/rumors-redesign/STATE.md`): the guarantee and the test
+   that holds it, by name; the measure before and after, by count; FOR THE PLAYERS' GAIN'S BUILDER (the predicate's
+   name and file, and every file outside docs); FOR THE OWNER, old beside new; SIGNED BY THE SEAT (N-96); NAMED, NOT
+   BUILT; a RESUME PLAN from which a successor on another account starts alone. YOUR CLOSE LINE: `RUMORS REDESIGN 1
+   BUILT <sha>` or `RUMORS REDESIGN 1 STOP <where>`.
+
+THE KEPT STOPS OF COMMON POINT 16 HOLD, each a stop BY MESSAGE. THE EDGE GUARD (N-120 point 2 (b)): where you change
+an import under `src`, run `tests/architecture/engineCoreLazyEdge.test.js` by name before your push and add no edge.
+THE RELEASE BAR BINDS YOU (N-77): build the ruled unit and stop. THE CHAIR MAY STOP EVERY SEAT at a line of this
+account's weekly allowance: push every unit whole, keep the RESUME PLAN current at every push. NO HELPERS: you start
+no agent inside your session. You write to no seat and message none but the chair. Every time you write comes from
+`date -u`. End each message with one line, `context, by my estimate: <figure>`. YOUR LINE: 300,000 by your own
+estimate OR 600,000 by the harness's count as the chair tells it to you, whichever comes first.
