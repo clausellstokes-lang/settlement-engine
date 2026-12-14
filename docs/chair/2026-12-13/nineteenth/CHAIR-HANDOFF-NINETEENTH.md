@@ -10375,3 +10375,70 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 8. THE PLACES. At 09:05 UTC three run: the joiner, the house names' rows' builder, the cures' builder; NAMES CHECK
     2 is awake for two names. The three of point 7 are seated once this entry stands: SIX. The last plain seat follows
     merge 33. The builder of point 4 (e) waits on the veil's joining.
+
+- **N-128 UNIT 2 READ BY THE CHAIR: IT STANDS; THREE SEATED; THE CURES' BUILDER CLOSED; MERGE 33 MADE; THE SECOND RUNG
+  RULED; THE LAST PLAIN SEAT AND THE NEXT JOINER BRIEFED (written 09:25 UTC on 2026-12-14).**
+  - 1. THE VEIL.
+    - (a) UNIT 2 IS READ BY THE CHAIR LINE BY LINE at `9a11a0403157b61e5717abcade29247d8f71c5be` (the page, its twin,
+      the chain's added lines, the five cases of its block): IT STANDS AS BUILT. The one reading its builder asked
+      STANDS: the veil's defaults hold on every share, the one that reveals the DM's content included; there too a tie
+      of debt or of leverage comes back only by the maker's lift.
+    - (b) THE CLASS IS READ BY A TIE'S STORED TYPE. It holds an outstanding debt, a financial dependence, a protection
+      arrangement, a mutual leverage and a dispute of jurisdiction. Told to the owner in those words at 09:10 UTC,
+      since "leverage" alone said less than the build holds; his to strike a kind from the class.
+    - (c) CONFIRMED by the chair in the tab's code: by default a reader's Overview prints no lead line. A lead line
+      that does not rest on the line of tension stays NAMED, NOT BUILT.
+    - (d) ROW K: MEASURED: HOLDS. One limit named, not built. By message alone.
+    - (e) THE PROOFS for ROW T and unit 2 together began at 09:12 UTC (point 2 (a)); about an hour of jobs.
+  - 2. SEATED, each by pointer, each start file's hash confirmed by its seat.
+    - (a) SERVER-VEIL 31, `session_01FbPLbd4UBTPWcsWCtsPLM1`, 09:07 UTC, on the veil's lane at
+      `9a11a0403157b61e5717abcade29247d8f71c5be`.
+    - (b) NAMES PAIR 2, `session_01FbPLbdiwTDQvm7dspaUcYY`, 09:08 UTC, on the pairing's lane at
+      `7e61ec182e6ed6c9c97ff9b5fb7ad9767065dcf1`.
+    - (c) NAME FORMS BUILD 8, `session_01FbPLbdwS363wkJWhxhbXf8`, 09:08 UTC, on the name forms' lane at
+      `a03acd22995ce7e59502e83008de9a754c02722a`. Its unit 1 is pushed (`94f3a1936`): the two signed rows of
+      `bar3PeopleTies`; the second now rests on a Slavic-inspired town, so that culture's row will move this pin when
+      it is built. ITS TWO READINGS, SIGNED BY THE SEAT, STAND: the Norse-inspired row draws its given names from
+      pools of its own, and what the record marks held out stays out; every authored byname reads "the X", so none
+      reads as a family name.
+    - (d) N-25 POINT 9 IS NARROWED, BY THE RELEASE BAR: A BYNAME IN PLAIN ENGLISH WORDS IS READ BY THE SEAT'S OWN EYE
+      FOR A MODERN DEROGATORY SENSE AND SEARCHED ONLY WHERE THE SEAT DOUBTS. A byname in the people's own tongue is
+      searched as before. What is struck by eye is listed with its reason.
+  - 3. CLOSED: `JOIN CURES 8 BUILT 1eab5248f7d0ffe130787ddfd777a4c1c8f190b5` (09:07 UTC). One merge of the join (at
+    merge 32). The nine literals merge 31 brought are BANKED AS ROWS OF THE WIDENED REGISTER (`09a0c34597`: nine rows
+    and nothing else, read by the chair): SIGNED BY THE CHAIR AS BUILT. A CORRECTION BY NAME: the stop its start file
+    set on the door's refusal rested on the chair's error of fact. The door's bank refuses, by its design, a line that
+    did not stand at the widening's base; such a line is banked by the words lanes' own tool, as the rows under the
+    same two reasons were. Merges 29 to 32 are classed: no other unclaimed red.
+  - 4. THE JOIN. MERGE 33 IS MADE AS RULED (`e27b6528c3ed654c7092811d6d7b7a3c7e10ea3c`; the join at
+    `efa3ccd37ad7007459cbb81c8206b34dd8088e33`): every plain lane is now in the join. NAMED BY MESSAGE at 09:10 UTC:
+    merge 35 takes the voices' lane at `344a6acd544c3a0737479943f5637ddd32614443`, PEOPLE VOICES 6's 51 re-worded
+    versions READ BY THE CHAIR, each one, meaning and manner kept: THEY STAND; merge 36 takes the cures' lane at the
+    close of point 3.
+  - 5. THE NAMES.
+    - (a) NAMES CHECK 2's second close, `NAMES CHECK 2 READ 998a946cc7e406581e102223ff7ac6eb40b1c768`: both Mongol
+      names stand under another spelling. Mongol men: none short. Women: short by 3. The name forms' builder builds
+      from that commit.
+    - (b) NAMES ROWS BUILD 8 (tip `25bf5c61e713925479761b658eefc7b950abcec5`): the guard's refinement (`76ba34e75`)
+      and rungs 1, 3 and 5 are BUILT, every line as signed. RUNG 2 STOPPED TWICE, once on the walker of presumed
+      things and once on a security holder (its particulars by message alone), AND IS RULED: its second line reads
+      "Hallowed burning ground." and the walker stands; THE GRAVEYARD PRINTS "Burning ground" in that culture and rung
+      1 keeps "Cremation ground"; the holder's case stands as built.
+    - (c) ONE NAME, ONE HOUSE: NO TWO HOUSES OF ONE CULTURE PRINT ONE NAME. MEASURED FIRST over every culture's table
+      as built. Where the count is zero, one data case holds it for every row built after; where it is not, the pairs
+      by message alone and the chair rules.
+  - 6. BRIEFED.
+    - (a) PLAIN LAST 1 (`prompts/START-PLAIN-LAST-1.txt`), THE LAST SEAT OF THE PLAIN SURFACE, on a new lane
+      `lane/plain-last-2026-12-14` at the join after merge 33: the small rows the plain lanes left (on the page after
+      a payment, "Checking the payment." and "Thank you."; one dead key; the forecast on the card under an unnarrated
+      settlement's title; the Session Ledger's line; the new frame's rail; E9 with the tab's row; E13; the composer's
+      hints by group); THE REFERENCE'S SHUT DOORS (N-122 point 5 (b)); THE PILLS; THE GUIDE'S OWN REWRITE; THE GUARD,
+      built before its line whatever else is not, its register's first rows signed by the chair at its close.
+    - (b) FIFTH JOIN 8 (`prompts/START-FIFTH-JOIN-8.txt`), by pointer, for the joiner's line.
+  - 7. TOLD TO THE OWNER at 09:10 UTC, his to strike or to order: the chair's words to him at 08:56 UTC, that the
+    false rumors needed "a small wording job", ARE WITHDRAWN BY NAME, the same hour: it is the redesign N-127 point 4
+    (d) names, and it is not built; point 1 (b) and (c).
+  - 8. THE PLACES. FIVE RAN at 09:25 UTC: the joiner, the house names' rows' builder, the veil's proofs' seat, the
+    pairing's builder, the name forms' builder. PLAIN LAST 1 is seated once this entry stands: SIX. The start file of
+    the builder of what the players' page gains is the next the chair writes; that builder waits on the veil's
+    joining.

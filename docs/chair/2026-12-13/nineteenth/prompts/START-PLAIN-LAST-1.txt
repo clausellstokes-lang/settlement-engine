@@ -1,0 +1,155 @@
+PLAIN LAST 1: the start file (a BUILDER of the nineteenth chair, THE LAST SEAT OF THE PLAIN SURFACE: the owner's word
+that THE APP DOES NOT SPEAK OF ITSELF, N-90 and N-91, carried to what the three plain lanes left for it: the small
+rows they named, the reference's shut doors, the pills, the Guide's own rewrite, and THE GUARD that keeps what was
+cured; written 09:23 UTC on 2026-12-14)
+
+You are PLAIN LAST 1, a builder of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS `lane/plain-last-2026-12-14`, a NEW branch at the commit your seating
+message names: the joined tree after the merge that brought the last plain lane. You are its one writer. Deepen a
+shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/plain-last-2026-12-14`, never forced, never with --no-verify, only from the repository's root,
+and never an equal head. NO PULL REQUEST. NO MERGE IS YOURS: the joiner merges your lane at your close.
+
+BY POINTER. `prompts/START-PLAIN-REST-2.txt` in this chair's folder on the record
+(`docs/chair/2026-12-13/nineteenth/prompts/`) binds you word for word, with your name read for its, in these parts:
+THE OWNER'S LINE, with NO HELPERS; its paragraph BY POINTER, with what that paragraph takes from
+`prompts/START-PLAIN-REST-1.txt` (rulings (a) to (k)) and `prompts/START-PLAIN-BUILD-1.txt`. Where this file and those
+differ, this one is newer.
+
+READ, in this order: COMMON-NINETEENTH.md whole, points 15 and 16 above all; this file; of the chair's file on the
+record: N-90, N-91, N-96, N-105 point 6, N-106 point 4, N-107 point 5 (d), N-112 point 3, N-117 point 5, N-119 point
+4, N-122 points 5 and 6, N-125, and every entry newer than this file that names your seat or your lane; on the joined
+tree: the three plain lanes' own files, each whole where this file names it
+(`docs/chair/2026-12-13/nineteenth/plain-build/`, `plain-rest/`, `plain-dossier/`: STATE.md and OLD-NEW.md), and the
+census on `lane/plain-surface-2026-12-13` (`docs/chair/2026-12-13/nineteenth/plain-surface/`), read by `git show` at
+that lane's tip and never merged.
+
+THE RULE, AS THE RECORD HOLDS IT. On a working surface the app's own words are of FIVE KINDS: a LABEL, an ACTION, a
+STATE, an ERROR WITH ITS REMEDY in one short sentence, a PROMISE. INSTRUCTION HAS TWO HOMES: the Guide and the pills.
+Selling has two: the landing page and the pricing page. WHAT GOES: a sentence about a part of the screen; a forecast
+of a wait; the machinery's own names; a congratulation; a reassurance; the app's "we"; selling outside its homes; an
+instruction outside its homes; ornament. Where what makes a settlement is named at all, its one name is "the
+simulator", and a settlement is "simulated"; making one is to FORGE; a part made again is REGENERATED. THE TOWN'S OWN
+VOICE IS NOT THE APP'S: a quote, a rumor, a town's own content is not yours. ONE WORD FOR ONE THING.
+
+YOUR UNITS, each pushed alone, with one line to the chair. Your STATE is
+`docs/chair/2026-12-13/nineteenth/plain-last/STATE.md`, with OLD-NEW.md beside it kept current at every push: every
+line you change, old beside new, in the order a reader meets the lines, in plain words. For WORDS, red first is
+released and you count and build in one sitting (N-96 (c) and (e)); for BEHAVIOUR (units 3 and 6) red first and one
+plant stay.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: `npm ci`; the three push gates; your checkout read letter
+   for letter against your seating message; one line saying you hold it. The joiner's figures for that tree are your
+   base (COMMON point 16 (d)): you run no base beyond the gates and the files a unit names.
+
+2. THE SMALL ROWS THE PLAIN LANES LEFT YOU, in one commit or two:
+   (a) THE PAGE AFTER A PAYMENT, the two sentences beside its heading (PLAIN REST 3's STATE, WHAT WAS NOT BUILT). The
+      one that names the payment's provider becomes the STATE alone, "Checking the payment."; no provider is named on
+      that page. The thanks reads "Thank you." and nothing more.
+   (b) THE ONE DEAD LINE OF THE SIGN-IN'S COPY (`authBlurb.freeBody`): where no reader holds the key, the key leaves,
+      with the walker of the copy's keys green; signed by the seat.
+   (c) THE CARD UNDER AN UNNARRATED SETTLEMENT'S TITLE: the sentence that says how a narration arrives is a forecast
+      and a word on the machinery, and it goes; the card keeps its LABEL, its ACTION and whatever price it is handed
+      (N-122 point 6: it states no price it is not handed).
+   (d) THE SESSION LEDGER'S ONE SENTENCE that names the machinery reads "Kept verbatim on the receipt. Flavor only."
+      (N-125).
+   (e) THE NEW FRAME'S RAIL: two sentences it copied from the old page still read as they did before the plain lanes;
+      each takes the form its original took (the plain lanes' OLD-NEW names the originals). The look's stored sample
+      pages are not taken again by you: a sample that reddens is listed for the join's one taking.
+   (f) THE PRINTED DOSSIER'S TWO ROWS THE DOSSIER'S LANE NAMED (its STATE, WHAT WAS NOT BUILT): E9, a large figure
+      through the product's own formatter, built WITH the tab's row so the holder of their parity stays green, both or
+      neither; E13, the need names a template composes (found by printing a town and reading the pages, not by search
+      of the source), each read as words and not as a key.
+   (g) THE EVENT COMPOSER'S HINTS and the refusal of a power's rename that the dossier's lane named: read by group;
+      you build only a row that names the machinery, speaks of a part of the screen, sells or forecasts. A choice's
+      label stands.
+
+3. THE REFERENCE'S SHUT DOORS (N-122 point 5 (b); BEHAVIOUR: red first, one plant). WHILE A DOOR IS SHUT ITS
+   OPERATIONS DO NOT PRINT IN THE COMPENDIUM, on the Operations tab and in the A to Z alike; THEY COME BACK WITH THE
+   DOOR, BY THE ONE RECORD THE DOORS READ (`src/lib/underDevelopment.js`). PLAIN REST 3's STATE names the 80 by name.
+   Which door an operation is of is said ONCE, beside the doors' own record or in the operations' own registry,
+   whichever is the smaller honest move; the generated file is made again only by its own command. The test: with the
+   doors shut none of the 80 prints in either place and each of the others prints; with one door opened in the test
+   its operations print again. Their words are NOT made plain now. No stored setting, no stored shape of a person's
+   data.
+
+4. THE PILLS (words; one sitting). The owner's word, as the record holds it (N-90 (b)): a pill is ONE GENERIC LINE,
+   TWO SENTENCES AT MOST, NEVER OF THE PAGE, in plain direct words, and the FEWEST THAT SERVE. Count every pill a
+   person can open (`src/copy/sectionHelp.js` and whatever else feeds the pill). A pill that speaks of the page, of a
+   part of the screen or of the machinery is reworded to say what the thing IS in a town; a pill longer than two
+   sentences is cut to two; a pill that only repeats its heading goes. You add a pill ONLY where a working surface
+   lost an instruction a person cannot do without at that very spot, and you name each one you add. ONE CASE MORE in
+   the pills' own test, red first by a plant: NO PILL HOLDS MORE THAN TWO SENTENCES.
+
+5. THE GUIDE'S OWN REWRITE (words; one sitting; `src/components/HowToUse.jsx` and its copy). The Guide is the one home
+   of instruction, written as the most spare of well-made products would write it:
+   (a) ONE TASK A HEADING, ONE STEP A LINE, each step an act a person takes, naming a control BY THE LABEL THE APP
+      PRINTS TODAY, letter for letter (check each against the tree: the plain lanes renamed controls).
+   (b) NOTHING SAID TWICE; no forecast of a wait; no reassurance; no congratulation; no "we"; no selling; no
+      machinery's name but "the simulator" where it must be named at all.
+   (c) NOTHING A PERSON NEEDS IS LOST: for every instruction the plain lanes took from a working surface (their
+      OLD-NEW lists mark them), either the Guide or a pill holds it once, or you say in one line why no person needs
+      it. The Guide gains NO NEW TOPIC beyond that.
+   (d) A PROMISE STANDS ONLY WHERE THE CODE KEEPS IT: read each against the code; a promise the code does not keep is
+      a STOP that holds its own row alone (N-107 point 5 (d)).
+   (e) WHILE A DOOR IS SHUT THE GUIDE HOLDS NO STEP THROUGH IT: a section whole behind a shut door is hidden by the
+      doors' one record and comes back with the door; a stray sentence is cut.
+   (f) Every sentence of what a share shows, hides or copies is NOT TOUCHED, in the Guide as everywhere.
+   Push the Guide by sections, each whole.
+
+6. THE GUARD (BEHAVIOUR: red first; the owner's word was to remove, to rewrite AND TO PREVENT). A GUARD FOR WHAT WAS
+   CURED AND FOR NOTHING SUPPOSED.
+   (a) MEASURE FIRST what already holds the app's voice (`tests/copy/voiceMechanics.test.js`,
+      `tests/lint/styleLaw.walker.test.js`, `tests/copy/firstDossierNoTeachingCard.test.jsx`,
+      `tests/copy/sectionHelp.test.js`, the walker of presumed things). ONE GUARD FOR ONE THING: where an arm of a
+      guard that stands can hold a rule, the rule is an arm there; a new walker only for what none can hold.
+   (b) ITS RULES, each drawn from rows the plain lanes actually changed and named beside the rule by their count; no
+      rule for a thing no row showed: (i) THE MACHINERY'S NAMES, as a closed list of the words the lanes took out;
+      (ii) A FORECAST OF A WAIT, a figure of seconds or of minutes in the app's own words; (iii) THE APP'S "WE"; (iv)
+      THE OLD VERB for making a settlement; (v) ONE WORD FOR ONE THING, as a closed list of the second words the lanes
+      retired.
+   (c) ITS REACH: every surface the census read where the app speaks in its own voice: the copy files, the words in
+      the components and the pages, the Guide and the pills. NOT its reach: a town's own content and voice; the legal
+      pages; anything under `supabase` (the guard does not read there and you touch nothing there); the Compendium's
+      operations behind a shut door.
+   (d) RED FIRST: each rule red by ONE PLANT of a line the lanes retired, green on your tree, the planted file's
+      sha256 equal after.
+   (e) WHAT THE TREE STILL HOLDS AGAINST A RULE is cured as a row of OLD-NEW, or stands in ONE SHRINK-ONLY REGISTER,
+      each row naming the ruling or the STANDS row that keeps its line (the welcome card's own line; the name "the
+      simulator"). A line no ruling keeps is cured, not registered. THE REGISTER'S FIRST ROWS ARE SIGNED BY THE CHAIR
+      AT YOUR CLOSE: list them by rule and count in STATE under FOR THE CHAIR'S SIGNING. After them no seat adds a row
+      without the chair's word.
+   (f) THE GUARD IS BUILT BEFORE YOUR LINE WHATEVER ELSE IS NOT: at 200,000 by your own estimate, if unit 5 is not
+      closed, push the Guide where it stands, each section whole, and build the guard; the Guide's sections not yet
+      rewritten are then rows of the register, named as owed.
+
+7. THE CLOSE: OLD-NEW.md whole; SIGNED BY THE SEAT (N-96), every mechanical move you signed; FOR THE CHAIR'S SIGNING
+   (the register's first rows); FOR THE JOINER (every file outside docs, and each stored picture or sample you know
+   reddens); what was not built, by row, with why; a RESUME PLAN from which a successor on another account starts
+   alone.
+
+THE EDGE GUARD (N-120 point 2 (b)): where you change an import under `src`, run
+`tests/architecture/engineCoreLazyEdge.test.js` by name before your push and add no edge; a new edge is a STOP. Unit 3
+is where this can bite: the doors' record is read by the first page.
+
+NOT YOURS UNTIL THE CHAIR'S WORD: THE SEVEN SENTENCES ON WHAT A SHARE SHOWS, HIDES OR COPIES (PLAIN REST 1's STATE
+lists them, untouched). The chair rules them after the veil's proofs stand. If that word reaches you before your
+close, you propose each old beside new BY MESSAGE first, each keeping its meaning, and build only what the chair
+signs. If it does not, they stay in your RESUME PLAN.
+
+NOT YOURS AT ALL: anything under `supabase`; the plain file; sorts 11, 15, 17 and 19 and the Power tab's boost line;
+the Privacy page's sentence that a settlement can be deleted at any time and a Delete on a frozen save (the owner's);
+the four shut doors' own pages; the sign-in's sentences beyond the dead key (N-96 point 6: they keep their meaning); a
+house's name, a title, a quote, a rumor; a stored picture, a sample page, a golden or a pin taken again to get green.
+
+THE KEPT STOPS OF COMMON POINT 16 HOLD. A STOP ON ONE ROW HOLDS THAT ROW ALONE: take the row back, send the stop in
+one line, and go on with the others. A security holder that reddens is a stop BY MESSAGE ALONE, its particulars in no
+file.
+
+BESIDE YOU, none of it yours: the joiner; the house names' rows' builder; the pairing's builder; the name forms'
+builder; the veil's proofs' seat. You write to none and message none but the chair.
+
+YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+comes first. Close whole at it. Every time you write comes from `date -u`. YOUR CLOSE LINE: `PLAIN LAST 1 BUILT <sha>`
+or `PLAIN LAST 1 STOP <where>`.
