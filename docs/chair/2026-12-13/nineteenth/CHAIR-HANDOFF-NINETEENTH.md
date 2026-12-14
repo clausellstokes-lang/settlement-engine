@@ -10869,3 +10869,75 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 6. THE COUNT. FIRST SCREENS READ 1 and NAMES ROWS B 1 closed; the last plain seat's successor was seated at 10:39
     UTC. EIGHT RUN; the two places free are point 3 (a)'s and point 5 (c)'s. THE METER rises more slowly than N-134
     point 6 reckoned; the owner is told the new reckoning in chat.
+
+- **N-137 THE PROOFS STAND FOR ROW T AND UNIT 2: THE MIGRATION GOES ONTO THE OWNER'S CHECKLIST. THE PAIRING'S SEAT
+  CLOSED AT ITS LINE: ITS SUCCESSOR BRIEFED. THE NAME FORMS' STOP RULED. THE SHEET IS PINNED: READ. THE HELPS: READ.
+  TWO SEATS SEATED (written 11:03 UTC on 2026-12-14).**
+  - 1. THE VEIL. SERVER-VEIL 31's first row, pushed at `831ebd56696d` (its STATE alone; no source and no test
+    changed): THE PROOFS, ONCE, FOR BOTH CURES TOGETHER. READ BY THE CHAIR in its STATE, whole.
+    - (a) The run: from the tree of the proofs whole (`1c967323090a`, N-118 point 1 (a)) to the lane's tip
+      `9a11a0403157b61e5717abcade29247d8f71c5be`, both chains, the lane's 240 records and the reader's 570: 116 of 116
+      jobs, no restart, no key missing.
+    - (b) WHAT DIFFERS IS EXACTLY THE GUARANTEED AND NOTHING ELSE, field by field and tie by tie, on every road and
+      both chains alike: a tie left out; a kept tie's line of tension; the lead; the lead's two lines; the sentence of
+      pressure. Nothing is added; no other field moves; the listing, the owner's lists and the creator's works do not
+      differ. VIOLATIONS, counted by a reader of every served record: NONE, on every set and chain. The figures agree
+      with the owner's row (N-124 point 1 (g)): 7,104 ties served today, 3,931 after unit 2.
+    - (c) The owner's table, checked whole: exactly two bodies move, one for ROW T and one for unit 2; nothing is new
+      and nothing leaves; grants, rights and search path equal. The cost arm 6 of 6; ITS PIN IS NOT MOVED. ROW K:
+      MEASURED: HOLDS.
+    - (d) RULED. THE PROOFS WHOLE STAND AT `9a11a0403157b61e5717abcade29247d8f71c5be`, for ROW T and unit 2 together.
+      THE SERVER VEIL'S MIGRATION GOES ONTO THE OWNER'S ONE CHECKLIST AS IT STANDS AT THAT TIP, applied by his hands
+      alone, with the other migrations and before the deploy. Named beside it: the players' gain's first unit will
+      change the chain once more and run these proofs again; it reaches his hand in the same migration if that is not
+      yet applied, in a new one if it is.
+    - (e) STILL HELD: THE VEIL'S LANE IS NOT NAMED TO THE JOINER until its meeting with the joined tree is measured
+      (the seat's second row, running; it commits no merge) and the chair has read the measure. The players' gain's
+      builder is seated only after that merge.
+    - (f) THE SENTENCES THAT SAY WHAT A SHARE SHOWS, HIDES OR COPIES may now be ruled: the last plain seat proposes
+      each by message, old beside new, and builds only what the chair signs. ONE SENTENCE IS HELD BEYOND THAT: the
+      product's own sentence that hiding is not protection is not changed before the owner has applied the migration.
+      A CLAIM OF PROTECTION IS NOT MADE BEFORE IT IS TRUE.
+  - 2. THE PAIRING. NAMES PAIR 2 closed at its line: `NAMES PAIR 2 BUILT b9eb1f27a2c6d98e851e7144503a8e2b56561ad9`
+    (its lane's tip `261771aef5bcc3c9bb3b2edd8609343c4b7e51e8`, a later note in its STATE alone), idle with nothing
+    unpushed. Pushed: the merge of the join, batch 1 (the card's line of power, the pair), the guarantee, batch 2
+    (with a name, the own title). NOT BUILT: the seam of N-135 point 5, whose cut it measured and wrote out; and a
+    third batch (the keeper's place in the powers' view, the pair; the maker's alone), built and proven and NOT
+    pushed, since the seam comes first: written out whole in its RESUME PLAN. Measured at the chair's asking, nothing
+    to build: one line of a person's record that no page prints, and one whose words are a faith's offices, which take
+    the plain word alone. BRIEFED: NAMES PAIR 3 (`prompts/START-NAMES-PAIR-3.txt`), the successor by pointer: THE SEAM
+    FIRST, then that third batch rebuilt as written, then the callers left, a batch a commit, the guarantee's test
+    growing with every surface that can reach a reader's page. It takes the tenth place once this entry stands.
+  - 3. THE NAME FORMS. NAME FORMS BUILD 9 cured eight of the Norse-inspired row's ten moved reds
+    (`28bdb517cab65c36a0a09170e8c929ddff6b2c40`) and STOPPED on two. RULED by message at 10:58 UTC:
+    - (a) A case of the rename's reach whose premise no birth of the tree holds any longer. SIGNED BY THE CHAIR: the
+      case keeps the record AS SAVED BEFORE THE ROW as its fixture, in the form the fifteenth chair ruled for a like
+      case; its assertion is unchanged, letter for letter. A defect of a test's form, cured by the cheapest honest
+      move; no test is weakened.
+    - (b) The walker of names in sentences counted one sentence that names two people who share a given name, one of
+      them of one name alone, as a repeat. SIGNED BY THE CHAIR: THE WALKER'S HELPER COUNTS A NAME'S MENTION ONLY WHERE
+      NO LONGER NAME OF A PERSON OF THE TOWN COVERS IT. A true repeat still reddens, shown by one plant. The sentence
+      stands: sharing a given name within a town is no defect (N-115 point 10 (c)).
+    - (c) Its three signed readings STAND: one exact count re-pinned to what the tree gives, within N-132's bound; the
+      man's gate on "the Skald" taken out of the maker, so that eight women's bynames move, in the Norse-inspired
+      alone (N-132 point 2 (c)); two cases re-picked by their own predicates. The Latin-inspired row is next.
+  - 4. THE FIRST SCREENS.
+    - (a) FIRST SCREENS CURES 1's unit 1, THE SHEET IS PINNED (`7f092573242c592d17439271fe34377056809ef9`), READ BY
+      THE CHAIR LINE BY LINE: IT STANDS. Measured in the real browser, the class was wider than the chair read: the
+      arrival's wrapper AND the dossier's four top blocks each kept a transform once their animation had played, so
+      every layer opened fixed inside was carried with the page. THE CURE IS THE SMALLER OF THE TWO: the arrival's two
+      rules no longer keep their last frame, and the wrapper drops its hint; at rest nothing inside is a frame. The
+      arrival still plays; reduced motion is unchanged; the ceiling did not rise. Proof in the real browser, desk and
+      phone: red on the base, green after, red with the cure undone; a saved dossier's page had no frame and stays
+      green.
+    - (b) Its unit 2 (`322a1a6098`): tonight's sheet prints the smallest size as "Thorpe", through the one reader of a
+      size's word: READ: STANDS.
+    - (c) PLAIN LAST 2's unit A (`fe73909eb89ac19b18f4497cce98efc969d9a6be`): the six helps of the page that makes a
+      settlement, each titled by its control's own label and naming no option the control lacks; the stored baseline
+      taken once, as signed. EVERY SENTENCE READ BY THE CHAIR: THEY STAND. The chair checked one of its own words
+      against the code before signing it: a culture's record does hold the built form of a place, so "the look of the
+      place" is true.
+  - 5. SEATED, in the two places N-136 named: NAMES ROWS BUILD 9 (11:01 UTC, at
+    `74c59770ab3a130dd69d6e8453d39c73b01abdc2`), with the chair's word of N-136 point 5 (c) typed after point 10;
+    FIRST SCREENS WORDS 1 (11:01 UTC, a new lane at the joined tree `94a279342d8d3f34d66b0d67d9d77609cdbab209`). NINE
+    RUN; NAMES PAIR 3 takes the tenth place.

@@ -1,0 +1,53 @@
+NAMES PAIR 3: the start file (a BUILDER seat of the nineteenth chair, the successor of NAMES PAIR 2 BY POINTER on its
+lane: first the seam, one office has one word on one page; then the batch its predecessor built and did not push; then
+the callers left, batch by batch, the guarantee growing with each; written 10:59 UTC on 2026-12-14)
+
+You are NAMES PAIR 3, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/names-pair-2026-12-14`, WHICH EXISTS: it stands at
+the commit your seating message names (read it by name first; if its tip is not that commit, that is a STOP). Deepen a
+shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/names-pair-2026-12-14`, never forced, never with --no-verify, only from the repository's own
+checkout, and never an equal head. NO PULL REQUEST, EVER. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md`
+on the chair's record (`lane/chair-2026-11-08`) whole: it binds you, points 15 and 16 above all.
+
+BY POINTER. `prompts/START-NAMES-PAIR-2.txt` in this chair's folder on the record binds you word for word, with your
+number read for its, in these parts: its paragraph BY POINTER (and so every paragraph of START-NAMES-PAIR-1 it names:
+WHAT YOU READ FIRST, THE OWNER'S WORD, AS RULED, WHAT STANDS TODAY, YOUR MESSAGES); its changes (b) THE EDGE GUARD IS
+A RULE, (c) THE FACES ARE THE OWNER'S WORD AND NOT YOURS TO WIDEN, (d) NO GOLDEN, NO PIN AND NO STORED PICTURE IS
+TAKEN AGAIN BY YOU and A BIRTH THAT MOVES IS A STOP, (e) its last two sentences, (f) FOR THE OWNER; THE OWNER'S LINE;
+NO HELPERS. Its change (a) is DONE: you merge nothing. YOUR STATE is the same file as your predecessors',
+`docs/chair/2026-12-13/nineteenth/names-pair/STATE.md`, in a new last section "# NAMES PAIR 3". Your close is `NAMES
+PAIR 3 BUILT <sha>` (which batches are pushed) or `NAMES PAIR 3 STOP <where>`.
+
+YOUR PREDECESSOR'S RESUME PLAN, the last section of that STATE, IS YOUR ORDER, read with this file and with N-133
+point 5 and N-135 point 5 on the record.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: the plan's point 1 (your lane at the commit you were
+   given; `npm ci`; the three push gates; by name and green: the edge guard,
+   `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`, the tests of the office's
+   faces); one line saying you hold your seating message. Do not end your turn there.
+
+2. THE SEAM, FIRST (N-135 point 5): ONE OFFICE HAS ONE WORD ON ONE PAGE. The plan's point 2, as measured there: the
+   seat's row and its keeper's sentence take the office already in its face from a caller OUTSIDE the engine's core,
+   by an option that, absent, prints today's word; no module of the core imports the door; the callers inside the core
+   keep today's word and are lines of your account. Red first over the born towns; one plant a caller; THE GUARANTEE'S
+   TEST GROWS WITH THE SEAT'S ROW IN THE SAME COMMIT, red first, since the seat's row reaches a reader's page (N-133
+   point 5). The two tests that compare the seat's row with the card are re-aimed only if they pin today's word,
+   signed by you and listed.
+
+3. THEN THE BATCH BUILT AND NOT PUSHED: the plan's point 3, rebuilt exactly as it is written out there (the powers'
+   view's keeper place, the pair; the maker's alone, so it is listed in the guarantee's head and is no case of it),
+   with its fourth case red first and its plant.
+
+4. THEN THE PLAN'S POINT 4, in its order, a batch a commit, PUSHED AFTER EACH: lists and tables; exports; speech and
+   sentences; the inputs of the AI's prose. For every surface that can reach a reader's page the guarantee's test
+   grows in the same commit, red first. A batch you cannot close whole inside your line is not begun: close first.
+
+THE GUARANTEE (N-73 point 1 (b) (vii); N-133 point 5): WHAT IS WITHHELD IS WITHHELD IN BOTH WORDS. Its test runs green
+by name before every push. ANYTHING OF WHAT A READER'S PAGE COULD SHOW COMES TO THE CHAIR BY MESSAGE ALONE and goes
+into no file. YOUR LANE IS NAMED TO THE JOINER ONLY AT ITS CLOSE, after the chair reads that test as it then stands.
+
+YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+comes first. End each message with one line, `context, by my estimate: <figure>`. Every time you write comes from
+`date -u`.
