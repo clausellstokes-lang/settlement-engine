@@ -23,6 +23,8 @@ errors and 40 warnings, each exit 0 and equal to FIFTH JOIN 2's. Sent to the cha
 
 | 10 | JOIN CURES 2's, `lane/join-cures-2-2026-12-13` (N-96 points 3 and 4) | `02eb03e6b021d1d83eaec3ca7cc689f7c544ae7a` (read by name at 23:51 UTC: equal) | `3ea9737dd2` | NONE; the tree equals git's own merge; the lock file unchanged. Made before merge 9, the cheaper first (N-96 point 4) | 18 files by name, 23:52 to 00:07 UTC: the 11 test files the merge changes and the seven walkers its registers feed: 16 green, 2 red (322 of 324 tests green). GREEN NOW, each red in the runs: the anchors' walker (29), the manifest (11), `poolDominance`, `noLegacyFactionReaders` (both arms), `presumedThings`, `economyReadModelCoverage`, `ruinFilterRoster`, `samenessCensus`, the park-debt arm. Red, as classed: `factLayers` (`ConfigurationPanel.jsx` alone, the look's held row; `PowerRegister.jsx` gone), the lighting census (4,248, held) | at the push |
 
+| 9 | TABS BUILD 4's, `lane/tabs-build-2026-12-13` (N-96 point 4; A TAB'S SWITCH STAYS HELD) | `24ade437cb5b8ae2c0528929d21be0539f32df2a` (read by name at 00:11 UTC: equal) | `38033a5ecf` | NONE; the tree equals git's own merge; the lock file unchanged | 19 files by name, 00:11 to 00:12 UTC: the 17 test files the merge changes and the two walkers that read every test file: 17 green, 2 red (203 of 205 tests green). BOTH THE TABS' LANE'S, its own files, by a glance (not measured at its tip): `negativeAssertionAnchor.walker`, 10 bare negatives in 6 of the lane's new `tests/security/*ReadsThePage` and `*ReadThePage` files (`campaignPartsReadThePage` 2, `dailyLifeReadsThePage` 1, `liveCardReadsItsPage` 3, `openingTabReadsThePage` 1, `simulationRailReadsThePage` 1, `unaffiliatesOnAReadersPage` 2); `mutationCoverageManifest` TOTALITY, the lane's 10 new security test files with no entry | at the push |
+
 ### Merge 8: the four red files, classed by the tables (nothing measured again)
 
 | file | the failing case | class |
@@ -157,19 +159,20 @@ NAMED BY NO TABLE, ONE LINE EACH:
 The supply tables are out of first paint (JOIN CURES 1's unit 1); raw equals that unit's own figure. Nothing recorded
 again; the budgets stay red as at the base, for the one signing.
 
-## RESUME PLAN (FIFTH JOIN 3; CLOSED after the runs, 2026-12-13; a successor starts here alone)
+## RESUME PLAN (FIFTH JOIN 3; CLOSED at its line after merge 9, 2026-12-14; a successor starts here alone)
 
 1. As FIFTH JOIN 1's plan, step 1. Then read this section, and the record's entries newer than N-93 that name the join.
 2. MADE: merge 8 (JOIN CURES 1's lane), pushed `739d33936a` at 20:39 UTC; JOIN CURES 2 is cut there (N-85, N-87).
 3. MADE: THE ONE SET OF RUNS, every directory FIFTH JOIN 2's plan lists and `tests/architecture/`, the table above.
    Nothing recorded again; nothing cured.
-4. MERGE 10 MADE (above). NEXT, NAMED TO THE JOINER BY SHA (read on the record at `707119f5e4` at 23:50 UTC): MERGE 9,
-   `lane/tabs-build-2026-12-13` at `24ade437cb5b8ae2c0528929d21be0539f32df2a`, and MERGE 10,
-   `lane/join-cures-2-2026-12-13` at `02eb03e6b021d1d83eaec3ca7cc689f7c544ae7a`, in the order the joiner finds cheaper
-   (N-96 point 4; A TAB'S SWITCH STAYS HELD); MERGE 11, `lane/site-page-signin-2026-12-08` at
-   `f86a2b73278d20967688b24e978bd7fc634403d6` (N-97 point 3: a conflict in a file of the product is a stop, said with
-   the file's name). Each read by name first. After each merge, its own test files by name and the push; a red of the
-   table above is named by its line and not measured again. Then each lane a later entry names by sha.
+4. MERGES 10 AND 9 MADE AND PUSHED (above), 10 first as the cheaper (N-96 point 4). MERGE 11, the sign-in's, WAITS FOR
+   SIGNIN 19's CLOSE at the tip the chair then names (N-100 point 2 (a), amending N-97 point 3): NOT TRIED BY THIS SEAT.
+   By `git merge-tree` at merge 10's tip (no write), the sign-in's lane at `f86a2b7327` conflicts in `src/App.jsx`,
+   `src/components/howto/LivingWorldTab.jsx`, `src/config/pageBackgrounds.js` and `tests/design/siteGrammarSheet.test.js`:
+   by N-97 point 3 a conflict in a file of the product is a stop, said with the file's name.
+   NEXT FOR A SUCCESSOR: each lane an entry of the chair names by sha (merge 11 at the tip named after SIGNIN 19's
+   close), read by name first; after each merge its own test files by name and the push; a red of the tables above is
+   named by its line and not measured again.
 5. The scratch first-paint tool is lost with this container: it copies the three functions named above and sums size,
    gzip 9 and Brotli 11 over the entry's static closure.
 
