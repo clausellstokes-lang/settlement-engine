@@ -42,7 +42,7 @@ import { cardTieLines } from '../../domain/relationships/cardTies.js';
 import { relationshipEngagementCards } from '../../domain/display/stateProse/relationshipsDeskRead.js';
 import { buildDossierEntityIndex, entityIdFor, slugifyEntity } from '../../domain/dossier/entityLinks.js';
 import { factionIdFromName } from '../../lib/entities.js';
-import { cardHouseOf, cardPowerLine, firstPowerOf, governingNameOf, powerOrderOf } from '../../domain/people/cardPowers.js';
+import { cardHouseOf, cardPowerLine, firstPowerOf, governingNameOf, powerOrderOf } from '../../domain/people/cardPowers.js'; import { OFFICE_FACES, seatOfficeInFace } from '../../domain/people/officeFace.js'; // NAMES PAIR 2
 import { seatKeeperOf } from '../../domain/people/seatKeeper.js';
 import { cardStandingLine, cardFirstOfWeights } from '../../domain/display/cardStandingRead.js';
 import { ownerGenerationContracts } from './generationContracts.js';
@@ -795,7 +795,7 @@ function npcsSlice(active) {
       powers: Array.isArray(n?.memberships)
         ? n.memberships.map((m) => ({ power: m?.power || null, rank: m?.rank ?? null }))
         : [],
-      powerLine: cardPowerLine(n, powerOrder, governingName, !!keeper && keeper.id === n.id) || null, // COHERENCE-POWERS: the leader's office (screen parity; F7: an empty seat's keeper)
+      powerLine: cardPowerLine(n, powerOrder, governingName, !!keeper && keeper.id === n.id, seatOfficeInFace(n, s, OFFICE_FACES.PAIR, !!keeper && keeper.id === n.id)) || null, // NAMES PAIR 2: a card prints the office as the pair. COHERENCE-POWERS: the leader's office (screen parity; F7: an empty seat's keeper)
       power: n?.power || 0,
       standingLine,
       firstOfLine,

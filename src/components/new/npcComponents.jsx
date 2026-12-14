@@ -25,10 +25,10 @@ import { whereaboutsLine, whereaboutsBadge } from '../../domain/roads/whereabout
 import { cardTieLines } from '../../domain/relationships/cardTies.js';
 import { cardPowerLine, cardPowerNames, cardHouseOf, governingNameOf } from '../../domain/people/cardPowers.js';
 import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../domain/people/cardDoor.js'; // AR-17: the role word
-import { keeperFormOf, seatKeeperOf } from '../../domain/people/seatKeeper.js';
+import { keeperFormOf, seatKeeperOf } from '../../domain/people/seatKeeper.js'; import { OFFICE_FACES, officeInFace, seatOfficeInFace } from '../../domain/people/officeFace.js'; // NAMES PAIR 2: the office's door, in its face
 import { shownHonorificOf } from '../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf, handlerNameableOf } from '../../domain/people/allegiance.js';
-import { rowMarkText } from '../../domain/display/crisisStoppedRow.js'; import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld, roleSearchWordsOf } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door
+import { rowMarkText } from '../../domain/display/crisisStoppedRow.js'; import { copiedRoleAsHeld, roleSearchWordsOf } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door
 import {
   NPC_GOALS, NPC_ROLE_ARCHETYPES, npcFacetOf,
 } from '../../domain/npc/npcBank.js';
@@ -305,7 +305,7 @@ export function NPCInlineCard({
   // The card's house, then its standing in each power by rank (PEOPLE-5A, M-1b). PEOPLE-6 LINKS:
   // the house is a door to its Institutions card; a minted face's door is its power's card.
   const cardDoor = cardInstitutionDoorOf(npc, settlement);
-  const cardPowerTail = cardPowerLine(npc, [], governingNameOf(settlement), !!npc?.id && seatKeeperOf(settlement)?.id === npc.id); // COHERENCE-POWERS: the leader's office (F7: an empty seat's keeper, its caretaker's form)
+  const cardKeeps = !!npc?.id && seatKeeperOf(settlement)?.id === npc.id; const cardPowerTail = cardPowerLine(npc, [], governingNameOf(settlement), cardKeeps, seatOfficeInFace(npc, settlement, OFFICE_FACES.PAIR, cardKeeps)); // NAMES PAIR 2: a card prints the office as the pair. COHERENCE-POWERS: the leader's office (F7: an empty seat's keeper, its caretaker's form)
   const cardLineTail = cardDoor || cardPowerTail;
   // PEOPLE-6 LINKS step 2 (the owner's word): a face's heading is its full name alone, and its
   // role is the honorific of its institution's title, on its own row under the door. The card's
@@ -315,7 +315,7 @@ export function NPCInlineCard({
   const honorific = shownHonorificOf(npc, settlement, placeSettlement || settlement) || cardRoleWordWithheldOf(npc, placeSettlement || settlement); // COHERENCE-POWERS-3 (F7): an empty seat's keeper; AR-17: a gendered honorific withheld (no sex in hand) leaves the card's own role word, as production's players' card printed it
   const nativeRole = cardDoor ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role)
     ? humanizeNpcFacet(npc.role)
-    : (officeAsHeld(npc) || ''); // 127-33: printed through the door
+    : (officeInFace(npc, settlement, OFFICE_FACES.PAIR) || ''); // 127-33: printed through the door; NAMES PAIR 2: a card's face, the pair
   const showRoleArchetype = roleArchetype
     && String(roleFacet) !== String(npc.role || '');
   const hasSubline = Boolean(nativeRole || showRoleArchetype || cardLineTail || honorific);

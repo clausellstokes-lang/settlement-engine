@@ -16,7 +16,7 @@ import { officeAsHeld } from '../../data/officeHolderForms.js';
 import { officeFamilyOfForm, officeOwnTitleOf, officePlainTitleOf, TODAY_FAMILIES, todayOfficeTitle } from '../../data/cultureOfficeTitles.js';
 import { honorificSexOf } from '../../data/holderTitleForms.js';
 import { resolveSettlementCulture } from '../resolveCulture.js';
-import { cardOfficeOf } from './cardPowers.js';
+import { caretakerFormOf, cardOfficeOf } from './cardPowers.js';
 import { governmentOf } from './seatKeeper.js';
 
 /** The three faces a caller names. @type {Readonly<{ PAIR: 'pair', OWN: 'own', PLAIN: 'plain' }>} */
@@ -53,4 +53,19 @@ export function officeInFace(card, settlement, face, role) {
   const plain = words.plain ?? held;
   if (face === OFFICE_FACES.PLAIN || !words.own) return plain;
   return face === OFFICE_FACES.OWN ? words.own : `${plain} (${words.own})`;
+}
+
+/**
+ * THE CARD'S SEAT OFFICE IN ITS FACE (NAMES PAIR 2, the callers): the card's own seat office (`cardPowers.js ::
+ * cardOfficeOf`) in the face the caller names, or as `officeAsHeld` prints it where the card holds none. The keeper of an
+ * empty seat holds it in the caretaker's form (`cardPowers.js :: caretakerFormOf`) of the office in its face: "Acting Mayor
+ * (Burgomaster)". No crown passes this door (`TODAY_FAMILIES` holds no sovereign), so no Regent is made from a pair.
+ * @param {unknown} card @param {unknown} settlement @param {'pair' | 'own' | 'plain'} face @param {boolean} [keeper]
+ * @returns {any}
+ */
+export function seatOfficeInFace(card, settlement, face, keeper = false) {
+  const office = cardOfficeOf(card);
+  if (!office) return officeAsHeld(card, office);
+  const shown = officeInFace(card, settlement, face, office);
+  return keeper && shown ? caretakerFormOf(shown, governmentOf(settlement)) : shown;
 }

@@ -198,3 +198,79 @@ point 4 below if a later unit moves births.
 4. Scratch proofs (never committed): `gen.mjs` (the golden corpus) and `gen2.mjs` (360 random births, seeds
    `np2-<tier>-<n>`) write each town's digest and its gzipped record; `compare.mjs` walks every differing leaf. Rebuild
    them from this STATE's words if a later unit moves births.
+
+# NAMES PAIR 2
+
+A builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the successor of NAMES PAIR 1 by
+pointer. Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-PAIR-2.txt` on the record at `30a4ba124516`
+(sha256 `309370c4...c89ac3bf`, matched at seating). Seated 09:08 UTC on 2026-12-14 at `7e61ec182e6e` (checked letter for
+letter). This seat's session: session_01FbPLbdiwTDQvm7dspaUcYY.
+
+## THE UNITS
+
+| unit | what | sha |
+|---|---|---|
+| (a) | ONE MERGE of the join, `lane/fifth-join-2026-12-13` at `97f42cac3ad0` (read by name 09:10 UTC): no conflict; the packet manifest not staged | `900b909e4` |
+| (c) batch 1 | THE CARD'S POWER LINE PRINTS THE PAIR: the card, its twin, the printed dossier's card | this push |
+
+## THE BASE ON THE MERGED TREE (at `900b909e4`)
+
+- The edge guard by name: 3 of 3 green (no STOP).
+- The three gates: the type ratchet 167 (ceiling 167); the strict domain gate 1113 (ceiling 1113); the linter 0 errors, 40
+  warnings. All exit 0.
+- By name, the 167 test files that import `cardPowers.js`, `peopleView.js`, `npcComponents.jsx`, `pdf/lib/viewModel.js` or
+  `officeFace.js`: on the cure 9 files red, 22 cases; the same 9 files run on the base worktree at `900b909e4`: the same 22
+  cases red, case for case (`voicePlan` 1, `writerReach.walker` 9, `handlerNotCrossed` 2, `peopleRollProves` 5,
+  `pdfCureChainVenture` 1, `pdfCureLeadingExportRoutes` 1, `safetyReaderBytes` 1, `houseDescReadCensus` 1,
+  `journalForceNoProvenance` 1). The base's own; nothing new.
+
+## BATCH 1: THE CARD'S POWER LINE (face PAIR)
+
+- `src/domain/people/officeFace.js`: `seatOfficeInFace(card, town, face, keeper)`, the card's own seat office in its face;
+  the keeper of an empty seat holds it in the caretaker's form of that face ("Acting Mayor (Burgomaster)"). No crown passes
+  the door (no sovereign family is written today), so no Regent is made from a pair.
+- `src/domain/people/cardPowers.js` (ENGINE CORE: IT IMPORTS NO DOOR): `cardPowerLine` takes an optional fifth argument,
+  the office as the caller prints it; absent, as today.
+- The callers, PAIR: `src/components/new/npcComponents.jsx` (the power line, and the native role of a card with no house
+  door), `src/components/organic/proving/peopleView.js` (`powerTailOf` takes the town; the native role),
+  `src/pdf/lib/viewModel.js` (the person entry's `powerLine`). Imports folded into existing lines: no cited line moves.
+- RED FIRST: `tests/domain/people/officeFacePowerLine.test.jsx` (new), 3 cases, red on the merged base (the power line
+  read "Mayor, first of Town Council" where the pair is "Mayor (Burgomaster)"), green on the cure. Over one born town of
+  every culture at every size (seeds `np2-<culture>-<size>-0`): 49 leaders, 24 print a pair or a culture's plain word, in
+  all 11 cultures; one born keeper of an empty seat (Latin metropolis). ONE PLANT A CALLER (the face PAIR made OWN), each
+  red, each taken out, sha256 equal: `npcComponents.jsx` `7c57a2daaab36c3d`, `peopleView.js` `b62c0bdb63b0c9fb`,
+  `viewModel.js` `45670c1ea838a538` (first 16 hex each).
+- The edge guard by name before the push: 3 of 3.
+- NOTHING BORN MOVES: only print sites changed; no generator, no stored field.
+- A SEAM WHILE BATCHES LAND: until every caller is wired, one town can print the pair on the card and today's plain word
+  on the seat row. The lane is not named to the joiner before the guarantee stands and the chair has read it.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `seatOfficeInFace` (keeper) | a first draft made a crown's keeper the Regent from the plain word | the caretaker's form of the office in its face | no crown passes the door: the branch guarded a thing supposed (N-77 point 2 (a)) |
+
+## LISTED FOR THE JOIN'S ONE SIGNING
+
+- Nothing yet: no golden row, no stored picture, no pin re-taken.
+
+## RESUME PLAN (current at every push; a successor on another account starts here alone)
+
+1. Deepen; `git fetch origin lane/names-pair-2026-12-14`, stand on its tip; `npm ci`. Read COMMON-NINETEENTH, START-NAMES-PAIR-2
+   and START-NAMES-PAIR-1 on the record, this STATE whole (both sections), N-127 point 7 (b) and every chair entry newer than
+   N-128 that names this seat or lane.
+2. Base figures above are this tree's (N-96 (d)).
+3. NEXT: UNIT 8, THE GUARANTEE (what is withheld is withheld in both words), red first, before any further batch; then run
+   it by name before every later push. Then the callers' batches in this order: (2) the keeper's forms and the house rows
+   that name the leader, OWN (`seatKeeper.js :: keeperFormOf` and its line, `seatKeeperDisplay.js :: connectionOf`; the
+   door imports `seatKeeper.js`, so a cycle is met: break it by moving `governmentOf`'s read, or pass the faced office in,
+   as `cardPowerLine` does); (3) the seat row (`dossier/powerStrata.js`) and the powers' view (`people/patronage.js ::
+   dmPowerViewOf`), PAIR; (4) lists and tables (`institutionTable.js`, `SessionMode.jsx`, `GalleryMemberVisibility.jsx`,
+   `SettlementDetailEditNames.jsx`, `ChroniclePanel.jsx`, `SuccessorPrompt.jsx`, the tie rows through `copiedRoleAsHeld`),
+   PAIR; (5) exports (`tonightSheet.js`, `generateWorldBook.js`, `generateCampaignPDF.js`), an entry of a person PAIR, a
+   sentence OWN; (6) the speech and the sentences (`voicePlan.js`, `plotHooks.js`, `entities/npcs.js`), OWN. ENGINE CORE
+   (no door): `npcProfile.js`, `cardPowers.js` keep the plain word, lines of the account. Generators write at birth: never
+   wired. Then units 5, 6, 7, 9, 10.
+4. Scratch: `census.mjs` births one town per culture and size (seeds `np2-<culture>-<size>-<i>`) and lists each leader's
+   held word and three faces; rebuild from this line.

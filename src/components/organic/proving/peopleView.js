@@ -37,14 +37,14 @@ import { cardFirstOfWeights } from '../../../domain/display/cardStandingRead.js'
 import { whereaboutsLine, whereaboutsBadge } from '../../../domain/roads/whereaboutsDisplay.js';
 import { cardTieLines } from '../../../domain/relationships/cardTies.js';
 import {
-  cardPowerParts, cardPowerNames, cardHouseOf, governingNameOf, cardOfficeOf, caretakerFormOf, groupCardsByFirstPower,
+  cardPowerParts, cardPowerNames, cardHouseOf, governingNameOf, groupCardsByFirstPower,
   UNRANKED_GROUP, NO_POWER_GROUP,
 } from '../../../domain/people/cardPowers.js';
 import { cardInstitutionDoorOf, cardRoleWordWithheldOf } from '../../../domain/people/cardDoor.js';
 import { seatKeeperOf } from '../../../domain/people/seatKeeper.js';
 import { shownHonorificOf } from '../../../domain/people/seatKeeperDisplay.js';
 import { allegianceOf, handlerNameableOf } from '../../../domain/people/allegiance.js';
-import { officeAsHeld } from '../../../data/officeHolderForms.js';
+import { OFFICE_FACES, officeInFace, seatOfficeInFace } from '../../../domain/people/officeFace.js'; // NAMES PAIR 2: the office's door, in its face
 import { roleSearchWordsOf } from '../../../data/copiedRoleAsHeld.js';
 import { NPC_GOALS, NPC_ROLE_ARCHETYPES, npcFacetOf } from '../../../domain/npc/npcBank.js';
 import { humanizeNpcFacet } from '../../new/NpcLifecycleControls.jsx';
@@ -120,9 +120,8 @@ export function groupsOf(npcs, settlement) {
  * where the card holds the governing seat, then the card's standings by rank, EQUAL RANKS A TO Z by the power's printed
  * name (E-83 ruling 3; E-86 point 2). '' for a card in no power.
  */
-export function powerTailOf(card, governing, keeper) {
-  const held = officeAsHeld(card, cardOfficeOf(card));
-  const office = held && keeper ? caretakerFormOf(held, governing) : held;
+export function powerTailOf(card, governing, keeper, town = null) {
+  const office = seatOfficeInFace(card, town, OFFICE_FACES.PAIR, keeper); // NAMES PAIR 2: a card prints the office as the pair
   const parts = cardPowerParts(card, []);
   const seat = office && governing ? parts.find((p) => p.power === governing && p.rank === 1) : null;
   const rest = seat ? parts.filter((p) => p !== seat) : parts;
@@ -154,10 +153,10 @@ export function personOf(npc, { page, town, reader, placeNames, canAuthorNpc, ed
   const roleFacet = npcFacetOf(shownCategory === npc.category ? npc : { ...npc, category: undefined }, 'role');
   const roleArchetype = NPC_ROLE_ARCHETYPES.includes(roleFacet) ? humanizeNpcFacet(roleFacet) : '';
   const cardDoor = cardInstitutionDoorOf(npc, town);
-  const cardPowerTail = powerTailOf(npc, governingNameOf(town), !!npc?.id && seatKeeperOf(town)?.id === npc.id);
+  const cardPowerTail = powerTailOf(npc, governingNameOf(town), !!npc?.id && seatKeeperOf(town)?.id === npc.id, town);
   const cardLineTail = cardDoor || cardPowerTail;
   const honorific = shownHonorificOf(npc, town, page) || cardRoleWordWithheldOf(npc, page);
-  const nativeRole = cardDoor ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role) ? humanizeNpcFacet(npc.role) : (officeAsHeld(npc) || '');
+  const nativeRole = cardDoor ? '' : NPC_ROLE_ARCHETYPES.includes(npc.role) ? humanizeNpcFacet(npc.role) : (officeInFace(npc, town, OFFICE_FACES.PAIR) || '');
   const showRoleArchetype = roleArchetype && String(roleFacet) !== String(npc.role || '');
   const hasSubline = Boolean(nativeRole || showRoleArchetype || cardLineTail || honorific);
   const goalFacet = npcFacetOf(npcGoalShownOf(page, npc), 'goal');
