@@ -9228,3 +9228,193 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     2, LOOK FRAME 8, NAMES BUILD 6, ENGINE-CURE 21, JOIN CURES 5, PEOPLE VOICES 3, PEOPLES COUNT 1. The next place
     that frees goes to the plain surface's last seat (to brief: the Guide with the pills; point 4 (b) and (c); the
     four rows of N-112 point 3 (b) (iii); the credit error's recovery; then the guard).
+
+- **N-115 FIND 2 CURED AND READ: S5 STANDS, THE PROOFS WHOLE RUN; MERGES 21 TO 23 MADE, THE JOINER CLOSED; THE FIRST
+  PAGE CARRIES TWO LAZY CHUNKS SINCE MERGE 15: CURED BEFORE RELEASE; FOUR BUILDERS CLOSED AND FOUR SEATS BRIEFED
+  (written 05:40 UTC on 2026-12-14).**
+  - 1. THE VEIL.
+    - (a) SERVER-VEIL 29's cure of find 2, `1c967323090acac7db75de75c3986b7b39f99ac7`: red first, chain and twin
+      together, one plant. READ BY THE CHAIR LINE BY LINE, with every other place on both sides that takes the names:
+      IT STANDS. THE GUARANTEE: THE RECORD'S MASK MEETS A WITHHELD NAME IN THE SPELLING THE DOOR'S LABEL WRITES IT.
+      WITH FIND 1 NAMED (N-107 point 8) AND FIND 2 CURED AND READ, S5 STANDS. There is no further reader.
+    - (b) ONE ROW MORE NAMED, NOT BUILT, by its label alone: HELD WITH THE REALM'S DOOR.
+    - (c) THE PROOFS WHOLE, ORDERED at 04:58 UTC, once, at that commit: what differs from the last proven tree must be
+      exactly S5, the powers' wants and this cure, by cause and count; then the owner's table in both trees; then the
+      cost row and its pin; anything else is a stop by message alone. STARTED 05:02 UTC, due about 06:25 UTC; the
+      lane's STATE with a RESUME PLAN from which a successor runs them alone was pushed first,
+      `f8a2b3a7a7779a36194d97e6f1494e8dd7f6743e`. Of 3,781 cases 3,772 are green, eight are the base's reds and one is
+      skipped at the base too (it runs only against a real database).
+    - (d) ROW T, FOUND BY THE CHAIR IN PASSING while it measured an answer for the owner: OPEN. Asked of the veil's
+      builder by message alone; nothing of where. THE VEIL'S MIGRATION STAYS OFF THE OWNER'S CHECKLIST until the
+      proofs are whole and row T is ruled and, if a cure is ordered, cured and read once.
+    - (e) A defect of a town's own page that the veil's builder measured is ruled apart from the veil: row F of point
+      3 (d).
+  - 2. THE OWNER'S WORD of about 05:12 UTC, a question, answered in chat: whether a settlement serves as a reference
+    that a DM and the players look things up in. ANSWERED from the code and from 36 born towns, the players' copy
+    beside the maker's: the search finds the dossier's own objects on both pages; names in a text are doors to their
+    cards; by default the players' copy holds every person, nearly every house, service and tie, and none of a
+    person's secret, goal or hooks. NOTHING IS ORDERED BUILT. NAMED TO HIM, NOT BUILT unless he says so: a tie's
+    debts, leverage and line of tension kept on the maker's side until shown; a couple's and the roots' line on the
+    players' page (N-96 point 2 (f), N-108 point 1).
+  - 3. THE JOIN.
+    - (a) MERGE 21 MADE (the rumors' lane), tip `51b1991ab269faefeda0b3429f4af6849da5e4e3`. MERGE 22 MADE (the hosted
+      words' lane at `29a7588c2004`), tip `502412ba9fbb7fd2a1471e53fee25b430a9e6771`. Each: no conflict, the gates
+      equal, no birth moves; the shared bundles' eleven reds are the base's; nothing deployed.
+    - (b) MERGE 23 MADE (the engine cure's lane at `ef61e8cfda23db5960a3a32fa9a6dfebf5b56f80`): no conflict, the gates
+      equal, the two laws and the three printed-figures security files green, NO BIRTH MOVES. FIFTH JOIN 5 CLOSED
+      WHOLE near its line: `FIFTH JOIN 5 CLOSED 728f4b5e7c1866c2048bc5ca046e8668b268dc40` (05:29 UTC); merges 16 to 23
+      are its sitting's. Its reds by class, none cured by it: one inventory row for the engine cure's new test file;
+      the twelve mill rows (point 3 (c)); two lines the word-to-thing walker names, one of the voices' and one of the
+      rumors' (point 8 (c)). FIFTH JOIN 6 IS BRIEFED (`prompts/START-FIFTH-JOIN-6.txt`), by pointer, seated once this
+      entry stands: each lane the chair names by sha, the house names' lane first; a wide lane measured before it is
+      begun; it stands at a pushed merge whenever its turn ends.
+    - (c) JOIN CURES 5: step 1 and five units pushed, `39356d4ae1fb04ecc252f181e4bcb4480fb1af23`, no line of the
+      product moved. It stands now at `1a3eebe6ce412e543f2e686026b1569c5235d08d`. ITS STOPS RULED (05:01 and 05:18
+      UTC). The supply tables on the first page: THE CUT IS AT THE NARROWEST EDGE, NEVER AT A CEILING; it measured
+      that no edge can be cut without making a path wait, and stopped: THE ROW IS TAKEN FROM IT (point 4). The ledger
+      guard: SIGNED, re-aimed to the label the joined kit prints, one plant. The dead row of the faction readers:
+      SIGNED, re-keyed by identity, no row added. The twelve lines that say a mill: NO REGISTER ROW: the pattern is
+      made to mean the grain mill, red first, one plant. THE CENSUS OF ROOTS: SIGNED, A RE-RECORD OF ONE SITE, 46 to
+      47 whole-src: the staple's keep, on a stream of its own keyed by the town's seed and the house, which takes no
+      draw of the world's sequence (STAPLE BUILD 6 under N-21 point 4); proved one site and nothing else first.
+    - (d) ROW F, NEW, ITS OWN COMMIT: A NAME PICKED FOR AN EVENT IS STORED WHOLE. The label cuts a known kind's prefix
+      alone and never a name at its dot; the spelling the label writes today is not moved. Measured first over every
+      shape of target; red first; one plant; every target the tests hand it today yields today's label; no birth
+      moves.
+    - (e) JOIN CURES 5 STANDS AT ITS LINE (05:38 UTC), not built whole, nothing unpushed, the lane at
+      `1a3eebe6ce412e543f2e686026b1569c5235d08d`. Nine units are built, the last two: the mill's pattern narrowed to
+      the grain mill (twelve to nought; one product file, a matcher no path reads at birth or print; seven stale rows
+      left the register by its own door) and the census re-recorded as signed, proved one site. ROW F IS OWED, its
+      measure begun in its RESUME PLAN. JOIN CURES 6 (to brief, by pointer, on that lane) takes row F and the reds
+      merges 21 to 23 brought.
+  - 4. THE FIRST PAGE. FOUND BY JOIN CURES 5 while it measured its row, with a build: since merge 15 the first page
+    loads twelve chunks, about 3,680,000 bytes raw and 1,052,000 gzip, where it loaded eight and 1,223,357 raw
+    (391,386 gzip) at the join before that merge. Two lazy chunks ride it. The economy's lane brought it, not the
+    meeting. READ BY THE CHAIR IN THE JOINED TREE: two eager modules import four modules that the build's own list
+    routes to a lazy chunk, and that chunk imports the lazy data whole.
+    - (a) RULED: CURED BEFORE RELEASE. It is a first screen (N-77 point 1 (b)) and a ceiling that would rise (N-96,
+      the fourth kept stop). NO CEILING IS RAISED. THE GUARANTEE: NO CHUNK OF THE FIRST PAGE IMPORTS A LAZY CHUNK
+      STATICALLY, AND THE FIRST PAGE'S CHUNKS ARE BY NAME THE ONES IT HAD BEFORE MERGE 15. The cure is by the build
+      file's own conventions, at the narrowest edge, edge by edge; never a path made to wait; never an excision
+      without its pin; no birth moves.
+    - (b) FIRST PAINT 1 IS BRIEFED (`prompts/START-FIRST-PAINT-1.txt`), a builder on a new lane at the join's tip: the
+      measure by a build first, the standing build tests its red-first arm, one plant.
+    - (c) THE SUPPLY'S TABLES ON THE FIRST PAGE go with it: about 64,600 bytes raw (14,700 gzip) on the eager data
+      chunk and 2,500 on the engine's core, because the region's readers and a generator read them at once. One more
+      look, bounded to one build. IF NO EDGE IS CUT WITHOUT MAKING A PATH WAIT, THE RISE IS SIGNED BY THE CHAIR: the
+      two build tests admit the two files by name, with a dated note and the bytes, listed for the one signing; a
+      third supply file on the first page still reddens. NAMED, NOT BUILT: the region's code rides the first page
+      while the Realm's door is shut.
+    - (d) SAID PLAINLY: the build tests read a build, and a seat's suite run without one saw none of this for three
+      hours. The join's closing read runs them after a build.
+  - 5. THE ECONOMY. ENGINE-CURE 21 CLOSED: `ENGINE-CURE 21 BUILT ef61e8cfda23db5960a3a32fa9a6dfebf5b56f80`. AFTER A
+    CHANGE OF RULING POWER THE POWERS' STORED SHARES TOTAL A HUNDRED, by the rule the players' relabel already keeps
+    (the largest remainder, moved verbatim to a leaf and read back); the words follow the shares as stored; where a
+    word fell, the clergy's line takes its margins form again by the settler's own test. Over 26 walks every total is
+    a hundred and every law at nought; undo whole in 13 of 13; red first; two plants; NO BIRTH MOVES. READ BY THE
+    CHAIR LINE BY LINE, the move inside the players' projection above all: IT STANDS. Its list SIGNED BY THE SEAT is
+    read: the 37 digests and the five figures are each explained by the unit; they stand, held for the one signing
+    with its first-paint bytes. NAMED, NOT BUILT: the rungs and the underworld's rule on a lowered word. Its table for
+    the owner (37 words that fall; one sentence moves in six rows) goes to him with ENGINE-CURE 20's and the staple's.
+  - 6. THE HOUSES' NAMES.
+    - (a) NAMES BUILD 6 CLOSED at its line: `NAMES BUILD 6 BUILT 393f566eaef41df2355da7fd1ba822106af6366c`. THE SCAN
+      OF THE DOOR'S CALLERS STANDS AT NOTHING PENDING (12 to 0): the print's defence chapter and headlines, a resource
+      row's needs, a printed link to a house, and the stored sentences through the door's twin; one find cured (the
+      print's institution card read the door on a display name, now on the stored name). The field: 317,618 printed
+      lines, one moved, the ruled Magic line.
+    - (b) THE DETECTOR'S ONE WORD MORE, left for the chair's overrule, is READ: the twin calls the door for every held
+      house on the record its page is handed. IT IS NO ROW THAT LETS A FILE OFF A GUARD: IT STANDS.
+    - (c) NAMES ROWS BUILD 6 IS BRIEFED (`prompts/START-NAMES-ROWS-BUILD-6.txt`), by pointer and by guarantee, on the
+      rows' lane: the names' lane merged one way, on the chair's word given in the brief; THE SIX'S ROWS AS RULED, one
+      culture a commit; the five's waiting rows' twins RELEASED to the builder (N-96 point 1 (e)), every sentence read
+      by the chair at its close; the goal's site; the plain column; the cremation rungs said in one message. THE
+      PAIRING on a house's card or row (N-73 point 1 (c)) is a later seat's, on a lane of its own, from the starting
+      table in the names' lane's STATE.
+  - 7. THE PLAIN SURFACE.
+    - (a) PLAIN REST 1 CLOSED: `PLAIN REST 1 BUILT 96023924bf3d7a7e52ae3bb74f423a3991fce617` (04:44 UTC): its ten
+      units; the Privacy page's sentence on a plan that lapses made true to the code, named for the owner's lawyer's
+      reading beside the Terms'; the hosted list written; the footer's mark kept, the owner's to decide. SAID PLAINLY:
+      it ran eight helpers inside its session, one a unit, against the count (N-100 point 1); all had ended before the
+      chair's question reached it. For that, its sentences are read whole by the chair before its list goes to the
+      owner, and every new start file says NO HELPERS.
+    - (b) PLAIN REST 2 IS BRIEFED (`prompts/START-PLAIN-REST-2.txt`), the successor on that lane: one merge of the
+      joined tree first, whose commit is then named to the joiner so that the first seat's work joins at once; THE
+      HOSTED LEFTOVERS as N-114 point 4 rules them (one sentence where the record holds no answer, in every place at
+      once, one test; one error reworded; the reset mail's line on the link's lapse PUT BACK letter for letter); THE
+      RECOVERY AFTER A CREDIT ERROR OPENS NO CARD THAT PROMISES A FREE NARRATIVE (red first); the pricing page's
+      answer on a plan that ends made true like the Privacy sentence; the four rows of N-112 point 3 (b) (iii); the
+      Compendium's operations. The seven sentences on what a share shows wait for the chair's word after the proofs.
+    - (c) THE LAST SEAT (the Guide's own rewrite, the pills, the guard) waits until every plain lane is joined.
+    - (d) PLAIN DOSSIER 2 CLOSED at its line: `PLAIN DOSSIER 2 BUILT 9c75b55cbf6b804fe1f2e6659cf39247a3467e29`. The
+      exports' rows are built (the print's heads and labels, the note that goes with a module, curt, every step kept);
+      two rows stand by a standing ruling; one is TAKEN BACK, since it reddens the holder that keeps a figure equal on
+      every surface, and builds only with the tab's row; one is named, not located. No security holder reddened. Its
+      signed list and its old beside new are read by the chair before the lane is named to the joiner.
+  - 8. THE VOICES.
+    - (a) PEOPLE VOICES 3 CLOSED: `PEOPLE VOICES 3 BUILT bfe3132a5e81dc8237a15d830f4cc5c1506b6093` (it supersedes its
+      first close at `e704dbf37e83`: two of the chair's messages reached it only after that close); the lane holds the
+      rumors' lane, merged once. Built: one line of a lawless place re-worded; the power's line ("Strength like that
+      of {power} draws envy as well as respect.", SIGNED: the chair's own failed on a plural name); two named pools
+      for a couple, so that a holder whose other has a card always names them, and the share that named them falls
+      away as a tuning value; the rumors' re-wordings through the converter; three anchors. 858 lines in 160 pools;
+      194 rumor lines in 70. No birth moves; nothing stored. Its lines are read by the chair before the lane is named
+      to the joiner.
+    - (b) A FIFTH RE-WORDING of the rumors, built in that last commit: the maker's note under a false rumor of a
+      person no longer says there is something against them, since every named person keeps a secret and not every
+      secret counts against its keeper (a sample of 285): it reads "Not this. What {target} does keep is on their
+      card." CORRECTED BY NAME (rule 18): the chair's message that orders it bears the label 05:02 UTC and was sent at
+      05:00 UTC.
+    - (c) THE SAMENESS FIGURE, TURNED (N-112 point 1 (e)), five towns a size on the maker's page: of a person's own
+      quotes, those whose words name nothing of the town are none of 5 in a village, 7 of 12 in a town, 4 of 12 in a
+      city; the cards' own quotes (a house's, a power's, a tradition's, a tension's) mostly name nothing by their
+      words and are read beside the thing they are of. ON IT THE CHAIR RULES THE ONE UNIT: THE LEAN. WHERE A PERSON
+      MAY SPEAK ON MORE THAN ONE GROUND, THE GROUND WHOSE LINE NAMES WHAT IS THE TOWN'S OWN IS SPOKEN FIRST: one
+      tuning weight in the plan's pick, the caps and every limit unmoved, nothing stored, no birth moved, the same
+      table turned again after it. The voices' next builder's (PEOPLE VOICES 4, to brief).
+    - (d) THE TWO LINES THE WORD-TO-THING WALKER NAMES (one of a lawless place, one of the rumors' nouns): NO REGISTER
+      ROW. Each declares the fact its ground already stands on, in the walker's own form, or is re-worded to name no
+      thing: the builder's choice (N-96 point 1 (b)). The same builder's.
+  - 9. THE LOOK. LOOK FRAME 8: unit 2 (the mount; its guard red first; three plants; first paint none added; nine
+    tests re-aimed, none of behaviour, for the chair's eye at its close) and unit 3 (18 pairs of pictures with their
+    list) pushed, `51be850e7dbb5d22f905aae71b34989ac027f626`. TWO FINDS. With the rail shut, the ribbon covers the
+    first letter of the town's name on a live Overview: RULED ITS OWN, one unit after its close's lists, red first in
+    a browser case: WITH THE RAIL SHUT, THE RIBBON COVERS NO LETTER OF THE PAGE AT ANY WIDTH THE PAGE IS SERVED AT. On
+    a visitor's desk page the margin's list is empty on every tab, since no live tab prints the heads it reads: NOT
+    BUILT, for the owner's eye before a tab's switch.
+  - 10. THE CULTURES. PEOPLES COUNT 1 SEATED at 04:58 UTC, `session_01FbPLbf1XsvotEHUY5NEass`, its lane
+    `lane/peoples-count-2026-12-14` made at `51b1991ab269faefeda0b3429f4af6849da5e4e3`, now at
+    `715757a6b0b181cd90f636ef28809ad3dae51ac2`: units 1 to 3 done.
+    - (a) FOUND: sixteen keyed tables; 4,212 entries marked by people. Among them: the East-Asian-inspired lists hold
+      Chinese, Japanese and Korean names and no Vietnamese or Filipino, with titles of one and offices of another; the
+      Celtic-inspired offices are of one people and 29 of 30 second halves of a place's name are another culture's;
+      the Mesoamerican-inspired lists hold 28 English words; 218 Greek-inspired entries are of another age than the
+      ruled one. Over 1,320 towns: a metropolis names about 82 people and 31 to 46 in a hundred of them share a given
+      name; a whole name is met twice in 88 towns, each time printed with the roster's qualifier.
+    - (b) THE NAME FORMS ARE NOT ON THE JOINED TREE: there every culture still draws a given name and a family name by
+      one rule. The ruled forms (N-15, N-18, N-29) stand, built for one culture and part of the others, on
+      `lane/name-forms-build-2026-12-13` at `51cb5a82bdaff05ce5b7e267fc80614f60f0fa38`, never named to the joiner.
+      That lane is measured for the join and named after the house names'; its next builder waits for the peoples'
+      count, since a form is a people's.
+    - (c) THE BAR A PEOPLE MUST MEET, RULED AS THE SEAT PROPOSED, a tuning value and the owner's to change: counting
+      only entries with no mark of another culture, age or invention, seventy given names a sex; sixty family names or
+      bynames where the people's rule draws the second part from a list; no second list where the second part is the
+      father's name; one name alone rides on the given lists. The anchor: no people reads thinner in its largest town
+      than the thinnest culture reads today. A PEOPLE SHORT OF THE BAR IS LISTED WITH ITS SHORTFALL, a candidate for
+      the words' research, never dropped unlisted. Sharing a given name within a town is no defect (N-112 point 1).
+    - (d) UNITS 4 TO 6 (05:35 UTC, the lane at `ead966df509640c3c90576db17427f59b7d910b3`). THREE PEOPLES STAND AT THE
+      BAR (the German, the Roman, the Norse); TEN ARE SHORT, each fillable by research but one people's old given
+      names; one people the split names is in no list at all. Each culture holds one people today but one, which holds
+      two. Of 1,320 towns 1,001 print at least one pairing that jars: an honorific of one people before another's
+      name, a half of the town's own name, a person's two names of two peoples. The titles stored by culture and the
+      cultures' office titles are read by no printing call today; only the face honorifics print. THE SIZE OF ONE
+      CULTURE: about 350 entries at the bar, five places in the code, fifteen test files, 42 golden rows; A TWELFTH ID
+      MOVES EVERY TOWN LEFT TO THE SEED. This goes to the owner before anything is built (N-73 point 1 (d), N-76 point
+      2).
+  - 11. SENT TO THE OWNER at about 04:50 UTC, two files: the rumors' lines with the mix as built, and the hosted words
+    old beside new with what the deploy needs, names only.
+  - 12. THE PLACES. Three run: SERVER-VEIL 29, LOOK FRAME 8, PEOPLES COUNT 1. Closed or at their line since N-114:
+    ENGINE-CURE 21, NAMES BUILD 6, FIFTH JOIN 5, PLAIN DOSSIER 2, PEOPLE VOICES 3, JOIN CURES 5. Seated once this
+    entry stands, which makes seven: PLAIN REST 2, NAMES ROWS BUILD 6, FIFTH JOIN 6, FIRST PAINT 1. The three places
+    left go, as each is briefed, to JOIN CURES 6, to the voices' next builder and to the site's defects by pointer;
+    then to the given names' research by people and to the pairing's builder. The veil's next builder takes
+    SERVER-VEIL 29's place at its close, by pointer and by guarantee.
