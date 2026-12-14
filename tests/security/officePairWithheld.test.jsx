@@ -26,6 +26,9 @@
  *   batch 5a (NAMES PAIR 4): tonight's sheet's people to voice, as a reader's Table View composes it
  *            (`OutputContainer.jsx` hands it `audience: 'reader'` on a reader's page), and the players' world book's
  *            notable figures (`generateWorldBook.js :: collectWorldBook`, mode 'player', made from the record as stored).
+ *   batch 5b (NAMES PAIR 5): THE MAKER'S ALONE, not read here: the campaign book's key people (`generateCampaignPDF.js ::
+ *            buildDigest`), made by its one caller (`CampaignFolder.jsx`) from the owner's record; the book has no players'
+ *            face.
  */
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';

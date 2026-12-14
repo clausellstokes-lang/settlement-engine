@@ -648,7 +648,7 @@ function buildDigest(d, campaignName, settlements, pageN) {
       d.setFont(BOOK_FAMILY,'bold'); d.setFontSize(7); st(d, INK);
       d.text(truncate(s(npc.name), 22), R_X, ry);
       d.setFont(BOOK_FAMILY,'italic'); d.setFontSize(6.5); st(d, BROWN);
-      d.text(truncate(s(officeAsHeld(npc)), 30), R_X, ry + 3); // 127-33: the one print door
+      d.text(truncate(s(officeInFace(npc, st_, OFFICE_FACES.PAIR)), 30), R_X, ry + 3); // 127-33: the one print door; NAMES PAIR 5: an entry of a person, THE PAIR
       ry += 7;
     }
 
@@ -1015,4 +1015,4 @@ export async function generateCampaignPDF(campaign, allSaves, opts = {}) {
     }
   } catch { /* analytics never breaks export */ }
 }
-import { officeAsHeld } from '../data/officeHolderForms.js'; import { copiedRoleAsHeld } from '../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { OFFICE_FACES, officeInFace } from '../domain/people/officeFace.js'; import { copiedRoleAsHeld } from '../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office, in its face (NAMES PAIR 5); at the end of the file, so no cited line moves

@@ -718,3 +718,100 @@ removed at the close.
    names; a probe test under `tests/`, deleted after its run, birthing the 66 towns (seeds `np2-<culture>-<size>-0`); a
    script outside the repository that mirrors `vite.config.js :: computeEngineSharedDomain` (every `src/domain` file a
    generator reaches by static import, transitively) and prints whether a file is in the core closure.
+
+# NAMES PAIR 5
+
+A builder seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe), the successor of NAMES PAIR 4 by
+pointer. Start file: `docs/chair/2026-12-14/twentieth/prompts/START-NAMES-PAIR-5.txt` on the record at `eb359af2390d`
+(sha256 `25bf448f...61f4b`, matched at seating). Seated 18:36 UTC on 2026-12-14 (the session made at 18:36:23) at `2ea35a08f8dc` (checked letter for
+letter). This seat's session: session_01ACmDYZs4rKQgsxwq2xh7T2.
+
+## THE UNITS
+
+| unit | what | sha |
+|---|---|---|
+| base | the three gates and the named guards at `2ea35a08f8dc` (below) | no commit |
+| batch 5b | THE CAMPAIGN BOOK: the digest's key people (PAIR); the ties' entries print nowhere and keep today's word | (this commit) |
+
+## THE BASE (at `2ea35a08f8dc`)
+
+- The three gates: the type ratchet 167 (ceiling 167); the strict domain gate 1113 (ceiling 1113); the linter 0 errors, 40
+  warnings. All exit 0. They equal NAMES PAIR 4's.
+- By name: the edge guard, `officePairWithheld`, `doorFormsWithheld`, and the seven `officeFace*` files: 10 files, 39 of
+  39 green.
+
+## BATCH 5b: THE CAMPAIGN BOOK (face PAIR: an entry of a person)
+
+- LOOKED AGAIN FIRST: neither `lane/players-gain-build-2026-12-14` (`c771f2318efa`) nor `lane/server-veil-2026-12-06`
+  (`5882d07dc8d7`) nor the join (`5c8a82e82daa`) changes `utils/generateCampaignPDF.js` or `officeFace.js` since the
+  merge base.
+- MEASURED: THE TIES' ENTRIES PRINT NOWHERE. `buildNPCConnections` gathers `role` (`:461`) and `partnerRole` (`:464`) for
+  each contact, and its drawing loop paints only the home town, the person, the contact and the contact's town; nothing
+  else in the file reads either field. Facing them would guard a thing supposed (N-77): they keep today's word, a line
+  of the account (signed below).
+- `src/utils/generateCampaignPDF.js :: buildDigest`: the key people's office line (`:651`) is `officeInFace(npc, st_,
+  OFFICE_FACES.PAIR)` where it was `officeAsHeld(npc)`; `st_` is the town its one caller hands it. The import at the
+  file's end: the office's door where `officeAsHeld` was (no other reader of it in the file); `copiedRoleAsHeld` stays.
+- WHICH SURFACES REACH A READER'S PAGE, MEASURED: none. The book's one caller is `CampaignFolder.jsx`, which hands it
+  each town as the owner's record (`audience: 'owner'`); the file has no players' face. THE GUARANTEE'S HEAD lists it
+  THE MAKER'S ALONE; no case of it.
+- RED FIRST: `tests/domain/people/officeFaceCampaignBook.test.js` (new), 2 cases over the 66 born towns (one book a
+  culture, read as painted): the Germanic town's mayor as a literal ("Mayor (Burgomaster)" beneath Luitgard Neumann);
+  every key person whose office pairs (18, in 9 of 11 cultures). Red 2 of 2 on the base (18 misses), green 2 of 2 on the
+  cure. ONE PLANT (PAIR made PLAIN at `:651`): red 2 of 2, 18 misses; taken out, `generateCampaignPDF.js` sha256
+  `43b329174e65d33d` equal.
+- THE EDGE GUARD by name on the cure: green, no edge added. `generateCampaignPDF.js` is under `src/utils`, outside the
+  engine's core closure.
+- NOTHING BORN MOVES: one print site changed.
+- NAMED FILES: the 37 test files that name the campaign book, its caller or the office's doors, with the edge guard, the
+  two withheld guarantees and `titleKeyDoor127`: on the cure 17 red cases; the same files on a base worktree at
+  `2ea35a08f8dc`: the same 17, case for case (`seatWordsOnce` 1, `observedShapeReaders.walker` 6, `writerReach.walker` 9,
+  `playerFilesAtRest` 1), and the new file's 2. The base's own; nothing new.
+- WORDS A VISITOR READS, old beside new: `FOR-THE-OWNER.md` point 8 (the maker's own book).
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| the campaign book's ties' entries (`generateCampaignPDF.js:461,464`) | the plan: THE PAIR by `copiedRoleInFace` | today's word, a line of the account | measured: both fields are gathered and never painted; the release bar |
+| `tests/security/officePairWithheld.test.jsx` | its head lists batches 1 to 5a | its head lists batch 5b THE MAKER'S ALONE | a comment line; no case changed |
+
+## LISTED FOR THE JOIN'S ONE SIGNING
+
+- Nothing: no golden row, no stored picture, no pin re-taken.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING
+
+T-1, T-4 point 10, T-7 point 3, T-12 (point 3 seats the brief), read at 18:36 UTC on the record at `eb359af2390d`.
+
+## FOR THE ONE WHO MERGES (every file outside docs this seat changed)
+
+- `src/utils/generateCampaignPDF.js` (line 651 and the import at the end).
+- Tests: `tests/domain/people/officeFaceCampaignBook.test.js` (new); `tests/security/officePairWithheld.test.jsx` (its head).
+
+## NAMED, NOT BUILT
+
+- The tie rows of the relationships tab: waiting on the chair's word.
+- Speech and sentences (batch 6), the AI's inputs (batch 7): the RESUME PLAN's order.
+- Units 5, 6, 7, 9 (current to batch 5b) and 10 of START-NAMES-PAIR-1.
+
+## RESUME PLAN (current at every push; a successor on another account starts here alone)
+
+1. Deepen; `git fetch origin lane/names-pair-2026-12-14`, stand on its tip; `npm ci`. Read COMMON-TWENTIETH and
+   START-NAMES-PAIR-5 on the record (`lane/chair-2026-11-08`), and by pointer START-NAMES-PAIR-4, -3, -2, -1; this STATE
+   whole; every chair entry newer than T-12 that names this seat or lane. Run by name: the edge guard,
+   `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`,
+   `tests/domain/people/officeFace*.test.*` (all green at this tip). The base figures above are this tree's (N-96 (d)).
+2. BATCH 5b: BUILT AND PUSHED (this section). The exports are whole.
+3. THE TIE ROWS WAIT: as NAMES PAIR 4's RESUME PLAN point 3 words it, on the chair's word naming the join's tip.
+4. NEXT, a batch a commit, pushed after each: (6) SPEECH AND SENTENCES, OWN: `voices/voicePlan.js:154`,
+   `dossier/plotHooks.js:530`, `entities/npcs.js:340`, `events/registry.js:304`. (7) THE AI'S INPUTS: `aiGrounding.js`,
+   `ai/personaSlicer.js`, `npc/npcBank.js`, `dossierSearch.js`, `display/warResolve.js`,
+   `summary/settlementQuickGuide.js`, `summary/tonightAtTheTable.js`, `traditions/traditionDescription.js`: a face each
+   by what it prints, PLAIN where it cannot be told. FOR EACH FILE FIRST: is it in the engine's core closure; a core file
+   keeps today's word unless an option is handed in from outside; a generator never. Then units 5, 6, 7, 9, 10 as
+   START-NAMES-PAIR-1 words them.
+5. Scratch to rebuild (never committed): a base worktree OUTSIDE the repository at the previous tip, `node_modules`
+   linked; run the named files there and on the cure with `--reporter=json --outputFile=<file>` and diff the failed case
+   names; a script outside the repository that mirrors `vite.config.js :: computeEngineSharedDomain` and prints whether
+   a file is in the core closure.

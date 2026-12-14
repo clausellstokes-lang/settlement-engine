@@ -57,8 +57,15 @@ Written by NAMES PAIR 2, NAMES PAIR 3 and NAMES PAIR 4, kept current at every pu
    - Where a house is kept from the players, its leader's office prints in neither word on the players' Table View or in
      the players' book, as on every other page they see.
 
+8. THE CAMPAIGN BOOK (NAMES PAIR 5). Each town's card in the book lists its key people, each name with the office on the
+   line beneath, so it prints the pair: "Mayor (Burgomaster)" under Luitgard Neumann (was "Mayor"), "Magistrate
+   (Duumvir)" under Celer Scipio in a born Latin-inspired city (was "Lord Mayor"). Of the 66 born towns, 18 key people
+   change, in nine of the eleven cultures. The book is made only from your own copy of each town.
+   - Kept as today, measured: the table of contacts between towns gathers each contact's office but prints only the
+     names and the towns, so no office word of it reaches the page.
+
 Not yet built (each prints today's word until its turn): the tie rows of the relationships page (they wait on two other
-lanes that change that page this day), the campaign book, the quotes and rumors.
+lanes that change that page this day), the quotes and rumors.
 
 Kept as today, measured (NAMES PAIR 4): the office beside a local person on a neighbour's card (no part of the app writes
 that row today, so no town reaches it); the people without a place (each row says a FORMER office, "former Mayor", and the
