@@ -1459,13 +1459,70 @@ The name "Burning ground" and the line "Hallowed burning ground." (`CREMATION-RU
 MEASURED FIRST (the cells over every culture's table as built, rung 2 as ruled): THE COUNT IS NOT ZERO (6 groups, each one
 family's tiers, standing before this seat). By the ruling: NO BUILD; the pairs went to the chair by message alone.
 
-## RESUME PLAN (NAMES ROWS BUILD 8; a successor on any account starts here alone)
+## AFTER THE CHAIR'S RULINGS OF 09:19 AND 09:34 UTC
 
-1. As BUILD 7's RESUME PLAN item 1, reading every chair entry newer than N-127 that names this seat or lane: the rulings on
-   the crisis mark's regression and on the pairs above all. The field's tools: `mkplan` as BUILD 5's item 1 (192 births),
-   `sab-render.mjs` from a base worktree outside the repository and from the repository, a multiset compare by culture.
-2. RUNG 2 as the chair rules it: its lines from `CREMATION-RUNGS.md` (rung 2's first line with the chair's change "to lead the
-   rite at the pyre"), each a twin of its changed words where the stored line holds a word the walkers let it off for
-   ("to close it." alone, not the priest).
-3. THE FIELD for the rungs built (see above), then BUILD 7's RESUME PLAN items 2 to 4 (the five remaining of the six, the
-   Greek-inspired first; then units 6 to 8).
+(a) THE CRISIS MARK, CURED (`6a41f28d1`; ruled (a) at 09:34 UTC: A SERVICE'S CRISIS MARK IS READ BY ITS STORED NAME, NEVER BY
+THE NAME THE DOOR PRINTS; `townOffers.js` and `crisisStoppedRow.js` signed to this seat for this one cure). `townOffers.js ::
+cultureWordsOfServices` keeps a moved row's stored name and line beside the printed ones (`storedName`, `storedDesc`, on the
+page's row only; nothing stored); `crisisStoppedRow.js` reads a service row's dependence and its crisis twin by them.
+`tests/domain/display/crisisMarkStoredName.test.js` (new): the city under siege, the charnel house's row prints "Funeral
+rites" in the South-Asian-inspired and "Burial" in the Latin-, the Arabic-inspired and a blend, and the siege stops it in
+each. Red first 1 of 4 (the South-Asian-inspired); plant (the stored name not kept) 1 red, sha256 equal (`627b49e18fe07c29`).
+The 46 test files that import either file, by name: 6 red, the same 6 red without the cure (`faultsNeed`, `faultsBirth`,
+`crisisStoppedRows` 2, `bar8Scenes`, `birthKindsLaw`), none the cure's.
+
+(b) RUNG 2 BUILT (`543afc640`): the Graveyard prints "Burning ground"; its lines as signed, the first with "to lead the rite at
+the pyre", the second "Hallowed burning ground." (`CREMATION-RUNGS.md`, old beside new). Red first 3 of 413; plant (the
+"Prepare and inter the dead" twin out) 1 red, sha256 equal (`fe9dca801dfb2ff9`). The ruled cell in `houseNameCells.data.js`
+re-aimed to "Burning ground".
+
+(c) MY MEASURE OF ONE NAME, ONE HOUSE: the chair's point (3) of 09:19 UTC WITHDRAWN BY NAME at 09:34 UTC; no data case.
+NAMED, NOT BUILT: HELD WITH A FAMILY'S TIERS.
+
+(d) THE FIELD AGAIN, `fc133b689f1a` against `543afc640`, 192 births: SOUTH-ASIAN-INSPIRED 673 lines in 66 of 66 towns, EVERY
+OTHER CULTURE 0. The city under siege prints "Funeral rites (stopped)" and "Stopped by the siege. Interment outside the
+gates..." as before the rungs (the line is rung 4's own, as stored). Every moved line read by its kind: the four built houses'
+names and lines, the two shared names, and sentences naming a built house through the door.
+
+## SIGNED BY THE SEAT (NAMES ROWS BUILD 8, added after 09:34 UTC)
+
+| file | old | new | cause |
+|---|---|---|---|
+| (no file) | the stopped line takes a twin where it names interment | no twin: the one stopped line that names interment is rung 4's own stored line ("Interment outside the gates..."), which the same ruling keeps as stored | the cheaper of two honest readings of the 09:34 ruling (N-96 (b)) |
+| `tests/domain/display/crisisMarkStoredName.test.js` | "every other" culture | the Latin-, the Arabic-inspired and a blend by name (a record whose config names no culture resolves the born town's own) | the test's form (N-96 (b)) |
+| `tests/domain/display/houseNameCells.data.js` | Graveyard `south_asian: R('Cremation ground')` | `R('Burning ground')` | a pin re-aimed to the chair's ruling (09:19 UTC) |
+
+FOR THE OWNER, added: Graveyard to "Burning ground" (South-Asian-inspired); its lines old beside new in `CREMATION-RUNGS.md`
+with the chair's two changes. Under a siege, a South-Asian-inspired city's charnel house's service prints "Funeral rites
+(stopped)" (was "Burial (stopped)").
+
+## FOR THE JOINER (NAMES ROWS BUILD 8, at the close)
+
+Every file outside docs changed since `fc133b689f1a`: `src/data/houseNamesByCulture.js`, `src/data/houseNameLinesByCulture.js`,
+`src/domain/display/townOffers.js`, `src/domain/display/crisisStoppedRow.js`, `tests/domain/display/houseNameCells.data.js`,
+`tests/domain/display/houseNameTwinsOwnHouse.test.js`, `tests/domain/display/crisisMarkStoredName.test.js` (new). No import
+under `src` changed. The rung 1 to 5 twins and the mark's cure travel together: merge them as one.
+
+## THE FIGURES AT THE CLOSE (NAMES ROWS BUILD 8)
+
+The push gates at each push: exit 0 (167, 1113, 0 errors). The ten named files and `crisisMarkStoredName`: green but the base's
+own reds (the scan: `rumorWords.js`; presumedThings ARM 1 2 and ARM 2 12; the anchors walker 16 files, none this lane's).
+
+## THE CLOSE (NAMES ROWS BUILD 8)
+
+Closed by my own estimate at my line (about 285,000 of 300,000): the Greek-inspired rows would not close whole inside it, so
+they are not begun. Built and pushed: STEP 1; the guard; rungs 1, 2, 3 and 5 (rung 4 struck); the crisis mark's cure; the field.
+
+## RESUME PLAN (NAMES ROWS BUILD 8, written at the close; a successor on any account starts here alone)
+
+1. From the repository root on this branch: deepen a shallow checkout; `npm ci`. Read COMMON-NINETEENTH, START-NAMES-ROWS-BUILD-4
+   to -8 and your own on the record, this STATE (BUILD 6's RESUME PLAN items 1 and 2, BUILD 7's item 2, and this seat's
+   sections), and every chair entry newer than N-127 that names this seat or lane. Base figures: this close's (N-96 (d)).
+   Before a push that changes an import under `src`, run `tests/architecture/engineCoreLazyEdge.test.js` by name.
+2. THE FIVE REMAINING OF THE SIX, ONE CULTURE A COMMIT, the Greek-inspired first, then the Norse-, Celtic-, Germanic- and
+   Slavic-inspired, as BUILD 6's RESUME PLAN item 2 and BUILD 7's item 2 word them. NEW AT THIS SEAT: a line several houses
+   hold takes one twin under a header naming every holder (`// A; B`); a twin whose literal repeats a stored word the walkers
+   let its stored line off for takes the changed words alone; a moved service name keeps its crisis mark by the stored name
+   (`crisisMarkStoredName`). The field's tools: `mkplan` (192 births, BUILD 5's item 1), `sab-render.mjs` from a base worktree
+   outside the repository and from the repository, a multiset compare of every view by culture.
+3. Then BUILD 7's RESUME PLAN items 3 and 4 (units 6 to 8: the five's twins, the goal's site, the plain column).
