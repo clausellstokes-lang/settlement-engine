@@ -90,21 +90,28 @@ no name of its own.
 
 A successor (on any account) starts from this file alone. Read COMMON-NINETEENTH and the start file on the chair's
 record, the chair's entries newer than N-123 that name this seat, then this file. DONE: the Norse women, the Arab, the Gaels, the Indo-Aryan, the Chinese, the Rus', the Mongols (all seven of the first lane, read at its tip
-`f2be71d8a5702df8d8abbeccc88bd86e54036575`). NEXT, in order: the Nahua, the Maya, the Greek
-of the polis and the Japanese on `lane/names-research-b-2026-12-14` under `names-research-b/`, as each is pushed. For
-each: fetch the lane by name, write the commit read, read as above, write `CHECK-<people>.tsv` (row, name, list,
-verdict, shown_by, note), add a line to the table above and the people to `FOR-THE-BUILDER.md`, push by `git push origin
-HEAD:refs/heads/lane/names-check-2026-12-14` (never an equal head), and send the chair one short message.
+`f2be71d8a5702df8d8abbeccc88bd86e54036575`). What is next is the numbered plan below.
 
-AT THIS SEAT'S CLOSE (its line, by its own estimate): the first lane's seven peoples are read whole. NOTHING of the
-second lane (`lane/names-research-b-2026-12-14`) is read: a successor begins at the Nahua there, and first asks the
-Mongols' second file first: N-124 point 4 (b) rules THE TWO MONGOL FILES ARE READ AS ONE LIST. Read
-`names-research-b/mongols.tsv` at `8fa3caa1aa7adb3f20b66da24e5c75ab0909d923` (that lane's history; 40 men, 50 women)
-against `CHECK-mongols.tsv`: a name in both is one row; where the spellings differ, a search says which stands; add its
-rows to `CHECK-mongols.tsv` and to the Mongols in `FOR-THE-BUILDER.md`. Then the Nahua at `0d434b99` or later (N-124
-point 4 (d)), the Maya, the Greek of the polis, the Japanese. N-124 point 4 (c) (a calendar name stands where a woman
-of the people bore it in the age) is how the Rus' were read. Messages
-sent to the chair: the Norse result; the Arab to the Rus' results; this close. The heroines of tales read by eye and
-not struck (Chinese Yingying, Wa, Yinniang; Mongol Alan-Qo'a; Indo-Aryan Yashovati) are named to the chair to strike
-or keep.
-
+AT THIS SEAT'S CLOSE (its line, by its own estimate), the chair's word of 08:07 UTC (N-125) reached it unbuilt.
+RESUME PLAN, IN THIS ORDER. Peoples A to G only; H to K are another reader's (the chair, 07:58 UTC): begin none.
+1. THE RE-MARKING (N-125 point 3), from this seat's notes, NO NEW SEARCH. A human person's own name in a tale, play,
+   epic or saga of the people, of the age or within two centuries after, is `STANDS (OF A TALE)`. This seat's calls,
+   ready to write into each `CHECK-<people>.tsv` and `FOR-THE-BUILDER.md`:
+   - Norse: Aslaug, STANDS (OF A TALE) (the Ragnar and Volsung sagas, 13th century, inside the window).
+   - Arab: Suad, STANDS (OF A TALE) (the beloved of Ka'b ibn Zuhayr's ode, 7th century).
+   - Indo-Aryan: Vasavadatta, Ratnavali, Malavika, Kadambari, Mahashveta, Patralekha, each STANDS (OF A TALE) (plays
+     and romances of the 5th to 7th century). Samyukta stays NOT FOUND (the ballad's earliest copy is of 1610).
+   - Chinese: Xiaoyu, Yingying, Wa, Yinniang, each STANDS (OF A TALE) (Tang tales, each a person's own name). Hongfu
+     stays STRUCK (a byname).
+   - Mongols: Bodonchar, STANDS (OF A TALE) (the Secret History's forefather); Alan-Qo'a, the same mark.
+   - Unchanged: the Gaels' Moninne and Cranat (saints' names alone, no tale), Damnat (a saint's legend, not shown as a
+     person's tale), Ruadnat; every byname, title and later historians' name.
+   SHORTFALLS AFTER THE RE-MARKING, against the shortfall read by the name: Norse women none; Arab women none; Gaels
+   women 1; Indo-Aryan women none (22 of 22); Chinese women 13; Rus' women 25; Mongol men 3, Mongol women 34 (before
+   the second file). Write them in `FOR-THE-BUILDER.md` and say them to the chair in one line.
+2. THE MONGOLS' SECOND FILE (N-124 point 4 (b); the chair, 07:58 UTC): read
+   `names-research-b/mongols.tsv` at `8fa3caa1aa7adb3f20b66da24e5c75ab0909d923` as one list with the first: a name in
+   both is one row; where the spellings differ, a search says which stands (`STANDS-AS`). In `FOR-THE-BUILDER.md` give
+   the Mongols as one list, each row with the file it came from. Then the Mongol shortfalls again.
+Close as `NAMES CHECK 1 READ <sha>`. Messages to the chair so far: the Norse; the Arab to the Rus'; the Mongols and
+the close. N-124 point 4 (c) (calendar names) is how the Rus' were read.
