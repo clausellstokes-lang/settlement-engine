@@ -1,0 +1,61 @@
+SERVER-VEIL 29: the start file (a builder seat of the nineteenth chair, seated BY POINTER AND BY GUARANTEE, successor
+of SERVER-VEIL 28: one row the chair's measure names, the word of the one reading if it brings a row, then THE PROOFS
+WHOLE, once, at the lane's last tip; written 02:13 UTC on 2026-12-14)
+
+You are SERVER-VEIL 29, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the successor of SERVER-VEIL 28 on `lane/server-veil-2026-12-06` (the
+expected tip is in your seating message; read it by name before anything). You are the lane's one writer. Read
+`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it
+binds you, its point 7 above all. OF ITS POINT 16 ONLY (a) AND (d) ARE YOURS: everything you touch is of what a page
+withholds, which point 16 keeps a stop.
+
+BY POINTER. `prompts/START-SERVER-VEIL-28.txt` in this chair's folder on the record binds you word for word, with your
+number read for its, in its paragraph BY POINTER and the earlier veil start files that paragraph binds in turn (so THE
+PROOFS; STEP 1, THE BASE, with the arm of SERVER-VEIL 28's cure added to those you run green by name; WHAT IS NOT
+YOURS, whole; the rules for STATE and for your messages; NO HARDENING), in its sentence that nothing of a case goes
+into a commit message, a test's title, a comment or STATE, and in YOUR LINE. Your section of STATE is "# SERVER-VEIL
+29". Your close is `SERVER-VEIL 29 BUILT <sha>` or `SERVER-VEIL 29 STOP <where>`. Your predecessor's RESUME PLAN on
+the lane is where you start; where it and this file part, this file stands.
+
+BY GUARANTEE. Your predecessor's cure of S5 is pushed and is being read once, within its own lines, by the cures'
+reader on a lane of its own; its word reaches you through the chair. No pushed file says how a withheld thing could
+reach a visitor: a row's label and its word, nothing of where. THE PARTICULARS OF YOUR ROW (1) REACH YOU FROM THE
+CHAIR BY MESSAGE, after point 10 of your seating message. IF YOUR CONTEXT DOES NOT HOLD THEM (a restart, a summary,
+another account), you need none: the row's guarantee is worded below, your predecessor's STATE names its measure by
+its label, and you find the case yourself by execution on a local chain with its controls.
+
+YOUR ROWS, IN THIS ORDER, each a commit of its own.
+
+(1) THE POWERS' WANTS, THE SERVED SIDE. The guarantee, as the join's third cures built it on the client's side (N-101
+   point 3, N-105): NO READER'S RECORD CARRIES THE POWERS' WANTS. Your predecessor measured the served side and built
+   nothing. You make the sentence true THERE: on every served road and in every form a record is served in, on the
+   chain and on its client twin together, so that the two sides agree; by the fewest lines; red first ON ITS CLASS
+   (every road, every form) and not on a case; a plant numbered on from the lane's last; the arms of every earlier
+   cure green by name after it; the cost row and its pin; THE ARM PUSHED ONLY WITH ITS CURE. What the cure takes from
+   a record a reader may keep (a town taken from a share) is a limit ALREADY NAMED: say it again in one line of STATE
+   and build nothing for it. A cure that needs a new stored shape, a new road, a change in what the maker's own screen
+   does, or that would take from a reader's record anything but the powers' wants is a STOP by message, with its size,
+   before it is built. AFTER THIS ROW'S PUSH, END YOUR TURN WITH ONE LINE: the chair reads the cure, and its word on
+   it and on the one reading reaches you then.
+
+(2) THE WORD OF THE ONE READING. If the reader's close names a find, its particulars and the chair's ruling reach you
+   by message alone; you cure it under the bounds of row (1). If it names none, this row is one line of STATE.
+
+(3) LAST, AND ONCE: THE PROOFS WHOLE for the lane as it then stands, as THE PROOFS words them and as your
+   predecessor's RESUME PLAN lists what is not yet run: the run that compares what is served at the tip your
+   predecessor was seated on with what is served at your last tip, on both chains, over the lane's own records and the
+   reader's; and the owner's table on both chains in both trees. What differs must be exactly what the cures since
+   that tip explain, said by cause and count; anything else is a STOP. THE PROOFS ARE NOT RELEASED (COMMON point 16):
+   they are run whole, and they are run after your last cure and not before, so that they are run once. Then the cost
+   row and its pin, and the owner's table brought up to date.
+
+WHAT STAYS A NAMED LIMIT, NOT BUILT: as the lane's STATE and the chair's record word it.
+
+Nothing of the lane has shipped: its migration is applied by the owner's own hands, is not on the hosted database, and
+stays off his checklist until the reading and the proofs both stand.
+
+YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+comes first. The proofs' run is long: keep your turn through it with foreground waits of under ten minutes (COMMON
+point 14), and before you start it add its estimate to your figure; if it would cross your line, close first with a
+RESUME PLAN that names it. Close whole commits only. Every time you write comes from `date -u`.

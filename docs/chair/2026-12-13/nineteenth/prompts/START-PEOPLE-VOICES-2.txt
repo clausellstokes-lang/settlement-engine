@@ -1,7 +1,7 @@
-PEOPLE VOICES 2: the start file (a BUILDER seat of the nineteenth chair on a new lane cut at the fifth join's tip:
-four grounds more for a person's card: WHAT THEY LIKE OF THE PLACE and WHAT THEY CANNOT STAND OF IT, by personality;
-then, rarer, THE HEARTH and THE WHISPER; ITS MEASURE AND ITS BUILD IN ONE SITTING (COMMON point 16); written 02:05 UTC
-on 2026-12-14)
+PEOPLE VOICES 2: the start file, REPLACED WHOLE at N-108 (a BUILDER seat of the nineteenth chair on a new lane cut at
+the fifth join's tip: three grounds more for a person's card: WHAT THEY LIKE OF THE PLACE and WHAT THEY CANNOT STAND
+OF IT, by personality; then, rarer, THE HEARTH; and THE BONDS AS ONE LINE OF A CARD; the whisper is another seat's;
+ITS MEASURE AND ITS BUILD IN ONE SITTING (COMMON point 16); written 02:15 UTC on 2026-12-14)
 
 You are PEOPLE VOICES 2, a builder seat of the nineteenth chair of the settlement-engine program (repository
 clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
@@ -15,7 +15,10 @@ REQUEST, EVER. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on t
 WHY YOU ARE SEATED. The owner's words of 2026-12-14, two messages: "and some qoutes about what people don't like about
 the settlement or what they like about it. not everyone has to love it. but also based on personality"; then "and how
 about some lovers, spoouses, fleeting suspicions of others being criminals (even if false), etrc etc etc peppered in
-there but more rare?". Both are ruled in N-107 of the chair's file, to be read where it is worded.
+there but more rare?". Then, of the chair's answer: "do this" (the bond as one line of both cards); "and not everyone
+has a spouse! again just peppered in there. Some could be ex-spouses as well!"; "you could have a current spouse and
+an ex spouse in one character." All are ruled in N-107 and N-108 of the chair's file, to be read where they are
+worded; where the two part, N-108 stands.
 
 BY POINTER. `prompts/START-PEOPLE-VOICES-1.txt` on the record binds you word for word in its paragraph WHAT BINDS
 EVERY LINE, and in its sentence that a line you doubt is cut, not softened. Its units are built and are not yours.
@@ -64,43 +67,37 @@ WHAT YOU BUILD: TWO GROUNDS MORE, `likes` and `dislikes`.
 (j) THE LINES ARE THE TOWN'S OWN VOICE (COMMON point 15): no word of the app's machinery, no instruction, no figure
    the record does not hold, no living faith's own term, never an invented place's name.
 
-THE SECOND WORD: TWO RARER GROUNDS, `hearth` and `whisper`. Everything of (i) and (j) above binds them.
+THE SECOND WORD: THE BONDS, A RARER GROUND `hearth`, AND ONE LINE OF A CARD. Everything of (i) and (j) above binds
+them.
 (k) WHAT THE RECORD HOLDS TODAY: no birth makes a tie of family or of lovers (your predecessor's measure), and the
    only stored matters of the heart are rare secrets (a hidden spouse, a love kept secret) and stock secrets that
    speak of a spouse. A SECRET IS NO SUBJECT and stays one.
 (l) THE BONDS ARE HELD THE WAY THE ROOTS ARE: one keyed function over the whole town from facts fixed at birth, at
-   view time, nothing stored, no birth moved. THE SAME PERSON IN THE SAME TOWN ALWAYS HAS THE SAME BOND, AND THE OTHER
-   AGREES. Its kinds: wed to a named person of the roster; wed to one the roster does not name; courting, openly;
-   widowed; kin of a named person, by the family the roots already read; and, for most people, none told. The kinds
-   lean by stored age (the young court, the old are widowed): a table you propose.
-(m) A NAMED PAIR'S BOUNDS: both grown, by their stored ages; no family name in common at birth; no stored tie of rival
-   or enemy between the two; neither holds a stored secret of the heart or of the family (such a person holds NO bond:
-   none told, as a secret past holds no roots); nothing that gainsays either's roots. Most named pairs are a man and a
-   woman by their stored genders; about one named pair in ten is of one gender: a tuning value, the owner's to sign. A
-   line names the other by the one name door and uses no word that presumes a gender the record does not hold; of one
-   the roster does not name it says "the one I married" and the like.
-(n) `hearth`: a person speaks of their own spouse, their sweetheart, a late spouse or their kin. About one card in
-   eight holds it: a tuning value. ONE SIDE OF A BOND SPEAKS OF IT ON A PAGE, as with a tie.
-(o) `whisper`: A PASSING SUSPICION OF ANOTHER NAMED PERSON, or true talk of an open bond between two others. About one
-   card in twelve holds it: a tuning value; the rarest ground; one a page by the page's own rule.
-   - A suspicion is WORDED AS A SUSPICION in every version, never as a fact. Its matter is vague and small: crooked
-     dealing, more coin than the trade explains, bad company, two who are carrying on (both grown, no family name in
-     common, neither the speaker). NEVER a violent crime, never either of the two kinds of a house of crime the record
-     does not name, never a people, a faith or a kind of person, never the head of the seat.
-   - ITS TARGET IS ONE THE RECORD GIVES THE SPEAKER A REASON TO DISTRUST: the other end of a stored tie of rival or
-     enemy; one of a power that stands cold to the speaker's own by the stored relation; one who came grown, by the
-     roots. Never the speaker's own bond.
-   - THE TARGET IS DRAWN WITHOUT READING THE TRUTH: no secret and no house of crime is read to choose it, so it is
-     right only by chance. That is the owner's "even if false".
-   - IT CARRIES THE DM'S NOTE THE LIAR'S LINE CARRIES (`CardVoice.jsx`, "In truth"), on the owner's own page alone, in
-     one of two forms and no more: that the record holds nothing against the one named, or that there is something in
-     it. The note restates no secret: the other's card holds the matter. THE NOTE ALONE READS THE TRUTH; before the
-     whisper's lines you say in one message which stored facts it reads for each matter and how often it is true over
-     your set.
-   - The seat's head and its inner circle hold no whisper. Who leans to whispering: the wary and the hot.
-   - TRUE TALK OF AN OPEN BOND: a third person may speak of a wedding or an open courtship the bonds hold between two
-     named others. It needs no note.
-(p) NAMED, NOT BUILT, the owner's to ask for: a bond as one line of both cards, as the roots have theirs.
+   view time, nothing stored, no birth moved. THE SAME PERSON IN THE SAME TOWN ALWAYS HAS THE SAME BONDS, AND THE
+   OTHER AGREES.
+(m) THE BONDS ARE PEPPERED: NOT EVERYONE HAS A SPOUSE. MOST PEOPLE HOLD NO BOND AT ALL: about one card in four holds
+   any, a tuning value, the owner's to sign. A person holds AT MOST ONE PRESENT BOND (wed, or courting openly) AND AT
+   MOST ONE PAST BOND (a former spouse, or a late one), each drawn apart: SO ONE PERSON MAY HOLD A SPOUSE AND A FORMER
+   SPOUSE. Each bond is with a named person of the roster or with one the roster does not name. The kinds lean by
+   stored age (the young court, the old are widowed): a table you propose.
+(n) A NAMED PAIR'S BOUNDS: both grown, by their stored ages; no family name in common at birth; neither holds a stored
+   secret of the heart or of the family (such a person holds NO bond, as a secret past holds no roots); nothing that
+   gainsays either's roots. A PRESENT pair holds no stored tie of rival or enemy between the two; A FORMER pair may.
+   Most named pairs are a man and a woman by their stored genders; about one named pair in ten is of one gender: a
+   tuning value, the owner's to sign. No word presumes a gender the record does not hold.
+(o) THE BOND AS ONE LINE OF A CARD, ORDERED by the owner's word, as the roots have theirs (N-96 point 2): from the one
+   fact the voices read; one short line, not a quote, in plain words ("Married to Tobin."; "Courting Mara.";
+   "Widowed."; "Formerly married to Hale."; of one the roster does not name, "Married." and the like; a present and a
+   past bond are one line of two short sentences); BOTH CARDS OF A NAMED PAIR CARRY IT; no line for one who holds no
+   bond; the other is named by the one name door; ON THE MAKER'S OWN PAGE ALONE. NAMED, NOT BUILT: the line on a
+   reader's page and in the printed dossier.
+(p) `hearth`: a person speaks of their own spouse, their sweetheart, a former spouse, a late spouse or their kin (kin
+   of a named person, by the family the roots already read; kin has no line of the card). About one card in eight
+   holds it: a tuning value. ONE SIDE OF A BOND SPEAKS OF IT ON A PAGE, as with a tie. Of a former spouse a line may
+   be fond, dry or curt by disposition; it is never a slur and never an accusation.
+(q) THE WHISPER IS NOT YOURS. Another seat (RUMORS 1) builds the town's own rumors and the whisper on them, and reads
+   your bonds. So the bonds have ONE DOOR with a small face said in its head note: for a person, the present bond and
+   the past bond, each its kind and the other's id or none.
 
 YOUR UNITS.
 STEP 1, THE BASE, your first message, which asks nothing and does not end your turn: your base read by name; `npm ci`;
@@ -120,25 +117,26 @@ the reader's page stays empty.
 UNIT 3, THE LINES, pool by pool, in the lines' own table form through their generator (`scripts/gen-voices-lines.mjs`;
 your predecessor's table and converter stand in `docs/chair/2026-12-13/nineteenth/people-voices/`), a commit a
 subject; each line read by you against three towns where its fact holds, the quote beside the card it sits on.
-UNIT 4, THE BONDS, RED FIRST, with one plant: the same person holds the same bond; the other agrees; every bound of
-(m) holds over your whole set; one whose secret is of the heart or the family holds none; no birth moves. In your
-message: how many people hold each kind, by tier, how many named pairs a town of each tier holds, and each ground's
-share of all quotes with the four grounds in.
-UNIT 5, THE HEARTH'S LINES, then UNIT 6, THE WHISPER: its plan red first (a whisper never names the seat's head or the
-speaker's own bond; its target holds one of the three reasons; the note is one of its two forms and shows on the
-owner's page alone), then its lines. If your line would be crossed, close before the unit and name it in your RESUME
-PLAN: the first word's units come first.
-UNIT 7, THE CLOSE: beside your STATE (`docs/chair/2026-12-13/nineteenth/people-voices-2/STATE.md`) a file `LINES.md`
-FOR THE OWNER: every line by subject, side and disposition, in a person's words, and TWELVE SAMPLE CARDS of three
-towns, a like and a dislike among them on one page where the plan gives it, and SIX MORE of the hearth and the
-whisper, a whisper with its note among them; the list SIGNED BY THE SEAT (N-96); a part FOR THE JOINER; a RESUME PLAN.
+UNIT 4, THE BONDS, RED FIRST, with one plant: the same person holds the same bonds; the other agrees; every bound of
+(n) holds over your whole set; one whose secret is of the heart or the family holds none; no birth moves. THEN THE
+CARD'S LINE, with one test that it stands on the maker's own page and on no reader's. In your message: how many people
+hold each kind, by tier; how many named pairs a town of each tier holds; how many hold both a present and a past bond.
+UNIT 5, THE HEARTH'S LINES. In your message: each ground's share of all quotes with the three grounds in; and THE
+SAMENESS FIGURE, asked by the owner's question of 2026-12-14: over five towns of one tier made as a person makes them,
+how many quote lines a reader of all five meets twice, at your base and at your tip, for three tiers.
+UNIT 6, THE CLOSE: beside your STATE (`docs/chair/2026-12-13/nineteenth/people-voices-2/STATE.md`) a file `LINES.md`
+FOR THE OWNER: every line by subject, side and disposition, in a person's words; TWELVE SAMPLE CARDS of three towns, a
+like and a dislike among them on one page where the plan gives it; and SIX MORE that carry a bond's line, a hearth
+quote among them and one person who holds a spouse and a former spouse; the list SIGNED BY THE SEAT (N-96); a part FOR
+THE JOINER; a part FOR RUMORS 1 (the bonds' door and how to read it); a RESUME PLAN. If your line would be crossed
+before a unit, close before it and name it: the first word's units come first.
 
 SIGNED IN ADVANCE if all of these hold: red first for the plan; the three push gates; no birth moves; nothing stored;
 the reader's page tests green at every push; every pool five lines deep before its subject is called built. A pin of
 the plan's own tests that moves by the two grounds alone is yours to re-aim and list (N-96); the pin the record holds
 for the join's one signing is listed, not taken again. A STOP: any birth that moves; a need the one door cannot ask
 without a new stored field; a line that would have to name a people or a faith to work; a bond that cannot be held
-without a stored field; a whisper whose note would have to restate a secret.
+without a stored field.
 
 BESIDE YOU, none of it yours: the joiner and the builder of the join's cures; the plain surface's builders, who change
 the app's own sentences and none of the town's; the staple's builder, whose lane words the table's grain; the veil's

@@ -8682,3 +8682,87 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     REST 1, PLAIN DOSSIER 1, PLAIN BUILD 3, PLAIN MEASURE 3, JOIN CURES 4, ENGINE-CURE CHECK 1. SEATED ONCE THIS ENTRY
     STANDS: STAPLE BUILD 13: ten of ten. THE NEXT PLACES THAT FREE: PEOPLE VOICES 2, then ENGINE-CURE 20, LOOK FRAME
     8, NAMES BUILD 6, each as its brief stands.
+
+- **N-108 THE OWNER'S WORDS OF THE BONDS AND OF THE TOWN'S OWN RUMORS, RULED; THE VEIL'S BUILDER AND THE ENGINE CURE'S
+  READER CLOSE; THREE SEATS BRIEFED, ONE SEATED; THE ENGINE-CURE LANE IS NAMED TO THE JOINER (written 02:17 UTC on
+  2026-12-14).**
+  - 1. THE OWNER'S WORDS of about 02:08 to 02:12 UTC on 2026-12-14, of the chair's answer on the bonds. ANSWERED
+    FIRST, THEN RULED, his to strike:
+    - (a) "The ruler's circle does not whisper to strangers. this should only apply to the top NPCs of the circle":
+      THE WHISPER'S BAR HOLDS THE TOP ALONE: the seat's head and the first of each power of the seat. One of the
+      second rank may whisper. The last sentence of N-107 point 2 (e) is replaced. The town's talk and the dislike
+      keep the bar the owner set them (N-82 point 1; N-107 point 1 (e)).
+    - (b) "do this", of the bond as one line of both cards: ORDERED, and ruled as the roots' line is (N-96 point 2):
+      from the one fact the voices read; one short plain line, not a quote; both cards of a named pair carry it; ON
+      THE MAKER'S OWN PAGE ALONE. NAMED, NOT BUILT: the line on a reader's page and in the printed dossier. N-107
+      point 2 (g) is replaced.
+    - (c) "and not everyone has a spouse! again just peppered in there. Some could be ex-spouses as well!" and "you
+      could have a current spouse and an ex spouse in one character.": THE BONDS ARE PEPPERED. MOST PEOPLE HOLD NONE:
+      about one card in four holds any, a tuning value, the owner's to sign. A person holds AT MOST ONE PRESENT BOND
+      (wed, or courting openly) AND AT MOST ONE PAST BOND (a former spouse, or a late one), each drawn apart, so one
+      person may hold a spouse and a former spouse. A former pair may hold a cold tie; a present pair holds none.
+  - 2. THE OWNER'S WORD OF THE RUMORS TAB, of about 02:08 UTC: "what can we do to build on the rumor tab for in the
+    settlement. Right now the rumor tab is set for the simulator [...] if the party were to actively investigate
+    rumors (pre-simulator and with this release) they can get some clues as to what to explore. These would still be
+    secrets and hidden on default until the DM lifts it but, putting all of those together, fudging them or skewing
+    them so that some are right, some are simply dead wrong, some are on the right path but not completely, to give
+    the city a feeling that has gossip and interest. All drawn from what we already produce." ANSWERED FIRST, THEN
+    RULED, his to strike: THE TOWN'S OWN RUMORS.
+    - (a) WHAT STANDS, read by the chair: the tab prints the realm's news from the living world's ledger and, where
+      there is none, a closed door's notice. Its card already holds a telling and, for the maker alone, what is true.
+    - (b) ONE SET OF RUMORS A TOWN: a keyed reading at view time, nothing stored, no birth moved, drawn from stored
+      facts alone: secrets, the houses of crime, the town's troubles and who gains by them or helps, cold ties and
+      cold powers, debts, the powers' wants, the bonds.
+    - (c) THREE KINDS, MIXED SO THAT NONE SHOWS ITS KIND: true (it points and does not tell all); half right (the
+      right matter, one thing wrong); dead wrong (aimed as a whisper is aimed, without reading the truth). About four
+      in ten true, the rest shared between the two: tuning values, the owner's to sign.
+    - (d) FOR THE MAKER, UNDER EACH: its kind, one line of what is so, and the card that holds the matter. No reader
+      ever sees a kind or a truth.
+    - (e) WHERE IT IS TOLD: each rumor says who tells it, by kind and place, never by an invented name.
+    - (f) THE WHISPER ON A CARD IS ONE OF THE TOWN'S RUMORS IN THAT PERSON'S MOUTH: one set, so the cards and the tab
+      agree. The whisper is taken out of PEOPLE VOICES 2 and built here.
+    - (g) THE COUNT FOLLOWS THE SIZE: two in a thorp to about ten in a metropolis, tuning values.
+    - (h) THE LIMITS of N-107 point 2 (e) hold. A false rumor never names a violent crime and never the seat's head.
+      None names a people or a faith, or either kind of a house of crime the record does not name. A true rumor points
+      at a stored matter and never restates a secret whole.
+    - (i) HIDDEN BY DEFAULT: NO READER'S PAGE GAINS A RUMOR. THE LIFTING, a telling shown to the players by the
+      maker's own hand, is of what a page withholds and needs a stored choice: A KEPT STOP TWICE OVER. MEASURED FIRST
+      by the same seat, by message; BUILT ONLY ON THE CHAIR'S WORD, after the veil stands. Until then the maker tells
+      a rumor aloud.
+    - (j) RUMORS 1, a builder, is briefed in the next entry. It stands with the voices at the head of the seventh
+      part, after the look's and the names' builders are seated: the owner's to move.
+  - 3. THE OWNER'S QUESTION, whether this cures the sameness: ANSWERED. For the sameness that matters at the table,
+    yes: the web of people was the hole. For the sameness of wording, no: that is the pools' depth and the later
+    layer. ONE MEASURE ADDED to the voices' builder: THE SAMENESS FIGURE, how many quote lines a reader of five towns
+    of one tier meets twice, before and after.
+  - 4. PEOPLE VOICES 2's START FILE IS REPLACED WHOLE (written 02:15 UTC): likes and dislikes; the bonds, peppered,
+    with the card's line; the hearth; the bonds' one door for RUMORS 1. The whisper is not its.
+  - 5. SERVER-VEIL 28 CLOSED, `BUILT afcce95e8452`, idle with nothing unpushed: S5 cured and under its one reading;
+    one limit named; PART D MEASURED, nothing built.
+    - (a) RULED: THE POWERS' WANTS, THE SERVED SIDE: ONE ROW, CURED BEFORE RELEASE (the release bar's first kind), the
+      guarantee of N-105 made true there, chain and twin together, nothing beyond it. The limit already named stands:
+      a town taken from a share lacks the field.
+    - (b) THE PROOFS WHOLE are not yet run at the tip. They are not released: run once, at the lane's last tip, after
+      the last cure.
+    - (c) SERVER-VEIL 29 BRIEFED (`prompts/START-SERVER-VEIL-29.txt`), by pointer and by guarantee: that row; the word
+      of the one reading; then the proofs whole. The chair reads its cure at its push. The migration stays off the
+      owner's checklist until the reading and the proofs both stand.
+  - 6. ENGINE-CURE CHECK 1 CLOSED, `READ e8f0942f446e`: seventy-four walks of the roads a person can reach, every one
+    but one holding; the two finds of N-107 point 7; the four signed rows judged true; the 109 faces show no
+    contradiction on a card, so that ruling stands. NOT REACHED, named: a card's edits by execution, the gallery's
+    served half, the printed dossier rendered.
+    - (a) ENGINE-CURE 20 BRIEFED (`prompts/START-ENGINE-CURE-20.txt`): the two finds, each a unit, red first; beside
+      them one measure, not built: what the shares total after that event and where a page prints a share as a part of
+      a hundred.
+    - (b) THE ENGINE-CURE LANE IS NAMED TO THE JOINER AS MERGE 16, at `43fdbb56194d62747fe8f0836352e47b4cf7b3c5`. Its
+      STATE holds no plan for the join, so the joiner's own measure against its tip is its first step; a conflict it
+      cannot settle by keeping both sides is a STOP with its list. The two units follow as a small merge.
+  - 7. STAPLE BUILD 13 SEATED at 02:11 UTC, `session_01FbPLbduxErS97QB2Sp58n4`.
+  - 8. THE PLAIN SURFACE. PLAIN BUILD 3: unit 2, the join's tip merged (`d46d10b8f9de`); unit 3, the sign-in's rows S1
+    to S27, words alone (`3752a228a41e`), read by the chair before the owner is sent them; its reading that the one
+    live button stays is TAKEN. PLAIN REST 1: unit 3 pushed (`097be56c054a`). PLAIN DOSSIER 1 is at its line: three
+    sorts TAKEN BACK BY ITS OWN HAND AND NAMED, NOT BUILT (one reds a holder of what a page withholds, one would
+    weaken a guarantee, one may move the first paint). RULED: they stay named.
+  - 9. THE PLACES. RUNNING EIGHT: CURES CHECK 2, FIFTH JOIN 4, PLAIN REST 1, PLAIN DOSSIER 1, PLAIN BUILD 3, PLAIN
+    MEASURE 3, JOIN CURES 4, STAPLE BUILD 13. SEATED ONCE THIS ENTRY STANDS: SERVER-VEIL 29 and PEOPLE VOICES 2: ten
+    of ten. THE NEXT PLACES THAT FREE: ENGINE-CURE 20, LOOK FRAME 8, NAMES BUILD 6, RUMORS 1.
