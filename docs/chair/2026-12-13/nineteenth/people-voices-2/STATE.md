@@ -932,3 +932,29 @@ entry that seats this seat; none newer).
     factions`: UNIT 5; its other row, `applyDensityLaw.js:550 factionAffiliation`, is merge 16's (JOIN CURES 4's table).
   - NOT THIS SEAT'S, by its start file: the anchors walker's rows on the rumors' test files (`rumorsTabFaces` 4,
     `rumorWords` 1, `voicesWhisper` 1): the join's cures' builder's.
+
+## UNIT 3: A RUMOR NAMES A HOUSE THROUGH THE ONE DOOR (07:41 UTC)
+
+- THE GUARANTEE: WHERE A RUMOR OR A WHISPER PRINTS A HOUSE'S NAME, IT PRINTS THE NAME THE DOOR GIVES FOR THAT TOWN.
+- THE CURE, `src/domain/rumors/rumorWords.js` alone: the house's sentence noun (`institutionSentenceNoun`) is handed the
+  town's record at its four sites (the crime's house, the wrong house of a half right rumor, the place a rumor is said
+  of, where it is heard), so it reads the door (`institutionDisplayNameShownIn`, the door's own reader); the maker's card
+  name reads `institutionDisplayNameShownIn(house, s)` in place of the bare seam. The import of the seam is gone; the
+  file imports nothing new (the noun already reached the door's reader), so it adds no edge: the edge guard names the
+  same three edges as at the merge (merge 24's), none new. What a rumor names, its kind and its truth: untouched (the set
+  is `townRumors.js`, not changed). The whisper is a rumor in a person's mouth and reads these words.
+- RED FIRST: `houseNameCallers.scan` red on `rumorWords.js` at the base, and one arm more in
+  `tests/domain/rumors/rumorWords.test.js` ("a house is named through the one door", a Latin-inspired town born apart,
+  `pv5-latin-town-0`: where it is heard holds the door's noun, the card the door's name, and at least one house the door
+  names otherwise): red at the base, 2 of 16 with the scan. CURED: the scan names six files, none of them this seat's
+  (the proving pages', NAMES ROWS BUILD 7's); the arm green. ONE PLANT: `houseNamed` hands the noun no record: 2 red (the
+  arm; the town's-own arm); the file's sha256 equal once the plant is out (`5f8af9175caa3635`).
+- THE RUMORS' OWN TESTS BY NAME: `rumorWords` 7 of 7, `townRumors`, `voicesWhisper`, `rumorsTabFaces` green; the scan
+  red by the six proving files alone; the edge guard red by merge 24's three edges alone.
+- THE FIELD, 384 births (`pv5-<culture>-<tier>-<0..7>`, twelve cultures, village to metropolis), before and after:
+  2,688 rumors both ways, no count moved. 231 printed lines moved (the telling, where it is heard, what is so, the card),
+  ALL in the six cultures whose rows are built: Latin-inspired 50, Arabic-inspired 28, East-Asian-inspired 52,
+  Mesoamerican-inspired 53, South-Asian-inspired 39, Steppe-inspired 9. THE GERMANIC-, CELTIC-, NORSE-, SLAVIC- AND
+  GREEK-INSPIRED AND THE BLEND: 0. Ten examples a culture, old beside new, in `LINES-5.md`.
+- A HOUSE OF A FAITH AND A HOUSE OF CRIME print what the door holds for them: plain words ("the prayer hall", "the
+  temple"; the criminal Rookery "the message loft"), no culture's own term.

@@ -5,7 +5,9 @@
  * The lines' data file is what the table makes (the converter's own check). Over born towns of every tier: every rumor of
  * the set is told; no telling leaves a slot unfilled or holds a long dash or a secret's text; a half right rumor of a person
  * names the wrong one in its telling and the right one in what is so; every rumor says where it is heard, and names no
- * person there; the maker's fold holds its kind, what is so and the card that holds the matter.
+ * person there; the maker's fold holds its kind, what is so and the card that holds the matter. A HOUSE IS NAMED THROUGH THE
+ * ONE DOOR (PEOPLE VOICES 5, unit 3): in a town of a culture whose house names' row is built, where it is heard and the card
+ * that holds the matter say the door's name for that town.
  */
 import { execFileSync } from 'node:child_process';
 import { beforeAll, describe, expect, it } from 'vitest';
@@ -14,9 +16,13 @@ import { townRumorsOf } from '../../../src/domain/rumors/townRumors.js';
 import { RUMOR_LINES } from '../../../src/data/rumors/rumorLines.js';
 import { institutionSentenceNoun } from '../../../src/domain/display/institutionSentenceNoun.js';
 import { powerNameWithArticle } from '../../../src/domain/display/powerSentenceName.js';
+import { institutionDisplayNameShownIn } from '../../../src/domain/display/institutionDisplayNameShown.js';
 
 const TIERS = Object.freeze(['hamlet', 'village', 'town', 'city', 'metropolis']);
 /** @type {Array<{ seed: string, s: Record<string, any> }>} */ const born = [];
+/** A Latin-inspired town whose rumors are heard at a house the door names for it (PEOPLE VOICES 5's field). */
+const DOOR_SEED = 'pv5-latin-town-0';
+/** @type {Record<string, any>} */ let doorTown = {};
 beforeAll(async () => {
   const pipe = await import('../../../src/generators/generateSettlementPipeline.js');
   const dens = await import('../../../src/domain/density/densityCreateBoundary.js');
@@ -27,6 +33,7 @@ beforeAll(async () => {
       born.push({ seed, s: pipe.generateSettlementPipeline(dens.birthConfig({ settType: tier }), null, { seed, customContent: {} }) });
     }
   }
+  doorTown = pipe.generateSettlementPipeline(dens.birthConfig({ settType: 'town', culture: 'latin' }), null, { seed: DOOR_SEED, customContent: {} });
 }, 240_000);
 
 describe('the town\'s own rumors, in words', () => {
@@ -85,12 +92,34 @@ describe('the town\'s own rumors, in words', () => {
   it('every telling names what is the town\'s own: a person, a power, a house, a good or the town (N-112 point 1 (c))', () => {
     for (const { seed, s } of born) {
       const own = [s.name, ...s.npcs.map((/** @type {any} */ n) => n.name), ...s.powerStructure.factions.flatMap((/** @type {any} */ f) => [f.faction, powerNameWithArticle(f.faction, false)]),
-        ...s.institutions.map((/** @type {any} */ i) => institutionSentenceNoun(i.name)), ...(s.economicState?.factionWants || [])]
+        ...s.institutions.map((/** @type {any} */ i) => institutionSentenceNoun(i.name, s)), ...(s.economicState?.factionWants || [])]
         .filter((/** @type {unknown} */ x) => typeof x === 'string' && x.length > 2).map((/** @type {string} */ x) => x.toLowerCase());
       for (const w of townRumorWordsOf(s)) {
         expect(own.some((x) => w.telling.toLowerCase().includes(x)), `${seed} ${w.id}: ${w.telling}`).toBe(true);
       }
     }
+  });
+
+  it('a house is named through the one door, as the town prints it (PEOPLE VOICES 5, unit 3; N-73 point 1 (c))', () => {
+    const s = doorTown;
+    const words = new Map(townRumorWordsOf(s).map((w) => [w.id, w]));
+    let moved = 0; let houses = 0;
+    for (const r of townRumorsOf(s)) {
+      const w = /** @type {any} */ (words.get(r.id));
+      if (r.place && r.place.name) {
+        const door = institutionSentenceNoun(r.place.name, s);
+        expect(w.heard, `${DOOR_SEED} ${r.id}`).toContain(door);
+        if (door !== institutionSentenceNoun(r.place.name)) moved += 1;
+      }
+      if (r.card.kind === 'house') {
+        const inst = s.institutions.find((/** @type {any} */ i) => i.catalogId === r.card.id || i.name === r.card.id);
+        expect(w.card.name, `${DOOR_SEED} ${r.id}`).toBe(institutionDisplayNameShownIn(inst, s));
+        houses += 1;
+      }
+    }
+    // the town holds a house the door names otherwise, so the arm is not vacuous
+    expect(moved).toBeGreaterThan(0);
+    expect(houses).toBeGreaterThan(0);
   });
 
   it('every rumor pool holds five lines at the least', () => {
