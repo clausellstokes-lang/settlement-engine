@@ -38,7 +38,7 @@ import { GOLD, ANCHOR_OFFSET, FS, swatch } from './theme.js';
 import { ANON_MAX_SIZE_LABEL, SINGLE_DOSSIER_PRICE, FOUNDER_SEATS } from '../config/tierFacts.js';
 import { useFlag } from '../lib/flags.js';
 import LivingWorldTab from './howto/LivingWorldTab.jsx';
-import { anchorFor, unitsForView, ABOUT_GUIDE_VIEW } from '../lib/aboutMapping.js';
+import { anchorFor, publishedUnitsForView, isPublished, ABOUT_GUIDE_VIEW } from '../lib/aboutMapping.js';
 import { NAV } from '../lib/routes.js';
 import { t } from '../copy/index.js';
 import useAboutHashScroll from './about/useAboutHashScroll.js';
@@ -144,7 +144,7 @@ function SectionNav() {
       {/* RULED-2 row N6 (the roadmap's 4.I2, add 1): the index's three words, the one wording this page adds. */}
       <p className="guide-index-head">In this guide</p>
       <ul className="sg-roll guide-roll">
-        {unitsForView(ABOUT_GUIDE_VIEW).map((u) => (
+        {publishedUnitsForView(ABOUT_GUIDE_VIEW).map((u) => (
           <li key={u.id}>
             <a href={`#${u.anchor}`}>
               <span>{u.heading}</span>
@@ -214,7 +214,7 @@ function QuickStart() {
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
         <strong style={{ color:GOLD }}>Constraint</strong> is the method. You set what is possible (priorities,
-        stress conditions, forced institutions, terrain, neighbours), and the settlement satisfies all of it at once.
+        stress conditions, forced institutions, terrain), and the settlement satisfies all of it at once.
       </p>
       <p style={{ fontSize:FS.sm, color:swatch['#C8B098'], lineHeight:1.7, margin:'0 0 8px' }}>
         <strong style={{ color:GOLD }}>Coherence</strong> follows from constraint. A struggling frontier town
@@ -236,7 +236,7 @@ function QuickStart() {
       <Step n={2}>Choose a <strong>Size</strong>. Without an account, every settlement is a {ANON_MAX_SIZE_LABEL}.</Step>
       <Step n={3}>Choose a <strong>Trade Route</strong> and a <strong>Terrain</strong>.</Step>
       <Step n={4}>Press <strong>Forge a draft</strong>.</Step>
-      <Step n={5}>Before the session, read <strong>Overview</strong>, <strong>NPCs</strong> and <strong>Power</strong>; at the table, keep <strong>Daily Life</strong> open.</Step>
+      <Step n={5}>Before the session, read <strong>Overview</strong>, <strong>NPCs</strong> and <strong>Power</strong>. At the table, press <strong>Open Tonight</strong>.</Step>
       <Step n={6}>Press <strong>Save to Library</strong>.</Step>
       <Step n={7}>In the {LIBRARY}, press <strong>Export PDF</strong> on the saved settlement (with Cartographer; on a free account, {SINGLE_DOSSIER_PRICE} keeps a saved settlement&rsquo;s PDF).</Step>
       </ol>
@@ -460,7 +460,6 @@ function Reference() {
     ]},
     ...DOSSIER_TAB_SECTIONS,
     { heading: 'In the Library', rows: [
-      ['Campaigns',`With Cartographer, create named campaign folders in the ${LIBRARY} tab to group settlements together. Move settlements between campaigns using the arrow button. Export a whole campaign as PDF from its folder header.`],
       // PLAIN REST 1 (ruling n): the matter of the instructions that left the Library's own surface (the filter
       // chips' tooltips, the Canonize tooltip, the import panel's lead and placeholder) stands here instead.
       ['Search and filters',`Search matches the names of settlements, NPCs and powers. Under Filters, Pending edits shows settlements edited since they were canonized, Has neighbours those linked to a neighbour, and In crisis those in a vulnerable or critical health band.`],
@@ -492,12 +491,14 @@ function Reference() {
       // PLAIN REST 1, unit 8 (ruling n): the matter of the key hint's tail ("You can still save and verify it.").
       ['AI provider and keys','A key that does not start with sk-ant- can still be saved. Save & verify checks it.'],
     ]},
-    { heading: 'The Realm\'s map', mark: <UnderDevelopmentMark doors={DOOR.REALM} block />, rows: [
+    // PLAIN LAST 3, section 4 (START-PLAIN-LAST-1 5 (e)): a group whole behind the Realm's door is drawn only while it is
+    // open, by the doors' one record, and comes back with it, its rows as they were.
+    ...(doorClosed(DOOR.REALM) ? [] : [{ heading: 'The Realm\'s map', rows: [
       ['Place a settlement','Drag a saved settlement\'s card onto the map. A new burg is made at that point, linked to your settlement.'],
       ['Open a placed settlement',`Click its burg to see its settlement and open it in the ${LIBRARY}.`],
       ['Relationships','In Layers, turn on Relationships to draw colored lines between linked settlements. A line\'s color gives the relationship type.'],
       ['Supply chains','In Layers, turn on Supply chains to draw the routes between exporters and importers among your saved settlements. Cartographer only.'],
-    ]},
+    ]}]),
   ];
   return (
     <>
@@ -505,21 +506,20 @@ function Reference() {
       <div className="guide-group">
         <SubHead>Look it up in the Compendium</SubHead>
         <p>
-          Every catalog the engine uses is in the <a href="/compendium">Compendium</a>.
-          Go straight to a section:
+          Every catalog the simulator uses is in the <a href="/compendium">Compendium</a>.
         </p>
         <ul className="sg-roll guide-links">
           {COMPENDIUM_TABS.map(([tab, label, desc]) => <CompendiumLink key={tab} tab={tab} label={label} desc={desc} />)}
         </ul>
-        <p>
-          With Cartographer, build your own institutions, resources, stressors, and presets under{' '}
-          {/* The custom content page is closed (lib/underDevelopment.js): its words stay as plain text. */}
-          {doorClosed(DOOR.CUSTOM_CONTENT)
-            ? 'My Custom Content'
-            : <a href="/compendium?mode=custom">My Custom Content</a>}.
-          <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />{' '}
-          Custom items appear in the Settlement Editor catalog and sync to your account.
-        </p>
+        {/* PLAIN LAST 3, section 4 (START-PLAIN-LAST-1 5 (e)): the custom content page runs through its door
+            (lib/underDevelopment.js), so its paragraph is drawn only while that door is open, its words as they were. */}
+        {!doorClosed(DOOR.CUSTOM_CONTENT) && (
+          <p>
+            With Cartographer, build your own institutions, resources, stressors, and presets under{' '}
+            <a href="/compendium?mode=custom">My Custom Content</a>.{' '}
+            Custom items appear in the Settlement Editor catalog and sync to your account.
+          </p>
+        )}
       </div>
       {sections.map(s => <RefSection key={s.heading} heading={s.heading} rows={s.rows} mark={s.mark} />)}
     </>
@@ -554,7 +554,6 @@ function Faq() {
           </div>
         );
       })}
-      <p className="guide-aside">Customer Support is on your Account page.</p>
     </>
   );
 }
@@ -593,9 +592,10 @@ export default function HowToUse() {
           content, so de-collapsing preserves it exactly (design §3). */}
       <GuideSection unit="quick" heading="Quick start"><QuickStart /></GuideSection>
       <GuideSection unit="power" heading="Power user"><PowerUser /></GuideSection>
+      {/* PLAIN LAST 3, section 3 (the chair's ruling (iii)): the living world stands whole behind the Realm's door, so it
+          is drawn, with its index line and its anchor, only while that door is open (lib/aboutMapping.js isPublished). */}
+      {isPublished('living') && (
       <GuideSection unit="living" heading="The living world">
-        {/* The living world runs on the closed Realm (lib/underDevelopment.js). */}
-        <UnderDevelopmentMark doors={DOOR.REALM} block />
         {/* THE WORD THE GUIDE NEVER SAID (2026-09-18). Everything downstream of
             here — the Realm, the chronicle, advancing time — acts on CANON
             settlements, and the guide described all of it without once naming the
@@ -608,6 +608,7 @@ export default function HowToUse() {
         </p>
         <LivingWorldTab />
       </GuideSection>
+      )}
       <GuideSection unit="ref" heading="Reference"><Reference /></GuideSection>
       <GuideSection unit="faq" heading="Frequently asked questions"><Faq /></GuideSection>
       </div>

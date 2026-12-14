@@ -53,11 +53,11 @@ describe('ABOUT-CURRENT — the Navigation list is the header', () => {
   it('the Guide no longer names the retired seat "Settlements tab"', () => {
     const { container } = render(<HowToUse />);
     const library = NAV.find((n) => n.id === 'settlements').label;
-    // The anchor is the seat's own label in the same sentence frame: the page demonstrably
-    // renders "<label> tab", so the old name's absence is a removal, not a vanished page.
-    expectAbsentWithAnchor(container.textContent, 'Settlements tab', `${library} tab`, 'rendered Guide');
+    // The anchor is the seat's own label where the page prints it (re-aimed, PLAIN LAST 3, section 4: the Library's
+    // "Campaigns" row, the last "<label> tab", was said twice and left): "In the <label>", Quick start's step 7.
+    expectAbsentWithAnchor(container.textContent, 'Settlements tab', `In the ${library}`, 'rendered Guide');
     const src = read('src/components/HowToUse.jsx');
-    expectAbsentWithAnchor(src, 'Settlements tab', '{LIBRARY} tab', 'Guide source');
+    expectAbsentWithAnchor(src, 'Settlements tab', 'In the {LIBRARY}', 'Guide source');
     // Its liveness anchor re-aimed (PLAIN LAST 2, unit C section 2): the Guide names the Library in bold no more; a bold
     // label it still prints keeps the source collection live.
     expectAbsentWithAnchor(src, 'Settlements</strong> tab', '<strong>Edit Names</strong>', 'Guide source, bold');

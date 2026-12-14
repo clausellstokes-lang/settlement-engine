@@ -65,7 +65,7 @@ export default function UnlistedShareBar({
         Only people with this exact link can open it. It stays the same for as long as this
         settlement exists and shows the settlement as it changes. Listing it in the gallery
         neither ends nor changes it. Rotate it for a new link; Stop sharing ends it.
-        Players who open this link do not see the houses the town hides by default, such as criminal houses.
+        Players who open this link do not see what the settlement hides by default, such as criminal institutions.
       </span>
       {onLive && (
         <label htmlFor="party-link-live" style={{ flexBasis: '100%', display: 'flex', alignItems: 'flex-start', gap: 8, cursor: 'pointer' }}>

@@ -21,6 +21,8 @@
 
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent } from '@testing-library/react';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+import { isPublished } from '../../src/lib/aboutMapping.js';
 
 afterEach(cleanup);
 
@@ -52,8 +54,10 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     const { container } = render(<HowToUse />);
     expect(container.firstChild).not.toBeNull();
     const headings = [...container.querySelectorAll('h2')].map(h => h.textContent.trim());
-    // The guide keeps The Living World, now as a section rather than a tab.
-    expect(headings).toContain('The living world');
+    // The guide keeps The Living World, now as a section rather than a tab, drawn while the Realm's door is open
+    // (PLAIN LAST 3, the chair's ruling (iii): not drawn while it is shut).
+    if (isPublished('living')) expect(headings).toContain('The living world');
+    else expectAbsentWithAnchor(headings, 'The living world', 'Power user', 'the Guide, the Realm shut');
     // DOC WAVE 2/2: "Under the Hood" (derivation mechanics) and "DM Philosophy"
     // were folded UP into the About manifesto (the mechanism + philosophy bands),
     // and the orphaned howto/UnderTheHoodTab.jsx was reaped. They stay gone.
@@ -86,8 +90,10 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
   });
 
   it('The Living World content renders WITHOUT a click (it is no longer behind a tab)', async () => {
-    const HowToUse = (await import('../../src/components/HowToUse.jsx')).default;
-    const { getAllByText, container } = render(<HowToUse />);
+    // PLAIN LAST 3 (the chair's ruling (iii)): the Guide draws the section only while the Realm is open, so its content
+    // is read from the section's own component, which the Guide mounts as it stands.
+    const LivingWorldTab = (await import('../../src/components/howto/LivingWorldTab.jsx')).default;
+    const { getAllByText, container } = render(<LivingWorldTab />);
     // The thesis line.
     expect(container.textContent.toLowerCase()).toContain('run its region for years'); // RULED-3 LW1
     // The value ladder rungs.
@@ -104,7 +110,7 @@ describe('The Practical Guide — the de-collapsed Keeper\'s Handbook (/about/gu
     // handbookClaimsParity holds to the live engine) stayed on the guide.
     expect(text).toContain('the five sliders compete for institutional probability');
     // The Tip on a Rival, a Patron and a Cold War was cut (the chair, 11:22 UTC, 2026-12-14): what a link makes stands.
-    expect(text).not.toContain('cold war seeds clandestine intelligence powers');
+    expectAbsentWithAnchor(text, 'cold war seeds clandestine intelligence powers', 'gives both npc contacts and conflicts that suit the relationship type', 'the Tip cut, what a link makes stands');
     expect(text).toContain('gives both npc contacts and conflicts that suit the relationship type');
   });
 });

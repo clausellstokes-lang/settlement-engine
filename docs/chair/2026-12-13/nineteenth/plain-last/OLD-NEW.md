@@ -199,3 +199,47 @@ Prompt paragraph gone.
 | Linking, the line after the steps | A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers. A Patron creates dependency chains in the client's economy. A Cold War seeds clandestine intelligence powers (deep-cover operatives, commercial fronts) on both sides. | A link adds each settlement to the other's neighbour network and gives both NPC contacts and conflicts that suit the relationship type. |
 
 The last row by the chair's ruling of 11:22 UTC: the old line told of effects no control of the app reaches.
+
+## PLAIN LAST 3: THE CHAIR'S TWO WORDS ON QUICK START, AND THE ACCOUNT'S ONE LINE
+
+| where | old | new |
+|---|---|---|
+| the Guide, Quick start, step 5 | Before the session, read Overview, NPCs and Power; at the table, keep Daily Life open. | Before the session, read Overview, NPCs and Power. At the table, press Open Tonight. |
+| the Guide, Quick start, "Why it works this way", Constraint | You set what is possible (priorities, stress conditions, forced institutions, terrain, neighbours), and the settlement satisfies all of it at once. | You set what is possible (priorities, stress conditions, forced institutions, terrain), and the settlement satisfies all of it at once. |
+| the same paragraph, in the house voice | ... a slider, a stress, a forced institution, the terrain at its gates, the temper of its neighbours. The settlement that emerges ... | ... a slider, a stress, a forced institution, the terrain at its gates. The settlement that emerges ... |
+| the Account page, Product Preferences, under "Narrate new settlements by default (uses credits)" | Pre-check the narrated prose pass on the forge. | (gone: the label says it) |
+
+## PLAIN LAST 3, THE GUIDE, SECTION 4, REFERENCE
+
+| where | old | new |
+|---|---|---|
+| "Look it up in the Compendium", its lead | Every catalog the engine uses is in the Compendium. Go straight to a section: | Every catalog the simulator uses is in the Compendium. |
+| the paragraph after the Compendium's list | With Cartographer, build your own institutions, resources, stressors, and presets under My Custom Content. (Under development) Custom items appear in the Settlement Editor catalog and sync to your account. | (not drawn while the custom content page is shut; it returns with that door, its words as they were, the name a link again) |
+| "In the Library", the row "Campaigns" | With Cartographer, create named campaign folders in the Library tab to group settlements together. Move settlements between campaigns using the arrow button. Export a whole campaign as PDF from its folder header. | (gone: Power user's "Campaigns and names" says it once) |
+| the group "The Realm's map" (Place a settlement, Open a placed settlement, Relationships, Supply chains), with its mark | (shown, marked under development) | (not drawn while the Realm is shut; it returns with that door, its rows as they were) |
+
+## PLAIN LAST 3, THE GUIDE, SECTION 5, FREQUENTLY ASKED QUESTIONS (the Account page's FAQ reads the same words)
+
+| where | old | new |
+|---|---|---|
+| "Does SettlementForge use AI to write my settlement?" | ... Optional Narrative Refinement spends credits to turn the simulation into prose. You can keep the raw output and skip the LLM entirely. | ... Optional Narrative Refinement spends credits to turn the simulated settlement into prose. You can keep the settlement as simulated and skip the AI entirely. |
+| the line after the questions | Customer Support is on your Account page. | (gone: the refund answer and the Reference's "Customer Support" row say it) |
+
+## PLAIN LAST 3, THE GUIDE, SECTION 3, THE LIVING WORLD (behaviour; no word changed)
+
+| where | old | new |
+|---|---|---|
+| the Guide's index, "In this guide" | The living world: The premium layer: how a whole region keeps moving between sessions. | (not drawn while the Realm is shut; it returns with that door, its words as they were) |
+| the section "The living world", whole (its mark, its canon sentence, its content) | (shown, marked under development) | (not drawn while the Realm is shut; it returns with that door, as it was) |
+| an old link to the section (`/how-to?tab=living`) | lands on the section | lands on the Guide's top while the Realm is shut |
+
+## PLAIN LAST 3, RULING (b): WHAT A SHARE SHOWS, HIDES OR COPIES (the chair's signed words, N-138 point 2)
+
+| where | old | new |
+|---|---|---|
+| the players' link page, under the settlement's name (and its twin in the look's sample) | This link is private; the town is not listed in the gallery through it. | This link is private; the settlement is not listed in the gallery through it. |
+| the unlisted link's bar, the line on what players see | Players who open this link do not see the houses the town hides by default, such as criminal houses. | Players who open this link do not see what the settlement hides by default, such as criminal institutions. |
+| Share to Gallery, the visibility note, a narrated dossier | ... Viewers see the refined prose; DM-private content (secrets, hooks, notes) is still removed. | ... Visitors see the narrated prose; DM-private content (secrets, hooks, notes) is still removed. |
+| the same note, the dossier as simulated | The gallery shows the raw simulation. Your AI ... prose stays private and is not included in the public dossier. | The gallery shows the settlement as simulated. Your AI ... prose stays private and is not included in the public dossier. |
+| Share to Gallery, the import's warning | An import copies the public dossier as the server sends it, which still includes what you hide from visitors. It copies the settlement as it is today, not the frozen copy. | An import copies the public dossier, which still includes what you hide from visitors. It copies the settlement as it is today, not the frozen copy. |
+| Manage gallery, the live mode's line | Live: the gallery page follows every save and every advance. | Live: the gallery page follows every save. |

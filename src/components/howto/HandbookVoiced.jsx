@@ -40,7 +40,7 @@ export function VoicedConceptIntro() {
       <p>
         <strong>Constraint</strong> is the whole method. You set the bounds of the town that can
         exist: a slider, a stress, a forced institution, the terrain at
-        its gates, the temper of its neighbours. The settlement that emerges
+        its gates. The settlement that emerges
         stands inside all of them at once.
       </p>
       <p>

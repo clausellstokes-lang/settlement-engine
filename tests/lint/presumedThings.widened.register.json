@@ -28,7 +28,9 @@
   "after-base: look-twin": "the twin's mirror of a row the live Economics tab holds banked, the same literal under `family`, the same strip receiver under `not-a-draw`; banked by hand under the sixteenth chair's ruling of 2026-12-06 on DOSSIER-LOOK 3's STOP, against the letter of the door's base rule, as record 405's rows; it stands only while the twin and the live tab both stand; at the switch the live tab's row leaves in the switch's own commit and this row carries the same debt; owed: the line declares through a door when the family's atom has its getter",
   "after-base: words-2026-12": "the same paragraph and slot as its shrunk row, re-keyed by identity: a ruled rewording of the site's words (the words rulings RULED-1 to RULED-10; the seventeenth chair's ruling T-31, 2026-12-08). The thing it names is the thing its shrunk row named; no row under this reason names a thing its old line did not.",
   "after-base: site-library-2026-12": "a line written or reworded after the instrument's base that names the site's own Library page (where a person's saved settlements are kept), not a house of a town: it prints in the site's chrome and in no town's text (the seventeenth chair's ruling T-31, 2026-12-08).",
-  "after-base: site-verb-2026-12": "a line written or reworded after the instrument's base that uses the site's own verb, to forge a settlement (to make one on this site: the one verb of the words ruling RULED-10), not a smithy of a town: it prints in the site's chrome and in no town's text (the seventeenth chair's ruling T-31, 2026-12-08)."
+  "after-base: site-verb-2026-12": "a line written or reworded after the instrument's base that uses the site's own verb, to forge a settlement (to make one on this site: the one verb of the words ruling RULED-10), not a smithy of a town: it prints in the site's chrome and in no town's text (the seventeenth chair's ruling T-31, 2026-12-08).",
+  "after-base: guide-label-forge": "the Guide's Quick start names the printed label of the app's own control, \"Forge a draft\", letter for letter where the Guide must name it: to forge is the app's own verb for making a settlement (N-105 point 6), and it presumes nothing of a town (signed by the nineteenth chair, 11:54 UTC on 2026-12-14, for this line alone).",
+  "after-base: guide-label-library": "the Guide's Quick start names the printed label of the app's own control, \"Save to Library\", letter for letter where the Guide must name it: the Library is the app's own page of saved settlements, and it presumes nothing of a town (signed by the nineteenth chair, 11:54 UTC on 2026-12-14, for this line alone)."
  },
  "arm1": {
   "src/components/AccountPage.jsx": [
@@ -77,28 +79,22 @@
   ],
   "src/components/HowToUse.jsx": [
    [
+    "smith",
+    "after-base: guide-label-forge",
+    "Forge a draft",
+    "476fc65f72a0e16b"
+   ],
+   [
+    "house: library",
+    "after-base: guide-label-library",
+    "Save to Library",
+    "d8e0a9cad5af7690"
+   ],
+   [
     "garrison",
     "root",
     "Walls, garrison, threat response, fortification profile.",
     "d96bffe21fb8c51c"
-   ],
-   [
-    "house: library",
-    "family",
-    "Sliders, stress conditions, neighbour links, and the campaign library.",
-    "c640a3d4dd500da4"
-   ],
-   [
-    "house: library",
-    "family",
-    "tab is your campaign library. Your saves live here; campaigns, linking, and map placement come with Cartographer.",
-    "af29aa421228097d"
-   ],
-   [
-    "house: library",
-    "family",
-    "after generating to store a settlement in your library.",
-    "cbba1b85b2bee3f1"
    ],
    [
     "smith",
@@ -107,40 +103,10 @@
     "01485d154b7642d3"
    ],
    [
-    "temple",
-    "after-base: words-2026-12",
-    "step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size. A hermit kingdom excl",
-    "0a1a9d0df2ec99d6"
-   ],
-   [
-    "famine",
-    "after-base: words-2026-12",
-    ". Famine with Political Fracture means food distribution contested by powers. The Overview's crisis card carries each ac",
-    "38cc7ef051d547a9"
-   ],
-   [
-    "market",
-    "after-base: words-2026-12",
-    "A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers",
-    "fdc97ae8fe6ae993"
-   ],
-   [
-    "armedForce",
-    "after-base: words-2026-12",
-    "A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers",
-    "fdc97ae8fe6ae993"
-   ],
-   [
     "house: library",
     "after-base: site-library-2026-12",
     "In the Library",
     "55c9c6bf72db67ce"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "Forge settlements that know about each other. The relationship type modifies the economic engine, power weights, and ins",
-    "66fc19ceef29e8d7"
    ],
    [
     "smith",
