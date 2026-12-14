@@ -26,7 +26,7 @@ const GRADE_LABEL = {
 export default function SteadingsSection({ settlement, publicDossier = false, playerView = false }) {
   const mobile = useIsMobile();
   const sid = settlement?.id != null ? String(settlement.id) : null;
-  const campaigns = useStore(s => s.campaigns);
+  const campaigns = useStore(s => (playerView || publicDossier ? null : s.campaigns)); // N-16: a reader's page reads no campaign of the store's
 
   const steadings = useMemo(() => {
     if (!sid || !Array.isArray(campaigns)) return [];

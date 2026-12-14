@@ -58,8 +58,12 @@ describe('127-41: the wanderer row prints the ledger\'s role as her card on the 
   test('the owner\'s page: "former Elder Priestess" beneath her card, never "former Elder Priest"', () => {
     expect(herRow({})).toContain('Matrona Kamytzes(former Elder Priestess)');
   });
-  test('the players\' page: "former Elder Priestess" beneath her card, never "former Elder Priest"', () => {
-    expect(herRow({ playerView: true })).toContain('Matrona Kamytzes(former Elder Priestess)');
+  test('the players\' page: no section and no row (N-16: a reader\'s page draws nothing the record does not carry)', () => {
+    storeState.campaigns = [campaignWithEnvoy()];
+    storeState.savedSettlements = SAVES;
+    const { container } = render(<UnaffiliatesSection saveId="sav_athen" settlement={TOWN} playerView />);
+    expect(container.querySelector('[data-testid="dossier-unaffiliates"]')).toBeNull();
+    expect(screen.queryAllByTestId('unaffiliate-row')).toHaveLength(0);
   });
   test('a person the page holds no card for prints the ledger\'s word as stored', () => {
     storeState.campaigns = [campaignWithEnvoy()];

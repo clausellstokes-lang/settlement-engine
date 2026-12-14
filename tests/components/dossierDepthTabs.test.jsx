@@ -293,11 +293,11 @@ describe('WarTab — believed units, staleness bands, and the DM-truth divergenc
       owner.unmount();
     }
 
-    // Fail-closed: the public reader keeps the believed unit picture (the player
-    // half of §805) but no truth disclosure and no belief band.
+    // Fail-closed: the public reader prints what an empty store prints (N-16): the
+    // war tab's teaser, with no truth disclosure and no belief band.
     asWarOwner();
     const second = render(<WarTab settlement={homeTown()} saveId="home" publicDossier />);
-    expect(screen.getByTestId('war-units')).toBeTruthy();
+    expect(screen.getByTestId('war-teaser')).toBeTruthy(); // N-16: the reader's page prints what an empty store prints
     expect(screen.queryByTestId('war-beliefs')).toBeNull();
     expect(screen.queryByTestId('war-unit-truth')).toBeNull();
     second.unmount();
@@ -305,7 +305,7 @@ describe('WarTab — believed units, staleness bands, and the DM-truth divergenc
     // The player view suppresses the truth even for a premium viewer.
     asWarOwner();
     render(<WarTab settlement={homeTown()} saveId="home" playerView />);
-    expect(screen.getByTestId('war-units')).toBeTruthy();
+    expect(screen.getByTestId('war-teaser')).toBeTruthy(); // N-16: the reader's page prints what an empty store prints
     expect(screen.queryByTestId('war-beliefs')).toBeNull();
     expect(screen.queryByTestId('war-unit-truth')).toBeNull();
   });
@@ -378,8 +378,8 @@ describe('WarTab — the war half of the warFaith desk (DESK-4)', () => {
       .find((t) => privText.includes(t));
     expect(line, 'the private render drew no DS-WAR-1 sentence to test the gate with').toBeTruthy();
     expectPresentThenAbsent(privText, pubText, line, 'the public gate: DS-WAR-1 on the war tab');
-    // The DATUM is untouched by the gate — the war block's own rows still render.
-    expect(pubText).toMatch(/The host, marching on Foehold/);
+    // N-16: the public render carries no war block, so the gate above holds with no sentence to withhold; the teaser prints.
+    expect(pubText).toMatch(/From here you raise Homestead's troops/); // N-16: the reader's page prints what an empty store prints
   });
 
   it('the DORMANT NOTE replaces the plain line only when the whole PAGE-SET is at rest', () => {
@@ -511,11 +511,11 @@ describe('warTabHasContent — the War tab\'s presence predicate (W10 / X-7)', (
       render(<WarTab settlement={settlement} saveId={saveId} publicDossier />);
       const showsNoWar = !!screen.queryByTestId('war-teaser');
       const present = warTabHasContent(settlement, { saveId, campaigns });
-      expect(present, `${settlement.name}`).toBe(!showsNoWar);
+      expect(warTabHasContent(settlement, { saveId, campaigns: null }), `${settlement.name}`).toBe(!showsNoWar); // N-16: the reader's page reads no campaign of the store's
       answers.push(present);
       cleanup();
     }
-    // Both answers are exercised, so the agreement cannot hold vacuously.
+    // The store's campaigns give both answers; the public tab reads none (N-16) and agrees with the predicate given none.
     expect(answers).toEqual([false, false, true, true]);
   });
 });
