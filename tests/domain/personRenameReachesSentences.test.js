@@ -51,6 +51,27 @@ function savedBeforeD4V78(t) {
   });
   return t;
 }
+/**
+ * K12-S3's C dp-metropolis-98 AS SAVED BEFORE THE NORSE-INSPIRED ROW (2026-12-14, NAME FORMS BUILD 9, SIGNED BY THE CHAIR on its
+ * STOP: the record's source moves, the assertion is unchanged, as `savedBeforeD4V78` above). The row draws no whole name twice
+ * in a town, so the exchange master and the miller no longer share a name and no bracket stands; a town saved before the row
+ * (the birth at 2b07f17df) holds the three cards' names and tie_npc_stone_quarry's lines below (the same ids, type and variant).
+ * NO BORN CARRIER of the case exists on the tree: no plan-C birth of metropolis 0 to 199, city 0 to 599 or town 0 to 199 holds a
+ * bracketed name's first mention in its stripped possessive with a later surname.
+ * @param {any} t @returns {any}
+ */
+function savedBeforeNorseM98(t) {
+  const named = { npc_international_trade_center: 'Hildigunn Illugason (the exchange master)', npc_mills_2_5: 'Hildigunn Illugason (the miller)', npc_stone_quarry: 'Alfhild Svensson' };
+  for (const c of t.npcs) if (c.id in named) c.name = named[/** @type {keyof typeof named} */ (c.id)];
+  const tie = t.relationships.find((/** @type {any} */ r) => r.id === 'tie_npc_stone_quarry' && r.from === 'npc_stone_quarry' && r.to === 'npc_international_trade_center');
+  Object.assign(tie, {
+    description: 'Hildigunn Illugason (the exchange master) stood surety for Alfhild Svensson once, and the quarry master has kept every term since so that Illugason would never have to pay.',
+    tension: "Hildigunn Illugason the exchange master's surety for Alfhild Svensson still stands, and Illugason would like to be released from it.",
+    npc1Name: 'Alfhild Svensson',
+    npc2Name: 'Hildigunn Illugason (the exchange master)',
+  });
+  return t;
+}
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   born.V = generateSettlementPipeline(birthConfig(V_CONFIG), null, { seed: 'dp-city-21', customContent: {} });
@@ -64,7 +85,7 @@ beforeAll(async () => {
   // dp-thorp-87, Eirik Ragnarsson)
   born.C_M10 = generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-10', customContent: {} }); // K12-S3
   born.V78 = savedBeforeD4V78(generateSettlementPipeline(birthConfig({ ...V_CONFIG, settType: 'city' }), null, { seed: 'dp-city-78', customContent: {} })); // K12-S3 (a bracketed later possessive), as saved before D-4
-  born.C_M98 = generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-98', customContent: {} }); // K12-S3 (a first mention in the stripped possessive)
+  born.C_M98 = savedBeforeNorseM98(generateSettlementPipeline(birthConfig({ settType: 'metropolis' }), null, { seed: 'dp-metropolis-98', customContent: {} })); // K12-S3 (a first mention in the stripped possessive), as saved before the Norse-inspired row
 }, HEAVY);
 
 /** @param {unknown} v @returns {string[]} */
