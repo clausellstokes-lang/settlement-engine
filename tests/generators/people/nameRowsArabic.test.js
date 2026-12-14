@@ -287,4 +287,34 @@ describe('the Arabic-inspired row, wired: the guarantee', () => {
     }
     expect(readNameParts('Abu Said Temur').given).toBe('Abu'); // a given name of two words of today's lists reads as today
   });
+  it('a nickname is borne once in a town; the form\'s weight is the pool\'s count in a hundred, the freed weight the father\'s (the chair, 17:02 UTC on 2026-12-14)', () => {
+    const n = P.ARABIC_NICKNAMES.length;
+    for (const over of [{ tier: 'city', title: 'the guild master' }, { tier: 'thorp' }]) {
+      const xs = many(8000, () => over);
+      expect(share(xs, 'nickname')).toBeGreaterThan(n / 100 - 0.012); expect(share(xs, 'nickname')).toBeLessThan(n / 100 + 0.012);
+    }
+    const mid = many(8000, () => ({ tier: 'city', title: 'the tailor' })); // a face whose every form is open
+    expect(share(mid, 'father')).toBeGreaterThan(0.34); expect(share(mid, 'father')).toBeLessThan(0.40);
+    const taken = new Set(); const borne = [];
+    for (let i = 0; i < 600; i += 1) {
+      const { name, form } = make({ id: `k${i}`, value: (i * 7919) % 10007 / 10007, tier: 'thorp', takenNames: taken });
+      if (form === 'nickname') borne.push(name.split(' ').slice(1).join(' '));
+      taken.add(name.toLowerCase());
+    }
+    expect(borne.length).toBeGreaterThan(0);
+    expect(new Set(borne).size, borne.join(', ')).toBe(borne.length);
+  });
+  it('no second part is formed on the bearer\'s own given name, and no father\'s name is the bearer\'s own (the chair, 17:02 UTC on 2026-12-14)', () => {
+    const stem = (/** @type {string} */ w) => w.replace(/^al-/, '').replace(/iyya$|i$/, '').toLowerCase();
+    for (const [, over] of STANDINGS) {
+      for (const sex of ['male', 'female']) {
+        for (const { name, form } of many(1500, () => ({ gender: sex, ...over }))) {
+          const parts = readNameParts(name);
+          const given = parts.given.toLowerCase().replace(/a$/, '');
+          if (['family', 'tribe', 'origin', 'client', 'house'].includes(String(form))) expect(stem(name.split(' ').at(-1)), name).not.toBe(given);
+          if (form === 'father' || form === 'house') expect(name.split(' ')[2], name).not.toBe(parts.given);
+        }
+      }
+    }
+  });
 });

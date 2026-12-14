@@ -186,8 +186,13 @@ const LATIN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ (
  * the men a court's honorific, the rest as the middling (the bishop the same); the lord's servants six in ten the house served,
  * the rest as the countryfolk. The name of honour's weight is the maker's: doubled for a woman, four in ten for an elder.
  */
-const ARABIC_MIDDLING = Object.freeze({ father: 30, tradeOwn: 20, tradeInherited: 10, origin: 12, family: 8, tribe: 5, nickname: 10, kunya: 5 });
-const ARABIC_HIGH = Object.freeze({ house: 20, honorific: 20, father: 18, tradeOwn: 12, tradeInherited: 6, origin: 7.2, family: 4.8, tribe: 3, nickname: 6, kunya: 3 });
+// THE NICKNAME'S WEIGHT IS THE POOL'S COUNT IN A HUNDRED, never above the measure's own, the freed weight the father's (the chair's
+// ruling of 17:02 UTC on 2026-12-14); the high's and the servants' follow in proportion
+const NICK_MID = Math.min(ARABIC_POOLS.nicknames.length, 10);
+const NICK_COUNTRY = Math.min(ARABIC_POOLS.nicknames.length, 15);
+const ARABIC_MIDDLING = Object.freeze({ father: 40 - NICK_MID, tradeOwn: 20, tradeInherited: 10, origin: 12, family: 8, tribe: 5, nickname: NICK_MID, kunya: 5 });
+const ARABIC_COUNTRY = Object.freeze({ father: 60 - NICK_COUNTRY, tradeOwn: 15, tribe: 15, nickname: NICK_COUNTRY, kunya: 10 });
+const ARABIC_HIGH = Object.freeze({ house: 20, honorific: 20, ...Object.fromEntries(Object.entries(ARABIC_MIDDLING).map(([k, v]) => [k, v * 0.6])) });
 const ARABIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
   forms: {
     father: { kind: 'father', kin: 'none', later: 'given', before: false },
@@ -206,11 +211,11 @@ const ARABIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ 
   standings: {
     sovereign: { sovereign: 1 },
     noble: { house: 1 },
-    servant: { client: 60, father: 18, tradeOwn: 6, tribe: 6, nickname: 6, kunya: 4 },
+    servant: { client: 60, ...Object.fromEntries(Object.entries(ARABIC_COUNTRY).map(([k, v]) => [k, v * 0.4])) },
     high: ARABIC_HIGH,
     bishop: ARABIC_HIGH,
     middling: ARABIC_MIDDLING,
-    country: { father: 45, tradeOwn: 15, tribe: 15, nickname: 15, kunya: 10 },
+    country: ARABIC_COUNTRY,
   },
   alone: { thorp: 0, hamlet: 0, village: 0, town: 0, city: 0, metropolis: 0 },
   womanEnding: 0,

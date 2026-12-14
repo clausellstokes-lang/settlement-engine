@@ -372,6 +372,9 @@ function arabicName(row, input, standing, tier, rows) {
   if (female || input.veiled) drop('honorific');
   if (input.veiled) drop('house');
   if (!served) drop('client');
+  // A NICKNAME IS BORNE ONCE IN A TOWN (the chair, 17:02 UTC on 2026-12-14): one borne already is not drawn; with none left, the form drops
+  const nicknames = p.nicknames.filter((/** @type {string} */ n) => ![...taken].some((t) => t.endsWith(` ${n.toLowerCase()}`)));
+  if (!nicknames.length) drop('nickname');
   // THE NAME OF HONOUR: four in ten of an elder or headman; else the table's share, doubled for a woman (N-20 point 3 (c)), however
   // the forms a card may not bear moved; the rest in proportion
   const total = Object.values(weights).reduce((a, b) => a + b, 0);
@@ -398,13 +401,17 @@ function arabicName(row, input, standing, tier, rows) {
     else if (form === 'origin') name = `${given} ${iyya(pick(places, 'origin'))}`;
     else if (form === 'family') name = `${given} ${iyya(pick(p.families, 'family'))}`;
     else if (form === 'tribe') name = `${given} ${iyya(pick(p.tribes, 'tribe'))}`;
-    else if (form === 'nickname') name = `${given} ${pick(p.nicknames, 'nickname')}`;
+    else if (form === 'nickname') name = `${given} ${pick(nicknames, 'nickname')}`;
     else if (form === 'kunya') { const son = pick(p.kunyaSons, 'son'); if (son === given) continue; name = `${female ? 'Umm' : 'Abu'} ${son} ${given}`; }
     else if (form === 'house') name = `${given} ${kin} ${pick(p.givens.male, 'father')} ${iyya(String(house))}`;
     else if (form === 'sovereign') name = `${female ? p.regnalWoman : pick(p.regnal, 'regnal')} ${given}`;
     else if (form === 'honorific') name = `${pick(p.honorifics, 'honorific')} ${given}`;
     else name = `${given} ${iyya(String(served))}`;
     if (p.pairsOfHistory.some((/** @type {string} */ pair) => pair.toLowerCase() === name.toLowerCase())) continue;
+    // NO SECOND PART FORMED ON THE BEARER'S OWN GIVEN NAME, AND NO FATHER'S NAME THE BEARER'S OWN (the chair, 17:02 UTC on 2026-12-14)
+    const words = name.split(' '); const own = given.toLowerCase().replace(/a$/, '');
+    if (['family', 'tribe', 'origin', 'client', 'house'].includes(form) && words[words.length - 1].replace(/^al-/, '').replace(/iyya$|i$/, '').toLowerCase() === own) continue;
+    if ((form === 'father' || form === 'house') && words[2] === given) continue;
     first = first || name;
     if (!taken.has(name.toLowerCase())) return { name, form };
   }

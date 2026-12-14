@@ -338,54 +338,54 @@ Deepened; `npm ci` exit 0; the three push gates 0, 0, 0. The base figures are NA
   the row's files; the chair may order it. The later mention never opens "al-" by a leading part (it prints the given name).
 - THE EDGE GUARD (an import under `src` changed: the row's pools): 2 of 3 red, the same output as at `289380fc2`; no edge added.
 
-### WORDS A VISITOR WILL READ: ten people a tier, old beside new (the first Arabic-inspired birth of each tier, `nfc2-arabic-<size>-0`; a thorp has one card, a hamlet five)
+### WORDS A VISITOR WILL READ: ten people a tier, old beside new (the first Arabic-inspired birth of each tier, `nfc2-arabic-<size>-0`; a thorp has one card, a hamlet five; the new column after the chair's rulings of 17:02 UTC, made again)
 
-| tier | card | old | new |
+| tier | card | old (today's names) | new |
 |---|---|---|---|
 | thorp | the boat-master | Karima al-Din | Khayzuran bint Taha |
-| hamlet | the peat-master | Lubna al-Malik | Maymuna the Lame |
-| hamlet | the quarry master | Hasan ibn Ahmed | Kamil al-Asadi |
+| hamlet | the peat-master | Lubna al-Malik | Maymuna al-Thaqafiyya |
+| hamlet | the quarry master | Hasan ibn Ahmed | Kamil ibn Ziyad |
 | hamlet | the dairy farmer | Tamara al-Malik | Fatima the One-Eyed |
 | hamlet | the militia captain | Farid al-Jabbar | Imad ibn Majid |
-| hamlet | the hedge wizard | Khalid al-Dimashqi | Nasr al-Thaqafi |
+| hamlet | the hedge wizard | Khalid al-Dimashqi | Nasr ibn Saqr |
 | village | the priestess | Ibtisam al-Ghazali | Bahija bint Saqr |
 | village | the miller | Omar al-Kindi | Ziyad ibn Hamid |
-| village | the investigator | Abdullah ibn Ahmed | Laith the One-Eyed |
-| village | the carpenter | Akhtar al-Malik | Othman al-Tamimi |
+| village | the investigator | Abdullah ibn Ahmed | Laith al-Azdi |
+| village | the carpenter | Akhtar al-Malik | Othman al-Najjar |
 | village | the cobbler | Asad al-Misri | Abu Hasan Karim |
 | village | the thatcher | Abir al-Ghazali | Khawla the Lame |
-| village | the stable keeper | Sadiq al-Amin | Tariq al-Jabiri |
+| village | the stable keeper | Sadiq al-Amin | Tariq al-Ribati |
 | village | the smith | Malik al-Mawsili | Abu Qudama Umar |
 | town | the senior guild master | Umar al-Tabari | Abbas al-Karimi |
-| town | the master smith | Tamim al-Isfahani | Taha al-Sulami |
-| town | the senior priest | Daoud al-Jazari | Majid al-Karimi |
+| town | the master smith | Tamim al-Isfahani | Taha al-Nuri |
+| town | the senior priest | Daoud al-Jazari | Majid al-Shatti |
 | town | the tavern keeper | Ghazi ibn Rushd | Abu Tariq Nasir |
-| town | the customs collector | Aisha al-Dimashqi | Fatima al-Jabaliyya |
+| town | the customs collector | Aisha al-Dimashqi | Fatima bint al-Tahhan |
 | town | the senior craft-guild master | Samira al-Hassan | Halima bint Yusuf |
-| town | the innkeeper | Tamara al-Basri | Yusra al-Hudhaliyya |
-| town | the coaching-inn keeper | Adel al-Jabbar | Hasan ibn al-Dabbagh |
-| town | the master butcher | Uqba al-Din | Basim ibn al-Khabbaz |
+| town | the innkeeper | Tamara al-Basri | Yusra al-Jabiriyya |
+| town | the coaching-inn keeper | Adel al-Jabbar | Hasan ibn Nasir |
+| town | the master butcher | Uqba al-Din | Basim al-Qassab |
 | town | the watch captain | Abir al-Amin | Shifa bint Anwar |
-| city | the senior craft-guild master | Butheina al-Fasi | Maha al-Talliyya |
-| city | the banker | Daud al-Tusi | Nabil ibn al-Sayrafi |
+| city | the senior craft-guild master | Butheina al-Fasi | Maha bint al-Sabbagh |
+| city | the banker | Daud al-Tusi | Nabil ibn Mansur |
 | city | the senior guild master | Zaid al-Baghdadi | Mustafa ibn Sulayman |
 | city | the network's head | Mariam al-Suri | Zainab bint Zubayr |
 | city | the innkeeper | Samir al-Libi | Nasir ibn Usama |
 | city | the lord | Anwar al-Amin | Sabir ibn Zakariya al-Mahmi |
 | city | the lady | Tabassum al-Masri | Asma bint Hamid al-Harashiyya |
-| city | the warehouse factor | Nasir al-Jabbar | Yahya the Lame |
+| city | the warehouse factor | Nasir al-Jabbar | Yahya al-Nuri |
 | city | the enchanter | Rashid ibn Rashid | Bashir ibn Farid |
 | city | the master of granaries | Ghalia al-Hakim | Naila bint al-Sabbagh |
 | metropolis | the garrison commander | Sabah al-Ghazali | Ghalia bint Waheed |
-| metropolis | the exchange master | Hasan al-Jabiri | Akram al-Sahli |
-| metropolis | the senior craft-guild master | Taha al-Libi | Zubayr al-Jabiri |
-| metropolis | the chief priest | Nasser al-Waqqas | Talib al-Jabiri |
-| metropolis | the senior priestess | Yara al-Jabbar | Karima al-Karimiyya |
+| metropolis | the exchange master | Hasan al-Jabiri | Akram ibn al-Attar |
+| metropolis | the senior craft-guild master | Taha al-Libi | Zubayr al-Ribati |
+| metropolis | the chief priest | Nasser al-Waqqas | Talib al-Shatti |
+| metropolis | the senior priestess | Yara al-Jabbar | Karima al-Talliyya |
 | metropolis | the lord | Faris al-Fasi | Jabir ibn Marwan al-Balawi |
 | metropolis | the lady | Khulood ibn Hazm | Hamna bint Luqman al-Nasihiyya |
 | metropolis | the senior guild master | Alaa al-Dimashqi | Amina bint Taha |
-| metropolis | the ferry keeper | Maha al-Rashidi | Zubaida al-Asadiyya |
-| metropolis | the master weaver | Hakim al-Yafi | Zayn al-Nuri |
+| metropolis | the ferry keeper | Maha al-Rashidi | Zubaida bint Zayn |
+| metropolis | the master weaver | Hakim al-Yafi | Zayn al-Talli |
 
 ### THE MOVED REDS (the 26 holder files run by name, base `289380fc2` beside the tree): 22 red at the base, the base's own; 12 NEW, each resting on an Arabic-inspired born name; HELD, the next commit
 
@@ -423,6 +423,24 @@ Deepened; `npm ci` exit 0; the three push gates 0, 0, 0. The base figures are NA
   `nameFormsGuarantee.test.js` (one case), `nameParts.test.js` (two re-aims).
 - PINS BOTH LANES MAY MOVE: the bar's floor and count in `personRenameAiCopyBar` (and its sister), as each row moves them.
 
+## THE CHAIR'S RULINGS OF 17:02 UTC (its message, read after the close at `e91a13355`), BUILT
+
+- (1) THE NICKNAME: BORNE ONCE IN A TOWN (one borne already is not drawn; with none left the form gives its weight to the everyday
+  forms in proportion); THE FORM'S WEIGHT IS THE POOL'S COUNT IN A HUNDRED, never above the measure's own (3 of the middling and
+  of the countryfolk today, read from the pool, so a wider pool moves it with no new ruling), the freed weight the father's (the
+  middling's A1 37, the countryfolk's 57); the high's and the servants' follow in proportion (`nameFormRows.js`, `nameMaker.js`).
+- (2) NO SECOND PART FORMED ON THE BEARER'S OWN GIVEN NAME (a family, tribe, house, home elsewhere or house served whose word, its
+  "al-" and its "-i" or "-iyya" off, is the given name, its "-a" off): the next is taken. THE FATHER'S NAME COULD EQUAL THE BEARER'S
+  OWN (the father was drawn apart from the given name): the same rule closes it, in the father's and the house's forms.
+- (3) "al-" at a sentence's head: not built on this lane; the measure above stays for the meeting of the name lanes.
+- RED FIRST at `e91a13355`: the two new cases red, 22 green. 24 of 24 on the tree. PLANTS, each red in its own case alone and taken
+  out, `nameMaker.js` sha256 `4c3cc00b2f923dca` before and after: the once-a-town check off; the father's check off.
+- BIRTHS, the 198 beside the base `289380fc2`: the other ten cultures' 180 byte for byte again; the 18 Arabic-inspired move, the
+  same cards by id; no town's name moves; no whole-name namesake. NICKNAMES: 17 of the 565 Arabic-inspired cards, in 10 of the 18
+  births (one in thirty-three; no town bears one twice).
+- THE CURED PINS ON THE FINAL NAMES: `faceHonorificsHolder` KT1 KEEP's r2r-village-5 moved once more and is re-pinned to the same card
+  (npc_river_ferry, "Adel al-Hudhali"); r2r-town-10's and `seatHolderCard` N2's pins and the bar's floor hold.
+
 ## RESUME PLAN (NAME FORMS C 2's, current: a successor on another account starts here alone)
 
 The lane stands at THE CLOSE's commit below. Read COMMON-TWENTIETH, the start file C-2 (and what it takes by pointer), this
@@ -436,7 +454,7 @@ towns `r2r-<size>-<i>` by `birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType }
 THE HOLDER FILES: every test file that matches `\bal-[A-Z][a-z]+|\bibn [A-Z]` (22) with `personRenameAiCopyServerBar`,
 `personRenameGuard`, `tailCrisisBatch3`; at `289380fc2` 22 cases of them red, the base's own. THE EDGE GUARD before a push that
 changes an import under `src`: 2 of 3 red, the same output expected.
-1. THE ARABIC-INSPIRED ROW IS WIRED AND PUSHED (`e775778c8`); FOUR MOVED REDS CURED (`edee17f28`). THE EIGHT LEFT, each resting
+1. THE ARABIC-INSPIRED ROW IS WIRED AND PUSHED (`e775778c8`), THE CHAIR'S RULINGS OF 17:02 UTC BUILT (the close's commit); FOUR MOVED REDS CURED ON THE FINAL NAMES (`edee17f28` and the close's commit). THE EIGHT LEFT, each resting
    on an Arabic-inspired born name (every town below is Arabic-inspired, probed), cured as N-137 point 3 (a) rules: THE RECORD AS
    SAVED BEFORE THE ROW as the case's fixture (the base's birth at `289380fc2`: the named cards' names by id and every string the
    case reads that names them, as `personRenameReachesSentences.test.js :: savedBeforeNorseM98` does), the assertion unchanged
@@ -467,7 +485,7 @@ changes an import under `src`: 2 of 3 red, the same output expected.
 
 ## THE CLOSE (NAME FORMS C 2)
 
-`NAME FORMS C 2 BUILT`: the Arabic-inspired row wired (`e775778c8`), four of its twelve moved reds cured (`edee17f28`), and this
-STATE (the close's commit). Eight moved reds held with their routes (RESUME PLAN point 1); the Steppe-inspired row not begun: this
-seat's context line could not hold the eight and a whole row, and the start file bars a row that cannot close. Nothing unpushed at
+`NAME FORMS C 2 BUILT`: the Arabic-inspired row wired (`e775778c8`), the chair's rulings of 17:02 UTC built and four of its twelve
+moved reds cured on the final names (`edee17f28` and the close's commit), and this STATE. Eight moved reds held with their routes (RESUME PLAN point 1); the Steppe-inspired row not begun: this
+seat's context line could not hold the eight and a whole row (the chair's order (iii): 60,000 clear of the line, by the seat's estimate, do not stand). Nothing unpushed at
 the close.
