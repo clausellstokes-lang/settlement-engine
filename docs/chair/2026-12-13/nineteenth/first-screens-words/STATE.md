@@ -18,9 +18,9 @@ and 40 warnings. The joined tree's reds are those its RESUME PLAN point 3 lists;
 | n | row | unit | commit | state |
 |---|---|---|---|---|
 | 1 | 25 | ONE DOOR, ONE MARK | `1843bc1b84` (its door-sites rows in unit 2's commit) | BUILT |
-| 2 | 26 | THE LINE OF A LINK THAT OPENS NOTHING | this commit | BUILT |
-| 3 | 28 | THE NOTE LEAVES THE EMPTY LIBRARY | | NEXT |
-| 4 | 29 | THE HINT UNDER "Polish with AI" | | |
+| 2 | 26 | THE LINE OF A LINK THAT OPENS NOTHING | `2693cfd5b9` | BUILT |
+| 3 | 28 | THE NOTE LEAVES THE EMPTY LIBRARY | this commit | BUILT |
+| 4 | 29 | THE HINT UNDER "Polish with AI" | | NEXT |
 | 5 | 8 grows | THE SMALLEST SIZE'S ONE WORD IN THE GALLERY | | |
 
 ### UNIT 1, ONE DOOR, ONE MARK (row 25; N-136 point 2 (c)), 11:05 to 11:09 UTC
@@ -85,6 +85,40 @@ FILES: `src/hooks/useGalleryPageState.js`, `tests/components/doorsCuresShareLink
 `tests/components/underDevelopmentDoors.test.jsx`, `tests/helpers/doorSites/oneDoorOneMark.js` (new, unit 1's), this
 STATE.
 
+### UNIT 3, THE NOTE LEAVES THE EMPTY LIBRARY (row 28; N-136 point 2 (f)), 11:15 to 11:18 UTC
+
+MEASURED FIRST: the note's one mount is `src/components/settlements/SampleDashboard.jsx` (the empty Library's body,
+mounted by `SettlementsPanel.jsx` while the Library holds no save): `SurveyorNote` (topic library, moment empty) with
+its dismiss button ("Dismiss the note"), shown until a reader's dismissal of the whisper `library_empty_invitation` is
+stored. Nothing else mounts a note of that register (the chair's search, confirmed: `SurveyorNote` has no other mount).
+WHAT BINDS THE MOUNT: the guidance registry's whisper row (`src/domain/display/guidanceRegistry.js`, host
+`SampleDashboard`), held by `domain/guidanceRegistry.walker` (every whisper renders through its host); that whisper
+was the Library page's only one, the liveness anchor of two tests of the page of origin (`lint/guidanceOrigin.walker`,
+`store/guidancePageOrigin`); `copy/wordsBuildC.pins` V5 (the dismiss control's label); `lint/lucideTotality`'s
+shrink-only register of lucide importers (the control's `X`).
+
+THE CURE: the note, its dismiss control and their state leave `SampleDashboard.jsx`; the empty Library is its label
+("Start from a sample"), its one line and its samples. The registry's whisper row goes with its mount (the cheapest
+honest move: an allowlist row in `UNWIRED_WHISPERS` would let a file off a guard). No stored key of a reader's
+dismissals is read, written or migrated: the component no longer reads it.
+
+PROOF: `tests/components/emptyLibraryNoNote.test.jsx` (2 cases: no account; signed in with no save: the label, the
+line, no note, no signature, no dismiss control, nothing written to storage). RED FIRST on the base: 2 of 2 failed. GREEN
+after: 2 of 2. THE PLANT: the note's mount put back alone, without its control: 2 of 2 red; taken out, the file's
+sha256 `4e03f626114e...` equal before and after. By name, green: `guidanceRegistry.walker`, `guidanceOrigin.walker`,
+`guidancePageOrigin`, `lucideTotality`, `wordsBuildC.pins`, `ui/settlementsPanel.smoke`, `ui/libraryLivingSurface`,
+`data/sampleSettlements`, `store/onboardingNudge`, `components/surveyorNote`, `domain/guidanceNotes`,
+`mutationCoverageManifest`, `components/narrativeArchivePanel`, `lint/testRatchet`, `scripts/baseStateCapsule`,
+`store/deadOperationRatchet`, `domain/events/realmCoverage.walker`, THE EDGE GUARD (3 of 3: NO EDGE ADDED; the unit only
+removes imports). Red, THE BASE'S: `negativeAssertionAnchor.walker` (its one base row alone);
+`sovereigntyLightingContract.walker` 2 (run alone at the base in a scratch worktree: the same two cases, the estate's
+file count pinned at 3,996, received 4,352 at the base and 4,354 here, this lane's new files; re-measured by no seat).
+
+FILES: `src/components/settlements/SampleDashboard.jsx`, `src/domain/display/guidanceRegistry.js`,
+`tests/components/emptyLibraryNoNote.test.jsx` (new), `tests/copy/wordsBuildC.pins.test.js`,
+`tests/lint/guidanceOrigin.walker.test.js`, `tests/store/guidancePageOrigin.test.js`, `tests/lint/lucideTotality.test.js`,
+this STATE.
+
 ## FOR THE OWNER (old beside new, in plain words, his to strike)
 
 | unit | where | old | new |
@@ -92,6 +126,7 @@ STATE.
 | 1 | The Compendium's front page, the tile "My Custom Content" (desk and phone) | the tile wears the gold launch look and the pill "Available at launch" | the tile wears "Under development" in the door's gold italic, the same two words its page shows; no launch look, no pill. Once the door opens, the tile wears the launch pill again until purchases open |
 | 1 | The custom content page's upgrade card (seen by no one while the page's door is shut) | "Custom Compendium (Cartographer)"; its buttons wear "Available at launch" | "Custom Compendium (Cartographer) Under development"; its buttons wear no pill while the door is shut |
 | 2 | The Gallery, an address that opens nothing while both share doors are shut | "This link is not available. Shared maps and campaigns are under development." | "This link is not available. If it led to a shared map or campaign, those are under development." |
+| 3 | The Library with no saves (no account, or signed in with none) | above "Start from a sample": "A NOTE FROM THE SURVEYOR. Your shelves stand empty, and that is only the first morning of your survey. Every realm here began exactly where yours does now. – S." with a close button | nothing above "Start from a sample": the label, its one line and the three samples |
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -100,6 +135,10 @@ STATE.
 | `tests/ui/compendiumPanel.smoke.test.jsx` (H14) | the custom tile wears `data-skin="launch"` and the launch pill | the custom tile wears no launch skin and the door's mark; no tile wears the launch pill | the pin held the false mark unit 1 cures (N-136 point 2 (c)); both states now held by `oneDoorOneMark` |
 | `tests/components/launchLock.upsells.test.jsx` (two `CustomContentUpsell` cases) | run with the registry's doors (custom content shut) | run with the custom content door opened by the one helper, as its FaithSection case already is | while the door is shut the card wears the door's mark, so the launch lock is pinned where the door is open; the shut state is `oneDoorOneMark`'s |
 | `tests/helpers/doorSites/oneDoorOneMark.js` (new table, two rows) | no row for `CompendiumDashboard.jsx` or `CustomContentGate.jsx` | one row each, doors `custom-content`, cure `marked` | unit 1 made both files ask the registry and mount the mark; the sites walker counts every such file |
+| `src/domain/display/guidanceRegistry.js` | the whisper `library_empty_invitation` (host `SampleDashboard`) | the row taken out, a comment in its place; the surface `library` kept, its comment re-worded | its one mount left by the chair's ruling; a registry row whose host renders nothing would red the walker, and an `UNWIRED_WHISPERS` row would let it off the guard |
+| `tests/lint/guidanceOrigin.walker.test.js`, `tests/store/guidancePageOrigin.test.js` | the Library page in the loop of anchored absences, anchored by its one whisper | the Library page held EMPTY of whispers (`toEqual([])`), the loop anchored on the other pages as before; `shownOn('settlements')` still asserted | a defect of the tests' form the removed row exposes (no anchor exists on an empty page); held stronger, not weaker |
+| `tests/copy/wordsBuildC.pins.test.js` RULED-7 V5 | new line `aria-label="Dismiss the note"` must stand | new line `null` (the old line "Dismiss the library note" still must not print) | the control left with its note, by the chair's ruling |
+| `tests/lint/lucideTotality.test.js` (shrink-only register) | row `src/components/settlements/SampleDashboard.jsx` | the row deleted, a LEFT comment in its place | the file no longer imports lucide (its `X` left with the control); the register says delete a row when its file clears |
 
 ## NAMED, NOT BUILT
 
@@ -115,6 +154,10 @@ STATE.
 - Unit 2: `src/hooks/useGalleryPageState.js` (one string and its comment, in the branch where both share doors are
   shut); `tests/components/doorsCuresShareLink.test.jsx`, `tests/components/underDevelopmentDoors.test.jsx` (the line's
   pins). The plain seat's guard of the app's own voice may count the new line: it is the chair's ruled sentence.
+- Unit 3: `src/components/settlements/SampleDashboard.jsx`; `src/domain/display/guidanceRegistry.js` (one whisper row
+  out); `tests/copy/wordsBuildC.pins.test.js` (V5), `tests/lint/guidanceOrigin.walker.test.js`,
+  `tests/store/guidancePageOrigin.test.js`, `tests/lint/lucideTotality.test.js`. A lane that adds a whisper to the
+  Library page should anchor those two tests on it again.
 
 ## RESUME PLAN (kept current at every push)
 
@@ -124,4 +167,4 @@ STATE.
 2. The units in the table's order, each its own commit, pushed after each by
    `git push origin HEAD:refs/heads/lane/first-screens-words-2026-12-14` (never forced, never --no-verify, no pull
    request). Before a push that changes an import under `src`: `tests/architecture/engineCoreLazyEdge.test.js` by name.
-3. DONE: units 1 and 2. NEXT: unit 3.
+3. DONE: units 1, 2 and 3. NEXT: unit 4.

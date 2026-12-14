@@ -69,13 +69,18 @@ describe('a hint belongs to its page of origin (ODQ §934.29)', () => {
     expect(shownOn(HOME)).toBe(SUBJECT);
     const elsewhere = GUIDANCE_ORIGINS.filter((r) => r !== HOME);
     expect(elsewhere.length, 'the product has other pages to leave to').toBeGreaterThan(3);
+    // The Library carries no whisper at all since its note left it (the chair's N-136 point 2
+    // (f)): nothing there can anchor an absence, so it is held empty, which is stronger.
+    expect(whispersForRoute('settlements'), 'the Library carries no whisper').toEqual([]);
     for (const route of elsewhere) {
-      expectAbsentWithAnchor(
-        whispersForRoute(route).map((w) => w.id),
-        SUBJECT,
-        whispersForRoute(route)[0]?.id,
-        `the coach must not be on the ${route} page at all`,
-      );
+      if (route !== 'settlements') {
+        expectAbsentWithAnchor(
+          whispersForRoute(route).map((w) => w.id),
+          SUBJECT,
+          whispersForRoute(route)[0]?.id,
+          `the coach must not be on the ${route} page at all`,
+        );
+      }
       expect(shownOn(route), `the coach rendered on ${route}`).not.toBe(SUBJECT);
     }
   });
