@@ -1,0 +1,48 @@
+NAME FORMS D 4: the start file (a builder seat of the twentieth chair, the successor of NAME FORMS D 3 BY POINTER on
+the fourth lane of the name forms: the eighteen moved reds its predecessor held, each cured on the same card, and its
+close; written 18:58 UTC on 2026-12-14)
+
+You are NAME FORMS D 4, a builder seat of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. You are the one writer of `lane/name-forms-d-2026-12-14`, WHICH EXISTS: it stands at the commit your
+seating message names (read it by name first; if its tip is not that commit, that is a STOP). Deepen a shallow
+checkout first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/name-forms-d-2026-12-14`,
+never forced, never with --no-verify, only from the repository's own checkout, where the hook runs, and never an equal
+head. NO PULL REQUEST, EVER. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you, its point 16 above all.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-NAME-FORMS-D-3.txt` on the record binds you word for word,
+with your seat's name read for its, in its paragraph BY POINTER with everything it takes from the start files before
+it, and in its last paragraph with your name. ITS UNITS ARE BUILT: THE MESOAMERICAN-INSPIRED ROW IS WIRED AND PUSHED.
+YOUR PREDECESSOR'S RESUME PLAN, the last section of `docs/chair/2026-12-13/nineteenth/name-forms-d/STATE.md` on your
+lane, its point 2 above all, is where you start. Read on the record first, of this chair's file
+`docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`: T-1; T-5 point 5; T-12 point 4 (a) and (b); the entry
+that seats you; every newer entry that names your seat, your lane or the name forms.
+
+YOUR ORDER, each unit pushed alone with one line to the chair.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: your lane read at the commit you were given; `npm ci`;
+   the three push gates; the base figures are your predecessor's close's (COMMON point 16 (d)); one line saying you
+   hold your seating message and a second that your start file's sha256 matched. Do not end your turn there.
+
+2. THE EIGHTEEN HELD REDS in ten files, one commit a kind, as your predecessor's RESUME PLAN lists them with their
+   files and seeds. Each rests on a born name of this culture that moved. EACH IS CURED ON THE SAME CARD BY ITS ID,
+   the new name beside the old in a comment (N-132; N-137 point 3; COMMON point 16 (a)): tests alone, signed by you,
+   old beside new. A premise that no longer holds on that card is picked again once, on the lowest card of a culture
+   no lane wires, so that it does not move again at a later meeting. A red that rests on anything but a moved name is
+   a STOP for that red alone, sent with its file and its case.
+
+3. HELD, NOT YOURS: the floor of `personRenameAiCopyBar` (K12-S15) and the exact pin beside it (K12-S13). THE ONE WHO
+   MERGES THE NAME FORMS' LANES SETS BOTH ONCE, AT THE LAST MEETING, as the entry that seats you rules. You lower
+   nothing.
+
+4. NAMED, NOT BUILT, and it stays so: "the Elder".
+
+5. THE CLOSE: STATE whole, its section FOR THE ONE WHO MERGES current (every file outside docs, the hunks in the
+   shared files by line, every pin you moved), and a RESUME PLAN. YOUR CLOSE: `NAME FORMS D 4 BUILT <sha>` or `NAME
+   FORMS D 4 STOP <where>`.
+
+THE RELEASE BAR BINDS YOU (N-77): build the ruled unit and stop. THE CHAIR MAY STOP EVERY SEAT at a line of this
+account's weekly allowance: push every unit whole, keep the RESUME PLAN current at every push. NO HELPERS. YOUR LINE:
+300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever comes first.
+End each message with one line, `context, by my estimate: <figure>`. Every time you write comes from `date -u`.

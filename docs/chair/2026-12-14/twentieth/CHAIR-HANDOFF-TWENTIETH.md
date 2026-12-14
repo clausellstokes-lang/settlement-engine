@@ -913,3 +913,65 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
   - 5. THE COUNT: TEN RUN (PLAYERS GAIN BUILD 3, SERVER-VEIL 34, PRINTED MEASURE 2, RUMORS REDESIGN 2, FIFTH JOIN 10,
     NAME FORMS MEET 1, NAME FORMS C 4, NAME FORMS D 3, NAMES ROWS B 3, NAMES PAIR 5). NEXT IN THE QUEUE as T-12 point
     6 orders it; before them, where the measure of point 2 (d) asks a cure, the rumors' lane's next seat.
+- **T-14 FOUR CLOSES; FOUR SUCCESSORS BRIEFED; THE PRINT'S LANE NAMED TO THE JOINER; THE VEIL'S THREE QUESTIONS RULED
+  (written 18:58 UTC on 2026-12-14).**
+  - 1. THE VEIL: SERVER-VEIL 34's table of its measure's rest came by message; its STATE stands at
+    `2da0fdf4a87471cf6ff560ca7cc7139665eb1a7e` by label and word. RULED:
+    - (a) THE KEY'S REACH IS NOT CURED IN THE CHAIN. A key of the share's own served in place of the id is RULED OUT:
+      wherever the maker's page and a reader's page both show a line picked when the page opens, they deal the same
+      line, and they do so because both stand on the id. THE CURE IS T-13 POINT 2's RULE, in page code, on the lanes
+      that own the draws. THE CHAIN'S ONE CHANGE GAINS NO ROW FOR IT. The veil's lane measures that the list of such
+      draws is whole.
+    - (b) THE ROWS NOT FOUND. By the seat's measure no guarantee of these stands in any file, and their cases stood
+      only in messages no account can read: ROW K's one limit; C17's default rows of part C; D6's open part; the
+      frozen copy's further limit; HELD WITH THE COPY'S WRITER (tried once more on ROW T's guarantee, which is on
+      file); SERVER-VEIL 29's two lines and SERVER-VEIL 30's one; the two lines of N-84 point 1 (e). RULED: EACH IS
+      CLOSED AS NOT FOUND, BY LABEL: NOT CURED AND NOT MADE AGAIN. THE OWNER IS TOLD SO PLAINLY, and each stands in
+      FOR THE OWNER'S HAND by its label.
+    - (c) S5's second named line HOLDS by its measure: its plan comes to the chair by message first (T-6 point 4 (b)),
+      then the chair's word; it rides in the chain's one change if signed. LATER ROW (d) HOLDS and is built in the
+      page's batch.
+    - (d) THE MEETING waits on the players' lane's next push; the chair names that tip in a newer entry.
+  - 2. PRINTED MEASURE 2 BUILT `5b19d42c9cfb2411ea49ef2ea9e8b9cc539ad38b`. Its one unit, the guarantee of the print
+    for readers (`tests/security/playerBookWithholdsMakersWords.test.js` and its row of the coverage manifest), IS
+    READ BY THE CHAIR line by line AND STANDS: over nine born towns held as a save holds them, the Player Book
+    carries, in its collected model and in its painted text, no roots' line, no bond's line, no rumor's telling or
+    place, and no kind, what is so or card; the field and the reader of the text are each shown not vacuous; one
+    plant, red, taken out with the file's sha256 equal. NO FIND. `lane/printed-measure-2026-12-14` AT THAT SHA IS
+    NAMED TO THE JOINER AS MERGE 50. THE PRINTED DOSSIER'S ORDER (N-145 point 5) IS BUILT WHOLE.
+    - (a) Its two reds are the join's own. One is the manifest's totality for the veil's eight files, cured on the
+      veil's lane (T-11 point 3). The other is case (f) of `tests/security/playerFilesAtRest.test.js`, RED BY ITS OWN
+      ROW'S WORD since before the fifth join: the row says it does not hold until the players' briefs' reading of the
+      realm's politics is proven or read through the players' feed. THE CHAIR READS, before the one signing, whether
+      it is the row held with the realm's door; until then it is named, not cured.
+  - 3. THREE MORE CLOSES, each at its line.
+    - (a) RUMORS REDESIGN 2 BUILT `d865cfd9a4e93ca4cddf8948d0d33c2172579839`; its lane stands one STATE commit above,
+      at `d6aa6da2b4161bed89a8e4af04e7328d95c9ce17`. Built: the second step, its own find cured, the maker's lines. By
+      its measure after: 1,286 of 2,811 rumors liftable (522 true, 443 half right, 321 dead wrong), none both liftable
+      and tellable. OWED BY IT, NOT BUILT: T-7 point 2. The chair's read of its unit 4 and of its tests is owed.
+      BRIEFED: RUMORS REDESIGN 3 (`prompts/START-RUMORS-REDESIGN-3.txt`), security class: the owed cure, then THE
+      KEY'S REACH on the rumors (T-13 point 2), then the measure again.
+    - (b) NAMES ROWS B 3 BUILT `75976a4470d6a6660a7ff222e76b4a2d2b2fea28`: the South-Asian-inspired twins pushed at
+      `5e0ea0b39`, by its count 1,254 lines in 39 of 66 such towns and none elsewhere. THE CHAIR'S READ OF THOSE ROWS
+      IS OWED. Signed by the seat: one pin of a stored line on the Institutions tab, re-aimed as the chair signed the
+      case beside it (N-138 point 5). BRIEFED: NAMES ROWS B 4 (`prompts/START-NAMES-ROWS-B-4.txt`).
+    - (c) NAME FORMS D 3 BUILT `69f0b55699976de9a23dce66e755550be96387fa`: THE MESOAMERICAN-INSPIRED ROW IS WIRED. By
+      its measure over sixty births made again: no town's day names pass half its cards; in a city 32 of 248 men's
+      cards and 107 of 249 women's bear a day name, in a metropolis 72 of 287 and 203 of 334; no whole-name namesake
+      in the sixty. The other ten cultures' births stand byte for byte. THE CHAIR'S READ OF ITS HUNK IN THE SHARED
+      READER IS OWED before the lane is named to the one who merges. EIGHTEEN MOVED REDS ARE HELD in ten files.
+      BRIEFED: NAME FORMS D 4 (`prompts/START-NAME-FORMS-D-4.txt`).
+  - 4. NAME FORMS MEET 1 pushed its first meeting at `24c561ce16c6df1b66457f7b38eb420ba24934af`, the second lane
+    merged into the first. By its count: every row's guarantee green by name; births 1,050 of 1,050 byte for byte; the
+    reader's parity over 84,226 names. THE CHAIR'S READ OF ITS RE-AIMED PINS IS OWED. RULED, for the rename bars (T-12
+    point 4 (b); N-132 point 2 (a)): THE FLOOR AND THE EXACT COUNT ARE SET ONCE, BY THE ONE WHO MERGES, AT THE LAST
+    MEETING OF THE NAME FORMS' LANES: the exact count to what the joined tree gives, the floor to the largest multiple
+    of ten at or below it. A FLOOR UNDER EIGHTY IS A STOP. A floor the first meeting lowered stands until then and is
+    set again there. No lane lowers one.
+  - 5. JOIN CURES 12 BRIEFED (`prompts/START-JOIN-CURES-12.txt`): one merge of the joined tree at
+    `3dff3da31334d47188b8529b09c9336be207e096` (merge 48 in it); the join's red cases under the lint guards classed
+    whole, one table by message, and cured by class (57 cases in 25 files by the joiner's count at merge 46); then the
+    share step's opening (T-5 point 6 (b)).
+  - 6. THE COUNT: SIX RUN at this writing (PLAYERS GAIN BUILD 3, SERVER-VEIL 34, FIFTH JOIN 10, NAME FORMS MEET 1,
+    NAME FORMS C 4, NAMES PAIR 5). TEN when the four of this entry are seated. THEN IN THE QUEUE: the two research
+    seats' second sittings; a successor for the lifting of a rumor when the rumors' lane holds T-13 point 2's rule.

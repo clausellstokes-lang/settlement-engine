@@ -19,15 +19,15 @@ RUNNING, or briefed and taking a place at once:
 
 | seat | lane | start file |
 |---|---|---|
-| PLAYERS GAIN BUILD 3 (security: the coverage manifest's two rows, the two lines on a reader's card, the lifting of a rumor) | `lane/players-gain-build-2026-12-14` | `START-PLAYERS-GAIN-BUILD-3.txt`, with T-11 points 1 and 2 |
-| SERVER-VEIL 34 (security: the measure's rest, the meeting, the chain's one change, the proofs, the page's batch) | `lane/server-veil-2026-12-06` | `START-SERVER-VEIL-34.txt` as written again at T-11 |
-| PRINTED MEASURE 2 (security: the guarantee of the print for readers, then the close) | `lane/printed-measure-2026-12-14` | `START-PRINTED-MEASURE-2.txt` |
-| RUMORS REDESIGN 2 (security: the second step) | `lane/rumors-redesign-2026-12-14` | `START-RUMORS-REDESIGN-2.txt`, amended by T-7 point 2 |
-| FIFTH JOIN 10 (the joiner; merge 47 made, merges 48 and 49 named; it lists the red lint cases by class) | `lane/fifth-join-2026-12-13` | `START-FIFTH-JOIN-10.txt` |
+| PLAYERS GAIN BUILD 3 (security: the coverage manifest's two rows, the two lines on a reader's card; THE LIFTING OF A RUMOR WAITS ON THE CHAIR'S WORD, T-13 point 2 (d)) | `lane/players-gain-build-2026-12-14` | `START-PLAYERS-GAIN-BUILD-3.txt`, with T-11 points 1 and 2 and T-13 point 2 |
+| SERVER-VEIL 34 (security: the measure's rest, the meeting, the chain's one change, the proofs, the page's batch) | `lane/server-veil-2026-12-06` | `START-SERVER-VEIL-34.txt` as written again at T-11, with T-13 points 2 and 3 and T-14 point 1 |
+| RUMORS REDESIGN 3 (security: the owed cure of T-7 point 2, THE KEY'S REACH on the rumors, the measure again) | `lane/rumors-redesign-2026-12-14` | `START-RUMORS-REDESIGN-3.txt` |
+| JOIN CURES 12 (one merge of the joined tree; the join's red lint cases classed and cured by class; the share step's opening) | `lane/join-cures-5-2026-12-14` | `START-JOIN-CURES-12.txt` |
+| FIFTH JOIN 10 (the joiner; merge 48 made; merge 49 the plain surface's last lane; merge 50 the print's lane, T-14 point 2) | `lane/fifth-join-2026-12-13` | `START-FIFTH-JOIN-10.txt` |
 | NAME FORMS MEET 1 (the one who merges the name forms' lanes) | `lane/name-forms-build-2026-12-13` | `START-NAME-FORMS-MEET-1.txt` |
 | NAME FORMS C 4 (the third lane: the Steppe-inspired row) | `lane/name-forms-c-2026-12-14` | `START-NAME-FORMS-C-4.txt` |
-| NAME FORMS D 3 (the fourth lane: the Mesoamerican-inspired row wired) | `lane/name-forms-d-2026-12-14` | `START-NAME-FORMS-D-3.txt` |
-| NAMES ROWS B 3 (the houses' names: the five's twins; T-8 point 1 signs its stopped lines) | `lane/names-rows-b-2026-12-14` | `START-NAMES-ROWS-B-3.txt` |
+| NAME FORMS D 4 (the fourth lane: the eighteen moved reds held at the wiring) | `lane/name-forms-d-2026-12-14` | `START-NAME-FORMS-D-4.txt` |
+| NAMES ROWS B 4 (the houses' names: the siege lines' guard, three cultures' twins, T-12 point 2 (b) to (d)) | `lane/names-rows-b-2026-12-14` | `START-NAMES-ROWS-B-4.txt` |
 | NAMES PAIR 5 (the pairing's callers: the campaign book, speech, the AI's inputs; the tie rows wait) | `lane/names-pair-2026-12-14` | `START-NAMES-PAIR-5.txt` |
 
 CLOSED, each lane at the tip the handoff names: RUMORS REDESIGN 1 (T-6 point 2); JOIN CURES 11 (T-5 point 2; merge

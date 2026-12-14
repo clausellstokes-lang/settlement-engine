@@ -1,0 +1,65 @@
+JOIN CURES 12: the start file (a BUILDER seat of the twentieth chair, the successor of JOIN CURES 11 BY POINTER on its
+lane: one merge of the joined tree first, then the join's red cases under the lint guards classed whole and cured by
+class, then the share step's opening; written 18:58 UTC on 2026-12-14)
+
+You are JOIN CURES 12, a builder seat of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. You are the one writer of `lane/join-cures-5-2026-12-14`, WHICH EXISTS: it stands at the commit your
+seating message names (read it by name first; if its tip is not that commit, that is a STOP). Push only by the
+explicit refspec `git push origin HEAD:refs/heads/lane/join-cures-5-2026-12-14`, never forced, never with --no-verify,
+only from the repository's own checkout, and never an equal head. NO PULL REQUEST, EVER. Read
+`docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it binds
+you, point 16 above all.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-JOIN-CURES-11.txt` on the record binds you word for word,
+with your number read for its, in its paragraph BY POINTER (with everything that paragraph takes from the start files
+before it: whose the join's reds are, the join's unclaimed reds classed first, NO HELPERS), in its unit 1 whole, and
+in its last paragraph. Its units 2 to 4 are BUILT. YOUR STATE is your predecessors' file,
+`docs/chair/2026-12-13/nineteenth/join-cures-5/STATE.md`, in a new last section "# JOIN CURES 12"; your predecessor's
+RESUME PLAN there is where you start. Read on the record first, of this chair's file
+`docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`: T-1; T-2 point 3; T-5 points 2 and 6; T-6 point 5; T-11
+point 3; the entry that seats you; every newer entry that names your seat or your lane. Read the joiner's STATE at the
+commit you merge (`docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md`): its row of `tests/lint` whole at merge 46,
+its section HELD FOR THE ONE SIGNING, and point 5 of its RESUME PLAN.
+
+YOUR UNITS, each pushed alone with one line to the chair.
+
+1. ONE MERGE, FIRST, as your pointer's unit 1 words it: the joined tree at the commit your seating message names,
+   merged into your lane.
+
+2. THE JOIN'S RED CASES UNDER `tests/lint`, WHOLE, CLASSED FIRST AND SENT AS ONE TABLE BY MESSAGE BEFORE ANY CURE. By
+   the joiner's count they are 57 cases in 25 files at merge 46, red the same at the base before it. For each file:
+   what its case holds, in one line; its class; the lane or merge that brought it where the log tells at a glance (not
+   bisected where it does not). THE CLASSES:
+   - (A) a count, a baseline, a census or a golden a signed unit moved: LISTED FOR THE ONE SIGNING with its old and
+     its new figure, never taken again by you.
+   - (B) a row a new file needs in a table of the guard (a manifest, a roster, a register), where the file meets the
+     guard's own rule: added by you with its reason, signed under COMMON point 16 (a).
+   - (C) a rule of the guard that a lane's code breaks: cured IN THE CODE, the cheapest honest cure, red first where
+     the guard does not already show the red.
+   - (D) a case that cannot run in a fresh clone because it reads a thing the container lacks: named with what it
+     needs, not cured.
+   - (E) anything of what a page withholds, of a served record, or of a sentence a reader sees: a STOP for that file
+     alone, by message, with nothing of how.
+   A GUARD IS NEVER WEAKENED, AND NO FILE IS LET OFF A GUARD BY YOUR ROW ALONE: a row that lets a file off a guard is
+   a kept stop (COMMON point 16). After the table, CURE BY CLASS, one class a commit: (B), then (C). Go on in the same
+   turn; the chair reads the table and strikes what it does not want.
+
+3. THE SHARE STEP'S OPENING (T-5 point 6 (b); T-6 point 5): the step "Share with your players" on the card of next
+   steps lands on the save's page WITH THE SHARING PANEL OPEN. One option `state` in `src/hooks/useRoute.js ::
+   navigate`, a state handed on with the address unchanged, default none, every other caller as today;
+   `SettlementDetail.jsx` starts its sharing panel open from that state; red first; one plant. MEASURED WITH IT, by
+   message: whether making the party link can be refused to a signed-in owner of an active save, and what the step
+   says then.
+
+4. NOT YOURS: the rename bars' floor and exact count (the one who merges the name forms' lanes sets them once, at the
+   last meeting); the security lanes' files; the two reds under `tests/security` the joiner's STATE names as the
+   join's own.
+
+5. THE CLOSE, with a RESUME PLAN from which a successor on another account starts alone. YOUR CLOSE: `JOIN CURES 12
+   BUILT <sha>` or `JOIN CURES 12 STOP <where>`.
+
+THE CHAIR MAY STOP EVERY SEAT at a line of this account's weekly allowance: push every unit whole, keep the RESUME
+PLAN current at every push. Every time you write comes from `date -u`. End each message with one line, `context, by my
+estimate: <figure>`. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it
+to you, whichever comes first.
