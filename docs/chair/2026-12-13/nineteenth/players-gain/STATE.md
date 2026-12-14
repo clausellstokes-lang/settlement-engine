@@ -177,7 +177,7 @@ holds a HOW, its particulars went to the chair by message alone and stand in no 
 | C3 THE MASK | a name a line holds that the record's mask rewrites | 0 bond lines; 0 cards' own names | NO BUILD: the mask meets the site where it rides, on both sides; the line and the card print one name |
 | C4 "ON A POSTING" | the roots' why that reads a power of a posting kind in the family | 424 lines; 0 tell a power the reader's page withholds (295 by the card's own power, shown; 129 by a kin's power, shown; 12 of those on veiled cards) | KEPT, NO BUILD |
 | C5 A ROOTS' LINE ABSENT | a finding, by message | by message | THE GUARANTEE BELOW; THE RULE THE CHAIR'S, built in the composer |
-| C6 A FIELD THE LINE IS DRAWN FROM | a finding, by message | no card by default (no default hides it) | a roots' line WITHHELD WHOLE on a card whose appearance (`physical`) the share hides, by card or by class: a share's choice, so at serve time on both sides, in part D's arm |
+| C6 A FIELD THE LINE IS DRAWN FROM | a finding, by message | no card by default (no default hides it) | RULED (08:31 UTC): A NAMED LIMIT, NOT BUILT, no coupling (below) |
 | C7 A BOND'S LINE ABSENT | a weak finding, by message | by message | KEPT, NO BUILD (its ground by message) |
 
 PROPOSED GUARANTEES, in the record's grammar:
@@ -185,7 +185,8 @@ PROPOSED GUARANTEES, in the record's grammar:
   RECORD, ON ANY ROAD, IN ANY FORM, REVEAL DM ON OR OFF.
 - (C2) A VEILED CARD BEARS ITS ROOTS' LINE, AND A BOND'S LINE THAT NAMES NO ONE.
 - (C5) ON A READER'S PAGE, WHETHER A CARD BEARS A ROOTS' LINE TELLS NOTHING THE PAGE WITHHOLDS, BY THE RULE THE CHAIR RULES.
-- (C6) A ROOTS' LINE IS WITHHELD WHOLE ON A CARD THAT WITHHOLDS A FIELD THE LINE IS DRAWN FROM.
+- (C6) STRUCK by the chair's ruling of 08:31 UTC: "C6: A NAMED LIMIT: a roots' line stays where a card's appearance is
+  hidden; its own eye withholds it."
 
 WHERE THE CUT STANDS (C1, C5): IN THE COMPOSER, ON THE MAKER'S SIDE, BY THE CARD'S OWN STORED BIT. The site's entry of a
 person whose bond's line names a veiled card loses `bond` and `with`; so does a veiled card's entry whose line names anyone.
@@ -200,7 +201,7 @@ ride, with no change; it does not meet a veiled PERSON, whose name the existence
 proposed as above, on the client's writer alone, the chain serving what is stored.
 
 THE SMALLEST BUILD FOR PART C: in the composer's site, C1's cut by the bit (about 6 lines) and C5's rule as the chair rules it
-(about 3 to 8 lines), each red first on a planted case, one plant a cut; C6 rides part D's arm (about 4 lines a side). C2, C3,
+(about 3 to 8 lines), each red first on a planted case, one plant a cut. C2, C3,
 C4 and C7 build nothing.
 
 ## D. THE MAKER'S HIDING (READ; written 2026-12-14 08:20 UTC)
@@ -222,8 +223,8 @@ form. Whether that is a new stored shape IS THE CHAIR'S TO RULE, said plainly; t
 signed that the share's stored choices keeping their form is no new stored shape.
 
 WHAT A HIDE DOES, AT SERVE TIME, ON THE CHAIN AND THE TWIN ALIKE (a share's choice, so it cannot be cut at the save):
-- `roots` hidden on a card (by its eye, or by `class:npc:roots`): its entry in the site loses `roots`. C6: so does the entry
-  of a card whose `physical` the share hides.
+- `roots` hidden on a card (by its eye, or by `class:npc:roots`): its entry in the site loses `roots`. (C6 is struck: no
+  coupling to `physical`.)
 - `bond` hidden on a card: its entry loses `bond` and `with`, AND SO DOES THE ENTRY OF EVERY PERSON ITS `with` NAMES.
   PROPOSED (D-PAIR): A NAMED PAIR'S BOND IS ONE FACT: an eye closed on either card withholds it on both, as ROW T withholds a
   tie with a withheld end whole; otherwise the other card tells what the maker hid.
@@ -232,11 +233,12 @@ WHAT A HIDE DOES, AT SERVE TIME, ON THE CHAIN AND THE TWIN ALIKE (a share's choi
 WHAT THE MAKER'S CURATION PAGE WOULD DRAW (`curateModelFor`): a card's eye is drawn where `valueOf` finds the part's value;
 one special case more, as `institution.services` has, reads the part's value from the site by the card's id, so the eye
 shows the line itself as its excerpt and is drawn only on a card that bears the line. `FIELD_LABELS` gains the eyes' words.
-WORDS THE MAKER READS, OLD BESIDE NEW, THE OWNER'S TO VETO (COMMON point 9): old, none; new, "Roots" and "Bond" (the eye's
-label), and in the hidden list "<name>: roots", "<name>: bond" (the page's own pattern). NAMED, NOT PROPOSED: a class
+WORDS THE MAKER READS, OLD BESIDE NEW, THE OWNER'S TO VETO (COMMON point 9): old, none; new, "Origin" and "Marriage" (the eye's
+label, RULED by the chair at 08:31 UTC; the part names `roots` and `bond` stay, shown to no one), and in the hidden list
+"<name>: origin", "<name>: marriage" (the page's own pattern). NAMED, NOT PROPOSED: a class
 switch for either in the NPCs section (one line each).
 
-THE SMALLEST BUILD FOR PART D: the twin: two part names (2 lines), the removal in `applyVeil` with D-PAIR and C6 (about 12
+THE SMALLEST BUILD FOR PART D: the twin: two part names (2 lines), the removal in `applyVeil` with D-PAIR (about 10
 lines), `valueOf`'s case and the labels (about 3 lines); the chain: the literal (1 line) and the removal in
 `_gallery_veil_fields` (about 20 lines), in the veil's migration chain by the owner's hand. Red first on each side, one plant
 a side; the twin's answer equal to the chain's on the same cases.
@@ -256,6 +258,28 @@ a side; the twin's answer equal to the chain's on the same cases.
 | the import of a shared town | the record as served, the stamp with it | the importer's own page draws live; its stamp is composed again at its first save; no change |
 
 THE SMALLEST BUILD FOR PART E: none beyond part B's branch.
+
+## THE CHAIR'S RULINGS ON PARTS A TO E (its message of 08:31 UTC, read 08:32 UTC; the HOW stays in the messages)
+
+| label | ruled | the guarantee, as the record keeps it |
+| --- | --- | --- |
+| B | (1) THE SITE OF THE STAMP, entry `{ id, roots, bond, with }` and no other key; SIGNED BY THE CHAIR as a change of a served record: no key of a card, no key of the record, no stored shape but the site. (3) weighed and not taken | THE LINES REACH A READER'S PAGE ONLY IN THE SITE `people:lines` OF THE STAMP |
+| B, THE ID | the chair asked: is the entry's `id` the id the served card bears | CONFIRMED over the 528 towns by the veil tip's own twin (`a0b5aa5ed`, a read-only worktree outside the tree): 1,101 of 1,101 veiled cards bear an opaque id from birth (`cardVeil.js :: veiledCardIdFor`, `npc_veiled_` and a hash); 15,640 of 15,640 served cards, at rest and with Reveal DM, bear the maker's own id. NOT MEASURED: a lived town (the twin's pass over a captured hidden power's minted ids) |
+| C1 | AS PROPOSED, the cut in the composer by the stored bit; its cost accepted. NAMED, NOT BUILT: the cut at serve time | (C1) as worded in part C |
+| C2 | AS PROPOSED | (C2) as worded in part C |
+| C3, C7 | NO BUILD | |
+| C4 | KEPT; settled below; C4b ADDED | |
+| C4, SETTLED | "a hidden power posts no one" does NOT hold by the code's construction: at birth the one writer of a hidden power (`stressFactions.js`) gives it the kind `other`, outside the posting kinds, but a power's kind is a field the maker edits (`fieldDeclarations.js`, `faction.category`, a pool) | so C4b is built |
+| C4b | ADDED to part C's build: THE COMPOSER WRITES NO ROOTS' LINE WHOSE WHY RESTS ON A POWER THAT CARRIES THE VEIL BIT (`cardVeil.js :: isVeiledPower`); that card is silent as C5's are | (C4b) NO ROOTS' LINE A READER IS HANDED RESTS ON A POWER THE PAGE WITHHOLDS |
+| C5 | RULED (l), NOT (m+p): one keyed draw on the town's key and the person's id AND NOTHING ELSE, over every card that bears a line on the maker's page alike, veiled cards included, cut in the composer; the rate one tuning value, the owner's to change (about one in five); THE DRAW IS THE SAME AT EVERY SAVE and reads nothing of the card but its id. NAMED, NOT BUILT: the maker opening a line the draw left silent | (C5) ABOUT ONE CARD IN FIVE BEARS NO ROOTS' LINE ON A READER'S PAGE, BY A KEYED DRAW OVER EVERY CARD ALIKE, THE SAME AT EVERY SAVE. |
+| C6 | A NAMED LIMIT, NOT BUILT, no coupling; struck from C's guarantees and D's arm | C6: A NAMED LIMIT: a roots' line stays where a card's appearance is hidden; its own eye withholds it. |
+| D, RULE 1 | SIGNED BY THE CHAIR: two part names more of an address form the stored share already holds are NO new stored setting and NO new stored shape; one case proves a share stored before the build reads as before | |
+| D, RULE 2 | D-PAIR AS PROPOSED, at serve time on the chain and its twin alike, red first, one plant a side | A CARD'S BOND'S LINE IS WITHHELD WHERE ITS OWN EYE IS CLOSED OR THE EYE OF ANY CARD IT NAMES IS CLOSED. |
+| D, THE WORDS | the eyes read "Origin" and "Marriage", not "Roots" and "Bond"; the part names stay `roots` and `bond`, shown to no one; the owner sees them old beside new at the build | |
+| E | AS MEASURED; the search not matching the lines' words stays named, not built | |
+
+C'S BUILD, AS RULED: in the composer's site, C1's cut by the bit (about 6 lines), C4b (about 5 lines), C5's keyed draw (about
+3 lines and one tuning value), each red first on a planted case, one plant a cut.
 
 ## F. THE LIFTING OF A RUMOR (CONFIRMED over the 528 towns unless marked READ; the veil's lane read by name again at `a0b5aa5ed7e495dab1d42ca01a285d63fd77824f` before this part, unchanged; written 2026-12-14 08:23 UTC)
 
@@ -302,7 +326,35 @@ N-105's guarantee, which holds with no default to lift. JUDGED AT THE SAVE by th
 closed, as C1): a rumor not liftable is never written to the stamp. NAMED, NOT PROPOSED: judging it at serve time, so that a
 rumor naming a veiled card becomes liftable when the maker lifts the card's house.
 
-WHERE A LIFT IS KEPT, AND WHAT. THE SHARE'S STORED CHOICES KEEP A POINTER; THE WORDS RIDE IN THE STAMP.
+THE FIRST DESIGN, THE CHAIR'S LEANING (its message of 08:31 UTC), MEASURED: IT STANDS. NOTHING UNLIFTED IS EVER WRITTEN.
+(READ, `src/lib/saves.js`, `src/lib/gallery.js`, `src/store/settlementRenameHelpers.js`, written 2026-12-14 08:35 UTC)
+- ONE ROW, ONE SET OF CHOICES (READ): a share's stored choices are a column of the town's own saved row
+  (`gallery_member_overrides`), read by both roads (the gallery read and the players' link), and the maker's client holds it
+  with the row (`saves.js` selects it; the store writes it through `updateGalleryMetadata`). So the save that composes the
+  stamp can be handed the row's own choices.
+- WHERE THE LIFT IS STORED: in the existing delta list, `{ address: 'card:rumor:<p>', hidden: false }` against a default
+  that hides every rumor. NO NEW STORED SETTING. A NEW KIND, `rumor`, of the card form the stored share already holds: A
+  KEPT STOP, THE CHAIR'S TO SIGN (the ground of D's rule 1 and of N-124 point 1 (b) would read it as no new stored shape).
+- WHAT IS WRITTEN: at every save the composer, handed the row's choices, writes the site `town:rumors`: one entry
+  `{ telling, heard }` a LIFTED rumor and none for any other, ordered by the pointer; no pointer, no kind, no truth, no card.
+  A lift writes the choice, then stamps the record again; a taking back stamps the record again, then writes the choice: the
+  words come only after the choice and leave before it. A stamp that fails is no stamp (R7): nothing is served.
+- WHAT THE CHAIN DOES: NOTHING NEW. It serves the stamp as stored; an older chain can serve nothing more than the lifted
+  words, on any road, Reveal DM on as off. The players' export carries what is stamped. A frozen copy keeps the words of its
+  freezing until the maker freshens it: A NAMED LIMIT, as for every part of a frozen copy.
+- THE ADDRESS AND THE ORDER: the pointer is opaque and no reader can draw it (F2, unchanged); the entries are ordered by it;
+  a reader learns how many rumors are lifted and nothing of their kind from the address or the order.
+- F1 HOLDS: a rumor not liftable has no eye on the curation page and is never written.
+- ONE FINDING, F-WORDS, sent by message alone: whether a lifted rumor's OWN WORDS tell its kind. PROPOSED GUARANTEE: A LIFTED
+  RUMOR'S WORDS DO NOT TELL ITS KIND. ITS RULE IS THE CHAIR'S (the words' tables are the rumors' builder's, not this lane's);
+  until it is ruled, units that lift a rumor wait.
+- THE FIRST DESIGN'S SMALLEST BUILD: the kind `rumor` in the twin's grammar and its default (about 8 lines); the composer's
+  site reading the row's lifts, with F1 and the pointer (about 15 lines); the lift and its taking back stamping the record
+  again (about 10 lines); the reader's branch of the Rumors tab (about 15 lines); the curation page's eyes (about 10 lines).
+  About 60 lines, NONE ON THE CHAIN, and it does not wait on the veil's migration.
+
+THE SECOND DESIGN, if the first cannot stand (written 08:23 UTC, before the chair's leaning):
+WHERE A LIFT IS KEPT, AND WHAT. THE SHARE'S STORED CHOICES KEEP A POINTER; THE WORDS OF EVERY LIFTABLE RUMOR RIDE IN THE STAMP.
 - THE ADDRESS: `card:rumor:<p>`, the card form the stored share already holds, a NEW KIND `rumor`, admitted whole as the house
   of crime is (X-21e) and hidden whole by default; the lift is the delta `{ address, hidden: false }`. NO NEW STORED SETTING;
   the delta list keeps its form; A NEW KIND OF AN EXISTING ADDRESS FORM IS THE CHAIR'S TO RULE (proposed, not assumed).
@@ -332,42 +384,36 @@ WHAT THE CHAIN AND THE CLIENT'S WRITER MUST EACH DO, SO THAT THE TWO AGREE:
 - THE MAKER'S CURATION PAGE: the Rumors section gains one eye a liftable rumor, its excerpt the telling; the words of that
   eye are the builder's to propose old beside new for the owner's veto.
 
-THE SMALLEST BUILD FOR PART F: the composer's site with F1 and the pointer (about 15 lines); the kind `rumor` and its eye
+THE SECOND DESIGN'S SMALLEST BUILD: the composer's site with F1 and the pointer (about 15 lines); the kind `rumor` and its eye
 (about 10 lines); the twin's cut (about 10 lines); the chain's cut (about 20 lines, in the veil's migration chain by the
-owner's hand); the reader's branch of the Rumors tab (about 15 lines). About 70 lines and their arms.
+owner's hand); the reader's branch of the Rumors tab (about 15 lines). About 70 lines and their arms; it waits on the
+migration (F-ORDER). PROPOSED: THE FIRST DESIGN.
 
-## G. THE ORDER OF THE BUILD (written 2026-12-14 08:24 UTC)
+## G. THE ORDER OF THE BUILD (written 2026-12-14 08:24 UTC; brought to the chair's rulings and F's first design at 08:35 UTC)
 
-ONE BUILDER, after the veil stands and is joined (its unit 2 and its proofs included), read by the chair line by line (N-121
-point 1 (b) (vii)), on the rulings of parts B, C, D and F. Each unit is its own commit, red first, one plant a side, every
-plant taken out and the file's sha256 shown equal. About 140 lines of product in all, and their arms.
+ONE BUILDER, after the veil stands and is joined, read by the chair line by line (N-121 point 1 (b) (vii)). Each unit its
+own commit, red first, one plant a side, every plant taken out and the file's sha256 shown equal. About 130 lines of product.
 
-| unit | what | its guarantee, in one line | its arm |
+| unit | what | its guarantee | waits on |
 | --- | --- | --- | --- |
-| 1 | THE LINES' HIDES AT SERVE TIME, chain and twin: the part names `roots` and `bond` of the npc kind (D), their removal from the site's entries, D-PAIR, C6 | A LINE THE SHARE HIDES REACHES NO READER'S RECORD, ON ANY ROAD, IN ANY FORM; A NAMED PAIR'S BOND HIDDEN ON ONE CARD IS HIDDEN ON BOTH | a planted stamp holding the site and a share hiding each line: red before on both sides; one plant a side (the removal out); the twin equal to the chain |
-| 2 | THE RUMORS' CUT AT SERVE TIME, chain and twin: the kind `rumor`, admitted whole and hidden whole by default; the site `town:rumors` keeps only lifted entries, served without the pointer (F3) | A RUMOR'S WORDS REACH A READER'S RECORD ONLY WHERE THE SHARE LIFTED THAT RUMOR, REVEAL DM ON AS OFF | a planted stamp holding entries and a share lifting one: red before (every entry served); one plant a side; the twin equal to the chain |
-| (the owner) | units 1 and 2's SQL is in the veil's migration chain; THE VEIL'S PROOFS WHOLE run once over it (the hash run, the owner's table, the cost arm); THE MIGRATION IS APPLIED BY THE OWNER'S HAND | | |
-| 3 | THE LINES' SITE IN THE COMPOSER, with C1's cut by the stored bit and C5's rule as ruled; the reader's branch of `CardRoots` (B) | (i) A READER'S CARD PRINTS THE MAKER'S LINES LETTER FOR LETTER, OR NONE; (C1); (C2); (C5) | red before: a reader's card prints no line; a planted veiled pair prints neither line after; one plant (the cut out) |
-| 4 | THE RUMORS' SITE IN THE COMPOSER with F1 and the pointer (F2); the reader's branch of the Rumors tab; the curation page's eyes for the lines (D) and the rumors (F) | (F1); (F2); A READER'S PAGE PRINTS A LIFTED RUMOR'S TELLING AND WHERE IT IS HEARD AND NOTHING ELSE OF IT | red before: no reader's page prints a rumor; a rumor not liftable is never in the stamp; one plant (F1's test out) |
+| 1 | THE LINES' HIDES AT SERVE TIME, chain and twin: part names `roots` and `bond` (D), their removal from the site's entries, D-PAIR; one case that a share stored before reads as before | A LINE THE SHARE HIDES REACHES NO READER'S RECORD; D-PAIR as ruled | the join |
+| (the owner) | unit 1's SQL in the veil's migration chain; the veil's proofs whole run once over it; THE MIGRATION APPLIED BY HIS HAND | | unit 1 |
+| 2 | THE LINES' SITE IN THE COMPOSER with C1, C4b and C5's draw; the reader's branch of `CardRoots`; the eyes "Origin" and "Marriage" | (i) letter for letter or none; C1; C2; C4b; C5 | the migration (a hidden line would be served uncut before it) |
+| 3 | THE RUMORS, FIRST DESIGN: the kind `rumor` and its default; the composer's site of lifted words alone; a lift and its taking back stamping the record again; the reader's branch of the Rumors tab; the eyes | F1; F2; A RUMOR'S WORDS ARE WRITTEN ONLY ONCE THE MAKER LIFTS IT, AND NEVER ITS KIND, ITS TRUTH OR ITS CARD | the chair's signing of the kind `rumor` and its ruling on F-WORDS; NOT the migration |
 
-WHAT MUST WAIT ON THE VEIL'S MIGRATION BEING APPLIED BY THE OWNER'S HAND: units 3 and 4, the two composers. A stamp written
-before the chain holds units 1 and 2 would be served as stored: a hidden line, and every liftable rumor's words, unhidden.
-Units 1 and 2 may be built and proven on the joined tree before it.
-WORDS FOR THE OWNER'S VETO, old beside new, at the build's close: the eyes' labels of D and F. No other sentence a person
-reads is new: the lines and the rumors' words are the maker's page's own.
-NAMED, NOT PROPOSED (one line each, beyond the release bar): the serve-time cut of C1 and of F1, so that a line or a rumor
-comes back when the maker lifts a veiled card's house; a class switch for either line; the search matching the lines'
-words; the printed dossier's entry (N-121); a guard for a hidden power of a posting kind (C4).
+WORDS FOR THE OWNER'S VETO at the build's close: the eyes "Origin" and "Marriage" (ruled) and the rumors' eye. NAMED, NOT
+BUILT: the serve-time cut of C1; the maker opening a line C5's draw left silent; C6's coupling; a class switch for either
+line; the search matching the lines' words; the printed dossier's entry; a rumor naming a veiled card made liftable when the
+maker lifts its house.
 
 ## RESUME PLAN (kept current at every push)
 
-ALL SEVEN PARTS MEASURED AND PUSHED. The seat closes with the message `PLAYERS GAIN MEASURE 1 MEASURED <sha>`; the chair
-rules each part. A successor on another account, holding none of this seat's messages, starts here: it reads COMMON, its
-start file and this STATE; it makes the 528 towns again by the recipe of THE TOWNS (about a minute) and, for any part the
-chair sends back, measures again only that part. The rulings this STATE asks for, by part: B (the site of the stamp, a
-change of a served record); C5 (the rule for the roots' line's absence); D (whether two new part names are a new stored
-shape; D-PAIR); F (F1, the kind `rumor` as a new kind of an existing address form, F2, F3).
+ALL SEVEN PARTS MEASURED AND PUSHED; THE CHAIR RULED A TO E AT 08:31 UTC (written above, by label); F MEASURED AGAIN ON THE
+CHAIR'S LEANING; G BROUGHT TO BOTH. The seat closes with `PLAYERS GAIN MEASURE 1 MEASURED <sha>`. A successor on another
+account, holding none of this seat's messages, starts here: it reads COMMON, its start file and this STATE; it makes the 528
+towns again by the recipe of THE TOWNS (about a minute) and measures again only what the chair sends back.
+RULINGS STILL OPEN: F (F1; the kind `rumor`, a KEPT STOP for the chair's signing; F-WORDS; the first design over the second).
 PARTICULARS SENT BY MESSAGE ALONE, by label (a successor measures only these again, from the code and the towns): C5 (its
-counts, its cause and the options for its rule); C6 (how the line meets the hidden field); C7 (its count and its ground);
-F2 (why the pointer must be drawn as it is, and from what); F-ORDER (one further reason units 3 and 4 wait on the
-migration).
+cause, counts and options; RULED (l)); C6 (RULED a named limit); C7 (its count and ground); F2 (why the pointer is drawn as
+it is); F-ORDER (why the second design waits on the migration); F-WORDS (whether and how a rumor's words tell its kind, and
+the options for its rule).
