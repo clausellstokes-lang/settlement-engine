@@ -238,8 +238,13 @@ describe('the column census, measured across the estate', () => {
     // lane): 1,837, MEASURED by this arm at the merged tree. The two sides: the line's 1,843 is the figure its base
     // 69b53decd already measured (red there against 1,849): no cause of the line's since the base; the lane's tip
     // f943c9772 measures 1,837 (its two causes above). The merge equals the lane's figure: no third cause.
-    expect(serviceRows, 'the header claims 1,837 instantiated service rows over these thirty')
-      .toBe(1837);
+    // ⭐ RE-MEASURED 2026-12-14 (JOIN CURES 10, the chair's advance signing: rows left by signed units): 1,837 -> 1,821,
+    // bisected by this walk's own sum over the first parents from master 813e14228b: 729fde6502 (engine step 1, unit 2,
+    // deposit houses withheld; E-115 point 3 (g), ruled (A)) 1,837 -> 1,819; b9753626b5 (engine step 2's merge of the
+    // supply tables, lists G and W, each 1,837 alone) 1,819 -> 1,822, the two composed; 7c69673d78 (STAPLE BUILD 1, U3,
+    // the mill on need; merge 15 of the fifth join) 1,822 -> 1,821. The liveness anchor is unchanged in kind.
+    expect(serviceRows, 'the header claims 1,821 instantiated service rows over these thirty')
+      .toBe(1821);
     expect(
       carriers,
       'a generation step began writing `settlement.services`. The schema declares the field and'
