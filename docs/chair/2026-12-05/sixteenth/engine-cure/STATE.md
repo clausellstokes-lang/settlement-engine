@@ -3018,3 +3018,10 @@ uses, red first, no print file touched. NOT BUILT HERE: this seat is at its line
    first-paint figures again with `VERIFY_DIST=1` after `npm run build` (unit 2's are listed for signing above).
 5. Watch: a test of the world pulse or of an election that pins a share after a transfer (`grep -rl transferRulingPower
    tests`: 30 files; run all by name, base beside cure).
+6. THE CHAIR'S MESSAGE OF 02:58 UTC (received at this close) adds, binding: the arm's red-first predicate over the 13 targets,
+   both causes: before the cure the totals measured here; after it each total is a hundred, THE ORDER OF THE POWERS IS
+   UNCHANGED, NONE IS ADDED OR DROPPED beyond what the event itself adds, and NO SHARE IS NOUGHT THAT WAS NOT. A STOP, one
+   line: if any reader of the stored shares depends on the total as the event leaves it today, or if the cure would move a
+   golden of births (it should move none). A stored figure of an event's own test that moves is the successor's to move and to
+   list under SIGNED BY THE SEAT, old beside new. No print file is touched (other lanes write those tabs). The page this
+   cures above all: the Summary's bar, legend and copy text, which print "N%" against the sum.
