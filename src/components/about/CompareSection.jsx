@@ -62,13 +62,13 @@ export default function CompareSection() {
         Worldographer is a first-class map and hex editor, and it will populate a city with NPCs
         and shops as it draws. What it does not do is move time forward or tell you why the place
         is the way it is. Draw the world there, then let SettlementForge
-        simulate the economies, power structures, and history inside its towns, with every fact
+        simulate the economies, power structures, and history inside its settlements, with every fact
         carrying the cause it came from.
       </Insight>
       <Insight heading="Kanka and campaign wikis">
         Kanka is excellent at organizing and cross-linking the lore you already have. It does not
         generate settlements, and it
-        does not run time forward. Use SettlementForge to <strong>create</strong> coherent
+        does not run time forward. Use SettlementForge to <strong>forge</strong> coherent
         settlements and export the brief, then store and interlink them in Kanka as your living
         campaign bible.
       </Insight>

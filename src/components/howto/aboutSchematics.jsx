@@ -15,7 +15,7 @@ import { GOLD, INK, SECOND as SEC, BORDER as BOR, serif_, sans } from '../theme.
 // The five stations of the loop. Engine derives the dossier; the dossier draws the
 // maps; the AI narrates from (never writes) that state; play feeds new constraints
 // back to the engine — the return arc is the whole point.
-const LOOP = ['Engine', 'Dossier', 'Maps', 'AI', 'Play'];
+const LOOP = ['Simulator', 'Dossier', 'Maps', 'AI', 'Play'];
 
 /**
  * The whole-loop schematic — engine → dossier → maps → AI → play, and play back to
@@ -32,7 +32,7 @@ export function WholeLoopSchematic() {
   const xs = LOOP.map((_, i) => m + i * step);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img"
-      aria-label="The loop: the engine derives the dossier, the dossier draws the maps, the AI narrates from that state, play feeds new constraints back to the engine."
+      aria-label="The loop: the simulator derives the dossier, the dossier draws the maps, the AI narrates from that state, play feeds new constraints back to the simulator."
       style={{ maxWidth: '100%', height: 'auto', display: 'block' }}>
       {/* the spine — medium ink weight */}
       <line x1={xs[0]} y1={cy} x2={xs[n - 1]} y2={cy} stroke={INK} strokeWidth="1.5" />

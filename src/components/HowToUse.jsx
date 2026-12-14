@@ -497,6 +497,8 @@ function Reference() {
       ['Redeem a code','Under Subscription, enter a code to check it before you choose a purchase. An accepted code goes with that purchase to checkout.'],
       ['Profile image','An image you upload is cropped to a circle.'],
       ['Customer Support','A question the FAQ there does not answer goes in a new ticket.'],
+      // PLAIN REST 1, unit 8 (ruling n): the matter of the key hint's tail ("You can still save and verify it.").
+      ['AI provider and keys','A key that does not start with sk-ant- can still be saved. Save & verify checks it.'],
     ]},
     { heading: 'The Realm\'s map', mark: <UnderDevelopmentMark doors={DOOR.REALM} block />, rows: [
       ['Place a settlement','Drag a saved settlement\'s card onto the map. A new burg is made at that point, linked to your settlement.'],

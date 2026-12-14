@@ -126,7 +126,7 @@ export default function AnalystReply({ result, costLine = null }) {
               {/* Naming hygiene (§3c): the PUBLIC receipt name, never the internal id. */}
               {c.sourced
                 ? <span style={{ color: GOLD }}>◆ {c.label || 'the campaign record'}</span>
-                : <span style={{ color: MUTED }}>◇ the engine does not record this</span>}
+                : <span style={{ color: MUTED }}>◇ not in the record</span>}
             </li>
           ))}
         </ul>

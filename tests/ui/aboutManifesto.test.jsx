@@ -44,7 +44,7 @@ describe('About manifesto — the trust page', () => {
     expect(text).toContain('A settlement that remembers what your players did to it.');
     // RULED-4 (1.2): About's covenant band goes; its facts join the tick's band, and the
     // page names no covenant. (P36's one-name pin held the band's heading until then.)
-    expect(text).toContain('operations the engine can perform, each with its class and whether it can be undone.');
+    expect(text).toContain('operations the simulator can perform, each with its class and whether it can be undone.');
     expect(text).not.toMatch(/covenant/i);  // anchored: the registry's fact, moved from the band, is asserted present just above
     // RULED-6 (C6 narrowed): the map's fact, said of the town map alone.
     expect(text).toContain('The town map is drawn from the same settlement as the dossier.');
@@ -88,7 +88,7 @@ describe('About manifesto — the trust page', () => {
     const AboutPage = (await import('../../src/components/about/AboutWhatThisIs.jsx')).default;
     const { container } = render(<AboutPage />);
     const close = container.querySelector('#examine-it').textContent.replace(/\s+/g, ' ');
-    expect(close).toContain('tell us what you were looking at');
+    expect(close).toContain('send what you were looking at through Feedback & support');
     expect(close).not.toMatch(/\bseed\b/i);  // anchored: the decided words are asserted present in the same text just above
   });
 

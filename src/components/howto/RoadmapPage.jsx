@@ -84,11 +84,6 @@ export default function RoadmapPage({ onNavigate }) {
         <div className="sg-head">
           <div className="sg-kicker">Roadmap</div>
           <h1>Where the world is going</h1>
-          <p className="sg-deck">What is here now, what we are building, and what we are still weighing.</p>
-        </div>
-
-        <div className="sg-prose">
-          <p>What ships, ships when it is ready.</p>
         </div>
 
         {groups.map(({ status, entries }) => (
@@ -105,7 +100,6 @@ export default function RoadmapPage({ onNavigate }) {
           <Button variant="primary" size="lg" onClick={() => onNavigate && onNavigate('generate')}>
             Forge a settlement
           </Button>
-          <span>The best way to see where this is going is to forge one.</span>
         </div>
       </div>
     </div>

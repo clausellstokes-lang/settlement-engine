@@ -169,8 +169,81 @@ THE GUIDE, Reference, Navigation (ruling (n)):
 |---|---|
 | Feedback & support | Opens from the footer and sends the team a note about something you found, or a question. |
 
-## THE ABOUT PAGES (unit 8, one row moved ahead by the chair's message of 02:41 UTC)
+## THE ABOUT PAGES (unit 8: the button, moved ahead by the chair's message of 02:41 UTC)
 
 | where | old | new |
 |---|---|---|
 | See it for yourself, the button | Forge this exact town | Forge this exact settlement |
+
+## THE ABOUT PAGES (unit 8)
+
+| where | old | new |
+|---|---|---|
+| What this is, the opening paragraph | You set the conditions (terrain, trade, the pressures a region is under) and the engine derives a settlement that fits them: its institutions, its economy, its power structure, the secrets its people carry. The same seed yields the same world, every time, so the town you prepped last week is byte-for-byte the town at the table tonight. | You set the conditions (terrain, trade, the pressures a region is under) and the simulator derives a settlement that fits them: its institutions, its economy, its power structure, the secrets its people carry. |
+| What this is, the loop drawing's caption | The engine derives the dossier; the dossier draws the maps; the AI narrates from that state and never writes to it; play sets the constraints for the next turn. | The simulator derives the dossier; the dossier draws the maps; the AI narrates from that state and never writes to it; play sets the constraints for the next turn. |
+| What this is, the loop drawing's first station | Engine | Simulator |
+| What this is, the loop drawing (what a screen reader reads) | The loop: the engine derives the dossier, the dossier draws the maps, the AI narrates from that state, play feeds new constraints back to the engine. | The loop: the simulator derives the dossier, the dossier draws the maps, the AI narrates from that state, play feeds new constraints back to the simulator. |
+| The premise, the granary | It fell out of the same supply web that built the town in the first place. | It fell out of the same supply web that built the settlement in the first place. |
+| The premise, the curse | The frontier town has no one to lift a curse because no institution here provides one. | A frontier settlement has no one to lift a curse because no institution here provides one. |
+| A canvas to build on | A world of thirty places needs an economy ... You set the frame: the terrain, the trade, the pressures, what the place cares about. A whole town stands inside it, and from then on it is yours. Name it. Reroll the draft if it does not fit. | A world of thirty settlements needs an economy ... You set the frame: the terrain, the trade, the pressures, what the settlement cares about. A whole settlement stands inside it, and from then on it is yours. Name it. Regenerate the draft if it does not fit. |
+| A canvas to build on, somewhere to go | A city here is quarter after quarter of working houses, the mill, the forge, the church, the watch, ... | A city here is quarter after quarter of working institutions, the mill, the forge, the church, the watch, ... |
+| One tick, the tick drawing's caption | Your seed, your constraints and the prior state feed one deterministic tick. | A seed, your constraints and the prior state feed one deterministic tick. |
+| One tick, the landing's settlement | The same seed and the same history give the same world. The landing's town, Cnocby, is forged from a fixed seed, and a test fails the build if it comes out different. You can forge it yourself at the bottom of this page. | The landing page's settlement, Cnocby, is forged from a fixed seed, and a test fails the build if it comes out different. |
+| One tick, the operation registry | The operation registry lists all {n} operations the engine can perform, each with its class and whether it can be undone. | The operation registry lists all {n} operations the simulator can perform, each with its class and whether it can be undone. |
+| The inputs | ... and the engine finds the most internally coherent settlement that satisfies all of them at once. | ... and the simulator finds the most internally coherent settlement that satisfies all of them at once. |
+| Sliders shift probability | ... so a high-Religion, low-Magic town tips toward heresy suppression. | ... so a high-Religion, low-Magic settlement tips toward heresy suppression. |
+| Magic can stand in for a broken supply chain | A high-magic town gains arcane institutions ... so a town with no farmland ... that same town tips into a viability warning. | A high-magic settlement gains arcane institutions ... so a settlement with no farmland ... that same settlement tips into a viability warning. |
+| Prosperity is an output | You don't set how prosperous a town is. | You don't set how prosperous a settlement is. |
+| Stresses compound into new conditions | Famine in a politically fractured town becomes food distribution contested by powers, ... | Famine in a politically fractured settlement becomes food distribution contested by powers, ... |
+| Who your neighbour is changes the economy | ... a patron leaves the town partly dependent on what the patron demands. | ... a patron leaves the settlement partly dependent on what the patron demands. |
+| Legitimacy and the ruling power | So every economic or military swing shifts who holds the town, through its legitimacy. | So every economic or military swing shifts who holds the settlement, through its legitimacy. |
+| Where the AI fits, the lead | The optional features here use generative AI, and the architecture below limits what it can do. | The optional features here use generative AI. |
+| Where the AI fits, the three stages | An analyst reads the simulated state: the facts the engine already derived. ... And only the deterministic engine writes to canon, ... | An analyst reads the simulated state: the facts the simulator already derived. ... And only the deterministic simulator writes to canon, ... |
+| Examine it thoroughly | Open the Compendium and read the catalogs the engine renders from its own registries. If a fact in a town has no cause you can follow, tell us what you were looking at: use Feedback & support in the footer, or write to our support inbox. | Open the Compendium and read the catalogs the simulator renders from its own registries. If a fact in a settlement has no cause you can follow, send what you were looking at through Feedback & support or to the support inbox. |
+| See it for yourself | This forges Cnocby, the exact town the landing page shows, every time. | This forges Cnocby, the exact settlement the landing page shows, every time. |
+| How SettlementForge compares, Worldographer | ... then let SettlementForge simulate the economies, power structures, and history inside its towns, ... | ... then let SettlementForge simulate the economies, power structures, and history inside its settlements, ... |
+| How SettlementForge compares, Kanka | Use SettlementForge to create coherent settlements and export the brief, ... | Use SettlementForge to forge coherent settlements and export the brief, ... |
+
+## THE FOUNDERS' PAGES (unit 8)
+
+| where | old | new |
+|---|---|---|
+| The Founders' Hall, under the title | Thirty chairs, given to the people who carried SettlementForge before it could carry itself. | (gone) |
+| The Founders' Hall, the link to the First Hundred | The First Hundred is a different roll, and an open one: an unpriced thank-you to the first hundred people to make a home here. Read the roll. | The First Hundred is a separate, unpriced roll. Read the roll. |
+| The Founders' Hall, a chair with no bio | This founder has not written a line for their plate. The chair speaks for itself. | This founder has not written a line for their plate. |
+| The Founders' Hall, the letter's second prompt, its help line | Write it as a letter. There is nothing to apply for and nothing to qualify on. | (gone) |
+| The Founders' Hall, a letter answer too short | A line or two more, please. This is a letter. | A line or two more, please. |
+| The Founders' Hall, after a letter is sent | Your letter is in. There is nothing to track. | Your letter is in. |
+| The First Hundred, under the title | The earliest people to make a home here, while the world was still being built. | (gone) |
+| The First Hundred, the dedication | Every world has people who believed in it before it was finished. These are ours. | (gone) |
+| The First Hundred, what a place is | A place here is a thank-you, nothing more. It grants no seat and no license. Names appear only when a member chooses to be named. When the roll is full, it closes, and the first hundred stay the first hundred. | A place here is a thank-you. It grants no seat and no license. Names appear only when a member chooses to be named. When the roll is full, it closes. |
+| The First Hundred, the link to the Hall | The founder chairs are a separate thing, with their own page: the Founders' Hall. | The founder chairs are separate: the Founders' Hall. |
+| The First Hundred, the closing line | A member is shown by the display name they chose, never by their account. The remaining places, quietly counted: {n}. | A member is shown by the display name they chose, never by their account. Places remaining: {n}. |
+
+## THE ROADMAP (unit 8)
+
+| where | old | new |
+|---|---|---|
+| Under the title | What is here now, what we are building, and what we are still weighing. | (gone) |
+| Above the list | What ships, ships when it is ready. | (gone) |
+| Available now, the first entry | Same seed, same world, forever. A world is stable and reproducible. The same seed always builds the same place, down to the last street, so what you share is exactly what the table gets. | (the entry is gone) |
+| Exploring, Bring a world you already have | ... and let the engine fill in what coheres around them. | ... and let the simulator fill in what coheres around them. |
+| Exploring, the deep map's title | A town that wears its history | A settlement that wears its history |
+| Beside Forge a settlement | The best way to see where this is going is to forge one. | (gone) |
+
+## OUTSIDE THE SITE (unit 8)
+
+Nothing changed: no line there is false, and every line that names a closed door is the doors' lane's ruled form or is reported (the Compendium's Living World section's search title and description).
+
+## WHAT THE APP'S SETTINGS PRINT (unit 8)
+
+| where | old | new |
+|---|---|---|
+| The Account page, AI provider and keys, a pasted key that looks wrong | That doesn't look like an Anthropic key (they start with "sk-ant-"). You can still save and verify it. | That doesn't look like an Anthropic key (they start with "sk-ant-"). |
+| The Surveyor's analyst, beside a claim with no source | the engine does not record this | not in the record |
+
+THE GUIDE, Reference, On the Account page (ruling (n)):
+
+| row | new |
+|---|---|
+| AI provider and keys | A key that does not start with sk-ant- can still be saved. Save & verify checks it. |

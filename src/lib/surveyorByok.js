@@ -17,7 +17,7 @@ export function keyPrefixHint(provider, key) {
   const k = typeof key === 'string' ? key.trim() : '';
   if (!k) return null;
   if ((provider || 'anthropic') === 'anthropic' && !k.startsWith('sk-ant-')) {
-    return 'That doesn’t look like an Anthropic key (they start with “sk-ant-”). You can still save and verify it.';
+    return 'That doesn’t look like an Anthropic key (they start with “sk-ant-”).';
   }
   return null;
 }

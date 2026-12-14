@@ -67,7 +67,7 @@ export default function ForgeExactDemo() {
     <>
       <h3>See it for yourself</h3>
       <p>
-        This forges <strong>{fixture.town.name}</strong>, the exact town
+        This forges <strong>{fixture.town.name}</strong>, the exact settlement
         the landing page shows, every time.
       </p>
       <div className="sg-actions">

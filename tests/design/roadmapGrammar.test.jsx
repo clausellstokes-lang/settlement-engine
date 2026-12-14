@@ -42,7 +42,9 @@ describe('the Roadmap in the site grammar (SITE-PAGE ABOUT)', () => {
     const head = container.querySelector('.sg-sheet > .sg-head');
     expect(head?.querySelector('.sg-kicker')?.textContent).toBe('Roadmap');
     expect(head?.querySelector('h1')?.textContent).toBe('Where the world is going');
-    expect(head?.querySelector('.sg-deck')?.textContent).toBe('What is here now, what we are building, and what we are still weighing.');
+    // PLAIN REST 1 (unit 8): the deck ("What is here now, what we are building, ...") was a sentence about the page
+    // in the app's "we", and went; the head is the kicker and the title.
+    expect(head?.querySelector('.sg-deck'), 'the head carries no deck').toBeNull();
   });
 
   it('(b) none of the page\'s own markup carries a size, a stripe, a corner, a shadow or a fill', async () => {

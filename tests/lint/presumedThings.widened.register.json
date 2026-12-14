@@ -622,43 +622,43 @@
     "granary",
     "root",
     "Ask a table what happened after they burned the granary. In most worlds, nothing: the fire was a scene, and the scene is",
-    "db7ef10eaedf3974"
+    "9014c8c9849cc31a"
    ],
    [
     "garrison",
     "root",
     "Ask a table what happened after they burned the granary. In most worlds, nothing: the fire was a scene, and the scene is",
-    "db7ef10eaedf3974"
+    "9014c8c9849cc31a"
    ],
    [
     "mill",
     "root",
     "Ask a table what happened after they burned the granary. In most worlds, nothing: the fire was a scene, and the scene is",
-    "db7ef10eaedf3974"
+    "9014c8c9849cc31a"
    ],
    [
     "watch",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working houses, the mill, the forge, the church, the",
-    "d364bb226304c7a7"
+    "It is also somewhere to go. A city here is quarter after quarter of working institutions, the mill, the forge, the churc",
+    "0e30b95f37b5c937"
    ],
    [
     "mill",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working houses, the mill, the forge, the church, the",
-    "d364bb226304c7a7"
+    "It is also somewhere to go. A city here is quarter after quarter of working institutions, the mill, the forge, the churc",
+    "0e30b95f37b5c937"
    ],
    [
     "temple",
     "root",
-    "It is also somewhere to go. A city here is quarter after quarter of working houses, the mill, the forge, the church, the",
-    "d364bb226304c7a7"
+    "It is also somewhere to go. A city here is quarter after quarter of working institutions, the mill, the forge, the churc",
+    "0e30b95f37b5c937"
    ],
    [
     "smith",
     "family",
-    "It is also somewhere to go. A city here is quarter after quarter of working houses, the mill, the forge, the church, the",
-    "d364bb226304c7a7"
+    "It is also somewhere to go. A city here is quarter after quarter of working institutions, the mill, the forge, the churc",
+    "0e30b95f37b5c937"
    ],
    [
     "temple",
@@ -676,13 +676,13 @@
     "house: tannery",
     "after-base: words-2026-12",
     "The five priority sliders don&rsquo;t guarantee institutions. They shift their probability and interact, so a high-Relig",
-    "169ced54dd79f279"
+    "c8f7f95d39251cf7"
    ],
    [
     "famine",
     "after-base: words-2026-12",
-    "Two stresses together make a third, named thing. Famine in a politically fractured town becomes food distribution contes",
-    "ea5aa72ba93b3a35"
+    "Two stresses together make a third, named thing. Famine in a politically fractured settlement becomes food distribution ",
+    "ac2a0333ed2d2c2d"
    ],
    [
     "famine",
@@ -695,12 +695,6 @@
     "after-base: words-2026-12",
     "pressures: the directional strain on the settlement, each carrying its own reasons, so &ldquo;high external threat&rdquo",
     "3bfbfa7eb437493b"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    ", is forged from a fixed seed, and a test fails the build if it comes out different. You can forge it yourself at the bo",
-    "0e26e6f7ddeae69f"
    ]
   ],
   "src/components/howto/ForgeExactDemo.jsx": [
@@ -743,12 +737,6 @@
     "family",
     "Forge a settlement",
     "4b089af875d12f18"
-   ],
-   [
-    "smith",
-    "after-base: site-verb-2026-12",
-    "The best way to see where this is going is to forge one.",
-    "ec04efc5b5599505"
    ]
   ],
   "src/components/instant/InstantWorldEntry.jsx": [

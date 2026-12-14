@@ -35,7 +35,7 @@ const SIGN_IN_HREF = `/signin?next=${encodeURIComponent('/founders')}`;
 /** Why a band-failed answer was refused, said plainly and without moralizing. */
 function refusal(reason) {
   if (reason === 'empty') return 'Please answer both prompts.';
-  if (reason === 'short') return 'A line or two more, please. This is a letter.';
+  if (reason === 'short') return 'A line or two more, please.';
   if (reason === 'long') return `Please keep this under ${HALL_LETTER_MAX} characters.`;
   if (reason === 'blocked') return 'That wording can’t be used here. Think this is wrong? Feedback & support.';
   return null;
@@ -97,7 +97,7 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
       </div>
 
       {sent ? (
-        <div className="sg-prose"><p>Your letter is in. There is nothing to track.</p></div>
+        <div className="sg-prose"><p>Your letter is in.</p></div>
       ) : !userId ? (
         <div className="sg-actions">
           <a href={SIGN_IN_HREF} className="sg-btn sg-btn--main">Sign in to write a letter</a>
@@ -117,7 +117,7 @@ export default function RequestChairLetter({ auth, onSubmit, onLoadStanding, civ
           {HALL_LETTER_PROMPTS.map((p) => (
             <label key={p.key} htmlFor={`sf-hall-letter-${p.key}`} className="sg-field">
               <span className="sg-field-label">{p.label}</span>
-              <span className="sg-help-line">{p.help}</span>
+              {p.help && <span className="sg-help-line">{p.help}</span>}
               <textarea
                 id={`sf-hall-letter-${p.key}`}
                 // The <label htmlFor> above already binds this control; the

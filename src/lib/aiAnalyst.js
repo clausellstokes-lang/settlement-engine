@@ -77,7 +77,7 @@ export async function askAnalyst({ question, worldState = null, settlements = []
   const titleById = new Map(slices.map((s) => [s.id, s.title]));
   const claims = (Array.isArray(data?.claims) ? data.claims : []).map((c) => ({
     ...c,
-    label: c.sourced ? (titleById.get(c.source) || 'the campaign record') : 'the engine does not record this',
+    label: c.sourced ? (titleById.get(c.source) || 'the campaign record') : 'not in the record',
   }));
 
   // §3b TWO-VOICES: the uncited MUSING register — passed through verbatim (bare

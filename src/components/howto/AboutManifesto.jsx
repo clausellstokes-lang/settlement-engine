@@ -104,14 +104,12 @@ export default function AboutManifesto() {
             (owner placement: the About page opens under the maker's seal). */}
         <div style={{ marginBottom: 18 }}><HouseColophon size={56} /></div>
         <p>
-          You set the conditions (terrain, trade, the pressures a region is under) and the engine
+          You set the conditions (terrain, trade, the pressures a region is under) and the simulator
           derives a settlement that fits them: its institutions, its economy, its power
-          structure, the secrets its people carry. The same seed yields the
-          same world, every time, so the town you prepped last week is byte-for-byte the town at
-          the table tonight.
+          structure, the secrets its people carry.
         </p>
       </Band>
-      <Plate caption="The engine derives the dossier; the dossier draws the maps; the AI narrates from that state and never writes to it; play sets the constraints for the next turn.">
+      <Plate caption="The simulator derives the dossier; the dossier draws the maps; the AI narrates from that state and never writes to it; play sets the constraints for the next turn.">
         <WholeLoopSchematic />
       </Plate>
 
@@ -122,7 +120,7 @@ export default function AboutManifesto() {
           the fire was a scene, and the scene is over. Here, the mill has no grain to turn, so
           flour is scarce, so bread prices climb next season, so the garrison that ate on credit
           starts to grumble. Nobody scripted that chain. It fell out of the same supply web that
-          built the town in the first place.
+          built the settlement in the first place.
         </p>
         <p>
           That is <strong>constraint-driven worldbuilding</strong>. You
@@ -132,8 +130,8 @@ export default function AboutManifesto() {
           and it is why the coherence holds up when players push on it.
         </p>
         <p>
-          When a settlement lacks what a player is looking for, the gap is part of the world. The
-          frontier town has no one to lift a curse because no institution here provides one. So the
+          When a settlement lacks what a player is looking for, the gap is part of the world. A
+          frontier settlement has no one to lift a curse because no institution here provides one. So the
           party asks who would know someone who does, how far they would have to travel, and what it
           would cost to bring that help here.
         </p>
@@ -153,18 +151,18 @@ export default function AboutManifesto() {
           ABOUT-CURRENT-2026-11-10.md). */}
       <Band id={anchorFor('table')} title="A canvas to build on and a world to explore">
         <p>
-          Homebrew rarely dies for want of ideas. It dies of bookkeeping. A world of thirty places
+          Homebrew rarely dies for want of ideas. It dies of bookkeeping. A world of thirty settlements
           needs an economy, a cast of people with reasons and a history for each, all of it
           remembered a year later when the party doubles back. Here that work is done and kept true.
-          You set the frame: the terrain, the trade, the pressures, what the place cares about. A whole
-          town stands inside it, and from then on it is yours. Name it. Reroll the draft if
+          You set the frame: the terrain, the trade, the pressures, what the settlement cares about. A whole
+          settlement stands inside it, and from then on it is yours. Name it. Regenerate the draft if
           it does not fit. Keep your own notes beside it. With Cartographer, rename anyone in it, add
           your own institutions and gods, and link your towns as neighbours.
           {/* The custom content page is closed (lib/underDevelopment.js): the mark at the sentence's end. */}
           <UnderDevelopmentMark doors={DOOR.CUSTOM_CONTENT} />
         </p>
         <p>
-          It is also somewhere to go. A city here is quarter after quarter of working houses, the
+          It is also somewhere to go. A city here is quarter after quarter of working institutions, the
           mill, the forge, the church, the watch, and each has a named person in it who wants
           something. Ask where the smith&rsquo;s iron comes from and there is an answer. Ask who holds
           power and who stands against them and there is an answer to that too. Whichever way your
@@ -181,17 +179,16 @@ export default function AboutManifesto() {
 
       {/* ── BAND 4 · THE MECHANISM (tick diagram BEFORE the text) ──────────── */}
       <Band id={anchorFor('mechanism')} title="One tick, in dependency order">
-        <Plate caption="Your seed, your constraints and the prior state feed one deterministic tick.">
+        <Plate caption="A seed, your constraints and the prior state feed one deterministic tick.">
           <TickDiagram />
         </Plate>
         <p>
-          The same seed and the same history give the same world. The landing&rsquo;s town,{' '}
-          {CD.meta.demoWorld.name}, is forged from a fixed seed, and a test fails the build if it
-          comes out different. You can forge it yourself at the bottom of this page.
+          The landing page&rsquo;s settlement, {CD.meta.demoWorld.name}, is forged from a fixed
+          seed, and a test fails the build if it comes out different.
         </p>
         <p>
           The <A href="/compendium?tab=operations">operation registry</A> lists all{' '}
-          {CD.operations.count} operations the engine can perform, each with its class and whether it
+          {CD.operations.count} operations the simulator can perform, each with its class and whether it
           can be undone.
         </p>
         <p>
@@ -204,32 +201,32 @@ export default function AboutManifesto() {
         <Mechanism title="The inputs">
           Your slider
           values, trade route, terrain, stress conditions, forced or excluded institutions, and
-          neighbour relationships are all constraints, and the engine finds the most internally
+          neighbour relationships are all constraints, and the simulator finds the most internally
           coherent settlement that satisfies all of them at once. Change one constraint and you get
           a systematically different settlement.
         </Mechanism>
         <Mechanism title="Sliders shift probability; supply chains create fragility">
           The five priority sliders don&rsquo;t guarantee institutions. They shift their probability
-          and interact, so a high-Religion, low-Magic town tips toward heresy suppression. Production
+          and interact, so a high-Religion, low-Magic settlement tips toward heresy suppression. Production
           is sequential: a tannery needs hides, a leatherworker needs tanned leather, an armorer needs
           both leather and metal. Break one link and the downstream chain fails.
         </Mechanism>
         <Mechanism title="Magic can stand in for a broken supply chain">
-          A high-magic town gains arcane institutions, and its magic also buffers against
-          material shortfall. Arcane supply can substitute for missing infrastructure, so a town with
+          A high-magic settlement gains arcane institutions, and its magic also buffers against
+          material shortfall. Arcane supply can substitute for missing infrastructure, so a settlement with
           no farmland and no road access can still hold together on magic alone. Lower the magic and
-          that same town tips into a viability warning. The dossier&rsquo;s viability view shows which
+          that same settlement tips into a viability warning. The dossier&rsquo;s viability view shows which
           supply chains are real and which are being propped up by magic or trade.
         </Mechanism>
         <Mechanism title="Prosperity is an output">
-          You don&rsquo;t set how prosperous a town is. It falls out of export volume and value, the
+          You don&rsquo;t set how prosperous a settlement is. It falls out of export volume and value, the
           number of income sources, trade access, how complete the supply chains are, the safety
           profile, and the stresses in play. A comfortable-looking settlement can rest on a fragile
           base, and the viability view names exactly which of those factors are holding the number up
           and which are absent, so the decline is one you can see coming.
         </Mechanism>
         <Mechanism title="Stresses compound into new conditions">
-          Two stresses together make a third, named thing. Famine in a politically fractured town
+          Two stresses together make a third, named thing. Famine in a politically fractured settlement
           becomes food distribution contested by powers, which changes who is hoarding, which bloc
           controls the grain, and where the danger sits. The dossier names the compound condition
           beside its parts.
@@ -237,11 +234,11 @@ export default function AboutManifesto() {
         <Mechanism title="Who your neighbour is changes the economy">
           A settlement is shaped by its neighbour before its own institutions are even chosen. A trade
           partner skews production toward complementary exports; a rival suppresses them; a patron
-          leaves the town partly dependent on what the patron demands. Two identical configurations
+          leaves the settlement partly dependent on what the patron demands. Two identical configurations
           become two different economies depending on who sits next door.
         </Mechanism>
         <Mechanism title="Legitimacy and the ruling power">
-          A power’s raw strength comes from its institutions and priorities, but effective power bends to how legitimate the governing authority is. When governance falters, the ruling power weakens and criminal strength grows to fill the gap. So every economic or military swing shifts who holds the town, through its legitimacy.
+          A power’s raw strength comes from its institutions and priorities, but effective power bends to how legitimate the governing authority is. When governance falters, the ruling power weakens and criminal strength grows to fill the gap. So every economic or military swing shifts who holds the settlement, through its legitimacy.
         </Mechanism>
         <Mechanism title="The causal variables">
           Once a campaign advances, {CD.causal.variableCount} live causal variables sit under every
@@ -264,16 +261,15 @@ export default function AboutManifesto() {
       {/* ── BAND 5 · THE AI SECTION ────────────────────────────────────────── */}
       <Band id={anchorFor('ai')} title="Where the AI fits">
         <p>
-          The optional features here use generative AI, and the architecture below limits what it
-          can do.
+          The optional features here use generative AI.
         </p>
         {/* What stood in a slate-striped, tinted box is one paragraph of the prose, in place. */}
         <p>
             The AI works in three stages, and each stage has exactly one job. An analyst
             <strong> reads </strong>
-            the simulated state: the facts the engine already derived. A compiler
+            the simulated state: the facts the simulator already derived. A compiler
             <strong> proposes </strong>
-            table-ready prose or a plan, grounded in those facts. And only the deterministic engine
+            table-ready prose or a plan, grounded in those facts. And only the deterministic simulator
             <strong> writes </strong>
             to canon, through the same named operations everything else uses.
         </p>
@@ -288,9 +284,9 @@ export default function AboutManifesto() {
         <p>
           This is a tool built by one person for people who take their worlds seriously, and it is
           built to be inspected. Open the <A href="/compendium">Compendium</A> and read the catalogs
-          the engine renders from its own registries. If a fact in a town has no cause you can
-          follow, tell us what you were looking at: use Feedback &amp; support in the footer, or write
-          to <A href={supportMailto('A fact with no cause')}>our support inbox</A>. The terms of a
+          the simulator renders from its own registries. If a fact in a settlement has no cause you can
+          follow, send what you were looking at through Feedback &amp; support or to{' '}
+          <A href={supportMailto('A fact with no cause')}>the support inbox</A>. The terms of a
           purchase are on the <A href="/pricing">pricing page</A>.
         </p>
         <ForgeExactDemo />

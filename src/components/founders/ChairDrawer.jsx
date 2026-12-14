@@ -113,7 +113,7 @@ export default function ChairDrawer({ chair, onClose }) {
           <p style={covenantProseStyle}>{chair.bio}</p>
         ) : (
           <p style={{ ...covenantProseStyle, color: HALL.faint, fontStyle: 'italic' }}>
-            This founder has not written a line for their plate. The chair speaks for itself.
+            This founder has not written a line for their plate.
           </p>
         )}
 

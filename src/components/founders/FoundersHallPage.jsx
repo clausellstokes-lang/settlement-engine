@@ -110,10 +110,6 @@ export default function FoundersHallPage({ onNavigate }) {
             <HouseDevice size={44} alt="" />
             <div className="sg-kicker">By invitation, I&ndash;XXX</div>
             <h1>The Founders&rsquo; Hall</h1>
-            <p className="sg-deck">
-              Thirty chairs, given to the people who carried SettlementForge before it
-              could carry itself.
-            </p>
           </div>
 
           {answered && <HallCounter count={count} />}
@@ -153,8 +149,7 @@ export default function FoundersHallPage({ onNavigate }) {
           <hr className="sg-rule" />
           <div className="sg-prose">
             <p>
-              The First Hundred is a different roll, and an open one: an unpriced
-              thank-you to the first hundred people to make a home here.{' '}
+              The First Hundred is a separate, unpriced roll.{' '}
               <a
                 href={viewToPath('first-hundred')}
                 onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('first-hundred'); } }}

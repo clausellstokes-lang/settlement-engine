@@ -60,19 +60,16 @@ export default function FirstHundredPage({ onNavigate }) {
         <div className="sg-head">
           <div className="sg-kicker">The First Hundred</div>
           <h1>The First Hundred</h1>
-          <p className="sg-deck">The earliest people to make a home here, while the world was still being built.</p>
         </div>
 
         {/* The dedication. Plain register, no sell. Gratitude, not a leaderboard. */}
         <div className="sg-prose">
-          <p>Every world has people who believed in it before it was finished. These are ours.</p>
           <p>
-            A place here is a thank-you, nothing more. It grants no seat and no license. Names
-            appear only when a member chooses to be named. When the roll is full, it closes,
-            and the first hundred stay the first hundred.
+            A place here is a thank-you. It grants no seat and no license. Names appear only
+            when a member chooses to be named. When the roll is full, it closes.
           </p>
           <p>
-            The founder chairs are a separate thing, with their own page:{' '}
+            The founder chairs are separate:{' '}
             <a
               href={viewToPath('founders')}
               onClick={(e) => { if (onNavigate) { e.preventDefault(); onNavigate('founders'); } }}
@@ -109,8 +106,8 @@ export default function FirstHundredPage({ onNavigate }) {
         <hr className="sg-rule" />
         <div className="sg-prose">
           <p>
-            A member is shown by the display name they chose, never by their account. The
-            remaining places, quietly counted: {remaining}.
+            A member is shown by the display name they chose, never by their account. Places
+            remaining: {remaining}.
           </p>
         </div>
       </div>

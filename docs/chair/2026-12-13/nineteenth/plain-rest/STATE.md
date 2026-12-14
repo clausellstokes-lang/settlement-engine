@@ -27,8 +27,8 @@ SPEAK OF ITSELF (COMMON point 15; N-90, N-91, N-96), carried to the rest of the 
 | 4 | ACCOUNT | DONE `90cce8e108` |
 | 5 | STATE-LAYER, DM-SCREEN, SCREENS | DONE `261d33e864` |
 | 6 | one merge of the fifth join's tip at `b595eb48f196` (the chair's message of 01:47 UTC) | DONE `e15abc98e3` |
-| 7 | SHELL+NAV | DONE (this commit) |
-| 8 | ABOUT, FOOTER, FOUNDERS, ROADMAP, OUTSIDE-SITE, LIB+CONFIG rows a person reads | next |
+| 7 | SHELL+NAV | DONE `6b423fdfcc` |
+| 8 | ABOUT, FOOTER, FOUNDERS, ROADMAP, OUTSIDE-SITE, LIB+CONFIG rows a person reads | DONE (this commit) |
 | 9 | EMAILS, SERVER-REPLIES: listed in `FOR-THE-OWNER-HOSTED.md`, not built | DONE (this commit), out of order: a list alone, made beside unit 4 |
 | 10 | the close | |
 
@@ -195,6 +195,22 @@ line undeclared, its old row stale), found in unit 5 and cured in unit 5's commi
 - Reds before and after, the same, not mine: voiceMechanics 2 (LookRailMount.jsx, LookSectionList.jsx), deepCraftKillList 2 (borderRadius 78, boxShadow 60), sourceCitationIntegrity.walker 1 (past-EOF citations in src/domain). No snapshot touched. eslint 0 errors.
 - THE STOP, by N-107 point 5 (d) holding its own row alone: sent to the chair by message; the row is not built.
 
+## UNIT 8: THE ABOUT PAGES, THE FOOTER, THE FOUNDERS' PAGES, THE ROADMAP, OUTSIDE THE SITE, THE SETTINGS A PERSON READS (318 rows; 80 one-word rows)
+
+- Decisions, 318 rows: STAYS 85; STAYS with one word moved (i) 10; STAYS with the one name (g) 5; SHORTENED 5 (one with a word moved); CUT 11; GOES 10 (the roadmap's same-seed entry whole, two rows). UNTOUCHED (d) 14, (e) 4. NOT MINE: the doors' lane's ruled lines 5, (k) 10. REPORTED under (c), not built, 6. NOT BUILT: closed door 28, operator 92, not words 33.
+- One-word rows, 80: 25 moved, 1 gone with its sentence, 54 left (outside the site under (h) 16; an operator's 25; closed door or reported 3; (d) 2; (k) 2; 6 another sense, another tool's act, a part's own name or the one name: "Town" the size, "the town map", "a cathedral town" the DM imagined, Worldographer's city, Kanka's "generate", About's "simulator").
+- Not built, operator (92): the 32 flags' descriptions, 25 spatial-usage notes, 5 composer rules, 3 ladder notes, the AI narration's local mock (8), the engine service's 14 messages (said by their codes' refusal copy, never printed), the worker's failure, the comparison's 3 diagnostics, the table clerk's "resting" (a build with no backend).
+- Not built, closed door (28): custom content (packs, archive, export errors only an account holding custom content meets: CompendiumPanel.jsx:365, accountImportBody.js:250), the map (supply chain descriptions, terrain config, road scene: AppViews.jsx:189), the absent-engine sentences, the custom content section's search title, the Surveyor's content draft; and About's marked causal-variables paragraph (2 rows), left letter for letter.
+- Reported under (c), not built (6): About's "The simulation moves world-level state" and its why-trace pair (the advance, no mark); the Compendium Living World section's search title and description; the gallery hub "The Most Alive Worlds". Also listed: the Compare section's "does not move time forward" implies the closed advance.
+- Promises read against the code, all kept: the covenant's three clauses (30 chairs, no SKU, founder = Cartographer's features with no renewal, names by consent); the First Hundred's place (no mechanics, opted-in names, capped); the letter's "may not be answered with a chair"; the export limits (1000, 1000, 32 MB); the landing settlement's rebuild test. No STOP.
+- Guide rows (n): one, On the Account page: "AI provider and keys".
+- Tests changed, each alone before and after: aboutManifesto 6/6 to 6/6; roadmapGrammar 4/4 to 4/4; firstHundredGrammar 10/10 to 10/10; foundersHallGrammar 17/17 to 17/17; hallWordsPin 1/1 to 1/1; copy 26/26 to 26/26; landingFooterMigration 9/9 to 9/9; pinnedFooter 25/25 to 25/25; wordsBuildC.pins 203/203 to 242/242; presumedThings.walker 44/44 to 44/44. e2e/pinned-footer.spec.js re-aimed, not run (no browser here).
+- Run before and after, unchanged, green: aboutGrammar 5, aboutSplit 37, doorsCuresAboutCausal 2, doorsGuideAboutManifesto 2, roadmapLedger 7, foundersHallPage 24, foundersHall 39, covenantNames 2, accountAiKeysSection 10, aiAnalystPanelMusings 6, founderPurchasePathAbsent 7, howToUseLivingWorld 7, informationKindPools 8, proseEntryContradiction 29. After only, green: guideGrammar, handbookClaimsParity, doorsGuideHowToUse, howToInversion, guidanceRegistry.walker, presumptionClasses.walker, partyPlacingLines.walker, localeParity, proseLeak, copyKeyResolution.walker, errorCopyBaseline, doorSites.walker, aboutCurrent, navFlowArrows, homeLanding, testRatchet, founderChairBio, bottomAnchoredChrome, siteGrammarSheet, landingClaimsParity, engineRefusal. The type ratchet 167/167; eslint 0 errors.
+- Reds before and after, the same, not mine: negativeAssertionAnchor.walker 1 (seven files under tests/security and tests/ui, none of this unit); voiceMechanics 2 (LookRailMount.jsx, LookSectionList.jsx). No snapshot touched; hall-words.txt (a words pin) edited by hand, two lines.
+- THE FOOTER'S MARK "Simulated from constraints." STANDS: the helper took it out by COMMON point 15; the seat PUT IT
+  BACK, with its key and its four pins, since the mark is RULED-1 row F's and the words' rule book keeps the footer's
+  mark the owner's to decide (section 2, point 6). Listed for the chair at the close.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -233,6 +249,20 @@ line undeclared, its old row stale), found in unit 5 and cured in unit 5's commi
 | tests/copy/wordsBuildC.pins.test.js | RULED-9 FW2 new 'Tell us what you found, or ask a question.' | null | 402 (unit 7) |
 | tests/copy/wordsBuildC.pins.test.js | RULED-9 FW3 new 'Thank you. Your note was sent.' | 'Your note was sent.' | 400 (unit 7) |
 | tests/copy/wordsBuildC.pins.test.js | (none) | PLAIN-REST-1 rows 400, 402, 7, 8637, 8648, 9057, 9058, 9062, 9146, 9147 | the unit's lines held at their new state (unit 7) |
+| tests/ui/aboutManifesto.test.jsx | 'operations the engine can perform, ...' | 'operations the simulator can perform, ...' | 3570, the one name (unit 8) |
+| tests/ui/aboutManifesto.test.jsx | 'tell us what you were looking at' | 'send what you were looking at through Feedback & support' | 3601, the "us" went (unit 8) |
+| tests/design/roadmapGrammar.test.jsx | .sg-deck 'What is here now, what we are building, ...' | .sg-deck toBeNull | 3646 went (unit 8) |
+| tests/design/firstHundredGrammar.test.jsx | .sg-deck 'The earliest people to make a home here, ...' | .sg-deck toBeNull | 2809 went (unit 8) |
+| tests/design/foundersHallGrammar.test.jsx | .sg-deck 'Thirty chairs, given to the people who carried ...' | .sg-deck toBeNull | 2822 went (unit 8) |
+| tests/copy/pins/hall-words.txt | line 'Thirty chairs, given to the people who carried SettlementForge before it could carry itself.' | (line removed) | 2822 went (unit 8) |
+| tests/copy/pins/hall-words.txt | 'The First Hundred is a different roll, and an open one: ... Read the roll.' | 'The First Hundred is a separate, unpriced roll. Read the roll.' | 2827 shortened (unit 8) |
+| tests/copy/wordsBuildC.pins.test.js | (none) | PLAIN-REST-1 rows 3552, 3553, 3564, 3565, 3566, 3570, 3574, 3595, 3596, 3601, 3603, 3560, 3561, 3650, 1010, 1011, 3646, 3647, 3649, 32318, 32319, 32329, 32330, 2800, 2809, 2810, 2811, 2812, 2817, 2822, 2827, 2835, 2842, 45561, 45132, 45132b, 46073 | the unit's lines held at their new state (unit 8) |
+| tests/lint/presumedThings.widened.register.json | AboutManifesto granary, garrison, mill db7ef10eaedf3974 | 9014c8c9849cc31a | re-keyed: "town" to "settlement" in the granary paragraph (unit 8) |
+| tests/lint/presumedThings.widened.register.json | AboutManifesto watch, mill, temple, smith d364bb226304c7a7 ("... working houses, ...") | 0e30b95f37b5c937 ("... working institutions, ...") | re-keyed: 3561 (unit 8) |
+| tests/lint/presumedThings.widened.register.json | AboutManifesto house: tannery 169ced54dd79f279 | c8f7f95d39251cf7 | re-keyed: 3576's "town" (unit 8) |
+| tests/lint/presumedThings.widened.register.json | AboutManifesto famine ea5aa72ba93b3a35 | ac2a0333ed2d2c2d | re-keyed: 3582 (unit 8) |
+| tests/lint/presumedThings.widened.register.json | AboutManifesto smith 0e26e6f7ddeae69f (", is forged ... You can forge it yourself ...") | (row removed) | stale: 3566's "forge it yourself" went (unit 8) |
+| tests/lint/presumedThings.widened.register.json | RoadmapPage smith ec04efc5b5599505 ("The best way to see where this is going is to forge one.") | (row removed) | stale: 3649 went (unit 8) |
 
 ## FOR THE OWNER'S SIGNING
 

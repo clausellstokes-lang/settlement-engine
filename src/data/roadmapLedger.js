@@ -41,12 +41,6 @@ export const ROADMAP_STATUS_LABELS = Object.freeze({
  */
 export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
   {
-    id: 'same-seed',
-    title: 'Same seed, same world, forever',
-    status: 'available',
-    summary: 'A world is stable and reproducible. The same seed always builds the same place, down to the last street, so what you share is exactly what the table gets.',
-  },
-  {
     id: 'the-dossier',
     title: 'A settlement that explains itself',
     status: 'available',
@@ -74,11 +68,11 @@ export const ROADMAP_LEDGER = Object.freeze(/** @type {RoadmapEntry[]} */ ([
     id: 'campaign-import',
     title: 'Bring a world you already have',
     status: 'exploring',
-    summary: 'Begin from your own notes or an existing map instead of a blank page, and let the engine fill in what coheres around them.',
+    summary: 'Begin from your own notes or an existing map instead of a blank page, and let the simulator fill in what coheres around them.',
   },
   {
     id: 'deep-map',
-    title: 'A town that wears its history',
+    title: 'A settlement that wears its history',
     status: 'exploring',
     summary: 'The map remembers. A burned quarter stays scarred for years, a boom district visibly rises, and the temple grows two sizes after the plague that made it beloved.',
   },
