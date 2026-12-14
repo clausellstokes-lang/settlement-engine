@@ -1,0 +1,99 @@
+JOIN CURES 5: the start file (a BUILDER seat of the nineteenth chair, the successor of JOIN CURES 4 BY POINTER, on a
+new lane cut at the fifth join's tip after merge 20: the reds merges 15 to 20 brought that no entry holds for the
+join's one signing and no lane owns, each measured first and cured by the cheapest honest move; it merges nothing and
+takes nothing again; written 04:25 UTC on 2026-12-14)
+
+You are JOIN CURES 5, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/join-cures-5-2026-12-14`, WHICH DOES NOT EXIST YET:
+you make it at the commit your seating message names, the fifth join's tip as it stands then (it holds your
+predecessor's lane and merges 15 to 20). The join's lane moves beside you; you do not follow it and you merge nothing.
+Deepen a shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/join-cures-5-2026-12-14`, never forced, never with --no-verify, only from the repository's own
+checkout, and never an equal head. NO PULL REQUEST.
+
+BY POINTER. `prompts/START-JOIN-CURES-4.txt` in this chair's folder on the record binds you word for word, with your
+number and your lane read for its, in these paragraphs: BY POINTER (and through it the paragraphs of the earlier start
+files it names: HELD FOR THE JOIN'S ONE SIGNING AND NOT YOURS; THE RELEASE BAR BINDS YOU; YOUR LINE, with its rules
+for your messages); STEP 1, THE BASE; THE FOUR CLASSES; YOUR ORDER; WHAT YOU LEAVE. Its paragraph NAMED TO YOU BESIDE
+YOUR PREDECESSOR'S LIST does NOT bind you: every row of it is cured or held, and your predecessor's STATE says which.
+Units 1 to 17 of your predecessor are BUILT and are not yours to touch. YOUR STATE IS A NEW FILE,
+`docs/chair/2026-12-13/nineteenth/join-cures-5/STATE.md`. Your close is `JOIN CURES 5 BUILT <sha>`.
+
+WHAT YOU READ FIRST, AND NO MORE: COMMON whole (point 16 above all); this file and the paragraphs it points to; your
+predecessor's STATE in your own tree, `docs/chair/2026-12-13/nineteenth/join-cures-4/STATE.md` (its parts LISTED FOR
+THE CHAIR'S ONE SIGNING, THE KEPT STOPS, ROWS A BIRTH MOVED and its RESUME PLAN: they are the form of your own); the
+joiner's STATE in your own tree, `docs/chair/2026-12-13/nineteenth/fifth-join/STATE.md`, only the section FIFTH JOIN 5
+(its table of merges 16 to 20 and point 3 of its RESUME PLAN: that point is the source of YOUR LIST); of the chair's
+file on the record, N-77 points 1 and 2, N-96 points 1 and 3, N-109 (its line on merge 15's two reds of the meeting),
+the entry that seats you, and every entry newer than this file that names your seat or your lane.
+
+YOUR LIST, each row run by name on your base and classed in the one table of step 1. A row green at your base is
+struck with one line.
+
+(A) MERGE 15's TWO REDS OF THE MEETING, RULED (N-109). (A1) `tests/build/engineChunkLazy.test.js` and
+`tests/build/supplyTablesLazy.test.js` (2): ONE CAUSE: `src/domain/supply/supplyLaws.js` and
+`src/domain/supply/supplyAccount.js` reach the first paint. THE CURE AS RULED: the two files are pinned with the
+engine's chunk where the build names its chunks. NO CEILING IS RAISED AND NO TEST IS RE-AIMED. Say the first paint's
+bytes, base beside cure, raw, gzip and Brotli. If the pin does not take them off the first paint, or another file
+follows them onto it, that is a STOP with the import chain in one message. (A2) `tests/ui/chainCardNoHouse.test.jsx`:
+a guard that reads nothing on the joined ledger. MEASURED FIRST: what the guard read on each side before the meeting,
+what the joined `EconomicsLedger.jsx` prints where the guard looked, and the one re-aim that would make the guard hold
+the same thing again. ONE MESSAGE, and the re-aim ONLY ON THE CHAIR'S WORD. If the guard is of what a page shows or
+withholds it is class (3): the message is by label and file name alone.
+
+(B) A FIXED SEED A SIGNED LANE'S BIRTH MOVED OFF ITS TEST'S PREMISE: `tests/foundry/journalChainStateIsTheCards` (1):
+`r2r-hamlet-18` no longer holds a running river mill chain (the economy's lane, merge 15). SIGNED IN ADVANCE BY THE
+CHAIR, for this row and for any row of this one kind your base shows: the seed is re-keyed to the nearest seed of the
+same family that meets the premise BY THE TEST'S OWN PREDICATE; the old key, the new key and the lane are LISTED FOR
+THE ONE SIGNING beside your predecessor's re-keyed rows. Never a predicate loosened, never an assertion dropped, never
+a floor lowered. A row of what a page withholds stays class (3) all the same.
+
+(C) AN INVENTORY THAT LACKS A TRUE ROW, class (1), each named by the joiner's table: the anchors walker and the
+manifest's TOTALITY for merge 16's files (8 anchors in 4 files: `lib/engineRemoteRegenSectionSaid` 3,
+`store/evictedSaveGiveBack` 1, `ui/evictedSaveLibraryAcross` 2, `ui/sessionEvictedBannerOneSentence` 2; 2 manifest
+files: `generators/claimsReadAfterConserve`, `generators/powerWordBandOfStoredShare`); merge 18's guard
+`generators/stapleTableNamesItsGrain` (anchors 1, TOTALITY 1); `tests/lint/entropyRootCensus.walker` (1: the count
+stands one above its figure, the staple's site in `assembleInstitutions.js`): THE FIGURE AND THE ROW ARE THE STAPLE
+LANE'S OWN, read at `lane/staple-build-2026-12-12` and taken as they stand there; if that lane's own census does not
+hold the site, that is a STOP. `tests/lint/sourceCitationIntegrity.walker` ARM 2: your predecessor's STATE cites a
+line of `WizardCloseout.jsx` and one of `CharacterPresetCard.jsx` past their ends: SIGNED IN ADVANCE: the two
+citations corrected to the true lines, or to the file alone where the line is gone, and nothing else of that file
+touched.
+
+(D) A ROW THAT WOULD LET A FILE OFF A GUARD: A KEPT STOP (N-96). `tests/lint/noLegacyFactionReaders.walker` (1):
+`applyDensityLaw.js:550`, a read on no row (the engine cure's change of that file, merge 16). MEASURED FIRST: what the
+line reads, whether it is the old field the guard forbids or another thing of the same name, and the two honest moves
+(the read re-aimed in its own line to the reader the guard asks for, with no birth moved; or a row, which only the
+chair signs). ONE MESSAGE; nothing built before the chair's word. It is not a security row: it may stand in STATE.
+
+(E) MERGE 19's TWO. (E1) `tests/components/generatorPresentationTranslation` (2): the page that makes a settlement no
+longer prints "Settlement conditions decide" and "Some may begin depleted": the plain surface's builders cut them by
+the owner's standing word (N-90; their old-beside-new list is in the plain lane's folder in your tree). Class (1):
+each assertion is re-aimed to what the same region prints today, true to the code; where nothing prints in its place
+the assertion becomes the ruled absence WITH ITS ANCHOR, a positive assertion of what that region does print, never a
+bare negative. No sentence is put back. (E2) `tests/lint/presumedThings.walker` ARM 2, 12 rows, every one "mill" (the
+saw mill's description, the fulling mill's goals, the mill and lumber district's events), red on the join before merge
+19 and green at your predecessor's base. MEASURED FIRST: the merge that brought it (the walker run by name on the
+trees of merges 14 to 18, scratch worktrees outside the repository), what ARM 2 asks of the word, and the cheapest
+honest move. If the move is a row that lets a file off the guard, or a change of a sentence a person reads, it is ONE
+MESSAGE and the chair's word; if it is the walker's own word narrowed to the house it means, true to the code, it is
+class (1) and yours.
+
+NOT YOURS, each one line in your table and nothing more. Merge 20's three bare negatives in
+`tests/domain/voices/voicesBonds`: the voices' own builder (PEOPLE VOICES 3) anchors them on its own lane. HELD FOR
+THE JOIN'S ONE SIGNING, as the joiner classed them: `phoneChromeFloor.census`, the golden master, `voicePlan`'s one
+pin, the base's own reds, the births and the stored figures of prose. ANOTHER LANE'S: `voiceMechanics` (the look's two
+sample files), `guidanceRegistry.walker`'s title census and `proseNumerics` (the plain surface's builders, still
+seated). THE VEIL'S: `houseDescReadCensus` and every row under `tests/security` that your base shows red: by label and
+file name alone, never cured, never re-aimed. A red your base shows that no table names: classed by you in step 1, by
+running it by name on the two parents of the merge that brought it.
+
+THE OWNER'S LINE (his word of 04:10 UTC on 2026-12-14). The chair keeps every place filled until a line of the week's
+allowance the owner named in chat, and at that line STOPS every seat; the program then goes on from ANOTHER ACCOUNT,
+which holds none of this account's sessions or messages. So: push at every finished row; keep STATE and its RESUME
+PLAN current at every push, so that a successor on another account starts from STATE alone; if the chair tells you to
+stop, push what passes the gates at once and say your tip in one line.
+
+YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+comes first. Every time you write comes from `date -u`.

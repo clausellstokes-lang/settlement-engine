@@ -1,0 +1,93 @@
+PEOPLE VOICES 3: the start file (a BUILDER seat of the nineteenth chair, the successor of PEOPLE VOICES 2 BY POINTER
+on its lane: the three units its close left, TWO OF THEM NARROWED BY THE CHAIR AFTER IT READ EVERY LINE: one line
+re-worded and a class of wording scanned once; the hearth names the other WHERE THE OTHER HAS A CARD, and nothing is
+cut; the sameness table, turned, a measure only; then the close; written 04:28 UTC on 2026-12-14)
+
+You are PEOPLE VOICES 3, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/people-voices-2-2026-12-14`, which stands at the
+commit your seating message names (read your lane by name first; if its tip is not that commit, that is a STOP).
+Deepen a shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/people-voices-2-2026-12-14`, never forced, never with --no-verify, only from the repository's own
+checkout, and never an equal head. NO PULL REQUEST, EVER.
+
+BY POINTER. `prompts/START-PEOPLE-VOICES-2.txt` in this chair's folder on the record binds you word for word, with
+your number read for its, in its paragraphs BY POINTER (and through it `prompts/START-PEOPLE-VOICES-1.txt`: WHAT BINDS
+EVERY LINE, and its sentence that a line you doubt is cut, not softened) and WHAT STANDS TODAY, and in what it says of
+the converter, of the pick ids' door, of the caps, of the stops and of your messages. Its units 1 to 6 are BUILT and
+are not yours to touch beyond what this file names. Your close is `PEOPLE VOICES 3 BUILT <sha>`.
+
+YOU START FROM YOUR PREDECESSOR'S CLOSE AND FROM NOTHING ELSE OF ITS SESSION. Read, and no more: COMMON whole (points
+15 and 16 above all); this file and the paragraphs it points to; of the chair's file on the record N-107 points 1 and
+2, N-108 point 1, N-112 point 1, the entry that seats you, and every entry newer than this file that names your seat
+or your lane; your lane's `docs/chair/2026-12-13/nineteenth/people-voices-2/STATE.md`, its RESUME PLAN above all, and
+`LINES.md` beside it. THAT PLAN NAMES THREE UNITS (U7, U8, U9) from two messages of the chair that reached your
+predecessor only after its close. SINCE THEN THE CHAIR HAS READ ALL 255 LINES, AND THIS FILE NARROWS U7 AND U8 BY
+NAME. WHERE THE PLAN AND THIS FILE PART, THIS FILE STANDS.
+
+THE CHAIR'S READING. The 255 lines hold. They stand as written but one. The likes and the dislikes are not owed the
+town's own names (N-112 point 1 (c) binds a line only where its ground holds a thing of the town's own).
+
+UNIT 1 (the plan's U7, NARROWED), WORDS. The chair's caution of 03:18 UTC is narrowed to this: A LINE THAT SAYS THE
+PLACE IS LAWLESS, THAT NOBODY KEEPS ORDER OR THAT NOBODY ANSWERS, STANDS: it is the stored condition in a person's
+mouth, it names no one and it judges no named power. A LINE THAT SAYS AN AUTHORITY IS COMPLICIT, OR THAT NAMES WHO IS
+TO BLAME, DOES NOT STAND. Of the fourteen lines your predecessor listed, ONE is re-worded: `dislikes-safety-lawless`,
+cautious, the fifth, "The law here looks the other way." becomes "You learn to settle your own troubles here." (the
+chair's wording, yours to better within the rule). THE OTHER THIRTEEN STAND AS WRITTEN: the beasts' line; and a like
+of the mix may praise those who came or the old families, since it names no people, no faith and no custom.
+
+UNIT 2, ONE LINE OF PEOPLE VOICES 1's AND ITS CLASS, SCANNED ONCE. `SAID.person.standing-high.3`, the cautious
+version, "A strong {power} draws envy as well as respect." prints "A strong the Town Council ..." wherever the name
+carries its article. RE-WORD it (the chair's wording, yours to better: "Strength like {power}'s draws envy as well as
+respect."). THEN THE CLASS, ONCE, over the three tables (`people-voices/P1-person-lines.tsv`,
+`people-voices-2/P2-place-lines.tsv`, `people-voices-2/P2-hearth-lines.tsv`): NO ARTICLE AND NO ADJECTIVE STANDS
+DIRECTLY BEFORE A SLOT THAT A POWER'S, A HOUSE'S OR A PERSON'S NAME FILLS. Each line found is re-worded through the
+converter, old beside new in your list; the count is said to the chair in one line. THE GUARD: one small arm in
+`tests/data/voicesLines.test.js` that holds the class over the tables, red before your re-wording and green after (say
+both figures). Nothing else of a line's wording is yours to improve.
+
+UNIT 3 (the plan's U8, NARROWED): THE HEARTH NAMES THE OTHER WHERE THE OTHER HAS A CARD. The chair's word of 03:35
+UTC, "a line of a bond that names no one is not written", holds ONLY WHERE THE OTHER HAS A CARD. So: (i) WRITE two
+pools, `person.hearth-courting-named` and `person.hearth-former-named`, five lines each, `{other}` through the one
+name door in all four versions. Of a former spouse: fond, dry, guarded or curt by the speaker's disposition; never a
+slur, never an accusation, nothing of why it ended, nothing a stranger would not be told. (ii) IN THE PLAN a holder
+whose other is on the roster ALWAYS speaks the named pool of its bond: `wedNamed` falls away as a value (name that in
+your list for the owner's signing). (iii) NOTHING IS CUT: the pools `hearth-wed`, `hearth-courting` and
+`hearth-former` STAND for a bond whose other has no card, and `hearth-late` STANDS WHOLE. This moves behaviour: RED
+FIRST, with one plant (a holder whose other is on the roster speaking a line that names no one), the planted file's
+sha256 equal after. The counts and the pick ids' baseline move by the rows added, re-banked by the door; no id of a
+standing line moves. No birth moves and nothing is stored: if either would, that is a STOP.
+
+UNIT 4, THREE ANCHORS, SIGNED IN ADVANCE. The join's walker of bare negatives
+(`tests/lint/negativeAssertionAnchor.walker.test.js`) names three in your predecessor's
+`tests/domain/voices/voicesBonds.test.js`. Each gains its anchor: the positive form of the same assertion in the same
+test, true of the code. Nothing else of that file changes.
+
+UNIT 5 (the plan's U9): THE SAMENESS TABLE, TURNED, exactly as the RESUME PLAN words it. A MEASURE ONLY: one message
+to the chair with the tables, and the same in STATE. On it the chair rules one unit, not begun, AND IT IS NOT YOURS.
+
+BESIDE YOU. RUMORS 1 is seated on `lane/rumors-2026-12-14`, which holds your lane as it stood at
+`337d9c77847f1215f08706ddffd85c209b16acf4` and adds the whisper and the town's rumors. Its files are its own and you
+read nothing of its lane. Where your units change a file its lane may also change (the generated lines' file, the pick
+ids' baseline, `personGrounds.js`, `voicePlan.js`), keep your change to the hearth's own lines and name each such file
+in FOR THE JOINER. The joiner merged your lane at that same commit (merge 20) and merges it once more at your close.
+
+NOT YOURS: the likes and the dislikes beyond the one line; the table's quotes saying the town's own staple by its word
+(it goes with the cultures' food words after the join: your lane does not hold the staple's door); the whisper and the
+rumors; a deeper pool for any repeat across towns (N-112 point 1 (a): no repeat across towns is a defect, and nothing
+is built to avoid one); the roots; any reader's page (NO READER'S PAGE GAINS A QUOTE OR A LINE OF A BOND).
+
+THE CLOSE. `LINES-3.md` beside `LINES.md`, FOR THE OWNER, in plain words a person outside the program reads: the ten
+new lines by pool and disposition; every re-worded line old beside new; unit 5's tables with one sentence each of what
+they show. STATE under "# PEOPLE VOICES 3": the units with their shas; SIGNED BY THE SEAT (N-96); FOR THE JOINER
+(exactly which files you changed after `337d9c77847f`; that the generated lines' file is made by the converter and the
+baseline by the door, never by hand); the tuning values named for the owner's signing; a RESUME PLAN.
+
+THE OWNER'S LINE (his word of 04:10 UTC on 2026-12-14). The chair keeps every place filled until a line of the week's
+allowance the owner named in chat, and at that line STOPS every seat; the program then goes on from ANOTHER ACCOUNT,
+which holds none of this account's sessions or messages. So: push at every finished unit; keep STATE and its RESUME
+PLAN current at every push, so that a successor on another account starts from STATE alone; if the chair tells you to
+stop, push what passes the gates at once and say your tip in one line.
+
+YOUR LINE: 250,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+comes first. Every time you write comes from `date -u`.

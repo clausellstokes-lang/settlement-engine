@@ -9052,3 +9052,103 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     start file's sum `1e4aaed851a535cc8cd967b2a6b4cb9178a1879230b68955c12d80a144cfc819`. Nine run; ENGINE-CURE 21
     takes the tenth place once this entry stands. The next places that free go to JOIN CURES 5 (to brief, after merge
     17) and to the count of the cultures' peoples (to brief).
+
+- **N-113 FOUR WORDS OF THE OWNER'S (THE LINE AND THE STOP; THE TRIAL AFTER RELEASE; THE SMALLEST PLACES STAY SMALL;
+  AGNOSTIC TO EVERY GAME); THE HOSTED CURE STANDS IN BOTH ITS PARTS; MERGES 17 TO 20; TWO SEATS BRIEFED (written 04:31
+  UTC on 2026-12-14).**
+  - 1. THE OWNER'S WORDS OF 2026-12-14, each STANDING, his to change.
+    - (a) THE CHAIR SEATS UNTIL THE OWNER'S LINE, AND AT IT STOPS EVERY SEAT AND RECORDS EACH FOR THE NEXT ACCOUNT
+      (about 04:10 UTC; PICK-UP line "7e."). He named in chat a line of the week's allowance: the chair is not to stop
+      starting builders before it, he changes to another account at it, and at it the chair is to "stop them and
+      record them for the new account". RULED: every place stays filled until that line. AT THE LINE the chair stops
+      every seat; each pushes what passes the gates and leaves a RESUME PLAN from which a successor ON ANOTHER ACCOUNT
+      starts alone; the chair records each seat in the PICK-UP and gives the owner a private start file and an opening
+      message for the next chair, sent before the line and made current at it. REPLACED BY NAME: the wind-down of N-45
+      point 3. The chair's one refinement: near the line a place is filled only with a unit small enough to end before
+      it. The chair tells the owner twice before the line. Every start file written from now carries a paragraph THE
+      OWNER'S LINE, and it is sent to each seated seat by message.
+    - (b) THE TRIAL WITH REAL DMs IS AFTER RELEASE (about 04:01 UTC): "i'll do this after release:", of the chair's
+      recommendation to put the first screen and one finished dossier before three to five of them ahead of launch. It
+      is his decision and the chair does not raise it again. Kept for then, three things to watch: whether they open
+      the sheet for tonight, whether they use a rumor, how soon they ask for a map. The chair's closing read is spent
+      mostly on the first screen and that sheet.
+    - (c) THE SMALLEST PLACES STAY SMALL (about 04:26 UTC): "to the smallest sizes, yes they are relatively more
+      boring because they have less people. trying to forcibly add more would be tacky." NO PERSON IS ADDED TO A THORP
+      OR A HAMLET TO FILL IT. The chair's suggestion of 04:21 UTC is WITHDRAWN and is not raised again.
+    - (d) THE PRODUCT IS AGNOSTIC TO EVERY GAME (the same message): nothing is added to a person that belongs to one
+      game's rules, because the product is specific to no game and "agnostic to all of it". WITHDRAWN BY NAME: the
+      chair's sentence of 04:21 UTC that a settlement is shallow for holding no game statistics. That is the product's
+      boundary and no gap; game statistics are struck from the list of optional follow-ups. THE CHAIR'S MEASURE:
+      seventy-two settlements made on the joined tree, twelve a tier in four cultures, every stored word a person
+      reads scanned for the rules terms of a game: NONE FOUND.
+    - (e) THE DEPTH HE ASKED AFTER ("how much depth is in here?"; then "i meant holistically to everything that a
+      generated settlement would have"), measured on the same seventy-two, the middle values by tier from thorp to
+      metropolis. Named people: 1, 5, 10, 26, 64, 85. Houses: 8, 10, 18, 31, 73, 95. Stored facts outside the
+      workings: 613, 1,059, 1,641, 3,209, 6,905, 8,513. EVERY TIER HOLDS EVERY LAYER (economy, people, ties, houses,
+      services, power, history, defense, place, culture). Half of a thorp is its economy; from a town up the people
+      and their ties are half and more. The culture's own layer is the same twelve facts at every size: the thinnest
+      layer, and the one the cultures' work deepens.
+  - 2. SECURITY.
+    - (a) THE HOSTED CURE, UNIT 2, READ BY THE CHAIR LINE BY LINE at `29e062a5a31464441bb6136b0d42b56c7d710436`: IT
+      STANDS (its word of 04:01 UTC), under the guarantee N-111 point 3 (b) words. NAMED, NOT BUILT: a client helper
+      no code calls; the provider's error text in the function's answer.
+    - (b) ONE FIND MORE CAME BY MESSAGE ALONE; RULED BY MESSAGE AS UNIT 2b; BUILT red first with five plants,
+      `95ce36cf53`, the lane at `d75eabd06498d351e847a3b54ed8539ab1aa4112`; READ BY THE CHAIR LINE BY LINE (04:23
+      UTC): IT STANDS. THE GUARANTEE, in the chair's words: ON THE SIGNED-IN PATH THE FUNCTION SENDS ONLY THE ONE MAIL
+      THE APP ITSELF SENDS, TO THE ACCOUNT'S OWN ADDRESS; NO WORD OF THE CALLER'S CHOOSING REACHES IT BUT A GREETING'S
+      NAME HELD TO A NAME'S SHAPE; EVERY SEND IS COUNTED BY THE SAME LIMITER AS THE OPEN PATH AND FAILS CLOSED. A
+      NAMED LIMIT OF THE GREETING'S SHAPE, BY MESSAGE ALONE, NOT BUILT. The owner's checklist line on the hosted
+      sign-in settings stands as it was.
+    - (c) SERVER-VEIL 29 builds the cure of the reading's find 2; nothing pushed yet. THE PROOFS WHOLE wait on the
+      chair's reading of it.
+    - (d) RUMORS 1's measure of the lifting (its unit 5) came BY MESSAGE ALONE: A KEPT STOP TWICE OVER, NOT BUILT.
+  - 3. THE JOIN. MERGES 17 TO 20 MADE, each with no conflict and the hook's gates equal: 17, JOIN CURES 4's lane at
+    `46c7acc7b446f98a0a5f378fb8ca26e25d1d73b4`; 18, the staple's second at `03777e34ba70932e0f9b02af9150abb78ce0f0e1`;
+    19, the plain surface's first lane at `edfc6e20ab9ad1e2aa8cd2413c78d2274cd1dbc4`; 20, the voices' second lane at
+    `337d9c77847f1215f08706ddffd85c209b16acf4` EXACTLY (the converter run again leaves the lines' file byte-identical;
+    the door writes nothing; NO BIRTH MOVES; 818 lines in 152 pools). The join's tip:
+    `8ec7518da6831b1956fff5b8b96bb2272e0cbcde`. The joiner waits for a name. JOIN CURES 5 IS BRIEFED
+    (`prompts/START-JOIN-CURES-5.txt`): a new lane at that tip; its list in five groups, the rows merges 15 to 19
+    brought; merge 20's three anchors are the voices' own builder's.
+  - 4. THE ECONOMY. ENGINE-CURE 21 SEATED at 04:03 UTC, `session_01FbPLbcdaiMJRF5AhBaRjpq`. ITS STOP OF 04:15 UTC
+    RULED (04:19 UTC): taking the shares to a hundred lowers words, thirty-seven across the twenty-six walks, AS IT
+    MUST: the word is the band of the stored share, and a share was overstated while the total stood above a hundred.
+    Where a moved row carries the weight line and is no longer weighty by the settler's own predicate it takes the
+    margins line again: no new sentence. NAMED, NOT BUILT: the rungs and the underworld rule on a lowered word
+    (neither fired in the walks). THE ORDER IS "NONE FALLS BELOW ONE IT STOOD ABOVE": equal shares may split by the
+    rule's tie, the seat first; near shares may merge. The words that fall go to the owner old beside new at its
+    close. The lane holds a patch at `03fada124282cd56c2eb8605c836f2fbffb2547c`.
+  - 5. THE PLAIN SURFACE. PLAIN REST 1's unit 7 (the shell) is pushed, the lane at
+    `6b423fdfcc1f7f7ca33e27443082f425e79994a7`; the privacy page's one sentence went to it by message, to be built
+    only if the code does what the sentence says. ITS PROMISE'S STOP RULED (04:10 UTC): THE WELCOME'S WORDS STAND
+    WHERE THE WELCOME'S OWN CARD SHOWS THEM; THE FAULT IS THE TRIGGER: the recovery after a credit error opens no card
+    that promises a free narrative. Built by the plain surface's last seat, red first, one plant. Asked of it: what
+    the helper its summary names is (a helper that is a session or an agent is part of the ten).
+  - 6. THE VOICES AND THE RUMORS.
+    - (a) PEOPLE VOICES 2 CLOSED at its line, `BUILT 337d9c77847f1215f08706ddffd85c209b16acf4`, its lane at
+      `c648ca694a8dc8502a5b8c7dece04b2fc156ae97`, nothing unpushed: 255 lines (what a person likes of the place, what
+      they cannot stand of it, the hearth), the bonds and their one line of a card. EVERY LINE READ BY THE CHAIR: THEY
+      STAND BUT ONE. The list is sent to the owner.
+    - (b) TWO WORDS OF THE CHAIR'S OWN NARROWED BY NAME after that reading (both reached the seat only after its
+      close). The caution of 03:18 UTC: a line that says the place is lawless, that nobody keeps order or that nobody
+      answers STANDS, being the stored condition in a person's mouth; a line that says an authority is complicit, or
+      names who is to blame, does not: ONE line is re-worded and thirteen stand. The word of 03:35 UTC, that a line of
+      a bond naming no one is not written, holds ONLY WHERE THE OTHER HAS A CARD: two named pools more are written;
+      the unnamed pools and the late spouse's stand; NOTHING IS CUT.
+    - (c) PEOPLE VOICES 3 IS BRIEFED (`prompts/START-PEOPLE-VOICES-3.txt`), on the same lane: those two; one line of
+      PEOPLE VOICES 1's that prints an article twice, and its class scanned once with one guard arm; merge 20's three
+      anchors; the sameness table, turned, a measure only.
+    - (d) RUMORS 1: units 2 and 3 built; N-112 point 1 built (`99271569a7`). ITS CEILING'S STOP RULED (04:02 UTC): the
+      truth's fold keeps no border and no ground of its own and takes the size of the line that says where a rumor is
+      heard; built `5faa20ca80`; the two Rumors rows of the device ceilings show no rise by it and stand for the
+      owner's signing as they were. Unit 4, the whisper, pushed `8f7a798314`, the lane at
+      `5faa20ca8062dca25f5d17ef22abbe6965cd1c62` before it: the bar holds the top alone, red first with one plant; a
+      whisper stands on about one card in twelve. Its lines are the chair's to read at its close.
+  - 7. THE HOUSES' NAMES. NAMES BUILD 6: step 1 and its batch (b) pushed, the lane at
+    `df66bcce36bc02badb1702edf1ecd770865b61a6`. Three finds, none built yet: the print's card of a house reads the
+    door on the slice's display name (cured in its next batch, red first); two NAMED, NOT BUILT (rows that never
+    print; a service's own name handed to the door where nothing prints differently).
+  - 8. THE PLACES. Nine run: SERVER-VEIL 29, HOSTED 1, FIFTH JOIN 5, RUMORS 1, PLAIN REST 1, PLAIN DOSSIER 2, LOOK
+    FRAME 8, NAMES BUILD 6, ENGINE-CURE 21. JOIN CURES 5 takes the tenth once this entry stands. PEOPLE VOICES 3 takes
+    the next place that frees (RUMORS 1 is at its close). After them: the count of the cultures' peoples and the plain
+    surface's last seat, both to brief.
