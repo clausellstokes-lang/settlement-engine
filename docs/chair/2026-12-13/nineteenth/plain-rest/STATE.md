@@ -12,11 +12,11 @@ name. N-115 point 7 (b) briefs it; NO HELPERS: no agent is started inside this s
 | 1 | the base | DONE 05:51 UTC: `npm ci` exit 0; ratchet 167 / 167, strict exit 0, lint 0 errors and 40 warnings |
 | 2 | one merge of `lane/fifth-join-2026-12-13` at `728f4b5e7c1866c2048bc5ca046e8668b268dc40` | DONE `11a304a2780e` |
 | 3 | the hosted leftovers: (a) "not on record"; (b) the narrative's error; (c) the reset mail's line put back; (d) DEPLOY.md | DONE: (a) `8be903d86`; (b) to (d) `c3f6b1606` |
-| 4 | the recovery after a credit error | DONE (this commit) |
-| 5 | the pricing page's answer on a plan that ends | NEXT |
-| 6 | the four rows of N-112 point 3 (b) (iii) | to do |
-| 7 | the Compendium's operations | to do |
-| 8 | the close | to do |
+| 4 | the recovery after a credit error | DONE `088dff958` |
+| 5 | the pricing page's answer on a plan that ends | DONE (this commit): every clause read; one STOP ("or deleted"), its row held; nothing else to build |
+| 6 | the four rows of N-112 point 3 (b) (iii) | NOT BEGUN: at the line (RESUME PLAN) |
+| 7 | the Compendium's operations | NOT BEGUN: at the line (RESUME PLAN) |
+| 8 | the close | DONE AT THE LINE (this commit) |
 
 ## UNIT 2: ONE MERGE (`728f4b5e7c18`, FIFTH JOIN 5's close, merge 23)
 
@@ -98,6 +98,50 @@ name. N-115 point 7 (b) briefs it; NO HELPERS: no agent is started inside this s
   `728f4b5e7c18`, the join's own, named by no table: FOR THE JOIN'S CURES.
 - NO SENTENCE MOVED.
 
+## UNIT 5: THE PRICING PAGE'S ANSWER ON A PLAN THAT ENDS (every clause read against the code)
+
+The answer on the merged tree is already PLAIN BUILD 4's (joined at merge 19): "When a subscription ends, every save is
+frozen, and you can reactivate up to {freeSaves} of them. The rest can be exported or deleted for {retentionMonths}
+months and are then removed. A settlement whose PDF you bought is kept." Its pin (`sellingDoors`) 23 of 23 green. Read
+clause by clause (code paths named, no line cited):
+
+| clause | kept by | verdict |
+|---|---|---|
+| every save is frozen | the webhook calls `handle_premium_downgrade` at a subscription's end (migration 024's body): every active save to `inactive_plan` (a founder's plan does not end) | KEPT |
+| you can reactivate up to {freeSaves} of them | `reactivate_free_settlement` (023, not redefined): a free account refuses at 3 active; `FREE_SAVE_LIMIT` 3 | KEPT |
+| the rest can be exported | a frozen card keeps Export PDF (`SettlementCard.jsx`, the read-only extraction; behind the launch gate before launch, when no plan can end) | KEPT |
+| the rest can be ... deleted | NO PATH: a frozen card shows Reactivate and Export PDF alone; its Delete is in the active branch only and is disabled when not active; the select checkbox and the row's select click refuse a save that is not active, so the bulk delete never takes one | NOT KEPT: THE STOP, its row held alone (N-107 point 5 (d)), sent to the chair |
+| for {retentionMonths} months and are then removed | 3 months at the downgrade; `RETENTION_MONTHS` 3; the daily `purge-expired-plan-assets` job deletes on expiry | KEPT |
+| a settlement whose PDF you bought is kept | the purge spares a save with an active dossier entitlement (migration 165); a refunded one does not spare | KEPT |
+
+NOTHING BUILT: the rest of the answer already reads true. The two ways for the one clause, for the chair: the words
+lose "or deleted" ("The rest can be exported for {retentionMonths} months and are then removed."), or the code gives a
+frozen save its Delete. Not chosen by the seat.
+
+## AT THE LINE (the close, 06:25 UTC; units 6 and 7 not begun)
+
+- OLD-NEW.md holds this seat's rows under its own head (units 3 and 4).
+- STORED PICTURES THAT RED: none known; no picture run was made, none taken.
+- NOT BUILT, with why: unit 6 and unit 7, the line (300,000 by the seat's own estimate) before they could be begun; the
+  seven sentences on what a share shows (the chair's word did not reach this seat); unit 5's one clause (the STOP).
+- FOR THE JOIN'S CURES, named by no table, each red the same alone at `728f4b5e7c18`: `implementationPackets` (cured on
+  this lane by the chair's signed row, unit 2); `copy/firstDossierNoTeachingCard` 1 (its anchor "Overview").
+
+### FOR THE JOINER, BY FILE (every file outside docs changed since unit 2's merge `11a304a2780e`)
+
+| file | this lane's hunk |
+|---|---|
+| `supabase/functions/ai-analyst/analystCore.ts` | the constant and two prompt lines: "not on record" |
+| `supabase/functions/interview/interviewCore.ts` | the constant "Nothing on record answers this." and one prompt line |
+| `src/domain/briefs/citations.js` | the constant "not on record" |
+| `src/components/AiAnalystPanel.jsx`, `src/lib/aiAnalyst.js`, `src/components/InterviewPanel.jsx` | the labels "not on record" |
+| `supabase/functions/generate-narrative/index.ts`, its `index.test.ts` | the error and its four matchers |
+| `supabase/functions/auth-recovery/index.ts` | the reset mail's line put back |
+| `src/components/OutputContainer.jsx` | the credit recovery opens the purchase dialog; the pricing-moment import and selector out |
+| `tests/copy/notOnRecordOneSentence.test.js`, `tests/components/creditsRecoveryOpensNoFreeNarrative.test.jsx` | new |
+| `tests/components/aiAnalystPanelMusings.test.jsx`, `tests/copy/wordsBuildC.pins.test.js` | re-aimed (SIGNED BY THE SEAT) |
+| `scripts/mutation-coverage-manifest.json` | one row, the new test of unit 3 |
+
 ## SIGNED BY THE CHAIR (its message of 06:06 UTC), PLAIN REST 2
 
 | file | old | new | rule |
@@ -114,14 +158,25 @@ name. N-115 point 7 (b) briefs it; NO HELPERS: no agent is started inside this s
 | `scripts/mutation-coverage-manifest.json` | (none) | one row for `tests/copy/notOnRecordOneSentence.test.js`, kind rationale | the unit's new test file |
 | `e2e/support/pageProof.js` | two sides: 'SettlementForge was updated. Save anything you want to keep' / 'SettlementForge has been updated' | `/SettlementForge (was\|has been) updated/` | the merge: both lines stand in the merged source |
 
-## RESUME PLAN (PLAIN REST 2; kept current)
+## RESUME PLAN (PLAIN REST 2; kept current; for a successor on another account, from this file alone)
 
-1. A full clone; `npm ci`; read COMMON, the start file, the chair's entries from N-115 on that name this seat or lane,
-   and this file. The lane's tip is the base: the gates' figures above stand for it (COMMON point 16 (d)).
-2. Build the units marked NEXT and to do, in order, each pushed alone, by the start file. Units 2 to 4 are not made again.
-3. Deno for the functions' tests: `npm install deno@2.5.6` in a scratch folder outside the repository; from
+1. A full clone; `npm ci`; read COMMON (`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the record,
+   `lane/chair-2026-11-08`), `prompts/START-PLAIN-REST-2.txt` there, the chair's entries from N-115 on that name this
+   seat or lane, and this file. This lane's tip is the base: the gates' figures above stand for it (COMMON point 16
+   (d)). Units 1 to 5 and the merge are not made again.
+2. THE CHAIR'S WORD OWED: unit 5's one clause ("or deleted"): words or code, as the chair rules; then built.
+3. UNIT 6, NOT BEGUN: the four rows of N-112 point 3 (b) (iii), particulars in `docs/chair/2026-12-13/nineteenth/
+   plain-build/STATE.md` (its last seat's parts): the old verb on the free card and in the comparison's head; "flat" on
+   the Surveyor's card beside the menu's "set" (the menu's word); two sentences of `SingleDossierSuccessPage.jsx` (the
+   page after a payment). By N-106 point 4 (d) the one name is "the simulator", a settlement "simulated".
+4. UNIT 7, NOT BEGUN: the Compendium's operations (152 descriptions by PLAIN REST 1's count, the label "Generate a
+   settlement", ten one-word words). Find where each prints first; an operator's or a developer's is counted, not
+   built; the rule of N-106 point 4 (a); one sitting, old beside new, the rule said once with ten examples. Note the
+   label's line has a row in `tests/lint/presumedThings.widened.register.json` (PLAIN REST 1's unit 5): moving it
+   re-keys that row (a row re-keyed, not added).
+5. Then the close as the start file's unit 8. The seven sentences on what a share shows stay the chair's.
+6. Deno for the functions' tests: `npm install deno@2.5.6` in a scratch folder outside the repository; from
    `supabase/functions`, `deno test --allow-env --allow-net --no-check --frozen <files>`.
-
 
 ---
 
