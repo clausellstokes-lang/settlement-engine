@@ -175,3 +175,26 @@ paragraph "... is powered by AI, and it waits under a single button. When you wa
 ... into one voice that says only what the engine already holds." now "... is powered by AI. When you want table-ready
 prose, Polish with AI gathers ... into one voice that says only what the simulator already holds."; its Narrative AI
 Prompt paragraph gone.
+
+## PLAIN LAST 2, UNIT C: THE GUIDE, SECTION 2, POWER USER
+
+| where | old | new |
+|---|---|---|
+| the Guide's index, Power user's line | Sliders, stress conditions, neighbour links, and the campaign library. | Priorities, stresses, neighbour links, campaigns and names. |
+| the first heading | Sliders, stresses and institutions | Priorities, stresses and institutions |
+| the sliders | The five sliders compete for institutional probability. Raising Economy doesn't suppress Military, it makes economic institutions more likely. ... Think of sliders as describing what the settlement cares about. | The five sliders compete for institutional probability: under Priorities in Advanced, Economy, Military, Magic, Religion and Criminal say what the settlement cares about. Raising Economy doesn't suppress Military; it makes economic institutions more likely. (the heresy and shadow-governance lines unchanged) |
+| the archetype | An archetype sets the five sliders for you. Random rolls them fresh for each settlement; Custom leaves them to you. | Under Character, an Archetype sets the five Priorities. Random rolls them fresh for each settlement; Custom leaves them to you. |
+| the threat | Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure. | (gone: the Regional Threat's own help says it) |
+| the resources | With Random on, the nearby resources are picked ... | With Random on under Nearby Resources, the resources are picked ... |
+| steps | 1 In Advanced mode's Institutions step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size. A hermit kingdom excludes all trade infrastructure. 2 Apply Stress Conditions (Famine, Plague, Siege, Political Fracture, etc.) to shift the entire output. Stresses are not cosmetic. They modify institution probabilities, NPC goals, power tensions, and safety profiles. 3 Multiple stresses compound. Famine with Political Fracture means food distribution contested by powers. The Overview's crisis card carries each active stress. | 1 In Advanced's Institutions step, force or forbid an institution. 2 Under Settlement Stress, choose one or more stresses. Each changes institution probabilities, NPC goals, power tensions and safety, and several compound. |
+| Linking, the lead | Forge settlements that know about each other. The relationship type modifies the economic engine, power weights, and institution probabilities. All linking is done from the Library tab. | (gone: linking does not change economy, powers or institutions) |
+| Linking, step 1 | Open a saved settlement in the Library tab. In the detail view, click Link a Neighbouring Settlement and choose another saved settlement. | Open a saved settlement in the Library and press Link a Neighbouring Settlement, then choose another saved settlement. |
+| Linking, step 3 | To bias a new settlement against an existing neighbour: in the Library tab, click Set as Neighbour on a saved settlement. The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before the settlement is forged. | (gone: no such control) |
+| Linking, step 4 (now 3) | Open either settlement's Relationships tab to see the inter-settlement picture: relationship, NPC contacts, and active engagements. | Open either settlement's Relationships tab for the relationship, its NPC contacts and its active engagements. |
+| Linking, step 5 | With Cartographer, use Edit Names in the Library tab to rename any NPC or power. Changes cascade to all linked partner records automatically. | (moved, said once, below) |
+| the third heading | Managing Saved Settlements & Campaigns | Campaigns and names |
+| its lead | The Library tab is your campaign library. Your saves live here; campaigns, linking, and map placement come with Cartographer. (Under development) | (gone) |
+| its steps | 1 Save after generating ... 2 Campaigns (Cartographer). Group settlements into named campaign folders directly inside the Library tab. Use the arrow button on any saved settlement to move it between campaigns. Export a campaign to PDF for a complete campaign dossier. 3 Export PDF from the detail view header ... 4 Narrative AI Prompt and Map AI Prompt exports are also available in the detail view. ... 5 Edit Names (Cartographer) ... 6 World Map. ... (Under development) | 1 With Cartographer, create a campaign in the Library and move saved settlements into it. A campaign exports as one PDF from its folder. 2 With Cartographer, rename any NPC or power under Edit Names on a saved settlement. The change reaches every linked neighbour's records. (the World Map's step: not drawn while the Realm is shut; it returns with the door, its words as they were) |
+
+THE TIP ON A RIVAL, A PATRON AND A COLD WAR is unchanged: held for the chair's word (it describes effects a link does
+not make).

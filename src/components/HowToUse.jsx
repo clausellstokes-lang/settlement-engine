@@ -108,7 +108,7 @@ function GuideSection({ unit, heading, children }) {
 // ABOUT_GUIDE_VIEW) in BOTH directions, which is why the table is exported at all.
 export const SECTION_BLURBS = Object.freeze({
   quick: 'A first settlement, step by step, and the idea underneath it.',
-  power: 'Sliders, stress conditions, neighbour links, and the campaign library.',
+  power: 'Priorities, stresses, neighbour links, campaigns and names.',
   living: 'The premium layer: how a whole region keeps moving between sessions.',
   ref: 'Navigation, the detail tabs, the workflow, and deep links to the Compendium.',
   faq: 'Credits, billing, gallery privacy, and how the simulator relates to AI.',
@@ -255,25 +255,27 @@ function QuickStart() {
 }
 
 function PowerUser() {
+  // PLAIN LAST 2, unit C, section 2 (2026-12-14): one task a heading, one act a step, each control by its printed label.
+  // Gone: the neighbour-bias step (no control writes it since R-5b), the AI-prompt exports (the first screens' row 24),
+  // the machinery's names (row 30), what Quick start already says, and the World Map's step while the Realm is shut.
   return (
     <>
       <div className="guide-group">
-        <SubHead>Sliders, stresses and institutions</SubHead>
+        <SubHead>Priorities, stresses and institutions</SubHead>
         <p>
-          The five sliders compete for institutional probability. Raising Economy doesn't suppress Military,
-          it makes economic institutions more likely. High Religion with low Magic triggers heresy suppression.
-          High Criminal with low Military enables shadow governance. Think of sliders as describing what the
-          settlement <em>cares about</em>.
+          The five sliders compete for institutional probability: under <strong>Priorities</strong> in Advanced, Economy,
+          Military, Magic, Religion and Criminal say what the settlement <em>cares about</em>. Raising Economy doesn&rsquo;t
+          suppress Military; it makes economic institutions more likely.
+          High Religion with low Magic triggers heresy suppression.
+          High Criminal with low Military enables shadow governance.
         </p>
         <p>
-          An archetype sets the five sliders for you. Random rolls them fresh for each settlement; Custom leaves them to you.
+          Under <strong>Character</strong>, an <strong>Archetype</strong> sets the five Priorities. <strong>Random</strong> rolls
+          them fresh for each settlement; <strong>Custom</strong> leaves them to you.
         </p>
         <p>
-          Heartland is quiet. Frontier sees raids and patrols. Embattled means active war or monster pressure.
-        </p>
-        <p>
-          With Random on, the nearby resources are picked to suit the route and terrain, and some may begin depleted.
-          Turn Random off to set each one yourself.
+          With <strong>Random</strong> on under <strong>Nearby Resources</strong>, the resources are picked to suit the route and
+          terrain, and some may begin depleted. Turn Random off to set each one yourself.
         </p>
         <p>
           An isolated town or larger is supported first by local food, its hinterland, reserves, seasonal access and
@@ -281,9 +283,8 @@ function PowerUser() {
           as a last resort.
         </p>
         <ol className="guide-steps">
-        <Step n={1}>In Advanced mode's <strong>Institutions</strong> step, force or exclude specific institutions. A temple-city forces a Cathedral regardless of size. A hermit kingdom excludes all trade infrastructure.</Step>
-        <Step n={2}>Apply <strong>Stress Conditions</strong> (Famine, Plague, Siege, Political Fracture, etc.) to shift the entire output. Stresses are not cosmetic. They modify institution probabilities, NPC goals, power tensions, and safety profiles.</Step>
-        <Step n={3}>Multiple stresses <strong>compound</strong>. Famine with Political Fracture means food distribution contested by powers. The Overview's crisis card carries each active stress.</Step>
+        <Step n={1}>In Advanced&rsquo;s <strong>Institutions</strong> step, force or forbid an institution.</Step>
+        <Step n={2}>Under <strong>Settlement Stress</strong>, choose one or more stresses. Each changes institution probabilities, NPC goals, power tensions and safety, and several compound.</Step>
         </ol>
         <Tip>Forces and exclusions persist through regeneration.</Tip>
         <Tip>A forced institution is placed unless the world's rules refuse it, and one forced below its usual size keeps its own description. The settlement's other text may not mention it, and two institutions that normally exclude each other both stay.</Tip>
@@ -291,33 +292,21 @@ function PowerUser() {
 
       <div className="guide-group">
         <SubHead>Linking settlements as neighbours</SubHead>
-        <p>
-          Forge settlements that know about each other. The relationship type modifies the economic engine,
-          power weights, and institution probabilities. All linking is done from the <strong>{LIBRARY}</strong> tab.
-        </p>
         <ol className="guide-steps">
-        <Step n={1}>Open a saved settlement in the <strong>{LIBRARY} tab</strong>. In the detail view, click <strong>Link a Neighbouring Settlement</strong> and choose another saved settlement.</Step>
-        <Step n={2}>Pick a relationship type: Trade Partner, Allied, Patron, Client, Rival, Cold War, or Hostile. The relationship is bidirectional and both settlements update immediately.</Step>
-        <Step n={3}>To bias a <em>new</em> settlement against an existing neighbour: in the {LIBRARY} tab, click <strong>Set as Neighbour</strong> on a saved settlement. The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before the settlement is forged.</Step>
-        <Step n={4}>Open either settlement's <strong>Relationships</strong> tab to see the inter-settlement picture: relationship, NPC contacts, and active engagements.</Step>
-        <Step n={5}>With Cartographer, use <strong>Edit Names</strong> in the {LIBRARY} tab to rename any NPC or power. Changes cascade to all linked partner records automatically.</Step>
+        <Step n={1}>Open a saved settlement in the {LIBRARY} and press <strong>Link a Neighbouring Settlement</strong>, then choose another saved settlement.</Step>
+        <Step n={2}>Choose a relationship type: Trade Partner, Allied, Patron, Client, Rival, Cold War, or Hostile. The relationship is bidirectional and both settlements update immediately.</Step>
+        <Step n={3}>Open either settlement&rsquo;s <strong>Relationships</strong> tab for the relationship, its NPC contacts and its active engagements.</Step>
         </ol>
         <Tip>A Rival crowds into the same export markets, hardens the military posture, and seeds embedded agents and saboteur powers. A Patron creates dependency chains in the client's economy. A Cold War seeds clandestine intelligence powers (deep-cover operatives, commercial fronts) on both sides.</Tip>
       </div>
 
       <div className="guide-group">
-        <SubHead>Managing Saved Settlements &amp; Campaigns</SubHead>
-        <p>
-          The {LIBRARY} tab is your campaign library. Your saves live here; campaigns, linking, and map placement come with Cartographer.
-          <UnderDevelopmentMark doors={DOOR.REALM} />
-        </p>
+        <SubHead>Campaigns and names</SubHead>
         <ol className="guide-steps">
-        <Step n={1}><strong>Save</strong> after generating to store a settlement in your library.</Step>
-        <Step n={2}><strong>Campaigns</strong> (Cartographer). Group settlements into named campaign folders directly inside the {LIBRARY} tab. Use the arrow button on any saved settlement to move it between campaigns. Export a campaign to PDF for a complete campaign dossier.</Step>
-        <Step n={3}><strong>Export PDF</strong> from the detail view header for a print-ready settlement brief, or export a full campaign PDF from the campaign folder.</Step>
-        <Step n={4}><strong>Narrative AI Prompt</strong> and <strong>Map AI Prompt</strong> exports are also available in the detail view. Use these to feed your settlement into an AI assistant for session fiction or map generation.</Step>
-        <Step n={5}><strong>Edit Names</strong> (Cartographer) lets you rename any NPC or power. Changes propagate to all linked neighbour records automatically.</Step>
-        <Step n={6}><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.<UnderDevelopmentMark doors={DOOR.REALM} /></Step>
+        <Step n={1}>With Cartographer, create a campaign in the {LIBRARY} and move saved settlements into it. A campaign exports as one PDF from its folder.</Step>
+        <Step n={2}>With Cartographer, rename any NPC or power under <strong>Edit Names</strong> on a saved settlement. The change reaches every linked neighbour&rsquo;s records.</Step>
+        {/* The World Map's step runs through the Realm (lib/underDevelopment.js): it returns with that door, its words as they were. */}
+        {!doorClosed(DOOR.REALM) && <Step n={3}><strong>World Map</strong>. Drag any saved settlement onto the embedded fantasy map to place it geographically. Click a placed burg to see its linked settlement data. Toggle relationships and supply-chain overlays from the map toolbar.</Step>}
         </ol>
       </div>
     </>

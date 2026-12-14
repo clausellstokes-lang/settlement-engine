@@ -12,7 +12,7 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
 | 1 | THE BASE | DONE 10:44 UTC: `npm ci` 0; the three push gates 0 (types 167 of 167, strict 1113 of 1113, lint 0 errors 40 warnings, the base's) |
 | A | THE HELPS OF THE PAGE THAT MAKES A SETTLEMENT (the first screens' rows 3, 4, 11) | BUILT, pushed `fe73909eb8` |
 | B | THE WORDS THE FIRST SCREENS' READER FOUND (rows 6, 7, 10, 13; and rows 18 to 21 by the seating message) | BUILT, pushed `a2dd0893a5`, but ROW 21, A STOP ON THAT ROW ALONE (sent 11:05 UTC) |
-| C | THE GUIDE'S OWN REWRITE, by sections, with the first screens' rows 24 and 30 (the chair's message of 10:58 UTC; N-136 2 (b), (h)) | SECTION 1, QUICK START: BUILT (this push). Sections 2 to 5 OWED |
+| C | THE GUIDE'S OWN REWRITE, by sections, with the first screens' rows 24 and 30 (the chair's message of 10:58 UTC; N-136 2 (b), (h)) | SECTION 1, QUICK START: BUILT, pushed `b9d80ce2c8`. SECTION 2, POWER USER: BUILT (this push) but ONE TIP, A STOP ON ITS ROW ALONE. Sections 3 to 5 OWED |
 
 ### UNIT A: THE HELPS (words; red first released, N-96 (c); the baseline's one taking signed by the chair, N-135 2 (e))
 
@@ -108,6 +108,41 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
   Lint 0 errors on the two files (the import of `serif_`, unused once its title line left, taken out). No import under
   `src` added.
 
+### UNIT C, SECTION 2: POWER USER (words, and one step behind a door: red first, one plant)
+
+- LABELS READ IN THE CODE: "Priorities" and its five (`generate/PrioritySliders.jsx`), "Character" / "Archetype" / the
+  chips "Random" and "Custom" (`generate/CharacterPresetCard.jsx`), "Nearby Resources" and its "Random" chip,
+  "Settlement Stress" (`ConfigurationPanel.jsx`), the Advanced step "Institutions", "Link a Neighbouring Settlement"
+  (`SettlementDetail.jsx`), the relationship types (`store/neighbourSlice.js`), "Edit Names"
+  (`settlementDetail/SettlementDetailEditNames.jsx`), the dossier's "Relationships" tab.
+- CUT, A CONTROL THE APP DOES NOT HOLD (the chair's rule for row 24, every sentence that names a control): the step
+  "click Set as Neighbour ... the Create tab opens with that neighbour active, and the engine adjusts ..." (no control
+  writes the neighbour seam: `store/neighbourSlice.js` says its fields are writer-less since R-5b); the step on the
+  "Narrative AI Prompt and Map AI Prompt exports" (row 24).
+- CUT, A PROMISE THE CODE DOES NOT KEEP, with row 30 ("go with its sentence"): the linking intro "The relationship type
+  modifies the economic engine, power weights, and institution probabilities." Linking two saved settlements
+  (`SettlementsPanel.jsx` handleLink) writes each side's neighbour network, NPC contacts and conflicts; it does not touch
+  economy, power weights or institution odds. Two register rows left; CEILING 25 to 23, CEILING_LINES 26 to 24.
+- A STOP ON ONE ROW, NOT CHANGED: the Tip "A Rival crowds into the same export markets, hardens the military posture, and
+  seeds embedded agents and saboteur powers. A Patron creates dependency chains ... A Cold War seeds clandestine
+  intelligence powers ...". `handbookClaimsParity` holds it to the generator's neighbour seam, which no control reaches
+  (above); after a link the effects it names are not made. Sent to the chair; it stands as it was until the word.
+- WHILE A DOOR IS SHUT THE GUIDE HOLDS NO STEP THROUGH IT (5 (e)): the World Map's step is drawn only while the Realm's
+  door is open (`doorClosed(DOOR.REALM)`, the doors' one record), its words as they were; the Library's sentence that
+  named "map placement" is gone with the group's rewrite. `doorsGuideHowToUse` re-aimed (SIGNED): with the doors shut
+  the step and "map placement" are absent (anchored on "Edit Names"), marks 8 to 6 and, custom content opened alone, 7
+  to 5; opened, the step's words print. PLANT: the gate taken out (`true &&`): the shut case RED; put back, sha256 equal.
+- CUT AS (b) RULES: the threat's three words (the Regional Threat's help says them, unit A); "Save after generating"
+  and "Export PDF from the detail view header" (Quick start says them); the second "Edit Names" step (said once now);
+  "The Overview's crisis card carries each active stress" and "the arrow button" (parts of the screen); two examples
+  (temple-city, hermit kingdom).
+- KEPT, pinned and true: "The five sliders compete for institutional probability", the heresy and shadow-governance
+  lines (each on one source line for `handbookClaimsParity`), the forced institution's Tip word for word
+  (`forcedHouseHelp`), the isolated town's food, "Forces and exclusions persist through regeneration.". NOT RE-READ
+  in the code, kept as the old Guide said them: Edit Names is Cartographer's and reaches a linked neighbour's records.
+- HOLDERS BY NAME (17 files: every test reading the Guide, the guard): green but the base's three by name and body
+  (`deepCraftKillList` 2, `presumptionClasses.walker` 1). Lint 0 on the changed files.
+
 ### SIGNED BY THE SEAT (N-96), PLAIN LAST 2
 
 | file | old | new | cause |
@@ -120,6 +155,9 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
 | (a reading, N-96 (b)) | row 20 "Access and law, or a truer plain label" | "Standing" | the heading stands over six rows, three of which are not access or law |
 | (a reading, N-96 (b)) | row 18 "show the line only where it is true" | shown on a saved draft only | the panel reads the save, not the account |
 | `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js` | the Guide's and the voiced essay's three rows; CEILING 28, CEILING_LINES 29 | (rows out); 25, 26 | unit C section 1: the lines rewritten |
+| `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js` | the Power user's two rows; 25, 26 | (rows out); 23, 24 | unit C section 2: the lines cut |
+| `tests/components/doorsGuideHowToUse.test.jsx` | marks after "map placement come with Cartographer." and the World Map step; counts 8 and 7 | both absent while shut (anchored); 6 and 5; the step prints when opened | unit C section 2: 5 (e), no step through a shut door |
+| `tests/components/aboutCurrent.test.jsx` | liveness anchor `{LIBRARY}</strong> tab` | `<strong>Edit Names</strong>` | unit C section 2: the bold Library form left; the exclusion unchanged |
 
 ### FOR THE JOINER, PLAIN LAST 2
 
@@ -136,6 +174,7 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
 | `src/components/new/tabs/MagicTab.jsx` | row 20 (unit B) |
 | `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js`, `tests/components/landingNarrateRefusal.test.jsx` | unit B |
 | `src/components/HowToUse.jsx`, `src/components/howto/HandbookVoiced.jsx`, `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js` | unit C, section 1 |
+| `src/components/HowToUse.jsx`, `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js`, `tests/components/doorsGuideHowToUse.test.jsx`, `tests/components/aboutCurrent.test.jsx` | unit C, section 2 |
 
 STORED PICTURES THAT MAY RED (none run, none taken): any picture of the page that makes a settlement with a "?" opened
 (unit A); of the pricing page, the at-cap panel, the landing's Narrate refusal or Realm, the create page's note, the
@@ -155,8 +194,8 @@ three slots (its file says nothing edits it by hand; `--write` at the join).
    `LookNotes.jsx` if it holds a copy).
 4. UNIT C, the Guide by sections (PLAIN LAST 1's start file, unit 5 (a) to (f)), with the chair's rows 24 (no control the
    app does not hold; list each cut) and 30 (the machinery's names take "the simulator" or go). SECTION 1 (Quick start)
-   IS BUILT. OWED, in order: SECTION 2, Power user (register rows: "the economic engine" and "the engine adjusts"; row
-   24's "Narrative AI Prompt and Map AI Prompt" step); SECTION 3, The living world (`howto/LivingWorldTab.jsx`; the nav's
+   AND SECTION 2 (Power user) ARE BUILT; section 2's Tip on what a Rival, a Patron and a Cold War do WAITS ON THE CHAIR'S
+   WORD (a promise the code does not keep after a link; `handbookClaimsParity` pins it). OWED, in order: SECTION 3, The living world (`howto/LivingWorldTab.jsx`; the nav's
    line "The premium layer"); SECTION 4, Reference (register row "Every catalog the engine uses"; the share entry's
    sentences NOT TOUCHED); SECTION 5, FAQ (the account FAQ's keys, shared with the Account page). Each Guide line the
    register holds leaves as it is rewritten, the ceilings falling by the same. NOT YOURS (the chair, 10:58 UTC): the

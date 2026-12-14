@@ -30,9 +30,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const REGISTER = JSON.parse(readFileSync(join(ROOT, 'tests/lint/appVoice.register.json'), 'utf8'));
 
 /** THE CEILING: the register's first rows, as the chair signs them. It only falls. */
-const CEILING = 25;
+const CEILING = 23;
 /** The lines those rows hold (one row, the pricing page's subtitle, is met twice). It only falls. */
-const CEILING_LINES = 26;
+const CEILING_LINES = 24;
 
 /**
  * THE RULES. Each names, beside it, the rows of the plain lanes' OLD-NEW lists it is drawn from, by their count, and

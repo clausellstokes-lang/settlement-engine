@@ -11,20 +11,6 @@
     {
       "rule": "machinery",
       "file": "src/components/HowToUse.jsx",
-      "text": "Forge settlements that know about each other. The relationship type modifies the economic engine, power weights, and institution probabilities. All linking is done from the",
-      "count": 1,
-      "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
-    },
-    {
-      "rule": "machinery",
-      "file": "src/components/HowToUse.jsx",
-      "text": "on a saved settlement. The Create tab opens with that neighbour active, and the engine adjusts its economy and power weights before the settlement is forged.",
-      "count": 1,
-      "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
-    },
-    {
-      "rule": "machinery",
-      "file": "src/components/HowToUse.jsx",
       "text": "Every catalog the engine uses is in the",
       "count": 1,
       "keeps": "OWED: the Guide's own rewrite (PLAIN LAST 1 unit 5, not built at its line; start file unit 6 (f))"
