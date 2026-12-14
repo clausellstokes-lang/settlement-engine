@@ -1724,8 +1724,8 @@ recalls, a list of exclusion only (no name enters a pool by it).
 |---|---|---|---|
 | `personRenameAiCopyBar` | the bracketed people | 178 (was 190) | BUILT: RE-PINNED, SIGNED BY THE CHAIR IN ADVANCE (N-132 point 2 (a)); the floor after the lost card stays more than 150 and holds; the goals figure (113 at this tip, pinned 163) not retaken, the base's own |
 | `personRenameAiCopyServerBar` | (1) the bracketed people; (4) the put-back; the references at narration | 178 (190); 177 (189); 43 (49) | BUILT: the two counts as above; the references read with them as NAME FORMS BUILD 9 read N-132 point 2 (a), NAMED FOR THE CHAIR'S VETO. The file 7 of 8 |
-| `personRenameAiCopyServerBar` | the addendum, V dp-city-5 ("Messalina Ravilla (the grove elder)") | no bracket in the born town: the row draws no whole name twice | HELD, TO THE CHAIR AT THE CLOSE: the pointer, the record as saved before the row, as N-137 point 3 ruled C dp-metropolis-98 |
-| `personRenameGuard` | CUT-3, the grove elder, no namesake (the same V dp-city-5 card) | the same | HELD, the same, with the addendum above |
+| `personRenameAiCopyServerBar` | the addendum, V dp-city-5 ("Messalina Ravilla (the grove elder)") | no bracket in the born town: the row draws no whole name twice | BUILT AS THE CHAIR RULED (12:17 UTC): neither file holds a re-pick rule or a saved fixture, so the cheaper form, THE RECORD AS SAVED BEFORE THE ROW, as N-137 point 3 ruled (`savedBeforeLatinCity5`: the four cards' names and the grove elder's two ties' lines as the birth at `a62be841` held them, the same ids; N-96 (b)); the assertions unchanged letter for letter; the file 8 of 8 |
+| `personRenameGuard` | CUT-3's "NOT refused" case, the grove elder (the same V dp-city-5 card) | the same | BUILT, the same fixture in this file; 7 of 7 |
 | `tailCrisisBatch3` | KEEP r2r-thorp-1 | the same line, its holder "Julius Varus the Younger" (was Lepidus Brutus) | BUILT: A NAME PIN, signed by the seat (N-96 (a)); green |
 | `tonightConcreteFirst` | soak1k-78 | the same seat, still 'want' with nothing, named "Felix son of Onesimus" (was Geta Aquila) | BUILT: A NAME PIN (N-96 (a)); green |
 | `holderTitleForms` | KEEP r2r-hamlet-11, the alewife | `npc_alehouse`, female, "the alewife" both, named "Prima" (was Valeria Cicero) | BUILT: A NAME PIN (N-96 (a)); green; the file's MOVE case is red at the base too |
@@ -1765,8 +1765,8 @@ so no bracket stands in the born town; the seat's pointer is the precedent of N-
 (the birth at `a62be841`). (2) CN2, the one sentence: a woman bearing the family name alone is one word, so her later mention is
 her whole name again ("Vipsania ... among Vipsania's assets"); the seat's pointer: the sentence stands (N-115 point 10 (c)) and
 the case's bound is the chair's, or the one name's later mention takes the pronoun in the line's builder (not this lane's file).
-AT THIS TIP, the 46 holder files by name: the 22 reds of the base, and of the 8 the row moved, 4 remain red (these two questions:
-3 cases in 2 files and CN2).
+AFTER THE CHAIR'S RULINGS (both built, `ca238c481` and the commit after it): OF THE 8 THE ROW MOVED, NONE REMAINS RED; the 22 reds of
+the base stand as the base's own.
 
 ## RESUME PLAN (NAME FORMS BUILD 10's, current: a successor starts here alone)
 
@@ -1777,7 +1777,7 @@ repository and, for births, a probe through a scratch vitest config, as NAME FOR
 cards' ids and names, written to a file). THE EDGE GUARD (N-120 point 2 (b)) before a push that changes an import under `src`: 2
 of 3 red at this tip, the same output as at `a62be841`; add no edge.
 1. THE LATIN-INSPIRED ROW IS BUILT AND PUSHED (units 1 and 2 and the moved reds' counts and pins, above).
-2. THE TWO HELD QUESTIONS (THE CLOSE above), AS THE CHAIR RULES THEM: (1) dp-city-5 in `personRenameAiCopyServerBar` (the
+2. BUILT (the chair's message of 12:17 UTC): THE TWO HELD QUESTIONS, as below, both pushed. Kept for the record: (1) dp-city-5 in `personRenameAiCopyServerBar` (the
    addendum) and `personRenameGuard` (CUT-3's "NOT refused" case, the grove elder); if the ruling is the record as saved before
    the row, build a `savedBefore...` of that town at `a62be841` as `savedBeforeNorseM98` is built, the assertions unchanged
    letter for letter. (2) CN2 in `namesInSentences.walker`.
