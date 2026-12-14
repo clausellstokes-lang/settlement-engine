@@ -3025,3 +3025,56 @@ uses, red first, no print file touched. NOT BUILT HERE: this seat is at its line
    golden of births (it should move none). A stored figure of an event's own test that moves is the successor's to move and to
    list under SIGNED BY THE SEAT, old beside new. No print file is touched (other lanes write those tabs). The page this
    cures above all: the Summary's bar, legend and copy text, which print "N%" against the sum.
+
+# ENGINE-CURE 21
+
+## ENGINE-CURE 21: seat started (2026-12-14, seated after 03:41 UTC)
+Seated by the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB) for N-110 point 7 and N-112 point 4 (b): ONE UNIT, AFTER A
+CHANGE OF RULING POWER THE POWERS' STORED SHARES TOTAL A HUNDRED. The lane read by name at
+`efc5503d96ca59ad6bda3b518873f3f5e7d88d61`, equal to HEAD; unshallowed; `npm ci` exit 0; the start file's sha256 matched
+(`06b0e74c...bf0`); the three push gates at the base 0, 0, 0. The start file and ENGINE-CURE 20's resume plan for the third unit
+agree; the start file adds the first paint measured both ways (not yet run: see the STOP).
+
+## ENGINE-CURE 21: THE MEASURE FIRST (CONFIRMED, executed here)
+- STOP (1), a reader that depends on the total as the event leaves it: NONE. The readers that sum the stored shares divide by
+  the sum (`pdf/lib/viewModel.js`, `worldPulse/settlementPolitics.js`, `factionPowerShare.js`, `SummaryTab.jsx`'s note) or
+  expect a hundred (`generators/generationReceiptJudgments.js`); `powerStateProse.js :: governingSharePoolKey` compares the
+  seat with the rest, a ratio.
+- The 26 walks at the base (`tools/rulingEvent.measure.mjs`): the totals ENGINE-CURE 20 measured, to the digit: 106 after a
+  coup and after an election that keeps the form; 139 (town), 134 (city), 133 (metropolis) after an election that reshapes it.
+- First paint at the base, built here (`npm run build`, `VERIFY_DIST=1 tests/build/vendorPdfLazy.test.js`): 1,226,858 raw,
+  392,723 gzip, 329,094 Brotli (ENGINE-CURE 20 measured 1,226,847 raw in its container; this seat's figures are read against
+  its own build).
+
+## ENGINE-CURE 21: THE UNIT, BUILT IN THE TREE AND HELD (A STOP), NOT PUSHED AS CODE
+THE CURE (`src/domain/rulingPower.js :: transferRulingPower`): before the words are set again, the roster the transfer writes is
+taken to a hundred by `display/printedFigures.js :: sharesOfPrinted(transferred, 'power')` (imported: option A of the first
+paint's two); a roster the rule cannot read is left as written; a row whose share holds is not copied. THE ARM
+(`tests/domain/events/rulingPowerWordFollowsShare.test.js`): a new case (the total a hundred; the order; no row added or dropped
+beyond the event's own; no share nought that was not) and the case "the event's own figures stand" re-aimed by its own predicate
+(each row's share is the largest-remainder share of the figure the transfer writes). Both held as
+`ENGINE-CURE-21-unit.patch` beside this file.
+| Case | Base `efc5503d9` | Cure (option A) |
+|---|---|---|
+| the total a hundred, the order, the rows, no nought (new) | RED (26: every walk's total) | RED (18 rows: ties, below) |
+| the event's own figures, taken to a hundred (re-aimed) | RED (149 rows) | green |
+| the clergy's two lines by their settler's predicate (ENGINE-CURE 20's) | green | RED (6 walks) |
+| every other case of the file | green | green |
+
+THE STOP (sent to the chair): TAKING THE SHARES TO A HUNDRED LOWERS WORDS, 37 OF THEM over the 26 walks (every row but the
+winner shrinks: Significant to Minor, Strong to Significant, Minor to Suppressed). ENGINE-CURE 20 read only the clergy's settler
+after the transfer BECAUSE "this transfer only raises a word"; that premise no longer holds. Measured on the cure: K1, K2, K4,
+K5, law1c, law1d all 0; K6 fires 6 times, the city's Religious Authorities (18 Significant to 17 Minor, or 14 after the
+election that reshapes the form) keep "The faith holds no office in the hall, but its moral authority is real and its word
+carries political weight here." beside Minor, below the seat: the settler turns the margins line to the weight line, never back.
+THE ORDER, a reading for the chair: whole shares summing to a hundred merge near figures (19 and 18 of 134 both 14; 11 and 10
+of 106 both 10) and split equal ones by the rule's own tie (27 and 27 of 133: the seat 21, the deposed house 20). No power
+falls below one it stood above. The strict reading cannot hold under the rule the brief names.
+
+## ENGINE-CURE 21: RESUME PLAN (for this seat after the chair's word, or a successor starting alone)
+1. `git apply docs/chair/2026-12-05/sixteenth/engine-cure/ENGINE-CURE-21-unit.patch` on the lane's tip (the unit as held).
+2. Build what the chair rules on the STOP (the clergy's line after a lowered word; the order's predicate), red first, one plant
+   (the renormalisation out: anchor `const shares = sharesOfPrinted(transferred, 'power');`), the file's sha256 equal after.
+3. The first paint both ways (option A, the import; option B, the rule's lines in a leaf both files read), take the smaller;
+   the 525 and the 300 byte-identical; the named tests of every touched file base beside cure (`grep -rl transferRulingPower
+   tests`); then the close as the start file orders it.
