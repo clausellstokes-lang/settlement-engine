@@ -204,3 +204,31 @@ at its next entry); sort 17's sentence (the Defense tab), an app sentence about 
    suite's phone specs set the size), the error and checkout states the suite makes, a saved settlement's page by the
    suite's own save flow (flow-c), toasts; each unmatched line found in the source and added to the census.
 4. Then whatever the chair's ruling on the twenty sorts asks of a measure; nothing is built by a measure seat.
+
+# PLAIN MEASURE 3 (the successor seat; `session_01FbPLbeUHvezREhQQVfEh4h`), from 01:48 UTC on 2026-12-14
+
+Seated by the chair's message (N-106 point 6 (b); N-107 point 3); start file `prompts/START-PLAIN-MEASURE-3.txt`
+(sha256 `737eb88b...bcfa6`, matched). Its units replace the RESUME PLAN above. THE TREE RENDERED AND READ is the
+joined tree `b595eb48f196` (`lane/fifth-join-2026-12-13`), in a scratch worktree outside the repository; nothing is
+written there but an untracked link to the installed packages. The census of that tree is run from it into scratch
+(49,408 rows, MACHINERY 1,569, UNSURE 19,605); this lane's `census.tsv` and the five tables the builders read are not
+moved.
+
+## THE UNITS
+
+| unit | what | state |
+|---|---|---|
+| 1 | the base | DONE, sent 01:49 UTC: tip `dec089fbe2a4` by name, `npm ci` exit 0, `census.mjs` 48,462 rows (equal) |
+| 2 | the printed dossier and the exports (`EXPORTS-READ.md`) | DONE: 12 towns, 156 files by the product's own functions, none failed; the tool `exports-read.mjs` (with `exports-read.measure.jsx`, `exports-read.config.mjs`) writes `exports-read-counts.md` and `exports-read.tsv` |
+| 3 | the reader's faces (`READERS-READ.md`) | NOT BEGUN |
+| 4 | what the rendered check did not reach (`RENDERED-2.md`) | NOT BEGUN |
+| 5 | the close | NOT BEGUN |
+
+## SIGNED BY THE SEAT (N-96)
+
+- The tree read is the join's `b595eb48f196`, and the census matched against is that tree's own, run into scratch:
+  of two honest readings (this lane's census or the tree's), the one true to the words read.
+- The twelve towns: per size the first riverside row of the grid's first culture and the first desert row of its
+  fourth. The two names repeat by size (the golden master's one seed).
+- A settlement canonized alone (phase `canon`, an empty log, no campaign) stands for the canon exports.
+- pdf.js reads the PDFs, installed outside the repository (`EX_PDFJS`); it is not added to the product.
