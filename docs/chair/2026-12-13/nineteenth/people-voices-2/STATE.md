@@ -339,16 +339,39 @@ roots read.
 
 ## RESUME PLAN
 
-THE BRIEF IS BUILT WHOLE: units 1 to 6. ONE UNIT NOT BUILT, CLOSED BEFORE AT THE SEAT'S LINE (about 340,000 by its own
-estimate): THE CHAIR'S ENTRY OF 03:43 UTC, POINT 1 (c) (sent at 03:35 UTC; read on the record at 03:57 UTC, after the
-lines were built): "EVERY NEW LINE ... NAMES WHAT IS THE TOWN'S OWN wherever its ground holds it: a person by the one name
-door, a house by its door, a good, a feature the record holds". AS BUILT: the hearth's named pools name the person
-(`{other}`); the table's pools name the good (fish, grain, game, the herds); the land and route pools name the kind of
-place (the sea, the hills, the road, the pass) and no house, good or feature of the record; the size, safety and mix pools
-name nothing of the town's own. THE UNIT: per pool, where the record holds a thing to name (a house of the town by its
-door, the town's export or first good, a feature of the record), re-word or add lines with a slot the plan fills from the
-record, a line refused where the slot cannot fill (`filled()` already refuses), each pool keeping five lines and three
-admitted per temper; through the tables and the converter; words, so no red first (N-96 (c)). A successor, if one is
+THE BRIEF IS BUILT WHOLE: units 1 to 6. THREE UNITS NOT BUILT, CLOSED BEFORE AT THE SEAT'S LINE (about 350,000 by its
+own estimate), from the chair's two messages of 03:18 and 03:35 UTC that reached the seat only at 04:02 UTC, after its
+close. Each binds a successor as a start file does; in this order:
+- (U7) THE CHAIR'S 03:18 CAUTIONS, WORDS (no red first, N-96 (c)): a dislike of safety speaks of NOT FEELING SAFE (a bar
+  on the door, not walking home after dark, the herd brought in at dusk), never of the trouble as such, and names or
+  judges no ruler, power, watch, lord or blame; a line of the mix is of the CONDITION, never of a sort of person, and a
+  like of the mix praises the place, not one sort over another. THE SEAT'S OWN READING OF ITS LINES THAT CROSS, for the
+  successor to confirm and re-word through the converter (the count to the chair in one line):
+  `dislikes-safety-lawless` T1 "Things go missing here, and nobody answers for it.", C1 "Nobody keeps order here any
+  more.", C2 "There's no law worth the name here.", C3 "Wrongs here go unpunished.", T4 "When no one keeps order,
+  everything costs more.", C5 "The law here looks the other way.", D2 "Lawless place.", D3 "No order.";
+  `dislikes-safety-beasts` T5 "The beasts cost us more than the weather does.";
+  `likes-mix-came` T1 "People who came here brought their skills with them.", T4 "New people bring new trades.";
+  `likes-mix-old` C1 "Old families keep the old ways, and that keeps us steady.", T4 "Old families settle their quarrels
+  before they cost anything.". Fourteen by this reading.
+- (U8) THE HEARTH NAMES THE OTHER IN EVERY VERSION (03:35 point 2 (b)): "a line of a bond that names no one is not
+  written". So: CUT the pools `person.hearth-wed`, `person.hearth-courting`, `person.hearth-former` (no name) and
+  `person.hearth-late` (a late spouse is never on the roster); WRITE `person.hearth-courting-named` and
+  `person.hearth-former-named`, five lines each, `{other}` in all four versions (a former: fond, dry, guarded, curt;
+  never a slur or an accusation); `wed-named` and `kin` stand. In `personGrounds.js :: hearthGroundOf` offer only a
+  named present or former bond (and kin); `wedNamed` falls away (every named wed speaks by name). This moves behaviour:
+  red first with one plant (a hearth ground with no `{other}` in its fill). Re-bank by the door (a cut line is retired),
+  move the counts. The likes and dislikes STAND AS WRITTEN under this rule (03:35 point 2 (b)): the seat's earlier
+  reading that they were owed the town's own names is WITHDRAWN.
+- (U9) THE SAMENESS FIGURE, TURNED (03:35 point 3), A MEASURE ONLY: for village, town and city, five towns of the tier
+  made as a person makes them (`birthConfig({ settType })`, seeds `same-<tier>-<0..4>`), one small table a tier: for each
+  town, how many cards speak on each ground, how many hold a roots line and a bond line; of all the quotes a reader of
+  the five meets, how many NAME something of their town (a person, a house, a good, a feature the record holds) and how
+  many name nothing; how many lines the reader meets twice, a plain figure with no bar. The unit the chair rules on it is
+  NOT a successor's to begin. (The seat's unit 5 figure above stands as history.)
+- Also (03:35 point 1 (2)): the holder's preference STANDS FOR NOW, read again on U9's table, tuned by one value on the
+  chair's word if so.
+A successor, if one is
 seated: (1) read the chair's entries newer than N-108 that name this lane; (2) strike or re-word any line the owner strikes, in `P2-place-lines.tsv`, `P2-hearth-lines.tsv` (or
 PEOPLE VOICES 1's table), then `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`, then
 `node scripts/stable-pick-ids-door.mjs --write`, and move the counts in `tests/data/voicesLines.test.js` by the rows cut;
@@ -368,3 +391,4 @@ voices' 13 files under `tests/domain/voices/`, `tests/data/voicesLines`, `tests/
 - 03:51 UTC unit 5, the hearth, red first with one plant; the sameness figure.
 - 03:56 UTC unit 6, the close: LINES.md, this STATE whole.
 - 03:58 UTC the chair's entry of 03:43 UTC, point 1 (c), read on the record: named in the RESUME PLAN as the unit not built.
+- 04:03 UTC the chair's messages of 03:18 and 03:35 UTC, read at 04:02 after the close: three units named in the RESUME PLAN (U7, U8, U9), not built.
