@@ -9767,3 +9767,82 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     reds unclassed (its row J: classed by the merge that brought each).
   - 5. THE PLACES. Eight run. FIRST PAINT 2 and PEOPLE VOICES 5 are seated once this entry stands: ten. The pairing's
     builder and the names' research take the next places that free.
+
+- **N-121 THE OWNER'S THREE WORDS OF THIS HOUR: TIES OF DEBT AND OF LEVERAGE AND EVERY TENSION ON THE MAKER'S SIDE;
+  THE BOND'S AND THE ROOTS' LINE ON THE PLAYERS' PAGE; THE MAP IS NAMED NO MORE; TWO SEATED (TEN); THE FRAME'S READER
+  CLOSED AND ITS SWITCH WAITS ON HIS WORD ALONE; TWO SEATS BRIEFED (written 07:11 UTC on 2026-12-14).**
+  - 1. THE OWNER'S WORDS, each answered in chat first.
+    - (a) 06:59 UTC, "i agree", to the chair's own sentence of 05:17 UTC (N-115 point 2): "keep debts, leverage and
+      each tie's 'tension' line on the DM's side until revealed". ORDERED. RULED, his to strike. THE GUARANTEE: A TIE
+      OF DEBT OR OF LEVERAGE, AND EVERY TIE'S LINE OF TENSION, REACH NO READER BY DEFAULT, ON THE CHAIN AND ON ITS
+      CLIENT TWIN ALIKE, BY ANY ROAD; EACH COMES BACK WHOLE WHEN THE MAKER LIFTS IT. It is a default of the veil in
+      the veil's own grammar, lifted by the maker's existing curation, tie by tie; NO NEW STORED SETTING (a need for
+      one is a stop); measured first by message; red first and one plant; no other kind of tie is withheld; the
+      maker's own page changes nothing. It is SERVER-VEIL 30's unit 2, after ROW T's cure and before the proofs, which
+      then run once for both. The size, by tier, goes to the owner old beside new.
+    - (b) 06:59 UTC, "I agree", to the chair's sentence that marriages and origins could be shown on the players'
+      page. ORDERED. THE CHAIR'S WORD "cheap" (in chat at 05:17 and at 06:59 UTC) IS WITHDRAWN BY NAME, said to him at
+      07:07 UTC: the two lines are drawn at view time from the maker's whole record, and a reader's page is handed
+      less, so drawn there they would not be the maker's lines. RULED, his to strike: (i) ON A READER'S PAGE A
+      PERSON'S CARD PRINTS THE ROOTS' LINE AND THE BOND'S LINE THE MAKER'S OWN PAGE PRINTS FOR THAT PERSON, LETTER FOR
+      LETTER, OR NONE; (ii) THE LINES REACH A READER'S PAGE ONLY IN THE RECORD THE PAGE IS HANDED (N-16): drawn on the
+      maker's side and carried as words; (iii) A BOND'S LINE THAT NAMES A PERSON THE PAGE WITHHOLDS IS WITHHELD WHOLE,
+      ON BOTH CARDS; what a veiled card bears of the two is ruled at the measure; (iv) shown by default, and the maker
+      hides either as any part of a card; (v) N-96 point 2 (d) stands on every page; (vi) NO READER'S PAGE GAINS A
+      QUOTE; (vii) A KEPT STOP TWICE OVER, since it changes a served record: MEASURED FIRST by message, BUILT AFTER
+      THE VEIL STANDS AND IS JOINED, by one builder with the lifting of a rumor, read by the chair line by line. N-96
+      point 2 (e) and N-108 point 1 are amended so far and no further; the printed dossier's entry stays NAMED, NOT
+      BUILT.
+    - (c) THE LIFTING OF A RUMOR TO THE PLAYERS (N-108 point 2 (i)) is, by the same agreement, ORDERED IN ITS PLACE
+      and no longer only named: after the veil stands, on the chair's word.
+    - (d) 07:06 UTC, A STANDING WORD: THE MAP IS NAMED NO MORE AS A GAP, A RISK OR A THING TO WATCH. His reasons: he
+      is building it himself; and play at the table is spoken before it is drawn, so that the substance is the hard
+      part and a map the lesser; until his own stands, the product completes and complements the maps others make. THE
+      CHAIR WITHDREW BY NAME, in chat: "no map at launch" among its risks (03:57 UTC), and the third of the three
+      things to watch after release (N-113 point 1 (b)). TWO REMAIN: the sheet for tonight and a rumor. His order of
+      2026-12-06 stands: no seat builds it.
+  - 2. SEATED, each by pointer, its predecessor idle with nothing unpushed, read before seating: FIRST PAINT 2 at
+    06:57 UTC (`session_01FbPLbbmWg8uNzTebzZgSoM`) and PEOPLE VOICES 5 at 06:59 UTC
+    (`session_01FbPLbePM2AN4GmbANboepR`). Typed at seating, to each: the join's tip
+    (`5b3d845e3de8837f75a1b75b638192e9d1eca486`, merge 25), to be merged as it stands when the lane meets it; to the
+    voices' builder also: the boot is not its, and until the boot's cure is joined its proofs are its tests, the edge
+    guard by name and its field lists. TEN WERE SEATED at 06:59 UTC.
+  - 3. THE VEIL. SERVER-VEIL 30's measure of ROW T came by message at 06:42 UTC: THE CLASS IS LARGER THAN THE CHAIR'S
+    OWN FIGURE, which was given by message alone and IS WITHDRAWN BY NAME. THE RULING STANDS AS MADE (N-118 point 1
+    (b)); the dearer reading stays refused. The owner was told the size and the ruling in plain words at 06:58 UTC,
+    his to strike. The builder ends its turn at its push; the chair reads the cure once; then unit 2 of point 1 (a).
+  - 4. THE FRAME'S READER CLOSED: `FRAME CHECK 1 READ 514083f1c28f5ecdfef7053748eb75fba164891c` (07:00 UTC). ITS ROWS
+    F1 TO F4 STAND: the guarantees G1 to G4 hold on 120 reader's pages in nine states, each against its control, with
+    three positive controls; the arms and the three plants; every reader's road mounts the page through one read-only
+    view; 30 files, each named by a unit. F5 DOES NOT STAND, BY ONE FIND OF FORM: the frame's account FOR THE JOINER
+    omits two of its files (`src/components/organic/dossierRail.css`, `e2e/frame-ribbon-shut.spec.js`) and the one
+    owed minting, and one line of it does not fit its ninth re-aim. RULED: NOTED HERE AND SAID TO THE JOINER; no seat
+    is opened for a line of an account. NOT READ, by its own word: a real browser at any width (the closing read's), a
+    narrated copy in a shared record, an unconfigured build, one view whole. CONDITION (5) OF THE FRAME'S SWITCH IS
+    MET. THE SWITCH NOW WAITS ON THE OWNER'S WORD ALONE: he is told, not asked.
+  - 5. THE JOIN. MERGE 25 is read (`5b3d845e3de8837f75a1b75b638192e9d1eca486`). Said to the joiner at 07:04 UTC:
+    merges 26, 27 and 28 by their shas (the plain surface's, the rows' and the voices' lanes: THE SHA NAMED, never the
+    lane's tip, since each has a successor writing it); the edge guard after every merge; the boot is the first page's
+    builder's. JOIN CURES 6: its unit 4 (`049d14cde897`: the join at merge 24 taken once; rows G, H and I) stands, H's
+    re-key listed for the one signing. ITS STOP RULED: a citation of a line that is gone goes to the file alone, as
+    JOIN CURES 5 (C) was signed, SIGNED BY THE CHAIR. It closes at its line. JOIN CURES 7 BRIEFED
+    (`prompts/START-JOIN-CURES-7.txt`), by pointer: one merge of the join as it stands, row J, the inventory rows
+    merges 24 to 28 brought, the join's unclaimed reds; whose the other reds are stands in its file. THE EDGE GUARD
+    was said at 07:05 UTC to every builder seated before N-120.
+  - 6. READ FROM THEIR REPORTS. SITE-DEFECTS J's unit 2 (`06203e8998`): on a phone the feedback tab no longer meets a
+    page's Back (0 of 210 readings meet); its one named choice stands. PLAIN REST 3's unit 2
+    (`5dda4f20907ce010b7039c4db18516f02a79a5cb`): the pricing answer loses "or deleted", and the Privacy page's one
+    sentence of the same promise with it: within the ruled clause, IT STANDS. NAMED FOR THE OWNER WITH HIS LAWYER'S
+    LIST: the Privacy page says a settlement can be deleted at any time, and a frozen save has no Delete; the optional
+    Delete on a frozen save (N-119 point 4) would make both pages true.
+  - 7. THE CULTURES. NAMES RESEARCH 1 BRIEFED (`prompts/START-NAMES-RESEARCH-1.txt`), a words seat on a new lane cut
+    at the peoples' count's close: what the ten short peoples lack against the bar, smallest gap first. Its half: the
+    Norse women's check, Arab, Gaels, Indo-Aryan, Chinese, Rus'. The other half is a second words seat's: Mongols,
+    Nahua, Maya, Greek of the polis, Japanese. A row a name, with its source's kind, the work in plain words, its age,
+    and whether a search of the sitting showed it; no god's name unless attested as a person's; no living faith's
+    office; no slur; one spelling a people. A second reader samples it by search before the names' builder builds it
+    in.
+  - 8. THE PLACES at this entry. RUNNING, nine: the joiner; SERVER-VEIL 30; FIRST PAINT 2; NAME FORMS BUILD 6; NAMES
+    ROWS BUILD 7; PEOPLE VOICES 5; PLAIN REST 3; SITE-DEFECTS J; JOIN CURES 6, closing at its line. SEATED WHEN THIS
+    ENTRY STANDS: NAMES RESEARCH 1 (the tenth), and JOIN CURES 7 at its predecessor's close. NEXT TO BRIEF: the
+    pairing's builder; a second words seat.
