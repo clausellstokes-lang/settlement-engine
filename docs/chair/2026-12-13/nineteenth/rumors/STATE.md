@@ -66,17 +66,67 @@ READINGS TAKEN (N-96 (b)), each the cheaper honest one:
 5. A person of a house the set never draws from is out of every rumor, as teller's place, subject or target.
 6. A dead wrong rumor's note: "something" where the one named holds a secret or owes a debt, else "nothing".
 
+## UNIT 3, THE WORDS AND THE TAB
+
+- THE TABLE: `docs/chair/2026-12-13/nineteenth/rumors/R1-rumor-lines.tsv`, every line the owner reads; THE CONVERTER:
+  `scripts/gen-rumor-lines.mjs` (a slot its pool does not hold, a short pool, a long dash or a line without its stop is
+  refused; `--check` compares); THE DATA: `src/data/rumors/rumorLines.js`, GENERATED, 68 pools, 188 lines (19 rumor pools
+  of five; where it is heard; tellers by the house's family; the nouns; the maker's labels). THE WORDS:
+  `src/domain/rumors/rumorWords.js :: townRumorWordsOf`. A half right rumor is told in the true pool's words with its one
+  wrong thing in place, so no kind shows in its words.
+- THE TAB (`src/components/new/tabs/RumorsTab.jsx`): on the maker's own page alone (`includeGroundTruth`), one section
+  above the realm's part, "Rumors in <name>", a card a rumor drawn as the tab's own card is (the telling; where it is
+  heard; the fold "DM truth" holding the kind, what is so, and "<tab>: <name>" of the card that holds the matter). The
+  realm's part stands below it. The tab's own sentence about the realm's news is gone from every face, and the DM's
+  sentence beside it: the teaser holds the closed door's mark alone. The two lines `playerFilesAtRest` holds are
+  unchanged letter for letter; the new import and the two new components stand at the file's end, so no cited line
+  moves.
+- THE TEST OF FACES, red first: `tests/components/rumorsTabFaces.test.jsx`, 3 cases, RED at the base's `RumorsTab.jsx`
+  (3 of 3), green with mine. ONE PLANT (the section drawn on every face) reds the two readers' faces; taken out, the
+  sha256 equal. `tests/domain/rumors/rumorWords.test.js`, 4 cases, green (words: no red first owed).
+- Every security holder of the tab as at the base: `houseChosenClausesOnPlayersPage` green; `playerFilesAtRest` red on
+  (f) alone, the base's.
+- By name after the unit, against the base read in a scratch worktree: the reds that stand are the base's
+  (`styleLaw` "a stranger" in the voices' lines; `sourceCitationIntegrity` two citations of another lane's STATE;
+  `presumedThings` ARM 2 and `proseNumerics`, no row of mine; `tuningRegister`, as unit 2 says; `playerFilesAtRest` (f);
+  `dossierWordsHold`) BUT ONE, which is mine and a kept stop: THE DEVICE CEILING, below. The style walker shows no count of
+  mine; my lines were reworded until `presumedThings` ARM 1 named none of them, and until no sentence repeats on a tab.
+
+THE KEPT STOP, SENT TO THE CHAIR BY MESSAGE: `tests/design/dossierDeviceCeilings.test.jsx` (the dossier's devices only
+ever fall) rises on the maker's Rumors tab: look-city / owner / rumors: boxes 1 to 16, sizes 2 to 3, new sizes under 12px
+10; look-thorp / owner / rumors: boxes 1 to 2, sizes 2 to 3, new sizes under 12px 10. The cause: the ruled cards, drawn
+as the tab's own card is (a box and a fold each). The readers' faces fall (players stamped at rest / rumors: boxes 1 to 0,
+sizes 2 to 1, both towns). Not re-recorded.
+
+OLD BESIDE NEW, every visible line changed (the owner's to strike):
+- The Rumors teaser, every face: "What <name> has heard from the rest of the realm, true or not, as the news reaches it."
+  CUT; on the maker's face also " Beside each telling, what the DM knows to be true." CUT. The mark stands alone.
+- Added, the maker's face alone: the heading "Rumors in <name>"; each card's telling, where it is heard, the fold
+  "DM truth" (as the tab's card has it), the kind ("True", "Half right", "False"), what is so, "<tab>: <name>". Every line
+  is in the table; FOUR SAMPLE TOWNS follow at the close in `RUMORS.md`.
+
 ## FOR THE OWNER'S SIGNING
 
 - `RUMORS_TUNING` (new, draft): countByTier thorp 2, hamlet 3, village 4, town 6, city 8, metropolis 10 (default 4);
   kindWeights true 0.4, half 0.3, false 0.3; sourceShare 0.3. Held by `tests/domain/rumors/townRumors.test.js`.
+- `tests/design/dossierDeviceCeilings.test.jsx`, the owner's Rumors rows: city boxes 1 to 16, sizes 2 to 3, new sizes
+  under 12px 10; thorp boxes 1 to 2, sizes 2 to 3, new sizes under 12px 10 (the kept stop above). The readers' rows fall.
+- `tests/ui/dossierWordsHold.test.jsx` (red at the base, 671 rows), its Rumors rows move by this unit: every reader's
+  face 20 words to 2 (the sentence cut); the owner's face 30 to the rumors' words (thorp-0 33, hamlet-0 96, village-0
+  123, and so on). Not re-recorded.
 
 ## SIGNED BY THE SEAT (N-96)
 
 - `tests/lint/.tuning-register.json`: no row, then one DRAFT row for `src/domain/rumors/rumorsTuning.js#RUMORS_TUNING`
   (the table my unit adds; its units and note).
+- `tests/lint/nameListColumns.walker.test.js` RULED: no row, then `RumorsTab.jsx :: words` ruled `card` (a list site my
+  unit adds; its rows are cards with a fold).
+- `tests/components/doorsCuresTeasers.test.jsx`, the three Rumors rows: the words pinned (the sentence, and on the
+  owner's row the DM's sentence) re-aimed to none, the mark alone (N-110 point 5 (b)); its two unused constants out.
+- `tests/components/dossierDepthTabs.test.jsx`, the Rumors teaser case: the sentence and the DM's sentence it pinned
+  re-aimed to the teaser holding the mark alone on every face.
 
 ## RESUME PLAN
 
-Unit 3 (the words and the tab), 4 (the whisper, after PEOPLE VOICES 2's close is named),
+Unit 4 (the whisper, after PEOPLE VOICES 2's close is named),
 5 (the lifting's measure, by message), then the close, as the start file lists them.

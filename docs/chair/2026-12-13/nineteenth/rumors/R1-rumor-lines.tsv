@@ -1,0 +1,189 @@
+pool	text
+true.secret	{person} has been keeping something back, and it shows.
+true.secret	Ask {person} a straight question and watch how long the answer takes.
+true.secret	{person} has a matter they would sooner nobody looked into.
+true.secret	There is something {person} does not want known; anyone can see that much.
+true.secret	{person} goes quiet whenever certain talk starts up.
+true.crime.smuggling	Goods come in after dark that never see the toll.
+true.crime.smuggling	Somebody is moving loads past the duty, and moving a lot of them.
+true.crime.smuggling	There are carts on the back roads at night with no business there.
+true.crime.smuggling	More comes into this place than ever pays its way in.
+true.crime.smuggling	Ask where the cheap salt comes from and people change the subject.
+true.crime.blackmarket	You can buy what no honest stall will sell, if you know whom to ask.
+true.crime.blackmarket	There is a second trade here, and it keeps its own hours.
+true.crime.blackmarket	Things turn up for sale here that were never sold anywhere honest.
+true.crime.blackmarket	If it cannot be had openly, it can be had quietly, for a price.
+true.crime.blackmarket	Some trading here happens behind a back door, never across a stall.
+true.crime.theft	Whatever goes missing here turns up again for sale, somewhere.
+true.crime.theft	There is a thieves' trade in this place, and it is well run.
+true.crime.theft	Purses go missing too neatly for it to be chance.
+true.crime.theft	Somebody here buys stolen goods and asks no questions.
+true.crime.theft	Lock your door; the thieving here is organised.
+true.crime.secrets	Secrets are bought and sold here like grain.
+true.crime.secrets	Somebody pays for gossip, and pays well.
+true.crime.secrets	What you whisper here can be sold by morning.
+true.crime.secrets	There is a trade in other folk's business, and it never goes short.
+true.crime.secrets	Mind what you say; somebody is collecting it.
+true.crime.killing	There are people here you do not cross, and nobody says their names.
+true.crime.killing	Some quarrels here end very quietly, and nobody asks after them.
+true.crime.killing	There is work done here that nobody admits to hiring.
+true.crime.killing	Some debts here are settled in ways nobody talks about.
+true.crime.killing	Folk say someone in town can be paid to make a problem go away.
+true.crime.extortion	The shopkeepers pay somebody every week, and it is not the tax.
+true.crime.extortion	Every stall here pays twice: once to the town, once to someone else.
+true.crime.extortion	A business that will not pay up tends to have bad luck.
+true.crime.extortion	There is a toll on trade here that no charter ever set.
+true.crime.extortion	Some folk here sell safety, and you buy it whether you want it or not.
+true.crime.tunnels	There is more under this place than cellars.
+true.crime.tunnels	Folk say you can cross half the town without seeing the sky.
+true.crime.tunnels	Some cellars here go a long way further than they should.
+true.crime.tunnels	Ask about the old ways underground and see who stops talking.
+true.crime.tunnels	People come and go here without using any door you can see.
+true.trouble	Say what you like about {trouble}, it has done {power} no harm.
+true.trouble	{trouble} has not cost {power} a penny; quite the reverse.
+true.trouble	Watch who smiles about {trouble}: {power}, for one.
+true.trouble	Everyone is worse off for {trouble} except {power}.
+true.trouble	{trouble} has been a good season for {power}, they say.
+true.cold-tie	{person} and {other} cannot stand each other, whatever they say in company.
+true.cold-tie	Keep {person} and {other} at different tables.
+true.cold-tie	There is bad blood between {person} and {other}.
+true.cold-tie	{person} would not lend {other} a cup of water.
+true.cold-tie	Mention {other} to {person} and watch the face change.
+true.cold-power	{power} and {otherPower} smile at each other in public and scheme in private.
+true.cold-power	There is no love lost between {power} and {otherPower}.
+true.cold-power	{power} would like to see {otherPower} brought down a peg.
+true.cold-power	Folk say {power} and {otherPower} are close to an open quarrel.
+true.cold-power	Whatever {otherPower} wants, {power} will stand against it.
+true.debt	{person} owes {other}, and has owed for a long while.
+true.debt	{other} has a hold on {person}: there is money owing.
+true.debt	{person} still has not paid {other} back.
+true.debt	Ask {other} about {person} and you will hear about a debt.
+true.debt	{person} crosses the street when {other} comes by; money is owed.
+true.want	Somebody with money wants {good}, and is paying over the odds for it.
+true.want	Bring {good} here and you will go home with an empty cart.
+true.want	The big folk here cannot get enough {good}.
+true.want	There is good money in {good} in this town just now.
+true.want	Those who run things are asking after {good}.
+half.crime	They say {crime} runs through the {house}.
+half.crime	If you want to know about {crime}, ask at the {house}, but quietly.
+half.crime	There is more behind the {house} than its sign says; {crime}, folk say.
+half.crime	Folk say {crime} is done at the {house}.
+half.crime	{crime} goes on behind the {house}, or so it is told.
+false.short-weight	{target} gives short weight, if you do not watch the scales.
+false.short-weight	Count your change twice when you deal with {target}.
+false.short-weight	{target}'s measures are a thumb short, folk say.
+false.short-weight	Buy from {target} and you pay for more than you get.
+false.short-weight	{target} waters what is sold, they say.
+false.debt-dodged	{target} owes half the town and pays none of it.
+false.debt-dodged	{target} borrowed from someone and has been dodging them since.
+false.debt-dodged	Do not lend to {target}; you will not see it back.
+false.debt-dodged	{target} has a debt and has been hiding from it.
+false.debt-dodged	{target} slipped out of a debt last season and thinks nobody noticed.
+false.night-goods	{target} moves goods by night, and not for the cool air.
+false.night-goods	There are carts at {target}'s door after dark.
+false.night-goods	{target} has a back door that is busier than the front.
+false.night-goods	Folk have seen {target} loading something late, with no lamp.
+false.night-goods	Whatever {target} carries at night, nobody ever sees it sold.
+false.favour-bought	{target} bought a favour from someone who should not sell them.
+false.favour-bought	{target} got what was wanted with a purse, not a plea.
+false.favour-bought	There was money in it when {target} got that permission.
+false.favour-bought	{target} has a friend in high places, and paid for the friendship.
+false.favour-bought	Somebody was paid to look the other way for {target}.
+false.sweetheart	{target} has a sweetheart nobody is meant to know about.
+false.sweetheart	{target} goes walking late, and not alone.
+false.sweetheart	{target} is courting somebody quietly, they say.
+false.sweetheart	There is someone {target} sees when nobody is looking.
+false.sweetheart	{target} has been seen with a sweetheart, and keeps it quiet.
+heard	Heard at the {place}, from {teller}.
+heard	Told at the {place} by {teller}.
+heard	Going round the {place}; {teller} passed it on.
+heard	{teller} at the {place} tells it.
+heard	Picked up at the {place}, from {teller}.
+heard.none	Heard in passing, from {teller}.
+heard.none	{teller} tells it.
+heard.none	Going round; {teller} passed it on.
+heard.none	Told by {teller}.
+heard.none	Picked up from {teller}.
+teller.none	a neighbour
+teller.none	a passing carter
+teller.none	a pedlar
+teller.none	a herder
+teller.none	a traveller
+teller.inn	a regular
+teller.inn	a carter resting the horses
+teller.inn	a traveller at the hearth
+teller.inn	the serving hand
+teller.inn	a drover
+teller.market	a stallholder
+teller.market	a porter
+teller.market	a buyer of cloth
+teller.market	a hawker
+teller.market	a weigher
+teller.temple	a sexton
+teller.temple	a pilgrim
+teller.temple	a bell-ringer
+teller.temple	a candle-seller
+teller.temple	a gravedigger
+teller.watch	a guard off duty
+teller.watch	a gatekeeper
+teller.watch	a sentry
+teller.watch	a recruit
+teller.watch	a watch sergeant
+teller.grain	a grain porter
+teller.grain	a carter waiting on flour
+teller.grain	a threshing hand
+teller.grain	a sack-carrier
+teller.grain	a gleaner
+teller.water	a boatman
+teller.water	a rower
+teller.water	a net-mender
+teller.water	a ferry hand
+teller.water	a fish seller
+teller.learning	a scribe
+teller.learning	a student
+teller.learning	a copyist
+teller.learning	a reader
+teller.learning	a page
+teller.care	a nurse
+teller.care	a herb-seller
+teller.care	a patient's kin
+teller.care	an orderly
+teller.care	a sickbed watcher
+noun.crime.smuggling	the smuggling
+noun.crime.blackmarket	the under-the-counter trade
+noun.crime.theft	the stolen goods
+noun.crime.secrets	the trade in secrets
+noun.crime.extortion	the protection money
+noun.crime.tunnels	the ways underground
+noun.trouble.plague_onset	the sickness
+noun.trouble.famine	the famine
+noun.trouble.indebted	the town's debts
+noun.trouble.wartime	the war
+noun.trouble.under_siege	the siege
+noun.trouble.insurgency	the unrest
+noun.trouble.occupied	the occupation
+noun.trouble.succession_void	the question of who comes next
+noun.trouble.politically_fractured	the quarrels at the top
+noun.trouble.mass_migration	the crowds on the road
+kind.true	True
+kind.half	Half right
+kind.false	False
+card.person	NPCs
+card.house	Institutions
+card.power	Power
+card.trade	Economics
+so.true.secret	{person} holds a secret.
+so.half.secret	{person} holds the secret, not {wrong}.
+so.true.crime	The {house} is at work in the town.
+so.half.crime	The {house} is at work in the town; nothing ties the {wrongHouse} to it.
+so.true.trouble	{trouble} profits {power}.
+so.half.trouble	{trouble} profits {rightPower} and costs {power}.
+so.true.cold-tie	{person} and {other} are at odds.
+so.half.cold-tie	{person} is at odds with {other}, not with {wrong}.
+so.true.cold-power	There is bad blood between {power} and {otherPower}.
+so.half.cold-power	The bad blood is between {power} and {rightPower}, not {otherPower}.
+so.true.debt	{person} owes {other}.
+so.half.debt	It runs the other way: {other} owes {person}.
+so.true.want	The town wants {good}.
+so.false.something	Not this, but there is something against {target}.
+so.false.nothing	Nothing stands against {target}.
