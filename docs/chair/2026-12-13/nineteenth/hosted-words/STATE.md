@@ -56,7 +56,7 @@ UNIT 2b: A NAMED LIMIT OF THE GREETING'S SHAPE, BY MESSAGE ALONE; NOT BUILT.
 
 ## DEPLOY.md: WRITTEN (the functions so far; the warning's settings; the checklist line; a deletion's cancel)
 
-## UNIT 3, THE WORDS: IN PROGRESS (the list read at `lane/plain-rest-2026-12-14` tip `6b423fdfcc1f`)
+## UNIT 3, THE WORDS: DONE (the list read at `lane/plain-rest-2026-12-14` tip `6b423fdfcc1f`)
 
 - DONE: the mails of `send-email` and their twin `src/lib/emailTemplates.js`, moved by the same rows letter for letter:
   e-mail 1 (cap warning; its reset is the code's hour, "midnight, your local time"), 3 (welcome), 4 (saved),
@@ -72,6 +72,19 @@ UNIT 2b: A NAMED LIMIT OF THE GREETING'S SHAPE, BY MESSAGE ALONE; NOT BUILT.
   marked "propose nothing", "stays" or UNTOUCHED are left. The one-word rows moved with their sentences.
 - HELD AS A STOP, NOT BUILT: #47828, #48197 and the prompts #47830, #47838, #48204 (a model's prompt is never this
   seat's; three copies under `src` would disagree).
+- Old beside new for the owner: `OLD-NEW.md`. What the deploy takes: `DEPLOY.md`.
+- RUN BY NAME for the words: the Deno suites of `send-email`, `retention-warning-cron`, `account-actions`,
+  `admin-actions`, `auth-recovery`, `stripe-webhook`, `_shared/operatorMessageEmail`, `_shared/rateLimit`,
+  `ai-analyst/byokFailClosed`, `generate-narrative` (seven files), `verify-single-dossier`: green.
+  `create-checkout/index.test.ts`: 12 cases red, THE SAME 12 BY NAME AT THE BASE (a clean worktree at `0d66a34b`);
+  none is this lane's. Vitest by name: 9 files reading the replies, 6 reading the mails, 4 reading `send-email`'s
+  templates: green. `deno check` of eleven changed functions: 0.
+
+## A SLIP, SAID PLAINLY
+
+At about 04:26 UTC the seat committed `d88d3685` while the push of `2213d950` was still in its hook (COMMON point 6).
+That push landed `d88d3685` at 04:27:09 (GitHub's own record), so the gates that ran in that hook began before the
+commit existed. The next push (`b6755250`, 04:31 UTC) ran the three gates over a tree holding it: equal to the base.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -102,16 +115,13 @@ UNIT 2b: A NAMED LIMIT OF THE GREETING'S SHAPE, BY MESSAGE ALONE; NOT BUILT.
 
 ## RESUME PLAN
 
-1. Units 2 and 2b stand. `DEPLOY.md` is written; add each function unit 3 changes to its list.
-2. UNIT 3, THE WORDS: EVERY ROW BUILT but the held STOP. NEXT: `OLD-NEW.md` and the close. HELD
-   AS A STOP, NOT BUILT: #47828 and #48197 ("the engine does not record this"), because the list moves them with the
-   model's prompts (#47830, #47838, #48204), which are never this seat's, and with three copies under `src`.
-   Before the words began: read the list again at `lane/plain-rest-2026-12-14`'s tip of the moment
-   (`docs/chair/2026-12-13/nineteenth/plain-rest/FOR-THE-OWNER-HOSTED.md`, last read at `48f75e34`), say which commit,
-   take the newer rows; first `git diff` the twin `src/lib/emailTemplates.js` against that lane. Rows in the list's
-   order: the mails, the server's replies, the one-word rows.
-3. THE CLOSE: this file whole, `OLD-NEW.md` and `DEPLOY.md` beside it; close line `HOSTED 1 BUILT <sha>`.
-   `DEPLOY.md` OWES, by the chair's word of 04:01 UTC, names only and no value: both functions deployed as
-   `supabase/config.toml` declares them; the one secret set once, read by both, equal to the stored config's; how
-   the owner sees it worked (the sweep's own answer counts what was sent and what failed); and one checklist line of
-   the hosted sign-in settings, in the words of the chair's message, with nothing of why.
+THE LANE IS CLOSED WHOLE: units 1, 2, 2b and 3 are built and pushed; nothing is held unpushed.
+
+1. Nothing is left to build on this lane without a new word from the chair.
+2. IF THE CHAIR RULES THE HELD STOP: #47828 (`supabase/functions/ai-analyst/analystCore.ts:17`) and #48197
+   (`supabase/functions/interview/interviewCore.ts:69`) move to "not on record" and "Nothing on record answers this."
+   only together with the prompts #47830 (`analystCore.ts:308`), #47838 (`:351`), #48204 (`interviewCore.ts:338`)
+   and the three copies under `src` (`AiAnalystPanel.jsx:129`, `src/lib/aiAnalyst.js:80`,
+   `src/domain/briefs/citations.js:79`); the list words all six.
+3. A SUCCESSOR'S TOOLS: Deno runs from `npm install deno@2.5.6` into a scratch folder outside the repository, with
+   `deno test --allow-env --allow-net --no-check --frozen <files>` (vendored modules, no fetch).
