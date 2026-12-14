@@ -178,7 +178,9 @@ export const CARD_KINDS = Object.freeze({
       whereabouts: ['whereabouts', 'location', 'currentLocation'],
       secret: ['secret'],
       ties: ['relationships', 'institution', 'linkedInstitutionIds'],
-      hooks: ['plotHooks'],
+      // PLAYERS GAIN BUILD 2 (N-126 point 3 (f)): the roots' line and the bond's line, two part names whose removal acts on
+      // the stamp's site `people:lines` (peopleLines.js), not on a key of the card, as `services` acts on the services' rows.
+      hooks: ['plotHooks'], roots: [], bond: [],
       // ALLEGIANCE-CAR1 (2026-11-08, design §8): + `allegiance`, the hidden allegiance; the retired mark's three keys
       // stay listed so a save the v2 -> v3 migration could not map (it keeps them, reported) is still veiled.
       corruption: ['allegiance', 'corrupt', 'corruptionVector', 'corruptTies'],
@@ -781,6 +783,8 @@ export function applyVeil(publicSettlement, veil) {
       for (const f of own || []) dropField(card, kind, f, removedTexts);
     }
   }
+  // PLAYERS GAIN BUILD 2: the lines' hides, each card's two eyes and D-PAIR (peopleLines.js), by the hidden set as resolved
+  withholdPeopleLines(s, (id, f) => !!(fields.get('npc')?.get(id)?.has(f) || (classes.get('npc')?.has(f) && !exceptions.has(`field:npc:${id}:${f}`))));
 
   // An institution's services: the rows in availableServices it offers.
   const av = recAt(s, 'availableServices');
@@ -1370,6 +1374,7 @@ function withVeilMarksOf(from, to) {
   if (houses) VEILED_HOUSES.set(to, houses);
   return to; }
 import { withholdStringsNamingHiddenHouses } from './veilWithheld.js'; // VEIL-CURE: at the end, so no cited line moves
+import { withholdPeopleLines } from './peopleLines.js'; // PLAYERS GAIN BUILD 2: at the end, so no cited line moves
 import { institutionHouseLabel } from './institutionDisplayName.js'; import { houseNameFormsOf } from './churchLinesElsewhere.js'; // VEIL-CURE, likewise; THE DOOR'S GUARANTEE
 
 /**
