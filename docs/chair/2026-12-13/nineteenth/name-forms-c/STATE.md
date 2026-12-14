@@ -141,6 +141,56 @@ a dynasty or a state, a living people, one famous person's own name, or a real c
 | the One-Eyed | (al-Awar) | nickname | a dictionary of names: two companions and a commander of the 7th century | |
 | Ahmad | a given name | given name, one spelling | the lists' "Ahmed" (a Turkish spelling) | |
 
+## UNIT 2, THE STEPPE-INSPIRED ROW, ITS FIRST PUSH: THE POOLS AS DATA WITH THEIR GUARD (no birth moves; the chair's word of 12:38 UTC)
+
+- `src/data/people/nameFormPoolsSteppe.js` (new): the row's pools. NOTHING READS IT YET; no import under `src` changes.
+- `tests/generators/people/nameRowsSteppe.test.js` (new): THE GUARD, 8 cases (each pool its own kind; the bar; a trait plain
+  English, no colour word; the consort clans of the clans; no people's name, khanate, dynasty, city, title or second spelling
+  among the clans, written in the test; nothing marked, no title worn as a name, no second spelling held out stands; the women's
+  list's "Guyuk" (a man's name, marked) out while the research lane's man stands; every authored word grounded). RED FIRST: new
+  with its data; its first run's one red was the guard's own ("Guyuk" read by sex), cured in the guard. THREE PLANTS, each red in
+  its own case alone (1 of 8): "Tatar" among the clans; "the Bold" among the traits with no ground; "Chinggis" among the men.
+  Taken out, sha256 `1f799a40392f9f2e` before and after. 8 of 8 on the tree.
+
+| pool | count | from | the bar or the ask | shortfall, listed and not filled |
+|---|---|---|---|---|
+| men's given names | 91 | the lists' 49 unmarked less "Chinggis", "Arslankhan" (titles) and 4 second spellings; 6 marked shared (the Mongols' or the Turks'); the Mongols' 42 | 70 | none |
+| women's given names | 69 | the lists' 22 unmarked and "Qutlugh" (shared, the Turks'); the Mongols' 46 | 70 | 1 (the research lane's own shortfall of 3, read with the lists) |
+| clans (T2, T7) | 22 | the lists' 21 unmarked Mongol clans and "Barlas" | the measure's 26 | 4: "Kereit", "Naiman", "Ongut" held out (each a khanate, a state); "Tanghud" marked |
+| the ruling house (T8) | "of the Golden Kin" | "Borjigin" made so (the measure; N-34 point 3 (b)) | | |
+| consort clans | 2 | searched | 6 | 4 |
+| traits (T4) | 4 | 1 ruled, 3 searched | about 12 | 8 |
+| office words (T6) | none authored | the face's own title in plain English, by rule ("the Steward", N-20 point 4 (a)) | about 12 | the wiring's |
+| a town (T5) | none authored | "of" a town of the culture's own halves, by rule (the measure) | | the wiring's |
+
+### THE STEPPE-INSPIRED ROWS FOR THE CHAIR'S RULING (word, plain meaning, kind, ground)
+
+| word | plain meaning | kind | ground | note |
+|---|---|---|---|---|
+| Kiyad, Jadaran, Taichiud, Merkit, Qonggirad, Jalayir, Suldus, Mangghud, Noyakin, Besud, Budaad, Arulad, Geniges, Olqunu'ud, Qatagin, Salji'ud, Dorbete, Ba'arin, Yorqin, Jirgin, Arlat | a clan's name | clan (T2), great clan (T7) | the lists' own, the count's "a clan's name", unmarked | |
+| Barlas | a clan's name | the same | the lists' own, unmarked | the count notes it as Timur's own tribe: a clan, not one person's name |
+| of the Golden Kin | the ruling house | the ruler and the ruler's blood kin (T8) | N-34 point 3 (b) | "Borjigin" made so |
+| Qonggirad | (a clan) | consort clan | the chief consort clan of the first khan's line (an encyclopaedia) | |
+| Olqunu'ud | (a clan) | consort clan | an offshoot of the Qonggirad (an encyclopaedia); the first khan's mother's clan (recalled) | |
+| the Wise | (sechen) | trait | the chair's ruling, N-20 point 4 (a) | |
+| the Clever | (mergen: skilful, clever) | trait | a heraldic society's glossary of Middle Mongol ("Korichar the Clever") | |
+| the Strong | (boko: strong man, wrestler) | trait | the same glossary | |
+| the Rich | (bayan: rich) | trait | the same glossary | "Bayan" is also a man's given name: a man "Bayan the Rich" is for the wiring to refuse |
+
+SEARCHED AND NOT ADMITTED: "the Fool", "the Foul" (found; a modern reader takes each as an insult); "the Blind" (the measure's
+reading, not this seat's search); "the Marksman" (mergen is glossed "clever", not "marksman"); the consort clans Ikires (not in
+the lists' pool), Oirat (a people, N-20 point 4 (e)), Kereit (held out, a khanate).
+
+THE SPELLING (signed, N-96 (b)): one name one spelling, the list's or the research file 1's form as each stands (apostrophes and
+diaeresis kept as written); the doubles merged: "Qubilai", "Möngke", "Ögedei", "Yisugei" kept; "Khubilai",
+"Mongke", "Ügedei", "Yesukhei" out.
+
+OPEN FOR THE WIRING (not ruled; each for the chair before a builder wires the row): (1) A GIVEN NAME THAT IS ONE FAMOUS PERSON'S
+OWN ("Temüjin", "Tolui", "Güyük", "Batu", "Jochi", "Qubilai", "Timur") drawn as one name alone (T1, three in ten of the
+countryfolk) prints a famous whole name (N-34 point 3 (d)): the seat would guard them from T1, as the one-name guard does short
+names. (2) TWO GIVEN NAMES OF TWO WORDS ("Sati Beg", "Bayan Qutugh") read whole by the compound declaration (N-139); the second
+opens with the man's name "Bayan". (3) "Chagatai" stands as a man's name and is also a khanate's.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -156,8 +206,9 @@ a dynasty or a state, a living people, one famous person's own name, or a real c
 
 ## FOR THE ONE WHO MERGES THE LANES (N-140 point 6; start file B-1's (d))
 
-- FILES OUTSIDE DOCS CHANGED ON THIS LANE: `src/data/people/nameFormPoolsArabic.js` (new),
-  `tests/generators/people/nameRowsArabic.test.js` (new). NO HUNK YET IN A SHARED FILE.
+- FILES OUTSIDE DOCS CHANGED ON THIS LANE: `src/data/people/nameFormPoolsArabic.js`, `src/data/people/nameFormPoolsSteppe.js`,
+  `tests/generators/people/nameRowsArabic.test.js`, `tests/generators/people/nameRowsSteppe.test.js` (each new). NO HUNK IN A
+  SHARED FILE.
 - PINS BOTH LANES MAY MOVE: none yet (no birth moves).
 
 ## THE STOP (NAME FORMS C 1), by message to the chair at 12:33 UTC: the Arabic-inspired row's second push
@@ -175,41 +226,43 @@ the three forms held and the row built with the nine?
 THE CHAIR'S WORD, read at 12:37 UTC (its messages of 12:21 and 12:22 UTC, sent before this STOP): THE OWNER'S LINE FALLS
 SOONER; the first push is the sitting's whole goal; N-20 point 6 (g) is RELEASED in one half (no separate reader: the seat
 authors each row with its meaning, its ground and its check) and KEPT in the other (THE CHAIR RULES THE ROWS AND THE OWNER IS
-SHOWN THEM BEFORE A BUILDER WIRES THEM; the second push waits for that word). The research lane's Arab women stand as read. So
-the STOP's question waits with the rows for the next chair.
+SHOWN THEM BEFORE A BUILDER WIRES THEM; the second push waits for that word). The research lane's Arab women stand as read. THE
+STOP RULED (the chair's message of 12:38 UTC), (a), FOR THE WIRING: A PART BEFORE THE GIVEN NAME IS DECLARED DATA OF THE ROW (the
+kunya, each title of reign, each honorific, declared whole); the one reader finds the given name after a declared leading part and
+nowhere by shape or guess; the later mention, the possessive, the one-name guard and the town's ledger read the given name; the
+guarantee grows with it, red first, in every reader of a whole name and in what a served page withholds; the shared reader's hunk
+the fewest lines, listed for the one who merges, read by the chair line by line; a declared leading part that is also a given
+name in any culture's pool is a STOP; if the three forms cannot close whole, the row is wired with the nine and the three listed
+as held.
 
 ## RESUME PLAN (NAME FORMS C 1's, current: a successor on another account starts here alone)
 
-Read COMMON, the start file C-1 (and what it takes by pointer), this STATE whole, N-140 point 6 and every newer entry naming the
-name forms; the name forms' own lane's STATE (its newest part) before each row. Remake a clean worktree outside the repository
-and, for births, a probe through a scratch vitest config, as NAME FORMS BUILD 9's RESUME PLAN words it. THE EDGE GUARD (N-120
-point 2 (b)) before a push that changes an import under `src`.
-1. UNIT 1, THE ARABIC-INSPIRED ROW'S FIRST PUSH (the pools above), IS BUILT AND PUSHED (`9791fea4ae7f`); no birth moves. It is the sitting's whole goal by the chair's word of 12:21 UTC.
-2. NEXT, FOR THE NEXT CHAIR, NOT A BUILDER: read the table THE ROWS FOR THE CHAIR'S RULING above row by row, rule each (the
-   seat would strike "al-Mujahid"), show the owner the rows, and rule THE STOP's question (a part before the given name: the
-   reader takes it as declared data, or the three forms are held). Only then seat the builder that wires the row. A row the chair
-   strikes leaves the data file and its guard in one commit.
-   THEN, THE ROW'S SECOND PUSH (a builder, on that word): the row `arabic` in `nameFormRows.js` reading `nameFormPoolsArabic.js` (one import line and one
-   row, in the form the Latin-inspired row has there), and the maker's branch for its forms (`nameMaker.js`, the fewest lines),
-   with the particles declared in `nameForms.js` ("ibn", "bint" reads 'father'; "Abu", "Umm" before the given name; "the" a
-   byname, plain). The forms and weights: NAME FORMS MEASURE 2's table (A1 to A12, the standings' rows) as N-20 point 3 (b), (c)
-   and N-34 point 3 rule them: no one name alone; the kunya double for women; a sovereign a title of reign before the name, a
-   woman who rules "al-Malika"; the house's name its kin's, six in ten of its servants', a fifth of the high; a fifth of the high
-   men an honorific; no pair of `ARABIC_PAIRS_OF_HISTORY`; a woman's "-iyya" and "bint"; the later mention and the possessive as
-   N-20 point 6 (c) and (d) column them. A face with no trade's word takes the father's form in its place. Red first, plants,
-   ten people a tier old beside new, the moved reds run by name base beside tree.
-3. THEN THE STEPPE-INSPIRED ROW (the Mongols' one list, `names-check-b/FOR-THE-BUILDER.md` on `lane/names-check-b-2026-12-14`),
-   two pushes the same way; N-20 point 4 and N-34 point 3 (b) rule it. WHILE THE STOP WAITS its FIRST push (pools only, no
-   birth moved) may go first, the order of work being the seat's to choose (N-96 (b)). Its sources, read at this seat: the
-   lists' `steppe` entries the peoples' count leaves unmarked (the men's 49, the women's 22, the clans' 21 Mongol clans with
-   Barlas, Kereit, Naiman and Ongut; "Borjigin" becomes "of the Golden Kin"; the second spellings Tayichi'ud, Ongirad and
-   Önggirad, and the list's own doubles Khubilai/Qubilai, Mongke/Möngke, Ügedei/Ögedei, Yesukhei/Yisugei, one kept each); the
-   Mongols' 88 that stand; the measure's T1 to T8 and its DATA line (traits, office words and consort clans to author, each by
-   search). OPEN FOR THAT ROW'S WIRING: a given name that is one famous person's own ("Chinggis", a title; "Temüjin", "Tolui",
-   "Güyük") drawn as one name alone would print a famous whole name (N-34 point 3 (d)).
+BOTH ROWS' FIRST PUSHES ARE BUILT AND PUSHED; NO SECOND PUSH IS BEGUN, by the chair's word of 12:22 UTC. Read COMMON, the start
+file C-1 (and what it takes by pointer), this STATE whole, and every chair's entry newer than N-140 naming the name forms.
+1. FOR THE NEXT CHAIR, NOT A BUILDER: read THE ROWS FOR THE CHAIR'S RULING (the Arabic-inspired, 58 rows) and THE
+   STEPPE-INSPIRED ROWS FOR THE CHAIR'S RULING, row by row; rule each (the seat would strike "al-Mujahid"); rule the Steppe-inspired
+   row's three OPEN FOR THE WIRING; show the owner the rows. A row struck leaves the data file and its guard in one commit. Only
+   then seat a builder, one culture a sitting.
+2. THE ARABIC-INSPIRED WIRING (a builder, on that word), its second push: the row `arabic` in `nameFormRows.js` reading
+   `nameFormPoolsArabic.js` (one import line and one row, in the form the Latin-inspired row has there), the maker's branch for its
+   forms (`nameMaker.js`, the fewest lines), the particles in `nameForms.js` ("ibn", "bint" read 'father'; "the" a byname, plain),
+   and THE PART BEFORE THE GIVEN NAME AS THE STOP WAS RULED ABOVE (the reader's hunk the fewest lines; a leading part that is a
+   given name in any pool is a STOP: "Amin" and "Malik" are given names, so check each title and honorific word first). The forms
+   and weights: NAME FORMS MEASURE 2's table (A1 to A12) as N-20 point 3 (b), (c) and N-34 point 3 rule them: no one name alone; the
+   kunya double for women; the sovereign's title of reign before the name, a woman who rules "al-Malika" with her house's form; the
+   house's name its kin's, six in ten of its servants', a fifth of the high; a fifth of the high men an honorific; no pair of
+   `ARABIC_PAIRS_OF_HISTORY`; "bint" and "-iyya" for a woman; a woman's own trade the man's form carried over or A1 (N-34 point 3
+   (c)); a face with no trade's word takes another form; the later mention and the possessive as N-20 point 6 (c) and (d) column
+   them. Red first, plants, ten people a tier old beside new, the moved reds run by name base beside tree, the edge guard.
+3. THE STEPPE-INSPIRED WIRING, its second push, the same way: T1 to T8 as N-20 point 4 and N-34 point 3 (b) rule them; particles
+   "of the" (kin), "son of", "daughter of", "of" (a town), "the" (a trait or an office), plain; a wife's consort clan; the lord's
+   poorer clansmen where the town holds that power; the title after the name is the honorifics' table's and not this row's (N-20
+   point 6 (a)).
+4. THEN the Arabic-inspired shortfalls may be searched again by a later seat (trade words, nicknames, tribes, place-words), each
+   row to the chair before it is built.
 
 ## THE CLOSE (NAME FORMS C 1)
 
-`NAME FORMS C 1 BUILT`: the Arabic-inspired row's first push (`9791fea4ae7f`), its rows tabled for the chair's ruling above, and
-this STATE. No birth moved; no shared file changed; nothing unpushed at the close. The second push waits for the chair's ruling
-of the rows and the owner's showing (the chair's word of 12:22 UTC).
+`NAME FORMS C 1 BUILT`: the Arabic-inspired row's first push (`9791fea4ae7f`) and the Steppe-inspired row's first push (this
+commit), both rows tabled for the chair's ruling above, and this STATE. No birth moved; no shared file changed; nothing unpushed
+at the close. Each second push waits for the chair's ruling of the rows and the owner's showing (the chair's word of 12:22 UTC).
