@@ -114,3 +114,23 @@ FROM `rus.md`, under its head FOR THE BUILDER, unchanged:
 - Today's clean men's list holds modern forms of church names (Aleksander, Dimitri, Nikolai, Sergei, Evgeny, Maxim, Vadim, Egor, Denis).
 - Pair of one name in today's clean list: Daria and Darya.
 - THE WOMEN'S LIST STANDS 18 SHORT, listed with its shortfall (the chair's ruling of 07:38 UTC on 2026-12-14); the eight church-calendar names are KNOWN, with a note.
+
+## Mongols (from `names-research/mongols.tsv` and `mongols.md`, read at `f2be71d8`)
+
+THE ENTRIES THAT STAND, 39.
+
+- `given-m`, 24: Temüjin, Qasar, Belgütei, Temüge, Bo'orchu, Boroqul, Tolui, Güyük, Ariq-Böke, Qaidu, Toqta, Tegüder,
+  Baidu, Geikhatu, Mengü-Temür, Jürchedei, Quyildar, Daritai, Quchar, Tarqutai, Qabul, Ambaqai, Nogai, Shigi-Qutuqu.
+- `given-f`, 15: Alan-Qo'a, Qulan, Yisügen, Al-Altan, Oghul-Qaimish, Chabi, Nambui, Bulughan, Möge, Begtütmish,
+  Gürbesü, Qojin, Tümelün, Kököchin, Qutui. (Alan-Qo'a is the chronicle's foremother of legend, read by eye only:
+  build it unless the chair strikes it.)
+
+DO NOT BUILD: Tayang, Buiruq (STRUCK: titles); Abiqa (STRUCK: the same name as today's Ibaka); Qorchi, Mönglik,
+Bodonchar, Ebegei, Kelmish (NOT FOUND). The men stay 4 short and the women 34 short.
+
+FROM `mongols.md`, under its head FOR THE BUILDER, unchanged:
+
+- Keep one spelling: the scholars' romanisation with q, ü, ö; the apostrophe between vowels; two words hyphenated.
+- Güyük is a man's name: today's women's list holds it (marked); Hoelun and Borte stand in the men's list (marked).
+- Pairs of one name in today's clean men's list: Möngke and Mongke, Qubilai and Khubilai, Ögedei and Ügedei, Yesukhei and Yisugei.
+- THE WOMEN'S LIST STANDS ABOUT 31 SHORT, listed with its shortfall (the chair's ruling of 07:38 UTC on 2026-12-14).

@@ -31,6 +31,7 @@ no name of its own.
 | Indo-Aryan (row D) | `f2be71d8` | 48 (17 men, 24 women, 7 second) | 24 (13 KNOWN, 11 SEEN) | 16 | 8 | 1 (Hammira) | 0 of 11 | SOUND |
 | Chinese (row E) | `f2be71d8` | 60 (18 men, 22 women, 20 family) | 32 (19 KNOWN, 13 SEEN) | 30 | 1 (Xiaoyu) | 1 (Hongfu) | 1 of 13 | SOUND |
 | Rus' (row F) | `f2be71d8` | 54 (25 men, 29 women) | 32 (21 KNOWN, 11 SEEN) | 25 (3 as corrected) | 6 | 1 (Dobrodeia) | 0 of 11 | SOUND |
+| Mongols (row G) | `f2be71d8` | 47 (29 men, 18 women) | 28 (20 KNOWN, 8 SEEN) | 23 | 5 | 3 (Tayang, Buiruq, Abiqa) | 0 of 8 | SOUND |
 
 - NORSE: 23 of the 24 new women's names stand; Aslaug is not found as an ordinary woman's name of the age (only the
   legendary queen and a later Norwegian use). With Iðunn kept from row A, the fill stands at 23 against the 16 the
@@ -66,6 +67,13 @@ no name of its own.
   church-calendar rows, Paraskeva, Vasilisa, Feodora and Anisia (not in the letters' list as the search showed it) and
   Domna (shown only in the 14th century); Feodosia, Pelageia and Akulina stand by letters of the 12th century. Every
   searched `SEEN` row stands. By eye: no name repeats today's list (Ulita and today's Uljana are two names).
+- MONGOLS: 24 of the 29 men stand, against 28 lacked by the name: THE MEN STAY 4 SHORT. Tayang and Buiruq are STRUCK
+  by eye, titles by their own rows; Qorchi and Mönglik are NOT FOUND; Bodonchar is shown only as the forefather of
+  legend. 15 of the 18 women stand, against 49 lacked: THE WOMEN STAY 34 SHORT. Abiqa is STRUCK by eye as the same
+  name as today's Ibaka (Ibaqa Beki); Ebegei and Kelmish are NOT FOUND. Every searched `SEEN` row stands. Alan-Qo'a (a
+  `SEEN` row out of the sample) is the foremother of legend, the kind Bodonchar is: read by eye only. The second
+  research lane at `8fa3caa1` and after also holds a Mongol file; this seat read the first lane's, as N-123 6 (a) gives
+  the Mongols to that lane, and said so to the chair.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -81,10 +89,17 @@ no name of its own.
 ## RESUME PLAN
 
 A successor (on any account) starts from this file alone. Read COMMON-NINETEENTH and the start file on the chair's
-record, the chair's entries newer than N-123 that name this seat, then this file. DONE: the Norse women, the Arab, the Gaels, the Indo-Aryan, the Chinese, the Rus'. NEXT, in
-order: the Mongols, on `lane/names-research-2026-12-14`
-under `docs/chair/2026-12-13/nineteenth/names-research/` (each `.tsv` and `.md`); then the Nahua, the Maya, the Greek
+record, the chair's entries newer than N-123 that name this seat, then this file. DONE: the Norse women, the Arab, the Gaels, the Indo-Aryan, the Chinese, the Rus', the Mongols (all seven of the first lane, read at its tip
+`f2be71d8a5702df8d8abbeccc88bd86e54036575`). NEXT, in order: the Nahua, the Maya, the Greek
 of the polis and the Japanese on `lane/names-research-b-2026-12-14` under `names-research-b/`, as each is pushed. For
 each: fetch the lane by name, write the commit read, read as above, write `CHECK-<people>.tsv` (row, name, list,
 verdict, shown_by, note), add a line to the table above and the people to `FOR-THE-BUILDER.md`, push by `git push origin
 HEAD:refs/heads/lane/names-check-2026-12-14` (never an equal head), and send the chair one short message.
+
+AT THIS SEAT'S CLOSE (its line, by its own estimate): the first lane's seven peoples are read whole. NOTHING of the
+second lane (`lane/names-research-b-2026-12-14`) is read: a successor begins at the Nahua there, and first asks the
+chair which Mongol file stands if the second lane's `names-research-b/mongols.tsv` is still on that lane. Messages
+sent to the chair: the Norse result; the Arab to the Rus' results; this close. The heroines of tales read by eye and
+not struck (Chinese Yingying, Wa, Yinniang; Mongol Alan-Qo'a; Indo-Aryan Yashovati) are named to the chair to strike
+or keep.
+
