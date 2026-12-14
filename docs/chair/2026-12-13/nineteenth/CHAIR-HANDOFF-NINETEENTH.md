@@ -10591,3 +10591,50 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     `555ab6d15182eac04975120035376c08b9dbc137`, in the tenth place (N-131 point 3).
   - 5. NAMES PAIR 2, UNIT 8 PUSHED: the guarantee's own test stands on its lane, three plants, its particulars by
     message alone. THE CHAIR'S READING OF IT IS OWED before the lane is named to the joiner.
+
+- **N-133 MERGE 34 MADE AND THE JOINER'S SUCCESSOR SEATED; TWO FALSE FINDS ON THE FIRST SCREENS RULED; THE PAIR'S
+  GUARANTEE READ; THE LAST PLAIN SEAT'S SMALL ROWS READ (written 10:12 UTC on 2026-12-14).**
+  - 1. THE JOIN.
+    - (a) CLOSED AT ITS LINE: `FIFTH JOIN 7 MERGED 70ef5a9c20969d01295aa7f899184c132b7a87cc`; merges 29 to 34 made and
+      pushed, nothing cured, nothing recorded again. MERGE 34 (`0af4c4d2ee1c727a2b8feff4098d296358478c17`, the houses'
+      names' rows' lane at `fc133b689f1a33b3de8ea6e7ff24eafa7e8460f1`), read by the chair from its row and its plan:
+      no conflict; the edge guard green, no edge added; the door's guarantee green; cured by the merge: the totality's
+      case whole, the anchors' walker's ten rows, six files of the callers' scan; every red case red at the first
+      parent. THE LANE'S OWN: new body rows of the powers' proving page under cases already red, for the cures'
+      builder.
+    - (b) SEATED: FIFTH JOIN 8, `session_01FbPLbegTv46emUS32okvXH`, 10:11 UTC on 2026-12-14, at that tip. Named to it:
+      MERGE 35, the voices' lane at `344a6acd544c3a0737479943f5637ddd32614443`; MERGE 36, the cures' lane at
+      `1eab5248f7d0ffe130787ddfd777a4c1c8f190b5`. Both shas are newer than its predecessor's plan holds and replace
+      them (N-128 point 4).
+  - 2. THE FIRST SCREENS' READER (unit 1 at `dc71b92daa05c3f65140be7a4cd9ff09fada262a`), TWO FALSE FINDS SENT AT ONCE,
+    each read in the code by the chair and RULED.
+    - (a) THE LANDING'S BUTTON THAT FORGES THE SAMPLE EXACTLY forged, for a visitor with no account, a random town
+      under the sample's name. WHY: that one caller did not ask the curated fork's intent its three sisters ask.
+      RULED: THE LANDING'S EXACT FORGE IS A CURATED FORK AND ASKS THE CURATED FORK'S INTENT. No new exemption: the
+      owner's ruling of the curated fork is asked for by one caller more of the same kind. THE GUARANTEE: FOR A
+      VISITOR WITH NO ACCOUNT THE BUTTON'S OUTPUT EQUALS THE FROZEN ARTIFACT, OR THE BUTTON SAYS WHY NOT. JOIN CURES
+      9's first unit now, red first, one plant; anything of the gate itself stays a kept stop.
+    - (b) TWO HELPS ON THE PAGE THAT MAKES A SETTLEMENT name what their controls do not offer (a third threat's old
+      name; four levels of magic where the control asks yes or no). RULED: EVERY HELP ON THAT PAGE IS READ AGAINST ITS
+      CONTROL: ITS TITLE IS THE CONTROL'S OWN LABEL; IT NAMES NO OPTION THE CONTROL DOES NOT OFFER; TWO SENTENCES AT
+      MOST. PLAIN LAST 1's, with the pills, before the Guide; one case more in the pills' test.
+    - (c) Told to the owner in plain words at 10:10 UTC.
+  - 3. JOIN CURES 9, units 1 to 3 pushed (`e5c5f08e2832adf61e4a50ce78a57660d54b75d9`): the join merged at merge 33
+    with no conflict; the nine cases cured as briefed (one pending row with its ruling; two dead allowances out, the
+    walker's planted example re-aimed, signed by the seat; one row re-keyed). SIGNED BY THE CHAIR: one row more of the
+    prose figures' baseline leaves, its line gone, no row added. RULED: THE LIVE DOSSIER'S HEAD WRITES "population"
+    WHOLE (N-110 point 5 (b)), built by this seat, its pending row struck. ORDERED: its second merge of the join, at
+    merge 34, for 1 (a)'s rows, after 2 (a) is pushed.
+  - 4. PLAIN LAST 1, UNIT 2 at `98f77f90eaa415da6f7f676fefca506469da3850`: its old beside new READ BY THE CHAIR line
+    by line: THEY STAND. Beyond the brief, by the seat: the printed dossier's food figures take their separators as
+    the tab's do; a house's tags no longer print the catalogue's own flag as a word.
+  - 5. NAMES PAIR 2, UNIT 8 at `57b662215b13b3671193df0f16cf7ee6c71cd080`, READ BY THE CHAIR, the test's file whole
+    and its plants by message: THE GUARANTEE STANDS for the surfaces batch 1 wired. RULED: THE GUARANTEE'S TEST GROWS
+    WITH EVERY BATCH: each surface a later batch wires joins it in the same commit, red first wherever the surface can
+    reach a reader's page; a surface that is the maker's alone is listed in the file's head.
+  - 6. SEATED: NAME FORMS BUILD 9, `session_01FbPLbfWVejc71bR2MbsmnS`, 10:07 UTC on 2026-12-14, at
+    `ffe9153c4f1eb27b4dc89fcae9ec951d469e5305`.
+  - 7. THE VEIL'S PROOFS RUN ON: by the seat's own status about a sixth of the jobs were done at 09:45 UTC, so their
+    end falls later than N-128 point 1 (e) said. Nothing of the veil is named to the joiner before they stand.
+  - 8. THE PLACES. TEN RUN: FIFTH JOIN 8, NAMES ROWS BUILD 8 (closing), SERVER-VEIL 31, NAMES PAIR 2, PLAIN LAST 1,
+    FIRST SCREENS READ 1, NAME FORMS B 1, NAME FORMS BUILD 9, JOIN CURES 9, NAMES ROWS B 1.
