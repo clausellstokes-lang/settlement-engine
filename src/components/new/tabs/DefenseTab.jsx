@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from 'react'; import { churchLineShown } from '../../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { safetyLineSaidOnce } from '../../../domain/display/guardLineUnderTheLaw.js';
 import { FS, swatch, MUTED } from '../../theme.js';
 import { serif, Section } from '../Primitives';
@@ -23,7 +23,8 @@ import { edged } from '../../../design/edgedBox.js';
 import { isVeiled } from '../../../domain/display/galleryVeil.js';
 import { crisisSummaryForSurface } from '../../../domain/crisis/crisisSummaryVantage.js'; import { pickKeyOf } from '../../../domain/display/pickKey.js';
 // THE FORCE CARD PRINTS A HOUSE AS THE ROSTER DOES (R3-TABS-5, the chair's ruling (a)): through the label seam.
-import { institutionDisplayName } from '../../../domain/display/institutionDisplayName.js';
+// NAMES BUILD 2, unit 2 (CN-4): a force card's house through the door, handed the tab's settlement.
+import { institutionDisplayNameShownIn, institutionStoredNameShownIn } from '../../../domain/display/institutionDisplayNameShown.js';
 // THE ONE PARAGRAPH RENDERER (owner finding 2026-09-18). Every position on this tab used to
 // map its drawn sentences to one `<p>` EACH, so a five-lens position printed five paragraphs
 // that each opened on the town's name. The DRAW is unchanged: the lines handed over are the
@@ -375,7 +376,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
   // name now goes through the seam the roster prints a house with; the dedupe below and every match keep the raw key.
   const ForceCard = ({inst:i,accent}) => (
     <div style={{background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',borderLeft:`3px solid ${accent||'#6b5340'}`,padding:'9px 12px',marginBottom:6}}>
-      <div style={{fontSize:FS.md,fontWeight:700,color:swatch.inkMag,marginBottom:i.desc?2:0}}>{institutionDisplayName(i)}</div>
+      <div style={{fontSize:FS.md,fontWeight:700,color:swatch.inkMag,marginBottom:i.desc?2:0}}>{institutionDisplayNameShownIn(i, /** @type {never} */ (r))}</div>
       {i.desc&&<div style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch.inkMag3,lineHeight:1.4}}>{institutionDescShown(i, r, { audience: publicDossierPassed ? 'reader' : 'owner' })}</div>}
     </div>
   );
@@ -417,7 +418,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
               Crisis tab, which the owner's own view registers (OutputContainer.jsx :: hasCrisisTab: not a player view, not a
               shared page); there this box leaves it to that tab. A player view and a shared page carry no Crisis tab, so they
               keep it here, exactly as before. */}
-          {stressObj?.viabilityNote&&(playerView||publicDossier)&&<p style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch['#5A3A10'],fontStyle:'italic',margin:0,lineHeight:1.4}}>{stressObj.viabilityNote}</p>}
+          {stressObj?.viabilityNote&&(playerView||publicDossier)&&<p style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch['#5A3A10'],fontStyle:'italic',margin:0,lineHeight:1.4}}>{churchLineShown(stressObj.viabilityNote, r)}</p>}
           {/* DS-DEF-8: what the override means for this town, in its own voice. */}
           <ProseBlock lines={statusLines} settlementName={r.name} tier={r.tier}
             style={{fontSize:proseFontSize(FS.xs, isMobile),color:swatch['#3A2A10'],lineHeight:1.5,margin:'6px 0 0',fontStyle:'italic'}}/>
@@ -534,7 +535,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
                 const mark = criminalOpMark(r, name);
                 return (
                   <div key={i} style={{background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',borderLeft:'3px solid #8b1a1a',padding:'8px 12px'}}>
-                    <div style={{fontSize:FS.sm,fontWeight:700,color:swatch.danger,marginBottom:(note||mark)?3:0}}>{name}</div>
+                    <div style={{fontSize:FS.sm,fontWeight:700,color:swatch.danger,marginBottom:(note||mark)?3:0}}>{institutionStoredNameShownIn(name, /** @type {never} */ (r))}</div>
                     {mark&&<div style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch.danger,fontWeight:700,lineHeight:1.4,marginBottom:note?2:0}}>{mark}</div>}
                     {note&&<div style={{fontSize: proseFontSize(FS['11.5'], isMobile),color:swatch['#5A3A2A'],lineHeight:1.4}}>{note}</div>}
                   </div>
@@ -561,7 +562,7 @@ export function DefenseTab({ settlement:r, narrativeNote, publicDossier: publicD
                 // repeats a sentence the public-order paragraph above already printed (a slave
                 // revolt's "Active armed conflict between revolt participants …") keeps its name
                 // and the rest of its description; the sentence is said once, up there.
-                const desc = sentencesNotIn(ct.desc, safetyLine);
+                const desc = sentencesNotIn(churchLineShown(ct.desc, r), safetyLine); // SOUTH ASIAN BUILD 1, U1
                 return (
                 <div key={i} style={{background:swatch['#FAF8F4'],border:'1px solid #e0d0b0',padding:'7px 10px'}}>
                   <div style={{fontSize:chromeFontSize(FS.xs, isMobile),fontWeight:700,color:swatch.inkMag2,marginBottom:desc?2:0}}>{ct.type}</div>

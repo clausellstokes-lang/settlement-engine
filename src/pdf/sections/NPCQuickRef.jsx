@@ -9,7 +9,7 @@
  * Editable: nothing — this page is a stable index. Edits live on the detailed
  * sheets in chapter 13.
  */
-import { View, Text } from '@react-pdf/renderer';
+import { View, Text } from '@react-pdf/renderer'; import { titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { PageChrome } from '../primitives/PageChrome.jsx';
 import { ChapterBand, ChapterHeadline } from '../primitives/Dense.jsx';
 import { Pill } from '../primitives/Pill.jsx';
@@ -82,7 +82,7 @@ function NPCRow({ npc, index }) {
 }
 
 export function NPCQuickRef({ settlement, narrativeMode, vm }) {
-  const all = vm?.npcs?.sorted || [];
+  const all = (vm?.npcs?.sorted || []).map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); return t === n?.title ? n : { ...n, title: t }; }); // SOUTH ASIAN BUILD 1, U1: the title in the culture's words
   const index = vm?.entityIndex; // Phase-D id»card resolver
   // Two columns side-by-side, balanced
   const half = Math.ceil(all.length / 2);

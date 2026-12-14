@@ -1,0 +1,41 @@
+/**
+ * domain/display/meatLineElsewhere.js - THE BUTCHER'S MEATS BY CULTURE (SOUTH ASIAN BUILD 1, unit U2; the chair's ruling
+ * E-150 point 3 (b): "the meat line for all five cultures that are not European, each from its own profile's foodways
+ * line"; the measure: SOUTH ASIAN MEASURE 1's REPORT (2), the meat row, `institutionServices.js:599, 1882`).
+ *
+ * The butcher's service is stored at birth as "Beef, pork, mutton. Slaughtered and dressed on premises or nearby." In a town
+ * of the five cultures outside the six (`churchWordCultures.js`) it prints that culture's meats, at print, where the
+ * service prints (`townOffers.js :: servicesShownOf`): no pork where the culture's profile names none, and none of the Old
+ * World's herds in the Mesoamerican-inspired, whose world kept none of them. The six, and a record that names no culture,
+ * print today's line. The hunger twin ("Whatever meat can be had ...") prints as stored everywhere. Nothing stored moves.
+ * Every line is a NEW WORDING under the owner's veto (STATE, old beside new).
+ *
+ * Pure: no randomness, no clock, no write.
+ *
+ * @enforced-by tests/domain/display/meatLineElsewhere.test.js
+ */
+import { resolveSettlementCulture } from '../resolveCulture.js';
+import { churchWordsHeld } from './churchWordCultures.js';
+
+/** The butcher's stored meats, as `institutionServices.js` writes them (the sentence's head; its tail stands). */
+const STORED_MEATS = /^Beef, pork, mutton\. Slaughtered and dressed on premises or nearby\.$/;
+
+/** @type {Readonly<Record<string, string>>} culture -> the butcher's line there */
+export const MEAT_LINE_BY_CULTURE = Object.freeze({
+  south_asian: 'Goat, mutton, fowl. Slaughtered and dressed on premises or nearby.',
+  arabic: 'Mutton, goat, fowl. Slaughtered and dressed on premises or nearby.',
+  east_asian: 'Fowl, fish and game. Dressed on premises or nearby.',
+  mesoamerican: 'Turkey, game and fish. Dressed on premises or nearby.',
+  steppe: 'Mutton, horse and goat. Slaughtered and dressed on premises or nearby.',
+});
+
+/**
+ * A service's description as this town prints it: the butcher's stored meats in the culture's own; any other line as given.
+ * @template T @param {T} desc @param {Parameters<typeof churchWordsHeld>[0]} record @returns {T}
+ */
+export function meatLineShown(desc, record) {
+  if (typeof desc !== 'string' || !STORED_MEATS.test(desc) || churchWordsHeld(record)) return desc;
+  const culture = resolveSettlementCulture(record);
+  const line = culture != null && Object.hasOwn(MEAT_LINE_BY_CULTURE, culture) ? MEAT_LINE_BY_CULTURE[culture] : null;
+  return /** @type {T} */ (/** @type {unknown} */ (line ?? desc));
+}

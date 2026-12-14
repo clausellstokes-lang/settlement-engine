@@ -148,8 +148,8 @@ export function temperOf(npc) {
   return TEMPERS.includes(d) ? d : DEFAULT_TEMPER;
 }
 
-/** @param {Record<string, unknown>} npc @returns {{ id: string, name: string, role: string, temper: string }} */
-const speakerOf = (npc) => ({ id: str(npc.id), name: str(npc.name), role: str(npc.title) || str(officeAsHeld(npc)), temper: temperOf(npc) });
+/** @param {Record<string, unknown>} npc @param {unknown} [s] the town (U1b (3)) @returns {{ id: string, name: string, role: string, temper: string }} */
+const speakerOf = (npc, s) => ({ id: str(npc.id), name: str(npc.name), role: str(titleShownIn(str(npc.title) || str(officeAsHeld(npc)), /** @type {never} */ (s), npc.gender)), temper: temperOf(npc) }); // SOUTH ASIAN BUILD 2, U1b (3): the byline's role word in a town of the five
 
 /**
  * Whether a line's speaker rule takes this person on this card (the writer's `speaker` column; an unknown mouth takes no
@@ -444,14 +444,14 @@ function composePlan(s, options) {
       if (d.tie) pageTies.add(d.tie);
       if (d.pool === MISSING_HOME_POOL) homeSaid = true;
     }
-    const note = /** @type {{ note?: string | null }} */ (/** @type {unknown} */ (drawn.line)).note; /* RUMORS 1: a whisper's suspicion carries the maker's note (N-107 point 2 (f)) */ return { kind: card.kind, id: card.id, tab: card.tab, lineId: drawn.line.id, text: /** @type {string} */ (drawn.text), speaker: speakerOf(npc), liar: note ? { inTruth: note } : null };
+    const note = /** @type {{ note?: string | null }} */ (/** @type {unknown} */ (drawn.line)).note; /* RUMORS 1: a whisper's suspicion carries the maker's note (N-107 point 2 (f)) */ return { kind: card.kind, id: card.id, tab: card.tab, lineId: drawn.line.id, text: /** @type {string} */ (drawn.text), speaker: speakerOf(npc, s), liar: note ? { inTruth: note } : null };
   };
 
   /** @param {VoiceCard} card @param {Set<string>} tempers @returns {boolean} the card won a speaker (the cap counts it) */
   const speak = (card, tempers) => {
     if (liarCard && card === liarCard && liar) {
       const temper = temperOf(liar.npc);
-      quotes.set(ck(card), { kind: card.kind, id: card.id, tab: card.tab, lineId: str(liar.line.id), text: liar.text, speaker: speakerOf(liar.npc), liar: { inTruth: str(liar.line.inTruth) } });
+      quotes.set(ck(card), { kind: card.kind, id: card.id, tab: card.tab, lineId: str(liar.line.id), text: liar.text, speaker: speakerOf(liar.npc, s), liar: { inTruth: str(liar.line.inTruth) } });
       tempers.add(temper);
       outcome.set(ck(card), 'quote');
       speakers.set(ck(card), str(liar.npc.id));
@@ -513,6 +513,6 @@ function composePlan(s, options) {
   }
   return { quotes, outcome, speakers, order, cards };
 }
-import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
+import { officeAsHeld } from '../../data/officeHolderForms.js'; import { titleShownIn } from '../display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 2, U1b (3); CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 export { rootsLineOf } from './roots.js'; // PEOPLE VOICES 1 (N-96 point 2): the card's roots line rides the quote's own lazy import; at the end of the file, so no cited line moves
 export { bondLineOf } from './bonds.js'; // PEOPLE VOICES 2 (N-108 point 1 (b)): the card's bond line rides the same lazy import

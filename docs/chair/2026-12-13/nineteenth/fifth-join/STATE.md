@@ -1,5 +1,64 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 6: STATE (kept current at every push; FIFTH JOIN 5's, 4's, 3's, 2's and 1's sections below are left as they were)
+
+`git rev-parse HEAD` at seating: 728f4b5e7c1866c2048bc5ca046e8668b268dc40, equal letter for letter to the lane read by name.
+Seat: FIFTH JOIN 6, the joiner seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB).
+Session: session_01FbPLbdt6NRi2bHxeQyRnf1. Seated at 05:46 UTC on 2026-12-14 (N-115 point 3 (b), N-116 point 1).
+Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-FIFTH-JOIN-6.txt` on the record at `f361addf05`, sha256
+`838da36476e645704a4b6564a7b7bd131462632489e7d32bcec27a02459bd7d8`, checked at seating. THE ORDER: each lane the chair
+names by sha, the house names' lane first; a wide lane measured before it is begun; this seat cures nothing.
+
+## STEP 1, THE BASE (05:47 to 05:49 UTC)
+
+The checkout unshallowed whole; `npm ci` exit 0. By COMMON point 16 (d) the base is FIFTH JOIN 5's: ratchet 167 / 167,
+strict 1,113 / 1,113, lint 0 errors and 40 warnings.
+
+## MERGE 24, MEASURED BEFORE IT WAS BEGUN (05:48 to 05:50 UTC), A STOP SENT, RULED
+
+`git merge-tree` (no write) of the house names' lane at `393f566eaef4` against `728f4b5e7c18`: merge base `c96026e7cf8e`;
+the lane 56 ahead and 789 behind (the chair's 783 was read before merge 23; the chair ruled 789 stands); 135 files of
+the lane; 15 files changed by both sides, every one differing, none under `docs`. FOUR CONFLICTS (the lane's part FOR THE
+JOINER names only NAMES BUILD 6's shared files against an older join): `npcComponents.jsx`, `EconomicsTab.jsx`,
+`voicePlan.js` (two regions), `DefenseSecurity.jsx`. Sent to the chair as a STOP at 05:50 UTC with the union of each.
+RULED by the chair's message of 06:05 UTC: make the merge with the four unions as tabled.
+
+## THE TABLE OF MERGES (FIFTH JOIN 6)
+
+| n | lane | sha merged | merge commit | conflicts | the lane's own tests | the hook's gates |
+|---|---|---|---|---|---|---|
+| 24 | THE HOUSE NAMES', `lane/names-build-2026-12-13` (NAMES BUILD 1 to 6; CLOSED; named at seating) | `393f566eaef41df2355da7fd1ba822106af6366c` (read by name at 05:47 and 06:05 UTC: equal) | `ab194da51e97c55847c65c6477731264f8c95e09` | FOUR, each resolved by the union the chair ruled (06:05 UTC): `npcComponents.jsx` the join's `CardRoots` import and the lane's door imports, still two lines; `EconomicsTab.jsx` the join's guard (a card that names no house prints no "Via" line) and its brace around the lane's door call; `voicePlan.js` the join's grounds block and the rumor's maker note with the lane's two-argument `speakerOf(npc, s)`, both import lines and both exports (searched in the whole tree after the union: no one-argument call is left); `DefenseSecurity.jsx` the lane's import through the door and the join's DOOR import. The lock file equal. THE OTHER ELEVEN FILES BOTH SIDES CHANGE merged clean and were read where both changed them: `serviceComponents.jsx`, `DefenseTab.jsx`, `InstitutionsTab.jsx`, `EconomicsLedger.jsx`, `economicsView.js`, `defenseDisplay.js`, `dossierViewModel.js`, `Institutions.jsx`, the prose-numerics baseline, `whoRunsThisTownDm.test.jsx` (the lane's signed re-pin): each side's lines stand. `galleryVeil.js` READ LINE BY LINE where both changed it: the join's `withoutPowersWants` on both branches of `projectShareVeil` stands; the lane adds the door's forms to `houseFormsOf`, the list of forms a withheld house is masked in, which only widens what is withheld | 101 files by name, 06:07 to 06:26 UTC: the 36 test files the merge changes, the readers of the four shared helpers it changes (ten), every file under `tests/security` that reads `galleryVeil.js` or `publicSafe.js` (56, `doorFormsWithheld` among them), the house names' callers scan and the two walkers that read every test file: 95 green, 6 red (1,361 of 1,369 tests). Every security file but one GREEN; that one, `playerFilesAtRest` (f) 1 (`src/domain/briefs/composers.js`), RED THE SAME AT BOTH PARENTS (run alone in scratch worktrees), HELD WITH THE REALM'S DOOR as merge 21's row: THE BASE'S. `displayEconStoresFacetTimber` KEEP 1 (`r2s-under_siege-metropolis-3` magic, the Bowyer's line): RED THE SAME AT BOTH PARENTS, the test file unchanged by the join since the merge base: THE BASE'S, NAMED BY NO TABLE, for the join's cures' builder. `presumedThings.walker` ARM 1 2 and ARM 2 12: the same rows as merge 23's, letter for letter: AS CLASSED. THE WALKERS, each run alone at both parents: the anchors walker adds exactly 10 in 7 files, THE LANE'S OWN batch tests (`houseNamesInteriorBatch` 1, `houseNamesNewBatchA` 2, `houseNamesSummaryRoster` 1, `houseNamesDisplayBatchB` 1, `houseNamesDisplayBatchC` 1, `houseNamesPrintBatchA` 2, `houseNamesPrintLibBatch` 2); TOTALITY adds exactly 2, the lane's own (`houseNameCallers.scan`, `doorFormsWithheld`); the generation-facing quarantine EQUAL to the join's (red there with merge 15's rows); no row of the join's lost. THE MEETING, one: `houseNameCallers.scan` 1, seven importers of the label seam that do not read the door and are in no list, every one a file of the join's side the lane never saw (`InstitutionsRoll.jsx`, `PeopleRoll.jsx`, `PowerRegister.jsx`, `institutionsView.js`, `powerView.js`, `servicesView.js` of the organic proving pages; `src/domain/rumors/rumorWords.js`); GREEN AT THE LANE'S TIP. For the join's cures' builder. NO BIRTH MOVES BY THE LANE'S STATE (its field: 317,618 printed lines, one moved, the ruled Magic line); no file of a town's making is among the conflicts | at the push of this commit: said to the chair by message |
+
+## TWO REDS OF THE JOIN'S OWN, figures only (the chair's message of 06:05 UTC, point 3), neither this seat's to cure
+
+- `tests/scripts/implementationPackets.test.js` 1 of 21 at `728f4b5e7c18`: a packet's required sentence left
+  `src/copy/en.js` at merge 19. PLAIN REST 2 cures it on its own lane; it comes with that lane.
+- THE BUILD OF THE JOINED TREE DOES NOT BOOT since merge 15 (a cycle among three chunks; the dev server is untouched).
+  FIRST PAINT 1 cures it with the first page's size. THE CLOSING READ RUNS THE BUILD, THE BUILD TESTS AND THE BOOT'S
+  SMOKE CASE BY NAME AFTER THAT LANE'S MERGE.
+
+## RESUME PLAN (FIFTH JOIN 6; kept current)
+
+1. A full clone (`git fetch --unshallow origin`), `npm ci`. This tip's gates are the successor's base.
+2. MADE: merge 24, the house names' lane at `393f566eaef4`, its four conflicts resolved as the chair ruled. Its reds as
+   its row says. Nothing recorded again; nothing cured.
+3. FOR THE JOIN'S CURES' BUILDER (JOIN CURES 6), not the joiner's, beside FIFTH JOIN 5's list below: merge 24's meeting,
+   `houseNameCallers.scan` (the seven importers named in its row: each read through the door, or named with why);
+   merge 24's walker rows (anchors 10 in 7 files, TOTALITY 2: the lane's own); `displayEconStoresFacetTimber` KEEP 1
+   (the base's, named by no table); `sourceCitationIntegrity.walker` ARM 2, four rows, RED THE SAME AT `728f4b5e7c18`
+   (run alone in scratch before this STATE was written): JOIN CURES 4's own two (merge 17's row) and two older records
+   that cite `printedFigures.js` past its end since merge 23 shortened it (the base's, named by no table).
+4. NEXT, each only at the sha the chair names after reading its close, none begun before (the chair's message of 06:05
+   UTC, point 4): the dossier's plain lane; the plain rest's lane at its merge commit; the join's cures' lane at its
+   close; the voices' lane once, at PEOPLE VOICES 4's close; the first page's (then the build, the build tests and the
+   boot's smoke case by name); the site's defects'; the name forms'; the rows'. The veil's lanes and a tab's switch are
+   not the joiner's until named.
+5. A WIDE LANE: measured first by FIFTH JOIN 5's plan point 5 below; a conflict is a STOP to the chair with each
+   region's union tabled; a red named by no table is run alone at both parents in scratch worktrees outside the
+   repository (`git worktree add --detach`, `node_modules` linked, the lock file equal); a security case green at both
+   parents and red on the merge is a STOP BY MESSAGE ALONE, its particulars in no file.
+6. THE PROGRAM MAY GO ON FROM ANOTHER ACCOUNT (N-113 point 1 (a)): a successor there starts from this STATE alone.
+
 # FIFTH JOIN 5: STATE (kept current at every push; FIFTH JOIN 4's, 3's, 2's and 1's sections below are left as they were)
 
 `git rev-parse HEAD` at seating: 0d66a34b710461685c9a1481e874a1d380e4a368, equal letter for letter to the lane read by name.
