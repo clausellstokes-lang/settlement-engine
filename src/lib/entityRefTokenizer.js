@@ -48,7 +48,7 @@ export const PRONOUN_REF_PATTERN = /⟦pronoun:([^|]+)\|([^⟧]+)⟧/g;
 // The combined scanner tokenizeProse walks: either prefix, capturing the mode in
 // group 1 so a `pronoun` hit renders verbatim. Entity captures (id, display) are
 // byte-identical to ENTITY_REF_PATTERN's, so entity segments are unchanged.
-const ANY_REF_PATTERN = /⟦(entity|pronoun):([^|]+)\|([^⟧]+)⟧/g;
+export const ANY_REF_PATTERN = /⟦(entity|pronoun):([^|]+)\|([^⟧]+)⟧/g;
 
 /**
  * @typedef {Object} ProseSegment

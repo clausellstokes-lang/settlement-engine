@@ -14,6 +14,7 @@ import { DIALS } from '../components/pageCensusWalk.shared.mjs';
 import { playersRecordAtRest } from '../../src/domain/display/playersRecordAtRest.js';
 import { playersFeedAtRest } from '../../src/domain/display/playersFeedAtRest.js';
 import { houseNameShownIn } from '../../src/domain/display/churchLinesElsewhere.js';
+import { isHideableTie } from '../../src/domain/display/galleryVeil.js';
 
 const CASES = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe', 'mixed'];
 const FORMS = ['druid circle', 'grove circle'];
@@ -35,7 +36,8 @@ describe("THE DOOR'S GUARANTEE", () => {
     const circle = t.institutions.find((/** @type {any} */ h) => h.name === 'Druid Circle');
     if (withheld) circle.priorityCategory = 'criminal';
     const printed = houseNameShownIn(circle, t);
-    t.relationships[0].description = lineNaming(printed);
+    // The line rides a tie the page serves by default: a tie of debt or of leverage starts hidden (the veil's unit 2).
+    t.relationships.find((/** @type {any} */ r) => !isHideableTie(r)).description = lineNaming(printed);
     return { t, printed };
   };
 

@@ -11,7 +11,7 @@
  * and a year of its ticks, each record stamped (`withPublicProse`) and unstamped.
  *   - GUARANTEE, per record: no served tie's text names a withheld title of its own end; and every tie of the owner's
  *     record whose text names one is served with its row and without that key;
- *   - NOT VACUOUS: across the set, the owner's ties name a withheld title of their own end, and those ties are served;
+ *   - NOT VACUOUS: across the set, the owner's ties name a withheld title of their own end, and none of those ties is served;
  *   - CONTROL: a shown person's title still prints, on the card and in the tie's text, by name.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
@@ -176,23 +176,26 @@ describe('a tie\'s text on the players\' record at rest names no role or title t
     expect(bad).toEqual([]);
   });
 
-  it('NOT VACUOUS: the owners\' ties name a withheld title of their own end, on births and on a town run forward, and those ties are served', () => {
-    const naming = RECORDS.filter((r) => r.label.endsWith('(unstamped)')).map((r) => ({ label: r.label, ties: namingTiesOf(r.owner, r.players).filter((x) => x.row) }));
+  it('NOT VACUOUS: the owners\' ties name a withheld title of their own end, on births and on a town run forward, and none of those ties is served', () => {
+    // The old premise (such ties are served) is ended by the stronger standing guarantee: a tie with a withheld end is withheld whole.
+    const naming = RECORDS.filter((r) => r.label.endsWith('(unstamped)')).map((r) => ({ label: r.label, ties: namingTiesOf(r.owner, r.players) }));
     expect(Object.entries(APPLIED).filter(([, n]) => !(n > 0)), 'every town run forward applied the product\'s events').toEqual([]);
     expect(Object.keys(APPLIED).sort()).toEqual(RUNS.map(([, seed]) => seed).sort());
     const total = naming.reduce((n, r) => n + r.ties.length, 0);
     expect(total).toBeGreaterThanOrEqual(10);
     expect(naming.filter((r) => r.ties.length > 0).length).toBeGreaterThanOrEqual(3);
+    expect(naming.flatMap((r) => r.ties.filter((x) => x.row).map((x) => `${r.label}: ${tieKey(x.tie)}`))).toEqual([]);
   });
 
-  it('CONTROL: a shown person\'s title prints by name, on the card and in the tie\'s text (veil-cure-2-town-plain, Anuradha Mehta, "the master smith")', () => {
+  it('CONTROL: a shown person\'s title prints by name, on the card and in the tie\'s text (veil-cure-2-town-plain, Govind Pandey, "the warehouse factor")', () => {
+    // The person's tie is one the page serves by default: a tie of debt or of leverage starts hidden (the veil's unit 2).
     for (const state of ['unstamped', 'stamped']) {
       const r = RECORDS.find((x) => x.label === `veil-cure-2-town-plain (${state})`);
-      const card = (r.players.npcs || []).find((c) => c.name === 'Anuradha Mehta');
-      expect(card?.title).toBe('the master smith');
-      expect(card?.role).toBe('the master smith');
+      const card = (r.players.npcs || []).find((c) => c.name === 'Govind Pandey');
+      expect(card?.title).toBe('the warehouse factor');
+      expect(card?.role).toBe('the warehouse factor');
       const ties = (r.players.relationships || []).filter((t) => t.from === card.id || t.to === card.id);
-      expect(ties.some((t) => TEXT_KEYS.some((k) => typeof t[k] === 'string' && t[k].includes('the master smith')))).toBe(true);
+      expect(ties.some((t) => TEXT_KEYS.some((k) => typeof t[k] === 'string' && t[k].includes('the warehouse factor')))).toBe(true);
       expect(faultsOf(r.label, r.owner, r.players)).toEqual([]);
     }
   });
