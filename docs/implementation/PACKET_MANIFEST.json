@@ -11161,7 +11161,7 @@
         },
         {
           "path": "src/copy/pricingPage.js",
-          "symbol": "capNote: 'A chair is given, never sold.',"
+          "symbol": "capNote: 'The chairs are not for sale.',"
         },
         {
           "path": "src/components/PricingPage.jsx",
