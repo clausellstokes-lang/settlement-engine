@@ -3214,3 +3214,27 @@ NAMED, NOT BUILT (the chair's word, one line each):
 - two records share a served id exactly where their served names key alike; rows of S5's kind may add to it (over-withholding, no
   leak);
 - a person's id minted before the first kind's cure.
+- (the chair's word, 02:04 UTC on 2026-12-14) S5's point 6: a name the maker types in another spelling. NAMED, not built.
+
+## PART D: MEASURED, BY MESSAGE ONLY (written 2026-12-14 02:04 UTC)
+The chair's second row, measured on the local chain and sent by message only; nothing built, by the chair's word.
+
+## SERVER-VEIL 28 CLOSES: BUILT, THE PROOFS WHOLE NOT YET RUN AT THIS TIP (written 2026-12-14 02:04 UTC)
+| label | word |
+| --- | --- |
+| S5 | THE RULE OF N-84 MADE EXACT, CURED BEFORE RELEASE (eb6beb168); holds; read once by the cures' reader |
+| Part D | MEASURED, sent by message only; nothing built |
+| THE PROOFS WHOLE | NOT RUN at eb6beb168: the gates (166 files) and the hash over 261 generated hides were run; the hash run of THE PROOFS and the owner's table were not (the seat's line) |
+RESUME PLAN, for the lane's next builder, who has none of this seat's messages:
+1. S5 is found by its label in its own section above: THE GUARANTEE's sentence, BUILT, THE CALLERS, THE ARMS (by case title), the
+   PLANTS. The cure is eb6beb168, its parent 213be6d7a. Its reading is the cures' reader's, by the chair's word.
+2. THE PROOFS WHOLE, at the lane's tip: the hash run from 213be6d7a to the tip (the last commit that changes a function of the
+   migration is eb6beb168), both chains, the lane's 240 records and the reader's 570 made fresh by `measure/gen-records.mjs`, by
+   `measure/jobs.sh` and `measure/compare.py` as SERVER-VEIL 27's section THE PROOFS words them; any record that differs is listed
+   and explained to the chair before a push. Then the owner's table by `measure/catalog.mjs <out> hosted|nodefaults` in both
+   trees: it must name exactly the rows this seat's section FOR THE OWNER'S TABLE names (the rule's new form, the old form gone,
+   the new helper, three bodies by their call alone), grants, rights and search paths as stated. The cost row: green at
+   eb6beb168 among the 166 files, its pin unmoved.
+3. The gate files: the 166 files that read the twin, the migration, the grants' register or the chain's harness (3,102 of 3,107 at
+   the cure, the known reds named above); the known reds as THE BASE names them.
+4. The migration stays off the owner's checklist until the reader has read S5's cure; it is applied by the owner's hands alone.
