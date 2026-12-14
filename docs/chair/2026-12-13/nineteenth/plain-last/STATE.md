@@ -13,11 +13,12 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
 |---|---|---|
 | 1 | THE BASE | DONE 11:43 UTC: `npm ci` 0; the three push gates 0 (strict 1113 of 1113, lint 0 errors 40 warnings, the base's) |
 | (iv)+(ii) | the walker's manifest entry; the account preference's line; Quick start's two words of the chair | BUILT, pushed `c129abd43` |
-| 11:54 | the chair's message: the stop's two rows SIGNED; merge 39's rows of this lane (the anchors walker, the census) | BUILT, the second push (its first commit) |
-| section 4 | Reference | BUILT, the second push (its second commit) |
-| section 5 | Frequently asked questions | BUILT, the second push (its second commit, with section 4: one file holds both) |
-| section 3 | The living world, hidden whole behind its shut door, its anchor unpublished (seating (iii)) | BUILT, the third push |
-| (b) | the share's sentences in the chair's signed words | BUILT, the fourth push |
+| 11:53 | the chair's message: the stop's two rows SIGNED; merge 39's rows of this lane (the anchors walker, the census) | BUILT, `995ac09a7` |
+| section 4 | Reference | BUILT, `32553d2d3` |
+| section 5 | Frequently asked questions | BUILT, `32553d2d3` (with section 4: one file holds both) |
+| section 3 | The living world, hidden whole behind its shut door, its anchor unpublished (seating (iii)) | BUILT, pushed `0afc54dd7` |
+| (b) | the share's sentences in the chair's signed words | BUILT, pushed `2eb8f3b5c` |
+| 7 | THE CLOSE | DONE, the last push |
 
 ### (iv) AND (ii): ONE SMALL COMMIT
 
@@ -187,14 +188,35 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
 | `src/lib/aboutMapping.js`, `src/components/HowToUse.jsx`, `tests/components/doorsGuideHowToUse.test.jsx`, `tests/components/aboutSplit.test.jsx`, `tests/components/guideGrammar.test.jsx`, `tests/ui/howToUseLivingWorld.test.jsx` | section 3 |
 | `src/components/PartyLinkView.jsx`, `src/components/organic/samples/look/registry.jsx`, `src/components/gallery/UnlistedShareBar.jsx`, `src/components/ShareToGallery.jsx`, `src/components/gallery/ManageGallery.jsx`, `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js`, the two pins | ruling (b) |
 
+### THE CLOSE OF PLAIN LAST 3 (written 12:30 UTC on 2026-12-14, near my line by my own estimate)
+
+- BUILT, every unit of my order, each pushed: (iv) and (ii) `c129abd43`; the chair's message on the stop and merge 39's
+  rows `995ac09a7`; sections 4 and 5 `32553d2d3`; section 3 `0afc54dd7`; ruling (b) `2eb8f3b5c`; this close, the push
+  after it. The chair read the first two pushes and they stand (N-139 point 4 (b) on the record).
+- A LABEL CORRECTED BY THE CHAIR (its rule 29): its message signing the two rows bore "11:54 UTC" and was sent at 11:53.
+  The two reasons banked in `tests/lint/presumedThings.widened.register.json` quote the message's own label; no ruling
+  changes by it.
+- THE GUARD AS IT STANDS: `tests/lint/appVoice.register.json` 21 rows, 22 lines; the walker's CEILING 21 and
+  CEILING_LINES 22. No Guide line remains in it.
+- FOR THE CHAIR'S SIGNING: none owed. FOR THE OWNER'S SIGNING: none (no figure, size, golden or picture taken).
+- FOR THE JOIN'S ONE TAKING, NOT TAKEN: the sameness census's three slots of "Judged at the first survey" (held by the
+  chair, N-139 point 4 (c)); any stored sample page of the look's players' face (ruling (b) 1's twin); `dossierWordsHold`'s
+  rows (the chair's message of 11:53: the join's).
+- WHAT WAS NOT BUILT, BY ROW: the opt-in checkbox's line in Share to Gallery ("... instead of the raw simulation. Viewers
+  see your refined prose; ..."), not named by ruling (b): for the chair's word. The curation panel's labels that name
+  the machinery ("Engine housekeeping"): the veil's lane's file, for the seat after its joining (ruling (c)). The words of
+  the living world's section and its index line ("The premium layer: ...") stand unread behind the Realm's door, by
+  ruling (iii); they are read when that door opens.
+
 ### RESUME PLAN, PLAIN LAST 3 (for a successor on another account, from this file alone)
 
 1. A full clone; `npm ci`; read COMMON (`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the record
    `lane/chair-2026-11-08`), `prompts/START-PLAIN-LAST-3.txt` there with what it takes by pointer, the chair's entries
    from N-136 on that name PLAIN LAST or this lane, this part of this file and OLD-NEW.md.
 2. The lane's tip is the base; its reds are those named under section 5's HOLDERS above (each other lanes').
-3. Sections 4, 5 and 3 and ruling (b) are BUILT. OWED: THE CLOSE (unit 7 of START-PLAIN-LAST-1), and the chair's word on
-   the opt-in checkbox's line named under ruling (b). (Section 3 as built: The living
+3. EVERY UNIT OF THIS SEAT IS BUILT AND PUSHED, THE CLOSE WITH THEM. A successor starts from what the chair sends next.
+   NAMED, NOT BUILT, each for the chair's word: the opt-in checkbox's line under ruling (b); the curation panel's labels
+   (ruling (c), after the veil's joining); the living world's words when the Realm opens. (Section 3 as built: The living
    world, as the seating message's point (iii) rules it (hidden whole while the Realm is shut, by the doors' one
    record, with its index line; its anchor unpublished while shut: the list of published anchors reads the doors'
    record; `aboutSplit`'s pin keeps its assertion letter for letter; a link to the anchor from another page drawn on the
