@@ -655,7 +655,10 @@ FIGURES THAT MOVE INSIDE CASES RED AT THE BASE (held red by the same case, as NA
 merged tree): `personRenameAiCopyBar` and `personRenameAiCopyServerBar` "the 245": 214 at the base, 185 on the tree;
 `personRenameAiCopyServerBar` the put-back "244": 213 to 184; `goalSentencesOnceInTown` (u) holdings moved: hamlet 51 to 56, town
 204 to 208, city 336 to 343, metropolis 931 to 934. The goldens and the manifests red by the same cases.
-GATES: lint 0 errors on the eight changed files; the hook's three gates at the push.
+GATES: lint 0 errors on the changed files. THE FIRST PUSH WAS REFUSED BY THE HOOK'S RATCHET (16:58 UTC): `nameFormPoolsGreek.js`
+line 67, a type error latent while nothing read the file (the kindreds' JSDoc cast with no step through `unknown`, TS2352). CURED by
+that step alone, no value moved (N-77 point 2 (a): a defect of a form, the cheapest honest move); the ratchet 167 of 167 again, the
+row's file 10 of 10; the push made again.
 
 ## WORDS A VISITOR WILL READ (COMMON point 9; the owner's to strike): TEN PEOPLE A TIER, old beside new
 
@@ -731,7 +734,7 @@ metropolis (nfb4-greek-metropolis-0, 80 cards), old | new
 
 ## FOR THE ONE WHO MERGES THE LANES, NAME FORMS B 4's (NAME FORMS B 2's and B 3's sections above stand)
 
-FILES OUTSIDE DOCS CHANGED BY THIS UNIT: `src/data/people/nameFormRows.js`; `src/data/people/nameForms.js`;
+FILES OUTSIDE DOCS CHANGED BY THIS UNIT: `src/data/people/nameFormRows.js`; `src/data/people/nameFormPoolsGreek.js` (this lane's own: the cast's one step); `src/data/people/nameForms.js`;
 `src/data/people/nameParts.js`; `src/generators/people/nameMaker.js`; `tests/generators/people/nameRowsGreek.test.js` (this lane's
 own); `tests/generators/bar3People2Rows.test.js`; `tests/store/personRenameAiCopyBar.test.js`;
 `tests/store/personRenameHeldForms.test.js`.

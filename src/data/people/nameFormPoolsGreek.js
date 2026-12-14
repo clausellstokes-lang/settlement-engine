@@ -64,13 +64,13 @@ export const GREEK_NEVER_ALONE = Object.freeze({
  * NAME NEVER PRINTS: the card prints "of the" and the kindred's name after the father's, for the houses of the noble
  * standing alone. Each row: [founder, the kindred as printed after "of the"].
  */
-export const GREEK_KINDREDS = Object.freeze(/** @type {ReadonlyArray<readonly [string, string]>} */ ([
+export const GREEK_KINDREDS = Object.freeze(/** @type {ReadonlyArray<readonly [string, string]>} */ (/** @type {unknown} */ ([
   ['Sostratos', 'Sostratids'], ['Nikostratos', 'Nicostratids'], ['Phormion', 'Phormionids'], ['Hipponikos', 'Hipponicids'],
   ['Thrasyboulos', 'Thrasybulids'], ['Lysikles', 'Lysiclids'], ['Archestratos', 'Archestratids'], ['Xenokles', 'Xenoclids'],
   ['Mnesikles', 'Mnesiclids'], ['Antiphon', 'Antiphontids'], ['Damon', 'Damonids'], ['Philon', 'Philonids'],
   ['Euktemon', 'Euctemonids'], ['Lykon', 'Lyconids'], ['Kleon', 'Cleonids'], ['Nikias', 'Niciads'], ['Pasion', 'Pasionids'],
   ['Charinos', 'Charinids'], ['Aristokles', 'Aristoclids'], ['Lampon', 'Lamponids'],
-].map((row) => Object.freeze(row))));
+].map((row) => Object.freeze(row)))));
 
 /**
  * THE WEIGHTS, TABLED (N-29 point 4 (g)): the measure's table (GR1 to GR4) once the trade's form (d) and the house's
