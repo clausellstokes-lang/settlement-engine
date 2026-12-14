@@ -281,13 +281,45 @@ mentionOf`, `bareWords(q.name).includes(...)`) compares one word, so a given nam
 name: two people of one sentence who share a given name of two words could both be named by it. It holds today for a father's
 form ("Bé Bhinn ingen Murdoch") and now for a kindred's; no birth of the probe shows it.
 
+UNIT 1 PUSHED: `73247abbc` (the hook's three gates: ratchet 167 of 167, strict domain 1113 of 1113, lint 0 errors).
+
+## UNIT 2, THE SLAVIC-INSPIRED ROW: (i) ITS POOLS AND TABLE AS DATA, READ BY NOTHING
+
+FILES: NEW `src/data/people/nameFormPoolsSlavic.js` (nothing imports it at this push: no birth moves); NEW
+`tests/generators/people/nameRowsSlavic.test.js` (6 cases, its guard). THE POOLS, by block (N-28 point 3 (l)):
+- THE EAST BLOCK'S GIVEN NAMES: men 73 (the list's Rus' 39 and "common to the Slavs" 9, the second reading's 25); women 44 (the
+  list's Rus' 20 and "common to the Slavs" 2, the second reading's 22). THE SOUTH BLOCK'S: men 25, women 19 (15 and 4).
+- THE ENDINGS' TABLE (N-28 point 3 (f)): 73 rows, one for every East man's given name: short, full, the woman's of each; the
+  rule and its ten named readings in the file's header and held by the guard, row by row.
+- SL2 THE NICKNAMES 22; SL4 THE FOUNDERS' HOUSES 20 of them; SL3 THE TRADES' SONS 8; SL4 THE PRINCELY "-sky", 15 prefixes by 3
+  endings; SL6 THE SOUTH'S "-ić" 29; the card's own trade's byname in plain English, 22 titles.
+RED FIRST: the guard is new with its file (red at the base: no file). ONE PLANT: "Wojciech" (a West Slav) set among the East
+men reds 2 (the given names' case and the table's); taken out, the pools' sha256 `7e81a5ff8fde59cf` before and after.
+THE SHORTFALL (N-115's bar, 70 given names a sex): East men 73 meet it; East women 44 (26 short); South men 25 (45 short);
+South women 19 (51 short). Listed, not filled: no name is invented (N-123 point 6 (b)).
+
+## SIGNED BY THE SEAT (N-96) (NAME FORMS B 2)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `nameParts.test.js` parity arm | "Bé" of "Bé Bhinn O'Brien" | "Bé Bhinn" | SIGNED BY THE CHAIR (N-138 point 4 (b)); listed here for the merger |
+| the Slavic-inspired given names (b) | | the entries `PEOPLES.tsv` marks Rus' or South Slavs with no mark or "common to the Slavs" | the predecessor's reading of "own" in the same form |
+| the West Slavs' names (b) | drawn in the East block (N-28 point 3 (l), before the count) | out: neither block's people | the newer rule, a row drawn only from its people's own (N-122 and after) |
+| the spellings (b) | Kseniya, Uljana, Darya | Ksenia, Ulyana; Darya out (Daria stands) | the second reading's one convention, "-ia" |
+| the South block's "-ić" (b) | the count marks them "a family name fixed in a later age" | kept, as fathers' names already made | N-28 point 3 (g) rules them so; read strictly no South form could be built |
+| the nicknames (b) | the list's 59 Rus' family names | 22 read as a nickname's; Romanov, Vinogradov, Kovalyov out, Zhukova folded | the measure's DATA line; the rest are fathers' names, made by the table instead |
+| the founders' houses (b) | | the nicknames less Morozov and Orlov | N-28 point 3 (c), never a real house's |
+| the trades' sons (b) | the measure's seven authored | five admitted by this seat's search; Kozhevnikov, Tkachev out | N-138 point 4 (a) (ii)'s rule in the same form: recall proposes, only search admits |
+| the princely "-sky" (b) | | the Rus' "-o" prefixes by "gorod", "mir", "dvor"; "grad", "pol" and "Miro" out | "grad" the South's; "pol" another culture's; "Miromirsky" twice one word |
+
 ## FOR THE ONE WHO MERGES THE TWO LANES (start file (d)), current at this push
 
 FILES OUTSIDE DOCS CHANGED ON THIS LANE (NAME FORMS B 1 and 2): `src/data/people/nameFormPoolsCeltic.js` (new, this lane's
 own); `src/data/people/nameFormRows.js`; `src/data/people/nameForms.js`; `src/data/people/nameParts.js`;
 `src/generators/people/nameMaker.js`; `src/generators/people/representatives.js`; `src/generators/people/castPowers.js`;
 `tests/generators/people/nameRowsCeltic.test.js` (new, own); `tests/data/people/nameParts.test.js`;
-`tests/generators/people/holderTitleForms.test.js`; `tests/lint/namesInSentences.walker.test.js`.
+`tests/generators/people/holderTitleForms.test.js`; `tests/lint/namesInSentences.walker.test.js`;
+`src/data/people/nameFormPoolsSlavic.js` and `tests/generators/people/nameRowsSlavic.test.js` (new, this lane's own).
 HUNKS IN FILES THE OTHER LANE MAY CHANGE: NAME FORMS B 1's, in its section above, stand; and NAME FORMS B 2's:
 - `nameParts.js`: rule 6's sentence in the header (the given name whole, N-138 point 4 (b)), and its one line
   `out.later = [rest[rest.length - 1], out.given];` with its comment. The other lane takes the same ruling: keep this line.
@@ -309,8 +341,8 @@ births probe (plain node: import the tree's `generateSettlementPipeline`, `birth
 `src/domain/density/densityCreateBoundary.js`, `DEFAULT_CONFIG` from `src/store/configSlice.js`, `censusPlan` and `configOf`
 from `tests/components/pageCensusWalk.shared.mjs`; the census's `r2` 720 and five fresh a culture and size with `cfg.culture`
 set; call `generateSettlementPipeline(cfg, null, { seed })`; a sha256 of every string of each record, base beside tree).
-1. UNIT 1, RULING (b), IS BUILT AND PUSHED.
-2. NEXT: THE SLAVIC-INSPIRED ROW, in two pushes: (i) its pools and table as data with their guard, read by nothing; (ii) the
+1. UNIT 1, RULING (b), IS BUILT AND PUSHED (`73247abbc`).
+2. THE SLAVIC-INSPIRED ROW, in two pushes: (i) its pools and table as data with their guard, read by nothing: PUSHED; (ii) NEXT: the
    row wired into the maker (see the section of the Slavic-inspired row below once it exists), red first, the readers proven,
    ten people a tier, `bar3PeopleTies` KEEP r2r-hamlet-21 and `personRenameReachesSentences` C dp-metropolis-10 re-aimed under
    N-96 (a) and listed above.
