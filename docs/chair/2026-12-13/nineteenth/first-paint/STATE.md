@@ -1,3 +1,150 @@
+# FIRST PAINT 2: STATE
+
+A builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), the successor of FIRST PAINT 1 on
+`lane/first-paint-2026-12-14`. Seated at 06:57 UTC on 2026-12-14 at the lane's tip `0a9f842d3895b5d312e2bc7d9743c1d02ff5d791`
+(read by name, equal to the checkout). The start file: `docs/chair/2026-12-13/nineteenth/prompts/START-FIRST-PAINT-2.txt` on the
+chair's record at `76a249eb0466b15af256a0751eb029e95f28f900` (sha256
+`c23a765731696519b18369736e9611cbf9a5b114f2f7aef1306b3acae83a1f72`, matched). FIRST PAINT 1's STATE follows this section whole.
+
+## UNIT 1, THE BASE (06:58 UTC)
+
+The lane's tip read by name: `0a9f842d3895b5d312e2bc7d9743c1d02ff5d791`, equal to HEAD. `npm ci`: exit 0. The base's figures
+are FIRST PAINT 1's (COMMON point 16 (d)), not run again. The three push gates run in the hook at this lane's first push.
+
+## UNIT 2, THE LANE MEETS THE JOIN ONCE (06:59 UTC), AND THE MEASURE (07:03 UTC), written before any line moves
+
+THE MERGE: `lane/fifth-join-2026-12-13` read by name at 06:59 UTC stood at `fcc8d6a967bbfed5b872cfe0b98260da370161fd`
+(merge 26, the plain rest's lane, above merges 24 and 25), merged once, no conflict, in a commit of its own (`ce846cca9`).
+The hook's packet validator passed on the staged manifest: no row was added. The merged tree equals the join's tip but for
+this file.
+
+THE MEASURE, on the merged tree (one `npm run build`; the first page by `tests/build/vendorPdfLazy.test.js`'s three
+functions copied letter for letter into a scratch script; the module edges from a build report: a scratch config outside
+the repository that imports the repository's config whole and adds one plugin writing every chunk's modules and Rollup's
+`getModuleInfo().importedIds` and `importers`):
+
+- THE BOOT'S SMOKE CASE (`node --max-old-space-size=6144 scripts/boot-smoke.mjs --dist dist`): FAIL. Stage 1: 9,980 static
+  chunk edges, a CYCLE of 4 chunks (coherence-lazy > engine-core, fortune-merits, data-lazy; data-lazy > engine-core;
+  engine-core > coherence-lazy; fortune-merits > data-lazy). Stage 2: 158 of 620 chunks initialised, "Cannot access 'Oc'
+  before initialization" at coherence-lazy. Stage 3: the shell does not mount. The joiner's report stands.
+- THE EDGE GUARD (`tests/architecture/engineCoreLazyEdge.test.js`, by name): 2 failed, 1 passed, on exactly three edges:
+  `display/churchLinesElsewhere.js -> facts/factsOf.js [coherence-lazy]`, `display/churchLinesElsewhere.js ->
+  resolveCulture.js [coherence-lazy]`, `display/churchWordCultures.js -> resolveCulture.js [coherence-lazy]`.
+- EVERY STATIC MODULE EDGE FROM A CHUNK OF THE FIRST PAGE INTO A LAZY CHUNK (the build report): the same three, all out of
+  `engine-core`, and no other.
+- WHERE THE TWO FILES RIDE, AND WHO IMPORTS THEM. Both ride `engine-core`. `churchLinesElsewhere.js` has 34 importers: 33 in
+  lazy chunks (the tabs, the PDF, the dossier, the voices, coherence-lazy itself) and ONE in `engine-core`:
+  `display/institutionDisplayNameShown.js`. `churchWordCultures.js` has three: `chainNeedShown.js` (EconomicsTab, lazy),
+  `institutionDescShown.js` (lazy) and `churchLinesElsewhere.js` (engine-core). `institutionDisplayNameShown.js` has 29
+  importers, every one in a lazy chunk.
+- IS ANY OF THEM ON THE FIRST PAGE BY ITS OWN READING? The module-level static closure of the entry chunk's own modules
+  (Rollup's `importedIds`) reaches NONE of `churchLinesElsewhere.js`, `churchWordCultures.js`,
+  `institutionDisplayNameShown.js`, `resolveCulture.js` or `facts/factsOf.js`. All three ride `engine-core` only through
+  the config's derivation (a generator's domain imports, walked). The upstream set inside `engine-core` is exactly those three
+  modules: no other module of the eager chunks imports any of them.
+- THEIR LAZY IMPORTERS AND `coherence-lazy`: of the 35 chunks that hold an importer of the three, 32 already import
+  `coherence-lazy` statically; three do not today (`playersFeedAtRest`, `InstitutionLink`, `institutionSentenceNoun`), and each
+  of those reaches `facts/factsOf.js` and `resolveCulture.js` through these modules at the source, so each needs
+  `coherence-lazy` whichever chunk the three ride.
+
+THE FIRST PAGE BY CHUNK, the merged tree (raw / gzip / Brotli):
+
+| chunk | before merge 15 (`b595eb48f196`) | FIRST PAINT 1's tip (`0a9f842d3895`) | the merged tree (`ce846cca9`) |
+|---|---|---|---|
+| index (the entry) | 491,151 / 156,871 / 130,157 | 495,305 / 158,294 / 131,160 | 495,870 / 158,269 / 131,126 |
+| engine-core | 341,930 / 110,286 / 92,573 | 346,595 / 111,760 / 93,929 | 355,983 / 114,768 / 96,168 |
+| data | 165,465 / 49,750 / 40,801 | 240,790 / 66,817 / 54,737 | 399,287 / 115,059 / 90,731 |
+| vendor-react | 193,176 / 60,454 / 52,076 | 193,176 / 60,454 / 52,076 | 193,176 / 60,454 / 52,076 |
+| vendor-state | 17,046 / 7,106 / 6,420 | 17,046 / 7,106 / 6,420 | 17,046 / 7,106 / 6,420 |
+| kernel | 5,648 / 2,837 / 2,563 | 5,648 / 2,837 / 2,563 | 5,648 / 2,837 / 2,563 |
+| content-identity | 5,362 / 2,610 / 2,244 | 5,362 / 2,610 / 2,244 | 5,362 / 2,610 / 2,244 |
+| vendor-icons | 3,579 / 1,472 / 1,319 | 3,579 / 1,472 / 1,319 | 3,579 / 1,472 / 1,319 |
+| coherence-lazy | | | 334,081 / 113,689 / 96,138 |
+| data-lazy | | | 1,908,583 / 484,514 / 382,011 |
+| fortune-merits | | | 2,287 / 1,104 / 999 |
+| fortune-law | | | 1,850 / 834 / 734 |
+| **total** | **8: 1,223,357 / 391,386 / 328,153** | **8: 1,307,501 / 411,350 / 344,448** | **12: 3,722,752 / 1,062,716 / 862,529** |
+
+THE READING THIS POINTS TO: (a), PLACEMENT. No module the first page reaches imports the two files; their one importer on an
+eager chunk, `institutionDisplayNameShown.js`, is itself reached by no module of the first page and has no eager importer.
+So the three ride `coherence-lazy` beside `resolveCulture.js` and `facts/factsOf.js`, the modules they read, by the config's
+own convention (FIRSTPAINT2_LAZY_DOMAIN: excised from the derived grouping and pinned, never left unpinned); no source line
+moves, and neither file of the house names' lane is touched. `institutionDisplayNameShown.js` is not one of the two files:
+it rides with them because it imports `churchLinesElsewhere.js`, and left in `engine-core` it would be the next
+`engine-core -> coherence-lazy` edge (named under SIGNED BY THE SEAT).
+
+## UNIT 3, THE CURE (07:10 UTC): READING (a), PLACEMENT
+
+THE GUARANTEE (FIRST PAINT 1's, whole): NO CHUNK OF THE FIRST PAGE IMPORTS `coherence-lazy` OR `data-lazy` STATICALLY; THE
+FIRST PAGE'S CHUNKS ARE BY NAME THE ONES IT HAD BEFORE MERGE 15; THE BUILT APP BOOTS.
+
+THE CURE, `vite.config.js` alone: three rows join `FIRSTPAINT2_LAZY_DOMAIN` on `resolveCulture.js`'s own line (line 486, so
+no cited line of the file moves): `display/churchWordCultures.js`, `display/churchLinesElsewhere.js` and
+`display/institutionDisplayNameShown.js`, excised from the derived engine-core grouping and pinned to `coherence-lazy`
+beside `resolveCulture.js` and `facts/factsOf.js`, the modules they read; one note appended at the file's foot says why.
+Placement only: no source module changed; neither file of the house names' lane is touched, so the door's leaf prints what
+it printed (no printed word can move: the code is the same bytes).
+
+READINGS MEASURED: (a) alone, since it held; (b) and (c) were not needed and not built. The first page after the cure, the
+default build: 8 chunks, 1,307,589 / 411,340 / 344,474 B (raw / gzip / Brotli), against FIRST PAINT 1's tip 1,307,501 /
+411,350 / 344,448 and the merged tree's 12 chunks, 3,722,752 / 1,062,716 / 862,529.
+
+PROVED at this commit: `tests/architecture/engineCoreLazyEdge.test.js` by name, 3 of 3 (2 red on the merged tree); the
+default build's boot (`scripts/boot-smoke.mjs --dist dist`): stage 1 acyclic (9,555 static chunk edges), 620 of 620 chunks
+initialised, the shell mounted (18,552 B under `#root`), PASS. The rest of the proof is unit 4's.
+
+## UNIT 4, THE PROOF (07:25 UTC), on the merged tree
+
+CORRECTED BY NAME: unit 3's heading first said 07:14 UTC, written without a reading of `date -u`; its commit was made at
+07:10 UTC, and the heading now reads so.
+
+- THE BUILD IN ITS THREE MODES, the boot's smoke case (`node --max-old-space-size=6144 scripts/boot-smoke.mjs --dist <dir>`)
+  PASSING in each: the default (`npm run build`, into `dist/`): acyclic, 9,555 static chunk edges, 620 of 620 chunks
+  initialised, the shell mounted (18,552 B under `#root`); `--mode e2e` (a scratch output directory): acyclic, 9,555 edges,
+  620 of 620, mounted; the remote engine's (`VITE_ENGINE_REMOTE=true`, a scratch output directory): acyclic, 9,070 edges,
+  617 of 617, mounted. On the merged tree before the cure the default build FAILED (unit 2).
+- THE EDGE GUARD (`tests/architecture/engineCoreLazyEdge.test.js`, by name): 3 of 3 at the cure; 2 red on the merged tree.
+- THE TESTS UNDER `tests/build`, all 79 files by name with `VERIFY_DIST=1`, each after a build of its own tree: 24 red cases
+  on the merged tree (the plant's build, below, which equals the merged tree's config line for line and its first page byte
+  for byte); 16 at the cure. THE 8 GONE, each OF THE TWO LAZY CHUNKS (mine): `bootSmoke` (1), `accountGalleryLazy` (1),
+  `cultureProfilesLazy` (1), `engineChunkLazy` FORTUNE U5c and U6 (2), `vendorPdfLazy` ARCH car 2 (2) and WEAVE ST-2's roster
+  (1: `facts/houseInputAtHand.js` declared lazy, read eager while the cycle stood). THE 16 LEFT, none mine and none the
+  supply's (its admission holds: no supply case is red): the first-paint budgets (3: raw, gzip, Brotli), HELD FOR THE JOIN'S
+  ONE SIGNING (below); ANOTHER'S, each as FIRST PAINT 1 classed it: the engine chunk's ceiling (`vendorPdfLazy`, 1), the
+  generation worker's ceiling (`generationWorkerLazy`, 1), the clerk's anti-vacuity arm (`tableClerkLazy`, 1), the committed
+  edge bundle (`engineBundleReplay` 3, `engineServiceCore` 1, `engineServiceStoreParity` 4), the landing fixture
+  (`landingFixtureFreshness`, 2).
+- ONE PLANT THROUGH A BUILD: the three rows taken back off line 486 (the cut edges put back): the edge guard reddens, 2 cases,
+  on exactly the three edges; `npm run build`; the first page 12 chunks, 3,722,752 B raw, the merged tree's to the byte; the
+  boot's smoke case FAILS (stage 1, a cycle of 4 chunks; 158 of 620 initialised). The file's sha256 equal again after:
+  `4aaee5478fd725c6f2461cbf714349346bfea0b411f09da86317120efbe0f5b9` before the plant and after.
+- THE WORKER BUNDLES BYTE-IDENTICAL, base (the plant's build) beside cure, by sha256, same file names: `generation.worker`,
+  `customContentPreview.worker`, `advanceInterval.worker`, `advanceWorkerClient`, `pdfRender.worker`, `pdfWorkerShim`. The app
+  generates through those bytes and no source module changed: no birth moves.
+- THE THREE GATES (typecheck:ratchet, typecheck:domain:strict, lint): in the hook at each push of this lane, passed at
+  `6b0d71dd1` (the merged tree) and at `cf034bf95` (the cure): equal.
+
+THE ONE TABLE: THE FIRST PAGE BY CHUNK AT THREE TREES (raw / gzip / Brotli, by `vendorPdfLazy.test.js`'s three functions)
+
+| chunk | before merge 15 (`b595eb48f196`) | the join's tip merged (`fcc8d6a967bb`) | this lane's tip (the cure) |
+|---|---|---|---|
+| index (the entry) | 491,151 / 156,871 / 130,157 | 495,870 / 158,269 / 131,126 | 495,122 / 158,239 / 131,112 |
+| engine-core | 341,930 / 110,286 / 92,573 | 355,983 / 114,768 / 96,168 | 346,866 / 111,805 / 94,003 |
+| data | 165,465 / 49,750 / 40,801 | 399,287 / 115,059 / 90,731 | 240,790 / 66,817 / 54,737 |
+| vendor-react | 193,176 / 60,454 / 52,076 | 193,176 / 60,454 / 52,076 | 193,176 / 60,454 / 52,076 |
+| vendor-state | 17,046 / 7,106 / 6,420 | 17,046 / 7,106 / 6,420 | 17,046 / 7,106 / 6,420 |
+| kernel | 5,648 / 2,837 / 2,563 | 5,648 / 2,837 / 2,563 | 5,648 / 2,837 / 2,563 |
+| content-identity | 5,362 / 2,610 / 2,244 | 5,362 / 2,610 / 2,244 | 5,362 / 2,610 / 2,244 |
+| vendor-icons | 3,579 / 1,472 / 1,319 | 3,579 / 1,472 / 1,319 | 3,579 / 1,472 / 1,319 |
+| coherence-lazy | | 334,081 / 113,689 / 96,138 | |
+| data-lazy | | 1,908,583 / 484,514 / 382,011 | |
+| fortune-merits | | 2,287 / 1,104 / 999 | |
+| fortune-law | | 1,850 / 834 / 734 | |
+| **total** | **8: 1,223,357 / 391,386 / 328,153** | **12: 3,722,752 / 1,062,716 / 862,529** | **8: 1,307,589 / 411,340 / 344,474** |
+
+The tip beside FIRST PAINT 1's tip (1,307,501 / 411,350 / 344,448): +88 raw, -10 gzip, +26 Brotli, all of it `engine-core`
+(+271 raw) and `index` (-183 raw) as merges 24 to 26 left them; `data` is byte-equal to it.
+
 # FIRST PAINT 1: STATE
 
 A builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB). The lane:
@@ -180,7 +327,7 @@ after (`51e0260100a722c2db8219d7ff88bb264dbe76998747205d4cfb3df30252e386`). No l
 `tests/lint/negativeAssertionAnchor.walker.test.js` names neither changed file; its two reds name other lanes' test files
 (ANOTHER'S, one line).
 
-## UNIT 5, THE CLOSE (06:28 UTC)
+## UNIT 5, THE CLOSE (06:28 UTC; the chair's two messages of 06:06 and 06:16 UTC reached this seat after it, and what they owe was added at 06:34 UTC)
 
 CORRECTED BY NAME: two time labels of this file were written without a reading of `date -u`: unit 3's heading said 06:16
 UTC (its commit was made at 06:15), unit 4's said 06:31 UTC (its commit was made at 06:23). Both now read as made.
@@ -206,15 +353,32 @@ UTC (its commit was made at 06:15), unit 4's said 06:31 UTC (its commit was made
 The tip's page beside the tree before merge 15: the same eight chunks by name; `data` +75,325 raw (the supply's signed rise,
 about 64,600 of it), `engine-core` +4,665, `index` +4,154; the rest equal.
 
+### WHY IT STOOD UNSEEN FROM MERGE 15 (the chair's 06:06 UTC message, point 3)
+
+`tests/build/bootSmoke.test.js`, `tests/build/vendorPdfLazy.test.js` (the budgets, ARCH car 2), `cultureProfilesLazy`,
+`accountGalleryLazy` and `engineChunkLazy` (FORTUNE U5c, U6) would each have caught it at merge 15, and
+`tests/architecture/engineCoreLazyEdge.test.js` needs no build at all. The first five read a build (`dist/`), skip
+without one, and no seat's run made a build; the edge guard reads the source and was red at the base (unit 2).
+
+A SECOND CHUNK NAMED `index` IS LAZY: the spatial barrel's (`domain/spatial/index.js`, reached by a dynamic import) is
+emitted as `index-<hash>.js` beside the entry's own `index-<hash>.js`; only the one `dist/index.html` loads is the first page's.
+
 ### THE GUARANTEE, PROVED BY NAME AFTER A BUILD (N-115 point 4; the chair's line added at 06:06 UTC: THE BUILT APP BOOTS)
 
 - No chunk of the first page imports `coherence-lazy` or `data-lazy` statically, and the first page's chunks are by name
   the eight it had before merge 15 (the table above).
-- THE BUILT APP BOOTS IN BOTH BUILD MODES: `scripts/boot-smoke.mjs --dist` on the tip's own build: stage 1 acyclic (9,586
+- THE BUILT APP BOOTS IN EVERY BUILD MODE TRIED: `scripts/boot-smoke.mjs --dist` on the tip's own build: stage 1 acyclic (9,586
   static chunk edges), 621 of 621 chunks initialised, the shell mounted (18,552 B under `#root`), PASS; on a build with
   `VITE_ENGINE_REMOTE=true` (the engine resolved away; a scratch output directory outside the repository): acyclic
-  (9,101 edges), 618 of 618 initialised, the shell mounted, PASS. `tests/build/bootSmoke.test.js`: red at the base,
-  green at the tip.
+  (9,101 edges), 618 of 618 initialised, the shell mounted, PASS; on a build with `--mode e2e` (the second mode the chair
+  named, 06:16 UTC; a scratch output directory): acyclic (9,586 edges), 621 of 621 initialised, the shell mounted, PASS.
+  `tests/build/bootSmoke.test.js`: red at the base, green at the tip.
+- HOW "NO CYCLE" IS READ, so the join's closing read can run the same: `node --max-old-space-size=6144
+  scripts/boot-smoke.mjs --dist <dir>` after a build; its stage 1 walks every emitted chunk's static imports and fails on
+  any cycle, naming the chunks; stage 2 initialises every chunk; stage 3 mounts the shell in jsdom.
+- THE PLANT THROUGH A BUILD (the chair's 06:06 UTC message, point 2): the row taken back off line 485 and the tree built
+  into a scratch directory: boot-smoke FAILS (stage 1, a cycle of 4 chunks) and `engineCoreLazyEdge.test.js` reddens, 2
+  cases; the file's sha256 equal again after (`eb59abb4e739d7cf3ab03f6a0d719e564333ecdd8878b1a019827763e300db61`).
 - `tests/architecture/engineCoreLazyEdge.test.js`: red at the base on exactly this edge (2), green at the tip; the plant
   of unit 3 reddens it again.
 - The build tests (all 79 files by name, `VERIFY_DIST=1`): unit 3's seven greens; unit 4's four (the orphan arm, the
@@ -225,7 +389,7 @@ THE CYCLE THIS CUT ENDS. By the build reports: `facts/crisisKind.js` rides `cohe
 `domain/stressorPicker.js`, which rides `engine-core`; with `processorMatch.js` in `engine-core` importing
 `coherence-lazy`, those two chunks imported each other, and the value read too early was that pair's. At the tip
 `engine-core` imports no `coherence-lazy` module (only `kernel`, `data`, `content-identity` remain on its import list),
-so the pair's edge runs lazy to eager alone. NO SECOND CYCLE: boot-smoke's stage 1 finds none in either mode.
+so the pair's edge runs lazy to eager alone. NO SECOND CYCLE: boot-smoke's stage 1 finds none in any of the three modes.
 
 ## THE TABLE OF UNITS
 

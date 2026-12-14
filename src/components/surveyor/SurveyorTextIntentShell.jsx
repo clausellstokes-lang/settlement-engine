@@ -276,6 +276,11 @@ export default function SurveyorTextIntentShell({
           // The phone's ONE send glyph (input only; the chair's exception to "no buttons").
           <IconButton glyph="↑" label="Send" size="sm" disabled={!draft.trim()} onClick={submit} />
         )}
+        {mobile && !grown && (
+          // P44 (2026-12-09): a phone has no Escape, so the first open draws the log's own
+          // close too; it runs the same close, which keeps the draft, as Escape does here.
+          <IconButton glyph="×" label={t('surveyorDoor.close')} size="sm" onClick={onClose} />
+        )}
       </div>
     </div>
   );
