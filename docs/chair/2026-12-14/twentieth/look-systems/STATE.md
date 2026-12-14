@@ -9,8 +9,11 @@ Surfaces, in order: 1. THE OUTLOOK (`src/components/new/tabs/ViabilityTab.jsx`),
 | Surface | State | Commit |
 | --- | --- | --- |
 | 1. The Outlook | BUILT, pictures pushed; read by the chair (T-27 point 5) | `43093632dc16` |
-| 3. Magic (built before Defense, COMMON 16 (b): the smaller surface, sure to close inside the line) | BUILT; PICTURES NOT TAKEN (my permission check refused the picture servers, below) | this commit |
-| 2. Defense | NOT BEGUN (nothing of it changed) | |
+| 3. Magic (built before Defense, COMMON 16 (b): the smaller surface, sure to close inside the line) | BUILT; PICTURES NOT TAKEN (my permission check refused the picture servers; the chair's ruling of 23:26 UTC: they go to the successor, and the owner is shown Magic when they exist) | `63a5b851216d` |
+| 2. Defense | NOT BEGUN (nothing of it changed); THE SUCCESSOR'S | |
+
+CLOSED at the chair's word of 23:26 UTC ("CLOSE NOW, AT YOUR LINE"), by this docs-only push. Close line: `LOOK SYSTEMS 1
+BUILT <this push's sha>` (the Outlook and Magic pushed; Magic's pictures and Defense not built).
 
 PAUSED by the chair at 23:05 UTC (a place lent for the owner's order), RESUMED by its message at 23:15 UTC; the Magic
 work stood uncommitted in the container through the pause and was taken up where it stood.
@@ -125,7 +128,7 @@ SHARED PARTS LEFT AS THEY ARE: `NarrativeNote.jsx` (mounted as before; the host 
 OTHER LANES' FILES MET: `rawColorLiteral` BUDGET and the `nameListColumns` RULED table are shared registers that every
 look builder may move: the joiner measures the budget again on the joined tree (never a sum).
 
-## FOR THE READER (what the Outlook reads on a reader's page)
+## FOR THE READER (what the Outlook and Magic read on a reader's page)
 
 The same reads as before, through the same helpers, moved unchanged into `viabilityView.js`: `economicViability`
 (its summary, metrics, issues, warnings, stress effects, by-design items) through `viabilityVerdict`,
@@ -177,37 +180,192 @@ field is read. No raw id is printed (for either tab). The security case that mou
 - Defense (surface 2), not begun.
 - MAGIC'S PICTURES: NOT TAKEN. At 23:17 UTC my own permission check refused the command that restarts the two scratch
   picture servers (the base's worktree and this tree, each `npx vite --config <scratch harness>` in the background) and
-  runs the picture script; by COMMON point 1 the refusal stands and nothing was tried in its place. Asked of the chair.
+  runs the picture script; by COMMON point 1 the refusal stands and nothing was tried in its place. RULED BY THE CHAIR
+  (23:26 UTC): no picture by another means; Magic's pictures go to the successor, in a container of its own.
 - A colour for the verdict's tone (the kit has none; the word and mark carry it).
 
 ## RESUME PLAN (for a successor on another account, alone)
 
-1. `git fetch origin lane/look-systems-2026-12-14` and check out its tip; `npm ci`; read COMMON-TWENTIETH,
-   START-LOOK-SYSTEMS-1 and LOOK-ALL-COMMON on the chair's record (`lane/chair-2026-11-08`), then this file.
-2. The base figures above are yours (COMMON point 16 (d)).
-3. NEXT: MAGIC'S PICTURES (by the harness of point 5, tab label "Magic", the stored birth `soak1k-24`), where the
-   chair says the servers may run; then surface 2, DEFENSE (`DefenseTab.jsx`, 743 lines; read whole by this seat). ITS
-   MEASURE, read: the posture header (the readiness word, the guard assessment, DS-DEF-1's line); the military-status
-   callout under a stress; the Threat Assessment (a caption, five rows each a button that opens its assessment and funding
-   note, a bar, a band word, DS-DEF-2's line under its bar: the kit's Rating with its rule measure, each row a Fold or
-   a verb that keeps role, tabIndex and keys, `tests/components/dossierMobileGate.test.jsx` pins the row); the food
-   endurance line (its door link); Criminal Architecture & Public Order (a fold, open by severity: the public-order card,
-   the structure, operations, the underworld line, crime patterns, DS-DEF-4); Armed Forces & Fortifications (a fold kept
-   by its own button with the tally: walls, standing, contracted, charter, arcane, each a group of force entries; the
-   unfortified and no-force lines; DS-DEF-5 and DS-DEF-11); Vulnerabilities (a fold); Supporting Capabilities (a shut
-   fold, status, bar, band; `data-sf-cap-status`, `data-sf-cap-band` read by `statBandsOverDigits`); DS-DEF-6 outside the
-   fold (`defense-supporting-lines`, the registry walker's visibility arm). SEVEN `tests/security` files mount it
-   (`dmEditDefenseCopies`, `dmEditDefenseCopyByName`, `ownWordsStamp`, `veilMarksOnPlayersPage`, `verySafeLineFloor`,
-   `houseDescReadCensus` (the join's own red), `houseChosenClausesOnPlayersPage`): run each at the base first. Its exports
-   `THREAT_ROW_KEY`, `STATUS_IS_THE_GRADE`, `sentencesNotIn`, `wholeSentencesWithin` stay in `DefenseTab.jsx`. The pattern is the Outlook's:
-   derivations moved unchanged into `defenseView.js` / `magicView.js` beside the tab; drawn with `Surface`, `SectionFold`
-   (an `id` on each), `Entry`, `FieldList`, `Rating`, `ClerksWord`; shared prose through `systemsLook.jsx`; rules in
-   `organicSystems.css`. Add the tab to `SURFACES` in `tests/ui/lookSystemsMount.test.jsx` FIRST and show it red.
-4. The word check is a scratch dump (never committed): a test file in a scratch worktree at the base and another at the
-   tip that renders the three tabs on the validation births, three born towns and a hand-built record, on the five faces,
-   every fold opened, and writes `textContent`; compare the character multisets and the order.
-5. The pictures: a scratch Vite page outside the repository that takes the tree's own `vite.config.js` (merged: root the
-   page's folder, an alias to the tree, the hosted client stubbed with `isConfigured` true) and mounts the real
-   `SettlementDossierHero` (the maker's page) and `PublicDossierView` (`shareDm` false) over the stored birth `soak1k-24`;
-   Playwright with `/opt/pw-browsers/chromium`; the tab picked by its group and its label; the panel shot at 1366 (scale 1)
-   and 390 (scale 2); OLD left, NEW right, one file a pair.
+1. `git fetch origin lane/look-systems-2026-12-14` and check out its tip (`63a5b851216d` or the close's docs push upon
+   it); `npm ci`; read COMMON-TWENTIETH, START-LOOK-SYSTEMS-1 and LOOK-ALL-COMMON on the chair's record
+   (`lane/chair-2026-11-08`), the chair's entries after T-27 that name this seat, then this file. The base figures above
+   are yours (COMMON point 16 (d)); the Outlook is named to the joiner at `43093632dc16`; Magic is read by the chair
+   before it is named.
+2. FIRST, MAGIC'S PICTURES, by the harness of point 4, tab label `Magic`, two faces by two widths, into
+   `docs/chair/2026-12-14/twentieth/look-systems/pictures/` as `05-magic-maker-1366.png` to `08-magic-player-390.png`;
+   LOOK AT EACH, write what you saw under `## Magic` in `pictures/OLD-NEW.md` (replace its NO PICTURES YET paragraph),
+   push docs alone, one line to the chair. If your own permission check refuses the servers too, stop and say so.
+3. THEN DEFENSE (`src/components/new/tabs/DefenseTab.jsx`, 743 lines, read whole by this seat), in the Outlook's and
+   Magic's pattern: derivations moved unchanged into `defenseView.js` beside the tab (the exports `THREAT_ROW_KEY`,
+   `STATUS_IS_THE_GRADE`, `sentencesNotIn`, `wholeSentencesWithin` stay in `DefenseTab.jsx`: tests import them; a
+   walker or source contract that names a moved read is moved with it, a row of the seat's); drawn with `Surface`,
+   `SectionFold` (an `id` on each), `SectionHead`, `Entry` (kind in the margin), `Rating`, `ClerksWord`, `GroupLabel`;
+   shared prose through `systemsLook.jsx` (`SystemsLines`, `SystemsMentions`); rules in `src/styles/organicSystems.css`.
+   RED FIRST: add Defense to `SURFACES` in `tests/ui/lookSystemsMount.test.jsx` and show it red on the old file BEFORE
+   the rebuild. ITS MEASURE, as read: the posture header (the readiness word, the guard assessment, DS-DEF-1's line);
+   the military-status callout under a stress (the summary, the viability note on a reader's page only, DS-DEF-8); the
+   Threat Assessment (its caption with the closed Realm's clause; five rows, each a control with role button, tabIndex
+   0 and Enter/Space that opens its assessment and funding note, a bar, a band word, DS-DEF-2's line under its bar: the
+   kit's Rating with its rule measure where the bar is; `tests/components/dossierMobileGate.test.jsx` pins the row);
+   the food endurance line (`defense-food-endurance`, its door link); Criminal Architecture & Public Order (a fold, open
+   by severity or an organized ring or the owner's safety line: the public-order card with `defense-safety-beside-law`,
+   the DM's own line by identity, the structure, operations with their marks and notes once, the underworld line, crime
+   patterns cut at whole sentences, DS-DEF-4); Armed Forces & Fortifications (a fold kept with its own button,
+   `aria-expanded`, and its tally: walls, standing, contracted, charter, arcane, each a group of force entries through
+   `institutionDisplayNameShownIn` and `institutionDescShown` by audience; the "Unfortified." and "No organized force."
+   lines; DS-DEF-11, DS-DEF-5); Vulnerabilities (a fold, "Structural" or "Warning" each); Supporting Capabilities (a
+   shut fold: status, bar, band, note; `data-sf-cap-status`, `data-sf-cap-band` read by `statBandsOverDigits`); DS-DEF-6
+   OUTSIDE that fold (`defense-supporting-lines`; the registry walker's visibility arm). SEVEN `tests/security` files
+   mount it: `dmEditDefenseCopies`, `dmEditDefenseCopyByName`, `ownWordsStamp`, `veilMarksOnPlayersPage`,
+   `verySafeLineFloor`, `houseDescReadCensus` (the join's own red), `houseChosenClausesOnPlayersPage`: never re-aimed in
+   what they assert; any red there a stop by message alone. About 70 test files name it (grep `DefenseTab` under
+   `tests`); `tests/ui/defenseTabFlow.test.js` and `tests/ui/safetyReaderBytes.test.jsx` (red at the base) are heavy.
+4. THE PICTURE HARNESS, BUILT AND STARTED STEP BY STEP (scratch, outside the repository, never committed):
+   (a) A worktree of the base for OLD: `git worktree add --detach <scratch>/wt-base 374158f6fdf0435e7119eb3b8fb4c33cf9fa9328`
+       and `ln -s <repo>/node_modules <scratch>/wt-base/node_modules`. NEW is your own tree.
+   (b) A folder `<scratch>/harness` with `ln -s <repo>/node_modules <scratch>/harness/node_modules` and the five files
+       below.
+   (c) Two servers, each from its tree's root, in the background: `cd <scratch>/wt-base && TREE=<scratch>/wt-base
+       PORT=5301 npx vite --config <scratch>/harness/vite.harness.mjs` and `cd <repo> && TREE=<repo> PORT=5302 npx vite
+       --config <scratch>/harness/vite.harness.mjs`; wait for "Local" in each log.
+   (d) `cd <scratch>/harness && node shoot.mjs <tab label> <outDir> 5301 5302 [record]`: the record is a stored birth of
+       `tests/fixtures/readerValidationOnPage.births.json` (`soak1k-24`, a thorp, not viable, two critical issues: the
+       Outlook's pictures used it); a born town by seed is `?seed=<seed>&type=<size>` with no `rec` (the harness's
+       fallback; `look-systems` gave a Viable town with little on the Outlook). FACES: `maker` (the real
+       `SettlementDossierHero`, read mode, a premium owner) and `player` (the real `PublicDossierView`, `shareDm` false);
+       `shared` is `shareDm` true. WIDTHS: 1366 at scale 1, 390 at scale 2; the tab's panel (`[role="tabpanel"]`) shot
+       after its group (`Systems`) and its tab are picked; OLD left, NEW right, one file a pair; `shoot-log.json` holds
+       each side's first printed words and console errors (one 404 at 1366 on the maker's page, the same on both sides,
+       is the base's).
+   `index.html`:
+```
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>harness</title></head>
+<body><div id="root"></div><script type="module" src="/main.jsx"></script></body></html>
+```
+   `supabaseStub.js` (the hosted client as a configured build sees it, answering nothing):
+```
+const builder = () => { const b = {}; for (const m of ['select','eq','neq','in','order','range','limit','maybeSingle','single','update','insert','delete','upsert','gte','lte','is','not','or','filter','match','contains']) b[m] = () => b; b.then = (r) => r({ data: [], error: null, count: 0 }); return b; };
+export const isConfigured = true;
+export const supabase = { from: () => builder(), rpc: () => Promise.resolve({ data: null, error: null }), functions: { invoke: () => Promise.resolve({ data: null, error: null }) },
+  auth: { getSession: () => Promise.resolve({ data: { session: null } }), getUser: () => Promise.resolve({ data: { user: null } }), onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }) },
+  channel: () => ({ on() { return this; }, subscribe() { return this; } }), removeChannel() {} };
+export function setSessionPersistence() {}
+export function hasActiveRecoveryFlow() { return false; }
+export function consumeRecoveryFlow() { return false; }
+```
+   `vite.harness.mjs` (the tree's own config, merged):
+```
+import { mergeConfig } from 'vite';
+const TREE = process.env.TREE;
+const HERE = new URL('.', import.meta.url).pathname;
+const base = (await import(`${TREE}/vite.config.js`)).default;
+const stubPlugin = { name: 'harness-supabase-stub', enforce: 'pre', async resolveId(src, importer) {
+  if (!importer) return null;
+  const r = await this.resolve(src, importer, { skipSelf: true });
+  if (r && r.id.endsWith('/src/lib/supabase.js')) return `${HERE}supabaseStub.js`;
+  return null; } };
+export default mergeConfig(base, { root: HERE, plugins: [stubPlugin], resolve: { alias: { '@tree': TREE } },
+  server: { port: Number(process.env.PORT), strictPort: true, fs: { allow: [TREE, HERE, '/home/user/settlement-engine/node_modules'] } },
+  optimizeDeps: { entries: [`${HERE}main.jsx`] } });
+```
+   `main.jsx`:
+```
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import '@tree/src/index.css';
+import '@tree/src/styles/a11y.css';
+import '@tree/src/styles/organic.css';
+import '@tree/src/styles/organicVars.css';
+import { useStore } from '@tree/src/store/index.js';
+import { emitCssTokens } from '@tree/src/design/tokens.js';
+import { DEFAULT_CONFIG } from '@tree/src/store/configSlice.js';
+import { birthConfig, loadGenerationLawPayloads } from '@tree/src/domain/density/densityCreateBoundary.js';
+import { generateSettlementPipeline } from '@tree/src/generators/generateSettlementPipeline.js';
+import { preloadCampaignRuntimeForStore } from '@tree/src/store/campaignRuntimeBridge.js';
+import PublicDossierView from '@tree/src/components/PublicDossierView.jsx';
+import SettlementDossierHero from '@tree/src/components/settlementDetail/SettlementDossierHero.jsx';
+import BIRTHS from '@tree/tests/fixtures/readerValidationOnPage.births.json';
+
+const q = new URLSearchParams(location.search);
+const face = q.get('face') || 'maker';
+const seed = q.get('seed') || 'look-systems';
+const settType = q.get('type') || 'town';
+const noop = () => {};
+(async () => {
+  try { emitCssTokens?.(); } catch { /* tokens optional */ }
+  await preloadCampaignRuntimeForStore(useStore);
+  await loadGenerationLawPayloads();
+  const rec = q.get('rec');
+  const town = rec ? structuredClone(BIRTHS[rec]) : structuredClone(generateSettlementPipeline(birthConfig({ ...DEFAULT_CONFIG, settType }), null, { seed, customContent: {} }));
+  useStore.setState({ auth: { ...(useStore.getState().auth || {}), tier: 'premium' } });
+  const SAVE = 'harness-save';
+  const el = face === 'maker'
+    ? <SettlementDossierHero detail={{ settlement: town, saveData: { id: SAVE, settlement: town } }} settlement={town} editMode={false}
+        canEdit saveId={SAVE} authTier="premium" phase="draft" narrated={false} toggleEditMode={noop} openExportSheet={noop}
+        onRenameSettlement={noop} openSessionMode={noop} exportImage={noop} openShare={noop} exportAllowed />
+    : <PublicDossierView dossier={{ settlement: town, name: town.name, tier: town.tier, shareDm: face === 'shared', chronicle: [] }} showHeader={false} />;
+  ReactDOM.createRoot(document.getElementById('root')).render(<div style={{ maxWidth: 1200, margin: '0 auto' }}>{el}</div>);
+  window.__ready = true;
+})().catch((e) => { document.body.textContent = 'HARNESS ERROR ' + (e?.stack || e); window.__ready = 'error'; });
+```
+   `shoot.mjs`:
+```
+// SCRATCH: pictures of one tab, old beside new. node shoot.mjs <tabLabel> <outDir> <oldPort> <newPort> [seed] [type]
+import { chromium } from 'playwright';
+import { mkdirSync, writeFileSync } from 'node:fs';
+const [, , tabLabel, outDir, oldPort, newPort, rec = 'soak1k-24'] = process.argv;
+mkdirSync(outDir, { recursive: true });
+const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--headless=new', '--no-sandbox'] });
+const FACES = [['maker', 'the maker\'s page'], ['player', 'the players\' page']];
+const WIDTHS = [[1366, 1], [390, 2]];
+const log = [];
+async function shot(port, face, width, scale) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: scale, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(`http://localhost:${port}/?face=${face}&rec=${rec}`, { waitUntil: 'load', timeout: 180000 });
+  await page.waitForFunction(() => window.__ready, null, { timeout: 180000 });
+  await page.waitForSelector('[role="tabpanel"]', { timeout: 120000 });
+  // pick the group that holds the tab, then the tab
+  const tab = page.getByRole('tab', { name: tabLabel, exact: true });
+  if (!(await tab.count())) await page.getByRole('tab', { name: 'Systems', exact: true }).first().click();
+  await page.getByRole('tab', { name: tabLabel, exact: true }).first().click();
+  await page.waitForTimeout(2500);
+  const panel = page.locator('[role="tabpanel"]').first();
+  const shown = await panel.textContent();
+  const buf = await panel.screenshot({ animations: 'disabled' });
+  await ctx.close();
+  return { buf, errors, shown: (shown || '').slice(0, 160) };
+}
+let n = 0;
+for (const [face, faceName] of FACES) for (const [width, scale] of WIDTHS) {
+  n += 1;
+  const o = await shot(oldPort, face, width, scale);
+  const w = await shot(newPort, face, width, scale);
+  const name = `${String(n).padStart(2, '0')}-${tabLabel.toLowerCase()}-${face}-${width}.png`;
+  const ctx = await browser.newContext({ viewport: { width: width * 2 + 40, height: 400 }, deviceScaleFactor: scale });
+  const page = await ctx.newPage();
+  const b64 = (b) => `data:image/png;base64,${b.toString('base64')}`;
+  await page.setContent(`<html><body style="margin:0;background:#fff;font:14px sans-serif"><div style="display:flex;gap:40px;align-items:flex-start">
+    <figure style="margin:0;width:${width}px"><figcaption style="padding:6px">OLD (the base)</figcaption><img style="width:${width}px" src="${b64(o.buf)}"></figure>
+    <figure style="margin:0;width:${width}px"><figcaption style="padding:6px">NEW (this lane)</figcaption><img style="width:${width}px" src="${b64(w.buf)}"></figure></div></body></html>`);
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${outDir}/${name}`, fullPage: true });
+  await ctx.close();
+  log.push({ name, face: faceName, width, oldErrors: o.errors, newErrors: w.errors, oldShown: o.shown, newShown: w.shown });
+  console.log(name, 'errors old/new', o.errors.length, w.errors.length);
+}
+writeFileSync(`${outDir}/shoot-log.json`, JSON.stringify(log, null, 1));
+await browser.close();
+```
+5. THE WORD CHECK (scratch, never committed): a jsdom test file placed in each worktree's `tests/scratchdump/` that
+   loads the generation payloads and the voices (`loadGenerationLawPayloads`, `loadVoices`, a `matchMedia` stub), renders
+   each tab on the four stored births, three born towns (`look-city`, `look-thorp`, `look-village`) and a hand-built
+   record, on the five faces (owner; owner as staff, `auth.role` `developer`; the maker's player view; the players'
+   page `projectShareVeil(toPublicSafe(withPublicProse(s, composePublicProse(s))), writeShareVeil({}, []))`; the shared
+   page with the DM's content `toPublicSafe(...)`, `publicDossier` true), opens every shut fold (`details` and
+   `aria-expanded="false"` buttons), and writes each page's `textContent` to JSON (`DUMP_OUT`); then compare OLD and NEW
+   by character multisets (whitespace dropped) and by order (lowercased, glyphs the look drops ignored).
+6. At your close: STATE whole, the close line, one message to the chair.
