@@ -50,6 +50,8 @@ import { powerKindOf, storedFormOf, withoutGoverningVerdictsOf } from './facts/p
 // ⛔ NEVER `seat/seatCircumstances.js` or `seat/holderOfSeat.js` from here: both are pinned LAZY
 // (`vite.config.js :: FIRSTPAINT2_LAZY_DOMAIN`) and both import this module; a licence's circumstance is HANDED IN.
 import { seatsByHolder } from './seat/seatLaw.js';
+import { isOldPowerShape, keepOneDominant, powerLabelOf } from './factions/powerBands.js'; // ENGINE-CURE 20: the one band table (a pure leaf)
+import { settleClergyAfterTransfer } from './factions/clergyLines.js'; // ENGINE-CURE 20: the births' clergy settler (a pure leaf)
 // The old table's name, kept for its readers (the titles lane's test, U2-CURE2): the one table's
 // derived view, re-exported, never declared here.
 export { TRANSFER_FORMS_VIEW as GOVERNMENT_PREFERENCES } from './seat/seatTable.js';
@@ -624,13 +626,28 @@ export function transferRulingPower(settlement, newPowerName, opts = {}) {
   // and how far a fall costs a house is a tuning judgment no lane may sign.
   const { id: _seatSlotId, ...houseFacts } = /** @type {RulingFaction & {id?: string}} */ (governing);
   // K3-2 (7): the house no longer governs, so its kind keeps no governing-only verdict (it predates the governing-only writer)
-  const rosterFactions = demoted ? [...nextFactions, {
+  const transferred = demoted ? [...nextFactions, {
     ...withoutGoverningVerdicts(houseFacts),
     faction: fromGovernment,
     ...(governing.name != null ? { name: fromGovernment } : {}),
     isGoverning: false,
     modifiers: [DEPOSED_MODIFIER],
   }] : nextFactions;
+  // ENGINE-CURE 20 (the nineteenth chair's N-107 point 7 (b)): THE TRANSFER ENDS IN THE ONE READING THE BIRTHS END IN. The
+  // winner's share moved above, so every power's word is set again from its share as stored, by the engine's one band table,
+  // the one-Dominant rule after, as the birth's conservation sets it (`density/applyDensityLaw.js :: conservePower`). No share
+  // and no row moves; a row with no figure (and the old save shape) keeps what it has; a row whose word holds is not copied.
+  // Where a word moved, the clergy's two lines are read as the births end (`factions/clergyLines.js`): the winner holds the seat.
+  const rosterFactions = isOldPowerShape(transferred) ? transferred : (() => {
+    // every worded row a copy (keepOneDominant writes in place); a row with no figure keeps its word
+    /** @type {Array<RulingFaction & { powerLabel?: string }>} */
+    const rows = transferred;
+    const worded = rows.map(f => (f && 'powerLabel' in f ? { ...f, powerLabel: Number.isFinite(f.power) ? powerLabelOf(/** @type {number} */ (f.power)) : f.powerLabel } : f));
+    keepOneDominant(worded);
+    const settled = worded.map((f, i) => (f?.powerLabel === rows[i]?.powerLabel ? rows[i] : f));
+    settleClergyAfterTransfer(settled, new Set(settled.filter((f, i) => f !== rows[i])), settled[factions.indexOf(winner)]);
+    return settled;
+  })();
 
   const oldLegitimacy = ps.publicLegitimacy || null;
   const oldScore = num(oldLegitimacy?.score, 50);

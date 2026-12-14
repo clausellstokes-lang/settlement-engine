@@ -2808,3 +2808,213 @@ The owner's table of bound (6) stands above (FOR THE OWNER). The 13 files red al
 own, named. Named, not built: the 109 noble faces under a risen word (ruled so, point 4).
 ### Resume plan
 Nothing of the unit is left. The lane is read once by a reader before it is named to the joiner (not this seat's).
+
+# ENGINE-CURE 20
+
+## ENGINE-CURE 20: seat started (2026-12-14 02:32 UTC)
+Seated by the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB) for N-107 point 7 and N-108 point 6 (a): the reader's two
+finds (ENGINE-CURE CHECK 1, `READ e8f0942f446e`), each a unit, red first; one measure beside them. The lane read by name at
+`43fdbb56194d62747fe8f0836352e47b4cf7b3c5`, equal to HEAD; unshallowed; `npm ci` exit 0; the start file's sha256 matched
+(`87c1511c...a667e`); the three push gates at the base 0, 0, 0. ENGINE-CURE 19's base figures taken as this seat's (COMMON
+point 16 (d)); the record read again at `3a69e784d0` before this close (nothing newer names this seat beyond its seating).
+
+## ENGINE-CURE 20: UNIT 1, THE SECOND READING MEETS A CLAIM IN EVERY FORM THE POWER STEP LEAVES IT IN. BUILT
+THE GUARANTEE: where the conservation lowers a word, no stored claim the table refuses at the final word stands beside it, in
+the council's form or in the form the seat's word has since given it.
+THE MEASURE FIRST (the reader's probe, copied as `tools/fellAfterConserve.measure.mjs`, N=50, the 300 of the census's shape,
+at the base): the reader's three exactly: `r2r-metropolis-35` The Commercial Circle 10 Minor ("... fund the hall."),
+`r2r-metropolis-22` The Landed Bloc 12 Minor ("... the hall works alongside them ..."), `r2r-metropolis-43` The Guild Alliance
+6 Suppressed ("... expect access to the hall in return."). Beside them one claim in its hall form under a word that fell and
+does not deny it: `r2r-metropolis-31` Military/Guard 24, Strong to Significant ("Standing army ... the hall knows it."), the
+arm's control.
+THE CURE (`power/claimStanding.js`): `settleRungsToLabel` takes the forms a claim spelled whole is met in (the claim alone at
+the power step, unchanged there); the second reading (`settleClaimsToFinalLabel`) hands it `formsAsLeft`: the claim, its seat
+words' "hall" form (`SEAT_WORDS`), each with the warehouse cut, each with the holder's access clause cut
+(`withoutSeatAccess`): the three later lines of `settleClaimsToLabel`, by their own text. No new sentence; no draw; nothing
+read where no word moved.
+### Red first, the plant (CONFIRMED)
+| Arm | Base `43fdbb561` | Cure | Plant U1 (`tools/plants-ec20.mjs`: the forms not handed) |
+|---|---|---|---|
+| `tests/generators/claimsReadInHallForm.test.js` (new: powerDescClaimLabel's CLAIMS sliced from its own file, bar5's law1c and law1d, over the reader's three and the control, census shape) | RED: the CLAIMS law (2 rows) and the three rows; bar5's law and the control green | green | RED (the same cases) |
+| `tests/generators/claimsReadAfterConserve.test.js` (5 cases added: hall form, warehouse cut, landed, access clause cut, a form beside a word that does not deny it) | RED (4 of 5; the fifth, a guard, green) | green | RED (the 4) |
+`claimStanding.js` sha256 equal after the plant (`51aad28e89792f6b...`, the final tree).
+### The field proof (CONFIRMED; `tools/census300.measure.mjs` new, `powerWordFields.measure.mjs`, `powerWordFields.diff.mjs`)
+- The 300 of the census's shape: 3 towns move, 3 leaves, all `powerStructure.factions[].desc`, the reader's three:
+  "Dominant commercial class at a trade nexus; they set prices, control warehousing, and fund the hall." to "Merchants with
+  local reach; a consistent civic presence without yet being the dominant commercial voice." (r2r-metropolis-35);
+  "Hereditary landowners whose land rights and military obligations are structurally embedded in governance here; the hall
+  works alongside them, not over them." to "Hereditary landowners with genuine but not dominant feudal claims; they shape
+  decisions at the margins more than they command them." (r2r-metropolis-22); "Established merchant community; fund civic
+  works and expect access to the hall in return." to "Merchants with local reach; they trade here, but have little say in
+  how the place is run." (r2r-metropolis-43). No word, no share, no other path.
+- The 525: through the boundary byte-identical base and cure (`ab6062c0...`); as the golden master runs byte-identical
+  (`f8a32fcc...`, ENGINE-CURE 19's figure).
+
+## ENGINE-CURE 20: UNIT 2, AFTER A CHANGE OF RULING POWER THE WORD IS THE BAND OF THE SHARE. BUILT
+THE GUARANTEE: after a change of ruling power, every power's stored word is the band of its stored share, the one-Dominant
+rule after, and every stored sentence settled to a power's word is settled to the word then stored.
+THE MEASURE FIRST (`tools/rulingEvent.measure.mjs`, new: the reader's towns made by the store's generate action, the event by
+the store's own `applyEvent`, every target the composer offers, coup and election; the reader's sentence kinds after): at the
+base, 8 of 13 targets leave the winner under its old word, under both causes (16 walks of 26), the reader's rows exactly; no
+sentence kind fires (the words never move, so nothing reads them).
+THE CURE (`domain/rulingPower.js :: transferRulingPower`, the one function both entrances call): after the transfer's own
+rows, every power's word is set again from its share as stored by the one band table (`factions/powerBands.js ::
+powerLabelOf`), the one-Dominant rule after (`keepOneDominant`), as the birth's conservation does; a row with no figure and
+the old save shape keep what they have; a row whose word holds is not copied. WHERE A WORD MOVED, the clergy's two lines are
+read as the births end: the births' tail settler (`settleClergyToFinalRoster`), then neither clergy line on the card of the
+power that holds the seat (the births' `withholdAdvisoryFromHolder` takes both off it); the transfer names that power itself,
+its winner (`factions/clergyLines.js :: settleClergyAfterTransfer`, new). The settler, its two lines and `LABEL_RANK` MOVED
+VERBATIM from `generators/power/claimStanding.js` to the pure leaf `domain/factions/clergyLines.js` (imported back and
+re-exported there), so the eager transfer reads them without the generator's tables. The event's own figures stand: +6 to
+the winner, the rows the transfer keeps. No draw. No birth moves.
+WHY ONLY THE CLERGY'S SETTLER, OF THE SECOND READING: the rungs act only at Minor or Suppressed and the underworld rule only
+under a seat ranked above; this transfer only raises a word (the winner) or lowers a second Dominant to Strong, so by their own
+rule neither can act after it (none fired in the 26 walks, base or cure).
+### Red first, the plants (CONFIRMED)
+| Arm `tests/domain/events/rulingPowerWordFollowsShare.test.js` (new, jsdom, the store's own actions) | Base | Cure | Plant |
+|---|---|---|---|
+| the 26 walks (13 targets, both causes) | green | green | |
+| every word the band of its share, one-Dominant after | RED (16: the reader's 8 targets, both causes) | green | U2 (no word set): RED |
+| the event's figures: winner +6, every other kept row's share unchanged | green | green | |
+| the two laws (CLAIMS sliced from powerDescClaimLabel's file; law1c, law1d) | green | green | |
+| the clergy's lines by their settler's predicate; none on the seat's holder whose word moved | green | green | U2c (words set, clergy not read): RED |
+| undo, in canon, restores the roster whole (13) | green | green | |
+`rulingPower.js` sha256 equal after both plants (`41ff9e0a860a1943...`, the final tree).
+### The tool again, base beside cure (CONFIRMED)
+| Over the 26 walks | Base | Cure |
+|---|---|---|
+| a word off its share's band (K1) | 16 | 0 |
+| a commanding claim beside Minor or Suppressed (K2), a little-say line beside Significant or above (K4), the underworld's line against the seat (K5), the clergy's two lines against their predicate (K6), law1c and law1d | 0 each | 0 each |
+| undo, in canon, roster whole | 13 of 13 | 13 of 13 |
+| shares | 100 to 106 (coup; election with the form kept); 100 to 139, 134, 133 (election, form reshaped: the deposed house added) | the same, to the digit |
+Moved on the cure, beside the base: the 16 words, and ONE SENTENCE IN TWO WALKS (the metropolis, Religious Authorities take
+the seat, by coup and by election: their word Minor to Significant; the margins line, which would stand beside Significant
+on the power that now holds the seat, comes off their card).
+### The field proof (CONFIRMED): no birth moves by unit 2
+On the final tree (both units, the leaf moved): the 525 through the boundary `ab6062c0...` and as the golden master runs
+`f8a32fcc...`, both equal to the base; the 300 equal to unit 1's alone (`9c9b2bc7...`).
+
+## ENGINE-CURE 20: THE NAMED TESTS, BASE BESIDE CURE (CONFIRMED)
+The set by ENGINE-CURE 19's rule: every test file naming a touched module or function (`claimStanding`, `rulingPower.js`,
+`transferRulingPower`, `CHANGE_RULING_POWER`, `settleClergyToFinalRoster`, `factions/powerBands`, `clergyLines`,
+`settleClaimsToFinalLabel`, `conserveSeatPower`: 94 files), the source-scanning guards (`factionNamePrecedenceScan`,
+`observedShapeReaders`, `observedShapeBaseline`, `presumedThings`, `presumptionClasses`, `writerReach`, `namesInSentences`,
+`proseWiringCensus`, `couplingInclusion`, `powerKindNameReads`, `factHomesLazy`, `engineCoreLazyEdge`, `engineWorkerDomFree`)
+and ENGINE-CURE 19's re-aimed five: 108 files, 2,145 cases, one run on the cure; every red file run again on the base worktree.
+| File | Base | Cure | Reading |
+|---|---|---|---|
+| `tests/architecture/powerKindNameReads.test.js` | green | red at first (the leaf's `f.faction !== holder`, a new name read) | CURED IN THE UNIT: the winner's row is handed by identity, no name is read; green |
+| `tests/lint/presumedThings.walker.test.js` | green | red at first (the margins line moved file) | the register's row re-keyed to the leaf (SIGNED BY THE SEAT); green |
+| `tests/lint/observedShapeReaders.walker.test.js` | RED, 3 cases | RED, the same 3, failure text identical line for line | the lane's own |
+| `tests/lint/proseWiringCensus.walker.test.js` | RED, 9 | RED, the same 9 | the lane's own (ENGINE-CURE 19's list) |
+| `tests/lint/writerReach.walker.test.js` | RED, 1 | RED, the same 1 | the lane's own (ENGINE-CURE 19's list) |
+| every other file of the set | green | green | |
+
+## ENGINE-CURE 20: SIGNED BY THE SEAT (N-96)
+- (a) `tests/lint/presumedThings.widened.register.json`: the margins line's row ("clergy", "after-base: close-true", hash
+  `0b709a73d26a9ccb`) re-keyed from `src/generators/power/claimStanding.js` to `src/domain/factions/clergyLines.js`, the
+  leaf it moved to verbatim. Old: under claimStanding.js. New: under clergyLines.js. Nothing else of the register moves.
+- (b) THE FORMS UNIT 1 READS: the brief's "every form the seat's word gives it" read as "as the power step leaves it": the
+  seat's "hall" words, and with them the warehouse cut and the holder's access clause, the two other lines that rewrite a
+  claim after the rungs in `settleClaimsToLabel`. The cheaper reading (the hall alone) leaves "they set prices and fund the
+  hall." and the access clause's cut form unread beside a lowered word.
+- (b) UNIT 2's HOME: `transferRulingPower`, the one function the event (`events/mutateWorld.js :: changeRulingPower`) and
+  the world pulse's coup both call, so a change of ruling power sets its words however it is made; the pulse is behind the
+  Realm's closed door and was not walked.
+- (b) UNIT 2's SENTENCE HALF: of the births' second reading, only the clergy's settler runs after the transfer, on moved rows,
+  then the births' holder rule for the two clergy lines on the winner's row (the measure's one moved sentence). The rungs and
+  the underworld rule cannot act on a word this transfer moves (above). The other two choices weighed: the settler alone
+  writes "The faith holds no office in the hall" on the power that has just taken the seat; nothing leaves "at the margins of
+  civic life ... leverage is limited" beside Significant on that power.
+- (b) THE CLERGY'S SETTLER MOVED TO A LEAF (`domain/factions/clergyLines.js`), verbatim, with its two lines and `LABEL_RANK`;
+  `claimStanding.js` imports them back and re-exports the settler, so every caller and test reads it where it read it. Why: the
+  transfer is on the first paint, and `claimStanding.js` brings the generator's tables.
+
+## ENGINE-CURE 20: FOR THE JOINER (the second, small merge after merge 16 at `43fdbb56194d`)
+Every file this seat changed after its predecessor's close, all on this lane's commits after `43fdbb56194d`:
+- source: `src/generators/power/claimStanding.js` (unit 1; the clergy lines moved out), `src/domain/rulingPower.js` (unit 2),
+  `src/domain/factions/clergyLines.js` (NEW, unit 2's leaf)
+- tests: `tests/generators/claimsReadInHallForm.test.js` (NEW), `tests/generators/claimsReadAfterConserve.test.js` (5 cases
+  added), `tests/domain/events/rulingPowerWordFollowsShare.test.js` (NEW), `tests/lint/presumedThings.widened.register.json`
+  (one row re-keyed)
+- documents and tools under `docs/chair/2026-12-05/sixteenth/engine-cure/`: `STATE.md`; `tools/plants-ec20.mjs`,
+  `tools/rulingEvent.measure.mjs`, `tools/census300.measure.mjs`, `tools/fellAfterConserve.measure.mjs` (all NEW)
+No golden, snapshot, manifest, lock file or stored figure is touched.
+
+## ENGINE-CURE 20: FOR THE OWNER (each the owner's to strike), old beside new
+| Town, road | Power | Share | Word before | after | Sentence before | after |
+|---|---|---|---|---|---|---|
+| `r2r-metropolis-35`, Create (census shape) | The Commercial Circle | 10 | Minor | Minor | "Dominant commercial class at a trade nexus; they set prices, control warehousing, and fund the hall." | "Merchants with local reach; a consistent civic presence without yet being the dominant commercial voice." |
+| `r2r-metropolis-22`, Create | The Landed Bloc | 12 | Minor | Minor | "Hereditary landowners whose land rights and military obligations are structurally embedded in governance here; the hall works alongside them, not over them." | "Hereditary landowners with genuine but not dominant feudal claims; they shape decisions at the margins more than they command them." |
+| `r2r-metropolis-43`, Create | The Guild Alliance | 6 | Suppressed | Suppressed | "Established merchant community; fund civic works and expect access to the hall in return." | "Merchants with local reach; they trade here, but have little say in how the place is run." |
+| Town, Make Changes, the seat to Religious Authorities (coup, election) | Religious Authorities | 29 | Significant | Strong | unchanged | unchanged |
+| City, the seat to Military/Guard (both) | Military/Guard | 26 | Significant | Strong | unchanged | unchanged |
+| City, the seat to Merchant Guilds (both) | Merchant Guilds | 25 | Significant | Strong | unchanged | unchanged |
+| City, the seat to Noble Families (both) | Noble Families | 21 | Minor | Significant | unchanged | unchanged |
+| Metropolis, the seat to Merchant Guilds (both) | Merchant Guilds | 22 | Minor | Significant | unchanged | unchanged |
+| Metropolis, the seat to Military/Guard (both) | Military/Guard | 22 | Minor | Significant | unchanged | unchanged |
+| Metropolis, the seat to Religious Authorities (both) | Religious Authorities | 21 | Minor | Significant | "Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited. The arcane orders are present but operate in the clergy's shadow. Questions of what is sanctioned magic and what is heresy remain deliberately unresolved." | "The arcane orders are present but operate in the clergy's shadow. Questions of what is sanctioned magic and what is heresy remain deliberately unresolved." |
+| Metropolis, the seat to The Mages' Compact (both) | The Mages' Compact | 11 | Suppressed | Minor | unchanged | unchanged |
+(The first three rows' words were set by ENGINE-CURE 19's conservation and stand; the later rows' shares are after the event's +6.)
+No new sentence: every line above is one the engine already writes, or a line taken off as the births take it off.
+
+## ENGINE-CURE 20: FOR THE OWNER'S SIGNING (COMMON point 8: a size that rises; no ceiling changed; every test below is red alike at the base)
+| Figure | Test that holds it | Base `43fdbb561` | Cure | Ceiling (unchanged, already exceeded at the base) |
+|---|---|---|---|---|
+| first-paint static closure, raw | `tests/build/vendorPdfLazy.test.js` (`VERIFY_DIST=1`) | 1,225,691 B | 1,226,847 B (+1,156) | 1,175,492 |
+| the same, gzip | the same | 392,279 B | 392,690 B (+411) | 373,999 |
+| the same, Brotli | the same | 328,822 B | 329,117 B (+295) | 313,994 |
+| the generation worker bundle | `tests/build/generationWorkerLazy.test.js` | 2,766,831 B | 2,767,073 B (+242) | 2,579,708 |
+The first-paint bytes are unit 2's: the transfer is on the first paint, and it now carries the one band table
+(`factions/powerBands.js`) and the clergy's leaf. Both builds by `npm run build` in this container, the base in a worktree at
+the base. The other three red cases of those files ("the engine chunk still exists ... and remains large" among them) are red
+alike at the base and the cure.
+
+## ENGINE-CURE 20: NAMED, NOT BUILT (optional follow-ups)
+- The births' holder rule withholds every "little say" line (and the arcane advisory) from the seat-holder's card; after a
+  change of ruling power only the clergy's two lines are taken off the winner, where its word moved. A winner whose card
+  carries another such line keeps it, as at the base (none printed beside Significant or above in the 26 walks). Settled to the
+  seat, not to a word: outside N-107 point 7 (b) as worded.
+- The shares' total after an election that keeps the deposed house (133 to 139): measured, sent, the chair's to rule apart.
+- The world pulse's coup and treaty successions call the same `transferRulingPower`, so they set words too; behind the
+  Realm's closed door, not walked.
+- A rung written for a lower word beside a word the event raised: the named kind of ENGINE-CURE 19, as at birth.
+
+## ENGINE-CURE 20: CLOSE. `ENGINE-CURE 20 BUILT` (the commit that carries this line)
+Both units built, red first, each with its plant; the measure sent. The lane's own reds stand as named. The chair's ruling of
+02:58 UTC orders a THIRD UNIT; it is left whole as a resume plan (the section below).
+### Resume plan, for a successor starting alone
+First the third unit (the section below). Nothing of the two built units is left. To check them: run, one at a time, the eight files of the final arms (`claimsReadInHallForm`,
+`claimsReadAfterConserve`, `rulingPowerWordFollowsShare`, `powerDescClaimLabel`, `bar5PowersStanding`,
+`powerWordBandOfStoredShare`, `powerKindNameReads`, `presumedThings.walker`: 80 cases green); `node
+docs/chair/2026-12-05/sixteenth/engine-cure/tools/plants-ec20.mjs` (U1, U2, U2c each red, files equal after);
+`tools/rulingEvent.measure.mjs` (26 walks: every kind 0, undo 13 of 13); `tools/census300.measure.mjs` and both modes of
+`powerWordFields.measure.mjs` against a base worktree, then `powerWordFields.diff.mjs` (the 3 rows; the 525 byte-identical).
+If the chair overrules the clergy reading, the one call is `rulingPower.js :: settleClergyAfterTransfer(...)` (plant U2c's
+anchor). The sizes above wait on the owner's signing.
+
+## ENGINE-CURE 20: THE CHAIR'S RULING OF 02:58 UTC (N-110 point 7), READ AT THE CLOSE: A THIRD UNIT, LEFT AT THIS SEAT'S LINE
+THE ONE LINE: A MAKER REACHES IT AT LAUNCH. A change of ruling power is the event composer's ("Make Changes") on a saved
+settlement's page in edit mode; the composer is behind none of the four doors (`src/lib/underDevelopment.js :: DOOR`: realm,
+custom content, share maps, share campaign), and the reader walked it as a person reaches it (ENGINE-CURE CHECK 1's road
+table). So the ruling's THIRD UNIT is owed: the shares after the event cured at the source by the rule the players' relabel
+uses, red first, no print file touched. NOT BUILT HERE: this seat is at its line (COMMON point 11).
+### Resume plan for the third unit, for a successor starting alone
+1. The rule: `src/domain/display/printedFigures.js` (the players' relabel: each share by the largest remainder over the rows,
+   floor(w*100/S), the remainder w*100 mod S, a tie to the earlier row; whole numbers summing to 100; a row with no finite
+   figure keeps none). Read it whole; find whether its share function is exported alone, and whether importing it into
+   `src/domain/rulingPower.js` (on the first paint) pulls more than that leaf (`printedFigures.js` imports `powerBands.js`).
+2. The source: `rulingPower.js :: transferRulingPower`, in the block ENGINE-CURE 20 added (`const rosterFactions = ...`): take
+   the shares of `transferred` to 100 by that rule BEFORE the words are set again (the words then follow the new shares by
+   unit 2's own lines, unchanged). The winner's +6 and the rows the transfer keeps stay the transfer's; only the
+   renormalisation is added.
+3. Red first: extend `tests/domain/events/rulingPowerWordFollowsShare.test.js` with "the shares total 100 after the event"
+   (red at the lane's tip: 106; 139, 134, 133 after an election that reshapes the form), and re-aim its case "the event's own
+   figures stand" by the test's own predicate (the winner's share is the largest-remainder share of before+6, every other
+   kept row's the largest-remainder share of its own): list it under SIGNED BY THE SEAT. One plant (the renormalisation taken
+   out), the file's sha256 equal after (`tools/plants-ec20.mjs` is the runner to copy).
+4. Measure: `tools/rulingEvent.measure.mjs` base beside cure (every share, word and sentence of the 26 walks, old beside new,
+   for the owner); the 525 and the 300 byte-identical (no birth moves: the transfer is not on the birth road); the
+   first-paint figures again with `VERIFY_DIST=1` after `npm run build` (unit 2's are listed for signing above).
+5. Watch: a test of the world pulse or of an election that pins a share after a transfer (`grep -rl transferRulingPower
+   tests`: 30 files; run all by name, base beside cure).
