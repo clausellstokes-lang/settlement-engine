@@ -1,3 +1,73 @@
+# STAPLE BUILD 12
+
+git rev-parse HEAD at seating: 3bfea9798ec80d9ef250cb97edc79da2c62ea9fe
+
+## SEATING
+
+- Seat: STAPLE BUILD 12, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), successor of STAPLE
+  BUILD 11 on this lane, seated 23:30 UTC on 2026-12-13 (N-98 point 5, N-99 point 1), in ENGINE STEP 16's place.
+- Start file: `docs/chair/2026-12-13/nineteenth/prompts/START-STAPLE-BUILD-12.txt` on the record at `dae9089103e7`, sha256
+  `ea7b7aa16cc376cea9fb67c71a3278e24b60782a24b6b8caaf0fdb58bf35af9a`, matched; with `COMMON-NINETEENTH.md`,
+  `START-STAPLE-BUILD-11.txt`, `START-STAPLE-BUILD-10.txt` item 5, N-77 points 1 and 2, N-78 point 5, N-86 to N-88, N-93,
+  N-94, N-96, N-98, N-99.
+- The tip read by name at seating: `3bfea9798ec8`, equal letter for letter; the checkout deepened. The engine's lane read by
+  name: `2c9697ada1164460d97c4fde59dbe3ef8b565243`, the tip the seating names (N-99 point 2 (a)).
+
+## THE BASE (STEP 1, 23:33 UTC)
+
+- `npm ci` exit 0. The base figures are STAPLE BUILD 11's at this same tip (COMMON point 16 (d)): gates 167, 1113, lint 0
+  errors; the 203 files 2822 passed, 51 failed, 33 skipped. Sent to the chair; it asked nothing.
+
+## THE ENGINE'S LANE MERGED AT `2c9697ada116` (N-98 point 2 (d), N-99 point 2 (a)): BUILT, `d24484a28`
+
+- THE MERGE BASE `c96026e7cf8e` (ENGINE STEP 5); 58 commits of this lane, 53 of the engine's. THE FILES BOTH LANES CHANGE:
+  `src/generators/computeActiveChains.js` (merged clean) and `src/generators/resourceGenerator.js` (one conflict, the
+  import line 29: this lane's widened import kept whole, the engine's `listEntryGoods` import above it). Both under FOR
+  THE JOIN. PROOF THAT BOTH SIDES STAND: in each file, each side's changed lines (sorted) equal the merged tree's diff
+  against the other side, by sha256 (`resourceGenerator.js` 6a344d8efc35 and e17e9c5d3216; `computeActiveChains.js`
+  688bcff08240 and 9baa0e793c29). This lane's lines 174, 302 and 371 of `computeActiveChains.js` stand.
+- THE 1,245 (`tools/u12-merge-moves.mjs`: per birth the whole record's hash, as `generatorGoldenMaster` hashes it, and
+  every path to depth 3): THE BASE BESIDE THE MERGE, NO BIRTH MOVES, the golden 525 included: NO GOLDEN ROW MOVES. The
+  engine's own span (`c96026e7c` beside `2c9697ada`) moves none either. The tool is sensitive: `c96026e7c` beside this
+  lane's base moves all 1,245. The 324 are among the 1,245: none moves.
+- THE 203 FILES at the merge: 2821 passed, 52 failed, 33 skipped. The base's 51 by file, and ONE MORE:
+  `tuningRegister.walker` "no file carries more bare decimals than the inventory banked" (4 against 3), naming
+  `src/domain/supply/listEntryGoods.js: 0 -> 1` (`criticality: 0.35`). It is red at the engine's tip alike and green at
+  this lane's base: the engine's own, the decimal standing in that file since the door was made (ENGINE STEP 6 unit 2
+  (a1), `d7e691f80`); the engine's named files do not hold this walker. NOT BUILT: a register row would let a file off a
+  guard (COMMON point 16, kept (5)). For the join.
+- THE ENGINE'S NAMED FILES (the 26, the 50 holder files, the readers' files: 108 by its recipes, 81 outside the 203), run
+  at the engine's tip, this lane's base and the merge: the tip 1508 passed, 13 failed; the merge 1505 passed, 16 failed,
+  14 skipped; the merge's 16 reds EQUAL THE
+  BASE'S 16 BY TITLE, and the tip's 13 are among them; the three more are this lane's base's own (`bar8Scenes` 1,
+  `faultsNeed` 1, `gapSaysWhichKind` 1).
+- WHAT ARRIVES WITH THE ENGINE'S SIGNED UNITS, NOT MOVED BY THE MERGE: `scripts/.writer-reach-baseline.json` (ENGINE STEP
+  10, `4570305b2`, `ae3742fcf`: dark 1406 to 1419, reviewable 395 to 393); `tests/lib/structuralFingerprint.test.js`
+  (ENGINE STEP 10 (a3), `57e6c9131`: shape 2 to 3); the engine's test files as its STATE names them. `writerReach.walker`
+  at the merge: 9 red, the base's 9 by file.
+- THE THREE GATES: the push's hook.
+
+## SIGNED BY THE SEAT (N-96)
+
+- One reading taken (COMMON point 16 (b)): the pins and stored figures that ride in with the engine's signed units (the
+  writerReach baseline, the fingerprint's pin) are the engine's moves, signed on its lane, and not moves of the merge; with
+  no birth and no golden row moving, no table was sent for signing and the merge was pushed with one line.
+
+## FOR THE OWNER'S SIGNING (STAPLE BUILD 12)
+
+- Carried from the engine's lane (N-98 point 2 (b)): first paint raw 3,676,882 to 3,677,481 (599 bytes more), for the
+  join's one signing. No golden taken again; no holder pinned again; no stored key added.
+
+## FOR THE JOIN (STAPLE BUILD 12)
+
+- This lane is now the economy's one lane, the engine's lane merged whole at `2c9697ada116`. Where the two met:
+  `computeActiveChains.js` (no conflict; this lane's lines 174, 302, 371 and the engine's lines kept) and
+  `resourceGenerator.js` (the import lines 29 to 30: the engine's `listEntryGoods` import, then this lane's widened import
+  line). STAPLE BUILD 10's FOR THE JOIN and ENGINE STEP 16's stand otherwise.
+- `tuningRegister.walker`'s bare decimal in `listEntryGoods.js` (above): the engine's red, carried.
+
+---
+
 # STAPLE BUILD 11
 
 git rev-parse HEAD at seating: baa8eed3a59528afcb1b4908535268f629577391
