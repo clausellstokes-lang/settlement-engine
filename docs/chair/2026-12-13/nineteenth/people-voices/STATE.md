@@ -166,9 +166,37 @@ SIX SAMPLE CARDS:
 Event kinds spoken aloud: economic, demographic, religious, political, disaster, exile_return. NO SUBJECT:
 occupation_infiltration (a hidden hand), magical (left to the arcane tension's own lines).
 
+## UNITS 2 AND 3, AND THE FIRST GROUNDS' LINES (00:40 UTC)
+
+- UNIT 2, the plan's change: `src/domain/voices/personGrounds.js` (a person card's grounds, each a pool with its fill,
+  from the record; THE ONE NAME DOOR of the voices, `spokenNameOf`), `cardsOf.js` (a person card carries its grounds;
+  a card of no house speaks where the record gives it a ground), `voicePlan.js` (the card picks ONE ground: of the
+  grounds with a free admitted line, first those no card of the page has spoken on, ranked on the town's key and the
+  card's id; a tie spoken of once a page; missing home once a page). POOL NAMES: `person.<ground>-<family>` (the
+  data's id form `SAID.<kind>.<state>.<n>` holds one state word).
+- UNIT 3, the card's roots line: `CardVoice.jsx :: CardRoots` (the owner's audience alone; through the quote's own lazy
+  module, `voicePlan.js` re-exports `rootsLineOf`), on the live card (`npcComponents.jsx`, both sites, straight above
+  the quote) and on its proving twin (`organic/proving/PeopleRoll.jsx`, whose guard holds the twin to the live card).
+- THE LINES: `P1-person-lines.tsv` beside this file, written into `src/data/voices/saidLines.js` by
+  `convert-person-lines.mjs` beside it (each version's nouns declared by the generator's own reader): ROOTS 50 lines in
+  10 pools, MEMORY 15 in 3. No version names a registered thing.
+- TESTS, red first at `e4616ec179a7` (scratch worktree), green after: `tests/domain/voices/voicesPersonGrounds.test.js`,
+  `tests/components/cardRootsOwnerOnly.test.jsx` (THE READER'S PAGE: no roots line under a reader's audience or none).
+- RUNS at the commit: the voices' 15 files by name 205 of 206 (the base's red alone); `stablePickIds.walker`,
+  `voicesLinesImporters`, `presumptionClasses.walker`, `voicesOnlyInTheSlot`, `CardVoice`, `cardVoiceSites`,
+  `cardVoiceSession`, `cardVoiceSessionPlan`, `voicesFollowRiteEdit`, `pdf/cardVoicePdf`, `pdf/cardVoicePdfSample`,
+  `security/voicesVeil` green. CLASSED, NOT MINE: `negativeAssertionAnchor.walker` (its rows are the base's and the
+  tabs' lane's files; my one bare negative anchored); `ui/peopleRollProves` one case, "the live card reads the store's
+  town: expected 0" (red the same at `e4616ec179a7`, where no card code of mine stands: the base's own).
+
 ## SIGNED BY THE SEAT (N-96)
 
-(none yet)
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/data/voicesLines.test.js` | 328 lines in 54 pools | 393 in 67 (`+ 65`, `54 + 13`) | the 65 rows of roots and memory this unit adds |
+| `tests/lint/stablePickIds.baseline.json` | | 65 ids added by the door | the same 65 rows, banked by `scripts/stable-pick-ids-door.mjs --write` (+65, 0 retired, 0 re-worded) |
+| `tests/domain/voices/voicePlan.test.js` V-9 (4) | the person card's line pinned to `inn-ordinary.9` | the card's pools hold the inn pool; the line pinned where the card speaks on its trade | a person card now picks one of its grounds (N-96 point 2 (a): a pin re-aimed) |
+| `tests/domain/voices/voicesNoLineLimit.test.js` | 4 towns | 5, C's `dp-city-32` added; the floor of four unchanged | a person card passes to another ground where its trade's line is taken, so fewer cards are passed over (N-96 point 2 (b): the cheaper of two honest cures; the floor not lowered) |
 
 ## FOR THE OWNER'S SIGNING
 
@@ -177,7 +205,7 @@ occupation_infiltration (a hidden hand), magical (left to the arcane tension's o
 ## LOG
 
 - 23:45 UTC `9d1c9ad0` merge 9's lanes, pushed alone.
-- 23:5x UTC unit 1: roots.js and this STATE.
+- 23:53 UTC `e2bdda29` unit 1; 23:58 UTC `e4616ec1` roots.js strict-clean (the first push's hook refused six strict errors).
 
 ## RESUME PLAN
 

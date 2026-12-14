@@ -1,4 +1,4 @@
-import CardVoice from '../primitives/CardVoice.jsx'; import { cardCategoryShownOf } from '../../domain/display/cardCategoryShown.js'; // AR-4: one line, so no cited line moves
+import CardVoice, { CardRoots } from '../primitives/CardVoice.jsx'; import { cardCategoryShownOf } from '../../domain/display/cardCategoryShown.js'; // AR-4: one line, so no cited line moves
 import { personCardId } from '../../domain/voices/cardIds.js';
 import { Fragment, useState, useMemo } from 'react';
 import { FS, MUTED, swatch } from '../theme.js';
@@ -466,9 +466,11 @@ export function NPCInlineCard({
       {houseMark && <div data-testid="npc-house-mark" style={{fontSize:proseFontSize(FS.xs, mobile),color:swatch.inkMag3,fontStyle:'italic'}}>{houseMark}</div>}
       {honorific && <div data-testid="npc-role" style={{fontSize:chromeFontSize(FS.xs, mobile),color:MUTED}}>{honorific}</div>}
       {/* THE CARD'S ONE QUOTE (S-G1): a line of the person's own, on the visible face; nothing when silent */}
+      <CardRoots npc={npc} settlement={placeSettlement} />
       <CardVoice kind="person" id={personCardId(npc)} settlement={placeSettlement} />
         </div>
       )}
+      {!hasSubline && <CardRoots npc={npc} settlement={placeSettlement} inset={12} />}
       {!hasSubline && <CardVoice kind="person" id={personCardId(npc)} settlement={placeSettlement} inset={12} />}
       {open && (
         <div style={{padding:'0 12px 10px',borderTop:`1px solid ${color}15`}}>

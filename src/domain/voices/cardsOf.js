@@ -54,6 +54,7 @@ import { crisisCardId, institutionCardId, personCardId, powerCardId, tensionCard
 import { factionArchetype } from '../factionArchetypes.js';
 import { NPC_UNAVAILABLE_STATUSES } from '../entities/npcs.js';
 import { stressPowerRowOf } from '../people/stressPowerFaces.js';
+import { groundsPageOf, personGroundsOf } from './personGrounds.js';
 
 /** The tabs a quote can sit on, in the plan's order (ruling 8: the crisis card first, then tab order). */
 export const VOICE_TABS = Object.freeze(['crisis', 'institutions', 'power', 'npcs', 'traditions', 'history']);
@@ -175,6 +176,8 @@ export function isLawfulSpeaker(npc) {
  *   line's power-kind words (`cardWords.js :: POWER_WORDS`); null on every other card
  * @property {ReadonlyArray<string>} governments the SEAT card's page's Government houses, by catalogue id (sorted; the owner's
  *   record, live houses only): what answers "decides round a table" (V-9 (2)); empty on every other card
+ * @property {ReadonlyArray<import('./personGrounds.js').Ground>} [grounds] a PERSON card's grounds (`personGrounds.js`), each a pool
+ *   with its fill; absent on every other card
  * @property {string | null} band the SEAT card's band, the page's own read of the seat (`coupRiskLabel(coupContenders(s))`):
  *   what sets its state and answers "no rival for the seat" (V-9 (13)-a); null on every other card
  */
@@ -356,6 +359,10 @@ export function cardsOf(settlement, options = {}) {
   }
 
   // ── THE PEOPLE (a person's own card: a line of their own trade; the power's own face, three of its own) ──
+  // PEOPLE VOICES 1 (N-77 point 3 to N-96 point 2): and the grounds a person speaks on (`personGrounds.js`), their trade's
+  // pools the first of them; a card of no house speaks where the record gives it a ground
+  const seatCard = cards.find((c) => c.kind === 'power' && !c.silent && c.state.startsWith('seat-')) || null;
+  const groundsPage = groundsPageOf(s, seatNames, seatCard ? seatCard.state : null);
   for (const npc of npcs) {
     const id = personCardId(npc);
     if (!id || !str(npc.name)) continue;
@@ -363,14 +370,16 @@ export function cardsOf(settlement, options = {}) {
     const inst = house ? instByName.get(house) : null;
     const cond = inst ? conditionOf(inst) : null;
     const powerFace = !house && Array.isArray(npc.memberships) && npc.memberships.length > 0;
-    const pools = cond && !cond.silent ? cond.pools : powerFace ? ['person.powerface'] : [];
+    const workPools = cond && !cond.silent ? cond.pools : powerFace ? ['person.powerface'] : [];
+    const grounds = personGroundsOf(s, npc, groundsPage, { pools: workPools, fill: /** @type {Record<string, string>} */ (cond ? cond.fill : {}) });
+    const pools = [...new Set(grounds.map((g) => g.pool))];
     // V-7 (10): a house the ruin filter takes out lends its people no card of their own by it
     const ruined = !!house && !inst;
-    const silent = !isLawfulSpeaker(npc) ? 'not-lawful' : ruined ? 'house-ruined' : cond ? cond.silent : powerFace ? null : 'no-house';
+    const silent = !isLawfulSpeaker(npc) ? 'not-lawful' : ruined ? 'house-ruined' : cond ? cond.silent : powerFace || grounds.length ? null : 'no-house';
     push({
       kind: 'person', id, tab: 'npcs', label: str(npc.name), state: cond ? `${cond.family}-${cond.state}` : powerFace ? 'powerface' : '',
       pools, silent, weight: WEIGHTY.person({ influence: str(npc.influence), inCast: castIds.has(id) }) ? 'weighty' : 'lesser',
-      tiers: [[npc]], house: house || null, npc, fill: cond ? cond.fill : {}, catalogId: inst ? str(inst.catalogId) || null : null,
+      tiers: [[npc]], house: house || null, npc, fill: cond ? cond.fill : {}, catalogId: inst ? str(inst.catalogId) || null : null, grounds,
     });
   }
 
