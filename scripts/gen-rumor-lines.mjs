@@ -20,8 +20,8 @@ const tsv = args.find((a) => !a.startsWith('--')) || 'docs/chair/2026-12-14/twen
 /** The slots a pool may hold, by its pool's prefix (the longest prefix that matches wins). */
 const SLOTS = Object.freeze({
   // an opened subject's pool, taken by a rumor of every kind by the same draw (RUMORS REDESIGN 1; T-1 point 3 (a))
-  'tell.secret': ['person'], 'tell.cold-tie': ['person', 'other'], 'tell.debt': ['person', 'other'],
-  'true.crime': ['where'], 'true.trouble': ['power', 'trouble'],
+  'tell.cold-tie': ['person', 'other'], 'tell.debt': ['person', 'other'],
+  'true.secret': ['person'], 'true.crime': ['where'], 'true.trouble': ['power', 'trouble'],
   'true.cold-power': ['power', 'otherPower'], 'true.want': ['good'], 'true.bond': ['person', 'other'],
   'half.crime': ['crime', 'house'], false: ['target'], heard: ['place', 'teller'], 'heard.none': ['teller'], teller: [],
   noun: [], kind: [], card: [],

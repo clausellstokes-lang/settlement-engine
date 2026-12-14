@@ -57,6 +57,10 @@ shows fewer than three kinds taking it):
 | liftable and tellable by any class | | 0 |
 | tellable by none and refused | | 0 |
 
+AFTER T-2 POINT 5 (b) AND (c) (17:05 UTC), the same field: 2,811 rumors (1,138 true, 834 half right, 839 false); FRAME
+1,577, SUBJECT 1,577, HEAD 342, AIM 342 (it is the HEAD class now); LIFTABLE 991: 400 true, 371 half right, 220 false;
+liftable and tellable 0; tellable by none and refused 0. Two subjects stay opened (bad blood between two, a debt).
+
 A FINDING beyond the classes ruled went to the chair by message at the close; this file says only that it was sent.
 
 ## UNIT 3, THE WORDS AND THE DRAW (built 16:20 to 16:40 UTC; T-1 point 3 (a))
@@ -67,7 +71,7 @@ A FINDING beyond the classes ruled went to the chair by message at the close; th
   holds no second, the list's next matter that names one alone. The guard (`rumorAdmitted`) refuses a dead wrong rumor
   whose second is the seat's head.
 - THE FRAME (`rumorWords.js :: rumorFrameOf`, used by the telling itself): an opened subject is told from its one pool
-  (`tell.secret`, `tell.cold-tie`, `tell.debt`) at one keyed place, whatever the rumor's kind. Every other subject is
+  (`tell.cold-tie`, `tell.debt`; a secret's `tell.secret` until T-2 point 5 (b) closed it) at one keyed place, whatever the rumor's kind. Every other subject is
   told as before and stays the maker's alone (READING, N-96 (b): (a) is read within the subjects (c) leaves liftable; the
   frames of a subject (c) refuses stay as they are, so the maker's page keeps its whole range).
 - THE TABLE: `docs/chair/2026-12-14/twentieth/rumors-redesign/R1-rumor-lines.tsv` (the nineteenth chair's table at
@@ -101,6 +105,26 @@ birth, golden or stored figure moves. The true and half right debts move because
 - By name after the unit: the rumors' six files and `tests/architecture/engineCoreLazyEdge.test.js` (an import under
   `src` changed: no edge added), 35 of 35 green; lint, `typecheck:ratchet`, `typecheck:domain:strict` exit 0.
 
+## T-2 POINT 5 (b) AND (c), BUILT (16:55 to 17:08 UTC; the chair's entry of 16:36 UTC, read on the record at the close)
+
+- (b) A DEAD WRONG RUMOR STAYS WRONG. Measured first: every person the dead wrong draw may name holds a secret, so a dead
+  wrong "secret" is always said by chance; 18 dead wrong debts and 10 dead wrong cold ties were said by chance. BUILT: a
+  secret is no dead wrong rumor's matter again (`FALSE_MATTERS`; `OPEN_MATTERS` is bad blood and a debt; the secret's five
+  lines go back to `true.secret`, words unchanged); the false draw reads the truth of the one matter it would speak of
+  (does the one named owe; is there bad blood between the two named) and passes to the list's next matter where the
+  record holds it. RED FIRST: a case of `rumorsKindBlind.test.js`, red (a dead wrong secret), green after; ONE PLANT (the
+  draw no longer passes over what the record holds) reds it; taken out, sha256 of `townRumors.js` equal (`d923acbf...0e104`).
+- (c) THE AIM IS WIDENED WHEREVER NO LIMIT FORBIDS IT: `deadWrongDrawOf` keeps the distrusted first, in their keyed
+  order, then every other person the set may name but the seat's head, keyed. RED FIRST: a case of
+  `rumorsKindBlind.test.js`, red, green after; ONE PLANT (the draw narrowed back to the distrusted) reds it; taken out,
+  sha256 of `townRumors.js` equal (`03883b11...70c3b1`). WHAT MOVES: in 26 thorps, hamlets and villages that held fewer
+  dead wrong rumors than their count asked, the set now reaches it: 31 rumors more over the field and 26 change kind (the
+  mix moves toward the ruled weights there); no birth, golden or stored figure moves.
+- By name after both: the rumors' six files 34 of 34 green; the ten holders beside them 198 green and 10 red, each red's
+  text the base's line for line (`dossierDeviceCeilings`: the maker's Rumors cells do not rise); lint, `typecheck:ratchet`,
+  `typecheck:domain:strict` exit 0.
+- (d) THE SECOND STEP (the town's troubles, the cold powers): MEASURED ONLY, by message at the close; nothing built.
+
 ## FOR THE PLAYERS' GAIN'S BUILDER
 
 - THE PREDICATE: `rumorLiftable` from `src/domain/rumors/rumorWords.js`; call it with the town's record and the rumor's id
@@ -110,15 +134,15 @@ birth, golden or stored figure moves. The true and half right debts move because
   `tests/domain/rumors/rumorsKindBlind.test.js` (new), `tests/domain/rumors/rumorLiftable.test.js` (new),
   `tests/domain/rumors/townRumors.test.js`, `tests/domain/rumors/rumorWords.test.js`,
   `tests/domain/voices/voicesWhisper.test.js`. The table: `docs/chair/2026-12-14/twentieth/rumors-redesign/R1-rumor-lines.tsv`.
-- A merge keeps: the three pools `tell.*` and the converter's slots for them; `OPEN_MATTERS` and `FALSE_MATTERS` as they
+- A merge keeps: the two pools `tell.*` and the converter's slots for them; `OPEN_MATTERS` and `FALSE_MATTERS` as they
   stand; `rumorFrameOf` used by the telling itself.
 
 ## FOR THE OWNER (old beside new; his to strike)
 
 THE ONE LINE REWORDED: "{target} slipped out of a debt last season and thinks nobody noticed." is now "{person} has a
 debt hanging over them and hopes nobody notices." (so a true debt may take it). The other four lines of "a debt dodged"
-join the debt's pool as they were; the five lines each of a secret, bad blood and a debt keep their words in pools now
-named `tell.*`.
+join the debt's pool as they were; the five lines each of bad blood and a debt keep their words in pools now named
+`tell.*`; a secret's five stand as they were.
 
 TWENTY RUMORS OF THE FIELD, OLD BESIDE NEW (the town's seed, the rumor, its kind):
 - rr-germanic-hamlet-0 rumor.1, true: "Ask Gertrude Schneider about Volkera Richter and you will hear about a debt." -> "Do not lend to Volkera Richter; you will not see it back."
@@ -160,6 +184,11 @@ None: no size, count, golden, stored figure or tuning value moves. `RUMORS_TUNIN
 - READING (N-96 (b)): the redesigned table lives under this lane's folder; the nineteenth chair's table stays as its
   seat's record.
 - READING (N-96 (b)): (a) is read within the subjects (c) leaves liftable (above).
+- READING (N-96 (b)), T-2 point 5 (b): "what is so" for a dead wrong rumor is what the record stores of its own matter
+  (a secret held; a debt owed by the one named; bad blood between the two named). The small matters (short weight, goods
+  by night, a favour bought, a sweetheart) have no stored fact of their own; named to the chair at the close.
+- READING (N-96 (b)), T-2 point 5 (c): the widened aim keeps the distrusted first, so the towns that held their count
+  keep their dead wrong rumors' targets.
 - READING (N-96 (b)): the predicate lives in `rumorWords.js`, beside the frame and the telling it reads (the plan sent
   named `townRumors.js`; that file is read by `rumorWords.js`, so the predicate there would make a cycle).
 - READING (N-96 (b)): in the proof, the kinds that take a subject are the code's own lists (a true rumor takes every
@@ -167,9 +196,9 @@ None: no size, count, golden, stored figure or tuning value moves. `RUMORS_TUNIN
 
 ## NAMED, NOT BUILT
 
-- More subjects opened to every kind (a trouble and who gains by it; bad blood between two powers): a dead wrong rumor is
-  aimed at a person today, so both stay the maker's alone.
-- Whether a reader's page shows what the AIM class reads: not measured; the predicate is held fail-closed on it.
+- More subjects opened to every kind (a trouble and who gains by it; bad blood between two powers): T-2 point 5 (d),
+  measured only, built on the chair's word.
+- A secret: closed to the dead wrong by T-2 point 5 (b) (every person holds one); it stays the maker's alone.
 - The maker's fold "Not this. What <name> does keep is on their card." under a secret's vague line (FOR THE OWNER above).
 - The whisper's pools for a dead wrong secret or bad blood (no whisper speaks them today).
 
@@ -179,7 +208,8 @@ A successor on another account starts from this STATE alone:
 1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`);
    read COMMON-TWENTIETH.md, the start file, and every T entry newer than 16:00 UTC on 2026-12-14 naming this seat.
 2. EVERY RULED UNIT IS BUILT AND PUSHED: step 1, the measure (sent 16:20 UTC), unit 3, unit 4 (the predicate in
-   `rumorWords.js`, not `townRumors.js` as the plan sent said: it reads the frame and the telling, which live there).
+   `rumorWords.js`, not `townRumors.js` as the plan sent said: it reads the frame and the telling, which live there),
+   T-2 point 5 (b) and (c). T-2 point 5 (d) is measured by message at the close and waits on the chair's word.
    A successor builds what a newer T entry or the chair's message rules, nothing else.
 3. The measure's script stands outside the repository and is lost with this container: it is re-made from the recipe
    above and the classes' definitions sent to the chair. The predicate's own test holds the guarantee on any tree.

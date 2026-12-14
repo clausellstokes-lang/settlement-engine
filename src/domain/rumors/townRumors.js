@@ -20,8 +20,10 @@
  *            is a person the rumor is held to a false rumor's limits, since it accuses one the record does not
  *   false    dead wrong: aimed at one the record gives the town a reason to distrust (a cold tie, a power cold to the
  *            seat's, one who came grown), DRAWN WITHOUT READING THE TRUTH; its matter from FALSE_MATTERS alone; where its
- *            matter names two, the second is drawn from the same aim. Its note alone reads the truth: 'something' where
- *            the record holds a matter of the one named, else 'nothing'.
+ *            matter names two, the second is drawn from the same aim. IT STAYS WRONG (T-2 point 5 (b)): for this alone
+ *            the draw reads the truth of the one matter it would speak of, and passes over a matter the record holds of
+ *            those it names. Its note reads the truth: 'something' where the record holds a matter of the one named,
+ *            else 'nothing'.
  * THE WORDS ARE BLIND TO THE KIND (RUMORS REDESIGN 1; T-1 point 3 (a)): an OPENED subject (OPEN_MATTERS) is taken by a
  * rumor of every kind, and its telling is drawn from one pool by one draw whatever its kind (`rumorWords.js`).
  * THE LIMITS (the guard): no rumor is drawn from a house of crime the voices give no kind (`houseFamily.js ::
@@ -53,11 +55,12 @@ import { SUPPLY_FACTION_WANTS } from '../../data/supplyGoods.js';
 export const RUMOR_KINDS = Object.freeze(['true', 'half', 'false']);
 /**
  * A dead wrong rumor's matter: small things alone (the ruling's short fixed list), and the OPENED subjects, which a rumor of
- * every kind takes (RUMORS REDESIGN 1: "a debt dodged" is a debt; a secret kept; bad blood between two).
+ * every kind takes (RUMORS REDESIGN 1: "a debt dodged" is a debt; bad blood between two). A secret is no dead wrong
+ * rumor's matter: the record gives a secret to almost everyone, so it would be said by chance (T-2 point 5 (b)).
  */
-export const FALSE_MATTERS = Object.freeze(['short-weight', 'debt', 'night-goods', 'favour-bought', 'sweetheart', 'secret', 'cold-tie']);
+export const FALSE_MATTERS = Object.freeze(['short-weight', 'debt', 'night-goods', 'favour-bought', 'sweetheart', 'cold-tie']);
 /** THE OPENED SUBJECTS: each taken by a rumor of every kind, and told from one pool by one draw whatever the kind. */
-export const OPEN_MATTERS = Object.freeze(['secret', 'cold-tie', 'debt']);
+export const OPEN_MATTERS = Object.freeze(['cold-tie', 'debt']);
 /** The opened subjects that name two persons: a dead wrong one draws its second from the same aim. */
 const TWO_NAMED = Object.freeze(['cold-tie', 'debt']);
 /** The matters that are of violence: never the matter of a rumor that accuses one the record does not. */
@@ -178,8 +181,9 @@ export function rumorAdmitted(r, facts) {
 
 /**
  * THE DEAD WRONG DRAW: the persons the record gives the town a reason to distrust (an end of a cold tie, a member of a
- * power cold to the seat's, one who came grown), in a keyed order. It reads no secret's matter, no debt and no house of
- * crime: a dead wrong rumor is right only by chance.
+ * power cold to the seat's, one who came grown), in a keyed order; THEN, WIDENED WHEREVER NO LIMIT FORBIDS IT (T-2 point
+ * 5 (c)), every other person the set may name but the seat's head, in a keyed order. It reads no secret's matter, no debt
+ * and no house of crime.
  * @param {Record<string, any>} s @returns {string[]}
  */
 export function deadWrongDrawOf(s) {
@@ -193,8 +197,9 @@ export function deadWrongDrawOf(s) {
     .flatMap((r) => r.pair.filter((/** @type {string} */ p) => !facts.seatNames.has(p)));
   for (const [id, n] of facts.people) if (coldToSeat.some((p) => holdsMembership(n, p))) reasons.add(id);
   for (const [id, roots] of rootsOf(s)) if (roots.kind === 'came-grown') reasons.add(id);
-  return [...reasons].filter((id) => facts.people.has(id) && !facts.seatHeads.has(id))
+  const keyed = (/** @type {string[]} */ ids) => ids.filter((id) => facts.people.has(id) && !facts.seatHeads.has(id))
     .sort((a, b) => drawOf(`${facts.key}::rumors.distrust::${a}`) - drawOf(`${facts.key}::rumors.distrust::${b}`) || (a < b ? -1 : 1));
+  return [...keyed([...reasons]), ...keyed([...facts.people.keys()].filter((id) => !reasons.has(id)))];
 }
 
 /**
@@ -323,8 +328,12 @@ function composeRumors(s) {
       const others = distrust.filter((id) => id !== target);
       const other = others.length ? others[Math.floor(drawOf(`${key}::rumors.false.other::${falseAt}`) * others.length)] : '';
       const at = Math.floor(drawOf(`${key}::rumors.false::${falseAt}`) * FALSE_MATTERS.length);
+      // IT STAYS WRONG: the one matter it would speak of is read, and passed over where the record holds it
+      const ties = /** @type {Record<string, any>[]} */ (Array.isArray(s.relationships) ? s.relationships : []);
+      const holds = (/** @type {string} */ m) => (m === 'debt' && ties.some((t) => str(t?.type) === 'debtor_creditor' && str(t.from) === target))
+        || (m === 'cold-tie' && ties.some((t) => TIE_GROUP[str(t?.type)] === 'rival' && [str(t.from), str(t.to)].includes(target) && [str(t.from), str(t.to)].includes(other)));
       const matter = /** @type {string} */ (Array.from(FALSE_MATTERS, (_, k) => FALSE_MATTERS[(at + k) % FALSE_MATTERS.length])
-        .find((m) => other || !TWO_NAMED.includes(m)));
+        .find((m) => (other || !TWO_NAMED.includes(m)) && !holds(m)));
       falseAt += 1;
       return { source: 'false', matter, target, ...(TWO_NAMED.includes(matter) ? { other } : {}), wrongIs: null, card: { kind: 'person', id: target } };
     }

@@ -1,9 +1,9 @@
 pool	text
-tell.secret	{person} has been keeping something back, and it shows.
-tell.secret	Ask {person} a straight question and watch how long the answer takes.
-tell.secret	{person} has a matter they would sooner nobody looked into.
-tell.secret	There is something {person} does not want known; anyone can see that much.
-tell.secret	{person} goes quiet whenever certain talk starts up.
+true.secret	{person} has been keeping something back, and it shows.
+true.secret	Ask {person} a straight question and watch how long the answer takes.
+true.secret	{person} has a matter they would sooner nobody looked into.
+true.secret	There is something {person} does not want known; anyone can see that much.
+true.secret	{person} goes quiet whenever certain talk starts up.
 true.crime.smuggling	Loads move after dark, and the folk at {where} know they never paid the duty.
 true.crime.smuggling	Ask at {where} where the cheap salt comes from and watch the subject change.
 true.crime.smuggling	Somebody is moving loads past the duty; they talk of it at {where}, quietly.

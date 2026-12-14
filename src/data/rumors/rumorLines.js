@@ -17,12 +17,12 @@ function deepFreeze(v) {
 
 /** @type {Readonly<Record<string, ReadonlyArray<Readonly<{ id: string, text: string }>>>>} */
 export const RUMOR_LINES = deepFreeze({
-  "tell.secret": [
-    { id: "RUM.tell.secret.1", text: "{person} has been keeping something back, and it shows." },
-    { id: "RUM.tell.secret.2", text: "Ask {person} a straight question and watch how long the answer takes." },
-    { id: "RUM.tell.secret.3", text: "{person} has a matter they would sooner nobody looked into." },
-    { id: "RUM.tell.secret.4", text: "There is something {person} does not want known; anyone can see that much." },
-    { id: "RUM.tell.secret.5", text: "{person} goes quiet whenever certain talk starts up." },
+  "true.secret": [
+    { id: "RUM.true.secret.1", text: "{person} has been keeping something back, and it shows." },
+    { id: "RUM.true.secret.2", text: "Ask {person} a straight question and watch how long the answer takes." },
+    { id: "RUM.true.secret.3", text: "{person} has a matter they would sooner nobody looked into." },
+    { id: "RUM.true.secret.4", text: "There is something {person} does not want known; anyone can see that much." },
+    { id: "RUM.true.secret.5", text: "{person} goes quiet whenever certain talk starts up." },
   ],
   "true.crime.smuggling": [
     { id: "RUM.true.crime.smuggling.1", text: "Loads move after dark, and the folk at {where} know they never paid the duty." },
