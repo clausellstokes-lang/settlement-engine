@@ -31,7 +31,7 @@ export function settleClergyToFinalRoster(factions) {
 
 /**
  * THE CLERGY'S TWO LINES AFTER A CHANGE OF RULING POWER (ENGINE-CURE 20), on the rows whose word the transfer moved: as the births
- * end, the settler above reads them, and then neither line is printed on the card of the power that holds the seat
+ * end, the settler above reads them (and, ENGINE-CURE 21, its way back where a word fell), and then neither line is printed on the card of the power that holds the seat
  * (`claimStanding.js :: withholdAdvisoryFromHolder`, whose list holds both, cut in its own form). A transfer names that power
  * itself: its winner, handed as its row (no name is read). Draw-free; mutates the rows it is handed.
  * @param {Array<Record<string, any>>} factions the roster after the transfer @param {ReadonlySet<Record<string, any>>} moved
@@ -40,6 +40,15 @@ export function settleClergyToFinalRoster(factions) {
 export function settleClergyAfterTransfer(factions, moved, holder) {
   if (!moved.size) return;
   settleClergyToFinalRoster(factions.filter((f) => moved.has(f) || f?.isGoverning));
+  // ENGINE-CURE 21 (N-110 point 7, the chair's ruling of 04:19 UTC): the shares taken to a hundred LOWER words, so the settler's
+  // way back: a moved card that carries the weight line and is no longer weighty by the settler's own predicate takes the margins
+  // line again. No new sentence.
+  const seat = factions.find((x) => x?.isGoverning);
+  for (const f of factions) {
+    if (!moved.has(f) || f.isGoverning || typeof f.desc !== 'string' || !f.desc.includes(CLERGY_WITH_WEIGHT)) continue;
+    const weighty = (LABEL_RANK[String(f.powerLabel)] ?? 0) >= LABEL_RANK.Significant || (!!seat && Number(f.power || 0) >= Number(seat.power || 0));
+    if (!weighty) f.desc = f.desc.replace(CLERGY_WITH_WEIGHT, CLERGY_AT_MARGINS);
+  }
   for (const f of factions) {
     if (!moved.has(f) || f !== holder || typeof f.desc !== 'string') continue;
     f.desc = [CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT].reduce((d, line) => d.replace(`${line} `, '').replace(line, ''), f.desc).trim();

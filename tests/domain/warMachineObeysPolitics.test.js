@@ -114,7 +114,8 @@ describe('war-2 — approved faction proposals apply for real', () => {
     // The challenging faction ascended (+6 power, 'ascendant').
     const merchant = factionByName(after, 'Merchant League');
     expect(merchant.modifiers).toContain('ascendant');
-    expect(merchant.power).toBe(45 + 6);
+    // ENGINE-CURE 21: 45 + 6 is the transfer's figure, then the roster (60, 51) is taken to a hundred: 51 of 111 is 46.
+    expect(merchant.power).toBe(46);
   });
 
   test('a war-organized government transfer records the named seat and inherited demand once', () => {

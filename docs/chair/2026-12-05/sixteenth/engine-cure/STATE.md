@@ -3078,3 +3078,148 @@ falls below one it stood above. The strict reading cannot hold under the rule th
 3. The first paint both ways (option A, the import; option B, the rule's lines in a leaf both files read), take the smaller;
    the 525 and the 300 byte-identical; the named tests of every touched file base beside cure (`grep -rl transferRulingPower
    tests`); then the close as the start file orders it.
+
+## ENGINE-CURE 21: THE CHAIR'S RULING OF 04:19 UTC ON THE STOP, AND THE UNIT BUILT
+THE RULING: (1) the cheapest cure as worded: a moved card that carries the weight line and is no longer weighty by the settler's
+own predicate takes the margins line again; the rungs and the underworld rule on a lowered word NAMED, NOT BUILT; ENGINE-CURE
+20's clergy case re-aimed to hold the truth both ways, signed by the seat. (2) THE ORDER IS "NONE FALLS BELOW ONE IT STOOD
+ABOVE": equal shares may split by the rule's tie, the seat first; near shares may merge; the reading written into the guard.
+THE CURE, WHOLE: (a) `src/domain/rulingPower.js :: transferRulingPower`: before the words are set, the roster the transfer writes
+is taken to a hundred by the largest remainder (`sharesOfPrinted(transferred, 'power')`); a roster the rule cannot read is left
+as written. (b) `src/domain/factions/clergyLines.js :: settleClergyAfterTransfer`: the settler's way back, on moved cards only.
+(c) THE RULE'S LEAF (option B of the first paint): `sharesOfPrinted` and its `WHOLE` moved VERBATIM from
+`src/domain/display/printedFigures.js` to the new pure leaf `src/domain/display/wholeShares.js` (no imports), imported back and
+re-exported there, so every reader reads it where it read it. No new sentence; no draw; no birth moves.
+### Red first, the plants (CONFIRMED; `tools/plants-ec21.mjs`, new)
+| Arm `tests/domain/events/rulingPowerWordFollowsShare.test.js` | Base `efc5503d9` | The held patch | Cure | Plant S1 (shares not taken) | Plant S1c (no way back) |
+|---|---|---|---|---|---|
+| the total a hundred; none falls below one it stood above; the rows; no nought (new) | RED (26 totals) | green under the ruled order | green | RED | green |
+| the event's own figures, taken to a hundred (re-aimed) | RED (149 rows) | green | green | RED | green |
+| the clergy's two lines, both ways (re-aimed) | RED (the way back never walked) | RED (K6, 6 walks) | green | RED | RED |
+| the other four cases | green | green | green | green | green |
+Both files' sha256 equal after the plants: `rulingPower.js` `567f3d0a57d9626e...`, `clergyLines.js` `24dc59202c35e018...`.
+### The tool again, the 26 walks, base beside cure (CONFIRMED; `tools/rulingEvent.measure.mjs`)
+| Over the 26 walks | Base | Cure |
+|---|---|---|
+| the total | 106 (18 walks); 139, 134, 134, 133 x5 (elections that reshape the form) | 100 in all 26 |
+| K1, K2, K4, K5, law1c, law1d | 0 | 0 |
+| K6 (the clergy's two lines against their predicate) | 0 | 0 (6 at the held patch) |
+| undo, in canon, roster whole | 13 of 13 | 13 of 13 |
+| words that fall | 0 | 37 (the table for the owner) |
+### The field proof (CONFIRMED): no birth moves
+The 525 through the boundary `ab6062c04598718d...`, as the golden master runs `f8a32fcc793f1a48...`, the 300 `9c9b2bc703d828c5...`:
+each equal to ENGINE-CURE 20's figure (COMMON point 16 (d)).
+### The named tests, base beside cure (CONFIRMED)
+Every test file naming `transferRulingPower`, `CHANGE_RULING_POWER`, `clergyLines`, `settleClergyAfterTransfer`,
+`printedFigures`, `sharesOfPrinted` or `wholeShares`, and the guards (ENGINE-CURE 20's list, every architecture, lint and build
+file naming `rulingPower` or `domain/display/`): 116 files, 2,584 cases, on the base worktree and on the final tree. The same 21
+cases red at both, failure text identical line for line (the lane's own: `layerBoundaries` 1, `silentFamilyRenders` 1,
+`factLayers` 1, `negativeAssertionAnchor` 1, `observedShapeReaders` 3, `proseComposed` 1, `proseWiringCensus` 9,
+`sovereigntyLightingContract` 1, `tuningRegister` 2, `writerReach` 1). Red on the cure at first and re-aimed (below): 8 cases
+in 6 files; green after.
+
+## ENGINE-CURE 21: SIGNED BY THE SEAT (N-96)
+- (a) `tests/domain/seat/seatTransfer.test.js`, (7) and (12): 37 recorded digests re-recorded by each arm's own `digest` on the
+  cure (15 in (7), 22 in (12)), each block noted. Why: the transfer takes its shares to a hundred. MEASURED FIRST: every result the
+  file digests, base beside cure, leaf by leaf (99 results): the only leaves that move are the rows' `power`, and 4 rows of the
+  pulse's causal log (its `ruling_authority` shift, which read the seat's inflated figure: 45 to 54 at the base, no shift on the cure).
+- (a) `tests/domain/rulingPower.test.js`: the winner 36 to 25 (36 of 144, taken to a hundred); the clamp's case 100 to 48 (100 of
+  208; an unclamped 103 reads 49, so the clamp still shows).
+- (a) `tests/domain/warMachineObeysPolitics.test.js`: `45 + 6` to 46 (51 of 111). The pulse's road, behind the Realm's door.
+- (a) `tests/generators/densityLaw.test.js`: the deposed house's figure 40 to 28 (the seat's figure, taken to a hundred with
+  the roster it now stands in); its category, modifiers and id assertions unchanged.
+- (a) `tests/domain/occupationLiberationUninstall.test.js`: the disarmed Guard 8 to 5, the lift's restore 27 to `Math.round(5 /
+  0.3)` (17). The lift inverts the factor on the figure it finds; beside the merchants it stands as before (27 beside 16 at the
+  base, 17 beside 10 on the cure). The pulse's conquest, behind the Realm's door.
+- (a) `tests/domain/powerKindKeepsOnRename.test.js`: a row is known by its category and its born figure (`rawPower`), not its
+  word (the word follows the share; its premise was the stale word).
+- (b) the arm's two re-aims as ruled (the event's figures; the clergy's lines both ways, with a floor that the way back is walked);
+  the order's guard worded as ruled.
+- (b) THE FIRST PAINT, both ways measured (the start file's stop (3)), the smaller taken: option B, the leaf.
+- (b) The five test files above were read at the cases moved, not whole (each runs to hundreds or thousands of lines; the line).
+
+## ENGINE-CURE 21: FOR THE JOINER (the one merge after merge 16 at `43fdbb56194d`)
+Every file changed on this lane after `43fdbb56194d` (ENGINE-CURE 20's two units and this unit):
+- source: `src/generators/power/claimStanding.js` (EC20), `src/domain/rulingPower.js` (EC20, EC21),
+  `src/domain/factions/clergyLines.js` (EC20 NEW, EC21), `src/domain/display/printedFigures.js` (EC21: the rule moved out),
+  `src/domain/display/wholeShares.js` (EC21 NEW)
+- tests: `tests/generators/claimsReadInHallForm.test.js` (EC20 NEW), `tests/generators/claimsReadAfterConserve.test.js` (EC20),
+  `tests/domain/events/rulingPowerWordFollowsShare.test.js` (EC20 NEW, EC21), `tests/lint/presumedThings.widened.register.json`
+  (EC20), `tests/domain/rulingPower.test.js`, `tests/domain/seat/seatTransfer.test.js`, `tests/domain/warMachineObeysPolitics.test.js`,
+  `tests/generators/densityLaw.test.js`, `tests/domain/occupationLiberationUninstall.test.js`,
+  `tests/domain/powerKindKeepsOnRename.test.js` (EC21)
+- documents and tools under `docs/chair/2026-12-05/sixteenth/engine-cure/`: `STATE.md`, `ENGINE-CURE-21-unit.patch` (the held
+  state, superseded by the commit), `tools/plants-ec20.mjs`, `tools/rulingEvent.measure.mjs`, `tools/census300.measure.mjs`,
+  `tools/fellAfterConserve.measure.mjs`, `tools/plants-ec21.mjs` (all NEW)
+No golden, snapshot, manifest, lock file or stored figure of births is touched.
+
+## ENGINE-CURE 21: FOR THE OWNER (each the owner's to strike), the words that fall, old beside new
+Every walk's shares now total a hundred, so every power but the winner gives a little of its share back, and 37 words fall to the
+band their share reads. The share is before the event (the event's +6 to the winner left aside) and after; beside ENGINE-CURE
+20's table, whose raised words stand (their shares now read after the taking to a hundred).
+| Walk (the reader's towns) | Power | Share | Word before | Word after |
+|---|---|---|---|---|
+| town, coup, the seat to Merchant Guilds | Craft Guilds | 18 -> 17 | Significant | Minor |
+| town, coup, the seat to Religious Authorities | Craft Guilds | 18 -> 17 | Significant | Minor |
+| town, coup, the seat to Craft Guilds | Merchant Guilds | 26 -> 24 | Strong | Significant |
+| town, election, the seat to Merchant Guilds | Craft Guilds | 18 -> 17 | Significant | Minor |
+| town, election, the seat to Religious Authorities | Town Council | 33 -> 24 | Strong | Significant |
+| town, election, the seat to Religious Authorities | Merchant Guilds | 26 -> 18 | Strong | Significant |
+| town, election, the seat to Religious Authorities | Craft Guilds | 18 -> 13 | Significant | Minor |
+| town, election, the seat to Craft Guilds | Merchant Guilds | 26 -> 24 | Strong | Significant |
+| city, coup, the seat to Military/Guard | Religious Authorities | 18 -> 17 | Significant | Minor | (the clergy line, below)
+| city, coup, the seat to Merchant Guilds | Religious Authorities | 18 -> 17 | Significant | Minor | (the clergy line, below)
+| city, coup, the seat to Noble Families | Religious Authorities | 18 -> 17 | Significant | Minor | (the clergy line, below)
+| city, election, the seat to Military/Guard | City Council | 28 -> 21 | Strong | Significant |
+| city, election, the seat to Military/Guard | Merchant Guilds | 19 -> 14 | Significant | Minor |
+| city, election, the seat to Military/Guard | Religious Authorities | 18 -> 14 | Significant | Minor | (the clergy line, below)
+| city, election, the seat to Merchant Guilds | Religious Authorities | 18 -> 17 | Significant | Minor | (the clergy line, below)
+| city, election, the seat to Religious Authorities | City Council | 28 -> 21 | Strong | Significant |
+| city, election, the seat to Religious Authorities | Military/Guard | 20 -> 15 | Significant | Minor |
+| city, election, the seat to Religious Authorities | Merchant Guilds | 19 -> 14 | Significant | Minor |
+| city, election, the seat to Noble Families | Religious Authorities | 18 -> 17 | Significant | Minor | (the clergy line, below)
+| metropolis, coup, the seat to Merchant Guilds | Arcane Orders | 10 -> 9 | Minor | Suppressed |
+| metropolis, coup, the seat to Military/Guard | Arcane Orders | 10 -> 9 | Minor | Suppressed |
+| metropolis, coup, the seat to Religious Authorities | Arcane Orders | 10 -> 9 | Minor | Suppressed |
+| metropolis, coup, the seat to Noble Houses | Arcane Orders | 10 -> 9 | Minor | Suppressed |
+| metropolis, election, the seat to Merchant Guilds | Arcane Orders | 10 -> 9 | Minor | Suppressed |
+| metropolis, election, the seat to Military/Guard | Grand Merchant Oligarchy | 27 -> 20 | Strong | Significant |
+| metropolis, election, the seat to Military/Guard | Noble Houses | 11 -> 8 | Minor | Suppressed |
+| metropolis, election, the seat to Military/Guard | Arcane Orders | 10 -> 8 | Minor | Suppressed |
+| metropolis, election, the seat to Religious Authorities | Grand Merchant Oligarchy | 27 -> 20 | Strong | Significant |
+| metropolis, election, the seat to Religious Authorities | Noble Houses | 11 -> 8 | Minor | Suppressed |
+| metropolis, election, the seat to Religious Authorities | Arcane Orders | 10 -> 8 | Minor | Suppressed |
+| metropolis, election, the seat to Noble Houses | Grand Merchant Oligarchy | 27 -> 20 | Strong | Significant |
+| metropolis, election, the seat to Noble Houses | Arcane Orders | 10 -> 8 | Minor | Suppressed |
+| metropolis, election, the seat to Arcane Orders | Grand Merchant Oligarchy | 27 -> 20 | Strong | Significant |
+| metropolis, election, the seat to Arcane Orders | Noble Houses | 11 -> 8 | Minor | Suppressed |
+| metropolis, election, the seat to The Mages' Compact | Grand Merchant Oligarchy | 27 -> 20 | Strong | Significant |
+| metropolis, election, the seat to The Mages' Compact | Noble Houses | 11 -> 8 | Minor | Suppressed |
+| metropolis, election, the seat to The Mages' Compact | Arcane Orders | 10 -> 8 | Minor | Suppressed |
+THE ONE SENTENCE THAT MOVES (the six rows marked): the city's Religious Authorities, "The faith holds no office in the hall, but
+its moral authority is real and its word carries political weight here." to "Clergy are present but operate at the margins of
+civic life; their moral authority is real but their political leverage is limited." (both lines the engine already writes).
+
+## ENGINE-CURE 21: FOR THE OWNER'S SIGNING (COMMON point 8: a size that rises; no ceiling changed; red alike at the base)
+| Figure | Test that holds it | Base `efc5503d9` (built here) | Cure (option B, taken) | Option A (the import, not taken) | Ceiling |
+|---|---|---|---|---|---|
+| first-paint static closure, raw | `tests/build/vendorPdfLazy.test.js` (`VERIFY_DIST=1`) | 1,226,858 B | 1,227,645 B (+787) | 1,228,346 (+1,488) | 1,175,492 |
+| the same, gzip | the same | 392,723 B | 392,956 B (+233) | 393,163 (+440) | 373,999 |
+| the same, Brotli | the same | 329,094 B | 329,401 B (+307) | 329,529 (+435) | 313,994 |
+| the generation worker bundle | `tests/build/generationWorkerLazy.test.js` | 2,767,073 B | 2,767,073 B (unchanged) | the same | 2,579,708 |
+
+## ENGINE-CURE 21: NAMED, NOT BUILT (optional follow-ups)
+- The rungs (a commanding claim at Minor or Suppressed) and the underworld rule after a word the transfer lowers (the chair's
+  ruling): neither fired in the 26 walks.
+- The pulse's causal `ruling_authority` shift reads the seat's figure; on the cure a transfer no longer inflates it (above).
+  Behind the Realm's door.
+- A card whose word holds but whose share falls below the seat's keeps its clergy line as the births left it (the way back reads
+  moved cards only, as ruled).
+
+## ENGINE-CURE 21: CLOSE. `ENGINE-CURE 21 BUILT` (the commit that carries this line)
+### Resume plan, for a successor starting alone
+Nothing of the unit is left. To check it: run the seven files of the arm and the re-aims (`rulingPowerWordFollowsShare`,
+`rulingPower`, `seatTransfer`, `warMachineObeysPolitics`, `densityLaw`, `occupationLiberationUninstall`,
+`powerKindKeepsOnRename`: 314 cases green); `node docs/chair/2026-12-05/sixteenth/engine-cure/tools/plants-ec21.mjs` (S1, S1c
+each red, files equal after); `tools/rulingEvent.measure.mjs` (26 totals 100, every kind 0, undo 13 of 13). The sizes above and
+ENGINE-CURE 20's wait on the owner's one signing. The named follow-ups are the chair's to order.

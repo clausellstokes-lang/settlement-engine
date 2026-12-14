@@ -63,6 +63,19 @@ const undone = [];
 const CLERGY_AT_MARGINS = 'Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.';
 const CLERGY_WITH_WEIGHT = 'The faith holds no office in the hall, but its moral authority is real and its word carries political weight here.';
 const RANK = /** @type {Record<string, number>} */ ({ Suppressed: 0, Minor: 1, Significant: 2, Strong: 3, Dominant: 4 });
+/**
+ * The players' relabel's rule, written out (ENGINE-CURE 21): floor(w*100/S), the rest by the largest remainder w*100 mod S,
+ * a tie to the earlier row; whole numbers summing to 100.
+ * @param {number[]} w @returns {number[]}
+ */
+const largestRemainder = (w) => {
+  const S = w.reduce((a, b) => a + b, 0);
+  const out = w.map((x) => Math.floor((x * 100) / S));
+  const order = w.map((_x, i) => i).sort((a, b) => ((w[b] * 100) % S) - ((w[a] * 100) % S) || a - b);
+  let left = 100 - out.reduce((a, b) => a + b, 0);
+  for (const i of order) { if (left <= 0) break; out[i] += 1; left -= 1; }
+  return out;
+};
 beforeAll(async () => {
   await loadGenerationLawPayloads();
   for (const size of SIZES) {
@@ -102,14 +115,51 @@ describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band
     });
     expect(off).toEqual([]);
   });
-  it('the event\'s own figures stand: the winner gains 6, every other kept row keeps its share', () => {
-    const moved = walks.flatMap((w) => w.before.powerStructure.factions.flatMap((/** @type {any} */ f) => {
-      const now = w.after.powerStructure.factions.find((/** @type {any} */ g) => g.faction === f.faction && !g.isGoverning === !f.isGoverning);
-      if (!now) return [];
-      const want = f.faction === w.target ? f.power + 6 : f.power;
-      return now.power === want ? [] : [`${w.size} ${w.cause} ${w.target}: ${f.faction} ${f.power} -> ${now.power}`];
-    }));
+  it('the event\'s own figures stand, taken to a hundred: the winner gains 6, every other row keeps its figure, each row\'s share of that roster by the largest remainder', () => {
+    // ENGINE-CURE 21 (N-110 point 7; N-112 point 4): re-aimed by its own predicate. The roster the transfer writes (the seat
+    // reshaped in place, the winner +6, the deposed house appended with the seat's figure where it lives) is taken to a hundred
+    // by the players' relabel's rule (`display/printedFigures.js :: sharesOfPrinted`), written here as the arithmetic itself.
+    const moved = walks.flatMap((w) => {
+      const was = w.before.powerStructure.factions;
+      const now = w.after.powerStructure.factions;
+      const seat = was.find((/** @type {any} */ f) => f.isGoverning);
+      const figures = now.map((/** @type {any} */ _g, /** @type {number} */ i) => (i < was.length
+        ? (was[i].faction === w.target ? Math.min(100, was[i].power + 6) : was[i].power)
+        : seat.power));
+      const want = largestRemainder(figures);
+      return now.flatMap((/** @type {any} */ g, /** @type {number} */ i) => (g.power === want[i] ? [] : [`${w.size} ${w.cause} ${w.target}: ${g.faction} ${figures[i]} -> ${g.power} (want ${want[i]})`]));
+    });
     expect(moved).toEqual([]);
+  });
+  // THE ORDER, AS THE CHAIR RULED IT (04:19 UTC on 2026-12-14): "NONE FALLS BELOW ONE IT STOOD ABOVE", NOT THE STRICT ORDER. Whole
+  // shares summing to a hundred may MERGE near figures (19 and 18 of 134 both read 14) and SPLIT equal ones by the rule's own tie,
+  // the earlier row first (the seat before the deposed house: 27 and 27 of 133 read 21 and 20). No whole-number rule keeps the
+  // strict order; this guard holds the order no rule may break.
+  it('ENGINE-CURE 21 · the shares total a hundred; none falls below one it stood above (near shares may merge, equal ones split, the earlier row first); none is added or dropped beyond the event\'s own; no share is nought that was not', () => {
+    const off = walks.flatMap((w) => {
+      const was = w.before.powerStructure.factions;
+      const now = w.after.powerStructure.factions;
+      const tag = `${w.size} ${w.cause} ${w.target}`;
+      const seat = was.find((/** @type {any} */ f) => f.isGoverning);
+      const out = [];
+      const total = now.reduce((/** @type {number} */ a, /** @type {any} */ f) => a + f.power, 0);
+      if (total !== 100) out.push(`${tag}: total ${total}`);
+      // the rows: the transfer keeps every row in its place and appends at most the deposed house, under the seat's old name
+      if (now.length < was.length || now.length > was.length + 1) out.push(`${tag}: rows ${was.length} -> ${now.length}`);
+      if (now.length === was.length + 1 && now[was.length].faction !== seat.faction) out.push(`${tag}: added ${now[was.length].faction}`);
+      // the figures the transfer writes, before any taking to a hundred, in roster order
+      const figures = now.map((/** @type {any} */ _g, /** @type {number} */ i) => (i < was.length
+        ? (was[i].faction === w.target ? Math.min(100, was[i].power + 6) : was[i].power)
+        : seat.power));
+      for (let i = 0; i < now.length; i += 1) for (let j = 0; j < now.length; j += 1) {
+        // i stood above j (or level with it and earlier in the roster): i may not stand below j
+        const above = figures[i] > figures[j] || (figures[i] === figures[j] && i < j);
+        if (above && now[i].power < now[j].power) out.push(`${tag}: order ${now[i].faction} ${figures[i]}/${now[i].power} below ${now[j].faction} ${figures[j]}/${now[j].power}`);
+      }
+      now.forEach((/** @type {any} */ g, /** @type {number} */ i) => { if (g.power === 0 && figures[i] !== 0) out.push(`${tag}: ${g.faction} ${figures[i]} -> 0`); });
+      return out;
+    });
+    expect(off).toEqual([]);
   });
   it('the two laws of a claim beside its word find nothing', () => {
     const found = walks.flatMap((w) => [
@@ -120,7 +170,12 @@ describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band
     ]);
     expect(found).toEqual([]);
   });
-  it('the clergy\'s two lines stand by their settler\'s own predicate; the power that took the seat prints neither where its word moved', () => {
+  // ENGINE-CURE 21 (the chair's ruling of 04:19 UTC): re-aimed to hold the truth BOTH WAYS. The shares taken to a hundred lower words,
+  // so beside the settler's predicate on every card, a faith whose card carried a clergy line before keeps one after (unless it
+  // took the seat), and a moved word carries the line its new standing reads: a raised word the weight line, a lowered word that
+  // leaves it below Significant and below the seat the margins line. The way back is walked, not vacuous.
+  it('the clergy\'s two lines stand by their settler\'s own predicate, both ways (a raised word the weight line, a lowered word the margins line); the power that took the seat prints neither where its word moved', () => {
+    let wayBack = 0;
     const off = walks.flatMap((w) => {
       const rows = w.after.powerStructure.factions;
       const seat = rows.find((/** @type {any} */ f) => f.isGoverning);
@@ -132,10 +187,16 @@ describe('ENGINE-CURE 20 · after a change of ruling power, the word is the band
         if (f.faction === w.target && was && was.powerLabel !== f.powerLabel && (desc.includes(CLERGY_AT_MARGINS) || desc.includes(CLERGY_WITH_WEIGHT))) return [`${tag}: a clergy line on the seat's holder`];
         if (desc.includes(CLERGY_AT_MARGINS) && weighty) return [`${tag}: margins beside weight`];
         if (desc.includes(CLERGY_WITH_WEIGHT) && !weighty) return [`${tag}: weight beside none`];
+        const wasDesc = String(was?.desc || '');
+        const hadLine = wasDesc.includes(CLERGY_AT_MARGINS) || wasDesc.includes(CLERGY_WITH_WEIGHT);
+        const hasLine = desc.includes(CLERGY_AT_MARGINS) || desc.includes(CLERGY_WITH_WEIGHT);
+        if (f.faction !== w.target && hadLine && !hasLine) return [`${tag}: the clergy line lost`];
+        if (was && wasDesc.includes(CLERGY_WITH_WEIGHT) && desc.includes(CLERGY_AT_MARGINS) && (RANK[f.powerLabel] ?? 0) < (RANK[was.powerLabel] ?? 0)) wayBack += 1;
         return [];
       });
     });
     expect(off).toEqual([]);
+    expect(wayBack).toBeGreaterThan(0);
   });
   it('undo, in canon, restores the roster whole (every target)', () => {
     expect(undone.length).toBe(13);

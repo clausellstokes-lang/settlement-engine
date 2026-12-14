@@ -2214,7 +2214,7 @@ describe('D3 — §810.8 R23/R24/R25: the resolution grammar, and that it always
     // The house's own facts survive the fall; the one thing it gains is the fact of it.
     const fallen = out.settlement.powerStructure.factions.at(-1);
     expect([fallen.category, fallen.power], 'a house that lost the seat has not changed what it is')
-      .toEqual(['noble', 40]);
+      .toEqual(['noble', 28]); // ENGINE-CURE 21: the seat's own figure (40), taken to a hundred with the roster it now stands in
     expect(fallen.modifiers, 'the house starts its new life with ONE fact, not the seat\'s ledger')
       .toEqual([DEPOSED_MODIFIER]);
     expect(out.settlement.powerStructure.factions[0].modifiers,
