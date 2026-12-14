@@ -54,7 +54,9 @@ describe('R11 · the Tonight sheet prefers the concrete', () => {
     // COMPOSED 2026-11-09 (STYLE-2-MERGE, SW-7 point): SW-7 re-keyed this arm at its own base seed (868, Slavica
     // Smirnov -> 'secret') under fb712a8d7's frame-keyed refusal; car 4 had already moved the arm to soak1k-78. Measured at
     // the merged tree, soak1k-78's seat still says 'want' with nothing: the frame refusal does not reach this roster.
-    expect(seat).toMatchObject({ name: 'Geta Aquila', says: 'want', line: '' });
+    // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10, a name pin signed by the seat, N-96 (a)): the same seat, named by the
+    // Latin-inspired row (was Geta Aquila); it still says 'want' with nothing.
+    expect(seat).toMatchObject({ name: 'Felix son of Onesimus', says: 'want', line: '' });
   });
 
   it('soak1k-26 and -55: a crisis target whose own line falls back never voices that crisis\'s secret (F13 target_runs_plot)', () => {

@@ -119,7 +119,9 @@ describe('K12-S13: THE BAR. On the bracketed people of the born corpora, after e
     // people need a bracket). The goals figure below is not retaken (named for the join).
     // RE-PINNED 2026-12-14 (NAME FORMS BUILD 9; the nineteenth chair's N-132 point 2 (a), signed for every row on either lane): the
     // count alone, 245 -> 190 bracketed people, the Norse-inspired row's name forms drawing no whole name twice in a town.
-    expect(ROWS.people, 'the 190 (anti-vacuity: both corpora ran)').toBe(190);
+    // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10; N-132 point 2 (a), signed for every row on either lane): 190 -> 178 bracketed
+    // people, the Latin-inspired row's name forms drawing no whole name twice in a town.
+    expect(ROWS.people, 'the 178 (anti-vacuity: both corpora ran)').toBe(178);
     expect(ROWS.keyedGoals, 'the goals keyed by id to the renamed person').toBe(163);
     expect(ROWS.keyedGoalsFollowInTheRecord, 'the record').toBe(163);
     expect(ROWS.keyedGoalsFollowInTheCopy, 'the copy, as the record').toBe(163);

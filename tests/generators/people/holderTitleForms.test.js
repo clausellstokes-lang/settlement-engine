@@ -63,7 +63,7 @@ const KEEP = Object.freeze([
   // a house, and his seat is keyed by the birth (N-43, find 2); the card, its sex, title and role stand.
   ['r2r-village-27', 'Radbot von Rundberg', 'male', 'the lord', 'the lord'],
   ['r2r-town-19', 'Bayarmaa Önggirad', 'female', 'the madam', 'the madam'],
-  ['r2r-hamlet-11', 'Valeria Cicero', 'female', 'the alewife', 'the alewife'],
+  ['r2r-hamlet-11', 'Prima', 'female', 'the alewife', 'the alewife'], // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10, a name pin, N-96 (a)): npc_alehouse, named by the Latin-inspired row (was Valeria Cicero)
   ['r2r-city-1', "Ide O'Flaherty", 'female', 'the watch commander', 'Lord Marshal'], // an office's title is the office's
 ]);
 

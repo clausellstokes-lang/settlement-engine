@@ -64,7 +64,9 @@ const FALSE = [
 /** [seed, a true sibling that must still print] */
 const KEEP = [
   ['r2r-thorp-5', 'holds the key to it: nobody here could, so this one stepped in for the crisis.'], // a clause reason keeps its colon
-  ['r2r-thorp-1', "the occupier's orders come through Lepidus Brutus of Occupation Authority."], // a clause that says its reason
+  // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10, a name pin signed by the seat, N-96 (a)): the same line, its holder named by the
+  // Latin-inspired row (was Lepidus Brutus)
+  ['r2r-thorp-1', "the occupier's orders come through Julius Varus the Younger of Occupation Authority."], // a clause that says its reason
 ];
 
 describe('TAIL-CRISIS batch 3: the cast hook says its reason of the holder', () => {

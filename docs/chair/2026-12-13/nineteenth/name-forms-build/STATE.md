@@ -1722,13 +1722,13 @@ recalls, a list of exclusion only (no name enters a pool by it).
 
 | file | case | what the tree gives | the move |
 |---|---|---|---|
-| `personRenameAiCopyBar` | the bracketed people | 178 (was 190) | RE-PIN, SIGNED BY THE CHAIR IN ADVANCE (N-132 point 2 (a)); the floor stays more than 150 |
-| `personRenameAiCopyServerBar` | (1) the bracketed people; (4) the put-back | 178 (190); 177 (189) | the same |
-| `personRenameAiCopyServerBar` | the addendum, V dp-city-5 ("Messalina ...") | its premise is not found in the born town | HELD: as `savedBeforeNorseM98` was ruled (N-137 point 3), or re-picked by the file's own rule |
-| `personRenameGuard` | CUT-3, the grove elder, no namesake | the premise moved | HELD: re-pick by the file's own rule |
-| `tailCrisisBatch3` | a KEEP sibling prints | 1 of 2 KEEP cases fails | HELD: read |
-| `tonightConcreteFirst` | soak1k-78 | "Geta Aquila" now "Felix son of Onesimus" | HELD: a name pin if the same card by id (N-96 (a)) |
-| `holderTitleForms` | KEEP, a holder of the face's own sex | one row now listed | HELD: read |
+| `personRenameAiCopyBar` | the bracketed people | 178 (was 190) | BUILT: RE-PINNED, SIGNED BY THE CHAIR IN ADVANCE (N-132 point 2 (a)); the floor after the lost card stays more than 150 and holds; the goals figure (113 at this tip, pinned 163) not retaken, the base's own |
+| `personRenameAiCopyServerBar` | (1) the bracketed people; (4) the put-back; the references at narration | 178 (190); 177 (189); 43 (49) | BUILT: the two counts as above; the references read with them as NAME FORMS BUILD 9 read N-132 point 2 (a), NAMED FOR THE CHAIR'S VETO. The file 7 of 8 |
+| `personRenameAiCopyServerBar` | the addendum, V dp-city-5 ("Messalina Ravilla (the grove elder)") | no bracket in the born town: the row draws no whole name twice | HELD, TO THE CHAIR AT THE CLOSE: the pointer, the record as saved before the row, as N-137 point 3 ruled C dp-metropolis-98 |
+| `personRenameGuard` | CUT-3, the grove elder, no namesake (the same V dp-city-5 card) | the same | HELD, the same, with the addendum above |
+| `tailCrisisBatch3` | KEEP r2r-thorp-1 | the same line, its holder "Julius Varus the Younger" (was Lepidus Brutus) | BUILT: A NAME PIN, signed by the seat (N-96 (a)); green |
+| `tonightConcreteFirst` | soak1k-78 | the same seat, still 'want' with nothing, named "Felix son of Onesimus" (was Geta Aquila) | BUILT: A NAME PIN (N-96 (a)); green |
+| `holderTitleForms` | KEEP r2r-hamlet-11, the alewife | `npc_alehouse`, female, "the alewife" both, named "Prima" (was Valeria Cicero) | BUILT: A NAME PIN (N-96 (a)); green; the file's MOVE case is red at the base too |
 | `namesInSentences.walker` | CN2 | "Vipsania has begun to count the debt Galeria Laeva owes among Vipsania's assets" (r2s-politically_fractured-village-0): a woman of one name, the family name alone, named twice in one sentence | HELD, A SURPRISE FOR THE CHAIR: a one-word whole name printed again where its later mention is itself |
 
 ## SIGNED BY THE SEAT (N-96) (NAME FORMS BUILD 10)
@@ -1741,6 +1741,10 @@ recalls, a list of exclusion only (no name enters a pool by it).
 | `nameRowsLatin.test.js` | (none) | the "-ia" rule on the women's third names alone | a woman's single name ("Tertia") stands alone, where "-ia" marks no family |
 | `nameFormRows.js` | (none) | the row's weights: the measure's L1 and L2 at nine to one, L5 kept, L3 and L4 out, the rest in proportion; the high half all three | N-23 point 4 (c), (d), (e), (f) read on the measure's table; the cheaper honest reading |
 | `nameMaker.js` | (none) | a noble card the power does not hold (a lady, a governor) bears a great family of its own, not the power's | a Roman wife kept her own family name; one pair to a noble house holds by the maker's one rule of seats |
+| `tailCrisisBatch3` | KEEP "... Lepidus Brutus of Occupation Authority." | "... Julius Varus the Younger of Occupation Authority." | the same line and holder, the Latin-inspired row |
+| `tonightConcreteFirst` | Geta Aquila | Felix son of Onesimus | the same seat, the Latin-inspired row |
+| `holderTitleForms` | KEEP r2r-hamlet-11 Valeria Cicero | Prima | the same card `npc_alehouse`, the Latin-inspired row |
+| `personRenameAiCopyServerBar` | 49 references at narration | 43 | read with N-132 point 2 (a)'s count, as BUILD 9 read it; the chair may overrule |
 | `nameMaker.js` | (none) | the humble's father is a man's single name; a humble woman's own name of the women's six | the measure's L5; the women's six are thin (named in the RESUME PLAN) |
 
 ## RESUME PLAN (NAME FORMS BUILD 10's, current: a successor starts here alone)
