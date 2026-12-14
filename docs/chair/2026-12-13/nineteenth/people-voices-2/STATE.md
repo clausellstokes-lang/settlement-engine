@@ -339,8 +339,17 @@ roots read.
 
 ## RESUME PLAN
 
-THE BRIEF IS BUILT WHOLE: units 1 to 6. A successor, if one is seated: (1) read the chair's entries newer than N-108 that
-name this lane; (2) strike or re-word any line the owner strikes, in `P2-place-lines.tsv`, `P2-hearth-lines.tsv` (or
+THE BRIEF IS BUILT WHOLE: units 1 to 6. ONE UNIT NOT BUILT, CLOSED BEFORE AT THE SEAT'S LINE (about 340,000 by its own
+estimate): THE CHAIR'S ENTRY OF 03:43 UTC, POINT 1 (c) (sent at 03:35 UTC; read on the record at 03:57 UTC, after the
+lines were built): "EVERY NEW LINE ... NAMES WHAT IS THE TOWN'S OWN wherever its ground holds it: a person by the one name
+door, a house by its door, a good, a feature the record holds". AS BUILT: the hearth's named pools name the person
+(`{other}`); the table's pools name the good (fish, grain, game, the herds); the land and route pools name the kind of
+place (the sea, the hills, the road, the pass) and no house, good or feature of the record; the size, safety and mix pools
+name nothing of the town's own. THE UNIT: per pool, where the record holds a thing to name (a house of the town by its
+door, the town's export or first good, a feature of the record), re-word or add lines with a slot the plan fills from the
+record, a line refused where the slot cannot fill (`filled()` already refuses), each pool keeping five lines and three
+admitted per temper; through the tables and the converter; words, so no red first (N-96 (c)). A successor, if one is
+seated: (1) read the chair's entries newer than N-108 that name this lane; (2) strike or re-word any line the owner strikes, in `P2-place-lines.tsv`, `P2-hearth-lines.tsv` (or
 PEOPLE VOICES 1's table), then `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`, then
 `node scripts/stable-pick-ids-door.mjs --write`, and move the counts in `tests/data/voicesLines.test.js` by the rows cut;
 a pool must keep five lines and three admitted per temper (`voicesPlaceGrounds.test.js` holds it); (3) run by name: the
@@ -358,3 +367,4 @@ voices' 13 files under `tests/domain/voices/`, `tests/data/voicesLines`, `tests/
 - 03:41 UTC unit 4, the bonds and the card's line, red first with one plant.
 - 03:51 UTC unit 5, the hearth, red first with one plant; the sameness figure.
 - 03:56 UTC unit 6, the close: LINES.md, this STATE whole.
+- 03:58 UTC the chair's entry of 03:43 UTC, point 1 (c), read on the record: named in the RESUME PLAN as the unit not built.
