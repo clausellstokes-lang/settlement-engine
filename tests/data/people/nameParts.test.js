@@ -10,6 +10,8 @@ import { NAME_PART_DECLARATIONS } from '../../../src/data/people/nameForms.js';
 import { laterMentionWords, secondMentions } from '../../../src/data/people/personMention.js';
 import { NAMING_DATA } from '../../../src/data/namingData.js';
 import { guardLineUnderTheLaw } from '../../../src/domain/display/guardLineUnderTheLaw.js';
+import { makeName } from '../../../src/generators/people/nameMaker.js';
+import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
 
 /** today's rule, as it stood before the reader (personMention.js at eff5c5af3e02), for the parity arm */
 const todaysLaterWords = (/** @type {string} */ name) => {
@@ -89,6 +91,37 @@ describe('the reader of a name\'s parts reads every form of the six from its str
   });
 });
 
+/** every row's declared given names of more than one word (rule 3 of the reader) */
+const DECLARED_TWO_WORDS = Object.values(NAME_PART_DECLARATIONS).flatMap((d) => [...(d.compoundGiven || [])]);
+
+describe('a given name of two words is read whole in a later mention (the nineteenth chair\'s N-138 point 4 (b))', () => {
+  it('a born person whose given name is two words and whose second part has no particle: the later mention prints the given name whole, never its first word alone', () => {
+    const born = [];
+    for (let i = 0; i < 3000 && born.length < 40; i += 1) {
+      const gender = i % 2 ? 'female' : 'male';
+      const { name } = makeName({ culture: 'celtic', gender, given: 'Cormac', second: 'Today', value: ((i * 7919) % 10007) / 10007, id: `npc_${i}`, tier: 'city', title: ['the potter', 'the guild master', 'the smith'][i % 3] });
+      const parts = readNameParts(name);
+      if (/\s/.test(parts.given) && parts.second && !parts.particle) born.push({ name, given: parts.given, family: parts.second.split(' ').at(-1) });
+    }
+    expect(born.length).toBeGreaterThan(10);
+    for (const { name, given, family } of born) {
+      expect(laterMentionWords(name), name).toEqual([family, given]);
+      expect(laterMentionWords(name), name).not.toContain(given.split(' ')[0]);
+    }
+    const [{ name, given, family }] = born;
+    const kin = `Cormac ${family}`;
+    const cards = [{ name, gender: 'male', role: 'the clerk' }, { name: kin, gender: 'male', role: 'the clerk' }];
+    expect(secondMentions(`${name} owes ${kin} a debt, and ${name} knows it.`, cards)).toBe(`${name} owes ${kin} a debt, and ${given} knows it.`);
+  });
+
+  it('the reader knows a given name of two words from the rows\' own pools alone: every such name a row draws is declared, and no other', () => {
+    const pooled = new Set();
+    for (const row of Object.values(NAME_FORM_ROWS)) for (const list of Object.values(row?.pools?.givens || {})) for (const g of list) if (/\s/.test(g)) pooled.add(g);
+    for (const g of pooled) expect(DECLARED_TWO_WORDS, g).toContain(g);
+    expect(pooled.size).toBeGreaterThan(0);
+  });
+});
+
 describe('a name of today\'s shape reads exactly as today', () => {
   it('every culture\'s given names with every second name of its list, both sexes, and a bracket qualifier', () => {
     let read = 0;
@@ -96,9 +129,11 @@ describe('a name of today\'s shape reads exactly as today', () => {
       if (!Array.isArray(d?.surnames) || !Array.isArray(d?.maleNames) || !Array.isArray(d?.femaleNames)) continue;
       for (const given of [...d.maleNames, ...d.femaleNames]) for (const second of d.surnames) {
         const name = `${given} ${second}`;
-        // a given name that already carries a ruler's number reads the same words either way (the later words agree)
-        expect(laterMentionWords(name), `${key}: ${name}`).toEqual(todaysLaterWords(name));
-        expect(laterMentionWords(`${name} (the miller)`), `${key}: ${name} (the miller)`).toEqual(todaysLaterWords(`${name} (the miller)`));
+        // a given name that already carries a ruler's number reads the same words either way (the later words agree);
+        // a declared given name of two words is read whole, today's first word re-aimed (N-138 point 4 (b), signed by the chair)
+        const todays = (/** @type {string} */ n) => { const w = todaysLaterWords(n); return DECLARED_TWO_WORDS.includes(given) && w.length === 2 ? [w[0], given] : w; };
+        expect(laterMentionWords(name), `${key}: ${name}`).toEqual(todays(name));
+        expect(laterMentionWords(`${name} (the miller)`), `${key}: ${name} (the miller)`).toEqual(todays(`${name} (the miller)`));
         read++;
       }
     }

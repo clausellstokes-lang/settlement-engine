@@ -187,7 +187,7 @@ cases; this row moves the Celtic-inspired births inside them; none is taken agai
 - The report's authored Welsh block (about twenty names); MacLochlainn and O'Connor's age noted by N-27 (g) for the lists'
   reader (O'Connor is in the list and serves).
 
-## FOR THE ONE WHO MERGES THE TWO LANES (start file (d)), current at this push
+## FOR THE ONE WHO MERGES THE TWO LANES (start file (d)), NAME FORMS B 1's: superseded by NAME FORMS B 2's at the end of this file
 
 FILES OUTSIDE DOCS CHANGED: `src/data/people/nameFormPoolsCeltic.js` (new, this lane's own);
 `src/data/people/nameFormRows.js`; `src/data/people/nameForms.js`; `src/generators/people/nameMaker.js`;
@@ -214,7 +214,7 @@ PINS BOTH LANES MAY MOVE: `holderTitleForms` KEEP r2r-city-1, "Ide O'Flaherty" t
 the merged tree. `bar3PeopleTies` KEEP rests on r2r-hamlet-21, a Slavic-inspired town: this lane's Slavic-inspired row
 moves it (not yet built).
 
-## RESUME PLAN (current: a successor on another account starts here alone)
+## RESUME PLAN (NAME FORMS B 1's: superseded by NAME FORMS B 2's at the end of this file)
 
 Read COMMON, the start file B-1 (and by its pointer start files 8, 7, 6), this STATE whole, the other lane's newest STATE
 part (`git show origin/lane/name-forms-build-2026-12-13:docs/chair/2026-12-13/nineteenth/name-forms-build/STATE.md`) and
@@ -233,4 +233,87 @@ push that changes an import under `src`: 2 of 3 red at this base, four edges, no
    (a) and list it above. Read N-28 and N-29 first.
 3. THEN THE GREEK-INSPIRED ROW (N-29 point 4, N-34 point 4, row GR-K2 at `0fba2221f8d3`), with the guard's rows (N-124
    point 5 (b): the swaps marked POINT 4 in LISTS CHECK 1's file, and N-41 point 7 (e)'s seven whole names).
+4. Never the Norse- or the Latin-inspired rows, the strays' unit, one people a town, or the culture to be made two.
+
+# NAME FORMS B 2: STATE, CARRIED ON
+
+A builder seat of the nineteenth chair, the successor of NAME FORMS B 1 by pointer, seated 11:30 UTC on 2026-12-14, session
+`session_01FbPLbciE1ehNKdfemV7uKb`. Its lane read by name at `009a1e649d0da1a694aeead60fe642b228486e09`, equal to the checkout.
+Start file `prompts/START-NAME-FORMS-B-2.txt` on the record at `ac6412a944ea`, its sha256 `4dad2d52...0da4` matched. Read: COMMON
+whole, the start files B-2 and B-1, this STATE whole, N-132, N-137 point 3, N-138, N-28 point 3, N-29 point 5, NAME FORMS MEASURE
+1's Slavic-inspired section (`REPORT.md` lines 488 to 558 on `lane/name-forms-measure-2026-12-13`), `PEOPLES.tsv` for the culture
+(`lane/peoples-count-2026-12-14`), `names-check/FOR-THE-BUILDER.md` (`lane/names-check-2026-12-14`, at `b046a89f8cde`), and the
+other lane's STATE at `5f012b43e038` (NAME FORMS BUILD 9's part whole).
+
+## STEP 1, THE BASE (by message at 11:35 UTC, asking nothing)
+
+`npm ci` exit 0. The base figures are NAME FORMS B 1's close (N-96 (d)): ratchet 167, strict domain 1113, lint 0. A base worktree
+at `009a1e649` outside the repository, `node_modules` linked.
+
+## UNIT 1, RULING (b): A GIVEN NAME OF TWO WORDS IS READ WHOLE (N-138 point 4 (b))
+
+THE CURE, one line of the reader of a name's parts (`src/data/people/nameParts.js` rule 6): a second part with no particle gives
+its last word, then THE GIVEN NAME (`out.given`, whole where rule 3 read a declared given name of two words), where it gave the
+first word. The reader knows a given name of two words only by the rows' declared `compoundGiven`; a new case holds that every
+given name of two words in any row's own pools is declared (it guesses nothing).
+
+RED FIRST (`tests/data/people/nameParts.test.js`): 2 cases red at the base, green on the tree: THE NEW CASE, a born person
+(the maker's Celtic-inspired names whose given name is two words and whose second part has no particle) whose later mention
+prints the given name whole and never its first word alone, through `secondMentions` too; and THE PINNED PARITY CASE re-aimed
+(below). ONE PLANT: rule 6 given back its first word reds the same 2; taken out, `nameParts.js` sha256 `74821e91d91c131e` before
+and after.
+
+THE PIN RE-AIMED, SIGNED BY THE CHAIR (N-138 point 4 (b)): the parity arm of "a name of today's shape reads exactly as today"
+held "Bé" of "Bé Bhinn O'Brien" (and every Celtic-inspired surname after "Bé Bhinn"); a declared given name of two words now
+reads whole there: `[O'Brien, Bé Bhinn]`.
+
+THE BIRTHS THAT MOVE (a births probe outside the repository, plain node, base worktree beside tree: the banked 720 and five fresh
+a culture and size, 1,050 births, 4,008,049 strings): 1 STRING OF 1 BIRTH MOVES; every other string byte for byte; no name
+moves. It is a later mention of such a person alone: nfb2-celtic-city-4, `relationships[2].description`, "the house boss keeps
+Dub's purse" to "keeps Dub Choblaig's purse".
+
+THE FILES THE CHANGE TOUCHES, run by name (the readers of `laterMentionWords`, `secondMentions` and `readNameParts`: 12 files,
+137 cases): 1 red, `storedTitleHonorific127` 127-31 F3, red at the base by the same case. The edge guard is not owed: no import
+under `src` changes. Lint 0 on the changed files.
+
+NAMED, NOT BUILT: a later mention's check that no other person of the sentence bears the same word (`personMention.js ::
+mentionOf`, `bareWords(q.name).includes(...)`) compares one word, so a given name of two words is never found there in another
+name: two people of one sentence who share a given name of two words could both be named by it. It holds today for a father's
+form ("Bé Bhinn ingen Murdoch") and now for a kindred's; no birth of the probe shows it.
+
+## FOR THE ONE WHO MERGES THE TWO LANES (start file (d)), current at this push
+
+FILES OUTSIDE DOCS CHANGED ON THIS LANE (NAME FORMS B 1 and 2): `src/data/people/nameFormPoolsCeltic.js` (new, this lane's
+own); `src/data/people/nameFormRows.js`; `src/data/people/nameForms.js`; `src/data/people/nameParts.js`;
+`src/generators/people/nameMaker.js`; `src/generators/people/representatives.js`; `src/generators/people/castPowers.js`;
+`tests/generators/people/nameRowsCeltic.test.js` (new, own); `tests/data/people/nameParts.test.js`;
+`tests/generators/people/holderTitleForms.test.js`; `tests/lint/namesInSentences.walker.test.js`.
+HUNKS IN FILES THE OTHER LANE MAY CHANGE: NAME FORMS B 1's, in its section above, stand; and NAME FORMS B 2's:
+- `nameParts.js`: rule 6's sentence in the header (the given name whole, N-138 point 4 (b)), and its one line
+  `out.later = [rest[rest.length - 1], out.given];` with its comment. The other lane takes the same ruling: keep this line.
+- `nameParts.test.js`: two imports (`makeName`, `NAME_FORM_ROWS`); `DECLARED_TWO_WORDS` and the describe "a given name of two
+  words is read whole" before "a name of today's shape"; in the parity loop, `todays` and the two `expect` lines that read it.
+  If the other lane adds a row whose pools hold a given name of two words, that row must declare it in `nameForms.js`
+  `compoundGiven`, or the new case reds.
+PINS BOTH LANES MAY MOVE: NAME FORMS B 1's, above, stand (`holderTitleForms` KEEP r2r-city-1; `bar3PeopleTies` KEEP
+r2r-hamlet-21, a Slavic-inspired town, moved by this lane's Slavic-inspired row when it is wired). The other lane's STATE adds
+`personRenameReachesSentences` C dp-metropolis-10 (a Slavic-inspired town): the same row moves it. Ruling (b)'s parity pin is
+the chair's, one form on both lanes.
+
+## RESUME PLAN (NAME FORMS B 2's, current: a successor on another account starts here alone)
+
+Read COMMON, the start file B-2 (and by its pointer B-1 and the files it names), this STATE whole, the other lane's newest STATE
+part (`git show origin/lane/name-forms-build-2026-12-13:docs/chair/2026-12-13/nineteenth/name-forms-build/STATE.md`) and every
+chair entry newer than N-138 naming this lane. Remake scratch: a base worktree at the lane's tip outside the repository; the
+births probe (plain node: import the tree's `generateSettlementPipeline`, `birthConfig` and `loadGenerationLawPayloads` from
+`src/domain/density/densityCreateBoundary.js`, `DEFAULT_CONFIG` from `src/store/configSlice.js`, `censusPlan` and `configOf`
+from `tests/components/pageCensusWalk.shared.mjs`; the census's `r2` 720 and five fresh a culture and size with `cfg.culture`
+set; call `generateSettlementPipeline(cfg, null, { seed })`; a sha256 of every string of each record, base beside tree).
+1. UNIT 1, RULING (b), IS BUILT AND PUSHED.
+2. NEXT: THE SLAVIC-INSPIRED ROW, in two pushes: (i) its pools and table as data with their guard, read by nothing; (ii) the
+   row wired into the maker (see the section of the Slavic-inspired row below once it exists), red first, the readers proven,
+   ten people a tier, `bar3PeopleTies` KEEP r2r-hamlet-21 and `personRenameReachesSentences` C dp-metropolis-10 re-aimed under
+   N-96 (a) and listed above.
+3. THEN THE GREEK-INSPIRED ROW (N-29 point 4, N-34 point 4, row GR-K2 at `0fba2221f8d3`), with the guard's rows (N-124 point 5
+   (b) and N-41 point 7 (e)'s seven whole names), in the same two pushes, only if it can close whole.
 4. Never the Norse- or the Latin-inspired rows, the strays' unit, one people a town, or the culture to be made two.

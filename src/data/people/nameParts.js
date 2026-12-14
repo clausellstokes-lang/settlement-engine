@@ -13,8 +13,10 @@
  *      with none, the rest of the name is the second part;
  *   6. THE LATER MENTION'S WORDS (N-19 point 8 (i)): a second part opened by a particle of a father, a place or a byname
  *      gives the given name alone; a house's ("von") gives the house's last word, then the given name; a second part with no
- *      particle gives its last word, then the first word, exactly as today's rule; one name alone gives none (it prints
- *      whole). Never a particle, a number, a mark or a father's name.
+ *      particle gives its last word, then the given name, exactly as today's rule; one name alone gives none (it prints
+ *      whole). Never a particle, a number, a mark or a father's name. A GIVEN NAME OF TWO WORDS IS READ WHOLE ("Máel
+ *      Coluim", never "Máel": its first word alone is not that person's name; the nineteenth chair's N-138 point 4 (b)),
+ *      known only by the declared given names of more words (rule 3), which the rows take from their own pools.
  * A name of today's shape ("Given Second") reads exactly as before.
  * @enforced-by tests/data/people/nameParts.test.js
  */
@@ -102,7 +104,7 @@ export function readNameParts(name, table) {
     return out;
   }
   out.second = rest.join(' ');
-  // 6. today's rule: the last word, then the first
-  out.later = [rest[rest.length - 1], words[0]];
+  // 6. today's rule: the last word, then the given name (whole where it is of two words: N-138 point 4 (b))
+  out.later = [rest[rest.length - 1], out.given];
   return out;
 }
