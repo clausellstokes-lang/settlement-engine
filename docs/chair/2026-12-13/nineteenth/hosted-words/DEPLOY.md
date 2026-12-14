@@ -7,6 +7,9 @@ set, no database touched.
 
 - `send-email`
 - `retention-warning-cron`
+- `stripe-webhook` (the referral mail's words, from `_shared/referralEmails.ts`)
+- `account-actions`, `admin-actions`, `auth-recovery` (their mails' words)
+- `operator-message-worker` and `admin-actions` (the operator messages' frame, `_shared/operatorMessageEmail.ts`)
 
 (Unit 3, the words, adds to this list as it goes.)
 

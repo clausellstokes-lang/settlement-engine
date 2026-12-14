@@ -62,6 +62,10 @@ UNIT 2b: A NAMED LIMIT OF THE GREETING'S SHAPE, BY MESSAGE ALONE; NOT BUILT.
   e-mail 1 (cap warning; its reset is the code's hour, "midnight, your local time"), 3 (welcome), 4 (saved),
   5 (exported), 6 (credits low), 8 (founder thank-you; the Discord sentence goes), 10 (retention warning).
   The signature drops its dash in each.
+- DONE: e-mail 9 (referral, `_shared/referralEmails.ts`), 11 (support received, `account-actions`), 12 and 13
+  (ticket update and reply, `admin-actions`), 14 (operator messages, `_shared/operatorMessageEmail.ts`; the consent
+  line untouched), 16 (security-question reset, `auth-recovery`). E-mails 15 (unsubscribe page), 17 (founder
+  transfer), 18 (deletion request) and 19 (the operator's alert) have no row to build: untouched whole.
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -90,9 +94,9 @@ UNIT 2b: A NAMED LIMIT OF THE GREETING'S SHAPE, BY MESSAGE ALONE; NOT BUILT.
 ## RESUME PLAN
 
 1. Units 2 and 2b stand. `DEPLOY.md` is written; add each function unit 3 changes to its list.
-2. UNIT 3, THE WORDS, in one sitting. NEXT ROW: e-mail 9, the referral reward (`_shared/referralEmails.ts`), then
-   e-mails 11 and 18's signature-free rows (`account-actions`), 12 and 13 (`admin-actions`), 14
-   (`_shared/operatorMessageEmail.ts`), 16 (`auth-recovery`); then the server's replies; then the one-word rows. HELD
+2. UNIT 3, THE WORDS, in one sitting. THE MAILS ARE DONE. NEXT ROW: the server's replies, "Paying" first
+   (`create-checkout/index.ts:378`, then `verify-single-dossier/index.ts:219`), then "Asking the AI"
+   (`_shared/rateLimit.ts:222`); then the one-word rows; then `OLD-NEW.md` and the close. HELD
    AS A STOP, NOT BUILT: #47828 and #48197 ("the engine does not record this"), because the list moves them with the
    model's prompts (#47830, #47838, #48204), which are never this seat's, and with three copies under `src`.
    Before the words began: read the list again at `lane/plain-rest-2026-12-14`'s tip of the moment

@@ -41,7 +41,7 @@ export type ReferralEmailDispatch = (opts: {
 // The reward is identical for both parties; only the reason differs.
 const OPENINGS: Record<ReferralParty, string> = {
   referrer:
-    'Someone you referred has made their first purchase. Thank you for the introduction.',
+    'Someone you referred has made their first purchase.',
   referee: 'You arrived through a referral, and your first purchase has confirmed it.',
 };
 
@@ -80,9 +80,7 @@ export function renderReferralGrantEmail(
       '',
       ...variant.body,
       '',
-      'Forge well.',
-      '',
-      '— SettlementForge',
+      'SettlementForge',
     ].join('\n'),
   };
 }

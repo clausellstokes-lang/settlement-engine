@@ -296,11 +296,10 @@ export async function handleAccountActions(
         const ticket = (data ?? {}) as Record<string, unknown>;
         const notified = await sendEmail(
           callingUser.email ?? null,
-          `We received your support request (${ticket.ticket_number ?? ""})`,
-          `Thanks for reaching out. Your ticket ${ticket.ticket_number ?? ""} is open.\n\n` +
+          `Support request ${ticket.ticket_number ?? ""} received`,
+          `Your ticket ${ticket.ticket_number ?? ""} is open.\n\n` +
           `Subject: ${subject.trim()}\n\n` +
-          `We'll get back to you here and by email. You can also follow it from ` +
-          `the Support section of your account.`,
+          `Replies come by email and in Account > Support.`,
         );
         return json({ success: true, ticket: data, notified });
       }
