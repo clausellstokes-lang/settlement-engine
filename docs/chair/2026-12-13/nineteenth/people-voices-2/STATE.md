@@ -294,6 +294,61 @@ prints "A strong the Town Council draws envy as well as respect." where the powe
   right under them (the chair's ruling of 02:58 UTC).
 - NEW VISIBLE LINES on the owner's page alone: the 225 of `P2-place-lines.tsv`; the 30 of `P2-hearth-lines.tsv`; the bond's line of a card; the two re-worded of PEOPLE VOICES 1.
 
+## UNIT 6: THE CLOSE (03:55 UTC)
+
+`LINES.md` beside this file, FOR THE OWNER: every line of the place and the hearth by subject, side and disposition (255
+lines, written from the two tables); the bond's line and its wordings; the two re-worded lines old beside new; twelve
+sample cards of three towns (pv-town-6, pv-town-8, pv-town-12, each a like and a dislike on one page, and one card more
+that carries a bond's line); six more that carry a bond's line, two hearth quotes and one person who holds a spouse and a
+former spouse among them; the thorp's plain line.
+
+## FOR THE JOINER
+
+- The lane is cut at `b595eb48` (the fifth join's tip after merge 14) and merges once, whole. Files it touches beyond its
+  own docs: `src/domain/voices/{personGrounds,voicePlan,voicesTuning,roots,bonds}.js` (`bonds.js` new),
+  `src/data/voices/saidLines.js` (the converter's block, from its marker to the end: re-run the converter after a merge
+  rather than hand-merging that block), `src/components/primitives/CardVoice.jsx` (`CardRoots` alone),
+  `tests/data/voicesLines.test.js` (its counts), `tests/lint/stablePickIds.baseline.json` (re-bank by the door after a
+  merge: `node scripts/stable-pick-ids-door.mjs --write`), the new tests `tests/domain/voices/voicesPlaceGrounds.test.js`,
+  `tests/domain/voices/voicesBonds.test.js`, `tests/components/cardBondOwnerOnly.test.jsx`, and PEOPLE VOICES 1's
+  `P1-person-lines.tsv` (two lines) and `convert-person-lines.mjs` (reads three tables, a sixth cell of needs).
+- THE BASE'S TWO REDS stand unchanged: `voicePlan.test.js` dp-metropolis-10's liar; `ui/peopleRollProves` "the live card
+  reads the store's town". No other red of the files run by name.
+- Quotes of a person's card move (by design: the place, the hearth, the preference). No birth moves.
+
+## FOR RUMORS 1: THE BONDS' ONE DOOR
+
+`import { bondsOf } from 'src/domain/voices/bonds.js'`. `bondsOf(settlement)` is a `Map` of person id to `{ present,
+past }`, only for those who hold a bond (a missing id holds none); each is null or `{ kind, other }`: present `wed` or
+`courting` (open, so true talk of it may be told), past `former` or `late`; `other` is the other's id on the roster or null
+(never for `late`). Memoised on the record; pure; the other agrees (a named bond is on both ids). One whose stored secret is
+of the heart or the family holds none: their secret stays a secret. A former pair may hold a cold tie; a present pair holds
+no rival or enemy tie. The kin the hearth reads is one of the same family name (`roots.js :: familyNameOf`), the family the
+roots read.
+
+## NAMED, NOT BUILT (the release bar)
+
+- The bond's line on a reader's page and in the printed dossier (N-108 point 1 (b)).
+- The tuning register's rows for `VOICES_TUNING.place`, `VOICES_TUNING.hearth` and `BONDS_TUNING`: the owner's.
+- PEOPLE VOICES 1's `SAID.person.standing-high.3`, cautious: "A strong the Town Council ..." (above): one re-wording.
+- The land pools of hills, mountain and desert and the route pool of the mountain pass were read against their facts, not
+  against three born towns: the births of the set never make those (a maker may choose them). The depth test reaches them
+  only where a town holds them.
+- The cautious kin line "I keep an eye on {other}; family does." fell three times in the hearth's eight kin quotes over
+  the set: a pool deeper than five would spread it.
+
+## RESUME PLAN
+
+THE BRIEF IS BUILT WHOLE: units 1 to 6. A successor, if one is seated: (1) read the chair's entries newer than N-108 that
+name this lane; (2) strike or re-word any line the owner strikes, in `P2-place-lines.tsv`, `P2-hearth-lines.tsv` (or
+PEOPLE VOICES 1's table), then `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`, then
+`node scripts/stable-pick-ids-door.mjs --write`, and move the counts in `tests/data/voicesLines.test.js` by the rows cut;
+a pool must keep five lines and three admitted per temper (`voicesPlaceGrounds.test.js` holds it); (3) run by name: the
+voices' 13 files under `tests/domain/voices/`, `tests/data/voicesLines`, `tests/security/voicesVeil`,
+`tests/components/{voicesShareSilent,cardRootsOwnerOnly,cardBondOwnerOnly,voicesOnlyInTheSlot,CardVoice,cardVoiceSites}`,
+`tests/lint/{stablePickIds.walker,presumptionClasses.walker,styleLaw.walker,voicesLinesImporters}`,
+`tests/ui/peopleRollProves`. The base's figures stand here (N-96 point 1 (d)).
+
 ## LOG
 
 - 02:28 UTC this STATE, the base.
@@ -302,3 +357,4 @@ prints "A strong the Town Council draws envy as well as respect." where the powe
 - 03:27 UTC unit 3, the lines of the place, and the holder's preference, red first with one plant.
 - 03:41 UTC unit 4, the bonds and the card's line, red first with one plant.
 - 03:51 UTC unit 5, the hearth, red first with one plant; the sameness figure.
+- 03:56 UTC unit 6, the close: LINES.md, this STATE whole.
