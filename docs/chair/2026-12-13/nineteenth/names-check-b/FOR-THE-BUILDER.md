@@ -41,8 +41,8 @@ THE SHORTFALLS AFTER THE RE-MARKING, by the name, against the shortfall the rese
 | Indo-Aryan | women | 22 | 22 | none |
 | Chinese | women | 21 | 34 | 13 |
 | Rus' | women | 22 | 47 | 25 |
-| Mongols | men | 25 | 28 | 3 (before the second file: see the Mongols below once read) |
-| Mongols | women | 15 | 49 | 34 (before the second file) |
+| Mongols | men | 25 (40 with the second file) | 28 | 3 before the second file; NONE with it (below) |
+| Mongols | women | 15 (46 with the second file) | 49 | 34 before the second file; 3 with it (below) |
 
 Every other list of those seven peoples stands at or over what it lacked, as NAMES CHECK 1 wrote it.
 
@@ -77,3 +77,59 @@ FROM `nahua.md`, under its head FOR THE BUILDER, unchanged:
 
 AND FROM THAT SEAT'S STATE, the spelling: Nahua without the reverential `-tzin` (Tlacotzin keeps it, as the annals
 give that man's name).
+
+### Mongols, AS ONE LIST (N-124 point 4 (b)): the first lane's file and the second lane's withdrawn file
+
+FILE 1: `names-research/mongols.tsv` on `lane/names-research-2026-12-14` (read by NAMES CHECK 1 at `f2be71d8`; its
+verdicts stand as written, with Bodonchar and Alan-Qo'a re-marked). FILE 2: `names-research-b/mongols.tsv` and
+`mongols.md` at `8fa3caa1aa7adb3f20b66da24e5c75ab0909d923` (read by this seat). This list REPLACES the Mongols' entries
+of NAMES CHECK 1's `FOR-THE-BUILDER.md`. A name in both files is one row, given once below in file 1's form; file 2
+adds 52 names, of which 46 stand.
+
+THE ENTRIES THAT STAND, 86.
+
+- `given-m`, 40.
+  - From file 1 (25): Temüjin, Qasar, Belgütei, Temüge, Bo'orchu, Boroqul, Tolui, Güyük, Ariq-Böke, Qaidu, Toqta,
+    Tegüder, Baidu, Geikhatu, Mengü-Temür, Jürchedei, Quyildar, Daritai, Quchar, Tarqutai, Bodonchar (OF A TALE),
+    Qabul, Ambaqai, Nogai, Shigi-Qutuqu.
+  - From file 2 (15): Sartaq, Ulaghchi, Buqa, Baraq, Alghu, Abishqa, Duwa, Qachiun, Degei, Kitbuqa, Choban, Nayan,
+    Nomoqan, Qaishan, Kököchü.
+- `given-f`, 46.
+  - From file 1 (15): Alan-Qo'a (OF A TALE), Qulan, Yisügen, Al-Altan, Oghul-Qaimish, Chabi, Nambui, Bulughan, Möge,
+    Begtütmish, Gürbesü, Qojin, Tümelün, Kököchin, Qutui.
+  - From file 2 (31): Boraqchin, Ebüskün, Öljei, Yesünjin, Tödai, Uruk, Sati Beg, Tegülen, Shirindari, Dagi,
+    Sugabala, Babusha, Budashiri, Danashiri, Bayan Qutugh, Taydula, Sochigel, Chotan, Temülün, Orbei, Soqatai,
+    Qoaqchin, Chaur, Qadaqan, Botoqui, Qutuqtai, Toqiyatai, Nukdan, Qultaq, Öljetei, Keremün.
+
+DO NOT BUILD: from file 1, as NAMES CHECK 1 wrote it, Tayang, Buiruq (STRUCK: titles), Abiqa (STRUCK: today's Ibaka),
+Qorchi, Mönglik, Ebegei, Kelmish (NOT FOUND); file 2's rows of those same names fall with them. From file 2: Güchü,
+Tolun, Qorijin, Quurchin, Mertei, Bayaujin (NOT FOUND).
+
+ONE NAME, TWO SPELLINGS, given once in file 1's form: Bo'orchu (file 2 Boorchu), Shigi-Qutuqu (Shigi Qutuqu),
+Ariq-Böke (Ariq Böke), Oghul-Qaimish (Oghul Qaimish), Geikhatu (Gaykhatu: a search shows both), Ambaqai (Ambaghai:
+searches show both), Al-Altan (Altalun: one woman, one name).
+
+TWO NAMES, NOT ONE: Tümelün (a daughter) and Temülün (a sister); Öljei and Öljetei; Kököchin (a woman) and Kököchü
+(a man); Nayan and today's Naya.
+
+THE SHORTFALLS AS ONE LIST: the men lacked 28 by the name and 40 stand: NONE SHORT. The women lacked 49 by the name and
+46 stand: THE WOMEN STAND SHORT BY 3, at what the record gives (N-123 point 6 (b)).
+
+THE SPELLING OF ONE LIST, FOR THE BUILDER'S EYE: the two files keep two conventions. File 1 writes the apostrophe
+between vowels and hyphenates two words (Bo'orchu, Alan-Qo'a, Shigi-Qutuqu). File 2 drops the apostrophe, reading
+today's clean list so (Naya, Höelün), and leaves two words apart (Sati Beg, Bayan Qutugh). By the research's rule of
+one spelling (today's clean entries: no apostrophe; two words hyphenated, as today's Altan-Gua), one list would read
+Boorchu, Alan-Qoa, Sati-Beg, Bayan-Qutugh. The names are the same in either form; the form is the builder's to set
+once.
+
+FROM FILE 1's `mongols.md`, under its head FOR THE BUILDER, as NAMES CHECK 1 carried it over: see that seat's file,
+unchanged.
+
+FROM FILE 2's `mongols.md` (at `8fa3caa1aa`), under its head "Doubtful entries today", unchanged:
+
+- Men, held clean but placed by no work this seat knows: Maghan, Uchakhain, Wershi, Timetei, Jayan.
+- Women: Altan-Gua (reads as Alan-Gua, the Secret History's ancestress of legend, a tale's woman); Chino-Ujin (Borte
+  Chino is the legendary ancestor wolf, not a woman's name); Walun, Zümür, Günji, Regünjid, Nomun (placed by no work
+  this seat knows). Toragana reads as Töregene, so Töregene was not entered.
+
+THIS SEAT'S NOTE ON THAT LINE: if today's Altan-Gua is Alan-Gua, it is one name with file 1's Alan-Qo'a: keep one.

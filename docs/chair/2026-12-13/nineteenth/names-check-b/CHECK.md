@@ -19,9 +19,11 @@ the Japanese; the Maya last, as the line allows. NAMES CHECK 1's re-marked rows 
 - BY EYE, every row of the people's `.tsv`, against the rules of a name in `START-NAMES-RESEARCH-1.txt`, and against
   today's entries of that people in `peoples-count/PEOPLES.tsv` (a name today's list holds, in any spelling).
 - BY SEARCH: every row marked `KNOWN`; of the rows marked `SEEN`, every third in the file's order (the 3rd, 6th, 9th
-  SEEN row and so on), and no other picked: the rule NAMES CHECK 1 used, kept so both readings are alike.
+  SEEN row and so on), and no other picked: the rule NAMES CHECK 1 used, kept so both readings are alike. For the
+  Mongols' second file the order is that of its rows not already in the first file.
 - WHAT A SEARCH GAVE: only the search's own result text. No page was opened and no helper was used. The kind of source
-  a verdict names is the kind the result text named, never a link. No search result carried an instruction.
+  a verdict names is the kind the result text named, never a link. ONE SEARCH RESULT CARRIED AN INSTRUCTION (in the
+  Mongols' reading): it was ignored.
 - A row whose name is found as its row says, but by another work of the same people and age than the one it names, is
   `STANDS` with that work in its note.
 - `NOT FOUND` only after two searches, one by the work or list and one by the name alone.
@@ -31,6 +33,7 @@ the Japanese; the Maya last, as the line allows. NAMES CHECK 1's re-marked rows 
 | people | read at | rows read | searched | stand | not found | struck | searched SEEN not standing | sound? |
 |---|---|---|---|---|---|---|---|---|
 | Nahua (row H) | `abec4726` | 62 (40 men, 22 women) | 39 (28 KNOWN, 11 SEEN) | 38 of 39 searched; 61 of 62 in all | 1 (Michin) | 0 | 0 of 11 | SOUND |
+| Mongols, file 2 (row G again) | `8fa3caa1` | 90 (40 men, 50 women): 38 one row with file 1, 52 new | 36 of the new (29 KNOWN, 7 SEEN) | 30 of 36 searched; 46 of 52 new | 6 (Güchü, Tolun, Qorijin, Quurchin, Mertei, Bayaujin) | 0 | 0 of 7 | SOUND |
 
 - NAHUA: 39 of the 40 men stand, against 36 lacked by the name: THE MEN ARE NOT SHORT (one short if the four doubtful
   entries of today's list leave). All 22 women stand, against 61 lacked: THE WOMEN STAND SHORT BY 39, as the research
@@ -44,6 +47,22 @@ the Japanese; the Maya last, as the line allows. NAMES CHECK 1's re-marked rows 
   than today's men's Xochitl; Tlacotzin keeps the `-tzin` the list drops elsewhere, as that man's name stands in the
   annals (a note for the builder, not a fault).
 
+- MONGOLS, AS ONE LIST (N-124 point 4 (b)). Of file 2's 90 rows, 38 are names file 1 holds (35 in the same spelling or
+  a hyphen apart, 3 in another form: Gaykhatu, Ambaghai, Altalun): each is one row with file 1's, and NAMES CHECK 1's
+  verdict stands for it, unread again. Of the 52 new rows 46 stand. As one list THE MEN STAND AT 40 against 28 lacked
+  by the name: NONE SHORT. THE WOMEN STAND AT 46 against 49: SHORT BY 3. The six NOT FOUND are all `KNOWN` rows; every
+  sampled `SEEN` row stands. Of the 29 `KNOWN` rows 23 stand. Sochigel stands, though the account says the Secret
+  History does not name her (the later chronicles do); Qutuqtai stands by another woman of the name than the row's;
+  Keremün is written Karamun in the list shown. By eye: no title (Sati Beg's second word is part of the name as the age
+  wrote it), no god's name; the four names of Buddhist origin (Shirindari, Sugabala, Budashiri, Danashiri) are
+  personal names borne by Yuan empresses, not a faith's office; Kököchü is the shaman's own name, not his title Teb
+  Tengri; Temülün and Tümelün, Öljei and Öljetei, Nayan and today's Naya are two names each. The two files spell by two
+  conventions: said for the builder, not respelled here.
+- A JUDGMENT ON A RULING (COMMON point 13). The chair's word keeps NAMES CHECK 1's verdicts on file 1 unread again.
+  That keeps Qorchi and Mönglik out, though file 2 enters both again from the Secret History (a Baarin elder;
+  Chinggis's stepfather), and by this seat's own knowledge, not searched, both are persons of that work, Mönglik
+  written Münglig by many. NAMES CHECK 1's NOT FOUND there may be a miss of spelling. Not re-read; named for the chair.
+
 ## SIGNED BY THE SEAT (N-96)
 
 - The sample's rule: every third SEEN row in the file's order, as NAMES CHECK 1 read it.
@@ -52,6 +71,11 @@ the Japanese; the Maya last, as the line allows. NAMES CHECK 1's re-marked rows 
   honest readings: the builder's list does not move.
 - NAMES CHECK 1's re-marked rows are written in this seat's `FOR-THE-BUILDER.md` as an amendment of that seat's file,
   which this seat does not touch (its lane is not this seat's).
+- MONGOLS: where file 1 and file 2 spell one name two ways and searches show both forms, file 1's form is kept (its
+  verdict stands as written); the other form is named in the row's note.
+- MONGOLS: the sample of file 2 is taken over its 23 new `SEEN` rows (every third: 7), since its rows that file 1
+  holds are not read again.
+- MONGOLS: the spelling of one list (apostrophes, hyphens) is named for the builder and not decided here.
 
 ## RESUME PLAN
 
@@ -60,17 +84,10 @@ pointer `START-NAMES-CHECK-1.txt` on the chair's record (`lane/chair-2026-11-08`
 that name this seat, then this file. Branch `lane/names-check-b-2026-12-14`; push only by `git push origin
 HEAD:refs/heads/lane/names-check-b-2026-12-14`, never forced, never `--no-verify`, NO PULL REQUEST.
 
-DONE: the re-marking of NAMES CHECK 1's rows (`FOR-THE-BUILDER.md`, part one); the Nahua.
+DONE: the re-marking of NAMES CHECK 1's rows (`FOR-THE-BUILDER.md`, part one); the Nahua (pushed at `019bd1fb`); the
+Mongols as one list.
 NEXT, IN THIS ORDER:
-1. THE MONGOLS AS ONE LIST (N-124 point 4 (b)). Read `names-research-b/mongols.tsv` and `mongols.md` from commit
-   `8fa3caa1aa7adb3f20b66da24e5c75ab0909d923` by `git show`. NAMES CHECK 1's `CHECK-mongols.tsv` on
-   `lane/names-check-2026-12-14` at `b046a89f8c` stands for every row of the first file, with Bodonchar and Alan-Qo'a
-   re-marked `STANDS (OF A TALE)`: read no row of the first file again. A name of the second file already in the
-   first (in any spelling) is one row: where the spellings differ, a search says which stands. Every other row of the
-   second file is read as any people's: by eye, `KNOWN` searched, every third `SEEN` searched. Write
-   `CHECK-mongols.tsv` here and the Mongols in `FOR-THE-BUILDER.md` as one list, each row with the file it came from;
-   then the Mongol shortfalls against men 28 and women 49 lacked by the name.
-2. THE JAPANESE (`names-research-b/japanese.tsv`, `japanese.md`).
-3. THE MAYA, as the line allows (`maya.tsv`, `maya.md`): not admitted as a people of their own (N-125 point 1 (d));
+1. THE JAPANESE (`names-research-b/japanese.tsv`, `japanese.md`).
+2. THE MAYA, as the line allows (`maya.tsv`, `maya.md`): not admitted as a people of their own (N-125 point 1 (d));
    read what was entered.
-Push after each. Close as `NAMES CHECK 2 READ <sha>`. Messages to the chair so far: none before this push.
+Push after each. Close as `NAMES CHECK 2 READ <sha>`. Messages to the chair so far: one, after the Mongols' push (the re-marking, the Nahua, the Mongols).
