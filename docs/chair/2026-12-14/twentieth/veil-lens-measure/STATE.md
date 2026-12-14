@@ -15,26 +15,26 @@ own proofs by name, through `scripts/gate-tail.sh` (19:24:36 to 19:31:50 UTC): `
 `servedVeilAddresses.pglite`, `servedVeilHelperGrants.pglite`, `servedVeilWhole.pglite`, `veilMarksOnPlayersPage`,
 `veilMarksPerProducer`, `veilNamesInCampaignRecord`, `veilProcessorJoin`: 8 of 8 files, 217 of 217 cases, exit 0.
 
-## THE MEASURES (written 2026-12-14 20:11 UTC)
+## THE MEASURES (written 2026-12-14 20:16 UTC)
 Each measure's particulars went to the chair by message alone; a successor asks the chair for them. A third measure (the
 readers' chronicle, T-16 point 4 (b)) reached this seat by message; its wording, too, is by message alone. The chair ordered
 the third before the second.
 
-| label | word | field |
-| --- | --- | --- |
-| (1) UNDER THE RESTING VEIL | DOES NOT HOLD: of two sites found, one is not printed. RULED BY THE CHAIR (by message, 20:03 UTC): the one row is a row of the chain's one change, SERVER-VEIL 35's, by the label THE KIND OF A VEILED POWER; the other holds | 36 made towns, 6 of each tier |
-| (1), the chair's further count and the two lines beside | SENT by message at about 20:05 UTC; nothing more to rule from this seat | the same 36 |
-| (3) THE READERS' CHRONICLE | HOLDS on the page and on the client's twin; DOES NOT HOLD on the chain's served chronicle (LOCAL chain only), which is no wider there than the chain's served record. Table sent by message at 20:10 UTC; the chair's word awaited | the same 36 towns; every line the composer and the advance make for each withheld thing found |
-| (2) UNDER EACH EYE A MAKER CAN CLOSE | NOT MADE: owed (RESUME PLAN 1) | |
-| THE OTHER COMPOSERS' QUICK PASS (the chair's point 4: seven not tried) | NOT MADE: owed (RESUME PLAN 2) | |
+| label | word |
+| --- | --- |
+| (1) UNDER THE RESTING VEIL | DOES NOT HOLD. RULED BY THE CHAIR (T-17 point 5): its one row is a row of the chain's one change, SERVER-VEIL 35's, by the label THE KIND OF A VEILED POWER |
+| (3) THE READERS' CHRONICLE | DOES NOT HOLD on the hosted side. RULED BY THE CHAIR (by message, 20:15 UTC): a row of the chain's one change, SERVER-VEIL 35's, its plan first. LABEL: THE HOUSE HIDDEN WHOLE. WORD: THE HOSTED SIDE SERVES NO HOUSE THAT THE READERS' PAGE HIDES WHOLE, IN THE RECORD OR IN A LINE OF THE CHRONICLE |
+| (2) UNDER EACH EYE A MAKER CAN CLOSE | NOT MADE: owed (RESUME PLAN 1) |
+| THE QUICK PASS OVER THE OTHER COMPOSERS (the chair's point 4) | NOT MADE: owed (RESUME PLAN 2) |
 
 SIGNED BY THE SEAT (N-96): nothing. FOR THE OWNER'S SIGNING: nothing. WORDS FOR THE OWNER'S VETO: none. No file of source,
 of test or of the chain changed on this lane.
 
-## VEIL LENS MEASURE 1 CLOSES AT ITS LINE (written 2026-12-14 20:11 UTC)
-The seat's context line came before measure (2). Measures (1) and (3) are made and sent; (2) and the quick pass are owed.
+## VEIL LENS MEASURE 1 CLOSES AT ITS LINE (written 2026-12-14 20:16 UTC)
+MEASURED: (1) and (3), each sent by message and ruled by the chair. NOT BEGUN, since it would not close whole inside the
+seat's line: (2), and the quick pass. Both are owed to a successor.
 
-## RESUME PLAN (written 2026-12-14 20:11 UTC; supersedes every earlier one)
+## RESUME PLAN (written 2026-12-14 20:16 UTC; supersedes every earlier one)
 A successor on another account starts here alone. Read COMMON-TWENTIETH.md and the start file on the chair's record
 (`lane/chair-2026-11-08`), then `CHAIR-HANDOFF-TWENTIETH.md` there from T-15 on (T-16 point 4 above all, and every newer
 entry naming this seat), then this file. The measures' wording reaches a seat from the chair by message alone: ask the chair
