@@ -1048,7 +1048,8 @@ point 6, T-6 point 5, T-16 point 7, T-17 point 3, T-18 (the entry that seats thi
 | 5 (part 1) | `domainAnyCastBaseline`, 13 of this seat's 94 holes: `clergyLines` 4 (a roster row as `Record<string, unknown>`), `processorMatch` 1 (the row read for its catalogue id and its name; a stamp that is not a string matches nothing, as the string-only id set already made it), `supplyLineWord` 6 (`LineRecord`, each field narrowed where read), `supplyTownInputs` 2 of 4 (the tier as the account's `Tier`; the goods' table by its own type). JSDoc only; no output moved. `typecheck:domain:strict` 1113 of ceiling 1113 and `typecheck:ratchet` 167 of 167, green; the 13 test files that import the four, 170 of 171, the one red equal at the base (below) | BUILT | `7e8b62f89` |
 | 6 (b) | `tests/components/surveyorInterpretApplyPanel.test.jsx`: the pin `/engine gen-.*\/sim-/i` re-aimed to `/version gen-.*\/sim-/i`. FOUND: PLAIN DOSSIER 2 unit 3 (`c9a792ad1`) changed the receipt to "Reproducible: version ...", a row of its OLD-NEW (`docs/chair/2026-12-13/nineteenth/plain-dossier/OLD-NEW.md`, "the Surveyor's receipt") the nineteenth chair read and let stand (N-124 point 3). 10 of 10 | BUILT | `712401574` |
 | 6 (a) | `tests/ui/dossierFrameSwitch.test.jsx`, the anchors walker's last row: lines 97 and 101 anchored by the content's own positive (an `anchored:` line above each); the reader's page's three (108 to 110) by a new positive that its tab panel was drawn and holds text, each marked on its own line. No assertion weakened. The file and `negativeAssertionAnchor.walker` 15 of 15; the walker GREEN WHOLE | BUILT | `48281714d` |
-| 6 (c) | `tests/lint/ledgerCitationIntegrity`, MEASURED: the repository's own checks fetch the branch before the case runs (`.github/workflows/ci.yml`, the step "Fetch the ledger branch (two suites read it by ref)", in each ratchet shard and in a second job). It STANDS AS CLASS (D), named: a fresh clone needs `git fetch origin +refs/heads/review-fixes-2026-07-08:refs/heads/review-fixes-2026-07-08` | MEASURED | this commit |
+| 6 (c) | `tests/lint/ledgerCitationIntegrity`, MEASURED: the repository's own checks fetch the branch before the case runs (`.github/workflows/ci.yml`, the step "Fetch the ledger branch (two suites read it by ref)", in each ratchet shard and in a second job). It STANDS AS CLASS (D), named: a fresh clone needs `git fetch origin +refs/heads/review-fixes-2026-07-08:refs/heads/review-fixes-2026-07-08` | MEASURED | `c2bf52e7a` |
+| 5 (part 2) | `supplyTownInputs`' last two holes: the record a `StoredTown` (a local typedef of the fields read, each narrowed where read), `arr` returning `unknown[]`. JSDoc and casts only; no output moved. Strict domain 1113 of 1113, the full ratchet 167 of 167; `supplyTownInputs.test`, `supplyAtSeam.test`, `depositWithholding.test` 49 of 49. THE FILE HOLDS NO HOLE | BUILT | `311fd295a` |
 
 
 SEEN ON THIS TREE AND NOT THIS SEAT'S, nothing cured: `tests/domain/supplyLineWord.test.js` (8) "the look corpus's sixty births:
@@ -1110,17 +1111,59 @@ add "Write to support from the Account page." to line 1 (the inbox address there
 NAMED, NOT PROPOSED: the panel's rotate and stop print the hosted side's words the same way ("Could not rotate the link",
 "Could not stop the unlisted share" as their fallbacks); the start file names the making alone.
 
+SIGNED BY THE SEAT (N-96), JOIN CURES 13:
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/surveyorInterpretApplyPanel.test.jsx` | `/engine gen-.*\/sim-/i` | `/version gen-.*\/sim-/i` | unit 6 (b): a pin re-aimed to the sentence the chair let stand (PLAIN DOSSIER 2's OLD-NEW, N-124 point 3) |
+| the choice (COMMON point 16 (b)) | | the merge of the join made `--no-ff`, as the predecessors made it | kept |
+| the choice (COMMON point 16 (b)) | | unit 5's holes typed by local typedefs of the fields read (`LineRecord`, `StoredTown`), the domain's own idiom (`SettlementLike`), not a shared shape | the cheaper of two honest readings |
+| the choice (COMMON point 16 (b)) | | the order: unit 6 built before unit 5's two large files | so that the small owed things land inside the line |
+
+LISTED FOR THE ONE SIGNING (nothing taken again by this seat): the (A) rows of unit 3's table; `supplyLineWord.test` (8),
+"On a substitute" 38 old, 39 new.
+
+NAMED, NOT BUILT (optional follow-ups, beyond the release bar): the sharing panel's rotate and stop print the hosted side's
+words as the making does (unit 4).
+
+FOR THE JOINER, JOIN CURES 13 (with JOIN CURES 12's rows, which stand):
+
+| unit | file | what a merge must keep |
+|---|---|---|
+| 1 | the merge `c713eb666` | the join at `a0e86455f4bd` |
+| 2 | `src/components/PostGenCoach.jsx` | `state: { panel: 'share' }` in the share action's `navigate` options |
+| 2 | `tests/components/postGenCoach.test.jsx` | the `window.history.state` assertion and the comment on the step that never does nothing |
+| 5 | `src/domain/factions/clergyLines.js`, `src/domain/institutions/processorMatch.js`, `src/domain/display/supplyLineWord.js`, `src/domain/supply/supplyTownInputs.js` | no `any` (the baseline's rows for them stay absent) |
+| 6 (a) | `tests/ui/dossierFrameSwitch.test.jsx` | the two `anchored:` lines, the tab panel's positive and the three trailing markers |
+| 6 (b) | `tests/components/surveyorInterpretApplyPanel.test.jsx` | `version gen-` |
+
+THE CLOSE (21:15 UTC on 2026-12-14): units 1, 2, 3, 6 (a), (b), (c) BUILT or measured and pushed; unit 4 measured and
+proposed by message, NO WORD BUILT (the chair signs the lines first); unit 5 in part: four of the six files hold no hole
+(15 of 94), `supplyLaws` 54 and `supplyAccount` 25 OWED. No golden, ceiling or stored figure moved by this seat; no sentence
+a reader sees changed.
+
 ## RESUME PLAN (JOIN CURES 13; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Clone whole (`git fetch --unshallow origin`), `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and
    check `git rev-parse HEAD` against it. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the record
    (`lane/chair-2026-11-08`), your own start file there, the chair's entries in `CHAIR-HANDOFF-TWENTIETH.md` newer than
    T-18 that name this seat or lane, then this section.
-2. BUILT: units 1 and 2; unit 3's table; unit 4's measure; unit 5 part 1; unit 6 (a), (b) and (c) (above).
+2. BUILT: units 1 and 2; unit 3's table; unit 4's measure; unit 5 parts 1 and 2 (`clergyLines`, `processorMatch`,
+   `supplyLineWord`, `supplyTownInputs` hold no hole); unit 6 (a), (b) and (c) (above).
 3. OWED: unit 4's lines, built ONLY once the chair signs them (measured and sent: the section above);
-   unit 5's 81 holes left: `supplyLaws` 54, `supplyAccount` 25, `supplyTownInputs` 2 (`arr`'s `any[]` and the `record`
-   param, line 49 and line 56). Each hole a real type (the domain's idiom: a local typedef of the fields read, each
+   unit 5's 79 holes left: `supplyLaws` 54 and `supplyAccount` 25. Each hole a real type (the domain's idiom: a local typedef of the fields read, each
    narrowed where read; the account's output has no typedef yet, so `supplyLaws`' `account` holes wait on one written
    in `supplyAccount.js` from what `supplyAccount` returns); no row added to the baseline or the ledger; after it both
    typecheckers green at their ceilings and the files that import them run by name. A hole only a shape made again
    could type is LISTED WITH ITS LINE, not forced.
+4. HOW TO TYPE THE TWO FILES (measured, not begun): `supplyAccount.js` returns an account whose `houses`, `goods`, `grounds`,
+   `imports`, `exports`, `causes` and `road` are built at its lines 405 to 560 under `Record<string, any>`; write one typedef
+   of that return (each field as the function builds it) beside its other typedefs (its lines 45 to 73), type
+   `RECIPES_MODULE`'s three tables by the `SupplyTables` typedef already there (its lines 141 to 144), and the casts of
+   `recipeOf.get(...)` by `RecipeLike`. Then `supplyLaws.js`' `account` params take that typedef and its `record` params a
+   local typedef of `economicState`'s lists, as `StoredTown` in `supplyTownInputs.js`. Run both typecheckers (the strict one
+   reds a file the change did not open when a type narrows: CONTRIBUTING.md, "THE TWO-TYPECHECKER RECEIPT LAW") and, by
+   name, the tests that import the two (`grep -rlE "supplyLaws|supplyAccount" tests`).
+5. THE BASE FOR A SUCCESSOR (COMMON point 16 (d)): unit 3's table, with these changes by name: `negativeAssertionAnchor`
+   green; `domainAnyCastBaseline` red by the voices' four, `unseenCaptureIds`, the rumors' three and the two supply files;
+   `surveyorInterpretApplyPanel` green; `supplyLineWord.test` (8) red at 39 for 38 (the one signing's).
