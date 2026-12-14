@@ -498,6 +498,60 @@ names this file with 3 sites (18 files in all); after, not at all (17). Its othe
 and words, the whisper's one, the staple's, the joins', the security and ui files), and its second red ("the
 generation-facing quarantine") is the staple's rows: not this seat's. The bonds test 8 of 8.
 
+## UNIT 5: THE SAMENESS TABLE, TURNED (05:25 UTC), A MEASURE ONLY
+
+On this lane's tip after unit 4 (`a817b8f34`): five towns a tier made as a person makes them (`birthConfig({ settType
+})`, seeds `same-<tier>-<0..4>`), the owner's page (`voicePlanOf(s, { audience: OWNER_AUDIENCE })`), from a scratch
+measure outside the repository (nothing committed). THE CLASSES of a quote, by the words of the version it prints: BY
+NAME, a slot the town fills (a person, a power or house, a good, an event, a crisis); A STORED FEATURE BY ITS KIND, no
+slot but the line declares the record's fact it stands on (its needs, card words, crisis or power words; or a like or
+dislike of the place, keyed on the stored tier, land, route, safety, table or mix); NOTHING, neither. A card's own
+quote stands on that card (a house's, a power's, a tradition's), so a line that names nothing in its words is still
+read beside the thing it is of. "Lines met twice": one line's one version met on two or more of the five pages.
+
+**village** (seeds `same-village-0..4`)
+
+| town | person cards | quotes | grounds spoken (a person's ground, or the card's kind in brackets) | roots lines | bond lines |
+|---|---|---|---|---|---|
+| Gründorf | 8 | 5 | likes 1, (power) 2, (tension) 1, (tradition) 1 | 8 | 2 |
+| Uxmaltitlan | 9 | 2 | likes 1, (tension) 1 | 9 | 3 |
+| Eleftpolis | 8 | 3 | memory 1, (power) 1, (tension) 1 | 8 | 0 |
+| Kripavaram | 14 | 4 | debt 1, likes 1, (power) 1, (tradition) 1 | 14 | 7 |
+| Stormholm | 8 | 3 | (institution) 2, (tradition) 1 | 8 | 2 |
+
+Of the 17 quotes a reader of the five meets: 2 name something of their town by name, 3 name a stored feature by its kind, 12 name nothing in their words (of the person cards' 5: 2, 3, 0). Lines met twice: 0.
+
+**town** (seeds `same-town-0..4`)
+
+| town | person cards | quotes | grounds spoken (a person's ground, or the card's kind in brackets) | roots lines | bond lines |
+|---|---|---|---|---|---|
+| Linzhou | 19 | 8 | memory 1, self 1, work 1, (power) 2, (tension) 1, (tradition) 2 | 19 | 8 |
+| Grünhausen | 33 | 9 | economy 1, roots 1, (crisis) 1, (institution) 2, (power) 2, (tension) 1, (tradition) 1 | 33 | 9 |
+| Knockmere | 25 | 5 | favour 1, work 1, (institution) 1, (tension) 1, (tradition) 1 | 24 | 7 |
+| Ulandavan | 28 | 8 | hearth 1, work 1, (institution) 2, (power) 3, (tension) 1 | 28 | 9 |
+| Petentzal | 20 | 5 | self 1, standing 1, tie 1, (power) 1, (tension) 1 | 20 | 1 |
+
+Of the 35 quotes a reader of the five meets: 6 name something of their town by name, 5 name a stored feature by its kind, 24 name nothing in their words (of the person cards' 12: 5, 0, 7). Lines met twice: 1 (SAID.power.lesser-contender.1 welcoming x2).
+
+**city** (seeds `same-city-0..4`)
+
+| town | person cards | quotes | grounds spoken (a person's ground, or the card's kind in brackets) | roots lines | bond lines |
+|---|---|---|---|---|---|
+| Qasrdarya | 57 | 8 | debt 1, dislikes 1, hearth 1, (power) 2, (tension) 2, (tradition) 1 | 56 | 11 |
+| Linling | 62 | 5 | self 1, standing 1, (institution) 3 | 61 | 13 |
+| Izamxochitl | 41 | 9 | economy 1, memory 1, roots 1, (institution) 3, (power) 1, (tradition) 2 | 40 | 9 |
+| Wutian | 66 | 7 | want 1, (institution) 3, (power) 2, (tension) 1 | 65 | 24 |
+| Weißstift | 78 | 10 | dislikes 1, favour 1, likes 1, (institution) 2, (power) 1, (tension) 3, (tradition) 1 | 76 | 16 |
+
+Of the 39 quotes a reader of the five meets: 6 name something of their town by name, 4 name a stored feature by its kind, 29 name nothing in their words (of the person cards' 12: 5, 3, 4). Lines met twice: 0.
+
+WHAT THEY SHOW, one sentence each: the person cards speak on many grounds and no two towns of a tier speak on the same
+set; nearly every person card carries a roots line, and about a quarter to a third of them a bond line, so the fact
+beside the words differs town to town; of all the quotes, those that name the town's own are a sixth to a fifth, and
+most quotes that name nothing by their words are the cards' own (a house's, a power's, a tradition's, a tension's),
+while a person's quotes mostly name a person, an event or the place; the reader of five towns meets one line twice in
+the towns and none in the villages or the cities. THE CHAIR RULES ONE UNIT ON THIS; it is not this seat's.
+
 ## SIGNED BY THE SEAT (N-96), PEOPLE VOICES 3
 
 | file | old | new | cause |
@@ -524,7 +578,7 @@ the chair's entries on the record newer than N-113 that name this seat or lane. 
 - U3 BUILT (above).
 - U6 BUILT (above; N-114 point 2 (c), built before U4 as a ruling on the record).
 - U4 BUILT (above).
-- U5: the sameness table, turned (PEOPLE VOICES 2's RESUME PLAN, U9), a measure only.
+- U5 BUILT (above), a measure only; the measure's script is not kept (scratch), and its method is worded above.
 - The close: `LINES-3.md` beside `LINES.md`; this section whole; `PEOPLE VOICES 3 BUILT <sha>` to the chair.
 Every line change: edit the table, then `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`,
 then `node scripts/stable-pick-ids-door.mjs --write`; never by hand.
