@@ -1,0 +1,79 @@
+FIRST SCREEN 1: the start file (a BUILDER of the twentieth chair on a new lane: two small cures of a newcomer's first
+screens, found by the chair's own walk of a first visit, and one measure that builds nothing; pictures old beside new
+for the owner; written 21:19 UTC on 2026-12-14)
+
+You are FIRST SCREEN 1, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS NEW: `lane/first-screen-2026-12-14`, which you make at the commit your seating message
+names (the fifth join's tip: merge 50 and its own STATE upon it). You are its one writer. Deepen a shallow checkout
+first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/first-screen-2026-12-14`, never forced,
+never with --no-verify, only from the repository's root. NO PULL REQUEST. Read
+`docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record whole (points 8, 15 and 16 above all),
+then T-20 point 7 (b) of the chair's file, then this file.
+
+WHAT THE CHAIR SAW, walking a first visit in a browser as a signed-out visitor at 1366 by 768, on a local build of the
+join's tree at merge 49:
+- A newcomer presses the front page's one button, then "Forge a town", and the town's page stands about ten seconds
+  later. The forging screen lists its ten steps and shows no way past it. THE ESCAPE KEY SKIPS IT, and nothing on the
+  screen says so; a phone has no such key.
+- On the town's first page the new frame keeps a margin at the dossier's left for its list of sections and its actions
+  (`src/components/organic/SectionList.jsx`, its law R3; `src/components/organic/DossierRail.jsx`). A signed-out
+  visitor's page hands the rail no actions, and the tabs of the old look print no list: THE MARGIN STANDS EMPTY, about
+  a sixth of the width, on the first page a newcomer sees. The frame's own builder named it and left it for the
+  owner's eye (`docs/chair/2026-12-13/nineteenth/switch-frame/STATE.md` on your tree, FOR THE OWNER'S EYE and its
+  OPTIONAL FOLLOW-UP).
+
+BESIDE YOU, on lanes of their own: TABS SWITCH A 1 and TABS SWITCH B 1 are putting the six rebuilt tabs in their old
+tabs' places. THE TABS' FILES, THEIR VIEW FILES, THEIR SHEETS AND THEIR TESTS ARE NOT YOURS. JOIN CURES 13 holds five
+lines of `tests/ui/dossierFrameSwitch.test.jsx`: you add your cases in a test file of your own and change nothing in
+that one.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+
+1. STEP 1, THE BASE, your first message, which asks nothing: the join's tip read by name; your lane made at it; `npm
+   ci`; the three gates once; by name, the frame's own guards (`tests/ui/sectionListLive.test.jsx`,
+   `tests/ui/dossierFrameSwitch.test.jsx`, the rail's and the list's design tests) and the forging screen's tests. A
+   red at the base is classed by name and left. One line that you hold your seating message, and a second that your
+   start file's sha256 matched.
+
+2. UNIT 1, THE EMPTY MARGIN, RED FIRST. THE GUARANTEE (T-20 point 7 (b) (i); the list's law R3 amended by name,
+   signed): ON A PAGE WHERE THE RAIL HANDS NO ACTIONS, A TAB THAT IS NOT OF THE NEW LOOK AND PRINTS NO LIST IS DRAWN
+   AT THE WIDTH IT HAD BEFORE THE FRAME. THE MARGIN IS KEPT FOR THE LIST, FOR THE RAIL'S ACTIONS AND FOR A TAB OF THE
+   NEW LOOK, AND FOR NOTHING ELSE. Measure first, in one message, then build on: how the frame can know a tab of the
+   new look by what the page itself prints, with no new setting and no stored thing; every face it touches (the
+   maker's saved page keeps its margin, since its rail hands actions; the player view, a shared page and a signed-out
+   visitor's draft are the faces that change); the laws and pins of the list and the rail it moves, by name. Then the
+   tests first (on each face that changes, an old-look tab with no list stands at its width before the frame; a tab of
+   the new look keeps its margin; a page whose rail hands actions keeps its margin, with one plant), then the cure.
+   The pins it moves are listed old beside new; the look's sample pages are not minted by you.
+
+3. UNIT 2, A VISIBLE WAY PAST THE FORGING SCREEN, RED FIRST: one action on that screen, worded "Skip", which does
+   exactly what the Escape key does there today, reachable by keyboard and by touch, and named for a screen reader. No
+   other word is added and nothing of the screen's steps, timing or look changes. One plant.
+
+4. UNIT 3, A MEASURE THAT BUILDS NOTHING, by message, one table: as a signed-out visitor at 390 wide, the front page,
+   the forging and the town's first page (what is cut off, what overlaps, what cannot be reached by touch); the
+   sign-in step from "Save with a free account"; a second forging and a reroll; the screen at the day's limit and what
+   it tells a person to do. A fault is named in a person's words with the file that draws it. You cure none of them
+   without the chair's word.
+
+5. UNIT 4, THE PICTURES, FOR THE OWNER: the town's first page OLD (your base) BESIDE NEW (your tip) as a signed-out
+   visitor, on the Overview and on one more tab of the old look, at 1366 and at 390 wide; the forging screen old
+   beside new at both widths. One file a pair, under `docs/chair/2026-12-14/twentieth/first-screen/pictures/`, and
+   `OLD-NEW.md` beside them: each pair named in a person's words, and under it what changes for a person in one or two
+   plain sentences. LOOK AT EVERY PICTURE YOURSELF BEFORE YOU PUSH IT and say what you saw: a picture that shows a
+   fault is a find, not a picture. Tell the chair in one message when they are pushed.
+
+6. THE CLOSE: `docs/chair/2026-12-14/twentieth/first-screen/STATE.md`: FOR THE OWNER; FOR THE JOINER (every file
+   outside docs; that the two switch lanes and yours meet in no file, or which); SIGNED BY THE SEAT (N-96); FOR THE
+   ONE SIGNING; NOT BUILT, BY NAME; a RESUME PLAN from which a successor on another account goes on alone. YOUR CLOSE
+   LINE: `FIRST SCREEN 1 BUILT <sha>`, or `FIRST SCREEN 1 STOP <where>`.
+
+WHAT YOU DO NOT TOUCH. THE CARD OF NEXT STEPS: the owner's standing word keeps it a small floating card at the
+window's corner. The floating scroll buttons; the paper's colour; the pinned footer; the map; any word of a tab. THE
+KEPT STOPS HOLD (COMMON point 16): what a page withholds; a first-paint figure or a size that would rise; a new stored
+setting or shape, a browser storage key included; a file under `supabase`; a file that is not yours. THE RELEASE BAR
+(N-77 points 1 and 2): two cures and one measure, and no more. THE CHAIR MAY STOP EVERY SEAT at a line of this
+account's weekly allowance: keep the RESUME PLAN current at every push. NO HELPERS: you start no agent and no session
+of your own. End each message with one line, `context, by my estimate: <figure>`. Every time you write comes from
+`date -u`. YOUR LINE is point 7 of your seating message: close whole at it.

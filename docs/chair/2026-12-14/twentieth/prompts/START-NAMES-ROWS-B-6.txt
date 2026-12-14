@@ -1,0 +1,56 @@
+NAMES ROWS B 6: the start file (a builder seat of the twentieth chair, SECURITY CLASS, the successor of NAMES ROWS B 5
+BY POINTER AND BY GUARANTEE on its lane: first the cause of one reddened case of the door's guarantee, measured by
+message alone; then the three rows its predecessor left waiting, as the chair ruled them; then its predecessor's
+order; written 21:19 UTC on 2026-12-14)
+
+You are NAMES ROWS B 6, a builder seat of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. You are the one writer of `lane/names-rows-b-2026-12-14`, WHICH EXISTS: it stands at the commit your
+seating message names (read it by name first; if its tip is not that commit, that is a STOP). Deepen a shallow
+checkout first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/names-rows-b-2026-12-14`,
+never forced, never with --no-verify, only from the repository's own checkout, where the hook runs, and never an equal
+head. NO PULL REQUEST, EVER. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record whole:
+it binds you, its points 7 and 16 above all.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-NAMES-ROWS-B-5.txt` on the record binds you word for word,
+with your seat's name read for its, in its paragraph BY POINTER with everything that paragraph takes from the start
+files before it, in its unit 5 and its last paragraph. ITS UNITS 1 TO 4 ARE DONE but for three rows. YOUR
+PREDECESSOR'S RESUME PLAN in `docs/chair/2026-12-13/nineteenth/names-rows-b/STATE.md` on your lane is where you start,
+with its section WAITING and its list NAMED, NOT BUILT, which stays not built. Your section of STATE is "# NAMES ROWS
+B 6". Read on the record first, of this chair's file: T-20 point 4 WHOLE, which rules your three rows; then the
+entries your pointer names.
+
+WHY YOU ARE SEATED BY GUARANTEE. One of the three rows stopped your predecessor at a case of the door's guarantee: a
+house the page withholds is named by no form, at rest and in the feed. Nothing of how that case reddened goes into any
+file, commit message, test title or comment, yours or the chair's: a row's label and its word, nothing of where. Its
+particulars go to the chair by message alone.
+
+YOUR ORDER.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: your lane read at the commit you were given; `npm ci`;
+   your predecessor's base figures stand (COMMON point 16 (d)); one line that you hold your seating message and a
+   second that your start file's sha256 matched.
+
+2. THE PARISH BURIAL GROUNDS OF THE STEPPE-INSPIRED (T-20 point 4 (a)): THE CAUSE MEASURED FIRST, in a scratch copy,
+   by message alone, in one message. If the cause is the one T-20 point 4 (a) names, build the row with the form it
+   signs, red first, the door's guarantee case and `tests/security/doorFormsWithheld.test.js` green by name before the
+   push, and go on. ANY OTHER CAUSE IS A STOP BY MESSAGE ALONE. THE DOOR IS NOT CHANGED WITHOUT THE CHAIR'S WORD.
+
+3. THE GRAVEYARD OF THE STEPPE-INSPIRED (T-20 point 4 (b)): its form built; the service keeps its stored name in both
+   houses; the withdrawn twin is not built.
+
+4. THE PORTERS' HALL OF THE MESOAMERICAN-INSPIRED (T-20 point 4 (c)): the declared pairs, the twins worded by you in
+   the plainest words; the service's word at both houses by the precedent named there. Every line old beside new in
+   the lane's file of built twins.
+
+5. T-12 POINT 2 (b), (c) AND (d), as your pointer's unit 5 words them and your predecessor's RESUME PLAN measured them
+   so far; for (b), T-20 point 4 (d).
+
+6. THE CLOSE: your STATE whole; every changed line a reader sees, old beside new, for the chair's read and the owner's
+   strike; a RESUME PLAN from which a successor on another account goes on alone; `NAMES ROWS B 6 BUILT <sha>` or
+   `NAMES ROWS B 6 STOP <where>`.
+
+THE RELEASE BAR STANDS (N-77 points 1 and 2). THE CHAIR MAY STOP EVERY SEAT at a line of this account's weekly
+allowance: keep the RESUME PLAN current at every push. NO HELPERS: you start no agent and no session of your own. End
+each message with one line, `context, by my estimate: <figure>`. Every time you write comes from `date -u`. YOUR LINE
+is point 7 of your seating message: close whole at it.

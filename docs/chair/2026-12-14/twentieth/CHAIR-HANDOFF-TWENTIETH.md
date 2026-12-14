@@ -1483,3 +1483,102 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     2 (f); FIFTH JOIN 11; a builder of the first screen (the frame's empty margin where there is no list, the card of
     next steps where it covers the page's words, a visible way past the forging screen), each shown to the owner old
     beside new; NAMES PAIR 7.
+- **T-20 THREE STOPS RULED (THE RUMORS' DEAL ON THE DOOR, THE NAME FORMS' FOURTH MEETING, THE HOUSES' THREE WAITING
+  ROWS); THE SHARING PANEL'S LINES SIGNED; TWO CLOSES AND THE COUNT CORRECTED BY NAME; A READER OF THE REBUILT TABS
+  AND A BUILDER OF THE FIRST SCREEN BRIEFED (written 21:19 UTC on 2026-12-14).**
+  - 1. THE COUNT AND THE CLOSES, each lane's tip read by name at 21:15 UTC. T-19 point 6 said ten were to run. THEY
+    DID NOT: NAME FORMS C 5 had closed at 21:00 UTC and NAMES ROWS B 5 at 21:03 UTC, before the two switch builders
+    were seated at 21:04 UTC (TABS SWITCH A 1 and TABS SWITCH B 1, each lane new at the join's tip). EIGHT held
+    places, two of them stopped for the chair's word.
+    - (a) NAME FORMS C 5 BUILT at `04993de898ecf1d854ab79ea859e519e43041df1`, tests alone: the seven held reds cured;
+      one find cured (a pin of its predecessor's that no sort gives); the rename bars' counts held for the one who
+      merges; one red of the base named and not cured (`holderTitleForms`: a card the Arabic-inspired row renamed).
+    - (b) NAMES ROWS B 5 BUILT at `ea1095b94c66a3ded4f202c85208761640a7adcd`: the Mesoamerican-inspired twins, the
+      Steppe-inspired twins and the three older cultures' siege lines, each red first with its plants; three rows
+      waiting (point 4); T-12 point 2 (b) to (d) measured in part and not begun. THE CHAIR'S READ of every changed
+      line is owed.
+  - 2. THE RUMORS: RUMORS REDESIGN 4 STOPPED AT ITS UNIT 4, nothing pushed, the draws moved onto the door on its tree,
+    its measure made again and equal to its predecessor's. RULED:
+    - (a) STOP A. On the door's deal the measure shows the town's debt tellable, by five lifted rumors over the field.
+      BY T-7 POINT 3 (a) THE DEBT IS CLOSED BY LABEL, AS THE WAR WAS: no trouble of the town is opened. The case of
+      the second step is re-aimed, SIGNED: bad blood between two powers is lifted of every kind, AND NO TROUBLE IS
+      LIFTED WHILE NONE IS OPENED, which the case asserts. FOR THE OWNER, old beside new: OLD, 1,299 of 2,811 rumors
+      can be lifted (505 true, 459 half right, 335 dead wrong), a town's debt among their subjects; NEW, by the seat's
+      count, 1,276 (477, 467, 332), none both liftable and tellable, and no rumor of a trouble of the town is lifted.
+    - (b) STOP B, THE WHISPER'S FIELD. By T-18 point 2 (c) the field widens, and the seat's own sweep serves: EIGHTEEN
+      A TIER, the smallest field on which the case holds with three deviations of its count to spare. SIGNED, old
+      beside new in the lane's STATE. The predecessor's fields are not needed. The floor and the ceiling stand.
+    - (c) THE SEAT'S FIND, by its label: WHAT THE PAGE ITSELF SHOWS. Its particulars and the grounds of this ruling go
+      by message alone. BY GUARANTEE: N-145 POINT 2 (a) STANDS AS WORDED, A LIFTED RUMOR'S WORDS DO NOT TELL ITS KIND,
+      and a lifted rumor names nothing the page withholds. NO SUBJECT IS CLOSED FOR THE FIND AND NO CLOSURE IS BUILT.
+      The measure gains one class, by count alone, in the lane's STATE. THE APP SAYS NOTHING TO THE MAKER THAT IT DOES
+      NOT HOLD: the seat reads every line the maker sees at a lift, and a line that promises more than that guarantee
+      is a STOP by name. THE OWNER IS TOLD THE FIND WHOLE BY THE CHAIR, his to strike.
+    - (d) The whisper's births that the seat re-aimed and signed (COMMON point 16 (a)) stand for the chair's read at
+      its close.
+  - 3. THE NAME FORMS' FOURTH MEETING: NAME FORMS MEET 2 STOPPED, the merge made in scratch and not pushed. By its
+    count: births byte for byte, 1,050 a tree; the reader's parity over 89,830 names; four conflicts, both lanes kept
+    in each. THE RENAME BARS' COUNT OF BRACKETED PEOPLE FALLS FROM 119 TO 75, under its floor of 100. THE CAUSE, by
+    the seat: each lane's rows draw no whole name twice, so fewer people need a bracket. That is what the lanes were
+    built for, and no fault. RULED, T-14 point 4 and T-16 point 1 (b) AMENDED BY NAME for that cause:
+    - (a) AT THIS MEETING the exact pins are made again to what the merged tree gives, and THE FLOOR IS SET TO
+      SEVENTY.
+    - (b) AT THE LAST MEETING the exact count is set to what the joined tree gives and the floor to the largest
+      multiple of ten at or below it. A FLOOR UNDER FIFTY IS A STOP (it was eighty).
+    - (c) THE THIRD LANE'S TIP FOR THE LAST MEETING: `lane/name-forms-c-2026-12-14` at
+      `04993de898ecf1d854ab79ea859e519e43041df1`.
+  - 4. THE HOUSES' THREE WAITING ROWS, RULED for NAMES ROWS B 6 (`prompts/START-NAMES-ROWS-B-6.txt`, security class,
+    seated as a place frees).
+    - (a) THE PARISH BURIAL GROUNDS OF THE STEPPE-INSPIRED: a kept stop, a case of the door's guarantee having
+      reddened with the row built. THE ROW IS NOT BUILT, so the tree holds nothing of it. FIRST: the cause measured,
+      by message alone. IF THE CAUSE IS ONE FORM BORNE BY TWO HOUSES OF ONE CULTURE, THE CURE IS A FORM OF ITS OWN FOR
+      THE LARGER RUNG, SIGNED: "Field of mounds". Any other cause is a STOP by message alone. The door is not changed
+      without the chair's word.
+    - (b) THE GRAVEYARD OF THE STEPPE-INSPIRED: its form "Burial mounds" is built. THE SERVICE KEEPS ITS STORED NAME,
+      "Grave maintenance", in both houses that hold it: the twin "Mound upkeep" is withdrawn, since it would read
+      untrue in the burial ground, which keeps its own name there.
+    - (c) THE PORTERS' HALL OF THE MESOAMERICAN-INSPIRED: the lines that name the porters are DECLARED, each with its
+      needs and a twin that presumes nothing, the twin worded by the seat in the plainest words (the carrying named,
+      the carriers not), under COMMON point 16 (e): shown old beside new at its close, read by the chair, the owner's
+      to strike. "Porter hire" IS PRINTED AT THE CARRIERS' HIRING HALL TOO in a town of that culture, by the Great
+      arena's precedent, the header naming both houses: it reads true there.
+    - (d) T-12 point 2 (b): the one file outside the lane that either cure opens MAY BE OPENED, its change kept to the
+      identity line; if a later merge meets it, both are kept.
+  - 5. THE SHARING PANEL'S LINES (T-18 point 7 (a)), measured and proposed by JOIN CURES 13, SIGNED, the owner's to
+    strike. OLD: where making the party link is refused or fails, the panel prints the hosted side's own words. NEW,
+    by case. The account not active: "Your account is not active, so no link was made." Signed out: "You are signed
+    out. Sign in again to make the link." The save gone from the account: "This settlement is no longer saved to your
+    account, so no link was made." A failure of the network or of the hosted side: "The link could not be made. Try
+    again." A build with no hosted side: "The link could not be made." NO LINE SENDS A PERSON TO SUPPORT: whether an
+    account that is not active can write there is not measured, and a line promises nothing that is not known to hold.
+    The same cases at the panel's two other actions are worded by the seat on this pattern under COMMON point 16 (e)
+    and shown at its close. ALSO BUILT BY IT, red first with one plant: the coach's one line, so that the step "Share
+    with your players" opens the save's page with its sharing panel open; by its measure the step never does nothing.
+    The chair's read is owed.
+  - 6. THE VEIL AND THE PLAYERS' GAIN: SERVER-VEIL 35 is proving its meeting with the players' gain's lane; PLAYERS
+    GAIN BUILD 4 and VEIL LENS MEASURE 2 are measuring as the chair's messages word it. Nothing of them is ruled in
+    this entry.
+  - 7. BRIEFED, AND SEATED WHEN THIS ENTRY IS PUSHED, in the two places the closes freed.
+    - (a) TABS TWINS CHECK 1 (`prompts/START-TABS-TWINS-CHECK-1.txt`), a READER, security class, by pointer and by
+      guarantee, on `lane/tabs-twins-check-2026-12-14`, new at the join's tip: CONDITION (5) OF T-19 POINT 2 (f),
+      BEGUN NOW ON THE REBUILT TABS AS THEY STAND, so that a find reaches the switch's builders while they build: the
+      five rebuilt tabs no reader has read, each against N-16's guarantee on the reader's own cases, and every cure of
+      the tabs' lane as it stands in the rebuilt tab of the tab it cured.
+    - (b) FIRST SCREEN 1 (`prompts/START-FIRST-SCREEN-1.txt`) on `lane/first-screen-2026-12-14`, new at the join's
+      tip, from the chair's own walk of a first visit on the join's tree at merge 49. (i) THE EMPTY MARGIN: on a page
+      where the rail hands no actions, a tab that is not of the new look and prints no list is drawn at the width it
+      had before the frame. The list's law R3 is AMENDED BY NAME, SIGNED: the margin is kept for the list, for the
+      rail's actions and for a tab of the new look, and for nothing else. (ii) A VISIBLE "Skip" ON THE FORGING SCREEN,
+      which does what the Escape key does there: a phone has no such key. (iii) A MEASURE, building nothing: the first
+      visit at a phone's width, the sign-in step, a second forging, the screen at the day's limit. Pictures old beside
+      new for the owner. THE CARD OF NEXT STEPS IS NOT TOUCHED: the owner's standing word keeps it a small floating
+      card at the window's corner. CORRECTED BY NAME (rule 18): the chair told the owner in chat shortly before 20:47
+      UTC that the card's covering of the page's words would go to a builder. It does not.
+    - (c) MEASURED BY THE CHAIR on a local build of the join's tree at merge 49, never pushed, and SHOWN TO THE OWNER
+      old beside new at 21:11 UTC: the six rebuilt tabs drawn on one freshly forged town, in place of the old tabs,
+      with no error on the page. The list of sections stood on two of the six there (the rule of four); the switch's
+      builders report it tab by tab.
+  - 8. TEN ARE TO RUN THEN, AND THE NEXT ENTRY SAYS HOW MANY DID: SERVER-VEIL 35, PLAYERS GAIN BUILD 4, RUMORS
+    REDESIGN 4, VEIL LENS MEASURE 2, TABS SWITCH A 1, TABS SWITCH B 1 and TABS TWINS CHECK 1 (security); JOIN CURES
+    13; FIRST SCREEN 1; NAME FORMS MEET 2. WAITING FOR A PLACE, in this order: FIFTH JOIN 11, when a lane is ready to
+    be named; NAMES ROWS B 6; NAMES PAIR 7, whose tie rows the chair rules first.
