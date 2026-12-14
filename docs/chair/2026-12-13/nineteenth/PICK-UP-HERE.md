@@ -9,14 +9,15 @@ The owner's line was reached and every seat of the nineteenth chair was stopped.
 proof in hand, has pushed merge 45 and closed (N-144): THE VEIL'S WORK IS IN THE JOIN. NO SEAT RUNS. The next chair
 sits on another account: no session, no message and no memory of this account is its own. Start here.
 
-1. Read N-144, N-143, N-142 and N-141 at the end of `CHAIR-HANDOFF-NINETEENTH.md` (N-136 on for the work in flight),
-   then `COMMON-NINETEENTH.md`, then lines 7 and 7a to 7g below, which hold the owner's standing words.
+1. Read N-145, N-144, N-143, N-142 and N-141 at the end of `CHAIR-HANDOFF-NINETEENTH.md` (N-136 on for the work in
+   flight), then `COMMON-NINETEENTH.md`, then lines 7 and 7a to 7g below, which hold the owner's standing words.
 2. Read every lane's tip by name before you seat anything. The table below gives each seat and lane; N-143 gives each
    lane's last tip and what is pushed or not; each lane's STATE holds its RESUME PLAN at its foot. No seat of the
    nineteenth chair can be reached or messaged.
-3. Your first seats, in the owner's order, are N-143 point 7: security first (the veil's meeting with the joined tree,
-   then the players' gain), the join, the houses' names, the name forms (the chair rules the rows, the owner is shown
-   them, then they are wired), the plain surface's last small seat.
+3. Your first seats, in the owner's order, are N-143 point 7, as N-144 point 2 and N-145 amend it (N-145 holds EIGHT
+   ORDERS OF THE OWNER given after the pause, each ruled and placed in his order): security first (the veil's meeting
+   with the joined tree, then the players' gain), the join, the houses' names, the name forms (the chair rules the
+   rows, the owner is shown them, then they are wired), the plain surface's last small seat.
 4. What the chair still owes as readings is N-143 point 8.
 5. The owner is asked nothing. He is shown old beside new, and he strikes what he does not want. His interruption is
    not a stop (line 7a). What stays his alone is at the foot of this file.
@@ -249,7 +250,8 @@ sits on another account: no session, no message and no memory of this account is
    SERVER-VEIL 32 and NAME FORMS B 3 SEATED: TEN RUN. AT N-142: PLAIN LAST 3, NAMES PAIR 3, NAME FORMS BUILD 10 and
    NAME FORMS B 3 CLOSED: SIX RUN; no place is filled anew before the owner's line. AT N-143: THE OWNER'S LINE IS
    REACHED: EVERY SEAT IS STOPPED BUT THE JOINER, WHICH WAITS ON THE PROOF IN HAND AND THEN ENDS: NONE ELSE RUNS. THE
-   PROGRAM IS PAUSED. AT N-144: MERGE 45 IS MADE AND THE JOINER CLOSED: NONE RUN.
+   PROGRAM IS PAUSED. AT N-144: MERGE 45 IS MADE AND THE JOINER CLOSED: NONE RUN. AT N-145: NONE RUN; EIGHT ORDERS OF
+   THE OWNER ARE RECORDED FOR THE NEXT CHAIR.
 7a. THE OWNER'S INTERRUPTION IS NOT A STOP (his word of 2026-12-13, N-71 point 1): he interrupts so that his message
 is read. Answer it first and in full, then go on with the interrupted work in the same turn, without asking.
 7b. THE APP DOES NOT SPEAK OF ITSELF (his word of 2026-12-13, N-90): on a working surface the app's own words are a
@@ -285,6 +287,15 @@ OF TENSION STAY ON THE MAKER'S SIDE UNTIL THE MAKER LIFTS THEM (the veil's build
 PLAYERS' PAGE GAINS THE BOND'S AND THE ROOTS' LINE, letter for letter the maker's or none, built after the veil stands
 and is joined, with the lifting of a rumor, measured first by message and read by the chair; THE MAP IS NAMED NO MORE
 as a gap, a risk or a thing to watch: he builds it himself, and no seat touches it.
+7h. EIGHT ORDERS OF HIS OF ABOUT 14:51 UTC ON 2026-12-14 (N-145), to the chair's list of what was named and not built:
+"All of this before release": A FALSE RUMOR LIFTED TO THE PLAYERS BY THE REDESIGN (the guarantee unchanged: a lifted
+rumor's words do not tell its kind); ONE SWITCH THAT LIFTS EVERY TIE OF DEBT OR OF LEVERAGE (the veil's own grammar,
+no new stored setting, ROW T outranks it); THE NAMED LIMITS OF THE VEIL CURED (fourteen by the chair's count; measured
+first by message; no further reader; one waits on a page closed to every seat and stays his); THE PRINTED DOSSIER
+GAINS THE ROOTS' AND THE BOND'S LINES AND A CHAPTER OF RUMORS (the print follows the page it prints); A STEP "Share
+with your players" AFTER A SETTLEMENT IS MADE; A FROZEN SAVE CAN BE DELETED; THE TWO AFRICAN-INSPIRED CULTURES BUILT,
+LAST OF ALL, their research as soon as a place is free; THE NEW FRAME SWITCHED ON (each tab's own switch still waits
+on his word). What he did not name stays named and not built.
 
 ## Where the release stands (2026-12-13)
 

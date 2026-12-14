@@ -11643,3 +11643,99 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 4. THE OWNER IS SHOWN, his to strike: the sixteen house lines re-worded in N-143 point 5, old beside new, sent
     with the final private start file at 13:54 UTC; a second final start file follows this entry.
   - 5. THE COUNT: NONE RUN. THE PROGRAM IS PAUSED. This is the nineteenth chair's last entry.
+
+- **N-145 THE OWNER'S ORDER OF ABOUT 14:51 UTC: WHAT WAS NAMED AND NOT BUILT IS ORDERED BUILT BEFORE RELEASE: EIGHT
+  ORDERS, RULED AND PLACED FOR THE NEXT CHAIR (written 15:01 UTC on 2026-12-14).**
+  - 1. HIS WORDS, to the chair's list of what was named and not built and of what waited on his word: "All of this
+    before release". THE SCOPE GROWS BY EIGHT ORDERS. THE RELEASE BAR (N-77) STANDS FOR ALL ELSE: what the bar had
+    left out is ordered by name, and only what he named. THE CHAIR SEATS NOTHING: the owner's line is passed (N-143).
+    Each order is ruled here, his to strike, and placed in his order of work (N-45 point 1 (a)) for the next chair.
+  - 2. A FALSE RUMOR MAY BE LIFTED TO THE PLAYERS, BY THE REDESIGN. His list held the two ways of N-128 point 7 in one
+    line. RULED: THE SECOND WAY IS ORDERED, and by it the end of the first is reached.
+    - (a) THE GUARANTEE OF N-127 POINT 4 (d) STANDS UNCHANGED: A LIFTED RUMOR'S WORDS DO NOT TELL ITS KIND. A false
+      rumor is not lifted as it is worded today: that would give the guarantee up, and a weakening is never the
+      chair's reading of an order that names a way to keep it.
+    - (b) THE REDESIGN: no rumor's wording and no rumor's subject tells its kind, MEASURED AT NONE over the measure's
+      own field, red first: the measure is the proof. Then a rumor of every kind is liftable by the maker's hand, one
+      at a time. NOT LIFTABLE, as before: one that names a veiled card, a hidden power or a house the page withholds;
+      and one whose matter is the powers' wants, never.
+    - (c) THE LIMITS OF N-108 POINT 2 (h) STAND for every rumor. On the maker's page the town's rumors keep their
+      three kinds and their mix, and under each the maker still reads its kind, what is so and the card.
+    - (d) THE ORDER: the redesign is a unit of its own, BEFORE the players' gain's unit 3, which then lifts every kind
+      and is built once; its units 1 and 2 do not wait. What a reader's page could tell of a kind comes BY MESSAGE
+      ALONE, as before.
+  - 3. ONE SWITCH THAT LIFTS EVERY TIE OF DEBT OR OF LEVERAGE AT ONCE. ORDERED. RULED:
+    - (a) A CONTROL OVER THE VEIL'S OWN GRAMMAR: no new stored setting and no new stored shape (N-121 point 1 (a)
+      stands; a new one is a kept stop). It lifts the class, or every such tie's own address, as the measure shows the
+      grammar already carries; and the same control hides them all again.
+    - (b) ROW T OUTRANKS IT: a tie with a withheld end stays withheld whole. The default stays hidden. The maker's eye
+      still works tie by tie after it.
+    - (c) ON THE CHAIN AND ON ITS CLIENT TWIN ALIKE, by any road; measured first by message; red first and one plant;
+      read by the chair line by line. If the chain must change, it changes WITH the players' gain's unit 1, so that
+      the proofs whole run once more and not twice, and one migration reaches the owner's hand.
+  - 4. THE NAMED LIMITS OF THE VEIL ARE ORDERED CURED. The chair counts fourteen, besides the switch of point 3; the
+    list of record is the veil's STATE and the chair's entries, by label, and a label found there beyond the fourteen
+    is ordered with them.
+    - (a) BY POINTER AND BY GUARANTEE, as every veil successor: one builder on the veil's lane, which first meets the
+      join's tip.
+    - (b) FIRST A MEASURE, BY MESSAGE ALONE: for each label, whether it is still a limit on the joined tree; whether
+      its cure touches the chain, the client twin, a stored record or a hosted table; and whose it is. A LABEL THE
+      MEASURE SHOWS TO HOLD NO LONGER IS CLOSED BY ITS MEASURE.
+    - (c) THEN THE CURES, in batches the chair rules from the measure: red first, one plant each; the proofs whole run
+      once at the end of the chain's batch; each cure read once by the chair within its own lines. THERE IS STILL NO
+      FURTHER READER (N-77): the order is to cure what is named, not to search for more.
+    - (d) WHAT NO SEAT CAN CURE IS SAID TO THE OWNER BY NAME AND STAYS HIS: the row HELD WITH THE REALM'S DOOR waits
+      on a page his order of 2026-12-06 closes to every seat; and a cure that must change what a hosted table already
+      holds is written as a migration and reaches his hand.
+    - (e) THE VEIL'S PAGE STANDS SEVEN LINES UNDER ITS CEILING (N-144). A rise is the chair's to sign, to what a ruled
+      unit needs and no more; or the next chair orders the page parted with no change of behaviour, the proofs whole
+      as its proof.
+  - 5. THE PRINTED DOSSIER GAINS THE ROOTS' LINE, THE BOND'S LINE AND A CHAPTER OF RUMORS. ORDERED (N-96 point 2 (f)
+    and N-108 point 1 had named them). RULED:
+    - (a) THE PRINT FOLLOWS THE PAGE IT PRINTS. The maker's print carries each line the maker's page prints for that
+      person, letter for letter, or none (N-96 point 2 (d) stands), and a chapter of the town's rumors with, under
+      each, its kind, what is so and the card, as the maker's tab shows them.
+    - (b) A PRINT MADE FOR READERS CARRIES ONLY WHAT THE READERS' RECORD HOLDS (N-16): the lines as that page prints
+      them; a rumor only when lifted, as words, with no kind and no truth. NO PRINT GIVES A READER WHAT THE PAGE
+      WITHHOLDS. Measured first which prints exist and which record each reads: a kept stop.
+    - (c) The chapter's head is a label, and no sentence of the app's stands in it (N-90).
+  - 6. A STEP "Share with your players" AFTER A SETTLEMENT IS MADE. ORDERED. RULED: one step on the card of next
+    steps, a label that is its own action; shown only to one who can take it now (N-136 point 2 (a)); it opens the
+    sharing the app already holds and builds no new road; no sentence stands beside it (N-90). The product's own
+    sentence on hiding stays as it is until the owner has applied the migration (N-137 point 1 (f)).
+  - 7. A FROZEN SAVE CAN BE DELETED. ORDERED. RULED: the Library gives a frozen save the Delete every other save has,
+    with its one confirming question; nothing else of a frozen save changes. MEASURED FIRST whether the hosted side
+    lets an owner delete a frozen save today: if a rule under `supabase` must change, it is a kept stop, written into
+    the repository by the builder and applied by the owner's hand. With it the Privacy page's sentence on deleting is
+    kept; the reading of that sentence stays his lawyer's.
+  - 8. THE TWO AFRICAN-INSPIRED CULTURES ARE ORDERED BUILT. N-76 point 2 had sized them and he was shown the size at
+    06:07 UTC: about 350 researched entries a culture, and new staples. RULED:
+    - (a) LAST OF ALL, as N-76 placed them, after the East-Asian-inspired culture is made two. THEIR RESEARCH NEEDS NO
+      TREE AND MAY BEGIN AS SOON AS A PLACE IS FREE, on lanes of its own (the peoples, their names and forms, the
+      titles, the houses' counterparts, the staples), so that the build finds its lists ruled.
+    - (b) EACH IS A CULTURE WHOLE, by every rule the eleven keep: ONE TOWN, ONE PEOPLE, a people admitted only where
+      research gives it names enough (the bar of N-115 point 10 (c); a list short after honest research stands at what
+      the record gives); recall may propose and only search admits; each people's own rules and reasons of naming
+      (N-15), the woman's form with the man's; the counterpart first for every house, through the one door; the
+      pairing for an office, and a faith's office in the plain word alone; no living faith's and no nation's own term
+      where a plain word serves; no people's, dynasty's, state's or one famous person's name in a pool (N-20 point 3
+      (d)); the staples and what the table eats, the births that move signed once.
+    - (c) TWO NEW CULTURES ARE TWO NEW VALUES OF A STORED CHOICE: SIGNED BY THE CHAIR on the owner's order, as the
+      Island-Asian-inspired was (N-73 point 1 (d)). On the page they read "West-African-inspired" and
+      "East-African-inspired".
+    - (d) THE CHAIR RULES THE ROWS AND THE OWNER IS SHOWN THEM BEFORE A BUILDER WIRES THEM (N-141 point 4 (b)).
+  - 9. THE NEW FRAME OF THE DOSSIER IS SWITCHED ON: HIS WORD IS GIVEN. `lane/switch-frame-2026-12-14` at
+    `6bfa8ecf4393036ea74b37f837010f144c658fac` waited on his word alone; its reading for condition (5) is done. The
+    next chair names it to the joiner; its one minting and its re-aims come at the join's one signing. EACH TAB'S OWN
+    SWITCH STILL WAITS ON HIS WORD and on its own reading: his word names the frame.
+  - 10. WHERE EACH STANDS IN HIS ORDER OF WORK, for the next chair. With security: point 4's measure at once; point 3
+    with the players' gain's unit 1; point 2 before its unit 3. With the first screens and the false promises: points
+    6 and 7, and the prints of point 5. With the dossier's look: point 9. With the cultures: point 8, last, its
+    research as soon as a place is free.
+  - 11. WHAT HE DID NOT NAME STAYS NAMED AND NOT BUILT: the other follow-ups of the chair's private list to him of
+    14:48 UTC stand as they were.
+  - 12. TOLD TO THE OWNER IN CHAT: the reading of point 2; that one of the limits waits on a page closed to every
+    seat; that each tab's switch still waits; and that the chair's estimate of what is done moves down with the scope,
+    the two cultures being the greater part of what is added.
+  - 13. THE COUNT: NONE RUN. THE PROGRAM IS PAUSED. N-144 called itself the nineteenth chair's last entry: this one
+    follows it because the owner spoke.
