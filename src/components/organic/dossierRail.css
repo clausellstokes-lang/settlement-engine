@@ -91,9 +91,11 @@
 
   /* SHUT (E-57, E-65): nothing is left but the ribbon, lying across the sheet's left edge: its box, 54 by 24 px and the pressable
      area, stands 18 px outside the sheet's edge and 36 px inside it, its top 10 px below the top of where the rail's head stood,
-     pinned as the rail is pinned. Its name is spoken and never drawn. The sheet takes the rail's room. */
+     pinned as the rail is pinned. Its name is spoken and never drawn. The sheet takes the rail's room, and the column keeps 2.75rem
+     at its left, clear of the ribbon's 36 px inside the edge, so the ribbon covers no letter of the page (LOOK FRAME 8, the chair's
+     ruling of 2026-12-14: on a live tab the first panel sets its words at the column's edge). */
   .lk-sl-sheet:has(> .lk-dr > details:not([open])) { grid-template-columns: 0 minmax(0, 1fr); }
-  .lk-sl-sheet:has(> .lk-dr > details:not([open])) > .lk-sl-column { grid-column: 1 / -1; }
+  .lk-sl-sheet:has(> .lk-dr > details:not([open])) > .lk-sl-column { grid-column: 1 / -1; padding-left: 2.75rem; }
   .lk-dr:has(> details:not([open])) { width: 0; max-height: none; padding: 0; overflow: visible; background: none; }
   .lk-dr > details:not([open]) > summary { display: block; width: 54px; min-height: 0; height: 24px; margin: 10px 0 0 -18px; padding: 0; border: 0; }
   .lk-dr > details:not([open]) .lk-dr__label, .lk-dr > details:not([open]) .lk-dr__hide { display: none; }

@@ -128,6 +128,31 @@ A SECOND THING FOR THE OWNER'S EYE, the part as ruled and not a fault of the mou
 prints four section heads, group labels or runs), so on a visitor's desk page the margin the list keeps (R3) is empty on every tab,
 and on the maker's page the rail holds the actions alone.
 
+## UNIT 4, THE SHUT RIBBON COVERS NO LETTER (CONFIRMED, 05:41 to 05:52 UTC; the chair's ruling of 05:18 UTC, after the close)
+THE GUARANTEE (the chair's words): WITH THE RAIL SHUT, THE RIBBON COVERS NO LETTER OF THE PAGE AT ANY WIDTH THE PAGE IS SERVED AT.
+THE CASE, ALONE AND RED (fb88f62db9): `e2e/frame-ribbon-shut.spec.js`, the real app through the repository's own browser seam (the
+e2e dev server's local data, a signed-in free account by the mock key, flow-c's way): a village and a city made in the wizard and
+saved to the Library; the device's key set to `shut`; the saved page opened at 1200, 1440, 1920 and 390 px; every text box of the
+tab's column measured against the ribbon's box. Run through a scratch config pointed at the container's browser, traces off,
+never committed (COMMON point 5). RED AT a58a5fe6cd, both towns: 19 by 22 px over the town's name at each desk width; none at the
+phone (no ribbon stands there).
+THE CURE (`src/components/organic/dossierRail.css` alone, one declaration and its comment): while the rail is shut the column keeps
+`padding-left: 2.75rem` (44 px), clear of the ribbon's 36 px inside the sheet's edge. The ribbon's own place, size and figures (18 px
+outside the edge, 36 inside, 10 px down: E-57, E-65, pinned by `dossierRailLive`) do not move; no other line of the rail moves. The
+sheet's sha256 c24b075a96f8cfb0... to e17a30714c8cfe2a.... GREEN: 2 of 2.
+PLANTS, the sheet restored and its sha256 read equal: 1.5rem, GREEN (the panel's own inner room still keeps the letters clear; the
+ribbon then lies over the panel's edge alone): named, not a plant that reds; 0.5rem, RED both towns (11 by 22 px over the name at
+each desk width).
+THE PICTURES 17 AND 18 taken again on the NEW side (the OLD side kept): the ribbon at the sheet's edge, the name clear of it.
+THE SAMPLE PAGES THAT MOVE, LISTED AND NOT MINTED AGAIN (the chair's ruling): the 13 pages that inline the rail's sheet, each by that
+one rule and its comment: `look-frame-bar-gallery-city`, `-bar-gallery-thorp`, `-bar-gallery-titled-city`, `-bar-players-city`,
+`-bar-players-shut-city`, `-bar-players-thorp`, `-rail-edit-city`, `-rail-narrated-city`, `-rail-ribbon-city`, `-rail-ribbon-thorp`,
+`-rail-running-city`, `-rail-under-city`, `-rail-under-thorp` (`.html`, under `docs/samples/organic-craft/`). `organicSamples`'s
+drift guard reads them stale at this tip: RED BY NAME, FOR THE ONE SIGNING (one minting, `UPDATE_ORGANIC_SAMPLES=1`, moves those 13
+pages and nothing else). The ribbon's record does not move (the rail's sheet is not among its inputs).
+GATES (CONFIRMED, by name): `dossierRailLive`, `sectionListLive`, `dossierFrameSwitch`, `brandDerivatives`, `aiMediaProvenance`,
+`organicSamples`: 123 of 124, the one red the drift guard above.
+
 ## FOR THE ONE SIGNING (old beside new; each moved by the mount itself, none taken further)
 | File | Old | New | Why |
 |---|---|---|---|
@@ -137,8 +162,21 @@ and on the maker's page the rail holds the actions alone.
 | `tests/ui/dossierBarLive.test.jsx`, `WAY_BACK` | the words read from the band's button in the host's source | the words read from the part's own way back; still pinned to "‹ Library" by arm (2) | the band is retired; arms (3), (4), (5) read the words through it |
 | `tests/ui/dossierNarrativeNavGate.test.jsx`, its flag stub | every flag off: the paid verb in the header row | `narrativeLayerStrip` on, every other off: the paid verb in the action band; the assertion unchanged | the bar carries no paid verb; the face it pressed (not read-only, with a header) is mounted by no host |
 | `tests/lint/.prose-numerics-baseline.json`, the OutputContainer row | line 989 | line 961 | its line unchanged, moved up by the mount (signed by the seat, N-96 (a)) |
-No pin, floor, golden, census figure or stored picture else moves. The stored pictures of the sample pages do not move (the parts
-did not change a byte).
+THE NINE TESTS THE MOUNT MOVED, ONE BY ONE, each red on the mount before its re-aim and green after (the close run):
+| # | Test | Old | New |
+|---|---|---|---|
+| 1 | `dossierBarLive` › MOUNTED BY NOTHING | no file of the app imports the bar | MOUNTED BY THE PAGE ALONE: OutputContainer.jsx alone does (row 1 above) |
+| 2 | `dossierRailLive` › MOUNTED BY NOTHING | no file of the app imports the rail | MOUNTED BY THE PAGE ALONE (row 2 above) |
+| 3 | `dossierBarLive` › (2) THE AUDIENCE | read the band's gate in the host's source | reads the host's mount and the part's own gate (row 3 above) |
+| 4 | `dossierBarLive` › (3) each fixture town, every visitor's state | the owner's page compared with the way back's words read from the retired band (undefined after the mount) | the words read from the bar's own way back, pinned by (2) (row 4 above) |
+| 5 | `dossierBarLive` › (4) the corpus of sixty | the same read | the same re-aim (row 4) |
+| 6 | `dossierBarLive` › (5) every kind of the owner's face | the same read | the same re-aim (row 4) |
+| 7 | `dossierBarLive` › (5) EACH VERB ACTS | pressed the way back by those words | the same re-aim (row 4) |
+| 8 | `dossierNarrativeNavGate` › a failed narration does not navigate | the paid verb pressed in the header row, every flag off | pressed in the action band, `narrativeLayerStrip` on (row 5 above) |
+| 9 | `proseNumerics` › the baseline's identities | the OutputContainer row at line 989 | line 961 (row 6 above) |
+AND UNIT 4'S ONE: `organicSamples` › each committed fixture is byte-identical: the 13 sample pages that inline the rail's sheet, listed
+in UNIT 4, not minted again by the chair's ruling: ONE MINTING owed.
+No pin, floor, golden or census figure else moves.
 
 ## SIGNED BY THE SEAT (N-96)
 | File | Old | New | Cause |
@@ -158,9 +196,16 @@ did not change a byte).
 | Edit mode's paid actions | "Generate Narrative" or "Regenerate" with the cost, in the bar | the same words and cost, in the list |
 | On a phone | the panel at the foot of the page | one "Actions" at the right of a row over the tab |
 | The players' page and a shared page | the dark bar | the same dark bar in the new form, nothing of yours on it; on a wide screen an empty margin at the dossier's left |
-| Your rail shut | (none) | your ribbon at the dossier's left edge; A FAULT: it lies over the first letter of the town's name (the find of unit 3) |
+| Your rail shut | (none) | your ribbon at the dossier's left edge, the dossier's words kept clear of it (unit 3 found it over the name's first letter; unit 4 cured it) |
 NO WORD WAS WRITTEN BY THIS SEAT: every line the new parts print is the parts' own (built and listed by the frame's earlier seats) or
 read from the same place the old chrome read it.
+
+## FOR THE OWNER'S EYE (the chair's ruling of 05:18 UTC; not built)
+THE EMPTY MARGIN ON A VISITOR'S DESK PAGE: the list keeps a margin at the dossier's left (13rem on the desk) with or without a list,
+and no live tab prints the heads it reads, so on the players' page and a shared page the margin is empty on every tab
+(`pictures/05-village-players-1440.png`, `pictures/13-city-players-1440.png`, `pictures/07-village-shared-1440.png`, the right
+half of each). WHAT WOULD FILL IT: each tab's twin, at its own switch, prints the heads the list reads (THE NEXT SWITCHES below).
+The owner sees it before he gives a tab's switch.
 
 ## THE PLAIN SURFACE: lines of the live chrome the parts print, kept as the base holds them (for the joiner; N-110 points 5 and 8)
 | Line | Where the base holds it | Printed now by |
@@ -191,7 +236,7 @@ the rail reads the panel's `computeItems`. THE LANE IS MERGED ONLY ON THE CHAIR'
 
 ## NOT BUILT, BY NAME (the release bar; none is this seat's)
 The index tabs as a part; the search's slip; the foot; the rename primitive (`EditableInline.jsx`); the hero's own sticky top under
-the site's header (the rail pins itself); the cure of the ribbon's find (the rail's sheet); the overlay's words for a first
+the site's header (the rail pins itself); the overlay's words for a first
 narration with no progress words (the store's words run from the start; "Regenerating…" stands as the base holds it); the deletion
 of the three retired files. OPTIONAL FOLLOW-UP, named and not built: on a reader's page with no list the kept margin could fall away.
 
@@ -222,10 +267,12 @@ PUSHED WHOLE, EACH WITH ITS SHA:
 | Step 1 and unit 1, the base and the measure | b17fdc566f |
 | Unit 2, the mount, red first | 58b9ae07ea (the guard alone, red 4 of 6 at the base), 54caf6cd34 (the mount, green 6 of 6, three plants) |
 | Unit 3, the pictures | 51be850e7d (18 pairs, OLD-NEW.md, the find's picture) |
-| The close | this commit |
+| The close | a58a5fe6cd |
+| Unit 4, the shut ribbon covers no letter (the chair's ruling after the close) | fb88f62db9 (the case alone, red), and the cure with this STATE |
 WHAT A SUCCESSOR FINDS: on this lane a settlement's page mounts the bar and the rail on every face; nothing of the join's tree
 switches until the chair names this lane after the owner's word. Open for the chair: the ribbon's find (unit 3); the security
-reader of the players' face (condition (5)); its eye on the re-aims (FOR THE ONE SIGNING).
+reader of the players' face (condition (5)); its eye on the nine re-aims and the one minting owed (FOR THE ONE SIGNING). The ribbon's
+find is cured (unit 4).
 CLOSE LINE: `LOOK FRAME 8 BUILT` with this commit's sha.
 
 ## RESUME PLAN (written at the close; a successor, on this account or another, starts here alone)
@@ -235,13 +282,13 @@ CLOSE LINE: `LOOK FRAME 8 BUILT` with this commit's sha.
    your own (N-96 (d)): the base's 26 reds are listed in STEP 1. Run by name only what your unit touches; the switch's guard is
    `tests/ui/dossierFrameSwitch.test.jsx` (6 tests, about 40 s); the parts' guards `dossierBarLive` (about 180 s), `dossierRailLive`,
    `sectionListLive`.
-3. IF THE CHAIR RULES THE RIBBON'S CURE YOURS: one unit, red first in a browser case (a scratch config pointed at
-   `/opt/pw-browsers/chromium`, never committed, as COMMON point 5 says): on the maker's page with the rail shut, the ribbon's box
-   against every text box of the tab's first panel at 1200, 1440 and 1920 px; the cure in `src/components/organic/dossierRail.css`
-   alone; a plant (the old offset) red; the pictures 17 and 18 taken again old beside new. The harness that took the pictures is lost
-   with this container: it was a Vite config outside the repository that took the repository's own config, served a page mounting
+3. The ribbon's cure is BUILT (unit 4). Its browser case runs through a scratch config of your own: the repository's
+   `playwright.config.js` with the chromium project alone, `launchOptions.executablePath` `/opt/pw-browsers/chromium`, traces off,
+   the first web server alone (`npm run dev -- --mode e2e`); never committed, `playwright install` never run. The picture harness is
+   lost with this container: a Vite config outside the repository that took the repository's own config and served a page mounting
    `SettlementDossierHero` and `PublicDossierView` with the real store over `generateSettlementPipeline` births ('frame-village',
-   'frame-city'), the hosted client stood in by a stub whose `isConfigured` is true, the device's key `sf:dossier:rail` set to `shut`
-   for the shut pages; a successor rebuilds it in a few lines from this.
-4. Otherwise the lane waits for the chair's naming; nothing else is this seat's.
+   'frame-city'), the hosted client stood in by a stub whose `isConfigured` is true, the key `sf:dossier:rail` set to `shut` for the
+   shut pages; rebuilt in a few lines from this.
+4. The lane waits for the chair's naming; nothing else is this seat's. Owed at the one signing: one minting of the 13 sample
+   pages (UNIT 4).
 

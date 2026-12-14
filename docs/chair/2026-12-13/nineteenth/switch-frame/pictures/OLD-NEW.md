@@ -23,9 +23,9 @@ narrative" stands in the list of actions, as it stood in the panel.
 
 ## Your rail, shut
 `17-village-maker-shut-1440.png`, `18-city-maker-shut-1440.png`. "Hide" shuts the list to your ribbon at the dossier's left edge
-and the dossier takes the room; a press of the ribbon opens it again; the device remembers it. A FAULT SHOWS HERE, a find and not
-yet cured: the ribbon lies over the first letter of the town's name in the first panel (`find-ribbon-covers-the-name.png`; 19 by
-22 px, at 1200, 1440 and 1920 px wide). The chair has the figures.
+and the dossier takes the room; a press of the ribbon opens it again; the device remembers it. The dossier's words keep clear of the
+ribbon. A first taking showed the ribbon over the first letter of the town's name (`find-ribbon-covers-the-name.png`, kept as the
+record of the find); it was cured before these two were taken again.
 
 ## The players' page
 `05-village-players-1440.png`, `13-city-players-1440.png`, `06-village-players-390.png`, `14-city-players-390.png`. The players see
