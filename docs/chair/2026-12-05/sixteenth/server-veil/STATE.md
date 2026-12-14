@@ -3863,3 +3863,43 @@ read the chair's ruling of the batches; build each ruled cure red first with one
 chair; a cure that changes the chain is built only on the lane the chair names; the proofs whole run once at the end of the
 chain's batch. A label marked NOT MEASURED above has its particulars in no file: its case is found from its guarantee alone,
 by execution on a local chain, and sent by message only.
+
+# SERVER-VEIL 34 (seat of the twentieth chair; branch lane/server-veil-2026-12-06; HEAD at seating 5882d07dc8d7f17b973cd231f8459d771ccbb9cb, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name; opened 2026-12-14, its first measure at 18:22 UTC)
+Seated on `docs/chair/2026-12-14/twentieth/prompts/START-SERVER-VEIL-34.txt` (sha256 matched) by the twentieth chair. Its order
+(T-11 point 3 (d)): the measure's rest; the meeting with the players' gain's lane; THE CHAIN'S ONE CHANGE in a new file of this
+lane; the proofs whole once; the page's batch. Every particular goes to the chair by message only (COMMON point 7). CONFIRMED =
+executed here, on LOCAL PGlite chains in this container.
+
+## STEP 1, THE BASE (written 2026-12-14 18:40 UTC; CONFIRMED)
+`npm ci` exit 0; history deepened. The base figures are SERVER-VEIL 33's (COMMON point 16 (d)). The arms of every cure of the
+lane, by name, 26 files under `tests/security` (the eight served-veil proof files, `capturedHiddenPowerIds`, `hiddenPowerAnyCase`
+and its tab's arm, `servedReadCost`, `servedVeilHelperGrants`, the four `veil*` files, `publicPayloadVeilTotality`,
+`renameKeepsTheVeil`, `caseFoldEngineDifferences`, `tieTextNamesNoWithheldTitle`, `oldRosterShapeOnPlayersPage`,
+`readerRecordCarriesNoPowersWants`, `powerDmKindNeverServed`, `allegianceVeil`, `voicesVeil`, `mapShareSnapshotWithholds`):
+26 of 26 files, 312 of 312 cases, exit 0 (18:25 to 18:38 UTC). Sent to the chair by message.
+
+## ROW (2): THE MEASURE'S REST, BY MESSAGE ALONE (written 2026-12-14 18:40 UTC; CONFIRMED where a case ran)
+Each case found from its guarantee alone and run by name on the local chain in a scratch test, git-excluded and deleted before
+this push; nothing of a case is in any file. THE TABLE WAS SENT TO THE CHAIR BY MESSAGE. Each label, one word:
+| label | word |
+| --- | --- |
+| THE KEY'S REACH (T-11 point 4 (d)) | HOLDS |
+| S5's second named line (two records share a served id) | HOLDS |
+| LATER ROW (d): B1 (iii), owner-side | HOLDS |
+| ROW K's named line | NOT FOUND (no guarantee of it stands in any file) |
+| C17's default rows, part C | NOT FOUND (as above) |
+| D6's open part | NOT FOUND (as above) |
+| THE FROZEN COPY's further limit | NOT FOUND (as above) |
+| N-84 point 1 (e), its two lines | NOT FOUND (no road found that reaches either) |
+| HELD WITH THE COPY'S WRITER | NOT FOUND (as above) |
+| SERVER-VEIL 29's two lines and SERVER-VEIL 30's one line | NOT FOUND (as above) |
+A label marked NOT FOUND is reopened only if the chair's tables carry its particulars by message.
+
+## SERVER-VEIL 34: RESUME PLAN (written 2026-12-14 18:40 UTC)
+A successor on another account starts here alone, in the start file's order: (2) is SENT and asks the chair's word on THE KEY'S
+REACH, whose cure no batch of T-6 point 4 holds; read the chair's ruling on the record (COMMON point 12) before (3). Then (3) THE
+MEETING: merge `lane/players-gain-build-2026-12-14` at the newest sha the chair's record names for it, by git's own merge, and run
+every file under `tests/security` by name on the merged tree; (4) THE CHAIN'S ONE CHANGE in ONE NEW MIGRATION numbered after the
+merged tree's last, in T-6 point 4 (a)'s order, a cure that would serve anything the chain withholds today sent to the chair as
+a plan first (S5's second named line among them); (5) the proofs whole once; (6) the page's batch: THE COPY'S KEY, LATER ROW (c),
+THE POWERS' WANTS, LATER ROW (d).
