@@ -541,3 +541,108 @@ seam, batch 3, batch 4a. The scratch base worktree lived outside the repository 
    linked, to class reds case for case (run the named files with `--reporter=json --outputFile=<file>` and diff the
    failed case names); a probe test written under `tests/` and deleted after its run, that births the 66 towns (seeds
    `np2-<culture>-<size>-0`) and writes old beside new of a surface to a scratch file, for FOR-THE-OWNER.md.
+
+# NAMES PAIR 4
+
+A builder seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe), the successor of NAMES PAIR 3 by
+pointer. Start file: `docs/chair/2026-12-14/twentieth/prompts/START-NAMES-PAIR-4.txt` on the record at `890807cc9126`
+(sha256 `51ad2503...3472646`, matched at seating). Seated 17:05 UTC on 2026-12-14 at `4efd997de9f2` (checked letter for
+letter). This seat's session: session_01ACmDYWgN68n3KkKR2M4Tyv.
+
+## THE UNITS
+
+| unit | what | sha |
+|---|---|---|
+| base | the three gates and the named guards at `4efd997de9f2` (below) | no commit |
+| batch 4b | THE REST OF LISTS AND TABLES BUT THE TIE ROWS: the session page's people (PAIR), the chronicle's people (OWN), the successor's prompt (OWN in its sentence, PAIR in its list); all the maker's alone | (this commit) |
+
+## THE BASE (at `4efd997de9f2`)
+
+- The three gates: the type ratchet 167 (ceiling 167); the strict domain gate 1113 (ceiling 1113); the linter 0 errors, 40
+  warnings. All exit 0. They equal NAMES PAIR 3's.
+- By name: the edge guard, `officePairWithheld`, `doorFormsWithheld`, `officeFace`, `officeFaceLists`, `officeFaceOwn`,
+  `officeFacePowerLine`, `officeFaceSeatRow`: 8 files, 34 of 34 green.
+
+## BATCH 4b: THE REST OF LISTS AND TABLES (the tie rows wait, start file point 4)
+
+- MEASURED FIRST, the session page (`session/SessionMode.jsx`, "The people at the table's elbow": the eight first by power
+  NOT on tonight's sheet): over the 66 born towns (seeds `np2-<culture>-<size>-0`), 18 leaders whose office pairs, ONE
+  reaches it (the Latin metropolis's Albina Plancus, the keeper of an empty seat). So it is wired, THE PAIR (a person's
+  card).
+- `src/domain/people/officeFace.js`: `copiedRoleInFace(people, who, role, settlement, face)` (new), `copiedRoleAsHeld`
+  with the face named, the person found as there (by id, else by name). `data/copiedRoleAsHeld.js` is NOT changed (start
+  file point 4).
+- The callers: `SessionMode.jsx:446` THE PAIR; `ChroniclePanel.jsx:248` ("Name (office)" in the chronicle's full entry)
+  THE OWN TITLE (the name stands beside the office, and a pair there would print a bracket inside a bracket; decided and
+  named, below); `settlement/SuccessorPrompt.jsx:145` ("<name> - <office> is gone.") THE OWN TITLE, `:167` (the
+  suggested successors' list) THE PAIR. Each file's import at its end becomes the import of the office's door. No cited
+  line moves.
+- RED FIRST: `tests/domain/people/officeFaceMakersLists.test.jsx` (new), 2 cases rendering the three surfaces over the 66
+  born towns (the prompt staged with the leader gone and the leader among the suggested): red 2 of 2 on the base (55
+  misses: the session page printed "First Councillor" where the card prints "Magistrate (Duumvir)"; the chronicle "(Mayor)"
+  where "(Burgomaster)"), green 2 of 2 on the cure. ONE PLANT A SITE, each red 2 of 2, each taken out, sha256 equal:
+  `SessionMode.jsx` (PAIR made PLAIN) `a9f3074d348fb8de`, `ChroniclePanel.jsx` (OWN made PAIR) `4baee79872019ddd`,
+  `SuccessorPrompt.jsx` (its sentence OWN made PAIR; its list PAIR made PLAIN) `c96876efbc905291` (first 16 hex).
+- WHICH SURFACES REACH A READER'S PAGE, MEASURED: none of the three. Each is mounted only in `SettlementDetail.jsx`, the
+  owner's own settlement page (the session page by a lazy import there). THE GUARANTEE'S HEAD lists them THE MAKER'S
+  ALONE; no case of it.
+- LINES OF THE ACCOUNT, MEASURED (they keep today's word):
+  - `new/neighbourComponents.jsx:87` (the local person's office on a neighbour's card): NO FILE OF THE REPOSITORY WRITES
+    `primaryNPCRole` (no generator, no AI prompt, no test); its one reader is this card. No born town and no written town
+    reaches it: wiring it would guard a thing supposed (N-77).
+  - `new/tabs/UnaffiliatesSection.jsx:67` (the people without a place): the row prints a FORMER office ("former Mayor");
+    the door faces only the office a card holds now (`officeFace.js :: officeWordsOf`), so a face there prints today's
+    word in every case the row can carry.
+- THE EDGE GUARD by name on the cure: green, no edge added.
+- NOTHING BORN MOVES: only print sites changed; no generator, no stored field.
+- NAMED FILES: the 49 test files that name the three components or import the office's doors, and the edge guard: on the
+  cure 608 passed, 15 red cases; the same 49 on a base worktree at `4efd997de9f2`: the same 15 red, case for case
+  (`phoneChromeFloor.census` 2, `seatWordsOnce` 1 (N7), `proseNumerics` 3, `writerReach.walker` 9). The base's own;
+  nothing new.
+- WORDS A VISITOR READS, old beside new: `FOR-THE-OWNER.md` point 6 (all on the maker's own pages).
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| the chronicle's face (`ChroniclePanel.jsx:248`) | the plan: decide by the start file's faces | THE OWN TITLE | "Name (office)": the office stands beside a name ("with a name, anywhere"), and THE PAIR there would print "Name (Mayor (Burgomaster))" |
+| `new/neighbourComponents.jsx:87` | the plan: THE PAIR | today's word, a line of the account | measured: no writer of `primaryNPCRole` in the repository; the cheaper of two honest readings (N-96 point 1 (b)), the release bar |
+| `new/tabs/UnaffiliatesSection.jsx:67` | the plan: THE PAIR | today's word, a line of the account | the row prints a former office; the door faces only an office held now |
+| reading `data/copiedRoleAsHeld.js` | start file point 4: "you do not open" it | read once, unchanged, to give `copiedRoleInFace` its same finding of the person | "open" read as "change": the file is not changed and `copiedRoleInFace` lives in the office's door |
+
+## LISTED FOR THE JOIN'S ONE SIGNING
+
+- Nothing: no golden row, no stored picture, no pin re-taken.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING
+
+T-1, T-4 (point 10 briefs me) and T-5 (point 1 seats me), read at 17:26 UTC on the record at `6fc65b58c868`: nothing
+else rules this seat.
+
+## RESUME PLAN (current at every push; a successor on another account starts here alone)
+
+1. Deepen; `git fetch origin lane/names-pair-2026-12-14`, stand on its tip; `npm ci`. Read COMMON-TWENTIETH and
+   START-NAMES-PAIR-4 on the record (`lane/chair-2026-11-08`), and by pointer START-NAMES-PAIR-3, -2, -1; this STATE whole
+   (all four sections); every chair entry newer than T-5 that names this seat or lane. Run by name: the edge guard,
+   `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`,
+   `tests/domain/people/officeFace*.test.*` (all green at this tip). The base figures above are this tree's (N-96 (d)).
+2. BATCH 4b: BUILT AND PUSHED (this section). The lists and tables are whole BUT THE TIE ROWS.
+3. THE TIE ROWS WAIT (start file point 4): `tabs/RelationshipsTab.jsx:162,165,196,199` and `data/copiedRoleAsHeld.js` are
+   NOT OPENED until the chair says, by message or on the record, that the join holds the veil's and the players' gain's
+   lanes and names the tip to take them from. Then: merge that tip as the chair rules; face the four tie rows at the
+   caller with `officeFace.js :: copiedRoleInFace(people, who, role, town, OFFICE_FACES.PAIR)` (a row in a list; the
+   partner's people for the partner's side); the tab is a reader's page, so THE GUARANTEE GROWS in the same commit, red
+   first, over a tie the page serves by default (T-4 point 2 (b)).
+4. NEXT, a batch a commit, pushed after each: (5) THE EXPORTS: `summary/tonightSheet.js:551-553`,
+   `utils/generateWorldBook.js:139`, `utils/generateCampaignPDF.js:461,464,651` (an entry of a person PAIR, a sentence
+   OWN; `:461,464` are the tie rows' twins in the campaign book: `copiedRoleInFace`); MEASURE which of them a reader's
+   file reaches (the players' world book) and grow the guarantee for those. (6) SPEECH AND SENTENCES, OWN:
+   `voices/voicePlan.js:154`, `dossier/plotHooks.js:530`, `entities/npcs.js:340`, `events/registry.js:304`. (7) THE AI'S
+   INPUTS: `aiGrounding.js`, `ai/personaSlicer.js`, `npc/npcBank.js`, `dossierSearch.js`, `display/warResolve.js`,
+   `summary/settlementQuickGuide.js`, `summary/tonightAtTheTable.js`, `traditions/traditionDescription.js`: a face each
+   by what it prints, PLAIN where it cannot be told. FOR EACH FILE FIRST: is it in the engine's core closure (the edge
+   guard by name after the import); a core file keeps today's word unless an option is handed in from outside; a
+   generator never. Then units 5, 6, 7, 9, 10 as START-NAMES-PAIR-1 words them.
+5. Scratch to rebuild (never committed): a base worktree OUTSIDE the repository at the previous tip, `node_modules`
+   linked; run the named files there and on the cure with `--reporter=json --outputFile=<file>` and diff the failed case
+   names; a probe test under `tests/`, deleted after its run, birthing the 66 towns (seeds `np2-<culture>-<size>-0`).

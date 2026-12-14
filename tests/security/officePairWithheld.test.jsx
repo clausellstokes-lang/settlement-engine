@@ -20,6 +20,9 @@
  *   batch 4a (NAMES PAIR 3): THE MAKER'S ALONE, not read here: the rename list (`SettlementDetailEditNames.jsx`, on the
  *            owner's own settlement page) and the gallery's members list (`GalleryMemberVisibility.jsx`, in the owner's
  *            share settings).
+ *   batch 4b (NAMES PAIR 4): THE MAKER'S ALONE, not read here: the session page's people (`SessionMode.jsx`), the
+ *            chronicle's full entry (`ChroniclePanel.jsx`) and the successor's prompt (`SuccessorPrompt.jsx`), each mounted
+ *            only in the owner's own settlement page (`SettlementDetail.jsx`).
  */
 import { afterEach, beforeAll, describe, expect, test } from 'vitest';
 import { cleanup, fireEvent, render } from '@testing-library/react';

@@ -1,6 +1,6 @@
 # For the owner: the office's two words, as they print
 
-Written by NAMES PAIR 2 and NAMES PAIR 3, kept current at every push. Plain words; old beside new. Yours to strike.
+Written by NAMES PAIR 2, NAMES PAIR 3 and NAMES PAIR 4, kept current at every push. Plain words; old beside new. Yours to strike.
 
 ## What you ruled, as built
 
@@ -36,8 +36,23 @@ Written by NAMES PAIR 2 and NAMES PAIR 3, kept current at every push. Plain word
 5. LISTS OF PEOPLE ON YOUR OWN PAGES. The list of people you can rename, and the list of members in the gallery's share
    settings, now print the office as a card does: "Mayor (Burgomaster)" beside Luitgard Neumann (was "Mayor").
 
-Not yet built (each prints today's word until its turn): the other lists and tables of people, the sheet for tonight, the
-world book, the campaign book, the quotes and rumors.
+6. THREE MORE OF YOUR OWN PAGES (NAMES PAIR 4).
+   - The session screen's people (the cards under "The people at the table's elbow") print the office as a card does:
+     "Magistrate (Duumvir)" under Albina Plancus in the born Latin-inspired metropolis (was "First Councillor"). Of the
+     born leaders whose office has two words, only she reaches that list in the sample: the others are on tonight's sheet
+     above it.
+   - The chronicle's full entry lists its people as "Name (office)". The name stands beside the office, so the culture's
+     own title, and no bracket inside a bracket: "Luitgard Neumann (Burgomaster)" (was "Luitgard Neumann (Mayor)").
+   - When a leader is gone, the prompt's sentence names them with the culture's own title: "Luitgard Neumann -
+     Burgomaster is gone." (was "... - Mayor is gone."). Its list of suggested successors prints the office as a list
+     does: "Mayor (Burgomaster)" (was "Mayor").
+
+Not yet built (each prints today's word until its turn): the tie rows of the relationships page (they wait on two other
+lanes that change that page this day), the sheet for tonight, the world book, the campaign book, the quotes and rumors.
+
+Kept as today, measured (NAMES PAIR 4): the office beside a local person on a neighbour's card (no part of the app writes
+that row today, so no town reaches it); the people without a place (each row says a FORMER office, "former Mayor", and the
+culture's title is given only to an office a person holds now).
 
 Kept as today, by the app's own build rule (these files load with the town's maker and cannot reach the culture's table
 without slowing the first screen): the person's "known locally as" line (no page prints it), and the seat's words in the

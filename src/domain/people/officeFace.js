@@ -56,6 +56,18 @@ export function officeInFace(card, settlement, face, role) {
 }
 
 /**
+ * A COPY OF A PERSON'S ROLE IN ITS FACE (NAMES PAIR 4): `copiedRoleAsHeld.js :: copiedRoleAsHeld` with the face named. The
+ * person it copies is found as there (by `id`, else by `name`, among `people`); a copy whose person is not found prints as
+ * stored. @param {unknown} people @param {{ id?: unknown, name?: unknown }} who @param {unknown} role
+ * @param {unknown} settlement @param {'pair' | 'own' | 'plain'} face @returns {any}
+ */
+export function copiedRoleInFace(people, who, role, settlement, face) {
+  const list = Array.isArray(people) ? people : [];
+  const card = (who.id != null && who.id !== '' && list.find((n) => n && n.id === who.id)) || (who.name ? list.find((n) => n && n.name === who.name) : null);
+  return officeInFace(card, settlement, face, role);
+}
+
+/**
  * THE CARD'S SEAT OFFICE IN ITS FACE (NAMES PAIR 2, the callers): the card's own seat office (`cardPowers.js ::
  * cardOfficeOf`) in the face the caller names, or as `officeAsHeld` prints it where the card holds none. The keeper of an
  * empty seat holds it in the caretaker's form (`cardPowers.js :: caretakerFormOf`) of the office in its face: "Acting Mayor

@@ -142,7 +142,7 @@ export default function SuccessorPrompt() {
           }}>
             <strong>{pending.outgoingNpcName}</strong>
             {pending.outgoingRole && (
-              <> - {copiedRoleAsHeld(settlement?.npcs, { id: pending.outgoingNpcId, name: pending.outgoingNpcName }, pending.outgoingRole)}</>
+              <> - {copiedRoleInFace(settlement?.npcs, { id: pending.outgoingNpcId, name: pending.outgoingNpcName }, pending.outgoingRole, settlement, OFFICE_FACES.OWN)}</>
             )}{' '}
             is gone. <strong>{institutionName}</strong> has lost its leader.
             Who steps into the role?
@@ -164,7 +164,7 @@ export default function SuccessorPrompt() {
                         {npc.name}
                       </div>
                       <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SECOND, fontFamily: sans, marginTop: 2 }}>
-                        {officeAsHeld(npc) || 'Notable figure'}
+                        {officeInFace(npc, settlement, OFFICE_FACES.PAIR) || 'Notable figure'}
                         {npc.importance ? ` · ${npc.importance}` : ''}
                       </div>
                     </div>
@@ -255,4 +255,4 @@ const footerStyle = {
   borderTop: `1px solid ${BORDER}`,
   display: 'flex', justifyContent: 'center',
 };
-import { officeAsHeld } from '../../data/officeHolderForms.js'; import { copiedRoleAsHeld } from '../../data/copiedRoleAsHeld.js'; // CULTURE-TRUE 127 (127-34): the one print door (prints only: the staged roles stay the stored word); at the end of the file
+import { copiedRoleInFace, OFFICE_FACES, officeInFace } from '../../domain/people/officeFace.js'; // NAMES PAIR 4 over CULTURE-TRUE 127 (127-34): the office's door in its face (the one gone, with a name: the own title; the list: the pair); prints only: the staged roles stay the stored word; at the end of the file
