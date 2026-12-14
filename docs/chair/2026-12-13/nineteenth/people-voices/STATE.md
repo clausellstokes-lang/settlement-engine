@@ -36,6 +36,7 @@ port, isolated, crossroads. A card is a LAWFUL person card (`cardsOf.js :: isLaw
 | village | 234 | 73 | 139 | 35 | 223 | 234 | 174 | 74 | 205 | 234 | 49 | 232 | 99 | 0 |
 | town | 690 | 247 | 573 | 79 | 613 | 690 | 630 | 261 | 670 | 690 | 103 | 684 | 393 | 0 |
 | city | 1588 | 478 | 1363 | 144 | 1445 | 1588 | 1528 | 657 | 1520 | 1588 | 678 | 1571 | 868 | 0 |
+| metropolis (added 00:55 UTC) | 2308 | 787 | 2059 | 204 | 2032 | 2308 | 2248 | 882 | 2266 | 2308 | 519 | 2275 | 835 | 0 |
 
 Every card has at least one ground beyond the self and the economy. A thorp's few speakers are all of the seat's inner
 circle, so none speaks of the ruler there.
@@ -104,23 +105,28 @@ fixed at birth (age, tier, route, each person's age band, name and powers); the 
 the family's name, so the same person always has the same roots and kin agree; no birth moves and nothing is stored. Way
 (B) would move every birth and store a new shape: not needed, not built.
 
-THE MIX (share of lawful cards, per cent):
+THE MIX (share of lawful cards, per cent; re-run at 00:55 UTC on 2026-12-14 after the chair's bound, the metropolis
+added, 180 births):
 
-| | cards | old family | born here | came as a child | came with the founding | came grown | none told (past is a secret) |
-|---|---|---|---|---|---|---|---|
-| thorp | 32 | 53 | 22 | 0 | 19 | 6 | 0 |
-| hamlet | 82 | 18 | 41 | 0 | 20 | 21 | 0 |
-| village | 234 | 32 | 32 | 1 | 8 | 26 | 1 |
-| town | 690 | 29 | 30 | 3 | 3 | 34 | 1 |
-| city | 1588 | 28 | 25 | 6 | 0 | 41 | 1 |
-| road | 511 | 28 | 25 | 5 | 3 | 38 | 1 |
-| river | 476 | 21 | 27 | 4 | 1 | 46 | 0 |
-| port | 517 | 24 | 27 | 4 | 1 | 43 | 1 |
-| isolated | 521 | 50 | 39 | 1 | 4 | 4 | 2 |
-| crossroads | 601 | 21 | 20 | 6 | 1 | 50 | 1 |
-| town under 50 years | 61 | 0 | 25 | 0 | 56 | 20 | 0 |
-| 50 to 149 years | 692 | 27 | 31 | 3 | 4 | 36 | 0 |
-| 150 years and over | 1873 | 30 | 26 | 5 | 0 | 38 | 1 |
+| | cards | old family | born here | came as a child | came young | came with the founding | came grown | none told (past is a secret) |
+|---|---|---|---|---|---|---|---|---|
+| thorp | 32 | 53 | 22 | 0 | 0 | 19 | 6 | 0 |
+| hamlet | 82 | 18 | 41 | 0 | 0 | 20 | 21 | 0 |
+| village | 234 | 32 | 32 | 0 | 0 | 8 | 26 | 1 |
+| town | 690 | 29 | 30 | 1 | 1 | 3 | 34 | 1 |
+| city | 1588 | 28 | 25 | 3 | 3 | 0 | 41 | 1 |
+| metropolis | 2308 | 25 | 22 | 3 | 3 | 0 | 45 | 1 |
+| road | 978 | 25 | 23 | 3 | 2 | 2 | 44 | 1 |
+| river | 969 | 21 | 22 | 3 | 2 | 1 | 50 | 1 |
+| port | 981 | 19 | 22 | 3 | 3 | 1 | 52 | 1 |
+| isolated | 934 | 52 | 39 | 0 | 0 | 2 | 4 | 2 |
+| crossroads | 1072 | 20 | 19 | 5 | 4 | 1 | 51 | 1 |
+| town under 50 years | 61 | 0 | 25 | 0 | 0 | 56 | 20 | 0 |
+| 50 to 149 years | 692 | 27 | 31 | 1 | 1 | 4 | 36 | 0 |
+| 150 years and over | 4181 | 28 | 24 | 3 | 3 | 0 | 42 | 1 |
+
+Against the first table (23:51 UTC): no tier's row moves by more than three points; "came as a child" splits into a
+child and "came young" (the chair's bound). The route and age rows now hold the metropolis's births too.
 
 The tuning (the owner's to sign, `roots.js :: ROOTS_TUNING`): families that came, by tier, thorp 10, hamlet 15, village
 25, town 40, city 55, metropolis 65 per cent; by route, isolated times 0.1, crossroads and port 1.25, river 1.1; of those
@@ -162,6 +168,7 @@ SIX SAMPLE CARDS:
 | village | 30 | 27 | 234 | 99 |
 | town | 30 | 28 | 690 | 393 |
 | city | 30 | 27 | 1588 | 868 |
+| metropolis | 30 | 27 | 2308 | 835 |
 
 Event kinds spoken aloud: economic, demographic, religious, political, disaster, exile_return. NO SUBJECT:
 occupation_infiltration (a hidden hand), magical (left to the arcane tension's own lines).
@@ -249,8 +256,10 @@ Every line of the 235, with its four versions, is in `P1-person-lines.tsv`: the 
 ## FOR THE OWNER'S SIGNING
 
 - `roots.js :: ROOTS_TUNING`, new tuning values (the mix above): SIGNED BY THE CHAIR in N-100 point 4 (b), his to strike.
-- THE CHAIR'S BOUND, BUILT: "as a child" only of one who came at twelve or under (`roots.js :: CHILD_AT_MOST`); one who
-  came at thirteen to fifteen is "came young" ("Came here young, six years ago." / "Came here in their youth, ...") and
+- THE CHAIR'S BOUND, BUILT: "as a child" only of one who came at twelve or under (`roots.js :: CHILD_AT_MOST`), READ BY
+  THE BAND'S UPPER END (`ageUpperOf`: early 3, mid 6, late 9 above the decade), as the chair's message of 00:04 UTC
+  orders; "came grown" stays read by the band's lower year. THE SEAT'S CHOICE OF THE TWO HONEST LINES: one who came older
+  than twelve and not yet grown is "came young" ("Came here young, six years ago." / "Came here in their youth, ...") and
   speaks no roots quote (every line of the child's pool says so). Red first: the case red on the old code at
   `pv-town-1`, Slavica Saveliev, who came at fourteen.
 - NEW VISIBLE LINES on the owner's page alone: the roots line of a person's card (wordings in `roots.js ::
@@ -259,8 +268,10 @@ Every line of the 235, with its four versions, is in `P1-person-lines.tsv`: the 
 ## NAMED, NOT BUILT (the release bar)
 
 - The printed dossier's roots line (N-96 point 2 (f)): it needs a second carrier to the render worker.
-- The base's red `voicePlan.test.js` (dp-metropolis-10's liar, `LIE.front.other.1`): the chair classes it by cause
-  (N-100 point 4 (b)); not touched here, made no worse.
+- THE BASE'S RED, CLASSED BY CAUSE: `voicePlan.test.js`, dp-metropolis-10's liar (`LIE.front.other.1`) IS THE HELD KIND,
+  A PIN OF A BORN TOWN: the case pins the town's liar on the Academy of magic by an office tie; on the joined tree the born
+  town holds no Academy of magic and its one tie-holder holds a front through the theaters. HELD FOR THE JOIN'S ONE
+  SIGNING; not of the voices' rule; not touched here.
 - The town's talk's "first where a stress touches the speaker's own house or trade": built as the town's first stress
   of a family; the house-matching order is a follow-up.
 - `people/goals` want families read the short want only; the long want is not read.
@@ -270,7 +281,10 @@ Every line of the 235, with its four versions, is in `P1-person-lines.tsv`: the 
 - 23:45 UTC `9d1c9ad0` merge 9's lanes, pushed alone.
 - 23:53 UTC `e2bdda29` unit 1; 23:58 UTC `e4616ec1` roots.js strict-clean (the first push's hook refused six strict errors).
 - 00:34 UTC `e317abce` units 2 and 3, roots and memory lines.
-- 00:42 UTC the chair's child bound, the lines of the other ten grounds, this STATE whole.
+- 00:42 UTC `28e166c2` the chair's child bound, the lines of the other ten grounds, this STATE whole.
+- 00:55 UTC the chair's message of 00:04 UTC (reached the seat at 00:47): the band's upper end for "a child" (red first:
+  the case red on the lower reading at `pv-city-4`, one who came at fourteen by the upper end; restored, sha equal), the
+  metropolis's row, the red classed by cause.
 
 ## RESUME PLAN
 

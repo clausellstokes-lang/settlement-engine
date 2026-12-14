@@ -9,7 +9,7 @@
  * isolated place has nearly none who came; nothing is written to the record.
  */
 import { beforeAll, describe, expect, it } from 'vitest';
-import { CHILD_AT_MOST, GROWN_AT, OLD_FAMILY_MIN_YEARS, ageLowerOf, rootsLineOf, rootsOf, secretIsPast, yearsAgoWords } from '../../../src/domain/voices/roots.js';
+import { CHILD_AT_MOST, GROWN_AT, OLD_FAMILY_MIN_YEARS, ageLowerOf, ageUpperOf, rootsLineOf, rootsOf, secretIsPast, yearsAgoWords } from '../../../src/domain/voices/roots.js';
 
 const TOWNS = Object.freeze([
   ['pv-thorp-1', 'thorp', 'road'], ['pv-hamlet-2', 'hamlet', 'port'], ['pv-village-3', 'village', 'isolated'],
@@ -32,6 +32,7 @@ describe('a person\'s roots (way A: view time, keyed on the town)', () => {
   it('the age band reads its lower year', () => {
     expect([ageLowerOf('early twenties'), ageLowerOf('mid-thirties'), ageLowerOf('late fifties'), ageLowerOf('seventies'), ageLowerOf('old')])
       .toEqual([20, 34, 57, 70, null]);
+    expect([ageUpperOf('early twenties'), ageUpperOf('mid-thirties'), ageUpperOf('late fifties'), ageUpperOf('seventies')]).toEqual([23, 36, 59, 79]);
     expect([yearsAgoWords(1), yearsAgoWords(11), yearsAgoWords(42), yearsAgoWords(120)]).toEqual(['a year ago', 'eleven years ago', 'forty-two years ago', '120 years ago']);
   });
 
@@ -63,8 +64,10 @@ describe('a person\'s roots (way A: view time, keyed on the town)', () => {
         if (r.kind === 'came-grown') expect(lower - /** @type {number} */ (r.years), `${seed} ${n.name}`).toBeGreaterThanOrEqual(GROWN_AT);
         if (r.kind === 'came-child') expect(lower - /** @type {number} */ (r.years), `${seed} ${n.name}`).toBeGreaterThanOrEqual(0);
         // the chair's bound (N-100 point 4 (b)): "as a child" only of one who came at twelve or under
-        if (r.kind === 'came-child') expect(lower - /** @type {number} */ (r.years), `${seed} ${n.name}`).toBeLessThanOrEqual(CHILD_AT_MOST);
-        if (r.kind === 'came-young') expect(lower - /** @type {number} */ (r.years), `${seed} ${n.name}`).toBeGreaterThan(CHILD_AT_MOST);
+        // where only a band is stored, its UPPER end is read for "a child"
+        const upper = /** @type {number} */ (ageUpperOf(n.physical?.age));
+        if (r.kind === 'came-child') expect(upper - /** @type {number} */ (r.years), `${seed} ${n.name}`).toBeLessThanOrEqual(CHILD_AT_MOST);
+        if (r.kind === 'came-young') expect(upper - /** @type {number} */ (r.years), `${seed} ${n.name}`).toBeGreaterThan(CHILD_AT_MOST);
         const f = family(n.name);
         if (f && r.kind !== 'withheld') {
           // one family's story: came (grown, as a child or born after) with ONE years, or stayed (old or born here, founders)

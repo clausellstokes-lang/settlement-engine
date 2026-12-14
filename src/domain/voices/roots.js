@@ -78,6 +78,18 @@ export function ageLowerOf(band) {
 }
 
 /**
+ * The UPPER YEAR of a stored age band ("early twenties" 23, "mid-thirties" 36, "late fifties" 59, "seventies" 79), or null:
+ * the chair's reading for "as a child" (N-100 point 4 (b): where only a band is stored, its upper end).
+ * @param {unknown} band @returns {number | null}
+ */
+export function ageUpperOf(band) {
+  const m = /^(?:(early|mid|late)[\s-]+)?(twenties|thirties|forties|fifties|sixties|seventies|eighties)$/.exec(str(band).toLowerCase());
+  if (!m) return null;
+  const d = DECADE[/** @type {keyof typeof DECADE} */ (m[2])];
+  return d + (m[1] === 'early' ? 3 : m[1] === 'mid' ? 6 : 9);
+}
+
+/**
  * WHETHER A STORED SECRET IS THE PERSON'S PAST: a secret that speaks of a former life, a name or a flight. PLAUSIBLE,
  * read by words of the secret's own text (the record stores no kind of secret).
  */
@@ -134,14 +146,14 @@ function composeRoots(s) {
   const kinds = new Map(((Array.isArray(s.powerStructure?.factions) ? s.powerStructure.factions : [])).map((/** @type {any} */ f) => [str(f?.faction) || str(f?.name), str(f?.category).toLowerCase()]));
   const order = powerOrderOf(s);
   const npcs = (Array.isArray(s.npcs) ? s.npcs : []).filter((/** @type {any} */ n) => n && typeof n === 'object' && str(n.id));
-  /** @type {Map<string, Array<{ npc: Record<string, any>, lower: number }>>} */ const families = new Map();
+  /** @type {Map<string, Array<{ npc: Record<string, any>, lower: number, upper: number }>>} */ const families = new Map();
   for (const npc of npcs) {
     const lower = ageLowerOf(npc.physical?.age);
     if (lower === null) continue;
     if (secretIsPast(npc)) { out.set(str(npc.id), { kind: 'withheld', years: null, why: null, how: null }); continue; }
     const fam = familyNameOf(str(npc.name)) || `#${str(npc.id)}`;
     if (!families.has(fam)) families.set(fam, []);
-    /** @type {Array<{ npc: Record<string, any>, lower: number }>} */ (families.get(fam)).push({ npc, lower });
+    /** @type {Array<{ npc: Record<string, any>, lower: number, upper: number }>} */ (families.get(fam)).push({ npc, lower, upper: /** @type {number} */ (ageUpperOf(npc.physical?.age)) });
   }
   for (const [fam, members] of families) {
     const eldest = Math.max(...members.map((m) => m.lower));
@@ -159,10 +171,11 @@ function composeRoots(s) {
       let u = drawOf(`${fk}::why`) * total;
       let why = weights[weights.length - 1][0];
       for (const [w, p] of weights) { if (u < p) { why = w; break; } u -= p; }
-      for (const { npc, lower } of members) {
+      for (const { npc, lower, upper } of members) {
         const at = lower - years;
+        // grown by the band's LOWER year (never more years than the person has been grown); a child by its UPPER year
         out.set(str(npc.id), at >= GROWN_AT ? { kind: 'came-grown', years, why, how }
-          : at > CHILD_AT_MOST ? { kind: 'came-young', years, why: null, how: null }
+          : at >= 0 && upper - years > CHILD_AT_MOST ? { kind: 'came-young', years, why: null, how: null }
             : at >= 0 ? { kind: 'came-child', years, why: null, how: null } : { kind: 'born-here', years: null, why: null, how: null });
       }
       continue;
