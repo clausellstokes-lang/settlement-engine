@@ -45,7 +45,7 @@ import { reconcileSettlementChange } from '../domain/settlementReconciliation.js
 import { anonAtCap, incrementAnonFull, incrementAnonReroll } from '../lib/anonGenCounter.js';
 import { REFUSAL_REASONS, refusalOf } from '../lib/refusalReasons.js';
 import { engineRefusalOf, engineSessionSuperseded } from '../lib/engineRefusal.js';
-import { GENERATION_INTENT_SAMPLE_FORK, intentOf } from '../lib/generationIntent.js';
+import { GENERATION_INTENT_SAMPLE_FORK, forkPrioritiesRolled, intentOf } from '../lib/generationIntent.js';
 import { isChunkLoadError } from '../lib/staleDeploy.js';
 import { DEFAULT_CONFIG } from './configSlice.js';
 import { anonDraftExpired } from './persistMerge.js';
@@ -532,7 +532,13 @@ export async function generateSettlementAction(set, get, seedOverride, options) 
     // randomSliderMode true). Scoped by the same fail-closed `isSampleFork` as the
     // allowance exemption and the curated tier floor; the visitor's mode is not written.
     // tests/store/sampleForkPriorities.test.js.
-    ...(state.randomSliderMode === true && !isSampleFork ? { _randomizePriorities: true } : {}),
+    // ⛔ N5b IS NARROWED BY NAME (the chair's ruling of 2026-12-14): it stands letter for letter
+    // for every fork that states its priorities (the Founding Worlds, the Library's samples: they
+    // pass nothing). A SAMPLE FORK ROLLS ONLY WHERE ITS CALLER SAYS ITS FROZEN BIRTH ROLLED
+    // (`forkPrioritiesRolled`, an argument that fails closed): the exact replay of the landing's
+    // fixture, born with its priorities rolled, so that it forges the town the page shows.
+    // tests/ui/homeLanding.test.jsx.
+    ...((isSampleFork ? forkPrioritiesRolled(options) : state.randomSliderMode === true) ? { _randomizePriorities: true } : {}),
     ...(neighbor ? { _importedNeighbor: neighbor } : {}),
   });
 
