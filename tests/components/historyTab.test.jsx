@@ -209,7 +209,7 @@ describe('HistoryTab — the still-relevant mark is a hook marker (X-14b)', () =
   });
   const YEARS = { 'The Old Flood': 150, 'The Tithe Riot': 220, 'The Salt Pact': 12 };
   const dot = (container, name) => [...container.querySelectorAll('[data-testid="history-timeline"] [title]')]
-    .find((n) => n.getAttribute('title').includes(`- ${YEARS[name]}y ago`));
+    .find((n) => n.getAttribute('title').includes(`, ${YEARS[name]} years ago`));
 
   it('a 150-year-old minor event with no hook and no citing tension loses the mark, even when anchored and named by the character line', () => {
     const { container } = render(<HistoryTab settlement={town()} />);

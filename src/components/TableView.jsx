@@ -194,12 +194,6 @@ export default function TableView({ settlement, onClose, audience = undefined })
             color={CREAM_FAINT}
           />
 
-          <div style={{
-            marginTop: 'auto', paddingTop: 6,
-            fontSize: chromeFontSize(FS.xxs, mobile), color: CREAM_FAINT, textAlign: 'center', fontStyle: 'italic',
-          }}>
-            Tap outside or press Esc to close
-          </div>
         </div>
       </div>
     </div>

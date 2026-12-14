@@ -499,8 +499,8 @@ export default function SettlementDetail({
             kind={narrated ? 'narrated' : 'raw'}
             size="sm"
             tooltip={narrated
-              ? 'This save has a narrative refinement or daily-life prose layer atop the simulated facts.'
-              : 'This save has no narrative layer. The raw simulator output is shown.'}
+              ? 'Narrative added'
+              : 'No narrative'}
           />
           {editMode && narrated && (
             <Button
@@ -508,7 +508,7 @@ export default function SettlementDetail({
               size="sm"
               icon={<RotateCcw size={12}/>}
               onClick={handleRevertToRaw}
-              title="Clear the narrative refinement and daily-life prose on this save, returning it to the raw simulator output. Chronicle history is preserved."
+              title="Removes the narrative."
             >
               Revert to Raw
             </Button>
@@ -519,7 +519,7 @@ export default function SettlementDetail({
               NPC edits survive a reroll; other sections have no such tail. */}
           {editedCount > 0 && (
             <span
-              title="This dossier contains hand-edited prose. An edited NPC survives an NPC reroll; the AI overlay passes edits through verbatim."
+              title="This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written."
               style={{
                 display:'inline-flex',alignItems:'center',gap:4,
                 padding:'3px 9px',fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:800,

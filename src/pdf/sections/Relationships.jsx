@@ -73,7 +73,6 @@ export function Relationships({ settlement, narrativeMode, vm, stateProse }) {
       {!hasAny && (
         <Text style={{ ...type.body, color: palette.muted, fontStyle: 'italic' }}>
           This settlement is not yet linked to any neighbours, conflicts, or shared NPCs.
-          Use the Settlements panel to build a network.
         </Text>
       )}
 

@@ -96,7 +96,7 @@ function OutOfTierSection({ category, institutions, tier, toggles, onToggle, for
         <div style={{ paddingLeft: 8, display: 'flex', flexDirection: 'column', gap: 3 }}>
           <div style={{ fontSize: FS.xxs, color: MUTED, fontStyle: 'italic', marginBottom: 4, padding: '2px 6px',
             background: swatch['#FAF8F4'], border: `1px solid ${swatch['#E8DCC8']}` }}>
-            These institutions are excluded by default. Click to force-include. Contradictions will appear in the Viability tab.
+            Excluded at this size.
           </div>
           {Object.entries(institutions).sort(([a],[b])=>a.localeCompare(b)).map(([name, instDef]) => {
             const st = getOutToggleState(name);
@@ -235,8 +235,8 @@ function InstitutionCard({ name, def, tier, category, state, onToggle, isOutOfTi
       onBlur={(e) => { e.currentTarget.style.outline = 'none'; }}
       title={
         reqOverridden           ? 'Force-excluded. Click to restore'
-        : isOutOfTier && !req   ? `Out-of-tier (${def.nativeTier || 'other'} tier). Click to force include`
-        : isOutOfTier && req    ? 'Cross-tier forced. Click to remove'
+        : isOutOfTier && !req   ? 'Out of tier'
+        : isOutOfTier && req    ? 'Forced across tiers'
         : def.required          ? 'Required. Click to force-exclude'
         : def.desc
       }
@@ -345,12 +345,6 @@ function CategorySection({ category, institutions, tier, toggles, onToggle, isEn
   );
 }
 
-/**
- * FORCED-A (3): the one line of help beside the institution picker, where a user forces a house. A NEW WORDING under the
- * owner's veto. Below it, the notes the configuration alone decides for a required house (`forcedHouseNotes.js`).
- */
-export const FORCED_HOUSE_HELP = "A house you require is placed as asked, unless the world's rules refuse it. The town's other text may not mention it, a house forced below its usual size keeps its own description, and two houses that normally exclude each other both stay.";
-
 export default function InstitutionalGrid({ query = '' } = {}) {
   const tier = useStore(selectTierForGrid);
   const catalog = useStore(selectCurrentCatalog);
@@ -440,11 +434,8 @@ export default function InstitutionalGrid({ query = '' } = {}) {
         tier={tier}
       />
 
-      {/* FORCED-A (3), the chair's ruling of 2026-12-05: what a force does and does not promise, beside the control that
-          forces a house (a NEW WORDING under the owner's veto) */}
-      <div data-testid="institutions-force-help" className="sg-help-line">
-        {FORCED_HOUSE_HELP}
-      </div>
+      {/* FORCED-A (3)'s line, what a force does and does not promise, stands in the Guide's institutions section (the
+          nineteenth chair's row D13, N-96 point 6 ruling (n)). Below: the notes the configuration alone decides. */}
       {forcedNotes.length > 0 && (
         <div data-testid="institutions-force-notes" className="sg-help-line">
           {forcedNotes.map((n) => <div key={n.name}>{n.line}</div>)}

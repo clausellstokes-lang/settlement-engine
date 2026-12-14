@@ -141,7 +141,7 @@ export function ServicesBill({ services: storedServices, settlement, narrativeNo
       }
     }
   }), [services]);
-  if (!hasServices) return <Surface as="article" className="lk-page lk-services-page"><p className="lk-services-line">Generate a settlement to see available services.</p></Surface>;
+  if (!hasServices) return <Surface as="article" className="lk-page lk-services-page"><p className="lk-services-line">Forge a settlement to see available services.</p></Surface>;
 
   const b = billOf(settlement, services);
   const sets = { impaired: b.impaired, degraded: b.degraded, vulnerable: b.vulnerable, vulnerableNeeds: b.sets.vulnerableNeeds, depReasons: b.sets.depReasons };

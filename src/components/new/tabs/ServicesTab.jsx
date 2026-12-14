@@ -131,7 +131,7 @@ export function ServicesTab({ services: storedServices, settlement, narrativeNot
   const hasServices = services && Object.values(services).some(v => v?.length > 0);
 
   if (!hasServices) return (
-    <div style={{padding:32,textAlign:'center',color:MUTED,fontSize:FS.md}}>Generate a settlement to see available services.</div>
+    <div style={{padding:32,textAlign:'center',color:MUTED,fontSize:FS.md}}>Forge a settlement to see available services.</div>
   );
 
   // Chain impairment

@@ -84,7 +84,7 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
         ) : nameLine}
         <div className="lk-db__facts">
           <span className="lk-db__tier">{TIER_LABELS[settlement.tier] || settlement.tier}<span aria-hidden="true">{' ·'}</span></span>
-          {settlement.population != null && <span>{formatCount(settlement.population) + ' pop.'}</span>}
+          {settlement.population != null && <span>{'population ' + formatCount(settlement.population)}</span>}
           {route && <span>{displayLabel('tradeRouteAccess', route)}</span>}
           {threat && !isCalmThreat(threat) && <ClerksWord>{threatDisplay(threat)?.label || threat}</ClerksWord>}
           {stressObj && <ClerksWord>{stressObj.label}</ClerksWord>}

@@ -105,7 +105,7 @@ function RulingChain({ settlement, reader }) {
   if (chain.absence) rows.push({ label: 'The seat', value: <span className="lk-i">{chain.absence.line}</span> });
   return (
     <div className="lk-power-chain">
-      <SectionHead pill={SECTION_HELP.rulers}>Who runs this place?</SectionHead>
+      <SectionHead pill={SECTION_HELP.rulers}>Who runs this settlement?</SectionHead>
       <FieldList rows={rows} />
     </div>
   );

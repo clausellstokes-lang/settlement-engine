@@ -230,7 +230,7 @@ describe('launch lock (dossier): NextActionRail', () => {
     // The pill is announced with the row: it sits in the hint the row is described by.
     expect(document.getElementById(exportRung.getAttribute('aria-describedby')).textContent).toBe(PILL);
     expect(document.getElementById(edit.getAttribute('aria-describedby')).textContent)
-      .toBe(`Manual editing is a Cartographer feature. Click to upgrade.${PILL}`);
+      .toBe(`Cartographer${PILL}`);
     // THE OWNER (2026-11-09): the pill alone says "Available at launch". The row's tooltip is its
     // label, not the words a second time, so the reason is said once (name + title + description).
     for (const [rung, label] of [[edit, 'Edit (Cartographer)'], [exportRung, 'Export Dossier']]) {

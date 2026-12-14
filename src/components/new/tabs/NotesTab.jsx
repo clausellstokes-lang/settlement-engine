@@ -154,7 +154,7 @@ export default function NotesTab({ saveId, notes, section }) {
           </div>
         ) : (
           <p style={{ margin: 0, fontSize: proseFontSize(FS.xs, mobile), color: SECOND, fontStyle: 'italic', lineHeight: 1.5 }}>
-            Type freely. Save this settlement to keep your notes with it.
+            Notes are kept when the settlement is saved.
           </p>
         )}
       </div>

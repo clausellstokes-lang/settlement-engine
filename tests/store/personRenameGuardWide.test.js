@@ -163,15 +163,15 @@ describe('the naming doors take the same guard (a new person standing in the tow
 describe('THE DM\'s SENTENCES, as printed (K12-S28 (3); the reverse door\'s own, on the veto list)', () => {
   it('a text hit, the reverse door, and x\'s form sentence, at a rename and at a naming', async () => {
     const word = await refused(born.hamlet118, 'Itzel Hau (the alewife)', 'The Religious Conflict');
-    expect(nameTakenLine(word, 'the name')).toBe('The Religious Conflict already appears in this town\'s text, so the name is unchanged.');
-    expect(namingTakenLine(word)).toBe('The Religious Conflict already appears in this town\'s text, so the new person needs another name.');
+    expect(nameTakenLine(word, 'the name')).toBe('The Religious Conflict already appears in this settlement\'s text, so the name is unchanged.');
+    expect(namingTakenLine(word)).toBe('The Religious Conflict already appears in this settlement\'s text, so the new person needs another name.');
     const reverse = await refused(born.hamlet139, 'Wen Wang', 'Peiyun Yang (the smith)');
     expect(reverse).toMatchObject({ holder: 'Peiyun Yang', readsAs: true });
     expect(nameTakenLine(reverse, 'Name')).toBe('Peiyun Yang would also read as Peiyun Yang (the smith), so Name is unchanged.');
     expect(namingTakenLine(reverse)).toBe('Peiyun Yang would also read as Peiyun Yang (the smith), so the new person needs another name.');
     const form = await refused(born.hamlet139, 'Wen Wang', 'Fang Sun');
     expect(form.readsAs).toBeFalsy();
-    expect(nameTakenLine(form, 'Name')).toMatch(/^Fang Sun is already how this town names Fang Sun \(the (dairy farmer|stable keeper)\), so Name is unchanged\.$/);
+    expect(nameTakenLine(form, 'Name')).toMatch(/^Fang Sun is already how this settlement names Fang Sun \(the (dairy farmer|stable keeper)\), so Name is unchanged\.$/);
   });
 });
 

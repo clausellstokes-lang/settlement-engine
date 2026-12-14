@@ -151,13 +151,14 @@ export default function InstitutionCard({ open, institution, settlement, audienc
                 return (
                   <li key={`${c.domain}-${i}`} style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, flexWrap: 'wrap' }}>
-                      <span style={{
+                      {/* Sort 14 (N-105 point 5): the chip goes where the head beside it already holds its word. */}
+                      {!String(c.label || '').toLowerCase().includes(String(ds.label || '').toLowerCase()) && <span style={{
                         fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 800, color: ds.fg, textTransform: 'uppercase',
                         letterSpacing: '0.06em', background: `${ds.fg}12`, border: `1px solid ${ds.fg}33`,
                         borderRadius: 3, padding: '1px 5px', flexShrink: 0,
                       }}>
                         {ds.label}
-                      </span>
+                      </span>}
                       <span style={{ fontSize: FS.sm, fontWeight: 800, color: INK, fontFamily: sans }}>{c.label}</span>
                     </div>
                     <span style={{ fontSize: FS.sm, color: BODY, fontFamily: sans, lineHeight: 1.45 }}>{c.detail}</span>
