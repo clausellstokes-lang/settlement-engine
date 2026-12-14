@@ -140,6 +140,16 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Cemetery network
     twin(/\bBurial has left\b/g, 'The pyres and the graves have left'),
     twin(/\bInterment in the ground the ward is assigned to, reached by the burial roads\./g, 'Cremation or interment in the ground the ward is assigned to, reached by the burial roads.'),
+    // Parish burial grounds
+    twin(/\bEach congregation keeps its own burial ground, and one that has filled its ground buries beyond the town's edge instead\. The sexton holds the register of who lies where, which is the town's longest unbroken record and the one it reaches for in an inheritance dispute\. Guilds buy plots together so their members lie among their trade\./g, 'Each congregation keeps its own burning ground, and one that has outgrown its ground burns beyond the town\'s edge instead. The keeper of the ground holds the register of who was burned and when, which is the town\'s longest unbroken record and the one it reaches for in an inheritance dispute. Guilds buy memorial places together so their members are remembered among their trade.'),
+    twin(/\bA ground for each congregation, and burial out beyond the houses where a ground has filled\. The sexton's register of who lies where is the town's longest unbroken record\./g, 'A ground for each congregation, and pyres out beyond the houses where a ground has filled. The keeper\'s register of who was burned and when is the town\'s longest unbroken record.'),
+    twin(/\bInterment in the congregation's ground, with the rite that congregation keeps\./g, 'Cremation in the congregation\'s ground, with the rite that congregation keeps.'),
+    twin(/\bThe sexton records who lies where\. Consulted in inheritance disputes as often as in mourning\./g, 'The keeper of the ground records who was burned and when. Consulted in inheritance disputes as often as in mourning.'),
+    twin(/^Guild plot$/g, 'Guild memorial'),
+    twin(/\bA block of ground held by a trade for its members and their households\./g, 'A row of memorial places held by a trade for its members and their households.'),
+    twin(/\bEach congregation buries its own, and the sexton keeps\b/g, 'Each congregation burns its own, and the keeper of the ground keeps'),
+    twin(/\bGuilds buy plots together so their members lie among their trade\./g, 'Guilds buy memorial places together so their members are remembered among their trade.'),
+    twin(/\bwho work the burial ground\./g, 'who work the burning ground.'),
     // Burial ground; Graveyard; Parish burial grounds; Burial grounds and charnel house; Cemetery network
     twin(/^Burial$/g, 'Funeral rites'),
     // Burial ground; Graveyard

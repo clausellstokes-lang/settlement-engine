@@ -409,7 +409,6 @@ export const WAITING = Object.freeze({
     'Alehouse': LINES,
     'Ale house': LINES,
     'Graveyard': CREMATION,
-    'Parish burial grounds': CREMATION,
     'Burial grounds and charnel house': CREMATION,
     'Market square': LINES,
     'Multiple market squares': LINES,
@@ -532,6 +531,7 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Parish churches (2-5)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
     'Parish churches (50-100+)': /\b(church|churches|parish|cathedral|chapel|clergy|bishop|sacrament|consecrated|congregation)\b/i,
     'Burial ground': /\b(burial|buried|graves?|inter)\b/i, // the cremation rungs, N-125 point 2
+    'Parish burial grounds': /\b(burial|buries|buried|sexton|interment)\b/i, // the cremation rungs, N-125 point 2
     'Cemetery network': /^Burial\b/, // the cremation rungs, N-125 point 2
   }),
   east_asian: Object.freeze({
