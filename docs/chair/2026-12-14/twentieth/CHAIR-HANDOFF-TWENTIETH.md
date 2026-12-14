@@ -539,3 +539,105 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     NAME FORMS C 3, NAME FORMS D 3, NAMES ROWS B 3, NAMES PAIR 4, PRINTED MEASURE 1). CLOSED since T-6: NAME FORMS C
     2. Next into a free place: SERVER-VEIL 34 at its predecessor's close; the join's next cures; the two research
     seats' second sittings.
+- **T-8 THE HOUSES' NAMES' STOPPED LINES SIGNED AGAIN, WHOLE; THE TWO RESEARCH LANES' OPEN POINTS RULED AND A FLOOR
+  SET; THE SECOND SITTINGS BRIEFED; FOUR READS (written 17:53 UTC on 2026-12-14).**
+  - 1. NAMES ROWS B 3 pushed the East-Asian-inspired twins at `8a4fe203b1cfe2138f1af5dcd96dfdd79f25dffe`: five rows
+    built as T-3 signs them (Wine house, Market ward and wards, Relay inn, Martial school, Great arena), red first,
+    118 lines in 7 of 12 towns of the culture and none elsewhere, every line old beside new for the owner in its
+    `names-rows-b/TWINS-BUILT.md`. IT STOPPED ON LINES, rightly, by T-3 point 3 (f). RULED, by message sent after
+    17:48 UTC; each word is the owner's to strike.
+    - (a) CORRECTED BY NAME, the chair's own: T-3 point 3 (c) signed four phrases of the great burial grounds by
+      fragment, without reading the sentences they stand in, and the lines still spoke of lifting the dead. THE FOUR
+      FRAGMENTS ARE WITHDRAWN AND THE ROW IS SIGNED WHOLE LINE BY WHOLE LINE for the East-Asian-, Arabic-,
+      Mesoamerican- and Steppe-inspired. The city's line: "The old grounds inside the walls filled generations ago and
+      take none now but the families who hold ground there. New ground has been bought outside the gates, and the
+      carts that go out at dusk are a fixed part of the city's evening. Who lies in the old ground and who in the new
+      is settled by what a family endowed." Its twin under siege: "The old grounds filled generations ago and take
+      none now but the families who hold ground there. Since the siege closed the roads, no cart goes out to the new
+      ground, and the newly dead are laid wherever the old grounds can find room. Who lies in the old ground and who
+      in the new is settled by what a family endowed." The two shorter lines: "The grounds inside the walls filled
+      generations back and take none now but the families who hold ground there. New ground lies outside the gates."
+      and "Carts go out at dusk to ground bought beyond the walls, and new ground is opened as the old plots fill.
+      What a family endowed decides who lies in the old ground and who in the new.", the second's twin under siege:
+      "The old plots are full, and with the roads cut the newly dead are laid wherever room can be found among them.
+      What a family endowed decides who lies in the old ground and who in the new." The service "Lifting and ossuary"
+      prints "Tending of filled ground", its line "Filled ground is tended after it closes: the rows kept clear, the
+      markers set upright." The line of "Perpetual plot" prints "Ground held in a family's name, for as long as the
+      endowment holds."
+    - (b) THE COLLEGE OF MUSIC of the East-Asian-, South-Asian-, Arabic- and Steppe-inspired prints "Its members
+      travel everywhere and hear everything.", as the cultures built before print it: the signed "Its musicians" names
+      a house of the catalogue that the college does not answer for. The Mesoamerican-inspired "Its singers" stands.
+    - (c) THE CANOE YARD: "Sea-going trading canoes are carved and repaired here, on a footing of great trees and
+      specialist labour. It employs many and ties up much capital."; its service "Dry dock" prints "Slipway".
+    - (d) CORRECTED BY NAME, the chair's own: T-3 signed for the Porters' hall, as proposed, a name of gear over a
+      line of hire. THE THREE SERVICES ARE SIGNED AGAIN, name and line together: "Porters by the season", "Porters
+      engaged by the season for regular loads. Cargo carried on the back, by tumpline."; "Porter hire", "Hire porters,
+      singly or by the gang, for a journey."; "Carrying frames and tumplines", "Carrying frames, tumplines, and
+      packing gear."
+    - (e) THE STEPPE-INSPIRED BURIAL MOUNDS: "Hallowed ground about the mounds."; "The mound-keeper records who lies
+      where."
+    - (f) THE FACES in the five: the alehouse's face prints "the wine seller" (East-Asian), "the palm-wine seller"
+      (South-Asian), "the date-wine seller" (Arabic), "the agave-wine seller" (Mesoamerican), "the mare's-milk seller"
+      (Steppe); the coaching inn's prints "the relay-inn keeper" wherever the house prints "Relay inn"; the
+      gladiatorial school's prints "the school's master" in all five; the arena's stands under "Great arena" and
+      prints "the ballcourt master" under "Great ballcourt". A form of address the new word leaves stuck is a stop for
+      that word alone.
+    - (g) The seat's signing of the Relay inn's line as a twin of the changed words alone STANDS. T-3 point 3 (f)
+      stands for every line above: a signed line a guard refuses is a stop for that line alone.
+  - 2. THE TWO RESEARCH LANES' OPEN POINTS RULED; the second sittings start from these.
+    - (a) A FLOOR, NEW, SHOWN TO THE OWNER OLD BESIDE NEW. Old: a people is admitted at the bar of seventy given names
+      a sex (N-115 point 10 (c)); short of it, it stands at what the record gives, and no rule says when it may be
+      built. New: THE BAR STAYS THE AIM, AND A PEOPLE IS ADMITTED AT THE SECOND SITTING'S CLOSE AT OR ABOVE THE FLOOR,
+      the smallest pools a people of the product prints from today: 53 men's names and 30 women's (T-2 point 8 (d)).
+      Why: the owner orders both cultures built before release; where the seats run a page is not opened and a search
+      gives a few names a time, so the bar may not be reached by search alone; and a culture thinner than anything the
+      product already prints would do more harm than none. COUNTED SO: a row SEEN counts; rows FROM KNOWLEDGE count
+      only up to the number of SEEN rows of the same list (the start file's own "at least half SEEN"); a row listed
+      apart never counts. A people under the floor at that close is not built and stays a candidate. A culture none of
+      whose peoples reaches the floor is said to the owner at once, with what would reach it.
+    - (b) ONE TOWN, ONE PEOPLE stands: where a culture has more than one admitted people, a town draws its people by
+      the town's seed, nothing stored (as T-2 point 8 (a)).
+    - (c) THE WEST'S ROWS. "Hausatu" leaves: it holds a living people's name. "Tiramakhan" and "Fakoli" stay listed
+      apart, each one famous person's own. "Obalokun" stays: a compound that holds a god's name stays (N-20 point 3
+      (f)). A KING LIST'S RARE NAME STAYS, marked as the list gives it, unless its bearer is famous beyond the list.
+      "Are Ona Kakanfo" is not printed: the plain word stands for that office, since a table cannot read three such
+      words at sight (N-90). The Bardic college's cell reads "Praise-singers' school", the chair's plain coinage in
+      place of the seat's "School of the tellers" (a teller is also a counter of coin); "Hall of music" stands.
+      "Sharefa" stays by N-125 point 4's window, counted with the names of a faith in the people's own form.
+    - (d) THE HAUSA-INSPIRED SECOND PART PRINTS IN PLAIN ENGLISH, "son of" and "daughter of", as the Steppe-inspired
+      row prints its tags (N-20 point 4 (a)): the people's own two words are short, but one reads as an English given
+      name and the other opens with a mark a table stumbles on.
+    - (e) THE EAST'S ROWS. A compound that holds God's name stays (N-20 point 3 (f)). THE SOVEREIGN BEARS THE FATHER'S
+      FORM, as the noble: no list of throne names is researched before the release; named for after it. THE HOUSES OF
+      A FAITH OF BOTH NEW CULTURES TAKE THE NEUTRAL WORDS THE FIVE NON-EUROPEAN CULTURES PRINT: nothing of the product
+      prints a living faith's own term for them (N-8 point 4 (e)). So "Debre" LEAVES the halves of place names, and no
+      line of either profile names a church or a monastery. THE COAST stays as T-2 point 7 (c) left it, ruled at the
+      build after a measure; the chair's leaning, for the owner to strike: a coast town of the culture draws the
+      Arabic-inspired given names under the coast's own titles and place halves, if that needs no new stored thing.
+    - (f) THE STAPLES are ruled with the build (T-2 point 7 (d)); the chair's leaning now, for the owner to strike:
+      THE EAST LEANS TO BREAD GRAIN AS THE LIST STANDS, barley and wheat having stood among its staples, and nothing
+      of the engine changes for it; FOR THE WEST ONE NEW LEANING, the dry margin's grain (millet and sorghum read as
+      one), IS MEASURED FIRST by the build's seat, every reader of the closed list by file, and built only on the
+      chair's word. Maize for neither.
+    - (g) THE ARTICLES: "a West-African-inspired", "an East-African-inspired".
+    - (h) BRIEFED: `prompts/START-AFRICA-RESEARCH-2.txt`, BY POINTER to the first sitting's start file: the women
+      first, then the halves of place names, then every row FROM KNOWLEDGE searched once, then the men. Seated when a
+      place frees, after the veil's successor and the join's next cures.
+  - 3. READ BY THE CHAIR, each standing.
+    - (a) NAMES PAIR 4's batch 4b (`2fa086654f22`): `src/domain/people/officeFace.js` whole and its three callers. The
+      Chronicle's line prints the holder's own word; the session's page prints the pair; the successor's prompt names
+      the one who is gone by the own word and lists the candidates by the pair. Its tie rows still wait on the chair's
+      word.
+    - (b) PRINTED MEASURE 1's first unit at `e48072d9759f8c88dcf68b58186d59d6356b2dfe`: the maker's printed person
+      cards carry the roots' line and the bond's line above the quote, the maker's page's own words letter for letter,
+      red on its base; the two other variants of that print carry neither; the render worker's closure reaches neither
+      line's module. The lines are made by the caller from the record the document prints and handed over as plain
+      strings. The chapter and the Player Book's guarantee are its next two units.
+    - (c) RUMORS REDESIGN 2 made the measure again at `8cd846bc427182d3ecf03bb1593256eea7b3a128`, letter for letter
+      with its predecessor's close and with the figures of the chair's message, BUT ONE SIDE FIGURE: the chair passed
+      on its predecessor's count of the rumors that name the seat's own power, and the successor counts fewer. That
+      figure stands in no pushed file, is none of the measure's classes and gates nothing; the successor's count is
+      the one that stands.
+    - (d) NAME FORMS C 3's base: the tip holds both rules of T-4 point 4, built by its predecessor; it goes on to the
+      eight moved reds and then the Steppe-inspired row.
+  - 4. THE COUNT: TEN RUN, the same ten as T-7. No place is free; the queue is T-7 point 7's.
