@@ -98,7 +98,12 @@ HEAD:refs/heads/lane/names-check-2026-12-14` (never an equal head), and send the
 
 AT THIS SEAT'S CLOSE (its line, by its own estimate): the first lane's seven peoples are read whole. NOTHING of the
 second lane (`lane/names-research-b-2026-12-14`) is read: a successor begins at the Nahua there, and first asks the
-chair which Mongol file stands if the second lane's `names-research-b/mongols.tsv` is still on that lane. Messages
+Mongols' second file first: N-124 point 4 (b) rules THE TWO MONGOL FILES ARE READ AS ONE LIST. Read
+`names-research-b/mongols.tsv` at `8fa3caa1aa7adb3f20b66da24e5c75ab0909d923` (that lane's history; 40 men, 50 women)
+against `CHECK-mongols.tsv`: a name in both is one row; where the spellings differ, a search says which stands; add its
+rows to `CHECK-mongols.tsv` and to the Mongols in `FOR-THE-BUILDER.md`. Then the Nahua at `0d434b99` or later (N-124
+point 4 (d)), the Maya, the Greek of the polis, the Japanese. N-124 point 4 (c) (a calendar name stands where a woman
+of the people bore it in the age) is how the Rus' were read. Messages
 sent to the chair: the Norse result; the Arab to the Rus' results; this close. The heroines of tales read by eye and
 not struck (Chinese Yingying, Wa, Yinniang; Mongol Alan-Qo'a; Indo-Aryan Yashovati) are named to the chair to strike
 or keep.
