@@ -33,7 +33,7 @@ const EMPTY = { settlement: null, aiSettlement: null, aiError: null, aiRegenerat
 
 /** The page's lines and attributes, every group and tab, as one string. @param {Element} container */
 async function walked(container) {
-  const norm = (/** @type {string} */ h) => h.replace(/[:«»]r[0-9a-z]+[:«»]/g, '·id·').replace(/_r_[0-9a-z]+_/g, '·id·') /* T-21 6 (b) (i): the framework's newer id form */;
+  const norm = (/** @type {string} */ h) => h.replace(/[:«»]r[0-9a-z]+[:«»]|_r_[0-9a-z]+_/g, '·id·');
   const groups = () => [...container.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
   const subs = () => [...container.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')];
   await waitFor(() => expect(groups().length).toBeGreaterThan(0));
