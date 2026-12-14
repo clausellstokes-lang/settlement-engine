@@ -1,0 +1,236 @@
+# NAME FORMS B 1: STATE
+
+A builder seat of the nineteenth chair on the SECOND LANE OF THE NAME FORMS (N-129 point 1 (b)), seated 09:40 UTC on
+2026-12-14, session `session_01FbPLbeSSoa4BYwqvhPj3FM`. Its lane `lane/name-forms-b-2026-12-14`, made at
+`2b07f17dfc158dce526eae92a44e1885adebefb8` (the name forms' own lane, the two signed rows of `bar3PeopleTies` built), read
+by name and equal at seating. Start file `prompts/START-NAME-FORMS-B-1.txt` on the record at `8d16cbe78093`, its sha256
+`9a189fc5...a663e` matched. Read: COMMON whole, the start files B-1, 8, 7, 6 (and 5 by pointer), the name forms' STATE
+(NAME FORMS BUILD 7's and 8's parts whole), N-18 points 3 and 5, N-21 point 3, N-27 point 3, N-28 point 4, N-120 to N-134
+where they name the name forms, NAME FORMS MEASURE 1's Celtic-inspired section, the peoples' count's `PEOPLES.tsv` for the
+culture, `names-check/FOR-THE-BUILDER.md` at `b046a89f8cde` (the Gaels), and the other lane's STATE and row at `ffe9153c4f1e`
+(read before this row's commit: its signed readings bind this row, below).
+
+## STEP 1, THE BASE
+
+- `npm ci` exit 0. THE BASE FIGURES ARE NAME FORMS BUILD 7's AND 8's by N-96 (d): this lane is cut at the tip their STATE
+  names. Measured here only for the files this unit touched, base worktree beside tree (`git worktree add --detach`,
+  `node_modules` linked): the 15 files the tree reds, 37 cases red at the base (below).
+
+## UNIT 1, THE CELTIC-INSPIRED ROW (`8aa9364bf3`), with its pin (`b8024c79f9`) and the walker (`fcbe468f9c`)
+
+THE ROW, as N-18 point 5 accepted NAME FORMS MEASURE 1's table and N-27 point 3 (a) to (e) amends it (N-28 point 4):
+- C1 THE FATHER'S NAME: "Áed mac Cormac", a woman "Mór ingen Cormac" (N-18 point 5 (f)); the father's name undeclined.
+- C2 A KINDRED'S NAME OF DESCENT: "Cathal O'Reilly", a woman "Mór Ní Reilly"; "MacCormack", "NicCormack" (N-27 (a)).
+- C3 THE TOWN'S LORD'S KINDRED, by descent, only where the governing power is a noble lord (N-18 point 5 (b)).
+- C4 THE CARD'S OWN TRADE AS A BYNAME IN PLAIN ENGLISH ("Donnchad the Smith"), else a craft's kindred, the craftsman's
+  child's (MacGowan, MacIntyre, MacWard, MacTaggart, MacPherson), never the card's own trade (N-27 (c)).
+- C5 AN EPITHET IN PLAIN ENGLISH (twelve). C6 A GREAT KINDRED for the noble, one per noble power, the sovereign too with
+  no number; a quarter of the high and of the bishops (a great kindred's younger child).
+- THE WELSH-NAMED (and the Breton) bear no Gaelic kindred, a noble too: "ap" or "ferch" with a Welsh father, or an
+  epithet (N-27 (b)).
+- ONE NAME ALONE of the countryfolk alone (N-27 (d)), by N-18 point 3 (c)'s shares: a thorp and a hamlet a half, a
+  village a third, a town a fifth, a city and a metropolis a tenth; under the guard and the condition.
+- "The Younger" on one man in twenty-five (N-18 point 5 (e)). No whole name twice at the draw.
+
+FILES: NEW `src/data/people/nameFormPoolsCeltic.js` (the pools); `nameFormRows.js` (the row; two new form kinds,
+`kindred` and `lordsKin`; the columns `particle`, `womanParticle`, `woman: 'daughter'`); `nameForms.js` (the row's given
+names of two words joined to `compoundGiven`); `nameMaker.js`; `representatives.js` and `castPowers.js` (the lord's
+kindred handed, one member on one line each); NEW `tests/generators/people/nameRowsCeltic.test.js` (8 cases).
+
+RED FIRST: 6 of 7 red at the base (the seventh, the veiled card's, holds there by today's names). THE CASES: a woman's
+form (kindred's daughter's, "ingen", "ferch"; never a man's on a woman nor a woman's on a man); one name alone by tier
+and standing; a great kindred only with a noble house or seat, a quarter of the high, else only as the town's lord's
+kindred; the given names the row's own and the held-out never; the Welsh-named; every name reads back (its given name,
+its family by `familyNameOf`, a father's and a byname's later mention its given name whole); no whole name twice (red on
+the tree before its cure, below); a veiled card. SIX PLANTS, each red and taken out: the daughter's form off (1 red); the
+Welsh-named off (2); the own given names off (4); the veiled card's lord's kindred kept (1); the lord's kindred with no
+lord (3); the re-pick of a taken name off (1). `nameMaker.js` sha256 `58b4426d73b3cf81` and `e27d400f7d7de734` before and
+after each set.
+
+A FIND OF THIS UNIT, CURED IN IT: a house's and the lord's kindred hold one second part each, so a whole name already
+borne had no second pick and stood twice ("Saidhbhín NicCarthy" twice in r2r-city-59; "Cellach O'Mahony" twice in a
+fresh city). Where a row draws its own given names, a taken whole name re-picks the given name by the next keyed label
+(at most eight). The Germanic-inspired row draws no given names of its own, so nothing of it moves.
+
+THE PROOFS BY EXECUTION (a births probe outside the repository, plain node: the census's banked 720 and five fresh a
+culture and size, 1,080 births; every string of each record digested; base worktree beside tree):
+- EVERY OTHER CULTURE'S AND THE BLEND'S BIRTHS STAY BYTE FOR BYTE, 989 of 989. EVERY CELTIC-INSPIRED BIRTH MOVES, 91 of 91:
+  the same cards (title, sex, role and house by order, 2,461 of 2,461), the same town names.
+- Of the 2,461 cards: a given name not the row's own 0; a man's form on a woman 0; a woman's form on a man 0; a whole name
+  twice in a town 0. A great kindred on a commoner only under a noble governing lord.
+- THE SHARES (the forms read back): thorp 35 father, 40 alone, 10 byname, 15 kindred; hamlet 38, 42, 11, 9; village 39
+  father, 36 kindred, 14 alone, 9 byname, 2 great; town 43, 40, 15, 1 alone, 1 great; city 40, 42, 13, 2 alone, 4 great;
+  metropolis 40, 42, 15, 1, 2 great (in hundredths).
+
+THE NAMED FILES (the lane's 46, `doorFormsWithheld`, `familyNameOfForms`, `namingSignedSwaps` and this row's file: 50) on
+the tree: 14 files, 37 cases red, EVERY ONE A CASE RED AT THE BASE (the 15 files run there: 37 cases). Before the pin and
+the walker two more were red on the tree, both this row's: `holderTitleForms` KEEP (a name pin) and `namesInSentences`
+CN3ii (the walker's premise of two words, N-132 point 2 (b)).
+
+GATES: ratchet 167 (ceiling 167), strict domain 1113 (ceiling 1113), lint 0 errors on the changed files. THE EDGE GUARD
+(N-120 point 2 (b)) by name: 2 of 3 red at the base and the same 2 on the tree, the same four edges: NO EDGE ADDED.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/generators/people/holderTitleForms.test.js` KEEP (r2r-city-1) | "Ide O'Flaherty" | "Mugain ingen Pátraic" | the same card, its name moved by the row alone (N-96 (a)) |
+| the row's given names (b) | a drawn entry kept where the pool holds it | every given name re-picked by the keyed hash | the other lane's signed reading in the same form (N-128 point 2 (c)): identical lines merge clean |
+| the row's kindreds (b) | | the list's names whose count reads only "anglicized, a later age's form", in N-27 point 3 (a)'s one register; Norman-Irish, Lowland and later Scottish kindreds out | the count marks the register N-27 (a) rules the game prints; read strictly no kindred would stand and the ruled row could not be built |
+| the six women the research names (b) | all six | the goddesses and the woman of the sídh out (Tailtiu, Tailte, Clíodhna, Tlachtga, Fuamnach); the women of the tales stand (Cesair, Scáthach) | N-125 point 4 (a) and (b) |
+| the Welsh-named (b) | | the list's Welsh and Breton names read as Welsh-named; the fathers the list's three Welsh men | N-27 (b); the report's authored block of about twenty is not built |
+| the servant, the bishop, the mark (b) | | the lord's servant the middling row without the lord's kindred; the bishop of the high (a quarter); "the Younger" at every standing that bears a second part | N-21 point 3 (b) amends the Germanic-inspired alone; the table names no standing for the mark |
+| a veiled card (b) | | bears no lord's kindred, as no house | the cheaper of two readings on what a veiled card's name may say |
+
+SIGNED BY THE CHAIR: `tests/lint/namesInSentences.walker.test.js`, the filter of two words leaves `peopleOf` (N-132 point 2
+(b)).
+
+## WORDS A VISITOR WILL READ (COMMON point 9): the owner's to strike
+
+THE GIVEN NAMES IN ONE CONVENTION (the early medieval standard forms with accents; old, new): Cael Cáel; Declan Declán;
+Malcolm Máel Coluim; Owen Owain; Patrick, Padraig Pátraic; Rory Ruaidrí; Tadhg Tadc; Aidan Áedán; Donal Domnall; Eoghan
+Eógan; Fearghus Fergus; Gawain Gwalchmai; Ivor Ímar; Lorcan Lorcán; Rian Rían; Diarmuid Diarmait; Garbhán Garbán; Malachy
+Máel Sechnaill; Naoise Noísiu; Ronan Rónán; Ultan Ultán; Vortigen Gwrtheyrn; Aengus, Oengus Óengus; Barra Bairre;
+Donnchadh Donnchad; Eochaidh Eochaid; Kilian Cillíne; Laoghaire Lóegaire; Maolmhuire Máel Muire; Odhrán Odrán; Raghallach
+Ragallach; Scannlán Scandlán; Tighearnach Tigernach; Amergin Amairgin; Baothghalach Báethgalach; Cairbre Coirpre; Daigh
+Daig; Giollachríost Gilla Críst; Seanchán Senchán; Brigid Brigit; Ciara Ciar; Deirdre Derdriu; Grainne Gráinne; Niamh
+Níam; Siobhan Siobhán; Una Úna; Aoife Aífe; Blathnaid Bláthnat; Finnuala, Fionnuala Finnguala; Ide Íte; Lasairfhiona
+Lasairfhíona; Meadhbh Medb; Nessa Ness; Orlaith Órlaith; Rionach Rígnach; Aifric Affraic; Clothra Clothru; Deirbhile
+Derbiled; Líadan Líadain; Sadhbh Sadb; Bebinn, Bé Bhinn Bé Binn; Credhe Créde; Mongfhind Mongfind. STAND AS SPELT, their
+early form not known to this seat: Tormod, Uilleam, Alastair, Niamhan, Peadar, Eanán, Caoimhe, Saidhbhín, Yves, Isolde.
+THE POOLS: men 76 (60 the list's, 16 the Gaels'), women 64 (42 the list's, 22 the Gaels'): THE WOMEN STAND SIX SHORT of
+seventy, listed with the shortfall (N-123 point 6 (b)).
+THE AUTHORED WORDS, each read by this seat's own eye for a modern derogatory sense (N-128 point 2 (d); none searched):
+epithets the Red, the Dark, the Fair, the Little, the Tall, the Grey, the Brown, the Strong, the Quiet, the Swift, the
+Generous, the Wise ("the Black" and "the Bald" left out); trades the Miller, the Smith, the Baker, the Carpenter, the
+Tanner, the Weaver, the Brewer, the Cobbler, the Cooper, the Dyer, the Potter, the Tailor, the Thatcher, the Shepherd, the
+Beekeeper, the Collier, the Ferryman, the Fisher ("the Butcher" left out for its modern sense).
+TEN PEOPLE A TIER, OLD BESIDE NEW (the fresh and banked births, by title):
+
+| tier | title | old | new |
+|---|---|---|---|
+| thorp | the head shepherd | Banbh Ryan | Muirenn ingen Irial |
+| thorp | the eldest | Liber MacDonald | Dub Choblaig the Generous |
+| thorp | the boat-master | Clothra O'Connor | Cacht ingen Garbán |
+| thorp | the head shepherd | Keir Ryan | Cathal mac Diarmait |
+| thorp | the fence | Diarmuid O'Brien | Eanán |
+| thorp | the eldest householder | Naoise Ryan | Ciarán O'Gorman |
+| thorp | the boat-master | Rónán Ryan | Aífe ingen Garbán |
+| thorp | (none) | Réalt Sullivan | Sadb |
+| thorp | the head shepherd | Aoife MacCarthy | Sláine |
+| thorp | the boat-headman | Quinn MacDonald | Lóegaire |
+| hamlet | the boat-headman | Daigh O'Connor | Pól O'Kelly |
+| hamlet | the boat-headman | Baothghalach MacCarthy | Daig mac Eochaid |
+| hamlet | the chief | Fiona Sullivan | Rígnach the Strong |
+| hamlet | the militia captain | Seanchán Walsh | Cáel mac Ímar |
+| hamlet | the militia captain | Rhiannon Lynch | Úallach |
+| hamlet | the collier | Rhiannon Kelly | Derbiled |
+| hamlet | the maltster | Tailtiu Ryan | Rónnat |
+| hamlet | (none) | Eamon Doherty | Pátraic |
+| hamlet | (none) | Uinseann Brennan | Declán mac Áed |
+| hamlet | the alewife | Deirbhile O'Brien | Derbáil ingen Muiredach |
+| village | the master of the hunt | Ide Doyle | Íte ingen Donnchad |
+| village | the camp overseer | Kathleen Quinn | Rónnat |
+| village | the priestess | Scáthach Byrne | Dáirine Ní Daly |
+| village | the ferry keeper | Muirenn Brennan | Affraic Ní Reilly |
+| village | the miller | Killian Kelly | Peadar |
+| village | the steward | Liam Murphy | Eanán O'Daly |
+| village | the ferry keeper | Ciara Burke | Lann ingen Lorcán |
+| village | the cartographer | Hugh Kelly | Nechtan MacGowan |
+| village | the priest | Oengus O'Brien | Amairgin O'Daly |
+| village | the fence | Oengus MacDonald | Áedán MacPherson |
+| town | the senior craft-guild master | Owen Power | Óengus O'Kelly |
+| town | the bowyer | Fódla Gallagher | Clothru NicIntyre |
+| town | the granary keeper | Fódla Walsh | Étaín Ní Meara |
+| town | the house boss | Gareth Burke | Peadar O'Dwyer |
+| town | the bowyer | Ciarán Larkin | Eógan O'Kelly |
+| town | the master butcher | Laoghaire Shaughnessy | Niamhan O'Kelly |
+| town | the watch captain | Inghean Sullivan | Lasair Ní Farrell |
+| town | the warehouse factor | Tormod O'Mahony | Cathal O'Daly |
+| town | the granary keeper | Keir Carey | Coirpre MacWard |
+| town | the miller | Moira O'Mahony | Dúnlaith Ní Meara |
+| city | the garrison commander | Murdoch MacAlister | Pátraic mac Oisín |
+| city | the assayer | Caoilfhinn MacDonald | Fergus O'Quinn |
+| city | the glassmaker | Honor Murray | Derbforgaill NicGowan |
+| city | the senior priest | Proinsias Clifford | Tuathal O'Meara |
+| city | the master of granaries | Réalt Hennessy | Mór Ní Hennessy |
+| city | the alchemist | Muirenn Walsh | Níam Ní Meara |
+| city | the college master | Peig Ryan | Uathach Ní Lynch |
+| city | the master metalworker | Kilian MacIntyre | Feidlimid O'Quinn |
+| city | the dyer | Eamon O'Dwyer | Owain the Dyer |
+| city | the watcher | Hector Walsh | Rían the Generous |
+| metropolis | the senior priestess | Isolde MacSween | Isolde ferch Owain |
+| metropolis | the senior charter master | Kathleen MacTaggart | Lasairfhíona ingen Rían |
+| metropolis | the master of granaries | Toirdelbach Grant | Daig mac Conall |
+| metropolis | the glassmaker | Sorcha Dunbar | Finnguala Ní Daly |
+| metropolis | the envoy | Mugain Colquhoun | Samthann Ní Byrne |
+| metropolis | the master weaver | Étaín MacIntyre | Lann ingen Fergus |
+| metropolis | the master weaver | Rionach MacPherson | Íte ingen Uilleam |
+| metropolis | the master weaver | Cnoc MacDonald | Derdriu ingen Garbán |
+| metropolis | the stable master | Réalt Reilly | Mugain ingen Odrán |
+| metropolis | the smelt master | Uathach O'Gorman | Derbforgaill ingen Cormac |
+
+## FOR THE OWNER'S SIGNING
+
+Nothing new is signed by this seat. The goldens and manifests red at the base (`generatorGoldenMaster` 1 of 3,
+`generatorGoldenMasterLit` 3 of 3, `dossierProseManifest` 3 of 20, `generationForkCensus` 2 of 7) stay red by the same
+cases; this row moves the Celtic-inspired births inside them; none is taken again on any lane (the join's one signing).
+
+## NAMED, NOT BUILT
+
+- A given name of two words falls back, in a later mention, to its first word ("Dub" of "Dub Choblaig"): `nameParts.js`
+  rule 6 reads it so today, and `nameParts.test.js` pins today's reading ("Bé" of "Bé Bhinn O'Brien"); this row reads its
+  new forms exactly as today's. For the chair: the cure ("the given name whole") would re-aim that pinned case.
+- A woman of a kindred and a man of it are not read as one family ("Ní Reilly" reads "Reilly", "O'Reilly" reads
+  "O'Reilly"), as the Germanic-inspired "-in" is not: the lane's unit on kin.
+- The tie line's "by surname" is said of a father's form and of a byname ("the Smith"), as it is of every second part.
+- The report's authored Welsh block (about twenty names); MacLochlainn and O'Connor's age noted by N-27 (g) for the lists'
+  reader (O'Connor is in the list and serves).
+
+## FOR THE ONE WHO MERGES THE TWO LANES (start file (d)), current at this push
+
+FILES OUTSIDE DOCS CHANGED: `src/data/people/nameFormPoolsCeltic.js` (new, this lane's own);
+`src/data/people/nameFormRows.js`; `src/data/people/nameForms.js`; `src/generators/people/nameMaker.js`;
+`src/generators/people/representatives.js`; `src/generators/people/castPowers.js`;
+`tests/generators/people/nameRowsCeltic.test.js` (new, own); `tests/generators/people/holderTitleForms.test.js`;
+`tests/lint/namesInSentences.walker.test.js`.
+HUNKS IN FILES THE OTHER LANE MAY CHANGE:
+- `nameFormRows.js`: the import of `CELTIC_POOLS` beside the Germanic one; the `FormKind` typedef (adds `kindred`,
+  `lordsKin`) and `FormColumns` (adds `particle`, `womanParticle`, `woman: 'daughter'`); the `CELTIC` row before
+  `NAME_FORM_ROWS`; `NAME_FORM_ROWS` takes `celtic: CELTIC`. The other lane's Norse row sits in the same places: keep both.
+- `nameMaker.js`: the `NameInput` typedef (`lordSeat`); the import adds `NOBLE_GOVERNING_POWERS`; after `withWomansEnding`,
+  `withDaughtersForm` and `lordSeatOf`; in `secondOf`, the father's pool by the Welsh-named and two cases, `kindred` and
+  `lordsKin`; `makeName` takes `retry`; THE GIVEN NAME LINE IS THE OTHER LANE'S OWN, LETTER FOR LETTER, save its label
+  (`at(retry ? \`given:${retry}\` : 'given')`) and the `again` line after it; `input.given` to `given` in the guard, the one
+  name alone, the sovereign and `whole`, as the other lane did; the veiled line deletes `lordsKin`; the lord's kindred and
+  the Welsh-named block after the own-trade fold; `ending`, `womans` and `lead` before the house; the house's particle and
+  daughter's form and its re-pick; the loop passes `{ ...input, given }` and joins `lead`; the last return's re-pick.
+- `nameForms.js`: `celtic.compoundGiven` takes eight names.
+- `representatives.js` and `castPowers.js`: one member `lordSeat: lordSeatOf(...)` in the naming line, and `lordSeatOf`
+  in the import from `nameMaker.js`.
+- `namesInSentences.walker.test.js`: the filter of two words leaves `peopleOf` (N-132 point 2 (b), which names the other
+  lane's next builder for the same change: the same line leaves on both).
+PINS BOTH LANES MAY MOVE: `holderTitleForms` KEEP r2r-city-1, "Ide O'Flaherty" to "Mugain ingen Pátraic": made again on
+the merged tree. `bar3PeopleTies` KEEP rests on r2r-hamlet-21, a Slavic-inspired town: this lane's Slavic-inspired row
+moves it (not yet built).
+
+## RESUME PLAN (current: a successor on another account starts here alone)
+
+Read COMMON, the start file B-1 (and by its pointer start files 8, 7, 6), this STATE whole, the other lane's newest STATE
+part (`git show origin/lane/name-forms-build-2026-12-13:docs/chair/2026-12-13/nineteenth/name-forms-build/STATE.md`) and
+every chair entry newer than N-134 naming this lane. Remake scratch: a base worktree at this lane's tip outside the
+repository (`git worktree add --detach`, `node_modules` linked); the births probe (plain node: import the tree's
+`generateSettlementPipeline`, `birthConfig` and `loadGenerationLawPayloads` from `densityCreateBoundary.js`,
+`DEFAULT_CONFIG`, and `censusPlan`, `configOf` from `tests/components/pageCensusWalk.shared.mjs`; the banked 720 and five
+fresh a culture and size, culture set in the config; a sha256 of every string of each record). THE EDGE GUARD before a
+push that changes an import under `src`: 2 of 3 red at this base, four edges, none to be added.
+1. UNIT 1 IS BUILT AND PUSHED: the Celtic-inspired row (`8aa9364bf3`), its pin (`b8024c79f9`), the walker (`fcbe468f9c`).
+2. NEXT: THE SLAVIC-INSPIRED ROW, one commit, as NAME FORMS BUILD 5's RESUME PLAN item 2 words it (N-28 point 3, N-29; its
+   table of every East block man's given name with its short and full form and the woman's of each), the Rus' of the
+   second reading built in (`names-check/FOR-THE-BUILDER.md` at `b046a89f8cde`, 25 men and 22 women; their convention,
+   modern English transliteration with "-ia"), the given names from the row's own pools in the other lane's form, red
+   first, the readers proven, ten people a tier. It moves `bar3PeopleTies` KEEP (r2r-hamlet-21): re-pin it under N-96
+   (a) and list it above. Read N-28 and N-29 first.
+3. THEN THE GREEK-INSPIRED ROW (N-29 point 4, N-34 point 4, row GR-K2 at `0fba2221f8d3`), with the guard's rows (N-124
+   point 5 (b): the swaps marked POINT 4 in LISTS CHECK 1's file, and N-41 point 7 (e)'s seven whole names).
+4. Never the Norse- or the Latin-inspired rows, the strays' unit, one people a town, or the culture to be made two.
