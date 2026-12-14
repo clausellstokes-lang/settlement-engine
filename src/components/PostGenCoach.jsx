@@ -243,8 +243,9 @@ export default function PostGenCoach() {
     ? savedSettlements.find(e => String(e?.id) === String(activeSaveId)) : null;
   const canShareNow = signedIn && !!activeSave && isSaveActive(activeSave);
   const guide = buildNextSteps({ settlement, canSave, signedIn, libraryFull, saved, canExportNow, canRefineNow, canShareNow });
-  // A step with an action bears it on its own label: the share step opens the save's own page, where the sharing is.
-  const actions = { share: () => navigate('settlements', { params: { id: activeSaveId } }) };
+  // A step with an action bears it on its own label: the share step opens the save's own page with its sharing panel open
+  // (T-5 point 6 (b)). The card is shown on /create alone, so the address always changes and the press is never idle.
+  const actions = { share: () => navigate('settlements', { params: { id: activeSaveId }, state: { panel: 'share' } }) };
   const panels = guide.steps.map((s2, i) => ({ label: s2.label, hint: s2.hint, primary: i === 0, action: actions[s2.id] }));
   const total = panels.length;
   const safeStep = Math.min(step, total - 1);

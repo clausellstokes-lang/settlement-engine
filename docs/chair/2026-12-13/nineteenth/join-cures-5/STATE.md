@@ -1044,6 +1044,7 @@ point 6, T-6 point 5, T-16 point 7, T-17 point 3, T-18 (the entry that seats thi
 | unit | what | state | commit |
 |---|---|---|---|
 | 1 | ONE MERGE OF THE JOIN: `lane/fifth-join-2026-12-13` at `a0e86455f4bd09a54730da10eeb88b6959e53ac9` (merge 49, PLAIN LAST 4, and the joiner's STATE), as the seating message names it (the join's lane had moved on to `499b5ef1dc85`; not merged). No conflict, `--no-ff`. The merged tree is the join's tree with this lane's own rows since merge 48 upon it (the twelve files of FOR THE JOINER, JOIN CURES 12) and nothing else. By name after it: the edge guard and the guard of the app's own voice green, 7 of 7 | BUILT | `c713eb666` |
+| 2 | THE COACH'S ONE LINE: `src/components/PostGenCoach.jsx`'s share action hands `state: { panel: 'share' }` to `navigate`, so the step "Share with your players" lands on the save's page with the sharing panel open (JOIN CURES 12 unit 3 reads it on mount). Red first in `tests/components/postGenCoach.test.jsx` (`expected null to deeply equal { panel: 'share' }`), green 42 of 42; plant `{ panel: 'shares' }` red, taken out, sha256 `6657132b1111e3aa5d01edffa5842c81de1cbc6b4fced4a49d88c8bcafabbe83` equal. MEASURED: the card of next steps has one host, `PostGenCoach` (mounted in the shell, `src/App.jsx` `<PostGenCoach key={view} />`), and its whisper's origin is `['generate']` alone (`src/domain/display/guidanceRegistry.js`), so it shows on `/create` and nowhere else (the page-of-origin case pins it absent on `/settlements/:id`); the step's address is always `/settlements/:id`, so `navigate` never meets an equal address and THE STEP NEVER DOES NOTHING. No such place; no second red owed | BUILT | this commit |
 
 ## RESUME PLAN (JOIN CURES 13; a successor ON ANOTHER ACCOUNT starts here alone)
 
@@ -1051,10 +1052,7 @@ point 6, T-6 point 5, T-16 point 7, T-17 point 3, T-18 (the entry that seats thi
    check `git rev-parse HEAD` against it. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the record
    (`lane/chair-2026-11-08`), your own start file there, the chair's entries in `CHAIR-HANDOFF-TWENTIETH.md` newer than
    T-18 that name this seat or lane, then this section.
-2. BUILT: unit 1 (above).
-3. OWED, in this order (START-JOIN-CURES-13 units 2 to 6): the coach's one line (`src/components/PostGenCoach.jsx`'s share
-   action hands `state: { panel: 'share' }` to `navigate`; red first in `tests/components/postGenCoach.test.jsx`; one plant;
-   every place the card of next steps is shown measured, and where the step can be pressed on the save's own page the
-   press opens the panel there too); the table after the merge; the sharing panel's refusal measured and its lines
+2. BUILT: units 1 and 2 (above).
+3. OWED, in this order (START-JOIN-CURES-13 units 3 to 6): the table after the merge; the sharing panel's refusal measured and its lines
    proposed by message (no word built before the chair signs); `domainAnyCastBaseline`'s six files (`supplyLaws`,
    `supplyAccount`, `supplyTownInputs`, `supplyLineWord`, `clergyLines`, `processorMatch`); the three small things.

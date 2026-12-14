@@ -350,7 +350,14 @@ describe('PostGenCoach — the step "Share with your players" (N-145 point 6)', 
     expect(step.closest('h3').parentElement.querySelector('p'), 'no sentence stands beside it').toBeNull();
     fireEvent.click(step);
     expect(window.location.pathname).toBe('/settlements/s1');
+    // T-5 point 6 (b), T-6 point 5: the press lands with the sharing panel open; the save's page reads this state on
+    // mount (src/components/SettlementDetail.jsx, `shareOpen`).
+    expect(window.history.state, 'the press hands the page the sharing panel').toEqual({ panel: 'share' });
   });
+
+  // THE STEP NEVER DOES NOTHING (T-18 point 7 (a)): `navigate` does nothing where the address asked for is the one
+  // shown. Measured: the card is shown on its origin alone (the whisper's `origin: ['generate']`, /create), never on the
+  // save's own page (the page-of-origin case on /settlements/:id below), so the press always changes the address.
 });
 
 describe('PostGenCoach — the page of origin (ODQ §934.29)', () => {
