@@ -280,3 +280,161 @@ file C-1 (and what it takes by pointer), this STATE whole, and every chair's ent
 commit), both rows tabled for the chair's ruling above, and this STATE. No birth moved; no shared file changed; nothing unpushed
 at the close. The rows are ruled and shown and the strikes made (the last commit); each second push is a builder's, one culture
 a sitting.
+
+# NAME FORMS C 2: STATE, CARRIED ON
+
+A builder seat of the twentieth chair (the chair is `session_01ACmDYYYmz4JBoaSY4q4gBe`), session `session_01ACmDYX2dVD2vZoWRxsDMgq`, seated 2026-12-14 on
+`START-NAME-FORMS-C-2.txt` (the record at `b00f8b576b8a`, its sha256 `d2ad5c50...438d5d` matched), the successor of NAME FORMS
+C 1 by pointer. Its lane read by name at seating: `289380fc22988f81529765eb6e0bc190cd0b4790`, equal to HEAD letter for letter.
+Read: COMMON-TWENTIETH whole, the start files C-2, C-1, B-1's named paragraphs, BUILD-9; N-20 points 2 to 6, N-21 point 2, N-34
+point 3, N-77 points 1 and 2, N-132, N-137 point 3, N-138 point 4, N-141 point 4, N-142 point 6, N-143 point 6, T-1; NAME FORMS
+MEASURE 2's report (its Arabic- and Steppe-inspired tables); this STATE.
+
+## STEP 1, THE BASE (by message at 16:10 UTC, asking nothing)
+
+Deepened; `npm ci` exit 0; the three push gates 0, 0, 0. The base figures are NAME FORMS C 1's close (N-96 (d)).
+
+## UNIT 1, THE ARABIC-INSPIRED ROW, ITS SECOND PUSH: THE ROW WIRED INTO THE MAKER
+
+- `nameFormRows.js`: THE ROW `arabic` (forms A1 `father`, A2 `tradeOwn`, A3 `tradeInherited`, A4 `origin`, A5 `family`, A6
+  `tribe`, A7 `nickname`, A8 `kunya`, A9 `house`, A10 `sovereign`, A11 `honorific`, A12 `client`; five more form kinds in the
+  type). Weights: the measure's table as ruled. The middling A1 30, A2 20, A3 10, A4 12, A5 8, A6 5, A7 10, A8 5; the countryfolk
+  A1 45, A2 15, A6 15, A7 15, A8 10; the high a fifth the house, a fifth the court's honorific, the rest the middling's in
+  proportion (the bishop the same); the lord's servants A12 60, the rest the countryfolk's in proportion; the noble A9; the
+  ruler A10. NO ONE NAME ALONE at any tier (N-20 point 3 (c)).
+- `nameFormPoolsArabic.js`: `ARABIC_POOLS`, the pools as the row reads them (the houses as the seats of the town's noble powers,
+  by the maker's one rule of seats; the name of honour's sons the men's names but "Said").
+- `nameMaker.js`: ONE BRANCH, `arabicName`, taken where the row's pools say `arabic`; no other culture's path changes. A form a
+  card may not bear gives its weight to the everyday forms in proportion: the own trade where the face has no trade's word or
+  the card is veiled; the court's honorific on a woman or a veiled card; the house on a veiled card; the house served where the
+  town holds no house. The name of honour: the table's share, doubled for a woman, four in ten for an elder or headman of the
+  countryfolk. A woman: "bint", her names of belonging in "-iyya", "Umm", "al-Malika"; no pair of `ARABIC_PAIRS_OF_HISTORY`; a
+  veiled card's father's trade is never its own trade's word; no whole name twice at the draw.
+- `nameForms.js`: the row's declarations: "ibn" and "bint" read a father; "the" a byname, plain; THE PART BEFORE THE GIVEN NAME,
+  DECLARED WHOLE (N-141 point 4 (d)): `leading` (the five titles of reign, "al-Malika", the eight honorifics) and `kunya` ("Abu"
+  and "Umm", each with each of the 89 sons' names).
+- `nameParts.js`, THE SHARED READER'S HUNK (for the chair, line by line; the line numbers are the tree's): lines 10 to 12 (the
+  rule's step 3 in the header: after a declared leading part, the word after it is the given name); line 30 (the type: `lead`);
+  line 46 (the closed set `leads`); line 51 (each row's `leading` whole, and each kunya word with each name, whole); line 58
+  (`leads` longest first); line 77 (`lead: null` in the parts); lines 92 to 94 (the reader takes a declared leading part off the
+  head of the words, where a word follows it, and keeps it as `lead`); line 101 (a name of a leading part and a given name alone
+  gives that given name as its later mention). Twelve lines in, five out; today's names read as before (the parity arm below).
+- `traditionDescription.js` (THE GUARANTEE, one line, 640): the held-word rule holds neither "Abu" nor "Umm", as it holds no
+  particle ("ibn" and "bint" are particles, so they leave with no change).
+- THE GUARANTEE'S CASES: `nameRowsArabic.test.js` (10 more, 26 with `nameFormsGuarantee.test.js`'s one more: the later mention
+  reads the given name after a leading part; the held-word rule never holds "Abu", "Umm", "ibn", "bint"; "by surname" never said
+  of such a name; today's "Yusuf al-Khayyat" as today). RED FIRST at `289380fc2`: 9 of the 10 row cases and the guarantee's
+  case red; the one green there is the veiled card's (vacuous with no row). PLANTS, each red and taken out: the reader's leading
+  part off reds 5 (the readers', the given name's, the noble's, the high's, the guarantee's), sha256 `nameParts.js`
+  `03960bdf3460f4ee` before and after; the veiled card's own trade check off in the father's trade reds the veiled case alone,
+  `nameMaker.js` `27f1c75ee66f22a2` before and after. 26 of 26 on the tree; `nameParts`, `nameMaker`, `nameMakerWiring` and the
+  four other rows' guards green by name.
+- BIRTHS (`nfc2-<culture>-<size>-<0..2>`, 198, eleven cultures, base `289380fc2` beside the tree): THE OTHER TEN CULTURES' 180
+  BYTE FOR BYTE; THE 18 ARABIC-INSPIRED MOVE, the same cards by id in all 18; NO TOWN'S NAME MOVES. Whole-name namesakes in the 18:
+  4 before, none after.
+- N-20 POINT 6 (f), A LEADING "al-" AT A SENTENCE'S HEAD, MEASURED: over the 18 births' 72,963 strings, base 0, tree 8, every one
+  of them one card (a woman who rules, "al-Malika Zubaida"), three of them sentences that open with her name (the ties' and the
+  dealings' lines). NAMED, NOT BUILT (N-77 point 1 (e)): a capital at a sentence's head is a hunk in the shared composers, beyond
+  the row's files; the chair may order it. The later mention never opens "al-" by a leading part (it prints the given name).
+- THE EDGE GUARD (an import under `src` changed: the row's pools): 2 of 3 red, the same output as at `289380fc2`; no edge added.
+
+### WORDS A VISITOR WILL READ: ten people a tier, old beside new (the first Arabic-inspired birth of each tier, `nfc2-arabic-<size>-0`; a thorp has one card, a hamlet five)
+
+| tier | card | old | new |
+|---|---|---|---|
+| thorp | the boat-master | Karima al-Din | Khayzuran bint Taha |
+| hamlet | the peat-master | Lubna al-Malik | Maymuna the Lame |
+| hamlet | the quarry master | Hasan ibn Ahmed | Kamil al-Asadi |
+| hamlet | the dairy farmer | Tamara al-Malik | Fatima the One-Eyed |
+| hamlet | the militia captain | Farid al-Jabbar | Imad ibn Majid |
+| hamlet | the hedge wizard | Khalid al-Dimashqi | Nasr al-Thaqafi |
+| village | the priestess | Ibtisam al-Ghazali | Bahija bint Saqr |
+| village | the miller | Omar al-Kindi | Ziyad ibn Hamid |
+| village | the investigator | Abdullah ibn Ahmed | Laith the One-Eyed |
+| village | the carpenter | Akhtar al-Malik | Othman al-Tamimi |
+| village | the cobbler | Asad al-Misri | Abu Hasan Karim |
+| village | the thatcher | Abir al-Ghazali | Khawla the Lame |
+| village | the stable keeper | Sadiq al-Amin | Tariq al-Jabiri |
+| village | the smith | Malik al-Mawsili | Abu Qudama Umar |
+| town | the senior guild master | Umar al-Tabari | Abbas al-Karimi |
+| town | the master smith | Tamim al-Isfahani | Taha al-Sulami |
+| town | the senior priest | Daoud al-Jazari | Majid al-Karimi |
+| town | the tavern keeper | Ghazi ibn Rushd | Abu Tariq Nasir |
+| town | the customs collector | Aisha al-Dimashqi | Fatima al-Jabaliyya |
+| town | the senior craft-guild master | Samira al-Hassan | Halima bint Yusuf |
+| town | the innkeeper | Tamara al-Basri | Yusra al-Hudhaliyya |
+| town | the coaching-inn keeper | Adel al-Jabbar | Hasan ibn al-Dabbagh |
+| town | the master butcher | Uqba al-Din | Basim ibn al-Khabbaz |
+| town | the watch captain | Abir al-Amin | Shifa bint Anwar |
+| city | the senior craft-guild master | Butheina al-Fasi | Maha al-Talliyya |
+| city | the banker | Daud al-Tusi | Nabil ibn al-Sayrafi |
+| city | the senior guild master | Zaid al-Baghdadi | Mustafa ibn Sulayman |
+| city | the network's head | Mariam al-Suri | Zainab bint Zubayr |
+| city | the innkeeper | Samir al-Libi | Nasir ibn Usama |
+| city | the lord | Anwar al-Amin | Sabir ibn Zakariya al-Mahmi |
+| city | the lady | Tabassum al-Masri | Asma bint Hamid al-Harashiyya |
+| city | the warehouse factor | Nasir al-Jabbar | Yahya the Lame |
+| city | the enchanter | Rashid ibn Rashid | Bashir ibn Farid |
+| city | the master of granaries | Ghalia al-Hakim | Naila bint al-Sabbagh |
+| metropolis | the garrison commander | Sabah al-Ghazali | Ghalia bint Waheed |
+| metropolis | the exchange master | Hasan al-Jabiri | Akram al-Sahli |
+| metropolis | the senior craft-guild master | Taha al-Libi | Zubayr al-Jabiri |
+| metropolis | the chief priest | Nasser al-Waqqas | Talib al-Jabiri |
+| metropolis | the senior priestess | Yara al-Jabbar | Karima al-Karimiyya |
+| metropolis | the lord | Faris al-Fasi | Jabir ibn Marwan al-Balawi |
+| metropolis | the lady | Khulood ibn Hazm | Hamna bint Luqman al-Nasihiyya |
+| metropolis | the senior guild master | Alaa al-Dimashqi | Amina bint Taha |
+| metropolis | the ferry keeper | Maha al-Rashidi | Zubaida al-Asadiyya |
+| metropolis | the master weaver | Hakim al-Yafi | Zayn al-Nuri |
+
+### THE MOVED REDS (the 26 holder files run by name, base `289380fc2` beside the tree): 22 red at the base, the base's own; 12 NEW, each resting on an Arabic-inspired born name; HELD, the next commit
+
+| file | case | what the tree gives | the cure owed |
+|---|---|---|---|
+| `personRenameAiCopyBar` | K12-S15 (F2), the bracketed people after the lost card | 150, not above the floor of 150 | THE FLOOR FALLS to 100, SIGNED BY THE CHAIR IN ADVANCE (N-132 point 2 (a)) |
+| `personRenameHeldForms` | K12-S2, C dp-town-297: "two Dalila al-Wahabis" | the premise is not found in the born town | the record as saved before the row (N-137 point 3 (a)) |
+| `faceHonorificsHolder` | KT1 KEEP: r2r-village-5 "Jassim al-Farabi", r2r-town-10 "Tamara al-Hassan" | the holders' names moved | name pins re-aimed to the same cards (N-96 (a)), or the saved record |
+| `seatHolderCard` | N2: r2r-town-1 "Tabassum al-Dimashqi" | the seat row names another | a name pin, the same card (N-96 (a)) |
+| `bar3People2Rows` | r2r-town-12 "Ola al-Amin", KEEP "Shahd al-Kindi" | the premises moved | the saved record (N-137 point 3 (a)) or each file's own re-pick |
+| `bar3PeopleTies` | r2r-hamlet-36 "Ghalia al-Jabbar ... Ziyad al-Hassan" | the premise moved | the same |
+| `bar4PeopleKinds` | C18833, C37293, C2708, C18802 ("Latifa al-Amin", "Bashir al-Jabbar", "Khulood al-Misri") | the premises moved | the same |
+| `tailTies2Batch1` | NOT (T3): r2r-thorp-13's passed threat | the tie no longer prints | confirm the town is Arabic-inspired first; else a STOP |
+
+## SIGNED BY THE SEAT (N-96) (NAME FORMS C 2)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `nameMaker.js` | (none) | the sovereign woman "al-Malika" with her given name alone, as the man bears his title | N-34 point 3 (b) ("as the man bears his title of reign"); the cheaper of two readings beside N-20 point 3 (e)'s house form |
+| `nameParts.js` | (none) | the later mention of a name with a leading part is the given name, the sovereign's too | N-141 point 4 (d) (newer) over N-20 point 6 (c)'s title of reign; no later mention then opens "al-" |
+| `nameParts.js` | (none) | the house's form (A9) reads "ibn" as a father's, so its later mention is the given name | the one reader's particle rule; N-141 point 4 (d); the cheaper reading beside N-20 point 6 (c)'s house name |
+| `nameFormPoolsArabic.js` | (none) | the kunya "Abu Said" never made | "Abu Said" is a given name of today's Steppe-inspired list: so no declared leading part is a given name, and no STOP arises |
+| `nameMaker.js` | (none) | a form a card may not bear gives its weight to the everyday forms in proportion; the kunya's share is the table's | "a face with no trade's word takes another form" (the RESUME PLAN); the table's shares kept |
+| `nameMaker.js` | (none) | the house served (A12) is the first house the town's ledger holds (the governing power's seat); with none, no client | the caller hands a servant no seat; no file outside the row's is changed for it |
+| `nameFormRows.js` | (none) | the bishop's weights the high's | as the Latin-inspired row; the record gives the Arabic-inspired bishop none |
+| `nameParts.test.js` | the parity arm: every list name as today; "Ahmad ibn Rushd" unread | the Arabic list's "ibn X" reads as the father's form; the unread case is "Lakshmi wife of Madhava" | a test re-aimed to the chair's ruled reading (N-20 point 6 (c)), each assertion exact |
+
+## FOR THE ONE WHO MERGES THE LANES (NAME FORMS C 2)
+
+- FILES OUTSIDE DOCS CHANGED ON THIS LANE (with C 1's four): `src/data/people/nameFormRows.js` (one import line; the row `arabic`;
+  its line in `NAME_FORM_ROWS`; five form kinds in the type), `src/data/people/nameForms.js` (the row `arabic`; two keys in the
+  type, `leading` and `kunya`), `src/data/people/nameParts.js` (THE HUNK IN THE SHARED READER, lines above),
+  `src/generators/people/nameMaker.js` (one line in `makeName`; the function `arabicName`), `src/domain/traditions/traditionDescription.js`
+  (line 640), `src/data/people/nameFormPoolsArabic.js` (`ARABIC_POOLS`); tests `nameRowsArabic.test.js`,
+  `nameFormsGuarantee.test.js` (one case), `nameParts.test.js` (two re-aims).
+- PINS BOTH LANES MAY MOVE: the bar's floor and count in `personRenameAiCopyBar` (and its sister), as each row moves them.
+
+## RESUME PLAN (NAME FORMS C 2's, current: a successor on another account starts here alone)
+
+Read COMMON-TWENTIETH, the start file C-2 (and what it takes by pointer), this STATE's C 2 part, and every chair's entry newer
+than T-1 naming this lane. Scratch is lost: remake a clean worktree of the base outside the repository (`git worktree add
+--detach`, `node_modules` linked) and, for births, a probe through a scratch vitest config (`mergeConfig` of the tree's
+`vite.config.js` by path, `test.dir` the probe's folder, `setupFiles: []`; births `nfc2-<culture>-<size>-<i>` by
+`generateSettlementPipeline` as `nameMakerWiring.test.js` makes them). THE EDGE GUARD before a push that changes an import under
+`src`: 2 of 3 red, the same output expected.
+1. THE ARABIC-INSPIRED ROW IS WIRED AND PUSHED (this commit). ITS TWELVE MOVED REDS (the table above) are the next commit, cured as
+   N-132 point 2 (a) and N-137 point 3 rule them, each listed; a red that rests on no Arabic-inspired born name is a STOP.
+2. THE STEPPE-INSPIRED ROW, its second push, as C 1's RESUME PLAN point 3 words it (T1 to T8; "of the", "son of", "daughter of",
+   "of", "the"; a wife's consort clan; never `STEPPE_NOT_DRAWN`; never "Bayan the Rich"; the lord's poorer clansmen where the town
+   holds that power; one name alone three in ten of the countryfolk, under the guard; for a person of one name alone, a later
+   mention is the name itself, N-141 point 4 (e)). Red first, plants, births, ten a tier, the moved reds.
+3. THE CLOSE: `NAME FORMS C 2 BUILT <sha>` or `STOP <where>`.

@@ -8,6 +8,13 @@
 import { describe, expect, it } from 'vitest';
 import * as P from '../../../src/data/people/nameFormPoolsArabic.js';
 import { NAMING_DATA } from '../../../src/data/namingData.js';
+import * as maker from '../../../src/generators/people/nameMaker.js';
+import { NAME_FORM_ROWS } from '../../../src/data/people/nameFormRows.js';
+import { NAME_PART_DECLARATIONS } from '../../../src/data/people/nameForms.js';
+import { readNameParts } from '../../../src/data/people/nameParts.js';
+import { laterMentionWords } from '../../../src/data/people/personMention.js';
+import { familyNameOf } from '../../../src/domain/voices/roots.js';
+import * as STEPPE from '../../../src/data/people/nameFormPoolsSteppe.js';
 
 const LISTS = NAMING_DATA.arabic;
 /**
@@ -120,5 +127,164 @@ describe('the Arabic-inspired pools: no authored word without its ground; nothin
       expect(P.ARABIC_MEN, n).toContain(n);
     }
     for (const n of LISTS.femaleNames.filter((x) => !MARKED_GIVEN.includes(x))) expect(P.ARABIC_WOMEN, n).toContain(n);
+  });
+});
+
+/**
+ * THE ROW WIRED (NAME FORMS C 2, the row's second push): THE GUARANTEE'S CASES. The given names are the people's own; no one
+ * bears one name alone (N-20 point 3 (c)); a man "ibn", a woman "bint" and "-iyya"; the noble a house's name after the father's,
+ * the sovereign a title of reign before the name ("al-Malika" for a woman who rules), never a pair of history; six in ten of the
+ * lord's servants the house served; a fifth of the high a house, a fifth of the high men a court's honorific; the name of honour
+ * after a son at double weight for women; the own trade's word only where the face has one, never on a veiled card. THE PART
+ * BEFORE THE GIVEN NAME IS DECLARED DATA OF THE ROW (N-141 point 4 (d)): the one reader finds the given name after it, and the
+ * later mention, the family's reader and the town's ledger read that given name.
+ */
+const ROW = NAME_FORM_ROWS.arabic;
+const make = (/** @type {Record<string, any>} */ over) => maker.makeName({ culture: 'arabic', gender: 'male', given: 'Ahmed', second: 'al-Rashidi', value: 0.5, id: 'npc_x', tier: 'town', ...over });
+const many = (/** @type {number} */ n, /** @type {(i: number) => Record<string, any>} */ over) => Array.from({ length: n }, (_, i) => make({ id: `a${i}`, value: (i * 7919) % 10007 / 10007, ...over(i) }));
+const HELD = new Set(['al-Bahiri']); // a town whose governing power holds a house
+const STANDINGS = /** @type {Array<[string, Record<string, any>]>} */ ([
+  ['country', { tier: 'thorp' }], ['country', { tier: 'town', title: 'the miller' }], ['middling', { tier: 'city', title: 'the tailor' }],
+  ['middling', { tier: 'city', title: 'the guild master' }], ['high', { tier: 'city', title: 'the castellan' }],
+  ['servant', { houseKey: "Lord's reeve", heldSeats: HELD }], ['noble', { houseKey: 'Noble governor' }], ['sovereign', { houseKey: 'Royal seat' }],
+]);
+const iyya = (/** @type {string} */ w) => w.replace(/i$/, 'iyya');
+const NISBAS = [...Object.values(P.ARABIC_PLACE_WORDS), ...P.ARABIC_FAMILIES, ...P.ARABIC_TRIBES, ...P.ARABIC_HOUSES];
+const share = (/** @type {Array<{ form: string | null }>} */ xs, /** @type {string} */ f) => xs.filter((x) => x.form === f).length / xs.length;
+/** the given name of a made name, by its form: after a declared leading part, else the first word */
+const LEADS = [...P.ARABIC_REGNAL, P.ARABIC_REGNAL_WOMAN, ...P.ARABIC_HONORIFICS];
+
+describe('the Arabic-inspired row, wired: the guarantee', () => {
+  it('the row stands in the table and reads the pools', () => {
+    expect(ROW).toBeTruthy();
+    expect(ROW.pools).toBe(P.ARABIC_POOLS);
+    expect(P.ARABIC_POOLS.givens.male).toBe(P.ARABIC_MEN);
+    expect(P.ARABIC_POOLS.givens.female).toBe(P.ARABIC_WOMEN);
+  });
+  it('the given name is the people\'s own and reads back through the one reader; no one bears one name alone; a man bears "ibn", a woman "bint" and "-iyya"', () => {
+    for (const [, over] of STANDINGS) {
+      for (const sex of ['male', 'female']) {
+        const pool = sex === 'female' ? P.ARABIC_WOMEN : P.ARABIC_MEN;
+        for (const { name } of many(600, () => ({ gender: sex, ...over }))) {
+          const parts = readNameParts(name);
+          expect(pool, name).toContain(parts.given);
+          expect(name.split(' ').length, name).toBeGreaterThan(1);
+          const words = name.split(' ');
+          if (sex === 'female') {
+            expect(words, name).not.toContain('ibn');
+            expect(words[0], name).not.toBe('Abu');
+            for (const w of NISBAS) expect(words, name).not.toContain(w);
+          } else {
+            expect(words, name).not.toContain('bint');
+            expect(words[0], name).not.toBe('Umm');
+            expect(name, name).not.toMatch(/iyya\b/);
+          }
+        }
+      }
+    }
+  });
+  it('the noble bears the house after the father\'s, one house a noble power; the sovereign a title of reign before the name, "al-Malika" for a woman, never a pair of history', () => {
+    for (const sex of ['male', 'female']) {
+      for (const { name, form } of many(800, () => ({ gender: sex, houseKey: 'Noble governor', noblePower: 'the Diwan', seat: 'al-Balawi' }))) {
+        expect(form, name).toBe('house');
+        expect(name, name).toMatch(sex === 'female' ? / bint \S+ al-Balawiyya$/ : / ibn \S+ al-Balawi$/);
+      }
+      for (const { name, form } of many(800, () => ({ gender: sex, houseKey: 'Royal seat' }))) {
+        expect(form, name).toBe('sovereign');
+        const lead = readNameParts(name).lead;
+        expect(sex === 'female' ? [P.ARABIC_REGNAL_WOMAN] : P.ARABIC_REGNAL, name).toContain(lead);
+        expect(name.split(' ').length, name).toBe(2);
+        for (const pair of P.ARABIC_PAIRS_OF_HISTORY) expect(name.toLowerCase(), name).not.toBe(pair.toLowerCase());
+      }
+    }
+    const seats = maker.seatsFor('arabic', ['the Diwan', 'the Emirate'], NAME_FORM_ROWS, new Set(), 'seed-1');
+    expect(new Set(seats.values()).size).toBe(2);
+    for (const s of seats.values()) expect(P.ARABIC_HOUSES).toContain(s);
+  });
+  it('six in ten of the lord\'s servants bear the house served where the town holds one, and none where it holds none', () => {
+    const served = many(4000, () => ({ houseKey: "Lord's steward", heldSeats: HELD }));
+    expect(share(served, 'client')).toBeGreaterThan(0.55);
+    expect(share(served, 'client')).toBeLessThan(0.65);
+    for (const { name, form } of served) if (form === 'client') expect(name, name).toMatch(/^\S+ al-Bahiri$/);
+    for (const { form } of many(1000, () => ({ houseKey: "Lord's steward" }))) expect(form).not.toBe('client');
+  });
+  it('a fifth of the high bear a house of their own and a fifth of the high men a court\'s honorific; no woman and no other standing bears one', () => {
+    const men = many(4000, () => ({ tier: 'city', title: 'the castellan' }));
+    const women = many(4000, () => ({ tier: 'city', title: 'the castellan', gender: 'female' }));
+    for (const xs of [men, women]) { expect(share(xs, 'house')).toBeGreaterThan(0.17); expect(share(xs, 'house')).toBeLessThan(0.23); }
+    expect(share(men, 'honorific')).toBeGreaterThan(0.17);
+    expect(share(men, 'honorific')).toBeLessThan(0.23);
+    expect(share(women, 'honorific')).toBe(0);
+    for (const { name, form } of men) if (form === 'honorific') expect(P.ARABIC_HONORIFICS, name).toContain(readNameParts(name).lead);
+    for (const [standing, over] of STANDINGS) {
+      if (standing === 'high') continue;
+      for (const { form } of many(500, () => over)) expect(form === 'honorific' || (form === 'house' && standing !== 'noble')).toBe(false);
+    }
+  });
+  it('the name of honour after a son: one in twenty of the middling men, one in ten of the women; one in ten of the countryfolk men, one in five of the women; an elder or headman four in ten; never "Abu Said", never the bearer\'s own name', () => {
+    const at = (/** @type {Record<string, any>} */ over) => share(many(6000, () => over), 'kunya');
+    expect(at({ tier: 'city', title: 'the guild master' })).toBeGreaterThan(0.035); expect(at({ tier: 'city', title: 'the guild master' })).toBeLessThan(0.065);
+    expect(at({ tier: 'city', title: 'the guild master', gender: 'female' })).toBeGreaterThan(0.085); expect(at({ tier: 'city', title: 'the guild master', gender: 'female' })).toBeLessThan(0.115);
+    expect(at({ tier: 'thorp' })).toBeGreaterThan(0.085); expect(at({ tier: 'thorp' })).toBeLessThan(0.115);
+    expect(at({ tier: 'thorp', gender: 'female' })).toBeGreaterThan(0.18); expect(at({ tier: 'thorp', gender: 'female' })).toBeLessThan(0.22);
+    expect(at({ tier: 'village', title: 'the village elder' })).toBeGreaterThan(0.37); expect(at({ tier: 'village', title: 'the village elder' })).toBeLessThan(0.43);
+    for (const sex of ['male', 'female']) {
+      for (const { name, form } of many(3000, () => ({ tier: 'thorp', gender: sex }))) {
+        if (form !== 'kunya') continue;
+        const w = name.split(' ');
+        expect(w[0], name).toBe(sex === 'female' ? 'Umm' : 'Abu');
+        expect(`${w[0]} ${w[1]}`, name).not.toBe('Abu Said');
+        expect(w[1], name).not.toBe(w[2]);
+        expect(P.ARABIC_MEN, name).toContain(w[1]);
+      }
+    }
+  });
+  it('the own trade\'s word only where the face has one, and never on a veiled card; a veiled card bears no house, no honorific and no title', () => {
+    for (const { name, form } of many(2000, () => ({ tier: 'city', title: 'the tailor' }))) if (form === 'tradeOwn') expect(name, name).toMatch(/ al-Khayyat$/);
+    for (const { form } of many(2000, () => ({ tier: 'city', title: 'the guild master' }))) expect(form).not.toBe('tradeOwn');
+    for (const over of [{ tier: 'city', title: 'the tailor' }, { tier: 'city', title: 'the castellan' }, { houseKey: 'Noble governor' }, { houseKey: 'Royal seat' }]) {
+      for (const { name, form } of many(1500, () => ({ veiled: true, ...over }))) {
+        expect(['tradeOwn', 'house', 'honorific', 'sovereign', 'client'], name).not.toContain(form);
+        if (over.title === 'the tailor') expect(name, name).not.toMatch(/al-Khayyat/);
+      }
+    }
+  });
+  it('the readers: the later mention is the given name where the form ends in a father\'s name or trade, a nickname or opens with a part before the name, the last name where it ends in a name of belonging; the family\'s reader; the town\'s ledger reads the given name', () => {
+    const cards = [];
+    for (const [, over] of STANDINGS) for (const sex of ['male', 'female']) cards.push(...many(300, () => ({ gender: sex, ...over })));
+    for (const { name, form } of cards) {
+      const parts = readNameParts(name);
+      const last = name.split(' ').at(-1);
+      const byLast = ['tradeOwn', 'origin', 'family', 'tribe', 'client'].includes(String(form));
+      expect(laterMentionWords(name), name).toEqual(byLast ? [last, parts.given] : [parts.given]);
+      if (['kunya', 'sovereign', 'honorific'].includes(String(form))) { expect(parts.lead, name).toBeTruthy(); expect(familyNameOf(name), name).toBe(''); }
+      else expect(parts.lead, name).toBe(null);
+    }
+    const ledger = maker.townNamesOf([{ name: 'Abu Hasan Yusuf' }, { name: 'al-Mansur Harun' }, { name: 'Amin al-Dawla Bilal' }, { name: 'Umm Hasan Layla' }]);
+    expect([...ledger.takenGivens].sort()).toEqual(['Bilal', 'Harun', 'Layla', 'Yusuf']);
+  });
+  it('no whole name twice at the draw', () => {
+    const taken = new Set();
+    for (let i = 0; i < 400; i += 1) {
+      const { name } = make({ id: `t${i}`, value: (i * 7919) % 10007 / 10007, tier: 'thorp', gender: i % 2 ? 'female' : 'male', takenNames: taken });
+      expect(taken.has(name.toLowerCase()), name).toBe(false);
+      taken.add(name.toLowerCase());
+    }
+  });
+  it('the part before the given name is declared whole as data of the row: the titles, "al-Malika" and the honorifics, and the name of honour with each son\'s name; none is a given name of any culture\'s list or pool', () => {
+    const decl = NAME_PART_DECLARATIONS.arabic;
+    expect([...(decl.leading || [])].sort()).toEqual([...LEADS].sort());
+    expect(decl.kunya?.words).toEqual(['Abu', 'Umm']);
+    expect(decl.kunya?.names).toEqual(P.ARABIC_POOLS.kunyaSons);
+    expect(P.ARABIC_POOLS.kunyaSons).toEqual(P.ARABIC_MEN.filter((n) => n !== 'Said'));
+    const phrases = [...LEADS, ...(decl.kunya?.words || []).flatMap((w) => (decl.kunya?.names || []).map((n) => `${w} ${n}`))];
+    const givens = new Set([...Object.values(NAMING_DATA).flatMap((d) => [...(d.maleNames || []), ...(d.femaleNames || [])]),
+      ...Object.values(NAME_FORM_ROWS).flatMap((r) => [...(r.pools.givens?.male || []), ...(r.pools.givens?.female || [])]),
+      ...STEPPE.STEPPE_MEN, ...STEPPE.STEPPE_WOMEN]);
+    for (const p of phrases) {
+      expect(givens.has(p), p).toBe(false);
+      for (const g of givens) expect(g.startsWith(`${p} `), `${p} / ${g}`).toBe(false);
+    }
+    expect(readNameParts('Abu Said Temur').given).toBe('Abu'); // a given name of two words of today's lists reads as today
   });
 });

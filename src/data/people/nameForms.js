@@ -13,12 +13,19 @@
  *   - `marks`: a mark of a generation, after the whole name ("the Younger"); a Roman number after a mark is part of it.
  *   - `numbers`: whether a ruler's number (a Roman numeral) may follow the given name.
  *   - `compoundGiven`: given names of more than one word in that culture's lists.
+ *   - `leading`: A PART BEFORE THE GIVEN NAME, declared whole (NAME FORMS C 2; N-141 point 4 (d)): a title of reign, a court's
+ *     honorific; `kunya`: the name of honour, each of its words with each son's name after it ("Abu Ali"), declared whole the
+ *     same way. The reader finds the given name after a declared leading part and nowhere by shape; no leading part is a given
+ *     name of any culture's list or pool ("Abu Said", a given name of today's Steppe-inspired list, is never made).
  * `shared` holds what every culture reads: the veiled card's epithets (`generators/npcDisplayNames.js`), which today
  * already follow a name.
  */
 
 /** @typedef {{ words: string, reads: 'father' | 'place' | 'byname' | 'house', plain?: boolean }} NameParticle */
-/** @typedef {{ particles?: ReadonlyArray<NameParticle>, marks?: ReadonlyArray<string>, numbers?: boolean, compoundGiven?: ReadonlyArray<string> }} NameDeclarations */
+/**
+ * @typedef {{ particles?: ReadonlyArray<NameParticle>, marks?: ReadonlyArray<string>, numbers?: boolean, compoundGiven?: ReadonlyArray<string>,
+ *   leading?: ReadonlyArray<string>, kunya?: { words: ReadonlyArray<string>, names: ReadonlyArray<string> } }} NameDeclarations
+ */
 
 /** @type {Readonly<Record<string, NameDeclarations>>} */
 export const NAME_PART_DECLARATIONS = Object.freeze({
@@ -62,5 +69,24 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
       Object.freeze({ words: 'the', reads: 'byname', plain: true }),
     ]),
     marks: Object.freeze(['the Younger']),
+  }),
+  arabic: Object.freeze({
+    particles: Object.freeze([
+      Object.freeze({ words: 'ibn', reads: 'father' }),
+      Object.freeze({ words: 'bint', reads: 'father' }),
+      Object.freeze({ words: 'the', reads: 'byname', plain: true }),
+    ]),
+    leading: Object.freeze(['al-Mansur', 'al-Muzaffar', 'al-Ashraf', 'al-Muayyad', 'al-Kamil', 'al-Malika', 'Amin al-Dawla',
+      'Amid al-Dawla', 'Makin al-Dawla', 'Alam al-Dawla', 'Afif al-Dawla', 'Mamun al-Dawla', 'Wajih al-Dawla', 'Humam al-Dawla']),
+    kunya: Object.freeze({
+      words: Object.freeze(['Abu', 'Umm']),
+      names: Object.freeze(['Abbas', 'Abdullah', 'Adel', 'Adnan', 'Ahmad', 'Akram', 'Amir', 'Anwar', 'Arif', 'Asad', 'Aziz',
+        'Badr', 'Bashir', 'Basim', 'Bilal', 'Dawud', 'Fadl', 'Farid', 'Faris', 'Fuad', 'Ghalib', 'Ghazi', 'Hakim', 'Hamid', 'Harun',
+        'Hasan', 'Hilal', 'Husayn', 'Ibrahim', 'Idris', 'Imad', 'Isa', 'Ishaq', 'Jabir', 'Jalal', 'Jamal', 'Jibril', 'Kamal',
+        'Kamil', 'Karim', 'Khalid', 'Laith', 'Latif', 'Luqman', 'Majid', 'Malik', 'Mansur', 'Marwan', 'Mazin', 'Musa', 'Mustafa',
+        'Nabil', 'Naji', 'Nasir', 'Nasr', 'Obaid', 'Othman', 'Qasim', 'Qudama', 'Rafiq', 'Rashid', 'Riyad', 'Saad', 'Sabir',
+        'Sadiq', 'Salim', 'Samir', 'Saqr', 'Sharif', 'Sulayman', 'Taha', 'Talib', 'Tamim', 'Tariq', 'Umar', 'Uqba', 'Usama',
+        'Wadih', 'Waheed', 'Walid', 'Yahya', 'Yaqub', 'Yusuf', 'Zakariya', 'Zayd', 'Zayn', 'Ziyad', 'Zubayr', 'Zafar']),
+    }),
   }),
 });

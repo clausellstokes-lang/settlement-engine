@@ -7,7 +7,9 @@
  * every culture's rows together; a row that joins there is read here with no change of code):
  *   1. a bracketed qualifier at the end ("(the miller)") is set aside; a name that opens "The " is a description;
  *   2. a mark of a generation at the end ("the Younger", "the Younger II") is set aside as the mark;
- *   3. the given name is the first word, or a declared given name of more words where the name opens with one;
+ *   3. the given name is the first word, or a declared given name of more words where the name opens with one; where the name
+ *      opens with a declared leading part (a title of reign, a court's honorific, a name of honour: N-141 point 4 (d)), the word
+ *      after it, and a later mention prints that given name;
  *   4. a Roman number straight after the given name is a ruler's number;
  *   5. a declared particle after that ("von", "mac", "son of", "of", "the") opens the second part and says what it is;
  *      with none, the rest of the name is the second part;
@@ -25,7 +27,7 @@ import { NAME_PART_DECLARATIONS } from './nameForms.js';
 /**
  * @typedef {{ description: boolean, given: string, number: string | null, particle: string | null,
  *   reads: 'father' | 'place' | 'byname' | 'house' | null, second: string | null, mark: string | null, qualifier: string | null,
- *   later: string[] }} NameParts
+ *   later: string[], lead: string | null }} NameParts
  */
 
 const ROMAN = /^(?:X{0,3})(?:IX|IV|V?I{0,3})$/;
@@ -41,16 +43,19 @@ function closedSetsOf(table) {
   /** @type {Map<string, NameParticle>} */ const particles = new Map();
   /** @type {Set<string>} */ const marks = new Set();
   /** @type {Set<string>} */ const compounds = new Set();
+  /** @type {Set<string>} */ const leads = new Set();
   for (const row of Object.values(table)) {
     for (const p of row.particles || []) if (!particles.has(p.words)) particles.set(p.words, p);
     for (const m of row.marks || []) marks.add(m);
     for (const g of row.compoundGiven || []) compounds.add(g);
+    for (const l of [...(row.leading || []), ...(row.kunya?.words || []).flatMap((w) => (row.kunya?.names || []).map((n) => `${w} ${n}`))]) leads.add(l);
   }
   const byLength = (/** @type {string} */ a, /** @type {string} */ b) => b.split(' ').length - a.split(' ').length || b.length - a.length;
   return {
     particles: [...particles.values()].sort((a, b) => byLength(a.words, b.words)),
     marks: [...marks].sort(byLength),
     compounds: [...compounds].sort(byLength),
+    leads: [...leads].sort(byLength),
   };
 }
 
@@ -69,7 +74,7 @@ export function readNameParts(name, table) {
   const bare = q ? q[1] : raw;
   const qualifier = q ? q[2] : null;
   /** @type {NameParts} */
-  const out = { description: false, given: '', number: null, particle: null, reads: null, second: null, mark: null, qualifier, later: [] };
+  const out = { description: false, given: '', number: null, particle: null, reads: null, second: null, mark: null, qualifier, later: [], lead: null };
   if (/^The\s/.test(bare)) return { ...out, description: true, given: bare, later: [`the${bare.slice(3)}`] };
   let words = bare.split(/\s+/).filter(Boolean);
   if (!words.length) return out;
@@ -84,14 +89,16 @@ export function readNameParts(name, table) {
       break;
     }
   }
-  // 3. the given name
+  // 3. the given name, after a declared leading part where the name opens with one (N-141 point 4 (d))
+  const lead = sets.leads.find((l) => { const lw = l.split(' '); return words.length > lw.length && lw.every((w, i) => words[i] === w); });
+  if (lead) { out.lead = lead; words = words.slice(lead.split(' ').length); }
   const compound = sets.compounds.find((g) => { const gw = g.split(' '); return gw.length < words.length + 1 && gw.every((w, i) => words[i] === w); });
   const givenLength = compound ? compound.split(' ').length : 1;
   out.given = words.slice(0, givenLength).join(' ');
   let rest = words.slice(givenLength);
   // 4. a ruler's number
   if (rest.length && isRoman(rest[0])) { out.number = rest[0]; rest = rest.slice(1); }
-  if (!rest.length) return out; // one name alone: printed whole at every mention, as today's one-word name
+  if (!rest.length) return lead ? { ...out, later: [out.given] } : out; // one name alone: printed whole at every mention, as today's one-word name
   // 5. a declared particle opens the second part
   const particle = sets.particles.find((p) => { const pw = p.words.split(' '); return rest.length > pw.length && pw.every((w, i) => rest[i] === w); });
   if (particle) {

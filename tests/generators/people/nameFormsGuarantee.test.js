@@ -6,11 +6,14 @@
  *   - the held-word rule takes a name's own words and never a particle of the table of forms ("von" in "Vonbrand");
  *   - the tie line that says a person is called "by surname" is said only of a person who bears a second part.
  * Today's names read as today: each arm holds a two-part name to its old result.
+ * A PART BEFORE THE GIVEN NAME (NAME FORMS C 2; N-141 point 4 (d)): the later mention reads the given name after it; the held-word
+ * rule holds neither "Abu" nor "Umm", as it holds no particle; "by surname" is never said of a name with no second part after it.
  */
 import { describe, expect, it } from 'vitest';
 import { rosterFramer } from '../../../src/generators/npc/rosterFrame.js';
 import { holdsAName } from '../../../src/domain/traditions/traditionDescription.js';
 import { STRESS_ECONOMIC_EFFECTS } from '../../../src/data/npcData.js';
+import { laterMentionWords } from '../../../src/data/people/personMention.js';
 
 describe('NAME FORMS: the guarantee, in the readers the forms reach', () => {
   it('the framer masks a name as a name, never inside another word', () => {
@@ -42,5 +45,25 @@ describe('NAME FORMS: the guarantee, in the readers the forms reach', () => {
     expect(king).not.toMatch(/by surname/);
     // today's shape, as today
     expect(desc({ name: 'Hans Müller' }, { name: 'Grete Weber' }, at)).toBe('Hans Müller married into Grete Weber\'s family. Grete Weber opposed the match and still calls Hans Müller by surname.');
+  });
+
+  it('a part before the given name: the later mention reads the given name after it; the held-word rule never holds "Abu", "Umm", "ibn" or "bint"; "by surname" never said of it', () => {
+    expect(laterMentionWords('Abu Hasan Yusuf')).toEqual(['Yusuf']);
+    expect(laterMentionWords('Umm Hasan Layla')).toEqual(['Layla']);
+    expect(laterMentionWords('al-Mansur Yusuf')).toEqual(['Yusuf']);
+    expect(laterMentionWords('Amin al-Dawla Yusuf')).toEqual(['Yusuf']);
+    expect(laterMentionWords('Yusuf ibn Ahmad')).toEqual(['Yusuf']);
+    expect(holdsAName('The Abundance Feast', ['Abu Hasan Yusuf'])).toBe(false);
+    expect(holdsAName('The Ummayr Rising', ['Umm Hasan Layla'])).toBe(false);
+    expect(holdsAName('The Ibnar Fire', ['Yusuf ibn Ahmad'])).toBe(false);
+    expect(holdsAName('The Bintley Flood', ['Layla bint Ahmad'])).toBe(false);
+    expect(holdsAName('The Yusufid Revolt', ['Abu Hasan Yusuf'])).toBe(true);
+    expect(holdsAName('The Hasanid Plague', ['Abu Hasan Yusuf'])).toBe(true);
+    const desc = STRESS_ECONOMIC_EFFECTS.family_complication.desc;
+    const at = desc.lines.findIndex((l) => /by surname/.test(String(l.line)));
+    for (const name of ['al-Mansur Yusuf', 'Abu Hasan Yusuf', 'Amin al-Dawla Yusuf']) expect(desc({ name }, { name: 'Layla bint Ahmad' }, at), name).not.toMatch(/by surname/);
+    // today's shape, as today
+    expect(laterMentionWords('Yusuf al-Khayyat')).toEqual(['al-Khayyat', 'Yusuf']);
+    expect(desc({ name: 'Yusuf al-Khayyat' }, { name: 'Layla bint Ahmad' }, at)).toMatch(/by surname/);
   });
 });

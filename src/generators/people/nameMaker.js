@@ -212,6 +212,7 @@ export function makeName(input, rows = NAME_FORM_ROWS) {
   const at = (/** @type {string} */ label) => keyed(input.value, input.id, label);
   const standing = standingOf(input);
   if (row.pools.roman) return romanName(row, input, standing, tier, rows); // the Latin-inspired row's own forms (NAME FORMS BUILD 10)
+  if (row.pools.arabic) return arabicName(row, input, standing, tier, rows); // the Arabic-inspired row's own forms (NAME FORMS C 2)
   const female = input.gender === 'female';
   // THE ROW'S OWN GIVEN NAMES (the Norse-inspired): re-picked from the people's pool by the keyed hash, no draw
   const given = row.pools.givens ? pickAt(row.pools.givens[female ? 'female' : 'male'], at('given')) : input.given;
@@ -334,6 +335,78 @@ function romanName(row, input, standing, tier, rows) {
     }
     first = first || name;
     if (!taken.has(name.toLowerCase()) && (form !== 'alone' || !input.takenGivens?.has(name))) return { name, form };
+  }
+  return { name: first || todaysName(input), form };
+}
+
+/**
+ * THE ARABIC-INSPIRED ROW'S NAME (NAME FORMS C 2; N-20 points 3 and 6, N-34 point 3, N-141 point 4 (d)). A given name of the
+ * people's own pools and, most often, the father's after it ("Yusuf ibn Ahmad", "Layla bint Ahmad"); else one further name: the own
+ * trade's word (only where the face has one, never on a veiled card), the father's trade ("ibn al-Haddad"), a home elsewhere, a
+ * family, a tribe, a nickname in plain English, or a name of honour before the name ("Abu Ali Yusuf", "Umm Ali Layla": doubled
+ * for a woman, four in ten for an elder or headman). The noble bears the father's with the house's name, the noble power's own;
+ * the sovereign a title of reign before the name ("al-Malika" for a woman), never a pair of history; a fifth of the high men a
+ * court's honorific before the name; the lord's servants six in ten the house served (the first house the town holds). A woman's
+ * name of belonging ends "-iyya". NO ONE NAME ALONE. A veiled card bears no own trade, no house and no honorific. A form a card
+ * may not bear gives its weight to the everyday forms, in proportion.
+ * @param {NameFormRow} row @param {NameInput} input @param {string} standing @param {string} tier
+ * @param {Readonly<Record<string, NameFormRow>>} rows
+ * @returns {{ name: string, form: string }}
+ */
+function arabicName(row, input, standing, tier, rows) {
+  const at = (/** @type {string} */ label) => keyed(input.value, input.id, label);
+  const p = row.pools;
+  const female = input.gender === 'female';
+  const title = String(input.title || '');
+  const taken = input.takenNames || new Set();
+  const served = [...(input.heldSeats || [])].find((s) => p.houses.includes(s)) || null;
+  const weights = weightsOf(row, standing, tier);
+  const table = Object.values(weights).reduce((a, b) => a + b, 0);
+  const everyday = ['father', 'tradeOwn', 'tradeInherited', 'origin', 'family', 'tribe', 'nickname', 'kunya'];
+  const drop = (/** @type {string} */ key) => {
+    const w = weights[key] || 0; delete weights[key];
+    const keys = everyday.filter((k) => weights[k]); const sum = keys.reduce((a, k) => a + weights[k], 0);
+    for (const k of keys) weights[k] += (w * weights[k]) / sum;
+  };
+  if (!p.tradeOf[title] || input.veiled) drop('tradeOwn');
+  if (female || input.veiled) drop('honorific');
+  if (input.veiled) drop('house');
+  if (!served) drop('client');
+  // THE NAME OF HONOUR: four in ten of an elder or headman; else the table's share, doubled for a woman (N-20 point 3 (c)), however
+  // the forms a card may not bear moved; the rest in proportion
+  const total = Object.values(weights).reduce((a, b) => a + b, 0);
+  const kunya = /\b(elder|eldest|headman)\b/.test(title) && standing === 'country' ? 0.4 : (female ? 2 : 1) * ((weightsOf(row, standing, tier).kunya || 0) / table);
+  if (weights.kunya) { for (const k of Object.keys(weights)) weights[k] *= (1 - kunya) / (1 - weights.kunya / total); weights.kunya = total * kunya; }
+  const entries = Object.entries(weights).filter(([, v]) => v > 0);
+  const sum = entries.reduce((a, [, v]) => a + v, 0);
+  let roll = at('form') * sum;
+  let form = entries[entries.length - 1][0];
+  for (const [key, v] of entries) { if (roll < v) { form = key; break; } roll -= v; }
+  const iyya = (/** @type {string} */ w) => (female ? w.replace(/i$/, 'iyya') : w);
+  const kin = female ? 'bint' : 'ibn';
+  const town = String(input.townName || '').toLowerCase();
+  const places = Object.entries(p.places).filter(([half]) => !town.includes(half.toLowerCase())).map(([, word]) => word);
+  const house = form === 'house' ? (standing !== 'servant' && input.seat) || seatsFor(input.culture, [String(input.id)], rows, input.heldSeats, input.birth).get(String(input.id)) : null;
+  /** @type {string | null} */ let first = null;
+  for (let k = 0; k < 24; k += 1) {
+    const pick = (/** @type {ReadonlyArray<string>} */ list, /** @type {string} */ label) => pickAt(list, at(k ? `${label}:${k}` : label));
+    const given = pick(p.givens[female ? 'female' : 'male'], 'given');
+    let name;
+    if (form === 'father') name = `${given} ${kin} ${pick(p.givens.male, 'father')}`;
+    else if (form === 'tradeOwn') name = `${given} ${p.tradeOf[title]}`;
+    else if (form === 'tradeInherited') { const trade = pick(p.trades, 'trade'); if (input.veiled && trade === p.tradeOf[title]) continue; name = `${given} ${kin} ${trade}`; }
+    else if (form === 'origin') name = `${given} ${iyya(pick(places, 'origin'))}`;
+    else if (form === 'family') name = `${given} ${iyya(pick(p.families, 'family'))}`;
+    else if (form === 'tribe') name = `${given} ${iyya(pick(p.tribes, 'tribe'))}`;
+    else if (form === 'nickname') name = `${given} ${pick(p.nicknames, 'nickname')}`;
+    else if (form === 'kunya') { const son = pick(p.kunyaSons, 'son'); if (son === given) continue; name = `${female ? 'Umm' : 'Abu'} ${son} ${given}`; }
+    else if (form === 'house') name = `${given} ${kin} ${pick(p.givens.male, 'father')} ${iyya(String(house))}`;
+    else if (form === 'sovereign') name = `${female ? p.regnalWoman : pick(p.regnal, 'regnal')} ${given}`;
+    else if (form === 'honorific') name = `${pick(p.honorifics, 'honorific')} ${given}`;
+    else name = `${given} ${iyya(String(served))}`;
+    if (p.pairsOfHistory.some((/** @type {string} */ pair) => pair.toLowerCase() === name.toLowerCase())) continue;
+    first = first || name;
+    if (!taken.has(name.toLowerCase())) return { name, form };
   }
   return { name: first || todaysName(input), form };
 }

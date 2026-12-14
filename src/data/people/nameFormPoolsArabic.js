@@ -1,8 +1,8 @@
 /**
  * data/people/nameFormPoolsArabic.js: THE ARABIC-INSPIRED ROW'S POOLS (NAME FORMS C 1, the row's first push; NAME FORMS MEASURE
  * 2's Arabic-inspired table as the nineteenth chair's N-20 points 2, 3 and 6 accepted it, N-34 point 3 amends it, and N-138 point
- * 4 (a) (ii) rules the authored names). DATA ONLY: NOTHING READS THIS FILE YET. The row that will read it joins `nameFormRows.js`
- * in the row's second push.
+ * 4 (a) (ii) rules the authored names). DATA ONLY. The row `arabic` of `nameFormRows.js` reads `ARABIC_POOLS` (NAME FORMS C 2,
+ * the row's second push; the maker's own branch, `nameMaker.js :: arabicName`).
  *
  * THE GIVEN NAMES are sorted from the culture's naming lists (`namingData.js :: arabic`): the entries the peoples' count marks as
  * the Arab people's own and leaves unmarked, one spelling a name (plain letters, no mark for the ayn or the hamza); with them the
@@ -169,4 +169,19 @@ export const ARABIC_GROUNDS = Object.freeze({
   'the Lame': 'al-Araj, a descriptive byname (a list of the bynames of al-Andalus; N-20 point 3 (a))',
   'the Tall': 'al-Tawil, a descriptive byname (the same)',
   'the One-Eyed': 'al-Awar, borne by two companions and a commander of the seventh century (a dictionary of names)',
+});
+
+/**
+ * THE POOLS AS THE ROW READS THEM (NAME FORMS C 2). The houses are the seats of the town's noble powers (one house a power, by the
+ * maker's one rule of seats); no home elsewhere is formed of two halves (the town's name never yields to one). The name of honour's
+ * sons are the men's names but "Said": "Abu Said" is a given name of today's Steppe-inspired list, so it is never made (the
+ * declared leading parts, `nameForms.js :: arabic`, hold the same names).
+ */
+export const ARABIC_POOLS = Object.freeze({
+  arabic: true,
+  givens: Object.freeze({ male: ARABIC_MEN, female: ARABIC_WOMEN }),
+  tradeOf: ARABIC_TRADE_OF, trades: ARABIC_TRADES, places: ARABIC_PLACE_WORDS, families: ARABIC_FAMILIES, tribes: ARABIC_TRIBES,
+  houses: ARABIC_HOUSES, seatPrefixes: ARABIC_HOUSES, seatEndings: Object.freeze(['']), originPrefixes: Object.freeze([]), originEndings: Object.freeze([]),
+  regnal: ARABIC_REGNAL, regnalWoman: ARABIC_REGNAL_WOMAN, honorifics: ARABIC_HONORIFICS, nicknames: ARABIC_NICKNAMES,
+  kunyaSons: Object.freeze(ARABIC_MEN.filter((n) => n !== 'Said')), pairsOfHistory: ARABIC_PAIRS_OF_HISTORY,
 });

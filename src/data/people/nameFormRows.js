@@ -20,6 +20,7 @@
 import { GERMANIC_POOLS } from './nameFormPoolsGermanic.js';
 import { NORSE_POOLS } from './nameFormPoolsNorse.js';
 import { LATIN_POOLS } from './nameFormPoolsLatin.js';
+import { ARABIC_POOLS } from './nameFormPoolsArabic.js';
 
 /** The houses whose face is a SOVEREIGN (NAME FORMS MEASURE 1's standings: the ruler of a Royal seat or a Palace). */
 export const SOVEREIGN_HOUSES = Object.freeze(['Royal seat', 'Palace/government complex']);
@@ -47,7 +48,7 @@ export const VILLAGE_LAND = Object.freeze([...LAND_AND_LOW_CRAFTS, 'the head she
   'the wildfowler', 'the thatcher', 'the peat-reeve', 'the carpenter', 'the smith', 'the maltster', 'the alewife',
   'the fishmonger', 'the boat-headman', 'the camp foreman', 'the headman', 'the village elder', 'the eldest']);
 
-/** @typedef {'alone' | 'roman' | 'tradeOwn' | 'tradeInherited' | 'father' | 'mother' | 'origin' | 'dwelling' | 'nickname' | 'byname' | 'tradeOrigin' | 'house' | 'sovereign' | 'office'} FormKind */
+/** @typedef {'alone' | 'roman' | 'tradeOwn' | 'tradeInherited' | 'father' | 'mother' | 'origin' | 'dwelling' | 'nickname' | 'byname' | 'tradeOrigin' | 'house' | 'sovereign' | 'office' | 'family' | 'tribe' | 'kunya' | 'honorific' | 'client'} FormKind */
 /** @typedef {{ kind: FormKind, kin: 'second' | 'stem' | 'house' | 'none', later: 'second' | 'house' | 'given' | 'whole', before: boolean, woman?: 'in' }} FormColumns */
 /** @typedef {Record<string, number> & { mix?: string, house?: number, houseTiers?: string[] }} StandingWeights */
 /**
@@ -177,7 +178,50 @@ const LATIN = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ (
 })));
 
 /**
+ * THE ARABIC-INSPIRED ROW (NAME FORMS C 2): NAME FORMS MEASURE 2's table as N-20 points 3 and 6 accept it and N-34 point 3 amends
+ * it; its forms are the maker's own branch (`nameMaker.js :: arabicName`). A1 `father` ("Yusuf ibn Ahmad"), A2 `tradeOwn`, A3
+ * `tradeInherited` ("ibn al-Haddad"), A4 `origin`, A5 `family`, A6 `tribe`, A7 `nickname`, A8 `kunya` ("Abu Ali Yusuf"), A9 `house`
+ * (the father's with the house's name), A10 `sovereign` (a title of reign before the name), A11 `honorific` (a court's, before the
+ * name), A12 `client` (the house served). NO ONE NAME ALONE (N-20 point 3 (c)). The high: a fifth a house of their own, a fifth of
+ * the men a court's honorific, the rest as the middling (the bishop the same); the lord's servants six in ten the house served,
+ * the rest as the countryfolk. The name of honour's weight is the maker's: doubled for a woman, four in ten for an elder.
+ */
+const ARABIC_MIDDLING = Object.freeze({ father: 30, tradeOwn: 20, tradeInherited: 10, origin: 12, family: 8, tribe: 5, nickname: 10, kunya: 5 });
+const ARABIC_HIGH = Object.freeze({ house: 20, honorific: 20, father: 18, tradeOwn: 12, tradeInherited: 6, origin: 7.2, family: 4.8, tribe: 3, nickname: 6, kunya: 3 });
+const ARABIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  forms: {
+    father: { kind: 'father', kin: 'none', later: 'given', before: false },
+    tradeOwn: { kind: 'tradeOwn', kin: 'none', later: 'second', before: false },
+    tradeInherited: { kind: 'tradeInherited', kin: 'none', later: 'given', before: false },
+    origin: { kind: 'origin', kin: 'second', later: 'second', before: false },
+    family: { kind: 'family', kin: 'second', later: 'second', before: false },
+    tribe: { kind: 'tribe', kin: 'second', later: 'second', before: false },
+    nickname: { kind: 'nickname', kin: 'none', later: 'given', before: false },
+    kunya: { kind: 'kunya', kin: 'none', later: 'given', before: true },
+    house: { kind: 'house', kin: 'house', later: 'given', before: false },
+    sovereign: { kind: 'sovereign', kin: 'none', later: 'given', before: true },
+    honorific: { kind: 'honorific', kin: 'none', later: 'given', before: true },
+    client: { kind: 'client', kin: 'house', later: 'second', before: false },
+  },
+  standings: {
+    sovereign: { sovereign: 1 },
+    noble: { house: 1 },
+    servant: { client: 60, father: 18, tradeOwn: 6, tribe: 6, nickname: 6, kunya: 4 },
+    high: ARABIC_HIGH,
+    bishop: ARABIC_HIGH,
+    middling: ARABIC_MIDDLING,
+    country: { father: 45, tradeOwn: 15, tribe: 15, nickname: 15, kunya: 10 },
+  },
+  alone: { thorp: 0, hamlet: 0, village: 0, town: 0, city: 0, metropolis: 0 },
+  womanEnding: 0,
+  marks: [],
+  numbers: { words: [], share: 0 },
+  pools: ARABIC_POOLS,
+  guard: { shorterThan: 0, words: [] },
+})));
+
+/**
  * THE ROWS, BY CULTURE. A culture with no row here is named by today's rule (`npcGenerator.js :: pickFirst`).
  * @type {Readonly<Record<string, NameFormRow>>}
  */
-export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE, latin: LATIN });
+export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE, latin: LATIN, arabic: ARABIC });
