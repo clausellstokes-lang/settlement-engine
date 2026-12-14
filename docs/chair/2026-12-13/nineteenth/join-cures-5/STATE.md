@@ -160,3 +160,89 @@ Every file this lane changes (none of the product's; `src` is untouched), and wh
 5. Scratch worktrees used for measures stood outside the repository and are not part of the lane.
 
 CLOSE: `JOIN CURES 5 BUILT <sha>`, said to the chair by message, when every row has its end.
+
+# JOIN CURES 6
+
+Seat: JOIN CURES 6, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), seated by N-116
+point 4 (a). Session: session_01FbPLbc3PusoUGbLxxdh79r. Lane: this one, `lane/join-cures-5-2026-12-14`, read by name at
+seating at `1a3eebe6ce412e543f2e686026b1569c5235d08d`, equal. Start file: `prompts/START-JOIN-CURES-6.txt` on the record at
+`67b78e19cb8b`, sha256 `c63ead1102734790f9025136e5044a913941f2c96e4c4bb0db26a426103814b0`, checked at seating; bound by
+pointer to `START-JOIN-CURES-5.txt` and through it to the earlier start files, narrowed by the release bar (N-77 points 1
+and 2) and by COMMON point 16.
+
+## STEP 1, THE BASE (05:56 to 06:06 UTC on 2026-12-14)
+
+The checkout unshallowed whole; `npm ci` exit 0. Unit 1's merge first; the hook's three gates at its push (06:02 UTC):
+ratchet 167 / 167, strict 1,113 / 1,113, lint 0 errors and 40 warnings, each equal to the joiner's. The walkers by name on
+the merged tree (05:59 UTC), equal to the joiner's table (its RESUME PLAN point 3), no refutation:
+
+| test | today | class | the move |
+|---|---|---|---|
+| `mutationCoverageManifest` TOTALITY | red 2: `edgeFunctions/retentionWarningPlaceholders.contract` (merge 22), `generators/claimsReadInHallForm` (merge 23) | (1) | unit 3 |
+| `negativeAssertionAnchor.walker` | red: `components/rumorsTabFaces` 4, `domain/rumors/rumorWords` 1, `domain/voices/voicesWhisper` 1 (merge 21) | (1) | unit 3 |
+| the same walker | `domain/voices/voicesBonds` 3 | (4) | PEOPLE VOICES 4 |
+| `presumedThings.walker` ARM 1 | 2 lines, `rumorLines.js` openTrade and `saidLines.js` law | (4) | PEOPLE VOICES 4 |
+| `presumedThings.walker` ARM 2 | green: the mill's 12 stay 0 on the merged tree | | struck |
+
+## THE UNITS (each a commit of its own)
+
+| unit | what | state | commit |
+|---|---|---|---|
+| 1 | ONE MERGE: `lane/fifth-join-2026-12-13` at `728f4b5e7c1866c2048bc5ca046e8668b268dc40` (the join after merge 23). No conflict. The one file both sides changed, `tests/lint/presumedThings.widened.register.json`, keeps both: this lane's sawmill row out (unit 8), the joiner's clergy row moved from `claimStanding.js` to `clergyLines.js`; it parses | BUILT, pushed | `a829063187` |
+| 2 | ROW F: A NAME PICKED FOR AN EVENT IS STORED WHOLE | BUILT (below) | this push |
+
+### ROW F, MEASURED AND BUILT
+
+THE MEASURE (06:06 to 06:26 UTC). `labelFromTarget` instrumented in a scratch worktree outside the repository and every
+test file that names a target or the event layer run by name (391 files): 44,562 calls from 43 test files, 164 distinct
+targets, every one a string. 147 hold no dot; 17 hold one dot after a prefix: `institution` 8, `faction` 5, `inst` 3, `npc`
+1. No raw name with a dot reached it; no target with two dots. The literal targets the tests write that did NOT reach it
+(`neighbour.X.rival` and the like in the traces' tests, `old.name_x` in a log line the record's mask reads) are not handed to
+it. The prefixes the code mints for a thing an event targets: `institution`, `faction`, `npc`, `stressor`, `resource`,
+`neighbour`, `tradeRoute`, and `fac` (the ladder's key and the sample town); `inst` is a fixture's short form (3 targets).
+
+THE CURE (`src/domain/events/mutateHelpers.js :: labelFromTarget`): a known kind's prefix (the nine above) is cut at the
+FIRST dot and the rest is the name whole; any other target is the name whole; `_` is still written as a space. THE GUARD,
+`tests/domain/events/pickedNameStoredWhole.test.js` (4 cases): a house, a power and a person picked with a dot are stored
+whole through `mutateSettlement`; the label of a known kind's prefix, `_`, empty and undefined. RED FIRST: 4 of 4 red on
+the base (" Mary's Chapel", " Brannoc", " Aldous Venn"). THE PLANT: the cut at the last dot put back: 4 of 4 red; restored,
+sha256 `eb460b7af841` equal. EVERY TARGET THE TESTS HAND IT TODAY YIELDS TODAY'S LABEL: 164 of 164, letter for letter. NO
+BIRTH MOVES: the module is reachable from the town's pipeline by import (`factionLabelClose.js` > `factionRename.js` >
+`personRename.js`), so the golden corpus's 525 towns were made on the base and on the cure in scratch worktrees: 525 of 525
+digests equal (525 distinct).
+
+WHAT A TOWN MADE BEFORE THE CURE STILL HOLDS, NAMED AND NOT MENDED: a name an event stored cut at its dot stays cut in that
+town; replaying that event (undo, rerun) now stores it whole.
+
+NAMED, NOT BUILT (beyond the bar): `src/domain/events/batch.js` and `src/domain/crisisLifecycle.js` keep their own copies of
+the last-dot cut (the batch's names of what a staged event makes, its message; a crisis's label), and `registry.js ::
+labelOf` cuts the same way for display. A batch still validates a dotted name, since its own cut agrees with itself.
+
+THE RUN ON THE CURE (06:32 to 06:35 UTC): 50 files by name (the 43 that reach the function, the guard, and the guards that
+read the file: `noLegacyFactionReaders.walker`, `ruinFilterRoster.walker`, `slugify.parity`, `domainAnyCastBaseline`, the
+two walkers that read every test file). 43 green; 7 red, EVERY ONE RED THE SAME ON THE BASE, run by name in a scratch
+worktree at `a829063187`; none names `mutateHelpers.js` or the new file. By file: TOTALITY and the anchors walker (unit 3's,
+as at step 1); `domainAnyCastBaseline` (13 files over baseline, the supply's, the rumors', the voices' and `clergyLines.js`:
+HELD FOR THE JOIN'S ONE SIGNING); FOUND, NAMED BY NO TABLE, NOT THIS UNIT'S, sent to the chair:
+`noLegacyFactionReaders.walker` (`src/domain/voices/cardsOf.js:420`, a read of `factions` on no row: the voices' file),
+`ruinFilterRoster.walker` 2 (`src/domain/rumors/rumorWords.js` and `townRumors.js` read the raw roster with no exemption:
+the rumors' files, merge 21), each a row that would let a file off a guard or a re-aim of the product's read: a kept stop;
+`components/institutionProvenanceBadges` 1 (the pill's legend asks "you or a dependency") and `store/personRenameGuardWide`
+1 (K12-S32), unclassed. And `sourceCitationIntegrity.walker` ARM 2, red the same at the base: two citations of
+`printedFigures.js` past its end since merge 23 shortened it, one in the veil's own STATE of the fifteenth chair and one in
+the eighteenth chair's engine step data: other seats' files, not edited here; named to the chair.
+
+## RESUME PLAN (JOIN CURES 6; kept current; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
+   it. Read COMMON-NINETEENTH.md and `prompts/START-JOIN-CURES-6.txt` on the record and the paragraphs it points to, the
+   chair's entries newer than N-116 naming this seat or lane, then this section. The base figures are step 1's above.
+2. BUILT: unit 1 (the merge, `a829063187`) and unit 2 (row F). Nothing of them is owed; the lane does not follow the join.
+3. NEXT, unit 3 (class (1), signed in advance): TOTALITY's two rows in `scripts/mutation-coverage-manifest.json`, each in
+   the form of its neighbours (`tests/generators/claimsReadInHallForm.test.js` on the tree's admitted ref, as unit 1 of
+   JOIN CURES 5 did; `tests/edgeFunctions/retentionWarningPlaceholders.contract.test.js` as its `edgeFunctions` neighbours
+   are), and the six anchors of merge 21 (`rumorsTabFaces` 4 at lines 51, 52, 63, 66; `rumorWords` 1 at 67;
+   `voicesWhisper` 1 at 55), each the positive form of the same assertion in the same test, true of the code, or an
+   `// anchored:` marker on the assertion's own line. NOT this lane's: `voicesBonds` 3 and ARM 1's two lines (PEOPLE
+   VOICES 4).
+4. Then unit 4: only what the chair names by message. Then the close: `JOIN CURES 6 BUILT <sha>`.
