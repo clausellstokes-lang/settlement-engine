@@ -1,0 +1,55 @@
+ENGINE-CURE 21: the start file (a builder seat of the nineteenth chair, the successor of ENGINE-CURE 20 BY POINTER:
+one unit, red first: AFTER A CHANGE OF RULING POWER THE POWERS' STORED SHARES TOTAL A HUNDRED; then the close; written
+03:41 UTC on 2026-12-14)
+
+You are ENGINE-CURE 21, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/engine-cure-2026-12-06`, which stands at the commit
+your seating message names (read your lane by name first; if its tip is not that commit, that is a STOP). Deepen a
+shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/engine-cure-2026-12-06`, never forced, never with --no-verify, only from the repository's own
+checkout, and never an equal head. NO PULL REQUEST.
+
+BY POINTER. `prompts/START-ENGINE-CURE-20.txt` in this chair's folder on the record binds you word for word, with your
+number read for its, in its paragraph BY POINTER (and through it START-ENGINE-CURE-19's: NOTHING ELSE IS YOURS; THE
+CLOCK; BESIDE YOU; YOUR LINE IS READ BOTH WAYS, with its rules for your messages; your close is `ENGINE-CURE 21 BUILT
+<sha>`) and in its paragraph SIGNED IN ADVANCE. Its two units are built and are not yours.
+
+YOU START FROM YOUR PREDECESSOR'S CLOSE AND FROM NOTHING ELSE OF ITS SESSION. Read, and no more: COMMON whole (point
+16 above all: it is newer than every start file of this lane); this file; of your lane's
+`docs/chair/2026-12-05/sixteenth/engine-cure/STATE.md` only the sections whose heads begin "ENGINE-CURE 20", and of
+those the last two above all: THE CHAIR'S RULING OF 02:58 UTC, and its RESUME PLAN FOR THE THIRD UNIT in six points;
+then the files that plan names.
+
+THE CHAIR'S RULING (N-110 point 7; N-112 point 4). A maker reaches a change of ruling power at launch (the event
+composer on a saved settlement's page in edit mode, behind none of the four closed doors), and after it the powers'
+stored shares total more than a hundred: a hundred and six after a coup, up to a hundred and thirty-nine after an
+election that reshapes the form. The Summary's bar, legend and copy text print each share against that sum. It is
+cured before release (the release bar's third kind: a town reads coherent).
+
+YOUR ONE UNIT: AFTER A CHANGE OF RULING POWER THE POWERS' STORED SHARES TOTAL A HUNDRED. Cured AT THE SOURCE, where
+the event writes the shares (`src/domain/rulingPower.js :: transferRulingPower`), by the rule the players' relabel
+already uses (`src/domain/display/printedFigures.js`: the largest remainder), BEFORE the words are set again, so that
+the words follow the new shares by your predecessor's own lines, unchanged. RED FIRST over the reader's thirteen
+targets, both causes, walked by the store's own action: before the cure, the totals your predecessor measured; after
+it EACH TOTAL IS A HUNDRED, THE ORDER OF THE POWERS IS UNCHANGED, NONE IS ADDED OR DROPPED beyond what the event
+itself adds, and NO SHARE IS NOUGHT THAT WAS NOT. One plant (the renormalisation taken out), the file's sha256 equal
+after. NO PRINT FILE IS TOUCHED: other lanes write those tabs.
+
+THE STOPS, each one line by message. (1) A reader of the stored shares that depends on the total as the event leaves
+it today. (2) A golden or a stored figure of BIRTHS that would move: the transfer is not on the birth road, so none
+should. (3) THE FIRST PAINT: it stands over its ceiling at your base and is HELD FOR THE OWNER'S ONE SIGNING. You
+raise no ceiling. You say the bytes your unit adds. If importing the rule pulls more than its own leaf onto the first
+paint, measure both ways (the import; the rule's few lines moved to a leaf of its own that both files read), TAKE THE
+SMALLER, and name it under SIGNED BY THE SEAT.
+
+A stored figure of an event's own test that moves is yours to move by the test's own predicate, listed old beside new
+under SIGNED BY THE SEAT (N-96) with one line of why.
+
+THE CLOSE: STATE under "# ENGINE-CURE 21"; FOR THE OWNER one table old beside new (of the twenty-six walks, each that
+moves: every power's share before and after, and its word where the word moved); FOR THE JOINER exactly which files
+you changed after your predecessor's close, for one small merge; the first-paint figures, base beside cure; a RESUME
+PLAN.
+
+YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+comes first. Every time you write comes from `date -u`.

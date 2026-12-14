@@ -8959,3 +8959,96 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     ENGINE-CURE 20, PLAIN REST 1, PLAIN BUILD 4, PLAIN DOSSIER 2, FIFTH JOIN 5, RUMORS 1. SEATED ONCE THIS ENTRY
     STANDS: HOSTED 1: ten of ten. THE NEXT PLACES THAT FREE, in this order: JOIN CURES 5 (to brief, after merge 16),
     LOOK FRAME 8, NAMES BUILD 6.
+
+- **N-112 THE OWNER'S WORD ON REPETITION; THE POWERS' WANTS STAND ON THE SERVED SIDE; THREE SEATS CLOSED, THREE
+  SEATED, ONE BRIEFED (written 03:43 UTC on 2026-12-14).**
+  - 1. THE OWNER'S TWO WORDS OF 2026-12-14 (about 03:22 and 03:33 UTC), STANDING, his to strike. First: "is it not
+    fair that anything that comes from a pool will ulitmately have repeats". Then: "no, i think we need to assume and
+    put it in there that expectation of repitition is to be expected and build around it to still feel different and
+    useful despite that". RULED: WORDS WILL REPEAT; WHAT THEY CARRY IS THE TOWN'S OWN (PICK-UP line "7d.").
+    - (a) NO REPEAT ACROSS TOWNS IS A DEFECT. Nothing is built, deepened or tuned to avoid one. WITHDRAWN BY NAME: the
+      chair's sentence of N-108 point 3 that the sameness of wording wants deeper pools, and its word to the owner of
+      about 03:25 UTC that it would deepen the pools most often met.
+    - (b) WITHIN ONE TOWN A LINE PRINTS ONCE. Read by the chair in the plan on the join's tree
+      (`src/domain/voices/voicePlan.js`: a line already printed on the page is skipped; three quotes a tab at most;
+      one quote a person a page). The pools there: 563 lines, each in four versions, in 101 pools.
+    - (c) EVERY NEW LINE AND EVERY RUMOR NAMES WHAT IS THE TOWN'S OWN wherever its ground holds it: a person by the
+      one name door, a house by its door, a good, a feature the record holds. Sent to PEOPLE VOICES 2 and RUMORS 1 at
+      03:35 UTC.
+    - (d) THE FACT BESIDE THE WORDS stands as ordered: the roots' line, the bond's line, and under a rumor the maker's
+      note with its card.
+    - (e) A TOWN SPEAKS FIRST OF WHAT FEW TOWNS HOLD. For the rumors it is built with the set, where the set is cut to
+      its count. For the quotes it is MEASURED FIRST: THE SAMENESS FIGURE of N-108 point 3 IS TURNED: for three tiers,
+      five towns a tier: for each town how many cards speak on each ground; of all the quotes a reader of the five
+      meets, how many name something of their town; how many lines the reader meets twice, a plain figure with no bar
+      on it. On that table the chair rules one unit; it is not begun.
+    - (f) NO SENTENCE OF THE APP SAYS SO: the app does not speak of itself.
+  - 2. SECURITY.
+    - (a) THE POWERS' WANTS, THE SERVED SIDE: PUSHED by SERVER-VEIL 29 at `75146e594efc37137382478a4e7779c1f55c0da5`,
+      red first at its parent, three plants. READ BY THE CHAIR LINE BY LINE (03:32 UTC): IT STANDS. NO READER'S RECORD
+      CARRIES THE POWERS' WANTS, on every served road and in every form, the twin alike; the maker's own read keeps
+      them. NAMED, NOT BUILT, as before: a town taken from a share lacks the field. Next the reading's find 2, read by
+      the chair at its push; then THE PROOFS WHOLE, once, on the chair's word.
+    - (b) HOSTED 1 SEATED 03:13 UTC, `session_01FbPLbeq1MtmPQPfXhtaXiS`, its start file's sum on the record
+      `091d3f24c572ff97e38e4f7219329504493f4a6e5ca855dacac0f22c6ce296fd`. ITS UNIT 1 MEASURE (03:20 UTC): the cure can
+      be built and tested in its container, where the two functions' own tests run; the sweep's call is refused before
+      its recipient is read; A SECOND FAULT, part of the cure: the sweep sends a key the template does not read, so
+      the mail would print a bare placeholder; the job that deletes an account acts only on a request still marked as
+      asked, so one cancelled by hand within the days of grace is left alone. THE CHAIR'S WORD ON UNIT 2 (03:28 UTC):
+      BUILD IT. A key beyond the one the template reads is DROPPED. THE SWEEP COUNTS A WARNING AS SENT ONLY WHERE THE
+      MAIL FUNCTION ANSWERS THAT IT WENT. The branch decides on the sweep's secret alone. One guard that the key the
+      sweep sends is the key the template reads. ONE FIND MORE CAME BY MESSAGE ALONE: measured next in one table by
+      message, not built; the chair rules it when it reads unit 2. NAMED, NOT BUILT, for the owner: the permanent
+      removal does not wait for a delivered warning; that is a change in the database and his.
+  - 3. THE PLAIN SURFACE.
+    - (a) PLAIN BUILD 4 CLOSED at its line, `BUILT edfc6e20ab9ad1e2aa8cd2413c78d2274cd1dbc4`, idle, nothing unpushed.
+      Built: the pricing page's words; THE SIX PROMISES CUT TO THE TRUTH (`plain-build/PROMISES-CUT-TO-THE-TRUTH.md`,
+      with the file and line that decides each); the free plan's price line under the launch mark; the Compendium,
+      eleven lines. EVERY SENTENCE IS READ BY THE CHAIR: THEY STAND. Its list SIGNED BY THE SEAT is read: it stands.
+      SENT TO THE OWNER at about 03:38 UTC: the six, each with the chair's recommendation and each his to decide (the
+      chair recommends the code be changed for one: a brought key that still costs credits), and the rest old beside
+      new.
+    - (b) NOT BUILT, ROUTED. (i) THE PRIVACY PAGE says what old row 6 said. A LEGAL PAGE DOES NOT PROMISE WHAT THE
+      CODE DOES NOT DO: that one sentence takes row 6's new meaning, A CURE OF TRUTH AND NOT OF STYLE, by the plain
+      rest's builder; it is named for the owner's lawyer's reading beside the Terms' sentence. Nothing else on a legal
+      page is touched. (ii) DEAD COPY: NAMED, NOT BUILT under the release bar, since no person reads it; a key the
+      plain surface's guard would trip on is removed by that guard's builder. (iii) For the plain surface's last seat
+      (the Guide, the pills, the guard): the old verb on the free card and in the comparison's head; "flat" on the
+      Surveyor's card beside the menu's "set"; the Compendium's operations, their descriptions and their label; two
+      sentences of the page after a payment.
+    - (c) PLAIN REST 1: units 5 and 6 pushed, the lane at `e15abc98e3884cff5956f4f284acecd4c5a0dd61`. PLAIN DOSSIER 2:
+      unit 2 pushed (`1b40eeae1b4db9ec9f180c77495905797f8db5c7`), 21 lines old beside new.
+  - 4. THE ECONOMY.
+    - (a) STAPLE BUILD 13 CLOSED, `BUILT f9bd13bee`, its close `03777e34ba70932e0f9b02af9150abb78ce0f0e1`, idle,
+      nothing unpushed, nothing left. THE TABLE NAMES NO GRAIN BUT THE ONE THE TOWN EATS FIRST, words alone: ten
+      births move (four foodways lines, six Bakers' lines) and no other; two golden rows listed for the join's one
+      signing. Its sentences are read by the chair: they stand. NAMED, NOT BUILT: a maize-first town keeps its words;
+      a rice-first town's mill still prints flour.
+    - (b) ENGINE-CURE 20 CLOSED at its line, `BUILT 854f2a960b2b`, the lane at
+      `efc5503d96ca59ad6bda3b518873f3f5e7d88d61`. Both units built, red first, each with its plant; no birth moves.
+      Its first-paint bytes (1,156 raw) join what is HELD FOR THE ONE SIGNING. ITS ONE LINE: A MAKER REACHES A CHANGE
+      OF RULING POWER AT LAUNCH. So THE THIRD UNIT IS OWED and is BRIEFED: ENGINE-CURE 21
+      (`prompts/START-ENGINE-CURE-21.txt`): AFTER A CHANGE OF RULING POWER THE POWERS' STORED SHARES TOTAL A HUNDRED,
+      cured at the source by the rule the players' relabel uses, red first, no print file touched. The engine's lane
+      is named to the joiner once, at ENGINE-CURE 21's close.
+  - 5. THE JOIN AND THE VOICES.
+    - (a) FIFTH JOIN 5: its base holds; MERGE 16 PUSHED, tip `d8839e87df26b40aa6bebc7c3013f95c1ae6eb02`, no conflict,
+      the files the merge changes green; ten new walker rows named for the join's fifth cures' builder. MERGE 17 named
+      again at 03:35 UTC.
+    - (b) PEOPLE VOICES 2: unit 2 READ BY THE CHAIR: it stands. Unit 3 pushed
+      (`14b229e62f1fbaa87e3aa335edc3005502744cb7`): 225 lines in 45 pools. ITS TWO READINGS: a war or an unrest is a
+      stress and no dislike: STANDS; a holder speaks on its place ground first, one like and one dislike a page at
+      most: STANDS FOR NOW, read again on the table of point 1 (e). The lines are the chair's to read.
+    - (c) RUMORS 1: unit 1 measured over 120 births. A THORP HOLDS ONE RUMOR OR TWO AND NOTHING IS MADE UP TO FILL IT:
+      the count of N-108 point 2 (g) is a ceiling where the record is thin; the owner is told. A want's rumor is talk
+      of the good alone.
+  - 6. THE PROMISE OF N-96 IS KEPT: THE MEASURED GAIN OF THE RELEASED PROCESS, told to the owner at 03:16 UTC. Over
+    the commits of 23 lanes, before (18:00 to 23:05 UTC on 2026-12-13) beside after (23:05 to 03:05 UTC): commits that
+    touch the product or its tests rose from about one and a half to about two a seat-hour, about a third more. ROUGH:
+    the mix of work differs, and three early commits could not be classed.
+  - 7. THE PLACES. SEATED: LOOK FRAME 8 at 03:36 UTC, `session_01FbPLbdqiF2hJWjbxrDRBca`, its start file's sum
+    `5242196d5b54e6b619d1ef154ed638d88337fdeef633206fb1e38e188652df4f`, a new lane at
+    `d8839e87df26b40aa6bebc7c3013f95c1ae6eb02`; NAMES BUILD 6 at 03:40 UTC, `session_01FbPLbcUBfhHkYPH2sFVz1b`, its
+    start file's sum `1e4aaed851a535cc8cd967b2a6b4cb9178a1879230b68955c12d80a144cfc819`. Nine run; ENGINE-CURE 21
+    takes the tenth place once this entry stands. The next places that free go to JOIN CURES 5 (to brief, after merge
+    17) and to the count of the cultures' peoples (to brief).
