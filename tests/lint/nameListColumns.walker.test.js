@@ -165,6 +165,13 @@ const RULED = Object.freeze({
     'card — a TensionRow: the tension kind, its severities, the description and its factions.',
   'src/components/new/tabs/HistoryTab.jsx :: sortedEvents':
     'card — a HistoryEventCard: name, type, description and age, with a lasting-effects fold.',
+  // THE HISTORY TAB IN THE KIT'S DEVICES (LOOK WORLD A 1, 2026-12-14): three sites its look's forms add.
+  'src/components/new/tabs/HistoryTab.jsx :: segments':
+    'inline-run of the linked names of one sentence, inside that sentence.',
+  'src/components/new/tabs/HistoryTab.jsx :: strip.points':
+    'inline-run of the strip\'s ages, each a tick on one ruled line.',
+  'src/components/new/tabs/HistoryTab.jsx :: t.factions':
+    'inline-run of a tension\'s parties, one comma line.',
   'src/components/new/tabs/InstitutionsTab.jsx :: houses':
     'card — an InstitutionCard: the house, its badge and category, what it is, and the doors to its services beneath (X-35).',
   'src/components/new/tabs/PlotHooksTab.jsx :: groups':

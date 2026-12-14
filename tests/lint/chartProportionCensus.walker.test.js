@@ -250,27 +250,8 @@ const CHART_CENSUS = Object.freeze([
     figure: 'statusCase(scoreBand(cap.score))',
     verdict: 'one-source', sharedOn: ['score'],
   },
-  // ── HISTORY
-  {
-    id: 'history-timeline-dot',
-    path: 'src/components/new/tabs/HistoryTab.jsx', dim: 'left',
-    drawn: '`${te.pct}%`',
-    figure: 'te.yearsAgo',
-    // `pct` is minted inside the `positioned` map's OBJECT LITERAL rather than a const, so
-    // the binding resolver cannot follow it; the derivation is named instead. The position
-    // and the printed year are one arithmetic — (age − yearsAgo) / age — clamped to [3,97]
-    // so a founding-year dot stays on the track.
-    verdict: 'derived',
-    via: { module: 'src/components/new/tabs/HistoryTab.jsx', symbol: 'positioned', field: 'age - te.yearsAgo' },
-  },
-  {
-    id: 'history-timeline-year-label',
-    path: 'src/components/new/tabs/HistoryTab.jsx', dim: 'left',
-    drawn: '`${te.pct}%`',
-    figure: 'te.yearsAgo',
-    verdict: 'derived',
-    via: { module: 'src/components/new/tabs/HistoryTab.jsx', symbol: 'positioned', field: 'age - te.yearsAgo' },
-  },
+  // ── HISTORY: the strip is the kit's timeline since LOOK WORLD A 1 (2026-12-14); its ticks are placed through the
+  // kit's own custom property, and the place and the printed age stay one arithmetic (historyView.js :: timelineOf).
   // ── THE GRANARY GAUGE (engine sections)
   {
     id: 'granary-gauge',

@@ -22,6 +22,8 @@ import { generateSettlementPipeline } from '../../src/generators/generateSettlem
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { HistoryTab, TensionRow } from '../../src/components/new/tabs/HistoryTab.jsx';
+// The tab's section heads print in the kit's case (LOOK WORLD A 1, 2026-12-14: deviceChoices :: headIn).
+import { headIn } from '../../src/design/organic/deviceChoices.js';
 import { buildViewModel } from '../../src/pdf/lib/viewModel.js';
 import { SettlementPDF } from '../../src/pdf/SettlementPDF.jsx';
 import { buildJournalPages } from '../../src/foundry/journalPages.js';
@@ -87,7 +89,7 @@ describe('a range is not a rating: no surface prints two severity words for one 
       const { container } = render(<HistoryTab settlement={towns[seed]} />);
       for (let p = 0; p < 4; p += 1) for (const b of [...container.querySelectorAll('[aria-expanded="false"]')]) fireEvent.click(b);
       const leaves = domLeaves(container);
-      expect(leaves).toContain(`Current Tensions (${towns[seed].history.currentTensions.length})`);
+      expect(leaves).toContain(headIn(`Current Tensions (${towns[seed].history.currentTensions.length})`));
       expect(twoWords(leaves)).toEqual([]);
     });
     test(`${seed}: each ranged tension's row prints no severity word; its label and description print`, () => {
