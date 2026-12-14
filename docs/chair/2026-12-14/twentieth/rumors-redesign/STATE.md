@@ -169,6 +169,20 @@ TWENTY RUMORS OF THE FIELD, OLD BESIDE NEW (the town's seed, the rumor, its kind
 NAMED FOR THE OWNER, NOT CHANGED: under a dead wrong rumor whose one named person does keep something, the maker's fold
 reads "Not this. What <name> does keep is on their card."; under a secret's vague line that "Not this." reads oddly.
 
+THE CHAIR'S RULING BY MESSAGE OF 16:28 UTC (read at 17:14 UTC, after the close was sent), its points answered:
+- (1) BUILT as T-2 point 5 (b) above. SAID HERE AS RULED: N-108 point 2 (c)'s "without reading the truth" yields for
+  this alone: the dead wrong draw reads the truth of the one matter it would speak of, for the one or the pair it would
+  name, and nowhere else (its target is still drawn without reading any truth).
+- (2) THE FOLD'S LINE UNDER A DEAD WRONG RUMOR, PROPOSED, NOT BUILT (maker's page alone), old beside new:
+  - a debt: "Not this. What <name> does keep is on their card." / "Nothing stands against <name>." -> "<name> owes nobody."
+  - bad blood: the same two -> "There is no bad blood between <name> and <other>."
+  - a secret: no line owed (a secret is no dead wrong rumor's matter under (1)).
+- (3) BUILT as T-2 point 5 (c) above; answered by message.
+- (4) MEASURED ONLY, by message.
+
+LIFTABLE, OLD BESIDE NEW, by count: under N-127 point 4 (d), the nineteenth chair's figure, 1,487 of 2,753, every one
+true or half right. Now, over this field: 991 of 2,811: 400 true, 371 half right, 220 dead wrong.
+
 ## FOR THE OWNER'S SIGNING
 
 None: no size, count, golden, stored figure or tuning value moves. `RUMORS_TUNING` stands as the nineteenth chair left it.
