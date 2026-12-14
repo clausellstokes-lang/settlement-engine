@@ -26,7 +26,7 @@ const townOf = (culture) => ({
 });
 const CASES = /** @type {const} */ ([
   ['south_asian', ['Ferry shrine', 'Grove Circle'], 'Druid Circle'], ['mesoamerican', ['Ferry shrine', 'Grove Circle'], 'Druid Circle'],
-  ['mixed', ['Ferry shrine', 'Grove Circle'], 'Druid Circle'], ['norse', ['Druid Circle', 'Ferry shrine'], 'Grove Circle'], [null, ['Druid Circle', 'Ferry shrine'], 'Grove Circle'],
+  ['mixed', ['Ferry shrine', 'Grove Circle'], 'Druid Circle'], ['norse', ['Ferry shrine', 'Grove Circle'], 'Druid Circle'], [null, ['Druid Circle', 'Ferry shrine'], 'Grove Circle'],
 ]);
 
 describe('unit 2, src/components/new (b): the Summary roster and landmarks through the door', () => {

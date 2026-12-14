@@ -39,7 +39,7 @@ const DM = {
 };
 /** @param {string | null} culture */
 const townOf = (culture) => ({ ...(culture ? { config: { culture } } : {}), institutions: [{ name: 'Druid Circle', category: 'Religious' }] });
-const CASES = /** @type {const} */ ([['south_asian', 'Grove Circle', 'Druid Circle'], ['arabic', 'Grove Circle', 'Druid Circle'], ['mixed', 'Grove Circle', 'Druid Circle'], ['greek', 'Druid Circle', 'Grove Circle'], [null, 'Druid Circle', 'Grove Circle']]);
+const CASES = /** @type {const} */ ([['south_asian', 'Grove Circle', 'Druid Circle'], ['arabic', 'Grove Circle', 'Druid Circle'], ['mixed', 'Grove Circle', 'Druid Circle'], ['greek', 'Grove Circle', 'Druid Circle'], [null, 'Druid Circle', 'Grove Circle']]);
 /** @param {string} text @param {string} word */
 const count = (text, word) => text.split(word).length - 1;
 

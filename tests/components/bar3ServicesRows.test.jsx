@@ -209,7 +209,10 @@ describe('BAR3-SERVICES-2 batch 2 (SV7): a house is "Stopped" only if every row 
       const desc = String(institutionDescription(inst) || '').trim();
       if (!desc) { failures.push(`${seed}: ${name} has no description to mark`); continue; }
       const tab = await institutionsText(seed);
-      if (!tab.includes(`${CURTAILED} ${desc}`)) failures.push(`${seed}: the Institutions tab does not print "${CURTAILED} ${desc}" (${name})`);
+      // THE CHAIR'S SIGNING at NAMES ROWS BUILD 10's seating (N-138 point 5): the tab prints the house's line as the town prints it, through the
+      // door (a rung's signed twin where the culture renames the house); the PDF's and the Journal's expectations stand
+      const tabDesc = String(institutionDescription(inst, town(seed), { audience: 'owner' }) || '').trim();
+      if (!tab.includes(`${CURTAILED} ${tabDesc}`)) failures.push(`${seed}: the Institutions tab does not print "${CURTAILED} ${tabDesc}" (${name})`);
       if (!tab.includes(row) || tab.includes(`${row} (stopped)`)) failures.push(`${seed}: ${name}'s "${row}" does not print on offer`);
       const pdf = markedOnPage(town(seed), 'house', inst, desc);
       if (pdf !== `${CURTAILED} ${desc}`) failures.push(`${seed}: the PDF prints "${pdf}" (${name})`);

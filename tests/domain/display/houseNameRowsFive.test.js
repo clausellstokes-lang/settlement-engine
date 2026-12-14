@@ -147,6 +147,9 @@ describe("THE DOOR'S GUARANTEE RIDES WITH EVERY ROW (N-11 point 6)", () => {
     house.name = stored;
     house.priorityCategory = 'criminal';
     const printed = houseNameShownIn(house, t);
+    // NAMES ROWS BUILD 10 (N-96 (b), the case's own premise kept): a house of the town that prints the same name (a sibling
+    // tier of one family, as the Norse-inspired "Longhouses") is withheld with it, so that none shown beside it bears the name
+    for (const h of t.institutions) if (h !== house && houseNameShownIn(h, t) === printed) h.priorityCategory = 'criminal';
     const line = `The elders meet at the ${printed} at dusk.`;
     t.relationships[0].description = line;
     const rest = JSON.stringify(playersRecordAtRest(t));
