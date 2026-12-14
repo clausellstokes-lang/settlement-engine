@@ -768,23 +768,38 @@ THE BASE (the order's (i); COMMON point 16 (d)): JOIN CURES 9's figures; `npm ci
 
 | unit | what | state | commit |
 |---|---|---|---|
-| 1 | THE ONE PINNING CASE (RESUME PLAN item 3 (vi) (a)): at the end of `tests/ui/dossierBarLive.test.jsx`, the guard where the head's "population" word is held, one case on a thorp birth (`look-thorp`, the file's own fixture seed): the live dark bar (`DossierHeaderRow.jsx`, mounted as a visitor's face) prints "Thorpe" and "population <figure>"; the Overview's identity line prints the name, then "Thorpe"; `TIER_LABELS.thorp` is "Thorpe", the one table both read. Words, so red first is released (COMMON point 16 (c)); a bite check made anyway: the Overview line put back to the raw token reds the case ("thorp"), and taken out the file's sha256 equal. The file 20 of 20 by name | BUILT | this commit |
+| 1 | THE ONE PINNING CASE (RESUME PLAN item 3 (vi) (a)): at the end of `tests/ui/dossierBarLive.test.jsx`, the guard where the head's "population" word is held, one case on a thorp birth (`look-thorp`, the file's own fixture seed): the live dark bar (`DossierHeaderRow.jsx`, mounted as a visitor's face) prints "Thorpe" and "population <figure>"; the Overview's identity line prints the name, then "Thorpe"; `TIER_LABELS.thorp` is "Thorpe", the one table both read. Words, so red first is released (COMMON point 16 (c)); a bite check made anyway: the Overview line put back to the raw token reds the case ("thorp"), and taken out the file's sha256 equal. The file 20 of 20 by name | BUILT | `6623446c7` |
+| 2 | THE TWIN'S ORDER (JOIN CURES 9's RESUME PLAN item 3 (iv)). No cure stood on `lane/names-rows-2026-12-13` at `f8511c1264fc` nor on `lane/names-pair-2026-12-14` at `261771aef5bc` (read 11:52 UTC; their hunks of `PowerRegister.jsx` are the door's import, the heading at line 108 and the owner's panel at 293 to 311). THE CAUSE: `powerView.js :: supportShownOf` ordered the houses behind a card by the stored label (`institutionHouseLabel`) while the card prints each through the door (`InstitutionLink`, `institutionHouseLabelShownIn`). THE CURE: `supportShownOf(groups, record)` orders by `institutionHouseLabelShownIn(e.name, record) \|\| 'Institution'`, what the card prints; `PowerRegister.jsx:138` hands it the settlement (one line, apart from line 90). RED FIRST, `ui/powerRegisterProves` by name at `6623446c7`: 10 red, 512 rows "the houses behind card N". AFTER: 2 red, 0 such rows; the 2 left (the town births' table, 80 rows; THE TWO STATES of the town births, 32 rows) are first-paint letter counts on four town births, no house among them, red the same at the base (the base's: JOIN CURES 9's "ten red at the base"). ONE PLANT, the key put back to the stored label: "THE TWO STATES" by `-t`, 5 red and 72 house rows back; taken out, `powerView.js`'s sha256 equal. HOLDERS by name: the edge guard GREEN; `houseNameCallers.scan` 8 of 9, its one red `src/domain/rumors/rumorWords.js` unclassed, the base's (merge 24; another lane's); `houseNamesProvingBatch`, `houseDescReader.walker`, `sectionHelp`, `noLegacyFactionReaders.walker` green; `organicHousesTowns` 2 and `factLayers.walker` 1 red, each list equal line for line at the base worktree (`6623446c7`) | BUILT | this commit |
 
 SIGNED BY THE SEAT (N-96), JOIN CURES 10:
 
 | file | old | new | cause |
 |---|---|---|---|
 | the choice (COMMON point 16 (b)) | | the case placed in `dossierBarLive.test.jsx` (the head's guard, where the population word's row stood), not a new file | where the "population" case stands |
+| `tests/domain/display/houseNameCallers.scan.test.js` (NAMED, `powerView.js`) | "the seam is the sort key of the roster, of the houses behind a power and of the fronts" | "the seam is the sort key of the roster and of the fronts, the door the sort key of the houses behind a power" | unit 2: the row's reason made true; the file still imports the seam, the row stays |
+| the choice (COMMON point 16 (b)) | | the cure in `powerView.js`'s one sorting function (the record handed in) rather than a second sort in `PowerRegister.jsx` | which of two equal cures |
+
+NAMED, NOT BUILT (optional follow-ups): (a) the fronts of the owner's panel (`panelShownOf`) and the roster (`rosterShownOf`) still sort by the stored label while printing through the door, the same class; no row of the guard reds on them on this tree. (b) `scripts/mutation-coverage-manifest.json`'s entry `names-rows-callers-scan-plant-executed-2026-12-14` names `powerView.js`'s NAMED row as its executed plant; since `powerView.js` now reads the door, taking that row out would no longer red the scan: the entry's plant wants another row (the house names' rows' lane's, not this seat's).
+
+FOR THE JOINER, JOIN CURES 10:
+
+| unit | file | what a merge must keep |
+|---|---|---|
+| 1 | `tests/ui/dossierBarLive.test.jsx` | the last describe, THE HEAD'S WORDS FOR THE SIZE AND THE POPULATION, and its three imports |
+| 2 | `src/components/organic/proving/powerView.js` | `supportShownOf(groups, record)` ordering by `institutionHouseLabelShownIn`, and its import |
+| 2 | `src/components/organic/proving/PowerRegister.jsx` | line 138 hands `settlement`; THE PAIRING'S LANE changes the same file (the import of line 21, the owner's panel): no hunk of this lane meets those lines |
+| 2 | `tests/domain/display/houseNameCallers.scan.test.js` | `powerView.js`'s NAMED reason as re-worded |
 
 ## RESUME PLAN (JOIN CURES 10; a successor ON ANOTHER ACCOUNT starts here alone)
 
 1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
    it. Read COMMON-NINETEENTH.md, the start file and the chair's entries newer than N-138 naming this seat or lane, then
    JOIN CURES 9's RESUME PLAN and this section.
-2. BUILT: unit 1.
-3. OPEN, in the chair's order: unit 2, THE TWIN'S ORDER (JOIN CURES 9's RESUME PLAN item 3 (iv)): the houses behind a card
-   of `src/components/organic/proving/PowerRegister.jsx` ordered by the printed name (`institutionHouseLabelShownIn`, what
-   `InstitutionLink` prints) where `powerView.js :: supportShownOf` orders by the stored label; red first on the 512 rows
-   "the houses behind card N" of `ui/powerRegisterProves`, one plant. No cure stood on `lane/names-rows-2026-12-13` at
-   `f8511c1264fc` nor on `lane/names-pair-2026-12-14` at `261771aef5bc` (read 11:52 UTC). Then unit 3 (the two reds of
-   item 3 (v) and (vi) (b)), then unit 4 only if the line allows (the merge of the join, last).
+2. BUILT: unit 1 (`6623446c7`), unit 2 (the twin's order).
+3. OPEN, in the chair's order: unit 3, THE TWO REDS of JOIN CURES 9's RESUME PLAN item 3 (v) and (vi) (b): `presumedThings`
+   ARM 1's three literals ("Forge a settlement to see available services." in `ServicesTab.jsx:134` and
+   `organic/proving/ServicesBill.jsx:144`; "No coherence data available. Forge a settlement first." in `ViabilityTab.jsx:73`,
+   still standing on the join at `a8a9a9eb4e58`, read 12:00 UTC) and `institutionTable` 1 (1,821 against 1,837); each
+   classed by merge first, cured by the cheapest honest move within the chair's advance signing (a pin that falls because
+   rows left by a signed unit is moved to what the tree gives and listed), anything else a STOP. Then unit 4 only if the
+   line allows (the merge of the join, last).
