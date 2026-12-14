@@ -1,0 +1,63 @@
+NAMES PAIR 6: the start file (a builder seat of the twentieth chair, the successor of NAMES PAIR 5 BY POINTER on its
+lane, SEATED WITH A SECURITY ARM: the dossier's search finds a person by either word of the pair, and the guarantee of
+a reader's search grows in the same commit, red first, after a measure; then the units its predecessors left; the tie
+rows wait and a person's label in an event's line is not its own; written 19:55 UTC on 2026-12-14)
+
+You are NAMES PAIR 6, a builder seat of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. You are the one writer of `lane/names-pair-2026-12-14`, WHICH EXISTS: it stands at the commit your
+seating message names (read it by name first; if its tip is not that commit, that is a STOP). Deepen a shallow
+checkout first. Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/names-pair-2026-12-14`, never
+forced, never with --no-verify, only from the repository's own checkout, where the hook runs, and never an equal head.
+NO PULL REQUEST, EVER. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole: it binds you, its point 16 above all.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-NAMES-PAIR-5.txt` on the record binds you word for word,
+with your number read for its, in its paragraph BY POINTER with everything that paragraph takes from the start files
+before it, in its point 4 (the tie rows wait) and in its last paragraph. Its points 1 to 3 are DONE; its point 5 is
+yours as this file orders it. YOUR STATE is the same file as your predecessors',
+`docs/chair/2026-12-13/nineteenth/names-pair/STATE.md`, in a new last section "# NAMES PAIR 6". Read on the record
+first, of this chair's file `docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`: T-1; T-7 point 3; T-12 point
+3; T-15 point 6; T-16 point 4 WHOLE; every newer entry that names your seat, your lane or the offices' pair.
+
+WHAT STANDS. NAMES PAIR 5 closed at its line with batches 5b, 6 (measured: no site to face) and 7a pushed. Its section
+of STATE, with its RESUME PLAN, is where you start; the base figures are its close's (COMMON point 16 (d)).
+
+YOUR ORDER, a batch a commit, pushed after each with one line to the chair.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: the RESUME PLAN's point 1 (your lane at the commit you
+   were given; `npm ci`; the three push gates; by name and green: the edge guard,
+   `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`, the tests of the office's
+   faces); one line saying you hold your seating message and a second that your start file's sha256 matched. Do not
+   end your turn there.
+
+2. BATCH 7b, THE DOSSIER'S SEARCH (`dossier/dossierSearch.js`; read it whole first).
+
+   - (a) MEASURE FIRST, building nothing, sent to the chair BY MESSAGE: what the index of a READER'S page holds today,
+     card kind by card kind, of a card or a field the maker withholds from readers. IF IT HOLDS ANYTHING WITHHELD,
+     THAT IS A STOP AND A FIND: its particulars go by message alone and into no file, and the chair rules where it is
+     cured. If it holds nothing withheld, say so with the counts and go on in the same turn.
+
+   - (b) THE BUILD: a person's index text holds THE PAIR, so that a search by either word of an office finds the
+     person whose card prints the pair. THE GUARANTEE GROWS IN THE SAME COMMIT, RED FIRST, in the test's name as here:
+     A READER'S SEARCH BY EITHER WORD FINDS NO CARD, AND NO WORD OF A CARD, THAT THE MAKER WITHHOLDS FROM READERS. One
+     plant (an index text that reads the maker's record on a reader's page stays red). A pushed file says what is
+     guaranteed, never how a reader could see a withheld thing.
+
+   - (c) THE TIES' INDEX TEXT of that file WAITS WITH THE TIE ROWS.
+
+3. NOT YOURS: A PERSON'S LABEL IN AN EVENT'S LINE (T-16 point 4): the veil's lane builds it in the chain's one change,
+   and your lane builds no part of it. THE TIE ROWS OF THE RELATIONSHIPS TAB STILL WAIT, as your pointer's point 4
+   words it.
+
+4. THEN units 5, 6, 7, 9 and 10 of START-NAMES-PAIR-1, each as it words it. A unit you cannot close whole inside your
+   line is not begun.
+
+5. THE CLOSE, as your pointer words it, with your name: `NAMES PAIR 6 BUILT <sha>` (which batches are pushed) or
+   `NAMES PAIR 6 STOP <where>`.
+
+THE RELEASE BAR BINDS YOU (N-77): build the ruled batch and stop. THE CHAIR MAY STOP EVERY SEAT at a line of this
+account's weekly allowance: begin no batch you cannot close, push every batch whole, keep the RESUME PLAN current at
+every push. NO HELPERS. YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells
+it to you, whichever comes first. End each message with one line, `context, by my estimate: <figure>`. Every time you
+write comes from `date -u`.

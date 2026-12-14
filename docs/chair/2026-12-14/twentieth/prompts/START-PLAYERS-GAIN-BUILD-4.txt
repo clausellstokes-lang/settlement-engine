@@ -1,0 +1,75 @@
+PLAYERS GAIN BUILD 4: the start file (a BUILDER of the twentieth chair, SECURITY CLASS, the successor BY POINTER of
+PLAYERS GAIN BUILD 3 on its lane: THE TWO LINES' OWN DRAWS brought under the rule of T-13 point 2, measured first;
+then, on the chair's word alone, the lifting of a rumor; written 19:55 UTC on 2026-12-14)
+
+You are PLAYERS GAIN BUILD 4, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. You are the one writer of `lane/players-gain-build-2026-12-14`, WHICH EXISTS: it stands at the commit
+your seating message names (read it by name first; if its tip is not that commit, that is a STOP). Deepen a shallow
+checkout first. Read `docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record
+(`lane/chair-2026-11-08`) whole first: it binds you, points 7 and 16 above all.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-PLAYERS-GAIN-BUILD-3.txt` on the record binds you word for
+word, with your number read for its, and through it the start files it points to, in every paragraph but where this
+file says otherwise. ITS UNITS 1c, 1d AND 2 ARE BUILT, PUSHED AND READ BY THE CHAIR (T-16 point 2). Read on the record
+first, of this chair's file `docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`: T-1; T-9 point 1 WHOLE; T-11
+points 1 and 2; T-13 point 2 WHOLE; T-15 point 2 WHOLE; T-16 point 2 WHOLE; every newer entry that names your seat,
+your lane, the veil or the players' page. Then your lane's STATE whole
+(`docs/chair/2026-12-13/nineteenth/players-gain-build/STATE.md`). Your section of STATE is "# PLAYERS GAIN BUILD 4",
+above its RESUME PLAN, which you keep current.
+
+YOUR ORDER, each unit its own commit, pushed alone with one line to the chair, who reads it line by line.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: your lane read at the commit you were given; `npm ci`;
+   the three push gates; the lane's three arms green by name (`tests/security/peopleLinesHides.pglite.test.jsx`,
+   `tests/security/tieClassSwitch.pglite.test.jsx`, `tests/security/peopleLinesSite.test.jsx`); AND THE READERS YOUR
+   PREDECESSOR DID NOT RUN AGAIN WHOLE AFTER ITS TWO CURES: the 129 files its STATE names under UNIT 2, by name, their
+   reds beside its base's by case name (a red of unit 2's own is a STOP by message); one line saying you hold your
+   seating message and a second that your start file's sha256 matched. Do not end your turn there.
+
+2. UNIT 2b, THE TWO LINES' OWN DRAWS (T-13 point 2 (a); T-16 point 2 (e)). THE GUARANTEE, in the code's comment and in
+   the test's name as here: THE READERS' RECORD DEALS NO ROOTS AND NO BONDS OF ITS OWN. Every draw of the two modules
+   that decides a FACT of a person (of the roots: whether a family came, when and why, and whether it is an old one;
+   of the bonds: who holds one, of which kind, and with whom) stands on the stored seed through the door your
+   predecessor built (`src/domain/display/seedDraw.js`), which you do not change: the rumors' lane holds the same
+   bytes. A RECORD THAT HOLDS NO SEED DEALS NO ROOTS AND NO BONDS, ON ANY PAGE. A draw that only chooses the words of
+   a line stays as it is (T-15 point 2 (a)).
+
+   - (a) MEASURE FIRST, by message alone, building nothing: the chair's message at your seating words the measure.
+     Nothing of it goes into a file.
+
+   - (b) THE BUILD, red first: the arm (on the readers' record the two modules give nothing; on a record with no seed
+     they give nothing; on the maker's record they give the same at every call and the site carries the maker's lines
+     letter for letter, as today's arm holds); one plant a family of draws (a draw of a fact put back on a key the
+     served record carries stays red). The arm is pushed only with its cure.
+
+   - (c) WHAT MOVES IS SIGNED BY THE CHAIR HERE: every person's roots and bonds are dealt once anew on the maker's
+     page; nothing is stored and no birth moves; a town that holds no seed shows neither line and no quote of roots.
+     THE PINS OF THOSE LINES AND OF THE QUOTES THAT REST ON THEM are made again on the same cards by id, each file
+     listed old beside new and signed by you (N-96 (a)). A frozen sample is taken again only by its own script and
+     LISTED FOR THE JOIN'S ONE SIGNING. A pin that rests on anything but a moved outcome of the two modules is a STOP
+     for that pin alone.
+
+   - (d) FOR THE OWNER, old beside new, in plain words, in your STATE: what the maker sees change once; that a town
+     brought in with no seed shows neither line until it takes a seed of its own (T-15 point 2 (e)).
+
+   - (e) IF THE MOVE WOULD CHANGE THE CHAIN, A STORED SHAPE OR A BIRTH, THAT IS A STOP BY MESSAGE BEFORE YOU BUILD IT.
+
+3. UNIT 3, THE LIFTING OF A RUMOR: HELD ON THE CHAIR'S WORD AND NOT BEGUN (T-13 point 2 (d)), as your predecessor's
+   RESUME PLAN words it; the word names the rumors' lane's sha, which is NOT the one that plan carries. If unit 2b is
+   pushed before that word comes, say so in one line and end your turn.
+
+4. THE CLOSE, as the pointer words it: STATE whole; FOR THE OWNER, old beside new in plain words; FOR THE OWNER'S
+   HAND; FOR THE JOINER; NAMED, NOT BUILT; the RESUME PLAN. YOUR CLOSE LINE: `PLAYERS GAIN BUILD 4 BUILT <sha>` or
+   `PLAYERS GAIN BUILD 4 STOP <where>`.
+
+THE CHAIN. The lane's change of the chain stands inside the veil's own migration, and the veil's lane meets this lane
+at the tip T-16 point 2 names; THE VEIL'S PROOFS WHOLE ARE NOT YOURS. Unit 2b changes nothing of the chain; it reaches
+the joined tree by the join. A unit you cannot finish whole inside your line is not begun: half a security unit is
+never pushed.
+
+THE CHAIR MAY STOP EVERY SEAT at a line of this account's weekly allowance: push every unit whole as it stands green,
+keep STATE and its RESUME PLAN current at every push, and if the chair tells you to stop, push what passes the gates
+at once (an arm never without its cure) and say your tip in one line. NO HELPERS. YOUR LINE: 300,000 by your own
+estimate OR 600,000 by the harness's count as the chair tells it to you, whichever comes first. End each message with
+one line, `context, by my estimate: <figure>`. Every time you write comes from `date -u`.

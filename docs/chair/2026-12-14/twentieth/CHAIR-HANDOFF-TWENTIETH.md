@@ -1065,3 +1065,164 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     (`prompts/START-SERVER-VEIL-35.txt`) and VEIL LENS MEASURE 1. THE MEETING STILL WAITS on the players' lane's next
     push. IN THE QUEUE: the two research seats' second sittings; the one who merges the name forms' lanes; a successor
     for the lifting of a rumor.
+- **T-16 FOUR CLOSES AND TWO BUILT; THE PLAYERS' TWO LINES PUSHED WITH TWO CURES AND READ, THEIR TIP NAMED FOR THE
+  VEIL'S MEETING, ONE THING OWED BY THE CHAIR'S READ; THE DRAW THAT STANDS ON THE SEED SIGNED AS ONE DOOR; A STOP OF
+  THE HOUSES' NAMES RULED AND A ROW ADDED TO THE CHAIN'S ONE CHANGE; FOUR CORRECTIONS BY NAME; TWO RESEARCH SEATS
+  SEATED, FOUR SUCCESSORS BRIEFED (written 19:55 UTC on 2026-12-14).**
+  - 1. THE CLOSES, each lane's tip read by name.
+    - (a) SERVER-VEIL 34 CLOSED TWICE. T-15 names its close at `93a92e1fce7be03d865ca143da2871a0ff71e157`. The chair's
+      ruling by message woke it after that close, and it built THE MINT'S LENGTH (T-15 point 3) as one commit of its
+      own and closed again at `dce2f2b894bc4a2cfbff2011a5b66f1f404db928`. READ BY THE CHAIR line by line, STANDS: one
+      stored figure doubled; its test holds the guarantee from the id's own width and restates no figure; a town
+      already minted keeps its seed; no page of the product prints a seed. CORRECTED BY NAME, the chair's own slip:
+      T-15 point 7 and `prompts/START-SERVER-VEIL-35.txt` seat its successor at the earlier tip with the mint's length
+      as its row (2) to build. THE LANE STANDS AT THE LATER TIP AND ROW (2) IS BUILT: SERVER-VEIL 35 verifies it and
+      builds it no second time. The chair told it so by message, at once.
+    - (b) NAME FORMS MEET 1 closed at `af30ad3f545f7bcb46bbe6f958a22f29ba16d677`: the second lane merged and proved;
+      unit 5 measured, nothing to build. ITS READING OF THE RENAME BARS AT A MEETING THAT IS NOT THE LAST STANDS: the
+      exact counts are made again so that the cases pass, the floor is not lowered, and a count at or under the floor
+      there is a STOP.
+    - (c) NAME FORMS C 4 closed at `842c9f03e8e1e512b72b9fd64cadd04e82092dac`. THE STEPPE-INSPIRED ROW'S WIRING IS
+      READ BY THE CHAIR, the shared reader's hunk line by line with the row, its declaration and the maker's branch,
+      AND STANDS: a part after the given name is read as kin only where the whole of it is the two declared words and
+      a declared clan's name, so every other name reads as before; a veiled card is never of the standing whose one
+      form a veil takes away, so no card is left with no form; a seat is dealt to every power that asks one. ITS THREE
+      SIGNED POINTS STAND: the office's weight goes to the father's form; the clan's part is read as a father's is, so
+      a later mention prints the given name alone; a townsman's home is formed without the three endings a town's
+      reader cannot read back. NAMED BY IT, NOT BUILT, and it stays so: the lord's clan in a town a council governs.
+      SEVEN MOVED REDS ARE HELD with their routes and the base's reds' failure texts are owed: its successor's.
+    - (d) NAME FORMS D 4 BUILT at `f49c45b2fea34ab344971a649b2850e5c0421b53`: the eighteen held reds cured, tests
+      alone. Checked by the chair: no file of the product in its three commits, no test skipped; four of its files
+      sampled, each the same card by id, a premise picked again by the file's own predicate, or the town as saved
+      before the row. ITS POINTS 2 AND 3 STAND (K12-S41 read as a surname no other card bears; K12-S7's second case
+      picked again with the first). ITS POINT 1 IS CORRECTED BY NAME, AND THE FAULT IS THE CHAIR'S WORDING:
+      `prompts/START-NAME-FORMS-D-4.txt` told it to pick a premise again in "a culture no lane wires", and it took the
+      Celtic- and the Slavic-inspired, which its own lane does not wire and the second lane does. The words should
+      have been: a culture whose names no later meeting moves, which today is the Germanic-, the Norse- or the
+      Latin-inspired. So its premises picked again on Celtic- and Slavic-inspired towns are expected red at the
+      meeting and are MADE AGAIN ONCE ON THE MERGED TREE by the one who merges. K12-S7's two cases stand on the one
+      East-Asian-inspired hamlet that holds the premise: THE SEAT THAT MAKES THAT CULTURE TWO PICKS THEM AGAIN, and
+      its start file will say so. "the Elder" stays named, not built.
+    - (e) NAMES PAIR 5 closed at `d162a4452c9c76a616bbac98394d5dba1ed230e7` with batches 5b, 6 (measured, no site to
+      face) and 7a pushed; it was woken by the order of T-15 point 6, measured, STOPPED, and closed again at
+      `35bb6d553961431a259d9199585f4cd4140317c4`: point 4.
+    - (f) PLAYERS GAIN BUILD 3 BUILT at `723dd2202ffa2afa02defbc6cea06f4a2d375cbb`: point 2.
+  - 2. THE PLAYERS' TWO LINES: UNIT 1d AND UNIT 2 PUSHED; UNIT 2 READ BY THE CHAIR LINE BY LINE.
+    - (a) Unit 1d at `080a78624ee7f3c4804e0ec1d923658fa61a31f2`: the coverage manifest's two rows; its totality case
+      names the veil's eight alone.
+    - (b) UNIT 2 STOPPED BEFORE ITS PUSH ON TWO FINDS OF ITS OWN, each here by its label and in particular by message
+      alone, AND BOTH ARE RULED AND BUILT, red first, each with a plant. THE FIRST, a power no page prints, RULED BY
+      GUARANTEE: A TOWN WHOSE POWERS CARRY NO FIGURE DEALS ITS ROOTS' LINES AS A TOWN OF NO POWERS DOES, ON BOTH
+      PAGES. The roots read a power only where the roster prints it; no birth moves; the case that showed it holds
+      whole, and no second named limit is made. C4b (T-11) is read from the readers' record and not from the veil's
+      mark alone. THE SECOND, the draw of T-13 point 2 (b): SIGNED, ONE DOOR FOR EVERY LANE,
+      `src/domain/display/seedDraw.js`: a draw that stands on the stored seed, made from the whole of its own text and
+      the seed; it gives none where the record holds no seed. THE RUMORS' LANE TAKES THE SAME FILE BYTE FOR BYTE (its
+      checksum went by message) and builds none of its own.
+    - (c) READ BY THE CHAIR, every changed file of the product, AND IT STANDS IN WHAT IT BUILDS: the site of the stamp
+      that carries a person's two lines, composed at the maker's save against the served record; the three guarantees
+      of T-9 point 1 (d); the cut for a veiled card; the reader's branch of the card, which prints what its record
+      carries and draws nothing; the two eyes, "Origin" and "Marriage"; one arm of thirteen cases and its row in the
+      manifest. By the seat's count over its 528 towns: 13,144 entries; 311 bond's lines cut for a veiled card; none
+      withheld for a person the readers' record does not hold; none cut by C4b in the births.
+    - (d) THE TIP FOR THE VEIL'S MEETING IS `723dd2202ffa2afa02defbc6cea06f4a2d375cbb` (T-11 point 2; T-15 point 7's
+      wait is over). It changes nothing of the chain. Its seat did not run its 129 readers again whole after the two
+      cures: SERVER-VEIL 35 runs them by name on the merged tree, and the lane's next seat runs them at its base.
+    - (e) OWED, FOUND BY THE CHAIR'S READ: THE TWO LINES' OWN DRAWS. The unit brings one draw under T-13 point 2 (a),
+      the one that leaves a card silent. The draws that deal a person's roots and bonds themselves are not yet under
+      it. The chair ordered their measure of the seat by message; it closed at its line before making it and its last
+      plan does not carry it, so this entry does. RULED: THE READERS' RECORD DEALS NO ROOTS AND NO BONDS OF ITS OWN.
+      Every draw of the two modules that decides a fact of a person stands on the stored seed through the one door; A
+      RECORD THAT HOLDS NO SEED DEALS NO ROOTS AND NO BONDS, ON ANY PAGE. Measured first, by message alone. CORRECTED
+      BY NAME: the chair's message of 18:46 UTC to that seat said a record with no seed would keep the maker's line as
+      today. WITHDRAWN: it fails closed, as T-13 point 2 (a) words it. WHAT MOVES IS SIGNED: every person's two lines
+      are dealt once anew on the maker's page; nothing is stored and no birth moves; the pins of those lines are made
+      again on the same cards. Neither line has been released, so no maker has met the old dealing. A ROW OF THE ONE
+      SIGNING: THE PLAYERS' TWO LINES ARE NOT RELEASED BEFORE THIS UNIT IS IN THE JOINED TREE.
+    - (f) SIGNED BY THE CHAIR, LISTED FOR THE OWNER: the ceiling of words on the players' people tab rises to what the
+      tab prints with the two ordered lines (by the seat's count 2,342 to 2,669 in one sample town and 1,852 to 2,101
+      in the other): it is his order of the two lines itself. Two frozen samples of the players' pages are stale under
+      cases red at the base: for the join's one signing.
+    - (g) FOR THE OWNER, by label: C4b's named limit (where a maker's own edit puts a family under a power he hides,
+      that family's roots' lines are left off the players' page together; none in the births) and C6's stand as ruled;
+      C7 is kept, with no build.
+    - (h) UNIT 3, THE LIFTING OF A RUMOR, IS STILL HELD (T-13 point 2 (d)).
+  - 3. THE RUMORS: RUMORS REDESIGN 3's two pushes, and a find of the chair's cured.
+    - (a) Its unit 3 at `58362d213afa9757684e302dbfe0eb17661f0b8b`, T-7 point 2's owed cure, READ BY THE CHAIR line by
+      line, STANDS: a dead wrong rumor of a trouble names a power the record gives as neither gaining nor losing by
+      it, or none. Measured again, no dead wrong rumor of a war is drawn over the field, so THE WAR IS CLOSED BY LABEL
+      and the town's debt alone stays opened.
+    - (b) READ EARLIER AND NOT YET HERE: RUMORS REDESIGN 2's unit 4, the maker's lines under a dead wrong rumor of a
+      debt and of bad blood between two persons. ONE FIND OF THE CHAIR'S: the maker's line "{target} owes nobody." was
+      drawn wherever no tie made the target a debtor, though the target's own card may say they owe. RULED: THE
+      MAKER'S LINE UNDER A DEAD WRONG RUMOR SAYS NOTHING THE TARGET'S OWN CARD CONTRADICTS. CURED at
+      `5fa075afef613b9c9cd781571ba68788098373c5`, measured first: of 72 dead wrong rumors of a debt over the field, 2
+      named one whose own card says they owe; the draw now passes that matter over, as it does for a tie; of 91 of bad
+      blood, none contradicted a card, so nothing is built there. The chair reads that commit at the seat's close.
+    - (c) THE COUNT AFTER BOTH: liftable 1,274 (511, 441, 322); liftable and tellable 0. No kind, no count of a kind
+      and no birth moved.
+    - (d) ITS UNIT 4, THE KEY'S REACH ON THE RUMORS: the measure first; then each draw that decides a fact a reader's
+      page may withhold reads the one door of point 2 (b); a draw that gives none fails closed.
+  - 4. NAMES PAIR 5's STOP RULED; A ROW ADDED TO THE CHAIN'S ONE CHANGE.
+    - (a) CORRECTED BY NAME: T-15 point 6 ordered the cure of a person's label in an event's line of NAMES PAIR 5. It
+      measured first and STOPPED, rightly: the line is stored in the chronicle and a reader's page is served it, so
+      the cure changes what a reader is served, and that is the veil's lane's alone. THE UNIT IS NOT THE NAMES'
+      LANE'S. It stays named there, and that lane builds no part of it.
+    - (b) THE ROW, by its label and its word, for the chain's one change: THE CHRONICLE'S LINE AND WHAT THE MAKER
+      WITHHOLDS. THE READERS' CHRONICLE CARRIES NO LINE THAT TELLS A HOUSE OR A PERSON THE MAKER WITHHOLDS FROM
+      READERS. Measured first, by VEIL LENS MEASURE 1 as its third measure, by message alone.
+    - (c) WITH IT, IN THE SAME CHANGE AND NOWHERE ELSE: an event's line prints a person's NAME where it prints a label
+      of the record today, a defect the maker sees. Built by SERVER-VEIL 35 only after the measure's table is ruled.
+  - 5. THE VEIL'S ORDER NOW (SERVER-VEIL 35, from its predecessor's newer plan): the rest of the measure; the commands
+    of the gallery's import read first, and A ROAD THAT WRITES A COPY ON THE HOSTED SIDE IS A STOP (T-15 point 2 (e));
+    the meeting at the tip of point 2 (d); the chain's one change, whose last cure waits on the lens measure's rows
+    being ruled (T-15 point 2 (c)) and on the row of point 4 (b); the proofs whole, once; the page's batch with the
+    seedless record. VEIL LENS MEASURE 1 made its lane at `0d865f2ac8208eaa1b4665bc2e7afcfdc6c4f2a8` and holds three
+    measures.
+  - 6. THE HOUSES' NAMES.
+    - (a) READ BY THE CHAIR, every line a reader sees, AND STANDING AS SIGNED: NAMES ROWS B 3's South-Asian-inspired
+      rows (Palm-wine house and its seller, Bazaar and Bazaars, Relay inn, Palm-wine maker, College of music,
+      Wrestling school, Great arena). TWO NOTES FOR THE OWNER, his to strike: the Palm-wine maker still sells "by the
+      bottle to wealthy clients", and the Wrestling school still recruits "from prisoners, debtors, and volunteers",
+      as the houses they stand for do.
+    - (b) NAMES ROWS B 4 pushed the siege lines' guard (`5f65fd4a28608a59fe5a7ec565e2af21154cc1b3`, T-12 point 2 (a):
+      red first, a plant) and the Arabic-inspired twins (`58de1385afef8d9fea16e97a1c001e37a47c6345`), which the chair
+      reads at its close. ITS STOP IS RULED: the Arabic-inspired Market square's line is SIGNED WHOLE, "A broad
+      covered market given over to market days and fairs." (the stored line calls the square open, and a covered
+      market is not), and the row is released with it. "Different covered markets specialize: livestock here, cloth
+      there, luxury goods elsewhere." STANDS AS BUILT (the release bar).
+    - (c) NAMED BY IT, NOW SIGNED WHOLE FOR ITS SUCCESSOR: in a besieged city the Great burial grounds' two siege
+      lines of the three cultures built earlier still say "charnel house", where every other line of that house says
+      the culture's own word. THE LATIN- AND THE GREEK-INSPIRED: "The old grounds filled generations ago, so the dead
+      are lifted once their term is up and their bones placed in the tombs to make room for the next. Since the siege
+      closed the roads, no cart goes out to the new ground, and the newly dead wait in the tombs. Who is lifted and
+      who is left where they lie is settled by what a family endowed." and "The tombs hold what the old plots gave up,
+      and with the roads cut they now hold the newly dead as well. What a family endowed decides who is lifted and who
+      is left." THE NORSE-INSPIRED: "The old grounds filled generations ago, so the dead are lifted once their term is
+      up and their bones reburied to make room for the next. Since the siege closed the roads, no cart goes out to the
+      new ground, and the newly dead wait at the mounds. Who is lifted and who is left where they lie is settled by
+      what a family endowed." and "The mounds hold what the old plots gave up, and with the roads cut they now hold
+      the newly dead as well. What a family endowed decides who is lifted and who is left." Built as twins of the
+      changed words alone, red first; where a line prints otherwise today than these suppose, the seat says so before
+      it builds.
+  - 7. THE JOIN. FIFTH JOIN 10 is proving merge 49 (the plain surface's last lane). JOIN CURES 12 merged the joined
+    tree once and pushed its table of the 25 red lint files, a row a file, at
+    `8d69236e2684c9ac31533da1311fccfc92fcb4c8`, by class: FOR THE ONE SIGNING, 14 files whole and 2 in part (stored
+    figures and frozen rows that moved with ruled work); ITS OWN TO CURE, by each guard's own rule; NOT ITS OWN,
+    ROUTED BY THE CHAIR: the rumors' files to the rumors' lane (by message), three files of the security folder to the
+    veil's lane at its page's batch, the houses' names' park to their lanes; HELD, a kept stop: one line of a tab that
+    only a row letting it off a guard would cure, the tenth of that class, for the one signing; one file a fresh clone
+    cannot load, named; one test of the security folder that the guard of empty proofs names, routed when its lane is
+    found. ITS UNIT 3, the share step's opening: the route's option and the page's opening are built now, red first;
+    the coach's one line needs merge 49 and is built when the chair names the join's tip after it.
+  - 8. THE PLACES. SEATED at 19:36 UTC without a new entry, their start file on the record since T-8: AFRICA WEST
+    RESEARCH 2 (`lane/africa-west-research-2026-12-14` at `3c89b509c337d2bad942cd9054d6524dacadd93b`) and AFRICA EAST
+    RESEARCH 2 (`lane/africa-east-research-2026-12-14` at `545b2d03431a5d3017aead6c6d0632759ad44312`): the longest
+    chain left stands behind them. By their first counts no people stands at the floor yet. Each signed "Temple" for
+    the neutral word of T-8 point 2 (e), which STANDS. BRIEFED IN THIS ENTRY, each taking a place as one frees, in
+    this order: PLAYERS GAIN BUILD 4 (`prompts/START-PLAYERS-GAIN-BUILD-4.txt`: point 2 (e); security, so first); NAME
+    FORMS C 5 (`prompts/START-NAME-FORMS-C-5.txt`: the seven held reds); NAME FORMS MEET 2
+    (`prompts/START-NAME-FORMS-MEET-2.txt`: the fourth lane at the tip of point 1 (d), then the third at the tip the
+    chair names; THE LAST MEETING, where the rename bars are set); NAMES PAIR 6 (`prompts/START-NAMES-PAIR-6.txt`: the
+    dossier's search with its guarantee, then the units left). EIGHT RUN as this is written: RUMORS REDESIGN 3,
+    SERVER-VEIL 35, VEIL LENS MEASURE 1, FIFTH JOIN 10, JOIN CURES 12, NAMES ROWS B 4 and the two research seats.

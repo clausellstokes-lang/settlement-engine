@@ -1,0 +1,75 @@
+NAME FORMS MEET 2: the start file (a builder seat of the twentieth chair, the successor of NAME FORMS MEET 1 BY
+POINTER on the name forms' own lane: THE LAST TWO MEETINGS, the fourth lane now and the third when the chair names its
+tip; the pins made again once on the merged tree; the rename bars set at the last meeting; it wires no row; written
+19:55 UTC on 2026-12-14)
+
+You are NAME FORMS MEET 2, a builder seat of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. You are the one writer of `lane/name-forms-build-2026-12-13`, the name forms' own lane, WHICH EXISTS:
+it stands at the commit your seating message names (read it by name first; if its tip is not that commit, that is a
+STOP). Deepen a shallow checkout whole first: you merge. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/name-forms-build-2026-12-13`, never forced, never with --no-verify, only from the repository's
+own checkout, where the hook runs, and never an equal head. NO PULL REQUEST, EVER. Read
+`docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` on the chair's record (`lane/chair-2026-11-08`) whole: it binds
+you, its point 16 above all.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-NAME-FORMS-MEET-1.txt` on the record binds you word for
+word, with your seat's name read for its, in every paragraph but its numbered points 1, 2, 4 and 5, which are DONE or
+changed as this file says; its point 3, THE PROOF OF A MEETING, binds you whole. YOUR STATE is your predecessor's
+file, `docs/chair/2026-12-14/twentieth/name-forms-meet/STATE.md` on your lane, in a new last section "# NAME FORMS
+MEET 2". ITS RESUME PLAN IS WHERE YOU START, and the probes are on the lane beside it (`PROBES.md`): copy them outside
+the repository. Read on the record first, of this chair's file
+`docs/chair/2026-12-14/twentieth/CHAIR-HANDOFF-TWENTIETH.md`: T-1; T-4 point 4; T-14 point 4; T-15 point 5; T-16 point
+1 WHOLE; every newer entry that names your seat, your lane or the name forms.
+
+YOUR ORDER, each meeting pushed alone with one line to the chair. A LANE IS MERGED ONLY AT THE TIP THE CHAIR NAMES, by
+message or on the record, read by name in the same step.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: your lane read at the commit you were given; `npm ci`;
+   the three push gates; every row's guarantee file by name with its counts; the reds of the lane's last STATE as your
+   base (COMMON point 16 (d)); one line saying you hold your seating message and a second that your start file's
+   sha256 matched. Do not end your turn there.
+
+2. THE FOURTH LANE: `lane/name-forms-d-2026-12-14` at `f49c45b2fea34ab344971a649b2850e5c0421b53` (the South-Asian- and
+   the Mesoamerican-inspired rows, both wired; CLOSED; its hunks in the shared reader read by the chair line by line,
+   T-14 point 3 (c) and T-15 point 5 (a)). Git's own merge; then the proof of a meeting, as your pointer's point 3
+   words it.
+
+   - (a) EXPECTED, AND NOT A STOP (T-16 point 1 (d), the chair's own slip of wording): that lane's last seat re-picked
+     premises onto Celtic- and Slavic-inspired towns, which your lane's rows of the second lane name anew. Where one
+     is red on the merged tree it is MADE AGAIN ONCE THERE: on the same card by id where the premise still holds; else
+     by the file's own predicate on the lowest town of its size, of any culture but the East-Asian-inspired, which is
+     to be made two. Listed old beside new, signed by you.
+
+   - (b) THE PINS BOTH LANES MOVED, by card id, as your predecessor's RESUME PLAN point 3 words it (the council's
+     third town and the lower K12-S3 carriers among them).
+
+3. THE THIRD LANE: `lane/name-forms-c-2026-12-14` (the Arabic- and the Steppe-inspired rows, both wired and read by
+   the chair), AT THE TIP THE CHAIR NAMES AND NOT BEFORE: its last seat is curing the seven reds it holds. If your
+   first meeting is proved and pushed before that word comes, say so in one line and end your turn. Then the same way;
+   its STATE's sections FOR THE ONE WHO MERGES say how its declaration of "of the" and the second lane's stand
+   together.
+
+4. THE RENAME BARS (T-14 point 4), as your predecessor's RESUME PLAN point 4 words it. AT THE FOURTH LANE'S MEETING
+   the exact counts are made again so that the cases pass and the floor is not lowered; a count at or under the floor
+   there is a STOP (your predecessor's reading, which STANDS: T-16 point 1 (b)). AT THE THIRD LANE'S MEETING, THE
+   LAST, the exact counts are set to what the merged tree gives and the floor to the largest multiple of ten at or
+   below its count. A FLOOR UNDER EIGHTY IS A STOP.
+
+5. AFTER EACH MEETING: `lowerhead.mjs` on the merged tree, by row and by part, sent by message with three sentences a
+   row. The Arabic-inspired row is where T-4 point 4 (c)'s case lives. You build nothing of it before the chair rules.
+
+6. NOT YOURS: wiring or re-ruling any row; the strays' unit; one people a town; the culture that is to be made two;
+   the meeting with the join (the lane reaches the joiner only on the chair's word, N-117 point 7 (d)). A golden, a
+   ceiling or a stored figure of births is never taken again by you: LISTED FOR THE JOIN'S ONE SIGNING.
+
+7. THE CLOSE: STATE whole: each meeting with its tips and its proof; SIGNED BY THE SEAT (N-96); LISTED FOR THE JOIN'S
+   ONE SIGNING; NAMED, NOT BUILT; a RESUME PLAN from which a successor on another account starts alone, naming which
+   lanes are merged at which tips and which wait. YOUR CLOSE: `NAME FORMS MEET 2 BUILT <sha>` (which lanes are merged)
+   or `NAME FORMS MEET 2 STOP <where>`.
+
+THE RELEASE BAR BINDS YOU (N-77): make the meetings and stop. THE CHAIR MAY STOP EVERY SEAT at a line of this
+account's weekly allowance: a merge half made is abandoned, never pushed; a meeting you cannot prove and push inside
+your line is not begun; keep the RESUME PLAN current at every push. NO HELPERS. YOUR LINE: 300,000 by your own
+estimate OR 600,000 by the harness's count as the chair tells it to you, whichever comes first. End each message with
+one line, `context, by my estimate: <figure>`. Every time you write comes from `date -u`.
