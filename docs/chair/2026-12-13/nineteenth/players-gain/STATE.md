@@ -257,11 +257,117 @@ a side; the twin's answer equal to the chain's on the same cases.
 
 THE SMALLEST BUILD FOR PART E: none beyond part B's branch.
 
+## F. THE LIFTING OF A RUMOR (CONFIRMED over the 528 towns unless marked READ; the veil's lane read by name again at `a0b5aa5ed7e495dab1d42ca01a285d63fd77824f` before this part, unchanged; written 2026-12-14 08:23 UTC)
+
+TODAY (READ): a town's rumors are one keyed reading at view time (`src/domain/rumors/townRumors.js :: townRumorsOf`), told
+in words by `rumorWords.js :: townRumorWordsOf` as `{ id, telling, heard, kind, so, card }`, printed on the maker's Rumors
+tab alone (`RumorsTab.jsx :: TownRumors`, where `includeGroundTruth`); NOTHING OF A RUMOR IS STORED, and a rumor's `id` is its
+place in the set (`rumor.<n>`). A reader's Rumors tab prints the realm's closed door and nothing of the town's (the mark
+stays: nothing here removes it).
+
+WHAT A LIFTED RUMOR'S WORDS CAN NAME (READ, `rumorWords.js :: tell`): in the telling, a person, another person, the wrong
+person of a half right rumor, the target of a dead wrong one (each by the voices' one name door); a power and another power
+(by the sentence name); a trouble; a kind of crime; a good (a want); in a half right rumor of crime, a house of the town that
+is not the house of crime; in where it is heard, a kind of person at a house of the town, or the town's own name. The true
+rumor of crime names no house. Never its kind, its truth (`so`) or the card that holds the matter: those are the maker's
+fold alone.
+
+THE COUNT, BY TIER:
+
+| over 88 towns a tier | thorp | hamlet | village | town | city | metropolis | all |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| rumors told | 93 | 198 | 350 | 528 | 704 | 880 | 2,753 |
+| naming, in its words or its matter, a thing the page withholds by default | 91 | 114 | 191 | 230 | 423 | 508 | 1,557 |
+| of which: its matter a secret | 86 | 61 | 22 | 2 | 0 | 0 | 171 |
+| of which: its matter a house of crime, withheld whole by default | 3 | 10 | 6 | 41 | 177 | 246 | 483 |
+| of which: its matter a tie of debt (withheld by default once the veil's unit 2 stands) | 2 | 31 | 128 | 168 | 226 | 244 | 799 |
+| of which: its matter a tie with a veiled end (ROW T) | 2 | 13 | 7 | 4 | 29 | 51 | 106 |
+| of which: its words name a veiled card otherwise | 1 | 9 | 4 | 2 | 14 | 14 | 44 |
+| of which: its matter the powers' wants (N-105: no reader's record carries them) | 0 | 0 | 27 | 16 | 3 | 1 | 47 |
+| of which: names a hidden power | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| of which: heard at, or naming, a house the page withholds | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| UNDER THE RULE PROPOSED: liftable | 90 | 176 | 312 | 506 | 658 | 814 | 2,556 |
+| UNDER THE RULE PROPOSED: not liftable | 3 | 22 | 38 | 22 | 46 | 66 | 197 |
+
+A rumor may count in two "of which" rows (a tie of debt with a veiled end counts in both).
+
+THE RULE PROPOSED (F1). A RUMOR IS LIFTED BY THE MAKER'S HAND, ONE AT A TIME, EXCEPT: ONE THAT NAMES A VEILED CARD (in its
+words, or as an end of the tie that is its matter), A HIDDEN POWER, OR A HOUSE THE PAGE WITHHOLDS, which is NOT LIFTABLE; AND
+ONE WHOSE MATTER IS THE POWERS' WANTS, NEVER LIFTABLE. Over the 528 towns: 150 and 47; the hidden power and the house none.
+ITS GROUND: a rumor whose own matter the page withholds by default (a secret, a house of crime, a tie of debt) IS THE OWNER'S
+CASE ITSELF ("these would still be secrets and hidden on default until the DM lifts it"): lifting it tells its words alone,
+and its matter stays withheld wherever else it would show. The exceptions follow ROW T (it outranks the eye, N-124 point 1
+(d)), C1 (a veiled card's links stay withheld), the mask (a hidden power's name would not print letter for letter), and
+N-105's guarantee, which holds with no default to lift. JUDGED AT THE SAVE by the stored bit and the stored rows (fail
+closed, as C1): a rumor not liftable is never written to the stamp. NAMED, NOT PROPOSED: judging it at serve time, so that a
+rumor naming a veiled card becomes liftable when the maker lifts the card's house.
+
+WHERE A LIFT IS KEPT, AND WHAT. THE SHARE'S STORED CHOICES KEEP A POINTER; THE WORDS RIDE IN THE STAMP.
+- THE ADDRESS: `card:rumor:<p>`, the card form the stored share already holds, a NEW KIND `rumor`, admitted whole as the house
+  of crime is (X-21e) and hidden whole by default; the lift is the delta `{ address, hidden: false }`. NO NEW STORED SETTING;
+  the delta list keeps its form; A NEW KIND OF AN EXISTING ADDRESS FORM IS THE CHAIR'S TO RULE (proposed, not assumed).
+- THE POINTER `p`: drawn on the maker's side, at every save, from the rumor's matter and its kind and a key no reader's
+  record holds. PROPOSED GUARANTEE (F2): A LIFT'S ADDRESS TELLS NOTHING OF A RUMOR'S MATTER, KIND OR TRUTH, AND NO READER CAN
+  DRAW ONE. Its particulars went by message.
+- THE WORDS: the stamp gains a site, `publicProse.blocks['town:rumors']`, a list of `{ p, telling, heard }`, one entry a
+  liftable rumor, drawn at every save by the same composer with `townRumorWordsOf` on the maker's own record: the telling and
+  where it is heard are letter for letter the maker's page at that save. No kind, no truth, no card is ever written there.
+- WHAT HOLDS A LIFT STEADY WHEN THE TOWN CHANGES: the pointer names the rumor's matter and kind, never its place in the set,
+  and the words are drawn again at every save. Measured over the 528 towns, one edit each: a person renamed: 2,736 of 2,753
+  pointers held (the words follow the new name; 2,455 unchanged letter for letter); a person dead: 2,382 held, 371 gone. A
+  lifted pointer the set no longer holds PRINTS NONE (fail closed), and the maker's curation page shows no such lift.
+
+WHAT THE PLAYERS' PAGE PRINTS: where none is lifted, nothing (the page as today); where one is, its telling and where it is
+heard, in the style of the maker's `TownRumors`, and NEVER ITS KIND, ITS TRUTH OR THE CARD THAT HOLDS THE MATTER. The
+reader's Rumors tab gains that one branch; the realm's closed door stays.
+
+WHAT THE CHAIN AND THE CLIENT'S WRITER MUST EACH DO, SO THAT THE TWO AGREE:
+- THE CLIENT'S WRITER (the composer, at the save): the site `town:rumors`, liftable rumors alone (F1), each with its pointer.
+- AT SERVE TIME, ON THE CHAIN AND THE TWIN ALIKE, ON EVERY ROAD AND IN EVERY FORM, REVEAL DM ON AS OFF (the gallery read, the
+  players' link, the full projection, a frozen copy and its writer, the twin's two modes and its veil; the players' export
+  takes the resting veil, so it carries none): the site keeps only the entries whose `card:rumor:<p>` the share has lifted,
+  and serves their words without the pointer. An unmarked share lifts none. PROPOSED GUARANTEE (F3): A RUMOR'S WORDS REACH A
+  READER'S RECORD ONLY WHERE THE SHARE LIFTED THAT RUMOR; NOTHING ELSE OF A RUMOR EVER DOES.
+- THE ARMS: red first on each side, one plant a side; the twin's answer equal to the chain's on the same cases.
+- THE MAKER'S CURATION PAGE: the Rumors section gains one eye a liftable rumor, its excerpt the telling; the words of that
+  eye are the builder's to propose old beside new for the owner's veto.
+
+THE SMALLEST BUILD FOR PART F: the composer's site with F1 and the pointer (about 15 lines); the kind `rumor` and its eye
+(about 10 lines); the twin's cut (about 10 lines); the chain's cut (about 20 lines, in the veil's migration chain by the
+owner's hand); the reader's branch of the Rumors tab (about 15 lines). About 70 lines and their arms.
+
+## G. THE ORDER OF THE BUILD (written 2026-12-14 08:24 UTC)
+
+ONE BUILDER, after the veil stands and is joined (its unit 2 and its proofs included), read by the chair line by line (N-121
+point 1 (b) (vii)), on the rulings of parts B, C, D and F. Each unit is its own commit, red first, one plant a side, every
+plant taken out and the file's sha256 shown equal. About 140 lines of product in all, and their arms.
+
+| unit | what | its guarantee, in one line | its arm |
+| --- | --- | --- | --- |
+| 1 | THE LINES' HIDES AT SERVE TIME, chain and twin: the part names `roots` and `bond` of the npc kind (D), their removal from the site's entries, D-PAIR, C6 | A LINE THE SHARE HIDES REACHES NO READER'S RECORD, ON ANY ROAD, IN ANY FORM; A NAMED PAIR'S BOND HIDDEN ON ONE CARD IS HIDDEN ON BOTH | a planted stamp holding the site and a share hiding each line: red before on both sides; one plant a side (the removal out); the twin equal to the chain |
+| 2 | THE RUMORS' CUT AT SERVE TIME, chain and twin: the kind `rumor`, admitted whole and hidden whole by default; the site `town:rumors` keeps only lifted entries, served without the pointer (F3) | A RUMOR'S WORDS REACH A READER'S RECORD ONLY WHERE THE SHARE LIFTED THAT RUMOR, REVEAL DM ON AS OFF | a planted stamp holding entries and a share lifting one: red before (every entry served); one plant a side; the twin equal to the chain |
+| (the owner) | units 1 and 2's SQL is in the veil's migration chain; THE VEIL'S PROOFS WHOLE run once over it (the hash run, the owner's table, the cost arm); THE MIGRATION IS APPLIED BY THE OWNER'S HAND | | |
+| 3 | THE LINES' SITE IN THE COMPOSER, with C1's cut by the stored bit and C5's rule as ruled; the reader's branch of `CardRoots` (B) | (i) A READER'S CARD PRINTS THE MAKER'S LINES LETTER FOR LETTER, OR NONE; (C1); (C2); (C5) | red before: a reader's card prints no line; a planted veiled pair prints neither line after; one plant (the cut out) |
+| 4 | THE RUMORS' SITE IN THE COMPOSER with F1 and the pointer (F2); the reader's branch of the Rumors tab; the curation page's eyes for the lines (D) and the rumors (F) | (F1); (F2); A READER'S PAGE PRINTS A LIFTED RUMOR'S TELLING AND WHERE IT IS HEARD AND NOTHING ELSE OF IT | red before: no reader's page prints a rumor; a rumor not liftable is never in the stamp; one plant (F1's test out) |
+
+WHAT MUST WAIT ON THE VEIL'S MIGRATION BEING APPLIED BY THE OWNER'S HAND: units 3 and 4, the two composers. A stamp written
+before the chain holds units 1 and 2 would be served as stored: a hidden line, and every liftable rumor's words, unhidden.
+Units 1 and 2 may be built and proven on the joined tree before it.
+WORDS FOR THE OWNER'S VETO, old beside new, at the build's close: the eyes' labels of D and F. No other sentence a person
+reads is new: the lines and the rumors' words are the maker's page's own.
+NAMED, NOT PROPOSED (one line each, beyond the release bar): the serve-time cut of C1 and of F1, so that a line or a rumor
+comes back when the maker lifts a veiled card's house; a class switch for either line; the search matching the lines'
+words; the printed dossier's entry (N-121); a guard for a hidden power of a posting kind (C4).
+
 ## RESUME PLAN (kept current at every push)
 
-Parts done: A, B, C, D, E. Next: F (the lifting of a rumor; read the
-veil's lane tip again first and name the commit read), G (the order of the build), then the close message `PLAYERS GAIN
-MEASURE 1 MEASURED <sha>`. The towns are made again by the recipe above in about a minute.
-PARTICULARS SENT BY MESSAGE ALONE, by label (a successor on another account measures only these again, from the code and the
-towns): C5 (its counts, its cause and the options for its rule); C6 (how the line meets the hidden field); C7 (its count
-and its ground).
+ALL SEVEN PARTS MEASURED AND PUSHED. The seat closes with the message `PLAYERS GAIN MEASURE 1 MEASURED <sha>`; the chair
+rules each part. A successor on another account, holding none of this seat's messages, starts here: it reads COMMON, its
+start file and this STATE; it makes the 528 towns again by the recipe of THE TOWNS (about a minute) and, for any part the
+chair sends back, measures again only that part. The rulings this STATE asks for, by part: B (the site of the stamp, a
+change of a served record); C5 (the rule for the roots' line's absence); D (whether two new part names are a new stored
+shape; D-PAIR); F (F1, the kind `rumor` as a new kind of an existing address form, F2, F3).
+PARTICULARS SENT BY MESSAGE ALONE, by label (a successor measures only these again, from the code and the towns): C5 (its
+counts, its cause and the options for its rule); C6 (how the line meets the hidden field); C7 (its count and its ground);
+F2 (why the pointer must be drawn as it is, and from what); F-ORDER (one further reason units 3 and 4 wait on the
+migration).
