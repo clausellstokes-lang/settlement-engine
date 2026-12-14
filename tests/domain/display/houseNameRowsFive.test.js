@@ -15,7 +15,7 @@
  */
 import { beforeAll, describe, expect, test } from 'vitest';
 import { INSTITUTION_FAMILIES, INSTITUTION_TIERS, familyNamesByTier, institutionalCatalog } from '../../../src/data/institutionalCatalog.js';
-import { INSTITUTION_DESC_VARIANTS, DESC_LATE_SIBLINGS } from '../../../src/data/institutionDescVariants.js';
+import { INSTITUTION_DESC_VARIANTS, DESC_LATE_SIBLINGS, DESC_VARIANT_SIBLINGS } from '../../../src/data/institutionDescVariants.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
 import { churchLineShown, houseNameShownIn, titleShownIn, HOUSE_NAMES_BY_CULTURE } from '../../../src/domain/display/churchLinesElsewhere.js';
 import { institutionHouseLabel } from '../../../src/domain/display/institutionDisplayName.js';
@@ -126,6 +126,24 @@ test('N-44 point 4 (c): the abbot\'s and the senior abbot\'s seats print the hea
       if (titleShownIn(stored, {}, gender) !== stored) wrong.push(`no culture ${gender}: ${stored}`);
     }
   }
+  expect(wrong).toEqual([]);
+});
+
+// T-12 point 2 (a), T-8 point 1 (a) (NAMES ROWS B 4): THE GREAT BURIAL GROUNDS' TWO SIEGE LINES, which a town under siege prints
+// in place of two lines of the house, print as signed in each of the four cultures that take the row whole, once it is built
+// there; the others join as they are built.
+const SIEGE_SIGNED = Object.freeze([
+  'The old grounds filled generations ago and take none now but the families who hold ground there. Since the siege closed the roads, no cart goes out to the new ground, and the newly dead are laid wherever the old grounds can find room. Who lies in the old ground and who in the new is settled by what a family endowed.',
+  'The old plots are full, and with the roads cut the newly dead are laid wherever room can be found among them. What a family endowed decides who lies in the old ground and who in the new.',
+]);
+test('T-12 point 2 (a): the Great burial grounds\' two siege lines print as signed in each of the four cultures built with the row', () => {
+  const own = linesOf('Burial grounds and charnel house');
+  const siege = own.flatMap((line) => (DESC_VARIANT_SIBLINGS[line] || []).filter((sib) => sib.crisis?.includes('under_siege')).map((sib) => sib.text));
+  expect(siege.length).toBe(2);
+  const four = ['east_asian', 'arabic', 'mesoamerican', 'steppe'].filter((c) => BUILT.includes(c) && rowsOf(c).some(([stored]) => stored === 'Burial grounds and charnel house'));
+  expect(four.length).toBeGreaterThan(0);
+  const wrong = [];
+  for (const culture of four) siege.forEach((text, i) => { const shown = String(churchLineShown(text, town(culture))); if (shown !== SIEGE_SIGNED[i]) wrong.push(`${culture}: "${shown}"`); });
   expect(wrong).toEqual([]);
 });
 

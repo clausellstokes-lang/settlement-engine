@@ -736,3 +736,87 @@ others as they are built).
 (the road it takes to print, the cheaper of two honest cures); a cure in another lane's file or the engine's core is a stop.
 (c) THE FORMS OF ADDRESS, BY GUARANTEE (`faceHonorifics.js`, `holderTitleForms.js`): measured first; no form coined.
 (d) The East-Asian-inspired Market ward's line of weekly markets: proposed whole line by whole line.
+
+# NAMES ROWS B 4: STATE (carried on from NAMES ROWS B 3 above; seated by the twentieth chair, T-14 point 3 (b))
+
+Start file `docs/chair/2026-12-14/twentieth/prompts/START-NAMES-ROWS-B-4.txt` on the record at `a40092a4746934a4` (its
+sha256 `b3d0b9887187640d...459c7e` matched). The order: the siege lines (T-12 point 2 (a)); the Arabic-, Mesoamerican- and
+Steppe-inspired twins, one culture a commit; T-12 point 2 (b), (c) and (d), each measured first; the goal's site and the
+plain column where the line allows; the close.
+
+## STEP 1, THE BASE (19:08 to 19:14 UTC)
+
+The lane read by name at `75976a4470d6a6660a7ff222e76b4a2d2b2fea28`, the checkout equal; deepened; `npm ci` exit 0; the
+three push gates exit 0 (167, 1113, 0 errors, 40 warnings). The base figures and reds are B 3's (N-96 (d)). THE PROOF SET is
+B 3's 37 files by name; the edge guard among them is `tests/architecture/engineCoreLazyEdge.test.js`.
+
+## UNIT 2, THE SIEGE LINES (T-12 point 2 (a))
+
+MEASURED: the Great burial grounds' two siege lines stand in `DESC_VARIANT_SIBLINGS` (`institutionDescVariants.js`), keyed
+by the stored line they replace in a town under siege; the guard's `linesOf` read neither sibling table by that key (its
+late-sibling read asks `DESC_LATE_SIBLINGS` for `variant:` keys, which that table does not have). 8 siege siblings stand in
+`DESC_VARIANT_SIBLINGS` and 14 in `DESC_LATE_SIBLINGS`.
+BUILT: `houseNameTwinsOwnHouse.test.js` reads a house's siege lines (each `under_siege` sibling that either table keys by a
+line of the house) as lines of that house, for its own-house check and its other-house check alike; one case pins the
+burial house's two and every siege line keyed by a held line. The East-Asian-inspired twins of the words that stand only in
+the two siege lines, as T-8 point 1 (a) signs them. One case in `houseNameRowsFive.test.js` holds the two siege lines as
+signed in each of the four cultures built with the row (the East-Asian-inspired now).
+RED FIRST: the four twins at the base's guard, 1 of 36 red (each "reads no line of its house"); the guard refined, 37 of 37.
+THE PLANT: a twin under the house's header that reads no line of it, siege lines among them ("the newly dead wait in the
+bone house"), 1 of 37 red; taken out, the data file's sha256 equal (`ce4c27b3da77bdf7`). The rows case at the base's data
+1 red, at this unit's 722 of 722.
+THE FIELD: the four twins are keyed to the East-Asian-inspired alone, and the guard proves no line of another house reads
+them; the two siege lines print in a town of the culture under siege. No other culture's line moves.
+THE 37 FILES: 1269 of 1276, the 7 reds the base's own, the same hits (the callers' scan `rumorWords.js`; presumedThings ARM 1
+`rumorLines.js`, `saidLines.js`, and ARM 2; the edge guard's two cases; `negativeAssertionAnchor`'s two).
+
+## FOR THE OWNER (NAMES ROWS B 4, old beside new, his to strike)
+
+The East-Asian-inspired, a town under siege, the Great burial grounds:
+- OLD: "The old grounds filled generations ago, so the dead are lifted once their term is up and their bones stacked in the
+  charnel house to make room for the next. Since the siege closed the roads, no cart goes out to the new ground, and the
+  newly dead wait in the charnel house. Who is lifted and who is left where they lie is settled by what a family endowed."
+  NEW: "The old grounds filled generations ago and take none now but the families who hold ground there. Since the siege
+  closed the roads, no cart goes out to the new ground, and the newly dead are laid wherever the old grounds can find room.
+  Who lies in the old ground and who in the new is settled by what a family endowed."
+- OLD: "The charnel house holds what the old plots gave up, and with the roads cut it now holds the newly dead as well. What
+  a family endowed decides who is lifted and who is left." NEW: "The old plots are full, and with the roads cut the newly
+  dead are laid wherever room can be found among them. What a family endowed decides who lies in the old ground and who in
+  the new."
+
+## SIGNED BY THE SEAT (NAMES ROWS B 4, N-96)
+
+- `tests/domain/display/houseNameRowsFive.test.js`: one case holds the two siege lines as signed (T-8 point 1 (a)) in the
+  four cultures as each is built with the row. N-96 (b), the cheaper of two forms: the rows test's own `linesOf` was NOT made
+  to read siege lines, since that reds three cultures built before (below, NAMED, NOT BUILT), a hardening past the ruling.
+
+## NAMED, NOT BUILT (NAMES ROWS B 4, one line each, for the chair)
+
+- THE SIEGE LINES OF THE CULTURES BUILT BEFORE: in the Latin-, Greek- and Norse-inspired the burial house's first siege line
+  still prints "and the newly dead wait in the charnel house", and the second reads "The tombs hold (The mounds hold) what the
+  old plots gave up, and with the roads cut it now holds the newly dead as well" ("it now holds" after a plural). Their
+  houses' twins are their own words; no word is signed for these lines.
+- `houseNameTwinsOwnHouse.test.js` and `houseNameRowsFive.test.js` ask `DESC_LATE_SIBLINGS` for `variant:` keys that the
+  table does not hold, so neither reads a late sibling that is not a siege line. Optional follow-up, not built.
+
+## FOR THE ONE WHO MERGES (NAMES ROWS B 4)
+
+Every file outside docs since `75976a4470d6`: `src/data/houseNameLinesByCulture.js` (the East-Asian-inspired siege twins),
+`tests/domain/display/houseNameTwinsOwnHouse.test.js` (the siege lines read; one case),
+`tests/domain/display/houseNameRowsFive.test.js` (one case). No pin moved; no import under `src` changed; no security test
+changed.
+
+## RESUME PLAN (NAMES ROWS B 4, current at every push; a successor on another account starts here alone)
+
+1. From the repository root on `lane/names-rows-b-2026-12-14`: deepen; `npm ci`. Read COMMON-TWENTIETH and
+   START-NAMES-ROWS-B-4 on the record (`lane/chair-2026-11-08`), T-3 point 3, T-8 point 1, T-12 point 2 and every newer T
+   entry naming this seat or lane; this STATE's B 3 and B 4 sections; `TWINS-BUILT.md`. Base figures: this seat's last push.
+2. DONE: T-12 point 2 (a), the siege lines (this push).
+3. NEXT: the Arabic-, Mesoamerican- and Steppe-inspired twins, one culture a commit, as B 3's RESUME PLAN point 3 lists the
+   rows, with T-8 point 1 and the siege twins of the Great burial grounds (copy the East-Asian-inspired block's four siege
+   twins; the rows case reds until they stand). The four files: the door's cell (`houseNamesByCulture.js`), the twins
+   (`houseNameLinesByCulture.js`), the role words (`houseRoleWordsByCulture.js`), the test's data
+   (`houseNameCells.data.js`: the row leaves `WAITING`, its old words join `LINE_OLD_WORDS`). Red first at the previous data;
+   two plants; the 37 files.
+4. Then T-12 point 2 (b), (c), (d), each measured first, the three measures in one message; then the goal's site and the
+   plain column where the line allows.

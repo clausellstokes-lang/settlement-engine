@@ -185,6 +185,10 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/^Lifting and ossuary$/g, 'Tending of filled ground'),
     twin(/\bBones lifted from filled ground once the term is up and stacked in the charnel house\./g, 'Filled ground is tended after it closes: the rows kept clear, the markers set upright.'),
     twin(/\bGround bought against lifting, held for as long as the endowment holds\./g, 'Ground held in a family\'s name, for as long as the endowment holds.'),
+    twin(/\band the newly dead wait in the charnel house\./g, 'and the newly dead are laid wherever the old grounds can find room.'),
+    twin(/\bAnd the newly dead wait in the charnel house\./g, 'And the newly dead are laid wherever the old grounds can find room.'),
+    twin(/\bThe charnel house holds what the old plots gave up, and with the roads cut it now holds the newly dead as well\./g, 'The old plots are full, and with the roads cut the newly dead are laid wherever room can be found among them.'),
+    twin(/\bthe charnel house holds what the old plots gave up, and with the roads cut it now holds the newly dead as well\./g, 'the old plots are full, and with the roads cut the newly dead are laid wherever room can be found among them.'),
     // Bardic college
     twin(/\bamphitheatre, dormitories, and all\b/g, 'a hall for playing, dormitories, and all'),
     twin(/\bAmphitheatre, dormitories, and all\b/g, 'A hall for playing, dormitories, and all'),

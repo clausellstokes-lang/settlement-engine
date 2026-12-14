@@ -14,7 +14,9 @@
  * house not waiting) and keeps no list of names of its own. Was: a house the door's table renames in that culture.
  *
  * THE LINES READ: every house's catalogue descriptions at each tier, their variants and late siblings, its services' names
- * and lines; and the services' index tables (`serviceCategoryTables.js :: SERVICE_CATEGORY_MAP`,
+ * and lines, AND ITS SIEGE LINES (the chair's T-12 point 2 (a), the guard refined, not weakened: a line of the house that a
+ * sibling table keys, `DESC_VARIANT_SIBLINGS` or `DESC_LATE_SIBLINGS`, prints its `under_siege` twin in a town under siege,
+ * and that twin is a line of the same house); and the services' index tables (`serviceCategoryTables.js :: SERVICE_CATEGORY_MAP`,
  * `crisisDependence.js :: SERVICE_DEPENDENCE` and `SERVICE_DEPENDENCE_BY_DESC`, `holderTable.js :: HOLDER_RECORDS`), whose
  * keys are a service's name or line, each a line of every house that holds that service, or of no house where none does
  * (the chair's N-31 point 6 (a)).
@@ -37,7 +39,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { INSTITUTION_FAMILIES, INSTITUTION_TIERS, familyNamesByTier, institutionalCatalog } from '../../../src/data/institutionalCatalog.js';
-import { INSTITUTION_DESC_VARIANTS, DESC_LATE_SIBLINGS } from '../../../src/data/institutionDescVariants.js';
+import { INSTITUTION_DESC_VARIANTS, DESC_LATE_SIBLINGS, DESC_VARIANT_SIBLINGS } from '../../../src/data/institutionDescVariants.js';
 import { INSTITUTION_SERVICES } from '../../../src/data/institutionServices.js';
 import { HOUSE_NAME_LINES_BY_CULTURE } from '../../../src/data/houseNameLinesByCulture.js';
 import { HOUSE_NAME_CELLS, NOT_YET_BUILT, WAITING } from './houseNameCells.data.js';
@@ -65,8 +67,11 @@ const HEADERS = {};
   }
 }
 
+/** A sibling a town under siege prints in place of the line that keys it (T-12 point 2 (a)). @param {any} sib */
+const isSiegeLine = (sib) => Array.isArray(sib?.crisis) && sib.crisis.includes('under_siege') && typeof sib.text === 'string';
+
 /** Every line that belongs to a house: its catalogue descriptions at each tier, their variants and late siblings, its
- * services' names and lines. @param {string} name @returns {string[]} */
+ * services' names and lines, and the siege lines its lines key (T-12 point 2 (a)). @param {string} name @returns {string[]} */
 const linesOf = (name) => {
   const out = new Set();
   for (const tier of INSTITUTION_TIERS) for (const [shelf, block] of Object.entries(institutionalCatalog[tier] || {})) {
@@ -82,6 +87,7 @@ const linesOf = (name) => {
     });
   }
   for (const [svc, def] of Object.entries(INSTITUTION_SERVICES[name] || {})) { out.add(svc); if (typeof def?.desc === 'string') out.add(def.desc); }
+  for (const line of [...out]) for (const table of [DESC_VARIANT_SIBLINGS, DESC_LATE_SIBLINGS]) for (const sib of table[line] || []) if (isSiegeLine(sib)) out.add(sib.text);
   return [...out];
 };
 
@@ -208,6 +214,16 @@ describe('A TWIN TOUCHES ITS OWN HOUSE\'S LINES ALONE (N-29 point 3 (c))', () =>
 
   test.each(CULTURES)('%s: no twin reads a line another house holds', (culture) => {
     expect(reachOf(HOUSE_NAME_LINES_BY_CULTURE[culture], HEADERS[culture])).toEqual([]);
+  });
+
+  test('a house\'s siege lines are lines of that house (T-12 point 2 (a)): the burial house\'s two, and every siege line a sibling table keys by a line some house holds', () => {
+    const own = linesOf('Burial grounds and charnel house');
+    const siege = Object.values(DESC_VARIANT_SIBLINGS).flat().filter((sib) => isSiegeLine(sib) && /charnel house/.test(sib.text)).map((sib) => sib.text);
+    expect(siege.length).toBe(2);
+    for (const text of siege) expect(own, text).toContain(text);
+    const keyed = [DESC_VARIANT_SIBLINGS, DESC_LATE_SIBLINGS].flatMap((table) => Object.entries(table).filter(([key]) => HOLDERS.has(key)).flatMap(([, sibs]) => sibs.filter(isSiegeLine)));
+    expect(keyed.length).toBeGreaterThan(2);
+    for (const sib of keyed) expect(HOLDERS.has(sib.text), sib.text).toBe(true);
   });
 
   test('a line several houses hold: a twin whose header leaves one holder out is red; one whose header names every holder is not (the chair, 08:39 UTC on 2026-12-14)', () => {
