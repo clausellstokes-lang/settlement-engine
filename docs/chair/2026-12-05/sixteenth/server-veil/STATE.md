@@ -3810,6 +3810,43 @@ styleShorthandLonghand.walker, tuningRegister.walker, writerReach.walker.
 (e) A COMMIT EACH: the manifest and the two labels went in ONE commit (d4cc71dde), pushed before the word arrived; no history is
 rewritten. This commit carries the rows' commits alone.
 
+## THE CHAIR'S RULING OF THE BATCHES (by message after 17:24 UTC; on the record as T-6 by label and word; written 2026-12-14 18:02 UTC)
+Rows by the number of this seat's table. BATCH A, THE CHAIN CHANGING ONCE: 2, 3, 7, 14, 16, and 17 if its measure shows it holds;
+1 last of the batch. BATCH B, PAGE CODE: 4, 19, and 5 if its measure shows it holds. NOT BUILT, SAID TO THE OWNER BY NAME: 6, 8,
+18, 20, 23. BATCH D, MEASURED FROM THE GUARANTEE ALONE: 11, 12, 13, 15, 21, 22, and ROW K's named line. A label whose case cannot
+be found from its guarantee is CLOSED AS NOT FOUND, by label. ROW 24 (the chair's, by message alone): MEASURED BY READING, its
+answer sent by message; it is page code alone, so it is BATCH B's first row unless the chair rules otherwise.
+
+## SERVER-VEIL 33 CLOSES AT ITS LINE: BUILT 2cdb3ed0b + this STATE (written 2026-12-14 18:02 UTC)
+| row | word |
+| --- | --- |
+| (1) THE LANE AT THE JOIN'S TIP, THE BASE | DONE (65c98404e) |
+| 1b THE MANIFEST'S EIGHT ROWS, THE PANEL'S TWO LABELS | DONE (d4cc71dde, 2cdb3ed0b) |
+| (2) THE MEASURE | SENT; THE BATCHES RULED |
+| ROW 24 | MEASURED BY READING; sent by message |
+| 17, 5, ROW K's line, 12, 13, 11, 15, 21, 22 | NOT YET MEASURED: the successor's, in that order |
+| BATCHES A AND B | NOT BEGUN |
+SIGNED BY THE SEAT (N-96): `scripts/mutation-coverage-manifest.json`, eight register rows (above). FOR THE OWNER'S SIGNING: nothing.
+WORDS FOR THE OWNER'S VETO: the panel's two labels (unit 1b, above).
+
+## SERVER-VEIL 33: RESUME PLAN (written 2026-12-14 18:02 UTC; supersedes the one below)
+A successor on another account starts here alone. Read this section whole, then the chair's record from T-6 on (COMMON point 12).
+1. THE MEASURE FIRST, by message alone, rows in this order: 17, 5, ROW K's named line, then 12, 13, 11, 15, 21, 22. Each case is
+   found from its guarantee alone, by execution on the local chain in a scratch test under `tests/security` listed in
+   `.git/info/exclude` and deleted before any push (its record's served text goes in a field the roads serve, such as `thesis`
+   or a power's `desc`; a person's goal is not served). Send one table; a label whose case cannot be found is CLOSED AS NOT FOUND.
+2. BATCH B, PAGE CODE (no chain; it does not wait on the lanes' meeting): ROW 24 first if the chair so rules, then 4, 19, and 5 if
+   it holds. Each red first, one plant, pushed alone with one line to the chair.
+3. BATCH A, THE CHAIN CHANGING ONCE: 2, 3, 7, 14, 16, 17 if it holds, then 1 last. Rules: (a) NOT BEGUN BEFORE THE LANES MEET: the
+   chair names the players' gain's unit 1 tip by sha; this lane merges it by git's own merge (a conflict is a STOP) and numbers its
+   ONE NEW MIGRATION FILE after that one; 217 is not edited. (b) A cure that would SERVE anything the chain withholds today (row 3
+   by its nature) is not built on the seat's reading: its plan goes to the chair by message first, case by case; a cure that only
+   withholds more is built without that step. (c) Row 1's bound: what a standard fold the database and the twin apply ALIKE
+   reaches; what no such fold reaches stays named with row 18. Each cure red first, one plant, pushed alone; THE PROOFS WHOLE ONCE
+   at the batch's end, over both lanes' changes.
+The base at becc57644ed6: 233 files under `tests/security`, 2,891 of 2,894 (the join's two reds, 1 skipped); `tests/lint` whole
+red in 24 files (56 cases), all the join's own.
+
 ## SERVER-VEIL 33: RESUME PLAN (written 2026-12-14 16:50 UTC)
 | row | word |
 | --- | --- |
