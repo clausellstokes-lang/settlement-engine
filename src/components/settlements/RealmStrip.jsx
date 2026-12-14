@@ -149,15 +149,15 @@ export default function RealmStrip({ campaign, settlements = [] }) {
         fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: BODY,
       }}
     >
-      <Seg title="In-world clock. One tick is one week; a year is 52 weeks.">
+      <Seg>
         <strong style={{ color: GOLD_TXT, fontSize: FS.sm }}>{clock}</strong>
         {/* §69.3: a player-facing strip gets no raw counter. The tick IS the week,
-            and the tooltip beside it already says a year is 52 of them, so the
-            honest span idiom carries the same fact without the engine's numbering. */}
+            and the span idiom says a year is 52 of them, so it carries the fact
+            without the engine's numbering. */}
         <span style={{ color: BODY }}> · week {(tick % WEEKS_PER_YEAR) + 1} of 52</span>
       </Seg>
 
-      <Seg title="Active sieges in the realm">
+      <Seg>
         <span style={{ color: siegeCount > 0 ? SIEGE_RED : BODY, fontWeight: siegeCount > 0 ? 700 : 400 }}>
           {siegeCount} {siegeCount === 1 ? 'siege' : 'sieges'}
         </span>
@@ -182,7 +182,7 @@ export default function RealmStrip({ campaign, settlements = [] }) {
       )}
 
       {almanac.available && (
-        <Seg title="Festivals whose window opens later this season (from the world's traditions).">
+        <Seg>
           <span data-testid="realm-almanac" style={{ color: GOLD_TXT, fontWeight: 700 }}>{almanac.display}</span>
         </Seg>
       )}

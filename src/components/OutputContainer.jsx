@@ -14,7 +14,6 @@ import useLaunchTones from './dossier/useLaunchTones.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { useLiveAiCostResolver } from '../hooks/useLivePricing.js';
 import { navigate } from '../hooks/useRoute.js';
-import { triggerPricingMoment } from '../lib/pricingMoments.js';
 import DossierSessionNotices from './dossier/DossierSessionNotices.jsx';
 import DossierActionBand from './dossier/DossierActionBand.jsx';
 import { flag } from '../lib/flags.js';
@@ -267,9 +266,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // P131 / E-1 — inline-edit pipe. queueEdit goes into the
   // PendingChangesBar's drawer where the cascade preview lives.
   const queueEdit = useStore(s => s.queueEdit);
-  // Pricing-moment opener — the recovery CTA on the insufficient-credits AI
-  // error surfaces the pricing moment through DossierSessionNotices. (B1.)
-  const setActivePricingMoment = useStore(s => s.setActivePricingMoment);
+  // The purchase dialog's opener: the recovery CTA on the insufficient-credits AI
+  // error opens it through DossierSessionNotices. (B1; PLAIN REST 2, unit 4.)
+  const setPurchaseModalOpen = useStore(s => s.setPurchaseModalOpen);
   // The AUTHORING authority (premium / founder / elevated), read from the ONE
   // spelling in src/lib/viewerAuthority.js — see npcAuthoringAllowed below.
   // (TIER-PARITY-FIX, 2026-11-09: the `viewerIsPremium` presence read that sat here is
@@ -779,13 +778,16 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
     : saveId ? 'saved'
     : 'draft';
 
-  // The insufficient-credits AI error gets a recovery CTA that surfaces the
-  // pricing moment (reusing the existing welcome_credit moment copy through OUR
-  // pricing-moment seam); other AI errors carry their own in-copy action.
+  // The insufficient-credits AI error gets a recovery CTA that opens the purchase
+  // dialog itself; other AI errors carry their own in-copy action. It opens NO
+  // pricing moment: the welcome_credit card promises a free Narrative, and a person
+  // out of credits has, as a rule, spent it (PLAIN REST 2, unit 4; held by
+  // tests/components/creditsRecoveryOpensNoFreeNarrative.test.jsx). While purchases
+  // are closed DossierSessionNotices keeps the CTA disabled with its launch pill.
   // DossierSessionNotices owns the empty-band gating. (B1.)
   const aiErrorIsCredits = !!aiError && /credit/i.test(String(aiError));
   const openCreditsMoment = () => {
-    triggerPricingMoment('welcome_credit', setActivePricingMoment, { force: true });
+    setPurchaseModalOpen?.(true);
   };
 
   // ── Button group state ─────────────────────────────────────────────────────

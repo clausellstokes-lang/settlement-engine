@@ -219,7 +219,7 @@ describe('the lane records a reason for every gate it closes', () => {
     expect(screen.getByRole('alert').textContent).toMatch(/reload/i);
   });
 
-  test('ENGINE VERSION RETIRED: the service\'s typed refusal says one plain sentence, not the generic failure', async () => {
+  test('ENGINE VERSION RETIRED: the service\'s typed refusal says its own error and the reload, not the generic failure', async () => {
     // ENGINE-3 unit 3: the remote transport rejects with `engine_version_retired`
     // (lib/engineRemote.js :: ENGINE_VERSION_RETIRED_CODE) when the service no longer serves
     // the engine this page pinned. "Try once more" is false advice there; reloading is the cure.
@@ -232,7 +232,7 @@ describe('the lane records a reason for every gate it closes', () => {
     expect(store.state.lastRefusal.reason).toBe(REFUSAL_REASONS.ENGINE_VERSION_RETIRED);
     render(<RefusalNotice refusal={store.state.lastRefusal} />);
     const said = screen.getByRole('alert').textContent;
-    expect(said).toContain('The generator on the server has moved on from this page; reload to continue.');
+    expect(said).toContain('This page is out of date. Reload the page.');
     // anchored: `said` is proven above to carry the retired sentence; the generic one must not ride with it.
     expect(said).not.toContain(t('errors.forgeStart'));
   });
@@ -273,20 +273,22 @@ describe('the lane records a reason for every gate it closes', () => {
     render(<RefusalNotice refusal={store.state.lastRefusal} />);
     const said = screen.getByRole('alert').textContent;
     expect(said).toContain(phrase);
-    expect(said).toContain('so no settlement was made');
+    // PLAIN REST 1 (ruling a): the machinery's name and the reassurance left the sentence.
+    // anchored: `said` carries the unsupported sentence (the toContain of `phrase` above), so the absence is read on it.
+    expect(said).not.toMatch(/build|no settlement was made/i);
     // anchored: `said` carries the unsupported sentence; the generic stall must not ride with it.
     expect(said).not.toContain(t('errors.forgeStart'));
   }
-  // The chair's two examples, VERBATIM (2026-11-10), and the third phrase on its own.
+  // The chair's two examples (2026-11-10), as PLAIN REST 1 words them (rulings a and i), and the third phrase on its own.
   test('engine_remote_unsupported inside a campaign: the chair\'s first example, verbatim', () =>
     unsupportedSaysWhatWasAskedFor(['contentEnvironment'], 'campaign',
-      'This build’s forge cannot make a settlement inside a campaign, so no settlement was made.'));
+      'A settlement cannot be forged inside a campaign.'));
   test('engine_remote_unsupported with a neighbour and homebrew: the chair\'s second example, verbatim, in order', () =>
     unsupportedSaysWhatWasAskedFor(['customContent', 'neighbour'], 'standalone',
-      'This build’s forge cannot make a settlement with a neighbour active and with your custom content, so no settlement was made.'));
+      'A settlement cannot be forged with a neighbour active and with your custom content.'));
   test('engine_remote_unsupported with an account\'s own environment names the custom content switch', () =>
     unsupportedSaysWhatWasAskedFor(['contentEnvironment'], 'standalone',
-      'This build’s forge cannot make a settlement with your custom content, so no settlement was made.'));
+      'A settlement cannot be forged with your custom content.'));
 
   // remote-path R3, kept after FU-4 struck the clause from the sentence:
   // a failed forge or regenerate leaves the draft that was on the page exactly in place.

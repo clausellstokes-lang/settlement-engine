@@ -94,7 +94,7 @@ function CommentActions({ comment, canReport, onDelete, onReport }) {
             {REPORT_REASON_OPTIONS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
           </select>
           <textarea aria-label="Report notes" value={body} onChange={e => setBody(e.target.value)} rows={3} maxLength={2000}
-            placeholder="Add context for the moderation queue" style={{ ...field, resize: 'vertical' }} />
+            placeholder="Notes" style={{ ...field, resize: 'vertical' }} />
           {err && <p role="alert" style={{ margin: 0, color: RED, fontSize: proseFontSize(FS.xs, mobile), fontFamily: sans }}>{err}</p>}
           <div style={{ display: 'flex', gap: SP.sm, justifyContent: 'flex-end' }}>
             <Button variant="secondary" size="sm" onClick={() => setReporting(false)} disabled={busy}>Cancel</Button>
@@ -252,7 +252,7 @@ export default function GalleryComments({ dossier, auth, onCountChange }) {
         </div>
       ) : (
         <div style={{ border: `1px dashed ${BORDER}`, padding: SP.md, color: BODY, fontFamily: sans, fontSize: FS.sm, background: CARD_ALT }}>
-          Sign in to comment. Anyone can read the discussion.
+          Sign in to comment.
         </div>
       )}
       {(error || loadError) && (

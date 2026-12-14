@@ -360,7 +360,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                     column keeps its width. */}
                 <Button variant="ghost" size="sm" disabled={!purchasesAreOpen} onClick={() => onNavigate?.('pricing')}
                   style={{ padding:'6px 10px', fontSize:chromeFontSize(FS.xs, mobile), color:GOLD_TXT, fontWeight:700, flexWrap: purchasesAreOpen ? undefined : 'wrap' }}>
-                  Free a slot or upgrade
+                  Upgrade
                   {!purchasesAreOpen && <AvailableAtLaunchPill style={{ marginLeft: 6 }} />}
                 </Button>
               </div>
@@ -513,7 +513,6 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                   disabled={exportBusy}
                   busy={exportBusy}
                   icon={<FileText size={12}/>}
-                  title="Export this settlement as a PDF."
                 >
                   {exportBusy ? 'Exporting…' : 'Export PDF'}
                 </Button>
@@ -556,7 +555,6 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                       {!isCanon ? (
                         <Button variant="ghost" fullWidth onClick={() => { onCanonize?.(s); setMenuOpen(false); }}
                           icon={<BookMarked size={13} color={GOLD}/>}
-                          title="Canonize: lock names and start the campaign timeline"
                           style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:INK, fontWeight:500 }}>
                           Canonize
                         </Button>
@@ -599,7 +597,6 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                           {canManageCampaigns && campaigns.length === 0 && (
                             <Button variant="ghost" fullWidth onClick={() => { setMenuOpen(false); onCreateCampaign?.(); }}
                               icon={<ArrowRight size={13} color={GOLD}/>}
-                              title="Create a campaign to organize this settlement"
                               style={{ justifyContent:'flex-start', textAlign:'left', padding:'6px 8px', gap:6, fontSize:FS.sm, color:INK, fontWeight:500 }}>
                               Create a campaign
                             </Button>
