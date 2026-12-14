@@ -232,3 +232,66 @@ moved.
   fourth. The two names repeat by size (the golden master's one seed).
 - A settlement canonized alone (phase `canon`, an empty log, no campaign) stands for the canon exports.
 - pdf.js reads the PDFs, installed outside the repository (`EX_PDFJS`); it is not added to the product.
+- The faces' baseline is the owner's page of an UNSAVED settlement; the players' face is the owner's preview of the
+  players' page; the shared face is `PublicDossierView` over the product's JS projection. A warm-up mount loads every
+  lazy tab before any face is read.
+- Unit 4 ran before unit 3 finished (the order of work, N-96 (b)); the checkout and failed-forge states were left NOT
+  REACHED at this seat's line rather than raise a second and third server (named, carried).
+- A SLIP, by name: `readers-read.mjs` was pushed at `58ffa84f5` with six literal dashes in its code (COMMON point 6);
+  written as escapes in the close's commit. No figure moved.
+
+## AFTER UNIT 2: N-109 POINT 5 (c), THE CHAIR'S RULINGS ON ITS THREE QUESTIONS
+
+(i) THE PLAIN FILE IS NOT TOUCHED (the maker's own record in the form the app reads back; named to the owner).
+(ii) THE MODULE'S README STANDS AS THE HOME OF ITS OWN INSTALL STEPS, made curt; "DM" is the one word in the module
+too. (iii) THE SHARE CARD'S MARK STANDS, a LABEL.
+
+## THE CLOSE (02:48 UTC on 2026-12-14)
+
+Units 1 to 4 done and pushed: 1 (by message), 2 `f574bae87d83`, 4 `d53ad82c1`, 3 `58ffa84f5`, and this close.
+
+| count | figure |
+|---|---|
+| exports made by the product's own functions (12 towns x 13) / failed | 156 / 0 |
+| export lines read | 99,071 |
+| export rows the census does not hold, by file and line (EXPORTS-READ.md) | 17 |
+| ruled sorts met again as an export's twin (17, 8, 6, 20) | 4 |
+| readers' faces read (12 towns x 5) / lines | 60 / 121,483 |
+| app rows only a reader's face shows (READERS-READ.md A1 to A6) | 6 |
+| rendered states reached (RENDERED-2.md) / rows the census lacks / not reached | 145 / 6 / 7 |
+
+## FOR THE BUILDERS, BY LANE (rows no table held; each with its surface, file, line and text in the unit's file)
+
+- `lane/plain-dossier-2026-12-14` (a settlement's page and its exports): EXPORTS-READ.md E1 to E15 (the PDF: the
+  defense bars' sentence; "As judged at the first survey."; "Judged at the first survey; not re-run since."; the
+  faith's "yours to set"; "Use the Settlements panel to build a network."; the quick reference's legend; "your
+  campaign"; "13y AGO" and its kin; the food figures without commas; "PWR"; the contents' notes; the slash label; "NEED"
+  and "Essential Religious"; the cover's date), F1 to F4 and F6 (the module: "Secrets (GM only)" to DM; the lone dash;
+  the population's comma; "see console"; the README made curt with DM, N-109 5 (c) (ii)); RENDERED-2.md R1 (the War
+  tab's sentence), R4 (the two-figure year), R5 ("pop." in the head), R6 (the pencil read into the name);
+  READERS-READ.md A2 to A4 (the readers' "listed" heads and the Rumors sentence), and sort 6's line on the shared page.
+- `lane/plain-rest-2026-12-14` (the app's other surfaces): RENDERED-2.md R3 ("0 public settlements", a STATE: stands).
+- `lane/plain-build-2026-12-13` (the first screens): READERS-READ.md A1 ("Save this settlement to unlock its exports",
+  on the page after a forge for a free account and a visitor); RENDERED-2.md R2 ("Forging <name>…", a STATE: stands).
+
+## NOT REACHED, BY NAME, CARRIED
+
+- Of unit 2: the AI-enhanced export; a canon settlement in a live campaign (a closed door); the anonymous watermark (no
+  path passes it); a PDF's drawn words; the account's own data file.
+- Of unit 3: the shared page inside the gallery's own chrome and fetch; a DM's share; a campaign's party link (a
+  closed door); a saved settlement at the cap and a lapsed account; the readers' faces at a phone's width.
+- Of unit 4: a failed forge; the checkout's and the one-off dossier's success and failure; the gallery with entries; a
+  save's error; the admin as staff; other dialogs.
+
+## RESUME PLAN (a successor starts here alone)
+
+1. READ: COMMON whole (points 15 and 16); the hand-off from N-106 that names this lane; this file from "PLAIN MEASURE
+   3"; EXPORTS-READ.md, READERS-READ.md, RENDERED-2.md.
+2. THE TREE: a scratch worktree of the tree to read, outside the repository, with a link to the installed packages;
+   the census of that tree into scratch (copy `census.mjs` to a scratch folder and run it from the tree).
+3. THE TOOLS, one command each (their heads say how): `exports-read.mjs` (pdf.js installed outside the repository),
+   `readers-read.mjs`, `render-check-2.mjs` (with the tree's e2e server).
+4. NEXT, IF A SEAT IS GIVEN IT: unit 4's three server states (a failed forge on the suite's FLAGGED server; the
+   checkout's and the one-off dossier's success and failure on its CONFIGURED server), by `render-check-2.mjs` widened
+   with a second server per `playwright.config.js`'s `env` blocks and the specs' own stubs; then the readers' faces at
+   a phone's width.

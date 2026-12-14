@@ -44,7 +44,7 @@ const census = JSON.parse(fs.readFileSync(process.env.EX_CENSUS || path.join(HER
 const exact = new Map(); const templates = []; const catalog = new Set();
 for (const r of census) {
   if (MIXED.test(r.surface) || r.kind === 'NOT-PRINTED') { if (/^(DATA|DOMAIN-DISPLAY)/.test(r.surface) && r.text) catalog.add(norm(r.text)); continue; }
-  const t = norm(String(r.text || '').replace(/\{long-dash\}/g, '—').replace(/\{en-dash\}/g, '–'));
+  const t = norm(String(r.text || '').replace(/\{long-dash\}/g, '\u2014').replace(/\{en-dash\}/g, '\u2013'));
   if (!t) continue;
   if (t.includes('{·}') || /\{\w+\}/.test(t)) {
     const lit = t.split(/\{·\}|\{\w+\}/);
@@ -77,7 +77,7 @@ const TWENTY = [['C1', 1], ['F1', 2], ['L1', 3], ['D1', 4], ['B2', 5], ['N6', 6]
 // ── the source, for a line the census does not hold ──────────────────────────────────────────────────────────────
 const SRC = [];
 (function walk(d) { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (/\.(jsx?|mjs)$/.test(e.name)) SRC.push([path.relative(ROOT, f), fs.readFileSync(f, 'utf8')]); } })(path.join(ROOT, 'src'));
-const plainRuns = (t) => t.split(/[0-9{}()[\]·→:|"“”]+|\s[-–—]\s/).map((x) => x.trim()).filter((x) => x.replace(/[^\p{L}]/gu, '').length >= 6).sort((a, b) => b.length - a.length);
+const plainRuns = (t) => t.split(/[0-9{}()[\]·→:|"“”]+|\s[-\u2013\u2014]\s/).map((x) => x.trim()).filter((x) => x.replace(/[^\p{L}]/gu, '').length >= 6).sort((a, b) => b.length - a.length);
 function locate(t) {
   for (const run of plainRuns(t).slice(0, 2)) {
     const hits = [];
@@ -122,7 +122,7 @@ for (const [key, m] of byTown) {
 }
 
 const cut = (t, n = 160) => (t.length > n ? t.slice(0, n) + '…' : t);
-const dash = (t) => String(t).replace(/—/g, '{long-dash}').replace(/–/g, '{en-dash}');
+const dash = (t) => String(t).replace(/\u2014/g, '{long-dash}').replace(/\u2013/g, '{en-dash}');
 const md = ['# The reader\'s faces: counts (by rule)', '', `Tree: ${TREE}. Towns: ${byTown.size}. A face\'s OWN line: printed on that face and not on the owner\'s page of the same town.`, ''];
 md.push('| face | lines read | own lines (distinct per town) | the app\'s | the town\'s | tabs that failed |', '|---|---|---|---|---|---|');
 for (const [f, T] of tally) md.push(`| ${f} | ${T.lines} | ${f === 'owner' ? '(the baseline)' : T.own} | ${f === 'owner' ? '' : T.app} | ${f === 'owner' ? '' : T.town} | ${T.errors} |`);
