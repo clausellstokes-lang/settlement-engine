@@ -633,3 +633,29 @@ The reds above are the base's.
 - 05:19 U6 (`58da5596e`) and U4 (`a817b8f34`). 05:25 U5 (`92ebf65db`); its table sent.
 - The close: LINES-3.md and this STATE whole, the commit after U5.
 - 05:35 U6's fifth row (`so.false.something`, the chair's message of 05:02 UTC, which reached the seat at 05:32 with the one of 04:40 UTC that words the four as N-114 does), the commit after the close.
+
+# PEOPLE VOICES 4
+
+Seat: PEOPLE VOICES 4, a builder seat of the nineteenth chair (session_01FbPLbd8Yzbwhf42pzargjB), the successor of
+PEOPLE VOICES 3 on this lane. Start file `docs/chair/2026-12-13/nineteenth/prompts/START-PEOPLE-VOICES-4.txt` on the
+record at `67b78e19cb8b`, sha256 `dc012953...11704`, matched. The lane read by name at seating:
+`bfe3132a5e81dc8237a15d830f4cc5c1506b6093`, equal to the checkout. Read: COMMON whole; the start file and the paragraphs
+it points to (PEOPLE VOICES 3's, 2's and 1's start files); N-107 points 1 and 2, N-108 point 1, N-112 point 1, N-115
+point 8, N-116 (the last entry at seating; none newer names this seat).
+
+## UNIT 1: THE BASE (06:08 UTC on 2026-12-14)
+
+- `npm ci` exit 0. The three push gates: type ratchet 167 of 167; domain strict 1113 of 1113; lint 0 errors, 40
+  warnings. All three exit 0.
+- THE GENERATORS WITH THEIR CHECK: `node scripts/gen-rumor-lines.mjs --check` exit 0 (the rumors' file is what its table
+  makes); `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs` (106 pools, 530 rows) leaves
+  `saidLines.js` byte for byte (no diff); `node scripts/stable-pick-ids-door.mjs`: the baseline matches the tree (162
+  scopes, 1731 ids).
+- THE VOICES' AND THE RUMORS' TEST FILES BY NAME, 31 files: `tests/domain/voices/` its 14, `domain/rumors/{rumorWords,townRumors}`,
+  `data/voicesLines`, `security/voicesVeil`, `components/{voicesShareSilent,cardRootsOwnerOnly,cardBondOwnerOnly,voicesOnlyInTheSlot,CardVoice,cardVoiceSites,rumorsTabFaces}`,
+  `lint/{stablePickIds.walker,presumptionClasses.walker,styleLaw.walker,voicesLinesImporters,presumedThings.walker}`,
+  `ui/peopleRollProves`: 28 of 31 files green, 403 of 407 tests. THE FOUR REDS, each the base's as PEOPLE VOICES 3's FOR
+  THE JOINER names it: `voicePlan.test.js` dp-metropolis-10's liar; `ui/peopleRollProves` "every state the module names
+  is run on each town"; `presumedThings.walker` ARM 1 (two: `saidLines.js :: law :: "There's no law worth the name
+  here."` and `rumorLines.js :: openTrade :: "the traffic underground"`, THIS SEAT'S UNIT 2); ARM 2 (twelve lines of a
+  mill: the staple's, not this lane's).
