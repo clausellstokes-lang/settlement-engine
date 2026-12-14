@@ -37,13 +37,6 @@
       "keeps": "a promise about a person's data or money stands as written (START-PLAIN-REST-1 ruling (e))"
     },
     {
-      "rule": "machinery",
-      "file": "src/components/ShareToGallery.jsx",
-      "text": "An import copies the public dossier as the server sends it, which still includes what you hide from visitors. It copies the settlement as it is today, not the frozen copy.",
-      "count": 1,
-      "keeps": "what a share shows, hides or copies is not touched until the chair's word (START-PLAIN-REST-1 ruling (d))"
-    },
-    {
       "rule": "old-verb",
       "file": "src/components/about/CompareSection.jsx",
       "text": "Kanka is excellent at organizing and cross-linking the lore you already have. It does not generate settlements, and it does not run time forward. Use SettlementForge to",

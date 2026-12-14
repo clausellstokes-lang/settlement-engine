@@ -232,3 +232,14 @@ The last row by the chair's ruling of 11:22 UTC: the old line told of effects no
 | the Guide's index, "In this guide" | The living world: The premium layer: how a whole region keeps moving between sessions. | (not drawn while the Realm is shut; it returns with that door, its words as they were) |
 | the section "The living world", whole (its mark, its canon sentence, its content) | (shown, marked under development) | (not drawn while the Realm is shut; it returns with that door, as it was) |
 | an old link to the section (`/how-to?tab=living`) | lands on the section | lands on the Guide's top while the Realm is shut |
+
+## PLAIN LAST 3, RULING (b): WHAT A SHARE SHOWS, HIDES OR COPIES (the chair's signed words, N-138 point 2)
+
+| where | old | new |
+|---|---|---|
+| the players' link page, under the settlement's name (and its twin in the look's sample) | This link is private; the town is not listed in the gallery through it. | This link is private; the settlement is not listed in the gallery through it. |
+| the unlisted link's bar, the line on what players see | Players who open this link do not see the houses the town hides by default, such as criminal houses. | Players who open this link do not see what the settlement hides by default, such as criminal institutions. |
+| Share to Gallery, the visibility note, a narrated dossier | ... Viewers see the refined prose; DM-private content (secrets, hooks, notes) is still removed. | ... Visitors see the narrated prose; DM-private content (secrets, hooks, notes) is still removed. |
+| the same note, the dossier as simulated | The gallery shows the raw simulation. Your AI ... prose stays private and is not included in the public dossier. | The gallery shows the settlement as simulated. Your AI ... prose stays private and is not included in the public dossier. |
+| Share to Gallery, the import's warning | An import copies the public dossier as the server sends it, which still includes what you hide from visitors. It copies the settlement as it is today, not the frozen copy. | An import copies the public dossier, which still includes what you hide from visitors. It copies the settlement as it is today, not the frozen copy. |
+| Manage gallery, the live mode's line | Live: the gallery page follows every save and every advance. | Live: the gallery page follows every save. |

@@ -17,7 +17,7 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
 | section 4 | Reference | BUILT, the second push (its second commit) |
 | section 5 | Frequently asked questions | BUILT, the second push (its second commit, with section 4: one file holds both) |
 | section 3 | The living world, hidden whole behind its shut door, its anchor unpublished (seating (iii)) | BUILT, the third push |
-| (b) | the share's sentences in the chair's signed words | LEFT |
+| (b) | the share's sentences in the chair's signed words | BUILT, the fourth push |
 
 ### (iv) AND (ii): ONE SMALL COMMIT
 
@@ -131,6 +131,33 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
 - NOT REWRITTEN, by the ruling: the section's words and its index line stand behind the door as they were (the index's
   "The premium layer" with them); they are read when the Realm opens.
 
+### RULING (b): THE SHARE'S SENTENCES (words, the chair's signed words; no red first, N-96 (c))
+
+- BUILT letter for letter as signed: the players' link page (`PartyLinkView.jsx`) and its twin in the look's sample
+  registry (`organic/samples/look/registry.jsx`); the unlisted bar (`gallery/UnlistedShareBar.jsx`, the sentences
+  before it standing); Share to Gallery's visibility note, both branches ("Visitors see the narrated prose"; "The
+  gallery shows the <strong>settlement as simulated</strong>.", the bold kept where it stood, the rest of each sentence
+  letter for letter); the import's warning WHOLE but "as the server sends it" (`ShareToGallery.jsx`); the live mode's
+  line (`gallery/ManageGallery.jsx`).
+- THE REGISTER: the import's warning no longer names the machinery, so it is CURED, not re-keyed: its row left
+  `tests/lint/appVoice.register.json`; CEILING 22 to 21, CEILING_LINES 23 to 22.
+- PINS RE-AIMED to exactly the signed words (SIGNED): `shareHiddenHousesNotice` (the bar's sentence),
+  `galleryPostingFree` (the import's warning).
+- STAND, NOT TOUCHED: "Update open pages live. Players with the link open see your changes within a few seconds."; the
+  copy's `hidingIsNotProtection`; `MapShareEditor.jsx`; `CurateMode.jsx` (the veil's lane).
+- NAMED, NOT BUILT (the ruling named the line near 258 alone): Share to Gallery's opt-in checkbox, near line 467, still
+  reads "Publish the AI-narrated version instead of the raw simulation. Viewers see your refined prose; ...": the same
+  two words of the machinery and "Viewers", for the chair's word.
+- (c) NAMED FOR THE SEAT THAT FOLLOWS THE VEIL'S JOINING, NOT BUILT: the curation panel's section labels that name the
+  machinery ("Engine housekeeping" and the rows under it), in a file the veil's lane holds.
+- A STORED SAMPLE PAGE that may redden (the look's players' face holds the old sentence): FOR THE JOIN'S ONE TAKING, not
+  taken.
+- HOLDERS BY NAME (52 files: every test naming a changed file, the guard and its neighbours): 20 red, NONE MINE: 17 red
+  the same by name at `0afc54dd7` (the tip before this commit) in a scratch worktree outside the tree, since removed
+  (`voiceMechanics` 2, `organicHousesTowns` 2, `organicPeopleTowns` 2, `phoneChromeFloor.census` 2, `styleLaw.walker` 1,
+  `playerFilesAtRest` 1, `dossierBarLive` 7); the other three (`negativeAssertionAnchor`, `presumedThings` arm 1,
+  `presumptionClasses`) name only other lanes' files. No import under `src` moved.
+
 ### SIGNED BY THE SEAT (N-96), PLAIN LAST 3
 
 | file | old | new | cause |
@@ -143,6 +170,8 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
 | `tests/components/doorsGuideHowToUse.test.jsx` | custom content as plain words with a mark; the Realm's map heading with its mark; marks 6 and 5 | both absent while shut (anchored); 4 and 4; the group returns when opened | section 4: 5 (e) |
 | `tests/components/aboutCurrent.test.jsx` | anchors `${library} tab` / `{LIBRARY} tab` | `In the ${library}` / `In the {LIBRARY}` | section 4: the Campaigns row left |
 | `tests/components/guideGrammar.test.jsx`, `tests/ui/howToUseLivingWorld.test.jsx` | arm 3 over every manifest unit; the living world's heading and content read from the Guide | arm 3 over the published units; the heading by the door; the content from `LivingWorldTab` | section 3: (iii) |
+| `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js` | the import's warning's row; CEILING 22, CEILING_LINES 23 | (row out); 21, 22 | ruling (b): the line cured |
+| `tests/components/gallery/shareHiddenHousesNotice.test.jsx`, `tests/components/galleryPostingFree.test.jsx` | the old sentences | the chair's signed words | ruling (b) |
 | (a reading, N-96 (b)) | sections 4 and 5 each pushed alone | one commit, with the 11:54 rows in a commit of their own, one push | one file holds both sections' lines; the owner's line near |
 
 ### FOR THE JOINER, PLAIN LAST 3
@@ -156,6 +185,7 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
 | `tests/components/handbookClaimsParity.test.js`, `tests/ui/howToUseLivingWorld.test.jsx` | anchored negatives (merge 39 (a)) |
 | `src/components/HowToUse.jsx`, `src/copy/en.js`, `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js`, `tests/components/doorsGuideHowToUse.test.jsx`, `tests/components/aboutCurrent.test.jsx` | sections 4 and 5 |
 | `src/lib/aboutMapping.js`, `src/components/HowToUse.jsx`, `tests/components/doorsGuideHowToUse.test.jsx`, `tests/components/aboutSplit.test.jsx`, `tests/components/guideGrammar.test.jsx`, `tests/ui/howToUseLivingWorld.test.jsx` | section 3 |
+| `src/components/PartyLinkView.jsx`, `src/components/organic/samples/look/registry.jsx`, `src/components/gallery/UnlistedShareBar.jsx`, `src/components/ShareToGallery.jsx`, `src/components/gallery/ManageGallery.jsx`, `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js`, the two pins | ruling (b) |
 
 ### RESUME PLAN, PLAIN LAST 3 (for a successor on another account, from this file alone)
 
@@ -163,7 +193,8 @@ sections 4 and 5; section 3 as (iii) rules it; then ruling (b) (the share's sent
    `lane/chair-2026-11-08`), `prompts/START-PLAIN-LAST-3.txt` there with what it takes by pointer, the chair's entries
    from N-136 on that name PLAIN LAST or this lane, this part of this file and OLD-NEW.md.
 2. The lane's tip is the base; its reds are those named under section 5's HOLDERS above (each other lanes').
-3. Sections 4, 5 and 3 are BUILT. OWED: ruling (b) of the start file, one commit. (Section 3 as built: The living
+3. Sections 4, 5 and 3 and ruling (b) are BUILT. OWED: THE CLOSE (unit 7 of START-PLAIN-LAST-1), and the chair's word on
+   the opt-in checkbox's line named under ruling (b). (Section 3 as built: The living
    world, as the seating message's point (iii) rules it (hidden whole while the Realm is shut, by the doors' one
    record, with its index line; its anchor unpublished while shut: the list of published anchors reads the doors'
    record; `aboutSplit`'s pin keeps its assertion letter for letter; a link to the anchor from another page drawn on the
