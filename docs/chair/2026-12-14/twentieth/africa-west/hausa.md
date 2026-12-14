@@ -1,0 +1,26 @@
+# AFRICA WEST RESEARCH 1: Hausa
+
+THE AGE: the walled city-states of the central Sahel, 11th to 17th century, as the Kano Chronicle tells them; one king of
+1703 is entered and marked as just after the age.
+
+THE WORKS: the Kano Chronicle (written in Arabic in the 19th century from older records and tradition; Palmer's
+English translation, 1908), which names each king, his father and, for most, his mother. Bargery's Hausa-English
+Dictionary (1934) for the traditional day names and birth names (reading 1).
+
+| List | Entered | SEEN | KNOWN | Bar | Short |
+|---|---|---|---|---|---|
+| given-m | 40 | 28 | 12 | 70 | 30 |
+| given-f | 26 | 16 | 10 | 70 | 44 |
+
+HOW "SEEN" WAS MET: a search showed each king or mother, by name, in the scholars' lists of the rulers of Kano drawn from
+the Chronicle. The search did not open the Chronicle itself.
+
+SPELLING: the Chronicle's English forms, plain letters, no hooked letters (Tsamiya, Yakufu, Abdulahi, Mohamma).
+
+LOOKED FOR AND NOT FOUND: an ordinary woman's or man's name of the age outside the royal house; a scholar's lexicon of
+Hausa names that searches showed (the day names were met only on name-meaning sites, which are no source: they stand
+`KNOWN`).
+
+FOR AN EYE: the kings' names are rare, each one man's (not famous, so kept); "Hausatu" holds the people's own name;
+"Auta" means the youngest child; "Goro" is also the kola nut. LEFT: a dynasty's name, the most famous king, a word the
+rules write nowhere.

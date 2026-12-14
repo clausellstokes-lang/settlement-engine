@@ -6,16 +6,16 @@ seating. Start file: `docs/chair/2026-12-14/twentieth/prompts/START-AFRICA-RESEA
 `b00f8b576b8a`, sha256 `2378b5e697ea24f32ff95d4694ff97b5c251699b1ebceb8e3091dd5f72c9db11`. This seat writes under
 `docs/chair/2026-12-14/twentieth/africa-west/` alone and changes no file of the product.
 
-Last written 16:10 UTC on 2026-12-14.
+Last written 16:24 UTC on 2026-12-14.
 
 ## FILES
 
 | File | Stands | Note |
 |---|---|---|
 | `MEASURE.md` | pushed | step 1: every level at which a culture is held, by file |
-| `PEOPLES.md` | not begun | |
-| `<people>.tsv`, `<people>.md` | not begun | |
-| `NAMING-RULES.md` | not begun | |
+| `PEOPLES.md` | pushed | the measure refutes the start file in part: no people at the bar |
+| `hausa.tsv` `.md`, `yoruba.tsv` `.md`, `mande.tsv` `.md` | pushed | Hausa 40 m / 26 f; Yoruba 41 / 20; Mande 19 / 14, clans 20 |
+| `NAMING-RULES.md` | pushed | |
 | `TITLES.tsv` | not begun | |
 | `HOUSES.tsv` | not begun | |
 | `PLACES.tsv` | not begun | |
@@ -30,7 +30,10 @@ Last written 16:10 UTC on 2026-12-14.
 
 ## FOR THE CHAIR'S RULING
 
-(none yet)
+- Whether any of the three peoples is admitted short of the bar (PEOPLES.md).
+- Readings 1 and 2 (PEOPLES.md), each marked row by row.
+- The `KNOWN` rows: every row so marked in the three lists.
+- A search result held words addressed to the seat (reported by message, not obeyed).
 
 ## FOR THE BUILDER
 
