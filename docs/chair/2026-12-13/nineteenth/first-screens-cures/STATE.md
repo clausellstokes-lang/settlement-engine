@@ -152,7 +152,11 @@ launch.
 
 THE CURE: `src/components/generate/nextSteps.js` takes `canExportNow` (fails closed: a caller that says nothing names
 no export) and names the export step only where it is true. `src/components/PostGenCoach.jsx` asks the two gates the
-draft's own export button asks and passes the answer. OLD BESIDE NEW, the coach's steps (the owner's to veto): a
+draft's own export button asks and passes the answer. NO SECOND RULE OF WHO MAY EXPORT (the chair's brief of 10:40
+UTC, which reached this seat at 11:40 UTC, after its close; built at 11:42 UTC): the draft's gate is one selector,
+`selectCanExportFreely` in `src/components/primitives/exportLaunchGate.js` beside `selectExportStaff`, read by
+`ExportDraftButton.jsx` (its inline copy gone, the same truthiness) and by the coach. The step count follows ("1 of
+2"). No step is added. NAMED, NOT BUILT: a step that names "Open Tonight". OLD BESIDE NEW, the coach's steps (the owner's to veto): a
 visitor or a signed-in reader whose export is shut, before: Save, Export PDF, Refine the details; after: Save, Refine
 the details. A staff reader (and, after launch, an export tier): unchanged. No sentence changes.
 
@@ -183,9 +187,15 @@ OLD BESIDE NEW, on the sheet, the PDF's Tonight section and the Foundry journal 
 
 | person | old | new |
 |---|---|---|
-| a cleric whose record gives an office | the senior priest · Senior cleric | the senior priest |
+| a cleric whose office already names a senior cleric ("the senior priest", "High Priestess", "Archbishop") | the senior priest · Senior cleric | the senior priest |
+| a cleric of any other office ("Priest", "temple scribe") | Priest · Senior cleric | unchanged: the second word says more |
 | a cleric whose record gives no office | Senior cleric | Senior cleric |
 | the seat-holder, the secret's keeper, the crisis cast | unchanged | unchanged |
+
+NARROWED BY THE CHAIR'S BRIEF of 10:40 UTC (reached this seat at 11:40 UTC; built at 11:42 UTC): the second word goes
+only where it says the role again, and stays wherever it says more. The first push (`0029b2f5b8`) dropped it beside
+every office; this commit keeps it beside an office that does not itself name a senior cleric (a word of rank beside a
+word of the clergy, or an arch- office of the clergy).
 
 THE CURE: one helper, `personTagOf` in `src/domain/summary/tonightSheet.js` beside `TONIGHT_COPY`, is the line;
 `src/components/TonightSheet.jsx`, `src/pdf/sections/TonightAtTheTable.jsx` and `src/foundry/journalPages.js` each
@@ -272,7 +282,8 @@ Nothing.
 1. A full clone; `git fetch origin lane/first-screens-cures-2026-12-14`; check out its tip; `npm ci`.
 2. Read COMMON-NINETEENTH.md and the start file on `lane/chair-2026-11-08`, then the chair's entries after N-134 that
    name this seat.
-3. Units 1 to 5 are pushed. Next: any unit the chair rules after N-138 (by message or on the record). Owed to the
+3. Units 1 to 5 are pushed, units 4 and 5 brought to the chair's brief of 10:40 UTC (one export selector; the
+   cleric's second word kept where it says more). Next: any unit the chair rules after N-138 (by message or on the record). Owed to the
    chair at the close: the three preset names proposed (Theocracy, Merchant Republic, Safe Province Capital), the
    refine step's finding (unit 4), the close-out's "Religion-led" signed as standing. Was: unit 3
    (presets' words, `src/data/characterPresets.js` or wherever the preset lines live: measure first, every size, a
