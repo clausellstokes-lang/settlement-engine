@@ -15,8 +15,8 @@ no test and no table of the product, and proposes no new name. Everything it wri
 | 4 | each people against the bar | DONE: `UNIT-4.md`, `UNIT-4-COUNTS.tsv`: 3 stand, 10 short | `451f25e8a` |
 | 5 | the pairings that jar | DONE: `UNIT-5.md`, `UNIT-5-PAIRINGS.tsv`: 1,001 of 1,320 towns | `ff97e5c08` |
 | 6 | the size of one culture | DONE: `UNIT-6.md` | `95ae8d803` |
-| 7 | the census of print sites | DONE: `UNIT-7.md` | this push |
-| close | `FOR-THE-OWNER.md` | DONE | this push |
+| 7 | the census of print sites | DONE: `UNIT-7.md` | `aeccabe16` |
+| close | `FOR-THE-OWNER.md` | DONE | `ead966df5` |
 
 ## THE SCRIPTS (run from the repository root, after `npm ci`)
 
@@ -63,6 +63,11 @@ same table; an office's index is the sex where the cell has two words.
 - A woman takes the men's patronymic family name in the Norse-inspired culture, and "-ov" in the Slavic-inspired
   (unit 3).
 - One run overlapped a push's hook (unit 5's first run beside push 5): one heavy run at a time was not kept once.
+- TWO SLIPS OF THE SEAT AT THE CLOSE, said plainly: `aeccabe16` and `ead966df5` were committed while push 6 stood in
+  its hook (COMMON point 6), and push 6 carried them to the remote (its gates ran on that tree; both commits touch this
+  folder alone). A push sent after it found the remote equal to the head; with no ref to push, the hook ran the whole
+  check, which stopped on an implementation packet's missing symbol in `src/copy/en.js` (not this lane's); nothing
+  moved.
 
 ## FOR THE OWNER'S SIGNING
 
