@@ -504,7 +504,7 @@ script) for about ten minutes before I stopped it; it changed nothing in the tre
 - TESTS OUTSIDE THIS LANE'S OWN FILES: `tests/data/faceHonorificsHolder.test.js` (r2r-thorp-0's two KEEP rows and a comment).
 - PINS MOVED: the two KEEP rows above, signed. The eighteen held reds rest on this culture's births alone.
 
-## RESUME PLAN (NAME FORMS D 3's, current at this push: a successor on another account starts here alone)
+## RESUME PLAN (NAME FORMS D 3's; SUPERSEDED by NAME FORMS D 4's at the end of this file)
 
 Read COMMON-TWENTIETH, START-NAME-FORMS-D-3 and what it names, this STATE whole, and every entry of the chair's file newer than
 T-6 that names this seat or lane. Scratch is lost: `npm ci`; tests by name through `sh scripts/gate-tail.sh`. THE PROBE OF BIRTHS:
@@ -528,3 +528,83 @@ NAMES ITS FILES: check the list is not empty before the runner starts.
    the chair's word: it is a guard's floor, held for the chair. A red that rests on anything but a Mesoamerican-inspired born name
    is a STOP.
 3. THEN THE CLOSE (START-D-3 point 3): STATE whole, `NAME FORMS D 3 BUILT <sha>` or `STOP <where>`.
+
+# NAME FORMS D 4
+
+A builder seat of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe), seated at about 19:05 UTC on 2026-12-14. The lane read by
+name at `69f0b55699976de9a23dce66e755550be96387fa`, equal to the checkout. Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-NAME-FORMS-D-4.txt` on the record at `a40092a4746934a4`, its sha256 `4e060d8b...71e5`
+matched. Read: COMMON-TWENTIETH whole, START-D-4, START-D-3, this STATE's D 3 section, T-1, T-5 point 5, T-12 point 4, T-14 whole.
+
+## UNIT 1, THE BASE (19:12 UTC)
+
+`npm ci` passed; the three push gates pass at the tip (exit 0; the lint 0 errors, 40 warnings). The base figures are NAME FORMS
+D 3's close's (N-96 (d)). The ten held files run by name at `ff2447b81` (a worktree outside the tree) and at the tip: 15 red at the
+base, the base's own (other rows' births); 33 at the tip, THE EIGHTEEN NEW EXACTLY AS D 3 LISTED THEM, none red at the base and green
+at the tip. The probe of births (the RESUME PLAN's, nine seeds under each file's own dials): every card the same by id at both
+trees, every name moved, no town's name moved.
+
+## UNIT 2, THE EIGHTEEN HELD REDS (one commit a kind)
+
+THE CULTURES NO LANE WIRES, for a premise picked again: celtic, slavic (and east_asian, passed over while celtic or slavic holds the
+case: T-1 point 5 queues "the East-Asian-inspired culture made two", which would move its names again).
+
+- KIND 2, A NAME PIN OF THE SAME CARD BY ID, the line otherwise unchanged (11 reds in 7 files, all green after; the files' other
+  reds the base's own, their failure text the base's but for the re-keyed names):
+  - `tailCrisisBatch3` "no FALSE words", r2r-thorp-22: Akna Balam is `npc_fishing_community`, now "Teyacapan".
+  - `journalPrintsTheTabsLeaf` E5, r2r-city-16, two rows: Muluc Zuyua (`npc_parish_churches_10_30`) "Two Deer"; Tao Hau
+    (`npc_garrison`) "Three House"; the title, the power and the number unchanged.
+  - `bar3People2Rows` r2r-hamlet-2's honorific: Zipna Caan (`npc_dairy_farmer`) "Xochitl", a woman, the Dairy Farmer.
+  - `powerRenameTensionKeyed` (a), C dp-thorp-24: the Elder Council's head Kisin Caan (`npc_shepherd_collective`) "Twelve Flower",
+    named in the town's tensions; the power renamed to that name and back, every tension byte for byte.
+  - `personRenameGuardWide` stopper 2 and THE DM's SENTENCES, C dp-hamlet-118: Itzel Hau (the alewife) (`npc_alehouse`) "Eleven
+    House"; the premise is the history event's name, which stands.
+  - `goalNotCrossed` (three cases) and `handlerNotCrossed` (the PDF twin), Uaxachuitz (accb-1204-w3-3): the fixture's names re-keyed
+    to the same cards by id: Zac Chel "Eleven Eagle", Luchtan Coh "Five Grass", Owl Nauat "One Eagle", Akna Tzuc "Eleven Serpent",
+    Ek Hau "Six Vulture", Tecpatl Kakupacal "Two Rabbit", Acamapichtli Tut "Seven Eagle", Huana Coh "Four Flower", Atl Ox "Seven
+    Flower", Oc Ixim "Five Flower". "Iztli Cohuoh" is born on neither tree and stays. `handlerNotCrossed`'s five other reds are the
+    base's own (the Germanic-inspired and South-Asian-inspired rows' towns, and the Uaxachuitz view's and page's, red at the base
+    with the same failure but for the names).
+
+## SIGNED BY THE SEAT (N-96) (NAME FORMS D 4)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tailCrisisBatch3.test.js` | "it is aimed at Akna Balam of Elder Council, ..." | "it is aimed at Teyacapan of Elder Council, ..." | the same card by id (N-96 (a)) |
+| `journalPrintsTheTabsLeaf.test.js` | "Muluc Zuyua", its row (the mark for none, 7); "\| Tao Hau \| the garrison commander \| Military/Guard \| 9 \|" | "Two Deer", "\| Two Deer \| ..."; "\| Three House \| ..." | the same cards by id (N-96 (a)) |
+| `bar3People2Rows.test.js` | r2r-hamlet-2 "Zipna Caan" | "Xochitl" | the same card by id (N-96 (a)) |
+| `powerRenameTensionKeyed.test.js` | (a) "Kisin Caan", in the case's name and its three uses | "Twelve Flower" | the power's own head, the same card by id (N-96 (a)) |
+| `personRenameGuardWide.test.js` | stopper 2 and THE DM's SENTENCES "Itzel Hau (the alewife)" | "Eleven House" | the same card by id (N-96 (a)) |
+| `goalNotCrossed.test.jsx`, `handlerNotCrossed.test.jsx` | Uaxachuitz's ten names (above) | their cards' new names | the same cards by id (N-96 (a)) |
+| (the search) | (none) | a premise picked again in celtic or slavic first, east_asian only where neither holds it | T-1 point 5 queues the East-Asian-inspired culture made two; the cheaper of two honest readings |
+
+## FOR THE ONE WHO MERGES (NAME FORMS D 4's additions)
+
+- NO FILE OUTSIDE DOCS BUT TESTS. TESTS CHANGED: `tests/domain/tailCrisisBatch3.test.js`, `tests/foundry/journalPrintsTheTabsLeaf.test.js`,
+  `tests/generators/bar3People2Rows.test.js`, `tests/domain/powerRenameTensionKeyed.test.js`, `tests/store/personRenameGuardWide.test.js`,
+  `tests/components/goalNotCrossed.test.jsx`, `tests/components/handlerNotCrossed.test.jsx`. No shared source file is touched.
+- PINS MOVED: the name pins above, signed. A later meeting that moves a Mesoamerican-inspired name again moves these pins again.
+
+## RESUME PLAN (NAME FORMS D 4's, current at this push: a successor on another account starts here alone)
+
+Read COMMON-TWENTIETH, START-NAME-FORMS-D-4 and what it names, this STATE whole, and every entry of the chair's file newer than
+T-14 that names this seat or lane. Scratch is lost: `npm ci`; a base worktree at `ff2447b81` outside the tree with `node_modules`
+linked; tests by name through `sh scripts/gate-tail.sh`. THE PROBE OF BIRTHS as D 3's RESUME PLAN words it; a SEARCH is the same
+probe walking `<prefix>-<size>-<i>` under the file's own dials, keeping a birth whose `config.culture` is celtic or slavic and whose
+record holds the case.
+1. DONE: unit 1; kind 2 (11 reds).
+2. NEXT, the seven reds left, one commit a kind:
+   - KIND 3, THE TOWN AS SAVED BEFORE THE ROW: `personRenameReachesSentences` K12-S3 V dp-city-78. `savedBeforeD4V78` already
+     restores tie 5's lines; it must also restore the cards' names as that record held them (as `savedBeforeNorseM98` does):
+     `npc_power_noble_families` "Dzuna Moo", `npc_merchant_guilds_15_40` "Chac Chel Koh (the senior guild master)", and its
+     namesake `npc_brewery` "Chac Chel Koh (the brewer)", and the tie's `npc1Name` / `npc2Name`.
+   - KIND 4, A PREMISE PICKED AGAIN (the culture's namesakes and two-part names are gone):
+     `bar3PeopleTies` r2r-thorp-0 (leverage, the asking): r2r-thorp-599 (celtic, Inverburn), "Cael MacCarthy has asked Fionnuala
+     O'Connor for a second favour before repaying the first, which would put him two favours ahead."; r2r-hamlet-2 (the alliance):
+     r2r-hamlet-56 (slavic, Polavich), "Jiri Lebedev and Slavica Alexeyev are allies because each has reckoned ..."; r2r-hamlet-14
+     (the mentor's twin): r2r-hamlet-65 (slavic, Ravenpol), "Stepan Ivanov took Karolina Morozov under their wing early ...". Each
+     the lowest of its size in celtic or slavic by the search; each to be run.
+     `personRenameGuardWide` K12-S41 (a two-part name's own later surname in the prominent tie) and `personRenameHeldForms` K12-S7's
+     two dp-hamlet-118 cases (a bracketed name beside its namesake, named whole in the pressure sentence): the search runs.
+3. THEN THE CLOSE: STATE whole, `NAME FORMS D 4 BUILT <sha>` or `STOP <where>`. Held, not this seat's: the rename bars' floor and
+   exact pin (T-14 point 4). Named, not built: "the Elder".

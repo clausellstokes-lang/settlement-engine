@@ -30,18 +30,21 @@ import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 afterEach(cleanup);
 
 const RIDERS = { _institutionToggles: {}, _categoryToggles: {}, _goodsToggles: {}, _servicesToggles: {}, _randomizePriorities: true };
+// RE-KEYED TO THE SAME CARDS BY ID (NAME FORMS D 4, N-96 (a)): the Mesoamerican-inspired row names every card of Uaxachuitz anew;
+// each name below is the new name of the card that bore the old one at ff2447b81 (Zac Chel, Luchtan Coh, Owl Nauat, Akna Tzuc, Ek
+// Hau, Tecpatl Kakupacal, Acamapichtli Tut, Huana Coh, Atl Ox, Oc Ixim; "Iztli Cohuoh" is born on neither tree and stays)
 /** Uaxachuitz's handlers before D-2 (agent -> handler, by name). */
-const HANDLERS_BEFORE_D2 = Object.freeze({ 'Zac Chel': 'Luchtan Coh', 'Iztli Cohuoh': 'Owl Nauat', 'Akna Tzuc': 'Ek Hau', 'Tecpatl Kakupacal': 'Acamapichtli Tut', 'Huana Coh': 'Owl Nauat', 'Atl Ox': 'Oc Ixim' });
+const HANDLERS_BEFORE_D2 = Object.freeze({ 'Eleven Eagle': 'Five Grass', 'Iztli Cohuoh': 'One Eagle', 'Eleven Serpent': 'Six Vulture', 'Two Rabbit': 'Seven Eagle', 'Four Flower': 'One Eagle', 'Seven Flower': 'Five Flower' });
 const A = (/** @type {string} */ kind, /** @type {string} */ key, /** @type {any} */ target) => ({ family: 'ALLEGIANCE', kind, key, target });
 /** The four crossed cards' goals before D-2, as the record held them. */
 const GOALS_BEFORE_D2 = Object.freeze({
-  'Zac Chel': { short: 'Win Luchtan Coh one more useful friend this season.', long: 'Know something about everyone who matters here.',
+  'Eleven Eagle': { short: 'Win Five Grass one more useful friend this season.', long: 'Know something about everyone who matters here.',
     intent: { short: A('serve_forbidden_patron', 'serve_patron', { kind: 'power', id: 'The Black Circle' }), long: { family: 'PERSONALITY', kind: 'forbidden_patron', key: 'indulge_trait', target: null } } },
-  'Tecpatl Kakupacal': { short: 'Keep every meeting with Acamapichtli Tut secret, even from their closest friends.', long: 'Leave more money at the courthouses than there was when they took charge.',
+  'Two Rabbit': { short: 'Keep every meeting with Seven Eagle secret, even from their closest friends.', long: 'Leave more money at the courthouses than there was when they took charge.',
     intent: { short: A('serve_forbidden_patron', 'serve_patron', { kind: 'power', id: "Thieves' Guild" }), long: { family: 'INSTITUTION', kind: 'solvency', key: 'control_institution', target: { kind: 'house', id: 'Multiple courthouses' } } } },
-  'Acamapichtli Tut': { short: "Keep Tecpatl Kakupacal from learning who really stands behind the Thieves' Guild.", long: 'See the black market out of debt for good, with money set aside for bad years.',
+  'Seven Eagle': { short: "Keep Two Rabbit from learning who really stands behind the Thieves' Guild.", long: 'See the black market out of debt for good, with money set aside for bad years.',
     intent: { short: A('keep_patron', 'keep_agent', { kind: 'npc', id: 'npc_multiple_courthouses' }), long: { family: 'INSTITUTION', kind: 'solvency', key: 'control_institution', target: { kind: 'house', id: 'Black market' } } } },
-  'Owl Nauat': { short: 'Find Huana Coh a new piece of work for the Black Circle that pays them both.', long: 'Make the whisper market too sound for any creditor to threaten.',
+  'One Eagle': { short: 'Find Four Flower a new piece of work for the Black Circle that pays them both.', long: 'Make the whisper market too sound for any creditor to threaten.',
     intent: { short: A('keep_partnership', 'keep_agent', { kind: 'npc', id: 'npc_inns_and_taverns_district' }), long: { family: 'INSTITUTION', kind: 'solvency', key: 'control_institution', target: { kind: 'house', id: 'Whisper market' } } } },
 });
 /** @param {any} t @returns {any} the town as saved before D-2 */
@@ -78,41 +81,41 @@ describe('D-3b: a saved town\'s goal line of a crossed pair is withheld where th
   it('the reader: the four crossed lines withheld, each card\'s other half standing; a true allegiance line kept', () => {
     expect(saved.name).toBe('Uaxachuitz');
     const shown = (/** @type {string} */ n) => npcGoalShownOf(saved, byName(saved, n)).goal;
-    expect(shown('Zac Chel')).toMatchObject({ short: '', long: 'Know something about everyone who matters here.' });
-    expect(shown('Tecpatl Kakupacal')).toMatchObject({ short: '', long: 'Leave more money at the courthouses than there was when they took charge.' });
-    expect(shown('Acamapichtli Tut')).toMatchObject({ short: '', long: 'See the black market out of debt for good, with money set aside for bad years.' });
-    expect(shown('Owl Nauat')).toMatchObject({ short: '', long: 'Make the whisper market too sound for any creditor to threaten.' });
+    expect(shown('Eleven Eagle')).toMatchObject({ short: '', long: 'Know something about everyone who matters here.' });
+    expect(shown('Two Rabbit')).toMatchObject({ short: '', long: 'Leave more money at the courthouses than there was when they took charge.' });
+    expect(shown('Seven Eagle')).toMatchObject({ short: '', long: 'See the black market out of debt for good, with money set aside for bad years.' });
+    expect(shown('One Eagle')).toMatchObject({ short: '', long: 'Make the whisper market too sound for any creditor to threaten.' });
     // a card outside the crossed pairs is handed back as it is (the same object)
-    expect(npcGoalShownOf(saved, byName(saved, 'Huana Coh'))).toBe(byName(saved, 'Huana Coh'));
+    expect(npcGoalShownOf(saved, byName(saved, 'Four Flower'))).toBe(byName(saved, 'Four Flower'));
     // the record is untouched
-    expect(byName(saved, 'Acamapichtli Tut').goal.short).toBe("Keep Tecpatl Kakupacal from learning who really stands behind the Thieves' Guild.");
+    expect(byName(saved, 'Seven Eagle').goal.short).toBe("Keep Two Rabbit from learning who really stands behind the Thieves' Guild.");
   });
 
   it('the owner\'s page (the person card) and the PDF / Foundry slice: the line is gone, the other half prints', () => {
-    const text = cardText(saved, byName(saved, 'Acamapichtli Tut'));
-    expectAbsentWithAnchor(text, 'Keep Tecpatl Kakupacal from learning', 'Acamapichtli Tut', 'the Black Circle\'s leader keeps no Guild agent on the card');
+    const text = cardText(saved, byName(saved, 'Seven Eagle'));
+    expectAbsentWithAnchor(text, 'Keep Two Rabbit from learning', 'Seven Eagle', 'the Black Circle\'s leader keeps no Guild agent on the card');
     const vm = /** @type {any} */ (buildViewModel({ settlement: saved }));
     const people = vm.npcs.all;
-    const row = people.find((/** @type {any} */ x) => x.name === 'Acamapichtli Tut');
+    const row = people.find((/** @type {any} */ x) => x.name === 'Seven Eagle');
     expect(row?.motivation).toBe('See the black market out of debt for good, with money set aside for bad years.');
   });
 
   it('a card left with no goal line reads whole: no "Wants" line on the card, no motivation in the PDF, none on the players\' page', () => {
     const t = savedBeforeD2(structuredClone(saved));
-    const zac = byName(t, 'Zac Chel');
-    zac.goal.long = 'Keep Luchtan Coh satisfied, so that what is known stays hidden.';
+    const zac = byName(t, 'Eleven Eagle');
+    zac.goal.long = 'Keep Five Grass satisfied, so that what is known stays hidden.';
     zac.goal.intent.long = A('serve_fear', 'serve_patron', { kind: 'power', id: 'The Black Circle' });
     expect(npcGoalShownOf(t, zac).goal).toMatchObject({ short: '', long: '' });
     const text = cardText(t, zac);
-    expectAbsentWithAnchor(text, 'Luchtan Coh', 'Zac Chel', 'the card names no crossed handler');
+    expectAbsentWithAnchor(text, 'Five Grass', 'Eleven Eagle', 'the card names no crossed handler');
     expect(text).not.toMatch(/Wants\s*$/); // anchored: the card above prints whole and ends on no empty label
     const vm = /** @type {any} */ (buildViewModel({ settlement: t }));
     const people = vm.npcs.all;
     // '' or null: NotableNPCs.jsx's TextRow returns null on either, its compact card and the Foundry page test truthiness
-    expect(people.find((/** @type {any} */ x) => x.name === 'Zac Chel')?.motivation || null).toBe(null);
+    expect(people.find((/** @type {any} */ x) => x.name === 'Eleven Eagle')?.motivation || null).toBe(null);
     // the players' page: the record's goal is stripped from every public projection before any reader sees it
     const pub = toPublicSafe(t);
-    expect(pub.npcs.find((/** @type {any} */ x) => x.name === 'Zac Chel')?.goal).toBeUndefined();
+    expect(pub.npcs.find((/** @type {any} */ x) => x.name === 'Eleven Eagle')?.goal).toBeUndefined();
   });
 
   it('a town born after D-2: the reader is a no-op (every card handed back as it is)', () => {

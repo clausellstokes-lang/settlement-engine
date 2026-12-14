@@ -76,7 +76,8 @@ describe('(a) TEXT: a name the town\'s text already uses (the reader\'s stoppers
   });
   it('stopper 2: a HISTORY EVENT\'s name ("The Religious Conflict", C dp-hamlet-118)', async () => {
     expect(JSON.stringify(born.hamlet118).includes('The Religious Conflict'), 'the premise').toBe(true);
-    await refused(born.hamlet118, 'Itzel Hau (the alewife)', 'The Religious Conflict');
+    // the same card by id (`npc_alehouse`), renamed by the Mesoamerican-inspired row (NAME FORMS D 4, N-96 (a); was Itzel Hau (the alewife))
+    await refused(born.hamlet118, 'Eleven House', 'The Religious Conflict');
   });
   it('a word the town\'s prose uses that is no entity\'s name', async () => {
     const word = ['Harvest', 'Watch', 'Market', 'Council', 'Power'].find((w) => new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'u').test(JSON.stringify(born.hamlet139)));
@@ -162,7 +163,7 @@ describe('the naming doors take the same guard (a new person standing in the tow
 
 describe('THE DM\'s SENTENCES, as printed (K12-S28 (3); the reverse door\'s own, on the veto list)', () => {
   it('a text hit, the reverse door, and x\'s form sentence, at a rename and at a naming', async () => {
-    const word = await refused(born.hamlet118, 'Itzel Hau (the alewife)', 'The Religious Conflict');
+    const word = await refused(born.hamlet118, 'Eleven House', 'The Religious Conflict'); // the same card by id (`npc_alehouse`; NAME FORMS D 4, N-96 (a); was Itzel Hau (the alewife))
     expect(nameTakenLine(word, 'the name')).toBe('The Religious Conflict already appears in this town\'s text, so the name is unchanged.');
     expect(namingTakenLine(word)).toBe('The Religious Conflict already appears in this town\'s text, so the new person needs another name.');
     const reverse = await refused(born.hamlet139, 'Wen Wang', 'Peiyun Yang (the smith)');

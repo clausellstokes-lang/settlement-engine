@@ -41,13 +41,15 @@ beforeAll(async () => {
 }, HEAVY);
 
 describe('(a) a person\'s tension line is not the power\'s', () => {
-  test('C dp-thorp-24: "Elder Council" renamed "Kisin Caan" and back: every tension byte for byte', () => {
+  // the power's own head, the same card by id (`npc_shepherd_collective`), renamed by the Mesoamerican-inspired row (NAME FORMS D 4,
+  // N-96 (a); was Kisin Caan)
+  test('C dp-thorp-24: "Elder Council" renamed "Twelve Flower" and back: every tension byte for byte', () => {
     const born = tensions(thorp);
     // anchored: the person is named in a tension, and is the power's own head (so a gate on the ends' memberships would not hold)
-    expect(born.some((t) => typeof t === 'string' && t.includes('Kisin Caan'))).toBe(true);
-    const there = rename(thorp, 'Elder Council', 'Kisin Caan');
+    expect(born.some((t) => typeof t === 'string' && t.includes('Twelve Flower'))).toBe(true);
+    const there = rename(thorp, 'Elder Council', 'Twelve Flower');
     expect(tensions(there), 'the forward rename moves no tension: no end title holds the power').toEqual(born);
-    expect(tensions(rename(there, 'Kisin Caan', 'Elder Council')), 'the rename back').toEqual(born);
+    expect(tensions(rename(there, 'Twelve Flower', 'Elder Council')), 'the rename back').toEqual(born);
   });
 });
 

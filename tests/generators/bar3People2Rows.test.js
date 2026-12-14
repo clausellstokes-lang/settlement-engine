@@ -53,7 +53,7 @@ const KEEP = /** @type {Array<[string, string]>} */ ([
 ]);
 /** P6: [town, card, the honorific refused, the honorific it takes] */
 const HONORIFICS = /** @type {Array<[string, string, string, string]>} */ ([
-  ['r2r-hamlet-2', 'Zipna Caan', 'Dairyman', 'Dairy Farmer'],
+  ['r2r-hamlet-2', 'Xochitl', 'Dairyman', 'Dairy Farmer'], // the same card by id (`npc_dairy_farmer`), renamed by the Mesoamerican-inspired row (NAME FORMS D 4, N-96 (a); was Zipna Caan)
   ['r2r-city-3', 'Xenodoche Kataphloron', 'Merchant Prince', 'Merchant Princess'],
 ]);
 /** P7: [town, card, the flaw (it stands), the temperament refused, the temperament it holds] */
