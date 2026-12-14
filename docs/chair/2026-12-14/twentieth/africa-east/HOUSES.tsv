@@ -10,7 +10,7 @@ Access to parish church	Religious	Access to a temple	FAITH: AS THE FIVE OTHERS	t
 Burial ground	Religious	Burial ground	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
 Informal elder consensus	Government	Informal elder consensus	PLAIN STANDS			no counterpart of that work found in the age
 Head-of-household consensus	Government	Head-of-household consensus	PLAIN STANDS			no counterpart of that work found in the age
-Lord's reeve	Government	Governor's overseer	COUNTERPART	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	the steward of a granted estate
+Lord's reeve	Government	Lord's reeve	NOT SHOWN: THE PLAIN NAME	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	NOT SHOWN by two searches of the second sitting; the first sitting's 'Governor's overseer' stands for the chair's eye
 Household elder	Government	Household elder	PLAIN STANDS			no counterpart of that work found in the age
 Dwellings (1-8)	Infrastructure	Dwellings (1-8)	PLAIN STANDS			no counterpart of that work found in the age
 Water source	Infrastructure	Water source	PLAIN STANDS			no counterpart of that work found in the age
@@ -31,14 +31,14 @@ Hunter's lodge	Economy	Hunter's lodge	PLAIN STANDS			no counterpart of that work
 Periodic market	Economy	Periodic market	PLAIN STANDS			no counterpart of that work found in the age
 Pawnbroker	Economy	Pawnbroker	PLAIN STANDS			no counterpart of that work found in the age
 Wayside inn	Economy	Wayside inn	PLAIN STANDS			no counterpart of that work found in the age
-Alehouse	Economy	Beer house	COUNTERPART	Alvares's account of the highland kingdom (1520s)	KNOWN	the everyday drink was a grain beer
+Alehouse	Economy	Alehouse	NOT SHOWN: THE PLAIN NAME	Alvares's account of the highland kingdom (1520s)	KNOWN	NOT SHOWN by two searches of the second sitting; the first sitting's 'Beer house' stands for the chair's eye
 Caravanserai	Economy	Caravanserai	PLAIN STANDS			no counterpart of that work found in the age
 Pack animal trader	Economy	Pack animal trader	PLAIN STANDS			no counterpart of that work found in the age
 Stable yard	Economy	Stable yard	PLAIN STANDS			no counterpart of that work found in the age
 Maltster	Crafts	Maltster	PLAIN STANDS			no counterpart of that work found in the age
 Resident smith (part-time)	Crafts	Resident smith (part-time)	PLAIN STANDS			no counterpart of that work found in the age
 Carpenter (part-time)	Crafts	Carpenter (part-time)	PLAIN STANDS			no counterpart of that work found in the age
-Lord's steward	Government	Governor's steward	COUNTERPART	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	as above
+Lord's steward	Government	Lord's steward	NOT SHOWN: THE PLAIN NAME	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	NOT SHOWN by two searches of the second sitting; the first sitting's 'Governor's steward' stands for the chair's eye
 Village headman	Government	Village headman	PLAIN STANDS			no counterpart of that work found in the age
 Dwellings (5-25)	Infrastructure	Dwellings (5-25)	PLAIN STANDS			no counterpart of that work found in the age
 Palisade or earthworks	Defense	Palisade or earthworks	PLAIN STANDS			no counterpart of that work found in the age
@@ -56,7 +56,7 @@ Wildfowler	Economy	Wildfowler	PLAIN STANDS			no counterpart of that work found i
 Mine	Economy	Mine	PLAIN STANDS			no counterpart of that work found in the age
 Weekly market	Economy	Weekly market	PLAIN STANDS			no counterpart of that work found in the age
 Travelers' inn	Economy	Travelers' inn	PLAIN STANDS			no counterpart of that work found in the age
-Ale house	Economy	Beer house	COUNTERPART	Alvares's account of the highland kingdom (1520s)	KNOWN	as above
+Ale house	Economy	Ale house	NOT SHOWN: THE PLAIN NAME	Alvares's account of the highland kingdom (1520s)	KNOWN	NOT SHOWN by two searches of the second sitting; the first sitting's 'Beer house' stands for the chair's eye
 Waystation	Economy	Waystation	PLAIN STANDS			no counterpart of that work found in the age
 Carriers' hiring hall	Economy	Carriers' hiring hall	PLAIN STANDS			no counterpart of that work found in the age
 Stable master	Economy	Stable master	PLAIN STANDS			no counterpart of that work found in the age
@@ -97,12 +97,12 @@ Hedge wizard	Magic	Hedge wizard	PLAIN STANDS			no counterpart of that work found
 Healer (divine, 1st level)	Magic	Healer (divine, 1st level)	PLAIN STANDS			no counterpart of that work found in the age
 Underground network	Criminal	Underground network	CRIME: THE PLAIN NAME			
 Village musician	Entertainment	Village musician	PLAIN STANDS			no counterpart of that work found in the age
-Market square	Economy	Market ground	COUNTERPART	Alvares's account of the highland kingdom (1520s)	KNOWN	the highland markets were held in the open on a fixed day
+Market square	Economy	Market square	NOT SHOWN: THE PLAIN NAME	Alvares's account of the highland kingdom (1520s)	KNOWN	NOT SHOWN by two searches of the second sitting; the first sitting's 'Market ground' stands for the chair's eye
 Annual fair	Economy	Annual fair	PLAIN STANDS			no counterpart of that work found in the age
 Merchant guilds (3-8)	Economy	Merchant guilds (3-8)	PLAIN STANDS			no counterpart of that work found in the age
 Money changers	Economy	Money changers	PLAIN STANDS			no counterpart of that work found in the age
 Inn (multiple)	Economy	Inn (multiple)	PLAIN STANDS			no counterpart of that work found in the age
-Taverns (5-20)	Economy	Mead houses	COUNTERPART	Alvares's account of the highland kingdom (1520s)	KNOWN	honey wine was the drink of feasts; the house is the tavern's counterpart
+Taverns (5-20)	Economy	Taverns (5-20)	NOT SHOWN: THE PLAIN NAME	Alvares's account of the highland kingdom (1520s)	KNOWN	NOT SHOWN by two searches of the second sitting; the first sitting's 'Mead houses' stands for the chair's eye
 Coaching inn	Economy	Coaching inn	PLAIN STANDS			no counterpart of that work found in the age
 Caravaneer's post	Economy	Caravaneer's post	PLAIN STANDS			no counterpart of that work found in the age
 Carriers' guild	Economy	Carriers' guild	PLAIN STANDS			no counterpart of that work found in the age
@@ -111,7 +111,7 @@ Beast trainers	Economy	Beast trainers	PLAIN STANDS			no counterpart of that work
 Post relay station	Economy	Post relay station	PLAIN STANDS			no counterpart of that work found in the age
 Shipyard	Economy	Shipyard	PLAIN STANDS			no counterpart of that work found in the age
 Barge and river transport company	Economy	Barge and river transport company	PLAIN STANDS			no counterpart of that work found in the age
-Docks/port facilities	Economy	Dhow harbour	COUNTERPART	the archaeology of the coast's stone towns (Kilwa, Songo Mnara, Shanga)	KNOWN	the coast's sewn and dhow-rigged ships
+Docks/port facilities	Economy	Dhow harbour	COUNTERPART	the archaeology of the coast's stone towns (Kilwa, Songo Mnara, Shanga)	SEEN	the coast's sewn and dhow-rigged ships; SEEN at the second sitting: the dhows of Kilwa's harbour (the coast's archaeology)
 Harbour master's office	Economy	Harbour master's office	PLAIN STANDS			no counterpart of that work found in the age
 Customs house	Economy	Customs house	PLAIN STANDS			no counterpart of that work found in the age
 Town granary	Economy	Town granary	PLAIN STANDS			no counterpart of that work found in the age
@@ -152,8 +152,8 @@ Small hospital	Religious	Small hospital	FAITH: THE PLAIN NAME			T-8 point 2 (e):
 Almshouse	Religious	Almshouse	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
 Foundling home	Religious	Foundling home	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
 Elder Grove Council	Religious	Elder Grove Council	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
-Lord's appointee	Government	King's appointee	COUNTERPART	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	as above
-Town council	Government	Council of elders	COUNTERPART	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	the elders' judgement under the appointed governor
+Lord's appointee	Government	Lord's appointee	NOT SHOWN: THE PLAIN NAME	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	NOT SHOWN by two searches of the second sitting; the first sitting's 'King's appointee' stands for the chair's eye
+Town council	Government	Town council	NOT SHOWN: THE PLAIN NAME	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	NOT SHOWN by two searches of the second sitting; the first sitting's 'Council of elders' stands for the chair's eye
 Mayor and council	Government	Mayor and council	PLAIN STANDS			no counterpart of that work found in the age
 Guild governance	Government	Guild governance	PLAIN STANDS			no counterpart of that work found in the age
 Merchant oligarchy	Government	Merchant oligarchy	PLAIN STANDS			no counterpart of that work found in the age
@@ -167,7 +167,7 @@ Town walls	Defense	Town walls	PLAIN STANDS			no counterpart of that work found i
 Gates (if walled)	Defense	Gates (if walled)	PLAIN STANDS			no counterpart of that work found in the age
 Town watch	Defense	Town watch	PLAIN STANDS			no counterpart of that work found in the age
 Barracks	Defense	Barracks	PLAIN STANDS			no counterpart of that work found in the age
-Citadel	Defense	Mountain fortress	COUNTERPART	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	the flat-topped mountains (amba) were the kingdom's strongholds
+Citadel	Defense	Citadel	NOT SHOWN: THE PLAIN NAME	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	NOT SHOWN by two searches of the second sitting; the first sitting's 'Mountain fortress' stands for the chair's eye
 Free company hall	Defense	Mercenary hall	AS THE FIVE OTHERS	the door's table (houseNamesByCulture.js), the word the other non-European cultures print		a neutral word that claims nothing of the age
 Warden's Lodge	Defense	Warden's Lodge	PLAIN STANDS			no counterpart of that work found in the age
 Wizard's tower	Magic	Wizard's tower	PLAIN STANDS			no counterpart of that work found in the age
@@ -189,11 +189,11 @@ Gladiatorial school	Entertainment	Gladiatorial school	PLAIN STANDS			no counterp
 Charlatan fortune tellers	Entertainment	Charlatan fortune tellers	PLAIN STANDS			no counterpart of that work found in the age
 Furrier's district	Economy	Furrier's district	PLAIN STANDS			no counterpart of that work found in the age
 Daily markets	Economy	Daily markets	PLAIN STANDS			no counterpart of that work found in the age
-Multiple market squares	Economy	Market grounds	COUNTERPART	Alvares's account of the highland kingdom (1520s)	KNOWN	as above
+Multiple market squares	Economy	Multiple market squares	NOT SHOWN: THE PLAIN NAME	Alvares's account of the highland kingdom (1520s)	KNOWN	NOT SHOWN by two searches of the second sitting; the first sitting's 'Market grounds' stands for the chair's eye
 Major annual fairs	Economy	Major annual fairs	PLAIN STANDS			no counterpart of that work found in the age
 Merchant guilds (15-40)	Economy	Merchant guilds (15-40)	PLAIN STANDS			no counterpart of that work found in the age
 Banking houses	Economy	Banking houses	PLAIN STANDS			no counterpart of that work found in the age
-Inns and taverns (district)	Economy	Inns and mead houses (district)	COUNTERPART	Alvares's account of the highland kingdom (1520s)	KNOWN	as above
+Inns and taverns (district)	Economy	Inns and taverns (district)	NOT SHOWN: THE PLAIN NAME	Alvares's account of the highland kingdom (1520s)	KNOWN	NOT SHOWN by two searches of the second sitting; the first sitting's 'Inns and mead houses (district)' stands for the chair's eye
 Caravan masters' exchange	Economy	Caravan masters' exchange	PLAIN STANDS			no counterpart of that work found in the age
 City granaries	Economy	City granaries	PLAIN STANDS			no counterpart of that work found in the age
 Warehouse district	Economy	Warehouse district	PLAIN STANDS			no counterpart of that work found in the age
@@ -212,12 +212,12 @@ Burial grounds and charnel house	Religious	Burial grounds and charnel house	FAIT
 Multiple monasteries	Religious	Multiple monasteries	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
 Cathedral (10,000+ only)	Religious	Cathedral (10,000+ only)	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
 Major hospital	Religious	Major hospital	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
-Noble governor	Government	King's governor	COUNTERPART	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	the appointed governor of a district
+Noble governor	Government	Noble governor	NOT SHOWN: THE PLAIN NAME	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	NOT SHOWN by two searches of the second sitting; the first sitting's 'King's governor' stands for the chair's eye
 City administration	Government	City administration	PLAIN STANDS			no counterpart of that work found in the age
 Guild consortium	Government	Guild consortium	PLAIN STANDS			no counterpart of that work found in the age
 City-state government	Government	City-state government	PLAIN STANDS			no counterpart of that work found in the age
 Democratic assembly	Government	Democratic assembly	PLAIN STANDS			no counterpart of that work found in the age
-Royal seat	Government	Royal camp	COUNTERPART	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	the highland kings' court moved through the land as a great camp of tents; few kings kept a fixed capital in the age
+Royal seat	Government	Royal seat	NOT SHOWN: THE PLAIN NAME	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	NOT SHOWN by two searches of the second sitting; the first sitting's 'Royal camp' stands for the chair's eye
 Housing (500-4000 households)	Infrastructure	Housing (500-4000 households)	PLAIN STANDS			no counterpart of that work found in the age
 Aqueduct or water system	Infrastructure	Water channels and cisterns	AS THE FIVE OTHERS	the door's table (houseNamesByCulture.js), the word the other non-European cultures print		a neutral word that claims nothing of the age
 City hall	Infrastructure	Governor's palace	AS THE FIVE OTHERS	the door's table (houseNamesByCulture.js), the word the other non-European cultures print		a neutral word that claims nothing of the age

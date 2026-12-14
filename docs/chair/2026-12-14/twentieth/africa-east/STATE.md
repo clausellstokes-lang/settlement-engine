@@ -38,6 +38,10 @@ PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-res
   'selam'). Five searches.
 - STEP 5, THE MEN FROM KNOWLEDGE: ten raised to SEEN and two added: the highland men 76 rows to 78, counted 34 to 58,
   THE FLOOR OF 53 MET (`highland.md`). BOTH HIGHLAND LISTS NOW STAND AT OR ABOVE THE FLOOR. Eight searches.
+- STEP 5, THE TITLES AND THE HOUSES FROM KNOWLEDGE, each searched: 'Negus' and 'Negusa Nagast' shown by general works only
+  (kept, FOR THE CHAIR'S EYE); 'Negest', 'Shum' and 'Mwinyi' not shown: the plain word. Of the 14 counterparts of
+  `HOUSES.tsv`, 'Dhow harbour' shown; 13 not shown by two searches: THE PLAIN NAME, the first sitting's word kept in
+  the note. Four searches.
 
 ## SIGNED BY THE SEAT (N-96), THIS SITTING
 
