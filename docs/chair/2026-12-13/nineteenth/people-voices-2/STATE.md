@@ -569,16 +569,65 @@ the towns and none in the villages or the cities. THE CHAIR RULES ONE UNIT ON TH
   names them always. Old `{ odds: 0.3, wedNamed: 0.6, first: 0.5 }`, new `{ odds: 0.3, first: 0.5 }`.
 - NEW AND RE-WORDED VISIBLE LINES on the owner's page alone: unit 1's one, unit 2's one, unit 3's ten (`LINES-3.md` at the close).
 
+## THE CLOSE
+
+`LINES-3.md` beside `LINES.md`, FOR THE OWNER, in plain words: the ten new lines by pool and disposition; every
+re-worded line old beside new (units 1, 2 and 6); unit 5's tables with one sentence each. Units in order of building,
+with their commits: the merge `ef1a4fabe`; U1 `8ab94751e`; U2 `56b5fc48f`; U3 `6da2e3056`; U6 `58da5596e`; U4 `a817b8f34`;
+U5 `92ebf65db`; the close, the commit that carries this section.
+
+## FOR THE JOINER (PEOPLE VOICES 3)
+
+- THIS LANE HOLDS THE RUMORS' LANE at `16922e6e1fba9f93c80a2e716304d09005325edc` exactly (RUMORS 1's close; merged once,
+  `ef1a4fabe`, no conflict). The join's merge 21 is that same commit, so the voices' lane after it meets no conflict of
+  the rumors' files but those below.
+- FILES THIS SEAT CHANGED after `337d9c77847f` (merge 20), beyond the rumors' merge (PEOPLE VOICES 2's `c648ca694`
+  changed this STATE alone): `src/domain/voices/personGrounds.js` (`hearthGroundOf` alone), `src/domain/voices/voicesTuning.js`
+  (`hearth` alone), `src/data/voices/saidLines.js` (the converter's block), `src/data/rumors/rumorLines.js` (the rumors'
+  converter's whole file), `tests/data/voicesLines.test.js` (its counts and one arm), `tests/domain/voices/voicesBonds.test.js`,
+  `tests/lint/stablePickIds.baseline.json`, and the tables `P1-person-lines.tsv`, `P2-place-lines.tsv`,
+  `P2-hearth-lines.tsv`, `rumors/R1-rumor-lines.tsv`, with this STATE and `LINES-3.md`.
+- GENERATED, NEVER MERGED BY HAND: `saidLines.js` by `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`
+  (it reads the person, place, hearth and whisper tables); `rumorLines.js` by `node scripts/gen-rumor-lines.mjs` (`--check`
+  compares); the pick ids' baseline by `node scripts/stable-pick-ids-door.mjs --write`. After a merge, re-run the three.
+- THE COUNTS AT THIS TIP: the converter's block 530 rows in 106 pools; the data test 858 lines in 160 pools; the
+  rumors' data 70 pools, 194 lines; the door's baseline 162 scopes, 1731 ids.
+- REDS BY NAME AT THIS TIP, EACH THE BASE'S (red at `c648ca694` or at `6da2e3056` before the unit that would touch it):
+  `voicePlan.test.js` dp-metropolis-10's liar; `ui/peopleRollProves` "the live card reads the store's town";
+  `lint/presumedThings.walker` ARM 1 (PEOPLE VOICES 2's "There's no law worth the name here." and the rumors' "the
+  traffic underground") and ARM 2 (the mills: the staple's); `lint/negativeAssertionAnchor.walker` (other lanes' files;
+  this lane's `voicesBonds.test.js` is off its list). NO BIRTH MOVES; nothing is stored.
+
+## NAMED, NOT BUILT (PEOPLE VOICES 3)
+
+- `presumedThings` ARM 1 names PEOPLE VOICES 2's "There's no law worth the name here." (`dislikes-safety-lawless.2`,
+  cautious), which the chair's reading let stand as written: the guard wants the line to declare the law it names. Not
+  of this brief; the chair's to rule.
+- The guard's adjective arm holds the slots whose names carry an article; an adjective before a person's name ("Poor
+  {other}") prints right and is not held.
+
 ## RESUME PLAN (PEOPLE VOICES 3)
 
-A successor (on any account) starts from this file alone. Read COMMON-NINETEENTH whole, the start file named above, and
-the chair's entries on the record newer than N-113 that name this seat or lane. Units in order, each pushed alone:
-- U1 BUILT (above).
-- U2 BUILT (above).
-- U3 BUILT (above).
-- U6 BUILT (above; N-114 point 2 (c), built before U4 as a ruling on the record).
-- U4 BUILT (above).
-- U5 BUILT (above), a measure only; the measure's script is not kept (scratch), and its method is worded above.
-- The close: `LINES-3.md` beside `LINES.md`; this section whole; `PEOPLE VOICES 3 BUILT <sha>` to the chair.
-Every line change: edit the table, then `node docs/chair/2026-12-13/nineteenth/people-voices/convert-person-lines.mjs`,
-then `node scripts/stable-pick-ids-door.mjs --write`; never by hand.
+THE BRIEF IS BUILT WHOLE: U1 to U5 of the start file and U6 of N-114 point 2 (c), and the close. NOTHING IS LEFT OF
+THIS SEAT'S UNITS. A successor (on any account) starts from this file alone: read COMMON-NINETEENTH whole, the start
+file named at the head of this section, and the chair's entries on the record newer than N-114 that name this seat or
+lane; a further unit reaches it only by such an entry or a message of the chair's, and binds it as a start file does.
+The chair's ruling on unit 5's table is NOT a successor's to begin unless an entry gives it. Every line change: edit
+the table, then the converter (`convert-person-lines.mjs` for a person's lines; `scripts/gen-rumor-lines.mjs` for the
+rumors'), then `node scripts/stable-pick-ids-door.mjs --write`; never by hand; move `tests/data/voicesLines.test.js`'s
+counts by the rows added or cut. Run by name: the voices' 14 files under `tests/domain/voices/`, `data/voicesLines`,
+`security/voicesVeil`, `components/{voicesShareSilent,cardRootsOwnerOnly,cardBondOwnerOnly,voicesOnlyInTheSlot,CardVoice,cardVoiceSites}`,
+`lint/{stablePickIds.walker,presumptionClasses.walker,styleLaw.walker,voicesLinesImporters}`, `ui/peopleRollProves`; for
+the rumors' table `domain/rumors/{rumorWords,townRumors}`, `domain/voices/voicesWhisper`, `components/rumorsTabFaces`.
+The reds above are the base's.
+
+## LOG (PEOPLE VOICES 3) (the times are the commits' own clock, UTC)
+
+- 04:38 the rumors' lane merged once at `16922e6e1fba` (`ef1a4fabe`), after the lane read by name at `c648ca694` and
+  COMMON, the start file (sha256 matched) and N-107, N-108, N-112, N-113 read.
+- 04:41 U1 (`8ab94751e`). 04:49 U2 (`56b5fc48f`); the scan's count sent.
+- 05:05 N-114 read on the record: U6 (the rumors' four) named for this seat.
+- 05:08 U3 (`6da2e3056`; its first push refused by the domain-strict gate: one type annotation added, the commit amended
+  before any push of it).
+- 05:19 U6 (`58da5596e`) and U4 (`a817b8f34`). 05:25 U5 (`92ebf65db`); its table sent.
+- The close: LINES-3.md and this STATE whole, the commit after U5.
