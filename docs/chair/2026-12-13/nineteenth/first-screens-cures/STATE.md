@@ -85,12 +85,68 @@ import is `./new/design.js`). The tests that read TableView and the size word's 
 FILES: `src/components/TableView.jsx`, `tests/components/tableView.test.jsx`, this STATE. The dossier's own header
 row is not this seat's (the cures' builder's).
 
-## UNIT 3, A PRESET'S WORDS AGAINST WHAT IT FORGES: NOT YET BUILT
+## UNIT 3, A PRESET'S WORDS AGAINST WHAT IT FORGES (the reader's row 5, FALSE; N-134 point 2 (c)) (11:00 to 11:13 UTC)
+
+RULED: THE WORDS MOVE, THE BIRTHS DO NOT. No generator, no priority value, no threat changes (`archetypePatch` and
+every value byte for byte; its case "byte-identical config mapping" green). NO BIRTH MOVES.
+
+THE MEASURE (one sitting, N-96 (e)): all seventeen presets, each forged at every size (thorp 18, hamlet 60, village
+240, town 1,500, city 8,000, metropolis 30,000), five seeds each, 510 forges, through the pipeline with the Create
+page's own config (the preset's priorities and threat, random sliders off). Read: the governing house and its kind,
+the strongest house. A preset writes five priorities and a threat and nothing else; at the thorp and the hamlet every
+preset's town is governed by a household, an elder council, a headman or a steward; above that the governing house
+follows the house of government the town drew.
+
+OLD BESIDE NEW, the chip's line (its title on the Create page), the owner's to veto. Only the lines that did not hold:
+
+| preset | old line | the measure | new line |
+|---|---|---|---|
+| Theocracy | Church controls civic life | the church governed 10 of 30 (none at thorp, hamlet, metropolis) | Faith first, above trade and arms |
+| Criminal Haven | The guild is the government | crime governed 8 of 30 (none below the town) | Crime first, trade close behind |
+| Lawless Frontier | Criminal networks fill the vacuum | crime governed 8 of 30 (none below the town) | Crime first, arms second, on the frontier |
+| Merchant Republic | Trade hub; guild security | trade governed 13 of 30 (none below the town); a thorp is no hub | Trade first, above arms and faith |
+| Trade Crossroads | Major overland hub; active guilds | the preset sets no road (trade access drawn at random); a thorp is no hub | Trade first by a wide margin |
+| Frontier Outpost | Small post on edge of civilisation | the preset forges at every size: 10 of 30 forges a city or a metropolis | Arms first, on the frontier |
+| Holy Sanctuary | Peaceful pilgrimage centre | faith governed 6 of 30; a thorp is no centre | Faith first; little crime and few arms |
+| Mage City | Arcane research centre | magic governed 4 of 30; a thorp is no centre | Magic first, trade second |
+| Safe Province Capital | Peaceful administrative centre | the preset forges at every size: 15 of 30 forges a thorp, hamlet or village | Trade first, in the settled heartland |
+
+Each new line says only what the preset sets: which priority leads, which follows, the threat ("frontier",
+"heartland"). STAND, not rewritten (they state the preset's own values or threat): Balanced, Mining Colony's "high
+military" half, Military Fortress, Besieged Holdout, Embattled: Creature Threat, Crusader Chapter, Arcane Academy,
+Monster Hunters' Lodge. NOT MEASURED, named: Mining Colony's "Resource extraction" (the resources are drawn at random)
+and Military Fortress's "Heavily garrisoned" (a garrison is not read here); both are a resource's or a force's claim,
+not who governs.
+
+THE NAMES: every name stays in this unit. Three names say who governs or what a place is, and their measure goes to
+the chair by message, PROPOSED, NOT BUILT: "Theocracy" (the church governed 10 of 30), "Merchant Republic" (trade
+governed 13 of 30, none below the town), "Safe Province Capital" (15 of 30 forges below the town).
+
+(d) THE CREATE PAGE'S SUMMARY WORD: the presets' file has one importer, `CharacterPresetCard.jsx`: the name is the
+chip's label, the line its title. No other surface prints a preset's name or line (searched by the file's readers).
+
+THE GUARD: `tests/components/characterPresetLines.test.js` (new): (1) no preset line names a government, a ruler or
+a seat; (2) each rewritten line's claim holds against the preset's own values (the named priority leads strictly,
+the second is second, the named lowest are lowest, the threat is the one named). Words, so red first and the plant
+are released (N-96 (c)); the old lines fail both arms by construction. 28 cases green with `characterPresetCard`.
+THE REGISTER: `tests/lint/presumedThings.widened.register.json` loses its one row for the cured line ("temple",
+"Church controls civic life"); the walker after: ARM 1 red with twelve rows, THE SAME twelve as the base's own run of
+it in a scratch worktree (the compendium's and three "Forge a settlement" lines); the stale-row arm green. The shape
+readers' baseline already held an older sha of the presets' file at the base (a base red), so nothing moves there.
+
+FILES: `src/components/generate/characterPresets.js` (nine lines and its header note), `tests/components/
+characterPresetLines.test.js` (new), `tests/lint/presumedThings.widened.register.json` (one row out), this STATE.
 
 ## SIGNED BY THE SEAT (N-96)
 
 - The cure's choice (N-96 (b)): the wrapper stops being a frame, not a portal per layer; one stylesheet word twice and
   one style key, against a portal in every layer of the class.
+- `tests/lint/presumedThings.widened.register.json`: the row ("temple", "root", "Church controls civic life",
+  `998aa473ab88a1ca`) out, old 1 row, new 0, cause: the line it banked is cured by unit 3.
+- Unit 3's scope (N-96 (b)): "what a town is" read as a claim of size or of a road the preset does not set; a
+  resource's or a force's claim named, not measured.
+- Unit 3's words (N-96 (b), (e)): nine lines of the place's own terms (trade, arms, faith, magic, crime), shown old
+  beside new above.
 
 ## FOR THE OWNER'S SIGNING
 
@@ -98,6 +154,7 @@ Nothing.
 
 ## NAMED, NOT BUILT
 
+- A preset that also fixes the form of government (N-134 point 2 (c)).
 - A layer opened during the arrival's first 1.6 seconds is still framed while the arrival plays (the brief's cure:
   "once the arrival has played"); a portal for the sheet would close that window too.
 
@@ -109,6 +166,9 @@ Nothing.
 - `e2e/tonight-sheet-pinned.spec.js`: new.
 - `src/components/TableView.jsx`: one import and the header's size line; `tests/components/tableView.test.jsx`: one
   case.
+- `src/components/generate/characterPresets.js`: nine `desc` values and the header note;
+  `tests/components/characterPresetLines.test.js`: new; `tests/lint/presumedThings.widened.register.json`: one row
+  of the presets' file out (an only-shrinks register: keep the other lanes' removals beside it).
 - None of these is a file of the cures' lane, the last plain seat's lane or the pairing's lane, by this seat's
   knowledge at 10:50 UTC.
 
@@ -117,7 +177,9 @@ Nothing.
 1. A full clone; `git fetch origin lane/first-screens-cures-2026-12-14`; check out its tip; `npm ci`.
 2. Read COMMON-NINETEENTH.md and the start file on `lane/chair-2026-11-08`, then the chair's entries after N-134 that
    name this seat.
-3. Units 1 and 2 are pushed. Next: unit 3
+3. Units 1, 2 and 3 are pushed. Next: the start file's point 5 (read the reader's table as it then stands, send
+   the chair the FALSE or BROKEN rows no builder holds, each with its file; build none before the chair's word). Was:
+   unit 3
    (presets' words, `src/data/characterPresets.js` or wherever the preset lines live: measure first, every size, a
    few seeds; rewrite only what does not hold; no birth moves).
 4. A browser case runs through a scratch config (never committed) pointing at `/opt/pw-browsers/chromium`, with
