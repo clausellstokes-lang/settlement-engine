@@ -22,8 +22,9 @@ function classAddressesOf(payload) {
 }
 
 /**
- * The control as the curate screen draws it, or null where the copy carries no tie of the class. Hidden while any such tie
- * is hidden; so a press lifts every one.
+ * The control as the curate screen draws it, or null where the copy carries no tie of the class. It never says more than
+ * is true (T-2 point 4 (b)): its state is read from the ties themselves each time it is drawn, never from a mark of its own:
+ * `hidden` where every such tie is hidden, `mixed` where some are lifted and some not; a press from either lifts every one.
  * @param {unknown} payload galleryPayloadFor's output (before the veil)
  * @param {ReadonlyArray<{ address: string, hidden: boolean }>|null|undefined} deltas
  */
@@ -31,7 +32,8 @@ export function tieClassSwitchOf(payload, deltas) {
   const addresses = classAddressesOf(payload);
   if (!addresses.length) return null;
   const now = resolveVeil(defaultVeilFor(payload), deltas);
-  return { address: TIE_CLASS_SWITCH, label: 'Debts and leverage', hidden: addresses.some((a) => isAddressHidden(now, a)), defaultHidden: true };
+  const shut = addresses.filter((a) => isAddressHidden(now, a)).length;
+  return { address: TIE_CLASS_SWITCH, label: 'Debts and leverage', hidden: shut === addresses.length, mixed: shut > 0 && shut < addresses.length, defaultHidden: true };
 }
 
 /**
@@ -44,5 +46,6 @@ export function tieClassSwitchOf(payload, deltas) {
 export function toggleTieClass(deltas, payload) {
   const addresses = new Set(classAddressesOf(payload));
   const rest = clampVeilDeltas(deltas).filter((d) => !addresses.has(d.address));
-  return tieClassSwitchOf(payload, deltas)?.hidden ? [...rest, ...[...addresses].map((address) => ({ address, hidden: false }))] : rest;
+  const now = tieClassSwitchOf(payload, deltas);
+  return now?.hidden || now?.mixed ? [...rest, ...[...addresses].map((address) => ({ address, hidden: false }))] : rest;
 }

@@ -35,20 +35,20 @@ function stateWords(hidden, defaultHidden) {
 /**
  * The eye, in the affordance slot. A text toggle (icons are off estate-wide): "Shown" or
  * "Hidden", pressed when hidden.
- * @param {{ hidden: boolean, label: string, onToggle: () => void }} props
+ * @param {{ hidden: boolean, label: string, onToggle: () => void, mixed?: boolean }} props
  */
-export function CurateEye({ hidden, label, onToggle }) {
+export function CurateEye({ hidden, label, onToggle, mixed = false }) {
   return (
     <Button
       variant={hidden ? 'secondary' : 'ghost'}
       size="sm"
-      aria-pressed={hidden}
-      aria-label={`${hidden ? 'Show' : 'Hide'} ${label}`}
+      aria-pressed={mixed ? 'mixed' : hidden}
+      aria-label={`${hidden || mixed ? 'Show' : 'Hide'} ${label}`}
       data-affordance-slot="eye"
       onClick={onToggle}
       style={{ marginLeft: 'auto', flexShrink: 0 }}
     >
-      {hidden ? 'Hidden' : 'Shown'}
+      {mixed ? 'Some shown' : hidden ? 'Hidden' : 'Shown'}
     </Button>
   );
 }
@@ -56,7 +56,8 @@ export function CurateEye({ hidden, label, onToggle }) {
 /** One fact row: words on the left, the eye in the slot on the right. */
 function Row({ eye, title, text, preview, onToggle, mobile }) {
   if (preview && eye.hidden) return null;
-  const note = stateWords(eye.hidden, eye.defaultHidden);
+  // T-2 point 4 (b): the one switch's third state, some ties lifted and some not
+  const note = eye.mixed ? 'Some shown, by you' : stateWords(eye.hidden, eye.defaultHidden);
   return (
     <div style={{
       display: 'flex', alignItems: 'center', gap: SP.sm, padding: '4px 0',
@@ -67,7 +68,7 @@ function Row({ eye, title, text, preview, onToggle, mobile }) {
         {text && <div style={{ color: BODY, fontFamily: sans, fontSize: proseFontSize(FS.xxs, mobile), lineHeight: 1.4, overflowWrap: 'anywhere' }}>{text}</div>}
         {note && !preview && <div style={{ color: eye.hidden ? RED : MUTED, fontFamily: sans, fontSize: chromeFontSize(FS.xxs, mobile) }}>{note}</div>}
       </div>
-      {!preview && <CurateEye hidden={eye.hidden} label={title} onToggle={() => onToggle(eye.address)} />}
+      {!preview && <CurateEye hidden={eye.hidden} mixed={eye.mixed} label={title} onToggle={() => onToggle(eye.address)} />}
     </div>
   );
 }

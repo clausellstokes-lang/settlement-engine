@@ -102,6 +102,7 @@ const ON = () => toggleTieClass([], PAYLOAD());
 const ON_DM = () => toggleTieClass([], galleryPayloadFor(STOWN(), { shareDm: true }));
 const OFF = () => toggleTieClass(ON(), PAYLOAD());
 const EYE_AFTER = () => toggleVeilDelta(ON(), 'card:relationship:u2', defaultVeilFor(PAYLOAD()));
+// (EYE_AFTER leaves u1 lifted and u2 hidden: the control's third state)
 
 describe('THE ONE SWITCH: every tie of debt or of leverage lifted at once and hidden again, on the chain and on its client twin alike', () => {
   it('S1, S2: by default none; pressed, every one but the tie with a withheld end; pressed again, none; on every road and in every form; with Reveal DM, every one the curated copy carries', async () => {
@@ -125,8 +126,11 @@ describe('THE ONE SWITCH: every tie of debt or of leverage lifted at once and hi
     const other = { address: 'field:npc:npc_1:personality', hidden: true };
     expect(toggleTieClass([other], PAYLOAD()), 'pressed').toEqual([other, ...['u1', 'u2'].map((id) => ({ address: `card:relationship:${id}`, hidden: false }))]);
     expect(toggleTieClass(toggleTieClass([other], PAYLOAD()), PAYLOAD()), 'pressed again').toEqual([other]);
-    expect(tieClassSwitchOf(PAYLOAD(), []), 'the control by default').toEqual({ address: TIE_CLASS_SWITCH, label: 'Debts and leverage', hidden: true, defaultHidden: true });
-    expect(tieClassSwitchOf(PAYLOAD(), ON())?.hidden, 'the control pressed').toBe(false);
+    expect(tieClassSwitchOf(PAYLOAD(), []), 'the control by default').toEqual({ address: TIE_CLASS_SWITCH, label: 'Debts and leverage', hidden: true, mixed: false, defaultHidden: true });
+    expect(tieClassSwitchOf(PAYLOAD(), ON()), 'the control pressed').toMatchObject({ hidden: false, mixed: false });
+    // T-2 point 4 (b): THE CONTROL NEVER SAYS MORE THAN IS TRUE: a third state where some are lifted and some not; a press there lifts every one
+    expect(tieClassSwitchOf(PAYLOAD(), EYE_AFTER()), 'some lifted, some not').toMatchObject({ hidden: false, mixed: true });
+    expect(toggleTieClass(EYE_AFTER(), PAYLOAD()), 'pressed from the third state').toEqual(ON());
     const sql = async (text, args) => (await served.q(text, args))[0].r;
     for (const [deltas, want] of [[[], ['u3', 'u4']], [ON(), ['u1', 'u2', 'u3', 'u4']], [OFF(), ['u3', 'u4']], [EYE_AFTER(), ['u1', 'u3', 'u4']]]) {
       const rec = STOWN(); const ov = writeShareVeil({}, deltas);
@@ -141,9 +145,15 @@ describe('THE ONE SWITCH: every tie of debt or of leverage lifted at once and hi
     let done = null;
     render(<CurateMode payload={PAYLOAD()} deltas={[]} onDone={(d) => { done = d; }} onCancel={() => {}} />);
     expect(screen.getByText('Debts and leverage, for everyone')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Show Debts and leverage, for everyone' }).textContent).toBe('Hidden');
     fireEvent.click(screen.getByRole('button', { name: 'Show Debts and leverage, for everyone' }));
     fireEvent.click(screen.getByRole('button', { name: 'Done' }));
     expect(done).toEqual(['u1', 'u2'].map((id) => ({ address: `card:relationship:${id}`, hidden: false })));
+    cleanup();
+    render(<CurateMode payload={PAYLOAD()} deltas={EYE_AFTER()} onDone={() => {}} onCancel={() => {}} />);
+    const third = screen.getByRole('button', { name: 'Show Debts and leverage, for everyone' });
+    expect([third.textContent, third.getAttribute('aria-pressed')], 'the third state').toEqual(['Some shown', 'mixed']);
+    expect(screen.getByText('Some shown, by you')).toBeTruthy();
     cleanup();
   });
 });

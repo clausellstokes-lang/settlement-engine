@@ -82,6 +82,21 @@ files, 173 of 173.
 A NAMED LIMIT: the control lifts the ties the curated copy holds when pressed; a tie born later stays hidden by default until
 pressed again.
 
+## UNIT 1b, THE THIRD STATE (its own commit; CONFIRMED; written 2026-12-14 17:53 UTC)
+
+THE CHAIR'S RULING T-2 point 4, read on the record after unit 1b's push: (a) a tie born after the press stays hidden until the
+maker presses again (as built); (b) THE CONTROL NEVER SAYS MORE THAN IS TRUE: it reads its state from the ties each time it is
+drawn, never from a mark of its own, AND HAS A THIRD STATE WHERE SOME ARE LIFTED AND SOME NOT; (c) its word stays "Debts and
+leverage", no instruction beside it.
+BUILT: `tieClassSwitch.js :: tieClassSwitchOf` gives `hidden` (every tie of the class hidden) and `mixed` (some lifted, some
+not); a press from either lifts every one, a press when all are shown hides them all again. `CurateMode.jsx`: the eye draws
+the third state ("Some shown", `aria-pressed="mixed"`, its press named "Show ...") and its note "Some shown, by you".
+THE ARM (in `tieClassSwitch.pglite.test.jsx`, cases S4 and the curate screen): RED FIRST, 2 of 2 (the control read "Hidden"
+while a tie was shown); GREEN, the file 4 of 4. PLANT: the third state out (`mixed` always false): 2 red; restored,
+`tieClassSwitch.js` `05da8254b2d76fbbfbfb1cd453a0e9031ac85524b32bf5a0ebcf4ed59f3ce888`. eslint exit 0; every test naming
+`ManageGallery`, `CurateMode`, `curateModelFor` or `CurateEye` outside the pglite files, with the edge and voice guards: 8
+files, 163 of 163.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -93,6 +108,7 @@ pressed again.
 | where | old | new |
 | --- | --- | --- |
 | Curate for visitors, Relationships | no such row | "Debts and leverage, for everyone", with the state words every switch has ("Hidden from visitors, by default"; "Shown, by you") |
+| the same row, some ties shown and some not | (no such state) | the eye reads "Some shown"; the note under the row reads "Some shown, by you" |
 
 ## FOR THE OWNER'S HAND
 
@@ -122,9 +138,11 @@ the maker lifts its house; the dead wrong made liftable as they stand; the rumor
 | THE SWITCH'S MEASURE | DONE, sent: no change of the chain |
 | UNIT 1 | BUILT, pushed with this file |
 | UNIT 1b | BUILT, pushed with this file |
-| THE VEIL'S PROOFS WHOLE OVER 217's (22) | NEXT: base `becc57644ed6`, tip this push; by the veil's STATE (`docs/chair/2026-12-05/sixteenth/server-veil/STATE.md`, SERVER-VEIL 31's THE PROOFS): `measure/gen-records.mjs` lane and reader records, `measure/jobs.sh base tip`, `compare.py`, `fieldcompare.py`, `deepcheck.py`, the owner's table by `catalog.mjs`, the cost arm. What differs is counted town by town and field by field; the cost arm's pin does not move |
+| THE THIRD STATE (T-2 point 4 (b)) | BUILT, pushed with this file |
+| THE VEIL'S PROOFS WHOLE OVER 217's (22) | NOT STARTED BY THIS SEAT, by its reading of T-6 point 4 (a) (the veil's lane merges this lane at the tip the chair names, numbers its own file after it, and the proofs whole run once over both changes together); said to the chair by message, its to overrule. IF THE CHAIR RULES THEM THIS LANE'S: base `becc57644ed6`, tip this lane's tip; base `becc57644ed6`, tip this push; by the veil's STATE (`docs/chair/2026-12-05/sixteenth/server-veil/STATE.md`, SERVER-VEIL 31's THE PROOFS): `measure/gen-records.mjs` lane and reader records, `measure/jobs.sh base tip`, `compare.py`, `fieldcompare.py`, `deepcheck.py`, the owner's table by `catalog.mjs`, the cost arm. What differs is counted town by town and field by field; the cost arm's pin does not move |
 | UNIT 2 | after the proofs start: the lines' site in the composer (C1, C4b, C5's draw), the reader's branch of `CardRoots`, the two eyes "Origin" and "Marriage" |
-| UNIT 3 | WAITS on an entry of the chair's naming RUMORS REDESIGN 1's close by sha (START-PLAYERS-GAIN-BUILD-2, AMENDMENT 2) |
+| UNIT 2 FIRST STEP | the composer's site `people:lines` in `PUBLIC_PROSE_SITES` (`publicProseCompose.js`) by `rootsLineOf` and `bondLineOf` on the maker's record, entry `{ id, roots, bond, with }`; C1's cut by the veil bit (`cardInstitutionVeilOf`), C4b (`isVeiledPower` under a posting why), C5's keyed draw (one tuning value, about one in five, on the town's key and the person's id alone); the reader's branch of `CardRoots` (`CardVoice.jsx`) through `publicProseOf(record, 'people:lines')`; the eyes: `curateModelFor`'s `valueOf` reads the line from the site by the card's id, `FIELD_LABELS` gains "Origin" and "Marriage". Measure C5, C6, C7 again first, by message alone. Red first, one plant a cut |
+| UNIT 3 | NAMED BY THE CHAIR (T-6 point 2 (e)): `lane/rumors-redesign-2026-12-14` at `c75489fad57ded29ca41e8f23faf819872b05768`; its predicate is the one judge (`rumorWords.js`; it reads the town's own rumor by its id and fails closed); RULE (k) read by its guarantee: A LIFTED RUMOR NAMES NOTHING THE PAGE WITHHOLDS. Merge that sha into this lane by git's own merge (a conflict is a STOP) AFTER UNIT 2, and build unit 3 once on it. Read T-6 and newer entries whole first |
 A successor on another account, holding none of this seat's messages: read COMMON-TWENTIETH, the start file and its pointer,
 this file; fetch the record and read the chair's entries newer than 2026-12-14 15:57 UTC that name this seat or lane; take this
 STATE's base figures as its own (N-96 (d)); remake the 528 towns by the measure's recipe if a unit needs them (about 90 s);
