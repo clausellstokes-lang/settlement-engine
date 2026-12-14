@@ -9,7 +9,7 @@ inscriptions of Faras; the Database of Medieval Nubian Texts (Warsaw), named and
 
 | list | entered | the bar | short | SEEN | KNOWN |
 |---|---|---|---|---|---|
-| given-m | 3 (AGE 3) | 70 | 67 | 3 | 0 |
+| given-m | 9 (AGE 8; FAITH, OWN FORM 1) | 70 | 61 (the floor of 53: short by 44) | 9 | 0 |
 | given-f | 14 (AGE 10; FAITH, OWN FORM 4) | 70 | 56 (the floor of 30: short by 16) | 14 | 0 |
 | second | none owed: the second part is the father's name, "son of" or "daughter of" (`NAMING-RULES.md`) | | | | |
 
@@ -42,3 +42,10 @@ WHERE IT ENDS: the last two searches (the database's women by kind; the deeds' p
 give names of no marked sex (Tittiko, Migiti, Sewami, Newari, Kassa) and names of other peoples or in Greek form (Hatia,
 Protokia, Thekla, Theognosta). By the release bar this level is left here. "Ngonnen" ("queen mother") is a title and was
 not entered; "-ngal" names (son of) stay out as before.
+
+## THE SECOND SITTING'S ONE MORE TRY FOR THE MEN (step 6; 19:48 UTC on 2026-12-14, read from the clock)
+
+SIX MEN'S ROWS ADDED, ALL SEEN, by one search of the Warsaw database and of Ochala's corrections of the Qasr Ibrim
+names: Isiogoja, Papi, Ourouwi, Mariosa, Basili, Isaki. Names of no marked sex (Gele, Oni) were not entered; "Goush" is
+an official's title. BY THE START FILE THE NILE PEOPLE NOW STANDS: 9 men and 14 women, a candidate, short of the floor.
+A sitting that can open the Warsaw database's name index (it filters by sex) could fill it.

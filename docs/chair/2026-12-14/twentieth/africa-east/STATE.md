@@ -1,20 +1,44 @@
-# AFRICA EAST RESEARCH 2: STATE (the second sitting; OPEN)
+# AFRICA EAST RESEARCH 2: STATE (the second sitting; CLOSED; written 19:49 UTC on 2026-12-14, read from the clock)
 
 A words seat of the twentieth chair, session session_01ACmDYX8pJaCKLLdU5BinHJ; the chair
 session_01ACmDYYYmz4JBoaSY4q4gBe. Seated at 19:36 UTC on 2026-12-14 on `lane/africa-east-research-2026-12-14` at
 `545b2d03431a5d3017aead6c6d0632759ad44312` (read by name, equal). Start file
 `docs/chair/2026-12-14/twentieth/prompts/START-AFRICA-RESEARCH-2.txt` on the record at `18d60d28e4e9`, its sha256
 `42505ac3...49ddf` matched. Writes only under this folder; no file of the product, no test and no table changed. NO
-PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-research-2026-12-14`.
+PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-research-2026-12-14`. About 37 web
+searches; no page fetch; no helper. The record read again at the close (`18d60d28e4e9`): no newer entry names this seat.
 
-## THE COUNT AGAINST THE FLOOR (T-8 point 2 (a): SEEN counts; FROM KNOWLEDGE only up to the SEEN count of its list)
+## THE COUNT AGAINST THE FLOOR AND THE BAR (T-8 point 2 (a): SEEN counts; FROM KNOWLEDGE only up to the SEEN count of its list)
 
 | list | rows | SEEN | FROM KNOWLEDGE | counted | floor | short of the floor | short of the bar (70) |
 |---|---|---|---|---|---|---|---|
 | highland men | 78 | 29 | 49 | 58 | 53 | 0 | 12 |
 | highland women | 31 | 29 | 2 | 31 | 30 | 0 | 39 |
-| Nile men | 3 | 3 | 0 | 3 | 53 | 50 | 67 |
+| Nile men | 9 | 9 | 0 | 9 | 53 | 44 | 61 |
 | Nile women | 14 | 14 | 0 | 14 | 30 | 16 | 56 |
+
+THE HIGHLAND PEOPLE STANDS AT OR ABOVE THE FLOOR IN BOTH LISTS (58 and 31). THE NILE PEOPLE STANDS UNDER IT (9 and 14),
+a candidate. The seat admits and refuses no people: the chair rules. Place halves: 13 first and 22 second against 30 and
+30 (28 SEEN). The coast: no names list (T-2, T-8 (e)).
+
+## THE FILES (sha256, first 16, at the close)
+
+| file | sha256 |
+|---|---|
+| `MEASURE.md` | `7fd3959b8f656621` |
+| `PEOPLES.md` | `5348b21483464145` |
+| `highland.tsv` | `38dd413140b53dd0` |
+| `highland.md` | `daea02dc34cbb802` |
+| `nile.tsv` | `eaee267126a2c089` |
+| `nile.md` | `bd0349f2c4d2390e` |
+| `coast.md` | `c63e34e52c7312b2` |
+| `NAMING-RULES.md` | `eeb8bc1b23fe2007` |
+| `TITLES.tsv` | `c30649244f10d30d` |
+| `HOUSES.tsv` | `d8fe381f041ddb9b` |
+| `PLACES.tsv` | `f38b441cc0eedfc8` |
+| `STAPLES.md` | `64510a928e7decc1` |
+| `PROFILE.md` | `e3c09a63145f51d2` |
+| `FOR-THE-OWNER.md` | `d7b70f8e944329cb` |
 
 ## DONE THIS SITTING
 
@@ -49,18 +73,57 @@ PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-res
   Arabic-inspired); the seat takes "Temple", the word most of the five print and the Latin-inspired too.
 - (b) THE WINDOW (T-2 point 7 (b)) read to admit names of the 17th century written within two centuries of the age's
   end: five highland women (Walatta Giyorgis, Amata Iyasus, Wald Saala, Ehta Krestos, Ilarya). Without them the women
-  count 26, under the floor by 4. FOR THE CHAIR'S EYE.
+  count 26, under the floor by 4.
+- (b) A NAME THE SEARCH SHOWED IN A SUMMARY OF A CONSORTS' LIST OR A ROYAL GENEALOGY drawn from a chronicle is held SEEN,
+  the chronicle named as its source, as the first sitting held its kings' and consorts' rows.
+- (b) "Negus" and "Negusa Nagast" shown in general works only: kept as the first sitting proposed, for the chair's eye.
+- (b) Two Nubian forms of names of Greek origin ("Basili", "Isaki") are entered as the Nubian form, not the Greek.
+- CORRECTED BY NAME: one time label in `nile.md` was typed ahead of the clock; amended before its push to the clock's
+  reading.
+
+## FOR THE CHAIR'S RULING
+
+1. THE HIGHLAND PEOPLE AT THE FLOOR: admission is the chair's (T-8 point 2 (a)). The women's count leans on the window
+   (signed above) and on royal women; the men's on 29 SEEN of 78.
+2. THE PLACE HALVES are words of the highland tongues glossed by a modern gazetteer, each SEEN as such, not each in a
+   work of the age; two halves of the coast and the first sitting's KNOWN halves stand unsearched.
+3. THE THIRTEEN COUNTERPARTS NOT SHOWN print the plain name by the start file; the first sitting's words stand in each
+   row's note ("Royal camp", "Mountain fortress", "Mead houses", "Council of elders", ...).
+4. THE NILE'S GREEK-FORM TITLES ("Eparch", "Domestikos") stand as the first sitting put them; T-2 (d) ruled names, not
+   titles.
+5. THE FAMOUS: "Walatta Petros" listed apart; "Adal Mangasha" left (a state's name); "Tasfa Seyon" kept, a common
+   compound though one scholar abroad bore it.
+6. The first sitting's points 4 to 8 are ruled (T-8 point 2 (e), (f)); its point 1 is answered by the count above.
+
+## FOR THE BUILDER
+
+- Nothing is ruled for building until the chair's word and the owner's showing (N-145 point 8 (d)).
+- Names: `highland.tsv`, `nile.tsv`, header `name list source_kind source age held mark note`; `held` reads SEEN, FROM
+  KNOWLEDGE or LISTED APART (FAMOUS) (not printed). One spelling a people, no marks.
+- Titles: `TITLES.tsv`; "plain" prints the plain word. Houses: `HOUSES.tsv`, the column "prints".
+- Place halves: `PLACES.tsv`, joined with no space; guard whole real names (e.g. "Hager" with "selam").
+- The sovereign bears the father's form; no throne names.
+
+## THE WORKS STILL NOT REACHED
+
+- Highland: the Beta Masaheft persons' index read by person (its search summaries show manuscripts); Cerulli's list of
+  the abbots of Dabra Libanos (1944); the chronicles in Perruchon's and Kropp's editions; the Life of Walatta Petros's
+  persons; Lindahl's gazetteer read whole.
+- Nile: the Warsaw database's names filtered by sex; Ochala's Nubica onomastica miscellanea in full.
+- Coast: Baumanova and Tramutoli's study of the Swahili toponymy of past towns (2022).
+- The hosts that would open them are in the first sitting's RESUME PLAN below (point 6); the network is the owner's.
 
 ## RESUME PLAN (a successor on another account starts from this file alone)
 
 1. Read COMMON-TWENTIETH.md and START-AFRICA-RESEARCH-2.txt (and by pointer START-AFRICA-RESEARCH-1.txt) on the
    record whole, CHAIR-HANDOFF-TWENTIETH.md's T-2 point 7, T-3 point 1, T-8 point 2 and every newer entry naming this
    seat; then this file whole and the names' files.
-2. THE ORDER LEFT (the start file's): 3 the women first (DONE: the highland 31, the Nile 14 and left); 4 the place
-   halves toward 30 and 30 (DONE to 13 and 22; the route on: more of the gazetteer's glosses, by several words a search); 5 every row FROM KNOWLEDGE searched once, the men first, then the titles and the houses'
-   counterparts (none shown: the plain word); 6 the men to the floor; one more try for the Nile's own names; 7 the close.
-3. HOW A ROW IS COUNTED: the table above; `count.py`'s rule is in T-8 point 2 (a): SEEN + min(SEEN, FROM KNOWLEDGE).
-4. The works no search reached and the hosts that would open them stand in the first sitting's RESUME PLAN below.
+2. THE START FILE'S ORDER IS DONE THROUGH ITS STEP 7 (this close). Nothing is owed unless the chair rules more.
+3. IF THE CHAIR ORDERS MORE: the highland toward the bar (12 men, 39 women): search by work, never name by name (the
+   index returns manuscripts); the 49 men FROM KNOWLEDGE stay unshown. The place halves toward 30 and 30: the gazetteer's
+   glosses, several words a search, its domain named. The Nile: only a sitting that can open the Warsaw database.
+4. HOW A ROW IS COUNTED: SEEN + min(SEEN, FROM KNOWLEDGE), a list at a time; LISTED APART never counts.
+5. Push by the explicit refspec after each file, one short message to the chair at each push.
 
 ---
 
