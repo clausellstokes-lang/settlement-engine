@@ -40,12 +40,16 @@ function tabCards(s) {
   return cards;
 }
 
+/** The ledger's label as the joined kit prints it: every capitals label ends in the owner's colon (`Devices.jsx ::
+ *  labelWords`, the look's ledger 9). Re-aimed by JOIN CURES 5 (the chair's word of 05:01 UTC on 2026-12-14). */
+const VIA = 'Via:';
+
 /** The ledger's flow entries' "Via" lines, each the value printed after the label. */
 function ledgerVias(s) {
   const { container } = render(<EconomicsLedger settlement={s} economicState={s.economicState} narrativeNote={null} />);
   const vias = [...container.querySelectorAll('.lk-ledger-flow .lk-entry__line')]
-    .filter((line) => text(line.querySelector('.lk-entry__label')) === 'Via')
-    .map((line) => text(line).slice('Via'.length).trim());
+    .filter((line) => text(line.querySelector('.lk-entry__label')) === VIA)
+    .map((line) => text(line).slice(VIA.length).trim());
   cleanup();
   return vias;
 }

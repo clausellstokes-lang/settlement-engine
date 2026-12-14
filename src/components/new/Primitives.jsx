@@ -191,15 +191,16 @@ export function Tag({ color, bg, border, children }) {
 
 // Plot hook row
 export function PlotHook({ text, source, color }) {
-  // THE PHONE PROSE FLOOR — the hook sentence. The ✦ glyph and the source label
-  // are the row's furniture and keep their own steps. (ProseBlock is NOT touched
-  // here: the chair unifies it onto proseScale on the consist.)
+  // THE PHONE PROSE FLOOR: the hook sentence. The source label is the row's furniture
+  // and keeps its own step. (ProseBlock is NOT touched here: the chair unifies it onto
+  // proseScale on the consist.) NO MARK (site defects J, 2026-12-14): the row's mark was
+  // written as JSX text, where an escape is not read, so the six characters of its code
+  // printed before every hook; a mark is a picture, and the row prints none.
   const mobile = useIsMobile();
   const c = color || '#5a2a8a';
   const txt = Ti(text);
   return (
     <div style={{ display: 'flex', gap: 8, padding: '6px 0', borderBottom: '1px solid #f0e8d8' }}>
-      <span style={{ color: c, flexShrink: 0, fontSize: FS.sm }}>\u2746</span>
       <div style={{ flex: 1 }}>
         {source && <div style={{ fontSize: chromeFontSize(FS.xxs, mobile), fontWeight: 700, color: c, marginBottom: 2 }}>{source}</div>}
         <p style={{ margin: 0, fontSize: proseFontSize(FS.sm, mobile), color: swatch.inkMag, lineHeight: 1.45, fontStyle: 'italic' }}>{txt}</p>

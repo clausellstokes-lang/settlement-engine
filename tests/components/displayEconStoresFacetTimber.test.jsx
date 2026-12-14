@@ -73,7 +73,7 @@ const TWIN = /** @type {const} */ ([
 const KEEP = /** @type {const} */ ([
   ['r2r-town-6', 'economics', 'Stores: a granary, about seven months of grain.'],
   ['r2r-town-1', 'magic', 'Institutional control'],
-  ['r2s-under_siege-metropolis-3', 'magic', 'Bowyer & fletcher: Druidic forest management accelerates regrowth and sustainable yield'],
+  ['r2s-under_siege-metropolis-25', 'magic', 'Bowyer & fletcher: Druidic forest management accelerates regrowth and sustainable yield'], // JOIN CURES 6, row H (the chair's message of 06:37 UTC, 2026-12-14): re-keyed from metropolis-3, whose roster ENGINE STEP 1 unit 2 moved (729fde6502, deposit withholding, ruled (A)); the nearest of the family that prints the line
 ]);
 
 afterEach(cleanup);

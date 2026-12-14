@@ -60,6 +60,7 @@ import { useRef, useState } from 'react';
 import { t } from '../../copy/index.js';
 import Button from '../primitives/Button.jsx';
 import { useDialogDismiss } from '../primitives/useDialogFocusTrap.js';
+import useIsMobile from '../../hooks/useIsMobile.js';
 import SurveyorTextIntentShell from './SurveyorTextIntentShell.jsx';
 import { useSurveyorContext } from './useSurveyorContext.js';
 import { useSurveyorEntitled } from './useSurveyorEntitled.js';
@@ -93,6 +94,8 @@ export default function SurveyorDoor({ visible = true }) {
   const [nonce, setNonce] = useState(0);
   const surveyorEntitled = useSurveyorEntitled();
   const { anchorLabel } = useSurveyorContext();
+  // P42: the phone condition is the product's own (the shell's sheet reads the same flag).
+  const phone = useIsMobile();
   // The analyst's reads (the rotating placeholder's suggested questions, the ask) and the
   // workshop's proposal hand-off. Neither routes; both answer the router's verdict.
   const analyst = useAnalyst();
@@ -207,7 +210,7 @@ export default function SurveyorDoor({ visible = true }) {
       <Button
         variant="ai"
         size="sm"
-        className={`sf-door-tab${composing ? ' sf-door-tab--open' : ''}`}
+        className={`sf-door-tab${phone ? ' sf-door-tab--phone' : ''}${composing ? ' sf-door-tab--open' : ''}`}
         onClick={() => { setPromptOpen(true); setFolded(false); }}
         aria-label={t('surveyorDoor.label')}
         aria-expanded={promptOpen && !folded}

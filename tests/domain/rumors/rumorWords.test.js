@@ -64,7 +64,7 @@ describe('the town\'s own rumors, in words', () => {
         const w = /** @type {any} */ (words.get(r.id));
         const right = r.matter === 'secret' ? nameOf(r.person) : nameOf(r.other);
         expect(w.telling, `${seed} ${r.id}`).toContain(nameOf(r.wrong));
-        expect(w.telling, `${seed} ${r.id}`).not.toContain(right);
+        expect(w.telling, `${seed} ${r.id}`).not.toContain(right); // anchored: the same telling holds the wrong name on the line above
         expect(w.so, `${seed} ${r.id}`).toContain(right);
         seen += 1;
       }

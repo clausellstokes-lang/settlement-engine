@@ -802,7 +802,7 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     expect({ lines, files: hits.length }).toEqual({ lines: 74, files: 32 });
   });
 
-  test('`createPRNG(` sites: 36 in src/domain, 47 whole-src; `generateSeed()` 9 hits / 6 call sites', () => {
+  test('`createPRNG(` sites: 35 in src/domain, 47 whole-src; `generateSeed()` 9 hits / 6 call sites', () => {
     const count = (pred, re) => ALL_FILES.filter(pred)
       .reduce((n, f) => n + read(f).split('\n').filter((l) => re.test(l)).length, 0);
     // ── RE-RECORDED 2026-08-30 BY TE-STRIP-4 (ODQ §725/§772): a SHRINK on both halves, TWICE,
@@ -840,7 +840,13 @@ describe('EP-0 · the closure record, re-run rather than transcribed', () => {
     // why this one may not be re-read on its own: the new site is IN src/domain, so a
     // whole-src move without a domain move would mean a second site nobody named.
     // 47 → 46 on 2026-11-30 for the SAME single site as the domain figure above (128-S3).
-    expect(count(() => true, /createPRNG\(/)).toBe(46);
+    // ⭐ RE-RECORDED 2026-12-14, SIGNED BY THE NINETEENTH CHAIR (its message of 05:18 UTC to JOIN CURES 5): 46 → 47 whole-src,
+    // src/domain UNMOVED at 35, ONE site and nothing else: src/generators/steps/assembleInstitutions.js, `stapleWithholdsRow`'s
+    // root, createPRNG of the town's seed, 'staple.keep' and the house's name: the staple's keep at the bread share, on a
+    // stream of its own, keyed by a seed the caller hands in. Not one draw of the world's sequence is consumed; the same seed
+    // and house always draw the same (STAPLE BUILD 6 under N-21 point 4; in the join by merge 15). Proven one site: the count
+    // file by file at the join before merge 15 (b595eb48f1) beside this tree differs in that one file alone, 0 → 1.
+    expect(count(() => true, /createPRNG\(/)).toBe(47);
     // ⚠ THE INSTRUCTIVE ONE: a bare hit count over a symbol that also appears in prose and in
     // its own definition over-reports by 60%. HITS and CALL SITES are recorded separately.
     const hits = ALL_FILES.reduce((n, f) => n + read(f).split('\n').filter((l) => l.includes('generateSeed()')).length, 0);

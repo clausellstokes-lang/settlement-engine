@@ -33,9 +33,12 @@ import { t } from '../../copy/index.js';
  *   the AI slice). The card stays handler-agnostic so callers can route to
  *   different flows (raw narrative, progression, daily life) without
  *   changing this component.
- * @param {string=} [props.creditCost='1']   string so callers can vary copy
+ * @param {string=} [props.creditCost]   the price, as a string, where the caller holds it.
+ *   A SENTENCE THAT STATES A PRICE IS TRUE OR IS NOT PRINTED (site defects J, 2026-12-14):
+ *   the card printed "Costs 1 credit" by its own default while its caller handed no price,
+ *   so where it is handed none it states none.
  */
-export default function AIInlineCard({ settlement, onPolish, creditCost = '1' }) {
+export default function AIInlineCard({ settlement, onPolish, creditCost }) {
   const aiSettlement = useStore(s => s.aiSettlement);
   const [dismissed, setDismissed] = useState(false);
   const narrated = !!aiSettlement;
@@ -62,8 +65,9 @@ export default function AIInlineCard({ settlement, onPolish, creditCost = '1' })
         fontFamily: 'system-ui, -apple-system, sans-serif',
         color: swatch.inkMag,
       }}>
-        Polish this draft with AI. Costs {creditCost} credit{creditCost === '1' ? '' : 's'},
-        streams section by section. Partial failures keep your raw draft intact, and you can
+        Polish this draft with AI.{creditCost
+          ? ` Costs ${creditCost} credit${creditCost === '1' ? '' : 's'}, streams section by section.`
+          : ' Streams section by section.'} Partial failures keep your raw draft intact, and you can
         revert to raw any time.
       </p>
       <Button

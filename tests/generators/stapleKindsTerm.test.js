@@ -124,6 +124,8 @@ describe('the record\'s own check admits the lowered band', () => {
     const fs = generateFoodSecurity('village', [], { terrainType: 'mountain', nearbyResources: [], tradeRouteAccess: 'isolated', cultureProfileKey: 'germanic', _population: 150 });
     const out = recordInvariants(/** @type {any} */ ({ tier: 'village', economicState: { foodSecurity: fs } }));
     const failed = (Array.isArray(out) ? out : out?.failures || out?.violations || []).map((/** @type {any} */ v) => v?.id ?? v);
-    expect(JSON.stringify(failed)).not.toContain('V-BAND-FOODSEC');
+    const planted = recordInvariants(/** @type {any} */ ({ tier: 'village', economicState: { foodSecurity: { ...fs, label: FOOD_SECURITY_BANDS.surplus.label } } }));
+    expect(planted.map((/** @type {any} */ v) => v.id), 'the same check names a Surplus label on a shortfall').toContain('V-BAND-FOODSEC');
+    expect(JSON.stringify(failed)).not.toContain('V-BAND-FOODSEC'); // anchored: the same check names V-BAND-FOODSEC on the planted label above
   });
 });

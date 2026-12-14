@@ -176,7 +176,7 @@ describe('a section re-roll through the engine service never fails in silence', 
         const { said } = await saysAndSettles(label, section, fetchImpl, 'REROLL_TOO_LARGE');
         // anchored: `said` is proven above to carry the size sentence; the general advice must not ride with it.
         expect(said, `${section} ${label}`).not.toContain(t('refusals.rerollFailed.body'));
-        expect(said, `${section} ${label}`).not.toContain(t('errors.forgeStart'));
+        expect(said, `${section} ${label}`).not.toContain(t('errors.forgeStart')); // anchored: `said` carries the size sentence (above)
       }
     }
   }, 120_000);
@@ -205,8 +205,8 @@ describe('a section re-roll through the engine service never fails in silence', 
       const { run, said } = await saysAndSettles(label, section, fetchImpl, 'REROLL_FAILED');
       // anchored: `said` is proven above to carry the general sentence; neither the generation's
       // sentence nor the size one may ride with it.
-      expect(said, `${section} ${label}`).not.toContain(t('refusals.engineUnavailable.body'));
-      expect(said, `${section} ${label}`).not.toContain(t('refusals.rerollTooLarge.body'));
+      expect(said, `${section} ${label}`).not.toContain(t('refusals.engineUnavailable.body')); // anchored: `said` carries the general sentence (above)
+      expect(said, `${section} ${label}`).not.toContain(t('refusals.rerollTooLarge.body')); // anchored: `said` carries the general sentence (above)
       expect(run.value.before?.code, `${section} ${label}: the envelope's code`).toBe('engine_unavailable');
     }
   }

@@ -13,7 +13,8 @@ describe('the record carries the staple', () => {
   it('stores the staple handed to it, and an old record has no staple key at all', () => {
     const staple = { need: 'substitute', substitute: 'game', mix: { bread_grain: 1, rice: 0, maize: 0 } };
     expect(deriveFoodRecord({ ...NUMBERS, staple }).staple).toEqual(staple);
-    expect(Object.keys(deriveFoodRecord(NUMBERS))).not.toContain('staple');
+    expect(Object.keys(deriveFoodRecord(NUMBERS)), 'an old record keeps its numbers').toContain('gapPct');
+    expect(Object.keys(deriveFoodRecord(NUMBERS))).not.toContain('staple'); // anchored: the same record's keys hold gapPct on the line above
   });
   it('reads an old town, with no staple stored, as bread grain, farmed', () => {
     expect(storedStapleOf(undefined)).toEqual(STAPLE_OF_AN_OLD_TOWN);
