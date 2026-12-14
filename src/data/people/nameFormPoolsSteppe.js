@@ -9,8 +9,9 @@
  * (`names-check-b/FOR-THE-BUILDER.md`). HELD OUT: another age's, another culture's, invented, a title worn as a name. THE
  * AUTHORED WORDS (traits, consort clans) stand only on the builder's own search in the same sitting or on the chair's ruling
  * (N-138 point 4 (a) (ii)), each ground in `STEPPE_GROUNDS`. The chair rules the rows and the owner is shown them before a
- * builder wires them (the chair's word of 12:22 UTC on 2026-12-14).
+ * builder wires them (the chair's word of 12:22 UTC on 2026-12-14). THE ROW READS `STEPPE_POOLS` (NAME FORMS C 4, the second push).
  */
+import { NAMING_DATA } from '../namingData.js';
 
 /**
  * THE MEN'S GIVEN NAMES, 84: the lists' 49 unmarked less "Chinggis" and "Arslankhan" (a title worn as a name) and four second
@@ -70,4 +71,19 @@ export const STEPPE_GROUNDS = Object.freeze({
   'the Rich': 'bayan, rich (the same glossary)',
   Qonggirad: 'the chief consort clan: the first wife and many empresses (an encyclopaedia)',
   "Olqunu'ud": 'an offshoot of the Qonggirad (an encyclopaedia); the mother of the first khan\'s clan (recalled)',
+});
+
+/**
+ * THE POOLS AS THE ROW READS THEM (NAME FORMS C 4; `nameMaker.js :: steppeName`). The clans are the seats of the town's noble powers
+ * (one great clan a power, by the maker's one rule of seats); a townsman's town is formed of the culture's own halves, as its towns
+ * are (`originPrefixes` by `originEndings`), never the town's own name: the endings are those the town's reader reads a home back
+ * by (`nameMaker.js :: originPlacesOf` sets a woman's "-in" and an "-er" aside, so "iin", "kher" and "nuur" are not formed), so
+ * the town's name yields to every home a person bears. The given names of two words are never drawn.
+ */
+export const STEPPE_POOLS = Object.freeze({
+  steppe: true,
+  givens: Object.freeze({ male: STEPPE_MEN, female: Object.freeze(STEPPE_WOMEN.filter((n) => !STEPPE_NOT_DRAWN.includes(n))) }),
+  fathers: STEPPE_MEN, clans: STEPPE_CLANS, consortClans: STEPPE_CONSORT_CLANS, traits: STEPPE_TRAITS, goldenKin: STEPPE_GOLDEN_KIN,
+  refused: Object.freeze(['Bayan the Rich']), seatPrefixes: STEPPE_CLANS, seatEndings: Object.freeze(['']),
+  originPrefixes: Object.freeze([...NAMING_DATA.steppe.settlementPrefixes]), originEndings: Object.freeze(NAMING_DATA.steppe.settlementSuffixes.filter((e) => !/(in|r)$/.test(e))),
 });

@@ -593,3 +593,143 @@ PLAN says (a probe config by `mergeConfig` of the tree's `vite.config.js`, `test
 moved reds on the final names, pushed (`63af785140a6`), with two more found inside cases red at the base and the rename bars' exact
 counts held for the joined tree; the Steppe-inspired row not begun: this seat's line could not hold a whole row with margin, so the
 RESUME PLAN carries what was measured for it (point 2). Nothing unpushed at the close.
+
+# NAME FORMS C 4: STATE, CARRIED ON
+
+A builder seat of the twentieth chair (the chair is `session_01ACmDYYYmz4JBoaSY4q4gBe`), session `session_01ACmDYXfBuzbzL4KocYPuZ4`, seated 2026-12-14 at 18:36 UTC on
+`START-NAME-FORMS-C-4.txt` (the record at `eb359af23`, its sha256 `80145e36...04adc` matched), the successor of NAME FORMS C 3 by
+pointer. Its lane read by name at seating: `61df4752136a3ba901174705fb6f4bd9fba2bd74`, equal to HEAD letter for letter. Read:
+COMMON-TWENTIETH whole, the start files C-4, C-3, C-2; T-1, T-4 point 4, T-5 point 7, T-12 point 4; N-20 points 4 and 6; NAME FORMS
+MEASURE 2's Steppe-inspired section; this STATE's C 1 to C 3 parts.
+
+## STEP 1, THE BASE (by message at 18:43 UTC, asking nothing)
+
+Deepened; `npm ci` exit 0; the three push gates 0, 0, 0. The base figures are NAME FORMS C 3's close (N-96 (d)).
+
+## UNIT 1, THE STEPPE-INSPIRED ROW, ITS SECOND PUSH: THE ROW WIRED INTO THE MAKER
+
+- `nameFormPoolsSteppe.js`: `STEPPE_POOLS` (one import line, `NAMING_DATA`): the givens (the women's less `STEPPE_NOT_DRAWN`), the
+  fathers, clans, consort clans, traits, "of the Golden Kin", the refused "Bayan the Rich", the clans as the seats (one great clan a
+  noble power, by the maker's one rule of seats), the town's halves for T5 (the culture's own prefixes by its suffixes less "iin",
+  "kher", "nuur", which the town's reader of a home cannot read back: so the town's name yields to every home a person bears).
+- `nameFormRows.js`: THE ROW `steppe` (one import line, one row, its line in `NAME_FORM_ROWS`, the kind `clan` in the type). The
+  measure's table "standing (Steppe)": the noble T7; the ruler T8; the lord's servants the father's 60 and the rest as the countryfolk;
+  the high T7 25 and the rest as the middling (the bishop the same); the middling clan 30, the lord's clan 8, father 30, trait 20, town
+  20; the countryfolk clan 35, the lord's clan 10, father 20, trait 15, and one name alone three in ten. T6 SEE BELOW.
+- `nameMaker.js`: ONE BRANCH, `steppeName`, taken where the pools say `steppe`; no other culture's path changes.
+- `nameForms.js`: the row's declarations: "son of", "daughter of" (father), "of" (place), "the" (byname), plain; THE DECLARATION
+  SIGNED AS MEASURED (T-12 point 4 (c)): `kin`, the words "of the" with each of the 20 clans and "Golden Kin" after them, declared
+  whole as data, in the kunya's form.
+- `nameParts.js`, THE SHARED READER'S HUNK (line by line, the tree's numbers): line 15 (the rule's step 5 in the header: a part
+  declared whole as kin is read as a father's); line 47 (the closed set `kin`, a Map of each whole phrase to its words); line 53 (each
+  row's `kin` words with each name, whole); line 61 (`kin` in the sets); lines 105 to 107 (where the rest of the name after the given
+  name is a declared kin phrase whole, it is read as a father's: particle "of the", the clan as the second part, the later mention the
+  given name). Six lines in, two out: the kunya's size. EVERY NAME OF TODAY'S LISTS READS AS TODAY: the parity arm green
+  (`nameParts.test.js`, unchanged), and "Grim of the Fjords" read as today by its own assertion (place, "the Fjords"), "Fjords" being no
+  declared clan.
+- HOW IT STANDS WITH THE SECOND LANE'S MARK: the second lane declares "of the" as a particle with `after: 'father'` (read only inside a
+  father's second part, "son of Hipponikos of the Sostratids"). This lane's is no particle: a `kin` declaration, read whole before the
+  particle step, only where the whole rest of the name is "of the" and a declared clan. The two never meet: a Steppe-inspired name never
+  holds "of the" after a father's particle, and no Greek-inspired kindred is a clan. BOTH ENTRIES STAND, each in its own culture's row.
+- THE GUARANTEE'S CASES: `nameRowsSteppe.test.js`, 10 more (18 in the file). RED FIRST at `61df4752`: the 10 red, the 8 guard cases
+  green. 18 of 18 on the tree; `nameParts`, `nameMaker`, `nameMakerWiring`, `nameFormsGuarantee` and the five other rows' guards
+  green by name (133). PLANTS, each red in its own case alone and taken out: the reader's kin line off (the declaration's case),
+  `nameParts.js` sha256 `59bdcde90b67e831` before and after; the lord's clan kept with no lord (the clan's case), the held clan drawn
+  by the plain clan form (the clan's case), the father's name equal to the bearer's own (the draw's case), `nameMaker.js`
+  `7ec5e2262e323524` before and after.
+- BIRTHS (`nfc2-<culture>-<size>-<0..2>`, 198, eleven cultures, base `61df4752` beside the tree): THE OTHER TEN CULTURES' 180 BYTE FOR
+  BYTE; THE 18 STEPPE-INSPIRED MOVE, the same cards by id in all 18 (515 cards). ONE TOWN'S NAME MOVES, by the ruled rule that a town's
+  name yields to a home a person bears (N-27 point 5 (b), N-33 point 4): `nfc2-steppe-metropolis-0` "Khankotan" now "Khanköl", its
+  banker being "Tödai of Khankotan" (the old name stands only in her own name). Whole-name namesakes in the 18: 3 before, none after.
+  Forms over the 515: clan or great clan 184, father 138, trait 81, town 81, one name alone 31 (no ruler's seat among the 18).
+
+### SIGNED BY THE SEAT (N-96) (NAME FORMS C 4)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `nameFormRows.js` | the measure's T6, the office in plain English ("the Steward"): servants 60, middling 10 | its weight the father's form's | every face of an office the table names bears an honorific that names it ("Steward" or "Seneschal"; "Overseer"), so the father's form prints in its place (N-20 point 6 (e), N-19 point 8 (k)): "Steward Onggur the Steward" is never made |
+| `nameParts.js` | (none) | the declared kin phrase reads `father` | the later mention the one name (N-20 point 6 (c)), the given name's possessive (6 (d)); read as `house` it would print the clan as the later mention and enter the town's held seats, where a commoner's clan could push two noble powers onto one clan (N-20 point 6 (b)) |
+| `nameMaker.js` | (none) | the lord's clan is the first clan the town's ledger holds (the governing power's seat) | as the Arabic-inspired row's house served (C 2's signed row); today's callers hand a seat for any governing power: NAMED below |
+| `nameMaker.js` | (none) | the plain clan form never draws a clan the town's ledger holds; a high card's own great clan is one no power holds | so the lord's clan is borne at the measure's share and no other |
+| `nameFormPoolsSteppe.js` | the halves 30 by 30 | the endings less "iin", "kher", "nuur" | the reader of a home cannot read those back; the town's name must yield (start file: never the town's own name) |
+| `nameRowsSteppe.test.js` | (none) | the lord's servants bear one name alone 12 in 100 | the measure's "the rest as countryfolk" |
+| `nameMaker.js` | (none) | no father's name the bearer's own | the chair's rule of 17:02 UTC, as the Arabic-inspired row bears it |
+
+NAMED, NOT BUILT (N-77): THE LORD'S CLAN AT A TOWN WHOSE GOVERNING POWER IS NOT NOBLE. The maker reads the governing power's seat (as
+the Arabic-inspired house served does); `representatives.js` and `castPowers.js` hand one for any governing power, so a town under a
+council also has "the lord's clan" borne by a tenth of its countryfolk. A flag from those two callers (files outside the row's) would
+hold it to a noble power; the chair's to order.
+
+### WORDS A VISITOR WILL READ: ten a tier, old beside new (the first Steppe-inspired birth of each tier, `nfc2-steppe-<size>-0`; a thorp has two cards, a hamlet two; the card is its title, else its id and role)
+
+| tier | card | old (today's names) | new |
+|---|---|---|---|
+| thorp | the eldest | Altan-Gua Jadaran | Börte of the Kiyad |
+| thorp | npc_temp_grain (its role "Rations the food") | Jalayir Jadaran | Toqiyatai |
+| hamlet | the dairy farmer | Hoelun Barlas | Kitbuqa son of Qorchi |
+| hamlet | the camp foreman | Toghan Merkit | Qabul son of Onggur |
+| village | the boat-master | Altantsetseg Noyakin | Qutlugh of the Geniges |
+| village | the militia captain | Vandansüren Qatagin | Bo'orchu the Rich |
+| village | the salt master | Khurelbaatar Naiman | Qoaqchin the Strong |
+| village | the miller | Mongke Merkit | Toquchar son of Dorbei |
+| village | the priestess | Enkhjargal Kiyad | Sorghaghtani of the Besud |
+| village | the boatwright | Bayarmaa Taichiud | Toqiyatai of the Suldus |
+| town | the senior guild master | Ügedei Salji'ud | Arghun of the Qatagin |
+| town | the senior priest | Barlas Besud | Daritai of the Qatagin |
+| town | the senior craft-guild master | Purevdorj Noyakin | Sugabala the Rich |
+| town | the midwife | Purevdulam Naiman | Walun of the Qatagin |
+| town | the garrison commander | Ulugh Besud | Ghazan of the Besud |
+| town | the customs collector | Sorghaghtani Önggirad | Tegülen daughter of Kuchug |
+| town | the circle-keeper | Temür Besud | Uchakhain the Clever |
+| town | the master of the hunt | Timetei Budaad | Nogai son of Degei |
+| town | the innkeeper | Sorghaghtani Dörbete | Qutui of the Suldus |
+| town | the keeper of the sick | Oghul Barlas | Tegülen of the Budaad |
+| city | the senior guild master | Höelün Ghurid | Bulughan of the Ba'arin |
+| city | the senior priestess | Oghul Jadaran | Ergene of the Jadaran |
+| city | the senior craft-guild master | Purevdulam Samarkand | Oghul-Qaimish of the Jalayir |
+| city | the senior abbot | Sükhbaatar Barlas | Ambaqai of the Besud |
+| city | the innkeeper | Khubilai Taichiud | Möngke of Mönkhhan |
+| city | the exchange's steward | Orda Khwarezm | Nogai son of Orda |
+| city | the master of granaries | Arslankhan Ilkhan | Hulegu son of Kitbuqa |
+| city | the chief magistrate | Sübetei Khwarezm | Toquchar of the Jalayir |
+| city | the blade captain | Orda Samarkand | Qaishan of the Qatagin |
+| city | the hospital's master | Selmeg Qonggirad | Tegülen of Khandavan |
+| metropolis | the garrison commander | Qutula Cumans | Nayan of Yurtkul |
+| metropolis | the watch commander | Rashid Arlat | Duwa of Khankum |
+| metropolis | the lady | Yanjmaa Noyakin | Kököchin of the Qonggirad |
+| metropolis | the network's head | Enkhtuya Nogai | Nomun the Clever |
+| metropolis | the castellan | Oljeitu Kalmyk | Toghrul of the Qatagin |
+| metropolis | the alchemist | Yanjmaa Ongirad | Al-Altan daughter of Senggum |
+| metropolis | the undercity boss | Burilgi Nogai | Alghu of Vatankhand |
+| metropolis | the prison warden | Babur Cumans | Muqali son of Quyildar |
+| metropolis | the senior charter master | Solongo Budaad | Kököchin of the Barlas |
+| metropolis | the exchange master | Erdenebayar Noyakin | Abishqa son of Belgütei |
+
+### THE MOVED REDS (20 holder files run by name, base `61df4752` beside the tree): 23 red at the base, the base's own; 9 NEW
+
+Held for the next commit, each to be cured on the same card by id (N-132 point 2 (a), N-137 point 3): `bar4PeopleKinds` (a)
+warm-cold; `bar3PeopleTies` KEEP r2r-town-20 ("Maghan Urgench took Toghan Tayichi'ud in ..."); `bar2People2Trade` r2r-hamlet-41
+("Kadan Kereit and Mönkhzul Borjigin ..."); `styledTitleOnRows` r2r-town-19 ("Bayarmaa Mangghud"); `nameHoldsItsRole` the PDF's
+headline (V dp-city-21); `personRenameReachesSentences` four cases (V dp-city-21 twice, the DM-edited home, the shared page).
+
+## RESUME PLAN (NAME FORMS C 4's, current: a successor on another account starts here alone)
+
+The lane stands at its tip by name. Read COMMON-TWENTIETH, the start file C-4 (and what it takes by pointer), this STATE's C 2 to C 4
+parts, and every chair's entry newer than T-12 naming this lane. Scratch is lost: the worktree and the probe are made as C 2's RESUME
+PLAN says. THE HOLDER FILES: the 12 test files that match a name of today's Steppe-inspired shape (a given name of
+`NAMING_DATA.steppe` with one of its surnames) with C 2's and C 3's eight (`personRenameAiCopyBar`, `personRenameAiCopyServerBar`,
+`personRenameGuard`, `tailCrisisBatch3`, `personRenameHeldForms`, `seatHolderCard`, `bar3People2Rows`, `tailTies2Batch1`): 20.
+1. THE ROW IS WIRED AND PUSHED (this commit).
+2. THE NINE MOVED REDS above, each on the same card by id, each checked first to rest on a Steppe-inspired born name (a red that rests
+   on none is a STOP); and the base's 23 reds' failure texts compared base beside tree (C 3 found moved assertions inside cases red at
+   the base). Signed by the seat and listed. THE RENAME BARS' EXACT COUNT IS HELD for the joined tree.
+3. THE CLOSE: STATE whole, FOR THE ONE WHO MERGES current.
+
+## FOR THE ONE WHO MERGES THE LANES (NAME FORMS C 4)
+
+- FILES OUTSIDE DOCS CHANGED BY THIS SEAT: `src/data/people/nameFormPoolsSteppe.js` (`STEPPE_POOLS`, one import),
+  `src/data/people/nameFormRows.js` (one import, the row `steppe`, its line, the kind `clan`), `src/data/people/nameForms.js` (the
+  row `steppe`; the key `kin` in the type), `src/data/people/nameParts.js` (THE HUNK, above), `src/generators/people/nameMaker.js` (one
+  line in `makeName`; the function `steppeName`); `tests/generators/people/nameRowsSteppe.test.js` (10 cases).
+- THE TWO "of the" DECLARATIONS stand together (above): the second lane's particle with `after: 'father'`, this lane's `kin`.
+- PINS MOVED: none yet (the moved reds are the next commit's).

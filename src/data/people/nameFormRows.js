@@ -21,6 +21,7 @@ import { GERMANIC_POOLS } from './nameFormPoolsGermanic.js';
 import { NORSE_POOLS } from './nameFormPoolsNorse.js';
 import { LATIN_POOLS } from './nameFormPoolsLatin.js';
 import { ARABIC_POOLS } from './nameFormPoolsArabic.js';
+import { STEPPE_POOLS } from './nameFormPoolsSteppe.js';
 
 /** The houses whose face is a SOVEREIGN (NAME FORMS MEASURE 1's standings: the ruler of a Royal seat or a Palace). */
 export const SOVEREIGN_HOUSES = Object.freeze(['Royal seat', 'Palace/government complex']);
@@ -48,7 +49,7 @@ export const VILLAGE_LAND = Object.freeze([...LAND_AND_LOW_CRAFTS, 'the head she
   'the wildfowler', 'the thatcher', 'the peat-reeve', 'the carpenter', 'the smith', 'the maltster', 'the alewife',
   'the fishmonger', 'the boat-headman', 'the camp foreman', 'the headman', 'the village elder', 'the eldest']);
 
-/** @typedef {'alone' | 'roman' | 'tradeOwn' | 'tradeInherited' | 'father' | 'mother' | 'origin' | 'dwelling' | 'nickname' | 'byname' | 'tradeOrigin' | 'house' | 'sovereign' | 'office' | 'family' | 'tribe' | 'kunya' | 'honorific' | 'client'} FormKind */
+/** @typedef {'alone' | 'roman' | 'tradeOwn' | 'tradeInherited' | 'father' | 'mother' | 'origin' | 'dwelling' | 'nickname' | 'byname' | 'tradeOrigin' | 'house' | 'sovereign' | 'office' | 'family' | 'tribe' | 'kunya' | 'honorific' | 'client' | 'clan'} FormKind */
 /** @typedef {{ kind: FormKind, kin: 'second' | 'stem' | 'house' | 'none', later: 'second' | 'house' | 'given' | 'whole', before: boolean, woman?: 'in' }} FormColumns */
 /** @typedef {Record<string, number> & { mix?: string, house?: number, houseTiers?: string[] }} StandingWeights */
 /**
@@ -226,7 +227,47 @@ const ARABIC = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ 
 })));
 
 /**
+ * THE STEPPE-INSPIRED ROW (NAME FORMS C 4): NAME FORMS MEASURE 2's table "standing (Steppe)" as N-20 points 4 and 6 accept it and
+ * N-34 point 3 (b) amends it; its forms are the maker's own branch (`nameMaker.js :: steppeName`). ONE NAME and no family name;
+ * every tag in plain English. T1 `alone`, three in ten of the countryfolk; T2 `clan` ("of the Jalayir"), a woman her birth clan;
+ * `lordClan`, the town's noble power's clan, its poorer clansmen, only where the town holds one; T3 `father` ("son of Bayan",
+ * "daughter of Bayan"); T4 `trait` ("the Wise"); T5 `town` ("of Qaratala"); T7 `house`, the noble's great clan (a quarter of the
+ * high, its younger kin); T8 `sovereign`, "of the Golden Kin". T6, THE OFFICE: every face of an office bears an honorific that
+ * names it, so the father's form prints in its place (N-20 point 6 (e), N-19 point 8 (k)): its weight is the father's.
+ */
+const STEPPE_MIDDLING = Object.freeze({ clan: 30, lordClan: 8, father: 30, trait: 20, town: 20 });
+const STEPPE_COUNTRY = Object.freeze({ clan: 35, lordClan: 10, father: 20, trait: 15 });
+const STEPPE_HIGH = Object.freeze({ house: 25, ...Object.fromEntries(Object.entries(STEPPE_MIDDLING).map(([k, v]) => [k, v * 0.75])) });
+const STEPPE = Object.freeze(/** @type {NameFormRow} */ (/** @type {unknown} */ ({
+  forms: {
+    alone: { kind: 'alone', kin: 'none', later: 'whole', before: false },
+    clan: { kind: 'clan', kin: 'second', later: 'given', before: false },
+    lordClan: { kind: 'clan', kin: 'second', later: 'given', before: false },
+    father: { kind: 'father', kin: 'none', later: 'given', before: false },
+    trait: { kind: 'byname', kin: 'none', later: 'given', before: false },
+    town: { kind: 'origin', kin: 'none', later: 'given', before: false },
+    house: { kind: 'house', kin: 'house', later: 'given', before: false },
+    sovereign: { kind: 'sovereign', kin: 'house', later: 'given', before: false },
+  },
+  standings: {
+    sovereign: { sovereign: 1 },
+    noble: { house: 1 },
+    servant: { ...Object.fromEntries(Object.entries(STEPPE_COUNTRY).map(([k, v]) => [k, (v * 28) / 80])), alone: 12, father: 60 + (20 * 28) / 80 },
+    high: STEPPE_HIGH,
+    bishop: STEPPE_HIGH,
+    middling: STEPPE_MIDDLING,
+    country: STEPPE_COUNTRY,
+  },
+  alone: { thorp: 0.3, hamlet: 0.3, village: 0.3, town: 0.3, city: 0.3, metropolis: 0.3 },
+  womanEnding: 0,
+  marks: [],
+  numbers: { words: [], share: 0 },
+  pools: STEPPE_POOLS,
+  guard: { shorterThan: 0, words: [] },
+})));
+
+/**
  * THE ROWS, BY CULTURE. A culture with no row here is named by today's rule (`npcGenerator.js :: pickFirst`).
  * @type {Readonly<Record<string, NameFormRow>>}
  */
-export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE, latin: LATIN, arabic: ARABIC });
+export const NAME_FORM_ROWS = Object.freeze({ germanic: GERMANIC, norse: NORSE, latin: LATIN, arabic: ARABIC, steppe: STEPPE });

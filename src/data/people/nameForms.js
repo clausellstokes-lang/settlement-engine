@@ -17,6 +17,10 @@
  *     honorific; `kunya`: the name of honour, each of its words with each son's name after it ("Abu Ali"), declared whole the
  *     same way. The reader finds the given name after a declared leading part and nowhere by shape; no leading part is a given
  *     name of any culture's list or pool ("Abu Said", a given name of today's Steppe-inspired list, is never made).
+ *   - `kin`: A PART AFTER THE GIVEN NAME THAT CANNOT BE TOLD BY SHAPE, declared whole the same way (NAME FORMS C 4; the twentieth
+ *     chair's T-12 point 4 (c)): each of its words with each name after it ("of the Jalayir"), read as kin is (a father's reading:
+ *     never a later mention's word, the given name's possessive, N-20 point 6 (c) and (d)). A name whose part after "of the" is
+ *     no declared name reads as before ("Grim of the Fjords").
  * `shared` holds what every culture reads: the veiled card's epithets (`generators/npcDisplayNames.js`), which today
  * already follow a name.
  */
@@ -24,7 +28,8 @@
 /** @typedef {{ words: string, reads: 'father' | 'place' | 'byname' | 'house', plain?: boolean }} NameParticle */
 /**
  * @typedef {{ particles?: ReadonlyArray<NameParticle>, marks?: ReadonlyArray<string>, numbers?: boolean, compoundGiven?: ReadonlyArray<string>,
- *   leading?: ReadonlyArray<string>, kunya?: { words: ReadonlyArray<string>, names: ReadonlyArray<string> } }} NameDeclarations
+ *   leading?: ReadonlyArray<string>, kunya?: { words: ReadonlyArray<string>, names: ReadonlyArray<string> },
+ *   kin?: { words: ReadonlyArray<string>, names: ReadonlyArray<string> } }} NameDeclarations
  */
 
 /** @type {Readonly<Record<string, NameDeclarations>>} */
@@ -87,6 +92,19 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
         'Nabil', 'Naji', 'Nasir', 'Nasr', 'Obaid', 'Othman', 'Qasim', 'Qudama', 'Rafiq', 'Rashid', 'Riyad', 'Saad', 'Sabir',
         'Sadiq', 'Salim', 'Samir', 'Saqr', 'Sharif', 'Sulayman', 'Taha', 'Talib', 'Tamim', 'Tariq', 'Umar', 'Uqba', 'Usama',
         'Wadih', 'Waheed', 'Walid', 'Yahya', 'Yaqub', 'Yusuf', 'Zakariya', 'Zayd', 'Zayn', 'Ziyad', 'Zubayr', 'Zafar']),
+    }),
+  }),
+  steppe: Object.freeze({
+    particles: Object.freeze([
+      Object.freeze({ words: 'son of', reads: 'father', plain: true }),
+      Object.freeze({ words: 'daughter of', reads: 'father', plain: true }),
+      Object.freeze({ words: 'of', reads: 'place', plain: true }),
+      Object.freeze({ words: 'the', reads: 'byname', plain: true }),
+    ]),
+    kin: Object.freeze({
+      words: Object.freeze(['of the']),
+      names: Object.freeze(['Kiyad', 'Jadaran', 'Taichiud', 'Merkit', 'Qonggirad', 'Jalayir', 'Suldus', 'Mangghud', 'Noyakin', 'Besud',
+        'Budaad', 'Arulad', 'Geniges', "Olqunu'ud", 'Qatagin', "Salji'ud", "Ba'arin", 'Yorqin', 'Jirgin', 'Barlas', 'Golden Kin']),
     }),
   }),
 });

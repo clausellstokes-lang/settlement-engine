@@ -12,7 +12,7 @@
  *      after it, and a later mention prints that given name;
  *   4. a Roman number straight after the given name is a ruler's number;
  *   5. a declared particle after that ("von", "mac", "son of", "of", "the") opens the second part and says what it is;
- *      with none, the rest of the name is the second part;
+ *      with none, the rest of the name is the second part; a part declared whole as kin ("of the Jalayir") is read as a father's;
  *   6. THE LATER MENTION'S WORDS (N-19 point 8 (i)): a second part opened by a particle of a father, a place or a byname
  *      gives the given name alone; a house's ("von") gives the house's last word, then the given name; a second part with no
  *      particle gives its last word, then the first word, exactly as today's rule; one name alone gives none (it prints
@@ -44,11 +44,13 @@ function closedSetsOf(table) {
   /** @type {Set<string>} */ const marks = new Set();
   /** @type {Set<string>} */ const compounds = new Set();
   /** @type {Set<string>} */ const leads = new Set();
+  /** @type {Map<string, string>} */ const kin = new Map();
   for (const row of Object.values(table)) {
     for (const p of row.particles || []) if (!particles.has(p.words)) particles.set(p.words, p);
     for (const m of row.marks || []) marks.add(m);
     for (const g of row.compoundGiven || []) compounds.add(g);
     for (const l of [...(row.leading || []), ...(row.kunya?.words || []).flatMap((w) => (row.kunya?.names || []).map((n) => `${w} ${n}`))]) leads.add(l);
+    for (const w of row.kin?.words || []) for (const n of row.kin?.names || []) kin.set(`${w} ${n}`, w);
   }
   const byLength = (/** @type {string} */ a, /** @type {string} */ b) => b.split(' ').length - a.split(' ').length || b.length - a.length;
   return {
@@ -56,6 +58,7 @@ function closedSetsOf(table) {
     marks: [...marks].sort(byLength),
     compounds: [...compounds].sort(byLength),
     leads: [...leads].sort(byLength),
+    kin,
   };
 }
 
@@ -99,7 +102,9 @@ export function readNameParts(name, table) {
   // 4. a ruler's number
   if (rest.length && isRoman(rest[0])) { out.number = rest[0]; rest = rest.slice(1); }
   if (!rest.length) return lead ? { ...out, later: [out.given] } : out; // one name alone: printed whole at every mention, as today's one-word name
-  // 5. a declared particle opens the second part
+  // 5. a part declared whole as kin ("of the Jalayir", NAME FORMS C 4), read as a father's; else a declared particle opens the second part
+  const kin = sets.kin.get(rest.join(' '));
+  if (kin) return { ...out, particle: kin, reads: 'father', second: rest.slice(kin.split(' ').length).join(' '), later: [out.given] };
   const particle = sets.particles.find((p) => { const pw = p.words.split(' '); return rest.length > pw.length && pw.every((w, i) => rest[i] === w); });
   if (particle) {
     out.particle = particle.words;
