@@ -1498,6 +1498,42 @@ FOR THE OWNER, the visible change (while the Realm and custom content are closed
 FOR THE JOINER: `src/components/gallery/galleryUtils.js`; `src/components/gallery/GallerySidebar.jsx`;
 `src/lib/gallery.js`; `tests/lib/gallery.test.js`; `tests/helpers/doorSites/works.js`.
 
+## UNIT R STEP 2, (i) ROWS 14 AND N2, THE TWO CARDS THAT NAME THE PAID TIER: BUILT
+
+THE GUARANTEE: WHILE THE REALM IS CLOSED THE CARD AFTER A FREE ACCOUNT'S THIRD SAVE (row 14) AND THE CARD AFTER A TOWN
+IS FIRST MADE CANON (N2) LEAVE THE CLOSED THING OUT, IN THE RULED WORDS; EVERY OTHER MOMENT IS UNTOUCHED. Opened by the
+one helper: today's words, to the character.
+
+WHERE THE WORDS ARE MADE: `src/copy/en.js`, `moments.third_save.body` and `moments.first_canonize.body`, unchanged. Their
+one reader is `src/lib/pricingMoments.js` (`triggerPricingMoment`, the only `moments.` lookup in `src`, by search),
+read whole; it hands every card its words. THE CURE: there, while the Realm is closed, the one closed clause is cut from
+the copy's own literal (", the neighbour network," and ", the living realm,"), the way DOORS 27 cut X4's clause, so the
+copy keeps one spelling and the door's opening restores it. The import at the file's end. TABLE ROW:
+`tests/helpers/doorSites/works.js`, cure `withheld`. `en.js` is not changed (so not read whole).
+
+THE ARM: `tests/lib/doorsCuresPricingMoments.test.js` (new), five rows: closed, each card handed its headline and the
+ruled body; opened, each card today's; a third moment (`first_save`) equal closed and opened. RED FIRST (CONFIRMED):
+at the arm's commit 4bb122c8a0, before the cure, 2 failed (the closed rows), 3 passed. AT THE TIP: 5 of 5.
+PLANTS (CONFIRMED), `pricingMoments.js` equal by sha256 after each (3c938df8d8dfa2ff): PLANT 40 (the door struck: the
+cut never made) RED 2 of 5; PLANT 41 (the cut made with the Realm opened) RED 2 of 5.
+
+THE RUNS, by name: the arm; `doorSites.walker`; `underDevelopmentDoors`; `negativeAssertionAnchor.walker`;
+`doorMounts.walker`; `presumptionClasses.walker`; `layerBoundaries`; `presumedThings.walker` (alone, after: its two base cases only, 41 of 43); and every
+test naming `pricingMoments`, `third_save`, `first_canonize`, "neighbour network", `PricingMomentCard` or `saveMoments`
+by search (32 files, among them `pricingMoments`, `pricingMomentRouting`, `saveMoments`, `launchLock.pricing`,
+`phantomDoor`, `settlementSlice`). 39 files, 500 of 501: the one red is the base's (`doorSites.walker`, still exactly
+DefenseTab.jsx and DefenseSecurity.jsx). No test line re-aimed.
+
+FOR THE OWNER, old beside new (while the Realm is closed; opened, the old returns). COMMON point 15: each is a promise
+(a price's terms), on the card's own surface:
+
+| where a person meets it | old | new |
+|---|---|---|
+| the card after a free account's third save | "Wanderer caps at 3 saves. Cartographer unlocks unlimited saves, the neighbour network, and full export." | "Wanderer caps at 3 saves. Cartographer unlocks unlimited saves and full export." |
+| the card after a town is first made canon (not reached today, DOORS 26's table) | "Cartographer adds editing after generation, the living realm, and unlimited export. Everything else works the same on the free tier." | "Cartographer adds editing after generation and unlimited export. Everything else works the same on the free tier." |
+
+FOR THE JOINER: `src/lib/pricingMoments.js`; `tests/helpers/doorSites/works.js`.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -1507,3 +1543,5 @@ FOR THE JOINER: `src/components/gallery/galleryUtils.js`; `src/components/galler
 | `tests/helpers/doorSites/works.js` | 17 rows | 18 rows | one row for `src/components/gallery/galleryUtils.js`, the file unit R step 1's cure makes ask the registry |
 | `tests/lib/gallery.test.js` | the deity facet pinned as sent with the doors closed | that one case opens the Realm by the one helper | the ruled closed state (E-51 point 5 (d)) is held by the arm |
 | unit R's bar (a choice of reading) | DOORS 26's seven steps | steps 1 to 3 and (g) built; (d), (h), (e), (f) and the pictures named | COMMON point 16 (b): the cheaper honest reading of N-77 |
+| `tests/helpers/doorSites/works.js` | 18 rows | 19 rows | one row for `src/lib/pricingMoments.js`, the file unit R step 2's cure makes ask the registry |
+| `src/lib/pricingMoments.js` (a choice of place) | the cure where the words are made or in the card | in the copy's one reader, cutting from the copy's literal | the cheaper of two equal cures (COMMON point 16 (b)): `en.js` unchanged |
