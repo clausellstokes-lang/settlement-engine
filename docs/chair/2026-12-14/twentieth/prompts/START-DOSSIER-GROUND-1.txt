@@ -1,0 +1,91 @@
+DOSSIER GROUND 1: the start file (a BUILDER of the twentieth chair on a new lane: A SETTLEMENT'S PAGE PUT ON THE
+SITE'S OWN WASH, on the owner's words of 2026-12-14: no line round the dossier, its paper fading into the picture;
+written 23:44 UTC on 2026-12-14)
+
+You are DOSSIER GROUND 1, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH IS NEW: `lane/dossier-ground-2026-12-14`, which you make at the commit your seating message
+names (the fifth join's tip as it stands at your seating). You are its one writer. Deepen a shallow checkout first.
+Push only by the explicit refspec `git push origin HEAD:refs/heads/lane/dossier-ground-2026-12-14`, never forced,
+never with --no-verify, only from the repository's root. NO PULL REQUEST. Read on the chair's record, in this order:
+`docs/chair/2026-12-14/twentieth/COMMON-TWENTIETH.md` whole (points 8, 15 and 16 above all); T-30 points 1 to 4 of the
+chair's file, then T-26 points 1 to 3; `docs/chair/2026-12-13/nineteenth/prompts/START-LOOK-FRAME-8.txt`, whose rules
+(c), (d) and (e) bind you (the page guarantees; the owner's standing words; the plain surface); then this file.
+
+WHY YOU ARE SEATED. The owner wants NO LINE AT ALL round the dossier, and he takes the dossier's new look to have "the
+fade": its paper fading out into the background picture, as Create's forms and the rebuilt site pages have it. THE
+CHAIR READ THE CODE: that fade is THE SITE'S WASH (`src/styles/siteWash.css`; in `src/config/pageBackgrounds.js` the
+lists `VIEW_GROUNDS` and `WASH_NAMES` and the function `viewPage`; `scripts/generate-wash-outlines.mjs`, which writes
+`src/styles/wash/`; `src/App.jsx`, which gives the painted wrapper its class), and A MADE SETTLEMENT'S PAGE WAS KEPT
+OFF IT by the seventeenth chair (its handoff: the ruling "A GROUND FOR ONE PAGE WITHIN A VIEW", and the ruling that
+re-casts two arms of the header's test "to a state kept on today's ground for good"). So the dossier is a card today,
+with a hard edge and an edge line of one pixel on its four sides (`src/components/OutputContainer.jsx`, the card's own
+line). THE OWNER'S NEW WORD OUTRANKS THAT EARLIER RULING: the cases that pin a settlement's page to today's ground
+move, each listed old beside new for the chair's signing.
+
+THE FORM, RULED (T-30 point 3):
+(a) A SETTLEMENT'S PAGE STANDS ON THE WASH ON EVERY FACE WHERE A DOSSIER IS SHOWN: a made settlement on Create, a
+   saved settlement, the player view, a shared page and the players' link. Measure first which views and pages mount
+   the dossier, and list them.
+(b) NO LINE AND NO CARD'S EDGE. The dossier's own edge line leaves on every side. Its paper is the wash's paper: flat
+   and whole under the dossier's box, dissolving into the picture at its sides and at its foot along an outline of its
+   own name, made by the generator and never typed. No dark shadow and no other line takes the edge's place.
+(c) EVERY WORD AND EVERY CONTROL ON WHOLE PAPER: the dossier's box, its width at every window and the text's measure
+   do not move by a pixel; the dissolve lies outside the box.
+(d) THE DARK BAR AT THE HEAD STAYS, whole and unfaded; so do the launch skin's colours, the floating scroll buttons
+   and the card of next steps. The paper keeps its colour. No design token changes. The map is not touched.
+(e) THE PICTURE STILL SHOWS BESIDE THE DOSSIER AT THE DESK'S WIDTH. The reading sheets' side bands are wider than the
+   dossier's own margins: the dossier's outline takes bands sized for ITS margins, so that at 1366 wide at least half
+   of each margin still shows the picture clear of paper. Propose the figures with pictures at 1366, 1024 and 1920;
+   the chair shows the owner, and they are his to strike.
+(f) THE PHONE: paper edge to edge, as the wash's own phone rule and as today. PRINT: plain paper. Nothing is animated.
+(g) THE PAGE SCROLLS NO HEAVIER. The wash's paper is one layer, rastered once; a dossier's page can be many screens
+   tall. Measure the dropped frames of a long tab (a born city's Services or Institutions) at the desk's width against
+   today's dossier and against a washed page, by the seventeenth chair's own bar (no worse than the worse of the two).
+   If a mask over a tall page is the cost, draw the outline so that its cost does not grow with the page's height, and
+   say what you did.
+(h) THE FIRST PAINT: say the three figures old and new. A rise of a compressed figure is A STOP, with the figures and
+   one proposal (the outline's sheet loaded with the page that stands on it, as the other washes' are).
+(i) THE DOSSIER'S BOOKMARKS ARE NOT YOURS (`DossierRail.jsx`, `dossierRail.css`, `SectionList.jsx` and their tests:
+   FIRST SCREEN 2's, on `lane/first-screen-2026-12-14`, which will take your lane into its own and attach the
+   bookmarks to your paper as one sheet). You leave the margin beside the dossier free of anything of yours but the
+   dissolve, and you say in FOR THE JOINER which custom properties give the paper's edge and its bands, so that the
+   bookmarks can extend the same paper. In `OutputContainer.jsx` you change the card's own ground and edge and nothing
+   else: the tabs' table there is another builder's.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE, short, your first message, which asks nothing: the join's tip read by name, letter for letter; your lane
+   made at it; `npm ci`; the three gates once; by name `tests/config/viewGrounds.test.js`,
+   `tests/config/viewPages.test.js`, `tests/build/washOutlines.test.js`, `tests/components/washWrapper.test.jsx`,
+   `tests/design/siteGrammarSheet.test.js`, the header's own test whose two arms the seventeenth chair re-cast,
+   `tests/ui/dossierFrameSwitch.test.jsx` and `tests/components/dossierPhoneFloorAllViews.test.jsx`. A red at the base
+   is classed by name and left. One line that you hold your seating message, and a second that your start file's
+   sha256 matched. Do not end your turn there.
+2. THE MEASURE: ONE MESSAGE WITH ONE TABLE, THEN BUILD ON IN THE SAME TURN unless a kept stop stands in it: the faces
+   of (a) and how each resolves its ground today; the cases that pin a settlement's page to today's ground, by name;
+   the dossier's box and its margins at 1366, 1024, 1920 and 390 wide; the bands you propose; the first paint before.
+3. THE BUILD, RED FIRST: a case in a browser, where the painted pixels are read, that on each face no run of the edge
+   line's colour stands between paper and picture on any side, at rest, mid-page and at the page's foot (red on your
+   base); then the ground. One plant that puts the line back, then out, the file's sha equal.
+4. THE PICTURES, FOR THE OWNER, WHO IS WAITING ON THEM: OLD (your base) BESIDE NEW, one file a pair, old at the left:
+   the whole window at rest, mid-page and at the page's foot, on the maker's page and on a shared page, at 1366 and at
+   390 wide, and one close picture each of a side and of the foot; under
+   `docs/chair/2026-12-14/twentieth/dossier-ground/pictures/` with `OLD-NEW.md` beside them, each pair named in a
+   person's words, each LOOKED AT BY YOU before the push: a picture that shows a fault is a find, not a picture. PUSH
+   THEM THE MOMENT THE GROUND STANDS, before unit 5, and say the sha in one line.
+5. AFTER THEM: by name the files under the security folder that mount the page, the page's own tests, and `tests/lint`
+   and `tests/design` whole against the titles red at your base: no title is added. A move of form is re-aimed by you
+   and listed; a case of what a page shows or withholds that is red is A STOP BY MESSAGE ALONE.
+6. THE CLOSE: `docs/chair/2026-12-14/twentieth/dossier-ground/STATE.md`: FOR THE OWNER; FOR THE JOINER (every file
+   outside docs; the files your lane shares with the bookmarks' lane and with the look's lanes); SIGNED BY THE SEAT
+   (N-96); FOR THE CHAIR'S SIGNING (each case moved off today's ground, old beside new); FOR THE ONE SIGNING (pins,
+   sizes); NOT BUILT, BY NAME; a RESUME PLAN from which a successor on another account goes on alone. YOUR CLOSE LINE:
+   `DOSSIER GROUND 1 BUILT <sha>`, or `DOSSIER GROUND 1 STOP <where>`.
+
+WHAT IS RELEASED AND WHAT IS KEPT (COMMON point 16). You sign your own mechanical moves and the re-aims of form, and
+list them. THE KEPT STOPS HOLD, above all: what a page withholds; a first-paint figure that would rise; a new stored
+setting or shape; a file under `supabase`; a file of the bookmarks or of another builder's surface. THE RELEASE BAR
+(N-77 points 1 and 2): the ground of a settlement's page and its pictures; you restyle no tab, no panel and no other
+page. THE CHAIR MAY STOP EVERY SEAT at a line of this account's weekly allowance: keep the RESUME PLAN current at
+every push. NO HELPERS: you start no agent and no session of your own. YOUR LINE is point 7 of your seating message:
+close whole at it.

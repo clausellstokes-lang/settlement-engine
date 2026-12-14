@@ -2254,3 +2254,107 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     tenth place after this push. THEN, EACH AS A PLACE FREES: TABS SWITCH C 2 the moment its builder closes (a tab of
     the six goes ahead of any other successor); LOOK SYSTEMS 2; LOOK WORLD A 2; LOOK SUMMARY 2; then the builders T-21
     briefs and has not seated.
+- **T-30 THE OWNER'S NEW WORDS ON THE DOSSIER'S EDGE: NO LINE BETWEEN THE BOOKMARKS AND THE DOSSIER, NO LINE AT ALL
+  ROUND THE DOSSIER, AND "THE FADE" ON THE DOSSIER; "THE DOSSIER'S LOOK" IS ALWAYS THE NEW VERSION; THE CHAIR'S CHECK
+  AND ITS FAULTS; THE DOSSIER'S PAGE GOES ON THE SITE'S OWN WASH, WITH A BUILDER OF ITS OWN; ECONOMICS, THE FOURTH OF
+  THE SIX TABS, IS PUSHED AND ITS SECURITY LINES READ; THREE SUCCESSORS SEATED (written 23:44 UTC on 2026-12-14).**
+  - 1. HIS WORDS, verbatim, in the order received. Each reached the chair in the middle of its work and each was
+    answered first.
+    - (a) "also no line seperating the bookmarks and the dossier, make it feel continuous"
+    - (b) Quoting the chair's own earlier line to him ("Where I may be reading you wrong. I read you as: the bookmarks
+      fade, the dossier keeps its hard edge. If you meant the whole dossier's edges should fade into the picture too,
+      that is a larger change to the frame. Say so and I add it."), he answered: "also yes:" and "i don't want to see
+      a line at all , but i think you already achieved that illusion, check again with the images you have"
+    - (c) When the chair opened a picture of the old look: "the new version!", and then: "whenver i'm referencing hte
+      dossier's look i'm referencing the new version"
+    - (d) When the chair showed him two close pictures of the edge as it is built: "is this applied wit hteh fade?
+      don't you have images of that dossier wit hthe fade?"
+  - 2. THE CHAIR'S CHECK, AND TWO FAULTS OF ITS OWN.
+    - (a) A FAULT: the chair first opened a picture of the old look, and was corrected by (c). STANDING FROM NOW: "THE
+      DOSSIER'S LOOK", IN THE OWNER'S MOUTH, IS ALWAYS THE NEW VERSION.
+    - (b) THE CHECK, on a picture of the new version (a rebuilt tab in the live frame, a visitor's page at the desk's
+      width), read by its painted pixels: THE DOSSIER'S PAPER STILL HAS ITS EDGE LINE, one pixel, the frame's own edge
+      colour, on all four sides. Beside the picture it stands between dark picture and light paper and reads as a soft
+      edge; at the dossier's foot it shows as a thin line. Said to him so, with two close pictures: he is nearly
+      right, not wholly.
+    - (c) THE CHAIR THEN READ THE CODE, on (d). "THE FADE" HE MEANS IS THE SITE'S OWN WASH (`src/styles/siteWash.css`;
+      `VIEW_GROUNDS` in `src/config/pageBackgrounds.js`): flat paper under the content that dissolves into the picture
+      along an outline seeded by the page's name, with no card and no edge. It stands on Create's two forms and on the
+      rebuilt site pages. A MADE SETTLEMENT'S PAGE WAS KEPT OFF IT by the seventeenth chair's rulings (a ground for
+      one page within a view; two arms re-cast "to a state kept on today's ground for good"). SO NO VERSION OF THE
+      DOSSIER HAS THE FADE, AND NO PICTURE OF ONE EXISTS. Said to him so.
+    - (d) A SECOND FAULT: before reading the code the chair had ruled, and told him and the bookmarks' builder, "a
+      soft band" of the chair's own invention at the dossier's sides. It was withdrawn within minutes, by name, to him
+      and to the builder: the dossier takes the site's own wash, which is the fade he knows.
+  - 3. RULED ON HIS WORDS. The owner's new word outranks the earlier ruling that kept a settlement's page on today's
+    ground.
+    - (a) A SETTLEMENT'S PAGE STANDS ON THE SITE'S WASH ON EVERY FACE WHERE A DOSSIER IS SHOWN: a made settlement on
+      Create, a saved settlement, the player view, a shared page and the players' link.
+    - (b) ROUND THE DOSSIER: NO LINE AT ALL, AND NO CARD'S EDGE. The dossier's own edge line leaves on every side; its
+      paper is the wash's paper, flat and whole under the dossier's box, dissolving into the picture at its sides and
+      at its foot along an outline of its own, made by the generator. No dark shadow and no other line takes the
+      edge's place.
+    - (c) EVERY WORD AND CONTROL ON WHOLE PAPER: the dossier's box, its width and the text's measure do not move; the
+      dissolve lies outside the box.
+    - (d) THE DARK BAR AT THE HEAD STAYS, whole and unfaded (his standing word), as do the launch skin's colours, the
+      floating scroll buttons and the card of next steps. The paper keeps its colour; no token changes; the map is not
+      touched.
+    - (e) THE PICTURE STILL SHOWS BESIDE THE DOSSIER AT THE DESK'S WIDTH: the dossier's outline takes bands sized for
+      its own margins (the reading sheets' bands are wider than those margins). The figures are proposed with pictures
+      and are his to strike.
+    - (f) THE PHONE: paper edge to edge as today. PRINT: plain paper. Nothing animated. THE PAGE SCROLLS NO HEAVIER,
+      measured on a long tab by the seventeenth chair's own bar. A rise of a compressed first-paint figure stays a
+      stop.
+    - (g) BETWEEN THE BOOKMARKS AND THE DOSSIER: NO LINE, NO SHADOW, NO GAP: ONE SHEET OF PAPER (this sharpens line
+      (d) of T-26 point 2). The bookmarks' paper is the dossier's own; wherever they stand as the page scrolls under
+      them no line shows between the two; no curve of a corner shows between them; the same on the right side; hidden
+      or absent, nothing of them is left on the dossier's edge. Their free sides dissolve as the dossier's do; the
+      attached side never fades apart from the dossier.
+    - (h) PROVED by painted pixels (on no side a run of the old edge colour between paper and picture, at rest,
+      mid-page and at the foot, at two widths; a plant that puts the line back reddens it) and SHOWN old beside new,
+      with close pictures.
+    - (i) HIS TO STRIKE, told to him: the bands' widths of (e); and that the dark bar stays hard at the head while
+      everything under it dissolves.
+  - 4. WHO BUILDS IT.
+    - (a) DOSSIER GROUND 1, a new builder on a new lane `lane/dossier-ground-2026-12-14` from the join's tip, briefed
+      by `prompts/START-DOSSIER-GROUND-1.txt`: points (a) to (f) and (h), measure first, red first, ITS PICTURES TO
+      THE OWNER THE MOMENT THE GROUND STANDS. It takes the next place that frees, AHEAD OF THE LOOK'S SUCCESSORS: the
+      ground lies under every tab, and the owner is watching it. The cases that pin a settlement's page to today's
+      ground move, each listed old beside new for the chair's signing.
+    - (b) FIRST SCREEN 2 keeps the bookmarks whole and (g). It was told by three messages, the third correcting the
+      second: it invents no band of its own and does not change the card's edge or ground; its step 1 (the function)
+      goes on unchanged; its step 2 (attached and fading) is built on the new ground, the ground's lane taken into its
+      own by a merge the chair orders at a named sha; if the ground is not pushed when it reaches step 2, it builds
+      step 3 (the side) first.
+    - (c) A MEETING FOR THE JOINER, named now: both lanes change the card's own line in `OutputContainer.jsx`.
+  - 5. ECONOMICS. TABS SWITCH C 1 pushed the switch (`8861d9b43e`; its guard's comparing arms out in `643fc17f0b`;
+    four security arms re-aimed by form in `c72e64dce7`) and closed at its line at
+    `2f3f5f48e02ff47094cebd61d42582c6965e89b7`. NOT YET NAMED TO THE JOINER: by its own count about forty-five test
+    files are red beyond the base, form for the most part, and its pictures are not made.
+    - (a) READ BY THE CHAIR IN THE DIFF, EVERY LINE CHANGED UNDER THE SECURITY FOLDER, five files, seven lines. Four
+      are the id form of T-21 point 6 (b) (i), the same line in `campaignPartsReadThePage`, `cardFocusReadsThePage`,
+      `dailyLifeReadsThePage` and `sessionNoticesReadThePage` (the look's Overview lane makes the same change in the
+      same lines). Two, in `campaignPartsReadThePage`, re-aim one head's text to sentence case in a pair that is its
+      own control: the empty store's page does not print it, the trading store's prints it. One, in
+      `houseChosenClausesOnPlayersPage`, re-aims the constant of a control to a head in sentence case under T-25 point
+      2 (b), its four conditions shown by the builder (the control green with the new reading and red with the old; a
+      plant reddening the players' arm, then out, the file's sha equal; the line listed; nothing else moved). ALL
+      SIGNED.
+    - (b) SIGNED: the fourteen comparing arms of `tests/ui/economicsLedgerProves.test.jsx` left with the old tab, in a
+      commit of their own (T-27 point 1 (b)); the arms that read the tab alone stay.
+    - (c) THE CHAIR'S WORD ON TWO PARTS OF THE OLD TAB that stand in `src/components/new/tabs/EconomicsGlance.jsx`
+      (its default part and its campaign tiles), put to the chair by the builder. Measured by the chair at the lane's
+      tip: nothing under `src` imports either; one other part of that file is imported, by three tabs. THE TWO LEAVE
+      WITH THE OLD TAB, in a commit of their own; the file and its third part stay, the code unchanged; a test that
+      mounts either part alone leaves with it, listed for the chair's signing; a test of a thing a person still has on
+      the switched tab is re-aimed to the tab.
+    - (d) THE FIRST PAINT: raw equal, both compressed figures down.
+    - (e) FOUR OF THE SIX TABS ARE BUILT: Services, Institutions and People named to the joiner; Economics waiting on
+      its reds. Power and Resources are in work.
+  - 6. SEATED, AND THE PLACES. TABS SWITCH A 2 at 23:35 UTC (Resources, on `lane/switch-tabs-a-2026-12-14` at
+    `e3b62bf38f9104a59539bcff48845a461a8b88fd`); TABS SWITCH C 2 at 23:36 UTC (Economics' reds and pictures, at
+    `2f3f5f48e02ff47094cebd61d42582c6965e89b7`), the chair's word of point 5 (c) carried in its seating message; LOOK
+    SYSTEMS 2 at 23:36 UTC, at `f1022e9b3113750b8b6b8078b3e3dbdfabf5f796`, LOOK SYSTEMS 1's closing tip (docs alone
+    upon Magic). TEN RUN: TABS SWITCH A 2, B 1, C 2, D 2 and F 1; FIFTH JOIN 11; FIRST SCREEN 2; LOOK CHROME 1, LOOK
+    SYSTEMS 2, and LOOK SUMMARY 1 closing. THE NEXT PLACES, IN THIS ORDER: DOSSIER GROUND 1; LOOK WORLD A 2; LOOK
+    SUMMARY 2; then the builders T-21 briefs and has not seated.
