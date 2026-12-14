@@ -3673,3 +3673,47 @@ packet manifest validates; and, on the merged scratch tree, the arms of every cu
 two allowlists, the cost row and the edge guard, green or red by count. Write it here as FOR THE JOINER, in figures and file
 names only; commit no merge and resolve nothing on the lane; send the measure to the chair in one message that asks its word.
 The migration stays off the owner's checklist until the chair says otherwise; it is applied by the owner's hands alone.
+
+# SERVER-VEIL 32 (seat of the nineteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating b5b3c5d5d3eb23ccfb7d59e7d37958fd28284395, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name; opened 2026-12-14, its first measure at 12:38 UTC)
+Seated on SERVER-VEIL 31's start file (sha256 matched) by a seating message whose one unit is THE LANE'S MEETING WITH THE
+JOINED TREE, MADE ON THE LANE AND CURED IN THE SAME PUSH. The rulings are the chair's, by message (12:48 UTC), each signed there.
+
+## THE MEETING, MADE (written 2026-12-14 13:24 UTC; CONFIRMED)
+The join's tip read by name at 12:38 UTC: `lane/fifth-join-2026-12-13` at a8a9a9eb4e5812d1e02bf61496fc5876c54301c8 (it moved
+later; the newer tip is not chased). Merge base b76253a2a572b09e5895bb26ef30ddd6963697b2. Git's own merge into the lane: 0
+conflicts; the same 5 files changed by both sides as SERVER-VEIL 31 measured. `validate:packets` exit 0 (257, 0 READY).
+TWO FILES OF THE JOIN MET STANDING CURES OF THIS LANE, each a test's assumption; nothing withheld is served. Three cases, each
+RE-AIMED as the chair signed, its assertion reached and unchanged, one line of comment naming the standing guarantee:
+| file | case | word | re-aim |
+| --- | --- | --- | --- |
+| `tests/security/doorFormsWithheld.test.js` | the control | PREMISE, met UNIT 2 | the fixture's line rides a tie the page serves by default |
+| `tests/security/tieTextNamesNoWithheldTitle.test.jsx` | CONTROL | PREMISE, met UNIT 2 | another shown person of the same record whose title prints in a served tie's line; the case's name follows |
+| `tests/security/tieTextNamesNoWithheldTitle.test.jsx` | NOT VACUOUS | PREMISE, met ROW T (the stronger guarantee) | counts the makers' ties that name a withheld title (at least 10, in at least 3 records) and asserts none is served; its name says so. The file's GUARANTEE assertion stands letter for letter |
+The two files by name on the merged tree: 18 of 18. ONE PLANT A CASE, each out again with the source's sha256 equal:
+| plant | red |
+| --- | --- |
+| every tie's line withheld by default | both controls |
+| the whole withholding of a tie with a withheld end off | NOT VACUOUS (and the file's two other guarantee cases) |
+No other file changed beyond the merge and these two test files. THE PROOFS WHOLE ARE NOT RUN: no body of the chain moves.
+
+## PROOF ON THE MERGED TREE (written 2026-12-14 13:24 UTC; CONFIRMED)
+| item | merged tree |
+| --- | --- |
+| every file under `tests/security` by name (233) | 230 green, 1 skipped as at the join, 2 red: the join's own two, 1 case each, `houseDescReadCensus` (its pinned total) and `playerFilesAtRest` (red on purpose, N-115); 2,891 of 2,894 cases green |
+| eslint on `src/domain/display/galleryVeil.js` and the two test files | exit 0; the ceiling of 800 holds |
+| `validate:packets` | exit 0 (257, 0 READY) |
+| the edge guard `tests/architecture/engineCoreLazyEdge.test.js` and the voice guard `tests/lint/appVoice.walker.test.js` | 7 of 7 |
+| the three gates | run by the push's own hook; the push lands only if they pass |
+
+SIGNED BY THE SEAT (N-96): nothing. FOR THE OWNER'S SIGNING: nothing.
+
+## SERVER-VEIL 32: RESUME PLAN (written 2026-12-14 13:24 UTC)
+| label | word |
+| --- | --- |
+| UNIT 2, ROW T, THE PROOFS FOR BOTH CURES | STAND (N-137, N-139) |
+| THE MEETING WITH THE JOINED TREE | MADE on the lane with the join at a8a9a9eb4e58, cured in the same push: three cases re-aimed as the chair signed |
+A successor without this seat's messages: nothing of this lane is left to build. Fetch the record (COMMON point 12) and act only
+on a ruling of the chair that names this lane. If the chair names a newer join tip, the meeting is made again the same way:
+git's own merge into the lane (a conflict is a stop), `validate:packets`, every file under `tests/security` by name (the join's
+own reds equal at the join's tip, all else green), eslint on the veil's page, the edge guard, the voice guard, one push. A
+red by the meeting is measured and sent to the chair by message only; nothing of it goes into a file.
