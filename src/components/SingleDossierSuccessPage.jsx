@@ -258,8 +258,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           fontSize: FS.md, color: BODY, lineHeight: 1.55,
         }}>
           {verification.error || 'This device no longer has the original settlement checkout details.'}
-          {' '}Check your Stripe receipt for the session ID and send it to support
-          so the purchase can be recovered safely.
+          {' '}Check your Stripe receipt for the session ID and send it to support.
         </p>
         <a
           href={supportMailto('Single dossier recovery')}
@@ -296,8 +295,7 @@ export default function SingleDossierSuccessPage({ onSignUp, onGenerateAnother }
           margin: `${SP.sm}px auto ${SP.lg}px`, maxWidth: 420,
           fontSize: FS.md, color: BODY, lineHeight: 1.55,
         }}>
-          {verification.error || 'We hit a temporary snag confirming the payment.'}
-          {' '}Your dossier is safe. This usually clears in a few seconds.
+          {verification.error || 'The payment could not be confirmed yet.'}
         </p>
         <Button variant="primary" size="lg" icon={<RefreshCw size={16} />} onClick={retryVerify}>
           Try again

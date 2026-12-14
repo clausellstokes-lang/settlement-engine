@@ -11,8 +11,8 @@ name. NO HELPERS: no agent is started inside this session.
 | unit | what | state |
 |---|---|---|
 | 1 | the base | DONE 06:50 UTC: deepened; `npm ci` exit 0; ratchet 167 / 167, strict exit 0, lint 0 errors and 40 warnings |
-| 2 | the pricing page's one clause (N-119: the words lose "or deleted"), and the same promise wherever else a person reads it | DONE (this commit) |
-| 3 | the four rows of N-112 point 3 (b) (iii) | NEXT |
+| 2 | the pricing page's one clause (N-119: the words lose "or deleted"), and the same promise wherever else a person reads it | DONE `5dda4f209` |
+| 3 | the four rows of N-112 point 3 (b) (iii) | DONE (this commit) |
 | 4 | the Compendium's operations | NOT BEGUN |
 | 5 | the close | NOT BEGUN |
 
@@ -43,6 +43,32 @@ name. NO HELPERS: no agent is started inside this session.
   clause, so it is re-aimed (SIGNED BY THE SEAT below); after: `legalLinkInk`, `legalTextPin`, `sellingDoors` 29 of 29.
 - Words: red first released (N-96 (c)); the sentence and its pins move in one commit.
 
+## UNIT 3: THE FOUR ROWS OF N-112 POINT 3 (b) (iii) (words; red first released, N-96 (c))
+
+- THE OLD VERB (N-105 point 6 (b): making one is to FORGE): the free card's tagline and first line, in both of the
+  page's wordings (the flag `pricingSimulationCopy` picks one; both print): "Generate any size" to "Forge any size".
+  The comparison's head over every size and the saves: "World generation" to "Settlements" (a label: the thing made,
+  N-105 point 6 (a); chosen over "Forging" as the plainer of two honest readings, N-96 (b)).
+- "FLAT" (one word for one thing, the menu's word): the Surveyor's card "Every task has a flat price." to "Every task
+  has a set price.", the task menu's own "a set price in credits". True of the Surveyor's tasks (one typed price each).
+- THE PAGE AFTER A PAYMENT (`SingleDossierSuccessPage.jsx`), by COMMON point 15 and PLAIN REST 1's ruling (a): the
+  support card keeps its remedy and loses "so the purchase can be recovered safely" (a reassurance); the still
+  confirming card loses "Your dossier is safe. This usually clears in a few seconds." (a reassurance and a forecast;
+  `FOR-THE-OWNER-HOSTED.md` named it) and its default cause "We hit a temporary snag confirming the payment." (the
+  app's "we" and a forecast) becomes "The payment could not be confirmed yet."; Try again stands below it as the
+  remedy. No pin held any of these sentences. NAMED, NOT BUILT (not among the four rows): the support card's heading
+  "We couldn't verify this dossier" (the app's "we", also the tab's title by `stateTitle`); "Checking the paid Stripe
+  session before preparing the PDF."; "Thanks for backing the work."
+- DEAD COPY LEFT (not a row of this unit; PLAIN BUILD 4's RESUME PLAN): `authBlurb.freeBody` "Generate any size ..."
+  prints nowhere.
+- en.js is read in its pricing blocks (the tiers, the variant, the comparison), not whole: the file is the whole app's
+  copy and only those blocks move.
+- TESTS BY NAME after (19 files: the success page's four, the pricing page's seven, `tierFacts.contract`,
+  `entitlementLadder.enforcement`, `copyKeyResolution.walker`, `styleLaw.walker`, `localeParity`, `wordsBuildC.pins`,
+  `pricingP9`, `presumedThings.walker`, `worldGenerationClockSeam.walker`, `voiceMechanics`): 17 green;
+  `presumedThings.walker` 2 red (ARM 2's twelve "mill" lines of a town's content), THE SAME ALONE AT THE BASE
+  `f71b4ea12` (2 of 44, the same twelve); `voiceMechanics` 2 red, the base's (unit 2).
+
 ## SIGNED BY THE SEAT (N-96), PLAIN REST 3
 
 | file | old | new | cause |
@@ -58,22 +84,22 @@ name. NO HELPERS: no agent is started inside this session.
 | `src/copy/pricingPage.js` | band5's first answer: "or deleted" out |
 | `src/components/legal/PrivacyPage.jsx` | "Export or delete them" to "Export them" |
 | `tests/components/sellingDoors.test.jsx`, `tests/copy/pins/legal-privacy.txt`, `tests/design/legalLinkInk.test.jsx` | re-aimed (SIGNED BY THE SEAT) |
+| `src/copy/en.js` | the free card's tagline and first line (both wordings): "Forge any size" |
+| `src/copy/pricingPage.js` (again) | the Surveyor's card "a set price"; the comparison's head "Settlements" |
+| `src/components/SingleDossierSuccessPage.jsx` | the support card's remedy; the still confirming card's sentence |
 
 ## RESUME PLAN (PLAIN REST 3; kept current; for a successor on another account, from this file alone)
 
 1. A full clone; `npm ci`; read COMMON (`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on the record,
    `lane/chair-2026-11-08`), `prompts/START-PLAIN-REST-3.txt` there and the parts of START-PLAIN-REST-2 it names, the
    chair's entries from N-119 on that name this seat or lane, and this file. This lane's tip is the base: the gates'
-   figures above stand for it (COMMON point 16 (d)). Units 1 and 2 are not made again.
-2. UNIT 3: the four rows of N-112 point 3 (b) (iii): the old verb on the free card ("Generate any size from hamlet to
-   metropolis, free", tagline and first line) and in the comparison's head ("World generation"); "flat" on the
-   Surveyor's card beside the task menu's word (the menu's word); two sentences of `SingleDossierSuccessPage.jsx` (the
-   page after a payment, near lines 260 and 299). By N-106 point 4 (d) the one name is "the simulator", a settlement
-   "simulated"; the style law strikes "the simulator" (`the-engine`): word around it, never add an allow-list row.
+   figures above stand for it (COMMON point 16 (d)).
+2. Units 1 to 3 are built; not made again.
 3. UNIT 4: the Compendium's operations (152 descriptions by PLAIN REST 1's count, the label "Generate a settlement",
    ten one-word words). Find where each prints first; an operator's or a developer's is counted, not built; the rule
    of N-106 point 4 (a); one sitting, old beside new, the rule said once with ten examples. The label's line has a row
-   in `tests/lint/presumedThings.widened.register.json`: moving it re-keys that row.
+   in `tests/lint/presumedThings.widened.register.json`: moving it re-keys that row. The style law strikes "the
+   simulator" (`the-engine`): word around it, never add an allow-list row.
 4. Then the close as START-PLAIN-REST-2's unit 8. The seven sentences on what a share shows stay the chair's.
 
 ---

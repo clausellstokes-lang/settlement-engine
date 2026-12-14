@@ -292,3 +292,21 @@ The second successor's rows, in the same form; the rows above are not changed. E
 |---|---|---|
 | the pricing page, Questions, "What happens to my worlds if I cancel?" | ... The rest can be exported or deleted for 3 months and are then removed. ... | ... The rest can be exported for 3 months and are then removed. ... |
 | Privacy, on a paid plan that lapses, the second sentence (for the owner's lawyer; a cure of truth) | Export or delete them during that window, or resubscribe to keep them; ... | Export them during that window, or resubscribe to keep them; ... |
+
+## THE PRICING PAGE: ONE WORD FOR ONE THING (unit 3; N-112 point 3 (b) (iii), N-105 point 6 (b), N-106 point 4 (d))
+
+| where | old | new |
+|---|---|---|
+| the free card, its tagline | Generate any size from hamlet to metropolis, free. See if a campaign takes root. | Forge any size from hamlet to metropolis, free. See if a campaign takes root. |
+| the free card, its first line | Generate any size, from hamlet to metropolis, free | Forge any size, from hamlet to metropolis, free |
+| the free card, its first line (the page's other wording, where it shows) | Generate any size, from hamlet to metropolis | Forge any size, from hamlet to metropolis |
+| the Surveyor's card (the task menu says "a set price") | ... Every task has a flat price. ... | ... Every task has a set price. ... |
+| the comparison, the head over every size and the saves | World generation | Settlements |
+
+## THE PAGE AFTER A PAYMENT (unit 3; COMMON point 15, an error keeps its remedy and loses the rest)
+
+| where | old | new |
+|---|---|---|
+| the dossier could not be verified, after the cause | Check your Stripe receipt for the session ID and send it to support so the purchase can be recovered safely. | Check your Stripe receipt for the session ID and send it to support. |
+| still confirming the purchase, above Try again (when no cause is given) | We hit a temporary snag confirming the payment. Your dossier is safe. This usually clears in a few seconds. | The payment could not be confirmed yet. |
+| still confirming the purchase, after a given cause | {the cause} Your dossier is safe. This usually clears in a few seconds. | {the cause} |

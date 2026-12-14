@@ -582,7 +582,7 @@ export const en = Object.freeze({
         // Size is FREE: a free account generates ANY size up to metropolis
         // (anon visitors cap at town — signing up is what unlocks full size).
         features: [
-          'Generate any size, from hamlet to metropolis',
+          'Forge any size, from hamlet to metropolis',
           '3 saved settlements',
           'Share your settlements to the community Gallery',
           'Keep any dossier’s PDF for $2.99, yours to re-download',
@@ -673,9 +673,9 @@ export const en = Object.freeze({
       pageSubtitle: 'Generate a town in seconds. Then run the region for years.',
       tiers: {
         wanderer: {
-          tagline:  'Generate any size from hamlet to metropolis, free. See if a campaign takes root.',
+          tagline:  'Forge any size from hamlet to metropolis, free. See if a campaign takes root.',
           features: [
-            'Generate any size, from hamlet to metropolis, free',
+            'Forge any size, from hamlet to metropolis, free',
             '3 saved settlements',
             'Share your settlements to the community Gallery',
             'Keep any dossier’s PDF for $2.99, yours to re-download',

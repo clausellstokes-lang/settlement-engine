@@ -35,7 +35,7 @@ export const pricingPage = {
       name: 'Surveyor',
       badge: 'AI',
       lead: 'The AI workshop, with Cartographer. Each task has its own price.',
-      body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a flat price. It proposes and never writes canon.',
+      body: 'An analyst for your world, prose briefs, session interpretation, and construction from intent, for Cartographer accounts. Every task has a set price. It proposes and never writes canon.',
       byok: 'Bring your own key: connect your own Anthropic key and the Surveyor’s tasks run on it, billed to you by Anthropic. Each task still costs its credits.',
       menuLink: 'See the task menu',
     },
@@ -125,7 +125,7 @@ export const pricingPage = {
     engineNote: 'Every tier runs the same simulator.',
     columns: { feature: 'Capability', free: 'Free', cartographer: 'Cartographer' },
     areas: {
-      'world-generation': 'World generation',
+      'world-generation': 'Settlements',
       'simulation':       'Simulator',
       // The group key stays 'maps-exports' (the ladder's area id); only the WORDS move.
       // Its eight settlement-map rows left at §725/§726 and the export bundle is all
