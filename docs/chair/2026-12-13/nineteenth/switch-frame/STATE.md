@@ -101,6 +101,33 @@ GATES (CONFIRMED, by name): `dossierBarLive`, `dossierRailLive`, `sectionListLiv
 line for line); the 132 files and the guard: the base's 26 reds and the 9 above, which the re-aims cure (run again whole at the
 close); the 30 security holders 341 of 342 (the base's one); eslint clean on every changed file; the build exit 0.
 
+## UNIT 3, THE PICTURES (CONFIRMED, 04:58 to 05:11 UTC)
+THE WAY: a scratch harness, never committed, served by each tree's own Vite and the repository's own config: the real
+`SettlementDossierHero` (the maker's page, read mode, a Cartographer owner, every handler) and the real `PublicDossierView` (the
+player view, `shareDm` false; a shared page, `shareDm` true), with the real store and a stand-in of the hosted client that makes the
+build a configured one (a first sitting ran unconfigured and drew "Generate Narrative" on the old visitor's bar, which no served
+page draws: thrown away whole and taken again), over a generated village and city, in the page's width (1200). OLD at d8839e87df
+(the clean worktree), NEW at this lane's tip. 18 pairs, one file a pair, OLD left and NEW right, under `pictures/`, with
+`OLD-NEW.md`; 1440 at scale 1, 390 at scale 2; the first screen; motion reduced; no console error on any of the 36 pages.
+WHAT THIS SEAT SAW, every picture read: the maker's page (both towns, both widths, a draft and a narrated one): the bar with the way
+back and the five steps; the rail at the left with "Actions", "Hide" and the six rungs, the main one's hint, Export's "Available
+at launch"; the narrated page's choice at the bar's right and "Regenerate narrative" in the rail; on the phone the row's one
+"Actions" at the right. The player view and a shared page: the bar with the name and the facts alone; no rail and no row (no list,
+no action); on the desk the sheet's kept left margin, empty. THE RAIL SHUT: THE RIBBON COVERS THE FIRST LETTER OF THE TOWN'S NAME.
+A FIND, NOT A PICTURE (sent to the chair between 05:08 and 05:10 UTC), measured by the text's own boxes under the ribbon's box:
+| Town | Width | Ribbon (left, top) | Column's left | Covered |
+|---|---|---|---|---|
+| village | 1440 | 119, 289 | 137 | "Rathford", 19 by 22 px |
+| city | 1440 | 119, 289 | 137 | "Cnocburn", 19 by 22 px |
+| village | 1200 | -1, 289 | 17 | "Rathford", 19 by 22 px; the ribbon begins 1 px off the screen |
+| village | 1920 | 359, 289 | 377 | "Rathford", 19 by 22 px |
+The ribbon hangs 18 px left of the column, as the sample pages drew it where their column had room; the live Overview's first panel
+sets its title at the column's edge. NOT CURED HERE: the cure is the rail's own sheet, beyond the mount (the release bar); its
+picture `pictures/find-ribbon-covers-the-name.png`.
+A SECOND THING FOR THE OWNER'S EYE, the part as ruled and not a fault of the mount: the list stands on no live tab (no tab of today
+prints four section heads, group labels or runs), so on a visitor's desk page the margin the list keeps (R3) is empty on every tab,
+and on the maker's page the rail holds the actions alone.
+
 ## FOR THE ONE SIGNING (old beside new; each moved by the mount itself, none taken further)
 | File | Old | New | Why |
 |---|---|---|---|
@@ -120,10 +147,9 @@ did not change a byte).
 | (a choice of reading, N-96 (b)) | edit mode's paid verbs: the hero's handlers or the dossier's own `runNarrativeLayer` | the hero's handlers, as the read mode's rungs | one path; the cheaper reading |
 | (a choice of reading, N-96 (b)) | the overlay's dimming of the content | left on the regeneration alone; the overlay box alone takes a first narration | the condition the start file names is the overlay's |
 
-## RESUME PLAN (written at unit 2's push; replaced at each unit)
+## RESUME PLAN (written at unit 3's push; replaced at each unit)
 1. Read COMMON-NINETEENTH.md, the start file, this file, and every entry of the chair's handoff newer than N-112 that names this seat.
-2. UNIT 3, THE PICTURES: a scratch harness (never committed) served by each tree's own Vite: the real hero and the real visitor's
-   view mounted with the real store over a generated village and city, in the page's width (1200); OLD at d8839e87df, NEW at this
-   lane's tip; 1440 and 390; the maker's page (a saved draft, a narrated one), the player view, a shared page; the rail shut by the
-   device's key. One file a pair under `docs/chair/2026-12-13/nineteenth/switch-frame/pictures/`, OLD-NEW.md beside them.
-3. THE CLOSE, as the start file words it.
+2. THE CLOSE, as the start file words it: the 132 files and the guard run whole once more; STATE whole (FOR THE OWNER, FOR THE
+   JOINER, what was not built, THE NEXT SWITCHES); the close line.
+3. If the chair rules the ribbon's cure this seat's: one unit, red first in a browser case (the ribbon's box against the text boxes
+   of the first panel at 1200, 1440, 1920), the cure in `dossierRail.css` alone, a plant.
