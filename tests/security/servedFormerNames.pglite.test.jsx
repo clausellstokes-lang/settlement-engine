@@ -281,7 +281,10 @@ describe('(iii) a record that carries no earlier name is served as before', () =
       const j = JSON.stringify(rec);
       const [a] = await served.q('select public._gallery_hidden_power_names($1::jsonb) as now, veil_before.hidden_power_names($1::jsonb) as was, public._gallery_dm_full_json($1::jsonb) as dm_now, veil_before.dm_full_json($1::jsonb) as dm_was', [j]);
       expect(a.now).toEqual(a.was);
-      expect(a.dm_now).toEqual(a.dm_was);
+      // the old body less the one field the powers' wants cure withholds (217 (19), N-108): `economicState.factionWants`
+      const lessWants = (x) => (x?.economicState && 'factionWants' in x.economicState ? { ...x, economicState: Object.fromEntries(Object.entries(x.economicState).filter(([k]) => k !== 'factionWants')) } : x);
+      expect(a.dm_now?.economicState?.factionWants, 'today\'s answer holds no such field').toBeUndefined();
+      expect(a.dm_now).toEqual(lessWants(a.dm_was));
       for (const copy of recs) {
         const [b] = await served.q('select public._gallery_unseen_powers($1::jsonb, $2::jsonb) as now, veil_before.unseen_powers($1::jsonb, $2::jsonb) as was', [JSON.stringify(copy), j]);
         expect(b.now).toEqual(b.was);
