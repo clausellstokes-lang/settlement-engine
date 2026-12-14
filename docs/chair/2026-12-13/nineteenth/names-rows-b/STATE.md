@@ -271,3 +271,192 @@ held this lane's whole history. The 36 files by name (every `houseName*` test, t
 guard): 1038 of 1043, the 5 reds the base's own, the hits as BUILD 9 measured them (the callers' scan by `rumorWords.js`;
 presumedThings ARM 1 2 hits and ARM 2 12; the edge guard's three edges from the leaf in two cases). The door's guarantee and
 the twins' test green.
+
+## UNIT 2, THE CELTIC-INSPIRED (built 11:58 to 12:20 UTC), `99acc72238`
+
+THE TRAP, CHECKED BEFORE THE COUNT (the first lane's BUILD 9 RESUME PLAN point 3): it STANDS for the Celtic-inspired. The
+measure's `oldFor(house, 'celtic')` (HOUSE NAMES MEASURE 4 at `189d737e49bc`, `hn4-proposals.mjs`) finds no Celtic row for
+Access to parish church, Parish church, the three Parish churches, the Cathedral, the Great cathedral and the Burial
+grounds and charnel house, and falls back to the Germanic-inspired row ("houses of worship", "temple", "great temple",
+"grand temple"), which counts the leaf's own words as stuck. COUNTED INSTEAD by the gate's church words, as the
+Latin-inspired's `LINE_OLD_WORDS` has them; the Cathedral and the Great cathedral, as in the Latin-inspired, carry no old
+word (the bishop's word leaves with that culture's leaving, the cultures' lane's). The Graveyard and the Parish burial
+grounds have Celtic rows of their own (`CELTIC_OLD`).
+
+The ruled table's cells as they stood on my tree, with the measure's in-place words (`hn4-celtic.mjs :: CELTIC_OLD`,
+`LINES-2.tsv`). 45 NEW or RULED cells whose name is not today's label, 78 stuck lines before twins. 36 BUILT; 9 WAIT, with
+the three that waited before (Coaching inn, Vintner, Almshouse):
+
+| house | why it waits |
+|---|---|
+| Access to parish church, Parish churches (10-30) | `LEAF_PINS`: the leaf's test pins their lines as stored in the six, as for the Latin-inspired |
+| Burial grounds and charnel house | `LINES`: the measure gives no in-place word for the charnel house or the ossuary |
+| Gladiatorial school, Colosseum/arena | `LINES`: their gladiators' lines have no in-place word in the measure, as in the Germanic-inspired and the five; with the school its face "the school's master" waits |
+| Graveyard | `WALKER_DRUID` (new): presumedThings ARM 1 refuses the measure's in-place word "the druid" in a twin literal (the thing druid, which the stored name does not answer for) |
+| Dwellings (1-8), (5-25), (15-100) | `FAMILY_TIERS` (new): the door's guarantee's case in the rows test withholds the rung while its born village's own Dwellings (15-100) prints the same "Roundhouses" beside it, so the line stays at rest (N-129 point 4 (c), HELD WITH A FAMILY'S TIERS, named and not built); narrowing that case is a KEPT stop (6), so the three rungs wait together |
+
+- `src/data/houseNamesByCulture.js`: 36 rows gain `celtic` (8 rows new to the table: Inn (multiple), the Cathedral, the
+  Great cathedral, Village headman, the three walls, Barracks).
+- `src/data/houseNameLinesByCulture.js`: a `celtic` key, 112 twins (57 phrases, both cases of the first letter) under their
+  houses' headers. One service name is twinned ("Wayside blessing" prints "Blessing at the well"); it lives on
+  `crisisDependence` (TRAVELLERS), and the crisis mark is read by the stored name (N-129 point 4 (b), the cure in this
+  tree): `crisisMarkStoredName` and `displayEconCrisisMarks` green.
+- `src/data/houseRoleWordsByCulture.js`: 8 role words, each following a built house: the castellan, the consortium
+  speaker, the doge (the free city council; "the first citizen", N-136 point 5 (b)), the impresario, the jeweller, the
+  mayor ("the first of the council", N-39 point 4 (a)), the postmaster ("the relay keeper", N-43 point 9 (c), its house
+  keeps its name), the workhouse master.
+- `tests/domain/display/houseNameCells.data.js`: `NOT_YET_BUILT` loses `celtic` (holds `norse` alone); `WAITING.celtic`
+  gains the nine; two reasons new (`WALKER_DRUID`, `FAMILY_TIERS`); `LINE_OLD_WORDS.celtic` (33); `ROLE_WORDS_SHOWN.celtic`
+  (8). `GROVE_BUILT_IN_SIX` does NOT gain `celtic` (the druid's words are held for it); no batch test pins a
+  Celtic-inspired house that moved.
+
+Red first: the new test data at the previous src data, 8 red in 2 files (the rows test 7: its three culture cases and four
+of the guarantee's; the cells test 1). On the way two walkers refused twins: "with the druid to close it" (ARM 1; the
+Graveyard waits) and "A brief blessing for travelers at the well" (presumptionClasses: "travelers" an outside word; cut to
+a twin of the changed words alone, "on the road. Costs nothing" to "at the well. Costs nothing"). Plants: a twin out
+("Masonry walls pierced by gates") 1 red; a role word out ("the impresario") 1 red; both taken out, sha256 equal
+(`d3e48c20a4198dde`, `3d252824dad79895`); lint-staged changed nothing at the commit. The 36 files with
+`displayEconCrisisMarks` and `bar3ServicesRows`: green but the base's own 6 reds (the 5 of unit 1 with the same hits, and
+`bar3ServicesRows` CURTAILED on `r2r-metropolis-14`, the South-Asian-inspired cemetery of N-138 point 5, which the first
+lane cured after `f8511c1264fc` at `adcf170243`). THE DOOR'S GUARANTEE and the twins' test green. No import changed, so
+the edge guard is not owed beyond its base reds.
+
+THE FIELD, 192 births (the plan rebuilt as B 1's RESUME PLAN point 2), `f69da35576` (a detached worktree outside the
+repository) against the tree of `99acc72238`, one compare both ways, 507,228 lines of the earlier render: THE
+CELTIC-INSPIRED 417 lines in 9 of 12 towns (hamlet-plains 15, village-plains 20, village-coastal 9, town-plains 44,
+town-coastal 40, city-plains 49, city-coastal 40, metropolis-plains 104, metropolis-coastal 96); EVERY OTHER CULTURE 0.
+Every moved line read: a built house's name (cards, the roster, the defence line, the chains, the powers' members), its own
+line through a twin ("Warbands spread through the quarters; no single warriors' hall could secure a city this size."), a
+service ("Blessing at the well"), a face ("the keeper of the hillfort", "the chief harper", "the labour-house master") or a
+sentence naming a built house through the door ("Well-defended: ramparts and gates, held by the warband.", "by day they
+meet by the holy well").
+
+NAMED FOR THE CHAIR, NOT BUILT, one line each: (1) N-39 point 4 (a)'s hosteller ("the innkeeper" prints "the hosteller" for
+the house that prints "Hostel" and no other) cannot be built as ruled: a role word is keyed by the title alone, and "the
+innkeeper" is the face of four houses (Wayside inn, Travelers' inn, Inn (multiple), Inns and taverns (district), the last a
+NOCOUNTER that prints as today). (2) The measure's faces "the head of the kindred" (the headman) and "the warband leader"
+(the garrison commander) are not built: both titles are the owner's overlay of 2026-11-08 (the measure's
+`FACES_ELSEWHERE`), and the Slavic-inspired left the garrison commander as it stands. (3) In a Celtic-inspired town the
+Cathedral's and the Great cathedral's lines keep "bishop" and "cathedral" beside "Great sanctuary", as the Latin-inspired's
+keep them beside "Great temple", until that culture's leaving.
+
+## SIGNED BY THE SEAT (NAMES ROWS B 2, N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/domain/display/houseNameCells.data.js` | the measure's old words for seven church houses (its fallback to the Germanic-inspired row) | the gate's church words, as the Latin-inspired's | the trap the first lane named; the honest count |
+| `tests/domain/display/houseNameCells.data.js` | the Graveyard built with the culture | in `WAITING` (`WALKER_DRUID`) | the cheaper reading: the walker refuses the measure's word, and no other in-place word is ruled |
+| `tests/domain/display/houseNameCells.data.js` | the three Dwellings rungs built with the culture | in `WAITING` (`FAMILY_TIERS`) | the guarantee's case cannot hold a family's tiers (named, not built, N-129 point 4 (c)); narrowing it is a kept stop |
+| `src/data/houseNameLinesByCulture.js` | "congregation records", "its own parish" (Parish churches (2-5), (50-100+)) | "sanctuary records", "its own sacred enclosure" | N-31 point 2 (e)'s Celtic words where the leaf says temple ("sanctuary" in a short phrase, "sacred enclosure" for the house), as the Latin-inspired twinned the same two lines in "temple" |
+| `src/data/houseNameLinesByCulture.js` | the measure's "a new lay; harping" etc. made into whole phrases | the phrases of FOR THE OWNER below | the measure gives in-place words, not lines; each twin changes the old word and what its grammar needs, nothing more |
+| `src/data/houseNameLinesByCulture.js` | "A brief blessing for travelers at the well" | "on the road. Costs nothing" to "at the well. Costs nothing" | presumptionClasses refuses "travelers" in a twin literal; a twin of the changed words alone (BUILD 8's form) |
+
+## FOR THE OWNER (the Celtic-inspired, old beside new, his to strike)
+
+Houses: International trade center to Strangers' market; Wayside inn to Wayside hostel; Travelers' inn to Hostel; Inns to
+Hostels; Shepherd collective to Summer pasture; Docks/port facilities to Docks and wharves; Jeweller to Goldsmith; Wayside
+shrine to Holy well; House of worship to Sacred enclosure; Houses of worship (the larger two rungs) to Sacred enclosures;
+Burial grounds (the Parish burial grounds) to Kin burial grounds; Great temple to Great sanctuary; Grand temple to Grand
+sanctuary; Village headman to Head of kindred; Mayor and council to Council of the kindreds; Guild consortium to Council of
+guilds; City-state government to Free city council; Democratic assembly to Open assembly; Advanced water infrastructure to
+Town wells; Town hall to Assembly green; City hall to Assembly hall; Palace/government complex to Great hall; Workhouse to
+Labour house; Sewage system to Sewers; Town walls to Earthen ramparts; City walls and gates to Ramparts and gates; Massive
+walls and fortifications to Great ramparts; Barracks to Warriors' hall; Garrison to Warband; Multiple garrisons to Warbands;
+Citadel to Hillfort; Free company hall to Mercenary hall; Opera house to Harpers' hall; Brothel (red light district) to
+Brothels; Red light district to Brothel quarter.
+
+Role words: the castellan to the keeper of the hillfort; the consortium speaker to the speaker of the guilds; the doge to
+the first citizen; the impresario to the chief harper; the jeweller to the goldsmith; the mayor to the first of the council;
+the postmaster to the relay keeper; the workhouse master to the labour-house master.
+
+Lines (the phrase as stored to the phrase as printed; each in both cases of its first letter): "international merchant
+representatives" to "foreign merchants' representatives"; "there would be no inn" to "there would be no hostel"; "A single
+inn serving" to "A single hostel serving"; "The village's one inn for" to "The village's one hostel for"; "A lone inn
+catering" to "A lone hostel catering"; "Plain wayside shrine for prayer" to "Plain shrine at the well for prayer"; "A
+roadside prayer marker at the parish edge" to "A prayer marker by the spring at the parish edge"; "A small shrine by the
+road at the edge of the parish" to "A small shrine by the well at the edge of the parish"; "A prayer marker set beside the
+road where the parish ends" to "A prayer marker set beside the spring where the parish ends"; "on the road. Costs nothing"
+to "at the well. Costs nothing"; the service "Wayside blessing" to "Blessing at the well"; "Centralised or distributed
+congregation records" to "Centralised or distributed sanctuary records"; "every quarter keeps its own parish" to "every
+quarter keeps its own sacred enclosure"; "Each congregation keeps its own burial ground" to "Each kindred keeps its own
+burial ground"; "The sexton holds the register" to "The keeper of the graves holds the register"; "A ground for each
+congregation" to "A ground for each kindred"; "The sexton's register of who lies where" to "The register of who lies
+where, kept by the keeper of the graves,"; "Each congregation buries its own, and the sexton keeps the roll" to "Each
+kindred buries its own, and the keeper of the graves keeps the roll"; "Interment in the congregation's ground, with the
+rite that congregation keeps" to "Interment in the kindred's ground, with the rite that kindred keeps"; "The sexton records
+who lies where" to "The keeper of the graves records who lies where"; "Elected or appointed town leadership" to "Chosen or
+appointed town leadership"; "whether elected or named to office" to "whether chosen or named to office"; "A mayor and
+council, come to office" to "A council and the first of the council, come to office"; "a consortium of guild masters" to
+"a council of guild masters" (two lines); "banded into a consortium" to "banded into a council"; "within city-state
+territory" to "within the free city's territory"; "eligible voters debate and vote on major ordinances" to "the free men
+debate and vote on major laws"; "the major ordinances" to "the major laws"; "its eligible voters debating and settling the
+larger ordinances" to "its free men debating and settling the larger laws"; "Multiple aqueducts, cisterns, and distributed
+fountains" to "Multiple wells, cisterns, and distributed troughs"; "Aqueducts, cisterns, and fountains throughout" to
+"Wells, cisterns, and troughs throughout"; "Several aqueducts feed cisterns and fountains" to "Several wells feed cisterns
+and troughs"; "Meeting place and administrative center" to "Meeting place of the assembly"; "Impressive civic building" to
+"Impressive assembly hall"; "palace, ministries, audience halls, administrative bureaux" to "the great hall, its audience
+halls, and the hall's men"; "A palace with its ministries, audience halls, and clerks' bureaux" to "A great hall with its
+audience halls and the hall's men"; "palace, ministries, halls of audience, and offices without number" to "the great hall,
+its halls of audience, and the hall's men"; "Stone fortifications with gates" to "Banks and ditches with gates"; "Gated
+stone defences" to "Gated banks and ditches"; "Masonry walls pierced by gates" to "A rampart pierced by gates"; "Masonry
+walls with towers" to "A rampart over banks and ditches"; "Towered stone walls" to "Banked and ditched ramparts"; "Masonry
+ramparts studded with towers and pierced" to "Earthen ramparts pierced"; "Manned towers and wall walks" to "Manned ramparts
+and wall walks"; "Layered wall systems: an outer wall and an inner wall" to "Layered ramparts: an outer rampart and an inner
+rampart"; "Walls within walls" to "Ramparts within ramparts"; "an outer wall and an inner wall, with gatehouses throughout"
+to "an outer rampart and an inner rampart, with gatehouses throughout"; "or small garrison" to "or a small warband"; "a small
+garrison" to "a small warband"; "a modest garrison" to "a modest warband"; "Garrison forces" to "Warband forces"; "No single
+barracks" to "No single warriors' hall"; "Garrisons spread" to "Warbands spread"; "for one garrison" to "for one warband";
+"Multiple garrison points" to "Multiple warband points"; "Garrison facilities" to "Warband facilities"; "an original
+operatic work" to "a new lay".
+
+Not moved: the Crossroads hostel, the Wine merchant, the Poor house (as before); the Access to a sacred enclosure and the
+middle rung of the Sacred enclosures (the leaf's pins); the Great burial grounds, the School of arms, the Great arena (their
+lines); the Burial mounds (the walker); the Roundhouses (the guarantee's case); the Druid Circle, the Bardic college, the
+Rookery, the Market squares and the Alehouses (ruled as today).
+
+## FOR THE ONE WHO MERGES THE TWO LANES (NAMES ROWS B 2, kept current at every push)
+
+Measured at `99acc72238` against the first lane's tip read at 12:16 UTC, `5376ec651b3a` (NAMES ROWS BUILD 10's
+Norse-inspired, `105a2cb875`): `git merge-tree --write-tree` CONFLICTS, as expected, in the four data files, every hunk of
+one kind: both lanes append a culture's key to the same lines and to the same tables' ends. THE CURE IS A UNION, CELL BY
+CELL, NOTHING DROPPED:
+
+| file | this lane's hunks (the Celtic-inspired) | how to join |
+|---|---|---|
+| `src/data/houseNamesByCulture.js` | `celtic:` appended to 28 existing rows; 8 rows appended at the table's end (Inn (multiple), Cathedral (10,000+ only), Great cathedral, Village headman, Town walls, City walls and gates, Massive walls and fortifications, Barracks) | on a row both lanes touch keep both keys on one line; a row both lanes appended at the end (the walls, Barracks and the like, if the Norse-inspired added them too) is ONE row with both keys, never two rows of one key |
+| `src/data/houseNameLinesByCulture.js` | a `celtic` key at the table's end | keep both keys |
+| `src/data/houseRoleWordsByCulture.js` | a `celtic` key at the table's end | keep both keys |
+| `tests/domain/display/houseNameCells.data.js` | `NOT_YET_BUILT` `['norse']` (A PART BOTH SHARE: the merged list is `[]`); `WAITING.celtic` nine rows and two new reason constants (`WALKER_DRUID`, `FAMILY_TIERS`) beside `LINES`; `LINE_OLD_WORDS.celtic` and `ROLE_WORDS_SHOWN.celtic` at the ends | keep both; the merged `NOT_YET_BUILT` is `[]`; `GROVE_BUILT_IN_SIX` takes the Norse-inspired and NEVER `celtic` |
+
+After the join, by name: the rows test, the cells test, the leaf's test, both walkers, the door's guarantee, the crisis
+mark's. The earlier part of this section (B 1's) still holds for the Germanic- and Slavic-inspired, already in the first
+lane.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING (NAMES ROWS B 2)
+
+The record at `ac6412a944ea` (seating, N-138 last) and `9b404b6abe27` (12:16 UTC: N-139, N-140; N-139 records my seating,
+N-140 point 5 (b) my unit 1 and the trap's count). None rules a unit of this seat's.
+
+## THE CLOSE (NAMES ROWS B 2)
+
+`NAMES ROWS B 2 BUILT` at the push of this STATE: unit 1 (`530eb75ba0`, STATE `f69da35576`) and the Celtic-inspired
+(`99acc72238`). With the Norse-inspired on the first lane, the houses' names of the eleven cultures are built (N-140 point 5
+(c)) but for the rows that wait.
+
+## RESUME PLAN (NAMES ROWS B 2; a successor on any account starts here alone)
+
+Pushed: unit 1, the Celtic-inspired, this STATE. Read the remote against the head before anything. NOTHING OF THIS LANE'S
+ORDER IS LEFT; a successor builds only what a chair's entry orders.
+
+1. From the repository root on this branch: deepen a shallow checkout; `npm ci`. Read COMMON-NINETEENTH, START-NAMES-ROWS-B-1
+   and your own on the record, this STATE whole, the first lane's newest STATE part, and every chair entry newer than N-140
+   that names this seat or lane. Base figures: this close's (N-96 (d)).
+2. THE TOOLS (scratch, outside the repository, about fifteen minutes): as B 1's RESUME PLAN point 2; the plan's terrains are
+   `TERRAIN_WEIGHTS` of `src/generators/steps/resolveConfig.js` (plains, hills, forest, riverside, coastal, mountain,
+   desert); the render writes `{ seed, culture, views }` a row; the compare counts the earlier render's lines absent from the
+   later, as multisets by view, by culture.
+3. A ROW THAT WAITS, should the chair order one built: the Graveyard needs a ruled in-place word for the resident priest that
+   the walker admits; the Dwellings need the guarantee's case to admit a family's tiers (the chair's word, since narrowing it
+   is a kept stop); the Burial grounds and charnel house, the School of arms and the Great arena need ruled in-place words for
+   their lines; the hosteller needs a role word keyed by house, which the seam does not have.
+4. THE MEETING of the two lanes is the first lane's (FOR THE ONE WHO MERGES above).
