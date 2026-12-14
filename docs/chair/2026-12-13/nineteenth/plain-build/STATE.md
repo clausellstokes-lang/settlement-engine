@@ -108,9 +108,9 @@ count (215 against 217).
 
 ONE STOP, SENT: `tests/lint/sourceCitationIntegrity.walker.test.js` ARM 2 reds with FOUR NEW past-EOF citations, all
 in OTHER SEATS' RECORD FILES that cite lines of files this unit shortened:
-`docs/chair/2026-12-08/seventeenth/site-pages/create/STATE.md:783` (ConfigurationPanel.jsx:510, the file now 506
-lines), `.../site-pages/create-advanced/STATE.md:45` (WizardCloseout.jsx:241-252, now 228),
-`.../words-build/STATE-A.md:245` (CharacterPresetCard.jsx:234, now 196; ConfigurationPanel.jsx:523). The walker's
+`docs/chair/2026-12-08/seventeenth/site-pages/create/STATE.md:783` (ConfigurationPanel.jsx at line 510, the file now 506
+lines), `.../site-pages/create-advanced/STATE.md:45` (WizardCloseout.jsx at lines 241 to 252, now 228),
+`.../words-build/STATE-A.md:245` (CharacterPresetCard.jsx at line 234, now 196; ConfigurationPanel.jsx at line 523). The walker's
 cure is to re-address each citation to its symbol; the files are not this seat's (COMMON point 16, kept (7)).
 
 ## SIGNED BY THE SEAT (N-96)
@@ -188,3 +188,36 @@ THE BASE REDS THIS LANE CARRIES, unchanged by it: the step 1 two; `negativeAsser
 `presumedThings.walker` (the Defense tab); `observedShapeReaders.walker` (five); `guidanceRegistry.walker`'s title=
 census (503 at the base); `deepCraftKillList` (two); `phoneChromeFloor.census` (two); `docCounts`'s migration count;
 `mutationCoverageManifest` (the joiner's).
+
+# PLAIN BUILD 2 (the successor on this lane)
+
+Seat: PLAIN BUILD 2, a builder of the nineteenth chair, this lane's one writer from 00:22 UTC on 2026-12-14. Start
+file `docs/chair/2026-12-13/nineteenth/prompts/START-PLAIN-BUILD-2.txt` on the chair's record at `26ae07adf029`
+(sha256 `5de0ebd6...016c7`, matched). It binds the paragraphs of PLAIN BUILD 1's start file it names, and rules what
+PLAIN BUILD 1 left ((p) to (x), N-101 point 2). What stands above is PLAIN BUILD 1's and is not rewritten, but for
+the one rewording named under unit 2 (p).
+
+## STEP 1: THE BASE (00:28 UTC on 2026-12-14)
+
+- The lane read by name at seating: `84757e85e46c8d4b1213d1a82e52a733e64273bb`, equal to the checkout letter for
+  letter. Checkout unshallowed; `npm ci` exit 0.
+- The three push gates: `typecheck:ratchet`, `typecheck:domain:strict`, `lint`: each exit 0.
+- The base is PLAIN BUILD 1's close (COMMON point 16 (d)): its figures and its base reds above are taken as this
+  seat's. Nothing it ran was run again.
+
+## UNIT 2 (p): THE FOUR CITATIONS (signed by the chair, N-101 point 2 (a))
+
+- MEASURED FIRST (00:29 UTC): `sourceCitationIntegrity.walker` ARM 2 red with the four named lines AND the same four
+  addresses quoted in this lane's own STATE (the stop's description, lines 111 to 113).
+- RE-AIMED, exactly the four, each to the thing its sentence names:
+  - `site-pages/create/STATE.md:783`: `ConfigurationPanel.jsx:510` to `:478` (the sheet's "No. Historical mode"
+    option, standing).
+  - `site-pages/create-advanced/STATE.md:45`: `WizardCloseout.jsx:241-252 (GOLD_BG chips)` to `WizardCloseout.jsx
+    (GOLD_BG chips)`: the gold chips no longer stand (the closing list is a field list now), so the file's name with
+    no line.
+  - `words-build/STATE-A.md:245`: `CharacterPresetCard.jsx:234` to `:186` (where `PrioritySliders` is mounted) and
+    `ConfigurationPanel.jsx:523` to `:493` (where the nearby resources' panel is mounted). The other addresses of
+    that row are within their files and are not touched.
+- THIS LANE'S OWN STATE: the stop's four quoted addresses (lines 111 to 113) are reworded "at line N" so the walker
+  does not read a record of the stop as a citation; their meaning is unchanged.
+- After (00:30 UTC): `sourceCitationIntegrity.walker` 18 of 18 green.
