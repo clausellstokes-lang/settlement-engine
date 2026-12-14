@@ -16,25 +16,25 @@ father's given name, not the grandfather's. A woman keeps her father's name for 
 
 | column | the rule | the reason (the age, the work) |
 |---|---|---|
-| forms | `father` (the father's given name, "son of" / "daughter of"); `alone` (one name); `office` (the title before the name, see `TITLES.tsv`); `sovereign` (a THRONE NAME taken at accession, borne instead of the birth name) | the chronicles name men by their given name, with the father's or an office where they must tell two apart; the kings took throne names (the founder of 1270's birth name and his throne name, "Tasfa Iyasus", both in the chronicles) |
+| forms | `father` (the father's given name, "son of" / "daughter of"); `alone` (one name); `office` (the title before the name, see `TITLES.tsv`); `sovereign` the father's form, as the noble (T-8 point 2 (e)); the age's own sovereign form, a THRONE NAME taken at accession, is named for after the release | the chronicles name men by their given name, with the father's or an office where they must tell two apart; the kings took throne names (the founder of 1270's birth name and his throne name, "Tasfa Iyasus", both in the chronicles) |
 | what kin share | `none`: no part is shared by kin by rule (the father's name is the father's, not the family's) | as above |
 | a later mention | the given name whole, both words of a compound (N-138 point 4 (b)) | "Gabra" alone is a word of service and no one's name |
 | a part before the given name | the title alone (an office, "Abba" for a monk is a faith's title and is NOT printed: N-73 point 1 (a)) | |
 | the one name alone | common at every standing; the countryfolk most; a monk always (the cloistered are named by one name in the acts) | the acts name monks by one name and a place |
 | a woman's form | the same forms; her compounds take a woman's word ("daughter of", "handmaid of", "fruit of") or are of one shape for both | "Fere Maryam", "Seble Wengel" (this sitting's own rows) |
-| what marks high birth | NOTHING IN A NAME: the title does (`TITLES.tsv`), and the king's throne name. N-15 point 4 (a) (ii) is read so: the noble-aligned houses bear the high titles; their kin bear the same forms as all | the chronicles name lords by title and name |
+| what marks high birth | NOTHING IN A NAME: the title does (`TITLES.tsv`). N-15 point 4 (a) (ii) is read so: the noble-aligned houses bear the high titles; their kin bear the same forms as all | the chronicles name lords by title and name |
 | marks of a generation | none in this world | none found |
 | numbers | none: the kings are told apart by their throne names; the scholars' numbers are modern | |
 | unfree | not named apart: the cast makes no unfree person (N-138 point 4 (a) (i): the standing `servant` bears one name alone) | |
 
-THE CHAIR'S EYE: the throne name is the age's own sovereign form; it needs an authored, closed list of throne names, which
-this sitting did not research beyond "Tasfa Iyasus", "Gabra Masqal" and "Qwestantinos" (each also an ordinary name). Until
-one is ruled, the sovereign bears the father's form like the noble.
+RULED (T-8 point 2 (e)): THE SOVEREIGN BEARS THE FATHER'S FORM, as the noble. The age's throne names ("Tasfa Iyasus",
+"Gabra Masqal", "Qwestantinos", each also an ordinary name) want an authored, closed list: none is researched before the
+release; it is named for after it. A compound that holds God's name stays (N-20 point 3 (f)).
 
 ## 2. THE NILE KINGDOMS' PEOPLE (7th to 14th century)
 
 THE RULE, IN PLAIN WORDS. A person bears ONE given name: a Christian name of the eastern church in its Greek form
-("Georgios", "Mariam"), an Old Nubian name ("Qalidurut", "Eikkir"), or an Old Nubian form built on a revered name
+("Georgios", "Mariam"), which by T-2 point 7 (d) is NOT ENTERED in that form; an Old Nubian name ("Qalidurut", "Eikkir"), or an Old Nubian form built on a revered name
 ("Iesousyko", "Michaeliko"). Where a second part is needed it is THE FATHER'S NAME, "son of" or "daughter of"
 ("Iesousanya daughter of Marianos", in a Faras wall writing). An office or a rank stands before the name in the
 inscriptions (the eparch, the domestikos); the king is named by his name alone with his title.

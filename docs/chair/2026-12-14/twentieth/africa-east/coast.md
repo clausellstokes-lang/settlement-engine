@@ -15,3 +15,7 @@ serve the culture: its titles in `TITLES.tsv`, its place halves in `PLACES.tsv`,
 ITS CANDIDATE STATUS (N-76 point 1 (e)): what a builder might take up, if the chair rules a coast people: the Arabic
 names of the age with the coast's titles before them, or a coast town that is a town of the Arabic-inspired culture's
 people. That is the chair's to rule; this seat proposes neither.
+
+THE CHAIR'S LEANING (T-8 point 2 (e), read at the second sitting), for the owner to strike: a coast town of the culture
+draws the Arabic-inspired given names under the coast's own titles and place halves, if that needs no new stored thing;
+ruled at the build after a measure. The second sitting adds no coast list.

@@ -39,3 +39,7 @@ powers want. THIS SEAT PROPOSES NOTHING OF THE ENGINE'S CODE.
 THE FOODWAYS, the facts a builder would word (two sentences, as the culture's row holds them): a flatbread of the
 highland grains with stews of pulses and butter, and honey wine at a feast; on the coast, millet or rice with fish and
 coconut. Candidates, the chair's to rule and the owner's to strike; not this seat's to wire.
+
+THE CHAIR'S LEANING (T-8 point 2 (f), read at the second sitting), for the owner to strike: THE EAST LEANS TO BREAD GRAIN
+AS THE LIST STANDS, barley and wheat having stood among its staples, and nothing of the engine changes for it. Maize for
+neither culture. Ruled with the build.

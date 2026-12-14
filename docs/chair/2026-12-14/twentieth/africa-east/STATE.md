@@ -1,3 +1,49 @@
+# AFRICA EAST RESEARCH 2: STATE (the second sitting; OPEN)
+
+A words seat of the twentieth chair, session session_01ACmDYX8pJaCKLLdU5BinHJ; the chair
+session_01ACmDYYYmz4JBoaSY4q4gBe. Seated at 19:36 UTC on 2026-12-14 on `lane/africa-east-research-2026-12-14` at
+`545b2d03431a5d3017aead6c6d0632759ad44312` (read by name, equal). Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-AFRICA-RESEARCH-2.txt` on the record at `18d60d28e4e9`, its sha256
+`42505ac3...49ddf` matched. Writes only under this folder; no file of the product, no test and no table changed. NO
+PULL REQUEST; push only by `git push origin HEAD:refs/heads/lane/africa-east-research-2026-12-14`.
+
+## THE COUNT AGAINST THE FLOOR (T-8 point 2 (a): SEEN counts; FROM KNOWLEDGE only up to the SEEN count of its list)
+
+| list | rows | SEEN | FROM KNOWLEDGE | counted | floor | short of the floor | short of the bar (70) |
+|---|---|---|---|---|---|---|---|
+| highland men | 76 | 17 | 59 | 34 | 53 | 19 | 36 |
+| highland women | 10 | 6 | 4 | 10 | 30 | 20 | 60 |
+| Nile men | 3 | 3 | 0 | 3 | 53 | 50 | 67 |
+| Nile women | 5 | 5 | 0 | 5 | 30 | 25 | 65 |
+
+## DONE THIS SITTING
+
+- STEP 1: the count above at seating sent (19:37 UTC).
+- STEP 2, THE CHAIR'S RULINGS OF ROWS (T-8 point 2 (e) to (g)): "Debre" LEFT the place halves (a faith's word); the
+  sovereign bears the father's form, throne names named for after the release (`NAMING-RULES.md`); the faith's houses
+  take the five's neutral word: 6 re-worded ("Temple", "Access to a temple", "Temples" three times, "Grove Circle"),
+  18 keep the plain name the five print (`HOUSES.tsv`); no profile line names a church or a monastery (`PROFILE.md`,
+  grounds and candidates re-worded); the coast's and the staples' leanings noted (`coast.md`, `STAPLES.md`). The
+  articles of (g) appear in none of this folder's files. (c) and (d) are the West's rows.
+
+## SIGNED BY THE SEAT (N-96), THIS SITTING
+
+- (b) THE FAITH'S HOUSE "Parish church" and its plurals: the five print "Temple" (three of them) or "Prayer hall" (the
+  Arabic-inspired); the seat takes "Temple", the word most of the five print and the Latin-inspired too.
+
+## RESUME PLAN (a successor on another account starts from this file alone)
+
+1. Read COMMON-TWENTIETH.md and START-AFRICA-RESEARCH-2.txt (and by pointer START-AFRICA-RESEARCH-1.txt) on the
+   record whole, CHAIR-HANDOFF-TWENTIETH.md's T-2 point 7, T-3 point 1, T-8 point 2 and every newer entry naming this
+   seat; then this file whole and the names' files.
+2. THE ORDER LEFT (the start file's): 3 the women first (the highland's to 30 counted, then the Nile's); 4 the place
+   halves toward 30 and 30; 5 every row FROM KNOWLEDGE searched once, the men first, then the titles and the houses'
+   counterparts (none shown: the plain word); 6 the men to the floor; one more try for the Nile's own names; 7 the close.
+3. HOW A ROW IS COUNTED: the table above; `count.py`'s rule is in T-8 point 2 (a): SEEN + min(SEEN, FROM KNOWLEDGE).
+4. The works no search reached and the hosts that would open them stand in the first sitting's RESUME PLAN below.
+
+---
+
 # AFRICA EAST RESEARCH 1: STATE (CLOSED at its sitting's end, 16:33 UTC on 2026-12-14)
 
 A words seat of the twentieth chair (T-1 point 3 (f), point 4 (10)), session session_01ACmDYZXd3mj2o2pwoXtT5m, the chair

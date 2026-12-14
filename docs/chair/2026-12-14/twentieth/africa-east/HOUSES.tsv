@@ -5,9 +5,9 @@ Fishing community	Economy	Fishing community	PLAIN STANDS			no counterpart of tha
 Shepherd collective	Economy	Shepherd collective	PLAIN STANDS			no counterpart of that work found in the age
 Woodcutter's camp	Economy	Woodcutter's camp	PLAIN STANDS			no counterpart of that work found in the age
 Access to external mill	Crafts	Access to external mill	PLAIN STANDS			no counterpart of that work found in the age
-Wayside shrine	Religious	Wayside shrine	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Access to parish church	Religious	Access to parish church	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Burial ground	Religious	Burial ground	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
+Wayside shrine	Religious	Wayside shrine	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Access to parish church	Religious	Access to a temple	FAITH: AS THE FIVE OTHERS	the door's table (houseNamesByCulture.js), the word the five non-European cultures print		T-8 point 2 (e): a faith's house takes the five's neutral word; 'Temple' the word three of the five print (the Arabic-inspired 'Prayer hall' the other)
+Burial ground	Religious	Burial ground	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
 Informal elder consensus	Government	Informal elder consensus	PLAIN STANDS			no counterpart of that work found in the age
 Head-of-household consensus	Government	Head-of-household consensus	PLAIN STANDS			no counterpart of that work found in the age
 Lord's reeve	Government	Governor's overseer	COUNTERPART	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	the steward of a granted estate
@@ -83,10 +83,10 @@ Midwife	Crafts	Midwife	PLAIN STANDS			no counterpart of that work found in the a
 Woodcarver	Crafts	Woodcarver	PLAIN STANDS			no counterpart of that work found in the age
 Village scribe	Crafts	Village scribe	PLAIN STANDS			no counterpart of that work found in the age
 Cartographer's workshop	Crafts	Cartographer's workshop	PLAIN STANDS			no counterpart of that work found in the age
-Parish church	Religious	Parish church	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Graveyard	Religious	Graveyard	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Priest (resident)	Religious	Priest (resident)	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Druid Circle	Religious	Druid Circle	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
+Parish church	Religious	Temple	FAITH: AS THE FIVE OTHERS	the door's table (houseNamesByCulture.js), the word the five non-European cultures print		T-8 point 2 (e): a faith's house takes the five's neutral word; 'Temple' the word three of the five print (the Arabic-inspired 'Prayer hall' the other)
+Graveyard	Religious	Graveyard	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Priest (resident)	Religious	Priest (resident)	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Druid Circle	Religious	Grove Circle	FAITH: AS THE FIVE OTHERS	the door's table (houseNamesByCulture.js), the word the five non-European cultures print		T-8 point 2 (e): the word every culture but the plain prints
 Village reeve	Government	Village reeve	PLAIN STANDS			no counterpart of that work found in the age
 Village elder	Government	Village elder	PLAIN STANDS			no counterpart of that work found in the age
 Dwellings (15-100)	Infrastructure	Dwellings (15-100)	PLAIN STANDS			no counterpart of that work found in the age
@@ -145,13 +145,13 @@ Ropemaker	Crafts	Ropemaker	PLAIN STANDS			no counterpart of that work found in t
 Printing house	Crafts	Printing house	PLAIN STANDS			no counterpart of that work found in the age
 Craft guilds (5-15)	Crafts	Craft guilds (5-15)	PLAIN STANDS			no counterpart of that work found in the age
 Alchemist shop	Crafts	Alchemist shop	PLAIN STANDS			no counterpart of that work found in the age
-Parish churches (2-5)	Religious	Parish churches (2-5)	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Parish burial grounds	Religious	Parish burial grounds	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Monastery or friary	Religious	Monastery or friary	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Small hospital	Religious	Small hospital	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Almshouse	Religious	Almshouse	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Foundling home	Religious	Foundling home	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Elder Grove Council	Religious	Elder Grove Council	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
+Parish churches (2-5)	Religious	Temples	FAITH: AS THE FIVE OTHERS	the door's table (houseNamesByCulture.js), the word the five non-European cultures print		T-8 point 2 (e): a faith's house takes the five's neutral word; 'Temple' the word three of the five print (the Arabic-inspired 'Prayer hall' the other)
+Parish burial grounds	Religious	Parish burial grounds	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Monastery or friary	Religious	Monastery or friary	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Small hospital	Religious	Small hospital	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Almshouse	Religious	Almshouse	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Foundling home	Religious	Foundling home	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Elder Grove Council	Religious	Elder Grove Council	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
 Lord's appointee	Government	King's appointee	COUNTERPART	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	as above
 Town council	Government	Council of elders	COUNTERPART	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	the elders' judgement under the appointed governor
 Mayor and council	Government	Mayor and council	PLAIN STANDS			no counterpart of that work found in the age
@@ -207,11 +207,11 @@ Glassmakers	Crafts	Glassmakers	PLAIN STANDS			no counterpart of that work found 
 Cartographer's guild	Crafts	Cartographer's guild	PLAIN STANDS			no counterpart of that work found in the age
 Craft guilds (30-80)	Crafts	Craft guilds (30-80)	PLAIN STANDS			no counterpart of that work found in the age
 Alchemist quarter	Crafts	Alchemist quarter	PLAIN STANDS			no counterpart of that work found in the age
-Parish churches (10-30)	Religious	Parish churches (10-30)	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Burial grounds and charnel house	Religious	Burial grounds and charnel house	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Multiple monasteries	Religious	Multiple monasteries	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Cathedral (10,000+ only)	Religious	Cathedral (10,000+ only)	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Major hospital	Religious	Major hospital	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
+Parish churches (10-30)	Religious	Temples	FAITH: AS THE FIVE OTHERS	the door's table (houseNamesByCulture.js), the word the five non-European cultures print		T-8 point 2 (e): a faith's house takes the five's neutral word; 'Temple' the word three of the five print (the Arabic-inspired 'Prayer hall' the other)
+Burial grounds and charnel house	Religious	Burial grounds and charnel house	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Multiple monasteries	Religious	Multiple monasteries	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Cathedral (10,000+ only)	Religious	Cathedral (10,000+ only)	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Major hospital	Religious	Major hospital	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
 Noble governor	Government	King's governor	COUNTERPART	the royal chronicles; Alvares's account of the court (1520s); Taddesse Tamrat	KNOWN	the appointed governor of a district
 City administration	Government	City administration	PLAIN STANDS			no counterpart of that work found in the age
 Guild consortium	Government	Guild consortium	PLAIN STANDS			no counterpart of that work found in the age
@@ -252,11 +252,11 @@ Merchant guilds (50-100+)	Economy	Merchant guilds (50-100+)	PLAIN STANDS			no co
 Banking district	Economy	Banking district	PLAIN STANDS			no counterpart of that work found in the age
 State granary complex	Economy	State granary complex	PLAIN STANDS			no counterpart of that work found in the age
 Craft guilds (100-150+)	Crafts	Craft guilds (100-150+)	PLAIN STANDS			no counterpart of that work found in the age
-Parish churches (50-100+)	Religious	Parish churches (50-100+)	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Cemetery network	Religious	Cemetery network	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Major monasteries (5-10)	Religious	Major monasteries (5-10)	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Great cathedral	Religious	Great cathedral	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
-Hospital network	Religious	Hospital network	FAITH: THE PLAIN NAME			which neutral set a faith's house prints (the European church words or the five others' neutral word) is the chair's
+Parish churches (50-100+)	Religious	Temples	FAITH: AS THE FIVE OTHERS	the door's table (houseNamesByCulture.js), the word the five non-European cultures print		T-8 point 2 (e): a faith's house takes the five's neutral word; 'Temple' the word three of the five print (the Arabic-inspired 'Prayer hall' the other)
+Cemetery network	Religious	Cemetery network	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Major monasteries (5-10)	Religious	Major monasteries (5-10)	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Great cathedral	Religious	Great cathedral	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
+Hospital network	Religious	Hospital network	FAITH: THE PLAIN NAME			T-8 point 2 (e): the five non-European cultures print the plain name here
 Housing (3500+ households)	Infrastructure	Housing (3500+ households)	PLAIN STANDS			no counterpart of that work found in the age
 Advanced water infrastructure	Infrastructure	Great waterworks	AS THE FIVE OTHERS	the door's table (houseNamesByCulture.js), the word the other non-European cultures print		a neutral word that claims nothing of the age
 Palace/government complex	Infrastructure	Palace	AS THE FIVE OTHERS	the door's table (houseNamesByCulture.js), the word the other non-European cultures print		a neutral word that claims nothing of the age
