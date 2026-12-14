@@ -4080,7 +4080,10 @@ A successor on another account starts here alone. Read this section whole, then 
    other two roads (a copy of a share, a copy from the gallery) write through the ordinary save alone. If (i) does not hold,
    STOP. Then the build as the chair rules: the page stamps the copy's own freshly minted seed after every scrub, in the page's
    batch with THE COPY'S KEY.
-2. THE KIND OF A VEILED POWER: the plan to the chair by message (every reader of that mark on a readers' page and on the hosted
+2. ONE PLAN MESSAGE FOR THREE ROWS TOGETHER (the chair's message of 20:15 UTC, which reached this seat after its close; the
+   record's T-17 points 4 and 5): THE KIND OF A VEILED POWER, THE HOUSE HIDDEN WHOLE, and A PERSON'S NAME IN AN EVENT'S LINE,
+   with the chair's one question on the minted id's shape answered by message. Their particulars are the chair's messages and
+   are in no file. For THE KIND OF A VEILED POWER: the plan to the chair by message (every reader of that mark on a readers' page and on the hosted
    side, what each prints after, the pins that turn, how it stands beside F5-H, the cost to the proofs); nothing built first.
 3. THE CHAIN'S ONE CHANGE (start file row (4)): ONE NEW MIGRATION numbered after the merged tree's last, in T-6 point 4 (a)'s
    order with S5's second named line (T-15 point 4) and the rows the chair adds; THE FOLD'S REACH last. Its last cure is not
