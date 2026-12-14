@@ -191,3 +191,53 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     told to him with this entry: the order of the houses behind a power (JOIN CURES 10) and of the roster (JOIN CURES
     11).
   - 11. THE COUNT: TEN.
+- **T-3 BOTH RESEARCH SEATS CLOSED AND TWO SEATED IN THEIR PLACES; THE FIVE'S TWINS SIGNED; THE SHARE STEP AND THE
+  FROZEN SAVE'S DELETE RULED (written 16:45 UTC on 2026-12-14).**
+  - 1. CLOSED, each with nothing unpushed by its own account.
+    - (a) `AFRICA WEST RESEARCH 1 RESEARCHED 3c89b509c337d2bad942cd9054d6524dacadd93b` (its first close stood at
+      `954e30cc9`; the chair's ruling reached it after and it marked every row by T-2 point 7 (b)). By mark, OF THE
+      AGE, TRADITIONAL, and of a faith in the people's own form: the Hausa men 5, 23 and 12, women 2, 20 and 4; the
+      Yoruba men 5, 36 and none, women none, 20 and none; the Mande men 1, 10 and 5, women 2, 7 and 5, with 20 clans.
+      The famous are listed apart. The place halves stand short of the frame and are all from knowledge. Its files
+      hold the titles, the houses, the staples and the profile's grounds.
+    - (b) `AFRICA EAST RESEARCH 1 RESEARCHED 226099fee5306f957e30f5c9533421a20fef4408`: the highland kingdom 76 men's
+      names and 10 women's; the Nile kingdoms 25 and 9; the coast towns no list of their own. Fifty-nine of the
+      highland men's rows are from knowledge and want a second reader. Its files hold the naming rules, the titles,
+      all 282 houses, the place halves (6 and 8 against 30 and 30), the staples and the profile's grounds.
+    - (c) T-2 point 7 (c) STANDS: a second sitting a culture, in its turn (T-2 point 9). Each close lists the works no
+      search reached; opening a host to the seats is the owner's alone, and he is told.
+  - 2. SEATED. NAME FORMS D 2, `session_01ACmDYZz71GdTU1S1HZ41tQ`, at 16:41 UTC, by pointer at the record's
+    `9e6eaec10921` (its start file's sha256 `200e1ac9c6faca691b26623147271bd08ada432a5770bc63bb43ec8959a12f99`), on
+    `lane/name-forms-d-2026-12-14` at `95a76716332e`. BRIEFED BY THIS ENTRY AND SEATED ONCE IT STANDS: NAMES ROWS B 3
+    (`prompts/START-NAMES-ROWS-B-3.txt`), on the second rows lane at `43076bb4665e`: the five's twins as point 3 signs
+    them, the goal's site, the plain column. THE COUNT IS THEN TEN.
+  - 3. THE FIVE'S TWINS ARE SIGNED (N-43 point 3 (f)). `names-rows-build/TWINS-PROPOSAL.md` on the second rows lane,
+    76 lines over 15 rows, is READ BY THE CHAIR LINE BY LINE: THE TWINS STAND AS PROPOSED BUT FIVE CHANGES BY THE
+    CHAIR. The owner is shown every line old beside new when built.
+    - (a) The markets' line "Permanent markets in more than one {market}": where the culture's word is itself a
+      market, it reads "More than one permanent bazaar" and "More than one permanent covered market".
+    - (b) The wine maker's first line reads "A house of jars and vats for palm wine, from sap tapped near or brought
+      in" and "A house of jars and vats for agave wine, from sap drawn near or brought in": no cellar and no cask.
+    - (c) THE GREAT BURIAL GROUNDS OF THE FOUR CULTURES: NO LINE SPEAKS OF LIFTING OR MOVING THE DEAD, which is one
+      land's custom and against another's. The four stuck phrases read: "Filled ground is closed once the term is up,
+      and new ground is opened beside it."; "new ground is opened as the old plots fill"; "new ground made ready";
+      "new ground made ready for the next".
+    - (d) THE GREAT BALLCOURT'S LINES SPEAK OF THE BALL GAME, in plain English: "ball games", "The ball game", "Ball
+      games", "Scheduled ball games"; and for the line of gladiators or beasts, "Teams of ball players matched before
+      the crowd".
+    - (e) Where a culture's school reads "Wrestler hire", its other lines read "wrestlers" where the proposal reads
+      "fighters".
+    - (f) A line that does not fit its sentence with the signed words is a stop for that line alone.
+  - 4. PLAIN LAST 4.
+    - (a) UNIT 4 BUILT (`49006ddc7`): the card of next steps gains "Share with your players", a label that is its own
+      action, nothing printed beside it, shown only to a signed-in owner whose settlement is an active save. The
+      anchors walker's seven lines are cured with no ceiling raised and no row added. THE SEAT'S READING OVERRULED IN
+      ONE POINT: its press opened the save's page, where the sharing stood one press further behind a button of
+      another name. RULED: THE PRESS LANDS ON THE SAVE'S PAGE WITH THE SHARING PANEL OPEN (N-145 point 6: "it opens
+      the sharing the app already holds"); the seam in `src/components/SettlementDetail.jsx` is granted for that
+      alone, by the router's passing state, nothing stored; a plain visit lands as today; red first.
+    - (b) UNIT 5 MEASURED: NO RULE UNDER `supabase` MUST CHANGE for the Delete on a frozen save: the repository's
+      rules already let an active owner delete any retained save, and the Library's card alone withheld the button.
+      Built as T-1 point 3 (e) ruled in advance. The seat names in its STATE the migration that rule rests on, for the
+      owner's checklist: THE DELETE IS NOT DEPLOYED BEFORE THAT MIGRATION IS APPLIED.
+  - 5. THE COUNT: NINE RUN at 16:42 UTC; TEN when NAMES ROWS B 3 is seated.
