@@ -227,7 +227,6 @@ export const ALLOW = Object.freeze({
   'src/domain/display/institutionDisplayName.js': Object.freeze({ faction: Object.freeze(['Multiple criminal factions']) }),
   'src/copy/en.js': Object.freeze({
     'the-engine': Object.freeze([
-      'surveyorDoor.proposed',
       'guidance.notes.realm.empty.a',
       'guidance.notes.dossier.first.a',
       'guidance.notes.dossier.onward.a',
@@ -236,7 +235,6 @@ export const ALLOW = Object.freeze({
       'aboutLiving.headerEyebrow',
       'aboutLiving.systems.chronicle.coherence',
       'accountFaq.aiOrSim.a',
-      'edit.shell.counterparty.note',
     ]),
   }),
 });

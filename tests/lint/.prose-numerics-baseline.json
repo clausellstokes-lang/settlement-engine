@@ -355,7 +355,7 @@
   },
   {
     "path": "src/components/new/tabs/EconomicsTab.jsx",
-    "line": 666,
+    "line": 664,
     "category": "percentToken",
     "snippet": "`Shadow Economy: ${bmc}% of trade unrecorded`"
   },
@@ -1036,12 +1036,6 @@
     "line": 453,
     "category": "floatInterpolation",
     "snippet": "{b.strength}"
-  },
-  {
-    "path": "src/pdf/sections/HistoryFounding.jsx",
-    "line": 392,
-    "category": "floatInterpolation",
-    "snippet": "{Math.round(min + span * p)}"
   },
   {
     "path": "src/pdf/sections/NPCQuickRef.jsx",

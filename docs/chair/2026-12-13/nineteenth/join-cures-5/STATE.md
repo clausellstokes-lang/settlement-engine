@@ -525,3 +525,223 @@ JOIN CURES 7's rows of this part stand as written.
 5. The scratch files used for measures stood outside the repository and are not part of the lane.
 
 JOIN CURES 8 CLOSED at the tip that carries this line.
+
+# JOIN CURES 9
+
+Seat: JOIN CURES 9, a builder seat of the nineteenth chair (the chair is session_01FbPLbd8Yzbwhf42pzargjB), seated at 09:41
+UTC (N-129 point 1 (c); N-130 point 1 (c)). Session: session_01FbPLbdXRARXYEe3tTuTDPa. Lane: this one, read by name at
+seating at `1eab5248f7d0ffe130787ddfd777a4c1c8f190b5`, equal. Start file: `prompts/START-JOIN-CURES-9.txt` on the record at
+`8d16cbe78093`, sha256 `65dbcb46869bcf7f2f5b2c7a96d8c03889eea51a3a51c66bd8cb92b31e3b0271`, checked at seating; bound by
+pointer to `START-JOIN-CURES-8.txt` and through it to the earlier start files, narrowed by the release bar (N-77 points 1 and
+2) and by COMMON point 16. Read on the record at 09:55 UTC: N-130, nothing newer naming this seat.
+
+## STEP 1, THE BASE (09:42 to 10:02 UTC on 2026-12-14)
+
+The checkout unshallowed whole; `npm ci` exit 0. Unit 1's merge first (below). On the merged tree, by name (09:44 UTC): THE
+EDGE GUARD (`tests/architecture/engineCoreLazyEdge.test.js`) GREEN; `dossierBarLive` red 7, `styleLaw.walker` red 1,
+`proseNumerics` red 4 (the joiner's 3 of the base and merge 33's one row). The base's figures of the gates are JOIN CURES 8's
+(COMMON point 16 (d)); the hook runs them at this seat's push.
+
+THE ONE TABLE OF THE JOIN'S REDS OF MERGE 33 (the tip merged, `efa3ccd37ad7`: merge 33 and the joiner's STATE), each classed
+by the merge that brought it, from the joiner's table (56 files run, 13 red, 28 cases) and this seat's runs on the merged tree:
+
+| test | today | brought by | whose, the end |
+|---|---|---|---|
+| `ui/dossierBarLive` 7 | red 7, then green | merge 33 (PLAIN DOSSIER 2 unit 3, `c9a792ad13`: the part's twin moved to "population", the live row not) | THIS SEAT'S: unit 2 (a), CURED |
+| `lint/styleLaw.walker` 1 | red 1, then green | merge 33 (the copy's two keys re-worded) | THIS SEAT'S: unit 2 (b), CURED |
+| `lint/proseNumerics`, the identity case | red on `EconomicsTab.jsx:666`, then on `HistoryFounding.jsx:392` | merge 33 (both: `c9a792ad13` moved the Economics line; `9c75b55cbf` wrote the founding's years in words) | THIS SEAT'S: unit 2 (c), the Economics row CURED as signed; the founding's row SENT TO THE CHAIR for its word (below) |
+| `lint/proseNumerics` 3 (exact identity, ceilings, the +1 mutant) | red | before merge 29 (JOIN CURES 8's table) | THE BASE'S |
+| `components/institutionsFabricGroup` 1, `ui/peopleRollProves` 5 | red (run here 09:55 UTC: the same) | before merge 33 (red the same at its first parent, by the joiner) | THE BASE'S: not merge 33 |
+| `ui/dossierWordsHold` 1, `design/dossierDeviceCeilings` 1, `phoneChromeFloor.census` 2 | red | before merge 33 | HELD FOR THE ONE SIGNING (stored records and a census) |
+| `copy/voiceMechanics` 2 | red | before merge 29 | THE BASE'S |
+| TOTALITY 2, the anchors walker | red | merge 24 | the house names' rows' builder's (merge 34) |
+| `presumedThings` ARM 1, `personRenameGuardWide` 1 | red at merge 33's first parent; this lane holds their cures (`09a0c34597`; `e7b4de70b2`) | merges 31 and 15 | CURED ON THIS LANE before; the join takes them with merge 36 |
+
+## THE UNITS (each a commit of its own)
+
+| unit | what | state | commit |
+|---|---|---|---|
+| 1 | ONE MERGE: `lane/fifth-join-2026-12-13` at `efa3ccd37ad7007459cbb81c8206b34dd8088e33` (the join after merge 33), named by the chair's note to the seating message (i). No conflict. The two files both sides touched keep both (the widened presumed-things register; `personRenameGuardWide`). The merge does not stage the packet manifest, so no member is owed. The merged tree differs from the join's tip only in this lane's own six files | BUILT | `e5267ecde3` |
+| 2 | THE NINE CASES MERGE 33 BROUGHT, each classed first. (a) `dossierBarLive` 7: one fault on every face, the part prints "population 8,770" where the live row (`DossierHeaderRow.jsx:75`) prints "8,770 pop."; PLAIN DOSSIER 2 unit 3 moved the part as a twin under N-110 point 5 (b) ("the head writes no short form of a word") and left the live row. WORDS DEPARTED BY A RULING: one row in the guard's PENDING list, THE POPULATION'S WORD, mapping that one form of the live row's words on the visitor's faces and the owner's bar; the figure and its order still read. No product line moves. Red 7 at the base, 19 of 19 after; ONE PLANT, the part printing "8,770 souls", reds; taken out, the part's sha256 equal. (b) `styleLaw` 1: the two dead allowances leave (signed in advance); the walker's planted example named `surveyorDoor.proposed` as its allowed key and is re-aimed to `aboutLiving.headerEyebrow`, still allowed, the same shape; 20 of 20. (c) `proseNumerics`: the row at `EconomicsTab.jsx:666` re-keyed to `:664`, where the live scan finds the same literal (signed in advance). The identity case then reds on one row more, `HistoryFounding.jsx:392` (`{Math.round(min + span * p)}`): merge 33's, the literal gone and no live hit there (the years now in words); NOT SIGNED, so not taken: sent to the chair | BUILT; one row for the chair's word | `5b56898931` |
+| 3 | THE JOIN'S UNCLAIMED REDS OF MERGE 33: classed in the one table above. None is unclaimed but unit 2's | EMPTY | |
+
+## SIGNED BY THE CHAIR, JOIN CURES 9
+
+| file | old | new | the chair's word |
+|---|---|---|---|
+| `scripts/lib/style-law-scan.mjs` (ALLOW, `src/copy/en.js`, `the-engine`) | eleven keys, among them `surveyorDoor.proposed` and `edit.shell.counterparty.note` | nine; those two leave | the start file's unit 2 (b), N-129 point 1 (c): a dead allowance leaves, for these two and no other |
+| `tests/lint/.prose-numerics-baseline.json` | `EconomicsTab.jsx` line 666, percentToken, `` `Shadow Economy: ${bmc}% of trade unrecorded` `` | line 664, the same | the start file's unit 2 (c): re-keyed to the same literal, for that one row |
+
+## SIGNED BY THE SEAT (N-96), JOIN CURES 9
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/ui/dossierBarLive.test.jsx` | the PENDING list: the name by the words; the chips as clerk's words | and THE POPULATION'S WORD (N-110 point 5 (b)): the live row's "<figure> pop." read as "population <figure>", that one form | the plain dossier moved the twin by ruling and left the live row (merge 33) |
+| `tests/lint/styleLaw.walker.test.js` | the planted allowed key `surveyorDoor.proposed` | `aboutLiving.headerEyebrow` | the signed removal of that allowance |
+| the choice (COMMON point 16 (b)) | | the pending row and not the live row moved: no sentence a reader sees changes here; the live row's "pop." is named to the chair | which of two cures |
+
+## LISTED FOR THE CHAIR, JOIN CURES 9
+
+| file | old | new | the cause |
+|---|---|---|---|
+| `tests/lint/.prose-numerics-baseline.json` | the row `src/pdf/sections/HistoryFounding.jsx` line 392, floatInterpolation, `{Math.round(min + span * p)}` | the row leaves (no row added) | merge 33 (`9c75b55cbf`): the founding's years printed in words; no live hit; the debt fell |
+
+NAMED TO THE CHAIR, NOT BUILT: the live dossier's head (`src/components/dossier/DossierHeaderRow.jsx:75`) still prints "8,770
+pop.", a short form under N-110 point 5 (b); a sentence a reader sees, not this seat's.
+
+## FOR THE OWNER'S SIGNING, JOIN CURES 9
+
+Nothing: no golden, picture, stored figure, size or census of births moved by this lane; no sentence a person reads changed.
+
+## FOR THE JOINER, JOIN CURES 9
+
+This lane holds the join at `efa3ccd37ad7` (merge 33). What a merge must keep:
+
+| unit | file | what a merge must keep |
+|---|---|---|
+| 2 | `tests/ui/dossierBarLive.test.jsx` | `POPULATION_WORD` in the PENDING list; where the live row comes to print "population", the row is struck |
+| 2 | `scripts/lib/style-law-scan.mjs`; `tests/lint/styleLaw.walker.test.js` | nine keys under `the-engine`; the planted key `aboutLiving.headerEyebrow` |
+| 2 | `tests/lint/.prose-numerics-baseline.json` | the Economics row at line 664 |
+
+JOIN CURES 7's and 8's rows of this part stand as written.
+
+## THE CHAIR'S WORD OF 10:10 UTC, AND THE STOP ON ITS POINT 3 (10:14 UTC)
+
+The chair's message of 10:10 UTC, in its order: point 3 first; then 1 (SIGNED: the `proseNumerics` baseline row
+`src/pdf/sections/HistoryFounding.jsx:392` leaves, 184 to 183, no row added); then 2 (the live head
+`src/components/dossier/DossierHeaderRow.jsx:75` prints "population 8,770" as the part does, the PENDING row of
+`dossierBarLive` struck, pins of the old form re-aimed and listed old beside new); then 4 (a second merge of the join, at
+merge 34, `70ef5a9c20969d01295aa7f899184c132b7a87cc`, after point 3 is pushed; `powerRegisterProves`' new body rows classed).
+
+POINT 3, THE LANDING'S EXACT FORGE (the first screens' reader's find): RULED, the landing's button asks the curated fork's
+intent as its sister on the Guide does; the guarantee: for a visitor with no account the button's output equals the frozen
+artifact, or the button says why not.
+
+- RED FIRST, BUILT AND NOT PUSHED: a case at the end of `tests/ui/homeLanding.test.jsx` mounts `MiniDossierCard` on the real
+  store (the visitor with no account: `auth.user` null, `auth.tier` "anon", localStorage cleared), clicks the button by its
+  name (`landing.brief.forgeExact`), waits for `onNavigate('generate')` (up to 170 s), and asks: no `lastRefusal`; the
+  forged settlement's name, tier and population equal `fixture.town`'s; each NPC hook's person (the lead before ", ") is
+  among `settlement.npcs` with the goal the hook prints. Red at the base: Cnocby, a TOWN of 348, against a village of 82.
+- THE ONE ARGUMENT (`{ intent: GENERATION_INTENT_SAMPLE_FORK, at: ... }` in `LandingArtifacts.jsx :: forgeExact`, the import
+  from `src/lib/generationIntent.js`, a zero-import leaf): STILL RED, Campourbs, a village of 235.
+- THE CAUSE, by a probe of the store (10:13 UTC): a free account without the intent forges Cnocby, a village of 82, as the
+  fixture script does (the fixture is fresh); WITH the intent any account forges Campourbs. The lane drops
+  `_randomizePriorities` for every sample fork (`src/store/settlementGenerateAction.js:535`, the chair's N5b, so a Founding
+  World keeps its stated priorities); the landing fixture was born with `randomSliderMode: true`, its priorities rolled.
+  The Guide's `src/components/howto/ForgeExactDemo.jsx` already passes the intent on the same fixture, so it forges Campourbs
+  for every reader: the same false promise.
+- A STOP SENT AT 10:14 UTC (the start of the cure needs more than the caller's argument; the gate is a kept stop): three
+  cures named, each the chair's or the owner's: (A) the lane rolls a fork's priorities when its replayed mode is random;
+  (B) the landing fixture re-made on the fork's road (new words on the landing, the owner's); (C) a distinct intent for
+  the exact replay. The red case and the argument were taken out of the tree again, the landing file's sha256 equal to its
+  base (`c78b5778cf4c`): an arm is not pushed without its cure.
+
+## POINT 3, RULED AT 10:24 UTC AND BUILT (`24bc5facff`; the option's key in the action's typed options `21f2f4349a`, after the push hook's type ratchet refused the first push)
+
+RULED by the chair (10:24 UTC), a narrow form of (A), neither (B) nor (C): THE EXACT REPLAY ROLLS WHAT ITS BIRTH ROLLED.
+Built: `src/lib/generationIntent.js` declares one option under the sample fork's intent, `FORK_PRIORITIES_ROLLED`, with its
+reader `forkPrioritiesRolled`, which fails closed; `src/store/settlementGenerateAction.js` rolls a sample fork's priorities
+only where its caller says so (an ordinary generation as before), N5b narrowed by name in the head note; the landing's
+button and the Guide's demo pass the intent and the option from `fixture.forge.randomSliderMode`, never a literal. The
+landing's two notes that said the replay meets the daily count with no special case are corrected (a curated fork, exempt
+as the other samples are). The fixture script's note says only "the same store forge action" and stays true: not changed;
+`landingFixture.js` not touched.
+
+PROOF: `tests/ui/homeLanding.test.jsx`, two cases on the real store and the real lane (the landing's button; the Guide's
+demo), each for a visitor with no account and a signed-in reader: name, tier, population and the artifact's people with
+their goals equal the frozen artifact. Red first, both (the landing: Cnocby a town of 348; the Guide: Campourbs, a village
+of 235, whose people are not the artifact's). Green after. ONE PLANT, the option dropped at the lane, reds both (Campourbs);
+taken out, the lane file's sha256 equal. 51 holders by name (every test naming a changed file, the walkers that read lines,
+the edge guard): 44 green, among them the edge guard, `sampleForkPriorities`, `foundingWorlds`, `foundingWorldsForkRefusal`,
+`anonPreGenLocked`, `aboutManifesto`, `landingFixtureForgeRoad`; 7 red, each red the same at the base (`0703b20a29`, a
+scratch worktree): `proseNumerics` 4 (3 the base's, 1 the founding's row, point 1), `observedShapeReaders` 6,
+`sovereigntyLightingContract` 2, the anchors walker (merge 24's houseNames files and `simulationDrawerPresentation` 2
+against a ceiling of 1), `institutionTable` 1 (1,821 service rows against a pinned 1,837), `presumedThings` ARM 1 (three
+literals: "Forge a settlement to see available services." in `ServicesTab.jsx` and `organic/proving/ServicesBill.jsx`, "No
+coherence data available. Forge a settlement first." in `ViabilityTab.jsx`), `landingFixtureFreshness` 2 (the stored
+fixture does not match a fresh derivation byte for byte, at the base as after). `landingFixtureFreshness` WAS RUN (it needs
+no build here). Those not yet classed are point 4's classing, after the second merge.
+
+SIGNED BY THE CHAIR (point 3): the option and the line, no new intent, no new stored setting, no new stored shape.
+
+SIGNED BY THE SEAT (N-96), point 3:
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/ui/aboutManifesto.test.jsx` | the demo is called with `{ intent: GENERATION_INTENT_SAMPLE_FORK }` | `{ intent: GENERATION_INTENT_SAMPLE_FORK, forkPriorities: FORK_PRIORITIES_ROLLED }`, with the fixture's recorded mode asserted true | the ruled call |
+| the choice (COMMON point 16 (b)) | | the option's name `forkPriorities` with the one value `'rolled'`; the two proving cases in `homeLanding.test.jsx` (real store), since `aboutManifesto.test.jsx` mocks the store | the ruling left the name to the seat |
+
+## POINTS 1 AND 2, BUILT (`fb362ac049`; `44f68fbb81`)
+
+POINT 1 (signed by the chair, its message of 10:10 UTC; N-133 point 3): the row `src/pdf/sections/HistoryFounding.jsx:392`
+of `tests/lint/.prose-numerics-baseline.json` leaves, 184 rows to 183, no row added. The identity case green; the file's
+other three reds are the base's.
+
+POINT 2 (the chair's message of 10:10 UTC; N-133 point 3; and N-134 point 2 (f), row 8, given to this seat as "the
+dossier's header"): the live head `src/components/dossier/DossierHeaderRow.jsx` prints "population 8,770"; the PENDING row
+of `dossierBarLive` struck (the file byte for byte as before unit 2; 19 of 19). ROW 8 MEASURED FIRST: the reader's "Aberwick
+Thorp · population 14" is the Overview's identity line (`src/components/new/tabs/OverviewTab.jsx`, the raw size token
+capitalized); the dark bar already printed "Thorpe" through `TIER_LABELS`. The line now prints `TIER_LABELS[r.tier] ||
+r.tier`, as the Summary does, the import at the end of the file so no cited line moves. No pin read the old forms. Holders,
+145 files by name: 125 green (the edge guard among them), 20 red, each red the same at the base by name (the eleven not
+already classed run at the base worktree, 31 cases equal; `dossierPhoneFloorAllViews` 2 equal).
+
+SIGNED BY THE CHAIR (points 1 and 2):
+
+| file | old | new | the chair's word |
+|---|---|---|---|
+| `tests/lint/.prose-numerics-baseline.json` | the row `HistoryFounding.jsx:392`, floatInterpolation, `{Math.round(min + span * p)}` | gone (183 rows) | its message of 10:10 UTC, point 1 |
+| `src/components/dossier/DossierHeaderRow.jsx` | "8,770 pop." | "population 8,770" | its message of 10:10 UTC, point 2 (N-110 point 5 (b)) |
+
+SIGNED BY THE SEAT (N-96), point 2: the choice (COMMON point 16 (b)): row 8's "dossier's header" read as the line the reader
+quoted, the Overview's identity line in `OverviewTab.jsx`, since the dark bar already printed "Thorpe"; named to the chair.
+
+FOR THE OWNER'S SIGNING, JOIN CURES 9 (words a reader sees, old beside new, his to veto):
+
+| where | old | new |
+|---|---|---|
+| the dossier's head, under the name | 8,770 pop. | population 8,770 |
+| the Overview's identity line, a thorp | Thorp | Thorpe |
+
+FOR THE JOINER, points 1 to 3:
+
+| file | what a merge must keep |
+|---|---|
+| `src/lib/generationIntent.js`; `src/store/settlementGenerateAction.js` | `FORK_PRIORITIES_ROLLED`, `forkPrioritiesRolled`; the line that rolls a sample fork's priorities only on that word, and the option in the action's typed options |
+| `src/components/home/LandingArtifacts.jsx`; `src/components/howto/ForgeExactDemo.jsx` | each call passes the intent and the option from `fixture.forge.randomSliderMode` |
+| `tests/ui/homeLanding.test.jsx`; `tests/ui/aboutManifesto.test.jsx` | the two exact forge cases; the demo's call pin with the option |
+| `tests/lint/.prose-numerics-baseline.json` | 183 rows, the Economics row at 664 |
+| `src/components/dossier/DossierHeaderRow.jsx`; `src/components/new/tabs/OverviewTab.jsx`; `tests/ui/dossierBarLive.test.jsx` | "population " before the figure; the size through `TIER_LABELS`; no PENDING row for the population |
+
+## POINT 4: THE SECOND MERGE (`381a7560b0`) AND `powerRegisterProves` CLASSED
+
+THE MERGE: `lane/fifth-join-2026-12-13` at `70ef5a9c20969d01295aa7f899184c132b7a87cc` (the join after merge 34), on the chair's
+word (its message of 10:10 UTC, point 4), after point 3 was pushed. No conflict; the packet manifest not staged, no member
+owed; the merged tree differs from the join's tip only in this lane's own seventeen files. THE EDGE GUARD GREEN on the merged
+tree (11:34 UTC).
+
+`ui/powerRegisterProves` on the merged tree (11:29 to 11:34 UTC): 10 cases red, the same ten red at the base before the
+merge (point 2's holders, named equal at the base worktree); merge 34 adds 512 body rows "every fold open: the houses behind
+card N: live [...], twin [...]" under them, the same at the rows' lane's tip (the joiner). MEASURED, every row parsed: ALL 512
+ARE ORDER ONLY: the live card and the new look's twin list the same houses, in a different order. The live lists them by the
+printed name (488 of 512 rows sorted so); the twin keeps another order (in look-city's card 1, "Surveyors' guild" stands
+after "Caravan masters' exchange", among the C's, where the house's stored name sorts). CLASS: merge 34's, the house names'
+rows lane's own (closed): the door prints a house under another name, and the twin orders by the stored name. LISTED, NOT
+BUILT: the rows sit under cases already red, so no cure greens a case, and this seat stood at its line. THE CHEAPEST HONEST
+CURE, NAMED: the twin (`src/components/organic/proving/PowerRegister.jsx`, its houses behind a card) orders by the printed
+name, as the live card does; behaviour, red first on the rows, one plant.
+
+## RESUME PLAN (JOIN CURES 9; a successor ON ANOTHER ACCOUNT starts here alone)
+
+1. Clone whole, `npm ci`, check out `lane/join-cures-5-2026-12-14` at its remote tip and check `git rev-parse HEAD` against
+   it. Read COMMON-NINETEENTH.md, the successor's own start file on the record and the paragraphs it points to, the
+   chair's entries newer than N-130 naming this seat or lane (the chair's word of 10:10 UTC and its answer to the STOP of
+   10:14 UTC above), then this section.
+2. BUILT: unit 1 (the merge of the join after merge 33, `e5267ecde3`), unit 2 (`5b56898931`), unit 3 (classed; none other
+   unclaimed). Gates at `e5c5f08e28`: 167 / 167, 1,113 / 1,113, lint 0 errors and 40 warnings.
+3. OPEN, IN THE CHAIR'S ORDER: (i) POINT 3: BUILT (`24bc5facff`, `21f2f4349a`), nothing owed. (ii) POINT 1: BUILT (`fb362ac049`). (iii) POINT 2: BUILT (`44f68fbb81`). (iv) POINT 4: the merge BUILT (`381a7560b0`); `powerRegisterProves`' 512 rows CLASSED and LISTED (above), the twin's order named as its cure, not built. (v) The reds point 3's holders showed for classing: `presumedThings` ARM 1, three "Forge a settlement" literals (`ServicesTab.jsx`, `ViabilityTab.jsx`, `organic/proving/ServicesBill.jsx`), and `institutionTable` 1 (1,821 service rows against a pinned 1,837): red the same at the base; NOT YET CLASSED BY MERGE; a successor classes them (run each at merge 33's two parents).
+4. This lane holds the join at `70ef5a9c2096` (merge 34). LEFT RED ON THIS TREE AND NOT THIS LANE'S: the rows of the one
+   table above marked the base's, held, or another lane's.
+5. The scratch files used for measures stood outside the repository and are not part of the lane.
+
+JOIN CURES 9 CLOSED AT ITS LINE at the tip that carries this line.

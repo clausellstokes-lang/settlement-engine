@@ -294,7 +294,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
       <div style={{background:'linear-gradient(to right,#f5ede0,#ede3cc)',border:'1px solid #c8b89a',padding:'12px 16px',...FLUSH}}>
         <div data-testid="overview-identity-row" style={{display:'flex',alignItems:'baseline',gap:10,flexWrap:'wrap',marginBottom:6}}>
           <span style={{...serif,fontSize:FS.xxl,fontWeight:600,color:swatch.inkMag}}>{r.name}</span>
-          <span style={{fontSize:FS.md,color:swatch.inkMag3,textTransform:'capitalize'}}>{r.tier}</span>
+          <span style={{fontSize:FS.md,color:swatch.inkMag3,textTransform:'capitalize'}}>{TIER_LABELS[r.tier] || r.tier}</span>
           {/* THE PHONE FIX (the owner, 2026-11-01, ODQ §934.103): each fact carries its own
               separator inside one unbreakable span, so the row wraps BETWEEN facts and never
               leaves a dangling dot at the end of a line or a fact split across two. */}
@@ -627,3 +627,4 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
 export default React.memo(OverviewTab);
 import { scoresAsShown } from '../../../domain/facts/beastsReadiness.js'; // P9 (RULING G22): the scores as printed (the beasts grade read against the need); at the end of the file, so no cited line moves
 import { tensionDescriptionShown } from '../../../domain/display/tensionDescriptionShown.js'; // R6 (RULING-R, the eleventh chair): the scarcity tension names its good; at the end of the file, so no cited line moves
+import { TIER_LABELS } from '../design'; // N-134 point 2 (f): the size's one word ("Thorpe"), as the Summary prints it; at the end of the file, so no cited line moves

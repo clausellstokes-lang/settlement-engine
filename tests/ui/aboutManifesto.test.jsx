@@ -20,7 +20,7 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup, fireEvent, waitFor } from '@testing-library/react';
 import { fixture as landingFixture } from '../../src/components/home/landingFixture.js';
-import { GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
+import { FORK_PRIORITIES_ROLLED, GENERATION_INTENT_SAMPLE_FORK } from '../../src/lib/generationIntent.js';
 
 import { COMPENDIUM_DATA as CD } from '../../src/domain/compendium/generated/compendiumData.generated.js';
 
@@ -104,7 +104,9 @@ describe('About manifesto — the trust page', () => {
 // handed the identical town rather than a Town clamp or a floor refusal; the lane half of
 // the pin (the fixture's own config reaching the engine) lives in tests/ui/anonPreGenLocked.
 describe('About: the exact-town replay', () => {
-  it('replays the fixture seed as a curated fork', async () => {
+  // …and says, from the fixture's own recorded mode, that its frozen birth rolled its priorities (the chair's
+  // ruling of 2026-12-14); the town it forges is compared whole in tests/ui/homeLanding.test.jsx.
+  it('replays the fixture seed as a curated fork, with its birth\'s recorded mode', async () => {
     const generateSettlement = vi.fn(async () => null);
     Object.assign(storeState, {
       generateSettlement, updateConfig: vi.fn(), setWizardMode: vi.fn(),
@@ -114,6 +116,7 @@ describe('About: the exact-town replay', () => {
     const { getByRole } = render(<AboutPage />);
     fireEvent.click(getByRole('button', { name: 'Forge this exact settlement' }));
     await waitFor(() => expect(generateSettlement).toHaveBeenCalledTimes(1));
-    expect(generateSettlement).toHaveBeenCalledWith(landingFixture.seed, { intent: GENERATION_INTENT_SAMPLE_FORK });
+    expect(landingFixture.forge.randomSliderMode, 'the frozen birth rolled its priorities').toBe(true);
+    expect(generateSettlement).toHaveBeenCalledWith(landingFixture.seed, { intent: GENERATION_INTENT_SAMPLE_FORK, forkPriorities: FORK_PRIORITIES_ROLLED });
   });
 });
