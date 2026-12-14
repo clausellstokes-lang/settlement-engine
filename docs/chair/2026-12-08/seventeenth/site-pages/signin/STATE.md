@@ -3027,6 +3027,11 @@ own three-way merge of the two sides: the commit hook changed nothing of the joi
   both sides' grounds (the lane's three mail pages on the sign-in wash; the join's four pages and Create's two forms).
 - `tests/design/siteGrammarSheet.test.js`: both sides' describes, the lane's sign-in sheet first, then the join's Hall,
   legal and Create sheets.
+- NAMED, NOT BUILT (the chair's word of 00:52 UTC on 2026-12-14, point 3): the joined Guide grows by about 300 px
+  within half a second of its first paint, with no press. It is the joined tree's, not the sign-in's; no first screen is
+  broken by it. Not this lane's to cure.
+- THE REDS THAT ARE THE JOINED TREE'S OWN, the census row held for the one signing, and the lane's own entries in two
+  of them: under "AFTER THE MERGE" below.
 
 ### AFTER THE MERGE: WHAT WAS RUN, AND THE REDS BY NAME
 
@@ -3049,6 +3054,11 @@ no press, and the arm reads its start point while it grows. THE CHEAPEST MOVE OF
 once the page's height stands still) was tried uncommitted: all of G14 and SIGNIN 18 units 1 and 2 green twice over;
 then taken out, the spec's sha256 equal to the re-aimed file. IT WAITS FOR THE CHAIR'S WORD (a test of the sign-in, of a
 kind point 16 (a) does not release).
+THE CHAIR'S WORD, 00:52 UTC on 2026-12-14: GO, THE MOVE SIGNED BY THE CHAIR, within two bounds: the wait for the height
+to stand still is bounded (10 s) and when it runs out the case fails with "the page never stood still", never passing by
+giving up; nothing else of the arm moves (no other case, no tolerance, no retry). Built: `pressGuideRoad` in
+`e2e/signin-one-container.spec.js`, the poll and one more scroll into view before the start point is read; the
+assertion stays under 2 px.
 
 ### SIGNED BY THE SEAT (N-96)
 
@@ -3063,8 +3073,20 @@ kind point 16 (a) does not release).
   links do. Every ordinary link lands as before. No word changed.
 - Unit 2: nothing a person sees changes by the merge itself: both sides' work stands in the four files.
 
-### RESUME PLAN (SIGNIN 19, at the unit 2 merge)
+### AT THE CLOSE (00:57 UTC on 2026-12-14)
 
-Unit 1 is built and pushed (arm `08ac24154`, cure `f9435fd18`). Unit 2's merge is committed (`752610bd8`) with the
-re-aim. OPEN: the chair's word on the G14 arm's start point (above). On the word: the one change in `pressGuideRoad`,
-the lane's browser arms whole (109 expected), push, close. Without it: the two G14 reds stand on the lane, named here.
+THE LANE'S BROWSER ARMS on the merged tree, with the re-aim and the chair's signed move: **109 passed** (SIGNIN 18's 107
+and unit 1's 2). The three push gates green at every push. FOR THE OWNER'S SIGNING: nothing of this seat's; the census's
+`/about/guide` row is held for the join's one signing (above). SIGNED BY THE SEAT: the one re-aim above. SIGNED BY THE
+CHAIR: the G14 arm's start point (above).
+
+### RESUME PLAN (after SIGNIN 19)
+
+Units 1 and 2 are built and pushed. The lane now holds the fifth join's tip `d3cb5a140760` and meets the join clean in
+the four files; the chair names the lane's tip to the joiner as merge 11. The lane's own entries in two of the joined
+tree's ratchet reds (`tests/ui/authModalAskedForm.test.jsx`'s three bare negatives; the sign-in and mail rows of the
+phone floor census) are red at the lane's base too, named, not built. A successor reads COMMON, its start file and this
+section, and runs the lane's two browser specs (109) through a scratch config on :5174 with the container's browser.
+
+SIGNIN 19 BUILT: unit 1 (arm `08ac24154`, cure `f9435fd18`), unit 2 (the merge `752610bd8`, the re-aim `576c1c324`, the
+chair's move on the G14 arm in the close's commit). The close's commit is the one that carries this line.

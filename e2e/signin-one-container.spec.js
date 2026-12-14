@@ -584,6 +584,14 @@ async function pressGuideRoad(page) {
   await page.goto(GUIDE);
   const road = page.locator('main').getByRole('button', { name: 'Create a free account', exact: true });
   await road.scrollIntoViewIfNeeded();
+  // The start point is read once the page's height stands still (the Guide grows after its first paint; the chair's
+  // word of 00:52 UTC on 2026-12-14). Bounded: if it never stands still the case fails, it never passes by giving up.
+  await expect.poll(async () => {
+    const h = await page.evaluate(() => document.documentElement.scrollHeight);
+    await page.waitForTimeout(250);
+    return h === await page.evaluate(() => document.documentElement.scrollHeight);
+  }, { timeout: 10000, message: 'the page never stood still' }).toBe(true);
+  await road.scrollIntoViewIfNeeded();
   const y = await page.evaluate(() => window.scrollY);
   await road.click();
   return { road, y };
