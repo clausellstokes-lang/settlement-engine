@@ -513,3 +513,4 @@ function composePlan(s, options) {
 }
 import { officeAsHeld } from '../../data/officeHolderForms.js'; // CULTURE-TRUE 127 (127-33): the one print door of a person's office; at the end of the file, so no cited line moves
 export { rootsLineOf } from './roots.js'; // PEOPLE VOICES 1 (N-96 point 2): the card's roots line rides the quote's own lazy import; at the end of the file, so no cited line moves
+export { bondLineOf } from './bonds.js'; // PEOPLE VOICES 2 (N-108 point 1 (b)): the card's bond line rides the same lazy import

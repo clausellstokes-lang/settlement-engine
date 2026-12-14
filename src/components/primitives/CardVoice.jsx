@@ -97,6 +97,8 @@ export default function CardVoice({ settlement: own = null, kind, id, dm = true,
  * from the one fact the voices read (`domain/voices/roots.js :: rootsLineOf`), so the line and a quote never tell two
  * stories. ON THE OWNER'S PAGE ALONE, by the same audience as the quote: a reader's page prints nothing (ruling 12; N-96
  * point 2 (e)), and the line rides the quote's own lazy import, so the first paint carries nothing more.
+ * THE BOND BESIDE IT (N-108 point 1 (b); PEOPLE VOICES 2): one short line more, under the roots line, from the bonds' one
+ * door (`domain/voices/bonds.js :: bondLineOf`), on the same terms: the owner's page alone; none for one who holds no bond.
  * @param {{ settlement?: any, npc: Record<string, unknown> | null | undefined, inset?: number | string }} props
  */
 export function CardRoots({ settlement: own = null, npc, inset = 0 }) {
@@ -107,10 +109,13 @@ export function CardRoots({ settlement: own = null, npc, inset = 0 }) {
   const mobile = useIsMobile();
   if (!owner || !mod) return null;
   const line = mod.rootsLineOf(settlement, npc);
-  if (!line) return null;
+  const bond = mod.bondLineOf(settlement, npc);
+  if (!line && !bond) return null;
+  const style = { marginTop: 4, paddingLeft: inset, fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3, lineHeight: 1.4 };
   return (
-    <div data-testid="card-roots" style={{ marginTop: 4, paddingLeft: inset, fontSize: proseFontSize(FS.xs, mobile), color: swatch.inkMag3, lineHeight: 1.4 }}>
-      {line}
-    </div>
+    <>
+      {line && <div data-testid="card-roots" style={style}>{line}</div>}
+      {bond && <div data-testid="card-bond" style={line ? { ...style, marginTop: 0 } : style}>{bond}</div>}
+    </>
   );
 }

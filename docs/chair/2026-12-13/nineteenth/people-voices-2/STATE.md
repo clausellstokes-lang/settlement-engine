@@ -179,6 +179,47 @@ they red. NAMED FOR THE OWNER, NOT WRITTEN: the tuning register's row for the ne
 
 57 of the 254 person quotes (22 per cent; 6 per cent of all 928), drawn from 27 of the 45 pools.
 
+## UNIT 4: THE BONDS AND THE CARD'S LINE (03:41 UTC)
+
+- `src/domain/voices/bonds.js`, THE BONDS' ONE DOOR. ITS FACE, for RUMORS 1 and every reader: `bondsOf(settlement)` ->
+  Map of person id -> `{ present, past }`, only those who hold a bond; each `{ kind, other }`, present kinds `wed`,
+  `courting`, past kinds `former`, `late`; `other` the other's id on the roster, or null (a late spouse is never on it).
+  `bondLineOf(settlement, npc)` the card's line or null; `secretIsOfHeart(npc)`; `BONDS_TUNING` (the owner's to sign).
+  Keyed on the town's key over facts fixed at birth (id, name, stored age band, stored gender, stored secret, stored
+  ties); nothing stored; no birth moves (the test holds the record byte for byte through every read).
+- THE BOUNDS, all held over the test's 48 births: both grown (the age band's lower year 16 or more); no family name in
+  common; NO STORED `family` TIE between them (the births do make such ties: a measure of this seat; PEOPLE VOICES 1's
+  "no birth makes a tie of family" no longer holds at this tree); a present pair holds no rival or enemy tie; a former
+  pair may; two bonds of one person are with two people; one whose stored secret speaks of the heart or the family holds
+  none (`HEART_SECRET`, read wide: a spouse, a lover, a child, a parent, a sibling, a family, an heir, a foundling).
+- `roots.js`: `familyNameOf` exported (its one reading of a family's name, unchanged).
+- THE CARD'S LINE (`CardVoice.jsx :: CardRoots`, under the roots line, `data-testid="card-bond"`): the same audience gate
+  and the same lazy module (`voicePlan.js` re-exports `bondLineOf` at its end), so the live card and its proving twin
+  carry it with no change to either site. Wordings: "Married to Tobin." / "Married." / "Courting Mara." / "Courting." /
+  "Widowed." / "Formerly married to Hale." / "Formerly married."; with a present bond, a late one reads "Widowed once."
+  and an unnamed former one "Divorced once.". NAMED, NOT BUILT: the line on a reader's page and in the printed dossier.
+- RED FIRST: `tests/domain/voices/voicesBonds.test.js` red at `14b229e6` in a scratch worktree (no door), green after, 5
+  of 5. THE PLANT: the other's half of a present pair not written; "the other agrees" red; restored, sha256
+  `8b2a762f...28c838` equal. `tests/components/cardBondOwnerOnly.test.jsx`: the owner's page prints the line, none for
+  one who holds no bond; a reader's page and no provider print none, for every person. RUNS: those two, the roots' own,
+  `CardVoice`, `cardVoiceSites`, `voicesLinesImporters`, `security/voicesVeil`, `voicesShareSilent`,
+  `ui/peopleRollProves`: 53 of 54, the base's red alone.
+
+### THE BONDS OVER THE 180 BIRTHS
+
+| tier | people | any bond | wed (named) | courting (named) | former (named) | late | both present and past | named pairs a town |
+|---|---|---|---|---|---|---|---|---|
+| thorp | 41 | 5 | 2 (0) | 1 (0) | 3 (0) | 0 | 1 | 0 |
+| hamlet | 88 | 18 | 10 (4) | 2 (2) | 4 (0) | 4 | 2 | 0.1 |
+| village | 237 | 48 | 25 (14) | 12 (8) | 10 (6) | 9 | 8 | 0.5 |
+| town | 708 | 189 | 103 (62) | 42 (28) | 26 (16) | 28 | 10 | 1.8 |
+| city | 1,673 | 422 | 227 (148) | 76 (54) | 91 (54) | 59 | 31 | 4.3 |
+| metropolis | 2,473 | 644 | 381 (270) | 110 (72) | 107 (72) | 87 | 41 | 6.9 |
+
+Named pairs of one gender: 34 of 405 (8 per cent). The age table (`BONDS_TUNING.bands`, by the age band's lower year):
+to 24, present 0.14 (courting 0.7), past 0.01; 25 to 39, 0.18 (0.2), 0.05 (late 0.25); 40 to 54, 0.17 (0.06), 0.09
+(0.45); 55 and over, 0.12 (0.03), 0.15 (0.75); named 0.5; one gender 0.1.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -188,6 +229,7 @@ they red. NAMED FOR THE OWNER, NOT WRITTEN: the tuning register's row for the ne
 
 ## FOR THE OWNER'S SIGNING
 
+- `bonds.js :: BONDS_TUNING` (above): the bonds' odds by age, the named share, the one-gender share. Its register row NAMED, not written.
 - `voicesTuning.js :: VOICES_TUNING.place`: the odds (0.25), the lean by temperament, the subjects' leanings, the mix's
   share (0.35). Its row in the tuning register NAMED, not written.
 - In the smallest settlements nobody speaks ill of the place, because the only people who speak are its head and those
@@ -200,3 +242,4 @@ they red. NAMED FOR THE OWNER, NOT WRITTEN: the tuning register's row for the ne
 - 02:35 UTC unit 1, the measure; the thorp's STOP sent.
 - 03:04 UTC `ac1f9dac` unit 2, the plan's change, red first with one plant.
 - 03:27 UTC unit 3, the lines of the place, and the holder's preference, red first with one plant.
+- 03:41 UTC unit 4, the bonds and the card's line, red first with one plant.
