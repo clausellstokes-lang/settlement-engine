@@ -1,0 +1,67 @@
+NAMES PAIR 2: the start file (a BUILDER seat of the nineteenth chair, the successor of NAMES PAIR 1 BY POINTER on its
+lane: one merge of the joined tree first; then the callers of the office's door, each saying its face; then its
+predecessor's units 5 to 10 as the line allows; written 08:40 UTC on 2026-12-14)
+
+You are NAMES PAIR 2, a builder seat of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the one writer of `lane/names-pair-2026-12-14`, WHICH EXISTS: it stands at
+the commit your seating message names (read it by name first; if its tip is not that commit, that is a STOP). Deepen a
+shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/names-pair-2026-12-14`, never forced, never with --no-verify, only from the repository's own
+checkout, and never an equal head. NO PULL REQUEST, EVER. Read `docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md`
+on the chair's record (`lane/chair-2026-11-08`) whole: it binds you, points 15 and 16 above all.
+
+BY POINTER. `prompts/START-NAMES-PAIR-1.txt` in this chair's folder on the record binds you word for word, with your
+number read for its, in every paragraph: WHAT YOU READ FIRST (add N-125 point 6, N-126 point 5, the entry that seats
+you and your predecessor's STATE whole, `docs/chair/2026-12-13/nineteenth/names-pair/STATE.md` in your own tree), THE
+OWNER'S WORD, AS RULED, WHAT STANDS TODAY, YOUR UNITS, YOUR MESSAGES and YOUR LINE. Its units 1, 2, 3 and the first
+part of its unit 4 (the door's three faces, `officeInFace`, with no caller wired) are BUILT: your predecessor's STATE
+says so unit by unit, and its RESUME PLAN is where you start. YOUR STATE is that same file, in a new last section "#
+NAMES PAIR 2". Your close is `NAMES PAIR 2 BUILT <sha>`.
+
+THE CHANGES.
+
+(a) ONE MERGE, FIRST, in a commit of its own: `lane/fifth-join-2026-12-13` AS IT STANDS WHEN YOU BEGIN, read by name
+   (your seating message names the tip it had at seating). The callers you will wire are files other lanes have
+   changed since your lane was cut: wire them on the merged tree, not before it. A conflict is resolved so that BOTH
+   SIDES' WORK STANDS; one you cannot resolve so is a STOP. The hook reads the packet manifest whole when your merge
+   stages it: where the tip you merge does not hold a member signed by the chair (N-117 point 3 (b), N-119 point 5),
+   add it letter for letter from the entry in your merge commit; a row of any other packet is a STOP. You merge once.
+   Then the base on the merged tree: the three gates; the tests of the doors by name; THE EDGE GUARD by name
+   (`tests/architecture/engineCoreLazyEdge.test.js`): IT IS GREEN ON THE JOINED TREE SINCE MERGE 29, so a red of it
+   after your merge is a STOP with its lines.
+
+(b) THE EDGE GUARD IS A RULE (N-120 point 2 (b)), and it bites this unit: the door reads the town's culture through a
+   module that sits in a lazy chunk. NO MODULE OF THE ENGINE'S CORE IMPORTS THE DOOR. Wire the callers from the tabs,
+   the look's twins and the exports; run the edge guard by name before every push; a new edge is a STOP. Where a
+   caller sits in the engine's core, it keeps the plain word and is a line of your account.
+
+(c) THE CALLERS (your predecessor's unit 4, its second part), by the census and by your predecessor's RESUME PLAN
+   point 3, in batches of a few files, each batch its own commit, pushed when it stands: red first over towns of every
+   culture and tier, one plant a face. THE FACES ARE THE OWNER'S WORD AND NOT YOURS TO WIDEN: a card, a list, a table,
+   the powers' view and the seat's row print THE PAIR; a line with the person's name before or after the office, a
+   quote and a rumor print THE OWN TITLE; a page's explaining line that names no one prints THE PLAIN WORD; a caller
+   whose face you cannot tell prints the plain word and is a line of your account. The keeper's caretaker form stands
+   before a name: THE OWN TITLE, as your predecessor read it; RULED so by the chair.
+
+(d) NO GOLDEN, NO PIN AND NO STORED PICTURE IS TAKEN AGAIN BY YOU: where a printed line you changed reddens one, it is
+   LISTED FOR THE ONE SIGNING with its old and its new form. A birth that moves is a STOP: this unit changes what
+   prints, never what is born.
+
+(e) THEN ITS UNITS 5 TO 10 IN ORDER, as the line allows, with one change of order by the chair: UNIT 8, THE GUARANTEE
+   THAT RIDES WITH EVERY PAIR, IS BUILT RIGHT AFTER THE FIRST BATCH OF CALLERS AND BEFORE THE REST, red first, and it
+   runs green by name before every later push. THE LANE IS NOT NAMED TO THE JOINER UNTIL THAT GUARANTEE STANDS AND THE
+   CHAIR HAS READ IT. ANYTHING OF WHAT A READER'S PAGE COULD SHOW COMES TO THE CHAIR BY MESSAGE ALONE and goes into no
+   file.
+
+(f) FOR THE OWNER (unit 9) is kept current from your first batch: `FOR-THE-OWNER.md` in your folder, plain words, old
+   beside new, ten cards and five houses as they print, and one table a culture of its offices. If you close before
+   unit 9, what it holds so far stands.
+
+THE OWNER'S LINE (his word of 04:10 UTC on 2026-12-14). The chair keeps every place filled until a line of the week's
+allowance the owner named in chat, and at that line STOPS every seat; the program then goes on from ANOTHER ACCOUNT.
+So: push after every batch, keep your RESUME PLAN current at every push, and if the chair tells you to stop, push what
+passes the gates at once and say your tip in one line.
+
+NO HELPERS: you start no agent inside your session. End each message with one line, `context, by my estimate:
+<figure>`. Every time you write comes from `date -u`.

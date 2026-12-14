@@ -10263,3 +10263,115 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 7. THE PLACES. Eight ran at 08:33 UTC: the veil's builder, the joiner, the pairing's builder, the name forms'
     builder, the measure of point 3, and the three of point 1. JOIN CURES 8 is seated once this entry stands: NINE.
     The tenth is the last plain seat, briefed once merge 33 is in the join.
+
+- **N-127 SIX SEATS CLOSED; THE RUMOR'S LIFTING AND THE ORDER OF THE PLAYERS' GAIN RULED; MERGE 32 MADE AND MERGE 33
+  RULED; THREE SUCCESSORS BRIEFED; TWO CORRECTIONS (written 09:02 UTC on 2026-12-14).**
+  - 1. TWO CORRECTIONS, BY NAME (rule 18).
+    - (a) N-126 point 3 (h) said the lifting of a rumor and the order of the build were still to come. THAT WAS WRONG
+      WHEN WRITTEN: the measure had pushed both at 08:28 UTC. The chair had not read its messages between 08:23 and
+      08:35 UTC; its ruling message of 08:31 UTC reached the measure after its close and woke it. The same slip again:
+      the chair's message of 08:51 UTC reached NAMES CHECK 2 after its close of 08:45 UTC and woke it. Both wakes were
+      put to use (points 2 (c) and 2 (f)). THE PRACTICE OF N-97 IS TIGHTENED: the messages are read in the same step
+      in which a seat is messaged, not minutes before.
+    - (b) Told to the owner in chat at 08:38 UTC: the Nahua women short by 61. WRONG: 61 is what that list lacked
+      before the research; after the second reading it stands short by 39. Corrected to him at 08:56 UTC.
+  - 2. CLOSED, each read idle with nothing unpushed.
+    - (a) `SERVER-VEIL 30 BUILT 9a11a0403157b61e5717abcade29247d8f71c5be`, at its line. UNIT 2 IS BUILT AS N-124 POINT
+      1 RULED IT, on the chain, the page and its twin: red first, a plant a side, each file's digest equal once its
+      plant was out, the cost's pin not moved, the edge guard green. NOT YET READ BY THE CHAIR LINE BY LINE AND NOT
+      YET PROVEN: both come before the migration reaches the owner's checklist. Its size by tier stands as N-124 point
+      1 (g) gave it. FOR THE OWNER'S EYE, by the seat's row: by default a reader's Overview prints no lead line. The
+      one reading the seat asked of the chair is answered by message.
+    - (b) NAMES PAIR 1, at its line: `7e61ec182e6ed6c9c97ff9b5fb7ad9767065dcf1`. Built: unit 2 (`77398bb33d`), unit 3
+      (`49ee91bec6`), unit 4 part A (`09f12a8d2c`: the office's door says a face, PAIR, OWN or PLAIN; no caller
+      wired). Left: the callers (37 files) and units 5 to 10.
+    - (c) `PLAYERS GAIN MEASURE 1 MEASURED ec99da8258fd0c55dc3951942a5c4114c23dde14`: all seven parts, the chair's
+      rulings of N-126 point 3 written in by label. THE ENTRY'S ID IS CONFIRMED over the 528 towns: it is the id the
+      served card bears. C4 IS SETTLED: it does not hold by construction, so C4b IS ADDED to part C's build: NO ROOTS'
+      LINE A READER IS HANDED RESTS ON A POWER THE PAGE WITHHOLDS.
+    - (d) `NAME FORMS BUILD 7 BUILT 8098d5aec303`, at its line; the lane's tip is
+      `a03acd22995ce7e59502e83008de9a754c02722a`. Built: the third of the three rows (`84da75311`); the three signed
+      lists of N-124 point 5 (`583159f33`, `68cf7b441`, `879e9ccb5`), each cell swapped at its own index, with their
+      re-pins (`e9b012e5a`, `e1c63e552`, `c6b9a3ab9`) and one pin of the cells after
+      (`tests/data/namingSignedSwaps.test.js`). Twelve re-pins SIGNED BY THE SEAT, each a name alone, read by the
+      chair in its STATE. TWO ROWS OF `bar3PeopleTies` (ROW r2r-hamlet-12, KEEP r2r-hamlet-5) lost their premise in
+      their town: RULED, SIGNED BY THE CHAIR on N-57 point 4 (a) (2)'s ground: each takes the pick made again by the
+      row's own predicate; nothing dropped, weakened or pinned; no witness is a STOP. Not yet built. Said plainly by
+      the seat: it ran by name the files each unit touched, not the 46 whole. NO ROW OF A CULTURE IS BUILT YET BUT THE
+      GERMANIC-INSPIRED.
+    - (e) `PEOPLE VOICES 6 BUILT 344a6acd544c3a0737479943f5637ddd32614443`: A POWER'S OR A HOUSE'S NAME AGREES WITH NO
+      VERB. Of 157 versions that hold such a slot, 51 are re-worded in the tables, meaning and manner kept; the
+      generated files are made again by their generators. One case, red on the base and green after; one plant. Old
+      beside new in `LINES-5.md` part 4, for the owner. The chair reads them before the lane is named to the joiner at
+      this close.
+    - (f) `NAMES CHECK 2 READ ad62f564533bb468969676d361e9f1f1b16b16a4`: all four units. The Nahua: 61 of 62 stand;
+      men none short, women short by 39. The Mongols as ONE list: 86 stand; men none short, women short by 3. The
+      Japanese: 92 of 92 stand; men none short, women short by 36. The Maya, read and NOT ADMITTED (N-125 point 1
+      (d)): men short by 55, women by 56; their witness is the weaker. THE SECOND RESEARCH LANE'S PEOPLES STAND AFTER
+      THE SECOND READING, from `names-check-b/FOR-THE-BUILDER.md` at that commit or at the seat's later close. RULED
+      BY MESSAGE at 08:51 UTC: a "not found" on one spelling does not outlast a find on another, so two Mongol names
+      are searched once more under their other spellings and stand only where a search shows them borne; ONE SPELLING
+      A NAME AND ONE CONVENTION THROUGH A PEOPLE'S WHOLE LIST, the names' builder's choice, signed by that seat; the
+      Japanese marks confirmed as the reader made them. The reader met one search result that carried an instruction
+      and ignored it.
+  - 3. RULED BY MESSAGE SINCE N-126, NOW ON THE RECORD.
+    - (a) THE CREMATION RUNGS (NAMES ROWS BUILD 8's stop: two signed lines are held by more than one house, and the
+      door's twins are keyed by the culture alone). N-125 POINT 2 (b) IS AMENDED SO FAR AND NO FURTHER: the service
+      name the five burial houses share takes ONE WORD FOR THAT CULTURE, true in all five, "Funeral rites"; the line
+      rungs 1 and 2 share takes "Ground keeping"; rung 4 keeps its stored name and its own lines and prints that one
+      shared word too; the stored key does not move. THE GUARD IS REFINED, NOT WEAKENED, SIGNED BY THE CHAIR: NO
+      HOUSE'S LINE PRINTS A TWIN THAT DOES NOT NAME THAT HOUSE; a twin may read a line more than one house holds ONLY
+      WHERE IT NAMES EVERY HOLDER OF THAT LINE. Red first, one plant, in a commit of its own before the rungs. Every
+      other line as signed. Then the Greek-inspired rows.
+    - (b) MERGE 33 (the plain dossier's lane): three files conflict, one hunk each. THE WORDING: the join's, "not on
+      record", by ONE WORD FOR ONE THING: the joined tree names that thing so in three places more. A test of the lane
+      that pins the lane's wording for that one cell is re-aimed: SIGNED BY THE CHAIR. The two unions stand as the
+      joiner worded them.
+  - 4. THE LIFTING OF A RUMOR (part F) AND THE ORDER OF THE BUILD (part G), RULED. The owner's to strike. Particulars
+    by message alone.
+    - (a) F1, AS MEASURED: A RUMOR IS LIFTED BY THE MAKER'S HAND, ONE AT A TIME. NOT LIFTABLE: one that names a veiled
+      card, a hidden power or a house the page withholds; and one whose matter is the powers' wants, never. Judged at
+      the save by the stored bit, failing closed: a rumor not liftable has no eye and is never written. A rumor whose
+      own matter the page withholds by default IS liftable: that is the owner's case itself, and its matter stays
+      withheld everywhere else. NAMED, NOT BUILT: a rumor that names a veiled card made liftable when the maker lifts
+      that card's house.
+    - (b) THE KIND `rumor` IS SIGNED BY THE CHAIR: a new kind of the card form the stored share already holds, hidden
+      whole by default, lifted one at a time. NO NEW STORED SETTING AND NO NEW STORED SHAPE (the ground of N-124 point
+      1 (b)). One case proves a share stored before the build reads as before. F2 STANDS AS PROPOSED: A LIFT'S ADDRESS
+      TELLS NOTHING OF A RUMOR'S MATTER, KIND OR TRUTH, AND NO READER CAN DRAW ONE.
+    - (c) THE FIRST DESIGN IS SIGNED: NOTHING UNLIFTED IS EVER WRITTEN. One site more of the stamp, `town:rumors`: one
+      entry a lifted rumor, its telling and where it is heard, letter for letter the maker's page at that save; NEVER
+      ITS KIND, ITS TRUTH OR ITS CARD. SIGNED as a change of a served record. A lift writes the choice and then
+      stamps; a taking back stamps and then writes the choice; a stamp that fails is no stamp. THE SAVE COMPOSES FROM
+      THE ROW'S OWN CHOICES AS IT READS THEM AT THAT SAVE; where a save does not read the row, that is a STOP for the
+      chair. NOTHING ON THE CHAIN; it does not wait on the migration. A NAMED LIMIT: a frozen copy keeps the words of
+      its freezing. The second design stays in the measure's STATE, not built.
+    - (d) THE WORDS (the measure's last find). THE GUARANTEE: A LIFTED RUMOR'S WORDS DO NOT TELL ITS KIND. RULED, the
+      conservative way: A RUMOR IS LIFTABLE ONLY WHERE ITS WORDS TELL NOTHING OF ITS KIND. Over the 528 towns that is
+      1,487 of 2,753 before F1's cut: the true and the half right outside crime. THE DEAD WRONG AND EVERY RUMOR OF
+      CRIME STAY THE MAKER'S ALONE, told aloud at the table. The guard proves it over every line the product can say,
+      red first. NAMED, NOT BUILT, the owner's to order: (1) the dead wrong made liftable as they stand; (2) the
+      rumors' own redesign, so that no kind shows in any rumor's words. Told to the owner.
+    - (e) THE ORDER: ONE BUILDER, AFTER THE VEIL STANDS AND IS JOINED, read by the chair line by line. Unit 1: the
+      lines' hides at serve time, on the chain and its twin (N-126 point 3 (f)); its change of the chain runs the
+      veil's proofs whole once more and reaches the owner's hand as a migration. Unit 2: the lines' site in the
+      composer with C1, C4b and C5, and the reader's branch of the card; NOT DEPLOYED BEFORE THAT MIGRATION IS
+      APPLIED. Unit 3: the rumors, as (a) to (d). WHY THE LINES' HIDES STAY AT SERVE TIME WHILE THE RUMORS' DO NOT: a
+      line is shown by default and a rumor is hidden by default; by message.
+  - 5. MERGE 32 MADE: the join at `97f42cac3ad0aaa94c1f4bd0a4d103c3afcbecfe` (merge commit `12764f617fc9`, the site's
+    defects' lane at `6d8fb957934f`): no conflict, the edge guard green, no new red. Merges 34 and 35 measured clean
+    against that tip and each other.
+  - 6. SEATED: JOIN CURES 8, 08:39 UTC, `session_01FbPLbd7zFxLzGyd2TY6tXE`, on the cures' lane at
+    `f07326204ed8696c0c93de6c472f1c8f9b5856a0`.
+  - 7. BRIEFED, each by pointer, the start files with this entry.
+    - (a) SERVER-VEIL 31 (`prompts/START-SERVER-VEIL-31.txt`): THE PROOFS, ONCE, FOR BOTH CURES TOGETHER, started at
+      once; then the lane's meeting with the joined tree, MEASURED AND NOT MADE.
+    - (b) NAMES PAIR 2 (`prompts/START-NAMES-PAIR-2.txt`): one merge of the join first; then the callers of the
+      office's door by batches, each saying its face; THE GUARANTEE THAT RIDES WITH EVERY PAIR right after the first
+      batch; NO MODULE OF THE ENGINE'S CORE IMPORTS THE DOOR.
+    - (c) NAME FORMS BUILD 8 (`prompts/START-NAME-FORMS-BUILD-8.txt`): the two signed rows first; then the rows, the
+      Norse-inspired first, the researched peoples built in with each row; the Mongols and the Nahua with their
+      cultures' rows; the Japanese not its; the Maya not built.
+  - 8. THE PLACES. At 09:05 UTC three run: the joiner, the house names' rows' builder, the cures' builder; NAMES CHECK
+    2 is awake for two names. The three of point 7 are seated once this entry stands: SIX. The last plain seat follows
+    merge 33. The builder of point 4 (e) waits on the veil's joining.
