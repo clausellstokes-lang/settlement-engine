@@ -7,7 +7,7 @@ A words seat of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe), THE SECO
 under this folder alone; changes no file of the product. Aim: THE FLOOR (T-8 point 2 (a)): 53 men's names and 30
 women's a people, a row SEEN counts, FROM KNOWLEDGE counts up to the SEEN of its list, a row listed apart never.
 
-Last written 19:42 UTC on 2026-12-14.
+Last written 19:44 UTC on 2026-12-14.
 
 ## PROGRESS BY THE START FILE'S ORDER
 
@@ -24,7 +24,12 @@ Last written 19:42 UTC on 2026-12-14.
    oriki was met by its title only). MANDE WOMEN 17, short 13: Triban and Namandje (the epic) and Kanku (the Tarikh
    al-Fattash, Levtzion's reading) SEEN; three searches gave no list of Mande women's names. LEFT AT THAT LEVEL by the
    release bar: two honest searches each added nothing more.
-4. THE PLACE HALVES: not begun.
+4. THE PLACE HALVES, DONE AS FAR AS THE BAR ALLOWS (six searches), against 30 and 30 a people: HAUSA 10 prefixes (5
+   SEEN) and 13 suffixes (3 SEEN; "kadanya", the shea tree, new from Dalziel's botanical vocabulary of 1916); YORUBA 7
+   prefixes (3 SEEN; "Okiti-" new) and 2 suffixes ("dudu", "pupa", both new and SEEN from a study of Yoruba toponyms);
+   MANDE 5 suffixes (1 SEEN, "-dugu"). "Igbo-" LEFT: in plain letters it spells a living people's name. Two searches
+   each for the Mande and the Yoruba added nothing further: left at that level. `KNOWN` in PLACES.tsv now reads `FROM
+   KNOWLEDGE`.
 5. THE ROWS FROM KNOWLEDGE: not begun.
 6. THE MEN, THEN THE CLANS: not begun.
 7. THE CLOSE: not begun.
