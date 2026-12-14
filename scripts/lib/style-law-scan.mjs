@@ -234,7 +234,6 @@ export const ALLOW = Object.freeze({
       'pricingPitch.wanderer.lineWorldbuilder',
       'aboutLiving.headerEyebrow',
       'aboutLiving.systems.chronicle.coherence',
-      'accountFaq.aiOrSim.a',
     ]),
   }),
 });
