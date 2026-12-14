@@ -1,0 +1,129 @@
+# NAME FORMS MEET 1: STATE
+
+A builder seat of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe): THE ONE WHO MERGES THE NAME FORMS' LANES, on the
+name forms' own lane `lane/name-forms-build-2026-12-13`, its one writer. Seated at about 17:15 UTC on 2026-12-14. Start file
+`docs/chair/2026-12-14/twentieth/prompts/START-NAME-FORMS-MEET-1.txt` on the record at `6fc65b58c868`, its sha256
+`b4110a0a...789230` matched. Read: COMMON-TWENTIETH whole, the start file whole, T-1 to T-5 of the chair's hand-off, N-77,
+N-129 point 1 (b), N-140 point 6, the paragraph TWO LANES, ONE MEETING LATER of `START-NAME-FORMS-B-1.txt`, this lane's STATE
+(NAME FORMS BUILD 10's part and its RESUME PLAN), the second lane's STATE (every section FOR THE ONE WHO MERGES).
+
+## STEP 1, THE BASE (by message at 17:24 UTC, asking nothing)
+
+- The lane read by name: `7ae9263bb3c332c2c162544932977a86821794c1`, equal to HEAD letter for letter. Deepened.
+- `npm ci` exit 0. The three push gates exit 0: ratchet 167 of 167, strict domain 1113 of 1113, lint 0 errors (40 warnings).
+- Every row's guarantee file by name: `nameFormsGuarantee` 3/3, `nameRowsGermanic` 7/7, `nameRowsNorse` 10/10, `nameRowsLatin`
+  20/20.
+- The base's reds: NAME FORMS BUILD 10's, taken as mine (COMMON point 16 (d)); the edge guard 2 of 3 red, the base's own.
+
+## MERGE 1, THE SECOND LANE (`lane/name-forms-b-2026-12-14` at `f185919a9a081bc567902a9acc7bb58c9dd1e1ee`)
+
+Read by name in the same step as the merge: `f185919a9a08`, as the seating message named it. Git's own merge (`git merge
+--no-ff`), merge base `2b07f17dfc15`. The Celtic-, the Slavic- and the Greek-inspired rows join the Germanic-, the Norse- and
+the Latin-inspired.
+
+THE CONFLICTS, five files, each resolved by keeping every lane's rows and every lane's hunks (the second lane's sections for the
+one who merges, read line by line):
+- `src/data/people/nameFormRows.js`: the imports of both lanes; `FormKind` the union of both lanes' kinds (`roman`, `mother`,
+  `byname`, `tradeOrigin` beside `kindred`, `lordsKin`, `ruler`); `FormColumns` the second lane's (its `woman`, `particle`,
+  `womanParticle`); `NameFormRow` both (`aloneElse`, a mark's `sameFather`; `blocks`, `houseAlone`); the Norse- and the
+  Latin-inspired rows, then the Celtic-, the Slavic- and the Greek-inspired; `NAME_FORM_ROWS` all six.
+- `src/generators/people/nameMaker.js`: `seatsFor` takes the second lane's `formed` and `founders` and keeps this lane's
+  return where a row has no seat words (the Norse-inspired); `secondOf`'s father takes the second lane's pool (a South woman's,
+  the Welsh-named) and this lane's patronymic line after it; `makeName`'s given name is the second lane's line (this lane's
+  letter for letter save the retry's label) with its `again`; the one name alone keeps this lane's `aloneElse`; `ending` and
+  `womans` and `lead` are the second lane's, `own`, `markOf` and `whole` this lane's (a mark read per second part; on a row
+  with no `sameFather` mark it is the second lane's one mark, the same keyed draw).
+- `tests/generators/people/holderTitleForms.test.js`: each lane's own pin (KEEP r2r-hamlet-11 the Latin-inspired "Prima";
+  KEEP r2r-city-1 the Celtic-inspired "Mugain ingen Pátraic").
+- `tests/lint/namesInSentences.walker.test.js`: this lane's form of the one ruling both lanes built (N-132 point 2 (b)): the
+  filter keeps a name of one word and leaves only an empty one.
+- `tests/store/personRenameAiCopyBar.test.js`: both lanes fell the floor to 150; made again below.
+
+THE PINS BOTH LANES MOVED, MADE AGAIN ON THE MERGED TREE (signed by the seat, N-96 (a); each the same card by id at the base,
+at the second lane's tip and on the merged tree):
+
+| file | case | old | new | cause |
+|---|---|---|---|---|
+| `tailTies3Batch1` | NOT (b), r2r-town-35 npc_gambling_den | Nikesipolis Angelos | Eukoline daughter of Charmides | the Greek-inspired row |
+| `tailTies3Batch1` | INSTEAD (b), r2r-thorp-5 npc_shepherd_collective | Banbh Ryan | Muirenn ingen Irial | the Celtic-inspired row |
+| `councilSeatsOfTheKind` | Cnocham (ar28-create-16), seats 1 to 3 | Líadan O'Mahony, Scáthach Tobin, Blathnaid MacCulloch | Isolde ferch Gwrtheyrn, Gormlaith Ní Dwyer, Dub Choblaig NicGowan | the Celtic-inspired row |
+| `personRenameReachesSentences` | K12-S3 C, the line "a hold on <surname> too" | dp-metropolis-10, Boleslav Ilić | dp-city-71, Ruihua Chen | RE-PICKED BY THE PREMISE: the Slavic-inspired row prints the line no more there; see below |
+| `personRenameAiCopyBar` | K12-S15, the floor after the lost card | more than 150 | more than 100 | 119 people on the merged tree (N-132 point 2 (a)'s bound: the round fifty below) |
+| `personRenameAiCopyServerBar` | (1) the bracketed people | 178 | 122 | both lanes' rows draw no whole name twice |
+| `personRenameAiCopyServerBar` | (4) the put-back | 177 | 121 | as above, the same one not back |
+| `personRenameAiCopyServerBar` | (1) the references at narration | 43 | 40 | read with the count above as BUILD 9 and 10 read it; NAMED FOR THE CHAIR'S VETO |
+
+THE RE-PICK OF K12-S3 C: on the merged tree no plan-C metropolis or city of 0 to 199 of a WIRED row prints the line with a
+surname; the carriers are metropolis 80, 90 (South-Asian-inspired), 100, 122 (Arabic-inspired), 146 (East-Asian-inspired) and
+city 31 (Steppe-inspired), 71, 149 (East-Asian-inspired), 95, 125, 130, 133. The lower ones are of rows the third and the fourth
+lanes wire and would move at their meetings; in metropolis 146 two more cards bear "Qian", which the case's own filter reads as
+a later mention. dp-city-71 is the lowest carrier of a culture no name forms' lane wires whose surname no other card bears
+(N-96 (b): of two honest readings, the one that does not move again at the next meeting).
+
+THE PROOF OF THE MEETING (start file point 3):
+- (a) EVERY ROW'S GUARANTEE FILE BY NAME, green on the merged tree: `nameFormsGuarantee` 3/3, `nameRowsGermanic` 7/7,
+  `nameRowsNorse` 10/10, `nameRowsLatin` 20/20, `nameRowsCeltic` 8/8, `nameRowsSlavic` 12/12, `nameRowsGreek` 10/10; and
+  `nameParts` 38/38, `nameSeatsByBirth` 6/6, `familyNameOfForms` 4/4, `namingSignedSwaps` 3/3, `security/doorFormsWithheld`
+  14/14.
+- (b) BIRTHS, BYTE FOR BYTE (a births probe outside the repository: the census's banked r2 720 and five fresh a culture and
+  size, `nfm-<culture>-<size>-<i>`, 1,050 births; a sha256 of each record's JSON). The Celtic-, the Slavic- and the
+  Greek-inspired births beside the second lane's tip: 91/91, 94/94, 97/97. Every other culture beside the base: Germanic 99/99,
+  Norse 88/88, Latin 93/93, Arabic 90/90, East-Asian 97/97, Mesoamerican 85/85, South-Asian 104/104, Steppe 112/112. NO BIRTH
+  MOVES BY THE MEETING.
+- (c) THE READER'S PARITY OVER EVERY ROW (a probe outside the repository): 84,226 names, every name each of the six rows' makers
+  gives over 8,064 inputs a row (every tier, seven titles, four houses, both sexes, veiled and not, two ages), every name and
+  given-and-surname pair of today's lists of the eleven cultures, every name of the 3,150 births of the three trees; each read
+  by `readNameParts` and `laterMentionWords` on the merged tree beside its own lane's tree (the second lane's tip for its three
+  rows, the base for every other): EQUAL, every one. The Norse- and the Latin-inspired names read the same on the second lane's
+  reader too; the second lane's reader moves only Celtic- and Greek-inspired readings against the base, which is its own lane's.
+  NO READING BREAKS, so no arm is red first; the arm is the probe (N-96 (b): a committed arm cannot read another lane's tree, and
+  a stored reading of 84,226 names would be a stored figure), its method in the RESUME PLAN.
+- (d) THE EDGE GUARD by name (`tests/architecture/engineCoreLazyEdge.test.js`): 2 of 3 red, the output identical to the base's;
+  no edge added. THE THREE GATES: ratchet 167 of 167, strict domain 1113 of 1113, lint 0 errors (40 warnings).
+- THE NAMED FILES (59: NAME FORMS BUILD 4's 45, `nameSeatsByBirth`, `doorFormsWithheld`, `familyNameOfForms`,
+  `namingSignedSwaps`, the six rows' files, `storedTitleHonorific127`, `tailCrisisBatch3`, `tonightConcreteFirst`,
+  `councilSeatsOfTheKind`, `tailTies3Batch1`), 679 tests: before the pins, 43 red. 36 are red at the base AND at the second
+  lane's tip, case for case (both lanes' own); the 7 others are the pins above. After the pins: the 36 alone.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| the five pin files above | as above | as above | the pins both lanes moved, made again on the merged tree (N-96 (a)) |
+| `personRenameReachesSentences` | dp-metropolis-10 | dp-city-71 | the re-pick's reading, above (N-96 (b)) |
+| `namesInSentences.walker` | the two lanes' forms of one filter | this lane's (`p.name.length > 0`) | the same ruling; the cheaper reading keeps the empty name out (N-96 (b)) |
+| (the proof) | a committed parity arm | the scratch probe | (c) above (N-96 (b)) |
+
+## LISTED FOR THE JOIN'S ONE SIGNING (never taken again by this seat)
+
+The goldens and stored figures both lanes leave red, red at the base and at the second lane's tip case for case:
+`generatorGoldenMaster` (1 of 3), `generatorGoldenMasterLit` (3 of 3), `dossierProseManifest` (3 of 20), `generationForkCensus`
+(2 of 7), `proseWiringCensus.walker` (9 of 79), `goalSentencesOnceInTown` (8 of 9); and the rows' moved reds each lane's STATE
+lists (`bar3People2Rows` 1, `bar3PeopleTies` 2, `holderTitleForms` MOVE 1, `personRenameAiCopyBar` K12-S13 1,
+`personRenameHeldForms` 2, `personRenameGuardWide` 1, `handlerPoolAdmits` 1, `storedTitleHonorific127` 1).
+
+## NAMED, NOT BUILT
+
+- The council's third town (Aryakudi, South-Asian-inspired) and the lower K12-S3 carriers rest on rows the fourth and the third
+  lanes wire: made again at those meetings.
+
+## RESUME PLAN (NAME FORMS MEET 1's, current: a successor on another account starts here alone)
+
+Read COMMON-TWENTIETH, the start file, this STATE, the chair's hand-off from T-5 on (every entry naming this seat or this lane).
+Scratch is lost: remake outside the repository a worktree at each tip compared (`git worktree add --detach`, `node_modules`
+linked) and three probes, plain node: (1) BIRTHS: import the tree's `generateSettlementPipeline`, `birthConfig` and
+`loadGenerationLawPayloads` (`src/domain/density/densityCreateBoundary.js`), `DEFAULT_CONFIG` (`src/store/configSlice.js`),
+`censusPlan`, `configOf`, `SIZES` (`tests/components/pageCensusWalk.shared.mjs`); the plan `censusPlan('r2')` and five fresh a
+culture of `NAMING_DATA` and size with `cfg.culture` set; per birth its `config.culture`, a sha256 of `JSON.stringify(record)`
+and every card's `id=name`. (2) NAMES: `makeName` of the tree over every row's culture, tier, seven titles, four houses, both
+sexes, veiled and not, two ages, twelve ids each; today's lists; every birth's names. (3) READINGS: `readNameParts` and
+`laterMentionWords` of each name on each tree, compared to the merged tree. A lane's three cultures beside its own tip, every
+other culture beside the base.
+1. STEP 1 AND MERGE 1 (the second lane at `f185919a9a08`) ARE BUILT AND PUSHED.
+2. WAITING, EACH WHEN THE CHAIR NAMES ITS TIP AND NOT BEFORE: the fourth lane (`lane/name-forms-d-2026-12-14`: the South-Asian-
+   and the Mesoamerican-inspired rows) and the third (`lane/name-forms-c-2026-12-14`: the Arabic- and the Steppe-inspired), each
+   the same way: read by name in the same step, git's own merge, every lane's rows and hunks kept, the pins made again, the
+   proof (a) to (d), pushed alone with one line to the chair.
+3. MEANWHILE, UNIT 5: a lower-case opening part at a sentence's head (T-4 point 4 (c)), MEASURED, NOT BUILT, over the merged
+   tree's births by row and by part, sent by message with three sentences a row.
+4. Never: wiring or re-ruling a row, the strays' unit, one people a town, the culture to be made two, the meeting with the join.
