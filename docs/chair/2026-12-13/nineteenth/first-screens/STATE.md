@@ -30,7 +30,7 @@ no test. Every finding below was seen twice unless its row says otherwise.
   "PASS: the built bundle boots."
 - Served by `vite preview` on 127.0.0.1:4173: `/` answers 200; an unknown address answers 200 (the app's own notice).
 
-## THE TABLE (steps 1 to 4 of the walk; unit 4 adds to it)
+## THE TABLE (steps 1 to 7 of the walk)
 
 Worst first. Kind: FALSE, BROKEN, NOISE. Where: the screen. Acts: how to see it again. Win: the window(s) it was seen in.
 
@@ -60,6 +60,41 @@ Worst first. Kind: FALSE, BROKEN, NOISE. Where: the screen. Acts: how to see it 
 | 21 | NOISE | Dossier, Notes, AI Notes | "Woven into AI narration as established campaign flavor. Settlement facts still win where they conflict. It may therefore appear in generated prose ... You confirm it before each AI run, and DM Notes are never included." An instruction of four sentences on a working surface. | any dossier, Notes, AI Notes | desk, phone | none | |
 | 22 | NOISE | Dossier, Systems, Power; the NPCs' group headings | A power named "Military/Guard" (a slash-joined category as a name): "Ruler Military/Guard", "MILITARY/GUARD (2)". | any dossier with a guard power, Systems, Power | desk, phone (two towns) | none | |
 | 23 | NOISE | Tonight's sheet, PEOPLE TO VOICE | A cleric's role prints twice: "the senior priest · Senior cleric". | forge towns until a cleric is voiced | desk (Kilfield, Steinfurt) | none | |
+
+| 24 | FALSE | The Guide (/about/guide): Quick start step 6, Power user step 4, and the paragraph on the Narrative AI Prompt | "copy the Narrative AI Prompt for any AI assistant"; "The Narrative AI Prompt is for deeper work. The export packs the full brief ... as a structured prompt"; "Narrative AI Prompt ... exports are also available in the detail view." A saved settlement's page offers Session Mode, Edit (Cartographer), Polish with AI, Export Dossier (shut until launch) and Share to Gallery: no such export. No component outside the Guide's own pages builds one. | /about/guide; then a saved settlement's page (SIGNED-IN DOUBLE) | desk, phone | none | `src/components/HowToUse.jsx:237`, `:255`, `:332`; `src/components/howto/HandbookVoiced.jsx:62` |
+| 25 | FALSE | Compendium index (/compendium) | The card "My Custom Content" prints "Available at launch"; the page it opens prints "Under Development", and Pricing marks custom content "Under development". Two marks for one shut door, one of them a promise. | /compendium | desk, phone | `17-door-custom-content-desk.jpg` | `src/lib/underDevelopment.js` (DOOR.CUSTOM_CONTENT closed) |
+| 26 | FALSE | Gallery, an address that names no published settlement (/gallery/<name>) | "This link is not available. Shared maps and campaigns are under development." said of any settlement link that is gone. Deliberate in the code: while both share doors are shut the page cannot tell a map's link from a campaign's. | /gallery/no-such-slug | desk, phone | none | `src/hooks/useGalleryPageState.js:226-231` |
+| 27 | BROKEN | Account, Data and privacy (SIGNED-IN DOUBLE) | "AI-prose research. This switch is off and controls nothing." A control that does nothing, by its own words. | /account, Data | desk, phone | none | |
+| 28 | NOISE | Library with no account | "A NOTE FROM THE SURVEYOR. Your shelves stand empty, and that is only the first morning of your survey. Every realm here began exactly where yours does now." (a reassurance and ornament on a working surface) | /settlements with no account | desk, phone | `20-library-anon-phone.jpg` | |
+| 29 | NOISE | A saved settlement's page, the rail (SIGNED-IN DOUBLE) | "Polish with AI. 5 credits · streams section by section · partial failures keep your raw draft intact" (the machinery's working and a reassurance under a label). | Library, Open a saved settlement | desk (three views) | none | |
+| 30 | NOISE | Compendium head; the Guide; About, What this is | "How the simulator builds and runs a settlement."; the Guide's "the simulated state", "the economic engine"; About's "The simulator derives the dossier". The machinery's names on reference pages. | /compendium, /about/guide, /about/what-this-is | desk, phone | none | |
+
+ROW 8 GROWS: the Gallery's collections print "Thorp Settlements" beside "Thorpe" in the Gallery's own size filter
+(/gallery/at-war, MORE COLLECTIONS; desk, phone).
+
+STEP 5, THE PLAYERS' PAGE AS THE MAKER REACHES IT: the page a player opens (a gallery listing or an unlisted link) is
+NOT REACHED: publishing needs the hosted side ("Export to gallery" is disabled in this build). The maker's own player
+face is the DM Screen's "Player view" (desk, phone): it prints "Player-safe", the town's name, size, people and counts,
+and "Secrets, DM notes, and covert marks are hidden on this face. Show it to your table." Nothing false or broken was
+seen on it. The curation in the share sheet ("Per-member visibility: All follow the settlement") prints; it was not
+worked further. No picture of it, by the brief. One sentence met in passing went to the chair by message alone.
+
+STEP 6, THE EXPORTS' DOORS: RUN: the Account's "Download JSON" (SIGNED-IN DOUBLE): the file downloads (248,409 bytes),
+opens as JSON with version, exportedAt, profile, settlements (the one saved, whole: name, tier, settlement, config,
+campaignState, id, savedAt), campaigns, customContentArchive, serviceRecords, preflight. SHUT UNTIL LAUNCH, read for
+what they print: the printed dossier, the module's files and the share card sit behind "Export Dossier. Available at
+launch" (disabled) on a saved settlement's page, and "Buy this dossier. Available at launch. One-time, no account
+needed." (disabled) on a no-account dossier. The Library's "Upgrade. Available at launch" (disabled). No export a
+person can start without paying makes an empty or unreadable file.
+
+STEP 7, WHAT STANDS CLEAN (desk and phone, no console error, no sideways scroll): the Library (no account, and signed-in
+with one saved settlement, its card, Open, More actions, Delete), the Gallery (it prints "0 public settlements" without
+the hosted side, its filters and sorts), the Gallery's collections (/gallery/terrain/mountain, /gallery/at-war), the
+Guide, the Compendium and an entry (/compendium/theocracy), About (/about and /how-to and /compare go to "What this is"),
+the Roadmap, the Founders' Hall, the First Hundred, the DM Screen with nothing open ("Open a settlement from the
+Library."), /workshop (goes to /create), /map (goes to /realm). THE FOUR SHUT DOORS, CONFIRMED as the owner ordered:
+the Realm (/realm, and /map to it), the Compendium's custom content (/compendium/custom), the Gallery's Maps tab and its
+Campaigns tab each print "Under Development" in gold lettering and nothing behind it works (`16`, `17`, `18`, `19`).
 
 STEPS 3 AND 4, WHAT STANDS CLEAN (both windows unless named): every top tab and sub-tab of a dossier opened (Summary:
 Overview, Foundations, Plot Hooks; Systems: Institutions, Services, Economics, Resources, Power, Defense, Magic, Outlook;
@@ -107,9 +142,7 @@ A successor on another account starts alone: fetch this branch; `npm ci`; `npm r
 4173 --strictPort --host 127.0.0.1`; walk with Playwright's chromium (require('playwright'), launch with no options),
 every request off 127.0.0.1 aborted. The signed-in double: `localStorage.setItem('settlement_mock_auth', ...)` with the
 shape in `e2e/flow-c-save-journey.spec.js` lines 28 to 37, set by an init script before the first load. Units done: 1
-(the build and smoke), 2 (steps 1 and 2), 3 (steps 3 and 4: rows 16 to 23). Next: unit 4 (steps 5 to 7: the
-players' page as the maker reaches it, read only for what is false or broken, no picture of it, nothing of the veil in
-any file; every export a person can start without paying, its file opened; the Library, Gallery, Guide, Compendium,
-About, Roadmap; the four shut doors confirmed). Then unit 5 (the close: the table whole, the FIRST TEN MINUTES, the ten
-worst rows to the chair). Not yet opened in unit 3: a house's card as its own dialog (the Institutions tab prints each
+(the build and smoke), 2 (steps 1 and 2), 3 (steps 3 and 4: rows 16 to 23), 4 (steps 5 to 7: rows 24 to 30). Next:
+unit 5 (the close: the table whole and ordered worst first, the FIRST TEN MINUTES, the ten worst rows to the chair in
+plain words, the close line `FIRST SCREENS READ 1 READ <sha>`). Not yet opened in unit 3: a house's card as its own dialog (the Institutions tab prints each
 institution whole, so no card was needed) and a rumor's "DM truth" (the harness's click did not land; not a find).
