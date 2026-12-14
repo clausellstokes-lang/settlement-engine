@@ -11,7 +11,8 @@ This seat writes only under `docs/chair/2026-12-13/nineteenth/names-research/` a
 | row | people | file | entered | lacked | SEEN | KNOWN | commit |
 |---|---|---|---|---|---|---|---|
 | A | Norse, women | `norse.tsv`, `norse.md` | 24 women | 11 (16 read by the name) | 17 | 7 | `3f25f38e2df6` |
-| B | Arab, women | `arab.tsv`, `arab.md` | 31 women | 26 (28 read by the name) | 20 | 11 | this push |
+| B | Arab, women | `arab.tsv`, `arab.md` | 31 women | 26 (28 read by the name) | 20 | 11 | `82f9c37f1` |
+| C | Gaels (Irish and Scottish) | `gaels.tsv`, `gaels.md` | 16 men, 26 women | 10 men (12), 17 women (23) | 30 | 12 | this push |
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -26,6 +27,8 @@ This seat writes only under `docs/chair/2026-12-13/nineteenth/names-research/` a
   and a later age's charters), Geirrid (a wise-woman of the saga).
 - `arab.tsv`: KNOWN rows Sawda, Juwayriya, Maymuna, Khawla, Naila, Barira, Fakhita, Habiba, Shifa, Hamna, Suad.
   Notes asking an eye: Suad (the odes' beloved), Khayzuran, Arib, Inan (court slave women's names).
+- `gaels.tsv`: KNOWN rows Muiredach, Colmán, Cellach; Moninne, Sárnat, Caintigern, Cranat, Ruadnat, Sláine, Fedelm,
+  Cobflaith, Damnat. `gaels.md` names six unmarked clean women's entries that are goddesses or women of the tales.
 - EVERY PEOPLE: SEEN means a search showed the person by name in a scholar's list or account drawn from the work named;
   the work itself was not opened. A reader samples the SEEN rows against such lists.
 - `norse.md` row A: Iðunn stands (SEEN); Nanna and Skuld were searched and leave; the eleven other goddesses leave by
@@ -34,13 +37,16 @@ This seat writes only under `docs/chair/2026-12-13/nineteenth/names-research/` a
 ## FOR THE NAMES' BUILDER
 
 - Arab: plain letters, no mark for ayn or hamza, the ending -a (as Ruqayya, Safiya).
+- Gaels: the early medieval standard forms with accents (as Muirchertach, Étaín); today's list mixes these with
+  modern Irish forms (Donnchadh, Fearghus), which the builder should bring to one. Conchobar replaces the marked
+  "Connor" and Muiredach the marked "Murdoch" (each the age's form of the same name).
 - Norse: the plain spelling of the list's majority (no accents, "th" for the thorn, "d" for eth, the ending -r
   dropped). Row A: thirteen faith entries leave; Iðunn stays, and Idun with it is the same name (keep one).
 
 ## RESUME PLAN
 
 A successor (on any account) starts from this file alone. Read COMMON-NINETEENTH and the start file on the chair's
-record, then this STATE. Rows done are in the table above, each whole. Next row in order: C (Gaels), D (Indo-Aryan), E (Chinese), F (Rus'); then G onward only if no second words seat is seated. For each
+record, then this STATE. Rows done are in the table above, each whole. Next row in order: D (Indo-Aryan), E (Chinese), F (Rus'); then G onward only if no second words seat is seated. For each
 people: `<people>.tsv` (7 columns: name, list, source_kind, source, age, held, note) and `<people>.md`; check no row
 duplicates the list with a duplicate check against `../peoples-count/PEOPLES.tsv` (normalise accents and case); push
 after each people by `git push origin HEAD:refs/heads/lane/names-research-2026-12-14`; one short message to the chair.
