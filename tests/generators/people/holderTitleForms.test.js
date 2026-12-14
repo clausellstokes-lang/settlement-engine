@@ -64,7 +64,7 @@ const KEEP = Object.freeze([
   ['r2r-village-27', 'Radbot von Rundberg', 'male', 'the lord', 'the lord'],
   ['r2r-town-19', 'Bayarmaa Önggirad', 'female', 'the madam', 'the madam'],
   ['r2r-hamlet-11', 'Valeria Cicero', 'female', 'the alewife', 'the alewife'],
-  ['r2r-city-1', "Ide O'Flaherty", 'female', 'the watch commander', 'Lord Marshal'], // an office's title is the office's
+  ['r2r-city-1', 'Mugain ingen Pátraic', 'female', 'the watch commander', 'Lord Marshal'], // an office's title is the office's (NAME FORMS B 1, 2026-12-14: the card's name in the Celtic-inspired row's forms, was "Ide O'Flaherty"; signed by the seat under N-96)
 ]);
 
 beforeAll(async () => { await loadGenerationLawPayloads(); });
