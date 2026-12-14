@@ -10557,3 +10557,37 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
     veil is joined, by this chair or by the next account's.
   - 4. CORRECTED BY NAME: N-130 point 6 says nine ran "at 09:52 UTC"; the clock gave 09:50 when it was written. The
     figure nine stands.
+
+- **N-132 THE NORSE-INSPIRED ROW BUILT AND READ; THREE OF ITS QUESTIONS RULED; ITS SUCCESSOR BRIEFED; THE TENTH PLACE
+  FILLED (written 10:03 UTC on 2026-12-14).**
+  - 1. CLOSED AT ITS LINE: `NAME FORMS BUILD 8 BUILT 623d2e6ff848c585bb9594d965bbd47a2dc37e3c`, the lane's tip
+    `ffe9153c4f1eb27b4dc89fcae9ec951d469e5305` by a later commit of its STATE alone. THE NORSE-INSPIRED ROW, read by
+    the chair from its account and its ten people a tier: IT STANDS. Given names from the people's own pools; the
+    father's name with the ruled ending, a woman's with her own; bynames each "the X"; the mother's name one in a
+    hundred; one name alone at every standing but the ruler's. Over 180 births the other cultures' 120 are byte for
+    byte and that culture's 60 move, the same cards by id; a woman bearing a son's ending: 870 before, none after. Its
+    one spelling, signed by the seat, stands.
+  - 2. RULED, its three questions.
+    - (a) THE BAR OF A RENAMED PERSON'S COPY: the exact count of bracketed people is re-pinned to what the tree gives,
+      as N-43 point 4 (h) signed it for the first row and as it is now signed for every later row, on either lane. THE
+      FLOOR AFTER THE LOST CARD FALLS WITH IT, SIGNED BY THE CHAIR IN ADVANCE WITHIN A BOUND: to the round fifty next
+      below the tree's count, and never to thirty or under; a row that leaves thirty or fewer is a STOP, for then the
+      bar's towns are harvested again and no floor falls. WHY: the name forms draw no whole name twice in a town, so
+      births make fewer namesakes; the bar's own proof is untouched.
+    - (b) THE WALKER OF NAMES IN SENTENCES READS A PERSON OF ONE NAME ALONE AS A PERSON, by the name forms' guarantee:
+      the filter of two words leaves its list of a town's people. SIGNED BY THE CHAIR; red first by its two red cases,
+      one plant; nothing else of the walker changes. NAMED, NOT BUILT: where one person's whole name is another's
+      given name in the same town, the walker cannot tell a half name from the one name; the forms name a person
+      whole.
+    - (c) N-25 POINT 4 (e) IS AMENDED: A WOMAN BEARS "the Skald" AS A MAN DOES, and as rarely; the woman's word of
+      that point is not built, since the seat's search finds a modern reader takes it as dismissive and the plain word
+      serves both.
+  - 3. BRIEFED: NAME FORMS BUILD 9 (`prompts/START-NAME-FORMS-BUILD-9.txt`), by pointer: the row's ten moved reds as
+    point 2 rules the chair's two; the Latin-inspired row; then THE FIVE BEYOND THE SIX, one culture a commit: the
+    Arabic-, the Steppe-, the South-Asian-, the Mesoamerican-inspired, each as the record rules it; where the record
+    leaves a row's rule open, a STOP by message and no rule of the seat's own. The East-Asian-inspired row is not its:
+    that culture is made two, last.
+  - 4. SEATED: NAMES ROWS B 1, `session_01FbPLbdrHELjRoW3GPyV4yb`, 10:00 UTC on 2026-12-14, its lane new at
+    `555ab6d15182eac04975120035376c08b9dbc137`, in the tenth place (N-131 point 3).
+  - 5. NAMES PAIR 2, UNIT 8 PUSHED: the guarantee's own test stands on its lane, three plants, its particulars by
+    message alone. THE CHAIR'S READING OF IT IS OWED before the lane is named to the joiner.
