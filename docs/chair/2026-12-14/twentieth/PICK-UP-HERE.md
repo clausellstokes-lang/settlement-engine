@@ -13,7 +13,7 @@ by itself; the next chair rules on each step.
 4. Read every lane's tip by name before you rely on it, and each lane's STATE, whose RESUME PLAN stands at its foot. A
    seat of another account cannot be reached.
 
-## The seats; the newest entry of the handoff says where each stands (this table as T-16 stands)
+## The seats; the newest entry of the handoff says where each stands (this table as T-17 stands)
 
 RUNNING, or briefed and taking a place as one frees:
 
@@ -25,8 +25,7 @@ RUNNING, or briefed and taking a place as one frees:
 | RUMORS REDESIGN 3 (security: THE KEY'S REACH on the rumors through the one door; the measure again) | `lane/rumors-redesign-2026-12-14` | `START-RUMORS-REDESIGN-3.txt`, with T-16 point 3 |
 | JOIN CURES 12 (the join's red lint cases classed, its own cured by class; the share step's opening) | `lane/join-cures-5-2026-12-14` | `START-JOIN-CURES-12.txt`, with T-16 point 7 |
 | FIFTH JOIN 10 (the joiner; merge 49, the plain surface's last lane, being proved; merge 50 the print's lane, T-14 point 2) | `lane/fifth-join-2026-12-13` | `START-FIFTH-JOIN-10.txt` |
-| NAMES ROWS B 4 (the houses' names: the Mesoamerican-inspired twins now; its successor takes the Steppe-inspired and the six lines of T-16 point 6 (c)) | `lane/names-rows-b-2026-12-14` | `START-NAMES-ROWS-B-4.txt`, with T-16 point 6 |
-| AFRICA WEST RESEARCH 2 and AFRICA EAST RESEARCH 2 (the second sittings, toward the floor of T-8 point 2 (a)) | `lane/africa-west-research-2026-12-14`, `lane/africa-east-research-2026-12-14` | `START-AFRICA-RESEARCH-2.txt` |
+| NAMES ROWS B 5 (the houses' names: the Mesoamerican-inspired twins first, the Steppe-inspired, the six siege lines of T-16 point 6 (c), then its predecessor's order) | `lane/names-rows-b-2026-12-14` | `START-NAMES-ROWS-B-5.txt`, with T-17 points 2 (a) and 6 |
 | NAME FORMS C 5 (the third lane's seven held reds) | `lane/name-forms-c-2026-12-14` | `START-NAME-FORMS-C-5.txt` |
 | NAME FORMS MEET 2 (the last two meetings of the name forms' lanes; the rename bars set at the last) | `lane/name-forms-build-2026-12-13` | `START-NAME-FORMS-MEET-2.txt` |
 | NAMES PAIR 6 (the dossier's search with its guarantee; the units left; the tie rows wait) | `lane/names-pair-2026-12-14` | `START-NAMES-PAIR-6.txt` |
@@ -37,9 +36,10 @@ point 3); NAME FORMS D 2 (T-6 point 6); AFRICA WEST RESEARCH 1 and AFRICA EAST R
 PLAYERS GAIN BUILD 2 (T-10 point 1; T-11 point 1); SERVER-VEIL 33 (T-11 point 3); PRINTED MEASURE 1 (T-11 point 5);
 NAMES PAIR 4 (T-12 point 3); NAME FORMS C 3 (T-12 point 4); RUMORS REDESIGN 2, NAMES ROWS B 3, NAME FORMS D 3 and
 PRINTED MEASURE 2 (T-14 points 2 and 3); SERVER-VEIL 34, NAME FORMS MEET 1, NAME FORMS C 4, NAME FORMS D 4, NAMES PAIR
-5 and PLAYERS GAIN BUILD 3 (T-16 point 1).
+5 and PLAYERS GAIN BUILD 3 (T-16 point 1); NAMES ROWS B 4, AFRICA WEST RESEARCH 2 and AFRICA EAST RESEARCH 2 (T-17
+point 2).
 
-OWED, NOT YET SEATED OR BRIEFED: the houses' names' rows' next seat (the Steppe-inspired twins and the six siege lines
-of T-16 point 6 (c)); the name forms' strays and one people a town, after the last meeting; the East-Asian-inspired
-culture made two (it picks K12-S7's two cases again, T-16 point 1 (d)); the two African-inspired cultures, last, after
-the chair has ruled the research's rows and the owner is shown them.
+OWED, NOT YET SEATED OR BRIEFED: the chair's ruling of the two research lanes' rows, and the owner shown them (T-17
+point 2 (b)); the join's cures' next seat (one guard's eleven files, T-17 point 3); the name forms' strays and one
+people a town, after the last meeting; the East-Asian-inspired culture made two (it picks K12-S7's two cases again,
+T-16 point 1 (d)); the two African-inspired cultures, last.

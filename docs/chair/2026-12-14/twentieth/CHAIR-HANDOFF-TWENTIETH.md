@@ -1226,3 +1226,66 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     chair names; THE LAST MEETING, where the rename bars are set); NAMES PAIR 6 (`prompts/START-NAMES-PAIR-6.txt`: the
     dossier's search with its guarantee, then the units left). EIGHT RUN as this is written: RUMORS REDESIGN 3,
     SERVER-VEIL 35, VEIL LENS MEASURE 1, FIFTH JOIN 10, JOIN CURES 12, NAMES ROWS B 4 and the two research seats.
+- **T-17 THREE CLOSES AND FOUR SEATED; THE VEIL'S STOP AT A FILE BROUGHT IN RULED; THE LENS MEASURE'S FIRST TABLE
+  RULED AND A ROW ADDED TO THE CHAIN'S ONE CHANGE; THE ARABIC-INSPIRED ROWS READ; ONE SUCCESSOR BRIEFED (written 20:08
+  UTC on 2026-12-14).**
+  - 1. SEATED at 20:04 and 20:05 UTC, on the record at `f698c7ae59bb20f0187c18dae6eae6af40867dbc`, each by pointer,
+    each start file's sha256 in its seating message: PLAYERS GAIN BUILD 4, NAMES PAIR 6, NAME FORMS C 5 and NAME FORMS
+    MEET 2. The one who merges takes the fourth lane now and the third at the tip the chair names at NAME FORMS C 5's
+    close. The measure of PLAYERS GAIN BUILD 4's first unit went to it by message alone.
+  - 2. THE CLOSES, each lane's tip read by name.
+    - (a) NAMES ROWS B 4 BUILT at `225f194878d739d89075b5ff65c0d5deaf9e459d`: the siege lines' guard; the
+      Arabic-inspired twins whole; the Market square on the chair's word (T-16 point 6 (b)). READ BY THE CHAIR, every
+      line a reader sees of the Arabic-inspired rows as `TWINS-BUILT.md` lists them (Covered market and Covered
+      markets, Date-wine house and its seller, Relay inn, Town head and notables, School of arms, Great burial grounds
+      with its two siege lines, Great prayer hall, Grand prayer hall, College of music, Great arena), AND THEY STAND
+      AS SIGNED. The two guard cases, read, stand: a house's siege lines are read as lines of that house, and one case
+      holds the two signed siege lines in each of the four cultures as it is built; no test is skipped. ONE NOTE FOR
+      THE OWNER, his to strike, as with the Wrestling school of T-16 point 6 (a): the School of arms still recruits
+      "from prisoners, debtors, and volunteers", as the house it stands for does. NOT BEGUN at its line: the
+      Mesoamerican- and the Steppe-inspired twins and the rest of its order, its successor's (point 6).
+    - (b) AFRICA WEST RESEARCH 2 RESEARCHED at `6e225c842cdf62a2e9891cf5fbb7b625936a2a94` and AFRICA EAST RESEARCH 2
+      RESEARCHED at `0fead8dc3ade2c7bd023388ba3a5c42dbd07b937`, each at its line. Counted as T-8 point 2 (a) counts,
+      by the seats' tables: the Hausa lists stand at or above the floor (men 54, women 33); the Yoruba men at 56 and
+      the women at 24, six short; the Mande lists short (24 and 17); the highland lists at or above the floor (58 and
+      31); the Nile lists short (9 and 14). THE CHAIR RULES THE ROWS IN ITS NEXT ENTRY, after reading both lanes'
+      files for the owner. NO ROW IS WIRED BEFORE THE OWNER IS SHOWN THEM (his order).
+  - 3. THE JOIN. FIFTH JOIN 10 pushed MERGE 49, the plain surface's last lane, the join at
+    `a0e86455f4bd09a54730da10eeb88b6959e53ac9`: no conflict; the security folder by name green but for the join's own
+    two, so N-141 point 1 (b) holds; the merge itself cured three rows of the anchors' walker. Merge 50, the print's
+    lane, is next (T-14 point 2). JOIN CURES 12 pushed its own two classes cured (`0dbefb32215a` and `3b3c1a529c34`),
+    which the chair reads at its close; it merges the join once at that tip and builds the coach's one line upon it;
+    one guard's eleven files are named owed to its successor.
+  - 4. THE VEIL: SERVER-VEIL 35's QUESTIONS AND ITS STOP, RULED.
+    - (a) The mint's length is verified at the later tip and built once, as T-16 point 1 (a) orders. BOTH MEASURES OF
+      T-15 point 2 (c) ARE VEIL LENS MEASURE 1's: SERVER-VEIL 35 makes neither, and its predecessor's plan is
+      corrected to that extent.
+    - (b) ITS STOP UNDER T-15 point 2 (e), RULED. Measured by it: the command that writes a file brought in from an
+      account's export on the hosted side admits no seed in its entry, and no other hosted caller mints one where a
+      seed is required. RULED: NEITHER A ROW OF THE CHAIN NOR A NAMED LIMIT, IF A MEASURE HOLDS. The rule that an
+      import drops every seed (point 129, rulings 129-S9 and 129-S10) speaks of A SEED THAT A FILE NAMES, AND IT
+      STANDS. T-15 point 2 (e) gives the copy A SEED OF ITS OWN, minted by the page at that step. So THE PAGE STAMPS
+      THE COPY'S OWN SEED ON THE RECORD IT SENDS, after every seed of the file's is dropped; the entry's own two
+      fields stay empty as the command requires; THE COMMAND'S MIGRATION STAYS LETTER FOR LETTER. Measured first, by
+      message: that the command admits it as it stands; what the ordinary save does next; whether a revert keeps it,
+      to the guarantee THE COPY'S OWN SEED OUTLIVES A REVERT, AND NO SEED A FILE NAMES IS ON THE COPY OR ONE REVERT
+      AWAY; what regenerating such a copy does (never the original; whether it regenerates at all stays as today). If
+      the command does not admit it, that is a STOP, and only then a row of the chain.
+    - (c) The hosted pass that mints where no seed is sent takes the new length when the hosted bundles are rebuilt at
+      the one signing (T-15 point 3 (b)): no row.
+  - 5. THE LENS MEASURE'S FIRST TABLE (the resting veil, over its 36 towns, rung by rung), RULED. ONE ROW FOR THE
+    CHAIN'S ONE CHANGE, by its label and its word: THE KIND OF A VEILED POWER. THE READERS' RECORD GIVES A POWER NO
+    KIND AND NO MARK BUT WHAT THE READERS' PAGE PRINTS FOR IT. SERVER-VEIL 35's, ITS PLAN FIRST BY MESSAGE, and
+    nothing of it built before the chair rules the plan. Ordered of the measure seat: its third measure (T-16 point 4
+    (b)) before its second, since a builder waits on it; then one quick pass over the makers of the maker's lines it
+    did not try, which are in the reach of T-15 point 2 (c). THE ROWS OF THE LENS MEASURE ARE NOT YET ALL RULED: the
+    chain's last cure is not pushed and the proofs are not started.
+  - 6. BRIEFED: NAMES ROWS B 5 (`prompts/START-NAMES-ROWS-B-5.txt`), the successor of NAMES ROWS B 4: the
+    Mesoamerican-inspired twins first, then the Steppe-inspired, then the three older cultures' siege lines of T-16
+    point 6 (c), then the rest of its predecessor's order. SEATED WHEN THIS ENTRY IS PUSHED. TEN RUN THEN: SERVER-VEIL
+    35, VEIL LENS MEASURE 1, RUMORS REDESIGN 3, PLAYERS GAIN BUILD 4 and NAMES PAIR 6 (security); FIFTH JOIN 10 and
+    JOIN CURES 12 (the join); NAME FORMS C 5, NAME FORMS MEET 2 and NAMES ROWS B 5 (the name forms and the houses'
+    names).
+  - 7. A CORRECTION BY NAME (rule 29): two of the chair's messages of this stretch, to VEIL LENS MEASURE 1 and to JOIN
+    CURES 12, carried a time for which the clock was not read. Both were sent between 20:01 and 20:03 UTC, and no
+    ruling rests on either time.
