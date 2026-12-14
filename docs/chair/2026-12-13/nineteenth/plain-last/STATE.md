@@ -11,8 +11,8 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
 |---|---|---|
 | 1 | THE BASE | DONE 10:44 UTC: `npm ci` 0; the three push gates 0 (types 167 of 167, strict 1113 of 1113, lint 0 errors 40 warnings, the base's) |
 | A | THE HELPS OF THE PAGE THAT MAKES A SETTLEMENT (the first screens' rows 3, 4, 11) | BUILT, pushed `fe73909eb8` |
-| B | THE WORDS THE FIRST SCREENS' READER FOUND (rows 6, 7, 10, 13; and rows 18 to 21 by the seating message) | BUILT, pushed `a2dd0893a5`, but ROW 21, A STOP ON THAT ROW ALONE (sent 11:05 UTC) |
-| C | THE GUIDE'S OWN REWRITE, by sections, with the first screens' rows 24 and 30 (the chair's message of 10:58 UTC; N-136 2 (b), (h)) | SECTION 1, QUICK START: BUILT, pushed `b9d80ce2c8`. SECTION 2, POWER USER: BUILT (this push) but ONE TIP, A STOP ON ITS ROW ALONE. Sections 3 to 5 OWED |
+| B | THE WORDS THE FIRST SCREENS' READER FOUND (rows 6, 7, 10, 13; and rows 18 to 21 by the seating message) | BUILT, pushed `a2dd0893a5`; ROW 21 BUILT after the chair's signing (11:20 UTC), the close's push |
+| C | THE GUIDE'S OWN REWRITE, by sections, with the first screens' rows 24 and 30 (the chair's message of 10:58 UTC; N-136 2 (b), (h)) | SECTION 1, QUICK START: BUILT, pushed `b9d80ce2c8`. SECTION 2, POWER USER: BUILT, pushed `da572caadd`, but ONE TIP, A STOP ON ITS ROW ALONE. Sections 3 to 5 LEFT, by name below |
 
 ### UNIT A: THE HELPS (words; red first released, N-96 (c); the baseline's one taking signed by the chair, N-135 2 (e))
 
@@ -64,10 +64,12 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
 - ROW 20, the Magic tab's heading "ENVELOPE": "Standing". READ FIRST: the heading stands over SIX rows (Availability,
   Legality, Institutional control, Service cost, Risk, Religious acceptance), so "Access and law" would name three of
   six; "Standing" (how magic stands in the place) names the whole. A word of mine, listed (N-96 (b)).
-- ROW 21, AI NOTES: A STOP ON THIS ROW ALONE, NOT BUILT. The sentence in the code is FIVE clauses, not four: the
-  reader's quote elided, with "...", "including shared narration if you publish it; otherwise it stays DM-private", a
-  sentence on what a share shows, which is NOT TOUCHED until the chair's word (START-PLAIN-LAST-1, 5 (f)); the ruled
-  words would drop it. Sent to the chair, old beside new.
+- ROW 21, AI NOTES: STOPPED at 11:05 UTC (the reader's quote had elided "including shared narration if you publish it;
+  otherwise it stays DM-private", a sentence on what a share shows); SIGNED BY THE CHAIR at 11:20 UTC as proposed, the
+  share's clause letter for letter; BUILT in the close's push (`NotesTab.jsx`). Its pin in
+  `tests/edgeFunctions/contracts.test.js` re-aimed (SIGNED). Holders (the four tests naming `NotesTab`, the contracts,
+  the guard): green but `dossierDeviceCeilings` 1, the base's. The frozen sample towns `city.town.json` and
+  `thorp.town.json` hold the old sentence: FOR THE JOIN'S ONE TAKING, not taken.
 - HOLDERS BY NAME (115 files: every test naming a changed file, the pricing and landing copy tests, the guard and its
   neighbours; 2006 cases): 20 red, ONE MINE, re-aimed (`landingNarrateRefusal`, the ruled sentence) and green on its
   rerun. The other 19 are red BY THE SAME NAMES at `fe73909eb8` in a scratch worktree (`magicMeasuresApart` 1,
@@ -157,6 +159,7 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
 | `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js` | the Guide's and the voiced essay's three rows; CEILING 28, CEILING_LINES 29 | (rows out); 25, 26 | unit C section 1: the lines rewritten |
 | `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js` | the Power user's two rows; 25, 26 | (rows out); 23, 24 | unit C section 2: the lines cut |
 | `tests/components/doorsGuideHowToUse.test.jsx` | marks after "map placement come with Cartographer." and the World Map step; counts 8 and 7 | both absent while shut (anchored); 6 and 5; the step prints when opened | unit C section 2: 5 (e), no step through a shut door |
+| `tests/edgeFunctions/contracts.test.js` | `/Woven into AI narration as established campaign flavor/`, `/Settlement facts still win/`, `/may therefore appear in generated prose, including shared narration if you publish it/` | `/Woven into AI narration as campaign flavor/`, `/settlement facts win where they conflict/`, `/may appear in generated prose, including shared narration if you publish it/` | unit B row 21: the chair's signed words |
 | `tests/components/aboutCurrent.test.jsx` | liveness anchor `{LIBRARY}</strong> tab` | `<strong>Edit Names</strong>` | unit C section 2: the bold Library form left; the exclusion unchanged |
 
 ### FOR THE JOINER, PLAIN LAST 2
@@ -175,12 +178,29 @@ by name and equal to the checkout. Its reds are PLAIN LAST 1's (N-96 (d)).
 | `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js`, `tests/components/landingNarrateRefusal.test.jsx` | unit B |
 | `src/components/HowToUse.jsx`, `src/components/howto/HandbookVoiced.jsx`, `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js` | unit C, section 1 |
 | `src/components/HowToUse.jsx`, `tests/lint/appVoice.register.json`, `tests/lint/appVoice.walker.test.js`, `tests/components/doorsGuideHowToUse.test.jsx`, `tests/components/aboutCurrent.test.jsx` | unit C, section 2 |
+| `src/components/new/tabs/NotesTab.jsx`, `tests/edgeFunctions/contracts.test.js` | unit B, row 21 |
 
 STORED PICTURES THAT MAY RED (none run, none taken): any picture of the page that makes a settlement with a "?" opened
 (unit A); of the pricing page, the at-cap panel, the landing's Narrate refusal or Realm, the create page's note, the
 Session Ledger, the Outlook (tab and print) or the Magic tab (unit B). A STORED CENSUS FIGURE, not taken:
 `scripts/census/sameness-census.register.json` names "Judged at the first survey; not re-run since." as the sentence of
 three slots (its file says nothing edits it by hand; `--write` at the join).
+
+### THE CLOSE OF PLAIN LAST 2 (at my line, 300,000 by my own estimate)
+
+THE GUIDE'S SECTIONS, ONE BY ONE:
+- 1, Quick start (with the nav's line and the house-voice essay): DONE, `b9d80ce2c8`.
+- 2, Power user: DONE, `da572caadd`, but its Tip on a Rival, a Patron and a Cold War, a STOP on that row alone, sent
+  11:18 UTC: the effects it names come from the generator's neighbour seam, which no control reaches; a link makes none.
+- 3, The living world (`howto/LivingWorldTab.jsx` and the section's lead; the nav's line "The premium layer"): LEFT.
+  Read first: the whole section stands behind the shut Realm door (its block mark), and 5 (e) hides a section whole
+  behind a shut door by the doors' one record; `aboutSplit` pins that every published anchor renders, so the hiding
+  meets that pin.
+- 4, Reference (register row "Every catalog the engine uses is in the"; the "Campaigns" row says what section 2 now
+  says; the Realm's map group behind its door; the share entry's sentences NOT TOUCHED): LEFT.
+- 5, Frequently asked questions (the account FAQ's keys, shared with the Account page): LEFT.
+
+FOR THE OWNER'S SIGNING: none.
 
 ### RESUME PLAN, PLAIN LAST 2 (for a successor on another account, from this file alone)
 
@@ -194,7 +214,7 @@ three slots (its file says nothing edits it by hand; `--write` at the join).
    `LookNotes.jsx` if it holds a copy).
 4. UNIT C, the Guide by sections (PLAIN LAST 1's start file, unit 5 (a) to (f)), with the chair's rows 24 (no control the
    app does not hold; list each cut) and 30 (the machinery's names take "the simulator" or go). SECTION 1 (Quick start)
-   AND SECTION 2 (Power user) ARE BUILT; section 2's Tip on what a Rival, a Patron and a Cold War do WAITS ON THE CHAIR'S
+   AND SECTION 2 (Power user) ARE BUILT, and unit B's row 21; section 2's Tip on what a Rival, a Patron and a Cold War do WAITS ON THE CHAIR'S
    WORD (a promise the code does not keep after a link; `handbookClaimsParity` pins it). OWED, in order: SECTION 3, The living world (`howto/LivingWorldTab.jsx`; the nav's
    line "The premium layer"); SECTION 4, Reference (register row "Every catalog the engine uses"; the share entry's
    sentences NOT TOUCHED); SECTION 5, FAQ (the account FAQ's keys, shared with the Account page). Each Guide line the

@@ -144,9 +144,10 @@ The "?" of each is also spoken by its new title where no other name is handed ("
 | the Session Ledger, kind "incident", a settlement not canonized, beside the disabled "Record it" | Canonize this settlement to write a chronicle line. (shown to every reader) | the same line, shown only when the settlement is saved; an unsaved draft shows no line |
 | the dossier, Systems, Outlook (and the printed dossier's viability chapter) | Judged at the first survey; not re-run since. | Judged at the first survey. |
 | the dossier, Systems, Magic, the heading over its six rows | ENVELOPE | STANDING |
+| the dossier, Notes, AI Notes (Campaign Context), the line under the field | Woven into AI narration as established campaign flavor. Settlement facts still win where they conflict. It may therefore appear in generated prose, including shared narration if you publish it; otherwise it stays DM-private. You confirm it before each AI run, and DM Notes are never included. | Woven into AI narration as campaign flavor; settlement facts win where they conflict. It may appear in generated prose, including shared narration if you publish it; otherwise it stays DM-private. You confirm it before each AI run, and DM Notes are never included. |
 
-In the create page's row, "Sign in" is the link. ROW 21, the AI Notes' line, is not built: a stop on that row alone
-(its words hold a sentence on what a share shows).
+In the create page's row, "Sign in" is the link. The AI Notes' row was built after the chair's signing (11:20 UTC); the
+share's clause is letter for letter.
 
 ## PLAIN LAST 2, UNIT C: THE GUIDE, SECTION 1, QUICK START
 
