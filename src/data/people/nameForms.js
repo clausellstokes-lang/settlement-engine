@@ -54,6 +54,15 @@ export const NAME_PART_DECLARATIONS = Object.freeze({
     ]),
     marks: Object.freeze(['the Younger']),
   }),
+  south_asian: Object.freeze({
+    particles: Object.freeze([
+      Object.freeze({ words: 'son of', reads: 'father', plain: true }),
+      Object.freeze({ words: 'daughter of', reads: 'father', plain: true }),
+      Object.freeze({ words: 'from', reads: 'place', plain: true }),
+      Object.freeze({ words: 'of', reads: 'place', plain: true }),
+      Object.freeze({ words: 'the', reads: 'byname', plain: true }),
+    ]),
+  }),
   greek: Object.freeze({
     particles: Object.freeze([
       Object.freeze({ words: 'son of', reads: 'father', plain: true }),
