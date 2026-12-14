@@ -156,9 +156,58 @@ each with its test; nothing on the chain for passage. IT LANDS ONLY AFTER the cu
 on both sides and the migration that holds them is applied by the owner's hand (part G): a stamp written before would be
 served uncut.
 
+## C. WHAT THE VEIL MEETS (CONFIRMED over the 528 towns unless marked READ; the veil's lane read by name at `a0b5aa5ed7e495dab1d42ca01a285d63fd77824f` before this part, unchanged since seating, its unit 2 not yet pushed; written 2026-12-14 08:19 UTC)
+
+WHAT A READER'S PAGE WITHHOLDS, AS IT MEETS THESE LINES (READ). A person is never taken off a reader's record (the
+existence floor); A PERSON THE PAGE WITHHOLDS is A VEILED CARD: a card whose house carries the veil bit
+(`src/domain/people/cardPowers.js :: cardInstitutionVeilOf(card) === 'veiled'`, the one predicate every writer of a card's
+house stamps; the projection's `veiledCardIdsOf` and the chain read the same stored bit). Its name stays; its standing in
+the powers, its house's title and role, and (ROW T) every tie with it as an end are withheld. The record's MASK rewrites a
+HIDDEN POWER'S NAME, in any letter case and in the door's spelling, in every string of the record, the stamp included, on
+both sides. Over the 528 towns: 1,101 veiled cards (thorp 15, hamlet 23, village 16, town 90, city 363, metropolis 594);
+every hidden power is of a kind that posts no one (54 of 54).
+
+EVERY FORM AND SLOT OF PART A, ASKED WHETHER IT CAN NAME OR TELL OF A WITHHELD THING. Each row is a label; where a row
+holds a HOW, its particulars went to the chair by message alone and stand in no file.
+
+| label | what | over the 528 towns | proposed |
+| --- | --- | --- | --- |
+| C1 BOND NAMES A VEILED CARD | a bond's line that names a veiled card, and a veiled card's own bond's line that names anyone (RULED (iii): withheld whole, on both cards) | 311 lines, both cards counted (thorp 2, hamlet 2, village 7, town 22, city 92, metropolis 186), of 4,067 | THE CUT IN THE COMPOSER (below) |
+| C2 WHAT A VEILED CARD BEARS | a veiled card's roots' line; its bond's line | 1,087 of the 1,101 bear a roots' line; 282 a bond's line, 156 of them naming a person, 126 naming no one | the roots' line KEPT; the bond's line KEPT where it names no one, WITHHELD WHOLE where it names anyone (C1) |
+| C3 THE MASK | a name a line holds that the record's mask rewrites | 0 bond lines; 0 cards' own names | NO BUILD: the mask meets the site where it rides, on both sides; the line and the card print one name |
+| C4 "ON A POSTING" | the roots' why that reads a power of a posting kind in the family | 424 lines; 0 tell a power the reader's page withholds (295 by the card's own power, shown; 129 by a kin's power, shown; 12 of those on veiled cards) | KEPT, NO BUILD |
+| C5 A ROOTS' LINE ABSENT | a finding, by message | by message | THE GUARANTEE BELOW; THE RULE THE CHAIR'S, built in the composer |
+| C6 A FIELD THE LINE IS DRAWN FROM | a finding, by message | no card by default (no default hides it) | a roots' line WITHHELD WHOLE on a card whose appearance (`physical`) the share hides, by card or by class: a share's choice, so at serve time on both sides, in part D's arm |
+| C7 A BOND'S LINE ABSENT | a weak finding, by message | by message | KEPT, NO BUILD (its ground by message) |
+
+PROPOSED GUARANTEES, in the record's grammar:
+- (C1) A BOND'S LINE THAT NAMES A VEILED CARD, AND A VEILED CARD'S BOND'S LINE THAT NAMES ANYONE, NEVER REACH A READER'S
+  RECORD, ON ANY ROAD, IN ANY FORM, REVEAL DM ON OR OFF.
+- (C2) A VEILED CARD BEARS ITS ROOTS' LINE, AND A BOND'S LINE THAT NAMES NO ONE.
+- (C5) ON A READER'S PAGE, WHETHER A CARD BEARS A ROOTS' LINE TELLS NOTHING THE PAGE WITHHOLDS, BY THE RULE THE CHAIR RULES.
+- (C6) A ROOTS' LINE IS WITHHELD WHOLE ON A CARD THAT WITHHOLDS A FIELD THE LINE IS DRAWN FROM.
+
+WHERE THE CUT STANDS (C1, C5): IN THE COMPOSER, ON THE MAKER'S SIDE, BY THE CARD'S OWN STORED BIT. The site's entry of a
+person whose bond's line names a veiled card loses `bond` and `with`; so does a veiled card's entry whose line names anyone.
+The stored stamp then never holds the line, so THE CHAIN AND THE CLIENT'S WRITER SERVE IT AS STORED AND AGREE WITH NO CODE OF
+THEIR OWN. Every person a share can withhold carries the bit at the save (a share's choice can lift a veiled end, never veil
+another), so the cut at the save withholds at least what any share withholds: it fails closed. ITS COST, by the ruled
+words: a line withheld by the cut does not come back when the maker lifts the veiled end or turns Reveal DM on; (i) admits
+"none". NAMED, NOT PROPOSED (beyond the release bar): the cut at serve time on the chain and the twin alike, so that the line
+comes back with a lift, as ROW T's ties do.
+WHETHER THE RECORD'S OWN MASK MEETS THE WORDS (asked by the start file): it meets a hidden POWER's name wherever the words
+ride, with no change; it does not meet a veiled PERSON, whose name the existence floor shows, so (C1) needs a cut of its own;
+proposed as above, on the client's writer alone, the chain serving what is stored.
+
+THE SMALLEST BUILD FOR PART C: in the composer's site, C1's cut by the bit (about 6 lines) and C5's rule as the chair rules it
+(about 3 to 8 lines), each red first on a planted case, one plant a cut; C6 rides part D's arm (about 4 lines a side). C2, C3,
+C4 and C7 build nothing.
+
 ## RESUME PLAN (kept current at every push)
 
-Parts done: A, B. Next: C (what the veil meets; read the veil's lane tip again first and name the
-commit read), D (the maker's hiding), E (the exports and other faces), F (the lifting of a rumor; read the veil's tip
-again), G (the order of the build). The towns are made again by the recipe above in about a minute. Particulars sent by
-message alone: none yet.
+Parts done: A, B, C. Next: D (the maker's hiding), E (the exports and other faces), F (the lifting of a rumor; read the
+veil's lane tip again first and name the commit read), G (the order of the build), then the close message `PLAYERS GAIN
+MEASURE 1 MEASURED <sha>`. The towns are made again by the recipe above in about a minute.
+PARTICULARS SENT BY MESSAGE ALONE, by label (a successor on another account measures only these again, from the code and the
+towns): C5 (its counts, its cause and the options for its rule); C6 (how the line meets the hidden field); C7 (its count
+and its ground).
