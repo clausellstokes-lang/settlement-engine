@@ -11,7 +11,8 @@
 // rows: how many records are written public (64: the first 24 that hide a power, then the first 40 that hide nothing; else
 // the first <rows> in name order). Three owners own the records by turn; 12 public maps of 5 members each; every record also
 // has a party link; the reader-shape plant `facet_culture` is written to the sharer's facet column.
-import { readFileSync, readdirSync, appendFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, appendFileSync, writeFileSync, existsSync, renameSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 const [mode, dir, rowsArg, upToArg, outFile, def = 'hosted'] = process.argv.slice(2);
@@ -90,7 +91,13 @@ const ZERO = new Set(['updatedAt', 'updated_at', 'published_at', 'created_at', '
   ...(process.env.BLANK_PSEUDONYM === '1' ? ['author_name'] : [])]);
 const zero = (v) => (Array.isArray(v) ? v.map(zero) : v && typeof v === 'object'
   ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ZERO.has(k) ? 0 : zero(x)])) : v);
-const sha = (v) => createHash('sha256').update(JSON.stringify(zero(v))).digest('hex').slice(0, 16);
+// STORE=<dir> (SERVER-VEIL 31): also keep each answer, zeroed, by its hash (gzip), so a difference is counted field by field
+const sha = (v) => {
+  const s = JSON.stringify(zero(v)); const h = createHash('sha256').update(s).digest('hex').slice(0, 16);
+  const f = process.env.STORE && join(process.env.STORE, `${h}.json.gz`);
+  if (f && !existsSync(f)) { const tmp = `${f}.${process.pid}`; writeFileSync(tmp, gzipSync(s ?? 'null')); renameSync(tmp, f); }
+  return h;
+};
 const call = async (role, uid, sql, args) => as(role, uid, () => q(sql, args));
 const isRef = (v) => Boolean(v) && !Array.isArray(v) && typeof v === 'object' && 'refused' in v;
 const tryCall = async (role, uid, sql, args) => {

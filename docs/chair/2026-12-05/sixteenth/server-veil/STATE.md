@@ -3519,3 +3519,79 @@ town by town and field by field; anything else is a STOP. Then the owner's table
 the sanitizer's body alone moves. Then the cost row and its pin. Then the owner's row: what a players' page showed of such a tie
 and shows now, in a person's words, and the counts by the town's size. The migration stays off the owner's checklist until ROW T
 is cured, read and proven; it is applied by the owner's hands alone.
+
+# SERVER-VEIL 31 (seat of the nineteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating 9a11a0403157b61e5717abcade29247d8f71c5be, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name, no fast-forward needed; opened 2026-12-14, its first measure at 09:09 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee. This seat's rows, in the chair's order: THE PROOFS, ONCE,
+FOR BOTH CURES TOGETHER; ROW K, a measure while the run went; then the lane's meeting with the joined tree, measured and not
+made. Every particular goes to the chair by message only (COMMON point 7). CONFIRMED = executed here, on LOCAL PGlite chains in
+this container.
+
+## THE CHAIR'S WORD ON UNIT 2 (by message at seating, 09:08 UTC)
+- UNIT 2 (9a11a0403): READ BY THE CHAIR LINE BY LINE: IT STANDS. The one reading asked (the veil's defaults on a Reveal DM share,
+  and every tie back there only with the maker's lifts): IT STANDS, on the ground of one default set on every share.
+
+## THE BASE (written 2026-12-14 10:50 UTC)
+SERVER-VEIL 30's figures taken as this seat's (N-96 (d)): the tip is the one its STATE names. This seat changes no source and no
+test.
+
+## THE PROOFS, ONCE, FOR BOTH CURES TOGETHER, AT 9a11a0403 (written 2026-12-14 10:50 UTC; CONFIRMED)
+THE HASH RUN: from 1c9673230 (the proofs whole) to 9a11a0403 (the lane's tip: ROW T and unit 2), both chains, the lane's 240 and
+the reader's 570 records by `measure/gen-records.mjs`; worktrees `base` and `tip` in this seat's scratch with node_modules
+linked; `S=<scratch> STORE=<scratch>/store sh measure/jobs.sh base tip`, 09:12 to 10:42 UTC, 116 of 116 jobs exit 0, no
+restart; then `python3 measure/compare.py base tip`. Keys: lane 2,522, reader 5,878, on each chain, none missing.
+THE TOOLS, one opt-in and two readers added (measure tools, not product): `roads.mjs` keeps each answer, zeroed, by its hash
+where `STORE` is set (no hash moves: the hash is taken of the same text as before); `fieldcompare.py` reads back every answer
+whose hash differs and counts each kind of difference field by field, town by town; `deepcheck.py` reads every served record
+on the per-record roads and the maps' members, base against tip, tie by tie, and counts each tie, lead and composed line by the
+guarantee it falls under, any other difference counted as a VIOLATION.
+THE COMPARE, each chain alike (hosted and without the defaults equal, figure for figure):
+| set | roads with no difference | roads that differ | towns that differ (per-record roads) |
+| --- | --- | --- | --- |
+| lane (240) | listing, the owner's lists, the creator's works | the five per-record roads, the maps, their imports and pages | 205 of 240 |
+| reader (570) | listing, the owner's lists, the creator's works | the same | 478 of 570 |
+WHAT DIFFERS, FIELD BY FIELD (`fieldcompare.py`, every road, both roles, both chains): ONLY these kinds, and no other (0 kinds
+outside them): a tie left out of the record's ties; a kept tie's line of tension left out; the lead left out; the lead's
+phrasing and its tension left out; the pressure sentence left out. Nothing is added; no other field moves.
+COUNTED ON ONE ROAD AND ONE ROLE (the gallery read, as a visitor), each chain alike:
+| set | ties served at base | ties left out | ties served at tip | tension lines left out | lead left out | lead's two lines left out | pressure sentence left out |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| lane | 7,104 | 3,173 | 3,931 | 3,931 | 44 | 76 | 18 |
+| reader | 16,000 | 7,168 | 8,832 | 8,832 | 96 | 182 | 74 |
+The lane's figures agree with the owner's row of SERVER-VEIL 30 (7,104 today; 3,931 after unit 2).
+TIE BY TIE (`deepcheck.py`, every road and the maps' members, both roles; each chain alike; records read: lane 2,460, reader
+5,430):
+| set | ties left out, of the class by stored type | ties left out, a withheld end | kept ties, their tension alone gone | lead left out with its tie | lead kept, its lines alone gone | pressure sentence left out, holding a removed line | VIOLATIONS |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| lane | 25,581 | 6,331 | 39,764 | 451 | 769 | 197 | 0 |
+| reader | 54,544 | 13,908 | 83,868 | 909 | 1,738 | 701 | 0 |
+The VIOLATIONS counted, each 0 on every set and chain: a tie left out that is neither of the class nor a withheld end; a kept
+tie changed beyond its tension; a tie of the class kept; a tie with a withheld end kept; a lead kept whose tie left; a lead left
+whose tie stayed; a lead changed beyond its two lines; a pressure sentence left out holding no removed line, or kept holding one;
+any other field of a record differing; a tie or a lead new at the tip.
+THE OWNER'S TABLE, CHECKED WHOLE: `measure/catalog.mjs <out> hosted|nodefaults` in 1c9673230 and 9a11a0403; md5 of each body; 13
+failures on each chain in each tree, as before. Every row alike on both chains. Base to tip, these and no other:
+  _gallery_sanitize_public_json(jsonb,text[])            e867759194998ece21843f122b293917  ->  ea696e3bd3cc863695c730eab61d9fef  (ROW T)
+  _gallery_veil_fields(jsonb,jsonb,jsonb,boolean)        88dfae05268d5d6ce8e4a79a5263b932  ->  be4e985beecfc56eea22d9a5f58f148f  (unit 2)
+Each: its body alone moves (grant, rights and search path equal). Nothing is new and nothing leaves.
+THE COST ARM: `tests/security/servedReadCost.pglite.test.js` in the tip's worktree, 6 of 6; its file unchanged from 1c9673230
+to the tip. THE PIN IS NOT MOVED. FOR THE OWNER'S SIGNING from the cost: nothing.
+SIGNED BY THE SEAT (N-96): nothing.
+
+## ROW K (written 2026-12-14 10:50 UTC)
+ROW K: MEASURED. HOLDS.
+
+## SERVER-VEIL 31: RESUME PLAN (written 2026-12-14 10:50 UTC)
+| label | word |
+| --- | --- |
+| UNIT 2 | read by the chair: STANDS |
+| THE PROOFS FOR BOTH CURES | RUN ONCE AT 9a11a0403: WHAT DIFFERS IS EXACTLY THE GUARANTEED; THE TABLE EXACTLY THE TWO BODIES; THE COST ARM GREEN, ITS PIN UNMOVED |
+| ROW K | MEASURED: HOLDS |
+| THE MEETING WITH THE JOINED TREE | NEXT: measured, not made |
+A successor without this seat's messages starts here: read this section whole. Then THE MEETING WITH THE JOINED TREE, MEASURED
+AND NOT MADE: read `lane/fifth-join-2026-12-13` by name; in a scratch worktree outside the repository, git's own merge of the
+lane's tip with the join's tip; every file both sides changed, named; every conflict with its size; whether the merged tree's
+packet manifest validates; and, on the merged scratch tree, the arms of every cure of this lane by name, the drift pin of the
+two allowlists, the cost row and the edge guard, green or red by count. Write it here as FOR THE JOINER, in figures and file
+names only; commit no merge and resolve nothing on the lane; send the measure to the chair in one message that asks its word.
+The migration stays off the owner's checklist until the chair says otherwise; it is applied by the owner's hands alone.
