@@ -1,0 +1,47 @@
+people	culture	men clean	men all	women clean	women all	family clean	family all
+Arab	arabic	99	108	44	82	63	68
+Arab	candidates from other cultures	0	2	0	1	0	1
+Breton	celtic	1	1	1	1	0	0
+Chinese	candidates from other cultures	0	1	0	1	0	0
+Chinese	east_asian	54	66	36	43	43	43
+Dravidian	south_asian	3	3	5	6	11	13
+English	candidates from other cultures	0	5	0	1	0	2
+English	celtic	0	1	0	0	0	0
+English	germanic	0	0	1	1	0	0
+English	norse	0	1	0	0	0	0
+German	candidates from other cultures	0	0	0	1	0	0
+German	germanic	112	118	75	93	90	96
+German	norse	0	0	1	1	0	0
+Greek	candidates from other cultures	0	1	0	3	0	2
+Greek	greek	15	87	24	76	0	67
+Greek	latin	2	2	1	1	1	1
+Indo-Aryan	candidates from other cultures	0	0	0	1	0	0
+Indo-Aryan	south_asian	57	97	49	84	55	65
+Irish	candidates from other cultures	0	2	0	0	0	0
+Irish	celtic	54	73	53	72	0	52
+Italian	candidates from other cultures	0	1	0	2	0	0
+Japanese	east_asian	13	23	7	28	0	19
+Korean	east_asian	19	19	4	13	20	20
+Latin	candidates from other cultures	0	0	0	1	0	0
+Maya	mesoamerican	19	19	31	40	50	62
+Mixtec	mesoamerican	1	1	0	0	0	0
+Mongols	steppe	46	74	21	62	27	34
+Nahua	mesoamerican	35	41	14	18	1	3
+Norse	candidates from other cultures	0	1	0	3	0	0
+Norse	norse	82	94	74	84	59	67
+Persian	arabic	1	1	1	1	0	0
+Persian	candidates from other cultures	0	4	0	4	0	10
+Roman	candidates from other cultures	0	0	0	5	0	0
+Roman	latin	109	109	78	81	80	81
+Rus'	candidates from other cultures	0	0	0	1	0	0
+Rus'	slavic	48	59	24	44	59	60
+Scottish	candidates from other cultures	0	0	0	0	0	8
+Scottish	celtic	6	12	0	1	6	26
+South Slavs	candidates from other cultures	0	0	0	0	0	1
+South Slavs	slavic	25	30	19	35	0	31
+Spanish	candidates from other cultures	0	2	0	1	0	2
+Turks	candidates from other cultures	0	1	0	0	0	0
+Turks	steppe	9	11	2	4	2	21
+Welsh	celtic	3	4	2	3	0	0
+West Slavs	slavic	15	17	7	9	0	0
+Zapotec	mesoamerican	4	7	0	0	0	0
