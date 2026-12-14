@@ -34,7 +34,7 @@ import { stashDossierClaim } from '../lib/dossierClaimStash.js';
 import { SINGLE_DOSSIER } from '../config/pricing.js';
 import { isConfigured } from '../lib/supabase.js';
 import { purchasesOpen } from '../lib/launchGate.js';
-import { viewToPath } from '../lib/routes.js';
+import { viewToPath, SIGNIN_ADDRESS_MODE } from '../lib/routes.js';
 import { t } from '../copy/index.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { sans, FS, RED, BODY, INK, PARCH } from './theme.js';
@@ -86,6 +86,8 @@ export default function BuyThisDossier({ settlement, saveId = null, onSignIn, on
   const canSave = useStore(s => (typeof s.canSave === 'function' ? s.canSave() : false));
   const refreshDossierEntitlement = useStore(s => s.refreshDossierEntitlement);
   const setActiveSaveId = useStore(s => s.setActiveSaveId);
+  // The ladder's "Create a free account" asks the pop-up for create account (E-32 point 3).
+  const setAuthModalOpen = useStore(s => s.setAuthModalOpen);
 
   const [busy, setBusy]   = useState(false);
   const [error, setError] = useState(null);
@@ -128,7 +130,9 @@ export default function BuyThisDossier({ settlement, saveId = null, onSignIn, on
   // Ladder nav — prefer the injected callbacks; fall back to a real route change so
   // the upsell rungs are never dead buttons when a caller omits nav.
   const goPricing = () => (typeof onNavigate === 'function' ? onNavigate('pricing') : window.location.assign(viewToPath('pricing')));
-  const goSignIn  = () => (typeof onSignIn === 'function' ? onSignIn() : window.location.assign(viewToPath('signin')));
+  const goSignIn  = () => (typeof onSignIn === 'function'
+    ? (onSignIn(), setAuthModalOpen?.(true, SIGNIN_ADDRESS_MODE.register))
+    : window.location.assign(viewToPath('register')));
 
   // ── The anonymous one-time checkout ─────────────────────────────────────────
   // Stashes the settlement so it survives the Stripe round-trip, AND records a

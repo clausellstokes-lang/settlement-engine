@@ -136,7 +136,8 @@ export function fallbackInitial(name) {
 }
 
 export function activeFilterCount(filters = {}) {
-  return Object.values(filters).reduce((sum, value) => {
+  return Object.entries(filters).reduce((sum, [key, value]) => {
+    if (galleryFilterWithheld(key)) return sum;
     if (Array.isArray(value)) return sum + value.length;
     return sum + (value ? 1 : 0);
   }, 0);
@@ -191,3 +192,18 @@ export async function shareGalleryDossier({ slug, name } = {}) {
   }
   return { ok: false, method: null };
 }
+
+/**
+ * THE DOORS (lib/underDevelopment.js; the chair's ruling E-51 point 5 (d), row U3): a filter whose only road is a closed
+ * door is not drawn, and A FILTER THAT IS NOT DRAWN IS NOT APPLIED. "Has patron deity" while the Realm and custom
+ * content are both closed (DOORS 26's measure (b): no open road gives a town a patron deity). The one question the
+ * sidebar, the count and the listing's query (lib/gallery.js) ask; either door opened, the filter is as before.
+ * @param {string} key a gallery filter's key
+ * @returns {boolean}
+ */
+export function galleryFilterWithheld(key) {
+  return key === 'hasDeity' && doorClosed(DOOR.REALM) && doorClosed(DOOR.CUSTOM_CONTENT);
+}
+
+// DOORS 28 (U3): at the END, so no cited line moves.
+import { DOOR, doorClosed } from '../../lib/underDevelopment.js';

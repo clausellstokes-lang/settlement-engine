@@ -10,7 +10,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SECTION_HELP, SYSTEMS_HEALTH_VINTAGE } from '../../src/copy/sectionHelp.js';
 
@@ -48,18 +48,36 @@ describe('the ? pills say one plain thing each', () => {
     });
   }
 
+  // A TAB AND ITS PROVING TWIN ARE ONE WEARER (ruled in advance by the chair, 2026-12-13, in
+  // docs/chair/2026-12-13/nineteenth/prompts/START-JOIN-CURES-3.txt on the chair's record, unit 1): each
+  // file under src/components/organic/proving/ is the same face as its live tab, in the look whose switch
+  // is held for the owner's word, so a pill worn by the pair counts once and no pill is taken from either.
+  const PROVING_TWIN_OF = {
+    'src/components/organic/proving/InstitutionsRoll.jsx': 'src/components/new/tabs/InstitutionsTab.jsx',
+    'src/components/organic/proving/PeopleRoll.jsx': 'src/components/new/tabs/NPCsTab.jsx',
+    'src/components/organic/proving/PowerRegister.jsx': 'src/components/new/tabs/PowerTab.jsx',
+    'src/components/organic/proving/ServicesBill.jsx': 'src/components/new/tabs/ServicesTab.jsx',
+    'src/components/organic/proving/EconomicsLedger.jsx': 'src/components/new/tabs/EconomicsTab.jsx',
+  };
+
   it('every entry is worn by exactly one header in src, and no header wears an unknown key', () => {
-    const uses = new Map(entries.map(([k]) => [k, 0]));
+    const wearers = new Map(entries.map(([k]) => [k, new Map()])); // key -> file -> count
     const unknown = [];
     for (const file of walk(join(ROOT, 'src'))) {
       const src = readFileSync(file, 'utf8');
+      const rel = relative(ROOT, file).split(sep).join('/');
       for (const m of src.matchAll(/SECTION_HELP\.([A-Za-z]+)/g)) {
-        if (uses.has(m[1])) uses.set(m[1], uses.get(m[1]) + 1);
-        else unknown.push(`${file}: ${m[1]}`);
+        if (!wearers.has(m[1])) { unknown.push(`${file}: ${m[1]}`); continue; }
+        const byFile = wearers.get(m[1]);
+        byFile.set(rel, (byFile.get(rel) ?? 0) + 1);
       }
     }
     expect(unknown).toEqual([]);
-    expect([...uses.entries()].filter(([, n]) => n !== 1)).toEqual([]);
+    // Each key: one face (a twin read as its live tab), and every file of that face wears it exactly once.
+    const wrong = [...wearers.entries()]
+      .map(([k, byFile]) => [k, [...byFile.entries()]])
+      .filter(([, files]) => new Set(files.map(([f]) => PROVING_TWIN_OF[f] ?? f)).size !== 1 || files.some(([, n]) => n !== 1));
+    expect(wrong).toEqual([]);
   });
 
   it('the Systems Health pill carries the vintage sentence the document prints (the G5 twin)', () => {

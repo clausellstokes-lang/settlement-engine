@@ -2183,6 +2183,10 @@
       "kind": "rationale",
       "ref": "pglite-executed"
     },
+    "tests/security/readerRecordCarriesNoPowersWants.test.jsx": {
+      "kind": "rationale",
+      "rationale": "NO READER'S RECORD CARRIES THE POWERS' WANTS (JOIN CURES 3, unit 3; the chair's ruling of 2026-12-14): every reader state of the pattern's table, both branches of the share's one projection (src/domain/display/galleryVeil.js :: projectShareVeil) and the players' record at rest. Proven red-first by hand at its build: red at its base on every road, green with the cure, red again under the plant that took the drop out of the projection, the planted file restored by hash, listed in docs/chair/2026-12-13/nineteenth/join-cures-3/STATE.md. A standing sweep plant would repeat that one proof at the cost of two births per run."
+    },
     "tests/security/recoveryLockout.pglite.test.js": {
       "kind": "rationale",
       "ref": "pglite-executed"

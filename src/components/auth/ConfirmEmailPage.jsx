@@ -22,8 +22,8 @@
 import { useEffect } from 'react';
 import { useStore } from '../../store/index.js';
 import { navigate } from '../../hooks/useRoute.js';
-import { SECOND, MUTED, FS, SP } from '../theme.js';
-import { AuthPageShell, Button, Alert } from './authUI.jsx';
+import { SheetButton as Button, SheetAlert as Alert } from './sheetControls.jsx';
+import SignInSheet from './SignInSheet.jsx';
 import { t } from '../../copy/index.js';
 import { setViewStateTitle } from '../../lib/seo.js';
 
@@ -53,11 +53,15 @@ export default function ConfirmEmailPage() {
   // carries the family's heading for this step, the one /verify-email prints;
   // tests/ui/confirmEmailHeadingContract.test.jsx.
   return (
-    <AuthPageShell title={confirmed ? t('auth.confirm.title') : t('auth.verify.title')}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: SP.lg, textAlign: 'center' }}>
+    // THE SITE GRAMMAR'S SHEET (SITE-PAGE SIGNIN 6, the plate Sign in took, 2026-12-08): SignInSheet in AuthPageShell's
+    // place, the heading by the phase as before; the page is no one else's, so each control is its twin in
+    // sheetControls.jsx (the notice SheetAlert, the gold "Close this tab" SheetButton, the ghost "Go to sign in"
+    // SheetButton's ghost); the note under the close button is the grammar's help line. Words, order and presses as before.
+    <SignInSheet title={confirmed ? t('auth.confirm.title') : t('auth.verify.title')}>
+      <div className="sg-signin-form">
         {authLoading ? (
           <>
-            <p role="status" aria-live="polite" style={{ fontSize: FS.md, color: SECOND, margin: 0, lineHeight: 1.5 }}>
+            <p role="status" aria-live="polite" className="sg-signin-prose">
               {t('auth.confirm.confirming')}
             </p>
           </>
@@ -69,7 +73,7 @@ export default function ConfirmEmailPage() {
             <Button onClick={closeTab}>
               {t('auth.confirm.closeTab')}
             </Button>
-            <p style={{ fontSize: FS.sm, color: MUTED, margin: 0, lineHeight: 1.5 }}>
+            <p className="sg-help-line">
               {t('auth.confirm.closeNote')}
             </p>
           </>
@@ -84,6 +88,6 @@ export default function ConfirmEmailPage() {
           </>
         )}
       </div>
-    </AuthPageShell>
+    </SignInSheet>
   );
 }

@@ -336,3 +336,32 @@ describe('the /world/ route is retired (point 129)', () => {
     expect(views, 'anchor: AppViews was read').toMatch(/lazy\(/);
   });
 });
+
+// SIGNIN 19 unit 1 (the owner's order of 23:35 UTC on 2026-12-13; N-100 point 2): the check refuses a `next` whose path
+// is not already in its plainest form, so that a person is only ever sent on to a page of this site by the check itself.
+// The values are generated, each set into a path of this site; the landing is held by the lane's browser arm
+// (e2e/signin-one-container.spec.js, `SIGNIN 19 unit 1`).
+describe('routes: isSafeNextPath refuses a path not in its plainest form (SIGNIN 19 unit 1)', () => {
+  const seps = ['/', '\\'];
+  const dots = ['.', '..', '%2e', '%2E', '%2e%2E', '.%2e', '%2e.'];
+  const notPlain = [];
+  for (const s of seps) {
+    for (const d of dots) {
+      notPlain.push(`/${d}${s}account`, `/${d}`, `/account${s}${d}`, `/account${s}${d}${s}settlements`, `/account${s}${d}?section=billing`);
+      notPlain.push(`/a${s}${d}${s}${d}${s}${s}x`);
+    }
+    for (const t of seps) notPlain.push(`/account${s}${t}`, `/a${s}${t}account`, `/settlements/abc${s}${t}x`);
+  }
+
+  it('refuses each generated value', () => {
+    const passed = notPlain.filter((v) => isSafeNextPath(v));
+    expect(passed, 'not in its plainest form, yet passed').toEqual([]);
+    expect(notPlain.length, 'anchor: values were generated').toBeGreaterThan(80);
+  });
+
+  it('still passes every plain page of this site, and a plain path with such text in its query or hash', () => {
+    const plain = [...ROUTES.map((r) => r.path), '/settlements/abc', '/...', '/.a/b', '/settlements/a..b',
+      '/account?section=a//b/../c', '/account#a//b/./c'];
+    expect(plain.filter((v) => !isSafeNextPath(v)), 'a plain value refused').toEqual([]);
+  });
+});

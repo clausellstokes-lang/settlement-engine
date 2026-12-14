@@ -1,0 +1,214 @@
+signin-rest 1440: NOT EQUAL
+   words  equal
+   fields equal (11)
+   focus  equal (11 stops)
+   first  held (11 of 11; rebuilt 11 of 11 whole)
+   off    none (today 0)
+   small  UNDER 14: 13px "Sign in"; 13px "Forgot password?"; 13px "Continue with"; 13px "Discord" (today 14)
+signin-rest 390: equal
+   words  equal
+   fields equal (11)
+   focus  equal (11 stops)
+   first  held (10 of 10; rebuilt 10 of 11 whole)
+   off    none (today 0)
+   small  min 12px (today 12px) [phone: read, not judged]
+register-rest 1440: NOT EQUAL
+   words  equal
+   fields equal (8)
+   focus  equal (8 stops)
+   first  held (8 of 8; rebuilt 8 of 8 whole)
+   off    none (today 0)
+   small  UNDER 14: 13px "Create account" (today 7)
+register-rest 390: equal
+   words  equal
+   fields equal (8)
+   focus  equal (8 stops)
+   first  held (8 of 8; rebuilt 8 of 8 whole)
+   off    none (today 0)
+   small  min 13px (today 12px) [phone: read, not judged]
+reset-email 1440: NOT EQUAL
+   words  equal
+   fields equal (5)
+   focus  equal (5 stops)
+   first  held (5 of 5; rebuilt 5 of 5 whole)
+   off    none (today 0)
+   small  UNDER 14: 13px "Continue"; 13px "Back to sign in" (today 6)
+reset-email 390: equal
+   words  equal
+   fields equal (5)
+   focus  equal (5 stops)
+   first  held (5 of 5; rebuilt 5 of 5 whole)
+   off    none (today 0)
+   small  min 13px (today 12px) [phone: read, not judged]
+verify-expired 1440: NOT EQUAL
+   words  equal
+   fields equal (2)
+   focus  equal (2 stops)
+   first  held (2 of 2; rebuilt 2 of 2 whole)
+   off    none (today 0)
+   small  UNDER 14: 13px "Go to sign in" (today 2)
+verify-expired 390: equal
+   words  equal
+   fields equal (2)
+   focus  equal (2 stops)
+   first  held (2 of 2; rebuilt 2 of 2 whole)
+   off    none (today 0)
+   small  min 13px (today 12px) [phone: read, not judged]
+confirm-failed 1440: NOT EQUAL
+   words  equal
+   fields equal (2)
+   focus  equal (2 stops)
+   first  held (2 of 2; rebuilt 2 of 2 whole)
+   off    none (today 0)
+   small  UNDER 14: 13px "Go to sign in" (today 2)
+confirm-failed 390: equal
+   words  equal
+   fields equal (2)
+   focus  equal (2 stops)
+   first  held (2 of 2; rebuilt 2 of 2 whole)
+   off    none (today 0)
+   small  min 13px (today 12px) [phone: read, not judged]
+reset-question 1440: NOT EQUAL
+   words  equal
+   fields equal (5)
+   focus  equal (4 stops)
+   first  held (5 of 5; rebuilt 5 of 5 whole)
+   off    none (today 0)
+   small  UNDER 14: 13px "Verify answer"; 13px "Start over with a different email" (today 7)
+reset-question 390: equal
+   words  equal
+   fields equal (5)
+   focus  equal (4 stops)
+   first  held (5 of 5; rebuilt 5 of 5 whole)
+   off    none (today 0)
+   small  min 13px (today 12px) [phone: read, not judged]
+reset-wrong 1440: NOT EQUAL
+   words  equal
+   fields equal (5)
+   focus  equal (4 stops)
+   first  held (5 of 5; rebuilt 5 of 5 whole)
+   off    none (today 0)
+   small  UNDER 14: 13px "Verify answer"; 13px "Start over with a different email" (today 8)
+reset-wrong 390: equal
+   words  equal
+   fields equal (5)
+   focus  equal (4 stops)
+   first  held (5 of 5; rebuilt 5 of 5 whole)
+   off    none (today 0)
+   small  min 13px (today 12px) [phone: read, not judged]
+reset-sent 1440: NOT EQUAL
+   words  equal
+   fields equal (3)
+   focus  equal (3 stops)
+   first  held (3 of 3; rebuilt 3 of 3 whole)
+   off    none (today 0)
+   small  UNDER 14: 13px "Back to sign in" (today 5)
+reset-sent 390: equal
+   words  equal
+   fields equal (3)
+   focus  equal (3 stops)
+   first  held (3 of 3; rebuilt 3 of 3 whole)
+   off    none (today 0)
+   small  min 13px (today 12px) [phone: read, not judged]
+setnew-nolink 1440: NOT EQUAL
+   words  equal
+   fields equal (3)
+   focus  equal (3 stops)
+   first  held (3 of 3; rebuilt 3 of 3 whole)
+   off    none (today 0)
+   small  UNDER 14: 13px "Send a reset link" (today 3)
+setnew-nolink 390: equal
+   words  equal
+   fields equal (3)
+   focus  equal (3 stops)
+   first  held (3 of 3; rebuilt 3 of 3 whole)
+   off    none (today 0)
+   small  min 13px (today 12px) [phone: read, not judged]
+setnew-form 1440: NOT EQUAL
+   words  equal
+   fields equal (7)
+   focus  equal (7 stops)
+   first  held (7 of 7; rebuilt 7 of 7 whole)
+   off    none (today 0)
+   small  UNDER 14: 13px "Set new password" (today 3)
+setnew-form 390: equal
+   words  equal
+   fields equal (7)
+   focus  equal (7 stops)
+   first  held (7 of 7; rebuilt 7 of 7 whole)
+   off    none (today 0)
+   small  min 13px (today 12px) [phone: read, not judged]
+setnew-success 1440: UNREACHED ON BOTH BUILDS (no layout to compare; a finding, not a pass)
+setnew-success 390: UNREACHED ON BOTH BUILDS (no layout to compare; a finding, not a pass)
+setnew-working 1440: NOT EQUAL
+   words  equal
+   fields equal (7)
+   focus  equal (6 stops)
+   first  held (7 of 7; rebuilt 7 of 7 whole)
+   off    none (today 0)
+   small  UNDER 14: 13px "Working..." (today 3)
+setnew-working 390: equal
+   words  equal
+   fields equal (7)
+   focus  equal (6 stops)
+   first  held (7 of 7; rebuilt 7 of 7 whole)
+   off    none (today 0)
+   small  min 13px (today 12px) [phone: read, not judged]
+verify-confirming 1440: equal
+   words  equal
+   fields equal (1)
+   focus  equal (1 stops)
+   first  held (1 of 1; rebuilt 1 of 1 whole)
+   off    none (today 0)
+   small  min 14px (today 13px)
+verify-confirming 390: equal
+   words  equal
+   fields equal (1)
+   focus  equal (1 stops)
+   first  held (1 of 1; rebuilt 1 of 1 whole)
+   off    none (today 0)
+   small  min 14px (today 13px) [phone: read, not judged]
+verify-confirmed 1440: NOT EQUAL
+   words  equal
+   fields equal (2)
+   focus  equal (2 stops)
+   first  held (2 of 2; rebuilt 2 of 2 whole)
+   off    none (today 0)
+   small  UNDER 14: 13px "Continue" (today 2)
+verify-confirmed 390: equal
+   words  equal
+   fields equal (2)
+   focus  equal (2 stops)
+   first  held (2 of 2; rebuilt 2 of 2 whole)
+   off    none (today 0)
+   small  min 13px (today 12px) [phone: read, not judged]
+confirm-confirming 1440: equal
+   words  equal
+   fields equal (1)
+   focus  equal (1 stops)
+   first  held (1 of 1; rebuilt 1 of 1 whole)
+   off    none (today 0)
+   small  min 14px (today 13px)
+confirm-confirming 390: equal
+   words  equal
+   fields equal (1)
+   focus  equal (1 stops)
+   first  held (1 of 1; rebuilt 1 of 1 whole)
+   off    none (today 0)
+   small  min 14px (today 13px) [phone: read, not judged]
+confirm-confirmed 1440: NOT EQUAL
+   words  equal
+   fields equal (2)
+   focus  equal (2 stops)
+   first  held (2 of 2; rebuilt 2 of 2 whole)
+   off    none (today 0)
+   small  UNDER 14: 13px "Close this tab" (today 3)
+confirm-confirmed 390: equal
+   words  equal
+   fields equal (2)
+   focus  equal (2 stops)
+   first  held (2 of 2; rebuilt 2 of 2 whole)
+   off    none (today 0)
+   small  min 13px (today 12px) [phone: read, not judged]
+NOT EQUAL: 13 of 32 state and width rows
+exit 1

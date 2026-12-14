@@ -1,0 +1,5 @@
+popup-reset-email @1440: #3 Back to sign in [21, 278, 131.3, 45] -> Back to sign in [21, 278, 378, 45]
+page-reset-password @1440: #3 Back to sign in [490, 385.6, 131.3, 45] -> Back to sign in [490, 385.6, 460, 45]
+popup-reset-email @390: #3 Back to sign in [21, 310, 131.3, 45] -> Back to sign in [21, 310, 309, 45]
+page-reset-password @390: #3 Back to sign in [20, 451.6, 131.3, 45] -> Back to sign in [20, 451.6, 350, 45]
+MOVED: 144 controls the same, 4 lines moved, 22 rows

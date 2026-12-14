@@ -104,9 +104,6 @@ export const PAGE_BACKGROUNDS = Object.freeze({
   account:            'account',
   admin:              'account',
   'dossier-success':  'create',
-  signin:             'create',
-  register:           'create',
-  'reset-password':   'create',
   'verify-email':     'create',
 });
 
@@ -178,7 +175,7 @@ export const SCRIM_PROFILES = Object.freeze({
  * src/styles/wash/wash-<name>.css for each (`--check` fails on any drift; tests/build/washOutlines.test.js).
  * A page lane adds its own name here with its page, then runs the generator.
  */
-export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'first-hundred', 'about', 'roadmap', 'guide', 'create']);
+export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create']);
 
 /** The two widths of a sheet (the grammar's reading 666 px box and working 1040 px box). */
 export const WASH_WIDTHS = Object.freeze(['reading', 'working']);
@@ -194,6 +191,11 @@ export const VIEW_GROUNDS = Object.freeze({
   terms: Object.freeze({ wash: 'terms', width: 'reading' }),
   refunds: Object.freeze({ wash: 'terms', width: 'reading' }),
   privacy: Object.freeze({ wash: 'privacy', width: 'reading' }),
+  // /signin, /register and /reset-password left this list with SITE-PAGE SIGNIN 12, step 3: they draw the landing under
+  // the sign-in pop-up, and App resolves their ground as the landing's (`home`). The mail pages keep the sign-in wash.
+  'set-new-password': Object.freeze({ wash: 'signin', width: 'reading' }),
+  'verify-email': Object.freeze({ wash: 'signin', width: 'reading' }),
+  'confirm-email': Object.freeze({ wash: 'signin', width: 'reading' }),
   'first-hundred': Object.freeze({ wash: 'first-hundred', width: 'reading' }),
   'about-what-this-is': Object.freeze({ wash: 'about', width: 'reading' }),
   roadmap: Object.freeze({ wash: 'roadmap', width: 'reading' }),

@@ -125,7 +125,9 @@ describe('a view on today\'s ground: the wrapper and main are today\'s', () => {
   for (const [view, path, classes] of [
     ['pricing', '/pricing', ['parchment-bg', 'page-painted', 'scrim-calm']],
     ['compendium', '/compendium', ['parchment-bg', 'page-painted', 'scrim-dark']],
-    ['signin', '/signin', ['parchment-bg', 'page-bg']],
+    // was signin (SITE-PAGE SIGNIN 2 lists it, 2026-12-08); moved, as the recipe's step 7 says, to a view no lane lists:
+    // the generation flow, which never takes the wash.
+    ['generate', '/create', ['parchment-bg', 'page-bg']],
   ]) {
     for (const isMobile of [false, true]) {
       test(`${view} (${isMobile ? 'phone' : 'desk'}): no wash class, no wash attribute, main keeps its padding`, () => {

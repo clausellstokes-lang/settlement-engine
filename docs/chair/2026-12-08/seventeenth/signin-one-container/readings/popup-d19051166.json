@@ -1,0 +1,3352 @@
+{
+  "plant": false,
+  "rows": [
+    {
+      "size": "390x844",
+      "state": "signin",
+      "reached": true,
+      "dialog": {
+        "top": 57,
+        "height": 731,
+        "bottom": 788
+      },
+      "viewport": 844,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "whole": true
+        },
+        {
+          "name": "email",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "whole": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Sign In Create Account Sign in to save your work and forge every settlement size. Email address Password ◎ Remember me on this device Sign in Forgot password? OR Continue with Discord Continue with Google Email me a sign-in link",
+      "focus": "Close",
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Sign In",
+          "reachable": true
+        },
+        {
+          "name": "Create Account",
+          "reachable": true
+        },
+        {
+          "name": "email",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "Remember me on this device",
+          "reachable": true
+        },
+        {
+          "name": "Sign in",
+          "reachable": true
+        },
+        {
+          "name": "Forgot password?",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Discord",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Google",
+          "reachable": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x844",
+      "state": "signin-error",
+      "reached": true,
+      "dialog": {
+        "top": 42,
+        "height": 760,
+        "bottom": 802
+      },
+      "viewport": 844,
+      "scroller": {
+        "scrollHeight": 702,
+        "clientHeight": 682,
+        "scrollTop": 0
+      },
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "whole": true
+        },
+        {
+          "name": "email",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "whole": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Sign In Create Account Sign in to save your work and forge every settlement size. That email or password did not work. Email address Password ◎ Remember me on this device Sign in Forgot password? OR Continue with Discord Continue with Google Email me a sign-in link",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Sign In",
+          "reachable": true
+        },
+        {
+          "name": "Create Account",
+          "reachable": true
+        },
+        {
+          "name": "email",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "Remember me on this device",
+          "reachable": true
+        },
+        {
+          "name": "Sign in",
+          "reachable": true
+        },
+        {
+          "name": "Forgot password?",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Discord",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Google",
+          "reachable": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x844",
+      "state": "magic-sent",
+      "reached": true,
+      "dialog": {
+        "top": 274,
+        "height": 297,
+        "bottom": 571
+      },
+      "viewport": 844,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Resend link",
+          "whole": true
+        },
+        {
+          "name": "Use a different email",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Check nobody@example.invalid for a sign-in link. The link works for 1 hour. Resend link Use a different email",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Resend link",
+          "reachable": true
+        },
+        {
+          "name": "Use a different email",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Resend link",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Use a different email",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x844",
+      "state": "signup",
+      "reached": true,
+      "dialog": {
+        "top": 150,
+        "height": 545,
+        "bottom": 695
+      },
+      "viewport": 844,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "whole": true
+        },
+        {
+          "name": "email",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "Create account",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Sign In Create Account Create a free Wanderer account to save your work and reach every settlement size. Email address Password ◎ Confirm password ◎ Create account",
+      "focus": "Create Account",
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Sign In",
+          "reachable": true
+        },
+        {
+          "name": "Create Account",
+          "reachable": true
+        },
+        {
+          "name": "email",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "Create account",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x844",
+      "state": "signup-verify",
+      "reached": true,
+      "dialog": {
+        "top": 276,
+        "height": 292,
+        "bottom": 568
+      },
+      "viewport": 844,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back We sent a confirmation link to nobody@example.invalid. Check your inbox and click the link to activate your account. Back to sign in",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Back to sign in",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x844",
+      "state": "reset-email",
+      "reached": true,
+      "dialog": {
+        "top": 232,
+        "height": 380,
+        "bottom": 612
+      },
+      "viewport": 844,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Email address",
+          "whole": true
+        },
+        {
+          "name": "Continue",
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Enter your email address. If it has an account with a security question set, we will ask you that question to confirm it is you. Continue Back to sign in",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Email address",
+          "reachable": true
+        },
+        {
+          "name": "Continue",
+          "reachable": true
+        },
+        {
+          "name": "Back to sign in",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Email address",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x844",
+      "state": "reset-question",
+      "reached": true,
+      "dialog": {
+        "top": 228,
+        "height": 388,
+        "bottom": 616
+      },
+      "viewport": 844,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Your answer",
+          "whole": true
+        },
+        {
+          "name": "Verify answer",
+          "whole": true
+        },
+        {
+          "name": "Start over with a different email",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Answer your security question to confirm this account is yours. What was the name of the first street you lived on? Verify answer Start over with a different email",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Your answer",
+          "reachable": true
+        },
+        {
+          "name": "Verify answer",
+          "reachable": true
+        },
+        {
+          "name": "Start over with a different email",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Your answer",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Start over with a different email",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x844",
+      "state": "reset-sent",
+      "reached": true,
+      "dialog": {
+        "top": 300,
+        "height": 244,
+        "bottom": 544
+      },
+      "viewport": 844,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back That matched. Check your email for a link to set a new password. Back to sign in",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Back to sign in",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x500",
+      "state": "signin",
+      "reached": true,
+      "dialog": {
+        "top": 25,
+        "height": 450,
+        "bottom": 475
+      },
+      "viewport": 500,
+      "scroller": {
+        "scrollHeight": 653,
+        "clientHeight": 372,
+        "scrollTop": 0
+      },
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "whole": true
+        },
+        {
+          "name": "email",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "whole": false
+        },
+        {
+          "name": "Forgot password?",
+          "whole": false
+        },
+        {
+          "name": "Continue with Discord",
+          "whole": false
+        },
+        {
+          "name": "Continue with Google",
+          "whole": false
+        },
+        {
+          "name": "Email me a sign-in link",
+          "whole": false
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Sign In Create Account Sign in to save your work and forge every settlement size. Email address Password ◎ Remember me on this device Sign in Forgot password? OR Continue with Discord Continue with Google Email me a sign-in link",
+      "focus": "Close",
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Sign In",
+          "reachable": true
+        },
+        {
+          "name": "Create Account",
+          "reachable": true
+        },
+        {
+          "name": "email",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "Remember me on this device",
+          "reachable": true
+        },
+        {
+          "name": "Sign in",
+          "reachable": true
+        },
+        {
+          "name": "Forgot password?",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Discord",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Google",
+          "reachable": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x500",
+      "state": "signin-error",
+      "reached": true,
+      "dialog": {
+        "top": 25,
+        "height": 450,
+        "bottom": 475
+      },
+      "viewport": 500,
+      "scroller": {
+        "scrollHeight": 702,
+        "clientHeight": 372,
+        "scrollTop": 19
+      },
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "whole": true
+        },
+        {
+          "name": "email",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "whole": false
+        },
+        {
+          "name": "Forgot password?",
+          "whole": false
+        },
+        {
+          "name": "Continue with Discord",
+          "whole": false
+        },
+        {
+          "name": "Continue with Google",
+          "whole": false
+        },
+        {
+          "name": "Email me a sign-in link",
+          "whole": false
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Sign In Create Account Sign in to save your work and forge every settlement size. That email or password did not work. Email address Password ◎ Remember me on this device Sign in Forgot password? OR Continue with Discord Continue with Google Email me a sign-in link",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Sign In",
+          "reachable": true
+        },
+        {
+          "name": "Create Account",
+          "reachable": true
+        },
+        {
+          "name": "email",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "Remember me on this device",
+          "reachable": true
+        },
+        {
+          "name": "Sign in",
+          "reachable": true
+        },
+        {
+          "name": "Forgot password?",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Discord",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Google",
+          "reachable": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x500",
+      "state": "magic-sent",
+      "reached": true,
+      "dialog": {
+        "top": 102,
+        "height": 297,
+        "bottom": 399
+      },
+      "viewport": 500,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Resend link",
+          "whole": true
+        },
+        {
+          "name": "Use a different email",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Check nobody@example.invalid for a sign-in link. The link works for 1 hour. Resend link Use a different email",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Resend link",
+          "reachable": true
+        },
+        {
+          "name": "Use a different email",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Resend link",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Use a different email",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x500",
+      "state": "signup",
+      "reached": true,
+      "dialog": {
+        "top": 25,
+        "height": 450,
+        "bottom": 475
+      },
+      "viewport": 500,
+      "scroller": {
+        "scrollHeight": 467,
+        "clientHeight": 372,
+        "scrollTop": 0
+      },
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "whole": true
+        },
+        {
+          "name": "email",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": false
+        },
+        {
+          "name": "Show password",
+          "whole": false
+        },
+        {
+          "name": "Create account",
+          "whole": false
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Sign In Create Account Create a free Wanderer account to save your work and reach every settlement size. Email address Password ◎ Confirm password ◎ Create account",
+      "focus": "Create Account",
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Sign In",
+          "reachable": true
+        },
+        {
+          "name": "Create Account",
+          "reachable": true
+        },
+        {
+          "name": "email",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "Create account",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x500",
+      "state": "signup-verify",
+      "reached": true,
+      "dialog": {
+        "top": 104,
+        "height": 292,
+        "bottom": 396
+      },
+      "viewport": 500,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back We sent a confirmation link to nobody@example.invalid. Check your inbox and click the link to activate your account. Back to sign in",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Back to sign in",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x500",
+      "state": "reset-email",
+      "reached": true,
+      "dialog": {
+        "top": 60,
+        "height": 380,
+        "bottom": 440
+      },
+      "viewport": 500,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Email address",
+          "whole": true
+        },
+        {
+          "name": "Continue",
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Enter your email address. If it has an account with a security question set, we will ask you that question to confirm it is you. Continue Back to sign in",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Email address",
+          "reachable": true
+        },
+        {
+          "name": "Continue",
+          "reachable": true
+        },
+        {
+          "name": "Back to sign in",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Email address",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x500",
+      "state": "reset-question",
+      "reached": true,
+      "dialog": {
+        "top": 56,
+        "height": 388,
+        "bottom": 444
+      },
+      "viewport": 500,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Your answer",
+          "whole": true
+        },
+        {
+          "name": "Verify answer",
+          "whole": true
+        },
+        {
+          "name": "Start over with a different email",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Answer your security question to confirm this account is yours. What was the name of the first street you lived on? Verify answer Start over with a different email",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Your answer",
+          "reachable": true
+        },
+        {
+          "name": "Verify answer",
+          "reachable": true
+        },
+        {
+          "name": "Start over with a different email",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Your answer",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Start over with a different email",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "390x500",
+      "state": "reset-sent",
+      "reached": true,
+      "dialog": {
+        "top": 128,
+        "height": 244,
+        "bottom": 372
+      },
+      "viewport": 500,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back That matched. Check your email for a link to set a new password. Back to sign in",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Back to sign in",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x900",
+      "state": "signin",
+      "reached": true,
+      "dialog": {
+        "top": 92,
+        "height": 716,
+        "bottom": 808
+      },
+      "viewport": 900,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "whole": true
+        },
+        {
+          "name": "email",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "whole": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Sign In Create Account Sign in to save your work and forge every settlement size. Email address Password ◎ Remember me on this device Sign in Forgot password? OR Continue with Discord Continue with Google Email me a sign-in link",
+      "focus": "Close",
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Sign In",
+          "reachable": true
+        },
+        {
+          "name": "Create Account",
+          "reachable": true
+        },
+        {
+          "name": "email",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "Remember me on this device",
+          "reachable": true
+        },
+        {
+          "name": "Sign in",
+          "reachable": true
+        },
+        {
+          "name": "Forgot password?",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Discord",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Google",
+          "reachable": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x900",
+      "state": "signin-error",
+      "reached": true,
+      "dialog": {
+        "top": 68,
+        "height": 765,
+        "bottom": 833
+      },
+      "viewport": 900,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "whole": true
+        },
+        {
+          "name": "email",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "whole": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Sign In Create Account Sign in to save your work and forge every settlement size. That email or password did not work. Email address Password ◎ Remember me on this device Sign in Forgot password? OR Continue with Discord Continue with Google Email me a sign-in link",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Sign In",
+          "reachable": true
+        },
+        {
+          "name": "Create Account",
+          "reachable": true
+        },
+        {
+          "name": "email",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "Remember me on this device",
+          "reachable": true
+        },
+        {
+          "name": "Sign in",
+          "reachable": true
+        },
+        {
+          "name": "Forgot password?",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Discord",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Google",
+          "reachable": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x900",
+      "state": "magic-sent",
+      "reached": true,
+      "dialog": {
+        "top": 306,
+        "height": 289,
+        "bottom": 595
+      },
+      "viewport": 900,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Resend link",
+          "whole": true
+        },
+        {
+          "name": "Use a different email",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Check nobody@example.invalid for a sign-in link. The link works for 1 hour. Resend link Use a different email",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Resend link",
+          "reachable": true
+        },
+        {
+          "name": "Use a different email",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Resend link",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Use a different email",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x900",
+      "state": "signup",
+      "reached": true,
+      "dialog": {
+        "top": 200,
+        "height": 500,
+        "bottom": 700
+      },
+      "viewport": 900,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "whole": true
+        },
+        {
+          "name": "email",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "Create account",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Sign In Create Account Create a free Wanderer account to save your work and reach every settlement size. Email address Password ◎ Confirm password ◎ Create account",
+      "focus": "Create Account",
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Sign In",
+          "reachable": true
+        },
+        {
+          "name": "Create Account",
+          "reachable": true
+        },
+        {
+          "name": "email",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "Create account",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x900",
+      "state": "signup-verify",
+      "reached": true,
+      "dialog": {
+        "top": 320,
+        "height": 260,
+        "bottom": 580
+      },
+      "viewport": 900,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back We sent a confirmation link to nobody@example.invalid. Check your inbox and click the link to activate your account. Back to sign in",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Back to sign in",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x900",
+      "state": "reset-email",
+      "reached": true,
+      "dialog": {
+        "top": 276,
+        "height": 348,
+        "bottom": 624
+      },
+      "viewport": 900,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Email address",
+          "whole": true
+        },
+        {
+          "name": "Continue",
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Enter your email address. If it has an account with a security question set, we will ask you that question to confirm it is you. Continue Back to sign in",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Email address",
+          "reachable": true
+        },
+        {
+          "name": "Continue",
+          "reachable": true
+        },
+        {
+          "name": "Back to sign in",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Email address",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x900",
+      "state": "reset-question",
+      "reached": true,
+      "dialog": {
+        "top": 260,
+        "height": 380,
+        "bottom": 640
+      },
+      "viewport": 900,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Your answer",
+          "whole": true
+        },
+        {
+          "name": "Verify answer",
+          "whole": true
+        },
+        {
+          "name": "Start over with a different email",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Answer your security question to confirm this account is yours. What was the name of the first street you lived on? Verify answer Start over with a different email",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Your answer",
+          "reachable": true
+        },
+        {
+          "name": "Verify answer",
+          "reachable": true
+        },
+        {
+          "name": "Start over with a different email",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Your answer",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Start over with a different email",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x900",
+      "state": "reset-sent",
+      "reached": true,
+      "dialog": {
+        "top": 332,
+        "height": 236,
+        "bottom": 568
+      },
+      "viewport": 900,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back That matched. Check your email for a link to set a new password. Back to sign in",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Back to sign in",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x600",
+      "state": "signin",
+      "reached": true,
+      "dialog": {
+        "top": -58,
+        "height": 716,
+        "bottom": 658
+      },
+      "viewport": 600,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": false
+        },
+        {
+          "name": "Sign In",
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "whole": true
+        },
+        {
+          "name": "email",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "whole": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "whole": false
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Sign In Create Account Sign in to save your work and forge every settlement size. Email address Password ◎ Remember me on this device Sign in Forgot password? OR Continue with Discord Continue with Google Email me a sign-in link",
+      "focus": "Close",
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": false
+        },
+        {
+          "name": "Sign In",
+          "reachable": true
+        },
+        {
+          "name": "Create Account",
+          "reachable": true
+        },
+        {
+          "name": "email",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "Remember me on this device",
+          "reachable": true
+        },
+        {
+          "name": "Sign in",
+          "reachable": true
+        },
+        {
+          "name": "Forgot password?",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Discord",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Google",
+          "reachable": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "reachable": false
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": false
+        },
+        {
+          "name": "Sign In",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Email me a sign-in link",
+          "inside": true,
+          "whole": false
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x600",
+      "state": "signin-error",
+      "reached": true,
+      "dialog": {
+        "top": -82,
+        "height": 765,
+        "bottom": 683
+      },
+      "viewport": 600,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": false
+        },
+        {
+          "name": "Sign In",
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "whole": true
+        },
+        {
+          "name": "email",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "whole": false
+        },
+        {
+          "name": "Email me a sign-in link",
+          "whole": false
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Sign In Create Account Sign in to save your work and forge every settlement size. That email or password did not work. Email address Password ◎ Remember me on this device Sign in Forgot password? OR Continue with Discord Continue with Google Email me a sign-in link",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": false
+        },
+        {
+          "name": "Sign In",
+          "reachable": true
+        },
+        {
+          "name": "Create Account",
+          "reachable": true
+        },
+        {
+          "name": "email",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "Remember me on this device",
+          "reachable": true
+        },
+        {
+          "name": "Sign in",
+          "reachable": true
+        },
+        {
+          "name": "Forgot password?",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Discord",
+          "reachable": true
+        },
+        {
+          "name": "Continue with Google",
+          "reachable": false
+        },
+        {
+          "name": "Email me a sign-in link",
+          "reachable": false
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": false
+        },
+        {
+          "name": "Sign In",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Remember me on this device",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Forgot password?",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Discord",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue with Google",
+          "inside": true,
+          "whole": false
+        },
+        {
+          "name": "Email me a sign-in link",
+          "inside": true,
+          "whole": false
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x600",
+      "state": "magic-sent",
+      "reached": true,
+      "dialog": {
+        "top": 156,
+        "height": 289,
+        "bottom": 445
+      },
+      "viewport": 600,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Resend link",
+          "whole": true
+        },
+        {
+          "name": "Use a different email",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Check nobody@example.invalid for a sign-in link. The link works for 1 hour. Resend link Use a different email",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Resend link",
+          "reachable": true
+        },
+        {
+          "name": "Use a different email",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Resend link",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Use a different email",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x600",
+      "state": "signup",
+      "reached": true,
+      "dialog": {
+        "top": 50,
+        "height": 500,
+        "bottom": 550
+      },
+      "viewport": 600,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "whole": true
+        },
+        {
+          "name": "email",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "password",
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "whole": true
+        },
+        {
+          "name": "Create account",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Sign In Create Account Create a free Wanderer account to save your work and reach every settlement size. Email address Password ◎ Confirm password ◎ Create account",
+      "focus": "Create Account",
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Sign In",
+          "reachable": true
+        },
+        {
+          "name": "Create Account",
+          "reachable": true
+        },
+        {
+          "name": "email",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "password",
+          "reachable": true
+        },
+        {
+          "name": "Show password",
+          "reachable": true
+        },
+        {
+          "name": "Create account",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Sign In",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create Account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "INPUT",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Show password",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Create account",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x600",
+      "state": "signup-verify",
+      "reached": true,
+      "dialog": {
+        "top": 170,
+        "height": 260,
+        "bottom": 430
+      },
+      "viewport": 600,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back We sent a confirmation link to nobody@example.invalid. Check your inbox and click the link to activate your account. Back to sign in",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Back to sign in",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x600",
+      "state": "reset-email",
+      "reached": true,
+      "dialog": {
+        "top": 126,
+        "height": 348,
+        "bottom": 474
+      },
+      "viewport": 600,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Email address",
+          "whole": true
+        },
+        {
+          "name": "Continue",
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Enter your email address. If it has an account with a security question set, we will ask you that question to confirm it is you. Continue Back to sign in",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Email address",
+          "reachable": true
+        },
+        {
+          "name": "Continue",
+          "reachable": true
+        },
+        {
+          "name": "Back to sign in",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Email address",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Continue",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x600",
+      "state": "reset-question",
+      "reached": true,
+      "dialog": {
+        "top": 110,
+        "height": 380,
+        "bottom": 490
+      },
+      "viewport": 600,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Your answer",
+          "whole": true
+        },
+        {
+          "name": "Verify answer",
+          "whole": true
+        },
+        {
+          "name": "Start over with a different email",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back Answer your security question to confirm this account is yours. What was the name of the first street you lived on? Verify answer Start over with a different email",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Your answer",
+          "reachable": true
+        },
+        {
+          "name": "Verify answer",
+          "reachable": true
+        },
+        {
+          "name": "Start over with a different email",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Your answer",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Start over with a different email",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    },
+    {
+      "size": "1440x600",
+      "state": "reset-sent",
+      "reached": true,
+      "dialog": {
+        "top": 182,
+        "height": 236,
+        "bottom": 418
+      },
+      "viewport": 600,
+      "scroller": null,
+      "controls": [
+        {
+          "name": "Close",
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "whole": true
+        }
+      ],
+      "heading": "Welcome back",
+      "words": "Welcome back That matched. Check your email for a link to set a new password. Back to sign in",
+      "focus": null,
+      "reachable": [
+        {
+          "name": "Close",
+          "reachable": true
+        },
+        {
+          "name": "Back to sign in",
+          "reachable": true
+        }
+      ],
+      "walk": [
+        {
+          "name": "Close",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "Back to sign in",
+          "inside": true,
+          "whole": true
+        },
+        {
+          "name": "(body)",
+          "inside": false,
+          "whole": false
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "signin",
+      "words": "SettlementForge Welcome back Sign in to save your work and forge every settlement size. Email address Password ◎ Remember me on this device Sign in Forgot password? OR Continue with Discord Continue with Google Email me a sign-in link New here? Create an account"
+    },
+    {
+      "id": "register",
+      "words": "SettlementForge Create your account Create a free Wanderer account to save your work and reach every settlement size. Email address Password ◎ Confirm password ◎ Create account Already have an account? Sign in"
+    },
+    {
+      "id": "reset-email",
+      "words": "SettlementForge Reset your password We will email you a reset link to set a new password. Enter your email address. If it has an account with a security question set, we will ask you that question to confirm it is you. Continue Back to sign in Remembered it? Back to sign in"
+    },
+    {
+      "id": "reset-question",
+      "words": "SettlementForge Reset your password We will email you a reset link to set a new password. Answer your security question to confirm this account is yours. What was the name of the first street you lived on? Verify answer Start over with a different email Remembered it? Back to sign in"
+    },
+    {
+      "id": "register-verify",
+      "words": "SettlementForge Create your account We sent a confirmation link to nobody@example.invalid. Check your inbox and click the link to activate your account. Back to sign in Already have an account? Sign in"
+    }
+  ],
+  "failed": 0
+}

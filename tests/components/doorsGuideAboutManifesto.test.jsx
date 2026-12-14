@@ -5,8 +5,9 @@
  * of 2026-12-06; the census row 48).
  *
  * Guaranteed, door closed: the mark stands after "…and link your towns as neighbours." inside
- * the same paragraph, the only mark on the page. Door opened by the registry's module double
- * (tests/helpers/openDoors.js): the paragraph reads as before and no mark is rendered.
+ * the same paragraph; the page's one other mark ends the paragraph on the causal variables (the Realm's, U1). Door
+ * opened by the registry's module double (tests/helpers/openDoors.js): the paragraph reads as before and no mark is
+ * rendered but the Realm's.
  */
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { cleanup, render } from '@testing-library/react';
@@ -31,6 +32,7 @@ import { DOOR } from '../../src/lib/underDevelopment.js';
 const END = 'add your own institutions and gods, and link your towns as neighbours.';
 const para = (c) => [...c.querySelectorAll('p')].find((p) => p.textContent.includes('your own institutions and gods'));
 const marks = (c) => [...c.querySelectorAll('[data-under-development-mark]')];
+const realmMark = (c) => [...c.querySelectorAll('p')].find((p) => p.textContent.includes('live causal variables sit under every')).querySelector('[data-under-development-mark]');
 
 beforeEach(() => { H.open = null; });
 afterEach(cleanup);
@@ -40,15 +42,15 @@ describe('the About page, custom content closed', () => {
     const { container } = render(<AboutManifesto />);
     const p = para(container);
     expect(p.textContent.endsWith(`${END}Under development`)).toBe(true);
-    expect(marks(container)).toEqual([p.querySelector('[data-under-development-mark]')]);
+    expect(marks(container)).toEqual([p.querySelector('[data-under-development-mark]'), realmMark(container)]);
   });
 });
 
 describe('the About page, custom content opened by the double', () => {
-  test('the paragraph reads as before; no mark', () => {
+  test('the paragraph reads as before; no mark but the Realm\'s', () => {
     H.open = [DOOR.CUSTOM_CONTENT];
     const { container } = render(<AboutManifesto />);
     expect(para(container).textContent.endsWith(END)).toBe(true);
-    expect(marks(container).length).toBe(0);
+    expect(marks(container)).toEqual([realmMark(container)]);
   });
 });

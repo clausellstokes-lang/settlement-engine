@@ -1323,8 +1323,8 @@ export function curateModelFor(publicSettlement, deltas) {
  */
 export function projectShareVeil(publicSettlement, memberOverrides) {
   const { marked, deltas } = readShareVeil(memberOverrides);
-  if (!marked) return withVeilMarksOf(publicSettlement, withPrintedFigures(publicSettlement)); // FIGURES: every share a players' page prints is a share of its rows
-  const veiled = applyVeil(publicSettlement, resolveVeil(defaultVeilFor(publicSettlement), deltas)); return withVeilMarksOf(veiled, withPrintedFigures(veiled));
+  if (!marked) return withVeilMarksOf(publicSettlement, withoutPowersWants(withPrintedFigures(publicSettlement))); // FIGURES: every share a players' page prints is a share of its rows; JOIN CURES 3: no powers' wants
+  const veiled = applyVeil(publicSettlement, resolveVeil(defaultVeilFor(publicSettlement), deltas)); return withVeilMarksOf(veiled, withoutPowersWants(withPrintedFigures(veiled)));
 }
 import { withPrintedFigures } from './printedFigures.js'; // FIGURES: the players' projection's end; at the end, so no cited line moves
 
@@ -1353,4 +1353,19 @@ import { institutionHouseLabel } from './institutionDisplayName.js'; // VEIL-CUR
  */
 function houseFormsOf(h) {
   return [str(h.name), institutionHouseLabel(h), printedAsTarget(str(h.id) || str(h.name))].filter(Boolean);
+}
+
+/**
+ * NO READER'S RECORD CARRIES THE POWERS' WANTS (JOIN CURES 3, unit 3; the chair's ruling of 2026-12-14): the maker's
+ * `economicState.factionWants` stays on the maker's own record and the stored one; every record this projection hands a
+ * reader goes without it, on both branches, Reveal DM content included. A copy: the record given is not changed. At the
+ * end of the file, so no cited line moves. Its guard: tests/security/readerRecordCarriesNoPowersWants.test.jsx.
+ * @param {Rec} record @returns {Rec}
+ */
+function withoutPowersWants(record) {
+  const es = isRec(record) ? record.economicState : null;
+  if (!isRec(es) || !Object.prototype.hasOwnProperty.call(es, 'factionWants')) return record;
+  const kept = { .../** @type {Record<string, unknown>} */ (es) };
+  delete kept.factionWants;
+  return { ...record, economicState: kept };
 }

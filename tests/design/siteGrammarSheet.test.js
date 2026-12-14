@@ -176,6 +176,15 @@ describe('src/styles/siteGrammar.css: the grammar under one root class, at the h
   });
 });
 
+// A PAGE'S OWN RULES (the recipe's step 6): the sign-in family's stylesheet (SITE-PAGE SIGNIN 2, 2026-12-08).
+describe('src/styles/signinSheet.css: the sign-in family\'s own rules, under `.sg` and the same law', () => {
+  it('exists, holds rules, and breaks none of the sheet\'s laws', () => {
+    const css = readFileSync(join(ROOT, 'src/styles/signinSheet.css'), 'utf8');
+    expect(readRules(css).length).toBeGreaterThan(5);
+    expect(breaches(css, '.sg')).toEqual([]);
+  });
+});
+
 describe('src/styles/foundersHall.css: the Hall\'s rules of its own, under the grammar (SITE-PAGE FOUNDERS 2)', () => {
   const HALL_SHEET = join(ROOT, 'src/styles/foundersHall.css');
   it('breaks none of the sheet\'s laws, every rule under the Hall\'s own root', () => {
