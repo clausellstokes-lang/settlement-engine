@@ -90,7 +90,7 @@ plain surface moved. The plain surface's (class (4)).
 | `ARCHITECTURE.md`, `docs/CURRENT_STATE.md` | 215; eleven | 217; thirteen | the tree's own migration count |
 | `tests/components/institutionProvenanceBadges.test.jsx` | `'you, the living world, or a dependency'` | `'you or a dependency'` | the sentence as printed, the door closed |
 | `docs/implementation/PACKET_MANIFEST.json` (DOM-3) | `capNote: 'A chair is given, never sold.',` | `capNote: 'The chairs are not for sale.',` | the line as it now reads |
-| `docs/chair/2026-12-13/nineteenth/join-cures/STATE.md:120,121` | `WizardCloseout.jsx:241-252`, `CharacterPresetCard.jsx:234` | the same said as old lines | not live citations |
+| `docs/chair/2026-12-13/nineteenth/join-cures/STATE.md:120,121` | `WizardCloseout.jsx` (its old lines 241 to 252, gone), `CharacterPresetCard.jsx:186` (its old line 234; `<PrioritySliders` today) | the same said as old lines | not live citations |
 | the choice (COMMON point 16 (b)) | | unit 9 classed (1), a census lacking a true row, not (2): the record is exact both ways and its own notes re-measure it by cause | |
 
 ## LISTED FOR THE CHAIR'S ONE SIGNING (class (2): THE CEILING DOES NOT RISE BY THIS SEAT'S HAND)
