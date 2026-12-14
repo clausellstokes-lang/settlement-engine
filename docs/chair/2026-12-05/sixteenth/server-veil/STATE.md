@@ -3328,13 +3328,41 @@ eslint on the changed files exit 0.
 FOR THE OWNER'S TABLE (the proofs take it whole): `_gallery_door_spelt_names(text[])` NEW, NOBODY; the bodies of
 `_gallery_sanitize_public_json`, `_gallery_dm_full_unseen` and `_gallery_veil_one_rule_at` change by the list alone.
 MEASURED, NOT BUILT (the chair's bound (d)): two lines sent to the chair by message only.
-## RESUME PLAN (written 2026-12-14 04:47 UTC)
-1. Row (1), THE POWERS' WANTS, THE SERVED SIDE: pushed at 75146e594; READ BY THE CHAIR LINE BY LINE: IT STANDS (N-112 point 2 (a)).
-2. Row (2), the word of the one reading: FIND 1 named, not built; FIND 2 cured in this seat's second commit (its own section
-   above). The chair reads that cure line by line and gives its word by message; with it S5 stands.
-3. Row (3), THE PROOFS WHOLE, last and once, at the lane's last tip: the hash run from 213be6d7a (the tip SERVER-VEIL 28 was
-   seated on) to the tip, both chains, the lane's 240 and the reader's 570 (`measure/gen-records.mjs`), by `measure/jobs.sh` and
-   `measure/compare.py` as SERVER-VEIL 27's section THE PROOFS words them; what differs must be exactly S5 (eb6beb168), (19)
-   (75146e594) and (19b) (this seat's second commit), by cause and count. Then the owner's table by `measure/catalog.mjs <out>
-   hosted|nodefaults` in both trees: S5's rows as SERVER-VEIL 28's section names them, (19)'s two bodies, and (19b)'s new
-   helper and three bodies. Then the cost row and its pin. ONLY ON THE CHAIR'S WORD on the second cure (N-109 point 1 (c)).
+## THE CHAIR'S WORD ON BOTH CURES (written 2026-12-14 04:58 UTC)
+- THE POWERS' WANTS, THE SERVED SIDE (75146e594): READ BY THE CHAIR LINE BY LINE: IT STANDS.
+- S5's FIND 2 (1c967323090a): READ BY THE CHAIR LINE BY LINE: IT STANDS. With find 1 named and find 2 cured and read, S5 STANDS.
+- THE REALM'S FEED: NAMED, NOT BUILT (held with the realm's door).
+- THE PROOFS WHOLE: the chair's word is given (04:58 UTC), at 1c967323090a.
+
+## RESUME PLAN (written 2026-12-14 04:58 UTC; a successor on another account runs it alone from this file)
+1. Rows (1) and (2) are built, pushed and read by the chair: both stand. Nothing is left to cure.
+2. THE PROOFS WHOLE, ONCE, the lane's last code tip 1c967323090acac7db75de75c3986b7b39f99ac7 against the last proven tree
+   213be6d7a010d5553e3296c0724161426447127d (SERVER-VEIL 28's seating tip; the proofs last ran whole at 18d6d9076, and no function
+   of the migration moved between it and 213be6d7a: STATE alone):
+   (a) Setup. `npm ci` in the checkout. Pick a scratch dir S OUTSIDE the tree. Worktrees:
+       `git worktree add --detach $S/base 213be6d7a010d5553e3296c0724161426447127d`, `git worktree add --detach $S/tip
+       1c967323090acac7db75de75c3986b7b39f99ac7`, and in each `ln -s <checkout>/node_modules node_modules`.
+   (b) Records, from the checkout root: `M=docs/chair/2026-12-05/sixteenth/server-veil/measure; node --import ./$M/env-register.mjs
+       $M/gen-records.mjs $S/rec-lane lane` and the same with `$S/rec-reader reader` (240 and 570 files; deterministic).
+   (c) The hash run: `mkdir -p $S/out; S=$S sh $M/jobs.sh base tip` in the background (116 jobs, 3 at a time, about 80 minutes;
+       `$S/jobs.done` gets one line per job and ALLDONE at the end; a finished job is skipped on a rerun). Keep the turn with
+       foreground waits under ten minutes (COMMON point 14).
+   (d) The compare: `S=$S python3 $M/compare.py base tip` (each road, each chain, each set: same or differ).
+       WHAT MAY DIFFER, AND NOTHING ELSE: records an S5 id moves (an id that is the maker's door's key of its own record's name,
+       eb6beb168); records that carry `economicState.factionWants` (75146e594); records whose withheld name holds '_' (1c9673230).
+       Each difference is named by its cause and counted. ANY OTHER DIFFERENCE IS A STOP, its measure to the chair by message only.
+   (e) The owner's table: in each worktree, `node --import <checkout>/$M/env-register.mjs <checkout>/$M/catalog.mjs <out>
+       hosted` and `... nodefaults`; base against tip, on each chain, these rows and no other: S5 (`_gallery_unseen_capture_ids`
+       in the form `(jsonb,text[],jsonb)`, the two-argument form gone; `_gallery_minted_key(text)` NEW; the bodies of
+       `_gallery_sanitize_public_json`, `_gallery_unseen_veil_addresses` and `_gallery_dm_full_unseen` by their call); (19) the
+       bodies of `_gallery_sanitize_public_json` and `_gallery_dm_full_json`; (19b) `_gallery_door_spelt_names(text[])` NEW
+       (NOBODY), the bodies of `_gallery_sanitize_public_json`, `_gallery_dm_full_unseen` and `_gallery_veil_one_rule_at`.
+       Grants, rights and search paths as stated; every new helper executed by its owner alone (service_role too with the
+       hosted defaults, as every helper of the lane).
+   (f) The cost row: `sh scripts/gate-tail.sh npx vitest run tests/security/servedReadCost.pglite.test.js` at the tip, 6 of 6;
+       THE PIN IS NOT MOVED (a figure over it is a STOP).
+   (g) Push STATE with the figures; send the chair the tip and the figures.
+3. The gate files (215, listed by `grep -rlE "publicSafe|217_hidden_power_any_case|functionGrantClasses|migrationChainPglite|
+   servedRecordPglite|supabase/migrations" tests --include=*.test.js --include=*.test.jsx`): 3,772 of 3,781 green at 1c9673230;
+   8 red, the base reds of THE BASE; 1 skipped (`customContentLockOrder.postgres.test.js`: it runs only against a real Postgres).
+4. The migration stays off the owner's checklist until the proofs stand; it is applied by the owner's hands alone.
