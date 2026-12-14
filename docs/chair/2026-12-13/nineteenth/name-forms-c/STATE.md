@@ -848,3 +848,55 @@ HELD (T-14 point 4; not this seat's): `personRenameAiCopyBar` "expected 153 to b
 NAMED, NOT CURED (a red of the base's own, resting on no Steppe-inspired name): `holderTitleForms` MOVE holds "r2r-town-12 Shahd
 al-Kindi: no card" at the base and on the tree alike, a card the Arabic-inspired row renamed (C 3 re-pinned the same card in
 `faceHonorificsHolder` to "Maymuna al-Sulamiyya" and not here); with it the base's own Greek-inspired rows of that case.
+
+## SIGNED BY THE SEAT (N-96) (NAME FORMS C 5)
+
+Every pin below is a test's, on the same card by id or a premise picked again by the file's own predicate; NO FILE OF THE PRODUCT.
+
+| file | old | new | cause |
+|---|---|---|---|
+| `bar3PeopleTies.test.js` | KEEP r2r-town-20 "Maghan Urgench took Toghan Tayichi'ud in as an apprentice and taught them the trade" | r2r-town-110 "Ragnfrid Haraldsdottir took Alfhild Vifilsdottir in as an apprentice and taught them the trade" | re-picked by the premise (start file C-5 point 2 (a)): the lowest Norse-inspired r2r-town of 0 to 199 |
+| `bar2People2Trade.test.js` | r2r-hamlet-41 "Kadan Kereit and Mönkhzul Borjigin" | r2r-hamlet-52 "Rorik and Bera Pallsdottir" | the same; the lowest Norse-inspired r2r-hamlet of 0 to 199 |
+| `tests/helpers/savedBeforeSteppeV21.js` | (none) | NEW: V dp-city-21 as saved before the row | N-137 point 3 (a); one helper for the five (start file C-5 point 2 (b)) |
+| `nameHoldsItsRole.test.js` | the birth of V dp-city-21 | the same birth as saved before the row | the five's helper; assertions unchanged |
+| `personRenameReachesSentences.test.js` | `born.V`, the birth of dp-city-21 | the same birth as saved before the row | the same |
+| `bar4PeopleKinds.test.js` | (a) warm-cold r2r-hamlet-15 "Qabul\|Möge the Clever" (C 4's) | "Möge the Clever\|Qabul" | the case's own sorted key; C 4's pin never matched |
+| `faceHonorificsHolder.test.js` | MOVE r2r-thorp-3 "Borchigid Kiyad", "Boat-Master Borchigid Kiyad" | "Walun the Clever", "Boat-Master Walun the Clever" | the same card by id, inside a case red at the base |
+| `holderTitleForms.test.js` | MOVE r2r-thorp-3 "Borchigid Kiyad"; MOVE r2r-town-19 "Bayarmaa Mangghud"; KEEP r2r-town-19 "Bayarmaa Önggirad" | "Walun the Clever"; "Günji daughter of Belgütei"; "Günji of the Yorqin" | the same cards by id, inside cases red at the base |
+
+TWO CHOICES BETWEEN HONEST READINGS, TAKEN THE CHEAPER WAY (N-96 (b)): the one helper for two files stands in a file of its own under
+`tests/helpers` (no guard walks that folder; a test file is not imported by another); the saved record holds the names of the restored
+ties' other ends as well as the namesakes', as `savedBeforeNorseM98` holds its tie's other end, so that each restored tie reads whole.
+
+## FOR THE ONE WHO MERGES THE LANES (NAME FORMS C 5)
+
+- FILES OUTSIDE DOCS CHANGED BY THIS SEAT, TESTS ALONE: `tests/generators/bar3PeopleTies.test.js` (one KEEP row),
+  `tests/generators/bar2People2Trade.test.js` (one row), `tests/helpers/savedBeforeSteppeV21.js` (NEW),
+  `tests/domain/nameHoldsItsRole.test.js` (one import, one line), `tests/domain/personRenameReachesSentences.test.js` (one import, one
+  line), `tests/domain/bar4PeopleKinds.test.js` (one pin), `tests/data/faceHonorificsHolder.test.js` (one row),
+  `tests/generators/people/holderTitleForms.test.js` (three rows). NO FILE OF THE PRODUCT.
+- THE HUNK IN THE SHARED READER is C 4's, unchanged by this seat: `src/data/people/nameParts.js` lines 15, 47, 53, 61, 105 to 107 (the
+  `kin` declaration; read by the chair line by line, T-16 point 1 (c)).
+- THE RE-PICKED TOWNS, EACH WITH ITS CULTURE: r2r-town-110, Norse-inspired (`bar3PeopleTies` KEEP); r2r-hamlet-52, Norse-inspired
+  (`bar2People2Trade`). Neither is of a row a later meeting moves.
+- THE SAVED RECORD of V dp-city-21 sets seven cards' names, three cards' lines and five ties by id, from and to, over the merged tree's
+  own birth; it throws, naming the card or tie, if the merged tree's birth no longer holds one of them.
+- HELD FOR THE ONE WHO MERGES (T-14 point 4): THE RENAME BARS' FLOOR AND EXACT COUNTS. Pinned 190 and 189; the base `61df4752` gives
+  153 and 152; this lane's tree 122 and 121.
+- THE 20 HOLDER FILES ON THIS LANE'S TIP: 23 red, the base's own, each failure text the base's but the three counts above.
+
+## RESUME PLAN (NAME FORMS C 5's, current: a successor on another account starts here alone)
+
+The lane stands at the close's commit. THE START FILE C-5 IS DONE: the seven held reds cured (unit 2), the base's reds' failure texts
+compared and the moved assertions re-pinned (unit 3), and C 4's one cure that did not hold made good. NOTHING OF THE LANE'S ORDER IS
+LEFT. A successor reads COMMON-TWENTIETH, this STATE's C 4 and C 5 parts and every chair's entry newer than T-18 naming this lane;
+the probe is made as C 2's RESUME PLAN says (a vitest config of the tree's `vite.config.js` by `mergeConfig`, `test.include` the probe
+alone, `setupFiles` emptied; births `r2r-` by `birthConfig({ ...DEFAULT_CONFIG, ...DIALS, settType })`, `dp-city-` by
+`birthConfig(V_CONFIG)`). HELD, NOT THIS LANE'S: the rename bars' floor and exact counts (the one who merges, at the last meeting).
+NAMED, NOT BUILT, and it stays so: the lord's clan in a town a council governs (C 4). NAMED, NOT CURED: `holderTitleForms` MOVE
+"r2r-town-12 Shahd al-Kindi", a red of the base's own resting on an Arabic-inspired name (unit 3).
+
+## THE CLOSE (NAME FORMS C 5)
+
+`NAME FORMS C 5 BUILT`: unit 2 (a) at `08194e101d`, unit 2 (b) at `c04be6ce4a`, unit 3 at `0363bc2d7f`, this STATE at the close's
+commit. Tests alone; nothing unpushed at the close.
