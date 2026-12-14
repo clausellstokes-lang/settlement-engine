@@ -49,3 +49,23 @@ export default function CardVoice({ quotes, kind, id }) {
     </View>
   );
 }
+
+/**
+ * THE PERSON CARD'S TWO LINES, THE PRINT TWIN OF THE SCREEN'S `CardRoots` (the owner's order of 2026-12-14, N-145 point 5
+ * (a); PRINTED MEASURE 1): the roots' line, then the bond's line, each one plain line, the words the maker's page prints for
+ * that person, handed by the CALLER as plain strings (`SettlementPDF`'s `cardLines`), so this twin imports no line and no
+ * plan. Silent where the map holds neither. HOOK-FREE, as the quote's slot.
+ * @param {{ lines: Record<string, { roots?: string | null, bond?: string | null }> | null | undefined, id: string | null | undefined }} props
+ */
+export function CardRoots({ lines, id }) {
+  if (!lines || typeof lines !== 'object' || !id || !Object.hasOwn(lines, id)) return null;
+  const { roots = null, bond = null } = lines[id] || {};
+  if (!roots && !bond) return null;
+  const style = { ...type.body, fontSize: pt['8.5'], color: palette.second, lineHeight: 1.35 };
+  return (
+    <View style={{ marginTop: 2 }}>
+      {roots ? <Text style={style}>{roots}</Text> : null}
+      {bond ? <Text style={style}>{bond}</Text> : null}
+    </View>
+  );
+}

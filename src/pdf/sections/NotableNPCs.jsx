@@ -15,7 +15,7 @@
  * Every content text field is editable so the DM can adjust personalities,
  * and motivations per session.
  */
-import CardVoice from '../primitives/CardVoice.jsx'; import { houseNameShownIn, titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
+import CardVoice, { CardRoots } from '../primitives/CardVoice.jsx'; import { houseNameShownIn, titleShownIn } from '../../domain/display/churchLinesElsewhere.js'; // SOUTH ASIAN BUILD 1, U1
 import { personCardId } from '../../domain/voices/cardIds.js';
 import { View, Text } from '@react-pdf/renderer';
 import { PageChrome } from '../primitives/PageChrome.jsx';
@@ -63,7 +63,7 @@ function TextRow({ label: l, value, multiline = false, labelWidth = 90, marginBo
   );
 }
 
-export function NotableNPCs({ settlement, narrativeMode, vm, voices = null }) {
+export function NotableNPCs({ settlement, narrativeMode, vm, voices = null, lines = null }) {
   const all = vm.npcs.sorted.map((n) => { const t = titleShownIn(n?.title, settlement, n?.gender); const h = n?.house ? houseNameShownIn(n.house, settlement) : n?.house; return t === n?.title && h === (n?.house ? institutionHouseLabel(n.house) : n?.house) ? n : { ...n, title: t, house: h }; }); // already sorted desc by power; SOUTH ASIAN BUILD 1, U1: the title in the culture's words
   const index = vm.entityIndex; // Phase-D: id»card resolver (anchors + links)
   // Relative tiering: top 3 (or any with power ≥ 8) → major; next 4 → notable.
@@ -111,7 +111,7 @@ export function NotableNPCs({ settlement, narrativeMode, vm, voices = null }) {
             MAJOR FIGURES
           </Text>
           {major.map((npc, i) => (
-            <FullCard key={`maj-${i}`} npc={npc} index={index} voices={voices} town={settlement} />
+            <FullCard key={`maj-${i}`} npc={npc} index={index} voices={voices} lines={lines} town={settlement} />
           ))}
         </View>
       )}
@@ -122,7 +122,7 @@ export function NotableNPCs({ settlement, narrativeMode, vm, voices = null }) {
           <Text style={{ ...type.label, color: palette.gold, fontSize: pt['8'], marginBottom: 3 }}>
             NOTABLE FIGURES
           </Text>
-          <CompactGrid items={notable} index={index} voices={voices} />
+          <CompactGrid items={notable} index={index} voices={voices} lines={lines} />
         </View>
       )}
 
@@ -139,7 +139,7 @@ export function NotableNPCs({ settlement, narrativeMode, vm, voices = null }) {
   );
 }
 
-function FullCard({ npc, index, voices = null, town = null }) { // NAMES BUILD 6: `town`, the print's record, for a house a motivation's link names
+function FullCard({ npc, index, voices = null, lines = null, town = null }) { // NAMES BUILD 6: `town`, the print's record, for a house a motivation's link names
   const name = safe(npc.name || 'Unnamed');
   const title = safe(npc.title || '');
   // Phase-D: this card is the anchor TARGET for any npc.id reference.
@@ -188,6 +188,8 @@ function FullCard({ npc, index, voices = null, town = null }) { // NAMES BUILD 6
           <Pill tone="gold">Power {npc.power}</Pill>
         </View>
       </View>
+      {/* THE CARD'S TWO LINES (N-145 point 5 (a)), above its quote, as the screen's person card carries them */}
+      <CardRoots lines={lines} id={personCardId(npc)} />
       {/* THE CARD'S ONE QUOTE (S-G1), as the screen's person card carries it */}
       <CardVoice quotes={voices} kind="person" id={personCardId(npc)} />
 
@@ -346,7 +348,7 @@ function OtherNameRow({ npc, index }) {
  * vertical footprint so the chapter fits more characters per page without
  * crowding the Major Figures cards.
  */
-function CompactGrid({ items, index, voices = null }) {
+function CompactGrid({ items, index, voices = null, lines = null }) {
   const rows = [];
   for (let i = 0; i < items.length; i += 2) {
     rows.push([items[i], items[i + 1] || null]);
@@ -356,10 +358,10 @@ function CompactGrid({ items, index, voices = null }) {
       {rows.map((pair, ri) => (
         <View key={`cg-${ri}`} style={{ flexDirection: 'row', marginBottom: 4 }} wrap={false}>
           <View style={{ flex: 1, marginRight: 5 }}>
-            {pair[0] && <CompactCard npc={pair[0]} index={index} voices={voices} />}
+            {pair[0] && <CompactCard npc={pair[0]} index={index} voices={voices} lines={lines} />}
           </View>
           <View style={{ flex: 1 }}>
-            {pair[1] && <CompactCard npc={pair[1]} index={index} voices={voices} />}
+            {pair[1] && <CompactCard npc={pair[1]} index={index} voices={voices} lines={lines} />}
           </View>
         </View>
       ))}
@@ -367,7 +369,7 @@ function CompactGrid({ items, index, voices = null }) {
   );
 }
 
-function CompactCard({ npc, index, voices = null }) {
+function CompactCard({ npc, index, voices = null, lines = null }) {
   const name = safe(npc.name || 'Unnamed');
   const title = safe(npc.title || '');
   const anchor = anchorTarget(index, npc.id);
@@ -406,6 +408,8 @@ function CompactCard({ npc, index, voices = null }) {
           )}
         </View>
       )}
+      {/* THE CARD'S TWO LINES (N-145 point 5 (a)), above its quote, as the screen's person card carries them */}
+      <CardRoots lines={lines} id={personCardId(npc)} />
       {/* THE CARD'S ONE QUOTE (S-G1), as the screen's person card carries it */}
       <CardVoice quotes={voices} kind="person" id={personCardId(npc)} />
       {npc.motivation && (
