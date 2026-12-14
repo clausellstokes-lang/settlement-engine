@@ -56,7 +56,6 @@ describe('the ? pills say one plain thing each', () => {
   // is held for the owner's word, so a pill worn by the pair counts once and no pill is taken from either.
   const PROVING_TWIN_OF = {
     'src/components/organic/proving/InstitutionsRoll.jsx': 'src/components/new/tabs/InstitutionsTab.jsx',
-    'src/components/organic/proving/PeopleRoll.jsx': 'src/components/new/tabs/NPCsTab.jsx',
     'src/components/organic/proving/PowerRegister.jsx': 'src/components/new/tabs/PowerTab.jsx',
     'src/components/organic/proving/ServicesBill.jsx': 'src/components/new/tabs/ServicesTab.jsx',
     'src/components/organic/proving/EconomicsLedger.jsx': 'src/components/new/tabs/EconomicsTab.jsx',

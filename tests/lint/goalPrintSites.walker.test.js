@@ -31,7 +31,7 @@ const THROUGH = Object.freeze([
   'src/pdf/lib/viewModel.js',
   // LOOK PEOPLE 2 (2026-12-12; E-70 point 7 (h), the census row signed by the chair, E-111 point 5 (a)): the proving People tab's view,
   // the live card's goal text mirrored unchanged, through the door
-  'src/components/organic/proving/peopleView.js',
+  'src/components/new/tabs/peopleView.js',
 ]);
 /** The door itself: its read-model (npcInteriority) reads the goal of the card a caller hands it. */
 const DOOR = 'src/domain/display/npcInteriorityRead.js';
@@ -56,7 +56,7 @@ const HELPER_CALLERS = Object.freeze({
   'src/domain/summary/tonightSheet.js': 'wantOf, voicedLineOf and hasOwnGoal over peopleOf, which the door maps',
   'src/domain/summary/settlementQuickGuide.js': 'voicedLineOf over selectImportantPeople, which the door maps',
   // LOOK PEOPLE 2 (2026-12-12; E-70 point 7 (h), the census row signed by the chair, E-111 point 5 (a))
-  'src/components/organic/proving/peopleView.js': 'normalizeNpcTraits, npcInteriority and npcFacetOf(…, "goal") over npcGoalShownOf, as the live card',
+  'src/components/new/tabs/peopleView.js': 'normalizeNpcTraits, npcInteriority and npcFacetOf(…, "goal") over npcGoalShownOf, as the live card',
 });
 /** Callers that hand a helper no goal at all. */
 const HELPER_CALLERS_NO_GOAL = Object.freeze({

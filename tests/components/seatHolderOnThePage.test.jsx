@@ -109,8 +109,13 @@ function pageMissesOf(s, key) {
       // COHERENCE-POWERS-6 (item 4; G1): read EVERY structural line, not the first matching paragraph
       const sub = holderStructuralLines(el).find((t) => SUBORDINATE.test(t));
       if (sub) out.push(`${key}: the holder ${name}'s card reads as a subordinate: "${sub.trim()}"`);
-      const standing = [...el.querySelectorAll('div')].map((d) => d.textContent || '').find((t) => t.startsWith('Standing ')) || '';
-      if (seatPower && !standing.includes(`first of ${seatPower}, `)) out.push(`${key}: the holder ${name}'s card does not stand first of the seat's power ${seatPower}: "${standing}"`);
+      // TABS SWITCH A 1 (FORM, T-19 point 2 (c)): the card's Standing line is the kit's entry line, its label in the owner's
+      // colon; a card says a thing once (E-70 point 7 (d)), so where its lead says "first of" the power, Standing says the weight
+      const lead = el.querySelector('.lk-people-standing')?.textContent || '';
+      const line = [...el.querySelectorAll('p')].map((d) => d.textContent || '').find((t) => /^Standing: /.test(t)) || '';
+      const standing = `${lead} | ${line}`;
+      const stands = line.includes(`first of ${seatPower}, `) || (lead.includes(`first of ${seatPower}`) && /^Standing: \S/.test(line));
+      if (seatPower && !stands) out.push(`${key}: the holder ${name}'s card does not stand first of the seat's power ${seatPower}: "${standing}"`);
     } else if (HOLDS.test(text)) {
       out.push(`${key}: ${card.name} (${card.role}) is not the seat's holder (${name ?? 'none'}) and says it holds the seat`);
     }

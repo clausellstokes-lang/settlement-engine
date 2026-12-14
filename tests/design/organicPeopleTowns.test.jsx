@@ -42,7 +42,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import NPCsTab from '../../src/components/new/tabs/NPCsTab.jsx';
-import PeopleRoll from '../../src/components/organic/proving/PeopleRoll.jsx';
+import PeopleRoll from '../../src/components/new/tabs/NPCsTab.jsx';
 import { pagesOf } from '../ui/lookPatternGuard.js';
 
 vi.mock('../../src/lib/supabase.js', async () => (await import('../ui/lookPatternGuard.js')).supabaseStub());

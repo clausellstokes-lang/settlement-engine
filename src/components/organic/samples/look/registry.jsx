@@ -224,7 +224,7 @@ function houses(id, title, townId, state, tab = 'institutions') {
 // ── LOOK PEOPLE 3 (lane/dossier-look-people-2026-12-12): the people's sample pages, on the people's own frozen towns (the
 // owner's record, and the record a players' host hands its page at rest). A card reads the record its page is handed and
 // nothing else; on a players' page a card prints no ties. ──
-import PeopleRoll from '../../proving/PeopleRoll.jsx';
+import PeopleRoll from '../../../new/tabs/NPCsTab.jsx';
 import cityPeople from '../towns/city.people.json';
 import thorpPeople from '../towns/thorp.people.json';
 
