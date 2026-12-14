@@ -17,4 +17,67 @@
  * @enforced-by tests/domain/display/houseNamesSeam.test.js
  * @type {Readonly<Record<string, Readonly<Record<string, TitleCell | Readonly<{ male: TitleCell, female: TitleCell }>>>>>}
  */
-export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({});
+export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
+  east_asian: Object.freeze({
+    'the caravanserai keeper': 'the hostel keeper',
+    'the exchange master': 'the trade superintendent',
+    'the first councillor': 'the senior elder',
+    'the governor': 'the prefect',
+    'the lord\'s appointee': 'the county magistrate',
+    'the mayor': 'the chief ward head',
+    'the rookery boss': 'the loft boss',
+    'the tavern keeper': 'the wine-house keeper',
+    'the workhouse master': 'the labour-house master',
+  }),
+  south_asian: Object.freeze({
+    'the impresario': 'the master of the hall',
+    'the mayor': 'the head of the five',
+    'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
+  arabic: Object.freeze({
+    'the chief magistrate': 'the chief judge',
+    'the first councillor': 'the head of the notables',
+    'the impresario': 'the master of the hall',
+    'the lord\'s appointee': 'the emir\'s appointee',
+    'the magistrate': 'the judge',
+    'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
+  mesoamerican: Object.freeze({
+    'the abbess': 'the head priestess', // N-44 point 4 (c), N-49 point 3
+    'the abbot': Object.freeze({ male: 'the head priest', female: 'the head priestess' }), // N-44 point 4 (c)
+    'the barge master': 'the canoe master',
+    'the chief magistrate': 'the chief judge',
+    'the cobbler': 'the sandal-maker',
+    'the horse-coper': 'the pack-animal trader',
+    'the impresario': 'the master of the hall',
+    'the magistrate': 'the judge',
+    'the reeve': 'the tribute collector',
+    'the rookery boss': 'the loft boss',
+    'the senior abbess': 'the head priestess', // N-44 point 4 (c), N-49 point 3
+    'the senior abbot': Object.freeze({ male: 'the head priest', female: 'the head priestess' }), // N-44 point 4 (c)
+    'the workhouse master': 'the labour-house master',
+  }),
+  steppe: Object.freeze({
+    'the chief magistrate': 'the chief judge',
+    'the first councillor': 'the first of the clans',
+    'the impresario': 'the master of the hall',
+    'the lord\'s appointee': 'the khan\'s appointee',
+    'the magistrate': 'the judge',
+    'the rookery boss': 'the loft boss',
+    'the speaker of the assembly': 'the speaker of the great assembly',
+    'the workhouse master': 'the labour-house master',
+  }),
+  latin: Object.freeze({
+    'the alewife': 'the wine seller',
+    'the cartographer': 'the surveyor',
+    'the coaching-inn keeper': 'the relay-inn keeper',
+    'the doge': 'the first citizen',
+    'the hospital\'s master': 'the chief physician',
+    'the impresario': 'the master of the hall',
+    'the mayor': 'the first magistrate',
+    'the rookery boss': 'the loft boss',
+    'the workhouse master': 'the labour-house master',
+  }),
+});

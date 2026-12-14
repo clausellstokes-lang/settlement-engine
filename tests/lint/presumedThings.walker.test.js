@@ -291,6 +291,35 @@ describe('F3 — a declaration counts only on an object a door draws, and only w
     expect(things(N, cell('Advanced water infrastructure', 'Wells of the poor quarters'))).toEqual([]); // the band answers
   });
 
+  // N-41 point 4 (d), signed in advance within four bounds (2026-12-13; NAMES ROWS BUILD 4): `houseNameBinding.shared.mjs ::
+  // thingsStandingWith`. A bound line is answered for the thing the facts' own home says stands where its house stands.
+  test('N-41 point 4 (d): a bound line is answered for what the facts\' home says stands with its house; another house\'s line as today; a name\'s own cell by its own row\'s house alone (N-44 point 4 (b))', () => {
+    const L = 'src/data/houseNameLinesByCulture.js';
+    const twinUnder = (/** @type {string} */ house, /** @type {string} */ text) => `export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({\n  mesoamerican: Object.freeze([\n    // ${house}\n    twin(/\\bplanted phrase\\b/g, '${text}'),\n  ]),\n});\n`;
+    const N = 'src/data/houseNamesByCulture.js';
+    const cell = (/** @type {string} */ house, /** @type {string} */ text) => `export const HOUSE_NAMES_BY_CULTURE = Object.freeze({\n  '${house}': Object.freeze({ mesoamerican: '${text}' }),\n});\n`;
+    const things = (/** @type {string} */ rel, /** @type {string} */ src) => scanSource(rel, src).map((h) => `${h.thing} :: ${h.text}`);
+    const line = 'The herb gardens behind the temple';
+    expect(things(L, twinUnder('Monastery or friary', line))).toEqual([]); // the facts' home: a monastery is a house of worship
+    expect(things(L, twinUnder('Opera house', line))).toEqual([`temple :: ${line}`]); // the same line under another house
+    // N-44 point 4 (b), signed in advance within four bounds (2026-12-13; NAMES ROWS BUILD 5): a name's own cell is answered
+    // for the thing the facts' own home says stands where its row's stored house stands, and by nothing else
+    expect(things(N, cell('Monastery or friary', 'Temple of the herb gardens'))).toEqual([]); // its own row's stored house answers
+    expect(things(N, cell('Opera house', 'Temple of the herb gardens'))).toEqual(['temple :: Temple of the herb gardens']); // a name never answers for itself
+  });
+
+  // N-49 point 3, signed (2026-12-13; NAMES ROWS BUILD 5): a role-word key binds to the houses whose face it is OR whose
+  // face's holder form it is (`src/data/holderTitleForms.js`); a key that is neither is still refused.
+  test('N-49 point 3: a role-word key that is a face\'s holder form binds to that face\'s houses; a key that is neither is refused', () => {
+    const R = 'src/data/houseRoleWordsByCulture.js';
+    const roleWord = (/** @type {string} */ key) => `export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({\n  mesoamerican: Object.freeze({\n    '${key}': 'the head priestess',\n  }),\n});\n`;
+    const things = (/** @type {string} */ src) => scanSource(R, src).map((h) => `${h.thing} :: ${h.text}`);
+    expect(things(roleWord('the abbess'))).toEqual([]); // the abbot's holder form: the monastery
+    expect(things(roleWord('the senior abbess'))).toEqual([]); // the senior abbot's holder form: the monastery's higher rungs
+    expect(things(roleWord('the abbot'))).toEqual([]); // the face itself, as before
+    expect(things(roleWord('the opera boss'))).toEqual(['clergy :: the head priestess']); // neither: refused
+  });
+
   test('planted: a door\'s pool followed through a local, a parameter, a function\'s return and an import', () => {
     const lines = [
       "const P = [{ text: 'The militia drills on the green every week.', needs: ['militia'] }];",
