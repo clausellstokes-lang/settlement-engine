@@ -63,7 +63,27 @@ borderRadius and boxShadow, `organicSamples` the fixtures' drift guard, `section
 FILES: `src/styles/organic.css`, `src/components/GenerateWizard.jsx`, `e2e/tonight-sheet-pinned.spec.js`, this STATE.
 No import under `src` changed (the edge guard is not owed for this push).
 
-## UNIT 2, THE SIZE'S ONE WORD ON THE SHEET: NOT YET BUILT
+## UNIT 2, THE SIZE'S ONE WORD ON THE SHEET (the sheet's half of the reader's row 8; N-134 point 2 (f)) (10:55 to 10:56 UTC)
+
+THE GUARANTEE: the sheet prints the size by the one reader of a size's word a reader sees (`TIER_LABELS`,
+`src/components/new/design.js`), so a thorp's sheet says "Thorpe".
+
+OLD BESIDE NEW, the sheet's header line under the town's name (the owner's to veto):
+
+| size | old | new |
+|---|---|---|
+| thorp | THORP · 14 pop | THORPE · 14 pop |
+| hamlet, village, town, city, metropolis | the token in capitals | the same words (the table's word equals the token) |
+
+THE CURE: `src/components/TableView.jsx` reads the size through `TIER_LABELS` (a token the table lacks prints as
+before). THE PROOF: one case in `tests/components/tableView.test.jsx` (a thorp of 14 reads "THORPE · 14 pop", no
+"THORP"): red on the base's TableView (1 failed, 6 passed), green with the cure. Words, so no plant is owed (N-96
+(c)). The edge guard `tests/architecture/engineCoreLazyEdge.test.js` by name: GREEN, 3 of 3, NO EDGE ADDED (the new
+import is `./new/design.js`). The tests that read TableView and the size word's census, by name (10 files): 9 green;
+`deepCraftKillList` 2 red, the base's (the same two cases red on the base in unit 1's run).
+
+FILES: `src/components/TableView.jsx`, `tests/components/tableView.test.jsx`, this STATE. The dossier's own header
+row is not this seat's (the cures' builder's).
 
 ## UNIT 3, A PRESET'S WORDS AGAINST WHAT IT FORGES: NOT YET BUILT
 
@@ -87,6 +107,8 @@ Nothing.
   above it.
 - `src/styles/organic.css`: THE ARRIVAL's two rules and its header comment.
 - `e2e/tonight-sheet-pinned.spec.js`: new.
+- `src/components/TableView.jsx`: one import and the header's size line; `tests/components/tableView.test.jsx`: one
+  case.
 - None of these is a file of the cures' lane, the last plain seat's lane or the pairing's lane, by this seat's
   knowledge at 10:50 UTC.
 
@@ -95,8 +117,7 @@ Nothing.
 1. A full clone; `git fetch origin lane/first-screens-cures-2026-12-14`; check out its tip; `npm ci`.
 2. Read COMMON-NINETEENTH.md and the start file on `lane/chair-2026-11-08`, then the chair's entries after N-134 that
    name this seat.
-3. Unit 1 is pushed. Next: unit 2 (`src/components/TableView.jsx`: the sheet's header prints the size through
-   `TIER_LABELS` of `src/components/new/design.js`, so a thorp reads "Thorpe"; a component test pins it), then unit 3
+3. Units 1 and 2 are pushed. Next: unit 3
    (presets' words, `src/data/characterPresets.js` or wherever the preset lines live: measure first, every size, a
    few seeds; rewrite only what does not hold; no birth moves).
 4. A browser case runs through a scratch config (never committed) pointing at `/opt/pw-browsers/chromium`, with
