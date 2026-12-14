@@ -21,6 +21,8 @@ import { magicPractitioners } from '../../domain/magicReliance.js';
 import { rulingChainOf } from '../../domain/dossier/powerStrata.js'; // FAITH-CURE AR-13: the Power tab's "Seat held by" row, read once
 import { MERCHANTS_OF_LITTLE_WEIGHT_LARGE } from './militaryForceLine.js'; // FAITH-CURE AR-13c: two "little say" lines written outside this table
 import { FACTION_DESC_SIBLINGS } from '../../data/powerSiblings.js'; // FAITH-CURE AR-13c (its own line: F31, no packed lines)
+import { CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT, LABEL_RANK, settleClergyToFinalRoster } from '../../domain/factions/clergyLines.js'; // ENGINE-CURE 20: moved to a leaf
+export { settleClergyToFinalRoster };
 
 const SMALL_TIERS = Object.freeze(['thorp', 'hamlet', 'village']);
 // POWERS-11 (REVIEW-POWERS-3 L2): a rung names no council, no merchant capital and no leading merchant its own roster
@@ -69,10 +71,7 @@ const watchStands = (ctx) => ctx.names.some((n) => DEFENSE_BUCKET_KEYWORDS.watch
 /** BAR5-POWERS (1c-weight): the military's very-high lines at Minor or Suppressed take the watch's line for the tier, where one stands. @param {string} tier @param {RungContext} ctx */
 const militaryRung = (tier, ctx) => !watchStands(ctx) ? null : tier === 'town' ? 'Town watch; it enforces ordinances, manages disorder, and reports to the council.'
   : tier === 'city' || tier === 'metropolis' ? 'City watch; law enforcement and external defence, stretched between multiple responsibilities.' : null;
-const CLERGY_AT_MARGINS = 'Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage is limited.';
-/** TAIL-POWERS-B-4 (the chair's P31 (1), vetoable by the owner; batch 6a's form): "at the margins ... leverage is limited" is false
- * of a faith that stands level with or above the seat on the final roster, or at Significant or above; there it takes this twin. */
-const CLERGY_WITH_WEIGHT = 'The faith holds no office in the hall, but its moral authority is real and its word carries political weight here.';
+// the clergy's two lines and LABEL_RANK live in domain/factions/clergyLines.js (ENGINE-CURE 20: moved verbatim, imported above)
 const LESSER_LANDED = 'Minor landed families with limited political reach; present in civic life but rarely decisive.';
 // the feudal claim's rungs at Minor and Suppressed (hoisted to constants by FAITH-CURE AR-13c, the words unchanged)
 const NOBLE_AT_MARGINS = 'Hereditary landowners with genuine but not dominant feudal claims; they shape decisions at the margins more than they command them.';
@@ -105,8 +104,6 @@ const CRIMINAL_KEEPS_OUT_OF_SIGHT = "Criminal network operating in shadows; it k
 // chair's P29: not keyed on the capture state).
 const UNDERWORLD_CLAIM = 'Underworld effectively controls vice, smuggling, and key officials; the nominal government tolerates this because it cannot currently change it.';
 const UNDERWORLD_UNDER_STRONGER_SEAT = 'Underworld effectively controls vice and key officials; the seat is stronger, but has not moved to break its hold.';
-/** @type {Readonly<Record<string, number>>} */
-const LABEL_RANK = Object.freeze({ Suppressed: 0, Minor: 1, Significant: 2, Strong: 3, Dominant: 4 });
 const CRAFT_SECONDARY = 'The trades regulate their own production and apprenticeships; a reliable secondary presence in civic life.';
 const CRAFT_AT_MARGINS = 'The trades regulate their own production and apprenticeships, but carry little weight beyond the workshops.';
 /** A merchant claim's rung. @param {string} _tier @param {RungContext} ctx */
@@ -210,22 +207,7 @@ const CLAIM_RUNGS = Object.freeze([
   ].map((claim) => ({ claim, minor: () => LESSER_LANDED, suppressed: () => LESSER_LANDED })),
 ]);
 
-/**
- * THE CLERGY'S MARGINS ON THE FINAL ROSTER (TAIL-POWERS-B-4, P31 (1)): the margins line is written at the power step, and the
- * density law resizes the roster after it; read once on the final roster (beside keepOneDominant), a non-governing card that
- * stands at or above the seat's power, or holds a label of Significant or above, takes CLERGY_WITH_WEIGHT. Draw-free; mutates
- * the descriptions in place, as settleClaimsToLabel does.
- * @param {Array<Record<string, any>> | undefined} factions
- */
-export function settleClergyToFinalRoster(factions) {
-  if (!Array.isArray(factions)) return;
-  const seat = factions.find((x) => x?.isGoverning);
-  for (const f of factions) {
-    if (!f || f.isGoverning || typeof f.desc !== 'string' || !f.desc.includes(CLERGY_AT_MARGINS)) continue;
-    const weighty = (LABEL_RANK[String(f.powerLabel)] ?? 0) >= LABEL_RANK.Significant || (!!seat && Number(f.power || 0) >= Number(seat.power || 0));
-    if (weighty) f.desc = f.desc.replace(CLERGY_AT_MARGINS, CLERGY_WITH_WEIGHT);
-  }
-}
+// settleClergyToFinalRoster (TAIL-POWERS-B-4, P31 (1)) lives in domain/factions/clergyLines.js (ENGINE-CURE 20), re-exported above
 
 /**
  * FAITH-CURE AR-13c (the fifteenth chair's ruling of 2026-12-04, 19:57 UTC): THE LINES THAT SAY A POWER HAS LITTLE SAY, as the
@@ -335,16 +317,18 @@ export function settleClaimsToLabel(factions, tier, instNames = [], legitimacy =
  * description opens with a claim that label denies takes its ladder's rung for that label; the roster is the rung's context.
  * @param {Array<Record<string, any>>} rows @param {Array<Record<string, any>>} factions @param {string} tier
  * @param {string[]} instNames @param {string} governing
+ * @param {(claim: string) => string[]} [formsOf] the forms a claim spelled whole is met in (the claim alone at the power step)
  */
-function settleRungsToLabel(rows, factions, tier, instNames, governing) {
+function settleRungsToLabel(rows, factions, tier, instNames, governing, formsOf = (/** @type {string} */ c) => [c]) {
   for (const f of rows) {
     const label = f?.powerLabel;
     if (label !== 'Minor' && label !== 'Suppressed') continue;
     const desc = typeof f.desc === 'string' ? f.desc : '';
     // a claim spelled whole ends with its own full stop; one matched by its opening runs to its sentence's end; a pattern
-    // spans what it matches
+    // spans what it matches. ENGINE-CURE 20: a claim spelled whole is met in each of its forms (`formsOf`)
     const spanOf = (/** @type {string | RegExp} */ c) => typeof c !== 'string' ? (c.exec(desc)?.[0].length ?? -1)
-      : !desc.startsWith(c) ? -1 : c.endsWith('.') ? c.length : desc.indexOf('.', c.length) + 1 || desc.length;
+      : formsOf(c).map((form) => (!desc.startsWith(form) ? -1 : form.endsWith('.') ? form.length : desc.indexOf('.', form.length) + 1 || desc.length))
+        .find((span) => span > 0) ?? -1;
     const rung = CLAIM_RUNGS.find((r) => spanOf(r.claim) > 0);
     if (!rung) continue;
     const end = spanOf(rung.claim);
@@ -364,6 +348,16 @@ function settleUnderworldToSeat(f, seatRank) {
 }
 
 /**
+ * A CLAIM AS THE POWER STEP LEAVES IT (ENGINE-CURE 20; the nineteenth chair's N-107 point 7 (a)): the rungs read a claim before
+ * `settleClaimsToLabel`'s later lines give it its seat's word ("the hall" under a seat that is no council), cut the warehouse
+ * where none stands and the access clause on the holder's row; a reading after them meets the claim in each of those forms.
+ * @param {string} claim @returns {string[]}
+ */
+const formsAsLeft = (claim) => [...new Set([claim, SEAT_WORDS.reduce((d, [said, twin]) => d.replace(said, twin), claim)]
+  .flatMap((c) => [c, c.replace('they set prices, control warehousing, and fund', 'they set prices and fund')])
+  .flatMap((c) => [c, withoutSeatAccess(c)]))];
+
+/**
  * THE CLAIMS READ AGAIN AFTER THE CONSERVATION (ENGINE-CURE 19; the nineteenth chair's N-58 point 1: every stored sentence
  * settled to a power's word is settled to the word the town stores). The density law's seat-power conservation
  * (`density/applyDensityLaw.js :: conserveSeatPower`) moves shares after the power step settled the claims, and sets each moved
@@ -379,7 +373,7 @@ function settleUnderworldToSeat(f, seatRank) {
 export function settleClaimsToFinalLabel(factions, moved, tier, instNames) {
   if (!moved.size) return;
   const governing = String(factions.find((x) => x?.isGoverning)?.faction || '');
-  settleRungsToLabel(factions.filter((f) => moved.has(f)), factions, tier, instNames, governing);
+  settleRungsToLabel(factions.filter((f) => moved.has(f)), factions, tier, instNames, governing, formsAsLeft);
   const seat = factions.find((x) => x?.isGoverning);
   const seatRank = LABEL_RANK[String(seat?.powerLabel)] ?? -1;
   for (const f of factions) if (moved.has(f) || (!!seat && moved.has(seat))) settleUnderworldToSeat(f, seatRank);

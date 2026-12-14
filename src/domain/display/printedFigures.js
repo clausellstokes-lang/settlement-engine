@@ -22,38 +22,14 @@
  * @enforced-by tests/security/fractionalRosterPrints.test.js
  */
 import { isOldPowerShape, keepOneDominant, powerLabelOf } from '../factions/powerBands.js';
+// ENGINE-CURE 21: the largest-remainder rule moved verbatim to a pure leaf (a change of ruling power reads it on the first paint)
+import { sharesOfPrinted } from './wholeShares.js';
 
-/** The share every printed family sums to. */
-const WHOLE = 100;
+export { sharesOfPrinted };
 
 /** The figures an income row and a power row are born with besides the printed share: kept on the owner's record only. */
 const BORN_INCOME_FIGURES = Object.freeze(['weight']);
 const BORN_POWER_FIGURES = Object.freeze(['rawPower']);
-
-/**
- * The shares of the printed rows, by the largest remainder over the rows (the stored figures where they already are whole
- * numbers summing to 100: a consequence of the arithmetic). A row whose figure is not a finite number ≥ 0 (a row with no
- * figure among them), or rows that sum to zero, make the family unreadable here, and it is returned unchanged (null).
- * @param {ReadonlyArray<unknown>} rows the printed rows, in printed order @param {string} key the figure's field
- * @returns {number[] | null} the figure of each row, or null where the family cannot be read
- */
-export function sharesOfPrinted(rows, key) {
-  if (!Array.isArray(rows) || rows.length === 0) return null;
-  /** @type {number[]} */
-  const weights = [];
-  for (const row of rows) {
-    const w = row && typeof row === 'object' ? /** @type {Record<string, unknown>} */ (row)[key] : undefined;
-    if (typeof w !== 'number' || !Number.isFinite(w) || w < 0) return null;
-    weights.push(w);
-  }
-  const total = weights.reduce((a, b) => a + b, 0);
-  if (total === 0) return null;
-  const shares = weights.map((w) => Math.floor((w * WHOLE) / total));
-  const order = weights.map((w, i) => i).sort((a, b) => ((weights[b] * WHOLE) % total) - ((weights[a] * WHOLE) % total) || a - b);
-  let left = WHOLE - shares.reduce((a, b) => a + b, 0);
-  for (const i of order) { if (left <= 0) break; shares[i] += 1; left -= 1; }
-  return shares;
-}
 
 /** @param {unknown} v @returns {v is Record<string, unknown>} */
 const isRec = (v) => !!v && typeof v === 'object' && !Array.isArray(v);

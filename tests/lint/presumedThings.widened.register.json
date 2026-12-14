@@ -21278,6 +21278,14 @@
     "80c1d724586bc2a7"
    ]
   ],
+  "src/domain/factions/clergyLines.js": [
+   [
+    "clergy",
+    "after-base: close-true",
+    "Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage ",
+    "0b709a73d26a9ccb"
+   ]
+  ],
   "src/domain/facts/beneathTheWalls.js": [
    [
     "armedForce",
@@ -26999,12 +27007,6 @@
    ]
   ],
   "src/generators/power/claimStanding.js": [
-   [
-    "clergy",
-    "after-base: close-true",
-    "Clergy are present but operate at the margins of civic life; their moral authority is real but their political leverage ",
-    "0b709a73d26a9ccb"
-   ],
    [
     "practitioner",
     "after-base: close-false",
