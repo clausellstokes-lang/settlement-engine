@@ -911,10 +911,27 @@ changed line, old beside new, is in `TWINS-BUILT.md`. THE 37 FILES: 1313 of 1320
 (the callers' scan `rumorWords.js`; presumedThings ARM 1 `rumorLines.js`, `saidLines.js`, and ARM 2, the mills; the edge
 guard's two cases; `negativeAssertionAnchor`'s two), none naming a file of this unit.
 
+## UNIT 3, THE STEPPE-INSPIRED (20:31 to 20:45 UTC)
+
+Built as T-3 point 3 and T-8 point 1 sign them, no word of this seat's: Mare's-milk house (Alehouse, Ale house; "made" reads
+"fermented", "a skin of mare's milk"), Relay inn, Great burial grounds (the block whole, its siege twins among them), Great
+sanctuary and Grand sanctuary ("elder of the faith", "sanctuary"), College of music ("Its members"), Wrestling school
+("wrestler", T-3 (e)), Great arena; faces "the mare's-milk seller", "the relay-inn keeper", "the school's master".
+TWO STOPS, each sent to the chair, both rungs of "Burial mounds" waiting, nothing of them built:
+(a) THE GRAVEYARD (T-8 point 1 (g)), at 20:36 UTC: `houseNameTwinsOwnHouse` refuses the signed twin of the service "Grave
+maintenance" ("Mound upkeep"), which the Burial ground holds too, where it would not read true.
+(b) THE PARISH BURIAL GROUNDS (COMMON 16, kept (1)), at 20:40 UTC: with the row built, a case of the door's guarantee in
+`houseNameRowsFive.test.js` reds; `tests/security/doorFormsWithheld.test.js` stays green. Measured no further.
+Red first at `b28be13070`'s src data: 4 of 784 red (names, lines, faces, the siege case). Plants: a twin out ("Scheduled
+gladiatorial fights") 1 red; a door cell out (Grand sanctuary) 1 red; each taken out, sha256 equal (`050a255a2dbf937a`,
+`d76b19a1e4c290d7`). THE FIELD, `b28be13070` against this unit: 63 changes, all in the Steppe-inspired, each a built row's
+name, line or face; every other culture 0. Every changed line, old beside new, is in `TWINS-BUILT.md`. THE 37 FILES: 1331 of
+1338, the 7 reds the base's own, none naming a file of this unit.
+
 ## FOR THE OWNER (NAMES ROWS B 5, old beside new, his to strike)
 
 The Mesoamerican-inspired: every changed line, its names and its faces, old beside new, in `TWINS-BUILT.md` beside this
-file (10 names, 52 lines, 3 faces).
+file (10 names, 52 lines, 3 faces). The Steppe-inspired likewise (9 names, 45 lines, 3 faces).
 
 ## SIGNED BY THE SEAT (NAMES ROWS B 5, N-96)
 
@@ -933,6 +950,8 @@ file (10 names, 52 lines, 3 faces).
   ball games or monster fights, ..." as each Great arena does; no word is signed for them.
 - The Canoe yard's face "the master shipwright" has no signed word; it prints as stored.
 - The form of address of "the horse-coper" ("Horse-Coper", "Horse-Dealer", `faceHonorifics.js`) for T-12 point 2 (c).
+- The Great sanctuary's service line "Refuge inside the walls of the great temple." prints as stored (the Arabic-inspired
+  Great prayer hall's likewise, read and standing).
 
 ## FOR THE ONE WHO MERGES (NAMES ROWS B 5)
 
@@ -946,12 +965,13 @@ Mesoamerican-inspired cells; one key added at the end, `Shipyard`), `src/data/ho
    START-NAMES-ROWS-B-5 on the record (`lane/chair-2026-11-08`), T-3 point 3, T-8 point 1, T-12 point 2, T-16 point 6 and
    every newer T entry naming this seat or lane; this STATE's B 4 and B 5 sections; `TWINS-BUILT.md`. Base figures: this
    seat's last push.
-2. DONE: the Mesoamerican-inspired twins but the Porters' hall (this push).
-3. WAITING ON THE CHAIR: the Porters' hall (the stop above). Build it only as ruled, as its own commit.
-4. NEXT: the Steppe-inspired twins (Mare's-milk house, Relay inn, Burial mounds both rungs with T-8 (e), Great burial
-   grounds, Great and Grand sanctuary, College of music "Its members", Wrestling school "wrestler", Great arena; faces), by
-   B 4's RESUME PLAN point 3 HOW. The tools of this seat (scratch, about forty lines each, none committed): a lister of every
-   line of a house through the leaf in a town of a culture; the field (every catalogue house's lines with siege and crisis
-   siblings, names, faces by sex, eleven cultures and a blend) run on a detached worktree of the previous tip and on the
-   tree, compared line by line. Then the three older cultures' siege lines (T-16 point 6 (c)); then T-12 point 2 (b), (c),
-   (d), each measured first; then the goal's site and the plain column where the line allows.
+2. DONE: the Mesoamerican-inspired twins but the Porters' hall (`b28be13070`); the Steppe-inspired twins but both rungs
+   of "Burial mounds" (this push).
+3. WAITING ON THE CHAIR, each built only as ruled, as its own commit: the Porters' hall; the Graveyard's "Burial mounds";
+   the Parish burial grounds' "Burial mounds" (a STOP of what a page withholds: nothing of it is built before the ruling).
+4. NEXT: the three older cultures' siege lines (T-16 point 6 (c)), measured first against what they print today. The
+   tools of this seat (scratch, about forty lines each, none committed): a lister of every line of a house through the
+   leaf in a town of a culture; the field (every catalogue house's lines with siege and crisis siblings, names, faces by
+   sex, eleven cultures and a blend) run on a detached worktree of the previous tip and on the tree, compared line by
+   line. Then T-12 point 2 (b), (c), (d), each measured first; then the goal's site and the plain column where the line
+   allows.

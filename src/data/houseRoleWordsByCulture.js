@@ -73,9 +73,12 @@ export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
     'the workhouse master': 'the labour-house master',
   }),
   steppe: Object.freeze({
+    'the alewife': 'the mare\'s-milk seller', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 5)
     'the chief magistrate': 'the chief judge',
+    'the coaching-inn keeper': 'the relay-inn keeper', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 5)
     'the first councillor': 'the first of the clans',
     'the impresario': 'the master of the hall',
+    'the lanista': 'the school\'s master', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 5)
     'the lord\'s appointee': 'the khan\'s appointee',
     'the magistrate': 'the judge',
     'the rookery boss': 'the loft boss',

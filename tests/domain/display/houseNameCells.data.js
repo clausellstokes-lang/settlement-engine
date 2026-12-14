@@ -406,17 +406,8 @@ export const WAITING = Object.freeze({
     'Pack animal trader': 'T-3 point 3 (f), T-8 point 1 (g): "Porters\' hall" waits on its lines; the signed lines that name the porters are refused by presumptionClasses.walker (an outside word, undeclared), and its service "Pack animal hire" is held by another house; sent to the chair (NAMES ROWS B 5). Its face prints "the pack-animal trader" (N-30 point 5 (b))',
   }),
   steppe: Object.freeze({
-    'Alehouse': LINES,
-    'Ale house': LINES,
-    'Coaching inn': LINES,
-    'Graveyard': LINES,
-    'Parish burial grounds': LINES,
-    'Burial grounds and charnel house': LINES,
-    'Cathedral (10,000+ only)': LINES,
-    'Great cathedral': LINES,
-    'Bardic college': LINES,
-    'Gladiatorial school': LINES,
-    'Colosseum/arena': LINES,
+    'Graveyard': 'T-3 point 3 (f), T-8 point 1 (g): "Burial mounds" (the smaller rung) waits on its lines; the twin of its service "Grave maintenance" ("Mound upkeep") is refused by houseNameTwinsOwnHouse, since the Burial ground holds the same service, where it would not read true; sent to the chair (NAMES ROWS B 5)',
+    'Parish burial grounds': 'a case of the door\'s guarantee (N-11 point 6) reds for "Burial mounds" built here; a STOP, sent to the chair (NAMES ROWS B 5)',
   }),
   latin: Object.freeze({
     'Almshouse': ALMS,
@@ -636,6 +627,15 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Red light district': /\bred[- ]light\b/i,
   }),
   steppe: Object.freeze({
+    'Alehouse': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i, // the five's twins, T-3 point 3 and T-8 (NAMES ROWS B 5)
+    'Ale house': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
+    'Coaching inn': /\bcoach\w*/i,
+    'Burial grounds and charnel house': /\b(charnel|ossuary|bones?|lift\w*)\b/i,
+    'Cathedral (10,000+ only)': /\b(bishop\w*|cathedral)\b/i,
+    'Great cathedral': /\b(cathedral|prelate|great church)\b/i,
+    'Bardic college': /\b(bard\w*|amphitheat\w*)\b/i,
+    'Gladiatorial school': /\b(gladiat\w*|lanista)\b/i,
+    'Colosseum/arena': /\b(gladiat\w*|colosseum)\b/i,
     'International trade center': /\binternational\b/i,
     'Wayside shrine': /\b(at the parish edge|left at the shrine|the edge of the parish|where the parish ends|a small shrine by the road|wayside shrine)\b/i,
     'Lord\'s reeve': /\breeve\b/i,
@@ -898,9 +898,12 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the workhouse master': 'the labour-house master',
   }),
   steppe: Object.freeze({
+    'the alewife': 'the mare\'s-milk seller', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 5)
     'the chief magistrate': 'the chief judge',
+    'the coaching-inn keeper': 'the relay-inn keeper', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 5)
     'the first councillor': 'the first of the clans',
     'the impresario': 'the master of the hall',
+    'the lanista': 'the school\'s master', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 5)
     'the lord\'s appointee': 'the khan\'s appointee',
     'the magistrate': 'the judge',
     'the rookery boss': 'the loft boss',
