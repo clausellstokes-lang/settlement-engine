@@ -12,6 +12,19 @@ Plain words, no file's name. Each row is the owner's to strike.
 
 The two wordings follow the share note beside it (the chair's N-142 point 3); the rest of the sentence is letter for letter.
 
+### The card of next steps after a settlement is forged
+
+| where | old | new |
+|---|---|---|
+| a new step, second, shown only to a signed-in person whose settlement is saved and not frozen | (none) | Share with your players (the label is the action: it opens the settlement's own page in the Library) |
+
+### The curation panel (ruled by the chair; built on the veil's lane, not here)
+
+| where | old | new |
+|---|---|---|
+| the last section's heading | Engine housekeeping | Checks and records |
+| a row under it | The generation receipt | Generation receipt |
+
 ## UNIT 2: THE SMALL ROWS THE PLAIN LANES LEFT
 
 ### The page after a payment

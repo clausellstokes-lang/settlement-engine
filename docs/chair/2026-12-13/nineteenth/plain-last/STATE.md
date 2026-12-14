@@ -10,10 +10,54 @@ Seated 2026-12-14 by the twentieth chair (`session_01ACmDYYYmz4JBoaSY4q4gBe`). S
 |---|---|---|
 | 1 | THE BASE AND THE MEETING WITH THE JOIN | DONE 16:11 UTC: `npm ci` 0; the join's tip `becc57644ed6` merged by git's own fast-forward; the three push gates 0 (lint 0 errors, 40 warnings) |
 | 2 | the checkbox's sentence on Share to Gallery | BUILT: the two wordings of the share note, the rest letter for letter; no test pinned the old words, so no pin was re-aimed |
-| 3 | the curation panel's labels | measured: the labels are not in the named file (see below) |
-| 4 | the step "Share with your players"; the anchors walker's seven lines | open |
+| 3 | the curation panel's labels | CLOSED, nothing built (the chair's T-2): the labels are in the veil's file `src/domain/display/galleryVeil.js`, given to the veil's builder; the chair's signed words are below |
+| 4 | the step "Share with your players"; the anchors walker's seven lines | BUILT: red first, one plant (below) |
 | 5 | the Delete on a frozen save, measured first | open |
 | 6 | THE CLOSE | open |
+
+### UNIT 3, RULED BY THE CHAIR (T-2), FOR THE OWNER'S LIST
+
+The curation panel's section labels live in `CURATE_SECTIONS` of `src/domain/display/galleryVeil.js`, not in
+`CurateMode.jsx` (which prints `section.label`). The file is the veil's: NOT BUILT HERE; the words go to the veil's
+builder (SERVER-VEIL 33). The chair's signed words: "Engine housekeeping" reads "Checks and records"; "The generation
+receipt" reads "Generation receipt" (the Versions tab's own word, no bracket); "Structural issues", "Coherence notes",
+"First-survey warnings" and "Pending decrees" stand.
+
+### UNIT 4: THE STEP "Share with your players" (behaviour: red first, one plant)
+
+- MEASURED: on the page that makes a settlement the share controls are not mounted (the wizard's action band is
+  embedded and collapses). The players' link is made from a saved settlement's own page in the Library
+  (`/settlements/:id`, its "Share to Gallery" panel, then "Unlisted link"); the server makes it for a signed-in, active
+  account that owns the saved row, with no tier asked; the Library opens only an active save.
+- BUILT: `buildNextSteps` takes `canShareNow` (fails closed) and names one step, id `share`, label "Share with your
+  players", right after the save step, with no line beside it. The coach passes it for a signed-in reader whose
+  settlement is an active save of theirs (`activeSaveId` found in the library and `isSaveActive`); on that step the
+  label itself is the action (a control in the heading's place) and opens the save's own page in the Library by the
+  router's own `navigate('settlements', { params: { id } })`. No new road, no stored key, no new import edge (both
+  imports are from modules the coach already read).
+- A READING TAKEN (N-96 (b)), the chair's to overrule: "opens the sharing the app already holds" is read as opening
+  the save's own Library page, where the sharing stands behind its "Share to Gallery" button; opening that panel
+  itself on arrival would need a new seam in `SettlementDetail.jsx`, a file outside this unit, so it is not built.
+- RED FIRST: the builder's case (`wizardNextSteps`) and the coach's case (`postGenCoach`, a signed-in owner reads it
+  second and its label opens `/settlements/s1`) red on the base, green after. ONE PLANT: the frozen-save check
+  dropped from the coach (`|| true`) reds "a visitor, an unsaved settlement and a frozen save are never offered the
+  step"; taken out, the file's sha256 equal (`39149a9d...f9df2`).
+- THE ANCHORS WALKER'S SEVEN LINES, cured by the helper `expectAbsentWithAnchor`, no ceiling raised, no row added:
+  `wizardNextSteps` 4 (anchor: the save step, always named), `postGenCoach` 2 (anchor: the walk's other steps),
+  `tonightPersonTag` 1 (anchor: `personTagOf(p)`, which the same file asserts present). The walker's one residue is
+  `simulationDrawerPresentation` 2, another lane's, red the same at the base.
+- HOLDERS BY NAME (16 files: every test naming the coach or the builder, the guard, the edge guard, the guidance and
+  bottom-anchored walkers): all green.
+- NAMED, NOT BUILT: a check that the account is active (the server asks it; the client holds no such flag).
+
+### SIGNED BY THE SEAT (N-96), PLAIN LAST 4
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/wizardNextSteps.test.js` | 4 bare `not.toContain` (export, refine) | `expectAbsentWithAnchor`, anchored on the save step | unit 4: the anchors walker's lines (T-1 3 (d)) |
+| `tests/components/postGenCoach.test.jsx` | 2 bare `not.toContain` (export, refine) | `expectAbsentWithAnchor`, anchored on the walk's other steps | the same |
+| `tests/domain/tonightPersonTag.test.js` | 1 bare `not.toContain('why[p.why]')` | `expectAbsentWithAnchor`, anchored on `personTagOf(p)` | the same |
+| (a reading, N-96 (b)) | "opens the sharing" | opens the save's own Library page | unit 4, above |
 
 ### HOLDERS BY NAME, UNIT 2
 

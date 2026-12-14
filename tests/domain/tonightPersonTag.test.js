@@ -10,6 +10,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 import { personTagOf, TONIGHT_COPY } from '../../src/domain/summary/tonightSheet.js';
 
 describe('personTagOf', () => {
@@ -38,7 +39,7 @@ describe('every surface that prints the sheet reads the line through the one hel
     it(file, () => {
       const src = readFileSync(resolve(process.cwd(), file), 'utf-8');
       expect(src).toContain('personTagOf(p)');
-      expect(src).not.toContain('why[p.why]');
+      expectAbsentWithAnchor(src, 'why[p.why]', 'personTagOf(p)');
     });
   }
 });
