@@ -36,7 +36,10 @@ function born(seed) {
 /** [town, the text that must not print in the ties and secrets, what prints in its place] */
 const ROWS = /** @type {Array<[string, string, string]>} */ ([
   ['r2s-religious_conversion-village-0', 'Wilhelm Hoffmann owes Roswitha Becker for an old kindness.', 'Roswitha Becker owes Wilhelm Hoffmann for an old kindness.'],
-  ['r2s-mass_migration-thorp-2', "Ivana Sidorov kept Kateryna Kozlov's name out of a scandal", "Kateryna Kozlov kept Ivana Sidorov's name out of a scandal"],
+  // RE-AIMED (2026-12-14, NAME FORMS B 2, signed by the seat under N-96, as NAME FORMS BUILD 9 re-aimed r2r-village-29): under the
+  // Slavic-inspired name forms the same old-debt tie draws another line of its pool, its drawn order exchanged by the secret as
+  // before; the premise holds in its town (was "Kateryna Kozlov kept Ivana Sidorov's name out of a scandal", the same two cards)
+  ['r2s-mass_migration-thorp-2', "Ksenia Bondareva borrowed Irina Tarasova's good name to win a post", "Irina Tarasova borrowed Ksenia Bondareva's good name to win a post"],
   // BAR3-CLOSE-SWEEP-A (2026-11-15): re-keyed at the joined line (98363cb84) where two declared cures meet: the places
   // branch's b7bf413a7 (H1, BAR3-PLACES-HANDBACK: "made worse by decisions taken by {faction}") rewords the famine secret,
   // the people branch's a2f332ec (P4) fills its {faction} slot with the power's sentence name; both show here

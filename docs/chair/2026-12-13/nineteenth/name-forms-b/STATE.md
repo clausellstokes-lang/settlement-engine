@@ -348,10 +348,11 @@ THE ROW MOVES 4 CASES, each a pin on a Slavic-inspired town:
 - `bar3PeopleTies` KEEP r2r-hamlet-26 and r2r-hamlet-21: RE-PICKED BY THE PREMISE, the lowest r2r-hamlet where each vote line
   prints: r2r-hamlet-58 (a Steppe-inspired town) and r2r-hamlet-25 (a Germanic-inspired town). Green; the file's 2 reds are the
   base's.
-- `bar3People2Rows` r2s-mass_migration-thorp-2: MOVED, NOT YET RE-AIMED. The tie no longer draws the scandal line, and the row's
-  premise (an old-debt line whose drawn order the secret exchanges) is not seen in a birth's output: a re-pick must read the
-  drawn order (`npcData.js :: pairProse`, `secretOwes`). The precedent is NAME FORMS BUILD 9's: the record as saved before the
-  row, which the chair ruled case by case. RED ON THE TREE, NAMED FOR THE CHAIR.
+- `bar3People2Rows` r2s-mass_migration-thorp-2: RE-AIMED in the commit after the row's (pushed with this STATE). The same
+  old-debt tie (the same two cards) draws another line of its pool; its drawn order is still exchanged by the secret, read on an
+  instrumented scratch copy of the tree outside the repository (the exchange logged in `npcData.js :: pairProse`): "Irina
+  Tarasova borrowed Ksenia Bondareva's good name to win a post" prints, the exchanged order does not. Green; the file's one red
+  is the base's (r2s-religious_conversion-village-0).
 
 
 ## WORDS A VISITOR WILL READ (COMMON point 9; the owner's to strike): TEN PEOPLE A TIER, old beside new
@@ -430,7 +431,14 @@ metropolis (nfb2-slavic-metropolis-0, 77 cards), old | new
 | `holderTitleForms` KEEP r2r-village-2 | "Boris Bykov" | "Gavril Nikolayev" | the same card by id, its name moved by the row alone (N-96 (a)) |
 | `holderTitleForms` MOVE r2r-hamlet-1, r2r-village-2 | "Alexei Volkov", "Cveta Klimov" | "Egor Tverdislavov", "Raisa Sviatopolkova" | the same cards by id |
 | `bar3PeopleTies` KEEP | r2r-hamlet-26, r2r-hamlet-21 | r2r-hamlet-58, r2r-hamlet-25 | re-picked by the rows' own predicate, as N-127 point 2 (d) signed their siblings; the chair may overrule |
-| the order of the work (b) | the row's moved pins re-aimed before its push | the row pushed with one moved pin named, its re-pick owed | the owner's line may fall inside the sitting: what is not pushed is lost |
+| the order of the work (b) | the row's moved pins re-aimed before its push | the row pushed (`f7e514af8`) with one moved pin named, re-aimed in the next commit | the owner's line may fall inside the sitting: what is not pushed is lost |
+| `bar3People2Rows` r2s-mass_migration-thorp-2 | "Kateryna Kozlov kept Ivana Sidorov's name out of a scandal" | "Irina Tarasova borrowed Ksenia Bondareva's good name to win a post" | the same tie, another line of its pool, the premise held in its town (as NAME FORMS BUILD 9's r2r-village-29) |
+
+## THE CLOSE (NAME FORMS B 2)
+
+CLOSED before its line by its own estimate (about 245,000 of 300,000), after unit 2: the Greek-inspired row cannot close whole
+within it. PUSHED: unit 1 (`73247abbc`); unit 2 (i) (`81fca1b73`), (ii) (`f7e514af8`) and the last pin with this STATE. Nothing is
+signed for the owner: the goldens and manifests red at the base stay red by the same cases (the join's one signing).
 
 ## FOR THE ONE WHO MERGES THE TWO LANES (start file (d)), current at this push
 
@@ -453,6 +461,8 @@ HUNKS IN FILES THE OTHER LANE MAY CHANGE: NAME FORMS B 1's, in its section above
 - `nameForms.js`: the `slavic` declarations take "daughter of" and "the".
 - `tests/data/people/nameParts.test.js`: the new case reads every row's pools, the Slavic-inspired's too (no given name of
   two words there).
+- `tests/generators/bar3PeopleTies.test.js`, `tests/generators/bar3People2Rows.test.js`,
+  `tests/generators/people/holderTitleForms.test.js`: the pins of the list below, each with its comment.
 - `nameParts.js`: rule 6's sentence in the header (the given name whole, N-138 point 4 (b)), and its one line
   `out.later = [rest[rest.length - 1], out.given];` with its comment. The other lane takes the same ruling: keep this line.
 - `nameParts.test.js`: two imports (`makeName`, `NAME_FORM_ROWS`); `DECLARED_TWO_WORDS` and the describe "a given name of two
@@ -462,7 +472,7 @@ HUNKS IN FILES THE OTHER LANE MAY CHANGE: NAME FORMS B 1's, in its section above
 PINS BOTH LANES MAY MOVE (each made again on the merged tree): `holderTitleForms` KEEP r2r-city-1 (NAME FORMS B 1) and KEEP
 r2r-village-2, MOVE r2r-hamlet-1 and r2r-village-2 (NAME FORMS B 2, the same cards renamed); `bar3PeopleTies` KEEP
 r2r-hamlet-26 to r2r-hamlet-58 (a Steppe-inspired town: the other lane's Steppe-inspired row will move it again) and KEEP
-r2r-hamlet-21 to r2r-hamlet-25 (Germanic-inspired); `bar3People2Rows` r2s-mass_migration-thorp-2, moved and not yet re-aimed.
+r2r-hamlet-21 to r2r-hamlet-25 (Germanic-inspired); `bar3People2Rows` r2s-mass_migration-thorp-2, the same tie's other line.
 `personRenameReachesSentences` C dp-metropolis-10, which the other lane's STATE names as resting on a Slavic-inspired town, is
 GREEN on this lane's tree. Ruling (b)'s parity pin is the chair's, one form on both lanes.
 
@@ -477,10 +487,14 @@ from `tests/components/pageCensusWalk.shared.mjs`; the census's `r2` 720 and fiv
 set; call `generateSettlementPipeline(cfg, null, { seed })`; a sha256 of every string of each record, base beside tree).
 1. UNIT 1, RULING (b), IS BUILT AND PUSHED (`73247abbc`).
 2. THE SLAVIC-INSPIRED ROW, in two pushes: (i) its pools and table as data with their guard, read by nothing: PUSHED
-   (`81fca1b73`); (ii) the row wired: PUSHED, with its section above. ONE MOVED PIN IS OWED: `bar3People2Rows`
-   r2s-mass_migration-thorp-2 (re-pick by the drawn order, or the chair's ruling; read the chair's record first). The named
+   (`81fca1b73`); (ii) the row wired: PUSHED (`f7e514af8`), its four moved pins re-aimed (the last in the commit after). The named
    files are 51 (NAME FORMS BUILD 4's 45, `nameSeatsByBirth`, `doorFormsWithheld`, `familyNameOfForms`, `namingSignedSwaps`,
    `nameRowsCeltic`, `nameRowsSlavic`): run on the tree, then at the base only the files red on the tree.
-3. THEN THE GREEK-INSPIRED ROW (N-29 point 4, N-34 point 4, row GR-K2 at `0fba2221f8d3`), with the guard's rows (N-124 point 5
-   (b) and N-41 point 7 (e)'s seven whole names), in the same two pushes, only if it can close whole.
+3. NEXT: THE GREEK-INSPIRED ROW, NOT BEGUN (N-29 point 4 read: one age, the polis; the free "X son of Y", "X daughter of Y";
+   "X of <city>" for a home elsewhere; no form implies nobility, the office does; the great kindred's name NOT BUILT until an
+   entry says the check has read it; no trade form, its weight to the father's; one name alone by N-18 point 3 (c); no mark of a
+   generation; the builder tables the weights in its push message). Read also N-34 point 4, row GR-K2 at `0fba2221f8d3`, and
+   the guard's rows (N-124 point 5 (b), N-41 point 7 (e)'s seven whole names), and `PEOPLES.tsv` for greek. In two pushes as
+   the Slavic-inspired: (i) the pools as data with their guard, read by nothing; (ii) the row wired. The maker's
+   `woman: 'table'`, `rowOfTown` and `womanFathers` may serve; "son of", "daughter of", "of" and "the" are declared already.
 4. Never the Norse- or the Latin-inspired rows, the strays' unit, one people a town, or the culture to be made two.
