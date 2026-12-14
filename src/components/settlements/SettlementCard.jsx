@@ -31,6 +31,9 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 import { realmNameOf } from '../../domain/display/realmName.js';
+// THE ONE READER OF A SIZE'S WORD: a saved settlement's size prints as its word ("Thorpe"),
+// never by casing its stored id (the chair's N-136 point 2 (i); tests/copy/smallestSizeOneWord.test.jsx).
+import { TIER_LABELS } from '../new/design.js';
 
 // Relationship-type swatch for the neighbour chips. §67.2: the inline copy that
 // stood here was NOT a cosmetic duplicate — it rendered `allied` in the canonical
@@ -318,7 +321,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
               which is the difference between collapsing a ledger and losing a column. */}
           {mobile && (
             <div style={{ marginTop:2, display:'flex', alignItems:'baseline', gap:SP.xs, flexWrap:'wrap', fontSize:FS.sm, color:BODY }}>
-              <span style={{ textTransform:'capitalize' }}>{s.tier}</span>
+              <span style={{ textTransform:'capitalize' }}>{TIER_LABELS[s.tier] || s.tier}</span>
               <span aria-hidden="true" style={{ color:MUTED }}>·</span>
               {isCanon
                 ? <span style={{ ...rubric(mobile), color:GOLD_TXT }}>Canon</span>
@@ -440,7 +443,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
         {/* ── Tier (desktop; folded into the name cell on a phone) */}
         {!mobile && (
         <td style={LEDGER_CELL}>
-          <span style={{ fontSize:FS.sm, color:BODY, textTransform:'capitalize', whiteSpace:'nowrap' }}>{s.tier}</span>
+          <span style={{ fontSize:FS.sm, color:BODY, textTransform:'capitalize', whiteSpace:'nowrap' }}>{TIER_LABELS[s.tier] || s.tier}</span>
         </td>
         )}
 

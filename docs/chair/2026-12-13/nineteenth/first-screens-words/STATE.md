@@ -20,8 +20,8 @@ and 40 warnings. The joined tree's reds are those its RESUME PLAN point 3 lists;
 | 1 | 25 | ONE DOOR, ONE MARK | `1843bc1b84` (its door-sites rows in unit 2's commit) | BUILT |
 | 2 | 26 | THE LINE OF A LINK THAT OPENS NOTHING | `2693cfd5b9` | BUILT |
 | 3 | 28 | THE NOTE LEAVES THE EMPTY LIBRARY | `11c9bb5326` | BUILT |
-| 4 | 29 | THE HINT UNDER "Polish with AI" | this commit | BUILT |
-| 5 | 8 grows | THE SMALLEST SIZE'S ONE WORD IN THE GALLERY | | NEXT |
+| 4 | 29 | THE HINT UNDER "Polish with AI" | `69c9826e77` | BUILT |
+| 5 | 8 grows | THE SMALLEST SIZE'S ONE WORD IN THE GALLERY | this commit | BUILT |
 
 ### UNIT 1, ONE DOOR, ONE MARK (row 25; N-136 point 2 (c)), 11:05 to 11:09 UTC
 
@@ -119,7 +119,7 @@ FILES: `src/components/settlements/SampleDashboard.jsx`, `src/domain/display/gui
 `tests/lint/guidanceOrigin.walker.test.js`, `tests/store/guidancePageOrigin.test.js`, `tests/lint/lucideTotality.test.js`,
 this STATE.
 
-### UNIT 4, THE HINT UNDER "Polish with AI" (row 29; N-136 point 2 (g)), 11:19 to 11:24 UTC
+### UNIT 4, THE HINT UNDER "Polish with AI" (row 29; N-136 point 2 (g)), 11:19 to 11:22 UTC (a label first written 11:24, corrected in unit 5's commit)
 
 A words unit (red first released, N-96 (c)). THE COPY: `ai.inlineHint` reads "{cost} credits" alone
 (`src/copy/en.js`; its readers: the rail's Polish rung, `NextActionRail.jsx`, and the samples' rail `LookRail.jsx`,
@@ -139,6 +139,41 @@ numbers), `exportLaunchTeaser`, `launchLock.dossier`, `nextActionRailNarrateGate
 FILES: `src/copy/en.js`, `src/components/settlement/AIInlineCard.jsx`, `src/components/organic/samples/look/LookRail.jsx`
 (a comment), `tests/components/liveFaultsMarkAndPrice.test.jsx`, this STATE.
 
+### UNIT 5, THE SMALLEST SIZE'S ONE WORD (ROW 8 GROWS; N-136 point 2 (i)), 11:23 to 11:27 UTC
+
+MEASURED FIRST, every print of a size a reader sees under the Gallery, the Library, the page that makes a settlement and
+the pricing page, built from the stored id and not through the one reader (`src/components/new/design.js`
+`TIER_LABELS`, held equal to `SIZE_LABEL` by `tests/copy/tierWord.census.test.js`):
+- THE GALLERY: the collections (`src/lib/galleryHubs.js`, read by `GalleryHubPage.jsx`'s heading, its "more
+  collections" list, the prerendered pages and the sitemap): the title by casing the id ("Thorp Settlements") and the
+  line by the bare id ("Every public thorp ... of thorp scale"). CURED. The Gallery's cards, detail, filter chips and the
+  creator's other works already read the one reader.
+- THE LIBRARY: the ledger row (`src/components/settlements/SettlementCard.jsx`), desk cell and phone line, printed the
+  stored id under CSS capitalising ("Thorp"). CURED. The empty Library's sample cards (`SampleCard.jsx`) case the id
+  too, but the three samples are a village, a town and a city: no smallest size prints. NAMED, NOT BUILT.
+- THE PAGE THAT MAKES A SETTLEMENT: its size list reads `generate.sizes.*` (the one word); the founding samples
+  (`src/components/generate/FoundingWorlds.jsx`) case the id like the Library's samples, the same three: NAMED, NOT
+  BUILT.
+- THE PRICING PAGE: no print of a size built from the id.
+
+THE CURE: both sites read `TIER_LABELS` (falling back to the id as before for an id no table names). The collection's
+address keeps the id (`/gallery/tier/thorp`); its line lower-cases the word ("Every public thorpe in the gallery:
+settlements of thorpe scale"), as the refusal sentence does. Node imports the reader cleanly (the prerender and sitemap
+scripts read the collections).
+
+PROOF: `tests/copy/smallestSizeOneWord.test.jsx` (5 cases: the reader and the tier facts agree; every size has its
+collection; each collection's title and line by the word; the Library row of a saved thorp, desk and phone, reads
+"Thorpe" and never "Thorp", a metropolis "Metropolis"). RED FIRST on the parent's two sources: 3 of 5. GREEN after: 5 of
+5. THE PLANT: the desk cell put back to the cased id: the desk case alone red; restored, sha256 of both files
+(`25d1436e678d...`, `1a217faa2f2f...`) equal before and after. By name, green: `tierWord.census`, `lib/galleryHubs`,
+`build/sitemap`, `build/prerenderRoutes`, `lib/doorsCuresSearchLines`, `settlementCardRealmName`,
+`settlementCardSignals`, `libraryRowDateAndDelete`, `campaignFolderTheadA11y`, `launchLock.libraryHeaderLanding`,
+`mutationCoverageManifest` (after its row, below), THE EDGE GUARD (3 of 3: NO EDGE ADDED; the Gallery's chunk already
+holds the reader; the Library's is lazy). `negativeAssertionAnchor.walker`: the base's one row alone.
+
+FILES: `src/lib/galleryHubs.js`, `src/components/settlements/SettlementCard.jsx`,
+`tests/copy/smallestSizeOneWord.test.jsx` (new), `scripts/mutation-coverage-manifest.json` (one row), this STATE.
+
 ## FOR THE OWNER (old beside new, in plain words, his to strike)
 
 | unit | where | old | new |
@@ -149,6 +184,8 @@ FILES: `src/copy/en.js`, `src/components/settlement/AIInlineCard.jsx`, `src/comp
 | 3 | The Library with no saves (no account, or signed in with none) | above "Start from a sample": "A NOTE FROM THE SURVEYOR. Your shelves stand empty, and that is only the first morning of your survey. Every realm here began exactly where yours does now. – S." with a close button | nothing above "Start from a sample": the label, its one line and the three samples |
 | 4 | A saved settlement's page, the rail's "Polish with AI" (and the samples' rail) | "5 credits · streams section by section · partial failures keep your raw draft intact" | "5 credits" |
 | 4 | The edit mode's inline card "Want table-ready prose?" | "Polish this draft with AI. Costs 5 credits, streams section by section. Partial failures keep your raw draft intact, and you can revert to raw any time." | "Polish this draft with AI. Costs 5 credits." (no price handed: "Polish this draft with AI.") |
+| 5 | The Gallery's collection of the smallest size (its page and the "more collections" list) | "Thorp Settlements"; "Every public thorp in the gallery: settlements of thorp scale, shared by their DMs." | "Thorpe Settlements"; "Every public thorpe in the gallery: settlements of thorpe scale, shared by their DMs." (the address stays /gallery/tier/thorp) |
+| 5 | The Library's list, the size of a saved settlement of the smallest size (desk and phone) | "Thorp" | "Thorpe" |
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -163,6 +200,7 @@ FILES: `src/copy/en.js`, `src/components/settlement/AIInlineCard.jsx`, `src/comp
 | `tests/lint/lucideTotality.test.js` (shrink-only register) | row `src/components/settlements/SampleDashboard.jsx` | the row deleted, a LEFT comment in its place | the file no longer imports lucide (its `X` left with the control); the register says delete a row when its file clears |
 | `tests/components/liveFaultsMarkAndPrice.test.jsx` (b) | `/Costs 5 credits,/`, `/Costs 1 credit,/` | the paragraph's exact words, "Polish this draft with AI. Costs 5 credits." and "... Costs 1 credit." | the pin follows the ruled words |
 | `src/components/settlement/AIInlineCard.jsx` (a reading, N-96 (b)) | | "Polish this draft with AI." kept before the price | the ruling names the cost sentence and what stood beside it; the cheaper reading keeps the card's first line |
+| `scripts/mutation-coverage-manifest.json` | no row for `tests/copy/smallestSizeOneWord.test.jsx` | one `rationale` row in the established form (red at the parent, the plant, the standing reason) | the totality contract enumerates every test under `tests/copy`; unit 5 added the file |
 
 ## NAMED, NOT BUILT
 
@@ -185,6 +223,10 @@ FILES: `src/copy/en.js`, `src/components/settlement/AIInlineCard.jsx`, `src/comp
 - Unit 4: `src/copy/en.js` (`ai.inlineHint` alone), `src/components/settlement/AIInlineCard.jsx` (the paragraph),
   `src/components/organic/samples/look/LookRail.jsx` (a comment), `tests/components/liveFaultsMarkAndPrice.test.jsx`.
   The plain seat's lane holds `src/copy/en.js` too: a meeting there is line by line.
+- Unit 5: `src/lib/galleryHubs.js` (the size collections' title and line; it now imports
+  `src/components/new/design.js`), `src/components/settlements/SettlementCard.jsx` (two cells; it now imports the same),
+  `tests/copy/smallestSizeOneWord.test.jsx` (new), `scripts/mutation-coverage-manifest.json` (one row, a file both sides
+  of most merges change: take both sides' rows).
 
 ## RESUME PLAN (kept current at every push)
 
@@ -194,4 +236,4 @@ FILES: `src/copy/en.js`, `src/components/settlement/AIInlineCard.jsx`, `src/comp
 2. The units in the table's order, each its own commit, pushed after each by
    `git push origin HEAD:refs/heads/lane/first-screens-words-2026-12-14` (never forced, never --no-verify, no pull
    request). Before a push that changes an import under `src`: `tests/architecture/engineCoreLazyEdge.test.js` by name.
-3. DONE: units 1 to 4. NEXT: unit 5.
+3. DONE: units 1 to 5, all pushed. NEXT: what the chair sends by message, each as a unit; until then, closed.
