@@ -11218,6 +11218,60 @@
     "family",
     "Merchant Hunters Lodge",
     "8317f176423f6514"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forge a settlement",
+    "4b089af875d12f18"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Forges a new settlement from the current settings.",
+    "a08dbf77832d9c15"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Changes the forge's settings, such as size, sliders, and options.",
+    "708da49c3b841028"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Turns one institution on or off in the forge's settings.",
+    "4c89cc196e6cb7ad"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Turns a whole institution category on or off in the forge's settings.",
+    "7a258cc120c2b2b9"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Turns one trade good on or off in the forge's settings.",
+    "1c067424e51dce49"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Turns one service on or off in the forge's settings.",
+    "74548dddae9d6a0e"
+   ],
+   [
+    "smith",
+    "after-base: site-verb-2026-12",
+    "Restores all of the forge's choices to their defaults.",
+    "5c93cebb6e5348dd"
+   ],
+   [
+    "house: library",
+    "after-base: site-library-2026-12",
+    "Saves one imported campaign whole, and adds it to the library only after the save is confirmed.",
+    "1cbd0c030a268c49"
    ]
   ],
   "src/domain/compendium/searchIndex.js": [
