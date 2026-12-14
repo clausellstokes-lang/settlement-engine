@@ -339,6 +339,9 @@ merge 16 `d8839e87df`, merge 18 `f047e10a84`, merge 19 `b2bf5a1fbb`, merge 20 `8
 | `store/personRenameAiCopyServerBar` | red 2: the bracketed people 259 against 263; the put-back 258 against 262 | merge 15: 263 at `b595eb48f1`, 259 at `ded32978d8` and on this tree, by a probe of the two corpora with the test's own seeds and pattern | (2)-like: a pinned count of births | LISTED FOR THE ONE SIGNING (unit 4) |
 | `generators/people/handlerPoolAdmits` | red 1: the re-deals pinned by name | merge 15 (red the same at the staple lane's tip) | a pinned name | LISTED FOR THE ONE SIGNING (unit 4) |
 | `lint/presumedThings.walker`, `lint/sourceCitationIntegrity.walker` | green | | | struck |
+| `lint/proseNumerics` (merge 26) | red 1 at merge 26: `StructuredCampaignReconciliation.jsx` | merge 26 | (4) | THE PLAIN SURFACE'S: cured on PLAIN REST 3's lane (N-123 point 4 (b)); N-122 point 3's line giving it here withdrawn |
+| `lint/phoneChromeFloor.census` (merge 26) | red 2 at merge 26 | merge 26 | a census figure | HELD FOR THE ONE SIGNING (N-122 point 2) |
+| merge 27's | none new: every red body one the joiner's earlier runs showed (its table) | | | nothing to class |
 
 ## THE UNITS (each a commit of its own)
 
