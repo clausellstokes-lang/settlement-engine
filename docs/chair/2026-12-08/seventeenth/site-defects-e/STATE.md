@@ -516,11 +516,63 @@ WHAT MUST NOT MOVE, MEASURED AT THE TIP: the walk again on every face, the same 
 
 NAMED, NOT BUILT: (1) the control is drawn lazily, so on the menu's first open a Tab pressed before its code arrives passes it (the arm waits for it to stand); (2) a phone's Tab order meets the bottom bar before the page, on every page, unlike the eye: an order that differs while every stop is reached is named, not built (the start file's unit 3).
 
+## UNIT 4, TWO SMALL FAULTS OF THE LIVE APP (built, 2026-12-14T07:15Z)
+
+- fe0ae926ba: both cures with their test, `tests/components/liveFaultsMarkAndPrice.test.jsx` (new; positive assertions only). This commit: STATE.
+
+(a) MEASURED STANDING: `PlotHook` (`src/components/new/Primitives.jsx`) wrote the row's mark as JSX text `\u2746`; JSX text reads no escape, so the six characters printed before every plot hook on the Relationships tab's neighbour cards. Both faces mount the one card (`RelationshipsTab.jsx` passes every face the same `NeighbourLinkCard`), so both printed it. CURED: THE MARK IS NOT PRINTED (the chair's line of E-81 point 4 (vii): a star is a picture and is not drawn; the code named one mark and its comment another, so no one mark was the author's sure intent). A CHOICE NAMED (N-96 point 1 (b)): printing the mark was the other honest reading; the chair's to overrule. What a players' page shows or withholds is not touched: the row prints the same hook and source, less the six characters.
+(b) MEASURED STANDING (the chair's search of `src` found no "Costs 1 credit" because the source writes `Costs {creditCost} credit`): `AIInlineCard` (`src/components/settlement/AIInlineCard.jsx`) defaulted its price to `'1'`, and its one caller (`SettlementDetail.jsx`) hands it none, so it stated "Costs 1 credit" while the active schedule charges 5 for a narration (`src/config/pricing.js`, `NEW_AI_COSTS.narrative`; 2 on the fast model). The plain surface's builders had not cut it. CURED: the default is gone; handed a price, the card prints it ("Costs 5 credits, ..."), handed none, it states none.
+
+RED FIRST: the test at the source of c12f558f45 (both files unchanged since the join): (a) red, "the hook's mark printed as the characters of its code", received `\u2746`; (b) red, "handed no price, the card states one", received `credit`. GREEN at fe0ae926ba (3 of 3). PLANTS: (a) the mark's line put back: red, the same message; (b) the default `'1'` put back: red, the same message; each taken out, the file's sha256 equal to the cure (Primitives.jsx ea205bd6c85dea74c9bf3fb3aaf54f9b685ebf44aac89bd7aabbf0c174d6b656; AIInlineCard.jsx aef4c39cd95ec788ebcf641c87fa3cc418559eed998d26b5b5d390994e844de2).
+GATES: the 16 test files that render the hook row or the neighbour cards, `lucideTotality` (which lists the card), `uiA11yContract.walker`: green. Red at the base and unchanged here, by name and by their whole lists (run at 99da4a85e2 in a worktree): `negativeAssertionAnchor.walker` (2 tests: 16 files of other lanes, none of this lane), `tests/ui/dossierWordsHold.test.jsx` (1 test, the record's word counts), and the two walkers named in unit 2. No record, golden or register touched.
+
+## THE CLOSE (2026-12-14T07:20Z)
+
+THE EDGE GUARD (N-120 point 1 (b)): this lane's commits change no import under `src`; its merge brought one (`SurveyorDoor.jsx` imports `useIsMobile`). `tests/architecture/engineCoreLazyEdge.test.js` by name: 2 red at fe0ae926ba and the same 2 at the join's tip 728f4b5e, on the same one edge (`src/domain/institutions/processorMatch.js -> src/domain/institutions/institutionCategory.js`, the base's, the first page's builder's). THIS LANE ADDS NO EDGE.
+
+THE LANE'S TABLE ON THE FINAL TREE (fe0ae926ba): P41, P41b, P43, P44, P42, P42-B at 390x844, 430x932 and 360x640, SIM-FOCUS: 9 passed; `surveyorDoor`, `bottomAnchoredChrome.walker`, `liveFaultsMarkAndPrice`: 3 files, 61 tests, passed.
+
+TESTS ADDED ON THIS LANE BY SITE-DEFECTS J, WITH THEIR GUARANTEES:
+
+| test | file | guarantee |
+|---|---|---|
+| P42-B at 390x844, 430x932, 360x640 | `e2e/phone-horizontal-overflow.spec.js` (added) | on a phone, on a compendium section and entry, a gallery hub, a made and a saved settlement, /create and /about/guide, the Surveyor's tab meets no control, a tap on the tab opens the chat, and a tap on the page's own Back goes back with the chat shut |
+| SIM-FOCUS | `e2e/phone-horizontal-overflow.spec.js` (added) | on a phone's draft, the keyboard reaches "How this was simulated" in the "More draft actions" menu, opens its panel with the focus inside, and the focus comes back to it when the panel shuts by Escape or by its close |
+| (a) a neighbour card prints a plot hook's mark as the mark, or not at all | `tests/components/liveFaultsMarkAndPrice.test.jsx` (new) | the open card's hook row prints no escape code and nothing beside the hook but a drawn mark |
+| (b) the inline card states a price only where it is handed one | the same | handed no price the card states none; handed 5 it prints "Costs 5 credits,"; handed 1, "Costs 1 credit," |
+
+GUARANTEES, EACH WITH ITS PROOF: NO PAGE'S OWN CONTROL MOVES (the map at base and tip: 177 readings equal box for box, every settlement's Back equal, 33 of 33). NO CENSUS ROW MOVES, no golden, snapshot, stored figure or ceiling re-taken (no such file is in this lane's diff: `git diff --stat 728f4b5e7c HEAD` names only the seven source and test files of the site-defects lane, `src/index.css`, `src/components/dossier/SimulationDrawer.jsx`, `src/components/new/Primitives.jsx`, `src/components/settlement/AIInlineCard.jsx`, the spec, the new test, and this lane's docs). A RED THAT STANDS AT THE BASE STANDS AT THE TIP, no more and no fewer, in every file this lane ran (each named above, compared by name).
+
+SIGNED BY THE SEAT (N-96 point 1): no count, register row, line number or pinned sentence moved, so no mechanical move is signed. THE CHOICES TAKEN UNDER N-96 POINT 1 (b), each the chair's to overrule:
+1. `src/index.css`: the tab keeps the Button's own 4 px corners (the brief's "rounded corners at the bottom" cannot be drawn by a class; the Button writes its radius inline).
+2. `e2e/phone-horizontal-overflow.spec.js`: SIM-FOCUS guards the one face cured; no case on the two visitor's faces, which held no fault (N-77 point 2 (a)).
+3. `src/components/new/Primitives.jsx`: the plot hook's mark is not printed, rather than printed.
+4. The instrument: the map, the pictures and the walks ran on the dev server, since no build of the join's tip boots (ruled STANDS, N-117 point 4).
+
+FOR THE OWNER, IN A PERSON'S WORDS (old beside new; each visible change is yours to veto):
+
+| where | before | now |
+|---|---|---|
+| on a phone, every page, the "Ask the Surveyor" tab | sits on the left edge just under the top bar, on top of the Back button of every compendium page, the gallery's collection pages, and a settlement just made or opened from the Library: a tap on Back opened the chat | hangs from the foot of the top bar, a little left of the middle; it covers no button or link on any page, and Back goes back. Its size, words and look are unchanged; nothing changes on a desk. Pictures: `sd-j-pictures/p42b-390x844-today-built.png`, `sd-j-pictures/p42b-360x640-today-built.png` |
+| on a phone, a settlement just made, "How this was simulated" in the "..." menu, closed with the Escape key | the menu closed too and the keyboard's place was lost (a keyboard user had to start again from the top of the page) | the panel closes, the menu stays open, and the keyboard's place is back on "How this was simulated" |
+| the Relationships tab, a neighbour's card opened, each plot hook | `\u2746A caravan from the hill town never arrived.` (six stray characters before every hook) | `A caravan from the hill town never arrived.` |
+| a saved settlement not yet narrated, the card under its title | "Polish this draft with AI. Costs 1 credit, streams section by section. Partial failures keep your raw draft intact, and you can revert to raw any time." (the price was wrong: a narration costs 5) | "Polish this draft with AI. Streams section by section. Partial failures keep your raw draft intact, and you can revert to raw any time." |
+
+FOR THE JOINER: this lane holds the fifth join at 728f4b5e7c1866c2048bc5ca046e8668b268dc40 (the commit it was made at) and the site-defects lane whole (`lane/site-defects-e-2026-12-08` at 202d9709b93196038b7755db4b0c3f3f30bce8a3, merged in 428c104c3d with no conflict), and on them the units of SITE-DEFECTS J. Its source files outside the site-defects lane's: `src/index.css` (the phone tab's rule), `src/components/dossier/SimulationDrawer.jsx`, `src/components/new/Primitives.jsx`, `src/components/settlement/AIInlineCard.jsx`. The dossier's new look will put one docked row under the header on a phone (the eighteenth chair's E-48 point 6 (e)): WHEN THAT FRAME IS SWITCHED IN, THE MAP IS RUN AGAIN ON THE DOSSIER'S PAGES (`tools/sd-free-map.cjs`, the made and the saved settlement), and a meeting found there is the frame's to cure. If the new frame does not mount `SimulationDrawer` the same way, SIM-FOCUS names the face it holds. The base's reds this lane met are listed by file in units 2 and 4; none is this lane's.
+
+NAMED, NOT BUILT:
+- THE LANE'S OWED PLANTS (the pointer's unit 2): not built, by N-77 point 2 (a guard for what was cured, and for nothing supposed).
+- STORE-UPKEEP: the upkeep line of the eighteenth chair's E-70 point 6 (c), whose words went by message on another account and are on no record: not built.
+- The tab's bottom-rounded corners (the Button's inline radius would have to yield).
+- On the menu's first open on a phone's draft, "How this was simulated" is drawn when its code arrives; a Tab pressed before then passes it.
+- On a phone the Tab order meets the bottom bar before the page, on every page (every stop is reached).
+- The owner's saved dossier opened from the Library draws no "How this was simulated" at all (a read-only face): said, not judged.
+
 ## RESUME PLAN (current at every push)
 
-A successor on another account starts from this file alone. Read COMMON-NINETEENTH and `prompts/START-SITE-DEFECTS-J.txt` on the record (`lane/chair-2026-11-08`), and the eighteenth chair's brief of the same name it binds by pointer; then the chair's file entries newer than N-116 that name SITE-DEFECTS J. `git fetch origin lane/site-defects-j-2026-12-14`, check out its tip, `npm ci`. Browser runs need a scratch Playwright config outside the tree (the repository's config imported unchanged, plus `launchOptions.executablePath: /opt/pw-browsers/chromium`, an absolute testDir, the default webServer's cwd, traces off). The lane's map: `tools/sd-free-map.cjs` (two runs: `PD_PATHS=out/sd-i-paths.json SD_ONLY=paths,made,saved` and `PD_PATHS=out/sd-i-paths-subpages.json SD_DIRECT=1 SD_ONLY=paths`, each with `PD_TIP_URL` at a served tree), digest `tools/sd-free-map-digest.cjs`.
-- UNIT 1: DONE (428c104c3d, this STATE).
-- UNIT 2 (form B): DONE (99da4a85e2 arm, c12f558f45 cure, 8098722af2 pictures, and this STATE).
-- UNIT 3: DONE (de85867902 arm, 7fd64d7d65 cure, and this STATE).
-- UNIT 4: (a) `src/components/new/Primitives.jsx` PlotHook prints `❆` as six characters (JSX text reads no escapes): measured standing; (b) `src/components/settlement/AIInlineCard.jsx` prints "Costs 1 credit" by its default while its one caller (`SettlementDetail.jsx`) hands it no price: measured standing.
-- UNIT 5: the close, `SITE-DEFECTS J BUILT <sha>`.
+UNITS 1 TO 5 ARE DONE; THE CLOSE IS `SITE-DEFECTS J BUILT <the tip pushed with this STATE>`. A successor on another account has nothing owed on this lane unless the chair's record names a further unit for it: read COMMON-NINETEENTH and `prompts/START-SITE-DEFECTS-J.txt` on the record (`lane/chair-2026-11-08`), then the chair's entries newer than N-120 that name SITE-DEFECTS J or this lane. To build here: `git fetch origin lane/site-defects-j-2026-12-14`, check out its tip, `npm ci`. Browser runs need a scratch Playwright config outside the tree (the repository's config imported unchanged, plus `launchOptions.executablePath: /opt/pw-browsers/chromium`, an absolute testDir, the default webServer's cwd, traces off); while no build of the joined tree boots, the lane's tools run on the dev server (`vite --mode e2e`; the visitor's faces on a second one with `VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e VITE_E2E_LOCAL_DATA=false`, their backend answered by `e2e/support/pageProof.js`). The lane's map: `tools/sd-free-map.cjs` (two runs: `PD_PATHS=out/sd-i-paths.json SD_ONLY=paths,made,saved` and `PD_PATHS=out/sd-i-paths-subpages.json SD_DIRECT=1 SD_ONLY=paths`, each with `PD_TIP_URL` at the served tree), digest `tools/sd-free-map-digest.cjs`; the pictures: `tools/sd-j-pictures.cjs`.
+- UNIT 1: DONE (428c104c3d, 7c2e0a28b4).
+- UNIT 2 (form B): DONE (99da4a85e2 arm, c12f558f45 cure, 8098722af2 pictures, 06203e8998 STATE).
+- UNIT 3: DONE (de85867902 arm, 7fd64d7d65 cure, c2444bb1ee STATE).
+- UNIT 4: DONE (fe0ae926ba).
+- UNIT 5, THE CLOSE: this STATE.
