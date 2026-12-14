@@ -1,7 +1,7 @@
 # PEOPLES COUNT 1, unit 4: each people against the bar
 
 Counts from `UNIT-4-COUNTS.tsv` (`scripts/unit4-against-bar.mjs`): DISTINCT entries, CLEAN (no mark of another
-culture, another age or invention), against the bar of unit 3 as proposed: 70 given names a sex; 60 family names or
+culture, another age or invention), against the bar of unit 3, ruled by the chair as proposed: 70 given names a sex; 60 family names or
 bynames only where the people's own rule draws the second part from a list. The rule named for each people is the one
 the chair's earlier rulings and the earlier measures give it (N-15, N-18, N-29), not today's code. The judgement of
 whether the attested medieval stock is plainly large enough is the seat's own knowledge; NO SEARCH WAS MADE, and the
@@ -64,3 +64,41 @@ IN ALL, UNDER THE SPLIT ABOVE: THREE PEOPLES STAND (German, Roman, Norse); TEN A
 Japanese, Nahua, Maya, Indo-Aryan, Mongols, Greek of the polis), every one with a stock the seat judges large enough
 save the Maya's given names and the Filipino; the candidates (English, Welsh, Persian, South and West Slavs, Korean,
 Vietnamese, Filipino, Dravidian, Turks, the later empire's Greek) are named and not proposed.
+
+## EVERY PEOPLE WITH ITS SHORTFALL (the chair's word of 05:42 UTC: none dropped unlisted)
+
+Given names short of 70 a sex, men then women; and second names short of 60 where the people's rule draws them from a
+list ("none" where the rule is the father's name, one name, or a byname the product makes). Each is a candidate for
+the words' research.
+
+| culture | people | short by: men, women | second names short by |
+|---|---|---|---|
+| germanic | German | 0, 0 | 0 |
+| germanic | English | 70, 69 | 60 |
+| latin | Roman | 0, 0 | 0 |
+| latin | Italian | 70, 70 | 60 |
+| latin | Spanish | 70, 70 | 60 |
+| celtic | Gaels (Irish and Scottish) | 10, 17 | none |
+| celtic | Welsh | 67, 68 | none |
+| celtic | Breton | 69, 69 | none |
+| arabic | Arab | 0, 26 | none |
+| arabic | Persian | 69, 69 | none |
+| norse | Norse | 0, 0 (0, 11 if the goddesses leave) | none |
+| slavic | Rus' | 22, 46 | none |
+| slavic | South Slavs | 45, 51 | none |
+| slavic | West Slavs | 55, 63 | none |
+| east_asian | Chinese | 16, 34 | 17 |
+| east_asian | Korean | 70, 66 (the men's entries are syllables, not names) | 40 |
+| east_asian | Vietnamese | 70, 70 | 60 |
+| east_asian | Japanese | 57, 63 | 60 (none clean of 19) |
+| east_asian | Filipino | 70, 70 | none known |
+| mesoamerican | Nahua | 35, 56 | none |
+| mesoamerican | Maya | 51, 39 | 10 |
+| mesoamerican | Zapotec | 66, 70 | none |
+| mesoamerican | Mixtec | 69, 70 | none |
+| south_asian | Indo-Aryan | 13, 21 | 5 |
+| south_asian | Dravidian | 67, 65 | 49 |
+| steppe | Mongols | 24, 49 | none |
+| steppe | Turks | 61, 68 | none |
+| greek | Greek of the polis | 55, 46 | none |
+| greek | Greek of the later empire (another age's candidate) | 0, 18 (counting its marked entries) | none |

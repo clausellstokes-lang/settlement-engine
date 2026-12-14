@@ -44,7 +44,10 @@ Whole names met twice in one metropolis, expected, with G given names a sex and 
 twice, over G times F: today's middle (G 100, F 82) 0.24 a town, measured 0.2; G 70 and F 60 gives 0.47, which is
 today's worst (steppe, measured 0.5); G 70 and F 50 gives 0.57.
 
-## THE BAR, PROPOSED (the chair rules it)
+## THE BAR: RULED BY THE CHAIR AS PROPOSED (its message of 05:42 UTC on 2026-12-14, recorded at N-115 point 10), a tuning value and the owner's to change
+
+Sharing a given name within one town is no defect (N-112 point 1): the share is the bar's measure only, and no cure is
+proposed for it.
 
 A people stands where its lists, counting only entries with no mark of another culture, another age or invention,
 hold:
@@ -60,3 +63,16 @@ hold:
 4. WHERE A SHARE BEARS ONE NAME ALONE (N-18 point 3), the given lists carry it: the condition of N-18 point 3 (c)
    gives a second part to any card whose given name is already borne.
 5. THE SMALLEST PLACES ARE NOT THE MEASURE (N-113 point 1 (c)): a village names 8 people.
+
+## THE RULED NAME FORMS AND WHERE THEY ARE BUILT (the chair's word of 05:42 UTC)
+
+They are not on this tree: their lane, `lane/name-forms-build-2026-12-13`, closed at `51cb5a82bdaf` with no writer, was
+never joined. Its STATE, read by `git show`: ONE CULTURE'S FORMS ARE BUILT THERE, THE GERMANIC-INSPIRED
+(`NAME_FORM_ROWS.germanic`, its pools in `nameFormPoolsGermanic.js`). Its second part is A BYNAME as a rule (the card's
+own trade, an office, a dwelling, a nickname, a seat or an origin made from the culture's place halves), OR THE FATHER'S
+NAME (the men's list), OR A NAME DRAWN FROM A LIST (the 36 of today's family names that name a trade or an office), OR
+ABSENT (one name alone, by size and standing, N-18 point 3). The other ten cultures' rows were never built: the lane's
+resume plan holds them in order (Norse, Celtic, Latin, Slavic, Greek, then the five).
+
+UNDER THAT BUILT FORM NO SHORTFALL OF UNIT 4 CHANGES: the German people stands either way, its given names being the
+same lists and its second parts mostly made, not drawn.

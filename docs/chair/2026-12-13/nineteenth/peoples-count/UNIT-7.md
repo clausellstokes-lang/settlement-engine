@@ -12,13 +12,21 @@ it is built here.
 | `namingData.js` `titles` (27 a culture) | `pickCulturalTitle` (`src/generators/npcGenerator.js:247`) hands one to `resolveGeneratedNpcTitle` at birth; the card's title is set again after it | NOWHERE: none of the 39,101 cards of unit 3 holds one |
 | `cultureOfficeTitles.js` (the offices' own titles) | `officeTitleOf`, called once (`src/domain/seat/holderOfSeat.js:136`), with no culture, to ask whether the seat's word is a crown | NOWHERE the culture's word |
 
+THE OFFICE'S WORD THAT PRINTS TODAY, AND WHETHER IT READS THE CULTURE:
+
+| call (file, function) | what it prints | reads the culture? |
+|---|---|---|
+| `src/generators/people/representatives.js` `officeTitleFor(government, tier)` | writes the holder's role at birth from `src/data/officeTitles.js` | NO |
+| `src/data/officeHolderForms.js` `officeAsHeld(card, role)`, the one print door of a person's office (37 files call it: the tabs, the sheet for tonight, the dossier and the world book, the session's screen, the voices) | the stored role, or its woman's form | NO |
+| `src/data/cultureOfficeTitles.js` `officeTitleOf`, `officeTitleIn`, `todayOfficeTitle` | nothing printed (above) | the culture's rows are never handed a culture |
+
 The office's word that does print is the plain table's, by government (`src/data/officeTitles.js`, through
 `officeAsHeld`): the same in every culture. IT HOLDS THREE NATIONS' OWN WORDS, "Burgomaster", "Lord Burgomaster" and
 "Doge", which N-41 point 8 (b) rules never print outside their own culture; their print was not counted here.
 
 ## The honorific: where the culture's own word prints (`src/data/faceHonorifics.js`, chosen by the town's culture)
 
-| site (file, function) | what it prints | face |
+| site (file, function) | what it prints (all but the last row read the town's culture, through `honorificOfTitle`'s place) | face |
 |---|---|---|
 | `src/domain/people/cardDoor.js` `cardHonorificOf`, `faceNameOf` | the door: the culture's word where the face has one, else the plain word | |
 | `src/components/new/npcComponents.jsx:315` (via `seatKeeperDisplay.js` `shownHonorificOf`) | the culture's word alone, before the name, on the person's card | (1) and (2) |
@@ -39,7 +47,7 @@ file export was found under `src`.
 
 ## The house's name (`src/domain/display/institutionDisplayName.js`, the label seam)
 
-THE NAMES' LANE HOLDS ITS OWN CENSUS (`lane/names-build-2026-12-13` at `393f566eaef4`, read by `git show` and not
+THE PAIRING'S STARTING TABLE for the house's name stands in that lane's STATE (`docs/chair/2026-12-13/nineteenth/names-build/STATE.md`, its part "THE PAIRING'S STARTING TABLE", at `393f566eaef4`): pointed to, not repeated. THE NAMES' LANE HOLDS ITS OWN CENSUS (`lane/names-build-2026-12-13` at `393f566eaef4`, read by `git show` and not
 changed: `tests/domain/display/houseNameCallers.scan.test.js` and its STATE): every importer of the seam reads the
 culture's door or is named with why (17 named: the Compendium's two with no town, three stored sentences written at
 birth, the matchers, the look's two twins), and NOTHING IS PENDING at its tip. THE DOOR IS NOT ON THIS TREE: the

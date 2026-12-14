@@ -1,62 +1,85 @@
 # The peoples in each culture: what stands today
 
-Your word was one town, one people, in every culture. Before anything is built by people, this is what stands. Every
-name, place half, title and honorific of the eleven cultures was sorted by the people it belongs to, and 1,320 towns
-were made to see what prints. Nothing here changes the product, and no new name is proposed.
+You asked for one town, one people, in every culture. Before anything is built that way, this is what stands today.
+Every name, place-name half, title and honorific of the eleven cultures was sorted by the people it comes from, and
+1,320 towns were made to see what prints. Nothing here changes the product, proposes a name or orders any work.
 
-## The bar a people must meet
+## (a) The peoples found in each culture today
 
-A people stands when it has at least 70 given names for men and 70 for women (and 60 family names, where its custom
-draws them from a list), because at that size the biggest town still reads as the thinnest culture reads today. The
-counts below are names with no mark of another people, another age or invention.
+- Germanic: German, with one English name.
+- Latin: Roman for every name; the place names are half Italian.
+- Celtic: Irish and Scottish (one Gaelic people in that age), a little Welsh; the endings of place names are English
+  and Norse.
+- Arabic: Arab, with a few Persian names; many place endings are Persian or Indian.
+- Norse: Norse alone.
+- Slavic: Russian, with South Slavic (Serbian, Bulgarian) and West Slavic (Czech, Polish) names mixed in.
+- East Asian: Chinese, Japanese and Korean; no Vietnamese or Filipino name yet.
+- Mesoamerican: Aztec and Maya, with a few Zapotec names.
+- South Asian: North Indian, with a few South Indian names.
+- Steppe: Mongol, with a few Turkic names.
+- Greek: Greek, but most names are of the later empire rather than the city-states the culture is set in.
 
-## Each culture
+## (b) Which peoples have names enough, and what the others lack
 
-| culture | its peoples | men, women, family names today | what each lacks |
+A people has names enough when it holds at least 70 given names for men and 70 for women, and 60 family names where
+its custom draws them from a list. At that size the biggest town still reads like the thinnest culture does today.
+Only names with no sign of another people, another age or invention are counted.
+
+German, Roman and Norse have enough today. The others lack:
+
+| people | men's names short | women's names short | family names short |
 |---|---|---|---|
-| Germanic | German | 112, 75, 90 | nothing |
-| Latin | Roman | 109, 78, 80 | nothing; its Italian place halves are of another age |
-| Celtic | Irish and Scottish (as one Gaelic people); Welsh | 60, 53, none needed; Welsh 3, 2 | Gaels: 10 men, 17 women; Welsh: almost everything |
-| Arabic | Arab; Persian | 99, 44, 63; Persian 1, 1 | Arab: 26 women (half today's women's names are modern) |
-| Norse | Norse | 82, 74, none needed | nothing, unless the 15 goddesses leave the women's list |
-| Slavic | Rus'; South Slavs; West Slavs | 48, 24; 25, 19; 15, 7 | Rus': 22 men, 46 women; the others are a third of today's names and leave |
-| East Asian | Chinese; Japanese; Korean | 54, 36, 43; 13, 7; Korean given names are half-names | Chinese: 16 men, 34 women, 17 family names; Japanese: 57 men, 63 women; no Vietnamese or Filipino name exists yet |
-| Mesoamerican | Nahua; Maya | 35, 14; 19, 31, 50 | Nahua: 35 men, 56 women; Maya: 51 men, 39 women, 10 family names |
-| South Asian | North Indian; South Indian | 57, 49, 55; 3, 5, 11 | North: 13 men, 21 women, 5 family names |
-| Steppe | Mongol; Turkic | 46, 21; 9, 2 | Mongol: 24 men, 49 women |
-| Greek | Greek of the city-states | 15, 24, none needed | 55 men, 46 women: most of today's names are of the later empire |
+| Irish and Scottish | 10 | 17 | none needed |
+| Arab | 0 | 26 | none needed |
+| Russian | 22 | 46 | none needed |
+| Chinese | 16 | 34 | 17 |
+| Japanese | 57 | 63 | 60 |
+| Aztec | 35 | 56 | none needed |
+| Maya | 51 | 39 | 10 |
+| North Indian | 13 | 21 | 5 |
+| Mongol | 24 | 49 | none needed |
+| Greek of the city-states | 55 | 46 | none needed |
+| Welsh | 67 | 68 | none needed |
+| South Slavic | 45 | 51 | none needed |
+| Korean | 70 | 66 | 40 |
+| South Indian | 67 | 65 | 49 |
+| Persian | 69 | 69 | none needed |
+| Turkic | 61 | 68 | none needed |
+| Vietnamese, Filipino | 70 | 70 | 60 for Vietnamese |
 
-Three peoples stand today: German, Roman and Norse. Ten fall short, and for all but two the old records hold names
-enough to fill them; the two in doubt are the Maya's own given names from before the conquest and the Filipino.
+For all of these, old records hold enough names to fill the gap, except two that are in doubt: the Maya's own given
+names from before the conquest, and Filipino names.
 
-## The pairings that jar today
+## (c) The pairings that jar today
 
-Three towns in four print at least one: a title of one people before a name of another, a place named in one
-language for people named in another, or one person whose two names come from two peoples. Your own example prints in
-46 of 120 East Asian towns ("Daimyo Hua Wang": a Japanese lord's title before a Chinese name) and in 70 of 120
-Mesoamerican towns ("Tlatoani Winal Chi": an Aztec title before a Maya name). Others as they print: "Rathholme", a
-Celtic town with a Norse ending, beside Diarmuid O'Brien; "Boyar Nikolai Ilić", a Russian title before a Serbian name;
-"Havel Pavlov", a Czech given name with a Russian family name; "Jabalmela", an Arabic town with an Indian ending.
+Three towns in every four print at least one.
 
-Two tables of titles, the culture's own words for twenty-seven roles and for each office, print nowhere today. The
-honorific before a person's name is the one culture word that prints.
+- A title of one people before a name of another, in 138 of 1,320 towns: "Daimyo Hua Wang", a Japanese lord's title
+  before a Chinese name (46 of 120 East Asian towns; in Mesoamerican towns, "Tlatoani Winal Chi", 70 of 120).
+- A town named in one language for people named in another, in 487 towns: "Rathholme", a Celtic town with a Norse
+  ending, beside Diarmuid O'Brien.
+- One person whose two names come from two peoples, in 816 towns: "Havel Pavlov", a Czech given name with a Russian
+  family name.
 
-## The size of one new culture
+Two tables of titles, each culture's own words for its roles and its offices, print nowhere today. The honorific
+before a person's name is the only culture word that prints.
 
-1. About 415 names, words and lines to research and write, or about 350 at the bar.
-2. Five places in the code, and sixteen tables in nine files.
-3. Fifteen test files that list every culture, and 42 more rows of the stored reference towns.
-4. Every town whose culture was left to chance becomes another town.
-5. For an African-inspired culture, the food staples the economy knows (bread grain, rice and maize) need new kinds.
+## (d) What adding one culture costs
 
-Splitting the East Asian culture in two leaves the mainland half needing about 65 names and its own titles, and makes
-the island half nearly a whole new culture.
+| measure | one more culture |
+|---|---|
+| names, words and lines to research | about 415 to match today's cultures, about 350 at the bar |
+| places in the code | 5 |
+| test files that list every culture | 15 |
+| stored reference towns to add | 42 |
+| towns already made | a saved town keeps its names; every town whose culture was left to chance becomes another town if made again from its seed |
 
-## The order I would build in
+## (e) Two more costs, in the same measures
 
-1. Let the strays go and give each town one people, with the three peoples that stand.
-2. The Mesoamerican culture's two peoples, Aztec and Maya, where the jarring is worst.
-3. Research to fill the ten short peoples, the smallest gaps first.
-4. Second peoples (Welsh, South Indian, Persian, South Slavic, Turkic, Korean) only where research fills them.
-5. The East Asian culture made two, last of the cultures, as you ruled.
-6. The two African-inspired cultures, sized first and shown to you before anything is built.
+| measure | East Asian made two | each African-inspired culture |
+|---|---|---|
+| names, words and lines to research | about 400 (about 320 for the island half, about 80 for the mainland) | about 350, and about 260 more for each further people in it |
+| places in the code | 5 | 5, and five food tables that need new staples |
+| test files that list every culture | 15 | 15 |
+| stored reference towns to add | 42 | 42 |
+| towns already made | as in (d), and an East Asian town made again from its seed draws from shorter lists and changes | as in (d) |

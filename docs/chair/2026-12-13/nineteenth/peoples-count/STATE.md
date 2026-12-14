@@ -55,6 +55,14 @@ same table; an office's index is the sex where the cell has two words.
 - (b) Unit 7 counts the house's name by importer file of the seam on this tree, and cites the names' lane's own census
   for what the door does there; the honorific sites are this seat's own.
 
+## THE CHAIR'S WORD OF 05:42 UTC (by message, written before the close reached it), BUILT
+
+- THE BAR RULED AS PROPOSED; every short people listed with its shortfall (`UNIT-4.md`, its last part).
+- THE NAME FORMS: one short part in `UNIT-3.md` (only the Germanic-inspired row is built, on its unjoined lane; no
+  shortfall changes).
+- UNIT 7: the office's print calls with whether each reads the culture; the house names' pairing table pointed to.
+- THE OWNER'S FILE reshaped to its five parts, no table wider than four columns.
+
 ## FOUND, FOR THE CHAIR (lines of report; nothing built)
 
 - The 27 titles of `namingData.js` and the whole of `cultureOfficeTitles.js` print nowhere today (unit 7).
