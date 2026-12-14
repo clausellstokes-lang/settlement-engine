@@ -103,9 +103,62 @@ not).
 
 THE SMALLEST BUILD FOR PART A: none; it is a count.
 
+## B. WHERE THE WORDS WOULD RIDE (READ, the size CONFIRMED; written 2026-12-14 08:15 UTC)
+
+THE PRECEDENT (READ): the composed prose. `src/components/new/publicProseCompose.js :: composePublicProse` runs on the
+maker's own record at the save boundary (`src/lib/saves.js :: publicProseForRow`, a lazy import), draws each site as the
+maker's player view draws it, and writes the drawn words as text into the record (`data.publicProse = { v, law, blocks:
+{ <site>: ... } }`); a reader's page reads a site through `src/domain/display/publicProse.js :: publicProseOf` and never
+draws. `publicProse` is on both top-level allowlists (211; `publicSafe.js :: PUBLIC_TOPLEVEL_KEYS`); the chain holds no list
+of sites: every site passes the deeper denylist and the record's mask as every string does (READ, 217 at the veil's tip).
+
+THE PLACES THAT EXIST, each with what it would make new:
+
+| place | what it makes new | passage on the chain and the twin |
+| --- | --- | --- |
+| (1) A SITE OF THE STAMP: `publicProse.blocks['people:lines']`, a LIST of entries `{ id, roots, bond, with }` | NEITHER a key of a card NOR a key of the record: one new site of a stamp both allowlists already hold; a list, as `power:ladder` and `traditions` are, so the alias pass leaves it whole and no line becomes a key; its keys clear of every token of the denylist (`PRIVATE_KEY_RE`) | no change: it passes as every site passes |
+| (2) KEYS OF A CARD: `rootsLine`, `bondLine`, `bondWith` on each person | THREE KEYS OF A CARD: `npc_allowed` (chain) and `NPC_PUBLIC_KEYS` with `publicNpc` (twin) each gain three; the maker's stored cards gain derived keys written at save, which the store's ack must adopt; every other reader of a card (the import of a shared town, the powers' roster copies, a copy's writer) meets them | both literals grow by three |
+| (3) A KEY OF THE RECORD: `peopleLines` | ONE KEY OF THE RECORD: `public_toplevel` (chain) and `PUBLIC_TOPLEVEL_KEYS` (twin) each gain one, pinned equal by the drift pin | both literals grow by one |
+
+PROPOSED: (1), THE NARROWEST BY THE PRECEDENT: it makes neither key. A NEW SITE IS STILL A CHANGE OF A SERVED RECORD: THE
+CHAIR'S TO RULE (proposed, not assumed).
+- THE ENTRY: `id`, the person's id as the card holds it; `roots`, the string `rootsLineOf(record, person)` returns (absent
+  where null); `bond`, the string `bondLineOf(record, person)` returns (absent where null); `with`, the ids of the persons
+  the bond's line names (absent where it names none), so that the cuts of part C and the hides of part D act by id, on both
+  sides, and never parse words. A person with neither line has no entry.
+- DRAWN on the maker's side, at every save, by the stamp's one composer (one entry more in `PUBLIC_PROSE_SITES`), on the
+  maker's own record, BY THE VERY FUNCTIONS THE MAKER'S PAGE PRINTS FROM: letter for letter by construction, never by a
+  second derivation. A save whose composer fails writes no stamp (R7): the page prints none.
+- A SHARE MADE BEFORE THE BUILD prints NONE: its record's stamp holds no such site until the maker's next save, and an absent
+  site reads null; never a draw on the reader's side. A frozen copy made before the build keeps the stamp of its time: none.
+  No version bump: no existing site's stored shape changes.
+- THE READER'S CARD: `CardRoots` (`src/components/primitives/CardVoice.jsx`), on a reader's audience, prints the entry its
+  card's id finds in `publicProseOf(record, 'people:lines')`: the roots' line, then the bond's line, in the style the maker's
+  page uses. A card whose id the site does not hold prints nothing. The maker's page reads as today.
+- NO READER'S PAGE GAINS A QUOTE: the site carries the two lines and nothing of the voices' plan.
+
+THE SIZE, FOR THE OWNER (CONFIRMED over the 528 towns; the site's JSON characters per town, beside the record's):
+
+| tier | site, median | site, largest | record, median | share of the record |
+| --- | --- | --- | --- | --- |
+| thorp | 71 | 312 | 43,827 | 0.2% |
+| hamlet | 196 | 608 | 53,297 | 0.4% |
+| village | 559 | 1,473 | 71,290 | 0.8% |
+| town | 1,937 | 3,409 | 149,689 | 1.3% |
+| city | 5,376 | 7,623 | 328,880 | 1.6% |
+| metropolis | 7,638 | 9,031 | 434,331 | 1.8% |
+
+The frozen copy's ceiling (`VEIL_LIMITS.snapshotMaxChars`, 1,000,000) is not neared. NOT MEASURED, the builder's to
+measure first: whether the reader's branch of `CardRoots` moves the first paint (a rise is for the owner's signing).
+
+THE SMALLEST BUILD FOR PART B: the composer's site (about 10 lines) and the reader's branch of `CardRoots` (about 10 lines),
+each with its test; nothing on the chain for passage. IT LANDS ONLY AFTER the cuts of part C and the hides of part D stand
+on both sides and the migration that holds them is applied by the owner's hand (part G): a stamp written before would be
+served uncut.
+
 ## RESUME PLAN (kept current at every push)
 
-Parts done: A. Next: B (where the words ride), C (what the veil meets; read the veil's lane tip again first and name the
+Parts done: A, B. Next: C (what the veil meets; read the veil's lane tip again first and name the
 commit read), D (the maker's hiding), E (the exports and other faces), F (the lifting of a rumor; read the veil's tip
 again), G (the order of the build). The towns are made again by the recipe above in about a minute. Particulars sent by
 message alone: none yet.
