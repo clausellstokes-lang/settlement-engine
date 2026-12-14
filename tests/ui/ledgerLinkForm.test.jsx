@@ -24,7 +24,7 @@ import { VoicesAudience, loadVoices } from '../../src/components/primitives/Card
 import { DossierEntityContext } from '../../src/components/dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../src/components/dossier/useNavigateToEntity.js';
 import { MentionText } from '../../src/components/ProseParagraph.jsx';
-import EconomicsLedger from '../../src/components/organic/proving/EconomicsLedger.jsx';
+import EconomicsLedger from '../../src/components/new/tabs/EconomicsTab.jsx';
 import ResourcesLedger from '../../src/components/organic/proving/ResourcesLedger.jsx';
 import { LOOK_LINK_STYLE } from '../../src/design/organic/lookLink.js';
 import { pagesOf, inputOf } from './lookPatternGuard.js';

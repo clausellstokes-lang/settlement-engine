@@ -38,7 +38,7 @@ import { JSDOM } from 'jsdom';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { LOOK_SAMPLES } from '../../src/components/organic/samples/look/registry.jsx';
 import { headsOf, groupsOf, runsOf, entriesOf, JUMP_LABEL, LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES, MARK_SOURCE, SECTION_LIST_SCRIPT } from '../../src/components/organic/samples/look/LookSectionList.jsx';
-import { LEDGER_HEADS } from '../../src/components/organic/proving/EconomicsLedger.jsx';
+import { LEDGER_HEADS } from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { headIn } from '../../src/design/organic/deviceChoices.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 

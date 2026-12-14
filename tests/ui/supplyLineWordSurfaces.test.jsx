@@ -28,7 +28,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
-import EconomicsLedger from '../../src/components/organic/proving/EconomicsLedger.jsx';
+import EconomicsLedger from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { ServicesTab } from '../../src/components/new/tabs/ServicesTab.jsx';
 import { InstitutionCard, houseStatus, institutionsWithServices } from '../../src/components/new/tabs/InstitutionsTab.jsx';
 import { computeChainSets, markWordOf } from '../../src/components/new/tabHelpers.js';

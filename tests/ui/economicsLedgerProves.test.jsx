@@ -44,8 +44,8 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
 import EconomicsTab from '../../src/components/new/tabs/EconomicsTab.jsx';
-import EconomicsLedger from '../../src/components/organic/proving/EconomicsLedger.jsx';
-import { economicsViewOf, isTransit, shadowOf } from '../../src/components/organic/proving/economicsView.js';
+import EconomicsLedger from '../../src/components/new/tabs/EconomicsTab.jsx';
+import { economicsViewOf, isTransit, shadowOf } from '../../src/components/new/tabs/economicsView.js';
 import { TRANSIT_KEYS, sentenceCase } from '../../src/design/organic/deviceChoices.js';
 import { PRINTED_FIGURE_WORDS } from '../../src/data/printedFigureWords.js';
 import { pagesOf, inputOf, figuresOf, figureOrderFaults, rowOrderFaults, carriedBy, attributeFaults, trackReads, readFaults } from './lookPatternGuard.js';

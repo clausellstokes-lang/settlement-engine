@@ -21,7 +21,7 @@ import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density/densityCreateBoundary.js';
 import { generateSettlementPipeline } from '../../src/generators/generateSettlementPipeline.js';
 import { VoicesAudience, loadVoices } from '../../src/components/primitives/CardVoice.jsx';
-import EconomicsLedger from '../../src/components/organic/proving/EconomicsLedger.jsx';
+import EconomicsLedger from '../../src/components/new/tabs/EconomicsTab.jsx';
 import { revenuesOffTheLists } from '../../src/domain/display/tradeListDisplay.js';
 
 const TABLE = ['Tolls', 'Transit trade', 'Market taxes', 'Medical care'];

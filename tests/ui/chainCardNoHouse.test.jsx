@@ -19,7 +19,7 @@ import { birthConfig, loadGenerationLawPayloads } from '../../src/domain/density
 import { DEFAULT_CONFIG } from '../../src/store/configSlice.js';
 import { censusPlan, configOf } from '../components/pageCensusWalk.shared.mjs';
 import { EconomicsTab } from '../../src/components/new/tabs/EconomicsTab.jsx';
-import { EconomicsLedger } from '../../src/components/organic/proving/EconomicsLedger.jsx';
+import { EconomicsTab as EconomicsLedger } from '../../src/components/new/tabs/EconomicsTab.jsx';
 
 const plan = new Map(censusPlan('r2').map((row) => [row.seed, row]));
 const birth = (seed) => generateSettlementPipeline(configOf(plan.get(seed), DEFAULT_CONFIG, birthConfig), null, { seed, customContent: {} });
@@ -28,13 +28,19 @@ const text = (el) => String(el?.textContent || '').trim();
 /** The tab's chain cards, each its title and its "Via" value or null where it prints no "Via" label. */
 function tabCards(s) {
   const { container } = render(<EconomicsTab settlement={s} economicState={s.economicState} narrativeNote={null} />);
-  const labelled = (word) => [...container.querySelectorAll('div')].filter((d) => d.children.length === 0 && text(d) === word);
-  if (labelled('From').length === 0 && labelled('Via').length === 0) {
-    for (const el of [...container.querySelectorAll('*')].filter((e) => e.children.length === 0 && /^Economic Flows/.test(text(e)))) fireEvent.click(el);
-  }
-  const cards = [...container.querySelectorAll('div[style*="border-width: 1px 1px 1px 3px"]')].map((card) => {
-    const via = [...card.querySelectorAll('div')].find((d) => d.children.length === 0 && text(d) === 'Via');
-    return { title: text(card.querySelector('span')), via: via ? text(via.nextElementSibling) : null };
+  // TABS SWITCH C 1 (FORM, T-19 point 2 (c)): the switched tab's chain cards are the flows' entries; a card's title is its
+  // name's own words (the icons are spans of their own), its "Via" the line under that label (the old tab's markup: a
+  // bordered div, a "Via" div and the value beside it). The services' entries, under the group "Service economy", are no
+  // chain's card and are left out, as the old reader left the service cards out.
+  let inServices = false;
+  const entries = [...container.querySelectorAll('.lk-group, .lk-ledger-flow')].filter((el) => {
+    if (el.classList.contains('lk-group')) { inServices = text(el.querySelector('.lk-group__text')) === 'Service economy'; return false; }
+    return !inServices;
+  });
+  const cards = entries.map((card) => {
+    const name = card.querySelector('.lk-entry__name');
+    const via = [...card.querySelectorAll('.lk-entry__line')].find((l) => text(l.querySelector('.lk-entry__label')) === VIA);
+    return { title: [...(name?.childNodes || [])].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join('').trim(), via: via ? text(via).slice(VIA.length).trim() : null };
   });
   cleanup();
   return cards;

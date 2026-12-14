@@ -17,7 +17,7 @@ import { resourceGapLines, housesStillNeeded } from '../../../domain/display/val
 import { fullCardWordUnderSiege } from '../../../domain/display/economicsCrisisMarks.js';
 import { plainGoodName } from '../../../domain/display/tradeListDisplay.js';
 import { commoditiesShown, FAILED_MARK } from '../../../domain/display/commoditiesShown.js';
-import { upperFirst } from './economicsView.js';
+import { upperFirst } from '../../new/tabs/economicsView.js';
 import { exploitationOf, cardStripeOf, strengthsOf, groundsOf, gapStripeOf, exportsOf, valColor } from './resourcesView.js';
 import { orderByName } from '../../../design/organic/lookOrder.js';
 

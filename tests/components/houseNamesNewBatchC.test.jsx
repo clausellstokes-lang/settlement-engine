@@ -84,9 +84,13 @@ describe('unit 2, src/components/new (c): a house\'s name through the door', () 
   test.each(CASES)('the Economics tab\'s two "Via" lines, in a town of culture %s, read the door (%s)', (culture, door) => {
     const { container } = render(<EconomicsTab economicState={BORN.economicState} settlement={inCulture(BORN, culture)} />);
     expandAll(container);
-    const divs = [...container.querySelectorAll('div')];
-    const chainVia = divs.filter((d) => d.textContent === 'Via' && d.nextElementSibling).map((d) => d.nextElementSibling?.textContent || '');
-    const serviceVia = divs.filter((d) => d.firstElementChild?.textContent === 'Via:').map((d) => (d.textContent || '').slice(4));
+    // TABS SWITCH C 1 (FORM, T-19 point 2 (c)): the switched tab's cards are entries; a "Via" line is the entry's line under
+    // its label "Via:", and the service cards stand under the group "Service economy" (the old tab's markup: a "Via" div, a "Via:" span).
+    const chainVia = []; const serviceVia = []; let inServices = false;
+    for (const el of container.querySelectorAll('.lk-group, .lk-entry')) {
+      if (el.classList.contains('lk-group')) { inServices = el.querySelector('.lk-group__text')?.textContent === 'Service economy'; continue; }
+      for (const l of el.querySelectorAll('.lk-entry__line')) if (l.querySelector('.lk-entry__label')?.textContent === 'Via:') (inServices ? serviceVia : chainVia).push((l.textContent || '').slice(5));
+    }
     expect(chainVia.length).toBeGreaterThan(0);
     expect(serviceVia.length).toBeGreaterThan(0);
     for (const line of [...chainVia, ...serviceVia]) expect(line.includes('ZZ '), line).toBe(door);
