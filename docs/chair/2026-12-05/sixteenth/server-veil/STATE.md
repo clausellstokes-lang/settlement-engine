@@ -3705,7 +3705,7 @@ No other file changed beyond the merge and these two test files. THE PROOFS WHOL
 | the edge guard `tests/architecture/engineCoreLazyEdge.test.js` and the voice guard `tests/lint/appVoice.walker.test.js` | 7 of 7 |
 | the three gates | run by the push's own hook; the push lands only if they pass |
 
-SIGNED BY THE SEAT (N-96): nothing. FOR THE OWNER'S SIGNING: nothing.
+SIGNED BY THE SEAT (N-96): the width's case (THE MINT'S LENGTH). FOR THE OWNER'S SIGNING: nothing.
 
 ## SERVER-VEIL 32: RESUME PLAN (written 2026-12-14 13:24 UTC)
 | label | word |
@@ -3948,19 +3948,43 @@ THE MINT'S LENGTH, measured, the chair to rule: if it is ruled, the hosted funct
 the owner's hand.
 NOTHING OF THE CHAIN IS YET THIS SEAT'S: no file of the chain changed at this seat's close.
 
-## SERVER-VEIL 34 CLOSES AT ITS LINE: BUILT (this commit) (written 2026-12-14 19:00 UTC)
+## THE MINT'S LENGTH: BUILT (its own commit; the chair's word by message after 19:13 UTC; written 2026-12-14 19:20 UTC; CONFIRMED)
+THE GUARANTEE: A MINTED SEED IS LONGER THAN ITS ID CAN TELL. `src/kernel/prng.js` `SEED_ENTROPY_LEN` 13 to 26, its comment worded
+by the guarantee alone. Minting only, outside the chain.
+THE ARM (`tests/kernel/prngSeedEntropy.test.js`, the block 'A MINTED SEED IS LONGER THAN ITS ID CAN TELL', new): RED FIRST at
+93a92e1fc (1 of 9 red); green with the cure, 9 of 9. PLANT: the length set back to 13, the arm red; the file restored, sha256
+524509053265f1be12a2110476b87c018d0b2bd10ddcb98e00f6c78ba28369e4 before and after.
+NOTHING BORN MOVES: 24 births of fixed seeds (six tiers, four each) hash alike at 93a92e1fc and with the cure. The two golden
+masters (`generatorGoldenMaster`, `generatorGoldenMasterLit`) are red in the same 4 cases at 93a92e1fc without this change (in a
+scratch worktree): the base's, not this unit's.
+SIGNED BY THE SEAT (N-96): `tests/kernel/prngSeedEntropy.test.js`, the case of the width, old "thirteen characters wide", 13,
+above 67 bits, `{13}`; new "twenty-six characters wide", 26, above 134 bits, `{26}`; the cause: the length the chair ruled.
+FOR THE OWNER'S HAND: the three hosted bundles under `supabase/functions/_shared` still carry the old mint; they are rebuilt once
+on the joined tree at the one signing, by the repository's own script, and deployed by the owner (the chair's ruling). Towns
+already minted keep their seeds (named to the owner by the chair).
+FOR THE JOINER: `src/kernel/prng.js`, `tests/kernel/prngSeedEntropy.test.js`.
+
+## SERVER-VEIL 34 CLOSES AT ITS LINE: BUILT (this commit) (written 2026-12-14 19:00 UTC; the mint's length added 19:20 UTC)
 | row | word |
 | --- | --- |
 | (1) THE BASE | DONE: the lane's arms by name, 26 files, 312 of 312 |
 | (2) THE MEASURE'S REST, THE KEY'S REACH, THE MINT'S LENGTH | SENT; RULED IN PART (T-13 point 2); closed by label above |
 | (2) THE KEY'S REACH (i), ITS EYE PART | NOT MADE: the successor's first row (RESUME PLAN 1) |
 | S5's SECOND NAMED LINE | ITS PLAN SENT; the chair's word awaited |
+| THE MINT'S LENGTH | BUILT (this commit) |
+| D (i), THE SEVEN DESKS BY SITE (the chair's 2 (b)) | NOT MADE: the successor's first row |
+| D (ii), THE SEEDLESS COPY | RULED: built in the page's batch with THE COPY'S KEY, by the successor |
 | (3) to (7) | NOT BEGUN |
-SIGNED BY THE SEAT (N-96): nothing. FOR THE OWNER'S SIGNING: nothing. WORDS FOR THE OWNER'S VETO: none.
+SIGNED BY THE SEAT (N-96): the width's case (THE MINT'S LENGTH). FOR THE OWNER'S SIGNING: nothing. WORDS FOR THE OWNER'S VETO: none.
 
 ## SERVER-VEIL 34: RESUME PLAN (written 2026-12-14 19:00 UTC; supersedes every earlier one)
 A successor on another account starts here alone. Read this section whole, then the chair's record from T-13 on (COMMON point
 12), and the chair's messages if any reach it. The particulars of every measure went by message alone and are in no file.
+0. FIRST, THE CHAIR'S 2 (b), by message alone, on 30 made towns and the readers' record R: at every site where the maker's
+   audience of the seven desks draws a line from R, (i) SILENT TO PLAYERS (no players' variant eligible there): the pool and the
+   count; (ii) A NAME MORE (a maker's variant fills a slot no players' variant there fills): pool, slot, count; then for each
+   such pool or pool-and-slot the fields of R it reads and one word, PRINTED (where, in five words) or NOT PRINTED. Send the
+   table and end the turn. Rumors are not this lane's.
 1. THE KEY'S REACH (i), ITS EYE PART, by message alone: for each pick a page makes when it opens (the callers of the two
    `pickKeyOf`, in `domain/display/pickKey.js` and `domain/voices/voicePlan.js`, and the sites that hash the id or the seed), a
    line an eye of the maker's screen hides whose INPUTS the readers' record still carries: name it by pick. Method: a field of
@@ -3975,6 +3999,8 @@ A successor on another account starts here alone. Read this section whole, then 
    ROW (a); LATER ROW (b), its plan to the chair first; FORMER's optional follow-up; H5b; S5's first named line; S5's second if
    signed; THE FOLD'S REACH last). Each red first, one plant, pushed alone.
 5. THE PROOFS WHOLE once, started as soon as (4)'s last cure is pushed, as this STATE's earlier sections say how.
-6. THE PAGE'S BATCH: THE COPY'S KEY (T-11 point 4 (a) to (c)), LATER ROW (c), THE POWERS' WANTS, LATER ROW (d).
+6. THE PAGE'S BATCH: THE COPY'S KEY (T-11 point 4 (a) to (c)) WITH THE SEEDLESS COPY as the chair ruled it (a record brought in
+   with no seed takes a seed of its own from the birth's mint, and an id of its own from it; the scrub stays; each pin that turns
+   is named to the chair at the push), LATER ROW (c), THE POWERS' WANTS, LATER ROW (d).
 7. THE CLOSE as the start file's row (7) words it.
 The base: SERVER-VEIL 33's figures; the lane's arms 26 of 26 files green at 5882d07dc8d7 (this section's STEP 1).
