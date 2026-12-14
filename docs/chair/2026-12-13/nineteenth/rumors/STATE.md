@@ -182,11 +182,27 @@ OLD BESIDE NEW, every visible line changed (the owner's to strike):
 - `tests/components/dossierDepthTabs.test.jsx`, the Rumors teaser case: the sentence and the DM's sentence it pinned
   re-aimed to the teaser holding the mark alone on every face.
 
+## THE CLOSE
+
+- `RUMORS.md` beside this file, FOR THE OWNER: the tuning values old beside new; every line of every pool (the tab's and
+  the whisper's four versions); four sample towns with every rumor, its kind, what is so and its card; six cards that
+  whisper; every visible line changed, old beside new; FOR THE JOINER; what was not built, by name.
+- At the close the crime nouns were made one trade each ("the trade in stolen goods", "the trade in protection", "the
+  traffic underground") and the house of crime's notes reworded ("The town holds <house>."), so no verb agrees with a
+  house's name; one half right crime line reworded ("is run from"). The table holds the words as they stand.
+- HOW THE CUT ORDERS THEM (N-112 point 1 (e)): each place of the set, in a keyed order of kinds held to the mix, tries a
+  trouble and who gains, a cold power, a house of crime and a debt first (keyed among them), then a cold tie, a want and
+  an open bond, a secret last; each source capped at its share.
+- By name at the close: the rumors' three tests, the faces, the whisper, `presumptionClasses`, `styleLaw`,
+  `tabSentencesOnce`: 64 of 64 green.
+
 ## RESUME PLAN
 
-1. Fetch the record; read the chair's entries newer than 03:50 UTC on 2026-12-14 that name RUMORS 1: the ruling on the
-   device ceiling (the kept stop) binds first; build it before any lower unit.
-2. The close: STATE whole; `RUMORS.md` FOR THE OWNER (every line of every pool, four sample towns with every rumor, six
-   whispering cards, the tuning values old beside new, FOR THE JOINER, what was not built); `RUMORS 1 BUILT <sha>`.
-   The scratch scripts that printed the samples are lost with the container: `rumorWords.js :: townRumorWordsOf` over
-   births `hxd-<tier>-<i>` makes them again.
+Every ruled unit is built. A successor starts from this STATE alone:
+1. Fetch the record; read the chair's entries newer than 04:30 UTC on 2026-12-14 naming RUMORS 1 and build what they rule.
+2. THE LIFTING is the chair's to rule after the veil stands (N-108 point 2 (i)); its measure went by message at 03:59 UTC.
+   Built only on the chair's word: a told-list keyed on the matter, the two strings on the share's projection, a guard
+   refusing the four withheld kinds, a test of faces.
+3. Named, not built (in `RUMORS.md`): a printed chapter; the whisper's "speak it first" lean; the house's trade against a
+   trouble's kind; a filter of places named for a trade's person.
+4. The samples are made again by `src/domain/rumors/rumorWords.js :: townRumorWordsOf` over births `hxd-<tier>-<i>`.

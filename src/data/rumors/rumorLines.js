@@ -119,7 +119,7 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.half.crime.1", text: "They say {crime} runs through {house}." },
     { id: "RUM.half.crime.2", text: "If you want to know about {crime}, ask at {house}, but quietly." },
     { id: "RUM.half.crime.3", text: "There is more behind {house} than its sign says; {crime}, folk say." },
-    { id: "RUM.half.crime.4", text: "Folk say {crime} is done at {house}." },
+    { id: "RUM.half.crime.4", text: "Folk say {crime} is run from {house}." },
     { id: "RUM.half.crime.5", text: "{crime} goes on behind {house}, or so it is told." },
   ],
   "false.short-weight": [
@@ -241,16 +241,16 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.noun.crime.blackmarket.1", text: "the under-the-counter trade" },
   ],
   "noun.crime.theft": [
-    { id: "RUM.noun.crime.theft.1", text: "the stolen goods" },
+    { id: "RUM.noun.crime.theft.1", text: "the trade in stolen goods" },
   ],
   "noun.crime.secrets": [
     { id: "RUM.noun.crime.secrets.1", text: "the trade in secrets" },
   ],
   "noun.crime.extortion": [
-    { id: "RUM.noun.crime.extortion.1", text: "the protection money" },
+    { id: "RUM.noun.crime.extortion.1", text: "the trade in protection" },
   ],
   "noun.crime.tunnels": [
-    { id: "RUM.noun.crime.tunnels.1", text: "the ways underground" },
+    { id: "RUM.noun.crime.tunnels.1", text: "the traffic underground" },
   ],
   "noun.trouble.plague_onset": [
     { id: "RUM.noun.trouble.plague_onset.1", text: "the sickness" },
@@ -310,10 +310,10 @@ export const RUMOR_LINES = deepFreeze({
     { id: "RUM.so.half.secret.1", text: "{person} holds the secret, not {wrong}." },
   ],
   "so.true.crime": [
-    { id: "RUM.so.true.crime.1", text: "{house} is at work in the town." },
+    { id: "RUM.so.true.crime.1", text: "The town holds {house}." },
   ],
   "so.half.crime": [
-    { id: "RUM.so.half.crime.1", text: "{house} is at work in the town; nothing ties {wrongHouse} to it." },
+    { id: "RUM.so.half.crime.1", text: "The town holds {house}; nothing ties {wrongHouse} to it." },
   ],
   "so.true.trouble": [
     { id: "RUM.so.true.trouble.1", text: "{trouble} profits {power}." },

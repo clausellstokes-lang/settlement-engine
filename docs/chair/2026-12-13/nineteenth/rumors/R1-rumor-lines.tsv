@@ -72,7 +72,7 @@ true.bond	{person} and {other} make a match most folk are glad of.
 half.crime	They say {crime} runs through {house}.
 half.crime	If you want to know about {crime}, ask at {house}, but quietly.
 half.crime	There is more behind {house} than its sign says; {crime}, folk say.
-half.crime	Folk say {crime} is done at {house}.
+half.crime	Folk say {crime} is run from {house}.
 half.crime	{crime} goes on behind {house}, or so it is told.
 false.short-weight	{target} gives short weight, if you do not watch the scales.
 false.short-weight	Count your change twice when you deal with {target}.
@@ -156,10 +156,10 @@ teller.care	an orderly
 teller.care	a sickbed watcher
 noun.crime.smuggling	the smuggling
 noun.crime.blackmarket	the under-the-counter trade
-noun.crime.theft	the stolen goods
+noun.crime.theft	the trade in stolen goods
 noun.crime.secrets	the trade in secrets
-noun.crime.extortion	the protection money
-noun.crime.tunnels	the ways underground
+noun.crime.extortion	the trade in protection
+noun.crime.tunnels	the traffic underground
 noun.trouble.plague_onset	the sickness
 noun.trouble.famine	the famine
 noun.trouble.indebted	the town's debts
@@ -179,8 +179,8 @@ card.power	Power
 card.trade	Economics
 so.true.secret	{person} holds a secret.
 so.half.secret	{person} holds the secret, not {wrong}.
-so.true.crime	{house} is at work in the town.
-so.half.crime	{house} is at work in the town; nothing ties {wrongHouse} to it.
+so.true.crime	The town holds {house}.
+so.half.crime	The town holds {house}; nothing ties {wrongHouse} to it.
 so.true.trouble	{trouble} profits {power}.
 so.half.trouble	{trouble} profits {rightPower} and costs {power}.
 so.true.cold-tie	{person} and {other} are at odds.
