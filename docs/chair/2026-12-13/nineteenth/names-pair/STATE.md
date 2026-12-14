@@ -316,6 +316,18 @@ listed in its head: built from batch 2 on); N-135 point 5 (batch 2 read; RULED: 
 seat row and its keeper sentence take the office already in its face from a caller outside the closure, BUILT NEXT,
 BEFORE ANOTHER SURFACE IS WIRED; the guarantee's test grows with it). NOT YET BUILT: that cure (my line came first).
 
+## THE CHAIR'S MESSAGES OF 10:10 AND 10:35 UTC (read at 10:49 UTC, after the close; they reached me only then)
+
+They say what N-133 point 5 and N-135 point 5 record, and the close already follows them: the seat row's cure is next
+(RESUME PLAN point 2), and batch 3, which cannot close whole inside my line, is not pushed and is named. Its point (d),
+MEASURED (nothing built):
+- `src/domain/npcProfile.js:592` ("Known locally as <office>.", the profile's `publicReputation`): NO OTHER FILE UNDER `src`
+  READS `publicReputation`; the profiles reach `explanation.js`, `causalState.js` and the AI's grounding
+  (`aiGrounding.js`), and no page was found to print the line. No page prints two words for one office because of it.
+- `src/domain/dossier/faithReading.js:273` (the cleric's role in the faith's prose): its words are offices of a faith,
+  which print the plain word alone in every culture (N-73 point 1 (b) (vi)); the door gives them no own word, so no
+  seam can form there.
+
 ## THE CLOSE (written 10:46 UTC on 2026-12-14)
 
 CLOSED AT MY LINE by my own estimate (near 300,000), every unit built pushed: the merge, batch 1, unit 8, batch 2.
