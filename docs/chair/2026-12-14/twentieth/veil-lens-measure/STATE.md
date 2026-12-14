@@ -78,6 +78,39 @@ same eight files as VEIL LENS MEASURE 1's base, 8 of 8 files, 217 of 217 cases, 
 
 SIGNED BY THE SEAT (N-96): nothing. FOR THE OWNER'S SIGNING: nothing. WORDS FOR THE OWNER'S VETO: none.
 
-## VEIL LENS MEASURE 2: RESUME PLAN (written 2026-12-14 20:50 UTC; supersedes every earlier one)
-A successor on another account starts here alone: VEIL LENS MEASURE 1's RESUME PLAN above stands, its points 1 to 4, with
-this seat's name read for its. The two measures' wording reaches a seat from the chair by message alone: ask the chair for it.
+## VEIL LENS MEASURE 2 PAUSES AT THE OWNER'S WORD (written 2026-12-14 21:53 UTC)
+The chair's message of this hour carried the owner's order to pause every place that is not the new look. The wording of
+both measures reached this seat by message; the particulars of what was measured went to the chair by message alone.
+
+| label | word |
+| --- | --- |
+| (2) UNDER EACH EYE A MAKER CAN CLOSE | IN PART: 33 of the 36 towns run; one row WHOLE and sent (DOES NOT HOLD on the hosted side); two rows IN PART, sent, their check against the reader's page made on one town only. NOT RULED |
+| THE QUICK PASS OVER THE OTHER MAKERS | NOT BEGUN |
+
+SIGNED BY THE SEAT (N-96): nothing. FOR THE OWNER'S SIGNING: nothing. WORDS FOR THE OWNER'S VETO: none. No file of source,
+of test or of the chain changed on this lane.
+
+## VEIL LENS MEASURE 2: RESUME PLAN (written 2026-12-14 21:53 UTC; supersedes every earlier one)
+A successor on another account starts here alone. Read COMMON-TWENTIETH.md and the start file on the chair's record, the
+chair's entries newer than T-18 that name this seat, then this file. Ask the chair for the measures' wording and for the
+table this seat sent at its pause. The base figures above stand (COMMON point 16 (d)).
+METHOD (rebuild it git-excluded, deleted before each push; nothing of it is pushed). THE FIELD: VEIL LENS MEASURE 1's 36 towns
+(its RESUME PLAN), after `loadGenerationLawPayloads()`. THE EYES of a town: every `class:<kind>:<field>` of
+`galleryVeil.js :: CARD_KINDS` that `isHideable` admits, every key of `GROUPING_REMOVERS`, and every person's card at once
+(`card:npc:<galleryMemberKey>`); each written as `writeShareVeil({}, deltas)`. THE TEST, per eye: the owner's record with the
+eye's content taken out AT THE SOURCE (`applyVeil(owner, resolveVeil([], deltas))`, beside `applyVeil(owner, resolveVeil([], []))`
+as the base), each stamped by `composePublicProse` through `withPublicProse`; both projected under the eye on three records:
+THE TWIN (`fetchPublicDossier` over a row holding the record and the overrides, the supabase client mocked) and THE CHAIN on its
+gallery and party-link roads (the row written to `tests/security/migrationChainPglite.js :: chainDb` with its overrides, read
+back as anon, its served `data` and `dossier`). Every pick the page makes when it opens run at the maker's audience on each
+(the seven desk sites of `publicProseCompose.js` with `playerView` false; the tonight sheet, quick guide, view model, voices,
+rumors, `buildPrintProse`, `defenseDisplay`); a pick that moves between base and cut reads the eye's content. Each candidate is
+then checked against the reader's page text (every tab as `OutputContainer` renders it, `publicDossier` and `playerView` true,
+under jsdom): a moved line that states a name, title, role, power or house the page does not print is a row.
+1. MEASURE (2): run the three towns not yet run (the last three metropolises); make the page check on every candidate of the
+   two rows IN PART; one table by message, the row already whole stands as sent.
+2. THE QUICK PASS: `describeTraditions` (owner audience, its owner set), `deriveFoundingTraditions`, the print's four
+   headlines over `buildViewModel`, `collectPlotHooks` (for `hookLines`), `crisisSummaryForSurface` on each stress and surface,
+   `buildPrintProse`, each `defenseDisplay` reader, each run once on `atRestDossier(row).settlement`; every name it prints and the
+   seat's kind checked against that town's page text; one table by message, then end the turn for the chair's word.
+3. The close: this file whole, each label and its word, and `VEIL LENS MEASURE 2 MEASURED <sha>` or `STOP <where>`.
