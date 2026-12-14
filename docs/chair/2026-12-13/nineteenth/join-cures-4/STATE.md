@@ -96,6 +96,19 @@ plain surface moved. The plain surface's (class (4)).
 | `tests/components/phoneChromeFloor.census.test.js` (2) | liveness 1,943 against 2,000; 34 route rows moved, among them `/signin`, `/register`, `/reset-password` bare 0 -> 19 (the sign-in's) and four legal pages' files 5 or 6 -> 3 or 4 | the routes' rows by the run's own list | a pinned figure; the `/about/guide` row is already held (merge 11) |
 | `tests/ui/verbLineTarget.test.js` | one rule outside the kit's sheet | `src/components/organic/samples/look/look-rail.css:46`, `.lk-rail__act .lk-verb { min-height: 2.25rem; ... }` (the frame's sheet, merge 7, meeting f2's rule) | the cure moves what the rail draws |
 
+## THE KEPT STOPS (class (3)): MEASURED, NOTHING CURED (sent to the chair by message, by label and file name alone)
+
+Measured by running the files by name at the fourth join's tip `cdd43784ba` and at merge 1's tree `430b203cbf` (the trunk
+alone on the fourth join), each in a scratch worktree outside the repository, the lock file equal.
+
+| test | at `cdd43784ba` | at merge 1 | the lanes that meet, and the line | its kind |
+|---|---|---|---|---|
+| `tests/security/playerFilesAtRest.test.js` (f) | RED, the same | | none: THE BASE'S OWN. The row for `src/domain/briefs/composers.js` in the census's list of readers that read no feed does not hold by its own words (the realm's politics, "with the chair", since SHARE unit 4); neither file moved since | what a page withholds |
+| `tests/security/tieTextNamesNoWithheldTitle.test.jsx` | green | RED, 9 against 10 | the trunk's births (the engine step) meet the test's fixed seeds; the test unchanged | a birth; what a page withholds (the floor of a guard) |
+| `tests/components/publicProseEquality.test.jsx` | green | RED, soak1k-5, the Overview | the trunk's births: soak1k-5 now holds one tie line its owner's player view prints and the shared page does not | what a page shows a reader |
+| `tests/components/whoRunsThisTownPanel.test.jsx` (2), `tests/pdf/whoRunsThisTownDm.test.jsx` | green | RED | the trunk's births: the fixture town no longer meets the file's premise (the DM layer's view); its third case, the player and public faces, stays green over a thinner premise | a birth; the DM layer's withholding |
+| `editWorldFactResources` (2), `mergeLadderHeldKeys` (4), `worldFactRederive`, `mundaneRealmAcceptance`, `pdfCureChainVenture`, `dossierProseManifest` (3), `proseCorpusBytes` (2) | not run again | | as the joiner classed them: births and stored figures of prose, HELD FOR THE JOIN'S ONE SIGNING | births; stored figures |
+
 ## FOR THE OWNER'S SIGNING
 
 Nothing: no golden, picture, stored figure, size or census of births moved; no sentence a person reads changed.
@@ -125,5 +138,5 @@ Every file this lane changes (none of the product's; `src` is untouched), and wh
    newer than N-106 naming this seat or lane, then this file. By COMMON point 16 (d) the base figures are this file's.
 2. BUILT: units 1 to 11 (the table above): class (1) whole and the one class (2) debt that could be paid.
 3. LISTED for the chair's one signing: the seven class (2) rows above. Nothing of them is built.
-4. NEXT: class (3), one message to the chair, by label and file name alone (THE KEPT STOPS below); and whatever the
-   chair rules of it. Class (4): `institutionProvenanceBadges` (and `implementationPackets`), the plain surface's.
+4. SENT: class (3), one message to the chair, by label and file name alone (THE KEPT STOPS above). NEXT: whatever the
+   chair rules of it, read on the record (its entries newer than N-106 naming this seat), before any other unit. Class (4): `institutionProvenanceBadges` (and `implementationPackets`), the plain surface's.
