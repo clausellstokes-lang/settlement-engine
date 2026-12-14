@@ -41,6 +41,14 @@ anew: "priest", "clergy" and "house of worship" are the words these lines alread
 | Grave maintenance | Ground keeping |
 | Ongoing care of family plots. Purchased in advance. | Ongoing care of a family's memorial place. Purchased in advance. |
 
+### Rung 2 as the chair ruled it at 09:19 UTC on 2026-12-14 (on NAMES ROWS BUILD 8's second STOP), for the owner
+
+| signed at N-125 | ruled |
+|---|---|
+| the house's name "Cremation ground" | "Burning ground" (rung 1 keeps "Cremation ground") |
+| "Hallowed burning ground beside the house of worship." | "Hallowed burning ground." |
+| the first line's "with a resident priest to light the pyre" | "with a resident priest to lead the rite at the pyre" (N-125 point 2 (a)) |
+
 ## Rung 3. Parish burial grounds to "Cremation grounds": WRITTEN WHOLE
 
 | printed today | proposed |

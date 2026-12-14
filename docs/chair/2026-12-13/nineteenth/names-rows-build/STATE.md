@@ -1437,15 +1437,33 @@ prints as today); the Graveyard's "Grave maintenance" and "Burial" already print
 Every file outside docs changed since `fc133b689f1a`: `src/data/houseNamesByCulture.js`, `src/data/houseNameLinesByCulture.js`,
 `tests/domain/display/houseNameCells.data.js`, `tests/domain/display/houseNameTwinsOwnHouse.test.js`. No import changed.
 
-## THE FIELD
+## THE FIELD (09:20 to 09:40 UTC; the chair's order of 09:19 UTC: the field for rungs 1, 3 and 5 before rung 2)
 
-NOT YET RUN at this seat (the tools are rebuilt in BUILD 6's RESUME PLAN item 1): owed for rungs 1, 3 and 5, old `fc133b689f1a`
-beside new, lines moving only in South-Asian-inspired towns that hold the house.
+192 births (BUILD 5's plan, rebuilt), `fc133b689f1a` against `25bf5c61e713`, one compare, 507,228 lines of the earlier render:
+SOUTH-ASIAN-INSPIRED 604 lines in 66 of 66 towns (each holds one burial house, one a tier); EVERY OTHER CULTURE 0 (arabic,
+east_asian, mesoamerican, steppe 12 each; latin, greek, norse, celtic, slavic 12 each; germanic 18). Every moved line read
+(all 604): the three built houses' names and lines, the two shared service names, and a sentence that names a built house
+through the door (the summary's list of houses; "It takes place at the burial ground."). In the towns of the unbuilt rungs 2
+and 4 (village, city) only "Burial" moved, BUT ONE LINE MORE:
+
+A REGRESSION OF RUNG 1'S SHARED TWIN, SENT TO THE CHAIR AS A STOP: in the city under siege the charnel house's "Burial" row
+(rung 4) lost its crisis mark ("Burial (stopped)" and "Stopped by the siege. Interment outside..." print "Funeral rites" and
+the line unmarked). The services' rows reach the pages with the door's printed name (`townOffers.js ::
+cultureWordsOfServices`), and the pages read the crisis mark by that name (`rowStoppedBy`); "Burial" is the one service name
+a twin moves that lives on anything (`SERVICE_DEPENDENCE_BY_DESC`: the charnel house's row lives on the gates); every other
+moved service name lives on nothing. The callers are not this lane's.
+
+## RUNG 2, THE CHAIR'S RULING OF 09:19 UTC, MEASURED
+
+The name "Burning ground" and the line "Hallowed burning ground." (`CREMATION-RUNGS.md`, old beside new). ONE NAME, ONE HOUSE,
+MEASURED FIRST (the cells over every culture's table as built, rung 2 as ruled): THE COUNT IS NOT ZERO (6 groups, each one
+family's tiers, standing before this seat). By the ruling: NO BUILD; the pairs went to the chair by message alone.
 
 ## RESUME PLAN (NAMES ROWS BUILD 8; a successor on any account starts here alone)
 
-1. As BUILD 7's RESUME PLAN item 1, reading every chair entry newer than N-125 that names this seat or lane: the ruling of
-   rung 2's STOP above all.
+1. As BUILD 7's RESUME PLAN item 1, reading every chair entry newer than N-127 that names this seat or lane: the rulings on
+   the crisis mark's regression and on the pairs above all. The field's tools: `mkplan` as BUILD 5's item 1 (192 births),
+   `sab-render.mjs` from a base worktree outside the repository and from the repository, a multiset compare by culture.
 2. RUNG 2 as the chair rules it: its lines from `CREMATION-RUNGS.md` (rung 2's first line with the chair's change "to lead the
    rite at the pyre"), each a twin of its changed words where the stored line holds a word the walkers let it off for
    ("to close it." alone, not the priest).
