@@ -1519,6 +1519,12 @@ NOT RETAKEN (named for the join, as N-57 point 4 (a) left it): the rename bar's 
 3. THE SEAT'S THREE SIGNED READINGS STAND (the references at narration 57 to 49; the Skald's gate out and the bound re-centred;
    the two re-picks, the goals figure not retaken).
 
+## THE CLOSE (NAME FORMS BUILD 9)
+
+CLOSED AFTER UNIT 1, before its line by its own estimate, since the Latin-inspired row cannot close whole within it (its pools
+split three ways with authored names, its noble pair a new form, its moved pins many) and two of its rules are open (point 2
+below). Pushed: unit 1 in six commits (`6f9885f09`, `712a86bab`, `b10d3e6e2`, `73996579d`, `c8c60eb80`, `c2d94203a`) and STATE.
+
 ## RESUME PLAN (NAME FORMS BUILD 9's, current: a successor starts here alone)
 
 The lane holds the join at merge 24 (`2aeec9fa90fa`). Read COMMON, your start file, this STATE's NAME FORMS BUILD 7, 8 and 9
@@ -1532,19 +1538,29 @@ output as at `ffe9153c4`; add no edge.
    files run by name (the eight of the reds, `personRenameAiCopyServerBar`, `nameRowsNorse`): 4 red of 109, all the base's own
    (bar3PeopleTies r2r-hamlet-10 and r2r-hamlet-3; bar3People2Rows r2s-religious_conversion-village-0; `personRenameAiCopyBar`'s
    goals figure, 119 at this tip against its pin of 163, not retaken).
-2. THEN THE LATIN-INSPIRED ROW (N-129 point 1 (b); start file 9 point 3): N-18 point 5 as N-23 point 4 amends it, one Rome of
-   the Empire's first two centuries: (b) a noble house is a family name with its branch name, borne by every member, one pair a
-   noble house in a town, no pair a house or a famous man of history bore (the check's five and the first reader's in the
-   guard); (c) a noble house's pair implies nobility and sits with the noble's houses, nothing else does; (d) of the citizen's
-   two-name forms nine in ten bear family name with a third name, one in ten forename with family name, the high outside a
-   noble house half all three; (e) no emperor's grant as a form ("Aurelius", "Flavius" plain family names); (f) no trade form;
-   (g) a woman: the family name's feminine with a third name's feminine, one in four the family name alone, no man's third name
-   in "-a" given to a woman; (h) the humble: one name with "son of" or "daughter of" (non-citizens), one name alone; the unfree
-   one name alone, never "son of"; (i) the mark of a generation as ruled, "Hostus" and "Mamercus" not forenames, "Vibius" a
-   family name only. With it N-23 point 5 and the newest entry that names the culture; the given names from `PEOPLES.tsv`'s own
-   entries (this STATE's NAME FORMS BUILD 8 RESUME PLAN point 4 (a) to (e) are the readings any row follows). Its moved reds:
-   grep the tests for the culture's names, run each file found by name on a clean worktree and on the tree; the pins as N-96
-   and N-132 point 2 (a) sign them; dp-thorp-1163 is a Latin-inspired birth that holds unit 3's shape.
+2. THEN THE LATIN-INSPIRED ROW (N-129 point 1 (b); start file 9 point 3), FIRST THE TWO OPEN RULES BELOW, BY MESSAGE, unless a
+   newer entry has ruled them. THE SOURCES, each read by `git show`: NAME FORMS MEASURE 1's report,
+   `docs/chair/2026-12-13/nineteenth/name-forms-measure/REPORT.md` on `lane/name-forms-measure-2026-12-13` (`b869145bbf4d`),
+   lines 559 to 631 (its table L1 to L6 and its DATA line: the men's list holds 7 praenomina of 111; nomina and cognomina to their
+   own pools; 22 famous men leave; Quirinus and Eques leave); NAME FORMS CHECK 1's `name-forms-check/FOR-THE-BUILDER.md` on
+   `lane/name-forms-check-2026-12-13`, its LATIN-INSPIRED table (the five pairs for the guard: Licinius Calvus, Licinius Macer,
+   Cornelius Balbus, Cornelius Gallus, Cornelius Merula); `PEOPLES.tsv` on `lane/peoples-count-2026-12-14` (`61cb10892026`): latin
+   maleNames 109 Roman and 2 SHARED, femaleNames 77 Roman and 2 INVENTED, surnames 80 Roman and 2 another culture's (greek).
+   THE RULE: N-18 point 5 as N-23 point 4 (a) to (j) amends it, one Rome of the Empire's first two centuries: a noble house a
+   family name with its own branch name borne by every member, one pair a noble house in a town, no pair of history (the five
+   and the first reader's); a noble pair implies nobility and nothing else does; nine in ten nomen with a third name, one in ten
+   forename with nomen, the high outside a noble house half all three; "Aurelius" and "Flavius" plain family names, no grant
+   form; no trade form ("Faber", "Figulus", "Sutor", "Pictor" plain inherited names); a woman the feminine nomen with a feminine
+   third name, one in four the nomen alone, no man's "-a" third name to a woman; the humble one name with "son of" or "daughter
+   of", one name alone (N-18 point 3 (c)); the mark of a generation as ruled; "Hostus", "Mamercus" not forenames, "Vibius" a
+   family name only. THE OPEN RULES: (a) THE UNFREE (N-23 point 4 (h): one name alone, never "son of"): the maker's standings
+   (`nameMaker.js :: standingOf`: sovereign, noble, servant, bishop, high, middling, country) hold no unfree, so who bears the
+   form is unruled. (b) THE AUTHORED NAMES: the measure asks about 30 nomina, 12 great families with their branch names, about
+   20 feminine third names and about 12 single names, to be authored from recall; N-123 point 6 (b) and N-127 point 3 (f) say
+   no invented name fills a list, and N-115's bar asks 70 given names a sex and 60 family names: whether recall of the age's
+   real names may fill the pools, or research comes first, is the chair's. dp-thorp-1163 is a Latin-inspired birth that holds
+   unit 3's shape. Latin names stand in many pins (r2r-hamlet-10's "Antonia Nero", "Macer Varro" among them): grep and run each
+   holder by name, base beside tree.
 3. THEN, one culture a commit, only a row that closes whole: the Arabic-, the Steppe- (the Mongols' one list), the
    South-Asian-, the Mesoamerican-inspired (the Nahua), as start file 9 point 4 words them; where the record leaves a rule open,
    a STOP by message. NOT THIS LANE'S: the Celtic-, the Slavic- and the Greek-inspired (NAME FORMS B), the East-Asian-inspired.
