@@ -431,3 +431,1181 @@ germanic	src/data/cultureOfficeTitles.js	germanic.guild.metropolis	0	Zunftmeiste
 germanic	src/data/cultureOfficeTitles.js	germanic.military.city	0	Marschall	German	SURE		
 germanic	src/data/cultureOfficeTitles.js	germanic.military.metropolis	0	Marschall	German	SURE		
 germanic	src/data/faceHonorifics.js	germanic.the mayor	0	Burgomaster	Dutch	SURE		the English form of the Low Countries word; N-41 point 8 (b)
+latin	src/data/namingData.js	latin.settlementPrefixes	0	Nova	Roman	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	1	Alta	Roman	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	2	Sancta	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	3	Magna	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	4	Alba	Roman	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	5	Porta	Roman	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	6	Villa	Roman	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	7	Aqua	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	8	Terra	Roman	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	9	Monte	Italian	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	10	Bella	Italian	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	11	Castel	Italian	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	12	Forte	Italian	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	13	Prato	Italian	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	14	Ripa	Italian	LIKELY	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	15	Serra	Italian	LIKELY	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	16	Valle	Italian	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	17	Vento	Italian	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	18	Faro	Italian	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	19	Campo	Italian	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	20	Rocca	Italian	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	21	Torri	Italian	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	22	Capo	Italian	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	23	Lago	Italian	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	24	Salto	Italian	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementPrefixes	25	Piano	Italian	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	26	Colle	Italian	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	27	Fonte	Italian	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	28	Cerro	Spanish	SURE		
+latin	src/data/namingData.js	latin.settlementPrefixes	29	Lido	Italian	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	0	polis	Greek	SURE	ANOTHER CULTURE'S (greek)	
+latin	src/data/namingData.js	latin.settlementSuffixes	1	ium	Roman	LIKELY		
+latin	src/data/namingData.js	latin.settlementSuffixes	2	orum	Roman	LIKELY		
+latin	src/data/namingData.js	latin.settlementSuffixes	3	villa	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	4	mare	Roman	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementSuffixes	5	monte	Italian	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementSuffixes	6	porta	Roman	SURE	SHARED	
+latin	src/data/namingData.js	latin.settlementSuffixes	7	castra	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	8	urbs	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	9	civitas	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	10	forum	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	11	vicus	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	12	colonia	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	13	municipium	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	14	oppidum	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	15	pagus	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	16	fundus	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	17	saltus	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	18	sinum	Roman	LIKELY		
+latin	src/data/namingData.js	latin.settlementSuffixes	19	fossae	Roman	LIKELY		
+latin	src/data/namingData.js	latin.settlementSuffixes	20	stagnum	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	21	vallis	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	22	ripa	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	23	litus	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	24	altum	Roman	LIKELY		
+latin	src/data/namingData.js	latin.settlementSuffixes	25	plenum	Roman	LIKELY		
+latin	src/data/namingData.js	latin.settlementSuffixes	26	novum	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	27	vetum	Roman	UNPLACED	INVENTED	
+latin	src/data/namingData.js	latin.settlementSuffixes	28	magnum	Roman	SURE		
+latin	src/data/namingData.js	latin.settlementSuffixes	29	minus	Roman	LIKELY		
+latin	src/data/namingData.js	latin.maleNames	0	Aurelius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	1	Cassius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	2	Decimus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	3	Felix	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	4	Gaius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	5	Lucius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	6	Marcus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	7	Nero	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	8	Octavius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	9	Quintus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	10	Rufus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	11	Severus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	12	Titus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	13	Varro	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	14	Antonius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	15	Claudius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	16	Drusus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	17	Fabius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	18	Gnaeus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	19	Horatius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	20	Aelius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	21	Brutus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	22	Cato	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	23	Cicero	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	24	Corvus	Roman	LIKELY		
+latin	src/data/namingData.js	latin.maleNames	25	Crispus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	26	Decius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	27	Egnatius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	28	Flaccus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	29	Gallus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	30	Hadrian	Roman	SURE		the English form of Hadrianus
+latin	src/data/namingData.js	latin.maleNames	31	Iulius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	32	Jovianus	Roman	LIKELY		
+latin	src/data/namingData.js	latin.maleNames	33	Labeo	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	34	Lentulus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	35	Lepidus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	36	Macro	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	37	Nerva	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	38	Paullus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	39	Pius	Roman	LIKELY		
+latin	src/data/namingData.js	latin.maleNames	40	Plinius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	41	Pompeius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	42	Pudens	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	43	Regulus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	44	Sabinus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	45	Saturninus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	46	Scaeva	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	47	Scipio	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	48	Seianus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	49	Statius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	50	Tacitus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	51	Terentius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	52	Tertullian	Roman	SURE		the English form of Tertullianus
+latin	src/data/namingData.js	latin.maleNames	53	Trebius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	54	Trebonianus	Roman	LIKELY		
+latin	src/data/namingData.js	latin.maleNames	55	Valens	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	56	Valentinus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	57	Valerianus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	58	Vergilius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	59	Vibius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	60	Vipsanius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	61	Zosimus	Greek	LIKELY	SHARED	a Greek name borne in Rome
+latin	src/data/namingData.js	latin.maleNames	62	Aemilius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	63	Bassus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	64	Calvus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	65	Capito	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	66	Celer	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	67	Cordus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	68	Denter	Roman	LIKELY		
+latin	src/data/namingData.js	latin.maleNames	69	Fronto	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	70	Geta	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	71	Gratus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	72	Julianus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	73	Laenas	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	74	Lateranus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	75	Macer	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	76	Metellus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	77	Moderatus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	78	Pansa	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	79	Piso	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	80	Plancus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	81	Publicola	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	82	Pulvillus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	83	Scaevola	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	84	Serranus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	85	Strabo	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	86	Tubertus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	87	Ursus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	88	Vetus	Roman	LIKELY		
+latin	src/data/namingData.js	latin.maleNames	89	Volso	Roman	LIKELY		
+latin	src/data/namingData.js	latin.maleNames	90	Albinus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	91	Balbus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	92	Caepio	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	93	Dentatus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	94	Eburius	Roman	UNPLACED		
+latin	src/data/namingData.js	latin.maleNames	95	Falco	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	96	Geminus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	97	Hostus	Roman	LIKELY		
+latin	src/data/namingData.js	latin.maleNames	98	Incitatus	Roman	LIKELY		known as an emperor's horse
+latin	src/data/namingData.js	latin.maleNames	99	Jucundus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	100	Laevinus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	101	Mamercus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	102	Nasica	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	103	Opimius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	104	Pacuvius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	105	Ravilla	Roman	LIKELY		
+latin	src/data/namingData.js	latin.maleNames	106	Rutilius	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	107	Salinator	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	108	Torquatus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	109	Varus	Roman	SURE		
+latin	src/data/namingData.js	latin.maleNames	110	Zoilus	Greek	LIKELY	SHARED	a Greek name borne in Rome
+latin	src/data/namingData.js	latin.femaleNames	0	Aurelia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	1	Cassia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	2	Livia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	3	Lucia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	4	Portia	Roman	SURE	ANOTHER AGE	the English spelling of Porcia
+latin	src/data/namingData.js	latin.femaleNames	5	Vita	Roman	UNPLACED		
+latin	src/data/namingData.js	latin.femaleNames	6	Julia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	7	Cornelia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	8	Flavia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	9	Antonia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	10	Claudia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	11	Domitia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	12	Fabia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	13	Junia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	14	Marcella	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	15	Octavia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	16	Prima	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	17	Tertia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	18	Valeria	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	19	Aemilia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	20	Clodia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	21	Drusilla	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	22	Fulvia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	23	Galeria	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	24	Hortensia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	25	Iulia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	26	Lavinia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	27	Licinia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	28	Lucretia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	29	Maesia	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	30	Messalina	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	31	Minucia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	32	Munatia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	33	Nonia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	34	Perenna	Roman	LIKELY		Anna Perenna, a goddess
+latin	src/data/namingData.js	latin.femaleNames	35	Plautilla	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	36	Plotina	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	37	Pompeia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	38	Postumia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	39	Sabina	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	40	Sempronia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	41	Servilia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	42	Sulpicia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	43	Terentia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	44	Titia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	45	Tullia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	46	Vipsania	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	47	Vibia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	48	Zenobia	Roman	LIKELY	SHARED	Palmyrene, borne in the empire
+latin	src/data/namingData.js	latin.femaleNames	49	Accia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	50	Baebia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	51	Caecilia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	52	Decimia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	53	Egeria	Roman	LIKELY		a nymph of the tales
+latin	src/data/namingData.js	latin.femaleNames	54	Floria	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	55	Grata	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	56	Helvia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	57	Isidora	Greek	LIKELY	SHARED	
+latin	src/data/namingData.js	latin.femaleNames	58	Justa	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	59	Kaninia	Roman	LIKELY		the gens Caninia in an odd spelling
+latin	src/data/namingData.js	latin.femaleNames	60	Laelia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	61	Manlia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	62	Nasidia	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	63	Oppia	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	64	Paetina	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	65	Quartica	Roman	UNPLACED	INVENTED	
+latin	src/data/namingData.js	latin.femaleNames	66	Rabiria	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	67	Secunda	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	68	Tertulla	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	69	Urbana	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	70	Vera	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	71	Walpurga	German	SURE	ANOTHER CULTURE'S (germanic)	
+latin	src/data/namingData.js	latin.femaleNames	72	Xenia	Greek	SURE	ANOTHER CULTURE'S (greek)	
+latin	src/data/namingData.js	latin.femaleNames	73	Yelena	Rus'	SURE	ANOTHER CULTURE'S (slavic)	
+latin	src/data/namingData.js	latin.femaleNames	74	Zona	Roman	UNPLACED	INVENTED	
+latin	src/data/namingData.js	latin.femaleNames	75	Albina	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	76	Blanda	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	77	Cara	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	78	Decima	Roman	SURE		
+latin	src/data/namingData.js	latin.femaleNames	79	Felicia	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	80	Gratidia	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	81	Hostidia	Roman	UNPLACED		
+latin	src/data/namingData.js	latin.femaleNames	82	Iovita	Roman	UNPLACED		
+latin	src/data/namingData.js	latin.femaleNames	83	Laberia	Roman	LIKELY		
+latin	src/data/namingData.js	latin.femaleNames	84	Macrina	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	0	Corvinus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	1	Maximus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	2	Severus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	3	Varro	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	4	Cato	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	5	Brutus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	6	Caesar	Roman	SURE		the great house's name, later a title
+latin	src/data/namingData.js	latin.surnames	7	Cicero	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	8	Aurelius	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	9	Aquila	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	10	Flavius	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	11	Gallus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	12	Nero	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	13	Rufus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	14	Silanus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	15	Bassus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	16	Calvus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	17	Capito	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	18	Celer	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	19	Cordus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	20	Crispus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	21	Denter	Roman	LIKELY		
+latin	src/data/namingData.js	latin.surnames	22	Flaccus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	23	Fronto	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	24	Geta	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	25	Gratus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	26	Julianus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	27	Laenas	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	28	Lateranus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	29	Lepidus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	30	Macer	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	31	Metellus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	32	Moderatus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	33	Nerva	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	34	Pansa	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	35	Paullus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	36	Piso	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	37	Plancus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	38	Publicola	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	39	Pulvillus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	40	Regulus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	41	Sabinus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	42	Scaeva	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	43	Scipio	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	44	Serranus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	45	Strabo	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	46	Tacitus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	47	Tubertus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	48	Ursus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	49	Vetus	Roman	LIKELY		
+latin	src/data/namingData.js	latin.surnames	50	Volso	Roman	LIKELY		
+latin	src/data/namingData.js	latin.surnames	51	Zoilus	Greek	LIKELY	SHARED	a Greek name borne in Rome
+latin	src/data/namingData.js	latin.surnames	52	Albinus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	53	Balbus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	54	Caepio	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	55	Dentatus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	56	Falco	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	57	Geminus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	58	Hostus	Roman	LIKELY		
+latin	src/data/namingData.js	latin.surnames	59	Laevinus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	60	Mamercus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	61	Nasica	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	62	Opimius	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	63	Pacuvius	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	64	Ravilla	Roman	LIKELY		
+latin	src/data/namingData.js	latin.surnames	65	Rutilius	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	66	Salinator	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	67	Torquatus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	68	Varus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	69	Afer	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	70	Barba	Roman	LIKELY		
+latin	src/data/namingData.js	latin.surnames	71	Calvinus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	72	Dolabella	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	73	Eques	Roman	UNPLACED	INVENTED	a rank, not a name
+latin	src/data/namingData.js	latin.surnames	74	Figulus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	75	Gurges	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	76	Hispallus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	77	Imperiosus	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	78	Laevus	Roman	LIKELY		
+latin	src/data/namingData.js	latin.surnames	79	Merula	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	80	Naso	Roman	SURE		
+latin	src/data/namingData.js	latin.surnames	81	Orestes	Greek	SURE	ANOTHER CULTURE'S (greek)	
+latin	src/data/namingData.js	latin.surnames	82	Perdix	Greek	LIKELY	ANOTHER CULTURE'S (greek)	
+latin	src/data/namingData.js	latin.surnames	83	Quirinus	Roman	LIKELY		a god's name
+latin	src/data/namingData.js	latin.titles.mayor	0	Praetor	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.guild	0	Magister	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.priest	0	Pontifex	Roman	SURE	FAITH	now the Pope's title
+latin	src/data/namingData.js	latin.titles.guard	0	Centurion	Roman	SURE		the English form of centurio
+latin	src/data/namingData.js	latin.titles.lord	0	Dominus	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.lady	0	Domina	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.merchant	0	Mercator	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.sage	0	Philosophus	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.wizard	0	Magus	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.inquisitor	0	Inquisitor	Roman	LIKELY	FAITH	a church office
+latin	src/data/namingData.js	latin.titles.master	0	Magister	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.captain	0	Tribunus	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.archmage	0	Archmagus	Roman	UNPLACED	INVENTED	
+latin	src/data/namingData.js	latin.titles.templar	0	Miles Templi	Roman	LIKELY	FAITH	a church order
+latin	src/data/namingData.js	latin.titles.harbor_master	0	Praefectus Portus	Roman	LIKELY		
+latin	src/data/namingData.js	latin.titles.overseer	0	Procurator	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.magistrate	0	Iudex	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.clerk	0	Scriba	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.healer	0	Medicus	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.banker	0	Argentarius	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.guild_master	0	Decurio	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.tax_collector	0	Exactator	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.fence	0	Receptor	Roman	LIKELY		
+latin	src/data/namingData.js	latin.titles.smuggler	0	Contrabandista	Spanish	SURE	ANOTHER CULTURE'S (latin), ANOTHER AGE	a Spanish word of a later age
+latin	src/data/namingData.js	latin.titles.council	0	Senator	Roman	SURE		
+latin	src/data/namingData.js	latin.titles.alchemist	0	Alchymista	Roman	LIKELY	ANOTHER AGE	a later Latin word
+latin	src/data/namingData.js	latin.titles.sorcerer	0	Haruspex	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.sovereign.town	0	Princeps	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.sovereign.city	male	Rex	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.sovereign.city	female	Regina	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.sovereign.metropolis	male	Imperator	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.sovereign.metropolis	female	Imperatrix	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.appointed.thorp	male	Vilicus	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.appointed.thorp	female	Vilica	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.appointed.hamlet	male	Vilicus	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.appointed.hamlet	female	Vilica	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.appointed.village	male	Vilicus	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.appointed.village	female	Vilica	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.appointed.town	0	Procurator	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.appointed.city	0	Legate	Roman	SURE		the English form of legatus
+latin	src/data/cultureOfficeTitles.js	latin.appointed.metropolis	0	Proconsul	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.headman.town	0	Praetor	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.headman.city	0	Praetor	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.headman.metropolis	0	Praetor	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.council.town	0	Consul	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.council.city	0	Consul	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.council.metropolis	0	First Consul	plain	LIKELY	ANOTHER AGE	a title of 1799, in English
+latin	src/data/cultureOfficeTitles.js	latin.assembly.town	0	Tribune of the People	Roman	SURE		the English form
+latin	src/data/cultureOfficeTitles.js	latin.assembly.city	0	Tribune of the People	Roman	SURE		the English form
+latin	src/data/cultureOfficeTitles.js	latin.assembly.metropolis	0	Tribune of the People	Roman	SURE		the English form
+latin	src/data/cultureOfficeTitles.js	latin.military.village	0	Decurion	Roman	SURE		the English form
+latin	src/data/cultureOfficeTitles.js	latin.military.town	0	Centurion	Roman	SURE		the English form
+latin	src/data/cultureOfficeTitles.js	latin.military.city	0	Dux	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.military.metropolis	0	Dux	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.arcane.village	0	Magister	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.arcane.town	0	Magister	Roman	SURE		
+latin	src/data/cultureOfficeTitles.js	latin.arcane.city	0	Archmagister	Roman	UNPLACED	INVENTED	
+latin	src/data/cultureOfficeTitles.js	latin.arcane.metropolis	0	Archmagister	Roman	UNPLACED	INVENTED	
+latin	src/data/faceHonorifics.js	latin.the lord	0.male	Dominus	Roman	SURE		
+latin	src/data/faceHonorifics.js	latin.the lord	0.female	Domina	Roman	SURE		
+latin	src/data/faceHonorifics.js	latin.the high priest	0	Pontifex	Roman	SURE	FAITH	now the Pope's title
+latin	src/data/faceHonorifics.js	latin.the watch captain	0	Tribune	Roman	SURE		the English form
+latin	src/data/faceHonorifics.js	latin.the watch commander	0	Prefect	Roman	SURE		the English form
+latin	src/data/faceHonorifics.js	latin.the garrison commander	0	Prefect	Roman	SURE		the English form
+celtic	src/data/namingData.js	celtic.settlementPrefixes	0	Dun	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.settlementPrefixes	1	Caer	Welsh	SURE		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	2	Llan	Welsh	SURE		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	3	Aber	Welsh	LIKELY	SHARED	also of eastern Scotland
+celtic	src/data/namingData.js	celtic.settlementPrefixes	4	Ard	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.settlementPrefixes	5	Bal	Scottish	LIKELY	SHARED	
+celtic	src/data/namingData.js	celtic.settlementPrefixes	6	Kil	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.settlementPrefixes	7	Pen	Welsh	SURE	SHARED	also Cornish
+celtic	src/data/namingData.js	celtic.settlementPrefixes	8	Tre	Welsh	SURE	SHARED	also Cornish
+celtic	src/data/namingData.js	celtic.settlementPrefixes	9	Drum	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.settlementPrefixes	10	Ben	Scottish	SURE		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	11	Glen	Scottish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.settlementPrefixes	12	Inver	Scottish	SURE		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	13	Strath	Scottish	SURE		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	14	Knock	Irish	SURE		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	15	Rath	Irish	SURE		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	16	Ring	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	17	Ross	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.settlementPrefixes	18	Tigh	Irish	LIKELY	SHARED	
+celtic	src/data/namingData.js	celtic.settlementPrefixes	19	Cnoc	Irish	SURE		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	20	Bail	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	21	Cath	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	22	Doire	Irish	SURE		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	23	Eas	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.settlementPrefixes	24	Fionn	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.settlementPrefixes	25	Gort	Irish	SURE		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	26	Innis	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.settlementPrefixes	27	Lough	Irish	SURE		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	28	Magh	Irish	SURE		
+celtic	src/data/namingData.js	celtic.settlementPrefixes	29	Nead	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.settlementSuffixes	0	wick	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	1	ford	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	2	mere	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	3	dale	English	SURE	ANOTHER CULTURE'S (germanic), SHARED	also Norse
+celtic	src/data/namingData.js	celtic.settlementSuffixes	4	glen	Scottish	SURE		
+celtic	src/data/namingData.js	celtic.settlementSuffixes	5	thorpe	Norse	LIKELY	ANOTHER CULTURE'S (norse), SHARED	also English
+celtic	src/data/namingData.js	celtic.settlementSuffixes	6	leigh	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	7	ton	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	8	by	Norse	SURE	ANOTHER CULTURE'S (norse)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	9	combe	English	LIKELY	ANOTHER CULTURE'S (germanic)	from the Britons' cwm
+celtic	src/data/namingData.js	celtic.settlementSuffixes	10	shaw	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	11	wood	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	12	worth	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	13	ham	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	14	bury	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	15	hurst	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	16	field	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	17	bridge	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	18	cross	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	19	well	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	20	burn	English	LIKELY	ANOTHER CULTURE'S (germanic)	the Scots word
+celtic	src/data/namingData.js	celtic.settlementSuffixes	21	beck	Norse	SURE	ANOTHER CULTURE'S (norse)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	22	thwaite	Norse	SURE	ANOTHER CULTURE'S (norse)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	23	garth	Norse	SURE	ANOTHER CULTURE'S (norse)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	24	holme	Norse	SURE	ANOTHER CULTURE'S (norse)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	25	sike	Norse	LIKELY	ANOTHER CULTURE'S (norse)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	26	gill	Norse	SURE	ANOTHER CULTURE'S (norse)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	27	fell	Norse	SURE	ANOTHER CULTURE'S (norse)	
+celtic	src/data/namingData.js	celtic.settlementSuffixes	28	ness	Norse	LIKELY	ANOTHER CULTURE'S (norse), SHARED	also English
+celtic	src/data/namingData.js	celtic.settlementSuffixes	29	heath	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.maleNames	0	Brennan	Irish	LIKELY	ANOTHER AGE	a surname as a given name
+celtic	src/data/namingData.js	celtic.maleNames	1	Cael	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.maleNames	2	Declan	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	3	Eamon	Irish	LIKELY	ANOTHER AGE	a later spelling
+celtic	src/data/namingData.js	celtic.maleNames	4	Finn	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.maleNames	5	Gareth	Welsh	LIKELY	ANOTHER AGE	from Malory, in English
+celtic	src/data/namingData.js	celtic.maleNames	6	Hugh	English	LIKELY	ANOTHER CULTURE'S (germanic)	Norman
+celtic	src/data/namingData.js	celtic.maleNames	7	Ian	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.maleNames	8	Keir	Scottish	LIKELY	ANOTHER AGE	a surname as a given name
+celtic	src/data/namingData.js	celtic.maleNames	9	Liam	Irish	SURE	ANOTHER AGE	a modern short form
+celtic	src/data/namingData.js	celtic.maleNames	10	Malcolm	Scottish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	11	Niall	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.maleNames	12	Owen	Welsh	SURE	SHARED	also the Irish Eoghan
+celtic	src/data/namingData.js	celtic.maleNames	13	Patrick	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.maleNames	14	Quinn	Irish	LIKELY	ANOTHER AGE	a surname as a given name
+celtic	src/data/namingData.js	celtic.maleNames	15	Rory	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.maleNames	16	Seamus	Irish	SURE	ANOTHER AGE	a later form
+celtic	src/data/namingData.js	celtic.maleNames	17	Tadhg	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	18	Uilliam	Irish	LIKELY	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.maleNames	19	Aidan	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.maleNames	20	Brian	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.maleNames	21	Connor	Irish	LIKELY	ANOTHER AGE	anglicized
+celtic	src/data/namingData.js	celtic.maleNames	22	Donal	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.maleNames	23	Eoghan	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	24	Fergus	Irish	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.maleNames	25	Gawain	Welsh	LIKELY		the knight of the tales, from Gwalchmai
+celtic	src/data/namingData.js	celtic.maleNames	26	Hamish	Scottish	SURE	ANOTHER AGE	anglicized
+celtic	src/data/namingData.js	celtic.maleNames	27	Ivor	Scottish	LIKELY	SHARED	from the Norse Ivarr
+celtic	src/data/namingData.js	celtic.maleNames	28	Kieran	Irish	LIKELY	ANOTHER AGE	anglicized
+celtic	src/data/namingData.js	celtic.maleNames	29	Lorcan	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	30	Murdoch	Scottish	SURE	ANOTHER AGE	anglicized
+celtic	src/data/namingData.js	celtic.maleNames	31	Nuada	Irish	SURE	FAITH	a god of the tales
+celtic	src/data/namingData.js	celtic.maleNames	32	Padraig	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.maleNames	33	Rian	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.maleNames	34	Sorley	Scottish	SURE	ANOTHER AGE	anglicized from Somhairle
+celtic	src/data/namingData.js	celtic.maleNames	35	Tormod	Scottish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	36	Uilleam	Scottish	LIKELY		
+celtic	src/data/namingData.js	celtic.maleNames	37	Alastair	Scottish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	38	Ciarán	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	39	Diarmuid	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	40	Emmet	Irish	LIKELY	ANOTHER AGE	a surname as a given name
+celtic	src/data/namingData.js	celtic.maleNames	41	Fearghus	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	42	Garbhán	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	43	Illann	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.maleNames	44	Killian	Irish	LIKELY	ANOTHER AGE	anglicized
+celtic	src/data/namingData.js	celtic.maleNames	45	Malachy	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.maleNames	46	Naoise	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	47	Oisín	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	48	Proinsias	Irish	SURE	ANOTHER AGE	the later Irish form of Francis
+celtic	src/data/namingData.js	celtic.maleNames	49	Ronan	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	50	Seosamh	Irish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.maleNames	51	Teague	Irish	LIKELY	ANOTHER AGE	anglicized
+celtic	src/data/namingData.js	celtic.maleNames	52	Ultan	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	53	Vortigen	Welsh	LIKELY		the Britons' Vortigern, misspelled
+celtic	src/data/namingData.js	celtic.maleNames	54	Wulfric	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.maleNames	55	Yves	Breton	SURE	SHARED	also French
+celtic	src/data/namingData.js	celtic.maleNames	56	Aengus	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	57	Barra	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.maleNames	58	Caoilfhinn	Irish	LIKELY	INVENTED	a woman's name in the men's list
+celtic	src/data/namingData.js	celtic.maleNames	59	Donnchadh	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	60	Eochaidh	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	61	Fiachra	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	62	Giolla	Irish	LIKELY	INVENTED	a name's first part, not a name
+celtic	src/data/namingData.js	celtic.maleNames	63	Hector	Scottish	LIKELY	ANOTHER AGE	anglicized Eachann
+celtic	src/data/namingData.js	celtic.maleNames	64	Irial	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.maleNames	65	Kilian	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	66	Laoghaire	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	67	Maolmhuire	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	68	Niamhan	Irish	UNPLACED		
+celtic	src/data/namingData.js	celtic.maleNames	69	Odhrán	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	70	Peadar	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.maleNames	71	Raghallach	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	72	Scannlán	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	73	Tighearnach	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	74	Uinseann	Irish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.maleNames	75	Veradach	Irish	UNPLACED	INVENTED	
+celtic	src/data/namingData.js	celtic.maleNames	76	Waitling	English	UNPLACED	INVENTED	
+celtic	src/data/namingData.js	celtic.maleNames	77	Amergin	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	78	Baothghalach	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	79	Cairbre	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	80	Daigh	Irish	UNPLACED		
+celtic	src/data/namingData.js	celtic.maleNames	81	Eanán	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.maleNames	82	Flann	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	83	Giollachríost	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	84	Háken	Norse	SURE	ANOTHER CULTURE'S (norse)	
+celtic	src/data/namingData.js	celtic.maleNames	85	Laighen	Irish	UNPLACED	INVENTED	a province's name
+celtic	src/data/namingData.js	celtic.maleNames	86	Muirchertach	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	87	Nechtan	Scottish	SURE	SHARED	Pictish and Irish
+celtic	src/data/namingData.js	celtic.maleNames	88	Oengus	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	89	Pól	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.maleNames	90	Ruadh	Irish	LIKELY	INVENTED	an epithet, red
+celtic	src/data/namingData.js	celtic.maleNames	91	Seanchán	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	92	Toirdelbach	Irish	SURE		
+celtic	src/data/namingData.js	celtic.maleNames	93	Ualgarg	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	0	Aisling	Irish	LIKELY	ANOTHER AGE	a modern given name
+celtic	src/data/namingData.js	celtic.femaleNames	1	Brigid	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	2	Ciara	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.femaleNames	3	Deirdre	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.femaleNames	4	Eileen	Irish	LIKELY	ANOTHER AGE	anglicized
+celtic	src/data/namingData.js	celtic.femaleNames	5	Fiona	Scottish	SURE	ANOTHER AGE	an eighteenth century coinage
+celtic	src/data/namingData.js	celtic.femaleNames	6	Grainne	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.femaleNames	7	Honor	English	LIKELY	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.femaleNames	8	Isolde	Breton	LIKELY	SHARED	of the tales
+celtic	src/data/namingData.js	celtic.femaleNames	9	Kathleen	Irish	SURE	ANOTHER AGE	anglicized
+celtic	src/data/namingData.js	celtic.femaleNames	10	Maeve	Irish	LIKELY	ANOTHER AGE	anglicized
+celtic	src/data/namingData.js	celtic.femaleNames	11	Niamh	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	12	Orla	Irish	LIKELY	ANOTHER AGE	anglicized
+celtic	src/data/namingData.js	celtic.femaleNames	13	Rhiannon	Welsh	SURE		of the tales
+celtic	src/data/namingData.js	celtic.femaleNames	14	Siobhan	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.femaleNames	15	Sorcha	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	16	Una	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.femaleNames	17	Bronwyn	Welsh	LIKELY	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.femaleNames	18	Cara	Irish	LIKELY	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.femaleNames	19	Erin	Irish	SURE	ANOTHER AGE	a modern given name
+celtic	src/data/namingData.js	celtic.femaleNames	20	Moira	Irish	LIKELY	ANOTHER AGE	anglicized
+celtic	src/data/namingData.js	celtic.femaleNames	21	Aoife	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	22	Blathnaid	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	23	Caoimhe	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	24	Dervla	Irish	LIKELY	ANOTHER AGE	anglicized
+celtic	src/data/namingData.js	celtic.femaleNames	25	Eithne	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	26	Finnuala	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.femaleNames	27	Gobnat	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	28	Ide	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	29	Lasairfhiona	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	30	Meadhbh	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	31	Nessa	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	32	Orlaith	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	33	Rionach	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	34	Saoirse	Irish	SURE	ANOTHER AGE	a twentieth century given name
+celtic	src/data/namingData.js	celtic.femaleNames	35	Treasa	Irish	LIKELY	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.femaleNames	36	Úna	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	37	Aifric	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	38	Clothra	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	39	Deirbhile	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	40	Étaín	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	41	Fionnuala	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	42	Líadan	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	43	Muirenn	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	44	Rónnat	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	45	Sadhbh	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	46	Tailte	Irish	LIKELY		a goddess of the tales
+celtic	src/data/namingData.js	celtic.femaleNames	47	Bebinn	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	48	Credhe	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.femaleNames	49	Mugain	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	50	Tlachtga	Irish	LIKELY		a figure of the tales
+celtic	src/data/namingData.js	celtic.femaleNames	51	Áine	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	52	Banbh	Irish	SURE	FAITH	a goddess of Ireland
+celtic	src/data/namingData.js	celtic.femaleNames	53	Cesair	Irish	LIKELY		a figure of the tales
+celtic	src/data/namingData.js	celtic.femaleNames	54	Dáirine	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.femaleNames	55	Ériu	Irish	SURE	FAITH	a goddess of Ireland
+celtic	src/data/namingData.js	celtic.femaleNames	56	Fódla	Irish	SURE	FAITH	a goddess of Ireland
+celtic	src/data/namingData.js	celtic.femaleNames	57	Gráinne	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	58	Inghean	Irish	SURE	INVENTED	the word daughter, not a name
+celtic	src/data/namingData.js	celtic.femaleNames	59	Lasair	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	60	Morrigan	Irish	SURE	FAITH	a goddess
+celtic	src/data/namingData.js	celtic.femaleNames	61	Nóinín	Irish	LIKELY	ANOTHER AGE	a modern name, daisy
+celtic	src/data/namingData.js	celtic.femaleNames	62	Olwen	Welsh	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	63	Peig	Irish	LIKELY	ANOTHER AGE	a pet form
+celtic	src/data/namingData.js	celtic.femaleNames	64	Réalt	Irish	LIKELY	ANOTHER AGE	a modern name, star
+celtic	src/data/namingData.js	celtic.femaleNames	65	Saidhbhín	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.femaleNames	66	Tailtiu	Irish	LIKELY		a goddess of the tales
+celtic	src/data/namingData.js	celtic.femaleNames	67	Uathach	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.femaleNames	68	Vénus	Roman	SURE	ANOTHER CULTURE'S (latin), FAITH	the Roman goddess
+celtic	src/data/namingData.js	celtic.femaleNames	69	Clíodhna	Irish	LIKELY		a figure of the tales
+celtic	src/data/namingData.js	celtic.femaleNames	70	Fuamnach	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.femaleNames	71	Liber	Roman	SURE	ANOTHER CULTURE'S (latin), FAITH	a Roman god
+celtic	src/data/namingData.js	celtic.femaleNames	72	Mongfhind	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	73	Naomhán	Irish	UNPLACED	INVENTED	a man's form
+celtic	src/data/namingData.js	celtic.femaleNames	74	Órlaith	Irish	SURE		
+celtic	src/data/namingData.js	celtic.femaleNames	75	Rónán	Irish	SURE	INVENTED	a man's name in the women's list
+celtic	src/data/namingData.js	celtic.femaleNames	76	Scáthach	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.femaleNames	77	Teamhair	Irish	LIKELY	INVENTED	the place Tara
+celtic	src/data/namingData.js	celtic.femaleNames	78	Bé Bhinn	Irish	LIKELY		
+celtic	src/data/namingData.js	celtic.femaleNames	79	Cnoc	Irish	SURE	INVENTED	the word hill, not a name
+celtic	src/data/namingData.js	celtic.surnames	0	O'Brien	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	1	MacCarthy	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	2	Fitzgerald	Irish	SURE	ANOTHER AGE	Norman-Irish
+celtic	src/data/namingData.js	celtic.surnames	3	Burke	Irish	SURE	ANOTHER AGE	Norman-Irish
+celtic	src/data/namingData.js	celtic.surnames	4	Walsh	Irish	SURE	ANOTHER AGE	Norman-Irish
+celtic	src/data/namingData.js	celtic.surnames	5	O'Connor	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	6	MacDonald	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	7	Murphy	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	8	Kelly	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	9	Sullivan	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	10	Ryan	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	11	Doyle	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	12	Quinn	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	13	Lynch	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	14	Murray	Scottish	LIKELY	SHARED	
+celtic	src/data/namingData.js	celtic.surnames	15	Brennan	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	16	Byrne	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	17	Doherty	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	18	Flaherty	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	19	Gallagher	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	20	Hayes	Irish	LIKELY	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	21	Jordan	Irish	LIKELY	ANOTHER AGE	Norman-Irish
+celtic	src/data/namingData.js	celtic.surnames	22	Kennedy	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	23	Larkin	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	24	Nolan	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	25	O'Neill	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	26	Reilly	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	27	Sheridan	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	28	Tobin	Irish	LIKELY	ANOTHER AGE	Norman-Irish
+celtic	src/data/namingData.js	celtic.surnames	29	Ward	Irish	LIKELY	ANOTHER AGE, SHARED	
+celtic	src/data/namingData.js	celtic.surnames	30	Carey	Irish	LIKELY	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	31	Clifford	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.surnames	32	Daly	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	33	Farrell	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	34	Hennessy	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	35	Kavanagh	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	36	MacCormack	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	37	MacNamara	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	38	O'Donnell	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	39	O'Dwyer	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	40	O'Flaherty	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	41	O'Gorman	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	42	O'Halloran	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	43	O'Leary	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	44	O'Mahony	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	45	O'Meara	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	46	O'Riordan	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	47	O'Sullivan	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	48	Power	Irish	SURE	ANOTHER AGE	Norman-Irish
+celtic	src/data/namingData.js	celtic.surnames	49	Roche	Irish	SURE	ANOTHER AGE	Norman-Irish
+celtic	src/data/namingData.js	celtic.surnames	50	Shaughnessy	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	51	Sweetman	Irish	LIKELY	ANOTHER AGE	Norman-Irish
+celtic	src/data/namingData.js	celtic.surnames	52	Thornton	English	SURE	ANOTHER CULTURE'S (germanic)	
+celtic	src/data/namingData.js	celtic.surnames	53	Treacy	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	54	Whelan	Irish	SURE	ANOTHER AGE	anglicized, a later age's form
+celtic	src/data/namingData.js	celtic.surnames	55	MacAlister	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	56	MacBride	Irish	LIKELY	ANOTHER AGE, SHARED	
+celtic	src/data/namingData.js	celtic.surnames	57	MacCulloch	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	58	MacEwan	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	59	MacGillivray	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	60	MacGregor	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	61	MacIntyre	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	62	MacKenzie	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	63	MacLachlan	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	64	MacLean	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	65	MacMillan	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	66	MacPherson	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	67	MacQuarrie	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	68	MacRae	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	69	MacSween	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	70	MacTaggart	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	71	MacTavish	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	72	MacWhirter	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	73	Beaton	Scottish	LIKELY		
+celtic	src/data/namingData.js	celtic.surnames	74	Chisholm	Scottish	LIKELY	ANOTHER CULTURE'S (germanic)	Scots or Norman, not Gaelic
+celtic	src/data/namingData.js	celtic.surnames	75	Colquhoun	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	76	Dunbar	Scottish	SURE		
+celtic	src/data/namingData.js	celtic.surnames	77	Drummond	Scottish	SURE		
+celtic	src/data/namingData.js	celtic.surnames	78	Erskine	Scottish	LIKELY	ANOTHER CULTURE'S (germanic)	Scots, not Gaelic
+celtic	src/data/namingData.js	celtic.surnames	79	Forbes	Scottish	SURE		
+celtic	src/data/namingData.js	celtic.surnames	80	Gordon	Scottish	LIKELY	ANOTHER CULTURE'S (germanic)	Norman, not Gaelic
+celtic	src/data/namingData.js	celtic.surnames	81	Grant	Scottish	LIKELY	ANOTHER CULTURE'S (germanic)	Norman, not Gaelic
+celtic	src/data/namingData.js	celtic.surnames	82	Hay	Scottish	LIKELY	ANOTHER CULTURE'S (germanic)	Norman, not Gaelic
+celtic	src/data/namingData.js	celtic.surnames	83	Innes	Scottish	SURE		
+celtic	src/data/namingData.js	celtic.surnames	84	Johnston	Scottish	LIKELY	ANOTHER CULTURE'S (germanic)	Scots, not Gaelic
+celtic	src/data/namingData.js	celtic.surnames	85	Lamont	Scottish	SURE	ANOTHER AGE	
+celtic	src/data/namingData.js	celtic.surnames	86	Livingstone	Scottish	LIKELY	ANOTHER CULTURE'S (germanic)	Scots, not Gaelic
+celtic	src/data/namingData.js	celtic.surnames	87	Menzies	Scottish	LIKELY	ANOTHER CULTURE'S (germanic)	Norman, not Gaelic
+celtic	src/data/namingData.js	celtic.titles.mayor	0	Chieftain	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.guild	0	Master	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.priest	0	Druid	plain	SURE	FAITH	the old faith's office
+celtic	src/data/namingData.js	celtic.titles.guard	0	Champion	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.lord	0	Laird	Scottish	SURE		Scots, a landholder
+celtic	src/data/namingData.js	celtic.titles.lady	0	Lady	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.merchant	0	Trader	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.sage	0	Bard	plain	SURE	SHARED	
+celtic	src/data/namingData.js	celtic.titles.wizard	0	Mage	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.inquisitor	0	Witchfinder	plain	SURE	ANOTHER AGE	a seventeenth century word
+celtic	src/data/namingData.js	celtic.titles.master	0	Craftmaster	plain	UNPLACED	INVENTED	
+celtic	src/data/namingData.js	celtic.titles.captain	0	Warlord	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.archmage	0	Archdruid	plain	LIKELY	FAITH, INVENTED	
+celtic	src/data/namingData.js	celtic.titles.templar	0	Knight	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.harbor_master	0	Harbormaster	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.overseer	0	Steward	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.magistrate	0	Judge	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.clerk	0	Scribe	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.healer	0	Healer	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.banker	0	Moneykeeper	plain	UNPLACED	INVENTED	
+celtic	src/data/namingData.js	celtic.titles.guild_master	0	Guildmaster	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.tax_collector	0	Taxman	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.fence	0	Middleman	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.smuggler	0	Runner	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.council	0	Elder	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.alchemist	0	Alchemist	plain	SURE		
+celtic	src/data/namingData.js	celtic.titles.sorcerer	0	Sorcerer	plain	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.sovereign.town	0	Chieftain	plain	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.sovereign.city	male	King	plain	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.sovereign.city	female	Queen	plain	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.sovereign.metropolis	male	High King	plain	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.sovereign.metropolis	female	High Queen	plain	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.appointed.thorp	0	Maer	Welsh	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.appointed.hamlet	0	Maer	Welsh	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.appointed.village	0	Maer	Welsh	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.appointed.town	0	Maer	Welsh	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.headman.thorp	0	Pencenedl	Welsh	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.headman.hamlet	0	Pencenedl	Welsh	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.headman.village	0	Chieftain	plain	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.headman.town	0	Chieftain	plain	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.council.town	0	Vergobret	Gaulish	SURE	ANOTHER AGE	an office of Gaul before Rome
+celtic	src/data/cultureOfficeTitles.js	celtic.council.city	0	Vergobret	Gaulish	SURE	ANOTHER AGE	an office of Gaul before Rome
+celtic	src/data/cultureOfficeTitles.js	celtic.council.metropolis	0	Vergobret	Gaulish	SURE	ANOTHER AGE	an office of Gaul before Rome
+celtic	src/data/cultureOfficeTitles.js	celtic.military.village	0	Penteulu	Welsh	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.military.town	0	Penteulu	Welsh	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.military.city	0	Penteulu	Welsh	SURE		
+celtic	src/data/cultureOfficeTitles.js	celtic.military.metropolis	0	Penteulu	Welsh	SURE		
+celtic	src/data/faceHonorifics.js	celtic.the headman	0	Chieftain	plain	SURE		
+celtic	src/data/faceHonorifics.js	celtic.the priest	0	Druid	plain	SURE	FAITH	the old faith's office
+celtic	src/data/faceHonorifics.js	celtic.the elder priest	0	Druid	plain	SURE	FAITH	the old faith's office
+celtic	src/data/faceHonorifics.js	celtic.the high priest	0	Druid	plain	SURE	FAITH	the old faith's office
+arabic	src/data/namingData.js	arabic.settlementPrefixes	0	Al-	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	1	Bab-al-	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	2	Dar-al-	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	3	Medina	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	4	Qasr	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	5	Khan	Persian	LIKELY	SHARED	a caravan house, Persian and Turkish
+arabic	src/data/namingData.js	arabic.settlementPrefixes	6	Karak	Arab	LIKELY	INVENTED	a castle's name, not a word
+arabic	src/data/namingData.js	arabic.settlementPrefixes	7	Ribat	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	8	Ain	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	9	Bir	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	10	Deir	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	11	Hisn	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	12	Jabal	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	13	Nahr	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	14	Qal'at	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	15	Ras	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	16	Tall	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	17	Wadi	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	18	Khirbet	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	19	Burj	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	20	Madinat	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	21	Qaryat	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	22	Markaz	Arab	LIKELY	ANOTHER AGE	a modern word of administration
+arabic	src/data/namingData.js	arabic.settlementPrefixes	23	Sahl	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	24	Mintar	Arab	UNPLACED		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	25	Haditha	Arab	LIKELY	INVENTED	a town's name
+arabic	src/data/namingData.js	arabic.settlementPrefixes	26	Khān	Persian	LIKELY	SHARED	a caravan house, Persian and Turkish
+arabic	src/data/namingData.js	arabic.settlementPrefixes	27	Qaryah	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	28	Raas	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.settlementPrefixes	29	Shatt	Arab	SURE		
+arabic	src/data/namingData.js	arabic.settlementSuffixes	0	abad	Persian	SURE		
+arabic	src/data/namingData.js	arabic.settlementSuffixes	1	istan	Persian	SURE		
+arabic	src/data/namingData.js	arabic.settlementSuffixes	2	pur	Indo-Aryan	SURE	ANOTHER CULTURE'S (south_asian)	
+arabic	src/data/namingData.js	arabic.settlementSuffixes	3	nagar	Indo-Aryan	SURE	ANOTHER CULTURE'S (south_asian)	
+arabic	src/data/namingData.js	arabic.settlementSuffixes	4	mahal	Persian	LIKELY	SHARED	Persian and Urdu
+arabic	src/data/namingData.js	arabic.settlementSuffixes	5	saray	Turkish	SURE	SHARED	Persian and Turkish
+arabic	src/data/namingData.js	arabic.settlementSuffixes	6	kala	Persian	LIKELY	SHARED	
+arabic	src/data/namingData.js	arabic.settlementSuffixes	7	shahr	Persian	SURE		
+arabic	src/data/namingData.js	arabic.settlementSuffixes	8	fort	plain	SURE	INVENTED	an English word
+arabic	src/data/namingData.js	arabic.settlementSuffixes	9	haven	plain	SURE	INVENTED	an English word
+arabic	src/data/namingData.js	arabic.settlementSuffixes	10	oasis	plain	SURE	INVENTED	an English word
+arabic	src/data/namingData.js	arabic.settlementSuffixes	11	bazaar	Persian	LIKELY	INVENTED	the English loan of the Persian word
+arabic	src/data/namingData.js	arabic.settlementSuffixes	12	darya	Persian	SURE		
+arabic	src/data/namingData.js	arabic.settlementSuffixes	13	ganj	Persian	LIKELY	ANOTHER CULTURE'S (south_asian)	Indo-Persian
+arabic	src/data/namingData.js	arabic.settlementSuffixes	14	kot	Indo-Aryan	SURE	ANOTHER CULTURE'S (south_asian)	
+arabic	src/data/namingData.js	arabic.settlementSuffixes	15	mandi	Indo-Aryan	SURE	ANOTHER CULTURE'S (south_asian)	
+arabic	src/data/namingData.js	arabic.settlementSuffixes	16	patan	Indo-Aryan	SURE	ANOTHER CULTURE'S (south_asian)	
+arabic	src/data/namingData.js	arabic.settlementSuffixes	17	qila	Persian	LIKELY	ANOTHER CULTURE'S (south_asian)	Indo-Persian
+arabic	src/data/namingData.js	arabic.settlementSuffixes	18	serai	Persian	SURE	SHARED	
+arabic	src/data/namingData.js	arabic.settlementSuffixes	19	zamin	Persian	SURE		
+arabic	src/data/namingData.js	arabic.settlementSuffixes	20	qala	Persian	SURE	SHARED	
+arabic	src/data/namingData.js	arabic.settlementSuffixes	21	khel	Pashtun	LIKELY		no culture of the eleven
+arabic	src/data/namingData.js	arabic.settlementSuffixes	22	deh	Persian	SURE		
+arabic	src/data/namingData.js	arabic.settlementSuffixes	23	karez	Persian	SURE		
+arabic	src/data/namingData.js	arabic.settlementSuffixes	24	tappa	Persian	LIKELY	ANOTHER CULTURE'S (south_asian)	
+arabic	src/data/namingData.js	arabic.settlementSuffixes	25	chowk	Indo-Aryan	SURE	ANOTHER CULTURE'S (south_asian)	
+arabic	src/data/namingData.js	arabic.settlementSuffixes	26	mela	Indo-Aryan	SURE	ANOTHER CULTURE'S (south_asian)	
+arabic	src/data/namingData.js	arabic.settlementSuffixes	27	nala	Indo-Aryan	SURE	ANOTHER CULTURE'S (south_asian)	
+arabic	src/data/namingData.js	arabic.settlementSuffixes	28	para	Indo-Aryan	LIKELY	ANOTHER CULTURE'S (south_asian)	Bengali
+arabic	src/data/namingData.js	arabic.settlementSuffixes	29	ziyarat	Arab	SURE	FAITH	a shrine of pilgrimage
+arabic	src/data/namingData.js	arabic.maleNames	0	Ahmed	Arab	SURE	SHARED	a Turkish spelling of Ahmad
+arabic	src/data/namingData.js	arabic.maleNames	1	Bashir	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	2	Karim	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	3	Hakim	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	4	Jalal	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	5	Khalid	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	6	Malik	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	7	Nasir	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	8	Omar	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	9	Rashid	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	10	Salim	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	11	Tariq	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	12	Yusuf	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	13	Zayd	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	14	Farid	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	15	Hassan	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	16	Ibrahim	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	17	Jamal	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	18	Mustafa	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	19	Samir	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	20	Abdullah	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	21	Adnan	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	22	Akhtar	Persian	SURE	ANOTHER CULTURE'S (south_asian)	Persian, borne chiefly in India
+arabic	src/data/namingData.js	arabic.maleNames	23	Amir	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	24	Anwar	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	25	Arif	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	26	Asad	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	27	Aziz	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	28	Daud	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	29	Dawud	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	30	Faris	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	31	Ghazi	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	32	Hamid	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	33	Husayn	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	34	Idris	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	35	Imad	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	36	Isa	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	37	Jabir	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	38	Kamil	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	39	Latif	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	40	Majid	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	41	Mansur	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	42	Marwan	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	43	Musa	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	44	Nabil	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	45	Naji	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	46	Nasser	Arab	LIKELY	ANOTHER AGE	a modern spelling
+arabic	src/data/namingData.js	arabic.maleNames	47	Qasim	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	48	Ra'id	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.maleNames	49	Sabir	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	50	Sadeq	Persian	LIKELY	SHARED	
+arabic	src/data/namingData.js	arabic.maleNames	51	Said	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	52	Sameer	Arab	LIKELY	ANOTHER AGE	a modern spelling of Samir
+arabic	src/data/namingData.js	arabic.maleNames	53	Saqr	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	54	Sharif	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	55	Sulayman	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	56	Taha	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	57	Umar	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	58	Walid	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	59	Yahya	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	60	Zafar	Arab	LIKELY	SHARED	Arabic and Persian
+arabic	src/data/namingData.js	arabic.maleNames	61	Zaid	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	62	Ziyad	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	63	Abbas	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	64	Bilal	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	65	Harun	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	66	Hasan	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	67	Ishaq	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	68	Jibril	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	69	Kamal	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	70	Laith	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.maleNames	71	Maalik	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.maleNames	72	Nasr	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	73	Obaid	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	74	Rafiq	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	75	Saad	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	76	Talib	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	77	Usama	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	78	Wadih	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.maleNames	79	Yaqub	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	80	Zakariya	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	81	Akram	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.maleNames	82	Badr	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	83	Dhul-Nun	Arab	LIKELY		an epithet
+arabic	src/data/namingData.js	arabic.maleNames	84	Fadl	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	85	Ghalib	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	86	Hilal	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	87	Irfan	Arab	LIKELY	ANOTHER AGE	a later given name
+arabic	src/data/namingData.js	arabic.maleNames	88	Jassim	Arab	LIKELY	ANOTHER AGE	Gulf, later
+arabic	src/data/namingData.js	arabic.maleNames	89	Kasim	Arab	LIKELY	SHARED	a Turkish spelling of Qasim
+arabic	src/data/namingData.js	arabic.maleNames	90	Luqman	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	91	Mazin	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.maleNames	92	Nureddin	Arab	LIKELY	SHARED	a Turkish spelling of Nur al-Din
+arabic	src/data/namingData.js	arabic.maleNames	93	Othman	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	94	Qudama	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	95	Riyad	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.maleNames	96	Sadiq	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	97	Tamim	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	98	Uqba	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	99	Waheed	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.maleNames	100	Wissam	Arab	LIKELY	ANOTHER AGE	a later given name
+arabic	src/data/namingData.js	arabic.maleNames	101	Zayn	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	102	Zubayr	Arab	SURE		
+arabic	src/data/namingData.js	arabic.maleNames	103	Adel	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.maleNames	104	Basim	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.maleNames	105	Chakib	Arab	LIKELY	ANOTHER AGE	a French spelling of the Maghreb
+arabic	src/data/namingData.js	arabic.maleNames	106	Daoud	Arab	LIKELY	ANOTHER AGE	a French spelling of the Maghreb
+arabic	src/data/namingData.js	arabic.maleNames	107	Emad	Arab	LIKELY	ANOTHER AGE	an English spelling
+arabic	src/data/namingData.js	arabic.maleNames	108	Fuad	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.maleNames	109	Ghulam	Persian	LIKELY	ANOTHER CULTURE'S (south_asian), INVENTED	Indo-Persian, a name's first part
+arabic	src/data/namingData.js	arabic.maleNames	110	Hicham	Arab	LIKELY	ANOTHER AGE	a French spelling of the Maghreb
+arabic	src/data/namingData.js	arabic.femaleNames	0	Aisha	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	1	Fatima	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	2	Jamila	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	3	Layla	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	4	Nadia	Arab	LIKELY	ANOTHER AGE	from the Russian, modern
+arabic	src/data/namingData.js	arabic.femaleNames	5	Rashida	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	6	Samira	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	7	Zahra	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	8	Amina	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	9	Halima	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	10	Khadija	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	11	Mariam	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	12	Safiya	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	13	Yasmin	Persian	LIKELY	SHARED	the Persian jasmine, borne by Arabs
+arabic	src/data/namingData.js	arabic.femaleNames	14	Zainab	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	15	Asma	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	16	Bahija	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	17	Dalila	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	18	Fariha	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	19	Ghalia	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	20	Hana	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	21	Iman	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	22	Jamilah	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	23	Karima	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	24	Latifa	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	25	Maryam	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	26	Nawal	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	27	Noura	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	28	Rabab	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	29	Rania	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	30	Ruqayya	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	31	Sabah	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	32	Saida	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	33	Salma	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	34	Selma	Arab	LIKELY	ANOTHER AGE	a Turkish or European spelling
+arabic	src/data/namingData.js	arabic.femaleNames	35	Soha	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	36	Suhad	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	37	Suha	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	38	Tabassum	Persian	SURE	ANOTHER CULTURE'S (south_asian)	an Urdu name
+arabic	src/data/namingData.js	arabic.femaleNames	39	Widad	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	40	Wijdan	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	41	Yusra	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	42	Zubaida	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	43	Arwa	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	44	Butheina	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	45	Dina	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	46	Huda	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	47	Intisar	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	48	Kausar	Persian	LIKELY	ANOTHER CULTURE'S (south_asian)	an Urdu name
+arabic	src/data/namingData.js	arabic.femaleNames	49	Lujain	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	50	Maha	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	51	Noor	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	52	Reem	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	53	Shahd	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	54	Thuraya	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	55	Umayma	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	56	Wajiha	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	57	Khulood	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	58	Lina	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	59	Maisa	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	60	Nabila	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	61	Ola	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	62	Rand	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	63	Sawsan	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	64	Taghrid	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	65	Wafa	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	66	Yara	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	67	Zena	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	68	Abir	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	69	Banan	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	70	Duha	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	71	Haneen	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	72	Ibtisam	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	73	Jana	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	74	Lubna	Arab	SURE		
+arabic	src/data/namingData.js	arabic.femaleNames	75	Mais	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	76	Nada	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	77	Oula	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	78	Razan	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	79	Saba	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.femaleNames	80	Tamara	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	81	Uzma	Persian	LIKELY	ANOTHER CULTURE'S (south_asian)	an Urdu name
+arabic	src/data/namingData.js	arabic.femaleNames	82	Vidha	Indo-Aryan	SURE	ANOTHER CULTURE'S (south_asian)	
+arabic	src/data/namingData.js	arabic.femaleNames	83	Waad	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	84	Yasmeen	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	85	Zara	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.femaleNames	86	Alaa	Arab	LIKELY	ANOTHER AGE	a modern given name
+arabic	src/data/namingData.js	arabic.surnames	0	al-Din	Arab	LIKELY	INVENTED	a name's second part, not a name
+arabic	src/data/namingData.js	arabic.surnames	1	al-Rahman	Arab	SURE	FAITH	a name of God, borne by a person only after Abd
+arabic	src/data/namingData.js	arabic.surnames	2	al-Malik	Arab	LIKELY	FAITH	a name of God, and a king
+arabic	src/data/namingData.js	arabic.surnames	3	ibn Ahmed	Arab	SURE	SHARED	a Turkish spelling
+arabic	src/data/namingData.js	arabic.surnames	4	ibn Rashid	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	5	al-Hassan	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	6	al-Qadir	Arab	SURE	FAITH	a name of God, borne by a person only after Abd
+arabic	src/data/namingData.js	arabic.surnames	7	al-Aziz	Arab	LIKELY	FAITH	a name of God
+arabic	src/data/namingData.js	arabic.surnames	8	ibn Khalid	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	9	al-Jabbar	Arab	SURE	FAITH	a name of God, borne by a person only after Abd
+arabic	src/data/namingData.js	arabic.surnames	10	al-Amin	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.surnames	11	al-Basri	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	12	al-Dimashqi	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	13	al-Farabi	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	14	al-Ghazali	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	15	al-Hakim	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.surnames	16	al-Isfahani	Arab	SURE	SHARED	of Isfahan, in Persia
+arabic	src/data/namingData.js	arabic.surnames	17	al-Jazari	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	18	al-Kindi	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	19	al-Masri	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	20	al-Misri	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	21	al-Mawsili	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	22	al-Nuri	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.surnames	23	al-Rashidi	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.surnames	24	al-Rumi	Arab	SURE	SHARED	
+arabic	src/data/namingData.js	arabic.surnames	25	al-Suri	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	26	al-Tabari	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	27	al-Tusi	Arab	SURE	SHARED	of Tus, in Persia
+arabic	src/data/namingData.js	arabic.surnames	28	al-Wahabi	Arab	LIKELY	ANOTHER AGE	the name of an eighteenth century movement
+arabic	src/data/namingData.js	arabic.surnames	29	al-Yamani	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	30	al-Zahir	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.surnames	31	ibn Ali	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	32	ibn Battuta	Arab	SURE		a famous traveller's own name
+arabic	src/data/namingData.js	arabic.surnames	33	ibn Jubayr	Arab	SURE		a famous traveller's own name
+arabic	src/data/namingData.js	arabic.surnames	34	ibn Khaldun	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	35	ibn Rushd	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	36	ibn Sina	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	37	ibn Tufayl	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	38	ibn Zuhr	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	39	al-Andalusi	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	40	al-Baghdadi	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	41	al-Bukhari	Arab	SURE	SHARED	of Bukhara
+arabic	src/data/namingData.js	arabic.surnames	42	al-Dawla	Arab	LIKELY	INVENTED	a title's second part, not a name
+arabic	src/data/namingData.js	arabic.surnames	43	al-Fasi	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	44	al-Halabi	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	45	al-Iraqi	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.surnames	46	al-Jabiri	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.surnames	47	al-Karimi	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.surnames	48	al-Libi	Arab	LIKELY	ANOTHER AGE	a modern country
+arabic	src/data/namingData.js	arabic.surnames	49	al-Maghribi	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	50	al-Najdi	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	51	al-Omani	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.surnames	52	al-Qurashi	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	53	al-Rifai	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	54	al-Sahli	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.surnames	55	al-Tamimi	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	56	al-Umayyad	Arab	LIKELY	INVENTED	a dynasty in an English form
+arabic	src/data/namingData.js	arabic.surnames	57	al-Waqqas	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.surnames	58	al-Yafi	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.surnames	59	al-Zubayri	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	60	ibn Abbas	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	61	ibn Arabi	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	62	ibn Hajar	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	63	ibn Hazm	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	64	ibn Musa	Arab	SURE		
+arabic	src/data/namingData.js	arabic.surnames	65	ibn Qutayba	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	66	ibn Taymiyya	Arab	SURE		a famous scholar's own name
+arabic	src/data/namingData.js	arabic.surnames	67	ibn Umar	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.mayor	0	Emir	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.guild	0	Shaykh	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.priest	0	Imam	Arab	SURE	FAITH	a faith's office
+arabic	src/data/namingData.js	arabic.titles.guard	0	Qaid	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.lord	0	Sultan	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.lady	0	Sultana	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.merchant	0	Tajir	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.sage	0	Hakim	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.wizard	0	Sahir	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.inquisitor	0	Muhtasib	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.master	0	Ustadh	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.captain	0	Naqib	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.archmage	0	Archsahir	Arab	UNPLACED	INVENTED	
+arabic	src/data/namingData.js	arabic.titles.templar	0	Faris	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.harbor_master	0	Shahbandar	Persian	SURE	SHARED	
+arabic	src/data/namingData.js	arabic.titles.overseer	0	Nazir	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.magistrate	0	Qadi	Arab	SURE	FAITH	a judge of the faith's law
+arabic	src/data/namingData.js	arabic.titles.clerk	0	Katib	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.healer	0	Tabib	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.banker	0	Sarraf	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.guild_master	0	Rais	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.tax_collector	0	Amildar	Persian	SURE	ANOTHER CULTURE'S (south_asian)	Indo-Persian
+arabic	src/data/namingData.js	arabic.titles.fence	0	Simsaar	Arab	LIKELY		
+arabic	src/data/namingData.js	arabic.titles.smuggler	0	Muharrib	Arab	LIKELY	ANOTHER AGE	a modern word
+arabic	src/data/namingData.js	arabic.titles.council	0	Wali	Arab	SURE		
+arabic	src/data/namingData.js	arabic.titles.alchemist	0	Kimiyagar	Persian	SURE		
+arabic	src/data/namingData.js	arabic.titles.sorcerer	0	Sahir	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.sovereign.village	male	Sheikh	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.sovereign.village	female	Sheikha	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.sovereign.town	male	Sheikh	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.sovereign.town	female	Sheikha	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.sovereign.city	male	Emir	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.sovereign.city	female	Emira	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.sovereign.metropolis	male	Sultan	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.sovereign.metropolis	female	Sultana	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.appointed.city	0	Wali	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.appointed.metropolis	0	Wali	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.headman.thorp	0	Mukhtar	Arab	LIKELY	ANOTHER AGE	an Ottoman office of a later age
+arabic	src/data/cultureOfficeTitles.js	arabic.headman.hamlet	0	Mukhtar	Arab	LIKELY	ANOTHER AGE	an Ottoman office of a later age
+arabic	src/data/cultureOfficeTitles.js	arabic.headman.village	0	Mukhtar	Arab	LIKELY	ANOTHER AGE	an Ottoman office of a later age
+arabic	src/data/cultureOfficeTitles.js	arabic.headman.town	0	Ra'is	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.headman.city	0	Ra'is	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.headman.metropolis	0	Ra'is	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.council.town	0	Ra'is	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.council.city	0	Ra'is	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.council.metropolis	0	Ra'is	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.elders.thorp	male	Sheikh	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.elders.thorp	female	Sheikha	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.elders.hamlet	male	Sheikh	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.elders.hamlet	female	Sheikha	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.elders.village	male	Sheikh	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.elders.village	female	Sheikha	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.elders.town	male	Sheikh	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.elders.town	female	Sheikha	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.elders.city	male	Sheikh	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.elders.city	female	Sheikha	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.elders.metropolis	male	Sheikh	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.elders.metropolis	female	Sheikha	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.merchant.town	0	Shahbandar	Persian	SURE	SHARED	
+arabic	src/data/cultureOfficeTitles.js	arabic.merchant.city	0	Shahbandar	Persian	SURE	SHARED	
+arabic	src/data/cultureOfficeTitles.js	arabic.merchant.metropolis	0	Shahbandar	Persian	SURE	SHARED	
+arabic	src/data/cultureOfficeTitles.js	arabic.military.village	0	Qaid	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.military.town	0	Qaid	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.military.city	0	Amir al-Juyush	Arab	SURE		
+arabic	src/data/cultureOfficeTitles.js	arabic.military.metropolis	0	Amir al-Juyush	Arab	SURE		
+arabic	src/data/faceHonorifics.js	arabic.the eldest	0	Sheikh	Arab	SURE		
+arabic	src/data/faceHonorifics.js	arabic.the village elder	0	Sheikh	Arab	SURE		
+arabic	src/data/faceHonorifics.js	arabic.the headman	0	Sheikh	Arab	SURE		
+arabic	src/data/faceHonorifics.js	arabic.the lord	0.male	Emir	Arab	SURE		
+arabic	src/data/faceHonorifics.js	arabic.the lord	0.female	Emira	Arab	SURE		
+arabic	src/data/faceHonorifics.js	arabic.the governor	0	Wali	Arab	SURE		
+arabic	src/data/faceHonorifics.js	arabic.the royal governor	0	Wali	Arab	SURE		
+arabic	src/data/faceHonorifics.js	arabic.the priest	0	Imam	Arab	SURE	FAITH	a faith's office
+arabic	src/data/faceHonorifics.js	arabic.the elder priest	0	Imam	Arab	SURE	FAITH	a faith's office
+arabic	src/data/faceHonorifics.js	arabic.the garrison commander	0	Qaid	Arab	SURE		
