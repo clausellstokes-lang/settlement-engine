@@ -198,7 +198,7 @@ const CHART_CENSUS = Object.freeze([
       + ' `surplusPct` alone. A town at deficitPct 0 with no granary and one food chain reads'
       + ' "Secure" over a bar near a third full. NOT CURABLE FROM DISPLAY: re-cutting the label'
       + ' off resilienceScore is a domain re-grade (owner-gated), and re-drawing the run off the'
-      + ' deficit contradicts the owner order of 2026-07-22 recorded at OverviewTab.jsx:436 —'
+      + ' deficit contradicts the owner order of 2026-07-22 recorded at OverviewTab.jsx:282 —'
       + ' "the bar tracks the derived 0-100 resilienceScore; the VALUE shown is the band label".'
       + ' Reported with the arithmetic; the door is the chair’s.',
   },
