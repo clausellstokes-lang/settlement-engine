@@ -656,6 +656,8 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
     // token, which is the lawful direction.
     delete clone.dmLayer;
     delete clone.decrees;
+    // 217 (19; SERVER-VEIL 29): no reader's record carries the powers' wants, the full share included (217 :: _gallery_dm_full_json alike)
+    if (isPlainRecord(clone.economicState)) delete clone.economicState.factionWants;
     // 217 (13; SERVER-VEIL 18, the chair's E-69 point 2 (f)): a power's earlier names are the veil's own bookkeeping, served
     // on no road, the full share included (217 :: _gallery_dm_full_json alike); no page prints them
     const ps = clone.powerStructure;
@@ -754,6 +756,7 @@ export function toPublicSafe(settlement, { full = false, memberOverrides = null 
   for (const key of PUBLIC_TOPLEVEL_KEYS) {
     if (!Object.prototype.hasOwnProperty.call(src, key)) continue;
     const sanitized = sanitizePublicValue(src[key], [key]);
+    if (key === 'economicState' && isPlainRecord(sanitized)) delete sanitized.factionWants; // 217 (19; SERVER-VEIL 29): no reader's record carries the powers' wants
     if (sanitized !== undefined) clean[key] = sanitized;
   }
   if (Array.isArray(clean.npcs)) {

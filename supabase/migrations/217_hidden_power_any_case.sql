@@ -173,6 +173,11 @@
 --       CARD IS NOT SERVED, WHATEVER ROAD THE MAKER TOOK TO HIDE IT. get_gallery_dossier (its served record and a share's
 --       frozen copy), _party_link_served, import_gallery_dossier and get_gallery_map (each member) read their record through
 --       it (signature, grant, rights and search path unchanged). Client twin: unseenCaptureIds.js :: veilFieldsOf.
+--   (19) (SERVER-VEIL 29, the chair's ruling of N-108 point 5 (a)) NO READER'S RECORD CARRIES THE POWERS' WANTS: on every
+--       road and in every form, Reveal DM on as off, the served record's `economicState` is served without its
+--       `factionWants`: (6)'s root keeps `economicState` without it, and public._gallery_dm_full_json(jsonb) serves it
+--       without it (its grant stands). The stored row and the maker's own read keep it. Client twin: publicSafe.js ::
+--       toPublicSafe, both modes. A town taken from a share lacks the field (a named limit).
 -- NOTHING ELSE: no table, column, policy, row or stored data, no grant but (8) and no revoke but those named; every reader of the sanitizer, of the log's
 --   projection and of the tile rows stands as it is and calls the bodies above.
 -- APPLYING THIS FILE IS THE OWNER'S HAND, at the deploy: `supabase db push` (after 205..216).
@@ -228,7 +233,7 @@
 --   then hidden; every road, held copies, Reveal DM and the production door; the record that carries no earlier name;
 --   the stored row; the writers; the twin).
 --   tests/security/servedVeilWhole.pglite.test.jsx (SERVER-VEIL 19 and 20: R1, R2 FROZEN, R3 NARRATED, R13, each on every
---   road and the production door beside its control).
+--   road and the production door beside its control; SERVER-VEIL 29, (19): the block 'THE POWERS' WANTS').
 -- ════════════════════════════════════════════════════════════════════════════
 
 -- ── (1), (2): the fold and the one text mask ──────────────────────────────────
@@ -1508,6 +1513,10 @@ begin
       end if;
 
       sanitized := public._gallery_sanitize_public_json(child, path || key);
+      -- (19; SERVER-VEIL 29) NO READER'S RECORD CARRIES THE POWERS' WANTS: the root keeps `economicState` without them
+      if is_toplevel and key = 'economicState' and jsonb_typeof(sanitized) = 'object' then
+        sanitized := sanitized - 'factionWants';
+      end if;
       -- 207: THE SAME LAW PER ENTRY (the chair's ruling). On a public house, a membership rides only
       -- where its OWN `veiled` is the JSON false; an entry stamped true or not stamped is dropped, and
       -- a `memberships` that is not an array is dropped whole (fail-closed). Order is kept.
@@ -2053,6 +2062,13 @@ as $$
              then jsonb_build_object('powerStructure', jsonb_set(j -> 'powerStructure', '{factions}', (
                     select jsonb_agg(case when jsonb_typeof(f.row) = 'object' then f.row - 'formerNames' else f.row end order by f.ord)
                       from jsonb_array_elements(j #> '{powerStructure,factions}') with ordinality as f(row, ord))))
+           else '{}'::jsonb
+         end
+      -- 217 (19; SERVER-VEIL 29): no reader's record carries the powers' wants, the road on which a maker reveals his own
+      -- page included; a record that carries none is served as before
+      || case
+           when jsonb_typeof(j -> 'economicState') = 'object' and (j -> 'economicState') ? 'factionWants'
+             then jsonb_build_object('economicState', (j -> 'economicState') - 'factionWants')
            else '{}'::jsonb
          end
   end;

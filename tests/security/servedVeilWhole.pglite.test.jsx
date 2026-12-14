@@ -25,7 +25,7 @@
  */
 import { describe, it, expect, beforeAll, vi } from 'vitest';
 import { chainDb } from './migrationChainPglite.js';
-import { servedRoads } from './servedRecordPglite.js';
+import { servedRoads, SERVED_OWNER } from './servedRecordPglite.js';
 import { stablePart } from '../../src/domain/worldPulse/stablePart.js';
 import { slugifyEntity } from '../../src/domain/dossier/entityLinks.js';
 import { CARD_KINDS, curateModelFor, galleryPayloadFor, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
@@ -93,11 +93,12 @@ beforeAll(async () => {
 }, PGLITE_BOOT_TIMEOUT_MS);
 
 /** The town written with the maker's overrides, read on both roads as anon, and the maker's row. */
-async function serve(rec, overrides, { narrated, raw } = {}) {
+async function serve(rec, overrides, { narrated, raw, dm } = {}) {
   const r = await served.roads(rec, [], narrated === undefined ? {} : { narrated });
   const slug = r.gallery.public_slug;
   // D5: a record stored as JSON text
   if (raw !== undefined) await served.q('update public.settlements set data = $2::jsonb where public_slug = $1', [slug, raw]);
+  if (dm) await served.q('update public.settlements set gallery_share_dm = true where public_slug = $1', [slug]); // the maker's Reveal DM switch
   await served.q('update public.settlements set gallery_importable = true, gallery_member_overrides = $2::jsonb where public_slug = $1', [slug, JSON.stringify(overrides)]);
   const gallery = await served.anon(async () => (await served.q('select * from public.get_gallery_dossier($1)', [slug]))[0]);
   const link = await served.anon(async () => (await served.q('select public.get_unlisted_dossier($1) as d', [`${slug}-link`]))[0].d);
@@ -1373,5 +1374,91 @@ describe('S5: a record\'s name is masked exactly where its id is', () => {
     const off = names.map((t, i) => [t, chain[i], door(t)]).filter(([, a, b]) => a !== b);
     expect(off, 'the chain against the door').toEqual([]);
     expect(names.length).toBeGreaterThan(180);
+  }, 600_000);
+});
+
+// ── THE POWERS' WANTS (SERVER-VEIL 29): NO READER'S RECORD CARRIES THE POWERS' WANTS ──────────────────────────────────────
+/** A made town whose economy carries the powers' wants; a power hidden or none. */
+const WANTS = ['grain', 'iron', 'salt'];
+const WTOWN = (hidden, wants = true) => ({ ...TOWN(hidden), economicState: { prosperity: 'Moderate', ...(wants ? { factionWants: [...WANTS] } : {}) } });
+/** Every path at which a value carries the field, at any depth. */
+const wantsAt = (v, p = '', out = []) => {
+  if (Array.isArray(v)) v.forEach((x, i) => wantsAt(x, `${p}[${i}]`, out));
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) { if (k === 'factionWants') out.push(`${p}.${k}`); wantsAt(x, `${p}.${k}`, out); }
+  return out;
+};
+/** A frozen copy as the maker's own writer takes it, and one held from a writer that kept the field. */
+const WFROZEN = (rec, dm) => writeShareVeil({}, [], { mode: 'snapshot', at: AT, snapshot: galleryPayloadFor(rec, { shareDm: dm }) });
+const WHELD = (rec, dm) => { const snapshot = galleryPayloadFor(rec, { shareDm: dm }); snapshot.economicState = clone(rec.economicState); return writeShareVeil({}, [], { mode: 'snapshot', at: AT, snapshot }); };
+/** Every form a record is served in: [label, record, overrides, options]; the held copy is read where the chain reads it. */
+const WFORMS = (dm, wants = true) => [
+  ['no power hidden', WTOWN(false, wants), {}],
+  ['a power hidden', WTOWN(true, wants), {}],
+  ['a marked share', WTOWN(true, wants), writeShareVeil({}, [])],
+  ['a share\'s frozen copy', WTOWN(true, wants), WFROZEN(WTOWN(true, wants), dm)],
+  ['a narrated copy', WTOWN(true, wants), {}, { narrated: WTOWN(false, wants) }],
+  ['a person revealed', WTOWN(true, wants), writeShareVeil({ npc_1: { revealDm: true } }, [])],
+  ...(dm ? [] : [['a frozen copy held with the field', WTOWN(true, wants), WHELD(WTOWN(true, wants), false)]]),
+];
+/** Every road and both pages, the frozen copy as served. */
+const wRoads = (s) => [...allRoads(s), ['the frozen copy served', s.gallery.gallery_member_overrides?.$veil?.snapshot ?? null],
+  ['the link\'s overrides', s.link.gallery_member_overrides], ['the gallery page', s.pages[0]], ['the link page', s.pages[1]]];
+
+describe('THE POWERS\' WANTS: no reader\'s record carries the powers\' wants', () => {
+  it('the class: every road and both pages, in every form, Reveal DM off and on: no served record carries the field', async () => {
+    const found = [];
+    for (const dm of [false, true]) {
+      for (const [label, rec, ov, opts] of WFORMS(dm)) {
+        const s = await serve(rec, ov, { ...opts, dm });
+        expect(s.imported, `${label}: the import serves the row`).toBeTruthy();
+        for (const [road, v] of wRoads(s)) for (const at of wantsAt(v)) found.push(`Reveal DM ${dm}: ${label}: ${road}: ${at}`);
+      }
+    }
+    expect(found, 'by form and road').toEqual([]);
+  }, 600_000);
+
+  it('what is served is what a town without the field is served, on every road, in every form, Reveal DM off and on', async () => {
+    const differ = [];
+    let compared = 0;
+    for (const dm of [false, true]) {
+      const without = WFORMS(dm, false);
+      for (const [i, [label, rec, ov, opts]] of WFORMS(dm).entries()) {
+        if (label === 'a frozen copy held with the field') continue; // its control is the copy frozen by the maker's writer
+        const [a, b] = [await serve(rec, ov, { ...opts, dm }), await serve(without[i][1], without[i][2], { ...without[i][3], dm })];
+        const ra = wRoads(a).slice(0, 6); const rb = wRoads(b).slice(0, 6);
+        for (const [j, [road, v]] of ra.entries()) { compared += 1; if (JSON.stringify(v) !== JSON.stringify(rb[j][1])) differ.push(`Reveal DM ${dm}: ${label}: ${road}`); }
+      }
+    }
+    expect(differ, 'by form and road').toEqual([]);
+    expect(compared).toBe(72);
+  }, 600_000);
+
+  it('the control: the maker\'s own read of their own record keeps the field, and the stored row is untouched', async () => {
+    const rec = WTOWN(true);
+    const s = await serve(rec, WFROZEN(rec, false));
+    // the maker's read under the row's own policy, with the hosted project's table grant (rolled back: the chain is shared)
+    await chain.exec('begin'); await chain.exec('grant select on public.settlements to authenticated');
+    await chain.exec('set role authenticated'); await chain.exec(`set test.uid = '${SERVED_OWNER}'`);
+    let own;
+    try { own = (await served.q('select data from public.settlements where public_slug = $1', [s.slug]))[0]?.data; } finally { await chain.exec('reset role'); await chain.exec("set test.uid = ''"); await chain.exec('rollback'); }
+    expect(own?.economicState?.factionWants, 'the maker\'s own read').toEqual(WANTS);
+    expect(rec.economicState.factionWants, 'the record given').toEqual(WANTS);
+  }, 600_000);
+
+  it('the twin: the client\'s projection carries no field in either mode, a person revealed or none, and answers as the chain', async () => {
+    const sql = async (text, args) => (await served.q(text, args))[0].r;
+    const found = [];
+    for (const rec of [WTOWN(false), WTOWN(true)]) {
+      for (const full of [false, true]) {
+        for (const mo of [null, { npc_1: { revealDm: true } }]) {
+          const twin = toPublicSafe(clone(rec), { full, memberOverrides: mo });
+          for (const at of wantsAt(twin)) found.push(`full ${full}: ${JSON.stringify(mo)}: ${at}`);
+          const chainOf = await sql(full ? 'select public._gallery_dm_full_json($1::jsonb) as r' : 'select public._gallery_sanitize_public_json($1::jsonb) as r', [JSON.stringify(rec)]);
+          expect(twin.economicState, `full ${full}: the twin against the chain`).toEqual(chainOf.economicState);
+        }
+        for (const at of wantsAt(galleryPayloadFor(clone(rec), { shareDm: full }))) found.push(`the writer of a frozen copy, Reveal DM ${full}: ${at}`);
+      }
+    }
+    expect(found, 'by mode').toEqual([]);
   }, 600_000);
 });

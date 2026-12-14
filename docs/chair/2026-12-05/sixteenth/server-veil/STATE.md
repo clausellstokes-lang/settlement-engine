@@ -3238,3 +3238,68 @@ RESUME PLAN, for the lane's next builder, who has none of this seat's messages:
 3. The gate files: the 166 files that read the twin, the migration, the grants' register or the chain's harness (3,102 of 3,107 at
    the cure, the known reds named above); the known reds as THE BASE names them.
 4. The migration stays off the owner's checklist until the reader has read S5's cure; it is applied by the owner's hands alone.
+
+# SERVER-VEIL 29 (seat of the nineteenth chair; branch lane/server-veil-2026-12-06; HEAD at seating afcce95e8452856f178d0a61146933e60c55168d, CONFIRMED by `git rev-parse HEAD`, equal to the branch's remote tip read by name, no fast-forward needed; opened 2026-12-14, its first measure at 02:20 UTC)
+
+The sections above stand as written. Seated by pointer and by guarantee. This seat's rows, in the chair's order: THE POWERS'
+WANTS, THE SERVED SIDE (N-108 point 5 (a)); then the word of the one reading; then THE PROOFS WHOLE. Every particular goes to
+the chair by message only (COMMON point 7). CONFIRMED = executed here, on LOCAL PGlite chains in this container.
+
+## THE BASE (written 2026-12-14 03:22 UTC)
+SERVER-VEIL 28's figures taken as this seat's (N-96 (d)): the tip is the one its STATE names. Known reds carried by name, each
+red at afcce95e8 in a worktree of the parent tip as here: `pdfCureIncomeMixServed` (2 of 5); `architectureFreshness` (2, the
+migration count and head); `docCounts` (1, the migration count); `netCurrentExtractorAnchor` (1); `ruinFilterRoster` (1);
+`writerReach` (1).
+
+## THE POWERS' WANTS, THE SERVED SIDE: CURED BEFORE RELEASE (its own commit; written 2026-12-14 03:22 UTC; CONFIRMED)
+THE GUARANTEE (N-105; N-108 point 5 (a)): NO READER'S RECORD CARRIES THE POWERS' WANTS: on every served road and in every form a
+record is served in, Reveal DM on as off, chain and twin alike. The maker's own read of their own record keeps the field.
+THE MEASURE, sent to the chair by message before the cure was built (by 02:29 UTC, the next gate's own stamp), asking nothing: of the two cuts the chair named, (i) one cut of the one
+field where the root keeps `economicState` was TAKEN. (ii) a token of the nested pattern cuts no other key of the lane's 240
+records and the reader's 570 (0 hits over 4.5 million keys), but its twin token is pinned against the save's world-snapshot
+checker, so it would move what the maker's own screen does, and it does not reach the Reveal DM projection.
+BUILT, chain (217 (19), header and two bodies): `_gallery_sanitize_public_json`'s root keeps `economicState` without
+`factionWants` (three lines and their comment); `_gallery_dm_full_json` serves `economicState` without it where the record
+carries it (one `||` arm, the shape of its (13) arm). Twin: `publicSafe.js :: toPublicSafe`, one line in each mode, at the same
+place as the chain's. No grant, signature, rights or search path moves. No sentence a person reads moves.
+(d): no served page and no import reads the field on this lane, and no code here writes it; in the joined tree its one reader
+takes a town without the field as handing on none. The import's copy does not break.
+THE ARMS (`tests/security/servedVeilWhole.pglite.test.jsx`, the block 'THE POWERS' WANTS: no reader's record carries the
+powers' wants', new; the file's `serve` takes one option more, the maker's Reveal DM switch), run by name:
+- 'the class: ...': every road and both pages, seven forms, Reveal DM off and on. RED FIRST at afcce95e8: 81 by form and road;
+  green here.
+- 'what is served is what a town without the field is served, ...': 72 comparisons. Red at afcce95e8 (50); green here.
+- 'the control: ...': the maker's own read under the row's policy keeps the field (green at both).
+- 'the twin: ...': both modes, a person revealed or none, and the writer of a frozen copy; the twin's `economicState` equal to
+  the chain's in every mode. Red at afcce95e8 (12); green here.
+PLANTS, each run on the four arms by name, red, the file restored: W SERVER (the root's cut out: 3 red); W DM (the full
+projection's cut out: 3 red); W CLIENT (the twin's two lines out: 3 red). Restored: 217 sha256
+74d267b1dd064ebe8c1d62810e386590ad131e4d7e7990542443370b15b5d1ae, `publicSafe.js`
+21fb07ade4bba3d2e1bd66994d41694aa5da1a7b8765ac12286eb1ee9d813e61, each equal before and after.
+DIFFERS FROM THE PARENT TIP BY THAT FIELD ALONE, by count (a worktree at afcce95e8 and here, the lane's 240 and the reader's 570,
+each through the sanitizer, the full projection and the twin's two modes): as stored, 3,240 of 3,240 byte-equal; with the field
+planted, 3,240 of 3,240 equal to the parent's answer less the field (the parent carried it in all 3,240, the cure in none).
+SIGNED BY THE SEAT (N-96):
+| file | old | new | cause |
+| --- | --- | --- | --- |
+| `tests/security/closeHead214.pglite.test.js` (PRESENCE: the sanitizer's lines 217 adds to 214's) | the list as it stood | three lines added by name (the (19) comment, its `if`, its `sanitized := sanitized - 'factionWants';`) | this seat's own lines |
+GATES at the cure: every test file that reads the twin, the migration, the grants' register, the chain's harness or a migration
+by path, 215 files: 3,768 of 3,778 green before the pin above; the 9 red these and no other: `closeHead214` 1 (its pin, then
+green, 12 of 12); the base reds of THE BASE (8). The cost row `servedReadCost.pglite.test.js` run by name: 6 of 6; its cases
+unedited, THE PIN IS NOT MOVED. `typecheck:domain:strict` exit 0 (1113, the ceiling); eslint on the changed source and arm exit 0.
+FOR THE OWNER'S TABLE (the proofs take it whole): the bodies of `_gallery_sanitize_public_json` and `_gallery_dm_full_json`
+change; nothing is new and nothing leaves.
+NAMED, NOT BUILT: a town taken from a share lacks the field (already on the record). One line more was sent to the chair by
+message only.
+
+## RESUME PLAN (written 2026-12-14 03:22 UTC)
+1. Row (1) is pushed in this commit; the chair reads it, and its word and the word of the one reading reach this seat by message.
+2. Row (2), the word of the one reading (N-109 point 1, read on the record at 03:22 UTC): S5 DOES NOT STAND: 2 FINDS. Find 1 is
+   of the named limit, NOT BUILT. Find 2 is OPEN, to be cured by this seat before release (the smallest cut, red first, chain and
+   twin together), its particulars and the chair's ruling by message alone (02:32 UTC), not yet in this seat's hands at this
+   push. A successor without them finds the case from S5's guarantee by execution, sends it by message, and waits for the word.
+3. Row (3), THE PROOFS WHOLE, last and once, at the lane's last tip: the hash run from 213be6d7a (the tip SERVER-VEIL 28 was
+   seated on) to the tip, both chains, the lane's 240 and the reader's 570 (`measure/gen-records.mjs`), by `measure/jobs.sh` and
+   `measure/compare.py` as SERVER-VEIL 27's section THE PROOFS words them; what differs must be exactly S5 (eb6beb168) and (19)
+   (this commit), by cause and count. Then the owner's table by `measure/catalog.mjs <out> hosted|nodefaults` in both trees:
+   S5's rows as SERVER-VEIL 28's section names them, and (19)'s two bodies. Then the cost row and its pin.
