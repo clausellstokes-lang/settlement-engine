@@ -19,10 +19,13 @@
  */
 export const HOUSE_ROLE_WORDS_BY_CULTURE = Object.freeze({
   east_asian: Object.freeze({
+    'the alewife': 'the wine seller', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 3)
     'the caravanserai keeper': 'the hostel keeper',
+    'the coaching-inn keeper': 'the relay-inn keeper', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 3)
     'the exchange master': 'the trade superintendent',
     'the first councillor': 'the senior elder',
     'the governor': 'the prefect',
+    'the lanista': 'the school\'s master', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 3)
     'the lord\'s appointee': 'the county magistrate',
     'the mayor': 'the chief ward head',
     'the rookery boss': 'the loft boss',

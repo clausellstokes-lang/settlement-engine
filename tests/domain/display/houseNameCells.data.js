@@ -390,16 +390,12 @@ const LEAF_PINS = "the leaf's test, churchLinesElsewhere.test.js (not this lane'
 const WALKER_TEMPLE = "presumedThings.walker, ARM 1: its cell or its lines' twins name the thing temple, which its house's stored name does not answer for the books (NAMES ROWS BUILD 6)";
 const WALKER_DRUID = "presumedThings.walker, ARM 1: its measure's in-place word for the resident priest, \"the druid\", names the thing druid, which its house's stored name does not answer for the books (NAMES ROWS B 2)";
 const LINES = 'its lines: a line carries the word the new name leaves, and no ruled phrase makes it true (START-NAMES-BUILD-2 step 5 (b); twins proposed to the chair)';
-const WALKER_MUSICIAN = 'presumedThings.walker, ARM 1: the signed twin "Its musicians travel everywhere and hear everything." names the thing musician, which its house\'s stored name does not answer for the books: a STOP for that line, sent to the chair (NAMES ROWS B 3)';
-const LIFTING = 'T-3 point 3 (c): no line speaks of lifting or moving the dead; four lines of the house still do with the signed twins ("the dead are lifted", "who is lifted", "Lifting and ossuary", "Ground bought against lifting"): a STOP for those lines, sent to the chair (NAMES ROWS B 3)';
 
 /** A NEW or RULED cell that waits, by culture and stored name, with its reason. It prints as today.
  * @type {Readonly<Record<string, Readonly<Record<string, string>>>>} */
 export const WAITING = Object.freeze({
   east_asian: Object.freeze({
-    'Burial grounds and charnel house': LIFTING,
     'Black market bazaar': WALKER_AFTER,
-    'Bardic college': WALKER_MUSICIAN,
   }),
   south_asian: Object.freeze({
     'Alehouse': LINES,
@@ -547,6 +543,8 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Cemetery network': /^Burial\b/, // the cremation rungs, N-125 point 2
   }),
   east_asian: Object.freeze({
+    'Burial grounds and charnel house': /\b(charnel|ossuary|bones?|lift\w*)\b/i, // the five's twins, T-3 point 3 (NAMES ROWS B 3)
+    'Bardic college': /\b(bard\w*|amphitheat\w*)\b/i,
     'Alehouse': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i, // the five's twins, T-3 point 3 (NAMES ROWS B 3)
     'Ale house': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i,
     'Market square': /\bsquares?\b/i,
@@ -854,10 +852,13 @@ export const ROLE_WORDS_SHOWN = Object.freeze({
     'the workhouse master': 'the labour-house master',
   }),
   east_asian: Object.freeze({
+    'the alewife': 'the wine seller', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 3)
     'the caravanserai keeper': 'the hostel keeper',
+    'the coaching-inn keeper': 'the relay-inn keeper', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 3)
     'the exchange master': 'the trade superintendent',
     'the first councillor': 'the senior elder',
     'the governor': 'the prefect',
+    'the lanista': 'the school\'s master', // T-3 point 3 and T-8, the five's twins (NAMES ROWS B 3)
     'the lord\'s appointee': 'the county magistrate',
     'the mayor': 'the chief ward head',
     'the rookery boss': 'the loft boss',

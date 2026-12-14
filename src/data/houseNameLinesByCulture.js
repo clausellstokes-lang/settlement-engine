@@ -173,6 +173,27 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     // Colosseum/arena; Arena
     twin(/\bgladiatorial combat\b/g, 'armed bouts'),
     twin(/\bGladiatorial combat\b/g, 'Armed bouts'),
+    // Burial grounds and charnel house
+    twin(/, so the dead are lifted once their term is up and their bones stacked in the charnel house to make room for the next\./g, ' and take none now but the families who hold ground there.'),
+    twin(/, so the dead are lifted when their term is up and their bones stacked to make room\./g, ' and take none now but the families who hold ground there.'),
+    twin(/\bwho is lifted and who is left where they lie is settled\b/g, 'who lies in the old ground and who in the new is settled'),
+    twin(/\bWho is lifted and who is left where they lie is settled\b/g, 'Who lies in the old ground and who in the new is settled'),
+    twin(/\band the charnel house holds what the old plots gave up\./g, 'and new ground is opened as the old plots fill.'),
+    twin(/\bAnd the charnel house holds what the old plots gave up\./g, 'And new ground is opened as the old plots fill.'),
+    twin(/\bdecides who is lifted and who is left\./g, 'decides who lies in the old ground and who in the new.'),
+    twin(/\bDecides who is lifted and who is left\./g, 'Decides who lies in the old ground and who in the new.'),
+    twin(/^Lifting and ossuary$/g, 'Tending of filled ground'),
+    twin(/\bBones lifted from filled ground once the term is up and stacked in the charnel house\./g, 'Filled ground is tended after it closes: the rows kept clear, the markers set upright.'),
+    twin(/\bGround bought against lifting, held for as long as the endowment holds\./g, 'Ground held in a family\'s name, for as long as the endowment holds.'),
+    // Bardic college
+    twin(/\bamphitheatre, dormitories, and all\b/g, 'a hall for playing, dormitories, and all'),
+    twin(/\bAmphitheatre, dormitories, and all\b/g, 'A hall for playing, dormitories, and all'),
+    twin(/\bamphitheater, dormitories\./g, 'playing hall, dormitories.'),
+    twin(/\bAmphitheater, dormitories\./g, 'Playing hall, dormitories.'),
+    twin(/\bwith an amphitheatre and dormitories\b/g, 'with a hall for playing and dormitories'),
+    twin(/\bWith an amphitheatre and dormitories\b/g, 'With a hall for playing and dormitories'),
+    twin(/\bbards travel everywhere and hear everything\./g, 'its members travel everywhere and hear everything.'),
+    twin(/\bBards travel everywhere and hear everything\./g, 'Its members travel everywhere and hear everything.'),
   ]),
   south_asian: Object.freeze([
     // International trade center

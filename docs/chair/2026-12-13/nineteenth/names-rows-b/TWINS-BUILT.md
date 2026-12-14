@@ -2,16 +2,18 @@
 
 Every line that moves, old beside new, as a town of the culture prints it: each built row's name, then each of its lines
 that the signed twins change. Every word is the chair's signing of `names-rows-build/TWINS-PROPOSAL.md` with its five
-changes (T-3 point 3 (a) to (e)); none is the seat's own. Each is the owner's to strike. A row that still waits is not
+changes (T-3 point 3 (a) to (e)) and its rulings of this seat's stops (T-8); none is the seat's own. Each is the owner's to strike. A row that still waits is not
 here: its reason is in `WAITING` (`tests/domain/display/houseNameCells.data.js`) and in this lane's STATE.
 
 ## THE EAST-ASIAN-INSPIRED
 
 - **Alehouse**: "Alehouse" to "Wine house"
+  - its face: "the alewife" to "the wine seller"
   - "Home-brewed ale sold from someone's back room. The hamlet's main gathering place. News, disputes, and arrangements all happen here." to "Home-made wine sold from someone's back room. The hamlet's main gathering place. News, disputes, and arrangements all happen here."
   - "Ale brewed at home and sold out of a back room. It doubles as the hamlet's common room. Every rumour, quarrel, and bargain passes through it." to "Wine made at home and sold out of a back room. It doubles as the hamlet's common room. Every rumour, quarrel, and bargain passes through it."
   - "Somebody's back room, a barrel of home brew, and a bench. It is where the hamlet hears its news, airs its grievances, and strikes its deals." to "Somebody's back room, a jar of wine, and a bench. It is where the hamlet hears its news, airs its grievances, and strikes its deals."
 - **Ale house**: "Ale house" to "Wine house"
+  - its face: "the alewife" to "the wine seller"
   - "Home-based. Ale brewed in the house and sold from it." to "Home-based. Wine made in the house and sold from it."
   - "Run from the home. Ale is brewed and sold under the same roof." to "Run from the home. Wine is made and sold under the same roof."
   - "A household trade. The ale is brewed at home and sold there." to "A household trade. The wine is made at home and sold there."
@@ -27,12 +29,26 @@ here: its reason is in `WAITING` (`tests/domain/display/houseNameCells.data.js`)
   - "Each district has its own market square serving local needs." to "Each district has its own ward serving local needs."
   - "Different squares specialize: livestock here, cloth there, luxury goods elsewhere." to "Different wards specialize: livestock here, cloth there, luxury goods elsewhere."
 - **Coaching inn**: "Coaching inn" to "Relay inn"
+  - its face: "the coaching-inn keeper" to "the relay-inn keeper"
   - "Purpose-built for road travellers: stabling for relay horses, scheduled coach departures, meals served at fixed hours, and a passenger waiting room. Horses changed here, not just rested." to "Purpose-built for road travellers: stabling for relay horses, scheduled cart departures, meals served at fixed hours, and a passenger waiting room. Horses changed here, not just rested."
   - "Built for the road: relay stabling, coaches on a schedule, meals at set hours, and a room for waiting passengers. Horses are changed here, not merely rested." to "Built for the road: relay stabling, carts on a schedule, meals at set hours, and a room for waiting passengers. Horses are changed here, not merely rested."
   - "A house made for travellers by coach: fresh horses stabled, departures timed, fixed mealtimes, and a passengers' waiting room. The teams are swapped out, not just given a rest." to "A house made for travellers on the relay road: fresh horses stabled, departures timed, fixed mealtimes, and a passengers' waiting room. The teams are swapped out, not just given a rest."
   - "Fresh relay horses for coaches and dispatch riders. Reduces travel time significantly." to "Fresh relay horses for carts and dispatch riders. Reduces travel time significantly."
   - "Accept and forward parcels and letters along the coaching route." to "Accept and forward parcels and letters along the relay route."
+- **Burial grounds and charnel house**: "Burial grounds and charnel house" to "Great burial grounds"
+  - "The old grounds inside the walls filled generations ago, so the dead are lifted once their term is up and their bones stacked in the charnel house to make room for the next. New ground has been bought outside the gates, and the carts that go out at dusk are a fixed part of the city's evening. Who is lifted and who is left where they lie is settled by what a family endowed." to "The old grounds inside the walls filled generations ago and take none now but the families who hold ground there. New ground has been bought outside the gates, and the carts that go out at dusk are a fixed part of the city's evening. Who lies in the old ground and who in the new is settled by what a family endowed."
+  - "The grounds inside the walls filled generations back, so the dead are lifted when their term is up and their bones stacked to make room. New ground lies outside the gates." to "The grounds inside the walls filled generations back and take none now but the families who hold ground there. New ground lies outside the gates."
+  - "Carts go out at dusk to ground bought beyond the walls, and the charnel house holds what the old plots gave up. What a family endowed decides who is lifted and who is left." to "Carts go out at dusk to ground bought beyond the walls, and new ground is opened as the old plots fill. What a family endowed decides who lies in the old ground and who in the new."
+  - "Lifting and ossuary" to "Tending of filled ground"
+  - "Bones lifted from filled ground once the term is up and stacked in the charnel house." to "Filled ground is tended after it closes: the rows kept clear, the markers set upright."
+  - "Ground bought against lifting, held for as long as the endowment holds." to "Ground held in a family's name, for as long as the endowment holds."
+- **Bardic college**: "Bardic college" to "College of music"
+  - "Formal musical education. Amphitheater, dormitories." to "Formal musical education. Playing hall, dormitories."
+  - "Music taught in the formal way, with an amphitheatre and dormitories." to "Music taught in the formal way, with a hall for playing and dormitories."
+  - "A formal schooling in music: amphitheatre, dormitories, and all." to "A formal schooling in music: a hall for playing, dormitories, and all."
+  - "Bards travel everywhere and hear everything. Useful for intelligence." to "Its members travel everywhere and hear everything. Useful for intelligence."
 - **Gladiatorial school**: "Gladiatorial school" to "Martial school"
+  - its face: "the lanista" to "the school's master"
   - "Trains fighters for public spectacle. Recruits from prisoners, debtors, and volunteers. Feeds the arena circuit." to "Trains fighters for public spectacle. Recruits from prisoners, debtors, and volunteers. Feeds the circuit of public bouts."
   - "Trains fighters for the crowd's amusement, drawn from prisoners, debtors, and volunteers. It supplies the arena circuit." to "Trains fighters for the crowd's amusement, drawn from prisoners, debtors, and volunteers. It supplies the circuit of public bouts."
   - "Gladiator training" to "Fighter training"
