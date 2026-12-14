@@ -103,6 +103,7 @@ import Button from './primitives/Button.jsx';
 import DialogClose from './primitives/DialogClose.jsx';
 import { useDialogDismiss } from './primitives/useDialogFocusTrap.js';
 import { buildNextSteps } from './generate/nextSteps.js';
+import { exportsOpenFor, selectExportStaff } from './primitives/exportLaunchGate.js';
 import { activeSaveCount } from '../lib/saveAccess.js';
 import { isGuidanceDismissed, markGuidanceDismissed, guidanceDismissalKey } from '../lib/guidance.js';
 import {
@@ -139,6 +140,12 @@ export default function PostGenCoach() {
   const savedSettlements = useStore(s => s.savedSettlements);
   // The full library is the product's own count against maxSaves() (src/lib/saveAccess.js; the ruling of 01:13 UTC).
   const maxSaves = useStore(s => s.maxSaves);
+  // The export step names an action only where this reader can export the draft now: the launch gate and the draft's
+  // own export gate, the two ExportDraftButton asks (N-136 point 2 (a)).
+  const exportStaff = useStore(selectExportStaff);
+  const canExportFreely = useStore(s => (typeof s.isElevated === 'function' && s.isElevated())
+    || (typeof s.canExport === 'function' && s.canExport()));
+  const canExportNow = exportsOpenFor({ staff: exportStaff }) && canExportFreely;
   // ⭐ THE FORGE'S OWN COMPLETION SIGNAL (see THE COACH WAITS FOR THE FORGE above). The
   // generate action arms this the moment the engine returns; PipelineReveal is its only
   // consumer and clears it through dismissPipelineReveal() when playback reaches the
@@ -226,7 +233,7 @@ export default function PostGenCoach() {
         && savedSettlements.some(e => e?.name === settlement.name && e?.tier === settlement.tier));
   const max = typeof maxSaves === 'function' ? maxSaves() : Infinity;
   const libraryFull = Number.isFinite(max) && activeSaveCount(savedSettlements) >= max;
-  const guide = buildNextSteps({ settlement, canSave, signedIn, libraryFull, saved });
+  const guide = buildNextSteps({ settlement, canSave, signedIn, libraryFull, saved, canExportNow });
   const panels = guide.steps.map((s2, i) => ({ label: s2.label, hint: s2.hint, primary: i === 0 }));
   const total = panels.length;
   const safeStep = Math.min(step, total - 1);

@@ -123,7 +123,11 @@ the chair by message, PROPOSED, NOT BUILT: "Theocracy" (the church governed 10 o
 governed 13 of 30, none below the town), "Safe Province Capital" (15 of 30 forges below the town).
 
 (d) THE CREATE PAGE'S SUMMARY WORD: the presets' file has one importer, `CharacterPresetCard.jsx`: the name is the
-chip's label, the line its title. No other surface prints a preset's name or line (searched by the file's readers).
+chip's label, the line its title. The summary the reader quotes ("Religion-led") is the close-out's focal line
+(`src/components/generate/WizardCloseout.jsx` line 201, `summary.emphasis.join(' · ')` + "-led"), made from the
+priorities set at or above the emphasis threshold, not from the preset. READ AGAINST THE MEASURE: religion leads the
+settings in all 30 forges of the Theocracy (it names what was set); it does not name who governs. STANDS, SIGNED BY
+THE SEAT (N-96 (b)), named to the chair, who may rule it rewritten (say "Religion first").
 
 THE GUARD: `tests/components/characterPresetLines.test.js` (new): (1) no preset line names a government, a ruler or
 a seat; (2) each rewritten line's claim holds against the preset's own values (the named priority leads strictly,
@@ -137,6 +141,57 @@ readers' baseline already held an older sha of the presets' file at the base (a 
 FILES: `src/components/generate/characterPresets.js` (nine lines and its header note), `tests/components/
 characterPresetLines.test.js` (new), `tests/lint/presumedThings.widened.register.json` (one row out), this STATE.
 
+## UNIT 4, THE COACH NAMES NO STEP ITS READER CANNOT TAKE (the reader's row 16, FALSE; N-136 point 2 (a)) (11:15 to 11:20 UTC)
+
+THE GUARANTEE: every step the card of next steps names has an action its reader can take now.
+
+THE CAUSE: `buildNextSteps` named "Export PDF" to every reader. Until launch an export works only for a staff account
+(`exportLaunchGate.js` `exportsOpenFor`), and a draft exports in place only for the export tiers (`canExport()` or
+`isElevated()`, the gate `ExportDraftButton.jsx` asks); a visitor's one road, "Buy this dossier", is shut until
+launch.
+
+THE CURE: `src/components/generate/nextSteps.js` takes `canExportNow` (fails closed: a caller that says nothing names
+no export) and names the export step only where it is true. `src/components/PostGenCoach.jsx` asks the two gates the
+draft's own export button asks and passes the answer. OLD BESIDE NEW, the coach's steps (the owner's to veto): a
+visitor or a signed-in reader whose export is shut, before: Save, Export PDF, Refine the details; after: Save, Refine
+the details. A staff reader (and, after launch, an export tier): unchanged. No sentence changes.
+
+THE PROOF, RED FIRST: `tests/components/wizardNextSteps.test.js` one case (the export step only where the reader can
+export now; a caller that says nothing names none) and `tests/components/postGenCoach.test.jsx` one case (a visitor's
+walk through every step never reads "Export PDF"). ON THE BASE (both source files at the base's bytes): 4 red (the two
+new cases and the two re-aimed pins below). WITH THE CURE: green. THE PLANT, the coach ignoring the gates
+(`canExportNow = true`): 2 red (the coach's walk and the re-aimed panel pin). Restored; sha256 of both files equal.
+The edge guard by name: GREEN, 3 of 3, NO EDGE ADDED (the coach's new import is `./primitives/exportLaunchGate.js`,
+which imports `lib/launchGate.js` alone). The tests that read the coach or the steps, by name (14 files with the
+three above): all green.
+
+NOT BUILT, FOR THE CHAIR: "Refine the details". Measured in the browser (dev server, no account and the free double):
+at the dossier's seven top tabs no control a visitor with no account can press reads reroll, regenerate, refine or
+edit; the one Reroll in the code (`NPCsTab.jsx`) is passed only where `npcAuthoringAllowed`. So the refine step may
+name no action for that reader. The sub-tabs were not walked. Brought to the chair; not built.
+
+FILES: `src/components/generate/nextSteps.js`, `src/components/PostGenCoach.jsx`, `tests/components/
+wizardNextSteps.test.js`, `tests/components/postGenCoach.test.jsx`, `tests/components/doorsWorksRows.test.jsx`, this
+STATE.
+
+## POINT 5: THE READER'S ROWS NO BUILDER HOLDS (the table at `ac6ee44f4f`, read 11:14 UTC)
+
+FALSE or BROKEN rows of the reader's table that no builder named in N-133, N-134 or N-135 holds, each with the file
+this seat would change. NONE IS BUILT BEFORE THE CHAIR'S WORD.
+
+| row | kind | what | the file |
+|---|---|---|---|
+| 16 | FALSE | the coach's step "Export PDF" for a visitor with no account, whose only PDF road is shut | `src/components/generate/nextSteps.js` (line 68) |
+| 17 | BROKEN | the coach's card lies over the dossier (and over the open drawer) until closed | `src/components/PostGenCoach.jsx` |
+| 25 | FALSE | "My Custom Content" says "Available at launch"; its page and Pricing say "Under development" | `src/components/compendium/CustomContentGate.jsx`, `CompendiumDashboard.jsx` |
+| 26 | FALSE | a gone settlement link says "Shared maps and campaigns are under development" | `src/hooks/useGalleryPageState.js` (226 to 231): a share's words, so a kept stop for this seat |
+| 27 | BROKEN | "AI-prose research. This switch is off and controls nothing." | `src/components/PrivacySettings.jsx` (201) |
+
+Row 24 (the Guide's "Narrative AI Prompt") falls to PLAIN LAST 2, which holds the Guide's rewrite (N-135 point 3 (d)).
+SPENT BEFORE IT WAS SENT: N-136 (10:56 UTC) ruled every row above (16 this seat's unit 4; 17 and 27 stand; 25 and 26
+FIRST SCREENS WORDS 1's), and gave this seat unit 5 (row 23, the sheet's doubled role). The list was not sent as a
+question.
+
 ## SIGNED BY THE SEAT (N-96)
 
 - The cure's choice (N-96 (b)): the wrapper stops being a frame, not a portal per layer; one stylesheet word twice and
@@ -145,6 +200,14 @@ characterPresetLines.test.js` (new), `tests/lint/presumedThings.widened.register
   `998aa473ab88a1ca`) out, old 1 row, new 0, cause: the line it banked is cured by unit 3.
 - Unit 3's scope (N-96 (b)): "what a town is" read as a claim of size or of a road the preset does not set; a
   resource's or a force's claim named, not measured.
+- `tests/components/wizardNextSteps.test.js`: "defends against missing args" `toHaveLength(4)` to `(3)`, cause: the
+  export step fails closed (unit 4 takes out exactly that row); the four-step order case passes `canExportNow: true`.
+- `tests/components/doorsWorksRows.test.jsx` (two pins of the map door) and `tests/components/postGenCoach.test.jsx`
+  ("renders each forward move": a staff reader): pass a reader who can export, so their lists stand as they were;
+  "one idea per panel" re-aimed from "Export PDF" to "Refine the details", the second step for its reader.
+- Unit 4's scope (N-96 (b)): the export step's gate is the draft's own (launch gate and export tier); a visitor's
+  purchase road after launch is not named by the step.
+- Unit 3 (d): the close-out's "Religion-led" stands as a report of the settings (above).
 - Unit 3's words (N-96 (b), (e)): nine lines of the place's own terms (trade, arms, faith, magic, crime), shown old
   beside new above.
 
@@ -166,6 +229,8 @@ Nothing.
 - `e2e/tonight-sheet-pinned.spec.js`: new.
 - `src/components/TableView.jsx`: one import and the header's size line; `tests/components/tableView.test.jsx`: one
   case.
+- `src/components/generate/nextSteps.js` and `src/components/PostGenCoach.jsx` (unit 4), with
+  `tests/components/wizardNextSteps.test.js`, `postGenCoach.test.jsx`, `doorsWorksRows.test.jsx`.
 - `src/components/generate/characterPresets.js`: nine `desc` values and the header note;
   `tests/components/characterPresetLines.test.js`: new; `tests/lint/presumedThings.widened.register.json`: one row
   of the presets' file out (an only-shrinks register: keep the other lanes' removals beside it).
@@ -177,9 +242,9 @@ Nothing.
 1. A full clone; `git fetch origin lane/first-screens-cures-2026-12-14`; check out its tip; `npm ci`.
 2. Read COMMON-NINETEENTH.md and the start file on `lane/chair-2026-11-08`, then the chair's entries after N-134 that
    name this seat.
-3. Units 1, 2 and 3 are pushed. Next: the start file's point 5 (read the reader's table as it then stands, send
-   the chair the FALSE or BROKEN rows no builder holds, each with its file; build none before the chair's word). Was:
-   unit 3
+3. Units 1 to 4 are pushed. Next: unit 5 (N-136 point 2 (a), row 23: the sheet's PEOPLE TO VOICE prints a
+   cleric's role twice, "the senior priest · Senior cleric"; `src/components/TonightSheet.jsx` or
+   `src/domain/summary/tonightSheet.js`), then any unit the chair rules after N-136. Was: unit 3
    (presets' words, `src/data/characterPresets.js` or wherever the preset lines live: measure first, every size, a
    few seeds; rewrite only what does not hold; no birth moves).
 4. A browser case runs through a scratch config (never committed) pointing at `/opt/pw-browsers/chromium`, with
