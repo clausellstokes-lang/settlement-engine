@@ -430,7 +430,9 @@ function composePlan(s, options) {
       const fresh = grounds.filter((g) => !pageGrounds.has(g));
       // PEOPLE VOICES 2: one who holds what they like or cannot stand of the place speaks on it first, where no card of the
       // page has yet spoken on that side (so a page bears one of each at most, by the rule above)
-      const place = fresh.find((g) => g === 'likes' || g === 'dislikes');
+      // and, rarer, one who holds the hearth speaks of it first on a keyed draw (`hearth.first`) where it is fresh and no place is
+      const place = fresh.find((g) => g === 'likes' || g === 'dislikes')
+        || (fresh.includes('hearth') && drawOf(identity, `voices.hearth.first::${card.kind}:${card.id}`) < T.hearth.first ? 'hearth' : undefined);
       const ranked = place ? [place] : rankRendezvous(fresh.length ? fresh : grounds, `${identity}::voices.ground::${card.kind}:${card.id}`, (g) => g);
       if (ranked.length) domain = domain.filter((d) => d.ground === ranked[0]);
     }

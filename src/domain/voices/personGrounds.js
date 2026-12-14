@@ -15,6 +15,9 @@
  *   ruler       the seat's stored state             favour    the stored relation between the seat and their own power
  *   standing    their own power's stored standing   economy   the record's prosperity     stress   the town's stresses
  *   roots       the person's roots (`roots.js`)     memory    an event the history holds within their years
+ *   hearth      THEIR OWN BOND OR KIN (PEOPLE VOICES 2, START-PEOPLE-VOICES-2 (p)): their spouse, their sweetheart, a former
+ *               or a late spouse (`bonds.js`), or one of their kin on the roster (the family the roots read); about one card
+ *               in eight; the ground carries the bond or the kin as its tie, so one side speaks of it on a page
  *   likes, dislikes   WHAT THEY LIKE OR CANNOT STAND OF THE PLACE (PEOPLE VOICES 2, N-107 point 1): one of the two at
  *               most, held by about one card in four on keyed draws over the town and the person (`placeGroundOf`); the
  *               side leans by temperament; the subject (its size, land, road river or sea, safety, table, people's mix)
@@ -32,7 +35,8 @@
 import { firstRankMembershipOf, membersByRank, powerOrderOf, rankIn } from '../people/membership.js';
 import { PERSONALITY_CLUSTER_OF } from '../../data/people/goalFamilies.js';
 import { powerNameWithArticle } from '../display/powerSentenceName.js';
-import { ageLowerOf, rootsOf } from './roots.js';
+import { ageLowerOf, familyNameOf, rootsOf } from './roots.js';
+import { bondsOf, secretIsOfHeart } from './bonds.js';
 import { factsOf } from '../facts/factsOf.js';
 import { fnv1a32, mix32 } from '../../kernel/proseHash.js';
 import { VOICES_TUNING } from './voicesTuning.js';
@@ -195,7 +199,10 @@ export function personGroundsOf(s, npc, page, work) {
       }
     }
   }
-  // (13) WHAT THEY LIKE OR CANNOT STAND OF THE PLACE: last, so a card that holds neither carries the grounds it carried before
+  // (13) THE HEARTH
+  const hearth = hearthGroundOf(s, npc, page);
+  if (hearth) add('hearth', hearth.pool, hearth.fill, hearth.tie);
+  // (14) WHAT THEY LIKE OR CANNOT STAND OF THE PLACE: last, so a card that holds neither carries the grounds it carried before
   const place = placeGroundOf(s, npc, ofSeatCircle);
   if (place) add(place.ground, place.pool);
   return out;
@@ -305,4 +312,42 @@ export function placeGroundOf(s, npc, ofSeatCircle) {
 export function groundsPageOf(s, seatNames, seatState) {
   const npcs = /** @type {Record<string, unknown>[]} */ ((Array.isArray(s.npcs) ? s.npcs : []).filter((n) => n && typeof n === 'object'));
   return { order: powerOrderOf(s), seatNames, seatState, npcs };
+}
+
+/**
+ * THE HEARTH (START-PEOPLE-VOICES-2 (p)): whether a person speaks of their own bond or kin, and of which. Only one who holds
+ * a bond (`bonds.js`) or kin on the roster (one of the same family name, as the roots read a family; neither of whose stored
+ * secrets is of the heart or the family, and whose roots are not withheld) may; a keyed draw on the town's key and the
+ * person's id holds it (`hearth.odds`); which of theirs, keyed. The ground's tie is the bond's pair or the kin's, so one
+ * side speaks of it on a page. The other is named through the one name door.
+ * @param {Record<string, any>} s @param {Record<string, any>} npc @param {GroundsPage} page
+ * @returns {{ pool: string, fill: Record<string, string>, tie: string } | null}
+ */
+export function hearthGroundOf(s, npc, page) {
+  const id = str(npc.id);
+  if (!id || secretIsOfHeart(npc)) return null;
+  const key = `${str(s.id) || str(s._seed) || str(s.name)}::voices.hearth`;
+  const pair = (/** @type {string} */ kind, /** @type {string} */ other) => `${kind}:${id < other ? `${id}|${other}` : `${other}|${id}`}`;
+  const byId = new Map(page.npcs.map((n) => [str(n.id), n]));
+  const b = bondsOf(s).get(id);
+  /** @type {Array<{ pool: string, fill: Record<string, string>, tie: string }>} */ const options = [];
+  if (b?.present) {
+    const other = b.present.other ? byId.get(b.present.other) : null;
+    const tie = b.present.other ? pair('bond', b.present.other) : `bond:${id}`;
+    if (b.present.kind === 'courting') options.push({ pool: 'person.hearth-courting', fill: {}, tie });
+    else if (other && spokenNameOf(other) && placeDraw(`${key}.named::${id}`) < VOICES_TUNING.hearth.wedNamed) options.push({ pool: 'person.hearth-wed-named', fill: { other: spokenNameOf(other) }, tie });
+    else options.push({ pool: 'person.hearth-wed', fill: {}, tie });
+  }
+  if (b?.past) options.push({ pool: `person.hearth-${b.past.kind}`, fill: {}, tie: b.past.other ? pair('bond', b.past.other) : `bond:${id}:past` });
+  const family = familyNameOf(str(npc.name));
+  const roots = rootsOf(s);
+  if (family && roots.get(id)?.kind !== 'withheld') {
+    const kin = page.npcs.filter((n) => str(n.id) !== id && familyNameOf(str(n.name)) === family && spokenNameOf(n) && !secretIsOfHeart(n) && roots.get(str(n.id))?.kind !== 'withheld');
+    if (kin.length) {
+      const k = kin.reduce((best, n) => (placeDraw(`${key}.kin::${id}::${str(n.id)}`) > placeDraw(`${key}.kin::${id}::${str(best.id)}`) ? n : best));
+      options.push({ pool: 'person.hearth-kin', fill: { other: spokenNameOf(k) }, tie: pair('kin', str(k.id)) });
+    }
+  }
+  if (!options.length || placeDraw(`${key}.holds::${id}`) >= VOICES_TUNING.hearth.odds) return null;
+  return options[Math.floor(placeDraw(`${key}.which::${id}`) * options.length)];
 }

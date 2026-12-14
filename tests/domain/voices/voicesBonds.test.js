@@ -10,11 +10,19 @@
  * most named pairs are of two genders; nothing is written to the record; the card's line names the other by the record's
  * name and is null for one who holds no bond.
  *
+ * THE HEARTH (START-PEOPLE-VOICES-2 (p)): about one card in eight holds it, and only one who holds a bond or kin; it speaks
+ * of the person's own bond or kin and names the other through the one name door; ONE SIDE OF A BOND (or of kin) SPEAKS OF
+ * IT ON A PAGE.
+ *
  * @plant the other's half of a named present bond not written (`bonds.js`, the present loop) reds "the other agrees".
+ * @plant the hearth's odds not drawn (`personGrounds.js :: hearthGroundOf`) reds "about one card in eight holds the hearth".
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { bondLineOf, bondsOf, secretIsOfHeart } from '../../../src/domain/voices/bonds.js';
 import { GROWN_AT, ageLowerOf, familyNameOf } from '../../../src/domain/voices/roots.js';
+import { OWNER_AUDIENCE, voicePlanOf } from '../../../src/domain/voices/voicePlan.js';
+import { cardsOf } from '../../../src/domain/voices/cardsOf.js';
+import { SAID_LINES } from '../../../src/data/voices/saidLines.js';
 
 const TIERS = Object.freeze(['thorp', 'hamlet', 'village', 'town', 'city', 'metropolis']);
 const ROUTES = Object.freeze(['road', 'river', 'port', 'isolated', 'crossroads']);
@@ -126,5 +134,55 @@ describe('the bonds of the heart', () => {
       }
     }
     expect(forms.size, [...forms].join(' / ')).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('the hearth', () => {
+  const hearthOf = (/** @type {any} */ card) => card.grounds.find((/** @type {any} */ g) => g.ground === 'hearth');
+  it('about one card in eight holds the hearth, and only of its own bond or kin', () => {
+    let cards = 0; let held = 0;
+    for (const { seed, s } of born) {
+      const bonds = bondsOf(s);
+      const names = new Map(s.npcs.map((/** @type {any} */ n) => [n.id, n.name]));
+      for (const card of cardsOf(s).filter((c) => c.kind === 'person' && !c.silent)) {
+        cards += 1;
+        const g = hearthOf(card);
+        if (!g) continue;
+        held += 1;
+        const b = bonds.get(card.id);
+        const kind = /^person\.hearth-(.+)$/.exec(g.pool)?.[1];
+        const where = `${seed} ${card.npc.name} ${g.pool}`;
+        if (kind === 'wed' || kind === 'wed-named') expect(b?.present?.kind, where).toBe('wed');
+        if (kind === 'wed-named') expect(g.fill.other, where).toBe(names.get(b?.present?.other));
+        if (kind === 'courting') expect(b?.present?.kind, where).toBe('courting');
+        if (kind === 'former') expect(b?.past?.kind, where).toBe('former');
+        if (kind === 'late') expect(b?.past?.kind, where).toBe('late');
+        if (kind === 'kin') {
+          const other = s.npcs.find((/** @type {any} */ n) => n.name === g.fill.other);
+          expect(other && familyNameOf(other.name), where).toBe(familyNameOf(card.npc.name));
+          expect(other.id, where).not.toBe(card.id);
+        }
+      }
+    }
+    expect(held / cards, `${held} of ${cards}`).toBeGreaterThan(0.08);
+    expect(held / cards, `${held} of ${cards}`).toBeLessThan(0.18);
+  });
+
+  it('one side of a bond, or of kin, speaks of it on a page', () => {
+    const poolOf = new Map(Object.entries(SAID_LINES).flatMap(([pool, lines]) => /** @type {any[]} */ (lines).map((l) => [l.id, pool])));
+    let spoken = 0;
+    for (const { seed, s } of born) {
+      const plan = voicePlanOf(s, { audience: OWNER_AUDIENCE });
+      /** @type {Set<string>} */ const ties = new Set();
+      for (const q of plan.quotes.values()) {
+        if (q.kind !== 'person' || !/^person\.hearth-/.test(String(poolOf.get(q.lineId)))) continue;
+        spoken += 1;
+        const g = hearthOf(plan.cards.find((c) => c.kind === 'person' && c.id === q.id));
+        if (!g.tie) continue;
+        expect(ties.has(g.tie), `${seed} ${q.speaker.name}: ${g.tie} spoken of twice`).toBe(false);
+        ties.add(g.tie);
+      }
+    }
+    expect(spoken, 'hearth quotes over the set (the case met some)').toBeGreaterThan(0);
   });
 });

@@ -220,21 +220,79 @@ Named pairs of one gender: 34 of 405 (8 per cent). The age table (`BONDS_TUNING.
 to 24, present 0.14 (courting 0.7), past 0.01; 25 to 39, 0.18 (0.2), 0.05 (late 0.25); 40 to 54, 0.17 (0.06), 0.09
 (0.45); 55 and over, 0.12 (0.03), 0.15 (0.75); named 0.5; one gender 0.1.
 
+## UNIT 5: THE HEARTH (03:50 UTC)
+
+- `personGrounds.js :: hearthGroundOf`: one who holds a bond, or kin on the roster (one of the same family name as the
+  roots read a family; neither's secret of the heart or the family; neither's roots withheld), may hold the hearth, on a
+  keyed draw (`VOICES_TUNING.hearth.odds` 0.3 of those, about one card in eight of all); which of theirs, keyed: the
+  present bond (`wed`, `wed-named` where the spouse is of the roster and a keyed draw under `wedNamed` 0.6, `courting`),
+  the past (`former`, `late`), or one kin. The ground's tie is the bond's pair or the kin's, so one side speaks of it on a
+  page (the plan's own tie rule).
+- A READING TAKEN, NAMED (N-96 (b)), BEHAVIOUR: ranked among a card's grounds, the hearth spoke 1 time in the test's 48
+  births. `voicePlan.js`: where the hearth is fresh on the page and no place ground is, its holder speaks of it first on a
+  keyed draw (`hearth.first`, 0.5): rarer than the place's grounds, by the owner's "more rare".
+- THE LINES: `P2-hearth-lines.tsv` beside this file, 30 lines in 6 pools (`person.hearth-{wed,wed-named,courting,former,
+  late,kin}`), through the same converter (it reads the three tables). No word presumes a gender ("the one I married",
+  "they"). Of a former spouse: fond (welcoming), dry (transactional), guarded (cautious), curt (dismissive); never a slur
+  or an accusation. Read: every hearth quote of the 180 births beside its card (16).
+- RED FIRST: the two hearth cases of `voicesBonds.test.js` red before the code (no card held the hearth), green after, 7 of
+  7. THE PLANT: the hearth's odds not drawn; "about one card in eight" red (712 of 1,311 cards held it); restored,
+  sha256 `36f0c32e...f2a3d` equal. RUNS BY NAME: the voices' 17 files, both card lines, the line guards: all green but the
+  base's red (the data test's count moved by the hearth's rows, below).
+
+### THE SHARES WITH THE THREE GROUNDS IN (the same 180 births, 928 quotes)
+
+| ground | today | with the place | with the place and the hearth |
+|---|---|---|---|
+| likes / dislikes | 0 / 0 | 28 / 29 | 28 / 29 |
+| hearth | 0 | 0 | 16 |
+| self | 42 | 30 | 24 |
+| roots | 28 | 22 | 22 |
+| tie | 25 | 22 | 21 |
+| work | 31 | 21 | 20 |
+| memory / want | 25 / 25 | 17 / 21 | 17 / 17 |
+| standing / debt / ruler | 14 / 13 / 16 | 12 / 12 / 12 | 12 / 12 / 11 |
+| members / head / economy / favour / stress | 9 / 8 / 10 / 5 / 3 | 9 / 6 / 6 / 4 / 3 | 8 / 6 / 5 / 4 / 2 |
+
+The hearth's 16: kin 8, wed 3, courting 2, late 2, wed by name 1.
+
+### THE SAMENESS FIGURE (the owner's question of 2026-12-14)
+
+Five towns of a tier, made as a person makes them (`birthConfig({ settType })`, seeds `same-<tier>-<0..4>`), every
+quote of the owner's page; at the base `b595eb48` and at this tip:
+
+| tier | quotes | distinct | lines met twice or more | of them a person's |
+|---|---|---|---|---|
+| village, base / tip | 17 / 17 | 17 / 17 | 0 / 0 | 0 / 0 |
+| town, base / tip | 35 / 35 | 34 / 34 | 1 / 1 | 0 / 0 |
+| city, base / tip | 37 / 37 | 37 / 37 | 0 / 0 | 0 / 0 |
+
+The person quotes' words part between base and tip (their texts' digests differ), but no line is met twice either way:
+by the line, the five towns are not the same; the sameness the owner meets is of the form, which the web of people cures
+and the pools' depth does not (N-108 point 3).
+
+### A FINDING, NAMED, NOT BUILT (not of this brief)
+
+PEOPLE VOICES 1's `SAID.person.standing-high.3`, its cautious version "A strong {power} draws envy as well as respect.",
+prints "A strong the Town Council draws envy as well as respect." where the power's name carries its article (met in
+`same-town-*`; it stands so at the base). The cure is one re-wording in `P1-person-lines.tsv`; the chair's to order.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
 |---|---|---|---|
-| `tests/data/voicesLines.test.js` | 563 lines in 101 pools | 788 in 146 (`+ 225`, `+ 45`) | the 225 rows this seat adds |
-| `tests/lint/stablePickIds.baseline.json` | | 225 ids added by the door; 2 of PEOPLE VOICES 1's re-worded in place | the same rows; the style law's two lines |
+| `tests/data/voicesLines.test.js` | 563 lines in 101 pools | 818 in 152 (`+ 225 + 30`, `+ 45 + 6`) | the rows this seat adds: the place's 225, the hearth's 30 |
+| `tests/lint/stablePickIds.baseline.json` | | 255 ids added by the door; 2 of PEOPLE VOICES 1's re-worded in place | the same rows; the style law's two lines |
 
 ## FOR THE OWNER'S SIGNING
 
 - `bonds.js :: BONDS_TUNING` (above): the bonds' odds by age, the named share, the one-gender share. Its register row NAMED, not written.
+- `voicesTuning.js :: VOICES_TUNING.hearth`: odds 0.3 of those who hold a bond or kin, `wedNamed` 0.6, `first` 0.5.
 - `voicesTuning.js :: VOICES_TUNING.place`: the odds (0.25), the lean by temperament, the subjects' leanings, the mix's
   share (0.35). Its row in the tuning register NAMED, not written.
 - In the smallest settlements nobody speaks ill of the place, because the only people who speak are its head and those
   right under them (the chair's ruling of 02:58 UTC).
-- NEW VISIBLE LINES on the owner's page alone: the 225 of `P2-place-lines.tsv`; the two re-worded of PEOPLE VOICES 1.
+- NEW VISIBLE LINES on the owner's page alone: the 225 of `P2-place-lines.tsv`; the 30 of `P2-hearth-lines.tsv`; the bond's line of a card; the two re-worded of PEOPLE VOICES 1.
 
 ## LOG
 
@@ -243,3 +301,4 @@ to 24, present 0.14 (courting 0.7), past 0.01; 25 to 39, 0.18 (0.2), 0.05 (late 
 - 03:04 UTC `ac1f9dac` unit 2, the plan's change, red first with one plant.
 - 03:27 UTC unit 3, the lines of the place, and the holder's preference, red first with one plant.
 - 03:41 UTC unit 4, the bonds and the card's line, red first with one plant.
+- 03:51 UTC unit 5, the hearth, red first with one plant; the sameness figure.
