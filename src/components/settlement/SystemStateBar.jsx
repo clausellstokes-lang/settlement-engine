@@ -20,7 +20,7 @@ import { dimensionLinesShown } from '../../domain/display/systemStateLinesShown.
 // read from bands.js (DIM_POLARITY), the single source the band itself is
 // oriented by, so the bar fill and the band word can no longer disagree.
 const DIM_META = {
-  resilience:       { label: 'Resilience',        desc: 'Can the place absorb shocks?' },
+  resilience:       { label: 'Resilience',        desc: 'Can the settlement absorb shocks?' },
   volatility:       { label: 'Volatility',        desc: 'How close is internal conflict?' },
   externalThreat:   { label: 'External Threat',   desc: 'Pressure from outside.' },
   resourcePressure: { label: 'Resource Pressure', desc: 'Are key materials strained?' },

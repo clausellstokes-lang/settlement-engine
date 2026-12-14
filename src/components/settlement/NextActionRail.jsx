@@ -229,7 +229,7 @@ export function computeItems({
       hint:  canEdit
         ? (phase === 'canon'
             ? 'Authorial correction outside the timeline.'
-            : 'Edit dossier prose. Edited NPCs survive a reroll.')
+            : 'Edit dossier prose. Edited NPCs are kept when NPCs are regenerated.')
         : 'Cartographer',
       onClick: handlers.onEdit,
     };

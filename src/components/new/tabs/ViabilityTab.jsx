@@ -70,7 +70,7 @@ export function ViabilityTab({settlement:s, narrativeNote, publicDossier = false
     () => generalDeskLines(s, {publicDossier, playerView, publicSite: 'general:viability', tier: s?.tier}).viability,
     [s, publicDossier, playerView],
   );
-  if (!s?.economicViability) return <Empty message="No coherence data available. Generate a settlement first."/>;
+  if (!s?.economicViability) return <Empty message="No coherence data available. Forge a settlement first."/>;
   const v = s.economicViability;
   const metrics = v.metrics || {};
   // DS-DEF-12: whether a place with no dependable road, river or port can keep itself supplied.

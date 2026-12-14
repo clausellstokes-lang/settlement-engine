@@ -110,7 +110,7 @@ function stamp(ts) {
     // `en-US` renders — the locale the Wave-4h ruling already pins. The options
     // are unchanged, so only the field ORDER and separators move.
     return new Date(ts).toLocaleString('en-US', {
-      day: 'numeric', month: 'short', year: '2-digit',
+      day: 'numeric', month: 'short', year: 'numeric',
       hour: '2-digit', minute: '2-digit',
     });
   } catch {

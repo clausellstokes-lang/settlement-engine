@@ -125,7 +125,7 @@ describe('1-2. THE CARD (fixtures): no dots, the fact under Standing, plain word
     act(() => { useStore.setState({ settlement: t, savedSettlements: [], editMode: false }); });
     const { container } = render(<NPCsTab npcs={t.npcs} settlement={t} narrativeNote={null} pinnedIds={new Set()} />);
     const text = container.textContent || '';
-    const anchor = '4 Key Figures';
+    const anchor = '4 Key NPCs';
     expect(text).toContain(anchor);
     expectAbsentWithAnchor(text, 'high influence', anchor, 'the influence tally');
     expectAbsentWithAnchor(text, 'moderate', anchor, 'the influence tally\'s second count');

@@ -198,7 +198,7 @@ export function ReceiptLine({ engineVersion, applied }) {
   const mobile = useIsMobile();
   return (
     <div data-testid="surveyor-receipt" style={{ fontSize: proseFontSize(FS.xs, mobile), color: MUTED, fontFamily: sans, lineHeight: 1.5 }}>
-      <span style={{ color: GREEN }}>◆</span> Reproducible: engine {engineVersion || 'unknown'}
+      <span style={{ color: GREEN }}>◆</span> Reproducible: version {engineVersion || 'unknown'}
       {Number.isFinite(applied) && <span> · {applied} applied</span>}
     </div>
   );

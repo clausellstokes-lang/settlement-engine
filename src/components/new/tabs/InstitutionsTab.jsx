@@ -249,7 +249,7 @@ function BacksEditor({ label, powers, selected, authored, onDone, onRevert, onCl
       <Button variant="primary" size="sm" onClick={() => onDone(powers.filter((name) => chosen.has(name)))} aria-label={`Done editing who ${label} backs`}>Done</Button>
       {authored && <Button variant="ghost" size="sm" onClick={onRevert}>As recorded</Button>}
       <Button variant="ghost" size="sm" onClick={onClose} aria-label={`Stop editing who ${label} backs`}>Cancel</Button>
-      <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, flexBasis: '100%' }}>Who this house stands behind. Your choice replaces the original.</span>
+      <span style={{ fontSize: chromeFontSize(FS.xxs, mobile), color: MUTED, flexBasis: '100%' }}>Who this institution stands behind. Your choice replaces the original.</span>
     </div>
   );
 }
@@ -420,7 +420,7 @@ export default function InstitutionsTab({ settlement, canAuthor = false, publicD
           itself, not a house; its own group at the foot, no Backs line. */}
       {fabric.length > 0 && (
         <section data-testid="institutions-fabric">
-          <div data-testid="institutions-fabric-heading" style={{ ...literaryTitle(FS.sm), color: MUTED, padding: '10px 12px 4px' }}>The fabric of the place</div>
+          <div data-testid="institutions-fabric-heading" style={{ ...literaryTitle(FS.sm), color: MUTED, padding: '10px 12px 4px' }}>The fabric of the settlement</div>
           <div style={FLUSH_STACK}>
             {fabric.map(({ inst, category, label, services }, i) => (
               <InstitutionCard key={`fabric-${i}`} inst={inst} category={category} label={label} services={services} sets={sets} fabric settlement={settlement} crisisMark={markOf(inst)} serviceStoppedBy={serviceStoppedBy} serviceShortBy={serviceShortBy} audience={publicDossier ? 'reader' : 'owner'} />

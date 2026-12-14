@@ -250,7 +250,7 @@ export default function AutonomyPanel({ initialPrompt = '' }) {
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.xs }}>
           <PromptArea value={draftText} onChange={setDraftText} rows={2}
-            label="Standing campaign instructions" placeholder="e.g. favor diplomacy; never resolve a named character's fate…" />
+            label="Standing campaign instructions" placeholder="e.g. favor diplomacy; never resolve a named NPC's fate…" />
           <div style={{ display: 'flex', gap: SP.xs }}>
             <Button variant="aiSolid" size="sm" onClick={saveInstructions}>Save instructions</Button>
             <Button variant="ghost" size="sm" onClick={() => setDraftText(null)}>Cancel</Button>

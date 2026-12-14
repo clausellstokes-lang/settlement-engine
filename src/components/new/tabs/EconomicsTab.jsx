@@ -778,7 +778,7 @@ const shortWords = (pct, famine = false, band = null) => (pct <= 0 ? 'Between th
  * noun. No figure prints: the stat line above carries every number.
  */
 function foodSentence(s, eco, fb, fbal, foodBar, foodDeficit, foodSurplus) {
-  const name = s?.name || 'This place';
+  const name = s?.name || 'This settlement';
   const carriers = foodCarriersShown(carriersOf(s, eco), s?.economicViability?.metrics?.foodBalance?.importChannel); // W2-C-LEAVES-4 item 3(b): the route's own home and the wharf on the roster; BAR6-ECON (9c.carts): the record's channel where no cart carries it
   const magic = fb.magicFoodOffset > 0 ? ` ${foodBar.magicChannel.charAt(0).toUpperCase()}${foodBar.magicChannel.slice(1)} provision makes up ${shareWords(fb.magicFoodOffset / Math.max(1, fb.dailyNeed), GROWN_BANDS, 'nearly all')} of what it needs.` : ''; // X12: a share of the need, said so
   if (!foodDeficit) {

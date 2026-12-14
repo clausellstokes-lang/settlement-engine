@@ -316,11 +316,11 @@ describe('WarTab — believed units, staleness bands, and the DM-truth divergenc
     expect(screen.queryByTestId('war-units')).toBeNull();
     const teaser = screen.getByTestId('war-teaser');
     expect(teaser.textContent).toContain('Under development');
-    expect(teaser.textContent).toMatch(/From here you raise Lonetop's troops, send them out, call them home, and read what they report back\./);
+    expect(teaser.textContent).toBe('Under development'); // N-110 point 5 (b): the mark stands alone while the Realm is closed
     expect(teaser.querySelectorAll('button, a, [role="button"]')).toHaveLength(0);
     // The old explainer and plain line are gone.
-    expectAbsentWithAnchor(container.textContent, 'War is a campaign story', 'From here you raise Lonetop', 'the W10 explainer');
-    expectAbsentWithAnchor(container.textContent, 'No war.', 'From here you raise Lonetop', 'the plain line the teaser replaced');
+    expectAbsentWithAnchor(container.textContent, 'War is a campaign story', 'Under development', 'the W10 explainer');
+    expectAbsentWithAnchor(container.textContent, 'No war.', 'Under development', 'the plain line the teaser replaced');
   });
 
   it('a live war picture renders the body, never the teaser', () => {
@@ -379,7 +379,7 @@ describe('WarTab — the war half of the warFaith desk (DESK-4)', () => {
     expect(line, 'the private render drew no DS-WAR-1 sentence to test the gate with').toBeTruthy();
     expectPresentThenAbsent(privText, pubText, line, 'the public gate: DS-WAR-1 on the war tab');
     // N-16: the public render carries no war block, so the gate above holds with no sentence to withhold; the teaser prints.
-    expect(pubText).toMatch(/From here you raise Homestead's troops/); // N-16: the reader's page prints what an empty store prints
+    expect(pubText).toContain('Under development'); // N-16: the reader's page prints what an empty store prints (the teaser's mark, N-110 5 (b))
   });
 
   it('the DORMANT NOTE replaces the plain line only when the whole PAGE-SET is at rest', () => {
@@ -437,8 +437,8 @@ describe('WarTab — the martial crisis is the Overview\'s (X-3), and the tab ne
         expect(screen.queryByTestId('war-martial-crisis')).toBeNull();
         expect(screen.getByTestId('war-teaser')).toBeTruthy();
         if (peace) expectPresentThenAbsent(calmText, container.textContent, peace, `${type}, in a campaign: ${inCampaign}`);
-        expectAbsentWithAnchor(container.textContent, `The ${type} summary as generated.`, 'From here you raise', `${type} summary (X-3)`);
-        for (const words of PEACE_WORDS) expectAbsentWithAnchor(container.textContent, words, 'From here you raise', `${type} peace words`);
+        expectAbsentWithAnchor(container.textContent, `The ${type} summary as generated.`, 'Under development', `${type} summary (X-3)`);
+        for (const words of PEACE_WORDS) expectAbsentWithAnchor(container.textContent, words, 'Under development', `${type} peace words`);
         cleanup();
       }
     }

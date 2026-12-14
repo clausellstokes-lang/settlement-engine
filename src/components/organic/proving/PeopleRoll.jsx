@@ -220,7 +220,7 @@ export function PeopleRoll({ npcs, onRerollNPCs, settlement, narrativeNote, pinn
   if (!npcs?.length) {
     return (
       <Surface as="article" className="lk-page lk-people-page">
-        <p className="lk-people-empty">No key figures are recorded for this settlement.</p>
+        <p className="lk-people-empty">No key NPCs are recorded for this settlement.</p>
         {unaffiliates}
       </Surface>
     );
@@ -231,7 +231,7 @@ export function PeopleRoll({ npcs, onRerollNPCs, settlement, narrativeNote, pinn
       <div ref={root}>
         <NarrativeNote note={narrativeNote} />
         <div className="lk-people-head">
-          <SectionHead pill={SECTION_HELP.npcs}>{`${npcs.length} Key Figures`}</SectionHead>
+          <SectionHead pill={SECTION_HELP.npcs}>{`${npcs.length} Key NPCs`}</SectionHead>
           {pinnedCount > 0 && <span className="lk-people-tally" title={TALLY_TITLE}><ClerksWord>{pinnedCount} pinned</ClerksWord></span>}
           {onRerollNPCs && <Verb onAction={onRerollNPCs}>Reroll</Verb>}
         </div>

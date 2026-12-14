@@ -519,7 +519,7 @@ export default function SettlementDetail({
               NPC edits survive a reroll; other sections have no such tail. */}
           {editedCount > 0 && (
             <span
-              title="This dossier contains hand-edited prose. An edited NPC survives an NPC reroll; the AI overlay passes edits through verbatim."
+              title="This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written."
               style={{
                 display:'inline-flex',alignItems:'center',gap:4,
                 padding:'3px 9px',fontSize:chromeFontSize(FS.xxs, mobile),fontWeight:800,

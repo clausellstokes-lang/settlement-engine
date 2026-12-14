@@ -1853,13 +1853,13 @@ export const en = Object.freeze({
       // CUT-3 (point 124d, K12-S21): a person's new name another entity of the town already goes by; `{who}` is one of
       // `nameHolder` below, `{holder}` that entity's own name. ON THE OWNER's VETO LIST (words to his users).
       refusalNameHeld:         '{name} is already the name of {who}, so {field} is unchanged.',
-      refusalNameForm:         '{name} is already how this town names {holder}, so {field} is unchanged.',
+      refusalNameForm:         '{name} is already how this settlement names {holder}, so {field} is unchanged.',
       // CUT-3 (K12-S22 (3)): the same refusal at a door that names a NEW person (the add-person decree; an event adding one).
       namingRefusedHeld:       '{name} is already the name of {who}, so the new person needs another name.',
-      namingRefusedForm:       '{name} is already how this town names {holder}, so the new person needs another name.',
+      namingRefusedForm:       '{name} is already how this settlement names {holder}, so the new person needs another name.',
       // K12-S26: a name (or one of its forms) the town's text already uses, held by no entity the sentences above can name
-      refusalNameText:         '{name} already appears in this town\'s text, so {field} is unchanged.',
-      namingRefusedText:       '{name} already appears in this town\'s text, so the new person needs another name.',
+      refusalNameText:         '{name} already appears in this settlement\'s text, so {field} is unchanged.',
+      namingRefusedText:       '{name} already appears in this settlement\'s text, so the new person needs another name.',
       // K12-S27: the reverse door: another person's name is a form of the new one ("Peiyun Yang" is "Peiyun Yang (the smith)"'s base)
       refusalNameReadsAs:      '{holder} would also read as {name}, so {field} is unchanged.',
       namingRefusedReadsAs:    '{holder} would also read as {name}, so the new person needs another name.',
@@ -1868,7 +1868,7 @@ export const en = Object.freeze({
         institution: 'an institution here',
         power:       'a power here',
         quarter:     'a quarter here',
-        town:        'this town',
+        town:        'this settlement',
       },
       refusalUndeclaredField:  '{field} is not declared for this card.',
       refusalUnknownTarget:    'The record this card names could not be found, so {field} is unchanged.',
@@ -2008,7 +2008,7 @@ export const en = Object.freeze({
         addReason: 'This settlement is not saved yet, so the plus stays closed.',
         forge:    'Forge this counterparty',
         none:     'No counterparty is named here yet.',
-        note:     'A counterparty off-stage is a name the table keeps, never a world the simulation carries.',
+        note:     'An off-stage counterparty is a name only, not a settlement.',
         offStage: 'Off-stage',
         real:     'On the map',
       },

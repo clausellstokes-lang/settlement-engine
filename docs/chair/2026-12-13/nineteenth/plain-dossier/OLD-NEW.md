@@ -173,3 +173,86 @@ commit.
   (RULED-4, DS4, the seventeenth chair's words wave): it stands.
 - The pricing ladder's "plus the living simulation" is the product's own name on a promise with a price, on selling's
   ground: it stands, named for the plain build's lane.
+
+## PLAIN DOSSIER 2, UNIT 3: THE MEASURE'S RENDERED ROWS ON THE DOSSIER (N-110 point 5 (b)), AND ONE WORD FOR ONE THING (part D)
+
+### The rendered rows, as the chair ruled them
+
+| where | old | new |
+|---|---|---|
+| the War tab, while the Realm is closed (every view) | From here you raise Radhakot's troops, send them out, call them home, and read what they report back. Under development | Under development (the mark alone; with the Realm opened the teaser is as before, as the doors promise) |
+| Versions, a snapshot's date (and a comparison's) | Save · Dec 14, 26, 02:30 AM | Save · Dec 14, 2026, 02:30 AM |
+| the Overview's identity line | Village · 264 pop. | Village · population 264 |
+| the summary's head, and its copied text | VILLAGE · 264 POP. · ... / Village · Pop. 264 · ... | VILLAGE · POPULATION 264 · ... / Village · Population 264 · ... |
+| a saved settlement's name, its rename pencil | Warmfeld✎ (the pencil read as a letter of the name) | Warmfeld (the pencil still shows on hover and focus, drawn by the style sheet, no letter of the name) |
+
+### One word for one thing
+
+| where | old | new |
+|---|---|---|
+| the first-save gift card, its button | Narrate this town | Narrate this village (the settlement's own size, by the product's one helper; "settlement" where the size is unknown) |
+| Overview, a section's head | What the town is living through | What the settlement is living through |
+| Overview, a section's head | The place | The settlement |
+| Power, the head | Who runs this place? | Who runs this settlement? |
+| Institutions, the foot group's head | The fabric of the place | The fabric of the settlement |
+| Economics, a settlement with no name | This place | This settlement |
+| the state bar, Resilience's tooltip | Can the place absorb shocks? | Can the settlement absorb shocks? |
+| renaming, a name already used (four refusals) | ... how this town names ... / ... in this town's text ... | ... how this settlement names ... / ... in this settlement's text ... |
+| renaming, a name held by the settlement itself | this town | this settlement |
+| Services, empty | Generate a settlement to see available services. | Forge a settlement to see available services. |
+| Viability, empty | No coherence data available. Generate a settlement first. | No coherence data available. Forge a settlement first. |
+| NPCs and History, the button | ↺ Reroll | ↺ Regenerate |
+| the edit button's tooltip (two places) | Edit dossier prose. Edited NPCs survive a reroll. / Edit dossier prose in place. Edited NPCs survive a reroll; the AI overlay passes them through. | Edit dossier prose. Edited NPCs are kept when NPCs are regenerated. / Edit dossier prose in place. Edited NPCs are kept when NPCs are regenerated. |
+| the hand-edited mark's tooltip | This dossier contains hand-edited prose. An edited NPC survives an NPC reroll; the AI overlay passes edits through verbatim. | This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written. |
+| the Surveyor's receipt | Reproducible: engine 1.2 | Reproducible: version 1.2 |
+| editing, an off-stage counterparty | A counterparty off-stage is a name the table keeps, never a world the simulation carries. | An off-stage counterparty is a name only, not a settlement. |
+| Institutions, who an institution backs | Who this house stands behind. Your choice replaces the original. | Who this institution stands behind. Your choice replaces the original. |
+| those without a place, empty | Everyone here belongs to one house or another. | Everyone here belongs to one institution or another. |
+| an event adding an NPC, the secret's hint | Known only to the GM | Known only to the DM |
+| the Surveyor's standing instructions, its example | e.g. favor diplomacy; never resolve a named character's fate… | e.g. favor diplomacy; never resolve a named NPC's fate… |
+| NPCs, the head and its empty state | 12 Key Figures / No key figures are recorded for this settlement. | 12 Key NPCs / No key NPCs are recorded for this settlement. |
+| a successor's card, a person with no office | Notable figure | Notable NPC |
+
+### Read, and stand (a word in another sense, or the town's own voice)
+
+- "Town" in the size badge; "Roll another" (a field's next choice, not a settlement); "{actual} of {max} characters"
+  and "These characters will not print" (letters).
+- The faith tab's lines of the settlement ("most of the town", "The town lives by its god's creed.") and the War
+  tab's "The town under arms." and "as this town believes": the dossier's own reading of the town, its voice. They
+  stand.
+- "Generator checks (staff)": printed to staff alone (D16). It stands.
+- The pricing ladder's "living simulation": the product's name on a promise, on selling's ground. It stands.
+- The Library's "your towns" (the campaign folder): the plain rest's lane.
+
+## PLAIN DOSSIER 2, UNIT 4: THE EXPORTS (part C with part D), each row by the ruling its tab took (NOT YET BUILT at the push of unit 3)
+
+### The printed dossier
+
+| row | where | old | new |
+|---|---|---|---|
+| E5 | Relationships, a settlement with no links | This settlement is not yet linked to any neighbours, conflicts, or shared NPCs. Use the Settlements panel to build a network. | This settlement is not yet linked to any neighbours, conflicts, or shared NPCs. |
+| E6 | NPC Quick Reference, its legend | Everyone named in the dossier, on one page; the number beside each name is how much power they hold, and the warmer its colour, the more. Full sheets in chapter 13. | Number: power held. Warmer colour: more power. Full sheets: chapter 13. |
+| E7 | Timeline, its head line | What has happened here since your campaign began. | What has happened here since the campaign began. |
+| E8 | History & Founding, the age, an event's age, the axis | 299y old / 13y AGO / Founding (-299y) / 0y after founding | 299 years old / 13 years ago / Founding (299 years ago) / 0 years after founding (one year reads "1 year") |
+| E9 | Overview's food bar and Economics & Trade (a city, a metropolis) | Needed 15128 / Produced 7834 | Needed 15,128 / Produced 7,834 (through the product's own number format, as the header prints a count) |
+| E10 | NPC Quick Reference's column head; Notable NPCs' pills | PWR / PWR 10 | POWER / Power 10 (the column, 38pt wide at 7pt, holds the word) |
+| E11 | the contents page, a chapter's note | systems / narrative + raw / state + substrate / 4-dim snapshot / what players can buy | at a glance / with narrative / state in full / four measures / what can be bought |
+| E12 | Resources & Production | Commodities available · processed/refined in this settlement | Commodities available · processed or refined in this settlement |
+| E15 | the cover, canon only | DATE December 14, 2026 | PRINTED December 14, 2026 (measured: the date is the day the file is made, by the clock, in the month's own name; the measure's "2026-12-14" was its own harness's) |
+
+### The file for a virtual tabletop
+
+| row | where | old | new |
+|---|---|---|---|
+| F1 | a person's page | Secrets (GM only) | Secrets (DM only) |
+| F4 | Foundry's notice when the import fails | SettlementForge: journal import failed - see console. | SettlementForge: the journal import failed. Reload the world to try again. (the console's own line stands) |
+| F6 | the module's README, whole | # SettlementForge (a long dash) {name} / A Foundry VTT module carrying this settlement's dossier as a multi-page journal entry, exported from SettlementForge. / Install: 1. Extract this zip into your Foundry `Data/modules/` directory (it contains the `{id}/` folder). 2. Enable the module in your world (Game Settings → Manage Modules). 3. As GM, confirm the one-time journal import prompt. / Manual fallback (no module install): Create a Journal Entry in your world, right-click it in the sidebar → Import Data, and select `data/{file}` from this archive. / Re-exporting after the world changes: The loader skips the import while journals from this module exist in the world. To re-import a fresh export of the same settlement and variant, delete the previously imported journal entry (or its folder) first, then reload the world. / Compatible with Foundry VTT v11 (a dash) v13. Content is plain journal pages (markdown): no game-system dependency. | # SettlementForge: {name} / This settlement's dossier as Foundry VTT journal pages. / Install: 1. Extract this zip into Foundry's `Data/modules/` folder (it holds the `{id}/` folder). 2. Enable the module in your world (Game Settings → Manage Modules). 3. Open the world as the DM and confirm the import prompt. / Without the module: In your world, create a Journal Entry, right-click it in the sidebar → Import Data, and select `data/{file}` from this zip. / Importing again after a change: Delete the journal entry this module imported (or its folder), then reload the world. / Foundry VTT v11 to v13. Plain journal pages; no game system needed. |
+
+### Stand, by ruling or by holder
+
+- E1, E2, E3 stand with sort 17 (the vintage in the doors' own form).
+- E4 STANDS in the DM's own PDF: its holder is `tests/components/faithTabChurch.test.jsx` ("the print chapter carries
+  the same line and no denial"), which keeps the line at the print position `faith.hint` under the ruling SW-6 R5.
+- E13: "NEED" stands as a label. "Essential Religious" and its kin: NOT LOCATED in the time of this seat (the measure
+  found no source line; it is composed); named, not built.
+- E14, E16, F2, F3 (built by PLAIN DOSSIER 1), F5, F7, C1, C2 stand. The plain file is not touched (ruling (c)(i)).

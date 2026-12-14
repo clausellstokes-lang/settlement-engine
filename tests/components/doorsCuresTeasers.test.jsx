@@ -45,8 +45,8 @@ const FACES = [
   { name: 'Rumors, the owner view', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" />, words: RUMOR + ' ' + DM, last: DM },
   { name: 'Rumors, the player view', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" playerView />, words: RUMOR, last: RUMOR },
   { name: 'Rumors, a public dossier', id: 'rumors-teaser', el: () => <RumorsTab settlement={TOWN} saveId="quiet" publicDossier />, words: RUMOR, last: RUMOR },
-  { name: 'War, the owner view', id: 'war-teaser', el: () => <WarTab settlement={TOWN} saveId="quiet" />, words: WAR, last: WAR },
-  { name: 'War, the player view', id: 'war-teaser', el: () => <WarTab settlement={TOWN} saveId="quiet" playerView />, words: WAR, last: WAR },
+  { name: 'War, the owner view', id: 'war-teaser', el: () => <WarTab settlement={TOWN} saveId="quiet" />, words: WAR, last: WAR, closedWords: '' },
+  { name: 'War, the player view', id: 'war-teaser', el: () => <WarTab settlement={TOWN} saveId="quiet" playerView />, words: WAR, last: WAR, closedWords: '' },
 ];
 
 beforeEach(() => { H.open = null; });
@@ -57,9 +57,11 @@ describe('the teasers while the Realm is closed: one mark, no pill', () => {
     test(face.name, () => {
       render(face.el());
       const { p, text } = teaser(face.id);
-      // The teaser's own words stand (the anchor of the negative below).
-      expect(text).toContain(face.last);
-      expect(p.textContent).toBe(`${face.words}${MARK}`);
+      // While closed the War teaser's mark stands alone (N-110 point 5 (b)); the Rumors teaser's words stand.
+      const words = face.closedWords ?? face.words;
+      // The teaser's own words stand (the anchor of the negative below), or the mark alone.
+      expect(text).toContain(words ? face.last : MARK);
+      expect(p.textContent).toBe(`${words}${MARK}`);
       // The mark ends the paragraph, in the line, once; the card says it once.
       const marks = p.querySelectorAll('[data-under-development-mark]');
       expect(marks).toHaveLength(1);
@@ -69,7 +71,7 @@ describe('the teasers while the Realm is closed: one mark, no pill', () => {
       expect(count(text, MARK)).toBe(1);
       // No pill, and no gap kept for it: the paragraph is the card's first child.
       expect(count(text, PILL)).toBe(0);
-      expect(text.startsWith(face.words.slice(0, 20))).toBe(true);
+      expect(text.startsWith((words || MARK).slice(0, 20))).toBe(true);
       expect(p.parentElement.firstElementChild).toBe(p);
       expect(p.style.marginTop).toBe('0px');
     });

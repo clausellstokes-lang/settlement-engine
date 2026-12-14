@@ -132,12 +132,12 @@ describe('NPCS — the section lock is gone and the Reroll stays', () => {
       const { container, props } = mountNpcs();
       const words = controlWords(container);
       // THE ANCHOR: the Reroll the section control used to wrap.
-      expect(words).toContain('↺ Reroll');
+      expect(words).toContain('↺ Regenerate');
       for (const retired of RETIRED_LOCK_WORDS) {
-        expectAbsentWithAnchor(words, retired, '↺ Reroll', `NPCs tab under ${JSON.stringify(locks)}`);
-        expectAbsentWithAnchor(container.textContent, retired, 'Key Figures', `NPCs tab text under ${JSON.stringify(locks)}`);
+        expectAbsentWithAnchor(words, retired, '↺ Regenerate', `NPCs tab under ${JSON.stringify(locks)}`);
+        expectAbsentWithAnchor(container.textContent, retired, 'Key NPCs', `NPCs tab text under ${JSON.stringify(locks)}`);
       }
-      const reroll = [...container.querySelectorAll('button')].find((b) => b.textContent.trim() === '↺ Reroll');
+      const reroll = [...container.querySelectorAll('button')].find((b) => b.textContent.trim() === '↺ Regenerate');
       expect(reroll.disabled, `a stored ${JSON.stringify(locks)} still disarmed the Reroll`).toBe(false);
       fireEvent.click(reroll);
       expect(props.onRerollNPCs).toHaveBeenCalledTimes(1);
@@ -152,12 +152,12 @@ describe('HISTORY — "Keep this history" is gone and the Reroll stays', () => {
     const onReroll = vi.fn();
     const { container } = render(<HistoryTab settlement={townOf(roster())} onReroll={onReroll} />);
     const words = controlWords(container);
-    expect(words).toContain('↺ Reroll');
+    expect(words).toContain('↺ Regenerate');
     for (const retired of RETIRED_LOCK_WORDS) {
-      expectAbsentWithAnchor(words, retired, '↺ Reroll', 'History tab controls');
+      expectAbsentWithAnchor(words, retired, '↺ Regenerate', 'History tab controls');
       expectAbsentWithAnchor(container.textContent, retired, 'Testford', 'History tab text');
     }
-    const reroll = [...container.querySelectorAll('button')].find((b) => b.textContent.trim() === '↺ Reroll');
+    const reroll = [...container.querySelectorAll('button')].find((b) => b.textContent.trim() === '↺ Regenerate');
     expect(reroll.disabled).toBe(false);
     fireEvent.click(reroll);
     expect(onReroll).toHaveBeenCalledTimes(1);
@@ -169,14 +169,14 @@ describe('GATED — a viewer who may not roll sees neither a Reroll nor a lock r
     useStore.setState({ locks: { npcs: true, history: true } });
     const npcs = mountNpcs({ onRerollNPCs: null, canAuthorNpc: false });
     const npcText = npcs.container.textContent;
-    expectAbsentWithAnchor(npcText, '↺ Reroll', 'Key Figures', 'NPCs tab without a reroll handler');
+    expectAbsentWithAnchor(npcText, '↺ Regenerate', 'Key NPCs', 'NPCs tab without a reroll handler');
     for (const retired of RETIRED_LOCK_WORDS) {
-      expectAbsentWithAnchor(npcText, retired, 'Key Figures', 'NPCs tab lock copy without a reroll handler');
+      expectAbsentWithAnchor(npcText, retired, 'Key NPCs', 'NPCs tab lock copy without a reroll handler');
     }
     cleanup();
     const history = render(<HistoryTab settlement={townOf(roster())} onReroll={null} />);
     const historyText = history.container.textContent;
-    expectAbsentWithAnchor(historyText, '↺ Reroll', 'Testford', 'History tab without a reroll handler');
+    expectAbsentWithAnchor(historyText, '↺ Regenerate', 'Testford', 'History tab without a reroll handler');
     for (const retired of RETIRED_LOCK_WORDS) {
       expectAbsentWithAnchor(historyText, retired, 'Testford', 'History tab lock copy without a reroll handler');
     }
@@ -200,7 +200,7 @@ describe('CONSOLIDATION — one count, one faction label, no tie fold', () => {
     const town = { ...townOf(roster()), relationships: [tie, { ...tie, flagDriven: true, npc1Name: 'Bran Smith', npc2Name: 'Alda Reeve' }] };
     const { container } = mountNpcs({ npcs: town.npcs, settlement: town });
     const text = container.textContent;
-    const anchor = '2 Key Figures';
+    const anchor = '2 Key NPCs';
     expect(text).toContain(anchor);
     expectAbsentWithAnchor(text, 'high influence', anchor, 'PAGE-1 CARD: the header\'s influence tally');
     expectAbsentWithAnchor(text, 'tap any card to expand', anchor, 'N7 footer');

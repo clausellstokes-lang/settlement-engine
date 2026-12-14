@@ -79,7 +79,7 @@ function RollBacksEditor({ label, powers, selected, authored, onDone, onRevert, 
       <Button type="button" variant="ghost" className="lk-houses-verb" style={AS_WORDS} onClick={() => onDone(powers.filter((name) => chosen.has(name)))} aria-label={`Done editing who ${label} backs`}>Done</Button>
       {authored && <Button type="button" variant="ghost" className="lk-houses-verb" style={AS_WORDS} onClick={onRevert}>As recorded</Button>}
       <Button type="button" variant="ghost" className="lk-houses-verb" style={AS_WORDS} onClick={onClose} aria-label={`Stop editing who ${label} backs`}>Cancel</Button>
-      <span className="lk-houses-hint">Who this house stands behind. Your choice replaces the original.</span>
+      <span className="lk-houses-hint">Who this institution stands behind. Your choice replaces the original.</span>
     </p>
   );
 }
@@ -164,7 +164,7 @@ function Roll({ entries, ctx, addressed = true }) {
 }
 
 /** The fabric's printed label (InstitutionsTab, X-46 car 3). */
-const FABRIC_LABEL = 'The fabric of the place';
+const FABRIC_LABEL = 'The fabric of the settlement';
 
 /**
  * The page. The live tab's props, and the live tab's reads in its order.

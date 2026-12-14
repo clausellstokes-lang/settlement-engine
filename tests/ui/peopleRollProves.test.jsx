@@ -267,7 +267,7 @@ const PENDING = [
   { what: 'no byline under a person\'s own quote', why: 'E-70 point 7 (c) and (g); E-83 ruling 1: a person\'s card is spoken by that person by construction (cardsOf.js, voicePlan.js :: chooseSpeaker)', waits: 'nothing: pre-ruled by the chair',
     apply: (root) => { for (const by of root.querySelectorAll(`${CARD} [data-testid="card-voice-by"]`)) by.remove(); } },
   { what: '"Reroll" without its arrow', why: 'E-70 point 7 (a) and (g)', waits: 'nothing: pre-ruled by the chair',
-    apply: (root) => { for (const b of root.querySelectorAll('button')) if (norm(b.textContent) === '↺ Reroll') b.textContent = 'Reroll'; } },
+    apply: (root) => { for (const b of root.querySelectorAll('button')) if (norm(b.textContent) === '↺ Regenerate') b.textContent = 'Reroll'; } },
   { what: 'the pin as a word ("Pin", "Pinned"), its hint the live title of each state', why: 'E-70 point 7 (c) and (g)', waits: 'nothing: pre-ruled by the chair',
     // LOOK PEOPLE 2's correction (named in STATE): the live pin is the one inside the card's own toggle; the secret's editor in edit
     // mode is also a span with a role of button and a title, and is not a pin
@@ -275,7 +275,7 @@ const PENDING = [
   { what: 'on a players\' page a card prints no ties', why: 'E-70 point 7 (f) and (g)', waits: 'nothing: pre-ruled by the chair',
     apply: (root, ctx) => { if (ctx.players) for (const t of root.querySelectorAll('[data-testid="npc-card-ties"]')) t.remove(); } },
   { what: 'the head\'s count in the kit\'s head case ("63 key figures")', why: 'E-70 point 7 (a): a letter that changes case goes on the pending list', waits: 'nothing: pre-ruled by the chair',
-    apply: (root) => { for (const s of root.querySelectorAll('span')) if (s.children.length === 0 && /^\d+ Key Figures$/.test(s.textContent)) s.textContent = headIn(s.textContent); } },
+    apply: (root) => { for (const s of root.querySelectorAll('span')) if (s.children.length === 0 && /^\d+ Key NPCs$/.test(s.textContent)) s.textContent = headIn(s.textContent); } },
   { what: 'by group, then A to Z (the owner\'s word of 2026-12-12): the groups A to Z by label, the two catch-alls last; the cards A to Z by name; inside a card the ties the person holds by kind A to Z ("Tie" last) then by name, the power tail\'s equal ranks A to Z', why: 'E-71 point 2; E-73 point 2; E-83 ruling 3; the look\'s one helper', waits: 'nothing: the owner\'s word',
     apply: (root) => {
       const groups = liveOf(root);

@@ -298,7 +298,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           {/* THE PHONE FIX (the owner, 2026-11-01, ODQ §934.103): each fact carries its own
               separator inside one unbreakable span, so the row wraps BETWEEN facts and never
               leaves a dangling dot at the end of a line or a fact split across two. */}
-          <span data-testid="overview-identity-fact" style={{fontSize:FS.sm,color:swatch.inkMag3,whiteSpace:'nowrap'}}><span style={{color:MUTED}}>· </span>{formatCount(r.population)} pop.</span>
+          <span data-testid="overview-identity-fact" style={{fontSize:FS.sm,color:swatch.inkMag3,whiteSpace:'nowrap'}}><span style={{color:MUTED}}>· </span>population {formatCount(r.population)}</span>
           {r.config?.tradeRouteAccess&&<span data-testid="overview-identity-fact" style={{fontSize:FS.sm,color:swatch.inkMag3,textTransform:'capitalize',whiteSpace:'nowrap'}}><span style={{color:MUTED}}>· </span>{r.config.tradeRouteAccess.replace(/_/g,' ')}</span>}
           {hist.age&&<span data-testid="overview-identity-fact" style={{fontSize:FS.sm,color:swatch.inkMag3,whiteSpace:'nowrap'}}><span style={{color:MUTED}}>· </span>{hist.age} years old</span>}
         </div>
@@ -351,7 +351,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           below); the ground lens that re-introduced the place glances at its registry row. */}
       {r.arrivalScene&&(
         <div data-testid="overview-place" style={{background:swatch['#FAF8F4'],border:'1px solid #d8c090',borderLeft:'4px solid #6b5340',padding:'10px 14px',...FLUSH}}>
-          <div style={{...literaryTitle(FS.lg),color:swatch.inkMag,marginBottom:5}}>The place</div>
+          <div style={{...literaryTitle(FS.lg),color:swatch.inkMag,marginBottom:5}}>The settlement</div>
           {/* A scene opening on a one-letter word ("A merchant…") loses the space after the raised
               initial, so it printed "Amerchant" (SW-3's diagnosis, ruled to SW-9 2026-11-09 02:18): the
               --lone modifier gives that initial a word-space (organic.css). The words are not touched. */}
@@ -614,7 +614,7 @@ export function OverviewTab({ settlement:r, narrativeNote, onNavigateTab, onOpen
           whether it is running out. Five pools of ONE block at ONE position. */}
       {stresses.length===0&&conditionLines.length>0&&(
         <div style={{background:swatch['#FAF8F4'],border:'1px solid #d8c090',borderLeft:'4px solid #7a4a1a',padding:'10px 14px',...FLUSH}}>
-          <div style={{...LITERARY_TITLE,color:swatch.inkMag,marginBottom:5}}>What the town is living through</div>
+          <div style={{...LITERARY_TITLE,color:swatch.inkMag,marginBottom:5}}>What the settlement is living through</div>
           <ProseBlock lines={conditionLines} settlementName={r.name} tier={r.tier}
             style={{fontSize:FS.md,color:swatch.inkMag2,lineHeight:1.6,margin:0,fontStyle:'italic'}}/>
         </div>

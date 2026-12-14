@@ -7,7 +7,7 @@
  * premium owner's. The dossier's two section rerolls (History, NPCs — the store's
  * `regenSection` regenerates exactly these, engineRemote.js REMOTE_REGEN_SECTIONS) are driven
  * through the real OutputContainer as a free and a premium owner. Red at the base: the free
- * owner held the History ↺ Reroll.
+ * owner held the History ↺ Regenerate.
  */
 import { afterEach, describe, expect, test, vi } from 'vitest';
 import React from 'react';
@@ -50,19 +50,19 @@ async function openTab(tier, tabName) {
 
 afterEach(() => cleanup());
 
-/** Text in the same header row as each tab's ↺ Reroll. */
-const ANCHOR = { History: /years old/, NPCs: /Key Figures/ };
+/** Text in the same header row as each tab's ↺ Regenerate. */
+const ANCHOR = { History: /years old/, NPCs: /Key NPCs/ };
 
 describe('the per-section rerolls are the premium owner\'s (law (1))', () => {
   for (const tabName of ['History', 'NPCs']) {
-    test(`${tabName}: the premium owner holds ↺ Reroll; the free owner does not`, async () => {
+    test(`${tabName}: the premium owner holds ↺ Regenerate; the free owner does not`, async () => {
       await openTab('premium', tabName);
-      expect((await screen.findAllByRole('button', { name: /↺ Reroll/ }, { timeout: 15000 })).length).toBeGreaterThan(0);
+      expect((await screen.findAllByRole('button', { name: /↺ Regenerate/ }, { timeout: 15000 })).length).toBeGreaterThan(0);
       cleanup();
       await openTab('free', tabName);
       // LIVENESS FIRST: the tab's own header beside where the button stands has rendered.
       await screen.findByText(ANCHOR[tabName], {}, { timeout: 15000 });
-      expect(screen.queryByRole('button', { name: /↺ Reroll/ })).toBeNull(); // anchored: the header text beside the button rendered just above
+      expect(screen.queryByRole('button', { name: /↺ Regenerate/ })).toBeNull(); // anchored: the header text beside the button rendered just above
     }, 60000);
   }
 });

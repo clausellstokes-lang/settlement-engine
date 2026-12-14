@@ -47,7 +47,7 @@ export default function SettlementDetailActions({
         title={canEdit
           ? (editMode
               ? 'Stop editing. Fields return to read-only display.'
-              : 'Edit dossier prose in place. Edited NPCs survive a reroll; the AI overlay passes them through.')
+              : 'Edit dossier prose in place. Edited NPCs are kept when NPCs are regenerated.')
           : 'Cartographer'}
       >
         {!canEdit ? 'Edit (Cartographer)' : (editMode ? 'Stop Editing' : 'Edit Dossier')}

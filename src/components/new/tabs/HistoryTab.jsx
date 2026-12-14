@@ -275,7 +275,7 @@ export function HistoryTab({settlement:r, narrativeNote, onReroll, publicDossier
               other padlocks"); the Reroll it wrapped stays, for a viewer who may roll. */}
           {onReroll && (
             <Button variant="gold" size="sm" onClick={onReroll} style={{marginLeft:'auto',flexShrink:0}}>
-              ↺ Reroll
+              ↺ Regenerate
             </Button>
           )}
         </div>

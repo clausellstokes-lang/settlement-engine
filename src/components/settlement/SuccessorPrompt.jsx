@@ -164,7 +164,7 @@ export default function SuccessorPrompt() {
                         {npc.name}
                       </div>
                       <div style={{ fontSize: chromeFontSize(FS.xs, mobile), color: SECOND, fontFamily: sans, marginTop: 2 }}>
-                        {officeAsHeld(npc) || 'Notable figure'}
+                        {officeAsHeld(npc) || 'Notable NPC'}
                         {npc.importance ? ` · ${npc.importance}` : ''}
                       </div>
                     </div>

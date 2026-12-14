@@ -129,7 +129,7 @@ function Runs({ cats, perCat, fabric = 0 }) {
   return (
     <div className="lk-page" data-look-page="main">
       <div className="lk-inst-roll">{cards}</div>
-      {fabric > 0 && <><h3 className="lk-group"><span className="lk-group__text">The fabric of the place</span></h3><div className="lk-inst-roll">{fab}</div></>}
+      {fabric > 0 && <><h3 className="lk-group"><span className="lk-group__text">The fabric of the settlement</span></h3><div className="lk-inst-roll">{fab}</div></>}
     </div>
   );
 }
@@ -219,7 +219,7 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
     expect(listOf(container).map((e) => [e.href, e.words])).toEqual([0, 1, 2, 3].map((i) => [`#hand-group-${i}`, `Group ${'abcd'[i]}`])); // without its count
     cleanup();
     const runs = await mount(<SectionList name="Hand"><Runs cats={['Crafts', 'Defense', 'Economy', 'Magic']} perCat={3} fabric={2} /></SectionList>);
-    expect(listOf(runs.container).map((e) => [e.href, e.words])).toEqual([['#institutions-run-crafts', 'Crafts'], ['#institutions-run-defense', 'Defense'], ['#institutions-run-economy', 'Economy'], ['#institutions-run-magic', 'Magic'], ['#institutions-run-fabric', 'The fabric of the place']]);
+    expect(listOf(runs.container).map((e) => [e.href, e.words])).toEqual([['#institutions-run-crafts', 'Crafts'], ['#institutions-run-defense', 'Defense'], ['#institutions-run-economy', 'Economy'], ['#institutions-run-magic', 'Magic'], ['#institutions-run-fabric', 'The fabric of the settlement']]);
     expect([LIST_MIN, RUN_MIN_CATEGORIES, RUN_MIN_HOUSES]).toEqual([4, 4, 12]);
   });
 
@@ -247,7 +247,7 @@ describe('THE SECTION LIST, LIVE: R1, R2, R9, R11, R12, R14 (what it reads) on E
   });
 
   test('R12, R14 · Institutions: the city lists its eleven runs whether a run prints its word once (F3) or on every card (S2 form B); the thorp none', async () => {
-    const WANT = ['Adventuring', 'Crafts', 'Criminal', 'Defense', 'Economy', 'Entertainment', 'Government', 'Infrastructure', 'Magic', 'Religious', 'The fabric of the place'];
+    const WANT = ['Adventuring', 'Crafts', 'Criminal', 'Defense', 'Economy', 'Entertainment', 'Government', 'Infrastructure', 'Magic', 'Religious', 'The fabric of the settlement'];
     for (const [id, want] of [['look-f3-institutions-city', WANT], ['look-institutions-city-b', WANT], ['look-f3-institutions-thorp', []], ['look-institutions-thorp-b', []]]) {
       const doc = samplePage(id);
       const html = (doc.querySelector('.lk-f3-column') ?? doc.querySelector('[data-look-page="main"]').parentElement).innerHTML;

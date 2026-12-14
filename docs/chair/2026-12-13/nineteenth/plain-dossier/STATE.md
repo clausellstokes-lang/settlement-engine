@@ -21,7 +21,19 @@ Seat: PLAIN DOSSIER 2, a builder of the nineteenth chair, seated at `55b53530f1c
      `tests/components/dossierPhoneFloorAllViews.test.jsx` (2), `tests/architecture/printedTradeListsRoute.test.js`
      (1), `tests/lint/styleShorthandLonghand.walker.test.js` (1), `tests/lint/sourceCitationIntegrity.walker.test.js`
      (1; the same findings, a declared line's number moved in two), `tests/components/displayEconStoresFacetTimber.test.jsx` (1).
-3. ONE WORD FOR ONE THING ON THE DOSSIER: next.
+3. THE MEASURE'S RENDERED ROWS (N-110 point 5 (b), built first as a ruling found on the record) AND ONE WORD FOR ONE
+   THING ON THE DOSSIER: BUILT, words only (old beside new in `OLD-NEW.md`, "PLAIN DOSSIER 2, UNIT 3").
+   - The War tab's sentence goes only while the Realm is closed: the doors promise an opened door renders what it
+     rendered before (`src/lib/underDevelopment.js`), so with the Realm opened the teaser is as before.
+   - The rename pencil is drawn by the style sheet (`::after`), so it is no letter of the name; it shows on hover and
+     focus as before, and stays hidden from a screen reader.
+   - THE NEW LOOK'S TWINS, cured in the same commit: `organic/DossierBar.jsx` (population), `organic/proving/`
+     `PeopleRoll.jsx` (Key NPCs, twice), `PowerRegister.jsx` (the head), `ServicesBill.jsx` (forge),
+     `InstitutionsRoll.jsx` (who it backs; the fabric's label). Six twins.
+   - Holders by name: 360 files (every test naming a changed file or pinning an old word): 48 red; run again after
+     the twins and the re-aims, with the four security holders that name a changed file (all four green): every red
+     identical on the base case for case (31 files; `base-red3`), but for the look's stored samples below.
+4. THE EXPORTS: next.
 4. THE EXPORTS: to come.
 5. THE CLOSE: to come.
 
@@ -33,9 +45,19 @@ Seat: PLAIN DOSSIER 2, a builder of the nineteenth chair, seated at `55b53530f1c
 | `tests/ui/cascadePreviewHonesty.test.jsx` | /commit has not run/ | "Preview. Not yet applied." | unit 2, the preview's full kind (the guarantee, that it is not yet applied, kept) |
 | `tests/lint/presumedThings.widened.register.json` | the row of "Queued for review. Commit it from the Change Dock." | (shrunk by `--shrink`: the line no longer names a thing) | unit 2 |
 
+| 22 test files of unit 3 (`personNamingRefusal`, `personRenameRefusalLine`, `settlementWorkbench`, `personRenameGuardWide`; `sectionRerollBoundary`, `npcRowLockToggle`, `peopleRollProves`; `playersCardCategoryWithheld`, `npcCardStanding`, `peopleRowsApart`; `powerTabSupport`; `heraldWanderersRegister`; `institutionsInverted`; `institutionsFabricGroup`, `sectionListLive`; `generalDeskTabFlow`; `doorsCuresTeasers`, `dossierDepthTabs`) | the old words: "how this town names", "in this town's text", "↺ Reroll", "Key Figures", "Who runs this place?", "one house or another", "Who this house stands behind", "The fabric of the place", "What the town is living through", "The place", "pop.", the War sentence | the new words, each as built; the War teaser's anchors re-aimed to its mark, which prints in the same paragraph | unit 3 |
+
+STORED PICTURES THAT RED, NOT TAKEN AGAIN (for the join's one taking): none red. The look's stored sample pages
+(`src/components/organic/samples/look/`, read by `tests/design/organicSectionList.test.jsx`) still carry the old heads
+("The fabric of the place", "Key Figures", "Who runs this place?", "pop."); that test stays green on them, so their
+one re-taking at the join brings them to the live words.
+
 Choices between two honest readings (N-96 (b)): the Foundry choice keeps its label and drops its install steps,
 whose home is the module's own README by ruling (c)(ii) (the Guide is the plain rest's lane); the view switch's
-tooltip keeps only its promise, "No credits used.", since the button's own label says the rest.
+tooltip keeps only its promise, "No credits used.", since the button's own label says the rest; "this town" in the
+rename refusals reads "this settlement" (the refusal speaks of any size); the event's "Generate" and the summary's
+"pop." read "Forge" and "population"; the printed dossier's year label takes the tab's lower case ("13 years ago"),
+which its 60pt column holds.
 
 ---
 

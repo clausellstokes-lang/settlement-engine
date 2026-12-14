@@ -27,6 +27,7 @@ import { sans, FS, SP, swatch, BODY } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
+import { tierNounFor } from '../../domain/display/stateProse/weaveBlock.js';
 
 const SLATE = swatch['#5A6E82'];
 const SLATE_BG = swatch['#E4E9EE'];
@@ -170,7 +171,7 @@ export default function WelcomeCreditCard({ saveId = null, onVisibilityChange })
         </div>
         {/* THE AI PASS BUTTON wears the launch skin (the owner, 2026-11-01, X-39). */}
         <Button variant="launch" size="md" onClick={onNarrate}>
-          Narrate this town
+          {`Narrate this ${tierNounFor(settlement?.tier) || 'settlement'}`}
         </Button>
         <Button variant="ghost" size="sm" onClick={onLater}>
           Maybe later
