@@ -42,13 +42,21 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // line of the tie, so neither the refused claim nor its twin stands there; r2r-hamlet-65 (Ravenpol, slavic, a culture no lane wires)
   // is the lowest r2r-hamlet of those cultures whose mentor tie prints the twin, the row's own predicate (was r2r-hamlet-14, Chan Chan
   // and Muluc Balam)
-  ['r2r-hamlet-65', 'Stepan Ivanov took Karolina Morozov in as an apprentice and taught them the trade', 'Stepan Ivanov took Karolina Morozov under their wing early and taught them the customs, the clients, and the names worth knowing.'],
+  // RE-PICKED BY THE PREMISE AGAIN (2026-12-14, NAME FORMS MEET 2, the fourth lane met; T-16 point 1 (d)): under the Slavic-inspired
+  // row r2r-hamlet-65's mentor pair (the same cards by id) draws another line of the tie; r2r-hamlet-16 (Oxteha, mesoamerican) is the
+  // lowest r2r-hamlet of any culture but the East-Asian-inspired whose mentor tie prints the twin (was r2r-hamlet-65, Stepan Ivanov
+  // and Karolina Morozov)
+  ['r2r-hamlet-16', 'Thirteen Crocodile took Ten Grass in as an apprentice and taught them the trade', 'Thirteen Crocodile took Ten Grass under their wing early and taught them the customs, the clients, and the names worth knowing.'],
   ['r2r-hamlet-3', 'Guta Müller has fallen on hard times', "Guta Müller has begun to count the debt Sabine Schröder owes among the boat-master's assets, and has had it written down before witnesses."], // NAMES-1 (CN2): two women, the role,
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS D 4): under the Mesoamerican-inspired row r2r-thorp-0's pair draws another line of
   // the tie, so neither the refused claim nor its twin stands there; r2r-thorp-599 (Inverburn, celtic, a culture no lane wires) is the
   // lowest r2r-thorp of those cultures whose tie prints the asking with its clause, the row's own predicate (was r2r-thorp-0, Cuauhtli
   // Ahau and Cosij Chan; there the second mention was the role, here the pronoun)
-  ['r2r-thorp-599', "Cael MacCarthy has asked Fionnuala O'Connor for a second favour before repaying the first.", "Cael MacCarthy has asked Fionnuala O'Connor for a second favour before repaying the first, which would put him two favours ahead."], // NAMES-1 (CN2): two people, the pronoun,
+  // RE-PICKED BY THE PREMISE AGAIN (2026-12-14, NAME FORMS MEET 2, the fourth lane met; T-16 point 1 (d)): under the Celtic-inspired
+  // row r2r-thorp-599's pair (the same cards by id) draws another line of the tie; r2r-thorp-160 (Pratopagus, latin) is the lowest
+  // r2r-thorp of any culture but the East-Asian-inspired whose tie prints the asking with its clause (was r2r-thorp-599, Cael
+  // MacCarthy and Fionnuala O'Connor)
+  ['r2r-thorp-160', 'Zosimus has asked Tertia for a second favour before repaying the first.', 'Zosimus has asked Tertia for a second favour before repaying the first, which would put him two favours ahead.'], // NAMES-1 (CN2): two people, the pronoun,
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS BUILD 8, SIGNED BY THE CHAIR, N-127 point 2 (d) on N-57 point 4 (a) (2)'s
   // ground): under the signed Greek-inspired lists r2r-hamlet-12's alliance draws another line, so neither the refused claim nor
   // its twin stands there; r2r-hamlet-2 is the lowest r2r-hamlet whose alliance prints the twin, the row's own predicate
@@ -56,7 +64,11 @@ const ROWS = /** @type {Array<[string, string, string]>} */ ([
   // RE-PICKED BY THE PREMISE AGAIN (2026-12-14, NAME FORMS D 4): under the Mesoamerican-inspired row r2r-hamlet-2's alliance draws
   // another line; r2r-hamlet-56 (Polavich, slavic, a culture no lane wires) is the lowest r2r-hamlet of those cultures whose alliance
   // prints the twin (was r2r-hamlet-2, Zipna Caan and Kan Cohuoh)
-  ['r2r-hamlet-56', 'The friendship is warm and public', 'Jiri Lebedev and Slavica Alexeyev are allies because each has reckoned what the other would cost as an enemy. The friendship is courteous, and it lasts only while that reckoning holds.'],
+  // RE-PICKED BY THE PREMISE AGAIN (2026-12-14, NAME FORMS MEET 2, the fourth lane met; T-16 point 1 (d)): under the Slavic-inspired
+  // row r2r-hamlet-56's alliance (the same cards by id) draws another line; r2r-hamlet-34 (Zoltandavan, steppe) is the lowest
+  // r2r-hamlet of any culture but the East-Asian-inspired whose alliance prints the twin (was r2r-hamlet-56, Jiri Lebedev and Slavica
+  // Alexeyev)
+  ['r2r-hamlet-34', 'The friendship is warm and public', 'Vangchug Jadaran and Günji Barlas are allies because each has reckoned what the other would cost as an enemy. The friendship is courteous, and it lasts only while that reckoning holds.'],
 ]);
 /** KEEP: [town, a true line that must still print] */
 const KEEP = /** @type {Array<[string, string]>} */ ([

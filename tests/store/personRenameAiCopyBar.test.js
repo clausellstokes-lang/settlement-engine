@@ -121,7 +121,9 @@ describe('K12-S13: THE BAR. On the bracketed people of the born corpora, after e
     // count alone, 245 -> 190 bracketed people, the Norse-inspired row's name forms drawing no whole name twice in a town.
     // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10; N-132 point 2 (a), signed for every row on either lane): 190 -> 178 bracketed
     // people, the Latin-inspired row's name forms drawing no whole name twice in a town.
-    expect(ROWS.people, 'the 178 (anti-vacuity: both corpora ran)').toBe(178);
+    // RE-PINNED 2026-12-14 (NAME FORMS MEET 2, the fourth lane met; the twentieth chair's T-20 point 3 (a)): 178 -> 76 bracketed
+    // people on the merged tree, the South-Asian- and the Mesoamerican-inspired rows' name forms beside the six above.
+    expect(ROWS.people, 'the 76 (anti-vacuity: both corpora ran)').toBe(76);
     expect(ROWS.keyedGoals, 'the goals keyed by id to the renamed person').toBe(163);
     expect(ROWS.keyedGoalsFollowInTheRecord, 'the record').toBe(163);
     expect(ROWS.keyedGoalsFollowInTheCopy, 'the copy, as the record').toBe(163);
@@ -167,8 +169,10 @@ describe('K12-S15 (F2): a copy narrated before the record lost a card: the shiel
     // THE FLOOR FALLS WITH THE COUNT (2026-12-14, NAME FORMS BUILD 9; SIGNED BY THE CHAIR IN ADVANCE WITHIN A BOUND, N-132 point 2 (a):
     // the round fifty next below the tree's count, never thirty or under): 186 people after the lost card, was more than 200.
     // NAME FORMS B 4 fell it the same way on the second lane (181 there). FALLS AGAIN 2026-12-14 (NAME FORMS MEET 1, the second lane
-    // met; N-132 point 2 (a), the same bound): 119 people after the lost card on the merged tree, was more than 150
-    expect(LOST.people, 'the bracketed people after the lost card (anti-vacuity)').toBeGreaterThan(100);
+    // met; N-132 point 2 (a), the same bound): 119 people after the lost card on the merged tree, was more than 150. SET 2026-12-14
+    // (NAME FORMS MEET 2, the fourth lane met; the twentieth chair's T-20 point 3 (a), the floor set to seventy): 75 people after the
+    // lost card on the merged tree, was more than 100
+    expect(LOST.people, 'the bracketed people after the lost card (anti-vacuity)').toBeGreaterThan(70);
     expect(Object.fromEntries(Object.entries(LOST.added).map(([a, l]) => [a, l.length])), 'added disagreement, by act').toEqual({});
   });
 });

@@ -407,10 +407,12 @@ describe('K12-S41: THE NAMED LIMIT the deletion brings (a printed refusal rather
   // RE-PICKED BY THE PREMISE (2026-12-14, NAME FORMS D 4): the Mesoamerican-inspired row names dp-hamlet-118's people by one name or
   // a day name read whole, so no surname stands alone there; dp-hamlet-170 (Velikoko, slavic, a culture no lane wires) is the lowest
   // plan-C hamlet of celtic or slavic whose prominent tie names one of its two people later by the surname alone, a surname no other
-  // card bears (was dp-hamlet-118, Jade Ahau)
-  it('C dp-hamlet-170: "Isidor Volkov" to "Volkov" (his surname alone) is REFUSED: his own later mention "Volkov" stands in `prominentRelationship.full`, a home that does not say by id it means him', async () => {
+  // card bears (was dp-hamlet-118, Jade Ahau). RE-AIMED BY CARD ID (2026-12-14, NAME FORMS MEET 2, the fourth lane met; T-16 point
+  // 1 (d)): the Slavic-inspired row names the same card (`npc_shepherd`) "Bogdan Vasilkov", and the premise holds on it (was "Isidor
+  // Volkov" to "Volkov")
+  it('C dp-hamlet-170: "Bogdan Vasilkov" to "Vasilkov" (his surname alone) is REFUSED: his own later mention "Vasilkov" stands in `prominentRelationship.full`, a home that does not say by id it means him', async () => {
     const rec = born.hamlet170;
-    expect(String(rec.prominentRelationship?.full || ''), 'the premise: his later mention in the prominent tie').toMatch(/(?<![\p{L}])Volkov(?![\p{L}])/u);
-    expect((await refused(rec, 'Isidor Volkov', 'Volkov')).kind).toBe('text');
+    expect(String(rec.prominentRelationship?.full || ''), 'the premise: his later mention in the prominent tie').toMatch(/(?<![\p{L}])Vasilkov(?![\p{L}])/u);
+    expect((await refused(rec, 'Bogdan Vasilkov', 'Vasilkov')).kind).toBe('text');
   });
 });

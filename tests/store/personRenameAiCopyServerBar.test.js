@@ -214,8 +214,12 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
     // people, the Latin-inspired row's name forms drawing no whole name twice in a town.
     // RE-PINNED 2026-12-14 (NAME FORMS MEET 1, the second lane met; N-132 point 2 (a), signed for every row on either lane): 178 -> 122
     // bracketed people on the merged tree, the Celtic-, the Slavic- and the Greek-inspired rows' name forms beside the three above.
-    expect(ROWS.people, 'the 122 (anti-vacuity: both corpora ran)').toBe(122);
-    expect(ROWS.refsAtNarration, 'the name-reference leaves that named the person at narration (anti-vacuity; the passes hand the model the first six to eight people)').toBe(40);
+    // RE-PINNED 2026-12-14 (NAME FORMS MEET 2, the fourth lane met; the twentieth chair's T-20 point 3 (a)): 122 -> 76 bracketed
+    // people on the merged tree, the South-Asian- and the Mesoamerican-inspired rows' name forms beside the six above.
+    expect(ROWS.people, 'the 76 (anti-vacuity: both corpora ran)').toBe(76);
+    expect(ROWS.refsAtNarration, 'the name-reference leaves that named the person at narration (anti-vacuity; the passes hand the model the first six to eight people)').toBe(21);
+    // RE-PINNED 2026-12-14 (NAME FORMS MEET 2, the fourth lane met; T-20 point 3 (a) read with the count above, as MEET 1 read it;
+    // named for the chair's veto): 40 -> 21, the references to the 46 fewer bracketed people (the fourth lane's rows).
     // RE-PINNED 2026-12-14 (NAME FORMS MEET 1, the second lane met; N-132 point 2 (a) read with the count above, as BUILD 9 and 10
     // read it; named for the chair's veto): 43 -> 40, the references to the 56 fewer bracketed people (the second lane's rows).
     // RE-PINNED 2026-12-14 (NAME FORMS BUILD 10; N-132 point 2 (a) read with the count above, as BUILD 9 read it; named for the
@@ -238,7 +242,7 @@ describe('K12-S14: THE BAR ON COPIES THE SERVER\'s OWN PASSES BUILT', () => {
   });
   it('(4) the put-back: the copy the server built comes back byte for byte for 244 of 245; the one is V dp-city-143, where the drop made TWINS (K12-S33 (8): renamed apart by id, a reference by name alone names the twin still and stays)', () => {
     expect(ROWS.backNot, 'not byte for byte').toEqual(['V dp-city-143 Rong Xu (the lady)']);
-    expect(ROWS.backByteForByte).toBe(121); // RE-PINNED 2026-12-14 (NAME FORMS MEET 1, the second lane met; N-132 point 2 (a)): 177 -> 121, as the 178 -> 122 above. RE-PINNED 2026-12-14 (NAME FORMS BUILD 10; N-132 point 2 (a)): 189 -> 177, as the 190 -> 178 above. RE-PINNED 2026-12-14 (NAME FORMS BUILD 9; N-132 point 2 (a)): 244 -> 189, as the 245 -> 190 above, the same one not back. RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): 262 -> 244, as the 263 -> 245 above
+    expect(ROWS.backByteForByte).toBe(75); // RE-PINNED 2026-12-14 (NAME FORMS MEET 2, the fourth lane met; T-20 point 3 (a)): 121 -> 75, as the 122 -> 76 above. RE-PINNED 2026-12-14 (NAME FORMS MEET 1, the second lane met; N-132 point 2 (a)): 177 -> 121, as the 178 -> 122 above. RE-PINNED 2026-12-14 (NAME FORMS BUILD 10; N-132 point 2 (a)): 189 -> 177, as the 190 -> 178 above. RE-PINNED 2026-12-14 (NAME FORMS BUILD 9; N-132 point 2 (a)): 244 -> 189, as the 245 -> 190 above, the same one not back. RE-PINNED 2026-12-13 (NAME FORMS BUILD 5; the nineteenth chair's N-43 point 4 (h), signed in advance within bounds, a name, a sentence, a count or a digest alone): 262 -> 244, as the 263 -> 245 above
   });
   it('(2) every leaf the copy shares with the record says what the record says (the mark and the id tokens out), after each act', () => {
     expect(SHARED).toEqual({});
