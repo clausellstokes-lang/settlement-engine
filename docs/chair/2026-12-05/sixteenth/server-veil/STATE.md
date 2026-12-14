@@ -3581,13 +3581,43 @@ SIGNED BY THE SEAT (N-96): nothing.
 ## ROW K (written 2026-12-14 10:50 UTC)
 ROW K: MEASURED. HOLDS.
 
+## FOR THE JOINER: THE MEETING WITH THE JOINED TREE, MEASURED, NOT MADE (written 2026-12-14 11:12 UTC; CONFIRMED)
+The join's tip read by name at 10:52 UTC: `lane/fifth-join-2026-12-13` at 94a279342d8d3f34d66b0d67d9d77609cdbab209. The lane's
+tip: 831ebd56696d78fc1b93f506267928cfdda887fe. Their merge base: b76253a2a572b09e5895bb26ef30ddd6963697b2. Git's own merge
+(`merge --no-commit --no-ff`) in a scratch worktree outside the repository, then aborted there. NO MERGE IS COMMITTED AND
+NOTHING IS RESOLVED ON THE LANE.
+FILES: the lane changes 55 since the base, the join 2,193; BOTH CHANGED, 5, each merged by git without a conflict (lines added
+and taken out on each side since the base):
+| file | lane | join | conflict |
+| --- | --- | --- | --- |
+| `scripts/mutation-coverage-manifest.json` | 8/0 | 300/0 | none |
+| `src/domain/display/galleryVeil.js` | 41/3 | 19/4 | none |
+| `src/lib/gallery.js` | 7/6 | 18/9 | none |
+| `tests/lib/gallery.test.js` | 3/4 | 13/1 | none |
+| `tests/security/printedFiguresOnPlayersPage.test.js` | 2/1 | 19/9 | none |
+CONFLICTS: 0. The join adds no migration; the merged tree's migration head is 217 (`validate:migration-head` exit 0).
+THE PACKET MANIFEST on the merged tree: `npm run validate:packets` exit 0 (257 packets, 0 READY).
+ON THE MERGED SCRATCH TREE, BY NAME (28 files: the lane's 26 arm files, the drift pin of the two allowlists
+`gallerySanitizeAllowlist.contract.test.js`, the edge guard `tests/architecture/engineCoreLazyEdge.test.js`): 568 of 569
+green, 27 of 28 files.
+| item | merged tree | the lane's tip alone |
+| --- | --- | --- |
+| the lane's arms, 26 files (the cost row `servedReadCost` among them, 6 of 6) | 25 of 26 files green; 1 case red, in `tests/security/servedFormerNames.pglite.test.jsx` (6 of 7) | that file 7 of 7 |
+| the drift pin of the two allowlists | 14 of 14 | green |
+| the edge guard | 3 of 3 | green |
+| eslint on the five files both sides changed | 1 error: `src/domain/display/galleryVeil.js` max-lines 803 of its ceiling 800 | 796 of 800 (the join's own: 783) |
+THE RED CASE'S CAUSE was measured in the scratch tree (the case run once with one comparison narrowed there, the file restored,
+sha256 9ed9db9d4f8586c80117da2eb19727f9c34580d1a68d6a30dc90d8e3425f0b5a equal before and after): a meeting of one of this
+lane's cures with the join's records, not a withheld thing served. Its particulars went to the chair by message only.
+BOTH REDS ARE THE CHAIR'S TO RULE: neither is cured here, and no ceiling is raised.
+
 ## SERVER-VEIL 31: RESUME PLAN (written 2026-12-14 10:50 UTC)
 | label | word |
 | --- | --- |
 | UNIT 2 | read by the chair: STANDS |
 | THE PROOFS FOR BOTH CURES | RUN ONCE AT 9a11a0403: WHAT DIFFERS IS EXACTLY THE GUARANTEED; THE TABLE EXACTLY THE TWO BODIES; THE COST ARM GREEN, ITS PIN UNMOVED |
 | ROW K | MEASURED: HOLDS |
-| THE MEETING WITH THE JOINED TREE | NEXT: measured, not made |
+| THE MEETING WITH THE JOINED TREE | MEASURED, NOT MADE: 0 conflicts; 2 reds on the merged tree (one arm case, one line ceiling); THE CHAIR'S WORD ASKED |
 A successor without this seat's messages starts here: read this section whole. Then THE MEETING WITH THE JOINED TREE, MEASURED
 AND NOT MADE: read `lane/fifth-join-2026-12-13` by name; in a scratch worktree outside the repository, git's own merge of the
 lane's tip with the join's tip; every file both sides changed, named; every conflict with its size; whether the merged tree's
