@@ -62,7 +62,8 @@ const KEEP = Object.freeze([
   ['r2r-thorp-0', 'Cosij Chan', 'male', 'the boat-headman', 'Headman Cosij Chan'],
   ['r2r-thorp-0', 'Cuauhtli Ahau', 'male', 'the camp foreman', 'Foreman Cuauhtli Ahau'],
   ['r2r-town-10', 'Tamara al-Hassan', 'female', 'the foundling-mother', 'Mother Tamara al-Hassan'],
-  ['r2r-hamlet-43', 'Indira Chatterjee', 'female', 'the headman', 'Mukhiya Indira Chatterjee'], // the culture's own word, unsexed
+  // the same card by id (`npc_village_headman`), renamed by the South-Asian-inspired row's forms (NAME FORMS D 2, N-96 (a))
+  ['r2r-hamlet-43', 'Yashodhadevi from Aryagiri', 'female', 'the headman', 'Mukhiya Yashodhadevi from Aryagiri'], // the culture's own word, unsexed
 ]);
 
 describe('TAIL-TITLES-2 KT1 · the honorific takes the holder\'s word (one face, one word)', () => {
