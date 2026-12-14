@@ -11,8 +11,8 @@ each a commit of its own with its pictures.
 
 | Surface | State | Commit |
 |---|---|---|
-| History (`src/components/new/tabs/HistoryTab.jsx`) | BUILT, pictures pushed | the commit that carries this line |
-| Daily Life (`DailyLifeTab.jsx`) | NOT BEGUN | |
+| History (`src/components/new/tabs/HistoryTab.jsx`) | BUILT, pictures pushed | `d09b37a12fa1f3a16ccde941a7fb3d12f342fd8e`; the close's cures in the commit that carries this line |
+| Daily Life (`DailyLifeTab.jsx`) | NOT BEGUN: it could not close whole inside this seat's line (see THE CLOSE) | |
 | Traditions (`TraditionsTab.jsx`) | NOT BEGUN | |
 | Relationships (`RelationshipsTab.jsx`) | NOT BEGUN | |
 
@@ -67,6 +67,25 @@ own `.lk-entry:first-child` rule lifts the rubric rule of `.lk-entry--crisis`); 
 back to a still-relevant event that stands first. The same lift may stand wherever a kit entry wearing `crisis` stands
 first in its list (the rebuilt Power register uses it): named for the kit's owner, not built.
 
+## THE CLOSE (CONFIRMED, 22:52 to 23:19 UTC)
+
+`tests/design` whole: 8 red in 5 files at this tip, THE SAME 8 BY NAME at the base (a clean worktree at `374158f6fd`):
+`deepCraftKillList` (2), `dossierDeviceCeilings` (1), `organicHousesTowns` (2), `organicPeopleTowns` (2),
+`organicSamples` (1). `tests/lint` whole: 57 red in 25 files at the base; at the History push 61 in 28, the four more
+all this seat's and cured in the close's commit, each run again by name green: `houseDescReader.walker` (the event's
+sentence was read as `v.desc`, which the guard of a house's description reads by its name: the view hands it as
+`sentence`); `rawColorLiteral` (the exact budget fell by fifteen, the History tab's own literals: banked 1168 to 1153);
+`sourceCitationIntegrity.walker` ARM 1 (a comment of `dossierMountRegistry.walker.test.js` cited `HistoryTab.jsx:230`
+and `:252`, past the rebuilt file's end: reworded to name the two folds without a line) and ARM 2 (a dated row of
+`docs/FABLE_VALIDATION_QUEUE.md` cited `HistoryTab.jsx:252-313`: re-addressed without a line, its meaning kept and the
+re-addressing dated in the row).
+
+DAILY LIFE NOT BEGUN: at the History push this seat stood at about 215,000 of its 300,000 line. Daily Life mounts
+`DeskLines` from `EconomicsGlance.jsx` (the Economics tab's file, the switch's), so its desk lines must be drawn from the
+kit in the surface itself and the part named for the joiner; with 27 test files that name it, its security case and its
+pictures, it would not close whole inside the line (LOOK-ALL-COMMON point I.2: a surface that cannot close whole is not
+begun).
+
 ## FOR THE OWNER (each line his to strike)
 
 The visible lines that moved, old beside new, are in `OLD-NEW.md`: the heads in the kit's sentence case; "↺ Regenerate"
@@ -90,6 +109,9 @@ Every file outside docs, a row a file:
 | `tests/lint/chartProportionCensus.walker.test.js` | two History rows out: the strip is the kit's timeline |
 | `tests/lint/noClampOnDossierText.walker.test.js` | one History row out: the strip's nowrap left with the old strip |
 | `tests/lint/nameListColumns.walker.test.js` | three History rows in: the look's three inline runs |
+| `tests/lint/rawColorLiteral.test.js` | the budget banked 1168 to 1153 (History's literals); another look lane that removes literals moves the same line: the joiner takes the joined tree's measure |
+| `tests/lint/dossierMountRegistry.walker.test.js` | one comment reworded (a citation of the old History tab's lines) |
+| `docs/FABLE_VALIDATION_QUEUE.md` | one dated row re-addressed (a citation of the old History tab's lines) |
 
 Parts the tab mounts that other surfaces also mount, NOT CHANGED: `primitives/CardVoice.jsx` (its DM line keeps its own
 left edge, drawn by the part); `new/NarrativeNote.jsx`; `primitives/EntityLink.jsx` (handed the look's link style, as
@@ -117,6 +139,9 @@ read that the old tab did not read; no raw id is printed (the event's address is
 | `tests/lint/chartProportionCensus.walker.test.js` | rows `history-timeline-dot`, `history-timeline-year-label` | out | the drawn run left the tab's file (the kit's timeline places it) |
 | `tests/lint/noClampOnDossierText.walker.test.js` | History `nowrap: 1` | out | the nowrap left with the old strip |
 | `tests/lint/nameListColumns.walker.test.js` | | `segments`, `strip.points`, `t.factions`: inline-run | three list sites the look's forms add |
+| `tests/lint/rawColorLiteral.test.js` | `BUDGET = 1168` | `1153`, with its dated note | the History tab's fifteen literals left (a shrink, banked) |
+| `tests/lint/dossierMountRegistry.walker.test.js` (a comment) | "`HistoryTab.jsx:230`/`:252`" | "two in the History tab, cut when LOOK WORLD A 1 set it in the kit's folds" | the cited lines left with the old tab |
+| `docs/FABLE_VALIDATION_QUEUE.md` (a dated row) | "`HistoryTab.jsx:252-313`" | "`HistoryTab.jsx` (its events' list, then at lines 252 to 313; re-addressed 2026-12-14 by LOOK WORLD A 1, the tab rebuilt)" | the cited lines left; the guard's set can only fall |
 | (a choice, N-96 (b)) | a still-relevant card's coloured ground | the kit's one rubric rule (`Entry`'s `crisis`) | the cheapest honest mark the kit has for a state with no word |
 
 ## FOR THE ONE SIGNING (nothing re-recorded here)
@@ -138,8 +163,10 @@ Daily Life, Traditions, Relationships (the next units). The kit's first-child li
 
 1. Read COMMON-TWENTIETH, LOOK-ALL-COMMON, this seat's start file, and the chair's file from T-21 on (the record,
    `lane/chair-2026-11-08`). Fetch this branch; `git rev-parse HEAD` must equal its remote tip.
-2. The base figures above are the lane's (N-96 (d)): run only the files the next surface touches.
-3. Next surface: DAILY LIFE (`src/components/new/tabs/DailyLifeTab.jsx`), then TRADITIONS, then RELATIONSHIPS (its four
+2. The base figures above are the lane's (N-96 (d)): run only the files the next surface touches. The lane's tip is the
+   commit that carries this STATE; History is whole on it.
+3. Next surface: DAILY LIFE (its `DeskLines`, from `EconomicsGlance.jsx`, is the Economics tab's part: draw the same
+   lines from the kit in the surface and leave the part as it is, named FOR THE JOINER) (`src/components/new/tabs/DailyLifeTab.jsx`), then TRADITIONS, then RELATIONSHIPS (its four
    ties' rows that print a person's office: rebuilt as they print today, their new lines named FOR THE JOINER). Each:
    its view file beside it (derivations unchanged), its own sheet `src/styles/organic<Name>.css`, its guard
    `tests/ui/<name>LookMount.test.jsx` red first with one plant, the tests that name it run by name, form re-aims listed,

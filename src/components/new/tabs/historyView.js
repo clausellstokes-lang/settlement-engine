@@ -74,7 +74,7 @@ export function eventOf(evt, h) {
   const sev = typeof evt.severity==='string'&&evt.severity.length>2 ? evt.severity : null;
   const {label:typeLabel, name, desc} = eventTitle(evt);
   return {
-    name, desc, sev,
+    name, sentence: desc, sev,
     typeLabel: !String(name||'').toLowerCase().includes(String(typeLabel||'').toLowerCase()) ? typeLabel : null,
     open: eventHasOpenThread(evt, h),
     when: yearsAgoWords(evt.yearsAgo),

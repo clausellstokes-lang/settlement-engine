@@ -95,7 +95,7 @@ export function HistoryEventCard({evt, h, isExp, onToggle}) {
         {v.typeLabel && <> <ClerksWord>{v.typeLabel}</ClerksWord></>}
         {v.sev && <span className="lk-entry__parts"><span className="lk-history-scale">{v.sev}</span></span>}
       </p>
-      <div className="lk-entry__desc"><p><HistoryMentions text={v.desc} selfId={evtId}/></p></div>
+      <div className="lk-entry__desc"><p><HistoryMentions text={v.sentence} selfId={evtId}/></p></div>
     </>
   );
   // The fold's line is the card's own control: its press goes to the tab (one card open at a time), never to the
