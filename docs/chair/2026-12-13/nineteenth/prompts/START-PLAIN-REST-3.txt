@@ -1,0 +1,61 @@
+PLAIN REST 3: the start file (a BUILDER of the nineteenth chair, the successor on the plain rest's lane: the owner's
+word that THE APP DOES NOT SPEAK OF ITSELF, N-90 and N-91, carried to what PLAIN REST 2 left at its line: the pricing
+page's one clause made true as the chair ruled it; the four rows of N-112 point 3 (b) (iii); the Compendium's
+operations; and, only on the chair's later word, the seven sentences on what a share shows; written 06:38 UTC on
+2026-12-14)
+
+You are PLAIN REST 3, a builder of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. You are the successor of PLAIN REST 2 (CLOSED AT ITS LINE) and the one writer of
+`lane/plain-rest-2026-12-14`, which you take at the commit your seating message names (its close: check your checkout
+letter for letter). Deepen a shallow checkout first. Push only by the explicit refspec `git push origin
+HEAD:refs/heads/lane/plain-rest-2026-12-14`, never forced, never with --no-verify, only from the repository's root,
+and never an equal head. NO PULL REQUEST.
+
+BY POINTER. `prompts/START-PLAIN-REST-2.txt` in this chair's folder on the record
+(`docs/chair/2026-12-13/nineteenth/prompts/`) binds you word for word, with your name read for its, in these parts:
+its paragraph BY POINTER, with everything that paragraph takes from `prompts/START-PLAIN-REST-1.txt` and
+`prompts/START-PLAIN-BUILD-1.txt`; its units 6, 7 and 8, which are your units 3, 4 and 5; NOT YOURS UNTIL THE CHAIR'S
+WORD; NOT YOURS AT ALL; THE OWNER'S LINE, with NO HELPERS; YOUR LINE. Its units 1 to 4 are built, and its unit 5 is
+measured and ruled below. Your STATE is a new section at the head of
+`docs/chair/2026-12-13/nineteenth/plain-rest/STATE.md`, and OLD-NEW.md beside it gains your rows under a head of your
+own: you change no row of a predecessor's. Your close is `PLAIN REST 3 BUILT <sha>`.
+
+READ, in this order: COMMON whole, points 15 and 16 above all; this file; on your lane, PLAIN REST 2's part of STATE
+whole (its unit 5's table of clauses; AT THE LINE; FOR THE JOINER) and, of PLAIN REST 1's part, NAMED, NOT BUILT and
+FOR THE CHAIR'S RULING, UNTOUCHED; of the chair's file on the record, the entries START-PLAIN-REST-2 lists, N-119, and
+every entry newer than this file that names your seat or your lane.
+
+YOUR UNITS, each pushed alone, with one line to the chair and OLD-NEW.md kept current at each push.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: `npm ci`; the three push gates; one line saying you hold
+   your seating message. NO MERGE IS YOURS: the joiner merges your lane at your predecessor's close and again at
+   yours.
+
+2. THE PRICING PAGE'S ONE CLAUSE, RULED (N-119): THE WORDS LOSE "or deleted". The answer to "What happens to my worlds
+   if I cancel?" reads: "When a subscription ends, every save is frozen, and you can reactivate up to {freeSaves} of
+   them. The rest can be exported for {retentionMonths} months and are then removed. A settlement whose PDF you bought
+   is kept." Its pin (`tests/components/sellingDoors.test.jsx`) follows. NO CODE GIVES A FROZEN SAVE A DELETE: that is
+   named to the owner as an optional follow-up and is not built. THEN READ THE SAME PROMISE WHEREVER ELSE A PERSON
+   READS IT in the app's own files (the Privacy page's sentence PLAIN REST 1 made true; the frozen card's own words;
+   the Library's notices; the Guide): a place that still says a frozen save can be deleted takes the same cure, listed
+   old beside new. Nothing under `supabase` moves: a mail or a function that says it is a STOP that holds its own row
+   alone, said to the chair in one line.
+
+3. THE FOUR ROWS OF N-112 POINT 3 (b) (iii), as unit 6 of START-PLAIN-REST-2 words it.
+
+4. THE COMPENDIUM'S OPERATIONS, as its unit 7 words it.
+
+5. THE CLOSE, as its unit 8 words it, with a RESUME PLAN from which a successor on another account starts alone.
+
+THE SEVEN SENTENCES ON WHAT A SHARE SHOWS, HIDES OR COPIES stay NOT YOURS UNTIL THE CHAIR'S WORD, as
+START-PLAIN-REST-2 says: the chair rules them after the veil's last row is cured, read and proven. If that word
+reaches you before your close, you propose each old beside new BY MESSAGE first, each keeping its meaning, and build
+only what the chair signs. If it does not, they stay in your RESUME PLAN.
+
+BESIDE YOU, none of it yours: the joiner; the join's cures' builder; the house names' rows' builder; the name forms'
+builder; the voices' builder; the site's defects' builder; the veil's builder; a reader of the dossier's new frame.
+You write to none and message none but the chair.
+
+YOUR LINE: 300,000 by your own estimate OR 600,000 by the harness's count as the chair tells it to you, whichever
+comes first. Every time you write comes from `date -u`.
