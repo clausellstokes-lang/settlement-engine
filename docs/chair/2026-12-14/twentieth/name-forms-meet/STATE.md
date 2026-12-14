@@ -85,6 +85,22 @@ THE PROOF OF THE MEETING (start file point 3):
   `councilSeatsOfTheKind`, `tailTies3Batch1`), 679 tests: before the pins, 43 red. 36 are red at the base AND at the second
   lane's tip, case for case (both lanes' own); the 7 others are the pins above. After the pins: the 36 alone.
 
+## UNIT 5, A LOWER-CASE OPENING PART AT A SENTENCE'S HEAD (T-4 point 4 (c)): MEASURED, NOT BUILT (by message, 18:5x UTC)
+
+Over the merged tree at `24c561ce1` (a probe outside the repository, plain node): the census's banked r2 720 and ten fresh a
+size of each wired row (`nfu5-<culture>-<size>-<i>`), 1,080 births, 742 of the six wired rows (Germanic 129, Norse 118, Latin
+123, Celtic 121, Slavic 124, Greek 127) and Arabic's 60 as a control of today's shape. Every string of each record split into
+sentences; a sentence OPENS WITH A LOWER-CASE PART where its first words are a lower-case-led tail of a card's name in the same
+town ("ingen Irial", "son of Eukrates", "von Falkenburg", "al-Rumi"), the next character no letter.
+- THE LOWER-CASE PARTS THE ROWS PRINT: Celtic "mac", "ingen", "ap", "ferch"; Germanic "von"; Greek, Latin and Slavic "son of",
+  "daughter of", "of"; Arabic's today's names "al-" and "ibn".
+- AT A SENTENCE'S HEAD: NONE, in every row and in the control (0 of 742 births; the same parts stand inside a sentence 37,600
+  times in the six rows, 6,129 in Arabic's). The capitalised form ("Von ...", "Ingen ...") at a head: none (one match, "The Grey
+  Council", is no person). A person of such a name opens a sentence by the whole name (Celtic 3,852 sentences, Greek 8,543,
+  Latin 897, Norse 1,606, Slavic 1,182) or by the given name.
+- So the case T-4 point 4 (c) names is the Arabic-inspired ROW's own (NAME FORMS C 2 measured it at three sentences in eighteen
+  births on its lane): it is measured again at the third lane's meeting, by the same probe.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -107,6 +123,11 @@ lists (`bar3People2Rows` 1, `bar3PeopleTies` 2, `holderTitleForms` MOVE 1, `pers
 - The council's third town (Aryakudi, South-Asian-inspired) and the lower K12-S3 carriers rest on rows the fourth and the third
   lanes wire: made again at those meetings.
 
+## THE CLOSE (NAME FORMS MEET 1)
+
+MERGED: the second lane at `f185919a9a08` (merge `7d3420111`). WAITING, each when the chair names its tip: the fourth lane and
+the third. Unit 5 measured and sent. Nothing unpushed; the remote equal to the head at this STATE's push.
+
 ## RESUME PLAN (NAME FORMS MEET 1's, current: a successor on another account starts here alone)
 
 Read COMMON-TWENTIETH, the start file, this STATE, the chair's hand-off from T-5 on (every entry naming this seat or this lane).
@@ -124,6 +145,7 @@ other culture beside the base.
    and the Mesoamerican-inspired rows) and the third (`lane/name-forms-c-2026-12-14`: the Arabic- and the Steppe-inspired), each
    the same way: read by name in the same step, git's own merge, every lane's rows and hunks kept, the pins made again, the
    proof (a) to (d), pushed alone with one line to the chair.
-3. MEANWHILE, UNIT 5: a lower-case opening part at a sentence's head (T-4 point 4 (c)), MEASURED, NOT BUILT, over the merged
-   tree's births by row and by part, sent by message with three sentences a row.
+3. UNIT 5 IS MEASURED AND SENT (above): none at a head on this tree. At the third lane's meeting, measure it again over the
+   Arabic-inspired row (the same probe: every lower-case-led tail of a card's name at a sentence's head) and send it; build
+   nothing of it before the chair rules.
 4. Never: wiring or re-ruling a row, the strays' unit, one people a town, the culture to be made two, the meeting with the join.
