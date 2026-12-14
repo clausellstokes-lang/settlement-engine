@@ -93,15 +93,91 @@ base, 2 cases, on exactly `processorMatch.js -> institutionCategory.js [coherenc
 THE RED-FIRST ARM OF UNIT 3 is the first class above with `engineCoreLazyEdge.test.js`; of unit 4, the second class. No new
 guard is written where these redden.
 
+## UNIT 3, THE TWO LAZY CHUNKS LEAVE THE FIRST PAGE (06:16 UTC)
+
+THE GUARANTEE: NO CHUNK OF THE FIRST PAGE IMPORTS `coherence-lazy` OR `data-lazy` STATICALLY, AND THE FIRST PAGE'S CHUNKS
+ARE BY NAME THE ONES IT HAD BEFORE MERGE 15 (index, engine-core, data, vendor-react, vendor-state, kernel,
+content-identity, vendor-icons).
+
+THE CURE, ONE LINE AND ITS NOTE, `vite.config.js` alone: `src/domain/institutions/processorMatch.js` joins
+`FIRSTPAINT2_LAZY_DOMAIN` on `institutionCategory.js`'s own line (so no cited line of the file moves), excised from the
+derived engine-core grouping and pinned to `coherence-lazy` beside the one module it reads from there; the note at the
+file's foot says why. Placement only: no source module changed. It is the remedy the standing guard names in its own
+words ("Excise and pin the importer"), the config's FIRSTPAINT-3 and FIRSTPAINT-4 convention: no module of the first page
+imports `processorMatch.js`; its two importers (`resource-chains`, `convergence`) already import `coherence-lazy`, so no
+chunk gains an edge.
+
+THE THREE READINGS, MEASURED (each a full build; the first page by the three functions):
+
+| reading | chunks | raw | gzip | Brotli | engine-core raw |
+|---|---|---|---|---|---|
+| the base | 12 | 3,712,027 | 1,059,555 | 860,212 | 347,018 |
+| (a) `ALL_CATALOG_NAMES` moved verbatim to a leaf both sides read (scratch worktree, never committed) | 8 | 1,308,056 | 411,481 | 344,510 | 347,138 |
+| (b) `institutionCategory.js` off the lazy list, riding engine-core (scratch worktree, never committed) | 8 | 1,309,322 | 411,945 | 344,958 | 348,403 |
+| **(c) `processorMatch.js` excised and pinned beside it: BUILT** | **8** | **1,307,501** | **411,350** | **344,448** | **346,595** |
+
+(c) puts the fewest bytes on the first page: 555 raw fewer than (a), 1,821 fewer than (b), and 423 fewer on engine-core
+than the base, since the join's own code leaves the page.
+
+PROVED:
+
+- THE REDS OF THE MEASURE'S FIRST CLASS GREEN after the build: `bootSmoke` (the bundle boots: no cycle, every chunk
+  initialises, the shell mounts), `accountGalleryLazy`, `cultureProfilesLazy`, `engineChunkLazy` FORTUNE U6 and U5c,
+  `vendorPdfLazy` ARCH car 2 (2). All 79 files of `tests/build` run by name with `VERIFY_DIST=1`: 27 failed cases at the
+  base, 20 after; the 7 gone are those. Of the 20 left: the first-paint budgets (3), read below; the supply's tables (3,
+  unit 4's); ANOTHER'S as classed in unit 2 (14).
+- `tests/architecture/engineCoreLazyEdge.test.js`: red at the base (2), green after (3 of 3).
+- ONE PLANT: the row taken back off the line (the cut edge put back) reddens `engineCoreLazyEdge.test.js`, 2 cases, on
+  `processorMatch.js -> institutionCategory.js [coherence-lazy]`; the file's sha256 equal again after
+  (`eb59abb4e739d7cf3ab03f6a0d719e564333ecdd8878b1a019827763e300db61` before and after).
+- THE BIRTHS EQUAL: no source module changed (`git diff --stat`: `vite.config.js` alone), and all six worker bundles
+  (`generation.worker`, `customContentPreview.worker`, `advanceInterval.worker`, `advanceWorkerClient`, `pdfRender.worker`,
+  `pdfWorkerShim`) are byte-identical by sha256 at the base and after the cure. The app generates through those bytes, so
+  no birth can move. No towns were generated separately: the generating code is the same bytes (a choice of the proof's
+  form, named below).
+- The source tests that read `FIRSTPAINT2_LAZY_DOMAIN` or the join (`factHomesLazy`, `close7SickCare`, `dailyLifeOffice`,
+  `tests/joins/chains`, `tests/joins/labelJoins`, `engineCoreLazyEdge`): 123 of 123 green.
+- The three gates: in the hook at this push.
+
+THE FIRST-PAINT BUDGETS, STILL RED, READ: raw 1,307,501 against 1,175,492; gzip 411,350 against 373,999; Brotli 344,448
+against 313,994. The tree before merge 15 already stood over the raw budget (1,223,357). Beside that tree, by chunk:
+`data` +75,325 raw (the supply's tables, about 64,600 of it, are unit 4's), `engine-core` +4,665, `index` +4,154; every
+other chunk equal. No ceiling is raised or taken again: the rest is HELD FOR THE JOIN'S ONE SIGNING, listed below.
+
 ## THE TABLE OF UNITS
 
 | unit | what | state |
 |---|---|---|
 | 1 | the base | BUILT `911cb8013` |
-| 2 | the measure | this commit |
-| 3 | the two lazy chunks leave the first page | to build |
+| 2 | the measure | BUILT `bebc0e05c` |
+| 3 | the two lazy chunks leave the first page | this commit |
 | 4 | the supply's tables (row A1) | to build after 3 |
 | 5 | the close | |
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| the choice (COMMON point 16 (b)) | the brief's two readings (a leaf; the listed module off the list) | a third: the IMPORTER excised and pinned beside the module it reads | the standing guard's own remedy and the config's convention; measured, it puts the fewest bytes on the first page (unit 3's table); sent to the chair at step 1 for its overrule |
+| the choice (COMMON point 16 (b)) | births compared by towns generated | births held by the six worker bundles byte-identical and no source module changed | placement only; the generating code is the same bytes |
+
+## LISTED FOR THE JOIN'S ONE SIGNING
+
+| what | figure | the test that holds it |
+|---|---|---|
+| the first-paint raw budget | 1,175,492 against 1,307,501 after unit 3 (1,223,357 before merge 15) | `tests/build/vendorPdfLazy.test.js` |
+| the first-paint gzip budget | 373,999 against 411,350 after unit 3 (391,386 before merge 15) | the same |
+| the first-paint Brotli budget | 313,994 against 344,448 after unit 3 (328,153 before merge 15) | the same |
+
+## FOR THE JOINER
+
+- Changed on this lane: `vite.config.js` (one row on line 485, beside `institutionCategory.js`; one note appended at the
+  file's foot); this STATE. `vite.config.js` and the files under `tests/build` are this lane's alone among the running
+  seats. A merge keeps the row on line 485 and the foot note; no other line of the file moves.
+
+## NAMED, NOT BUILT
+
+- (none yet)
 
 ## RESUME PLAN
 
@@ -109,4 +185,10 @@ A successor on another account starts here alone. Read COMMON
 (`docs/chair/2026-12-13/nineteenth/COMMON-NINETEENTH.md` on `lane/chair-2026-11-08`) and the start file above whole; then
 this file. Make the checkout at this lane's remote tip, `npm ci`, `npm run build`, then run the files under
 `tests/build` by name with `VERIFY_DIST=1` (`sh scripts/gate-tail.sh`). Go on from the first unit of the table above
-that is not BUILT.
+that is not BUILT. The first page is measured by `vendorPdfLazy.test.js`'s three functions; a scratch copy of them, and
+a build report that wraps the repository's config with one plugin writing each chunk's modules and Rollup's
+`getModuleInfo().importedIds`, are each a few dozen lines and are rewritten from that description (never committed).
+UNIT 4 NEXT: one build and one reading of the three edges into `listEntryGoods.js` (JOIN CURES 5's STATE, row A1, at
+`1a3eebe6ce41`); a cut only by one pure helper moved to a leaf that imports no table; otherwise the chair's signed
+admission in `tests/build/engineChunkLazy.test.js` and `tests/build/supplyTablesLazy.test.js` as the start file's unit 4
+words it, with one plant.
