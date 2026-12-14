@@ -28,9 +28,9 @@ SPEAK OF ITSELF (COMMON point 15; N-90, N-91, N-96), carried to the rest of the 
 | 5 | STATE-LAYER, DM-SCREEN, SCREENS | DONE `261d33e864` |
 | 6 | one merge of the fifth join's tip at `b595eb48f196` (the chair's message of 01:47 UTC) | DONE `e15abc98e3` |
 | 7 | SHELL+NAV | DONE `6b423fdfcc` |
-| 8 | ABOUT, FOOTER, FOUNDERS, ROADMAP, OUTSIDE-SITE, LIB+CONFIG rows a person reads | DONE (this commit) |
+| 8 | ABOUT, FOOTER, FOUNDERS, ROADMAP, OUTSIDE-SITE, LIB+CONFIG rows a person reads | DONE `30ffe21c7b` |
 | 9 | EMAILS, SERVER-REPLIES: listed in `FOR-THE-OWNER-HOSTED.md`, not built | DONE (this commit), out of order: a list alone, made beside unit 4 |
-| 10 | the close | |
+| 10 | the close; the privacy page's one sentence (the chair's message of 04:05 UTC) | DONE (this commit) |
 
 ## UNIT 2: THE LIBRARY AND THE ERRORS (69 rows of the count)
 
@@ -211,6 +211,91 @@ line undeclared, its old row stale), found in unit 5 and cured in unit 5's commi
   BACK, with its key and its four pins, since the mark is RULED-1 row F's and the words' rule book keeps the footer's
   mark the owner's to decide (section 2, point 6). Listed for the chair at the close.
 
+## THE CLOSE (unit 10, 04:44 UTC on 2026-12-14)
+
+- THE PRIVACY PAGE'S ONE SENTENCE (the chair's message of 04:05 UTC), BUILT: "If a paid plan lapses, every save is
+  frozen and you can reactivate up to {FREE_SAVE_LIMIT} of them; the rest enter a three-month retention window." Read
+  first against the code: at a lapse `supabase/migrations/023_explicit_models_and_plan_retention.sql` lines 86 to 93
+  freeze every active save (`inactive_plan`) with a retention date three months on (line 63); a free account's
+  reactivation refuses at 3 active saves (lines 137 to 143). The rest of the paragraph stands letter for letter. Its pin
+  `tests/copy/pins/legal-privacy.txt` line 28 follows it; `tests/copy/legalTextPin.test.jsx` green before and after.
+  THE SAME FALSE PROMISE ON THE PRICING PAGE ("When a subscription ends, the free tier's {freeSaves} saves stay
+  active.", `src/copy/pricingPage.js` line 171, pinned in `tests/components/sellingDoors.test.jsx` line 131): PLAIN
+  BUILD 4's, named.
+- THE STORE'S DESTROY REFUSAL ("... pass its exact name as confirmName ..."): STANDS, NO ROW (the chair's message of
+  04:05 UTC point 2 (a)). No surface prints it: the Library's control keeps its button disabled until the typed name
+  equals the very name the store checks (`DestroySettlementControl.jsx` lines 63 to 65, 78, 127), so the store's
+  refusal never reaches a person.
+- THE HELPERS (the chair's message of 04:05 UTC point 3): each unit's reading and editing was done by an agent this
+  session started inside itself (the Agent tool), one at a time, one per unit, beside one for the hosted list and one
+  for the owed piece: eight in all. By N-100 point 1 they are part of the count of ten; each finished its work before
+  the message reached the seat, and none was started after it. The seat read every diff, built the rulings' rows by
+  hand, and put back what went too far (the operation label, the footer's mark).
+
+### NAMED, NOT BUILT
+
+| what | why | for |
+|---|---|---|
+| The recovery after a credit error opens the welcome card that promises a free narrative (`src/components/OutputContainer.jsx` lines 782 to 789) | the chair's ruling of 04:10 UTC: the welcome's words stand where its own card shows them; the fault is the trigger | the plain surface's last seat, red first, one plant |
+| The Compendium's 152 operation descriptions, with the label "Generate a settlement" and ten one-word words among them | the chair's message of 04:05 UTC point 2 (b) | the plain surface's last seat |
+| The footer's mark "Simulated from constraints." | of none of the five kinds by COMMON point 15, but RULED-1 row F's, and the words' rule book keeps the footer's mark the owner's to decide | the chair and the owner |
+| The two library rows under (c) (the campaign strip's "next Advance"; the paused advance's delete refusal) and the paused advance's line in a settlement's event composer | N-107 point 5 (c): no person at launch holds a campaign made before the Realm closed | none |
+| Rows reported under (c), each naming a closed thing with no mark: the share dialog's "Live: the gallery page follows every save and every advance."; About's "The simulation moves world-level state" with its why-trace pair; the Compendium's Living World search title and description; the gallery hub's "The Most Alive Worlds"; the Faith refusal's "Deities come from your custom Compendium."; the export's "private custom content" | not built under (c) | the doors' lane |
+
+### FOR THE CHAIR'S RULING, UNTOUCHED (ruling (d), the chair's message of 02:41 UTC point 4)
+
+| where | the sentence, in part | what it carries |
+|---|---|---|
+| a settlement's unlisted link's page | This link is private; the town is not listed in the gallery through it. | "town" |
+| the party link's bar | ... do not see the houses the town hides by default, such as criminal houses. | "houses", "town" |
+| curate for visitors | A criminal or clandestine house is the exception: it can be hidden whole. | "house" |
+| share, the narrated version (two) | ... the raw simulation ... | "simulation"; "below" |
+| share, the import box | An import copies the public dossier as the server sends it ... | "the server" |
+| the party link's live box | ... see your changes within a few seconds. | a forecast (the poll is 5 s) |
+| THE SHARE DIALOG'S ONE LINE | Live: the gallery page follows every save and every advance. | the closed Advance, no mark |
+
+### WHAT WAS NOT BUILT, BY SURFACE AND COUNT
+
+| surface | not built | why |
+|---|---|---|
+| LIBRARY, ERRORS | 14 closed door; 2 under (c); 3 (d), 3 (e), 2 (k) untouched | rulings (c), (d), (e), (k) |
+| GALLERY, SHARE | 31 closed door; 1 operator's; 16 (d); 1 the doors' lane's | the Maps and Campaigns tabs, a campaign's party link, the map's share editor |
+| ACCOUNT | 3 closed door; 1 operator's; 17 (e); 1 (k) | the doors' lane's forms; consents and money stand |
+| STATE LAYER, SCREENS | 57 closed door; 63 operator's; 152 the Compendium's descriptions; 1 no surface | as above |
+| SHELL | 13 closed door; 15 print nowhere (left in place); 29 (k); 1 the welcome's trigger | as above |
+| ABOUT, FOOTER, FOUNDERS, ROADMAP, OUTSIDE, SETTINGS | 28 closed door; 92 operator's; 33 not words; 14 (d), 4 (e); 5 the doors' lane's; 10 (k); 6 under (c); 1 the footer's mark | as above; outside the site nothing was false or named the closed |
+| EMAILS, SERVER REPLIES | 227 rows listed in `FOR-THE-OWNER-HOSTED.md`, none built | under `supabase`: the owner's and HOSTED 1's |
+
+THE SURFACES ONLY A CLOSED DOOR REACHES, NOT BUILT (ruling (c)): the Realm and its map, the custom content page,
+shared maps, a shared campaign: 146 rows across the units (14, 31, 3, 57, 13, 28).
+
+STORED PICTURES THAT RED: none known; no picture run was made (none was run in this container), and none was taken.
+
+### FOR THE JOINER, BY FILE
+
+Every hunk of this lane is a sentence, a Guide row, a pin's row or a register row re-keyed. Where a file meets another
+lane's, both sides stand; a register row of one line re-keyed by two lanes takes the line as it stands in the merged
+source, its hash the first 16 hex of the sha256 of that text.
+
+| file | this lane's hunks | also changed by |
+|---|---|---|
+| `src/copy/en.js` | the refusals' not-found body and the forge refusal's head and body; the gallery's empty body and load error; the account's seat code, referral, redeem hint, recovery nudge and narration lines; dead keys removed (the AI narration's two descriptions and its progress button, the offline line, the save's four hints); unit 7's palette and feedback keys | `lane/plain-build-2026-12-13`, `lane/plain-dossier-2026-12-14`, the join |
+| `src/components/HowToUse.jsx` | Reference rows: "In the Library" (Search and filters, Canonize, Import, Gallery listing, Reports, Session Mode); a group "On the Account page" (seven rows); Navigation's "Feedback & support" | the same three |
+| `tests/copy/wordsBuildC.pins.test.js` | PLAIN-REST-1 rows and the re-aimed rows listed above | plain-build, the join |
+| `tests/lint/presumedThings.widened.register.json` | rows removed (stale) and re-keyed, listed above; none added | the same three |
+| `e2e/support/pageProof.js` | the stale-deploy wait's text | plain-build, the join |
+| `tests/ui/accountRecoveryQuestionsSection.test.jsx` | the nudge held absent | plain-build, the join |
+| `src/components/SettlementsPanel.jsx` | the Library's subtitle, the campaign line, the empty search line | the join |
+| `src/components/AiAnalystPanel.jsx` | "not in the record" | plain-dossier |
+
+## RESUME PLAN
+
+THE LANE IS CLOSED WHOLE: units 1 to 10 are built and pushed. A successor has nothing of this brief left; what is left is
+NAMED above for other seats (the welcome's trigger and the Compendium's descriptions to the plain surface's last seat;
+the pricing page's twins to PLAIN BUILD 4; the hosted words to HOSTED 1 and the owner; the untouched share sentences and
+the footer's mark to the chair). A successor woken by a new unit reads COMMON, the start file, the chair's entries from
+N-113 on, and this file, and starts from this lane's tip.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -263,6 +348,7 @@ line undeclared, its old row stale), found in unit 5 and cured in unit 5's commi
 | tests/lint/presumedThings.widened.register.json | AboutManifesto famine ea5aa72ba93b3a35 | ac2a0333ed2d2c2d | re-keyed: 3582 (unit 8) |
 | tests/lint/presumedThings.widened.register.json | AboutManifesto smith 0e26e6f7ddeae69f (", is forged ... You can forge it yourself ...") | (row removed) | stale: 3566's "forge it yourself" went (unit 8) |
 | tests/lint/presumedThings.widened.register.json | RoadmapPage smith ec04efc5b5599505 ("The best way to see where this is going is to forge one.") | (row removed) | stale: 3649 went (unit 8) |
+| `tests/copy/pins/legal-privacy.txt` | line 28: "If a paid plan lapses, the free tier's 3 saves stay active and ..." | "If a paid plan lapses, every save is frozen and you can reactivate up to 3 of them; ..." | the chair's sentence of 04:05 UTC (the close) |
 
 ## FOR THE OWNER'S SIGNING
 
@@ -273,7 +359,3 @@ census 503 to 493 against its baseline 486, still red. Unit 3: `phoneChromeFloor
 100 after (three small-type calls left with their elements); the title census 490 to 489. Unit 5: `/settlements`
 869 to 868 and judged 1937 to 1936 (Session Mode's foot).
 
-## RESUME PLAN
-
-Read COMMON, the start file and this file; fetch the record and read the chair's entries newer than N-104 that name
-this seat or lane; take up the first unit above not marked DONE.

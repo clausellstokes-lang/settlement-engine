@@ -247,3 +247,9 @@ THE GUIDE, Reference, On the Account page (ruling (n)):
 | row | new |
 |---|---|
 | AI provider and keys | A key that does not start with sk-ant- can still be saved. Save & verify checks it. |
+
+## A LEGAL PAGE, FOR THE OWNER'S LAWYER (the chair's message of 04:05 UTC; a cure of truth)
+
+| where | old | new |
+|---|---|---|
+| Privacy, on a paid plan that lapses, its first sentence (the rest of the paragraph stands letter for letter) | If a paid plan lapses, the free tier's 3 saves stay active and the rest enter a three-month retention window. | If a paid plan lapses, every save is frozen and you can reactivate up to 3 of them; the rest enter a three-month retention window. |
