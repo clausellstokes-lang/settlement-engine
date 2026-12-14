@@ -9,7 +9,7 @@ of the town and who gains by it; bad blood between two powers), and the maker's 
 `81f24bba...9c9`, matched at seating. Branch `lane/rumors-redesign-2026-12-14`, read by name at seating at
 `c75489fad57ded29ca41e8f23faf819872b05768`, equal to the checkout letter for letter.
 
-CLOSE LINE: not yet (see RESUME PLAN).
+CLOSE LINE: `RUMORS REDESIGN 2 BUILT <the remote tip of the lane that carries this STATE>`, its start file's units built; T-7 point 2 owed (RESUME PLAN point 3).
 
 ## STEP 1, THE BASE (17:34 to 17:38 UTC on 2026-12-14)
 
@@ -114,6 +114,91 @@ unchanged. The rumors' six files and `engineCoreLazyEdge` 41 of 41 green.
 - By name after the unit: the rumors' six files 39 of 39 green (the Rumors tab's own `rumorsTabFaces` among them). The
   ten holders: 198 green, 10 red, each red's text equal line for line to the base's.
 
+## UNIT 5, THE MEASURE AFTER (18:35 UTC; sent to the chair by message, its particulars there alone)
+
+By count, the same field of 528 towns: 2,811 rumors (1,138 true, 834 half right, 839 dead wrong); LIFTABLE 1,286: 522
+true, 443 half right, 321 dead wrong; LIFTABLE AND TELLABLE BY ANY CLASS: NONE; tellable by none and refused: none.
+LIFTABLE OLD BESIDE NEW, for the owner: 1,487 of 2,753 under N-127 point 4 (d), every one true or half right; 991 of
+2,811 at this seat's base; 1,286 of 2,811 now, of every kind. The find's figures by subject were sent again by message.
+
+## FOR THE PLAYERS' GAIN'S BUILDER
+
+- THE CALL DOES NOT CHANGE: `rumorLiftable(settlement, rumorId)` from `src/domain/rumors/rumorWords.js`, called with the
+  town's record and the rumor's id (`townRumorsOf(settlement)[i].id`); build no predicate of your own.
+- WHAT A LIFTABLE RUMOR MAY NOW NAME: persons (a debt; bad blood between two), as before; and, new, POWERS OF THE TOWN'S
+  ROSTER (bad blood between two powers: two powers; a trouble: one power), the seat's own power among them for bad blood,
+  and A TROUBLE THE TOWN HOLDS (its kind the town's debt or the war). A rumor of the town's powers names no person. The
+  judge at the save reads every thing named (each person, each power, the trouble, the house where it is heard) and
+  refuses where the page withholds any (T-6 point 2 (e)).
+- EVERY FILE OUTSIDE DOCS THIS SEAT CHANGES: `src/domain/rumors/townRumors.js`, `src/domain/rumors/rumorWords.js`,
+  `src/domain/rumors/whisper.js`, `src/data/rumors/rumorLines.js` (generated), `scripts/gen-rumor-lines.mjs`,
+  `tests/domain/rumors/rumorsKindBlind.test.js`, `tests/domain/rumors/rumorLiftable.test.js`,
+  `tests/domain/rumors/townRumors.test.js`, `tests/domain/rumors/rumorWords.test.js`,
+  `tests/domain/voices/voicesWhisper.test.js`. The table: `docs/chair/2026-12-14/twentieth/rumors-redesign/R1-rumor-lines.tsv`.
+- A merge keeps: `OPEN_MATTERS`, `POWER_MATTERS`, `FALSE_MATTERS` as they stand; `OPEN_TROUBLES`; the pools `tell.*`.
+
+## FOR THE OWNER (old beside new; his to strike)
+
+EVERY LINE THAT IS NEW OR REWORDED: no telling is reworded. The ten lines of a trouble and of bad blood between two
+powers keep their words in pools now taken by every kind. FOUR NEW LINES, on the maker's page alone, under a dead wrong
+rumor: "<name> owes nobody."; "<name> and <other> are not at odds."; "<trouble> does not profit <power>."; "There is no
+bad blood between <power> and <other power>." Every other dead wrong rumor keeps its two lines. ON A PERSON CARD, a
+whisper's note under a dead wrong debt now reads "In truth, <Name> owes nobody." with the name's capital kept.
+
+TWENTY RUMORS OF THE FIELD, OLD BESIDE NEW (the town's seed, the rumor, its kind; every one moved is a dead wrong rumor
+whose matter was drawn anew over eight):
+- rr-germanic-hamlet-7 rumor.2, dead wrong: "Keep Barbara Wagner and Valentin Wolf at different tables." -> "There is no love lost between the Military Party and the Headman's Authority." (the maker reads: "There is no bad blood between the Military Party and the Headman's Authority.")
+- rr-germanic-village-1 rumor.1, dead wrong: "Lorenz Neumann has been seen with a sweetheart, and keeps it quiet." -> "The Military Party will stand against anything the Elected Reeve might want." (the maker reads: "There is no bad blood between the Military Party and the Elected Reeve.")
+- rr-germanic-village-2 rumor.4, dead wrong: "Viktor Schulz and Mathildis Lehmann cannot stand each other, whatever they say in company." -> "The Military Party and the Religious Authorities smile at each other in public and scheme in private." (the maker reads: "There is no bad blood between the Military Party and the Religious Authorities.")
+- rr-germanic-village-3 rumor.3, dead wrong: "Peppo Becker is courting somebody quietly, they say." -> "The Religious Authorities would like to see the Elder Council brought down a peg." (the maker reads: "There is no bad blood between the Religious Authorities and the Elder Council.")
+- rr-germanic-village-7 rumor.3, dead wrong: "Nora Schäfer and Hadwige Meyer cannot stand each other, whatever they say in company." -> "The Guard and the Elected Reeve smile at each other in public and scheme in private." (the maker reads: "There is no bad blood between the Guard and the Elected Reeve.")
+- rr-germanic-town-1 rumor.6, dead wrong: "There is bad blood between Waltrada Weber and Clemens Rosenfeld." -> "Watch who smiles about the question of who comes next: the Town Council, for one." (the maker reads: "The question of who comes next does not profit the Town Council.")
+- rr-germanic-city-5 rumor.3, dead wrong: "Dagmar Frank has been seen with a sweetheart, and keeps it quiet." -> "The question of who comes next has been a good season for the Guard, they say." (the maker reads: "The question of who comes next does not profit the Guard.")
+- rr-germanic-metropolis-1 rumor.5, dead wrong: "Ulbrecht Vogt is courting somebody quietly, they say." -> "Watch who smiles about the question of who comes next: the Ducal Governorship, for one." (the maker reads: "The question of who comes next does not profit the Ducal Governorship.")
+- rr-latin-hamlet-2 rumor.3, dead wrong: "Quartica Nero has been seen with a sweetheart, and keeps it quiet." -> "The unrest has been a good season for the Elder Council, they say." (the maker reads: "The unrest does not profit the Elder Council.")
+- rr-germanic-village-5 rumor.4, dead wrong: "Franz Schulz gives short weight, if you do not watch the scales." -> "Franz Schulz owes Martin Schröder, and has owed for a long while." (the maker reads: "Franz Schulz owes nobody.")
+- rr-germanic-city-6 rumor.5, dead wrong: "Buy from Cyriak Rosenfeld and you pay for more than you get." -> "Cyriak Rosenfeld borrowed from someone and has been dodging them since." (the maker reads: "Cyriak Rosenfeld owes nobody.")
+- rr-germanic-hamlet-5 rumor.2, dead wrong: "Dietrich Schneider has been seen with a sweetheart, and keeps it quiet." -> "Mention Tangmar Schäfer to Dietrich Schneider and watch the face change." (the maker reads: "Dietrich Schneider and Tangmar Schäfer are not at odds.")
+- rr-germanic-town-0 rumor.6, dead wrong: "Frieda Wenzel has a sweetheart nobody is meant to know about." -> "Frieda Wenzel and Luise Klein cannot stand each other, whatever they say in company." (the maker reads: "Frieda Wenzel and Luise Klein are not at odds.")
+- rr-germanic-village-4 rumor.4, dead wrong: "Folk have seen Walburga Maier loading something late, with no lamp." -> "Walburga Maier has a friend in high places, and paid for the friendship." (the maker reads: "Not this. What Walburga Maier does keep is on their card.")
+- rr-germanic-town-4 rumor.4, dead wrong: "Friedrich Gärtner moves goods by night, and not for the cool air." -> "Friedrich Gärtner bought a favour from someone who should not sell them." (the maker reads: "Not this. What Friedrich Gärtner does keep is on their card.")
+- rr-germanic-hamlet-0 rumor.1, dead wrong: "Volkera Richter has a friend in high places, and paid for the friendship." -> "There is someone Volkera Richter sees when nobody is looking." (the maker reads: "Not this. What Volkera Richter does keep is on their card.")
+- rr-germanic-city-0 rumor.5, dead wrong: "Anna Moser has a friend in high places, and paid for the friendship." -> "There is someone Anna Moser sees when nobody is looking." (the maker reads: "Not this. What Anna Moser does keep is on their card.")
+- rr-germanic-village-0 rumor.1, dead wrong: "Volkera Herrmann has a debt and has been hiding from it." -> "Whatever Volkera Herrmann carries at night, nobody ever sees it sold." (the maker reads: "Not this. What Volkera Herrmann does keep is on their card.")
+- rr-germanic-town-3 rumor.3, dead wrong: "Do not lend to Johann Zimmermann; you will not see it back." -> "Folk have seen Johann Zimmermann loading something late, with no lamp." (the maker reads: "Not this. What Johann Zimmermann does keep is on their card.")
+- rr-germanic-hamlet-1 rumor.2, dead wrong: "There is someone Dietrich Becker sees when nobody is looking." -> "Buy from Dietrich Becker and you pay for more than you get." (the maker reads: "Not this. What Dietrich Becker does keep is on their card.")
+
+## FOR THE OWNER'S SIGNING
+
+None: no size, count, golden, stored figure or tuning value moves. `RUMORS_TUNING` stands.
+
+## SIGNED BY THE SEAT (N-96)
+
+- `tests/domain/rumors/townRumors.test.js`, "a dead wrong rumor's target is drawn before the truth is read": a dead wrong
+  rumor of the town's powers names no person, so its place in the draw is read by its order (the assertion on every
+  person named unchanged); "the note of a dead wrong rumor reads the truth": such a rumor holds no person's note.
+- `tests/domain/voices/voicesWhisper.test.js`: the birth `wd-town-284` added (a quoted whisper of a dead wrong debt);
+  the note's expectation keeps the capital of a name that opens the line.
+- `tests/domain/rumors/rumorsKindBlind.test.js`, the second step's stays-wrong case: its floor of rumors seen set at
+  more than one (the field holds 3 dead wrong troubles).
+- READING (N-96 (b)), (iv): the classes of what a rumor of the powers names are a trouble by its kind and each power by
+  its role (the seat's own, or another), read among the rumors no other class tells, to a fixed point; bad blood in a
+  town of two powers is closed because no half right rumor can exist there. Roster size alone is no class (named by
+  message).
+- READING (N-96 (b)), (ii): "a power the record does not give as gaining" is read as one whose stake in the trouble is a
+  loss, or none (this seat's find, cured): so each maker's line is true.
+- READING (N-96 (b)), the order: the maker's lines for the two new subjects were built in unit 3, so no dead wrong
+  rumor of them stood without its line.
+
+## NAMED, NOT BUILT
+
+- T-7 POINT 2 (the dead wrong trouble names a power neither gaining nor losing): ruled, NOT BUILT, the first item of the
+  RESUME PLAN.
+- (vi) THE WHISPER takes no dead wrong rumor of a trouble or of bad blood between powers (no pool for them).
+- The kinds of trouble the measure closed, and a trouble naming the seat's own power, stay the maker's alone; a larger
+  field could open more kinds of trouble.
+- The side figure "184 name the seat's own power" of the chair's message: its reading is not on the record.
+
 ## RESUME PLAN (RUMORS REDESIGN 2; kept current at every push)
 
 A successor on another account starts from this file alone:
@@ -122,9 +207,18 @@ A successor on another account starts from this file alone:
    that names this seat or lane.
 2. DONE: step 1 (the base), step 2 (the measure made again; it reproduces the close's figures), unit 3 (the second
    step, with the maker's lines for its two subjects; and this seat's find in it, cured).
-   Unit 4 (the maker's lines) is built.
-3. NEXT, in order: unit 5 (the measure after, by message, by count into this file); unit 6 (the close).
-4. The measure's script stands outside the repository: re-make it from the recipe in RUMORS REDESIGN 1's record below
+   Unit 4 (the maker's lines) is built; unit 5 (the measure after) sent; unit 6 (the close) is this file.
+3. OWED FIRST, NOT BUILT (this seat closed at its context line): T-7 POINT 2 of the chair's file, which corrects the
+   start file's unit 3 (ii): A DEAD WRONG RUMOR OF A TROUBLE NAMES A POWER THE RECORD GIVES AS NEITHER GAINING NOR
+   LOSING BY THAT TROUBLE (a loser would make it half right by chance). Today `townRumors.js :: notLosersOf` admits a
+   power whose stake is a loss. THE CURE: name only a power whose stake in that trouble is the record's "no stake yet"
+   (`crisisCast.js :: STAKE_REASONS.untouched`, a split with that reason), or none; `crisisCast.js` is outside the
+   rumors' import closure, so read the reason without importing it, and pin it to `STAKE_REASONS.untouched` in the test.
+   Red first in `rumorsKindBlind.test.js` "A DEAD WRONG RUMOR OF EITHER SUBJECT STAYS WRONG" (its `gains` helper to count
+   a loss as said by chance too), one plant, then the measure again: `OPEN_TROUBLES` must still equal the kinds of
+   trouble its fixed point leaves open, else change it by the measure. The maker's lines stand.
+4. Then every ruled unit is built and pushed. A successor builds only what a newer T entry or the chair's message rules.
+5. The measure's script stands outside the repository: re-make it from the recipe in RUMORS REDESIGN 1's record below
    and the class labels above, each class read from the guarantee's own words in `rumorWords.js :: rumorLiftable`.
 
 # RUMORS REDESIGN 1 (its record, as it closed)
