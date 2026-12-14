@@ -45,7 +45,7 @@ const CENSUS = Object.freeze({
   'src/components/compendium/CatalogTabs.jsx BARE': { count: 3, why: 'the compendium prints the catalogue\'s entries, not a settlement\'s house; it has no share' },
   'src/components/settlement/CatalogPicker.jsx BARE': { count: 1, why: 'the catalogue picker\'s search filter, before a settlement exists; it prints nothing of a house' },
   // ── LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11), authorised by the eighteenth chair's E-21 ──
-  'src/components/new/tabs/institutionsView.js institutionDescription': { count: 1, why: 'the proving twin of the house card, routed by nothing: the live tab\'s own wrapper of the shared reader, with the page\'s audience (the live row `InstitutionsTab.jsx institutionDescription`)' },
+  'src/components/new/tabs/institutionsView.js institutionDescription': { count: 1, why: 'the live Institutions tab\'s own view, which builds each house of the roll by the tab\'s wrapper of the shared reader, handed in by the tab, with the page\'s audience (the row `InstitutionsTab.jsx institutionDescription`)' },
 });
 
 const walk = (dir) => readdirSync(dir).flatMap((name) => {

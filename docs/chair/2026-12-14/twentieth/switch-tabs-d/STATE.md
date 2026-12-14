@@ -18,7 +18,8 @@ point 6, T-25 points 2 and 3, T-27 point 1, T-28.
   `houseDescReadCensus`): 19 of 22 green; the 3 reds are the base's own as STEP 1 below classes them.
 - UNIT 2, THE PICTURES (CONFIRMED, 23:33 to 23:40 UTC): four pairs under `pictures/` with `pictures/OLD-NEW.md`, OLD at the
   join's tip `374158f6fd`, NEW at this lane's tip; the maker's page and the players' page at 1366 and 390; every picture
-  looked at; no console error on the eight pages; nothing the old tab did is missing.
+  looked at; no console error on the eight pages; nothing the old tab did is missing. Pushed at `df403d6da7`.
+- UNIT 3, THE CENSUS ROW'S WORDS (CONFIRMED, 23:44 UTC): under FOR THE CHAIR'S READ below.
 
 ## STEP 1, THE BASE (CONFIRMED, 22:12 to 22:29 UTC)
 
@@ -84,6 +85,13 @@ from `src/main.jsx`); the built figures are under FOR THE ONE SIGNING.
 
 `tests/security/houseDescReadCensus.test.js`, one row's key, T-19 point 2 (b): OLD `'src/components/organic/proving/institutionsView.js institutionDescription'` NEW `'src/components/new/tabs/institutionsView.js institutionDescription'`; its count (1), its reason and the total unchanged.
 
+TABS SWITCH D 2, UNIT 3 (T-28 point 1): `tests/security/houseDescReadCensus.test.js`, the same row's words of why alone, its
+key, its count (1) and every other line of the file unchanged. OLD `'the proving twin of the house card, routed by nothing: the
+live tab\'s own wrapper of the shared reader, with the page\'s audience (the live row `InstitutionsTab.jsx
+institutionDescription`)'` NEW `'the live Institutions tab\'s own view, which builds each house of the roll by the tab\'s
+wrapper of the shared reader, handed in by the tab, with the page\'s audience (the row `InstitutionsTab.jsx
+institutionDescription`)'`. Run by name after: the rows arm green; the pinned total red at 20 against 19, the base's own.
+
 ## FOR THE CHAIR'S SIGNING (cases that left, each with its reason)
 
 - `tests/components/dossierFlush.test.jsx` "the Institutions page stacks flush" (commit `fffab77d77`): the old card stack's
@@ -142,7 +150,7 @@ card. Every description a reader's roll prints goes through the tab's own `insti
    `PublicDossierView` with the real store and a configured stand-in of the hosted client (`tests/ui/lookPatternGuard.js ::
    supabaseStub` is the shape); the page opened at `#sf-group-systems` then `#sf-tab-institutions`. Files under
    `docs/chair/2026-12-14/twentieth/switch-tabs-d/pictures/` with `OLD-NEW.md`.
-4. TABS SWITCH D 2's unit 3, if not yet pushed: in `tests/security/houseDescReadCensus.test.js` the `why` of the row keyed
+4. DONE BY TABS SWITCH D 2. Was: unit 3: in `tests/security/houseDescReadCensus.test.js` the `why` of the row keyed
    `src/components/new/tabs/institutionsView.js institutionDescription` is worded as what the file is now; its key and count
    do not move (T-28 point 1).
 5. Close: this file's sections current; the close line `TABS SWITCH D 2 BUILT <sha>`.
