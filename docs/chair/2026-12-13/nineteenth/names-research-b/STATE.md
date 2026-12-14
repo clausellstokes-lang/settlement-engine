@@ -9,7 +9,8 @@ POINT 6 (a): THE NAHUA, THE MAYA, THE GREEK OF THE POLIS, THE JAPANESE, in that 
 | row | people | file | men entered / short by name | women entered / short by name | second names | SEEN of all | pushed at |
 |---|---|---|---|---|---|---|---|
 | H | Nahua | `nahua.tsv`, `nahua.md` | 40 / 36 | 22 / 61: STANDS SHORT BY 39 (N-123 point 6 (b)): the age records few women's names | none by the rule | 34 of 62 | `0d434b99f8` |
-| I | Maya | `maya.tsv`, `maya.md` | 9 / 64: STOPPED (N-76 point 1 (d)): lords' names only | 0 / 56: STOPPED: none found | lineage 18 / 15 | 6 of 27 (under half: said in the report) | this push |
+| I | Maya | `maya.tsv`, `maya.md` | 9 / 64: STOPPED (N-76 point 1 (d)): lords' names only | 0 / 56: STOPPED: none found | lineage 18 / 15 | 6 of 27 (under half: said in the report) | `b445d59505` |
+| J | Greek of the polis | `greek-polis.md` (no TSV) | 0 / none: 83 clean once the signed swaps are built | 0 / none: 80 clean once built | none by the rule | no search | this push |
 
 WITHDRAWN: row G, the Mongols, pushed at `8fa3caa1aa7adb3f20b66da24e5c75ab0909d923` (90 rows, 50 seen) before this seat
 read N-123 point 6 (a), which gives the Mongols to NAMES RESEARCH 1. Its two files were taken out of this lane at
@@ -38,10 +39,8 @@ A successor on another account starts from this file alone. Branch `lane/names-r
 `git push origin HEAD:refs/heads/lane/names-research-b-2026-12-14`, never forced, never `--no-verify`, no pull request.
 Bound by `docs/chair/2026-12-13/nineteenth/prompts/START-NAMES-RESEARCH-2.txt` and, by pointer,
 `START-NAMES-RESEARCH-1.txt` on the chair's record (`lane/chair-2026-11-08`), COMMON-NINETEENTH, N-122 point 7 and
-N-123 point 6. DONE: H, I (the Maya stopped short, as its report says). NEXT, in order: J Greek of the polis (men 55, women 46 by the count; BUT both lists were re-researched and signed for the polis and
-are unbuilt, 72 swaps each, in `lane/lists-check-2026-12-13` at `docs/chair/2026-12-13/nineteenth/lists-check/FOR-THE-BUILDER.md`
-(N-41 point 7, N-43 point 10): count those by the name, enter none of them, research only what stays short; told
-to the chair at 07:52 UTC), K
+N-123 point 6. DONE: H, I (the Maya stopped short), J (nothing to enter: the signed swaps of N-41 point 7 and N-43 point 10, in
+`lane/lists-check-2026-12-13`, reach the bar once built; told to the chair at 07:52 UTC). NEXT: K
 Japanese (men 57, women 63; of clan names say only the age's rule and how many are attested). Each: a `<people>.tsv`
 and `<people>.md` here with its FOR THE BUILDER head, a push, one short message to the chair. Then `FOR-THE-OWNER.md`
 and the close `NAMES RESEARCH 2 RESEARCHED <sha>`.
