@@ -216,7 +216,7 @@ export async function handleVerifyDossier(
     // in-memory backstop — see withinRateLimit / withinBackstop.
     if (!(await rateLimit(req))) {
       return new Response(
-        JSON.stringify({ verified: false, error: 'Too many verification attempts. Please wait a moment and try again.' }),
+        JSON.stringify({ verified: false, error: 'Too many verification attempts. Wait, then press Try again.' }),
         { status: 429, headers: { ...headers, 'Content-Type': 'application/json' } },
       );
     }

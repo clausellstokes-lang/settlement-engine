@@ -66,6 +66,12 @@ UNIT 2b: A NAMED LIMIT OF THE GREETING'S SHAPE, BY MESSAGE ALONE; NOT BUILT.
   (ticket update and reply, `admin-actions`), 14 (operator messages, `_shared/operatorMessageEmail.ts`; the consent
   line untouched), 16 (security-question reset, `auth-recovery`). E-mails 15 (unsubscribe page), 17 (founder
   transfer), 18 (deletion request) and 19 (the operator's alert) have no row to build: untouched whole.
+- DONE: the server's replies the list words new: `create-checkout` (#47929), `verify-single-dossier` (#48453),
+  `_shared/rateLimit.ts` (#47624, #47625), `_shared/surveyorStage.ts` (#47657), `ai-analyst/byok.ts` (#47843),
+  `ai-analyst/providerErrors.ts` (#47867, #47868), `surveyor-byok` (#48412), `generate-narrative` (#48065). The rows
+  marked "propose nothing", "stays" or UNTOUCHED are left. The one-word rows moved with their sentences.
+- HELD AS A STOP, NOT BUILT: #47828, #48197 and the prompts #47830, #47838, #48204 (a model's prompt is never this
+  seat's; three copies under `src` would disagree).
 
 ## SIGNED BY THE SEAT (N-96)
 
@@ -80,6 +86,9 @@ UNIT 2b: A NAMED LIMIT OF THE GREETING'S SHAPE, BY MESSAGE ALONE; NOT BUILT.
   "The free plan holds three saves. Cartographer has unlimited saves."). The cause: the list's rows for e-mail 3.
 - `supabase/functions/send-email/index.test.ts`: the cap mail's "(3 of 3 used)" and "(2 of 3 used)" become "(3 of 3)."
   and "(2 of 3).". The cause: the list's row for e-mail 1's first sentence.
+- `tests/edgeFunctions/surveyorKillSwitch.test.js`: `expect(r.message).toContain('interpret')` becomes
+  `expect(r.message).toBe('This is paused, so nothing was charged. Ask the analyst instead.')`; the stage stays named
+  by `r.stage`, still asserted. The cause: the list's row #47657, which drops the stage's code name from the sentence.
 - (b) A test's form, unit 2b: the mail function gains the `deps.userClient` seam that `parley`,
   `construct-settlement` and `generate-narrative` already carry (production passes nothing), because a real client
   leaves a timer that Deno's leak check reds. The red-first run was the base plus that seam alone.
@@ -94,9 +103,7 @@ UNIT 2b: A NAMED LIMIT OF THE GREETING'S SHAPE, BY MESSAGE ALONE; NOT BUILT.
 ## RESUME PLAN
 
 1. Units 2 and 2b stand. `DEPLOY.md` is written; add each function unit 3 changes to its list.
-2. UNIT 3, THE WORDS, in one sitting. THE MAILS ARE DONE. NEXT ROW: the server's replies, "Paying" first
-   (`create-checkout/index.ts:378`, then `verify-single-dossier/index.ts:219`), then "Asking the AI"
-   (`_shared/rateLimit.ts:222`); then the one-word rows; then `OLD-NEW.md` and the close. HELD
+2. UNIT 3, THE WORDS: EVERY ROW BUILT but the held STOP. NEXT: `OLD-NEW.md` and the close. HELD
    AS A STOP, NOT BUILT: #47828 and #48197 ("the engine does not record this"), because the list moves them with the
    model's prompts (#47830, #47838, #48204), which are never this seat's, and with three copies under `src`.
    Before the words began: read the list again at `lane/plain-rest-2026-12-14`'s tip of the moment

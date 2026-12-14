@@ -27,7 +27,7 @@ describe('kill-switch — fail-closed helper (§2b)', () => {
     expect(r.refused).toBe(true);
     expect(r.stage).toBe('interpret');
     expect(r.refusalClass).toBe('stage_disabled');
-    expect(r.message).toContain('interpret');       // names the boundary (§3d)
+    expect(r.message).toBe('This is paused, so nothing was charged. Ask the analyst instead.'); // the hosted list's words; the boundary is named by r.stage
     expect(r.doors.length).toBeGreaterThan(0);       // always a next step
     expect(r.doors).toContain('ask_readonly');       // the analyst still reads the same world
     // degrades gracefully on a missing stage name

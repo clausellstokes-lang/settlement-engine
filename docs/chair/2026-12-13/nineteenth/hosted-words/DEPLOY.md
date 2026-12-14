@@ -11,7 +11,11 @@ set, no database touched.
 - `account-actions`, `admin-actions`, `auth-recovery` (their mails' words)
 - `operator-message-worker` and `admin-actions` (the operator messages' frame, `_shared/operatorMessageEmail.ts`)
 
-(Unit 3, the words, adds to this list as it goes.)
+- `create-checkout`, `verify-single-dossier`, `surveyor-byok`, `generate-narrative` (their replies' words)
+- every function that builds on the shared replies changed (`_shared/rateLimit.ts`, `_shared/surveyorStage.ts`,
+  `ai-analyst/providerErrors.ts`, `ai-analyst/byok.ts`): `ai-analyst`, `construct-realm`, `construct-settlement`,
+  `create-customer-portal`, `custom-content`, `engine-generate`, `generate-chronicle`, `interpret-session`,
+  `interview`, `parley`, `surveyor-autonomy`, `verify-checkout-session`
 
 ## For the warning before a purge to go out
 

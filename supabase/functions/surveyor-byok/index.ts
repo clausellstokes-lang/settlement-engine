@@ -202,7 +202,7 @@ export async function handleSurveyorByok(
     /** The ready-to-return refusal for a non-'under' verdict: 429 over, 503 infra. */
     const rateRefusal = (verdict: 'over' | 'error') => (verdict === 'over'
       ? json({ error: "You have reached today's AI limit. Please try again tomorrow." }, 429, cors)
-      : json({ error: 'Key checks are briefly unavailable. Please try again in a moment. No credits were charged.' }, 503, cors));
+      : json({ error: 'Key checks are unavailable. Try again later. No credits were charged.' }, 503, cors));
     const firstRate = await consumeRate();
     if (firstRate !== 'under') return rateRefusal(firstRate);
 

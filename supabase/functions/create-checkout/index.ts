@@ -375,7 +375,7 @@ export async function handleCreateCheckout(
     // so a limiter-DB blip never blocks a real buyer.
     if (isAnonymousProduct && !(await rateLimit(req))) {
       return new Response(
-        JSON.stringify({ error: 'Too many checkout attempts. Please wait a moment and try again.' }),
+        JSON.stringify({ error: 'Too many checkout attempts. Try again later.' }),
         { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
       );
     }
