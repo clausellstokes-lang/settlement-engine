@@ -455,7 +455,7 @@ this push:
 |---|---|---|
 | `goalNotCrossed` (jsx) | D-3b, three cases | a born Mesoamerican-inspired city's crossed pair is no longer drawn (`.goal` of undefined) |
 | `handlerNotCrossed` (jsx) | AR-28, "Uaxachuitz, the PDF twin" | the fixture town's rows moved with the names |
-| `faceHonorificsHolder` | KT1 KEEP | a KEEP row's printed name no longer born |
+| `faceHonorificsHolder` | KT1 KEEP, r2r-thorp-0's two rows | CURED (below): the same cards by id |
 | `personRenameReachesSentences` | K12-S3, V dp-city-78 | a bracketed name's premise not found |
 | `powerRenameTensionKeyed` | (a), C dp-thorp-24 | a power renamed "Kisin Caan", an old name |
 | `tailCrisisBatch3` | "no FALSE words", r2r-thorp-22 | "Akna Balam" no longer born (the KEEP sibling's red, r2r-thorp-1, is the base's) |
@@ -469,11 +469,19 @@ this push:
 A STRAY RUN, said plainly: one run of the holders at the tree took the runner with no file named (a list emptied by my own
 script) for about ten minutes before I stopped it; it changed nothing in the tree. Every figure above is from the runs by name.
 
+### THE CURES SINCE THE WIRING (one commit a kind)
+
+- KIND 1, A NAME PIN OF THE SAME CARD BY ID: `faceHonorificsHolder` KT1 KEEP, r2r-thorp-0 (a day-name town): the cards
+  `npc_fishing_community` and `npc_woodcutter_s_camp` read by name at `ff2447b81` and by id at the tree (the probe `byid`, as in
+  the RESUME PLAN); the honorific's word unchanged. KEEP green after; MOVE's red is the base's own (another row's). 18 held reds
+  remain, the table above.
+
 ## SIGNED BY THE SEAT (N-96) (NAME FORMS D 3)
 
 | file | old | new | cause |
 |---|---|---|---|
 | `nameRowsMesoamerican.test.js` | "nothing reads the pools" | "the row alone reads the pools" | the row's second push, as the first push's plan named |
+| `faceHonorificsHolder.test.js` | r2r-thorp-0 "Cosij Chan", "Headman Cosij Chan"; "Cuauhtli Ahau", "Foreman Cuauhtli Ahau" | "Eight Lizard", "Headman Eight Lizard"; "One Deer", "Foreman One Deer" | the same cards by id (`npc_fishing_community`, `npc_woodcutter_s_camp`), renamed by the day-name block; the line otherwise unchanged (N-96 (a)) |
 | `nameMaker.js` | (none) | a lord's "-tzin" walks the high-born's and everyone's as one list | T-2 point 8 (b): "a noble may also draw an everyone's name under the ending"; the cheaper of two honest readings |
 | `nameMaker.js` | (none) | a woman's other three in ten: the rest of everyone's first, then the birth-order names | the measure's MN1 for a woman, "the rarer women's names"; the share bends to supply both ways |
 | `nameMaker.js` | (none) | a name is free where no card bears it whole or as its given name | so "Tochtli" and "Tochtli the Younger" are not two people of one name while a name is free |
@@ -493,7 +501,8 @@ script) for about ten minutes before I stopped it; it changed nothing in the tre
   header's `dayNames`), 23 and 24 (the typedef), 69 to 77 (the block `mesoamerican` before `greek`).
   `src/data/people/nameParts.js`: lines 10 and 11 (rule 3's words), 45 to 46 and 48 to 49 (the day sets gathered), 59 to 60 (the
   sets returned), 96 to 97 (the day name read as one given name).
-- PINS MOVED: none. The twenty held reds above rest on this culture's births alone.
+- TESTS OUTSIDE THIS LANE'S OWN FILES: `tests/data/faceHonorificsHolder.test.js` (r2r-thorp-0's two KEEP rows and a comment).
+- PINS MOVED: the two KEEP rows above, signed. The eighteen held reds rest on this culture's births alone.
 
 ## RESUME PLAN (NAME FORMS D 3's, current at this push: a successor on another account starts here alone)
 
@@ -505,8 +514,14 @@ root path, calls `loadGenerationLawPayloads()`, births `generateSettlementPipeli
 settType }), null, { seed, customContent: {} })` and writes each card's id, name, gender, title and role to a file. A HOLDER RUN
 NAMES ITS FILES: check the list is not empty before the runner starts.
 1. DONE AND PUSHED: unit 1 (the base) and unit 2's wiring (the row, the maker, the reader's day name, the guarantee, the births,
-   the measure, the owner's file).
-2. NEXT: THE TWENTY HELD REDS (the table above), one commit a kind, each file run by name at the tree and at `ff2447b81` first.
+   the measure, the owner's file); the first held kind (`faceHonorificsHolder`'s name pins).
+2. NEXT: THE EIGHTEEN HELD REDS (the table above; `faceHonorificsHolder` is cured), one commit a kind, each file run by name at
+   the tree and at `ff2447b81` first. THE PROBE `byid`: births a seed under the file's own dials at the base worktree and at the
+   tree, reads the card by its old name at the base and by its id at the tree, with `faceNameOf` (`domain/people/cardDoor.js`).
+   Read first (this seat read, not cured): `bar3PeopleTies` and `bar3People2Rows` pin sentences drawn by the names (r2r-thorp-0
+   is a day-name town; the blocks of r2r-hamlet-14 and r2r-hamlet-2 not read): where the same pair by id prints the same line but its
+   names, a name pin (N-96 (a)); where the line moved, the row RE-PICKED BY ITS PREMISE, the lowest seed of its size whose pair
+   prints it, as NAME FORMS BUILD 8 and 9 re-picked this file's other rows.
    A name pin of the same card by id where the line is otherwise unchanged (N-96 (a)); a premise re-picked by the file's own
    rule, or the town as saved before the row, as N-137 point 3 (a) signed `savedBeforeNorseM98` and D 2 built
    `savedBeforeSouthAsianV99`. `personRenameAiCopyBar`'s floor (150, the round fifty below the count) falls with the count only by
