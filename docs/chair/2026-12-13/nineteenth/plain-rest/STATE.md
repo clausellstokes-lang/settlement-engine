@@ -24,12 +24,12 @@ SPEAK OF ITSELF (COMMON point 15; N-90, N-91, N-96), carried to the rest of the 
 | 1 | the base | DONE `d72455cdc787` |
 | 2 | LIBRARY, ERRORS+NOTFOUND | DONE `c1df73832314`; one STOP sent (row 7929) |
 | 3 | GALLERY+SHARE, and the one-word rows of units 2 and 3 | DONE `097be56c0545` |
-| 4 | ACCOUNT | DONE (this commit) |
+| 4 | ACCOUNT | DONE `90cce8e108` |
 | 5 | STATE-LAYER, DM-SCREEN, SCREENS | next |
 | 6 | one merge of the fifth join's tip, when an entry names it | |
 | 7 | SHELL+NAV | |
 | 8 | ABOUT, FOOTER, FOUNDERS, ROADMAP, OUTSIDE-SITE, LIB+CONFIG rows a person reads | |
-| 9 | EMAILS, SERVER-REPLIES: listed in `FOR-THE-OWNER-HOSTED.md`, not built | |
+| 9 | EMAILS, SERVER-REPLIES: listed in `FOR-THE-OWNER-HOSTED.md`, not built | DONE (this commit), out of order: a list alone, made beside unit 4 |
 | 10 | the close | |
 
 ## UNIT 2: THE LIBRARY AND THE ERRORS (69 rows of the count)
@@ -113,6 +113,18 @@ order (N-96 point 1 (b)).
   `accountRecoveryQuestionsSection` 3; `accountRuled8Reads` 5; `accountTickets` 6; `accountPage.smoke` 9;
   `presumedThings.walker` 44. About forty neighbours green after. Red before and after, the base's, as in unit 3, and
   `negativeAssertionAnchor.walker` (seven rows, none in a file of this unit).
+
+## UNIT 9: THE HOSTED WORDS, LISTED AND NOT BUILT (227 rows; 33 one-word rows; every e-mail's subject and first sentence)
+
+`FOR-THE-OWNER-HOSTED.md` beside this file: the owner's to apply. Nothing under `supabase` changed. Made beside unit 4
+because it changes no source (the cheaper order, N-96 point 1 (b)).
+
+- COUNTS: 227 rows listed; 49 proposed to change (46 read by a person; 3 instructions to the AI model that must move in
+  step with them); 16 stay; 5 replaced by the app's own client, nothing proposed; UNTOUCHED (d) 2, (e) 39; an
+  operator's 116 (102 instructions to the AI model, 14 logs, admin pages or a header). One-word: 10 moved, 23 left.
+- NINETEEN E-MAILS listed; eight kinds are sent today, beside the hosted sign-in's own mails (set outside the
+  repository, so not listed).
+- PROMISES THE CODE DOES NOT KEEP, SENT TO THE CHAIR AS A STOP (ruling (e), (m)), NOT BUILT: listed at the file's end.
 
 ## SIGNED BY THE SEAT (N-96)
 
