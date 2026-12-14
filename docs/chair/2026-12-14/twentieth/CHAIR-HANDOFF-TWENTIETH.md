@@ -1970,3 +1970,90 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     THEY FREE (T-24 point 4, its first line struck by point 1 (c) here): LOOK NOTES 1 again; LOOK WORLD B 1; LOOK
     PANELS 1; LOOK SITE 1; a successor where a builder closes at its line with a surface unbuilt; TABS TWINS CHECK 2
     once the six tabs are in the joined tree.
+- **T-26 THE OWNER STRIKES THE FLOATING LIST'S FORM AND WORDS "THE BOOKMARKS OF THE DOSSIER" HIMSELF: BESIDE THE
+  WORDS, JUST THAT COLUMN SHORTENED TO WHAT IT HOLDS, FROZEN AS THE PAGE SCROLLS, FADING INTO THE PICTURE, WITH A
+  PREFERENCE FOR THE RIGHT SIDE; MERGE 51 WITHDRAWN BEFORE IT WAS MADE; FIRST SCREEN 2 BRIEFED; THE FIRST TWO SURFACES
+  OF THE NEW LOOK READ AND NAMED TO THE JOINER; TWO FAULTS OF THE CHAIR'S (written 23:04 UTC on 2026-12-14).**
+  - 1. THE OWNER'S WORDS, AND WHAT THEY STRIKE. Three messages of his reached the chair, each with an interruption;
+    the clock read after each gave 22:49, 22:54 and 22:58 UTC. Verbatim: (i) "So idon't want it to be a whole column,
+    i want it to be floating like a frozen view panel that travels along with the scroll fo the page the sections and
+    action pages." (ii) "wrong, it will not cover over the dossier but still will be to the side of it, but not as a
+    whole column" (iii) "so like imagine that (and we are looking to the new dossier, you have that column. But we
+    shorten (just that column) to match the height of all the optins we have for it. As we scroll the page, that panel
+    stays on the same spot on the screen but scrolled with us. not over the text but to the left side of it (also make
+    a settings section in the settings tab where users can configure it to be on the right side instead of the left).
+    now in the new version, know how we have the fade out and in for the background picture, that what i call the
+    bookmarks of the dossier hets an extended version of that (attached onto the dossier) where only to its
+    appropraite of margins does it also get that fade out so that around it except to the side attached to the dossier
+    it fades back into the pciture. it also fades out if the users scroll all the way to the bottom to see the
+    picture." He closed the third with "what are your htoughts?", and the chair answered him (point 3). THE CHAIR'S
+    READING OF HIS FIRST MESSAGE (a panel clear of any side) WAS WRONG, AND HIS SECOND SAID SO. STRUCK BY HIS WORDS:
+    the form of T-21 point 2, T-22 point 4 and T-24 point 2 (one panel that rests shut and opens over the page), and
+    the naming of T-25 point 4. MERGE 51 WAS WITHDRAWN BEFORE IT WAS MADE: FIFTH JOIN 11 was told by message ahead of
+    this entry so that no merge was made in between, and the join's tip stood unchanged at
+    `374158f6fdf0435e7119eb3b8fb4c33cf9fa9328` by the chair's read at 22:58 UTC.
+  - 2. THE FORM, RULED AS HE WORDS IT. "The bookmarks" is his name for the dossier's list of sections with, on the
+    maker's page, its actions. (a) BESIDE THE WORDS, NEVER OVER THEM: at a desk width they stand in the dossier's
+    margin where the frame's column stands at the join's tip, the page's column beside them; nothing opens over the
+    page. (b) JUST THAT COLUMN IS SHORTENED: the panel is as tall as what it holds; nothing else paints paper in the
+    margin, and above, under and beside it the site's picture shows. (c) FROZEN: it rises with the page until it meets
+    the site's header and from there stays at one place of the window, to the dossier's foot. (d) ATTACHED, AND
+    FADING: it is the dossier's own paper, joined to the page's column on its inner side; on its free sides the paper
+    fades into the picture, with no hairline, no shadow and no rounded corner there; EVERY WORD AND EVERY CONTROL OF
+    IT STANDS ON WHOLE PAPER. (e) THE FOOT: when the reader reaches the page's end the panel fades to nothing, so that
+    the picture is seen, and returns as the reader scrolls up; it never fades while the keyboard's focus is within it;
+    with reduced motion nothing is animated. (f) OPEN AT REST, WITH "Hide", and remembered as the frame has it at the
+    join's tip; no new key for this. (g) A PAGE WITH NOTHING TO SHOW KEEPS NO MARGIN (T-20 point 7 (b) (i) stands).
+    (h) THE FLOOR IS THE FRAME'S OWN; below it the pinned row, as built. (i) WHAT THEY HOLD is as built: the sections
+    the page itself prints, the rule of four standing, and on the maker's page alone the actions; on the public and
+    the players' pages the sections alone; the list names nothing the page does not print. (j) THE SIDE IS A
+    PREFERENCE: left by default, right by a person's choice, everything mirrored; on the right the floating scroll
+    buttons and the card of next steps are neither moved nor covered.
+  - 3. SIGNED ON HIS OWN ORDER, AND WHAT THE CHAIR TOLD HIM. The chair measured before it answered: the account page
+    has a section "Preferences"; the site keeps display preferences on the device (`src/store/displayPrefsSlice.js`);
+    the soft fade he names is the page's own wash over its picture, and the dossier's card has a hard edge and one
+    line. SIGNED: ONE NEW KEY of the device's display preferences for the side (a new stored setting, kept stop 3,
+    released for this one key; no change of the database, nothing for the owner's hands); ONE SMALL BLOCK in
+    "Preferences", worded "Dossier bookmarks", "The list of sections, and your actions, beside a settlement's page.",
+    "Left side", "Right side", "Kept on this device."; and the rise that the one key and its setter bring to the first
+    paint, under four hundred raw bytes, said old and new at its push, a pin that reddens listed for the one signing
+    and not taken again. The block of product defaults that the release withholds is not mounted again. TOLD TO HIM AS
+    LIMITS: the choice is kept for a device, not for an account; a visitor who is not signed in has no account page
+    and gets the left. HIS TO STRIKE: "Hide" is kept; the chair reads him as fading the bookmarks alone, the dossier
+    keeping its own edge and line.
+  - 4. FIRST SCREEN 2 IS BRIEFED (`prompts/START-FIRST-SCREEN-2.txt`), the successor on `lane/first-screen-2026-12-14`
+    at `674e8530a0b27592f54e661d146730dfa8bc28ae`: THREE STEPS, EACH PUSHED ALONE WITH ITS PICTURES OLD BESIDE NEW,
+    the old being the join's tip: the function (lines (a) to (c) and (f) to (i)); the look (lines (d) and (e)); the
+    side (line (j)). The cases of the struck form leave or are re-aimed in one commit of their own, listed for the
+    chair's signing. THE CARD'S CLIP OF T-24 POINT 2 (c) IS THE LAST PART OF ITS STEP 1 and leaves LOOK PANELS 1's
+    brief, which is seated at the join's tip as it then stands. IT TAKES THE FIRST PLACE THAT FREES, AHEAD OF THE
+    ORDER OF T-25 POINT 5, by the owner's own word. It changes in `OutputContainer.jsx` only the card's own line and
+    what the rail's mount is handed: LOOK CHROME 1's push touches neither (the chair's read of its hunks).
+  - 5. THE FIRST TWO SURFACES OF THE NEW LOOK, READ AND NAMED. LOOK CHROME 1 pushed THE INDEX OF TABS at
+    `1bcef810aa9c613b200a2f063b37910618dc33c3`; LOOK WORLD A 1 pushed HISTORY at
+    `d09b37a12fa1f3a16ccde941a7fb3d12f342fd8e`. THE CHAIR READ EVERY CHANGED TEST LINE OF BOTH against the join's tip.
+    NO FILE UNDER THE SECURITY FOLDER IS CHANGED ON EITHER LANE. The index: two cases re-aimed from the old strip's
+    own attribute and inline colours to the kit's marks (the crisis mark; the launch mark, idle and lit, a live tab
+    unmarked); the old strip's row leaves two registers and THE CEILING OF RAW BUTTONS FALLS from 35 to 32; one new
+    guard of twenty arms. History: the count of open threads on a card re-aimed from the old card's inline ground to
+    the new entry's own mark, ITS ASSERTION AND ITS NOT-VACUOUS ARM UNCHANGED; three heads in the kit's case; the
+    reroll's word without its arrow glyph; two rows of the drawn strip leave a census and three inline runs enter
+    another; one new guard. ALL ARE MOVES OF FORM; NONE IS OF WHAT A PAGE SHOWS OR WITHHOLDS. Each builder's pictures
+    were looked at by the chair and four were shown to the owner between 22:44 and 22:49 UTC (the clock was not read
+    at the sending). NAMED TO FIFTH JOIN 11: MERGE 51, `lane/look-chrome-2026-12-14` at that sha; MERGE 52,
+    `lane/look-world-a-2026-12-14` at that sha. Both take a row of their own out of
+    `tests/lint/noClampOnDossierText.walker.test.js`. A TAB OF THE SIX, ONCE NAMED, GOES AHEAD OF ANY MERGE NOT YET
+    BEGUN: the switch is first. For the one signing, not taken again by anyone: the held records of History's cells in
+    `dossierDeviceCeilings` and `dossierWordsHold`, and the shorthand's liveness figure (174 to 171).
+  - 6. TWO FAULTS OF THE CHAIR'S (rules 18 and 29). (a) Five messages to the tab builders, sent just before a clock
+    read of 22:43 UTC, were headed with a time, and some with the words "the clock read first", although the clock was
+    not read in the step before them; two headings stood a minute ahead of the clock. From here a time label is
+    written only from a read made in the step before it, or none is written. (b) To the owner the chair said that
+    below a window of about 1,180 the dossier takes the whole width and the list becomes the pinned row. THAT IS NOT
+    WHAT IS BUILT, and the chair had not measured it: the frame's floor is its own desk form's, which by the rule's
+    own figure is a window of about 1,010. FIRST SCREEN 2 measures the page's column beside the bookmarks at 1024 and
+    1180 and builds nothing on it (line (h)); the owner is told the correction.
+  - 7. THE COUNT AND THE PLACES. TEN RUN: TABS SWITCH A 1, B 1, C 1, D 1 and F 1; FIFTH JOIN 11; LOOK SUMMARY 1, LOOK
+    CHROME 1, LOOK SYSTEMS 1 and LOOK WORLD A 1. NO TAB OF THE SIX IS ON THE REMOTE by the chair's read at 22:58 UTC;
+    TABS SWITCH B 1 says that Services is built on its lane and that its tests by name are running. THE PLACES AS THEY
+    FREE: FIRST SCREEN 2 first (point 4); then the order of T-25 point 5.

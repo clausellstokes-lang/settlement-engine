@@ -1,0 +1,150 @@
+FIRST SCREEN 2: the start file (a BUILDER of the twentieth chair, the successor on `lane/first-screen-2026-12-14`: THE
+DOSSIER'S BOOKMARKS REBUILT AS THE OWNER HAS WORDED THEM TODAY, in three steps, each pushed alone with its pictures
+old beside new, the first as soon as it is green; written 23:04 UTC on 2026-12-14)
+
+You are FIRST SCREEN 2, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH EXISTS: `lane/first-screen-2026-12-14`. FIRST SCREEN 1 closed at its line and you are the
+lane's one writer now; you go on at its tip, which your seating message names. READ FIRST, in this order: this file;
+the entry T-26 of the chair's file, which rules the form; your lane's
+`docs/chair/2026-12-14/twentieth/first-screen/STATE.md` (its RESUME PLAN: its first step, the card's clip, is now the
+last part of your step 1; its other steps WAIT and are not yours); `START-FIRST-SCREEN-1.txt` beside this file, whose
+paragraph WHAT YOU DO NOT TOUCH stands whole for you.
+
+THE OWNER'S WORDS, verbatim, in the order he gave them today. "The bookmarks of the dossier" is his name for the
+dossier's list of sections with, on the maker's page, its actions.
+- "that left blank column should not be a column at all but a floating section list( its a section list with actions
+  for the DM use view. and should just be a section list (of what is shown) for the public and player view."
+- "So idon't want it to be a whole column, i want it to be floating like a frozen view panel that travels along with
+  the scroll fo the page the sections and action pages."
+- "wrong, it will not cover over the dossier but still will be to the side of it, but not as a whole column"
+- "so like imagine that (and we are looking to the new dossier, you have that column. But we shorten (just that
+  column) to match the height of all the optins we have for it. As we scroll the page, that panel stays on the same
+  spot on the screen but scrolled with us. not over the text but to the left side of it (also make a settings section
+  in the settings tab where users can configure it to be on the right side instead of the left). now in the new
+  version, know how we have the fade out and in for the background picture, that what i call the bookmarks of the
+  dossier hets an extended version of that (attached onto the dossier) where only to its appropraite of margins does
+  it also get that fade out so that around it except to the side attached to the dossier it fades back into the
+  pciture. it also fades out if the users scroll all the way to the bottom to see the picture."
+
+WHAT STANDS ON YOUR LANE, AND WHAT OF IT HE STRUCK. Your predecessor took the list and the actions out of the margin
+and made them one panel that rests shut as the ribbon and opens OVER the page. THE OWNER STRUCK THE OPENING OVER THE
+PAGE. The lane was named to the joiner as merge 51 and WITHDRAWN BEFORE THE MERGE WAS MADE (T-26 point 1): the join
+does not hold it, and your base for old beside new is THE JOIN'S TIP, where the frame keeps its whole column. WHAT
+STAYS of your predecessor's work: one panel for the list and the actions; no margin on a page with nothing to show
+(T-20 point 7 (b) (i), its guarantee, with its cases); the ribbon as the hidden form. WHAT LEAVES: every state in
+which the panel, or a part of it, stands over the page's column at a desk width, with the cases that hold that state
+(`tests/ui/frameFloatingPanel.test.jsx`, `e2e/frame-floating-panel.spec.js`): a case whose function stands is re-aimed
+to the form below; a case of the struck form alone leaves; both in ONE COMMIT OF ITS OWN, listed old beside new in
+your STATE for the chair's signing.
+
+THE FORM, RULED (T-26 point 2). Measure each line before you build it, and say what you measured in the message that
+carries the step's push.
+(a) BESIDE THE WORDS, NEVER OVER THEM. At a desk width the bookmarks stand in the dossier's margin where the frame's
+   column stands at the join's tip, and the page's column stands beside them at the width it has there. No state of
+   the bookmarks, open or hidden, stands over a word, a control or a rule of the page's column. Nothing opens over the
+   page.
+(b) JUST THAT COLUMN IS SHORTENED. The bookmarks' panel is as tall as what it holds and no taller. NOTHING ELSE PAINTS
+   PAPER IN THE MARGIN: above the panel, under it, and beside it where the margin is wider, THE SITE'S PICTURE SHOWS
+   as it shows round the dossier. The dossier's head (its dark bar, the search, the index of tabs) keeps its whole
+   width; the page's column keeps its own paper and its own left rule. This is the crux of the build: at the join's
+   tip the dossier's card paints one sheet of paper under head, margin and column alike, and its line of
+   `OutputContainer.jsx` clips it; find the smallest change by which the margin is not painted, and say it.
+(c) FROZEN. At the page's top the panel stands at the margin's top, where the column's words stood. As the page
+   scrolls it rises with the page until it meets the site's header, and from there IT STAYS AT THAT ONE PLACE OF THE
+   WINDOW while the page moves beside it, to the dossier's foot. A panel taller than the window under the header
+   scrolls its list within itself; the actions stay in view.
+(d) ATTACHED, AND FADING INTO THE PICTURE ON ITS FREE SIDES. The panel is the dossier's own paper, joined to the
+   page's column along its inner side with no gap and no line of its own. On its free sides (its outer side, its foot,
+   and its top once it has left the dossier's head) THE PAPER FADES INTO THE PICTURE: no hairline, no shadow, no
+   rounded corner there. The fade is the paper's own colour going to nothing over a short run that you measure and
+   name. EVERY WORD, UNDERLINE, CONTROL AND FOCUS RING OF THE PANEL STANDS ON WHOLE PAPER: nothing a person reads or
+   presses stands in the fade, and a case measures it. The fade takes nothing from the page's column.
+(e) THE FOOT. When the reader has scrolled to the page's end, the panel is gone, so that the picture is seen: it FADES
+   to nothing over the run in which a pinned part would otherwise be carried off by the dossier's foot, it can then be
+   neither pressed nor reached by the keyboard, and it returns as the reader scrolls up. It never fades while the
+   keyboard's focus is within it. Where a person asks for reduced motion nothing is animated: the panel is there, or
+   it is not.
+(f) OPEN AT REST, with "Hide". As the frame has it at the join's tip: open by default on every face with something to
+   show; "Hide" folds the bookmarks to the ribbon and the page's column takes the room, as the frame's hidden form
+   stands there; a saved settlement's device remembers the choice by the key that exists; a visitor's page remembers
+   nothing. No new key for this.
+(g) NOTHING TO SHOW, NO MARGIN: your predecessor's guarantee stands, its cases green.
+(h) THE FLOOR IS THE FRAME'S OWN. Below the frame's desk form the list is the pinned row and its menu, as built: not
+   touched. You change no threshold. MEASURE AND SAY, building nothing on it: the page's column's width beside the
+   bookmarks at windows 1024 and 1180 wide, and whether any tab's page there falls under its own desk form.
+(i) WHAT THEY HOLD: as built. The sections of what the page prints, read from the page's own printed heads, the rule
+   of four standing; under them, on the maker's page alone, the actions. On the public and the players' pages the
+   sections alone. The list names nothing the page does not print.
+(j) THE SIDE, A PREFERENCE (the owner's own order; SIGNED, T-26 point 3). The bookmarks stand at the LEFT by default.
+   A person may choose the RIGHT: the margin, the panel, its join, its fades and the ribbon then mirror, and the
+   page's column stands at the sheet's left. ONE NEW KEY of the device's display preferences
+   (`src/store/displayPrefsSlice.js`; the name is yours; two values, left the default; any other stored value reads as
+   left; a stored blob without the key reads as left by the merge that exists, so nothing migrates), its setter
+   registered as that slice's others are. THE ACCOUNT PAGE'S "Preferences" section gains ONE SMALL BLOCK under the
+   mail preferences, a component of its own: the heading "Dossier bookmarks"; the line "The list of sections, and your
+   actions, beside a settlement's page."; two choices, "Left side" and "Right side"; and the line "Kept on this
+   device." THE BLOCK OF PRODUCT DEFAULTS THAT THE RELEASE WITHHOLDS (`AccountPreferencesSection`) IS NOT MOUNTED
+   AGAIN. On the right, THE FLOATING SCROLL BUTTONS AND THE CARD OF NEXT STEPS ARE NOT MOVED AND NOT COVERED: measure
+   at 1366 by 768 and at 1920 by 1080 with a long list; where the panel would meet either, the panel ends short of it
+   and its list scrolls within.
+
+YOUR STEPS, each pushed alone, each with one message to the chair that asks nothing unless it is a stop.
+STEP 0, THE BASE, short: your lane's tip read by name and equal to your seating message; `npm ci`; the three gates
+once; by name, the frame's guards (`tests/ui/sectionListLive.test.jsx`, `tests/ui/dossierRailLive.test.jsx`,
+`tests/ui/dossierFrameSwitch.test.jsx`, `tests/ui/frameFloatingPanel.test.jsx`,
+`tests/design/organicSectionList.test.jsx`, the two frame specs under `e2e`). A red at the base is classed by name and
+left.
+STEP 1, THE FUNCTION, RED FIRST: lines (a), (b), (c), (f), (g), (h) and (i). In this step the panel's free sides may
+carry the dossier's own hairline; the fade is step 2. Cases of your own in one new test file and one new spec: no part
+of the bookmarks meets the page's column, open or hidden, at 1366 and 1920, on the maker's page and on a reader's page
+that lists; under the panel nothing in the margin paints paper; the panel's top stands at one place of the window at
+two depths of the page; hidden, the column takes the room; nothing to show, no margin; below the floor, the row and no
+panel. One plant for each guarantee, each out again, the sha equal. THE LAST PART OF STEP 1, THE CARD'S CLIP (T-24
+point 2 (c), owed): the card's word for its overflow leaves the line of `OutputContainer.jsx` for a class whose one
+rule says `hidden` and then `clip`, in a sheet that is loaded wherever the card is drawn (say which); one case red
+first, one plant. PUSH STEP 1 WITH ITS PICTURES THE MOMENT IT IS GREEN: the owner is waiting for them.
+STEP 2, THE LOOK, RED FIRST: lines (d) and (e). Cases: the free sides carry no hairline, no shadow and no rounded
+corner; every text box and every control of the panel lies inside the whole paper; at the page's end the panel cannot
+be seen, pressed or reached, and it returns; it does not fade while focus is within it; with reduced motion nothing is
+animated. Pictures.
+STEP 3, THE SIDE, RED FIRST: line (j). Cases: the key's default, its two values, a strange stored value and a blob
+without it; the block's words and its two choices, and that a choice writes the key; mirrored on the right, the
+bookmarks meet neither the page's column, nor the scroll buttons, nor the card of next steps; the withheld block is
+still not mounted. Pictures.
+THE CLOSE: your STATE (FOR THE OWNER; FOR THE JOINER, with every changed line of `OutputContainer.jsx` by number;
+SIGNED BY THE SEAT; FOR THE ONE SIGNING; NOT BUILT, BY NAME; a RESUME PLAN from which a successor on another account
+goes on alone, your predecessor's waiting steps carried into it).
+
+THE PICTURES, FOR THE OWNER, old beside new, one file a pair, OLD at the left (the join's tip, the whole column) and
+NEW at the right (your tip), under `docs/chair/2026-12-14/twentieth/first-screen/pictures-2/` with `OLD-NEW.md` beside
+them, each pair named in a person's words and EACH LOOKED AT BY YOU before its push. Step 1: the maker's page at 1366
+at the page's top; the same scrolled to the dossier's middle; at 1920; hidden; a reader's page that lists (where no
+live tab prints a list on a reader's page yet, a sample page of the look, named as a sample); at 1024; at 390, which
+must not have moved. Step 2: the maker's page at 1366 at the top, at the middle and at the page's very end, and one
+close view of the panel's three free sides over the picture. Step 3: the right side at 1366 at the top and at the
+middle, with the scroll buttons and the card of next steps in view; the block in "Preferences".
+
+SIGNED FOR YOU, AND WHAT STAYS A STOP. Signed, on the owner's own order (T-26 point 3): the one new key of line (j)
+and its setter (a new stored setting, kept stop 3, released for this one key); the one block in "Preferences"; and,
+since that slice is in the first paint, THE RISE THAT THE ONE KEY AND ITS SETTER BRING THERE, under four hundred raw
+bytes: say the three figures old and new at step 3's push; a pin of a figure that reddens is listed old and new for
+the one signing and is not taken again by you. EVERYTHING ELSE OF THE KEPT STOPS HOLDS (COMMON point 16): what a page
+withholds, a served record, the sign-in, a grant, anything under `supabase` (you touch none); any other first-paint
+rise; any other stored key; a ceiling that would rise; a row letting a file off a guard; a test skipped or weakened; a
+file or a branch not yours; a measure that refutes this file. A STOP IS ONE MESSAGE, and you go on with the steps it
+does not hold.
+
+BESIDE YOU, on lanes of their own, none yours: LOOK CHROME 1 changes `OutputContainer.jsx` (the index of tabs, the
+search, the foot), so YOU CHANGE THERE ONLY THE CARD'S OWN LINE AND WHAT THE RAIL'S MOUNT MUST BE HANDED, and you name
+each changed line by number for the joiner; LOOK SUMMARY 1, LOOK SYSTEMS 1 and LOOK WORLD A 1 rebuild tabs (their
+files, sheets and tests are not yours); TABS SWITCH A 1, B 1, C 1, D 1 and F 1 put the six rebuilt tabs in place;
+FIFTH JOIN 11 joins. YOUR OWN RULES go in the frame's own sheets (`src/components/organic/dossierRail.css`,
+`sectionList.css`); you change nothing of `Devices.jsx`, `Manuscript.jsx` or `src/styles/organicDevices.css`, no
+design token, nothing of the map, nothing of the site's header, the pinned footer, the scroll buttons or the card of
+next steps, and no word of a tab.
+
+YOUR FOLDER: `docs/chair/2026-12-14/twentieth/first-screen/` (your predecessor's STATE goes on as yours; your pictures
+in `pictures-2/`). YOUR CLOSE LINE: `FIRST SCREEN 2 BUILT <sha>` (which steps are pushed) or `FIRST SCREEN 2 STOP
+<where>`. YOUR LINE is point 7 of your seating message: close whole at it, the steps not begun named in your RESUME
+PLAN in this file's order.
