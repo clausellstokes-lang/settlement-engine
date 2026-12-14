@@ -8228,3 +8228,58 @@ reader's swaps and three (40, 46, 72) are the chair's moves to the reader's sour
   - 7. THE PLACES once this entry stands: SIGNIN 19 the seventh, SERVER-VEIL 28 the eighth, PLAIN MEASURE 2 the ninth
     (briefed, N-97 point 4); the tenth is PLAIN BUILD 1's successor. Six run beside them: the joiner; the engine
     cure's, the staple's and the doors' builders; the join's cures'; the voices'.
+
+- **N-101 THREE SEATED AT 00:03 UTC; PLAIN BUILD 1'S STOPS RULED AND PLAIN BUILD 2 BRIEFED FOR THE TENTH PLACE; ONE
+  FIELD ON A READER'S ROAD, A KEPT STOP RULED BY MESSAGE; MERGE 10 MADE (written 00:21 UTC on 2026-12-14).**
+  - 1. SEATED at 00:03 UTC on 2026-12-14, each by pointer at its lane's tip as N-100 names it: SIGNIN 19
+    (`session_01FbPLbdqsRktCvN14vVH5Hz`), SERVER-VEIL 28 (`session_01FbPLbbxYTFNuKmDEAhdBoj`), PLAIN MEASURE 2
+    (`session_01FbPLbdNZbzHfftKjxo8Fd4`).
+    - (a) SIGNIN 19, UNIT 1 MEASURED at 00:08 UTC: NO STOP: no value an arm or the holder names holds the form and
+      passes today; the form is made exact, by message alone. Next the arm alone, red, then the cure, which the chair
+      reads at its push.
+    - (b) PLAIN MEASURE 2, THE BASE at 00:06 UTC: its census equal byte for byte to its predecessor's close (48,462
+      rows; 1,502 marked as the machinery's words; 12,208 on the app's own surfaces). Next the machinery's words
+      inside a town's content, counted and not rewritten.
+  - 2. PLAIN BUILD 1'S STOPS RULED; PLAIN BUILD 2 BRIEFED (`prompts/START-PLAIN-BUILD-2.txt`), each ruling the owner's
+    to strike.
+    - (a) THE FOUR CITATIONS: SIGNED BY THE CHAIR. The builder re-aims exactly the four lines of three closed seats'
+      STATE files that cite lines unit 4 moved or took out; nothing else of those files moves.
+    - (b) THE CARD THAT COMES UP AFTER A SETTLEMENT IS MADE STAYS. THE CHAIR'S RULING OF N-96 POINT 6 (k) IS CORRECTED
+      BY NAME for rows C35 and F3: the chair ruled the card gone without reading the card's own head note, which
+      quotes the owner's order of 2026-10-30 that it be a small card at the corner of the window. A card the owner
+      ordered is not taken out on a general word. ITS WORDS ARE CUT: each step keeps its label, in the words the
+      page's own control bears, and loses its hint; one line stays where the library is full, as an error with its
+      remedy; its worded button reads "Done". The owner is told the row changed.
+    - (c) Three rows of the guidance registry that no page draws: DEAD COPY, they leave with their keys once the
+      builder's own search finds no reader.
+    - (d) C42: the first sentence goes; the second stays, since it says what the act changes where a person must
+      decide.
+    - (e) "Fully procedural" becomes "Nothing set".
+    - (f) ONE WORD FOR ONE THING, THE CHAIR'S OWN SLIP SAID BY NAME: ruling (e) of the first builder's file gave
+      "house", the chair's word. The product says "institution": two sentences move.
+    - (g) The phone's floor figures that went down under unit 4 are HELD for the join's one signing: listed, not
+      signed, not taken again.
+    - (h) ITS UNITS: what unit 4 left; the landing page; a dossier's page; the sign-in, not begun until an entry says
+      the sign-in's lane stands in the join, and then after one merge of the join's tip into its lane. The owner's
+      list goes to him after each unit.
+  - 3. ONE FIELD ON A READER'S ROAD, found by JOIN CURES 3 in the joined tree at 23:55 UTC on 2026-12-13: A KEPT STOP,
+    RULED BY MESSAGE, MEASURED FIRST.
+    - (a) THE STORED CITY IS NOT TAKEN AGAIN.
+    - (b) MEASURED at 00:12 UTC, by message. ITS CURE ORDERED BUILT at 00:16 UTC: the guard red first, the cure in one
+      place, the plant, the guard and the cure pushed together. The record words it when it is built.
+    - (c) ITS SERVED SIDE is put to the veil's builder as a measure: nothing of it is built before the chair's word.
+  - 4. FIFTH JOIN 3: MERGE 10 PUSHED at 00:11 UTC (JOIN CURES 2's lane at `02eb03e6b021`, clean; tip `00056f02d0`; the
+    three gates hold; of its 18 files 2 red, both held). Merge 9 next. MERGE 11 IS A STOP until SIGNIN 19's close
+    (N-100 point 2 (a)).
+  - 5. DOORS 28: UNIT R STEP 1 PUSHED `5f7196e3daf5`: while the Realm and custom content are closed the Gallery
+    neither draws, counts nor sends "Has patron deity"; red first, four plants; accepted. Unit R under the bar: three
+    rows TO BUILD, the rest NAMED, NOT BUILT. Its row (f) STAYS NAMED, NOT BUILT: no first screen and no export; if
+    the plain surface's list holds its sentence, that builder moves it.
+  - 6. THE OWNER'S QUESTION of about 00:07 UTC, answered in chat with its sources. TWO STATEMENTS OF THE CHAIR'S TO
+    HIM WERE CORRECTED BY NAME: which masters of the game are the larger group (the surveys the chair could find say
+    those who write their own); and the road by which a thing the engine lacks would be made from words, which is
+    closed at launch by his order of 2026-12-06 with the custom content page. NAMED TO HIM, NOT BUILT: building from
+    words also sets the land; building from words offers to make a missing thing as home-made content first.
+  - 7. THE PLACES, TEN: FIFTH JOIN 3, ENGINE-CURE 19, STAPLE BUILD 12, DOORS 28, JOIN CURES 3, PEOPLE VOICES 1, SIGNIN
+    19, SERVER-VEIL 28, PLAIN MEASURE 2, and PLAIN BUILD 2 the tenth once this entry stands. No place is free. The
+    chair's two lines stand.

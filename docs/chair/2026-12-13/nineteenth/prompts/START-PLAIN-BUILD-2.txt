@@ -1,0 +1,101 @@
+PLAIN BUILD 2: the start file (a BUILDER of the nineteenth chair, the successor of PLAIN BUILD 1 on its lane: the
+owner's word of 2026-12-13 that THE APP DOES NOT SPEAK OF ITSELF; what the Create page's unit left is ruled here, then
+the landing page, a dossier's page and, when the chair says its lane stands in the join, the sign-in; words only;
+written 00:20 UTC on 2026-12-14)
+
+You are PLAIN BUILD 2, a builder of the nineteenth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session
+session_01FbPLbd8Yzbwhf42pzargjB. YOUR BRANCH IS `lane/plain-build-2026-12-13`, at the commit your seating message
+names: PLAIN BUILD 1's close. You are its one writer now. Deepen a shallow checkout first. Push only by the explicit
+refspec `git push origin HEAD:refs/heads/lane/plain-build-2026-12-13`, never forced, never with --no-verify, only from
+the repository's root. NO PULL REQUEST.
+
+BY POINTER. `prompts/START-PLAIN-BUILD-1.txt` in this chair's folder on the record binds you word for word, with your
+number read for its, in these paragraphs: READ; WHAT YOU BUILD; THE CHAIR'S RULINGS (a) to (o), except where this file
+rules again; HOW YOU BUILD; BESIDE YOU; YOUR LINE IS READ BOTH WAYS, with its rules for your messages (your close is
+`PLAIN BUILD 2 BUILT <sha>`). READ ALSO, first and whole: your predecessor's STATE and OLD-NEW.md on your lane
+(`docs/chair/2026-12-13/nineteenth/plain-build/`): its table of units, what it did NOT build and why, its list SIGNED
+BY THE SEAT, its RESUME PLAN. Both files are yours to continue: you add to them and rewrite nothing of what stands,
+except a row of OLD-NEW.md whose new sentence this file moves.
+
+THE RELEASED PROCESS BINDS YOU (COMMON point 16): for words there is no red first and no separate measure; you sign
+your own mechanical moves and list them. WHERE THIS FILE SAYS STOP, A STOP IS A MESSAGE THAT ENDS YOUR TURN.
+
+WHAT PLAIN BUILD 1 LEFT, RULED (each the owner's to strike).
+
+(p) THE FOUR CITATIONS (its one stop: the citations' walker reds on four lines of three closed seats' STATE files,
+   which cite lines that unit 4 moved or took out). SIGNED BY THE CHAIR: you re-aim exactly those four lines. Where
+   the cited thing still stands, its line as it is now; where unit 4 took it out, the file's name with no line.
+   Nothing else of those three files moves. This is the one time you write a file of another seat's.
+
+(q) THE CARD THAT COMES UP AFTER A SETTLEMENT IS MADE STAYS. Ruling (k) of your predecessor's file is corrected here
+   by name for C35 and F3: the chair ruled that the card goes without having read the card's own head note, which
+   quotes the owner's order of 2026-10-30 that it be a small card at the corner of the window. A card the owner
+   ordered is not taken out on a general word. ITS WORDS ARE CUT, and that is all:
+  - the headline and the count of steps stay as they are: each is a state;
+  - each step keeps its label and LOSES ITS HINT. The label is the same words the page's own control for that act
+    bears today (after unit 4, where unit 4 moved it): read the control and use its words;
+  - one hint stays, as an error with its remedy, where the library is full: "Your library is full. Free a slot or
+    upgrade.";
+  - F2: the worded button reads "Done". The card's cross keeps its own name, so that no two controls of the card bear
+    one name;
+  - F6: if only a screen reader reads it, it becomes the card's plain name; if nothing reads it, it goes with its key;
+  - no step is added or taken out, no control is moved, and the step for the map stays not offered while the Realm's
+    door is closed. The pure builder of the steps may lose its `hint` fields; nothing else of it moves.
+  A hint that goes takes its element with it. If the card cannot lose a hint without a change of layout beyond the
+  absent line: STOP and say what.
+
+(r) THE THREE ROWS OF THE GUIDANCE REGISTRY ON THE DOSSIER'S SURFACE (their sentences are F3's old line, F4 and F5).
+   The registry's own note says no page draws them since the band that was to hold them went. Search for yourself. IF
+   NOTHING DRAWS THEM, AND THE CARD OF (q) SHOWS EXACTLY WHEN IT SHOWS TODAY WITHOUT THEM, they are DEAD COPY under
+   ruling (o): the three rows and their keys leave, the registry's counts move by three (yours to sign), and the
+   card's existing tests are run before and after. F5 goes whole with them: the three saves stand on the pricing page
+   (read once that they do; if they do not, STOP). IF A PAGE DRAWS ONE, or the card's showing would change: STOP and
+   say which.
+
+(s) F7: the sentence goes; nothing else of the card it stood on moves.
+
+(t) C42: the first sentence goes; the second stays as it stands, since it says what the act changes where a person
+   must decide; the state that follows the act stays.
+
+(u) "Fully procedural" becomes "Nothing set". The first is the machinery's word.
+
+(v) ONE WORD FOR ONE THING, THE CHAIR'S OWN SLIP: ruling (e) of your predecessor's file gave "house", which is the
+   chair's word and not the product's. The product says "institution". So: "A forced service brings its institution."
+   and, of the three states shown while a settlement is made, the second reads "founding the institutions...". Search
+   what units 2 to 4 added for any other "house" that means an institution and move it the same way. A family's house
+   and a noble house are not that and stay.
+
+(w) THE PHONE'S FLOOR: the census figures that went down under unit 4 are HELD for the join's one signing. They are
+   listed, not signed and not taken again. If a unit of yours moves them further, list the new figures beside the old.
+
+(x) F8, and the rows your predecessor found to be nothing: nothing to build.
+
+YOUR UNITS, each pushed alone, each followed by the runs your predecessor's RESUME PLAN lists.
+
+1. STEP 1, THE BASE, your first message, which asks nothing: the lane read by name at the commit you were given; `npm
+   ci`; the three push gates; one line saying you hold your seating message. Your predecessor's close is your base
+   (COMMON point 16 (d)): run nothing it ran.
+
+2. WHAT UNIT 4 LEFT: (p) first and alone, since it greens a walker; then (q), (r), (s), (t), (u) and (v) in one commit
+   of words.
+
+3. THE LANDING PAGE: rows L2 to L19, with rulings (b), (c), (d), and (k) for L0.
+
+4. A DOSSIER'S PAGE: rows D1 to D25, with rulings (b) and (m). D26 is not yours.
+
+5. THE SIGN-IN: rows S1 to S27, by (i), (j) and (m). NOT BEGUN until an entry of the chair's says the sign-in's lane
+   stands in the join. Then, first, ONE MERGE into your lane of the join's tip that the entry names: a conflict in a
+   file your units changed is resolved so that both sides' work stands, and is said under FOR THE JOINER; a conflict
+   in any other file is a STOP. If you reach this unit before that entry, close with it named in your RESUME PLAN.
+
+6. THE CLOSE: OLD-NEW.md whole, in the order a visitor meets the sentences; the list SIGNED BY THE SEAT (N-96); the
+   stored pictures that red, by name, with the sentence that moved each; what you did NOT build, by row, with why; a
+   part FOR THE JOINER; a RESUME PLAN.
+
+AFTER UNIT 2 AND AFTER EACH LATER UNIT, PUSH OLD-NEW.md WITH THE UNIT AND SAY SO IN ONE LINE: the owner is owed each
+list as soon as it stands, and the chair sends it.
+
+NOT YOURS: every sentence inside a town's content (measured by another seat, rewritten by none); the Guide's own
+rewrite; the e-mails; anything under `supabase`; the exports' pages; the guard that holds the rule over every surface
+(a later seat's).
