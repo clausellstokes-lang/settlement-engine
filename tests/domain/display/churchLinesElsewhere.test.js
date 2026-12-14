@@ -23,7 +23,7 @@ const FIVE = ['arabic', 'east_asian', 'mesoamerican', 'south_asian', 'steppe'];
 const SIX = ['germanic', 'latin', 'celtic', 'norse', 'slavic', 'greek'];
 /** The cultures of the six whose "Druid Circle" row is built (N-39 point 3 (e): five of the six, not the Celtic-inspired; one
  * culture a commit, NAMES ROWS BUILD 6). */
-const GROVE_BUILT_IN_SIX = ['latin', 'germanic', 'slavic', 'greek'];
+const GROVE_BUILT_IN_SIX = ['latin', 'germanic', 'slavic', 'greek', 'norse'];
 const town = (culture) => ({ config: { culture } });
 
 /** The family the measure counted (sa-leaks.mjs's church list), with the druid's words (E-150). */
