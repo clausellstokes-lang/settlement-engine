@@ -8,7 +8,6 @@
  */
 
 import { useMemo } from 'react';
-import { GOLD_TXT, MUTED as MUT, SECOND as SEC, BORDER as BOR, serif_, sans, FS } from '../theme.js';
 import AvailableAtLaunchPill from '../primitives/AvailableAtLaunchPill.jsx';
 import UnderDevelopmentMark from '../UnderDevelopmentMark.jsx';
 import { DOOR, doorClosed } from '../../lib/underDevelopment.js';
@@ -16,8 +15,7 @@ import { COMPENDIUM_DATA as CD } from '../../domain/compendium/generated/compend
 import { slug } from './registrySlug.js';
 import { sectionSlugForTab } from '../../lib/compendiumSections.js';
 import { compareCodepoint } from '../../domain/deterministicSort.js';
-import useIsMobile from '../../hooks/useIsMobile.js';
-import { chromeFontSize } from '../../design/proseScale.js';
+import { SectionIndex, RollRow, classAnchor } from './CompendiumRoll.jsx';
 import { SIZE_LABEL } from '../../config/tierFacts.js';
 import { operationShown, shownOperations } from '../../lib/underDevelopmentOperations.js';
 
@@ -126,8 +124,11 @@ function buildIndexEntries() {
   return out;
 }
 
+// The A to Z on the Institutions page's pattern (SITE-PAGE COMPENDIUM 13; `CompendiumRoll.jsx`): its line as a note; an
+// index of its letters, each with its count; each letter a head and a roll of its entries, each a plain row whose name is
+// its link and whose kind is the row's mark. The words as the page printed them. `#az` stays the body's one wrapper (the
+// links are read under it), so UNDER A SEARCH the panel's in-place filter keeps or hides each letter whole, as before.
 export function AtoZIndex({ onNavigate }) {
-  const mobile = useIsMobile();
   const groups = useMemo(() => {
     const entries = buildIndexEntries().sort((a, b) => compareCodepoint(a.term.toLowerCase(), b.term.toLowerCase()));
     const byLetter = new Map();
@@ -140,25 +141,24 @@ export function AtoZIndex({ onNavigate }) {
     return [...byLetter.entries()];
   }, []);
   const total = useMemo(() => groups.reduce((n, [, list]) => n + list.length, 0), [groups]);
-  return (
+  return <>
+    {/* The letters' index stands before `#az`: every link under `#az` is an entry's section address. */}
+    <SectionIndex label="A to Z by letter" items={groups.map(([letter, list]) => ({ id: classAnchor(letter), word: letter, count: list.length }))} />
     <div id="az">
-      <p style={{ fontSize:FS.sm, color:SEC, lineHeight:1.6, margin:'0 0 14px', fontFamily:sans, maxWidth:'42em' }}>
-        Every named entry in the Compendium ({total} in all) in one alphabetical index.
-      </p>
+      <div className="sg-prose cx-note">
+        <p>Every named entry in the Compendium ({total} in all) in one alphabetical index.</p>
+      </div>
       {groups.map(([letter, list]) => (
-        <section key={letter} style={{ marginBottom:14 }}>
-          <div style={{ fontFamily:serif_, fontSize:FS.lg, fontWeight:700, color:GOLD_TXT, borderBottom:`1px solid ${BOR}`, marginBottom:6 }}>{letter}</div>
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(240px,1fr))', gap:'2px 16px' }}>
+        <section key={letter}>
+          <h2 id={classAnchor(letter)}>{letter}</h2>
+          <ul className="cx-roll">
             {list.map((e) => (
-              <a key={`${e.kind}-${e.term}`} href={hubHref(e.tab, e.anchor)} onClick={(ev) => onLink(ev, onNavigate, e.tab, e.anchor)}
-                style={{ textDecoration:'none', padding:'3px 0', cursor:'pointer', display:'flex', gap:6, alignItems:'baseline' }}>
-                <span style={{ fontSize:FS.sm, color:GOLD_TXT, textDecoration:'underline', textUnderlineOffset:2 }}>{e.term}</span>
-                <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUT }}>{e.kind}</span>
-              </a>
+              <RollRow key={`${e.kind}-${e.term}`} core={e.kind}
+                name={<a href={hubHref(e.tab, e.anchor)} onClick={(ev) => onLink(ev, onNavigate, e.tab, e.anchor)}>{e.term}</a>} />
             ))}
-          </div>
+          </ul>
         </section>
       ))}
     </div>
-  );
+  </>;
 }

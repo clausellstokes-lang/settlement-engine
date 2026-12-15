@@ -108,4 +108,5 @@ export const REBUILT_SECTIONS = {
   neighbours: { reading: true },
   operations: { reading: true },
   'living-world': { reading: true },
+  'a-z': { reading: true },
 };

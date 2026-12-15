@@ -436,6 +436,37 @@ AN OBSERVATION, NOT BUILT (an optional follow-up for the chair): on every rebuil
 hides the index itself under a search whose string is not in the index's own words (the index is one of the filter
 root's children); its counts stay right where it shows.
 
+### THE A TO Z (`/compendium/a-z`): BUILT (SITE-PAGE COMPENDIUM 13)
+
+MEASURED FIRST: `AtoZIndex` (in `CompendiumDashboard.jsx`, a file of the start file's list) is drawn by
+`CompendiumPanel.jsx` alone in `src`; the same file draws the front page (`CompendiumHubGrid`), which is not changed
+(its tests green: `compendiumPanel.smoke`, `oneDoorOneMark`, `aboutSplit`, `compendiumHubPhone`, `viewPages`,
+`launchPillHostWrap`).
+THE FORM: an index of its letters before `#az` (spoken label "A to Z by letter": AN ADDED SPOKEN LABEL, for the owner's
+veto; it stands outside `#az` because every link under `#az` is an entry's section address, which
+`compendiumHubNavigation` reads); `#az` the body's one wrapper as before; its line as a note; each letter a head
+(`class-<letter>`) and a roll; each entry a plain row (no fold) whose name is its link, unchanged in address and click,
+and whose kind ("Tier", "Operation", ...) is the row's small mark (`cx-core`). The gold serif letters with their rules,
+the grid and the small size gone. `REBUILT_SECTIONS['a-z']` (the reading sheet; no deck). The theme's inks,
+`useIsMobile` and `chromeFontSize` left the file's imports. NO WORD CHANGED.
+THE SEARCH is the join's, untouched: `#az` keeps many children, so the panel's in-place filter narrows inside it and
+keeps or hides each letter (its head and roll, two children) whole.
+MEASURE, by execution (the scratch case; the base `e5906305d`, whose A to Z is the join's): every shown link with its
+address, on eleven words, EQUAL IN ORDER: (none) 147, war 23, trade 41, fire 6, village 1, archetype 120, operation
+138, system 124, tier 62, the 110, zzz 0.
+RED FIRST: two new cases in `compendiumGrammar.test.jsx` ("the A to Z section on the Institutions page's pattern"): RED
+1 of 2 at `e5906305d` (the form; the search case is green there by design, since it pins the join's own behaviour,
+which the rebuild keeps); GREEN 37 of 37 after. PLANT (the `#az` wrapper made one entry, so the filter keeps all or
+nothing): RED 1 (the search case); restored, sha256 equal (`1b59a2ad...cadca`).
+ONE MEETING OF THIS UNIT'S, CURED IN THE FORM: `compendiumHubNavigation` "every A to Z link is a section-page address"
+went red while the letters' index stood inside `#az`; the index now stands before it; the test unchanged and green.
+Gates by name (every test naming `CompendiumDashboard`, `AtoZIndex`, `CompendiumHubGrid` or the page, with the census,
+the colour, slug and presumed-things guards, `phoneChromeFloor.census`, `proseNumerics`, `houseDescReadCensus`,
+`doorSites.walker`): red only the join's own, none naming a Compendium file: `phoneChromeFloor.census` 2 (the
+`/compendium` row 157 to 156 by this unit, banked), `proseNumerics` 3, `houseDescReadCensus` 1, `doorSites.walker` 1.
+`rawColorLiteral` unmoved (no literal in the old body). eslint on the changed files: exit 0. No line under the security
+folder changed.
+
 ## FOR THE OWNER'S SIGNING
 
 | What | Old | New | Held by |
@@ -468,6 +499,8 @@ root's children); its counts stay right where it shows.
 | `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 13) | floored 172 | floored 157 | the Living World section's fifteen floored sizes left with its cards and rows |
 | `tests/lint/rawColorLiteral.test.js` (COMPENDIUM 13) | 1076 | 1074 | the two cards' accent inks of the Living World |
 | `RegistryHubs.jsx`, Living World's goals (COMPENDIUM 13) | "Secure office. Win or hold a seat of power." (run-in) | the row "Secure office", its fold "Win or hold a seat of power." | one full stop, for the owner's veto |
+| `tests/components/phoneChromeFloor.census.test.js`, the `/compendium` row (COMPENDIUM 13) | floored 157 | floored 156 | the A to Z's one floored size (an entry's kind) |
+| `CompendiumDashboard.jsx`, the A to Z's index (COMPENDIUM 13) | none | an index of letters standing before `#az`, not inside it | A CHOICE TAKEN under N-96 (b), the chair's to strike |
 | `tests/ui/compendiumGrammar.test.jsx` (the inline arm's skip) | the launch pill | the launch pill and the door's mark in its place | the join's ONE DOOR, ONE MARK; a CHOICE TAKEN under N-96 (b), the chair's to strike |
 
 ## FOR THE JOINER (the meeting rule of T-45 point 2 (b))
@@ -475,15 +508,20 @@ root's children); its counts stay right where it shows.
 On the files this lane changed its side is kept whole at the join. Known meetings, by file: `pageBackgrounds.js` (the
 join's `signin` and `create` and this lane's `compendium`: all three kept); `CompendiumDashboard.jsx` (the join's door
 kept in this lane's tile); the type floor's old lane (`lane/type-floor-2026-12-08`, not fetched, not read) changed
-files of the Compendium: its slice is to be met against this lane's form by file when it is taken up.
+files of the Compendium: its slice is to be met against this lane's form by file when it is taken up. SITE-PAGE
+COMPENDIUM 13 changed, beside the files above: `CatalogTabs.jsx` (Neighbours), `RegistryHubs.jsx` (both hubs, whole),
+`CompendiumDashboard.jsx` (the A to Z alone; the front page untouched), `CompendiumRoll.jsx` (four rows of
+`REBUILT_SECTIONS`), `CompendiumPanel.jsx` (the two hubs given the section's search), and the tests
+`compendiumGrammar`, `phoneChromeFloor.census` (the `/compendium` row) and `rawColorLiteral` (the budget).
 
 ## RESUME PLAN (a successor starts here, alone)
 
 DONE: unit 1 (the base), unit 2 (the merge `f9f4f967f`), unit 3 (the gates and cures, `1a72dfb64`), unit 4's
 Economy (`2c5ca30d0`, COMPENDIUM 11), Powers (`ba6262d92`, COMPENDIUM 12), Magic and Religion (`a4bbcdef1`), Stress (`549dd1f8f`) and Calamity (`c93a5b022`, COMPENDIUM 12);
-Neighbours (`f68361028`, SITE-PAGE COMPENDIUM 13); Operations (`0a2d443bd`); Living World (COMPENDIUM 13, the commit
-carrying this line). SITE-PAGE COMPENDIUM 12 CLOSED at its line; SITE-PAGE
-COMPENDIUM 13 holds the lane from `c93a5b022`. The lane's tip is read from `git ls-remote origin
+Neighbours (`f68361028`, SITE-PAGE COMPENDIUM 13); Operations (`0a2d443bd`); Living World (`e5906305d`); the A to Z
+(COMPENDIUM 13, the commit carrying this line). UNIT 4 IS WHOLE: every section of the Compendium but the custom
+content's (not this lane's) stands in the Institutions page's form. SITE-PAGE COMPENDIUM 12 CLOSED at its line;
+SITE-PAGE COMPENDIUM 13 held the lane from `c93a5b022` and CLOSED at its line after this push. The lane's tip is read from `git ls-remote origin
 lane/site-page-compendium-2026-12-08`.
 THE CHAIR'S FOUR RULINGS, by message at 08:50 UTC after this seat's close (they bind the successor):
 (1) THE PLAIN PASS IS WITHDRAWN: no table of words, no word moved; the look first, then the strict pass (unit E,
@@ -509,10 +547,11 @@ NEXT, in order:
    repository spreading `vite.config.js`, `root` the repository, `server.fs.allow` the scratch, `test.dir` the scratch,
    the repository's `node_modules` linked into the scratch; the base's page equal to the join's by `git diff`, so the
    lane's tip before the unit stands as the join); a plant; the census green; the counts it moves banked and listed):
-   NEIGHBOURS, OPERATIONS and LIVING WORLD are BUILT (above). NEXT: THE A TO Z (`AtoZIndex` in `CompendiumDashboard.jsx`, a
-   file of the start file's list, drawn by `CompendiumPanel.jsx` for the tab `az`; measure first who else imports it;
-   its entries are links that open a section, `onNavigate`). A section that will not take the pattern is a STOP with its name and
-   one proposal.
+   NEIGHBOURS, OPERATIONS, LIVING WORLD AND THE A TO Z ARE BUILT (above): UNIT 4 IS WHOLE. NEXT is point 3 below,
+   unit 5 first. HOW COMPENDIUM 13 MEASURED (a scratch vitest config outside the repository spreading `vite.config.js`,
+   `root` the repository, `server.fs.allow` the scratch, `test.dir` the scratch, `include` one measure file; the
+   repository's `node_modules` linked into the scratch; red first on a scratch worktree of the pushed tip outside the
+   repository with the test file alone copied in, removed after).
    LESSONS OF COMPENDIUM 12, for each section: (a) the scratch measure renders `CompendiumPanel` standalone at the
    section's slug, types each word into `input.cx-search`, and lists every shown row's name (new form:
    `li[data-filter-entry] .cx-name` not under `display: none`; old form: each unit the page printed, read from its

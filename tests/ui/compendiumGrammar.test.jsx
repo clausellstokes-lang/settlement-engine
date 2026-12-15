@@ -855,3 +855,51 @@ describe('the Living World section on the Institutions page\'s pattern', () => {
     check('enabled', 21); check('food_security', ['Food security']); check('the', 52);
   });
 });
+
+// ================================================= THE A TO Z SECTION (SITE-PAGE COMPENDIUM 13) ====
+// On the Institutions page's pattern: its line as a note; an index of its letters; each letter a head and a roll, each
+// entry a plain row whose name is its link and whose kind is its mark (the index before `#az`, whose every link is an
+// entry's). No word moves. `#az` stays the body's one wrapper,
+// so UNDER A SEARCH each letter is kept or hidden whole, as on the join (measured by execution at the lane's tip
+// `e5906305d`, whose A to Z is the join's `997fec6966`'s: the same links in the same order on eleven words).
+describe('the A to Z section on the Institutions page\'s pattern', () => {
+  afterEach(() => cleanup());
+  const page = () => render(<CompendiumPanel standalone routeSection="a-z" />).container;
+  const shownEl = (el) => { for (let e = el; e; e = e.parentElement) { if (e.style && e.style.display === 'none') return false; } return true; };
+  const rowsUnder = (h) => [...h.parentElement.querySelectorAll(':scope > ul.cx-roll > li[data-filter-entry]')].filter(shownEl);
+
+  it('its line, an index of its letters, a head and a roll a letter, each row its link and its kind', () => {
+    const c = page();
+    expect(c.querySelector('.sg > .sg-sheet.sg-sheet--reading'), 'the reading sheet').toBeTruthy();
+    const az = c.querySelector('[data-compendium-filter-root] > #az');
+    const heads = [...az.querySelectorAll('section > h2')];
+    const rows = heads.flatMap(rowsUnder);
+    expect(az.querySelector('.cx-note p').textContent).toBe(`Every named entry in the Compendium (${rows.length} in all) in one alphabetical index.`);
+    expect(heads.map((h) => h.textContent).join('')).toMatch(/^[A-Z#]+$/);
+    const ix = az.previousElementSibling;
+    expect(ix.matches('nav.sg-index'), 'the index stands before #az').toBe(true);
+    expect(az.querySelector('nav')).toBeNull();
+    expect(ix.getAttribute('aria-label')).toBe('A to Z by letter');
+    expect([...ix.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(heads.map((h) => `#${h.id}`));
+    heads.forEach((h, i) => expect(ix.querySelectorAll('.cx-count')[i].textContent, h.textContent).toBe(String(rowsUnder(h).length)));
+    const village = rows.find((li) => li.querySelector('.cx-name a').textContent === 'Village');
+    expect(village.querySelector('.cx-name a').getAttribute('href')).toBe('/compendium/tiers#tier-village');
+    expect(village.querySelector('.cx-core').textContent).toBe('Tier');
+    expect(rows.every((li) => li.querySelector('.cx-plain') && !li.querySelector('details'))).toBe(true);
+    expect(ownInlineBreaches(az)).toEqual([]);
+  });
+
+  it('under a search, keeps or hides each letter whole, as the page did before its rebuild', () => {
+    const before = { war: 23, trade: 41, fire: 6, village: 1, the: 110, zzz: 0 };
+    const c = page();
+    const field = c.querySelector('input.cx-search');
+    for (const [q, n] of Object.entries(before)) {
+      fireEvent.change(field, { target: { value: q } });
+      const links = [...c.querySelectorAll('#az section a')].filter(shownEl);
+      expect(links.length, q).toBe(n);
+      for (const h of [...c.querySelectorAll('#az section > h2')].filter(shownEl)) {
+        expect(rowsUnder(h).length, `${q}: ${h.textContent} whole`).toBe(h.parentElement.querySelectorAll('li').length);
+      }
+    }
+  });
+});
