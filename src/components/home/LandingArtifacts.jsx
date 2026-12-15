@@ -37,7 +37,6 @@
 import { useState } from 'react';
 import Button from '../primitives/Button.jsx';
 import StateBadge from '../primitives/StateBadge.jsx';
-import Badge from '../primitives/Badge.jsx';
 import { fontFamily, radius } from '../../design/tokens.js';
 import {
   INK, SECOND, BODY, MUTED, GOLD, GOLD_DEEP, GOLD_TXT,
@@ -229,7 +228,8 @@ export function MiniDossierCard({ onNavigate }) {
           </span>
           <span style={{ display: 'inline-flex', gap: SP.sm, alignItems: 'center' }}>
             <StateBadge kind="draft" />
-            <Badge tone="gold" size="md">{tl('brief.population', { n: town.population })}</Badge>
+            {/* The population is the kit's capitals label, never a pill (LOOK SITE 4, find (b)); its words are unchanged. */}
+            <span style={{ fontFamily: sans, fontSize: FS.xs, fontWeight: 700, color: SECOND, letterSpacing: '0.06em', textTransform: 'uppercase' }}>{tl('brief.population', { n: town.population })}</span>
           </span>
         </div>
         <div style={{ display: 'flex', gap: 2, marginTop: SP.md, borderBottom: `1px solid ${BORDER}` }}>

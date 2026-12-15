@@ -14,8 +14,9 @@ CLASS, BY GUARANTEE. Written 06:53 UTC on 2026-12-15.
 |---|---|---|
 | 1 | the base: tip equal, `npm ci` 0, the three gates 0 0 0 (06:51 UTC); LOOK SITE 3's base figures taken by name | SENT 06:51 UTC |
 | 2 | the Library's sort box on the field's own ground (T-46 point 6 (b)) | PUSHED `f7facb27f3a6` |
-| 3 (a) | the DM Screen's page: its own parts in the look; the shared parts listed | PUSHED, this commit |
-| 3 | finds (b) Home's population label, (c) the Account's three tiles, (d) the sign-in's two tabs, (e) the route's error box; then the five steps' box on "What this is" (T-46 point 3 (e)) | NOT BEGUN |
+| 3 (a) | the DM Screen's page: its own parts in the look; the shared parts listed | PUSHED `acae1730786d` |
+| 3 (b) | Home's first demonstration: the population as the kit's plain label | PUSHED, this commit |
+| 3 | finds (c) the Account's three tiles, (d) the sign-in's two tabs, (e) the route's error box; then the five steps' box on "What this is" (T-46 point 3 (e)) | NOT BEGUN |
 | 4 | the table of the roadmap's rows, with the plain pass's columns and the ground each page stands on, BY MESSAGE, which ends the turn; then what the chair rules | NOT BEGUN |
 | 5 | pictures, at most four a page, new form only, the site's own faces asserted | NOT BEGUN |
 | 6 | the close: `tests/lint` and `tests/design` whole beside the base; first paint old and new; STATE | NOT BEGUN |
@@ -62,6 +63,21 @@ alias of Lora) asserted loaded; at 1,440 and 390, empty and with a born village,
   ledger and the kill list: green but the anchor walker's three rows, the base's own (LOOK SITE 3's close lists them),
   once the kill list's ceiling fell by this one corner (below).
 
+## FIND (b), HOME'S POPULATION (the chair's T-44 point 1 (c) (vii))
+
+- `src/components/home/LandingArtifacts.jsx` (`MiniDossierCard`, loaded by the lazy part of Home alone: no file of the
+  first paint changes): "Population <n>" was the shared badge, a rounded gold pill (a ground, a padding, a 999px
+  corner, weight 800). It is the kit's capitals label in the form the Library's "Sample" mark takes (sans, 700, 0.06em
+  spaced capitals, the secondary ink `SECOND`), with no ground, edge, padding or corner. Its words are unchanged; it is
+  drawn in capitals, as the kit's label is (FOR THE OWNER'S VETO: "Population 206" reads "POPULATION 206" on the page,
+  the text itself unchanged). The import of the shared badge leaves (its last use there). The file's line count is kept,
+  so the line-keyed prose register reads the same.
+- Tests: `tests/ui/lookSiteHomePopulation.test.jsx` (new, 1 case): red on the base (the badge's gold ground), green
+  after; one plant (a pill's corner back) reddened it; restored, sha256 `4cb43689...162c` shown equal. Named runs after:
+  the 12 files that name the card, Home's demonstrations or the population's words, the kill list and the icons'
+  register: 96 of 99, the three reds `proseNumerics`, the base's own, its output identical with the base's file in
+  place. No case under the security folder mounts Home.
+
 ## SIGNED BY THE SEAT (N-96) (LOOK SITE 4)
 
 | file | old | new | cause |
@@ -72,7 +88,8 @@ alias of Lora) asserted loaded; at 1,440 and 390, empty and with a born village,
 
 Files outside docs: unit 2, `src/components/library/LibraryToolbar.jsx`, `tests/components/lookSiteLibraryFinds.test.jsx`
 (two cases); find (a), `src/components/tableLedger/TableLedgerPanel.jsx`,
-`tests/components/lookSiteDmScreen.test.jsx` (new), `tests/design/deepCraftKillList.test.js` (one ceiling).
+`tests/components/lookSiteDmScreen.test.jsx` (new), `tests/design/deepCraftKillList.test.js` (one ceiling); find (b), `src/components/home/LandingArtifacts.jsx`,
+`tests/ui/lookSiteHomePopulation.test.jsx` (new).
 
 ## FOR THE ONE SIGNING (LOOK SITE 4)
 
