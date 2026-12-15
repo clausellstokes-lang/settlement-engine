@@ -84,6 +84,19 @@ domain 0, lint 0. The predecessor's base figures taken by name (N-96 (d)).
   DM Screen's page (the auspice panel, the table's ledger, the temperament picker); the Realm's dashboard (the world's
   certification; the Realm's door is closed in this release); the guidance's surveyor note.
 
+### THE CLOSE OF LOOK PANELS 3 (at its line, at `e887d7a3e8` and the STATE commit above it)
+
+- `tests/lint` and `tests/design` WHOLE at `e887d7a3e8` (one JSON report): 71 failed of 3,904 in 35 files, the same count
+  as the predecessor's close (71 of 3,904). The one case of `dossierDeviceCeilings` was red at the base already; its six
+  ROSE lines by P3-2 are listed for the one signing and the joiner. NOT MADE: a whole run at the base compared name by
+  name (the count alone, as before).
+- THE FIRST PAINT at the close: raw 1,307,899, gzip 411,425, Brotli 344,440 (base 1,307,895 / 411,406 / 344,462). By the
+  masked proof against the base: seven files byte-equal, the entry +4 raw in its preload index lists alone (P3-1's
+  cause); no code of the first paint changed by this seat (the dialog, the quotation's part and the card are lazy).
+- NOT BUILT, BY NAME (in RESUME PLAN order): the icon button's table; the card of a regeneration's changes; the badge,
+  the pill, the disclosure, the empty state, the bottom sheet, the stat; the plain pass's table; the share's panel; the
+  successor's prompt; pictures (T-32 point 3) of P3-2 and P3-3.
+
 ## LOOK PANELS 2 (the successor, seated on 2026-12-15 at the lane's tip `fbfb2a8e449e4c90dbc8affbd2102dd999dbb209`)
 
 Seat: LOOK PANELS 2, a builder (security class, by guarantee). Start file `prompts/START-LOOK-PANELS-2.txt` on the
@@ -379,11 +392,15 @@ NEXT, IN THIS ORDER, each a commit of its own pushed alone with one line to the 
 5. THE SHARED SMALL PARTS THAT ARE LEFT, a part a commit: the badge (then look at Home once: the state's badge and the
    population's badge both in the new form), the pill, the disclosure, the empty state, the bottom sheet, the stat.
 6. THE PLAIN PASS (T-47 point 2, T-48 points 2 and 3) for the small parts' own printed words, at 1,440 and 390, every
-   state: one table built at once by the rule, sent with its push, old beside new; HELD lines marked and not built. The
-   share's panel's words are HELD WHOLE: listed, none changed.
+   state: one table, old beside new; HELD lines marked and not built. BY THE OWNER'S ORDER OF 2026-12-15 (T-49; the
+   chair's message of 08:03 UTC): THE PASS DOES NOT REACH A SETTLEMENT'S PAGE: no word of a part that a settlement's page
+   prints is changed (the table lists it and builds none); a shared part's word that only the site's other pages print
+   belongs to the strict pass (`START-STRICT-PASS.txt` on the record): list it here for that pass. The share's panel's
+   words are HELD WHOLE: listed, none changed.
 7. ONLY IF THE LINE HOLDS: THE SHARE'S PANEL (form alone; the two security cases naming `ShareToGallery` by name before
    and after, never re-aimed); THE SUCCESSOR'S PROMPT.
 8. THE CLOSE: `tests/lint` and `tests/design` whole once (beside 71 failed of 3,904); the first paint's three figures
    old and new by the script above; STATE whole; FOR THE JOINER by name. Pictures by T-32 point 3 (the new form only,
-   the site's faces asserted by the names `src/index.css` gives them; none for the owner).
+   the site's faces asserted by the names `src/index.css` gives them; none for the owner). Owed for P3-2 and P3-3.
+DONE AT LOOK PANELS 3's CLOSE: units 1 and 2 above, and the close's reads (above). Start at 3.
 Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; no PR; never forced, never --no-verify.
