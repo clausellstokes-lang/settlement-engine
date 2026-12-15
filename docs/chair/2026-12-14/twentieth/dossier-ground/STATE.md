@@ -2,6 +2,65 @@
 
 Each successor writes its part first; the earlier seats' parts stand below, unchanged, as their record.
 
+## DOSSIER GROUND 4
+
+Brief: `docs/chair/2026-12-14/twentieth/prompts/START-DOSSIER-GROUND-4.txt` on the chair's record at `c31434c4a8` (sha256
+`d62c49d6b114d4c7a10a5f88d3417f4995ea3591f36920c42224744acb924e6c`), by pointer to DOSSIER GROUND 3's, 2's and 1's start
+files; the seating message's unit more (the bookmarks' lane merged); T-46 points 1 and 3.
+
+### UNIT 1: THE BASE (06:46 to 06:58 UTC on 2026-12-15)
+
+The lane's tip read by name at seating, `2e5867f3079b890f5d8ee9e2ec4174e6291affd2`, letter for letter; the checkout
+deepened; `npm ci` 0; the three gates 0, 0, 0; the generator's `--check` OK, nine outlines; the ground's ten files by
+name 449 green, 2 skipped as written; `e2e/dossier-ground.spec.js` through the scratch config 11 of 11. Equal to
+DOSSIER GROUND 3's close. Sent to the chair; it asked nothing.
+
+### THE SEATING'S UNIT MORE: THE BOOKMARKS' LANE MERGED (07:06 UTC)
+
+`lane/first-screen-2026-12-14` read by name at `011abfc9c10241dec92700b147833ea16640c641` (FIRST SCREEN 5 BUILT), merged
+by a merge commit; no other commit taken. THREE CONFLICTS, each settled by the seating's rule:
+- `scripts/generate-wash-outlines.mjs`: BOTH ROWS STAY, the dossier's (head 12, `cells`) and the box's (`dossier-box`,
+  written into the dossier's file by `of`); the stylesheet's line carries the ring with its head band and the box's
+  images. The generator run; `--check` OK, nine outlines. `src/styles/wash/wash-dossier.css`: the dossier's lines
+  byte-equal to this lane's, the box's lines byte-equal to that lane's; the eight other outlines unchanged.
+- `src/components/OutputContainer.jsx`, the card's line: both classes (`dossier-ground lk-dossier-card`); the ground's
+  paper by its token (this lane's, the ground's); no `overflow` inline (the clip is the class's, in the rail's sheet:
+  that lane's).
+- `src/styles/wash/wash-dossier.css`: generated, as above.
+ONE MEETING RED, cured in the merge commit: `tests/ui/dossierBookmarks.test.jsx` "the card's line: the class, its
+paper the ground's ..." pinned the ground's paper by its value at `fd61a405` (`swatch['#FFFBF5']`); the ground's own
+paper is the page's token since DOSSIER GROUND 2 (T-37 point 4 (a)). Re-aimed to `'var(--sem-page-bg)'`, its subject
+unchanged (signed below).
+READ BY NAME ON THE MERGED TREE: the ground's ten files with the bookmarks' four and the frame's five others and
+`lifecycleRoundTrip` (19 files) 596 green, 2 skipped as written; the six browser files (`dossier-bookmarks-box` 9,
+`dossier-box-outline` 2, `dossier-ground` 11, `dossier-bookmarks` 3, `frame-ribbon-shut` 2, `frame-floating-panel` 2)
+29 of 29. The three gates: the push's hook.
+
+### FOUND, FOR THE MEASURE (unit 2)
+
+THE DARK BAR'S FILE AS THE CHAIR READ IT, `src/components/dossier/DossierHeaderRow.jsx`, IS MOUNTED NOWHERE (the frame's
+switch replaced it; only comments name it). The bars that stand: on a made draft, `src/components/generate/
+WizardOutputToolbar.jsx` (its own inline paint: a gradient and a cast shadow; sticky under the header); on a saved or a
+shared page, `src/components/organic/DossierBar.jsx` with `organic/dossierBar.css` (`.lk-db`, a flat ground, inside the
+card's top). The footer's strip: `src/App.jsx` (`<footer>`, a gradient and a line at its head).
+
+### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 4
+
+- `tests/ui/dossierBookmarks.test.jsx`, the card's line case: old `background: swatch['#FFFBF5'],`, new `background:
+  'var(--sem-page-bg)',` (the meeting: the ground's own paper is the page's token since DOSSIER GROUND 2).
+
+### RESUME PLAN (DOSSIER GROUND 4; a successor on another account starts here alone)
+
+1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start file
+   above, T-46 point 3 and every chair entry newer than T-46 naming the ground, then this file. Base figures: unit 1.
+2. Left, in order: UNIT 2 THE MEASURE (a settlement's page, a reading page, Create's form at 1,440; the dark bars and
+   the footer's strip, by message); UNIT 3 THE SEAMLESS FADE with the dark bar's, red first, the TRIALS' PICTURES pushed
+   under `pictures-4/` (at most sixteen), the chosen one to the chair by message, which ends the turn; UNIT 4 after the
+   chair's word; units 5 and 6 only if the line holds; unit 7 the close.
+3. The scratch, never committed: a Playwright config outside the tree importing the repository's, `testDir` the
+   repository's `e2e`, `executablePath` `/opt/pw-browsers/chromium`, workers 1, the first two web servers with `cwd` the
+   repository, traces, video and screenshots off.
+
 ## DOSSIER GROUND 3
 
 Brief: `docs/chair/2026-12-14/twentieth/prompts/START-DOSSIER-GROUND-3.txt` on the chair's record (sha256
