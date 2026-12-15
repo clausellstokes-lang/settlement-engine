@@ -125,6 +125,53 @@ chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-
 - CHOICE (N-96 (b)): the keyboard's focus read as `:focus-visible` (the order's "on the keyboard's focus"); a section link itself
   takes no underline on focus (its sheet names `:hover` alone), so (R5) compares the focus state to a link UNDER THE POINTER.
 
+## STOPPED WITH THE CHAIR (22:05 UTC): two questions, sent by message; a successor reads the chair's file for the answers first
+- (1) `tests/ui/frameFloatingPanel.test.jsx`, 3 red on the scratch merge and on the joiner's own tip `ee4c3f11` (above): the cause is
+  in `organic/DossierRail.jsx` as the joiner's tree has it (BOX FOLDS 1), not on this lane. Asked: whose lane cures it.
+- (2) THE REST OF S4 retires two browser cases that test "Back" alone: `e2e/arrow-header.spec.js` "on a pinned dossier toolbar the
+  Back button is painted over the feather" (red on this tree before its Back step, at Create's hero) and `e2e/draft-verbs-box.spec.js`
+  (3) "the bar keeps 'Back' alone among its controls" (Back's quiet look). A test retired is a KEPT STOP (COMMON point 16, (6)). Asked:
+  retire both (old beside new), or re-aim (3) to "the bar draws no control".
+
+## RESUME PLAN (DRAFT ACTIONS 8's; it supersedes DRAFT ACTIONS 7's below; a successor on another account starts here alone)
+1. Read `COMMON-TWENTIETH.md`, `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`, this lane's newest seating message in
+   `docs/chair/2026-12-15/twenty-first/seats/`, and `CHAIR-HANDOFF-TWENTY-FIRST.md` (every entry newer than X-5 naming DRAFT ACTIONS:
+   the chair's answers to the two questions above bind first), all on `lane/chair-2026-11-08`; `prompts/START-SUCCESSOR.txt`; the
+   orders `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-DRAFT-ACTIONS-7.txt`; then this file from its top. Setup as
+   DRAFT ACTIONS 6's plan point 2 below (`npm ci`; a scratch Playwright config outside the repository; one worker; chromium alone;
+   `/opt/pw-browsers/chromium`).
+2. BUILT AND PUSHED: everything of DRAFT ACTIONS 7's point 2, then (0) the action line as a section link (`b3480b57`); (i) "Change
+   settings" as ruled (A) (`85ed87a0`, mended `bea3f6e1`); (ii-a) "Export dossier" (`8f64109c`); (ii) `draft-bar-pin` retired and
+   `frameFloatingPanel` measured (`c590ad8d`).
+3. NEXT, IN ORDER, each pushed alone with one line to the chair holding the full sha:
+   (a) THE REST OF S4, as the chair answers (2). The build is written out above ("THE REST OF S4, TRIED AND LEFT OUT"): in
+       `generate/WizardOutputToolbar.jsx` take out "Back", `QUIET_VERB`, `QUIET_WORD`, `MUTED` and `PARCH` from the import, the prop
+       `handleBack`; add `paddingLeft: '0.5rem'` after the `maxWidth, marginLeft: 'auto', ...` line (KEEP THE HUNK AWAY FROM THE BAR'S
+       `background` LINE: the ground's builder holds that declaration; DOSSIER GROUND 9's lane is not merged here); in
+       `GenerateWizard.jsx` stop handing `handleBack` to the bar. RE-AIMS, each old beside new: `tests/ui/wizardBackOrigin.test.jsx` and
+       `tests/ui/createModeAsksBeforeDiscard.test.jsx`: their `OutputContainer` mock renders, from its `draft` prop, a button "Change
+       settings" calling `draft.handleBack` where handed; the instant origin asserts no way back is handed (no "Back", no "Change
+       settings"); the advanced origin presses "Change settings" (its assertions kept); `createModeAsksBeforeDiscard`'s
+       `reachStartNewBranch` sets `wizardMode` 'basic' and presses "Change settings". `tests/components/createWorkflowRail.test.jsx`
+       finds the toolbar by `[data-dark-bar]`; `tests/ui/wizardOutputToolbar.test.jsx` "the bar keeps Back and the name alone" -> "the
+       name alone", and "all controls keep accessible names" read again; `e2e/dossier-bookmarks-box.spec.js` 390 finds the bar by
+       `[data-dark-bar]`. NEW CASE `e2e/draft-bar-name-first.spec.js` at 1,440 and 1,920 (no "Back" on a made draft; the name first on
+       the dark, its left within 1 px of `input[aria-label="Search this dossier"]`; WAIT FOR THE INPUT TO BE VISIBLE before the
+       measure). Then `tests/design/deepCraftKillList.test.js`: say both figures (borderRadius 79 / 77, boxShadow 62 / 59 before;
+       Back's `QUIET_VERB` carries one of each). Then "Share" after the save's line on a just-saved draft, as DRAFT ACTIONS 7's point 3
+       "(i, the rest)" below gives it (its own unit; the param into `SettlementDetail.jsx` is a STOP if it would pass the join's 600).
+   (b) (ii)'s frameFloatingPanel as the chair answers (1).
+   (c) THE CLOSE: `OLD-NEW.md` brought to what stands (S1's, S3's, (a)'s, (c)'s, (i)'s and (ii-a)'s words are in this record); the
+       close line `DRAFT ACTIONS <n> CLOSED <full sha>` with its table.
+4. BASE REDS MET, none of this lane's (for the join): `flow-d-export` 136 and 155 and `signin-one-container` 735 (Create's
+   generator section not drawn on this tree); `phoneChromeFloor.census` 3; `powerKindNameReads` 1; `presumptionClasses.walker` 1;
+   `voiceMechanics` 2 and `styleLaw.walker` 1 (in the readers of `copy/en.js`); the kill list 2; `peopleRollProves` 1.
+
+## SIGNED BY THE SEAT (N-96), DRAFT ACTIONS 8, (i) and (ii)
+- `e2e/change-settings-line.spec.js`: a new file (the proof of (i)); `e2e/draft-bar-pin.spec.js`: retired by X-1 point 3 (e);
+  `tests/ui/wizardOutputToolbar.test.jsx` 86: a comment re-aimed. CHOICE (N-96 (b)): "Change settings" drawn by `ActionLine` in
+  `DraftActions.jsx` (no export added to the bar's file), so the bar's file carries no hunk of (i).
+
 # DRAFT ACTIONS 7's RECORD (closed; history)
 
 # DRAFT ACTIONS 7 (the successor on this lane; its record first, DRAFT ACTIONS 6's and earlier kept below as history)
