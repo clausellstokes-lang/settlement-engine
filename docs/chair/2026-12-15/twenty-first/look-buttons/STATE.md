@@ -69,7 +69,19 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
   the file equal before and after (006825c20f7f3809...). Measured: sepia 3.54 / 3.36, words 5.00; oxblood 8.06 /
   7.64, words 7.64; black 17.71 / 16.78, words 16.78; the wash's words 5.22; the main gold pinned as it stands (2.33 /
   2.20, words 7.61). No standing pin deleted, lowered or emptied.
-- U2 to U6: next, in order. U7 and U8 wait for the chair.
+- U2 DONE: `scripts/generate-blot-outlines.mjs` (imports `svg`, `fnv`, `ease` from the paper's generator, which is
+  not edited; `src/styles/wash/` not written) writes ONE sheet, `src/styles/blot/blot-outlines.css`, with `--check`.
+  `tests/build/blotOutlines.test.js`, RED FIRST (2 of 22 red with no sheet, 0 after); PLANT (a typed reach in the
+  sheet) reds the check and 2 cases, regenerated, sha256 equal (d9af2defdeaa88a8...). The paper's own test and check
+  stay green. Seeds chosen (k, sides/head/foot): calm 17 (25/26/17/17), 20 (25/26/18/18), 35 (25/24/17/17),
+  36 (26/26/15/17), 37 (25/25/16/17), 40 (24/24/15/16); tight 2 (15/17/14/15), 4 (17/17/13/15), 5 (16/15/15/15),
+  6 (17/17/15/16), 8 (17/16/15/17), 17 (17/16/15/17). THE SHEET: 32,642 B raw, 2,000 B gzip (twelve images); imported
+  by nothing yet, so first paint is unchanged by U2.
+- THE COST, MEASURED AT THE U1 TIP (`npm run build`, then the repository's own byte tests with VERIFY_DIST=1):
+  render-blocking CSS 20,223 B against its budget of 19,800 (`tests/build/firstPaintNonJs.test.js`); U1's eight
+  token lines are 232 B of it, so the cut stood near 19,991, already over. Closure 1,309,585 / 411,891 / 344,954.
+- U3 to U6: next, in order, after the chair's word on the cost (a STOP: the sheet cannot stand under a CSS ceiling
+  that was over at the cut). U7 and U8 wait for the chair.
 
 ## FINDINGS FOR THE CHAIR
 
@@ -82,6 +94,11 @@ appear in CSS and comments too: `sf-btn` 46 text matches, `oc-btn` 49, `sg-btn` 
 - THE FIVE GOLDS WITH NO ARIA STATE (the census above): the shared part draws them as an action (sepia); in three of
   them the other state is `secondary`, also sepia, so the chosen state loses its mark until the caller says
   aria-pressed (a line in a file not mine: U7).
+
+## FOR THE OWNER'S SIGNING
+
+- Render-blocking CSS (`tests/build/firstPaintNonJs.test.js`, budget 19,800): about 19,991 at the cut, 20,223 at U1
+  (+232, the eight blot inks as eager custom properties). Not signed by the seat.
 
 ## SIGNED BY THE SEAT (N-96)
 
