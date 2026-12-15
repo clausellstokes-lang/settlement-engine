@@ -3,7 +3,7 @@
  * settlement's dossier ("Back to list", the name, the phase's chip, the narrative's state) repeated the dark bar and drew a ruled line
  * across the picture. In read mode it is not drawn. What it alone held stands in the bar, its words as they were printed: the
  * narrative's state ("Raw" on a town with no narrative, its hint "No narrative"); the way back is the bar's own ("‹ Library"), which
- * reaches the same list; the name and the five steps were already the bar's; the phase's chip, which printed "Draft" beside a bar
+ * reaches the same list (since X-2 point 3 (a) the site's own "Library", the bar drawing no way back and no steps); the name was already the bar's; the phase's chip, which printed "Draft" beside a bar
  * that says "Saved", leaves with the strip. A signed-in free maker's saved town, at 1,440 and 390. Positive controls: the bar is
  * found and holds the town's name; the way back is pressed and the list holds the town.
  */
@@ -34,7 +34,7 @@ async function savedPage(page, viewport) {
 }
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-  test(`at ${viewport.width} a saved page draws no head strip; what it alone held stands in the bar; the bar's way back reaches the list`, async ({ page }) => {
+  test(`at ${viewport.width} a saved page draws no head strip; what it alone held stands in the bar; the site's own "Library" reaches the list`, async ({ page }) => {
     const name = await savedPage(page, viewport);
     const bar = page.locator('.lk-db');
     await expect(bar, 'positive control: the bar holds the town\'s name').toContainText(name);
@@ -53,8 +53,10 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     const state = bar.getByText('Raw', { exact: true });
     await expect(state, 'the narrative\'s state in the bar').toBeVisible();
     await expect(state).toHaveAttribute('title', 'No narrative');
-    // the way back is the bar's own, and it reaches the list
-    const back = bar.getByRole('button', { name: /Library/ });
+    // the way back is the site's own "Library" (the bar draws none since the owner's words of 2026-12-15, X-2 point 3 (a)), and it
+    // reaches the list
+    await expect(bar.getByRole('button', { name: /Library/ })).toHaveCount(0);
+    const back = page.locator('header, nav').getByRole('button', { name: 'Library', exact: true }).filter({ visible: true }).first();
     await expect(back).toBeVisible();
     await back.click();
     await expect(page).toHaveURL(/\/settlements$/);

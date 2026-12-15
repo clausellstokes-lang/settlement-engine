@@ -21,6 +21,7 @@ const PAID = {
  */
 async function actions(page) {
   await page.evaluate(() => { const c = document.querySelector('.lk-dossier-card'); if (c) window.scrollTo(0, c.getBoundingClientRect().top + window.scrollY - 8); });
+  await page.mouse.move(0, 0); // no pointer resting over a verb, whose hint shows only under it
   const more = page.locator('.lk-dr-row__more');
   if (await more.isVisible()) {
     if (!(await more.evaluate((d) => d.open))) await more.locator('summary').click();
