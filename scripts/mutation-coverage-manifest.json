@@ -615,6 +615,7 @@
     "tests/design/covenantNames.census.test.jsx": { "kind": "mutation", "label": "site-defects-c/P36 one name for one covenant" },
     "tests/design/compendiumSearchWords.test.jsx": { "kind": "mutation", "label": "site-defects-c/P35 each Compendium search box says what it searches" },
     "tests/design/galleryHubBackLink.test.jsx": { "kind": "mutation", "label": "site-defects-c/P34 a Gallery hub reads Back to gallery with no arrow sign" },
+    "tests/design/galleryHubForm.test.jsx": { "kind": "rationale", "rationale": "SITE-PAGE GALLERY 10 (the twenty-first chair, 2026-12-15), the hubs' form: the hub is the Gallery list's sheet with the list's own card, the grammar's head, one plain link back above the title, the mesh as a ruled list, the notices in the notice's form, and no inline size, colour or spacing. WHY A RATIONALE: the file renders the hub and reads its source directly, so a regression of the form reds it with no sweep plant. EXECUTED RED on the parent ad7d780967df: 5 of 5. PLANT EXECUTED, restored byte for byte (sha256 checked): an inline style on the link back (1 red)." },
     "tests/design/galleryCountWords.test.jsx": { "kind": "mutation", "label": "site-defects-c/P24 the Gallery gives a population in one form and counts votes in words" },
     "tests/design/compendiumTierEntryAnchor.test.jsx": { "kind": "mutation", "label": "site-defects-c/P19 a tier entry lands on its own row" },
     "tests/design/compendiumHubPhone.test.jsx": { "kind": "mutation", "label": "site-defects-c/P18 the Compendium hub lays two columns on a phone" },

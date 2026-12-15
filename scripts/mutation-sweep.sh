@@ -2271,7 +2271,9 @@ check_caught "site-defects-c/P24 the Gallery gives a population in one form and 
 #      The hub link back reads its old arrow and wording again; tests/design/galleryHubBackLink.test.jsx must red.
 #      Measured in this checkout (2026-12-06): clean => 1 passed; planted => 1 red, title_matches=1;
 #      restored byte-identically => 1 passed.
-perl -0pi -e 's/\{t\(\x27gallery\.backToList\x27\)\}(\n\s+<\/Button>\n\s+<h1)/← Full gallery$1/' src/components/gallery/GalleryHubPage.jsx
+#      RE-AIMED (SITE-PAGE GALLERY 10, 2026-12-15, the hubs' form): the way back is now a plain link above the title; the
+#      plant writes the old wording into that link. Measured: clean => 1 passed; planted => 1 red; restored => 1 passed.
+perl -0pi -e 's/\{t\(\x27gallery\.backToList\x27\)\}<\/a>/← Full gallery<\/a>/' src/components/gallery/GalleryHubPage.jsx
 check_caught "site-defects-c/P34 a Gallery hub reads Back to gallery with no arrow sign" src/components/gallery/GalleryHubPage.jsx "npx vitest run tests/design/galleryHubBackLink.test.jsx --no-file-parallelism" "reads \"Back to gallery\", as the dossier does, with no arrow sign"
 
 # 166. EACH COMPENDIUM SEARCH BOX SAYS WHAT IT SEARCHES (SITE-DEFECTS C, P35, the sixteenth chair, 2026-12-06).

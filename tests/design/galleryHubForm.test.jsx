@@ -112,12 +112,16 @@ describe('THE HUBS\' FORM: a hub is the list\'s sheet without the search, the sw
   test('the hub\'s own file sets no size, colour or spacing inline, and mounts no old card', () => {
     const src = fs.readFileSync(path.resolve(process.cwd(), 'src/components/gallery/GalleryHubPage.jsx'), 'utf8');
     expect(src.length).toBeGreaterThan(0);
+    // anchored: the file is read non-empty just above and the list's card import is matched positively below
     expect(src, 'no inline style on the hub').not.toMatch(/\bstyle=\{/);
+    // anchored: the same source, read non-empty above
     expect(src, 'no theme sizes or inks').not.toMatch(/from '\.\.\/theme\.js'/);
     expect(src, 'the list\'s own card').toMatch(/import GalleryListCard from '\.\/GalleryListCard\.jsx'/);
+    // anchored: the list's card import is matched in the same source on the line above
     expect(src, 'no old card').not.toMatch(/import GalleryCard from/);
     // The hub's head is the grammar's, as the list's is (aboutSplit's Gallery arm holds the list's files): the shared
     // page header is neither imported nor rendered by the hub, in any writing.
+    // anchored: the same source, read non-empty above
     expect(src, 'no shared page header').not.toMatch(/primitives\/PageHeader\b|<PageHeader\b/);
   });
 });

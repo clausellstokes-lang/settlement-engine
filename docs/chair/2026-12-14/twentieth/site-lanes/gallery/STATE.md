@@ -1,4 +1,4 @@
-SITE-PAGE GALLERY 9 BUILT (units (a) to (e); the twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated 2026-12-15 at a840e65356f000e3faf1061753d1d4031596950c). Its predecessor: SITE-PAGE GALLERY 8 CLOSED AFTER UNIT 3 (the base, the merge of the join at 997fec6966c6, its gates; the merge pushed on the chair's ruling). The lane's tip at seating: ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04 (2026-12-15)
+SITE-PAGE GALLERY 10 BUILT (the hubs' form, units (a) to (d); seated 2026-12-15 at 4676aabe3bd4; its section below, its RESUME PLAN point 10). Before it: SITE-PAGE GALLERY 9 BUILT (units (a) to (e); the twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated 2026-12-15 at a840e65356f000e3faf1061753d1d4031596950c). Its predecessor: SITE-PAGE GALLERY 8 CLOSED AFTER UNIT 3 (the base, the merge of the join at 997fec6966c6, its gates; the merge pushed on the chair's ruling). The lane's tip at seating: ebcc1c7f68f654f510e8f87dfe89eb0e810c6d04 (2026-12-15)
 
 The lane's old STATE, read as SITE-LANES-COMMON section B says and not rewritten:
 `docs/chair/2026-12-08/seventeenth/site-pages/gallery/STATE.md` (SITE-PAGE GALLERY 2 to 7, seventeenth chair).
@@ -107,6 +107,10 @@ RED with the door's question taken off the applied line alone (1 failed, 41 pass
 
 ## FOR THE OWNER'S SIGNING
 
+- THE FIRST PAINT AT GALLERY 10's close (unit (d)): raw 1,308,038 -> 1,308,090 (+52), gzip 411,453 -> 411,491 (+38),
+  Brotli 344,548 -> 344,441 (-107), against 4676aabe3bd4 built in the same container; cause: the hub's row of
+  `VIEW_GROUNDS` in the entry (the hub on the list's ground, ordered by the seating), the one masked difference.
+
 - THE FIRST PAINT AT GALLERY 9's close (unit (e)): gzip 411,438 -> 411,442 (+4), Brotli 344,369 -> 344,604 (+235), raw
   equal; cause: the lazy chunks' hashed names in the entry, the entry masked for them equal.
 
@@ -122,6 +126,10 @@ RED with the door's question taken off the applied line alone (1 failed, 41 pass
   full gallery" keeps its gold face and handler; its size `sm` is dropped to the Button's default, as the list's
   notice buttons stand. (3) "Load more" keeps its `secondary`, `md` and busy state, now inside `.gx-more` in place of
   an inline flex box.
+- GALLERY 10, registers counting the file this unit adds (N-96 (a)): `scripts/mutation-coverage-manifest.json`, a
+  rationale entry for `tests/design/galleryHubForm.test.jsx` (old: none; new: its red on the parent, 5 of 5, and its
+  plant); `scripts/mutation-sweep.sh` number 165, the plant of the re-aimed back-link case re-aimed to the link (old: the
+  button's source; new: the link's; executed red, restored, sha256 equal).
 - GALLERY 10, the re-aimed cases: `galleryHubBackLink.test.jsx` and the GROUND arm of `galleryListGuards.test.jsx`
   (unit (b) above: old, new and the cause), signed in the seating.
 
@@ -399,6 +407,44 @@ laid over the page are the full-page capture's artifact; the mock answers every 
 goes to the owner. `OLD-NEW.md`: the hub's rows (what changes for a person, part by part; what the old hub did that the
 new one does not: the date and the second count on each card, the list's own cut). No word moved.
 
+### UNIT (d), THE CLOSE (17:19 to 17:42 UTC)
+
+- `tests/lint` WHOLE at this tip (before the two cures below): 3,490 cases in 241 files, RED 65, the join's own figure.
+  TWO OF ITS RED CASES HELD A ROW OF THIS UNIT'S NEW FILE, CURED IN THE CLOSE'S COMMIT: `negativeAssertionAnchor.walker`
+  (four source negatives of `galleryHubForm.test.jsx` unanchored: each now carries a one-line `// anchored:` marker
+  naming its positive in the same source) and `mutationCoverageManifest` (the new file had no entry: a rationale entry
+  added, naming its red on the parent and its plant). Both cases stay red on the join's own rows (the security folder's
+  served-record files; `simulationDrawerPresentation`, `dossierFrameSwitch`) and name no file of this lane; run by name
+  after the cure, my file is in neither message. The rest the join's own, not chased: `styleShorthandLonghand` 159 and
+  `sourceCitationIntegrity` 11 rows as GALLERY 9 read them; `rawButtonBaseline`'s moved rows are
+  `src/components/new/tabs/ServicesTab.jsx` and `src/data/rumors/rumorLines.js` (the join's);
+  `sovereigntyLightingContract`'s estate file count reads 4,382 (4,380 at GALLERY 8's merge; one more for each test file
+  GALLERY 9 and this seat add), red against 3,996 on the join at its own figure, not a ceiling of this lane's.
+- `tests/design` WHOLE: 463 cases (457 and the six this unit adds), RED 8, the same five files as the join's own (the
+  kill list, the dossier's devices, the houses' and the people's towns, the samples' drift guard); none names the
+  Gallery.
+- THE SWEEP'S PLANT FOR THE RE-AIMED BACK-LINK CASE (`scripts/mutation-sweep.sh`, number 165): its pattern read the old
+  button's source and would have planted nothing; re-aimed to the link (it writes "← Full gallery" into the link back).
+  EXECUTED: planted, `galleryHubBackLink` red (1 failed); restored, sha256 of `GalleryHubPage.jsx` equal; clean, green.
+- THE FIRST PAINT, the entry's static closure by `tests/build/vendorPdfLazy.test.js`'s own method, eight files on each
+  tree, this tip against GALLERY 9's close 4676aabe3bd4 built in a worktree of its own: raw 1,308,038 -> 1,308,090
+  (+52); gzip 411,453 -> 411,491 (+38); Brotli 344,548 -> 344,441 (-107). CAUSE, MEASURED: seven files byte-equal; the
+  entry 495,411 -> 495,463, and the entry masked for the lazy chunks' hashed names differs in ONE place, the hub's row of
+  `VIEW_GROUNDS` (`hub:Object.freeze({wash:"gallery",width:"working"})`), 52 bytes. FOR THE ONE SIGNING (below). (This
+  container's gzip of 4676aabe reads 411,453 where GALLERY 9's read 411,442: the same raw bytes, the lazy names'
+  letters differing between builds.)
+- `tests/security`: no line changed by this seat; no security case names or mounts the hub.
+- FOR THE JOINER, read again at the day's tips (17:20 UTC) with the hub's two files added to the page's eight:
+  NO OTHER LANE CHANGED `GalleryHubPage.jsx` OR `GalleryCard.jsx`. The rest as GALLERY 9's table reads: `look-site`
+  (b0ea45552db5) changed `GallerySidebar.jsx` (the old chips: nothing to build again) and `GalleryTopbar.jsx` (BUILD
+  AGAIN: the default topbar's count strip square and flat); `fifth-join-c` (727aff9f828f), `dossier-ground`
+  (cafdc61adf94), `draft-actions` (32786caff531), `fifth-join-d` (241a76c762f6), `site-page-create-first`
+  (fb8f98777e9e), `site-page-pricing` (271e70258217) and `site-page-compendium` (ad70e15f3e00) changed
+  `pageBackgrounds.js` (their own pages' rows): BOTH SIDES, and THE GALLERY'S ENTRY NOW HOLDS `list` AND `hub`;
+  `fifth-join` (395ab804fee0), `join-wait` (5c68fba8423f), `look-panels` (c22af7a7573c), `look-panels-b`
+  (ccdcb8912f2a), `site-page-landing` (371316b3089c): none of the files. `frame-words` and `next-steps` were not on
+  the remote at 17:20 UTC. `fifth-join-d` does not yet hold this lane (its Gallery merge stood on a local ref, X-3).
+
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
 1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md (`docs/chair/2026-12-15/twenty-first/` on the record), your
@@ -444,4 +490,8 @@ new one does not: the date and the second count on each card, the list's own cut
    BASE: DONE (above). (b) THE HUBS' FORM, as the seating message orders it (the accepted form, old STATE lines 67 to
    85, accepted at 270): DONE (above). (c) at most four pictures of the hub's new form and the hub's rows in
    OLD-NEW.md: DONE (above). (d) the close (`tests/lint` and `tests/design` whole beside 65 and 8; the first paint; the list
-   for the joiner, point 6, read again at the day's tips): NOT YET. A successor starts at the first unit not DONE.
+   for the joiner, point 6, read again at the day's tips): DONE (above). SITE-PAGE GALLERY 10 BUILT. WHAT IS LEFT OF
+   THE LANE, each the chair's to rule or seat: the founding worlds as plates (a function, Create's); the maker on the
+   card (not this lane's); the shared runs under 14 px (the Button primitive's sizes; the grammar's phone label rule,
+   which now also sets "More collections" on a hub at 12 px), for the type floor's lane; `GalleryCard.jsx`, left with
+   no caller (remove only on a ruling); then the strict pass's unit D when the page's look stands joined.
