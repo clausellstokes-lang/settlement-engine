@@ -121,7 +121,7 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           </h1>
           <p style={{
             margin: `0 0 ${SP.xl + SP.sm}px`, maxWidth: 640, fontFamily: serif_, fontStyle: 'italic',
-            fontSize: FS['18'], lineHeight: 1.6, color: 'rgba(251,245,230,0.88)',
+            fontSize: FS.xl, lineHeight: 1.6, color: 'rgba(251,245,230,0.88)',
             textShadow: '0 1px 6px rgba(0,0,0,0.5)',
           }}>
             {tl('hero.sub')}

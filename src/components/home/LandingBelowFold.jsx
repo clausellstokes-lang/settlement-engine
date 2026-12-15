@@ -311,6 +311,9 @@ function FoundingWorldsReserve({ testId }) {
 // `capital` alias the ladder does not carry) into
 // src/domain/display/tierStockImage.js, which the other three now read too.
 
+// The copy line's box: the column the heading stands in, the prose's own face.
+const COPY_LINE_STYLE = { ...proseStyle, maxWidth: 640, margin: '0 auto', textAlign: 'center' };
+
 function GalleryCards({ onNavigate }) {
   const [tiles, setTiles] = useState(null); // null = the fetch has not settled yet
   useEffect(() => {
@@ -340,7 +343,13 @@ function GalleryCards({ onNavigate }) {
   if (tiles === null) {
     return EXPECT_THIN_GALLERY
       ? <FoundingWorldsReserve testId="commons-awaiting-gallery" />
-      : <div data-testid="commons-awaiting-gallery" data-reserve="rows" aria-hidden="true" style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, minHeight: COMMONS_ROW_H }} />;
+      : (
+        // The rows' reserve holds the copy line's footprint too (unread: hidden and out of the tree's speech).
+        <div data-testid="commons-awaiting-gallery" data-reserve="rows" aria-hidden="true">
+          <p style={{ ...COPY_LINE_STYLE, visibility: 'hidden' }}>{tl('commons.body')}</p>
+          <div style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, minHeight: COMMONS_ROW_H }} />
+        </div>
+      );
   }
 
   const real = tiles.slice(0, COMMONS_SLOTS);
@@ -355,7 +364,12 @@ function GalleryCards({ onNavigate }) {
     );
   }
 
+  // ⛔ THE COPY LINE PRINTS OVER THE PUBLISHED ROWS ALONE (X-3 4 (a) (i), 2026-12-15): copying into
+  // the Library is Cartographer's act on a published row; the curated strip's button forges a new
+  // draft for anyone, so over it no paragraph stands.
   return (
+    <>
+    <p data-testid="commons-copy-line" style={COPY_LINE_STYLE}>{tl('commons.body')}</p>
     <div style={{
       maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0`, display: 'grid',
       gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18,
@@ -393,6 +407,7 @@ function GalleryCards({ onNavigate }) {
         </div>
       ))}
     </div>
+    </>
   );
 }
 
@@ -691,7 +706,6 @@ export default function LandingBelowFold({ isMobile, onNavigate, signedIn = fals
         <div style={{ maxWidth: CONTENT_MAX, margin: `${SP.xl}px auto 0` }}>
           <div style={{ maxWidth: 640, margin: '0 auto', textAlign: 'center' }}>
             <h2 id="sf-commons-title" style={{ ...h2Style(isMobile), marginBottom: SP.md }}>{tl('commons.h2')}</h2>
-            <p style={{ ...proseStyle, margin: 0 }}>{tl('commons.body')}</p>
           </div>
           <GalleryCards onNavigate={onNavigate} />
         </div>

@@ -786,7 +786,7 @@ describe("HomeLanding: the Realm's paragraph is the ruled line (the strict pass,
   test('desk: the paragraph prints the ruled line, to the character, and the second paragraph is gone', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
-    const ruled = 'A canon settlement keeps a chronicle. Advance the weeks and it answers.';
+    const ruled = 'A canon settlement keeps a chronicle. Advance time and it answers.';
     expect(landing.realm.body1).toBe(ruled);
     expect(screen.getByText(ruled).tagName).toBe('P');
     expect(landing.realm.body2).toBeUndefined();
@@ -912,4 +912,58 @@ describe('HomeLanding: the two ruled cuts (site-page landing 9, unit 4), as the 
       expect(container.textContent.match(/No account needed/g)).toHaveLength(1);
     });
   }
+});
+
+// X-3 4 (a) (i), 2026-12-15: "Copy any of them into your Library with Cartographer." prints ONLY above the
+// published rows (three or more in the Gallery); over the curated strip no paragraph. A case for each state.
+describe('HomeLanding: the Gallery\'s copy line stands over the published rows alone (X-3 4 (a) (i))', () => {
+  const line = 'Copy any of them into your Library with Cartographer.';
+  test('three or more published rows: the line prints once, above the rows', async () => {
+    galleryRows.items = [
+      { slug: 'ashford-9f2',    name: 'Ashford-on-Vell', tier: 'town',    population: 1840, netVotes: 12, imageUrl: '' },
+      { slug: 'harrowgate-3a1', name: 'Harrowgate',      tier: 'city',    population: 9200, netVotes: 7,  imageUrl: '' },
+      { slug: 'pellmoor-77c',   name: 'Pellmoor',        tier: 'village', population: 610,  netVotes: 3,  imageUrl: '' },
+    ];
+    const { container } = renderLanding();
+    expect(await screen.findByText('Pellmoor')).toBeTruthy();
+    expect(landing.commons.body).toBe(line);
+    const commons = container.querySelector('#commons');
+    const said = within(commons).getAllByText(line);
+    expect(said).toHaveLength(1);
+    expect(said[0].tagName).toBe('P');
+    // above the rows: the line comes before the first row's name in the document's order
+    const row = within(commons).getByText('Ashford-on-Vell');
+    expect(said[0].compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  test('the curated strip: no paragraph over it', async () => {
+    const { container } = renderLanding();
+    // anchored: the curated strip is asserted present on this same render
+    expect(await screen.findByRole('heading', { name: 'Founding settlements' })).toBeTruthy();
+    const commons = container.querySelector('#commons');
+    expect(commons.textContent).not.toContain(line);
+    // the strip's own teasers stand inside its own section; nothing of the app's stands between the heading and it
+    const lead = [...commons.querySelectorAll('p')].filter((p) => !p.closest('section section'));
+    expect(lead.map((p) => p.textContent)).toEqual([]);
+  });
+});
+
+// LANDING 9's unit 5, built by SITE-PAGE LANDING 11: the sizes one pixel apart that do one job become the one the kit
+// names (FS.lg 15, FS.xl 17). Was: the advance card's and the Chronicle's event lines at 14.5 beside the sample's prose
+// at 15; the narrated passage at 16 beside the sample's italic prose at 15; the hero's line at 18 beside the sections'
+// prose at 17.
+describe('HomeLanding: one size for one job (the kit\'s steps)', () => {
+  test('desk: no line at 14.5; the hero\'s line at 17 as the sections\' prose; the event lines at 15', async () => {
+    const { container } = renderLanding({ isMobile: false });
+    await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
+    const sizes = [...container.querySelectorAll('*')].map((el) => el.style.fontSize).filter(Boolean);
+    expect(sizes.length).toBeGreaterThan(10);
+    expect(sizes).not.toContain('14.5px');
+    expect(sizes, 'the narrated passage is card prose, as the sample\'s').not.toContain('16px');
+    expect(screen.getByText(landing.hero.sub).style.fontSize).toBe('17px');
+    expect(screen.getByText(landing.forge.body).style.fontSize).toBe('17px');
+    const events = [...container.querySelectorAll('#realm span')].filter((el) => el.style.fontFamily && el.children.length === 0 && el.style.lineHeight === '1.5');
+    expect(events.length).toBeGreaterThan(3);
+    for (const el of events) expect(el.style.fontSize, el.textContent.slice(0, 30)).toBe('15px');
+  });
 });

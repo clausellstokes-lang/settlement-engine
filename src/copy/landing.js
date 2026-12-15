@@ -183,7 +183,7 @@ export const landing = {
     // "let the world RUN" describes a machine starting; "let the world HAPPEN TO
     // IT" keeps Cnocby the subject, which is what the card beside it now shows.
     h2:    'Make it canon. Then let the world happen to it.',
-    body1: 'A canon settlement keeps a chronicle. Advance the weeks and it answers.',
+    body1: 'A canon settlement keeps a chronicle. Advance time and it answers.',
     // ⚑ FIXTURE-GROUNDED, EVENT BY EVENT. Every beat in this sentence is one row
     // of realm.advance — the same six records the card beside it renders, in the
     // same order, at the same weeks (4 the faiths' split over · 5 war footing · 9 capture
@@ -253,10 +253,8 @@ export const landing = {
     // Owner amendment: was 'Towns other DMs have forged.' — softened to not
     // gatekeep the audience, keeping the knowing/dry voice.
     h2:   'Settlements others have forged.',
-    // "You have just read one town" is the only line on the page that explicitly
-    // hands the baton from the previous stop, which is what makes this an account
-    // rather than a fifth pitch. ⚑ The last clause is true only because Cnocby is
-    // now a curated sample (src/data/sampleSettlements.js, ODQ §934.30 item 5).
+    // Printed over the PUBLISHED rows alone (X-3 4 (a) (i), 2026-12-15): copying from the
+    // Gallery is Cartographer's act on a published row; over the curated strip no paragraph.
     body: 'Copy any of them into your Library with Cartographer.',
     // ⛔ The section ask ('Browse the gallery') is DELETED with the other two. The
     // gallery is still one click from this very section: every real published row

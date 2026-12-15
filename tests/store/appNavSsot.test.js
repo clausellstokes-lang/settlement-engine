@@ -11,7 +11,7 @@
  * These tests pin that derivation so the SSOT can't regress.
  */
 import { describe, test, expect } from 'vitest';
-import { NAV, ROUTES, isKnownView } from '../../src/lib/routes.js';
+import { NAV, ROUTES, isKnownView, titleForView } from '../../src/lib/routes.js';
 
 describe('routes NAV is the single source of truth (finding #4)', () => {
   test('NAV is derived from ROUTES entries that declare a nav block', () => {
@@ -70,7 +70,10 @@ describe('routes NAV is the single source of truth (finding #4)', () => {
     const home = ROUTES.find(r => r.view === 'home');
     expect(home, '/home must still be a declared route').toBeTruthy();
     expect(home.path).toBe('/home');
-    expect(home.title).toBe('Welcome');
+    // RE-AIMED (X-3 4 (a) (iii), 2026-12-15): the landing's tab is the site's name alone. Was: 'Welcome'.
+    expect(home.title).toBe('SettlementForge');
+    expect(titleForView('home')).toBe('SettlementForge');
+    expect(titleForView('settlements'), 'every other page keeps its name before the site').toBe('Library · SettlementForge');
     expect(isKnownView('home')).toBe(true);
     expect(home.nav, 'the nav block is what the directive retired').toBeUndefined();
     expect(NAV.some(n => n.id === 'home')).toBe(false);
