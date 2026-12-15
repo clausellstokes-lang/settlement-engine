@@ -1082,7 +1082,8 @@ units 5, 6 again and 7, and no more (the release bar).
 |---|---|---|
 | base | the three gates and the named guards at `8d2486b5b472` (below) | no commit |
 | unit 5 | THE HONORIFICS' CELLS: family C's A and D cells, the stored word gives way to the reading's word | `0f5eeec12b` |
-| unit 6 again | THE CROSS-TABLE on the set cells, MEASURED: no culture's word read as two offices' in one town; no stop | (this commit) |
+| unit 6 again | THE CROSS-TABLE on the set cells, MEASURED: no culture's word read as two offices' in one town; no stop | `18593db1f6` |
+| unit 7 | THE HOUSE'S PAIR, MEASURED FIRST: the door holds no culture's own word for any house; A STOP (a measure that refutes the start file) | (this commit) |
 
 ## THE BASE (at `8d2486b5b472`)
 
@@ -1128,7 +1129,7 @@ point 4 (e), N-34 point 6 (c), N-40 point 4 (b)).
 
 ## UNIT 6 AGAIN: THE CROSS-TABLE ON THE SET CELLS, MEASURED (no file of the product changes)
 
-Measured at 06:35 UTC by a probe under `tests/`, deleted after its run, on the cells as unit 5 set them and the office's
+Measured between 06:14 and 06:23 UTC by a probe under `tests/`, deleted after its run, on the cells as unit 5 set them and the office's
 cells as unit 3 set them.
 
 - THE TABLE (the overlay and the registry, each pool as the guard lets it print): in each culture, the words two faces
@@ -1149,6 +1150,26 @@ cells as unit 3 set them.
   word. The class "Master" is reported to the chair by message with its counts; it is the chair's to rule.
 - No guard is built (the release bar).
 
+## UNIT 7: THE HOUSE'S PAIR, MEASURED FIRST: A STOP
+
+START-NAMES-PAIR-1 unit 7 (N-73 point 1 (c)): on a house's own card and row, and the look's twins of them, THE PLAIN NAME
+FIRST AND THE CULTURE'S OWN WORD AFTER IT IN BRACKETS, one function of the door giving both words, no row of the door's
+tables changed.
+
+- THE MEASURE (read, nothing built): the door's one table, `src/data/houseNamesByCulture.js`, holds per house and culture
+  ONE name, the plain-word counterpart the names' rows lane set ("Temple", "Labour house", "Council of five", "Forum").
+  The door has no column, cell or file of a culture's own word for a house. The same holds on the joined tree
+  (`lane/fifth-join-b-2026-12-15` at `fcbb5e93a`) and on the names' rows lane (`lane/names-rows-b-2026-12-14` at
+  `167e3c03f`): no table of the houses' own words exists. N-73 point 1 (c) foresaw it ("the houses' research so far found
+  counterparts in plain words, not the cultures' own"), and N-75 point 3 orders the houses' own words read by the words'
+  second reader (3) before the build (4). That reading has not landed.
+- SO: by the owner's word (iv), where no own word is searched and right, the plain name prints alone, everywhere. That is
+  what every house prints today. A door function giving "both words" would print no new line, so the unit as worded
+  builds nothing a reader sees. The measure refutes the start file's premise: A STOP (COMMON point 16, kept (8)), sent to
+  the chair. NOTHING IS BUILT; `tests/security/doorFormsWithheld.test.js` is green, as before.
+- WHAT THE CHAIR MAY RULE: the unit waits for the reading of the houses' own words (and comes back with it), or it is
+  struck from this lane.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
@@ -1168,7 +1189,13 @@ cells as unit 3 set them.
 ## THE CHAIR'S ENTRIES READ SINCE SEATING
 
 T-1, T-16 point 4, T-21 point 7, T-38, T-39 point 7 (briefs me), T-44 point 11, read at seating on the record at
-`021ddb9b966a`.
+`021ddb9b966a`; T-45 (point 3 records my seating; nothing rules this seat) at `04efce86ff`, read before unit 5's push and
+again before the close.
+
+## CORRECTED BY NAME
+
+My message of unit 5's push was labelled 06:31 UTC; it went at about 06:18 UTC. This section said unit 6 was measured at
+06:35 UTC; it was measured between 06:14 and 06:23 UTC. Neither label was read from `date -u`.
 
 ## FOR THE ONE WHO MERGES (every file outside docs this seat changed)
 
@@ -1186,7 +1213,15 @@ T-1, T-16 point 4, T-21 point 7, T-38, T-39 point 7 (briefs me), T-44 point 11, 
 - Seen beyond the table, one line: on the joined tree the names' rows rename further faces whose honorific family C's
   table does not reach (the doge's "the first citizen" in four cultures, the Norse "the chieftain", the Arabic "the town
   head"); the Steppe monarch's own word (N-34 point 6 (c)); a row for a reader.
-- Unit 7 (next); units 9 and 10 of START-NAMES-PAIR-1 (not this seat's units).
+- Unit 7, the house's pair: STOPPED at its measure (above); it waits on the chair's word and on the reading of the houses'
+  own words. Units 9 and 10 of START-NAMES-PAIR-1 are not this seat's units.
+- The class "Master" of unit 6 (the word of address several houses' heads share): reported to the chair, its to rule.
+
+## THE CLOSE (written 06:24 UTC on 2026-12-15)
+
+NAMES PAIR 7 STOP at unit 7. Built and pushed: unit 5 (`0f5eeec12b`), unit 6 again (`18593db1f6`); unit 7 measured and
+stopped (this commit). The STOP goes to the chair by message; the seat's turn ends there. The scratch base worktree lived
+outside the repository and is removed at this close; the births and probes were scratch and are lost with the container.
 
 ## RESUME PLAN (current at every push; a successor on another account starts here alone)
 
@@ -1195,9 +1230,15 @@ T-1, T-16 point 4, T-21 point 7, T-38, T-39 point 7 (briefs me), T-44 point 11, 
    STATE whole; every chair entry newer than T-44 that names this seat or lane. Run by name: the edge guard,
    `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`,
    `tests/domain/people/officeFace*.test.*`, `tests/data/faceHonorifics*.test.js`. The base figures above are this tree's.
-2. UNIT 5: BUILT AND PUSHED at `0f5eeec12b`. UNIT 6 AGAIN: MEASURED AND PUSHED (this section), no stop.
-3. NEXT: unit 7, the house's pair (START-NAMES-PAIR-1 unit 7; N-73 point 1 (c)), with
-   `tests/security/doorFormsWithheld.test.js` riding. A unit that cannot close whole inside the line is not begun.
+2. UNIT 5: BUILT AND PUSHED at `0f5eeec12b`. UNIT 6 AGAIN: MEASURED AND PUSHED at `18593db1f6`, no stop. UNIT 7:
+   MEASURED, A STOP (this section's close), nothing built.
+3. NEXT: read the chair's ruling on unit 7's STOP (on the record, the entry newer than T-45 that names this seat). If the
+   houses' own words are read and ruled, build unit 7 as START-NAMES-PAIR-1 words it: one function in the door's own file
+   (`domain/display/churchLinesElsewhere.js` beside `houseNameShownIn`, or `institutionDisplayNameShown.js`) giving the
+   plain name and the own word; the house's own card and row and the look's twins print "Plain (Own)", writing and speech
+   the own word; a house of a faith or of crime the plain name alone; every new form listed where a withheld house's forms
+   are (`tests/security/doorFormsWithheld.test.js`, red first, one plant). If struck, nothing of this lane is left to
+   build but what waits on the join (the tie rows).
 4. Scratch to rebuild (never committed): a base worktree OUTSIDE the repository at the previous tip, `node_modules` linked;
    a probe under `tests/` that births `np2-<culture>-<size>-<n>` (n 0 to 3) with DEFAULT_CONFIG, `random_trade`,
    `random_threat`, magic, `grounded`, and writes each record's sha256 and gzipped record; a second probe that reads the
