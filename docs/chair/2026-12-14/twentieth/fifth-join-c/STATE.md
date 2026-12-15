@@ -260,6 +260,43 @@ UTC): 231 green, 1 skipped, 2 red, 2,894 of 2,897 cases green: THE JOIN'S OWN TW
 three gates. `tests/lint` and `tests/design` and the first paint are read after the push (the RESUME PLAN's point 3).
 
 
+### BATCH FIVE (the chair's message of 19:15 UTC on 2026-12-15, read 19:14 UTC by this machine's clock: three merges in this order, each at the sha named), made 19:15 to 19:18 UTC upon `007314f7b1bc`
+
+The three lanes read by name at 19:15 UTC, each equal to the sha named; `lane/box-folds-2026-12-15` holds the kit's
+turned fold mark `317672d33cb8`, and `lane/draft-actions-2026-12-15` holds FRAME WORDS 1 at `f93b55df335c`. None
+changes a file under `tests/security` or `supabase`; the merged tree's two folders are equal, file for file, to batch
+four's tip.
+
+| n | lane | sha merged | merge commit | collisions, each settled |
+|---|---|---|---|---|
+| 8 | NEXT STEPS 2, `lane/next-steps-2026-12-15` (the corner card removed; the corner buttons off while the box stands as the rail; the citation's one token re-addressed, signed) | `64e93ac632c4b852d154db4c260c4693707707ad` | `8208471db9319ad555ca6c47e2b3059d4225513a` | TWO, below (the chair's trial tree met none; this branch holds the ground's fade, which its tree may not) |
+| 9 | BOX FOLDS 1 with its unit F2, `lane/box-folds-2026-12-15` (the box's two folding parts; the kit's fold mark turned, signed) | `0407b579b48a4bf012d430d19ab70f81981ce662` | `dae7710763bc774349da2f4429c32f271b8bd8eb` | NONE: git's own merge, the tree equal to `git merge-tree`'s (`3253feb18b8d`) |
+| 10 | DRAFT ACTIONS 7, `lane/draft-actions-2026-12-15` (FRAME WORDS 1 whole; "Top" the section list's first entry) | `d2455902e4bb546944b92a169d18463912be8d73` | `f252b28b927a1099e32096f30f3f3cf46d2751dc` | NONE: git's own merge, the tree equal to `git merge-tree`'s (`6ef5fea55bbc`) |
+
+THE SETTLEMENTS OF MERGE 8, OLD BESIDE NEW (the start file's (d); the chair's message: both sides' work kept):
+- `src/components/organic/dossierBar.css` (the dossier's bar; under `src`, two lanes of the frame), TWO HUNKS. The head
+  comment: OLD (this branch) the five steps' line and the ground's fade's two lines; OLD (next steps) "THE NAME FIRST
+  (X-2 point 3 (a), DRAFT ACTIONS 6): no steps and no way back; the seal follows the name on its line"; NEW the next
+  steps' lines, then the ground's two lines of the fade (the steps' line out with the steps). The `.lk-db` rule: OLD
+  (this branch) `--dark-bar-ground: var(--lk-db-ground); background-color: var(--dark-bar-paint, var(--lk-db-ground));
+  color: ...`; OLD (next steps) `padding-left: 0.5rem` (the name's left edge on the search line's) and `background-color:
+  var(--lk-db-ground); color: ...`; NEW both: the next steps' `padding-left` line, then the ground's line whole. A
+  comment of a stylesheet and its rule: no word a visitor reads moves.
+- `tests/lint/lucideTotality.test.js`, the SHRINK-ONLY register of direct lucide importers: the base held both
+  `src/components/OutputContainer.jsx` and `src/components/PostGenCoach.jsx`; this branch had taken out the first (its
+  file cleared), the next steps' lane the second (its file deleted with the corner card). NEW: BOTH ROWS OUT, each
+  side's removal kept. A shrink, no file let off: `OutputContainer.jsx` imports no lucide on the merged tree and
+  `PostGenCoach.jsx` is gone. The register's file green after.
+
+The outline generator's check at merge 10: OK, 9 outlines (19:18 UTC). READ ON THE MERGED TREE (every test file the
+batch changes, 34 files by name, 19:18 UTC): 390 green, 14 skipped, 4 red: THE SAME FOUR NAMED BEFORE
+(`tests/ui/frameFloatingPanel.test.jsx` 3, `tests/ui/dossierBookmarks.test.jsx` 1), none of them new, none cured.
+
+THE BINDING RUN: THE SECURITY FOLDER WHOLE, BY NAME, ONCE, ONE WORKER FROM THE START (no test changed, skipped or given
+more time), AT MERGE 10 `f252b28b927a` (234 files, 19:19 to 20:26 UTC): 231 green, 1 skipped, 2 red, 2,894 of 2,897
+cases green: THE JOIN'S OWN TWO ALONE. NO SECURITY CASE GREEN AT THE BASE IS RED AT THIS TIP. Pushed on that read.
+
+
 ## FOR THE OWNER'S SIGNING (none taken; the join's lists stand whole)
 
 | File | Old (the base) | New (this tip) | Brought by |
@@ -348,18 +385,16 @@ three gates. `tests/lint` and `tests/design` and the first paint are read after 
    seating message names another. A full clone (`git fetch --unshallow origin`), `npm ci`.
 2. PUSHED on `lane/fifth-join-c-2026-12-15`: the base `997fec6966c6`; batch one (merges 1, 2), batch two (merges 3,
    4), batch three made again (merges 5, 6; pushed at `727aff9f828f`, its lint, design and first paint read), BATCH
-   FOUR (merge 7, JOIN WAIT 1 at `e6f443aee04d`, merge commit `e7d937759b50`), its binding run the join's own two alone.
-3. OWED AT BATCH FOUR'S TIP, FIRST: `tests/lint` and `tests/design` whole, by name, against batch three's 76 red
-   titles (`tests/ui` and the rest unchanged by this batch, which changes two files under the security folder alone),
-   and the first paint beside batch three's 1,308,433 / 411,576 / 344,531 (the batch changes nothing under `src`, so
-   equal figures are expected; measure, do not assume). READ (18:36 to 18:56 UTC): `tests/lint` and `tests/design`
-   whole, 73 cases red in 36 files, 3,816 green, 16 skipped (two dist-reading cases ran on the build left by the last
-   first-paint read): THE SAME 76 RED TITLES, EVERY MESSAGE EQUAL to batch three's. FIRST PAINT by a fresh build:
-   1,308,433 / 411,576 / 344,531, EQUAL to batch three's. Nothing more is owed at this tip.
+   FOUR (merge 7, JOIN WAIT 1 at `e6f443aee04d`, merge commit `e7d937759b50`), its binding run the join's own two alone;
+   BATCH FIVE (merges 8 to 10: NEXT STEPS 2 at `64e93ac632c4`, BOX FOLDS 1 at `0407b579b48a`, DRAFT ACTIONS 7 at
+   `d2455902e4bb`; two meetings settled in merge 8), its binding run the join's own two alone.
+3. OWED AT BATCH FIVE'S TIP, FIRST: `tests/lint` and `tests/design` whole, by name, against batch four's 76 red titles
+   (messages compared one for one), and the first paint beside batch four's 1,308,433 / 411,576 / 344,531, by a fresh
+   build and the same reading. LINT5
 4. THE METHOD AS THE CHAIR'S MESSAGE OF 17:09 UTC RULED IT: the folder's binding run may be ONE run with ONE worker
    from the start; a red in it stops the batch; no third run.
-5. NEXT, ONLY AS THE CHAIR NAMES IT BY MESSAGE: the frame's next tips (the draft actions' lane after its unit S2; the
-   ground's lane as named). Each merge at the sha named and at no other; the binding run at the batch's tip; push by
+5. NEXT, ONLY AS THE CHAIR NAMES IT BY MESSAGE: the frame's next tips (the draft actions' lane after its S3 and S4; the
+   ground's lane after its unit C3). Nothing of look-panels comes to this branch. Each merge at the sha named and at no other; the binding run at the batch's tip; push by
    `git push origin HEAD:refs/heads/lane/fifth-join-c-2026-12-15`; one line to the chair; END THE TURN.
 6. NOT CURED HERE, FOR A BUILDER: `tests/ui/frameFloatingPanel.test.jsx` 3 cases; `tests/ui/dossierBookmarks.test.jsx`
    1 case (the ground's own); `e2e/draft-bar-pin.spec.js`; the moved figures in the signing list above.
