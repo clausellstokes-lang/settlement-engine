@@ -93,7 +93,9 @@ the pause; point 17 is new. Your lane's STATE and its other files stay at the pa
    no forecast of a wait, none of the machinery's own names (the simulator, the engine, the pipeline, the server), no
    congratulation for an ordinary act, no reassurance, and no selling outside the landing page and the pricing page.
    The town's own voice is not the app's and is not bound by this point. If your unit must print a sentence that is
-   none of the five kinds, bring it to the chair old beside new before you build it.
+   none of the five kinds, bring it to the chair old beside new before you build it. READ WITH T-48 OF THE CHAIR'S
+   FILE: its point 2 (b) allows a sixth kind, ONE REASON BESIDE A REQUEST, and its point 3 gives THE WRITING RULES by
+   page, which bind every plain pass.
 16. **WHAT OF THE PROCESS IS RELEASED** (the owner's word of 2026-12-13, N-96: "can you safely release some of the
    process to make it more efficient?"). This point is newer than points 4 and 8 and than every start file: where they
    differ on a RELEASED matter, this point governs. RELEASED: (a) YOU SIGN YOUR OWN MECHANICAL MOVES: a count's pin

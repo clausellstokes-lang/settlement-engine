@@ -4727,3 +4727,131 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
       kept; what can be pressed looks so; no label that comes and goes.
     - (d) WHERE ITS FRUIT GOES: one table a page to the owner, in chat; what is NOT MET becomes rows of the plain pass
       for that page's builder, by the record; what is MET is left alone and said so.
+- **T-48 THE STUDY CLOSED: ITS WRITING RULES IN THE PROGRAM'S OWN WORDS, BY PAGE, BINDING EVERY PLAIN PASS; A SIXTH
+  KIND OF LINE; THE READ OF EVERY PAGE UNDER WAY ON 42 TESTS; TWO SEATED; ONE STOP RULED (written 07:18 UTC on
+  2026-12-15).**
+  - 1. THE STUDY OF T-46 POINT 4 IS CLOSED. Twelve parts, each read at first hand on 2026-12-15 by a helper of the
+    chair; one report, with the owner in chat since about 07:08 UTC. Its files stay off the record (T-46 point 4).
+    WHAT IT FOUND, in a line: the maker of the most spare of well-made products writes rules for an interface's words
+    that are short and agree with one another, keeps them on its small surfaces (an error, a step's heading, a page
+    not found) and breaks them on its large ones (a price in small print, a way to decline hidden, one thing under
+    three names, a list of changes with no dates). Both halves are evidence, and the second is a list of habits not to
+    copy.
+  - 2. THREE RULINGS FROM IT, each the owner's to strike, each told to him.
+    - (a) CAPITALS: SENTENCE CASE STAYS for every heading and every control (T-45; T-47 point 2 (d)). THE CHAIR
+      CORRECTS ITS OWN WORD TO THE OWNER (rule 18): it told him that the maker capitalises every word on a control.
+      That is the maker's rule for its apps; its own pages on the web mostly print sentence case, and its account's
+      pages mix the two. THE FINDING IS THAT MIXING IS THE FAULT. So the rule is: ONE WAY OF CAPITALS FOR A KIND OF
+      ELEMENT ACROSS THE SITE, and a control's spoken name is written as its printed word is. Mixes the chair has seen
+      on the running build, each its lane's to cure in its plain pass: the header's sign-in control (capitals by its
+      style, its spoken name in title case); the sign-in's sheet (two tabs in title case beside a submit in sentence
+      case: LOOK SITE 4's find (d) builds it).
+    - (b) A SIXTH KIND OF LINE: ONE REASON BESIDE A REQUEST. Where the app asks something of the reader (to sign in,
+      to pay, to grant, to confirm), one sentence may say why, or what follows, beside the control that asks ("Sign in
+      to save this settlement"). One sentence; beside the request; never on a page that asks nothing; never a second
+      time on the page. COMMON's point 15 is read so from now, and says so.
+    - (c) A WAIT: NO FORECAST, as the owner ordered on 2026-12-13. The maker's own guidance allows an honest range and
+      warns against a false one; the owner's rule is the stricter and stands. A wait NAMES THE STEP UNDER WAY in words
+      of its own and never says only that something loads.
+  - 3. THE WRITING RULES, drawn from the study into the program's own words. THEY BIND EVERY PLAIN PASS (T-46 point 2;
+    T-47 point 2): a builder reads (a) and the letter that names its page before it makes its table, and scores each
+    line against them. WHERE A RULE MEETS A HELD KIND (T-47 point 2 (c)), THE HELD KIND WINS: the builder drafts the
+    line in its table and builds it only on the chair's ruling of that very line.
+    - (a) ACROSS THE SITE. One word for one thing, and one list of those words, the controls' labels in it. The reader
+      is "you"; on a working page the app is never "we"; "Library", not "Your library", where the page already makes
+      it the reader's. No filler: no "simply", "just", "easily", no "please" in an instruction, no "Welcome to", no
+      sentence that says its heading again. No exclamation mark, no apology and no jest in an error, on an empty page
+      or in a wait. A control names its act or its destination in one to three words, four with an object; never "OK",
+      "Yes", "No", "Submit", "Click here" or a bare "Learn more"; "Continue" only between the steps of one flow. No
+      control is a picture alone (T-42 point 4). A heading reads alone, and a link's words say where it goes. Nothing
+      is said twice on a page. A sentence that runs past about twenty-five words is cut in two or cut.
+    - (b) THE LANDING. The first screen holds the name, one plain line that says what the thing makes, and one control
+      to begin. Each section makes one point, as the thing's name and one sentence of what it does for the reader,
+      shown on a real settlement. Each claim once. No superlative and no claim that needs a footnote. It says which
+      things are free and which are paid. No form, no box asking for an address and nothing that pops up inside the
+      content.
+    - (c) THE PLANS' PAGE. Plans as cards in rank order, the free one among them with the word "Free" where its price
+      would stand. Each higher card opens with everything in the plan before it and adds three to five lines; no list
+      of what a plan lacks. THE SUM ACTUALLY CHARGED IS THE LARGEST FIGURE, its period on it. Renewal and the way to
+      stop it are said once, in plain words, beside the cards and not only in small print. A trial says its length and
+      the price after in one sentence. Every paid card has its own control, a verb of two to four words. Nothing a
+      badge or a countdown would say. A short list of questions at the foot, whose answers open "Yes." or "No.". Every
+      price agrees with every other place it is printed. EVERY MONEY LINE OF THIS PAGE IS HELD.
+    - (d) CREATE AND A FIRST VISIT. The form is reached before any account. A field has a label, which may be a short
+      question; no paragraph under a field; one small note a field, of one or two sentences, opening in place. A limit
+      or a form that must be kept is said in the label before it is broken. Only a true default is chosen in advance.
+      The control that makes the settlement names its result. No tour. No selling on the form.
+    - (e) A SETTLEMENT'S PAGE, ITS FRAME. The wait names the step under way. What on the page was worked out and what
+      was written is said once, near the head, where the page already says it. Sections bear short names of things. An
+      action is a verb that names its result. An action that destroys names its object and what is lost, in a question
+      of its own with answers of its own. If saving happens by itself, that is said once, as a promise. THE TOWN'S OWN
+      PROSE IS NOT THE APP'S AND NONE OF THIS TOUCHES IT.
+    - (f) THE LIBRARY AND AN EMPTY PAGE. An empty page: a short title that names what is absent, one sentence that
+      says how things come to be there, one control. No idiom and no jest. A section is not hidden because it is
+      empty. A control on a saved thing names that thing in its spoken name.
+    - (g) THE ACCOUNT AND THE SIGN-IN, WHOSE MESSAGES ARE HELD: the forms a builder drafts toward. The sheet: a
+      heading, one line of what an account gives, one control. "Sign in" and "Sign out" everywhere, and no other pair.
+      The plan's section opens with the plan, its price and the day of the next charge, and a plain way to stop. A
+      deletion of the account: a control of its own, what is lost said before the confirming, and when it is done. No
+      way out is hidden inside a link about something else.
+    - (h) THE GUIDE AND THE SMALL NOTES. A guide's titles are tasks that begin with a verb, three to eight words; "If
+      you cannot..." only for a thing gone wrong. One opening sentence, then numbered steps of about ten words, each
+      beginning with a verb or a short place. The condition first ("If X, do Y"). A control is named exactly as the
+      screen prints it, in quotation marks, since ours are in sentence case. A note is one or two sentences, begins
+      with a verb, sells nothing and does not say its control's name again. At most three marks ("Note:", "Tip:",
+      "Important:"), never one upon another.
+    - (i) THE ROADMAP. Newest first. Each entry headed by its date. One sentence on what changed for the reader. What
+      is planned stands apart from what is there. One form for a cure. No selling words, and not "new" in a text that
+      stays.
+    - (j) AN ERROR. What happened, in plain words; then one act. Never "oops", "sorry", "we", a code as its heading,
+      or a bare "Something went wrong" where the cause is known. A field's error stands beside the field and says what
+      to enter. The control cures the fault directly, with a plain second choice beside it. A wrong address: one
+      sentence and a way onward.
+    - (k) THE LEGAL PAGES, WHOSE TEXT IS HELD. The date at the head; one sentence that says what the page covers;
+      plain headings; the promises with their numbers in the text; no paragraph in capitals; one name for a document
+      across the site. A plain summary says the rights and the limits again and sells nothing; it is built on the
+      owner's word alone (T-47 point 2 (c)).
+    - (l) HABITS NOT TO COPY, each found on the maker's own pages: a price or a renewal's term only in small print; a
+      way to decline hidden in a link about something else; one option under three names; a list of changes with no
+      dates; a claim narrower than it reads; a first line that means nothing without its picture; selling inside a
+      guide or a first run; grey body text.
+  - 4. THE READ OF EVERY PAGE AS BUILT (T-47 point 7) IS UNDER WAY.
+    - (a) THE FIXED LIST IS OF 42 TESTS in seven families (words 11, controls 7, states 5, order 7, money 6,
+      instruction 3, reading 3), written before any page was read. The chair told the owner "about thirty": 42 is the
+      count, and he is told so.
+    - (b) THE EVIDENCE is taken from the running joined preview, never from memory: the words, the controls with their
+      spoken names and the letter sizes of 41 pages at 1,440 and at 390; Create's two forms folded and unfolded, their
+      small notes each opened, and the lines a wait shows; a settlement's page: its frame, the labels and controls of
+      its 22 tabs, and the dialog each action opens.
+    - (c) SIX READERS, helpers of the chair that built none of it: five on a group of pages each, and a SECOND, BLIND
+      READER of five pages another reader also scores, so that the owner is shown how far a verdict hangs on its
+      reader. No reader opens the security folder, the database's folder or a private file, and none examines what a
+      page withholds or what the sign-in tells of an account. The five rebuilt pages are built at their lanes' own
+      tips and read apart.
+    - (d) Its files stay off the record, with the study's. Its fruit comes onto the record as rows of the plain pass,
+      a page at a time.
+  - 5. SEATS.
+    - (a) DRAFT ACTIONS 3 SEATED at 07:11 UTC on 2026-12-15 (`session_01ACmDYY3iz92QAcom36ygvJ`), on
+      `lane/draft-actions-2026-12-15` at `47d8c250e0d262a69f7e7b309a342ec48899243d`. Its seating message binds it to
+      the plain pass over the box's actions, the bar's controls and the card of next steps, and tells it that the
+      bar's ground is another builder's.
+    - (b) LOOK PANELS 3 SEATED at 07:12 UTC on 2026-12-15 (`session_01ACmDYZQvEHznX8fMWGint5`), on
+      `lane/look-panels-2026-12-14` at `ef82dbfd10e875ed501c9e9abacbbe699d48db3d`.
+    - (c) LOOK PANELS 2 CLOSED AT ITS LINE WITH A STOP, at that tip. BUILT: the saved page's head line; the shared
+      dialog and its close, with the card of next steps' "Close"; the shared card. NOT BEGUN: the small parts, the
+      icon button, the share's panel: its successor's. ITS STOP, kept stop 4: the first paint, the entry and its
+      preloaded closure of eight files, stood at raw 1,307,895 on the lane's base and 1,307,899 on its tip: four bytes
+      over, which T-43 point 2 (a) does not cover. RULED: THE CURE IT PROPOSED IS ITS SUCCESSOR'S FIRST UNIT, TRIED
+      ONCE AND SHORT (the two forms' style objects of the shared dialog written without repeating the keys they share;
+      the map's form byte for byte); raw equal or under closes it; still over after one commit, the figure goes to the
+      one signing's list and the builder goes on. THE RELEASE BAR (N-77) forbids a second try for four bytes.
+    - (d) LOOK SITE 4's unit 2 PUSHED at `f7facb27f3a6f1b84478611a6e8ebd45a51babbf`: the Library's sort box on the
+      field's own ground; no word moved; red first, two of two. Its note for find (d): in sentence case the sheet's
+      tab and its submit bear one spoken name; they are told apart by what they are and by the tab's pressed state. NO
+      STOP; listed for the owner.
+    - (e) THE ORDER OF PLACES, all ten being filled: LOOK PANELS B 3; NAMES ROWS B 8; a successor on each site page's
+      lane as its builder closes; the last tab's builder at the players' gain's close (T-42 point 10).
+  - 6. WHOM POINTS 2 AND 3 BIND, BY NAME, at their next unit: SITE-PAGE PRICING 9, SITE-PAGE CREATE FIRST 7, SITE-PAGE
+    LANDING 9, SITE-PAGE GALLERY 8, SITE-PAGE COMPENDIUM 11, LOOK SITE 4, DRAFT ACTIONS 3, LOOK PANELS 3, and every
+    successor on their lanes and on `lane/look-panels-b-2026-12-15`. DOSSIER GROUND 4, PLAYERS GAIN BUILD 5 and the
+    names' lanes are not bound by them: they print no line of the app's own.
