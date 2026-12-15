@@ -120,7 +120,9 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
       'simulated', 'canEdit', 'galleryPublished', 'editMode', 'aiLoading', 'aiRegenerating', 'displayProgress',
       // edit mode's three, as DossierNarrativeButtons is handed them (LOOK FRAME 6's STATE allowed them in one hunk, named;
       // added by LOOK FRAME 7 with the part)
-      'narrativeEnabled', 'isConfigured', 'getCost']);
+      'narrativeEnabled', 'isConfigured', 'getCost',
+      // a made draft's page: what Create hands its draft's three controls (DRAFT ACTIONS 1, T-35 point 2 (c); signed by the seat)
+      'draft']);
     // its rungs are the live function's, imported from the live file: no ladder of its own
     expect(code).toMatch(/import \{ computeItems \} from '\.\.\/settlement\/NextActionRail\.jsx';/);
     expect(code).toMatch(/import SectionList from '\.\/SectionList\.jsx';/);

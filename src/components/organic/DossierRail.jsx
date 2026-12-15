@@ -9,6 +9,7 @@ import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
 import { Verb } from './Devices.jsx';
 import SectionList from './SectionList.jsx';
+import DraftActions from './DraftActions.jsx';
 import './dossierRail.css';
 
 /**
@@ -33,6 +34,9 @@ import './dossierRail.css';
  * the live launch teaser (LaunchGatedExport), its state said by the kit's note; Regenerate through THE SAME CONFIRM IN THE SAME
  * WORDS. ON A VISITOR'S PAGE (no save, where the live hero mounts no panel) there is no action and no "Actions": the rail is the
  * list alone. THE PROGRESS (E-81 point 4 (ii)): the running verb busy, its hint line the live progress words, no glyph.
+ * A MADE DRAFT'S PAGE (Create; DRAFT ACTIONS 1, T-35 point 2 (c)): Create hands its draft (`draft`), and the actions are the
+ * draft's three controls, the save first (organic/DraftActions.jsx), mounted ONCE: in the box where it stands, else in the docked
+ * row's "Actions"; nothing of the rungs above changes.
  * EDIT MODE (E-81 point 4 (v)): the list and, under "Actions", edit mode's two paid verbs alone, in edit mode's own words and
  * with the cost edit mode computes (dossier/DossierNarrativeButtons.jsx); they act by the same two handlers the read mode's
  * rungs call.
@@ -127,9 +131,9 @@ function Verbs({ acts, place }) {
  * Props: the list's own three (`name`, `names`, `children`); what the hero hands the live panel (`settlement`, `save`,
  * `handlers`, `simulated`, `canEdit`, `galleryPublished`); `editMode`; the narration's three the hero holds (`aiLoading`,
  * `aiRegenerating`, `displayProgress`); in edit mode, what edit mode's paid verbs are handed (`narrativeEnabled`,
- * `isConfigured`, `getCost`).
+ * `isConfigured`, `getCost`); on a made draft's page, what Create hands its draft's controls (`draft`).
  */
-export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null }) {
+export default function DossierRail({ name, names = null, children, settlement, save = null, handlers = null, simulated = false, canEdit = false, galleryPublished = false, editMode = false, aiLoading = false, aiRegenerating = false, displayProgress = null, narrativeEnabled = false, isConfigured = false, getCost = null, draft = null }) {
   // THE FOUR READS, by the live panel's own expressions (NextActionRail.jsx).
   const phase      = useStore(s => s.phase);
   const eventCount = useStore(s => s.eventLog?.length ?? 0);
@@ -183,11 +187,14 @@ export default function DossierRail({ name, names = null, children, settlement, 
     });
   }
 
-  const has = acts.length > 0;
+  // A MADE DRAFT'S PAGE: the draft's own three controls are the actions.
+  const drafted = !owner && !!draft;
+  const has = acts.length > 0 || drafted;
 
   // THE SHUT FORM AND THE DEVICE'S MEMORY: open by default; a visitor's page remembers nothing.
   const [open, setOpen] = useState(true);
-  const [box, setBox] = useState(false);
+  // Whether the box stands: null until first measured, so that the draft's controls mount once, where they stand.
+  const [box, setBox] = useState(/** @type {boolean | null} */ (null));
   const remembers = !!save;
   const railEl = useRef(null);
   const read = useRef(false);
@@ -224,6 +231,10 @@ export default function DossierRail({ name, names = null, children, settlement, 
     window.addEventListener('resize', soon);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', soon); window.removeEventListener('resize', soon); railEl.current?.style.removeProperty('--lk-dr-top'); };
   }, [right, box]);
+  // THE DRAFT'S LEAD opens what holds its controls: the box, or the row's menu.
+  const moreEl = useRef(/** @type {HTMLDetailsElement | null} */ (null));
+  const showBox = useCallback(() => setOpen(true), []);
+  const showMenu = useCallback(() => { if (moreEl.current) moreEl.current.open = true; }, []);
   // A PRESS: the head line shut or opened; the sheet does not move (THE EQUAL BANDS).
   const onPress = (e) => {
     e.preventDefault();
@@ -249,7 +260,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
         {has && (
           <div className="lk-dr__actions" role="group" aria-label={ACTIONS}>
             {list && <span className="lk-dr__label" aria-hidden="true">{ACTIONS}</span>}
-            <Verbs acts={acts} place="rail" />
+            {drafted ? box === true && <DraftActions draft={draft} reveal={showBox} /> : <Verbs acts={acts} place="rail" />}
           </div>
         )}
       </div>
@@ -257,9 +268,11 @@ export default function DossierRail({ name, names = null, children, settlement, 
     </div>
   );
   const more = has ? (
-    <details className="lk-dr-row__more">
+    <details className="lk-dr-row__more" ref={moreEl}>
       <summary className="lk-dr-row__ctl">{ACTIONS}</summary>
-      <div className="lk-dr-row__menu" role="group" aria-label={ACTIONS}><Verbs acts={acts} place="row" /></div>
+      <div className="lk-dr-row__menu" role="group" aria-label={ACTIONS}>
+        {drafted ? box === false && <DraftActions draft={draft} reveal={showMenu} /> : <Verbs acts={acts} place="row" />}
+      </div>
     </details>
   ) : null;
 

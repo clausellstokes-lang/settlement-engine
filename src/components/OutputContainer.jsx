@@ -211,7 +211,7 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
   return feed;
 }
 
-export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null }) {
+export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null, draft = null }) {
   const storeSettlement = useStore(s => s.settlement);
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
@@ -933,8 +933,9 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
               {displayProgress || 'Regenerating\u2026'}
             </div>
           )}
-          {/* THE RAIL (organic/DossierRail.jsx) round the tab's page: its sections and, on the owner's page, the actions. */}
-          <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} aiLoading={aiLoading}
+          {/* THE RAIL (organic/DossierRail.jsx) round the tab's page: its sections and, on the owner's page, the actions; on a made
+              draft's page (Create hands `draft`) the draft's own three controls (DRAFT ACTIONS 1). */}
+          <DossierRail name={allTabs.find(t => t.id === selectedTab)?.label || ''} settlement={settlement} {...(rail || {})} draft={draft} aiLoading={aiLoading}
             aiRegenerating={aiRegenerating} displayProgress={displayProgress} narrativeEnabled={narrativeEnabled} isConfigured={isConfigured} getCost={getCost}>
           <Suspense
             fallback={

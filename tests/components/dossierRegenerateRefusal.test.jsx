@@ -46,9 +46,14 @@ vi.mock('../../src/lib/anonGenCounter.js', () => ({
 vi.mock('../../src/lib/saves.js', () => ({ saves: { save: vi.fn(() => Promise.resolve()) } }));
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => false, getIsMobile: () => false }));
 // The dossier BODY is not the subject: it is a lazy chunk with its own store surface,
-// and mounting it would make this arm a measurement of OutputContainer. The toolbar,
-// the notice and the handler between them are what is on trial.
-vi.mock('../../src/components/OutputContainer.jsx', () => ({ default: () => null }));
+// and mounting it would make this arm a measurement of OutputContainer. The verb, the
+// notice and the handler between them are what is on trial. "Forge again" now stands among
+// the dossier's bookmarks' actions (START-DRAFT-ACTIONS-2 unit 2): the stand-in dossier draws
+// it from the draft Create hands the dossier, as the bookmarks do.
+vi.mock('../../src/components/OutputContainer.jsx', async () => {
+  const { ForgeAgain } = await import('../../src/components/generate/WizardOutputToolbar.jsx');
+  return { default: ({ draft }) => <ForgeAgain handleGenerate={draft.handleGenerate} generating={draft.generating} /> };
+});
 vi.mock('../../src/components/generate/SaveToLibraryButton.jsx', () => ({ SaveToLibraryButton: () => null }));
 vi.mock('../../src/components/BuyThisDossier.jsx', () => ({ default: () => null }));
 vi.mock('../../src/components/generate/ExportDraftButton.jsx', () => ({ default: () => null }));
@@ -113,7 +118,7 @@ const capWords = () => refusalCopy(REFUSAL_REASONS.DAILY_CAP);
 async function renderDossier() {
   const GenerateWizard = (await import('../../src/components/GenerateWizard.jsx')).default;
   render(<GenerateWizard isMobile={false} onSignIn={() => {}} onNavigate={() => {}} />);
-  return screen.getByRole('button', { name: /forge again/i });
+  return screen.findByRole('button', { name: /forge again/i });
 }
 
 beforeEach(() => {

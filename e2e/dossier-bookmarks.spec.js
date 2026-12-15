@@ -59,7 +59,11 @@ async function makerPage(page) {
   }, MOCK_FREE_AUTH);
   await page.goto('/create');
   await page.getByRole('button', { name: /^Forge a town/ }).click();
-  const save = page.getByRole('button', { name: /^Save to Library$/ });
+  // THE SAVE STANDS AMONG THE BOOKMARKS' ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): in the box, or under the docked row's
+  // "Actions" where the box does not stand.
+  await expect(page.locator('.lk-dr__verbs--draft')).toHaveCount(1, { timeout: 40_000 });
+  if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
+  const save = page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ });
   await expect(save).toBeVisible({ timeout: 40_000 });
   await save.click();
   await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
@@ -180,7 +184,9 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
     expect(faults).toEqual([]);
   });
 
-  test('a signed-out visitor\'s draft, which has nothing to show: no margin; the column the frame\'s whole width', async ({ page }) => {
+  // A MADE DRAFT'S BOX HOLDS ITS ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): the visitor's draft is no longer a page with nothing to
+  // show; the box stands for its actions (old: `expect(m.pin).toBe(false)`, for the chair's signing).
+  test('a signed-out visitor\'s draft: the box stands for its actions; the column the frame\'s whole width', async ({ page }) => {
     await page.goto('/create');
     await page.getByRole('button', { name: /^Forge a town/ }).click();
     await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 40_000 });
@@ -191,7 +197,7 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
         const b = (s) => document.querySelector(s)?.getBoundingClientRect();
         return { pin: !!document.querySelector('.lk-dr-pin'), frame: b('.lk-dr-frame'), column: b('.lk-sl-column') };
       });
-      expect(m.pin).toBe(false);
+      expect(m.pin).toBe(true);
       expect(Math.abs(m.column.left - m.frame.left)).toBeLessThanOrEqual(1);
       expect(Math.abs(m.column.width - m.frame.width)).toBeLessThanOrEqual(1);
     }

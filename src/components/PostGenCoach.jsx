@@ -93,6 +93,7 @@
 import { useState } from 'react';
 import { ChevronRight, ChevronLeft, Check } from 'lucide-react';
 import { useStore } from '../store/index.js';
+import { bookmarksSideOf } from '../store/displayPrefsSlice.js';
 import { t } from '../copy/index.js';
 import {
   GOLD, INK, BODY, MUTED, BORDER, CARD, CARD_HDR, sans, serif_, FS, SP, PAGE_MAX,
@@ -103,6 +104,7 @@ import Button from './primitives/Button.jsx';
 import DialogClose from './primitives/DialogClose.jsx';
 import { useDialogDismiss } from './primitives/useDialogFocusTrap.js';
 import { buildNextSteps } from './generate/nextSteps.js';
+import { leadToDraftAction, useDraftActionsHosted } from './generate/draftActionsLead.js';
 import { exportsOpenFor, selectCanExportFreely, selectExportStaff } from './primitives/exportLaunchGate.js';
 import { activeSaveCount, isSaveActive } from '../lib/saveAccess.js';
 import { viewerCanAuthor } from '../lib/viewerAuthority.js';
@@ -134,6 +136,7 @@ const POS_KEY = `${guidanceDismissalKey(WHISPER_ID)}:pos`;
 export default function PostGenCoach() {
   const mobile = useIsMobile();
   const settlement = useStore(s => s.settlement);
+  const bookmarksRight = useStore(s => bookmarksSideOf(s.displayPrefs)) === 'right';
   // The save step's framing reads the same save/auth state the pure builder uses.
   const canSave = useStore(s => s.canSave());
   const authTier = useStore(s => s.auth?.tier);
@@ -156,6 +159,9 @@ export default function PostGenCoach() {
   // readable end, so `false` means "the reveal has finished" and never "no reveal ran"
   // mid-forge. GenerateWizard reads the same field to decide the dossier is visible.
   const pipelineRevealActive = useStore(s => s.pipelineRevealActive);
+  // THE DRAFT'S ACTIONS stand in the dossier's bookmarks (organic/DraftActions.jsx; T-35 point 2 (c)): while a box holds them,
+  // the save and export steps lead there, opening the box or the row's menu where it is folded.
+  const draftActionsHosted = useDraftActionsHosted();
 
   // The ACTIVE PAGE. The coach asks which route it is on rather than assuming the
   // whole product is its page — the §934.29 cure. `useRoute` is the same
@@ -243,8 +249,12 @@ export default function PostGenCoach() {
     ? savedSettlements.find(e => String(e?.id) === String(activeSaveId)) : null;
   const canShareNow = signedIn && !!activeSave && isSaveActive(activeSave);
   const guide = buildNextSteps({ settlement, canSave, signedIn, libraryFull, saved, canExportNow, canRefineNow, canShareNow });
-  // A step with an action bears it on its own label: the share step opens the save's own page, where the sharing is.
-  const actions = { share: () => navigate('settlements', { params: { id: activeSaveId } }) };
+  // A step with an action bears it on its own label: the share step opens the save's own page, where the sharing is; the save
+  // and export steps lead to the draft's own controls among the bookmarks' actions, while a box holds them.
+  const actions = {
+    share: () => navigate('settlements', { params: { id: activeSaveId } }),
+    ...(draftActionsHosted ? { save: () => leadToDraftAction('save'), export: () => leadToDraftAction('export') } : null),
+  };
   const panels = guide.steps.map((s2, i) => ({ label: s2.label, hint: s2.hint, primary: i === 0, action: actions[s2.id] }));
   const total = panels.length;
   const safeStep = Math.min(step, total - 1);
@@ -282,11 +292,13 @@ export default function PostGenCoach() {
     // Once dragged, the card is placed by its top-left; until then it keeps the lifted
     // corner anchor. Two literals on purpose: the bottom-anchored-chrome walker reads the
     // second as this file's one LIFTED site.
+    // WITH THE BOOKMARKS AT THE RIGHT the corner is the lower left, so that the card never lies under their box (the chair's
+    // T-44 point 2 (d)); its size, words, step and height above the foot do not move.
     const anchor = pos
       ? { position: 'fixed', left: pos.left, top: pos.top }
       : {
         position: 'fixed',
-        right: CORNER,
+        ...(bookmarksRight ? { left: CORNER } : { right: CORNER }),
         bottom: aboveFooter(aboveBottomNav(CORNER)),
       };
     // Drag by the header, with pointer events (mouse and touch alike). A press that

@@ -979,10 +979,12 @@ for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
       await page.goto('/create');
       await rest();
       await page.getByRole('button', { name: /Generate a|Forge a|Begin a settlement/i }).first().click();
-      await page.getByRole('button', { name: /^Save to Library$/ }).waitFor({ timeout: 60_000 });
+      // THE SAVE STANDS AMONG THE BOOKMARKS' ACTIONS (DRAFT ACTIONS 1, T-35 point 2 (c)): under the docked row's "Actions" here.
+      await page.locator('.lk-dr__verbs--draft').waitFor({ state: 'attached', timeout: 60_000 });
       await page.keyboard.press('Escape').catch(() => {});
       await check('a made settlement');
-      await page.getByRole('button', { name: /^Save to Library$/ }).click();
+      if (await page.locator('.lk-dr-row__more').isVisible()) await page.locator('.lk-dr-row__more > summary').click();
+      await page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ }).click();
       await page.getByRole('button', { name: /Saved to Library/ }).waitFor({ timeout: 15_000 });
       await rest();
       await tapBack('a made settlement', 'Back');
