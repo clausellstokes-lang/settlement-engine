@@ -29,6 +29,7 @@ vi.mock('../../src/store/index.js', () => {
 import { useStore } from '../../src/store/index.js';
 import WarTab, { readWarPicture, warPictureFlags } from '../../src/components/new/tabs/WarTab.jsx';
 import { CURRENT_TREATY_TICKS_PER_YEAR } from '../../src/domain/worldPulse/treatyClock.js';
+import { headsIn, LIST_MIN } from '../../src/components/organic/SectionList.jsx';
 
 const FACES = {
   maker: { publicDossier: false, playerView: false, saveId: 'home' },
@@ -117,6 +118,14 @@ describe('the War tab in the kit\'s devices, on every face', () => {
     expect(container.querySelector('details.lk-fold [data-testid="war-unit-truth"]'), 'the DM truth the kit\'s fold').toBeTruthy();
     expect(container.querySelectorAll('svg'), 'no drawn icon').toHaveLength(0);
     expect(ownBoxes(container).map((el) => el.getAttribute('style')), 'no box of the old tab').toEqual([]);
+  });
+
+  it('maker, a town at war: each section head carries its address by the frame\'s own door, so the frame lists the six (R9, T-34 point 3 (e))', () => {
+    const { container } = render(<WarTab settlement={homeTown()} {...FACES.maker} />);
+    const listed = headsIn(container.querySelector('[data-testid="war-tab"]'));
+    expect(listed.map((h) => h.id)).toEqual(['war-standing', 'war-wars', 'war-muster', 'war-units', 'war-treaties', 'war-beliefs']);
+    expect(listed.map((h) => h.words)).toEqual(heads(container));
+    expect(listed.length).toBeGreaterThanOrEqual(LIST_MIN);
   });
 
   for (const [face, props] of Object.entries(FACES)) {

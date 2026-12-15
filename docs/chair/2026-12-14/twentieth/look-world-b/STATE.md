@@ -3,7 +3,7 @@
 The lane `lane/look-world-b-2026-12-14`. LOOK WORLD B 2, a builder of the twentieth chair, SECURITY CLASS, by guarantee,
 seated at 04:32 UTC on 2026-12-15 at `9b1f297e32734ef1caadc6590eb8690db23cc405` (LOOK WORLD B 1's close). Start file:
 `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-WORLD-B-2.txt` on the chair's record at `67c5e96adfd8`, sha256
-`d0c01468...cd1b54b`, matched. Written 05:02 UTC on 2026-12-15.
+`d0c01468...cd1b54b`, matched. Written 05:02 UTC on 2026-12-15; made current 05:11 UTC.
 
 ## LOOK WORLD B 2: WHERE IT STANDS
 
@@ -13,9 +13,16 @@ seated at 04:32 UTC on 2026-12-15 at `9b1f297e32734ef1caadc6590eb8690db23cc405` 
   `dossierWordsHold` 1, `nameListColumns` 2, `proseNumerics` 2, `economyReadModelCoverage` 1, `observedShapeReaders` 6,
   `presumptionClasses` 1, `tuningRegister` 6. The one security file that mounts the tab
   (`tests/security/houseChosenClausesOnPlayersPage.test.jsx`) green.
-- UNIT 2, WAR: BUILT WHOLE in this commit (below).
-- UNIT 3 (the section heads' addresses), UNIT 4 (the rule of thirty-six), UNIT 5 (pictures, the table), UNIT 7 (the
-  close): NOT YET. RUMORS AND NEWS: NOT BEGUN (the chair's record says when).
+- UNIT 2, WAR: BUILT WHOLE and pushed at `a32a9716c` (below).
+- UNIT 3, THE SECTION HEADS' ADDRESSES: each head War prints carries its address by the frame's own door (`SectionHead`'s
+  `id`): `war-standing`, `war-wars`, `war-muster`, `war-units`, `war-treaties`, `war-beliefs`, in page order; the maker's
+  page of a town at war prints six, so the frame lists them (R9, not this lane's to change). One case in the guard, red
+  at `a32a9716c` (1 of 10), green after; a plant (one head's address out) red, out, sha256 equal. By name after: the
+  guard, `dossierDepthTabs`, `treatyDossierTab`, `treatySuccessionDossier`, `doorsCuresTeasers`, `tierViewerRender`,
+  `dossierHouseTwins`, `summaryTabPhase2`, the two walkers of names and nowraps, and the security file: 104 cases, the
+  base's two `nameListColumns` reds alone. No word changes.
+- UNIT 4 (the rule of thirty-six), UNIT 5 (pictures, the table), UNIT 7 (the close): NOT YET. RUMORS AND NEWS: NOT
+  BEGUN (the chair's record says when).
 
 ## WAR, THE MEASURE AND THE BUILD
 
@@ -104,10 +111,7 @@ id printed.
    and `-B-2.txt` (or your own start file), the chair's entries T-21 to T-43 that name LOOK WORLD B; then this file and
    `OLD-NEW.md`.
 2. Fetch this lane by name; `npm ci`. The base figures above are yours (COMMON 16 (d)).
-3. THE NEXT UNITS, each pushed alone: (3) the section heads' addresses by the frame's own door (`SectionHead`'s `id`,
-   as Faith's `faith-panel`): `war-standing`, `war-wars`, `war-muster`, `war-units`, `war-treaties`, `war-beliefs`
-   (proposed), with one case in `tests/ui/warLookMount.test.jsx`; the maker's page of a town at war prints six, so the
-   frame lists them (R9). (4) The rule of thirty-six: one browser assertion at 1,280 and 1,440 that the tab's text column
+3. THE NEXT UNITS, each pushed alone (units 2 and 3 are pushed): (4) The rule of thirty-six: one browser assertion at 1,280 and 1,440 that the tab's text column
    begins at least 36 px inside the sheet's side edge (the kit's page gives 41). (5) At most four proof pictures of the
    new form, in the site's own faces; else the chair's pictures stand in (T-41 point 4) and the walk above is the table.
    (7) The close: `tests/lint` and `tests/design` whole beside the base; the first paint's three figures; STATE.

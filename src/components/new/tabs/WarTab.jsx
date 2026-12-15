@@ -143,7 +143,7 @@ function WarBlock({ war, nameFor, unitAbroad = false }) {
   const statusLabel = besieged ? 'Under siege' : deploying ? 'On campaign' : occupied ? 'Occupied' : 'At war';
   return (
     <section data-testid="war-block" className="lk-war-block">
-      <SectionHead>War</SectionHead>
+      <SectionHead id="war-standing">War</SectionHead>
       <p className="lk-war-state"><ClerksWord>{statusLabel}</ClerksWord></p>
 
       {besieged && (
@@ -198,7 +198,7 @@ function WarBlock({ war, nameFor, unitAbroad = false }) {
 function WarsBlock({ wars, sid, nameFor }) {
   return (
     <section data-testid="war-wars" className="lk-war-block">
-      <SectionHead>{wars.length === 1 ? 'The war' : 'The wars'}</SectionHead>
+      <SectionHead id="war-wars">{wars.length === 1 ? 'The war' : 'The wars'}</SectionHead>
       {wars.map((war) => {
         const onAttack = war.participants.includes(sid);
         const allies = onAttack
@@ -242,7 +242,7 @@ function readinessWords(readiness01) {
 function MusterBlock({ musterLine, armyStatus, martial }) {
   return (
     <section data-testid="war-muster" className="lk-war-block">
-      <SectionHead>Muster &amp; condition</SectionHead>
+      <SectionHead id="war-muster">Muster &amp; condition</SectionHead>
       {musterLine && <Line strong="Marched out.">{musterLine}</Line>}
       {armyStatus && (
         <Line strong="Condition.">
@@ -319,7 +319,7 @@ function UnitEntry({ unit, includeGroundTruth, armyStatus = null }) {
 function BeliefsBlock({ beliefs }) {
   return (
     <section data-testid="war-beliefs" className="lk-war-block">
-      <SectionHead>DM · what this town believes of its neighbours</SectionHead>
+      <SectionHead id="war-beliefs">DM · what this town believes of its neighbours</SectionHead>
       {beliefs.map((b) => {
         // BOTH OF THESE ARE BAND WORDS, and they are named as words here.
         // settlementBeliefs returns `confidence`/`staleness` already banded
@@ -352,7 +352,7 @@ function BeliefsBlock({ beliefs }) {
 function TreatyBlock({ treaties, sid }) {
   return (
     <section data-testid="treaty-block" className="lk-war-block">
-      <SectionHead>{treaties.length === 1 ? 'Treaty' : 'Treaties'}</SectionHead>
+      <SectionHead id="war-treaties">{treaties.length === 1 ? 'Treaty' : 'Treaties'}</SectionHead>
       {treaties.map((doc) => {
         // THE ROLE WORD COMES FROM THE LEDGER'S OWN ORIENTATION (chair ruling
         // CR-WR10-G): the read-model carries the closed word for each side of
@@ -641,7 +641,7 @@ export default function WarTab({ settlement, saveId = null, playerView = false, 
       )}
       {war && war.unit && (
         <section data-testid="war-units" className="lk-war-block">
-          <SectionHead>Units abroad, as this town believes</SectionHead>
+          <SectionHead id="war-units">Units abroad, as this town believes</SectionHead>
           <UnitEntry unit={war.unit} includeGroundTruth={includeGroundTruth} armyStatus={war.armyStatus} />
         </section>
       )}
