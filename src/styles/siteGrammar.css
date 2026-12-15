@@ -190,13 +190,17 @@
   white-space: nowrap; cursor: pointer; text-decoration: none;
 }
 .sg .sg-btn--main {             /* the ONE gold action on a screen */
-  background: var(--color-gold-500); color: var(--oc-ink-deepest);
-  border: 1px solid var(--color-gold-500);
+  --blot-ink: var(--color-gold-500);
+  background: var(--blot-ink); color: var(--oc-ink-deepest);
+  border: 1px solid var(--blot-line, var(--blot-ink));
 }
-.sg .sg-btn--plain {            /* a second action: the instrument face */
-  background: var(--oc-btn-fill); color: var(--oc-btn-ink);
-  border: 1px solid var(--oc-btn-border);
+.sg .sg-btn--plain {            /* a second action: the sepia ink (LOOK BUTTONS 1, B2 (2)) */
+  --blot-ink: var(--oc-btn-blotsepia);
+  background: var(--blot-ink); color: var(--oc-btn-blotsepiaink);
+  border: 1px solid var(--blot-line, var(--blot-ink));
 }
+/* THE INK BLOTS (LOOK BUTTONS 1, U5): both are a plain box of their ink until the late sheet (src/styles/blot.css,
+   asked for by the shared Button's module) draws them as blots through the same custom properties. */
 @media (max-width: 600px) { .sg .sg-actions { flex-direction: column; align-items: stretch; } }
 
 /* ------------------------------------------------------------------ 8. THE FORM FIELD */

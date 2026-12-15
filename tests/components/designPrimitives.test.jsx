@@ -146,7 +146,10 @@ describe('button primitives — interactive state-set completeness', () => {
     render(<Button disabled>Held</Button>);
     const disabledEl = screen.getByRole('button');
     expect(disabledEl.disabled).toBe(true);
-    expect(disabledEl.style.opacity).toBe('0.62');
+    // THE INK BLOTS (LOOK BUTTONS 1, B2 (5)): not pressable is a faint wash with readable words, never a dimmed button
+    expect(disabledEl.style.opacity).toBe('1');
+    expect(disabledEl.style.getPropertyValue('--blot-ink')).toBe('var(--oc-btn-blotwash)');
+    expect(disabledEl.style.color).toBe('var(--oc-btn-blotwashink)');
     expect(disabledEl.style.cursor).toBe('not-allowed');
   });
 });

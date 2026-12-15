@@ -267,6 +267,7 @@ export default function CampaignWorldView({ detail }) {
           <div data-testid="campaign-member-rail" style={{ padding: SP.md, display: 'flex', flexWrap: 'wrap', gap: SP.xs, borderTop: `1px solid ${BORDER2}` }}>
             {members.map((m) => (m.settlement || m.public_slug) ? (
               <Button key={m.old_id} variant={String(m.old_id) === String(selectedId) ? 'gold' : 'ghost'} size="sm"
+                aria-pressed={String(m.old_id) === String(selectedId)}
                 aria-label={`Open the dossier for ${m.name || 'this settlement'}`}
                 onClick={() => selectMember(m.old_id)}>
                 {m.name || 'Settlement'}{m.tier ? ` · ${m.tier}` : ''}

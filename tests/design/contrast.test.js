@@ -450,6 +450,65 @@ describe('Organic instrument fills — legible at every state (WCAG AA / 1.4.11)
   });
 });
 
+// ── THE INK BLOTS (LOOK BUTTONS 1; the owner's words of 2026-12-15, the twenty-first chair's ruling B2 and B3) ──
+// A button that drew a square is now a patch of its ink fading to the paper at an uneven edge. A blot has no
+// line, so its INK carries the boundary: at least 3:1 against CARD and against PARCH, and its words at least
+// 4.5:1 on it. THE MAIN GOLD IS THE ONE EXCEPTION: it stood at 2.33 on CARD and 2.20 on PARCH with no line that
+// reached 3, and it is not made worse: its two numbers are pinned as they are, so they cannot fall. A button
+// that cannot be pressed takes a faint wash whose WORDS owe 4.5:1 (an inactive control owes no boundary,
+// WCAG 1.4.11).
+describe('THE INK BLOTS: each ink carries the boundary, each word reads on its ink (B2, B3)', () => {
+  const INKS = [
+    ['sepia, an ordinary action', INSTRUMENT.blotSepia, INSTRUMENT.blotSepiaInk],
+    ['oxblood, a dangerous action', INSTRUMENT.blotRed, INSTRUMENT.blotRedInk],
+    ['black, the chosen option', INSTRUMENT.blotChosen, INSTRUMENT.blotChosenInk],
+  ];
+  for (const [name, ink, words] of INKS) {
+    test(`${name}: the ink against CARD and PARCH >= ${AA_UI}:1`, () => {
+      expect(ratio(ink, CARD)).toBeGreaterThanOrEqual(AA_UI);
+      expect(ratio(ink, PARCH)).toBeGreaterThanOrEqual(AA_UI);
+    });
+    test(`${name}: its words on its ink >= ${AA_TEXT}:1`, () => {
+      expect(ratio(words, ink)).toBeGreaterThanOrEqual(AA_TEXT);
+    });
+  }
+  test('the ruled values, as the chair gave them', () => {
+    expect([INSTRUMENT.blotSepia, INSTRUMENT.blotSepiaInk, INSTRUMENT.blotRed, INSTRUMENT.blotRedInk,
+      INSTRUMENT.blotChosen, INSTRUMENT.blotChosenInk, INSTRUMENT.blotWash, INSTRUMENT.blotWashInk])
+      .toEqual(['#A08060', '#1B1408', '#8B2E2E', '#FBF5E6', '#1B1408', '#FBF5E6', '#E6DBC6', '#6B5340']);
+  });
+  test('the main gold: its two numbers cannot fall (2.33 on CARD, 2.20 on PARCH), its words clear AA', () => {
+    expect(ratio(INSTRUMENT.primary, CARD)).toBeGreaterThanOrEqual(2.32);
+    expect(ratio(INSTRUMENT.primary, PARCH)).toBeGreaterThanOrEqual(2.20);
+    expect(ratio(INSTRUMENT.primaryInk, INSTRUMENT.primary)).toBeGreaterThanOrEqual(AA_TEXT);
+    expect(INSTRUMENT.primary).toBe(GOLD); // the blot's main ink is the main fill of today
+  });
+  test('not pressable: the words on the faint wash >= 4.5:1', () => {
+    expect(ratio(INSTRUMENT.blotWashInk, INSTRUMENT.blotWash)).toBeGreaterThanOrEqual(AA_TEXT);
+  });
+});
+
+// THE SIGNED TABLE (LOOK BUTTONS 1, U8; B2 (7), signed by the twenty-first chair at 20:56 UTC on 2026-12-15): the five
+// variants that keep their own hue, each now a full colour fading to the paper, its words the paper's colour.
+describe('THE INK BLOTS, the signed table: ai, aiSolid, success, warning, info (B2 (7), B3)', () => {
+  const TABLE = [
+    ['ai', INSTRUMENT.blotAi, INSTRUMENT.blotAiInk, '#5A6E82'],
+    ['aiSolid', INSTRUMENT.blotAiSolid, INSTRUMENT.blotAiSolidInk, '#435463'],
+    ['success', INSTRUMENT.blotSuccess, INSTRUMENT.blotSuccessInk, '#3F6831'],
+    ['warning', INSTRUMENT.blotWarning, INSTRUMENT.blotWarningInk, '#8A5212'],
+    ['info', INSTRUMENT.blotInfo, INSTRUMENT.blotInfoInk, '#2A3A7A'],
+  ];
+  for (const [name, ink, words, signed] of TABLE) {
+    test(`${name}: the signed ink ${signed}, against CARD and PARCH >= ${AA_UI}:1, its words >= ${AA_TEXT}:1`, () => {
+      expect(ink).toBe(signed);
+      expect(words).toBe('#FBF5E6');
+      expect(ratio(ink, CARD)).toBeGreaterThanOrEqual(AA_UI);
+      expect(ratio(ink, PARCH)).toBeGreaterThanOrEqual(AA_UI);
+      expect(ratio(words, ink)).toBeGreaterThanOrEqual(AA_TEXT);
+    });
+  }
+});
+
 // ── THE LIVING BACKDROP wash (LB-c) — RETIRED by TE-STRIP-1 (owner ruling, ODQ §725) ──
 // The library dossier's background WAS the last-viewed town map painted as an ink wash
 // at WASH_INK_OPACITY; the whole surface (SettlementDossierBackdrop.jsx) left with the
