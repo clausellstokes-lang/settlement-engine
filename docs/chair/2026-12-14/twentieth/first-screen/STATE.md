@@ -7,9 +7,10 @@ at seating). It binds `START-FIRST-SCREEN-2.txt` by pointer (its words on pictur
 point 3, T-31 point 5, T-32 points 3, 4, 7 and 8 and T-33 point 3. FIRST SCREEN 1 and 2 are CLOSED; FIRST SCREEN 2's STATE
 stands below, whole, as this seat's record goes on.
 
-## FIRST SCREEN 3: WHERE THE LANE STANDS (00:47 UTC on 2026-12-15)
-- UNIT 1, THE BASE: DONE (below).
-- UNIT 1b, STEP 3'S FIRST PAINT: next.
+## FIRST SCREEN 3: WHERE THE LANE STANDS (00:54 UTC on 2026-12-15)
+- UNIT 1, THE BASE: DONE (below), pushed at `b9839c9c6`.
+- UNIT 1b, STEP 3'S FIRST PAINT: MEASURED (below). BOTH COMPRESSED FIGURES RISE: A STOP, sent to the chair by message at 00:55 UTC;
+  nothing is changed for it. The raw rise (+162) is under the signed 400.
 - UNIT 2, THE MEETING WITH THE GROUND: waits for the chair's sha by message; until then step 2's cases written red first.
 - UNIT 3, STEP 2, THE LOOK; UNIT 4, ITS PICTURES; UNIT 5, THE CLOSE: not begun.
 - RESUME PLAN, until this seat writes its own: the units of `START-FIRST-SCREEN-3.txt` in its order, from the first not marked
@@ -25,6 +26,26 @@ The tip read by name (`git fetch` of the lane, `git rev-parse`) equals the seati
 | `e2e/dossier-bookmarks.spec.js`, `e2e/frame-floating-panel.spec.js` | 5 of 5 green |
 Browser cases through a scratch config outside the repository (`/opt/pw-browsers/chromium`, traces off, one worker), never
 committed.
+
+## FIRST SCREEN 3: UNIT 1b, STEP 3'S FIRST PAINT (00:49 to 00:54 UTC)
+HOW: each tree built by `vite build` into a scratch folder outside the repository (no `dist/` written in the tree); the entry's
+static closure read as `tests/build/vendorPdfLazy.test.js` reads it (its `staticImportSpecifiers`, `findEntryChunk` and
+`entryStaticClosure`, copied into a scratch script; gzip level 9, Brotli quality 11). Three trees: the join's tip
+`6328c32ba4c1`, this lane before step 3 (`7fe1828c69ad`, step 1 alone) and this lane's tip (`559a5727be70`, the same source).
+| the first page, 8 chunks (raw / gzip / Brotli) | the join's tip | before step 3 | this lane's tip |
+|---|---|---|---|
+| index (the entry) | 495,308 / 158,317 / 131,251 | 495,308 / 158,314 / 131,213 | 495,470 / 158,340 / 131,291 |
+| the other seven chunks | equal to the byte at all three trees | | |
+| TOTAL | 1,307,929 / 411,469 / 344,588 | 1,307,929 / 411,466 / 344,550 | 1,308,091 / 411,492 / 344,628 |
+AGAINST THE JOIN'S TIP: raw +162, gzip +23, Brotli +40. Step 1 brings no raw byte (its parts load with the lazy dossier); its
+compressed moves (gzip -3, Brotli -38) are the chunk names' hashes alone. WHAT THE BYTES ARE (the entry chunk, hashes
+normalised, diffed): the key's default `bookmarksSide:"left"` in the display preferences' defaults; the reader
+`bookmarksSideOf` (`e=>e?.bookmarksSide==="right"?"right":"left"`); the setter `setBookmarksSide` (writes "right" for "right",
+else "left"); every other line differs only by the minifier's names shifting one place after the new reader's.
+THE RULING THAT HOLDS IT: T-26 point 3 signs the rise the key and its setter bring under 400 raw bytes; T-25 point 3, carried in
+this seat's start file (unit 1b), keeps A RISE OF A COMPRESSED FIGURE A STOP. Both compressed figures rise: STOP, by message.
+THE PINS: the three closure budgets of `vendorPdfLazy.test.js` (raw 1,175,492; gzip 373,999; Brotli 313,994) stand below the
+join's own tip already (the join holds them for the one signing, as FIRST PAINT 2's STATE lists); not re-pinned, not taken.
 
 # FIRST SCREEN 2's RECORD (closed at its line; kept whole)
 
