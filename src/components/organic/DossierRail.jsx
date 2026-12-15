@@ -73,7 +73,7 @@ const standsAsRail = (el) => !!el && el.isConnected && getComputedStyle(el).disp
  * bar, organic/DossierBar.jsx; Create's, generate/WizardOutputToolbar.jsx, which stands outside the card): the nearest ancestor of
  * the frame that holds one is searched, and where a bar there is sticky or fixed the pin stands at the lowest such bar's own top
  * plus its height; elsewhere the property is taken away and the pin stands under the site's header. Read from the bars' boxes as
- * they change size, never on the scroll.
+ * they change size, never on the scroll. Since T-51 point 1 (g) (viii) that foot is the highest the box may stand; it keeps its rest spot.
  */
 function barsOver(frame) {
   for (let el = frame?.parentElement; el && el !== document.body; el = el.parentElement) {
@@ -82,7 +82,7 @@ function barsOver(frame) {
   }
   return [];
 }
-function placeUnderBar(frame) {
+function placeUnderBar(frame, rail) {
   if (!frame) return;
   let foot = null;
   for (const bar of barsOver(frame)) {
@@ -92,6 +92,19 @@ function placeUnderBar(frame) {
   }
   if (foot !== null) frame.style.setProperty('--lk-bm-top', `${foot}px`);
   else frame.style.removeProperty('--lk-bm-top');
+  // THE ONE SPOT (the twentieth chair's T-51 point 1 (g) (viii)): the box's rest top at scroll 0 (the tab's first line) and its whole
+  // height are handed to the sheet, which holds the box there from the first pixel of scroll (dossierRail.css). Where it does not fit
+  // and holds no list to scroll, its body scrolls inside it.
+  const column = frame.querySelector('.lk-sl-column');
+  if (!column || !standsAsRail(rail)) { for (const p of ['--lk-bm-rest', '--lk-bm-card', '--lk-bm-h']) frame.style.removeProperty(p); return; }
+  frame.style.setProperty('--lk-bm-rest', `${column.getBoundingClientRect().top + window.scrollY}px`);
+  const card = frame.closest('.lk-dossier-card'); // the card clips the box: it never stands above the card's own top
+  frame.style.setProperty('--lk-bm-card', `${card ? card.getBoundingClientRect().top + window.scrollY : 0}px`);
+  rail.style.maxHeight = 'none';
+  const whole = rail.offsetHeight;
+  rail.style.maxHeight = '';
+  frame.style.setProperty('--lk-bm-h', `${whole}px`);
+  rail.toggleAttribute('data-scrolls', !rail.querySelector('.lk-sl-list') && whole > (parseFloat(getComputedStyle(rail).maxHeight) || Infinity) + 0.5);
 }
 
 /** THE RIBBON: two layers taken whole, the shade under the band; the lift a second copy of the shade. Never spoken. */
@@ -201,7 +214,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
   const frameEl = useRef(null);
   // THE SIDE (line (j)): the device's display preference, the left unless it says the right.
   const right = useStore(s => bookmarksSideOf(s.displayPrefs)) === 'right';
-  const measure = useCallback(() => { setBox(standsAsRail(railEl.current)); placeUnderBar(frameEl.current); }, []);
+  const measure = useCallback(() => { setBox(standsAsRail(railEl.current)); placeUnderBar(frameEl.current, railEl.current); }, []);
   const railRef = useCallback((el) => {
     railEl.current = el;
     measure();
@@ -214,10 +227,14 @@ export default function DossierRail({ name, names = null, children, settlement, 
   useLayoutEffect(() => {
     measure();
     const watch = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
-    for (const bar of barsOver(frameEl.current)) watch?.observe(bar);
+    // THE REST TOP MOVES WITH WHAT STANDS ABOVE THE TAB: each ancestor of the frame and every earlier sibling of each is watched.
+    const above = [];
+    for (let el = frameEl.current; el && el !== document.body; el = el.parentElement) for (let p = el; p; p = p.previousElementSibling) above.push(p);
+    for (const el of [...barsOver(frameEl.current), railEl.current, ...above]) if (el) watch?.observe(el);
     window.addEventListener('resize', measure);
+    document.addEventListener('animationend', measure, true); // an arrival's lay-down moves the tab by transform, which no size shows
     const frame = frameEl.current;
-    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); frame?.style.removeProperty('--lk-bm-top'); };
+    return () => { watch?.disconnect(); window.removeEventListener('resize', measure); document.removeEventListener('animationend', measure, true); for (const p of ['--lk-bm-top', '--lk-bm-rest', '--lk-bm-card', '--lk-bm-h']) frame?.style.removeProperty(p); };
   }, [measure]);
   // THE RIGHT SIDE'S ROOM (line (j)): the panel ends short of the window's lower right corner (the scroll buttons, the card of
   // next steps) wherever its top stands, so the part hands the sheet that top as the page scrolls.

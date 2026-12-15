@@ -108,10 +108,13 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
       }
       // (b) under the panel nothing paints paper: RE-AIMED BY FIRST SCREEN 5 to the box form (T-34 point 2 (b): "as short as what it
       // holds"): below the box's foot and its dissolving edge, beside the sheet, the window is the same pixels as with the box not
-      // drawn at all
+      // drawn at all. RE-AIMED BY DRAFT ACTIONS 5 (T-51 point 1 (g) (viii)): the box keeps its spot and no longer rides up to the
+      // header's foot, so at 1,366 by 768 no room stays under it; it is read at the same width, the window made 1,000 tall for it.
+      await page.setViewportSize({ width, height: Math.max(height, 1000) });
+      await page.waitForTimeout(300);
       m = await page.evaluate(measure);
       const top = Math.ceil(m.rail.bottom) + 48;
-      const bottom = Math.floor(Math.min(m.card.bottom, height - 140)) - 4;
+      const bottom = Math.floor(Math.min(m.card.bottom, Math.max(height, 1000) - 140)) - 4;
       const x0 = Math.max(0, Math.floor(m.rail.left) - 40);
       const wide = Math.floor(m.card.left) - 2 - x0;
       if (bottom - top < 40 || wide < 40) faults.push(`${at}: no room under the box to read (${wide} wide, ${top} to ${bottom})`);
@@ -123,6 +126,7 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
         await page.evaluate(() => document.querySelectorAll('style').forEach((s) => { if (s.textContent.includes('visibility: hidden !important')) s.remove(); }));
         if (!drawn.equals(bare)) faults.push(`${at}: under the box the window is painted (${clip.width} by ${clip.height} at ${clip.x}, ${clip.y})`);
       }
+      await page.setViewportSize({ width, height });
       // (f) hidden: the column takes the room; the ribbon over no letter, control or rule
       await scrollTo(page, 0);
       await page.locator('.lk-dr > details > summary').click();
