@@ -20,7 +20,23 @@ pointer to `START-TABS-SWITCH-C-4.txt`. Written 05:48 UTC on 2026-12-15 (`date -
 - UNIT 2, THE FIVE ROWS, built as the chair signed them (T-44 point 4 (d)): `economicsTabFlow` 35 of 35 (36 less the arm
   that left), `nameListColumns.walker` 6 of 6. Test files and this lane's documents alone: NOTHING UNDER `src`, NOTHING
   UNDER `tests/security`.
-- LEFT: unit 3 (the pictures and the table) and unit 4 (the close), below.
+- UNIT 3, THE PICTURES (T-32 point 3), four of the switched tab alone, new form only, on this lane's tree, under
+  `pictures/`; the table in words is `OLD-NEW.md`. A town born by seed `econ-pictures` (a town, "Gantulgakhurel"), the real
+  `SettlementDossierHero` (the maker's saved page) and `PublicDossierView` (the player view), the tab opened through the
+  page's own strips (Systems, then Economics). Before each shot the faces `src/index.css` names (`Nunito`, `Lora`, `Crimson
+  Text`) were loaded and asserted by those names (each loaded, `document.fonts.check` true), and every head, row, figure and
+  line of the tab was asserted set in `Lora` or `Nunito`; no page error; no horizontal scroll. Each looked at:
+  - `01-maker-1440-top.png`: the head, the trade line and the desk's sentence; the income account, each source its name,
+    its figure and its note under the name; the frame's "Jump to" and "Actions" beside.
+  - `02-maker-1440-food.png`: "Produced locally" as the kit's roll in two columns; the food account (Production, Imported,
+    Need, Short, "lbs/day" once in its head) and its sentences; the flows' fold head. SEEN, NOT TRACED: the rule under the
+    last channel's row (above Need) is darker than the others, the kit's account's own closing rule.
+  - `03-maker-390-top.png`: the same at a phone's width; "Jump to" one line; the notes wrap under the names.
+  - `04-players-1440-top.png`: the player view: no actions, no desk sentences; the income head in that face's own words
+    ("Income sources: shares of the income listed").
+  The harness stands outside the repository (a scratch Vite page and a Playwright script against
+  `/opt/pw-browsers/chromium`), never committed.
+- LEFT: unit 4 (the close), below.
 
 ## C 5: THE FIVE ROWS, OLD BESIDE NEW (T-25 point 2's conditions where a line that selects moves)
 
@@ -56,7 +72,7 @@ pointer to `START-TABS-SWITCH-C-4.txt`. Written 05:48 UTC on 2026-12-15 (`date -
 
 0. Read COMMON-TWENTIETH.md, `START-TABS-SWITCH-C-5.txt` and its pointer `START-TABS-SWITCH-C-4.txt`, T-44 and every
    newer entry naming TABS SWITCH C; check out this lane at its remote tip, read by name; `npm ci`.
-1. UNIT 3, THE PICTURES (T-32 point 3): at most four of the switched Economics tab alone, of the new form only, on this
+1. DONE by C 5 (above). Was: UNIT 3, THE PICTURES (T-32 point 3): at most four of the switched Economics tab alone, of the new form only, on this
    lane's tree, in the site's own faces (wait for the faces `src/index.css` names and assert them by those names before
    each shot), each looked at and said in one line; `OLD-NEW.md` is the table in words and stands.
 2. UNIT 4, THE CLOSE: the security folder's files that mount or name the tab, by name, once, beside C 4's count (234
