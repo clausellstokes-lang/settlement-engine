@@ -7,7 +7,8 @@ by pointer: what its RESUME PLAN leaves of the join's three finds ((c), then (b)
 file `docs/chair/2026-12-14/twentieth/prompts/START-RUMORS-REDESIGN-6.txt` on the record at `021ddb9b966a`, sha256
 `85136e9c...640a3`, matched at seating. Branch read by name at `d33a97cdd1142bc3d3151b440db750486b1f7105`, equal to the
 checkout (deepened). Rulings read: T-44 points 4 (g), 10 and 11; T-43 point 8; T-42 point 10; T-39 point 7; T-38 points 2
-and 4; T-21 points 4 and 7 (a); T-20 point 2; T-18 point 2. The measure's wording comes by message alone.
+and 4; T-21 points 4 and 7 (a); T-20 point 2; T-18 point 2; T-45 point 3. The measure's wording reached this seat by message
+alone at 06:12 UTC.
 
 ## UNIT 1, THE BASE (05:40 to 05:46 UTC on 2026-12-15; sent to the chair)
 
@@ -59,19 +60,67 @@ fingerprinted `6868e8ec556fed4e` before and after; the measure's every figure eq
 `engineCoreLazyEdge` by name 48 of 48; eslint 0. Files: `townRumors.js` `43999dad6229`, `rumorWords.js` `d58fee36f687`,
 `whisper.js` `0a4b91c51017`. Under the security folder: no line changed.
 
+## UNIT 4, THE MEASURE AFTER (06:12 to 06:19 UTC; its particulars sent to the chair by message alone)
+
+The same field of 528 towns, the classes of UNIT 2 and the key's reach as the chair's message words it; at the base
+(`d33a97cdd114`, a scratch worktree outside the repository) and at the closing tip (`99974d2c6bca`) alike:
+2,811 rumors (1,136, 832, 843); LIFTABLE 1,276 (477, 467, 332); NONE BOTH LIFTABLE AND TELLABLE; tellable by none and
+refused 14. THE KEY'S REACH, by count, by kind (true, half right, dead wrong): liftable 477, 467, 332; found again with the
+same truth 14, 8, 1; towns 23. THE CLASS (the record's label: WHAT THE PAGE ITSELF SHOWS): PAGE 23; RECORD 0; CHANCE 0.
+Equal to RUMORS REDESIGN 5's base and RUMORS REDESIGN 4's MEASURE AFTER.
+
+## FOR THE PLAYERS' GAIN'S BUILDER (RUMORS REDESIGN 6)
+
+- THE CALL DOES NOT CHANGE: `rumorLiftable(settlement, rumorId)` from `src/domain/rumors/rumorWords.js`. Its first
+  argument is typed `Record<string, unknown> | null | undefined` (was `Record<string, any>`): a record of any shape is
+  handed as before.
+- RUMORS REDESIGN 4's section stands whole: a record with no seed lifts none; the id `rumor.<n>.<eight hex digits>` where
+  the record holds a seed; a stored mark that names no rumor the record now deals lifts nothing; no trouble of the town is
+  lifted (`OPEN_TROUBLES` empty).
+- A MERGE KEEPS: everything RUMORS REDESIGN 4 and 3 name; RUMORS REDESIGN 5's `dm-only` marks in `rumorLines.js` and the
+  converter's third cell; the five rumors test files' loops through `tests/helpers/seedFailures.js`; and UNIT 3 (b)'s types
+  in `townRumors.js`, `rumorWords.js` and `whisper.js` (`rec`, `listOf`, `recordsOf`, `powerTiesOf`, `rosterOf`;
+  `RumorMatter`, `RumorBody`; `RUMOR_KINDS` as a const tuple, asked by `some`). A hunk that brings a `Record<string, any>`
+  back reds `domainAnyCastBaseline`.
+- THE TIP THE PLAYERS' LANE MERGES: this lane's closing tip, the remote tip that carries this STATE, at the chair's word.
+
+## FOR THE OWNER (old beside new)
+
+No visible line changes: every rumor's words, where it is heard, its kind's label, what is so and its card read as before
+(fingerprinted equal over 528 towns). The work of this seat is in the tests' reporting and the code's types alone.
+
+## FOR THE OWNER'S SIGNING
+
+None: no size, golden, stored figure, ceiling or tuning value moves.
+
+## SIGNED BY THE SEAT (N-96)
+
+- READING (N-96 (b)), unit 3 (c): of `rumorsKeyReach.test.js`'s 8 counted lines, the two loops inside a seed loop (lines 85
+  and 106 at `d33a97cdd114`) and the loop over the rumors' source files (line 133) go through the helper too, as the guard
+  counted them.
+- READING (N-96 (b)), unit 3 (b): the three readers stand in each file that needs them (as `str` does), not as a new export.
+- READING (N-96 (b)), unit 3 (b): in `deadWrongDrawOf`, a name of a pair of powers that is no text is passed over before
+  the seat's powers are asked; no member's power could equal it, so nothing a born town deals moves (fingerprint equal).
+- READING (N-96 (b)), unit 2: NAMED read as features, each to a fixed point (UNIT 2); it gives the predecessor's 107.
+
+## NAMED, NOT BUILT (RUMORS REDESIGN 6)
+
+- Nothing of the start file's units. The guards' other rows on this tree (six files of `seedLoopTotality`, the any-cast
+  rows of other lanes) are other lanes', untouched.
+
+CLOSE LINE: `RUMORS REDESIGN 6 BUILT <the remote tip that carries this STATE>`: units 1 to 5 built and pushed; on it
+LIFTABLE 1,276, NONE BOTH LIFTABLE AND TELLABLE; the class PAGE 23, RECORD 0, CHANCE 0.
+
 ## RESUME PLAN (RUMORS REDESIGN 6; kept current at every push)
 
 A successor on another account starts from this file alone:
 1. Fetch the record (`git fetch origin +refs/heads/lane/chair-2026-11-08:refs/remotes/origin/lane/chair-2026-11-08`); read
    COMMON-TWENTIETH.md, `prompts/START-RUMORS-REDESIGN-6.txt` (and through it START-RUMORS-REDESIGN-5 to 1), and every T
-   entry newer than T-44 that names this seat or lane.
-2. DONE AND PUSHED: units 1 and 2 (the figures above), unit 3 (c) and unit 3 (b) whole.
-3. OWED, IN THIS ORDER: unit 4, the measure after on the closing tip (NONE BOTH LIFTABLE AND TELLABLE; of the key's reach class RECORD 0, CHANCE 0), by message alone and by count
-   here; then unit 5, the close (FOR THE PLAYERS' GAIN'S BUILDER current: RUMORS REDESIGN 4's section stands, a merge keeps
-   RUMORS REDESIGN 5's `dm-only` marks and the converter's third cell, the five files' loops through the helper, and the
-   three files' types of UNIT 3 (b)).
-4. The measure's script: as RUMORS REDESIGN 5's point 4 below says; the classes as UNIT 2 above reads them; the key's reach
-   as the chair words it by message (ask the chair).
+   entry newer than T-45 that names this seat or lane.
+2. DONE AND PUSHED: every unit of the start file (1, 2, 3 (c), 3 (b), 4, 5). The lane is closed; nothing is half made.
+3. A further unit comes only by the chair's word. The measure's script: as RUMORS REDESIGN 5's point 4 below says, the
+   classes as UNIT 2 above reads them, the key's reach as the chair words it by message (ask the chair); at this tip it
+   gives UNIT 4's figures.
 
 # RUMORS REDESIGN 5
 
