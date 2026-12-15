@@ -37,7 +37,7 @@ import './dossierBar.css';
  */
 export default function DossierBar({ settlement, stressObj, hostTitle = null, readOnly = true, queueEdit = null, saveId = null,
   allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,
-  aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null }) {
+  aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null, edited = 0 }) {
   const threat = settlement.config?.monsterThreat;
   const route = settlement.config?.tradeRouteAccess;
   const nameEditable = (!readOnly && queueEdit) || (allowRename && typeof onRenameSettlement === 'function');
@@ -88,6 +88,7 @@ export default function DossierBar({ settlement, stressObj, hostTitle = null, re
           {route && <span>{displayLabel('tradeRouteAccess', route)}</span>}
           {threat && !isCalmThreat(threat) && <ClerksWord>{threatDisplay(threat)?.label || threat}</ClerksWord>}
           {stressObj && <ClerksWord>{stressObj.label}</ClerksWord>}
+          {edited > 0 && <span title="This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.">{'Edited · ' + edited}</span>}
         </div>
       </div>
       {band && (

@@ -83,7 +83,7 @@ const npcs = () => useStore.getState().settlement?.npcs || [];
 const nameOf = (npcId) => npcs().find((n) => n.id === npcId)?.name ?? null;
 const stagedOwners = () => (useStore.getState().pendingEditsQueue || [])
   .filter((e) => !e?.reverted && !e?.committed).map((e) => e.ownerRef?.id ?? null);
-const detailOpen = (view) => (view.container.textContent || '').includes('Back to list');
+const detailOpen = (view) => !!view.container.querySelector('[data-testid="settlement-detail"]');
 
 const LOCAL_KEY = 'dnd_settlement_saves';
 const storedRow = () => (JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]')).find((r) => String(r.id) === SAVE_ID) || null;

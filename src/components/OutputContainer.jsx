@@ -210,6 +210,9 @@ export function collectChronicle(saveEntry, settlement, publicChronicle = null, 
 
 export default function OutputContainer({ settlement: propSettlement, readOnly = false, saveId = null, playerView = false, hideHeader = false, publicChronicle = null, suppressNarrativeCta = false, onRenameSettlement = null, mapCanEdit = false, canAuthorNpc = false, rail = null }) {
   const storeSettlement = useStore(s => s.settlement);
+  // T-43 point 6 (c) (LOOK PANELS 2): the mark of hand-edited prose, the saved page's own read, handed to the bar in read mode
+  // on the owner's saved page alone (`rail` is handed by that page only); a reader's page reads nothing more.
+  const editedCount = useStore(s => (rail && !rail.editMode && s.isSettlementEdited?.() ? s.countSettlementEdits() : 0));
   const storeAi = useStore(s => s.aiSettlement);
   const storeSetAi = useStore(s => s.setAiSettlement);
   const _clearAiSettlement = useStore(s => s.clearAiSettlement);
@@ -827,7 +830,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           <DossierBar settlement={settlement} stressObj={stressObj} readOnly={readOnly} queueEdit={queueEdit} saveId={saveId}
             allowRename={readOnly && !!saveId && typeof onRenameSettlement === 'function'} onRenameSettlement={onRenameSettlement}
             playerView={playerView} stage={lifecycleStage} onBack={() => navigate('settlements')} narrativeEnabled={narrativeEnabled}
-            aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} />
+            aiSettlement={aiSettlement} aiLoading={aiLoading} aiRegenerating={aiRegenerating} storeShowNarrative={storeShowNarrative} setShowNarrative={setShowNarrative} edited={editedCount} />
         )}
         {/* §807(b) — a shared world shows its machinery proudly: the read-only
             public dossier keeps the "How this was simulated" drawer trigger.

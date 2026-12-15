@@ -331,7 +331,9 @@ describe('THE BAR, LIVE: (1) and (2), what it is handed and what it decides', ()
     expect(sig, 'the part\'s one signature').toBeTruthy();
     expect(sig.split(',').map((x) => x.trim().replace(/ = .*$/, ''))).toEqual(['settlement', 'stressObj', 'hostTitle', 'readOnly', 'queueEdit',
       'saveId', 'allowRename', 'onRenameSettlement', 'playerView', 'stage', 'onBack', 'narrativeEnabled', 'aiSettlement', 'aiLoading',
-      'aiRegenerating', 'storeShowNarrative', 'setShowNarrative']);
+      'aiRegenerating', 'storeShowNarrative', 'setShowNarrative',
+      // T-43 point 6 (c), the chair's ruling: ONE ADDITIVE PROP, the saved page's count of hand-edited fields (default 0)
+      'edited']);
     // its defaults are a visitor's face: read-only, no save, no rename, no narrative
     expect(sig).toMatch(/hostTitle = null, readOnly = true, queueEdit = null, saveId = null,\s+allowRename = false, onRenameSettlement = null, playerView = false, stage = 'draft', onBack = null, narrativeEnabled = false,\s+aiSettlement = null, aiLoading = false, aiRegenerating = false, storeShowNarrative = false, setShowNarrative = null/);
     expect(code.match(/function /g), 'one function: the part').toHaveLength(1);

@@ -480,12 +480,15 @@ export default function SettlementDetail({
     }
   };
 
-    return<div>
+    return<div data-testid="settlement-detail">
       {/* Local keyframe so the export-button spinner animates even when
           OutputContainer (which also defines @keyframes spin) isn't mounted. */}
       <style>{'@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}'}</style>
-      {/* THE NEW LOOK (LOOK PANELS 1, part 2): a plain line closed by one hairline, no box; pinned in
-          tests/components/lookPanelsPageHead.test.jsx. */}
+      {/* THE NEW LOOK (LOOK PANELS 1, part 2): a plain line closed by one hairline, no box. T-43 point 6 (c) (LOOK PANELS 2):
+          IN READ MODE THE LINE IS NOT DRAWN, since the dark bar (organic/DossierBar.jsx) holds the way back, the name and the
+          lifecycle's steps, and the mark of hand-edited prose is one word of the bar's facts; in edit mode it stays whole.
+          Pinned in tests/components/lookPanelsPageHead.test.jsx. */}
+      {editMode && (
       <div style={{display:'flex',flexDirection:'column',gap:8,marginBottom:16,padding:'8px 0',borderBottom:'1px solid var(--oc-ink-hairline)'}}>
         <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
           <Button variant="secondary" size="sm" onClick={()=>{setDetail(null);setLinking(false);}}>
@@ -561,6 +564,7 @@ export default function SettlementDetail({
           )}
         </div>
       </div>
+      )}
 
       {/* W-Session — the run-of-play takeover. Mounted once (outside the
           editMode fork) following the TableView doctrine: flag-gated, lazy,

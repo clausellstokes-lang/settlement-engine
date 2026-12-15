@@ -1,4 +1,4 @@
-# LOOK PANELS 1: STATE (kept current at every push)
+# LOOK PANELS: STATE of the lane (kept current at every push; LOOK PANELS 2 now, LOOK PANELS 1 below it)
 
 Seat: LOOK PANELS 1, a builder (security class, by guarantee) of the twentieth chair. Branch
 `lane/look-panels-2026-12-14`, made at the fifth join's tip `f6977b10a6c54f15faf19f79d9c02c151ca69727` (the join
@@ -6,7 +6,60 @@ lane's tip read equal at seating). Start file: `docs/chair/2026-12-14/twentieth/
 chair's record; method: `prompts/LOOK-ALL-COMMON.txt`. Written 03:04 UTC on 2026-12-15; CLOSED at 04:45 UTC on
 2026-12-15 at the seat's line, parts 1 to 3 pushed, part 4 not begun (it could not close whole inside the line).
 
-## THE BASE (step 1)
+## LOOK PANELS 2 (the successor, seated on 2026-12-15 at the lane's tip `fbfb2a8e449e4c90dbc8affbd2102dd999dbb209`)
+
+Seat: LOOK PANELS 2, a builder (security class, by guarantee). Start file `prompts/START-LOOK-PANELS-2.txt` on the
+record at `0b169ca0c018832666e92734bf8b13cd401640a6` (its sha256 matched). Mine, in this order: T-43 point 6 (c) (the
+saved page's head line); the dialog and its close ("Close", T-42 point 4 (c), (d)); the shared small parts with the
+shared icon button (its callers measured first in one table by message) and the card of next steps' close (T-42 point
+5 (d)); the share's panel; the successor's prompt; the close.
+
+### BASE (04:49 UTC)
+
+The lane read by name equal to HEAD; `npm ci`; the three gates: ratchet 0 (167 of 167), strict domain 0, lint 0. The
+predecessor's base figures taken by N-96 (d).
+
+### PARTS PUSHED BY LOOK PANELS 2
+
+- P2-1, THE SAVED PAGE'S HEAD LINE (T-43 point 6 (c)). `SettlementDetail.jsx`: the line is drawn in edit mode alone; the
+  page's root carries `data-testid="settlement-detail"` (a hook no person reads). `PhaseBadge.jsx`: the mark reads
+  `lifecycle.labels` ("Saved" for a phase not yet canon, "Canon"). `organic/DossierBar.jsx`: ONE ADDITIVE PROP `edited`
+  (default 0), printed as one word of the line of facts with the old tip. `OutputContainer.jsx`: one store read, handed
+  to the bar, made only where `rail` is handed (the owner's saved page) and not in edit mode, so a reader's page reads
+  nothing more. MEASURED FIRST: the tests that find the way back, the phase's mark or the raw mark in read mode are
+  `tests/components/lookPanelsPageHead.test.jsx` (this lane's guard) and `tests/ui/evictedSaveLibraryAcross.test.jsx`
+  (it knew the open page by the words "Back to list"); none under the security folder. Guard red at the base 4 of 9,
+  green after; plants: the line drawn in read mode again reddened 1; the root's test id taken out reddened the evicted
+  test's positive control (2 cases); both out, `SettlementDetail.jsx` sha256 equal
+  (`89237eab6e0a0b15e9c892ac3ec787b54b8c1ade41e635c708c0e6a95d9876f1`). Named green: the six files of the head (49
+  cases), six files that hand a rail or mount the hero (39), sixteen guards naming the four files (the same 11 cases red
+  at the base and after, by name: the base's own). Security: the seventeen files naming `PublicDossierView`,
+  `OutputContainer` or `DossierBar`, at the base 1 red (`playerFilesAtRest` (f), the base's own) and after 2: that one,
+  and the case whose race T-43 point 3 rules the joiner's (green alone two of two on both trees). No line under the
+  security folder changed. Raw colours: no literal added or taken out.
+
+### FOR THE JOINER (LOOK PANELS 2)
+
+| file | what |
+|---|---|
+| `src/components/SettlementDetail.jsx` | P2-1: the head line drawn in edit mode alone; the root's test id |
+| `src/components/settlement/PhaseBadge.jsx` | P2-1: the mark reads `lifecycle.labels` |
+| `src/components/organic/DossierBar.jsx` | P2-1: ONE ADDITIVE PROP `edited` (DRAFT ACTIONS 2 works in this file) |
+| `src/components/OutputContainer.jsx` | P2-1: one store read for the bar, gated on `rail`; the bar's mount hands `edited` |
+| `tests/components/lookPanelsPageHead.test.jsx` | P2-1: re-aimed (read mode: no line; edit mode: whole; the bar's word) |
+| `tests/ui/evictedSaveLibraryAcross.test.jsx` | P2-1: `detailOpen` re-aimed to the page's test id |
+| `tests/ui/dossierBarLive.test.jsx` | P2-1: the signature's pinned list gains `edited` |
+
+### SIGNED BY THE SEAT (N-96), LOOK PANELS 2
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/ui/evictedSaveLibraryAcross.test.jsx` `detailOpen` | the text includes "Back to list" | the page's `data-testid="settlement-detail"` is found | the read face no longer prints the line; the same fact (the page is open), its positive control kept and planted red |
+| `tests/ui/dossierBarLive.test.jsx` arm (1) | 17 props | 17 and `edited` | the one additive prop T-43 point 6 (c) rules |
+| `tests/components/lookPanelsPageHead.test.jsx` | the strip in read mode; the chip "Draft" | read mode: no line; edit mode: the strip whole; the chip "Saved" | the ruling's form and its word |
+| P2-1, the stage's label | | | a choice of two honest readings: the mark prints `lifecycle.labels` by phase ("saved" not yet canon, "canon"); "In the Realm" and "Shared" stay the bar's steps |
+
+## LOOK PANELS 1: THE BASE (step 1)
 
 `npm ci`; the three gates of the push hook at the base: type ratchet 0, strict domain 0, lint 0. Red at the base and
 not mine: `tests/lint/proseNumerics.test.js`, 3 cases (live tree totals over the reviewed ceilings: total 185 over 181,
@@ -132,32 +185,19 @@ Parts 4 to 9 of the table, in that order. Toast (no importer).
 
 ## RESUME PLAN
 
-A successor on another account starts alone from here. THE CHAIR'S SPLIT (T-40 and after on the record) GOVERNS
-THE ORDER: LOOK PANELS 2 on this lane takes the dialog and its close, the shared small parts (with the shared icon
-button), the share's panel and the successor's prompt; LOOK PANELS B 1 (`lane/look-panels-b-2026-12-15`, made at part
-3's tip `42b4666f`, before this close's commit) takes the Edit face's stack and the edit shell. NOTE FOR BOTH: the
-close's commit cures on this lane a red of `tests/lint/dialogExit.walker.test.js` that part 3 brought (the export
-sheet's close named by `aria-label`), which the B lane's base still carries. In the table's own order THE NEXT PART IS 4, the share's panel: the box in
-`SettlementDetail.jsx` revealed by "Share to Gallery" (its edge, ground, `Share2` icon and uppercase head "Share to
-Gallery" / "Edit Gallery Listing") and `src/components/ShareToGallery.jsx` inside it. Two security cases name
-`ShareToGallery` (`tests/security/gallery_privacy.contract.test.js`, `tests/security/playerFilesAtRest.test.js`): run
-both by name at the base and after, never re-aimed; 23 other test files name it (`grep -rlE ShareToGallery tests`).
-Then part 5, Dialog and DialogClose (three map files mount them: `map/WorldMapOverlays.jsx`, `MapOverlay.jsx`,
-`map/AutoplacementConsent.jsx`, `map/GatheredAdjudication.jsx`; the map keeps its look, by `useIconsOn()` from
-`primitives/IconsContext.js` as LOOK SITE 1 did for the button; DialogClose's `×` glyph is a text character, and
-`tests/lint/dialogExit.walker.test.js` names DialogClose as the door), then the table's order.
-1. Read COMMON-TWENTIETH, the start file, LOOK-ALL-COMMON and the chair's entries naming LOOK PANELS 1 (T-38, T-39 and
-   after) on `lane/chair-2026-11-08`.
-2. Fetch this branch; `npm ci`. Base figures above stand for this tip (N-96 (d)).
-3. Build the next part of the table not under PARTS PUSHED, in order: red first (a guard in a test file of its own,
-   `tests/components/lookPanels<Part>.test.jsx`, with one plant, the sha256 shown equal), the rebuild in the part's own
-   file (a shared part by inline rules reading the root's `var(--oc-*)` inks, no sheet in the first paint; a panel of
-   the page may take the kit's devices, since `SettlementDetail.jsx` is in its own lazy chunk), then the tests that name
-   it by name (`grep -rlE "<Name>" tests`), and the fourteen security cases that mount `PublicDossierView` whenever
-   the part reaches a reader's page.
-4. Pictures: the harness is scratch and never committed: the e2e dev server (`npm run dev -- --mode e2e --port
-   5310`), a Playwright script that sets `settlement_mock_auth` to a premium mock, makes a town on `/create`, saves it,
-   opens `/settlements/<id>` (and presses "Edit Dossier" for the Edit face), and clips the part at 1366 and 390. Look at
-   each.
-5. Commit by explicit paths; push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; one line to the
-   chair with the sha.
+A successor on another account starts alone from here. Read COMMON-TWENTIETH, `prompts/START-LOOK-PANELS-2.txt` and what
+it points to, and the chair's entries naming LOOK PANELS 2 (T-41 point 6, T-42 points 4 (c), (d), 5 (d), T-43 point 6
+(c) and after) on `lane/chair-2026-11-08`. Fetch this branch; `npm ci`; base figures above (N-96 (d)). DONE: P2-1. NEXT,
+in order, each a commit of its own, red first in `tests/components/lookPanels<Part>.test.jsx` with one plant:
+1. THE DIALOG AND ITS CLOSE (`primitives/Dialog.jsx`, `DialogClose`): rebuilt once; the close prints "Close" (its spoken
+   name unchanged); the map's callers (`map/WorldMapOverlays.jsx`, `MapOverlay.jsx`, `map/AutoplacementConsent.jsx`,
+   `map/GatheredAdjudication.jsx`) keep the old form by the part's own option (`useIconsOn()` of
+   `primitives/IconsContext.js`, as LOOK SITE did for the button); `tests/lint/dialogExit.walker.test.js` names
+   DialogClose as the door. Pictures of two pages that are not a settlement's.
+2. THE SHARED SMALL PARTS, one commit a part: card, badge (then look at Home once), pill, disclosure, empty state,
+   bottom sheet, stat, THE SHARED ICON BUTTON (first a table by message of every caller: file, mark, spoken name, word),
+   then the card of next steps' close ("Close", in its own file if it draws its own; place, size and steps unchanged).
+3. THE SHARE'S PANEL (inline in `SettlementDetail.jsx` and `ShareToGallery.jsx`): form alone; the two security cases
+   naming `ShareToGallery` run by name before and after, never re-aimed.
+4. THE SUCCESSOR'S PROMPT. 5. THE CLOSE: `tests/lint` and `tests/design` whole once; first paint's three figures.
+Push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; one line to the chair with the sha. No PR.

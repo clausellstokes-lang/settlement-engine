@@ -69,3 +69,27 @@ entry ruled off from the next, the picked one still marked by its tick. The clos
 
 WORDS, old beside new (the owner's to strike): ADDED one visible word, "Close", where the X glyph stood; it was already
 the control's spoken name. Nothing cut or changed.
+
+## LOOK PANELS 2, part 1: the saved page's head line (T-43 point 6 (c))
+
+Where a person meets it: at the top of every saved settlement's page. In read mode the dark bar under the line already
+holds the way back ("‹ Library"), the name and the lifecycle's steps ("Saved" among them).
+
+What changes: IN READ MODE THE LINE IS NOT DRAWN. "Back to list", the name, the phase's mark ("Draft") and the raw or
+narrated mark ("Raw", "Narrated") leave the read face; the mark of hand-edited prose ("Edited · n", with its tip) is one
+word of the bar's line of facts, after the tier, the population and the route. IN EDIT MODE THE LINE STAYS WHOLE, and its
+phase mark prints the lifecycle's own label: "Saved" where it printed "Draft" (Canon stays "Canon").
+
+| Visible word | Old | New (for the owner's veto) |
+|---|---|---|
+| the read face's head line | "Back to list", the name, "Draft", "Raw" or "Narrated", "Edited · n" | not drawn (the bar holds the way back, the name and the stage) |
+| the mark of hand-edited prose, read face | in the head line | "Edited · n" in the bar's line of facts, its tip the same words |
+| the phase's mark, edit face | "Draft" | "Saved" (`lifecycle.labels.saved`) |
+
+| What the old one did | The new one |
+|---|---|
+| In read mode, "Back to list" cleared the open settlement and the neighbour-link state on the page itself | The bar's "‹ Library" goes to the Library by the route, as it did beside the line; the edit face keeps "Back to list" whole |
+| In read mode, the tips "No narrative" and "Narrative added" stood on the raw or narrated mark | None on the read face (ruled: the mark leaves); a narrated town's bar keeps its choice of view, "Narrated" and "Raw" |
+| In read mode, "Draft" and its tip stood beside the bar's "Saved" | The bar's steps alone |
+
+No proof picture was taken for this part (T-32 point 3 (e): pushed when whole; the chair's own pictures stand).

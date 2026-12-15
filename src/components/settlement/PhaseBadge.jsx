@@ -22,9 +22,11 @@ import { chromeFontSize } from '../../design/proseScale.js';
 
 // THE NEW LOOK (LOOK PANELS 1, part 2): the phase is a state word in one of the page's own inks,
 // read from the root, with no fill and no edge; pinned in tests/components/lookPanelsPageHead.test.jsx.
+// T-43 point 6 (c) (LOOK PANELS 2): the mark prints the lifecycle's own label for the stage, read from
+// `lifecycle.labels`; this badge stands on a saved settlement's page alone, so a phase not yet canon reads "Saved".
 const COLORS = {
-  draft: { fg: 'var(--oc-entry)', label: 'Draft' },
-  canon: { fg: 'var(--oc-ink-deepest)', label: 'Canon' },
+  draft: { fg: 'var(--oc-entry)', stage: 'saved' },
+  canon: { fg: 'var(--oc-ink-deepest)', stage: 'canon' },
 };
 
 /**
@@ -92,7 +94,7 @@ export default function PhaseBadge({ chipOnly = false }) {
           }}
         >
           {/* Rung 3: COLORS already writes 'Draft'/'Canon'; the transform was the shout. */}
-          {c.label}
+          {t(`lifecycle.labels.${c.stage}`)}
           {phase === 'canon' && eventCount > 0 && (
             <span style={{ opacity: 0.7, marginLeft: 4 }}>· {eventCount}</span>
           )}
