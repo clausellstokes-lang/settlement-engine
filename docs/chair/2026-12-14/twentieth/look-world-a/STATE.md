@@ -18,7 +18,8 @@ each a commit of its own with its pictures.
 | History's one red found at this seat's base | CURED (a test re-aimed, History's source untouched) | the commit before Daily Life's |
 | Daily Life (`DailyLifeTab.jsx`) | BUILT, pushed | `d494c78bd`; its four new-only pictures in the commit that carries this line |
 | Traditions (`TraditionsTab.jsx`) | BUILT, pushed with its four pictures | `51df77690` |
-| Relationships (`RelationshipsTab.jsx`) | BUILT by LOOK WORLD A 3, pushed; ONE STOP OPEN: a golden of the tab's markup (FOR THE OWNER'S SIGNING) | the commit that carries this line |
+| Relationships (`RelationshipsTab.jsx`) | BUILT by LOOK WORLD A 3, pushed | `c4ed8c72a4` |
+| Relationships' golden of its dark markup (`neighbourMirrorLine` C4) | RE-RECORDED AS THE CHAIR SIGNED IT on six conditions (its message of about 03:16 UTC on 2026-12-15) | the commit that carries this line |
 | Relationships' pictures and its table (unit 3) | NOT BEGUN | |
 | History beside its mock: the chair's ruling (T-34 point 7) | BUILT: the tension's quote as the kit's quotation with its speaker; two italic sentences 0.4em apart; one picture retaken | `9f255ed16` |
 | The five Daily Life citations | SIGNED by the chair (T-34 point 7): four rows of the citation baseline under a growth note | the commit that carries this line |
@@ -245,7 +246,15 @@ old tab's three inline colours sat in edge strings this walk does not count; the
   `6ad9f8dd`); NEW, the rebuilt tab's own dark render, 1,144 bytes, sha256
   `ff74e3992640bffc3a7b29a3c6dcb63ca7010e4b9349480b9736c2ebf42bcb05`. MEASURED on the rebuilt tab: the three dark states
   (key absent, key false, key lit with nothing shown) render byte for byte the same; the lit state differs (1,670 bytes,
-  `188317af...`) and is longer. Brought to the chair as a STOP with one proposal.
+  `188317af...`) and is longer. Brought to the chair as a STOP with one proposal. SIGNED BY THE CHAIR (its message of
+  about 03:16 UTC) on six conditions, each met: (1) the dated note above the two constants, old beside new, the source
+  `c4ed8c72a4` named; (2) THE PROBE, read off the rendered text of the three dark states: no heading of the mirror, no
+  composed line, no variant of its pool, no band word, no "DM truth"; (3) THE WORDS on the file's fixture, old tab (the
+  base worktree) against the rebuilt one: the same characters in the same order but for the head's case ("Neighbour
+  network"), the printed ▲ and ▼ gone and one space between "Bramwell" and its kind "ally"; no word more or fewer; (4)
+  THE PLANT: the mirror's section put onto the dark surface by its gate turned in the tab reddens C4 against the new pin
+  (1,379 bytes against 1,144); out, the tab's sha256 equal (`9573a64c...41e0`); (5) nothing else of the file moves (the
+  diff is the note and the two constants); (6) these figures stay here. The file green, 8 of 8.
 
 ## FOR THE OWNER (each line his to strike)
 
@@ -294,7 +303,7 @@ Every file outside docs, a row a file:
 | `src/styles/organicRelationships.css` | new: the tab's own sheet (`.lk-relationships-`) |
 | `tests/ui/relationshipsLookMount.test.jsx` | new: the guard of the mount |
 | `tests/ui/relationshipsTab.determinism.test.js` | re-aimed: the heads through `headIn` |
-| `tests/ui/neighbourMirrorLine.test.js` | re-aimed: the anchor "Neighbour Network" through `headIn`; its golden NOT re-recorded (FOR THE OWNER'S SIGNING) |
+| `tests/ui/neighbourMirrorLine.test.js` | re-aimed: the anchor "Neighbour Network" through `headIn`; its dark golden re-recorded as the chair signed it (the note above the constants) |
 | `tests/lint/nameListColumns.walker.test.js` | one row in: `RelationshipsTab.jsx :: REL_TYPES` (inline-run) |
 
 Parts the tabs mount that other surfaces also mount, NOT CHANGED: `primitives/CardVoice.jsx`; `new/NarrativeNote.jsx`;
@@ -396,7 +405,7 @@ read that the old tab did not read; no raw id is printed.
 
 ## NOT BUILT, BY NAME
 
-Relationships' pictures and its table (unit 3). The golden's re-pin (the chair's ruling). The wording of the three rows of
+Relationships' pictures and its table (unit 3). The wording of the three rows of
 `nameListColumns.walker` that still name the old card parts (their verdicts stand true of the entries). A heading for each tradition's name (the old `h4`; the kit's entry carries none). The kit's first-child lift of the rubric rule, beyond History. The five
 citations above (the chair's to rule).
 
@@ -407,8 +416,7 @@ citations above (the chair's to rule).
    remote tip.
 2. The base figures above are the lane's (N-96 (d)): run only the files the next surface touches, and compare by name.
 3. Pictures (T-32 point 3): four a surface, the new page alone, on the lane's own tree, in the site's faces; no pairs.
-4. RELATIONSHIPS IS BUILT (LOOK WORLD A 3). Next: (a) read the chair's file for the ruling on the golden of
-   `neighbourMirrorLine` C4 (FOR THE OWNER'S SIGNING above); build it as ruled, and nothing else of that file. (b) Unit 3:
+4. RELATIONSHIPS IS BUILT (LOOK WORLD A 3), its golden re-recorded as signed. Next: (b) Unit 3:
    at most four pictures of the new Relationships alone on the lane's tree in the site's faces (the harness of point 5;
    the tab is `#sf-tab-relationships` under `#sf-group-world`), each looked at and said; in `OLD-NEW.md` the table WHAT
    THE OLD ONE DID THAT THE NEW ONE DOES NOT, in words. (c) The close (point 6), the close line `LOOK WORLD A 3 BUILT
