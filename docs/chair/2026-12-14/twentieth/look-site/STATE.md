@@ -15,8 +15,8 @@ chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `STAR
 | 2 | the ruled words | DONE by LOOK SITE 2 at `8b63a84731`, but the one left in its RESUME PLAN point 5: F4 |
 | 3 | the Library's list: "Open" the kit's word; the search field on the paper; "Saved", never "Draft" | PUSHED `3f547eda3` |
 | F1 | the Library's search: the browser's own clear mark is not drawn | PUSHED `81fe4157d` |
-| F2 | the password's reveal: no tile, the field's own ground | THIS COMMIT |
-| F3 | the account's "Sign out": a quiet control as wide as its words | next |
+| F2 | the password's reveal: no tile, the field's own ground | COMMITTED `98bec5895` |
+| F3 | the account's "Sign out": a quiet control as wide as its words | THIS COMMIT |
 | F4 | the sign-in's and the purchase's own "Close" matched to the export sheet's verb (LOOK SITE 2's point 5) | next |
 | 4 | the walk's wider half | DONE by LOOK SITE 2 (its unit 3); not made again |
 | 5 | pictures, at most four a surface, new form only; `OLD-NEW.md` in words | after F3 |
@@ -72,6 +72,20 @@ chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `STAR
   after: the 42 files that name the sign-in's parts: green but the base's own `rawButtonBaseline` (the Services tab's
   raw button).
 
+## F3, THE ACCOUNT'S "Sign out" IS A QUIET CONTROL (the seating's find THREE)
+
+- `src/components/AccountPage.jsx`: the page's single-device "Sign out" was a bar as wide as the page in the red of a
+  deletion (`danger`, `fullWidth`). It is the shared button's quiet instrument face (`secondary`: the plain ink on its
+  own paper, a hairline), as wide as its words (86px at 1366), in its place at the page's foot. Signing out deletes
+  nothing; the red stays for deleting. Its word, handler and place are unchanged.
+- WHY NOT THE GROUND-LESS FORM: measured in the browser, the button stands on the site's painting below the section's
+  card, and the shared button's own file says its ground-less form (`ghost`) is "never over the page painting"; drawn
+  so, the word sat on the picture. The instrument's own paper is the site's quiet control where a control stands on
+  the painting (named under SIGNED BY THE SEAT).
+- Tests: `tests/ui/lookSiteSignOut.test.jsx` (new, 1 case): red at the base form, green after; one plant (the red bar
+  back) reddened it; restored, sha256 shown equal. Named runs after: the 17 files that name the account page and the
+  kill list: green. The browser cases of `e2e/signin-one-container.spec.js` find it by its unchanged name.
+
 ## WORDS, OLD BESIDE NEW (the chair's ruling; the owner's to veto)
 
 | where | old | new |
@@ -84,6 +98,7 @@ chair's record at `0b169ca0c018` (sha256 `6463a058...66dd`), by pointer to `STAR
 |---|---|---|---|
 | `tests/components/libraryLedgerPhone.test.jsx` | `toContain('Draft')` | `toContain('Saved')` | a word re-aimed to the chair's ruled word; the case is red at the base before this line ("town" against the size's word "Town"), the base's own |
 | `SettlementCard.jsx` | "Open" in the `info` box | the quiet form, `INK`, underlined in `BORDER` (the hairline), `FS.sm` against "More"'s `FS.xs` | (choice) the kit's main verb drawn inline, as LOOK SITE 1 drew the kit's label, so the kit's sheet is not pulled into the Library's chunk |
+| `AccountPage.jsx` | "Sign out" `danger`, `fullWidth` | `secondary`, its own width | (choice) the seating's "quiet control" read as the instrument face, not the ground-less `ghost`, which its own file keeps off the painting it stands on |
 | `LibraryToolbar.jsx` | the search box `swatch.white` | `PARCH` | (choice) the paper's token, the sign-in's fields' own ground; the sort box beside it is not named and keeps its white |
 
 ## FOR THE JOINER (LOOK SITE 3)
@@ -92,7 +107,8 @@ Files outside docs: `src/components/settlements/SettlementCard.jsx`, `src/compon
 `tests/components/lookSiteLibraryFinds.test.jsx` (new), `tests/components/libraryLedgerPhone.test.jsx` (one word);
 F1: `src/styles/libraryToolbar.css` (new), `LibraryToolbar.jsx` again, `tests/components/lookSiteLibrarySearchMark.test.jsx`
 (new); F2: `src/components/auth/sheetControls.jsx`, `src/components/auth/authUI.jsx`,
-`tests/components/lookSiteRevealGround.test.jsx` (new).
+`tests/components/lookSiteRevealGround.test.jsx` (new); F3: `src/components/AccountPage.jsx`,
+`tests/ui/lookSiteSignOut.test.jsx` (new).
 
 ## FOR THE READER (LOOK SITE 3)
 

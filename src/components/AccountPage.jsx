@@ -557,9 +557,11 @@ export default function AccountPage({ onNavigateAdmin, routeSection, routeMessag
 
       {/* Normal single-device sign-out. THEIRS relies on a header chip sign-out
           row; OURS chip has none, so the page keeps a reachable Sign Out.
-          "Sign out everywhere" (global) lives in the Security panel. */}
+          "Sign out everywhere" (global) lives in the Security panel. Signing out deletes nothing, so it is the
+          quiet instrument as wide as its words, in the plain ink on its own paper (it stands over the page's painting,
+          where the ground-less form may not), and the red stays for deleting (LOOK SITE 3, the seating's find THREE). */}
       <div style={{ marginTop: space['space-7'] }}>
-        <Button variant="danger" size="lg" fullWidth onClick={authSignOut}>
+        <Button variant="secondary" size="lg" onClick={authSignOut}>
           Sign out
         </Button>
       </div>
