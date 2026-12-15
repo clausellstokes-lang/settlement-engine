@@ -7,14 +7,25 @@ at seating). It binds `START-FIRST-SCREEN-2.txt` by pointer (its words on pictur
 point 3, T-31 point 5, T-32 points 3, 4, 7 and 8 and T-33 point 3. FIRST SCREEN 1 and 2 are CLOSED; FIRST SCREEN 2's STATE
 stands below, whole, as this seat's record goes on.
 
-## FIRST SCREEN 3: WHERE THE LANE STANDS (00:54 UTC on 2026-12-15)
-- UNIT 1, THE BASE: DONE (below), pushed at `b9839c9c6`.
-- UNIT 1b, STEP 3'S FIRST PAINT: MEASURED (below). BOTH COMPRESSED FIGURES RISE: A STOP, sent to the chair by message at 00:55 UTC;
-  nothing is changed for it. The raw rise (+162) is under the signed 400.
-- UNIT 2, THE MEETING WITH THE GROUND: waits for the chair's sha by message; until then step 2's cases written red first.
-- UNIT 3, STEP 2, THE LOOK; UNIT 4, ITS PICTURES; UNIT 5, THE CLOSE: not begun.
-- RESUME PLAN, until this seat writes its own: the units of `START-FIRST-SCREEN-3.txt` in its order, from the first not marked
-  DONE above; the details of each in FIRST SCREEN 2's RESUME PLAN at this file's foot (its points 3 (a) and 4).
+## FIRST SCREEN 3: WHERE THE LANE STANDS (01:07 UTC on 2026-12-15)
+- UNIT 1, THE BASE: DONE, pushed at `b9839c9c6`.
+- UNIT 1b, STEP 3'S FIRST PAINT: MEASURED, pushed at `e8ba12863`. BOTH COMPRESSED FIGURES RISE (gzip +23, Brotli +40): A STOP,
+  sent at 00:57 UTC; nothing changed for it; the chair's ruling awaited.
+- UNIT 2, THE MEETING WITH THE GROUND: MADE (below), the ground at `429b14982d5f`, the sha the chair named by message at 00:41 UTC.
+- THE OWNER STRUCK STEP 1'S FORM (the chair's message of 00:57 UTC, its next entry to carry it): "this is wrong: rather the dossier
+  should have its full with and then a box is attached to it from the side sticking out". UNIT 3 IS NOW THAT FORM: the sheet whole
+  and full at every state; the bookmarks a box outside the sheet in the page's margin, its near side on the sheet's side edge,
+  one paper, no line; its top, far side and foot dissolving by the ground's own generated form; pinned under the dark bar's foot,
+  never under the bar ("Hide" and every entry the topmost element at their centres, by a hit test at three depths); the sheet
+  centred where the margin holds the box and its band, else standing aside by what is missing, else narrowing whole, never below
+  the frame's floor, its place and width the window's alone; hidden, the ribbon alone sticking out; the foot's fade as ruled;
+  mirrored at the right; below the width where the box cannot stand beside the sheet at the floor, the frame's phone form. FIRST
+  OWED: one picture at 1440 and one at 1920 of the Overview with the box open, pushed the moment the form stands, its sha in one
+  line. The chair's find of a thrown-back scroll past about 400 px (the index's tab strip) is not this lane's: a picture or
+  measure taken scrolled says how the scroll was held.
+- UNIT 4, ITS PICTURES; UNIT 5, THE CLOSE: not begun.
+- RESUME PLAN: the units of `START-FIRST-SCREEN-3.txt` in its order from the first not DONE, unit 3 as the chair's message of
+  00:57 UTC words it (above) in place of its rulings (a), (b) and (e); the chair's file's newest entries first.
 
 ## FIRST SCREEN 3: UNIT 1, THE BASE (00:38 to 00:47 UTC), at the lane's tip `559a5727be70cb83640573549b4ed5fd57381d6d`
 The tip read by name (`git fetch` of the lane, `git rev-parse`) equals the seating message's, and the checkout's HEAD equals it.
@@ -46,6 +57,25 @@ THE RULING THAT HOLDS IT: T-26 point 3 signs the rise the key and its setter bri
 this seat's start file (unit 1b), keeps A RISE OF A COMPRESSED FIGURE A STOP. Both compressed figures rise: STOP, by message.
 THE PINS: the three closure budgets of `vendorPdfLazy.test.js` (raw 1,175,492; gzip 373,999; Brotli 313,994) stand below the
 join's own tip already (the join holds them for the one signing, as FIRST PAINT 2's STATE lists); not re-pinned, not taken.
+
+## FIRST SCREEN 3: UNIT 2, THE MEETING WITH THE GROUND (00:58 to 01:07 UTC)
+`lane/dossier-ground-2026-12-14` at `429b14982d5f059829e5f148eb1a0fa9ca7a9245` merged into this lane (the sha the chair named, no
+other). ONE CONFLICT, the card's own line of `src/components/OutputContainer.jsx` (line 844 after the merge), resolved as both:
+the card carries both classes (`dossier-ground lk-dossier-card`); the ground's paper, its one-pixel transparent border by its
+longhands and its comment kept whole; THE GROUND'S INLINE `overflow: 'hidden'` LEFT OUT, since the card's clip is the class's
+(`overflow: hidden; overflow: clip;`, T-24 point 2 (c), step 1's signed cure): an inline `hidden` would outweigh it and make the
+card a scroll container, under which the pins no longer dock. `src/components/organic/dossierRail.css`: STEP 1'S LAYERED PAPER
+DROPPED, as the chair's message of 00:57 UTC (point 8) orders: the card's paper and edge rule, its four layers round the head and
+the column, their mirror, and the content box's `!important`; the clip stays. Every other file of the ground came in without a
+conflict. THE PLAIN MEETING LEAVES THE MARGIN PAINTED (the ground's `fill` under the whole card), as the chair foresaw: step 1's
+margin is the form the owner struck, and it leaves in unit 3.
+| What, after the meeting | Result |
+|---|---|
+| the ground's named tests: `washOutlines`, `createFormFrame`, `viewGrounds`, `viewPages`; `e2e/dossier-ground.spec.js` | green; the spec 8 of 8 (the shared and players' faces through a second scratch server on 5174) |
+| this lane's seven files | 3 RED, all three of step 1's struck paint: `dossierBookmarks` "(b) NOTHING ELSE PAINTS PAPER IN THE MARGIN..." and "the card's line: the class, its paper handed as a property..."; `dossierBookmarksSide` "the sheet: ... the card's paint mirrored..." |
+| `e2e/dossier-bookmarks.spec.js`, `frame-floating-panel.spec.js` | 4 of 5; RED: the maker's case, "the margin under the panel is painted" at 1366 and 1920 (the struck form) |
+| the security folder's eight files that mount the card (`cardFocusReadsThePage`, `sessionNoticesReadThePage`, `capturedHiddenPowerIds.pglite`, `openingTabReadsThePage`, `veilMarksOnPlayersPage`, `openingPanelsReadThePage`, `campaignPartsReadThePage`, `dailyLifeReadsThePage`) | before the merge 60 of 60; after 60 of 60 |
+The four reds leave or are re-aimed in unit 3, in a commit of their own, listed for the chair's signing.
 
 # FIRST SCREEN 2's RECORD (closed at its line; kept whole)
 

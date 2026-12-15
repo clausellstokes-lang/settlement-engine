@@ -70,6 +70,9 @@ import {
   ServicesTab, SubstrateTab, TraditionsTab, VersionsTab, ViabilityTab, WarTab, InstitutionsTab, CrisisTab,
 } from './dossier/dossierLazyTabs.js';
 import { CRISIS_TONE } from './new/tabs/tabPalette.js';
+// A settlement's page stands on the wash (VIEW_GROUNDS): its sheet and the dossier's own outline load with the dossier.
+import '../styles/siteWash.css';
+import '../styles/wash/wash-dossier.css';
 
 
 // P102 / D-1 — Thematic group tabs façade (spec §8: Summary / Systems / World /
@@ -838,7 +841,7 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
           trigger in the action band below, not as a top-of-page rail — so the
           dossier card itself is the default landing surface and the simulation
           detail is one tap away rather than always-on chrome above the fold. */}
-      <div className="lk-dossier-card" style={{ '--lk-dossier-paper': swatch['#FFFBF5'] }} /* its clip, its edge, and its paper kept out of the bookmarks' margin: organic/dossierRail.css (FIRST SCREEN 2) */>
+      <div className="dossier-ground lk-dossier-card" style={{ background: swatch['#FFFBF5'], borderStyle: 'solid', borderWidth: 1, borderColor: 'transparent' }}>{/* no line: the edge keeps its pixel unpainted, so the box and the measure hold (longhands: the shorthand would reset the border image); on a settlement's page the paper dissolves past it into the picture (styles/siteWash.css, section 6); its clip, with its fallback, is the class's (organic/dossierRail.css) */}
         {/* THE FRAME'S SWITCH (LOOK FRAME 8, 2026-12-14): the dossier's bar (organic/DossierBar.jsx) stands where the identity
             header and the lifecycle band stood, handed what they were; the hideHeader host (the wizard's draft) mounts none. */}
         {hideHeader ? null : (
