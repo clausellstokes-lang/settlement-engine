@@ -19,7 +19,23 @@ count); DEFENSE REBUILT (section SURFACE 2 below), pushed with the case of the o
 of its own (`7cea25817`). ITS PICTURES (unit 3): four of the new form alone (`pictures/defense-*.png`), each looked at;
 one fault seen at 390 and cured in the lane's sheet before the push (the forces' tally broke between a count and its word;
 the tally is now one run, `white-space: nowrap`); the table WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT in
-`pictures/OLD-NEW.md`. The close (unit 4) follows.
+`pictures/OLD-NEW.md` (`87fa0415d`). THE CLOSE (unit 4): `tests/lint` and `tests/design` run whole on the tip (286
+files): 31 files red, 67 cases, and the same 31 files run on the base's worktree: EVERY RED THE BASE'S, BY ITS FULL
+MESSAGE, but two: the chart census's ARM 1 (this lane's alone, T-32 point 10 (c), green against the Overview lane's
+detector) and `dossierDeviceCeilings`, whose list grows by Defense's four unbanked FALLS (no Defense cell rises). CLOSED
+by LOOK SYSTEMS 3 at 01:49 UTC on 2026-12-15, by the push that carries this line. Close line: `LOOK SYSTEMS 3 BUILT
+<this push's sha>` (Defense built, its pictures and table pushed). WHAT IS LEFT ON THIS LANE: nothing of its three
+surfaces; the chair's readings and signings below.
+
+THE CHAIR'S T-34 AND T-35, read at the close (they name this seat). T-35 point 5 (a): Defense READ AND SIGNED, the case
+of the old layout SIGNED OUT. T-34 point 3 (d), BUILT BEFORE THE CLOSE: THE OUTLOOK'S MARK BEFORE ITS VERDICT'S WORD,
+MEASURED: a tick (viable) or a cross (not viable), the shared leaf's `glyph` (`viabilityVerdict.js`), drawn inside the
+kit's rating; the kit has no mark of its own for a verdict (its rating is a word and a measure), so by the owner's word
+(no icon that is not a logo) it LEAVES THE TAB; the leaf keeps its glyph for the print. Red first in the mount guard (the
+verdict's rating prints its word alone, viable and not), the cure, the plant (the glyph put back: 1 red, out, sha256
+equal); the Outlook's 31 test files by name 994 of 997, the three reds the base's own (`dossierDeviceCeilings`,
+`styleShorthandLonghand`, `dossierWordsHold`). NOT BUILT, AT THIS SEAT'S LINE: T-34 point 3 (e) (each section head's
+address by the frame's own door), RESUME PLAN point 0.
 
 LOOK SYSTEMS 2 (the successor, seated 2026-12-14 at the tip `f1022e9b3113`, start file
 `prompts/START-LOOK-SYSTEMS-2.txt`): THE BASE re-run at that tip (the three gates green; the Outlook's and Magic's 50
@@ -233,6 +249,7 @@ line can close it; this seat, past half of its line at the pictures' push, could
 | The Outlook, each section head | ▲ or ▼ printed after the words | no arrow printed; the fold draws its mark |
 | The Outlook, the critical count | "2 critical" in a box at the verdict's right, read after the desk paragraph | "2 critical" beside the verdict word, as its clerk's word |
 | The Outlook, colour | the verdict's box green, amber or red by the verdict; each issue tinted by severity | the paper's inks alone |
+| The Outlook, the verdict's word | "✓ Viable", "✗ Not viable" | "Viable", "Not viable" (the drawn mark left; T-34 point 3 (d)) |
 | Magic, the six facets | "Availability Limited" (label and word) | "Availability: Limited" (the look's colon after each label) |
 | Defense, its heads | Threat Assessment (in capitals by the sheet); Criminal Architecture & Public Order; Armed Forces & Fortifications; Supporting Capabilities | Threat assessment; Criminal architecture & public order; Armed forces & fortifications; Supporting capabilities (the kit's sentence case, as the Outlook's) |
 | Defense, the arrows | ▲ or ▼ printed after each threat row and each section head | none printed; the fold draws its mark |
@@ -275,6 +292,7 @@ No other visible line is changed, added or cut. Pictures: `pictures/`, read with
 | `tests/ui/mountFirstPaint.test.jsx` | the fold reader reads the kit's section fold too, and what a shut one shows |
 | `tests/lint/chartProportionCensus.walker.test.js` | Defense's two rows re-keyed to the register row's form (T-32 point 10 (c)); ARM 1 red on this lane alone until the Overview's detector meets it |
 | `tests/lint/rawColorLiteral.test.js` | BUDGET 1148 to 1129, a shrink, banked with its dated note |
+| `src/components/new/tabs/ViabilityTab.jsx` | LOOK SYSTEMS 3: the verdict's drawn mark left (T-34 point 3 (d)) |
 
 SHARED PARTS LEFT AS THEY ARE: `NarrativeNote.jsx` (mounted as before; the host hands the Outlook none),
 `ProseBlock.jsx` and `ProseParagraph.jsx :: MentionText` (drawn in the kit's type in `systemsLook.jsx` instead).
@@ -320,6 +338,7 @@ printed. The seven security files that mount it: green as at the base, not re-ai
 | `tests/lint/chainPrintSites.walker.test.js`, `economyReadModelCoverage.walker.test.js`, `deityTemperConsumerCensus.walker.test.js` | a row on `MagicTab.jsx` | the same row on `magicView.js` | the read moved unchanged into the view file this unit adds |
 | THE ORDER (16 (b)) | Defense, then Magic | Magic, then Defense | Magic closes whole inside the line; Defense is named in the RESUME PLAN |
 | THE CHOICE (16 (b)) | | the heads in the kit's sentence case, not the old capitals | the cheaper and the rebuilt tabs' own form |
+| `tests/ui/lookSystemsMount.test.jsx` | no case of the Outlook's verdict mark | one case: the verdict prints its word alone | T-34 point 3 (d), red first |
 | LOOK SYSTEMS 3: THE DERIVATIONS (16 (b)) | moved into a view file (LOOK-ALL-COMMON B) | kept unchanged in place in `DefenseTab.jsx` | the security folder's two rows key on that file and some fifteen walkers and registers on its reads: the reading that moves no read and no row |
 | LOOK SYSTEMS 3: THE HEADS (16 (b)) | Title Case | the kit's sentence case | the Outlook's and the rebuilt tabs' form; no security line keys on the case once the folds hold their bodies |
 | `tests/ui/defenseTabFlow.test.js` | a section opened by its `button` and "▼"; a summary-less `button` for the forces; heads "Criminal Architecture & Public Order", "Armed Forces & Fortifications" | the kit's section fold opened by its head (case aside); the forces' head found as its `summary`; the heads in sentence case | form |
@@ -363,6 +382,7 @@ printed. The seven security files that mount it: green as at the base, not re-ai
 ## NOT BUILT, BY NAME
 
 - Defense (surface 2): BUILT by LOOK SYSTEMS 3 (`7cea25817`); its four pictures and its table in `pictures/` (unit 3).
+- T-34 point 3 (e): the three tabs' section heads given their addresses by the frame's own door (RESUME PLAN point 0).
 - MAGIC'S PICTURES: TAKEN by LOOK SYSTEMS 2 (`pictures/magic-*.png`, the new look alone). What follows is LOOK
   SYSTEMS 1's account. NOT TAKEN by it. At 23:17 UTC my own permission check refused the command that restarts the two scratch
   picture servers (the base's worktree and this tree, each `npx vite --config <scratch harness>` in the background) and
@@ -371,6 +391,18 @@ printed. The seven security files that mount it: green as at the base, not re-ai
 - A colour for the verdict's tone (the kit has none; the word and mark carry it).
 
 ## RESUME PLAN (for a successor on another account, alone)
+
+0. THE LANE'S THREE SURFACES ARE BUILT AND PUSHED: the Outlook (`43093632dc16`), Magic (`63a5b851216d`, its hairline
+   `7c0c388ac`), Defense (`7cea25817`, its pictures `87fa0415d`). A successor here has no surface left; it takes the
+   chair's rulings on what is listed FOR THE ONE SIGNING and SIGNED BY THE SEAT, and, if the chair asks, carries the
+   chart census's two Defense rows to green when the Overview lane's detector is joined (they already are green there).
+   OWED, NOT BUILT (T-34 point 3 (e), a commit of its own, it holds no naming back): EACH SECTION HEAD OF THE THREE TABS
+   GIVEN ITS ADDRESS BY THE FRAME'S OWN DOOR, so the bookmarks list them. The heads carry `id`s already (the Outlook's
+   `viability-*`, Magic's `magic-*`, Defense's `defense-*`), yet on the chair's preview Magic made no list: so the door is
+   not the `id` alone. FIRST find the door the Overview, Services and Economics use (read how the frame's list gathers a
+   tab's sections: the list's files are FIRST SCREEN's, read them, change none), then give each head of the three tabs
+   its address through it, red first by the frame's own reading of a mounted tab, the three tabs' tests by name after.
+   Points 1 to 6 below are kept as the record of how the work was done and how to retake a picture.
 
 1. `git fetch origin lane/look-systems-2026-12-14` and check out its tip (LOOK SYSTEMS 2's close, docs alone upon
    `e3c8af6df0b4`); deepen a shallow checkout (`git fetch --deepen=200 origin lane/look-systems-2026-12-14`); `npm ci`;

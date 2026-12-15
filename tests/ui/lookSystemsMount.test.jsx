@@ -136,6 +136,15 @@ describe('the Systems group\'s tabs draw in the kit\'s devices on every face', (
     expect(heads).toEqual(['defense-threat', 'defense-crime', 'defense-forces', 'defense-supporting']);
   });
 
+  test('the Outlook\'s verdict prints its word and no drawn mark before it (the owner: no icon that is not a logo; T-34 point 3 (d))', () => {
+    for (const [viable, word] of [[true, 'Viable'], [false, 'Not viable']]) {
+      const { container } = render(<ViabilityTab settlement={{ ...clone(HAND_BUILT), economicViability: { ...clone(HAND_BUILT).economicViability, viable } }} narrativeNote={null} />);
+      const shown = container.querySelector('.lk-outlook-verdict__word .lk-rating__word');
+      expect(shown?.textContent).toBe(word);
+      cleanup();
+    }
+  });
+
   test('the Outlook\'s sections are heads the list reads: the hand-built town prints four, each with its address', () => {
     const { container } = asStaff(true, () => render(<ViabilityTab settlement={clone(HAND_BUILT)} narrativeNote={null} />));
     const heads = [...container.querySelectorAll('h2.lk-sechead__text[id]')].map((h) => h.id);
