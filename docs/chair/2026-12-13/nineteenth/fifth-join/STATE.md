@@ -65,6 +65,28 @@ chunk's ceiling, 950,002 against 909,928 at both; the guidance notes' sentinel).
 
 THE EDGE GUARD by name (`tests/architecture/engineCoreLazyEdge.test.js`): green at both trees, NO EDGE ADDED.
 
+A CORRECTION OF THIS SEAT'S OWN READ OF BATCH THREE (found at 16:55 UTC, while measuring merge 67): the read above
+compared red TITLES alone. `deepCraftKillList` boxShadow (frozen ceiling 59) was red at both trees with a MOVED
+message: 60 at the base, 61 at the tip. TRACED by the file run at each merge's tree and each lane's own tip: 60 at
+merges 64 and 65 and on Economics' and Power's tips; 61 ON GROUP B's OWN TIP `2cf2c80685fe`. The merged tree's figure
+stands above neither side's (T-42 point 5 (a)): GROUP B's OWN, carried in by merge 66, named to the chair; the ceiling
+not touched. borderRadius (ceiling 77) fell from 78 to within its ceiling at merge 66.
+
+### BATCH FOUR (named by the chair's message of 16:47 UTC): A STOP AT MERGE 67
+
+Named, each read by name at 16:45 UTC and equal, none in the tree: 67 `lane/fifth-join-c-2026-12-15` at
+`a57c8eb1d366176e3ab6e11520745ea72eba2b66`; 68 `lane/fifth-join-d-2026-12-15` at
+`241a76c762f680b8c8b706d45405cfb1a00518f8`; 69 `lane/look-panels-b-2026-12-15` at
+`ccdcb8912f2a6f8e180fbc853973540d6da1146e`; 70, last, `lane/look-panels-2026-12-14` at
+`e1867bcc986826eedd0922457ad27a490785ae32`. With them three rulings for the meetings (`SettlementDetail.jsx`'s head in
+the frame's form; the shared parts merge 70 changes stand in the panels' form, each number it lowers measured on the
+merged tree, a rise a stop; `TonightSheet.jsx`'s form by its mount).
+MERGE 67 MADE BY GIT WITH NO COLLISION and nothing under the security folder or `supabase`; NOT COMMITTED, ABORTED. On
+its merged tree `deepCraftKillList` reads boxShadow 63 (the join 61, group C's own tip 62; ceiling 59) and
+borderRadius 78 (the join 77, group C 79; ceiling 77). boxShadow STANDS ABOVE BOTH SIDES: A COUNT OF DEBT RISEN AT
+THE MERGE (T-42 point 5 (a); the start file's (e); COMMON point 16 KEPT (4)). STOPPED to the chair by message; no
+ceiling touched; nothing of batch four made or pushed.
+
 ## HELD FOR THE ONE SIGNING (FIFTH JOIN 14), none taken
 
 FIFTH JOIN 13's list and the earlier joiners' lists below stand whole, and FIFTH JOIN B 2's list on its own branch (now
@@ -100,7 +122,9 @@ None.
 2. PUSHED: batches one and two (FIFTH JOIN 13's section below) and BATCH THREE, merges 64 to 66 (Economics at `fa1c7670343a`
    as `680cf8f66a38`; Power at `26628fa4e43d` as `5c230abeca4a`; group B's branch at `2cf2c80685fe` as `8be968598287`), read
    as the table above says. Group B's branch is CLOSED at that tip: nothing more of it comes to the join.
-3. NEXT, BATCH FOUR, ONLY AS THE CHAIR NAMES EACH TIP BY MESSAGE (a tip counts as named only when this seat's reply or
+3. BATCH FOUR IS NAMED (above) AND STOPPED AT MERGE 67 for the chair's word on boxShadow's rise. On that word: merges 67
+   to 70 in that order at the named shas, with the chair's three rulings; then JOIN WAIT 1's tip when named, which opens
+   batch five. THE REST OF THIS ITEM AS FIRST WRITTEN: BATCH FOUR, ONLY AS THE CHAIR NAMES EACH TIP BY MESSAGE (a tip counts as named only when this seat's reply or
    this STATE says so): FIRST, when the chair names it, `lane/join-wait-2026-12-15` (JOIN WAIT 1: the two cases' own wait);
    group C's branch `lane/fifth-join-c-2026-12-15` and group D's branch `lane/fifth-join-d-2026-12-15`, each in one merge at
    the tip its joiner will have pushed; then the edit face's lane `lane/look-panels-b-2026-12-15` at the tip named; LAST the
@@ -110,7 +134,7 @@ None.
    below) governs the panels' lane's first meeting with the draft actions' lane.
 4. At every batch's tip: the security folder whole by name once (234 files at this tip); a case newly red beyond the
    join's own two is traced by running that one case's file at each merge of the batch, then the start file's (c);
-   `tests/lint` and `tests/design` whole by name against the titles red at `8be968598287` (above: the base's 71 in those
+   `tests/lint` and `tests/design` whole by name, THE MESSAGES OF RED TITLES COMPARED AS WELL AS THE TITLES, against the titles red at `8be968598287` (above: the base's 71 in those
    files less two, plus six), red files run by name at the batch's base in a scratch worktree; the first paint by
    `vendorPdfLazy` with `VERIFY_DIST=1` after a fresh build at the tip and at the base. Push at once by `git push origin
    HEAD:refs/heads/lane/fifth-join-2026-12-13`, never forced, no pull request; send the one line; END THE TURN.
