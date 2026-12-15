@@ -1,7 +1,7 @@
 # The Gallery (`/gallery`): old beside new, FOR THE OWNER'S VETO
 
 The old: the Gallery's list as it stands at the join's tip `997fec6966c6`. The new: this lane's tip. The hubs
-(`/gallery/<terrain or size>`, `/gallery/at-war`, `/gallery/most-alive`) are not changed by this lane.
+(`/gallery/<terrain or size>`, `/gallery/at-war`, `/gallery/most-alive`) keep their form; only their links' words move (P2).
 
 ## Words a visitor reads, old beside new
 
@@ -12,6 +12,8 @@ The old: the Gallery's list as it stands at the join's tip `997fec6966c6`. The n
 | the applied filters (new line) | (none: the filter box's "Clear") | "Filters: <the applied values>" and "Clear all" | the roadmap's Add 1 (RULED-1 G6) |
 | a card's facts | the tier, terrain and population with strokes | "Town, River, 141 pop.": commas | RULED-1 G3 |
 | the small capitals over the title | "From the community" | (gone) | the roadmap: it says the title again |
+| the empty gallery's line | "A shared dossier gets its own page that anyone can find." | "No public dossiers yet." | P1, ruled on its proof: the share dialog says the page is public in its own words |
+| a hub's links under "More collections" | "Town Settlements", "River Settlements" and their like | "Town", "River" | P2, ruled; "Settlements at War", "The Most Alive Worlds" and each hub's own title unchanged |
 
 ## What the old page did that the new one does not
 
