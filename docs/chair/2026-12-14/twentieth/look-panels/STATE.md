@@ -1,0 +1,103 @@
+# LOOK PANELS 1: STATE (kept current at every push)
+
+Seat: LOOK PANELS 1, a builder (security class, by guarantee) of the twentieth chair. Branch
+`lane/look-panels-2026-12-14`, made at the fifth join's tip `f6977b10a6c54f15faf19f79d9c02c151ca69727` (the join
+lane's tip read equal at seating). Start file: `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-PANELS-1.txt` on the
+chair's record; method: `prompts/LOOK-ALL-COMMON.txt`. Written 03:04 UTC on 2026-12-15.
+
+## THE BASE (step 1)
+
+`npm ci`; the three gates of the push hook at the base: type ratchet 0, strict domain 0, lint 0. Red at the base and
+not mine: `tests/lint/proseNumerics.test.js`, 3 cases (live tree totals over the reviewed ceilings: total 185 over 181,
+floatInterpolation 126 over 123, percentToken 43 over 42), the same 3 at the base in a worktree outside the checkout.
+
+## THE MEASURE (unit 1, sent to the chair at about 03:00 UTC)
+
+A saved town walked as a premium maker (the e2e mode's mock key), the read face and the Edit face, at 1366. A
+reader's page (public, shared, the players' link) mounts `PublicDossierView`, which mounts none of
+`SettlementDetail.jsx`'s panels; fourteen security cases mount `PublicDossierView` and are run at each shared part
+that reaches a reader's page. No security case names a panel of this lane; two name `ShareToGallery`.
+
+The table, in the order a new maker meets the parts:
+
+| # | part | meets a new maker | device |
+|---|---|---|---|
+| 1 | StateBadge (shared: the page head, Home) | every visit | a state word, inline, the root's inks |
+| 2 | the page head strip and PhaseBadge's chip (`SettlementDetail.jsx`, `PhaseBadge.jsx`) | every visit | a plain line, a hairline |
+| 3 | ExportSheet | the first export | sheet head, entries, verbs |
+| 4 | the share's panel (inline in `SettlementDetail.jsx`; `ShareToGallery.jsx`) | the first share | a section fold |
+| 5 | Dialog and DialogClose (shared; three map files keep the old form by option) | the canonize confirm | square, a hairline |
+| 6 | the Edit face's stack: SystemStateBar, AIInlineCard, ProvenanceBlock, the neighbour's link and network, EditNames, CoherencePanel, PendingIntentions, WhatChangedPanel, NarrativeArchivePanel, the network's effects, the PDF error slip | after Edit | section heads, ratings, field lists, entries |
+| 7 | SuccessorPrompt | after a pillar's death | the dialog of part 5 |
+| 8 | Card, Badge, Pill, Disclosure, EmptyState, BottomSheet, Stat (shared, mostly other pages) | elsewhere | per part |
+| 9 | the edit shell (`EditModeShell.jsx`, `CardEditorDialog.jsx`, `DecreeRegistryPage.jsx`) | behind a closed door | measured at its turn |
+
+Toast (`primitives/Toast.jsx`) has no importer: not built. `SettlementDossierHero.jsx` is changed by three other lanes
+(FIRST SCREEN 4, DOSSIER GROUND 2, DRAFT ACTIONS 1): not touched here.
+
+## PARTS PUSHED
+
+- Part 1, the state's badge: `StateBadge.jsx` draws a state word in the page's own inks (`var(--oc-*)` at the root,
+  which `organicVars.css` sets and the first paint already loads); no fill, no edge, no corner. No sheet added. Guard:
+  `tests/components/lookPanelsStateBadge.test.jsx` (8 cases), red at the base 6 of 8 (the two of words green), green
+  after; one plant (a fill put back) reddened the 6 and is out, the file's sha256 equal
+  (`10fd46d9c5e8118934227ae65b572ec89280eae16ce43f7823116d57e8da7d24`). Named tests green: `tests/ui/a11y.audit`,
+  `tests/ui/mobile.smoke`, `tests/lint/rawColorLiteral` (re-pinned, below), `tests/lint/lucideTotality`,
+  `tests/components/landingNarrateRefusal`, `tests/ui/homeLanding`, `tests/ui/landingRealmMapOverlay`,
+  `tests/ui/landingRealmTwins`, `tests/lint/refusalNoticeCoverage.walker`, `tests/build/landingFixtureForgeRoad`,
+  `tests/ui/settlementdetail.smoke`, `tests/ui/dossierBarLive`. No reader's page mounts it (its importers are
+  `SettlementDetail.jsx` and Home's `LandingArtifacts.jsx`), so no security case mounts it.
+
+## FOR THE OWNER
+
+Each part's words and pictures: `OLD-NEW.md`. No visible word changed, added or cut so far.
+
+## FOR THE JOINER
+
+| file | what |
+|---|---|
+| `src/components/primitives/StateBadge.jsx` | part 1: the kinds' inks and the badge's inline rules |
+| `tests/components/lookPanelsStateBadge.test.jsx` | new: part 1's guard |
+| `tests/lint/rawColorLiteral.test.js` | line 127: BUDGET 1121 to 1107 (every lane of the look edits this line; the joiner measures the joined tree) |
+
+Other lanes' files met: none changed. `tests/lint/proseNumerics.test.js` is red at the base (3 cases), the join's.
+
+## FOR THE READER
+
+What each part reads on a reader's page: part 1 is mounted on no reader's page. It reads only its props (`kind`,
+`size`, `tooltip`, `suffix`) and the copy table, as before.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/lint/rawColorLiteral.test.js` BUDGET | 1121 | 1107 | part 1 took out the 14 hex literals of StateBadge's kinds (12 in four kinds' grounds, edges and inks; 2 inks of the two translucent kinds) |
+| part 1's inks by kind | | | a choice between honest readings: each kind takes the nearest of the page's inks (draft and pre-play the entry's brown, canon the deepest ink, a pending event the rubric, narrated the strong ink, raw the secondary ink); the label stays in sentence case, as the label ladder of 2026-09-18 set it |
+
+## FOR THE ONE SIGNING
+
+Nothing yet: no lazy chunk pin, size or sample moved. First paint: StateBadge's own bytes fell (the old kinds' three
+colours each became one root ink); no sheet was added.
+
+## NOT BUILT, BY NAME
+
+Parts 2 to 9 of the table, in that order. Toast (no importer).
+
+## RESUME PLAN
+
+A successor on another account starts alone from here.
+1. Read COMMON-TWENTIETH, the start file, LOOK-ALL-COMMON and the chair's entries naming LOOK PANELS 1 (T-38, T-39 and
+   after) on `lane/chair-2026-11-08`.
+2. Fetch this branch; `npm ci`. Base figures above stand for this tip (N-96 (d)).
+3. Build the next part of the table not under PARTS PUSHED, in order: red first (a guard in a test file of its own,
+   `tests/components/lookPanels<Part>.test.jsx`, with one plant, the sha256 shown equal), the rebuild in the part's own
+   file (a shared part by inline rules reading the root's `var(--oc-*)` inks, no sheet in the first paint; a panel of
+   the page may take the kit's devices, since `SettlementDetail.jsx` is in its own lazy chunk), then the tests that name
+   it by name (`grep -rlE "<Name>" tests`), and the fourteen security cases that mount `PublicDossierView` whenever
+   the part reaches a reader's page.
+4. Pictures: the harness is scratch and never committed: the e2e dev server (`npm run dev -- --mode e2e --port
+   5310`), a Playwright script that sets `settlement_mock_auth` to a premium mock, makes a town on `/create`, saves it,
+   opens `/settlements/<id>` (and presses "Edit Dossier" for the Edit face), and clips the part at 1366 and 390. Look at
+   each.
+5. Commit by explicit paths; push by `git push origin HEAD:refs/heads/lane/look-panels-2026-12-14`; one line to the
+   chair with the sha.
