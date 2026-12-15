@@ -86,9 +86,9 @@ test.describe('SIGNIN 9 unit 1: Escape closes the sign-in pop-up, focus back on 
     await openPopUp(page);
     await escapeFrom(page, () => dialog(page).locator('input[type=password]').first().focus());
   });
-  test('from a tab ("Create Account"), in the create-account state', async ({ page }) => {
+  test('from a tab ("Create account"), in the create-account state', async ({ page }) => {
     await openPopUp(page);
-    const tab = dialog(page).getByRole('button', { name: 'Create Account', exact: true });
+    const tab = dialog(page).getByRole('button', { name: 'Create account', exact: true, pressed: false });
     await tab.click();
     await expect(dialog(page).locator('input[type=password]')).toHaveCount(2);
     await escapeFrom(page, () => tab.focus());

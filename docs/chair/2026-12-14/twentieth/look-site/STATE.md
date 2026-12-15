@@ -6,7 +6,7 @@ name at 06:40 UTC on 2026-12-15, equal to the seating message). Start file
 `68409e6d...5a99`), by pointer to `START-LOOK-SITE-3.txt` and through it the earlier start files and
 `LOOK-ALL-COMMON.txt`, under `COMMON-TWENTIETH.md`; the seating message adds four things of T-46 (the sort box; the five
 steps' box on "What this is"; the plain pass's columns in the table of unit 4; the ground each page stands on). SECURITY
-CLASS, BY GUARANTEE. Written 06:53 UTC on 2026-12-15.
+CLASS, BY GUARANTEE. Written 06:53 UTC on 2026-12-15; closed at its line at 07:55 UTC.
 
 ## UNITS
 
@@ -16,8 +16,10 @@ CLASS, BY GUARANTEE. Written 06:53 UTC on 2026-12-15.
 | 2 | the Library's sort box on the field's own ground (T-46 point 6 (b)) | PUSHED `f7facb27f3a6` |
 | 3 (a) | the DM Screen's page: its own parts in the look; the shared parts listed | PUSHED `acae1730786d` |
 | 3 (b) | Home's first demonstration: the population as the kit's plain label | PUSHED `3758b1e2c` |
-| 3 (c) | the Account's subscription section: the three tiles on one ground | PUSHED, this commit |
-| 3 | finds (d) the sign-in's two tabs, (e) the route's error box; then the five steps' box on "What this is" (T-46 point 3 (e)) | NOT BEGUN |
+| 3 (c) | the Account's subscription section: the three tiles on one ground | PUSHED `93c0af795` |
+| 3 (d) | the sign-in's two tabs in sentence case (FOR THE OWNER'S VETO) | PUSHED, this commit |
+| 3 (e) | the route's error box as the kit's notice | NOT BUILT (measured; RESUME PLAN point 3) |
+| 3 (f) | the five steps' box on "What this is" (T-46 point 3 (e)) | NOT BEGUN |
 | 4 | the table of the roadmap's rows, with the plain pass's columns and the ground each page stands on, BY MESSAGE, which ends the turn; then what the chair rules | NOT BEGUN |
 | 5 | pictures, at most four a page, new form only, the site's own faces asserted | NOT BEGUN |
 | 6 | the close: `tests/lint` and `tests/design` whole beside the base; first paint old and new; STATE | NOT BEGUN |
@@ -92,6 +94,43 @@ alias of Lora) asserted loaded; at 1,440 and 390, empty and with a born village,
   by name before and after: 14 of 14 both times; no line under it changed. Named runs after: the 28 files that name
   the section or the account's page and the kill list: 404 passed, 1 skipped, none red.
 
+## FIND (d), THE SIGN-IN'S TWO TABS IN SENTENCE CASE (the roadmap's section 6.4 cure 4; FOR THE OWNER'S VETO)
+
+| where | old | new |
+|---|---|---|
+| the sign-in's sheet, its first tab (`auth/AuthPanel.jsx`) | Sign In | Sign in |
+| the sign-in's sheet, its second tab | Create Account | Create account |
+
+- The tabs' spoken names follow (a tab's name is its text); their handler, pressed state, place and order are
+  unchanged; nothing else of the sign-in moves. The header's own "Sign In" is not touched.
+- A FACT FOR THE OWNER'S VETO, told to the chair at the unit 2 push: the form's own actions read "Sign in" and "Create
+  account", so in each mode the pressed tab and the action beside it now share one spoken name; a tab is told apart by
+  its pressed state alone. Tests that found "the first button that reads Sign in" now meet the tab first: one of them
+  (the sheet's sign-in call) would have pressed the tab. Each is re-aimed BY FORM to the same thing: the action is the
+  button with no pressed state, the tab the one with it. No assertion changed.
+- Re-aimed (form, N-96 (a)): `tests/design/signinSheet.test.jsx` (the pressed tab's word; the three `press` lookups of
+  an action skip a tab; two tab presses by `tab()`; the actions' floor check skips a tab);
+  `tests/ui/authMobileReflow.test.jsx` (three names); `tests/ui/authPanel.confirmPassword.test.jsx` (the create action
+  found as the one with no pressed state, two lines); browser specs `e2e/signin-one-container.spec.js` (five tab
+  presses re-worded with `pressed: false`, two test titles re-worded, five dialog lookups of the action given
+  `pressed: false`), `e2e/signin-escape-and-new-password.spec.js` (one tab, one title),
+  `e2e/flow-b-auth-credits-ai.spec.js` (two action lookups given `pressed: false`, two comments).
+- Tests: `tests/components/lookSiteSigninTabs.test.jsx` (new, 1 case): red on the base, green after (words: no plant
+  owed, COMMON 16 (c)). Named runs after: the 33 files that name the sheet or the panel, 297 of 300; the one red file
+  left is `rawButtonBaseline`, the base's own (LOOK SITE 3 lists it). THE BROWSER, by a scratch config pointed at the
+  container's browser, never committed: the two sign-in specs whole, 109 cases, 73 passed and THE SAME 36 RED on the
+  base's three files and on mine, title for title; every re-aimed tab case passes. `flow-b-auth-credits-ai` is red
+  on the base before it reaches the sheet: its opener waits for a sentence ("Sign in to save your work") that stands
+  nowhere under `src` (FOR THE JOINER).
+- THE SECURITY FOLDER: no case under it mounts the sign-in's parts (searched by the panel's, the sheet's and the
+  controls' names); none was run, none changed.
+
+## A FAULT OF THIS SEAT, NAMED
+
+Before find (d) a list of the security folder's cases came back empty and the runner was started with no file named,
+which began the whole suite; it was stopped within seven minutes, nothing was written, the tree was clean. Every later
+named run checks its list is not empty first.
+
 ## SIGNED BY THE SEAT (N-96) (LOOK SITE 4)
 
 | file | old | new | cause |
@@ -99,6 +138,7 @@ alias of Lora) asserted loaded; at 1,440 and 390, empty and with a born village,
 | `tests/design/deepCraftKillList.test.js` | `borderRadius: 47` | `borderRadius: 46` | find (a) strikes the ledger's one corner style; a ceiling that falls |
 | `tests/design/deepCraftKillList.test.js` | `rgbaLiterals: 152`, `tintedCallouts: 156` | `150`, `154` | find (c) strikes the two washes and the gold tint with its import; ceilings that fall |
 | `AccountSubscriptionSection.jsx` | the tiles' tinted edges and footers | unchanged | (choice) the ruling names the grounds; the cheaper reading |
+| the seven test files of find (d) | a tab or an action found by its words alone | the action found as the button with no pressed state, the tab as the one with it | re-aims of form to the ruled words; no assertion changed |
 
 ## FOR THE JOINER (LOOK SITE 4)
 
@@ -106,22 +146,65 @@ Files outside docs: unit 2, `src/components/library/LibraryToolbar.jsx`, `tests/
 (two cases); find (a), `src/components/tableLedger/TableLedgerPanel.jsx`,
 `tests/components/lookSiteDmScreen.test.jsx` (new), `tests/design/deepCraftKillList.test.js` (one ceiling); find (b), `src/components/home/LandingArtifacts.jsx`,
 `tests/ui/lookSiteHomePopulation.test.jsx` (new); find (c), `src/components/account/AccountSubscriptionSection.jsx`,
-`tests/components/lookSiteAccountTiles.test.jsx` (new), the kill list (two ceilings).
+`tests/components/lookSiteAccountTiles.test.jsx` (new), the kill list (two ceilings); find (d), `src/components/auth/AuthPanel.jsx`,
+`tests/components/lookSiteSigninTabs.test.jsx` (new), `tests/design/signinSheet.test.jsx`, `tests/ui/authMobileReflow.test.jsx`,
+`tests/ui/authPanel.confirmPassword.test.jsx`, `e2e/signin-one-container.spec.js`, `e2e/signin-escape-and-new-password.spec.js`,
+`e2e/flow-b-auth-credits-ai.spec.js` (a base red: its opener's sentence is gone from `src`). The base's reds met:
+`phoneChromeFloor.census` (2), `proseNumerics` (3), `rawButtonBaseline` (1), the anchor walker's three rows, and the 36
+browser cases of the two sign-in specs, the same on the base.
 
 ## FOR THE ONE SIGNING (LOOK SITE 4)
 
 Ceilings that fell: the kill list's borderRadius 47 to 46 (find (a)); rgbaLiterals 152 to 150 and tintedCallouts 156
 to 154 (find (c)).
 
+## NOT BUILT, BY NAME (LOOK SITE 4, closed at its line)
+
+Find (e), the route's error box; find (f), the five steps' box on "What this is"; unit 4, the table of the roadmap's
+rows with the plain pass's columns and the ground each page stands on; unit 5, the pictures; unit 6, the close's whole
+runs and the first paint's figures. Listed for the chair, not this lane's: the shared card's head and kicker in
+`system-ui` (find (a)); the shared badge's pill.
+
 ## RESUME PLAN (LOOK SITE 4)
 
 1. Fetch `lane/look-site-2026-12-14` and the chair's record (`lane/chair-2026-11-08`); read COMMON-TWENTIETH, the start
-   file START-LOOK-SITE-4.txt and its pointers, T-44 to the newest entry, and every entry that names LOOK SITE.
-2. `npm ci`; the base's figures are LOOK SITE 3's (below). The e2e server, the mock key and the sheets' openers are in
-   LOOK SITE 3's RESUME PLAN point 2.
-3. Take up the first unit of the table above not PUSHED. Unit 4's table goes to the chair by message and ends the turn;
-   nothing of it is built before the chair rules it.
-4. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair in
+   file START-LOOK-SITE-4.txt and its pointers, T-44 to the newest entry, and every entry that names LOOK SITE. The
+   seating message of LOOK SITE 4 added four things of T-46 (its point 6 (b), the sort box, DONE; its point 3 (e), the
+   five steps' box; its point 2 whole, the plain pass's columns for unit 4's table; its point 3 (c), the ground each
+   page stands on, a column of that table).
+2. `npm ci`; the base's figures are LOOK SITE 3's (its close, below) and this seat's named runs above. The e2e server,
+   the mock key and the sheets' openers are in LOOK SITE 3's RESUME PLAN point 2. A browser case runs through a
+   scratch config of your own, never committed: the repository's config with `launchOptions.executablePath`
+   `/opt/pw-browsers/chromium`, `--no-sandbox`, one worker, traces off. A measure script that reads each drawn
+   element's corner, shadow, ground, its heads' faces and every svg is quick to write; this seat's was in scratch.
+3. FIND (e), MEASURED, NOT BUILT. The box is the route's fallback in `src/App.jsx` (the boundary labelled `App.route`,
+   about line 776): `border` in the danger red, `borderRadius: R.lg`, `background: swatch.dangerBg`. The kit's notice is
+   the clerk's note (`components/generate/ClerkNote.jsx`; `primitives/RefusalNotice.jsx` names it the site's one notice
+   idiom): `borderLeft: '2px solid var(--oc-rubric)'`, no wash, no corner. The cure is that style alone, every word and
+   action kept. APP.JSX IS A FILE OF THE FIRST PAINT: measure the entry's closure on base and tip as LOOK SITE 3's close
+   did; a fall is listed, a rise is a stop. `R` stays imported (other uses). No test mounts the box: a source scan of the
+   block between `label="App.route"` and `<Suspense` (regex `/role="alert"\s*style=\{\{(.*?)\}\}\s*>/s`) asserting no
+   `borderRadius`, no `background`, no `border:`, the left rule, and every word and handler, was written here red on the
+   base and not committed.
+4. FIND (f): on "What this is" (the About family) the drawing of the five steps stands in a filled box with a straight
+   border: it loses its fill and its border; no word moves. Red first, one plant.
+5. UNIT 4: THE TABLE, A PAGE AT A TIME, EACH PAGE'S TABLE BY MESSAGE (T-46 point 2 (d)): for the Library, the sign-in's
+   family, the Account, the DM Screen's page, the About family, the legal pages, the shell's header and footer: the
+   roadmap's rows (4.C, 4.H, 4.I, 4.J, and the five rows the start file names) built or not; every sentence, label and
+   line of the app's own the page prints, at 1,440 and 390, in every state, its kind (N-90's five or none) and its
+   verdict (STAYS, SHORTER with its wording, ONCE, GOES); and what the page stands on today (the dissolving paper, or a
+   panel with a hard edge on the picture, and what draws it). THE MESSAGE ENDS THE TURN; nothing of it is built before
+   the chair rules it; on the sign-in's family and the Account no message a visitor is shown changes unless the chair
+   rules that very line, and nothing of what a visitor could learn of an account goes into a file. NEWER, READ AT THIS
+   CLOSE (record `70ead8087070`): T-47 point 2 (b) REPLACES T-46 point 2 (d)'s last step: the plain pass's table is
+   built at once by the rule in the same unit and goes to the chair WITH the push, asking nothing and not ending the
+   turn; the chair reads after. T-48 adds the study's writing rules by page, binding every plain pass (read it whole
+   first), among them one way of capitals for a kind of element across the site. The roadmap's rows of this table are
+   still built only as the chair rules them, and a control shown or hidden by what an account holds is a gate: the
+   chair's. T-47 point 5 (d) took find (d)'s shared name as NO STOP, listed for the owner.
+6. Then pictures (at most four a page, the new form only, the faces asserted by name), then the close: `tests/lint`
+   and `tests/design` whole once beside the base; the first paint old and new; STATE.
+7. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair in
    one line.
 
 # LOOK SITE 3: STATE
