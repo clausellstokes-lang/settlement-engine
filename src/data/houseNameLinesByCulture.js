@@ -956,6 +956,17 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bAnd the newly dead wait in the charnel house\./g, 'And the newly dead are laid wherever the old grounds can find room.'),
     twin(/\bThe charnel house holds what the old plots gave up, and with the roads cut it now holds the newly dead as well\./g, 'The old plots are full, and with the roads cut the newly dead are laid wherever room can be found among them.'),
     twin(/\bthe charnel house holds what the old plots gave up, and with the roads cut it now holds the newly dead as well\./g, 'the old plots are full, and with the roads cut the newly dead are laid wherever room can be found among them.'),
+    // Graveyard
+    twin(/\bConsecrated ground beside the house of worship, on its own plot, with a resident priest to close it\./g, 'Mounds on their own ground beside the town, with a keeper of the rites to close them.'), // "Burial mounds", T-20 point 4 (b): the proposal's twins and T-8 point 1 (e); the service "Grave maintenance" keeps its stored name (NAMES ROWS B 7)
+    twin(/\bconsecrated ground beside the house of worship, on its own plot, with a resident priest to close it\./g, 'mounds on their own ground beside the town, with a keeper of the rites to close them.'),
+    twin(/\bwith no wait for a travelling clergyman, and the congregation has begun keeping the names\b/g, 'with no wait for a travelling elder, and the clans have begun keeping the names'),
+    twin(/\bWith no wait for a travelling clergyman, and the congregation has begun keeping the names\b/g, 'With no wait for a travelling elder, and the clans have begun keeping the names'),
+    twin(/\bHallowed ground about the church\./g, 'Hallowed ground about the mounds.'),
+    twin(/\bhallowed ground about the church\./g, 'hallowed ground about the mounds.'),
+    twin(/\bConsecrated earth ringing the church\./g, 'Mounds raised on open ground at the town\'s edge.'),
+    twin(/\bconsecrated earth ringing the church\./g, 'mounds raised on open ground at the town\'s edge.'),
+    twin(/\bGrave markers and carved memorial stones\./g, 'Carved standing stones for the dead.'),
+    twin(/\bgrave markers and carved memorial stones\./g, 'carved standing stones for the dead.'),
     // Parish burial grounds
     twin(/\bEach congregation keeps its own burial ground\b/g, 'Each clan keeps its own burial ground'), // "Field of mounds", T-20 point 4 (a): the proposal's twins and T-8 point 1 (e) (NAMES ROWS B 6)
     twin(/\beach congregation keeps its own burial ground\b/g, 'each clan keeps its own burial ground'),

@@ -406,7 +406,6 @@ export const WAITING = Object.freeze({
     'Pack animal trader': 'T-3 point 3 (f), T-8 point 1 (g): "Porters\' hall" waits on its lines; the signed lines that name the porters are refused by presumptionClasses.walker (an outside word, undeclared), and its service "Pack animal hire" is held by another house; sent to the chair (NAMES ROWS B 5). Its face prints "the pack-animal trader" (N-30 point 5 (b))',
   }),
   steppe: Object.freeze({
-    'Graveyard': 'T-3 point 3 (f), T-8 point 1 (g): "Burial mounds" (the smaller rung) waits on its lines; the twin of its service "Grave maintenance" ("Mound upkeep") is refused by houseNameTwinsOwnHouse, since the Burial ground holds the same service, where it would not read true; sent to the chair (NAMES ROWS B 5)',
   }),
   latin: Object.freeze({
     'Almshouse': ALMS,
@@ -657,6 +656,7 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Brothel (red light district)': /\bred[- ]light\b/i,
     'Red light district': /\bred[- ]light\b/i,
     'Parish burial grounds': /\b(congregation|house of worship|sexton|parish)\b/i, // T-20 point 4 (a), "Field of mounds" (NAMES ROWS B 6)
+    'Graveyard': /\b(graveyard|consecrated|church|house of worship|resident priest|clergyman|congregation)\b/i, // T-20 point 4 (b), "Burial mounds" (NAMES ROWS B 7)
   }),
   latin: Object.freeze({
     'International trade center': /\b(international trade cent\w*|trade cent\w*)\b/i,

@@ -353,3 +353,15 @@ culture prints:
   - "Each congregation buries its own, and the sexton keeps the roll that inheritance disputes are settled from. Guilds buy plots together so their members lie among their trade." to "Each clan buries its own, and the mound-keeper keeps the roll that inheritance disputes are settled from. Guilds buy plots together so their members lie among their trade."
   - "Interment in the congregation's ground, with the rite that congregation keeps." to "Burial in the clan's ground, with the rite that clan keeps."
   - "The sexton records who lies where. Consulted in inheritance disputes as often as in mourning." to "The mound-keeper records who lies where. Consulted in inheritance disputes as often as in mourning."
+
+## THE STEPPE-INSPIRED GRAVEYARD, "Burial mounds" (NAMES ROWS B 7; T-20 point 4 (b))
+
+The form signed by the chair; the lines are the proposal's twins and T-8 point 1 (e), no word of this seat's. THE SERVICE
+"Grave maintenance" KEEPS ITS STORED NAME, as ruled (its proposed twin is withdrawn). A town of the culture prints:
+
+- **Graveyard**: "Graveyard" to "Burial mounds"
+  - "Consecrated ground beside the house of worship, on its own plot, with a resident priest to close it. The rite is held on the day of the death, with no wait for a travelling clergyman, and the congregation has begun keeping the names in the same book as the births. The ground nearest the wall is spoken for generations ahead, and everyone here can say who holds it." to "Mounds on their own ground beside the town, with a keeper of the rites to close them. The rite is held on the day of the death, with no wait for a travelling elder, and the clans have begun keeping the names in the same book as the births. The ground nearest the wall is spoken for generations ahead, and everyone here can say who holds it."
+  - "Hallowed ground about the church." to "Hallowed ground about the mounds."
+  - "Consecrated earth ringing the church." to "Mounds raised on open ground at the town's edge."
+  - "Grave markers and carved memorial stones." to "Carved standing stones for the dead."
+  - "Grave maintenance" stands.

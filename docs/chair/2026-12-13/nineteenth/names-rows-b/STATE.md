@@ -1065,3 +1065,54 @@ security test changed.
    naming both houses (the Great arena's precedent). (c) step 5, T-12 point 2 (b), (c), (d) as B 5's RESUME PLAN point 4
    measured them; for (b), T-20 point 4 (d) opens the one file outside the lane, its change kept to the identity line.
 4. THE CLOSE as the start file's step 6.
+
+# NAMES ROWS B 7: STATE (carried on from NAMES ROWS B 6 above; seated by the twentieth chair, T-39 point 7)
+
+Start file `docs/chair/2026-12-14/twentieth/prompts/START-NAMES-ROWS-B-7.txt` on the record at `0b169ca0c018` (its sha256
+`cba98a61ad498b19...b58bfd5` matched); by pointer START-NAMES-ROWS-B-6 binds it word for word. The pause of T-21 is lifted for
+this lane by the owner's order of T-38; the join is not this lane's.
+
+## STEP 1, THE BASE (04:44 to 04:54 UTC)
+
+The lane read by name at `c58f4c6b1712833164c80720376d19cbee0609a0`, the checkout equal; deepened; `npm ci` exit 0; the three
+push gates exit 0 (167, 1113, 0 errors, 40 warnings). The base figures and the 7 reds are B 6's (COMMON 16 (d)). THE PROOF
+SET is B 3's 37 files by name; its edge guard is `tests/architecture/engineCoreLazyEdge.test.js` (2 base reds of 3).
+
+## UNIT 3, THE STEPPE-INSPIRED GRAVEYARD (T-20 point 4 (b); 04:54 to 05:00 UTC)
+
+BUILT as ruled: the form "Burial mounds" in the door's cell; the lines as the proposal's twins and T-8 point 1 (e) word them
+("Hallowed ground about the mounds."), no word of this seat's; THE SERVICE "Grave maintenance" KEEPS ITS STORED NAME in both
+houses that hold it (the withdrawn twin is not built). The row leaves `WAITING.steppe`; its old words join
+`LINE_OLD_WORDS.steppe`. The twins stand under the plain header `// Graveyard`, the provenance in a trailing comment.
+Red first: the new test data at `c58f4c6b17`'s src data, `houseNameRowsFive.test.js` 2 of 788 red (the name, the lines).
+Plants: a twin out ("Hallowed ground about the mounds.") 1 red; the door's cell out 1 red; each taken out, sha256 equal
+(`40c1959cecaabae8`; `58def91cbde773fb`). THE 37 FILES: the 36 but the edge guard 5 red, each the base's own (the callers'
+scan by `rumorWords.js`; presumedThings ARM 1 and ARM 2; `negativeAssertionAnchor`'s two); the edge guard 2 of 3 red, the
+base's own; the door's guarantee cases of the row, `doorFormsWithheld`, the own-house guard and both presumption walkers
+green. THE FIELD was not run: the change is one cell and one block, keyed to the Steppe-inspired alone.
+
+## FOR THE OWNER (NAMES ROWS B 7, old beside new, his to strike)
+
+The Graveyard of the Steppe-inspired: its name and four lines, old beside new, in `TWINS-BUILT.md` beside this file.
+
+## SIGNED BY THE SEAT (NAMES ROWS B 7, N-96)
+
+- `tests/domain/display/houseNameCells.data.js`, `LINE_OLD_WORDS.steppe` 'Graveyard': the Norse-inspired row's old words with
+  the words the stuck lines carry beside them (church, clergyman, congregation).
+
+## FOR THE ONE WHO MERGES (NAMES ROWS B 7)
+
+Every file outside docs since `c58f4c6b17`: `src/data/houseNamesByCulture.js` (one cell), `src/data/houseNameLinesByCulture.js`
+(one block under the Steppe-inspired), `tests/domain/display/houseNameCells.data.js`. No pin moved; no import changed; no
+security test changed.
+
+## RESUME PLAN (NAMES ROWS B 7, current at every push; a successor on another account starts here alone)
+
+1. From the repository root on `lane/names-rows-b-2026-12-14`: deepen; `npm ci`. Read COMMON-TWENTIETH, START-NAMES-ROWS-B-7,
+   START-NAMES-ROWS-B-6 and START-NAMES-ROWS-B-5 on the record (`lane/chair-2026-11-08`), T-20 point 4 whole, T-8 point 1,
+   T-12 point 2, T-38, and every newer T entry naming this seat or lane; this STATE's B 5, B 6 and B 7 sections;
+   `TWINS-BUILT.md`. Base figures: this seat's last push.
+2. DONE: B 6's step 2 (the Parish burial grounds, `c58f4c6b17`); step 3, the Graveyard (this push).
+3. NEXT: step 4, THE PORTERS' HALL of the Mesoamerican-inspired (T-20 point 4 (c)), as B 6's RESUME PLAN point 3 (b) words it;
+   then step 5, T-12 point 2 (b), (c), (d), as B 5's RESUME PLAN point 4 measured them, the three measures in one message.
+4. THE CLOSE as B 6's start file's step 6, the close line `NAMES ROWS B 7 BUILT <sha>` or `NAMES ROWS B 7 STOP <where>`.
