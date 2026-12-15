@@ -133,6 +133,22 @@ chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-
   (3) "the bar keeps 'Back' alone among its controls" (Back's quiet look). A test retired is a KEPT STOP (COMMON point 16, (6)). Asked:
   retire both (old beside new), or re-aim (3) to "the bar draws no control".
 
+## "SHARE", MEASURED AND STOPPED (22:06 to 22:09 UTC; nothing of it pushed): a measure that refutes the plan (COMMON 16, (8))
+- THE CHAIR'S WORD OF 21:52 UTC (read 22:06): (0) and (i) with its mend accepted; the choice (the underline on the keyboard's focus)
+  KEPT; a section link's own focus sign is the links' sign builder's, not this lane's; the allowance stops builders about 23:30 UTC.
+- BUILT AND TRIED: `DraftActions.jsx` a line "Share" after the save's line on the plan's condition, this part's own copy (signed in,
+  `activeSaveId` set, its row in `savedSettlements` found and `isSaveActive`), hint "List it in the Gallery, or make a link for your
+  players." (the saved page's own, `editModeVerbs.jsx`), its press `navigate('settlements', { params: { id }, search: '?share=open'
+  })`; `SettlementDetail.jsx` line 189 in place (751 lines kept): `shareOpen` starts open where the address carries `share=open`
+  (the page took no query before: proved by reading it). The case `e2e/draft-share-line.spec.js` (a free maker: no "Share" before
+  the save; after it "Share" right after "Saved to Library", its "?" words; pressed, the saved page with its share panel open; the
+  page by its own address with no panel).
+- RED WITH THE BUILD IN PLACE: after the save the lines are "Saved to Library | Unlock exports | How it was made | Forge again |
+  Start over": no "Share". THE CAUSE, read in the code: the box's save (`generate/SaveToLibraryButton.jsx`) sets `activeSaveId` and
+  nothing else of the store; `savedSettlements` is not given the new row, so the plan's condition (the active save's row found in
+  the list, as `PostGenCoach.jsx` 243 to 253 reads it) is false on a just-saved draft. Left out of every push; asked of the chair:
+  read the condition as `signed in && activeSaveId` alone (the row not yet listed counts as active), or another.
+
 ## RESUME PLAN (DRAFT ACTIONS 8's; it supersedes DRAFT ACTIONS 7's below; a successor on another account starts here alone)
 1. Read `COMMON-TWENTIETH.md`, `docs/chair/2026-12-15/twenty-first/COMMON-TWENTY-FIRST.md`, this lane's newest seating message in
    `docs/chair/2026-12-15/twenty-first/seats/`, and `CHAIR-HANDOFF-TWENTY-FIRST.md` (every entry newer than X-5 naming DRAFT ACTIONS:
@@ -159,7 +175,8 @@ chair's messages `orders/ORDER-2017-DRAFT-ACTIONS-7.txt` and `orders/ORDER-2046-
        the dark, its left within 1 px of `input[aria-label="Search this dossier"]`; WAIT FOR THE INPUT TO BE VISIBLE before the
        measure). Then `tests/design/deepCraftKillList.test.js`: say both figures (borderRadius 79 / 77, boxShadow 62 / 59 before;
        Back's `QUIET_VERB` carries one of each). Then "Share" after the save's line on a just-saved draft, as DRAFT ACTIONS 7's point 3
-       "(i, the rest)" below gives it (its own unit; the param into `SettlementDetail.jsx` is a STOP if it would pass the join's 600).
+       "(i, the rest)" below gives it, AS THE CHAIR ANSWERS THE SHARE'S CONDITION (above: "SHARE", MEASURED AND STOPPED; the build
+       there is written out whole and can be laid again as it stands, with the condition the chair rules).
    (b) (ii)'s frameFloatingPanel as the chair answers (1).
    (c) THE CLOSE: `OLD-NEW.md` brought to what stands (S1's, S3's, (a)'s, (c)'s, (i)'s and (ii-a)'s words are in this record); the
        close line `DRAFT ACTIONS <n> CLOSED <full sha>` with its table.
