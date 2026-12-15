@@ -7,25 +7,61 @@ at seating). It binds `START-FIRST-SCREEN-2.txt` by pointer (its words on pictur
 point 3, T-31 point 5, T-32 points 3, 4, 7 and 8 and T-33 point 3. FIRST SCREEN 1 and 2 are CLOSED; FIRST SCREEN 2's STATE
 stands below, whole, as this seat's record goes on.
 
-## FIRST SCREEN 3: WHERE THE LANE STANDS (01:07 UTC on 2026-12-15)
+## FIRST SCREEN 3: WHERE THE LANE STANDS (01:30 UTC on 2026-12-15): CLOSED AT THE SEAT'S LINE
 - UNIT 1, THE BASE: DONE, pushed at `b9839c9c6`.
-- UNIT 1b, STEP 3'S FIRST PAINT: MEASURED, pushed at `e8ba12863`. BOTH COMPRESSED FIGURES RISE (gzip +23, Brotli +40): A STOP,
-  sent at 00:57 UTC; nothing changed for it; the chair's ruling awaited.
-- UNIT 2, THE MEETING WITH THE GROUND: MADE (below), the ground at `429b14982d5f`, the sha the chair named by message at 00:41 UTC.
-- THE OWNER STRUCK STEP 1'S FORM (the chair's message of 00:57 UTC, its next entry to carry it): "this is wrong: rather the dossier
-  should have its full with and then a box is attached to it from the side sticking out". UNIT 3 IS NOW THAT FORM: the sheet whole
-  and full at every state; the bookmarks a box outside the sheet in the page's margin, its near side on the sheet's side edge,
-  one paper, no line; its top, far side and foot dissolving by the ground's own generated form; pinned under the dark bar's foot,
-  never under the bar ("Hide" and every entry the topmost element at their centres, by a hit test at three depths); the sheet
-  centred where the margin holds the box and its band, else standing aside by what is missing, else narrowing whole, never below
-  the frame's floor, its place and width the window's alone; hidden, the ribbon alone sticking out; the foot's fade as ruled;
-  mirrored at the right; below the width where the box cannot stand beside the sheet at the floor, the frame's phone form. FIRST
-  OWED: one picture at 1440 and one at 1920 of the Overview with the box open, pushed the moment the form stands, its sha in one
-  line. The chair's find of a thrown-back scroll past about 400 px (the index's tab strip) is not this lane's: a picture or
-  measure taken scrolled says how the scroll was held.
-- UNIT 4, ITS PICTURES; UNIT 5, THE CLOSE: not begun.
-- RESUME PLAN: the units of `START-FIRST-SCREEN-3.txt` in its order from the first not DONE, unit 3 as the chair's message of
-  00:57 UTC words it (above) in place of its rulings (a), (b) and (e); the chair's file's newest entries first.
+- UNIT 1b, STEP 3'S FIRST PAINT: MEASURED, pushed at `e8ba12863` (below). BOTH COMPRESSED FIGURES RISE (gzip +23, Brotli +40):
+  A STOP sent at 00:57 UTC; nothing changed for it; the chair's ruling NOT YET RECEIVED at the close.
+- UNIT 2, THE MEETING WITH THE GROUND: DONE, pushed at `04114e316` (below).
+- THE OWNER STRUCK STEP 1'S FORM (the chair's message of 00:57 UTC; its next entry, T-34 or later, is to carry it; not on the
+  record at 01:30 UTC): "this is wrong: rather the dossier should have its full with and then a box is attached to it from the
+  side sticking out". Its nine points replace rulings (a), (b) and (e) of the start file's unit 3 where they differ.
+- UNIT 3, THE BOX FORM: BUILT AND PUSHED (`2a4a4d8f7` the form, red first by its own spec; `b389dbe9e` two proof pictures), sent to
+  the chair in one line. OWED (the RESUME PLAN): the frame's struck cases out or re-aimed (fourteen jsdom cases, one browser case);
+  the plants; the right side's browser case on the box form; the table of what the old form did that the new does not; the
+  mock's differences; the first paint of the box form; a picture of the right side and one scrolled.
+- UNIT 4, THE PICTURES: two of four made (arrival, 1,440 and 1,920). UNIT 5, THE CLOSE: this file.
+
+## FIRST SCREEN 3: UNIT 3, THE BOX FORM (01:08 to 01:30 UTC)
+THE FORM, as built (`src/components/organic/dossierRail.css`, `src/components/organic/DossierRail.jsx`):
+- THE SHEET WHOLE: where the box stands the sheet is one grid track; the page's column takes the frame's whole width at every
+  state (open, hidden, absent); the margin, its paint and `paintMargin` are gone; the frame says `lk-dr-frame--box` where the box
+  stands (the old `lk-dr-frame--margin` leaves).
+- THE BOX: a pin of no width, a grid item in the column's own cell at the sheet's side edge, sticky at `--lk-bm-top` (the dark
+  bar's own top plus its height where the bar `.lk-db` is sticky or fixed, read from the bar's box by a ResizeObserver and on the
+  window's resize, never on the scroll; else the site's header, which is this tree's case: the bar is static here). The box
+  (`aside.lk-dr`) hangs from the pin absolutely, its near side on the card's edge (`right: 1px`, the card's transparent border
+  pixel), 13rem wide (`--lk-bm-box`), as short as what it holds, its list scrolling within under the window's height. ITS PAPER
+  `--_panel` (#fffbf5), the colour the ground's border image paints at the sheet's edge; its top, far side and foot carry the
+  ground's own `--wash-paper` as the box's border image (slice 0 fill, outsets `--wash-dt`, `--wash-dl` (or `--wash-dr` at the
+  right) and `--wash-db`), the near side no outset.
+- THE CARD: while the box stands at a desk the card's horizontal clip goes (`overflow-x: visible; overflow-y: clip`) and the
+  tab's column clips horizontally in its place (`hidden`, then `clip`); elsewhere the class's clip stands.
+- THE SHEET'S PLACE AND WIDTH, the window's alone, on every face that draws the card, at 80rem and wider: width `min(its
+  container, 100vw - 15.5rem - 3rem)`; its left edge at `max(15.5rem, centred)` (mirrored at the right). Narrower than 80rem the
+  frame's row stands (the list's "Jump to" row and "Actions"), as on the phone.
+- HIDDEN: the ribbon alone, 54 by 24, wholly outside the sheet at the box's place, pinned; no paper.
+- AT THE PAGE'S END: the box fades over the root scroll's last 9rem by a CSS scroll timeline (`animation-timeline: scroll(root
+  block)`), no script; at the end `visibility: hidden` (neither seen, pressed nor reached); back on the way up; not while the focus
+  is within it (`:focus-within` takes the animation off); under reduced motion `steps(1, jump-end)` (there, or at the very end not).
+  COST: the opacity runs on the compositor; the visibility turns once at the end. A browser without scroll timelines keeps the box.
+- AT THE RIGHT: mirrored; the corner room's scroll listener of step 3 (signed then) is KEPT for the right side's height alone (it
+  sets `--lk-dr-top`; it drives neither the pin nor the bands). Named for the chair: it could go if the right box's height takes
+  the pinned top alone.
+THE CASE, red first: `e2e/dossier-bookmarks-box.spec.js` (new): at 1,440 by 900 and 1,920 by 800 (1,920 wide, short enough for the
+opening tab to scroll) on the maker's saved page: the column and the bar the frame's width; the box's near side on the card's
+edge; every control of the box the topmost element at its centre at three depths (0, half, and 200 px short of the end); a row
+of pixels from 24 px inside the box through the card's edge pixel is paper (either of the dossier's two papers, #FFFBF5 and the
+sheet's #fbf5e6, within 6); at the end not seen and not pressable; focused, it stands at the end; back on the way up; hidden, the
+sheet unmoved, the ribbon over no part of the sheet, the box unpainted. RED ON THE TIP `04114e316`: eleven faults (the column
+beside a margin, the box inside the card, the seam's pixels the sheet's ground, seen and pressable at the end, the ribbon over
+the sheet); GREEN after. The spec was then corrected in its own measure three times before the cure was green (the depths made
+relative to the page's scroll, a focus left in the box by the case's own clicks, the first pixel past the edge an old tab's own
+bordered panel); IT HAS NOT BEEN RE-RUN RED ON THE TIP SINCE: owed.
+READ AFTER THE FORM, by name: the security folder's eight files that mount the card, 8 of 8 files green (with the frame's files,
+151 tests, 137 green); THE FRAME'S OWN FILES, 14 RED, EVERY ONE A CASE OF THE STRUCK MARGIN FORM (below, for the successor).
+NOT RUN on the form: `e2e/dossier-bookmarks.spec.js` (its maker's case pins the margin; its right side's case pins the margin
+mirrored), `e2e/frame-floating-panel.spec.js`, the ground's spec.
+THE PICTURES: `pictures-3/PICTURES.md`.
 
 ## FIRST SCREEN 3: UNIT 1, THE BASE (00:38 to 00:47 UTC), at the lane's tip `559a5727be70cb83640573549b4ed5fd57381d6d`
 The tip read by name (`git fetch` of the lane, `git rev-parse`) equals the seating message's, and the checkout's HEAD equals it.
@@ -76,6 +112,49 @@ margin is the form the owner struck, and it leaves in unit 3.
 | `e2e/dossier-bookmarks.spec.js`, `frame-floating-panel.spec.js` | 4 of 5; RED: the maker's case, "the margin under the panel is painted" at 1366 and 1920 (the struck form) |
 | the security folder's eight files that mount the card (`cardFocusReadsThePage`, `sessionNoticesReadThePage`, `capturedHiddenPowerIds.pglite`, `openingTabReadsThePage`, `veilMarksOnPlayersPage`, `openingPanelsReadThePage`, `campaignPartsReadThePage`, `dailyLifeReadsThePage`) | before the merge 60 of 60; after 60 of 60 |
 The four reds leave or are re-aimed in unit 3, in a commit of their own, listed for the chair's signing.
+
+## FIRST SCREEN 3: THE STRUCK FORM'S RED CASES (for the successor, then the chair's signing)
+`tests/ui/dossierBookmarks.test.jsx`: (a) "BESIDE THE WORDS: ... the sheet keeps the margin"; (b) "JUST THAT COLUMN IS SHORTENED,
+(c) FROZEN: the pin stands at its track's start..."; (b) "NOTHING ELSE PAINTS PAPER IN THE MARGIN..."; (f) "Hide FOLDS THEM TO THE
+RIBBON: the margin no longer stands and the card is handed nothing..."; "A FRAME THAT IS NOT LAID OUT ... hands nothing";
+"A READER'S PAGE THAT LISTS: ... the margin stands"; "TAKEN AWAY AT THE END: ... the card is handed nothing"; "THE MAKER'S PAGE,
+LAID OUT: ... the card is handed the head's depth and the margin's width"; "the card's line: the class, its paper handed as a
+property...". `tests/ui/dossierBookmarksSide.test.jsx`: "the part: the frame marks the right, and the card is handed the
+margin's width..."; "the sheet: the column at the left, the margin and the pin at the right...". `tests/ui/dossierRailLive.test.jsx`:
+"THE SHUT FORM IN THE SHEET: nothing but the ribbon..."; "THE RAIL ASKS ITS OWN CONTAINER, NEVER THE WINDOW; it holds the pin; no
+box, no colour of its own". `tests/ui/frameFloatingPanel.test.jsx`: "the list's sheet draws no track ...; the rail's sheet draws
+its one track only where ...". `e2e/dossier-bookmarks.spec.js`: the maker's case ("the margin under the panel is painted").
+WHAT EACH WAS FOR, AND WHAT TAKES ITS PLACE: the margin's guarantees leave with the struck form; a function that stands (the
+ribbon's shut form, open at rest, the key written, nothing to show keeps no pin, the floor's row, the reader's list alone, the
+side marked) is re-aimed to the box form's sheet text and class (`lk-dr-frame--box`, the one track, the pin of no width, the
+box outside); NOTE: "THE RAIL ASKS ITS OWN CONTAINER, NEVER THE WINDOW" is now partly untrue by the owner's order (point 4: the box
+stands by the window, 80rem); re-aim it to "its container AND the window" and list it for the chair.
+
+## FIRST SCREEN 3: RESUME PLAN (a successor on another account starts here alone)
+1. Read `COMMON-TWENTIETH.md`, `prompts/START-FIRST-SCREEN-3.txt` (and by its pointer `START-FIRST-SCREEN-2.txt`) on the chair's
+   record (`lane/chair-2026-11-08`), then every entry of `CHAIR-HANDOFF-TWENTIETH.md` newer than T-33 naming FIRST SCREEN: above all
+   the entry carrying the owner's box form (the chair's message of 00:57 UTC, nine points, summarised in UNIT 3 above) and the
+   ruling on unit 1b's STOP.
+2. Fetch this lane by name; `npm ci`. Browser cases through a scratch config outside the repository pointing at
+   `/opt/pw-browsers/chromium`, traces off, one worker, with BOTH dev servers (5173, and 5174 configured as
+   `playwright.config.js` does) for the ground's spec.
+3. THE STRUCK CASES (the list above) out or re-aimed IN ONE COMMIT OF THEIR OWN, listed old beside new here for the chair's signing.
+4. Re-run `e2e/dossier-bookmarks-box.spec.js` RED on `04114e316` (a worktree outside the repository, its own dev server port), then
+   green on the tip. THE PLANTS, each out again with the file's sha256 shown equal: the card's x-clip back (the box clipped: the
+   near-side check reds); the box's paper to `--_ground` (the seam reds); the scroll timeline's rule out (the end reds); the
+   `:focus-within` rule out (the focus check reds); the width rule out (hidden vs open does not move: plant the hidden form's
+   width to shift the sheet instead).
+5. The right side on the box form: a browser case (mirrored; clear of the scroll buttons and the card of next steps at 1,440 and
+   1,920; the sheet aside the other way) and its picture; one picture scrolled (say how the scroll was held: the chair's find of a
+   thrown-back scroll past about 400 px is the index's lane's, not in this tree).
+6. THE BOX'S LEAST WIDTH (the chair's point 4): measure the least width that holds the longest entry on one line and state it; an
+   entry may wrap rather than the box widen. Today it is 13rem by the old margin's figure, not measured.
+7. The first paint of the box form against `e8ba12863` (the parts are in the lazy dossier: expected equal; measure it as unit 1b
+   did); the mock's differences (the start file's (h): `src/components/organic/samples/look/look-rail.css` against
+   `dossierRail.css`: the mock's verbs carry weights and a cost line the live rail does not); `OLD-NEW.md` (what the old form did
+   that the new does not, in words); then the close: this file whole, the close line.
+8. FOR THE JOINER: `OutputContainer.jsx` line 844 (the card's line, both classes, no inline overflow) is the one line this lane
+   changes in that file.
 
 # FIRST SCREEN 2's RECORD (closed at its line; kept whole)
 
