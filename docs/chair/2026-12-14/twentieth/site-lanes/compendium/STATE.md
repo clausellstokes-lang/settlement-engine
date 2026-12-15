@@ -615,7 +615,12 @@ Neighbours (`f68361028`, SITE-PAGE COMPENDIUM 13); Operations (`0a2d443bd`); Liv
 content's (not this lane's) stands in the Institutions page's form. SITE-PAGE COMPENDIUM 12 CLOSED at its line;
 SITE-PAGE COMPENDIUM 13 held the lane from `c93a5b022` and CLOSED at its line at `f8ceb5d55`. SITE-PAGE
 COMPENDIUM 14 holds it from there: UNIT 5 BUILT (`ef589e803`); THE INDEX UNDER A SEARCH BUILT (`119f80b6d`); UNIT 6
-BUILT (the commit carrying this line; its section above). The lane's tip is read from `git ls-remote origin
+BUILT (`9a92043664d1995d0a8d96be6fe973ab44e33206`). SITE-PAGE COMPENDIUM 14 STOPPED AT THE CHAIR'S LINE (the chair's message
+"THE LINE. STOP NOW", after unit 6's push), with this STATE pushed: full shas of its pushes, unit 5
+`ef589e8035300faee8b333eca90dda593b47e211`, the index `119f80b6d7821725e8afed86fcdcfc122f6b1b65`, unit 6
+`9a92043664d1995d0a8d96be6fe973ab44e33206`. NOTHING LIES LOCAL AND UNPUSHED. UNIT 7 IS NOT BEGUN (no picture taken, no
+OLD-NEW.md written). WORDS OF THE CHAIR'S BY MESSAGE ALONE to COMPENDIUM 14: none beyond its seating message (whose order is
+point 3 below) and the stop itself; T-51 is the newest entry of the chair's file. The lane's tip is read from `git ls-remote origin
 lane/site-page-compendium-2026-12-08`.
 THE CHAIR'S FOUR RULINGS, by message at 08:50 UTC after this seat's close (they bind the successor):
 (1) THE PLAIN PASS IS WITHDRAWN: no table of words, no word moved; the look first, then the strict pass (unit E,
@@ -657,11 +662,21 @@ NEXT, in order:
    `phoneChromeFloor.census` (its `/compendium` row moves by the floored sizes you remove: bank it) and
    `rawColorLiteral` (bank every hex you remove), with the section's own tests.
 3. THE ORDER THE CHAIR GAVE COMPENDIUM 14 (its seating message, point 5): UNIT 5 (BUILT), then THE INDEX UNDER A
-   SEARCH (BUILT on eight sections; the A to Z left and said so), then UNIT 6 (BUILT) (the floor of writing: SITE-LANES-COMMON F, a table of the
+   SEARCH (BUILT on eight sections; the A to Z left and said so), then UNIT 6 (BUILT). NEXT FOR A SUCCESSOR: UNIT 7, then
+   the close (the floor of writing: SITE-LANES-COMMON F, a table of the
    sizes under 14 px on the merged page first, the page's own runs raised, a shared part's runs listed and not
    opened), then UNIT 7 (at most four pictures of the new form at 1,440 and 390 in the site's faces; OLD-NEW.md in
    words: what the page did on the join's tip that it does not do now, and every word changed old beside new; THE
-   CLOSE). UNIT E of the strict pass is NOT this lane's until the chair names it, when the page's look stands
+   CLOSE). HOW COMPENDIUM 14 MEANT TO TAKE UNIT 7, a choice for the chair to strike: the pictures are proof alone and
+   are NOT committed (COMMON point 1: no stored picture); each is looked at and described in STATE. Four: Institutions
+   at 1,440 with Market square open (its service "Weekly market" a link); Living World at 1,440 with a system open (its
+   presets links); Institutions at 390 under the search "the" (the index shown, the fact labels at 14 px); the front
+   page at 390 (the group heads at 14 px). Taken by Playwright with the container's Chromium against `npx vite --mode e2e
+   --port 5199`, after `document.fonts.check` holds for Lora and Nunito (the faces `src/index.css` names). OLD-NEW.md
+   beside this STATE: units 4 to 6 in words (each section's cards to the roll; the 84 links; the index kept under a
+   search; two sizes 12 px to 14 px at 390), and every word moved, old beside new: those listed in SIGNED BY THE SEAT
+   above (the spoken labels "<Section> by class" and "A to Z by letter", the one full stop of Living World's goals).
+   UNIT E of the strict pass is NOT this lane's until the chair names it, when the page's look stands
    joined. Each unit pushed alone, one line to the chair with the full sha.
 HOW: gates by `sh scripts/gate-tail.sh`; the e2e spec by a scratch Playwright config outside the repository that spreads
 the repository's config with `launchOptions.executablePath: /opt/pw-browsers/chromium`, one chromium project, the first
