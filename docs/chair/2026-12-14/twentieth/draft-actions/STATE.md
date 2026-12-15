@@ -1,3 +1,82 @@
+# DRAFT ACTIONS 3 (the successor on this lane; its record first, DRAFT ACTIONS 2's and 1's kept below as history)
+
+Seat: DRAFT ACTIONS 3, a builder of the twentieth chair. Seated on 2026-12-15 at `47d8c250e0d262a69f7e7b309a342ec48899243d`
+(read by name, equal). Start file `prompts/START-DRAFT-ACTIONS-3.txt` on the chair's record at
+`3ec2b8f9ae19613113c374e005394f7c2add5b55` (sha256 `aea03b08e6ffe1c1d56a631f97cc2ad92fd077dc719caa087173e8848b2bbd7a`, matched), by
+pointer to `START-DRAFT-ACTIONS-2.txt` and `START-DRAFT-ACTIONS-1.txt`. Binds: COMMON-TWENTIETH; the seating message (T-46 point 2
+and T-47 point 2: THE PLAIN PASS for the box's actions, the dark bar's controls and the card of next steps, a unit after unit 4 and
+before the pictures; T-46 point 3 (f): the dark bar's ground, edge, line and shadow are DOSSIER GROUND 4's).
+
+## WHERE THE LANE STANDS (DRAFT ACTIONS 3)
+- UNIT 1, THE BASE (07:13 to 07:16 UTC): DONE, sent. `npm ci` 0; typecheck:ratchet 0 (167 of 167), typecheck:domain:strict 0 (1113
+  of 1113), lint 0. The base's figures and reds are DRAFT ACTIONS 2's below (COMMON point 16 (d)).
+- UNIT 2, THE MERGE OF THE BOOKMARKS' LANE: DONE (below), the merge `f6fa70444` and its meeting cures `292ac7cdb`.
+- NEXT: unit 3 (the card of next steps at the left foot when the bookmarks stand at the right), then the RESUME PLAN's order.
+
+## UNIT 2, THE MERGE (07:16 to 07:45 UTC)
+- `lane/first-screen-2026-12-14` at its closing tip `011abfc9c10241dec92700b147833ea16640c641`, read by name; git's own merge, a
+  merge commit (`f6fa70444`, parents `47d8c250e` and `011abfc9c`). ONE CONFLICT, `src/components/organic/DossierRail.jsx`, resolved
+  as T-39 point 6 (b) and T-44 point 2 (e) sign it: the draft's lead's three lines (the ref to the row's menu, the opening of the box,
+  the opening of the menu) kept beside the bands' comment on a press; the slide's state left with the bands, no reader of it. Every
+  file the bookmarks' lane alone changed stands equal to its tip. The generator's check OK at nine outlines.
+- READ ON THE MERGED TREE: twelve unit files (draftActionsInTheBox, draftRowLeaves, dossierRailLive, dossierBookmarks,
+  dossierBookmarksSide, frameFloatingPanel, wizardOutputToolbar, arrowHeader, washOutlines, createWorkflowRail, postGenCoach,
+  sectionListLive) 189 of 189 (dossierRailLive's two base reds cured by the merge). THE SECURITY FOLDER: the nine files that mount
+  the dossier 75 of 75; `gallery_privacy.contract` green; `playerFilesAtRest` (f) 1 red, RED ON THE BASE TOO (run on a clean
+  worktree of `47d8c250e`), the base's own (T-44 point 2 (b)). No security case red on the merged tree alone.
+- THE BROWSER, seven specs (draft-actions-box, draft-verbs-box, draft-bar-pin, dossier-bookmarks-box, dossier-bookmarks,
+  dossier-box-outline, frame-ribbon-shut): 34 passed, 5 RED ON THE MERGED TREE ALONE, three meetings:
+  - (a) THE DRAFT'S LEAD AT THE PAGE'S END (`draft-actions-box` (4)): the bookmarks' lane holds the box at the page's end by the
+    keyboard's focus alone (`:has(:focus-visible)`); the lead let go of its own hold when its focus landed, counting on the old
+    `:focus-within`. CURED in `organic/DraftActions.jsx` (`292ac7cdb`): the lead holds the box while the focus it put stays within
+    it and lets go when the focus leaves. Plant (the old let-go) red; out, sha256
+    `b824dc1a7af7fbf5048901fefd1f05370d02f68a2da8bc31b09fb6688ba4931b` equal.
+  - (b) THE SAVE'S PAGE-WIDE FIND in two of the bookmarks' lane's specs (`dossier-box-outline` "saved", `frame-ribbon-shut` village
+    and city): two buttons "Save to Library", the box's and the card of next steps' own step. RE-AIMED BY THE PLACE ALONE to the
+    draft's actions (DRAFT ACTIONS 1's form; every assertion unchanged), old beside new:
+    `page.getByRole('button', { name: /^Save to Library$/ })` -> the docked row's "Actions" pressed where it shows, then
+    `page.locator('.lk-dr__verbs--draft').getByRole('button', { name: /^Save to Library$/ })`. Plant (the save out of the
+    actions): both red; out, sha256 equal. After: the three specs 15 of 15.
+  - (c) `dossier-bookmarks-box` "the right side, mirrored and clear of the window's lower right corner: made", at 1,920: "the box
+    meets div": with the draft's actions the made draft's box at the right is tall enough to reach the card of next steps at the
+    window's lower right. THIS IS UNIT 3's MATTER (T-44 point 2 (d)) and is left red for it, named.
+- FIRST PAINT, the masked proof of T-43 point 2 (a) (each tree built by `vite build` into scratch; the entry's static closure, 8
+  files; gzip 9, Brotli 11; every hashed file name masked to one token): the lane's seating tip `47d8c250e` 1,308,403 / 411,588 /
+  344,506; the merged tree with its cures 1,308,403 / 411,598 / 344,580. RAW EQUAL, THE MASKED CLOSURE BYTE-EQUAL: the compressed
+  rise (gzip +10, Brotli +74) is hashed names alone, WRITTEN WITH THIS PROOF AND NOT A STOP. (The seating tip's compressed figures in
+  this build differ from DRAFT ACTIONS 2's table by the hashed names alone; both trees here are built the same way.)
+- FOR THE JOINER, the meeting with DOSSIER GROUND 4, which merged the same tip of the bookmarks' lane onto its own lane: the two
+  merges carry the same parent, so `DossierRail.jsx`, `dossierRail.css`, the generator and `wash-dossier.css` come in alike from
+  both. The files both lanes change of their own: `src/components/generate/WizardOutputToolbar.jsx` (this lane: the pin 2 px up,
+  the three verbs out, "Back" quiet; the ground's lane: the bar's ground, edge, line and shadow, by T-46 point 3 (f)), and, if this
+  lane's unit 4 reaches it, the saved page's bar (`organic/DossierBar.jsx`, `dossierBar.css`). This lane's own conflict resolution
+  in `DossierRail.jsx` above is the one the joiner takes.
+
+## RESUME PLAN (DRAFT ACTIONS 3's; a successor on another account starts here alone)
+1. Read COMMON-TWENTIETH.md, `prompts/START-DRAFT-ACTIONS-3.txt` (and through it `-2` and `-1`) on `lane/chair-2026-11-08`, the
+   chair's T-25 points 2 and 3, T-32 points 3 and 4, T-38, T-42 point 5 (c), T-43 points 1 and 2 (a), T-44 points 2 and 4, T-45,
+   T-46 points 2 and 3 (f), T-47 point 2, T-48 points 2 and 3, and every later entry naming DRAFT ACTIONS; then this file whole.
+2. Fetch this lane by name; `npm ci`. Browser cases by a scratch config OUTSIDE the repository (its `node_modules` linked beside it):
+   `executablePath /opt/pw-browsers/chromium`, traces off, one worker, `outputDir` in scratch; the server `npm run dev -- --mode e2e
+   --port 5173 --strictPort`.
+3. THE UNITS LEFT, IN THIS ORDER, each its own commit, pushed alone, one line to the chair:
+   (a) UNIT 3: THE CARD OF NEXT STEPS AT THE LEFT FOOT WHEN THE BOOKMARKS STAND AT THE RIGHT (T-44 point 2 (d)); at the left it
+       stands where it stands. Red first by a browser case at 1,280, 1,440, 1,920 and 390 (the merge's red (c) above among them);
+       one plant. Its size, words, step, count and dismissed state do not move.
+   (b) UNIT 4, DRAFT ACTIONS 2's items in its order: the name and its line on both faces (its plan's (b)); the saved state's mark
+       (its (c)); ONE CARD AT THAT CORNER AT A TIME (its (d)).
+   (c) THE PLAIN PASS (T-46 point 2, T-47 point 2): one table of every sentence, label and line of the app's own that the box's
+       actions, the dark bar's controls and the card of next steps print, at 1,440 and 390, in every state; each with its kind and
+       verdict; the five HELD kinds of T-47 point 2 (c) marked HELD and not built; sentence case kept; scored against T-48 point 3
+       (a) and (e) (its writing rules, across the site and a settlement's frame) and T-48 point 2 (one way of capitals for a kind of
+       element, a control's spoken name as its printed word; the sixth kind: one reason beside a request). Built at once by the rule; the
+       table to the chair WITH the push, old beside new; that message asks nothing and does not end the turn.
+   (d) PICTURES by T-32 point 3 (at most four, the new form only, the site's faces asserted by the names `src/index.css` gives
+       them); `OLD-NEW.md` in this folder in words (DRAFT ACTIONS 2's list in its plan's (g), and what this seat adds).
+   (e) THE CLOSE: this file whole; one line `DRAFT ACTIONS 3 BUILT <sha>` or `DRAFT ACTIONS 3 STOP <where>`.
+
+# DRAFT ACTIONS 2's RECORD (closed; history)
+
 # DRAFT ACTIONS 2 (the successor on this lane; its record first, DRAFT ACTIONS 1's kept below as history)
 
 Seat: DRAFT ACTIONS 2, a builder (security class, by guarantee) of the twentieth chair. Seated at 03:41 UTC on 2026-12-15 at
