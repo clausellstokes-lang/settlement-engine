@@ -32,12 +32,12 @@ function mount(props = {}) {
 describe('the shared disclosure is the kit\'s fold', () => {
   // P6-1b (the chair's ruling of 17:34 UTC on the owner's word): the fold's mark is the pair the dossier's section heads
   // draw (`.lk-secfold__summary::after` in organicDevices.css), never sideways: down while folded, up while open, on the
-  // part's own form (the `sheet` form is listed for the chair: its marks stand in a stored census).
+  // part's own form and the `sheet` form; corrected by the chair at 18:41 UTC: up while folded, down while open.
   test('the mark is the section heads\' pair, never the sideways triangle', () => {
     const css = readFileSync(join(process.cwd(), 'src/styles/organicDevices.css'), 'utf8');
     const folded = css.match(/\.lk-secfold__summary::after \{ content: '(.)'/)[1];
     const opened = css.match(/\.lk-secfold\[open\] > \.lk-secfold__summary::after \{ content: '(.)'/)[1];
-    for (const sheet of [false]) {
+    for (const sheet of [false, true]) {
       const { head } = mount({ sheet });
       const mark = () => head.querySelector('[aria-hidden="true"]').textContent;
       expect(mark(), `folded, sheet ${sheet}`).toBe(folded);
@@ -75,7 +75,7 @@ describe('the shared disclosure is the kit\'s fold', () => {
   test('the inks are the root\'s: the mark, the title, the hint, the actions', () => {
     const { head } = mount();
     const [mark, title, , hint, actions] = head.children;
-    expect(mark.textContent).toBe('▾');
+    expect(mark.textContent).toBe('▴');
     expect(mark.style.color).toBe('var(--oc-ink-secondary)');
     expect(title.textContent).toBe('Fine-tune');
     expect(title.style.color).toBe('var(--oc-ink-deepest)');
@@ -87,7 +87,7 @@ describe('the shared disclosure is the kit\'s fold', () => {
   test('the body: no inset at the sides; the words, roles and wiring kept', () => {
     const { head, section, container } = mount();
     expect(head.getAttribute('aria-expanded')).toBe('false');
-    expect(container.textContent).toBe('▾Fine-tune3Optionala');
+    expect(container.textContent).toBe('▴Fine-tune3Optionala');
     fireEvent.click(head);
     expect(head.getAttribute('aria-expanded')).toBe('true');
     const body = section.querySelector(':scope > div');
@@ -95,6 +95,6 @@ describe('the shared disclosure is the kit\'s fold', () => {
     expect(body.textContent).toBe('body');
     expect(body.style.paddingLeft).toBe('0px');
     expect(body.style.paddingRight).toBe('0px');
-    expect(container.textContent).toBe('▴Fine-tune3abody');
+    expect(container.textContent).toBe('▾Fine-tune3abody');
   });
 });

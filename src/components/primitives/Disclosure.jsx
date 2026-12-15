@@ -7,10 +7,10 @@ import useIsMobile from '../../hooks/useIsMobile.js';
 import { chromeFontSize } from '../../design/proseScale.js';
 
 // THE FOLD'S MARK (LOOK PANELS 6, P6-1b; the chair's ruling of 17:34 UTC on the owner's word): the pair the dossier's
-// section heads draw (`.lk-secfold__summary::after` in src/styles/organicDevices.css), never sideways: the triangle that
-// points down while the part is folded, up while it is open. This one place turns the pair. The `sheet` form (Create's
-// sheet) keeps its old mark: its folded heads are named in a stored census (listed for the chair in the lane's STATE).
-const FOLD_MARK = Object.freeze({ folded: '▾', open: '▴' });
+// section heads draw (`.lk-secfold__summary::after` in src/styles/organicDevices.css), never sideways. CORRECTED BY THE
+// CHAIR at 18:41 UTC on the owner's words (LOOK PANELS 7, unit (b)): the triangle points UP while the part is folded and
+// DOWN while it is open. This one place turns the pair, for the part's own form and the `sheet` form (Create's sheet).
+const FOLD_MARK = Object.freeze({ folded: '▴', open: '▾' });
 
 export default function Disclosure({
   title,
@@ -69,7 +69,7 @@ export default function Disclosure({
         <button type="button" className="sheet-fold-head" onClick={toggle} aria-expanded={open} aria-controls={panelId}>
           {iconsOn
             ? <Icon size={14} />
-            : <span aria-hidden="true" className="sheet-fold-mark">{open ? '▾' : '▸'}</span>}
+            : <span aria-hidden="true" className="sheet-fold-mark">{open ? FOLD_MARK.open : FOLD_MARK.folded}</span>}
           <span className="sheet-fold-title">{title}</span>
           {count != null && <Badge tone="muted">{count}</Badge>}
           {hint && !open && <span className="sheet-fold-hint">{hint}</span>}

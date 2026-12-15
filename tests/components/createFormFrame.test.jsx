@@ -286,7 +286,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       // held by `drawsNothing` too; it stays a button with aria-expanded and aria-controls, its glyph and its hint.
       const discOwn = (el) => !!el.closest('button[aria-label^="Help: "]');
       const open = disc().querySelector(':scope > button');
-      expect(open.textContent).toBe('▸Fine-tune: resources and stressOptional');
+      expect(open.textContent).toBe('▴Fine-tune: resources and stressOptional');
       expect(disc().matches('section.sheet-fold'), 'Fine-tune is the sheet\'s fold').toBe(true);
       expect([open.getAttribute('aria-expanded'), open.getAttribute('style')]).toEqual(['false', null]);
       expect(open.querySelector('.sheet-fold-hint')?.textContent).toBe('Optional');
@@ -345,7 +345,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       expect(folds.map((f) => f.className)).toEqual(['sheet-fold', 'sheet-fold', 'sheet-fold']);
       const heads = folds.map((f) => f.querySelector(':scope > button'));
       expect(heads.map((b) => [b.textContent, b.getAttribute('aria-expanded')])).toEqual([
-        ['▸InstitutionsForce or forbid', 'false'], ['▸Available ServicesGuarantee or forbid', 'false'], ['▸Trade DynamicsExports & imports', 'false'],
+        ['▴InstitutionsForce or forbid', 'false'], ['▴Available ServicesGuarantee or forbid', 'false'], ['▴Trade DynamicsExports & imports', 'false'],
       ]);
       for (const b of heads) fireEvent.click(b);
       const hints = folds.map((f) => f.querySelector(':scope > .sheet-fold-body > p.sg-help-line')?.textContent);
@@ -429,7 +429,7 @@ describe('Create\'s two forms stand on the grammar\'s working sheet, on the wash
       M.mobile = false;
       seatTier(tier);
       const { container } = render(<GenerateWizard isMobile={false} />);
-      const fold = [...container.querySelectorAll('section.sheet-fold')].find((f) => /^▸Institutions/.test(f.querySelector(':scope > button').textContent));
+      const fold = [...container.querySelectorAll('section.sheet-fold')].find((f) => /^▴Institutions/.test(f.querySelector(':scope > button').textContent));
       fireEvent.click(fold.querySelector(':scope > button'));
       const body = fold.querySelector(':scope > .sheet-fold-body');
       const strip = body.querySelector('.cr-strip');

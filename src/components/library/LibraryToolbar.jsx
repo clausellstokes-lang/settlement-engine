@@ -505,7 +505,7 @@ export default function LibraryToolbar({
         aria-controls="library-filter-panel"
         onClick={() => setFiltersOpen(o => !o)}
       >
-        Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''} {filtersOpen ? '▴' : '▾'}
+        Filters{activeFilterCount > 0 ? ` (${activeFilterCount})` : ''} {filtersOpen ? '▾' : '▴'}
       </Button>
 
       {/* Select (bulk multi-select) toggle */}

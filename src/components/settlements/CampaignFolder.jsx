@@ -253,7 +253,7 @@ export function CampaignFolder({
                 aria-haspopup="menu"
                 aria-expanded={exportOpen}
                 onClick={(e) => { e.stopPropagation(); setExportOpen(o => !o); }}>
-                {wbBusy ? 'Binding…' : pdfBusy ? 'Exporting…' : 'Books and export'} <span aria-hidden="true">{exportOpen ? '▴' : '▾'}</span>
+                {wbBusy ? 'Binding…' : pdfBusy ? 'Exporting…' : 'Books and export'} <span aria-hidden="true">{exportOpen ? '▾' : '▴'}</span>
               </Button>
               {exportOpen && (
                 <div role="menu" style={{ position:'absolute', right:0, top:'100%', marginTop:4, zIndex:20, background:CARD, border:`1px solid ${BORDER}`, minWidth:240, padding:4, display:'flex', flexDirection:'column', gap:1, textAlign:'left' }}>

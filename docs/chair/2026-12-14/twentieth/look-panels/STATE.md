@@ -45,7 +45,18 @@ design whole 71 of 3,904; first paint raw 1,308,819, gzip 411,654, Brotli 344,57
   No security case names the part or its callers; no line under the security folder changed; no ceiling moved.
 - THE DEVICES' COUNTER after P7-a: 39 lines (11 ROSE, 28 FELL), the 11 ROSE lines identical to P5-1's list.
 
-### P7-b, THE FOLD'S MARK: BUILT, HELD LOCAL, NOT PUSHED (the chair's correction of 18:41 UTC)
+### P7-b, THE FOLD'S MARK (the chair's correction of 18:41 UTC): PUSHED upon the kit's commit
+
+- THE KIT'S COMMIT: BOX FOLDS 1's `317672d33cb8a30871b48140302880e986b693d0` cherry-picked with `-x` as it is (the
+  chair's message of 19:11 UTC, signed: the kit's two files move on this lane by that one commit alone); it took
+  `cca940d38` here. Upon it, on the real kit: the two guards, the census, `sectionSearch`, `doorsCuresLibraryFilters`,
+  `sectionFoldKit`, `organicDevices` 103 of 103 green; `createFormFrame` 33 of 33. Plants (the sideways mark back in the
+  sheet form; the reverse pair back in FaithSection) reddened 2, out, sha256 equal (`Disclosure.jsx`
+  `013cfdd36e1e3beb9f0682779f121cff0a3dd896cdc455e0ab85ea38832aa3cc`, `FaithSection.jsx`
+  `2e46f83a9253fd93dea536a2a2d7354802c3346d50d7d7fd9a98ac541e8635f5`). NOT RUN: the wide named batch and the counter for
+  (b) (the line); the successor runs them first. Line 319 of `InstitutionalGrid.jsx` is RULED (the chair, 19:11 UTC,
+  point 3): its own commit, red first, the census by the swapped characters alone with counts; NOT BUILT by this seat.
+- (Its history, as built while held:)
 
 - THE CORRECTION (the chair's message of 18:41 UTC on the owner's words, binding over the seating message's (3) and X-4):
   a part that is OPEN shows the small DOWN-pointing triangle "▾"; a part that is FOLDED shows the small UP-pointing one
