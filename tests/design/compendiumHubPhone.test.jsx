@@ -12,6 +12,8 @@
  */
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { render, cleanup } from '@testing-library/react';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 vi.mock('../../src/hooks/useIsMobile.js', () => ({ default: () => true, getIsMobile: () => true }));
 
@@ -24,8 +26,13 @@ describe('P18: the Compendium hub on a phone', () => {
 
   it('lays the twelve drawers in two columns at phone width', () => {
     const { container } = render(<CompendiumHubGrid sections={SECTIONS} onOpen={() => {}} />);
-    const grid = container.querySelector('[data-compendium-grid]');
-    expect(grid.style.gridTemplateColumns).toBe('repeat(2, minmax(0, 1fr))');
-    expect(grid.querySelectorAll('li')).toHaveLength(12);
+    // SITE-PAGE COMPENDIUM: the columns are the page's stylesheet's now (the tiles' class, and its
+    // rule under 900 px), no longer an inline style chosen by the phone flag.
+    const lists = [...container.querySelectorAll('[data-compendium-grid]')];
+    expect(lists.every((ul) => ul.classList.contains('cx-tiles'))).toBe(true);
+    expect(lists.reduce((n, ul) => n + ul.querySelectorAll('li').length, 0)).toBe(12);
+    const css = readFileSync(join(process.cwd(), 'src/styles/compendiumPage.css'), 'utf8');
+    const phone = /@media \(max-width: 900px\) \{([\s\S]*?)\n\}/.exec(css)[1];
+    expect(phone).toMatch(/\.sg \.cx-tiles[^{]*\{ grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
   });
 });

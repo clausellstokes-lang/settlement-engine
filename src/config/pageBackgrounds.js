@@ -175,7 +175,7 @@ export const SCRIM_PROFILES = Object.freeze({
  * src/styles/wash/wash-<name>.css for each (`--check` fails on any drift; tests/build/washOutlines.test.js).
  * A page lane adds its own name here with its page, then runs the generator.
  */
-export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create', 'pricing']);
+export const WASH_NAMES = Object.freeze(['terms', 'privacy', 'signin', 'first-hundred', 'about', 'roadmap', 'guide', 'create', 'pricing', 'compendium']);
 
 /** The two widths of a sheet (the grammar's reading 666 px box and working 1040 px box). */
 export const WASH_WIDTHS = Object.freeze(['reading', 'working']);
@@ -210,6 +210,13 @@ export const VIEW_GROUNDS = Object.freeze({
     advanced: Object.freeze({ wash: 'create', width: 'working' }),
   }) }),
   pricing: Object.freeze({ wash: 'pricing', width: 'working' }),
+  // The Compendium by its pages (SITE-PAGE COMPENDIUM, the chair's ruling of 2026-12-08): the front page, a
+  // section and an entry; the custom content page (`custom`) is not named and keeps today's ground.
+  compendium: Object.freeze({ pages: Object.freeze({
+    hub: Object.freeze({ wash: 'compendium', width: 'working' }),
+    section: Object.freeze({ wash: 'compendium', width: 'working' }),
+    entry: Object.freeze({ wash: 'compendium', width: 'working' }),
+  }) }),
 });
 
 const DEFAULT_BG = 'create';

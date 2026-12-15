@@ -73,7 +73,7 @@
   },
   {
     "path": "src/components/compendium/CatalogHubs.jsx",
-    "line": 46,
+    "line": 38,
     "category": "multiplier",
     "snippet": "{b.scale}"
   },
