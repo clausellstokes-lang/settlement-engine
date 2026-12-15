@@ -1,0 +1,81 @@
+LOOK CHROME 2: the start file (a BUILDER of the twentieth chair, the successor on `lane/look-chrome-2026-12-14`: ONE
+CURE FIRST, of a fault the chair's joined preview found: on a settlement's page the window's scroll is thrown back;
+then one walk that guards every tab against it; then the frame beside its mock, in words; BY POINTER; written 01:28
+UTC on 2026-12-15)
+
+You are LOOK CHROME 2, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH EXISTS: `lane/look-chrome-2026-12-14`. LOOK CHROME 1 is closed and you are the lane's one
+writer now; you go on at its tip, which your seating message names. Deepen a shallow checkout first. Push only by the
+explicit refspec `git push origin HEAD:refs/heads/lane/look-chrome-2026-12-14`, never forced, never with --no-verify,
+only from the repository's root. NO PULL REQUEST.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-CHROME-1.txt` on the record BINDS YOU for the lane's
+method (the common file of the twentieth chair, the common file of the new look, what is not yours), with your seat's
+name read for its, your folder `docs/chair/2026-12-14/twentieth/look-chrome/` going on as yours, your close line `LOOK
+CHROME 2 BUILT <sha>` or `LOOK CHROME 2 STOP <where>`; EXCEPT ITS SURFACES, which are built and closed, and ITS WORDS
+ON PICTURES, in whose place T-32 point 3 of the chair's file stands. Read in this order: `COMMON-TWENTIETH.md` whole;
+`LOOK-ALL-COMMON.txt` whole; T-34 of the chair's file (its points 2 and 3 above all), then T-32 points 3 and 4; your
+predecessor's STATE on your lane; then this file.
+
+THE FAULT, as the chair measured it on its own joined preview (a tree in the chair's container, never pushed; data:
+measure it again on your lane's own tree first). On a made settlement's page, at a desk of 1440 by 900, a wheel of
+fourteen steps of 100 leaves the window at 100 200 300 400 163 263 363 163 263 363 163 263 363 163: past about 400 it
+is thrown back, on the Overview, on Services and on Institutions alike, and with your lane alone merged upon the join
+the same. A reader cannot wheel down a settlement's page. THE CAUSE AS THE CHAIR READ IT: the kit's device `IndexTabs`
+(`src/components/organic/Devices.jsx`) has a layout effect that brings the selected tab into view by the platform's
+own call with the nearest block, keyed on the handler's identity and the selected tab; your predecessor mounted the
+device live (`src/components/dossier/DossierTabStrip.jsx`) with a handler that is new at each render of the container;
+so every re-render of the container (the first comes when the floating scroll buttons show) calls the selected tab
+into view, and that call moves the WINDOW whenever the strip has left it. It came through the lane's own tests and
+through the chair's read: no test wheeled a live page.
+
+RULED (T-34 point 3):
+(a) THE DEVICE NEVER MOVES THE WINDOW, nor any scroller but its own row. The selected tab is brought into view in its
+   row by the row's own sideways scroll alone.
+(b) ONLY WHEN THE SELECTION CHANGES, and once at mount: never on a re-render that changes no selection, whatever the
+   handler's identity.
+(c) WHAT THE DEVICE GIVES STAYS: the two tablists and their names, the ids, the roving tabIndex, the arrow keys
+   (wrapping), Home and End, focus following the keys; at a phone's width a tab chosen out of view is still brought
+   into view in its row.
+(d) THE SAMPLE PAGES that mount the device behave as before: their tests are run by name, before and after.
+(e) THE CURE IS IN THE DEVICE (the kit's file is yours for this one effect, by the chair's word here); if you also
+   make the handler stable at the mount, say so. The container's file is not yours beyond what the mount needs: it
+   stands near its ceiling of lines.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE, short, your first message, which asks nothing: your lane's tip read by name and equal to your seating
+   message; `npm ci`; the three gates once; the strip's and the search's own tests by name. Do not end your turn
+   there.
+2. THE CURE, RED FIRST, PUSHED THE MOMENT ITS TESTS ARE READ, the sha to the chair in one line: the joiners and every
+   builder of the look wait for it. (i) A case on the device: mounted with a selection and re-rendered with a NEW
+   handler and the same selection, the platform's call into view is made on no element and the window is asked to go
+   nowhere; with a new selection it is the row's own sideways scroll that moves. (ii) A case in the repository's own
+   browser harness on a made settlement's page at 1440 by 900: the wheel in fourteen steps of 100 on the Overview, on
+   Services and on Institutions: at each step the window stands where the wheel put it. (iii) At a phone's width, a
+   tab out of view chosen by the keyboard stands in view in its row after. Each red on your tip before the cure and
+   green after; one plant (the old effect put back reddens (i) and (ii)), out again, the sha equal. The security
+   folder's cases that name the strip or the search, by name, before and after: none changes by a letter. FIRST PAINT,
+   the three figures old and new: a rise of a compressed figure that is the cure's own bytes and under 60 is signed by
+   the chair here in advance; any other rise is a stop.
+3. THE WALK THAT GUARDS EVERY TAB. The case (ii) made to walk EVERY tab the made page shows, found by the strip's own
+   ids and never by a typed list: each tab's page wheeled in steps from its top to its end, the window never thrown
+   back and never carried sideways, on the maker's page and on the maker's player view. A tab that reddens it on your
+   lane and is not the strip's doing is NOT YOURS: name it to the chair by message; it stays in the walk as a listed
+   row with its one sentence of why, in the case's own table, never skipped in silence. The chair orders this walk for
+   every look lane upon your push (T-34 point 3 (c)).
+4. THE FRAME BESIDE ITS MOCK, IN WORDS (T-32 point 4 (f)). The built dark bar, the search's slip, the index of four
+   words and the tabs' row, beside the sample `src/components/organic/samples/look/LookOverview.jsx` (its `LookFrame`)
+   and the picture `docs/chair/2026-12-11/eighteenth/look-frame/pictures/r2/r4-draft-as-ruled-1440.png` on the join's
+   tip: each difference named in one table (built, mock), NOTHING CHANGED for it without the chair's word. NOT IN IT:
+   the list and the rail (the bookmarks' builder holds them, and the owner has ordered them as a box outside the
+   sheet, T-34 point 2); the ground; the foot, which is not built.
+5. ONE FIND OF THE KIT, if your line allows, a commit of its own. The kit's timeline sets its first word ("Founded")
+   out past the page's left text edge (seen by History's builder at a desk and, a few pixels from the paper's edge, at
+   a phone's width). Measure it on History's sample page beside the mock's own picture: if the mock sets that word
+   within the text edge, cure it in the device, red first, the sample pages' tests by name before and after; if the
+   mock sets it as built, say so and change nothing.
+6. THE CLOSE, as the pointer words it: your STATE going on from your predecessor's, a RESUME PLAN, one line to the
+   chair.
+
+YOUR LINE is point 7 of your seating message: close whole at it.
