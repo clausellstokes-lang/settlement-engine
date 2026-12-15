@@ -44,12 +44,33 @@ WHAT ELSE PAINTS THAT GROUND (measured at 1366, computed, screen and print):
 | the players' link | the same | the same | the same |
 | the Gallery's campaigns list (today's ground, unwashed) | the same, by the same line | the same | the same |
 
+### UNIT 3: THE SIDES WHOLE FROM THE BOX'S TOP (T-34 point 5 (b); T-35 point 4 (f))
+
+MEASURED FIRST (made, saved and shared pages, 1440 and 390): on a made draft Create's dark bar stands ABOVE the card, its
+foot the box's top, so the outline's head band (66 px at this seed) lay under the bar's ends with the picture hard
+against the sheet's side; on a saved page and a shared page the bar (`lk-db`) stands INSIDE the box's top (110 and 64
+high) and the head band lay beside it. Taken off (`head: [0, 0]`) the band starts at full width level with the bar's
+foot as a straight ledge about forty pixels long a side, the straight edge the owner forbade: it reads worse
+(`pictures-2/u3-head-0-made-1440.png`). BUILT, THE SHORTEST SOFTENING: the generator's `dossier` row alone, `head:
+[56, 72]` -> `head: [12, 12]` (the seeded draws keep their order: sides 38/43, foot 135 and the frequency do not move;
+the phone's head 53 -> 10), `src/styles/wash/wash-dossier.css` written by the generator (`--check` green), sha256
+`9a84fa719a1329dd9b0486284e2b9098221a2e0067175c9b18c2894468d9ece6` (`pictures-2/u3-head-12-made-1440.png`). No row
+added, moved or reordered. On the saved and shared pages the paper now stands whole beside the dark bar from the
+box's top; nothing is painted above the box; the bar stays whole and hard.
+THE PROOF: unit 2's case at a fourth height, at rest, ten pixels under the dark bar's foot (found from the painted
+pixels: the end of the first run of twenty rows dark at both of the box's sides), two pixels outside and the edge
+pixel on each side, two inside where the ground shows (on a made draft the search row's own paint stands there, and is
+not read). RED with the old row 2 of 2 (1440 at y 197: four outside pixels the picture; 390 at y 151 the same); GREEN
+with the new, the file 10 of 10; the old row put back was that red, taken out the outline's sha equal.
+THE TESTS BY NAME: `washOutlines`, `viewGrounds`, `siteGrammarSheet`, `washWrapper`: 88 green, 2 skipped as written.
+
 ### RESUME PLAN (DOSSIER GROUND 2; keep current at every push)
 
 A successor on another account starts here alone: fetch the lane by name, `npm ci`; read COMMON-TWENTIETH, its start
 file and the chair's entries naming DOSSIER GROUND on `lane/chair-2026-11-08` (T-34 point 5, T-35 point 4), then this
-file. Units done: 1, 2. NEXT: unit 3 (the side bands whole from the box's top: the generator's `dossier` row head
-measured first; the proof is unit 2's case at a fourth height, ten pixels under the bar's foot, each side); unit 4
+file. Units done: 1, 2, 3 (the chair told in three lines with the two pictures of `pictures-2/`; its word may strike
+head 12 for head 0 or another figure: a one-figure change in the generator's `dossier` row, then the generator run).
+NEXT: unit 4
 (the Library's unit measured); unit 5 (the runs, as DOSSIER GROUND 1's RESUME PLAN point 2 words them); unit 6 (at
 most four proof pictures, the new page alone); unit 7 (the close). The browser case runs through a scratch config
 outside the tree: the repository's config with `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, workers 1,
@@ -57,6 +78,8 @@ the first two web servers with `cwd` the repository, traces, video and screensho
 
 ### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 2
 
+- `scripts/generate-wash-outlines.mjs`, the `dossier` row: head `[56, 72]` -> `[12, 12]` (unit 3, the shortest
+  softening the brief names); `src/styles/wash/wash-dossier.css` regenerated from it.
 - `e2e/dossier-ground.spec.js`: the first case's finder of the box, old "the outermost ancestor of the tab panel
   painted the card's old paper", new "the card that holds the tab panel, by its class": the colour it keyed on is the
   one unit 2 changes (form).

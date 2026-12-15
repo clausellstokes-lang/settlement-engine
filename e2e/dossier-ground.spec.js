@@ -112,7 +112,8 @@ for (const face of FACES) {
    three places, at rest and at the page's foot; and down the ground under a short tab's last line (the Outlook). A pixel
    is read only where nothing but the ground stands on it (a hit test: inside, the card or an ancestor of the tab panel;
    outside, an ancestor of the card), and each read carries its presence control. Red on the base, where the card's old
-   paper and the panel's third near-white showed. */
+   paper and the panel's third near-white showed. AND A FOURTH HEIGHT (unit 3, the side bands whole from the box's top):
+   at rest, ten pixels under the dark bar's foot, on each side. */
 const ONE = 1;        // a channel within this of the token's own
 function groundAt() {
   const panel = document.querySelector('[role="tabpanel"][id^="sf-panel-"]');
@@ -170,7 +171,13 @@ function groundAt() {
   for (const x of [L + 40, Math.round((L + R) / 2), R - 40]) {
     for (let y = Math.ceil(last) + 6; y <= Math.min(B - 1, clearBottom); y += 1) if (inside(x, y)) under.push([x, y]);
   }
-  return { tone, L, R, B, left, right, footXs, footSeen, under, last: Math.round(last) };
+  // THE FOURTH HEIGHT (unit 3; T-34 point 5 (b)): ten pixels under the dark bar's foot (found from the painted pixels,
+  // readOnePaper), the band beside the box read where nothing else stands on it.
+  window.__oneSide = (y4) => ({
+    left: [outside(L - 2, y4) && outside(L - 3, y4), inside(L + 1, y4) && inside(L + 2, y4)],
+    right: [outside(R + 1, y4) && outside(R + 2, y4), inside(R - 2, y4) && inside(R - 3, y4)],
+  });
+  return { tone, L, R, B, left, right, footXs, footSeen, under, last: Math.round(last), top: Math.round(r.top) };
 }
 
 async function readOnePaper(page) {
@@ -180,6 +187,16 @@ async function readOnePaper(page) {
   const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
   const at = (x, y) => { const i = (y * info.width + x) * info.channels; return [data[i], data[i + 1], data[i + 2]]; };
   const off = (x, y) => { const c = at(x, y); return c.every((v, k) => Math.abs(v - g.tone[k]) <= ONE) ? null : `(${x},${y}) ${c.join(',')}`; };
+  // the dark bar's foot: down the two columns three pixels inside the box's sides, from 150 above the box's top, the end
+  // of the first run of twenty rows or more dark in both (a made draft's bar stands above the box, a saved or shared
+  // page's inside its top; the bar runs the box's width, a dark part of the picture does not)
+  const dark = (c) => c[0] + c[1] + c[2] < 200;
+  let barFoot = null;
+  for (let y = Math.max(0, g.top - 150), run = 0; y < Math.min(info.height, g.top + 200); y++) {
+    if (dark(at(g.L + 3, y)) && dark(at(g.R - 4, y))) run += 1; else if (run >= 20) { barFoot = y; break; } else run = 0;
+  }
+  const y4 = barFoot == null ? null : barFoot + 10;
+  const fourth = y4 == null || y4 >= info.height ? null : { y: y4, ...(await page.evaluate((yy) => window.__oneSide(yy), y4)) };
   const misses = (cells) => { const m = cells.map(([x, y]) => off(x, y)).filter(Boolean); return m.length ? [`${m.length} of ${cells.length} off`, ...m.slice(0, 6)] : []; };
   return {
     g,
@@ -189,6 +206,12 @@ async function readOnePaper(page) {
     ]),
     foot: misses(g.footXs.flatMap((x) => [-3, -2, -1, 0, 1].map((d) => [x, g.B + d]))),
     under: misses(g.under),
+    // the fourth height: two pixels outside and the edge pixel on each side, and two inside where the ground shows there
+    fourth: fourth && misses([
+      ...(fourth.left[0] ? [-2, -1, 0, ...(fourth.left[1] ? [1, 2] : [])].map((d) => [g.L + d, fourth.y]) : []),
+      ...(fourth.right[0] ? [...(fourth.right[1] ? [-3, -2] : []), -1, 0, 1].map((d) => [g.R + d, fourth.y]) : []),
+    ]),
+    fourthAt: fourth,
   };
 }
 
@@ -215,6 +238,9 @@ for (const width of [1440, 390]) {
     // and is not read). The Overview at rest, then at its foot:
     const rest = await readOnePaper(page);
     expect(rest.sides, `${width} the Overview at rest: pixels across the box's sides off the page's paper`).toEqual([]);
+    expect(rest.fourthAt, 'presence control: the dark bar\'s foot is found').not.toBeNull();
+    expect([rest.fourthAt.left[0], rest.fourthAt.right[0]], 'presence control: nothing but the band beside the box at the fourth height').toEqual([true, true]);
+    expect(rest.fourth, `${width} at rest, ten pixels under the dark bar's foot: pixels across the box's sides off the page's paper`).toEqual([]);
     const toFoot = async () => {
       const y = await page.evaluate(() => { const r = document.querySelector('.dossier-ground').getBoundingClientRect(); return Math.round(r.bottom + scrollY - innerHeight * 0.6); });
       await page.evaluate((yy) => window.scrollTo(0, yy), Math.max(0, y));

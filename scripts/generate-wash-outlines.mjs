@@ -37,11 +37,12 @@ export const FINAL = Object.freeze({ slope: 1.7, amp: 1.25, f: 0.0028, oct: 2, s
 // A NAME WITH SETTINGS OF ITS OWN (DOSSIER GROUND 1; the twentieth chair's T-30 point 3). `dossier`: a settlement's page,
 // whose paper is the dossier's own, drawn past the dossier's box as the box's border image (src/styles/siteWash.css,
 // section 6). Its side bands are sized for the dossier's own margins, which are narrower than the reading sheets';
-// its head band softens the paper's corners beside the dark bar, inside the box's height. `paper`: the outline is
+// its head band is the shortest softening (DOSSIER GROUND 2; T-34 point 5 (b)): the sides whole within twelve pixels
+// of the box's top, which on a made draft is the dark bar's foot, so no run of the sheet's side stands hard there. `paper`: the outline is
 // written as an image of the paper itself, in the site's page tone (the token `--sem-page-bg`, the wash's own paper,
 // which the rebuilt dossier's tabs paint inside the box), and not as a mask; on a phone its sides are flat paper reaching `reach` px past the box, to the window's edge and beyond.
 export const SETTINGS = Object.freeze({
-  dossier: Object.freeze({ ...FINAL, side: [36, 44], head: [56, 72], foot: [120, 140], paper: semantic.pageBg, reach: 32 }),
+  dossier: Object.freeze({ ...FINAL, side: [36, 44], head: [12, 12], foot: [120, 140], paper: semantic.pageBg, reach: 32 }),
 });
 // The phone: where the head band looks into the painting, chosen by eye in the sample for three pages; any other
 // page keeps the centre top.
