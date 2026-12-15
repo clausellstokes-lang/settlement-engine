@@ -1,4 +1,86 @@
-# FIFTH JOIN D 1: STATE (group D, the site's pages; kept current at every push)
+# FIFTH JOIN D: STATE (group D, the site's pages; kept current at every push)
+
+FIFTH JOIN D 2 HOLDS THIS LANE NOW (its section and its RESUME PLAN below come first; FIFTH JOIN D 1's record follows
+unchanged under its own heading).
+
+## FIFTH JOIN D 2
+
+Seat: FIFTH JOIN D 2, a joiner seat (SECURITY CLASS) of the twenty-first chair (the chair is session
+session_019yED1Q88q87QZZumdG6rAK). Session: session_019yED1QwqEybv3Ut5cA3hUm. Seated 2026-12-15, first time read by
+`date -u` 15:10 UTC. Start file `prompts/START-SUCCESSOR.txt` on the record at `d599d11fc46a`, sha256
+`53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`, checked. The lane read by name at seating:
+`30122241f2154d4130084f0048b82004995b41f1`, equal. The four lanes of the batch read by name at 15:10 UTC, each equal to
+the sha named. The checkout unshallowed whole; `npm ci` exit 0. Base figures taken from FIFTH JOIN D 1's STATE below.
+
+### BATCH TWO, MADE AGAIN AS ONE BATCH (merges 4 to 7, 15:11 to 15:14 UTC upon `30122241f215`). NOT PUSHED: STOPPED BY RULE (c)
+
+| n | lane | sha merged | merge commit (local) | collisions, and how each was settled |
+|---|---|---|---|---|
+| 4 | THE LOOK OF THE SITE, `lane/look-site-2026-12-14` (LOOK SITE 5's close) | `b0ea45552db56ca2529a3707268d9089de01b887` | `5de3a49505` | THE SAME THREE FILES FIFTH JOIN D 1 MET AT `2b0b9a25`, settled as it wrote below: `home/LandingArtifacts.jsx` (9 hunks) and `home/LandingBelowFold.jsx` (5 hunks), the landing's lines whole in every hunk, the theme's `R` dropped from the latter's import (its last use gone); `deepCraftKillList` by class (e), below |
+| 5 | THE COMPENDIUM, `lane/site-page-compendium-2026-12-08` | `ad70e15f3e000e04296266fb4c9dba9b9825e7f3` | `dd69535e4a` | TWO, each two pages' own additions, both kept: `src/config/pageBackgrounds.js` (`WASH_NAMES` takes `pricing` and `compendium`; `VIEW_GROUNDS` the plans' page and the Compendium's three pages); `tests/components/washWrapper.test.jsx` (both re-aims of today's ground: the plans' lane's `account` row and the Compendium's `/compendium/custom` row with its params; class (e)) |
+| 6 | THE GALLERY, `lane/site-page-gallery-2026-12-08` | `a840e65356f000e3faf1061753d1d4031596950c` | `22f278d4c9` | THREE. `src/components/gallery/GallerySidebar.jsx`, the Gallery's own page, by rule (d): the Gallery's form stands (its filters as folds of tick boxes; the merged file is the lane's file byte for byte); the look-site lane's change there was the old chips' face (`galleryChipFace`), an element the Gallery's form no longer draws, so nothing is made again upon it (the face stays in `GalleryFilterShell.jsx` for the Maps and Campaigns tabs). `src/config/pageBackgrounds.js`: every page's wash kept (`pricing`, `compendium`, `gallery`). `tests/design/siteGrammarSheet.test.js`: both pages' own sheet arms kept |
+| 7 | THE LANDING, `lane/site-page-landing-2026-12-08` (LANDING 10, the strict pass's unit A) | `371316b3089c5ae4701d4e9a767a07e423dc9d05` | `8336f9bbf4` | ONE, under `tests/design` by class (e): `deepCraftKillList` `rgbaLiterals`, below. `generate/FoundingWorlds.jsx` merged by git: Create's form with the landing's face of the heading ("Founding settlements" on the landing) and the ruled word "Forge your own <name>", both kept (checked: the landing's own diff applies in reverse to the merged file) |
+
+No file under `tests/security` or `supabase` is changed by the batch (`git diff --name-only 30122241f215 8336f9bbf4 --
+tests/security supabase`: empty).
+
+THE FIVE PLACES ON THE LANDING where the look's site lane's intent is not met: THE SAME FIVE, in the same 14 hunks, as
+FIFTH JOIN D 1 lists them old beside new under its batch two below (the tie's chip; the demonstration tabs' padding; the
+road's stop dot; the stop's label; the gold stop mark). The landing's form stands in all five, as the twenty-first
+chair's seating message rules; the chair rules them on its own build of the pushed branch.
+
+`deepCraftKillList`, BY CLASS (e), MEASURED AT EACH MERGE (the first parent's / the merged tree's measure / SET):
+merge 4: `borderRadius` 62 / 47 / 46, `boxShadow` 49 / 50 / 49, `rgbaLiterals` 148 / 144 / 144, `tintedCallouts` 153 /
+151 / 151 (the same as FIFTH JOIN D 1 measured at `2b0b9a25`; the one over each of the first two is the join's own, so
+no ceiling rises); merges 5 and 6: no figure moves (measured); merge 7: `rgbaLiterals` 144 (the landing's side 145) /
+141 / 141. Each a fall or equal. Both sides' comment lines kept.
+
+### THE BATCH'S ONE SECURITY RUN AT ITS TIP `8336f9bbf4` AND THE STOP
+
+- THE FOLDER WHOLE BY NAME (234 files, 15:14:59 to 15:43:26 UTC): 230 green, 1 skipped, 3 red; 2,893 of 2,897 cases:
+  THE JOIN'S OWN TWO (`playerFilesAtRest` (f), `houseDescReadCensus` the pinned total) AND ONE MORE,
+  `sessionNoticesReadThePage` 1 (the case of the same shape FIFTH JOIN D 1's merge 4 met; JOIN WAIT 1 builds its wait).
+- BY RULE (c), ITS FILE ALONE AT THE TIP, THREE TIMES (15:43 to 15:45 UTC): GREEN, GREEN, RED (the same case). RED IN
+  ONE: THE BATCH IS NOT PUSHED (N-141 point 1 (b)).
+- THE TRACE (T-51 point 1 (b)), the file alone five times on each tree in a scratch worktree outside the repository
+  (15:45 to 15:56 UTC): the batch's base `30122241f215` 5 of 5 green; merge 4 `5de3a49505` 5 of 5; merge 5 `dd69535e4a`
+  5 of 5; merge 6 `22f278d4c9` 5 of 5; merge 7 (the tip) `8336f9bbf4` 5 of 5. NO MERGE IS SHOWN TO REDDEN IT: the one red
+  alone came minutes after the whole folder's run ended. THE BATCH CANNOT BE CUT BACK TO BEFORE A REDDENING LANE, since
+  the trace names none: THE CHAIR RULES (sent by message, by label alone).
+- NOT RUN at the stop: the folder whole with one worker; `tests/lint` and `tests/design` whole; the first paint.
+- THE BATCH'S FOUR MERGE COMMITS STAND IN THIS SEAT'S CONTAINER ALONE, on the local ref `d2-batch-two-local`
+  (`8336f9bbf4c15b7b3ead870d06460837a5cdc730`), on no remote. A successor that has not got them remakes them by the
+  table above (each settlement is written whole there).
+
+### NAMED, NOT CURED (start file (g))
+
+- `tests/components/washWrapper.test.jsx`, the two `generate` rows of "a view on today's ground" (desk and phone):
+  green at the base `997fec6966c6`, red on every tree holding batch one (Create's first screen's lane puts `/create`'s
+  pages on the wash; the row still reads `/create` as today's ground). Not of the security folder.
+
+### HELD FOR THE ONE SIGNING (FIFTH JOIN D 2), none taken
+
+| File | Old | New | Brought by |
+|---|---|---|---|
+| `tests/design/deepCraftKillList.test.js`, four ceilings | `borderRadius` 62, `boxShadow` 49, `rgbaLiterals` 148, `tintedCallouts` 153 | 46, 49, 141, 151 (each a fall or equal; measured) | merges 4 and 7 |
+| `tests/lint/proseNumerics.test.js`, the line pin of `{town.pressure}` in `LandingArtifacts.jsx` (red at the base) | as the landing's STATE gives it | not re-aimed: a pin for the one signing | merge 7 (the landing's STATE leaves it for the joiner) |
+
+### RESUME PLAN (FIFTH JOIN D 2; kept current; IT REPLACES FIFTH JOIN D 1's BELOW)
+
+1. Read COMMON-TWENTIETH.md, `prompts/START-SUCCESSOR.txt`, `prompts/START-JOIN-LOOK-FIRST.txt`, T-49 point 12, T-51
+   point 1 (b), T-52 points 2 (aq), (at) and 4 (a), and the twenty-first chair's file
+   (`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the record) for every entry naming this seat.
+2. A full clone, `npm ci`. The lane's pushed tip holds batch one and STATE alone.
+3. THE BATCH (merges 4 to 7 above) WAITS ON THE CHAIR'S RULING of the stop. When ruled to go on: the four merges again
+   (from `d2-batch-two-local` if the container holds it, else remade by the table), each at the sha named and no other;
+   then the security folder whole by name once at the tip, rule (c) for any case beyond the join's own two (or JOIN WAIT
+   1's lane as the first merge, when the chair names it); `tests/lint` and `tests/design` whole against the base's red
+   titles; the first paint (`npm run build`, the entry's static closure by a scratch copy of
+   `tests/build/vendorPdfLazy.test.js`'s own BFS, raw, gzip 9, Brotli 11) beside the base's 1,307,895 / 411,429 /
+   344,409; push by the explicit refspec; one line; END THE TURN.
+4. Later tips come by the chair's message. THE CHAIR MAY STOP EVERY SEAT at the week's line: push what passes, one line.
+
+## FIFTH JOIN D 1 (the record as it left it)
 
 Seat: FIFTH JOIN D 1, a joiner seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe).
 Session: session_01ACmDYXhULVHwAyURjibxJn. Seated on 2026-12-15, before 08:42 UTC (the first time read by `date -u`).
