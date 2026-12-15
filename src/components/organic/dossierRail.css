@@ -113,7 +113,7 @@
 
     /* HIDDEN (E-57, E-65; the chair's message of 00:57 UTC, point 5): THE RIBBON ALONE sticks out from the sheet's side at the box's
        place, pinned as the box is, wholly outside the sheet (54 by 24 px, the pressable area, its top 10 px below the box's); nothing
-       else of the box is painted, and the sheet does not move. Its name is spoken and never drawn. */
+       else of the box is painted; the sheet is centred (FIRST SCREEN 4, unit 3). Its name is spoken and never drawn. */
     .lk-dr:has(> details:not([open])) { width: 54px; max-height: none; padding: 0; overflow: visible; background: none; border-image: none; }
     .lk-dr > details:not([open]) > summary { display: block; width: 54px; min-height: 0; height: 24px; margin: 10px 0 0; padding: 0; border: 0; }
     .lk-dr > details:not([open]) .lk-dr__label, .lk-dr > details:not([open]) .lk-dr__hide { display: none; }
@@ -157,27 +157,46 @@
 
 @keyframes lk-dr-away { to { opacity: 0; visibility: hidden; } }
 
-/* THE SHEET'S PLACE AND WIDTH ARE THE WINDOW'S ALONE (the chair's message of 00:57 UTC, point 4), on every face that draws the
+/* THE SHEET'S PLACE AND WIDTH ARE THE WINDOW'S AND THE BOX'S OPEN STATE (the chair's message of 00:57 UTC, point 4; T-35 point
+   2 (b)), on every face that draws the
    dossier's card, with bookmarks or without, open or hidden, on every tab. Where the window holds the box (13rem) and its far band
-   (2.5rem) beside the sheet at the sheet's own cap (its container's width), the sheet stays centred; where it does not, the sheet
+   (2rem) beside the sheet at the sheet's own cap (its container's width), the sheet stays centred; where it does not, the sheet
    stands aside toward the other side by what is missing; where the window cannot hold the sheet at its cap beside the box, the
-   sheet narrows whole, keeping 3rem at its far side. The card's horizontal clip goes to the tab's column while the box stands, so
+   sheet narrows whole, keeping 1rem at its far side. HIDDEN, OR NO BOX, THE SHEET IS CENTRED (unit 3, below). The card's horizontal clip goes to the tab's column while the box stands, so
    the box may stick out past the card.
    ONE ELEMENT A FACE TAKES THE PLACE (FIRST SCREEN 4; the chair's T-35 point 4 (b)): the card itself, or, on a face where a dark bar
    and a notice line stand above the card and outside it (a made draft on Create, GenerateWizard.jsx), the wrapper that holds the
    three, `.lk-sheet-place`, its cap handed as `--lk-sheet-cap`; the card inside such a wrapper fills it. So the bar, the line and
    the card have one place and one width at every state. */
-.lk-dossier-card, .lk-sheet-place { --lk-bm-box: 13rem; --lk-bm-room: calc(var(--lk-bm-box) + 2.5rem); --lk-bm-far: 3rem; }
+/* THE BOX'S LEAST WIDTH (FIRST SCREEN 4, unit 4; the chair's T-35 point 4 (e)): 12rem, measured: the longest common entry on one
+   line, "Knowledge & information" in the list's own type (144 px), and the box's padding (48 px); the maker's longest action, "Edit
+   (Cartographer)", is 114 px. A longer entry wraps. Its far band keeps 2rem, and the sheet's other side 1rem: so where the window
+   holds the box, its band and the sheet at its cap (1,440 and wider), the sheet keeps its cap; only below that does it narrow. */
+.lk-dossier-card, .lk-sheet-place { --lk-bm-box: 12rem; --lk-bm-room: calc(var(--lk-bm-box) + 2rem); --lk-bm-far: 1rem; }
 @media (min-width: 80rem) {
+  /* HIDDEN, OR NO BOX ON THIS PAGE (FIRST SCREEN 4, unit 3; the owner's word, T-35 point 2 (b)): the sheet centred, at its cap or the
+     room, whichever is less. */
   .lk-dossier-card, .lk-sheet-place {
-    --_lk-w: min(100%, var(--lk-sheet-cap, 100%), 100vw - var(--lk-bm-room) - var(--lk-bm-far));
+    --_lk-w: min(100%, var(--lk-sheet-cap, 100%));
     box-sizing: border-box; width: var(--_lk-w);
+    margin-left: calc((100% - var(--_lk-w)) / 2);
+  }
+  /* THE BOX STANDS OPEN: where the margin cannot hold the box and its band, the sheet stands aside, as ruled. */
+  .lk-dossier-card:where(:has(.lk-dr-frame--box .lk-dr > details[open])),
+  .lk-sheet-place:where(:has(.lk-dr-frame--box .lk-dr > details[open])) {
+    --_lk-w: min(100%, var(--lk-sheet-cap, 100%), 100vw - var(--lk-bm-room) - var(--lk-bm-far));
     margin-left: calc(max(var(--lk-bm-room), (100vw - var(--_lk-w)) / 2) - (100vw - 100%) / 2);
   }
-  .lk-dossier-card:has(.lk-dr-frame--right), .lk-sheet-place:has(.lk-dr-frame--right) {
+  .lk-dossier-card:where(:has(.lk-dr-frame--box.lk-dr-frame--right .lk-dr > details[open])),
+  .lk-sheet-place:where(:has(.lk-dr-frame--box.lk-dr-frame--right .lk-dr > details[open])) {
     margin-left: calc(100vw - max(var(--lk-bm-room), (100vw - var(--_lk-w)) / 2) - var(--_lk-w) - (100vw - 100%) / 2);
   }
-  .lk-sheet-place .lk-dossier-card, .lk-sheet-place .lk-dossier-card:has(.lk-dr-frame--right) { width: auto; margin-left: 0; }
+  /* THE SLIDE: one short move of the sheet and all that stands with it, about a fifth of a second, only after a press of "Hide" or
+     the ribbon on this page (never on arrival, never on the window's resize); nothing moves under reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .lk-dossier-card:where(:has(.lk-dr-frame--slide)), .lk-sheet-place:where(:has(.lk-dr-frame--slide)) { transition: margin-left 200ms ease-out; }
+  }
+  .lk-sheet-place .lk-dossier-card { width: auto; margin-left: 0; transition: none; }
   .lk-dossier-card:has(.lk-sl-sheet > .lk-dr-pin) { overflow-x: visible; overflow-y: clip; }
 }
 

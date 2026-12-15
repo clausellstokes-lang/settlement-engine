@@ -42,6 +42,20 @@ async function makerPage(page) {
   await expect(page.locator('aside.lk-dr')).toHaveCount(1);
 }
 const scrollTo = async (page, y) => { await page.evaluate((to) => window.scrollTo(0, to), y); await page.waitForTimeout(400); };
+/** THE SHEET'S PLACE BY THE BOX'S OPEN STATE (FIRST SCREEN 4, unit 3; the owner's word, T-35 point 2 (b)): open where the margin
+ * cannot hold the box, aside; hidden, centred; at 1,440 and 1,920 the sheet's width the same in both states, and the tab's text
+ * measure (the column's width) with it; at 1,920 the left edge equal in both states. */
+async function placeFaults(page, w, open, shut) {
+  const mid = await page.evaluate(() => document.documentElement.clientWidth / 2);
+  const centred = (c) => Math.abs(c.left + c.width / 2 - mid) <= 1;
+  const out = [];
+  if (!centred(shut.card)) out.push(`${w}: hidden, the sheet is not centred (${Math.round(shut.card.left)}+${Math.round(shut.card.width)})`);
+  if (w <= 1440 && centred(open.card)) out.push(`${w}: open, the sheet stands centred where the margin cannot hold the box`);
+  if (Math.abs(open.card.width - shut.card.width) > 0.5) out.push(`${w}: the sheet ${Math.round(open.card.width)} wide open, ${Math.round(shut.card.width)} hidden`);
+  if (open.column && shut.column && Math.abs(open.column.width - shut.column.width) > 0.5) out.push(`${w}: the tab's measure ${Math.round(open.column.width)} open, ${Math.round(shut.column.width)} hidden`);
+  if (w >= 1920 && Math.abs(open.card.left - shut.card.left) > 0.5) out.push(`${w}: the sheet's left ${Math.round(open.card.left)} open, ${Math.round(shut.card.left)} hidden`);
+  return out;
+}
 
 /** The boxes that matter, and which of the box's controls are not the topmost element at their own centres. */
 function measure() {
@@ -130,15 +144,42 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
       await page.locator('aside.lk-dr summary').click();
       await page.waitForTimeout(300);
       const shut = await page.evaluate(measure);
-      if (Math.abs(shut.card.left - rest.card.left) > 0.5 || Math.abs(shut.card.width - rest.card.width) > 0.5) faults.push(`${w}: hidden, the sheet moves (${Math.round(rest.card.left)}+${Math.round(rest.card.width)} to ${Math.round(shut.card.left)}+${Math.round(shut.card.width)})`);
+      faults.push(...await placeFaults(page, w, rest, shut));
       if (shut.hide.right > shut.card.left + 1) faults.push(`${w}: hidden, the ribbon stands over the sheet (its right ${Math.round(shut.hide.right)}, the sheet ${Math.round(shut.card.left)})`);
       const painted = await page.evaluate(() => { const cs = getComputedStyle(document.querySelector('aside.lk-dr')); return cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.borderImageSource !== 'none'; });
       if (painted) faults.push(`${w}: hidden, the box still paints paper`);
       await page.locator('aside.lk-dr summary').click();
       await page.evaluate(() => document.activeElement?.blur());
       await page.waitForTimeout(300);
+      // open again: aside again, where it stood
+      const again = await page.evaluate(measure);
+      if (Math.abs(again.card.left - rest.card.left) > 0.5) faults.push(`${w}: open again, the sheet at ${Math.round(again.card.left)}, first at ${Math.round(rest.card.left)}`);
     }
     expect(faults).toEqual([]);
+  });
+
+  // THE STORED CHOICE BEFORE FIRST PAINT (unit 3): a reader who hid the box arrives to the sheet centred, and never sees it stand
+  // aside and slide: every frame from the card's first, at 1,440, reads the card at its centred place.
+  test('a reader who hid the box arrives centred: no frame shows the sheet aside', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await makerPage(page);
+    await page.locator('aside.lk-dr summary').click();
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => localStorage.getItem('sf:dossier:rail'))).toBe('shut');
+    await page.addInitScript(() => {
+      window.__lefts = [];
+      const tick = () => { const c = document.querySelector('.lk-dossier-card'); if (c) window.__lefts.push(Math.round(c.getBoundingClientRect().left)); if (window.__lefts.length < 240) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+    await page.reload();
+    await expect(page.locator('aside.lk-dr')).toHaveCount(1);
+    await page.waitForTimeout(1500);
+    const lefts = await page.evaluate(() => window.__lefts);
+    const centred = await page.evaluate(() => { const c = document.querySelector('.lk-dossier-card').getBoundingClientRect(); return Math.round(c.left); });
+    expect(lefts.length, 'presence control: frames with the card were read').toBeGreaterThan(5);
+    expect([...new Set(lefts)], 'every frame at the centred place').toEqual([centred]);
+    const off = await page.evaluate(() => { const c = document.querySelector('.lk-dossier-card').getBoundingClientRect(); return Math.abs(c.left + c.width / 2 - document.documentElement.clientWidth / 2); });
+    expect(off, 'the place read is the centred one').toBeLessThanOrEqual(1);
   });
 
   // A MADE DRAFT ON CREATE (FIRST SCREEN 4, unit 2; the chair's T-35 point 4 (b) and (c)): the first page every visitor sees.
@@ -172,16 +213,18 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
       const box = (el) => { const b = el.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, width: b.width }; };
       let bar = document.querySelector('button[title="Back to configuration"]');
       while (bar && getComputedStyle(bar).position !== 'sticky') bar = bar.parentElement;
-      return { bar: bar ? box(bar) : null, card: box(document.querySelector('.lk-dossier-card')), aside: box(document.querySelector('aside.lk-dr')) };
+      return { bar: bar ? box(bar) : null, card: box(document.querySelector('.lk-dossier-card')), aside: box(document.querySelector('aside.lk-dr')), column: box(document.querySelector('.lk-sl-column')) };
     });
     const faults = [];
     for (const [w, h] of WINDOWS) {
       await page.setViewportSize({ width: w, height: h });
+      const places = {};
       for (const state of ['open', 'hidden']) {
         await scrollTo(page, 0);
         if (state === 'hidden') { await page.locator('aside.lk-dr summary').click(); await page.evaluate(() => document.activeElement?.blur()); await page.waitForTimeout(400); }
         const rest = await read();
         if (!rest.bar) { faults.push(`${w} ${state}: Create's dark bar not found`); continue; }
+        if (state === 'open') places.open = rest; else faults.push(...await placeFaults(page, w, places.open, rest));
         // (a) one place, one width, to the pixel
         if (Math.round(rest.bar.left) !== Math.round(rest.card.left) || Math.round(rest.bar.right) !== Math.round(rest.card.right)) {
           faults.push(`${w} ${state}: the bar ${Math.round(rest.bar.left)}..${Math.round(rest.bar.right)}, the card ${Math.round(rest.card.left)}..${Math.round(rest.card.right)}`);

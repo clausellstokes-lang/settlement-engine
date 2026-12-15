@@ -13,8 +13,10 @@ units 2 and 3). FIRST SCREEN 1, 2 and 3 are CLOSED; FIRST SCREEN 3's STATE stand
   this seat's own measure: the box case's row of pixels across the meeting (24 px inside the box through the card's edge pixel,
   mid-page) is ONE colour, 251,245,230, WITHIN 2 (the case's `NEAR` tightened from 6 to 2), on a saved page at 1,440 and 1,920 and
   on a made draft at 1,440 and 1,920. A plant (the box's paper back to #fffbf5) reds all four.
-- UNIT 2 (a made draft on Create): BUILT, below.
-- UNITS 3, 5, 4, 6, 7, 8: NOT BEGUN (the order: 3, then 5 by the seating message, then 4, 6, 7, 8).
+- UNIT 2 (a made draft on Create): BUILT AND PUSHED at `6157ce9b0` (below), one line to the chair.
+- UNITS 3 AND 4 (hidden re-centred; the box's least width): BUILT, below, one commit (unit 3's equal width at 1,440 rests on unit
+  4's figure: the order of the work, COMMON point 16 (b)).
+- UNITS 5, 6, 7, 8: NOT BEGUN (5 next, by the seating message).
 
 ## FIRST SCREEN 4: UNIT 2, A MADE DRAFT ON CREATE (01:55 to 02:20 UTC)
 THE MEASURE, at 1,440 by 900, every face that draws the card, what stands above it (left+width):
@@ -56,11 +58,47 @@ this seat's and is cured: `dossierRailLive` "MOUNTED BY THE PAGE ALONE" read a c
 `playerFilesAtRest` (f), red at the base too. Lint of the changed files clean.
 UNIT 7 (the 1 px strip): NOT cured by the hook; it is Create's bar's own pin (top 40.8 against the header's foot at 41): unit 7.
 
+## FIRST SCREEN 4: UNITS 4 AND 3 (02:27 to 02:38 UTC)
+UNIT 4, THE BOX'S LEAST WIDTH, MEASURED on a saved page in the box's own type: the maker's actions, longest "Edit (Cartographer)"
+114 px; the section names the look's pages print (the mock's rendered pages, `docs/samples/organic-craft/look-*.html`), the
+longest common ones "Knowledge & information" 144 px, "Entertainment & culture" 140, "Major Historical Events" 129; three heads
+of 39 to 43 letters ("Income sources: shares of the income listed", 242 px) are one-offs and wrap. With the box's padding (48 px):
+12rem (192 px). THE READING TAKEN (COMMON point 16 (b), named): the box 12rem; "the far side keeps 2rem" read as the box's far band
+(`--lk-bm-room` = the box + 2rem; the ground's left band is 38 px, so its last 6 px fall past the window at 1,440); the sheet's
+other side keeps 1rem (`--lk-bm-far`); so the sheet keeps its cap wherever the window holds the box, its band and the sheet
+(1,440 and wider).
+| Window | Open: the sheet (left+width), the box | Hidden or no box: the sheet |
+|---|---|---|
+| 1,280 | 224+1040 (narrowed whole), the box 32..224 | centred, 40+1200 |
+| 1,366 | 224+1126 (narrowed whole), the box 32..224 | centred, 83+1200 |
+| 1,440 | 224+1200 (its cap, aside), the box 32..224 | centred, 120+1200 |
+| 1,536 | 224+1200 (aside), the box 32..224 | centred, 168+1200 |
+| 1,920 | 360+1200 (centred), the box 168..360 | centred, 360+1200 |
+(By the rule, a container of 1,200 or more: the saved page and the made draft. Measured by the case at 1,440 and 1,920.)
+UNIT 3, HIDDEN RE-CENTRED (`dossierRail.css`): the place rule's default is now the sheet centred at its cap or the room; the
+aside rule applies only where the box stands OPEN (`:has(.lk-dr-frame--box .lk-dr > details[open])`, wrapped in `:where` so the
+card inside Create's wrapper still fills it); mirrored at the right. THE SLIDE: `margin-left` over 200 ms, ease-out, only where
+the frame carries `lk-dr-frame--slide`, which `DossierRail.jsx` sets at the first press of "Hide" or the ribbon (never on arrival
+or a resize); none under reduced motion. The width does not transition, so nothing inside the sheet reflows during the slide
+(at 1,440 and wider the width is the same in both states; below it, the width takes its cap at once). THE STORED CHOICE: read in
+the rail's ref as it first stands, in the commit, before first paint (unchanged); a page with no save reads no key.
+THE CASES, red first, in `e2e/dossier-bookmarks-box.spec.js`: the saved page's case (6) RE-AIMED from "hidden, the sheet does not
+move" to the ruling, and open again where it first stood; the made draft's case the same; a new case, a reader who hid the box
+arrives centred (every animation frame from the card's first reads its centred place). RED on the pushed tip's two source files:
+"1440: hidden, the sheet is not centred (248+1144)" on both faces, the arrival 100 px off centre. GREEN: 3 of 3. PLANTS, each out,
+sha256 equal: the box at 13rem ("1440: the sheet 1184 wide open, 1200 hidden"; "the tab's measure 1182 open, 1198 hidden"); the
+stored key read 50 ms late (a frame aside). A plant of the slide always on did NOT red the arrival case: on arrival the stored
+choice lands in the same commit as the box's class, so no aside state is computed; the gate guards a resize and a later mount.
+READ BY NAME: the frame's ten files (with `dossierBarLive`, `wizardOutputToolbar`, `generateWizard.smoke`): 108 green, 14 red,
+exactly FIRST SCREEN 3's struck list. Lint of the changed files clean.
+
 ## FIRST SCREEN 4: SIGNED BY THE SEAT (N-96)
 | File | Old | New | Cause |
 |---|---|---|---|
 | `e2e/dossier-bookmarks-box.spec.js` | `NEAR = 6` | `NEAR = 2` | the chair's measure, one colour within 2 (a tightening) |
 | the made draft's case | the box on a made draft | four section heads laid in where none lists | this tree lists nothing on a made draft |
+| the box case (6) | "hidden, the sheet does not move" | hidden centred, open aside, width equal at 1,440 and 1,920 | the owner's word, T-35 point 2 (b) |
+| `dossierRail.css` | the box 13rem, its band 2.5rem, the far side 3rem | 12rem, 2rem, 1rem | unit 4's measure and reading |
 
 ## FIRST SCREEN 4: FOR THE JOINER
 `src/components/GenerateWizard.jsx`: one wrapper round the bar, the notice and the dossier (a div opened before the toolbar's
@@ -73,12 +111,7 @@ comment, closed after the Suspense), nothing else moved. `WizardOutputToolbar.js
 2. Browser cases: a scratch config outside the repository (testDir this repo's `e2e`, `/opt/pw-browsers/chromium`, traces off, one
    worker, no webServer) with the two dev servers started by hand (`npx vite --mode e2e --port 5173`; and 5174 with the three
    environment values of `playwright.config.js`), a `node_modules` link beside any scratch spec.
-3. UNIT 3, HIDDEN RE-CENTRED: the place rule of `dossierRail.css` (`.lk-dossier-card, .lk-sheet-place`) follows whether the box
-   stands open: open, today's rule; hidden or no box, centred, width min(cap, the window's room); a slide of about 0.2 s of the
-   one element that takes the place (`margin-left` transition; none under reduced motion); the key `sf:dossier:rail` read before
-   first paint (where the rail first stands, as `railRef` reads it today, or earlier by a class the frame sets at mount). The
-   box case's (6) "the sheet does not move" re-aimed to the ruling; add 1,440 open aside, hidden centred, open aside; 1,920 left
-   edge equal; the tab's text measure equal; on both faces.
+3. UNITS 3 AND 4: done (above).
 4. UNIT 5, THE SECOND OUTLINE: `scripts/generate-wash-outlines.mjs`, a row of its own after the dossier's; the box's border image
    takes it; the chair's measure (each free side wanders at least 10 px with at least 3 turns; no 48 px straight within 1 px).
 5. Units 4, 6, 7 and the close, as the start file words them.
