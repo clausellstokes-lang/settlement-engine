@@ -1,0 +1,171 @@
+/**
+ * e2e/dossier-sheet-head.spec.js: ONE SHEET, ONE OUTLINE (the owner's words of 2026-12-15: "The black back and the paper
+ * should be considered one and the same ... rather consider it all the same paper (fade included) where the black bar is
+ * simply turned black continuous and seamless"; the twentieth chair's ruling to DOSSIER GROUND 6, points 2, 3 and 5).
+ * It replaces e2e/dossier-bar-fade.spec.js, which asserted the bar's own mask (DOSSIER GROUND 5's unit 2).
+ *
+ * Both dark bars of a settlement's page (a made draft's, a saved page's) and a shared page's, at 1,440, 1,920 and 390, at
+ * rest. Read by PAINTED PIXELS: THE SHEET ALONE (the card with its paper, and the bar with its dark, every word and control
+ * and everything else hidden), shot on white and on black, so that each pixel gives the sheet's own alpha and colour.
+ *
+ * (b) ONE CURVE ALONG EACH SIDE: from the bar's top to 200 px below its foot, the sheet's half-strength line beside the
+ *     card moves at the bar's foot by no more than it moves anywhere else along that run (its own noise), plus a pixel.
+ *     And the dark runs to that one edge: on every row of the bar's middle, 2 px inside the sheet's half-strength line
+ *     (where the window holds it) the sheet's colour is the dark, not the paper (no box of the bar's own inside the paper).
+ * (c) NO STRAIGHT EDGE ON ANY SIDE OF THE DARK: over the bar's top the dark dissolves upward (from nine tenths to one tenth
+ *     over 8 px at the least, its median) along a line that wanders 6 px at the least (4 on a phone's narrower sheet,
+ *     whose width holds about one period of the outline's noise); at each end in the window it
+ *     dissolves outward over 8 px at the least on every row.
+ * (d) AT THE FOOT THE COLOUR RUNS ONE WAY WITH NO STEP: down each of five columns clear of the words, from 3 px under the
+ *     lowest word or control to the search line, the colour only lightens (a level of give), from the dark to the paper,
+ *     and no one pixel carries half the change or more.
+ * (e) EVERY WORD AND CONTROL STANDS ON THE FULL DARK: round every child of the bar, 3 px out, where the bar's box is.
+ * Each read carries its presence control.
+ */
+import { test, expect } from '@playwright/test';
+import sharp from 'sharp';
+import { makeSettlement, prepare, settle, ACTIONS } from './support/pageProof.js';
+import { CONFIGURED_URL } from '../playwright.config.js';
+
+const FACES = [
+  { id: 'made', path: '/create', action: 'forgeTown', server: 'e2e' },
+  { id: 'saved', path: '/settlements/proof-save-1', who: 'free', seed: ['save'], server: 'e2e' },
+  { id: 'shared', path: '/gallery/dunham', server: 'configured' },
+];
+const WIDTHS = [1440, 1920, 390];
+const SHEET = (ground) => `body { background: ${ground} !important; } body * { visibility: hidden !important; }
+  .dossier-ground, [data-dark-bar] { visibility: visible !important; }`;
+
+async function shot(page) {
+  const png = await page.screenshot({ animations: 'disabled', caret: 'hide' });
+  const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
+  return { info, g: (x, y) => data[(y * info.width + x) * info.channels + 1] };
+}
+
+for (const face of FACES) {
+  for (const width of WIDTHS) {
+    test(`${face.id} at ${width}: one sheet, one outline, the bar its dark head (one curve, no straight edge, one-way foot, full dark round the words)`, async ({ browser }) => {
+      test.setTimeout(150_000);
+      const phone = width < 600;
+      const ctx = await browser.newContext({ viewport: { width, height: phone ? 844 : 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce', isMobile: phone, hasTouch: phone });
+      const page = await ctx.newPage();
+      const st = await makeSettlement(process.cwd());
+      await prepare(page, face, st, `${face.id}@${width}`);
+      await page.goto((face.server === 'configured' ? CONFIGURED_URL : '') + face.path, { waitUntil: 'load', timeout: 45_000 });
+      await settle(page);
+      if (face.action) { await ACTIONS[face.action](page); await settle(page); }
+      await page.locator('[role="tabpanel"][id^="sf-panel-"]').first().waitFor({ timeout: 30_000 });
+      await settle(page);
+      // the bar's head and 200 px under its foot in the window
+      await page.evaluate(() => { const r = document.querySelector('[data-dark-bar]').getBoundingClientRect(); window.scrollTo({ top: Math.max(0, window.scrollY + r.top - 80), behavior: 'instant' }); });
+      await settle(page);
+      const g = await page.evaluate(() => {
+        const bar = document.querySelector('[data-dark-bar]');
+        const card = document.querySelector('.dossier-ground');
+        const search = document.querySelector('input[placeholder="Search this dossier"]');
+        if (!bar || !card || !search) return null;
+        const r = (e) => { const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
+        const kids = [...bar.querySelectorAll('*')].filter((e) => e.children.length === 0 || /^(BUTTON|A|INPUT)$/.test(e.tagName))
+          .map(r).filter((k) => k.r - k.l > 2 && k.b - k.t > 2 && k.r - k.l < (bar.getBoundingClientRect().width / 2));
+        return { bar: r(bar), card: r(card), search: r(search), kids };
+      });
+      expect(g, 'presence control: the bar, the card and the search line are on the page').not.toBeNull();
+      const tag = `${face.id}@${width}`;
+      let style = await page.addStyleTag({ content: SHEET('#fff') });
+      const white = await shot(page);
+      await style.evaluate((n) => n.remove());
+      style = await page.addStyleTag({ content: SHEET('#000') });
+      const black = await shot(page);
+      await style.evaluate((n) => n.remove());
+      const W = white.info.width, H = white.info.height;
+      const alpha = (x, y) => 1 - (white.g(x, y) - black.g(x, y)) / 255;
+      const tone = (x, y) => { const a = alpha(x, y); return a > 0.05 ? black.g(x, y) / a : null; };
+      const L = Math.round(g.card.l), R = Math.round(g.card.r), bT = Math.round(g.bar.t), bB = Math.round(g.bar.b);
+      const kidsLow = Math.max(...g.kids.map((k) => k.b));
+
+      // (b) one curve along each side
+      const yEnd = Math.min(H - 1, bB + 200);
+      expect(yEnd - bT, 'presence control: the run from the bar\'s top to under its foot is in the window').toBeGreaterThan(bB - bT + 60);
+      const foot = bB + 4;
+      for (const [side, x0, dir] of [['left', L - 1, -1], ['right', R, 1]]) {
+        const half = [];
+        for (let y = Math.max(bT, 0); y <= yEnd; y += 1) {
+          let x = x0; while (x >= 0 && x < W && alpha(x, y) >= 0.5) x += dir;
+          half.push({ y, d: Math.abs(x - x0) });
+        }
+        let noise = 0, atFoot = 0;
+        for (let i = 1; i < half.length; i += 1) {
+          const s = Math.abs(half[i].d - half[i - 1].d);
+          if (Math.abs(half[i].y - foot) <= 3) atFoot = Math.max(atFoot, s); else noise = Math.max(noise, s);
+        }
+        expect(atFoot, `${tag} (b) ${side}: the half-strength line's move at the bar's foot (its own noise elsewhere ${noise})`).toBeLessThanOrEqual(noise + 1);
+        const pale = [];
+        for (const { y, d } of half) {
+          const x = x0 + dir * (d - 2);
+          if (y < bT + 6 || y > bB - 6 || x + dir * 2 < 0 || x + dir * 2 >= W || d < 3) continue;
+          const c = tone(x, y);
+          if (c === null || c > 90) pale.push(`${y}:${c === null ? '-' : Math.round(c)}`);
+        }
+        expect(pale.slice(0, 6), `${tag} (b) ${side}: rows of the bar where the sheet's edge is not dark, of ${pale.length}`).toEqual([]);
+      }
+
+      // (c) no straight edge on any side of the dark: the head
+      const depths = [], line = [];
+      for (let x = Math.max(L + 8, 0); x < Math.min(R - 8, W); x += 4) {
+        let y9 = null, y1 = null, yh = null;
+        for (let y = bT + 2; y >= Math.max(0, bT - 60); y -= 1) {
+          const a = alpha(x, y);
+          if (y9 === null && a < 0.9) y9 = y;
+          if (yh === null && a < 0.5) yh = y;
+          if (a < 0.1) { y1 = y; break; }
+        }
+        if (y9 !== null && y1 !== null) { depths.push(y9 - y1); line.push(yh); }
+      }
+      expect(depths.length, 'presence control: the head read across the bar').toBeGreaterThan(20);
+      const med = [...depths].sort((a, b) => a - b)[depths.length >> 1];
+      expect(med, `${tag} (c) the head's dissolve, nine tenths to one tenth (median)`).toBeGreaterThanOrEqual(8);
+      expect(Math.max(...line) - Math.min(...line), `${tag} (c) the head's half-strength line wanders`).toBeGreaterThanOrEqual(phone ? 4 : 6);
+      // (c) the ends, where the window holds them: every row of the bar's middle dissolves outward over 8 px at the least
+      for (const [side, x0, dir] of [['left', L - 1, -1], ['right', R, 1]]) {
+        let hard = 0, rows = 0;
+        for (let y = bT + 6; y <= bB - 6; y += 1) {
+          let x = x0, x9 = null, x1 = null;
+          while (x >= 0 && x < W) { const a = alpha(x, y); if (x9 === null && a < 0.9) x9 = x; if (a < 0.1) { x1 = x; break; } x += dir; }
+          if (x9 === null || x1 === null) continue;
+          rows += 1; if (Math.abs(x1 - x9) < 8) hard += 1;
+        }
+        if (rows) expect(hard, `${tag} (c) ${side} end: rows whose dissolve is under 8 px, of ${rows}`).toBe(0);
+      }
+
+      // (d) at the foot the colour runs one way
+      const top = Math.ceil(kidsLow) + 3, bottom = Math.floor(g.search.t) - 1;
+      expect(bottom - top, 'presence control: room between the words and the search line').toBeGreaterThan(4);
+      const cols = [];
+      for (let x = L + 12; x < R - 12 && cols.length < 40; x += 7) if (!g.kids.some((k) => x >= k.l - 4 && x <= k.r + 4)) cols.push(x);
+      const pick = [0, 0.25, 0.5, 0.75, 1].map((f) => cols[Math.round(f * (cols.length - 1))]);
+      expect(cols.length, 'presence control: columns clear of the words').toBeGreaterThan(4);
+      for (const x of pick) {
+        const run = []; for (let y = top; y <= bottom; y += 1) run.push(tone(x, y));
+        const total = run[run.length - 1] - run[0];
+        expect(total, `${tag} (d) x ${x}: from the dark to the paper`).toBeGreaterThan(150);
+        let back = 0, big = 0;
+        for (let i = 1; i < run.length; i += 1) { back = Math.max(back, run[i - 1] - run[i]); big = Math.max(big, run[i] - run[i - 1]); }
+        expect({ back: back <= 3, step: big < total / 2 }, `${tag} (d) x ${x}: one way (back ${back.toFixed(1)}), no step (largest ${big.toFixed(1)} of ${total.toFixed(1)})`).toEqual({ back: true, step: true });
+      }
+
+      // (e) full dark round every word and control
+      const light = [];
+      for (const k of g.kids) {
+        for (let y = Math.round(k.t) - 3; y <= Math.round(k.b) + 3; y += 1) {
+          for (let x = Math.round(k.l) - 3; x <= Math.round(k.r) + 3; x += 1) {
+            const edge = y < k.t || y > k.b || x < k.l || x > k.r;
+            if (!edge || x < g.bar.l || x >= g.bar.r || y < g.bar.t || y >= g.bar.b || x < 0 || y < 0 || x >= W || y >= H) continue;
+            if (alpha(x, y) < 0.96 || black.g(x, y) > 45) light.push(`${x},${y}`);
+          }
+        }
+      }
+      expect(light.slice(0, 6), `${tag} (e) light pixels round the words, of ${light.length}`).toEqual([]);
+      await ctx.close();
+    });
+  }
+}

@@ -17,7 +17,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { outline, drift, OUT_DIR, fnv } from '../../scripts/generate-wash-outlines.mjs';
+import { outline, drift, OUT_DIR, fnv, SETTINGS } from '../../scripts/generate-wash-outlines.mjs';
 import { WASH_NAMES } from '../../src/config/pageBackgrounds.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
 
@@ -104,23 +104,34 @@ describe('the dossier\'s paper is drawn at a fixed size', () => {
       const l = reach ?? p.dl, r = reach ?? p.dr;
       // the middle slices: across the foot from the left band's end to the right band's start; down the sides from
       // the head band's end to the foot band's start (the ring's slices, one pixel deeper than the bands)
-      const x0 = l + 1, y0 = p.dt, q = w - (l + 1) - (r + 1), pp = h - p.dt - (p.db + 1);
+      // ONE SHEET, ONE OUTLINE (DOSSIER GROUND 6): the image's top slice is the head band and the sheet's top band (`top`
+      // rows more), which the paper's image keeps clear and the dark's (`--wash-dark`) holds alone
+      const top = p.dt + SETTINGS.dossier.top;
+      const x0 = l + 1, y0 = top, q = w - (l + 1) - (r + 1), pp = h - top - (p.db + 1);
       expect(q).toBeGreaterThan(0);
       expect(pp).toBeGreaterThan(0);
       const t = /<feTurbulence [^>]*>/.exec(s)?.[0] || '';
       expect(t).toContain('stitchTiles="stitch"');
       expect([/ x="([\d.]+)"/.exec(t)?.[1], / y="([\d.]+)"/.exec(t)?.[1], / width="([\d.]+)"/.exec(t)?.[1], / height="([\d.]+)"/.exec(t)?.[1]].map(Number)).toEqual([x0, y0, q, pp]);
       expect(s).toMatch(/<feTile [^>]*result="n"/);
-      // the core cut out: the image paints nothing over the box but its one edge pixel
-      expect(s).toContain(`M${x0} 0H${w - r - 1}V${h - p.db - 1}H${x0}Z`);
+      // the top slice and the core cut out: the paper's image paints nothing over the box but its one edge pixel, and
+      // nothing where the dark lies
+      expect(s).toContain(`M0 ${top}H${w}V${h}H0Z M${x0} ${top}H${w - r - 1}V${h - p.db - 1}H${x0}Z`);
     });
   }
-  it('the ring takes the head band from the corners: the slice and the widths carry the head band, the reach none', () => {
+  it('the ring takes the top slice (the head band and the sheet\'s top band) from the corners: the slice carries it, the reach none; the dark takes the same slice, its head band as its reach', () => {
     const css = readFileSync(join(OUT_DIR, 'wash-dossier.css'), 'utf8');
-    const p = o.params;
-    expect(css).toContain(`--wash-paper-slice: ${p.dt} ${p.dr + 1} ${p.db + 1} ${p.dl + 1};`);
-    expect(css).toContain(`--wash-paper-band: ${p.dt}px ${p.dr + 1}px ${p.db + 1}px ${p.dl + 1}px;`);
+    const p = o.params, t = p.dt + SETTINGS.dossier.top;
+    expect(css).toContain(`--wash-paper-slice: ${t} ${p.dr + 1} ${p.db + 1} ${p.dl + 1};`);
+    expect(css).toContain(`--wash-paper-band: ${t}px ${p.dr + 1}px ${p.db + 1}px ${p.dl + 1}px;`);
     expect(css).toContain(`--wash-paper-reach: 0 ${p.dr}px ${p.db}px ${p.dl}px;`);
+    expect(css).toContain(`--wash-paper-sides: ${p.dr + 1}px ${p.db + 1}px ${p.dl + 1}px; --wash-dark-band: 100% ${p.dr + 1}px 0 ${p.dl + 1}px; --wash-dark-reach: ${p.dt}px ${p.dr}px 0 ${p.dl}px;`);
+    // the dark's image: the same size, the same noise, its top slice alone
+    const dark = /--wash-dark: (url\("[^"]*"\))/.exec(css)?.[1];
+    expect(dark, 'the dark\'s image').toBeTruthy();
+    expect(root(dark)).toBe(root(o.desk));
+    expect(/<feTurbulence [^>]*>/.exec(body(dark))?.[0]).toBe(/<feTurbulence [^>]*>/.exec(body(o.desk))?.[0]);
+    expect(body(dark)).toContain(`M0 0H${/ width="(\d+)"/.exec(root(dark))[1]}V${t}H0Z`);
   });
   it('the card repeats the middle slices whole (round), never stretching them', () => {
     const rule = /\.page-wash\[data-sheet="dossier"\] \.dossier-ground \{\s*border-image:([^;]+);/.exec(sheet);

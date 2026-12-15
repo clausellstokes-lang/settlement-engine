@@ -36,7 +36,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, unlinkSync, exists
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WASH_NAMES } from '../src/config/pageBackgrounds.js';
-import { semantic } from '../src/design/tokens.js';
+import { semantic, color } from '../src/design/tokens.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_DIR = join(ROOT, 'src/styles/wash');
@@ -65,8 +65,17 @@ export const ease = (slope) => Array.from({ length: 33 }, (_, i) => {
 // a fixed box: the ring's corners hold the head and the foot, and between them one middle slice across and one down,
 // each as many of the noise's own periods as `cells` names ([across, down], desk and phone), so that the noise, stitched
 // to that slice and tiled, repeats with no seam and keeps its grain. Down, two periods make the box about one screen.
+// ONE SHEET, ONE OUTLINE (DOSSIER GROUND 6; the owner's word of 2026-12-15: "consider it all the same paper (fade
+// included) where the black bar is simply turned black continuous and seamless"). The dark bar at a settlement's head lies
+// INSIDE the sheet's one outline: the image's top slice (`top` rows under the head band) is the sheet's TOP BAND, drawn as
+// a second image of the same outline and the same noise, `--wash-dark`, in the bar's dark (`dark`), turning to the paper's
+// tone across its last `blend` rows; the paper's image keeps that slice clear, so the paper's sides begin where the dark's
+// end, row for row of one noise (no seam, no notch, and no paper under the dark). The head band (34, was 12) is the dark's
+// dissolve over the bar's top, at the depth the dark bars' own head had (DOSSIER GROUND 5). Each bar draws the top band
+// as its layer, its top slice stretched to the bar's height (src/styles/siteWash.css, section 6).
 export const SETTINGS = Object.freeze({
-  dossier: Object.freeze({ ...FINAL, side: [89, 101], head: [12, 12], foot: [114, 134], paper: semantic.pageBg, reach: 32,
+  dossier: Object.freeze({ ...FINAL, side: [89, 101], head: [34, 34], foot: [114, 134], paper: semantic.pageBg, reach: 32,
+    top: 90, blend: 10, dark: color['ink-900'],
     cells: Object.freeze({ desk: [2, 2], phone: [1, 2] }) }),
   // THE BOX'S OUTLINE (FIRST SCREEN 4, unit 5; T-34 point 2 (c) and point 5 (g); T-36 point 2): the bookmarks' box beside the
   // dossier's sheet, about 12rem wide and as tall as what it holds. Its own bands, sized to the box (the far one inside the 2rem
@@ -78,16 +87,6 @@ export const SETTINGS = Object.freeze({
   // half-strength line where it was: the one profile in its 30 px band fails the box's own case of an organic edge
   // (e2e/dossier-box-outline.spec.js), brought to the chair (DOSSIER GROUND 4's STATE).
   'dossier-box': Object.freeze({ ...FINAL, slope: 1.7, amp: 1.25, f: 0.035, oct: 3, side: [28, 32], head: [24, 32], foot: [28, 36], paper: semantic.pageBg, of: 'dossier' }),
-  // THE DARK BARS' FADE (DOSSIER GROUND 5; the twentieth chair's T-46 point 3 (f) and T-49 point 9 (a)): the dark at a
-  // settlement's head (a saved or shared page's bar and a made draft's) is drawn behind the bar as its own layer, past
-  // its box, through this mask (`--wash-bar`, written into the dossier's file by `of`). The one profile's slope and ease;
-  // its noise gentler and finer (amplitude 0.6, frequency 0.014), found by trial: at the profile's own 0.9 a band this
-  // short draws a torn edge, and the head must wander at a phone's width too (e2e/dossier-bar-fade.spec.js). ITS ENDS: a
-  // band of 28 px wholly past the box, so the dark is full at the box's edge and gone 28 px out, inside the paper's band
-  // and short of its half-strength line (33 px out at its innermost). ITS HEAD: 34 px upward, its dissolve about 28 deep
-  // and its half-strength line wandering. ITS FOOT: a melt of 14 px into the paper, `fo` of them past the box (the rest
-  // inside its padding, under no word or control).
-  'dossier-bar': Object.freeze({ ...FINAL, amp: 0.6, f: 0.014, side: [28, 28], head: [34, 34], foot: [14, 14], fo: 6, bar: true, of: 'dossier' }),
   // THE FOOTER'S STRIP FADES AT ITS HEAD (DOSSIER GROUND 5; the twentieth chair's T-46 point 3 (f), its extension, and
   // T-49 point 13 (c)): the site's strip at the window's foot, on every page that stands on the picture, loses the line
   // across its head and dissolves upward through this mask (`--wash-strip`, written into every page's file: `every`), the
@@ -117,16 +116,23 @@ export function params(name, c = SETTINGS[name] || FINAL) {
  *  `x`, `y`, `q` across, `pp` down), the image takes that size, its noise is stitched to the slice and tiled over the
  *  image, and the core (the box but its one edge pixel) is cut out, so the image paints nothing over the box. Without
  *  it, the sample's own frame. */
-export function svg(p, flood = '#fff', box = null) {
+export function svg(p, flood = '#fff', box = null, dark = null) {
   const k2 = p.slope, k3 = 2 * p.amp * p.slope, k4 = p.slope * (-0.5 - p.amp) + 0.5;
   const g = (id, x1, y1, x2, y2) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0"/><stop offset="1" stop-opacity="0"/></linearGradient>`;
   const noise = box
     ? `<feTurbulence type="fractalNoise" baseFrequency="${p.fx} ${p.fy}" numOctaves="${p.oct}" seed="${p.seed}" stitchTiles="stitch" x="${box.x}" y="${box.y}" width="${box.q}" height="${box.pp}" result="t"/><feTile in="t" result="n"/>`
     : `<feTurbulence type="fractalNoise" baseFrequency="${p.fx} ${p.fy}" numOctaves="${p.oct}" seed="${p.seed}" result="n"/>`;
+  // the paper's image keeps clear its top slice (`box.t` rows: the head band and the sheet's top band) and the core; the
+  // dark's image is that top slice alone
   const cut = box
-    ? `<clipPath id="c"><path clip-rule="evenodd" d="M0 0H${box.w}V${box.h}H0Z M${box.x} 0H${box.x + box.q}V${box.y + box.pp}H${box.x}Z"/></clipPath>`
+    ? `<clipPath id="c"><path clip-rule="evenodd" d="${dark ? `M0 0H${box.w}V${box.t}H0Z` : `M0 ${box.t}H${box.w}V${box.h}H0Z M${box.x} ${box.t}H${box.x + box.q}V${box.y + box.pp}H${box.x}Z`}"/></clipPath>`
     : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${box ? box.w : '100%'}" height="${box ? box.h : '100%'}"><defs>${cut}`
+  // the dark's colour: its own tone, turning to the paper's across its last `blend` rows (the alpha is the one outline's)
+  const tone = dark
+    ? `<linearGradient id="v" gradientUnits="userSpaceOnUse" x1="0" y1="${box.t - dark.blend}" x2="0" y2="${box.t}"><stop offset="0" stop-color="${dark.tone}"/><stop offset="1" stop-color="${flood}"/></linearGradient>`
+    : '';
+  const shape = `<g mask="url(#y)"><rect width="100%" height="100%" fill="#fff" mask="url(#x)"/></g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${box ? box.w : '100%'}" height="${box ? box.h : '100%'}"><defs>${cut}${tone}`
     + g('l', 0, 0, p.dl, 0) + g('r', 0, 0, -p.dr, 0) + g('t', 0, 0, 0, p.dt) + g('b', 0, 0, 0, -p.db)
     + `<mask id="x" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="#fff"/>`
     + `<rect width="${p.dl}" height="100%" fill="url(#l)"/><svg x="100%" overflow="visible"><rect x="-${p.dr}" width="${p.dr}" height="100%" fill="url(#r)"/></svg></mask>`
@@ -138,16 +144,19 @@ export function svg(p, flood = '#fff', box = null) {
     + `<feComposite in="e" in2="n" operator="arithmetic" k1="1" k2="-0.5" k3="0" k4="0.5" result="q"/>`
     + `<feComposite in="SourceGraphic" in2="q" operator="arithmetic" k1="0" k2="${k2.toFixed(4)}" k3="${k3.toFixed(4)}" k4="${k4.toFixed(4)}" result="m0"/>`
     + `<feComponentTransfer in="m0" result="m"><feFuncA type="table" tableValues="${ease(p.slope)}"/></feComponentTransfer>`
-    + `<feFlood flood-color="${flood}"/><feComposite in2="m" operator="in"/></filter></defs>`
-    + `<g filter="url(#f)"${box ? ' clip-path="url(#c)"' : ''}><g mask="url(#y)"><rect width="100%" height="100%" fill="#fff" mask="url(#x)"/></g></g></svg>`;
+    + `<feFlood flood-color="${dark ? '#fff' : flood}"/><feComposite in2="m" operator="in"/></filter>`
+    + (dark
+      ? `<mask id="a" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><g filter="url(#f)">${shape}</g></mask></defs>`
+        + `<rect width="100%" height="100%" fill="url(#v)" mask="url(#a)" clip-path="url(#c)"/></svg>`
+      : `</defs><g filter="url(#f)"${box ? ' clip-path="url(#c)"' : ''}>${shape}</g></svg>`);
 }
 
 /** The fixed box of a paper outline (`cells`): the ring's corners around one middle slice across (`q`, from the left
  *  band's slice to the right's) and one down (`pp`, from the head band to the foot band's slice), each a whole number of
  *  the noise's periods at its own frequency. `l` and `r` are the side slices' bands (on a phone, the reach). */
-function boxOf(p, l, r, [across, down]) {
-  const q = Math.round(across / p.fx), pp = Math.round(down / p.fy);
-  return { x: l + 1, y: p.dt, q, pp, w: l + 1 + q + r + 1, h: p.dt + pp + p.db + 1 };
+function boxOf(p, l, r, [across, down], top = 0) {
+  const q = Math.round(across / p.fx), pp = Math.round(down / p.fy), t = p.dt + top;
+  return { x: l + 1, y: t, t, q, pp, w: l + 1 + q + r + 1, h: t + pp + p.db + 1 };
 }
 
 /** A paper outline's ring: the image is sliced and drawn ONLY past the box (its sides and its foot; nothing above it and
@@ -155,8 +164,13 @@ function boxOf(p, l, r, [across, down]) {
  *  (`--wash-paper-reach`, the outset; `--wash-paper-band`, the widths, one pixel deeper; `--wash-paper-slice`, the
  *  slice in the image's px, as deep as the widths). The head band `t` lies in the top corners (the image is drawn at a
  *  fixed size and its middle slices repeat; the top edge between the corners is cut out of the image). */
-const ring = (l, r, b, t) => `--wash-paper-slice: ${t} ${r + 1} ${b + 1} ${l + 1}; --wash-paper-band: ${t}px ${r + 1}px ${b + 1}px ${l + 1}px; `
-  + `--wash-paper-reach: 0 ${r}px ${b}px ${l}px;`;
+// With a top band (`dt`, the head band): the paper's top width is the page's own (the rows the dark covers; siteWash.css
+// sets it), `--wash-paper-sides` its other three; the dark's image takes the same slice, all of its top slice over the
+// bar's layer and its head band above it (`--wash-dark-band`, `--wash-dark-reach`), and no foot; `--wash-dark-clip`, its
+// farthest reach, one length (the card's clip margin, which takes no calc in this browser).
+const ring = (l, r, b, t, dt = null) => `--wash-paper-slice: ${t} ${r + 1} ${b + 1} ${l + 1}; --wash-paper-band: ${t}px ${r + 1}px ${b + 1}px ${l + 1}px; `
+  + `--wash-paper-reach: 0 ${r}px ${b}px ${l}px;`
+  + (dt === null ? '' : ` --wash-paper-sides: ${r + 1}px ${b + 1}px ${l + 1}px; --wash-dark-band: 100% ${r + 1}px 0 ${l + 1}px; --wash-dark-reach: ${dt}px ${r}px 0 ${l}px; --wash-dark-clip: ${Math.max(l, r, dt)}px;`);
 
 /** The outline of one name: its parameters, both masks, and the stylesheet the product imports. */
 export function outline(name) {
@@ -168,10 +182,13 @@ export function outline(name) {
   const pp = { ...p, dt: Math.min(96, Math.round(p.dt * 0.8)), db: Math.round(p.db * 0.8), ...(own?.paper && { dl: 0, dr: 0 }) };
   const prop = own?.paper ? '--wash-paper' : '--wash-mask';
   const flood = own?.paper || '#fff';
-  const deskBox = own?.cells ? boxOf(p, p.dl, p.dr, own.cells.desk) : null;
-  const phoneBox = own?.cells ? boxOf(pp, own.reach, own.reach, own.cells.phone) : null;
+  const deskBox = own?.cells ? boxOf(p, p.dl, p.dr, own.cells.desk, own.top) : null;
+  const phoneBox = own?.cells ? boxOf(pp, own.reach, own.reach, own.cells.phone, own.top) : null;
   const desk = `url("data:image/svg+xml,${encodeURIComponent(svg(p, flood, deskBox))}")`;
   const phone = `url("data:image/svg+xml,${encodeURIComponent(svg(pp, flood, phoneBox))}")`;
+  // the sheet's top band, dark (ONE SHEET, ONE OUTLINE): the same outline and noise, its top slice alone
+  const darkOf = (q, bx) => (own?.dark ? `\n  --wash-dark: url("data:image/svg+xml,${encodeURIComponent(svg(q, flood, bx, { tone: own.dark, blend: own.blend }))}");` : '');
+  const top = (q, bx) => (own?.top ? bx.t : (own?.cells ? q.dt : 0));
   const pos = PHONE_POS[name];
   const sel = `.page-wash[data-wash="${name}"]`;
   // the outlines of the rows written into this page's file (`of`): a box's bands and its two images, the near side bare
@@ -179,11 +196,6 @@ export function outline(name) {
     const b = params(n);
     // the footer's strip's mask: its head band alone
     if (c.strip) return `\n  --wash-strip-dt: ${b.dt}px;\n  --wash-strip: url("data:image/svg+xml,${encodeURIComponent(svg(b))}");`;
-    // a dark bar's mask: its bands past the bar's box (the foot's `fo` alone), the mask itself
-    if (c.bar) {
-      return `\n  --wash-bar-dl: ${b.dl}px; --wash-bar-dr: ${b.dr}px; --wash-bar-dt: ${b.dt}px; --wash-bar-fo: ${c.fo}px;`
-        + `\n  --wash-bar: url("data:image/svg+xml,${encodeURIComponent(svg(b))}");`;
-    }
     const img = (q) => `url("data:image/svg+xml,${encodeURIComponent(svg(q, c.paper))}")`;
     return `\n  --wash-box-dl: ${b.dl}px; --wash-box-dr: ${b.dr}px; --wash-box-dt: ${b.dt}px; --wash-box-db: ${b.db}px;`
       + `\n  --wash-box-l: ${img({ ...b, dr: 0 })};\n  --wash-box-r: ${img({ ...b, dl: 0 })};`;
@@ -192,9 +204,9 @@ export function outline(name) {
     + `   run the script; \`--check\` fails on drift (tests/build/washOutlines.test.js). Imported by the page that stands on it.\n`
     + `   wash-${name}: page seed ${p.seed} (FNV-1a of "${name}:wash"), sides ${p.dl}/${p.dr}, head ${p.dt}, foot ${p.db}, freq ${p.fx} ${p.fy}; ${own ? `its own settings, ${own.paper ? 'the paper itself' : 'a mask'}` : 'final settings A'} */\n`
     + `${sel} {\n  --wash-dl: ${p.dl}px; --wash-dr: ${p.dr}px; --wash-dt: ${p.dt}px; --wash-db: ${p.db}px;\n`
-    + `  ${prop}: ${desk};${own?.paper ? `\n  ${ring(p.dl, p.dr, p.db, own.cells ? p.dt : 0)}` : ''}${boxes}\n}\n`
+    + `  ${prop}: ${desk};${own?.paper ? `\n  ${ring(p.dl, p.dr, p.db, top(p, deskBox), own.top ? p.dt : null)}` : ''}${darkOf(p, deskBox)}${boxes}\n}\n`
     + `@media (max-width: 600px) {\n  ${sel} { ${own?.paper ? `--wash-dl: ${own.reach}px; --wash-dr: ${own.reach}px; ` : ''}--wash-dt: ${pp.dt}px; --wash-db: ${pp.db}px;\n`
-    + `    ${prop}: ${phone};${pos ? ` --wash-phone-pos: ${pos};` : ''}${own?.paper ? `\n    ${ring(own.reach, own.reach, pp.db, own.cells ? pp.dt : 0)}` : ''} }\n`
+    + `    ${prop}: ${phone};${pos ? ` --wash-phone-pos: ${pos};` : ''}${own?.paper ? `\n    ${ring(own.reach, own.reach, pp.db, top(pp, phoneBox), own.top ? pp.dt : null)}` : ''}${darkOf(pp, phoneBox).replace('\n  ', '\n    ')} }\n`
     + `}\n`;
   return { name, params: p, phone: pp, desk, phoneMask: phone, css };
 }

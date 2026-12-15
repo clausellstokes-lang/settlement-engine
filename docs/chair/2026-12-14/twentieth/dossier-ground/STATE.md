@@ -45,6 +45,56 @@ THE BOX: `organic/DossierRail.jsx` pins the bookmarks' box under the foot of a s
 `--lk-sl-dock`; on a made draft it now finds no pinned bar and pins at `--lk-sl-dock`, as on a saved page. No line of
 `DossierRail.jsx` changed; the box's place is DRAFT ACTIONS 4's.
 
+### UNIT B: ONE SHEET, ONE OUTLINE (the chair's points 2 to 5), 10:20 to 11:00 UTC
+
+MEASURED (1,440 and 390): the saved and shared bar stands inside the card's top, one pixel in; the made draft's bar stands
+ABOVE the card at the card's exact width (the card's top its foot). The card draws the paper as its border image, reaching
+no higher than the card (a 12 px head softening in its corners). Under every bar the search line starts 4 to 5 px below
+the bar's foot, and the bar's words end 12 to 13 px above it: the blend has about 14 px to live in.
+THE FORM. ONE OUTLINE, TWO IMAGES OF IT. The generator's `dossier` row grows a TOP SLICE (`top: 90` rows under its head
+band) and writes, from the same outline and the same noise, the paper's image with that slice CLEAR (`--wash-paper`) and
+the dark's image that is that slice ALONE (`--wash-dark`: the bar's dark, `ink-900`, turning to the paper's tone across
+its last `blend: 10` rows). Each bar draws `--wash-dark` as its layer (`[data-dark-bar]::before`, `src/styles/siteWash.css`
+section 6) over the card's width, from the bar's top to 4 px under its foot, the top slice stretched to that height, its
+head band dissolving above the bar's top and its ends dissolving by the paper's own side bands; the card's paper begins
+its sides exactly there (`border-image-width: calc(var(--sheet-dark-h, 0px) + 4px) var(--wash-paper-sides)`), so the
+paper's first side row is the dark's next row of one noise: one curve, NO PAPER UNDER THE DARK (no pale rim), no line from
+dark to paper. `--sheet-dark-h` (the bar's foot under the card's top, where the bar stands inside the card) is handed by
+`OutputContainer.jsx`, a ref callback with its own cleanup on the card (the bar's own module may hold no hook:
+`dossierBarLive`'s guard, not touched). The card's clip margin is the dark's farthest reach, `--wash-dark-clip` (this
+browser takes no calc there: measured, every calc or max computes to 0).
+UNIT 2 LEFT: the generator's `dossier-bar` row and every `--wash-bar*` variable; its layer's mask; its clip on
+`--wash-bar-dt`; `e2e/dossier-bar-fade.spec.js`. KEPT, so no line of the two shared bar files moves: `--dark-bar-paint`
+and `--dark-bar-shadow` (each bar lays its own ground aside on a settlement's page); `--dark-bar-ground` stays declared
+in `WizardOutputToolbar.jsx` and `dossierBar.css` and is no longer read here (FOR THE JOINER: dead on this lane; DRAFT
+ACTIONS 4's files).
+THE DOSSIER'S OUTLINE GROWS (point 2: old beside new): head band 12 -> 34 (phone 10 -> 27); the image 795 x 737 -> 795 x
+849 (phone 366 x 709 -> 366 x 816); its slice's top 12 -> 124 (phone 10 -> 117); the noise tile's top row 12 -> 124. The
+sides (92/100), the foot (129), the frequency and the seed unchanged. The eight other outlines byte-equal (only
+`wash-dossier.css` moved; `--check` OK, nine). The made draft's bar takes the flat dark (`ink-900`, the gradient's own
+dark end) on a settlement's page: point 3, "the sheet's own ground turned dark".
+RED FIRST: `e2e/dossier-sheet-head.spec.js` (new; it REPLACES `e2e/dossier-bar-fade.spec.js`): made, saved and shared at
+1,440, 1,920 and 390, the sheet read alone on white and on black: (b) along each side the half-strength line moves at
+the bar's foot no more than its own noise plus a pixel, and on the bar's rows the sheet's edge is dark; (c) the head's
+dissolve 8 px at the least (median) wandering 6 px at the least (4 on a phone), each end in the window 8 px at the least on
+every row; (d) down five columns clear of the words, words + 3 to the search line, the colour only lightens and no pixel
+carries half the change; (e) full dark 3 px round every word and control. RED ON TODAY'S TREE (`f1cbf44d`, its own
+worktree) 7 of 9 (the made draft at each width: the step at the foot; saved and shared at 1,440 and 1,920: the sheet's
+edge pale beside the bar); the two phones green there (the sheet's flat sides reach past the window). GREEN on the cure 9
+of 9. THE PLANT (`--wash-dark` struck from the layer): 3 of 3 red at 1,440; out, `src/styles/siteWash.css` sha256
+`b0f49d40586ba9fb44e74ac4edc378339a93907af56d232c45f87fdbf1e2d29c` before and after.
+BY NAME on the cure: `washOutlines` 40, `siteGrammarSheet`, `dossierBarLive`, `viewGrounds`, `washWrapper`,
+`wizardOutputToolbar`: 91 green, 2 skipped as written. Browser: `dossier-sheet-head` 9, `dossier-bar-scrolls` 9,
+`dossier-ground`, `dossier-box-outline`, `dossier-bookmarks-box`, `frame-ribbon-shut`, `frame-floating-panel`,
+`footer-strip-fade`: 50 of 50. The five cases that mount `OutputContainer.jsx` by name: 23 green, 1 red,
+`governmentNameTwinPage127` (dp-city-134, four Rumors lines), THE BASE'S OWN (red alike on today's tree's worktree).
+LOOKED AT, twice the density, the made draft's head at 1,440 by 900 at rest and a saved page's: the bar reads as the
+sheet's dark head, its top dissolving into the picture and its ends dissolving at the paper's own reach; no notch; at its
+foot dark turns to paper above the search line in about 10 px with no hairline. FOR THE CHAIR'S LOOK: on a light painting
+the cream band below the dark's end is faint against the picture, so the dark's end reads farther out than the paper's,
+though the outline is one (the pixel read); and on a phone the sheet's head wanders less (about one period of the
+outline's noise across 366 px). The box (saved page at 1,440) stands lower down its side and meets no bar there.
+
 ### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 6
 
 - `tests/ui/wizardOutputToolbar.test.jsx`, cases asserting the pinned bar REPLACED (the chair's point 5): OLD 'sticks
@@ -65,6 +115,16 @@ THE BOX: `organic/DossierRail.jsx` pins the bookmarks' box under the foot of a s
   pinned above the dossier", NEW "the post-generate title strip at the dossier's head"; its counts unchanged.
 - A choice (COMMON point 16 (b)): the bar keeps `zIndex: 40` with `position: relative` (the cheaper of two readings:
   without a layer its menu would open under the card).
+- Unit B, REPLACED (point 5): `e2e/dossier-bar-fade.spec.js` (six cases asserting the bar's own mask: its ends inside the
+  paper's band, its own head, its own foot melt, full dark round its words), NEW `e2e/dossier-sheet-head.spec.js` (nine
+  cases, (b) to (e) above; (e) carried over).
+- Unit B, `tests/build/washOutlines.test.js`, the dossier's geometry re-aimed to the grown outline: the noise tile's top
+  row and the slices' top OLD `p.dt`, NEW `p.dt + SETTINGS.dossier.top`; the cut OLD the core from row 0, NEW the top slice
+  and the core; the ring's case OLD 'the ring takes the head band from the corners ...', NEW 'the ring takes the top slice
+  ... the dark takes the same slice, its head band as its reach' (adds the dark image's size, noise and cut). No tolerance
+  moved.
+- Unit B, choices (COMMON point 16 (b)): the top slice 90 rows and the blend 10 (the stretch to a bar of 64 to 129 px
+  keeps the blend clear of the words: 8 to 14 px); a phone's head wander held at 4 px, not 6 (measured 5 at 390).
 
 ### FOR THE CHAIR (named, not built)
 
@@ -79,13 +139,9 @@ THE BOX: `organic/DossierRail.jsx` pins the bookmarks' box under the foot of a s
    (SUCCESSOR, then DOSSIER GROUND 5's and 4's by pointer), T-49 points 9, 12, 13, T-50 and every chair entry newer
    naming the ground; then this file, with DOSSIER GROUND 5's RESUME PLAN point 2 (the chair's six points, word for
    word) below.
-2. UNIT A IS BUILT (above). NEXT, UNIT B: ONE SHEET, ONE OUTLINE (the chair's points 2 to 5): the bar inside the sheet's
-   one mask, its own generated row (`dossier-bar`, `--wash-bar*` in `scripts/generate-wash-outlines.mjs` and
-   `wash-dossier.css`) and the `[data-dark-bar]` layer in `src/styles/siteWash.css` section 6 LEAVE with
-   `--dark-bar-paint`/`--dark-bar-shadow` (the bar's ground then painted by the sheet's own ground turned dark over the
-   bar's height, one continuous blend at its foot); `e2e/dossier-bar-fade.spec.js` REPLACED by cases (b), (c), (d) of
-   point 5, old beside new. The made draft's bar stands ABOVE the card: the sheet's paper must reach up beside it.
-   DRAFT ACTIONS 4 also writes `WizardOutputToolbar.jsx` and `DossierRail.jsx`: keep lines there few.
+2. UNITS A AND B ARE BUILT (above), each pushed. The chair looks on its preview; what it rules next is built first.
+   Open for its look: the cream band's faintness under the dark's ends on a light painting; a phone's head wander; the
+   blend's length (10 rows of the image, 8 to 14 px on the page).
 3. Then DOSSIER GROUND 5's RESUME PLAN point 3 (the walk, the frames, the first paint, the Founders' Hall, the purchase
    check's page).
 4. The scratch, never committed: a config outside the tree importing the repository's, `executablePath`
