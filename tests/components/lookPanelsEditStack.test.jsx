@@ -195,3 +195,33 @@ describe('the panel of coherence (CoherencePanel.jsx) in the new look', () => {
     expect(RAW_HEX.test(page.innerHTML), 'no raw colour').toBe(false);
   });
 });
+
+describe('the pending intentions (PendingIntentions.jsx) in the new look', () => {
+  test('a page of the kit: its head and count, each order a ruled line, Edit and Cancel verbs keeping their spoken names', async () => {
+    const cancelQueuedEvent = vi.fn();
+    const stageComposerIntent = vi.fn();
+    Object.assign(storeState, {
+      activeSaveId: 's1', settlement: { name: 'Stoneford' }, cancelQueuedEvent, stageComposerIntent,
+      campaigns: [{ id: 'c1', settlementIds: ['s1'], worldState: { canonizedAt: '2026-01-01',
+        pendingEvents: [{ queueId: 'q1', saveId: 's1', event: { type: 'PLAGUE' } }] } }],
+    });
+    const PendingIntentions = (await import('../../src/components/settlement/PendingIntentions.jsx')).default;
+    const { container, getByRole } = render(<PendingIntentions />);
+    const page = container.firstChild;
+    expect(page.classList.contains('lk-page'), 'a page of the kit').toBe(true);
+    expect(page.querySelector('h2.lk-sechead__text').textContent).toBe('Queued for next World Pulse');
+    expect(page.textContent).toContain('1 pending');
+    expect(page.querySelector('.lk-edit-rows > li').textContent).toContain('Plague');
+    expect(page.textContent).toContain('These resolve simultaneously with every settlement when the world map advances time.');
+    expect(page.querySelectorAll('svg').length, 'no icon').toBe(0);
+    expect(boxedInline(page).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    const edit = getByRole('button', { name: 'Reopen this queued order in the composer. Applying replaces it in place' });
+    expect(edit.textContent.trim()).toBe('Edit');
+    fireEvent.click(edit);
+    expect(stageComposerIntent).toHaveBeenCalled();
+    const cancel = getByRole('button', { name: 'Cancel this queued intention before the next World Pulse' });
+    expect(cancel.textContent.trim()).toBe('Cancel');
+    fireEvent.click(cancel);
+    expect(cancelQueuedEvent).toHaveBeenCalledWith('c1', 'q1');
+  });
+});

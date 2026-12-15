@@ -66,3 +66,10 @@
 .lk-edit-warning__message { font-size: var(--lk-t4); color: var(--_ink-strong); }
 .lk-edit-warning--mismatch .lk-edit-warning__message { color: var(--_rubric); }
 .lk-edit-warning__fixes { margin-top: 0.15rem; font-size: var(--lk-t5); font-style: italic; color: var(--_ink-secondary); }
+
+/* The pending intentions (settlement/PendingIntentions.jsx): a count beside the head; each order a ruled line. */
+.lk-edit-headline .lk-sechead { margin-bottom: 0.3rem; }
+.lk-edit-count { font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-edit-order { padding: 0.35rem 0; }
+.lk-edit-order__what { flex: 1 1 14rem; font-size: var(--lk-t4); color: var(--_ink-strong); }
+.lk-edit-order__lapse { display: block; margin-top: 0.1rem; font-size: var(--lk-t5); color: var(--_ink-secondary); }

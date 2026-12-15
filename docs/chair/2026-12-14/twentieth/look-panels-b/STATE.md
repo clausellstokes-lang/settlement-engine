@@ -47,6 +47,36 @@ session screen but its faith block. 6. The close.
     reddened 1 and is out, sha256 equal (`1d03a463fb0af60dce1e2aa9d53ac495e516476e0da0470c82881e9f7917d60e`). Named,
     green: `chronicleEditGate`, `provenanceEditGate`, `uiCohortDisplayReaderRepairs`, `rawColorLiteral`, `organicInk`,
     `organicMaterial`; `observedShapeReaders.walker` red 6 of 47 with the old file and with the new, the base's own.
+    Pushed `9c6b663b9`.
+  - 2.4 the neighbour's link and the network (`SettlementDetail.jsx`'s two inline blocks;
+    `SettlementDetailLinkNeighbourCard.jsx`): the link a verb of the kit carrying its state word on a page of the kit;
+    the network a page of the kit with its section head, one ruled line a neighbour (name, relationship as the clerk's
+    word, "Remove link" in words); the card's tabs (role and words kept), picks, relationship and verbs in the kit's
+    forms. Guard `tests/components/lookPanelsEditFace.test.jsx` (4 cases, the page mounted in edit mode), red 4 of 4,
+    green after; two plants (the network's ground; the card's empty line's edge) each reddened 1 and are out, sha256
+    equal (`8bc8bfa69c06fef95cd184844a778af9878d78b23c803833cf6c0a4703af9511`,
+    `45081041d7e04b7a01060e31d046f221e8ed5c4859f73daf2cdb33e18f6cb2dc`). Named, green: the 43 files naming the saved
+    page, the card or their words (by `grep -rlE "SettlementDetail\b|SettlementDetail\.jsx|LinkNeighbourCard|Link a
+    Neighbouring|Neighbour Network" tests`), with part 2's guards and the names' tests: 48 files, 379 cases, 28
+    skipped (the files' own), reds only the two registers banked below. Raw colours 1099 to 1095.
+  - 2.5 the edit of names (`SettlementDetailEditNames.jsx`): a page of the kit; its fold a verb of the kit carrying
+    its hint, the open and shut marker drawn by the lane's sheet as the kit's own fold draws it; the kit's group labels
+    "NPCs" and "Powers"; each name a ruled line with Rename, its field a single rule with Save and Cancel; every refusal
+    under its row. Red 1 of 2 (the rename's function case green); green after; one plant (the open header's tint)
+    reddened 1 and is out, sha256 equal (`f1640d40c7facc156f831ec9ff1d5574d64beb2a9cf91d930995e0dff5b42365`). Named in
+    the run above. Raw colours 1095 to 1094.
+  - 2.6 the panel of coherence (`CoherencePanel.jsx`): a page of the kit; its section head with the count; each
+    warning a ruled line, a mismatch in the rubric ink; its suggestions after it. Red 1 of 1; green after; one plant (an
+    icon put back) reddened 1 and is out, sha256 equal
+    (`af59dd1513a410363e51c403e169d4269a4ac66b77356459c72115c2f159b8f0`). Raw colours 1094 to 1092; icon register row
+    out.
+  - 2.7 the pending intentions (`PendingIntentions.jsx`): a page of the kit; its head as the page spells it with the
+    count beside it; each queued order a ruled line, a lapse the clerk's word with its sentence under it; Edit and
+    Cancel the kit's verb drawn on the house's Button unboxed as the kit's `Verb` unboxes it, each keeping its own spoken
+    name; the closing sentence. Red 1 of 1;
+    green after; one plant (an icon put back) reddened 1 and is out, sha256 equal
+    (`6e1a0d52c7bd621c7f3eef96ebebd4766097c74d518a8da564516e0b9252f9f3`). Named: `docketLapse` green. Raw colours 1092;
+    icon register row out.
 
 ## FOR THE OWNER
 
@@ -58,6 +88,11 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
   added, for the owner's veto.
 - The provenance block's labels take the owner's colon (the kit's field list, E-124 point 4): "Generated" becomes
   "Generated:", and so "Last edited:", "Canonized:", "Last export:", "Campaign:".
+- The neighbour network's head: "Neighbour Network (1)" (in capitals) becomes "Neighbour network (1)" (the kit's case).
+- The network's remove: a drawn cross spoken "Remove link" becomes the visible words "Remove link". A visible line
+  added, for the owner's veto.
+- The edit of names: its "▲"/"▼" glyph is no longer printed in the control's words; the open and shut marker is drawn
+  by the sheet (as the kit's section fold draws its own).
 
 ## FOR THE JOINER
 
@@ -67,8 +102,15 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 | `src/styles/organicEditStack.css` | new: the lane's sheet for the Edit face's panels |
 | `src/components/settlement/AIInlineCard.jsx` | 2.2: a page of the kit with two verbs; the card, icons and theme imports out |
 | `src/components/settlement/ProvenanceBlock.jsx` | 2.3: a page of the kit with the kit's field list; the card and theme imports out |
+| `src/components/SettlementDetail.jsx` | 2.4: the neighbour's link and the network drawn with the kit; `lucide-react` import shortened to `Share2`, `IconButton` and `relColor` imports out, the kit's imports in. MEETS LOOK PANELS 2 (the share's panel in the same file, and line 4's import if that lane takes `Share2` out): different hunks, the import line kept as the later of the two |
+| `src/components/settlementDetail/SettlementDetailLinkNeighbourCard.jsx` | 2.4: the card in the kit's forms; theme, Button and mobile imports out |
+| `src/components/settlementDetail/SettlementDetailEditNames.jsx` | 2.5: the fold and rows in the kit's forms |
+| `src/components/settlement/CoherencePanel.jsx` | 2.6: a page of the kit, no icon |
+| `src/components/settlement/PendingIntentions.jsx` | 2.7: a page of the kit, no icon |
+| `tests/components/lookPanelsEditFace.test.jsx` | new: 2.4's guard |
+| `tests/lint/rawColorLiteral.test.js` | BUDGET 1099 to 1095 to 1094 to 1092 (every lane of the look edits this line; the joiner measures the joined tree) |
 | `tests/components/lookPanelsEditStack.test.jsx` | new: part 2's guard |
-| `tests/lint/lucideTotality.test.js` | FROZEN_DIRECT_IMPORTERS: the row of `AIInlineCard.jsx` deleted (the honesty arm asks it) |
+| `tests/lint/lucideTotality.test.js` | FROZEN_DIRECT_IMPORTERS: the rows of `AIInlineCard.jsx`, `CoherencePanel.jsx`, `PendingIntentions.jsx` deleted (the honesty arm asks it) |
 
 ## FOR THE READER
 
@@ -84,24 +126,60 @@ no importer under `src`; it reads what it read (its two props).
 | `tests/lint/lucideTotality.test.js` FROZEN_DIRECT_IMPORTERS | 'src/components/settlement/AIInlineCard.jsx' | (row deleted) | 2.2 took out the file's every icon; the arm "every frozen offender still offends" asks the row out |
 | the inline card's dismiss | a cross, spoken "Dismiss this suggestion for the session" | the visible words | a choice between honest readings: the start file's rule, the spoken name becomes the visible word |
 | the provenance block's labels | "Generated" ... | "Generated:" ... | a choice: the kit's field list prints a label through the owner's colon (`labelWords`) |
+| `tests/lint/rawColorLiteral.test.js` BUDGET | 1099 | 1095 | 2.4 took out the link's and network's tints, blue edges, stripe and dots |
+| `tests/lint/rawColorLiteral.test.js` BUDGET | 1095 | 1094 | 2.5 took out the open header's tint |
+| `tests/lint/rawColorLiteral.test.js` BUDGET | 1094 | 1092 | 2.6 took out the two severity inks |
+| `tests/lint/lucideTotality.test.js` FROZEN_DIRECT_IMPORTERS | `CoherencePanel.jsx`, `PendingIntentions.jsx` | (rows deleted) | 2.6 and 2.7 took out each file's every icon |
+| the network's head | "Neighbour Network (n)" | "Neighbour network (n)" | the kit's sentence case, as 2.1 |
+| the pending intentions' head | "Queued for next World Pulse" | the same | a choice: the head keeps the page's own spelling (`headCase="today"`), since the kit's case would lower a name |
+| a verb with its own spoken name | the shared Button, filled, with an `aria-label` | the same Button with the kit's verb class, its box unset as the kit's `Verb` unsets it (a copy of `AS_DRAWN`, which the kit does not export), the same `aria-label` | a choice: the kit's `Verb` names a control by its words alone, so where the old control's spoken name differs from its words the button keeps that name |
+| the network's remove | a cross, spoken "Remove link" | the visible words | the start file's rule, as 2.2 |
 | the panels' section heads | | no address | a choice: a panel of the Edit face is not a section of a tab, so the floating list is not given rows for it |
 
 ## FOR THE ONE SIGNING
 
-Nothing yet.
+The guard ceilings of the device record (`tests/design/dossierDeviceCeilings`) were not touched by part 2 (its panels
+are not tabs). Nothing else moved.
 
 ## NOT BUILT, BY NAME
 
-Part 2 from its fourth panel (the neighbour's link and the network's panels) on, in the start file's order; parts 3 to 6.
+Part 2 from its eighth panel on: what changed, the narrative archive's panel, the network's effects, the slip of a
+printed file's error; part 3 (the card of a regeneration's changes and the versions' comparison panel); part 4 (the
+edit shell); part 5 (the session screen but its faith block); part 6 (the close: `tests/lint` and `tests/design`
+whole, and the first paint's three figures, which this lane has not measured).
 
 ## RESUME PLAN
 
-A successor on another account starts alone from here.
+A successor on another account starts alone from here. LOOK PANELS B 1 closed at its line with part 2's first seven
+panels pushed (2.1 to 2.7, the last at this file's commit).
 1. Read on `lane/chair-2026-11-08`: COMMON-TWENTIETH.md, `prompts/START-LOOK-PANELS-B-1.txt`, the start file it points
-   to, LOOK-ALL-COMMON.txt, and the chair's entries naming LOOK PANELS B 1 (T-41 and after).
-2. Fetch this branch; `npm ci`. The base figures above stand for this tip.
-3. Build the first part not under PARTS PUSHED, in the order above, as `../look-panels/STATE.md`'s RESUME PLAN words a
-   part (red first in `tests/components/lookPanels<Part>.test.jsx`, one plant, sha256 shown equal; the rebuild in the
-   part's own file; the tests that name it run by name).
-4. Commit by explicit paths; push by `git push origin HEAD:refs/heads/lane/look-panels-b-2026-12-15`; one line to the
-   chair with the sha.
+   to (`START-LOOK-PANELS-1.txt`), LOOK-ALL-COMMON.txt, and the chair's entries naming LOOK PANELS B 1 (T-41 and after).
+2. Fetch this branch; `npm ci`. The base figures above stand for this tip (N-96 (d)); raw colours 1092.
+3. THE NEXT UNITS, in order, each a commit of its own pushed alone:
+   - 2.8 what changed (`settlement/WhatChangedPanel.jsx`, 165 lines; mounted by `SettlementDetail.jsx` in edit mode).
+   - 2.9 the narrative archive's panel (`settlement/NarrativeArchivePanel.jsx`, lazy; in the icon register's frozen
+     list: its row leaves when its last icon does; `tests/components/narrativeArchivePanel.test.jsx` names it).
+   - 2.10 the network's effects (`settlementDetail/SettlementDetailNetworkEffectsPanel.jsx`, handed `REL_HEX`).
+   - 2.11 the slip of a printed file's error: the two identical inline slips in `SettlementDetail.jsx` (the edit face's
+     and the read face's, after each `ExportSheet`): a line in the rubric ink on a page of the kit, no box.
+   - then part 3 (the card of a regeneration's changes, which both the versions' comparison and the session's notices
+     mount; then `settlement/VersionDiffView.jsx`, which the seating message makes this lane's: say which faces mount
+     it first; Versions' tab on `lane/look-notes-b-2026-12-15` mounts it and is not opened), part 4 (the edit shell),
+     part 5 (the session screen but its faith block; `tests/security/finalGatesHeld.test.jsx` mounts `SessionMode.jsx`
+     and is run by name before and after), part 6 (the close).
+4. THE METHOD THIS LANE USES (each panel): read the file whole; list its faces (`grep -rn` its importers); write the
+   guard red first, as a `describe` in `tests/components/lookPanelsEditStack.test.jsx` for a component mounted alone
+   (the store mocked at the file's head) or in `tests/components/lookPanelsEditFace.test.jsx` for a block drawn by
+   `SettlementDetail.jsx` (the page mounted in edit mode, the other panels stubbed); rebuild in place as a
+   `<Surface className="lk-page lk-edit-panel">` with the kit's devices (`SectionHead`, `FieldList`, `GroupLabel`,
+   `Rating`, `Roll`, `ClerksWord`, `Verb`), the panel's own few rules appended to `src/styles/organicEditStack.css`
+   (the page's inks alone, `var(--_...)`); one plant (a fill, an edge or an icon put back), the sha256 shown equal; the
+   tests that name the file or its words run by name; `tests/lint/rawColorLiteral.test.js` measured per panel (bank
+   each fall with a dated note in its BUDGET line), `tests/lint/lucideTotality.test.js` (a file whose last icon leaves
+   loses its frozen row). A glyph that was a control's only face leaves and its spoken name becomes its visible words,
+   listed FOR THE OWNER. A control whose spoken name differs from its words keeps it on a plain button with the kit's
+   verb class (`lk-verb lk-verb--act`) and the kit's unsetting style (as `PendingIntentions.jsx` does); a raw `<button>` is
+   refused by the commit hook's lint (`jsx-hygiene/no-raw-button`).
+5. Commit by explicit paths; push by `git push origin HEAD:refs/heads/lane/look-panels-b-2026-12-15` (or several
+   commits each pushed alone by `git push origin <sha>:refs/heads/lane/look-panels-b-2026-12-15`, oldest first); one
+   line to the chair with each sha.

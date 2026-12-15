@@ -241,7 +241,6 @@ const FROZEN_DIRECT_IMPORTERS = Object.freeze([
   'src/components/settlement/FaithSection.jsx',
   'src/components/settlement/NarrativeArchivePanel.jsx',
   'src/components/settlement/NextActionRail.jsx',
-  'src/components/settlement/PendingIntentions.jsx',
   'src/components/settlement/SuccessorPrompt.jsx',
   'src/components/settlement/Timeline.jsx',
   'src/components/settlement/eventComposer/ApplyControls.jsx',
