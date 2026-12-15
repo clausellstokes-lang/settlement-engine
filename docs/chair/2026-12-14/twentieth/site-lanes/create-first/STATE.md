@@ -1,4 +1,20 @@
-SITE-PAGE CREATE FIRST 7 CLOSED AT ITS LINE: UNITS 1 TO 3 PUSHED, THE MERGE'S STOP LINE BUILT, UNIT 4 IN PART; THE REST IN THE RESUME PLAN
+SITE-PAGE CREATE FIRST 8 SEATED (twenty-first chair, 2026-12-15): UNIT (a) THE BASE DONE; UNITS (b) TO (g) OF ITS SEATING MESSAGE IN THE RESUME PLAN
+
+# SITE-PAGE CREATE FIRST 8 (twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated on 2026-12-15)
+
+Seating message: `docs/chair/2026-12-15/twenty-first/seats/` on the record (its point 5 holds this seat's units, in
+the order (a) to (g)). Start file `prompts/START-SUCCESSOR.txt` (sha256 matched), with seat 7's start file below.
+BY THE OWNER'S ORDER (T-49 point 12 (b)) THE STRICT PASS'S UNIT C IS NOT THIS SEAT'S, and the plain pass (6b) is
+not built here: point 3b of the RESUME PLAN below is withdrawn by the seating message.
+
+## UNIT (a), THE BASE (15:30 to 15:35 UTC)
+
+- The lane's tip read by name: `f18390c74172b040ad2f70a28b0dff2ad6680fa1`, equal to the seating message; checkout
+  equal. History unshallowed. `npm ci` exit 0.
+- COMMON's three gates: typecheck:ratchet 167 (ceiling 167) exit 0; typecheck:domain:strict 1113 (ceiling 1113)
+  exit 0; lint exit 0.
+- Seat 7's base figures taken by name (N-96 (d)): units 1 and 3 below.
+
 
 # SITE-PAGE CREATE FIRST 7 (twentieth chair; lane `lane/site-page-create-first-2026-12-08`)
 
@@ -203,3 +219,18 @@ presses the first screen's old "Basic" and "Advanced".
    REMEDY, PROMISE, or NONE); the verdict (STAYS, SHORTER with one wording, ONCE, GOES). The table goes to the chair by
    message BEFORE building, and that message ends the turn. Name no company in any file.
 7. UNIT 7: at most four pictures of the new form (1,440 and 390), OLD-NEW.md, then the close line.
+
+## RESUME PLAN OF SEAT 8 (it governs where it and seat 7's plan above differ; a successor on another account starts here)
+
+1. Read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md on the record, this seat's seating message under
+   `docs/chair/2026-12-15/twenty-first/seats/`, the chair's file `CHAIR-HANDOFF-TWENTY-FIRST.md` (X-1 and after),
+   then this file.
+2. `git fetch --unshallow origin`; `npm ci`. Units 1 to 3 (seat 7) and unit (a) (seat 8) are DONE.
+3. NOT this lane's: the strict pass's unit C and the plain pass (seat 7's 3b and 6b). The owner's order: the look first.
+4. Next unbuilt: (b) the four red cases of `e2e/signin-one-container.spec.js` (lines 615, 727, 744, 759): measured at
+   the join's tip and here; re-aimed only where red at both because the hero's spoken name moved. (c)
+   `e2e/support/pageProof.js`'s presses of the first screen's old "Basic" / "Advanced". (d) the rest of unit 4 (seat 7's
+   plan point 4, with the seating message's conditions: "Sign in" cut only after a case proves the header's own sign-in
+   at 1,440 and 390; the money row a proposal only, built nothing). (e) unit 5, the floor of writing. (f) unit 6, one
+   line on the three drawings. (g) unit 7, pictures for this file only, OLD-NEW.md, the close, the joiner's list
+   (`FoundingWorlds.jsx` first).
