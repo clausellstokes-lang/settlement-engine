@@ -27,7 +27,7 @@
  */
 
 import { useState, useEffect, useRef } from 'react';
-import { GOLD, INK, INK_DEEP, MUTED, serif_, SP, FS, HEADER_H } from '../theme.js';
+import { GOLD, INK, INK_DEEP, MUTED, PARCH, serif_, SP, FS, HEADER_H } from '../theme.js';
 import Button from '../primitives/Button.jsx';
 import { formatCount } from '../../domain/formatNumber.js';
 import { chromeFontSize } from '../../design/proseScale.js';
@@ -36,6 +36,13 @@ import { chromeFontSize } from '../../design/proseScale.js';
 // last pixels are not whole; pinned at the header's full length the bar left that seam over the page, which showed through as the
 // page scrolled. The bar's top stands this many px up under the header's foot, and the header (z 50) paints over it.
 const HEADER_SEAM_PX = 2;
+
+// "BACK" A QUIET VERB (START-DRAFT-ACTIONS-2 unit 3): the house button's box taken away, the pressed area kept at the look's floor
+// for a pressed thing (2.75rem each way) by padding; the word in the bar's light ink, underlined in its muted ink, as the kit's verb.
+const QUIET_VERB = Object.freeze({ minHeight: '2.75rem', minWidth: '2.75rem', padding: '0 0.5rem', border: 0, borderRadius: 0,
+  boxShadow: 'none', color: PARCH, fontWeight: 700 });
+const QUIET_WORD = Object.freeze({ textDecorationLine: 'underline', textUnderlineOffset: '0.2em', textDecorationThickness: '1px',
+  textDecorationColor: MUTED });
 
 /**
  * "FORGE AGAIN": re-rolls a fresh draft from the same config (the current draft is discarded). Drawn with the control it is handed
@@ -131,18 +138,21 @@ export function WizardOutputToolbar({
         transition: (isMobile && hidden) ? 'transform 0.25s ease, visibility 0s linear 0.25s' : 'transform 0.25s ease, visibility 0s',
       }}
     >
-      {/* Back is a subordinate nav/reset that discards the just-earned draft —
+      {/* "BACK" A QUIET VERB (START-DRAFT-ACTIONS-2 unit 3, the mock's bar): no box, its word underlined in the bar's light
+          ink; its pressed area held at the look's floor by padding. Its handler and its word do not change.
+          Back is a subordinate nav/reset that discards the just-earned draft —
           it must not out-shout the dossier or Save. Demoted to the same
           secondary outline as the utility cluster so Save (below) stays the
           single primary of the post-generate region; the ArrowLeft icon keeps
           the affordance. */}
       <Button
-        variant="secondary"
+        variant="ghost"
         size="md"
         onClick={handleBack}
         title="Back to configuration"
+        style={QUIET_VERB}
       >
-        Back
+        <span style={QUIET_WORD}>Back</span>
       </Button>
 
       <div style={{ flex: 1, minWidth: 0 }}>

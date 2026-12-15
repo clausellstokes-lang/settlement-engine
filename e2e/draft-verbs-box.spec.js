@@ -7,7 +7,7 @@
  *     where the box does not stand, the docked row's "Actions" holds them (folded, then one press);
  * (2) EACH DOES FROM THE BOX WHAT IT DID IN THE BAR: the drawer opens over the page; a new roll is forged; New asks before an unsaved
  *     draft is discarded, then starts afresh;
- * (3) THE BAR KEEPS "BACK" ALONE among its controls.
+ * (3) THE BAR KEEPS "BACK" ALONE among its controls, a quiet verb (unit 3): no box, its word underlined, its pressed area at the floor.
  */
 import { test, expect } from '@playwright/test';
 
@@ -106,6 +106,16 @@ test.describe('THE DARK BAR\'S THREE VERBS STAND IN THE BOX\'S ACTIONS', () => {
     test(`(3) at ${viewport.width} the bar keeps "Back" alone among its controls`, async ({ page }) => {
       await madeDraft(page, viewport);
       expect(await barButtons(page)).toEqual(['Back']);
+      // "BACK" A QUIET VERB (START-DRAFT-ACTIONS-2 unit 3): no box (no fill, no border), its word underlined in the bar's light ink,
+      // and its pressed area no smaller than the look's floor for a pressed thing (2.75rem by 2.75rem).
+      const back = page.getByRole('button', { name: 'Back', exact: true });
+      const m = await back.evaluate((el) => { const cs = getComputedStyle(el); const w = el.querySelector('span') || el; const ts = getComputedStyle(w); const b = el.getBoundingClientRect();
+        return { w: b.width, h: b.height, fill: cs.backgroundColor, border: parseFloat(cs.borderTopWidth) + parseFloat(cs.borderLeftWidth), line: ts.textDecorationLine, rem: parseFloat(getComputedStyle(document.documentElement).fontSize) }; });
+      expect(m.fill, 'no fill').toBe('rgba(0, 0, 0, 0)');
+      expect(m.border, 'no border').toBe(0);
+      expect(m.line, 'its word underlined').toContain('underline');
+      expect(m.w, 'pressed area at least the floor wide').toBeGreaterThanOrEqual(2.75 * m.rem - 0.5);
+      expect(m.h, 'pressed area at least the floor high').toBeGreaterThanOrEqual(2.75 * m.rem - 0.5);
     });
   }
 });

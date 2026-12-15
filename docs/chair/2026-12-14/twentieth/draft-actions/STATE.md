@@ -21,8 +21,12 @@ one card at the corner, the last unit).
 - FIRST (the purchase control's waiting line not drawn in the box where a save is possible): BUILT (below), pushed in its own commit.
 - SECOND (the strip between the site's header and the dark bar on Create): MEASURED, ONE SHOWS; CURED (below), pushed in its own commit.
 - START FILE UNIT 2 (the bar's three verbs into the box): BUILT (below), pushed in its own commit.
-- START FILE UNITS 3 TO 6, the merge, the first paint, the saved state's mark (T-42 5 (c) (ii)), the one card at the corner (T-42 5
-  (c) (iii), the last unit): NOT YET.
+- UNIT 2's FIRST PAINT STOP: SIGNED by the chair's message of 05:30 UTC (below).
+- START FILE UNIT 3 ("Back" a quiet verb): BUILT (below), pushed in its own commit.
+- CLOSED AT THE SEAT'S LINE after unit 3 (05:33 UTC). NOT BUILT, for the successor, in the RESUME PLAN's order: the card of next
+  steps at the opposite corner with the bookmarks at the right (the chair's message of 05:30 UTC); unit 4 (the name and its line);
+  the saved state's mark (T-42 5 (c) (ii)); one card at the corner (T-42 5 (c) (iii)); the merge of the bookmarks' lane; the first
+  paint after it; unit 5 (the pictures and `OLD-NEW.md`); unit 6 (the close).
 
 ## ZEROTH (04:00 to 04:09 UTC)
 (i) `tests/lint/launchPillHostWrap.walker.test.js`: NO ROW OF ANY SET MOVES. The walker's sight widens by one thing: a prop whose
@@ -160,7 +164,24 @@ entry's static closure, gzip 9, Brotli 11), 8 chunks, raw / gzip / Brotli:
 | unit 2 (this push) | 1,308,403 | 411,597 | 344,565 |
 ONLY THE ENTRY CHUNK DIFFERS (495,782 raw in all three): with the chunks' hashed file names set aside, eight bytes, the order of two
 short export names in a shared chunk's export list (no code, no size). BROTLI RISES: +85 against SECOND's tip, +3 against the seating
-tip; gzip and raw equal. A RISE OF A COMPRESSED FIGURE IS A STOP (T-25 point 3): SENT TO THE CHAIR FOR ITS SIGNING with this push.
+tip; gzip and raw equal. A RISE OF A COMPRESSED FIGURE IS A STOP (T-25 point 3): sent to the chair with this push, and SIGNED BY THE CHAIR (its message of
+05:30 UTC) on this proof: THE EIGHT BYTES are the order of two short export names (two-letter minified aliases) in one shared chunk's
+export list in the entry, the masked entries otherwise equal, no code and no size changed. FOR THE ONE SIGNING: first paint Brotli
+344,480 -> 344,565 (raw 1,308,403 and gzip 411,597 equal); no pin taken again. RULED BESIDE IT FOR EVERY SEAT: such a rise at an equal
+raw size, the masked difference the order of names in an export list alone, comes to the chair with the bytes named and is signed
+by the chair, never by the seat.
+
+## UNIT 3, "BACK" A QUIET VERB (05:22 to 05:33 UTC)
+THE BUILD (`src/components/generate/WizardOutputToolbar.jsx` alone): Back drawn with the house Button, ghost (no fill), its box taken
+away (no border, no corner, no shadow), the bar's light ink (the theme's `PARCH`), its word underlined in the bar's muted ink (the
+theme's `MUTED`), as the kit's verb; its pressed area held at the look's floor (2.75rem by 2.75rem) by padding and minimums. Its
+handler, its word and its title ("Back to configuration") do not change. The quiet form is inline, since the kit's sheet loads with
+the lazy dossier and the bar stands before it. RED FIRST: `e2e/draft-verbs-box.spec.js` case (3) at 1,440 and 390 gains the form's
+assertions (no fill, no border, the word underlined, the pressed area at least the floor each way): red on unit 2's tip ("no fill"),
+green after. THE PLANT: the old secondary box put back: 2 red; out, sha256
+`e48d3b94c4fc0b63588597c1ddb2c895bc6b0f028391f1f5a242d9f610e64985` equal. Read: wizardOutputToolbar, wizardBackOrigin,
+createModeAsksBeforeDiscard, arrowHeader, publicChromeFloor census, createWorkflowRail: 63 of 63.
+WHAT A READER MEETS: "Back" is an underlined word in the bar's light ink, no longer a boxed button; same word, same press.
 
 ## SIGNED BY THE SEAT (N-96), DRAFT ACTIONS 2
 - `docs/chair/2026-12-08/seventeenth/site-pages/create/part0/basic.md:161`: Create's page file cited at line 659, OLD, now at line
@@ -172,16 +193,42 @@ tip; gzip and raw equal. A RISE OF A COMPRESSED FIGURE IS A STOP (T-25 point 3):
   purchase control's own wrapper sizes its column to its content and a percentage there would wrap at every word.
 
 ## RESUME PLAN (DRAFT ACTIONS 2's; a successor on another account starts here alone)
-1. Read COMMON-TWENTIETH.md, both start files of this lane and the chair's entries from T-35 that name DRAFT ACTIONS (T-42 points 3
-   and 5 (c) above all) on `lane/chair-2026-11-08`; then this file.
-2. Fetch this lane by name; `npm ci`. Browser cases through a scratch config outside the repository (`/opt/pw-browsers/chromium`,
-   traces off, one worker, the 5173 server `npm run dev -- --mode e2e`). The base figures are this file's.
-3. FIRST: the chair's word on unit 2's first paint (Brotli +85 against SECOND's tip, +3 against the seating tip, the entry's export
-   names alone; a STOP sent with unit 2's push). The units left, in order: the start file's units 3 to 6 ("Back" a quiet
-   verb; the name and its line in the mock's form, both faces; the pictures and `OLD-NEW.md`; the close); the saved state's mark
-   (T-42 5 (c) (ii), the string old beside new for the owner's veto); before the pictures the merge of `lane/first-screen-2026-12-14`
-   at `0b3bda427d7f257f169cf3cd02b86f977704f6b9` (a merge commit; in `DossierRail.jsx` both lanes' added lines kept) and the first
-   paint's three figures; last, one card at the corner (T-42 5 (c) (iii)).
+1. Read COMMON-TWENTIETH.md, `prompts/START-DRAFT-ACTIONS-1.txt` and `prompts/START-DRAFT-ACTIONS-2.txt` on `lane/chair-2026-11-08`,
+   the chair's entries from T-35 that name DRAFT ACTIONS (T-37 point 2, T-39 points 5 and 6, T-42 points 3 and 5 (c), and the entry
+   after T-43 that carries the chair's messages of 05:30 UTC), then this file. The lane's tip is this file's commit.
+2. Fetch this lane by name; `npm ci`. Browser cases through a scratch config OUTSIDE the repository: `executablePath
+   /opt/pw-browsers/chromium`, traces off, one worker, `outputDir` in scratch, the server `npm run dev -- --mode e2e --port 5173
+   --strictPort` (restart it after an idle spell). A base tree: `git worktree add --detach <scratch>/base <sha>` with
+   `node_modules` linked. The base figures are this file's (COMMON point 16 (d)); the base's own reds are named above.
+3. THE UNITS LEFT, IN THIS ORDER (each its own commit, red first, one plant, pushed alone, one line to the chair):
+   (a) THE CARD OF NEXT STEPS AT THE OPPOSITE CORNER (the chair's message of 05:30 UTC, the owner's to strike): with the bookmarks at
+       the right, the card stands at the window's left foot, so that it never lies under the box; with them at the left it stays.
+       Red first with one plant, at 1,280, 1,440 and 1,920, both sides of the setting; no word moves. If the card's own file
+       (`src/components/PostGenCoach.jsx`) is not yours, change its place alone from the file that mounts it, and say which.
+   (b) START FILE UNIT 4: the town's name and its line in the mock's form (the look's display face at the mock's size, the mock's
+       gold, by the look's tokens; the line under it in the mock's face, size, spacing and ink), on Create's bar
+       (`WizardOutputToolbar.jsx`), no raw colour and no face named in a pushed file; BOTH FACES: measure a saved page's bar
+       (`organic/DossierBar.jsx`, `dossierBar.css`); anything more of it that differs from the mock is LISTED old beside the mock in
+       words, not built. The mock: `docs/chair/2026-12-14/twentieth/look-chrome/FRAME-BESIDE-MOCK.md` on `lane/look-chrome-2026-12-14`,
+       rows 2 to 6, and the fixture it names.
+   (c) THE SAVED STATE'S MARK (T-42 5 (c) (ii)): "✓ Saved to Library" loses its mark (`SaveToLibraryButton.jsx`, or the copy file
+       if the string is there), the words on one line in the box, the state and its spoken name unchanged; where the same string
+       draws elsewhere, say where; the string old beside new FOR THE OWNER'S VETO.
+   (d) ONE CARD AT THE CORNER (T-42 5 (c) (iii)): while the pricing moment's card shows, the card of next steps is not drawn; it
+       returns as it was. Measure first which component owns each card and where the corner's place is decided (three lines with the
+       push). No word, price or gate moves.
+   (e) THE MERGE: `lane/first-screen-2026-12-14` at `0b3bda427d7f257f169cf3cd02b86f977704f6b9`, by that sha, a merge commit, never a
+       rebase; in `src/components/organic/DossierRail.jsx` both lanes' added lines kept (T-39 point 6 (b)); the box's place, pin,
+       paper, ribbon, edge and fade are FIRST SCREEN 5's and change in nothing. Then run on the merged tree:
+       `tests/components/draftActionsInTheBox.test.jsx`, `tests/components/draftRowLeaves.test.jsx`, `e2e/draft-actions-box.spec.js`,
+       `e2e/draft-verbs-box.spec.js`, `e2e/draft-bar-pin.spec.js` (the bookmarks' pin reads the bar's foot, now 2 px higher).
+   (f) FIRST PAINT's three figures old and new after the merge (the method above, unit 2's table).
+   (g) START FILE UNIT 5: at most four proof pictures, the new form only, in the site's own faces (wait for the faces and assert
+       them by the names `src/index.css` gives them): a made draft at 1,440 with the box open; the same with it hidden; a made draft
+       at 390; a saved page at 1,440. Each looked at and said. `OLD-NEW.md` in this folder: WHAT THE OLD ONE DID THAT THE NEW ONE
+       DOES NOT, in words (from this file: the phone's "⋯" menu; the mark before "Forge again"; the boxed "Back"; the waiting line in
+       the box where a save is possible).
+   (h) UNIT 6, THE CLOSE: this file whole; one line `DRAFT ACTIONS 3 BUILT <sha>` or `... STOP <where>`.
 
 # DRAFT ACTIONS 1's RECORD (closed; history)
 
