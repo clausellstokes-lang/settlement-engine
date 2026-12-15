@@ -17,7 +17,7 @@ plan in STATE says how).
 | Gradients / rounded / shadows / filled boxes / stripes | 2 / 5 / 0 / 7 / 0 | same | 2 / 4 / 0 / 7 / 0 | same | V2 signs 7 / 8 |
 | The arrow after "Forge a town" | 1 ("Forge a town →") | 1 | 0 | 0 | 0 |
 | The trailing "Sign in" after "Sign in to push further." | 1 (a button) | 1 | 0 | 0 | 0 |
-| Gold actions | "Forge a town" + 3 "Visit <name>" (Button primary, FoundingWorlds.jsx:168) = 4 | 4 | 4 | 4 | 1 |
+| Gold actions | "Forge a town" + 3 "Visit <name>" (Button primary, FoundingWorlds.jsx:97) = 4 | 4 | 4 | 4 | 1 |
 
 The paid account's first screen equals the free account's control for control (census).
 

@@ -1,4 +1,4 @@
-SITE-PAGE CREATE FIRST 7: UNIT 1 (THE BASE) DONE; UNIT 2 (THE MERGE) NEXT
+SITE-PAGE CREATE FIRST 7: UNITS 2 AND 3 (THE MERGE AND ITS GATES) PUSHED; ONE LINE OF THE MERGE A STOP TO THE CHAIR
 
 # SITE-PAGE CREATE FIRST 7 (twentieth chair; lane `lane/site-page-create-first-2026-12-08`)
 
@@ -26,22 +26,128 @@ line: ONE CONTROL BUILT at 06a6c4692, seat 6; the join and close waited on the g
 - COMMON's three gates: typecheck:ratchet 167 (ceiling 167) exit 0; typecheck:domain:strict 1113 (ceiling 1113)
   exit 0; lint exit 0.
 
-## SIGNED BY THE SEAT (N-96)
+## UNIT 2, THE MERGE (06:18 to 06:31 UTC)
 
-(none yet)
+The join fetched by name at `997fec6966c65266c34c8b2279fd423162f2f9c0` (equal to the seating message). `git merge
+--no-ff` of it into the lane at `93a9aec0e`: the merge commit `f05247456` (local until unit 3's gates pass). Outside
+`docs`, the merged tree differs from the join's only in this lane's own files and the cases named below (rule (v)).
+
+### THE TABLE OF CONFLICTS (seven), one line each
+
+| File | What met | Side kept |
+|---|---|---|
+| `src/components/GenerateWizard.jsx` | imports: the lane kept `SECOND`; the join added `createForms.css` and dropped `SECOND` (unused on both) | the join's |
+| `src/components/HomeHero.jsx` | the anon footnote's trailing "Sign in" block: the lane cut it (seventeenth chair's ruling 2, old STATE row E2); the join cut only its full stop | the lane's (the block cut) |
+| `src/components/generate/ModeSelector.jsx` | the lane's `plain` face of the description line; the join cut `longDesc` (the large card's long text) | both: the lane's form, the join's cut |
+| `src/components/generate/WizardEmptyState.jsx` | imports | the lane's (its heading and line use them) |
+| `src/components/generate/WizardEmptyState.jsx` | THE SIGNED-IN HEADING over the mode section: the lane "Want full control?" (the owner's word of 2026-12-09, seat 6); the join cut "For full control, pick a mode below." (plain build 1, its OLD-NEW row 92, nineteenth chair) | A STOP ON THIS LINE ALONE (D (ii)): held at the lane's side until the chair rules |
+| `src/config/pageBackgrounds.js` | `WASH_NAMES`: the lane added `create`, the join `signin` and `create` | the join's list |
+| `src/config/pageBackgrounds.js` | `VIEW_GROUNDS.generate.pages`: the lane `first`, the join `basic` and `advanced` | both (three pages) |
+| `tests/config/viewGrounds.test.js` | the lane's case for `first`; the join replaced the flow case with its own guard | both: the lane's case and the join's |
+| `tests/ui/wizardEmptyState.proofPair.test.jsx` | each side pins its own heading line | the lane's, with the STOP line |
+
+### WHAT THE JOIN CHANGED ON THIS PAGE THAT MERGED CLEANLY, KEPT (rule (iii))
+
+`HomeHero.jsx`: the section's name "Make a settlement"; the cap's "Create free account" opens the pop-up on create
+account; a session claimed by another device is the eviction banner's to say. `WizardEmptyState.jsx`: the visitor's
+head loses "Pick a mode.". `FoundingWorlds.jsx`: its deck cut. `GenerateWizard.jsx`: the forms' sheet, the made
+settlement's new-settlement card "Start a new settlement", the leave dialog's body. Nothing the join's page does is
+lost.
+
+### THE MEETING, CURED IN THE MERGE COMMIT
+
+- `src/components/generate/FoundingWorldsCards.jsx`: the deck "Fork one of these curated settlements into your own
+  draft, all deterministic from their seed." CUT, as the join cut it from the old component (D (ii): the lane never
+  ruled on that line). Its pin in `createFirstScreen.guards.test.jsx` (the walk's line) cut with it (N-96 (c)).
+- `tests/architecture/powerKindNameReads.test.js`: the register's row for `src/components/GenerateWizard.jsx` (count
+  1, "not a power: a draft settlement's name against the untitled default") moved to
+  `src/components/generate/InterruptedSaveNote.jsx`, where this lane moved that read. Same count, same reason.
+- `tests/components/createFirstOneControl.test.jsx` (the lane's): the form's switch was found by `aria-label="Generation
+  mode"`; the join's forms lane (SITE-PAGE CREATE I) names the group by the visible words "Designer mode"
+  (`aria-labelledby`). Re-aimed to that group; every assertion unchanged (the switch shows Basic, then Advanced).
+- `tests/ui/createModeAsksBeforeDiscard.test.jsx` (at the base; red on the lane's own tip, not run by seat 6): "NO
+  settlement on the page" pressed the first screen's "Basic"; re-aimed to "Designer mode", whose act is the same
+  (`setWizardMode('basic')`); its assertions unchanged.
+- `tests/ui/wizardBackOrigin.test.jsx` (at the base; red on the lane's own tip likewise): "null origin renders the
+  Create landing" found "Basic"; re-aimed to "Designer mode".
+- `tests/components/createFormFrame.test.jsx` (the join's): "the first screen and a made settlement keep today's
+  ground" re-aimed to the owner's ruling of 2026-12-09 that this lane built: the first screen on the wash, a made
+  settlement on today's ground.
+
+## UNIT 3, THE GATES ON THE MERGE (06:21 to 07:50 UTC), the merged tree beside the join's tip in a worktree of its own
+
+| Gate | Merged tree | Join's tip | Class |
+|---|---|---|---|
+| The build | exit 0 | exit 0 | |
+| The lane's named files and every test file that names the page's files (73 files) | after the cures: red only `createFirstScreen.guards` two cases (the stored snapshots, FOR THE OWNER'S SIGNING), `phoneChromeFloor` two cases, `dossierProseManifest` three, `negativeAssertionAnchor` one, `powerKindNameReads` one | (69 present there) `phoneChromeFloor` two, `dossierProseManifest` three, `negativeAssertionAnchor` one, `powerKindNameReads` one, the same messages | the join's own, but the snapshots |
+| `tests/lint` whole | 65 red of 3,491 in 31 files | 65 red of 3,490 in 31 files, THE SAME CASES | the join's own; two messages differed and are cured or listed: `sourceCitationIntegrity` arm 2 (two citations, re-aimed below; then equal) and `sovereigntyLightingContract`'s file count (4,379 there, 4,383 here, stored 3,996: listed) |
+| `tests/design` whole | 8 red of 416 in 5 files | 8 red of 414, THE SAME CASES AND MESSAGES | the join's own |
+| THE SECURITY FOLDER WHOLE | 2 red of 2,897 | 2 red of 2,897, THE SAME CASES AND MESSAGES | the join's own two; NO CASE GREEN THERE AND RED HERE |
+| `e2e/create-first-screen.spec.js` (scratch config) | 2 of 2 | | |
+| The wash generator `--check` | OK, 8 outlines | | |
+
+THE FIRST PAINT (`VERIFY_DIST=1`, `tests/build/vendorPdfLazy.test.js`, the entry's static closure, each tree built):
+raw 1,307,895 to 1,307,947 (+52); gzip 411,429 to 411,432 (+3); Brotli 344,409 to 344,475 (+66). THE CAUSE, BY THE
+MASKED BYTES: only the entry chunk differs; in it (a) THIS PAGE'S OWN ENTRY `first: { wash: 'create', width:
+'working' }` in `VIEW_GROUNDS.generate.pages` (+53 bytes; the first screen on the wash, the owner's ruling of
+2026-12-09), (b) the preload list names the lazy chunk `useSampleFork` where the join names `FoundingWorlds` (-1
+byte), and (c) one export list of equal length whose minified names stand in another order. Nothing else. LISTED FOR
+THE ONE SIGNING (SITE-LANES-COMMON E (v)).
+
+THE MERGE'S CITATIONS (N-96 (a), on T-42 point 3 (b)'s precedent): `docs/chair/2026-12-08/seventeenth/site-pages/
+create/part0/common.md` line 26 and `first.md` line 20, both from the join: `FoundingWorlds.jsx:168` to
+`FoundingWorlds.jsx:97`, the line read (`<Button variant="primary" ... forkSample(sample)>`) itself unchanged; this
+lane shortened the file.
+
+FOR THE JOINER (listed, not built): `e2e/support/pageProof.js` (a shared proof tool) presses the first screen's
+"Basic" and "Advanced" (`modeBasic`, `modeAdvanced`); on this lane's form the way is "Designer mode", then the form's
+own switch.
 
 ## FOR THE OWNER'S SIGNING
 
-(none yet)
+- `tests/components/__fixtures__/foundingWorlds.idle.html` and `foundingWorlds.refused.html`, the stored markup of the
+  OLD component (held by `createFirstScreen.guards`, "the old component's markup (the landing's commons fallback)
+  does not move", two cases): the join's own cut of the deck moves them. PROVED: the merged tree's markup equals each
+  stored file less the one `<p>` of the deck (idle 6,862 to 6,626 bytes; refused 7,587 to 7,351), the update run in
+  place, compared, the stored files put back and their sha256 shown equal. NOT RE-RECORDED (COMMON point 1).
+- `tests/components/phoneChromeFloor.census.test.js`, the row `/create`: recorded floored 624, ruled 5. The join's
+  tip gives floored 580 (red there already); the lane's tip 622 and ruled 4; the merged tree 577 and ruled 4. Not
+  re-recorded.
+- `tests/lint/sovereigntyLightingContract.walker.test.js`, the estate's file count: stored 3,996; the join 4,379
+  (red there); the merged tree 4,383 (this lane's added files). Not re-recorded.
+- THE FIRST PAINT, its three figures and their cause, in unit 3 above.
+
+## SIGNED BY THE SEAT (N-96)
+
+- `tests/architecture/powerKindNameReads.test.js`: the register row's file, old `src/components/GenerateWizard.jsx`,
+  new `src/components/generate/InterruptedSaveNote.jsx` (count 1 both); the cause: this lane moved the read.
+- The two citations of unit 3 above, `FoundingWorlds.jsx:168` to `:97`.
+- The three re-aims above of `createFirstOneControl`, `createModeAsksBeforeDiscard` and `wizardBackOrigin`: a
+  selector re-aimed to the merged page's form of the same control, the assertion unchanged (N-96 (b), the cheaper
+  of two honest readings: re-aim rather than stop).
+
+## STOP SENT TO THE CHAIR (by message, after the push)
+
+THE SIGNED-IN HEADING over the one control (`WizardEmptyState.jsx`): the lane "Want full control?" (the owner's own
+words of 2026-12-09, by the chair, seat 6); the join cut the line it replaced, "For full control, pick a mode below."
+(plain build 1, its OLD-NEW row 92). Both changed that line: D (ii). HELD AT THE LANE'S SIDE until the chair rules;
+if the chair rules the cut, the `h2` leaves and `wizardEmptyState.proofPair` and `createFirstScreen.guards` (the
+walk's must-list) and `createFirstOneControl` move with it in one commit.
 
 ## RESUME PLAN (a successor on another account starts from this file alone)
 
-1. Read COMMON-TWENTIETH.md, the start file and SITE-LANES-COMMON.txt on the record; then this file.
-2. `git fetch --unshallow origin` (or deepen until `git merge-base HEAD origin/lane/fifth-join-2026-12-13` resolves);
-   `npm ci`. The base figures above are taken as the successor's own (COMMON point 16 (d)) if the lane's tip is this
-   file's commit.
-3. UNIT 2: fetch `lane/fifth-join-2026-12-13` by name, check it against `997fec6966c65266c34c8b2279fd423162f2f9c0`
-   (a later tip is no stop: say its sha), `git merge --no-ff` it; resolve by THE RULE OF SIDES (SITE-LANES-COMMON D);
-   write the table of conflicts here.
-4. UNIT 3: the gates of SITE-LANES-COMMON E on the merged tree and on the join's tip, then the push.
-5. UNITS 4 to 7 of the start file.
+1. Read COMMON-TWENTIETH.md, the start file and SITE-LANES-COMMON.txt on the record; then this file; then the chair's
+   entries newer than T-45 that name this seat (the ruling on the STOP above first).
+2. `git fetch --unshallow origin`; `npm ci`. Units 1 to 3 are DONE and pushed; the merged tip is this file's commit.
+3. Build the chair's ruling on the STOP line first, if it rules the cut.
+4. UNIT 4, THE ROADMAP'S ROWS (the roadmap's 4.B1, on the record): read so far: "Forge a town" carries no arrow
+   (the lane's E1) and its trailing ArrowRight icon does not render; "Create free account" + an arrow sign at the cap DOES carry
+   one: cut the arrow sign, the word otherwise unchanged (RULED). The trailing "Sign in" is cut (the lane's E2). "No
+   account needed" printed twice: walk the built page (a visitor) to find both printings, keep the first. The
+   readers' "no link to the credits' prices beside the free line" needs new words: a STOP row with one proposal.
+   The small capitals over the heading and "Create a settlement": check the merged screen. One table to the chair.
+5. UNIT 5, THE FLOOR OF WRITING (SITE-LANES-COMMON F): measure on the built page at 1,440 and 390 (a visitor and a
+   member), one table of the runs under 14 px; raise this page's own files' runs; list a shared part's.
+6. UNIT 6: one line: this lane's form is `FoundingWorldsCards.jsx` on Create's first screen; the landing's commons
+   keep `FoundingWorlds.jsx` (the landing's lane also changed it); the Library's sample shelf is the third drawing.
+7. UNIT 7: at most four pictures of the new form (1,440 and 390), OLD-NEW.md, then the close line.
