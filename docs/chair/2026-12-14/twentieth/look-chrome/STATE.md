@@ -140,8 +140,10 @@ named, not changed).
 3. Unit 3 is DONE at this lane's tip (above), with the heads' column of T-36 point 7 (d). To read the column, run with
    `PLAYWRIGHT_JSON_OUTPUT_NAME=<file> ... --reporter=list,json` and read each test's annotations.
 4. Units 4 and 5 are DONE (`FRAME-BESIDE-MOCK.md`; the timeline's word: the mock sets it as built, no cure). Unit 6, the
-   close, is DONE: LOOK CHROME 2 CLOSED. A successor waits for the chair's word on the rows of `FRAME-BESIDE-MOCK.md` and
-   builds only what the chair rules, red first, the walk (`-g "THE WALK"`) run on its own tree before it names a surface.
+   close, is DONE: LOOK CHROME 2 CLOSED. THE CHAIR'S WORD ON `FRAME-BESIDE-MOCK.md` (its message of 02:25 UTC, 2026-12-15):
+   NOTHING IS CHANGED ON THIS LANE FOR ANY ROW. Rows 1, 7, 8, 9, 10, 11 and 12 stand as built; row 4's words stand; rows
+   2, 3, 5 and 6 (the dark bar on a made draft) take the mock's form on the draft's actions' lane, by a start file of its
+   own, not here. Nothing is owed on this lane.
 
 ## LOOK CHROME 2: FOR THE ONE SIGNING
 - `tests/lint/sovereigntyLightingContract.walker.test.js`, the estate's file count: 4,375 (the base) -> 4,376 (this tip),
