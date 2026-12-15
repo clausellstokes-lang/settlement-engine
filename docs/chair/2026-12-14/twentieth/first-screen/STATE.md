@@ -19,7 +19,9 @@ units 2 and 3). FIRST SCREEN 1, 2 and 3 are CLOSED; FIRST SCREEN 3's STATE stand
 - UNITS 3 AND 4 PUSHED at `78d93fcb2`, one line to the chair. THEN T-36 POINT 1 (written 02:18 UTC, read on the record at 02:50
   UTC, joining unit 3): the ribbon 108 by 48; its near end 24 px inside the sheet; the sheet's width the same open and hidden at
   EVERY width where the box stands: BUILT, below ("UNIT 3 AFTER T-36").
-- UNITS 5, 6, 7, 8: NOT BEGUN (5 next, by the seating message).
+- UNIT 3 AFTER T-36 PUSHED at `44239fdfa`, one line to the chair.
+- UNIT 5 (the box's own outline): BUILT, below.
+- UNITS 6, 7, 8: NOT BEGUN.
 
 ## FIRST SCREEN 4: UNIT 2, A MADE DRAFT ON CREATE (01:55 to 02:20 UTC)
 THE MEASURE, at 1,440 by 900, every face that draws the card, what stands above it (left+width):
@@ -95,7 +97,7 @@ choice lands in the same commit as the box's class, so no aside state is compute
 READ BY NAME: the frame's ten files (with `dossierBarLive`, `wizardOutputToolbar`, `generateWizard.smoke`): 108 green, 14 red,
 exactly FIRST SCREEN 3's struck list. Lint of the changed files clean.
 
-## FIRST SCREEN 4: UNIT 3 AFTER T-36 (02:50 to 03:05 UTC)
+## FIRST SCREEN 4: UNIT 3 AFTER T-36 (02:42 to 02:52 UTC; CORRECTED BY NAME: this heading first said 02:50 to 03:05, written before the clock was read)
 BUILT (`dossierRail.css`, `DossierRail.jsx`): THE RIBBON at 108 by 48 (the img attributes and the sheet; the pictures untouched);
 hidden, the box's element stands at `right: -23px` (mirrored `left: -23px`), so the ribbon's near end is 24 px inside the sheet's
 outer edge and 84 px of it outside. THE ONE RULE: wherever the box stands (`lk-dr-frame--box`, open or hidden) the sheet's width
@@ -117,6 +119,31 @@ the joined tree (the chair's preview: the edge 248, the first letter 289). RED o
 wide open, 1200 hidden", "the ribbon 54 by 24", "the ribbon's far end -14"); GREEN 5 of 5. PLANT: the width rule for the open
 state alone ("1280: the sheet 1040 wide open, 1200 hidden"); out, sha256 equal. The frame's files by name: the same fourteen.
 
+## FIRST SCREEN 4: UNIT 5, THE BOX'S OWN OUTLINE (02:53 to 03:05 UTC)
+THE GENERATOR (`scripts/generate-wash-outlines.mjs`, a commit of its own): ONE ROW `dossier-box` placed after the dossier's row in
+`SETTINGS`, no other row touched or reordered: the final settings with frequency 0.035 (the sheet's is 0.0028) and three octaves,
+side bands 28..32 (the far one inside the 2rem the box keeps), head 24..32, foot 28..36, the page's paper by its token, and
+`of: 'dossier'`. A row with `of` is no page: `outline()` writes its bands and two images into its page's own block
+(`--wash-box-dl/dr/dt/db`, `--wash-box-l` with no band at its right, `--wash-box-r` with none at its left), so the near side is
+bare. Seeded by FNV-1a of "dossier-box:wash" (seed 55383, the hash mod 100000): bands 32/29, head 30, foot 30, frequencies 0.03217 and 0.04021.
+`wash-dossier.css` regenerated: three lines added, nothing else moved; `--check` OK for all nine; every other outline byte-equal.
+THE BOX (`dossierRail.css`): its border image is `--wash-box-l` with the box's own outsets (top, far side, foot; the near side 0),
+mirrored `--wash-box-r` at the right. Nothing animated: the image is still (the page-end fade alone stands).
+THE MEASURE, the chair's (T-36 point 2), by a new case `e2e/dossier-box-outline.spec.js`, on a saved page and a made draft at 1,920
+by 800, open: the box's own border image read off the live box with its outsets, drawn again at the box's size on black; along the
+far side, the top and the foot the half-covered boundary (brightness 125, the paper half over black) moves at least 10 px with at
+least 3 turns (a turn: back by more than 2 px), no 48 px stretch straight within 1 px (a fitted line), the near side's outset 0,
+and the boundary never inside the box (the words keep their room). RED ON THE TIP `44239fdfa` (the dossier's outline at the box's
+size): "saved: the far side has 200 straight stretches of 48 px (of 297 px)", turns 0 or 1 on every side, the made draft's far
+side moving 5 px. GREEN, 2 of 2. THE SETTINGS CHOSEN BY THE MEASURE: frequency 0.03 with two octaves left the saved box's foot 4
+straight stretches; three octaves, 2; 0.035 with three octaves, none (as did 0.03, three octaves, amplitude 1.6: the cheaper,
+fewer settings moved, was taken). ACROSS THE BOX'S HEIGHTS, the image alone at 200 to 700 px: spread 15 to 23 px, 7 to 45 turns, no
+straight stretch on any side. PLANT: the row at the sheet's frequency and octaves ("the far side turns 0 times", "250 straight
+stretches", "the top moves 4 px"); out, both files' sha256 equal, `--check` OK.
+READ BY NAME: `washOutlines`, `viewPageGround` (26 green); `e2e/dossier-bookmarks-box.spec.js` 5 of 5 and
+`e2e/dossier-ground.spec.js` 8 of 8 (both scratch servers). Lint clean. PROOF PICTURE: one at 1,920, open, on a made draft
+(`pictures-4/`), below.
+
 ## FIRST SCREEN 4: SIGNED BY THE SEAT (N-96)
 | File | Old | New | Cause |
 |---|---|---|---|
@@ -129,6 +156,9 @@ state alone ("1280: the sheet 1040 wide open, 1200 hidden"); out, sha256 equal. 
 `src/components/GenerateWizard.jsx`: one wrapper round the bar, the notice and the dossier (a div opened before the toolbar's
 comment, closed after the Suspense), nothing else moved. `WizardOutputToolbar.jsx`: one attribute on its outer div.
 `DossierBar.jsx`: one attribute on `.lk-db`'s line (LOOK CHROME's lane may touch that line: keep both).
+`scripts/generate-wash-outlines.mjs`: one row (`dossier-box`) after the dossier's and the few lines that write a row with `of` into
+its page's block. DOSSIER GROUND 2 changes the dossier's row: at a join keep both rows, then RUN THE GENERATOR: `wash-dossier.css`
+is its output and will collide; take the generator's own, `--check` OK.
 
 ## FIRST SCREEN 4: RESUME PLAN (a successor on another account starts here alone)
 1. Read COMMON-TWENTIETH.md, `prompts/START-FIRST-SCREEN-4.txt` and by its pointer -3 and -2, T-34 and T-35 and every newer
@@ -137,9 +167,8 @@ comment, closed after the Suspense), nothing else moved. `WizardOutputToolbar.js
    worker, no webServer) with the two dev servers started by hand (`npx vite --mode e2e --port 5173`; and 5174 with the three
    environment values of `playwright.config.js`), a `node_modules` link beside any scratch spec.
 3. UNITS 3 AND 4: done (above).
-4. UNIT 5, THE SECOND OUTLINE: `scripts/generate-wash-outlines.mjs`, a row of its own after the dossier's; the box's border image
-   takes it; the chair's measure (each free side wanders at least 10 px with at least 3 turns; no 48 px straight within 1 px).
-5. Units 4, 6, 7 and the close, as the start file words them.
+4. UNIT 5: done (above).
+5. Units 6, 7 and the close, as the start file words them.
 
 # FIRST SCREEN 3's RECORD (closed at its line; kept whole)
 

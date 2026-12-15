@@ -91,7 +91,7 @@
       display: flex; flex-direction: column; position: absolute; top: 0; right: 1px; width: var(--lk-bm-box); box-sizing: border-box;
       max-height: calc(100vh - var(--lk-bm-top, var(--lk-sl-dock)) - 1rem); padding: 0 var(--lk-sl-gutter) 0.25rem;
       background-color: var(--sem-page-bg);
-      border-image: var(--wash-paper) 0 fill / 0 / var(--wash-dt) 0 var(--wash-db) var(--wash-dl);
+      border-image: var(--wash-box-l) 0 fill / 0 / var(--wash-box-dt) 0 var(--wash-box-db) var(--wash-box-dl);
     }
     /* THE HEAD LINE, a native disclosure: "Jump to" (or, with no list, "Actions") and "Hide". */
     .lk-dr > details { flex: none; }
@@ -143,7 +143,7 @@
     .lk-dr-frame--right .lk-dr {
       right: auto; left: 1px;
       max-height: calc(100vh - max(var(--lk-bm-top, var(--lk-sl-dock)), var(--lk-dr-top, 0px)) - 11.5rem);
-      border-image: var(--wash-paper) 0 fill / 0 / var(--wash-dt) var(--wash-dr) var(--wash-db) 0;
+      border-image: var(--wash-box-r) 0 fill / 0 / var(--wash-box-dt) var(--wash-box-dr) var(--wash-box-db) 0;
     }
     .lk-dr-frame--right .lk-dr:has(> details:not([open])) { left: -23px; right: auto; border-image: none; }
     .lk-dr-frame--right .lk-dr__ribbon { transform: scaleX(-1); }
