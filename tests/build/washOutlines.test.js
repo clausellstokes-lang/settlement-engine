@@ -9,7 +9,7 @@
  * phone, read off `site-look-research/samples/grammar/ground/css/wash-{terms,privacy}.css` on the chair's record
  * with the committed tool `docs/chair/2026-12-08/seventeenth/site-ground/tools/compareOutlines.mjs`), and holds
  * each outline to the stylesheet law: its every selector is the wrapper's own, no `!important`, and no colour but
- * the mask's own white inside its data URI.
+ * the mask's own white inside its data URI (a paper outline's, `dossier`, the paper's own colour inside its data URI).
  */
 import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
@@ -79,7 +79,9 @@ describe('each outline keeps the stylesheet law', () => {
       const code = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/url\("data:image\/svg\+xml,[^"]*"\)/g, 'url()');
       // Each negative is anchored on a sibling the same read and strip produce: the mask's own declaration, emptied
       // to url(); and each declaration's kind, `plain` or `colour` (a value naming a hex or rgb colour).
-      expectAbsentWithAnchor(code, '!important', '--wash-mask: url()', `wash-${name}`);
+      // The image's own declaration: the mask, or for a paper outline (the generator's SETTINGS, `dossier`) the paper.
+      const own = code.includes('--wash-paper: url()') ? '--wash-paper: url()' : '--wash-mask: url()';
+      expectAbsentWithAnchor(code, '!important', own, `wash-${name}`);
       const kinds = [...code.matchAll(/[-\w]+\s*:\s*([^;{}]+)/g)]
         .map((m) => (/#[0-9a-f]{3,8}\b|rgba?\(/i.test(m[1]) ? 'colour' : 'plain'));
       expectAbsentWithAnchor(kinds, 'colour', 'plain', `wash-${name}: no colour outside its mask`);

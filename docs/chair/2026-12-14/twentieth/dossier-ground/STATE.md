@@ -18,10 +18,56 @@ on the chair's record (sha256 `df3bbf9bf57801c0fe52fd3183a6506455335c279ad6657fe
   `expected 17 to be greater than 100`: the walk finds 17 lines where it wants more than 100. Not this lane's: it is
   red on the join's tip before any change.
 
+## UNIT 2: THE MEASURE (sent to the chair, asks nothing)
+
+The dossier's box (the card, OutputContainer's own line), read in a browser on the base build; margins left/right:
+
+| face | view:page, ground at the base | 1366 | 1024 | 1920 | 390 |
+|---|---|---|---|---|---|
+| a made settlement (Create) | generate:settlement, `page-bg is-flow` | 1200, 83/83 | 976, 24/24 | 1200, 360/360 | 366, 12/12 |
+| a saved settlement (Library) | settlements (`/settlements/:id`), `page-painted scrim-busy` | 1318, 24/24 | 976, 24/24 | 1872, 24/24 | 366, 12/12 |
+| a shared page (and the player view) | gallery:frame, `scrim-busy` | 822, 99/445 | 598, 40/386 | 822, 376/722 | 334, 28/28 |
+| the players' link | gallery:frame, `scrim-busy` | 1168, 99/99 | 944, 40/40 | 1168, 376/376 | 334, 28/28 |
+
+The dossier also mounts inside the Gallery's campaigns list (`gallery/CampaignWorldView.jsx`, on the list page, which
+keeps today's ground): there it loses its line and takes no paper past its box.
+
+## UNIT 3: THE BUILD (red first)
+
+THE FORM. The three pages that show a dossier are listed in `VIEW_GROUNDS` on a wash named `dossier`, sheet width
+`dossier`: `generate` page `settlement`, `settlements` page `settlement` (`viewPage` now names the Library's two pages,
+`list` and `settlement`), `gallery` page `frame`. On that sheet the page takes the wash's veil (and on a phone the wash's
+painting at the page's head) and none of the main's or the sheet's rules: main keeps its own padding (App.jsx), so the
+dossier's box does not move. THE PAPER IS THE DOSSIER'S OWN: the card (`.dossier-ground`) paints it as its CSS border
+image, outset past its box at the sides and the foot (`src/styles/siteWash.css` section 6). Painted with the card it is
+clipped by none of the card's overflow, adds no scroll width, makes no stacking context (so the fixed table view and
+the simulation drawer keep their order against the header), and lies under every word and control that follows the
+card. Its image is `--wash-paper` in `src/styles/wash/wash-dossier.css`, made by the generator (its own settings, the
+card's paper colour from the token `swatch['#FFFBF5']`): sides 38/43, head 66 (the corners soften beside the dark bar,
+inside the box's height), foot 135; on a phone the sides are flat paper 32 px past the box. The card's edge line is
+gone everywhere; its pixel stays, unpainted (`borderColor: 'transparent'`, by longhands: the shorthand would reset the
+border image), so the box, its width and the text's measure do not move by a pixel (a first try without it widened the
+measure by 2 px: caught by the measure and cured).
+
+RED FIRST: `e2e/dossier-ground.spec.js`, 8 cases (made, saved, shared, players' link, at 1366 and 390; at rest,
+mid-page and at the foot; the painted pixels of the box's edge pixel and the one outside it on the left, the right and
+the foot): RED ON THE BASE, 8 of 8 (the line read in runs of 498 to 657 px). GREEN on the ground, 8 of 8. THE PLANT
+(the line put back by its colour, the border image off): 8 of 8 red; taken out, `src/components/OutputContainer.jsx`
+sha256 `c2637cad8525b5be2000a839b4839d8eb773fb7be506660d049e878683712832` before and after.
+
+THE FIRST PAINT (the entry's static closure of a plain build; raw / gzip -9 / Brotli q11), base -> ground:
+raw 1,307,929 -> 1,308,188 (+259), gzip 411,469 -> 411,522 (+53), Brotli 344,588 -> 344,562 (-26); every byte in
+`index` (the config's listing of three pages, `viewPage`'s line for the Library, App's condition on main's padding).
+THE GZIP FIGURE RISES: A KEPT STOP, sent to the chair after the pictures are pushed.
+
 ## RESUME PLAN
 
 A successor on another account starts here alone:
 1. `git fetch origin lane/dossier-ground-2026-12-14` and check out its tip; read COMMON-TWENTIETH, the start file and
    T-30 on the chair's record (`lane/chair-2026-11-08`), then this file.
-2. Units 2 to 6 of the start file are open from here: the measure, the build red first, the pictures, the after-runs,
-   the close.
+2. Units 1 to 3 are pushed. Open: unit 4 (the pictures on a scratch tree, never pushed: this lane's tip merged with
+   `lane/switch-tabs-b-2026-12-14` at `973edf45796178649c074265a93b3f13811a403f`, `lane/look-summary-2026-12-14` at
+   `a3ee09a3997914e5ad9ee19439f2e5ebdaa9a86d` and `lane/first-screen-2026-12-14`'s tip if beyond `674e8530a0b2`; the
+   old side the same tree without this lane's change), the STOP on the gzip rise, unit 5 (the after-runs), unit 6.
+3. The browser case runs through a scratch config never committed: the repository's `playwright.config.js` with
+   `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, workers 1, the first two web servers, traces off.
