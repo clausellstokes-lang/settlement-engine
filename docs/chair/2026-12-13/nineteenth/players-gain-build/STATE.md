@@ -335,6 +335,40 @@ dossier's pins of the two lines (they came into the join by another lane) move w
 anew over the 528 towns, bond's lines 4,067 to 3,918. (ii) The rumors' measure is run again on the tree where this lane and the
 rumors' lane meet. (iii) THE PLAYERS' TWO LINES ARE NOT RELEASED BEFORE THIS UNIT IS IN THE JOINED TREE (T-16 point 2 (e)).
 
+# PLAYERS GAIN BUILD 5
+
+The successor BY POINTER of PLAYERS GAIN BUILD 4 on this lane (start file
+`docs/chair/2026-12-14/twentieth/prompts/START-PLAYERS-GAIN-BUILD-5.txt` on the record at `c31434c4a89c`, sha256 matched).
+Seated 2026-12-15 06:45 UTC at `ba6130920046573b179b35f05bf9445cad7b0d18`, read by name and equal. The seating message names
+the rumors' lane's closing tip for unit 3: `lane/rumors-redesign-2026-12-14` at `7718450bb0e9a219c95d53366e1aa19adc6e5e76`
+(read by name, equal). CONFIRMED = executed in this seat's container. The container restarted once at 07:40 UTC, during
+unit 2's run: what was left was run once more.
+
+## UNIT 1, THE BASE (CONFIRMED; written 2026-12-15 06:54 UTC; sent to the chair, asking nothing)
+
+| item | figure |
+| --- | --- |
+| `npm ci` | exit 0 |
+| `typecheck:ratchet` | exit 0 (167 of ceiling 167) |
+| `typecheck:domain:strict` | exit 0 |
+| `lint` | exit 0 (0 errors, 40 warnings) |
+| the three arms by name | 26 of 26 |
+
+## UNIT 2, THE READERS AFTER THE CURE (CONFIRMED; written 2026-12-15 08:04 UTC; STOPPED, by message)
+
+THE READERS (the RESUME PLAN's terms below, 181 files at this tip, the predecessor's count): run by name at the tip; every file
+red at the tip run again by name at the base `723dd2202ffa` (a read-only worktree outside the tree), case by case. AT THE TIP:
+21 cases red in 15 files. AT THE BASE: 20 of those 21 red alike, case for case. THE ONE CASE RED BY UNIT 2b:
+`tests/components/publicProseVeilInvariance.test.js` (i), the invariance pin (the projection depends on nothing the sanitizer
+strips). It is no pin of an outcome and cannot be remade on a card: A STOP, its particulars sent to the chair by message alone.
+NO PIN OF AN OUTCOME OF THE TWO MODULES MOVED IN ANY READER: nothing is remade. THE RUMORS' AND THE WHISPER'S PINS: none red by
+unit 2b (`voicePlan.test.js` V-4 (H) and the sameness walker's totality are red at the base alike); nothing is listed for the
+meeting on that account. The 20 red at the base alike (the base's own, none re-recorded): the phone floor (2), the phone chrome
+census (2), the device ceilings (1), `organicHousesTowns` (2) and `organicPeopleTowns` (2) (frozen samples, STALE, for the join's
+one signing), `dossierWordsHold` (1), `governmentNameTwinPage127` (1), `pdfCureIncomeMixServed` (2),
+`pdfCureLeadingExportRoutes` (1), `voicePlan` (1), the sameness walker (1), `playerFilesAtRest` (f) (1), `peopleRollProves` (1),
+`powerRegisterProves` (2).
+
 ## RESUME PLAN (kept current at every push)
 
 | unit | word |
@@ -354,6 +388,9 @@ rumors' lane meet. (iii) THE PLAYERS' TWO LINES ARE NOT RELEASED BEFORE THIS UNI
 | THE SUCCESSOR'S FIRST WORK | THE PINS OF UNIT 2b, by the chair's ruling of its plan: run by name every test file naming the composer, `CardRoots`, `CardVoice`, `curateModelFor`, `peopleLinesSite`, `people:lines`, `peopleLines`, `voices/roots`, `voices/bonds`, `rootsOf`, `bondsOf`, `rootsLineOf`, `bondLineOf`, `ROOTS_TUNING`, `BONDS_TUNING`, `postingPowersOf`, `seedDraw`, `townRumors`, `personGrounds`, `voicePlan`, `rumorWords`, `rumorMatters` or `whisper` (181 files at this tip; about an hour); set its reds beside the base `723dd2202ffa`'s by case name (the 18 of STEP 1 above are the base's). A red that rests on a moved outcome of the two modules: remade on the same card by id, listed old beside new under SIGNED BY THE SEAT (N-96 (a)). A frozen sample: listed for the join's one signing, not remade. A pin in a rumors' or a whisper's test file: LISTED AND LEFT RED BY NAME for the rumors' lane's meeting (the chair's ruling), not re-aimed. A pin that rests on anything else is a STOP for that pin alone. Then the table again to the chair by message and the tip named in one line: the veil's lane takes it at its next meeting, and the rumors' lane meets it and runs its own measure again there |
 | THE SUCCESSOR'S | UNIT 3 below, on the chair's word alone. The seed's draw door `src/domain/display/seedDraw.js` is the one the rumors' lane takes byte for byte |
 | UNIT 3 (THE SUCCESSOR'S) | HELD ON THE CHAIR'S WORD (T-13 point 2 (d)): NOT BEGUN, the rumors' lane NOT merged. When the word comes: NAMED BY THE CHAIR (T-6 point 2 (e); T-9 point 1 (e)): `lane/rumors-redesign-2026-12-14` at `c75489fad57ded29ca41e8f23faf819872b05768`; its predicate is the one judge (`rumorWords.js`; it reads the town's own rumor by its id and fails closed); RULE (k) read by its guarantee: A LIFTED RUMOR NAMES NOTHING THE PAGE WITHHOLDS. Merge THAT SHA, not the lane's tip, into this lane by git's own merge (a conflict is a STOP) once UNIT 2 IS PUSHED; read that lane's STATE section FOR THE PLAYERS' GAIN'S BUILDER; the predicate is `rumorWords.js :: rumorLiftable(settlement, rumorId)`; the judge at the save refuses a lift where anything the rumor names (each person, each power, a trouble, the house where it is heard) is withheld by the page, or where it meets a field or subject it does not know; build on the predicate alone, naming no subject of its own, and build unit 3 once on it. Read T-6 and newer entries whole first |
+| STEP 1 (PLAYERS GAIN BUILD 5) | DONE, sent |
+| UNIT 2 (PLAYERS GAIN BUILD 5): THE READERS AFTER THE CURE | RUN AND READ: one case red by unit 2b, the invariance pin of `publicProseVeilInvariance.test.js` (i); STOPPED, by message; no pin of an outcome moved, nothing remade. NEXT: the chair's ruling on that pin (its cure, if one is ruled, is built red first with one plant before unit 3) |
+| UNIT 3 (PLAYERS GAIN BUILD 5) | NOT BEGUN. The chair's word names `lane/rumors-redesign-2026-12-14` at `7718450bb0e9a219c95d53366e1aa19adc6e5e76` (its seating message, T-46 point 6 (a)); merge THAT sha and no other, after the ruling above. A QUESTION SENT WITH THE STOP for the chair's ruling before (d) is built: rule (n) of START-PLAYERS-GAIN-BUILD-1 (the save composes from the row's own choices as it reads them at that save; where a save does not read the row, a STOP) |
 A successor on another account, holding none of this seat's messages: read COMMON-TWENTIETH, the start file and its pointer,
 this file; fetch the record and read the chair's entries newer than 2026-12-14 15:57 UTC that name this seat or lane; take this
 STATE's base figures as its own (N-96 (d)); remake the 528 towns by the measure's recipe if a unit needs them (about 90 s);
