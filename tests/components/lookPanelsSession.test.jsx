@@ -145,3 +145,23 @@ describe('the session screen\'s state block (and the faith section\'s own head a
     judge(section);
   });
 });
+
+describe('the session screen\'s war block in the new look', () => {
+  test('a section head the list reads; each row a ruled line, its label in the ink of its class; the words as before', () => {
+    useStore.__set({
+      campaigns: [{ settlementIds: ['11', '22'], worldState: { canonizedAt: '2026-01-01', tick: 8,
+        occupations: { 11: { occupierId: '22', state: 'contested', resistance: 0.5 } } } }],
+      savedSettlements: [{ id: '11', name: 'Emberhold' }, { id: '22', name: 'Ironhold' }],
+    });
+    const { container } = render(<SessionMode settlement={town()} saveId="11" onClose={() => {}} />);
+    const section = container.querySelector('#sf-session-war');
+    expect(section.querySelector('h2.lk-sechead__text').textContent).toBe('The war right now');
+    const label = section.querySelector('.lk-session-war__label');
+    expect(label.textContent).toBe('Occupied.');
+    expect(label.classList.contains('is-grave'), 'a grave row in the rubric ink').toBe(true);
+    expect(section.textContent).toContain('Held by Ironhold.');
+    expect(boxedInline(section).map((n) => n.outerHTML.slice(0, 80)), 'no drawn box').toEqual([]);
+    const styles = [section, ...section.querySelectorAll('*')].map((n) => n.getAttribute('style') || '').join(' ');
+    expect(RAW_HEX.test(styles), 'no raw colour').toBe(false);
+  });
+});

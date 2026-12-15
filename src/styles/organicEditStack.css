@@ -161,3 +161,7 @@
 .lk-session-state__row { padding: 0.4rem 0; border-top: 1px solid var(--_hairline); }
 .lk-session-lines { display: flex; flex-direction: column; gap: 0.35rem; }
 .lk-session-line { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); }
+/* The session's war (5.4): each row a ruled line, its label bold in the ink of its class. */
+.lk-session-war { padding: 0.45rem 0 0; border-top: 1px solid var(--_hairline); }
+.lk-session-war__label { margin-right: 0.4rem; font-weight: 700; color: var(--_ink-strong); }
+.lk-session-war__label.is-grave { color: var(--_rubric); }

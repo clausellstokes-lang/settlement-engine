@@ -529,7 +529,7 @@
   },
   {
     "path": "src/components/session/SessionMode.jsx",
-    "line": 407,
+    "line": 409,
     "category": "floatInterpolation",
     "snippet": "{n?.power || 0}"
   },

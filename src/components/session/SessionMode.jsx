@@ -63,7 +63,6 @@ const BORDER = swatch['#E8D9B0'];
 const GREEN = swatch['#4A7A3A'];
 const SLATE = swatch['#5A6E82'];
 const AMBER = swatch['#D08020'];
-const RED = swatch['#A23434'];
 
 const serif = '"Crimson Text", Georgia, serif';
 const sans = '"Nunito", system-ui, sans-serif';
@@ -134,39 +133,42 @@ function warModel({ saveId, settlement, campaigns, savedSettlements }) {
   return hasWar ? model : null;
 }
 
+const GRAVE = 'is-grave';
+const WATCH = 'is-watch';
+
 function WarPanel({ war }) {
-  // THE PHONE PROSE FLOOR — the war row's sentence; its bold label stays a label.
-  const mobile = useIsMobile();
+  // THE NEW LOOK (part 5.4): each row a ruled line of words, its label bold in the ink of its class (a grave row the
+  // rubric ink, a watched one the strong ink), its sentence after it, every word as before.
   const { status, exhaustionBand, mobilization, occupied, holdings, nameFor } = war;
   const rows = [];
   if (status?.besiegedBy?.length) {
-    rows.push(['Under siege', RED, `${status.besiegedBy.map(nameFor).join(', ')} at the walls.`]);
+    rows.push(['Under siege', GRAVE, `${status.besiegedBy.map(nameFor).join(', ')} at the walls.`]);
   }
   if (status?.besiegingTargets?.length) {
-    rows.push(['At war', RED, `Its army besieges ${status.besiegingTargets.map(nameFor).join(', ')}.`]);
+    rows.push(['At war', GRAVE, `Its army besieges ${status.besiegingTargets.map(nameFor).join(', ')}.`]);
   }
   if (occupied) {
-    rows.push(['Occupied', RED, occupied.statePhrase
+    rows.push(['Occupied', GRAVE, occupied.statePhrase
       ? `Held by ${occupied.occupierName}. ${occupied.statePhrase}${occupied.resistancePhrase ? `; the population is ${occupied.resistancePhrase}.` : '.'}`
       : `Held by ${occupied.occupierName || 'an occupier'}.`]);
   }
   if (mobilization) {
-    rows.push(['Mobilizing', AMBER, `${mobilization.phrase}${mobilization.ticksToDeploy > 0 ? `, roughly ${mobilization.ticksToDeploy} ${mobilization.ticksToDeploy === 1 ? 'week' : 'weeks'} from marching.` : '.'}`]);
+    rows.push(['Mobilizing', WATCH, `${mobilization.phrase}${mobilization.ticksToDeploy > 0 ? `, roughly ${mobilization.ticksToDeploy} ${mobilization.ticksToDeploy === 1 ? 'week' : 'weeks'} from marching.` : '.'}`]);
   }
   if (holdings?.holds?.length) {
-    rows.push(['Occupier', AMBER, `Holds ${holdings.holds.map(h => h.name).join(', ')}${holdings.stretchedThin ? ', stretched thin.' : '.'}`]);
+    rows.push(['Occupier', WATCH, `Holds ${holdings.holds.map(h => h.name).join(', ')}${holdings.stretchedThin ? ', stretched thin.' : '.'}`]);
   }
   if (exhaustionBand && exhaustionBand !== 'rested') {
-    rows.push(['War-weary', AMBER, `This settlement's war fatigue reads ${exhaustionBand}.`]);
+    rows.push(['War-weary', WATCH, `This settlement's war fatigue reads ${exhaustionBand}.`]);
   }
   if (!rows.length) return null;
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <div className="lk-session-lines">
       {rows.map(([labelText, tone, body], i) => (
-        <Card key={i} accent={tone}>
-          <span style={{ fontFamily: serif, fontWeight: 700, fontSize: FS.md, color: tone, marginRight: 6 }}>{labelText}.</span>
-          <span style={{ fontSize: proseFontSize(FS.sm, mobile), color: BODY, lineHeight: 1.5 }}>{body}</span>
-        </Card>
+        <p key={i} className="lk-session-line lk-session-war">
+          <span className={`lk-session-war__label ${tone}`}>{labelText}.</span>
+          <span>{body}</span>
+        </p>
       ))}
     </div>
   );
@@ -348,7 +350,7 @@ export default function SessionMode({ settlement, saveId = null, onClose }) {
 
           {war && (
             <section id="sf-session-war" aria-label="Live war state">
-              <SectionTitle>The war right now</SectionTitle>
+              <SectionHead headCase="today">The war right now</SectionHead>
               <WarPanel war={war} />
             </section>
           )}
