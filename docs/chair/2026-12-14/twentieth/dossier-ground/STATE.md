@@ -57,6 +57,18 @@ pale one the right end still reads some 50 px past the card's edge, inside the h
 dark to paper about 8 px at the bar's foot. (3) on a made draft at rest the box stands lower than these frames.
 Security folder: no line changed. Words: none.
 
+### UNIT C, FAULT (3), AND THE CONFIRMING LOOK AT THE BOX (15:52 to 16:00 UTC), BY PICTURE, NOTHING BUILT
+
+LOOKED AT, twice the density, on the cure of fault (1), pale and dark paintings: a saved page at 1,440 by 900 and 1,920 by
+1,080 at rest, the box open and hidden, left and right; and a saved page at 1,440 scrolled 260 px, the box whole, left and
+right. (3) THE CORNER: on a saved page the box stands about 100 px under the bar's foot, its top a torn cloud; between the
+dark's end and the box the paper's side runs as one cloud: NO STEP, open or hidden, left or right; hidden, the ribbon stands
+at the sheet's side and the dark's corner shows no step. On a made draft at rest this lane's tree stands no box within the
+head's frame (the box's one spot is the draft actions' lane's): the chair's own joined build is where that corner is seen.
+THE BOX: NO STRAIGHT EDGE OF ANY LAYER SHOWS, left or right: its three free sides are torn cloud, no inner rectangle; the
+only straight lines beside it are the tab content's own section edges inside the sheet. Pictures kept in scratch, never
+pushed (the chair's look on its joined build is the one that counts).
+
 ### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 7
 
 - `e2e/dossier-sheet-head.spec.js` (b), REPLACED (the ruling's own order, T-52 point 2 (ab) with the seating message's
@@ -78,17 +90,20 @@ Security folder: no line changed. Words: none.
 1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start files
    (SUCCESSOR, then DOSSIER GROUND 5's and 4's by pointer), T-49 points 9, 12, 13, T-50, T-51 point 1 (g), T-52 point 2 (h),
    (y), (ab), (ae) and point 4 (b), and every entry of the twenty-first chair's file naming the ground; then this file.
-2. UNIT C: FAULT (1) IS BUILT (above), pushed alone. FAULT (2), THE LONGER BLEND, IS SENT TO THE CHAIR AS A STOP (a measure
-   against the ruling's words): the search line's row (`DossierSearchBar.jsx`, not this lane's) begins AT the bar's foot
-   with an opaque ground (`PARCH_100`) and its input box (opaque `CARD`, a 1 px border) 5 px under the foot; the bar's
-   lowest control ends 12 px above the foot (made and saved; 13 on a saved page's stepper). Room for a blend under no word
-   or control: from 3 px under the lowest control to the foot, 9 px, or to the box's top, 13 px if the search row's own
-   ground is let through. "About 30 px, begun under the name's second line, ended above the search line's words" runs
-   under the controls' last rows and behind the input box's top. Build it only by the chair's word.
-   FAULT (3), the corner where dark, paper and box meet: by picture with the box open and hidden, left and right, at
-   1,440 and 1,920, on a saved page (where the box meets the sheet near the bar) and a made draft; the scratch spec
-   `pics.spec.js` (below) takes them; on a made draft at rest the box stands lower than the head's frame.
-   Then the confirming look that no straight edge of any layer of the box shows (DOSSIER GROUND 6's plan point 2's end).
+2. UNIT C: FAULT (1) IS BUILT (above), pushed alone at `4a320d1c`. FAULT (3) AND THE CONFIRMING LOOK AT THE BOX ARE SEEN
+   (above), nothing to build on this lane. FAULT (2), THE LONGER BLEND, IS SENT TO THE CHAIR AS A STOP (a measure against
+   the ruling's words), NOT BUILT: the search line's row (`DossierSearchBar.jsx`, not this lane's) begins AT the bar's foot
+   with an opaque ground (`PARCH_100`) and its input box (opaque `CARD`, a 1 px border) stands 5 px under the foot; the
+   bar's lowest control ends 12 px above the foot (made; 13 on a saved page's stepper; a shared page's words 13). Room for
+   a blend under no word or control: from 3 px under the lowest control to the foot, 9 px, or to the box's top, 13 px if
+   the search row's own ground is let through (a style rule of the ground's under the dossier's wash). "About 30 px, begun
+   under the name's second line, ended above the search line's words" runs under the controls' last rows and behind the
+   input box's top. BUILD IT ONLY BY THE CHAIR'S WORD, as it rules; the chair's ruling, if it reached the record, is in
+   `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md`. HOW, once ruled (a note, not proved): the blend
+   leaves the stretched top slice for a fixed foot slice of the dark image (`border-image` slice top/bottom, `fill`, the
+   middle rows stretched), so its length in px is the same on every bar; the layer's foot and the paper's sides'
+   start move together by one generated length (today 4 px: `inset ... -4px` in `siteWash.css` section 6 and the card's
+   `border-image-width: calc(var(--sheet-dark-h, 0px) + 4px) ...`); the phone's image and rules stay as they are.
 3. Then DOSSIER GROUND 5's RESUME PLAN point 3 (the walk, the frames, the first paint, the Founders' Hall, the purchase
    check's page).
 4. The scratch, never committed: a config outside the tree importing the repository's, `executablePath`
