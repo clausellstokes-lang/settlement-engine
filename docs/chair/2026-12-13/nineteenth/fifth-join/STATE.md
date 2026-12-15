@@ -1,5 +1,91 @@
 cdd43784ba505aab9a3b9dbe4c02002aa6e83abd
 
+# FIFTH JOIN 13: STATE (kept current at every push; FIFTH JOIN 12's and earlier sections below are left as they were)
+
+`git rev-parse HEAD` at seating: 997fec6966c65266c34c8b2279fd423162f2f9c0, equal letter for letter to the lane read by name.
+Seat: FIFTH JOIN 13, the group A joiner of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe).
+Session: session_01ACmDYY44KyoJ9PQ43NJsvL.
+Seated on 2026-12-15, before 08:40 UTC (the first time read by `date -u`) (T-49 point 12 carries it). Start file:
+`docs/chair/2026-12-14/twentieth/prompts/START-JOIN-LOOK-FIRST.txt` on the record at `53523cc8438c`, sha256
+`f712cdd7475427f3db9dbf42e16241a0afe4aa09985fea6c5e2eb062354726c4`, checked at seating. This seat merges and reads; it
+writes no cure, takes no picture and moves no word.
+
+## UNIT 1, THE BASE (08:40 to 08:43 UTC)
+
+The checkout unshallowed whole; `npm ci` exit 0. Every lane of group A read by name at seating, each equal to the sha
+named. THE BASE IS TAKEN AS READ (the start file, (b)): the security folder's reds at `997fec6966c6` are the join's own
+two (`houseDescReadCensus` 1, `playerFilesAtRest` 1), with the one case of the same shape FIFTH JOIN 12's second batch
+met; the `tests/lint` red titles at the base are FIFTH JOIN 10's table and FIFTH JOIN B 1's comparison.
+
+## THE TABLE OF MERGES (FIFTH JOIN 13)
+
+### BATCH ONE (the start file, group A): merge 60, made at 08:42 UTC upon `997fec6966c6`
+
+| n | lane | sha merged | merge commit | collisions, each settled by its class |
+|---|---|---|---|---|
+| 60 | THE SECOND JOINER'S GROUP ONE, `lane/fifth-join-b-2026-12-15` (the Outlook with Magic, Plot Hooks with the Overview, Traditions and Daily Life with History; FIFTH JOIN B 1's STATE on that branch) | `fcbb5e93a9c9c8396aa07af91bd83974c536b64b` (read by name at seating: equal) | `79c5ffbbb0` | TWO, both under `tests/lint`, nothing under `src` or `tests/security` (the group's earlier shas of the summary and world lanes lie within it; git merged every shared file but these two): `noClampOnDossierText.walker` (a row each lane took out, the join the old tab strip's, the group Traditions' chip: OUT ON BOTH; ARM 2b's floor of five rows now meets four, NOT LOWERED, held for the one signing); `rawColorLiteral` (the joined tree's own measure, 1,121 and 1,096 to 1,091). The merge commit differs from git's own merge in these two files alone. No file under `tests/security` changes against `997fec6966c6` |
+
+AT THE BATCH'S TIP `79c5ffbbb0`: THE SECURITY FOLDER WHOLE, BY NAME, ONCE (234 files, 08:43 to 09:09 UTC): 231 green,
+1 skipped, 2 red, 2,894 of 2,897 cases green: THE JOIN'S OWN TWO ALONE (`houseDescReadCensus` 1, `playerFilesAtRest`
+1). `tests/lint` AND `tests/design` WHOLE, BY NAME (286 files, 09:09 to 09:27 UTC): 250 green, 36 red, 77 titles red;
+the 36 red files run by name at the base `997fec6966c6` in a scratch worktree outside the repository (09:28 to 09:32
+UTC): 75 titles red there. EVERY RED TITLE OF THE BASE IS RED AT THE TIP; TWO TITLES RED AT THE TIP AND NOT AT THE BASE,
+BOTH OF FORM, NEITHER SECURITY: (1) `noClampOnDossierText.walker` ARM 2b, the registry's floor of five rows met by four
+(the meeting's own: both lanes took their own row out; held for the one signing); (2) `sourceCitationIntegrity.walker`
+ARM 1, a test's citation of `MagicTab.jsx` past the rebuilt file's end (brought by the group's first merge, the Outlook
+with Magic, as FIFTH JOIN B 1's STATE lists it: for the lanes' builders). THE DEVICES' COUNTER
+(`dossierDeviceCeilings`): its five ROSE rows the same at the base and at the tip, NO CEILING RISES AT THIS MERGE; many
+cells FELL (the group's tabs rebuilt), listed by the counter for the one signing.
+
+### BATCH TWO (FIFTH JOIN 12's lost batch made again): merges 61 to 63, MADE upon `79c5ffbbb0` in a scratch worktree, NOT YET READ
+
+| n | lane | sha merged | merge commit | collisions, each settled by its class |
+|---|---|---|---|---|
+| 61 | PEOPLE AND RESOURCES, `lane/switch-tabs-a-2026-12-14` | `4870edd7110d8cbb052cd7bdb51cd9e3b6c8eae5` | `1004362beb` | FOUR, all under `tests`: `houseNamesProvingBatch` (both re-aims: People at `NPCsTab.jsx` from the lane; Institutions at `InstitutionsTab.jsx` and `rowOf` at `tabs/servicesView.js` from the join); `sectionHelp` (each lane took its own proving twin's row out: both out, Power and Economics stay); `nameListColumns.walker` (both sides' rows: Plot Hooks' `segments` from the join, the rebuilt Resources tab's seven from the lane; the old Resources tab's four rows out with the code they named); `rawColorLiteral` (the joined tree's measure, 1,091 and 1,151 to 1,074) |
+| 62 | THE CURE OF THE WINDOW'S SCROLL THROWN BACK, `lane/look-chrome-2026-12-14` (with its later commits: the wheel's walk over every tab, `e2e/dossier-wheel.spec.js`, and its STATE) | `1ebcf324ee0f7a74f9224e4cb8f7188710f66054` | `a248509e4b` | NONE. `Devices.jsx` changed on both sides, merged by git in separate hunks, both kept whole |
+| 63 | THE INSTITUTIONS LANE'S CLOSING ROWS, `lane/switch-tabs-d-2026-12-14` | `746f682e52ba28881a1f7e3b44714201bf616ada` | `0b553b4581` | TWO, under `tests/lint`: `.source-citation-baseline.json` (both lanes' rows and both growth notes); `nameListColumns.walker` (both sides' rows; the old `InstitutionsTab.jsx :: houses` row out with its code). The walker reads green on the merged tree |
+
+## HELD FOR THE ONE SIGNING (FIFTH JOIN 13), none taken
+
+FIFTH JOIN 12's, 11's and 10's lists below stand whole, and FIFTH JOIN B 1's list on its own branch (now joined) stands
+whole.
+
+| File | Old | New | Brought by |
+|---|---|---|---|
+| `tests/lint/rawColorLiteral.test.js`, the exact count of raw colours | 1,121 (the join), 1,096 (the group) | 1,091, SET by this seat to the joined tree's own measure (a shrink, never raised) | merge 60 |
+| `tests/lint/noClampOnDossierText.walker.test.js`, ARM 2b's floor of registry rows (`toBeGreaterThanOrEqual(5)`) | five rows on each side | four rows on the joined tree; THE FLOOR NOT LOWERED, the case red | merge 60 (each lane took its own row out) |
+| `tests/design/dossierDeviceCeilings.base.json`, the cells of the group's tabs | as recorded | FELL, as the counter prints them at the tip; not banked | merge 60 |
+| FIFTH JOIN B 1's own list (the first paint's three figures, +6 / +6 / +29 at its tip; the citation rows of ARM 1 and ARM 2 its merges brought) | as on that branch | merged as the group made them, nothing taken | merge 60 |
+
+## SIGNED BY THE SEAT (N-96)
+
+None.
+
+## RESUME PLAN (FIFTH JOIN 13; kept current)
+
+1. A full clone (`git fetch --unshallow origin`), `npm ci`. Read COMMON, `prompts/START-JOIN-LOOK-FIRST.txt` and T-49
+   points 12 and 13 on the record (`lane/chair-2026-11-08`), and every newer entry naming this seat or lane.
+2. MADE AND PUSHED: batch one, merge 60 (above), its security run read (the join's own two alone) and `tests/lint` with
+   `tests/design` classed against the base.
+3. BATCH TWO (merges 61 to 63) is made upon merge 60 by the table above; if its commits are not on the remote, make it
+   again from the pushed tip by that table (each collision by its class; the raw colour count measured by the walk on
+   the merged tree, never a sum). At its tip: the security folder whole, by name, once; `tests/lint` and
+   `tests/design` against the base's red titles (the 77 titles at merge 60, listed in the batch-one paragraph); then
+   push at once. A security case red at the tip that is not the join's own two: its file alone three times, and the
+   folder whole once more with the runner held to one worker (`--maxWorkers=1`), as the start file's (c) says.
+4. BATCH THREE: Economics (`lane/switch-tabs-c-2026-12-14` at `fa1c7670343a16d34f0d8d2b8e1c22b8b157ee74`) and Power
+   (`lane/switch-tabs-f-2026-12-14` at `26628fa4e43d53efb3f404be6f0e421e28820856`). At the Economics merge,
+   `ResourcesTab.jsx` takes `upperFirst` from the economics view at its new path (T-22's meeting line; the proving
+   twin in `dossierMountRegistry.walker` greens then). With Power in, the id form's line with BOTH forms stands in all
+   five security files (T-38 point 4). Then each other group's branch in one merge, as the chair names its tip.
+5. A collision under `src` between two lanes of the look is settled by the start file's (d) and listed old beside
+   new; one under the security folder, under `supabase`, in a file that composes a shared, public or players' page,
+   or of generation or the economy, is a STOP by message.
+6. Push only by `git push origin HEAD:refs/heads/lane/fifth-join-2026-12-13`; never forced; no pull request; compare
+   `git ls-remote` with `git rev-parse HEAD` first. One line to the chair per batch (the start file's (h)).
+7. THE CHAIR MAY STOP EVERY SEAT at the week's line: push what passes the gates, say the tip in one line; a merge half
+   made is abandoned. A successor on another account starts from this STATE alone.
+
 # FIFTH JOIN 12: STATE (kept current at every push; FIFTH JOIN 11's and earlier sections below are left as they were)
 
 `git rev-parse HEAD` at seating: c121a86a489fd7a5fad1a93218d3ed292b354215, equal letter for letter to the lane read by name.
