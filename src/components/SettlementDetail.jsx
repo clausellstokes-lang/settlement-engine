@@ -1,10 +1,9 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 // Drama (the theatre masks) is already in the first-paint icon set via the
 // Plot Hooks tab — reusing it for Session Mode adds no vendor-icons bytes.
-import {Link2, X, Share2} from 'lucide-react';
+import {Share2} from 'lucide-react';
 import ShareToGallery from './ShareToGallery.jsx';
 import Button from './primitives/Button.jsx';
-import IconButton from './primitives/IconButton.jsx';
 // Settlement PDF export drags in @react-pdf/renderer (~1MB) plus all PDF
 // section components. Import lazily on user click so opening a settlement
 // detail view doesn't pay for export machinery up front.
@@ -80,7 +79,11 @@ import NetworkEffectsPanel from './settlementDetail/SettlementDetailNetworkEffec
 import LinkNeighbourCard from './settlementDetail/SettlementDetailLinkNeighbourCard.jsx';
 import SettlementDetailEditNames from './settlementDetail/SettlementDetailEditNames.jsx';
 import { INK, MUTED, SECOND, BORDER, CARD, sans, serif_, FS, swatch } from './theme';
-import { REL_HEX, relColor } from '../domain/display/relationshipColors.js';
+import { REL_HEX } from '../domain/display/relationshipColors.js';
+import '../styles/organicDevices.css';
+import '../styles/organicEditStack.css';
+import { Surface } from './organic/Manuscript.jsx';
+import { SectionHead, ClerksWord, Verb } from './organic/Devices.jsx';
 import { track, EVENTS } from '../lib/analytics.js';
 import useIsMobile from '../hooks/useIsMobile.js';
 import { chromeFontSize } from '../design/proseScale.js';
@@ -690,31 +693,32 @@ export default function SettlementDetail({
 
       {/* Neighbour links — moved out of the always-visible header into its own
           card here, under Edit Dossier. The toggle reveals the linking picker;
-          the network list below shows existing links. */}
-      <div style={{ border:`1px solid ${BORDER}`, overflow:'hidden', marginBottom:14 }}>
-        <button type="button" aria-pressed={linking} onClick={()=>setLinking(v=>!v)} style={{ width:'100%', display:'flex', alignItems:'center', gap:8, padding:'10px 14px', background:linking?'#f5ede0':CARD, border:'none', cursor:'pointer', textAlign:'left' }}>
-          <Link2 size={14} color="#2a3a7a"/>
-          <span style={{ fontFamily:serif_, fontSize:FS.md, fontWeight:600, color:INK, flex:1 }}>Link a Neighbouring Settlement</span>
-          <span style={{ fontSize:chromeFontSize(FS.xxs, mobile), color:MUTED }}>{linking?'Cancel':'Connect to another saved settlement'}</span>
-        </button>
-        {linking&&<div style={{ padding:'10px 14px', borderTop:`1px solid ${BORDER}` }}><LinkNeighbourCard currentSave={detail} allSaves={saves} onLink={handleLink}/></div>}
-      </div>
+          the network list below shows existing links. THE NEW LOOK (LOOK PANELS B 1, part 2): each a page of the kit,
+          the toggle a verb of the kit carrying its state word, the network its section head and one ruled line a
+          neighbour (its name, its relationship as the clerk's word, "Remove link" in words); no box, no icon. Pinned in
+          tests/components/lookPanelsEditFace.test.jsx. */}
+      <Surface className="lk-page lk-edit-panel">
+        <p className="lk-edit-toggle">
+          <Verb onAction={()=>setLinking(v=>!v)} pressed={linking} id="edit-link-neighbour">
+            Link a Neighbouring Settlement <span className="lk-edit-hint">{linking?'Cancel':'Connect to another saved settlement'}</span>
+          </Verb>
+        </p>
+        {linking&&<LinkNeighbourCard currentSave={detail} allSaves={saves} onLink={handleLink}/>}
+      </Surface>
 
-      {network.length>0&&!linking&&<div style={{background:swatch['#FAF8F4'],border:'1px solid #c0c8e8',borderLeft:'3px solid #2a3a7a',padding:'12px 14px',marginBottom:14}}>
-        <div style={{fontSize:chromeFontSize(FS.xs, mobile),fontWeight:700,color:swatch.info,textTransform:'uppercase',letterSpacing:'0.06em',marginBottom:8,display:'flex',alignItems:'center',gap:6}}>
-          <Link2 size={12}/> Neighbour Network ({network.length})
-        </div>
-        {network.map((n,i)=>{
-          const c=relColor(n.relationshipType);
-          const rel=(n.displayRelationshipType||n.localRelationshipRole||n.relationshipType||'linked').replace(/_/g,' ');
-          return<div key={i} style={{display:'flex',alignItems:'center',gap:8,padding:'4px 0',borderBottom:'1px solid #dde4f8'}}>
-            <div style={{width:6,height:6,borderRadius:'50%',background:c,flexShrink:0}}/>
-            <span style={{fontSize:FS.sm,fontWeight:600,color:INK,flex:1}}>{n.name}</span>
-            <span style={{fontSize:chromeFontSize(FS.xxs, mobile),color:c,fontWeight:600,background:`${c}18`,padding:'1px 6px'}}>{rel}</span>
-            <IconButton Icon={X} label="Remove link" tone="ghost" size="md" onClick={()=>removeNeighbour(i)} />
-          </div>;
-        })}
-      </div>}
+      {network.length>0&&!linking&&<Surface className="lk-page lk-edit-panel">
+        <SectionHead>{`Neighbour Network (${network.length})`}</SectionHead>
+        <ul className="lk-edit-rows">
+          {network.map((n,i)=>{
+            const rel=(n.displayRelationshipType||n.localRelationshipRole||n.relationshipType||'linked').replace(/_/g,' ');
+            return<li key={i} className="lk-edit-row">
+              <span className="lk-edit-row__name">{n.name}</span>
+              <ClerksWord>{rel}</ClerksWord>
+              <Verb onAction={()=>removeNeighbour(i)} id={`edit-remove-link-${i}`}>Remove link</Verb>
+            </li>;
+          })}
+        </ul>
+      </Surface>}
 
       {/* ── Network Effects (cascading modifiers) ─────────────────────────── */}
       {detail?.saveData?.id && <NetworkEffectsPanel settlementId={detail.saveData.id} saves={saves} relColors={REL_HEX} />}

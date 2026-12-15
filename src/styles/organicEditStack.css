@@ -23,3 +23,29 @@
 .lk-edit-headline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4rem 1rem; }
 .lk-edit-kicker { flex: 1 1 auto; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); }
 .lk-edit-line { margin: 0.2rem 0 0.4rem; font-size: var(--lk-t4); color: var(--_ink-body); }
+
+/* The neighbour's link (SettlementDetail.jsx) and its card (settlementDetail/SettlementDetailLinkNeighbourCard.jsx). A
+   verb of the kit that carries a state word after its name wraps where the line is short. */
+.lk-edit-toggle .lk-verb { white-space: normal; text-align: left; font-size: var(--lk-t4); }
+.lk-edit-hint { font-weight: 400; color: var(--_ink-secondary); }
+.lk-edit-link { padding: 0.4rem 0 0.2rem; }
+.lk-edit-tabs { display: flex; gap: 1.2rem; margin: 0 0 0.6rem; border-bottom: 1px solid var(--_hairline); }
+.lk-edit-tab, .lk-edit-choice { appearance: none; margin: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--_ink-strong); }
+.lk-edit-tab { padding: 0.4rem 0; font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; min-height: 2.75rem; color: var(--_ink-secondary); }
+.lk-edit-tab[aria-selected="true"] { color: var(--_ink-strong); text-decoration: underline; text-underline-offset: 0.35em; }
+.lk-edit-choices { display: flex; flex-direction: column; margin: 0.3rem 0 0.6rem; }
+.lk-edit-choice { display: flex; align-items: baseline; gap: 0.8rem; width: 100%; padding: 0.5rem 0; border-top: 1px solid var(--_hairline); text-align: left; min-height: 2.75rem; }
+.lk-edit-choice:last-child { border-bottom: 1px solid var(--_hairline); }
+.lk-edit-choice__name { flex: 1 1 auto; font-weight: 700; }
+.lk-edit-choice__part { font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-secondary); }
+.lk-edit-choice[aria-pressed="true"] .lk-edit-choice__name { color: var(--_rubric); text-decoration: underline; text-underline-offset: 0.2em; }
+.lk-edit-pick { display: flex; flex-direction: column; gap: 0.4rem; margin: 0.2rem 0 0.4rem; }
+.lk-edit-pick__line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.6rem; }
+.lk-edit-pick__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--_rubric); }
+.lk-edit-select { appearance: auto; font: inherit; font-size: var(--lk-t4); color: var(--_ink-strong); background: none; border: 0; border-bottom: 1px solid var(--_ink-secondary); padding: 0.15rem 0; cursor: pointer; }
+.lk-edit-verbs { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.lk-edit-rows { list-style: none; margin: 0; padding: 0; }
+.lk-edit-rows > li { border-top: 1px solid var(--_hairline); }
+.lk-edit-rows > li:last-child { border-bottom: 1px solid var(--_hairline); }
+.lk-edit-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 0.8rem; }
+.lk-edit-row__name { flex: 1 1 auto; font-weight: 700; color: var(--_ink-strong); }
