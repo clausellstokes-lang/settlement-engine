@@ -775,7 +775,7 @@ export default function App() {
             fallback={(error, retry) => (
               <div
                 role="alert"
-                style={{ margin: SP.md, padding: SP.lg, border: `1px solid ${swatch.danger}`, borderRadius: R.lg, background: swatch.dangerBg, color: swatch.danger, fontSize: FS.sm, fontFamily: sans }}
+                style={{ margin: SP.md, padding: `${SP.xs}px ${SP.md}px`, borderLeft: '2px solid var(--oc-rubric)', color: 'var(--oc-rubric)', fontSize: FS.sm, fontFamily: sans }}
               >
                 <RouteErrorTitle view={view} />
                 <div style={{ fontWeight: 700, marginBottom: SP.xs }}>{ROUTE_ERROR_HEADING}.</div>

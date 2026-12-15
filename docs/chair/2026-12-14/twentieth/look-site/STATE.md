@@ -12,12 +12,12 @@ name at 08:44 UTC on 2026-12-15, equal to the seating message). Start file
 | unit | what | state |
 |---|---|---|
 | 1 | the base: tip equal, `npm ci` 0, the three gates 0 0 0 (08:52 UTC); LOOK SITE 4's base figures taken by name | SENT 08:53 UTC |
-| 2 | find (e), the route's error box in the new look | MEASURED AND BUILT IN SCRATCH; NOT COMMITTED: A STOP (below) |
-| 3 | find (f), the five steps' box on "What this is" | PUSHED, this commit |
+| 2 | find (e), the route's error box in the new look | A STOP, RULED BY THE CHAIR (09:10 UTC): the first form built; PUSHED, this commit |
+| 3 | find (f), the five steps' box on "What this is" | PUSHED `599c264118ba`; read by the chair and named to FIFTH JOIN D 1 |
 | 4 | the close: `OLD-NEW.md` in words; `tests/lint` and `tests/design` whole beside the base | NOT BEGUN |
 
 The order of units 2 and 3 was turned (COMMON 16 (b)): find (e) met a stop that only the chair can rule, so find (f)
-was built first and the stop is sent at the end of the turn.
+was built first and the stop was sent with its push.
 
 ## FIND (f), THE FIVE STEPS' DRAWING (the chair's T-46 point 3 (e))
 
@@ -42,7 +42,7 @@ was built first and the stop is sent at the end of the turn.
   SIGNING, old beside new as above.
 - The security folder: no case mounts the About page (searched by its files and its address).
 
-## FIND (e), THE ROUTE'S ERROR BOX: A STOP (a figure of the first paint that rises)
+## FIND (e), THE ROUTE'S ERROR BOX: A STOP, RULED (a figure of the first paint that rises)
 
 - The measure: the box is the route boundary's fallback in `src/App.jsx` (`label="App.route"`), drawn with `border` in
   the danger red, `borderRadius: R.lg`, `background: swatch.dangerBg`. App.jsx is a file of the first paint.
@@ -64,29 +64,42 @@ was built first and the stop is sent at the end of the turn.
 | the rubric rule and the rubric head, padding kept | -25 | -12 | +59 | +12 | +2 |
 
   The masked bytes differ in the entry alone: the box's style and the bundler's short aliases reshuffled. Even pure
-  removal moves one compressed figure up by a few bytes. The cure waits on the chair's ruling (sent by message).
+  removal moves one compressed figure up by a few bytes.
+- THE CHAIR'S RULING (by message, 09:10 UTC): build the first form, the clerk's note whole, every word and both
+  actions kept; its first-paint figures are LISTED TO THE ONE SIGNING as T-50 point 3 (d) (iv) words it for another
+  lane: it holds no merge, NO CEILING IS RAISED, and no pin of first paint is taken again by this seat.
+- BUILT: `src/App.jsx` (the box's style alone), `tests/components/lookSiteRouteErrorBox.test.js` (new, four cases):
+  red on the base 2 of 4, green on the cure; the plant (a corner put back) red and taken out, sha256 equal, on both
+  trees. The 43 files that read App.jsx: the base's five reds alone, on both. No security case mounts App.jsx.
+- THE FIRST PAINT ON THIS TIP (with find (f) beneath it), against the base: raw 1,308,009 to 1,308,001 (-8), gzip
+  411,509 to 411,508 (-1), Brotli 344,528 to 344,675 (+147); masked, gzip 408,060 to 408,076 (+16), Brotli 342,240
+  to 342,215 (-25).
 
 ## SIGNED BY THE SEAT (N-96) (LOOK SITE 5)
 
 | file | old | new | cause |
 |---|---|---|---|
 | units 2 and 3 | (e) before (f) | (f) built first | (order) (e) stops on a ruling only the chair can give |
-| `AboutManifesto.jsx` | the loop's and the tick's plates the same | only the loop's plate bare | (choice) the finding names the five steps alone; the cheaper reading |
+| `AboutManifesto.jsx` | the loop's and the tick's plates the same | only the loop's plate bare | (choice) the finding names the five steps alone; the cheaper reading (the chair kept it at 09:10 UTC) |
 
 ## FOR THE JOINER (LOOK SITE 5)
 
 Files outside docs: find (f), `src/components/howto/AboutManifesto.jsx`, `src/styles/aboutPage.css`,
-`tests/components/lookSiteFiveSteps.test.jsx` (new). The base's reds met, the same on both trees:
+`tests/components/lookSiteFiveSteps.test.jsx` (new); find (e), `src/App.jsx`,
+`tests/components/lookSiteRouteErrorBox.test.js` (new). The base's reds met, the same on both trees:
 `doorSites.walker` (1), `phoneChromeFloor.census` (2), `proseCorpusBytes` (2).
 
 ## FOR THE ONE SIGNING (LOOK SITE 5)
 
 The first paint at find (f): gzip 411,509 to 411,491; Brotli 344,528 to 344,635 by the masked proof (raw equal).
+FIND (e), BY THE CHAIR'S RULING (T-50 point 3 (d) (iv)'s words), holding no merge and raising no ceiling: raw
+1,308,009 to 1,308,001; gzip 411,509 to 411,508; Brotli 344,528 to 344,675 (the tip, with find (f)); alone on the
+base its figures were raw -8, gzip +2, Brotli +128.
 
 ## NOT BUILT, BY NAME (LOOK SITE 5)
 
-Find (e), the route's error box (A STOP, its cure above, held for the chair's ruling); unit 4, the close. Named, not
-built (optional follow-up): the tick drawing's plate on the same page and the Guide's plate stand in the same ring.
+Unit 4, the close. Named, not built (a follow-up, by the chair's word): the tick drawing's plate on the same page and
+the Guide's plate stand in the same ring.
 
 ## RESUME PLAN (LOOK SITE 5)
 
@@ -95,9 +108,7 @@ built (optional follow-up): the tick drawing's plate on the same page and the Gu
 2. `npm ci`; the base figures are this STATE's. A first-paint measure: `npm run build`, then the entry's static
    closure as `vendorPdfLazy` reads it; the masked proof replaces every `name-<8 chars>.(js|css)` with one token and
    compares the closure's files byte for byte. A base worktree with a symlinked `node_modules` builds the base.
-3. FIND (e): apply the cure above to `src/App.jsx` and write its source-scan test
-   (`tests/components/lookSiteRouteErrorBox.test.js`) ONLY AS THE CHAIR RULES the stop; if the ruling names a form,
-   build that form; measure the first paint again on base and tip and write both.
+3. FIND (e): DONE, by the chair's ruling.
 4. Unit 4, the close: `OLD-NEW.md` in words (find (f): the loop's drawing stands on the page with no box around it;
    nothing it did is lost); `tests/lint` and `tests/design` whole once beside the base; STATE.
 5. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair.
