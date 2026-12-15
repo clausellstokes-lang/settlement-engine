@@ -128,6 +128,54 @@
 @media (max-width: 600px) {
   .page-wash[data-sheet="dossier"] main#main-content::after { height: calc(var(--wash-db) + 36px); }
 }
+/* THE DARK BARS FADE TOO (the owner's word of 2026-12-15, "why is hte black bar exempt from the fade? that should also
+   fade as well"; the twentieth chair's T-46 point 3 (f) and T-49 point 9 (a); DOSSIER GROUND 5). The bar at a
+   settlement's head, a saved or shared page's (`.lk-db`, organic/DossierBar.jsx) and a made draft's
+   (generate/WizardOutputToolbar.jsx), each marked `data-dark-bar`, keeps its place, its height, its tone, its words and
+   its controls, and lays its own ground aside here (`--dark-bar-paint`, `--dark-bar-shadow`, which each bar reads with
+   its own as the fallback). Its ground (`--dark-bar-ground`, the bar's own) is drawn behind it as one layer past its
+   box, through the generated mask `--wash-bar`: its ends dissolve inside the paper's band and are gone before the
+   paper's half-strength line, so the dark never stands on the bare picture; its head dissolves upward with a wandering
+   line; its foot melts into the paper; no cast shadow. Every word and control stands on the full dark. The layer makes
+   the bar a group of its own (so it lies over the card's paper and under the bar's words), and where the bar stands
+   inside the card the card's clip gives the head its room. */
+.page-wash[data-sheet="dossier"] [data-dark-bar] { --dark-bar-paint: transparent; --dark-bar-shadow: none; isolation: isolate; }
+.page-wash[data-sheet="dossier"] .lk-db { position: relative; }
+.page-wash[data-sheet="dossier"] [data-dark-bar]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: calc(0px - var(--wash-bar-dt)) calc(0px - var(--wash-bar-dr)) calc(0px - var(--wash-bar-fo)) calc(0px - var(--wash-bar-dl));
+  background: var(--dark-bar-ground);
+  -webkit-mask: var(--wash-bar) 0 0 / 100% 100% no-repeat;
+  mask: var(--wash-bar) 0 0 / 100% 100% no-repeat;
+}
+.page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]) { overflow-clip-margin: var(--wash-bar-dt); }
+@media (min-width: 80rem) {
+  /* where the box stands the card clips its height alone (organic/dossierRail.css), and a clip on one side only takes no
+     margin: there it does not clip its height while it holds the bar */
+  .page-wash[data-sheet="dossier"] .dossier-ground:has([data-dark-bar]):has(.lk-sl-sheet > .lk-dr-pin) { overflow-y: visible; }
+}
+
+/* THE FOOTER'S STRIP FADES AT ITS HEAD (the owner's word of 2026-12-15, "no straight lines or borders showing at all";
+   the twentieth chair's T-46 point 3 (f), its extension, and T-49 point 13 (c); DOSSIER GROUND 5). On every page that
+   stands on the picture the site's strip at the window's foot (App.jsx) draws its own ground (`--dark-strip-ground`)
+   upward past its box, through the generated mask `--wash-strip`, and down over the line across its head, which the
+   full dark covers: its head dissolves into the picture along a wandering line. Its links stand on the full dark;
+   nothing of its place, height or links moves. */
+.page-wash > footer::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: calc(var(--wash-strip-dt) + 1px);
+  pointer-events: none;
+  background: var(--dark-strip-ground);
+  -webkit-mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
+  mask: var(--wash-strip) 0 0 / 100% 100% no-repeat;
+}
 
 /* 5. PRINT: text on plain paper. No veil, no mask, no painting, no paper past the dossier's box. */
 @media print {
@@ -137,4 +185,7 @@
   .page-wash .sg { padding: 0; }
   .page-wash[data-sheet="dossier"] .dossier-ground { border-image: none; }
   .page-wash[data-sheet="dossier"] main#main-content::after { content: none; }
+  .page-wash[data-sheet="dossier"] [data-dark-bar] { --dark-bar-paint: initial; --dark-bar-shadow: initial; }
+  .page-wash[data-sheet="dossier"] [data-dark-bar]::before { content: none; }
+  .page-wash > footer::before { content: none; }
 }

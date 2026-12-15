@@ -195,6 +195,9 @@ async function readOnePaper(page) {
   for (let y = Math.max(0, g.top - 150), run = 0; y < Math.min(info.height, g.top + 200); y++) {
     if (dark(at(g.L + 3, y)) && dark(at(g.R - 4, y))) run += 1; else if (run >= 20) { barFoot = y; break; } else run = 0;
   }
+  // where the painted run is found, the foot read is the bar's own box's (DOSSIER GROUND 5: the bar's dark melts across
+  // its foot, so the painted dark ends a little before the box does)
+  if (barFoot != null) barFoot = Math.round(await page.evaluate(() => document.querySelector('[data-dark-bar]').getBoundingClientRect().bottom));
   const y4 = barFoot == null ? null : barFoot + 10;
   const fourth = y4 == null || y4 >= info.height ? null : { y: y4, ...(await page.evaluate((yy) => window.__oneSide(yy), y4)) };
   const misses = (cells) => { const m = cells.map(([x, y]) => off(x, y)).filter(Boolean); return m.length ? [`${m.length} of ${cells.length} off`, ...m.slice(0, 6)] : []; };

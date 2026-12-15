@@ -44,9 +44,13 @@ export const OUT_DIR = join(ROOT, 'src/styles/wash');
 export const FINAL = Object.freeze({ slope: 0.7, amp: 0.9, f: 0.00295, oct: 2, side: [88, 102], head: [57, 69], foot: [86, 105] });
 /** The ease after the clamp (the transfer's table, 33 points): smootherstep over the clamp's own range at the profile's
  *  slope, 0.5 - slope / 2 to 0.5 + slope / 2 (the field's 0 and 1), so the band's outer end is exactly nothing, the core
- *  exactly opaque paper, and the curve flat at both ends; the half-strength line is where the clamp put it. */
+ *  exactly opaque paper, and the curve flat at both ends; the half-strength line is where the clamp put it. At a slope
+ *  over 1 that range runs past 0 and 1, where the clamp has already cut: the table then spans 0 to 1 itself, so a row
+ *  with a steeper slope of its own (the bookmarks' box) still reaches nothing and full paper (DOSSIER GROUND 5: short of
+ *  them it drew a faint rectangle out to its band's end and a step at the box's edge, two straight lines). */
 export const ease = (slope) => Array.from({ length: 33 }, (_, i) => {
-  const t = Math.min(1, Math.max(0, (i / 32 - (0.5 - slope / 2)) / slope));
+  const lo = Math.max(0, 0.5 - slope / 2), hi = Math.min(1, 0.5 + slope / 2);
+  const t = Math.min(1, Math.max(0, (i / 32 - lo) / (hi - lo)));
   return +(t * t * t * (t * (6 * t - 15) + 10)).toFixed(4);
 }).join(' ');
 // A NAME WITH SETTINGS OF ITS OWN (DOSSIER GROUND 1; the twentieth chair's T-30 point 3). `dossier`: a settlement's page,
@@ -74,6 +78,21 @@ export const SETTINGS = Object.freeze({
   // half-strength line where it was: the one profile in its 30 px band fails the box's own case of an organic edge
   // (e2e/dossier-box-outline.spec.js), brought to the chair (DOSSIER GROUND 4's STATE).
   'dossier-box': Object.freeze({ ...FINAL, slope: 1.7, amp: 1.25, f: 0.035, oct: 3, side: [28, 32], head: [24, 32], foot: [28, 36], paper: semantic.pageBg, of: 'dossier' }),
+  // THE DARK BARS' FADE (DOSSIER GROUND 5; the twentieth chair's T-46 point 3 (f) and T-49 point 9 (a)): the dark at a
+  // settlement's head (a saved or shared page's bar and a made draft's) is drawn behind the bar as its own layer, past
+  // its box, through this mask (`--wash-bar`, written into the dossier's file by `of`). The one profile's slope and ease;
+  // its noise gentler and finer (amplitude 0.6, frequency 0.014), found by trial: at the profile's own 0.9 a band this
+  // short draws a torn edge, and the head must wander at a phone's width too (e2e/dossier-bar-fade.spec.js). ITS ENDS: a
+  // band of 28 px wholly past the box, so the dark is full at the box's edge and gone 28 px out, inside the paper's band
+  // and short of its half-strength line (33 px out at its innermost). ITS HEAD: 34 px upward, its dissolve about 28 deep
+  // and its half-strength line wandering. ITS FOOT: a melt of 14 px into the paper, `fo` of them past the box (the rest
+  // inside its padding, under no word or control).
+  'dossier-bar': Object.freeze({ ...FINAL, amp: 0.6, f: 0.014, side: [28, 28], head: [34, 34], foot: [14, 14], fo: 6, bar: true, of: 'dossier' }),
+  // THE FOOTER'S STRIP FADES AT ITS HEAD (DOSSIER GROUND 5; the twentieth chair's T-46 point 3 (f), its extension, and
+  // T-49 point 13 (c)): the site's strip at the window's foot, on every page that stands on the picture, loses the line
+  // across its head and dissolves upward through this mask (`--wash-strip`, written into every page's file: `every`), the
+  // dark bars' own noise and head band. It has no ends and no foot.
+  strip: Object.freeze({ ...FINAL, amp: 0.6, f: 0.014, side: [0, 0], head: [34, 34], foot: [0, 0], strip: true, every: true }),
 });
 // The phone: where the head band looks into the painting, chosen by eye in the sample for three pages; any other
 // page keeps the centre top.
@@ -156,8 +175,15 @@ export function outline(name) {
   const pos = PHONE_POS[name];
   const sel = `.page-wash[data-wash="${name}"]`;
   // the outlines of the rows written into this page's file (`of`): a box's bands and its two images, the near side bare
-  const boxes = Object.entries(SETTINGS).filter(([, c]) => c.of === name).map(([n, c]) => {
+  const boxes = Object.entries(SETTINGS).filter(([, c]) => c.of === name || c.every).map(([n, c]) => {
     const b = params(n);
+    // the footer's strip's mask: its head band alone
+    if (c.strip) return `\n  --wash-strip-dt: ${b.dt}px;\n  --wash-strip: url("data:image/svg+xml,${encodeURIComponent(svg(b))}");`;
+    // a dark bar's mask: its bands past the bar's box (the foot's `fo` alone), the mask itself
+    if (c.bar) {
+      return `\n  --wash-bar-dl: ${b.dl}px; --wash-bar-dr: ${b.dr}px; --wash-bar-dt: ${b.dt}px; --wash-bar-fo: ${c.fo}px;`
+        + `\n  --wash-bar: url("data:image/svg+xml,${encodeURIComponent(svg(b))}");`;
+    }
     const img = (q) => `url("data:image/svg+xml,${encodeURIComponent(svg(q, c.paper))}")`;
     return `\n  --wash-box-dl: ${b.dl}px; --wash-box-dr: ${b.dr}px; --wash-box-dt: ${b.dt}px; --wash-box-db: ${b.db}px;`
       + `\n  --wash-box-l: ${img({ ...b, dr: 0 })};\n  --wash-box-r: ${img({ ...b, dl: 0 })};`;
