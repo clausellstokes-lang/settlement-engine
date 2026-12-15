@@ -71,10 +71,14 @@ no ceiling rises); merges 5 and 6: no figure moves (measured); merge 7: `rgbaLit
    point 1 (b), T-52 points 2 (aq), (at) and 4 (a), and the twenty-first chair's file
    (`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` on the record) for every entry naming this seat.
 2. A full clone, `npm ci`. The lane's pushed tip holds batch one and STATE alone.
-3. THE BATCH (merges 4 to 7 above) WAITS ON THE CHAIR'S RULING of the stop. When ruled to go on: the four merges again
-   (from `d2-batch-two-local` if the container holds it, else remade by the table), each at the sha named and no other;
-   then the security folder whole by name once at the tip, rule (c) for any case beyond the join's own two (or JOIN WAIT
-   1's lane as the first merge, when the chair names it); `tests/lint` and `tests/design` whole against the base's red
+3. THE STOP IS RULED (the chair by message, 16:05 UTC): WAIT. N-141 point 1 (b) as written: the tree seen red is pushed
+   nowhere, and one worker changes nothing. The eight files' settlements are ACCEPTED as written above (the kill list
+   46/49/141/151; the five places in the landing's form; GallerySidebar in the Gallery's form). WHEN THE CHAIR NAMES JOIN
+   WAIT 1's TIP (`lane/join-wait-2026-12-15`): batch two made again as one batch, THAT LANE ITS FIRST MERGE, then the
+   four merges above (from `d2-batch-two-local` if the container holds it, else remade by the table), each at the sha
+   named and no other; then the security folder whole by name once at the tip: PUSH ONLY IF `sessionNoticesReadThePage`
+   AND `dailyLifeReadsThePage` ARE GREEN IN THAT WHOLE RUN; either red again is a stop with the trace. A BATCH THREE
+   follows with the Gallery's and the create-first lane's later tips, as the chair names them once read. `tests/lint` and `tests/design` whole against the base's red
    titles; the first paint (`npm run build`, the entry's static closure by a scratch copy of
    `tests/build/vendorPdfLazy.test.js`'s own BFS, raw, gzip 9, Brotli 11) beside the base's 1,307,895 / 411,429 /
    344,409; push by the explicit refspec; one line; END THE TURN.
