@@ -111,7 +111,7 @@ const ROSTER = Object.freeze({
   // predicts a file can: the dossier census governs `src/components/new` and this is not that,
   // and this roster had only the pre-generate surfaces.
   'src/components/generate/WizardOutputToolbar.jsx': {
-    surface: "the post-generate title strip pinned above the dossier: the settlement's name, its tier and its population",
+    surface: "the post-generate title strip at the dossier's head: the settlement's name, its tier and its population",
     chrome: 1, prose: 0, ruled: 0,
   },
   'src/components/home/WelcomeBackCard.jsx': {

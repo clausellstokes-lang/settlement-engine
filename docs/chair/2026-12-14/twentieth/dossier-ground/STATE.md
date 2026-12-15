@@ -2,6 +2,96 @@
 
 Each successor writes its part first; the earlier seats' parts stand below, unchanged, as their record.
 
+## DOSSIER GROUND 6
+
+Brief: the seating message (its point 5: THE BAR'S NEW FORM, the chair's six points, word for word in DOSSIER GROUND 5's
+RESUME PLAN point 2 below; built as two units, A then B); `prompts/START-SUCCESSOR.txt` on the record at `e773c8ee`
+(sha256 `53f5e94628fb85f07d2beb1b5d60dbaa73c821b33089540d7c3beffaae6647f2`), and through it DOSSIER GROUND 5's start
+file and those it points to.
+
+### UNIT 0: THE BASE (09:55 UTC on 2026-12-15)
+
+The lane's tip read by name, `955cb83e064270c2bbebf769178205150ad4f20a`, equal letter for letter to the seating message;
+`npm ci` 0. The base figures are DOSSIER GROUND 5's (COMMON point 16 (d)).
+
+### UNIT A: THE BAR NO LONGER STICKS (the chair's point 1 and case (a)), 09:59 to 10:16 UTC
+
+MEASURED: the made draft's bar (`WizardOutputToolbar.jsx`) was `position: sticky; top: HEADER_H; z-index: 40`, and on a
+phone hid on scroll (slid up 140 per cent and turned invisible past 96 px); the saved and shared pages' bar (`.lk-db`,
+`DossierBar.jsx`) stands in the card's flow and already scrolled with the page.
+THE CURE, `WizardOutputToolbar.jsx` alone: `position: 'relative', zIndex: 40` (in flow; the layer kept so its "⋯" menu
+opens over the dossier and the header, z 50, wins as the page scrolls under it); the phone's hide on scroll LEAVES with
+its state, its effect and its focus hook (it belonged to the pinned state, and an in-flow bar that hid would vanish
+while still on screen); `HEADER_H` no longer imported; comments only otherwise. No word, no control, no height moves.
+Unit 2's mask stands for the moment, as ruled.
+RED FIRST: `e2e/dossier-bar-scrolls.spec.js` (new, case (a)): made, saved and shared at 1,440, 1,920 and 390; at scroll 84
+and 300 the bar's top is its rest top less the scroll and it is visible. RED ON THE BASE 3 of 9 (the made draft at each
+width; at 390 its top 23.4 where -10.8 was due); GREEN on the cure 9 of 9. THE PLANT (`position: 'sticky', top:
+'var(--sf-header-h)'` put back): the made cases 3 of 3 red; out, `WizardOutputToolbar.jsx` sha256
+`3f56242ccdaf156c4faeb8638f5789cfad500b876687b419f09208b79776f317` before and after (two long dashes of its comments then
+made colons: `536b6f15...2adc`, its unit case green again).
+BY NAME on the cure: `wizardOutputToolbar`, `arrowHeader`, `publicChromeFloor.census`, `dossierBookmarks`,
+`dossierRailLive`, `wizard.smoke`, `wizardBackOrigin`, `pdfCureRoutes3`: green; `phoneChromeFloor.census` 3 red, THE
+BASE'S OWN (run on the base's own worktree: the same 3, the same figures, 1920 walked, one unruled, 35 rows). Browser:
+`dossier-bar-scrolls` 9, `dossier-bar-fade` 6, `dossier-bookmarks-box` 9, `dossier-ground`, `frame-floating-panel`,
+`frame-ribbon-shut`, `dossier-box-outline`: 41 of 41. `e2e/arrow-header.spec.js`'s replaced case (below) is red on the
+base AND on the cure at its own first step, the Create hero's finder (`section[aria-label*="generator"]`, not found),
+before anything replaced: THE BASE'S OWN, not this lane's; its replaced part was proved green on a scratch copy (never
+committed) that reaches the draft by `ACTIONS.forgeTown`.
+LOOKED AT, the made draft's head at 1,440 by 900: at rest the bar stands above the paper with unit 2's own dark cloud,
+plainly a box apart from the paper below it (unit B's matter); at scroll 300 the bar is gone with the page and the
+header stands alone.
+THE BOX: `organic/DossierRail.jsx` pins the bookmarks' box under the foot of a sticky or fixed bar, else at
+`--lk-sl-dock`; on a made draft it now finds no pinned bar and pins at `--lk-sl-dock`, as on a saved page. No line of
+`DossierRail.jsx` changed; the box's place is DRAFT ACTIONS 4's.
+
+### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 6
+
+- `tests/ui/wizardOutputToolbar.test.jsx`, cases asserting the pinned bar REPLACED (the chair's point 5): OLD 'sticks
+  flush below the painted header (its own length) under a lower z-index', 'mobile pins BELOW the slim app header so the
+  two stack (not under it)', 'mobile hide-on-scroll also hides the bar once its slide ends (the painted header is
+  see-through)'; NEW 'the head of the sheet, in flow: it neither sticks nor floats, under a lower z-index' (desk and
+  phone; z under 50 and over 35 kept) and 'a phone never hides or slides the bar on scroll (no pinned state)'. In 'caps
+  its OWN width ...' the same-node check `position` `sticky` re-aimed to `zIndex` `40`. The unused `HEADER_H` import
+  dropped.
+- `tests/components/arrowHeader.test.jsx`, the hang layer's source read of the toolbar's layer: OLD `/position: 'sticky',
+  top: HEADER_H, zIndex: (\d+)/`, NEW `/position: 'relative', zIndex: (\d+)/`; the comparison (35 under it) unchanged.
+- `e2e/arrow-header.spec.js`, REPLACED: OLD 'on a pinned dossier toolbar the Back button is painted over the feather'
+  (scrolled 600, read the toolbar pinned flush under the band); NEW 'on a dossier toolbar scrolling under the band the
+  Back button is painted over the feather' (scrolled until Back's middle is 6 px under the band; the pinned line gone).
+- `e2e/dossier-bookmarks-box.spec.js`, the made-draft case's finder of Create's bar: OLD Back's nearest sticky
+  ancestor; NEW Back's ancestor whose parent holds the card. Every check and tolerance unchanged.
+- `tests/components/publicChromeFloor.census.test.js`, the toolbar row's wording: OLD "the post-generate title strip
+  pinned above the dossier", NEW "the post-generate title strip at the dossier's head"; its counts unchanged.
+- A choice (COMMON point 16 (b)): the bar keeps `zIndex: 40` with `position: relative` (the cheaper of two readings:
+  without a layer its menu would open under the card).
+
+### FOR THE CHAIR (named, not built)
+
+- `GenerateWizard.jsx` still pads the document's anchored scrolls by the header plus the toolbar's height plus 22 px
+  (`scroll-padding-top`, pinned by `wizardOutputToolbar`'s occlusion guard): with the bar in flow a jump to a section on
+  a made draft lands with about 86 px more air than it needs. Not this unit's; an optional follow-up.
+- `e2e/arrow-header.spec.js` and `phoneChromeFloor.census` are red at the base by their own causes (above).
+
+### RESUME PLAN (DOSSIER GROUND 6; a successor on another account starts here alone)
+
+1. Fetch `lane/dossier-ground-2026-12-14` by name, check out its tip, `npm ci`. Read COMMON-TWENTIETH, the start files
+   (SUCCESSOR, then DOSSIER GROUND 5's and 4's by pointer), T-49 points 9, 12, 13, T-50 and every chair entry newer
+   naming the ground; then this file, with DOSSIER GROUND 5's RESUME PLAN point 2 (the chair's six points, word for
+   word) below.
+2. UNIT A IS BUILT (above). NEXT, UNIT B: ONE SHEET, ONE OUTLINE (the chair's points 2 to 5): the bar inside the sheet's
+   one mask, its own generated row (`dossier-bar`, `--wash-bar*` in `scripts/generate-wash-outlines.mjs` and
+   `wash-dossier.css`) and the `[data-dark-bar]` layer in `src/styles/siteWash.css` section 6 LEAVE with
+   `--dark-bar-paint`/`--dark-bar-shadow` (the bar's ground then painted by the sheet's own ground turned dark over the
+   bar's height, one continuous blend at its foot); `e2e/dossier-bar-fade.spec.js` REPLACED by cases (b), (c), (d) of
+   point 5, old beside new. The made draft's bar stands ABOVE the card: the sheet's paper must reach up beside it.
+   DRAFT ACTIONS 4 also writes `WizardOutputToolbar.jsx` and `DossierRail.jsx`: keep lines there few.
+3. Then DOSSIER GROUND 5's RESUME PLAN point 3 (the walk, the frames, the first paint, the Founders' Hall, the purchase
+   check's page).
+4. The scratch, never committed: a config outside the tree importing the repository's, `executablePath`
+   `/opt/pw-browsers/chromium`, workers 1, the first two web servers with `cwd` the repository, the chromium project
+   alone, traces, video and screenshots off; `PW_DIR` for scratch specs (with `node_modules` linked beside them).
+
 ## DOSSIER GROUND 5
 
 Brief: `docs/chair/2026-12-14/twentieth/prompts/START-DOSSIER-GROUND-5.txt` on the chair's record at `53523cc8` (sha256

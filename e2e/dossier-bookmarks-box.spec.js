@@ -383,7 +383,9 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
     const read = () => page.evaluate(() => {
       const box = (el) => { const b = el.getBoundingClientRect(); return { left: b.left, right: b.right, top: b.top, bottom: b.bottom, width: b.width }; };
       let bar = document.querySelector('button[title="Back to configuration"]');
-      while (bar && getComputedStyle(bar).position !== 'sticky') bar = bar.parentElement;
+      // The bar is the ancestor of Back that stands beside the card (DOSSIER GROUND 6: it no longer sticks, so it is no
+      // longer found as Back's sticky ancestor).
+      while (bar && !(bar.parentElement && bar.parentElement.querySelector('.lk-dossier-card'))) bar = bar.parentElement;
       return { bar: bar ? box(bar) : null, card: box(document.querySelector('.lk-dossier-card')), aside: box(document.querySelector('aside.lk-dr')), column: box(document.querySelector('.lk-sl-column')) };
     });
     const faults = [];
