@@ -109,6 +109,17 @@
 .page-wash[data-sheet="dossier"] .dossier-ground {
   border-image: var(--wash-paper) var(--wash-paper-slice) / var(--wash-paper-band) / var(--wash-paper-band);
 }
+/* The page's foot: room after the page's last line for the paper's foot band and the wash's own strip of painting
+   before the footer (2's --wash-fband), so that at the page's end the paper dissolves wholly into the picture. The
+   page grows at its foot; nothing above it moves. */
+.page-wash[data-sheet="dossier"] main#main-content::after {
+  content: '';
+  display: block;
+  height: calc(var(--wash-db) + 44px);
+}
+@media (max-width: 600px) {
+  .page-wash[data-sheet="dossier"] main#main-content::after { height: calc(var(--wash-db) + 36px); }
+}
 
 /* 5. PRINT: text on plain paper. No veil, no mask, no painting, no paper past the dossier's box. */
 @media print {
@@ -117,4 +128,5 @@
   .page-wash main#main-content::before { content: none; }
   .page-wash .sg { padding: 0; }
   .page-wash[data-sheet="dossier"] .dossier-ground { border-image: none; }
+  .page-wash[data-sheet="dossier"] main#main-content::after { content: none; }
 }
