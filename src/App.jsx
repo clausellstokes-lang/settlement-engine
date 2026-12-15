@@ -59,15 +59,6 @@ const PurchaseModal = lazy(() => import('./components/PurchaseModal.jsx'));
 const CampaignSyncBanner = lazy(() => import('./components/CampaignSyncBanner.jsx'));
 const SessionEvictedBanner = lazy(() => import('./components/SessionEvictedBanner.jsx'));
 
-// The post-generate coach hosts the guidance registry's single wizard-postgen
-// whisper (the "what's next" moves). It is mounted INSIDE <main>, keyed by the route
-// (ODQ §934.29: a pop-up belongs to its page of origin — leaving unmounts it, returning
-// mounts it fresh, and only the explicit close retires it). Lazy keeps it off first
-// paint (byte budget) and, just as importantly, keeps the guidance registry — a
-// zero-import lazy leaf — out of the entry closure, which is why the shell cannot hold
-// the origin table itself and the host asks the registry instead.
-const PostGenCoach = lazy(() => import('./components/PostGenCoach.jsx'));
-
 // The two DEV panels are always-mounted but NOT first-paint critical (they
 // render null in production). Lazy so their code + icon references stay off the
 // entry's static closure (first-paint byte budget — tests/build/vendorPdfLazy.test.js).
@@ -805,14 +796,8 @@ export default function App() {
                 authLoading={authLoading}
                 params={params}
               />
-              {/* ⭐ THE PAGE'S OWN HINT (ODQ §934.29). The post-generate coach is a fixed,
-                  movable corner card on the desktop (the owner, 2026-10-30) and lives in
-                  the page's content flow on phones, so there it sits inside what the reader
-                  is scrolling rather than over the bottom bar. `key={view}` makes the scoping STRUCTURAL: navigating away really
-                  unmounts it (its step position goes with it) and returning mounts it
-                  fresh, re-reading the dismissal. Which pages it may appear on is the
-                  registry's to say, not the shell's — the host asks. */}
-              <PostGenCoach key={view} />
+              {/* THE CARD OF NEXT STEPS IS GONE (the owner's word of 2026-12-15: "remove that pop up entirely"); a made
+                  draft's actions stand in the dossier's bookmarks (tests/components/noNextStepsCard.test.jsx). */}
             </Suspense>
           </FeatureErrorBoundary>
         </main>

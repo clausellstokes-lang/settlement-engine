@@ -31,9 +31,20 @@ const ERROR = 'An error of the viewer\'s own session; not enough credits.';
 const PROGRESS = 'A progress line of the viewer\'s own session.';
 const EMPTY = { settlement: null, aiSettlement: null, aiError: null, aiRegenerating: false, aiProgress: '', aiPartialFailure: null, aiViolations: null, lastRegenerationDelta: null, showNarrative: false };
 
+/** A read waits for the page to settle: two looks a beat apart print the same page (at most forty looks of 150 ms). @param {Element} container */
+async function settled(container) {
+  let before = container.innerHTML;
+  for (let look = 0; look < 40; look++) {
+    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
+    const now = container.innerHTML;
+    if (now === before) return;
+    before = now;
+  }
+}
+
 /** The page's lines and attributes, every group and tab, as one string. @param {Element} container */
 async function walked(container) {
-  const norm = (/** @type {string} */ h) => h.replace(/[:«»]r[0-9a-z]+[:«»]/g, '·id·');
+  const norm = (/** @type {string} */ h) => h.replace(/[:«»]r[0-9a-z]+[:«»]|_r_[0-9a-z]+_/g, '·id·');
   const groups = () => [...container.querySelectorAll('[aria-label="Dossier sections"] [role="tab"]')];
   const subs = () => [...container.querySelectorAll('[aria-label="Dossier tabs"] [role="tab"]')];
   await waitFor(() => expect(groups().length).toBeGreaterThan(0));
@@ -45,6 +56,7 @@ async function walked(container) {
       fireEvent.click(tab);
       const id = (tab.id || '').replace(/^sf-tab-/, '');
       try { await waitFor(() => expect((container.querySelector(`#sf-panel-${id}`)?.textContent || '').length).toBeGreaterThan(15), { timeout: 10000 }); } catch { /* read as it is */ }
+      await settled(container);
       out.push(`${g}/${i}\n${norm(container.innerHTML)}`);
     }
   }

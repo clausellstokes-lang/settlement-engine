@@ -699,7 +699,7 @@ describe('THE HEAD\'S WORDS FOR THE SIZE AND THE POPULATION (N-110 point 5 (b); 
     cleanup();
     const overview = render(<OverviewTab settlement={thorp} />);
     const identity = overview.getByTestId('overview-identity-row');
-    const idWords = [...identity.querySelectorAll('span')].filter((e) => e.children.length === 0).map((e) => (e.textContent || '').trim());
+    const idWords = [...identity.querySelectorAll('h1, span')] /* re-aimed (LOOK SUMMARY 1): the name is the sheet head's h1 */.filter((e) => e.children.length === 0).map((e) => (e.textContent || '').trim());
     expect(idWords[0]).toBe(thorp.name);
     expect(idWords[1]).toBe('Thorpe');
     expect(idWords).not.toContain('Thorp'); // anchored: the size's word stands second in the same leaves

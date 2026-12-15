@@ -157,7 +157,7 @@ const audienceOf = (span) => {
     'src/pdf/sections/SystemStateSnapshot.jsx': { meta: [1, 'page copy'] },
     // LOOK HOUSES 4 (lane/dossier-look-houses-2026-12-11), appended: THE PROVING TWIN of ServicesTab.jsx and its ServiceItem
     // (the fifteenth chair's ruling on F2: the live tab's classification for the same read; routed by nothing).
-    'src/components/organic/proving/servicesView.js': { svc: [3, 'a service row (ServicesTab.jsx\'s two reads and ServiceItem\'s one, in its proving twin)'] },
+    'src/components/new/tabs/servicesView.js': { svc: [3, 'a service row (the old ServicesTab.jsx\'s two reads and ServiceItem\'s one, carried by the tab switched in place)'] },
     // LOOK HOUSES 6 (lane/dossier-look-houses-2026-12-11), appended: THE PROVING TWIN of PowerTab.jsx and its strata
     // (the fifteenth chair's ruling on F2: the live tab's classification for the same read; routed by nothing).
     'src/components/organic/proving/PowerRegister.jsx': { f: [1, 'a power (PowerStrata.jsx\'s read, in its proving twin)'] },

@@ -8,14 +8,10 @@
 .lk-dr-frame { container: lkdr / inline-size; --lk-dr-pad: 0.75rem; }
 .lk-dr-pin { display: none; }
 .lk-dr { display: none; }
-/* THE RIBBON (E-65): the owner's picture in two layers, the shade under the band, each filling the box; drawn only while the rail
-   is shut; the lift's second copy of the shade at no strength at rest. Its red is the picture's own. Its name is spoken only
-   while shut. */
-.lk-dr__spoken { display: none; }
-/* 108 by 48 (the owner's word, T-36 point 1 (a)): the exact half of the owner's two pictures (216 by 96). */
-.lk-dr__ribbon { display: none; position: relative; width: 108px; height: 48px; }
-.lk-dr__ribbon > img { position: absolute; left: 0; top: 0; display: block; width: 108px; height: 48px; }
-.lk-dr__lift { opacity: 0; }
+/* THE FOLDS (BOX FOLDS 1, F1 and F3): a part folded is its head line alone. The sections' head folds the list; the actions' head
+   folds every line after it. Read wherever the box stands (the box itself is drawn only on a desk, below). */
+.lk-dr > .lk-dr__head:not([open]) + .lk-dr__body > .lk-sl-list { display: none; }
+.lk-dr__actions > .lk-dr__head:not([open]) ~ * { display: none; }
 
 /* THE VERBS, in the rail and in the row's menu alike: one line each and no box (the kit's verb draws each). A running verb
    shows its hint line, the progress words, at rest. */
@@ -112,36 +108,23 @@
       background-color: var(--sem-page-bg);
       border-image: var(--wash-box-l) 0 fill / 0 / var(--wash-box-dt) 0 var(--wash-box-db) var(--wash-box-dl);
     }
-    /* THE HEAD LINE, a native disclosure: "Jump to" (or, with no list, "Actions") and "Hide". */
-    .lk-dr > details { flex: none; }
-    .lk-dr > details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; border-bottom: 1px solid var(--_hairline); }
-    .lk-dr > details > summary::-webkit-details-marker { display: none; }
+    /* THE HEAD LINES (BOX FOLDS 1, F2): "Jump to" over the list and "Actions" over the actions, each the kit's section fold (its
+       pointer, its marker hidden, its 44 px target, ITS MARK: organicDevices.css, `.lk-secfold__summary::after`, never copied here),
+       the fold's own rule and room taken off; the line whole the one press target, its words at the left and the mark at the box's
+       right inner edge. The line under "Jump to" stands while the sections are open, so that folded the box keeps one hairline. */
+    .lk-dr .lk-dr__head { flex: none; padding: 0; border: 0; }
+    .lk-dr__head > summary { display: flex; align-items: center; gap: 0.75rem; }
+    .lk-dr__head > summary::after { margin-left: auto; }
+    .lk-dr > .lk-dr__head[open] > summary { border-bottom: 1px solid var(--_hairline); }
     .lk-dr__label { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); white-space: nowrap; }
-    .lk-dr__hide {
-      margin: 0 0 0 auto; display: inline-flex; align-items: center; min-height: 2.75rem;
-      font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-strong);
-      text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; text-decoration-color: var(--_hairline);
-    }
     /* THE BODY: the list, which scrolls inside itself where the list and the actions do not both fit; one hairline; the actions,
        which stay whole. */
     .lk-dr__body { display: flex; flex-direction: column; min-height: 0; flex: 0 1 auto; }
-    .lk-dr > details:not([open]) + .lk-dr__body { display: none; }
     .lk-dr .lk-sl-list { display: block; flex: 0 1 auto; min-height: 0; overflow-y: auto; padding: var(--lk-dr-pad) 0; }
     .lk-dr__actions { flex: none; border-top: 1px solid var(--_hairline); padding: var(--lk-dr-pad) 0 1rem; }
     .lk-dr__body > .lk-dr__actions:first-child { border-top: 0; }
-    .lk-dr__actions > .lk-dr__label { display: block; margin: 0 0 0.25rem; }
-
-    /* HIDDEN (E-57, E-65; the chair's message of 00:57 UTC, point 5): THE RIBBON ALONE sticks out from the sheet's side at the box's
-       place, pinned as the box is (108 by 48 px, the pressable area, its top 10 px below the box's; T-36 point 1): ITS NEAR END 24 PX
-       INSIDE THE SHEET'S SIDE EDGE, its tail on the paper of the sheet's side room, 84 px of it outside the sheet; nothing
-       else of the box is painted; the sheet is centred (FIRST SCREEN 4, unit 3). Its name is spoken and never drawn. */
-    .lk-dr:has(> details:not([open])) { right: -23px; width: 108px; max-height: none; padding: 0; overflow: visible; background: none; border-image: none; }
-    .lk-dr > details:not([open]) > summary { display: block; width: 108px; min-height: 0; height: 48px; margin: 10px 0 0; padding: 0; border: 0; }
-    .lk-dr > details:not([open]) .lk-dr__label, .lk-dr > details:not([open]) .lk-dr__hide { display: none; }
-    .lk-dr > details:not([open]) .lk-dr__spoken {
-      display: block; position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-    }
-    .lk-dr > details:not([open]) .lk-dr__ribbon { display: block; }
+    .lk-dr__actions > .lk-dr__head > summary { min-height: 1.5rem; margin: 0 0 0.25rem; }
+    .lk-dr__actions:has(> .lk-dr__head:not([open])) { padding-bottom: 0; }
 
     /* AT THE PAGE'S END (T-26 point 2 (e); the owner: "it also fades out if the users scroll all the way to the bottom to see the
        picture"): over the window's last 9rem of scroll the box fades to nothing, and at the end it can be neither seen, pressed nor
@@ -156,22 +139,13 @@
     }
 
     /* THE SIDE, A PREFERENCE (T-26 point 2 (j)): at the right the pin stands at the sheet's right edge and the box hangs beyond it,
-       its free sides mirrored; the ribbon flipped. The floating scroll buttons and the card of next steps stand at the window's lower
+       its free sides mirrored. The floating scroll buttons and the card of next steps stand at the window's lower
        right corner: there the box ends short of them (its foot room) and its list scrolls within. */
     .lk-dr-frame--right .lk-dr-pin { justify-self: end; --_bm-floor: 11.5rem; }
     .lk-dr-frame--right .lk-dr {
       right: auto; left: 1px;
       max-height: calc(100vh - max(var(--_bm-spot), var(--lk-dr-top, 0px)) - var(--_bm-floor));
       border-image: var(--wash-box-r) 0 fill / 0 / var(--wash-box-dt) var(--wash-box-dr) var(--wash-box-db) 0;
-    }
-    .lk-dr-frame--right .lk-dr:has(> details:not([open])) { left: -23px; right: auto; border-image: none; }
-    .lk-dr-frame--right .lk-dr__ribbon { transform: scaleX(-1); }
-    /* THE LIFT (E-65 point 4): under a pointer or the keyboard's focus a second copy of the shade comes in at half strength and,
-       unless a person has asked for reduced motion, the band rises 1 px. */
-    .lk-dr > details:not([open]) > summary:hover .lk-dr__lift, .lk-dr > details:not([open]) > summary:focus-visible .lk-dr__lift { opacity: 0.5; }
-    @media (prefers-reduced-motion: no-preference) {
-      .lk-dr__band { transition: transform 120ms ease-out; }
-      .lk-dr > details:not([open]) > summary:hover .lk-dr__band, .lk-dr > details:not([open]) > summary:focus-visible .lk-dr__band { transform: translateY(-1px); }
     }
   }
 }

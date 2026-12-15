@@ -125,9 +125,11 @@ const RULED = Object.freeze({
     + 'heard-how-long-ago tail.',
   'src/components/new/tabs/WarTab.jsx :: doc.successionLines':
     'prose — the treaty\'s open-question line, a full sentence inside the document card.',
-  'src/components/new/tabs/ServicesTab.jsx :: searchResults':
-    'prose — a ServiceItem (its own description sentence and impairment reason) with the '
-    + 'category word beneath it.',
+  'src/components/new/tabs/ServicesTab.jsx :: results':
+    'prose — a service entry (its own description sentence and impairment reason) with the '
+    + 'category word beside it (the search\'s hits; the old tab\'s `searchResults`, renamed at the switch, T-19).',
+  'src/components/new/tabs/ServicesTab.jsx :: segments':
+    'prose — the words of one desk paragraph, each mention a link inside the sentence (BillMentions).',
 
   // ── CARDS AND DISCLOSURES: THE ROW HAS ITS OWN INSIDE ──────────────────────
   'src/components/new/tabs/DefenseTab.jsx :: walls':
@@ -165,8 +167,23 @@ const RULED = Object.freeze({
     'card — a TensionRow: the tension kind, its severities, the description and its factions.',
   'src/components/new/tabs/HistoryTab.jsx :: sortedEvents':
     'card — a HistoryEventCard: name, type, description and age, with a lasting-effects fold.',
+  'src/components/new/tabs/ServicesTab.jsx :: b.catOrder':
+    'card — a category fold: its head, then the service entries of that category inside it (the switch, T-19).',
+  // THE HISTORY TAB IN THE KIT'S DEVICES (LOOK WORLD A 1, 2026-12-14): three sites its look's forms add.
+  'src/components/new/tabs/HistoryTab.jsx :: segments':
+    'inline-run of the linked names of one sentence, inside that sentence.',
+  'src/components/new/tabs/HistoryTab.jsx :: strip.points':
+    'inline-run of the strip\'s ages, each a tick on one ruled line.',
+  'src/components/new/tabs/HistoryTab.jsx :: t.factions':
+    'inline-run of a tension\'s parties, one comma line.',
   'src/components/new/tabs/InstitutionsTab.jsx :: houses':
     'card — an InstitutionCard: the house, its badge and category, what it is, and the doors to its services beneath (X-35).',
+  // THE OVERVIEW IN THE NEW LOOK (LOOK SUMMARY 1, 2026-12-14): the tensions are the kit's entries, and the woven
+  // paragraphs' words run with their links in one line.
+  'src/components/new/tabs/OverviewTab.jsx :: hist.currentTensions?':
+    'prose (a tension entry): its sentence as the lead, then the parties in one comma line.',
+  'src/components/new/tabs/OverviewTab.jsx :: segments':
+    'inline-run (one woven paragraph): its words and its entity links run inline (OverviewMentions, as MentionText).',
   'src/components/new/tabs/PlotHooksTab.jsx :: groups':
     'card — a source-page section: the page caption and the hook cards that grow from it.',
   // THE TRIM (the owner, 2026-11-01, ODQ §934.103): the per-hook `hooks` site became the

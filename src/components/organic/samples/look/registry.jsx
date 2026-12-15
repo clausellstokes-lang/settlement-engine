@@ -164,14 +164,14 @@ export const LOOK_SAMPLES = Object.freeze([
 // ── LOOK HOUSES 1 (lane/dossier-look-houses-2026-12-11): the houses' sample pages. This registry is the one file outside the
 // proving directory that may import from it (the mount walker's PROVING TWIN arm). Declarations hoist, so the entries above
 // may name them. ──
-import InstitutionsRoll from '../../proving/InstitutionsRoll.jsx';
+import InstitutionsRoll from '../../../new/tabs/InstitutionsTab.jsx';
 import cityHouses from '../towns/city.houses.json';
 import thorpHouses from '../towns/thorp.houses.json';
 
 // LOOK HOUSES 5 (unit 2 (c)): every houses page is drawn with the town's names resolved as the app resolves them (the
 // dossier's entity index provided around the twin, as OutputContainer provides it), so a page draws a link wherever the
 // app draws one. The tabs the index is handed are the houses' guards' (tests/ui/servicesBillProves.test.jsx :: TABS).
-import ServicesBill from '../../proving/ServicesBill.jsx';
+import ServicesBill from '../../../new/tabs/ServicesTab.jsx';
 import { DossierEntityContext } from '../../../dossier/DossierEntityContext.jsx';
 import { useDossierEntityNav } from '../../../dossier/useNavigateToEntity.js';
 // LOOK HOUSES 9 (unit P3): the Power register mounted as the host mounts the live Power tab (OutputContainer: the record's

@@ -1,3 +1,57 @@
+# DRAFT ACTIONS 7 (the successor on this lane; its record first, DRAFT ACTIONS 6's and earlier kept below as history)
+
+Seat: DRAFT ACTIONS 7, a builder under the TWENTY-FIRST chair (session `session_019yED1Q88q87QZZumdG6rAK`). Seated on 2026-12-15 at
+`b8a4001ce641ea0e111e0c905a35d0b5bd969247` (read by name, equal). Start file `prompts/START-SUCCESSOR.txt` on the record at
+`15b84bfc42d00b734c9734ce0cdf56dac9f2d908` (sha256 `53f5e946...47f2`, matched). ITS ORDER is its seating message's point 5 (it stands in
+`docs/chair/2026-12-15/twenty-first/seats/` on the record): S0; (a) "Top"; (b) S3 with (f)'s save line and (g)'s case; (c) 2b in S3's
+form with the grant; S4 of (f) whole (the made draft's name where S1 put the saved page's, by the same rule of this tree); (d) the two
+reds; the close. DRAFT ACTIONS 6's RESUME PLAN point 3 binds as changed there: its (h) is NOT this lane's (DOSSIER GROUND 8's); the
+corner card is NEXT STEPS 2's; BOX FOLDS 1 folds the box and removes "Hide"; S3's line form usable by another host; no word changed.
+
+## WHERE THE LANE STANDS (DRAFT ACTIONS 7)
+- S0, THE MERGE OF `lane/frame-words-2026-12-15` AT `0aae7c9e0ad1d141f6d66121394bc82b8a69bc82`: BUILT. Git's own merge, no meeting
+  (it merged `e2e/edit-mode-verbs-in-the-box.spec.js` and `organic/DossierRail.jsx` itself). RUN ON THE MERGE: the eight test files
+  that commit touched with `dossierBookmarks`, `dossierBookmarksSide`, `sectionListLive`, `dossierBarLive`: 143 of 143; browser
+  (a scratch config, a clean worktree at the merge): `draft-actions-box`, `draft-verbs-box`, `edit-mode-verbs-in-the-box`,
+  `bookmarks-one-spot`, `dossier-bookmarks-box`, `saved-bar-name-first`: 37 of 37. No word of this seat's.
+- S0 COMPLETED AT FRAME WORDS 1's SECOND COMMIT `f93b55df335c5be83b5d71ef1ef26d57b4908368` (the tip the chair named by message at
+  18:09 UTC, read on the record at 19:05 UTC, X-4 point 3 (h)): git's own merge, no meeting. RUN: the six unit files it touched
+  (`actionsPanelRelocation`, `doorsGuideHowToUse`, `draftActionsInTheBox`, `dossierRailLive`, `editModeVerbsInTheBox`,
+  `wizardOutputToolbar`) 70 of 70; browser `edit-mode-verbs-in-the-box` and `draft-verbs-box` 11 of 11.
+- (a) "Top": BUILT (below). S3, 2b in S3's form, S4, the two reds: NOT YET BUILT (the RESUME PLAN at this record's foot).
+
+## (a) "TOP", THE SECTION LIST'S FIRST ENTRY (X-2 point 3 (b) (ii))
+- BUILT. `organic/SectionList.jsx`: the list's first entry `<li class="lk-sl-list__top"><a href="#top">Top</a></li>` (an anchor
+  as the other entries, so the list's own rules draw it; `#top` is the address the browser itself reads as the document's top, no
+  element carries it) and the "Jump to" select's first option (value `#top`). Pressed or chosen: the address is left as it is, the
+  page goes to `window.scrollTo(0, 0)` (the page's own scroll behaviour, as the list's own jumps move; reduced motion honoured by
+  the house's sheet), and the keyboard's focus goes, `preventScroll`, to the tab that labels the panel the list stands in (its
+  `aria-labelledby`; else the selected tab that controls it; else the page's selected tab). Never the current entry: it is no
+  member of the entries, so the mark and the select's value stay on a section. Where no list is drawn none is added (the list's
+  rule of four unchanged). The words `TOP_LABEL = 'Top'` and `TOP_HREF` beside `JUMP_LABEL`.
+- WORDS A READER NOW SEES (the owner's own word, ruled in X-2 point 3 (b) (ii); old beside new): the box's list and the phone's
+  "Jump to" menu: nothing -> "Top" as the first entry.
+- RED FIRST: `e2e/section-list-top.spec.js` (new; a made draft at 1,440 and at 390; where the open tab prints fewer than four heads,
+  four are laid into its column as `dossier-bookmarks-box` lays them): the first entry "Top", drawn as a non-current entry (tag,
+  size, weight, ink, line), never `aria-current`; scrolled 700, pressed: scroll 0, focus on the selected tab, the hash unchanged,
+  one current entry; at 390 the menu's first option "Top", chosen from scroll 900: scroll 0, focus on the selected tab, the value
+  back on a section. RED on a clean worktree of S0 at both widths ("Section 1" where "Top" stood); GREEN on the cure, 2 of 2. THE
+  PLANT (the focus line taken out): red at both; out, `SectionList.jsx` sha256 equal.
+- RUNS: unit `sectionListLive`, `dossierBookmarks`, `dossierBookmarksSide`, `dossierRailLive`, `frameFloatingPanel`,
+  `organicSectionList`, `wordsBuildC.pins`: 323 of 323 after the re-aims below. Browser: `section-list-top` 2, `bookmarks-one-spot`
+  3, `dossier-bookmarks-box` 9, `dossier-bookmarks` 3, `frame-floating-panel` 2, `frame-ribbon-shut` 2: 21 of 21. Lint 0 on the
+  changed files. No line under the security folder.
+
+## SIGNED BY THE SEAT (N-96, and the chair's order X-2 point 3: the list's pins re-aimed), DRAFT ACTIONS 7
+- `tests/ui/sectionListLive.test.jsx`: `listOf` reads `nav.lk-sl-list a` -> `nav.lk-sl-list li:not(.lk-sl-list__top) a` (the section
+  entries; "Top" read apart); R1: the nav's text `entries` -> `"Top" + entries`, the options `entries` -> `["Top", ...entries]`, the
+  row's text `"Jump to" + entries` -> `"Jump to" + "Top" + entries`, and two assertions added (the first entry is "Top" at `#top`,
+  never current; the select's value is not `#top`); R6: the hrefs read over `nav.lk-sl-list a` -> over the section entries; the
+  players' arm's options filter out `#top`.
+- `tests/ui/dossierBookmarks.test.jsx` (a reader's page that lists) and `tests/ui/frameFloatingPanel.test.jsx` (a reader's page with
+  a list): `.lk-dr .lk-sl-list a` `toHaveLength(5)` -> `toHaveLength(6)` (the one entry added).
+- CHOICE (N-96 (b)): "Top" an anchor to `#top` with the press handled (not a button), so it is drawn by the entries' own rules.
+
 # DRAFT ACTIONS 6 (the successor on this lane; its record first, DRAFT ACTIONS 5's, 4's, 3's, 2's and 1's kept below as history)
 
 Seat: DRAFT ACTIONS 6, a builder of the twentieth chair's program under the TWENTY-FIRST chair (session

@@ -156,8 +156,8 @@ describe('THE DARK BAR\'S THREE VERBS IN THE BOX (the chair\'s T-37 point 2 (b),
     const drawn = verbsOf(container);
     expect(drawn.slice(-3)).toEqual([
       { words: 'How it was made', title: 'How it was made', disabled: false, verb: true },
-      { words: 'Forge again', title: 'The current draft is discarded.', disabled: false, verb: true },
-      { words: 'New Draft', title: 'The current draft is cleared.', disabled: false, verb: true },
+      { words: 'Forge again', title: 'The same settings, a new draft. The current draft is discarded.', disabled: false, verb: true },
+      { words: 'Start over', title: 'Back to the start of Create. The current draft is discarded.', disabled: false, verb: true },
     ]);
     expect(drawn[0].words, 'the save stays first').toBe('Save to Library');
     expect(textOf(container.querySelector('.lk-dr__actions')), 'no drawn mark before a verb').not.toContain('\u21bb');
@@ -170,7 +170,7 @@ describe('THE DARK BAR\'S THREE VERBS IN THE BOX (the chair\'s T-37 point 2 (b),
     const forge = first.getByRole('button', { name: 'Forge again' });
     await act(async () => { fireEvent.click(forge); });
     expect(roll).toHaveBeenCalledTimes(1);
-    await act(async () => { fireEvent.click(first.getByRole('button', { name: 'New Draft' })); });
+    await act(async () => { fireEvent.click(first.getByRole('button', { name: 'Start over' })); });
     expect(exit).toHaveBeenCalledTimes(1);
     await act(async () => { fireEvent.click(await first.findByRole('button', { name: 'How it was made' })); });
     expect(first.getByRole('dialog', { name: 'How it was made' })).toBeTruthy();
@@ -238,18 +238,19 @@ describe('THE SAVE ACTS AS IN THE ROW', () => {
 });
 
 describe('THE LEAD FROM THE CARD OF NEXT STEPS', () => {
-  test('with the box hidden, a lead to the save opens the box and puts the focus on the save', async () => {
+  // RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit): "Hide" is gone; the actions fold by their own line, and the lead opens them.
+  test('with the actions folded, a lead to the save opens them and puts the focus on the save', async () => {
     const k = { tier: 'free', canSave: true };
     setStore(k);
     const { container } = await mount(railOf(k, draftOf(k)));
-    const details = container.querySelector('.lk-dr > details');
+    const details = container.querySelector('.lk-dr details[data-part="actions"]');
     await act(async () => { fireEvent.click(details.querySelector('summary')); });
-    expect(details.open, 'hidden by "Hide"').toBe(false);
+    expect(details.open, 'folded by "Actions"').toBe(false);
     const leadToDraftAction = await leadOf();
     let led;
     await act(async () => { led = leadToDraftAction('save'); });
     expect(led).toBe(true);
-    expect(details.open, 'the lead opens the box').toBe(true);
+    expect(details.open, 'the lead opens the actions').toBe(true);
     const save = container.querySelector('.lk-dr__actions [data-draft-action="save"] button');
     await vi.waitFor(() => expect(document.activeElement).toBe(save));
   });

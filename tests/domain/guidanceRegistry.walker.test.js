@@ -487,9 +487,10 @@ describe('legacy-key migration pin — an old dismissal carries forward', () => 
   });
 
   it('markGuidanceDismissed then isGuidanceDismissed round-trips', () => {
-    expect(isGuidanceDismissed('wizard_next_steps')).toBe(false);
-    markGuidanceDismissed('wizard_next_steps');
-    expect(isGuidanceDismissed('wizard_next_steps')).toBe(true);
+    // RE-AIMED (NEXT STEPS 2): the card of next steps' whisper left; the empty Gallery's stands.
+    expect(isGuidanceDismissed('gallery_empty_invitation')).toBe(false);
+    markGuidanceDismissed('gallery_empty_invitation');
+    expect(isGuidanceDismissed('gallery_empty_invitation')).toBe(true);
   });
 });
 

@@ -327,7 +327,8 @@ describe('general:steadings stays SILENT on the shared page in this wave (the ch
   /** The section's leaf lines of six words or more. */
   const leafLines = (el) => {
     const { container, unmount } = render(el);
-    const lines = [...container.querySelectorAll('div')].filter((d) => d.children.length === 0)
+    // RE-AIMED TO THE NEW LOOK (LOOK SUMMARY 1): the section's lines are the kit's paragraphs (an entry's `p`), no longer `div`s.
+    const lines = [...container.querySelectorAll('div, p')].filter((d) => d.children.length === 0)
       .map((d) => (d.textContent || '').trim()).filter((t) => t.split(' ').length >= 6);
     unmount();
     return lines;

@@ -4,6 +4,7 @@ import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
+import { t } from '../../copy/index.js';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
@@ -11,6 +12,7 @@ import { Verb } from './Devices.jsx';
 import SectionList from './SectionList.jsx';
 import DraftActions from './DraftActions.jsx';
 import { editModeActs } from './editModeVerbs.jsx';
+import '../../styles/organicDevices.css'; // the kit: its section fold draws each part's mark (BOX FOLDS 1, F2)
 import './dossierRail.css';
 
 /**
@@ -19,9 +21,9 @@ import './dossierRail.css';
  * hero's mount is a later unit's. Its guard is tests/ui/dossierRailLive.test.jsx, with the rail's arms of
  * tests/ui/sectionListLive.test.jsx.
  *
- * It wraps a tab's page as the section list does, and carries, in one rail at the left of a desk: THE HEAD LINE (a native
- * disclosure: "Jump to", or "Actions" where no list stands, and "Hide"); THE LIST (organic/SectionList.jsx, as it is); one
- * hairline; THE ACTIONS, one line each and no box, by the kit's verb. Narrower than its container's 60rem it is the list's
+ * It wraps a tab's page as the section list does, and carries, in one rail at the left of a desk, TWO PARTS, EACH FOLDING BY
+ * ITSELF (BOX FOLDS 1): THE SECTIONS, the head line "Jump to" over THE LIST (organic/SectionList.jsx, as it is); one hairline;
+ * THE ACTIONS, the head line "Actions" over the actions, one line each and no box, by the kit's verb. Narrower than its container's 60rem it is the list's
  * docked row, "Jump to" at its left and one control "Actions" at its right. THE RAIL ASKS ITS OWN CONTAINER, never the window,
  * and holds the pin (dossierRail.css). THE BOOKMARKS OF THE DOSSIER (the owner's words of 2026-12-14 and 2026-12-15; FIRST SCREEN
  * 3): on a desk wide enough the rail is A BOX OUTSIDE THE DOSSIER'S SHEET, attached to its side and sticking out, AS SHORT AS WHAT
@@ -42,29 +44,30 @@ import './dossierRail.css';
  * with the cost edit mode computes (dossier/DossierNarrativeButtons.jsx); they act by the same two handlers the read mode's
  * rungs call.
  *
- * THE RAIL SHUT (unit R2; E-54 point 2, E-57 point 3, E-65, E-81 point 4 (iii) and (vi)): "Hide" in the head line shuts it to ONE
- * RIBBON AND NO WORD where the rail would begin, the owner's own picture (AI-made, entered in the register
- * of such pictures, scripts/ai-media-provenance.json) in its two layers, two files under public/brand/ribbon/ whose pixels are the
- * record's and whose bytes carry the register's credit, named by address from the page's own origin; a press of the ribbon opens it; shut, the dossier takes the
- * rail's room. Its name is spoken and never drawn: "Show sections and actions", "Show actions" with no list, "Show sections" with
- * no action. THE DEVICE'S MEMORY: one key, `sf:dossier:rail`, the word `shut` or absent; absent, any other value and an unreadable
- * store all read open (THE DEFAULT IS OPEN); one guarded read when the rail first stands and one guarded write a press. A
- * VISITOR'S PAGE (no save) shuts the same way and reads and writes no key. ON THE PHONE the rail is the docked row and has no shut
- * form: the part knows it by its own container (its sheet's container query hides the rail there; the part reads that, never
- * the window), and then the key is neither read nor written.
+ * THE FOLDS (BOX FOLDS 1, the twenty-first chair's seating message of 2026-12-15, F1 to F7; the owner's words of that day, "make top
+ * and action collapsable with and upside down triangle on the right side of the bookmark"; in place of unit R2's shut form and its
+ * "Hide", which are removed). Each part's head line is a native disclosure holding that line alone, its name its words, one press
+ * target with no other control inside it; its mark is THE KIT'S SECTION FOLD'S OWN (styles/organicDevices.css,
+ * `.lk-secfold__summary::after` and its open form: down while the part stands open, up while it is folded), drawn by the kit's two
+ * classes, so that one rule turns both of the box's marks and the dossier's section heads alike. Folded, a part is its one line.
+ * Where one part stands (a visitor's page has no actions; a tab with no list), that part folds the same way. THE DEVICE'S MEMORY:
+ * one key, `sf:dossier:folds`, the word naming the folded parts (`sections`, `actions` or `both`) or absent; absent, any other value
+ * and an unreadable store all read both parts open (THE DEFAULT IS OPEN); one guarded read when the box first stands and one
+ * guarded write a press, which keeps the remembered fold of a part this tab does not draw; on a saved page and on a made draft's
+ * page alike. A VISITOR'S PAGE (no save and no made draft) folds the same way and reads and writes no key. ON THE PHONE the rail is the docked row and draws no fold: the part knows it by its own
+ * container (its sheet's container query hides the rail there; the part reads that, never the window), and then the key is
+ * neither read nor written.
  */
 
 const ACTIONS = 'Actions';
-const HIDE = 'Hide';
 const JUMP = 'Jump to';
-const SHOW_BOTH = 'Show sections and actions';
-const SHOW_ACTIONS = 'Show actions';
-const SHOW_SECTIONS = 'Show sections';
-/** THE DEVICE'S MEMORY: one key, the one word. */
-const KEY = 'sf:dossier:rail';
-const SHUT = 'shut';
-const RIBBON_BODY = '/brand/ribbon/ribbon-body.png';
-const RIBBON_SHADOW = '/brand/ribbon/ribbon-shadow.png';
+/** THE DEVICE'S MEMORY: one key, the word naming the folded parts. */
+const KEY = 'sf:dossier:folds';
+const NONE_FOLDED = { sections: false, actions: false };
+const WORD_OF = /** @type {Record<string, { sections: boolean, actions: boolean }>} */ ({
+  sections: { sections: true, actions: false }, actions: { sections: false, actions: true }, both: { sections: true, actions: true },
+});
+const wordOf = (f) => (f.sections ? (f.actions ? 'both' : 'sections') : f.actions ? 'actions' : null);
 /** The rail stands as a rail (a desk), by its own container and the window: the sheet hides it, or its pin, where the box cannot stand. */
 const standsAsRail = (el) => !!el && el.isConnected && getComputedStyle(el).display !== 'none'
   && !(el.parentElement && getComputedStyle(el.parentElement).display === 'none');
@@ -127,14 +130,17 @@ function placeUnderBar(frame, rail) {
   rail.toggleAttribute('data-scrolls', !rail.querySelector('.lk-sl-list') && whole > (parseFloat(getComputedStyle(rail).maxHeight) || Infinity) + 0.5);
 }
 
-/** THE RIBBON: two layers taken whole, the shade under the band; the lift a second copy of the shade. Never spoken. */
-function Ribbon() {
+/**
+ * A PART'S HEAD LINE (BOX FOLDS 1, F2): a native disclosure holding its line alone, the kit's section fold by its two classes (its
+ * mark, its target); the part's body is the disclosure's next sibling, which the sheet folds. ITS NAME IS ITS WORDS: a browser
+ * counts the kit's drawn mark into a line's name (measured in Chromium: "Actions ▴" under the mark of that hour), so the line names itself by its words alone;
+ * its state is the disclosure's own.
+ */
+function Head({ part, words, open, onPress }) {
   return (
-    <span className="lk-dr__ribbon" aria-hidden="true">
-      <img className="lk-dr__shade" src={RIBBON_SHADOW} alt="" width="108" height="48" />
-      <img className="lk-dr__shade lk-dr__lift" src={RIBBON_SHADOW} alt="" width="108" height="48" />
-      <img className="lk-dr__band" src={RIBBON_BODY} alt="" width="108" height="48" />
-    </span>
+    <details className="lk-dr__head lk-secfold" data-part={part} open={open}>
+      <summary className="lk-secfold__summary" aria-label={words} onClick={onPress}><span className="lk-dr__label">{words}</span></summary>
+    </details>
   );
 }
 
@@ -197,15 +203,16 @@ export default function DossierRail({ name, names = null, children, settlement, 
   /** @type {{ id: string, words?: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean, pressed?: boolean, launch?: boolean, node?: any }[]} */
   let acts = [];
   if (owner && editMode) {
-    // EDIT MODE's two paid verbs, by its own states and words (DossierNarrativeButtons.jsx): no narrative and none running,
-    // "Generate Narrative"; a first narration running, the same verb busy with the progress words; else "Regenerate".
+    // EDIT MODE's two paid verbs, by its own states (DossierNarrativeButtons.jsx): no narrative and none running, the first
+    // narration; a first narration running, the same verb busy with the progress words; else the narration again. THE AI'S ACT
+    // HAS ONE NAME (FRAME WORDS 1, W6): their words are the read mode's two rungs' own keys, with edit mode's cost.
     if (narrativeEnabled) {
       const costLabel = isConfigured ? ` (${getCost('narrative')} credits)` : '';
       const weaving = aiLoading && !aiRegenerating;
       const regenerating = aiLoading && aiRegenerating;
       acts = [(!aiSettlement && !aiLoading) || weaving
-        ? { id: 'edit-generate', words: `Generate Narrative${costLabel}`, onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Weaving…') : null }
-        : { id: 'edit-regenerate', words: `Regenerate${costLabel}`, onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Regenerating…') : null }];
+        ? { id: 'edit-generate', words: `${t('ai.polishCta')}${costLabel}`, onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Narrating…') : null }
+        : { id: 'edit-regenerate', words: `${t('ai.regenerateCta')}${costLabel}`, onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Narrating…') : null }];
     }
     // THE HEAD STRIP'S VERBS (T-51 point 1 (i)): Stop Editing first, then the narrative's verb above, then the rest in the ruled order.
     if (editVerbs) acts = editModeActs({ ...editVerbs, purchasesAreOpen }, acts);
@@ -227,11 +234,12 @@ export default function DossierRail({ name, names = null, children, settlement, 
   const drafted = !owner && !!draft;
   const has = acts.length > 0 || drafted;
 
-  // THE SHUT FORM AND THE DEVICE'S MEMORY: open by default; a visitor's page remembers nothing.
-  const [open, setOpen] = useState(true);
+  // THE FOLDS AND THE DEVICE'S MEMORY: both parts open by default; a visitor's page remembers nothing.
+  const [folds, setFolds] = useState(NONE_FOLDED);
   // Whether the box stands: null until first measured, so that the draft's controls mount once, where they stand.
   const [box, setBox] = useState(/** @type {boolean | null} */ (null));
-  const remembers = !!save;
+  // THE MAKER'S PAGES REMEMBER: a saved page and a made draft's page (BOX FOLDS 1, F2's third commit); a visitor's page does not.
+  const remembers = !!save || drafted;
   const railEl = useRef(null);
   const read = useRef(false);
   const frameEl = useRef(null);
@@ -244,7 +252,7 @@ export default function DossierRail({ name, names = null, children, settlement, 
     if (!el || read.current || !remembers || !standsAsRail(el)) return;
     read.current = true;
     const word = (() => { try { return window.localStorage.getItem(KEY); } catch { return null; } })();
-    if (word === SHUT) setOpen(false);
+    if (word && Object.hasOwn(WORD_OF, word)) setFolds(WORD_OF[word]);
   }, [remembers, measure]);
   // WHETHER THE BOX STANDS, AND ITS TOP UNDER THE BAR: measured as the window and the bar change size, and taken away at the end.
   useLayoutEffect(() => {
@@ -271,35 +279,29 @@ export default function DossierRail({ name, names = null, children, settlement, 
     window.addEventListener('resize', soon);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', soon); window.removeEventListener('resize', soon); railEl.current?.style.removeProperty('--lk-dr-top'); };
   }, [right, box]);
-  // THE DRAFT'S LEAD opens what holds its controls: the box, or the row's menu.
+  // THE DRAFT'S LEAD opens what holds its controls: the box's actions, or the row's menu.
   const moreEl = useRef(/** @type {HTMLDetailsElement | null} */ (null));
-  const showBox = useCallback(() => setOpen(true), []);
+  const showBox = useCallback(() => setFolds((f) => (f.actions ? { ...f, actions: false } : f)), []);
   const showMenu = useCallback(() => { if (moreEl.current) moreEl.current.open = true; }, []);
-  // A PRESS: the head line shut or opened; the sheet does not move (THE EQUAL BANDS).
-  const onPress = (e) => {
+  // A PRESS: that part folded or opened, the other as it stands; the sheet does not move (THE EQUAL BANDS).
+  const pressOf = (/** @type {'sections' | 'actions'} */ part) => (e) => {
     e.preventDefault();
-    const next = !open;
-    setOpen(next);
+    const next = { ...folds, [part]: !folds[part] };
+    setFolds(next);
     if (!remembers || !standsAsRail(railEl.current)) return;
-    try { if (next) window.localStorage.removeItem(KEY); else window.localStorage.setItem(KEY, SHUT); } catch { /* the store refused: nothing a user sees changes */ }
+    const word = wordOf(next);
+    try { if (word) window.localStorage.setItem(KEY, word); else window.localStorage.removeItem(KEY); } catch { /* the store refused: nothing a user sees changes */ }
   };
 
   const rail = (list) => (
     <div className="lk-dr-pin">
     <aside className="lk-dr" aria-label={name} ref={railRef}>
-      <details open={open}>
-        <summary onClick={onPress}>
-          <span className="lk-dr__label" aria-hidden="true">{list ? JUMP : ACTIONS}</span>
-          <span className="lk-dr__hide">{HIDE}</span>
-          <span className="lk-dr__spoken">{!list ? SHOW_ACTIONS : has ? SHOW_BOTH : SHOW_SECTIONS}</span>
-          <Ribbon />
-        </summary>
-      </details>
+      {list && <Head part="sections" words={JUMP} open={!folds.sections} onPress={pressOf('sections')} />}
       <div className="lk-dr__body">
         {list}
         {has && (
           <div className="lk-dr__actions" role="group" aria-label={ACTIONS}>
-            {list && <span className="lk-dr__label" aria-hidden="true">{ACTIONS}</span>}
+            <Head part="actions" words={ACTIONS} open={!folds.actions} onPress={pressOf('actions')} />
             {drafted ? box === true && <DraftActions draft={draft} reveal={showBox} /> : <Verbs acts={acts} place="rail" />}
           </div>
         )}

@@ -33,8 +33,9 @@
  *       reds if the route check is deleted from isWhisperEligible.
  *   (e) NO UNSCOPED HOST IN THE SHELL — a host that does not ASK the registry which page
  *       it is on may not be mounted by the app shell, because then nothing scopes it. A
- *       host that DOES ask (it passes a `route` into a selection call) may be, and
- *       PostGenCoach now is: that is the cure, not an exemption.
+ *       host that DOES ask (it passes a `route` into a selection call) may be: that is the
+ *       cure, not an exemption. PostGenCoach was the one such host; it left with the card of
+ *       next steps (NEXT STEPS 2, the owner's word of 2026-12-15), so none is mounted now.
  *   (f) THE PAGE BUDGET — one unbidden whisper per page, never a stack; summoned whispers
  *       (the reader clicked "?") are deliberately outside it.
  *
@@ -63,7 +64,7 @@ const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 /** The app shell: the two modules that render before any page component does. */
 const SHELL_FILES = ['src/App.jsx', 'src/AppViews.jsx'];
 
-/** Component names the shell mounts as JSX, e.g. `<PostGenCoach` / `<PostGenCoach/>`. */
+/** Component names the shell mounts as JSX, e.g. `<CampaignSyncBanner` / `<CampaignSyncBanner/>`. */
 function componentsMountedBy(source) {
   return [...source.matchAll(/<([A-Z][A-Za-z0-9_]*)[\s/>]/g)].map((m) => m[1]);
 }
@@ -82,7 +83,6 @@ function hostAsksTheRoute(componentName) {
 
 /** Registered host → its file. Named rather than discovered, so a moved host reds. */
 const HOST_PATHS = {
-  PostGenCoach: 'src/components/PostGenCoach.jsx',
   WelcomeBackCard: 'src/components/home/WelcomeBackCard.jsx',
   HelpPopover: 'src/components/compendium/HelpPopover.jsx',
   SampleDashboard: 'src/components/settlements/SampleDashboard.jsx',
@@ -108,7 +108,8 @@ const permissive = (route) => ({
 describe('the origin law — every whisper declares the page its moment happened on', () => {
   it('the registry is non-trivial (guard the guard)', () => {
     // 15 -> 12: the three preserved coach steps left as dead copy (the nineteenth chair's ruling (r)).
-    expect(GUIDANCE_WHISPERS.length).toBeGreaterThanOrEqual(12);
+    // 12 -> 11: the card of next steps' whisper `wizard_next_steps` left with the card (NEXT STEPS 2).
+    expect(GUIDANCE_WHISPERS.length).toBeGreaterThanOrEqual(11);
     expect(GUIDANCE_ORIGINS.length).toBeGreaterThanOrEqual(5);
   });
 
@@ -213,21 +214,9 @@ describe('leave and it goes, return and it comes back', () => {
     expect(whispersForRoute('generate').length).toBeGreaterThan(0);
   });
 
-  it('the wizard-postgen coach is on /create and nowhere else (the order\'s own case)', () => {
-    const ids = (route) => whispersForRoute(route).map((w) => w.id);
-    expect(ids('generate')).toContain('wizard_next_steps');
-    // The Library carries no whisper at all since its note left it (the chair's N-136 point 2
-    // (f)): nothing there can anchor an absence, so it is held empty, which is stronger.
-    expect(ids('settlements'), 'the Library carries no whisper').toEqual([]);
-    for (const elsewhere of ['gallery', 'home', 'realm']) {
-      expectAbsentWithAnchor(
-        ids(elsewhere),
-        'wizard_next_steps',
-        whispersForRoute(elsewhere)[0]?.id,
-        `the post-generate coach must not follow the reader to ${elsewhere}`,
-      );
-    }
-  });
+  // The order's own case (the post-generate coach on /create and nowhere else) left with the coach: the card of next
+  // steps and its whisper `wizard_next_steps` are removed (NEXT STEPS 2, the owner's word of 2026-12-15). The law holds
+  // for every whisper that stands, by the arms above and tests/store/guidancePageOrigin.test.js.
 });
 
 // ── (e) NO UNSCOPED HOST IN THE SHELL ───────────────────────────────────────────
@@ -241,7 +230,8 @@ describe('the shell mounts no host that cannot say which page it is on', () => {
   it('the shell-mount scan is live', () => {
     // If this scanner stopped finding anything, every exclusion below would go vacuous.
     expect(SHELL_MOUNTS.length).toBeGreaterThan(10);
-    expect(SHELL_MOUNTS).toContain('PostGenCoach');
+    // RE-AIMED (NEXT STEPS 2): the coach left the shell; the always-mounted sync banner stands.
+    expect(SHELL_MOUNTS).toContain('CampaignSyncBanner');
   });
 
   it('a host that does NOT ask the route is never mounted by the shell', () => {
@@ -250,21 +240,21 @@ describe('the shell mounts no host that cannot say which page it is on', () => {
       expectAbsentWithAnchor(
         SHELL_MOUNTS,
         component,
-        'PostGenCoach',
+        'CampaignSyncBanner',
         `${component} evaluates no route, so only its page mount scopes it — the shell may not mount it`,
       );
     }
   });
 
-  it('the hosts that DO ask are exactly the two that evaluate eligibility', () => {
+  it('the hosts that DO ask are exactly the ones that evaluate eligibility (none, now)', () => {
     const asking = registeredComponents().filter(hostAsksTheRoute).sort();
     expect(
       asking,
       'a host began (or stopped) evaluating registry eligibility. One that evaluates MUST'
       + ' pass a route, or it is the PostGenCoach defect again under a new name.',
     // The first-dossier teaching band was the other one; it is removed (site defects T,
-    // 2026-12-06), so the coach is the one host left that evaluates eligibility.
-    ).toEqual(['PostGenCoach']);
+    // 2026-12-06). The coach, the last, left with the card of next steps (NEXT STEPS 2).
+    ).toEqual([]);
   });
 
   it('the detector discriminates (executed control)', () => {
@@ -318,7 +308,8 @@ describe('one hint at a time per page, by priority, never stacked', () => {
     expect(selectPageWhisper(undefined, permissive('generate'))).toBeNull();
     expect(selectPageWhisper('', permissive('generate'))).toBeNull();
     // anchored: the same call with a real route returns a whisper, so the nulls above
-    // measure the route gate and not an empty registry.
-    expect(selectPageWhisper('generate', permissive('generate'))).not.toBeNull();
+    // measure the route gate and not an empty registry. RE-AIMED (NEXT STEPS 2): /create's one
+    // unbidden whisper left with the card of next steps; /realm's stand.
+    expect(selectPageWhisper('realm', permissive('realm'))).not.toBeNull();
   });
 });

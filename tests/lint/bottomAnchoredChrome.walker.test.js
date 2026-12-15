@@ -73,8 +73,6 @@ const LIFTED = Object.freeze({
   'src/App.jsx': 3,
   'src/components/FeedbackWidget.jsx': 1,
   'src/components/InterviewPanel.jsx': 1,
-  // the post-generate coach's desktop corner card (the owner, 2026-10-30), its default anchor
-  'src/components/PostGenCoach.jsx': 1,
   'src/components/map/WorldMapOverlays.jsx': 1,
   'src/components/pricing/PricingMomentCard.jsx': 1,
   'src/components/surveyor/SurveyorWorkshop.jsx': 1,

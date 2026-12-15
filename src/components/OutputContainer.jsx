@@ -2,14 +2,11 @@ import React, { useState, useRef, useEffect, useCallback, lazy, Suspense } from 
 import { VoicesAudience } from './primitives/CardVoice.jsx';
 import { FS, MUTED, SP, sans, swatch } from './theme.js';
 import { runTemplateNarrative } from '../generators/aiLayer';
-import { MapPin, Coins, Building2, Shield, Swords, Users, History, Package, CircleCheckBig, Compass, Cog, StickyNote, Sparkles, Drama, ScrollText, Clock } from 'lucide-react';
 import { useStore } from '../store/index.js'; import { shownCustomTraditions } from '../lib/customContentDraw.js';
 import { isConfigured } from '../lib/supabase.js';
 import FeatureErrorBoundary from './FeatureErrorBoundary.jsx';
-import MobileTabStrip from './primitives/MobileTabStrip.jsx';
 import { LAUNCH_TONE } from '../domain/dossier/launchTeasers.js';
 import useLaunchTones from './dossier/useLaunchTones.js';
-import useIsMobile from '../hooks/useIsMobile.js';
 import { useLiveAiCostResolver } from '../hooks/useLivePricing.js';
 import { navigate } from '../hooks/useRoute.js';
 import DossierSessionNotices from './dossier/DossierSessionNotices.jsx';
@@ -67,7 +64,6 @@ import DossierNarrativeButtons from './dossier/DossierNarrativeButtons.jsx';
 import DossierBar from './organic/DossierBar.jsx'; import DossierRail from './organic/DossierRail.jsx'; // THE FRAME'S SWITCH (LOOK FRAME 8)
 import DossierNarrativeBanner from './dossier/DossierNarrativeBanner.jsx';
 import DossierTabStrip from './dossier/DossierTabStrip.jsx';
-import DossierGroupTabStrip from './dossier/DossierGroupTabStrip.jsx';
 
 // ── Lazy-loaded tabs (each loads only when first viewed) ────────────────────
 // Extracted VERBATIM to the sibling registry (the DossierGroupTabStrip idiom)
@@ -140,31 +136,29 @@ export const TAB_GROUPS = Object.freeze({
 });
 
 const TABS = [
-  { id: 'overview',   label: 'Overview',   Icon: MapPin },
-  { id: 'power',      label: 'Power',      Icon: Shield },
-  { id: 'economics',  label: 'Economics',  Icon: Coins },
-  { id: 'services',   label: 'Services',   Icon: Building2 },
-  // T1-14: the Institutions tab reuses the already-bundled Building2 glyph (no new first-paint icon).
-  { id: 'institutions', label: 'Institutions', Icon: Building2 },
-  { id: 'defense',    label: 'Defense',    Icon: Swords },
-  { id: 'resources',  label: 'Resources',  Icon: Package },
-  { id: 'viability',  label: 'Outlook',    Icon: CircleCheckBig },
+  { id: 'overview',   label: 'Overview' },
+  { id: 'power',      label: 'Power' },
+  { id: 'economics',  label: 'Economics' },
+  { id: 'services',   label: 'Services' },
+  { id: 'institutions', label: 'Institutions' },
+  { id: 'defense',    label: 'Defense' },
+  { id: 'resources',  label: 'Resources' },
+  { id: 'viability',  label: 'Outlook' },
   // Phase 5 W4e — the causal-engine + magic reads. Always available (every
   // settlement derives a substrate / magic posture); each self-handles dormancy
-  // inside. Reuse already-bundled icons (Cog / Sparkles) — no new first-paint icon.
+  // inside.
   // X-12 (2026-10-30): the Causes tab reads as "Foundations"; the id is unchanged.
-  { id: 'substrate',  label: 'Foundations', Icon: Cog },
-  { id: 'magic',      label: 'Magic',      Icon: Sparkles },
-  { id: 'history',    label: 'History',    Icon: History },
-  { id: 'daily_life', label: 'Daily Life', Icon: Users },
+  { id: 'substrate',  label: 'Foundations' },
+  { id: 'magic',      label: 'Magic' },
+  { id: 'history',    label: 'History' },
+  { id: 'daily_life', label: 'Daily Life' },
   // THE TRADITIONS wave (T-1) — the founding-traditions register (World group,
-  // beside Daily Life). Reuses the already-bundled Drama glyph (festivals /
-  // ceremony) so registering the tab adds no new first-paint icon.
-  { id: 'traditions', label: 'Traditions', Icon: Drama },
-  { id: 'npcs',       label: 'NPCs',       Icon: Users },
-  { id: 'dm_notes',   label: 'DM Notes',   Icon: StickyNote },
-  { id: 'ai_notes',   label: 'AI Notes',   Icon: Sparkles },
-  { id: 'chronicle',  label: 'Chronicle',  Icon: ScrollText },
+  // beside Daily Life).
+  { id: 'traditions', label: 'Traditions' },
+  { id: 'npcs',       label: 'NPCs' },
+  { id: 'dm_notes',   label: 'DM Notes' },
+  { id: 'ai_notes',   label: 'AI Notes' },
+  { id: 'chronicle',  label: 'Chronicle' },
 ];
 
 // Coarse dwell-time banding (taxonomy §"Banding vocabularies": dwell_ms_band).
@@ -339,10 +333,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const [localAiLoading, setLocalAiLoading] = useState(false);
   const [localAiError, setLocalAiError]     = useState(null);
   const [aiProgress, setAiProgress] = useState('');
-  const scrollRef = useRef(null);
-  // Mobile swaps the desktop scroll-arrow sub-tab strip for MobileTabStrip. Read
-  // here (before the deferred early-return) so hook order is stable. (A3.)
-  const mobile = useIsMobile();
   // NOTE: do not early-return here. React Hooks must always be called
   // in the same order on every render; an early return before subsequent
   // useMemo/useCallback hooks (line 124 etc.) would create a hooks-order
@@ -543,43 +533,37 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   // THE CRISIS TAB (the owner, 2026-11-03: "the tab only appears when there is a crises"): registered
   // only while a stress entry is active, for the DM alone (its cast names who exploits and who is
   // blamed), painted with the criminal mark. The presence read stays inline: the page's composer
-  // is lazy-only. Reuses the already-bundled Drama glyph (no new first-paint icon).
+  // is lazy-only.
   const hasCrisisTab = !playerView && !publicDossier && [rawSettlement?.stress].flat().some(e => !!(e && (e.type || e.label)));
   const allTabs = [...baseTabs,
-    ...(hasCrisisTab ? [{ id:'crisis', label:'Crisis', Icon: Drama, tone: CRISIS_TONE }] : []),
+    ...(hasCrisisTab ? [{ id:'crisis', label:'Crisis', tone: CRISIS_TONE }] : []),
     // Plot Hooks — a Summary sub-tab (spec §8); shown only when the settlement
     // actually surfaces structural hooks.
-    ...(hasPlotHooks ? [{ id:'plot_hooks', label:'Plot Hooks', Icon: Drama }] : []),
-    // §805 — WAR and FAITH (World). Reuse the already-bundled Swords / Sparkles
-    // glyphs (no new first-paint icon; Sparkles doubles for AI Notes the way
-    // Drama doubles for Traditions / Plot Hooks). Presence gates above.
+    ...(hasPlotHooks ? [{ id:'plot_hooks', label:'Plot Hooks' }] : []),
+    // §805: WAR and FAITH (World). Presence gates above.
     // X-7a (the owner, 2026-10-30): WAR is always registered; with no live war picture the
     // tab itself shows its launch teaser (BUILD-T3, WarTab :: warTabHasContent). X-7c
     // withdrew the strip resolver that would have hidden it.
-    { id:'war', label:'War', Icon: Swords, ...launchTone(teasers.war) },
-    ...(hasFaithTab ? [{ id:'faith', label:'Faith', Icon: Sparkles, ...launchTone(teasers.faith) }] : []),
+    { id:'war', label:'War', ...launchTone(teasers.war) },
+    ...(hasFaithTab ? [{ id:'faith', label:'Faith', ...launchTone(teasers.faith) }] : []),
     // Guidance (DM Compass) — the AI-narrated layer; only present once narration
-    // produced it, and tinted purple in the strip below.
-    ...(!playerView && hasDMCompass ? [{ id:'dm_compass', label:'Guidance', Icon: Compass }] : []),
+    // produced it.
+    ...(!playerView && hasDMCompass ? [{ id:'dm_compass', label:'Guidance' }] : []),
     // Relationships — the full relational web (RelationshipsTab). Declared in
     // TAB_GROUPS.world + renderTab but was never registered here, so the resolver
     // dropped it and only the narrower Neighbours tab rendered. Shown when the
     // settlement surfaces any relational content.
     ...(rawSettlement?.relationships?.length || rawSettlement?.powerStructure?.factions?.length
       || rawSettlement?.neighbourNetwork?.length || rawSettlement?.neighborRelationship?.name
-      // Reuses the already-bundled Users glyph (relationships = people/factions)
-      // so registering the tab adds no new icon to the first-paint vendor-icons
-      // chunk — keeps the closure ratchet green.
-      ? [{ id:'relationships', label:'Relationships', Icon: Users }] : []),
+      ? [{ id:'relationships', label:'Relationships' }] : []),
     // Rumors & News (World) — X-7a (the owner, 2026-10-30): always registered; with no
-    // rumor ledger the tab itself shows its launch teaser (BUILD-T3). Reuses the
-    // already-bundled ScrollText glyph — no new first-paint icon.
-    { id:'rumors', label:'Rumors & News', Icon: ScrollText, ...launchTone(teasers.rumors) },
+    // rumor ledger the tab itself shows its launch teaser (BUILD-T3).
+    { id:'rumors', label:'Rumors & News', ...launchTone(teasers.rumors) },
     // Versions — the P109/E-5 snapshot timeline. Owner-only (revert mutates the
     // save): needs an owning saved entry and never renders on the public player
     // view. Self-gates further inside (versionHistory flag, tier lock).
     ...(liveSaveEntry && !playerView
-      ? [{ id:'versions', label:'Versions', Icon: Clock }] : []),
+      ? [{ id:'versions', label:'Versions' }] : []),
     // STRIP-1: the town-map tab registration is REMOVED (owner ruling, ODQ §725).
   ];
   const selectedTab = allTabs.some(t => t.id === activeTab)
@@ -636,8 +620,6 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
   const tabs = (TAB_GROUPS[selectedGroup]?.tabs || [])
     .map(tid => allTabs.find(t => t.id === tid))
     .filter(Boolean);
-
-  const scroll = (dir) => scrollRef.current?.scrollBy({ left: dir * 120, behavior: 'smooth' });
 
   // ── Dossier-reading analytics (taxonomy §2; additive, fire-and-forget) ──────
   // Coarse props only: tab/group enums, narrative-mode enum, dwell bands, counts.
@@ -906,25 +888,10 @@ export default function OutputContainer({ settlement: propSettlement, readOnly =
         {!flag('settlementWorkbench') && !publicDossier && !playerView && (
           <Suspense fallback={null}><PendingChangesBar /></Suspense>
         )}
-        {/* The dossier search (X-19b; its placeholder holds the row while the chunk loads), then the group strip (P102 / D-1). */}
+        {/* The dossier search (X-19b; its placeholder holds the row while the chunk loads), then the index of tabs (LOOK CHROME 1). */}
         <Suspense fallback={<div aria-hidden="true" style={{ minHeight: 34 }} />}><DossierSearchBar query={searchQuery} onQueryChange={setSearchQuery} settlement={activeSettlement} tabs={allTabs} publicDossier={publicDossier} playerView={playerView} onOpenTab={setActiveTab} /></Suspense>
-        <DossierGroupTabStrip
-          visibleGroupEntries={visibleGroupEntries} selectedGroup={selectedGroup} handleGroupClick={handleGroupClick}
-        />
-        {/* Sub-tab strip. Desktop = scroll-arrow strip (unchanged); mobile =
-            MobileTabStrip. idPrefix="sf" keeps the sf-tab-/sf-panel- id namespace
-            the content panel's aria-labelledby needs in both modes. */}
-        {mobile ? (
-          <MobileTabStrip tabs={tabs} value={selectedTab} onChange={setActiveTab} ariaLabel="Dossier tabs" idPrefix="sf" />
-        ) : (
-          <DossierTabStrip
-            scroll={scroll}
-            scrollRef={scrollRef}
-            tabs={tabs}
-            selectedTab={selectedTab}
-            setActiveTab={setActiveTab}
-          />
-        )}
+        <DossierTabStrip visibleGroupEntries={visibleGroupEntries} selectedGroup={selectedGroup} handleGroupClick={handleGroupClick}
+          tabs={tabs} selectedTab={selectedTab} setActiveTab={setActiveTab} />
         {/* Content — dimmed overlay during regenerate so the user sees "something is changing" */}
         <div style={{ position: 'relative', minHeight: 300, background: 'var(--sem-page-bg)' }}>
           {/* ── Banners above tab content ────────────────────────────────────────

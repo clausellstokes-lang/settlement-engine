@@ -65,11 +65,12 @@ function renderInstitutions(settlement) {
  * badge mark, and `getAttribute('title')` answers with the name's own hover title.
  */
 function pillFor(container, name) {
+  // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the roll's entry leads with the name and its mark in the kit's lead line
   const card = [...container.querySelectorAll('[data-testid="institution-card"]')]
-    .find(el => el.firstElementChild?.firstElementChild?.textContent === name);
+    .find(el => el.querySelector('.lk-entry__name')?.firstElementChild?.textContent === name);
   if (!card) return undefined;
-  const nameSpan = card.firstElementChild.firstElementChild;
-  return { textContent: card.firstElementChild.textContent, getAttribute: (k) => nameSpan.getAttribute(k) };
+  const nameSpan = card.querySelector('.lk-entry__name').firstElementChild;
+  return { textContent: card.querySelector('.lk-entry__lead').textContent, getAttribute: (k) => nameSpan.getAttribute(k) };
 }
 
 describe('InstitutionsTab cards — the provenance badge', () => {
@@ -133,7 +134,7 @@ describe('InstitutionsTab cards — the provenance badge', () => {
       .filter(el => / = /.test(el.textContent) && el.children.length === 1);
     expect(legendRows).toEqual([]);
     // the pill, on the page header
-    const pillText = container.querySelector('[data-testid="institutions-header"] [data-testid="info-pill-text"]');
+    const pillText = container.querySelector('.lk-houses-head .lk-pill__tip'); // re-aimed (TABS SWITCH D 1, T-19 point 2 (c)): the kit's pill on the roll's head
     expect(pillText, 'the page\'s ? pill must render').toBeTruthy();
     // RE-KEYED (R2-CODE-B round 3, ruling (b)): "REQ" (history) left the roster, so the key no longer
     // promises it; the required row is unbadged (pinned below), and the key's other marks stand.

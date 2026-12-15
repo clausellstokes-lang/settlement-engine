@@ -148,7 +148,7 @@ test.describe('THE BOOKMARKS OF THE DOSSIER: beside the words, just that column 
     expect(faults).toEqual([]);
   });
 
-  test('THE RIGHT SIDE, chosen in "Preferences" (line (j)): mirrored, beside the column, clear of the scroll buttons and the card of next steps', async ({ page }) => {
+  test('THE RIGHT SIDE, chosen in "Preferences" (line (j)): mirrored, beside the column, clear of the scroll buttons', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await makerPage(page);
     const town = page.url();

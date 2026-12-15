@@ -28,8 +28,8 @@ window.matchMedia = window.matchMedia || ((q) => ({ media: q, matches: false, ad
 
 const { PowerRegister } = await import('../../src/components/organic/proving/PowerRegister.jsx');
 const { PeopleRoll } = await import('../../src/components/organic/proving/PeopleRoll.jsx');
-const { InstitutionsRoll } = await import('../../src/components/organic/proving/InstitutionsRoll.jsx');
-const { rowOf } = await import('../../src/components/organic/proving/servicesView.js');
+const { InstitutionsTab: InstitutionsRoll } = await import('../../src/components/new/tabs/InstitutionsTab.jsx');
+const { rowOf } = await import('../../src/components/new/tabs/servicesView.js');
 
 afterEach(cleanup);
 

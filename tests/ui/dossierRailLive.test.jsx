@@ -3,8 +3,8 @@
  *
  * dossierRailLive.test.jsx: THE RAIL AS A LIVE PART, its guard (LOOK FRAME 6, unit R1, the eighteenth chair, 2026-12-12; the
  * measure of LOOK FRAME 5's STATE, section "UNIT R", (a) to (g); the chair's rulings E-81 point 4 and E-83). The part
- * (src/components/organic/DossierRail.jsx, its sheet dossierRail.css) is the rail as the look rules it: the head line (a native
- * disclosure, "Jump to" or "Actions", and "Hide"); the section list (organic/SectionList.jsx) moved into it as it is; one hairline;
+ * (src/components/organic/DossierRail.jsx, its sheet dossierRail.css) is the rail as the look rules it: the head lines (each a
+ * native disclosure, "Jump to" over the list and "Actions" over the actions, each folding its own part; BOX FOLDS 1); the section list (organic/SectionList.jsx) moved into it as it is; one hairline;
  * the actions, one line each and no box, by the kit's verb; the pin, the rail's; the phone's docked row with "Jump to" and one
  * control "Actions"; a rail that stands for the actions where a tab has fewer than four heads. MOUNTED BY THE PAGE ALONE (LOOK FRAME 8).
  * THE ACTIONS ARE THE LIVE RUNGS: word for word, hint for hint, in the live order, each acting, the disabled and the launch states
@@ -14,8 +14,8 @@
  * alone. THE PROGRESS OF A NARRATION (E-81 point 4 (ii)): the running verb busy, its hint line the live progress words, no
  * glyph; no word added to the "Actions" control. EDIT MODE (E-81 point 4 (v)): the rail stands, its list and, under
  * "Actions", edit mode's two paid verbs alone, in edit mode's own live words and costs (DossierNarrativeButtons.jsx).
- * NOT IN THIS GUARD (the measure's second sitting, LOOK FRAME 6's RESUME PLAN): the shut form and the ribbon, the device's
- * memory (`sf:dossier:rail`), the minting, the hero's mount, the overlay's condition.
+ * THE FOLDS AND THE DEVICE'S MEMORY (BOX FOLDS 1, in place of unit R2's shut form): the describe "THE FOLDS" below. NOT IN THIS
+ * GUARD: the minting, the hero's mount, the overlay's condition.
  * This guard is RED FIRST: it was pushed alone, before the part (the lane's STATE, unit R1).
  */
 import React, { act } from 'react';
@@ -65,7 +65,7 @@ const KINDS = [
   ['a premium owner\'s draft (six rungs: every one drawn)', {}],
   ['a canon town, its first event', { phase: 'canon' }],
   ['a canon town, a later event', { phase: 'canon', events: 3 }],
-  ['a free owner (no main rung; Edit (Cartographer) disabled while purchases are closed)', { tier: 'free', canEdit: false, exportRight: false }],
+  ['a free owner (no main rung; Edit dossier disabled while purchases are closed)', { tier: 'free', canEdit: false, exportRight: false }],
   ['a free owner, purchases open', { tier: 'free', canEdit: false, exportRight: false, purchases: true }],
   ['export a purchase, purchases closed', { exportRight: false }],
   ['export a purchase, purchases open', { exportRight: false, purchases: true }],
@@ -129,7 +129,7 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
     expect(code).toMatch(/import \{ computeItems \} from '\.\.\/settlement\/NextActionRail\.jsx';/);
     expect(code).toMatch(/import SectionList from '\.\/SectionList\.jsx';/);
     // anchored: the two lines above prove code is the rail's module and imports the live rungs
-    for (const words of ['Canonize', 'Apply an event', 'Session Mode', 'Edit Dossier', 'Share to Gallery', 'Polish with AI', 'Export Dossier']) expect(code, words).not.toContain(words);
+    for (const words of ['Canonize', 'Apply an event', 'Session mode', 'Edit dossier', 'Share', 'Narrate with AI', 'Export Dossier']) expect(code, words).not.toContain(words);
   });
   test('(2) THE LIVE FUNCTION, EXPORTED (E-84 point 1: one word, its own commit; no arm holds the live file to its base, E-84 point 2): the part runs it', () => {
     expect(typeof LIVE_RAIL.computeItems, 'the live function, exported').toBe('function');
@@ -152,9 +152,9 @@ describe('THE RAIL, LIVE: what it is handed, where its rungs come from, and its 
       return words;
     };
     const live = await dialog(<NextActionRail settlement={TOWN} save={k.save} handlers={handlersOf(k)} canEdit galleryPublished={false} />,
-      (c) => c.querySelector('button[aria-label="Regenerate narrative"]'));
+      (c) => c.querySelector('button[aria-label="Narrate again"]'));
     expect(live, 'the live panel\'s confirm').toMatch(/Regenerate the narrative\?/);
-    const mine = await dialog(partOf(P, k, handlersOf(k)), (c) => [...c.querySelectorAll('.lk-dr__actions button')].find((x) => /^Regenerate narrative/.test(x.textContent)));
+    const mine = await dialog(partOf(P, k, handlersOf(k)), (c) => [...c.querySelectorAll('.lk-dr__actions button')].find((x) => /^Narrate again/.test(x.textContent)));
     expect(mine).toBe(live);
   }, 120000);
 });
@@ -237,7 +237,7 @@ describe('THE RAIL, LIVE: THE ACTIONS ARE THE LIVE RUNGS, on every kind built by
 describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', () => {
   test('THE PROGRESS (E-81 point 4 (ii)): the running verb busy, its hint line the live progress words, no glyph; the "Actions" control unchanged', async () => {
     const P = await loadPart();
-    for (const [run, verb] of [['first', /Polish/], ['regenerate', /Regenerate/]]) {
+    for (const [run, verb] of [['first', /^Narrate with AI/], ['regenerate', /^Narrate again/]]) {
       const k = kind({ run, narrated: run === 'regenerate' });
       setStore(k);
       const { container } = await mount(partOf(P, k, handlersOf(k)));
@@ -259,7 +259,9 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
       setStore(k);
       const live = (await mount(<DossierNarrativeButtons narrativeEnabled isConfigured getCost={() => 3} aiSettlement={narrated ? { narrated: true } : null}
         aiLoading={false} aiRegenerating={false} displayProgress={null} storeShowNarrative={false} setShowNarrative={() => {}} runNarrativeLayer={() => {}} suppressNarrativeCta={false} />)).container;
-      const paid = [...live.querySelectorAll('button')].map((b) => b.textContent.trim()).filter((w) => /credits\)$/.test(w));
+      // THE AI'S ACT HAS ONE NAME in the box (FRAME WORDS 1, W6): edit mode's own verbs and costs, in the box's two words.
+      const paid = [...live.querySelectorAll('button')].map((b) => b.textContent.trim()).filter((w) => /credits\)$/.test(w))
+        .map((w) => w.replace(/^Generate Narrative/, 'Narrate with AI').replace(/^Regenerate/, 'Narrate again'));
       cleanup();
       const { container } = await mount(partOf(P, k, handlersOf(k), { narrativeEnabled: true, isConfigured: true, getCost: () => 3 }));
       expect(container.querySelectorAll('nav').length, 'the list stands').toBe(1);
@@ -267,16 +269,15 @@ describe('THE RAIL, LIVE: the progress, edit mode, the head line and the row', (
       cleanup();
     }
   }, 120000);
-  test('THE HEAD LINE: a native disclosure, "Jump to" (or "Actions" where no list stands) and "Hide"; THE ROW: "Jump to" and one control "Actions"; the caret stands', async () => {
+  // RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit; old beside new in its STATE): the one head line with "Hide"
+  // is gone; each part of the box has its own head line, "Jump to" over the list and "Actions" over the actions (THE FOLDS, below).
+  test('THE HEAD LINES: "Jump to" over the list and "Actions" over the actions, each a native disclosure (or "Actions" alone where no list stands); THE ROW: "Jump to" and one control "Actions"', async () => {
     const P = await loadPart();
-    for (const [heads, label] of [[5, 'Jump to'], [3, 'Actions']]) {
+    for (const [heads, labels] of [[5, ['Jump to', 'Actions']], [3, ['Actions']]]) {
       const k = kind({ heads });
       setStore(k);
       const { container } = await mount(partOf(P, k, handlersOf(k)));
-      const head = container.querySelector('.lk-dr > details > summary');
-      expect(head, `${heads} heads: the head line is a native disclosure`).toBeTruthy();
-      expect(head.querySelector('.lk-dr__label').textContent).toBe(label);
-      expect(head.querySelector('.lk-dr__hide').textContent).toBe('Hide');
+      expect([...container.querySelectorAll('.lk-dr details[data-part] > summary')].map((s) => s.textContent), `${heads} heads: the head lines`).toEqual(labels);
       const row = container.querySelector('.lk-sl-jump');
       expect(row, `${heads} heads: the row`).toBeTruthy();
       expect(row.querySelectorAll('select').length, `${heads} heads: the select`).toBe(heads >= 4 ? 1 : 0);
@@ -311,85 +312,118 @@ describe('THE RAIL, LIVE: its sheet, and MOUNTED BY THE PAGE ALONE', () => {
 });
 
 /**
- * UNIT R2, THE RAIL SHUT (LOOK FRAME 7; the measure's second sitting, its first half; E-54 point 2, E-57 point 3 (e) and (f),
- * E-65 points 4 and 6, E-81 point 4 (iii) and (vi)). The shut form is the sample rail's: ONE RIBBON AND NO WORD where the rail
- * would begin, a press of it opens the rail, "Hide" in the head line shuts it, shut the dossier takes the rail's room; its three
- * spoken names; the ribbon two files under public/brand/ribbon/, the record's pixels with the register's credit; THE DEVICE'S MEMORY one key `sf:dossier:rail`,
- * the word `shut` or absent, absent and unreadable reading open, one guarded read at mount and one guarded write a press, THE
- * DEFAULT OPEN. A VISITOR'S PAGE shuts the same way and reads and writes no key (the chair's ruling of 06:43 UTC on the seat's measure: a visitor's
- * page of today keeps no memory of its own, so the rail opens open at every visit and shuts for that visit only). ON THE PHONE the rail is the
- * docked row: no shut form, the key neither read nor written; the part knows it by its own container (the sheet's container
- * query hides the rail), never the window. RED FIRST: pushed alone before the shut form is built.
+ * BOX FOLDS 1, THE FOLDS OF THE BOOKMARKS' BOX (the twenty-first chair's seating message of 2026-12-15, point 5, F1 to F7; the
+ * owner's words of that day: "make top and action collapsable with and upside down triangle on the right side of the bookmark").
+ * RE-AIMED from unit R2's shut form (the ribbon, "Hide", the three spoken names and the key `sf:dossier:rail`), which is removed,
+ * under the chair's signature (N-96) for that unit alone, each case old beside new in the lane's STATE. THE BOX HAS TWO PARTS AND
+ * EACH FOLDS BY ITSELF: the sections ("Jump to" and the list) and the actions ("Actions" and its lines); where one part stands it
+ * folds the same way. THE CONTROL IS THE PART'S OWN LINE, WHOLE: a native disclosure whose name is its words, with no other control
+ * inside it; ITS MARK IS THE KIT'S SECTION FOLD'S OWN (styles/organicDevices.css, `.lk-secfold__summary::after` and its open form),
+ * shared and never copied, so one rule turns both of the box's marks and the dossier's section heads alike. FOLDED, a part is its one
+ * line. THE DEVICE'S MEMORY: one key, `sf:dossier:folds`, the word naming the folded parts (`sections`, `actions` or `both`) or
+ * absent; absent, any other value and an unreadable store all read both parts open; the old key is read no more; one guarded read
+ * when the box first stands and one guarded write a press. A VISITOR'S PAGE folds the same way and reads and writes no key. ON THE
+ * PHONE the docked row, as before: no fold drawn, the key neither read nor written.
  */
-const KEY = 'sf:dossier:rail';
-/** THE RIBBON (unit G, the chair's message after R2): the owner's picture, AI-made, enters the register of such pictures. The record's
- * two layers (E-65 point 4, their sha256) stand byte for byte in the look samples' own copies; the shipped files under
- * public/brand/ribbon/ are those bytes with the register's credit written by the committed injector. */
+const KEY = 'sf:dossier:folds';
+const OLD_KEY = 'sf:dossier:rail';
+/** THE RIBBON'S FILES (unit G): the owner's picture, AI-made, in the register of such pictures. No longer drawn by the part (BOX
+ * FOLDS 1, F4); the files and their rows are the owner's and stand as they were. */
 const RIBBON = { 'public/brand/ribbon/ribbon-body.png': ['src/components/organic/samples/look/ribbon-body.png', 'bb5238c4b0c0afc517b3d5a5b95d985b0dcc4c7e8e0e6a9dc247872e959b48d7'],
   'public/brand/ribbon/ribbon-shadow.png': ['src/components/organic/samples/look/ribbon-shadow.png', '119a24dbbfb4339c3a6e3a98b7f0edde45777d7854d512a1b71ac2fb80ccd063'] };
 /** The device's store as the part meets it: every call recorded, and a read or a write that throws where asked. */
-function device({ stored = null, readThrows = false, writeThrows = false } = {}) {
+function device({ stored = null, old = null, readThrows = false, writeThrows = false } = {}) {
   const calls = [];
-  vi.spyOn(Storage.prototype, 'getItem').mockImplementation((k) => { calls.push(['get', k]); if (readThrows) throw new Error('blocked'); return k === KEY ? stored : null; });
+  vi.spyOn(Storage.prototype, 'getItem').mockImplementation((k) => { calls.push(['get', k]); if (readThrows) throw new Error('blocked'); return k === KEY ? stored : k === OLD_KEY ? old : null; });
   vi.spyOn(Storage.prototype, 'setItem').mockImplementation((k, v) => { calls.push(['set', k, v]); if (writeThrows) throw new Error('blocked'); });
   vi.spyOn(Storage.prototype, 'removeItem').mockImplementation((k) => { calls.push(['remove', k]); if (writeThrows) throw new Error('blocked'); });
   return calls;
 }
 const writes = (calls) => calls.filter(([op]) => op !== 'get');
-const headOf = (c) => c.querySelector('.lk-dr > details > summary');
-const isShut = (c) => !c.querySelector('.lk-dr > details').open;
-async function press(c) { await act(async () => { fireEvent.click(headOf(c)); }); }
+/** The box's parts: each a native disclosure holding its head line, named by `data-part`. */
+const partOf_ = (c, which) => c.querySelector(`.lk-dr details[data-part="${which}"]`);
+const folded = (c) => ['sections', 'actions'].filter((w) => partOf_(c, w) && !partOf_(c, w).open);
+async function fold(c, which) { await act(async () => { fireEvent.click(partOf_(c, which).querySelector(':scope > summary')); }); }
 
-describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'s page, the phone', () => {
+describe('THE FOLDS (BOX FOLDS 1): two parts, each folding by itself, the kit\'s mark, the device\'s memory', () => {
   afterEach(() => { vi.restoreAllMocks(); document.head.querySelectorAll('style[data-rail-test]').forEach((n) => n.remove()); });
 
-  test('THE SHUT FORM: "Hide" shuts the rail to the ribbon and its spoken name; a press of the ribbon opens it; the three spoken names', async () => {
+  test('F1, F2: THE PARTS. The sections and the actions each a native disclosure whose one child line is its words, the press target whole with no control inside; one part where one stands', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
-    for (const [o, spoken] of [[{}, 'Show sections and actions'], [{ heads: 3 }, 'Show actions'], [{ save: null }, 'Show sections']]) {
+    for (const [what, o, parts] of [['an owner\'s tab with a list', {}, [['sections', 'Jump to'], ['actions', 'Actions']]],
+      ['an owner\'s tab with no list', { heads: 3 }, [['actions', 'Actions']]], ['a visitor\'s tab', { save: null }, [['sections', 'Jump to']]]]) {
       const k = kind(o);
       setStore(k);
       device();
       const { container } = await mount(partOf(P, k, handlersOf(k)));
-      expect(isShut(container), `${spoken}: open at arrival`).toBe(false);
-      expect(container.querySelectorAll('.lk-dr__ribbon').length, `${spoken}: one ribbon, in the head line`).toBe(1);
-      expect(headOf(container).querySelector('.lk-dr__ribbon')).not.toBeNull();
-      await press(container);
-      expect(isShut(container), `${spoken}: shut by "Hide"`).toBe(true);
-      const ribbon = headOf(container).querySelector('.lk-dr__ribbon');
-      expect(ribbon.getAttribute('aria-hidden'), 'the picture is not spoken').toBe('true');
-      expect([...ribbon.querySelectorAll('img')].map((i) => [i.getAttribute('src'), i.getAttribute('alt')])).toEqual([
-        ['/brand/ribbon/ribbon-shadow.png', ''], ['/brand/ribbon/ribbon-shadow.png', ''], ['/brand/ribbon/ribbon-body.png', '']]);
-      expect(headOf(container).querySelector('.lk-dr__spoken').textContent, 'its spoken name').toBe(spoken);
-      await press(container);
-      expect(isShut(container), `${spoken}: opened by the ribbon`).toBe(false);
+      const found = [...container.querySelectorAll('.lk-dr details[data-part]')];
+      expect(found.map((d) => [d.dataset.part, d.querySelector(':scope > summary').textContent]), what).toEqual(parts);
+      for (const d of found) {
+        const head = d.querySelector(':scope > summary');
+        expect(d.open, `${what}, ${d.dataset.part}: open at arrival`).toBe(true);
+        expect([...d.children], `${what}, ${d.dataset.part}: the disclosure holds its line alone`).toEqual([head]);
+        expect(head.querySelectorAll('a, button, input, select, summary, [tabindex]').length, `${what}: no control inside the line`).toBe(0);
+        expect(head.querySelectorAll('[aria-hidden="true"]').length, `${what}: its name is its words, spoken`).toBe(0);
+        // the kit's drawn mark counts into a line's name in a browser (Chromium: "Actions ▴"): the line names itself by its words alone
+        expect(head.getAttribute('aria-label'), `${what}: its name is its words`).toBe(head.textContent);
+        // THE MARK: the kit's section fold's own rule draws it, by its two classes
+        expect([d.classList.contains('lk-secfold'), head.classList.contains('lk-secfold__summary')], `${what}: the kit's fold`).toEqual([true, true]);
+      }
+      expect(container.querySelector('.lk-dr').textContent, `${what}: no "Hide"`).not.toMatch(/\bHide\b/);
       cleanup();
       vi.restoreAllMocks();
     }
   }, 120000);
 
-  // RE-AIMED BY FIRST SCREEN 5 to the box form: shut, nothing of the box but the ribbon (no paper, no edge), the sheet keeps its one
-  // width and is centred, as it is open (THE EQUAL BANDS, the chair's message of 04:15 UTC: no rule reads the head line for the
-  // sheet's place); the ribbon's box 108 by 48, its top 10 px below the box's, its near end 24 px inside the sheet's edge (T-36 point 1).
-  test('THE SHUT FORM IN THE SHEET: nothing but the ribbon (no word drawn, the name hidden but spoken), the sheet centred at its one width (FIRST SCREEN 4), the ribbon\'s box and place as ruled, the lift, reduced motion', () => {
-    const at = rules.indexOf('@container lkdr (min-width: 60rem)');
-    const desk = rules.slice(at);
-    expect(at).toBeGreaterThan(-1);
-    expect(rules.slice(0, at)).toMatch(/\.lk-dr__ribbon \{[^}]*display: none;/); // the ribbon drawn only while shut
-    expect(rules.slice(0, at)).toMatch(/\.lk-dr__spoken \{[^}]*display: none;/);
-    expect(desk).toMatch(/\.lk-dr:has\(> details:not\(\[open\]\)\) \{ right: -23px; width: 108px; max-height: none; padding: 0; overflow: visible; background: none; border-image: none; \}/);
-    expect(desk).toMatch(/\.lk-dossier-card:where\(:has\(\.lk-dr-frame--box\)\), \.lk-sheet-place:where\(:has\(\.lk-dr-frame--box\)\) \{\s*--_lk-w: min\(100%, var\(--lk-sheet-cap, 100%\), 100vw - 2 \* var\(--lk-bm-room\)\);/);
-    expect(desk).not.toMatch(/details\[open\]\)\)[^{]*\{\s*margin-left/);
-    expect(desk).toMatch(/details:not\(\[open\]\) > summary \{[^}]*width: 108px;[^}]*height: 48px;[^}]*margin: 10px 0 0;/);
-    expect(desk).toMatch(/details:not\(\[open\]\) \.lk-dr__label, \.lk-dr > details:not\(\[open\]\) \.lk-dr__hide \{ display: none; \}/);
-    expect(desk).toMatch(/details:not\(\[open\]\) \.lk-dr__spoken \{[^}]*position: absolute; width: 1px; height: 1px;[^}]*clip: rect\(0 0 0 0\);/);
-    expect(desk).toMatch(/details:not\(\[open\]\) \.lk-dr__ribbon \{ display: block; \}/);
-    expect(desk).toMatch(/summary:hover \.lk-dr__lift, [^{]*summary:focus-visible \.lk-dr__lift \{ opacity: 0\.5; \}/);
-    expect(desk).toMatch(/@media \(prefers-reduced-motion: no-preference\) \{[^@]*transform: translateY\(-1px\);/);
-    expect(rules.match(/translateY/g), 'the only motion stands under no-preference').toHaveLength(1);
+  test('F1, F3: EACH FOLDS BY ITSELF: a press of a part\'s line folds that part alone to its line and opens it again; the other part stands', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    const st = document.createElement('style');
+    st.setAttribute('data-rail-test', '');
+    st.textContent = read(SHEET_PATH);
+    document.head.appendChild(st);
+    const k = kind();
+    setStore(k);
+    device();
+    const { container } = await mount(partOf(P, k, handlersOf(k)));
+    const list = () => getComputedStyle(container.querySelector('.lk-dr .lk-sl-list')).display;
+    const lines = () => getComputedStyle(container.querySelector('.lk-dr .lk-dr__verbs')).display;
+    expect([folded(container), list() !== 'none', lines() !== 'none'], 'both open').toEqual([[], true, true]);
+    await fold(container, 'sections');
+    expect([folded(container), list(), lines() !== 'none'], 'the sections folded').toEqual([['sections'], 'none', true]);
+    await fold(container, 'actions');
+    expect([folded(container), list(), lines()], 'both folded').toEqual([['sections', 'actions'], 'none', 'none']);
+    await fold(container, 'sections');
+    expect([folded(container), list() !== 'none', lines()], 'the actions folded').toEqual([['actions'], true, 'none']);
+    await fold(container, 'actions');
+    expect(folded(container), 'both open again').toEqual([]);
+  }, 120000);
+
+  test('F2: THE MARK IS THE KIT\'S, SHARED AND NOT COPIED: the up triangle folded, the down triangle open (the chair\'s correction of 18:41 UTC), one rule turning both; the box\'s sheet draws no glyph of its own and only places the mark at its right inner edge', () => {
+    const kit = read('src/styles/organicDevices.css').replace(/\/\*[\s\S]*?\*\//g, '');
+    expect(kit).toMatch(/\.lk-secfold__summary::after \{ content: '▴'; font-family: var\(--_sans\); font-size: var\(--lk-t5\); color: var\(--_ink-secondary\); \}/);
+    expect(kit).toMatch(/\.lk-secfold\[open\] > \.lk-secfold__summary::after \{ content: '▾'; \}/);
+    // anchored: the two lines above prove the kit's rule stands
+    expect(rules).not.toMatch(/[\s;{]content:/);
+    expect(rules).not.toMatch(/[▸▹►▶◂◃◄◀▾▴▼▲]/);
+    expect(rules).toMatch(/\.lk-dr__head > summary::after \{ margin-left: auto; \}/);
   });
 
-  test('THE RIBBON IS TWO FILES UNDER public/brand/ribbon/: THEIR DECODED PIXELS ARE THE RECORD\'S TWO LAYERS, AND THEIR BYTES ARE THE COMMITTED INJECTOR\'S OUTPUT OVER THE RECORD\'S BYTES, run again here; the part names them by address and no other picture', async () => {
+  test('F3: ONE HAIRLINE BETWEEN THE PARTS: the line under "Jump to" is drawn only while the sections stand open; the actions\' one rule above them; nothing of the sheet keyed to a fold', () => {
+    expect(rules).toMatch(/\.lk-dr > \.lk-dr__head\[open\] > summary \{ border-bottom: 1px solid var\(--_hairline\); \}/);
+    expect(rules).toMatch(/\.lk-dr__actions \{[^}]*border-top: 1px solid var\(--_hairline\);/);
+    // anchored: the two lines above prove rules holds the box's two rules
+    expect(rules.match(/border-bottom/g), 'the one line under a head: "Jump to" open').toHaveLength(1);
+    expect(rules).not.toMatch(/lk-dossier-card[^{]*\[open\]|lk-sheet-place[^{]*\[open\]|lk-sl-column[^{]*\[open\]/);
+  });
+
+  test('F4: THE SHUT FORM IS GONE: no "Hide", no ribbon, no spoken names, no old key, in the part and its sheet; the ribbon\'s two files and their rows stand, the owner\'s, drawn by nothing', async () => {
+    expect(code.length).toBeGreaterThan(0);
+    // anchored: the line above proves code is the part's stripped source
+    for (const gone of ['Hide', 'Show sections and actions', 'Show actions', 'Show sections', 'ribbon', 'Ribbon', OLD_KEY, 'shut']) expect(code, gone).not.toContain(gone);
+    for (const gone of ['lk-dr__ribbon', 'lk-dr__spoken', 'lk-dr__hide', 'lk-dr__lift', 'lk-dr__band', 'lk-dr__shade', '108px', 'translateY']) expect(rules, gone).not.toContain(gone);
+    expect([...code.matchAll(/['"`]([^'"`]*\.(?:png|jpe?g|gif|webp|svg|avif))['"`]/g)].map((m) => m[1]), 'the part names no picture').toEqual([]);
     const sharp = (await import('sharp')).default;
     const { injectFile } = await import('../../scripts/inject-ai-provenance.mjs');
     const register = JSON.parse(readFileSync(resolve(ROOT, 'scripts/ai-media-provenance.json'), 'utf-8'));
@@ -404,29 +438,27 @@ describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'
       expect(row && row.markers, `${shipped}: a register row, present`).toBe('present');
       expect(injectFile(shipped, { ...row, markers: 'absent' }, record).equals(bytes), `${shipped}: the injector's output over the record's bytes`).toBe(true);
     }
-    expect([...code.matchAll(/['"`]([^'"`]*\.(?:png|jpe?g|gif|webp|svg|avif))['"`]/g)].map((m) => m[1]).sort()).toEqual(['/brand/ribbon/ribbon-body.png', '/brand/ribbon/ribbon-shadow.png']);
-    // anchored: the line above proves code names the ribbon's two images
-    expect(code).not.toMatch(/\?inline|data:image/);
   });
 
-  test('THE DEVICE\'S MEMORY: absent reads open, `shut` reads shut, any other value open, a read that throws open; one read at mount and no write; one key', async () => {
+  test('F5: THE DEVICE\'S MEMORY: absent reads both open; `sections`, `actions` and `both` fold what they name; any other value, the old key\'s `shut` and a read that throws read both open; one read at mount and no write; one key', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
-    for (const [store, shut] of [[{}, false], [{ stored: 'shut' }, true], [{ stored: 'open' }, false], [{ stored: 'Shut' }, false], [{ stored: '' }, false], [{ readThrows: true }, false]]) {
+    for (const [store, want] of [[{}, []], [{ stored: 'sections' }, ['sections']], [{ stored: 'actions' }, ['actions']], [{ stored: 'both' }, ['sections', 'actions']],
+      [{ stored: 'Both' }, []], [{ stored: 'shut' }, []], [{ stored: '' }, []], [{ old: 'shut' }, []], [{ readThrows: true }, []]]) {
       const k = kind();
       setStore(k);
       const calls = device(store);
       const { container } = await mount(partOf(P, k, handlersOf(k)));
-      expect(isShut(container), JSON.stringify(store)).toBe(shut);
+      expect(folded(container), JSON.stringify(store)).toEqual(want);
       expect(calls.filter(([op, key]) => op === 'get' && key === KEY).length, `${JSON.stringify(store)}: one read at mount`).toBe(1);
       expect(writes(calls), `${JSON.stringify(store)}: no write at mount`).toEqual([]);
-      expect([...new Set(calls.map(([, key]) => key))], 'one key').toEqual([KEY]);
+      expect([...new Set(calls.map(([, key]) => key))], 'one key, never the old').toEqual([KEY]);
       cleanup();
       vi.restoreAllMocks();
     }
   }, 120000);
 
-  test('A PRESS WRITES ONCE: shutting writes the word `shut`, opening takes it away; a store that throws on a write changes nothing a user sees', async () => {
+  test('F5: A PRESS WRITES ONCE: the word naming every folded part, taken away when none is folded; a part not drawn keeps its remembered fold; a store that throws on a write changes nothing a user sees', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
     for (const writeThrows of [false, true]) {
@@ -434,35 +466,60 @@ describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'
       setStore(k);
       const calls = device({ writeThrows });
       const { container } = await mount(partOf(P, k, handlersOf(k)));
-      await press(container);
-      expect(isShut(container), `throws ${writeThrows}: shut`).toBe(true);
-      expect(writes(calls), `throws ${writeThrows}: one write`).toEqual([['set', KEY, 'shut']]);
-      await press(container);
-      expect(isShut(container), `throws ${writeThrows}: open`).toBe(false);
-      expect(writes(calls), `throws ${writeThrows}: one write a press`).toEqual([['set', KEY, 'shut'], ['remove', KEY]]);
+      await fold(container, 'sections');
+      await fold(container, 'actions');
+      await fold(container, 'sections');
+      await fold(container, 'actions');
+      expect(folded(container), `throws ${writeThrows}: both open again`).toEqual([]);
+      expect(writes(calls), `throws ${writeThrows}: one write a press`).toEqual([['set', KEY, 'sections'], ['set', KEY, 'both'], ['set', KEY, 'actions'], ['remove', KEY]]);
       expect(calls.filter(([op]) => op === 'get').length, 'no read but the one at mount').toBe(1);
       cleanup();
       vi.restoreAllMocks();
     }
+    const k = kind({ heads: 3 }); // no list: the sections' remembered fold is kept by a press of "Actions"
+    setStore(k);
+    const calls = device({ stored: 'sections' });
+    const { container } = await mount(partOf(P, k, handlersOf(k)));
+    expect(folded(container)).toEqual([]);
+    await fold(container, 'actions');
+    expect(writes(calls)).toEqual([['set', KEY, 'both']]);
   }, 120000);
 
-  test('A VISITOR\'S PAGE shuts the same way and reads and writes no key (the chair\'s ruling of 06:43 UTC)', async () => {
+  // ADDED BY BOX FOLDS 1, unit F2's third commit (the chair's message of 18:41 UTC): a made draft's page (Create; no save, the draft's
+  // own controls in the box) is the maker's, not a visitor's: its folds are remembered on the device by the same one key.
+  test('F5: A MADE DRAFT\'S PAGE remembers its folds by the one key: one read when the box first stands, one write a press', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
     const k = kind({ save: null });
     setStore(k);
-    const calls = device({ stored: 'shut' });
+    const draft = { settlement: TOWN, canSave: true, isMobile: false, saveId: null, onSignIn: vi.fn(), onNavigate: vi.fn() };
+    const calls = device({ stored: 'sections' });
+    const { container } = await mount(partOf(P, k, null, { draft }));
+    expect(container.querySelector('.lk-dr__actions'), 'presence control: the draft\'s actions stand in the box').not.toBeNull();
+    expect(folded(container), 'the remembered fold read').toEqual(['sections']);
+    await fold(container, 'actions');
+    expect(folded(container)).toEqual(['sections', 'actions']);
+    expect(calls.filter(([op, key]) => op === 'get' && key === KEY).length, 'one read').toBe(1);
+    expect(writes(calls), 'one write a press').toEqual([['set', KEY, 'both']]);
+  }, 120000);
+
+  test('F5: A VISITOR\'S PAGE folds the same way and reads and writes no key', async () => {
+    const P = await loadPart();
+    expect(P, 'the part is built').toBeTruthy();
+    const k = kind({ save: null });
+    setStore(k);
+    const calls = device({ stored: 'both', old: 'shut' });
     const { container } = await mount(partOf(P, k, handlersOf(k)));
-    expect(isShut(container), 'a visitor finds it open').toBe(false);
-    await press(container);
-    expect(isShut(container)).toBe(true);
+    expect(folded(container), 'a visitor finds it open').toEqual([]);
+    await fold(container, 'sections');
+    expect(folded(container)).toEqual(['sections']);
     cleanup();
-    const again = await mount(partOf(P, k, handlersOf(k))); // the page reloaded: the shut was that visit's alone
-    expect(isShut(again.container), 'shut and reloaded, a visitor finds it open').toBe(false);
+    const again = await mount(partOf(P, k, handlersOf(k))); // the page reloaded: the fold was that visit's alone
+    expect(folded(again.container), 'folded and reloaded, a visitor finds it open').toEqual([]);
     expect(calls, 'no key read or written').toEqual([]);
   }, 120000);
 
-  test('ON THE PHONE (the rail hidden by its own container): the docked row, no shut form, the key neither read nor written', async () => {
+  test('F6: ON THE PHONE (the rail hidden by its own container): the docked row as before, nothing folded, the key neither read nor written', async () => {
     const P = await loadPart();
     expect(P, 'the part is built').toBeTruthy();
     const style = document.createElement('style');
@@ -471,10 +528,11 @@ describe('THE RAIL SHUT (unit R2): the ribbon, the device\'s memory, a visitor\'
     document.head.appendChild(style);
     const k = kind();
     setStore(k);
-    const calls = device({ stored: 'shut' });
+    const calls = device({ stored: 'both', old: 'shut' });
     const { container } = await mount(partOf(P, k, handlersOf(k)));
     expect(container.querySelector('.lk-sl-jump'), 'the row').not.toBeNull();
-    expect(isShut(container), 'nothing shut').toBe(false);
+    expect(container.querySelector('.lk-sl-jump .lk-dr-row__ctl').textContent).toBe('Actions');
+    expect(folded(container), 'nothing folded').toEqual([]);
     expect(calls, 'no key read or written').toEqual([]);
   }, 120000);
 });

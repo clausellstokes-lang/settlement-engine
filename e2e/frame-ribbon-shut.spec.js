@@ -1,8 +1,9 @@
 /**
- * e2e/frame-ribbon-shut.spec.js: THE SHUT RIBBON COVERS NO LETTER (LOOK FRAME 8, the nineteenth chair, 2026-12-14; the
- * chair's ruling of 05:18 UTC). On the maker's own saved page, with the rail shut by the device's key (`sf:dossier:rail`,
- * the word `shut`), the ribbon covers no letter of the live Overview at any width the page is served at: three desk widths
- * and a phone's (where the rail is the docked row and no ribbon stands). A village and a city, each made through the wizard
+ * e2e/frame-ribbon-shut.spec.js: THE FOLDED BOX COVERS NO LETTER (LOOK FRAME 8, the nineteenth chair, 2026-12-14; the chair's
+ * ruling of 05:18 UTC; RE-AIMED BY BOX FOLDS 1 under the chair's N-96 signature for that unit: the shut ribbon and its key are gone,
+ * and the file keeps its name). On the maker's own saved page, with both parts of the box folded by the device's key
+ * (`sf:dossier:folds`, the word `both`), the folded box stands and covers no letter of the live Overview at any width the page is
+ * served at: three desk widths and a phone's (where the rail is the docked row and no box stands). A village and a city, each made through the wizard
  * and saved to the Library as a signed-in free account (the local-data seam of flow-c-save-journey.spec.js).
  */
 import { test, expect } from '@playwright/test';
@@ -16,14 +17,14 @@ const SAVES_KEY = 'dnd_settlement_saves';
 // RE-AIMED BY FIRST SCREEN 5: the box form stands from a window of 80rem (the owner's box, T-34 point 2 (e)); the narrowest desk read is 1,280
 const WIDTHS = [1280, 1440, 1920, 390];
 
-/** Every letter of the tab's page under the ribbon: each text box inside the column that meets the ribbon's box. RE-AIMED BY FIRST
- * SCREEN 5: the letters read are the rebuilt page's (`.lk-page`), as the box case reads them (e2e/dossier-bookmarks-box.spec.js):
- * the ribbon's near end stands 24 px inside the sheet by the owner's word (T-36 point 1 (b)) and clears a rebuilt tab's column (the
- * rule of thirty-six, T-40 point 4 (c)); this lane's tree holds only old tabs, so there the read does not speak. */
-function lettersUnderRibbon() {
-  const rib = document.querySelector('.lk-dr__ribbon');
-  if (!rib || getComputedStyle(rib).display === 'none') return { ribbon: false, hits: [] };
-  const R = rib.getBoundingClientRect();
+/** Every letter of the tab's page under the folded box: each text box inside the column that meets the box. The letters read are
+ * the rebuilt page's (`.lk-page`), as the box case reads them (e2e/dossier-bookmarks-box.spec.js). */
+function lettersUnderBox() {
+  const box = document.querySelector('aside.lk-dr');
+  if (!box || getComputedStyle(box).display === 'none') return { standing: false, folded: false, hits: [] };
+  const parts = [...box.querySelectorAll('details[data-part]')];
+  const folded = parts.length > 0 && parts.every((d) => !d.open);
+  const R = box.getBoundingClientRect();
   const hits = [];
   const walk = document.createTreeWalker(document.querySelector('.lk-sl-column .lk-page') || document.createElement('div'), NodeFilter.SHOW_TEXT);
   for (let n = walk.nextNode(); n; n = walk.nextNode()) {
@@ -36,10 +37,10 @@ function lettersUnderRibbon() {
       if (x > 0 && y > 0) hits.push(`${n.textContent.trim().slice(0, 24)} (${Math.round(x)} by ${Math.round(y)} px)`);
     }
   }
-  return { ribbon: true, hits };
+  return { standing: true, folded, hits };
 }
 
-test.describe('THE SHUT RIBBON COVERS NO LETTER of the live Overview', () => {
+test.describe('THE FOLDED BOX COVERS NO LETTER of the live Overview', () => {
   test.beforeEach(async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'mobile-safari', 'the widths are set by the case itself');
     test.setTimeout(120_000);
@@ -49,7 +50,7 @@ test.describe('THE SHUT RIBBON COVERS NO LETTER of the live Overview', () => {
   });
 
   for (const size of ['Village', 'City']) {
-    test(`a ${size.toLowerCase()}: at every width, shut, no letter under the ribbon`, async ({ page }) => {
+    test(`a ${size.toLowerCase()}: at every width, folded, no letter under the box`, async ({ page }) => {
       await page.goto('/create');
       const hero = page.locator('section[aria-label="Make a settlement"]').first(); // RE-AIMED BY FIRST SCREEN 5: the hero's own name today
       await expect(hero).toBeVisible({ timeout: 10_000 });
@@ -64,7 +65,7 @@ test.describe('THE SHUT RIBBON COVERS NO LETTER of the live Overview', () => {
       await expect(page.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
       const id = await page.evaluate((key) => String(JSON.parse(localStorage.getItem(key) || '[]')[0]?.id ?? ''), SAVES_KEY);
       expect(id).toBeTruthy();
-      await page.evaluate(() => localStorage.setItem('sf:dossier:rail', 'shut'));
+      await page.evaluate(() => localStorage.setItem('sf:dossier:folds', 'both'));
       const faults = [];
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 900 });
@@ -72,8 +73,9 @@ test.describe('THE SHUT RIBBON COVERS NO LETTER of the live Overview', () => {
         await expect(page.locator('[role="tabpanel"]')).toBeVisible({ timeout: 30_000 });
         await expect(page.locator('.lk-dr-frame')).toHaveCount(1);
         await page.waitForTimeout(500);
-        const { ribbon, hits } = await page.evaluate(lettersUnderRibbon);
-        if (width >= 1280 && !ribbon) faults.push(`${width}: no ribbon stands on the desk with the rail shut`);
+        const { standing, folded, hits } = await page.evaluate(lettersUnderBox);
+        if (width >= 1280 && !(standing && folded)) faults.push(`${width}: no folded box stands on the desk with both parts remembered folded`);
+        if (width < 1280 && standing) faults.push(`${width}: a box stands on the phone`);
         if (hits.length) faults.push(`${width}: ${hits.join('; ')}`);
       }
       expect(faults).toEqual([]);

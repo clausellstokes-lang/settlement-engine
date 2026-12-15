@@ -151,6 +151,8 @@ export function computeItems({
   // that branch on it can. The current ladder reads phase/event/narrated facts;
   // settlement is kept available for future phase-aware rungs.
   void settlement;
+  // The share control's one word names the panel whole in every state (FRAME WORDS 1, W11); its listed state is the form's.
+  void galleryPublished;
   const items = [];
   // The Realm (map chains) is gated to the Cartographer subscription tier
   // (authSlice TIER_GATE: mapChains is premium-only). We surface the required
@@ -212,8 +214,8 @@ export function computeItems({
   if (handlers.onSessionMode) {
     items.push({
       id: 'session', Icon: Drama,
-      label: 'Session Mode',
-      hint:  'A distraction-free run-of-play view for the table.',
+      label: 'Session mode',
+      hint:  'Shows this dossier for play at the table.',
       onClick: handlers.onSessionMode,
     });
   }
@@ -223,13 +225,11 @@ export function computeItems({
   if (handlers.onEdit) {
     const editItem = {
       id: 'edit', Icon: canEdit ? Edit3 : Lock,
-      label: canEdit
-        ? (phase === 'canon' ? 'Edit (correction)' : 'Edit Dossier')
-        : 'Edit (Cartographer)',
+      label: 'Edit dossier',
       hint:  canEdit
         ? (phase === 'canon'
-            ? 'Authorial correction outside the timeline.'
-            : 'Edit dossier prose. Edited NPCs are kept when NPCs are regenerated.')
+            ? 'A correction outside the timeline.'
+            : 'Edited NPCs are kept when NPCs are regenerated.')
         : 'Cartographer',
       onClick: handlers.onEdit,
     };
@@ -276,8 +276,8 @@ export function computeItems({
   if (handlers.onShare) {
     items.push({
       id: 'share', Icon: Share2,
-      label: galleryPublished ? 'Edit Gallery Listing' : 'Share to Gallery',
-      hint:  'Publish this dossier to the public gallery, or manage its listing.',
+      label: 'Share',
+      hint:  'List it in the Gallery, or make a link for your players.',
       onClick: handlers.onShare,
     });
   }
