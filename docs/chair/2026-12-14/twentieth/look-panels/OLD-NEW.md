@@ -48,3 +48,24 @@ under it; at a phone's width the state word stands at the right on the same line
 | Draft and Canon were filled chips of their own colours (Canon light on dark green); Clock-bound a gold chip; Edited an edged slate mark | Plain words in the page's inks |
 
 No word changed, added or cut.
+
+## Part 3: the export's sheet (`settlement/ExportSheet.jsx`)
+
+Where a person meets it: "Export Dossier" on a saved page, and a made draft's export, once exports are open. IN THIS
+RELEASE THE EXPORT STANDS BEHIND THE LAUNCH'S GATE: pressing it opens "Available at launch" (the launch skin, kept by the
+owner's ruling, not this lane's), so the sheet is not reached on the page and no picture of it is taken; its form is held
+by its guard (`tests/components/lookPanelsExportSheet.test.jsx`).
+
+What changes: the sheet is one sheet of the page's paper over the dimmed page with no shadow, its edges and rules in the
+page's hairline. The title and each kind of export lose their icons. The kinds are no longer white boxes: each is an
+entry ruled off from the next, the picked one still marked by its tick. The close is the word "Close" in place of an X.
+
+| What the old one did | The new one |
+|---|---|
+| A shadow under the sheet; tan edges and rules | No shadow; the page's hairline |
+| An icon beside the title and one beside each kind (a pencil, a bookmark, a clock, two swords, a page) | None |
+| Each kind a white box with an edge, the picked one washed and edged darker | Ruled entries; the pick is its tick and its pressed state, as before |
+| An X closed the sheet | The verb "Close" closes it |
+
+WORDS, old beside new (the owner's to strike): ADDED one visible word, "Close", where the X glyph stood; it was already
+the control's spoken name. Nothing cut or changed.

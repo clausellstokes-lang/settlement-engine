@@ -56,6 +56,15 @@ Toast (`primitives/Toast.jsx`) has no importer: not built. `SettlementDossierHer
   Named: every test naming `SettlementDetail`, `PhaseBadge`, `Back to list` or `StateBadge` (41 files, list by
   `grep -rlE`), 375 cases, green but the raw colour budget (re-pinned, below); 28 skipped are those files' own. No
   reader's page mounts either file.
+- Part 3, the export's sheet: `ExportSheet.jsx` is one sheet of the paper over the dimmed page, no shadow, its edges and
+  rules the root's hairline; no icon (the `lucide-react` import and `IconButton` gone); each kind of export an entry
+  ruled off from the next (no fill, no box), the pick its tick and `aria-pressed` as before; the close the verb "Close".
+  Guard: `tests/components/lookPanelsExportSheet.test.jsx` (4 cases), red 3 of 4 at part 2's tip (the function case
+  green), green after (one assertion of my own guard read `background: none` as no fill, since a button needs it, before
+  the commit); one plant (the old card's fill put back) reddened 1 and is out, the file's sha256 equal
+  (`36e914b8377e35e00fbf9ff6b9039011e48d6bf5b1d80b17563b808839805b1c`). Named: the 17 files naming `ExportSheet`,
+  green but two registers (re-pinned, below). No reader's page mounts it. The export stands behind the launch's gate in
+  this release, so no picture is taken of it on the page.
 
 ## FOR THE OWNER
 
@@ -70,13 +79,16 @@ Each part's words and pictures: `OLD-NEW.md`. No visible word changed, added or 
 | `src/components/SettlementDetail.jsx` | part 2: the head strip's rules, three icons out of the strip (`lucide-react` import shortened) |
 | `src/components/settlement/PhaseBadge.jsx` | part 2: the phase's chip and Clock-bound as words; two theme imports out |
 | `tests/components/lookPanelsPageHead.test.jsx` | new: part 2's guard |
-| `tests/lint/rawColorLiteral.test.js` | line 127: BUDGET 1121 to 1107 to 1101 (every lane of the look edits this line; the joiner measures the joined tree) |
+| `src/components/settlement/ExportSheet.jsx` | part 3: the sheet's rules, the icons and the icon button out, the close a verb |
+| `tests/components/lookPanelsExportSheet.test.jsx` | new: part 3's guard |
+| `tests/lint/lucideTotality.test.js` | FROZEN_DIRECT_IMPORTERS: the row of `ExportSheet.jsx` deleted (the guard's own honesty arm asks it) |
+| `tests/lint/rawColorLiteral.test.js` | line 127: BUDGET 1121 to 1107 to 1101 to 1099 (every lane of the look edits this line; the joiner measures the joined tree) |
 
 Other lanes' files met: none changed. `tests/lint/proseNumerics.test.js` is red at the base (3 cases), the join's.
 
 ## FOR THE READER
 
-What each part reads on a reader's page: parts 1 and 2 are mounted on no reader's page. It reads only its props (`kind`,
+What each part reads on a reader's page: parts 1 to 3 are mounted on no reader's page. It reads only its props (`kind`,
 `size`, `tooltip`, `suffix`) and the copy table, as before.
 
 ## SIGNED BY THE SEAT (N-96)
@@ -85,6 +97,9 @@ What each part reads on a reader's page: parts 1 and 2 are mounted on no reader'
 |---|---|---|---|
 | `tests/lint/rawColorLiteral.test.js` BUDGET | 1121 | 1107 | part 1 took out the 14 hex literals of StateBadge's kinds (12 in four kinds' grounds, edges and inks; 2 inks of the two translucent kinds) |
 | `tests/lint/rawColorLiteral.test.js` BUDGET | 1107 | 1101 | part 2 took out the 6 hex literals of PhaseBadge's two phases |
+| `tests/lint/rawColorLiteral.test.js` BUDGET | 1101 | 1099 | part 3 took out the 2 hex literals of the export's cards (their white ground and tan edge) |
+| `tests/lint/lucideTotality.test.js` FROZEN_DIRECT_IMPORTERS | 'src/components/settlement/ExportSheet.jsx' | (row deleted) | part 3 took out the file's every icon; the arm "every frozen offender still offends" asks the row out |
+| part 3's close | an X glyph, spoken "Close" | the visible verb "Close" | a choice between honest readings (no icon; the verb form the kit draws); a visible word added, for the owner's veto |
 | part 1's inks by kind | | | a choice between honest readings: each kind takes the nearest of the page's inks (draft and pre-play the entry's brown, canon the deepest ink, a pending event the rubric, narrated the strong ink, raw the secondary ink); the label stays in sentence case, as the label ladder of 2026-09-18 set it |
 
 ## FOR THE ONE SIGNING
@@ -94,7 +109,7 @@ colours each became one root ink); no sheet was added.
 
 ## NOT BUILT, BY NAME
 
-Parts 3 to 9 of the table, in that order. Toast (no importer).
+Parts 4 to 9 of the table, in that order. Toast (no importer).
 
 ## RESUME PLAN
 
