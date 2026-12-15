@@ -305,14 +305,15 @@ beforeAll(async () => {
 }, 600000);
 
 describe('the dossier\'s devices (boxes, left stripes, pills, bars, sizes of writing) only ever fall, per town, page state and routed tab', () => {
-  test('every routed tab produced a cell, and the city\'s owner page counts boxes on Economics (the counter is not blind)', () => {
+  test('every routed tab produced a cell, and the city\'s owner page counts boxes on Relationships (the counter is not blind)', () => {
     // Every town and page state is read before one assertion, so a failure names them all (not the first alone).
     const missing = TOWNS.flatMap((t) => Object.entries(now[t.seed]).flatMap(([state, cells]) => [
       ...Object.entries(cells).filter(([, cell]) => !Array.isArray(cell)).map(([tab]) => `${t.seed} / ${state} / ${tab}: no mount for a routed tab`),
       ...(Object.keys(cells).length > 10 ? [] : [`${t.seed} / ${state}: only ${Object.keys(cells).length} tabs`]),
     ]));
     expect(missing).toEqual([]);
-    expect(now['look-city'].owner.economics[0]).toBeGreaterThan(0);
+    // THE SWITCH (2026-12-14, T-19): the switched Economics ledger draws no box, so the anchor reads a routed tab not rebuilt.
+    expect(now['look-city'].owner.relationships[0]).toBeGreaterThan(0);
   });
   test('no cell rose above its record, and every fall is banked in the record', () => {
     expect(existsSync(PINNED), 'missing: DOSSIER_CEILINGS_RECORD=1 npx vitest run tests/design/dossierDeviceCeilings.test.jsx').toBe(true);

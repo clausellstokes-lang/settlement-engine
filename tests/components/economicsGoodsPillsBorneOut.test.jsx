@@ -38,8 +38,8 @@ const birthApp = (seed) => {
 /** The pills under a heading of the Trade Profile, as printed. @param {any} town @param {string} heading */
 const pillsUnder = (town, heading) => {
   const { container, unmount } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
-  const head = [...container.querySelectorAll('div')].find((d) => d.textContent === heading);
-  const pills = head ? [...(head.nextElementSibling?.children || [])].filter((e) => e.tagName === 'SPAN').map((e) => e.textContent || '') : [];
+  /* THE SWITCH (T-19): the kit's Roll, its label then its items */ const head = [...container.querySelectorAll('.lk-roll__label')].find((d) => d.textContent === heading);
+  const pills = [...(head?.closest('.lk-roll')?.querySelectorAll('.lk-roll__item') || [])].map((e) => e.textContent || '');
   unmount();
   return pills;
 };
@@ -62,7 +62,7 @@ describe('the goods pills print only where the record bears them out (item 2)', 
     const exports = pillsUnder(town, 'Exports');
     expect(exports).toContain('Glassware');
     expect(exports).not.toContain('Books and manuscripts'); // anchored: the line above finds Glassware among the same pills
-    expect(exports).toContain('Rare spices and exotic dyes (transit)');
+    expect(exports).toContain('Rare spices and exotic dyes (transit)†'); // THE SWITCH (T-19): the ledger adds the transit mark, keyed "† re-exported transit goods"
   }, 60000);
 
   test('no guild goods without a guild, no barrels by a thatcher, no cloth by a shepherd (rww-village-famine-1)', () => {
@@ -77,7 +77,7 @@ describe('the goods pills print only where the record bears them out (item 2)', 
     const local = pillsUnder(town, 'Produced locally');
     // the list prints (re-keyed by W2-C-LEAVES-12: its anchor was "Preserved foods", which a Shepherd and Common grazing land
     // made by the default read; ruling (3), a good no house of its maker row makes is not printed, takes it off)
-    expectAbsentWithAnchor(local, 'Preserved foods', 'wool', 'preserved foods by a shepherd alone (ruling 3)');
+    expectAbsentWithAnchor(local, 'Preserved foods', 'Wool', 'preserved foods by a shepherd alone (ruling 3)');
     for (const good of ['Guild-manufactured goods', 'Barrels and containers', 'Fine wool cloth']) expect(local, good).not.toContain(good); // anchored: the line above
   }, 60000);
 

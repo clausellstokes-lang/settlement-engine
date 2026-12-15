@@ -48,8 +48,8 @@ const birthDials = (seed) => {
 /** The Imports pills and the needs line, as printed. @param {any} town */
 const tradeColumn = (town) => {
   const { container, unmount } = render(<EconomicsTab settlement={town} narrativeNote={null} />);
-  const header = [...container.querySelectorAll('div')].find((d) => d.textContent === 'Imports');
-  const pills = header ? [...(header.nextElementSibling?.querySelectorAll('span') || [])].map((x) => (x.textContent || '').trim()).filter(Boolean) : [];
+  /* THE SWITCH (T-19): the kit's Roll, its label then its items */ const header = [...container.querySelectorAll('.lk-roll__label')].find((d) => d.textContent === 'Imports');
+  const pills = [...(header?.closest('.lk-roll')?.querySelectorAll('.lk-roll__item') || [])].map((x) => (x.textContent || '').trim()).filter(Boolean);
   const needs = container.querySelector('[data-testid="economics-needs-not-met"]')?.textContent || '';
   unmount();
   return { found: Boolean(header), pills, needs };

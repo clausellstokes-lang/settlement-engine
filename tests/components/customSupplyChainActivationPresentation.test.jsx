@@ -82,10 +82,12 @@ function settlement() {
 describe('custom supply-chain runtime state presentation', () => {
   it('shows active, blocked, and ineligible states with player-safe reasons on screen', () => {
     render(<EconomicsTab settlement={settlement()} />);
-    const toggle = screen.getByRole('button', {
-      name: /Custom Supply Chains \(1 active · 2 unavailable\)/,
-    });
-    fireEvent.click(toggle);
+    // THE SWITCH (T-19): the section folds as the kit's SectionFold, a disclosure whose summary holds the head (sentence case)
+    const toggle = screen.getByRole('heading', {
+      name: /Custom supply chains \(1 active · 2 unavailable\)/,
+    }).closest('summary');
+    expect(toggle).toBeTruthy();
+    fireEvent.click(/** @type {HTMLElement} */ (toggle));
 
     expect(screen.getByText('Active')).toBeTruthy();
     expect(screen.getByText('Blocked')).toBeTruthy();

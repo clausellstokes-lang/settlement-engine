@@ -97,10 +97,10 @@ describe('the clergy\'s provision reads the defence\'s tradition (item 5)', () =
     const town = birthApp('rww-village-famine-1');
     expect(town.economicState.foodSecurity.magicOffset, 'anchored: the record counts a provision').toBeGreaterThan(0);
     expect(defenceHoldsDivine(town), 'anchored: and its clergy have powers').toBe(true);
-    expect(tabText(town)).toContain('by divine provision');
+    expect(tabText(town)).toMatch(/by divine provision/i); // THE SWITCH (T-19): the account's row prints it with its first letter in capitals
     const denied = { ...town, defenseProfile: { ...town.defenseProfile, traditions: { ...town.defenseProfile.traditions, hasDivine: false } } };
     const t = tabText(denied);
     expect(t).not.toMatch(/divine provision/i); // anchored: the next line finds the row's own figure in this text
-    expect(t, 'the figure stands').toContain(`+ ${town.economicState.foodSecurity.magicOffset.toLocaleString('en-US')} by magical provision`);
+    expect(t, 'the figure stands').toContain(`By magical provision${town.economicState.foodSecurity.magicOffset.toLocaleString('en-US')}`); // THE SWITCH (T-19): the account's row, its name then its figure
   }, 60000);
 });

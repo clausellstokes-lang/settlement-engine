@@ -170,7 +170,7 @@ function LedgerTrade({ v, s, eco, posture }) {
               {necessity && <span className="lk-ledger-necessity">Settlement necessity</span>}
             </p>
           )}
-          {v.unmetNeeds.length > 0 && <p className="lk-ledger-line">Needed, and not brought in: {neededNamesOf(v.unmetNeeds).join(', ')}.</p>}
+          {v.unmetNeeds.length > 0 && <p data-testid="economics-needs-not-met" className="lk-ledger-line">Needed, and not brought in: {neededNamesOf(v.unmetNeeds).join(', ')}.</p>}
         </div>
       </div>
       {posture}
@@ -223,7 +223,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
         ];
         const notes = [
           facts.upstreamNote && <p key="u" className="lk-i">{facts.upstreamNote}</p>,
-          f.crisisMarks.chain.get(chain) && <p key="c" className="lk-i">{f.crisisMarks.chain.get(chain)}</p>,
+          f.crisisMarks.chain.get(chain) && <p key="c" data-testid="flow-crisis-mark" className="lk-i">{f.crisisMarks.chain.get(chain)}</p>,
           needLine && <p key="n">{needLine}</p>,
           chain.entrepot && chain.entrepotNote && !chain.dependency && <p key="e" className="lk-i">{chain.entrepotNote}</p>,
           chain.magicNote && <p key="m"><em>{chain.magicNote}</em></p>,
@@ -231,7 +231,7 @@ function LedgerFlows({ eco, town, offerAudience }) {
         ].filter(Boolean);
         return (
           <Entry key={k} className="lk-ledger-flow" lines={lines}
-            name={<>{chain.resourceIcon && <span>{chain.resourceIcon} </span>}{shown.label}{chain.needIcon && <span> {chain.needIcon}</span>}</>}
+            name={<>{chain.resourceIcon && <span>{chain.resourceIcon} </span>}{shown.label}{chain.needIcon && <span data-testid="flow-need-icon"> {chain.needIcon}</span>}</>}
             word={chain.status !== '' ? supplyLineWord(chain, town, { [chain.status]: FLOW_STATUS_WORDS[chain.status] || FLOW_STATUS_WORDS.operational }).word : null}>
             {notes.length > 0 ? notes : null}
           </Entry>
@@ -311,7 +311,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
 
       <LedgerHead eco={{ ...eco, economicComplexity: complexityLabelShown(eco) }} settlement={s} tradeLabel={v.tradeLabel}
         headerRung={deskProse.prosperityHeader} economyRung={deskProse.prosperityRung} />
-      {ordinary && <p className="lk-ledger-line lk-i">{ordinary}</p>}
+      {ordinary && <p data-testid="economics-ordinary-times" className="lk-ledger-line lk-i">{ordinary}</p>}
 
       {eco.incomeSources?.length > 0 && (
         <SectionFold head={offerAudience === 'player' ? PRINTED_FIGURE_WORDS.incomeTitle : LEDGER_HEADS['economics-income']} id="economics-income">
@@ -339,11 +339,11 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
           <Account unit={FOOD_UNIT} rows={v.food.rows.map((r) => ({ name: r.need ? <span className="lk-ledger-need">{r.name}</span> : r.name, figure: r.figure }))} />
           <p className="lk-ledger-line">{v.food.sentence}</p>
           {drawnFoodGlance?.sentence && <p className="lk-ledger-line lk-i">{drawnFoodGlance.sentence}</p>}
-          {v.storesLine && <p id="dossier-stores-economy-food-stores" className="lk-ledger-line">{v.storesLine}</p>}
-          {v.foodwaysLine && <p className="lk-ledger-line">{v.foodwaysLine}</p>}
+          {v.storesLine && <p id="dossier-stores-economy-food-stores" data-testid="economics-food-stores" className="lk-ledger-line">{v.storesLine}</p>}
+          {v.foodwaysLine && <p data-testid="economics-foodways" className="lk-ledger-line">{v.foodwaysLine}</p>}
         </SectionFold>
       )}
-      {drawnFoodLine?.sentence && <p className="lk-ledger-desk">{drawnFoodLine.sentence}</p>}
+      {drawnFoodLine?.sentence && <p data-testid="economics-food-security-line" className="lk-ledger-desk">{drawnFoodLine.sentence}</p>}
       <LedgerLines mount={FOOD_SECURITY_MOUNT} settlementName={name} tier={tier} rungs={[deskProse.famineSource, deskProse.foodMeans, deskProse.foodSources]} />
 
       {eco.activeChains?.length > 0 && <LedgerFlows eco={eco} town={s} offerAudience={offerAudience} />}
@@ -360,7 +360,7 @@ export function EconomicsTab({ economicState, settlement, narrativeNote, saveId 
               <Roll label="Criminal supply chains" items={orderByName(sh.crimChains.map((c) => `${tokenCase(humanizeToken(c.chainId))} · ${displayLabel('supplyChainStatus', c.status)}`), String)} />
             )}
           </SectionFold>
-          <p className="lk-ledger-desk">{drawnAtMount(SHADOW_ECONOMY_MOUNT, deskProse.shadowEconomy)?.sentence || sh.scaleNote}</p>
+          <p data-testid="economics-shadow-economy-line" className="lk-ledger-desk">{drawnAtMount(SHADOW_ECONOMY_MOUNT, deskProse.shadowEconomy)?.sentence || sh.scaleNote}</p>
           <LedgerLines mount={SHADOW_ECONOMY_MOUNT} settlementName={name} tier={tier} rungs={[deskProse.arcaneMarket, deskProse.theocraticEconomy, deskProse.hiddenHouse]} />
         </>
       )}
