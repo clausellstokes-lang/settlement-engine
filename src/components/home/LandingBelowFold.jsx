@@ -24,9 +24,9 @@ import { purchasesOpen } from '../../lib/launchGate.js';
 import WelcomeJourneyBackdrop from './WelcomeJourneyBackdrop.jsx';
 import { fontFamily, radius } from '../../design/tokens.js';
 import {
-  INK, SECOND, BODY, MUTED, GOLD, GOLD_TXT, GOLD_BG,
+  INK, SECOND, BODY, MUTED, GOLD, GOLD_TXT,
   PARCH, PARCH_100, BORDER,
-  FS, SP, R, ELEV, sans, serif_,
+  FS, SP, sans, serif_,
 } from '../theme.js';
 import { tl } from '../../copy/landing.js';
 // THE DOORS (lib/underDevelopment.js, the owner's order of 2026-12-06): the third stop sells
@@ -82,7 +82,7 @@ const PANEL_BG = 'rgba(255,251,245,0.9)';
 // ── Shared style fragments ───────────────────────────────────────────────────
 const h2Style = (isMobile) => ({ margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: isMobile ? FS['26'] : FS['34'], fontWeight: 600, lineHeight: 1.15, color: INK });
 const proseStyle = { margin: `0 0 ${SP.md}px`, fontFamily: serif_, fontSize: FS.xl, lineHeight: 1.65, color: BODY };
-const panelStyle = { background: PANEL_BG, border: `1px solid ${BORDER}`, borderRadius: R.lg, boxShadow: ELEV[1], padding: '28px 30px' };
+const panelStyle = { background: PANEL_BG, border: `1px solid ${BORDER}`, padding: '28px 30px' };
 const capsLink = {
   fontFamily: sans, fontSize: FS.sm, fontWeight: 800, letterSpacing: '0.04em',
   textTransform: 'uppercase', color: GOLD_TXT,
@@ -109,25 +109,24 @@ function Waypoint({ pill, goldPill, dark = false, markDoors = null }) {
           : 'linear-gradient(rgba(74,59,34,0), rgba(74,59,34,0.5))',
       }} />
       <div style={{
+        // The stop is a point on the road, kept round; it draws no shadow (LOOK SITE 1, unit 4).
         width: 11, height: 11, borderRadius: radius.button, background: GOLD,
         border: dark ? '2px solid rgba(251,245,230,0.9)' : '2px solid rgba(255,251,245,1)',
-        boxShadow: ELEV[1], margin: `${SP.sm}px 0`,
+        margin: `${SP.sm}px 0`,
       }} />
+      {/* The stop's label and its gold mark are words in spaced capitals, never pills (LOOK SITE 1, unit 4). */}
       <div style={{ display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap', justifyContent: 'center' }}>
         <span style={{
           fontFamily: MONO, fontSize: FS.xs, letterSpacing: '0.12em', textTransform: 'uppercase',
           color: dark ? 'rgba(244,234,208,0.85)' : SECOND,
-          background: dark ? 'transparent' : 'rgba(255,251,245,0.9)',
-          border: dark ? '1px solid rgba(244,234,208,0.35)' : `1px solid ${BORDER}`,
-          borderRadius: radius.button, padding: '4px 14px', whiteSpace: 'nowrap', lineHeight: 1.4,
+          whiteSpace: 'nowrap', lineHeight: 1.4,
         }}>
           {pill}
         </span>
         {goldPill && (
           <span style={{
             fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.08em',
-            textTransform: 'uppercase', color: GOLD_TXT, background: GOLD_BG,
-            border: `1px solid ${GOLD}`, borderRadius: radius.button, padding: '4px 12px',
+            textTransform: 'uppercase', color: GOLD_TXT,
             whiteSpace: 'nowrap', lineHeight: 1.4,
           }}>
             {goldPill}
@@ -337,7 +336,7 @@ function GalleryCards({ onNavigate }) {
       gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 18,
     }}>
       {real.map((tile) => (
-        <div key={tile.slug} style={{ ...cardStyle, boxShadow: ELEV[1], overflow: 'hidden' }}>
+        <div key={tile.slug} style={{ ...cardStyle, overflow: 'hidden' }}>
           <div style={{
             position: 'relative', height: 150,
             backgroundImage: `url('${settlementCardImage(tile.imageUrl, tile.tier) || tierStockImage('village')}')`,
@@ -346,7 +345,7 @@ function GalleryCards({ onNavigate }) {
             <span style={{
               position: 'absolute', top: 10, right: 10, fontFamily: sans, fontSize: FS.xs, fontWeight: 800,
               letterSpacing: '0.05em', textTransform: 'uppercase', color: PARCH_100,
-              background: 'rgba(27,20,8,0.6)', borderRadius: R.sm, padding: '2px 8px',
+              background: 'rgba(27,20,8,0.6)', padding: '2px 8px',
             }}>{tile.tier}</span>
             <span style={{
               position: 'absolute', left: 0, right: 0, bottom: 0, padding: '26px 14px 10px',
@@ -464,7 +463,7 @@ function TierStrip() {
           border: tier.aiWall ? '1px solid rgba(123,79,207,0.5)'
             : tier.accent ? '1px solid rgba(224,192,128,0.55)'
             : '1px solid rgba(244,234,208,0.25)',
-          borderRadius: R.lg, padding: '18px 20px',
+          padding: '18px 20px',
         }}>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 6, flexWrap: 'wrap' }}>
             <span style={{ fontFamily: serif_, fontSize: FS.xxl, fontWeight: 600, color: PARCH }}>{tier.name}</span>

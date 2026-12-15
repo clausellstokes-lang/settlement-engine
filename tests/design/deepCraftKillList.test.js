@@ -294,7 +294,9 @@ const CEILINGS = Object.freeze({
   // LOWERED BY SITE-PAGE GUIDE (the seventeenth chair's rebuild, wave 4; 2026-12-08): borderRadius 82->77. The
   // Guide composed in the site grammar: HowToUse.jsx's two rounded marks (the numbered gold circle, the aside's dot)
   // and LivingWorldTab.jsx's three (the two premium pills, the system card's pill) struck; nothing rounded added.
-  borderRadius: 75,     // the rounded-card tell — plates are rule-framed, not rounded
+  borderRadius: 58,     // the rounded-card tell — plates are rule-framed, not rounded
+                        // (75->58, LOOK SITE 1 unit 4, 2026-12-15: Home's demonstrations, seventeen corners struck in
+                        // LandingArtifacts.jsx and LandingBelowFold.jsx; win locked)
                         // (77->75, LOOK SITE 1 unit 3, 2026-12-15: Segmented's two pill radii and the gallery
                         // filter count's pill struck; the gallery chip face's one line reading Create's square
                         // corner came in; win locked)
@@ -302,17 +304,21 @@ const CEILINGS = Object.freeze({
                         // flat-enforcing zero lines left the count; 86->85 at the
                         // walk-completions fold: order-14 collapsed two gallery
                         // section badges into one, striking one radius; win locked)
-  boxShadow: 59,        // print has no z-axis — depth is ink, never elevation
+  boxShadow: 49,        // print has no z-axis — depth is ink, never elevation
+                        // (59->49, LOOK SITE 1 unit 4, 2026-12-15: eleven shadows struck on Home's demonstrations; the
+                        // base stood at 60, one over its ceiling, from another lane; win locked)
                         // (72->69 at LANE PW's burn-down: five z-axis lifts struck,
                         // four of them carrying an rgba that fell with them)
-  rgbaLiterals: 154,    // off-palette translucent washes; ink tones come from the ramp
+  rgbaLiterals: 152,    // off-palette translucent washes; ink tones come from the ramp
+                        // (154->152, LOOK SITE 1 unit 4, 2026-12-15: a stop's label on Home left its wash and border; win locked)
                         // (156->154, LOOK SITE 1 unit 2, 2026-12-15: the Library sample card's "Sample" pill
                         // left its gold wash and gold border for the kit's capitals label; win locked)
                         // (157->156, SITE-PAGE CREATE H (b), 2026-12-09: Fine-tune's random-pool resource chip
                         // left its gold wash for the sheet's chip face; win locked)
                         // (158->157, WORDS-BUILD A, 2026-12-08: the landing closer's span line
                         // was cut by RULED-1 L9 and its paragraph's rgba ink went with it; win locked)
-  tintedCallouts: 158,  // the tinted callout box: replaced by rubric-headed clerk's notes
+  tintedCallouts: 156,  // the tinted callout box: replaced by rubric-headed clerk's notes
+                        // (158->156, LOOK SITE 1 unit 4, 2026-12-15: Home's gold stop mark left GOLD_BG, its import with it; win locked)
                         // (160->158, SITE-PAGE CREATE V (f), 2026-12-12: the close-out "Your settings" left its
                         // GOLD_BG fact chips for the sheet's plain row, its import with them; win locked)
 });

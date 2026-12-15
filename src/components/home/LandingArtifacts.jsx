@@ -43,7 +43,7 @@ import {
   INK, SECOND, BODY, MUTED, GOLD, GOLD_DEEP, GOLD_TXT,
   PARCH, PARCH_100, BORDER, CARD, CARD_ALT,
   SLATE, SLATE_BG, SLATE_DEEP, RED, RED_BG, GREEN, GREEN_BG, AMBER, AMBER_BG, AMBER_DEEP,
-  FS, SP, R, ELEV, sans, serif_,
+  FS, SP, sans, serif_,
 } from '../theme.js';
 import { useStore } from '../../store/index.js';
 import RefusalNotice from '../primitives/RefusalNotice.jsx';
@@ -116,7 +116,7 @@ const CHIP = {
 };
 const dotColor = { danger: RED, success: GREEN, gold: GOLD, warning: AMBER };
 
-export const cardStyle = { background: CARD, border: `1px solid ${BORDER}`, borderRadius: R.lg, boxShadow: ELEV[2] };
+export const cardStyle = { background: CARD, border: `1px solid ${BORDER}` }; // square and flat, the hairline its one edge (LOOK SITE 1, unit 4)
 const eyebrowGold = { fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: GOLD_DEEP };
 const monoTag = { fontFamily: MONO, fontSize: FS.xs, color: MUTED };
 // The quiet provenance stamp: how far the artifact's world was advanced. Mono, muted,
@@ -125,7 +125,7 @@ const monoTag = { fontFamily: MONO, fontSize: FS.xs, color: MUTED };
 // visitor can actually use. It prints no seed (point 129: the seed is shown to no one).
 const ageTag = `${fixture.weeks} weeks in`;
 
-// A small status chip (band label). radius 4 = R.sm.
+// A small status chip (band label). Square (LOOK SITE 1, unit 4).
 export function Chip({ tone, children, style }) {
   const c = CHIP[tone] || CHIP.neutral;
   return (
@@ -133,7 +133,7 @@ export function Chip({ tone, children, style }) {
       display: 'inline-flex', alignItems: 'center',
       fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.04em',
       textTransform: 'uppercase', color: c.fg, background: c.bg,
-      border: `1px solid ${c.border}`, borderRadius: R.sm, padding: '1px 7px',
+      border: `1px solid ${c.border}`, padding: '1px 7px',
       whiteSpace: 'nowrap', ...style,
     }}>
       {children}
@@ -236,8 +236,8 @@ export function MiniDossierCard({ onNavigate }) {
           {tabs.map((tab, i) => (
             <span key={tab} style={{
               fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.05em', textTransform: 'uppercase',
-              color: i === 0 ? INK : MUTED, padding: '8px 12px',
-              boxShadow: i === 0 ? `inset 0 -2px 0 ${GOLD}` : 'none',
+              color: i === 0 ? INK : MUTED, padding: '8px 12px 6px', // the chosen tab's rule is a border, not a shadow (LOOK SITE 1, unit 4)
+              borderBottom: `2px solid ${i === 0 ? GOLD : 'transparent'}`,
             }}>{tab}</span>
           ))}
         </div>
@@ -253,7 +253,7 @@ export function MiniDossierCard({ onNavigate }) {
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           {town.hooks.map((hook, i) => (
-            <div key={i} style={{ background: CARD_ALT, border: `1px solid ${BORDER}`, borderRadius: R.md, padding: '10px 13px' }}>
+            <div key={i} style={{ background: CARD_ALT, border: `1px solid ${BORDER}`, padding: '10px 13px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: SP.sm, marginBottom: 3 }}>
                 <span style={{
                   fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase',
@@ -275,7 +275,7 @@ export function MiniDossierCard({ onNavigate }) {
           {/* Decorative — non-interactive span styled like a secondary button (§3.8). */}
           <span style={{
             fontFamily: sans, fontSize: FS.xs, fontWeight: 800, color: SECOND,
-            background: CARD, border: `1px solid ${BORDER}`, borderRadius: R.lg, padding: '6px 12px',
+            background: CARD, border: `1px solid ${BORDER}`, padding: '6px 12px',
           }}>{tl('brief.save')}</span>
           <span style={{ fontFamily: sans, fontSize: FS.xs, fontWeight: 700, color: MUTED }}>
             {tl('brief.saveNote')}
@@ -346,7 +346,7 @@ export function VoiceCards() {
       gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 18, alignItems: 'stretch',
     }}>
       {/* RAW — real trace receipts from the fixture generation. */}
-      <div style={{ background: CARD, border: `1px solid ${BORDER}`, borderRadius: R.lg, boxShadow: ELEV[1], padding: '18px 20px', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ background: CARD, border: `1px solid ${BORDER}`, padding: '18px 20px', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm, marginBottom: SP.md }}>
           <StateBadge kind="raw" />
           <span style={monoTag}>{tl('voice.rawTag')}</span>
@@ -357,7 +357,7 @@ export function VoiceCards() {
       </div>
       {/* NARRATED — the one violet border on the page (§3.2/§7). Stock prose,
           owner-sanctioned, grounded exclusively in the receipts at left. */}
-      <div style={{ background: CARD, border: '1px solid rgba(123,79,207,0.35)', borderRadius: R.lg, boxShadow: ELEV[1], padding: '18px 20px' }}>
+      <div style={{ background: CARD, border: '1px solid rgba(123,79,207,0.35)', padding: '18px 20px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: SP.sm, marginBottom: SP.md }}>
           <StateBadge kind="narrated" />
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontFamily: MONO, fontSize: FS.xs, color: SLATE_DEEP }}>
@@ -467,7 +467,7 @@ export function RealmMapCard() {
       }}>
         <div style={{
           position: 'absolute', top: 14, left: 14, background: 'rgba(255,251,245,0.94)',
-          border: `1px solid ${BORDER}`, borderRadius: R.lg, padding: '12px 16px', boxShadow: ELEV[2],
+          border: `1px solid ${BORDER}`, padding: '12px 16px',
         }}>
           <div style={{ fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.1em', textTransform: 'uppercase', color: MUTED, marginBottom: 2 }}>
             {tl('realm.clockLabel')}
@@ -478,7 +478,7 @@ export function RealmMapCard() {
           {/* Decorative — non-interactive span styled like a small primary button (§3.8). */}
           <span style={{
             display: 'inline-flex', alignItems: 'center', fontFamily: sans, fontSize: FS.xs, fontWeight: 800,
-            color: CARD, background: GOLD, border: `1px solid ${GOLD}`, borderRadius: R.lg, padding: '5px 12px',
+            color: CARD, background: GOLD, border: `1px solid ${GOLD}`, padding: '5px 12px',
           }}>{tl('realm.clockCta')}</span>
         </div>
         <div style={{
@@ -494,14 +494,14 @@ export function RealmMapCard() {
                 <span style={{
                   position: 'absolute', left: 0, top: 0, transform: 'translate(-50%, -50%)', boxSizing: 'border-box',
                   width: 10, height: 10, borderRadius: radius.button, background: dotColor[pin.dotTone] || GOLD,
-                  border: `2px solid ${CARD}`, boxShadow: ELEV[1],
+                  border: `2px solid ${CARD}`,
                 }} />
                 {showLabel && (
                   <span data-realm-pin-label="" style={{
                     position: 'absolute', top: 8, left: 0, transform: 'translateX(-50%)',
                     fontFamily: sans, fontSize: FS.xs, fontWeight: 800, color: INK,
-                    background: 'rgba(255,251,245,0.92)', borderRadius: R.sm, padding: '1px 7px',
-                    boxShadow: ELEV[1], whiteSpace: 'nowrap',
+                    background: 'rgba(255,251,245,0.92)', padding: '1px 7px',
+                    whiteSpace: 'nowrap',
                   }}>{pin.name}</span>
                 )}
                 {pin.tag && (
@@ -509,7 +509,7 @@ export function RealmMapCard() {
                     position: 'absolute', bottom: 8, ...tagAnchor,
                     fontFamily: sans, fontSize: FS.xs, fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase',
                     color: PARCH, background: pin.tagTone === 'danger' ? RED : AMBER,
-                    borderRadius: R.sm, padding: '1px 7px', boxShadow: ELEV[1], whiteSpace: 'nowrap',
+                    padding: '1px 7px', whiteSpace: 'nowrap',
                   }}>{pin.tag}</span>
                 )}
               </div>
@@ -534,7 +534,7 @@ export function RealmMapCard() {
         </p>
         <div style={{ display: 'flex', flexDirection: 'column', gap: SP.sm }}>
           {chronicle.map((entry, i) => (
-            <div key={i} style={{ background: CARD_ALT, border: `1px solid ${BORDER}`, borderRadius: R.md, padding: '10px 13px' }}>
+            <div key={i} style={{ background: CARD_ALT, border: `1px solid ${BORDER}`, padding: '10px 13px' }}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: SP.sm, marginBottom: 3 }}>
                 <Chip tone={entry.tone} style={{ borderColor: 'transparent' }}>{entry.kind}</Chip>
                 <span style={{ fontFamily: sans, fontSize: FS.xs, fontWeight: 700, color: MUTED }}>{entry.week}</span>
@@ -545,7 +545,8 @@ export function RealmMapCard() {
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: SP.md, borderTop: `1px solid ${BORDER}`, paddingTop: SP.md }}>
           {relationships.map((rel, i) => (
-            <Chip key={i} tone={rel.tone} style={{ borderRadius: radius.button, padding: '3px 10px' }}>
+            // A tie between two towns is a line of words in its tone's ink, not a pill (LOOK SITE 1, unit 4).
+            <Chip key={i} tone={rel.tone} style={{ background: 'transparent', borderColor: 'transparent', padding: 0 }}>
               {rel.from} {rel.tone === 'danger' ? '⤬' : '⇆'} {rel.to} · {rel.type}
             </Chip>
           ))}

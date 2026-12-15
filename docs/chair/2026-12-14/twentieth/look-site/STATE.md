@@ -11,8 +11,8 @@ rule is T-32 point 3. Written 02:28 UTC on 2026-12-15.
 |---|---|---|
 | 1 | the shared button's corners squared (`src/components/primitives/Button.jsx`) | PUSHED `a2ec65e181b1` |
 | 2 | the Library: a sample's mark as a word, the stripe gone (`src/components/settlements/SampleCard.jsx`) | PUSHED `a6ecd935533d` |
-| 3 | the Gallery: the control of segments, the filter's chips and their count, the strip | BUILT, this commit |
-| 4 | Home: the pills as words, the demonstrations square and without shadow | not begun |
+| 3 | the Gallery: the control of segments, the filter's chips and their count, the strip | PUSHED `650c6afd0093` |
+| 4 | Home: the pills as words, the demonstrations square and without shadow | BUILT, this commit |
 | 5 | the walk of the pages the chair could not open signed out: a table by message first | not begun |
 
 ## UNIT 1, THE SHARED BUTTON
@@ -69,6 +69,30 @@ rule is T-32 point 3. Written 02:28 UTC on 2026-12-15.
 - Measured after in the browser at 1366 and 390, signed out: no rounded box, pill or shadow of the site's own is left
   on the Gallery but the IconButton above.
 
+## UNIT 4, HOME
+
+- Files: `src/components/home/LandingArtifacts.jsx`, `src/components/home/LandingBelowFold.jsx` (the demonstrations;
+  `LandingBelowFold` loads lazily from `HomeLanding.jsx`, so NO FILE OF THE FIRST PAINT CHANGES; the lazy chunk only
+  loses style text).
+- Struck: seventeen rounded corners and eleven shadows: the shared card style, the panels, the voice cards, the realm
+  clock and its decorative button, the hooks' and chronicle's boxes, the status chips, the pins' labels and tags, the
+  commons' tier label, the tier strip's boxes; the dossier tab's inset shadow becomes a 2px rule under the tab
+  (a border, padding kept so the box does not move).
+- THE PILLS AS WORDS: each stop's label ("Forge", "The voice", ...) and the Realm stop's gold mark are words in spaced
+  capitals with no fill, border or pill; the two ties between towns under the chronicle are words in their tone's ink.
+- KEPT, by choice (COMMON 16 (b), named): the round point that marks each stop on the road and each town on the realm
+  picture stays round (a point, not a box) and loses its shadow; the commons' tier label over a town's picture keeps
+  its dark wash (it is read over a picture), square.
+- NOT MINE, LEFT: the shared `StateBadge` ("Draft", "Raw", "Narrated") and `Badge` ("Population 82") keep their
+  corners: LOOK PANELS 1's parts.
+- Tests: `tests/ui/lookSiteHome.test.jsx` (new): the whole drawn page (hero and lazy part, three commons towns) has no
+  shadow and no rounded box but the points and the shared badges, matched by their own markup; the first stop's label
+  is a word; every head prints. Red on the base (20 shadows), green after; two plants (a shadow on the card style, a
+  fill on a stop's label) redden it; restored, sha256 equal. Named runs after: the 20 files that name these files:
+  reds only the base's own (`landingFixtureFreshness` 2, `aboutManifesto` 1, `proseNumerics` 3: each red the same on
+  the unchanged Home files; this unit keeps `proseNumerics`'s one Home row at its base line, 252, by folding its two
+  new comments onto existing lines).
+
 ## SIGNED BY THE SEAT (N-96) AND BY THE CHAIR
 
 | file | old | new | cause |
@@ -76,6 +100,7 @@ rule is T-32 point 3. Written 02:28 UTC on 2026-12-15.
 | `tests/components/helpPopoverName.test.jsx` | compares `BASE[topic]` | compares `BASE_NOW(topic)`, the base with the shared button's corner read as `0px`; header paragraph and one positive case added | signed by the twentieth chair, 02:27 UTC 2026-12-15 |
 | `tests/components/primitives/editorHalo.test.jsx` | header "ONE TOKEN IS NORMALIZED, AND ONLY ONE"; A2a, A2b compare `CAPTURE.sheet*.*` | header "TWO TOKENS ARE NORMALIZED, AND ONLY TWO, EACH NAMED"; A2a, A2b compare `squareButtonCorner(CAPTURE.sheet*.*)`; positive arm A2c added | signed by the twentieth chair, 02:27 UTC 2026-12-15 |
 | `tests/design/deepCraftKillList.test.js` | `rgbaLiterals: 156` | `rgbaLiterals: 154` | unit 2 takes out the sample pill's two rgba literals (its wash and its border); a ceiling that falls |
+| `tests/design/deepCraftKillList.test.js` | `borderRadius: 75`, `boxShadow: 59`, `rgbaLiterals: 154`, `tintedCallouts: 158` | `58`, `49`, `152`, `156` | unit 4 strikes 17 corners, 11 shadows, 2 washes and the one `GOLD_BG` use with its import on Home; ceilings that fall; the base's boxShadow red (60 over 59) is cured by the count |
 | `tests/design/deepCraftKillList.test.js` | `borderRadius: 77` | `borderRadius: 75` | unit 3 strikes Segmented's two pill radii and the filter count's pill; the chip face's one line reading Create's square corner comes in; a ceiling that falls (the boxShadow count is unchanged: the segment's lift left, the strip's explicit `none` came in) |
 | `src/components/gallery/GalleryTopbar.jsx` | the strip's corner and shadow from `index.css` | inline `borderRadius: 0`, `boxShadow: 'none'` | (choice) the first paint's shared sheet is not changed for its one caller |
 | `src/components/settlements/SampleCard.jsx` | the mark's colour gold ink `#7A5A1A`, weight 800 | `SECOND`, weight 700 | (choice) the kit's capitals label is drawn in the secondary ink at 700 |
@@ -90,10 +115,14 @@ rule is T-32 point 3. Written 02:28 UTC on 2026-12-15.
   count is at its ceiling of 77, so that base red is gone; the boxShadow red, 60 over 59, stays the base's);
   `src/components/primitives/Segmented.jsx`; `src/components/gallery/GalleryFilterShell.jsx`, `GallerySidebar.jsx`,
   `GalleryMapsSidebar.jsx`, `GalleryTopbar.jsx`; `tests/components/lookSiteGallery.test.jsx` (new); the kill list's
-  borderRadius ceiling 77 to 75 (unit 3).
+  borderRadius ceiling 77 to 75 (unit 3); `src/components/home/LandingArtifacts.jsx`,
+  `src/components/home/LandingBelowFold.jsx`, `tests/ui/lookSiteHome.test.jsx` (new), the kill list's four ceilings
+  (unit 4). After unit 4 the kill list is wholly green.
 - RED ON THE BASE, THE SAME BEFORE AND AFTER THIS LANE, NOT CURED HERE (the chair's ruling): 
-  `tests/design/deepCraftKillList.test.js` (borderRadius 78 over 77 on the base, now cured by unit 2's own count;
-  boxShadow 60 over 59, still red);
+  `tests/design/deepCraftKillList.test.js` (borderRadius 78 over 77 and boxShadow 60 over 59 on the base, both now
+  cured by this lane's own counts); `tests/build/landingFixtureFreshness.test.js` (2: the landing fixture is not the
+  engine's at its seed); `tests/ui/aboutManifesto.test.jsx` (1: the engine counts); `tests/lint/proseNumerics.test.js`
+  (3: the line-keyed baseline has drifted, its Home row 241 against 252 on the base);
   `tests/components/phoneChromeFloor.census.test.js` (2 cases); `tests/ui/peopleRollProves.test.jsx` (1 case, the
   live card's store fields); `tests/components/createFormFrame.test.jsx` (1 case, a 20 s timeout under a 22-file run).
 
@@ -108,7 +137,7 @@ Nothing yet: no size, pin or first-paint figure moved in unit 1 (one style value
 
 ## NOT BUILT, BY NAME
 
-Units 4 and 5.
+Unit 5 (the walk of the pages the chair could not open signed out), not begun: this seat closed at its line.
 
 ## PICTURES (proof, new form only, the site's own faces asserted before each shot)
 
@@ -117,17 +146,23 @@ Units 4 and 5.
 - `pictures/u3-gallery-1366.png`: the Gallery with the size "Village" chosen: the segments square, "Settlements"
   inked; the chips square, "Village" inked and heavier; "SIZE 1" a bare number; the strip square and flat.
 - `pictures/u3-gallery-390.png`: the same at a phone's width: the segments, the strip and the Filters trigger square.
+- `pictures/u4-home-brief-1366.png`: Home at the brief's foot: the cards square and flat, "Save to Library" square.
+- `pictures/u4-home-realm-1366.png`: Home at the realm's chronicle: the crime chip square, the two ties between towns as
+  words in their tone's ink, the card square and flat. (A full-page shot was taken and dropped: the capture draws the
+  fixed foot at the top and blank bands where the lazy parts were, a fault of the capture, not of the page.)
 
 ## RESUME PLAN
 
 1. Fetch `lane/look-site-2026-12-14` and the chair's record; read COMMON-TWENTIETH, LOOK-ALL-COMMON, the start file,
    T-21 to T-25, T-31 point 6, T-32 points 3 and 4, and every entry that names LOOK SITE.
 2. `npm ci`. The base's figures are those above (COMMON point 16 (d)).
-3. Unit 4, Home (`src/components/HomeLanding.jsx` and its demonstrations): the pills as words, the demonstrations'
-   boxes square and without shadow. HOME'S FIRST PAINT IS THE SITE'S FIRST PAINT: a first-paint figure that would rise
-   is a STOP; say what leaves it, in bytes. Measure with the dev server in e2e mode (`npm run dev -- --mode e2e`) and a
-   script that lists every box with a corner of 4px or more, every pill and every shadow. Then unit 5 (a table by
-   message first).
+3. Unit 5, THE WALK (the start file's unit 5): the account's pages, the sign-in's sheet, the purchase's sheet, a saved
+   settlement's list in the Library, signed in by the mock key of the e2e mode (`npm run dev -- --mode e2e`, see
+   `playwright.config.js` and `e2e/fixtures` for how a test signs in). Measure each with a script that lists every box
+   with a corner of 4px or more, every pill and every shadow (this seat's script read each element's computed corner,
+   shadow and box). SEND ONE TABLE BY MESSAGE FIRST (page, part, what breaks which law, the form it takes); an icon that
+   is not a logo, where it alone says what it says, is a STOP with one proposal. Then the cures, a commit each. Shared
+   parts under `src/components/primitives/` other than Button and Segmented are LOOK PANELS 1's: list, do not cure.
 4. Pictures: at most four a unit, of the new form only, in the site's own faces (wait for the faces and assert them by
    the names `src/index.css` gives them); `OLD-NEW.md` in words.
 5. Push by `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`; never a pull request; the sha to the chair

@@ -32,3 +32,17 @@ line sits in a square box with no shadow.
 
 WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. Read from the old and the new markup: each control keeps its
 role, its pressed state, its words and its handler; only corners, fills, shadows, ink and weight move.
+
+## Unit 4: Home
+
+What changes for a person: on Home's demonstrations below the first screen, the cards, panels, chips and the map's
+labels have square corners and no shadows. The small labels over each stop of the road ("Forge", "The voice", "The
+Realm", "The commons", "Set out") and the gold "Cartographer" mark are printed as spaced capital words instead of
+inside pills, and the two ties between towns under the chronicle are words in their colour instead of pills. The
+chosen tab in the sample dossier is underlined by a rule as before. The small round dots on the road and on the map
+stay round, without their shadow. The "Draft", "Raw", "Narrated" and "Population" badges are shared parts another lane
+holds and are unchanged.
+
+WHAT THE OLD ONE DID THAT THE NEW ONE DOES NOT: none. Read from the old and the new markup: no word, link, button,
+handler or element moves; only corners, shadows, fills and borders of the boxes and labels named, and the tab's
+underline drawn as a border instead of an inset shadow.
