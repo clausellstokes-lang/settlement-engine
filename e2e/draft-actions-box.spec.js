@@ -78,7 +78,8 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     expect(drawn[0].words).toBe('Save to Library');
     expect(drawn[0].fill, 'the save is filled').not.toBe('rgba(0, 0, 0, 0)');
     for (const d of drawn.slice(1)) expect(d.fill, `${d.words}: a plain line`).toBe('rgba(0, 0, 0, 0)');
-    expect(drawn.map((d) => d.words)).toContain('Save this settlement first');
+    // the purchase control's waiting line is not drawn beside the save where a save is possible (the chair's T-39 point 5 (b))
+    expect(drawn.map((d) => d.words)).not.toContain('Save this settlement first');
     expect(await topmost(save), 'the save is topmost at its centre').toBe(true);
     await save.click();
     await expect(actions.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });
@@ -144,7 +145,7 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
   });
 
   // ADDED BY THE CHAIR (T-38 point 3): at a phone's width each control is reached in the frame's phone form, folded and open.
-  for (const [who, auth, words] of [['a free maker', FREE, ['Save to Library', 'Save this settlement first']], ['a staff account', STAFF, ['Save to Library', 'Export PDF']]]) {
+  for (const [who, auth, words] of [['a free maker', FREE, ['Save to Library']], ['a staff account', STAFF, ['Save to Library', 'Export PDF']]]) {
     test(`(3) at a phone, ${who}: each control reached under the docked row's "Actions", folded then open, each topmost`, async ({ page }) => {
       await madeDraft(page, PHONE, auth);
       const more = page.locator('.lk-dr-row__more');
@@ -210,7 +211,7 @@ test.describe('EVERY LINE OF A MADE DRAFT\'S ACTIONS STANDS INSIDE THE BOX', () 
       const list = page.locator(docked ? '.lk-dr-row__menu .lk-dr__verbs--draft' : 'aside.lk-dr .lk-dr__verbs--draft');
       await expect(list.getByRole('button', { name: /^Save to Library$/ })).toBeVisible();
       const unsaved = await lines(page);
-      expect(unsaved.map((x) => x.words), 'positive control: the save and the waiting line are measured').toEqual(['Save to Library', 'Save this settlement first']);
+      expect(unsaved.map((x) => x.words), 'positive control: the save is measured (no waiting line beside it, T-39 point 5 (b))').toEqual(['Save to Library']);
       for (const x of unsaved) expect(x, `unsaved, "${x.words}"`).toMatchObject({ inside: true, cut: false });
       await list.getByRole('button', { name: /^Save to Library$/ }).click();
       await expect(list.getByRole('button', { name: /Saved to Library/ })).toBeVisible({ timeout: 10_000 });

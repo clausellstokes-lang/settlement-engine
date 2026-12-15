@@ -23,6 +23,7 @@ vi.mock('../../src/lib/saves.js', () => ({
 import { useStore } from '../../src/store/index.js';
 import { GOLD } from '../../src/components/theme.js';
 import { SIGNIN_ADDRESS_MODE } from '../../src/lib/routes.js';
+import { t } from '../../src/copy/index.js';
 import { SaveToLibraryButton } from '../../src/components/generate/SaveToLibraryButton.jsx';
 import BuyThisDossier from '../../src/components/BuyThisDossier.jsx';
 import ExportDraftButton from '../../src/components/generate/ExportDraftButton.jsx';
@@ -34,6 +35,8 @@ const leadOf = async () => (await import(/* @vite-ignore */ `../../${LEAD_PATH}`
 
 const TOWN = { name: 'Dunham', tier: 'town', population: 2400, config: {} };
 const AT_LAUNCH = 'Available at launch';
+const WAITING = t('dossierExport.saveFirst.cta');
+const AT_CAP = t('dossierExport.saveFirst.atCap');
 
 beforeAll(() => {
   if (!window.matchMedia) window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
@@ -110,7 +113,10 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
       setStore(k);
       const { container } = await mount(railOf(k, draftOf(k)));
       const box = boxControls(container);
-      expect(box.map(({ words, title, disabled, launch }) => ({ words, title, disabled, launch }))).toEqual(row);
+      // THE WAITING LINE (the chair's T-39 point 5 (b)): in the box, where a save is possible, the purchase control's "save it first"
+      // line is not drawn, since the save above it is the same act; the row drew it. Every other state: the row's controls as drawn.
+      const expected = k.tier === 'free' && !k.saveId && k.canSave ? row.filter((c) => c.words !== WAITING) : row;
+      expect(box.map(({ words, title, disabled, launch }) => ({ words, title, disabled, launch }))).toEqual(expected);
       // THE SAVE FIRST AND THE ONE FILLED CONTROL; every other action a plain line by the kit's verb.
       expect(box[0].filled, 'the save is filled').toBe(true);
       expect(box[0].words).toMatch(/^Save/);
@@ -134,6 +140,29 @@ describe('A MADE DRAFT\'S BOX HOLDS THE ROW\'S THREE, EACH BY ITS OWN LOGIC', ()
     const { container } = await mount(railOf(k, draftOf(k)));
     expect(container.querySelectorAll('.lk-dr__actions button').length).toBeGreaterThan(0);
     expect(container.querySelectorAll('.lk-dr-row__menu button')).toHaveLength(0);
+  });
+});
+
+describe('THE PURCHASE CONTROL\'S WAITING LINE IN THE BOX (the chair\'s T-39 point 5 (b))', () => {
+  test('a signed-in free maker, unsaved, a save possible: the box draws the save and no waiting line; the control elsewhere keeps it', async () => {
+    const k = { tier: 'free', canSave: true };
+    setStore(k);
+    const elsewhere = await mount(<BuyThisDossier settlement={TOWN} saveId={null} />);
+    expect(textOf(elsewhere.container), 'positive control: the control keeps its line everywhere else').toContain(WAITING);
+    cleanup();
+    setStore(k);
+    const { container } = await mount(railOf(k, draftOf(k)));
+    const box = boxControls(container);
+    expect(box.map((b) => b.words)).toEqual(['Save to Library']);
+    expect(textOf(container.querySelector('.lk-dr__actions'))).not.toContain(WAITING);
+  });
+  test('at the save limit the line stands in the box with its warning', async () => {
+    const k = { tier: 'free', canSave: false };
+    setStore(k);
+    const { container } = await mount(railOf(k, draftOf(k)));
+    const actions = container.querySelector('.lk-dr__actions');
+    expect(boxControls(container).map((b) => b.words)).toContain(WAITING);
+    expect(textOf(actions)).toContain(AT_CAP);
   });
 });
 

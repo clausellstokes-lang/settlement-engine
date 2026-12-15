@@ -15,6 +15,7 @@ import './draftActions.css';
  * box stands, else in the docked row's "Actions"):
  *   1. THE SAVE (generate/SaveToLibraryButton.jsx), first, and the one filled control of the box: a button, the look's primary.
  *   2. THE ONE-TIME PURCHASE (BuyThisDossier.jsx), a plain line by the kit's verb.
+ *      Beside the save it draws no "save it first" line where a save is possible (T-39 point 5 (b)).
  *   3. THE EXPORT (generate/ExportDraftButton.jsx), a plain line by the kit's verb.
  * EACH BY ITS OWN COMPONENT'S OWN LOGIC AND CONDITIONS: who sees which, the launch gate, the door to an account, the busy and
  * saved states, every word each says. Only the control each draws with is handed in (its `as`): the save's button in the look's
@@ -92,7 +93,7 @@ export default function DraftActions({ draft, reveal }) {
         <SaveToLibraryButton settlement={settlement} canSave={canSave} isMobile={isMobile} onSignIn={onSignIn} as={BoxSave} />
       </li>
       <li className="lk-dr__act lk-dr__act--draft" data-draft-action="buy">
-        <BuyThisDossier settlement={settlement} saveId={saveId} onSignIn={onSignIn} onNavigate={onNavigate} size="lg" as={BoxVerb} />
+        <BuyThisDossier settlement={settlement} saveId={saveId} onSignIn={onSignIn} onNavigate={onNavigate} size="lg" as={BoxVerb} besideTheSave />
       </li>
       <li className="lk-dr__act lk-dr__act--draft" data-draft-action="export">
         <ExportDraftButton as={BoxVerb} />

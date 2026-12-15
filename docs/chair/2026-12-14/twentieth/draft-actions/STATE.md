@@ -18,7 +18,7 @@ one card at the corner, the last unit).
   dossier toolbar the Back button...", the hero's label gone from the tree; phone-horizontal-overflow SIM-FOCUS, which seeks "How
   this was simulated", now "How it was made"). UNDER THE SECURITY FOLDER no file finds the bar, its verbs, Back or the name.
 - ZEROTH, THE PREDECESSOR'S THREE REDS (T-42 point 3): BUILT (below), pushed in its own commit.
-- FIRST (the purchase control's waiting line not drawn in the box where a save is possible): NEXT.
+- FIRST (the purchase control's waiting line not drawn in the box where a save is possible): BUILT (below), pushed in its own commit.
 - SECOND (the strip between the site's header and the dark bar on Create): NOT YET.
 - START FILE UNITS 2 TO 6, the merge, the first paint, the saved state's mark (T-42 5 (c) (ii)), the one card at the corner (T-42 5
   (c) (iii), the last unit): NOT YET.
@@ -51,11 +51,39 @@ Read beside them: `tests/components/draftActionsInTheBox.test.jsx`, `tests/compo
 `tests/design` and `tests/lint` files that read the sheets: 279 green, 2 skipped, ONE RED, ON THE BASE TOO (run on a clean worktree
 of the tip): `tests/design/organicSamples.test.js` "each committed fixture is byte-identical to a fresh SSR render".
 
+## FIRST, THE WAITING LINE (04:16 to 04:30 UTC; the chair's T-39 point 5 (b))
+THE MEASURE: the states of the purchase control the box can show (`tests/components/draftActionsInTheBox.test.jsx`'s nine kinds):
+| State | Old, in the box | New, in the box |
+|---|---|---|
+| A visitor, purchases closed or open | "Buy this dossier" (closed: the launch note) | the same |
+| A signed-in free maker, unsaved, a save possible | "Save this settlement first" under the save | NOT DRAWN (the save above is the same act) |
+| A free maker, saved, purchases closed or open | "Unlock all exports for this settlement" (closed: the note) | the same |
+| A free maker at the save limit | "Save this settlement first" and its warning | the same (the warning stays) |
+| A tier that can export; staff | nothing (the control draws nothing) | the same |
+THE BUILD: ONE MORE PROP OF FORM on `src/components/BuyThisDossier.jsx`, `besideTheSave` (false by default): in the unsaved state, where
+the store says a save is possible, the control draws nothing. `organic/DraftActions.jsx` hands it; the control's two other mounts
+(`dossier/DossierActionBand.jsx`, `settlementDetail/SettlementDetailActions.jsx`) do not, and keep the line. No word, price, gate,
+call or condition of the purchase moves. RED FIRST: the box-against-row case of the unsaved state and a new case (the box draws the
+save alone; positive control, the control mounted without the prop draws the line) red on ZEROTH's tip; the at-limit case (the line
+and its warning in the box) green before and after. Green after, 17 of 17. THE PLANT: the prop not handed in `DraftActions.jsx`: 2 red;
+out, sha256 `5f3a389716947f110e16096baea3485d6f4e8fa7878e50bc08eba83d97f466df` equal. The purchase control's own files
+(buyThisDossierSaveFirst, buyThisDossierRungAdvance, launchLock.dossier, exportLaunchTeaser) and draftRowLeaves green.
+THE LANE'S OWN ASSERTIONS OF WHAT THE BOX DRAWS, MOVED BY THE RULING (old beside new):
+- `tests/components/draftActionsInTheBox.test.jsx` per state: the box equals the row -> the box equals the row, less the waiting line
+  in the one state where a save is possible.
+- `e2e/draft-actions-box.spec.js` (1)(2): `toContain('Save this settlement first')` -> `not.toContain(...)`.
+- `e2e/draft-actions-box.spec.js` (3) at a phone, a free maker: the menu's order `['Save to Library', 'Save this settlement first']`
+  -> `['Save to Library']`.
+- `e2e/draft-actions-box.spec.js` ZEROTH's case, unsaved: the same, `['Save to Library']`. The spec 11 of 11.
+WHAT A READER MEETS: a signed-in free maker's unsaved draft shows the save alone in the box, where it showed the save and "Save this
+settlement first". No word changes.
+
 ## SIGNED BY THE SEAT (N-96), DRAFT ACTIONS 2
-- `docs/chair/2026-12-08/seventeenth/site-pages/create/part0/basic.md:161`: `GenerateWizard.jsx:659` -> `GenerateWizard.jsx:628` (the
-  mode picker's mount; its lines unchanged, moved up by the row's removal and earlier edits).
-- `docs/chair/2026-12-08/seventeenth/site-pages/create-advanced/STATE.md:73`: `GenerateWizard.jsx:658-661` ->
-  `GenerateWizard.jsx:628-631` (the same mount).
+- `docs/chair/2026-12-08/seventeenth/site-pages/create/part0/basic.md:161`: Create's page file cited at line 659, OLD, now at line
+  628, NEW (the mode picker's mount; its lines unchanged, moved up by the row's removal and earlier edits).
+- `docs/chair/2026-12-08/seventeenth/site-pages/create-advanced/STATE.md:73`: Create's page file cited at lines 658 to 661, OLD, now
+  at lines 628 to 631, NEW (the same mount). (Written here without the file's name before the numbers, so that this record is
+  not itself read as a citation.)
 - The choice of the wrap's form (N-96 (b)): the box's own sheet holds each line to the list's width by a container unit, since the
   purchase control's own wrapper sizes its column to its content and a percentage there would wrap at every word.
 
@@ -64,9 +92,7 @@ of the tip): `tests/design/organicSamples.test.js` "each committed fixture is by
    and 5 (c) above all) on `lane/chair-2026-11-08`; then this file.
 2. Fetch this lane by name; `npm ci`. Browser cases through a scratch config outside the repository (`/opt/pw-browsers/chromium`,
    traces off, one worker, the 5173 server `npm run dev -- --mode e2e`). The base figures are this file's.
-3. The units left, in order: FIRST (the purchase control's waiting line: not drawn in the box where a save is possible; at the save
-   limit its warning stays; red first; by the one prop of form the box hands the control or one more such prop; a table of the
-   control's states the box can show); SECOND (the strip on Create: measure at 1,366 and 1,440 scrolled; cure in the bar's pin alone
+3. The units left, in order: SECOND (the strip on Create: measure at 1,366 and 1,440 scrolled; cure in the bar's pin alone
    if one shows); the start file's units 2 to 6 (the three verbs into the box, proved at six widths open and hidden; "Back" a quiet
    verb; the name and its line in the mock's form, both faces; the pictures and `OLD-NEW.md`; the close); the saved state's mark
    (T-42 5 (c) (ii), the string old beside new for the owner's veto); before the pictures the merge of `lane/first-screen-2026-12-14`
