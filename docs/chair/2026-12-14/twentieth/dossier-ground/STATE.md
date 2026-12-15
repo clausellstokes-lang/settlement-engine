@@ -65,13 +65,55 @@ THE TWO REDS, MINE, CURED IN C3: `e2e/bookmarks-one-spot.spec.js` 'one spot' on 
 by C3's new form; `tests/ui/dossierBookmarks.test.jsx` 'the card's line' (DOSSIER GROUND 6 unit B's `ref`), re-aimed at
 the form that stands, signed, unless it shows a fault of the form.
 
+### C3: THE JOINT, BUILT AS FAR AS (iv), NOT PUSHED (DOSSIER GROUND 8 at its line); THE WORK IN `C3-WIP.patch` BESIDE THIS FILE
+
+MEASURED (base, this tree, 1,440 at rest): a made draft: the bar's foot 190.8, the card's top and the box's top 200.8 (the
+card's floor), its first rule 245.3, the search input's lower rule 237.3; a saved page: the foot 210.4, the box's top 210.4,
+its rule 255.3 against 255.9. THE THIN RULE (v) IS THIS LANE'S (C2's dark image): the image carries the paper's tone, near
+opaque, down to its last row, `--wash-dark-below` (23) px under the foot, and ends there straight: over the box it covers the
+top of the first line's right-end word ("Hide": its ink lightened from 44 to 203 above that row), across the search input and
+its row it is a straight step (255 to 251), and beyond the sheet's sides a one-pixel darker row (the seam with the card's
+paper sides, which begin on that row).
+THE NEW CASE, `e2e/dossier-bar-box-joint.spec.js` (in the patch): (i) to (v) as the seating message words them, both faces,
+1,440 and 1,920, left and right, pale and dark, (iv) at rest and scrolled 300. RED ON THE BASE at 1,440, 4 of 4: (iii) on a
+made draft (245.3 against 237.3); (ii) 67 to 171 levels on the first line (left); (iv) a made draft's top edge straight
+(202 to 205: the card's clip); (v) the straight row at the band's foot across the input and beyond the sheet. (i) holds on
+the base (proved, as ordered).
+THE CURE SO FAR (the patch; run the generator after applying it):
+- `DossierRail.jsx`, the spot's read alone (`BM_SPOT_OFFSET` kept 0, now the offset from the search line): the spot is the
+  search input's lower rule as it stands at scroll 0, less the box's head line to its own rule's middle (the open summary's
+  own read, else 2.75rem and half its pixel); the bar's foot where no search line stands. (iii) GREEN on both faces.
+- `siteWash.css` (desk): the card's paper sides begin `--wash-dark-above` (9) px over the bar's foot (on a made draft the
+  card begins there and gives the 19 px back as room inside it: its words do not move, the box's floor is the band's top);
+  the made draft's card does not clip its height where the box stands. (iv) GREEN.
+- the generator: the dark's image carries the paper's tone only to the band's top (fading over `seam` 8 rows past it) and
+  the dark alone in the band; under the foot the ends turn inward (inside the card's edge: from the band's top to the
+  foot; past it: from `ends` rows over the foot), so no dark lies past the card's edge under the foot. (ii) GREEN; (i) GREEN.
+- `e2e/dossier-sheet-head.spec.js` at 1,440, 3 of 3 GREEN on the cure (its (b) join line not yet re-read for the new start).
+WHAT IS NOT MADE: (v) THE SEAM. Wherever the dark's image's paper stops and the card's paper sides begin, the two images,
+each semi-transparent in the side's cloud and anti-aliased at a fractional row, leave a row that reads as a line on a dark
+painting (3 of 8 reads at 1,440 on the patch's state: one row at the band's top beyond the sheet). TRIED AND STRUCK: fading
+the card's sides in at the seam (the side slice is tiled `round`, so the fade repeats at every tile down the page: a
+fault); smoothstep fades over 8 and 12 rows (the steps move, they do not go). THE CURE IT NEEDS (a note, not proved): NO
+SEAM: the dark's image carries no paper at all (the dark alone, its side turn by coverage), and the card paints every
+pixel of paper, its sides from its own top (a saved or shared page: the bar inside the card); on a made draft the card
+must then begin at the bar's top, under it (the bar's height is read by script today only where the bar is inside the
+card: `OutputContainer.jsx`'s `--sheet-dark-h`). Pictures (scratch, not pushed) seen at 1,440: the box's top a torn cloud
+left of the bar's end on both faces; "Hide" clear; the dark's lower corners curl in; the box's rule on the input's rule.
+
 ### RESUME PLAN (DOSSIER GROUND 8; a successor on another account starts here alone)
 
 1. Fetch the lane by name, `npm ci`; read COMMON-TWENTIETH, COMMON-TWENTY-FIRST, the seating message in the twenty-first
    chair's `seats/`, `prompts/START-SUCCESSOR.txt`, the chair's file X-1 onward, then this file.
-2. G0 PUSHED (this lane's tip holds the merge of `lane/draft-actions-2026-12-15` at `b8a4001c`). G1 LEFT THIS LIST.
-3. C3 (THE JOINT), as the seating message point 5 words it, with the two reds above; the box's head line under BOX FOLDS 1
-   changes, that lane NOT merged, C3's sample of the first line's right end unchanged on this tree.
+2. G0 PUSHED at `86ddc3e1` (the merge of `lane/draft-actions-2026-12-15` at `b8a4001c`). G1 LEFT THIS LIST (the chair's word).
+3. C3: `git apply docs/chair/2026-12-14/twentieth/dossier-ground/C3-WIP.patch`, then `node scripts/generate-wash-outlines.mjs`;
+   run `e2e/dossier-bar-box-joint.spec.js` (it reds only on (v)'s seam). Build the no-seam form above (or what the chair
+   rules on it), then 1,920, the plants (each part of the cure struck in turn), the phone by picture at 390 by 844, the
+   replacements and signings: `e2e/bookmarks-one-spot.spec.js` 'one spot' (the box's top equal to the bar's foot: REPLACED
+   by (iii)'s form, old beside new), `tests/ui/dossierBookmarks.test.jsx` 'the card's line' (re-aimed at the line with
+   `ref={handSheetDark}`), `e2e/dossier-sheet-head.spec.js` (b)'s join line (`bB + 23` to where the sides now begin),
+   `tests/build/washOutlines.test.js` (the ring's values), and the pictures the seating message orders before the push.
+   The box's head line changes under BOX FOLDS 1 (not merged here): (ii) and (v) read the first line's right end as it is.
 4. Then G4 (the confirming look: no straight edge of any layer of the box), then DOSSIER GROUND 5's RESUME PLAN point 3.
 5. The scratch config is DOSSIER GROUND 7's RESUME PLAN point 4.
 
