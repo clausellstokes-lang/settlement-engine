@@ -114,4 +114,5 @@ export const HOUSE_NAMES_BY_CULTURE = Object.freeze({
   'Village headman': Object.freeze({ celtic: 'Head of kindred' }),
   'Vintner': Object.freeze({ south_asian: 'Palm-wine maker', mesoamerican: 'Agave-wine maker' }),
   'Shipyard': Object.freeze({ mesoamerican: 'Canoe yard' }),
+  'Pack animal trader': Object.freeze({ mesoamerican: 'Porters\' hall' }),
 });

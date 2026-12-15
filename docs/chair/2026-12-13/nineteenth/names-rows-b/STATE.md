@@ -1091,20 +1091,52 @@ scan by `rumorWords.js`; presumedThings ARM 1 and ARM 2; `negativeAssertionAncho
 base's own; the door's guarantee cases of the row, `doorFormsWithheld`, the own-house guard and both presumption walkers
 green. THE FIELD was not run: the change is one cell and one block, keyed to the Steppe-inspired alone.
 
+## UNIT 4, THE MESOAMERICAN-INSPIRED PORTERS' HALL (T-20 point 4 (c); 05:01 to 05:10 UTC)
+
+BUILT as ruled: the form "Porters' hall" in the door's cell (one key added at the end, `Pack animal trader`); the lines as
+T-8 point 1 (d) and the proposal's twins. EACH LINE THAT NAMES THE PORTERS IS DECLARED, with what it needs (`route open`: the
+town's route is not isolated) and a twin that presumes nothing, worded by this seat (the carrying named, the carriers not);
+the declared draw prints the line where the route is open and its twin where it is isolated (measured on three records).
+"Porter hire" prints at the Carriers' hiring hall too, under the header naming both houses (the Great arena's precedent).
+The `twin` helper of the lane's data file takes a declared line in the leaf's own shape (`{ text, needs }`, then its twin
+with `twinOf`), so the own-house guard's parse is unchanged. The row leaves `WAITING.mesoamerican`; its old words join
+`LINE_OLD_WORDS.mesoamerican`.
+Red first: the new test data at `4a7482e90b`'s src data, `houseNameRowsFive.test.js` 2 of 790 red (the name, the lines).
+Plants: a declared line out ("Rent animals with or without handler for journeys.") 1 red; the door's cell out 1 red; ONE
+DECLARATION'S NEEDS EMPTIED, `presumptionClasses.walker` 1 red (the line refused as undeclared); each taken out, sha256 equal
+(`ca0ea7e29b1b57a3`, `c3226bbc9c522fb6`). THE 37 FILES: 1337 of 1344, the 7 reds the base's own, the same hits, none naming
+a file of this unit; `doorFormsWithheld`, the own-house guard and both presumption walkers green.
+
 ## FOR THE OWNER (NAMES ROWS B 7, old beside new, his to strike)
 
 The Graveyard of the Steppe-inspired: its name and four lines, old beside new, in `TWINS-BUILT.md` beside this file.
+The Porters' hall of the Mesoamerican-inspired: its name, its three descriptions and three services, each declared line with
+its twin, and the Carriers' hiring hall's one service, old beside new, in `TWINS-BUILT.md` (the twins are this seat's words,
+COMMON 16 (e), for the chair's read and the owner's strike).
 
 ## SIGNED BY THE SEAT (NAMES ROWS B 7, N-96)
 
 - `tests/domain/display/houseNameCells.data.js`, `LINE_OLD_WORDS.steppe` 'Graveyard': the Norse-inspired row's old words with
   the words the stuck lines carry beside them (church, clergyman, congregation).
+- `src/data/houseNameLinesByCulture.js`, the Porters' hall (N-96 (b)): the need of each declared line is `route open`, a
+  dimension of the facts' vocabulary that answers the walker's outside class (the lines hire porters for the road); the
+  first two descriptions take the signed sentence whole, as the third's first sentence does (the third keeps "Traveller or
+  merchant alike."); "Porter hire" is declared too, since it names the porters; the twins are this seat's words.
+- `tests/domain/display/houseNameCells.data.js`, `LINE_OLD_WORDS.mesoamerican` 'Pack animal trader': the animals' words the
+  stored lines carry (mules, donkeys, oxen, draft horses, pack animals, pack saddles, harness, rent animals).
+
+## NAMED, NOT BUILT (NAMES ROWS B 7, one line each, for the chair)
+
+- The Porters' hall's face: the proposal's "the porters' master" (N-43 point 8 (c)) is signed in neither T-8 nor T-20; it
+  prints "the pack-animal trader" as stored.
+- The Carriers' hiring hall's descriptions name "pack-animal drivers" and "pack-drivers"; no word is ruled for them.
 
 ## FOR THE ONE WHO MERGES (NAMES ROWS B 7)
 
-Every file outside docs since `c58f4c6b17`: `src/data/houseNamesByCulture.js` (one cell), `src/data/houseNameLinesByCulture.js`
-(one block under the Steppe-inspired), `tests/domain/display/houseNameCells.data.js`. No pin moved; no import changed; no
-security test changed.
+Every file outside docs since `c58f4c6b17`: `src/data/houseNamesByCulture.js` (one cell; one key added at the end,
+`Pack animal trader`), `src/data/houseNameLinesByCulture.js` (one block under the Steppe-inspired, one under the
+Mesoamerican-inspired, and the `twin` helper's optional declared line), `tests/domain/display/houseNameCells.data.js`. No pin
+moved; no import changed; no security test changed.
 
 ## RESUME PLAN (NAMES ROWS B 7, current at every push; a successor on another account starts here alone)
 
@@ -1112,7 +1144,10 @@ security test changed.
    START-NAMES-ROWS-B-6 and START-NAMES-ROWS-B-5 on the record (`lane/chair-2026-11-08`), T-20 point 4 whole, T-8 point 1,
    T-12 point 2, T-38, and every newer T entry naming this seat or lane; this STATE's B 5, B 6 and B 7 sections;
    `TWINS-BUILT.md`. Base figures: this seat's last push.
-2. DONE: B 6's step 2 (the Parish burial grounds, `c58f4c6b17`); step 3, the Graveyard (this push).
-3. NEXT: step 4, THE PORTERS' HALL of the Mesoamerican-inspired (T-20 point 4 (c)), as B 6's RESUME PLAN point 3 (b) words it;
-   then step 5, T-12 point 2 (b), (c), (d), as B 5's RESUME PLAN point 4 measured them, the three measures in one message.
+2. DONE: B 6's step 2 (the Parish burial grounds, `c58f4c6b17`); step 3, the Graveyard (`4a7482e90b`); step 4, the Porters'
+   hall (this push).
+3. NEXT: step 5, T-12 point 2 (b), (c), (d), as B 5's RESUME PLAN point 4 measured them, the three measures in one message;
+   (b) built with T-20 point 4 (d)'s one file outside the lane, its change kept to the identity line; (c) built where the cure
+   lies in this lane's files, else named for the one who merges; (d) proposed whole line by whole line, built only after the
+   chair signs. The tools (scratch, never committed): a lister of a house's lines through the leaf in a town of a culture.
 4. THE CLOSE as B 6's start file's step 6, the close line `NAMES ROWS B 7 BUILT <sha>` or `NAMES ROWS B 7 STOP <where>`.

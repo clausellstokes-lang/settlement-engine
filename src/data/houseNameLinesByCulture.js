@@ -14,8 +14,12 @@
  *
  * @enforced-by tests/domain/display/houseNamesSeam.test.js
  */
-/** A phrase as its writer stores it, and its one line in a town of the culture. @param {RegExp} re @param {string} text */
-const twin = (re, text) => Object.freeze({ re, lines: Object.freeze([Object.freeze({ text })]) });
+/** A phrase as its writer stores it, and its one line in a town of the culture; or, where that line names a thing the town
+ * may lack, the line declared with what it needs and then its twin, which presumes nothing (T-20 point 4 (c)).
+ * @param {RegExp} re @param {string | Readonly<{ text: string, needs: ReadonlyArray<string> }>} line @param {string} [plain] */
+const twin = (re, line, plain) => Object.freeze({ re, lines: Object.freeze(typeof line === 'string'
+  ? [Object.freeze({ text: line })]
+  : [Object.freeze({ text: line.text, needs: Object.freeze([...line.needs]) }), Object.freeze({ text: /** @type {string} */ (plain), twinOf: line.text })]) });
 
 /** @type {Readonly<Record<string, ReadonlyArray<import('../domain/display/churchLinesElsewhere.js').PhraseTwin>>>} */
 export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
@@ -781,6 +785,23 @@ export const HOUSE_NAME_LINES_BY_CULTURE = Object.freeze({
     twin(/\bHull repairs, caulking, mast replacement\./g, 'Hull repairs and caulking.'),
     twin(/^Ship construction$/g, 'Canoe carving'),
     twin(/^Dry dock$/g, 'Slipway'),
+    // Pack animal trader
+    twin(/\bBuys and sells mules, donkeys, and draft horses\. Rents animals to travellers and merchants who need load-carrying capacity for the road\./g, { text: 'Hires out porters, with their carrying frames, to whoever on the road wants carrying power.', needs: ['route open'] }, 'Carrying for hire, by frame and tumpline, to whoever on the road wants carrying power.'), // "Porters' hall", T-20 point 4 (c): T-8 point 1 (d) and the proposal's twins; each line that names the porters declared, its twin the seat's (NAMES ROWS B 7)
+    twin(/\bbuys and sells mules, donkeys, and draft horses\. Rents animals to travellers and merchants who need load-carrying capacity for the road\./g, { text: 'hires out porters, with their carrying frames, to whoever on the road wants carrying power.', needs: ['route open'] }, 'carrying for hire, by frame and tumpline, to whoever on the road wants carrying power.'),
+    twin(/\bDeals in mules, donkeys, and draft horses, buying and selling, and hires them out to travellers and merchants who need something to carry a load down the road\./g, { text: 'Hires out porters, with their carrying frames, to whoever on the road wants carrying power.', needs: ['route open'] }, 'Carrying for hire, by frame and tumpline, to whoever on the road wants carrying power.'),
+    twin(/\bdeals in mules, donkeys, and draft horses, buying and selling, and hires them out to travellers and merchants who need something to carry a load down the road\./g, { text: 'hires out porters, with their carrying frames, to whoever on the road wants carrying power.', needs: ['route open'] }, 'carrying for hire, by frame and tumpline, to whoever on the road wants carrying power.'),
+    twin(/\bBuys and sells mules, donkeys, and draft horses, and rents them to whoever on the road wants carrying power\./g, { text: 'Hires out porters, with their carrying frames, to whoever on the road wants carrying power.', needs: ['route open'] }, 'Carrying for hire, by frame and tumpline, to whoever on the road wants carrying power.'),
+    twin(/\bbuys and sells mules, donkeys, and draft horses, and rents them to whoever on the road wants carrying power\./g, { text: 'hires out porters, with their carrying frames, to whoever on the road wants carrying power.', needs: ['route open'] }, 'carrying for hire, by frame and tumpline, to whoever on the road wants carrying power.'),
+    twin(/^Pack animal sales$/g, { text: 'Porters by the season', needs: ['route open'] }, 'Carrying by the season'),
+    twin(/\bMules, donkeys, and oxen for sale\. Draft work and cargo carrying\./g, { text: 'Porters engaged by the season for regular loads. Cargo carried on the back, by tumpline.', needs: ['route open'] }, 'Regular loads taken on by the season. Cargo carried on the back, by tumpline.'),
+    twin(/\bmules, donkeys, and oxen for sale\. Draft work and cargo carrying\./g, { text: 'porters engaged by the season for regular loads. Cargo carried on the back, by tumpline.', needs: ['route open'] }, 'regular loads taken on by the season. Cargo carried on the back, by tumpline.'),
+    twin(/\bRent animals with or without handler for journeys\./g, { text: 'Hire porters, singly or by the gang, for a journey.', needs: ['route open'] }, 'Carrying hired for a journey, one load or many.'),
+    twin(/\brent animals with or without handler for journeys\./g, { text: 'hire porters, singly or by the gang, for a journey.', needs: ['route open'] }, 'carrying hired for a journey, one load or many.'),
+    twin(/^Tack and equipment$/g, 'Carrying frames and tumplines'),
+    twin(/\bPack saddles, harness, and carrying equipment\./g, 'Carrying frames, tumplines, and packing gear.'),
+    twin(/\bpack saddles, harness, and carrying equipment\./g, 'carrying frames, tumplines, and packing gear.'),
+    // Pack animal trader; Carriers' hiring hall
+    twin(/^Pack animal hire$/g, { text: 'Porter hire', needs: ['route open'] }, 'Carrying hire'), // T-20 point 4 (c): printed at the Carriers' hiring hall too, by the Great arena's precedent
   ]),
   steppe: Object.freeze([
     // Lord's steward

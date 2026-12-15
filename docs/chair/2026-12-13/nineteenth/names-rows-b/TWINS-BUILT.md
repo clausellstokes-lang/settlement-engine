@@ -365,3 +365,19 @@ The form signed by the chair; the lines are the proposal's twins and T-8 point 1
   - "Consecrated earth ringing the church." to "Mounds raised on open ground at the town's edge."
   - "Grave markers and carved memorial stones." to "Carved standing stones for the dead."
   - "Grave maintenance" stands.
+
+## THE MESOAMERICAN-INSPIRED PORTERS' HALL, "Porters' hall" (NAMES ROWS B 7; T-20 point 4 (c))
+
+The form and the lines are T-8 point 1 (d) and the proposal's twins. EACH LINE THAT NAMES THE PORTERS IS DECLARED, as ruled:
+it prints where the town's route is open, and in an isolated town its twin prints, worded by this seat in the plainest words
+(the carrying named, the carriers not; COMMON 16 (e), shown here for the chair's read and the owner's strike). "Porter hire"
+prints at the Carriers' hiring hall too, by the Great arena's precedent. A town of the culture prints (route open / isolated):
+
+- **Pack animal trader**: "Pack animal trader" to "Porters' hall"
+  - "Buys and sells mules, donkeys, and draft horses. Rents animals to travellers and merchants who need load-carrying capacity for the road." to "Hires out porters, with their carrying frames, to whoever on the road wants carrying power." / "Carrying for hire, by frame and tumpline, to whoever on the road wants carrying power."
+  - "Deals in mules, donkeys, and draft horses, buying and selling, and hires them out to travellers and merchants who need something to carry a load down the road." to the same two lines.
+  - "Buys and sells mules, donkeys, and draft horses, and rents them to whoever on the road wants carrying power. Traveller or merchant alike." to "Hires out porters, with their carrying frames, to whoever on the road wants carrying power. Traveller or merchant alike." / "Carrying for hire, by frame and tumpline, to whoever on the road wants carrying power. Traveller or merchant alike."
+  - the service "Pack animal sales" to "Porters by the season" / "Carrying by the season"; its line "Mules, donkeys, and oxen for sale. Draft work and cargo carrying." to "Porters engaged by the season for regular loads. Cargo carried on the back, by tumpline." / "Regular loads taken on by the season. Cargo carried on the back, by tumpline."
+  - the service "Pack animal hire" to "Porter hire" / "Carrying hire"; its line "Rent animals with or without handler for journeys." to "Hire porters, singly or by the gang, for a journey." / "Carrying hired for a journey, one load or many."
+  - the service "Tack and equipment" to "Carrying frames and tumplines"; its line "Pack saddles, harness, and carrying equipment." to "Carrying frames, tumplines, and packing gear."
+- **Carriers' hiring hall** (its name stands): the service "Pack animal hire" to "Porter hire" / "Carrying hire"; its line "Mules, donkeys, and oxen for hire with or without handler." stands.

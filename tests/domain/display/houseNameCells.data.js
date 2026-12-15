@@ -403,7 +403,6 @@ export const WAITING = Object.freeze({
   arabic: Object.freeze({
   }),
   mesoamerican: Object.freeze({
-    'Pack animal trader': 'T-3 point 3 (f), T-8 point 1 (g): "Porters\' hall" waits on its lines; the signed lines that name the porters are refused by presumptionClasses.walker (an outside word, undeclared), and its service "Pack animal hire" is held by another house; sent to the chair (NAMES ROWS B 5). Its face prints "the pack-animal trader" (N-30 point 5 (b))',
   }),
   steppe: Object.freeze({
   }),
@@ -623,6 +622,7 @@ export const LINE_OLD_WORDS = Object.freeze({
     'Opera house': /\bopera\b/i,
     'Brothel (red light district)': /\bred[- ]light\b/i,
     'Red light district': /\bred[- ]light\b/i,
+    'Pack animal trader': /\b(mules?|donkeys?|oxen|draft horses|pack animals?|pack saddles|harness|rents? animals)\b/i, // T-20 point 4 (c), "Porters' hall" (NAMES ROWS B 7)
   }),
   steppe: Object.freeze({
     'Alehouse': /\b(ale|alehouses?|brew\w*|brewster|alewife|beer)\b/i, // the five's twins, T-3 point 3 and T-8 (NAMES ROWS B 5)
