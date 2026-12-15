@@ -692,14 +692,14 @@ async function seedCap(page) {
 async function atCap(page) {
   await wireSession(page); await seedCap(page);
   await page.goto(CREATE_PAGE);
-  const hero = page.getByLabel('Anonymous settlement generator');
+  const hero = page.getByLabel('Make a settlement');
   await expect(hero.getByRole('button', { name: 'Create free account', exact: true }), 'the cap\'s offer stands').toBeVisible({ timeout: 15000 });
   return hero;
 }
 async function afterGeneration(page) {
   await wireSession(page);
   await page.goto(CREATE_PAGE);
-  const hero = page.getByLabel('Anonymous settlement generator');
+  const hero = page.getByLabel('Make a settlement');
   await hero.locator('[data-settlement-size="town"]').click();
   await hero.getByRole('button', { name: /^Forge|^Begin|town/i }).last().click();
   const save = page.getByRole('button', { name: /^Save this .+\. Free account →$/ });

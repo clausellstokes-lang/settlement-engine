@@ -1,4 +1,4 @@
-SITE-PAGE CREATE FIRST 8 SEATED (twenty-first chair, 2026-12-15): UNIT (a) THE BASE DONE; UNITS (b) TO (g) OF ITS SEATING MESSAGE IN THE RESUME PLAN
+SITE-PAGE CREATE FIRST 8 SEATED (twenty-first chair, 2026-12-15): UNITS (a) AND (b) DONE; UNITS (c) TO (g) OF ITS SEATING MESSAGE IN THE RESUME PLAN
 
 # SITE-PAGE CREATE FIRST 8 (twenty-first chair, session_019yED1Q88q87QZZumdG6rAK; seated on 2026-12-15)
 
@@ -14,6 +14,27 @@ not built here: point 3b of the RESUME PLAN below is withdrawn by the seating me
 - COMMON's three gates: typecheck:ratchet 167 (ceiling 167) exit 0; typecheck:domain:strict 1113 (ceiling 1113)
   exit 0; lint exit 0.
 - Seat 7's base figures taken by name (N-96 (d)): units 1 and 3 below.
+
+## UNIT (b), THE RED BROWSER CASES OF `e2e/signin-one-container.spec.js` (15:36 to 15:44 UTC)
+
+Run through the scratch config (never committed; the container's browser, traces off; chromium; one worker), once at
+the join's pushed tip read by name (`lane/fifth-join-2026-12-13` at `64fc48d885c345e955cee83d72843a43071b5edc`, a
+worktree of its own) and once at this lane's tip (`909620ffe`). Line 615 is a loop of three cases (closed by Close,
+Escape, the dim ground). Line 735 was added to the run: it uses the same finder.
+
+| Case (line) | Join's tip | Lane's tip | Cause, read from the error | Done |
+|---|---|---|---|---|
+| 615 (x3), the Guide's "Create a free account" closed | red | red | `main` holds no button "Create a free account" on the Guide | LISTED, not touched |
+| 727, "Create free account" at the cap, 1440 | red | red | the hero found by the label "Anonymous settlement generator", which the screen no longer carries | RE-AIMED; green after |
+| 735, the save door after a generation, 390 | red | red | the same finder at both; after the re-aim, the door "Save this ... Free account" is not found: the page now prints "Save with a free account" | LISTED, not touched (a sign-in line a visitor reads) |
+| 744, the tier cards' "Sign in (free)" and the footnote's "Sign in" | red | red | the same finder at both; after the re-aim, the footnote's "Sign in" is not found: this lane cut it at the merge (seat 7's table, `HomeHero.jsx`, the lane's E2) | LISTED, not touched; see unit (d) |
+| 759, the wizard's refusal at the cap carries "Sign in" | red | red | the same finder | RE-AIMED; green after |
+
+THE RE-AIM, old beside new (the case's assertions, sight and timeouts unchanged; the name read from
+`src/components/HomeHero.jsx`, the section's `aria-label="Make a settlement"`), in `atCap` (line 695) and
+`afterGeneration` (line 702): old `page.getByLabel('Anonymous settlement generator')`, new
+`page.getByLabel('Make a settlement')`. Red before (the lane's run above), green after: 727 and 759 green, 735 and 744
+red by the causes listed.
 
 
 # SITE-PAGE CREATE FIRST 7 (twentieth chair; lane `lane/site-page-create-first-2026-12-08`)
@@ -227,8 +248,7 @@ presses the first screen's old "Basic" and "Advanced".
    then this file.
 2. `git fetch --unshallow origin`; `npm ci`. Units 1 to 3 (seat 7) and unit (a) (seat 8) are DONE.
 3. NOT this lane's: the strict pass's unit C and the plain pass (seat 7's 3b and 6b). The owner's order: the look first.
-4. Next unbuilt: (b) the four red cases of `e2e/signin-one-container.spec.js` (lines 615, 727, 744, 759): measured at
-   the join's tip and here; re-aimed only where red at both because the hero's spoken name moved. (c)
+4. (b) DONE (above). Next unbuilt: (c)
    `e2e/support/pageProof.js`'s presses of the first screen's old "Basic" / "Advanced". (d) the rest of unit 4 (seat 7's
    plan point 4, with the seating message's conditions: "Sign in" cut only after a case proves the header's own sign-in
    at 1,440 and 390; the money row a proposal only, built nothing). (e) unit 5, the floor of writing. (f) unit 6, one
