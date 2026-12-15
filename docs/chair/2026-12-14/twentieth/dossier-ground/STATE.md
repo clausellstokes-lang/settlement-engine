@@ -108,6 +108,15 @@ saved faces' tests by name green at DOSSIER GROUND 1's push; none red since). No
   (inside the signed +53), BROTLI +62. EVERY CHANGED BYTE of the closure is in `index`: lazy chunks' hashed file
   names in its preload lists (`saveAdmission`, `settlementPendingEdits`, `pendingEditIntents` and others), the same
   length, other characters; no code. A COMPRESSED FIGURE RISES: A KEPT STOP, sent to the chair (T-25 point 3).
+- THE STOP RULED (the chair's message of 04:01 UTC): signed as hash names alone, on one proof. THE PROOF: the entry's
+  static closure on the base (`fd61a405`) and on the tip (`7d7ba474`), every hashed file name (`-` and eight
+  characters before `.js`, `.css`, a font's or a picture's extension) masked to one fixed token, compared byte for
+  byte: EQUAL, all eight files (`content-identity`, `data`, `engine-core`, `index` 495,515 bytes, `kernel`,
+  `vendor-icons`, `vendor-react`, `vendor-state`), each the same sha256 masked. THE PIN MOVES to the tip's figure,
+  old (the base) beside new: raw 1,308,188 -> 1,308,188, gzip 411,518 -> 411,494, Brotli 344,487 -> 344,650 (the
+  join's tip the ground began at: 1,307,929 / 411,469 / 344,588). Nothing else moves. FROM HERE (the ruling's point
+  2): a compressed figure that rises while the raw is equal and the masked bytes are equal is written with that proof
+  and is not a stop.
 - NOT YET MEASURED: the dropped frames of a long tab (T-30 point 3 (g)).
 
 ### RESUME PLAN (DOSSIER GROUND 2; keep current at every push)
@@ -116,8 +125,8 @@ A successor on another account starts here alone: fetch the lane by name, `npm c
 file and the chair's entries naming DOSSIER GROUND on `lane/chair-2026-11-08` (T-34 point 5, T-35 point 4), then this
 file. Units done: 1, 2, 3 (the chair told in three lines with the two pictures of `pictures-2/`; its word may strike
 head 12 for head 0 or another figure: a one-figure change in the generator's `dossier` row, then the generator run).
-Unit 4 measured (no change). Unit 5 run but for the frames; STOPPED on the first paint's Brotli figure (the chair's
-word awaited; read the record for it). NEXT: the dropped frames of a long tab (the seventeenth chair's
+Unit 4 measured (no change). Unit 5 run but for the frames; the first paint's Brotli rise ruled and proved hash names
+alone. Unit 3's head 12 SIGNED by the chair (T-39 point 4). NEXT: the dropped frames of a long tab (the seventeenth chair's
 `site-ground/tools/scrollFrames.mjs` method: CPU slowed fourfold, 30 px a frame, three passes, a frame over 25 ms
 dropped; a made town's Services at 1440 on a production build of the tip, of `6328c32b` and a washed reading page);
 unit 6 (at
