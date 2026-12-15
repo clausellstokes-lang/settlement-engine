@@ -21,6 +21,7 @@ import { composePublicProse } from '../../src/components/new/publicProseCompose.
 import { projectShareVeil, writeShareVeil } from '../../src/domain/display/galleryVeil.js';
 import { ViabilityTab } from '../../src/components/new/tabs/ViabilityTab.jsx';
 import MagicTab from '../../src/components/new/tabs/MagicTab.jsx';
+import { readFileSync } from 'node:fs';
 import BIRTHS from '../fixtures/readerValidationOnPage.births.json';
 
 afterEach(cleanup);
@@ -108,6 +109,23 @@ describe('the Systems group\'s tabs draw in the kit\'s devices on every face', (
     const { container } = render(<MagicTab settlement={clone(BIRTHS['soak1k-0'])} />);
     const heads = [...container.querySelectorAll('h2.lk-sechead__text[id]')].map((h) => h.id);
     expect(heads.slice(0, 2)).toEqual(['magic-standing', 'magic-roles-head']);
+  });
+
+  test('Magic\'s six facets take the kit\'s line between rows: every row but the first of a column (the chair\'s ruling on LOOK SYSTEMS 2\'s pictures)', () => {
+    // The lane's sheet is read, as the browser reads it: a rule that draws the kit's hairline above a facet row, and the rule
+    // that takes it from the first row of a column. jsdom applies no sheet, so each row is matched against the selectors.
+    const sheet = readFileSync('src/styles/organicSystems.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    const rules = [...sheet.matchAll(/([^{}]+)\{([^}]*)\}/g)].map(([, sel, body]) => ({ sel: sel.trim(), body }));
+    const line = rules.filter((r) => /border-top:\s*1px solid var\(--_hairline\)/.test(r.body) && r.sel.includes('lk-magic-facet')).map((r) => r.sel);
+    const none = rules.filter((r) => /border-top:\s*0/.test(r.body) && r.sel.includes('lk-magic-facet')).map((r) => r.sel);
+    const { container } = render(<MagicTab settlement={clone(BIRTHS['soak1k-0'])} />);
+    const rows = [...container.querySelectorAll('[data-facet]')];
+    expect(rows).toHaveLength(6);
+    const columns = Number(container.querySelector('[data-name-columns]')?.getAttribute('data-name-columns'));
+    const perColumn = Math.ceil(rows.length / columns);
+    const lined = rows.map((row) => line.some((s) => row.matches(s)) && !none.some((s) => row.matches(s)));
+    expect(columns, 'the facets stand in two columns at the desk').toBe(2);
+    expect(lined).toEqual(rows.map((_, i) => i % perColumn !== 0));
   });
 
   test('the Outlook\'s sections are heads the list reads: the hand-built town prints four, each with its address', () => {

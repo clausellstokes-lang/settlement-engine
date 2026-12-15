@@ -57,11 +57,13 @@ export default function MagicTab({ settlement, publicDossier = false, playerView
               columns and never three. */}
           <section className="lk-block">
             <SectionHead id="magic-standing">Standing</SectionHead>
-            <NameColumns count={FACET_ORDER.length}>
-              {FACET_ORDER.map(key => (
-                <Facet key={key} label={FACET_LABEL[key]} value={facetValueOf(settlement, posture, key)} />
-              ))}
-            </NameColumns>
+            <div className="lk-magic-facets">
+              <NameColumns count={FACET_ORDER.length}>
+                {FACET_ORDER.map(key => (
+                  <Facet key={key} label={FACET_LABEL[key]} value={facetValueOf(settlement, posture, key)} />
+                ))}
+              </NameColumns>
+            </div>
           </section>
 
           {/* The 4 role lines. */}
