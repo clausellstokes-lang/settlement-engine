@@ -40,6 +40,9 @@ import { MIRROR_PERCEPTION_BANNED } from '../../src/domain/worldPulse/secondOrde
 import { INFORMATION_KIND_REGISTRY } from '../../src/domain/worldPulse/informationNews.js';
 import { useStore } from '../../src/store/index.js';
 import { expectAbsentWithAnchor } from '../helpers/anchoredNegatives.js';
+// The tab's section heads print in the kit's case (LOOK WORLD A 3, 2026-12-15: deviceChoices :: headIn); the mirror's own
+// heading is unchanged by it.
+import { headIn } from '../../src/design/organic/deviceChoices.js';
 
 const e = React.createElement;
 
@@ -220,8 +223,8 @@ describe('C5 — the rendered-surface phrase scan, standing on a presence pin', 
     expect(text).toContain(line);
     // THE BLOCK LAW (X-16 rung 6, BUILD-W2-BLOCKLAW U5): the mirror reads the campaign's own
     // ledger, so it is campaign-only and follows the generated neighbour cards.
-    expect(text.indexOf('Neighbour Network')).toBeGreaterThanOrEqual(0);
-    expect(text.indexOf(NEIGHBOUR_MIRROR_HEADING)).toBeGreaterThan(text.indexOf('Neighbour Network'));
+    expect(text.indexOf(headIn('Neighbour Network'))).toBeGreaterThanOrEqual(0);
+    expect(text.indexOf(NEIGHBOUR_MIRROR_HEADING)).toBeGreaterThan(text.indexOf(headIn('Neighbour Network')));
   });
 
   test('the scanner itself CONVICTS — a mutant string carrying each banned form is flagged', () => {
@@ -269,10 +272,10 @@ describe('C6 (rendered half) — the DM expansion and the public-dossier boundar
     // The anchor is the sibling section on the very same render: it proves the tab is
     // alive and populated, so the heading's absence is a suppression and not an
     // empty component.
-    expectAbsentWithAnchor(publicText, NEIGHBOUR_MIRROR_HEADING, 'Neighbour Network', 'public dossier suppresses the whole block');
+    expectAbsentWithAnchor(publicText, NEIGHBOUR_MIRROR_HEADING, headIn('Neighbour Network'), 'public dossier suppresses the whole block');
     // ⛔ RE-POINTED AT IN-1c-a, and the re-point is the point: this absence named a sentence
     // the composer no longer writes, so it would have gone on passing forever while measuring
     // nothing at all. It now names the line the lit fixture genuinely renders.
-    expectAbsentWithAnchor(publicText, composedLine(), 'Neighbour Network', 'public dossier carries no standing line');
+    expectAbsentWithAnchor(publicText, composedLine(), headIn('Neighbour Network'), 'public dossier carries no standing line');
   });
 });

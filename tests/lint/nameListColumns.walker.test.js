@@ -147,6 +147,8 @@ const RULED = Object.freeze({
     'card — an NPCRelCard2 carries the tie and its description.',
   'src/components/new/tabs/RelationshipsTab.jsx :: conflicts':
     'card — a ConflictCard: parties, issue, stakes and hooks under one head.',
+  'src/components/new/tabs/RelationshipsTab.jsx :: REL_TYPES':
+    'inline-run — the type filter\'s verbs run inline in one line (LOOK WORLD A 3: the list moved to relationshipsView.js).',
   'src/components/new/tabs/RumorsTab.jsx :: rumors':
     'card — a RumorCard carries the rumour, its provenance chain and its truth state.',
   'src/components/new/tabs/RumorsTab.jsx :: words':
