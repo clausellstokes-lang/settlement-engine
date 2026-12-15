@@ -994,9 +994,10 @@ for (const [w, h] of [[390, 844], [430, 932], [360, 640]]) {
       await page.goto('/settlements');
       await rest();
       await page.getByText(saved, { exact: false }).first().click();
-      await page.getByRole('button', { name: /Back to list/i }).waitFor({ timeout: 15_000 });
+      // the saved page's way back is the dossier bar's own (its head strip is drawn in edit mode alone, T-49 point 9 (g))
+      await page.locator('.lk-db').getByRole('button', { name: '‹ Library' }).waitFor({ timeout: 15_000 });
       await check('a saved settlement');
-      await tapBack('a saved settlement', 'Back to list');
+      await tapBack('a saved settlement', '‹ Library');
       // 6 and 7. Two pages the tab never met.
       await page.goto('/create');
       await check('/create');

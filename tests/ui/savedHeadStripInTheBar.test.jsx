@@ -1,0 +1,50 @@
+// @vitest-environment jsdom
+/**
+ * WHAT THE SAVED PAGE'S HEAD STRIP ALONE HELD STANDS IN THE BAR (the twentieth chair's T-49 point 9 (g); DRAFT ACTIONS 4, unit 3).
+ * The strip (SettlementDetail.jsx) is drawn in edit mode alone now; in read mode the dossier's bar (organic/DossierBar.jsx) prints,
+ * on the owner's face, the two states only the strip printed, in the strip's words with its hints, handed by the strip's own names:
+ * the narrative's state ("Raw" / "Narrated") where the bar draws no choice of view, and the count of hand edits ("Edited · N")
+ * where there are any. A visitor's face prints neither; a town with no edits prints no count. A browser case on a saved page holds
+ * the strip's absence and the way back (e2e/saved-head-strip.spec.js); this file holds the count, which a free maker cannot make.
+ */
+import { afterEach, describe, expect, test, vi } from 'vitest';
+import { cleanup, render } from '@testing-library/react';
+vi.mock('../../src/lib/supabase.js', async () => (await import('./lookPatternGuard.js')).supabaseStub());
+import DossierBar from '../../src/components/organic/DossierBar.jsx';
+
+const TOWN = { name: 'Erdenkul', tier: 'village', population: 633, config: {} };
+const OWNER = { settlement: TOWN, stressObj: null, readOnly: true, saveId: 'save-1', stage: 'saved', onBack: () => {} };
+const EDITED_HINT = 'This dossier contains hand-edited prose. Edited NPCs are kept when NPCs are regenerated, and the narrative keeps edits as written.';
+const byText = (c, words) => [...c.querySelectorAll('span')].filter((e) => e.textContent === words);
+
+afterEach(() => cleanup());
+
+describe('the head strip\'s two states, in the bar', () => {
+  test('the owner\'s face: "Raw" with its hint, and "Edited · 2" with its hint', () => {
+    const { container } = render(<DossierBar {...OWNER} narrated={false} editedCount={2} />);
+    // positive control: the bar is the owner's (its way back is drawn) and holds the name
+    expect(container.textContent).toContain('Erdenkul');
+    expect(container.textContent).toContain('Library');
+    const raw = byText(container, 'Raw');
+    expect(raw).toHaveLength(1);
+    expect(raw[0].getAttribute('title')).toBe('No narrative');
+    const edited = byText(container, 'Edited · 2');
+    expect(edited).toHaveLength(1);
+    expect(edited[0].getAttribute('title')).toBe(EDITED_HINT);
+  });
+
+  test('a narrated town where no choice is drawn: "Narrated" with its hint; no edits: no count', () => {
+    const { container } = render(<DossierBar {...OWNER} narrated editedCount={0} />);
+    const n = byText(container, 'Narrated');
+    expect(n).toHaveLength(1);
+    expect(n[0].getAttribute('title')).toBe('Narrative added');
+    expect(container.textContent).not.toContain('Edited');
+  });
+
+  test('a visitor\'s face prints neither (positive control: the name is printed)', () => {
+    const { container } = render(<DossierBar settlement={TOWN} stressObj={null} narrated={false} editedCount={2} />);
+    expect(container.textContent).toContain('Erdenkul');
+    expect(byText(container, 'Raw')).toHaveLength(0);
+    expect(container.textContent).not.toContain('Edited');
+  });
+});

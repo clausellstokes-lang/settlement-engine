@@ -11,7 +11,8 @@ plain pass withdrawn: NO WORD MOVES; the saved page's head strip leaves, and its
   1113), lint 0. The base's figures and reds are DRAFT ACTIONS 3's and 2's below (COMMON point 16 (d)).
 - UNIT 2 (DRAFT ACTIONS 3's unit 4: the name and its line on both faces; the saved state's mark; one card at the corner): BUILT
   (below), pushed in its own commit.
-- UNIT 3 (the saved page's head strip leaves, T-49 point 9 (g)): NOT BEGUN.
+- UNIT 3 (the saved page's head strip leaves, T-49 point 9 (g)): BUILT in read mode (below), pushed in its own commit. EDIT MODE'S
+  STRIP IS A STOP, sent to the chair: its verbs have no home in the bar or the box today, so there it stands as it stood.
 - UNIT 4 (the close, `OLD-NEW.md` in words, no picture): NOT BEGUN.
 
 ## UNIT 2, DRAFT ACTIONS 3's UNIT 4 (08:55 to 09:15 UTC)
@@ -71,15 +72,67 @@ plain pass withdrawn: NO WORD MOVES; the saved page's head strip leaves, and its
   on one line, no tick; while the pricing moment's card shows at a desk, the card of next steps is not drawn, and it comes back
   as it was when that card goes.
 
+## UNIT 3, THE SAVED PAGE'S HEAD STRIP LEAVES (09:22 to 10:16 UTC; T-49 point 9 (g))
+- THE MEASURE (a signed-in free maker's saved town at 1,440, by a scratch probe): the strip (`SettlementDetail.jsx`) read "Back to
+  list / <name> / Draft / Raw"; the bar (`organic/DossierBar.jsx`) read "‹ Library / <name> / Town · population N / route / the
+  threat / 1 Draft 2 Saved 3 Canon 4 In the Realm 5 Shared"; the box held the saved page's rungs. The bar's "‹ Library" closes the
+  page to the list (`/settlements`, the list holding the town), THE SAME REACH as "Back to list". In read mode the strip held:
+  "Back to list" (reached by the bar's way back), the name (the bar's, with the rename), the phase chip "Draft"/"Canon" (a mark,
+  no act; the bar's five steps carry the standing), the narrative's state ("Raw" / "Narrated", hint "No narrative" / "Narrative
+  added"; the bar draws "Narrated" and "Raw" only as its choice of view on a narrated town), and "Edited · N" with its hint where a
+  town has hand edits. WHAT IT ALONE HELD: the narrative's state where the bar draws no choice, and the count of edits.
+- IN EDIT MODE the strip also holds "Mark Canon" or "Reset" (the phase badge's full form), "Revert to Raw" (with its confirm), and
+  the edit mode's own verbs (`SettlementDetailActions`: the way out of edit mode, the session, the export, the image, the share).
+  The box in edit mode carries its two paid verbs alone; the bar holds no verb. THESE HAVE NO HOME THAT KEEPS THEIR WORDS AND THEIR
+  REACH: A STOP (below), and in edit mode the strip stands as it stood.
+- THE BUILD: `SettlementDetail.jsx`: the strip drawn in edit mode alone; `narrated` and `editedCount` (the strip's own
+  expressions) handed to the hero; `settlementDetail/SettlementDossierHero.jsx` hands both to `OutputContainer.jsx`, which hands
+  them to the bar; `organic/DossierBar.jsx` prints, on the owner's face (the band's gate), in its line of facts: the narrative's
+  state where no choice is drawn (`t('state.badges.raw' | '.narrated')`, its hint as the strip's), and "Edited · N" where N > 0 (its
+  hint as the strip's). No word changes; the pills, the pencil mark and the capitals of the two badges do not come with them.
+- RED FIRST: `e2e/saved-head-strip.spec.js` (new), at 1,440 and 390: no "Back to list"; no phase chip outside the bar; "Raw" in the
+  bar with its hint; the bar's "‹ Library" seen, pressed, the list at `/settlements` holding the town (positive controls: the bar
+  holds the name; the town was saved). RED on unit 2's tip at both ("Back to list" drawn); GREEN after. THE PLANT: the strip put
+  back in read mode: red at 1,440; out, sha256 `204f9003a7d783c3859f4e0bf413db2811bbcf5a78ba7e854ad52fcf2f26e937` equal.
+  `tests/ui/savedHeadStripInTheBar.test.jsx` (new, 3), for the count a free maker cannot make: the owner's face prints "Raw" and
+  "Edited · 2" with their hints; a narrated town with no choice prints "Narrated" and no count; a visitor's face prints neither.
+  RED ON A CLEAN WORKTREE OF THE BASE (the two owner's arms; the visitor's arm green there, as a negative must be); GREEN here.
+- RE-AIMED BY THE PLACE (T-25 point 2's four conditions: (1) the positive is each case's own find; (2) the plant: the bar's way back
+  taken out of `DossierBar.jsx` reddens the eviction file (2) and flow C; out, sha256
+  `28f8ba335b083a39fca52c8e074e9ce5b2a58daf051779d84cc7aff7304fc5ea` equal; (3) no line under the security folder; (4) nothing else
+  of a case moves), old beside new:
+  - `tests/ui/evictedSaveLibraryAcross.test.jsx` `detailOpen`: `.includes('Back to list')` -> `.includes('‹ Library')`. 6 of 6.
+  - `e2e/flow-c-save-journey.spec.js` step 7: `page.getByRole('button', { name: /Back to list/i })` visible -> `page.locator('.lk-db')
+    .getByRole('button', { name: '‹ Library' })` visible.
+  - `e2e/phone-horizontal-overflow.spec.js` P42-B step 5: the wait for "Back to list" -> the wait for the bar's "‹ Library";
+    `tapBack('a saved settlement', 'Back to list')` -> `tapBack('a saved settlement', '‹ Library')` (the tap still must go back
+    and must not open the chat). Green at 390, 430 and 360; flow C green.
+  - THE BAR'S PIN MOVES WITH IT (FOR THE CHAIR'S SIGNING, a move): `tests/ui/dossierBarLive.test.jsx` (1) FIELD BY FIELD: the part's
+    signature list gains `'narrated', 'editedCount'` (the strip's own names, handed by the host), and its defaults' pattern gains
+    `narrated = null, editedCount = 0`. Its "reads no store" and its imports unchanged. 26 of 26 with the eviction file.
+- READ: the 112 files outside the security folder that find `SettlementDetail`, `SettlementDossierHero`, `OutputContainer` or
+  `DossierBar` (110 run, 1 skipped by the runner): 20 red in 10 files, THE SAME 20 TITLES WITH THE SAME ASSERTION LINES ON A CLEAN
+  WORKTREE OF THE BASE (dossierDeviceCeilings 1, organicHousesTowns 2, organicPeopleTowns 2, dossierPhoneFloorAllViews 2,
+  governmentNameTwinPage127 1, observedShapeReaders.walker 6, proseNumerics 3, dossierWordsHold 1, peopleRollProves 1,
+  safetyReaderBytes 1): the base's own. THE SECURITY FOLDER: the nine files that mount the dossier, 75 of 75. No file under it reads
+  the strip's or the bar's file.
+- FIRST PAINT: 1,308,403 / 411,595 / 344,645 against unit 2's 1,308,403 / 411,587 / 344,715: raw equal; masked, the eight files
+  byte-equal (the hashed names alone); Brotli falls, gzip +8.
+- WHAT A READER MEETS: a saved settlement's page in read mode opens on the dark bar, no light strip above it; the way back is the
+  bar's "‹ Library"; "Raw" (or "Narrated") and "Edited · N" stand in the bar's line; "Draft" no longer stands beside a bar whose
+  steps say "Saved". In edit mode the page is as it was.
+- THE STOP (sent): edit mode's strip, old beside new: OLD (and kept) "Back to list / <name> / Draft [Mark Canon] / Raw [Revert to
+  Raw] / Edited · N / [the edit mode's verbs]"; THE PROPOSAL: those verbs become the box's rungs in edit mode, as the read mode's
+  verbs are, and the strip then leaves in edit mode too. Not built before the chair's word.
+
 ## RESUME PLAN (DRAFT ACTIONS 4's; a successor on another account starts here alone)
 1. Read COMMON-TWENTIETH.md, `prompts/START-DRAFT-ACTIONS-4.txt` (and through it `-3`, `-2`, `-1`) on `lane/chair-2026-11-08`;
    the chair's T-25 points 2 and 3, T-42 point 5 (c), T-49 points 9, 10 (b), 12 and 13, and every later entry naming DRAFT
    ACTIONS; then this file whole.
 2. Fetch this lane by name; `npm ci`. Browser cases by a scratch config OUTSIDE the repository (DRAFT ACTIONS 3's plan, step 2).
-3. THE UNITS LEFT, IN THIS ORDER, each its own commit, pushed alone, one line to the chair: unit 2 BUILT (DRAFT ACTIONS 2's plan (b),
-   (c), (d) below); unit 3 (the head strip, red first by a browser case on a saved page at 1,440 and 390; a control with no home
-   that keeps its words and reach is a STOP, the rest built); unit 4 (`OLD-NEW.md`, the close line `DRAFT ACTIONS 4 BUILT <sha>`
-   or `DRAFT ACTIONS 4 STOP <where>`). NO WORD MOVES (T-49 point 10 (b)).
+3. THE UNITS LEFT: unit 2 BUILT; unit 3 BUILT in read mode (edit mode's strip a STOP: on the chair's word, its verbs into the
+   box's rungs in edit mode, then the strip leaves there too, red first at 1,440 and 390 with a paid tier's mock account); unit 4
+   (`OLD-NEW.md`, the close line `DRAFT ACTIONS 4 BUILT <sha>` or `DRAFT ACTIONS 4 STOP <where>`). NO WORD MOVES (T-49 point 10 (b)).
 
 # DRAFT ACTIONS 3 (the successor on this lane; its record first, DRAFT ACTIONS 2's and 1's kept below as history)
 
@@ -193,9 +246,17 @@ before the pictures; T-46 point 3 (f): the dark bar's ground, edge, line and sha
 - The choice of form (N-96 (b)), (b): the name keeps its single line and ellipsis (the mock's rule says nothing of it); its face
   stays the bar's serif token, the same files as the look's reading face.
 
+- The choice of reading (N-96 (b)), unit 3: "Back to list" is not a thing the strip alone held, since the bar's "‹ Library" reaches
+  the same list (measured); its words leave with the strip. The two states are handed under the strip's own names, not read by
+  the bar from a store, so the bar keeps reading none.
+
+## FOR THE CHAIR'S SIGNING (DRAFT ACTIONS 4)
+- `tests/ui/dossierBarLive.test.jsx` (1): the bar's signature list and defaults gain `narrated` and `editedCount` (unit 3, a move).
+
 ## FOR THE ONE SIGNING (DRAFT ACTIONS 4)
 - The string "✓ Saved to Library" -> "Saved to Library" (the owner's veto).
 - First paint, unit 2: gzip 411,580 -> 411,587, Brotli 344,443 -> 344,715, raw equal: the hashed names alone, masked byte-equal.
+- First paint, unit 3: gzip 411,587 -> 411,595, Brotli 344,715 -> 344,645, raw equal: the same proof.
 
 ## SIGNED BY THE SEAT (N-96), DRAFT ACTIONS 3
 - The choice of reading (N-96 (b)), unit 3: the card takes the opposite corner BY THE SETTING, wherever it is the corner card

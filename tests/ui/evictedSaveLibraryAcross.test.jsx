@@ -83,7 +83,9 @@ const npcs = () => useStore.getState().settlement?.npcs || [];
 const nameOf = (npcId) => npcs().find((n) => n.id === npcId)?.name ?? null;
 const stagedOwners = () => (useStore.getState().pendingEditsQueue || [])
   .filter((e) => !e?.reverted && !e?.committed).map((e) => e.ownerRef?.id ?? null);
-const detailOpen = (view) => (view.container.textContent || '').includes('Back to list');
+// The saved page is open where its way back is drawn: the dossier bar's "‹ Library" (the head strip's "Back to list" is drawn in edit
+// mode alone since the twentieth chair's T-49 point 9 (g); re-aimed by the place, DRAFT ACTIONS 4).
+const detailOpen = (view) => (view.container.textContent || '').includes('‹ Library');
 
 const LOCAL_KEY = 'dnd_settlement_saves';
 const storedRow = () => (JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]')).find((r) => String(r.id) === SAVE_ID) || null;

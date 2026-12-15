@@ -134,6 +134,7 @@ test.describe('Tier 3.7 Flow C — signed-in save journey', () => {
     await page.goto(`/settlements/${encodeURIComponent(saved.id)}`);
     await expect(page.getByText(saved.name, { exact: false }).first()).toBeVisible({ timeout: 15_000 });
     await expect(page.getByRole('button', { name: /Export Dossier|Building PDF/i })).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByRole('button', { name: /Back to list/i })).toBeVisible();
+    // the saved page's way back is the dossier bar's own (its head strip is drawn in edit mode alone, T-49 point 9 (g))
+    await expect(page.locator('.lk-db').getByRole('button', { name: '‹ Library' })).toBeVisible();
   });
 });
