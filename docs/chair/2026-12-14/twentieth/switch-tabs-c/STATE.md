@@ -10,7 +10,7 @@ Lane `lane/switch-tabs-c-2026-12-14`, made at `374158f6fdf0435e7119eb3b8fb4c33cf
 Seated by the twentieth chair (T-39 point 2 (b); its seating message of 2026-12-15) at the lane's tip
 `7c9c28a78a36949a62e04454ed52d52c26a5c216`, read by name and equal. Start file
 `docs/chair/2026-12-14/twentieth/prompts/START-TABS-SWITCH-C-4.txt` on the record (sha256 matched), by pointer to
-`START-TABS-SWITCH-C-3.txt` and through it `C-2` and `A-1`. Written 03:19 UTC on 2026-12-15, brought up to date at 03:38 UTC (`date -u`).
+`START-TABS-SWITCH-C-3.txt` and through it `C-2` and `A-1`. Written 03:19 UTC on 2026-12-15, brought up to date at 04:15 UTC (`date -u`).
 
 ## C 4: WHERE IT STANDS
 
@@ -26,8 +26,16 @@ Seated by the twentieth chair (T-39 point 2 (b); its seating message of 2026-12-
   7. `tests/ui/supplyLineWordSurfaces.test.jsx` 10 of 10.
   8. `tests/ui/economicsTabFlow.test.js` 32 of 36: nine reds of form cured; FOUR ARMS PUT TO THE CHAIR FOR ITS SIGNING
      (below), red until its word.
-- LEFT: the four arms of `economicsTabFlow` below, nothing else of the eight.
-- NO FILE UNDER `tests/security` AND NO FILE UNDER `src` IS CHANGED BY C 4.
+- LEFT: the four arms of `economicsTabFlow` below, nothing else of the eight (pushed at `7cd9c3ccc2`).
+- UNIT 3, THE SECURITY FOLDER BY NAME, on this tree at 04:15 UTC, eight batches of named files: 234 files, 231 green, 1
+  skipped, 2 red, THE JOIN'S OWN TWO (`houseDescReadCensus` 1, `playerFilesAtRest` 1); cases 2,894 of 2,897, the join's
+  own count (FIFTH JOIN B 1). T-38 POINT 4'S LINE: `tests/security/openingPanelsReadThePage.test.jsx` line 30 now carries
+  the line in the same bytes as the other four files and as the Power lane's five (read there by name), OLD
+  `h.replace(/[:«»]r[0-9a-z]+[:«»]/g, '·id·')`, NEW `h.replace(/[:«»]r[0-9a-z]+[:«»]|_r_[0-9a-z]+_/g, '·id·')`. The file was
+  green on this tree before it (7 of 7) and after it (7 of 7): an alignment of bytes for the join, no red first. PLANT (T-31
+  point 1 (c)): a true difference put into the held print of the comparing arm, 3 red (its three faces); out, the file's
+  sha256 equal (`45fd1ea3...`). THIS IS THE ONE LINE C 4 CHANGES UNDER THE SECURITY FOLDER, FOR THE CHAIR'S READ.
+- NO FILE UNDER `src` IS CHANGED BY C 4. UNDER `tests/security`, ONE LINE (unit 3, below the eight).
 
 ## C 4: SIGNED BY THE SEAT (N-96), each re-aim of form with one plant, out, the sha256 equal
 
@@ -95,8 +103,7 @@ account row's note as its own block. PROPOSED:
    and every newer entry naming TABS SWITCH C. Check out this lane at its remote tip, read by name; `npm ci`.
 1. The four arms FOR THE CHAIR'S SIGNING above: read the chair's file for its word (T-40 or later naming TABS SWITCH C);
    build them as signed (or as the chair rules), the file then 36 of 36 or fewer by the arms that leave, one push.
-2. Then the start file's units 3 to 6: the security folder by name (and T-38 point 4's id line in
-   `openingPanelsReadThePage`, the same bytes as the other four); `tests/lint` and `tests/design` whole against the
+2. Then the start file's units 4 to 6 (unit 3 is done, above): `tests/lint` and `tests/design` whole against the
    base's titles; first paint's three figures; four pictures of the new tab alone and `OLD-NEW.md` finished; the close
    line `TABS SWITCH C 4 BUILT <sha>`. ONE FILE NOT OURS: `src/components/new/tabs/ResourcesTab.jsx` (T-39 point 6 (c)).
 

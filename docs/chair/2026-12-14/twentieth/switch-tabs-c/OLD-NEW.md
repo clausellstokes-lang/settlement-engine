@@ -1,4 +1,4 @@
-# Economics: what the old tab did that the new one does not (BEGUN by TABS SWITCH C 3; owed whole by its successor)
+# Economics: what the old tab did that the new one does not (BEGUN by TABS SWITCH C 3; finished by TABS SWITCH C 4)
 
 The table of T-32 point 3 (d), in words. Its start is the chair's ruling T-34 point 8 (d): the five wordings a person
 sees that differ STAND as the earlier chairs' rebuilt ledger set them, and the owner has the rebuilt Economics page
@@ -25,4 +25,16 @@ before him on the chair's preview. The successor completes it from its own readi
 | drew a bar under each income source with its share inside it | prints the shares as an account; no bar |
 | printed the shadow economy's share twice (the head and an "Off-book" figure) | prints it once, in the head (a level stated once, the chair's choice) |
 
-Not yet read whole: the mounted walk of each, owed by the successor.
+
+## Where the built tab differs from its mock (T-32 point 4 (f); named, nothing changed for it)
+
+The mock is `src/components/organic/samples/look/LookEconomics.jsx` (the earlier chairs' sample, set from the old tab's
+frozen runs). Read beside the switched tab by C 4:
+
+| block | the mock | the switched tab |
+| --- | --- | --- |
+| section heads | the old tab's own words, in title case ("Economic Flows", "Food Security") | the kit's sentence case ("Economic flows", "Food security") |
+| sections | each block open, a head over it | each block a fold; Economic flows closed unless a line is disrupted, Shadow economy closed under 15%, as the old tab opened them |
+| Economic flows | one schedule a group: columns for the flow, its kind, its word, From, Via, Outputs | one entry a flow under its need group's label: the name and the word in the entry's lead, From, Via and Outputs as labelled lines |
+| Shadow economy | a field row: "Off-book", the share and its unit, a note; a roll of the criminal chains | the share once, in the head ("Shadow economy: N% of trade unrecorded"); the note and the roll of criminal chains under it (the chair's ruling, T-34 point 8 (c)) |
+| the order | head, income, trade, food, flows, shadow | the same order; the custom supply chains and the live trade flow, where the record or a campaign holds them, after the shadow economy |
