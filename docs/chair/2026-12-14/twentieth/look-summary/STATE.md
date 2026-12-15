@@ -1,4 +1,9 @@
-# LOOK SUMMARY 1 AND 2: STATE (lane `lane/look-summary-2026-12-14`)
+# LOOK SUMMARY 1, 2 AND 3: STATE (lane `lane/look-summary-2026-12-14`)
+
+LOOK SUMMARY 3 (seated 02:30 UTC on 2026-12-15 at `dade3281`; start file `prompts/START-LOOK-SUMMARY-3.txt` on the
+record at `433deed2`, sha256 `ca6fe26d...0757`, by pointer to LOOK SUMMARY 1's; SECURITY CLASS, BY GUARANTEE) goes on
+from LOOK SUMMARY 2's close: THE CRISIS, then GUIDANCE. Everything below by LOOK SUMMARY 1 and 2 stands; LOOK SUMMARY 3's
+parts are marked.
 
 LOOK SUMMARY 2 (seated 00:20 UTC on 2026-12-15 at `eb813a0f`; start file `prompts/START-LOOK-SUMMARY-2.txt` on the
 record at `8e58947a`, by pointer to LOOK SUMMARY 1's; the picture rule of T-32 point 3) goes on from LOOK SUMMARY 1's
@@ -13,8 +18,8 @@ A builder of the twentieth chair (session_01ACmDYYYmz4JBoaSY4q4gBe). Start file
 | 1 THE OVERVIEW (`OverviewTab.jsx`, with `SteadingsSection.jsx`, which it alone mounts) | BUILT at `a3ee09a3`, READ AND SIGNED by the chair (23:25 UTC); its two STOPS signed and cured at `5c3efffd` |
 | 2 Plot Hooks (`PlotHooksTab.jsx`) | BUILT by LOOK SUMMARY 2 at `c75d0a5b`; its three pictures (new form only) in the next commit |
 | 3 Foundations (`SubstrateTab.jsx`) | BUILT by LOOK SUMMARY 2 at `ba086fe0`; its three pictures (new form only) in the next commit |
-| 4 The Crisis | not begun: the successor's, by the chair's word |
-| 5 Guidance | not begun: the successor's, by the chair's word |
+| 4 The Crisis (`CrisisTab.jsx`) | BUILT by LOOK SUMMARY 3 (this commit); its pictures in the next |
+| 5 Guidance (`DMCompassTab.jsx`) | LOOK SUMMARY 3's next unit |
 
 ## STEP 1, THE BASE (22:07 to 22:24 UTC)
 
@@ -128,6 +133,49 @@ on the way, every one the label's new colon or the pill's colour, each re-aimed 
 `dossierDeviceCeilings`: four Foundations cells FELL. `tests/design/organic*`: the base's 5. ONE MOUNTED WALK of old and
 new (a scratch case, removed): six towns, both faces, the same rows, words, order and band tokens.
 
+## LOOK SUMMARY 3: THE BASE (02:31 to 02:40 UTC on 2026-12-15)
+
+`npm ci` clean; the three gates exit 0 (lint 0 errors, 40 warnings). 27 test files by name (281 cases): every test file
+that names `CrisisTab` or `DMCompassTab`, `dossier.smoke` (names `dm_compass`), and 13 of the security folder (the 11 that
+mount the dossier's pages through OutputContainer, `crisisHookPrintGate`, `ledgerLeak`). 5 reds in 4 files, every one on
+the base list above: `phoneChromeFloor.census` 2, `dossierDeviceCeilings` 1, `dossierWordsHold` 1, `playerFilesAtRest`
+(f) 1. THE SECURITY FOLDER AND MY TWO SURFACES: `crisisHookPrintGate` MOUNTS the Crisis tab; `houseChosenClausesOnPlayersPage`
+NAMES `crisis` and `dm_compass` among the tabs no players' page carries; the other eleven mount the dossier's pages.
+
+## SURFACE 4, THE CRISIS (LOOK SUMMARY 3)
+
+THE MEASURE. Faces: THE MAKER'S PAGE ALONE. OutputContainer registers the tab only where `!playerView && !publicDossier`
+and the record holds an active crisis (`hasCrisisTab`, not touched): no players' page, public page, shared page or maker's
+player view mounts it, before or after. On the maker's page two states: at rest, and with the cast editor open (a maker
+who may author, in edit mode). No mock (T-32 point 4 (c)): paragraph D, the nearest forms. Blocks and devices: the page,
+the kit's page (`article.lk-page`, `data-testid="crisis-tab"` kept); each crisis, a `section.lk-block` under the kit's one
+rubric rule (`DeviceRule` 'rubric', the Overview's active crisis), its anchor, focus and test ids kept; its event line, a
+section head with an address `crisis-<catalogue id>` (T-34 point 3 (e)), the line handed as an element so the kit does not
+re-case it, in the rubric's hue; the summary, if-nothing and hook, sentences; the six small heads ("Who it touches" and the
+rest), group labels; each cast, stake, lever and seen-first row, the entry's run-in line (`p.lk-entry__line`, a label
+through `labelWords` where the old row printed "Label: "); the edited mark and the edit verb, words (the rebuilt houses'
+`✎ YOU` and AS_WORDS); the cast editor, the rebuilt houses' backs editor's form, its selects ruled slips. Shared parts
+mounted and not changed: `CardVoice`, `EntityLink` (handed `LOOK_LINK_STYLE`), `Button`. Exports kept: `castRosterOf`,
+`CrisisSection` (read by `houseNamesNewBatchC`), the default. Tests that name the path: 10 files; one security file mounts
+it, one names it.
+
+RED FIRST: `tests/ui/crisisLook.test.jsx` (4 cases: the maker's page at rest, the heads' addresses read by the frame's own
+door `headsIn`, the editor open, ONE PLANT), red 3 of 4 on the base file, green 4 of 4 on the rebuild; the base file swapped
+in (red 3 of 4) and back, its sha256 `aff94e97d7e73423ee31ed54e4a21c68d42398231af20da6a9401c205a357bea` before and after.
+The base file's own sha256: `31f9834af8f3d493a08e1bb29f746e1ad97eaf43bf4396b4f0c0421cf71381de`.
+
+AFTER (02:44 to 02:50 UTC), THE SECURITY FOLDER'S 13 FIRST: green but `playerFilesAtRest` (f), the join's own, as at the
+base; `crisisHookPrintGate` green, not touched. Then the rest and the guard: the base's 4 reds, and ONE MORE,
+`nameListColumns.walker` TOTALITY (the editor's role select, `CrisisTab.jsx :: CRISIS_ROLES`, now found by the scan),
+cured by its row (SIGNED BY THE SEAT) and green. ONE RED OF FORM re-aimed: `crisisTab.test.jsx`, the page's ground (below).
+`dossierWordsHold`'s Crisis lines: the base's own, line for line (five cells, the same word counts before and after).
+`dossierDeviceCeilings`: two Crisis cells FELL (for the one signing). `phoneChromeFloor.census`: three routes' floored
+counts FELL by 6 (624 to 590 on /create, 869 to 827 on /settlements, 669 to 635 on /gallery, beside 596, 833, 641 at the
+base; for the one signing). `tests/design/organic*`: the base's 5. `rawColorLiteral` green at 1151 (the old tab drew its
+colours through the palette's names, so no raw literal moved). `styleShorthandLonghand` red, the base's. ONE MOUNTED WALK
+of old and new (a scratch case, removed): fifteen catalogue ids, one born town each over four tiers, at rest and in edit
+mode with the editor opened: 30 pages, every printed character, test id, button name and anchor the same.
+
 ## FOR THE OWNER
 
 The pictures and what changes: `OLD-NEW.md` and `pictures/`. THE WORDS, old beside new (no word added, cut or changed;
@@ -139,6 +187,13 @@ these are the devices' own marks, each the owner's to strike):
 | the register's labels (the owner's colon, `labelWords`) | Prosperity; Safety; Viability; Defense; Reliance on magic; Monster Defense; Economic Resilience; Magical Capability; Food Security | the same words, each ending in a colon, in small capitals |
 | the identity line | Governed by Guild Council | GOVERNED BY: Guild Council |
 | the conflict's grade | Moderate (a chip) | MODERATE (the clerk's word) |
+
+| THE CRISIS' six small heads (LOOK SUMMARY 3) | Who it touches; Stakes; Levers; What the players see first; If nothing is done; Hook (bold, red) | the same words, set in the kit's small capitals between hairlines (the group label) |
+| THE CRISIS' row labels (LOOK SUMMARY 3) | "Exploiter: " in bold red | the same characters, in the entry's label capitals |
+
+THE CRISIS' COLOURS THAT LEFT (LOOK SUMMARY 3): the ink-black ground of the page and of each crisis, and its red left
+stripe (no filled box, no stripe); the event line and the small heads keep the kit's rubric. The black and red stay on the
+tab itself in the index of tabs (not this lane's).
 
 WORDS THAT LEFT WITH A BOX: none. MARKS THAT LEFT: the "▸" before a tension, the "ℹ" before a coherence note (no icon
 that is not a logo). COLOURS THAT LEFT: the status words', the bars', the chips' and the notes' colours (`OLD-NEW.md`).
@@ -170,6 +225,12 @@ that is not a logo). COLOURS THAT LEFT: the status words', the bars', the chips'
 | `tests/pdf/foodWordEverySurface.test.jsx`, the Foundations arm | LOOK SUMMARY 2, re-aimed as the chair signed the Overview's arm (T-29 point 3 (b)): OLD the word equals the band and its ground's colour equals the band's colour; NEW the word equals the band and no element of the row carries a colour of its own; its three helpers left with their one caller. FOR THE CHAIR'S SIGNING |
 | `scripts/census/sameness-census.register.json` | NOT TOUCHED: the sameness door (`node scripts/sameness-census.mjs --check`, not a gate and not run here) keys its rows by the component tree; the Overview's and Plot Hooks' rows name the old trees. The joiner's or the door's own run |
 
+| `src/components/new/tabs/CrisisTab.jsx` | LOOK SUMMARY 3: rebuilt in place; `castRosterOf`, `CrisisSection` and the default kept; every read kept |
+| `src/styles/organicCrisis.css` | LOOK SUMMARY 3: NEW, the tab's own sheet, prefix `.lk-crisis-` |
+| `tests/ui/crisisLook.test.jsx` | LOOK SUMMARY 3: NEW, the guard of the mount and of the heads' addresses |
+| `tests/components/crisisTab.test.jsx` | LOOK SUMMARY 3, re-aimed in form: OLD the page's inline ground equals the crisis mark's ground; NEW the page is the kit's page and every crisis stands under the kit's rubric rule; the palette import and its colour helper left with their one caller |
+| `tests/lint/nameListColumns.walker.test.js` | LOOK SUMMARY 3: one row of its own (`CrisisTab.jsx :: CRISIS_ROLES`) |
+
 OTHER LANES' FILES MET: the section list's jump control (FIRST SCREEN 1's) now stands on the Overview, which has four
 heads or more on every face; its framework id is what the five security cases strip. The shared parts the Overview
 mounts and does not change: `NarrativeNote`, `EntityLink`, the kit (`Devices.jsx`, `Manuscript.jsx`,
@@ -177,6 +238,13 @@ mounts and does not change: `NarrativeNote`, `EntityLink`, the kit (`Devices.jsx
 rebuilt tabs call it); the file stands for its other callers.
 
 ## FOR THE READER
+
+THE CRISIS (LOOK SUMMARY 3): NO READER'S PAGE MOUNTS IT, before or after: OutputContainer's `hasCrisisTab` (not a player
+view, not a public dossier) is not touched, and `houseChosenClausesOnPlayersPage` (which lists `crisis` among the tabs no
+players' page carries) is green, not touched. On the maker's page the tab reads what it read: `composeCrisisPage` of the
+record as handed (the hook through `crisisHookFor`, held by `crisisHookPrintGate`, green, not touched),
+`castRosterOf`, the store's `editMode` and the two edit actions. No raw id printed; the links by the same `EntityLink`
+doors, drawn in the look's link form.
 
 FOUNDATIONS (LOOK SUMMARY 2): the same reads as the old tab, by the same lines: `deriveCausalState` of the record as
 handed, the rows withheld by `foundationRowsWithheld(settlement, reader)` (AR-3, unchanged), `magicRowsGated`, the band
@@ -217,6 +285,10 @@ the dossier's entity index, drawn in the look's link form. Security cases run by
 | `tests/lint/rawColorLiteral.test.js` BUDGET (LOOK SUMMARY 2) | 1153 | 1151 | Foundations' two raw band tones left (measured by the walk) |
 | the eight re-aimed Foundations readers above (LOOK SUMMARY 2) | the label without a colon | the label as printed, with it | 16 (a): form, the owner's colon (E-124 point 4) |
 | Foundations' derivations stay in `SubstrateTab.jsx` (LOOK SUMMARY 2) | | | 16 (b), the Overview's reading |
+| `tests/lint/nameListColumns.walker.test.js` RULED (LOOK SUMMARY 3) | no row for `CrisisTab.jsx :: CRISIS_ROLES` | `inline-run`, the options of the editor's role select, as the `roster` row beside it | a list site the scan finds in my rebuild (red until ruled) |
+| `tests/components/crisisTab.test.jsx`, the page's ground (LOOK SUMMARY 3) | the inline ground equals `TAB_CRISIS_MARK.ground` | `lk-page`, and the rubric rule on every crisis | 16 (a): form, the crisis mark in the kit's own rule |
+| the Crisis' derivations stay in `CrisisTab.jsx` (LOOK SUMMARY 3) | | | 16 (b): the composer is already one call; the Overview's reading |
+| the Crisis' event line handed to the head as an element (LOOK SUMMARY 3) | | | 16 (b): the line carries the crisis' own label, which the kit's sentence case would re-case; the cheaper reading that changes no word |
 
 ## FOR THE ONE SIGNING
 
@@ -234,6 +306,11 @@ FOUNDATIONS (LOOK SUMMARY 2): `dossierDeviceCeilings` four cells FELL, NOT banke
 to 0, sizes 5 to 1), look-city players at rest (1 to 0, 15 to 0, 5 to 1), look-thorp owner (1 to 0, 17 to 0, 5 to 1),
 look-thorp players at rest (1 to 0, 15 to 0, 5 to 1). `dossierWordsHold`: every Foundations cell at an equal word count,
 its characters moved by the owner's colon after each label; nothing recorded again. No lazy chunk pin.
+
+THE CRISIS (LOOK SUMMARY 3): `dossierDeviceCeilings` two cells FELL, NOT banked: look-city owner and look-thorp owner
+(boxes 2 to 0, stripes 1 to 0, stripe colours 1 to 0, sizes [10,11,13] to [10,11,base]). `phoneChromeFloor.census`
+floored counts FELL by 6 on /create, /settlements and /gallery (above); nothing recorded again. No lazy chunk pin; the tab
+is lazy and `organicVars` (the eager graph) is green.
 
 ## THE CLOSE (23:28 to 23:50 UTC)
 
@@ -253,11 +330,16 @@ its own estimate), the Crisis not begun: it could not close whole inside the lin
 
 ## NOT BUILT, BY NAME
 
-The Crisis, Guidance (surfaces 4 and 5): NOT BEGUN, the next seat's, in that order. Foundations' pictures: pushed (three, the new form only). Plot Hooks' pictures: pushed (three, the new form only).
+The Crisis: BUILT by LOOK SUMMARY 3; its pictures next. Guidance: LOOK SUMMARY 3's next unit. Foundations' pictures: pushed (three, the new form only). Plot Hooks' pictures: pushed (three, the new form only).
 
 ## RESUME PLAN (for a successor on another account, who holds none of this session)
 
-0. LOOK SUMMARY 2 closed at `a68e46fe` plus this STATE: the Overview, Plot Hooks and Foundations are built and pushed
+0. LOOK SUMMARY 3 (newest first): the Crisis is BUILT and pushed (the commit that carries this line); its pictures (at
+   most four, a born town in a crisis, the maker's page) and its `OLD-NEW.md` table are next, then GUIDANCE by the same
+   order (measure; red first in a guard of its own; the rebuild; the security folder's files by name before and after,
+   `houseChosenClausesOnPlayersPage` above all, never re-aimed; the push; its pictures and table), then the close (`tests/lint`
+   and `tests/design` whole against the lists here). The Crisis' guard `tests/ui/crisisLook.test.jsx` is the model.
+   LOOK SUMMARY 2 closed at `a68e46fe` plus its STATE: the Overview, Plot Hooks and Foundations are built and pushed
    with their pictures. YOUR WORK: the Crisis (`CrisisTab.jsx`, a born town in a crisis; the tab stands only on the
    maker's page, `hasCrisisTab` in `OutputContainer.jsx`), then Guidance (`DMCompassTab.jsx`, the maker's alone). Your
    base figures are the ones above (N-96 (d)); `openingPanelsReadThePage` has one arm that is red by timing in a fresh

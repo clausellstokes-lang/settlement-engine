@@ -216,6 +216,9 @@ const RULED = Object.freeze({
   'src/components/new/tabs/CrisisTab.jsx :: roster':
     'inline-run — the rows are the <option>s of the cast editor\'s two <select>s: each control is one line '
     + 'on the page and the browser draws its list, so there is nothing to column.',
+  'src/components/new/tabs/CrisisTab.jsx :: CRISIS_ROLES':
+    'inline-run (LOOK SUMMARY 3): the rows are the <option>s of the cast editor\'s role <select>; the control is one '
+    + 'line on the page and the browser draws its list, so there is nothing to column.',
 });
 
 // ── the walk ─────────────────────────────────────────────────────────────────
