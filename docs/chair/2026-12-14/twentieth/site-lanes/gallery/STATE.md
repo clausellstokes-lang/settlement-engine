@@ -741,7 +741,32 @@ FIX AFTERWARDS and left; nothing deleted, skipped or weakened; nothing under the
 folder or the Gallery's reader. Two units:
 UNIT A (22:47 UTC): BUILT. On one column (900 px and under, where the list is one column) the listings stand 32 px
 apart (`--space-7`; was 48). The desk's 48 by 32 unchanged.
-UNIT B, THE PRICES' PAGE, THE PLANS' TABLE IN TWO COLUMNS: see below.
+UNIT A PUSHED at 949913f3d0dd2fcba16b8b012abee94ff7c042f8.
+UNIT B (22:49 to 22:52 UTC), THE PRICES' PAGE, THE PLANS' TABLE IN TWO COLUMNS (the owner's "move capabilities above
+wanderer and cartogrphaer so that it remains two columns"): BUILT AS A SHEET ALONE. THE PLACE: the page the owner saw is
+the join's (SITE-PAGE PRICING's form: `src/components/pricing/PricingBands.jsx`, `ComparisonTable`, and
+`src/styles/pricingPage.css`); on this lane the pricing files are the old ones, and taking the join's JSX here would
+drag in its copy, config and the shared button. So this lane ADDS `src/styles/pricingPage.css`: THE JOIN'S FILE TO THE
+BYTE (equal on the join and on `lane/site-page-pricing-2026-12-08`) WITH ONE SECTION, G, APPENDED. Nothing on this lane
+imports it, so this lane's build is untouched; FOR THE MERGER: an add/add meeting in that one file, this lane's side
+taken whole (the join's lines and section G). No JSX, no word, price, mark or button touched.
+SECTION G: at every width each row of the plan table is a grid of the two plan columns; a capability's row header
+spans both and stands on its own line above its two answers; the empty label cells are not drawn; the first column's
+heading stays in the table for a screen reader, out of sight (clipped, as `.sg-vh` is); the group heads and the
+realm's note span both columns. The phone form E already laid rows as grids: G makes the same form the desk's.
+MEASURED in a real browser on a worktree of the join at c337fb94d with the sheet applied (port 5180, the container's
+chromium): at 1,440 and 390 two columns under WANDERER and CARTOGRAPHER, every capability above its answers, no
+sideways scroll (0 at both); the accessibility tree keeps the table: three column heads ("Capability" out of sight,
+"Wanderer", "Cartographer"), each ladder row a row header and two cells, the buttons' row its "Action" header, the
+"Under development" marks and "Available at launch" where they stood. In the join's tree, the four files that read the
+sheet or the table (`publicChromeFloor.census`, `launchLock.pricing`, `pricingGround`, `siteGrammarSheet`): 52 passed,
+2 skipped. Pictures for the seat's own eye (not pushed), looked at: as said.
+CHOICES MADE, FOR STRIKING: (B1) a sheet alone, no JSX (the table's elements and scopes as they are); (B2) the first
+column's heading kept for a screen reader, out of sight, rather than removed, so each answer is still heard with its
+plan by its column; (B3) the two plan columns equal halves at every width, 24 px apart (the phone's were 104 and 108 px
+beside the label); (B4) the file added whole on this lane rather than the join's JSX taken.
+TO FIX AFTERWARDS: none found.
+
 
 ## RESUME PLAN (a successor on another account starts here, by this STATE alone)
 
@@ -826,3 +851,7 @@ UNIT B, THE PRICES' PAGE, THE PLANS' TABLE IN TWO COLUMNS: see below.
    one settlement and its comments (X entry 9 (c): the next seat, after the Gallery's tip stands in group D); the word
    pass; `GalleryCard.jsx`, left with no caller. THIS LANE MERGES NO JOIN: FIFTH JOIN D 2 takes the push when the chair
    names it.
+13. AFTER THE CHAIR'S MESSAGE OF 22:49 UTC (the owner's fast track): UNIT A (one column's gap 32 px) PUSHED at
+   949913f3d0dd; UNIT B (the plans' table in two columns, `src/styles/pricingPage.css` added with section G) PUSHED with
+   this STATE. NOTHING MORE ORDERED: a successor reads the chair's X entries newer than 22:52 UTC and builds only what
+   names this lane. Still the owner's: two columns of listings beside the filters, or three with the filters above.
