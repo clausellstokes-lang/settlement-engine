@@ -146,7 +146,7 @@ export const FACE_HONORIFICS = Object.freeze({
   "the crier": ["Crier", "Town Crier"],
   "the magistrate": ["Magistrate", "Justice"],
   "the gaoler": ["Gaoler", "Keeper"],
-  "the workhouse master": ["Workhouse Master", "Master of the Workhouse"],
+  "the workhouse master": ["Master", "Master of the Labour House"], // NAMES PAIR 7 (N-72 point 2 (c)): one form in every culture
   "the watch captain": ["Captain", "Captain of the Watch"],
   "the garrison commander": ["Commander", "Captain"],
   "the castellan": ["Castellan", "Constable"],
@@ -166,7 +166,7 @@ export const FACE_HONORIFICS = Object.freeze({
   "the house boss": ["Boss"],
   "the madam": [{ male: "Master", female: "Madam" }], // POWERS-9 (the chair's row: "Madam" on a man): the style follows the person
   "the pit boss": ["Pit Boss"],
-  "the lanista": ["Lanista"],
+  "the lanista": ["Master"], // NAMES PAIR 7 (N-40 point 4 (b)): "Master" in every culture but the Latin-inspired, whose cell keeps "Lanista"
   "the fortune teller": ["Fortune-Teller", "Seer"],
   "the master furrier": ["Master Furrier", "Furrier"],
   "the exchange's steward": ["Steward", "Steward of the Exchange"],
@@ -270,21 +270,31 @@ export const FACE_HONORIFICS_INLAND = Object.freeze({
  * @type {Readonly<Record<string, Readonly<Record<string, readonly Honorific[]>>>>}
  */
 export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
+  // NAMES PAIR 7 (family C's table, N-72 point 2, N-73 point 1 (a)): in every cell that prints, the stored word gave way to
+  // the reading's word. A cell struck here reads the registry's pool. A stored face the culture renames (`data/
+  // houseRoleWordsByCulture.js`) takes its honorific here, keyed by the stored face. Where the reading's word is another
+  // office's own name, the face's own word stands in its place (BAR6-PEOPLE 10c: an honorific never names another office).
   germanic: Object.freeze({
     "the mayor": ["Burgomaster"],
+    "the doge": ["Burgomaster"], // the free city's head (N-40 point 4)
+    "the exchange master": ["Hall Master"],
+    "the college master": ["Song Master"],
   }),
   latin: Object.freeze({
     "the lord": [{ male: "Dominus", female: "Domina" }],
-    "the high priest": ["Pontifex"],
     "the watch captain": ["Tribune"],
     "the watch commander": ["Prefect"],
     "the garrison commander": ["Prefect"],
+    "the mayor": ["First Magistrate"], // the first magistrate's face: "Magistrate" is the magistrate's own office
+    "the lanista": ["Lanista"], // N-40 point 4 (b): the Latin-inspired keeps its own word
   }),
   celtic: Object.freeze({
-    "the headman": ["Chieftain"],
+    "the headman": ["Chief"],
     "the priest": ["Druid"],
     "the elder priest": ["Druid"],
     "the high priest": ["Druid"],
+    "the mayor": ["Elder"], // the first of the council
+    "the innkeeper": ["Hosteller", "Host"], // N-72 point 2 (e)
   }),
   arabic: Object.freeze({
     "the eldest": ["Sheikh"],
@@ -293,9 +303,13 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the lord": [{ male: "Emir", female: "Emira" }], // BAR8 K-PEOPLE (14g, BR14, C36170): "Emir" is "the lord" of one sex; a woman who holds the seat is "Emira"
     "the governor": ["Wali"],
     "the royal governor": ["Wali"],
-    "the priest": ["Imam"],
-    "the elder priest": ["Imam"],
     "the garrison commander": ["Qaid"],
+    "the chief magistrate": ["Chief Judge"],
+    "the first councillor": ["Chief Notable"], // N-72 point 2 (d)
+    "the impresario": ["Master of the Hall", "Master"],
+    "the lord's appointee": ["Emir's Steward"], // "Steward" is the steward's own office
+    "the magistrate": ["Judge"],
+    "the doge": ["First Citizen"],
     // SOUTH ASIAN BUILD 1, U1 (E-150 point 3 (b)): the church's and the druid's words are not this culture's; the abbot prints
     // "Head Monk" or "Head Nun" (the plain register of the bishop's "Chief Priest"), the archdruid "Grove Keeper", the grove elder "Elder"
     "the abbot": [{ male: "Head Monk", female: "Head Nun" }],
@@ -305,10 +319,6 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
   }),
   norse: Object.freeze({
     "the lord": ["Jarl"],
-    "the headman": ["Jarl"],
-    "the priest": [{ male: "Godi", female: "Gydja" }],
-    "the elder priest": [{ male: "Godi", female: "Gydja" }],
-    "the high priest": [{ male: "Godi", female: "Gydja" }],
   }),
   slavic: Object.freeze({
     "the eldest": ["Starosta"],
@@ -319,28 +329,31 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the commander": ["Voivode"],
     "the garrison commander": ["Voivode"],
     "the governor": ["Voivode"],
+    "the doge": ["Posadnik"], // N-40 point 4 (b)
   }),
   mesoamerican: Object.freeze({
-    "the lord": ["Tlatoani"],
-    "the monarch": ["Huey Tlatoani"],
-    "the priest": ["Tlamacazqui"],
     "the abbot": [{ male: "Head Monk", female: "Head Nun" }], // SOUTH ASIAN BUILD 1, U1: as the arabic overlay's note says
     "the senior abbot": [{ male: "Head Monk", female: "Head Nun" }],
     "the archdruid": ["Grove Keeper"],
     "the grove elder": ["Elder"],
+    "the barge master": ["Canoe Master"],
+    "the cobbler": ["Sandal-Maker"],
+    "the horse-coper": ["Trader"],
+    "the impresario": ["Master of the Hall"],
+    "the magistrate": ["Judge"],
   }),
   south_asian: Object.freeze({
-    "the headman": ["Mukhiya"],
     "the lord": [{ male: "Raja", female: "Rani" }],
     "the monarch": [{ male: "Maharaja", female: "Maharani" }],
-    "the priest": ["Purohit"],
     "the abbot": [{ male: "Head Monk", female: "Head Nun" }], // SOUTH ASIAN BUILD 1, U1: as the arabic overlay's note says
     "the senior abbot": [{ male: "Head Monk", female: "Head Nun" }],
     "the archdruid": ["Grove Keeper"],
     "the grove elder": ["Elder"],
+    "the impresario": ["Master", "Master of the Hall"],
+    "the mayor": ["Chief"], // N-72 point 2 (d): "Headman" is the headman's own office
   }),
   steppe: Object.freeze({
-    "the lord": [{ male: "Khan", female: "Khatun" }],
+    "the lord": [{ male: "Noyan", female: "Khatun" }], // N-34 point 6 (c)
     "the war-leader": ["Noyan"],
     "the occupying governor": ["Darughachi"],
     "the priest": ["Shaman"],
@@ -350,16 +363,21 @@ export const FACE_HONORIFICS_BY_CULTURE = Object.freeze({
     "the grove elder": ["Elder"],
   }),
   east_asian: Object.freeze({
-    "the lord": ["Daimyo"],
     "the abbot": [{ male: "Head Monk", female: "Head Nun" }], // SOUTH ASIAN BUILD 1, U1: as the arabic overlay's note says
     "the senior abbot": [{ male: "Head Monk", female: "Head Nun" }],
     "the archdruid": ["Grove Keeper"],
     "the grove elder": ["Elder"],
+    "the caravanserai keeper": ["Hostel Keeper", "Host"],
+    "the exchange master": ["Superintendent", "Trade Superintendent"],
+    "the first councillor": ["Senior Elder", "Elder"],
+    "the governor": ["Prefect"],
+    "the lord's appointee": ["County Magistrate"], // "Magistrate" is the magistrate's own office
+    "the mayor": ["Ward Head", "Chief Ward Head"],
+    "the tavern keeper": ["Host", "Wine-House Keeper"],
   }),
   greek: Object.freeze({
     "the mayor": ["Archon"],
     "the commander": ["Strategos"],
-    "the high priest": ["Hierophant"],
   }),
 });
 

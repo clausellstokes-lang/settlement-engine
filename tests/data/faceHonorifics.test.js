@@ -129,15 +129,18 @@ describe("the harbour master's pool is the one its coast admits (A-11)", () => {
 describe("the settlement's culture picks its own word for the office (item 14)", () => {
   const seeds = Array.from({ length: 40 }, (_, i) => `seed-${i}`);
   const formsOf = (title, gender, place) => [...new Set(seeds.map((seed) => honorificOfTitle(title, gender, seed, place)))].sort();
-  it("the owner's two: a Norse place's lord and headman read Jarl, a Celtic place's priest reads Druid", () => {
+  // NAMES PAIR 7 (family C's table, N-72; N-73 point 1 (a) and (b) (v)): the Norse-inspired headman's "Jarl" and priest's
+  // "Godi" / "Gydja" left their cells, so those offices read the registry's pool; the lord's "Jarl" and the Celtic priest's
+  // "Druid" stand.
+  it("the owner's two: a Norse place's lord reads Jarl, a Celtic place's priest reads Druid", () => {
     expect(formsOf('the lord', 'male', { culture: 'norse' })).toEqual(['Jarl']);
-    expect(formsOf('the headman', 'female', { culture: 'norse' })).toEqual(['Jarl']);
+    expect(formsOf('the headman', 'female', { culture: 'norse' })).toEqual(formsOf('the headman', 'female'));
     expect(formsOf('the priest', 'female', { culture: 'celtic' })).toEqual(['Druid']);
-    expect(honorificOfTitle('the priest', 'female', 'seed-1', { culture: 'norse' })).toBe('Gydja');
-    expect(honorificOfTitle('the priest', 'male', 'seed-1', { culture: 'norse' })).toBe('Godi');
+    expect(honorificOfTitle('the priest', 'female', 'seed-1', { culture: 'norse' })).toBe('Priestess');
+    expect(honorificOfTitle('the priest', 'male', 'seed-1', { culture: 'norse' })).toBe('Priest');
   });
   it("a title the culture names no form for reads the registry's pool", () => {
-    expect(formsOf('the mayor', 'male', { culture: 'celtic' })).toEqual(formsOf('the mayor', 'male'));
+    expect(formsOf('the governor', 'male', { culture: 'celtic' })).toEqual(formsOf('the governor', 'male'));
     expect(formsOf('the priest', 'male', { culture: 'germanic' })).toEqual(['Priest']); // CULTURE-TRUE 127: the registry's pool
   });
   it("a culture with no pool, 'mixed', an unknown key and no culture all read the registry's pool", () => {
@@ -146,7 +149,7 @@ describe("the settlement's culture picks its own word for the office (item 14)",
       expect(formsOf('the priest', 'male', { culture }), String(culture)).toEqual(['Priest']);
     }
     expect(formsOf('the lord', 'female')).toEqual(['Lady']);
-    // east_asian names the lord alone: its priest reads the registry
+    // east_asian names no priest: its priest reads the registry
     expect(formsOf('the priest', 'male', { culture: 'east_asian' })).toEqual(['Priest']);
   });
   it('the coast guard and the culture read compose: an inland Norse harbour master is still a Dockmaster or Wharfinger', () => {
@@ -175,49 +178,74 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
     'the occupying governor', 'the war-leader', 'the priest', 'the elder priest', 'the high priest',
     'the commander', 'the garrison commander', 'the watch captain', 'the watch commander',
     'the abbot', 'the senior abbot', 'the archdruid', 'the grove elder', // SOUTH ASIAN BUILD 1, U1 (E-150): faith titles the five read plainly
+    // NAMES PAIR 7 (family C's D cells, N-72 point 2; N-40 point 4): the stored faces a culture renames, whose honorific
+    // follows the ruled face
+    'the doge', 'the exchange master', 'the college master', 'the lanista', 'the innkeeper', 'the chief magistrate',
+    'the first councillor', 'the impresario', "the lord's appointee", 'the magistrate', 'the barge master', 'the cobbler',
+    'the horse-coper', 'the caravanserai keeper', 'the tavern keeper',
   ]);
-  /** culture → title → [masculine form, feminine form] */
+  /** culture → title → [masculine form, feminine form]; a pool of two forms is pinned as the list of both, first the one no seed picks */
   const PINS = {
-    germanic: { 'the mayor': ['Burgomaster', 'Burgomaster'] },
+    germanic: {
+      'the mayor': ['Burgomaster', 'Burgomaster'], 'the doge': ['Burgomaster', 'Burgomaster'],
+      'the exchange master': ['Hall Master', 'Hall Master'], 'the college master': ['Song Master', 'Song Master'],
+    },
     latin: {
-      'the lord': ['Dominus', 'Domina'], 'the high priest': ['Pontifex', 'Pontifex'], 'the watch captain': ['Tribune', 'Tribune'],
+      'the lord': ['Dominus', 'Domina'], 'the watch captain': ['Tribune', 'Tribune'],
       'the watch commander': ['Prefect', 'Prefect'], 'the garrison commander': ['Prefect', 'Prefect'],
+      'the mayor': ['First Magistrate', 'First Magistrate'], 'the lanista': ['Lanista', 'Lanista'],
     },
     celtic: {
-      'the headman': ['Chieftain', 'Chieftain'], 'the priest': ['Druid', 'Druid'], 'the elder priest': ['Druid', 'Druid'],
-      'the high priest': ['Druid', 'Druid'],
+      'the headman': ['Chief', 'Chief'], 'the priest': ['Druid', 'Druid'], 'the elder priest': ['Druid', 'Druid'],
+      'the high priest': ['Druid', 'Druid'], 'the mayor': ['Elder', 'Elder'],
+      'the innkeeper': [['Hosteller', 'Host'], ['Hosteller', 'Host']],
     },
     // re-keyed 2026-11-17 (BAR8 K-PEOPLE 14g, ruling BR14, C36170): the arabic lord is the pair Emir / Emira
     arabic: {
       'the eldest': ['Sheikh', 'Sheikh'], 'the village elder': ['Sheikh', 'Sheikh'], 'the headman': ['Sheikh', 'Sheikh'],
       'the lord': ['Emir', 'Emira'], 'the governor': ['Wali', 'Wali'], 'the royal governor': ['Wali', 'Wali'],
-      'the priest': ['Imam', 'Imam'], 'the elder priest': ['Imam', 'Imam'], 'the garrison commander': ['Qaid', 'Qaid'],
+      'the garrison commander': ['Qaid', 'Qaid'],
       'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'], // SOUTH ASIAN BUILD 1, U1 (E-150), in each of the five
+      'the chief magistrate': ['Chief Judge', 'Chief Judge'], 'the first councillor': ['Chief Notable', 'Chief Notable'],
+      'the impresario': [['Master of the Hall', 'Master'], ['Master of the Hall', 'Master']],
+      "the lord's appointee": ["Emir's Steward", "Emir's Steward"], 'the magistrate': ['Judge', 'Judge'],
+      'the doge': ['First Citizen', 'First Citizen'],
     },
-    norse: {
-      'the lord': ['Jarl', 'Jarl'], 'the headman': ['Jarl', 'Jarl'], 'the priest': ['Godi', 'Gydja'],
-      'the elder priest': ['Godi', 'Gydja'], 'the high priest': ['Godi', 'Gydja'],
-    },
+    norse: { 'the lord': ['Jarl', 'Jarl'] },
     slavic: {
       'the eldest': ['Starosta', 'Starosta'], 'the village elder': ['Starosta', 'Starosta'], 'the headman': ['Starosta', 'Starosta'],
       'the lord': ['Boyar', 'Boyarina'], 'the war-leader': ['Voivode', 'Voivode'], 'the commander': ['Voivode', 'Voivode'],
-      'the garrison commander': ['Voivode', 'Voivode'], 'the governor': ['Voivode', 'Voivode'],
+      'the garrison commander': ['Voivode', 'Voivode'], 'the governor': ['Voivode', 'Voivode'], 'the doge': ['Posadnik', 'Posadnik'],
     },
-    mesoamerican: { 'the lord': ['Tlatoani', 'Tlatoani'], 'the monarch': ['Huey Tlatoani', 'Huey Tlatoani'], 'the priest': ['Tlamacazqui', 'Tlamacazqui'],
-      'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'], },
-    south_asian: {
-      'the headman': ['Mukhiya', 'Mukhiya'], 'the lord': ['Raja', 'Rani'], 'the monarch': ['Maharaja', 'Maharani'], 'the priest': ['Purohit', 'Purohit'],
+    mesoamerican: {
       'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'],
+      'the barge master': ['Canoe Master', 'Canoe Master'], 'the cobbler': ['Sandal-Maker', 'Sandal-Maker'],
+      'the horse-coper': ['Trader', 'Trader'], 'the impresario': ['Master of the Hall', 'Master of the Hall'], 'the magistrate': ['Judge', 'Judge'],
+    },
+    south_asian: {
+      'the lord': ['Raja', 'Rani'], 'the monarch': ['Maharaja', 'Maharani'],
+      'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'],
+      'the impresario': [['Master', 'Master of the Hall'], ['Master', 'Master of the Hall']], 'the mayor': ['Chief', 'Chief'],
     },
     steppe: {
-      'the lord': ['Khan', 'Khatun'], 'the war-leader': ['Noyan', 'Noyan'], 'the occupying governor': ['Darughachi', 'Darughachi'],
+      'the lord': ['Noyan', 'Khatun'], 'the war-leader': ['Noyan', 'Noyan'], 'the occupying governor': ['Darughachi', 'Darughachi'],
       'the priest': ['Shaman', 'Shaman'],
       'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'],
     },
-    east_asian: { 'the lord': ['Daimyo', 'Daimyo'], 'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'], },
-    greek: { 'the mayor': ['Archon', 'Archon'], 'the commander': ['Strategos', 'Strategos'], 'the high priest': ['Hierophant', 'Hierophant'] },
+    east_asian: {
+      'the abbot': ['Head Monk', 'Head Nun'], 'the senior abbot': ['Head Monk', 'Head Nun'], 'the archdruid': ['Grove Keeper', 'Grove Keeper'], 'the grove elder': ['Elder', 'Elder'],
+      'the caravanserai keeper': [['Hostel Keeper', 'Host'], ['Hostel Keeper', 'Host']],
+      'the exchange master': [['Superintendent', 'Trade Superintendent'], ['Superintendent', 'Trade Superintendent']],
+      'the first councillor': [['Senior Elder', 'Elder'], ['Senior Elder', 'Elder']], 'the governor': ['Prefect', 'Prefect'],
+      "the lord's appointee": ['County Magistrate', 'County Magistrate'],
+      'the mayor': [['Ward Head', 'Chief Ward Head'], ['Ward Head', 'Chief Ward Head']],
+      'the tavern keeper': [['Host', 'Wine-House Keeper'], ['Host', 'Wine-House Keeper']],
+    },
+    greek: { 'the mayor': ['Archon', 'Archon'], 'the commander': ['Strategos', 'Strategos'] },
   };
   const seeds = Array.from({ length: 24 }, (_, i) => `seed-${i}`);
+  /** A pin's forms: one form, or the list of a pool's two. @param {string | string[]} pin */
+  const formsPinned = (pin) => (Array.isArray(pin) ? pin : [pin]);
 
   it('names only canonical cultures and only registered titles in scope; every canonical culture names one', () => {
     expect(Object.keys(FACE_HONORIFICS_BY_CULTURE).sort()).toEqual(Object.keys(PINS).sort());
@@ -229,7 +257,7 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
       }
     }
     expect(Object.keys(FACE_HONORIFICS_BY_CULTURE).sort()).toEqual([...CULTURES].sort());
-    expect(Object.values(PINS).reduce((n, t) => n + Object.keys(t).length, 0)).toBe(67); // SOUTH ASIAN BUILD 1, U1: 47 + 4 faith titles in each of the five
+    expect(Object.values(PINS).reduce((n, t) => n + Object.keys(t).length, 0)).toBe(81); // SOUTH ASIAN BUILD 1, U1: 47 + 4 faith titles in each of the five; NAMES PAIR 7: 14 struck, 28 added (family C)
   });
 
   it('every (culture, title) reads exactly its pinned forms by gender, through the resolver and the card door', () => {
@@ -237,11 +265,11 @@ describe('every culture-keyed honorific is pinned (item 14)', () => {
       expect(Object.keys(FACE_HONORIFICS_BY_CULTURE[culture]).sort(), culture).toEqual(Object.keys(titles).sort());
       for (const [title, [male, female]] of Object.entries(titles)) {
         const at = `${culture} ${title}`;
-        expect([...new Set(seeds.map((seed) => honorificOfTitle(title, 'male', seed, { culture })))], at).toEqual([male]);
-        expect([...new Set(seeds.map((seed) => honorificOfTitle(title, 'female', seed, { culture })))], at).toEqual([female]);
-        expect(honorificOfTitle(title, undefined, undefined, { culture }), at).toBe(male);
+        expect([...new Set(seeds.map((seed) => honorificOfTitle(title, 'male', seed, { culture })))].sort(), at).toEqual([...formsPinned(male)].sort());
+        expect([...new Set(seeds.map((seed) => honorificOfTitle(title, 'female', seed, { culture })))].sort(), at).toEqual([...formsPinned(female)].sort());
+        expect(honorificOfTitle(title, undefined, undefined, { culture }), at).toBe(formsPinned(male)[0]);
         const card = { id: 'npc_x', name: 'A B', gender: 'female', title: titleForHolder(title, 'female'), institution: { kind: 'house', key: 'K', name: 'K', title } }; // 127-14: the card carries the title a woman holder is born with (the door reads the sex from it)
-        expect(cardHonorificOf(card, { config: { culture }, institutions: [] }), at).toBe(female);
+        expect(formsPinned(female), at).toContain(cardHonorificOf(card, { config: { culture }, institutions: [] }));
         // the same card on a settlement with no culture reads the registry's pool, never the culture's form
         const fallback = cardHonorificOf(card, { config: {}, institutions: [] });
         expect(fallback, at).toBe(honorificOfTitle(title, 'female', 'npc_x::K'));

@@ -62,7 +62,7 @@ const KEEP = Object.freeze([
   ['r2r-thorp-0', 'Cosij Chan', 'male', 'the boat-headman', 'Headman Cosij Chan'],
   ['r2r-thorp-0', 'Cuauhtli Ahau', 'male', 'the camp foreman', 'Foreman Cuauhtli Ahau'],
   ['r2r-town-10', 'Tamara al-Hassan', 'female', 'the foundling-mother', 'Mother Tamara al-Hassan'],
-  ['r2r-hamlet-43', 'Indira Chatterjee', 'female', 'the headman', 'Mukhiya Indira Chatterjee'], // the culture's own word, unsexed
+  ['r2r-hamlet-43', 'Indira Chatterjee', 'female', 'the headman', 'Chief Indira Chatterjee'], // NAMES PAIR 7 (family C, N-72): the culture's cell struck, the registry's pool by the holder's word
 ]);
 
 describe('TAIL-TITLES-2 KT1 · the honorific takes the holder\'s word (one face, one word)', () => {

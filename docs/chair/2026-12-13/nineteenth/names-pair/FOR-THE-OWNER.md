@@ -153,3 +153,57 @@ Headman), the row names no office, as before.
 | Greek | city | City Council | Lord Mayor, ... | Lord Mayor (Archon), ... |
 
 Of 49 leaders across the 66 towns, 24 change; every culture has at least one.
+
+## The title before a person's name, old beside new (each culture's titles as the reading set them)
+
+Where a culture's own word was struck, the plain word prints. Where the reading's word is the name of another office in
+the same town (a "Magistrate" beside the town's magistrate), the other word of the title prints instead. In the same
+towns as above, four of each culture at each size, 178 of 7,892 people change; nothing else about any town changes.
+
+| culture | who | old | new |
+|---|---|---|---|
+| every culture | the labour house's master | Workhouse Master, Master of the Workhouse | Master, Master of the Labour House |
+| every culture but the Latin-inspired | the fencing or arms school's master | Lanista | Master |
+| Germanic-inspired | the free city's head | Doge | Burgomaster |
+| Germanic-inspired | the merchants' hall's master | Exchange Master, Master of the Exchange | Hall Master |
+| Germanic-inspired | the song school's master | Master, Master of the College | Song Master |
+| Latin-inspired | the high priest | Pontifex | High Priest or High Priestess |
+| Latin-inspired | the first magistrate | Mayor, Lord Mayor | First Magistrate |
+| Celtic-inspired | the headman | Chieftain | Chief |
+| Celtic-inspired | the first of the council | Mayor, Lord Mayor | Elder |
+| Celtic-inspired | the innkeeper | Innkeeper, Landlord or Landlady, Host | Hosteller, Host |
+| Arabic-inspired | the priest; the elder priest | Imam | Priest or Priestess; Elder Priest or Elder Priestess |
+| Arabic-inspired | the chief judge | Chief Magistrate, Chief Justice | Chief Judge |
+| Arabic-inspired | the head of the notables | First Councillor, Councillor | Chief Notable |
+| Arabic-inspired | the master of the hall | Impresario | Master of the Hall, Master |
+| Arabic-inspired | the emir's appointee | Bailiff, Lord's Bailiff | Emir's Steward |
+| Arabic-inspired | the judge | Magistrate, Justice | Judge |
+| Arabic-inspired | the free city's head | Doge | First Citizen |
+| Norse-inspired | the headman | Jarl | Headman or Chief |
+| Norse-inspired | the priest, the elder priest, the high priest | Godi or Gydja | Priest or Priestess (and the elder and high forms) |
+| Slavic-inspired | the free city's head | Doge | Posadnik |
+| Mesoamerican-inspired | the lord | Tlatoani | Lord or Lady |
+| Mesoamerican-inspired | the monarch | Huey Tlatoani | King or Queen, Sovereign |
+| Mesoamerican-inspired | the priest | Tlamacazqui | Priest or Priestess |
+| Mesoamerican-inspired | the canoe master | Bargemaster, Master of Barges | Canoe Master |
+| Mesoamerican-inspired | the sandal-maker | Cobbler, Master Cobbler | Sandal-Maker |
+| Mesoamerican-inspired | the pack-animal trader | Horse-Coper, Horse-Dealer | Trader |
+| Mesoamerican-inspired | the master of the hall | Impresario | Master of the Hall |
+| Mesoamerican-inspired | the judge | Magistrate, Justice | Judge |
+| South-Asian-inspired | the headman | Mukhiya | Headman or Chief |
+| South-Asian-inspired | the priest | Purohit | Priest or Priestess |
+| South-Asian-inspired | the master of the hall | Impresario | Master, Master of the Hall |
+| South-Asian-inspired | the head of the five | Mayor, Lord Mayor | Chief |
+| Steppe-inspired | the lord of a noble house, a man | Khan | Noyan (a lady stays Khatun) |
+| East-Asian-inspired | the lord | Daimyo | Lord or Lady |
+| East-Asian-inspired | the hostel keeper | Caravanserai Keeper, Host | Hostel Keeper, Host |
+| East-Asian-inspired | the trade superintendent | Exchange Master, Master of the Exchange | Superintendent, Trade Superintendent |
+| East-Asian-inspired | the senior elder | First Councillor, Councillor | Senior Elder, Elder |
+| East-Asian-inspired | the prefect | Governor, Lord Governor | Prefect |
+| East-Asian-inspired | the county magistrate | Bailiff, Lord's Bailiff | County Magistrate |
+| East-Asian-inspired | the chief ward head | Mayor, Lord Mayor | Ward Head, Chief Ward Head |
+| East-Asian-inspired | the wine-house keeper | Taverner, Landlord or Landlady, Host | Host, Wine-House Keeper |
+| Greek-inspired | the high priest | Hierophant | High Priest or High Priestess |
+
+Standing as they were: the Celtic-inspired "Druid" and the Steppe-inspired "Shaman" for their priests, and every other
+culture's title not in this table.

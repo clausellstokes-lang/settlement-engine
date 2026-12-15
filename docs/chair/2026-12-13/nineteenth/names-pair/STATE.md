@@ -1067,3 +1067,117 @@ start file's rule). Every unit built is pushed: batch 7b (the measure by message
 5. Scratch to rebuild (never committed): a base worktree OUTSIDE the repository at the previous tip, `node_modules`
    linked; run the named files there and on the cure with `--reporter=json --outputFile=<file>` and diff the failed case
    names. A measure probe lives under `tests/` for its run and is deleted after it.
+
+# NAMES PAIR 7
+
+A builder seat of the twentieth chair (the chair is session_01ACmDYYYmz4JBoaSY4q4gBe), the successor of NAMES PAIR 6 by
+pointer, WITH A SECURITY ARM. Start file: `docs/chair/2026-12-14/twentieth/prompts/START-NAMES-PAIR-7.txt` on the record at
+`021ddb9b966a` (sha256 `26f16287...0cb8`, matched at seating). Seated at about 05:42 UTC on 2026-12-15 at `8d2486b5b472`
+(checked letter for letter). This seat's session: session_01ACmDYaxihL53STTL43mjb2. My units: NAMES PAIR 6's RESUME PLAN
+units 5, 6 again and 7, and no more (the release bar).
+
+## THE UNITS
+
+| unit | what | sha |
+|---|---|---|
+| base | the three gates and the named guards at `8d2486b5b472` (below) | no commit |
+| unit 5 | THE HONORIFICS' CELLS: family C's A and D cells, the stored word gives way to the reading's word | (this commit) |
+
+## THE BASE (at `8d2486b5b472`)
+
+- The three gates: the type ratchet 167 (ceiling 167); the strict domain gate 1113 (ceiling 1113); the linter 0 errors, 40
+  warnings. All exit 0. They equal NAMES PAIR 6's.
+- By name: the edge guard, `officePairWithheld`, `doorFormsWithheld`, and the ten `officeFace*` files: 13 files, 46 of 46
+  green. Sent to the chair at 05:48 UTC.
+
+## UNIT 5: THE HONORIFICS' CELLS (the title before a name)
+
+`src/data/faceHonorifics.js`, by family C's table (`FOR-THE-BUILDER.md` of WORDS CHECK 1 at `19618035001c`, its A and D
+cells), N-72 point 2 with (c), (d), (e), N-73 point 1 (a), and the earlier entries' ruled words standing as ruled (N-12
+point 4 (e), N-34 point 6 (c), N-40 point 4 (b)).
+
+- THE REGISTRY (every culture): the labour house's master "Master", "Master of the Labour House" (N-72 (c)); the arms
+  school's master "Master" (N-40 point 4 (b)), the Latin-inspired cell keeping "Lanista".
+- STRUCK, the registry's pool prints (14 cells): Latin high priest "Pontifex"; Greek high priest "Hierophant"; Norse
+  headman "Jarl" and the three priests "Godi" / "Gydja" (N-73 point 1 (a), (b) (v)); Arabic priest and elder priest "Imam";
+  Mesoamerican lord "Tlatoani", monarch "Huey Tlatoani", priest "Tlamacazqui"; South-Asian headman "Mukhiya", priest
+  "Purohit"; East-Asian lord "Daimyo".
+- RE-WORDED: Celtic headman "Chieftain" to "Chief"; Steppe lord, a man, "Khan" to "Noyan" (a lady "Khatun" stands).
+- ADDED (28 cells, keyed by the stored face, the honorific the culture's ruled face takes): Germanic doge "Burgomaster",
+  exchange master "Hall Master", college master "Song Master"; Latin mayor "First Magistrate", lanista "Lanista"; Celtic
+  mayor "Elder", innkeeper "Hosteller", "Host"; Arabic chief magistrate "Chief Judge", first councillor "Chief Notable",
+  impresario "Master of the Hall", "Master", lord's appointee "Emir's Steward", magistrate "Judge", doge "First Citizen";
+  Slavic doge "Posadnik"; Mesoamerican barge master "Canoe Master", cobbler "Sandal-Maker", horse-coper "Trader", impresario
+  "Master of the Hall", magistrate "Judge"; South-Asian impresario "Master", "Master of the Hall", mayor "Chief"; East-Asian
+  caravanserai keeper "Hostel Keeper", "Host", exchange master "Superintendent", "Trade Superintendent", first councillor
+  "Senior Elder", "Elder", governor "Prefect", lord's appointee "County Magistrate", mayor "Ward Head", "Chief Ward Head",
+  tavern keeper "Host", "Wine-House Keeper".
+- FIRST, THE MEASURE OF BIRTHS (the generators reach this file through `seatKeeper`, `cardDoor`, `patronage` and `ties`):
+  264 births, every culture at every size, four seeds each (`np2-<culture>-<size>-<n>`), each record's sha256 on the base
+  (twice: equal) and on the cure: 264 OF 264 EQUAL. NO BIRTH MOVES.
+- WHAT PRINTS (by execution over the same births, the card door's honorific of every card with a house): 178 of 7,892 born
+  cards change, each by a cell above. Never met in those births: the mayor's faces (Latin, Celtic, South-Asian,
+  East-Asian), the Arabic judge, first councillor and doge, the Slavic and Germanic doge, the Mesoamerican horse-coper.
+- WORDS: released from red first (COMMON 16 (c)): the pins moved in this commit (SIGNED below).
+- NAMED FILES (61 test files that read the honorific, directly or through the card door, the keeper or patronage, with the
+  edge guard, `doorFormsWithheld`, `officePairWithheld` and the `officeFace*` files: 849 cases): on the cure 26 red, on a
+  base worktree at `8d2486b5b472` the same 26, case for case (the base's own: `cultureTrueGrid.sex`, `holderOfSeat`,
+  `seatKeeperContender`, `bar2PeoplePowers`, `ruinFilterRoster.walker`, the holder test's MOVE row and their like). The
+  guarantee's two files and the edge guard green. No import changes: no edge.
+
+## SIGNED BY THE SEAT (N-96)
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/data/faceHonorifics.test.js` (the whole-table pin) | 67 cells; the SCOPE of leadership, faith and warden titles | 81 cells (14 struck, 28 added, each named above); SCOPE adds the 15 stored faces family C's D cells key on; a pool of two forms pinned as its list | unit 5 |
+| `tests/data/faceHonorifics.test.js` (the owner's two) | Norse headman "Jarl"; Norse priest "Godi" / "Gydja" | the registry's pool | N-73 point 1 (a), (b) (v) |
+| `tests/data/faceHonorifics.test.js` (no cell reads the registry) | Celtic mayor | Celtic governor | the Celtic mayor now has a cell |
+| `tests/data/faceHonorificsHolder.test.js` (KEEP row) | "Mukhiya Indira Chatterjee" | "Chief Indira Chatterjee" | the South-Asian headman's cell struck |
+| the reading's word that is another office's own name | Latin mayor "Magistrate"; South-Asian mayor "Headman"; East-Asian lord's appointee "Magistrate"; Arabic lord's appointee "Steward" | the cell's other word alone: "First Magistrate" (the ruled face's own words), "Chief", "County Magistrate", "Emir's Steward" | BAR6-PEOPLE 10c: an honorific never names another office; the guard would refuse the word, or keep it in a pool of one |
+| the "own of the age" words beside a reading's plain word (South-Asian mahattara) | (not printed) | not built in the honorific | an honorific holds one word; N-72 point 2 names the reading's word for its cell |
+| a faith's own word the table left standing | Celtic "Druid"; Steppe "Shaman" | stand | N-12 point 4 (e) (Shaman stands), N-19 point 6 (a) (the druid's words held); N-73 point 1 (a) names two cells, both built |
+
+## LISTED FOR THE JOIN'S ONE SIGNING
+
+- Nothing: no golden row, no stored picture, no pin re-taken.
+
+## THE CHAIR'S ENTRIES READ SINCE SEATING
+
+T-1, T-16 point 4, T-21 point 7, T-38, T-39 point 7 (briefs me), T-44 point 11, read at seating on the record at
+`021ddb9b966a`.
+
+## FOR THE ONE WHO MERGES (every file outside docs this seat changed)
+
+- `src/data/faceHonorifics.js` (the registry's two pools; the culture overlay). `lane/south-asian-build-2026-12-13` writes
+  the same overlay (the druid's and the church's cells of five cultures): the two meet cell by cell, no cell in common but
+  the Mesoamerican abbot's (theirs "Head Priest") and its neighbours' lines; both sides stand.
+- Tests: `tests/data/faceHonorifics.test.js` (the pins), `tests/data/faceHonorificsHolder.test.js` (one row).
+
+## NAMED, NOT BUILT
+
+- The tie rows of the relationships tab, and the ties' index text of the search (`dossierSearch.js:360`): waiting on the
+  join (T-21 point 7 (e)).
+- A person's label in an event's line: the veil's lane's (T-16 point 4).
+- Optional, on the chair's word: the narration's face by a door that faces an office being taken (NAMES PAIR 5, batch 6).
+- Seen beyond the table, one line: on the joined tree the names' rows rename further faces whose honorific family C's
+  table does not reach (the doge's "the first citizen" in four cultures, the Norse "the chieftain", the Arabic "the town
+  head"); the Steppe monarch's own word (N-34 point 6 (c)); a row for a reader.
+- Units 6 again, 7 (next), 9 and 10 of START-NAMES-PAIR-1 (9 and 10 are not this seat's units).
+
+## RESUME PLAN (current at every push; a successor on another account starts here alone)
+
+1. Deepen; `git fetch origin lane/names-pair-2026-12-14`, stand on its tip; `npm ci`. Read COMMON-TWENTIETH and
+   START-NAMES-PAIR-7 on the record (`lane/chair-2026-11-08`), and by pointer START-NAMES-PAIR-6, -5, -4, -3, -2, -1; this
+   STATE whole; every chair entry newer than T-44 that names this seat or lane. Run by name: the edge guard,
+   `tests/security/officePairWithheld.test.jsx`, `tests/security/doorFormsWithheld.test.js`,
+   `tests/domain/people/officeFace*.test.*`, `tests/data/faceHonorifics*.test.js`. The base figures above are this tree's.
+2. UNIT 5: BUILT AND PUSHED (this section).
+3. NEXT: unit 6 again, the cross-table on the set cells (N-72 point 5): over births of every culture at every size, in one
+   town's dossier no two cards of different offices print one word (the office's word as unit 6 of NAMES PAIR 6 read it,
+   AND the honorific before the name); a pair found is a STOP with the pair. Known and ruled, not a stop: the Steppe lord
+   and war-leader both "Noyan" (N-34 point 6 (c)). Then unit 7 (the house's pair, START-NAMES-PAIR-1 unit 7, with
+   `tests/security/doorFormsWithheld.test.js` riding). A unit that cannot close whole inside the line is not begun.
+4. Scratch to rebuild (never committed): a base worktree OUTSIDE the repository at the previous tip, `node_modules` linked;
+   a probe under `tests/` that births `np2-<culture>-<size>-<n>` (n 0 to 3) with DEFAULT_CONFIG, `random_trade`,
+   `random_threat`, magic, `grounded`, and writes each record's sha256 and gzipped record; a second probe that reads the
+   records and prints each card's `cardHonorificOf` and `faceNameOf`. Each deleted after its run.
