@@ -60,14 +60,102 @@ raw 1,307,929 -> 1,308,188 (+259), gzip 411,469 -> 411,522 (+53), Brotli 344,588
 `index` (the config's listing of three pages, `viewPage`'s line for the Library, App's condition on main's padding).
 THE GZIP FIGURE RISES: A KEPT STOP, sent to the chair after the pictures are pushed.
 
+## UNIT 4: THE PICTURES (00:56 UTC on 2026-12-15)
+
+Twenty pairs, old at the left, under `pictures/` with `pictures/OLD-NEW.md` (which tree each side was taken on, each
+pair in a person's words, the finds, the bands). FOUR FAULTS OF THE GROUND WERE FOUND IN THEM BY LOOKING, AND CURED ON
+THE LANE BEFORE THE PUSH, each with the case `e2e/dossier-ground.spec.js` green 8 of 8 after it:
+1. `aae13e38ef`: the border image's middle painted paper over the whole box, covering the bookmarks' margin, which that
+   lane leaves to the picture. The image is sliced to its ring: drawn past the box alone.
+2. `bc1091a7b0`: at a shared page's end the footer hid the paper's foot band. On the dossier's sheet main ends with
+   room for the band and the wash's own 44 px of picture (36 on a phone): the page grows at its foot, nothing above
+   it moves (179 px at the desk, 144 on a phone).
+3. `687918be75`: the card's colour past the box stood whiter than the rebuilt tabs' page tone inside it. The outline's
+   paper is the page tone's token (`semantic.pageBg`, `--sem-page-bg`, the wash's own paper).
+4. `4a3eef8023`: the unpainted edge pixel showed the card's lighter paper as a 1 px rim. The ring covers that pixel.
+The first paint was measured at `429b14982d`; the four cures touch only the lazy sheet, the generated outline and the
+generator (which does not ship), so `index` is unchanged by them.
+
+## THE CHAIR'S RULING ON THE MEASURE (its file, the entry after T-30, point 7), AND THE LIBRARY'S UNIT
+
+Read on the record at `577d96159e`: the form and the bands SIGNED; the first paint signed in advance up to 150 bytes a
+compressed figure for the three pages' rows in the eager table and the wash's names alone; the cases moved off today's
+ground are form, each with a signed line. TWO DIFFERENCES FROM THE SIGNED FORM, each found by the pictures (unit 4):
+the paper past the box is the page tone (`--sem-page-bg`), not the card's colour; and the page grows at its foot by the
+room for the paper's foot band. Both put to the chair with the STOP.
+THE LIBRARY'S UNIT (point 7 (c)): `src/components/settlementDetail/SettlementDossierHero.jsx`, the saved page's
+wrapper takes the made page's cap (`PAGE_MAX`), centred, in read mode as in edit mode (its bottom margin kept in read
+mode); nothing else on the page is touched. Its tests by name green (`settlementDossierHeroLiveState`, `dossierBarLive`,
+`dossierFrameSwitch`, `loadingNarrationRatchet`: 33 of 33); the case's two saved faces green. NOT YET MEASURED IN A
+BROWSER and NOT PICTURED: the saved box at 1366 is then 1,200 wide with 83 px margins by the cap's own arithmetic.
+
+## THE STOP SENT
+
+THE FIRST PAINT'S GZIP FIGURE (+53, Brotli -26, raw +259, all in `index`) carries, beside the table's rows and the
+wash's names, `viewPage`'s one line for the Library's pages and App's one condition on main's padding: content beyond
+the signed bounds, so a stop by the ruling's own words.
+
+## FOR THE JOINER
+
+Files outside docs: `src/App.jsx` (one condition on main's padding), `src/components/OutputContainer.jsx` (the card's
+own line, and two imports of the wash's sheets), `src/config/pageBackgrounds.js`, `src/styles/siteWash.css`,
+`src/styles/wash/wash-dossier.css` (generated), `scripts/generate-wash-outlines.mjs`, `e2e/dossier-ground.spec.js`,
+`tests/config/viewGrounds.test.js`, `tests/config/viewPages.test.js`, `tests/build/washOutlines.test.js`,
+`tests/components/createFormFrame.test.jsx`.
+SHARED WITH THE BOOKMARKS' LANE (`lane/first-screen-2026-12-14`): THE CARD'S OWN LINE in `OutputContainer.jsx`
+conflicts (measured on the scratch tree). The union is both classes (`lk-dossier-card dossier-ground`), the bookmarks'
+`--lk-dossier-paper`, and this lane's edge by longhands (`borderStyle: 'solid', borderWidth: 1, borderColor:
+'transparent'`; the shorthand would reset the border image, and that lane's sheet gives the card a hairline border the
+inline colour must outweigh). THE PAPER'S EDGE AND BANDS FOR THE BOOKMARKS TO EXTEND, on the washed wrapper
+`.page-wash[data-wash="dossier"]`: `--wash-paper` (the paper image), `--wash-dl`, `--wash-dr`, `--wash-db` (the bands
+past the box), `--wash-dt` (the head's soft corners), `--wash-paper-slice`, `--wash-paper-band`, `--wash-paper-reach`
+(the ring the card draws). The paper's colour is `--sem-page-bg`. Where the bookmarks' margin stands the dossier's band
+on that side lies past the margin's outer edge (OLD-NEW.md, finds): their step 2.
+SHARED WITH THE LOOK'S LANES: none of their files.
+
+## THE CHAIR'S WORDS RECEIVED AT THE CLOSE (three messages, read 01:08 UTC on 2026-12-15; its file carries them)
+
+1. (00:20) THE MEASURE RULED (T-32 point 7): form, bands, cases moved as form, first paint bound; ALSO: the chair takes
+   the owner's pictures itself on its joined preview; a builder makes NO scratch tree and NO owner's picture, only a
+   few proof pictures of the NEW ground alone on its own lane (made 1366 and 1920 top and foot, shared 1366, players'
+   link 1366, phone 390), each looked at. THE MOCK IS THE TARGET: `src/components/organic/samples/look/`
+   (`LookOverview.jsx :: LookFrame`) and `docs/chair/2026-12-11/eighteenth/look-frame/pictures/r2/r4-draft-as-ruled-1440.png`.
+   This seat had already taken and pushed the twenty pairs (`pictures/`) before the message reached it.
+2. (00:41) THE GROUND AT `429b14982d` SIGNED; THE GZIP +53 IS INSIDE THE BOUND, NOT A STOP (the STOP sent by this seat
+   is withdrawn by that ruling); the pin moves by that figure alone.
+3. (01:06) FOUR FINDS ON THE CHAIR'S JOINED PREVIEW, each a cure red first BEFORE the Library's unit:
+   (1) ONE PAPER: on a settlement's page the card's own background and the tab panel's own ground (the wrapper with
+   `minHeight: 300`, today `swatch['#FAF8F4']`) follow the look's page paper by its token, as the band now does
+   (`687918be75` already floods the band with `--sem-page-bg`); prove by painted pixels across the box's edge at three
+   heights a side and the foot: no step beyond the dissolve's own. (2) NO HARD SIDES UNDER THE DARK BAR: the side bands
+   whole from the box's very top: this wash takes NO HEAD BAND (generator SETTINGS `dossier`: head 0). (3) THE FOOT:
+   measure and propose ONE of two (the page's bottom room grown so the band dissolves above the foot bar with "Save
+   with a free account" and "Buy this dossier" wholly on paper; or the band shortened to the room there is, the
+   buttons wholly on the picture), two pictures side by side to the chair, BUILD NEITHER BEFORE ITS WORD. NOTE: this
+   seat's `bc1091a7b0` already grew the room (179 px desk); tell the chair, and revert it if the word is the second.
+   (4) not this lane's; say nothing of it in files. ALSO: the owner struck the bookmarks' margin inside the card; the
+   generator is asked for a SECOND NAMED OUTLINE (a small box, three free sides, its own bands and frequency), a small
+   commit of its own after find 1, its name sent to the chair.
+THE LIBRARY'S UNIT (`72268fd44b`) WAS BUILT BEFORE MESSAGE 3 REACHED THIS SEAT; the chair's order puts it after the
+four finds. It is a one-line change in `SettlementDossierHero.jsx`: keep it unless the chair says otherwise, and owe
+its measure (the bar, the list, the controls before and after) by the ruling's condition.
+
 ## RESUME PLAN
 
 A successor on another account starts here alone:
-1. `git fetch origin lane/dossier-ground-2026-12-14` and check out its tip; read COMMON-TWENTIETH, the start file and
-   T-30 on the chair's record (`lane/chair-2026-11-08`), then this file.
-2. Units 1 to 3 are pushed. Open: unit 4 (the pictures on a scratch tree, never pushed: this lane's tip merged with
-   `lane/switch-tabs-b-2026-12-14` at `973edf45796178649c074265a93b3f13811a403f`, `lane/look-summary-2026-12-14` at
-   `a3ee09a3997914e5ad9ee19439f2e5ebdaa9a86d` and `lane/first-screen-2026-12-14`'s tip if beyond `674e8530a0b2`; the
-   old side the same tree without this lane's change), the STOP on the gzip rise, unit 5 (the after-runs), unit 6.
+1. `git fetch origin lane/dossier-ground-2026-12-14`, check out its tip, `npm ci`; read COMMON-TWENTIETH, the start
+   file, T-30 and T-32 (and the chair's later entries naming DOSSIER GROUND) on `lane/chair-2026-11-08`, then this file.
+2. In order: the four finds of the chair's message 3 above (find 1, find 2, the foot's proposal, then the second
+   outline); then the Library unit's measure; then unit 5 (by name the security folder's files that mount the page,
+   the page's own tests, `tests/lint` and `tests/design` whole against the base's red titles, `e2e/arrow-header.spec.js`'s
+   made-settlement case, the dropped frames of a long tab by T-30 (g)); then the proof pictures of message 1; then
+   unit 6 (the close: SIGNED BY THE SEAT, FOR THE CHAIR'S SIGNING, FOR THE ONE SIGNING, NOT BUILT).
 3. The browser case runs through a scratch config never committed: the repository's `playwright.config.js` with
    `launchOptions.executablePath: '/opt/pw-browsers/chromium'`, workers 1, the first two web servers, traces off.
+   Builds for pictures: `node docs/chair/2026-12-08/seventeenth/rebuild-guard/tools/proofPages.mjs build --tree . --work <dir>`;
+   pages set up with `e2e/support/pageProof.js` (prepare, settle, ACTIONS.forgeTown); faces asserted by name.
+4. SIGNED BY THE SEAT (N-96), so far: `tests/build/washOutlines.test.js` (the law's anchor: the image's own
+   declaration, `--wash-paper` for a paper outline); `tests/config/viewGrounds.test.js` (the widths three; `generate:null`
+   listed on the dossier's wash); `tests/config/viewPages.test.js` (the Library's pages in ADDRESS_OF and the names);
+   `tests/components/createFormFrame.test.jsx` (a made settlement on the dossier's wash). FOR THE CHAIR'S SIGNING: the
+   same four, old (today's ground) beside new (the dossier's wash).

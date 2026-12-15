@@ -28,7 +28,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, unlinkSync, exists
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WASH_NAMES } from '../src/config/pageBackgrounds.js';
-import { swatch } from '../src/design/tokens.js';
+import { semantic } from '../src/design/tokens.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const OUT_DIR = join(ROOT, 'src/styles/wash');
@@ -38,10 +38,10 @@ export const FINAL = Object.freeze({ slope: 1.7, amp: 1.25, f: 0.0028, oct: 2, s
 // whose paper is the dossier's own, drawn past the dossier's box as the box's border image (src/styles/siteWash.css,
 // section 6). Its side bands are sized for the dossier's own margins, which are narrower than the reading sheets';
 // its head band softens the paper's corners beside the dark bar, inside the box's height. `paper`: the outline is
-// written as an image of the paper itself, in the dossier's own paper colour (the token the card paints), and not as
-// a mask; on a phone its sides are flat paper reaching `reach` px past the box, to the window's edge and beyond.
+// written as an image of the paper itself, in the site's page tone (the token `--sem-page-bg`, the wash's own paper,
+// which the rebuilt dossier's tabs paint inside the box), and not as a mask; on a phone its sides are flat paper reaching `reach` px past the box, to the window's edge and beyond.
 export const SETTINGS = Object.freeze({
-  dossier: Object.freeze({ ...FINAL, side: [36, 44], head: [56, 72], foot: [120, 140], paper: swatch['#FFFBF5'], reach: 32 }),
+  dossier: Object.freeze({ ...FINAL, side: [36, 44], head: [56, 72], foot: [120, 140], paper: semantic.pageBg, reach: 32 }),
 });
 // The phone: where the head band looks into the painting, chosen by eye in the sample for three pages; any other
 // page keeps the centre top.
@@ -80,6 +80,13 @@ export function svg(p, flood = '#fff') {
     + `<g filter="url(#f)"><g mask="url(#y)"><rect width="100%" height="100%" fill="#fff" mask="url(#x)"/></g></g></svg>`;
 }
 
+/** A paper outline's ring: the image is sliced and drawn ONLY past the box (its sides and its foot; nothing above it and
+ *  nothing over it), so the box's own ground stays its own, and over the box's one edge pixel, which keeps no line
+ *  (`--wash-paper-reach`, the outset; `--wash-paper-band`, the widths, one pixel deeper; `--wash-paper-slice`, the
+ *  slice in the image's px, as deep as the widths). */
+const ring = (l, r, b) => `--wash-paper-slice: 0 ${r + 1} ${b + 1} ${l + 1}; --wash-paper-band: 0 ${r + 1}px ${b + 1}px ${l + 1}px; `
+  + `--wash-paper-reach: 0 ${r}px ${b}px ${l}px;`;
+
 /** The outline of one name: its parameters, both masks, and the stylesheet the product imports. */
 export function outline(name) {
   if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) throw new Error('wash name must be lower-case letters, digits and dashes: ' + name);
@@ -98,9 +105,9 @@ export function outline(name) {
     + `   run the script; \`--check\` fails on drift (tests/build/washOutlines.test.js). Imported by the page that stands on it.\n`
     + `   wash-${name}: page seed ${p.seed} (FNV-1a of "${name}:wash"), sides ${p.dl}/${p.dr}, head ${p.dt}, foot ${p.db}, freq ${p.fx} ${p.fy}; ${own ? `its own settings, ${own.paper ? 'the paper itself' : 'a mask'}` : 'final settings A'} */\n`
     + `${sel} {\n  --wash-dl: ${p.dl}px; --wash-dr: ${p.dr}px; --wash-dt: ${p.dt}px; --wash-db: ${p.db}px;\n`
-    + `  ${prop}: ${desk};\n}\n`
+    + `  ${prop}: ${desk};${own?.paper ? `\n  ${ring(p.dl, p.dr, p.db)}` : ''}\n}\n`
     + `@media (max-width: 600px) {\n  ${sel} { ${own?.paper ? `--wash-dl: ${own.reach}px; --wash-dr: ${own.reach}px; ` : ''}--wash-dt: ${pp.dt}px; --wash-db: ${pp.db}px;\n`
-    + `    ${prop}: ${phone};${pos ? ` --wash-phone-pos: ${pos};` : ''} }\n`
+    + `    ${prop}: ${phone};${pos ? ` --wash-phone-pos: ${pos};` : ''}${own?.paper ? `\n    ${ring(own.reach, own.reach, pp.db)}` : ''} }\n`
     + `}\n`;
   return { name, params: p, phone: pp, desk, phoneMask: phone, css };
 }
