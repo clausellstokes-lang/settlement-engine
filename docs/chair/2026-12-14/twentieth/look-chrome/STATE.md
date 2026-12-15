@@ -58,6 +58,15 @@ and reddened once on the player view's People (a page that grew after the step, 
 not a throw; the walk now reads the end the wheel met. HOW A LANE RUNS IT: as the RESUME PLAN's step 2 words it,
 `npx playwright test --config <scratch> dossier-wheel.spec.js -g "THE WALK"` (about a minute and a half).
 
+## UNIT 4, THE FRAME BESIDE ITS MOCK, IN WORDS (CONFIRMED, 02:16 to 02:24 UTC)
+`FRAME-BESIDE-MOCK.md` in this folder: twelve rows (built, mock), measured in the browser at 1440 by 900 on the draft
+at arrival, the mock being its committed SSR fixture `docs/samples/organic-craft/look-frame-rail-draft-city.html`
+served with the product's faces. NOTHING CHANGED. Rows 1 to 6 are the dark bar (the boxed "Back" and the three boxed
+verbs in it, which the mock sets as quiet verbs in the rail's "Actions"; "How it was made" beside the mock's "How this
+was simulated"; the name's face and size; the line under it); rows 7 to 12 the search and the index (the slip's size and
+gap, the clear once typed, the idle tabs' ink, the widths that are the sheet's). No picture is pushed: two screenshots
+were taken in scratch for the measure alone.
+
 ## LOOK CHROME 2: FOR THE JOINER (every file outside docs, a row a file)
 | File | What |
 |---|---|
@@ -90,9 +99,8 @@ named, not changed).
    --strictPort` with `VITE_SUPABASE_URL=https://mock.supabase.co`, `VITE_SUPABASE_ANON_KEY=mock-anon-key-for-e2e`,
    `VITE_E2E_LOCAL_DATA=false`.
 3. Unit 3 is DONE at this lane's tip (above).
-4. Units 4 (the frame beside `samples/look/LookOverview.jsx :: LookFrame` and the picture
-   `docs/chair/2026-12-11/eighteenth/look-frame/pictures/r2/r4-draft-as-ruled-1440.png`, a table of differences,
-   nothing changed), 5 (the timeline's first word, measured on History's sample) and 6 (the close) as the start file.
+4. Unit 4 is DONE (`FRAME-BESIDE-MOCK.md`). Units 5 (the timeline's first word, measured on History's sample beside the
+   mock's own picture; cure in the device only if the mock sets it inside the text edge) and 6 (the close) as the start file.
 
 Seated 2026-12-14 (seating read about 22:00 UTC). Start file `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-CHROME-1.txt`
 on the record at `2219cf0874a7`, sha256 `6e85e70c7ea09d56f0e114df47db45a2231e547d734f2967f8bc0b38f457f6eb` (matched).
