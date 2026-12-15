@@ -52,6 +52,7 @@ const town = (/** @type {string} */ seed) => { if (!towns.has(seed)) towns.set(s
 /** @param {any} t @param {'economics'|'magic'} tab @returns {string} */
 const textOf = (t, tab) => {
   const { container, unmount } = render(tab === 'economics' ? <EconomicsTab settlement={t} narrativeNote={null} /> : <MagicTab settlement={t} />);
+  container.querySelectorAll('.lk-account__note').forEach((n) => n.before(' ')); // THE SWITCH (T-19): the account sets a row's note as its own block; read as one line
   const out = container.textContent || '';
   unmount();
   return out;
@@ -75,11 +76,11 @@ const NOT = /** @type {const} */ ([
   ['r2s-under_siege-hamlet-2', 'economics', 'Many households go short, and a bad season would bring real hunger.', 'Many households go short, and hunger is already here.', 'Many households go short, and hunger is already here.'],
   ['r2s-famine-town-2', 'economics', 'Law enforcement, patrol and gate control here depend on iron', 'Law enforcement and patrol here depend on iron (no gate, no wall)', 'Law enforcement and patrol here depend on iron'],
   ['r2s-under_siege-town-1', 'economics', 'Law enforcement, patrol and gate control here depend on iron from outside', 'Law enforcement and patrol here depend on iron from outside', 'Law enforcement and patrol here depend on iron from outside'],
-  ['r2s-under_siege-town-0', 'economics', 'Contributes to Entrepôt Trade - 11% of income', 'silent: the siege stopped the card', 'Curtailed by the siege.'], // anchor re-keyed by identity 2026-11-16 (BAR6-ECON, 8d.income): the sibling card's share (Iron & Metalwork) is the siege's now, so its card's line is silent and the share's own mark is the sibling
+  ['r2s-under_siege-town-0', 'economics', 'Contributes to Entrepôt Trade, 11% of income', 'silent: the siege stopped the card', 'Curtailed by the siege.'], // anchor re-keyed by identity 2026-11-16 (BAR6-ECON, 8d.income): the sibling card's share (Iron & Metalwork) is the siege's now, so its card's line is silent and the share's own mark is the sibling
   // settled at the merge of the joined line at 17e38c547 (TAIL-CLOSE-DISPLAY-1): the record's shares moved 4 -> 5 and 13 -> 14
   // at 837cad90 (TAIL-DEFECON-2 5f67f382d, TAIL-DEFECON-3 2ac50c55d) and back to 4 and 13 on JOIN-9's points (measured by the
   // record at the merged tree; the point not traced here); the same card, the famine still silences it
-  ['r2s-famine-town-1', 'economics', 'Contributes to Grain Sales - 4% of income', 'silent: the famine failed the grain', 'Contributes to Entrepôt Trade - 13% of income'],
+  ['r2s-famine-town-1', 'economics', 'Contributes to Grain Sales, 4% of income', 'silent: the famine failed the grain', 'Contributes to Entrepôt Trade, 13% of income'],
   // PINNED 2026-11-18 (LEFT-KEYS K3, the chair's rulings BR11 and BR12): the TRUE claim on the anchor of the retired KEEP row
   // below. Under a siege the town's own ground is curtailed too, and so are the houses that work its material (BR11): the
   // besieged forge's card claims no share now, and its share prints the siege's mark (the share is still 2% on the record).
@@ -100,7 +101,7 @@ const KEEP = /** @type {const} */ ([
   ['r2r-village-25', 'magic', 'Reliance on magic: None'], // BAR2-LABELS LB1 (2026-11-15): its one dependent a food note the card does not print (no provision): re-keyed
   ['r2s-famine-town-2', 'economics', 'Many households go short, and hunger is already here.'],
   ['r2r-town-6', 'economics', 'Law enforcement, patrol and gate control here depend on iron brought in'],
-  ['r2s-famine-town-1', 'economics', 'Contributes to Entrepôt Trade - 13% of income'], // the same card: 13 -> 14 at 837cad90 (TAIL-DISPLAY-ECON-5's re-key), back to 13 on JOIN-9's points (settled at the 17e38c547 merge)
+  ['r2s-famine-town-1', 'economics', 'Contributes to Entrepôt Trade, 13% of income'], // the same card: 13 -> 14 at 837cad90 (TAIL-DISPLAY-ECON-5's re-key), back to 13 on JOIN-9's points (settled at the 17e38c547 merge)
   // RE-KEYED BY IDENTITY (TAIL-DISPLAY-ECON-4, the chair's ruling X25.1): batch 2's silence gave way to the crisis leaf
   // (`crisisStoppedRow.js`), whose table holds the forge and the mine at work under a siege ("Iron & Metalwork": NONE);
   // the Income Sources row prints the same share unmarked. The same town, the same line: it prints again.

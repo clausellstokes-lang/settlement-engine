@@ -49,6 +49,7 @@ const town = (/** @type {string} */ seed) => { if (!towns.has(seed)) towns.set(s
 /** @param {any} t @param {'economics'|'magic'} tab @returns {string} */
 const textOf = (t, tab) => {
   const { container, unmount } = render(tab === 'economics' ? <EconomicsTab settlement={t} narrativeNote={null} /> : <MagicTab settlement={t} />);
+  container.querySelectorAll('.lk-account__note').forEach((n) => n.before(' ')); // THE SWITCH (T-19): the account sets a row's note as its own block; read as one line
   const out = container.textContent || '';
   unmount();
   return out;
@@ -58,8 +59,8 @@ const textOf = (t, tab) => {
  *  a line the same text prints on the same path (the twin or keep where the test claims one; else the slot's own header,
  *  or a sibling chain card's magic note)] */
 const NOT = /** @type {const} */ ([
-  ['r2r-thorp-0', 'economics', 'Economic Flows (1 active)', 'Economic Flows: its one card prints no state (a neighbour\'s house)', 'Economic Flows'],
-  ['r2r-town-9', 'economics', 'Economic Flows (15 active · 2 impaired)', 'the count of the cards at work', 'Economic Flows'],
+  ['r2r-thorp-0', 'economics', 'Economic flows (1 active)', 'Economic Flows: its one card prints no state (a neighbour\'s house)', 'Economic flows'],
+  ['r2r-town-9', 'economics', 'Economic flows (15 active · 2 impaired)', 'the count of the cards at work', 'Economic flows'],
   ['r2r-metropolis-11', 'economics', 'Blessed stores; divine provision fills the gap', 'silent: the food record credits no provision', 'Arcane fabrication provides processed goods from alternative sources'],
   ['r2r-town-9', 'economics', 'Blessed stores; divine provision fills the gap', 'Blessed stores; divine provision eases the shortfall', 'Blessed stores; divine provision eases the shortfall'],
   ['r2s-famine-city-2', 'economics', 'Druidic cultivation supplements depleted farmland', 'The grove keepers\' cultivation supplements the depleted ground', 'The grove keepers\' cultivation supplements the depleted ground'], // SOUTH ASIAN BUILD 2, 2026-12-13, signed at N-13 point 2 (b): the town is of the five, and prints the culture's words (U1b (3))
