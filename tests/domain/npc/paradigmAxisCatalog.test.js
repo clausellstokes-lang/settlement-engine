@@ -594,13 +594,9 @@ describe('THE NPC READ MODEL STAYS DARK — the vocabulary is lit ONLY through t
           'src/components/dossier/dossierLazyTabs.js',
           'src/components/OutputContainer.jsx',
         ]),
-        Object.freeze([
-          'src/components/settlement/faithPanelModel.js',
-          'src/components/settlement/FaithSection.jsx',
-          'src/components/new/tabs/FaithTab.jsx',
-          'src/components/dossier/dossierLazyTabs.js',
-          'src/components/OutputContainer.jsx',
-        ]),
+        // (THE FAITH TAB IN THE KIT'S DEVICES, LOOK WORLD B 1, 2026-12-15: the tab draws the panel from
+        // `faithPanelModel` itself and no longer mounts FaithSection.jsx, so the chain through that file left; the
+        // chain above, through the same model to the same door, is the tab's one display path.)
       ]),
     }),
     // ⭐⭐ ENC-1's CHANCE-MEETING LEAF, RE-CLASSIFIED FROM DARK TO LIT ON 2026-09-03, AND

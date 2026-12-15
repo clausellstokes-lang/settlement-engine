@@ -1,0 +1,52 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   organicWarFaith.css: THE FAITH AND WAR TABS' OWN CLASSES (LOOK WORLD B 1, 2026-12-15):
+   src/components/new/tabs/FaithTab.jsx, WarTab.jsx and WarFaithDesk.jsx, beside the devices' sheet
+   (organicDevices.css). New selectors only, every one under the prefixes .lk-faith-, .lk-war- and
+   .lk-warfaith-; the five sizes of writing only (--lk-t1..t5); no colour of its own. Not eager: the
+   tabs' own lazy chunks import it. The forms are the rebuilt tabs' and the look's samples'.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── THE DESK'S PARAGRAPHS (both tabs): one italic paragraph a position, one size smaller, held to the measure. */
+.lk-warfaith-desk { margin: 0.7rem 0 0; }
+.lk-warfaith-prose { font-size: var(--lk-t4); line-height: 1.6; color: var(--_ink-body); margin: 0; max-width: var(--lk-measure); }
+
+/* The niche glance: a detail line in the label's face, no box. */
+.lk-warfaith-glance { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); margin: 0.5rem 0 0; }
+.lk-warfaith-glance__sentence { font-weight: 400; color: var(--_ink-body); }
+
+/* ── FAITH ── */
+
+/* The panel's labelled lines (the entry's run-in form) and its blocks, parted by space, not by boxes. */
+.lk-faith-page .lk-faith-line { font-size: var(--lk-t3); line-height: 1.5; color: var(--_ink-body); margin: 0.45rem 0 0; }
+.lk-faith-page .lk-faith-block { margin-top: 0.8rem; }
+.lk-faith-page .lk-faith-state { margin: 0.1rem 0 0.2rem; }
+.lk-faith-page .lk-faith-strong { font-weight: 700; color: var(--_ink-strong); }
+.lk-faith-page .lk-faith-cap { text-transform: capitalize; }
+.lk-faith-page .lk-faith-quiet { color: var(--_ink-secondary); }
+.lk-faith-page .lk-faith-flaw { font-style: italic; }
+
+/* The faith line, the cause sentences and the notes: reading lines at the detail size, held to the measure. */
+.lk-faith-page .lk-faith-prose { font-size: var(--lk-t3); line-height: 1.55; color: var(--_ink-body); margin: 0.45rem 0 0; max-width: var(--lk-measure); }
+.lk-faith-page .lk-faith-cause { font-size: var(--lk-t4); line-height: 1.5; color: var(--_ink-body); margin: 0.35rem 0 0; max-width: var(--lk-measure); }
+.lk-faith-page .lk-faith-note { font-size: var(--lk-t4); line-height: 1.5; font-style: italic; color: var(--_ink-secondary); margin: 0.45rem 0 0; max-width: var(--lk-measure); }
+
+/* What this faith touches: the kit's small fold, its list one line an item. */
+.lk-faith-page .lk-faith-touches { margin-top: 0.45rem; }
+.lk-faith-page .lk-faith-touches .lk-fold__summary { font-family: var(--_sans); font-size: var(--lk-t5); font-weight: 700; color: var(--_ink-secondary); }
+.lk-faith-page .lk-faith-list { margin: 0.3rem 0 0; padding: 0 0 0 1.1rem; font-size: var(--lk-t4); line-height: 1.45; color: var(--_ink-body); }
+.lk-faith-page .lk-faith-list > li { margin-bottom: 0.2rem; }
+
+/* The standings: each creed an entry; its first carries no hairline (the group label is the rule). */
+.lk-faith-page .lk-faith-creed:first-of-type { border-top: 0; }
+.lk-faith-page .lk-faith-creed .lk-entry__desc > p { margin: 0; }
+.lk-faith-page .lk-faith-creed .lk-rating { vertical-align: middle; }
+.lk-faith-page .lk-faith-depth { font-size: var(--lk-t5); line-height: 1.5; color: var(--_ink-body); margin: 0.2rem 0 0; }
+
+/* The divine influence: each channel a short line, in the primitive's columns. */
+.lk-faith-page .lk-faith-field { margin-top: 1.2rem; }
+.lk-faith-page .lk-faith-channel { font-family: var(--_sans); font-size: var(--lk-t5); color: var(--_ink-body); margin: 0 0 0.3rem; }
+
+/* The upsell: its words and its verb on one line. */
+.lk-faith-page .lk-faith-upsell { font-size: var(--lk-t4); line-height: 1.45; margin: 0.6rem 0 0; }
+
+.lk-faith-page .lk-faith-realm { margin-top: 1.2rem; }

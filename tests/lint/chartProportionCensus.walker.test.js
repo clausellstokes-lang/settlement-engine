@@ -176,6 +176,16 @@ const CHART_CENSUS = Object.freeze([
     figure: 'src.percentage',
     verdict: 'one-source', sharedOn: ['percentage'],
   },
+  // ── FAITH · THE PIETY BARS (LOOK WORLD B 1, 2026-12-15): the faith panel's structural bars, drawn in the tab as the
+  // kit's situation register (FaithSection.jsx :: Meter's per-cent, faithView.js :: meterPct); the run and the figure
+  // beside it are one reading.
+  {
+    id: 'faith-piety-bar',
+    path: 'src/components/new/tabs/FaithTab.jsx', dim: 'level',
+    drawn: 'meterPct(b.value)',
+    figure: 'meterPct(b.value)',
+    verdict: 'one-source', sharedOn: ['value'],
+  },
   // ── OVERVIEW · SYSTEMS HEALTH
   {
     // RE-KEYED (LOOK SUMMARY 1, the chair's signing of 2026-12-14): the bar is the kit's register row, its `level`.

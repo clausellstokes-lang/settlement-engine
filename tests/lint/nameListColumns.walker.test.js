@@ -169,6 +169,16 @@ const RULED = Object.freeze({
     'card — a HistoryEventCard: name, type, description and age, with a lasting-effects fold.',
   'src/components/new/tabs/ServicesTab.jsx :: b.catOrder':
     'card — a category fold: its head, then the service entries of that category inside it (the switch, T-19).',
+  // THE FAITH TAB IN THE KIT'S DEVICES (LOOK WORLD B 1, 2026-12-15): the panel's runs, drawn in the tab from the panel's
+  // own model (FaithSection.jsx, which keeps its own rows), and the desk's linked names.
+  'src/components/new/tabs/FaithTab.jsx :: cults':
+    'inline-run of the cults beneath the patron, one labelled line.',
+  'src/components/new/tabs/FaithTab.jsx :: depth.top3':
+    'inline-run of a creed\'s three authored traits, one line.',
+  'src/components/new/tabs/FaithTab.jsx :: effects':
+    'prose — what the faith touches, each item a sentence, inside its fold.',
+  'src/components/new/tabs/WarFaithDesk.jsx :: segments':
+    'inline-run of the linked names of one desk paragraph, inside that paragraph.',
   // THE HISTORY TAB IN THE KIT'S DEVICES (LOOK WORLD A 1, 2026-12-14): three sites its look's forms add.
   'src/components/new/tabs/HistoryTab.jsx :: segments':
     'inline-run of the linked names of one sentence, inside that sentence.',
