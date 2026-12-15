@@ -14,7 +14,8 @@
  *       the handler called with the new id, and focus moved to it on the next frame; any other key left alone;
  *   (6) the tones: launch and crisis drawn by the kit's own classes, by `tone` or as today; they change no behaviour;
  *   (7) the same drawing: the sheet undoes every mark a button draws of its own, before the tabs' own rules;
- *   (8) the selected sub-tab is brought into view in its row when the selection changes.
+ *   (8) the selected sub-tab is brought into view in its row when the selection changes, by the row's own sideways
+ *       scroll alone (re-aimed by LOOK CHROME 2, T-34 point 3: it read the platform's call into view, which moved the window).
  */
 import React from 'react';
 import { describe, it, expect, afterEach, vi, beforeEach } from 'vitest';
@@ -136,12 +137,23 @@ describe('the kit\'s tabs (unit K2)', () => {
   });
 
   it('(8) the selected sub-tab is brought into view in its row when the selection changes', () => {
+    // By the row's own sideways scroll alone (LOOK CHROME 2, T-34 point 3): the row 300 wide, the chosen tab at 280 to 400.
     const seen = [];
     const was = Element.prototype.scrollIntoView;
     Element.prototype.scrollIntoView = function (o) { seen.push([this.id, o]); };
-    const { rerender } = render(sel());
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function r() {
+      const [left, right] = this.getAttribute('aria-label') === 'Dossier tabs' ? [0, 300]
+        : this.id === 'sf-tab-rumors' ? [280, 400] : [0, 0];
+      return { left, right, top: 0, bottom: 40, width: right - left, height: 40, x: left, y: 0 };
+    });
+    const { container, rerender } = render(sel());
+    const row = container.querySelector('[aria-label="Dossier tabs"]');
+    let sideways = 0;
+    Object.defineProperty(row, 'scrollLeft', { configurable: true, get: () => sideways, set: (v) => { sideways = v; } });
     rerender(sel({ activeTab: 'rumors' }));
     Element.prototype.scrollIntoView = was;
-    expect(seen.at(-1)).toEqual(['sf-tab-rumors', { inline: 'nearest', block: 'nearest' }]);
+    rect.mockRestore();
+    expect(sideways, 'the row scrolls the chosen tab just into view').toBe(100);
+    expect(seen, 'no element is called into view').toEqual([]);
   });
 });
