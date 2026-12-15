@@ -11,8 +11,8 @@ chair's record (sha256 `991adabc...f935a3`), by pointer to `START-LOOK-SITE-1.tx
 |---|---|---|
 | 1 | the base: tip equal, `npm ci`, the three gates green; LOOK SITE 1's base figures taken (below) | SENT 03:30 UTC |
 | 2 | the walk of the signed-in pages: the table by message, then the cures | TABLE SENT 03:40 UTC; cures below |
-| 2a | the account's pages: the section card and the four consent switches square | BUILT, this commit |
-| 2b | the Library's saved list: the toolbar's boxes square; the clock and the health dot leave | not begun |
+| 2a | the account's pages: the section card and the four consent switches square | PUSHED `0059e3c21a12` |
+| 2b | the Library's saved list: the toolbar's boxes square; the clock and the health dot leave | BUILT, this commit |
 | 2c | the purchase's sheet: its three decorative icons leave | not begun |
 | 2-STOP | icon-alone controls (Profile's edit glyphs, the password's reveal, a row's "More actions", the sheets' close) | SENT TO THE CHAIR, one proposal; waiting |
 | 3 | the walk of the header's and footer's other pages, a desk's and a phone's width: table, then cures | not begun |
@@ -31,7 +31,7 @@ computed corners, shadow and box, and lists every svg and every lone glyph.
 | Library row | clock by the saved date; dot by the health word | icon, round dot; the word says it | leave |
 | Purchase sheet | icon by the packs' head, one on each pack, one by the error | icons beside words or saying nothing | leave |
 | Account Profile | avatar (`primitives/PublicAvatar`) | round, ring shadow | LOOK PANELS 1's: listed |
-| Profile edit; sign-in password; Library row; both sheets' close | glyphs and icons alone on `IconButton` | an icon alone says it | STOP, sent |
+| Profile edit; sign-in password; Library row and search; both sheets' close | glyphs and icons alone on `IconButton` | an icon alone says it | STOP, sent (the search's "×" added by message at 03:50 UTC) |
 | kept | launch pills and buttons; the scroll button; the phone bar's shadow; the quota bar's at-cap inset rule; each town's drawn emblem | none | stay |
 
 Seen, not in this brief (fills, not corners): the Subscription card's tinted head band; the purchase packs' filled
@@ -49,18 +49,35 @@ the first paint: named, not cured.
   Re-aimed, form: `tests/components/accountSectionCard.test.jsx` ("rounded card" to "square card"). Named runs after:
   the twenty files that name the account's page, its sections or the switches, and the kill list: green.
 
+## UNIT 2b, A SAVED SETTLEMENT'S LIST IN THE LIBRARY
+
+- `src/components/library/LibraryToolbar.jsx`: on its three faces (search alone under five saves, the desk's row, the
+  phone's stack) the strip, the search box and the sort box lose their 4px corners (seven in all); each box's hairline
+  and the strip's tint stay.
+- `src/components/settlements/SettlementCard.jsx`: the clock beside the saved date leaves (the date says it).
+- `src/components/settlements/HealthPip.jsx`: the round dot beside the health word leaves (the word, in the band's own
+  ink, says it); the word, its glossary and its test id stay.
+- Tests: `tests/components/lookSiteLibraryList.test.jsx` (new, 4 cases): red on the base (4 of 4), green after; three
+  plants (a corner back on the desk's search box, the dot back, a clock back) each reddened its arm; restored, the
+  three files' sha256 shown equal. Named runs after: the 33 files that name the toolbar, the card or the pip, and the
+  kill list. The one red, `tests/components/phoneChromeFloor.census.test.js` (2 cases), is the base's: its mismatch
+  rows read the same on a worktree at the base and on this tree.
+
 ## SIGNED BY THE SEAT (N-96)
 
 | file | old | new | cause |
 |---|---|---|---|
 | `tests/components/accountSectionCard.test.jsx` | "sits on an opaque, bordered, rounded card"; `borderRadius` not empty | "square card"; `borderRadius` empty | a re-aim of form: the same card, its corner now none |
 | `tests/design/deepCraftKillList.test.js` | `borderRadius: 58` | `borderRadius: 55` | unit 2a strikes the card's corner and the switch's two; a ceiling that falls |
+| `tests/design/deepCraftKillList.test.js` | `borderRadius: 55` | `borderRadius: 47` | unit 2b strikes the toolbar's seven corners and the pip's dot; a ceiling that falls |
 
 ## FOR THE JOINER (LOOK SITE 2)
 
 Files outside docs: `src/components/account/AccountSection.jsx`, `src/components/PrivacySettings.jsx`,
 `tests/components/lookSiteAccount.test.jsx` (new), `tests/components/accountSectionCard.test.jsx`,
-`tests/design/deepCraftKillList.test.js` (one ceiling). The base's reds are LOOK SITE 1's, listed below.
+`tests/design/deepCraftKillList.test.js` (one ceiling); `src/components/library/LibraryToolbar.jsx`,
+`src/components/settlements/SettlementCard.jsx`, `src/components/settlements/HealthPip.jsx`,
+`tests/components/lookSiteLibraryList.test.jsx` (new). The base's reds are LOOK SITE 1's, listed below.
 
 ## FOR THE READER (LOOK SITE 2)
 
@@ -68,11 +85,11 @@ No surface of these units prints a reader's face of a dossier; the account's pag
 
 ## FOR THE ONE SIGNING (LOOK SITE 2)
 
-The kill list's borderRadius ceiling falls, 58 to 55. No size, pin or first-paint figure moved.
+The kill list's borderRadius ceiling falls, 58 to 55 (unit 2a), then to 47 (unit 2b). No size, pin or first-paint figure moved.
 
 ## NOT BUILT, BY NAME (LOOK SITE 2)
 
-Units 2b, 2c, the STOP's cure (on the chair's word), unit 3, the pictures.
+Unit 2c, the STOP's cure (on the chair's word), unit 3, the pictures.
 
 ## RESUME PLAN (LOOK SITE 2)
 

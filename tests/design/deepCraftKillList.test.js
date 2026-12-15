@@ -294,7 +294,7 @@ const CEILINGS = Object.freeze({
   // LOWERED BY SITE-PAGE GUIDE (the seventeenth chair's rebuild, wave 4; 2026-12-08): borderRadius 82->77. The
   // Guide composed in the site grammar: HowToUse.jsx's two rounded marks (the numbered gold circle, the aside's dot)
   // and LivingWorldTab.jsx's three (the two premium pills, the system card's pill) struck; nothing rounded added.
-  borderRadius: 55,     // the rounded-card tell — plates are rule-framed, not rounded
+  borderRadius: 47,     // the rounded-card tell — plates are rule-framed, not rounded
                         // (75->58, LOOK SITE 1 unit 4, 2026-12-15: Home's demonstrations, seventeen corners struck in
                         // LandingArtifacts.jsx and LandingBelowFold.jsx; win locked)
                         // (77->75, LOOK SITE 1 unit 3, 2026-12-15: Segmented's two pill radii and the gallery

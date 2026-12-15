@@ -1,5 +1,5 @@
 import { lazy, Suspense, useMemo, useState, useRef, useEffect } from 'react';
-import {Clock, FolderOpen, ArrowRight, Unlock, BookMarked, ChevronDown, FileText, Flame} from 'lucide-react';
+import {FolderOpen, ArrowRight, Unlock, BookMarked, ChevronDown, FileText, Flame} from 'lucide-react';
 
 // The type-the-name destruction confirm. Lazy: a Library page that never opens
 // the row pays nothing for it (mirrors the frozen-export PDF boundary below).
@@ -452,7 +452,7 @@ export function SettlementCard({ s, allModifiers, onView, deleteId, setDeleteId,
                 or malformed date never renders as "Invalid Date" (defect 7b). */}
             {savedWhen && (
               <div style={{ fontSize:chromeFontSize(FS.xs, mobile), color:BODY, display:'flex', alignItems:'center', gap:6 }}>
-                <Clock size={10}/> {savedWhen}
+                {savedWhen}
               </div>
             )}
           </div>

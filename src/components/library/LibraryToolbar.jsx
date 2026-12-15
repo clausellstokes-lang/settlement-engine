@@ -20,7 +20,7 @@
  */
 
 import { useState } from 'react';
-import { sans, FS, SP, R, swatch, BORDER, PARCH, INK, MUTED, BODY } from '../theme.js';
+import { sans, FS, SP, swatch, BORDER, PARCH, INK, MUTED, BODY } from '../theme.js';
 import { isCanonSave, savePhase } from '../../domain/campaign/canon.js';
 import { isPhantomSave } from '../../domain/edit/phantoms.js';
 import { settlementSignals, needsAttention, healthPip } from '../settlements/livingWorldSignals.js';
@@ -277,7 +277,7 @@ export default function LibraryToolbar({
         <div style={{
           flex: 1, minWidth: 0, minHeight: 44, boxSizing: 'border-box',
           display: 'flex', alignItems: 'center', gap: SP.xs, padding: '8px',
-          background: swatch.white, border: `1px solid ${BORDER}`, borderRadius: R.sm,
+          background: swatch.white, border: `1px solid ${BORDER}`,
         }}>
           <input
             type="search"
@@ -308,7 +308,6 @@ export default function LibraryToolbar({
       <div style={{
         padding: SP.sm,
         background: PARCH,
-        borderRadius: R.sm,
         display: 'flex', flexDirection: 'column', gap: SP.sm,
         fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
       }}>
@@ -319,7 +318,6 @@ export default function LibraryToolbar({
           padding: '8px',
           background: swatch.white,
           border: `1px solid ${BORDER}`,
-          borderRadius: R.sm,
         }}>
           <input
             type="search"
@@ -343,7 +341,6 @@ export default function LibraryToolbar({
             padding: '8px',
             background: swatch.white,
             border: `1px solid ${BORDER}`,
-            borderRadius: R.sm,
             cursor: 'pointer',
           }}>
             <span style={{ color: MUTED, fontWeight: 700 }}>Sort:</span>
@@ -415,7 +412,6 @@ export default function LibraryToolbar({
       // below survive as the focal layer. The inner inputs carry their own borders.
       padding: SP.sm,
       background: PARCH,
-      borderRadius: R.sm,
       display: 'flex', alignItems: 'center', gap: SP.sm, flexWrap: 'wrap',
       fontFamily: sans, fontSize: chromeFontSize(FS.xs, mobile), color: INK,
     }}>
@@ -426,7 +422,6 @@ export default function LibraryToolbar({
         padding: '8px',
         background: swatch.white,
         border: `1px solid ${BORDER}`,
-        borderRadius: R.sm,
       }}>
         <input
           type="search"
@@ -458,7 +453,6 @@ export default function LibraryToolbar({
         padding: '8px',
         background: swatch.white,
         border: `1px solid ${BORDER}`,
-        borderRadius: R.sm,
         cursor: 'pointer',
       }}>
         <span style={{ color: MUTED, fontWeight: 700 }}>Sort:</span>
