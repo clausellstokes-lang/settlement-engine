@@ -1,3 +1,78 @@
+# FIRST SCREEN 5: STATE (lane `lane/first-screen-2026-12-14`)
+
+Seat: FIRST SCREEN 5, a builder of the twentieth chair, the successor on this lane (THE LANE MADE GREEN and the close; the strip
+under the header on a saved page). Start file `docs/chair/2026-12-14/twentieth/prompts/START-FIRST-SCREEN-5.txt` on the chair's
+record at `1ecff0c62006d0ec62342d22a793a10a2322d317` (sha256 `644f62a5698593c810f49c6fafbfaea0b6f50046d8b27506eb1b60022556f3aa`,
+matched at seating), by pointer to `START-FIRST-SCREEN-4.txt` for its units 6 and 8, with T-41 point 7, T-40 point 4, T-39 points 3
+and 6, T-36 points 1, 2 and 6, T-35 points 2 and 4 (g), T-34 points 2, 3 and 5, T-32 points 3 and 4, T-25 points 2 and 3. FIRST
+SCREEN 1 to 4 are CLOSED; FIRST SCREEN 4's STATE stands below, whole.
+
+## FIRST SCREEN 5: WHERE THE LANE STANDS
+- UNIT 1, THE BASE (03:49 to 04:00 UTC): seated at `0b3bda427d7f257f169cf3cd02b86f977704f6b9`, read by name, equal letter for
+  letter; the checkout deepened. `npm ci` exit 0. `typecheck:ratchet`, `typecheck:domain:strict`, `lint`: exit 0 each. The lane's
+  three browser files (`dossier-bookmarks-box` 5, `dossier-box-outline` 2, `dossier-ground` 8): 15 of 15 green. The struck form's
+  fourteen jsdom cases red by name exactly as FIRST SCREEN 3's list (36 others in their four files green). Browser:
+  `dossier-bookmarks.spec.js` the maker's case and the right side's case red, the visitor's green; `frame-ribbon-shut.spec.js` both
+  red (its locator gone); `frame-floating-panel.spec.js` 2 green. THE BASE'S OWN REDS by name: `powerKindNameReads` 1,
+  `phoneChromeFloor.census` 3, `presumptionClasses.walker` 1, `tests/security/playerFilesAtRest.test.js` (f) 1. One line to the
+  chair, asking nothing.
+- UNIT 2, THE STRUCK FORM'S CASES: RE-AIMED IN ONE COMMIT OF THEIR OWN (`3b761940c`), below; TWO CASES LISTED TO LEAVE, to the
+  chair in one message at this seat's turn's end (below); taken out by no one before the chair signs.
+
+## FIRST SCREEN 5: UNIT 2, THE STRUCK FORM'S CASES (04:00 to 04:09 UTC)
+EACH RE-AIMED to the box form's own text and class, WHAT IT ASSERTS UNCHANGED (each re-aimed line carries a comment that says so):
+| File, case | Old (the struck margin) | New (the box form) |
+|---|---|---|
+| `dossierBookmarks` (a) BESIDE THE WORDS | two tracks, the margin `--lk-sl-panel` then the column; the pin in track 1; `--lk-sl-panel: 13rem` | one track; the column and the pin in its one cell; the pin of no width at the start; the box `position: absolute; top: 0; right: 1px` (outside); `--lk-bm-box: 12rem`; the not-floating line kept |
+| same, (b)/(c) FROZEN | the pin sticky at `--lk-sl-dock`; the panel's max height under it | the pin sticky at `--lk-bm-top` (the dark bar's foot) else `--lk-sl-dock`; the box's max height under it, less 1rem; not `height: 100%` kept |
+| same, the card's line | the class alone, the paper `--lk-dossier-paper`; no `overflow`, `background:`, `border:` inline | the line as the signed meeting left it: both classes, the ground's paper on the line, none of the rail's sheet for the card; no `overflow` and no `border:` inline (kept) |
+| same, THE MAKER'S PAGE, LAID OUT | open at rest; `--margin`; the card handed 254px and 208px | open at rest; `--box`; with a pinned dark bar (41, 64 high) the frame handed `--lk-bm-top` 105px; the card handed nothing |
+| same, A READER'S PAGE THAT LISTS | the list alone; `--margin` | the list alone; `--box` |
+| same, (f) "Hide" | shut; `--margin` gone; the card handed nothing; the word; open again `--margin` | shut (the head line, which the sheet's hidden rule reads); `--box` kept; the card handed nothing; the word; open again |
+| same, TAKEN AWAY AT THE END | the card's `--lk-dr-head` 254px, then '' | the frame's `--lk-bm-top` 105px, then '' on the same element; the card handed nothing |
+| `dossierBookmarksSide` the sheet mirrored | the margin's track at the right, the hidden tracks, the card's paint mirrored, the corner's room | the pin `justify-self: end`; the box `left: 1px`; the corner's room (its max height) kept, under `--lk-bm-top`; hidden `left: -23px`; the ribbon flipped (kept); the box's outline `--wash-box-r`; open, the sheet aside to the left |
+| same, the part | `--margin --right`; the card handed 208px | `--box --right`; the box handed its own top `--lk-dr-top` (the corner's room); the card handed nothing |
+| `dossierRailLive` THE SHUT FORM IN THE SHEET | the sheet takes the margin's room (two grid rules); the ribbon 54 by 24 at -18px | nothing of the box but the ribbon (no paper, no edge, `right: -23px`); the aside rule reads the open head line alone (hidden, centred); the ribbon 108 by 48, 10 px down |
+| same, THE RAIL ASKS ITS OWN CONTAINER | no `@media` width and no `vw` | ASKS ITS CONTAINER AND THE WINDOW (FIRST SCREEN 3's note, the owner's box at 80rem): the window asked by the 80rem pair alone; the pin at `--lk-bm-top`; no colour of its own (kept) |
+| `frameFloatingPanel` the one track | the rule read with its old indent | the same rule, its indent read off (it stands one block deeper) |
+| `e2e/dossier-bookmarks.spec.js` the maker's case | (b) the margin under the panel equal to no card drawn; (h) `--margin` false at 900 | (b) below the box's foot and its edge, beside the sheet, equal to the box not drawn; (h) `--box` false at 900; the hidden ribbon's letters read on the rebuilt page |
+| same, the right side's case | "Hide" pressed scrolled 900 | pressed at the page's top (the box fades at the page's end, the box form's); the hidden ribbon's letters read on the rebuilt page |
+| `e2e/frame-ribbon-shut.spec.js` both | the hero `section[aria-label*="generator"]`; desk widths from 1,200; the letters of the column | the hero `section[aria-label="Make a settlement"]` (its name today); desk widths from 1,280 (the box's 80rem); the letters of the rebuilt page |
+THE LETTERS UNDER THE HIDDEN RIBBON, READ ON THE REBUILT PAGE (`.lk-page`): measured at the base, the ribbon's near end at 24 px
+inside (the owner's word) lies over the old Overview's head at 1,366 and 1,920 ("Niederbach; Germanic-inspired, and i; <div>; a
+rule"); a rebuilt tab clears it (the rule of thirty-six, T-40 point 4 (c), the tabs' builders'); the read is the box case's own
+(signed, T-40 point 4 (a)); on this tree it does not speak, on the joined tree it does.
+RED FIRST: every re-aimed case was red at the base (above). GREEN after: the four jsdom files 48 of 50 (the two listed below red);
+the two browser files 5 of 5. PLANTS, each out, both files' sha256 equal: the pin's top not handed (`DossierRail.jsx`): the
+maker's page and taken away red; a paint hung under the box (`dossierRail.css`): "under the box the window is painted" at 1,366
+and 1,920. Lint of the six files clean.
+LISTED TO LEAVE, to the chair (one message; taken out by no builder before the chair signs; none under the security folder):
+1. `dossierBookmarks` "(b) NOTHING ELSE PAINTS PAPER IN THE MARGIN": its whole subject is the struck paint (the frame's sheet
+   unpainted in the margin, the card's four layers round the head and the column, the box round the frame's `!important`), taken out
+   by the meeting with the ground (T-34 point 2 (h)); the one paper is held by the box case's seam row.
+2. `dossierBookmarks` "A FRAME THAT IS NOT LAID OUT": its subject was the margin's measure (a frame of no width says nothing). The
+   box form says `lk-dr-frame--box` by the sheet's display alone, so a mount no browser laid out (jsdom; the look samples' mount,
+   `samples/look/LookRailMount.jsx`) carries the class. THE CHAIR'S CHOICE: leave it, or cure it by one condition in
+   `DossierRail.jsx` (the box stands only where the frame has a width), red first by this case.
+NOT RE-AIMED, NAMED: `dossierBookmarks` "(f) REMEMBERED" (green) still asserts `--margin` false, now always true; outside the
+fourteen, left as it is (an optional follow-up: `--box` and the head line shut).
+
+## FIRST SCREEN 5: SIGNED BY THE SEAT (N-96)
+| File | Old | New | Cause |
+|---|---|---|---|
+| the two browser files' hidden-ribbon letter reads | the column's letters | the rebuilt page's (`.lk-page`) | the cheaper honest reading: the box case's own read, signed |
+| `frame-ribbon-shut.spec.js` | desk widths 1,200, 1,440, 1,920 | 1,280, 1,440, 1,920 | the box's floor, 80rem |
+
+## FIRST SCREEN 5: RESUME PLAN (a successor on another account starts here alone)
+1. Read COMMON-TWENTIETH.md, `prompts/START-FIRST-SCREEN-5.txt` and by its pointer `-4`, then every entry of the chair's file newer
+   than T-41 naming FIRST SCREEN. Fetch this lane by name; `npm ci`. Base figures: unit 1 above (COMMON point 16 (d)).
+2. Browser cases as FIRST SCREEN 4's plan point 2 below (the scratch config, both dev servers).
+3. If the chair has signed the two listed cases: take them out (or cure the second as it rules) in one commit; read the four jsdom
+   files green.
+4. Units 3 to 5 of the start file, then the close (unit 7).
+
+# FIRST SCREEN 4's RECORD (closed at its line; kept whole)
+
 # FIRST SCREEN 4: STATE (lane `lane/first-screen-2026-12-14`)
 
 Seat: FIRST SCREEN 4, a builder of the twentieth chair, the successor on this lane (the box outside the dossier's sheet made right
