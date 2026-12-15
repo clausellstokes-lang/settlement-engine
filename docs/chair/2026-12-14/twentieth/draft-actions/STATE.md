@@ -6,13 +6,16 @@ on the chair's record at `da101683127f2e85e99c2e92c4d000598a76f6bb` (sha256
 2, T-32 points 3 and 4, T-25 points 2 and 3, N-77, COMMON-TWENTIETH. The owner's word: "also remove the save to draft and the export
 button (because we can add those to hte action options".
 
-## WHERE THE LANE STANDS (02:58 UTC on 2026-12-15)
+## WHERE THE LANE STANDS (03:08 UTC on 2026-12-15)
 - MADE at `8a07cbfb382e88fd9aeaf79ddaa17ddc73ea464d` (the bookmarks' lane's tip at seating, read by name).
 - UNIT 1, THE BASE: DONE (below). Sent to the chair in one line at 02:13 UTC, with the two measures that differ and the notice
   before build.
 - UNIT 2, THE MEASURE: the table below, pushed with unit 3.
 - UNIT 3, THE BUILD: BUILT, red first, its plants red, pushed at `33d2c42b59ccfd526edc6be86650b72d0803491f`, sent in one line.
-- UNIT 4: DONE: the two jsdom files re-aimed in unit 3's commit; the six browser specs below re-aimed and pushed with this file.
+- UNIT 4: DONE, pushed at `40a1075eaeee`, sent in one line.
+- T-38 point 3 (the chair's entry of about 02:40 UTC): BOTH MEASURES ACCEPTED; the order of a made draft's actions the save, the
+  purchase, the export (then the bar's three verbs, DRAFT ACTIONS 2's); ADDED PROOF: at a phone's width each control reached in
+  the frame's phone form, folded and open: BUILT (below), pushed with this file.
 - UNITS 5 TO 8: NOT YET (the RESUME PLAN).
 
 ## UNIT 1, THE BASE (01:56 to 02:09 UTC)
@@ -125,6 +128,12 @@ of 1,280 by 720 and the phones). RE-AIMED BY THE PLACE ALONE, every assertion un
   which has nothing to show: no margin; ..." -> "a signed-out visitor's draft: the box stands for its actions; ...",
   `expect(m.pin).toBe(false)` -> `expect(m.pin).toBe(true)` (T-35 point 2 (c): a made draft's box holds its actions); its two
   arms of the column's width unchanged.
+
+## THE ADDED PROOF (T-38 point 3), 03:00 to 03:08 UTC
+`e2e/draft-actions-box.spec.js` two cases more, at 390 by 844, a free maker and a staff account: under the docked row's "Actions",
+folded, each control is hidden; open, the controls in the order of the ruling (the save first), each visible and topmost at its
+centre. Green; red on the base (no "Actions" on a made draft there); THE PLANT, the export out of the draft's actions: the staff
+case red; restored, sha256 `1d9d2a6525d461eb...` equal.
 
 ## SIGNED BY THE SEAT (N-96)
 - `tests/ui/dossierRailLive.test.jsx` arm (1) FIELD BY FIELD: the part's prop list gains `'draft'` (the one prop this unit adds).

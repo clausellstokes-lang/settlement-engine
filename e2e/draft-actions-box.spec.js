@@ -143,6 +143,25 @@ test.describe('A MADE DRAFT\'S ACTIONS ARE THE BOOKMARKS\' ACTIONS', () => {
     expect(onTop, 'the dialog over the site\'s chrome at 10, 40 and 80 px').toEqual([true, true, true]);
   });
 
+  // ADDED BY THE CHAIR (T-38 point 3): at a phone's width each control is reached in the frame's phone form, folded and open.
+  for (const [who, auth, words] of [['a free maker', FREE, ['Save to Library', 'Save this settlement first']], ['a staff account', STAFF, ['Save to Library', 'Export PDF']]]) {
+    test(`(3) at a phone, ${who}: each control reached under the docked row's "Actions", folded then open, each topmost`, async ({ page }) => {
+      await madeDraft(page, PHONE, auth);
+      const more = page.locator('.lk-dr-row__more');
+      await expect(more).toHaveJSProperty('open', false);
+      for (const w of words) await expect(more.getByRole('button', { name: w, exact: true }), `${w}: folded away`).toBeHidden();
+      await more.locator('summary').click();
+      const drawn = await more.locator('.lk-dr-row__menu button').evaluateAll((bs) => bs.map((b) => b.textContent.trim()));
+      expect(drawn, 'the order: the save first').toEqual(words);
+      for (const w of words) {
+        const c = more.getByRole('button', { name: w, exact: true });
+        await c.scrollIntoViewIfNeeded();
+        await expect(c).toBeVisible();
+        expect(await topmost(c), `${w}: topmost at its centre`).toBe(true);
+      }
+    });
+  }
+
   test('(4) at a phone the card\'s save step opens the row\'s menu and puts the focus on the save', async ({ page }) => {
     await madeDraft(page, PHONE, FREE);
     const card = coach(page);
