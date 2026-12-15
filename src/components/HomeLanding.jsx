@@ -35,31 +35,15 @@
 
 import { lazy, Suspense, useEffect } from 'react';
 import Button from './primitives/Button.jsx';
-import { PARCH, PARCH_100, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
+import { PARCH, FS, SP, sans, serif_, FOOTER_INSET, HEADER_H, BOTTOM_NAV_H } from './theme.js';
 import { trackLandingView } from '../lib/landingFunnelAnalytics.js';
 import { tl } from '../copy/landing.js';
-import { NAV } from '../lib/routes.js';
-
-// The Library's name as the header's station prints it (site defects B, P29).
-const LIBRARY_LABEL = NAV.find(n => n.id === 'settlements')?.label;
 // Everything below the hero fold, code-split into ONE lazy chunk so the hero is
 // the only first-paint work on the landing surface (spec §8).
 const LandingBelowFold = lazy(() => import('./home/LandingBelowFold.jsx'));
 
-// The pointer to prices beside the free line: a text link in the free line's own voice.
 // Desk type (site-page landing step 6, 2026-12-08): nothing under 14 px at desk width; the phone keeps its sizes.
 const DESK_TYPE = { fontSize: FS['14'] };
-const PRICE_LINK = {
-  display: 'inline', minHeight: 0, padding: 0, border: 0, verticalAlign: 'baseline',
-  fontFamily: 'inherit', fontSize: 'inherit', fontWeight: 'inherit', color: 'inherit',
-  textDecoration: 'underline', textDecorationThickness: 1, textUnderlineOffset: '0.15em',
-  '--sf-btn-bg': 'transparent', '--sf-btn-hover-bg': 'transparent',
-};
-// RULING 4 (the seventeenth chair, 2026-12-08): on a phone the link's tap target reaches 44 px by
-// padding, never by type: it widens what a finger hits and moves no line (the free line, its size
-// and its place are as they were).
-// A button is laid out as an inline block, so the padding is taken back by an equal negative margin.
-const PRICE_LINK_PHONE = { ...PRICE_LINK, padding: '14px 0', margin: '-14px 0' };
 
 // C2 THE FILM RULING: the hero sits over STILL-0, the desk (the growth film's
 // origin frame), not the old village scene — the journey begins at the desk and
@@ -67,18 +51,6 @@ const PRICE_LINK_PHONE = { ...PRICE_LINK, padding: '14px 0', margin: '-14px 0' }
 // also the hero's LCP paint (law #3: the hero paints over the optimized still-0
 // image); the lazy film backdrop mounts behind and aligns on it at scroll top.
 const HERO_SCENE = "url('/media/journey-legs/bg/still-0-desk.jpg')";
-
-// Respect reduced motion for the "follow the road" smooth scroll.
-function prefersReducedMotion() {
-  return typeof window !== 'undefined'
-    && typeof window.matchMedia === 'function'
-    && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-function scrollToForge(e) {
-  e.preventDefault();
-  const el = typeof document !== 'undefined' && document.getElementById('forge');
-  if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
-}
 
 export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }) {
   // Instrument the Welcome page (W-DOC): the landing funnel joins the SM-5
@@ -156,68 +128,22 @@ export default function HomeLanding({ isMobile, signedIn, onNavigate, onSignIn }
           </p>
           <div style={{ display: 'flex', gap: SP.md, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'center' }}>
             <Button variant="primary" size="lg" onClick={() => onNavigate('generate')} style={isMobile ? undefined : DESK_TYPE}>
-              {tl('hero.cta')}
+              {tl(signedIn ? 'hero.ctaMember' : 'hero.cta')}
             </Button>
-            {/* Sign in — the app's dark-hero ghost treatment (translucent cream
-                border), not the parchment ghost variant. Hidden once signed in.
-                ⛔ ONCE SIGNED IN, THE SAME SLOT LEADS TO THE LIBRARY (site defects B, P29,
-                measured 2026-12-06: a free account at / and /home met this hero with no
-                way to what it had kept). One control, the same treatment, named as the
-                header's station names it. */}
-            <Button
-              variant="secondary"
-              size="lg"
-              onClick={signedIn ? () => onNavigate('settlements') : onSignIn}
-              style={{
-                background: 'rgba(251,245,230,0.1)', color: PARCH_100,
-                borderColor: isMobile ? 'rgba(232,217,176,0.7)' : 'rgba(232,217,176,0.45)',
-                ...(isMobile ? null : DESK_TYPE),
-              }}
-            >
-              {signedIn ? LIBRARY_LABEL : tl('hero.signin')}
-            </Button>
+            {/* THE STRICT PASS, ruled line 4 and part two's row M2: the hero's second button is gone for both
+                faces. A visitor's "Sign in" and a member's "Library" (site defects B, P29) are both the header's
+                own stations, at 1,440 and at 390 (T-49 point 5: an act the header already offers). */}
           </div>
-          <div style={{ marginTop: SP.md, fontFamily: sans, fontSize: isMobile ? FS.sm : FS['14'], fontWeight: 700, color: 'rgba(251,245,230,0.7)' }}>
-            {/* A member has an account: the free line's sentence is not drawn for one (T-45 point 2 (d)). */}
-            {signedIn ? null : <>{tl('hero.reassure')}{' '}</>}
-            {/* THE PAGE'S POINTER TO PRICES, BESIDE THE FREE LINE (sample 6, roadmap 4.A Add 2;
-                ruled by the seventeenth chair, 2026-12-08, question 7): both widths, in the free
-                line's own ink, size and weight, underlined. It goes where the closer's "Full
-                pricing" goes (`onNavigate('pricing')`). The Button primitive (no raw button),
-                stripped to a text link; the reassure sentence stays its own text node so it
-                reads whole. */}
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => onNavigate('pricing')}
-              style={isMobile ? PRICE_LINK_PHONE : PRICE_LINK}
-            >
-              {tl('voice.pricingLink')}
-            </Button>
-          </div>
+          {/* A member has an account: the free line is not drawn for one (T-45 point 2 (d)). The pointer to
+              prices that stood beside it left with ruled line 5; the closer's "Compare plans" goes there. */}
+          {!signedIn && (
+            <div style={{ marginTop: SP.md, fontFamily: sans, fontSize: FS['14'], fontWeight: 700, color: 'rgba(251,245,230,0.7)' }}>
+              {tl('hero.reassure')}
+            </div>
+          )}
         </div>
-        {/* Scroll cue to #forge: its words alone. The drawn chevron under them left (T-45 point 2 (d);
-            no icon that is not a logo), and its bounce with it.
-
-            ⛔ IT LEAVES WITH THE ROAD IT POINTS DOWN (ODQ §934.27). On a phone #forge is
-            not mounted, so this anchor would resolve to nothing: `scrollToForge` finds no
-            element and swallows the click, and a reader who used the keyboard would follow
-            a link into an empty fragment and change the URL for it. A cue to scroll on a
-            page with nothing below the fold is a promise the page cannot keep. */}
-        {!isMobile && (
-          <a
-            href="#forge"
-            onClick={scrollToForge}
-            style={{ marginTop: 'auto', paddingTop: SP.xxl, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6, textDecoration: 'none' }}
-          >
-            <span style={{
-              fontFamily: sans, fontSize: FS['14'], fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase',
-              color: 'rgba(251,245,230,0.65)', whiteSpace: 'nowrap',
-            }}>
-              {tl('hero.scrollCue')}
-            </span>
-          </a>
-        )}
+        {/* The cue to scroll ("Follow the road") is gone: a page leaves out a cue to scroll (T-49 point 5;
+            the strict pass, ruled line 6). */}
       </section>
 
       {/* ══ Everything below the fold — one lazy chunk, and NOT MOUNTED ON A PHONE ══

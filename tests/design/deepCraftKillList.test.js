@@ -329,7 +329,12 @@ const CEILINGS = Object.freeze({
   // against its own 77 and 59, and no file of the landing adds one. The last two fall to the tree's figures.
   // LOWERED BY LOOK CHROME 1 (2026-12-14): rgbaLiterals 156->155. The old desk tab strip's Guidance wash
   // ('rgba(122,58,168,0.05)', DossierTabStrip.jsx) left with the strip for the kit's IndexTabs; nothing added.
-  rgbaLiterals: 144,    // off-palette translucent washes; ink tones come from the ramp
+  // LOWERED BY THE STRICT PASS, UNIT A (SITE-PAGE LANDING 10, 2026-12-15): rgbaLiterals 148->147. The hero's cue to
+  // scroll ("Follow the road", ruled line 6) left, and its rgba ink with it; nothing added. Then 147->145 (part
+  // two, row M2): the member's "Library" button in the hero left, its fill and its edge with it.
+  // MEASURED AT FIFTH JOIN D 2's GROUP D MERGE 7 (the landing at 371316b3089c upon the look's site lane's 144): the
+  // merged tree gives 141, the landing's three falls and the look-site lane's six together; set to the measure.
+  rgbaLiterals: 141,    // off-palette translucent washes; ink tones come from the ramp
                         // (154->152, LOOK SITE 1 unit 4, 2026-12-15: a stop's label on Home left its wash and border; win locked)
                         // (156->154, LOOK SITE 1 unit 2, 2026-12-15: the Library sample card's "Sample" pill
                         // left its gold wash and gold border for the kit's capitals label; win locked)

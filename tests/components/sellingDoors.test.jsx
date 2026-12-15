@@ -248,26 +248,31 @@ describe('row 31 — the dossier ladder (DossierLadderModal.jsx)', () => {
 });
 
 describe("rows 40/41 — the landing's third stop and the closer strip (LandingBelowFold.jsx)", () => {
-  test('doors closed: marks at the waypoint, under the heading and on the closer line; See Cartographer withheld', () => {
+  // RE-AIMED (the strict pass, unit A, ruled line 22, the chair's word): the third stop wears its mark ONCE, at the
+  // waypoint, beside "THE REALM / CARTOGRAPHER"; the second mark under the heading is gone. The closer's Cartographer
+  // line is rewritten (ruled line 38) and still ends on the Realm with its mark. Was: "marks at the waypoint, under
+  // the heading and on the closer line" (realm 2, page 3).
+  test('doors closed: marks at the waypoint and on the closer line; See Cartographer withheld', () => {
     const onNavigate = vi.fn();
     render(<LandingBelowFold isMobile={false} onNavigate={onNavigate} />);
     const realm = document.getElementById('realm');
     const closer = document.getElementById('closer');
-    expect(marks(realm)).toHaveLength(2);
-    expect(marks(realm)[1].style.display).toBe('block');
+    expect(marks(realm)).toHaveLength(1);
+    expect(marks(realm)[0].closest('[aria-hidden="true"]').textContent).toMatch(/^The RealmCartographer/);
+    expect(document.getElementById('sf-realm-title').parentElement.querySelectorAll('[data-under-development-mark]')).toHaveLength(0);
     expect(screen.queryByRole('button', { name: new RegExp(tl('realm.cta')) })).toBeNull();
     expect(screen.queryByText(tl('realm.micro'))).toBeNull();
     const [line] = marks(closer);
     expect(marks(closer)).toHaveLength(1);
     expect(line.style.color).toBe('rgb(217, 181, 102)');
-    expect(line.parentElement.textContent).toBe('Unlimited saves, unlimited exports, and gallery import. The living simulation: the Realm, wars that end themselves, and custom content.Under development');
+    expect(line.parentElement.textContent).toBe('Unlimited saved settlements and exports. Copy from the Gallery. The Realm:Under development');
     expect(line.nextSibling).toBeNull();
-    expect(marks().length).toBe(3);
+    expect(marks().length).toBe(2);
   });
   test('the Realm opened, custom content still closed: marks stay, See Cartographer returns', () => {
     H.open = [DOOR.REALM];
     render(<LandingBelowFold isMobile={false} onNavigate={() => {}} />);
-    expect(marks().length).toBe(3);
+    expect(marks().length).toBe(2);
     expect(screen.getByRole('button', { name: new RegExp(tl('realm.cta')) })).toBeTruthy();
     expect(screen.getByText(tl('realm.micro'))).toBeTruthy();
   });
@@ -276,6 +281,8 @@ describe("rows 40/41 — the landing's third stop and the closer strip (LandingB
     const onNavigate = vi.fn();
     render(<LandingBelowFold isMobile={false} onNavigate={onNavigate} />);
     expect(marks()).toEqual([]);
+    // With every door open the closer's Cartographer line ends plainly (the strict pass, unit A).
+    expect(screen.getByText('Unlimited saved settlements and exports. Copy from the Gallery. The Realm.')).toBeTruthy();
     const cta = screen.getByRole('button', { name: new RegExp(tl('realm.cta')) });
     expect(screen.getByText(tl('realm.micro'))).toBeTruthy();
     fireEvent.click(cta);
