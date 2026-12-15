@@ -1241,3 +1241,45 @@ paint by the script beside 1,308,819 / 411,654 / 344,576; this RESUME PLAN.
 Browser cases run through a scratch config at the repository's root, never committed (`pw.scratch.config.mjs`: the
 e2e folder, one worker, chromium with `executablePath: '/opt/pw-browsers/chromium'`, traces off, the dev server
 `npm run dev -- --mode e2e` on 5173).
+
+### THE CLOSE OF LOOK PANELS 8 (by the chair's message of 23:19 UTC on 2026-12-15: stop and close now; X-7 points 2 (c) to (i))
+
+- PUSHED AND ACCEPTED BY THE CHAIR: P8-2 `5edf5de2dd24596ef04d3f52a486d9cd8d36169f` (Create's category heads take the
+  large pair); P8-3 `86cd1a87802dc38b9bc1e2b3a8309e53c153a555` (the Library's campaign folder head on two lines). STATE
+  commits: P8-1 `9aafd1e4`, P8-4 `863d98c9` (the pictures had already been taken and recorded in words when the chair's
+  stop came; none pushed), and this one.
+- THE CLOSE'S RUN, STOPPED BY THE RULING: `tests/lint` and `tests/design` whole at `863d98c9` counted 71 failed of 3,904
+  (35 files; three of them fail as files with no failed case, one being `ledgerCitationIntegrity`, which needs a local
+  branch this container lacks). The run at `580978f9` for comparing name by name is NOT READ, as ruled; no comparison is
+  claimed. THE FIRST PAINT: NOT MEASURED (the figures stand as LOOK PANELS 6 listed them for the one signing).
+- NOT BUILT, BY NAME: THE TWO HEADS ON CREATE'S FORM, the Available Services houses' heads (`ServicesTogglePanel.jsx`
+  line 265) and Trade's two lists' heads (`TradeDynamicsPanel.jsx` line 79). THE RULING AS IT STANDS (the chair, 23:19
+  UTC): the ruled pair of marks, DOWN-POINTING WHEN OPEN, UP-POINTING WHEN FOLDED, at the right end of the head; the
+  stored census `createAdvancedCensus.expected.json` moves by the marks alone (766 "▼" characters stand in it for these
+  heads at `86cd1a87`), SIGNED IN ADVANCE. Pins to move with it (read, not changed): `sectionSearch.test.jsx` line 440
+  (`tradeLists`) and line 795 (`trade`), each `endsWith('▲')` read as open; the services heads are read by aria-label and
+  aria-expanded; `e2e/create-search-echo.spec.js` line 109 (trade's open read). Prove the census as P8-2 did (a scratch
+  dump by `tests/helpers/createCensus.js`, byte-equal at the old source, taken again after).
+- NAMED, NOT CURED: with a long folder name the Library's page reads 455 px wide at 390 and 360 (the folder table's
+  screen-reader-only column heads), as P8-3 lists.
+- THE FOUR CHOICES OF LOOK PANELS 7 STILL UNRULED (for the chair to strike): P7-a's word "Close" in the cross's own span
+  (not the shared door's underlined verb); P7-c's inks chosen per element; P7-c keeping the panel's icons; the two
+  Library folds guarded by a read of their source, not a mount.
+
+### SIGNED BY THE SEAT (N-96), LOOK PANELS 8
+
+| file | old | new | cause |
+|---|---|---|---|
+| `tests/components/createAdvancedCensus.expected.json` | "▼" 1,374, "▲" 0 | "▼" 766, "▲" 608 | P8-2, signed by the chair's ruling: the swapped marks alone (proof in P8-2) |
+| `tests/components/sectionSearch.test.jsx` line 314 | `endsWith('▲')` | `endsWith('▼')` | P8-2: the institutions' open read |
+| `tests/components/createFormFrame.test.jsx` line 442 | `endsWith('▲')` | `endsWith('▼')` | P8-2: the open heads' mark |
+| `e2e/create-search-echo.spec.js` lines 108, 221 | `endsWith('▲')`; `/▼$/` | `endsWith('▼')`; `/▲$/` | P8-2: the institutions' open and shut reads |
+
+RESUME PLAN AFTER LOOK PANELS 8 (a successor on another account, holding none of this account's sessions, starts here
+alone): read COMMON-TWENTIETH.md and COMMON-TWENTY-FIRST.md on `lane/chair-2026-11-08`, X-7 and every newer entry of
+`docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` naming this lane, then THE CLOSE OF LOOK PANELS 8
+above. LOOK PANELS 8 IS CLOSED; units (1) to (4) of its order are DONE and (5) is closed by the chair's ruling. What is
+left, only as the chair orders it: THE TWO HEADS above (their ruling stands as written; red first; the census by the
+marks alone); the four unruled choices above wait on the chair. The look's fast track (X-7): no wide batch beside the
+base at a close, and no red outside the security folder holds a push. Push by `git push origin
+HEAD:refs/heads/lane/look-panels-2026-12-14`; no pull request; never forced, never --no-verify.
