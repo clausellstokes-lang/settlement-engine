@@ -2,13 +2,15 @@
  * THE BOOKMARKS OF THE DOSSIER AS A BOX OUTSIDE THE SHEET (FIRST SCREEN 3, the twentieth chair, 2026-12-15; the owner's word as the
  * chair's message of 00:57 UTC carries it: "the dossier should have its full with and then a box is attached to it from the side
  * sticking out"). On the maker's saved page at windows 1,440 by 900 and 1,920 by 800:
- * (1) THE SHEET IS WHOLE: the dossier's bar and the tab's column have the card's one width, open and hidden alike, and the card's
- *     place and width do not move when the box is hidden;
+ * (1) THE SHEET IS WHOLE: the dossier's bar and the tab's column have the card's one width, open and folded alike, and the card's
+ *     place and width do not move when the box's parts fold;
  * (2) THE BOX STANDS OUTSIDE THE SHEET, its near side on the sheet's side edge;
- * (3) "Hide" and every entry are the topmost element at their own centres, at three depths of the page;
+ * (3) each part's head line and every entry are the topmost element at their own centres, at three depths of the page;
  * (4) NO SEAM: a row of pixels across the meeting, from the box's words to the column's, is paper all the way;
  * (5) AT THE PAGE'S END the box can be neither seen nor pressed, and it returns on the way up;
- * (6) HIDDEN, the ribbon alone sticks out from the sheet's side, over no part of the sheet.
+ * (6) FOLDED (BOX FOLDS 1, in place of the ribbon, which is gone): each part its one line under the kit's down mark, the box still
+ *     outside the sheet, painted, and as short as its lines; open, the up mark.
+ * RE-AIMED BY BOX FOLDS 1 (the chair's N-96 signature for that unit): "Hide", the ribbon and the key `sf:dossier:rail` are gone.
  * The real app through the repository's own browser seam, as e2e/dossier-bookmarks.spec.js reaches the maker's page.
  */
 import { test, expect } from '@playwright/test';
@@ -49,35 +51,34 @@ const scrollTo = async (page, y) => { await page.evaluate((to) => window.scrollT
 /** THE SHEET'S PLACE BY THE BOX'S OPEN STATE (FIRST SCREEN 4, unit 3; the owner's word, T-35 point 2 (b)): open where the margin
  * cannot hold the box, aside; hidden, centred; at 1,440 and 1,920 the sheet's width the same in both states, and the tab's text
  * measure (the column's width) with it; at 1,920 the left edge equal in both states. */
-/** THE RIBBON, HIDDEN (T-36 point 1): 108 by 48; its near end 24 px inside the sheet's side edge; whole inside the window, at least
- * 12 px beyond its far end; never nearer than 12 px to the first letter of the tab's text column. */
-async function ribbonFaults(page, w, side = 'left') {
+/** EACH PART'S HEAD LINE (BOX FOLDS 1): a press of each folds every part, a second opens them again. */
+const HEADS = 'aside.lk-dr details[data-part] > summary';
+async function foldAll(page) {
+  for (const head of await page.locator(HEADS).all()) await head.click();
+  await page.evaluate(() => document.activeElement?.blur());
+  await page.waitForTimeout(400);
+}
+/** THE MARKS (BOX FOLDS 1, F2): the kit's section fold's own, up while a part stands open, down while it is folded. */
+const marksOf = (page) => page.evaluate(() => [...document.querySelectorAll('aside.lk-dr details[data-part]')].map((d) => [d.open, getComputedStyle(d.querySelector(':scope > summary'), '::after').content]));
+/** FOLDED (BOX FOLDS 1, F3, in place of the ribbon): every part folded to its one line, under the down mark; no entry and no action
+ * drawn; the box as short as its lines (its two rooms, its one hairline and its own foot, within 2rem); still outside the sheet, its
+ * near side on the sheet's side edge, and still painted. */
+async function foldFaults(page, w, side = 'left') {
   const r = await page.evaluate(() => {
-    const s = document.querySelector('aside.lk-dr summary').getBoundingClientRect();
-    const card = document.querySelector('.lk-dossier-card').getBoundingClientRect();
-    const range = document.createRange(); let first = Infinity; let last = -Infinity;
-    // the rebuilt page's text column (`.lk-page`); this lane's tree holds only old tabs, whose text starts 17 px inside the sheet:
-    // there the check does not speak (named in STATE), and it speaks on every tree that holds a rebuilt tab
-    const page = document.querySelector('.lk-sl-column .lk-page');
-    const walk = page ? document.createTreeWalker(page, NodeFilter.SHOW_TEXT) : { nextNode: () => null };
-    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-      if (!n.textContent.trim()) continue;
-      range.selectNodeContents(n);
-      for (const b of range.getClientRects()) if (b.width > 0 && b.height > 0) { first = Math.min(first, b.left); last = Math.max(last, b.right); }
-    }
-    return { left: s.left, right: s.right, width: s.width, height: s.height, card: card.left, cardRight: card.right, first, last, inner: document.documentElement.clientWidth };
+    const aside = document.querySelector('aside.lk-dr');
+    const heads = [...aside.querySelectorAll('details[data-part] > summary')];
+    const b = aside.getBoundingClientRect(); const card = document.querySelector('.lk-dossier-card').getBoundingClientRect();
+    const cs = getComputedStyle(aside);
+    return { shown: [...aside.querySelectorAll('a, button')].filter((el) => el.getClientRects().length).length,
+      lines: heads.reduce((n, h) => n + h.getBoundingClientRect().height, 0), height: b.height, left: b.left, right: b.right,
+      card: card.left, cardRight: card.right, painted: cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.borderImageSource !== 'none' };
   });
   const out = [];
-  if (Math.round(r.width) !== 108 || Math.round(r.height) !== 48) out.push(`${w}: the ribbon ${Math.round(r.width)} by ${Math.round(r.height)}`);
-  if (side === 'right') { // THE RIGHT SIDE (FIRST SCREEN 5, unit 3): the same rule mirrored
-    if (Math.abs(r.left - (r.cardRight - 24)) > 1) out.push(`${w}: the ribbon's near end at ${Math.round(r.left)}, the sheet's right edge ${Math.round(r.cardRight)}`);
-    if (r.inner - r.right < 12) out.push(`${w}: the ribbon's far end ${Math.round(r.right)}, less than 12 inside the window's ${r.inner}`);
-    if (r.last !== -Infinity && r.left - r.last < 12) out.push(`${w}: the ribbon's near end ${Math.round(r.left)} within 12 of the column's last letter ${Math.round(r.last)}`);
-    return out;
-  }
-  if (Math.abs(r.right - (r.card + 24)) > 1) out.push(`${w}: the ribbon's near end at ${Math.round(r.right)}, the sheet's edge ${Math.round(r.card)}`);
-  if (r.left < 12) out.push(`${w}: the ribbon's far end ${Math.round(r.left)}, less than 12 inside the window`);
-  if (r.first !== Infinity && r.first - r.right < 12) out.push(`${w}: the ribbon's near end ${Math.round(r.right)} within 12 of the column's first letter ${Math.round(r.first)}`);
+  for (const [open, mark] of await marksOf(page)) if (open || mark !== '"▾"') out.push(`${w}: folded, a part ${open ? 'open' : 'folded'} under ${mark}`);
+  if (r.shown) out.push(`${w}: folded, ${r.shown} entries or actions still drawn`);
+  if (r.height > r.lines + 32) out.push(`${w}: folded, the box ${Math.round(r.height)} tall for lines of ${Math.round(r.lines)}`);
+  if (!r.painted) out.push(`${w}: folded, the box paints no paper`);
+  if (side === 'right' ? Math.abs(r.left - r.cardRight) > 1 : Math.abs(r.right - r.card) > 1) out.push(`${w}: folded, the box's near side off the sheet's edge`);
   return out;
 }
 /** THE EQUAL BANDS (the owner's word, the chair's message of 04:15 UTC on 2026-12-15, in place of T-35 point 2 (b) and T-36 point
@@ -86,12 +87,12 @@ async function ribbonFaults(page, w, side = 'left') {
 async function placeFaults(page, w, open, shut) {
   const inner = await page.evaluate(() => document.documentElement.clientWidth);
   const out = [];
-  for (const [state, c] of [['open', open.card], ['hidden', shut.card]]) {
+  for (const [state, c] of [['open', open.card], ['folded', shut.card]]) {
     if (Math.abs(c.left - (inner - c.right)) > 1) out.push(`${w}: ${state}, the sheet's margins ${Math.round(c.left)} and ${Math.round(inner - c.right)}`);
   }
-  if (Math.abs(open.card.width - shut.card.width) > 0.5) out.push(`${w}: the sheet ${Math.round(open.card.width)} wide open, ${Math.round(shut.card.width)} hidden`);
-  if (open.column && shut.column && Math.abs(open.column.width - shut.column.width) > 0.5) out.push(`${w}: the tab's measure ${Math.round(open.column.width)} open, ${Math.round(shut.column.width)} hidden`);
-  if (Math.abs(open.card.left - shut.card.left) > 0.5) out.push(`${w}: the sheet's left ${Math.round(open.card.left)} open, ${Math.round(shut.card.left)} hidden`);
+  if (Math.abs(open.card.width - shut.card.width) > 0.5) out.push(`${w}: the sheet ${Math.round(open.card.width)} wide open, ${Math.round(shut.card.width)} folded`);
+  if (open.column && shut.column && Math.abs(open.column.width - shut.column.width) > 0.5) out.push(`${w}: the tab's measure ${Math.round(open.column.width)} open, ${Math.round(shut.column.width)} folded`);
+  if (Math.abs(open.card.left - shut.card.left) > 0.5) out.push(`${w}: the sheet's left ${Math.round(open.card.left)} open, ${Math.round(shut.card.left)} folded`);
   return out;
 }
 /** THE BOX IN ITS BAND (the same ruling): whole inside the window and inside the band on its own side of the sheet; and the page
@@ -122,7 +123,7 @@ function measure() {
   }
   const cs = getComputedStyle(aside);
   return { card: box(document.querySelector('.lk-dossier-card')), bar: box(document.querySelector('.lk-db')), column: box(document.querySelector('.lk-sl-column')),
-    frame: box(document.querySelector('.lk-dr-frame')), aside: box(aside), hide: box(aside.querySelector('summary')),
+    frame: box(document.querySelector('.lk-dr-frame')), aside: box(aside), head: box(aside.querySelector('summary')),
     seen: cs.visibility !== 'hidden' && cs.opacity !== '0', buried, controls: controls.length };
 }
 
@@ -144,7 +145,7 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
     test.setTimeout(240_000);
   });
 
-  test('the maker\'s saved page, open, hidden and at the page\'s end, at two windows', async ({ page }) => {
+  test('the maker\'s saved page, open, folded and at the page\'s end, at two windows', async ({ page }) => {
     await page.setViewportSize({ width: WINDOWS[0][0], height: WINDOWS[0][1] });
     await makerPage(page);
     const faults = [];
@@ -153,6 +154,8 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
       await page.mouse.move(0, 0); // at rest: no pointer over a verb, whose hint shows only under it (DRAFT ACTIONS 6, S1)
       await scrollTo(page, 0);
       const rest = await page.evaluate(measure);
+      // (6) open, the up mark on each part (BOX FOLDS 1, F2)
+      for (const [open, mark] of await marksOf(page)) if (!open || mark !== '"▴"') faults.push(`${w}: at rest, a part ${open ? 'open' : 'folded'} under ${mark}`);
       // (1) the sheet whole: the bar, the frame and the column on the card's one width
       if (Math.abs(rest.column.left - rest.frame.left) > 1 || Math.abs(rest.column.right - rest.frame.right) > 1) faults.push(`${w}: the column ${Math.round(rest.column.left)}..${Math.round(rest.column.right)} is not the frame's ${Math.round(rest.frame.left)}..${Math.round(rest.frame.right)}`);
       if (Math.abs(rest.bar.width - rest.frame.width) > 2) faults.push(`${w}: the bar ${Math.round(rest.bar.width)} wide, the frame ${Math.round(rest.frame.width)}`);
@@ -171,7 +174,7 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
         // (4) no seam: from inside the box, under its words, through the sheet's own edge pixel, paper all the way (the first
         // pixel past the edge is the tab's own: an old tab draws its panels' boxes at the column's edge)
         if (y === depths[1]) {
-          const mid = m.hide.bottom + 8;
+          const mid = m.head.bottom + 8;
           const off = await offPaper(page, m.card.left - 24, m.card.left + 1, mid);
           if (off.length) faults.push(`${w}@${y}: across the meeting at ${Math.round(mid)}, off the paper: ${off.slice(0, 4).join(' | ')}`);
         }
@@ -185,33 +188,28 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
       // never while the keyboard's focus is within it: focused on the way down, it stands at the end
       await scrollTo(page, depths[1]);
       await page.keyboard.press('Shift'); // the keyboard's own modality, so the focus that follows is the keyboard's
-      await page.locator('aside.lk-dr summary').focus();
+      await page.locator(HEADS).first().focus();
       await scrollTo(page, 1e6);
       if (!(await page.evaluate(measure)).seen) faults.push(`${w}: at the page's end the box fades with the focus within it`);
       await page.evaluate(() => document.activeElement?.blur());
-      // a pointer's press holds nothing (T-39 point 3 (d)): "Hide" pressed twice by the pointer leaves the focus in the box, and at
+      // a pointer's press holds nothing (T-39 point 3 (d)): "Jump to" pressed twice by the pointer leaves the focus in the box, and at
       // the page's end the box is gone all the same
       await scrollTo(page, depths[1]);
-      await page.locator('aside.lk-dr summary').click();
-      await page.locator('aside.lk-dr summary').click();
+      await page.locator(HEADS).first().click();
+      await page.locator(HEADS).first().click();
       await page.waitForTimeout(300);
       await scrollTo(page, 1e6);
       if ((await page.evaluate(measure)).seen) faults.push(`${w}: at the page's end the box is held by a pointer's press`);
       await page.evaluate(() => document.activeElement?.blur());
       await scrollTo(page, depths[1]);
       if (!(await page.evaluate(measure)).seen) faults.push(`${w}: on the way up the box does not return`);
-      // (6) hidden: the ribbon alone, outside the sheet; the sheet does not move
+      // (6) folded: each part its one line under the down mark, the box outside the sheet; the sheet does not move
       await scrollTo(page, 0);
-      await page.locator('aside.lk-dr summary').click();
-      await page.waitForTimeout(300);
+      await foldAll(page);
       const shut = await page.evaluate(measure);
       faults.push(...await placeFaults(page, w, rest, shut));
-      faults.push(...await ribbonFaults(page, w));
-      const painted = await page.evaluate(() => { const cs = getComputedStyle(document.querySelector('aside.lk-dr')); return cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.borderImageSource !== 'none'; });
-      if (painted) faults.push(`${w}: hidden, the box still paints paper`);
-      await page.locator('aside.lk-dr summary').click();
-      await page.evaluate(() => document.activeElement?.blur());
-      await page.waitForTimeout(300);
+      faults.push(...await foldFaults(page, w));
+      await foldAll(page);
       // open again: aside again, where it stood
       const again = await page.evaluate(measure);
       if (Math.abs(again.card.left - rest.card.left) > 0.5) faults.push(`${w}: open again, the sheet at ${Math.round(again.card.left)}, first at ${Math.round(rest.card.left)}`);
@@ -220,10 +218,10 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
   });
 
   // FIVE WIDTHS, BOTH FACES, BOTH SIDES (T-36 point 1 (c); THE EQUAL BANDS, the chair's message of 04:15 UTC): the box stands at every
-  // width from 80rem; the sheet centred, its width and place the same open and hidden; the box whole in its band; no sideways
-  // scroll; the ribbon's box as ruled; at the right, the mirror.
+  // width from 80rem; the sheet centred, its width and place the same open and folded; the box whole in its band; no sideways
+  // scroll; folded, each part its line (BOX FOLDS 1, in place of the ribbon's box); at the right, the mirror.
   for (const [face, side] of [['saved', 'left'], ['made', 'left'], ['saved', 'right'], ['made', 'right']]) {
-    test(`the sheet's width open and hidden, and the ribbon, at five widths: ${face}${side === 'right' ? ', the right side' : ''}`, async ({ page }) => {
+    test(`the sheet's width open and folded, and the folds, at five widths: ${face}${side === 'right' ? ', the right side' : ''}`, async ({ page }) => {
       await page.setViewportSize({ width: 1440, height: 900 });
       const toRight = async () => { await page.goto('/account?section=preferences'); await page.getByRole('radio', { name: 'Right side' }).check(); };
       if (face === 'saved') {
@@ -248,27 +246,26 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
         const band = await bandFaults(page, w, open, side);
         faults.push(...band);
         if (band.some((f) => f.endsWith('the box does not stand'))) continue;
-        await page.locator('aside.lk-dr summary').click();
-        await page.evaluate(() => document.activeElement?.blur());
-        await page.waitForTimeout(400);
+        await foldAll(page);
         const shut = await page.evaluate(measure);
-        faults.push(...await placeFaults(page, w, open, shut), ...await ribbonFaults(page, w, side));
-        await page.locator('aside.lk-dr summary').click();
-        await page.evaluate(() => document.activeElement?.blur());
-        await page.waitForTimeout(400);
+        faults.push(...await placeFaults(page, w, open, shut), ...await foldFaults(page, w, side));
+        await foldAll(page);
       }
       expect(faults).toEqual([]);
     });
   }
 
-  // THE STORED CHOICE BEFORE FIRST PAINT (unit 3): a reader who hid the box arrives to the sheet centred, and never sees it stand
-  // aside and slide: every frame from the card's first, at 1,440, reads the card at its centred place.
-  test('a reader who hid the box arrives centred: no frame shows the sheet aside', async ({ page }) => {
+  // THE STORED CHOICE BEFORE FIRST PAINT (unit 3): a reader who folded the box arrives to the sheet centred, and never sees it stand
+  // aside and slide: every frame from the card's first, at 1,440, reads the card at its centred place. RE-AIMED BY BOX FOLDS 1: the
+  // folds' key in place of `sf:dossier:rail`.
+  test('a reader who folded the box arrives centred: no frame shows the sheet aside', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await makerPage(page);
-    await page.locator('aside.lk-dr summary').click();
-    await page.waitForTimeout(300);
-    expect(await page.evaluate(() => localStorage.getItem('sf:dossier:rail'))).toBe('shut');
+    await foldAll(page);
+    // the word names every part folded: both where the opening tab lists, else the one part it draws
+    const parts = await page.evaluate(() => [...document.querySelectorAll('aside.lk-dr details[data-part]')].map((d) => d.dataset.part));
+    expect(parts.length, 'presence control: a part stands').toBeGreaterThan(0);
+    expect(await page.evaluate(() => localStorage.getItem('sf:dossier:folds'))).toBe(parts.length === 2 ? 'both' : parts[0]);
     await page.addInitScript(() => {
       window.__lefts = [];
       const tick = () => { const c = document.querySelector('.lk-dossier-card'); if (c) window.__lefts.push(Math.round(c.getBoundingClientRect().left)); if (window.__lefts.length < 240) requestAnimationFrame(tick); };
@@ -286,12 +283,12 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
   });
 
   // THE RIGHT SIDE ON THE BOX FORM, BOTH FACES (FIRST SCREEN 5, unit 3; T-34 point 2 (g), the side by the setting, the whole
-  // mirrored; T-36 point 1 (b), the ribbon's near end 24 px inside the sheet): chosen in "Preferences", at two windows, on the maker's
+  // mirrored): chosen in "Preferences", at two windows, on the maker's
   // saved page and on a made draft on Create: the box's near side on the sheet's right edge and the box whole inside the window; open,
-  // the sheet aside to the left where the margin cannot hold the box, hidden centred, its width the same; every control of the box
+  // the sheet aside to the left where the margin cannot hold the box, folded centred, its width the same; every control of the box
   // the topmost element at its own centre at three depths, and the box clear of every pinned part at the window's lower right (the
-  // floating scroll buttons, the card of next steps); hidden, the ribbon alone, flipped, its near end 24 px inside the sheet's right
-  // edge and whole inside the window. Where a made draft lists nothing on this tree, four section heads are laid in as above.
+  // floating scroll buttons, the card of next steps); folded, each part its line, the box on the sheet's right edge (BOX FOLDS 1, in
+  // place of the ribbon). Where a made draft lists nothing on this tree, four section heads are laid in as above.
   for (const face of ['saved', 'made']) {
     test(`the right side, mirrored and clear of the window's lower right corner: ${face}`, async ({ page }) => {
       await page.setViewportSize({ width: WINDOWS[0][0], height: WINDOWS[0][1] });
@@ -345,14 +342,10 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
           if (hits.length) faults.push(`${w}@${y}: the box meets ${hits.join(', ')}`);
         }
         await scrollTo(page, 0);
-        await page.locator('aside.lk-dr summary').click();
-        await page.evaluate(() => document.activeElement?.blur());
-        await page.waitForTimeout(400);
+        await foldAll(page);
         const shut = await page.evaluate(measure);
-        faults.push(...await placeFaults(page, w, rest, shut), ...await ribbonFaults(page, w, 'right'));
-        await page.locator('aside.lk-dr summary').click();
-        await page.evaluate(() => document.activeElement?.blur());
-        await page.waitForTimeout(300);
+        faults.push(...await placeFaults(page, w, rest, shut), ...await foldFaults(page, w, 'right'));
+        await foldAll(page);
       }
       expect(faults).toEqual([]);
     });
@@ -360,13 +353,13 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
 
   // A MADE DRAFT ON CREATE (FIRST SCREEN 4, unit 2; the chair's T-35 point 4 (b) and (c)): the first page every visitor sees.
   // Create's own dark bar (generate/WizardOutputToolbar.jsx) stands above the card and outside it. (a) THE BAR AND THE CARD HAVE ONE
-  // PLACE AND ONE WIDTH, open and hidden, to the pixel; (b) THE BOX IS NEVER UNDER OR BESIDE THE PINNED BAR: every control of the
-  // box is the topmost element at its own centre at three depths, open and hidden, and scrolled the box's top stands at the bar's
+  // PLACE AND ONE WIDTH, open and folded, to the pixel; (b) THE BOX IS NEVER UNDER OR BESIDE THE PINNED BAR: every control of the
+  // box is the topmost element at its own centre at three depths, open and folded, and scrolled the box's top stands at the bar's
   // foot or below it. THIS TREE HOLDS NO REBUILT TAB, and a made draft has no actions here (DRAFT ACTIONS 1's), so no page of a
   // made draft lists and no box stands: where none stands, the case lays four section heads into the opening page in the form a
   // rebuilt tab prints them (`h2.lk-sechead__text` with an address, the list's own read), so the box stands as it will on the
   // joined tree; where the page already lists, it lays nothing.
-  test('a made draft on Create: the dark bar and the card one place and one width, the box under the bar, open and hidden', async ({ page }) => {
+  test('a made draft on Create: the dark bar and the card one place and one width, the box under the bar, open and folded', async ({ page }) => {
     await page.setViewportSize({ width: WINDOWS[0][0], height: WINDOWS[0][1] });
     await page.addInitScript((auth) => {
       try { localStorage.setItem('settlement_mock_auth', JSON.stringify(auth)); } catch { /* private mode */ }
@@ -395,9 +388,9 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
     for (const [w, h] of WINDOWS) {
       await page.setViewportSize({ width: w, height: h });
       const places = {};
-      for (const state of ['open', 'hidden']) {
+      for (const state of ['open', 'folded']) {
         await scrollTo(page, 0);
-        if (state === 'hidden') { await page.locator('aside.lk-dr summary').click(); await page.evaluate(() => document.activeElement?.blur()); await page.waitForTimeout(400); }
+        if (state === 'folded') await foldAll(page);
         const rest = await read();
         if (!rest.bar) { faults.push(`${w} ${state}: Create's dark bar not found`); continue; }
         if (state === 'open') places.open = rest; else faults.push(...await placeFaults(page, w, places.open, rest));
@@ -415,13 +408,13 @@ test.describe('THE BOOKMARKS AS A BOX OUTSIDE THE DOSSIER\'S SHEET, attached to 
           for (const b of m.buried) faults.push(`${w} ${state}@${y}: ${b}`);
           // ONE PAPER (T-35 point 4 (d)): open, mid-page, a row from inside the box through the card's edge pixel is one colour
           if (state === 'open' && y > 0 && y < room - 200) {
-            const off = await offPaper(page, m.card.left - 24, m.card.left + 1, m.hide.bottom + 8);
+            const off = await offPaper(page, m.card.left - 24, m.card.left + 1, m.head.bottom + 8);
             if (off.length) faults.push(`${w} ${state}@${y}: across the meeting, off the paper: ${off.slice(0, 4).join(' | ')}`);
           }
           const at = await read();
           if (y > 0 && at.aside.top < at.bar.bottom - 0.5) faults.push(`${w} ${state}@${y}: the box's top ${Math.round(at.aside.top)} above the bar's foot ${Math.round(at.bar.bottom)}`);
         }
-        if (state === 'hidden') { await scrollTo(page, 0); await page.locator('aside.lk-dr summary').click(); await page.evaluate(() => document.activeElement?.blur()); await page.waitForTimeout(300); }
+        if (state === 'folded') { await scrollTo(page, 0); await foldAll(page); }
       }
     }
     expect(faults).toEqual([]);
