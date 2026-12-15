@@ -3,7 +3,7 @@
 The lane `lane/look-world-b-2026-12-14`. LOOK WORLD B 2, a builder of the twentieth chair, SECURITY CLASS, by guarantee,
 seated at 04:32 UTC on 2026-12-15 at `9b1f297e32734ef1caadc6590eb8690db23cc405` (LOOK WORLD B 1's close). Start file:
 `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-WORLD-B-2.txt` on the chair's record at `67c5e96adfd8`, sha256
-`d0c01468...cd1b54b`, matched. Written 05:02 UTC on 2026-12-15; made current 05:11 UTC and 05:18 UTC.
+`d0c01468...cd1b54b`, matched. Written 05:02 UTC on 2026-12-15; made current 05:11 UTC and 05:18 UTC; CLOSED 06:01 UTC.
 
 ## LOOK WORLD B 2: WHERE IT STANDS
 
@@ -29,7 +29,20 @@ seated at 04:32 UTC on 2026-12-15 at `9b1f297e32734ef1caadc6590eb8690db23cc405` 
   tip; the old tab stood at 39 at both (read with the case's kit-page anchor loosened in a scratch copy, since the old
   tab is no kit page; with the anchor the case is red at the base). PLANT: the teaser moved 13 px left reads 35 at both
   widths and reds the case (12 px reads 36 and holds, the line itself); out, the sheet's sha256 equal.
-- UNIT 5 (pictures, the table), UNIT 7 (the close): NOT YET. RUMORS AND NEWS: NOT BEGUN (the chair's record says when).
+- UNIT 4 pushed at `5c14237b5`.
+- UNIT 5, THE PICTURES: NOT TAKEN (the seat's line held the close and not both). By T-41 point 4 the chair's own pictures
+  of the tab on its joined preview stand in, and the walk above, with `OLD-NEW.md`'s table, is the table.
+- UNIT 6, RUMORS AND NEWS: NOT BEGUN (its condition of T-21 point 3 (c) and T-42 point 10: the rumors' chain first).
+- UNIT 7, THE CLOSE (06:01 UTC). CLOSED at the seat's line.
+  - `tests/lint` and `tests/design` WHOLE, beside the base (`9b1f297e3`, a worktree of its own): 286 files, 3,904 cases
+    in both trees; 72 red in 36 files at the base AND THE SAME 72 AT THE TIP, case for case; none newly red, none newly
+    green. Inside them War's rows only fell (`dossierDeviceCeilings`, above). ONE FIGURE MOVED BY THIS LANE'S OWN NEW TEST
+    FILE: `sovereigntyLightingContract`'s count of the estate's test files, 4,380 at the base, 4,381 at the tip (pinned
+    3,996, red at the base already): for the one signing, not taken.
+  - THE FIRST PAINT (the entry's static JS closure from the built `index.html`, 8 files, each file gzip -9 and Brotli q11,
+    summed; a scratch script, both trees built here): raw 1,307,895 at the base and 1,307,895 at the tip (equal); gzip
+    411,429 to 411,406 (falls 23); Brotli 344,512 to 344,416 (falls 96). No figure rises.
+  - The three gates passed in the hook at every push.
 
 ## WAR, THE MEASURE AND THE BUILD
 
@@ -110,9 +123,22 @@ id printed.
 
 ## LOOK WORLD B 2: FOR THE ONE SIGNING
 
+- `tests/lint/sovereigntyLightingContract.walker.test.js`: the estate's test-file count 4,380 to 4,381, this lane's one new
+  unit test file (`tests/ui/warLookMount.test.jsx`). Red at the base already (pinned 3,996). Not taken.
+
 - `tests/design/dossierDeviceCeilings.test.jsx`: war falls (boxes 1 to 0, pills 1 to 0, sizes 2 to 1) on both towns'
   owner and players' pages. Not banked.
 - `tests/components/phoneChromeFloor.census.test.js`: falls only (above). Not banked.
+
+## LOOK WORLD B 2: FOR THE OWNER
+
+No word moved (the walk). What changes for a person and the table of what the old tab did that the new one does not:
+`OLD-NEW.md`, War's section.
+
+## LOOK WORLD B 2: NOT BUILT, BY NAME
+
+War's proof pictures (T-41 point 4 covers them); Rumors and News (its condition). No size pin names the War tab's own
+lazy chunk (searched under `tests/build`).
 
 ## LOOK WORLD B 2: RESUME PLAN (for a successor on another account, alone)
 
@@ -120,9 +146,11 @@ id printed.
    and `-B-2.txt` (or your own start file), the chair's entries T-21 to T-43 that name LOOK WORLD B; then this file and
    `OLD-NEW.md`.
 2. Fetch this lane by name; `npm ci`. The base figures above are yours (COMMON 16 (d)).
-3. THE NEXT UNITS, each pushed alone (units 2, 3 and 4 are pushed): (5) At most four proof pictures of the
-   new form, in the site's own faces; else the chair's pictures stand in (T-41 point 4) and the walk above is the table.
-   (7) The close: `tests/lint` and `tests/design` whole beside the base; the first paint's three figures; STATE.
+3. WAR IS WHOLE (units 2, 3 and 4 pushed; the close read). LEFT: (5) the proof pictures, if the chair asks for them
+   (at most four, the new form only, on this lane's tree, in the site's own faces asserted by name before each shot);
+   else the chair's stand in. Then RUMORS AND NEWS, ONLY WHEN THE CHAIR'S RECORD SAYS ITS LANES ARE NAMED TO THE JOINER,
+   by the same method as War (measure, red first with one plant, the walk old against new on every face, the security
+   folder's files that mount it by name before and after; the paid door untouched in its place).
 4. A base worktree for a walk: `git worktree add --detach <scratch>/base-wt <base sha>` with a link to `node_modules`; a
    walk is a temporary test file copied into each tree and removed, never committed.
 
