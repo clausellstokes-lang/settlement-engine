@@ -69,6 +69,30 @@ THE BOX: NO STRAIGHT EDGE OF ANY LAYER SHOWS, left or right: its three free side
 only straight lines beside it are the tab content's own section edges inside the sheet. Pictures kept in scratch, never
 pushed (the chair's look on its joined build is the one that counts).
 
+### THE CHAIR'S TWO HOLDS (its messages of 15:42 and 15:56 UTC, read 16:03 UTC), AND THE MEASURE IT ASKED
+
+HELD: fault (2) as first worded is NOT built (only the stop with its measure was sent); fault (3) held (the corner moves:
+the box's one spot rises to the bar's foot, and the saved page's bar loses its steps and its way back, about 86 px tall at
+1,440 where it is 113). The owner's word of 15:56: the blend from dark to paper is to be "a bit more organic ... like the
+borders": a wandering edge of the sheet's own outline and noise.
+THE MEASURE, SCRATCH ONLY, NO GENERATED FILE CHANGED: a copy of the generator outside the tree gives the dark's image a FOOT
+BAND of its own: the clip taller by the band (`top` slice plus `foot` rows), the dark laid over the paper's tone inside the
+one outline as now, and its coverage in the band a gradient (full at the band's top, none at its foot) taken through the
+SAME filter and seed. Rendered at the image's own size over the two paintings under the veil:
+- Through the side turn's own table (the filter of fault (1)): the foot reads as a hard wavy line, its dissolve 3 to 6 px
+  deep whatever the band (34: wander 14 px; 60: 26; 90: 41). +569 bytes on the desk's dark line. NOT the form.
+- THROUGH THE OUTLINE'S OWN EASE (a second mask of the first filter, multiplied with the side turn): a soft wandering edge
+  like the paper's sides. BAND 34: the half line wanders 11 px across the bar, the dissolve (dark to near paper) about 10
+  px deep; BAND 60: wander 21, about 17 deep. COST: the desk's dark line 6,862 to 7,730 bytes (+868; the dossier's css
+  31,833 to 32,700); the phone's line unchanged.
+- AT THE TWO ENDS ON A DARK PAINTING: the dark's lower corners round off into the paper's cream, which runs up the bar's
+  sides (fault (1)) and under the band: no notch, the cream reading as the sheet's own edge round the dark.
+- WHERE IT MUST LIVE ON THE PAGE: a fixed bottom slice of the border image (so its px are the same on a bar of 86 or of
+  113 or 64), the layer's foot and the paper's sides' start moving together by one generated length (today 4 px, twice in
+  `siteWash.css` section 6). THE CATCH: the search row (`DossierSearchBar.jsx`) is opaque from the bar's foot and its box
+  stands 4 to 5 px under it, so all of a band below the foot is hidden unless the row's ground is let through; and above
+  the foot the room under the lowest control is 9 px. A band of 34 centred at the foot shows about 22 px of it.
+
 ### SIGNED BY THE SEAT (N-96), DOSSIER GROUND 7
 
 - `e2e/dossier-sheet-head.spec.js` (b), REPLACED (the ruling's own order, T-52 point 2 (ab) with the seating message's
@@ -91,7 +115,9 @@ pushed (the chair's look on its joined build is the one that counts).
    (SUCCESSOR, then DOSSIER GROUND 5's and 4's by pointer), T-49 points 9, 12, 13, T-50, T-51 point 1 (g), T-52 point 2 (h),
    (y), (ab), (ae) and point 4 (b), and every entry of the twenty-first chair's file naming the ground; then this file.
 2. UNIT C: FAULT (1) IS BUILT (above), pushed alone at `4a320d1c`. FAULT (3) AND THE CONFIRMING LOOK AT THE BOX ARE SEEN
-   (above), nothing to build on this lane. FAULT (2), THE LONGER BLEND, IS SENT TO THE CHAIR AS A STOP (a measure against
+   (above), nothing to build on this lane; FAULT (3) IS HELD by the chair (15:42: the box's spot and the saved bar's height
+   move). FAULT (2) IS HELD by the chair (15:56: the owner wants an organic edge, "like the borders"; the chair orders the
+   form after he sees its sketch; the foot band's measure above). Earlier, FAULT (2), THE LONGER BLEND, WAS SENT AS A STOP (a measure against
    the ruling's words), NOT BUILT: the search line's row (`DossierSearchBar.jsx`, not this lane's) begins AT the bar's foot
    with an opaque ground (`PARCH_100`) and its input box (opaque `CARD`, a 1 px border) stands 5 px under the foot; the
    bar's lowest control ends 12 px above the foot (made; 13 on a saved page's stepper; a shared page's words 13). Room for
