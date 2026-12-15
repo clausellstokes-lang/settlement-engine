@@ -67,7 +67,7 @@ describe('WizardOutputToolbar layering + controls', () => {
     cleanup();
     render(<><ForgeAgain handleGenerate={() => {}} /><NewDraft handleNewSettlement={() => {}} /></>);
     expect(screen.getByRole('button', { name: /forge again/i })).toBeTruthy();
-    expect(screen.getByRole('button', { name: /new draft/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /start over/i })).toBeTruthy();
   });
 
   test('sticks flush below the painted header (its own length) under a lower z-index', () => {

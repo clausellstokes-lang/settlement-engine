@@ -50,7 +50,7 @@ export function VoicedConceptIntro() {
       </p>
       <p>
         <strong>The Narrative Refinement Layer</strong> is powered by AI. When you want table-ready prose,{' '}
-        <strong>Polish with AI</strong> gathers the whole simulated state (the power tensions, the strain on the purse,
+        <strong>Narrate with AI</strong> gathers the whole simulated state (the power tensions, the strain on the purse,
         the character earned by its history, the texture of a working day) into one voice that says only what the
         simulator already holds.
       </p>

@@ -4,6 +4,7 @@ import { bookmarksSideOf } from '../../store/displayPrefsSlice.js';
 import { computeItems } from '../settlement/NextActionRail.jsx';
 import { resolveExportAccess } from '../BuyThisDossier.jsx';
 import { purchasesOpen } from '../../lib/launchGate.js';
+import { t } from '../../copy/index.js';
 import { ConfirmDialog } from '../primitives/Dialog.jsx';
 import LaunchGatedExport from '../primitives/LaunchGatedExport.jsx';
 import { AVAILABLE_AT_LAUNCH } from '../primitives/AvailableAtLaunchPill.jsx';
@@ -197,15 +198,16 @@ export default function DossierRail({ name, names = null, children, settlement, 
   /** @type {{ id: string, words?: string, hint?: any, onAction?: () => void, main?: boolean, disabled?: boolean, busy?: boolean, gate?: boolean, pressed?: boolean, launch?: boolean, node?: any }[]} */
   let acts = [];
   if (owner && editMode) {
-    // EDIT MODE's two paid verbs, by its own states and words (DossierNarrativeButtons.jsx): no narrative and none running,
-    // "Generate Narrative"; a first narration running, the same verb busy with the progress words; else "Regenerate".
+    // EDIT MODE's two paid verbs, by its own states (DossierNarrativeButtons.jsx): no narrative and none running, the first
+    // narration; a first narration running, the same verb busy with the progress words; else the narration again. THE AI'S ACT
+    // HAS ONE NAME (FRAME WORDS 1, W6): their words are the read mode's two rungs' own keys, with edit mode's cost.
     if (narrativeEnabled) {
       const costLabel = isConfigured ? ` (${getCost('narrative')} credits)` : '';
       const weaving = aiLoading && !aiRegenerating;
       const regenerating = aiLoading && aiRegenerating;
       acts = [(!aiSettlement && !aiLoading) || weaving
-        ? { id: 'edit-generate', words: `Generate Narrative${costLabel}`, onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Weaving…') : null }
-        : { id: 'edit-regenerate', words: `Regenerate${costLabel}`, onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Regenerating…') : null }];
+        ? { id: 'edit-generate', words: `${t('ai.polishCta')}${costLabel}`, onAction: handlers.onPolishAi, busy: weaving, hint: weaving ? (displayProgress || 'Narrating…') : null }
+        : { id: 'edit-regenerate', words: `${t('ai.regenerateCta')}${costLabel}`, onAction: railHandlers.onRegenerateAi, busy: regenerating, hint: regenerating ? (displayProgress || 'Narrating…') : null }];
     }
     // THE HEAD STRIP'S VERBS (T-51 point 1 (i)): Stop Editing first, then the narrative's verb above, then the rest in the ruled order.
     if (editVerbs) acts = editModeActs({ ...editVerbs, purchasesAreOpen }, acts);

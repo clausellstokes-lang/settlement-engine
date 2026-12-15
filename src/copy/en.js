@@ -757,7 +757,7 @@ export const en = Object.freeze({
     // Inline "Polish with AI" hook + CTA shown on the dossier (migrated here
     // from the retired copy/strings.js so there is one copy registry).
     inlineHook:   'Want table-ready prose?',
-    polishCta:    'Polish with AI',
+    polishCta:    'Narrate with AI',
     // Cost is interpolated at call time. Follows the house convention (see
     // ai.narrative.button / ai.insufficient) of always pluralizing "credits" —
     // the narrative cost is 3 (fast 2), so the singular case never renders.
@@ -765,8 +765,8 @@ export const en = Object.freeze({
     // reassurance that stood beside it went.
     inlineHint:   '{cost} credits',
     // Regenerate verbs (migrated from copy/strings.js `ai.*`).
-    regenerateCta:  'Regenerate narrative',
-    regenerateHint: '{cost} credits · replaces the current prose with a fresh pass',
+    regenerateCta:  'Narrate again',
+    regenerateHint: '{cost} credits · replaces the current prose',
   },
 
   // ── THE ONE DOOR (C13) — the single Surveyor entry + the proposal register ─
@@ -1099,7 +1099,7 @@ export const en = Object.freeze({
   // ── Errors (user-facing only — internal logs stay in console) ────────────
   errors: {
     saveFailed:   'Couldn’t save. Your work is still on screen. Try once more.',
-    libraryFull:  'Your library is full. Free a slot or upgrade.',
+    libraryFull:  'The Library is full. Delete a saved settlement or change your plan.',
     loadFailed:   'Couldn’t load that dossier. Refresh and try again.',
     generateFail: 'That settlement could not be made. Try again.',
     aiUnavailable: 'Narrative refinement is unavailable. Try again later.',
@@ -1581,7 +1581,7 @@ export const en = Object.freeze({
     buySaved: {
       // The button's own words (the owner, 2026-11-09: "remove the for 2.99"): no price on
       // the button. The price stays where a buyer sees it before paying: the dialog title.
-      cta:      'Unlock all exports for this settlement',
+      cta:      'Unlock exports',
       dialogTitle: 'Unlock all exports for this settlement · {price}',
       subline:  'A one-time purchase unlocks every export for this settlement: the dossier PDF, the town-map images (SVG/PNG/JPEG/WebP), the single-map PDF, and the VTT token map. Yours to re-download for as long as it stays in your library.',
       // The unlock pitch is a POPUP now (owner order 2026-07-22): `checkout` is

@@ -17,21 +17,21 @@ export function editModeActs(v, narrative) {
   const locked = !v.canEdit && !v.purchasesAreOpen;
   const acts = [{
     id: 'edit-stop', main: true, launch: locked, disabled: locked,
-    words: !v.canEdit ? 'Edit (Cartographer)' : 'Stop Editing',
+    words: !v.canEdit ? 'Edit dossier' : 'Stop Editing',
     hint: v.canEdit ? 'Stop editing. Fields return to read-only display.' : 'Cartographer',
     onAction: () => { if (v.canEdit) { v.toggleEditMode(); } else if (v.setPurchaseModalOpen) { v.setPurchaseModalOpen(true); } },
   }, ...narrative];
   if (v.narrated) acts.push({ id: 'edit-revert', words: 'Revert to Raw', onAction: v.onRevertToRaw, hint: 'Removes the narrative.' });
   if (v.sessionModeEnabled) {
-    acts.push({ id: 'edit-session', words: 'Session Mode', onAction: v.onOpenSession,
-      hint: 'A distraction-free run-of-play view for the table: tonight\'s beats, key NPCs, hooks, and the live world state.' });
+    acts.push({ id: 'edit-session', words: 'Session mode', onAction: v.onOpenSession,
+      hint: 'Shows this dossier for play at the table.' });
   }
   acts.push(v.exportAllowed
     ? { id: 'edit-export', words: v.exporting ? 'Building PDF…' : 'Export Dossier', onAction: v.onOpenExportSheet, busy: v.exporting, hint: 'Export', gate: true }
     : { id: 'edit-buy', node: <BuyThisDossier settlement={v.settlement} saveId={v.saveId} as={BoxVerb} /> });
   if (v.saveId) {
-    acts.push({ id: 'edit-share', words: v.shareOpen ? 'Close Gallery' : (v.galleryPublished ? 'Edit Gallery Listing' : 'Share to Gallery'),
-      onAction: v.onToggleShare, pressed: !!v.shareOpen, hint: 'Publish this dossier to the public gallery, or manage its listing.' });
+    acts.push({ id: 'edit-share', words: v.shareOpen ? 'Close Gallery' : (v.galleryPublished ? 'Edit Gallery listing' : 'Share to Gallery'),
+      onAction: v.onToggleShare, pressed: !!v.shareOpen, hint: 'Publish this dossier to the public Gallery, or manage its listing.' });
   }
   return acts;
 }
