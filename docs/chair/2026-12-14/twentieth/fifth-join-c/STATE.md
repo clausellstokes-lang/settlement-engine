@@ -310,6 +310,9 @@ cases green: THE JOIN'S OWN TWO ALONE. NO SECURITY CASE GREEN AT THE BASE IS RED
 | the same, batch three made again | 1,308,433 / 411,568 / 344,680 | 1,308,433 / 411,576 / 344,531 | the lanes' own (merges 5 and 6) |
 | `tests/lint/negativeAssertionAnchor.walker.test.js`, batch three | 8 files | 9 files (`tests/ui/savedHeadStripInTheBar.test.jsx` 2) | the draft actions' lane's own (merge 5) |
 | `tests/lint/sovereigntyLightingContract.walker.test.js`, batch three | 4,384 | 4,385 | the lanes' new files |
+| the first paint, batch five (a fall) | 1,308,433 / 411,576 / 344,531 | 1,307,998 / 411,406 / 344,402 | the lanes' own (merges 8 to 10) |
+| `tests/lint/negativeAssertionAnchor.walker.test.js`, batch five | 9 files | 11 files (new: `dossierBarLive` 2, `editModeVerbsInTheBox` 2; grown: `dossierBookmarksSide`, `dossierRailLive`, `savedHeadStripInTheBar`) | the lanes' own (merges 8 to 10) |
+| `tests/design/deepCraftKillList.test.js`, borderRadius, batch five (a fall) | 79 | 78 | the lanes' own (merges 8 to 10) |
 | what each lane lists in its own STATE for the one signing (the first paint's figures of FIRST SCREEN, DOSSIER GROUND and DRAFT ACTIONS; the counts each moved) | as recorded | merged as each lane made them | merges 1 and 2 |
 
 ## SIGNED BY THE SEAT (N-96)
@@ -390,7 +393,15 @@ cases green: THE JOIN'S OWN TWO ALONE. NO SECURITY CASE GREEN AT THE BASE IS RED
    `d2455902e4bb`; two meetings settled in merge 8), its binding run the join's own two alone.
 3. OWED AT BATCH FIVE'S TIP, FIRST: `tests/lint` and `tests/design` whole, by name, against batch four's 76 red titles
    (messages compared one for one), and the first paint beside batch four's 1,308,433 / 411,576 / 344,531, by a fresh
-   build and the same reading. LINT5
+   build and the same reading. READ (20:28 to 20:51 UTC), after batch five's push at `7c91ecfce699`: THE SAME 76 RED
+   TITLES ONE FOR ONE (73 cases in 36 files; 3,815 green, 16 skipped). TWO MESSAGES MOVED, none cured: the kill list's
+   borderRadius 79 to 78 (a fall; ceiling 77 not touched); `tests/lint/negativeAssertionAnchor.walker.test.js` (ceiling
+   0) 9 files to 11: NEW `tests/ui/dossierBarLive.test.jsx` (2) and `tests/ui/editModeVerbsInTheBox.test.jsx` (2); GROWN
+   `tests/ui/dossierBookmarksSide.test.jsx` 3 to 4, `tests/ui/dossierRailLive.test.jsx` 1 to 4,
+   `tests/ui/savedHeadStripInTheBar.test.jsx` 2 to 3; the rest re-aimed lines alone: the batch's lanes' own test
+   files, their faults of form, named. The lint gate in the hook: 0 errors, warnings 40 to 42. FIRST PAINT by a fresh
+   build: 1,307,998 / 411,406 / 344,402, against batch four's 1,308,433 / 411,576 / 344,531 (-435 / -170 / -129, a
+   fall: the corner card gone). Nothing more is owed at this tip.
 4. THE METHOD AS THE CHAIR'S MESSAGE OF 17:09 UTC RULED IT: the folder's binding run may be ONE run with ONE worker
    from the start; a red in it stops the batch; no third run.
 5. NEXT, ONLY AS THE CHAIR NAMES IT BY MESSAGE: the frame's next tips (the draft actions' lane after its S3 and S4; the
