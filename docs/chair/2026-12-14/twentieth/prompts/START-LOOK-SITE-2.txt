@@ -1,0 +1,41 @@
+LOOK SITE 2: the start file (a BUILDER of the twentieth chair, the successor on `lane/look-site-2026-12-14`: the
+shared button, the Library, the Gallery and Home are built and pushed; THE WALK OF THE PAGES A SIGNED-IN READER SEES,
+and of every page the header and the footer lead to that those units did not rebuild, is yours; BY POINTER; written
+03:00 UTC on 2026-12-15)
+
+You are LOOK SITE 2, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH EXISTS: `lane/look-site-2026-12-14`. Your predecessor is closed and you are the lane's one
+writer now; you go on at its tip, which your seating message names. Deepen a shallow checkout first. Push only by the
+explicit refspec `git push origin HEAD:refs/heads/lane/look-site-2026-12-14`, never forced, never with --no-verify,
+only from the repository's root. NO PULL REQUEST.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-LOOK-SITE-1.txt` on the record BINDS YOU WORD FOR WORD, and
+through it `LOOK-ALL-COMMON.txt`, with your seat's name read for its and your close line `LOOK SITE 2 BUILT <sha>` or
+`LOOK SITE 2 STOP <where>` for its. Read in this order: COMMON-TWENTIETH.md whole; of the chair's file T-21 points 1
+to 3, T-24 point 3 (c), T-32 points 3 and 4, T-37 point 5, T-38, and the entry that briefs you; that start file; this
+file; then your lane's STATE, whose RESUME PLAN you take up at its point 3.
+
+YOUR UNITS, each pushed alone, with one line to the chair:
+1. THE BASE, short, your first message, which asks nothing: your lane's tip read by name and equal to your seating
+   message; `npm ci`; the three gates; your predecessor's base figures taken by name (COMMON point 16 (d)). Do not end
+   your turn there.
+2. YOUR POINTER'S UNIT 5, THE WALK, as your predecessor's RESUME PLAN words it: the account's pages, the sign-in's
+   sheet, the purchase's sheet, a saved settlement's list in the Library, signed in by the browser tests' own mock.
+   ONE TABLE BY MESSAGE FIRST (page, part, what breaks which law, the form it takes); it asks nothing unless a row is
+   a stop, so go on to the cures, a commit each.
+3. THE SAME WALK, WIDENED BY THIS FILE: every other page the site's header and footer lead to that units 1 to 4 did
+   not rebuild (the realm's page, the compendium, the page about the site, pricing, the guide, the roadmap, the pages
+   of terms and privacy), at a desk's width and a phone's: every box with a rounded corner of four pixels or more,
+   every pill, every shadow, every icon that is not a logo. One table by message first, then the cures. THE MAP IS NOT
+   TOUCHED AND ITS LOOK DOES NOT CHANGE; the dark header bar and the launch skin stay; the floating scroll buttons
+   stay; the card of next steps stays a small floating card at the window's corner.
+4. Shared parts under `src/components/primitives/` other than the button and the control of segments are LOOK PANELS
+   1's (`lane/look-panels-2026-12-14`): list them, do not cure them. AN ICON THAT IS NOT A LOGO leaves where a word
+   already says what it said; where the icon alone says it, that is a STOP with one proposal.
+5. Pictures by T-32 point 3: at most four a page, of the new form only, in the site's own faces; `OLD-NEW.md` in
+   words. A first-paint figure that would RISE is a STOP.
+6. THE CLOSE: your closing tip in one line; for the one signing, each ceiling that fell, old beside new.
+
+YOUR LINE is point 7 of your seating message: close whole at it, what is not built listed by name, your STATE's RESUME
+PLAN current at every push so that a successor on another account starts alone.

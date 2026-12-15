@@ -3377,3 +3377,126 @@ until an entry here rules otherwise. Entries are short; a ruling a seat waits on
     gain; the names' rows, the name forms' last meeting and the names' pair; the veil's lens and the veil's lane; the
     East-Asian-inspired culture made two; the two African-inspired cultures last, their rows shown to the owner first
     (N-145). THE JOINERS AFTER THEM.
+- **T-39 THE BUILDING GOES ON: TWO MORE SEATED; THE SECOND JOINER AND TWO BUILDERS CLOSED; THE RIBBON'S WORDS BUILT
+  AND ONE RULE RESTATED FOR EVERY WIDTH; THE DRAFT'S ACTIONS READ AND ONE LINE OF THEM DECIDED; THREE MEETING FAULTS
+  FOUND ON THE CHAIR'S PREVIEW; EIGHT SUCCESSORS BRIEFED (written 03:00 UTC on 2026-12-15).**
+  - 1. SEATED, each on a new lane made at the fifth join's tip `f6977b10a6c54f15faf19f79d9c02c151ca69727`, upon T-38's
+    push (the record at `4c51624006abf986e1eaa7fa7347cd4406375c84`, read equal on the remote): LOOK WORLD B 1 at 02:44
+    UTC (`lane/look-world-b-2026-12-14`: Faith, then War; in the place TABS SWITCH C 3's stop freed); LOOK PANELS 1 at
+    02:52 UTC (`lane/look-panels-2026-12-14`; in the place FIFTH JOIN B 1's close freed). TEN RAN at 02:52 UTC. LOOK
+    WORLD B 1's base, by its message: Faith's tab mounts a part the session's page mounts too; it does not change that
+    part, it draws its blocks from the kit inside the tab and names the part for the joiner; every gate keeps its
+    place by the same helpers. NOTED, its to hold.
+  - 2. CLOSED.
+    - (a) FIFTH JOIN B 1 at `fcbb5e93a9c9c8396aa07af91bd83974c536b64b`, by T-38 point 3: its group pushed at
+      `c264bf70520da3cb66fb2b0734c2713bc960f7b2` (three merges, each at the sha T-34 point 4 (f) names: the systems'
+      lane, the summary's lane, the world's lane), then STATE alone. By its count: no file under `src` collides; the
+      five files of T-31 point 1 carry the join's ruled bytes; the security folder by name 2,894 of 2,897 green, the
+      reds the join's own two; the colour count 1,096 on its tree against the join's 1,156, FOR THE ONE SIGNING; first
+      paint's three figures up by 6, 6 and 29 bytes, NOT TAKEN; one case of the citations' guard red by form and one
+      arm's rows grown from 3 to 18, the lanes' rows to sign, none taken. NOT IN ITS GROUP, named in its RESUME PLAN
+      for the joiner after the building: those three lanes' closing tips (`1c066d3a552022b18ab623dd40a47d6f9f2668c3`,
+      `dade32813854ebe6e3d81122ecf3f1210c133d79`, `ff7a9265101dfd5aa2bcf91855914719f13a7b30`). ITS TREE IS NOT YET
+      READ BY THE CHAIR and is named to no joiner before it is.
+    - (b) TABS SWITCH C 3 STOPPED AT ITS LINE at `7c9c28a78a36949a62e04454ed52d52c26a5c216`. By its count 26 cases in
+      eight files are still red beyond the base, and its units of the security folder, the lint, first paint, the
+      pictures and the close are not reached: ECONOMICS IS NOT READY TO BE NAMED. Its last pushes READ AND SIGNED
+      (four test files, nothing under `src`, nothing under the security folder): the food helper read with the tab's
+      view beside it; the heads in the kit's sentence case, an anchored pair moved together; the first-paint case's
+      fold found in the kit's form, the assertion unchanged; and of the case of the "also earned" list's order, the
+      third arm's member that read the live tab leaves, since the tab is the twin now and prints A to Z by the owner's
+      word of 2026-12-12, held by the first two arms. BRIEFED: TABS SWITCH C 4 (`prompts/START-TABS-SWITCH-C-4.txt`).
+    - (c) LOOK SITE 1 BUILT at `af5b04192c2a6b12ef91a37c60e2d4f2a20c6b99`, closed at its line: the shared button
+      squared (T-37 point 5); the Library's sample card; the Gallery (the control of segments and the filter's chips
+      in Create's chip form; the strip square and flat); Home (by its count 17 rounded corners and 11 shadows struck,
+      pills made words, no file of the first paint changed, the part below the fold loading lazily). Signed by the
+      seat, FOR THE ONE SIGNING: the kill list's figures FELL (corners 77 to 58, shadows 59 to 49, two more by two
+      each) and by its count the list is green on its tree. ITS NAMED CHOICES STAND: the round points of Home's road
+      and of its realm picture stay round, without their shadow; the tier label over a picture keeps its dark wash,
+      square. Its unit 5 (the walk of the pages a signed-in reader sees) IS NOT BEGUN. NOT YET READ BY THE CHAIR in
+      the diff: its units 1 to 4. BRIEFED: LOOK SITE 2 (`prompts/START-LOOK-SITE-2.txt`).
+  - 3. THE BOOKMARKS (FIRST SCREEN 4, `lane/first-screen-2026-12-14`).
+    - (a) Units 3 and 4 at `78d93fcb24d11653e622f1b2a3410c44766516f1`, READ in its STATE and its sheet and SIGNED:
+      hidden, the sheet centred; open where the margin cannot hold the box, aside; one slide of 200 ms on a press
+      alone, none on arrival, none under reduced motion; the stored choice read before first paint; the box's least
+      width measured at 12rem, its far band 2rem, 1rem at the sheet's other side.
+    - (b) T-36 POINT 1 WAS NOT IN IT: its STATE named T-35 alone, the ribbon stood at 54 by 24 wholly outside the
+      sheet, and under 1,440 the sheet took its cap at once when hidden (at 1,280: 1040 open, 1200 hidden). THE CHAIR
+      SENT THE THREE WORDS AGAIN BY MESSAGE AND RESTATES THE ONE RULE HERE SO THAT NO READING NARROWS IT: THE SHEET'S
+      WIDTH IS THE SAME OPEN AND HIDDEN AT EVERY WIDTH WHERE THE BOX STANDS; where the cap does not fit beside the
+      open box, the sheet keeps its OPEN width when hidden and stands centred. The reason, the owner's to strike: a
+      press must not reflow the whole dossier and move the reader's place; the cost at 1,280 is 48 px of sheet against
+      the widest the ribbon's room would allow.
+    - (c) BUILT at `44239fdfa0c8db85ec5c6716811844bd5c374dfb`, by its message: the ribbon 108 by 48, its near end 24
+      px inside the sheet; the sheet's width equal in both states at 1,280, 1,366, 1,440, 1,536 and 1,920 (1040, 1126,
+      1200, 1200, 1200), hidden centred; a case at the five widths on both faces, red on the earlier tip, one plant.
+      ITS ONE FACT: the check that the ribbon stays 12 px short of the text reads the rebuilt tabs' column and does
+      not speak on its tree, where an old tab's text starts 17 px inside the sheet and the ribbon would cover 7 px of
+      a line at its height. IT SPEAKS ON THE JOINED TREE, where every tab is rebuilt, and the chair looks there first
+      on its own preview. NOT YET READ BY THE CHAIR in the diff. Unit 5, the box's organic sides, is in hand.
+    - (d) NOTED FOR IT, a nicety, not ordered: the box's fade at the page's end is held while the focus is within the
+      box, and a press of "Hide" or of the ribbon with a pointer leaves the focus there; the hold was meant for the
+      keyboard's focus.
+  - 4. THE GROUND (DOSSIER GROUND 2, `lane/dossier-ground-2026-12-14`). Unit 3 at
+    `db56c1779a1d9cf6d03561978eb39b4833f697a5` READ AND SIGNED: the generator's dossier row alone, its head band from
+    66 to 12; the generated sheet; a fourth height in the browser case, ten pixels under the dark bar's foot on each
+    side; nothing under the security folder. ITS ASK RULED after the chair looked at both of its pictures: HEAD 12 IS
+    KEPT; with the band taken off whole the paper's top is a straight ledge at the bar's foot, the form the owner
+    forbade. Unit 4 at `7d7ba47423a923f74ded2d04735241d47e2cd630`, STATE alone: the saved page's one width rule (T-32
+    point 7 (c)) measured before beside after at four widths; nothing outside the card moves; nothing changed by it.
+  - 5. THE DRAFT'S ACTIONS (DRAFT ACTIONS 1, `lane/draft-actions-2026-12-15`).
+    - (a) Units 2 and 3 at `33d2c42b59ccfd526edc6be86650b72d0803491f` READ (its STATE's table of every state, old
+      beside new; the three controls' files; Create's page; the new part) and SIGNED: the row under a made draft's
+      card is gone; the same three components stand among the box's actions, each handed only the control it draws
+      with, ONE PROP OF FORM a control, no condition, call, word, title or gate moved; the save first and the one
+      filled control; on a phone the docked row's "Actions" holds them, the save first; the card of next steps' save
+      and export steps lead to the control. SIGNED with them: the one prop on Create's line, and the lift of the pin
+      while a control's dialog is open. Its unit 4, by its message (ten browser cases re-aimed by the place alone, one
+      plant): the one assertion it puts to the chair, that a visitor's draft has no box, IS STRUCK BY THE RULING
+      ITSELF, since the box now stands for the actions: SIGNED.
+    - (b) THE CHAIR'S DECISION, shown to the owner at about 02:55 UTC, HIS TO STRIKE. A signed-in free maker's unsaved
+      draft shows two lines in the box: the save, and under it the purchase control's own waiting line, whose words
+      tell him to save first and whose press saves. In the old row the two stood side by side as two buttons; in a
+      list the second reads as a duplicate of the first. DECIDED: IN THE BOX, THE PURCHASE CONTROL'S WAITING LINE IS
+      NOT DRAWN WHERE A SAVE IS POSSIBLE; after the save the control's next line stands as today; AT THE SAVE LIMIT
+      ITS WARNING STAYS. No word, price or gate of the purchase moves, and the control keeps the line everywhere else.
+      It is DRAFT ACTIONS 2's first unit, red first.
+  - 6. THE CHAIR'S OWN JOINED PREVIEW (never pushed, T-32 point 3) now holds every look lane's newest pushed tip with
+    the bookmarks (at point 3 (a)'s tip), the ground, the draft's actions and the site's lane. Four pictures of a made
+    draft went to the owner at about 02:54 UTC (a laptop's width open, hidden, and at the page's end; a wide desk
+    open), each looked at first, the faults named with them: the box's sides not yet organic; the ribbon then still
+    small; the line of point 5 (b); the dark bar's three verbs not yet moved; the sheet standing against the window's
+    edge at a laptop's width, the chair's narrower form still offered. MEASURED THERE: at the page's end the box is
+    gone and cannot be pressed, on a made draft, untouched and after a press on a list's entry. THREE MEETING FAULTS
+    FOUND, FOR THE JOINER, each SIGNED IN ADVANCE:
+    - (a) `src/components/OutputContainer.jsx`, the card's own line, where the bookmarks' lane meets the ground's: the
+      bookmarks' lane's class and NO clip on the card (the box stands outside it), with the ground's paper by its
+      token.
+    - (b) `src/components/organic/DossierRail.jsx`, where the bookmarks' lane meets the draft's actions' lane: both
+      lanes' added lines are kept (the slide's state; the lead's refs).
+    - (c) A BUILD BREAK WHERE ECONOMICS' LANE MEETS PEOPLE AND RESOURCES' LANE: the switched Resources tab imports one
+      helper from the Economics view at the path that view left when Economics was switched. THE CURE IS ONE IMPORT
+      LINE in `src/components/new/tabs/ResourcesTab.jsx`, to the view beside it; the twin's file stays deleted as its
+      lane has it. It is made in the joiner's merge commit and nowhere else, since neither lane's builder may change
+      the other's file.
+  - 7. BRIEFED BY THIS ENTRY, each by pointer to its predecessor's start file, each seated as a place frees, in this
+    order (T-38 point 8 stands; the site's own surfaces first): TABS SWITCH C 4 (Economics' eight files, then its runs
+    and its close); LOOK SITE 2 (the walk of the signed-in pages, and of every page of the header and the footer that
+    units 1 to 4 did not rebuild); DRAFT ACTIONS 2 when DRAFT ACTIONS 1 closes (briefed in T-37; point 5 (b) is its
+    first unit); then the lanes the pause held: RUMORS REDESIGN 5 (`prompts/START-RUMORS-REDESIGN-5.txt`: its unit 7
+    and its close; the players' lane merges ITS CLOSING TIP); NAMES ROWS B 7 (`prompts/START-NAMES-ROWS-B-7.txt`);
+    NAME FORMS MEET 3 (`prompts/START-NAME-FORMS-MEET-3.txt`: the last meeting); NAMES PAIR 7
+    (`prompts/START-NAMES-PAIR-7.txt`); PLAYERS GAIN BUILD 5 (`prompts/START-PLAYERS-GAIN-BUILD-5.txt`: the readers
+    after the cure, the pins, then THE LIFTING OF A RUMOR on the chair's word, which names the rumors' lane's closing
+    tip after the chair has read it; T-13 point 2 (d) is released by that word and by nothing else). After them, as
+    T-38 point 8 has it: the veil's lens and the veil's lane, the cultures, and the joiners.
+  - 8. THE CHRONICLE (LOOK NOTES B 1, `lane/look-notes-b-2026-12-15`) BUILT at
+    `956b53a20e0febb7d49a29cf3b695070459e1a32`, its pictures and table at `e34b66ff0a7a44e4842bfb766aa67d69c5e0caf8`,
+    by its messages: each row a kit entry, the reads moved unchanged into a view beside the tab, no word changed, no
+    line under the security folder changed, the map's address part untouched; four ceiling lines fell, FOR THE ONE
+    SIGNING. ITS NAMED CHOICE STANDS: the mark between two addresses of a chain is drawn by its sheet and never
+    printed. SEEN BY IT AND NOT ITS: on a reader's page a world event's source word reads as an edit, as the old tab's
+    did; NAMED, not cured. It goes on to Versions. NOT YET READ BY THE CHAIR in the diff.
+  - 9. THE COUNT at this writing: NINE RUN (FIFTH JOIN 12, FIRST SCREEN 4, DOSSIER GROUND 2, DRAFT ACTIONS 1, LOOK
+    WORLD A 3, LOOK SUMMARY 3, LOOK NOTES B 1, LOOK WORLD B 1, LOOK PANELS 1); LOOK NOTES 1 holds as T-37 point 1 left
+    it; the tenth place is TABS SWITCH C 4's upon this push.

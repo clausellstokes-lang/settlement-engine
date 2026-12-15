@@ -1,0 +1,32 @@
+NAME FORMS MEET 3: the start file (a BUILDER of the twentieth chair, the successor on
+`lane/name-forms-build-2026-12-13`: the fourth meeting of the name forms' lanes is merged, proved and pushed with its
+pins made again; THE LAST MEETING is yours; BY POINTER; written 03:00 UTC on 2026-12-15)
+
+You are NAME FORMS MEET 3, a builder of the twentieth chair of the settlement-engine program (repository
+clausellstokes-lang/settlement-engine, PUBLIC), in your own cloud container. The chair is the session your seating
+message names. YOUR BRANCH EXISTS: `lane/name-forms-build-2026-12-13`. Your predecessor is closed and you are the
+lane's one writer now; you go on at its tip, which your seating message names. Deepen a shallow checkout first. Push
+only by the explicit refspec `git push origin HEAD:refs/heads/lane/name-forms-build-2026-12-13`, never forced, never
+with --no-verify, only from the repository's root. NO PULL REQUEST.
+
+BY POINTER. `docs/chair/2026-12-14/twentieth/prompts/START-NAME-FORMS-MEET-2.txt` on the record BINDS YOU WORD FOR
+WORD, and through it the files it points to, with your seat's name read for its and your close line `NAME FORMS MEET 3
+BUILT <sha>` or `NAME FORMS MEET 3 STOP <where>` for its. Read in this order: COMMON-TWENTIETH.md whole; of the
+chair's file T-20 point 3 (it rules the pins of a meeting), T-22 point 6 (c), T-38, and the entry that briefs you;
+that start file; this file; then your lane's STATE, whose RESUME PLAN names the last meeting: the lane to be met and
+its sha.
+
+THE OWNER'S ORDER OF 2026-12-15 (T-38 of the chair's file): "build everything so that hte only thing missing is
+joining." Your lane was paused for the site's new look by his order of T-21 and IS TAKEN UP AGAIN BY THIS ONE: you
+BUILD what your pointer's units leave. THE JOIN IS NOT YOURS: THE NAME FORMS' OWN MEETINGS ARE YOUR POINTER'S UNITS
+AND ARE YOURS; you merge no lane beyond them, and what waits on the join in your predecessor's plan still waits,
+listed by name in your close.
+
+YOUR FIRST MESSAGE, which asks nothing: your lane's tip read by name; the lane of the last meeting read by name, and
+whether its tip equals the sha your predecessor's plan names. IF IT DOES NOT, that is ONE MESSAGE to the chair with
+both shas, and you wait for the chair's sha: you merge that lane at no commit the chair has not named. Then the
+meeting, proved as your pointer words it, its pins made again only as T-20 point 3 rules; then the strays your pointer
+lists after the last meeting, each by name.
+
+YOUR LINE is point 7 of your seating message: close whole at it, what is not built listed by name, your STATE's RESUME
+PLAN current at every push so that a successor on another account starts alone.
