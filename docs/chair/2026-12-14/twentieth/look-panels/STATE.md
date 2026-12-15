@@ -52,6 +52,18 @@ predecessor's base figures taken by N-96 (d).
   those 18 and 4 of form, each re-aimed (below), then green; the security files green both times. No line under the
   security folder changed. Raw colours: none added or taken out (the map's old lines stay).
 
+- P2-3a, THE SHARED CARD (`primitives/Card.jsx`), the first of the shared small parts. An entry: no ground, no edge box,
+  no corner, no shadow, one hairline under it; each variant's title in a page ink (default the deepest ink, suggestion
+  the entry's brown, danger the rubric, info the strong ink); every word, slot and attribute kept. No caller is under the
+  map. Guard `tests/components/lookPanelsCard.test.jsx` (4 cases, a variant each) red 4 of 4 at P2-2's tip, green after;
+  plant: a lift put back reddened 4, out, `Card.jsx` sha256 equal
+  (`6bfc509b932ed16b431bcb2c219fd69efa66a035fe36eb7724ac18637373d5ce`). Named: 74 files naming the card or its nine
+  callers (three of the security folder among them: `finalGatesHeld`, `liveCardReadsItsPage`, `screenLetterFeedAtRest`)
+  with the two registers: at P2-2's tip 15 cases red (the base's own); after, those 15 and 4: `cardElevation` (it
+  asserts only the old lift: LEAVES in a commit of its own, for the chair's signing), the kill list's two ceilings and
+  the raw colours' budget, each a fall, banked. The security files green both times. No line under the security folder
+  changed. Raw colours 1099 to 1089.
+
 ### FOR THE JOINER (LOOK PANELS 2)
 
 | file | what |
@@ -70,6 +82,11 @@ predecessor's base figures taken by N-96 (d).
 | `tests/lint/lucideTotality.test.js` | P2-2: PROP_ICON_CONSUMERS gains DialogClose; roster B's count 4 to 5 |
 | `tests/ui/dialogExit.test.jsx` | P2-2: two cases re-aimed from the × to the word |
 | `tests/ui/a11y.audit.test.jsx` | P2-2: the Shell's close re-aimed: the visible word held in the spoken name |
+| `src/components/primitives/Card.jsx` | P2-3a: the card an entry in the page's inks |
+| `tests/components/lookPanelsCard.test.jsx` | new: P2-3a's guard |
+| `tests/components/cardElevation.test.jsx` | P2-3a: LEFT (its one case asserts only the old lift), a commit of its own, for the chair's signing |
+| `tests/design/deepCraftKillList.test.js` | P2-3a: borderRadius 77 to 76, boxShadow 59 to 58 (LOOK SITE's lane also edits this file) |
+| `tests/lint/rawColorLiteral.test.js` | P2-3a: BUDGET 1099 to 1089 (every lane of the look edits this line; the joiner measures the joined tree) |
 
 ### SIGNED BY THE SEAT (N-96), LOOK PANELS 2
 
@@ -83,6 +100,9 @@ predecessor's base figures taken by N-96 (d).
 | `tests/ui/dialogExit.test.jsx` (the door; Feedback's exit) | text contains "×" | text is "Close" | the same fact (a visible door) in the new form |
 | `tests/ui/a11y.audit.test.jsx` (the Shell's close) | no visible text | visible "Close", held in the label | the same fact (the name resolves by the label) in the new form |
 | P2-2, the launch dialog's close | | | a choice of two honest readings: T-42 point 4 (d) "every sheet takes it" read over the older word that the launch dialog stays; its skin, words and marks are untouched, its close prints "Close". The chair may rule it back by an option |
+| `tests/lint/rawColorLiteral.test.js` BUDGET | 1099 | 1089 | P2-3a took out the card's 10 hex literals (three variants' grounds, edges and titles, the default's ground) |
+| `tests/design/deepCraftKillList.test.js` borderRadius; boxShadow | 77; 59 | 76; 58 | P2-3a: the card's corner and its lift |
+| P2-3a, the card's titles' inks | | | a choice of two honest readings: each variant takes the nearest page ink, as part 1 of the lane did for the state's kinds |
 | P2-1, the stage's label | | | a choice of two honest readings: the mark prints `lifecycle.labels` by phase ("saved" not yet canon, "canon"); "In the Realm" and "Shared" stay the bar's steps |
 
 ## LOOK PANELS 1: THE BASE (step 1)
@@ -213,14 +233,14 @@ Parts 4 to 9 of the table, in that order. Toast (no importer).
 
 A successor on another account starts alone from here. Read COMMON-TWENTIETH, `prompts/START-LOOK-PANELS-2.txt` and what
 it points to, and the chair's entries naming LOOK PANELS 2 (T-41 point 6, T-42 points 4 (c), (d), 5 (d), T-43 point 6
-(c) and after) on `lane/chair-2026-11-08`. Fetch this branch; `npm ci`; base figures above (N-96 (d)). DONE: P2-1, P2-2 (the dialog, and the card of next steps' close through it). NEXT,
+(c) and after) on `lane/chair-2026-11-08`. Fetch this branch; `npm ci`; base figures above (N-96 (d)). DONE: P2-1, P2-2 (the dialog, and the card of next steps' close through it), P2-3a (the card). NEXT,
 in order, each a commit of its own, red first in `tests/components/lookPanels<Part>.test.jsx` with one plant:
 1. (DONE) THE DIALOG AND ITS CLOSE (`primitives/Dialog.jsx`, `DialogClose`): rebuilt once; the close prints "Close" (its spoken
    name unchanged); the map's callers (`map/WorldMapOverlays.jsx`, `MapOverlay.jsx`, `map/AutoplacementConsent.jsx`,
    `map/GatheredAdjudication.jsx`) keep the old form by the part's own option (`useIconsOn()` of
    `primitives/IconsContext.js`, as LOOK SITE did for the button); `tests/lint/dialogExit.walker.test.js` names
    DialogClose as the door. Pictures of two pages that are not a settlement's.
-2. THE SHARED SMALL PARTS, one commit a part: card, badge (then look at Home once), pill, disclosure, empty state,
+2. THE SHARED SMALL PARTS, one commit a part: (card DONE) badge (then look at Home once), pill, disclosure, empty state,
    bottom sheet, stat, THE SHARED ICON BUTTON (first a table by message of every caller: file, mark, spoken name, word),
    then the card of next steps' close ("Close", in its own file if it draws its own; place, size and steps unchanged).
 3. THE SHARE'S PANEL (inline in `SettlementDetail.jsx` and `ShareToGallery.jsx`): form alone; the two security cases

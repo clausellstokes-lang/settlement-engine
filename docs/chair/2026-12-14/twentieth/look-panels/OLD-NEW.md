@@ -122,3 +122,20 @@ world map every dialog and door keeps its old form (the map's icons' gate).
 | The cross was hidden from a screen reader and the name came from the label alone | The word is visible and held in the label; the label is unchanged |
 
 No proof picture yet (T-32 point 3 (e)).
+
+## LOOK PANELS 2, part 3 (the shared small parts), the card (`primitives/Card.jsx`)
+
+Where a person meets it: the edit face's provenance block, the narrator's inline card and the world's certification
+panel; the temperament picker; the DM screen; the table's ledger; the auspice panel; the surveyor's note; the action
+rail's card.
+
+What changes: the card is an entry. Its words stand on the page's paper with one hairline under them, no longer in a
+box of its own ground with an edge, a rounded corner and a lift. A suggestion's title takes the entry's brown (it was
+an amber of its own), a danger's the rubric (a red of its own), an info's the strong ink (a blue of its own).
+
+| What the old one did | The new one |
+|---|---|
+| A tinted ground per variant (white, amber, rose, blue), an edge of the same hue, a rounded corner and a shadow | No ground, no edge box, no corner, no shadow; one hairline under the entry |
+| Titles in four colours of their own | Titles in the page's inks |
+
+No word changed, added or cut. No proof picture yet (T-32 point 3 (e)).
