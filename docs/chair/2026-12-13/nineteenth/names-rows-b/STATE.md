@@ -1107,6 +1107,37 @@ DECLARATION'S NEEDS EMPTIED, `presumptionClasses.walker` 1 red (the line refused
 (`ca0ea7e29b1b57a3`, `c3226bbc9c522fb6`). THE 37 FILES: 1337 of 1344, the 7 reds the base's own, the same hits, none naming
 a file of this unit; `doorFormsWithheld`, the own-house guard and both presumption walkers green.
 
+## UNIT 5, T-12 POINT 2 (b), (c), (d) (05:11 to 05:22 UTC; the three measures in one message to the chair)
+
+(b) THE HOUSE'S IDENTITY LINE. THE ROAD: `InstitutionCard` -> `institutionProfile` (`oneLiner`) -> `houseDescriptionLine(inst,
+settlement, { line: 'identity' })` -> `identityForInstitution(inst)` (`institutionVocabulary.js`, keyed by the stored name, no
+culture read). THE TWO CURES MEASURED: the leaf's `churchLineShown` at that road would pass every identity line through every
+culture's twins and the church's phrases: 50 identity lines of 235 change across the eleven cultures and the blend, far beyond
+the row, and the own-house guard reads no identity line. A culture's line read from the door's own table at that road changes
+the four rows alone, and adds no edge the edge guard flags (`houseDescriptionLine.js` is routed to no pinned chunk; the leaf
+already reaches the same modules). THE CHEAPER, BUILT IN THE TREE AND HELD, NOT PUSHED: `HOUSE_IDENTITY_BY_CULTURE` keyed
+by the stored name and the culture, the signed line in the four cultures as a sentence ("A house where the city's dead lie,
+in old ground inside the walls and new ground outside the gates."), read in `src/domain/display/houseDescriptionLine.js`
+(T-20 point 4 (d)'s one file outside the lane) after the reader rule: `resolveSettlementCulture(settlement)`, and the cell
+where one stands, else the stored line. Red first with a case of the rows test at `1fe52def8e`'s src, 1 of 791 (the four
+cultures); one plant (the Steppe-inspired cell out) 1 red, out with sha256 equal.
+IT REDDENS THREE FILES OF THE PROOF SET AND ONE SECURITY CASE, so it is held for the chair's word and the tree is back at the
+tip: (i) `tests/security/houseDescEyeClosed.test.jsx`, "a house popover prints the line it printed before: the house's
+identity one-liner", 3 of 66 cases (a security case pins the stored one-liner: re-aiming it is the chair's to rule);
+(ii) `tests/domain/display/institutionProfile.test.js`, "oneLiner is authored-or-null", pins the stored one-liner (a pin of a
+sentence, re-aimable under N-96 (a) once the line is ruled); (iii) `tests/components/houseNamesNewBatchC.test.jsx` mocks
+`houseNamesByCulture.js` without the new export, 6 cases (cured by keeping the table in another of this lane's data files).
+(c) THE FORMS OF ADDRESS, by its guarantee. A birth census of 300 towns of the five (village, town and city, 20 seeds each):
+46 cards whose face the door renames print a form of address of the old word beside the name ("Lanista" 23, "Brewster" 14,
+"Alewife" 9; "Arena Master" none seen), drawn at display time by `src/data/faceHonorifics.js :: honorificOfTitle` (no row of
+the five's in `FACE_HONORIFICS_BY_CULTURE` for these faces); and 28 ties store a man's "the brewster", written at birth by
+`src/generators/people/ties.js :: tieRoleOf` through `src/data/holderTitleForms.js`. NEITHER FILE IS THIS LANE'S: named for the
+one who merges, not built. No new form of address is coined.
+(d) THE EAST-ASIAN-INSPIRED MARKET WARD'S WEEKLY MARKETS, PROPOSED whole line by whole line, not built before the chair signs:
+"Central plaza for weekly markets and fairs." to "Central plaza for five-day markets and fairs."; "The central plaza where the
+weekly market and the fairs are held." to "The central plaza where the five-day market and the fairs are held."; the service
+"Weekly market" to "Five-day market" (the name the culture's Weekly market house prints), its line standing.
+
 ## FOR THE OWNER (NAMES ROWS B 7, old beside new, his to strike)
 
 The Graveyard of the Steppe-inspired: its name and four lines, old beside new, in `TWINS-BUILT.md` beside this file.
@@ -1126,6 +1157,10 @@ COMMON 16 (e), for the chair's read and the owner's strike).
   stored lines carry (mules, donkeys, oxen, draft horses, pack animals, pack saddles, harness, rent animals).
 
 ## NAMED, NOT BUILT (NAMES ROWS B 7, one line each, for the chair)
+- T-12 point 2 (c): the old word's forms of address (`faceHonorifics.js`) and a man's stored "the brewster" in the ties
+  (`ties.js`, `holderTitleForms.js`), outside this lane, for the one who merges (unit 5 (c)).
+- T-12 point 2 (d): the Market ward's three lines, proposed and awaiting the chair's signing (unit 5 (d)).
+- T-12 point 2 (b): the identity line's cure, held for the chair's word on the security case it reddens (unit 5 (b)).
 
 - The Porters' hall's face: the proposal's "the porters' master" (N-43 point 8 (c)) is signed in neither T-8 nor T-20; it
   prints "the pack-animal trader" as stored.
@@ -1135,8 +1170,9 @@ COMMON 16 (e), for the chair's read and the owner's strike).
 
 Every file outside docs since `c58f4c6b17`: `src/data/houseNamesByCulture.js` (one cell; one key added at the end,
 `Pack animal trader`), `src/data/houseNameLinesByCulture.js` (one block under the Steppe-inspired, one under the
-Mesoamerican-inspired, and the `twin` helper's optional declared line), `tests/domain/display/houseNameCells.data.js`. No pin
-moved; no import changed; no security test changed.
+Mesoamerican-inspired, and the `twin` helper's optional declared line), `tests/domain/display/houseNameCells.data.js`,
+No file outside the lane is changed (the identity line's cure is held). No pin moved; no import changed; no security test
+changed.
 
 ## RESUME PLAN (NAMES ROWS B 7, current at every push; a successor on another account starts here alone)
 
@@ -1146,8 +1182,25 @@ moved; no import changed; no security test changed.
    `TWINS-BUILT.md`. Base figures: this seat's last push.
 2. DONE: B 6's step 2 (the Parish burial grounds, `c58f4c6b17`); step 3, the Graveyard (`4a7482e90b`); step 4, the Porters'
    hall (this push).
-3. NEXT: step 5, T-12 point 2 (b), (c), (d), as B 5's RESUME PLAN point 4 measured them, the three measures in one message;
-   (b) built with T-20 point 4 (d)'s one file outside the lane, its change kept to the identity line; (c) built where the cure
-   lies in this lane's files, else named for the one who merges; (d) proposed whole line by whole line, built only after the
-   chair signs. The tools (scratch, never committed): a lister of a house's lines through the leaf in a town of a culture.
+3. DONE: step 5's measures (this push): (b) measured, its cure held; (c) measured and named; (d) proposed.
+   NEXT, ONLY ON THE CHAIR'S WORD, each its own commit:
+   (b) THE IDENTITY LINE: put `HOUSE_IDENTITY_BY_CULTURE` (`'Burial grounds and charnel house'`: the four cultures, the signed
+   line as a sentence) in `src/data/houseNameLinesByCulture.js` (not `houseNamesByCulture.js`, which a component test mocks);
+   in `houseDescriptionLine.js` import it and `resolveSettlementCulture` from `../resolveCulture.js`, and before the last
+   `return` print the cell for the town's culture where one stands; add the rows test's case (the four print the signed line;
+   every other culture, a blend, `{}` and `null` print `identityForInstitution`); red first, one plant; re-aim
+   `houseDescEyeClosed` and `institutionProfile` only as the chair rules; run the 37 files and `houseDescEyeClosed` by name.
+   (d) THE MARKET WARD: twins of the changed words alone under `// Market square` in the East-Asian-inspired block, and
+   `/^Weekly market$/` to "Five-day market" under the header naming every holder of that service; red first, one plant.
+   The tools (scratch, never committed): a lister of a house's lines through the leaf in a town of a culture; a birth census
+   of the five's faces (about forty lines; 300 births in 40 seconds).
 4. THE CLOSE as B 6's start file's step 6, the close line `NAMES ROWS B 7 BUILT <sha>` or `NAMES ROWS B 7 STOP <where>`.
+
+## THE CLOSE (NAMES ROWS B 7, at its context line)
+
+`NAMES ROWS B 7 STOP` at the push of this STATE, two units waiting on the chair's word: T-12 point 2 (b), the identity line's
+cure, held because it reddens a security case that pins the popover's line; T-12 point 2 (d), the Market ward's lines,
+proposed. BUILT AND PUSHED: the Steppe-inspired Graveyard (`4a7482e90b`); the Mesoamerican-inspired Porters' hall
+(`1fe52def8e`); the measures of T-12 point 2 (b), (c), (d) (this push). NAMED FOR THE ONE WHO MERGES: (c), outside this lane.
+WAITING ON THE JOIN, by name: nothing of this lane's beyond its tip. The gates at each push: exit 0 (167, 1113, 0 errors, 40
+warnings).
