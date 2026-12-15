@@ -175,7 +175,10 @@ export default function FoundingWorlds({ onNavigate, face = 'create' }) {
             <div style={{ flex: 1 }} />
             <div style={{ borderTop: `1px solid ${BORDER}`, paddingTop: SP.sm, background: CARD }}>
               <Button variant={onLanding ? 'secondary' : 'primary'} size="sm" style={deskType || undefined} busy={busyId === sample.id} onClick={forkSample(sample)}>
-                {busyId === sample.id ? 'Visiting…' : `Visit ${sample.name}`}
+                {/* THE CONTROL NAMES ITS ACT (the chair's ruling on the strict pass's unit A, row 33, 2026-12-15): it
+                    forges a new draft from the sample's settings under the presser's own seed, named as the sample. One
+                    word on both faces. Was "Visit <name>". */}
+                {busyId === sample.id ? 'Forging…' : `Forge your own ${sample.name}`}
               </Button>
             </div>
           </article>

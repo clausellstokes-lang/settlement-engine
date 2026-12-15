@@ -255,14 +255,27 @@ rgbaLiterals 147 to 145 (the member's Library button's fill and edge left).
 
 FOR THE OWNER'S VETO: `strict/A/OLD-NEW.md`, parts one to three.
 
+### ROW 33, BY THE CHAIR'S RULING (its message after 293c8e20; built 11:25 to 11:35 UTC, after this seat's close)
+
+RULED: row 32, no lead-in (as it stands); row 33, the control names its act: "Forge your own <name>", one word on
+both faces. BUILT in the shared strip `src/components/generate/FoundingWorlds.jsx` (busy word "Forging…"), so
+/create's strip prints it too; /create's heading "Founding Worlds" left for its own unit. RED FIRST: two cases in
+`tests/components/foundingWorlds.test.jsx` (each face: the words, and the act: a new draft under the presser's seed by
+`forkSeedFor`, named as the sample by its `customName`), red on the base; green on the cure; ONE PLANT ("Visit" back)
+reds the file's six cases; out, the file's sha256 equal (`04fbdc7f...1375a`). Pins moved with the word:
+`foundingWorlds`, `foundingWorldsForkRefusal`, `refusalSaysItOnce`, `homeLanding`. NOT moved: the Library's own sample
+card (`SampleCard.jsx`, "Visit", another surface) and its cases in `silentRefusalSurfaces` and
+`settlementsPanelLibraryLoad`. FOR THE JOINER (the meeting rule): Create's first screen's lane
+(`lane/site-page-create-first-2026-12-08`) changed `FoundingWorlds.jsx` too; this lane's side holds the `face` prop's
+landing branch (the heading) AND this ruled word, which reaches /create's strip; keep both.
+
 ## RESUME PLAN (a successor starts here)
 
 Built and pushed: LANDING 9's units 1 to 4; LANDING 10's strict pass unit A, whole (parts one to three). A successor
 on another account starts from this file, COMMON-TWENTIETH.md, `prompts/START-SUCCESSOR.txt`,
 `prompts/START-SITE-PAGE-LANDING-9.txt`, `prompts/START-STRICT-PASS.txt` and `prompts/STRICT-A-LANDING.txt` on the
 record, and `strict/A/TABLE.md` on this lane. OPEN, in this order:
-1. Fetch the record; read the chair's entries newer than T-51 that name this seat or lane. Its rulings on rows 32 and
-   33, on row 30 (the pen's b4), on the held rows 20 and C3, on T1 and T2, and on the "FOR THE CHAIR" marks of the
+1. Fetch the record; read the chair's entries newer than T-51 that name this seat or lane. Its rulings on row 30 (the pen's b4), on the held rows 20 and C3, on T1 and T2, and on the "FOR THE CHAIR" marks of the
    pen's table may be there: build each ruled line first, its pins moved with it.
 2. LANDING 9's unit 5, the page's form: the sizes one pixel apart that do one job (14 and 14.5; 14.5 and 15; 17 and
    18) become the one the kit names, each old beside new; check 390 for a broken line or a sideways scroll.

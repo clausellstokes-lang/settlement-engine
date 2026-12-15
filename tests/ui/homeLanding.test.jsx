@@ -207,7 +207,7 @@ describe('HomeLanding — scrollable landing', () => {
     // the same pin: they are REAL buttons, because they really forge (the Create
     // page's own action). §3.8 forbids decorative chips that look like controls,
     // not controls that work.
-    const forks = await screen.findAllByRole('button', { name: /^Visit / });
+    const forks = await screen.findAllByRole('button', { name: /^Forge your own / });
     expect(forks).toHaveLength(SAMPLE_SETTLEMENTS.length);
 
     // The ONE interactive artifact control (owner addition W-L2/5).
@@ -450,7 +450,7 @@ describe('HomeLanding — scrollable landing', () => {
     // The curated strip's own buttons are the one text unique to the strip; a sample's
     // NAME is not (the owner's 2026-10-30 reorder put Cnocby first, and the fixture town
     // is named elsewhere on the landing), so the absence is read on the buttons.
-    expect(screen.queryAllByRole('button', { name: /^Visit / })).toHaveLength(0);
+    expect(screen.queryAllByRole('button', { name: /^Forge your own / })).toHaveLength(0);
 
     // Settled (empty) — now, and only now, the curated strip is reached for.
     release();
@@ -695,13 +695,13 @@ describe('HomeLanding: one gold action a screen (site-page landing step 4, 2026-
   test('desk, signed out: the gold fill is on the two "Forge your first settlement" buttons and nothing else', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
-    await screen.findAllByRole('button', { name: /^Visit / }, { timeout: 10_000 });
+    await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
     const gold = [...container.querySelectorAll('*')].filter((el) => el.textContent.trim() && goldFilled(el));
     expect(gold.map((el) => el.textContent)).toEqual([landing.hero.cta, landing.closer.cta]);
   });
-  test('desk: the three "Visit" buttons and "Advance time" wear the plain face', async () => {
+  test('desk: the three "Forge your own" buttons (was "Visit") and "Advance time" wear the plain face', async () => {
     renderLanding({ isMobile: false });
-    const visits = await screen.findAllByRole('button', { name: /^Visit / }, { timeout: 10_000 });
+    const visits = await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
     expect(visits).toHaveLength(3);
     for (const v of visits) expect(v.style.getPropertyValue('--sf-btn-bg')).toBe('var(--oc-btn-fill)');
     const advance = screen.getByText(landing.realm.clockCta);
@@ -715,7 +715,7 @@ describe('HomeLanding: pale text on paper takes the secondary ink (site-page lan
   test('desk: no text of the road is set in the chrome-only MUTED (#9C8068); the notes are the secondary ink', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
-    await screen.findAllByRole('button', { name: /^Visit / }, { timeout: 10_000 });
+    await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
     const els = [...container.querySelectorAll('#forge, #voice, #realm, #commons, #closer')].flatMap((s) => [...s.querySelectorAll('*')]);
     const muted = els.filter((el) => /^(#9c8068|rgb\(156, 128, 104\))$/i.test(el.style.color)).map((el) => el.textContent.slice(0, 30));
     expect(muted).toEqual([]);
@@ -730,7 +730,7 @@ describe('HomeLanding: nothing under 14 px at a desk, nothing under 12 on the ph
   test('desk: every inline size on the landing is 14 px or more', async () => {
     const { container } = renderLanding({ isMobile: false });
     await screen.findByText(landing.closer.h2, {}, { timeout: 10_000 });
-    await screen.findAllByRole('button', { name: /^Visit / }, { timeout: 10_000 });
+    await screen.findAllByRole('button', { name: /^Forge your own / }, { timeout: 10_000 });
     const small = [...container.querySelectorAll('*')].filter((el) => px(el) !== null && px(el) < 14 && !isMarkWrapper(el))
       .map((el) => `${el.style.fontSize} "${el.textContent.slice(0, 30)}"`);
     expect(small).toEqual([]);

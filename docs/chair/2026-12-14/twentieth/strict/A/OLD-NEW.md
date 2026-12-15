@@ -62,7 +62,10 @@ except where a line left and the lines under it closed up.
   share freely, and fork one into your own Library with Cartographer. Cnocby is there to fork too, if you want to
   start from a place you already know." / "Copy any of them into your Library with Cartographer."
 - 31: "Founding Worlds" / "Founding settlements" (on the landing; /create unchanged).
-- 32 and 33: NOT BUILT (to the chair): "Visit Cnocby", "Visit Mossgate", "Visit Black Crag" stand.
+- 32: no lead-in (the chair's ruling; none was printed).
+- 33 (the chair's ruling, built): "Visit Cnocby", "Visit Mossgate", "Visit Black Crag" / "Forge your own Cnocby",
+  "Forge your own Mossgate", "Forge your own Black Crag" (on the landing AND on /create: one shared strip); while
+  busy, "Visiting…" / "Forging…".
 
 ## Set out (desk)
 
