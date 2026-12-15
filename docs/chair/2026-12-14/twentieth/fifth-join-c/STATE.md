@@ -239,6 +239,27 @@ FIRST PAINT (a fresh `npm run build` at this tip and at batch two's tree; the en
 1,308,433 / 411,568 / 344,680 (equal to its recorded figures). MOVED +0 / +8 / -149: the lanes' own, LISTED, NOT TAKEN.
 
 
+### BATCH FOUR (the chair's message of 17:09 UTC on 2026-12-15, read 17:25 UTC: the next batch's first merge JOIN WAIT 1 at the sha named; THE FOLDER'S BINDING RUN MAY BE MADE WITH ONE WORKER FROM THE START, a red in it stops the batch, no third run; the frame's next tips come by message after DRAFT ACTIONS pushes its unit S2), made 17:25 UTC upon `d82f84c79701`
+
+`lane/join-wait-2026-12-15` read by name at 17:25 UTC: its tip `5c68fba8423f` stands one commit past the sha named, a
+change of its own STATE file alone (its close); MERGED AT THE SHA NAMED AND AT NO OTHER. It holds the join's base
+`997fec6966c6`, which this branch holds; it changes two files under the security folder (a wait before each read, in
+the two cases of the same shape) and its own STATE, none of which this branch changed since that base: no meeting.
+
+| n | lane | sha merged | merge commit | collisions, each settled |
+|---|---|---|---|---|
+| 7 | JOIN WAIT 1, `lane/join-wait-2026-12-15` (each of the two load-sensitive case files waits for the page to settle before it reads; read and accepted by the chair) | `e6f443aee04d07da811d937fe86190e35bd2e670` | `e7d937759b503890b6387f056d54951ac71bcb78` | NONE: git's own merge, the tree equal to `git merge-tree`'s (`fb8fd685a16a`) |
+
+A FIRST ATTEMPT AT THE MERGE was refused by git before it wrote anything (its message read from a pipe it does not
+take); a run begun by mistake on the unmerged tree was stopped by this seat within seconds and read for nothing.
+
+THE BINDING RUN: THE SECURITY FOLDER WHOLE, BY NAME, ONCE, THE RUNNER HELD TO ONE WORKER FROM THE START (the chair's
+ruling of 17:09 UTC; no test changed, skipped or given more time), AT MERGE 7 `e7d937759b50` (234 files, 17:25 to 18:32
+UTC): 231 green, 1 skipped, 2 red, 2,894 of 2,897 cases green: THE JOIN'S OWN TWO ALONE (`houseDescReadCensus` 1,
+`playerFilesAtRest` 1). NO SECURITY CASE GREEN AT THE BASE IS RED AT THIS TIP. Pushed on that read; the hook runs the
+three gates. `tests/lint` and `tests/design` and the first paint are read after the push (the RESUME PLAN's point 3).
+
+
 ## FOR THE OWNER'S SIGNING (none taken; the join's lists stand whole)
 
 | File | Old (the base) | New (this tip) | Brought by |
@@ -325,17 +346,17 @@ FIRST PAINT (a fresh `npm run build` at this tip and at batch two's tree; the en
    chair's file `docs/chair/2026-12-15/twenty-first/CHAIR-HANDOFF-TWENTY-FIRST.md` (X-1 and after) where it stands
    (it did not stand at 15:10 UTC on 2026-12-15). The chair is session_019yED1Q88q87QZZumdG6rAK unless a newer
    seating message names another. A full clone (`git fetch --unshallow origin`), `npm ci`.
-2. PUSHED on `lane/fifth-join-c-2026-12-15` (batch three at `727aff9f828f`, this STATE above it): the base `997fec6966c6`; batch one (merges 1, 2), batch two (merges 3,
-   4), BATCH THREE MADE AGAIN (merges 5, 6, above), its tip read: the security folder the join's own two and
-   `sessionNoticesReadThePage` (the case of the same shape) as the section above says.
-3. OWED AT THIS TIP, FIRST: `tests/lint` and `tests/design` whole, by name, against batch two's 76 red titles (equal
-   messages compared one for one), and the first paint's three figures by a fresh `npm run build` (the reading of
-   `tests/build/vendorPdfLazy.test.js`'s own functions, as in batch one) beside batch two's 1,308,433 / 411,568 /
-   344,680. READ after the push (above): the same 76 titles, three messages moved and named; first paint +0 / +8 /
-   -149, listed. Nothing more is owed at this tip.
-4. NEXT, ONLY AS THE CHAIR NAMES IT BY MESSAGE: the first merge of the next batch is `lane/join-wait-2026-12-15` (JOIN
-   WAIT 1: the two cases' own wait) at the sha the chair names; then the later tips of the draft actions' and the
-   ground's lanes as named. Each merge at the sha named and at no other; one security run whole by name at the batch's
-   tip; push by `git push origin HEAD:refs/heads/lane/fifth-join-c-2026-12-15`; one line to the chair; END THE TURN.
-5. NOT CURED HERE, FOR A BUILDER: `tests/ui/frameFloatingPanel.test.jsx` 3 cases; `tests/ui/dossierBookmarks.test.jsx`
+2. PUSHED on `lane/fifth-join-c-2026-12-15`: the base `997fec6966c6`; batch one (merges 1, 2), batch two (merges 3,
+   4), batch three made again (merges 5, 6; pushed at `727aff9f828f`, its lint, design and first paint read), BATCH
+   FOUR (merge 7, JOIN WAIT 1 at `e6f443aee04d`, merge commit `e7d937759b50`), its binding run the join's own two alone.
+3. OWED AT BATCH FOUR'S TIP, FIRST: `tests/lint` and `tests/design` whole, by name, against batch three's 76 red
+   titles (`tests/ui` and the rest unchanged by this batch, which changes two files under the security folder alone),
+   and the first paint beside batch three's 1,308,433 / 411,576 / 344,531 (the batch changes nothing under `src`, so
+   equal figures are expected; measure, do not assume). LINT4
+4. THE METHOD AS THE CHAIR'S MESSAGE OF 17:09 UTC RULED IT: the folder's binding run may be ONE run with ONE worker
+   from the start; a red in it stops the batch; no third run.
+5. NEXT, ONLY AS THE CHAIR NAMES IT BY MESSAGE: the frame's next tips (the draft actions' lane after its unit S2; the
+   ground's lane as named). Each merge at the sha named and at no other; the binding run at the batch's tip; push by
+   `git push origin HEAD:refs/heads/lane/fifth-join-c-2026-12-15`; one line to the chair; END THE TURN.
+6. NOT CURED HERE, FOR A BUILDER: `tests/ui/frameFloatingPanel.test.jsx` 3 cases; `tests/ui/dossierBookmarks.test.jsx`
    1 case (the ground's own); `e2e/draft-bar-pin.spec.js`; the moved figures in the signing list above.
