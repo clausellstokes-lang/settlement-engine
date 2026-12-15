@@ -390,3 +390,26 @@ describe("the page of decrees (edit/DecreeRegistryPage.jsx) in the new look", ()
     expect(page.querySelector('[data-testid="decree-chronicle-link"]').textContent).toBe('Read its chronicle line');
   });
 });
+
+describe("the card's dialog (edit/CardEditorDialog.jsx) in the new look", () => {
+  test("its body a page of the kit: the notice a line of the kit in the rubric ink, Save the kit's main verb; no box", async () => {
+    const CardEditorDialog = (await import('../../src/components/edit/CardEditorDialog.jsx')).default;
+    const { t } = await import('../../src/copy/index.js');
+    const view = render(
+      <CardEditorDialog open cardType="npc" entityId="npc-1" values={{ name: 'Mara' }} world={null} seed="s" phase="canon"
+        apply={async () => ({ ok: true })} onClose={() => {}} />,
+    );
+    const body = view.baseElement.querySelector('[role="dialog"] .lk-page');
+    expect(body, 'the body a page of the kit').not.toBeNull();
+    const notice = body.querySelector('.lk-edit-notice');
+    expect(notice, 'the canon notice a line of the kit').not.toBeNull();
+    expect(notice.querySelector('.lk-edit-kicker').textContent).toBe(t('edit.dialog.refusalRubric'));
+    expect(notice.textContent).toBe(`${t('edit.dialog.refusalRubric')}${t('edit.dialog.canonNotice')}`);
+    const save = [...body.querySelectorAll('button')].find((b) => b.textContent === t('edit.dialog.save'));
+    expect(save.classList.contains('lk-verb--main'), "Save the kit's main verb").toBe(true);
+    expect(save.disabled).toBe(true);
+    expect([body, notice, ...notice.querySelectorAll('*')].filter((n) => boxedInline(n).includes(n)).map((n) => n.outerHTML.slice(0, 80)),
+      'no drawn box').toEqual([]);
+    expect(body.getAttribute('style'), 'no inline layout on the body').toBeNull();
+  });
+});

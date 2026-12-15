@@ -125,3 +125,11 @@
 .lk-edit-rung { display: flex; flex-direction: column; gap: 0.1rem; padding: 0.3rem 0; }
 .lk-edit-rung .lk-edit-line { margin: 0; }
 .lk-edit-note { margin: 0.2rem 0 0.4rem; font-size: var(--lk-t5); font-style: italic; color: var(--_ink-secondary); }
+
+/* The card's dialog (edit/CardEditorDialog.jsx, LOOK PANELS B 3): its body a page of the kit inside the shared popup or
+   sheet, the generated fields one under the other; each notice its rubric in the rubric capitals, its words in the
+   rubric ink; the one act the kit's main verb at the foot. */
+.lk-page.lk-edit-dialog { display: flex; flex-direction: column; align-items: stretch; gap: 0.9rem; padding: 0.2rem 0 0.4rem; background-color: transparent; }
+.lk-edit-dialog > .lk-verb { align-self: flex-start; }
+.lk-edit-notice { display: flex; flex-direction: column; gap: 0.1rem; }
+.lk-edit-notice__line { font-size: var(--lk-t4); color: var(--_rubric); }

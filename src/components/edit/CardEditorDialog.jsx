@@ -91,16 +91,18 @@
  */
 import { useState } from 'react';
 
+import '../../styles/organicDevices.css';
+import '../../styles/organicEditStack.css';
 import { t } from '../../copy/index.js';
 import { nameTakenLine, namingTakenLine } from './personNameRefusal.js'; // CUT-3: a refused person's name, worded once
 import { declarationsFor, isEditableCard } from '../../domain/edit/fieldDeclarations.js';
 import { poolValues, rollFrom } from '../../domain/edit/pools.js';
 import useIsMobile from '../../hooks/useIsMobile.js';
-import { ClerkNote } from '../generate/ClerkNote.jsx';
+import { Surface } from '../organic/Manuscript.jsx';
 import BottomSheet from '../primitives/BottomSheet.jsx';
 import Button from '../primitives/Button.jsx';
 import PortablePopup from '../primitives/PortablePopup.jsx';
-import { SP } from '../theme.js';
+import { AS_DRAWN } from '../settlement/EditVerb.jsx';
 import FreeField from './FreeField.jsx';
 import PoolField from './PoolField.jsx';
 
@@ -230,6 +232,9 @@ export const REFUSAL_COPY_KEYS = Object.freeze({
   undeclared_field: 'edit.dialog.refusalUndeclaredField',
   unknown_target: 'edit.dialog.refusalUnknownTarget',
 });
+
+/** The door's one act, Save or Confirm: the kit's main verb (organicDevices.css `.lk-verb--main`). */
+const MAIN_VERB = 'lk-verb lk-verb--act lk-verb--main';
 
 /** The ONE line any other word takes, the executor's among them. */
 export const REFUSAL_FALLBACK_KEY = 'edit.dialog.refusalUnknown';
@@ -461,26 +466,34 @@ export default function CardEditorDialog({
   };
 
   // The body is identical on both surfaces: the notices, the generated controls in the
-  // table's order, then the one Save control.
+  // table's order, then the one Save control. THE NEW LOOK (LOOK PANELS B 3, part 4.2; the
+  // owner's order of 2026-12-14): the body is a page of the kit; each notice a line of the kit,
+  // its rubric in the rubric capitals and its words in the rubric ink, drawn here where the
+  // shared clerk's note drew a stripe (that part is not this lane's and is left as it is); Save
+  // and Confirm the kit's main verb on the house's Button, its box unset. The dialog's frame
+  // and its halo are the shared popup's and the shared sheet's, as before. Every word, order,
+  // role and disable is kept. Pinned in tests/components/lookPanelsEditStack.test.jsx.
+  const noticeOf = (rubric, line, role) => (
+    <div className="lk-edit-notice" role={role}>
+      <div className="lk-edit-kicker">{rubric}</div>
+      <div className="lk-edit-notice__line">{line}</div>
+    </div>
+  );
   const body = (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: SP.md }}>
-      {notice === null ? null : (
-        <ClerkNote role="alert" rubric={notice.rubric}>{notice.line}</ClerkNote>
-      )}
-      {readOnly ? (
-        <ClerkNote rubric={t('edit.dialog.refusalRubric')}>{t('edit.dialog.canonNotice')}</ClerkNote>
-      ) : null}
+    <Surface className="lk-page lk-edit-panel lk-edit-dialog">
+      {notice === null ? null : noticeOf(notice.rubric, notice.line, 'alert')}
+      {readOnly ? noticeOf(t('edit.dialog.refusalRubric'), t('edit.dialog.canonNotice')) : null}
       {declarations.map((row) => controlFor(row))}
       {creating ? (
-        <Button variant="primary" disabled={busy} onClick={onConfirm}>
-          {t('edit.dialog.confirm')}
+        <Button className={MAIN_VERB} style={AS_DRAWN} disabled={busy} onClick={onConfirm}>
+          <span className="lk-verb__text">{t('edit.dialog.confirm')}</span>
         </Button>
       ) : (
-        <Button variant="primary" disabled={readOnly || !dispatchable || busy} onClick={onSave}>
-          {t('edit.dialog.save')}
+        <Button className={MAIN_VERB} style={AS_DRAWN} disabled={readOnly || !dispatchable || busy} onClick={onSave}>
+          <span className="lk-verb__text">{t('edit.dialog.save')}</span>
         </Button>
       )}
-    </div>
+    </Surface>
   );
 
   // THE PHONE SHEET OWNS ITS OWN OPEN STATE AND RENDERS ITS OWN TRIGGER, so on the phone

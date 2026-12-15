@@ -186,6 +186,18 @@ session screen but its faith block. 6. The close.
     `registryRealityBadge`, `noClampOnDossierText.walker`, `uiA11yContract.walker` (the editor pages' floor of ten
     controls held), `liveFaultsMarkAndPrice`, `lookPanelsEditFace`, `docketLapse`, `rawColorLiteral` (1083, unmoved:
     the old page drew with the theme's tokens), `lucideTotality`; `phoneChromeFloor.census` the base's 2, line for line.
+    Pushed `917ef5e5b`.
+  - 4.2 the card's dialog (`edit/CardEditorDialog.jsx`): its body a page of the kit inside the shared popup (a desk) or
+    the shared sheet (a phone), which keep their frame, rim and halo (LOOK PANELS 2's parts; the dialog's own test pins
+    the rim); each notice (a refusal, role "alert" kept; the canon line) a line of the kit, its rubric in the rubric
+    capitals and its words in the rubric ink, drawn in the dialog where the shared clerk's note (`generate/ClerkNote.jsx`,
+    not this lane's, left as it is) drew a stripe; the generated fields as before (`FreeField.jsx`, `PoolField.jsx`, not
+    this unit's files, untouched); Save and Confirm the kit's main verb on the house's Button, every disable kept. Red 1
+    of 1; green after; one plant (an edge put back on the notice) reddened 1 and is out, sha256 equal (`c4ab0d9ffaddf43d0ff2e9e2bed68d20b1c11b917c77df6247059f9eef85bcfc`).
+    Named, green: `cardEditorDialog` (its rim arm unmoved), `editShellPlusDoor`, `phantomDoor`, `personRenameRefusalLine`,
+    `personNamingRefusal`, `freeFieldGlyphNotice`, `primitives/editorHalo`, `editModeShell`, `editDeclarations`,
+    `editPools`, `uiA11yContract.walker`, `noClampOnDossierText.walker`, `rawColorLiteral` (1083), `lucideTotality`;
+    `phoneChromeFloor.census` the base's 2, line for line.
 
 ## THE CLOSE (LOOK PANELS B 2, unit 5)
 
@@ -262,6 +274,8 @@ Words, old beside new (`OLD-NEW.md` holds the table of what the old did that the
 | `src/styles/organicEditStack.css` (again) | 4.1 (B 3): the page of decrees' few rules appended |
 | `tests/components/decreeRegistryPage.test.jsx` | 4.1 (B 3): A10's set of static imports re-aimed (four to eight) and its title and one comment with it |
 | `tests/components/lookPanelsEditStack.test.jsx` (again) | 4.1 (B 3): the page of decrees' describe |
+| `src/components/edit/CardEditorDialog.jsx` | 4.2 (B 3): its body a page of the kit, its notices lines of the kit, Save and Confirm the kit's main verb; the `ClerkNote` and theme imports out, the kit's sheets and page and `AS_DRAWN` in. MEETS any lane that rebuilds `PortablePopup`/`BottomSheet` (LOOK PANELS 2's): this file only hands them its body |
+| `src/styles/organicEditStack.css`, `tests/components/lookPanelsEditStack.test.jsx` (again) | 4.2 (B 3): the dialog's few rules and its describe |
 
 ## FOR THE READER
 
@@ -327,7 +341,8 @@ gzip 411,455 and 411,487; Brotli 344,562 and 344,508 (the close's STOP above).
 ## RESUME PLAN
 
 A successor on another account starts alone from here. LOOK PANELS B 3 (seated 09:30 UTC on 2026-12-15 at
-`f0fb61625`) pushed part 4.1, the page of decrees; NEXT: 4.2 `CardEditorDialog.jsx`, then 4.3 `EditModeShell.jsx` (keep
+`f0fb61625`) pushed part 4.1, the page of decrees (`917ef5e5b`), and 4.2, the card's dialog; NEXT: 4.3
+`EditModeShell.jsx` (keep
 each control the house's `Button` with the kit's verb class and `AS_DRAWN` from `settlement/EditVerb.jsx`, so
 `uiA11yContract.walker`'s floor of ten editor controls holds); part 5 NOT TO BE BEGUN (the seating message). The first
 paint's stop is ruled (T-49 point 12 (e)): no proof is owed. LOOK PANELS B 1 closed at its line with part 2's first seven
